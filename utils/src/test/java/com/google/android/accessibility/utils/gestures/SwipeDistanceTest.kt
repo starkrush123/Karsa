@@ -96,16 +96,16 @@ class SwipeDistanceTest {
   }
 
   @Test
-  fun shortSwipe_matchesAtDefaultDistanceButNotAtLongDistance() {
+  fun swipe_matchesAtDefaultDistanceButNotAtLongDistance() {
     send(MotionEvent.ACTION_DOWN)
-    move(0.8f, 4, 10)
+    move(1.1f, 4, 10)
     send(MotionEvent.ACTION_UP)
     assertEquals(listOf(GESTURE_SWIPE_RIGHT), completed)
 
     completed.clear()
     GestureConfiguration.setSwipeDistanceCm(1.3f)
     send(MotionEvent.ACTION_DOWN)
-    move(0.8f, 4, 10)
+    move(1.1f, 4, 10)
     send(MotionEvent.ACTION_UP)
     assertTrue(completed.isEmpty())
   }

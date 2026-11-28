@@ -208,10 +208,10 @@ public class FailoverTextToSpeech {
   }
 
   public static final String PREF_ITEM_PAUSE_MS_KEY = "pref_item_pause_ms";
-  public static final int ITEM_PAUSE_MS_DEFAULT = 50;
+  public static final int ITEM_PAUSE_MS_DEFAULT = 20;
   public static final int ITEM_PAUSE_MS_MIN = 0;
-  public static final int ITEM_PAUSE_MS_MAX = 500;
-  public static final int ITEM_PAUSE_MS_STEP = 25;
+  public static final int ITEM_PAUSE_MS_MAX = 100;
+  public static final int ITEM_PAUSE_MS_STEP = 10;
   private static final String SILENCE_UTTERANCE_ID_PREFIX = "silence:";
 
   /**

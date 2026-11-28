@@ -74,7 +74,7 @@ public final class GestureConfiguration {
   public static final int SWIPE_HOLD_TIME_MS = 250;
 
   /** The default distance a one-finger swipe moves before it is confirmed, in centimeters. */
-  public static final float DEFAULT_SWIPE_DISTANCE_CM = 0.7f;
+  public static final float DEFAULT_SWIPE_DISTANCE_CM = 1.0f;
 
   private static final float MIN_SWIPE_DISTANCE_CM = 0.5f;
 

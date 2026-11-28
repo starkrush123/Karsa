@@ -4283,10 +4283,10 @@
     <string name="title_pref_swipe_distance">Swipe distance</string>
     <!-- Choice in Swipe distance: shortest confirmation distance. [CHAR_LIMIT=40] -->
     <string name="value_swipe_distance_very_short">Very short (0.5 cm)</string>
-    <!-- Choice in Swipe distance: default faster confirmation distance. [CHAR_LIMIT=40] -->
-    <string name="value_swipe_distance_short_default">Short (0.7 cm, default)</string>
-    <!-- Choice in Swipe distance: classic TalkBack confirmation distance. [CHAR_LIMIT=40] -->
-    <string name="value_swipe_distance_standard">Standard (1.0 cm)</string>
+    <!-- Choice in Swipe distance: shorter confirmation distance. [CHAR_LIMIT=40] -->
+    <string name="value_swipe_distance_short_default">Short (0.7 cm)</string>
+    <!-- Choice in Swipe distance: default confirmation distance. [CHAR_LIMIT=40] -->
+    <string name="value_swipe_distance_standard">Standard (1.0 cm, default)</string>
     <!-- Choice in Swipe distance: longer confirmation distance. [CHAR_LIMIT=40] -->
     <string name="value_swipe_distance_long">Long (1.3 cm)</string>
     <!-- Title of the switch that runs a one-finger swipe once it has moved its first centimeter, before the finger lifts. [CHAR_LIMIT=60] -->

@@ -21,6 +21,7 @@ import android.text.TextUtils
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.compositor.CompositorUtils
+import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
 import com.google.android.accessibility.utils.output.SpeechCleanupUtils
 
 /** Formats VoiceOver-style editing and insertion point announcements for text fields. */
@@ -47,13 +48,24 @@ object InsertionPoint {
   @JvmStatic
   fun describe(context: Context, node: AccessibilityNodeInfoCompat): CharSequence {
     val text = node.text
-    if (TextUtils.isEmpty(text) || node.isShowingHintText) {
+    val hintText = node.hintText
+    // Some custom text fields expose placeholder text without setting isShowingHintText.
+    if (
+      TextUtils.isEmpty(text) ||
+        node.isShowingHintText ||
+        (!TextUtils.isEmpty(hintText) && TextUtils.equals(text, hintText))
+    ) {
       return context.getString(R.string.value_insertion_point_at_start)
     }
     val start = node.textSelectionStart
     val end = node.textSelectionEnd
     if (start < 0 || end < 0) {
-      return ""
+      // Empty fields omit ACTION_SET_SELECTION even when placeholder text is exposed in node.text.
+      return if (AccessibilityNodeInfoUtils.isEmptyEditTextRegardlessOfHint(node)) {
+        context.getString(R.string.value_insertion_point_at_start)
+      } else {
+        ""
+      }
     }
     val length = text!!.length
     val offset = end.coerceIn(0, length)

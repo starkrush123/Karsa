@@ -29,7 +29,7 @@ import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.utils.output.FailoverTextToSpeech
 
 /**
- * A millisecond pause slider from 0 to 500 ms in 25 ms steps. Speaks "Off" at 0 ms and the
+ * A millisecond pause slider from 0 to 100 ms in 10 ms steps. Speaks "Off" at 0 ms and the
  * duration in milliseconds otherwise.
  */
 class PauseSeekBarPreference

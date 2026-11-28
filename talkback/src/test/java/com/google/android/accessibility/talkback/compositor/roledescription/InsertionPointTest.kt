@@ -74,6 +74,25 @@ class InsertionPointTest {
       setTextSelection(6, 6)
     }
     assertEquals("Insertion point at start", InsertionPoint.describe(service, hintOnly).toString())
+
+    val matchingHintWithoutFlag = editField {
+      text = "Message"
+      hintText = "Message"
+      setTextSelection(-1, -1)
+    }
+    assertEquals(
+      "Insertion point at start",
+      InsertionPoint.describe(service, matchingHintWithoutFlag).toString(),
+    )
+
+    val placeholderWithoutHintOrSelectionAction = editField {
+      text = "Message"
+      setTextSelection(-1, -1)
+    }
+    assertEquals(
+      "Insertion point at start",
+      InsertionPoint.describe(service, placeholderWithoutHintOrSelectionAction).toString(),
+    )
   }
 
   @Test
@@ -138,6 +157,7 @@ class InsertionPointTest {
   fun unknownSelectionOnNonEmptyTextSpeaksEditingOnly() {
     val unknown = editField {
       text = "Hello"
+      addAction(AccessibilityNodeInfoCompat.ACTION_SET_SELECTION)
       setTextSelection(-1, -1)
     }
     assertEquals("", InsertionPoint.describe(service, unknown).toString())

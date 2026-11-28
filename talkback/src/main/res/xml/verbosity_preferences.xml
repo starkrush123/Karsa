@@ -20,9 +20,9 @@
         android:title="@string/pref_speak_role_without_pause_title" />
     <!-- Key and bounds match FailoverTextToSpeech.PREF_ITEM_PAUSE_MS_KEY. -->
     <com.google.android.accessibility.talkback.preference.base.PauseSeekBarPreference
-        android:defaultValue="50"
+        android:defaultValue="20"
         android:key="pref_item_pause_ms"
-        android:max="500"
+        android:max="100"
         android:summary="@string/summary_pref_item_pause_ms"
         android:title="@string/title_pref_item_pause_ms" />
     <!-- Keys match ActionsAvailable. -->

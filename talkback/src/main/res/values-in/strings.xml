@@ -2128,8 +2128,8 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Ketuk tiga kali lalu tahan sudut kanan bawah</string>
     <string name="title_pref_swipe_distance">Jarak geser</string>
     <string name="value_swipe_distance_very_short">Sangat pendek (0,5 cm)</string>
-    <string name="value_swipe_distance_short_default">Pendek (0,7 cm, default)</string>
-    <string name="value_swipe_distance_standard">Standar (1,0 cm)</string>
+    <string name="value_swipe_distance_short_default">Pendek (0,7 cm)</string>
+    <string name="value_swipe_distance_standard">Standar (1,0 cm, default)</string>
     <string name="value_swipe_distance_long">Panjang (1,3 cm)</string>
     <string name="title_pref_swipes_before_lift">Kenali geseran sebelum jari diangkat</string>
     <string name="summary_pref_swipes_before_lift">Menonaktifkan gerakan bolak-balik dan gerakan berbentuk sudut.</string>
