@@ -230,7 +230,7 @@ object ManifestReader {
       val text = source.substring(start, position)
       val value: Any =
         if (hex) {
-          text.substring(2).toLongOrNull(16) ?: manifestError("The manifest has a number SandFly can't read: $text")
+          text.substring(2).toLongOrNull(16) ?: manifestError("The manifest has a number Karsa can't read: $text")
         } else {
           text.toLongOrNull() ?: text.toDoubleOrNull() ?: manifestError("The manifest has a bad number $text")
         }

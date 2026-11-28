@@ -6,17 +6,17 @@
     <string name="item_file_keymaps">Taustiņu kartes</string>
     <string name="item_file_exported">Eksportēts</string>
     <string name="item_file_export_failed">Nevarēja eksportēt</string>
-    <string name="item_file_not_read">Šis nav SandFly vienumu fails, vai arī to nevarēja nolasīt</string>
+    <string name="item_file_not_read">Šis nav Karsa vienumu fails, vai arī to nevarēja nolasīt</string>
     <string name="item_file_settings_file">Šis ir iestatījumu fails. Importējiet to sadaļā Dublēšana un atjaunošana &gt; Importēt iestatījumus</string>
-    <string name="item_file_newer">Šis fails ir no jaunākas SandFly versijas</string>
+    <string name="item_file_newer">Šis fails ir no jaunākas Karsa versijas</string>
     <string name="item_file_nothing_imported">Nekas netika importēts</string>
     <string name="item_file_imported">Importēts: <xliff:g id="items" example="2 macros, 1 gesture profile">%1$s</xliff:g></string>
     <string name="item_file_left_out">Izlaists:</string>
     <string name="item_file_problem_not_read"><xliff:g id="kind" example="Macros">%1$s</xliff:g>, vienums <xliff:g id="number" example="3">%2$d</xliff:g>: nav nolasīts</string>
     <string name="item_file_problem_command"><xliff:g id="item" example="Open mail">%1$s</xliff:g>: nezināma komanda <xliff:g id="command" example="READ_ALL">%2$s</xliff:g></string>
     <string name="item_file_problem_gesture"><xliff:g id="item" example="Reading">%1$s</xliff:g>: nezināms žests <xliff:g id="gesture" example="pref_shortcut_spin">%2$s</xliff:g></string>
-    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: taustiņi nav saprasti: <xliff:g id="keys" example="SandFly+Foo">%2$s</xliff:g></string>
-    <string name="item_file_problem_keys_taken"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: taustiņi jau tiek izmantoti: <xliff:g id="keys" example="SandFly+H">%2$s</xliff:g></string>
+    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: taustiņi nav saprasti: <xliff:g id="keys" example="Karsa+Foo">%2$s</xliff:g></string>
+    <string name="item_file_problem_keys_taken"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: taustiņi jau tiek izmantoti: <xliff:g id="keys" example="Karsa+H">%2$s</xliff:g></string>
     <string name="item_file_problem_setting"><xliff:g id="item" example="Reading">%1$s</xliff:g>: iestatījums <xliff:g id="key" example="pref_vibration">%2$s</xliff:g> nav zināms, nevar būt profilā vai tā vērtībai ir nepareizs tips</string>
     <string name="item_file_problem_regex"><xliff:g id="dictionary" example="Speech dictionary">%1$s</xliff:g>: regulārā izteiksme noraidīta: <xliff:g id="expression" example="(a+)+">%2$s</xliff:g></string>
     <string name="item_file_problem_limit"><xliff:g id="kind" example="Symbol dictionary">%1$s</xliff:g>: ne vairāk kā <xliff:g id="number" example="500">%2$d</xliff:g> vienumi</string>

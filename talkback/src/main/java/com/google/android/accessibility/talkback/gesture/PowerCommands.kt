@@ -126,7 +126,7 @@ object PowerCommands {
 
   /**
    * Why the command can't run, or null when it may: Shizuku isn't running, or the user chose "Deny
-   * and don't ask again" for SandFly in Shizuku. Root is asked for when the command runs.
+   * and don't ask again" for Karsa in Shizuku. Root is asked for when the command runs.
    */
   @StringRes
   private fun unavailable(): Int? {
@@ -140,7 +140,7 @@ object PowerCommands {
     return if (denied) R.string.overview_shizuku_not_allowed else null
   }
 
-  /** Why the command didn't run: Shizuku stopped or doesn't allow SandFly, no root, or it failed. */
+  /** Why the command didn't run: Shizuku stopped or doesn't allow Karsa, no root, or it failed. */
   @StringRes
   private fun failure(): Int =
     when {

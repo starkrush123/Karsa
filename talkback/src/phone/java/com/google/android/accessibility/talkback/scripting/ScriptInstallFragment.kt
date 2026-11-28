@@ -28,7 +28,7 @@ sealed class ScriptFrom {
 
   data class Source(val title: String) : ScriptFrom()
 
-  /** The example script that comes with SandFly. */
+  /** The example script that comes with Karsa. */
   object BuiltIn : ScriptFrom()
 
   /** Entered in New script from code. */

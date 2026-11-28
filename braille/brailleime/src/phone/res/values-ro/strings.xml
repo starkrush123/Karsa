@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="braille_ime_service_name">Tastatură Braille SandFly</string>
+  <string name="braille_ime_service_name">Tastatură Braille Karsa</string>
   <string name="braille_ime_bd_mode_name">Introducerea textului pe afișajul Braille</string>
   <string name="switch_to_tabletop_announcement">Modul Pe masă. Așază dispozitivul cu portul de încărcare spre stânga.</string>
   <string name="calibration_tip_announcement">Ca să actualizezi poziția punctelor, apasă cu %d degete.</string>
@@ -10,7 +10,7 @@
   <string name="switched_to_uncontracted_announcement">S-a trecut la tastatura Braille necontractată</string>
   <string name="braille_ime_displayed_name">Tastatura Braille</string>
   <string name="multiple_languages_braille_ime_displayed_name">Tastatura Braille, %s</string>
-  <string name="input_view_caption">Tastatura Braille SandFly – pentru ajutor, accesează g.co/help/braille</string>
+  <string name="input_view_caption">Tastatura Braille Karsa – pentru ajutor, accesează g.co/help/braille</string>
   <string name="perform_action_next">Înainte</string>
   <string name="perform_action_submitting">Se trimite textul</string>
   <string name="calibration_step1_hold_left_or_right_finger_announcement">Se actualizează poziția punctului. Mai întâi, să înregistrăm punctele de pe %s.</string>
@@ -101,12 +101,12 @@
   <string name="bk_pref_category_title_keyboard">Tastatură</string>
   <string name="not_enough_touch_points_dialog_title">Dispozitivul tău nu acceptă tastatura Braille</string>
   <string name="not_enough_touch_points_dialog_message">Dispozitivul tău nu acceptă destule puncte tactile. Pentru mai multe informații, contactează producătorul dispozitivului.</string>
-  <string name="talkback_off_dialog_title">Activează SandFly ca să folosești tastatura Braille</string>
+  <string name="talkback_off_dialog_title">Activează Karsa ca să folosești tastatura Braille</string>
   <string name="talkback_off_dialog_positive_button">Activează în setările de accesibilitate</string>
-  <string name="talkback_suspend_dialog_title">Reia SandFly ca să folosești tastatura Braille</string>
-  <string name="talkback_off_or_suspend_dialog_message">Când SandFly este activat, poți atinge ecranul ca să introduci simboluri Braille.</string>
-  <string name="talkback_off_custom_gestures_dialog_title">Activează SandFly pentru a schimba gestul</string>
-  <string name="talkback_off_custom_gestures_dialog_message">SandFly este dezactivat. Activează-l ca să schimbi gesturile pentru tastatura Braille.</string>
+  <string name="talkback_suspend_dialog_title">Reia Karsa ca să folosești tastatura Braille</string>
+  <string name="talkback_off_or_suspend_dialog_message">Când Karsa este activat, poți atinge ecranul ca să introduci simboluri Braille.</string>
+  <string name="talkback_off_custom_gestures_dialog_title">Activează Karsa pentru a schimba gestul</string>
+  <string name="talkback_off_custom_gestures_dialog_message">Karsa este dezactivat. Activează-l ca să schimbi gesturile pentru tastatura Braille.</string>
   <string name="talkback_off_custom_gestures_dialog_positive_button">Accesează Setările</string>
   <string name="reset_gestures_dialog_title">Resetezi toate gesturile?</string>
   <string name="reset_gestures_dialog_message">Toate gesturile pentru tastatura Braille vor fi resetate la valorile prestabilite</string>
@@ -121,7 +121,7 @@
   <string name="custom_gestures_dialog_reset_to_default_button">Resetează la varianta prestabilită</string>
   <string name="custom_gestures_dialog_remove_button">Elimină gestul</string>
   <string name="change_gestures_dialog_message_title">Cum să schimbi un gest</string>
-  <string name="change_gestures_dialog_message">În ecranul următor, se va deschide tastatura Braille și nu vei putea folosi gesturile SandFly.\n\nDupă ce se deschide tastatura Braille, fă gestul pe care vrei să-l folosești sau, ca să închizi tastatura Braille și să anulezi schimbarea gestului, glisează în jos cu două degete.\n\nVezi gesturile disponibile.\n</string>
+  <string name="change_gestures_dialog_message">În ecranul următor, se va deschide tastatura Braille și nu vei putea folosi gesturile Karsa.\n\nDupă ce se deschide tastatura Braille, fă gestul pe care vrei să-l folosești sau, ca să închizi tastatura Braille și să anulezi schimbarea gestului, glisează în jos cu două degete.\n\nVezi gesturile disponibile.\n</string>
   <string name="change_gestures_dialog_message_link">Vezi gesturile disponibile</string>
   <string name="change_gestures_dialog_dont_show_checkbox">Nu mai afișa acest mesaj</string>
   <string name="change_gestures_dialog_positive_button">Continuă</string>
@@ -133,11 +133,11 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Nu folosi</string>
   <string name="next_keyboard">Următoarea tastatură</string>
   <string name="braille_tutorial_title">Tutorial pentru tastatura Braille</string>
-  <string name="tutorial_intro_description">Cu tastatura Braille, poți atinge ecranul pentru a introduce caractere Braille cu șase puncte.\n\nFolosești Unified English Braille. Ca să schimbi limba de tastare, accesează setările SandFly.\n\nCa să tastezi în Braille, trebuie să ții și să folosești altfel telefonul.</string>
+  <string name="tutorial_intro_description">Cu tastatura Braille, poți atinge ecranul pentru a introduce caractere Braille cu șase puncte.\n\nFolosești Unified English Braille. Ca să schimbi limba de tastare, accesează setările Karsa.\n\nCa să tastezi în Braille, trebuie să ții și să folosești altfel telefonul.</string>
   <string name="next_step">Înainte</string>
   <string name="leave_keyboard">Părăsește tastatura Braille</string>
-  <string name="hold_six_fingers_description">Nu vei putea folosi gesturi SandFly obișnuite cu tastatura Braille.\n\nPentru început, să configurăm poziția celor șase puncte Braille când tastezi.</string>
-  <string name="rotate_orientation_description_1">Începând de acum, nu vei mai putea folosi gesturi SandFly obișnuite. SandFly nu este disponibil în timp ce folosești tastatura Braille.</string>
+  <string name="hold_six_fingers_description">Nu vei putea folosi gesturi Karsa obișnuite cu tastatura Braille.\n\nPentru început, să configurăm poziția celor șase puncte Braille când tastezi.</string>
+  <string name="rotate_orientation_description_1">Începând de acum, nu vei mai putea folosi gesturi Karsa obișnuite. Karsa nu este disponibil în timp ce folosești tastatura Braille.</string>
   <string name="rotate_orientation_description_2">Pentru început, ține telefonul așa, cu ecranul în direcția opusă ție.</string>
   <string name="tap_to_continue">Atinge de două ori oriunde ca să continui</string>
   <string name="instruction_type_letter_a">Atinge punctul 1 cu arătătorul stâng ca să introduci litera „A”</string>
@@ -155,7 +155,7 @@
   <string name="result_swipe_down">AI MUTAT CURSORUL ÎNAINTE</string>
   <string name="result_swipe_down_2_fingers">ASCUNDE TASTATURA</string>
   <string name="result_swipe_down_3_fingers">URMĂTOAREA TASTATURĂ</string>
-  <string name="rotate_orientation_announcement">Începând de acum, nu vei mai putea folosi gesturi SandFly obișnuite. SandFly nu este disponibil în timp ce folosești tastatura Braille.\n\n%1$s</string>
+  <string name="rotate_orientation_announcement">Începând de acum, nu vei mai putea folosi gesturi Karsa obișnuite. Karsa nu este disponibil în timp ce folosești tastatura Braille.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">În primul rând, ține telefonul cu ecranul în direcția opusă ție.\n\nApoi rotește-l orizontal, în poziția peisaj. Mâinile tale trebuie să țină laturile scurte ale telefonului. Trebuie să ții capătul cu portul USB cu mâna dreaptă. Ține cele trei degete din mijloc pe ecran și folosește degetul mic și cel mare pentru a ține telefonul.\n\nCând ești gata, atinge de două ori ecranul pentru a continua.\n\nCa să ieși din tastatura Braille, glisează în jos spre podea cu trei degete. Astfel, comuți înapoi la tastatura inițială.</string>
   <string name="rotate_orientation_continue_announcement">Telefonul tău este în poziție verticală. Ca să continui, rotește-l orizontal, astfel încât latura lungă să fie în partea de jos. Întoarce ecranul în direcția opusă ție. Când ești gata, atinge de două ori ecranul pentru a continua.</string>
   <string name="type_letter_a_announcement">Ține ecranul în direcția opusă ție. Ține ecranul cu ambele mâini, de laturile scurte ale telefonului, astfel încât să poți atinge ecranul cu cele trei degete din mijloc.\n\nArătătorul stâng trebuie să fie pe punctul 1. Atinge punctul 1 ca să introduci litera „A”.</string>
@@ -171,7 +171,7 @@
   <string name="swipe_down_3_fingers_announcement">Ca să treci la cealaltă tastatură, glisează în jos cu trei degete. Încearcă acum.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Următoarea tastatură. De obicei, acest lucru va trece la următoarea tastatură. De data aceasta, rămâi în tastatura Braille, deoarece ești încă în tutorial.</string>
   <string name="swipe_up_3_fingers_announcement">Poți tasta în modul Pe masă și dacă așezi telefonul pe o masă. Ca să termini tutorialul, glisează în sus cu trei degete și găsește opțiunea de terminare a tutorialului</string>
-  <string name="open_context_menu_announcement">Meniul de opțiuni este deschis. Întoarce telefonul cu fața spre tine și ține-l normal. Acum poți folosi gesturi SandFly obișnuite pentru a naviga. Glisează spre dreapta pentru a vedea mai multe opțiuni.</string>
+  <string name="open_context_menu_announcement">Meniul de opțiuni este deschis. Întoarce telefonul cu fața spre tine și ține-l normal. Acum poți folosi gesturi Karsa obișnuite pentru a naviga. Glisează spre dreapta pentru a vedea mai multe opțiuni.</string>
   <string name="hold_six_fingers_announcement">%s\nAșează dispozitivul pe o masă. Apoi atinge lung ecranul cu cele trei degete din mijloc ale fiecărei mâini, într-o poziție comodă pentru tastat.</string>
   <string name="hold_six_fingers_inactive_announcement">Așează dispozitivul pe o masă. Apoi atinge lung ecranul cu cele trei degete din mijloc ale fiecărei mâini, într-o poziție comodă pentru tastat.</string>
   <string name="finish_tutorial_announcement">Se afișează tastatura Braille. Întoarce telefonul astfel încât ecranul să fie în direcția opusă ție. Rotește telefonul pe orizontală în poziția peisaj. Apoi începe să tastezi.</string>
@@ -203,7 +203,7 @@
   <string name="custom_gesture_conflict_try_another">Gestul este folosit pentru %1$s și nu poate fi modificat. Încearcă alt gest. %2$s</string>
   <string name="custom_gesture_cannot_used">Acest gest nu poate fi folosit</string>
   <string name="custom_gesture_no_gesture">Nu s-a făcut niciun gest</string>
-  <string name="custom_gesture_try_another">Încearcă alt gest. Pentru a vedea lista tuturor gesturilor disponibile, accesează centrul de ajutor pentru tastatura Braille SandFly. <xliff:g id="cancel">%s</xliff:g></string>
+  <string name="custom_gesture_try_another">Încearcă alt gest. Pentru a vedea lista tuturor gesturilor disponibile, accesează centrul de ajutor pentru tastatura Braille Karsa. <xliff:g id="cancel">%s</xliff:g></string>
   <string name="custom_gesture_no_match">Gesturile nu au corespuns</string>
   <string name="custom_gesture_perform_again">Fă gestul pe care vrei să-l folosești din nou. %s</string>
     <string name="tabletop_port_left_announcement">Modul de masă, port de încărcare în stânga</string>

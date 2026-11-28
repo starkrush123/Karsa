@@ -265,7 +265,7 @@ public class LibLouis implements TranslatorFactory {
         return new LibLouisTranslator(context, codeName, "pa.tbl");
       }
       case "ROMANIAN" -> {
-        return new LibLouisTranslator(context, codeName, "ro-g0-sandfly.utb");
+        return new LibLouisTranslator(context, codeName, "ro-g0-karsa.utb");
       }
       case "ROMANIAN_COMP8" -> {
         return new LibLouisTranslator(context, codeName, "ro.tbl");

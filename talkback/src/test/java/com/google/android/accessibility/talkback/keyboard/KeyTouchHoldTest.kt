@@ -98,7 +98,7 @@ class KeyTouchHoldTest {
         context.getString(R.string.pref_select_keymap_key),
         context.getString(keymap.valueRes),
       )
-      .putString(keymap.sandFlyKeyPref, context.getString(SandFlyKey.RIGHT_SHIFT.valueRes))
+      .putString(keymap.karsaKeyPref, context.getString(KarsaKey.RIGHT_SHIFT.valueRes))
       .commit()
     manager =
       KeyComboManager.create(context).apply {
@@ -121,8 +121,8 @@ class KeyTouchHoldTest {
 
   private fun up(keyCode: Int, metaState: Int = 0) = key(KeyEvent.ACTION_UP, keyCode, metaState)
 
-  /** Presses Right Shift, the SandFly key, + V, holds them for [holdMs], and releases them. */
-  private fun pressSandFlyV(holdMs: Long = 100) {
+  /** Presses Right Shift, the Karsa key, + V, holds them for [holdMs], and releases them. */
+  private fun pressKarsaV(holdMs: Long = 100) {
     assertTrue(down(KeyEvent.KEYCODE_SHIFT_RIGHT, rightShift))
     assertTrue(down(KeyEvent.KEYCODE_V, rightShift))
     time += holdMs
@@ -138,14 +138,14 @@ class KeyTouchHoldTest {
     Commands.keyboardValue(context, TalkBackPhysicalKeyboardShortcut.TOGGLE_KEY_PRACTICE)
 
   private fun latch() {
-    pressSandFlyV()
+    pressKarsaV()
     assertTrue(manager.isTouchHoldLatched)
     assertEquals(listOf("Touch held"), spoken)
     spoken.clear()
   }
 
   @Test
-  fun keyboardPhoneKeymapsHoldATouchWithSandFlyV() {
+  fun keyboardPhoneKeymapsHoldATouchWithKarsaV() {
     for (keymap in listOf(Keymap.KEYBOARD_PHONE, Keymap.KEYBOARD_PHONE_SINGLE_KEYS)) {
       SharedPreferencesUtils.getSharedPreferences(context).edit().clear().commit()
       val model = NewKeyComboModel(context, keymap)
@@ -187,13 +187,13 @@ class KeyTouchHoldTest {
   }
 
   @Test
-  fun releasingTheSandFlyKeyFirstKeepsTheTouchUntilVIsReleased() {
+  fun releasingTheKarsaKeyFirstKeepsTheTouchUntilVIsReleased() {
     start()
     assertTrue(down(KeyEvent.KEYCODE_SHIFT_RIGHT, rightShift))
     assertTrue(down(KeyEvent.KEYCODE_V, rightShift))
     time += 1_000
     assertTrue(up(KeyEvent.KEYCODE_SHIFT_RIGHT))
-    // V repeats without the SandFly key don't reach the app.
+    // V repeats without the Karsa key don't reach the app.
     assertTrue(key(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_V, repeat = 1))
     assertFalse(touches[0].stopped())
     time += 1_000
@@ -281,7 +281,7 @@ class KeyTouchHoldTest {
   }
 
   @Test
-  fun touchLiftsWhenSandFlyIsSuspended() {
+  fun touchLiftsWhenKarsaIsSuspended() {
     start()
     latch()
     manager.onServiceStateChanged(ServiceStateListener.SERVICE_STATE_INACTIVE)
@@ -300,7 +300,7 @@ class KeyTouchHoldTest {
     assertEquals(listOf("Touch lifted"), spoken)
     assertFalse(manager.isTouchHeld)
     // The next press holds a new touch.
-    pressSandFlyV()
+    pressKarsaV()
     assertEquals(2, touches.size)
     assertTrue(manager.isTouchHoldLatched)
   }
@@ -321,11 +321,11 @@ class KeyTouchHoldTest {
   fun withoutAFocusedItemOrSupportNothingIsHeld() {
     start()
     startResult = KeyTouchHold.Start.NO_FOCUS
-    pressSandFlyV()
+    pressKarsaV()
     assertEquals(listOf("No item has focus"), spoken)
     assertFalse(manager.isTouchHeld)
     startResult = KeyTouchHold.Start.UNAVAILABLE
-    pressSandFlyV()
+    pressKarsaV()
     assertEquals(listOf("No item has focus", "Not available"), spoken)
     assertFalse(manager.isTouchHeld)
     assertTrue(touches.isEmpty())

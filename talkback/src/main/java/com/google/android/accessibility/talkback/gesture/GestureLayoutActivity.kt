@@ -26,9 +26,9 @@ import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 
 /**
- * The dialog shown the first time SandFly starts, which chooses the gesture layout: SandFly's
+ * The dialog shown the first time Karsa starts, which chooses the gesture layout: Karsa's
  * gestures or VoiceOver's. BlackBerry's are only in Gestures > Gesture layout, as few people know
- * them. Closing it chooses SandFly's. Then it opens the next screen, the
+ * them. Closing it chooses Karsa's. Then it opens the next screen, the
  * tutorial, which teaches the gestures chosen.
  */
 class GestureLayoutActivity : Activity() {
@@ -39,8 +39,8 @@ class GestureLayoutActivity : Activity() {
     super.onCreate(savedInstanceState)
     setContentView(R.layout.gesture_layout_chooser_dialog)
     setFinishOnTouchOutside(false)
-    findViewById<View>(R.id.sandfly_gestures_button).setOnClickListener {
-      choose(GestureLayout.SANDFLY)
+    findViewById<View>(R.id.karsa_gestures_button).setOnClickListener {
+      choose(GestureLayout.KARSA)
     }
     findViewById<View>(R.id.voiceover_gestures_button).setOnClickListener {
       choose(GestureLayout.VOICEOVER)
@@ -50,7 +50,7 @@ class GestureLayoutActivity : Activity() {
   override fun onDestroy() {
     // Closed with Back or by the system, without a choice.
     if (isFinishing && !chosen) {
-      choose(GestureLayout.SANDFLY)
+      choose(GestureLayout.KARSA)
     }
     super.onDestroy()
   }

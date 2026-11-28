@@ -34,7 +34,7 @@ import com.google.android.accessibility.talkback.Feedback
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.talkback.actor.gemini.AiResultOutput
-import com.google.android.accessibility.talkback.dictation.SandflyDictation
+import com.google.android.accessibility.talkback.dictation.KarsaDictation
 import com.google.android.accessibility.talkback.gesture.OpenAppActions
 import com.google.android.accessibility.talkback.macros.MacroRunner
 import com.google.android.accessibility.talkback.macros.Macros
@@ -520,7 +520,7 @@ object VoicePlanRunner {
         done()
         return
       }
-      if (!confirm || !SandflyDictation.isAvailable) {
+      if (!confirm || !KarsaDictation.isAvailable) {
         next()
         return
       }
@@ -580,7 +580,7 @@ object VoicePlanRunner {
       afterSpeech {
         var answered = false
         val started =
-          SandflyDictation.listen(false) { text ->
+          KarsaDictation.listen(false) { text ->
             if (answered) return@listen
             answered = true
             mainHandler.post { if (active) then(text) }
@@ -651,7 +651,7 @@ object VoicePlanRunner {
       next()
     }
 
-    /** Runs [then] once SandFly has stopped speaking, or after a time limit. */
+    /** Runs [then] once Karsa has stopped speaking, or after a time limit. */
     private fun afterSpeech(then: () -> Unit) {
       val start = SystemClock.uptimeMillis()
       var started = false

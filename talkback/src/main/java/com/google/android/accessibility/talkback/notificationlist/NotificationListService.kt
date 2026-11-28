@@ -133,7 +133,7 @@ class NotificationListService : NotificationListenerService() {
 
   /**
    * Whether the screen-on count counts [notification]: as [isCounted], and not a media player's
-   * while SandFly's notification list leaves them out, so that the count matches the list.
+   * while Karsa's notification list leaves them out, so that the count matches the list.
    */
   private fun countsHere(notification: StatusBarNotification): Boolean =
     isCounted(this, notification) &&
@@ -238,9 +238,9 @@ class NotificationListService : NotificationListenerService() {
     private const val MAX_POSTED_KEYS = 500
 
     /**
-     * Whether the listener is needed: for SandFly's notification list, or to stop reading a
-     * notification that goes away. Only while SandFly is on: a bound listener keeps SandFly's
-     * process running, and with it, the audio and speech engine it held, after SandFly is turned
+     * Whether the listener is needed: for Karsa's notification list, or to stop reading a
+     * notification that goes away. Only while Karsa is on: a bound listener keeps Karsa's
+     * process running, and with it, the audio and speech engine it held, after Karsa is turned
      * off, which can leave another screen reader turned on then silent.
      */
     fun isNeeded(context: Context): Boolean =
@@ -258,7 +258,7 @@ class NotificationListService : NotificationListenerService() {
     /**
      * Whether [notification] is one that the user would count in the shade, as the notification
      * summary reads them: not ongoing, a group summary, One UI's "N more notifications", or one of
-     * SandFly's own without a channel.
+     * Karsa's own without a channel.
      */
     fun isCounted(context: Context, notification: StatusBarNotification): Boolean {
       val flags = notification.notification.flags
@@ -281,19 +281,19 @@ class NotificationListService : NotificationListenerService() {
       instance?.let {
         return it.countedKeys.size
       }
-      if (isAccessGranted(context)) onSandFlyStarted(context)
+      if (isAccessGranted(context)) onKarsaStarted(context)
       return null
     }
 
-    /** Connects the listener when SandFly starts, if it is needed. */
+    /** Connects the listener when Karsa starts, if it is needed. */
     @JvmStatic
-    fun onSandFlyStarted(context: Context) {
+    fun onKarsaStarted(context: Context) {
       if (instance == null && isNeeded(context)) rebind(context)
     }
 
-    /** Disconnects the listener when SandFly stops. */
+    /** Disconnects the listener when Karsa stops. */
     @JvmStatic
-    fun onSandFlyStopped() {
+    fun onKarsaStopped() {
       instance?.unbind()
     }
 
@@ -305,13 +305,13 @@ class NotificationListService : NotificationListenerService() {
       instance?.checkLater() ?: rebind(context)
     }
 
-    /** Whether the user gave SandFly notification access. */
+    /** Whether the user gave Karsa notification access. */
     fun isAccessGranted(context: Context): Boolean = NotificationList.isAccessGranted(context)
 
     /**
      * Asks Android to connect the listener again, after a setting that needs it is turned on.
      * Android ignores that while it takes the listener for connected, as it can after an update
-     * killed SandFly's process twice, so if the listener hasn't connected soon after, it is unbound
+     * killed Karsa's process twice, so if the listener hasn't connected soon after, it is unbound
      * and asked for again.
      */
     fun rebind(context: Context) {

@@ -1,13 +1,13 @@
 ## Macros {#macros}
 
-A macro is a named list of steps that SandFly runs one after another: commands, taps on items, typed text, waits, and steps that check the screen and repeat or skip other steps. Each macro is a command, so a gesture, a keyboard shortcut, a menu item, a voice command or a home screen shortcut can run it.
+A macro is a named list of steps that Karsa runs one after another: commands, taps on items, typed text, waits, and steps that check the screen and repeat or skip other steps. Each macro is a command, so a gesture, a keyboard shortcut, a menu item, a voice command or a home screen shortcut can run it.
 
-You make macros in **Macros** in SandFly settings, by adding steps or by recording what you do. Macros aren't available on watches. For scripts, which can do more than macros, see [](#scripts).
+You make macros in **Macros** in Karsa settings, by adding steps or by recording what you do. Macros aren't available on watches. For scripts, which can do more than macros, see [](#scripts).
 
 ### Make a macro {#macros-add}
 
-1. In SandFly settings, choose **Macros**.
-2. Choose **Add macro** and enter a name. SandFly opens the screen of the new macro.
+1. In Karsa settings, choose **Macros**.
+2. Choose **Add macro** and enter a name. Karsa opens the screen of the new macro.
 3. Choose **Add step**, then the kind of step, and fill in what it does. See [](#macros-steps).
 4. Repeat step 3 for each step.
 5. To try the macro, choose **Run now**.
@@ -31,8 +31,8 @@ Macros are also saved in settings backups. See [](#profiles).
 
 The screen of a macro has:
 
-- **Run now**: runs the macro. When SandFly is off, it shows "SandFly is off".
-- **Add step**: adds a step. Under it, SandFly shows where the step goes: **At the end**, **At the start**, or after a step. A new step goes after the step that you added last, so that steps added after **If** or a repeat go inside its block.
+- **Run now**: runs the macro. When Karsa is off, it shows "Karsa is off".
+- **Add step**: adds a step. Under it, Karsa shows where the step goes: **At the end**, **At the start**, or after a step. A new step goes after the step that you added last, so that steps added after **If** or a repeat go inside its block.
 - **Record steps**: records steps where **Add step** adds them. See [](#macros-record).
 - **Run only when**: a condition that has to be met for the macro to run. **Always** by default. When the condition isn't met, the macro does nothing, and **Run now** says "Macro not run. Run only when: not met". See [](#macros-conditions).
 - **App**: the app the macro runs in, or **All apps**, the default. A macro with an app runs only while that app is in front; elsewhere, **Run now** says "Macro not run. Runs only in" and the name of the app.
@@ -52,12 +52,12 @@ When the blocks of a macro don't match, such as an **If** without **End if**, th
 **Add step** offers these steps:
 
 - **Run command**: runs any command except a macro. Choose a category, then the command.
-- **Tap item**: activates the first item on the screen whose text or description contains a text, ignoring case. An item whose whole text is the text comes first. SandFly waits for the item to appear, 3 seconds by default, set by **Seconds to wait for the item**.
+- **Tap item**: activates the first item on the screen whose text or description contains a text, ignoring case. An item whose whole text is the text comes first. Karsa waits for the item to appear, 3 seconds by default, set by **Seconds to wait for the item**.
 - **Tap at position**: taps the screen at an X and a Y in pixels from the top left. Needs Android 11 or later.
 - **Touch and hold item**: touches the centre of an item for **Seconds to hold**, 1 second by default, then lifts in place or slides up, down, left or right by a distance in dp before it lifts. For buttons that act while they are held, such as the voice message button of a chat app. Needs Android 11 or later.
 - **Focus item**: finds an item as **Tap item** does and moves accessibility focus to it, which reads it.
 - **Speak item**: finds an item as **Tap item** does and reads its name without moving focus.
-- **Long-press or scroll an item**: long-presses, scrolls forward or scrolls backward an item a number of times. For an item that can't do it, SandFly uses the nearest item around it that can, such as a seek bar. A scroll with no item text scrolls the largest list on the screen.
+- **Long-press or scroll an item**: long-presses, scrolls forward or scrolls backward an item a number of times. For an item that can't do it, Karsa uses the nearest item around it that can, such as a seek bar. A scroll with no item text scrolls the largest list on the screen.
 - **Speak text**: reads a text.
 - **Type text**: types a text in the focused edit field, at the cursor. With **Replace text in field**, the text replaces the text of the field.
 - **Open app**: opens an app.
@@ -68,7 +68,7 @@ When the blocks of a macro don't match, such as an **If** without **End if**, th
 - **Repeat**, **Repeat while**, **End repeat** and **Exit loop**: run steps more than once. See [](#macros-repeat).
 - **Stop macro**: stops the macro.
 
-When a step fails, SandFly says "Macro stopped. Failed:" and the step, and the macro stops. When the item of a step isn't found, SandFly says "Macro stopped. Not found:" and the item text. A **Wait until** that runs out of time says "Macro stopped. Timed out:" and the step.
+When a step fails, Karsa says "Macro stopped. Failed:" and the step, and the macro stops. When the item of a step isn't found, Karsa says "Macro stopped. Not found:" and the item text. A **Wait until** that runs out of time says "Macro stopped. Timed out:" and the step.
 
 #### Find items {#macros-find-items}
 
@@ -83,7 +83,7 @@ To see what an item has in each field and which item types it is, use **Inspect 
 
 #### More steps {#macros-more-steps}
 
-- **Play sound**: plays one of the SandFly sounds.
+- **Play sound**: plays one of the Karsa sounds.
 - **Vibrate** and **Play tone**.
 - **Copy text**: copies a text to the clipboard.
 - **Open link**: opens an address.
@@ -91,7 +91,7 @@ To see what an item has in each field and which item types it is, use **Inspect 
 - **Share text**: opens the share screen with a text.
 - **Set volume**: sets the volume of a stream in percent, such as media, ring or accessibility.
 - **Set ringer mode**: normal, vibrate or silent.
-- **Device setting**: changes a control of the SandFly quick settings panel, such as Wi-Fi, the flashlight, Do Not Disturb or brightness: **Turn on**, **Turn off** or **Turn on or off** for a switch; a number, a percent such as 50%, or +1 or -1 for a slider; an option, or next, for a choice. See [](#display).
+- **Device setting**: changes a control of the Karsa quick settings panel, such as Wi-Fi, the flashlight, Do Not Disturb or brightness: **Turn on**, **Turn off** or **Turn on or off** for a switch; a number, a percent such as 50%, or +1 or -1 for a slider; an option, or next, for a choice. See [](#display).
 - **Media key**: **Play or pause**, **Play**, **Pause**, **Next**, **Previous**, **Stop**, **Rewind** or **Fast forward**.
 - **Set timer**: a number of seconds, up to 86,400, with an optional label.
 - **Set alarm**: a time such as 08:30, with an optional label.
@@ -140,7 +140,7 @@ When a condition has tests, **Add test** first asks for **Join with and** or **J
 #### Repeat {#macros-repeat}
 
 - **Repeat**: runs the steps up to **End repeat** a number of times, from 1 to 1,000.
-- **Repeat while**: runs the steps up to **End repeat** while a condition is met, up to 1,000 times in one run of the macro. After 1,000 times, SandFly says "Macro stopped. Repeated 1000 times:" and the step, and the macro stops.
+- **Repeat while**: runs the steps up to **End repeat** while a condition is met, up to 1,000 times in one run of the macro. After 1,000 times, Karsa says "Macro stopped. Repeated 1000 times:" and the step, and the macro stops.
 - **Exit loop**: goes on after the **End repeat** of the repeat that it is in.
 
 **Add step** adds a repeat with its **End repeat**, and the steps that you add next go inside it.
@@ -153,20 +153,20 @@ To scroll a list until an item appears and then open it:
 
 ### Record a macro {#macros-record}
 
-SandFly can record the steps of a macro as you do them in apps.
+Karsa can record the steps of a macro as you do them in apps.
 
 To record a new macro:
 
 1. Go to the screen where the macro starts.
-2. Use the **Record a macro** command, in the **Macros** category. Assign it to a gesture first, or add it to the SandFly menu. See [](#commands-assign) and [](#commands-edit-menu).
-3. SandFly makes a macro named "Recorded" and the date and time, and shows the notification **Recording macro steps**.
+2. Use the **Record a macro** command, in the **Macros** category. Assign it to a gesture first, or add it to the Karsa menu. See [](#commands-assign) and [](#commands-edit-menu).
+3. Karsa makes a macro named "Recorded" and the date and time, and shows the notification **Recording macro steps**.
 4. Do the steps.
-5. To stop, use **Record a macro** again, use **Stop macro**, or open the notification. SandFly opens the macro and lists the recorded steps.
+5. To stop, use **Record a macro** again, use **Stop macro**, or open the notification. Karsa opens the macro and lists the recorded steps.
 6. Choose **Save** to add the steps, **Record again** to start over, or **Cancel**. **Cancel** deletes the macro.
 
-To record steps into an existing macro, choose **Record steps** on its screen. SandFly goes back to the app that was open before settings, or opens the app of the macro, and records. The steps go where **Add step** adds a step.
+To record steps into an existing macro, choose **Record steps** on its screen. Karsa goes back to the app that was open before settings, or opens the app of the macro, and records. The steps go where **Add step** adds a step.
 
-SandFly records presses and long presses on items, by touch or with SandFly, scrolls, typed text, apps opened from the launcher, and the **Back**, **Home**, **Overview**, **Notifications**, **Quick Settings**, **All apps**, **Select all**, **Copy**, **Cut** and **Paste** commands. A notifications, Quick Settings, overview or all apps command used to stop the recording at the end is left out. Text typed in password fields and the screens of SandFly aren't recorded.
+Karsa records presses and long presses on items, by touch or with Karsa, scrolls, typed text, apps opened from the launcher, and the **Back**, **Home**, **Overview**, **Notifications**, **Quick Settings**, **All apps**, **Select all**, **Copy**, **Cut** and **Paste** commands. A notifications, Quick Settings, overview or all apps command used to stop the recording at the end is left out. Text typed in password fields and the screens of Karsa aren't recorded.
 
 The recorded steps also hold what the actions imply:
 
@@ -181,7 +181,7 @@ Recorded steps find items by their whole text, as a regular expression. Edit the
 ### Run a macro {#macros-run}
 
 - A gesture, keyboard shortcut, arrow key or braille cell assigned to it. See [](#commands-assign).
-- A menu item: add the macro to the SandFly menu, a custom menu or a custom reading control from the **Macros** category. See [](#commands).
+- A menu item: add the macro to the Karsa menu, a custom menu or a custom reading control from the **Macros** category. See [](#commands).
 - The **Actions** menu or reading control, with **Show in Actions** on.
 - A home screen shortcut, with **Add to home screen**.
 - A voice command: say the name of the macro, or "run the" name "macro". A custom voice command can run it too. See [](#voice-commands).
@@ -203,4 +203,4 @@ Activate a line to copy its value. **Copy all** copies all the details as text. 
 
 **Copy item details** copies the same details without opening the window, and says "Copied item details". **Copy screen tree** copies all items on the screen as text, one line for each item with its class, ID, role, states and texts, for writing scripts.
 
-**Inspect focused item**, **Copy item details** and **Copy screen tree** can be added to the SandFly menu; they are off by default. To inspect an item, move focus to it, then open the SandFly menu and choose **Inspect focused item**: the window shows the item that had focus before the menu.
+**Inspect focused item**, **Copy item details** and **Copy screen tree** can be added to the Karsa menu; they are off by default. To inspect an item, move focus to it, then open the Karsa menu and choose **Inspect focused item**: the window shows the item that had focus before the menu.

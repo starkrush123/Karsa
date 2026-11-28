@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_gesture_layout">ჟესტების განლაგება</string>
-    <string name="gesture_layout_sandfly">SandFly-ის ჟესტები</string>
+    <string name="gesture_layout_karsa">Karsa-ის ჟესტები</string>
     <string name="gesture_layout_voiceover">VoiceOver-ის ჟესტები</string>
     <string name="gesture_layout_dialog_title">ჟესტების არჩევა</string>
-    <string name="title_pref_handle_two_finger_swipes">ორი თითით გადაფურცვლის დამუშავება SandFly-ში</string>
+    <string name="title_pref_handle_two_finger_swipes">ორი თითით გადაფურცვლის დამუშავება Karsa-ში</string>
     <string name="title_pref_shortcut_4finger_1tap_top">4 თითით შეხება ზედა ნახევარზე</string>
     <string name="title_pref_shortcut_4finger_1tap_bottom">4 თითით შეხება ქვედა ნახევარზე</string>
     <string name="shortcut_speak_position">პოზიციის წარმოთქმა</string>

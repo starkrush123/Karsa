@@ -162,7 +162,7 @@
     <string name="script_builder_speech_find">بدلنے والا متن</string>
     <string name="script_builder_speech_replace_with">اس سے بدلیں</string>
     <string name="script_builder_speech_text">متن</string>
-    <string name="script_builder_speech_text_help">{text} وہ ہے جو SandFly کہتا۔</string>
+    <string name="script_builder_speech_text_help">{text} وہ ہے جو Karsa کہتا۔</string>
     <string name="script_builder_when_app_leave">جب ایپ بند ہو</string>
     <string name="script_builder_when_text_change">جب متن تبدیل ہو</string>
     <string name="script_builder_when_content_change">جب اسکرین تبدیل ہو</string>
@@ -182,7 +182,7 @@
     <string name="script_builder_time">وقت</string>
     <string name="script_builder_time_error">08:30 جیسا وقت درج کریں</string>
     <string name="script_builder_command_defaults">شیئر کرنے پر ڈیفالٹ</string>
-    <string name="script_builder_command_menu">SandFly مینو میں</string>
+    <string name="script_builder_command_menu">Karsa مینو میں</string>
     <string name="script_builder_command_control">ریڈنگ کنٹرول کے طور پر</string>
     <string name="script_builder_command_gesture">اشارہ</string>
     <string name="script_builder_command_keys">کیز</string>
@@ -219,7 +219,7 @@
         <item quantity="other">%1$d سطحوں تک</item>
     </plurals>
     <string name="script_builder_change_speech">اسپیچ تبدیل کریں</string>
-    <string name="script_builder_change_speech_summary">آئٹم کے لیے SandFly جو کہتا ہے اسے ہٹائیں، بدلیں یا اس کی ترتیب بدلیں</string>
+    <string name="script_builder_change_speech_summary">آئٹم کے لیے Karsa جو کہتا ہے اسے ہٹائیں، بدلیں یا اس کی ترتیب بدلیں</string>
     <string name="script_builder_edits">ترامیم</string>
     <string name="script_builder_add_edit">ترمیم شامل کریں</string>
     <string name="script_builder_edit_remove">متن ہٹائیں</string>
@@ -272,9 +272,9 @@
     <string name="script_builder_read_place">اس میں آئٹم %1$s</string>
     <string name="script_builder_read_text_before">اس سے پہلے کا متن</string>
     <string name="script_builder_read_above">خالی ہونے پر، اوپر والا آئٹم استعمال کریں</string>
-    <string name="script_ai_build">SandFly Pro کے ساتھ اسکرپٹ بنائیں</string>
-    <string name="script_ai_change">SandFly Pro کے ساتھ تبدیل کریں</string>
-    <string name="script_ai_review">SandFly Pro کا لکھا ہوا</string>
+    <string name="script_ai_build">Karsa Pro کے ساتھ اسکرپٹ بنائیں</string>
+    <string name="script_ai_change">Karsa Pro کے ساتھ تبدیل کریں</string>
+    <string name="script_ai_review">Karsa Pro کا لکھا ہوا</string>
     <string name="script_ai_held">قبول کرنے تک اجازت نہیں: %1$s</string>
     <string name="script_ai_accept">قبول کریں</string>
     <string name="script_ai_ask_changes">تبدیلیوں کی درخواست کریں</string>

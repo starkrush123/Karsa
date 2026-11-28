@@ -202,7 +202,7 @@ class VolumeKeyPresses(private val timer: Timer, private val callbacks: Callback
       return keyCode == key && held
     }
     if (key == keyCode && held) {
-      // The release went elsewhere, such as to Pause SandFly.
+      // The release went elsewhere, such as to Pause Karsa.
       cancel()
     }
     if (key != 0) {
@@ -224,7 +224,7 @@ class VolumeKeyPresses(private val timer: Timer, private val callbacks: Callback
         return false
       }
       if (held) {
-        // The release of the long press went elsewhere, such as to Pause SandFly.
+        // The release of the long press went elsewhere, such as to Pause Karsa.
         cancel()
       } else {
         finishPresses()
@@ -432,7 +432,7 @@ class VolumeKeyPresses(private val timer: Timer, private val callbacks: Callback
 
     /**
      * Whether the audio [usages] playing and the audio [mode] make up an app call: audio with the
-     * voice communication usage plays. When SandFly's own speech and sounds have that usage, its
+     * voice communication usage plays. When Karsa's own speech and sounds have that usage, its
      * players can't be told apart from an app's, and the audio mode of an app call counts instead.
      */
     @JvmStatic

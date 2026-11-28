@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Revizuiește sfârșitul rândului</string>
     <string name="keycombo_menu_review_click">Dă clic la cursorul de revizuire</string>
     <string name="keycombo_menu_review_long_click">Dă un clic lung la cursorul de revizuire</string>
-    <string name="keycombo_menu_review_move_to_focus">Mută cursorul de revizuire la focalizarea SandFly</string>
-    <string name="keycombo_menu_focus_review_cursor">Mută focalizarea SandFly la cursorul de revizuire</string>
+    <string name="keycombo_menu_review_move_to_focus">Mută cursorul de revizuire la focalizarea Karsa</string>
+    <string name="keycombo_menu_focus_review_cursor">Mută focalizarea Karsa la cursorul de revizuire</string>
     <string name="keycombo_menu_review_cursor_on">Activează cursorul de revizuire</string>
     <string name="keycombo_menu_review_cursor_off">Dezactivează cursorul de revizuire</string>
     <string name="keycombo_menu_recognize_screen_text">Recunoaște textul de pe ecran</string>
@@ -46,7 +46,7 @@
     <string name="object_navigation_no_next">Niciun obiect următor</string>
     <string name="object_navigation_no_previous">Niciun obiect anterior</string>
     <string name="no_focusable_item">Niciun element focalizabil</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">Transmite acestei aplicații tastele fără tasta SandFly</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Transmite acestei aplicații tastele fără tasta Karsa</string>
     <string name="pass_keys_to_app_on">Tastele se transmit către %1$s</string>
     <string name="pass_keys_to_app_off">Tastele nu se transmit către %1$s</string>
     <plurals name="object_navigation_group">
@@ -54,7 +54,7 @@
         <item quantity="few">Grup, %d elemente</item>
         <item quantity="other">Grup, %d de elemente</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">Activează sau dezactivează intrarea de la tastatură SandFly</string>
-    <string name="keyboard_input_off">Intrarea de la tastatură SandFly dezactivată</string>
-    <string name="keyboard_input_on">Intrarea de la tastatură SandFly activată</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Activează sau dezactivează intrarea de la tastatură Karsa</string>
+    <string name="keyboard_input_off">Intrarea de la tastatură Karsa dezactivată</string>
+    <string name="keyboard_input_on">Intrarea de la tastatură Karsa activată</string>
 </resources>

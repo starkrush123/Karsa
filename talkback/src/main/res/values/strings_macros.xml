@@ -279,7 +279,7 @@
     <string name="macro_slide_distance">Distance in dp</string>
     <!-- Kind of macro step: opens the list of steps that act outside the screen, such as Play sound or Open link. [CHAR LIMIT=40] -->
     <string name="macro_step_more">More steps</string>
-    <!-- Macro step that plays one of SandFly's sounds. [CHAR LIMIT=40] -->
+    <!-- Macro step that plays one of Karsa's sounds. [CHAR LIMIT=40] -->
     <string name="macro_do_play_sound">Play sound</string>
     <!-- Macro step that vibrates for a number of milliseconds. [CHAR LIMIT=40] -->
     <string name="macro_do_vibrate">Vibrate</string>

@@ -112,7 +112,7 @@ class MlKitTranslation : OnDeviceTranslation {
     downloading[language]?.let { SystemClock.elapsedRealtime() - it < STALLED_AFTER_MS } == true
 
   /**
-   * Removes SandFly's unfinished entries from Android's download manager, which only ML Kit uses.
+   * Removes Karsa's unfinished entries from Android's download manager, which only ML Kit uses.
    * ML Kit waits on an existing entry for a model instead of adding a new one, so a stalled entry
    * would stall every retry.
    */

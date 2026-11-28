@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Коснитесь <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g>. Ставьте пальцы одновременно и отрывайте одновременно, быстро, без скольжения.</string>
     <string name="gesture_trainer_how_taps_quick">Касайтесь быстро и в одном месте: следующее касание должно быть не позже чем через <xliff:g id="gap">%1$d</xliff:g> мс после предыдущего.</string>
     <string name="gesture_trainer_how_hold">Одновременно коснитесь экрана <xliff:g id="fingers">%1$s</xliff:g> и держите пальцы неподвижно, без скольжения, не менее <xliff:g id="hold">%2$d</xliff:g> мс.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Если не назначена другая команда, этот жест выключает SandFly. В тренажёре он ничего не выполняет.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Если не назначена другая команда, этот жест выключает Karsa. В тренажёре он ничего не выполняет.</string>
     <string name="gesture_trainer_how_taps_hold">Коснитесь <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g>, а при последнем касании оставьте пальцы на экране неподвижно не менее <xliff:g id="hold">%3$d</xliff:g> мс.</string>
     <string name="gesture_trainer_how_three_finger_hand">Используйте большой, указательный и средний пальцы.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Поставьте указательный и средний пальцы рядом, а большой и безымянный — в нескольких сантиметрах от них с обеих сторон. Затем сведите все четыре кончика пальцев в одну точку.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Встряхивания слабые. Большее значение параметра «<xliff:g id="setting">%1$s</xliff:g>» распознаёт более слабые встряхивания, но может принимать переноску телефона за встряхивание.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Второй свайп начинается поздно. Большее значение параметра «<xliff:g id="setting">%1$s</xliff:g>» допускает более поздний второй свайп, но одиночный свайп тогда дольше ждёт перед выполнением.</string>
     <string name="gesture_trainer_scrub_two_finger_on">Параметр «<xliff:g id="setting">%1$s</xliff:g>» включён.</string>
-    <string name="gesture_trainer_scrub_two_finger_off">Параметр «<xliff:g id="setting">%1$s</xliff:g>» выключен: свайпы двумя пальцами прокручивают приложение, и потирание тоже в основном прокручивает. Когда параметр включён, свайпы двумя пальцами выполняют команды SandFly вместо прокрутки.</string>
+    <string name="gesture_trainer_scrub_two_finger_off">Параметр «<xliff:g id="setting">%1$s</xliff:g>» выключен: свайпы двумя пальцами прокручивают приложение, и потирание тоже в основном прокручивает. Когда параметр включён, свайпы двумя пальцами выполняют команды Karsa вместо прокрутки.</string>
     <string name="gesture_trainer_measure_first_stroke">первый свайп <xliff:g id="ms">%1$d</xliff:g> мс</string>
     <string name="gesture_trainer_measure_second_stroke">второй свайп <xliff:g id="ms">%1$d</xliff:g> мс</string>
     <string name="gesture_trainer_measure_whole_gesture">весь жест <xliff:g id="ms">%1$d</xliff:g> мс</string>

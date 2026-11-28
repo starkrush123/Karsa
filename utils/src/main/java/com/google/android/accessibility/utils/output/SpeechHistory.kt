@@ -21,12 +21,12 @@ import androidx.annotation.VisibleForTesting
 import com.google.android.accessibility.utils.SpannableUtils
 
 /**
- * The texts SandFly spoke lately, for the speech history. Kept in memory only, never written to
- * storage or logs, and cleared when SandFly stops. Holds at most [MAX] texts of at most
- * [MAX_LENGTH] characters each. Speech is recorded only while SandFly runs, and not while a
+ * The texts Karsa spoke lately, for the speech history. Kept in memory only, never written to
+ * storage or logs, and cleared when Karsa stops. Holds at most [MAX] texts of at most
+ * [MAX_LENGTH] characters each. Speech is recorded only while Karsa runs, and not while a
  * password field has accessibility focus or input focus.
  *
- * Which focus is on a password field is kept from the focus events and from the nodes SandFly
+ * Which focus is on a password field is kept from the focus events and from the nodes Karsa
  * speaks before their focus events arrive, so that recording asks the app nothing. Where it is not
  * known, such as after a focus action that failed, speech is not recorded until focus moves.
  */
@@ -36,7 +36,7 @@ object SpeechHistory {
 
   private val texts = ArrayDeque<String>()
 
-  /** Set while SandFly runs. */
+  /** Set while Karsa runs. */
   @Volatile private var running = false
 
   /** Whether accessibility focus is, or may be, on a password field. */
@@ -46,7 +46,7 @@ object SpeechHistory {
   @Volatile private var inputFocusPassword = false
 
   /**
-   * When SandFly last set accessibility focus, in uptime. Focus events sent before it are of an
+   * When Karsa last set accessibility focus, in uptime. Focus events sent before it are of an
    * earlier focus, and don't say the focus left a password field.
    */
   @Volatile private var earlyFocusTime = 0L
@@ -54,14 +54,14 @@ object SpeechHistory {
   /** True while the speech history is on screen, so that reading it doesn't fill it. */
   @Volatile private var paused = false
 
-  /** Starts recording speech, when SandFly starts. */
+  /** Starts recording speech, when Karsa starts. */
   @JvmStatic
   fun start() {
     resetFocus()
     running = true
   }
 
-  /** Stops recording speech and clears the history, when SandFly stops. */
+  /** Stops recording speech and clears the history, when Karsa stops. */
   @JvmStatic
   fun stop() {
     running = false
@@ -104,7 +104,7 @@ object SpeechHistory {
   }
 
   /**
-   * Notes that SandFly sets accessibility focus on a node, a password field when [password], which
+   * Notes that Karsa sets accessibility focus on a node, a password field when [password], which
    * may be spoken before the app's focus event for it arrives. [time] is when the focus action
    * started, or now when the speech comes before the action, in uptime.
    */

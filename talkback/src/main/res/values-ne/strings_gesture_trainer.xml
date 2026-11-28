@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> ट्याप गर्नुहोस्। औँलाहरू एकैसाथ राख्नुहोस् र एकैसाथ, छिटो, नसारीकन उठाउनुहोस्।</string>
     <string name="gesture_trainer_how_taps_quick">ट्यापहरू छिटो र एउटै ठाउँमा गर्नुहोस्: अर्को ट्याप अघिल्लोको <xliff:g id="gap">%1$d</xliff:g> मिलिसेकेन्डभित्र आउनुपर्छ।</string>
     <string name="gesture_trainer_how_hold"><xliff:g id="fingers">%1$s</xliff:g> एकैसाथ स्क्रिन छुनुहोस् र नसारीकन कम्तीमा <xliff:g id="hold">%2$d</xliff:g> मिलिसेकेन्डसम्म स्थिर राख्नुहोस्।</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">अरू कुनै आदेश तोकिएको छैन भने यो जेस्चरले SandFly अफ गर्छ। प्रशिक्षकमा यसले केही पनि चलाउँदैन।</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">अरू कुनै आदेश तोकिएको छैन भने यो जेस्चरले Karsa अफ गर्छ। प्रशिक्षकमा यसले केही पनि चलाउँदैन।</string>
     <string name="gesture_trainer_how_taps_hold"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> ट्याप गर्नुहोस् र अन्तिम ट्यापमा औँलाहरू कम्तीमा <xliff:g id="hold">%3$d</xliff:g> मिलिसेकेन्डसम्म स्क्रिनमा स्थिर छोड्नुहोस्।</string>
     <string name="gesture_trainer_how_three_finger_hand">बुढी औँला, चोर औँला र माझी औँला प्रयोग गर्नुहोस्।</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">चोर औँला र माझी औँला एकअर्काको छेउमा राख्नुहोस्, र बुढी औँला र साहिँली औँला दुवैतिर केही सेन्टिमिटर टाढा। त्यसपछि चारै औँलाका टुप्पा एउटै बिन्दुमा ल्याउनुहोस्।</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">हल्लाइहरू हल्का छन्। उच्च <xliff:g id="setting">%1$s</xliff:g> ले हल्का हल्लाइहरू पत्ता लगाउँछ, र फोन बोकेर हिँड्दा पनि हल्लाइको रूपमा पत्ता लगाउन सक्छ।</string>
     <string name="gesture_trainer_advice_two_stroke_time">दोस्रो स्वाइप ढिलो सुरु हुन्छ। लामो <xliff:g id="setting">%1$s</xliff:g> ले ढिलो दोस्रो स्वाइप अनुमति दिन्छ, र त्यसपछि एकल स्वाइप चल्नुअघि लामो समय पर्खन्छ।</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> अन छ।</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> अफ छ: दुई औँलाका स्वाइपहरूले एप स्क्रोल गर्छन्, र स्क्रबले पनि प्रायः स्क्रोल गर्छ। सेटिङ अन हुँदा, दुई औँलाका स्वाइपहरूले स्क्रोल गर्नुको सट्टा SandFly आदेशहरू चलाउँछन्।</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> अफ छ: दुई औँलाका स्वाइपहरूले एप स्क्रोल गर्छन्, र स्क्रबले पनि प्रायः स्क्रोल गर्छ। सेटिङ अन हुँदा, दुई औँलाका स्वाइपहरूले स्क्रोल गर्नुको सट्टा Karsa आदेशहरू चलाउँछन्।</string>
     <string name="gesture_trainer_measure_first_stroke">पहिलो स्वाइप <xliff:g id="ms">%1$d</xliff:g> मिलिसेकेन्ड</string>
     <string name="gesture_trainer_measure_second_stroke">दोस्रो स्वाइप <xliff:g id="ms">%1$d</xliff:g> मिलिसेकेन्ड</string>
     <string name="gesture_trainer_measure_whole_gesture">पूरै जेस्चर <xliff:g id="ms">%1$d</xliff:g> मिलिसेकेन्ड</string>

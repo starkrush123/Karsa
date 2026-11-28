@@ -37,7 +37,7 @@
     <string name="notification_private_format_message">Siges i stedet for indholdet af en privat notifikation. Pladsholdere: {app}, {category} og {time}.</string>
     <string name="notification_category_voice">Stemme</string>
     <string name="notification_voice_title">Stemme</string>
-    <string name="notification_voice_sandfly">SandFlys stemme</string>
+    <string name="notification_voice_karsa">Karsas stemme</string>
     <string name="notification_detect_language_title">Opdag sprog</string>
     <string name="notification_detect_language_summary">Læser hver notifikation op på det sprog, den er skrevet på. Kræver “Skift sprog automatisk” under Tale.</string>
     <string name="notification_sound_before_title">Lyd før notifikationer</string>
@@ -117,7 +117,7 @@
     <string name="notification_summary_newest_first_title">Nyeste først</string>
     <string name="notification_summary_name_title">Dit navn</string>
     <string name="notification_summary_gap_title">Pause mellem notifikationer</string>
-    <string name="notification_summary_needs_sandfly">Slå SandFly til for at læse notifikationer</string>
+    <string name="notification_summary_needs_karsa">Slå Karsa til for at læse notifikationer</string>
     <string name="notification_summary_no_access">Adgang til notifikationer er deaktiveret</string>
     <string name="notification_summary_morning">Godmorgen.</string>
     <string name="notification_summary_afternoon">God eftermiddag.</string>
@@ -199,7 +199,7 @@
     <string name="notification_outcome_busy">Ikke læst: en anden notifikation blev læst</string>
     <string name="notification_outcome_call">Meddelt som et indgående telefonopkald</string>
     <string name="notification_outcome_waiting">Venter på at blive læst</string>
-    <string name="notification_outcome_sandfly_voice">Læst med SandFlys stemme: stemmeprofilen fejlede</string>
+    <string name="notification_outcome_karsa_voice">Læst med Karsas stemme: stemmeprofilen fejlede</string>
     <string name="notification_outcome_silenced">Ikke læst: tale slået fra</string>
     <string name="notification_outcome_cancelled">Ikke læst: stoppet før start</string>
     <string name="notification_outcome_too_many">Ikke læst: for mange notifikationer venter</string>
@@ -251,7 +251,7 @@
     <string name="notification_time_end">Indtil</string>
     <string name="notification_time_days">Dage</string>
     <string name="notification_time_range"><xliff:g id="start" example="22:00">%1$s</xliff:g> til <xliff:g id="end" example="07:00">%2$s</xliff:g></string>
-    <string name="notification_permission_needed">SandFly skal bruge den tilladelse til denne betingelse</string>
+    <string name="notification_permission_needed">Karsa skal bruge den tilladelse til denne betingelse</string>
     <string name="notification_cond_bluetooth"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g> er tilsluttet</string>
     <string name="notification_cond_bluetooth_not"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g> er ikke tilsluttet</string>
     <string name="notification_cond_bluetooth_any">En Bluetooth-lydenhed er tilsluttet</string>
@@ -296,13 +296,13 @@
     <string name="notification_action_always_read">læs også i stille timer og andre tidspunkter, hvor notifikationer ikke læses</string>
     <string name="notification_action_voice">læs med en stemmeprofil</string>
     <string name="notification_action_voice_value">læs med <xliff:g id="profile" example="DECtalk">%1$s</xliff:g></string>
-    <string name="notification_action_voice_sandfly">læs med SandFlys stemme</string>
+    <string name="notification_action_voice_karsa">læs med Karsas stemme</string>
     <string name="notification_voice_removed">Fjernet stemmeprofil</string>
     <string name="notification_action_format_value">brug taleformatet <xliff:g id="format" example="{app}: {title}">%1$s</xliff:g></string>
     <string name="notification_action_max_words_value">læs op til <xliff:g id="words" example="10 words">%1$s</xliff:g></string>
     <string name="notification_off">Fra</string>
     <string name="notification_on">Til</string>
-    <string name="notification_never_again">Indtil SandFly genstarter</string>
+    <string name="notification_never_again">Indtil Karsa genstarter</string>
     <string name="notification_percent"><xliff:g id="percent" example="100">%1$d</xliff:g>%%</string>
     <string name="notification_speech_tile_label">Læsning af notifikationer højt</string>
     <string name="notification_speech_now_on">Højtlæsning af notifikationer aktiveret</string>
@@ -313,8 +313,8 @@
     <string name="shortcut_read_last_notification">Læs den sidste notifikation igen</string>
     <string name="shortcut_stop_notification">Stop oplæsningen af notifikationen</string>
     <string name="notification_test_posting">En testnotifikation vises om 5 sekunder</string>
-    <string name="notification_test_not_allowed">Tillad først SandFly at vise notifikationer</string>
-    <string name="notification_test_content_title">SandFly-test</string>
+    <string name="notification_test_not_allowed">Tillad først Karsa at vise notifikationer</string>
+    <string name="notification_test_content_title">Karsa-test</string>
     <string name="notification_test_content_text">Dette er en testnotifikation, der læses op med dine notifikationsindstillinger. 123456</string>
     <string name="notification_automation_on">Slå oplæsning af notifikationer til</string>
     <string name="notification_automation_off">Slå oplæsning af notifikationer fra</string>
@@ -398,5 +398,5 @@
         <item quantity="one"><xliff:g id="percent" example="76">%d</xliff:g> procent</item>
         <item quantity="other"><xliff:g id="percent" example="76">%d</xliff:g> procent</item>
     </plurals>
-    <string name="notification_over_other_voice_title">Læs oven i SandFlys tale med en anden stemme</string>
+    <string name="notification_over_other_voice_title">Læs oven i Karsas tale med en anden stemme</string>
 </resources>

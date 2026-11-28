@@ -91,14 +91,14 @@ class VolumeChangeFilterTest {
   }
 
   @Test
-  fun aChangeRightAfterSandFlysOwnChangeIsOwn() {
+  fun aChangeRightAfterKarsasOwnChangeIsOwn() {
     filter.noteOwnChange(1_000)
     assertEquals(Kind.OWN, filter.classify(STREAM_MUSIC, 6, 5, 1_100))
     assertEquals(Kind.OWN, filter.classify(STREAM_MUSIC, 6, 5, 1_150))
   }
 
   @Test
-  fun sandFlysOwnChangeCoversAStreamReportedUnderAnotherName() {
+  fun karsasOwnChangeCoversAStreamReportedUnderAnotherName() {
     filter.noteOwnChange(1_000)
     assertEquals(Kind.OWN, filter.classify(STREAM_RING, 6, 5, 1_100))
   }
@@ -115,7 +115,7 @@ class VolumeChangeFilterTest {
   }
 
   @Test
-  fun aChangeLaterThanSandFlysOwnChangeIsAStep() {
+  fun aChangeLaterThanKarsasOwnChangeIsAStep() {
     filter.noteOwnChange(1_000)
     assertEquals(Kind.STEP, filter.classify(STREAM_MUSIC, 6, 5, 1_600))
   }
@@ -223,7 +223,7 @@ class VolumeChangeFilterTest {
         true,
       )
     )
-    // A podcast app's speech counts when SandFly plays nothing at the media volume.
+    // A podcast app's speech counts when Karsa plays nothing at the media volume.
     assertTrue(isMediaPlaying(listOf(USAGE_MEDIA), listOf(CONTENT_TYPE_SPEECH), false))
   }
 

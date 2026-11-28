@@ -41,7 +41,7 @@ import com.google.android.accessibility.utils.output.SpeechController.SpeakOptio
  * app that the sequence hasn't opened comes to the front, and the next step starts a new one from
  * the app on screen.
  *
- * The tasks are read and opened through Shizuku, as for SandFly's overview. Without it, Older app
+ * The tasks are read and opened through Shizuku, as for Karsa's overview. Without it, Older app
  * does what Previous app does, and Newer app says that the recent apps are unavailable.
  *
  * Runs on the main thread.
@@ -122,7 +122,7 @@ object RecentAppSteps {
     RecentTasks.load(service) { result ->
       if (current != sequence) return@load
       when {
-        // SandFly was turned off or suspended while the tasks were read.
+        // Karsa was turned off or suspended while the tasks were read.
         TalkBackService.getInstance() == null || !TalkBackService.isServiceActive() -> end()
         isLocked(service) -> end()
         SystemClock.uptimeMillis() - readSince > PreviousApp.READ_LIMIT_MS -> {
@@ -189,7 +189,7 @@ object RecentAppSteps {
     handler.postDelayed(endSequence, SEQUENCE_MS)
   }
 
-  /** Ends the sequence, as when SandFly is turned off, so that a read under way opens no task. */
+  /** Ends the sequence, as when Karsa is turned off, so that a read under way opens no task. */
   @JvmStatic
   fun stop() {
     end()

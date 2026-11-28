@@ -8,7 +8,7 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils
 
 /**
  * Turns Android's screen magnification on or off, at the scale set in Android's magnification
- * settings. SandFly's magnification feedback says the change.
+ * settings. Karsa's magnification feedback says the change.
  */
 object MagnificationToggle {
 

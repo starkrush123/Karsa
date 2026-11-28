@@ -54,7 +54,7 @@ class GeminiFailure(
     BUSY,
     /** Anything else. */
     OTHER,
-    /** A message written for the user, said as it is, such as why SandFly Pro can't be used. */
+    /** A message written for the user, said as it is, such as why Karsa Pro can't be used. */
     SPOKEN,
   }
 

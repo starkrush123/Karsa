@@ -37,7 +37,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.util.ReflectionHelpers
 
-/** Browse mode in the keyboard phone single-key keymap: the SandFly keymap's letters. */
+/** Browse mode in the keyboard phone single-key keymap: the Karsa keymap's letters. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class KeyboardPhoneBrowseModeTest {
@@ -77,7 +77,7 @@ class KeyboardPhoneBrowseModeTest {
     TutorialHooks.listener = null
   }
 
-  private fun start(sandFlyKey: SandFlyKey = SandFlyKey.RIGHT_SHIFT) {
+  private fun start(karsaKey: KarsaKey = KarsaKey.RIGHT_SHIFT) {
     val keymap = Keymap.KEYBOARD_PHONE_SINGLE_KEYS
     SharedPreferencesUtils.getSharedPreferences(context)
       .edit()
@@ -85,7 +85,7 @@ class KeyboardPhoneBrowseModeTest {
         context.getString(R.string.pref_select_keymap_key),
         context.getString(keymap.valueRes),
       )
-      .putString(keymap.sandFlyKeyPref, context.getString(sandFlyKey.valueRes))
+      .putString(keymap.karsaKeyPref, context.getString(karsaKey.valueRes))
       .commit()
     manager =
       KeyComboManager.create(context).apply {
@@ -110,8 +110,8 @@ class KeyboardPhoneBrowseModeTest {
     return taken
   }
 
-  /** Presses [keyCode] with the SandFly key, Right Shift, held down. */
-  private fun pressWithSandFlyKey(keyCode: Int) {
+  /** Presses [keyCode] with the Karsa key, Right Shift, held down. */
+  private fun pressWithKarsaKey(keyCode: Int) {
     key(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_SHIFT_RIGHT, rightShift)
     key(KeyEvent.ACTION_DOWN, keyCode, rightShift)
     key(KeyEvent.ACTION_UP, keyCode, rightShift)
@@ -142,7 +142,7 @@ class KeyboardPhoneBrowseModeTest {
   }
 
   @Test
-  fun lettersInBrowseModeMoveAsInTheSandFlyKeymap() {
+  fun lettersInBrowseModeMoveAsInTheKarsaKeymap() {
     start()
     browseMode(true)
     press(KeyEvent.KEYCODE_B)
@@ -153,7 +153,7 @@ class KeyboardPhoneBrowseModeTest {
     assertEquals(value(Key.NAVIGATE_NEXT_COMBOBOX), last())
     press(KeyEvent.KEYCODE_T)
     assertEquals(value(Key.NAVIGATE_NEXT_TABLE), last())
-    // K is the link key, as in the SandFly keymap, and U the unvisited link key.
+    // K is the link key, as in the Karsa keymap, and U the unvisited link key.
     press(KeyEvent.KEYCODE_K)
     assertEquals(value(Key.NAVIGATE_NEXT_LINK), last())
     press(KeyEvent.KEYCODE_U)
@@ -168,22 +168,22 @@ class KeyboardPhoneBrowseModeTest {
   }
 
   @Test
-  fun sandFlyKeyWithALetterInBrowseModeRunsItsShortcutOutsideBrowseMode() {
+  fun karsaKeyWithALetterInBrowseModeRunsItsShortcutOutsideBrowseMode() {
     start()
     browseMode(true)
-    pressWithSandFlyKey(KeyEvent.KEYCODE_B)
+    pressWithKarsaKey(KeyEvent.KEYCODE_B)
     assertEquals(value(Key.NAVIGATE_LAST), last())
-    pressWithSandFlyKey(KeyEvent.KEYCODE_U)
+    pressWithKarsaKey(KeyEvent.KEYCODE_U)
     assertEquals(value(Key.NAVIGATE_NEXT_LINK), last())
-    pressWithSandFlyKey(KeyEvent.KEYCODE_K)
+    pressWithKarsaKey(KeyEvent.KEYCODE_K)
     assertEquals(value(Key.ADJUST_READING_MENU_DOWN), last())
-    // A SandFly key shortcut of its own stays.
-    pressWithSandFlyKey(KeyEvent.KEYCODE_V)
+    // A Karsa key shortcut of its own stays.
+    pressWithKarsaKey(KeyEvent.KEYCODE_V)
     assertEquals(value(Key.TOUCH_HOLD_FOCUS), last())
   }
 
   @Test
-  fun sandFlyKeyPressedTwiceTurnsBrowseModeOnOrOff() {
+  fun karsaKeyPressedTwiceTurnsBrowseModeOnOrOff() {
     start()
     key(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_SHIFT_RIGHT, rightShift)
     key(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_SHIFT_RIGHT)
@@ -193,11 +193,11 @@ class KeyboardPhoneBrowseModeTest {
   }
 
   @Test
-  fun withAltAsTheSandFlyKeyAltTwiceStaysPlayOrPause() {
+  fun withAltAsTheKarsaKeyAltTwiceStaysPlayOrPause() {
     val keymap = Keymap.KEYBOARD_PHONE_SINGLE_KEYS
     SharedPreferencesUtils.getSharedPreferences(context)
       .edit()
-      .putString(keymap.sandFlyKeyPref, context.getString(SandFlyKey.ALT.valueRes))
+      .putString(keymap.karsaKeyPref, context.getString(KarsaKey.ALT.valueRes))
       .commit()
     val model = NewKeyComboModel(context, keymap)
     assertEquals(
@@ -221,7 +221,7 @@ class KeyboardPhoneBrowseModeTest {
     assertTrue(button.isInBrowseMode)
     assertEquals("B in browse mode", KeyText.of(button))
     assertEquals(button, KeyText.parse("B in browse mode"))
-    assertEquals(null, KeyText.parse("SandFly+B in browse mode"))
+    assertEquals(null, KeyText.parse("Karsa+B in browse mode"))
   }
 
   @Test
@@ -229,7 +229,7 @@ class KeyboardPhoneBrowseModeTest {
     val b = KeyCombo(0, 0, KeyEvent.KEYCODE_B, false).withInBrowseMode(true)
     assertTrue(NewKeyComboModel(context, Keymap.KEYBOARD_PHONE_SINGLE_KEYS).isEligibleKeyCombo(b))
     assertTrue(NewKeyComboModel(context, Keymap.KEYBOARD_PHONE).isEligibleKeyCombo(b))
-    assertFalse(NewKeyComboModel(context, Keymap.SANDFLY).isEligibleKeyCombo(b))
+    assertFalse(NewKeyComboModel(context, Keymap.KARSA).isEligibleKeyCombo(b))
     assertFalse(
       NewKeyComboModel(context, Keymap.KEYBOARD_PHONE_SINGLE_KEYS)
         .isEligibleKeyCombo(KeyCombo(0, 0, KeyEvent.KEYCODE_B, true).withInBrowseMode(true))
@@ -241,7 +241,7 @@ class KeyboardPhoneBrowseModeTest {
     val keymap = Keymap.KEYBOARD_PHONE_SINGLE_KEYS
     SharedPreferencesUtils.getSharedPreferences(context)
       .edit()
-      .putString(keymap.sandFlyKeyPref, context.getString(SandFlyKey.SYM.valueRes))
+      .putString(keymap.karsaKeyPref, context.getString(KarsaKey.SYM.valueRes))
       .putInt(keymap.persisterPrefix + "_defaults_version", 6)
       .commit()
     val persister = KeyComboPersister(context, keymap.persisterPrefix)

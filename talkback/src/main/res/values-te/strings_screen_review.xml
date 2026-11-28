@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">లైన్ ముగింపును సమీక్షించు</string>
     <string name="keycombo_menu_review_click">రివ్యూ కర్సర్ వద్ద క్లిక్ చేయి</string>
     <string name="keycombo_menu_review_long_click">రివ్యూ కర్సర్ వద్ద ఎక్కువ సేపు క్లిక్ చేయి</string>
-    <string name="keycombo_menu_review_move_to_focus">రివ్యూ కర్సర్‌ను SandFly ఫోకస్‌కు తరలించు</string>
-    <string name="keycombo_menu_focus_review_cursor">SandFly ఫోకస్‌ను రివ్యూ కర్సర్‌కు తరలించు</string>
+    <string name="keycombo_menu_review_move_to_focus">రివ్యూ కర్సర్‌ను Karsa ఫోకస్‌కు తరలించు</string>
+    <string name="keycombo_menu_focus_review_cursor">Karsa ఫోకస్‌ను రివ్యూ కర్సర్‌కు తరలించు</string>
     <string name="keycombo_menu_review_cursor_on">రివ్యూ కర్సర్‌ను ఆన్ చేయి</string>
     <string name="keycombo_menu_review_cursor_off">రివ్యూ కర్సర్‌ను ఆఫ్ చేయి</string>
     <string name="keycombo_menu_recognize_screen_text">స్క్రీన్‌పై టెక్స్ట్‌ను గుర్తించు</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">తర్వాతి ఆబ్జెక్ట్ లేదు</string>
     <string name="object_navigation_no_previous">మునుపటి ఆబ్జెక్ట్ లేదు</string>
     <string name="no_focusable_item">ఫోకస్ చేయగల ఐటెమ్ లేదు</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">SandFly కీ లేకుండా నొక్కిన కీలను ఈ యాప్‌కు పంపు</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Karsa కీ లేకుండా నొక్కిన కీలను ఈ యాప్‌కు పంపు</string>
     <string name="pass_keys_to_app_on">కీలను %1$sకు పంపుతోంది</string>
     <string name="pass_keys_to_app_off">కీలను %1$sకు పంపడం లేదు</string>
     <plurals name="object_navigation_group">
         <item quantity="one">గ్రూప్, %d ఐటెమ్</item>
         <item quantity="other">గ్రూప్, %d ఐటెమ్‌లు</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">SandFly కీబోర్డ్ ఇన్‌పుట్‌ను ఆన్ లేదా ఆఫ్ చేయండి</string>
-    <string name="keyboard_input_off">SandFly కీబోర్డ్ ఇన్‌పుట్ ఆఫ్ చేయబడింది</string>
-    <string name="keyboard_input_on">SandFly కీబోర్డ్ ఇన్‌పుట్ ఆన్ చేయబడింది</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Karsa కీబోర్డ్ ఇన్‌పుట్‌ను ఆన్ లేదా ఆఫ్ చేయండి</string>
+    <string name="keyboard_input_off">Karsa కీబోర్డ్ ఇన్‌పుట్ ఆఫ్ చేయబడింది</string>
+    <string name="keyboard_input_on">Karsa కీబోర్డ్ ఇన్‌పుట్ ఆన్ చేయబడింది</string>
 </resources>

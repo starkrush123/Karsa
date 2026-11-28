@@ -24,7 +24,7 @@ import org.json.JSONException
 import org.json.JSONObject
 
 /**
- * Scripts that SandFly Pro's agent writes: a whole main.lua, saved as a built script so that the
+ * Scripts that Karsa Pro's agent writes: a whole main.lua, saved as a built script so that the
  * person can review and edit it in the script builder. Its manifest becomes builder parts, the rest
  * the builder's Lua code. Until the person accepts it, the script runs without the network and
  * java permissions, so that code written from what was on screen can't send anything away or reach

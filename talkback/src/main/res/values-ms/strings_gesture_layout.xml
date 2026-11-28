@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_gesture_layout">Susun atur gerak isyarat</string>
-    <string name="gesture_layout_sandfly">Gerak isyarat SandFly</string>
+    <string name="gesture_layout_karsa">Gerak isyarat Karsa</string>
     <string name="gesture_layout_voiceover">Gerak isyarat VoiceOver</string>
     <string name="gesture_layout_dialog_title">Pilih gerak isyarat</string>
-    <string name="title_pref_handle_two_finger_swipes">Kendalikan leretan dua jari dalam SandFly</string>
+    <string name="title_pref_handle_two_finger_swipes">Kendalikan leretan dua jari dalam Karsa</string>
     <string name="title_pref_shortcut_4finger_1tap_top">Ketik dengan 4 jari pada separuh atas</string>
     <string name="title_pref_shortcut_4finger_1tap_bottom">Ketik dengan 4 jari pada separuh bawah</string>
     <string name="shortcut_speak_position">Sebut kedudukan</string>

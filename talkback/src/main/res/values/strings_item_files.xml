@@ -15,11 +15,11 @@
     <!-- Message when a file could not be exported. [CHAR_LIMIT=NONE] -->
     <string name="item_file_export_failed">Could not export</string>
     <!-- Message when a file chosen for Import from file is not an item file. [CHAR_LIMIT=NONE] -->
-    <string name="item_file_not_read">This file is not a SandFly item file, or could not be read</string>
-    <!-- Message when a file chosen for Import from file holds all of SandFly's settings. [CHAR_LIMIT=NONE] -->
+    <string name="item_file_not_read">This file is not a Karsa item file, or could not be read</string>
+    <!-- Message when a file chosen for Import from file holds all of Karsa's settings. [CHAR_LIMIT=NONE] -->
     <string name="item_file_settings_file">This is a settings file. Import it with Back up and restore &gt; Import settings</string>
-    <!-- Message when an item file is of a later version of the format than this SandFly reads. [CHAR_LIMIT=NONE] -->
-    <string name="item_file_newer">This file is from a newer version of SandFly</string>
+    <!-- Message when an item file is of a later version of the format than this Karsa reads. [CHAR_LIMIT=NONE] -->
+    <string name="item_file_newer">This file is from a newer version of Karsa</string>
     <!-- Message when an item file had nothing that could be imported. [CHAR_LIMIT=NONE] -->
     <string name="item_file_nothing_imported">Nothing imported</string>
     <!-- Message after an import. %1$s lists what was imported, such as "2 macros, 1 gesture profile". [CHAR_LIMIT=NONE] -->
@@ -28,14 +28,14 @@
     <string name="item_file_left_out">Left out:</string>
     <!-- An item of a file that was left out because it lacks a name or other required text. %1$s is the kind of item, such as Macros; %2$d its number in the file's list. [CHAR_LIMIT=NONE] -->
     <string name="item_file_problem_not_read"><xliff:g id="kind" example="Macros">%1$s</xliff:g>, item <xliff:g id="number" example="3">%2$d</xliff:g>: not read</string>
-    <!-- A command that SandFly doesn't have, left out. %1$s is the item, such as a macro's name; %2$s the command as written. [CHAR_LIMIT=NONE] -->
+    <!-- A command that Karsa doesn't have, left out. %1$s is the item, such as a macro's name; %2$s the command as written. [CHAR_LIMIT=NONE] -->
     <string name="item_file_problem_command"><xliff:g id="item" example="Open mail">%1$s</xliff:g>: unknown command <xliff:g id="command" example="READ_ALL">%2$s</xliff:g></string>
-    <!-- A gesture that SandFly doesn't have, left out. %1$s is the item, such as a gesture profile's name; %2$s the gesture as written. [CHAR_LIMIT=NONE] -->
+    <!-- A gesture that Karsa doesn't have, left out. %1$s is the item, such as a gesture profile's name; %2$s the gesture as written. [CHAR_LIMIT=NONE] -->
     <string name="item_file_problem_gesture"><xliff:g id="item" example="Reading">%1$s</xliff:g>: unknown gesture <xliff:g id="gesture" example="pref_shortcut_spin">%2$s</xliff:g></string>
     <!-- Keys that could not be read as a keyboard shortcut, left out. %1$s is the item, such as a keymap's name; %2$s the keys as written. [CHAR_LIMIT=NONE] -->
-    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: keys not understood: <xliff:g id="keys" example="SandFly+Foo">%2$s</xliff:g></string>
+    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: keys not understood: <xliff:g id="keys" example="Karsa+Foo">%2$s</xliff:g></string>
     <!-- Keys that another command of the same keymap already has, left out. %1$s is the keymap's name; %2$s the keys. [CHAR_LIMIT=NONE] -->
-    <string name="item_file_problem_keys_taken"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: keys already used: <xliff:g id="keys" example="SandFly+H">%2$s</xliff:g></string>
+    <string name="item_file_problem_keys_taken"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: keys already used: <xliff:g id="keys" example="Karsa+H">%2$s</xliff:g></string>
     <!-- A setting of a settings profile that was left out. %1$s is the profile's name; %2$s the setting's key. [CHAR_LIMIT=NONE] -->
     <string name="item_file_problem_setting"><xliff:g id="item" example="Reading">%1$s</xliff:g>: setting <xliff:g id="key" example="pref_vibration">%2$s</xliff:g> is unknown, can\'t be in a profile, or has a value of the wrong type</string>
     <!-- A dictionary entry whose regular expression is invalid or could take very long to match, left out. %1$s is the dictionary; %2$s the expression. [CHAR_LIMIT=NONE] -->

@@ -1,22 +1,22 @@
 ## Meldingen {#notifications}
 
-SandFly leest nieuwe meldingen voor zodra ze binnenkomen, en kan de meldingen in het meldingenpaneel op verzoek of op een vast tijdstip voorlezen. **Meldingen** in Instellingen voor SandFly stelt in welke meldingen SandFly voorleest, wat het zegt, in welke stem, en wanneer. Het zet ook de meldingenlijst van SandFly aan, die de plaats van het meldingenpaneel kan innemen.
+Karsa leest nieuwe meldingen voor zodra ze binnenkomen, en kan de meldingen in het meldingenpaneel op verzoek of op een vast tijdstip voorlezen. **Meldingen** in Instellingen voor Karsa stelt in welke meldingen Karsa voorleest, wat het zegt, in welke stem, en wanneer. Het zet ook de meldingenlijst van Karsa aan, die de plaats van het meldingenpaneel kan innemen.
 
 Inkomende gesprekken worden altijd voorgelezen, wat de meldingsinstellingen ook zijn.
 
 ### Toegang tot meldingen {#notifications-access}
 
-Sommige functies vereisen toegang tot meldingen voor SandFly, die de Android-instellingen geven:
+Sommige functies vereisen toegang tot meldingen voor Karsa, die de Android-instellingen geven:
 
 - Het voorlezen van meldingen die Android niet aankondigt aan schermlezers. Zie [](#notifications-not-announced).
 - Het volledig voorlezen van privémeldingen terwijl de telefoon is vergrendeld.
-- **Lees meldingen toegestaan door de modus Niet storen**. Zonder toegang tot meldingen leest SandFly geen meldingen voor terwijl Niet storen aanstaat met deze keuze.
+- **Lees meldingen toegestaan door de modus Niet storen**. Zonder toegang tot meldingen leest Karsa geen meldingen voor terwijl Niet storen aanstaat met deze keuze.
 - Het stoppen van een melding als die wordt gesloten of verwijderd.
 - Samenvattingen van de meldingen in het meldingenpaneel.
-- De meldingenlijst van SandFly.
+- De meldingenlijst van Karsa.
 - Het beëindigen van het lopende gesprek van een app, zoals WhatsApp, met **Gesprek beëindigen**. Zie [](#commands-calls).
 
-Om toegang tot meldingen te geven, selecteer je **Toegang tot meldingen aanzetten** op het scherm **Wanneer voorlezen**, **Stop met lezen** of **Samenvatting en tijd**, en zet je SandFly aan in de lijst. Het item wordt alleen getoond zolang SandFly geen toegang tot meldingen heeft. SandFly maakt alleen verbinding met meldingen terwijl SandFly aanstaat.
+Om toegang tot meldingen te geven, selecteer je **Toegang tot meldingen aanzetten** op het scherm **Wanneer voorlezen**, **Stop met lezen** of **Samenvatting en tijd**, en zet je Karsa aan in de lijst. Het item wordt alleen getoond zolang Karsa geen toegang tot meldingen heeft. Karsa maakt alleen verbinding met meldingen terwijl Karsa aanstaat.
 
 ### Het voorlezen van meldingen aan- of uitzetten {#notifications-speech-on-off}
 
@@ -25,7 +25,7 @@ Om toegang tot meldingen te geven, selecteer je **Toegang tot meldingen aanzette
 Je kunt het voorlezen van meldingen ook aan of uit zetten met:
 
 - De snelle instellingentegel **Meldingen voorlezen**.
-- De opdracht **Meldingen voorlezen aan of uit**, die je aan een gebaar of sneltoets kunt toewijzen. SandFly zegt "Meldingen voorlezen ingeschakeld" of "Meldingen voorlezen uitgeschakeld".
+- De opdracht **Meldingen voorlezen aan of uit**, die je aan een gebaar of sneltoets kunt toewijzen. Karsa zegt "Meldingen voorlezen ingeschakeld" of "Meldingen voorlezen uitgeschakeld".
 - Een automatiseringsapp. Zie [](#notifications-automation).
 
 ### Opdrachten voor meldingen {#notifications-commands}
@@ -33,21 +33,21 @@ Je kunt het voorlezen van meldingen ook aan of uit zetten met:
 De categorie **Meldingen** in **Commando's** heeft:
 
 - **Meldingen lezen**: leest de meldingen in het meldingenpaneel voor, zoals **Samenvatting en tijd** instelt. Zie [](#notifications-summary).
-- **Lees de laatste melding nog eens**: zegt de laatste melding die SandFly heeft voorgelezen opnieuw. SandFly zegt "Er is geen melding gelezen" als er geen is.
+- **Lees de laatste melding nog eens**: zegt de laatste melding die Karsa heeft voorgelezen opnieuw. Karsa zegt "Er is geen melding gelezen" als er geen is.
 - **Voorlezen van de melding stoppen**: stopt de melding die wordt voorgelezen, en die nog wachten om voorgelezen te worden.
 - **Meldingen voorlezen aan of uit**
-- **Tijdaankondigingen aan of uit**: zet **Zeg de tijd elke** op **Uit**, of terug naar het interval dat het eerder had, of op 1 uur als er geen was ingesteld. SandFly zegt "Tijdaankondigingen aan" of "Tijdaankondigingen uit".
+- **Tijdaankondigingen aan of uit**: zet **Zeg de tijd elke** op **Uit**, of terug naar het interval dat het eerder had, of op 1 uur als er geen was ingesteld. Karsa zegt "Tijdaankondigingen aan" of "Tijdaankondigingen uit".
 
 Je kunt deze toewijzen aan gebaren, sneltoetsen en andere invoer. Zie [](#commands).
 
-Een gebaar, sneltoets of toets die je gebruikt terwijl een melding wordt voorgelezen, stopt die melding, en SandFly zegt wat het gebaar of de toets doet.
+Een gebaar, sneltoets of toets die je gebruikt terwijl een melding wordt voorgelezen, stopt die melding, en Karsa zegt wat het gebaar of de toets doet.
 
 ### Wijzig wat wordt voorgelezen {#notifications-reading}
 
-**Meldingen** > **Meldingen voorlezen** stelt in wat SandFly zegt voor een melding en hoe. Onder **Wat wordt voorgelezen**:
+**Meldingen** > **Meldingen voorlezen** stelt in wat Karsa zegt voor een melding en hoe. Onder **Wat wordt voorgelezen**:
 
-- **Spraakformaat**: de tekst die SandFly zegt voor elke melding, opgebouwd uit tijdelijke aanduidingen: `{app}`, `{title}`, `{text}`, `{content}` (de hele tekst), `{bigtext}`, `{subtext}`, `{ticker}`, `{category}` en `{time}`. De standaardinstelling is `{category}, {title}, {text}`.
-- **Voorlezen van privémeldingen**: wat SandFly zegt in plaats van de inhoud van een privémelding, met de tijdelijke aanduidingen `{app}`, `{category}` en `{time}`. De standaardinstelling is `{app}`.
+- **Spraakformaat**: de tekst die Karsa zegt voor elke melding, opgebouwd uit tijdelijke aanduidingen: `{app}`, `{title}`, `{text}`, `{content}` (de hele tekst), `{bigtext}`, `{subtext}`, `{ticker}`, `{category}` en `{time}`. De standaardinstelling is `{category}, {title}, {text}`.
+- **Voorlezen van privémeldingen**: wat Karsa zegt in plaats van de inhoud van een privémelding, met de tijdelijke aanduidingen `{app}`, `{category}` en `{time}`. De standaardinstelling is `{app}`.
 
 Onder **Tekst**:
 
@@ -76,9 +76,9 @@ Zie [](#notifications-voice) voor stem-instellingen op dit scherm.
 
 Onder **Meldingen** > **Meldingen voorlezen** > **Stem**:
 
-- **Stem**: leest meldingen voor met een van je stemprofielen, met alle instellingen daarvan, zoals een andere spraakengine, tempo en toonhoogte. De standaardinstelling is **SandFly's stem**.
+- **Stem**: leest meldingen voor met een van je stemprofielen, met alle instellingen daarvan, zoals een andere spraakengine, tempo en toonhoogte. De standaardinstelling is **Karsa's stem**.
 - **Stemprofielen**: opent de stemprofielen, waar je ze maakt en wijzigt. Zie [](#speech-voice-profiles).
-- **Door de spraak van SandFly heen voorlezen met een andere stem**: zie hieronder. Standaard uit.
+- **Door de spraak van Karsa heen voorlezen met een andere stem**: zie hieronder. Standaard uit.
 - **Taal detecteren**: zegt elke melding in de taal waarin die is geschreven. Vereist **Spraak** > **Automatisch van taal wisselen**. Zie [](#speech-languages). Standaard uit.
 - **Geluid vóór meldingen**: speelt een geluid af vóór elke melding. Standaard uit.
 
@@ -86,28 +86,28 @@ Apps en regels kunnen een eigen stem hebben. Zie [](#notifications-apps) en [](#
 
 Hoe meldingen in verschillende stemmen worden voorgelezen:
 
-- Een melding in het stemprofiel waarmee SandFly spreekt, wordt voorgelezen na de huidige spraak, in dezelfde spraakwachtrij.
-- Een melding in een andere stem wordt ook voorgelezen na de huidige spraak, zodat niet twee stemmen tegelijk spreken. Deze wacht tot 45 seconden. Met **Door de spraak van SandFly heen voorlezen met een andere stem** aan wordt de melding meteen voorgelezen, over de huidige spraak heen.
-- **Door de spraak van SandFly heen voorlezen met een andere stem** geldt niet terwijl **Alleen door de gebruiker verplaatste focus uitspreken** van toepassing is op de app op de voorgrond, of terwijl een assistent of een gesprek audio afspeelt. Zie [](#verbosity-own-speech).
+- Een melding in het stemprofiel waarmee Karsa spreekt, wordt voorgelezen na de huidige spraak, in dezelfde spraakwachtrij.
+- Een melding in een andere stem wordt ook voorgelezen na de huidige spraak, zodat niet twee stemmen tegelijk spreken. Deze wacht tot 45 seconden. Met **Door de spraak van Karsa heen voorlezen met een andere stem** aan wordt de melding meteen voorgelezen, over de huidige spraak heen.
+- **Door de spraak van Karsa heen voorlezen met een andere stem** geldt niet terwijl **Alleen door de gebruiker verplaatste focus uitspreken** van toepassing is op de app op de voorgrond, of terwijl een assistent of een gesprek audio afspeelt. Zie [](#verbosity-own-speech).
 - Terwijl **Stil tijdens het opnemen**, in **Spraak**, van toepassing is, wordt er geen melding voorgelezen. Zie [](#speech).
 - Als meldingen voor verschillende stemmen samen binnenkomen, wacht elke op de melding ervoor.
 
-Als de engine van een stemprofiel mislukt, leest SandFly de melding voor in zijn eigen stem.
+Als de engine van een stemprofiel mislukt, leest Karsa de melding voor in zijn eigen stem.
 
 ### Apps {#notifications-apps}
 
 **Meldingen** > **Apps** stelt in hoe de meldingen van elke app worden voorgelezen.
 
-- **Andere apps**: hoe SandFly de meldingen voorleest van apps zonder eigen instellingen: **Lezen**, de standaardinstelling, **Alleen app-naam**, of **Niet lezen**.
+- **Andere apps**: hoe Karsa de meldingen voorleest van apps zonder eigen instellingen: **Lezen**, de standaardinstelling, **Alleen app-naam**, of **Niet lezen**.
 - **Apps**: de apps in de launcher, de apps met instellingen, en de apps in de geschiedenis, op naam. Elke app toont zijn instellingen.
 
 Voor één app:
 
 - **Meldingen**: **Net als andere apps**, de standaardinstelling, **Lezen**, **Alleen app-naam**, **Lees eerst** of **Niet lezen**. **Alleen app-naam** zegt nooit wat de melding zegt. Meldingen met **Lees eerst** onderbreken een melding die wordt voorgelezen.
-- **Gesproken naam**: de naam die SandFly zegt voor de app.
+- **Gesproken naam**: de naam die Karsa zegt voor de app.
 - **Tijd tussen de meldingen van een app**: de kortste tijd tussen twee meldingen van de app die worden voorgelezen. **Net als andere apps** gebruikt de instelling in **Herhalingen**.
 - **Spraakformaat**: een spraakformaat voor de app. Zie [](#notifications-reading).
-- **Stem**: **Net als andere apps**, **SandFly's stem**, of een stemprofiel, zoals een met een andere spraakengine.
+- **Stem**: **Net als andere apps**, **Karsa's stem**, of een stemprofiel, zoals een met een andere spraakengine.
 - **Resetten**: verwijdert de instellingen van de app. Alleen getoond voor een app met instellingen.
 
 ### Woorden en vervangingen {#notifications-words}
@@ -117,7 +117,7 @@ Voor één app:
 - **Alleen meldingen voorlezen met**: als de lijst woorden heeft, worden alleen meldingen voorgelezen die er een van bevatten.
 - **Geen meldingen voorlezen met**: meldingen die een van deze woorden bevatten, worden niet voorgelezen.
 - **Alleen de app-naam voorlezen bij meldingen met**: voor meldingen die een van deze woorden bevatten, wordt alleen de naam van de app gezegd.
-- **Andere uitspraak**: tekst die SandFly anders uitspreekt, zoals "lol" als "lachen". Elke vervanging heeft **Tekst**, **Uitspreken als**, **Alleen hele woorden**, standaard aan, en **Reguliere expressie**.
+- **Andere uitspraak**: tekst die Karsa anders uitspreekt, zoals "lol" als "lachen". Elke vervanging heeft **Tekst**, **Uitspreken als**, **Alleen hele woorden**, standaard aan, en **Reguliere expressie**.
 
 Om een woord toe te voegen, selecteer je **Woord toevoegen** onder de bijbehorende lijst, voer je de tekst in en selecteer je **OK**. Om een vervanging toe te voegen, selecteer je **Vervanging toevoegen**. Selecteer een item om het te **Bewerken** of te **Verwijderen**.
 
@@ -171,7 +171,7 @@ Een regel heeft:
 - **Dan**: de acties. Selecteer een actie om die te verwijderen.
 - **Regel verwijderen**
 
-De voorwaarden zijn **Bluetooth-apparaat**, een apparaat dat je kiest of **Elk apparaat**, **Bedrade hoofdtelefoon**, **Wifi-netwerk**, op naam, **Tijd van de dag**, met **Van**, **Tot** en **Dagen**, **Scherm aan**, **Telefoon vergrendeld**, **Melding van een app**, **App op de voorgrond**, **Melding bevat**, een tekst of reguliere expressie, **Batterijniveau lager dan**, een percentage, **Opladen**, **Liggend**, **Stille modus of trilmodus**, en **Media afspelen**. **Bluetooth-apparaat** vereist de toestemming Apparaten in de buurt op Android 12 en hoger, en **Wifi-netwerk** vereist de locatietoestemming; SandFly vraagt hier om als je de voorwaarde toevoegt.
+De voorwaarden zijn **Bluetooth-apparaat**, een apparaat dat je kiest of **Elk apparaat**, **Bedrade hoofdtelefoon**, **Wifi-netwerk**, op naam, **Tijd van de dag**, met **Van**, **Tot** en **Dagen**, **Scherm aan**, **Telefoon vergrendeld**, **Melding van een app**, **App op de voorgrond**, **Melding bevat**, een tekst of reguliere expressie, **Batterijniveau lager dan**, een percentage, **Opladen**, **Liggend**, **Stille modus of trilmodus**, en **Media afspelen**. **Bluetooth-apparaat** vereist de toestemming Apparaten in de buurt op Android 12 en hoger, en **Wifi-netwerk** vereist de locatietoestemming; Karsa vraagt hier om als je de voorwaarde toevoegt.
 
 De acties zijn: niet voorlezen, alleen de app-naam voorlezen, volledig voorlezen, ook als het privé is, een spraakformaat gebruiken, tot een aantal woorden voorlezen, zonder lengtelimiet voorlezen, emoji behouden, getallen bij elkaar houden, eerst voorlezen, ook voorlezen tijdens rustige uren en andere momenten waarop meldingen niet worden voorgelezen, en met een stemprofiel voorlezen.
 
@@ -181,12 +181,12 @@ De sjablonen zijn **Alleen met koptelefoon**, **Stil 's nachts** (22:00 tot 07:0
 
 **Meldingen** > **Herhalingen** behandelt meldingen die opnieuw komen en apps die er veel plaatsen:
 
-- **Dezelfde melding overslaan gedurende**: een melding met dezelfde tekst als een melding die binnen deze tijd is voorgelezen, wordt niet voorgelezen. De keuzes zijn **Uit**, de standaardinstelling, van 10 seconden tot 1 uur, en **Totdat SandFly opnieuw start**.
+- **Dezelfde melding overslaan gedurende**: een melding met dezelfde tekst als een melding die binnen deze tijd is voorgelezen, wordt niet voorgelezen. De keuzes zijn **Uit**, de standaardinstelling, van 10 seconden tot 1 uur, en **Totdat Karsa opnieuw start**.
 - **Getallen tellen als gelijk**: meldingen die alleen in getallen verschillen, zoals het percentage van een download, tellen als gelijk. Standaard uit.
 - **Tijd tussen de meldingen van een app**: de kortste tijd tussen twee meldingen van een app die worden voorgelezen, van 5 seconden tot 15 minuten. Standaard **Uit**. Elke app kan zijn eigen instelling hebben. Zie [](#notifications-apps).
-- **Herhaald begin weglaten**: laat een begin weg dat zich herhaalt in de meldingen van een app, zoals de naam van een groep in een chat. Standaard uit. **Begin onthouden gedurende** stelt in hoe lang SandFly het begin bewaart: 30 seconden tot 15 minuten, standaard 1 minuut.
+- **Herhaald begin weglaten**: laat een begin weg dat zich herhaalt in de meldingen van een app, zoals de naam van een groep in een chat. Standaard uit. **Begin onthouden gedurende** stelt in hoe lang Karsa het begin bewaart: 30 seconden tot 15 minuten, standaard 1 minuut.
 
-SandFly leest een melding ook maar één keer voor als een app die binnen 5 seconden opnieuw plaatst met dezelfde titel en tekst, of dezelfde tekst als groepssamenvatting plaatst.
+Karsa leest een melding ook maar één keer voor als een app die binnen 5 seconden opnieuw plaatst met dezelfde titel en tekst, of dezelfde tekst als groepssamenvatting plaatst.
 
 ### Stop met lezen {#notifications-stop}
 
@@ -204,8 +204,8 @@ Alle instellingen staan standaard uit, behalve **Zakmodus** en **Ook wanneer de 
 
 **Meldingen** > **Samenvatting en tijd** leest de meldingen in het meldingenpaneel voor, en zegt de tijd op een interval. Onder **Samenvatting**:
 
-- **Toegang tot meldingen aanzetten**: samenvattingen vereisen dit. Alleen getoond zolang SandFly geen toegang tot meldingen heeft.
-- **Meldingen nu voorlezen**: leest de meldingen in het meldingenpaneel voor. Vereist dat SandFly aanstaat.
+- **Toegang tot meldingen aanzetten**: samenvattingen vereisen dit. Alleen getoond zolang Karsa geen toegang tot meldingen heeft.
+- **Meldingen nu voorlezen**: leest de meldingen in het meldingenpaneel voor. Vereist dat Karsa aanstaat.
 - **Meldingen elke dag voorlezen**: leest ze elke dag voor op **Tijdstip**, standaard 08:00.
 - **Nieuwste eerst**: leest de nieuwste melding eerst voor. Standaard uit.
 - **Jouw naam**: een naam voor de begroeting aan het begin, zoals "Goedemorgen. Sam."
@@ -216,9 +216,9 @@ Een samenvatting begint met een begroeting en het aantal meldingen, zoals "Je he
 Onder **Tijdaankondigingen**:
 
 - **Zeg de tijd elke**: **Uit**, de standaardinstelling, 15 minuten, 30 minuten, 1 uur of 3 uur.
-- **Wekkers en herinneringen inschakelen**: opent de Android-instelling waarmee SandFly de tijd precies op tijd kan zeggen. Zonder deze instelling kan Android de aankondigingen uitstellen. Alleen getoond zolang **Zeg de tijd elke** niet op **Uit** staat en de instelling uit staat. SandFly opent deze Android-instelling ook als je een interval kiest voor **Zeg de tijd elke** of **Meldingen elke dag voorlezen** aanzet, tenzij die al aan staat.
-- **Tijdnotatie**: wat SandFly zegt, met de tijdelijke aanduidingen `{time}`, `{date}` en `{battery}`, het batterijpercentage. De standaardinstelling is "Het is {time}".
-- **Stem**: **Stem voor meldingen**, de standaardinstelling, **SandFly's stem**, of een stemprofiel.
+- **Wekkers en herinneringen inschakelen**: opent de Android-instelling waarmee Karsa de tijd precies op tijd kan zeggen. Zonder deze instelling kan Android de aankondigingen uitstellen. Alleen getoond zolang **Zeg de tijd elke** niet op **Uit** staat en de instelling uit staat. Karsa opent deze Android-instelling ook als je een interval kiest voor **Zeg de tijd elke** of **Meldingen elke dag voorlezen** aanzet, tenzij die al aan staat.
+- **Tijdnotatie**: wat Karsa zegt, met de tijdelijke aanduidingen `{time}`, `{date}` en `{battery}`, het batterijpercentage. De standaardinstelling is "Het is {time}".
+- **Stem**: **Stem voor meldingen**, de standaardinstelling, **Karsa's stem**, of een stemprofiel.
 
 Samenvattingen worden voorgelezen in de stem voor meldingen.
 
@@ -226,7 +226,7 @@ Om het batterijniveau op een interval te laten zeggen, zie **Uitgebreidheidsnive
 
 ### Meldingsgeschiedenis {#notifications-history}
 
-**Meldingen** > **Meldingsgeschiedenis** toont de laatste 100 meldingen die zijn binnengekomen sinds SandFly is gestart, met de tijd waarop elke melding binnenkwam, of die is voorgelezen, waarom niet, zoals "Niet voorgelezen: Niet storen", en wat SandFly heeft gezegd. De geschiedenis wordt alleen in het geheugen bewaard.
+**Meldingen** > **Meldingsgeschiedenis** toont de laatste 100 meldingen die zijn binnengekomen sinds Karsa is gestart, met de tijd waarop elke melding binnenkwam, of die is voorgelezen, waarom niet, zoals "Niet voorgelezen: Niet storen", en wat Karsa heeft gezegd. De geschiedenis wordt alleen in het geheugen bewaard.
 
 - **Meldingsgeschiedenis bewaren**: standaard aan.
 - **Geschiedenis wissen**
@@ -241,11 +241,11 @@ Selecteer een melding voor deze acties, getoond met de naam van de app, zoals Ch
 
 ### Test de instellingen {#notifications-test}
 
-**Meldingen** > **Stuur een testmelding** plaatst na 5 seconden een SandFly-testmelding, zodat je eerst het scherm kunt uitzetten of een andere app kunt openen. SandFly leest die voor met je meldingsinstellingen. SandFly vereist toestemming om meldingen te tonen.
+**Meldingen** > **Stuur een testmelding** plaatst na 5 seconden een Karsa-testmelding, zodat je eerst het scherm kunt uitzetten of een andere app kunt openen. Karsa leest die voor met je meldingsinstellingen. Karsa vereist toestemming om meldingen te tonen.
 
 ### Automatisering {#notifications-automation}
 
-Automatiseringsapps, zoals Tasker of MacroDroid, kunnen het voorlezen van meldingen bedienen met broadcasts naar SandFly. Zet eerst **Meldingen** > **Automatiseringsapps toestaan** aan; deze staat standaard uit, omdat elke app ze kan versturen. **Meldingen** > **Automatisering** toont de acties, elk met zijn broadcastactie: de pakketnaam van SandFly gevolgd door een actie zoals `.action.READ_NOTIFICATIONS`. Selecteer een actie om de broadcastactie te kopiëren:
+Automatiseringsapps, zoals Tasker of MacroDroid, kunnen het voorlezen van meldingen bedienen met broadcasts naar Karsa. Zet eerst **Meldingen** > **Automatiseringsapps toestaan** aan; deze staat standaard uit, omdat elke app ze kan versturen. **Meldingen** > **Automatisering** toont de acties, elk met zijn broadcastactie: de pakketnaam van Karsa gevolgd door een actie zoals `.action.READ_NOTIFICATIONS`. Selecteer een actie om de broadcastactie te kopiëren:
 
 - **Schakel het voorlezen van meldingen in**
 - **Schakel het voorlezen van meldingen uit**
@@ -253,9 +253,9 @@ Automatiseringsapps, zoals Tasker of MacroDroid, kunnen het voorlezen van meldin
 - **Voorlezen van de melding stoppen**
 - **Meldingen lezen**
 
-### Meldingenlijst van SandFly {#notifications-list}
+### Meldingenlijst van Karsa {#notifications-list}
 
-Met **Meldingen** > **Meldingenlijst van SandFly gebruiken** aan opent de opdracht **Meldingen** een SandFly-lijst in plaats van het systeemmeldingenpaneel. Op sommige telefoons, zoals Samsung-telefoons met veel meldingen, wordt het systeempaneel zo vaak opnieuw getekend dat erdoorheen bewegen traag is. Standaard uit, en vereist toegang tot meldingen.
+Met **Meldingen** > **Meldingenlijst van Karsa gebruiken** aan opent de opdracht **Meldingen** een Karsa-lijst in plaats van het systeemmeldingenpaneel. Op sommige telefoons, zoals Samsung-telefoons met veel meldingen, wordt het systeempaneel zo vaak opnieuw getekend dat erdoorheen bewegen traag is. Standaard uit, en vereist toegang tot meldingen.
 
 In de lijst:
 
@@ -268,7 +268,7 @@ In de lijst:
 - **Sluiten** verwijdert een melding, en **Alles wissen** verwijdert alle meldingen die verwijderd kunnen worden.
 - **Snelle instellingen** opent de snelle instellingen.
 
-Terwijl de telefoon is vergrendeld, opent de opdracht **Meldingen** het systeempaneel, dat verbergt wat je hebt gekozen om te verbergen op het vergrendelscherm. De opdracht **Meldingenpaneel van systeem** opent altijd het systeempaneel. De lijst van SandFly opent als een scherm op zichzelf, zodat de app op de voorgrond pauzeert. Sommige apps beëindigen wat ze doen als ze pauzeren: koppelen via draadloos debuggen in Instellingen mislukt als de koppelingscode wordt ingevoerd vanuit de lijst van SandFly. Gebruik daarvoor **Meldingenpaneel van systeem**.
+Terwijl de telefoon is vergrendeld, opent de opdracht **Meldingen** het systeempaneel, dat verbergt wat je hebt gekozen om te verbergen op het vergrendelscherm. De opdracht **Meldingenpaneel van systeem** opent altijd het systeempaneel. De lijst van Karsa opent als een scherm op zichzelf, zodat de app op de voorgrond pauzeert. Sommige apps beëindigen wat ze doen als ze pauzeren: koppelen via draadloos debuggen in Instellingen mislukt als de koppelingscode wordt ingevoerd vanuit de lijst van Karsa. Gebruik daarvoor **Meldingenpaneel van systeem**.
 
 Instellingen voor de lijst:
 
@@ -278,15 +278,15 @@ Instellingen voor de lijst:
 
 ### Meldingen die Android niet aankondigt {#notifications-not-announced}
 
-Android meldt schermlezers alleen over een nieuwe melding als die een melding laat afgaan. Een melding die Niet storen tegenhoudt, of een update die een app plaatst zonder opnieuw te laten afgaan, zoals een deurbel-app die zijn laatste bewegingsmelding vervangt, wordt niet aangekondigd. Als SandFly toegang tot meldingen heeft, ontvangt het deze meldingen ook, en leest ze voor zoals de meldingsinstellingen zeggen, zodat **Wanneer voorlezen** > **Niet storen** ook daarop van toepassing is. Voortgangsmeldingen en lopende meldingen worden weggelaten.
+Android meldt schermlezers alleen over een nieuwe melding als die een melding laat afgaan. Een melding die Niet storen tegenhoudt, of een update die een app plaatst zonder opnieuw te laten afgaan, zoals een deurbel-app die zijn laatste bewegingsmelding vervangt, wordt niet aangekondigd. Als Karsa toegang tot meldingen heeft, ontvangt het deze meldingen ook, en leest ze voor zoals de meldingsinstellingen zeggen, zodat **Wanneer voorlezen** > **Niet storen** ook daarop van toepassing is. Voortgangsmeldingen en lopende meldingen worden weggelaten.
 
-Terwijl de telefoon is vergrendeld, geeft Android schermlezers alleen de openbare versie van een privémelding, die veel apps niet hebben. Met toegang tot meldingen leest SandFly in plaats daarvan de hele melding voor, zoals de meldingsinstellingen zeggen, zoals **Voorlezen van privémeldingen** en **Alleen de app-naam wanneer de telefoon is vergrendeld**.
+Terwijl de telefoon is vergrendeld, geeft Android schermlezers alleen de openbare versie van een privémelding, die veel apps niet hebben. Met toegang tot meldingen leest Karsa in plaats daarvan de hele melding voor, zoals de meldingsinstellingen zeggen, zoals **Voorlezen van privémeldingen** en **Alleen de app-naam wanneer de telefoon is vergrendeld**.
 
 ### Ander gedrag bij meldingen {#notifications-other}
 
 - Toasts, de korte berichten die apps onderaan het scherm tonen, worden voorgelezen terwijl Niet storen aanstaat. De instellingen van Niet storen zijn alleen van toepassing op meldingen.
-- Op het vergrendelscherm en in het meldingenpaneel zegt SandFly niet "collapsed" voor elke melding. Het zegt "expanded" als je een melding uitvouwt.
-- Op telefoons die het paneel van het meldingenpaneel tonen als er een pop-upmelding binnenkomt, zoals Vivo-telefoons, zegt SandFly de naam van het paneel niet binnen 3 seconden nadat een melding binnenkomt, tenzij je daarna het scherm hebt aangeraakt, op een toets hebt gedrukt, een brailleleesregel hebt gebruikt of een spraakopdracht hebt gegeven.
-- Je kunt mededelingen van SandFly, zoals over een update of gewijzigde gebaren, ook op het vergrendelscherm sluiten. De meldingen voor het pauzeren van SandFly en voor het downloaden van een model op het apparaat blijven staan terwijl die doorgaan.
-- Op Samsung-smartwatches leest SandFly een meldingskaart voor als app en titel, dan het bericht, dan de tijd, ook als het label van de kaart het bericht weglaat. Zie [](#devices).
+- Op het vergrendelscherm en in het meldingenpaneel zegt Karsa niet "collapsed" voor elke melding. Het zegt "expanded" als je een melding uitvouwt.
+- Op telefoons die het paneel van het meldingenpaneel tonen als er een pop-upmelding binnenkomt, zoals Vivo-telefoons, zegt Karsa de naam van het paneel niet binnen 3 seconden nadat een melding binnenkomt, tenzij je daarna het scherm hebt aangeraakt, op een toets hebt gedrukt, een brailleleesregel hebt gebruikt of een spraakopdracht hebt gegeven.
+- Je kunt mededelingen van Karsa, zoals over een update of gewijzigde gebaren, ook op het vergrendelscherm sluiten. De meldingen voor het pauzeren van Karsa en voor het downloaden van een model op het apparaat blijven staan terwijl die doorgaan.
+- Op Samsung-smartwatches leest Karsa een meldingskaart voor als app en titel, dan het bericht, dan de tijd, ook als het label van de kaart het bericht weglaat. Zie [](#devices).
 - Zie [](#translation) om meldingen te laten vertalen.

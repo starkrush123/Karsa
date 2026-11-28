@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_gesture_layout">Kézmozdulat-elrendezés</string>
-    <string name="gesture_layout_sandfly">SandFly-kézmozdulatok</string>
+    <string name="gesture_layout_karsa">Karsa-kézmozdulatok</string>
     <string name="gesture_layout_voiceover">VoiceOver-kézmozdulatok</string>
     <string name="gesture_layout_dialog_title">Kézmozdulatok kiválasztása</string>
-    <string name="title_pref_handle_two_finger_swipes">Kétujjas csúsztatások kezelése a SandFlyban</string>
+    <string name="title_pref_handle_two_finger_swipes">Kétujjas csúsztatások kezelése a Karsaban</string>
     <string name="title_pref_shortcut_4finger_1tap_top">Koppintás négy ujjal a képernyő felső felén</string>
     <string name="title_pref_shortcut_4finger_1tap_bottom">Koppintás négy ujjal a képernyő alsó felén</string>
     <string name="shortcut_speak_position">Pozíció kimondása</string>

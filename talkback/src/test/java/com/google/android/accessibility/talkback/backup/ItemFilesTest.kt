@@ -75,7 +75,7 @@ class ItemFilesTest {
         Here is your file:
         ```json
         {
-          "format": "sandfly-items",
+          "format": "karsa-items",
           "version": 1,
           // A gesture profile that runs a macro of the file.
           "gestureProfiles": [
@@ -142,7 +142,7 @@ class ItemFilesTest {
       imported(
         """{"apps":[{"package":"org.telegram.messenger","name":"Telegram",
             "gestures":{"pref_shortcut_up":"READ_FROM_TOP"},
-            "keys":{"Ctrl+Enter":"UNASSIGNED","SandFly+M":"NEXT","SandFly+Nope":"NEXT"}},
+            "keys":{"Ctrl+Enter":"UNASSIGNED","Karsa+M":"NEXT","Karsa+Nope":"NEXT"}},
            {"package":"not a package"}]}"""
       )
     assertEquals(1, result.counts[ItemFiles.Kind.APPS])
@@ -158,13 +158,13 @@ class ItemFilesTest {
     )
     // And back.
     val exported = JSONObject(ItemFiles.exportApps(context)).getJSONArray("apps").getJSONObject(0)
-    assertEquals("NEXT", exported.getJSONObject("keys").getString("SandFly+M"))
+    assertEquals("NEXT", exported.getJSONObject("keys").getString("Karsa+M"))
   }
 
   @Test
   fun importsKeymapAsCustomKeymapAndReplacesIt() {
     val file =
-      """{"keymaps":[{"name":"Mine","sandFlyKey":"insert","shortcuts":{"NEXT":"SandFly+Right","PREVIOUS":"SandFly+Right"}}]}"""
+      """{"keymaps":[{"name":"Mine","karsaKey":"insert","shortcuts":{"NEXT":"Karsa+Right","PREVIOUS":"Karsa+Right"}}]}"""
     val result = imported(file)
     assertEquals(1, result.counts[ItemFiles.Kind.KEYMAPS])
     assertEquals(1, result.problems.size)
@@ -173,7 +173,7 @@ class ItemFilesTest {
     val saved = KeyComboPersister(context, keymap.persisterPrefix)
     assertEquals(1, saved.keysStartingWith("").size)
 
-    imported("""{"keymaps":[{"name":"mine","shortcuts":{"PREVIOUS":"SandFly+Left"}}]}""")
+    imported("""{"keymaps":[{"name":"mine","shortcuts":{"PREVIOUS":"Karsa+Left"}}]}""")
     assertEquals(1, CustomKeymaps.all(context).size)
     val replaced = KeyComboPersister(context, keymap.persisterPrefix)
     val keys = replaced.keysStartingWith("")
@@ -275,8 +275,8 @@ class ItemFilesTest {
     assertEquals(ItemFiles.Result.NotRead, ItemFiles.import(context, "not json"))
     assertEquals(ItemFiles.Result.NotRead, ItemFiles.import(context, """{"format":"other","macros":[]}"""))
     assertEquals(ItemFiles.Result.NotRead, ItemFiles.import(context, """{"something":1}"""))
-    assertEquals(ItemFiles.Result.SettingsFile, ItemFiles.import(context, """{"format":"sandfly-settings","version":1}"""))
-    assertEquals(ItemFiles.Result.Newer, ItemFiles.import(context, """{"format":"sandfly-items","version":9,"macros":[]}"""))
+    assertEquals(ItemFiles.Result.SettingsFile, ItemFiles.import(context, """{"format":"karsa-settings","version":1}"""))
+    assertEquals(ItemFiles.Result.Newer, ItemFiles.import(context, """{"format":"karsa-items","version":9,"macros":[]}"""))
   }
 
   @Test
@@ -289,7 +289,7 @@ class ItemFilesTest {
   fun referenceStartsWithTheFormatAndListsThisPhone() {
     prefs.edit().putBoolean("pref_vibration", false).commit()
     val reference = ItemFileReference.build(ContextThemeWrapper(context, R.style.TalkBackSettings))
-    assertTrue(reference.startsWith("# SandFly item files"))
+    assertTrue(reference.startsWith("# Karsa item files"))
     assertTrue("| `pref_shortcut_up` |" in reference)
     assertTrue("| `READ_FROM_TOP` |" in reference)
     assertTrue("| `pref_vibration` |" in reference)
@@ -327,5 +327,46 @@ class ItemFilesTest {
     val macro = Macros.read(prefs).single()
     assertEquals("com.whatsapp", macro.app)
     assertTrue(macro.condition.clauses.isEmpty())
+  }
+
+  @Test
+  fun importsUpstreamSandFlyItemsFileWithLegacyFieldsAndShortcuts() {
+    val result =
+      imported(
+        """
+        {
+          "format": "sandfly-items",
+          "version": 1,
+          "gestureProfiles": [
+            { "name": "Legacy", "gestures": { "pref_shortcut_up": "TURN_OFF_SANDFLY" } }
+          ],
+          "keymaps": [
+            {
+              "name": "LegacyMap",
+              "sandFlyKey": "Alt",
+              "shortcuts": { "TURN_OFF_SANDFLY": "SandFly+Q" }
+            }
+          ],
+          "apps": [
+            {
+              "package": "org.example.app",
+              "name": "Example",
+              "keys": { "SandFly+M": "NEXT" }
+            }
+          ]
+        }
+        """
+      )
+    assertTrue("Unexpected problems: ${result.problems}", result.problems.isEmpty())
+    assertEquals(1, result.counts[ItemFiles.Kind.GESTURE_PROFILES])
+    assertEquals(1, result.counts[ItemFiles.Kind.KEYMAPS])
+    assertEquals(1, result.counts[ItemFiles.Kind.APPS])
+    val profile = GestureProfiles.read(prefs).single()
+    assertEquals(mapOf("pref_shortcut_up" to "TURN_OFF_KARSA"), profile.gestures)
+    val app = AppGestures.read(prefs).getValue("org.example.app")
+    assertEquals(
+      mapOf(AppGestures.keyName(KeyCombo(0, KeyEvent.KEYCODE_M, true)) to "NEXT"),
+      app.keys,
+    )
   }
 }

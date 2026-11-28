@@ -108,7 +108,7 @@ public class TalkBackPreferencesActivity extends PreferencesActivity
 
   /**
    * Back, the system Back gesture, the navigation bar's Back button and Navigate up show the screen
-   * before in the same window. SandFly sees only the Backs it runs, so focus would go to the first
+   * before in the same window. Karsa sees only the Backs it runs, so focus would go to the first
    * item of the screen instead of the one opened.
    */
   @Override

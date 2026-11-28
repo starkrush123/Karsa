@@ -19,31 +19,31 @@ package com.google.android.accessibility.talkback.keyboard
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 
 /**
- * The text field that SandFly focus moved to, with a SandFly command or by touch, and that hasn't
+ * The text field that Karsa focus moved to, with a Karsa command or by touch, and that hasn't
  * been activated or typed into since. Arrow key navigation moves past such a field even where the
  * app gave it input focus: moving onto a text field reads it, and editing starts when the user
  * activates it or types into it.
  */
 class TextFieldActivation {
-  /** The text field SandFly focus moved to, until it is activated or typed into. */
+  /** The text field Karsa focus moved to, until it is activated or typed into. */
   private var movedTo: AccessibilityNodeInfoCompat? = null
 
-  /** The item SandFly focus was last on. */
+  /** The item Karsa focus was last on. */
   private var lastFocus: AccessibilityNodeInfoCompat? = null
 
   /**
    * Whether an item was activated since the last key press or touch, so that a text field the
-   * activation moves SandFly focus to, such as a search field that a Search button opens, is
+   * activation moves Karsa focus to, such as a search field that a Search button opens, is
    * edited.
    */
   private var activated = false
 
   /**
-   * SandFly focus moved to [node]. [moving] is whether the user moved it, with a SandFly command or
+   * Karsa focus moved to [node]. [moving] is whether the user moved it, with a Karsa command or
    * by touch, rather than typed or opened a new screen since.
    */
   fun onAccessibilityFocused(node: AccessibilityNodeInfoCompat, moving: Boolean) {
-    // SandFly focus put back on the same item, such as after the app changed the screen, isn't a
+    // Karsa focus put back on the same item, such as after the app changed the screen, isn't a
     // move.
     if (node == lastFocus) {
       return
@@ -75,7 +75,7 @@ class TextFieldActivation {
     movedTo = null
   }
 
-  /** Whether [node] is the text field SandFly focus moved to and that is not being edited. */
+  /** Whether [node] is the text field Karsa focus moved to and that is not being edited. */
   fun isMovedTo(node: AccessibilityNodeInfoCompat?): Boolean = node != null && node == movedTo
 
   fun reset() {

@@ -21,14 +21,14 @@
     <string name="command_replace_gesture"><xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g> เรียกใช้ <xliff:g id="old_command" example="Read from top">%2$s</xliff:g> อยู่ ใช้ท่าทางสัมผัสนี้สำหรับ <xliff:g id="new_command" example="Describe image">%3$s</xliff:g> แทนไหม</string>
     <string name="commands_category_activation">การเปิดใช้งาน</string>
     <string name="commands_category_media">สื่อและระดับเสียง</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">การเลื่อน</string>
     <string name="commands_category_speech">การพูด</string>
     <string name="commands_category_tables">ตาราง</string>
     <string name="commands_category_web">เว็บ</string>
     <string name="item_list_current">ปัจจุบัน</string>
     <string name="item_list_not_in_reading_controls">ไม่ได้อยู่ในการควบคุมการอ่าน</string>
-    <string name="item_list_not_in_sandfly_menu">ไม่ได้อยู่ในเมนู SandFly</string>
+    <string name="item_list_not_in_karsa_menu">ไม่ได้อยู่ในเมนู Karsa</string>
     <string name="item_list_options">ตัวเลือก</string>
     <string name="sounds_category_sounds">เสียง</string>
     <string name="sounds_category_vibration">การสั่น</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm">ลบ <xliff:g id="name" example="AI">%1$s</xliff:g> และทุกรายการในนั้นหรือไม่</string>
     <string name="menu_moved">ย้ายไปที่ <xliff:g id="place" example="AI">%1$s</xliff:g> แล้ว</string>
     <string name="menu_reset">รีเซ็ตเป็นค่าเริ่มต้น</string>
-    <string name="menu_reset_confirm">รีเซ็ตเมนู SandFly เป็นรายการและลำดับเริ่มต้นหรือไม่</string>
+    <string name="menu_reset_confirm">รีเซ็ตเมนู Karsa เป็นรายการและลำดับเริ่มต้นหรือไม่</string>
     <string name="menu_assign">ท่าทางสัมผัสและแป้นพิมพ์ลัด</string>
     <string name="shortcut_app_gestures_for_app">ท่าทางสัมผัสสำหรับแอปนี้</string>
     <string name="title_pref_shizuku_root_screen">Shizuku และรูท</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">ทำท่าทางสัมผัสตอนนี้</string>
     <string name="command_gesture_not_assignable">กำหนด <xliff:g id="gesture" example="Pinch">%1$s</xliff:g> ไม่ได้</string>
     <string name="command_run">เรียกใช้คำสั่ง</string>
-    <string name="command_add_to_sandfly_menu">เพิ่มลงในเมนู SandFly</string>
-    <string name="command_remove_from_sandfly_menu">นำออกจากเมนู SandFly</string>
-    <string name="command_added_to_sandfly_menu">เพิ่ม <xliff:g id="command" example="Describe image">%1$s</xliff:g> ลงในเมนู SandFly แล้ว</string>
-    <string name="command_removed_from_sandfly_menu">นำ <xliff:g id="command" example="Describe image">%1$s</xliff:g> ออกจากเมนู SandFly แล้ว</string>
+    <string name="command_add_to_karsa_menu">เพิ่มลงในเมนู Karsa</string>
+    <string name="command_remove_from_karsa_menu">นำออกจากเมนู Karsa</string>
+    <string name="command_added_to_karsa_menu">เพิ่ม <xliff:g id="command" example="Describe image">%1$s</xliff:g> ลงในเมนู Karsa แล้ว</string>
+    <string name="command_removed_from_karsa_menu">นำ <xliff:g id="command" example="Describe image">%1$s</xliff:g> ออกจากเมนู Karsa แล้ว</string>
     <string name="commands_search_hint">ค้นหาคำสั่ง</string>
     <plurals name="commands_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> คำสั่ง</item>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">SandFly yoniqligida ekranga qaramasdan qurilmangizdan uni oʻqib eshittirib foydalanish mumkin. Bu koʻr va koʻrish qobiliyati past foydalanuvchilar uchun foydali.\n\nSandFly yordamida harakatlantirish uchun:\n• Elementlar orasida harakatlanish uchun oʻngga yoki chapga suring\n• Elementni faollashtirish uchun ikki marta bosing\n• Aylantirish uchun ikkita barmoq bilan torting\n\nSandFly funksiyasini faolsizlantirish uchun:\n•  Kalit tugmani bosing. Hoshiya chiqadi. Kalit tugmani ikki marta bosing.\n• Tasdiqlash xabarida OK tugmasini bosing. Keyin OK tugmasini ikki marta bosing.</string>
-  <string name="talkback_service_html_description"><![CDATA[SandFly yoqilganda qurilmani ekranga qaramay boshqarishingiz uchun elementlarni oʻqib eshittiradi. SandFly ekranni xira koʻruvchilar uchun moʻljallangan.<br><br><b>SandFly bilan qanday ishlanadi</b><br>• Elementlarga oʻtish uchun oʻng yoki chapga suring<br>• Elementni faollashtirish uchun ikki marta bosing<br>• Varaqlash uchun 2 ta barmoq bilan suring<br><b>SandFly qanday oʻchiriladi</b><br>1. Sozlamalarida <b>SandFly ishlatish</b> ustiga bosing. Hoshiya paydo boʻladi. Uning ustiga ikki marta bosing.<br>2. Tasdiqlash xabaridagi <b>Toʻxtatish</b> ustiga bosing. Hoshiya paydo boʻladi. Uning ustiga bosing.]]></string>
+  <string name="talkback_service_description">Karsa yoniqligida ekranga qaramasdan qurilmangizdan uni oʻqib eshittirib foydalanish mumkin. Bu koʻr va koʻrish qobiliyati past foydalanuvchilar uchun foydali.\n\nKarsa yordamida harakatlantirish uchun:\n• Elementlar orasida harakatlanish uchun oʻngga yoki chapga suring\n• Elementni faollashtirish uchun ikki marta bosing\n• Aylantirish uchun ikkita barmoq bilan torting\n\nKarsa funksiyasini faolsizlantirish uchun:\n•  Kalit tugmani bosing. Hoshiya chiqadi. Kalit tugmani ikki marta bosing.\n• Tasdiqlash xabarida OK tugmasini bosing. Keyin OK tugmasini ikki marta bosing.</string>
+  <string name="talkback_service_html_description"><![CDATA[Karsa yoqilganda qurilmani ekranga qaramay boshqarishingiz uchun elementlarni oʻqib eshittiradi. Karsa ekranni xira koʻruvchilar uchun moʻljallangan.<br><br><b>Karsa bilan qanday ishlanadi</b><br>• Elementlarga oʻtish uchun oʻng yoki chapga suring<br>• Elementni faollashtirish uchun ikki marta bosing<br>• Varaqlash uchun 2 ta barmoq bilan suring<br><b>Karsa qanday oʻchiriladi</b><br>1. Sozlamalarida <b>Karsa ishlatish</b> ustiga bosing. Hoshiya paydo boʻladi. Uning ustiga ikki marta bosing.<br>2. Tasdiqlash xabaridagi <b>Toʻxtatish</b> ustiga bosing. Hoshiya paydo boʻladi. Uning ustiga bosing.]]></string>
   <string name="talkback_service_summary">Elementlarni skrin-rider yordamida ovoz chiqarib eshitish</string>
-  <string name="talkback_preferences_title">SandFly sozlamalari</string>
+  <string name="talkback_preferences_title">Karsa sozlamalari</string>
   <string name="tts_preferences_title">Matndan nutqqa</string>
   <string name="language_options">Tillar</string>
   <string name="spoken_language">Nutq tili</string>
@@ -13,7 +13,7 @@
   <string name="label_manager_summary_title">Maxsus yorliqlarni boshqarish</string>
   <string name="label_manager_package_title">%1$s yorliqlarini boshqarish</string>
   <string name="manage_label">Yorliqni boshqarish</string>
-  <string name="label_manager_no_packages_message">Hozir hech qanday maxsus yorliq yaratilmagan\n\n<b>Maxsus yorliq qanday yaratiladi</b>\nYorliq yaratish uchun keraklil rasmni oching va SandFly menyusidan mos bandni tanlang</string>
+  <string name="label_manager_no_packages_message">Hozir hech qanday maxsus yorliq yaratilmagan\n\n<b>Maxsus yorliq qanday yaratiladi</b>\nYorliq yaratish uchun keraklil rasmni oching va Karsa menyusidan mos bandni tanlang</string>
   <string name="label_manager_timestamp_text">Soʻnggi oʻzgarish: <xliff:g id="timestamp" example="1/1/11 11:11 AM">%1$s</xliff:g></string>
   <string name="search_mode_cancel">Qidiruv bekor qilindi.</string>
   <string name="notification_type_status_started">Boshlandi</string>
@@ -69,7 +69,7 @@
   <string name="summary_pref_allow_frequent_content_change_announcement">Bunga yuklab olish va navigatsiya paytidagi bildirishnomalar kiradi. Sozlama oʻchiq boʻlsa, kamroq bildirishnoma chiqadi.</string>
   <string name="title_pref_explore_by_touch">Teginib oʻrganish</string>
   <string name="title_pref_category_controls">Boshqaruv</string>
-  <string name="title_pref_category_reduce_latency_summary">Bu sozlamalar ekranga tegingandan keyin SandFly tezroq javob berishini taʼminlaydi</string>
+  <string name="title_pref_category_reduce_latency_summary">Bu sozlamalar ekranga tegingandan keyin Karsa tezroq javob berishini taʼminlaydi</string>
   <string name="reset_latency_settings_title">Barcha kechikish sozlamalarini asliga qaytarish</string>
   <string name="title_pref_single_tap">Faollashtirish uchun bir marta bosing</string>
   <string name="summary_pref_single_tap">Fokusdagi elementni faollashtirish uchun ustiga bir marta bosing. Ikki marta teginishdan koʻra tezroq navigatsiya.</string>
@@ -78,7 +78,7 @@
   <string name="title_pref_category_manage_focus_indicator">Fokus koʻrsatkichi</string>
   <string name="title_pref_category_manage_gestures">Imo-ishoralar</string>
   <string name="title_pref_manage_labels">Maxsus yorliqlar</string>
-  <string name="title_pref_category_context_menu">SandFly menyusi</string>
+  <string name="title_pref_category_context_menu">Karsa menyusi</string>
   <string name="title_pref_category_selector_menu">Oʻqish boshqaruvi</string>
   <string name="title_pref_category_navigation_menu">Navigatsiya parametrlarini tahrirlash</string>
   <string name="title_pref_manage_keyboard_shortcuts">Tezkor tugmalar</string>
@@ -88,13 +88,13 @@
   <string name="title_pref_show_tos">Xizmat shartlari</string>
   <string name="title_pref_show_privacy_policy">Maxfiylik siyosati</string>
   <string name="title_pref_category_fingerprint_touch_shortcuts">Barmoq izi ishoralari</string>
-  <string name="title_pref_category_tutorial">SandFly darsligi</string>
+  <string name="title_pref_category_tutorial">Karsa darsligi</string>
   <string name="title_pref_category_help_no_tutorial">Yordam</string>
   <string name="title_pref_advanced_settings">Kengaytirilgan sozlamalar</string>
-  <string name="title_pref_show_exit_watermark">SandFly qulayligini faolsizlantirish tartibi</string>
-  <string name="summary_pref_show_exit_watermark">SandFly yoqilganda, uni qanday oʻchirish koʻrsatiladi</string>
-  <string name="talkback_exit_watermark_text">SandFly yoqildi. Faolsizlantirish uchun ekranda 2 ta barmoq bilan 5 soniya bosib turing. Bu xabar chiqmasligi uchun 3 ta barmoq bilan SandFly menyusini bosing.</string>
-  <string name="talkback_exit_watermark_hint_text">SandFly yoniqligini anglatuvchi ekranni koʻrsatish. SandFly faolsizlanishi uchun 2 ta barmogʻingizni ekranga 5 soniya bosib turing Bu ekranni olib tashlash uchun SandFly sozlamalariga kiring.</string>
+  <string name="title_pref_show_exit_watermark">Karsa qulayligini faolsizlantirish tartibi</string>
+  <string name="summary_pref_show_exit_watermark">Karsa yoqilganda, uni qanday oʻchirish koʻrsatiladi</string>
+  <string name="talkback_exit_watermark_text">Karsa yoqildi. Faolsizlantirish uchun ekranda 2 ta barmoq bilan 5 soniya bosib turing. Bu xabar chiqmasligi uchun 3 ta barmoq bilan Karsa menyusini bosing.</string>
+  <string name="talkback_exit_watermark_hint_text">Karsa yoniqligini anglatuvchi ekranni koʻrsatish. Karsa faolsizlanishi uchun 2 ta barmogʻingizni ekranga 5 soniya bosib turing Bu ekranni olib tashlash uchun Karsa sozlamalariga kiring.</string>
   <string name="reset_gesture_settings_title">Ishora sozlamalarini tiklash</string>
   <string name="one_finger_gestures_title">1 barmoq</string>
   <string name="one_finger_back_forth_gestures_title">1 barmoq bilan oldinga-orqaga</string>
@@ -110,7 +110,7 @@
   <string name="pref_verbosity_preset_change"><xliff:g id="preset_name" example="High">%1$s</xliff:g> tafsilotlar darajasi faollashtirildi.</string>
   <string name="pref_gesture_set_entry_0">0</string>
   <string name="pref_gesture_set_entry_1">1</string>
-  <string name="keycombo_keymap_changes_instruction_title">SandFly terilmasini yangilang</string>
+  <string name="keycombo_keymap_changes_instruction_title">Karsa terilmasini yangilang</string>
   <string name="keycombo_keymap_changes_activity_content">Tezkor tugmalardan foydalanishda davom etish uchun Sozlamalarga kirib, eski terilmani asosiy terilmaga almashtiring.
       &lt;br&gt;&lt;br&gt;&lt;b&gt;Asosiy terilmaning farqi nimada?&lt;/b&gt;
       &lt;br&gt;&lt;br&gt;&lt;ul&gt;&lt;li&gt;Koʻproq navigatsiya va veb-navigatsiya amallari bor.&lt;/li&gt;
@@ -122,12 +122,12 @@
   <string name="keycombo_menu_select_keymap">Terilmani tanlash</string>
   <string name="keycombo_menu_reset_keymap">Terilmani asliga qaytarish</string>
   <string name="keycombo_menu_view_system_keyboard_shortcuts">Tizim tezkor tugmalari</string>
-  <string name="keycombo_menu_choose_trigger_modifier">SandFly tugmasini tanlang</string>
-  <string name="keycombo_menu_announce_new_trigger_modifier">SandFly tugmasi %1$s etib oʻzgartirildi.</string>
+  <string name="keycombo_menu_choose_trigger_modifier">Karsa tugmasini tanlang</string>
+  <string name="keycombo_menu_announce_new_trigger_modifier">Karsa tugmasi %1$s etib oʻzgartirildi.</string>
   <string name="keycombo_menu_announce_active_keymap">%1$s faollashtirildi.</string>
   <string name="keycombo_menu_announce_reset_keymap">Tugmalar sxemasi qayta yuklandi.</string>
   <string name="keycombo_announce_shortcut_not_supported">Tezkor tugmalar qoʻllab-quvvatlanmaydi</string>
-  <string name="value_new_keymap">SandFly tugmalar sxemasi</string>
+  <string name="value_new_keymap">Karsa tugmalar sxemasi</string>
   <string name="keycombo_menu_category_navigation">Navigatsiya amallari</string>
   <string name="keycombo_menu_navigate_up">Avvalgi turkumga oʻtish (oʻqish boshqaruvi asosida)</string>
   <string name="keycombo_menu_navigate_down">Keyingi turkumga oʻtish (oʻqish boshqaruvi asosida)</string>
@@ -174,12 +174,12 @@
   <string name="keycombo_menu_other_show_link_list">Havolalar roʻyxatini chiqarish</string>
   <string name="keycombo_menu_other_show_control_list">Tugmalar roʻyxatini chiqarish</string>
   <string name="keycombo_menu_other_show_table_list">Jadvallar roʻyxatini chiqarish</string>
-  <string name="keycombo_menu_other_talkback_context_menu">SandFly menyusini koʻrsatish</string>
+  <string name="keycombo_menu_other_talkback_context_menu">Karsa menyusini koʻrsatish</string>
   <string name="keycombo_menu_other_custom_actions">Amallarni koʻrsatish</string>
   <string name="keycombo_menu_other_language_options">Oʻrnatilgan tillarni koʻrsatish</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">Oxirgi iborani nusxalash</string>
   <string name="keycombo_menu_other_open_tts_settings">Nutq sintezatori sozlamalarini ochish</string>
-  <string name="keycombo_menu_other_open_talkback_settings">SandFly sozlamalarini ochish</string>
+  <string name="keycombo_menu_other_open_talkback_settings">Karsa sozlamalarini ochish</string>
   <string name="keycombo_menu_other_report_issue">Fikr-mulohaza yuborish</string>
   <string name="keycombo_menu_other_cycle_typing_echo">Terishda aytilish turini almashtirish</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">Tezkor tugmalar roʻyxatini chiqarish</string>
@@ -252,7 +252,7 @@
   <string name="message_in_reset_keymap_confirm_dialog">Bu tugmalar sxemasi uchun tezkor tugmalarni birlamchi qiymatlariga qayta tiklamoqchimisiz? Yodda tuting, bu amalni ortga qaytarib boʻlmaydi.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Asliga qaytarish</string>
   <string name="template_keycombo_menu_browse_mode_command">Kezish rejimida %1$s</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Yangi tezkor tugmani belgilash uchun %1$s SandFly tugmasi bilan tugmalar birikmasini bosing.</string>
+  <string name="keycombo_assign_dialog_default_keymap_instruction">Yangi tezkor tugmani belgilash uchun %1$s Karsa tugmasi bilan tugmalar birikmasini bosing.</string>
   <string name="keycombo_unassigned">Tayinlanmagan</string>
   <string name="save_button_in_keycombo_assign_dialog">Saqlash</string>
   <string name="clear_button_in_keycombo_assign_dialog">Tozalash</string>
@@ -278,7 +278,7 @@
   <string name="pref_node_desc_order_title">Element tafsilotlari tartibi</string>
   <string name="pref_time_feedback_format_title">Vaqt formati</string>
   <string name="title_pref_latency_reduction">Kechikishni kamaytirish</string>
-  <string name="talkback_latency_reduction_summary">Ekranga tegingandan keyin SandFly tezroq javob beradi</string>
+  <string name="talkback_latency_reduction_summary">Ekranga tegingandan keyin Karsa tezroq javob beradi</string>
   <string name="summary_pref_intonation">Oʻchirib tashlangan harflarni baland ovozda aytish</string>
   <string name="title_pref_brailledisplay">Brayl ekrani</string>
   <string name="title_pref_brailleime">Brayl klaviaturasi</string>
@@ -304,14 +304,14 @@
   <string name="title_pref_typing_confirmation">Yozish usuli</string>
   <string name="title_pref_typing_long_tap_duration">Yozayotganda kechikish tugmasini bosib turing</string>
   <string name="title_pref_touch_explore_timeout">Matn kiritishdagi fokusda kechikish</string>
-  <string name="message_pref_touch_explore_latency">Kechikish qanchalik qisqa boʻlsa, klaviaturaga tekkaningizdan keyin SandFly shunchalik tez gapiradi.\n\nKechikishni tanlang</string>
+  <string name="message_pref_touch_explore_latency">Kechikish qanchalik qisqa boʻlsa, klaviaturaga tekkaningizdan keyin Karsa shunchalik tez gapiradi.\n\nKechikishni tanlang</string>
   <string name="title_pref_touch_focus_timeout">Fokus kechikishi</string>
-  <string name="title_pref_talkback_gesture_detection">SandFly| funksiyasida imo-ishoralarni aniqlashni yoqish</string>
-  <string name="toast_pref_talkback_gesture_detection">Oʻzgarishlar kuchga kirishi uchun SandFly funksiyasini qayta ishga tushiring.</string>
+  <string name="title_pref_talkback_gesture_detection">Karsa| funksiyasida imo-ishoralarni aniqlashni yoqish</string>
+  <string name="toast_pref_talkback_gesture_detection">Oʻzgarishlar kuchga kirishi uchun Karsa funksiyasini qayta ishga tushiring.</string>
   <string name="title_pref_auto_image_captioning">Avtomatik tavsiflar</string>
   <string name="title_pref_gemini_settings">Gemini sozlamalari</string>
   <string name="title_pref_gemini_enabled">Gemini ovozli buyruqlari</string>
-  <string name="title_pref_category_automatic_description_summary">SandFly menyusidagi \“Rasmga tavsif berish\” bandini tanlab, AI yordamida batafsil rasm tavsiflarini oling.\n\nShuningdek, rasm yoki belgini fokuslab, avtomatik tavsiflarni olish mumkin. Avtomatik tavsiflar ishlashida internet aloqasi kerak emas.</string>
+  <string name="title_pref_category_automatic_description_summary">Karsa menyusidagi \“Rasmga tavsif berish\” bandini tanlab, AI yordamida batafsil rasm tavsiflarini oling.\n\nShuningdek, rasm yoki belgini fokuslab, avtomatik tavsiflarni olish mumkin. Avtomatik tavsiflar ishlashida internet aloqasi kerak emas.</string>
   <string name="title_pref_icon_detection">Avtomatik belgi tavsiflari</string>
   <string name="title_pref_image_description">Avtomatik rasm tavsiflari</string>
   <string name="title_pref_text_recognition">Rasmlardagi matn uchun avtomatik tavsiflar</string>
@@ -343,8 +343,8 @@
   <string name="summary_pref_gemini_support_disabled">Gemini oʻchiq</string>
   <string name="screen_dimmed">Ekran xira</string>
   <string name="screen_brightness_restored">Ekran yorqin</string>
-  <string name="screen_dimming_exit_instruction_line1">Ekran SandFly maxsus imkoniyatlar xizmati tomonidan yashirildi</string>
-  <string name="screen_dimming_exit_instruction_line2">Buni oʻzgartirish uchun <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> bilan SandFly menyusini ochib, “<xliff:g id="menu item" example="show screen">%2$s</xliff:g>” bandini tanlang, keyin ikki marta tegining.</string>
+  <string name="screen_dimming_exit_instruction_line1">Ekran Karsa maxsus imkoniyatlar xizmati tomonidan yashirildi</string>
+  <string name="screen_dimming_exit_instruction_line2">Buni oʻzgartirish uchun <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> bilan Karsa menyusini ochib, “<xliff:g id="menu item" example="show screen">%2$s</xliff:g>” bandini tanlang, keyin ikki marta tegining.</string>
   <string name="shortcut_title_basic_navigation">Asosiy navigatsiya</string>
   <string name="shortcut_title_system_actions">Tizim amallari</string>
   <string name="shortcut_title_reading_control">Oʻqish</string>
@@ -372,7 +372,7 @@
   <string name="shortcut_notifications">Bildirishnomalar</string>
   <string name="shortcut_quick_settings">Tezkor sozlamalar</string>
   <string name="shortcut_show_custom_actions">Maxsus amallarni chiqarish</string>
-  <string name="shortcut_talkback_breakout">SandFly menyusini ochish</string>
+  <string name="shortcut_talkback_breakout">Karsa menyusini ochish</string>
   <string name="shortcut_pause_or_resume_feedback">Nutqni pauza qilish yoki davom ettirish</string>
   <string name="shortcut_toggle_voice_feedback">Nutqni yoqish yoki oʻchirish</string>
   <string name="shortcut_read_from_top">Boshidan boshlab oʻqish</string>
@@ -387,10 +387,10 @@
   <string name="shortcut_perform_click_action">Faollashtirish</string>
   <string name="shortcut_perform_double_click_action">Ikki marta bosish</string>
   <string name="shortcut_perform_long_click_action">Bosib turish</string>
-  <string name="talkback_menu_title">SandFly menyusi</string>
+  <string name="talkback_menu_title">Karsa menyusi</string>
   <string name="talkback_menu_close_button_text">@string/close_string</string>
   <string name="talkback_menu_more_options_text">Boshqa menyu opsiyalari sozlash yakunlangach yoki qurilmangiz ochilgach ishlaydi</string>
-  <string name="talkback_menu_title_content_description">SandFly menyusi. SandFly menyusini varaqlash uchun oʻngga suring.\n\nDarslikka qaytish uchun 2 ta barmoq bilan ekran chetidan chapga yoki oʻngga suring.</string>
+  <string name="talkback_menu_title_content_description">Karsa menyusi. Karsa menyusini varaqlash uchun oʻngga suring.\n\nDarslikka qaytish uchun 2 ta barmoq bilan ekran chetidan chapga yoki oʻngga suring.</string>
   <string name="shortcut_show_language_options">Nutq tilini almashtirish</string>
   <string name="shortcut_select_next_setting">Keyingi oʻqish boshqaruvi elementi</string>
   <string name="shortcut_select_previous_setting">Avvalgi oʻqish boshqaruvi elementi</string>
@@ -468,7 +468,7 @@
   <string name="title_show_screen_search">Ekrandan qidirish</string>
   <string name="title_show_voice_commands">Ovozli buyruqlar</string>
   <string name="title_show_keyboard_shortcuts">Tezkor tugmalar</string>
-  <string name="talkback_show_talkback_settings">SandFly sozlamalari</string>
+  <string name="talkback_show_talkback_settings">Karsa sozlamalari</string>
   <string name="title_show_braille_display_settings">Brayl ekrani sozlamalari</string>
   <string name="title_granularity_default">Standart navigatsiya</string>
   <string name="title_action_dismiss">Yopish</string>
@@ -487,15 +487,15 @@
   <string name="summary_granularity">Belgi, soʻz, qator va hokazolarni oʻqish</string>
   <string name="summary_read_from_top">Ekrandagi barcha elementlarni tepadan pastga qarab oʻqish</string>
   <string name="summary_read_from_current">Ekrandagi barcha elementlarni fokusga olinganidan boshlab oʻqish</string>
-  <string name="summary_copy_last_spoken_phrase">SandFly aytgan oxirgi iborani matnni joylash uchun vaqtinchalik xotiraga nusxalash</string>
-  <string name="summary_spell_last_spoken_phrase">SandFly aytgan oxirgi iborani harflab talaffuz qilish</string>
-  <string name="summary_repeat_last_spoken_phrase">SandFly aytgan oxirgi iborani qaytadan eshitish</string>
+  <string name="summary_copy_last_spoken_phrase">Karsa aytgan oxirgi iborani matnni joylash uchun vaqtinchalik xotiraga nusxalash</string>
+  <string name="summary_spell_last_spoken_phrase">Karsa aytgan oxirgi iborani harflab talaffuz qilish</string>
+  <string name="summary_repeat_last_spoken_phrase">Karsa aytgan oxirgi iborani qaytadan eshitish</string>
   <string name="summary_perform_screen_search">Ekrandagi matnni topish uchun qidiruv soʻrovini kiriting</string>
-  <string name="summary_voice_commands">Ovozingiz bilan SandFly funksiyasini boshqaring</string>
+  <string name="summary_voice_commands">Ovozingiz bilan Karsa funksiyasini boshqaring</string>
   <string name="summary_show_hide_screen">Jamoat joylarida ekrandagi kontent boshqalarga koʻrinmasligi uchun uni berkiting. Ekran berkitilgandan keyin normal holatga qaytaring.</string>
   <string name="summary_control_speak_time">Ekran yoqilganda vaqt baland ovozda aytilishini sozlash</string>
   <string name="summary_show_keyboard_shortcuts_preferences">Tezkor tugmalar roʻyxatini ochish</string>
-  <string name="summary_talkback_preferences">SandFly sozlamalarini ochish</string>
+  <string name="summary_talkback_preferences">Karsa sozlamalarini ochish</string>
   <string name="summary_braile_display_preferences">Brayl ekrani sozlamalarini ochish</string>
   <string name="summary_system_actions">Barcha ilovalar va tezkor sozlamalarga oʻtish</string>
   <string name="summary_tts_settings">Nutq sintezatori sozlamalarini ochish</string>
@@ -536,14 +536,14 @@
   <string name="summary_row">Jadvalda qatorlar aro sakrash</string>
   <string name="summary_column">Jadvalda ustunlar aro sakrash</string>
   <string name="summary_granularity_default">Har bir elementni tartib asosida oʻqish</string>
-  <string name="summary_speech_rate">SandFly gapirish tezligini oʻzgartirish</string>
+  <string name="summary_speech_rate">Karsa gapirish tezligini oʻzgartirish</string>
   <string name="summary_selector_menu_verbosity">Tugmalar, foydalanish tavsiyalari va boshqalarni ovoz chiqarib oʻqishni oʻzgartirish</string>
   <string name="summary_selector_menu_punctuation">Tinish belgilari va maxsus belgilarni oʻqib eshittirish yoki eshittirmaslikni tanlang</string>
   <string name="summary_language">Mavjud matndan-nutqqa tillar ichidan ogʻzaki tilni oʻzgartirish</string>
   <string name="summary_sound_feedback">Kezish davomida karnay signali orqali amalni tasdiqlash kabi tovushli effektlarni tinglang</string>
   <string name="summary_vibration_feedback">Elementlarni tanlash kabi amallar vaqtida tebranishlarni sezing. Ilovalar yoki tizim tebranishlaridan tashqari.</string>
   <string name="summary_hide_screen">Ekrandagi kontent boshqalarga koʻrinmasligi uchun uni berkiting.</string>
-  <string name="summary_audio_ducking">SandFly oʻqib beryotganda boshqa tovushlarni pasaytirish</string>
+  <string name="summary_audio_ducking">Karsa oʻqib beryotganda boshqa tovushlarni pasaytirish</string>
   <string name="summary_support_scroll_seq">Orqaga yoki oldinga varaqlang</string>
   <string name="summary_support_change_a11y_volume">Qulaylik tovushini balandlatish va pasaytirish</string>
   <string name="summary_support_change_touch_explore_latency">Yozish fokusi kechikishini oshirish yoki kamaytirish</string>
@@ -552,7 +552,7 @@
   <string name="summary_screen_overview_no_actions">Ekrandagi kontent xulosasini tinglang</string>
   <string name="summary_image_caption">Tanlangan rasm ichidagi matn va belgilarni oʻqib eshittirish</string>
   <string name="summary_typo_suggestions">Kursor xato ustida turganda chiqadi</string>
-  <string name="summary_cache_keyboard_keys">SandFly yozganingizda kechikishni kamaytirish uchun eʼlonlarni oldindan yuklaydi</string>
+  <string name="summary_cache_keyboard_keys">Karsa yozganingizda kechikishni kamaytirish uchun eʼlonlarni oldindan yuklaydi</string>
   <string name="summary_cache_keyboard_keys_disabled">Bu funksiya uchun Google Nutq sintezatoridan foydalaning</string>
   <string name="title_pref_shortcut_up">Tepaga surish</string>
   <string name="title_pref_shortcut_up_xr">Ikkinchi qoʻlni oʻzingizga qaratib, chimdish va tepaga surish</string>
@@ -640,26 +640,26 @@
   <string name="title_pref_system_physical_keyboard">Android tashqi klaviatura sozlamalari</string>
   <string name="title_pref_keypad_letter_keys">Harf tugmalari raqamli klaviatura tugmalarini bosadi</string>
   <string name="title_pref_enter_sends_messages">Enter xabarlarni yuboradi</string>
-  <string name="sandfly_keyboard_name">SandFly klaviaturasi</string>
-  <string name="title_pref_sandfly_keyboard_held_keys">Bosib turilgan tugmalar kiritishi</string>
-  <string-array name="pref_sandfly_keyboard_held_keys_entries">
+  <string name="karsa_keyboard_name">Karsa klaviaturasi</string>
+  <string name="title_pref_karsa_keyboard_held_keys">Bosib turilgan tugmalar kiritishi</string>
+  <string-array name="pref_karsa_keyboard_held_keys_entries">
     <item>Alt belgisi</item>
     <item>Katta harf</item>
     <item>Takroriy belgi</item>
   </string-array>
   <string name="shortcut_search_emoji">Emoji qidirish</string>
   <string name="shortcut_choose_symbol">Belgi tanlash</string>
-  <string name="sandfly_keyboard_emoji_search">Emoji qidiruvi</string>
-  <string name="sandfly_keyboard_symbols">Belgilar</string>
-  <string name="sandfly_keyboard_chooser_item">%1$s, %2$d / %3$d</string>
-  <string name="sandfly_keyboard_no_matches">Mosliklar yoʻq</string>
-  <string name="sandfly_keyboard_chooser_closed">Yopildi</string>
-  <string name="sandfly_keyboard_needed">Matn maydonida SandFly klaviaturasi kerak</string>
+  <string name="karsa_keyboard_emoji_search">Emoji qidiruvi</string>
+  <string name="karsa_keyboard_symbols">Belgilar</string>
+  <string name="karsa_keyboard_chooser_item">%1$s, %2$d / %3$d</string>
+  <string name="karsa_keyboard_no_matches">Mosliklar yoʻq</string>
+  <string name="karsa_keyboard_chooser_closed">Yopildi</string>
+  <string name="karsa_keyboard_needed">Matn maydonida Karsa klaviaturasi kerak</string>
   <string name="shortcut_toggle_editing_mode">Tahrirlash rejimini yoqish yoki oʻchirish</string>
-  <string name="sandfly_keyboard_editing_mode_on">Tahrirlash rejimi yoniq</string>
-  <string name="sandfly_keyboard_editing_mode_off">Tahrirlash rejimi oʻchiq</string>
-  <string name="sandfly_keyboard_selecting_on">Tanlash yoniq</string>
-  <string name="sandfly_keyboard_selecting_off">Tanlash oʻchiq</string>
+  <string name="karsa_keyboard_editing_mode_on">Tahrirlash rejimi yoniq</string>
+  <string name="karsa_keyboard_editing_mode_off">Tahrirlash rejimi oʻchiq</string>
+  <string name="karsa_keyboard_selecting_on">Tanlash yoniq</string>
+  <string name="karsa_keyboard_selecting_off">Tanlash oʻchiq</string>
   <string name="keycombo_only_while_editing">Faqat tahrirlash vaqtida</string>
   <string name="keycombo_keys_while_editing">Tahrirlash vaqtida <xliff:g id="keys" example="Alt+Space">%1$s</xliff:g></string>
   <string name="value_keyboard_echo_none">Hech qanday</string>
@@ -680,7 +680,7 @@
   <string name="label_dialog_text">Yorliq sifatida ishlatiladigan matnni kiriting\nElementning ichki nomi: %1$s</string>
   <string name="label_dialog_edit_hint">Yorliq matni</string>
   <string name="label_import">Maxsus yorliqlarni import qilish</string>
-  <string name="label_import_dialog_title">SandFly xizmatiga maxsus yorliqlarni import qilish</string>
+  <string name="label_import_dialog_title">Karsa xizmatiga maxsus yorliqlarni import qilish</string>
   <string name="label_import_dialog_message">Ziddiyat yuz berganda takroriy yorliqlarni almashtirishni yoki oʻtkazib yuborishni tanlang</string>
   <string name="label_import_dialog_skip">Tashlab ketish</string>
   <string name="label_import_dialog_override">Almashtirish</string>
@@ -693,7 +693,7 @@
   <string name="label_choose_app_to_import">Yorliqlarni import qilish uchun ilovani tanlang:</string>
   <string name="label_choose_app_to_export">Yorliqlarni eksport qilish uchun ilovani tanlang:</string>
   <string name="dialog_title_dim_screen">Ekran xiralashtirilsinmi?</string>
-  <string name="dialog_message_dim_screen">Yanada ishonchli maxfiylikni taʼminlash uchun ekran oʻchiriladi. Ammo ekranning yoqilishi, SandFly va boshqa qulayliklar menyusi haqidagi xabarlar chiqishda davom etadi.</string>
+  <string name="dialog_message_dim_screen">Yanada ishonchli maxfiylikni taʼminlash uchun ekran oʻchiriladi. Ammo ekranning yoqilishi, Karsa va boshqa qulayliklar menyusi haqidagi xabarlar chiqishda davom etadi.</string>
   <string name="button_disable_all_events">Hammasini oʻchirish</string>
   <string name="button_enable_all_events">Hammasini yoqish</string>
   <string name="dialog_title_disable_exploration">“Teginib oʻrganish” funksiyasi oʻchirib qoʻyilsinmi?</string>
@@ -710,7 +710,7 @@
   <string name="dialog_title_diagnosis_mode">Diagnostika rejimi yoqilsinmi?</string>
   <string name="dialog_message_diagnosis_mode">Diagnostika rejimi debaglashga yordam beradi.  Undagi “4 ta barmoq bilan teginish” ishorasi ekrandagi kontentni tizim jurnallariga nusxalashda ishlatiladi.  Diqqat qiling, bu kontentda shaxsiy axborotingiz boʻlishi mumkin. \n\n Diagnostika rejimi yoqilsinmi?</string>
   <string name="title_request_phone_permission">Telefonga kirishga ruxsat berilsinmi?</string>
-  <string name="message_request_phone_permission">Bu SandFly funksiyasiga chaqiruv vaqtida bildirishnomalar ovozini pasaytirishida yordam beradi</string>
+  <string name="message_request_phone_permission">Bu Karsa funksiyasiga chaqiruv vaqtida bildirishnomalar ovozini pasaytirishida yordam beradi</string>
   <string name="continue_button">Davom etish</string>
   <string name="links">Havolalar</string>
   <string name="start_of_page">Bundan oldin boshqa %1$s topilmadi</string>
@@ -766,7 +766,7 @@
   <string name="title_pref_a11y_volume">Maxsus imkoniyatlarda tovush balandligi</string>
   <string name="title_pref_touch_explore_latency">Matn kiritishdagi fokusda kechikish</string>
   <string name="title_pref_touch_focus_latency">Fokus kechikishi</string>
-  <string name="message_pref_touch_focus_latency">Kechikish qanchalik qisqa boʻlsa, ekranga tekkaningizdan keyin SandFly shunchalik tez gapiradi</string>
+  <string name="message_pref_touch_focus_latency">Kechikish qanchalik qisqa boʻlsa, ekranga tekkaningizdan keyin Karsa shunchalik tez gapiradi</string>
   <string name="message_pref_typing_method_prefix">Matn yozishda eng kam kechikish uchun “Biror tugmani tanlash uchun barmoq bilan bosib, keyin koʻtarish” bandini tanlang</string>
   <string name="message_pref_typing_method_postfix">Shuningdek, istalgan payt yozish uchun ajratib bosish imkoniyatini ishlatish mumkin. Buning uchun istalgan tugmani tanlagani bitta barmogʻingizni bosib turib, boshqa barmoq bilan ekranga tegining.</string>
   <string name="title_pref_talkback_speech_rate">Nutq tezligi</string>
@@ -796,13 +796,13 @@
   <string name="msg_matches_found">{matches,plural, =0{Bu ekrandan hech narsa topilmadi}=1{# ta moslik}other{# ta moslik}}</string>
   <string name="msg_no_matches">Bu ekrandan hech narsa topilmadi</string>
   <string name="dialog_title_continuous_reading_mode">Pauzasiz oʻqish qanday ishlaydi</string>
-  <string name="dialog_message_continuous_reading_mode">“Boshidan boshlab oʻqish” yoki “Fokusga olingan elementdan oʻqish” tanlangandan keyin ham matn oʻqilayotganda oldingi yoki keyingi elementga oʻtishingiz mumkin. Bu bilan osongina orqaga qaytish yoki oldinga oʻtib ketish mumkin.\n\nSandFly gapirayotganda ovoz balandligini sozlash uchun ovozni oshirish yoki pasaytirish tugmasini bosing.</string>
+  <string name="dialog_message_continuous_reading_mode">“Boshidan boshlab oʻqish” yoki “Fokusga olingan elementdan oʻqish” tanlangandan keyin ham matn oʻqilayotganda oldingi yoki keyingi elementga oʻtishingiz mumkin. Bu bilan osongina orqaga qaytish yoki oldinga oʻtib ketish mumkin.\n\nKarsa gapirayotganda ovoz balandligini sozlash uchun ovozni oshirish yoki pasaytirish tugmasini bosing.</string>
   <string name="always_show_this_message_label">Bu xabar doim chiqsin</string>
-  <string name="dialog_title_voice_commands">SandFly xizmatini ovozli buyruqlar bilan boshqaring</string>
-  <string name="dialog_message_voice_commands">Quyidagi narsalarni aytishga urining:\n\n• Nusxalash\n• Fokusga olingan elementdan oʻqish\n• [Saqlangan narsani] qidirish\n• [Tezroq] gapirish\n• SandFly sozlamalari\n\nBajariladigan barcha buyruqlar bilan “<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>” deb aytish orqali tanishing</string>
+  <string name="dialog_title_voice_commands">Karsa xizmatini ovozli buyruqlar bilan boshqaring</string>
+  <string name="dialog_message_voice_commands">Quyidagi narsalarni aytishga urining:\n\n• Nusxalash\n• Fokusga olingan elementdan oʻqish\n• [Saqlangan narsani] qidirish\n• [Tezroq] gapirish\n• Karsa sozlamalari\n\nBajariladigan barcha buyruqlar bilan “<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>” deb aytish orqali tanishing</string>
   <string name="start_voice_command">Ovozli buyruqlar ishlatish</string>
-  <string name="dialog_title_pass_through_mode">SandFly ishoralari oʻrniga tizim ishoralaridan foydalanish</string>
-  <string name="dialog_message_pass_through_mode">Jiringlash eshitsangiz, SandFly bilan ishlamaydigan tizim ishorasidan foydalanishingiz mumkin. Bu asl ishora hisoblanadi.</string>
+  <string name="dialog_title_pass_through_mode">Karsa ishoralari oʻrniga tizim ishoralaridan foydalanish</string>
+  <string name="dialog_message_pass_through_mode">Jiringlash eshitsangiz, Karsa bilan ishlamaydigan tizim ishorasidan foydalanishingiz mumkin. Bu asl ishora hisoblanadi.</string>
   <string name="hint_pass_through_mode_on_for_keyboard_shortcuts">Keyingi tugmalar bosilishini oʻtkazib yuborish</string>
   <string name="screen_search_hint_type_search_screen">Qidiruv ekrani</string>
   <string name="screen_search_hint_type_search_headings">Sarlavhalarni qidirish</string>
@@ -811,7 +811,7 @@
   <string name="screen_search_hint_type_search_controls">Qidiruv boshqaruv elementlari</string>
   <string name="screen_search_hint_type_search_tables">Jadvallarni qidirish</string>
   <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">SandFly bildirishnomalar kanali</string>
+  <string name="talkback_notification_channel_description">Karsa bildirishnomalar kanali</string>
   <string name="speech_pitch_maximum">Eng yuqori nutq ohangi</string>
   <string name="speech_pitch_minimum">Eng past nutq ohangi</string>
   <string name="reset_speech_rate_and_pitch">Nutq tezligi va oraliqni asliga qaytarish</string>
@@ -825,13 +825,13 @@
   <string name="adjust_granularity_hint">%2$s bilan oʻqish uchun %1$s</string>
   <string name="adjust_typo_hint">Takliflar uchun %1$s.</string>
   <string name="use_action_hint">Amalni bajarish uchun ikki marta bosing</string>
-  <string name="no_adjust_setting_gesture">Buni ishlatish uchun SandFly sozlamalariga qaytib, ”<xliff:g example="selected setting next action">%1$s</xliff:g>” ishorasini kiriting</string>
-  <string name="no_navigate_typo_gesture">Buni ishlatish uchun SandFly sozlamalariga qaytib, imlo tekshiruvi ishorasini kiriting</string>
+  <string name="no_adjust_setting_gesture">Buni ishlatish uchun Karsa sozlamalariga qaytib, ”<xliff:g example="selected setting next action">%1$s</xliff:g>” ishorasini kiriting</string>
+  <string name="no_navigate_typo_gesture">Buni ishlatish uchun Karsa sozlamalariga qaytib, imlo tekshiruvi ishorasini kiriting</string>
   <string name="use_spelling_suggestion_hint">Matnni almashtirish uchun ikki marta bosing</string>
   <string name="screen_search_keyword_hint">kalit soʻz: %1$s</string>
-  <string name="screen_search_no_keyword_hint">Hozircha kalit soʻz berilmagan. Yangi qidiruvni boshlash uchun 3 barmoq bilan bosib turing yoki SandFly menyusida ekrandan qidirishni oching.</string>
-  <string name="screen_search_no_keyword_hint_pre_r">Hozircha kalit soʻz berilmagan. Yangi qidiruvni boshlash uchun chapga, keyin pastga suring yoki SandFly menyusida ekrandan qidirishni oching.</string>
-  <string name="switch_to_braille_keyboard_failure_msg">Brayl klaviaturasi yoqilmagan. SandFly sozlamalarini ochib, uni yoqing va qayta urining.</string>
+  <string name="screen_search_no_keyword_hint">Hozircha kalit soʻz berilmagan. Yangi qidiruvni boshlash uchun 3 barmoq bilan bosib turing yoki Karsa menyusida ekrandan qidirishni oching.</string>
+  <string name="screen_search_no_keyword_hint_pre_r">Hozircha kalit soʻz berilmagan. Yangi qidiruvni boshlash uchun chapga, keyin pastga suring yoki Karsa menyusida ekrandan qidirishni oching.</string>
+  <string name="switch_to_braille_keyboard_failure_msg">Brayl klaviaturasi yoqilmagan. Karsa sozlamalarini ochib, uni yoqing va qayta urining.</string>
   <string name="suggestions_window_available">Tavsiyalar mavjud</string>
   <string name="suggestions_window_available_with_gesture">Tavsiyalar mavjud. Kirish uchun %1$s</string>
   <string name="heads_up_window_available">Bildirishnoma bor</string>
@@ -845,25 +845,25 @@
   <string name="training_finish_button">Tugatish</string>
   <string name="training_navigate_up">Tepaga</string>
   <string name="training_tip">Maslahat</string>
-  <string name="tv_training_overview_step_title">SandFly qanday ishlaydi</string>
-  <string name="tv_training_overview_step_summary">SandFly — Google TalkBack asosidagi ekrandan oʻqish dasturi. U ekrandagi matnni ovoz chiqarib oʻqiydi va ovozli javob beradi, shuning uchun qurilmadan ekranga qaramasdan foydalanishingiz mumkin.\n\nSandFly yoqilganda ekranda tanlangan element ovoz chiqarib aytiladi, baʼzan qoʻshimcha maʼlumot yoki kontekst bilan.\n\nDavom etish uchun Tanlash tugmasini bosing. Tanlash tugmasi yoʻnalish tugmalarining markazida joylashgan — bu pultning yuqori qismidagi katta, dumaloq tugma.</string>
+  <string name="tv_training_overview_step_title">Karsa qanday ishlaydi</string>
+  <string name="tv_training_overview_step_summary">Karsa — Google TalkBack asosidagi ekrandan oʻqish dasturi. U ekrandagi matnni ovoz chiqarib oʻqiydi va ovozli javob beradi, shuning uchun qurilmadan ekranga qaramasdan foydalanishingiz mumkin.\n\nKarsa yoqilganda ekranda tanlangan element ovoz chiqarib aytiladi, baʼzan qoʻshimcha maʼlumot yoki kontekst bilan.\n\nDavom etish uchun Tanlash tugmasini bosing. Tanlash tugmasi yoʻnalish tugmalarining markazida joylashgan — bu pultning yuqori qismidagi katta, dumaloq tugma.</string>
   <string name="tv_training_remote_step_title">Masofaviy boshqaruv pultidan qanday foydalanish mumkin</string>
   <string name="tv_training_remote_step_summary">Ekran boʻylab harakatlanish uchun pultning yuqori qismidagi dumaloq tugmadan foydalaning. Ekrandagi obyektlarni tanlash uchun yoʻnalish tugmasining oʻrta qismini bosing.\n\nChapdagi ikkinchi qatorda “Orqaga” tugmasi joylashgan. Oʻng tomonda esa Assistent tugmasi joylashgan.\n\nUchinchi qatordagi chapda bosh ekran tugmasi bor. Oʻngda ovozsiz qilish tugmasi bor.\n\nChapdagi toʻrtinchi qatorda YouTube tugmasi joylashgan. Oʻng tomonda esa Netflix tugmasi joylashgan.\n\nShuningdek, pastki qatorda ikkita kichik tugma bor. Chapda quvvat tugmasi joylashgan. Oʻng tugma televizorning manba menyusini ochadi.\n\nTovush tugmalari pultning oʻng tomonida joylashgan.\n\nDavom etish uchun Tanlash tugmasini bosing.</string>
-  <string name="tv_training_shortcut_step_title">SandFly yorligʻi</string>
-  <string name="tv_training_shortcut_step_summary">SandFly menyusini ochish uchun Pastga va Orqaga tugmalarini bir vaqtning oʻzida 3 soniya bosib turing. Bu SandFly funksiyasini yoqadi yoki oʻchiradi.\n\nShuningdek, bu tugma orqali televizor Sozlamalarini ham ochish mumkin.\n\nDavom etish uchun Tanlash tugmasini bosing.</string>
-  <string name="new_feature_in_talkback_title">SandFlydagi yangi xususiyatlar</string>
+  <string name="tv_training_shortcut_step_title">Karsa yorligʻi</string>
+  <string name="tv_training_shortcut_step_summary">Karsa menyusini ochish uchun Pastga va Orqaga tugmalarini bir vaqtning oʻzida 3 soniya bosib turing. Bu Karsa funksiyasini yoqadi yoki oʻchiradi.\n\nShuningdek, bu tugma orqali televizor Sozlamalarini ham ochish mumkin.\n\nDavom etish uchun Tanlash tugmasini bosing.</string>
+  <string name="new_feature_in_talkback_title">Karsadagi yangi xususiyatlar</string>
   <string name="exit_tutorial_title">Qarab chiqdingizmi?</string>
-  <string name="exit_tutorial_content">Darslikka SandFly sozlamalari orqali istalgan vaqtda qaytish mumkin.</string>
-  <string name="exit_onboarding_content">Istalgan vaqtda SandFly sozlamalarida yangi funksiyalarni koʻrib chiqishingiz mumkin.</string>
+  <string name="exit_tutorial_content">Darslikka Karsa sozlamalari orqali istalgan vaqtda qaytish mumkin.</string>
+  <string name="exit_onboarding_content">Istalgan vaqtda Karsa sozlamalarida yangi funksiyalarni koʻrib chiqishingiz mumkin.</string>
   <string name="keep_reviewing_tutorial_button">Davom etish</string>
-  <string name="welcome_to_updated_talkback_title">Yangilangan SandFly xizmatiga xush kelibsiz</string>
+  <string name="welcome_to_updated_talkback_title">Yangilangan Karsa xizmatiga xush kelibsiz</string>
   <string name="navigation_heading">Navigatsiya</string>
   <string name="setting_selector_heading">Oʻqish boshqaruvi</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">Video yoki musiqa ilovasida mediani pauza qilish yoki ijro etish uchun ikki barmoq bilan ikki marta bosing. Hoziroq sinang.</string>
   <string name="new_shortcut_gesture_pause_or_play_media_subtext">Boshqa ilovalar bu ishoradan telefon chaqiruvlariga javob berish yoki chaqiruvni tugatish kabi ishlar uchun foydalanishi mumkin. Bu ishora barcha ilovalarda ishlamasligi mumkin.</string>
   <string name="new_shortcut_gesture_pause_media_announcement">Media pauza qilingan yoki ijro etilmoqda. Odatda, bunda joriy video yoki musiqa pauza qilinadi yoki ijro etiladi. Davom etish uchun oʻngga suring.</string>
-  <string name="new_shortcut_gesture_stop_speech_text">SandFly gapirishini vaqtinchalik toʻxtatish uchun ikki barmoq bilan bosing.</string>
-  <string name="new_shortcut_gesture_stop_speech_announcement">SandFly nutqi toʻxtatildi. Odatda, bunda SandFly aytgan joriy ibora toʻxtatiladi. Davom etish uchun oʻngga suring.</string>
+  <string name="new_shortcut_gesture_stop_speech_text">Karsa gapirishini vaqtinchalik toʻxtatish uchun ikki barmoq bilan bosing.</string>
+  <string name="new_shortcut_gesture_stop_speech_announcement">Karsa nutqi toʻxtatildi. Odatda, bunda Karsa aytgan joriy ibora toʻxtatiladi. Davom etish uchun oʻngga suring.</string>
   <string name="new_shortcut_gesture_copy_text_text">Matndan nusxa olish uchun uch barmoq bilan ikki marta bosing.</string>
   <string name="new_shortcut_gesture_copy_text_announcement">Matndan nusxa olindi. Odatda bu ishora tanlangan matndan nusxa olish uchun ishlatiladi. Davom etish uchun oʻngga suring.</string>
   <string name="new_shortcut_gesture_paste_text_text">Matnni joylash uchun uch barmoq bilan uch marta bosing.</string>
@@ -873,27 +873,27 @@
   <string name="new_shortcut_gesture_selection_mode_text">Matn tanlash rejimini boshlash yoki tugatish uchun ikki barmoq bilan ikki marta bosish va barmoqni uzmay turing.</string>
   <string name="new_shortcut_gesture_selection_mode_on_announcement">Tanlash rejimi tugmasi. Odatda, kiritish maydonchasida ekaningizda matn tanlash rejimi ishga tushadi yoki yakunlanadi. Davom etish uchun oʻngga suring.</string>
   <string name="new_shortcut_gesture_reading_menu_text">Oʻqish boshqaruvidan foydalanish uchun 3 ta barmoq bilan chapga yoki oʻngga suring. 3 ta barmoq bilan tepaga yoki pastga surish ham mumkin.</string>
-  <string name="new_shortcut_gesture_note">Eslatma: Ayrim ishoralarni moslashtirgansiz, shuning uchun bu axborot aniq boʻlmasligi mumkin. Ishoralarni koʻrish uchun SandFly sozlamalariga kiring.</string>
-  <string name="welcome_to_android11_text">SandFly xizmatidan tezkor va osonroq foydalanish uchun yangi ishoralar kiritildi.\n\nBu ekranda yangi ishoralarni sinashingiz mumkin. Bu axborotni istalgan vaqt SandFly sozlamalari orqali tekshirish mumkin.</string>
-  <string name="new_gesture_notification_title">SandFly xizmatidagi yangi ishoralar</string>
-  <string name="new_gesture_notification_content">Yangi ishoralar bilan SandFlyni tezroq ishlatish haqida batafsil axborot olish uchun bosing.</string>
+  <string name="new_shortcut_gesture_note">Eslatma: Ayrim ishoralarni moslashtirgansiz, shuning uchun bu axborot aniq boʻlmasligi mumkin. Ishoralarni koʻrish uchun Karsa sozlamalariga kiring.</string>
+  <string name="welcome_to_android11_text">Karsa xizmatidan tezkor va osonroq foydalanish uchun yangi ishoralar kiritildi.\n\nBu ekranda yangi ishoralarni sinashingiz mumkin. Bu axborotni istalgan vaqt Karsa sozlamalari orqali tekshirish mumkin.</string>
+  <string name="new_gesture_notification_title">Karsa xizmatidagi yangi ishoralar</string>
+  <string name="new_gesture_notification_content">Yangi ishoralar bilan Karsani tezroq ishlatish haqida batafsil axborot olish uchun bosing.</string>
   <string name="dump_node_tree_description">Tugunlar daraxti jurnalga chop etildi.</string>
   <string name="report_gesture_description">Quyida oxirgi bajarilgan ishoralar keltirilgan, qaysi biri xato va yaxshi ishlamagani haqida xabar qiling.</string>
-  <string name="update_welcome_talkback_16.1">Bu SandFly yangilanishida qoʻshimcha tillarda “Ekranni tavsiflash” funksiyasi, shuningdek, SandFly funksiyasidan foydalanishni oson qiladigan boshqa tuzatishlar kiritildi.\n\nBu oʻzgarishlar haqida keyingi ekranlarda batafsil bilib olasiz.\n\nBu axborotni keyinroq SandFly sozlamalari &gt; SandFlydagi yangi xususiyatlar ruknida tekshirish mumkin.</string>
-  <string name="update_welcome_talkback_16.1_tts">Bu SandFly yangilanishida qoʻshimcha tillarda “Ekranni tavsiflash” funksiyasi, shuningdek, SandFly funksiyasidan foydalanishni oson qiladigan boshqa tuzatishlar kiritildi.\n\nBu oʻzgarishlar haqida keyingi ekranlarda batafsil bilib olasiz.\n\nBu axborotni keyinroq SandFly sozlamalari, keyin SandFlydagi yangi xususiyatlar ruknida tekshirish mumkin.</string>
+  <string name="update_welcome_talkback_16.1">Bu Karsa yangilanishida qoʻshimcha tillarda “Ekranni tavsiflash” funksiyasi, shuningdek, Karsa funksiyasidan foydalanishni oson qiladigan boshqa tuzatishlar kiritildi.\n\nBu oʻzgarishlar haqida keyingi ekranlarda batafsil bilib olasiz.\n\nBu axborotni keyinroq Karsa sozlamalari &gt; Karsadagi yangi xususiyatlar ruknida tekshirish mumkin.</string>
+  <string name="update_welcome_talkback_16.1_tts">Bu Karsa yangilanishida qoʻshimcha tillarda “Ekranni tavsiflash” funksiyasi, shuningdek, Karsa funksiyasidan foydalanishni oson qiladigan boshqa tuzatishlar kiritildi.\n\nBu oʻzgarishlar haqida keyingi ekranlarda batafsil bilib olasiz.\n\nBu axborotni keyinroq Karsa sozlamalari, keyin Karsadagi yangi xususiyatlar ruknida tekshirish mumkin.</string>
   <string name="shortcut_for_dictation_title">Ovoz bilan yozish uchun yorliq</string>
   <string name="shortcut_for_dictation_content">Gboard ishlatishda ovozli buyruq yozishni boshlash yoki toʻxtatish uchun ikki barmoq bilan ikki marta bosishingiz mumkin.
 &lt;br&gt;
 &lt;br&gt;&lt;a href=\"https://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin\"&gt;Gboard from Google Play&lt;/a&gt; ilovasining eng oxirgi versiyasi oʻrnatilganini tekshiring.</string>
   <string name="shortcut_for_dictation_content_without_google_play">Gboard ekranda payti ovoz bilan yozishni boshlash uchun ikki barmoq bilan ikki marta tegining, keyin toʻxtatish uchun ham ikki barmoq bilan ikki marta tegining.</string>
   <string name="announcing_text_formatting_title">Matn formati haqida xabar</string>
-  <string name="announcing_text_formatting_header">SandFly endi qalin, qiya va matn rangi kabi matn formatidagi oʻzgarishlar haqida xabar qilishi mumkin. Boshlash uchun:</string>
-  <string name="announcing_text_formatting_option1">Formatlangan elementga fokusni qarating, SandFly menyusini oching va “Matnni formatlashni tavsiflash” bandini tanlang yoki</string>
+  <string name="announcing_text_formatting_header">Karsa endi qalin, qiya va matn rangi kabi matn formatidagi oʻzgarishlar haqida xabar qilishi mumkin. Boshlash uchun:</string>
+  <string name="announcing_text_formatting_option1">Formatlangan elementga fokusni qarating, Karsa menyusini oching va “Matnni formatlashni tavsiflash” bandini tanlang yoki</string>
   <string name="announcing_text_formatting_option2">Formatlash oʻzgarishlari haqida eʼlon qilishni yoqadigan yoki oʻchiradigan matnni formatlash uchun oʻqish boshqaruvini qoʻshing.</string>
   <string name="announcing_text_formatting_middle">Uni sinashga tayyor boʻlsangiz, quyida formatlangan matn namunasi keltirilgan:</string>
   <string name="announcing_text_formatting_tail">Agar formatlangan matn qanday eʼlon qilinishini oʻzgartirmoqchi boʻlsangiz, %1$s sahifasiga kirishingiz mumkin.</string>
-  <string name="text_formatting_options_settings_path">SandFly sozlamalari &gt; Tafsilotlar &gt; Matnni formatlash parametrlari</string>
-  <string name="text_formatting_options_settings_path_tts">SandFly sozlamalari, Tafsilotlar, Matnni formatlash parametrlari</string>
+  <string name="text_formatting_options_settings_path">Karsa sozlamalari &gt; Tafsilotlar &gt; Matnni formatlash parametrlari</string>
+  <string name="text_formatting_options_settings_path_tts">Karsa sozlamalari, Tafsilotlar, Matnni formatlash parametrlari</string>
   <string name="announcing_text_formatiing_sample">Bu matn &lt;b&gt;qalin&lt;/b&gt;, dadil qichqiriq,
 &lt;br&gt;Bu esa &lt;u&gt;tagiga chizilgan&lt;/u&gt;, shivirlash, shubhasiz.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Atirgullar qizil&lt;/span&gt;, klassik, toʻgʻri,
@@ -904,30 +904,30 @@
 &lt;br&gt;
 &lt;br&gt;Ranglar sachrashi mumkin, yorqin displey,
 &lt;br&gt;&lt;font color=\"#db372d\"&gt;Olovrangdan&lt;/font&gt; tortib, to &lt;font color=\"#128937\"&gt;yam-yashil&lt;/font&gt; ranggacha.</string>
-  <string name="update_welcome_talkback_16.2">Bu SandFly yangilanishida fizik klaviaturalar uchun yangi “Kengaytirilgan terilma”, matnli formatlash eʼlonlarini dastaklash hamda SandFly ishlatishni osonlashtirish uchun qayta ishlangan sozlamalar maketi va boshqa yaxshilanishlar taqdim etildi.\n\nBu oʻzgarishlar haqida keyingi bir nechta ekranda batafsil bilib olasiz.\n\nBu maʼlumot bilan keyinroq SandFly sozlamalari &gt; SandFlydagi yangi xususiyatlar ruknida tanishishingiz mumkin.</string>
-  <string name="update_welcome_talkback_16.2_tts">Bu SandFly yangilanishida fizik klaviaturalar uchun yangi “Kengaytirilgan terilma”, matnli formatlash eʼlonlarini dastaklash hamda SandFly ishlatishni osonlashtirish uchun qayta ishlangan sozlamalar maketi va boshqa yaxshilanishlar taqdim etildi.\n\nBu oʻzgarishlar haqida keyingi bir nechta ekranda batafsil bilib olasiz.\n\nBu maʼlumot bilan keyinroq SandFly sozlamalari, keyin SandFlydagi yangi xususiyatlar ruknida tanishishingiz mumkin.</string>
+  <string name="update_welcome_talkback_16.2">Bu Karsa yangilanishida fizik klaviaturalar uchun yangi “Kengaytirilgan terilma”, matnli formatlash eʼlonlarini dastaklash hamda Karsa ishlatishni osonlashtirish uchun qayta ishlangan sozlamalar maketi va boshqa yaxshilanishlar taqdim etildi.\n\nBu oʻzgarishlar haqida keyingi bir nechta ekranda batafsil bilib olasiz.\n\nBu maʼlumot bilan keyinroq Karsa sozlamalari &gt; Karsadagi yangi xususiyatlar ruknida tanishishingiz mumkin.</string>
+  <string name="update_welcome_talkback_16.2_tts">Bu Karsa yangilanishida fizik klaviaturalar uchun yangi “Kengaytirilgan terilma”, matnli formatlash eʼlonlarini dastaklash hamda Karsa ishlatishni osonlashtirish uchun qayta ishlangan sozlamalar maketi va boshqa yaxshilanishlar taqdim etildi.\n\nBu oʻzgarishlar haqida keyingi bir nechta ekranda batafsil bilib olasiz.\n\nBu maʼlumot bilan keyinroq Karsa sozlamalari, keyin Karsadagi yangi xususiyatlar ruknida tanishishingiz mumkin.</string>
   <string name="new_settings_layout_title">Sozlamalar yangi maketi</string>
   <string name="new_settings_layout_text">Funksiyalarni oson topish uchun sozlamalar guruhlari yangilandi. Klaviatura sozlamalari kabi yangi sozlamalar turkumlari ham mavjud.</string>
   <string name="split_tap_everywhere_title">Hamma joyda ajratib bosish</string>
   <string name="split_tap_everywhere_text">Endi klaviaturadan tashqarida ham elementlarni faollashtirish uchun istalgan joyda ajratib bosishingiz mumkin. Funksiyadan foydalanish uchun ekranni bitta barmoq bilan tekshiring, keyin birinchi barmoqni koʻtarmasdan, hozir fokuslangan elementni faollashtirish uchun boshqa barmoq bilan ekranga tegining.</string>
   <string name="keyboard_enhanced_keymap_title">Klaviatura: Yaxshilangan terilma</string>
-  <string name="keyboard_enhanced_keymap_text">SandFly’da endi jismoniy klaviaturalar uchun “Yaxshilangan terilma” bor, unda koʻplab yangi buyruqlar va tezkor tugmalar mavjud. Unga “Kezish rejimi” ham kiradi, u jismoniy klaviaturadan foydalanadigan SandFly foydalanuvchilari uchun vebda harakatlanish va oʻzaro ishlashni samaraliroq va soddaroq qiladi. “Yaxshilangan terilma”ga <xliff:g id="settings_path">%1$s</xliff:g> boʻlimida oʻtishingiz mumkin.\n\nAgar brayl ekranidan foydalansangiz, kezish rejimining yangi tezkor tugmalari bilan kontent boʻylab toʻgʻridan-toʻgʻri brayl ekranidan harakatlanishingiz ham mumkin. Shu oʻzgarish tufayli brayl ekranining ayrim tezkor tugmalari oʻzgartirildi. Brayl ekranining barcha tezkor tugmalari roʻyxatini <xliff:g id="braille_display_settings_path">%2$s</xliff:g> boʻlimida koʻrishingiz mumkin.</string>
-  <string name="keyboard_shortcuts_link">SandFly sozlamalari &gt; Tezkor tugmalar</string>
-  <string name="keyboard_shortcuts_link_tts">SandFly sozlamalari, Tezkor tugmalar</string>
+  <string name="keyboard_enhanced_keymap_text">Karsa’da endi jismoniy klaviaturalar uchun “Yaxshilangan terilma” bor, unda koʻplab yangi buyruqlar va tezkor tugmalar mavjud. Unga “Kezish rejimi” ham kiradi, u jismoniy klaviaturadan foydalanadigan Karsa foydalanuvchilari uchun vebda harakatlanish va oʻzaro ishlashni samaraliroq va soddaroq qiladi. “Yaxshilangan terilma”ga <xliff:g id="settings_path">%1$s</xliff:g> boʻlimida oʻtishingiz mumkin.\n\nAgar brayl ekranidan foydalansangiz, kezish rejimining yangi tezkor tugmalari bilan kontent boʻylab toʻgʻridan-toʻgʻri brayl ekranidan harakatlanishingiz ham mumkin. Shu oʻzgarish tufayli brayl ekranining ayrim tezkor tugmalari oʻzgartirildi. Brayl ekranining barcha tezkor tugmalari roʻyxatini <xliff:g id="braille_display_settings_path">%2$s</xliff:g> boʻlimida koʻrishingiz mumkin.</string>
+  <string name="keyboard_shortcuts_link">Karsa sozlamalari &gt; Tezkor tugmalar</string>
+  <string name="keyboard_shortcuts_link_tts">Karsa sozlamalari, Tezkor tugmalar</string>
   <string name="braille_display_settings_link">Brayl ekrani sozlamalari</string>
   <string name="keyboard_smart_browse_mode_title">Klaviatura: Smart kezish rejimi</string>
-  <string name="keyboard_smart_browse_mode_text">SandFly smart kezish rejimi veb-saytlarni kezishda jismoniy klaviatura bilan yozishga yordam berish uchun tahrirlash maydonida kezish rejimini faolsizlantiradi. Keyin internetdagi tahrirlanmagan maydon ochilganda uni qayta yoqadi va samarali kezishda davom etish imkonini beradi. “Smart kezish rejimi” <xliff:g id="settings_path">%1$s</xliff:g> orqali yoqilishi yoki faolsizlantirilishi mumkin.</string>
+  <string name="keyboard_smart_browse_mode_text">Karsa smart kezish rejimi veb-saytlarni kezishda jismoniy klaviatura bilan yozishga yordam berish uchun tahrirlash maydonida kezish rejimini faolsizlantiradi. Keyin internetdagi tahrirlanmagan maydon ochilganda uni qayta yoqadi va samarali kezishda davom etish imkonini beradi. “Smart kezish rejimi” <xliff:g id="settings_path">%1$s</xliff:g> orqali yoqilishi yoki faolsizlantirilishi mumkin.</string>
   <string name="keyboard_tutorial_title">Klaviatura qoʻllanmasi</string>
-  <string name="keyboard_tutorial_text">SandFly tarkibida endi jismoniy klaviatura ishlatishda Kengaytirilgan klaviatura terilmasi uchun klaviatura tezkor tugmalari va buyruqlarini oʻrganishga yordam beradigan Klaviatura qoʻllanmasi mavjud. Qoʻllanmani quyidagi sahifa orqali ochish mumkin: <xliff:g id="settings_path">%1$s</xliff:g>.</string>
+  <string name="keyboard_tutorial_text">Karsa tarkibida endi jismoniy klaviatura ishlatishda Kengaytirilgan klaviatura terilmasi uchun klaviatura tezkor tugmalari va buyruqlarini oʻrganishga yordam beradigan Klaviatura qoʻllanmasi mavjud. Qoʻllanmani quyidagi sahifa orqali ochish mumkin: <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">Darslik</string>
-  <string name="welcome_to_talkback_title">SandFly xizmatiga xush kelibsiz</string>
-  <string name="talkback_is_on">SandFly yoniq</string>
-  <string name="talkback_turn_off_description">SandFly ekraningizdagi kontentni ovoz chiqarib oʻqiydi va qurilmangizda navigatsiya ishlashini oʻzgartiradi. Faolsizlantirish uchun \"SandFlyni faolsizlantirish\" tugmasini 2 marta bosing.</string>
-  <string name="turn_off_talkback">SandFly ni oʻchirish</string>
+  <string name="welcome_to_talkback_title">Karsa xizmatiga xush kelibsiz</string>
+  <string name="talkback_is_on">Karsa yoniq</string>
+  <string name="talkback_turn_off_description">Karsa ekraningizdagi kontentni ovoz chiqarib oʻqiydi va qurilmangizda navigatsiya ishlashini oʻzgartiradi. Faolsizlantirish uchun \"Karsani faolsizlantirish\" tugmasini 2 marta bosing.</string>
+  <string name="turn_off_talkback">Karsa ni oʻchirish</string>
   <string name="tap_again_to_turn_off">Oʻchirish uchun yana bosing</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly ekraningizdagi kontentni ovoz chiqarib oʻqiydi va qurilmangizda navigatsiya ishlashini oʻzgartiradi. Faolsizlantirish uchun “SandFlyni faolsizlantirish” bandini tanlang yoki ikki marta bosing.</string>
-  <string name="welcome_to_talkback_text">SandFly qurilmani ekranga qaramay boshqarishingiz uchun elementlarni oʻqib eshittiradi. SandFly — ekranni xira koʻruvchilar uchun foydali. \n\nTovush tugmalari yordamida SandFly funksiyasini tezda yoqmoqchi yoki oʻchirmoqchi boʻlsangiz, SandFly sozlamalari &gt; SandFly buyrugʻi orqali buyruqni sozlang.\n\nSandFly yoniqligida ekranda fokusdagi obyekt baland ovozda oʻqib eshittiriladi.\n\nOʻngga surilganda keyingi elementga, chapga surilganda avvalgi elementga oʻtiladi.\n\nKeyingi tugmani topish uchun oʻngga suring</string>
-  <string name="welcome_to_talkback_text_tts">SandFly qurilmani ekranga qaramay boshqarishingiz uchun elementlarni oʻqib eshittiradi. SandFly — ekranni xira koʻruvchilar uchun foydali. \n\nTovush tugmalari yordamida SandFly funksiyasini tezda yoqmoqchi yoki oʻchirmoqchi boʻlsangiz, SandFly sozlamalari &gt; SandFly buyrugʻi orqali buyruqni sozlang.\n\nSandFly yoniqligida ekranda fokusdagi obyekt baland ovozda oʻqib eshittiriladi.\n\nOʻngga surilganda keyingi elementga, chapga surilganda avvalgi elementga oʻtiladi.\n\nKeyingi tugmani topish uchun oʻngga suring</string>
+  <string name="talkback_turn_off_description_pointer_and_touch">Karsa ekraningizdagi kontentni ovoz chiqarib oʻqiydi va qurilmangizda navigatsiya ishlashini oʻzgartiradi. Faolsizlantirish uchun “Karsani faolsizlantirish” bandini tanlang yoki ikki marta bosing.</string>
+  <string name="welcome_to_talkback_text">Karsa qurilmani ekranga qaramay boshqarishingiz uchun elementlarni oʻqib eshittiradi. Karsa — ekranni xira koʻruvchilar uchun foydali. \n\nTovush tugmalari yordamida Karsa funksiyasini tezda yoqmoqchi yoki oʻchirmoqchi boʻlsangiz, Karsa sozlamalari &gt; Karsa buyrugʻi orqali buyruqni sozlang.\n\nKarsa yoniqligida ekranda fokusdagi obyekt baland ovozda oʻqib eshittiriladi.\n\nOʻngga surilganda keyingi elementga, chapga surilganda avvalgi elementga oʻtiladi.\n\nKeyingi tugmani topish uchun oʻngga suring</string>
+  <string name="welcome_to_talkback_text_tts">Karsa qurilmani ekranga qaramay boshqarishingiz uchun elementlarni oʻqib eshittiradi. Karsa — ekranni xira koʻruvchilar uchun foydali. \n\nTovush tugmalari yordamida Karsa funksiyasini tezda yoqmoqchi yoki oʻchirmoqchi boʻlsangiz, Karsa sozlamalari &gt; Karsa buyrugʻi orqali buyruqni sozlang.\n\nKarsa yoniqligida ekranda fokusdagi obyekt baland ovozda oʻqib eshittiriladi.\n\nOʻngga surilganda keyingi elementga, chapga surilganda avvalgi elementga oʻtiladi.\n\nKeyingi tugmani topish uchun oʻngga suring</string>
   <string name="welcome_to_talkback_page_idle_announcement">Keyingi tugmani topish uchun oʻngga suring</string>
   <string name="explore_by_touch_title">Kezish uchun barmoq bilan suring</string>
   <string name="explore_by_touch_text">Ekranda kerakli element topgunga qadar barmoqni sekin surish ham mumkin.\n\nKeyingi tugmani topgunga qadar ekranga teginib, quyi chap burchak tomonga suring.</string>
@@ -936,7 +936,7 @@
   <string name="scrolling_item_text">Sahifani varaqlash uchun 2 barmoq bilan tepaga yoki pastga suring</string>
   <string name="scrolling_text_completed">Barakalla! Ekran oxirigacha tushdingiz.\n\nKeyingi tugmani topish uchun oʻngga suring.</string>
   <string name="system_gestures_title">Tizim ishoralariga 1 ta barmoq qoʻshish</string>
-  <string name="system_gestures_text">Bu SandFly ishlatganda 1 emas, 2 ta barmoq bilan pastdan tepaga surish orqali bosh ekranga kirish mumkinligini bildiradi.\n\nBu ishoralarni hozir ishlatsangiz, darslik yopiladi. Darslikni tugatgunga qadar kutgan yaxshi.</string>
+  <string name="system_gestures_text">Bu Karsa ishlatganda 1 emas, 2 ta barmoq bilan pastdan tepaga surish orqali bosh ekranga kirish mumkinligini bildiradi.\n\nBu ishoralarni hozir ishlatsangiz, darslik yopiladi. Darslikni tugatgunga qadar kutgan yaxshi.</string>
   <string name="system_gestures_home_text">Bosh ekranga oʻtish uchun ekranning pastidan 2 ta barmoq bilan tepaga suring.</string>
   <string name="system_gestures_overview_screen_text">Yaqinda ishlatilgan ilovalarni koʻrish uchun ikki barmoq bilan ekran pastidan tepaga qarab suring va ushlab turing. Keyin qoʻyib yuboring. Bu ishora umumiy sahifani ochadi.</string>
   <string name="system_gestures_back_text">Orqaga qaytish uchun ikki barmoq bilan ekranning oʻng yoki chap qirrasidan ekran markaziga qarab suring.</string>
@@ -944,18 +944,18 @@
   <string name="system_gestures_open_notifications_text_for_3_button_navigation">Bildirishnomalarni ochish uchun ekranning yuqori qismidan 2 barmoq bilan pastga suring. Keyin bildirishnomalarni 2 barmoq bilan tepaga surish orqali yopishingiz mumkin.\n\nHoziroq sinang.</string>
   <string name="system_gestures_accessibility_shortcut_text">Tezkor ishga tushirish uchun 3 ta barmoq bilan ekranning pastidan tepaga qarab suring.</string>
   <string name="adjusting_volume_title">Tovush balandligini sozlash</string>
-  <string name="adjusting_volume_head">SandFly nutqi uchun tovush balandligi qulayliklar tovush balandligi deb ataladi. U media tovushidan alohida sozlanadi.\n\nQulayliklar tovushini rostlash uchun:</string>
+  <string name="adjusting_volume_head">Karsa nutqi uchun tovush balandligi qulayliklar tovush balandligi deb ataladi. U media tovushidan alohida sozlanadi.\n\nQulayliklar tovushini rostlash uchun:</string>
   <string name="adjusting_volume_first_instruction">Ekranga 1 ta barmoqni bosib turing</string>
   <string name="adjusting_volume_second_instruction">Bosib turib, qurilma yon tomonidagi tovushni balandlatish yoki pasaytirish tugmasini bosing</string>
   <string name="adjusting_volume_tail">Bir-ikki soniyadan keyin yangi qulayliklar tovushi eshitiladi.\n\nQulayliklar tovushini hoziroq rostlab koʻring.</string>
   <string name="menus_title">Menyu va boshqaruv elementlaridan foydalaning</string>
-  <string name="menus_talkback_menu_text">SandFly menyusida zaruriy sozlamalar va boshqaruv elementlari jamlangan.\n\nEkranga 3 ta barmoq bilan teginish orqali SandFly menyusini ochish mumkin.</string>
-  <string name="menus_talkback_menu_text_pre_r">SandFly menyusida zaruriy sozlamalar va boshqaruv elementlari jamlangan.\n\nPastga, keyin oʻngga surish orqali SandFly menyusini ochish mumkin.</string>
-  <string name="menus_selector_text">Bu ishoralar navigatsiyani belgilardan soʻzlarga almashtirish yoki SandFly nutq tezligini belgilash kabi sozlamalarni tezkor oʻzgartirishga yordam beradi.\n\nOʻqish boshqaruvini tezkor oʻzgartirish uchun 3 barmoq bilan chapga suring yoki 3 barmoq bilan oʻngga suring.\n\nKeyinroq SandFly sozlamalari orqali SandFly menyusi va oʻqish boshqaruvini moslashtirishingiz mumkin.</string>
-  <string name="menus_selector_text_pre_r">Bu ishoralar navigatsiyani belgilardan soʻzlarga almashtirish yoki SandFly nutq tezligini belgilash kabi sozlamalarni tezkor oʻzgartirishga yordam beradi.\n\nOʻqish boshqaruvini tezkor oʻzgartirish uchun pastga, keyin tepaga suring.\n\nKeyinroq SandFly sozlamalari orqali SandFly menyusi va oʻqish boshqaruvini moslashtirishingiz mumkin.</string>
+  <string name="menus_talkback_menu_text">Karsa menyusida zaruriy sozlamalar va boshqaruv elementlari jamlangan.\n\nEkranga 3 ta barmoq bilan teginish orqali Karsa menyusini ochish mumkin.</string>
+  <string name="menus_talkback_menu_text_pre_r">Karsa menyusida zaruriy sozlamalar va boshqaruv elementlari jamlangan.\n\nPastga, keyin oʻngga surish orqali Karsa menyusini ochish mumkin.</string>
+  <string name="menus_selector_text">Bu ishoralar navigatsiyani belgilardan soʻzlarga almashtirish yoki Karsa nutq tezligini belgilash kabi sozlamalarni tezkor oʻzgartirishga yordam beradi.\n\nOʻqish boshqaruvini tezkor oʻzgartirish uchun 3 barmoq bilan chapga suring yoki 3 barmoq bilan oʻngga suring.\n\nKeyinroq Karsa sozlamalari orqali Karsa menyusi va oʻqish boshqaruvini moslashtirishingiz mumkin.</string>
+  <string name="menus_selector_text_pre_r">Bu ishoralar navigatsiyani belgilardan soʻzlarga almashtirish yoki Karsa nutq tezligini belgilash kabi sozlamalarni tezkor oʻzgartirishga yordam beradi.\n\nOʻqish boshqaruvini tezkor oʻzgartirish uchun pastga, keyin tepaga suring.\n\nKeyinroq Karsa sozlamalari orqali Karsa menyusi va oʻqish boshqaruvini moslashtirishingiz mumkin.</string>
   <string name="all_set_title">Hammasi tayyor!</string>
-  <string name="all_set_text">Endi bemalol SandFly xizmatidan foydalanishingiz mumkin.\n\nIstalgan vaqtda SandFly sozlamalari orqali quyidagi qoʻshimcha mavzularni oʻrganish mumkin.</string>
-  <string name="talkback_tutorial_text">Kerakli mavzuni tanlash uchun oʻngga suring. Eng yaxshi natijalarni olish uchun avval SandFly funksiyasini yoqing.</string>
+  <string name="all_set_text">Endi bemalol Karsa xizmatidan foydalanishingiz mumkin.\n\nIstalgan vaqtda Karsa sozlamalari orqali quyidagi qoʻshimcha mavzularni oʻrganish mumkin.</string>
+  <string name="talkback_tutorial_text">Kerakli mavzuni tanlash uchun oʻngga suring. Eng yaxshi natijalarni olish uchun avval Karsa funksiyasini yoqing.</string>
   <string name="basic_navigation_link_text">Asosiy navigatsiya</string>
   <string name="basic_navigation_link_subtext">Elementlarni varaqlash, menyudan foydalanish va boshqa amallar</string>
   <string name="text_editing_link_text">Matn tahrirlash</string>
@@ -965,14 +965,14 @@
   <string name="image_description_link_text">Rasm tavsiflari</string>
   <string name="image_description_link_subtext">Rasm tavsiflarini olishga urining</string>
   <string name="voice_commands_link_text">Ovozli buyruqlar</string>
-  <string name="voice_commands_link_subtext">Ovozingiz bilan SandFly funksiyasini boshqaring</string>
+  <string name="voice_commands_link_subtext">Ovozingiz bilan Karsa funksiyasini boshqaring</string>
   <string name="screen_search_link_text">Ekrandan topish</string>
   <string name="screen_search_link_subtext">Ekranda muayyan elementlarni qidiring</string>
   <string name="additional_tips_link_text">Har kunlik vazifalar</string>
   <string name="additional_tips_link_subtext">Qanday telefon qilish va xabar yuborish haqida batafsil</string>
   <string name="practice_gestures_link_text">Ishoralardan foydalanish amaliyoti</string>
   <string name="practice_gestures_link_subtext">Turli ishoralarni sinang va qaysi amalni bajarishini oʻrganing</string>
-  <string name="choose_tutorial_title">SandFlydan qanday foydalanishni tanlang</string>
+  <string name="choose_tutorial_title">Karsadan qanday foydalanishni tanlang</string>
   <string name="touch_tutorial_button">Teginish qoʻllanmasi</string>
   <string name="keyboard_tutorial_button">Klaviatura qoʻllanmasi</string>
   <string name="using_text_boxes_title">Matnli maydonlardan foydalanish</string>
@@ -982,23 +982,23 @@
   <string name="typing_text_title">Matn yozish</string>
   <string name="basic_typing_text_text">Matn maydoniga bossangiz, ekranning pastki qismida klaviatura ochiladi.</string>
   <string name="typing_text_text">Barmogʻingizni klaviatura boʻylab harakatlantiring. Kerakli harfni eshitganda barmoqni oling.\n\nQuyida matn maydonini chiqaring va ismingizni yozing.</string>
-  <string name="typing_text_with_braille_keyboard_text">Shuningdek, brayl klaviaturasida ham yozish mumkin. Uni SandFly sozlamalaridan toping.</string>
+  <string name="typing_text_with_braille_keyboard_text">Shuningdek, brayl klaviaturasida ham yozish mumkin. Uni Karsa sozlamalaridan toping.</string>
   <string name="other_ways_to_type_title">Yozishning boshqa usullari</string>
-  <string name="other_ways_to_type_text">SandFly ichida yozishning boshqa usullari ham mavjud. Masalan, harfni kiritish uchun ikki marta teginishdan foydalanish mumkin.</string>
-  <string name="basic_other_ways_to_type_text">SandFly’da yozishning boshqa usullari ham bor. Masalan, harfni ikki marta bosib kiritish mumkin. Buni keyinroq SandFly sozlamalari &gt; Ekrandagi klaviatura &gt; Yozish usuli orqali oʻzgartirishingiz mumkin.</string>
-  <string name="basic_other_ways_to_type_text_tts">SandFly’da yozishning boshqa usullari ham bor. Masalan, harfni ikki marta bosib kiritish mumkin. Buni keyinroq SandFly sozlamalari, keyin Ekrandagi klaviatura, keyin Yozish usuli orqali oʻzgartirishingiz mumkin.</string>
+  <string name="other_ways_to_type_text">Karsa ichida yozishning boshqa usullari ham mavjud. Masalan, harfni kiritish uchun ikki marta teginishdan foydalanish mumkin.</string>
+  <string name="basic_other_ways_to_type_text">Karsa’da yozishning boshqa usullari ham bor. Masalan, harfni ikki marta bosib kiritish mumkin. Buni keyinroq Karsa sozlamalari &gt; Ekrandagi klaviatura &gt; Yozish usuli orqali oʻzgartirishingiz mumkin.</string>
+  <string name="basic_other_ways_to_type_text_tts">Karsa’da yozishning boshqa usullari ham bor. Masalan, harfni ikki marta bosib kiritish mumkin. Buni keyinroq Karsa sozlamalari, keyin Ekrandagi klaviatura, keyin Yozish usuli orqali oʻzgartirishingiz mumkin.</string>
   <string name="change_typing_preference_text">Yozish parametrini oʻzgartirish</string>
   <string name="moving_cursor_title">Kursorni surish</string>
   <string name="moving_cursor_text">Matn maydonida kursorni harflar orasida surish uchun tepaga yoki pastga suring.\n\nBuni quyidagi matn maydonida sinang.</string>
-  <string name="edit_box_text">SandFly xizmatiga xush kelibsiz</string>
+  <string name="edit_box_text">Karsa xizmatiga xush kelibsiz</string>
   <string name="selecting_text_title">Matn belgilash</string>
   <string name="selecting_text_text">Matn belgilash uchun kursorni belgilanadigan matn boshiga suring.\n\nBelgilash uchun ustiga 2 ta barmoq bilan 2 marta teginib, barmoqni uzmay turing. Kursorni matn oxiriga suring. Belgilashni tugatish uchun 2 ta barmoq bilan 2 marta teginib, barmoqni uzmay turing.\n\nBuni quyidagi matn maydonida “Xush kelibsiz” soʻzida sinang.</string>
-  <string name="selecting_text_text_pre_r">Matn maydonida kursorni belgilanadigan matn boshiga suring.\n\nSandFly menyusini ochish uchun pastga va oʻngga suring. Amallar ustiga ikki marta bosing va belgilashni boshlang. Kursorni matn oxiriga joylang.\n\nSandFly menyusini qayta oching va tahrirlash parametrlari va oxirigacha belgilash ustiga ikki marta bosing.\n\nBuni quyidagi matn maydonida “Xush kelibsiz” soʻzida sinang.</string>
+  <string name="selecting_text_text_pre_r">Matn maydonida kursorni belgilanadigan matn boshiga suring.\n\nKarsa menyusini ochish uchun pastga va oʻngga suring. Amallar ustiga ikki marta bosing va belgilashni boshlang. Kursorni matn oxiriga joylang.\n\nKarsa menyusini qayta oching va tahrirlash parametrlari va oxirigacha belgilash ustiga ikki marta bosing.\n\nBuni quyidagi matn maydonida “Xush kelibsiz” soʻzida sinang.</string>
   <string name="copy_cut_paste_title">Nusxalash, qirqish va joylash</string>
   <string name="copy_text">Matn belgilanganidan keyin uni nusxalash uchun 3 ta barmoq bilan ikki marta bosing.\n\nBuni quyidagi matn maydonida sinang.</string>
   <string name="cut_paste_text">Matnni qirqish uchun 3 ta barmoq bilan ikki marta teginib, biroz uzmay turing.\n\nMatnni joylash uchun 3 ta barmoq bilan uch marta bosing.\n\nBuni quyidagi matn maydonida sinang.</string>
-  <string name="copy_text_pre_r">Matn belgilanganidan keyin uni SandFly menyusi orqali nusxalash mumkin. SandFly menyusini ochish uchun pastga va oʻngga suring. Amallar ustiga ikki marta bosing va keyin nusxalang.\n\nBuni quyidagi matn maydonida sinang.</string>
-  <string name="cut_paste_text_pre_r">Matnni qirqish yoki joylash uchun SandFly menyusini oching va amallar ustiga ikki marta bosing.\n\nBuni quyidagi matn maydonida sinang.</string>
+  <string name="copy_text_pre_r">Matn belgilanganidan keyin uni Karsa menyusi orqali nusxalash mumkin. Karsa menyusini ochish uchun pastga va oʻngga suring. Amallar ustiga ikki marta bosing va keyin nusxalang.\n\nBuni quyidagi matn maydonida sinang.</string>
+  <string name="cut_paste_text_pre_r">Matnni qirqish yoki joylash uchun Karsa menyusini oching va amallar ustiga ikki marta bosing.\n\nBuni quyidagi matn maydonida sinang.</string>
   <string name="edit_box_hint_paste_text">Matnni shu yerga joylang</string>
   <string name="typo_correction_title">Xatolarni tuzatish</string>
   <string name="typo_correction_text">Matn maydonidagi imlo yoki grammatik xatolarni tekshirish uchun “Tuzatish” funksiyasidan foydalanishingiz mumkin.\n\nUni sinab koʻrish uchun quyidagi imlo xatosi bor matn maydoniga oʻting. Keyin Tuzatish funksiyasi chiqmaguncha 3 ta barmoq bilan oʻngga suring.</string>
@@ -1041,9 +1041,9 @@
   <string name="container_item_subtext_pre_r">Keyingi konteynerga oʻtish uchun pastga suring</string>
   <string name="container_item_exit_subtext_pre_r">Konteynerdan chiqish uchun pastga suring</string>
   <string name="voice_commands_title">Ovozli buyruqlar</string>
-  <string name="voice_commands_text">Ovozli buyruqlar bilan SandFly amallarini tezkor boshqarish mumkin.\n\nMasalan navigatsiya, keyingi sarlavhaga oʻtish, matn yozish, nuxsalash va hokazo amallarni boshqarish mumkin.\n\nBuni hoziroq sinash uchun oʻngga va tepaga suring.</string>
+  <string name="voice_commands_text">Ovozli buyruqlar bilan Karsa amallarini tezkor boshqarish mumkin.\n\nMasalan navigatsiya, keyingi sarlavhaga oʻtish, matn yozish, nuxsalash va hokazo amallarni boshqarish mumkin.\n\nBuni hoziroq sinash uchun oʻngga va tepaga suring.</string>
   <string name="using_screen_search_title">Ekrandan qidirishdan foydalanish</string>
-  <string name="using_screen_search_text">Ekrandan qidirish funksiyasi sizga ekranda muayyan kontentni qidirish imkonini beradi.\n\nSinash uchun SandFly menyusini 3 ta barmoq bilan bosib oching va menyudan “ekrandan qidirish” bandini toping. Ekrandagi matnli elementlarni topish uchun “keyingisi” kabi kalit soʻzni kiriting.\n\nKeyingi tugmani topish uchun “keyingisi” tugmasini qidiring.</string>
+  <string name="using_screen_search_text">Ekrandan qidirish funksiyasi sizga ekranda muayyan kontentni qidirish imkonini beradi.\n\nSinash uchun Karsa menyusini 3 ta barmoq bilan bosib oching va menyudan “ekrandan qidirish” bandini toping. Ekrandagi matnli elementlarni topish uchun “keyingisi” kabi kalit soʻzni kiriting.\n\nKeyingi tugmani topish uchun “keyingisi” tugmasini qidiring.</string>
   <string name="screen_search_navigation_title">Ekrandan qidirish asosida kezish</string>
   <string name="screen_search_navigation_text">You can quickly move between different search results from screen search after you’ve selected a result.\n\nBuning uchun 3 ta barmoq bilan chapga yoki oʻngga surish orqali oʻqish boshqaruv tugmalaridan foydalaning va ekrandan qidirish deb nomlangan elementni toping.\n\nKeling, sinab koʻramiz. Quyida 3 ta tugmaning roʻyxati keltirilgan boʻlib, ularning barchasi “amal” matnini oʻz ichiga oladi. Ekrandan qidirish yordamida “amal” qidiring, keyin ular orasida harakatlanish uchun ekrandan qidirish orqali yuring.</string>
   <string name="screen_search_action_button_1_text">Amal 1</string>
@@ -1064,40 +1064,40 @@
   <string name="lookout_text">Lookout ilovasi atrofdagi narsalar, tasvirlar va matnlar haqida xabar berish uchun qurilmangiz kamerasidan foydalanadi.  Shunday qilib belgilarni oʻqishingiz, xatlarni saralashingiz va boshqa amallarni bajarishingiz mumkin.</string>
   <string name="lookout_tips">Lookout siz harakat qilayotgan vazifaga qarab bir nechta rejimlarga ega. Masalan, matn sahifalarini skanerlash uchun “Hujjatlar” rejimini tanlang.</string>
   <string name="checking_notifications_title">Bildirishnomalarni tekshirish</string>
-  <string name="checking_notifications_text_head">Yangi bildirishnoma olganingizda SandFly aytadi.</string>
+  <string name="checking_notifications_text_head">Yangi bildirishnoma olganingizda Karsa aytadi.</string>
   <string name="checking_notifications_step_one">Avval bildirishnomaga kirish uchun 4 barmoq bilan pastga suring.</string>
   <string name="checking_notifications_step_two">Keyin bildirishnoma ichida kezish uchun chapga yoki oʻngga suring.</string>
   <string name="checking_notifications_text_tail">Qaysi ilovalarda bildirishnomalar yoqilganini Sozlamalar &gt; Bildirishnomalar orqali tekshirish mumkin.</string>
   <string name="checking_notifications_text_tail_tts">Qaysi ilovalarda bildirishnomalar yoqilganini Sozlamalar, keyin Bildirishnomalar orqali tekshirish mumkin.</string>
   <string name="checking_notifications_tips">Bildirishnomalar tarixini tekshirish uchun ekran tepasidan 2 barmoq bilan pastga suring</string>
   <string name="image_description_playground_title">Rasm tavsiflarini olishga urining</string>
-  <string name="image_description_playground_content_one">Tasvirni fokusda tutsangiz, SandFly menyusini oching va “Rasmga tavsif berish” bandini tanlang.\n\nQuyida bitta surat bor. Bunga tavsif olishga harakat qiling.</string>
-  <string name="image_description_playground_content_two">Rasm tavsifi sozlamalarini istalgan vaqtda SandFly sozlamalari &gt; Rasm va ekran tavsiflari orqali oʻzgartirishingiz mumkin.</string>
-  <string name="image_description_playground_content_two_tts">Tasvir tavsifi sozlamalarini istalgan vaqtda SandFly sozlamalari, keyin Rasm va ekran tavsiflari orqali oʻzgartirishingiz mumkin.</string>
-  <string name="image_description_sample_image_content_description">Rasm namunasi. SandFly menyusini ochish uchun 3 barmoqni bosib turing va tavsifni tinglash uchun \"Rasmga tavsif berish\" bandini tanlang.</string>
+  <string name="image_description_playground_content_one">Tasvirni fokusda tutsangiz, Karsa menyusini oching va “Rasmga tavsif berish” bandini tanlang.\n\nQuyida bitta surat bor. Bunga tavsif olishga harakat qiling.</string>
+  <string name="image_description_playground_content_two">Rasm tavsifi sozlamalarini istalgan vaqtda Karsa sozlamalari &gt; Rasm va ekran tavsiflari orqali oʻzgartirishingiz mumkin.</string>
+  <string name="image_description_playground_content_two_tts">Tasvir tavsifi sozlamalarini istalgan vaqtda Karsa sozlamalari, keyin Rasm va ekran tavsiflari orqali oʻzgartirishingiz mumkin.</string>
+  <string name="image_description_sample_image_content_description">Rasm namunasi. Karsa menyusini ochish uchun 3 barmoqni bosib turing va tavsifni tinglash uchun \"Rasmga tavsif berish\" bandini tanlang.</string>
   <string name="practice_gestures_title">Ishoralardan foydalanish amaliyoti</string>
   <string name="practice_keyboard_gestures_title">Tezkor tugmalarni mashq qilish</string>
   <string name="pref_gesture_set_key_title">Ishoralar toʻplami</string>
-  <string name="practice_gestures_text">Bu ekranda ishora nimani bajarishini bilish uchun istalgan SandFly ishorasini sinang.\n\nBuning uchun ekranga 2 ta barmoq bilan tegining. Ekranga 2, 3, 4 ta barmoq bilan bir, ikki, uch marta tegining.\n\nShuningdek, 2, 3, 4 ta barmoq bilan ikki marta bosishni ham sinang.</string>
-  <string name="practice_gestures_text_pre_r">Bu ekranda ishora nimani bajarishini bilish uchun istalgan SandFly ishorasini sinang.\n\nOʻng burchak shaklida ikki marta surib koʻring. Masalan, barmoqni uzmasdan avval pastga va keyin oʻngga suring.</string>
-  <string name="practice_keyboard_gestures_text">Nima bajarishini tinglash uchun jismoniy klaviaturada tugma yoki tugmalar birikmasini bosing. Chiqish uchun Ctrl+W yoki Esc tugmasini bosing.\n\nSandFly ishoralarini shu yerda ham sinash mumkin.</string>
+  <string name="practice_gestures_text">Bu ekranda ishora nimani bajarishini bilish uchun istalgan Karsa ishorasini sinang.\n\nBuning uchun ekranga 2 ta barmoq bilan tegining. Ekranga 2, 3, 4 ta barmoq bilan bir, ikki, uch marta tegining.\n\nShuningdek, 2, 3, 4 ta barmoq bilan ikki marta bosishni ham sinang.</string>
+  <string name="practice_gestures_text_pre_r">Bu ekranda ishora nimani bajarishini bilish uchun istalgan Karsa ishorasini sinang.\n\nOʻng burchak shaklida ikki marta surib koʻring. Masalan, barmoqni uzmasdan avval pastga va keyin oʻngga suring.</string>
+  <string name="practice_keyboard_gestures_text">Nima bajarishini tinglash uchun jismoniy klaviaturada tugma yoki tugmalar birikmasini bosing. Chiqish uchun Ctrl+W yoki Esc tugmasini bosing.\n\nKarsa ishoralarini shu yerda ham sinash mumkin.</string>
   <string name="button_1">Tugma 1</string>
   <string name="button_2">Tugma 2</string>
   <string name="button_3">Tugma 3</string>
   <string name="button_4">Tugma 4</string>
   <string name="activated_view">%1$s faollashtirildi</string>
-  <string name="talkback_inactive_title">SandFly oʻchiq</string>
-  <string name="talkback_inactive_warning_message">Mazkur darslik SandFly yoniqligida yaxshi ishlaydi. Buni Sozlamalar orqali oʻzgartirish mumkin.\n\nSandFly yoqilmagan holatda davom ettirilsa, darslik kutilganidek ishlamasligi mumkin.</string>
+  <string name="talkback_inactive_title">Karsa oʻchiq</string>
+  <string name="talkback_inactive_warning_message">Mazkur darslik Karsa yoniqligida yaxshi ishlaydi. Buni Sozlamalar orqali oʻzgartirish mumkin.\n\nKarsa yoqilmagan holatda davom ettirilsa, darslik kutilganidek ishlamasligi mumkin.</string>
   <string name="do_not_show_again_check_box">Bu xabar boshqa chiqmasin</string>
   <string name="talkback_inactive_warning_positive_button">Muntazam davom ettirish</string>
   <string name="talkback_inactive_go_to_settings_button">Sozlamalarni ochish</string>
   <string name="talkback_inactive_stay_in_tutorial_button">Yopilmasin</string>
   <string name="talkback_inactive_exit_tutorial_button">Saboqlardan chiqish</string>
   <string name="talkback_inactive_not_now_button">Hozir emas</string>
-  <string name="talkback_inactive_message_practice_gestures">Ishoralarni mashq qilish uchun SandFly qulayligini yoqing</string>
-  <string name="talkback_inactive_message_image_description">Rasm tavsiflarini olishga urinishdan oldin SandFly funksiyasini yoqing</string>
+  <string name="talkback_inactive_message_practice_gestures">Ishoralarni mashq qilish uchun Karsa qulayligini yoqing</string>
+  <string name="talkback_inactive_message_image_description">Rasm tavsiflarini olishga urinishdan oldin Karsa funksiyasini yoqing</string>
   <string name="talkback_inactive_close_tutorial_button">Qoʻllanmani yopish</string>
-  <string name="wear_training_welcome_paragraph">SandFly yoniqligida ekranda fokusdagi obyekt baland ovozda oʻqib eshittiriladi.\n\nOʻngga surilganda keyingi elementga oʻtiladi.Chapga surilganda avvalgi elementga oʻtiladi.\n\nKeyingi tugmani topish uchun oʻngga suring.</string>
+  <string name="wear_training_welcome_paragraph">Karsa yoniqligida ekranda fokusdagi obyekt baland ovozda oʻqib eshittiriladi.\n\nOʻngga surilganda keyingi elementga oʻtiladi.Chapga surilganda avvalgi elementga oʻtiladi.\n\nKeyingi tugmani topish uchun oʻngga suring.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">%1$d barmoq bilan yuqoriga yoki pastga suring.</string>
   <string name="wear_training_go_back_title">Orqaga</string>
   <string name="wear_training_go_back_text" tools:ignore="PluralsCandidate">Orqaga qaytishni istasangiz, %1$d barmoq bilan ekranning qirrasidan oʻngga suring.</string>
@@ -1107,7 +1107,7 @@
   <string name="wear_training_volume_up_text">Oʻngga, keyin yuqoriga suring</string>
   <string name="wear_training_volume_down_title">Tovushni pastlatish</string>
   <string name="wear_training_volume_down_text">Oʻngga, keyin pastga suring</string>
-  <string name="wear_training_open_talkback_menu_title">SandFly menyusini ochish</string>
+  <string name="wear_training_open_talkback_menu_title">Karsa menyusini ochish</string>
   <string name="wear_training_open_talkback_menu_text">Tez-tez ishlatiladigan sozlamalar va boshqaruv elementlarini ochish uchun avval pastga, keyin esa oʻngga suring.</string>
   <string name="wear_training_typing_title">Yozish</string>
   <string name="wear_training_typing_text1">Klaviatura bilan yozish uchun barmogʻingizni klaviatura boʻylab harakatlantiring. Kerakli harfni eshitganda barmoqni oling.</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_typing_text4">Klaviaturani yopish va yozishni bekor qilish uchun 2 ta barmoq bilan ekraningiz chap yonidan oʻngga suring.</string>
   <string name="wear_training_typing_text5">Uni quyida sinang.</string>
   <string name="wear_training_typing_practice_button_content_description">Klaviatura bilan yozish</string>
-  <string name="wear_training_end_tutorial_title">SandFly ishlatish uchun tayyorsiz</string>
-  <string name="wear_new_feature_page_title">Yangilangan SandFly xizmatiga xush kelibsiz</string>
+  <string name="wear_training_end_tutorial_title">Karsa ishlatish uchun tayyorsiz</string>
+  <string name="wear_new_feature_page_title">Yangilangan Karsa xizmatiga xush kelibsiz</string>
   <string name="wear_new_feature_page_content">Ayrim xatolarni tuzatdik va fokus harakatlanishini oʻzgartirdik.</string>
   <string name="wear_new_feature_page_button_content_description">Tugatish</string>
   <string name="watch_remote_intent_success_confirmation_text">Telefoningizda ochildi</string>
@@ -1202,7 +1202,7 @@
   <string name="confirm_download_all_image_captioning_message">Mos ilovalarda rasm yoki belgiga fokus qaratsangiz, qisqacha tavsifini eshitasiz</string>
   <string name="confirm_download_checkbox_text">Bu xabar boshqa chiqmasin</string>
   <string name="confirm_download_positive_button_text">Yuklab olish</string>
-  <string name="confirm_download_negative_button_hint">SandFly hali ham rasmlardagi matnga tavsif bera oladi</string>
+  <string name="confirm_download_negative_button_hint">Karsa hali ham rasmlardagi matnga tavsif bera oladi</string>
   <string name="downloading_icon_detection_hint">Avtomatik belgi tavsiflari yuklab olinmoqda</string>
   <string name="download_icon_detection_successful_hint">Belgi tavsiflari yuklab olindi</string>
   <string name="download_icon_detection_failed_hint">Avtomatik belgi tavsiflari modulini yuklash imkonsiz</string>
@@ -1224,14 +1224,14 @@
   <string name="delete_icon_detection_dialog_title">Avtomatik belgi tavsiflari oʻchirilsinmi?</string>
   <string name="delete_image_description_dialog_title">Avtomatik rasm tavsiflari oʻchirilsinmi?</string>
   <string name="delete_all_image_captioning_dialog_title">Avtomatik rasm va belgi tavsiflari oʻchirilsinmi?</string>
-  <string name="delete_dialog_message">Tavsiflarni keyinroq qayta olish uchun bu funksiyani SandFly sozlamalaridan yuklab olishingiz mumkin</string>
-  <string name="delete_all_dialog_message">Bunda belgi va rasmlar uchun avtomatik tavsiflar oʻchiriladi.\n\nTavsiflarni keyinroq yana olish uchun bu funksiyalarni SandFly sozlamalaridan yuklab olish mumkin.</string>
+  <string name="delete_dialog_message">Tavsiflarni keyinroq qayta olish uchun bu funksiyani Karsa sozlamalaridan yuklab olishingiz mumkin</string>
+  <string name="delete_all_dialog_message">Bunda belgi va rasmlar uchun avtomatik tavsiflar oʻchiriladi.\n\nTavsiflarni keyinroq yana olish uchun bu funksiyalarni Karsa sozlamalaridan yuklab olish mumkin.</string>
   <string name="delete_dialog_positive_button_text">Oʻchirish</string>
   <string name="delete_dialog_negative_button_text">Bekor qilish</string>
   <string name="delete_icon_description_hint">Avtomatik belgi tavsiflari oʻchirildi</string>
   <string name="delete_image_description_hint">Avtomatik rasm tavsiflari oʻchirildi</string>
   <string name="delete_all_image_captioning_hint">Avtomatik rasm va belgi tavsiflari oʻchirildi</string>
-  <string name="gemini_enable_dialog_title">SandFlyda Gemini ishlatish</string>
+  <string name="gemini_enable_dialog_title">Karsada Gemini ishlatish</string>
   <string name="gemini_disable_dialog_message">Gemini bilan ekran kontentini tekshirish</string>
   <string name="disable_gemini_dialog_subtext">Gemini bilan ekran kontentini tekshirish funksiyasini yoqish</string>
   <string name="gemini_error_message">Nimadir xato ketdi. Qayta urining.</string>
@@ -1291,14 +1291,14 @@
   <string name="browse_mode_off_hint">Kezish rejimi oʻchiq</string>
   <string name="browse_mode_double_trigger_modifier">%1$s %1$s</string>
   <string name="title_smart_browse_mode">Smart kezish rejimi</string>
-  <string name="summary_smart_browse_mode">Joriy element asosida kezish rejimini avtomatik yoqadi va faolsizlantiradi. Bunda kursor fokusi SandFly fokusi bilan sinxronlanadi.</string>
+  <string name="summary_smart_browse_mode">Joriy element asosida kezish rejimini avtomatik yoqadi va faolsizlantiradi. Bunda kursor fokusi Karsa fokusi bilan sinxronlanadi.</string>
   <string name="typing_echo_change_visual_feedback">Jismoniy klaviatura aks sadosi: %1$s</string>
-  <string name="talkback_turn_off_title">SandFly oʻchirilsinmi?</string>
+  <string name="talkback_turn_off_title">Karsa oʻchirilsinmi?</string>
   <string name="talkback_turn_off_button">Faolsizlantirish</string>
   <string name="talkback_keep_on_button">Yoniq qolsin</string>
   <string name="talkback_speech_bubble_label">@string/talkback_label</string>
   <string name="close_string">Yopish</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="talkback_label">Karsa</string>
     <string name="title_pref_tts_engine">Matnni nutqqa uzatish mexanizmi</string>
     <string name="title_pref_system_tts_settings">Tizim matndan nutqqa oʻtish sozlamalari</string>
     <string name="title_selector_vertical_navigation">Vertikal navigatsiya</string>
@@ -1307,7 +1307,7 @@
     <string name="summary_selector_switch_tts_engine">Oʻrnatilgan nutq mexanizmlari oʻrtasida almashish</string>
     <string name="title_selector_voice_profile">Ovozli profil</string>
     <string name="title_pref_voice_profiles">Ovozli profillar</string>
-    <string name="voice_profile_default">SandFly birlamchi</string>
+    <string name="voice_profile_default">Karsa birlamchi</string>
     <string name="voice_profile_in_use">Foydalanishda: <xliff:g id="name" example="Reading">%1$s</xliff:g></string>
     <string name="spoken_language_unavailable_with_profile">Ovozli profildan foydalanishda ogʻzaki til mavjud emas</string>
     <string name="speech_engine_unavailable_with_profile">Ovozli profildan foydalanilganda nutq mexanizmi ishlamaydi</string>
@@ -1352,10 +1352,10 @@
     </string-array>
     <string name="title_pref_speak_in_phrases">Uzun matnni gapma-gap yuborish</string>
     <string name="summary_pref_speak_in_phrases">Gryphon kabi sekin toʻxtaydigan nutq sintezatorlari uchun: surish uzun matnni darhol toʻxtatadi. Koʻp sintezatorlar alohida yuborilgan gaplar orasida uzoqroq pauza qiladi, shuning uchun sintezatoringiz tez toʻxtasa, buni oʻchiq qoldiring.</string>
-    <string name="battery_optimization_notification_title">Batareyani optimallashtirish SandFly ishini toʻxtatishi mumkin</string>
-    <string name="battery_optimization_notification_text">Bu telefonda ekran oʻchgandan keyin batareya tejagich SandFly’ni toʻxtatib qoʻyishi mumkin, shunda u qayta ishga tushirilmaguncha hech narsa aytmaydi. Batareya optimallashuvini ochish uchun bosing, “Barcha ilovalar”ni tanlang, SandFly’ni toping va “Optimallashtirilmasin”ni tanlang.</string>
+    <string name="battery_optimization_notification_title">Batareyani optimallashtirish Karsa ishini toʻxtatishi mumkin</string>
+    <string name="battery_optimization_notification_text">Bu telefonda ekran oʻchgandan keyin batareya tejagich Karsa’ni toʻxtatib qoʻyishi mumkin, shunda u qayta ishga tushirilmaguncha hech narsa aytmaydi. Batareya optimallashuvini ochish uchun bosing, “Barcha ilovalar”ni tanlang, Karsa’ni toping va “Optimallashtirilmasin”ni tanlang.</string>
     <string name="title_pref_mute_speech_while_recording">Yozish paytida jim</string>
-    <string name="summary_pref_mute_speech_while_recording">Ilova quloqchinlar ulanmagan holda yozib olsa, SandFly faqat imo-ishoralar, tugmalar va matn terishingizga javoban gapiradi va bildirishnomalar yozilmasligi uchun jim turadi.</string>
+    <string name="summary_pref_mute_speech_while_recording">Ilova quloqchinlar ulanmagan holda yozib olsa, Karsa faqat imo-ishoralar, tugmalar va matn terishingizga javoban gapiradi va bildirishnomalar yozilmasligi uchun jim turadi.</string>
     <string name="title_pref_switch_languages">Tilni avtomatik almashtirish</string>
     <string name="title_pref_switch_dialects">Dialektni avtomatik almashtirish</string>
     <string name="category_collapsed">Yigʻilgan boʻlim</string>
@@ -1366,7 +1366,7 @@
     <string name="template_battery_level_unknown">Batareya darajasi nomaʼlum</string>
     <string name="value_charger_connected">Zaryadlovchi ulangan</string>
     <string name="title_pref_screen_announcements">Ekranni yoqish va oʻchirish</string>
-    <string name="summary_pref_screen_announcements">Ekran oʻchgan yoki yoqilganda va telefon qulfdan chiqarilganda SandFly nima deyishini tanlang</string>
+    <string name="summary_pref_screen_announcements">Ekran oʻchgan yoki yoqilganda va telefon qulfdan chiqarilganda Karsa nima deyishini tanlang</string>
     <string name="title_pref_screen_announcements_over_media">Media ijro etilayotganda aytilsin</string>
     <string name="title_screen_announcements_screen_off">Ekran oʻchganda</string>
     <string name="title_screen_announcements_screen_on">Ekran yoqilganda</string>
@@ -1383,24 +1383,24 @@
     <string name="title_pref_navigation">Navigatsiya</string>
     <string name="title_pref_category_more">Boshqa</string>
     <string name="title_pref_reserve_vibration_watch_gestures">Vibration Watch uchun imo-ishoralarni zaxiralash</string>
-    <string name="summary_pref_reserve_vibration_watch_gestures">Samsung Vibration Watch ulardan foydalanishi uchun SandFly ikki barmoq bilan bir va ikki marta teginishni toʻxtatadi. Soatingizning maxsus imkoniyatlar sozlamalarida Vibration Watch ni yoqing.</string>
+    <string name="summary_pref_reserve_vibration_watch_gestures">Samsung Vibration Watch ulardan foydalanishi uchun Karsa ikki barmoq bilan bir va ikki marta teginishni toʻxtatadi. Soatingizning maxsus imkoniyatlar sozlamalarida Vibration Watch ni yoqing.</string>
     <string name="title_pref_speakerphone_away_from_ear">Telefon quloqdan uzoqlashganda dinamik</string>
     <string name="summary_pref_speakerphone_away_from_ear">Qoʻngʻiroq paytida telefonni quloqdan uzoqlashtirganingizda karnayga, yana qulogʻingizga tutganingizda suhbat dinamigiga oʻtadi.</string>
     <string name="summary_pref_speakerphone_needs_permission">Android ekrandan oʻqish dasturlariga bermaydigan ruxsat kerak. Uni berish uchun bu buyruqni adb yoki Shizuku orqali bajaring, keyin shu ekranga qayting: %1$s</string>
     <string name="action_copy_command">Buyruqni nusxalash</string>
     <string name="command_copied">Buyruq nusxalandi</string>
     <string name="title_pref_speech_control">Boshqa ilovalarga gapirishga ruxsat berish</string>
-    <string name="summary_pref_speech_control">Siz ruxsat bergan ilovalar SandFly ovozingiz bilan matn aytishi mumkin. Qurilma qulflanganda faqat qulflangan holat uchun ham ruxsat bergan ilovalaringiz gapira oladi.</string>
+    <string name="summary_pref_speech_control">Siz ruxsat bergan ilovalar Karsa ovozingiz bilan matn aytishi mumkin. Qurilma qulflanganda faqat qulflangan holat uchun ham ruxsat bergan ilovalaringiz gapira oladi.</string>
     <string name="title_pref_speech_control_sound">Boshqa ilovalar gapirishidan oldin ovoz ijro etish</string>
     <string name="speech_control_apps_category">Ilovalar</string>
     <string name="speech_control_no_apps">Hali hech qanday ilova ulanmagan.</string>
-    <string name="speech_control_ask_title"><xliff:g id="app" example="Tasker">%1$s</xliff:g> ga SandFly orqali gapirishga ruxsat berilsinmi?</string>
+    <string name="speech_control_ask_title"><xliff:g id="app" example="Tasker">%1$s</xliff:g> ga Karsa orqali gapirishga ruxsat berilsinmi?</string>
     <string name="speech_control_allow">Ruxsat berish</string>
     <string name="speech_control_deny">Ruxsat bermaslik</string>
-    <string name="permission_speak_label">SandFly orqali gapirish</string>
-    <string name="permission_speak_description">Ilovaga SandFly ovozingiz bilan matn aytishni soʻrashiga ruxsat beradi. SandFly ilova gapirishdan oldin sizdan soʻraydi.</string>
-    <string name="permission_braille_display_label">SandFly uchun brayl ekrani boʻlishni soʻrash</string>
-    <string name="permission_braille_display_description">Ilovaga SandFly uchun brayl ekrani boʻlishni soʻrashiga ruxsat beradi. Agar SandFly’da ruxsat bersangiz, u ekrandagi hamma narsani oʻqiy oladi va qurilmangizni boshqara oladi. SandFly avval sizdan soʻraydi.</string>
+    <string name="permission_speak_label">Karsa orqali gapirish</string>
+    <string name="permission_speak_description">Ilovaga Karsa ovozingiz bilan matn aytishni soʻrashiga ruxsat beradi. Karsa ilova gapirishdan oldin sizdan soʻraydi.</string>
+    <string name="permission_braille_display_label">Karsa uchun brayl ekrani boʻlishni soʻrash</string>
+    <string name="permission_braille_display_description">Ilovaga Karsa uchun brayl ekrani boʻlishni soʻrashiga ruxsat beradi. Agar Karsa’da ruxsat bersangiz, u ekrandagi hamma narsani oʻqiy oladi va qurilmangizni boshqara oladi. Karsa avval sizdan soʻraydi.</string>
     <string name="title_pref_phonetic_letters_mode">Harflarni fonetik aytish</string>
     <string name="phonetic_letters_mode_off">Oʻchiq</string>
     <string name="phonetic_letters_mode_after_letter_delay">Harfdan keyin, pauza bilan, masalan “h, hovli”</string>
@@ -1408,10 +1408,10 @@
     <string name="phonetic_letters_mode_instead_of_letter">Harf oʻrniga, masalan “hovli”</string>
     <string name="title_pref_emoji_speech">Emoji</string>
     <string name="emoji_speech_engine">Nutq sintezatori oʻqiydi</string>
-    <string name="emoji_speech_names">SandFly oʻqiydi</string>
+    <string name="emoji_speech_names">Karsa oʻqiydi</string>
     <string name="emoji_speech_none">Hech qanday</string>
     <string name="summary_selector_menu_emoji">Emoji oʻqilishini oʻzgartirish</string>
-    <string name="emoji_speech_state">Emoji: <xliff:g example="Read by SandFly" id="state">%1$s</xliff:g></string>
+    <string name="emoji_speech_state">Emoji: <xliff:g example="Read by Karsa" id="state">%1$s</xliff:g></string>
     <string name="title_pref_emoji_repeat_count">Takrorlangan kulgichlarni sanash</string>
     <string name="emoji_repeat_count_off">Oʻchiq</string>
     <string name="emoji_repeat_count_2">2 yoki undan ortiq</string>
@@ -1428,11 +1428,11 @@
     <string name="pref_table_speak_row_column_numbers_summary">Jadval kataklarining satr va ustun raqamlarini aytadi</string>
     <string name="title_pref_speak_notifications">Bildirishnomalarni oʻqib berish</string>
     <string name="summary_pref_speak_notifications">Yangi bildirishnomalarni kelganda ovoz chiqarib oʻqiydi. Kiruvchi qoʻngʻiroqlar doim oʻqiladi.</string>
-    <string name="title_pref_notification_list">SandFly bildirishnomalar roʻyxatidan foydalanish</string>
+    <string name="title_pref_notification_list">Karsa bildirishnomalar roʻyxatidan foydalanish</string>
     <string name="title_pref_notification_parts">Bildirishnoma tafsilotlari</string>
     <string name="title_pref_play_installer">Google Play orqali oʻrnatilgan koʻrinadi</string>
-    <string name="summary_pref_play_installer">Boshqa ilovalarga SandFly Google Play’dan oʻrnatilganini bildiradi. Baʼzi ilovalar, masalan, ayrim bank ilovalari, boshqa manbadan oʻrnatilgan maxsus imkoniyatlar xizmatlarini oʻchirib qoʻyadi. Shizuku kerak va faqat ilovalarga SandFly qayerdan oʻrnatilgani haqida beriladigan maʼlumotni oʻzgartiradi.</string>
-    <string name="summary_pref_play_installer_pending">Yoniq, lekin Google Play hali oʻrnatuvchi sifatida yozib olinmagan. SandFly Shizuku mavjud boʻlganda uni oʻrnatadi.</string>
+    <string name="summary_pref_play_installer">Boshqa ilovalarga Karsa Google Play’dan oʻrnatilganini bildiradi. Baʼzi ilovalar, masalan, ayrim bank ilovalari, boshqa manbadan oʻrnatilgan maxsus imkoniyatlar xizmatlarini oʻchirib qoʻyadi. Shizuku kerak va faqat ilovalarga Karsa qayerdan oʻrnatilgani haqida beriladigan maʼlumotni oʻzgartiradi.</string>
+    <string name="summary_pref_play_installer_pending">Yoniq, lekin Google Play hali oʻrnatuvchi sifatida yozib olinmagan. Karsa Shizuku mavjud boʻlganda uni oʻrnatadi.</string>
     <string name="notification_part_title">Sarlavha</string>
     <string name="notification_part_text">Matn</string>
     <string name="notification_part_app">Ilova nomi</string>
@@ -1458,7 +1458,7 @@
         <item quantity="one">%d bildirishnoma</item>
         <item quantity="other">%d bildirishnoma</item>
     </plurals>
-    <string name="title_pref_quick_settings">SandFly tezkor sozlamalaridan foydalanish</string>
+    <string name="title_pref_quick_settings">Karsa tezkor sozlamalaridan foydalanish</string>
     <string name="title_pref_quick_settings_items">Tez sozlamalar paneli</string>
     <string name="quick_settings_title">Tezkor sozlamalar</string>
     <string name="quick_settings_wifi">Wi-Fi</string>
@@ -1544,7 +1544,7 @@
     <string name="edge_gestures_title">Chetlar</string>
     <string name="title_pref_vibration_strength">Tebranish kuchi</string>
     <string name="title_pref_audio_output_device">Ovoz chiqarish qurilmasi</string>
-    <string name="dialog_title_audio_output_device">SandFly ovozi qayerda ijro etilishini tanlang</string>
+    <string name="dialog_title_audio_output_device">Karsa ovozi qayerda ijro etilishini tanlang</string>
     <string name="value_audio_output_device_default">Tizim standarti</string>
     <string name="value_audio_output_device_speaker">Telefon karnayi</string>
     <string name="value_audio_output_device_bluetooth_or_wired">Ulangan Bluetooth yoki simli qurilma</string>
@@ -1557,9 +1557,9 @@
     <string name="title_pref_speaker_devices">Ushbu qurilmalar bilan telefon dinamiki</string>
     <string name="summary_pref_speaker_devices_none">Hech qanday</string>
     <string name="summary_pref_speaker_devices_no_devices">Bluetooth yoki simli qurilmalar hali ulanmagan</string>
-    <string name="pref_reduce_window_delay_summary">Animatsiyalar oʻchiq boʻlsa, SandFly yangi ekranlarni tezroq oʻqiydi. Bu butun telefon uchun animatsiyalarni oʻchiradi.</string>
+    <string name="pref_reduce_window_delay_summary">Animatsiyalar oʻchiq boʻlsa, Karsa yangi ekranlarni tezroq oʻqiydi. Bu butun telefon uchun animatsiyalarni oʻchiradi.</string>
     <string name="dialog_message_detailed_ai_description">Tanlangan rasmlar tavsiflash uchun Google Gemini API’ga yuboriladi. “Qurilmadagi AI” yoqilganda, ular oʻrniga shu telefonda tavsiflanadi va yuborilmaydi.\n\nBepul API kaliti bilan Google olgan maʼlumotlarni saqlashi, mahsulotlarini yaxshilash uchun ishlatishi va odamlarga koʻrib chiqtirishi mumkin. Generativ AI tajriba bosqichida, shuning uchun xato qiladi. <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> amal qiladi.</string>
-    <string name="dialog_message_detailed_ai_promotion">Rasmlarning batafsil tavsiflari generativ AI yordamida yaratiladi. Tanlangan rasmlar tavsiflash uchun Google Gemini API’ga yuboriladi. “Qurilmadagi AI” yoqilganda, ular oʻrniga shu telefonda tavsiflanadi va yuborilmaydi.\n\nBepul API kaliti bilan Google olgan maʼlumotlarni saqlashi, mahsulotlarini yaxshilash uchun ishlatishi va odamlarga koʻrib chiqtirishi mumkin. Generativ AI tajriba bosqichida, shuning uchun xato qiladi. Rasmlarning batafsil tavsiflarini istalgan vaqtda SandFly sozlamalarida oʻchirib qoʻyishingiz mumkin.\n\n<xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> amal qiladi.</string>
+    <string name="dialog_message_detailed_ai_promotion">Rasmlarning batafsil tavsiflari generativ AI yordamida yaratiladi. Tanlangan rasmlar tavsiflash uchun Google Gemini API’ga yuboriladi. “Qurilmadagi AI” yoqilganda, ular oʻrniga shu telefonda tavsiflanadi va yuborilmaydi.\n\nBepul API kaliti bilan Google olgan maʼlumotlarni saqlashi, mahsulotlarini yaxshilash uchun ishlatishi va odamlarga koʻrib chiqtirishi mumkin. Generativ AI tajriba bosqichida, shuning uchun xato qiladi. Rasmlarning batafsil tavsiflarini istalgan vaqtda Karsa sozlamalarida oʻchirib qoʻyishingiz mumkin.\n\n<xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> amal qiladi.</string>
     <string name="dialog_message_screen_overview_promotion">Ekran tasviri tavsiflash uchun Google Gemini API’ga yuboriladi, bu bir necha soniya davom etadi. “Qurilmadagi AI” yoqilganda, u oʻrniga shu telefonda tavsiflanadi va yuborilmaydi.\n\nBepul API kaliti bilan Google olgan maʼlumotlarni saqlashi, mahsulotlarini yaxshilash uchun ishlatishi va odamlarga koʻrib chiqtirishi mumkin. Generativ AI tajriba bosqichida, shuning uchun xato qiladi. <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> amal qiladi.</string>
     <string name="shortcut_title_open_app">Ilovani ochish</string>
     <string name="shortcut_open_app"><xliff:g id="app_name" example="Gmail">%1$s</xliff:g> ilovasini ochish</string>
@@ -1582,7 +1582,7 @@
     <string name="handwriting_download_failed">Qoʻl yozuvini tanish funksiyasini yuklab boʻlmadi. Internetga ulanishni tekshiring.</string>
     <string name="handwriting_unsupported_language">Bu tilda qoʻl yozuvini tanib boʻlmaydi</string>
     <string name="title_pref_handwriting_keyboard">Qoʻlda yozish klaviaturasi</string>
-    <string name="summary_pref_handwriting_keyboard">Android klaviatura sozlamalarida SandFly qoʻl yozuvini yoqing</string>
+    <string name="summary_pref_handwriting_keyboard">Android klaviatura sozlamalarida Karsa qoʻl yozuvini yoqing</string>
     <string name="title_pref_handwriting_wait">Yozgandan keyin kuting</string>
     <string name="value_handwriting_wait_200">0.2 soniya</string>
     <string name="value_handwriting_wait_300">0,3 soniya</string>
@@ -1591,7 +1591,7 @@
     <string name="value_handwriting_wait_600">0,6 soniya</string>
     <string name="value_handwriting_wait_800">0,8 soniya</string>
     <string name="value_handwriting_wait_1000">1 soniya</string>
-    <string name="handwriting_keyboard_name">SandFly qoʻl yozuvi</string>
+    <string name="handwriting_keyboard_name">Karsa qoʻl yozuvi</string>
     <string name="handwriting_space">Probel</string>
     <string name="handwriting_new_line">Yangi qator</string>
     <string name="handwriting_tutorial_intro">Qoʻlda yozish klaviaturasi boʻyicha qoʻllanma. Ekranning istalgan joyiga bitta barmoq bilan yozing. Bir zum toʻxtaganingizda yozganingiz kiritiladi. Qoʻllanmani tugatish uchun uch barmoq bilan pastga suring.</string>
@@ -1669,7 +1669,7 @@
     <string name="value_rotor_step_45">45 daraja</string>
     <string name="value_rotor_step_60">60 daraja</string>
     <string name="title_pref_low_latency_audio">Kam kechikishli audio</string>
-    <string name="summary_pref_low_latency_audio">SandFly tovushlari va nutqini telefonning eng tez audio yoʻli orqali ijro etadi, shunda ularni tezroq eshitasiz. Nutq yoki tovushlar uzilib qolsa yoki notoʻgʻri eshitilsa, uni oʻchiring.</string>
+    <string name="summary_pref_low_latency_audio">Karsa tovushlari va nutqini telefonning eng tez audio yoʻli orqali ijro etadi, shunda ularni tezroq eshitasiz. Nutq yoki tovushlar uzilib qolsa yoki notoʻgʻri eshitilsa, uni oʻchiring.</string>
     <string name="value_focus_delay_150ms_default">0,15 soniya (standart)</string>
     <string name="value_focus_delay_300ms">0,3 soniya</string>
     <string name="title_pref_lift_to_activate">Faollashtirish uchun koʻtaring</string>
@@ -1681,12 +1681,12 @@
     <string name="title_pref_wrap_around">Boshiga qaytish</string>
     <string name="summary_pref_wrap_around">Oxirgi elementdan oʻtib surilsa birinchisiga, birinchisidan oʻtib surilsa oxirgisiga oʻtadi. Oʻchiq boʻlsa, buning oʻrniga oxirida tovush ijro etiladi.</string>
     <string name="title_pref_fix_stuck_touch_exploration">Qotib qolgan teginib oʻrganishni tuzatish</string>
-    <string name="summary_pref_fix_stuck_touch_exploration_no_dump">DUMP ruxsatisiz SandFly faqat teginish orqali oʻrganish toʻxtab qolishi mumkinligini aytishi mumkin. Uni tuzatish uchun quyidagi amalni bajaring: adb shell pm grant <xliff:g id="package" example="fyi.quin.backtalk">%1$s</xliff:g> android.permission.DUMP</string>
+    <string name="summary_pref_fix_stuck_touch_exploration_no_dump">DUMP ruxsatisiz Karsa faqat teginish orqali oʻrganish toʻxtab qolishi mumkinligini aytishi mumkin. Uni tuzatish uchun quyidagi amalni bajaring: adb shell pm grant <xliff:g id="package" example="fyi.quin.backtalk">%1$s</xliff:g> android.permission.DUMP</string>
     <string name="stuck_touch_exploration_fixing">Teginib oʻrganishni tuzatish</string>
     <string name="stuck_touch_exploration_fixed">Teginib oʻrganish tuzatildi</string>
     <string name="stuck_touch_exploration_not_fixed">Teginib oʻrganish hali ham ishlamayapti. Tuzatish uchun telefonni qayta ishga tushiring.</string>
     <string name="stuck_touch_exploration_restart">Teginib oʻrganish ishlamay qolgan boʻlishi mumkin. Tuzatish uchun telefonni qayta ishga tushiring.</string>
-    <string name="stuck_touch_exploration_grant_dump">Teginib oʻrganish ishlamay qolgan boʻlishi mumkin. Tuzatish uchun telefonni qayta ishga tushiring yoki SandFly tuzata olishi uchun unga ADB orqali DUMP ruxsatini bering.</string>
+    <string name="stuck_touch_exploration_grant_dump">Teginib oʻrganish ishlamay qolgan boʻlishi mumkin. Tuzatish uchun telefonni qayta ishga tushiring yoki Karsa tuzata olishi uchun unga ADB orqali DUMP ruxsatini bering.</string>
     <string name="title_pref_window_names">Oyna nomlari</string>
     <string name="window_names_always">Har doim</string>
     <string name="window_names_until_first_item">Har doim, birinchi element toʻxtatadi</string>
@@ -1735,7 +1735,7 @@
     <string name="template_list_position">Joylashuv <xliff:g id="position" example="2">%1$d</xliff:g> / <xliff:g id="count" example="3">%2$d</xliff:g></string>
     <string name="template_item_details_order_picked_up"><xliff:g id="detail" example="Name">%1$s</xliff:g> olindi. <xliff:g id="position" example="Position 1 of 3">%2$s</xliff:g></string>
     <string name="template_item_details_order_dropped"><xliff:g id="detail" example="Name">%1$s</xliff:g> qoʻyildi. <xliff:g id="position" example="Position 2 of 3">%2$s</xliff:g></string>
-    <string name="item_details_order_footer">SandFly bu tartibda element tafsilotlarini aytadi. Uni oʻzgartirish uchun tafsilotni bosing va ushlab turing, soʻng uni yuqoriga yoki pastga torting. SandFly yoqilgan boʻlsa, ikki marta bosing va ushlab turing, soʻngra sudrab turing. Yuqoriga siljitish va pastga siljitish amallaridan ham foydalanishingiz mumkin.</string>
+    <string name="item_details_order_footer">Karsa bu tartibda element tafsilotlarini aytadi. Uni oʻzgartirish uchun tafsilotni bosing va ushlab turing, soʻng uni yuqoriga yoki pastga torting. Karsa yoqilgan boʻlsa, ikki marta bosing va ushlab turing, soʻngra sudrab turing. Yuqoriga siljitish va pastga siljitish amallaridan ham foydalanishingiz mumkin.</string>
     <string name="title_pref_speak_items_before_scroll">Elementlarni koʻrinishga aylantirilishidan oldin aytish</string>
     <string name="gemini_error_api_key">Gemini API kalitini qabul qilmadi. “AI xizmatlari” sozlamalarida kalitni tekshiring.</string>
     <string name="gemini_error_quota">Gemini API kalitingizning foydalanish chegarasiga yetildi. Keyinroq qayta urinib koʻring.</string>
@@ -1775,7 +1775,7 @@
     <string name="settings_export_done">Sozlamalar eksport qilindi. API kalitlari kiritilmagan</string>
     <string name="settings_export_failed">Sozlamalarni eksport qilib boʻlmadi</string>
     <string name="settings_import_done">Sozlamalar import qilindi</string>
-    <string name="settings_import_failed">Bu fayl SandFly yoki Backtalk sozlamalar fayli emas yoki uni oʻqib boʻlmadi</string>
+    <string name="settings_import_failed">Bu fayl Karsa yoki Backtalk sozlamalar fayli emas yoki uni oʻqib boʻlmadi</string>
     <string name="arrow_key_nav_assign_instruction">Bitta tugmani yoki ikki tugmani birga bosing, modifikator tugmalar bilan yoki ularsiz. Tozalash uchun Backspace, standartga qaytarish uchun Ctrl + Backspace, saqlash uchun Enter, bekor qilish uchun Escape tugmasini bosing.</string>
     <string name="arrow_key_nav_off">Strelka tugmalari bilan navigatsiya oʻchiq</string>
     <string name="arrow_key_nav_on">Strelka tugmalari bilan navigatsiya yoniq</string>
@@ -1801,13 +1801,13 @@
     <string name="sound_mode_needs_access">Ovozsiz rejimni yoqish yoki oʻchirish uchun “Bezovta qilinmasin” ruxsatini bering.</string>
     <string name="title_pref_dictation_auto_stop">Sukutdan keyin avtomatik toʻxtatish</string>
     <string name="dictation_ai_same">“AI xizmatlari” bilan bir xil</string>
-    <string name="navigation_settings_link">SandFly sozlamalari &gt; Navigatsiya</string>
-    <string name="navigation_settings_link_tts">SandFly sozlamalari, keyin Navigatsiya</string>
+    <string name="navigation_settings_link">Karsa sozlamalari &gt; Navigatsiya</string>
+    <string name="navigation_settings_link_tts">Karsa sozlamalari, keyin Navigatsiya</string>
     <string name="shortcut_reserved_for_vibration_watch">“Imo-ishoralar” boʻlimida Vibration Watch uchun zaxiralangan</string>
-    <string name="speech_control_ask_text">U matnni SandFly ovozingiz bilan aytishi mumkin. Buni “Sozlamalar”, “Nutq”, “Boshqa ilovalarga gapirishga ruxsat berish” boʻlimida oʻzgartirishingiz mumkin.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly yoqildi. Faolsizlantirish uchun ekranda 2 ta barmoq bilan 5 soniya bosib turing. Bu xabar chiqmasligi uchun SandFly sozlamalari &gt; Pauza va oʻchirish &gt; SandFly qulayligini faolsizlantirish tartibi sozlamasini oʻchiring.</string>
-    <string name="tutorial_link">SandFly sozlamalari &gt; Yordam/fikr-mulohaza &gt; SandFly darsligi</string>
-    <string name="tutorial_link_tts">SandFly sozlamalari, keyin Yordam/fikr-mulohaza, keyin SandFly darsligi</string>
+    <string name="speech_control_ask_text">U matnni Karsa ovozingiz bilan aytishi mumkin. Buni “Sozlamalar”, “Nutq”, “Boshqa ilovalarga gapirishga ruxsat berish” boʻlimida oʻzgartirishingiz mumkin.</string>
+    <string name="talkback_exit_watermark_text_no_menu_gesture">Karsa yoqildi. Faolsizlantirish uchun ekranda 2 ta barmoq bilan 5 soniya bosib turing. Bu xabar chiqmasligi uchun Karsa sozlamalari &gt; Pauza va oʻchirish &gt; Karsa qulayligini faolsizlantirish tartibi sozlamasini oʻchiring.</string>
+    <string name="tutorial_link">Karsa sozlamalari &gt; Yordam/fikr-mulohaza &gt; Karsa darsligi</string>
+    <string name="tutorial_link_tts">Karsa sozlamalari, keyin Yordam/fikr-mulohaza, keyin Karsa darsligi</string>
   <string name="shortcut_add_to_clipboard">Klipbordga qoʻshish</string>
   <string name="title_clipboard_history">Klipbord tarixi</string>
   <string name="clipboard_history_empty">Hech narsa nusxalanmagan</string>
@@ -1834,10 +1834,10 @@
   <string name="keycombo_delete_keymap_title"><xliff:g id="keymap_name" example="Custom">%1$s</xliff:g> oʻchirilsinmi?</string>
   <string name="keycombo_delete_keymap_button">Oʻchirish</string>
   <string name="keycombo_assign_dialog_custom_keymap_instruction">Yangi tezkor tugmaning tugmalarini bosing.</string>
-    <string name="title_pref_sandfly_wallpaper">SandFly ilovasini fon rasmi sifatida ishlatish</string>
-    <string name="summary_pref_sandfly_wallpaper_set">SandFly fon rasmi sifatida oʻrnatilgan</string>
+    <string name="title_pref_karsa_wallpaper">Karsa ilovasini fon rasmi sifatida ishlatish</string>
+    <string name="summary_pref_karsa_wallpaper_set">Karsa fon rasmi sifatida oʻrnatilgan</string>
     <string name="title_pref_wallpaper_image">Fon uchun rasm</string>
-    <string name="sandfly_wallpaper_description">Batareya tejagichi fondagi ilovalarni toʻxtatadigan telefonlarda SandFly ishlashini davom ettiradi.</string>
+    <string name="karsa_wallpaper_description">Batareya tejagichi fondagi ilovalarni toʻxtatadigan telefonlarda Karsa ishlashini davom ettiradi.</string>
     <string name="wallpaper_image_set">Fon uchun rasm oʻrnatildi</string>
     <string name="wallpaper_image_failed">Bu rasmdan foydalanib boʻlmaydi</string>
     <string name="title_pref_swipe_hold_time">Surishdan keyin ushlab turish vaqti</string>
@@ -1944,10 +1944,10 @@
     <string name="title_pref_announce_full_charge">Toʻliq quvvatlanganini eʼlon qilish</string>
     <string name="battery_fully_charged">Batareya toʻliq quvvatlandi</string>
     <string name="speech_control_locked_app"><xliff:g id="app" example="Tasker">%1$s</xliff:g>, qurilma qulflanganda</string>
-    <string name="speech_control_ask_locked_title"><xliff:g id="app" example="Tasker">%1$s</xliff:g> ilovasiga qurilma qulflanganda SandFly orqali gapirishga ruxsat berilsinmi?</string>
-    <string name="speech_control_ask_locked_text">U qurilma qulflanganda matnni SandFly ovozingiz bilan aytishi mumkin. Ruxsat berish uchun qurilma qulfdan chiqarilgan boʻlishi kerak. Buni Sozlamalar, Nutq, Boshqa ilovalarga gapirishga ruxsat berish boʻlimida oʻzgartirishingiz mumkin.</string>
-    <string name="permission_speak_when_locked_label">qurilma qulflanganda SandFly orqali gapirish</string>
-    <string name="permission_speak_when_locked_description">Ilovaga qurilma qulflanganda matnni SandFly ovozingiz bilan aytish uchun soʻrov yuborish imkonini beradi. SandFly bunga ruxsat berishdan oldin sizdan alohida soʻraydi.</string>
+    <string name="speech_control_ask_locked_title"><xliff:g id="app" example="Tasker">%1$s</xliff:g> ilovasiga qurilma qulflanganda Karsa orqali gapirishga ruxsat berilsinmi?</string>
+    <string name="speech_control_ask_locked_text">U qurilma qulflanganda matnni Karsa ovozingiz bilan aytishi mumkin. Ruxsat berish uchun qurilma qulfdan chiqarilgan boʻlishi kerak. Buni Sozlamalar, Nutq, Boshqa ilovalarga gapirishga ruxsat berish boʻlimida oʻzgartirishingiz mumkin.</string>
+    <string name="permission_speak_when_locked_label">qurilma qulflanganda Karsa orqali gapirish</string>
+    <string name="permission_speak_when_locked_description">Ilovaga qurilma qulflanganda matnni Karsa ovozingiz bilan aytish uchun soʻrov yuborish imkonini beradi. Karsa bunga ruxsat berishdan oldin sizdan alohida soʻraydi.</string>
     <string name="title_pref_category_back_tap">Orqa tomonga teginish</string>
     <string name="title_pref_keep_speech_off_casts">Translatsiya vaqtida nutqni telefonda qoldirish</string>
     <string name="title_pref_app_shortcuts">Ilova yorliqlari</string>
@@ -2011,7 +2011,7 @@
     <string name="pref_speak_grid_positions_title">Setka va jadval haqidagi maʼlumotni aytish</string>
     <string name="pref_speak_role_without_pause_title">Element turini pauzasiz aytish</string>
     <string name="title_pref_speak_actions_available">“Amallar mavjud” aytilsin</string>
-    <string name="title_pref_overview">SandFly umumiy koʻrinishidan foydalanish</string>
+    <string name="title_pref_overview">Karsa umumiy koʻrinishidan foydalanish</string>
     <string name="title_pref_overview_newest_last">Eng yangi ilova pastda</string>
     <string name="title_pref_overview_columns">Ustunlar</string>
     <string name="overview_title">Umumiy</string>
@@ -2082,7 +2082,7 @@
     <string name="title_pref_phonetic_letters_review">Koʻrib chiqishda harflarni fonetik oʻqish</string>
     <string name="title_pref_phonetic_letters_typing">Yozishda harflarni fonetik oʻqish</string>
     <string name="overview_shizuku_not_running">Shizuku ishlamayapti</string>
-    <string name="overview_shizuku_not_allowed">Shizuku SandFly uchun ruxsat bermaydi</string>
+    <string name="overview_shizuku_not_allowed">Shizuku Karsa uchun ruxsat bermaydi</string>
     <string name="overview_no_older_app">Eskiroq ilova yoʻq</string>
     <string name="overview_no_newer_app">Yangiroq ilova yoʻq</string>
     <string name="stream_volume_needs_access">Bu tovush balandligini oʻzgartirish uchun «Bezovta qilinmasin» rejimiga kirishga ruxsat bering.</string>
@@ -2122,6 +2122,11 @@
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Pastki oʻng burchakka ikki marta teginib ushlab turish</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Pastki oʻng burchakka uch marta teginib ushlab turish</string>
     <string name="title_pref_swipe_start_time">Imo-ishorani boshlash vaqti</string>
+    <string name="title_pref_swipe_distance">Surish masofasi</string>
+    <string name="value_swipe_distance_very_short">Juda qisqa (0,5 sm)</string>
+    <string name="value_swipe_distance_short_default">Qisqa (0,7 sm, standart)</string>
+    <string name="value_swipe_distance_standard">Oddiy (1,0 sm)</string>
+    <string name="value_swipe_distance_long">Uzun (1,3 sm)</string>
     <string name="title_pref_swipes_before_lift">Barmoq koʻtarilguncha surishlarni aniqlash</string>
     <string name="summary_pref_swipes_before_lift">Oldinga-orqaga va burchakli imo-ishoralarni oʻchiradi.</string>
     <string name="title_pref_corner_size_mm">Burchak oʻlchami</string>
@@ -2148,7 +2153,7 @@
     <item>@string/text_entity_phone</item>
     <item>@string/text_entity_code</item>
   </string-array>
-    <string name="value_keep_models_until_stopped">SandFly toʻxtaguncha</string>
+    <string name="value_keep_models_until_stopped">Karsa toʻxtaguncha</string>
     <string name="title_pref_model_download_server">Model yuklab olish serveri</string>
     <string name="title_pref_settings_profiles">Sozlama profillari</string>
     <string name="title_pref_new_settings_profile">Yangi sozlama profili</string>
@@ -2228,8 +2233,8 @@
     <string name="screen_on_low_battery_20" formatted="false">20 foizdan past</string>
     <string name="screen_on_low_battery_30" formatted="false">30 foizdan past</string>
     <string name="screen_on_low_battery_50" formatted="false">50 foizdan past</string>
-    <string name="permission_direct_touch_label">SandFly ilovaga toʻgʻridan-toʻgʻri teginishni qayerda berishini tanlash</string>
-    <string name="permission_direct_touch_description">Ilova oldingi planda boʻlganda uning ekrani qismlari uchun SandFly toʻgʻridan-toʻgʻri teginishini yoqish yoki oʻchirish imkonini beradi. Ilova uchun toʻgʻridan-toʻgʻri teginishni SandFly sozlamalarida oʻchirib qoʻyishingiz mumkin.</string>
+    <string name="permission_direct_touch_label">Karsa ilovaga toʻgʻridan-toʻgʻri teginishni qayerda berishini tanlash</string>
+    <string name="permission_direct_touch_description">Ilova oldingi planda boʻlganda uning ekrani qismlari uchun Karsa toʻgʻridan-toʻgʻri teginishini yoqish yoki oʻchirish imkonini beradi. Ilova uchun toʻgʻridan-toʻgʻri teginishni Karsa sozlamalarida oʻchirib qoʻyishingiz mumkin.</string>
     <string name="punctuation_none">Hech qanday</string>
     <string name="title_pref_punctuation_none_keep_meaning">Maʼnoni oʻzgartiradigan belgilarni aytish</string>
     <string name="title_pref_version_history">Versiyalar tarixi</string>
@@ -2714,13 +2719,13 @@
     <string name="title_pref_wrap_around_reading_controls">Oʻqish boshqaruvida boshiga qaytish</string>
     <string name="title_pref_leave_system_bars">Holat qatori va navigatsiya panelidan boshqa oynalarga oʻtish</string>
     <string name="title_pref_volume_change_silent_while_speaking">Gapirayotganda nutq balandligini eʼlonsiz oʻzgartirish</string>
-    <string name="title_pref_volume_keys_take_all">SandFly tovush tugmalarining har bir bosilishini boshqaradi</string>
+    <string name="title_pref_volume_keys_take_all">Karsa tovush tugmalarining har bir bosilishini boshqaradi</string>
     <string name="title_pref_volume_keys_hide_panel">Tovush panelini berkitish</string>
     <string name="title_pref_volume_keys_screen_off">Ekran oʻchiqligida tovush tugmasi tezkor buyruqlari</string>
     <string name="title_pref_volume_up_press">Ovozni oshirish tugmasini bosish</string>
     <string name="title_pref_volume_down_press">Ovozni pasaytirish tugmasini bosish</string>
-    <string name="title_pref_sandfly_keyboard_double_press">Ikki marta bosish belgilari</string>
-    <string name="title_pref_sandfly_keyboard_double_space_period">Ikki marta boʻsh joy nuqta qoʻyadi</string>
+    <string name="title_pref_karsa_keyboard_double_press">Ikki marta bosish belgilari</string>
+    <string name="title_pref_karsa_keyboard_double_space_period">Ikki marta boʻsh joy nuqta qoʻyadi</string>
     <string name="double_press_add">Tugma qoʻshish</string>
     <string name="double_press_item"><xliff:g id="key" example="g">%1$s</xliff:g>: <xliff:g id="characters" example="ğ">%2$s</xliff:g></string>
     <string name="double_press_key">Tugma</string>
@@ -2776,7 +2781,7 @@
     <string name="keycombo_menu_toggle_key_practice">Klaviatura mashqini yoqish yoki oʻchirish</string>
     <string name="key_practice_on">Klaviatura mashqi yoniq</string>
     <string name="key_practice_off">Klaviatura mashqi oʻchiq</string>
-    <string name="key_practice_sandfly_key">SandFly tugmasi</string>
+    <string name="key_practice_karsa_key">Karsa tugmasi</string>
     <string name="key_practice_title">Klaviatura mashqi</string>
     <string name="key_practice_summary">Har bir bosilgan tugmani va uning buyrugʻini bajarmasdan aytadi. «Orqaga» tugmasi yoki Escape uni oʻchiradi.</string>
     <string name="keycombo_menu_touch_hold_focus">Fokusdagi elementda teginishni ushlab turish</string>
@@ -2785,12 +2790,12 @@
     <string name="touch_hold_unavailable">Mavjud emas</string>
     <string name="touch_hold_no_focus">Hech bir elementda fokus yoʻq</string>
     <string name="title_pref_speak_password_characters">Parol belgilarini aytish</string>
-    <string name="summary_pref_speak_password_characters">SandFly klaviaturasi bilan parol maydonlarida kiritilgan, oʻchirilgan va kursor oʻtgan belgilarni aytadi</string>
+    <string name="summary_pref_speak_password_characters">Karsa klaviaturasi bilan parol maydonlarida kiritilgan, oʻchirilgan va kursor oʻtgan belgilarni aytadi</string>
     <string name="shortcut_spell_password_field">Parol maydonini harflab oʻqish</string>
-    <string name="sandfly_keyboard_password_character"><xliff:g id="position" example="2">%1$d</xliff:g> <xliff:g id="character" example="capital B">%2$s</xliff:g></string>
-    <string name="sandfly_keyboard_not_password_field">Bu parol maydoni emas</string>
-    <string name="sandfly_keyboard_password_not_available">Parol maydoni matni mavjud emas</string>
-    <string name="sandfly_keyboard_password_not_read">Parol maydonlarida oʻqilmaydi</string>
+    <string name="karsa_keyboard_password_character"><xliff:g id="position" example="2">%1$d</xliff:g> <xliff:g id="character" example="capital B">%2$s</xliff:g></string>
+    <string name="karsa_keyboard_not_password_field">Bu parol maydoni emas</string>
+    <string name="karsa_keyboard_password_not_available">Parol maydoni matni mavjud emas</string>
+    <string name="karsa_keyboard_password_not_read">Parol maydonlarida oʻqilmaydi</string>
     <string name="title_pref_voice_profile_play_sample">Namunani ijro etish</string>
     <string name="voice_profile_sample_text">Bu ushbu ovozli profilning namunasi.</string>
     <string name="voice_profile_sample_failed">Namuna ijro etilmadi</string>
@@ -2820,8 +2825,8 @@
     <string name="shortcut_title_app_tiles">Ilova tugmalari</string>
     <string name="shortcut_title_system_tiles">Tizim tugmalari</string>
     <string name="app_shortcut_needs_shizuku">Ilova yorligʻi uchun adb yoki simsiz tarmoq orqali debaglash bilan ishga tushirilgan Shizuku kerak</string>
-    <string name="deprecated_api_title"><xliff:g id="app" example="Example Game">%1$s</xliff:g> eskirgan SandFly API nomlaridan foydalanadi</string>
-    <string name="deprecated_api_replace"><xliff:g id="deprecated_name" example="fyi.quin.backtalk.action.SPEAK">%1$s</xliff:g> oʻrniga <xliff:g id="name" example="io.github.aaron_gh.sandfly.action.SPEAK">%2$s</xliff:g> ishlating.</string>
+    <string name="deprecated_api_title"><xliff:g id="app" example="Example Game">%1$s</xliff:g> eskirgan Karsa API nomlaridan foydalanadi</string>
+    <string name="deprecated_api_replace"><xliff:g id="deprecated_name" example="fyi.quin.backtalk.action.SPEAK">%1$s</xliff:g> oʻrniga <xliff:g id="name" example="io.github.starkrush123.karsa.action.SPEAK">%2$s</xliff:g> ishlating.</string>
   <string name="value_focus_delay_500ms">0,5 soniya</string>
   <string name="value_focus_delay_750ms">0,75 soniya</string>
   <string name="value_focus_delay_1000ms">1 soniya</string>
@@ -2837,25 +2842,25 @@
     <string name="speak_position_text_paragraph"><xliff:g id="length" example="800">%2$d</xliff:g> belgidan <xliff:g id="character" example="120">%1$d</xliff:g>-belgi, <xliff:g id="paragraphs" example="5">%4$d</xliff:g> xatboshidan <xliff:g id="paragraph" example="2">%3$d</xliff:g>-xatboshi, <xliff:g id="percent" example="15">%5$d</xliff:g>%%</string>
     <string name="speak_position_scroll">Aylantirish joylashuvi <xliff:g id="percent" example="40">%1$d</xliff:g>%%</string>
     <string name="shortcut_new_line">Yangi qator</string>
-    <string name="title_pref_sandfly_keyboard_autocorrect">Avtomatik tuzatish</string>
-    <string name="title_pref_sandfly_keyboard_suggestions">Soʻz takliflari</string>
-    <string name="title_pref_sandfly_keyboard_suggestion_pause">Taklifni aytish</string>
-    <string name="value_sandfly_keyboard_suggestion_pause_off">Oʻchiq</string>
-    <string name="value_sandfly_keyboard_suggestion_pause_immediately">Darhol</string>
-    <string name="title_pref_sandfly_keyboard_enter_types_suggestion">Enter aytilgan taklifni kiritadi</string>
-    <string name="sandfly_keyboard_pending_correction"><xliff:g id="word" example="receive">%1$s</xliff:g>, tuzatish</string>
-    <string name="title_pref_sandfly_keyboard_word_language">Soʻzlar roʻyxati tili</string>
+    <string name="title_pref_karsa_keyboard_autocorrect">Avtomatik tuzatish</string>
+    <string name="title_pref_karsa_keyboard_suggestions">Soʻz takliflari</string>
+    <string name="title_pref_karsa_keyboard_suggestion_pause">Taklifni aytish</string>
+    <string name="value_karsa_keyboard_suggestion_pause_off">Oʻchiq</string>
+    <string name="value_karsa_keyboard_suggestion_pause_immediately">Darhol</string>
+    <string name="title_pref_karsa_keyboard_enter_types_suggestion">Enter aytilgan taklifni kiritadi</string>
+    <string name="karsa_keyboard_pending_correction"><xliff:g id="word" example="receive">%1$s</xliff:g>, tuzatish</string>
+    <string name="title_pref_karsa_keyboard_word_language">Soʻzlar roʻyxati tili</string>
     <string name="value_word_language_system">Tizim tili</string>
-    <string name="title_pref_sandfly_keyboard_delete_learned_words">Oʻrganilgan soʻzlarni oʻchirish</string>
-    <string name="sandfly_keyboard_learned_words_deleted">Oʻrganilgan soʻzlar oʻchirildi</string>
+    <string name="title_pref_karsa_keyboard_delete_learned_words">Oʻrganilgan soʻzlarni oʻchirish</string>
+    <string name="karsa_keyboard_learned_words_deleted">Oʻrganilgan soʻzlar oʻchirildi</string>
     <string name="shortcut_next_word_suggestion">Keyingi soʻz taklifi</string>
     <string name="shortcut_previous_word_suggestion">Oldingi soʻz taklifi</string>
     <string name="shortcut_type_word_suggestion">Soʻz taklifini kiritish</string>
-    <string name="sandfly_keyboard_no_suggestions">Takliflar yoʻq</string>
-    <string name="sandfly_keyboard_suggestions_off">Soʻz takliflari oʻchiq</string>
-    <string name="sandfly_keyboard_no_word_list">Bu til uchun soʻzlar roʻyxati yoʻq</string>
-    <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, tuzatildi</string>
-    <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, tuzatish bekor qilindi</string>
+    <string name="karsa_keyboard_no_suggestions">Takliflar yoʻq</string>
+    <string name="karsa_keyboard_suggestions_off">Soʻz takliflari oʻchiq</string>
+    <string name="karsa_keyboard_no_word_list">Bu til uchun soʻzlar roʻyxati yoʻq</string>
+    <string name="karsa_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, tuzatildi</string>
+    <string name="karsa_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, tuzatish bekor qilindi</string>
     <string name="word_suggestions_hint">Tanlash uchun tepaga yoki pastga suring, keyin kiritish uchun ikki marta teging</string>
     <string name="title_pref_cyrillic_text_recognition">Kirill matnini aniqlash</string>
     <string name="cyrillic_text_model_missing"><xliff:g id="language" example="Russian">%1$s</xliff:g> tili uchun matnni aniqlash modeli yoʻq. Uni Rasm va ekran tavsiflari, Kirill matnini aniqlash boʻlimida yuklab oling.</string>

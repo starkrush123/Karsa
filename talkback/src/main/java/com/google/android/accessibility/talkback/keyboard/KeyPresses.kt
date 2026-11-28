@@ -25,18 +25,18 @@ import android.view.KeyEvent
  * twice in a row, modifier keys held down on their own, and other keys held down. They work
  * anywhere, text fields too, except other keys held down, which are typing while the user types.
  *
- * SandFly can't send a key on to the app later, so a press that may become a double press isn't
+ * Karsa can't send a key on to the app later, so a press that may become a double press isn't
  * held back: the first press goes on as it would, and the second runs the shortcut. A modifier key
  * pressed alone is held back from the app only where that press alone has a shortcut.
  */
 class KeyPresses(private val host: Host) {
   /** What the presses need from the keymap. */
   interface Host {
-    /** The modifier bits of the SandFly key, or [KeyComboModel.HELD_KEY_MODIFIER]. */
+    /** The modifier bits of the Karsa key, or [KeyComboModel.HELD_KEY_MODIFIER]. */
     fun triggerModifier(): Int
 
-    /** The SandFly key, where it is a held key such as Sym. */
-    fun heldSandFlyKey(): SandFlyKey?
+    /** The Karsa key, where it is a held key such as Sym. */
+    fun heldKarsaKey(): KarsaKey?
 
     /** Whether [combo] is a shortcut that can run now. */
     fun isAssigned(combo: KeyCombo): Boolean
@@ -55,7 +55,7 @@ class KeyPresses(private val host: Host) {
 
   /** Keys down now. */
   private val down = mutableSetOf<Int>()
-  /** Keys whose press SandFly took, so their release is taken too. */
+  /** Keys whose press Karsa took, so their release is taken too. */
   private val taken = mutableSetOf<Int>()
 
   /** Modifier bits of the keys pressed since all keys were up. */
@@ -264,27 +264,27 @@ class KeyPresses(private val host: Host) {
     pending.run()
   }
 
-  private fun isHeldKey(keyCode: Int): Boolean = host.heldSandFlyKey()?.keyCode == keyCode
+  private fun isHeldKey(keyCode: Int): Boolean = host.heldKarsaKey()?.keyCode == keyCode
 
-  /** The modifier bit [event] presses: of Shift, Alt, Ctrl or Meta, or of a held SandFly key. */
-  private fun modifierBitOf(event: KeyEvent): Int = modifierBitOf(event, host.heldSandFlyKey())
+  /** The modifier bit [event] presses: of Shift, Alt, Ctrl or Meta, or of a held Karsa key. */
+  private fun modifierBitOf(event: KeyEvent): Int = modifierBitOf(event, host.heldKarsaKey())
 
   /** The shortcut of the modifier keys [bits] pressed on their own. */
   private fun comboOf(bits: Int): KeyCombo = comboOf(bits, host.triggerModifier())
 
-  /** The modifier bits of [combo], the SandFly key's among them. */
+  /** The modifier bits of [combo], the Karsa key's among them. */
   private fun bitsOf(combo: KeyCombo): Int =
     combo.modifiers and KeyCombo.PRESS_TYPES.inv() or
       if (combo.isTriggerModifierUsed) host.triggerModifier() else 0
 
   /** The shortcut of the key [event] presses, with the modifiers down. */
   private fun keyComboOf(event: KeyEvent): KeyCombo =
-    keyComboOf(event, host.heldSandFlyKey(), down.any { isHeldKey(it) }, host.triggerModifier())
+    keyComboOf(event, host.heldKarsaKey(), down.any { isHeldKey(it) }, host.triggerModifier())
 
   companion object {
     /** The modifier bit [event] presses: of Shift, Alt, Ctrl, Meta, Sym or Fn, or of [heldKey]. */
     @JvmStatic
-    fun modifierBitOf(event: KeyEvent, heldKey: SandFlyKey?): Int {
+    fun modifierBitOf(event: KeyEvent, heldKey: KarsaKey?): Int {
       if (heldKey != null && heldKey.isHeldKey && heldKey.isKey(event)) {
         return KeyComboModel.HELD_KEY_MODIFIER
       }
@@ -303,7 +303,7 @@ class KeyPresses(private val host: Host) {
       }
     }
 
-    /** The shortcut of the modifier keys [bits] pressed on their own, with [trigger] as the SandFly key. */
+    /** The shortcut of the modifier keys [bits] pressed on their own, with [trigger] as the Karsa key. */
     @JvmStatic
     fun comboOf(bits: Int, trigger: Int): KeyCombo {
       val usesTrigger = trigger != KeyComboModel.NO_MODIFIER && bits and trigger == trigger
@@ -312,10 +312,10 @@ class KeyPresses(private val host: Host) {
 
     /**
      * The shortcut of the key [event] presses, with the modifiers down, [heldKey] among them where
-     * [heldDown], and [trigger] as the SandFly key.
+     * [heldDown], and [trigger] as the Karsa key.
      */
     @JvmStatic
-    fun keyComboOf(event: KeyEvent, heldKey: SandFlyKey?, heldDown: Boolean, trigger: Int): KeyCombo {
+    fun keyComboOf(event: KeyEvent, heldKey: KarsaKey?, heldDown: Boolean, trigger: Int): KeyCombo {
       var bits = event.modifiers and KeyCombo.KEY_EVENT_MODIFIER_MASK
       if (heldDown && heldKey != null) {
         bits = heldKey.withoutOwnModifiers(bits, event.metaState) or KeyComboModel.HELD_KEY_MODIFIER

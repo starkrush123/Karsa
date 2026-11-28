@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Einde van regel lezen</string>
     <string name="keycombo_menu_review_click">Klikken bij leescursor</string>
     <string name="keycombo_menu_review_long_click">Lang klikken bij leescursor</string>
-    <string name="keycombo_menu_review_move_to_focus">Leescursor naar SandFly-focus verplaatsen</string>
-    <string name="keycombo_menu_focus_review_cursor">SandFly-focus naar leescursor verplaatsen</string>
+    <string name="keycombo_menu_review_move_to_focus">Leescursor naar Karsa-focus verplaatsen</string>
+    <string name="keycombo_menu_focus_review_cursor">Karsa-focus naar leescursor verplaatsen</string>
     <string name="keycombo_menu_review_cursor_on">Leescursor aanzetten</string>
     <string name="keycombo_menu_review_cursor_off">Leescursor uitzetten</string>
     <string name="keycombo_menu_recognize_screen_text">Tekst op scherm herkennen</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">Geen volgend object</string>
     <string name="object_navigation_no_previous">Geen vorig object</string>
     <string name="no_focusable_item">Geen focusbaar item</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">Toetsen zonder SandFly-toets doorgeven aan deze app</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Toetsen zonder Karsa-toets doorgeven aan deze app</string>
     <string name="pass_keys_to_app_on">Toetsen worden doorgegeven aan %1$s</string>
     <string name="pass_keys_to_app_off">Toetsen worden niet doorgegeven aan %1$s</string>
     <plurals name="object_navigation_group">
         <item quantity="one">Groep, %d item</item>
         <item quantity="other">Groep, %d items</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">SandFly-toetsenbordinvoer aan- of uitzetten</string>
-    <string name="keyboard_input_off">SandFly-toetsenbordinvoer uit</string>
-    <string name="keyboard_input_on">SandFly-toetsenbordinvoer aan</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Karsa-toetsenbordinvoer aan- of uitzetten</string>
+    <string name="keyboard_input_off">Karsa-toetsenbordinvoer uit</string>
+    <string name="keyboard_input_on">Karsa-toetsenbordinvoer aan</string>
 </resources>

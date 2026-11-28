@@ -6,7 +6,7 @@
     <string name="new_features_0_8_0_commands_title">Mga command at setting</string>
     <string name="new_features_0_8_0_speech_title">Tunog, pagsasalita at pagkilala</string>
     <string name="new_features_0_8_0_gesture_trainer_heading">Tagasanay ng mga galaw</string>
-    <string name="new_features_0_8_0_gesture_trainer">Sinusukat ng Tagasanay ng mga galaw ang iyong mga galaw ayon sa mga limitasyong ginagamit ng SandFly, at sinasabi nito ang mga setting na dapat baguhin. Pumunta sa Mga Setting, Tulong at feedback, Tagasanay ng mga galaw, pumili ng grupo, at gawin ang bawat galaw nang 3 beses. Kailangan nito ang Android 13 o mas bago.</string>
+    <string name="new_features_0_8_0_gesture_trainer">Sinusukat ng Tagasanay ng mga galaw ang iyong mga galaw ayon sa mga limitasyong ginagamit ng Karsa, at sinasabi nito ang mga setting na dapat baguhin. Pumunta sa Mga Setting, Tulong at feedback, Tagasanay ng mga galaw, pumili ng grupo, at gawin ang bawat galaw nang 3 beses. Kailangan nito ang Android 13 o mas bago.</string>
     <string name="new_features_0_8_0_taps_heading">Mag-triple tap at Mag-quadruple tap</string>
     <string name="new_features_0_8_0_taps">Mga tap gamit ang isang daliri kahit saan sa screen. Pumunta sa Mga Setting, Mga Galaw, 1 daliri. Wala silang command bilang default at kailangan nila ang Android 13 o mas bago.</string>
     <string name="new_features_0_8_0_hold_touch_heading">Panatilihin ang pagpindot sa naka-focus na item</string>
@@ -14,15 +14,15 @@
     <string name="new_features_0_8_0_blackberry_heading">BlackBerry mode</string>
     <string name="new_features_0_8_0_blackberry">Mga galaw, key at tunog na katulad ng sa BlackBerry 10 Screen Reader. Pumunta sa Mga Setting, Mga profile ng setting, BlackBerry mode, o gamitin ang command na “I-on o i-off ang BlackBerry mode”.</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">Pagsasanay sa keyboard</string>
-    <string name="new_features_0_8_0_keyboard_practice">Sinasabi ng SandFly ang bawat key na pinindot mo at ang command na pinapatakbo nito, nang hindi ito pinapatakbo. Pumunta sa Mga Setting, Tulong at feedback, Pagsasanay sa keyboard, o pindutin ang SandFly key + K sa VoiceOver keymap. Pindutin ulit ang mga key, ang Bumalik o ang Esc para huminto.</string>
+    <string name="new_features_0_8_0_keyboard_practice">Sinasabi ng Karsa ang bawat key na pinindot mo at ang command na pinapatakbo nito, nang hindi ito pinapatakbo. Pumunta sa Mga Setting, Tulong at feedback, Pagsasanay sa keyboard, o pindutin ang Karsa key + K sa VoiceOver keymap. Pindutin ulit ang mga key, ang Bumalik o ang Esc para huminto.</string>
     <string name="new_features_0_8_0_suggestions_heading">Auto-correct at Mga mungkahing salita</string>
-    <string name="new_features_0_8_0_suggestions">Kayang itama ng SandFly keyboard ang mga maling baybay na salita at maglista ng mga mungkahi para sa salitang tina-type mo. Lumilipat sa mga mungkahi ang Pataas na Arrow at Pababang Arrow, at tina-type ng Enter ang isa. Pumunta sa Mga Setting, Pagta-type, Pisikal na keyboard. Parehong naka-off ang mga ito bilang default.</string>
+    <string name="new_features_0_8_0_suggestions">Kayang itama ng Karsa keyboard ang mga maling baybay na salita at maglista ng mga mungkahi para sa salitang tina-type mo. Lumilipat sa mga mungkahi ang Pataas na Arrow at Pababang Arrow, at tina-type ng Enter ang isa. Pumunta sa Mga Setting, Pagta-type, Pisikal na keyboard. Parehong naka-off ang mga ito bilang default.</string>
     <string name="new_features_0_8_0_password_heading">Bigkasin ang mga character ng password</string>
-    <string name="new_features_0_8_0_password">Gamit ang SandFly keyboard, sinasabi ng SandFly ang mga character na tina-type sa field ng password. Pumunta sa Mga Setting, Pagta-type, Pisikal na keyboard, Bigkasin ang mga character ng password. Ini-spell ng “I-spell ang field ng password”, sa Mga Setting, Mga command, Pag-edit ng text, ang field.</string>
+    <string name="new_features_0_8_0_password">Gamit ang Karsa keyboard, sinasabi ng Karsa ang mga character na tina-type sa field ng password. Pumunta sa Mga Setting, Pagta-type, Pisikal na keyboard, Bigkasin ang mga character ng password. Ini-spell ng “I-spell ang field ng password”, sa Mga Setting, Mga command, Pag-edit ng text, ang field.</string>
     <string name="new_features_0_8_0_send_key_heading">Send key</string>
     <string name="new_features_0_8_0_send_key">Sa keyboard phone, pinipindot ng Send key ang button na Ipadala sa mga app sa pagmemensahe.</string>
     <string name="new_features_0_8_0_browse_mode_heading">Mabilis na paghahanap at browse mode</string>
-    <string name="new_features_0_8_0_browse_mode">Sa browse mode, ang key ng mabilis na paghahanap kasama ang isang titik ay lumilipat sa susunod na item na nagsisimula sa titik na iyon. Pumunta sa Mga Setting, Mga keyboard shortcut, Mabilis na paghahanap. May browse mode ang Single-key na keymap ng keyboard phone: pindutin nang dalawang beses ang SandFly key.</string>
+    <string name="new_features_0_8_0_browse_mode">Sa browse mode, ang key ng mabilis na paghahanap kasama ang isang titik ay lumilipat sa susunod na item na nagsisimula sa titik na iyon. Pumunta sa Mga Setting, Mga keyboard shortcut, Mabilis na paghahanap. May browse mode ang Single-key na keymap ng keyboard phone: pindutin nang dalawang beses ang Karsa key.</string>
     <string name="new_features_0_8_0_braille_heading">Braille</string>
     <string name="new_features_0_8_0_braille">Mga bagong braille table: Indonesian at Unicode Braille. Pumunta sa Mga Setting, Braille, Braille keyboard, Mga Wika, Magdagdag ng wika. Nasa Mga Setting, Braille, Braille keyboard ang “Panatilihing bukas ang keyboard pagkatapos magpadala” at “Bumalik sa dating keyboard”.</string>
     <string name="new_features_0_8_0_voice_editing_heading">Simulan ang pag-edit gamit ang boses</string>
@@ -38,7 +38,7 @@
     <string name="new_features_0_8_0_tiles_heading">Mga tile ng app at Mga tile ng system</string>
     <string name="new_features_0_8_0_tiles">Mga kategorya ng command na nag-a-activate ng mga tile ng Mga Mabilisang Setting. Pumunta sa Mga Setting, Mga command.</string>
     <string name="new_features_0_8_0_search_commands_heading">Maghanap ng mga command</string>
-    <string name="new_features_0_8_0_search_commands">Inililista ng field ng paghahanap sa itaas ng Mga Setting, Mga command ang mga command na tumutugma sa mga salitang tina-type mo. May Gawin ang galaw, Patakbuhin ang command at Idagdag sa menu ng SandFly ang screen ng bawat command.</string>
+    <string name="new_features_0_8_0_search_commands">Inililista ng field ng paghahanap sa itaas ng Mga Setting, Mga command ang mga command na tumutugma sa mga salitang tina-type mo. May Gawin ang galaw, Patakbuhin ang command at Idagdag sa menu ng Karsa ang screen ng bawat command.</string>
     <string name="new_features_0_8_0_help_heading">Tulong</string>
     <string name="new_features_0_8_0_help">Binubuksan ng Tulong, sa app bar ng mga screen ng setting, ang seksyon ng gabay sa paggamit tungkol sa screen.</string>
     <string name="new_features_0_8_0_script_code_heading">Code ng script</string>

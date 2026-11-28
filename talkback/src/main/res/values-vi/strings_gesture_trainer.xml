@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Nhấn <xliff:g id="taps">%1$s</xliff:g> bằng <xliff:g id="fingers">%2$s</xliff:g>. Đặt các ngón tay xuống cùng lúc và nhấc lên cùng lúc, thật nhanh, không trượt.</string>
     <string name="gesture_trainer_how_taps_quick">Nhấn nhanh và ở cùng một chỗ: lần nhấn tiếp theo phải đến trong vòng <xliff:g id="gap">%1$d</xliff:g> ms sau lần trước.</string>
     <string name="gesture_trainer_how_hold">Đặt <xliff:g id="fingers">%1$s</xliff:g> lên màn hình cùng lúc và giữ yên, không trượt, trong ít nhất <xliff:g id="hold">%2$d</xliff:g> ms.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Khi không được gán lệnh khác, cử chỉ này tắt SandFly. Trong phần luyện tập, cử chỉ này không chạy gì.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Khi không được gán lệnh khác, cử chỉ này tắt Karsa. Trong phần luyện tập, cử chỉ này không chạy gì.</string>
     <string name="gesture_trainer_how_taps_hold">Nhấn <xliff:g id="taps">%1$s</xliff:g> bằng <xliff:g id="fingers">%2$s</xliff:g>, và ở lần nhấn cuối, để yên các ngón tay trên màn hình trong ít nhất <xliff:g id="hold">%3$d</xliff:g> ms.</string>
     <string name="gesture_trainer_how_three_finger_hand">Dùng ngón cái, ngón trỏ và ngón giữa.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Đặt ngón trỏ và ngón giữa cạnh nhau, ngón cái và ngón áp út cách vài centimet ở hai bên. Sau đó chụm cả bốn đầu ngón tay lại một điểm.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Thao tác lắc nhẹ. <xliff:g id="setting">%1$s</xliff:g> cao hơn phát hiện lần lắc nhẹ hơn, và có thể nhận việc mang theo điện thoại thành lần lắc.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Lần vuốt thứ hai bắt đầu muộn. <xliff:g id="setting">%1$s</xliff:g> dài hơn cho phép lần vuốt thứ hai muộn hơn, và khi đó một lần vuốt đơn sẽ chờ lâu hơn trước khi chạy.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> đang bật.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> đang tắt: thao tác vuốt bằng 2 ngón tay cuộn ứng dụng, và thao tác chà phần lớn cũng cuộn. Khi bật cài đặt này, thao tác vuốt bằng 2 ngón tay chạy lệnh SandFly thay vì cuộn.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> đang tắt: thao tác vuốt bằng 2 ngón tay cuộn ứng dụng, và thao tác chà phần lớn cũng cuộn. Khi bật cài đặt này, thao tác vuốt bằng 2 ngón tay chạy lệnh Karsa thay vì cuộn.</string>
     <string name="gesture_trainer_measure_first_stroke">lần vuốt đầu tiên <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">lần vuốt thứ hai <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">toàn bộ cử chỉ <xliff:g id="ms">%1$d</xliff:g> ms</string>

@@ -24,7 +24,7 @@ import com.google.android.accessibility.talkback.contextmenu.ContextMenuItem;
 import java.util.List;
 
 /**
- * Rule for the Addresses and numbers item of the SandFly menu: the web and email addresses, phone
+ * Rule for the Addresses and numbers item of the Karsa menu: the web and email addresses, phone
  * numbers and codes written in the focused item's text.
  */
 public class RuleTextEntities extends NodeMenuRule {

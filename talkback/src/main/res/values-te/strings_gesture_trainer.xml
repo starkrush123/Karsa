@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> ట్యాప్ చేయండి. వేళ్లను కలిసి ఉంచి, జరపకుండా వేగంగా కలిసి ఎత్తండి.</string>
     <string name="gesture_trainer_how_taps_quick">ట్యాప్‌లను వేగంగా, ఒకే చోట చేయండి: తదుపరి ట్యాప్ మునుపటి దాని తర్వాత <xliff:g id="gap">%1$d</xliff:g> ms లోపు రావాలి.</string>
     <string name="gesture_trainer_how_hold">స్క్రీన్‌ను <xliff:g id="fingers">%1$s</xliff:g> ఒకేసారి తాకి, జరపకుండా కనీసం <xliff:g id="hold">%2$d</xliff:g> ms కదలకుండా ఉంచండి.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">వేరే కమాండ్ కేటాయించకపోతే, ఈ సంజ్ఞ SandFlyని ఆఫ్ చేస్తుంది. ట్రైనర్‌లో, ఇది ఏమీ రన్ చేయదు.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">వేరే కమాండ్ కేటాయించకపోతే, ఈ సంజ్ఞ Karsaని ఆఫ్ చేస్తుంది. ట్రైనర్‌లో, ఇది ఏమీ రన్ చేయదు.</string>
     <string name="gesture_trainer_how_taps_hold"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> ట్యాప్ చేయండి, చివరి ట్యాప్‌లో వేళ్లను స్క్రీన్‌పై కనీసం <xliff:g id="hold">%3$d</xliff:g> ms కదలకుండా ఉంచండి.</string>
     <string name="gesture_trainer_how_three_finger_hand">బొటనవేలు, చూపుడు వేలు, మధ్య వేలును ఉపయోగించండి.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">చూపుడు వేలు, మధ్య వేలును పక్కపక్కనే ఉంచి, బొటనవేలు, ఉంగరపు వేలును రెండు వైపులా కొన్ని సెంటీమీటర్ల దూరంలో ఉంచండి. ఆపై నాలుగు వేలికొనలను ఒకే బిందువు వద్దకు తీసుకురండి.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">షేక్‌లు తేలికగా ఉన్నాయి. ఎక్కువ <xliff:g id="setting">%1$s</xliff:g> తేలికైన షేక్‌లను గుర్తిస్తుంది, ఫోన్‌ను తీసుకువెళ్లడాన్ని కూడా షేక్‌గా గుర్తించవచ్చు.</string>
     <string name="gesture_trainer_advice_two_stroke_time">రెండవ స్వైప్ ఆలస్యంగా ప్రారంభమవుతోంది. ఎక్కువ <xliff:g id="setting">%1$s</xliff:g> ఆలస్యమైన రెండవ స్వైప్‌ను అనుమతిస్తుంది, అప్పుడు ఒకే స్వైప్ రన్ అవ్వడానికి ముందు ఎక్కువ సేపు వేచి ఉంటుంది.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> ఆన్‌లో ఉంది.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> ఆఫ్‌లో ఉంది: రెండు వేళ్ల స్వైప్‌లు యాప్‌ను స్క్రోల్ చేస్తాయి, స్క్రబ్ కూడా ఎక్కువగా స్క్రోల్ చేస్తుంది. సెట్టింగ్ ఆన్‌లో ఉంటే, రెండు వేళ్ల స్వైప్‌లు స్క్రోల్ చేయడానికి బదులుగా SandFly కమాండ్‌లను రన్ చేస్తాయి.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> ఆఫ్‌లో ఉంది: రెండు వేళ్ల స్వైప్‌లు యాప్‌ను స్క్రోల్ చేస్తాయి, స్క్రబ్ కూడా ఎక్కువగా స్క్రోల్ చేస్తుంది. సెట్టింగ్ ఆన్‌లో ఉంటే, రెండు వేళ్ల స్వైప్‌లు స్క్రోల్ చేయడానికి బదులుగా Karsa కమాండ్‌లను రన్ చేస్తాయి.</string>
     <string name="gesture_trainer_measure_first_stroke">మొదటి స్వైప్ <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">రెండవ స్వైప్ <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">మొత్తం సంజ్ఞ <xliff:g id="ms">%1$d</xliff:g> ms</string>

@@ -106,7 +106,7 @@
         android:name="android.software.leanback"
         android:required="false" />
 
-    <!-- Lists SandFly under Do Not Disturb access, for Mute and Do Not Disturb. -->
+    <!-- Lists Karsa under Do Not Disturb access, for Mute and Do Not Disturb. -->
     <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
 
     <!-- Granted by the user with adb, for the speakerphone setting. -->
@@ -129,22 +129,22 @@
         android:description="@string/permission_speak_when_locked_description"
         android:protectionLevel="normal" />
 
-    <!-- Held by an app that can provide a braille display, so that it can ask to be one. SandFly
-         uses it only once the user allows it in SandFly. See docs/braille-display-api.md. Named
+    <!-- Held by an app that can provide a braille display, so that it can ask to be one. Karsa
+         uses it only once the user allows it in Karsa. See docs/braille-display-api.md. Named
          after the app ID, as SPEAK is. -->
     <permission
         android:name="${applicationId}.permission.BRAILLE_DISPLAY"
         android:label="@string/permission_braille_display_label"
         android:description="@string/permission_braille_display_description"
         android:protectionLevel="normal" />
-    <!-- Required by a braille display app's service, so that only SandFly can bind it. -->
+    <!-- Required by a braille display app's service, so that only Karsa can bind it. -->
     <permission
         android:name="${applicationId}.permission.BIND_BRAILLE_DISPLAY"
         android:protectionLevel="signature" />
     <uses-permission android:name="${applicationId}.permission.BIND_BRAILLE_DISPLAY" />
 
     <!-- Held by an app that chooses where it gets direct touch while it runs. Direct touch is
-         turned on for it the first time SandFly sees it, and the user can turn it off. See
+         turned on for it the first time Karsa sees it, and the user can turn it off. See
          docs/direct-touch-api.md. Named after the app ID, as SPEAK is. -->
     <permission
         android:name="${applicationId}.permission.DIRECT_TOUCH"
@@ -159,7 +159,7 @@
         tools:ignore="ProtectedPermissions" />
 
     <!-- Granted by the user with adb, to read the pointers Android holds down when touch
-         exploration is stuck, so that SandFly can lift them. -->
+         exploration is stuck, so that Karsa can lift them. -->
     <uses-permission
         android:name="android.permission.DUMP"
         tools:ignore="ProtectedPermissions" />
@@ -189,7 +189,7 @@
             android:exported="false"
             android:foregroundServiceType="dataSync" />
 
-        <!-- Keeps SandFly in the foreground during network requests on phones that block the
+        <!-- Keeps Karsa in the foreground during network requests on phones that block the
              network of an accessibility service while another app is in front. -->
         <service
             android:name="com.google.android.accessibility.talkback.network.NetworkForegroundService"
@@ -318,7 +318,7 @@
             </intent-filter>
         </activity>
 
-        <!-- Puts SandFly settings on the Android TV home screen, where an accessibility service has
+        <!-- Puts Karsa settings on the Android TV home screen, where an accessibility service has
              no other way in. Phones and watches ignore it. -->
         <activity-alias
             android:name="com.google.android.accessibility.talkback.preference.TvSettingsLauncher"
@@ -333,8 +333,8 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- An app icon in the launcher that opens SandFly's settings, so they can be changed while
-             SandFly is off. Android TV uses the banner alias above instead. -->
+        <!-- An app icon in the launcher that opens Karsa's settings, so they can be changed while
+             Karsa is off. Android TV uses the banner alias above instead. -->
         <activity-alias
             android:name="com.google.android.accessibility.talkback.preference.SettingsLauncher"
             android:targetActivity="com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity"
@@ -348,7 +348,7 @@
         </activity-alias>
 
         <!-- Runs the macro of a home screen shortcut. Not exported: the launcher starts pinned
-             shortcuts as SandFly through LauncherApps.startShortcut. -->
+             shortcuts as Karsa through LauncherApps.startShortcut. -->
         <activity
             android:name="com.google.android.accessibility.talkback.macros.MacroShortcutActivity"
             android:exported="false"
@@ -410,7 +410,7 @@
             android:taskAffinity="com.google.android.accessibility.talkback.SettingsAffinity"
             android:theme="@style/TalkBackSettings" />
 
-        <!-- To choose SandFly's or VoiceOver's gestures the first time SandFly starts. -->
+        <!-- To choose Karsa's or VoiceOver's gestures the first time Karsa starts. -->
         <activity
             android:name="com.google.android.accessibility.talkback.gesture.GestureLayoutActivity"
             android:theme="@style/Theme.TutorialChooserDialog"
@@ -445,7 +445,7 @@
             android:exported="true" >
         </activity>
 
-        <!-- Installs sound themes that are opened with or shared to SandFly. -->
+        <!-- Installs sound themes that are opened with or shared to Karsa. -->
         <activity android:name="com.google.android.accessibility.talkback.soundthemes.SoundThemeInstallActivity"
             android:excludeFromRecents="true"
             android:label="@string/sound_theme_install_label"
@@ -468,14 +468,14 @@
             </intent-filter>
         </activity>
 
-        <!-- Downloads a sound theme from a link typed into SandFly. Not exported, so that only
-             SandFly can start a download this way. -->
+        <!-- Downloads a sound theme from a link typed into Karsa. Not exported, so that only
+             Karsa can start a download this way. -->
         <activity-alias
             android:name="com.google.android.accessibility.talkback.soundthemes.SoundThemeLinkInstall"
             android:targetActivity="com.google.android.accessibility.talkback.soundthemes.SoundThemeInstallActivity"
             android:exported="false" />
 
-        <!-- SandFly's own list of notifications, opened instead of the system's shade. -->
+        <!-- Karsa's own list of notifications, opened instead of the system's shade. -->
         <activity
             android:name="com.google.android.accessibility.talkback.notificationlist.NotificationListActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
@@ -487,7 +487,7 @@
             android:theme="@style/NotificationListTheme" />
 
         <!-- Asks for the text of a reply to a notification, in a process of its own so that the
-             keyboard and SandFly's main thread don't wait for each other. -->
+             keyboard and Karsa's main thread don't wait for each other. -->
         <activity
             android:name="com.google.android.accessibility.talkback.notificationlist.NotificationReplyActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
@@ -510,19 +510,19 @@
             android:theme="@style/NotificationReplyTheme"
             android:windowSoftInputMode="stateVisible|adjustResize" />
 
-        <!-- SandFly's gesture trainer. In the service's process, which tells it each touch. -->
+        <!-- Karsa's gesture trainer. In the service's process, which tells it each touch. -->
         <activity
             android:name="com.google.android.accessibility.talkback.trainer.GestureTrainerActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|fontScale"
             android:exported="false"
             android:label="@string/gesture_trainer_title"
             android:theme="@style/NotificationListTheme" />
-        <!-- SandFly's interactive tutorial. In the service's process, which tells it each gesture. -->
+        <!-- Karsa's interactive tutorial. In the service's process, which tells it each gesture. -->
         <activity
             android:name="com.google.android.accessibility.talkback.tutorial.TutorialActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|fontScale"
             android:exported="false"
-            android:label="@string/sandfly_tutorial_title"
+            android:label="@string/karsa_tutorial_title"
             android:launchMode="singleTask"
             android:taskAffinity="com.google.android.accessibility.talkback.TutorialAffinity"
             android:theme="@style/NotificationListTheme"
@@ -549,7 +549,7 @@
             android:taskAffinity="com.google.android.accessibility.talkback.ItemDetailsAffinity"
             android:theme="@style/NotificationListTheme" />
 
-        <!-- SandFly's own quick settings panel, opened instead of the system's quick settings. -->
+        <!-- Karsa's own quick settings panel, opened instead of the system's quick settings. -->
         <activity
             android:name="com.google.android.accessibility.talkback.quicksettings.QuickSettingsActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|fontScale"
@@ -560,7 +560,7 @@
             android:taskAffinity="com.google.android.accessibility.talkback.QuickSettingsAffinity"
             android:theme="@style/NotificationListTheme" />
 
-        <!-- SandFly's own overview of recent apps, opened instead of the system's overview. -->
+        <!-- Karsa's own overview of recent apps, opened instead of the system's overview. -->
         <activity
             android:name="com.google.android.accessibility.talkback.overview.OverviewActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|fontScale"
@@ -648,7 +648,7 @@
             android:name="com.google.mlkit.vision.DEPENDENCIES"
             android:value="ocr" />
 
-        <!-- Shares Backtalk Aaron's settings and custom labels, read-only, with SandFly. SandFly is
+        <!-- Shares Backtalk Aaron's settings and custom labels, read-only, with Karsa. Karsa is
              signed with another key, so the provider checks the caller's certificate itself. -->
         <provider
             android:name="com.google.android.accessibility.talkback.migration.SettingsExportProvider"
@@ -656,12 +656,12 @@
             android:exported="true"
             android:directBootAware="true" />
 
-        <!-- Turns Backtalk Aaron off when SandFly is on. The receiver checks that SandFly is on. -->
+        <!-- Turns Backtalk Aaron off when Karsa is on. The receiver checks that Karsa is on. -->
         <receiver
             android:name="com.google.android.accessibility.talkback.migration.HandOverReceiver"
             android:exported="true">
             <intent-filter>
-                <action android:name="io.github.aaron_gh.sandfly.action.HAND_OVER" />
+                <action android:name="io.github.starkrush123.karsa.action.HAND_OVER" />
             </intent-filter>
         </receiver>
 
@@ -670,8 +670,8 @@
             android:exported="true"
             android:permission="${applicationId}.permission.SPEAK">
             <intent-filter>
-                <action android:name="io.github.aaron_gh.sandfly.action.SPEAK" />
-                <action android:name="io.github.aaron_gh.sandfly.action.STOP_SPEECH" />
+                <action android:name="io.github.starkrush123.karsa.action.SPEAK" />
+                <action android:name="io.github.starkrush123.karsa.action.STOP_SPEECH" />
                 <!-- Deprecated, for apps that use the names from Backtalk. No new names under
                      fyi.quin.backtalk. -->
                 <action android:name="fyi.quin.backtalk.action.SPEAK" />
@@ -686,7 +686,7 @@
             android:name="com.google.android.accessibility.talkback.speechcontrol.SpeechControlService"
             android:exported="true">
             <intent-filter>
-                <action android:name="io.github.aaron_gh.sandfly.action.SPEECH_CONTROL" />
+                <action android:name="io.github.starkrush123.karsa.action.SPEECH_CONTROL" />
                 <!-- Deprecated: returns the interface from Backtalk. -->
                 <action android:name="fyi.quin.backtalk.action.SPEECH_CONTROL" />
             </intent-filter>
@@ -696,14 +696,14 @@
             android:exported="true"
             android:permission="${applicationId}.permission.DIRECT_TOUCH">
             <intent-filter>
-                <action android:name="io.github.aaron_gh.sandfly.action.DIRECT_TOUCH" />
+                <action android:name="io.github.starkrush123.karsa.action.DIRECT_TOUCH" />
                 <!-- Deprecated: returns the interface under fyi.quin.backtalk. -->
                 <action android:name="fyi.quin.backtalk.action.DIRECT_TOUCH" />
             </intent-filter>
-            <!-- Tells keyboards that draw in their own accessibility overlay that SandFly keeps the
+            <!-- Tells keyboards that draw in their own accessibility overlay that Karsa keeps the
                  overlay in every pass-through region it sets. See docs/direct-touch-api.md. -->
             <meta-data
-                android:name="io.github.aaron_gh.sandfly.keeps_keyboard_region"
+                android:name="io.github.starkrush123.karsa.keeps_keyboard_region"
                 android:value="true" />
         </service>
 

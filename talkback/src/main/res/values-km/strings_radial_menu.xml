@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_radial_menu">ម៉ឺនុយរង្វង់</string>
-    <string name="summary_pref_radial_menu">បង្ហាញម៉ឺនុយ SandFly ជារង្វង់នៅកណ្ដាលអេក្រង់។ អូសទៅធាតុ ហើយលើកម្រាមដៃដើម្បីជ្រើសរើស។</string>
+    <string name="summary_pref_radial_menu">បង្ហាញម៉ឺនុយ Karsa ជារង្វង់នៅកណ្ដាលអេក្រង់។ អូសទៅធាតុ ហើយលើកម្រាមដៃដើម្បីជ្រើសរើស។</string>
     <string name="template_radial_menu_submenu">ម៉ឺនុយ <xliff:g id="title" example="Navigation">%1$s</xliff:g></string>
     <string name="radial_menu_cancel">បោះបង់</string>
     <string name="radial_menu_closed">បានបិទម៉ឺនុយ</string>

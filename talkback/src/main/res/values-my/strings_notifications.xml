@@ -37,7 +37,7 @@
     <string name="notification_private_format_message">သီးသန့်အကြောင်းကြားချက်၏ အကြောင်းအရာအစား ပြောသည်။ နေရာယူစာလုံးများ- {app}၊ {category} နှင့် {time}။</string>
     <string name="notification_category_voice">စကားသံ</string>
     <string name="notification_voice_title">စကားသံ</string>
-    <string name="notification_voice_sandfly">SandFly အသံ</string>
+    <string name="notification_voice_karsa">Karsa အသံ</string>
     <string name="notification_detect_language_title">ဘာသာစကား သိရှိရန်</string>
     <string name="notification_detect_language_summary">အကြောင်းကြားချက်တစ်ခုစီကို ရေးထားသော ဘာသာစကားဖြင့် ပြောသည်။ စာ-မှ-စကား (TTS) ရှိ “ဘာသာစကား အလိုအလျောက်ပြောင်းပါ” လိုအပ်သည်။</string>
     <string name="notification_sound_before_title">အကြောင်းကြားချက်များမတိုင်မီ အသံ</string>
@@ -117,7 +117,7 @@
     <string name="notification_summary_newest_first_title">အသစ်ဆုံးကို အရင်</string>
     <string name="notification_summary_name_title">သင့်အမည်</string>
     <string name="notification_summary_gap_title">အကြောင်းကြားချက်များကြား ခဏနား</string>
-    <string name="notification_summary_needs_sandfly">အကြောင်းကြားချက်များကိုဖတ်ရန် SandFly ကိုဖွင့်ပါ</string>
+    <string name="notification_summary_needs_karsa">အကြောင်းကြားချက်များကိုဖတ်ရန် Karsa ကိုဖွင့်ပါ</string>
     <string name="notification_summary_no_access">အကြောင်းကြားချက် ဝင်ရောက်ခွင့်ကို ပိတ်ထားသည်</string>
     <string name="notification_summary_morning">မင်္ဂလာနံနက်ခင်းပါ။</string>
     <string name="notification_summary_afternoon">မင်္ဂလာနေ့လည်ခင်းပါ။</string>
@@ -199,7 +199,7 @@
     <string name="notification_outcome_busy">မဖတ်ပါ- အခြား အကြောင်းကြားချက်ကို ဖတ်ခဲ့သည်</string>
     <string name="notification_outcome_call">အဝင်ဖုန်းခေါ်ဆိုမှုအဖြစ် ကြေညာခဲ့သည်</string>
     <string name="notification_outcome_waiting">ဖတ်ရန် စောင့်နေသည်</string>
-    <string name="notification_outcome_sandfly_voice">SandFly အသံဖြင့် ဖတ်ပြီး- အသံပရိုဖိုင် မအောင်မြင်ပါ</string>
+    <string name="notification_outcome_karsa_voice">Karsa အသံဖြင့် ဖတ်ပြီး- အသံပရိုဖိုင် မအောင်မြင်ပါ</string>
     <string name="notification_outcome_silenced">မဖတ်ပါ- စကားပြော အသံပိတ်ထားသည်</string>
     <string name="notification_outcome_cancelled">မဖတ်ပါ- မစတင်မီ ရပ်လိုက်သည်</string>
     <string name="notification_outcome_too_many">မဖတ်ပါ- အကြောင်းကြားချက် အလွန်များစွာ စောင့်နေသည်</string>
@@ -251,7 +251,7 @@
     <string name="notification_time_end">အထိ</string>
     <string name="notification_time_days">နေ့ရက်များ</string>
     <string name="notification_time_range"><xliff:g id="start" example="22:00">%1$s</xliff:g> မှ <xliff:g id="end" example="07:00">%2$s</xliff:g></string>
-    <string name="notification_permission_needed">SandFly သည် ဤအခြေအနေအတွက် ထိုခွင့်ပြုချက် လိုအပ်ပါသည်</string>
+    <string name="notification_permission_needed">Karsa သည် ဤအခြေအနေအတွက် ထိုခွင့်ပြုချက် လိုအပ်ပါသည်</string>
     <string name="notification_cond_bluetooth"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g> ချိတ်ဆက်ထားသည်</string>
     <string name="notification_cond_bluetooth_not"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g> မချိတ်ဆက်ပါ</string>
     <string name="notification_cond_bluetooth_any">Bluetooth အသံ စက်ပစ္စည်း ချိတ်ဆက်ထားသည်</string>
@@ -296,13 +296,13 @@
     <string name="notification_action_always_read">တိတ်ဆိတ်သောနာရီများနှင့် အကြောင်းကြားချက်များ မဖတ်သည့် အခြားအချိန်များတွင်ပင် ဖတ်ရန်</string>
     <string name="notification_action_voice">အသံပရိုဖိုင်ဖြင့် ဖတ်ရန်</string>
     <string name="notification_action_voice_value"><xliff:g id="profile" example="DECtalk">%1$s</xliff:g> ဖြင့် ဖတ်ရန်</string>
-    <string name="notification_action_voice_sandfly">SandFly အသံဖြင့် ဖတ်ရန်</string>
+    <string name="notification_action_voice_karsa">Karsa အသံဖြင့် ဖတ်ရန်</string>
     <string name="notification_voice_removed">ဖယ်ရှားထားသော အသံပရိုဖိုင်</string>
     <string name="notification_action_format_value">စကားပြော ဖော်မတ် <xliff:g id="format" example="{app}: {title}">%1$s</xliff:g> ကို သုံးရန်</string>
     <string name="notification_action_max_words_value"><xliff:g id="words" example="10 words">%1$s</xliff:g> အထိ ဖတ်ရန်</string>
     <string name="notification_off">ပိတ်</string>
     <string name="notification_on">ဖွင့်</string>
-    <string name="notification_never_again">SandFly ပြန်လည်စတင်သည်အထိ</string>
+    <string name="notification_never_again">Karsa ပြန်လည်စတင်သည်အထိ</string>
     <string name="notification_percent"><xliff:g id="percent" example="100">%1$d</xliff:g>%%</string>
     <string name="notification_speech_tile_label">သတိပေးချက်များကို အသံထွက်ဖတ်ခြင်း</string>
     <string name="notification_speech_now_on">အကြောင်းကြားချက် ဖတ်ခြင်း ဖွင့်ထားသည်</string>
@@ -313,8 +313,8 @@
     <string name="shortcut_read_last_notification">နောက်ဆုံး အကြောင်းကြားချက်ကို ထပ်ဖတ်ရန်</string>
     <string name="shortcut_stop_notification">အကြောင်းကြားချက် ဖတ်ခြင်းကို ရပ်ရန်</string>
     <string name="notification_test_posting">စမ်းသပ် အကြောင်းကြားချက်တစ်ခု ၅ စက္ကန့်အတွင်း ရောက်လာမည်</string>
-    <string name="notification_test_not_allowed">SandFly ကို အကြောင်းကြားချက်များ ပြသခွင့် အရင်ပေးပါ</string>
-    <string name="notification_test_content_title">SandFly စမ်းသပ်မှု</string>
+    <string name="notification_test_not_allowed">Karsa ကို အကြောင်းကြားချက်များ ပြသခွင့် အရင်ပေးပါ</string>
+    <string name="notification_test_content_title">Karsa စမ်းသပ်မှု</string>
     <string name="notification_test_content_text">ဤသည်မှာ သင့်အကြောင်းကြားချက် ဆက်တင်များအတိုင်း ဖတ်ပေးသော စမ်းသပ်အကြောင်းကြားချက် ဖြစ်သည်။ 123456</string>
     <string name="notification_automation_on">အကြောင်းကြားချက် ဖတ်ခြင်းကို ဖွင့်ရန်</string>
     <string name="notification_automation_off">အကြောင်းကြားချက် ဖတ်ခြင်းကို ပိတ်ရန်</string>
@@ -397,5 +397,5 @@
     <plurals name="notification_clock_battery">
         <item quantity="other">ရာခိုင်နှုန်း <xliff:g id="percent" example="1">%d</xliff:g></item>
     </plurals>
-    <string name="notification_over_other_voice_title">SandFly ၏ စကားပြောနေစဉ် အခြားအသံဖြင့် ဖတ်ရန်</string>
+    <string name="notification_over_other_voice_title">Karsa ၏ စကားပြောနေစဉ် အခြားအသံဖြင့် ဖတ်ရန်</string>
 </resources>

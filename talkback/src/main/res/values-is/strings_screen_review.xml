@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Lesa enda línu</string>
     <string name="keycombo_menu_review_click">Smella við yfirlestrarbendil</string>
     <string name="keycombo_menu_review_long_click">Smella og halda inni við yfirlestrarbendil</string>
-    <string name="keycombo_menu_review_move_to_focus">Færa yfirlestrarbendil á SandFly-fókus</string>
-    <string name="keycombo_menu_focus_review_cursor">Færa SandFly-fókus á yfirlestrarbendil</string>
+    <string name="keycombo_menu_review_move_to_focus">Færa yfirlestrarbendil á Karsa-fókus</string>
+    <string name="keycombo_menu_focus_review_cursor">Færa Karsa-fókus á yfirlestrarbendil</string>
     <string name="keycombo_menu_review_cursor_on">Kveikja á yfirlestrarbendli</string>
     <string name="keycombo_menu_review_cursor_off">Slökkva á yfirlestrarbendli</string>
     <string name="keycombo_menu_recognize_screen_text">Greina texta á skjánum</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">Enginn næsti hlutur</string>
     <string name="object_navigation_no_previous">Enginn fyrri hlutur</string>
     <string name="no_focusable_item">Ekkert atriði sem getur fengið fókus</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">Senda lykla án SandFly-lykils til þessa forrits</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Senda lykla án Karsa-lykils til þessa forrits</string>
     <string name="pass_keys_to_app_on">Sendir lykla til %1$s</string>
     <string name="pass_keys_to_app_off">Sendir ekki lykla til %1$s</string>
     <plurals name="object_navigation_group">
         <item quantity="one">Hópur, %d atriði</item>
         <item quantity="other">Hópur, %d atriði</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">Kveikja eða slökkva á lyklaborðsinnslætti SandFly</string>
-    <string name="keyboard_input_off">Slökkt á lyklaborðsinnslætti SandFly</string>
-    <string name="keyboard_input_on">Kveikt á lyklaborðsinnslætti SandFly</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Kveikja eða slökkva á lyklaborðsinnslætti Karsa</string>
+    <string name="keyboard_input_off">Slökkt á lyklaborðsinnslætti Karsa</string>
+    <string name="keyboard_input_on">Kveikt á lyklaborðsinnslætti Karsa</string>
 </resources>

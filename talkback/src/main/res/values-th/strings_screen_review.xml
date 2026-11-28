@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">ตรวจทานท้ายบรรทัด</string>
     <string name="keycombo_menu_review_click">คลิกที่เคอร์เซอร์ตรวจทาน</string>
     <string name="keycombo_menu_review_long_click">คลิกค้างที่เคอร์เซอร์ตรวจทาน</string>
-    <string name="keycombo_menu_review_move_to_focus">ย้ายเคอร์เซอร์ตรวจทานไปยังโฟกัสของ SandFly</string>
-    <string name="keycombo_menu_focus_review_cursor">ย้ายโฟกัสของ SandFly ไปยังเคอร์เซอร์ตรวจทาน</string>
+    <string name="keycombo_menu_review_move_to_focus">ย้ายเคอร์เซอร์ตรวจทานไปยังโฟกัสของ Karsa</string>
+    <string name="keycombo_menu_focus_review_cursor">ย้ายโฟกัสของ Karsa ไปยังเคอร์เซอร์ตรวจทาน</string>
     <string name="keycombo_menu_review_cursor_on">เปิดเคอร์เซอร์ตรวจทาน</string>
     <string name="keycombo_menu_review_cursor_off">ปิดเคอร์เซอร์ตรวจทาน</string>
     <string name="keycombo_menu_recognize_screen_text">จดจำข้อความบนหน้าจอ</string>
@@ -46,13 +46,13 @@
     <string name="object_navigation_no_next">ไม่มีออบเจ็กต์ถัดไป</string>
     <string name="object_navigation_no_previous">ไม่มีออบเจ็กต์ก่อนหน้า</string>
     <string name="no_focusable_item">ไม่มีรายการที่โฟกัสได้</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">ส่งแป้นที่ไม่ใช้แป้น SandFly ไปยังแอปนี้</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">ส่งแป้นที่ไม่ใช้แป้น Karsa ไปยังแอปนี้</string>
     <string name="pass_keys_to_app_on">กำลังส่งแป้นไปยัง %1$s</string>
     <string name="pass_keys_to_app_off">ไม่ส่งแป้นไปยัง %1$s</string>
     <plurals name="object_navigation_group">
         <item quantity="other">กลุ่ม, %d รายการ</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">เปิดหรือปิดการป้อนข้อมูลด้วยแป้นพิมพ์ของ SandFly</string>
-    <string name="keyboard_input_off">ปิดการป้อนข้อมูลด้วยแป้นพิมพ์ของ SandFly แล้ว</string>
-    <string name="keyboard_input_on">เปิดการป้อนข้อมูลด้วยแป้นพิมพ์ของ SandFly แล้ว</string>
+    <string name="keycombo_menu_toggle_keyboard_input">เปิดหรือปิดการป้อนข้อมูลด้วยแป้นพิมพ์ของ Karsa</string>
+    <string name="keyboard_input_off">ปิดการป้อนข้อมูลด้วยแป้นพิมพ์ของ Karsa แล้ว</string>
+    <string name="keyboard_input_on">เปิดการป้อนข้อมูลด้วยแป้นพิมพ์ของ Karsa แล้ว</string>
 </resources>

@@ -42,7 +42,7 @@ import org.robolectric.annotation.Config
 class AppSpeechFilterTest {
   private val gemini = "com.google.android.apps.bard"
   private val other = "com.example.other"
-  private val own = "com.example.sandfly"
+  private val own = "com.example.karsa"
   private val corvus = "sk.stopka.corvus"
 
   @Test
@@ -220,7 +220,7 @@ class AppSpeechFilterTest {
         normal,
       )
     )
-    // SandFly speech on the call volume plays as a call itself.
+    // Karsa speech on the call volume plays as a call itself.
     assertFalse(AppSpeechFilter.othersPlayAssistantOrCall(listOf(call), call, normal))
     assertTrue(AppSpeechFilter.othersPlayAssistantOrCall(listOf(call), call, inCall))
     assertFalse(AppSpeechFilter.othersPlayAssistantOrCall(emptyList(), accessibility, normal))

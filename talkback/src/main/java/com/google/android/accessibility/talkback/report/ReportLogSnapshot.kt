@@ -26,13 +26,13 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeoutException
 
 /**
- * The logcat text of SandFly's processes at the time the report screens opened: the end of this
+ * The logcat text of Karsa's processes at the time the report screens opened: the end of this
  * process's log, the ends of the logs of the other processes, and this process's last gesture lines.
  */
 internal data class LogcatSnapshot(val main: String, val others: String, val gestures: String = "")
 
 /**
- * The one copy of SandFly's logcat text for the report being written, read when the report screens
+ * The one copy of Karsa's logcat text for the report being written, read when the report screens
  * open so that the report's form does not push the reporter's problem out of the log. The head
  * sections of a report are read at Send and are not part of it.
  *

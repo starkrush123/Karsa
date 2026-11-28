@@ -90,7 +90,7 @@ class ScriptFeedback(
       val finished = AtomicBoolean()
       val finish = { spoken: Boolean -> if (finished.compareAndSet(false, true)) done(spoken) }
       options.setCompletedAction { status -> finish(status == SpeechController.STATUS_SPOKEN) }
-      // Speech that never starts, such as while SandFly is muted, may never complete.
+      // Speech that never starts, such as while Karsa is muted, may never complete.
       mainHandler.postDelayed({ finish(false) }, SPEECH_WAIT_LIMIT_MS)
     }
     give(Feedback.speech(inLanguage(text, voice.language), options))
@@ -106,7 +106,7 @@ class ScriptFeedback(
 
   /**
    * Passes touches anywhere on the screen through to apps, or stops when [on] is false, so that
-   * touch exploration doesn't take a script's gestures as SandFly gestures. Call on the main thread.
+   * touch exploration doesn't take a script's gestures as Karsa gestures. Call on the main thread.
    */
   fun passThrough(on: Boolean) {
     val metrics = service.resources.displayMetrics

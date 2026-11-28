@@ -160,7 +160,7 @@
     <string name="script_builder_speech_find">អត្ថបទដែលត្រូវជំនួស</string>
     <string name="script_builder_speech_replace_with">ជំនួសដោយ</string>
     <string name="script_builder_speech_text">អត្ថបទ</string>
-    <string name="script_builder_speech_text_help">{text} គឺជាអ្វីដែល SandFly នឹងនិយាយ។</string>
+    <string name="script_builder_speech_text_help">{text} គឺជាអ្វីដែល Karsa នឹងនិយាយ។</string>
     <string name="script_builder_when_app_leave">នៅពេលកម្មវិធីបិទ</string>
     <string name="script_builder_when_text_change">នៅពេលអត្ថបទផ្លាស់ប្ដូរ</string>
     <string name="script_builder_when_content_change">នៅពេលអេក្រង់ផ្លាស់ប្ដូរ</string>
@@ -180,7 +180,7 @@
     <string name="script_builder_time">ម៉ោង</string>
     <string name="script_builder_time_error">បញ្ចូលម៉ោងដូចជា 08:30</string>
     <string name="script_builder_command_defaults">លំនាំដើមពេលចែករំលែក</string>
-    <string name="script_builder_command_menu">ក្នុងម៉ឺនុយ SandFly</string>
+    <string name="script_builder_command_menu">ក្នុងម៉ឺនុយ Karsa</string>
     <string name="script_builder_command_control">ជាការគ្រប់គ្រងការអាន</string>
     <string name="script_builder_command_gesture">ចលនា</string>
     <string name="script_builder_command_keys">គ្រាប់ចុច</string>
@@ -215,7 +215,7 @@
         <item quantity="other">រហូតដល់ %1$d កម្រិត</item>
     </plurals>
     <string name="script_builder_change_speech">ផ្លាស់ប្ដូរការនិយាយ</string>
-    <string name="script_builder_change_speech_summary">ដកចេញ ជំនួស ឬរៀបលំដាប់ឡើងវិញនូវអ្វីដែល SandFly និយាយសម្រាប់ធាតុ</string>
+    <string name="script_builder_change_speech_summary">ដកចេញ ជំនួស ឬរៀបលំដាប់ឡើងវិញនូវអ្វីដែល Karsa និយាយសម្រាប់ធាតុ</string>
     <string name="script_builder_edits">ការកែសម្រួល</string>
     <string name="script_builder_add_edit">បន្ថែមការកែសម្រួល</string>
     <string name="script_builder_edit_remove">ដកអត្ថបទចេញ</string>
@@ -265,9 +265,9 @@
     <string name="script_builder_read_place">ធាតុ %1$s នៅក្នុងវា</string>
     <string name="script_builder_read_text_before">អត្ថបទមុនវា</string>
     <string name="script_builder_read_above">បើទទេ ប្រើធាតុខាងលើ</string>
-    <string name="script_ai_build">បង្កើតស្គ្រីបជាមួយ SandFly Pro</string>
-    <string name="script_ai_change">ផ្លាស់ប្ដូរជាមួយ SandFly Pro</string>
-    <string name="script_ai_review">សរសេរដោយ SandFly Pro</string>
+    <string name="script_ai_build">បង្កើតស្គ្រីបជាមួយ Karsa Pro</string>
+    <string name="script_ai_change">ផ្លាស់ប្ដូរជាមួយ Karsa Pro</string>
+    <string name="script_ai_review">សរសេរដោយ Karsa Pro</string>
     <string name="script_ai_held">មិនអនុញ្ញាតទេ រហូតដល់ទទួលយក៖ %1$s</string>
     <string name="script_ai_accept">ទទួលយក</string>
     <string name="script_ai_ask_changes">ស្នើសុំការផ្លាស់ប្ដូរ</string>

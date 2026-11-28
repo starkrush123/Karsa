@@ -69,7 +69,7 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils
  * Braille typed on the whole screen, as on the braille keyboard, in one of these modes:
  * - Braille commands: each cell runs the command that Braille commands gives it.
  * - App search: the cells are read as uncontracted braille of the braille keyboard's current
- *   language, and SandFly says the first app whose name, or a word of it, starts with them. Swipes
+ *   language, and Karsa says the first app whose name, or a word of it, starts with them. Swipes
  *   work as on the braille keyboard: up and down with one finger for the previous and next app,
  *   left to delete, up with two fingers to open the app.
  * - Find: the cells are read as uncontracted braille, as in app search, and form the text that Find
@@ -167,11 +167,11 @@ class BrailleScreenInput(
     }
   private var screenOffRegistered = false
 
-  /** SandFly's windows shown before the last command ran, which don't count as covering. */
+  /** Karsa's windows shown before the last command ran, which don't count as covering. */
   private var overlaysBefore: Set<Int> = emptySet()
 
   /**
-   * Closes braille commands when a command showed a SandFly window over them, such as a menu, or
+   * Closes braille commands when a command showed a Karsa window over them, such as a menu, or
    * leaves them to the braille keyboard when the command opened it.
    */
   private val coveredCheck = Runnable {
@@ -344,7 +344,7 @@ class BrailleScreenInput(
       speak(service.getString(R.string.braille_app_not_available))
       return false
     }
-    // Taken before the surface shows, which may count as a window of SandFly's.
+    // Taken before the surface shows, which may count as a window of Karsa's.
     appShown = AppGestures.appForGestures().takeIf { it.isNotEmpty() }
     shownOverKeyboard = host.isBrailleKeyboardShown()
     returnAfterKeyboard = false
@@ -472,7 +472,7 @@ class BrailleScreenInput(
   }
 
   /**
-   * Closes the surface without any feedback, such as when SandFly stops. With [releasePassthrough]
+   * Closes the surface without any feedback, such as when Karsa stops. With [releasePassthrough]
    * false, the region touches pass through is left to the braille keyboard that holds it.
    */
   private fun dismiss(releasePassthrough: Boolean = true) {
@@ -773,8 +773,8 @@ class BrailleScreenInput(
   }
 
   /**
-   * The IDs of SandFly's windows other than this surface with something in them, such as the
-   * SandFly menu or the braille keyboard.
+   * The IDs of Karsa's windows other than this surface with something in them, such as the
+   * Karsa menu or the braille keyboard.
    */
   private fun otherOverlays(): Set<Int> =
     service.windows

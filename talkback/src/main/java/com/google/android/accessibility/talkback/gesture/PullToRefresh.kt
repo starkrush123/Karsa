@@ -35,7 +35,7 @@ import com.google.android.accessibility.utils.input.ScrollEventInterpreter.Scrol
 import com.google.android.accessibility.utils.output.ScrollActionRecord
 
 /**
- * Refreshes a list as pulling it down from its top does: SandFly scrolls the list to its top and
+ * Refreshes a list as pulling it down from its top does: Karsa scrolls the list to its top and
  * sends a downward swipe to it, which apps take as a pull to refresh.
  */
 class PullToRefresh(
@@ -113,7 +113,7 @@ class PullToRefresh(
   }
 
   private fun pull(eventId: EventId?, list: AccessibilityNodeInfoCompat): Boolean {
-    // SandFly can send the swipe to the app as it is only where it recognizes gestures itself.
+    // Karsa can send the swipe to the app as it is only where it recognizes gestures itself.
     if (!SyntheticTouches.isAvailable()) return false
     val bounds = Rect()
     list.refresh()

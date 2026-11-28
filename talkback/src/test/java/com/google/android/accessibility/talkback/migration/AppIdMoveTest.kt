@@ -24,8 +24,8 @@ class AppIdMoveTest {
   private val old = AppIdMove.OLD_PACKAGE
   private val new = AppIdMove.NEW_PACKAGE
 
-  private fun kind(apk: String?, own: String, same: Boolean = true, sandFly: Boolean = true) =
-    AppIdMove.installKind(apk, own, sameSigner = same, newSigner = sandFly)
+  private fun kind(apk: String?, own: String, same: Boolean = true, karsa: Boolean = true) =
+    AppIdMove.installKind(apk, own, sameSigner = same, newSigner = karsa)
 
   @Test
   fun samePackageUpdates() {
@@ -39,13 +39,13 @@ class AppIdMoveTest {
   }
 
   @Test
-  fun sandFlyMoves() {
+  fun karsaMoves() {
     assertEquals(InstallKind.MOVE, kind(new, old, same = false))
   }
 
   @Test
-  fun sandFlyWithoutItsKeyIsRefused() {
-    assertEquals(InstallKind.REFUSE, kind(new, old, sandFly = false))
+  fun karsaWithoutItsKeyIsRefused() {
+    assertEquals(InstallKind.REFUSE, kind(new, old, karsa = false))
   }
 
   @Test
@@ -61,7 +61,7 @@ class AppIdMoveTest {
   fun authorityAndServiceFollowThePackage() {
     assertEquals("io.github.aaron_gh.backtalk.migration", AppIdMove.authority(old))
     assertEquals(
-      "io.github.aaron_gh.sandfly/com.google.android.marvin.talkback.TalkBackService",
+      "io.github.starkrush123.karsa/com.google.android.marvin.talkback.TalkBackService",
       AppIdMove.serviceName(new),
     )
   }

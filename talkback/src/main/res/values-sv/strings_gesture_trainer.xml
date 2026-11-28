@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Tryck <xliff:g id="taps">%1$s</xliff:g> med <xliff:g id="fingers">%2$s</xliff:g>. Sätt ned fingrarna samtidigt och lyft dem samtidigt, snabbt, utan att dra.</string>
     <string name="gesture_trainer_how_taps_quick">Gör trycken snabbt och på samma ställe: nästa tryck måste komma inom <xliff:g id="gap">%1$d</xliff:g> ms efter det förra.</string>
     <string name="gesture_trainer_how_hold">Sätt <xliff:g id="fingers">%1$s</xliff:g> på skärmen samtidigt och håll dem stilla, utan att dra, i minst <xliff:g id="hold">%2$d</xliff:g> ms.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Om inget annat kommando är tilldelat stänger den här rörelsen av SandFly. I tränaren kör den ingenting.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Om inget annat kommando är tilldelat stänger den här rörelsen av Karsa. I tränaren kör den ingenting.</string>
     <string name="gesture_trainer_how_taps_hold">Tryck <xliff:g id="taps">%1$s</xliff:g> med <xliff:g id="fingers">%2$s</xliff:g>, och låt fingrarna ligga kvar stilla på skärmen vid det sista trycket i minst <xliff:g id="hold">%3$d</xliff:g> ms.</string>
     <string name="gesture_trainer_how_three_finger_hand">Använd tummen, pekfingret och långfingret.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Placera pekfingret och långfingret bredvid varandra, och tummen och ringfingret några centimeter bort på var sin sida. För sedan ihop alla fyra fingertopparna till en punkt.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Skakningarna är lätta. En högre <xliff:g id="setting">%1$s</xliff:g> upptäcker lättare skakningar, och kan uppfatta att telefonen bärs som en skakning.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Det andra svepet börjar sent. En längre <xliff:g id="setting">%1$s</xliff:g> tillåter ett senare andra svep, och ett enkelt svep väntar då längre innan det körs.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> är på.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> är av: svep med två fingrar rullar i appen, och en snabb svepning fram och tillbaka rullar oftast också. Med inställningen på kör svep med två fingrar SandFly-kommandon i stället för att rulla.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> är av: svep med två fingrar rullar i appen, och en snabb svepning fram och tillbaka rullar oftast också. Med inställningen på kör svep med två fingrar Karsa-kommandon i stället för att rulla.</string>
     <string name="gesture_trainer_measure_first_stroke">första svepet <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">andra svepet <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">hela rörelsen <xliff:g id="ms">%1$d</xliff:g> ms</string>

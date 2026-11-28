@@ -6,7 +6,7 @@
     <string name="new_features_0_8_0_commands_title">Příkazy a nastavení</string>
     <string name="new_features_0_8_0_speech_title">Zvuk, řeč a rozpoznávání</string>
     <string name="new_features_0_8_0_gesture_trainer_heading">Trenér gest</string>
-    <string name="new_features_0_8_0_gesture_trainer">Trenér gest měří vaše gesta podle limitů, které SandFly používá, a uvádí nastavení, která je třeba změnit. Přejděte do Nastavení, Nápověda a zpětná vazba, Trenér gest, vyberte skupinu a proveďte každé gesto 3krát. Vyžaduje Android 13 nebo novější.</string>
+    <string name="new_features_0_8_0_gesture_trainer">Trenér gest měří vaše gesta podle limitů, které Karsa používá, a uvádí nastavení, která je třeba změnit. Přejděte do Nastavení, Nápověda a zpětná vazba, Trenér gest, vyberte skupinu a proveďte každé gesto 3krát. Vyžaduje Android 13 nebo novější.</string>
     <string name="new_features_0_8_0_taps_heading">Trojité klepnutí a Čtyřnásobné klepnutí</string>
     <string name="new_features_0_8_0_taps">Klepnutí jedním prstem kdekoli na obrazovce. Přejděte do Nastavení, Gesta, 1 prst. Ve výchozím nastavení nemají žádný příkaz a vyžadují Android 13 nebo novější.</string>
     <string name="new_features_0_8_0_hold_touch_heading">Podržet dotyk na položce s fokusem</string>
@@ -14,15 +14,15 @@
     <string name="new_features_0_8_0_blackberry_heading">Režim BlackBerry</string>
     <string name="new_features_0_8_0_blackberry">Gesta, klávesy a zvuky podobné těm ve čtečce BlackBerry 10 Screen Reader. Přejděte do Nastavení, Profily nastavení, Režim BlackBerry, nebo použijte příkaz Zapnout nebo vypnout režim BlackBerry.</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">Nácvik klávesnice</string>
-    <string name="new_features_0_8_0_keyboard_practice">SandFly vysloví každou stisknutou klávesu a příkaz, který spouští, aniž by ho provedl. Přejděte do Nastavení, Nápověda a zpětná vazba, Nácvik klávesnice, nebo v mapování kláves VoiceOver stiskněte klávesu SandFly + K. Ukončíte ho dalším stisknutím těchto kláves, klávesou Zpět nebo Escape.</string>
+    <string name="new_features_0_8_0_keyboard_practice">Karsa vysloví každou stisknutou klávesu a příkaz, který spouští, aniž by ho provedl. Přejděte do Nastavení, Nápověda a zpětná vazba, Nácvik klávesnice, nebo v mapování kláves VoiceOver stiskněte klávesu Karsa + K. Ukončíte ho dalším stisknutím těchto kláves, klávesou Zpět nebo Escape.</string>
     <string name="new_features_0_8_0_suggestions_heading">Automatické opravy a Návrhy slov</string>
-    <string name="new_features_0_8_0_suggestions">Klávesnice SandFly může opravovat chybně napsaná slova a nabízet návrhy pro psané slovo. Šipka nahoru a Šipka dolů procházejí návrhy a Enter jeden z nich napíše. Přejděte do Nastavení, Psaní, Fyzická klávesnice. Obojí je ve výchozím nastavení vypnuté.</string>
+    <string name="new_features_0_8_0_suggestions">Klávesnice Karsa může opravovat chybně napsaná slova a nabízet návrhy pro psané slovo. Šipka nahoru a Šipka dolů procházejí návrhy a Enter jeden z nich napíše. Přejděte do Nastavení, Psaní, Fyzická klávesnice. Obojí je ve výchozím nastavení vypnuté.</string>
     <string name="new_features_0_8_0_password_heading">Vyslovovat znaky hesla</string>
-    <string name="new_features_0_8_0_password">S klávesnicí SandFly vyslovuje SandFly znaky napsané do pole hesla. Přejděte do Nastavení, Psaní, Fyzická klávesnice, Vyslovovat znaky hesla. Příkaz Hláskovat pole hesla v Nastavení, Příkazy, Úprava textu pole vyhláskuje.</string>
+    <string name="new_features_0_8_0_password">S klávesnicí Karsa vyslovuje Karsa znaky napsané do pole hesla. Přejděte do Nastavení, Psaní, Fyzická klávesnice, Vyslovovat znaky hesla. Příkaz Hláskovat pole hesla v Nastavení, Příkazy, Úprava textu pole vyhláskuje.</string>
     <string name="new_features_0_8_0_send_key_heading">Klávesa Odeslat</string>
     <string name="new_features_0_8_0_send_key">Na telefonu s klávesnicí klávesa Odeslat stiskne tlačítko Odeslat v aplikacích pro zasílání zpráv.</string>
     <string name="new_features_0_8_0_browse_mode_heading">Rychlé hledání a režim procházení</string>
-    <string name="new_features_0_8_0_browse_mode">V režimu procházení přesune klávesa rychlého hledání spolu s písmenem fokus na další položku, která tímto písmenem začíná. Přejděte do Nastavení, Klávesové zkratky, Rychlé hledání. Jednoklávesové mapování pro telefon má režim procházení: stiskněte dvakrát klávesu SandFly.</string>
+    <string name="new_features_0_8_0_browse_mode">V režimu procházení přesune klávesa rychlého hledání spolu s písmenem fokus na další položku, která tímto písmenem začíná. Přejděte do Nastavení, Klávesové zkratky, Rychlé hledání. Jednoklávesové mapování pro telefon má režim procházení: stiskněte dvakrát klávesu Karsa.</string>
     <string name="new_features_0_8_0_braille_heading">Braillovo písmo</string>
     <string name="new_features_0_8_0_braille">Nové braillské tabulky: indonéština a Braillovo písmo Unicode. Přejděte do Nastavení, Braillovo písmo, Braillská klávesnice, Jazyky, Přidat jazyk. Ponechat klávesnici otevřenou po odeslání a Vrátit se na předchozí klávesnici jsou v Nastavení, Braillovo písmo, Braillská klávesnice.</string>
     <string name="new_features_0_8_0_voice_editing_heading">Spustit hlasové úpravy</string>
@@ -38,7 +38,7 @@
     <string name="new_features_0_8_0_tiles_heading">Dlaždice aplikací a Systémové dlaždice</string>
     <string name="new_features_0_8_0_tiles">Kategorie příkazů, které aktivují dlaždice rychlého nastavení. Přejděte do Nastavení, Příkazy.</string>
     <string name="new_features_0_8_0_search_commands_heading">Hledání příkazů</string>
-    <string name="new_features_0_8_0_search_commands">Vyhledávací pole v horní části obrazovky Nastavení, Příkazy zobrazí příkazy, které odpovídají napsaným slovům. Obrazovka každého příkazu obsahuje Provést gesto, Spustit příkaz a Přidat do nabídky SandFly.</string>
+    <string name="new_features_0_8_0_search_commands">Vyhledávací pole v horní části obrazovky Nastavení, Příkazy zobrazí příkazy, které odpovídají napsaným slovům. Obrazovka každého příkazu obsahuje Provést gesto, Spustit příkaz a Přidat do nabídky Karsa.</string>
     <string name="new_features_0_8_0_help_heading">Nápověda</string>
     <string name="new_features_0_8_0_help">Nápověda na liště aplikace obrazovek nastavení otevře část uživatelské příručky o dané obrazovce.</string>
     <string name="new_features_0_8_0_script_code_heading">Kód skriptu</string>

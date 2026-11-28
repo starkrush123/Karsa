@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Koppintson <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g>. Az ujjakat együtt tegye le és együtt emelje fel, gyorsan, csúsztatás nélkül.</string>
     <string name="gesture_trainer_how_taps_quick">A koppintások legyenek gyorsak és ugyanazon a helyen: a következő koppintásnak az előzőt követő <xliff:g id="gap">%1$d</xliff:g> ms-on belül kell jönnie.</string>
     <string name="gesture_trainer_how_hold">Érintse meg a képernyőt egyszerre <xliff:g id="fingers">%1$s</xliff:g>, és tartsa az ujjakat mozdulatlanul, csúsztatás nélkül legalább <xliff:g id="hold">%2$d</xliff:g> ms-ig.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Ha nincs más parancs hozzárendelve, ez a kézmozdulat kikapcsolja a SandFlyt. A gyakorlóban nem futtat semmit.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Ha nincs más parancs hozzárendelve, ez a kézmozdulat kikapcsolja a Karsat. A gyakorlóban nem futtat semmit.</string>
     <string name="gesture_trainer_how_taps_hold">Koppintson <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g>, és az utolsó koppintásnál hagyja az ujjakat mozdulatlanul a képernyőn legalább <xliff:g id="hold">%3$d</xliff:g> ms-ig.</string>
     <string name="gesture_trainer_how_three_finger_hand">Használja a hüvelykujját, a mutatóujját és a középső ujját.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Tegye a mutató- és a középső ujját egymás mellé, a hüvelykujját és a gyűrűsujját pedig néhány centiméterrel távolabb, két oldalra. Ezután húzza össze mind a négy ujjbegyet egy pontba.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">A rázások gyengék. A(z) <xliff:g id="setting">%1$s</xliff:g> magasabb értéke gyengébb rázásokat is érzékel, és a telefon hordozását is rázásnak érzékelheti.</string>
     <string name="gesture_trainer_advice_two_stroke_time">A második csúsztatás későn indul. A(z) <xliff:g id="setting">%1$s</xliff:g> hosszabb értéke későbbi második csúsztatást tesz lehetővé, és ekkor az egyszeri csúsztatás is tovább vár, mielőtt lefut.</string>
     <string name="gesture_trainer_scrub_two_finger_on">A(z) <xliff:g id="setting">%1$s</xliff:g> be van kapcsolva.</string>
-    <string name="gesture_trainer_scrub_two_finger_off">A(z) <xliff:g id="setting">%1$s</xliff:g> ki van kapcsolva: a kétujjas csúsztatások görgetik az alkalmazást, és a dörzsölés is többnyire görget. Ha a beállítás be van kapcsolva, a kétujjas csúsztatások görgetés helyett SandFly-parancsokat futtatnak.</string>
+    <string name="gesture_trainer_scrub_two_finger_off">A(z) <xliff:g id="setting">%1$s</xliff:g> ki van kapcsolva: a kétujjas csúsztatások görgetik az alkalmazást, és a dörzsölés is többnyire görget. Ha a beállítás be van kapcsolva, a kétujjas csúsztatások görgetés helyett Karsa-parancsokat futtatnak.</string>
     <string name="gesture_trainer_measure_first_stroke">első csúsztatás <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">második csúsztatás <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">teljes kézmozdulat <xliff:g id="ms">%1$d</xliff:g> ms</string>

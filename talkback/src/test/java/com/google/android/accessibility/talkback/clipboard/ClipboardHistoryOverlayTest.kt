@@ -26,7 +26,7 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class ClipboardHistoryOverlayTest {
-  private val own = "com.example.sandfly"
+  private val own = "com.example.karsa"
 
   @Test
   fun anotherAppsWindowClosesTheHistory() {
@@ -40,7 +40,7 @@ class ClipboardHistoryOverlayTest {
   }
 
   @Test
-  fun sandFlysAndSystemUiWindowsAndUnknownPackagesKeepItOpen() {
+  fun karsasAndSystemUiWindowsAndUnknownPackagesKeepItOpen() {
     assertFalse(ClipboardHistoryOverlay.closesFor(own, "com.example.notes", own))
     assertFalse(ClipboardHistoryOverlay.closesFor(null, "com.example.notes", own))
     assertFalse(ClipboardHistoryOverlay.closesFor("", "com.example.notes", own))

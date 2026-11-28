@@ -1,8 +1,8 @@
 ## Braille {#braille}
 
-SandFly menyediakan tiga fitur braille. Keyboard braille di layar untuk mengetik dalam braille enam titik atau delapan titik. Perintah braille untuk menjalankan perintah SandFly dengan mengetik sel braille di layar. Dukungan penampil braille refreshable yang terhubung melalui Bluetooth atau USB, atau yang disediakan aplikasi lain.
+Karsa menyediakan tiga fitur braille. Keyboard braille di layar untuk mengetik dalam braille enam titik atau delapan titik. Perintah braille untuk menjalankan perintah Karsa dengan mengetik sel braille di layar. Dukungan penampil braille refreshable yang terhubung melalui Bluetooth atau USB, atau yang disediakan aplikasi lain.
 
-Untuk membuka setelan braille, buka **Braille** di setelan SandFly. Layar ini berisi:
+Untuk membuka setelan braille, buka **Braille** di setelan Karsa. Layar ini berisi:
 
 - **Penampil braille**: lihat [](#braille-displays).
 - **Keyboard braille**: lihat [](#braille-keyboard). Jika perangkat tidak dapat melacak lima jari atau lebih secara bersamaan, item ini tidak tersedia, dengan ringkasan "Perangkat Anda tidak mendukung keyboard braille".
@@ -13,13 +13,13 @@ Gema keyboard untuk keyboard braille dan penampil braille diatur di **Mengetik**
 
 ### Keyboard braille {#braille-keyboard}
 
-Keyboard braille adalah metode input bernama **Keyboard braille SandFly**. Keyboard ini memenuhi layar dengan enam atau delapan titik. Anda mengetik sel braille dengan menyentuh titik-titiknya secara bersamaan. Untuk menambahkan spasi, menghapus, memindahkan kursor, dan lainnya, Anda menggeser.
+Keyboard braille adalah metode input bernama **Keyboard braille Karsa**. Keyboard ini memenuhi layar dengan enam atau delapan titik. Anda mengetik sel braille dengan menyentuh titik-titiknya secara bersamaan. Untuk menambahkan spasi, menghapus, memindahkan kursor, dan lainnya, Anda menggeser.
 
 #### Menyiapkan keyboard braille {#braille-keyboard-set-up}
 
 1. Buka **Braille** > **Keyboard braille** > **Siapkan keyboard braille**.
-2. Di Android 13 dan yang lebih baru, pilih **Aktifkan**. Di versi sebelumnya, pilih **Setelan**, lalu aktifkan **Keyboard braille SandFly** di setelan keyboard Android.
-3. Buka kolom teks. Di keyboard, pilih tombol untuk mengganti keyboard, biasanya di pojok kanan bawah, lalu pilih **Keyboard braille SandFly**.
+2. Di Android 13 dan yang lebih baru, pilih **Aktifkan**. Di versi sebelumnya, pilih **Setelan**, lalu aktifkan **Keyboard braille Karsa** di setelan keyboard Android.
+3. Buka kolom teks. Di keyboard, pilih tombol untuk mengganti keyboard, biasanya di pojok kanan bawah, lalu pilih **Keyboard braille Karsa**.
 
 Setelah keyboard diaktifkan, item pertama berubah menjadi **Cara menggunakan keyboard braille**. Item ini menjelaskan langkah 3.
 
@@ -31,15 +31,15 @@ Saat keyboard pertama kali dibuka, sebuah tutorial akan dimulai. Untuk membuka k
 
 Anda dapat mengetik dengan tiga cara, yang diatur di **Braille** > **Keyboard braille** > **Tata letak**:
 
-- **Sesuaikan dengan cara Anda memegang perangkat**: SandFly menggunakan mode layar jauh saat Anda memegang perangkat dengan layar menghadap menjauh dari Anda, dan mode di atas meja saat perangkat diletakkan rata. Ini adalah default di ponsel.
+- **Sesuaikan dengan cara Anda memegang perangkat**: Karsa menggunakan mode layar jauh saat Anda memegang perangkat dengan layar menghadap menjauh dari Anda, dan mode di atas meja saat perangkat diletakkan rata. Ini adalah default di ponsel.
 - **Mode layar membelakangi**: pegang perangkat dengan layar menghadap menjauh dari Anda, lalu ketik dengan jari kedua tangan di tepi belakang.
 - **Mode di atas meja**: letakkan perangkat rata di atas meja di depan Anda. Ini adalah default di tablet.
 
-SandFly menjaga titik tetap berada di bawah jari Anda bagaimanapun Anda memegang perangkat, baik putar otomatis aktif maupun nonaktif. Lihat [](#braille-keyboard-orientation).
+Karsa menjaga titik tetap berada di bawah jari Anda bagaimanapun Anda memegang perangkat, baik putar otomatis aktif maupun nonaktif. Lihat [](#braille-keyboard-orientation).
 
 #### Mengetik braille {#braille-keyboard-type}
 
-Sentuh titik-titik dari sebuah sel secara bersamaan, lalu angkat jari Anda. SandFly mengetikkan karakter tersebut dan membacakannya, sesuai setelan di **Mengetik** > **Gema keyboard** > **Keyboard braille**.
+Sentuh titik-titik dari sebuah sel secara bersamaan, lalu angkat jari Anda. Karsa mengetikkan karakter tersebut dan membacakannya, sesuai setelan di **Mengetik** > **Gema keyboard** > **Keyboard braille**.
 
 Saat **Braille** > **Keyboard braille** > **Sertakan semua titik yang ditekan** aktif, setiap titik yang Anda sentuh menjadi bagian dari sel, meskipun Anda mengangkatnya sebelum menyentuh titik lainnya. Setelan ini aktif secara default.
 
@@ -74,7 +74,7 @@ Geser ke atas dengan tiga jari membuka **Opsi keyboard braille**: **Beralih ke b
 
 Di kolom yang tidak punya tindakan sendiri atau yang tindakannya mengirim, seperti kolom pesan di Telegram, WhatsApp, dan Messages, Kirim teks menekan tombol kirim di sebelah kolom. Jika **Biarkan keyboard tetap terbuka setelah mengirim** aktif, keyboard braille tetap terbuka untuk pesan berikutnya. Di kolom lain, atau jika tidak ada tombol kirim, Kirim teks menjalankan tindakan kolom, seperti telusuri atau berikutnya, atau menekan Enter, lalu menyembunyikan keyboard braille agar fokus dapat berpindah.
 
-Jika Anda menggeser ke kontrol lain sebelum keyboard braille terbuka, SandFly mengembalikan fokus ke kolom teks sebelum menjalankan setiap perintah. Dengan begitu, gerakan kursor dan pengeditan tetap berlaku di kolom teks.
+Jika Anda menggeser ke kontrol lain sebelum keyboard braille terbuka, Karsa mengembalikan fokus ke kolom teks sebelum menjalankan setiap perintah. Dengan begitu, gerakan kursor dan pengeditan tetap berlaku di kolom teks.
 
 #### Mengubah gerakan keyboard braille {#braille-keyboard-gestures}
 
@@ -84,11 +84,11 @@ Jika Anda menggeser ke kontrol lain sebelum keyboard braille terbuka, SandFly me
 4. Untuk **Ubah gerakan**, keyboard braille akan terbuka. Lakukan gerakan baru, lalu lakukan lagi untuk mengonfirmasi. Untuk membatalkan, geser ke bawah dengan dua jari.
 5. Sebuah dialog juga menawarkan gerakan yang dicerminkan untuk tindakan tersebut. Pilih **Gunakan gerakan yang dicerminkan** atau **Lewati**.
 
-Jika gerakan itu sudah menjalankan tindakan lain, SandFly mengumumkan tindakan tersebut. Lakukan gerakan itu lagi untuk menggantinya. **Reset semua gerakan** mengembalikan semua tindakan ke gerakan defaultnya.
+Jika gerakan itu sudah menjalankan tindakan lain, Karsa mengumumkan tindakan tersebut. Lakukan gerakan itu lagi untuk menggantinya. **Reset semua gerakan** mengembalikan semua tindakan ke gerakan defaultnya.
 
 #### Memperbarui posisi titik {#braille-keyboard-dot-positions}
 
-SandFly menempatkan titik di tempat jari Anda mendarat saat Anda memperbarui posisi titik. Posisi disimpan untuk setiap tata letak.
+Karsa menempatkan titik di tempat jari Anda mendarat saat Anda memperbarui posisi titik. Posisi disimpan untuk setiap tata letak.
 
 - Tahan enam jari di layar (delapan jari untuk braille delapan titik) selama 2 detik.
 - Atau pilih **Perbarui posisi titik** di **Opsi keyboard braille**, lalu ikuti langkah untuk masing-masing tangan.
@@ -102,33 +102,33 @@ Saat **Braille** > **Keyboard braille** > **Perbarui posisi titik saat mengetik*
 
 #### Titik yang mengikuti cara Anda memegang perangkat {#braille-keyboard-orientation}
 
-Selama layar menyala, SandFly terus mencatat posisi terakhir Anda saat mengangkat perangkat, seperti cara kerja putar otomatis.
+Selama layar menyala, Karsa terus mencatat posisi terakhir Anda saat mengangkat perangkat, seperti cara kerja putar otomatis.
 
 - Dalam mode layar jauh, titik mengikuti cara Anda memegang perangkat.
 - Dalam mode di atas meja, saat Anda meletakkan perangkat rata, titik tetap mengikuti arah perangkat saat terakhir diangkat, bahkan jika itu terjadi sebelum keyboard dibuka. Jika Anda memutar perangkat di atas meja, titik ikut berputar.
-- Di ponsel, titik berputar saat port pengisian daya berpindah ke sisi lain Anda. Setelah seperempat putaran di antaranya, SandFly mengumumkan "Port pengisian daya mengarah ke Anda" atau "Port pengisian daya menjauh dari Anda".
+- Di ponsel, titik berputar saat port pengisian daya berpindah ke sisi lain Anda. Setelah seperempat putaran di antaranya, Karsa mengumumkan "Port pengisian daya mengarah ke Anda" atau "Port pengisian daya menjauh dari Anda".
 - Di tablet atau ponsel lipat yang dibuka, titik berputar per seperempat putaran, termasuk posisi terbalik.
 
-SandFly mengumumkan posisi port pengisian daya saat mode berubah dan setelah setiap putaran, seperti "Mode di atas meja, port pengisian daya di kiri".
+Karsa mengumumkan posisi port pengisian daya saat mode berubah dan setelah setiap putaran, seperti "Mode di atas meja, port pengisian daya di kiri".
 
-Untuk mempertahankan arah titik seperti sekarang, tahan titik 4, 5, dan 6 lalu geser ke atas. SandFly mengumumkan "Orientasi dikunci". Lakukan hal yang sama lagi untuk membuka kunci. Ada kunci terpisah untuk setiap ukuran layar dan mode, sehingga Anda dapat mengunci ponsel lipat dengan satu arah saat dilipat dan arah lain saat dibuka.
+Untuk mempertahankan arah titik seperti sekarang, tahan titik 4, 5, dan 6 lalu geser ke atas. Karsa mengumumkan "Orientasi dikunci". Lakukan hal yang sama lagi untuk membuka kunci. Ada kunci terpisah untuk setiap ukuran layar dan mode, sehingga Anda dapat mengunci ponsel lipat dengan satu arah saat dilipat dan arah lain saat dibuka.
 
-Saat Anda meletakkan ponsel rata setelah memegangnya, SandFly menganggap ponsel tadi menghadap Anda, kecuali Anda mengetik di atasnya dalam mode layar jauh. Tablet atau ponsel lipat terbuka yang dipegang potret dianggap menghadap Anda, sedangkan yang dipegang menyamping dianggap menghadap menjauh, seperti saat mengetik dalam mode layar jauh. Jika Anda memegang atau menyandarkan tablet menghadap Anda, nonaktifkan **Braille** > **Keyboard braille** > **Layar tablet yang diangkat membelakangi Anda**. Setelah itu, tablet yang diangkat dalam posisi apa pun menggunakan tata letak di atas meja yang menghadap Anda, dengan ibu jari di tepi bawah. Setelan ini aktif secara default, dan juga tersedia sebagai kontrol pembacaan di grup **Tampilan** pada **Kontrol pembacaan**.
+Saat Anda meletakkan ponsel rata setelah memegangnya, Karsa menganggap ponsel tadi menghadap Anda, kecuali Anda mengetik di atasnya dalam mode layar jauh. Tablet atau ponsel lipat terbuka yang dipegang potret dianggap menghadap Anda, sedangkan yang dipegang menyamping dianggap menghadap menjauh, seperti saat mengetik dalam mode layar jauh. Jika Anda memegang atau menyandarkan tablet menghadap Anda, nonaktifkan **Braille** > **Keyboard braille** > **Layar tablet yang diangkat membelakangi Anda**. Setelah itu, tablet yang diangkat dalam posisi apa pun menggunakan tata letak di atas meja yang menghadap Anda, dengan ibu jari di tepi bawah. Setelan ini aktif secara default, dan juga tersedia sebagai kontrol pembacaan di grup **Tampilan** pada **Kontrol pembacaan**.
 
 Batasan:
 
-- Ponsel yang dibuka dalam posisi rata dan belum diangkat sejak layar menyala akan mengikuti rotasi layar. Jika putar otomatis nonaktif, SandFly menganggap port pengisian daya berada di kiri. Untuk memperbaikinya, putar ponsel di atas meja atau kunci orientasi.
+- Ponsel yang dibuka dalam posisi rata dan belum diangkat sejak layar menyala akan mengikuti rotasi layar. Jika putar otomatis nonaktif, Karsa menganggap port pengisian daya berada di kiri. Untuk memperbaikinya, putar ponsel di atas meja atau kunci orientasi.
 - Ponsel yang diangkat dalam posisi layar jauh lalu diletakkan rata tanpa mengetik dianggap menghadap Anda. Untuk memperbaikinya, kunci orientasi.
 - Putaran di atas meja memerlukan sensor vektor rotasi game. Perangkat tanpa sensor ini tetap mengikuti cara perangkat diangkat.
-- Karena SandFly mencatat cara perangkat dipegang, akselerometer tetap aktif selama layar menyala.
+- Karena Karsa mencatat cara perangkat dipegang, akselerometer tetap aktif selama layar menyala.
 
 #### Bahasa braille {#braille-keyboard-languages}
 
-- **Bahasa**: tabel braille yang dapat digunakan keyboard dan penampil braille. Pilih **Tambahkan bahasa** untuk menambahkan tabel baru. Braille Jepang memerlukan kamus sekitar 15 MB, yang diunduh SandFly saat Anda menambahkan bahasa tersebut. **Rumania** adalah braille 6 titik tidak singkat: titik 46 huruf kapital, titik 56 kata kapital, titik 3456 tanda angka, titik 2356 tanda kurung, dan tanda UEB untuk operator. **Braille Komputer 8 titik Bahasa Rumania** menggunakan satu sel 8 titik per karakter. **Indonesia** mengikuti standar braille Indonesia, dengan Tusing sebagai braille singkat: titik 6 huruf kapital, titik 3456 tanda angka, titik 2 pemisah ribuan, dan titik 46 koma desimal. **Tambahkan bahasa** > **Braille Unicode**, di akhir daftar, berisi **Braille Unicode** dan **Braille Unicode 8 titik**, yang mengetikkan setiap sel sebagai karakter braille Unicode-nya, seperti ⠞ untuk titik 2, 3, 4, dan 5. Spasi diketik sebagai sel braille kosong U+2800, yang diucapkan SandFly sebagai "sel braille kosong". Tabel ini hanya untuk mengetik dan tidak tersedia sebagai pilihan **Bahasa pembacaan pilihan** pada penampil braille.
+- **Bahasa**: tabel braille yang dapat digunakan keyboard dan penampil braille. Pilih **Tambahkan bahasa** untuk menambahkan tabel baru. Braille Jepang memerlukan kamus sekitar 15 MB, yang diunduh Karsa saat Anda menambahkan bahasa tersebut. **Rumania** adalah braille 6 titik tidak singkat: titik 46 huruf kapital, titik 56 kata kapital, titik 3456 tanda angka, titik 2356 tanda kurung, dan tanda UEB untuk operator. **Braille Komputer 8 titik Bahasa Rumania** menggunakan satu sel 8 titik per karakter. **Indonesia** mengikuti standar braille Indonesia, dengan Tusing sebagai braille singkat: titik 6 huruf kapital, titik 3456 tanda angka, titik 2 pemisah ribuan, dan titik 46 koma desimal. **Tambahkan bahasa** > **Braille Unicode**, di akhir daftar, berisi **Braille Unicode** dan **Braille Unicode 8 titik**, yang mengetikkan setiap sel sebagai karakter braille Unicode-nya, seperti ⠞ untuk titik 2, 3, 4, dan 5. Spasi diketik sebagai sel braille kosong U+2800, yang diucapkan Karsa sebagai "sel braille kosong". Tabel ini hanya untuk mengetik dan tidak tersedia sebagai pilihan **Bahasa pembacaan pilihan** pada penampil braille.
 - **Bahasa pengetikan pilihan**: tabel yang digunakan keyboard saat pertama dibuka.
 - **Tingkat braille pilihan**: **Braille singkat** atau **Braille tidak singkat**. Defaultnya adalah tidak singkat.
 
-Untuk beralih ke bahasa berikutnya saat mengetik, tahan titik 4, 5, dan 6 lalu geser ke bawah. SandFly mengaktifkan atau menonaktifkan braille singkat seperti saat terakhir Anda menggunakan bahasa itu, lalu mengumumkan bahasa dan tingkatnya. Jika Anda memiliki profil suara dalam bahasa tersebut, ucapan beralih ke profil pertama untuk bahasa itu. Jika tidak ada, ucapan kembali ke **Default SandFly**. Braille Unicode tetap menggunakan suara yang sedang dipakai. Lihat [](#speech).
+Untuk beralih ke bahasa berikutnya saat mengetik, tahan titik 4, 5, dan 6 lalu geser ke bawah. Karsa mengaktifkan atau menonaktifkan braille singkat seperti saat terakhir Anda menggunakan bahasa itu, lalu mengumumkan bahasa dan tingkatnya. Jika Anda memiliki profil suara dalam bahasa tersebut, ucapan beralih ke profil pertama untuk bahasa itu. Jika tidak ada, ucapan kembali ke **Default Karsa**. Braille Unicode tetap menggunakan suara yang sedang dipakai. Lihat [](#speech).
 
 #### Karakter braille kustom {#braille-keyboard-custom-characters}
 
@@ -144,7 +144,7 @@ Memasukkan karakter yang sama lagi untuk tabel yang sama akan menggantikan entri
 #### Menelusuri emoji {#braille-keyboard-emoji}
 
 1. Tahan titik 4, 5, dan 6 lalu geser ke kanan.
-2. Ketik kata-kata dari nama emoji dalam braille tidak singkat sesuai bahasa keyboard. SandFly membacakan setiap karakter, lalu emoji pertama yang namanya memuat semua kata tersebut, beserta jumlah kecocokannya. Karakter yang membuat tidak ada emoji yang cocok akan dibuang.
+2. Ketik kata-kata dari nama emoji dalam braille tidak singkat sesuai bahasa keyboard. Karsa membacakan setiap karakter, lalu emoji pertama yang namanya memuat semua kata tersebut, beserta jumlah kecocokannya. Karakter yang membuat tidak ada emoji yang cocok akan dibuang.
 3. Geser ke bawah atau ke atas untuk emoji berikutnya atau sebelumnya. Geser ke kanan untuk spasi antarkata, dan ke kiri untuk menghapus.
 4. Geser ke kanan dengan dua jari untuk menyisipkan emoji. Pencarian tetap terbuka agar Anda dapat mencari emoji lain.
 
@@ -156,19 +156,19 @@ Di **Braille** > **Keyboard braille**:
 
 - **Tukar titik kiri dan kanan**: titik 1, 2, dan 3 bertukar posisi dengan titik 4, 5, dan 6. Nonaktif secara default.
 - **Tukar titik atas dan bawah**: titik 1 bertukar posisi dengan titik 3, dan titik 4 dengan titik 6. Nonaktif secara default. Anda dapat mengaktifkan kedua penukaran ini sekaligus.
-- **Suara pengetikan**: memutar suara untuk setiap karakter, serta suara tersendiri untuk spasi, hapus, dan baris baru, dengan volume suara SandFly. Tema suara dapat menggantikannya. Nonaktif secara default. Lihat [](#sound).
+- **Suara pengetikan**: memutar suara untuk setiap karakter, serta suara tersendiri untuk spasi, hapus, dan baris baru, dengan volume suara Karsa. Tema suara dapat menggantikannya. Nonaktif secara default. Lihat [](#sound).
 - **Ucapkan "Mengirim teks"**: mengumumkan "Mengirim teks" saat Anda mengirim teks dengan geser ke atas menggunakan dua jari. Aktif secara default.
 - **Biarkan keyboard tetap terbuka setelah mengirim**: keyboard braille tetap terbuka setelah Kirim teks menekan tombol kirim di sebelah kolom. Jika nonaktif, keyboard disembunyikan setiap kali Kirim teks dijalankan. Nonaktif secara default.
-- **Kembali ke keyboard sebelumnya**: saat Anda menyembunyikan keyboard braille dengan **Sembunyikan keyboard**, atau meninggalkan kolom teksnya, SandFly kembali ke keyboard yang Anda pakai sebelumnya. Kirim teks, mematikan layar, dan memutar layar tidak mengganti keyboard. Buka lagi keyboard braille dengan **Ganti ke keyboard braille**. Setelan ini tidak berlaku saat penampil braille tersambung. Nonaktif secara default.
+- **Kembali ke keyboard sebelumnya**: saat Anda menyembunyikan keyboard braille dengan **Sembunyikan keyboard**, atau meninggalkan kolom teksnya, Karsa kembali ke keyboard yang Anda pakai sebelumnya. Kirim teks, mematikan layar, dan memutar layar tidak mengganti keyboard. Buka lagi keyboard braille dengan **Ganti ke keyboard braille**. Setelan ini tidak berlaku saat penampil braille tersambung. Nonaktif secara default.
 - **Awali kalimat dengan huruf kapital**: mengetikkan huruf pertama kalimat sebagai huruf kapital, di awal kolom, setelah baris baru, dan setelah titik, tanda tanya, atau tanda seru yang diikuti spasi. Setelan ini tidak mengubah kolom sandi, alamat email, alamat web, atau angka. Nonaktif secara default.
 
-Keyboard braille menggunakan efek getaran yang sama dengan bagian SandFly lainnya. Saat Anda mengirim teks, perangkat bergetar seperti saat menutup atau mengganti keyboard. Saat Anda menghapus di kolom kosong, perangkat bergetar lembut lalu memudar.
+Keyboard braille menggunakan efek getaran yang sama dengan bagian Karsa lainnya. Saat Anda mengirim teks, perangkat bergetar seperti saat menutup atau mengganti keyboard. Saat Anda menghapus di kolom kosong, perangkat bergetar lembut lalu memudar.
 
 Saat keyboard braille ditampilkan, gerakan hanya menjalankan perintah yang tidak membuka jendela, seperti navigasi dan kontrol pembacaan. Dengan begitu, tidak ada jendela yang menutupi keyboard. Perintah braille tetap dapat terbuka di atas keyboard. Lihat [](#braille-commands).
 
 ### Perintah braille {#braille-commands}
 
-Perintah braille memungkinkan Anda menjalankan perintah SandFly dengan mengetik sel braille di layar, seperti pada keyboard braille. Dari perintah braille Anda juga dapat mencari aplikasi berdasarkan nama, menemukan teks di layar, dan beralih ke keyboard braille. Perintah braille memerlukan Android 11 atau yang lebih baru, dan tidak tersedia di jam tangan.
+Perintah braille memungkinkan Anda menjalankan perintah Karsa dengan mengetik sel braille di layar, seperti pada keyboard braille. Dari perintah braille Anda juga dapat mencari aplikasi berdasarkan nama, menemukan teks di layar, dan beralih ke keyboard braille. Perintah braille memerlukan Android 11 atau yang lebih baru, dan tidak tersedia di jam tangan.
 
 #### Menggunakan perintah braille {#braille-commands-use}
 
@@ -177,9 +177,9 @@ Untuk menampilkan perintah braille, lakukan salah satu langkah berikut:
 - Jalankan perintah **Perintah braille**, di grup **Braille** pada **Perintah**. Perintah ini tidak memiliki gerakan secara default. Lihat [](#commands).
 - Pada keyboard braille, tahan titik 4, 5, dan 6 lalu geser ke kiri.
 
-Bunyi lonceng diputar, lalu SandFly mengumumkan "Perintah braille" beserta nama profil perintah braille yang sedang digunakan. Titik-titik menutupi layar, ditata seperti di keyboard braille. Ketik satu sel untuk menjalankan perintahnya. Untuk sel tanpa perintah, SandFly mengumumkan "Tidak ada perintah untuk" diikuti titik-titiknya.
+Bunyi lonceng diputar, lalu Karsa mengumumkan "Perintah braille" beserta nama profil perintah braille yang sedang digunakan. Titik-titik menutupi layar, ditata seperti di keyboard braille. Ketik satu sel untuk menjalankan perintahnya. Untuk sel tanpa perintah, Karsa mengumumkan "Tidak ada perintah untuk" diikuti titik-titiknya.
 
-Perintah braille tetap terbuka setelah setiap perintah, hingga Anda menggeser ke bawah dengan dua jari atau layar mati. Perintah yang membuka menu atau dialog SandFly akan menutup perintah braille. Perintah braille tidak tampil di atas layar kunci.
+Perintah braille tetap terbuka setelah setiap perintah, hingga Anda menggeser ke bawah dengan dua jari atau layar mati. Perintah yang membuka menu atau dialog Karsa akan menutup perintah braille. Perintah braille tidak tampil di atas layar kunci.
 
 Tahan titik 4, 5, dan 6 lalu geser ke kiri untuk beralih ke mode berikutnya. Urutannya dari perintah braille ke pencarian aplikasi, lalu ke keyboard braille jika kolom teks sedang diedit. Jika tidak ada kolom teks yang diedit, Anda kembali ke perintah braille. Saat Anda membuka kolom teks dari perintah braille, keyboard braille akan terbuka, dan perintah braille tampil lagi saat keyboard braille ditutup.
 
@@ -203,11 +203,11 @@ Sel defaultnya adalah:
 | Titik 1 2 3 4 5 | **Setelan Cepat** |
 | Titik 2 3 4 5 | **Fokus pada item pertama di layar** |
 | Titik 1 5 | **Fokus pada item terakhir di layar** |
-| Titik 1 3 4 | **Buka menu SandFly** |
+| Titik 1 3 4 | **Buka menu Karsa** |
 
 #### Mencari aplikasi {#braille-commands-apps}
 
-Di pencarian aplikasi, ketik nama aplikasi dalam braille tidak singkat sesuai bahasa keyboard braille. SandFly mengumumkan aplikasi pertama yang namanya, atau salah satu kata dalam namanya, diawali huruf tersebut, seperti "Kalender, 1 dari 3". Sel yang tidak cocok dengan aplikasi mana pun akan dibuang, dan SandFly mengumumkan "Tidak ada aplikasi".
+Di pencarian aplikasi, ketik nama aplikasi dalam braille tidak singkat sesuai bahasa keyboard braille. Karsa mengumumkan aplikasi pertama yang namanya, atau salah satu kata dalam namanya, diawali huruf tersebut, seperti "Kalender, 1 dari 3". Sel yang tidak cocok dengan aplikasi mana pun akan dibuang, dan Karsa mengumumkan "Tidak ada aplikasi".
 
 - Geser ke bawah atau ke atas untuk aplikasi berikutnya atau sebelumnya.
 - Geser ke kiri untuk menghapus sel terakhir, dan geser ke kiri dengan dua jari untuk mengosongkan.
@@ -220,17 +220,17 @@ Pencarian aplikasi menutup setelah 15 detik tanpa sentuhan. Untuk membuka pencar
 
 **Temukan teks**, **Temukan teks berikutnya**, dan **Temukan teks sebelumnya** berada di grup **Braille** pada **Perintah**, dan memiliki sel braille secara default.
 
-1. Jalankan **Temukan teks**. SandFly mengumumkan "Ketik teks yang dicari".
+1. Jalankan **Temukan teks**. Karsa mengumumkan "Ketik teks yang dicari".
 2. Ketik teks dalam braille tidak singkat. Geser ke kanan untuk spasi, geser ke kiri untuk menghapus, dan geser ke kiri dengan dua jari untuk mengosongkan.
 3. Geser ke atas atau ke kanan dengan dua jari. Fokus berpindah ke item berikutnya yang memuat teks tersebut.
 
-Saat mencapai bagian bawah layar, **Temukan teks** melanjutkan pencarian dari atas, dan SandFly mengumumkan "Kembali ke awal". **Temukan teks berikutnya** dan **Temukan teks sebelumnya** mencari teks yang sama lagi setelah atau sebelum item yang difokuskan, tanpa kembali ke awal. Jika belum ada teks yang ditemukan, keduanya memulai seperti **Temukan teks**. Geser ke bawah dengan dua jari untuk keluar tanpa mencari. SandFly menyimpan teks tersebut hingga perintah braille ditutup.
+Saat mencapai bagian bawah layar, **Temukan teks** melanjutkan pencarian dari atas, dan Karsa mengumumkan "Kembali ke awal". **Temukan teks berikutnya** dan **Temukan teks sebelumnya** mencari teks yang sama lagi setelah atau sebelum item yang difokuskan, tanpa kembali ke awal. Jika belum ada teks yang ditemukan, keduanya memulai seperti **Temukan teks**. Geser ke bawah dengan dua jari untuk keluar tanpa mencari. Karsa menyimpan teks tersebut hingga perintah braille ditutup.
 
 #### Mengubah sel {#braille-commands-cells}
 
 Buka **Braille** > **Perintah braille**. Layar menampilkan setiap sel beserta perintahnya, seperti "Titik 1 2 5: Layar utama".
 
-- Untuk menambahkan sel, pilih **Tambahkan perintah braille**, pilih grup dan perintahnya, lalu ketik selnya. SandFly menampilkan titik-titik tempat Anda mengetik sel itu.
+- Untuk menambahkan sel, pilih **Tambahkan perintah braille**, pilih grup dan perintahnya, lalu ketik selnya. Karsa menampilkan titik-titik tempat Anda mengetik sel itu.
 - Untuk mengubah sel, pilih selnya, lalu pilih **Pilih perintah**, **Ubah sel braille**, atau **Hapus**.
 - Jika sel sudah menjalankan perintah lain, dialog menawarkan untuk memakai sel itu bagi perintah baru. Pilih **Ganti**.
 - **Reset ke default**, yang muncul setelah Anda mengubah sel, mengembalikan semua sel ke nilai defaultnya.
@@ -249,18 +249,18 @@ Perintah **Pilih profil perintah braille**, **Profil perintah braille berikutnya
 
 ### Penampil braille {#braille-displays}
 
-SandFly menampilkan teks di penampil braille refreshable dan menerima perintah serta ketikan dari tombol-tombolnya. SandFly mendukung penampil braille yang terhubung melalui Bluetooth atau USB, serta penampil braille yang disediakan oleh aplikasi lain.
+Karsa menampilkan teks di penampil braille refreshable dan menerima perintah serta ketikan dari tombol-tombolnya. Karsa mendukung penampil braille yang terhubung melalui Bluetooth atau USB, serta penampil braille yang disediakan oleh aplikasi lain.
 
 #### Menghubungkan penampil braille {#braille-displays-connect}
 
 1. Buka **Braille** > **Penampil braille**.
-2. Aktifkan **Gunakan penampil braille**. Jika SandFly memerlukan izin, seperti Perangkat di sekitar, atau Bluetooth nonaktif, spanduk di bagian atas menunjukkan langkah yang perlu dilakukan.
+2. Aktifkan **Gunakan penampil braille**. Jika Karsa memerlukan izin, seperti Perangkat di sekitar, atau Bluetooth nonaktif, spanduk di bagian atas menunjukkan langkah yang perlu dilakukan.
 3. Aktifkan Bluetooth pada penampil braille, atau hubungkan dengan kabel USB.
 4. Di bawah **Perangkat**, pilih penampil braille, lalu pilih **Hubungkan**. Jika penampil braille tidak tercantum, pilih **Cari perangkat baru**.
 
 Penampil braille di daftar berstatus **Aktif** saat terhubung, **Disimpan, tersedia** atau **Tersedia** saat siap dihubungkan, atau **Disimpan** saat berada di luar jangkauan. Pilih penampil braille tersimpan untuk **Putuskan** atau **Lupakan**. Saat **Hubungkan otomatis** aktif, penampil braille tersimpan terhubung sendiri saat berada di dekat perangkat. Setelan ini aktif secara default.
 
-Di Android 15 dan yang lebih baru, SandFly juga terhubung ke penampil braille yang menggunakan standar braille HID melalui Bluetooth. Daftar menampilkan setiap perangkat Bluetooth yang menyediakan HID, sehingga perangkat HID lain, seperti keyboard, dapat ikut muncul. Saat menghubungkan, SandFly memeriksa apakah perangkat tersebut memang penampil braille.
+Di Android 15 dan yang lebih baru, Karsa juga terhubung ke penampil braille yang menggunakan standar braille HID melalui Bluetooth. Daftar menampilkan setiap perangkat Bluetooth yang menyediakan HID, sehingga perangkat HID lain, seperti keyboard, dapat ikut muncul. Saat menghubungkan, Karsa memeriksa apakah perangkat tersebut memang penampil braille.
 
 Penampil braille EuroBraille didukung, termasuk b.note, b.note 2, b.book, dan b.book 2, beserta keypad dan tombol navigasinya.
 
@@ -295,7 +295,7 @@ Perintah **Buka setelan penampil braille**, di grup **Braille** pada **Perintah*
 
 Jika tombol tersebut sudah menjalankan perintah lain, dialog menawarkan untuk memindahkannya ke perintah baru. Setelah dipindahkan, perintah lain itu tidak lagi memiliki tombol. **Setel ulang** mengembalikan tombol default suatu perintah, dan **Reset semua tombol** melakukannya untuk semua perintah.
 
-**Perintah SandFly** mencantumkan perintah yang dijalankan gerakan, seperti **Buka menu SandFly**, **Notifikasi**, atau **Baca dari atas**, menurut grup, sehingga Anda dapat menetapkan tombol penampil braille untuk masing-masing perintah. Perintah tanpa tombol pada penampil braille yang terhubung tercantum dengan "Tidak ada tombol".
+**Perintah Karsa** mencantumkan perintah yang dijalankan gerakan, seperti **Buka menu Karsa**, **Notifikasi**, atau **Baca dari atas**, menurut grup, sehingga Anda dapat menetapkan tombol penampil braille untuk masing-masing perintah. Perintah tanpa tombol pada penampil braille yang terhubung tercantum dengan "Tidak ada tombol".
 
 Tombol geser (panning) dan tombol routing tidak dapat diubah, kecuali arah kiri dan kanan joystick kanan pada penampil braille EuroBraille. Tombol tanpa Spasi tetap mengetikkan titiknya di dalam kolom teks.
 
@@ -303,11 +303,11 @@ Pada penampil braille EuroBraille, Spasi dengan titik 2, 3, 5, atau 6, serta Bac
 
 #### Penampil dari aplikasi lain {#braille-displays-other-apps}
 
-Sebuah aplikasi dapat menyediakan penampil braille yang tidak dapat dihubungkan SandFly secara langsung, seperti tombol dan sel bawaan pada pencatat braille (braille notetaker). SandFly menggunakannya seperti penampil braille yang terhubung. Penampil braille yang hanya memiliki tombol tanpa sel juga dapat digunakan.
+Sebuah aplikasi dapat menyediakan penampil braille yang tidak dapat dihubungkan Karsa secara langsung, seperti tombol dan sel bawaan pada pencatat braille (braille notetaker). Karsa menggunakannya seperti penampil braille yang terhubung. Penampil braille yang hanya memiliki tombol tanpa sel juga dapat digunakan.
 
-SandFly hanya menggunakan penampil dari aplikasi setelah Anda mengizinkannya. Saat SandFly menemukan aplikasi semacam itu, muncul dialog "Izinkan" (aplikasi) "menjadi penampil braille untuk SandFly?", disertai peringatan bahwa aplikasi tersebut akan dapat membaca semua yang ditampilkan dalam braille dan mengontrol perangkat. Pilih **Izinkan** atau **Jangan izinkan**. **Braille** > **Penampil braille** > **Penampil dari aplikasi lain** mencantumkan aplikasi-aplikasi ini. Di sana Anda dapat mengizinkan atau berhenti mengizinkan setiap aplikasi. Saat SandFly menggunakan salah satunya, sebuah notifikasi menunjukkan aplikasi yang sedang dipakai.
+Karsa hanya menggunakan penampil dari aplikasi setelah Anda mengizinkannya. Saat Karsa menemukan aplikasi semacam itu, muncul dialog "Izinkan" (aplikasi) "menjadi penampil braille untuk Karsa?", disertai peringatan bahwa aplikasi tersebut akan dapat membaca semua yang ditampilkan dalam braille dan mengontrol perangkat. Pilih **Izinkan** atau **Jangan izinkan**. **Braille** > **Penampil braille** > **Penampil dari aplikasi lain** mencantumkan aplikasi-aplikasi ini. Di sana Anda dapat mengizinkan atau berhenti mengizinkan setiap aplikasi. Saat Karsa menggunakan salah satunya, sebuah notifikasi menunjukkan aplikasi yang sedang dipakai.
 
-Penampil braille yang terhubung melalui Bluetooth atau USB selalu diutamakan. SandFly menggunakan penampil dari aplikasi hanya saat tidak ada penampil braille lain yang terhubung.
+Penampil braille yang terhubung melalui Bluetooth atau USB selalu diutamakan. Karsa menggunakan penampil dari aplikasi hanya saat tidak ada penampil braille lain yang terhubung.
 
 Untuk pengembang, API-nya dijelaskan di [](#api-braille-display).
 
@@ -320,6 +320,6 @@ Untuk pengembang, API-nya dijelaskan di [](#api-braille-display).
 3. Pilih **Hanya kata utuh** atau **Ekspresi reguler** jika perlu.
 4. Pilih **Semua aplikasi** atau **Pilih aplikasi**.
 
-Entri diterapkan secara berurutan. Teks yang sedang Anda ketik dan layar SandFly sendiri ditampilkan apa adanya. **Ekspor ke file** dan **Impor dari file** menyimpan dan membaca daftar.
+Entri diterapkan secara berurutan. Teks yang sedang Anda ketik dan layar Karsa sendiri ditampilkan apa adanya. **Ekspor ke file** dan **Impor dari file** menyimpan dan membaca daftar.
 
 **Braille** > **Kamus simbol** membuka daftar yang sama dengan **Ucapan** > **Kamus simbol**: simbol atau urutan simbol yang diganti dalam ucapan maupun di penampil braille, seperti tanda titik yang diganti dengan spasi. Sebuah entri cocok dengan teks persisnya di mana saja, termasuk langsung setelah sebuah kata, dan diterapkan setelah kamus braille. Lihat [](#speech).

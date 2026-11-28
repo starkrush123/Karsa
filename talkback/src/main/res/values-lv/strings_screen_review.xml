@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Pārskatīt rindas beigas</string>
     <string name="keycombo_menu_review_click">Veikt klikšķi pārskata kursora vietā</string>
     <string name="keycombo_menu_review_long_click">Veikt ilgo klikšķi pārskata kursora vietā</string>
-    <string name="keycombo_menu_review_move_to_focus">Pārvietot pārskata kursoru uz SandFly fokusu</string>
-    <string name="keycombo_menu_focus_review_cursor">Pārvietot SandFly fokusu uz pārskata kursoru</string>
+    <string name="keycombo_menu_review_move_to_focus">Pārvietot pārskata kursoru uz Karsa fokusu</string>
+    <string name="keycombo_menu_focus_review_cursor">Pārvietot Karsa fokusu uz pārskata kursoru</string>
     <string name="keycombo_menu_review_cursor_on">Ieslēgt pārskata kursoru</string>
     <string name="keycombo_menu_review_cursor_off">Izslēgt pārskata kursoru</string>
     <string name="keycombo_menu_recognize_screen_text">Atpazīt tekstu ekrānā</string>
@@ -46,7 +46,7 @@
     <string name="object_navigation_no_next">Nav nākamā objekta</string>
     <string name="object_navigation_no_previous">Nav iepriekšējā objekta</string>
     <string name="no_focusable_item">Nav fokusējama vienuma</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">Nodot šai lietotnei taustiņus bez SandFly taustiņa</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Nodot šai lietotnei taustiņus bez Karsa taustiņa</string>
     <string name="pass_keys_to_app_on">Taustiņi tiek nodoti lietotnei %1$s</string>
     <string name="pass_keys_to_app_off">Taustiņi netiek nodoti lietotnei %1$s</string>
     <plurals name="object_navigation_group">
@@ -54,7 +54,7 @@
         <item quantity="one">Grupa, %d vienums</item>
         <item quantity="other">Grupa, %d vienumi</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">Ieslēgt vai izslēgt SandFly tastatūras vadību</string>
-    <string name="keyboard_input_off">SandFly tastatūras vadība ir izslēgta</string>
-    <string name="keyboard_input_on">SandFly tastatūras vadība ir ieslēgta</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Ieslēgt vai izslēgt Karsa tastatūras vadību</string>
+    <string name="keyboard_input_off">Karsa tastatūras vadība ir izslēgta</string>
+    <string name="keyboard_input_on">Karsa tastatūras vadība ir ieslēgta</string>
 </resources>

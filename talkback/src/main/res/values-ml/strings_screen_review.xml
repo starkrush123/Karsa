@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">വരിയുടെ അവസാനം റിവ്യൂ ചെയ്യുക</string>
     <string name="keycombo_menu_review_click">റിവ്യൂ കഴ്‌സറിൽ ക്ലിക്ക് ചെയ്യുക</string>
     <string name="keycombo_menu_review_long_click">റിവ്യൂ കഴ്‌സറിൽ നീണ്ട ക്ലിക്ക് ചെയ്യുക</string>
-    <string name="keycombo_menu_review_move_to_focus">റിവ്യൂ കഴ്‌സർ SandFly ഫോക്കസിലേക്ക് നീക്കുക</string>
-    <string name="keycombo_menu_focus_review_cursor">SandFly ഫോക്കസ് റിവ്യൂ കഴ്‌സറിലേക്ക് നീക്കുക</string>
+    <string name="keycombo_menu_review_move_to_focus">റിവ്യൂ കഴ്‌സർ Karsa ഫോക്കസിലേക്ക് നീക്കുക</string>
+    <string name="keycombo_menu_focus_review_cursor">Karsa ഫോക്കസ് റിവ്യൂ കഴ്‌സറിലേക്ക് നീക്കുക</string>
     <string name="keycombo_menu_review_cursor_on">റിവ്യൂ കഴ്‌സർ ഓണാക്കുക</string>
     <string name="keycombo_menu_review_cursor_off">റിവ്യൂ കഴ്‌സർ ഓഫാക്കുക</string>
     <string name="keycombo_menu_recognize_screen_text">സ്ക്രീനിലെ ടെക്സ്റ്റ് തിരിച്ചറിയുക</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">അടുത്ത ഒബ്‌ജക്റ്റ് ഇല്ല</string>
     <string name="object_navigation_no_previous">മുമ്പത്തെ ഒബ്‌ജക്റ്റ് ഇല്ല</string>
     <string name="no_focusable_item">ഫോക്കസ് ചെയ്യാവുന്ന ഇനമൊന്നുമില്ല</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">SandFly കീ ഇല്ലാത്ത കീകൾ ഈ ആപ്പിലേക്ക് കൈമാറുക</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Karsa കീ ഇല്ലാത്ത കീകൾ ഈ ആപ്പിലേക്ക് കൈമാറുക</string>
     <string name="pass_keys_to_app_on">കീകൾ %1$s ആപ്പിലേക്ക് കൈമാറുന്നു</string>
     <string name="pass_keys_to_app_off">കീകൾ %1$s ആപ്പിലേക്ക് കൈമാറുന്നില്ല</string>
     <plurals name="object_navigation_group">
         <item quantity="one">ഗ്രൂപ്പ്, %d ഇനം</item>
         <item quantity="other">ഗ്രൂപ്പ്, %d ഇനങ്ങൾ</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">SandFly കീബോർഡ് ഇൻപുട്ട് ഓണാക്കുകയോ ഓഫാക്കുകയോ ചെയ്യുക</string>
-    <string name="keyboard_input_off">SandFly കീബോർഡ് ഇൻപുട്ട് ഓഫാക്കി</string>
-    <string name="keyboard_input_on">SandFly കീബോർഡ് ഇൻപുട്ട് ഓണാക്കി</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Karsa കീബോർഡ് ഇൻപുട്ട് ഓണാക്കുകയോ ഓഫാക്കുകയോ ചെയ്യുക</string>
+    <string name="keyboard_input_off">Karsa കീബോർഡ് ഇൻപുട്ട് ഓഫാക്കി</string>
+    <string name="keyboard_input_on">Karsa കീബോർഡ് ഇൻപുട്ട് ഓണാക്കി</string>
 </resources>

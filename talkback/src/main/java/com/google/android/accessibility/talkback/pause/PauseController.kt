@@ -190,7 +190,7 @@ class PauseController(
    */
   fun onKeyEvent(event: KeyEvent): Boolean? {
     // While paused, keys don't reach the key combo manager, which knows whether Insert is held.
-    keyComboManager.trackSandFlyKey(event)
+    keyComboManager.trackKarsaKey(event)
     val keyCode = event.keyCode
     when (event.action) {
       KeyEvent.ACTION_DOWN -> {

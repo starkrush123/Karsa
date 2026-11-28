@@ -51,7 +51,7 @@ import com.google.android.accessibility.talkback.shizuku.ShizukuShell
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 
 /**
- * SandFly's own overview, opened by the Overview action instead of the launcher's. It lists the
+ * Karsa's own overview, opened by the Overview action instead of the launcher's. It lists the
  * recent tasks as a column of rows that the screen reader moves through in order, most recent first,
  * or last with Most recent app at the bottom: the most recent is the app the overview was opened
  * from. A double tap switches to a task; Close, Split screen and App info are actions of its row.
@@ -87,7 +87,7 @@ class OverviewActivity : AppCompatActivity() {
   private var opening = false
 
   /**
-   * The place in the list of an app that was just closed, where focus goes next. SandFly's actions
+   * The place in the list of an app that was just closed, where focus goes next. Karsa's actions
    * menu took focus from its row, so the row being read can't be followed.
    */
   private var focusIndex: Int? = null
@@ -327,7 +327,7 @@ class OverviewActivity : AppCompatActivity() {
   private fun shownTasks(): List<RecentTask> = if (newestLast) tasks.asReversed() else tasks
 
   /**
-   * Moves accessibility focus to [view] once the overview's window has input focus. While SandFly's
+   * Moves accessibility focus to [view] once the overview's window has input focus. While Karsa's
    * actions menu is open, it has the focus, and the screen reader says the overview's title when it
    * closes: focus moved before then isn't said.
    */
@@ -617,7 +617,7 @@ class OverviewActivity : AppCompatActivity() {
 
     /**
      * The number of resumed overviews. onStop can come long after the user has left, while onPause
-     * comes at once. SandFly's menus are overlays, which don't pause the overview.
+     * comes at once. Karsa's menus are overlays, which don't pause the overview.
      */
     private var resumed = 0
 
@@ -635,8 +635,8 @@ class OverviewActivity : AppCompatActivity() {
 
     /**
      * Opens the overview in place of the system's, if the user has chosen it and Shizuku runs,
-     * asking Shizuku to allow SandFly first if it doesn't. The system's overview is kept on the
-     * lock screen, and opens when Shizuku doesn't allow SandFly.
+     * asking Shizuku to allow Karsa first if it doesn't. The system's overview is kept on the
+     * lock screen, and opens when Shizuku doesn't allow Karsa.
      */
     @JvmStatic
     fun openInsteadOfSystem(service: AccessibilityService): Boolean {

@@ -117,7 +117,7 @@ data class AppSettings(
   /** Speech format for the app, or empty for the general one. */
   val format: String = "",
   /**
-   * The ID of the voice profile the app's notifications are read with, empty for SandFly's voice,
+   * The ID of the voice profile the app's notifications are read with, empty for Karsa's voice,
    * or null for the general voice.
    */
   val voiceProfile: String? = null,
@@ -235,7 +235,7 @@ data class Replacement(
 
 /**
  * Every setting for reading notifications, read once for each notification. Defaults keep
- * SandFly reading notifications as it always has: the type, title and text, of every app.
+ * Karsa reading notifications as it always has: the type, title and text, of every app.
  */
 data class NotificationSettings(
   val enabled: Boolean = true,
@@ -243,15 +243,15 @@ data class NotificationSettings(
   val format: String = DEFAULT_FORMAT,
   val privateFormat: String = DEFAULT_PRIVATE_FORMAT,
   val detectLanguage: Boolean = false,
-  /** The voice profile notifications are read with, or empty for SandFly's own voice. */
+  /** The voice profile notifications are read with, or empty for Karsa's own voice. */
   val voiceProfile: String = "",
   /**
-   * The voice profile the time is said with, empty for SandFly's own voice, or
+   * The voice profile the time is said with, empty for Karsa's own voice, or
    * [CLOCK_VOICE_NOTIFICATIONS] for the voice of notifications.
    */
   val clockVoiceProfile: String = CLOCK_VOICE_NOTIFICATIONS,
   /**
-   * Whether a notification in another voice than SandFly's speech is read at once, over that
+   * Whether a notification in another voice than Karsa's speech is read at once, over that
    * speech, rather than after it.
    */
   val overOtherVoice: Boolean = false,
@@ -340,7 +340,7 @@ data class NotificationSettings(
     /** The value of the time's voice setting that says the time in the voice of notifications. */
     const val CLOCK_VOICE_NOTIFICATIONS = "notifications"
 
-    /** The keys of the settings, all in SandFly's default preferences. */
+    /** The keys of the settings, all in Karsa's default preferences. */
     object Keys {
       const val ENABLED = "pref_speak_notifications"
       const val FORMAT = "pref_notification_format"
@@ -491,7 +491,7 @@ data class NotificationSettings(
      * read gives [default].
      */
     /**
-     * Whether notifications are read while the screen is off. SandFly drops every other event
+     * Whether notifications are read while the screen is off. Karsa drops every other event
      * then, and these too when this is off.
      */
     @JvmStatic

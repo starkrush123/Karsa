@@ -51,11 +51,11 @@ import com.google.android.accessibility.utils.output.SpeechController.SpeakOptio
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 
 /**
- * Reviews the text on screen by line, word and character, as it is laid out, without moving SandFly
+ * Reviews the text on screen by line, word and character, as it is laid out, without moving Karsa
  * focus: the text of the window's items, or text recognized in a screenshot. Clicks at the review
  * cursor click the item there, or tap the screen there.
  *
- * Review commands start where SandFly focus is, unless the review cursor is on. While it is on, and
+ * Review commands start where Karsa focus is, unless the review cursor is on. While it is on, and
  * while recognized text is shown, arrow keys, Home, End, Page Up, Page Down and Enter move and click
  * the review cursor instead of reaching the app.
  */
@@ -82,7 +82,7 @@ class ScreenReview(
   private var readAt = 0L
 
   /**
-   * Whether the next review command starts where SandFly focus is: after focus moves while the
+   * Whether the next review command starts where Karsa focus is: after focus moves while the
    * review cursor is off, and when it's turned on.
    */
   private var startAtFocus = true
@@ -265,7 +265,7 @@ class ScreenReview(
 
   /**
    * The cursor to review with: on recognized text as left, otherwise on the window's text as it is
-   * now, at SandFly focus when it starts there, or near where the cursor was. Says so and returns
+   * now, at Karsa focus when it starts there, or near where the cursor was. Says so and returns
    * null when there is no text.
    */
   private fun currentCursor(): ReviewCursor? {
@@ -326,11 +326,11 @@ class ScreenReview(
   private fun hasAncestor(node: AccessibilityNodeInfoCompat, ancestor: AccessibilityNodeInfoCompat) =
     AccessibilityNodeInfoUtils.hasAncestor(node, ancestor)
 
-  /** SandFly focus, or input focus when there is none. */
+  /** Karsa focus, or input focus when there is none. */
   private fun focus(): AccessibilityNodeInfoCompat? =
     focusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false) ?: focusMonitor.inputFocus
 
-  /** The window to review: the one with SandFly focus, or the active one. */
+  /** The window to review: the one with Karsa focus, or the active one. */
   private fun reviewRoot(): AccessibilityNodeInfoCompat? =
     AccessibilityNodeInfoUtils.getRoot(focus())
       ?: service.rootInActiveWindow?.let { AccessibilityNodeInfoCompat.wrap(it) }
@@ -356,7 +356,7 @@ class ScreenReview(
           ?: node.hintText?.toString()?.takeIf { it.isNotBlank() && node.isEditable }
       if (label != null) {
         items.add(ReviewItem(label, bounds.left, bounds.top, bounds.right, bounds.bottom, node))
-        // A described item is read as its description, as SandFly speaks it, not its contents.
+        // A described item is read as its description, as Karsa speaks it, not its contents.
         if (text == null && !node.contentDescription.isNullOrBlank()) continue
       }
       if (depth >= MAX_DEPTH) continue
@@ -368,7 +368,7 @@ class ScreenReview(
     return items
   }
 
-  /** Puts SandFly focus on the item at the review cursor. */
+  /** Puts Karsa focus on the item at the review cursor. */
   private fun focusReviewCursor() {
     val cursor = currentCursor() ?: return
     val word = cursor.currentWord ?: return

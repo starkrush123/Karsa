@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">ಸಮಸ್ಯೆಯನ್ನು ಮರುಉಂಟುಮಾಡುವ ಹಂತಗಳು</string>
     <string name="title_pref_problem_report_email">ಪ್ರತ್ಯುತ್ತರಗಳಿಗಾಗಿ ಇಮೇಲ್</string>
     <string name="title_pref_problem_report_device">ಸಾಧನದ ಮಾಹಿತಿಯನ್ನು ಸೇರಿಸಿ</string>
-    <string name="title_pref_problem_report_log">SandFly ಲಾಗ್ ಅನ್ನು ಸೇರಿಸಿ</string>
+    <string name="title_pref_problem_report_log">Karsa ಲಾಗ್ ಅನ್ನು ಸೇರಿಸಿ</string>
     <string name="summary_pref_problem_report_log">ಪರದೆಯಿಂದ ಪಠ್ಯವನ್ನು ಒಳಗೊಂಡಿರಬಹುದು</string>
     <string name="title_pref_problem_report_send">ಕಳುಹಿಸು</string>
     <string name="summary_pref_problem_report_sending">ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ</string>

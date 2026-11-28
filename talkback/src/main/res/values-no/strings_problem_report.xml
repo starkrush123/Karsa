@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">Trinn for å gjenskape</string>
     <string name="title_pref_problem_report_email">E-post for svar</string>
     <string name="title_pref_problem_report_device">Ta med enhetsinformasjon</string>
-    <string name="title_pref_problem_report_log">Inkluder SandFly-logg</string>
+    <string name="title_pref_problem_report_log">Inkluder Karsa-logg</string>
     <string name="summary_pref_problem_report_log">Kan inneholde tekst fra skjermen</string>
     <string name="title_pref_problem_report_send">Send</string>
     <string name="summary_pref_problem_report_sending">Sender</string>

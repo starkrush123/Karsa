@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Tik <xliff:g id="taps">%1$s</xliff:g> met <xliff:g id="fingers">%2$s</xliff:g>. Sit die vingers saam neer en lig hulle saam op, vinnig, sonder om te skuif.</string>
     <string name="gesture_trainer_how_taps_quick">Hou die tikke vinnig en op dieselfde plek: die volgende tik moet binne <xliff:g id="gap">%1$d</xliff:g> ms ná die vorige kom.</string>
     <string name="gesture_trainer_how_hold">Sit <xliff:g id="fingers">%1$s</xliff:g> saam op die skerm en hou hulle stil, sonder om te skuif, vir minstens <xliff:g id="hold">%2$d</xliff:g> ms.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">As geen ander opdrag toegewys is nie, skakel hierdie gebaar SandFly af. In die afrigter voer dit niks uit nie.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">As geen ander opdrag toegewys is nie, skakel hierdie gebaar Karsa af. In die afrigter voer dit niks uit nie.</string>
     <string name="gesture_trainer_how_taps_hold">Tik <xliff:g id="taps">%1$s</xliff:g> met <xliff:g id="fingers">%2$s</xliff:g>, en hou by die laaste tik die vingers stil op die skerm vir minstens <xliff:g id="hold">%3$d</xliff:g> ms.</string>
     <string name="gesture_trainer_how_three_finger_hand">Gebruik die duim, wysvinger en middelvinger.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Sit die wysvinger en middelvinger langs mekaar, en die duim en ringvinger ’n paar sentimeter weg aan weerskante. Bring dan al vier vingerpunte saam na een punt.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Skuddings is lig. ’n Hoër <xliff:g id="setting">%1$s</xliff:g> bespeur ligter skuddings, en kan die dra van die foon as ’n skud bespeur.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Die tweede swiep begin laat. ’n Langer <xliff:g id="setting">%1$s</xliff:g> laat ’n later tweede swiep toe, en ’n enkele swiep wag dan langer voordat dit uitgevoer word.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> is aan.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> is af: swiepe met twee vingers rollees die app, en ’n skrop rollees meestal ook. Met die instelling aan voer swiepe met twee vingers SandFly-opdragte uit in plaas daarvan om te rollees.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> is af: swiepe met twee vingers rollees die app, en ’n skrop rollees meestal ook. Met die instelling aan voer swiepe met twee vingers Karsa-opdragte uit in plaas daarvan om te rollees.</string>
     <string name="gesture_trainer_measure_first_stroke">eerste swiep <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">tweede swiep <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">hele gebaar <xliff:g id="ms">%1$d</xliff:g> ms</string>

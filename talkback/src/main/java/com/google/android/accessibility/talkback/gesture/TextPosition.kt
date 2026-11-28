@@ -37,7 +37,7 @@ object TextPosition {
 
   /**
    * Returns the cursor of [focused]: its own cursor when it is an edit field with input focus,
-   * otherwise [own], the cursor SandFly keeps in text it moves through itself, otherwise
+   * otherwise [own], the cursor Karsa keeps in text it moves through itself, otherwise
    * [traversed], the cursor the app keeps after a move through its text.
    */
   @JvmStatic
@@ -116,7 +116,7 @@ object TextPosition {
 
 /**
  * Keeps the cursor that the app keeps after the last move by character, word, line or paragraph
- * through its text, for Speak position, until accessibility focus moves. Text that SandFly moves
+ * through its text, for Speak position, until accessibility focus moves. Text that Karsa moves
  * through itself sends no such event; its cursor is kept by the granularity code.
  */
 class TextTraversalTracker : AccessibilityEventListener {

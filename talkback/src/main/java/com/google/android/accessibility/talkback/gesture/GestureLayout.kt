@@ -22,23 +22,23 @@ import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.utils.FeatureSupport
 
 /**
- * Gestures > Gesture layout: the gestures the Gestures screen starts from: SandFly's own,
+ * Gestures > Gesture layout: the gestures the Gestures screen starts from: Karsa's own,
  * VoiceOver's or the BlackBerry 10 Screen Reader's. Each layout keeps its own changes: a gesture of
- * another layout than SandFly's is saved under its preference key with the layout's suffix, before
+ * another layout than Karsa's is saved under its preference key with the layout's suffix, before
  * any gesture set. Gesture profiles and the gestures of apps name gestures by their keys without a
  * layout, so they apply to all of them.
  */
 object GestureLayout {
 
-  /** The layout in use, [SANDFLY], [VOICEOVER] or [BLACKBERRY]. Unset until chosen. */
+  /** The layout in use, [KARSA], [VOICEOVER] or [BLACKBERRY]. Unset until chosen. */
   const val KEY = "pref_gesture_layout"
 
-  const val SANDFLY = "sandfly"
+  const val KARSA = "karsa"
   const val VOICEOVER = "voiceover"
   const val BLACKBERRY = "blackberry"
 
   /** Every layout, in the order the Gesture layout list shows them. */
-  @JvmField val LAYOUTS = arrayOf(SANDFLY, VOICEOVER, BLACKBERRY)
+  @JvmField val LAYOUTS = arrayOf(KARSA, VOICEOVER, BLACKBERRY)
 
   /**
    * Whether two-finger swipes run commands rather than passing to the app, where they scroll. Unset,
@@ -68,16 +68,16 @@ object GestureLayout {
 
   /** The layout in use. */
   @JvmStatic
-  fun current(prefs: SharedPreferences): String = valid(prefs.getString(KEY, SANDFLY))
+  fun current(prefs: SharedPreferences): String = valid(prefs.getString(KEY, KARSA))
 
-  private fun valid(layout: String?): String = LAYOUTS.firstOrNull { it == layout } ?: SANDFLY
+  private fun valid(layout: String?): String = LAYOUTS.firstOrNull { it == layout } ?: KARSA
 
   /** Whether the layout in use is another screen reader's, where gestures it lacks are Unassigned. */
-  @JvmStatic fun isOtherScreenReader(prefs: SharedPreferences): Boolean = current(prefs) != SANDFLY
+  @JvmStatic fun isOtherScreenReader(prefs: SharedPreferences): Boolean = current(prefs) != KARSA
 
   /**
    * Starts using [layout], and has two-finger swipes run commands with VoiceOver's and BlackBerry's
-   * gestures, which read with them, and scroll with SandFly's.
+   * gestures, which read with them, and scroll with Karsa's.
    */
   @JvmStatic
   fun select(prefs: SharedPreferences, layout: String) {
@@ -85,13 +85,13 @@ object GestureLayout {
     prefs
       .edit()
       .putString(KEY, chosen)
-      .putBoolean(TWO_FINGER_SWIPES_KEY, chosen != SANDFLY)
+      .putBoolean(TWO_FINGER_SWIPES_KEY, chosen != KARSA)
       .putBoolean(CHOSEN_KEY, true)
       .remove(ASK_PENDING_KEY)
       .apply()
   }
 
-  /** Whether two-finger swipes run commands in SandFly instead of scrolling in the app. */
+  /** Whether two-finger swipes run commands in Karsa instead of scrolling in the app. */
   @JvmStatic
   fun handlesTwoFingerSwipes(prefs: SharedPreferences): Boolean =
     FeatureSupport.isMultiFingerGestureSupported() &&
@@ -107,22 +107,22 @@ object GestureLayout {
   /** Returns the key under which [layout] keeps the command of the gesture [baseKey]. */
   @JvmStatic
   fun key(layout: String, baseKey: String): String =
-    if (layout == SANDFLY) baseKey else baseKey + "_" + valid(layout)
+    if (layout == KARSA) baseKey else baseKey + "_" + valid(layout)
 
   /**
-   * Returns the command the gesture [baseKey] runs until changed in the layout in use: [sandFlyDefault]
-   * with SandFly's gestures, the other screen reader's command or Unassigned with another layout.
+   * Returns the command the gesture [baseKey] runs until changed in the layout in use: [karsaDefault]
+   * with Karsa's gestures, the other screen reader's command or Unassigned with another layout.
    */
   @JvmStatic
   fun defaultValue(
     context: Context,
     prefs: SharedPreferences,
     baseKey: String,
-    sandFlyDefault: String,
-  ): String = layoutDefault(context, current(prefs), baseKey) ?: sandFlyDefault
+    karsaDefault: String,
+  ): String = layoutDefault(context, current(prefs), baseKey) ?: karsaDefault
 
   /**
-   * Returns the command the gesture [baseKey] runs in [layout] until changed, or null for SandFly's
+   * Returns the command the gesture [baseKey] runs in [layout] until changed, or null for Karsa's
    * layout, whose defaults are the gestures' own.
    */
   @JvmStatic
@@ -139,15 +139,15 @@ object GestureLayout {
     context: Context,
     prefs: SharedPreferences,
     baseKey: String,
-    sandFlyDefault: String,
+    karsaDefault: String,
   ): String {
-    val fallback = defaultValue(context, prefs, baseKey, sandFlyDefault)
+    val fallback = defaultValue(context, prefs, baseKey, karsaDefault)
     return prefs.getString(key(prefs, baseKey), fallback) ?: fallback
   }
 }
 
 /**
- * The commands of VoiceOver's gestures on iPhone, by the preference key of the SandFly gesture that
+ * The commands of VoiceOver's gestures on iPhone, by the preference key of the Karsa gesture that
  * matches each. Every other gesture is Unassigned in the VoiceOver layout.
  */
 object VoiceOverGestures {

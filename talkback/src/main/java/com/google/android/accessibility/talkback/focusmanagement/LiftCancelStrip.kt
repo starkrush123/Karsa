@@ -33,8 +33,8 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils
  * finger, such as by sliding it off the bottom of the screen, activates nothing with Lift to
  * activate.
  *
- * Once touch exploration starts, SandFly gets no motion events, only the items the finger touches,
- * and an item can reach the bottom of the screen. Hovers over SandFly's own window still reach it,
+ * Once touch exploration starts, Karsa gets no motion events, only the items the finger touches,
+ * and an item can reach the bottom of the screen. Hovers over Karsa's own window still reach it,
  * so the strip reports when the finger moves in and out of it. The strip sends no accessibility
  * events, so the item the finger touched before stays the touched item.
  */
@@ -112,7 +112,7 @@ class LiftCancelStrip(private val context: Context, private val listener: Listen
         PixelFormat.TRANSLUCENT,
       )
     params.gravity = Gravity.BOTTOM
-    params.title = "SandFly lift cancel strip"
+    params.title = "Karsa lift cancel strip"
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
       params.layoutInDisplayCutoutMode =
         WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES

@@ -1,6 +1,6 @@
-# Writing SandFly scripts
+# Writing Karsa scripts
 
-This document is the reference for the SandFly script API, version 7. A script is a Lua program that changes how SandFly works in one app or in every app, or adds commands to SandFly. To install and manage scripts, or to make one without code in the script builder, see the [Scripts and custom labels](user-guide/en/20-scripts.md) chapter of the SandFly User Guide.
+This document is the reference for the Karsa script API, version 7. A script is a Lua program that changes how Karsa works in one app or in every app, or adds commands to Karsa. To install and manage scripts, or to make one without code in the script builder, see the [Scripts and custom labels](user-guide/en/20-scripts.md) chapter of the Karsa User Guide.
 
 ## Overview
 
@@ -9,25 +9,25 @@ Scripts run on phones and tablets. Watches and TVs don't run scripts.
 ### What a script can do
 
 *   Change items without code, with [rules](#rules): relabel or hide an item, read a row as one item, change the reading order, read only some parts of an item, add entries to the Actions menu of an item.
-*   Change what SandFly says for an item, an announcement, a notification or all speech, with [speech hooks](#speech-hooks).
+*   Change what Karsa says for an item, an announcement, a notification or all speech, with [speech hooks](#speech-hooks).
 *   Run code when something happens: an app opens, focus moves, text changes, a list scrolls, a notification arrives. See [Hooks](#hooks).
-*   Add [commands](#commands) that run from a gesture, keyboard shortcut, the SandFly menu or a reading control, and [reading controls](#navigation) that move between items of a kind.
+*   Add [commands](#commands) that run from a gesture, keyboard shortcut, the Karsa menu or a reading control, and [reading controls](#navigation) that move between items of a kind.
 *   Read the screen and act on it: find items, click, scroll, type, touch the screen, press keys, recognize text in a part of the screen.
 *   Speak, play sounds and tones, vibrate, show text on a braille display.
-*   Show dialogs and full-screen windows, keep data and settings, fetch from the internet, translate text, run macros and SandFly commands, open apps, links and settings pages, and change device settings such as Wi-Fi or the volume.
+*   Show dialogs and full-screen windows, keep data and settings, fetch from the internet, translate text, run macros and Karsa commands, open apps, links and settings pages, and change device settings such as Wi-Fi or the volume.
 
 ### What a script can't do
 
 *   Use anything its manifest doesn't ask for. The user sees the [permissions](#permissions) before installing, and can turn each one off.
-*   Change SandFly screens, such as SandFly settings. See [SandFly screens](#sandfly-screens).
+*   Change Karsa screens, such as Karsa settings. See [Karsa screens](#karsa-screens).
 *   Read or write files, other than reading the files in its own package. It has no `io`, `os.execute`, `debug` or `package`.
 *   Call Android or Java, unless it has the [`java` permission](#java).
 *   Run for long: each call into a script has 2 seconds. See [Limits](#limits).
-*   Run while SandFly is paused, while **Turn off all scripts** is on, or while the screen is off, unless the user allows it. See [With the screen off](#with-the-screen-off).
+*   Run while Karsa is paused, while **Turn off all scripts** is on, or while the screen is off, unless the user allows it. See [With the screen off](#with-the-screen-off).
 
 ### API versions
 
-This document describes script API version 7. `sf.apiVersion` gives the version of the SandFly a script runs in. Items added after version 1 are marked with the version that added them, such as *Version 2*. Set `minApiVersion` in the manifest to the highest version marked on anything the script uses. Versions 2 to 7 only add to version 1; nothing a version 1 script uses has changed.
+This document describes script API version 7. `sf.apiVersion` gives the version of the Karsa a script runs in. Items added after version 1 are marked with the version that added them, such as *Version 2*. Set `minApiVersion` in the manifest to the highest version marked on anything the script uses. Versions 2 to 7 only add to version 1; nothing a version 1 script uses has changed.
 
 ## Write your first script
 
@@ -58,14 +58,14 @@ sf.onCommand('hello', function(event)
 end)
 ```
 
-The `manifest` table says what the script is, where it runs and what it may do. SandFly reads it without running the script. The code after it runs each time the script loads: it adds a function to the `onAppEnter` hook and a handler for the `hello` command.
+The `manifest` table says what the script is, where it runs and what it may do. Karsa reads it without running the script. The code after it runs each time the script loads: it adds a function to the `onAppEnter` hook and a handler for the `hello` command.
 
 1.  Save the script as a text file named `hello.lua`, and put it on the phone, such as in Downloads.
-2.  In SandFly settings, go to **Scripts** > **Import script**, and choose `hello.lua`.
+2.  In Karsa settings, go to **Scripts** > **Import script**, and choose `hello.lua`.
 3.  Review the install dialog, then select **Install**. The script is on after it is installed.
-4.  Open the Settings app. SandFly says "Hello from a script".
-5.  In SandFly settings, go to **Scripts** > **Hello** > **Log**. The log has the line that `print` wrote, `Started in com.android.settings`.
-6.  In SandFly settings, go to **Commands** > **Scripts**, and assign **Hello: Say hello** to a gesture. Open the Settings app and perform the gesture. SandFly says "Hello, run from command".
+4.  Open the Settings app. Karsa says "Hello from a script".
+5.  In Karsa settings, go to **Scripts** > **Hello** > **Log**. The log has the line that `print` wrote, `Started in com.android.settings`.
+6.  In Karsa settings, go to **Commands** > **Scripts**, and assign **Hello: Say hello** to a gesture. Open the Settings app and perform the gesture. Karsa says "Hello, run from command".
 
 To change the script, edit the file, raise `version`, and import it again. A script with the same `id` replaces the installed one, and keeps its stored data, settings and permission choices.
 
@@ -78,13 +78,13 @@ A script is one of these:
 *   A `.lua` file, up to 1 MB. It is the `main.lua` of the script.
 *   A `.zip` file with a `main.lua` file, plus anything `main.lua` uses: other Lua files, sounds, macros, data files and translations. The zip can be up to 5 MB, up to 5 MB unpacked, and hold up to 200 files. `main.lua` can be at the top of the zip or in a single folder that holds everything else. Files whose names start with `.`, and the `__MACOSX` folder, are left out.
 
-The name of the file must end in `.lua` or `.zip`. In a zip, code reaches the other files with [`require`](#lua-and-files), [`sf.readFile`](#lua-and-files), [`sf.playSound`](#speech-sound-and-vibration) and [`sf.macros.run`](#macros), and SandFly reads [translations](#translations) from the `locales` folder.
+The name of the file must end in `.lua` or `.zip`. In a zip, code reaches the other files with [`require`](#lua-and-files), [`sf.readFile`](#lua-and-files), [`sf.playSound`](#speech-sound-and-vibration) and [`sf.macros.run`](#macros), and Karsa reads [translations](#translations) from the `locales` folder.
 
-To install a script, go to **Scripts** > **Import script**, or open or share a `.lua` or `.zip` file, or an `https` link to one, with **Install SandFly script**. The install dialog shows where the script came from, whether SandFly signed it, its permissions and its commands. **Scripts** > **New script from code** installs a `main.lua` entered in a text field, checked in the same way.
+To install a script, go to **Scripts** > **Import script**, or open or share a `.lua` or `.zip` file, or an `https` link to one, with **Install Karsa script**. The install dialog shows where the script came from, whether Karsa signed it, its permissions and its commands. **Scripts** > **New script from code** installs a `main.lua` entered in a text field, checked in the same way.
 
 ### The Lua environment
 
-Scripts run in [Lua 5.4](https://www.lua.org/manual/5.4/) through [LuaJava](https://github.com/gudzpoz/luajava). SandFly loads only Lua text, not compiled Lua. A script has:
+Scripts run in [Lua 5.4](https://www.lua.org/manual/5.4/) through [LuaJava](https://github.com/gudzpoz/luajava). Karsa loads only Lua text, not compiled Lua. A script has:
 
 *   The basic functions: `assert`, `error`, `ipairs`, `next`, `pairs`, `pcall`, `xpcall`, `print`, `rawequal`, `rawget`, `rawlen`, `rawset`, `select`, `tonumber`, `tostring`, `type`, `getmetatable`, `setmetatable`, `load`, `require`, `collectgarbage`, `_G` and `_VERSION`.
 *   The `string`, `table`, `math`, `utf8` and `coroutine` libraries.
@@ -104,7 +104,7 @@ There is no `io`, `debug`, `package`, `dofile` or `loadfile`, and no other `os` 
 
 ## The manifest
 
-`main.lua` must contain `local manifest = { ... }` before its code. SandFly reads the table without running the script, so it can hold only plain values: text, numbers, `true`, `false`, `nil` and tables. Variables, function calls and `..` aren't allowed. Comments are.
+`main.lua` must contain `local manifest = { ... }` before its code. Karsa reads the table without running the script, so it can hold only plain values: text, numbers, `true`, `false`, `nil` and tables. Variables, function calls and `..` aren't allowed. Comments are.
 
 A table with only listed values, such as `{ 'speech', 'screen' }`, is a list. A table with only named fields, such as `{ id = 'x' }`, is a record. A table can't have both. An empty table `{}` is an empty list.
 
@@ -116,7 +116,7 @@ A table with only listed values, such as `{ 'speech', 'screen' }`, is a list. A 
 | `name` | text | Required. Shown in the Scripts list, and at the start of the title of every dialog the script shows. |
 | `author` | text | Required. |
 | `minApiVersion` | number | Required. The lowest [API version](#api-versions) the script works with. |
-| `testedApiVersion` | number | Required. The highest API version you tested with. It can't be lower than `minApiVersion`. SandFly warns about a script tested only with a version older than the last version that changed existing calls; no version since 1 has, so no script gets this warning yet. |
+| `testedApiVersion` | number | Required. The highest API version you tested with. It can't be lower than `minApiVersion`. Karsa warns about a script tested only with a version older than the last version that changed existing calls; no version since 1 has, so no script gets this warning yet. |
 | `version` | text | The version of the script, such as `'1.2'`. The default is `'1'`. Versions are compared number by number, so `'1.10'` is newer than `'1.9'`. Raise it with each change, so that [updates](#publish-a-script) reach users. |
 | `description` | text | Shown on the page of the script and in the install dialog. |
 | `homepage` | text | An `http` or `https` address. The page of the script has **Open homepage**. |
@@ -129,9 +129,9 @@ A table with only listed values, such as `{ 'speech', 'screen' }`, is a list. A 
 | `onDemand` | `true` or `false` | *Version 4.* Loads the script only to run one of its commands. See [Scripts loaded on demand](#scripts-loaded-on-demand). |
 | `keepLoaded` | `true` or `false` | *Version 5.* Adds **Keep running with the screen off** to the page of the script. See [With the screen off](#with-the-screen-off). |
 
-SandFly ignores other fields. It refuses a manifest with unknown fields inside rules, queries, actions or navigation entries, and says which field is wrong.
+Karsa ignores other fields. It refuses a manifest with unknown fields inside rules, queries, actions or navigation entries, and says which field is wrong.
 
-If `minApiVersion` is higher than the API version of this SandFly, the install dialog, the page of the script and the log say that parts may not work, and the script can still be installed.
+If `minApiVersion` is higher than the API version of this Karsa, the install dialog, the page of the script and the log say that parts may not work, and the script can still be installed.
 
 ### Where a script runs
 
@@ -145,24 +145,24 @@ apps = {
 },
 ```
 
-*   `activity` limits the script to one screen of the app: the full class name of the activity, or the end of it. SandFly gets the activity from the window changes of the app. Until it has seen one, such as right after SandFly starts with the app open, the script runs in all screens of the app.
+*   `activity` limits the script to one screen of the app: the full class name of the activity, or the end of it. Karsa gets the activity from the window changes of the app. Until it has seen one, such as right after Karsa starts with the app open, the script runs in all screens of the app.
 *   `window` limits the script to windows whose title contains the text, ignoring case.
 
-A script with `apps` is loaded when one of its apps comes to the front, and unloaded when the app leaves. Each load starts the script again, so anything kept in variables is lost. Use [`sf.storage`](#storage) for what should last. An entry without `activity` or `window` also loads the script while SandFly focus is in a window of the app that isn't the active window, such as the window of a keyboard app.
+A script with `apps` is loaded when one of its apps comes to the front, and unloaded when the app leaves. Each load starts the script again, so anything kept in variables is lost. Use [`sf.storage`](#storage) for what should last. An entry without `activity` or `window` also loads the script while Karsa focus is in a window of the app that isn't the active window, such as the window of a keyboard app.
 
 A script without `apps` runs in every app, and stays loaded while it is on, unless it is [loaded on demand](#scripts-loaded-on-demand).
 
-All scripts are unloaded while SandFly is paused, while **Turn off all scripts** is on, and while the screen is off, except scripts kept running with the screen off. Timers, requests, dialogs and windows end when a script unloads.
+All scripts are unloaded while Karsa is paused, while **Turn off all scripts** is on, and while the screen is off, except scripts kept running with the screen off. Timers, requests, dialogs and windows end when a script unloads.
 
-### SandFly screens
+### Karsa screens
 
-Scripts never change SandFly screens, so that **Scripts** in SandFly settings always works, whatever a script does. While a SandFly screen is in front:
+Scripts never change Karsa screens, so that **Scripts** in Karsa settings always works, whatever a script does. While a Karsa screen is in front:
 
-*   Rules, speech hooks, actions, gestures, keys, menu items and reading controls of scripts don't apply, and scripts get no events from SandFly.
+*   Rules, speech hooks, actions, gestures, keys, menu items and reading controls of scripts don't apply, and scripts get no events from Karsa.
 *   Calls that need the `screen`, `actions`, `system` or `dialogs` permission raise an error, as do `sf.commands.run`, `sf.macros.run`, `sf.feedback.mute` and `sf.touch.lock`. These errors don't count toward turning the script off.
 *   `sf.speak` doesn't interrupt, and `sf.speech.stop` does nothing.
 
-A script can't name SandFly in `apps`. Scripts for all apps stay loaded, so their settings still work. A script with the `java` permission can get past all of this.
+A script can't name Karsa in `apps`. Scripts for all apps stay loaded, so their settings still work. A script with the `java` permission can get past all of this.
 
 ### With the screen off
 
@@ -172,7 +172,7 @@ While the screen is off, timers, requests and `sf.speak` work, and hooks for the
 
 ### Scripts loaded on demand
 
-*Version 4.* With `onDemand = true`, a script uses no memory until one of its commands runs. SandFly loads the script, runs the command, and unloads the script about 2 seconds after it has no dialog or window open, no timer set, nothing it waits for, and no [`java.proxy` object](#java) still to be called.
+*Version 4.* With `onDemand = true`, a script uses no memory until one of its commands runs. Karsa loads the script, runs the command, and unloads the script about 2 seconds after it has no dialog or window open, no timer set, nothing it waits for, and no [`java.proxy` object](#java) still to be called.
 
 Variables are lost when the script unloads, so use [`sf.storage`](#storage) for what should last. Hooks run only while the script is loaded. A script loaded on demand:
 
@@ -205,18 +205,18 @@ A call that needs a permission the script doesn't have raises the error "This sc
 
 These need no permission: sounds, tones and vibration, `sf.speech.isSpeaking`, reading device information, storage, settings, timers, `sf.text`, `sf.readFile`, `require`, `sf.commands.list`, logging, JSON and translations, and `sf.app()` in a script with `apps`.
 
-SandFly marks `passwords`, `network`, `clipboard`, `system`, `notifications`, `events`, `dialogs` and `java` as permissions to allow only for trusted scripts. SandFly refuses a manifest that has `navigation`, or commands with their own `gesture`, `keys`, `menu` or `control`, without `input`.
+Karsa marks `passwords`, `network`, `clipboard`, `system`, `notifications`, `events`, `dialogs` and `java` as permissions to allow only for trusted scripts. Karsa refuses a manifest that has `navigation`, or commands with their own `gesture`, `keys`, `menu` or `control`, without `input`.
 
 ### Java
 
-With the `java` permission, a script gets the [`java` module](https://luajava.iroiro.party/api.html) of LuaJava: `java.import`, `java.new`, `java.proxy` and the rest. It can call any Java class in SandFly, with all the access SandFly has, in every app, and no other permission limits it. Anything `sf` doesn't offer needs this permission, such as saving a screenshot to a file or sharing a file with another app.
+With the `java` permission, a script gets the [`java` module](https://luajava.iroiro.party/api.html) of LuaJava: `java.import`, `java.new`, `java.proxy` and the rest. It can call any Java class in Karsa, with all the access Karsa has, in every app, and no other permission limits it. Anything `sf` doesn't offer needs this permission, such as saving a screenshot to a file or sharing a file with another app.
 
 ```lua
 local Build = java.import('android.os.Build')
 sf.speak('This is a ' .. Build.MODEL)
 ```
 
-Calls into the script hold its Lua state, so a Java object made with `java.proxy` and called from another thread waits until the current call of the script ends. Don't wait in the script for something that needs the main thread of SandFly. After the script unloads, calling a method of an object made with `java.proxy` does nothing and gives `nil`, 0 or `false`, so remove anything the script registered with Android before it unloads, such as in `onAppLeave`.
+Calls into the script hold its Lua state, so a Java object made with `java.proxy` and called from another thread waits until the current call of the script ends. Don't wait in the script for something that needs the main thread of Karsa. After the script unloads, calling a method of an object made with `java.proxy` does nothing and gives `nil`, 0 or `false`, so remove anything the script registered with Android before it unloads, such as in `onAppLeave`.
 
 In a script [loaded on demand](#scripts-loaded-on-demand), each object made with `java.proxy` keeps the script loaded until the first call to one of its methods has finished, or for 30 seconds, for up to 100 objects at once. A listener that stays registered needs a script without `onDemand`. A table or function passed straight to a Java method doesn't count, so use `java.proxy` for those.
 
@@ -243,10 +243,10 @@ A rule must set at least one of these fields:
 
 | Field | Value | Effect |
 |---|---|---|
-| `label` | text | The name SandFly reads for the item, in place of the name from the app. |
-| `speak` | text | Everything SandFly says for the item, in place of its name, role and state. |
+| `label` | text | The name Karsa reads for the item, in place of the name from the app. |
+| `speak` | text | Everything Karsa says for the item, in place of its name, role and state. |
 | `hide` | `true` or `'all'` | `true` hides the item: swiping skips it. `'all'` hides the items inside it too. A hidden item is still on screen, so a script can click it. |
-| `silence` | `true` or `'all'` | `true` stops SandFly from speaking changes, selections and announcements of the item, such as the updates of a progress bar. `'all'` silences the items inside it too, such as the seek bar in a grouped row. Focusing the item still speaks it. |
+| `silence` | `true` or `'all'` | `true` stops Karsa from speaking changes, selections and announcements of the item, such as the updates of a progress bar. `'all'` silences the items inside it too, such as the seek bar in a grouped row. Focusing the item still speaks it. |
 | `role` | text | The role of the item, such as `'button'`. An unknown role is an error that lists the roles. |
 | `state` | text | The state of the item, such as `'Selected'`. |
 | `hint` | text | The usage hint. |
@@ -257,7 +257,7 @@ A rule must set at least one of these fields:
 | `liftToActivate` | `true` | Activates the item when the finger lifts from it after touching it, as **Lift to activate** does, whatever that setting is. |
 | `longPressAfter` | number | For an item with `liftToActivate`, a number of milliseconds from 100 to 10,000. Holding the finger on the item for that time long-presses it, and lifting the finger then does nothing more. Items that can't be long-pressed are left alone. |
 | `touchToActivate` | `true` | Activates the item by tapping it on the screen instead of sending it an accessibility click, for controls that ignore that click. Needs Android 11 or later; elsewhere the item is clicked as usual. |
-| `read` | list | *Version 6.* What SandFly reads for the item instead of what it says, as up to 12 parts joined by commas. See below. |
+| `read` | list | *Version 6.* What Karsa reads for the item instead of what it says, as up to 12 parts joined by commas. See below. |
 | `actions` | list | Up to 10 entries to add to the Actions menu of the item. See [Actions in rules](#actions-in-rules). |
 | `buttonActions` | `true` | *Version 6.* Adds each button in the item to its Actions menu when the menu opens, named by its description, its text or the first text in it: up to 20 buttons, up to 8 levels down. A button inside a button is left to the outer one. Needs `actions` and `input`. |
 | `skipButtons` | list of text | *Version 6.* Up to 20 texts of buttons that `buttonActions` leaves out: a button whose name contains one, ignoring case. |
@@ -299,16 +299,16 @@ Each action has a `title` and one of these:
 |---|---|---|
 | `click`, `longClick` | id or query | Clicks or long-clicks the item. |
 | `touchHold` | id or query | *Version 6.* Holds a touch on the item for a second, passed through to the app as a double-tap and hold is, for buttons that act only on a held touch, such as a Like button that shows reactions. |
-| `focus` | id or query | Moves SandFly focus to the item. |
+| `focus` | id or query | Moves Karsa focus to the item. |
 | `scrollForward`, `scrollBackward` | id or query | Scrolls the item. |
 | `speak` | text, or `{ textOf = item }` | Says the text, or the text of an item named by id or query. `textOf` needs `screen`. |
 | `steps` | list | *Version 6.* Up to 10 steps done in order. See below. |
 
 All but `speak` need the `actions` permission. *Version 5:* `first = true` puts the action before the actions of the app: `{ title = 'Archive', click = 'archive_button', first = true }`. Otherwise the actions of the script come after them.
 
-SandFly looks for the item inside the item the Actions menu is for, and then in the whole window. When the item can't do the action, such as the text of a button, the nearest item around it, up to 6 levels up, that can does it. When the item isn't found, SandFly plays a sound and the log gets a warning. In a list where every row has the same button, the search in the whole window finds the button of the first row, so use the [`onActions` hook](#hooks) there and search from the row.
+Karsa looks for the item inside the item the Actions menu is for, and then in the whole window. When the item can't do the action, such as the text of a button, the nearest item around it, up to 6 levels up, that can does it. When the item isn't found, Karsa plays a sound and the log gets a warning. In a list where every row has the same button, the search in the whole window finds the button of the first row, so use the [`onActions` hook](#hooks) there and search from the row.
 
-*Version 6.* Each step of `steps` is `{ click = item, where = 'item' }`, or `longClick`, `touchHold`, `focus`, `scrollForward` or `scrollBackward` in place of `click`. `item` is a query, a list of up to 6 queries tried in turn, or `{}` for the item of the action itself. `where = 'item'`, the default, finds the item inside the item of the action; `where = 'screen'` finds it in any app window, such as an entry of the menu the step before opened. SandFly closes its Actions menu first, and each step waits up to 2 seconds for its item. When one isn't found, SandFly presses Back if an earlier step ran, and plays a sound.
+*Version 6.* Each step of `steps` is `{ click = item, where = 'item' }`, or `longClick`, `touchHold`, `focus`, `scrollForward` or `scrollBackward` in place of `click`. `item` is a query, a list of up to 6 queries tried in turn, or `{}` for the item of the action itself. `where = 'item'`, the default, finds the item inside the item of the action; `where = 'screen'` finds it in any app window, such as an entry of the menu the step before opened. Karsa closes its Actions menu first, and each step waits up to 2 seconds for its item. When one isn't found, Karsa presses Back if an earlier step ran, and plays a sound.
 
 ```lua
 { title = 'Add to queue', steps = {
@@ -319,7 +319,7 @@ SandFly looks for the item inside the item the Actions menu is for, and then in 
 
 ### Find the details of an item
 
-To write a rule or query, you need the id, class, role and texts of the item. These commands, in the **Developer settings** group of **Commands**, show them; assign them to a gesture or add them to the SandFly menu:
+To write a rule or query, you need the id, class, role and texts of the item. These commands, in the **Developer settings** group of **Commands**, show them; assign them to a gesture or add them to the Karsa menu:
 
 *   **Inspect focused item** opens the **Item details** window for the focused item. Its **Items inside** lists the items in the item in reading order, each with its level (1 for the items directly in it), class, Clickable and texts, so that a text can be told apart from a button with the same text.
 *   **Copy item details** copies the same details as text.
@@ -348,7 +348,7 @@ A query finds items, in rules, navigation entries and code. It is an id as text,
 | `field` | *Version 6.* The one text that `contains` and `matches` look in, as **Match in** in a macro test: `'text'`, `'contentDescription'` (or `'description'`), `'hint'`, `'stateDescription'` (or `'state'`), `'tooltip'` or `'id'`. An id is matched with and without its package, so `'^send$'` matches `com.example:id/send`. |
 | `kind` | *Version 6.* A macro item type, or a list of them that the item must all be: `'clickable'`, `'longClickable'`, `'editable'`, `'scrollable'`, `'adjustable'`, `'checkable'`, `'checked'`, `'selected'`, `'heading'` or `'enabled'`. They match as in a macro test: `'clickable'` and `'longClickable'` count an item up to 6 levels above that can be clicked, as the text of a button is often an item in it; `'scrollable'` counts an item with a scroll action, and `'adjustable'` a slider or progress bar. `{ contains = 'new post', field = 'description', kind = 'clickable' }` is the macro test Item on screen: new post (Description), Clickable. |
 
-Text fields match the text of the item without trimming, except `contains` and `matches`, which trim it. A query in a manifest needs at least one field. Queries in code are checked when they are used; an unknown `kind` or `field`, or a regular expression SandFly can't use, raises an error.
+Text fields match the text of the item without trimming, except `contains` and `matches`, which trim it. A query in a manifest needs at least one field. Queries in code are checked when they are used; an unknown `kind` or `field`, or a regular expression Karsa can't use, raises an error.
 
 ## Items
 
@@ -363,7 +363,7 @@ Hooks, commands, actions and `sf.screen` give items. An item is a snapshot: its 
 | `windowId`, `childCount` | Numbers. |
 | `bounds` | `{ left, top, right, bottom }`, in screen pixels. |
 | `selectionStart`, `selectionEnd` | The selection in an edit field, counted from 0, or -1. |
-| `checkable`, `checked`, `clickable`, `longClickable`, `focusable`, `focused`, `accessibilityFocused`, `selected`, `enabled`, `editable`, `password`, `scrollable`, `visible`, `heading` | `true` or `false`. `focused` is input focus; `accessibilityFocused` is SandFly focus. |
+| `checkable`, `checked`, `clickable`, `longClickable`, `focusable`, `focused`, `accessibilityFocused`, `selected`, `enabled`, `editable`, `password`, `scrollable`, `visible`, `heading` | `true` or `false`. `focused` is input focus; `accessibilityFocused` is Karsa focus. |
 | `actions` | A list of `{ id, label }`: the actions of the item that have a label or a name in `item:perform`. |
 | `roleDescription` | *Version 2.* The role the app names itself, such as `"tab"` on a web page. |
 | `error` | *Version 2.* The error text of a field. |
@@ -395,7 +395,7 @@ These need the `actions` permission. They [wait](#waiting) for the result and gi
 
 *   `item:click()`, `item:longClick()`, `item:scrollForward()` and `item:scrollBackward()` perform the action.
 *   `item:showOnScreen()`, `item:expand()`, `item:collapse()` and `item:dismiss()` *Version 2* perform the action.
-*   `item:focus()` moves SandFly focus to the item.
+*   `item:focus()` moves Karsa focus to the item.
 *   `item:setText(text)` replaces the text of an edit field.
 *   `item:setSelection(start, end)` *Version 2* selects text in an edit field, or moves the cursor when `end` is left out. Positions count from 0.
 *   `item:moveCursor(unit, direction, extend)` *Version 2* moves the cursor by `'character'` (the default), `'word'`, `'line'`, `'paragraph'` or `'page'`. `direction` is `'next'` (the default) or `'previous'`; `extend = true` selects the text passed over.
@@ -415,13 +415,13 @@ if field then
 end
 ```
 
-SandFly keeps the 500 items a script used last. Using an older one raises the error "That item is no longer available".
+Karsa keeps the 500 items a script used last. Using an older one raises the error "That item is no longer available".
 
 ## Waiting
 
 Some calls wait for an answer: dialogs, `sf.fetch`, `sf.sleep`, the actions of items, touches and keys, `sf.commands.run`, `sf.screen.waitFor`, recognizing text, `sf.translate`, `sf.speech.last`, `sf.device.set`, `sf.system.openApp`, the system actions, `sf.playSound` and `sf.speak` with `wait`.
 
-A script waits only where SandFly runs it as a task: the main file, hooks other than the four speech hooks, `onActions` itself, commands, actions, timers, dialog callbacks, and functions given to `sf.run`. While one task waits, other tasks of the script run. Coroutines the script makes can wait too, inside a task.
+A script waits only where Karsa runs it as a task: the main file, hooks other than the four speech hooks, `onActions` itself, commands, actions, timers, dialog callbacks, and functions given to `sf.run`. While one task waits, other tasks of the script run. Coroutines the script makes can wait too, inside a task.
 
 ```lua
 sf.onCommand('delete', function()
@@ -449,10 +449,10 @@ stop() -- removes it
 
 | Hook | Called | Arguments | Permission |
 |---|---|---|---|
-| `sf.onFocus` | Before SandFly speaks a focused item. | The item, and the text SandFly will say. | `screen` |
-| `sf.onSpeech` | Before SandFly says anything. | The text. | `speech` |
-| `sf.onNotification` | Before SandFly speaks a notification or toast of any app. | `{ package, toast, title, text, category }`, and the text. `toast` is `true` for a toast. | `notifications` |
-| `sf.onAnnouncement` | Before SandFly speaks an announcement of an app the script runs in. | `{ package, text }`, and the text. | `screen` |
+| `sf.onFocus` | Before Karsa speaks a focused item. | The item, and the text Karsa will say. | `screen` |
+| `sf.onSpeech` | Before Karsa says anything. | The text. | `speech` |
+| `sf.onNotification` | Before Karsa speaks a notification or toast of any app. | `{ package, toast, title, text, category }`, and the text. `toast` is `true` for a toast. | `notifications` |
+| `sf.onAnnouncement` | Before Karsa speaks an announcement of an app the script runs in. | `{ package, text }`, and the text. | `screen` |
 | `sf.onAppEnter`, `sf.onAppLeave` | When the script loads or unloads, and, in a script for all apps, when the app in front changes. | `{ package, activity, window, meta }`, as `sf.app()` gives it without `label`. | `screen` for scripts for all apps |
 | `sf.onWindowChange` | When a window opens or changes. | `{ package, activity, window, meta }`. | `screen` for scripts for all apps |
 | `sf.onTextChange` | When text in an edit field changes. | `{ package, node, text, before, from, added, removed, password }`. `before` is the text before the change; `from` is where it changed, from 0. | `screen` |
@@ -464,9 +464,9 @@ stop() -- removes it
 | `sf.onEvent` | For every accessibility event in every app. | `{ type, package, className, text, contentDescription, beforeText, password, windowId, time }`, with `changeTypes` for content and window changes, and `notification` (as given to `onNotification`) for notifications. `type` is the event type in lower camel case, such as `'viewClicked'` or `'windowStateChanged'`. | `events` |
 | `sf.onSettingChange` | When one of the settings of the script changes, by the user or by `sf.settings.set`. | The key and the new value. | none |
 | `sf.onButton` | When the user presses a button setting of the script. | The key. | none |
-| `sf.onActions` | When SandFly builds the Actions menu for an item. | The item. Return a list of `{ title, run }`. | `input` |
+| `sf.onActions` | When Karsa builds the Actions menu for an item. | The item. Return a list of `{ title, run }`. | `input` |
 
-`node` is the item the event came from, or `nil`. The text of a password field is `nil` without the `passwords` permission. Hooks with `node` get events only from the apps the script runs in. Events from SandFly itself never reach scripts. SandFly drops `onEvent` events while 100 are waiting for the script.
+`node` is the item the event came from, or `nil`. The text of a password field is `nil` without the `passwords` permission. Hooks with `node` get events only from the apps the script runs in. Events from Karsa itself never reach scripts. Karsa drops `onEvent` events while 100 are waiting for the script.
 
 `onAppEnter` also runs when a script loads, with the app in front, and `onAppLeave` when a script with `apps` unloads. `onAppLeave` then has 250 milliseconds.
 
@@ -484,7 +484,7 @@ end)
 
 ### Speech hooks
 
-`onFocus`, `onSpeech`, `onNotification` and `onAnnouncement` can change what SandFly says. Return:
+`onFocus`, `onSpeech`, `onNotification` and `onAnnouncement` can change what Karsa says. Return:
 
 *   Text, or `{ speak = text }`, to say that instead.
 *   `{ before = text, after = text }` to add to what is said, joined with spaces.
@@ -501,11 +501,11 @@ end)
 
 Changing speech needs the `speech` permission. When several functions or scripts change the same speech, each gets the text the one before made: app scripts first, then in the order set with **Run earlier** and **Run later**.
 
-SandFly waits 30 milliseconds for all speech hooks together, then speaks without them, so keep them fast. They can't [wait](#waiting). They run ahead of other work queued for scripts, but can't interrupt Lua already running: if a script is in the middle of something longer, such as a command, SandFly doesn't wait at all. [`sf.text.edit`](#text) applies the edits of the speech changes of the script builder.
+Karsa waits 30 milliseconds for all speech hooks together, then speaks without them, so keep them fast. They can't [wait](#waiting). They run ahead of other work queued for scripts, but can't interrupt Lua already running: if a script is in the middle of something longer, such as a command, Karsa doesn't wait at all. [`sf.text.edit`](#text) applies the edits of the speech changes of the script builder.
 
 ## Commands
 
-A command is something the user runs: with a gesture, keys, the SandFly menu, a reading control, or an assignment in **Commands**. Declare each command in the manifest, then handle it in code:
+A command is something the user runs: with a gesture, keys, the Karsa menu, a reading control, or an assignment in **Commands**. Declare each command in the manifest, then handle it in code:
 
 ```lua
 commands = {
@@ -519,10 +519,10 @@ commands = {
 | Field | Meaning |
 |---|---|
 | `id` | Required. Letters, digits, `.`, `-` and `_`, up to 64 characters, unique in the script. |
-| `title` | Required. The name the user sees, in **Commands**, the SandFly menu and the reading controls. |
+| `title` | Required. The name the user sees, in **Commands**, the Karsa menu and the reading controls. |
 | `gesture` | A gesture name, or a list of them. The names are in [Gestures](#gestures). |
 | `keys` | Keys, or a list of them. See [Keys](#keys). |
-| `menu` | `true` adds the command to the SandFly menu. |
+| `menu` | `true` adds the command to the Karsa menu. |
 | `control` | `true` adds it to the reading controls. Swiping up or down with the control selected runs the command with `direction` set to `'previous'` or `'next'`. |
 
 A command with `gesture`, `keys`, `menu` or `control` needs the `input` permission. *Version 6:* a command with only `id` and `title` needs no permission; before, every command needed `input`. A script that does a task when its command runs, such as turning on the flashlight, lists only the permissions of the task. A manifest can have up to 50 commands.
@@ -540,27 +540,27 @@ The function gets a record:
 *   `id`: the id of the command.
 *   `via`: `'gesture'`, `'keys'`, `'menu'`, `'control'`, or `'command'` for an assignment in **Commands**.
 *   `direction`: `'next'` or `'previous'` for a reading control, otherwise `nil`.
-*   `node`: the focused item, or for the SandFly menu the item it opened on. `nil` without the `screen` permission.
+*   `node`: the focused item, or for the Karsa menu the item it opened on. `nil` without the `screen` permission.
 
-Return `false`, before waiting for anything, to have SandFly do what the gesture or keys do without the script.
+Return `false`, before waiting for anything, to have Karsa do what the gesture or keys do without the script.
 
-While a script runs, its gestures and keys come before those of SandFly, except the gesture assigned to **Turn all scripts on or off**. When two scripts take the same gesture or keys, app scripts come first, then the order set with **Run earlier** and **Run later** on the pages of the scripts. The user can turn off each gesture and key on the page of the script, or assign others there.
+While a script runs, its gestures and keys come before those of Karsa, except the gesture assigned to **Turn all scripts on or off**. When two scripts take the same gesture or keys, app scripts come first, then the order set with **Run earlier** and **Run later** on the pages of the scripts. The user can turn off each gesture and key on the page of the script, or assign others there.
 
-*Version 4.* Every command of a script that is on is listed in **Commands** > **Scripts**, as the name of the script and the title of the command, such as **Hello: Say hello**. From there the user assigns it to a gesture, a keyboard shortcut, the SandFly menu, a custom menu, a custom reading control or the gestures of an app, as with the commands of SandFly; `event.via` is then `'command'`. These assignments aren't shown on the page of the script.
+*Version 4.* Every command of a script that is on is listed in **Commands** > **Scripts**, as the name of the script and the title of the command, such as **Hello: Say hello**. From there the user assigns it to a gesture, a keyboard shortcut, the Karsa menu, a custom menu, a custom reading control or the gestures of an app, as with the commands of Karsa; `event.via` is then `'command'`. These assignments aren't shown on the page of the script.
 
-If a command runs while its script is off, in an app the script doesn't run in, or on a SandFly screen, SandFly says "Script not running on this screen".
+If a command runs while its script is off, in an app the script doesn't run in, or on a Karsa screen, Karsa says "Script not running on this screen".
 
 ### Keys
 
 Keys are one combination, or two after each other separated by a comma. A combination is modifiers and a key joined by `+`:
 
-*   `sf` is the SandFly modifier. *Version 2:* keys can leave it out.
+*   `sf` is the Karsa modifier. *Version 2:* keys can leave it out.
 *   The modifiers are `shift`, `ctrl` (or `control`), `alt` and `meta` (or `search`).
 *   The key is a letter, digit or symbol (`.` `/` `;` `'` `-` `=` `[` `]` `\` `` ` ``), an Android key name without `KEYCODE_`, such as `space`, `enter`, `tab` or `f5`, or one of `up`, `down`, `left`, `right`, `backspace`, `delete`, `esc`, `home`, `end`, `pageup`, `pagedown` and `return`.
 
-Examples: `'sf+shift+n'`, `'sf+t, s'`, `'k'`, `'shift+n'`, `'space'`, `'t, s'`. Only the first combination can have `sf`. After the first keys of two, SandFly plays a sound and waits 3 seconds for the second; a second key that no command has plays another sound.
+Examples: `'sf+shift+n'`, `'sf+t, s'`, `'k'`, `'shift+n'`, `'space'`, `'t, s'`. Only the first combination can have `sf`. After the first keys of two, Karsa plays a sound and waits 3 seconds for the second; a second key that no command has plays another sound.
 
-*Version 2.* Keys without `sf` don't apply while an edit field has input focus. For them, SandFly waits up to 30 milliseconds for the command. If it returns `false` in that time, before waiting for anything, the keys go to the app. Otherwise they don't, and returning `false` later does nothing. Holding the keys down runs the command again for each key repeat. Arrow key navigation, while on, takes the arrow keys before scripts.
+*Version 2.* Keys without `sf` don't apply while an edit field has input focus. For them, Karsa waits up to 30 milliseconds for the command. If it returns `false` in that time, before waiting for anything, the keys go to the app. Otherwise they don't, and returning `false` later does nothing. Holding the keys down runs the command again for each key repeat. Arrow key navigation, while on, takes the arrow keys before scripts.
 
 ### Assign gestures and keys from code
 
@@ -579,18 +579,18 @@ navigation = {
 },
 ```
 
-Each entry becomes a reading control with its `title`. Swiping up or down with it selected moves SandFly focus to the next or previous shown item in the window that matches `id`, `match`, or both, and plays a sound when there is none. Navigation needs the `input` permission. A manifest can have up to 20 entries.
+Each entry becomes a reading control with its `title`. Swiping up or down with it selected moves Karsa focus to the next or previous shown item in the window that matches `id`, `match`, or both, and plays a sound when there is none. Navigation needs the `input` permission. A manifest can have up to 20 entries.
 
 ## Speech, sound and vibration
 
 **`sf.speak(text, options)`** says `text`. `options` is a record with any of:
 
-*   `interrupt` (boolean, default `false`): stops what SandFly is saying first. Otherwise the text is queued.
+*   `interrupt` (boolean, default `false`): stops what Karsa is saying first. Otherwise the text is queued.
 *   `rate` and `pitch` (numbers from 0.25 to 4, default 1): multiply the speech rate and pitch the user set.
 *   `language` (text): a language tag such as `'de'`, for the text.
 *   `wait` (boolean): [waits](#waiting) until the text is said, and gives `true`, or `false` if it was interrupted, muted or not said within 2 minutes.
 
-The text is said while media plays, during calls, while another app records from the microphone and during dictation, and not while SandFly speech is muted. Needs `speech`.
+The text is said while media plays, during calls, while another app records from the microphone and during dictation, and not while Karsa speech is muted. Needs `speech`.
 
 ```lua
 -- In a command: wait for Done to be said, then play a sound.
@@ -600,15 +600,15 @@ if sf.speak('Done', { wait = true }) then sf.playSound('end') end
 
 **`sf.message(text, options)`** *Version 2* says the text and shows it on a connected braille display. `interrupt` is `true` if left out. Needs `speech`.
 
-**`sf.speech.stop()`** *Version 2* stops what SandFly is saying. Needs `speech`.
+**`sf.speech.stop()`** *Version 2* stops what Karsa is saying. Needs `speech`.
 
-**`sf.speech.isSpeaking()`** *Version 2* gives whether SandFly is speaking.
+**`sf.speech.isSpeaking()`** *Version 2* gives whether Karsa is speaking.
 
-**`sf.speech.last()`** *Version 2* [waits](#waiting), and gives the text of the last thing SandFly said, or `nil`. Needs `screen`.
+**`sf.speech.last()`** *Version 2* [waits](#waiting), and gives the text of the last thing Karsa said, or `nil`. Needs `screen`.
 
-**`sf.braille.show(text)`** *Version 2* shows text on a connected braille display for a while, as SandFly shows announcements, up to 1,000 characters. Needs `speech`.
+**`sf.braille.show(text)`** *Version 2* shows text on a connected braille display for a while, as Karsa shows announcements, up to 1,000 characters. Needs `speech`.
 
-**`sf.playSound(name)`** plays a sound of SandFly or a sound file in the package of the script, such as `'sounds/chime.wav'`. The sounds of SandFly are `focus`, `actionable`, `click`, `longClick`, `scroll`, `listEnter`, `listExit`, `end`, `enter`, `typo` and `beep`. In a task, it gives whether the sound played; for a file, it waits until the file has played.
+**`sf.playSound(name)`** plays a sound of Karsa or a sound file in the package of the script, such as `'sounds/chime.wav'`. The sounds of Karsa are `focus`, `actionable`, `click`, `longClick`, `scroll`, `listEnter`, `listExit`, `end`, `enter`, `typo` and `beep`. In a task, it gives whether the sound played; for a file, it waits until the file has played.
 
 **`sf.playTone(frequency, ms, options)`** plays a sine tone. `frequency` is in hertz, 440 if left out; `ms` is 100 if left out; `options.volume` is from 0 to 1, 0.5 if left out.
 
@@ -616,16 +616,16 @@ if sf.speak('Done', { wait = true }) then sf.playSound('end') end
 
 **`sf.vibrate(pattern)`** vibrates for a number of milliseconds, 50 if left out, or for a list of up to 20 numbers that alternate vibration and pause, starting with vibration. Each is at most 2,000 milliseconds, and all together at most 5,000.
 
-Sounds, tones and vibration need no permission. They follow **Sound feedback** and **Vibration feedback** in SandFly settings, and don't play while SandFly is paused or muted. A script can play 4 sound files, tones and samples at once; more are skipped.
+Sounds, tones and vibration need no permission. They follow **Sound feedback** and **Vibration feedback** in Karsa settings, and don't play while Karsa is paused or muted. A script can play 4 sound files, tones and samples at once; more are skipped.
 
-**`sf.feedback.mute(what, ms)`** *Version 6* mutes SandFly speech, sounds or vibration for `ms` milliseconds, at most 10,000. `what` is a record with `speech`, `sounds` and `vibration`, each `true` to mute it; at least one must be `true`. Speech under way stops, and what SandFly would say, play or vibrate while muted is dropped, not queued, including `sf.speak` and sounds of the script. It gives a handle whose `release()` ends the mute. Needs `speech`.
+**`sf.feedback.mute(what, ms)`** *Version 6* mutes Karsa speech, sounds or vibration for `ms` milliseconds, at most 10,000. `what` is a record with `speech`, `sounds` and `vibration`, each `true` to mute it; at least one must be `true`. Speech under way stops, and what Karsa would say, play or vibrate while muted is dropped, not queued, including `sf.speak` and sounds of the script. It gives a handle whose `release()` ends the mute. Needs `speech`.
 
 **`sf.feedback.unmute()`** *Version 6* ends a mute the script started.
 
-A mute also ends when the script unloads or raises an error, when the app it started in leaves the screen, and when the user touches the screen, makes a gesture or presses a key; touches and keys of the script don't end it. A new mute, of this script or another, replaces the one before. Scripts can't mute SandFly on SandFly screens.
+A mute also ends when the script unloads or raises an error, when the app it started in leaves the screen, and when the user touches the screen, makes a gesture or presses a key; touches and keys of the script don't end it. A new mute, of this script or another, replaces the one before. Scripts can't mute Karsa on Karsa screens.
 
 ```lua
--- In a command: silence SandFly while the script pages through a list.
+-- In a command: silence Karsa while the script pages through a list.
 local list = sf.screen.find({ scrollable = true })
 if list then
   local mute = sf.feedback.mute({ speech = true, sounds = true }, 3000)
@@ -636,9 +636,9 @@ end
 
 ## Screen
 
-These need the `screen` permission. They search the active window, and raise an error while a SandFly screen is in front.
+These need the `screen` permission. They search the active window, and raise an error while a Karsa screen is in front.
 
-**`sf.screen.focused()`** gives the item with SandFly focus, or `nil`.
+**`sf.screen.focused()`** gives the item with Karsa focus, or `nil`.
 
 **`sf.screen.inputFocused()`** *Version 2* gives the item with input focus, such as the edit field the keyboard types into, or `nil`.
 
@@ -648,7 +648,7 @@ These need the `screen` permission. They search the active window, and raise an 
 
 **`sf.screen.at(x, y)`** *Version 2* gives the innermost shown item at a point on the screen, in pixels, in the top window there.
 
-**`sf.screen.windows()`** *Version 2* gives a list of the windows on screen, top first. Each is `{ id, type, title, layer, active, focused, bounds, root }`. `type` is `'application'`, `'inputMethod'`, `'system'`, `'accessibilityOverlay'`, `'splitScreenDivider'` or `'magnificationOverlay'`, and `root` is the top item of the window. `window.root:find(query)` searches a window that isn't active, such as the keyboard. SandFly windows, such as the SandFly menu, aren't listed.
+**`sf.screen.windows()`** *Version 2* gives a list of the windows on screen, top first. Each is `{ id, type, title, layer, active, focused, bounds, root }`. `type` is `'application'`, `'inputMethod'`, `'system'`, `'accessibilityOverlay'`, `'splitScreenDivider'` or `'magnificationOverlay'`, and `root` is the top item of the window. `window.root:find(query)` searches a window that isn't active, such as the keyboard. Karsa windows, such as the Karsa menu, aren't listed.
 
 **`sf.screen.waitFor(query, timeout, interval)`** *Version 2* [waits](#waiting) until an item that matches the query is in the active window, and gives it, or gives `nil` after `timeout` milliseconds: 5,000 if left out, at most 60,000. It looks every `interval` milliseconds: 250 if left out, at least 100.
 
@@ -656,7 +656,7 @@ These need the `screen` permission. They search the active window, and raise an 
 
 **`sf.screen.recognizeText()`** *Version 2* [recognizes text](#recognizing-text) on the whole screen.
 
-**`sf.app()`** gives `{ package, label, activity, window, meta }` for the app in front. `label` is the name of the app. `activity` is `nil` until SandFly has seen the app change window. `window` is the title of the active window. `meta` holds the meta-data in the manifest of the app with a true or false, number or text value, such as `sf.app().meta['com.example.flag']`. A script for all apps needs `screen` for it.
+**`sf.app()`** gives `{ package, label, activity, window, meta }` for the app in front. `label` is the name of the app. `activity` is `nil` until Karsa has seen the app change window. `window` is the title of the active window. `meta` holds the meta-data in the manifest of the app with a true or false, number or text value, such as `sf.app().meta['com.example.flag']`. A script for all apps needs `screen` for it.
 
 ```lua
 sf.run(function()
@@ -667,9 +667,9 @@ end)
 
 ### Recognizing text
 
-*Version 2.* `sf.screen.recognizeText()` and `item:recognizeText()` take a screenshot and recognize the text in it, on the device. SandFly uses the recognizer for the script of the speech language and the device languages: Latin, Chinese, Japanese, Korean, Devanagari, or Cyrillic once its model is downloaded in **Image and screen descriptions** > **Cyrillic text recognition**. They [wait](#waiting), need `screen` and Android 11 or later, and give `{ text, blocks }`. Each block is `{ text, bounds, lines }`, and each line `{ text, bounds }`, in screen pixels, so a script can tap a line with `sf.touch.tap`.
+*Version 2.* `sf.screen.recognizeText()` and `item:recognizeText()` take a screenshot and recognize the text in it, on the device. Karsa uses the recognizer for the script of the speech language and the device languages: Latin, Chinese, Japanese, Korean, Devanagari, or Cyrillic once its model is downloaded in **Image and screen descriptions** > **Cyrillic text recognition**. They [wait](#waiting), need `screen` and Android 11 or later, and give `{ text, blocks }`. Each block is `{ text, bounds, lines }`, and each line `{ text, bounds }`, in screen pixels, so a script can tap a line with `sf.touch.tap`.
 
-A script can recognize text twice at once. Android allows only a few screenshots a second, so SandFly tries again twice when Android refuses one, and raises an error after that. Recognition also raises an error when the item isn't on screen.
+A script can recognize text twice at once. Android allows only a few screenshots a second, so Karsa tries again twice when Android refuses one, and raises an error after that. Recognition also raises an error when the item isn't on screen.
 
 ```lua
 -- In a command: tap the first line that says Skip.
@@ -691,7 +691,7 @@ end
 
 ### Touch the screen
 
-Touching the screen needs Android 11 or later. Points are in screen pixels, 0 or more. While a touch of a script is under way, touches on the screen pass through to apps, so that SandFly doesn't take the touches of the script as gestures.
+Touching the screen needs Android 11 or later. Points are in screen pixels, 0 or more. While a touch of a script is under way, touches on the screen pass through to apps, so that Karsa doesn't take the touches of the script as gestures.
 
 *   `sf.touch.tap(x, y)` taps a point.
 *   `sf.touch.doubleTap(x, y)` taps a point twice.
@@ -707,14 +707,14 @@ sf.touch.gesture({
 })
 ```
 
-*Version 6.* `sf.touch.lock(ms)` locks touch for `ms` milliseconds, at most 10,000: touches and gestures of the user on the screen do nothing and don't reach the app, while `sf.touch` gestures of the script still go to the app. It gives a handle whose `release()` ends the lock, and `sf.touch.unlock()` ends a lock the script started. The lock also ends when the script unloads or raises an error, when the app it started in leaves the screen, and when the user presses both volume keys together or runs **Lock or unlock touch**. A new script lock, of this script or another, replaces the one before. Scripts can't lock touch on SandFly screens. Touch lock needs Android 13 or later and **Handle gestures in SandFly**; elsewhere, nothing is locked.
+*Version 6.* `sf.touch.lock(ms)` locks touch for `ms` milliseconds, at most 10,000: touches and gestures of the user on the screen do nothing and don't reach the app, while `sf.touch` gestures of the script still go to the app. It gives a handle whose `release()` ends the lock, and `sf.touch.unlock()` ends a lock the script started. The lock also ends when the script unloads or raises an error, when the app it started in leaves the screen, and when the user presses both volume keys together or runs **Lock or unlock touch**. A new script lock, of this script or another, replaces the one before. Scripts can't lock touch on Karsa screens. Touch lock needs Android 13 or later and **Handle gestures in Karsa**; elsewhere, nothing is locked.
 
 ### Type and press keys
 
 *   `sf.keys.type(text)` types up to 2,000 characters where the cursor is in the edit field with input focus, replacing any selection. Into a password field, or with no edit field, it types through Shizuku: line breaks and tabs become Enter and Tab presses, and other control characters are left out.
 *   `sf.keys.press(keys)` presses keys through Shizuku, one after another. `keys` is a list, or names separated by spaces: 1 to 100 Android key names with or without `KEYCODE_`, in any case, such as `'enter'`, `'tab'` or `'KEYCODE_MEDIA_PLAY_PAUSE'`, and `up`, `down`, `left`, `right`, `center`, `backspace`, `delete`, `esc`, `return`, `home`, `end`, `pageup`, `pagedown`, `playpause`, `next`, `previous`, `volumeup` and `volumedown`. `home` and `end` move the cursor to the start or end of the line; for the Home button, use `sf.system.home()`.
 
-Keys and typing through Shizuku need Shizuku running with SandFly allowed, set up in **Shizuku and root**. Otherwise they raise an error.
+Keys and typing through Shizuku need Shizuku running with Karsa allowed, set up in **Shizuku and root**. Otherwise they raise an error.
 
 ```lua
 sf.keys.type('Meeting at 3')
@@ -723,9 +723,9 @@ sf.keys.press('enter')
 
 ### Pass every key to the app
 
-*Version 3.* `sf.keys.passAll(on)` sends every key to Android and the app in front, as **Turn SandFly keyboard input on or off** does: the SandFly key and its shortcuts, browse mode keys, arrow key navigation, the review cursor, and the keys of scripts, this one too. Only the keys of **Turn SandFly keyboard input on or off** still work. `sf.keys.passAll()` or `sf.keys.passAll(true)` starts it, and `sf.keys.passAll(false)` stops it. Needs `input`.
+*Version 3.* `sf.keys.passAll(on)` sends every key to Android and the app in front, as **Turn Karsa keyboard input on or off** does: the Karsa key and its shortcuts, browse mode keys, arrow key navigation, the review cursor, and the keys of scripts, this one too. Only the keys of **Turn Karsa keyboard input on or off** still work. `sf.keys.passAll()` or `sf.keys.passAll(true)` starts it, and `sf.keys.passAll(false)` stops it. Needs `input`.
 
-It lasts while the script is loaded: a script with `apps` stops passing keys when its app leaves, and a script for all apps passes them in every app until it stops. Keys are never passed on SandFly screens or the lock screen. The keys of **Turn SandFly keyboard input on or off** stop it until the script calls `sf.keys.passAll` again. SandFly says nothing when a script starts or stops passing keys, so tell the user.
+It lasts while the script is loaded: a script with `apps` stops passing keys when its app leaves, and a script for all apps passes them in every app until it stops. Keys are never passed on Karsa screens or the lock screen. The keys of **Turn Karsa keyboard input on or off** stop it until the script calls `sf.keys.passAll` again. Karsa says nothing when a script starts or stops passing keys, so tell the user.
 
 ```lua
 -- A game that uses every key.
@@ -742,27 +742,27 @@ sf.message('Keys go to the game')
 
 ## Macros
 
-*Version 6.* **`sf.macros.run(file, values)`** runs the macro in a file of the script, such as `'macros/reply.json'`, as SandFly runs the macros of the user. The file is up to 1 MB, in the format of the macros in **Export to file**, and SandFly runs the first macro in it. See Macros in the [item files reference](reference/item-files.md#macros).
+*Version 6.* **`sf.macros.run(file, values)`** runs the macro in a file of the script, such as `'macros/reply.json'`, as Karsa runs the macros of the user. The file is up to 1 MB, in the format of the macros in **Export to file**, and Karsa runs the first macro in it. See Macros in the [item files reference](reference/item-files.md#macros).
 
 *   It stops the macro that is running, if any, and gives `true` at once. The steps run after the script carries on, so it can be called from any hook.
 *   `values` is a record of texts the steps use as `{name}`, such as `{ text = item.text }`: up to 200 names of letters, digits, `.`, `-` and `_`, up to 64 characters each, with values up to 10,000 characters. The macro also has the values that macros of the script kept with **Set value**, **Fetch link** and **Translate text**.
-*   It raises an error on SandFly screens, for a file that holds no macro, and for a macro that runs **Turn all scripts on or off** or **Turn SandFly keyboard input on or off**.
+*   It raises an error on Karsa screens, for a file that holds no macro, and for a macro that runs **Turn all scripts on or off** or **Turn Karsa keyboard input on or off**.
 
-The script needs the permissions of the steps: `screen` for steps and tests that read the screen or use `{item}`; `screen` and `actions` for steps that press, hold, focus or act on items; `actions` to tap a position, type text or press keys; `speech` to speak; `input` to run commands, with the permissions those commands need as for [`sf.commands.run`](#run-sandfly-commands); `system` to open apps, links, settings pages and the share sheet, set the volume, ringer mode or device controls, press media keys, set timers and alarms, call, message and open the camera; `clipboard` to copy text or use `{clipboard}`; `dialogs` to show a message; and `network` to fetch a link or translate text.
+The script needs the permissions of the steps: `screen` for steps and tests that read the screen or use `{item}`; `screen` and `actions` for steps that press, hold, focus or act on items; `actions` to tap a position, type text or press keys; `speech` to speak; `input` to run commands, with the permissions those commands need as for [`sf.commands.run`](#run-karsa-commands); `system` to open apps, links, settings pages and the share sheet, set the volume, ringer mode or device controls, press media keys, set timers and alarms, call, message and open the camera; `clipboard` to copy text or use `{clipboard}`; `dialogs` to show a message; and `network` to fetch a link or translate text.
 
 **`sf.macros.stop()`** stops a macro this script started.
 
 The script builder keeps the steps of each command and trigger in a file in `macros/`, and runs it with `sf.macros.run`.
 
-## Run SandFly commands
+## Run Karsa commands
 
-*Version 2.* A script can run any command that a gesture or keys can be assigned to in SandFly, such as moving to the next heading, reading from the top or changing the reading control.
+*Version 2.* A script can run any command that a gesture or keys can be assigned to in Karsa, such as moving to the next heading, reading from the top or changing the reading control.
 
-**`sf.commands.list()`** gives a list of the commands, `{ id, title, category }`, in the order of **Commands** in SandFly settings. It leaves out **Turn all scripts on or off**, **Turn SandFly keyboard input on or off**, **Open app** and app shortcut commands, and the commands of scripts.
+**`sf.commands.list()`** gives a list of the commands, `{ id, title, category }`, in the order of **Commands** in Karsa settings. It leaves out **Turn all scripts on or off**, **Turn Karsa keyboard input on or off**, **Open app** and app shortcut commands, and the commands of scripts.
 
-**`sf.commands.run(id)`** runs a command from the list, as its gesture would, and gives whether it ran. It raises an error for an id not in the list, and on SandFly screens. Needs `input`. These commands also need:
+**`sf.commands.run(id)`** runs a command from the list, as its gesture would, and gives whether it ran. It raises an error for an id not in the list, and on Karsa screens. Needs `input`. These commands also need:
 
-*   `system`: commands that pause or silence SandFly, turn spoken notifications on or off, act on the system (Back, Home, recent apps, previous app, notifications, quick settings, screenshots, lock screen, power menu, restart and power off, all apps, accessibility button), answer or end a call, change the volume, switch the keyboard, use the microphone (dictation, voice commands), turn magnification, the braille display, pass-through or direct touch on or off, and the SandFly Pro commands.
+*   `system`: commands that pause or silence Karsa, turn spoken notifications on or off, act on the system (Back, Home, recent apps, previous app, notifications, quick settings, screenshots, lock screen, power menu, restart and power off, all apps, accessibility button), answer or end a call, change the volume, switch the keyboard, use the microphone (dictation, voice commands), turn magnification, the braille display, pass-through or direct touch on or off, and the Karsa Pro commands.
 *   `clipboard`: commands that copy, cut, paste or add to the clipboard, copy text from the screen, the last utterance, the screen tree or item details, select the last spoken phrase, and open the clipboard or speech history.
 
 ```lua
@@ -826,7 +826,7 @@ settings = {
 | `default` | The value before the user changes it. If left out: `false` for a switch, the first option for a list, `''` for text, 0 for a number, `''` (no command) for a command setting. |
 | `options` | For a list, required: values, or `{ value, label }` records. For a command setting, the script's own choices, in the same form. |
 
-*Version 7.* A command setting lets the user choose a SandFly command in the list used to assign a command to a gesture or a volume key press, with its categories and its search. The list has the setting's own `options` first, then **Unassigned**, then the commands of [`sf.commands.list()`](#run-sandfly-commands). The value is the command's id, which [`sf.commands.run`](#run-sandfly-commands) takes, an option's value, or `''` for **Unassigned**, so an option's value can't be empty. `sf.commands.run` needs the `input` permission, and the permissions some commands need, such as `system`. A script handles its own options itself, as in this example:
+*Version 7.* A command setting lets the user choose a Karsa command in the list used to assign a command to a gesture or a volume key press, with its categories and its search. The list has the setting's own `options` first, then **Unassigned**, then the commands of [`sf.commands.list()`](#run-karsa-commands). The value is the command's id, which [`sf.commands.run`](#run-karsa-commands) takes, an option's value, or `''` for **Unassigned**, so an option's value can't be empty. `sf.commands.run` needs the `input` permission, and the permissions some commands need, such as `system`. A script handles its own options itself, as in this example:
 
 ```lua
 local command = sf.settings.get('onUnlock')
@@ -837,7 +837,7 @@ elseif command ~= '' then
 end
 ```
 
-A button has no value. Pressing it calls [`sf.onButton`](#hooks) with its key; while the script is off, SandFly shows "Turn the script on first".
+A button has no value. Pressing it calls [`sf.onButton`](#hooks) with its key; while the script is off, Karsa shows "Turn the script on first".
 
 *   **`sf.settings.get(key)`** gives the value of a setting. It raises an error for a key the manifest doesn't declare, or a button.
 *   **`sf.settings.all()`** gives a record of all values, by key.
@@ -870,7 +870,7 @@ A form is `{ title, items, onClose }`. `items` is a list of 1 to 50 items; `onCl
 | `edit` | `value`, `hint`, `number`, `password`, `multiline`, `onChange`. *Version 2:* `readOnly = true` holds text to read and select, not to change; `onSubmit` is called with the text when Done or Enter on the keyboard is pressed in a field of one line. |
 | `switch` | `value`, `onChange`. |
 | `list` | `items`, values or `{ value, label }`; `value`, the chosen value; `onChange`. One item can be chosen. |
-| `items` | *Version 2.* Rows to open, such as the notes of a notepad: `items`, up to 500 values or `{ value, label }`; `empty`, the text shown when there are none; and `actions`, names of actions on each row, in the SandFly **Actions** menu. `onSelect` is called with the value of a row when it is double-tapped, `onLongPress` when it is long-pressed, and `onAction` with the action and the value of the row. |
+| `items` | *Version 2.* Rows to open, such as the notes of a notepad: `items`, up to 500 values or `{ value, label }`; `empty`, the text shown when there are none; and `actions`, names of actions on each row, in the Karsa **Actions** menu. `onSelect` is called with the value of a row when it is double-tapped, `onLongPress` when it is long-pressed, and `onAction` with the action and the value of the row. |
 | `slider` | *Version 2.* `min`, `max` and `step`, 0, 100 and 1 if left out, up to 10,000 steps; `value`, `min` if left out; `onChange`. |
 | `button` | `onClick`; `close = true` closes the form after it. |
 
@@ -884,7 +884,7 @@ A form has these methods:
 *   `form:wait()` [waits](#waiting) until the form closes, and gives the values.
 *   `form:add(item, options)` *Version 2* adds an item at the end, or after the item with the id `options.after`, and gives its id.
 *   `form:remove(id)` *Version 2* removes an item.
-*   `form:focus(id)` *Version 2* moves SandFly focus to an item, or to the first row of an `items` list.
+*   `form:focus(id)` *Version 2* moves Karsa focus to an item, or to the first row of an `items` list.
 *   `form:setTitle(title)` *Version 2* changes the title.
 
 ```lua
@@ -918,7 +918,7 @@ These need the `system` permission.
 
 **`sf.system.apps()`** *Version 2* gives a list of the apps with a launcher icon, `{ package, label }`, by name.
 
-**`sf.system.shizuku()`** *Version 7* gives whether SandFly can run commands through Shizuku, without asking the user anything: `'ready'`, `'not running'` or `'not allowed'`. With **Use root instead of Shizuku** on, `'ready'` means that su gave SandFly root, and `'not allowed'` that it hasn't yet. The Google Play build without the SandFly add-on gives `'not running'`. A script can use what needs Shizuku, such as `sf.keys.press`, when it gives `'ready'`, and do the work another way otherwise.
+**`sf.system.shizuku()`** *Version 7* gives whether Karsa can run commands through Shizuku, without asking the user anything: `'ready'`, `'not running'` or `'not allowed'`. With **Use root instead of Shizuku** on, `'ready'` means that su gave Karsa root, and `'not allowed'` that it hasn't yet. The Google Play build without the Karsa add-on gives `'not running'`. A script can use what needs Shizuku, such as `sf.keys.press`, when it gives `'ready'`, and do the work another way otherwise.
 
 ```lua
 if sf.system.shizuku() == 'ready' then
@@ -934,7 +934,7 @@ end
 
 **`sf.system.openSettings(page, packageName)`** *Version 2* opens a page of Android settings: `settings` (the default), `wifi`, `bluetooth`, `mobileData`, `airplaneMode`, `nfc`, `location`, `sound`, `display`, `battery`, `batterySaver`, `accessibility`, `apps`, `defaultApps`, `notifications`, `doNotDisturb`, `dateTime`, `language`, `keyboard`, `storage`, `security`, `privacy`, `developer`, `about`, `castScreen` or `hotspot`, or, with a package name, `app` or `appNotifications` for one app. It gives whether the page opened.
 
-**`sf.system.startActivity(intent)`** and **`sf.system.sendBroadcast(intent)`** *Version 2* send an intent: `{ action, data, type, package, className, categories, extras }`. An intent needs `action` or `className`, and `className` needs `package`. `extras` holds text, numbers, `true` and `false`. A broadcast needs `package`. Neither can reach SandFly. `startActivity` gives whether an app opened it.
+**`sf.system.startActivity(intent)`** and **`sf.system.sendBroadcast(intent)`** *Version 2* send an intent: `{ action, data, type, package, className, categories, extras }`. An intent needs `action` or `className`, and `className` needs `package`. `extras` holds text, numbers, `true` and `false`. A broadcast needs `package`. Neither can reach Karsa. `startActivity` gives whether an app opened it.
 
 ```lua
 sf.system.startActivity({
@@ -948,11 +948,11 @@ sf.system.startActivity({
 
 *   **`sf.system.setTimer(seconds, label)`** starts a timer of 1 to 86,400 seconds in the clock app, without opening it where the app allows.
 *   **`sf.system.setAlarm(hour, minute, label)`** sets an alarm in the clock app, without opening it where the app allows.
-*   **`sf.system.call(number)`** calls a number, or opens the dialer with it when SandFly isn't allowed to make calls.
+*   **`sf.system.call(number)`** calls a number, or opens the dialer with it when Karsa isn't allowed to make calls.
 *   **`sf.system.message(number, text)`** opens the messaging app with a message to send.
 *   **`sf.system.camera(video)`** opens the camera, for a video when `video` is `true`.
 
-**`sf.resume()`** resumes SandFly when it is paused.
+**`sf.resume()`** resumes Karsa when it is paused.
 
 ## Network
 
@@ -980,13 +980,13 @@ end
 
 ### Translating text
 
-*Version 2.* **`sf.translate(text, options)`** [waits](#waiting), and gives `{ text, from, to }`, translated with the service chosen in **Translation** in SandFly settings. `options.from` and `options.to` are language tags such as `'fr'`. Without `from`, the service finds the language; without `to`, the text is translated into the language chosen there. It raises an error if the service isn't set up or fails. With on-device translation, it waits for the languages to download. Needs `network`.
+*Version 2.* **`sf.translate(text, options)`** [waits](#waiting), and gives `{ text, from, to }`, translated with the service chosen in **Translation** in Karsa settings. `options.from` and `options.to` are language tags such as `'fr'`. Without `from`, the service finds the language; without `to`, the text is translated into the language chosen there. It raises an error if the service isn't set up or fails. With on-device translation, it waits for the languages to download. Needs `network`.
 
 ## Device
 
 *Version 2.* Reading these needs no permission.
 
-*   **`sf.device.info()`** gives `{ manufacturer, model, androidVersion, sdk, sandflyVersion, screen }`, where `screen` is `{ width, height, density, orientation }` and `orientation` is `'portrait'` or `'landscape'`.
+*   **`sf.device.info()`** gives `{ manufacturer, model, androidVersion, sdk, karsaVersion, screen }`, where `screen` is `{ width, height, density, orientation }` and `orientation` is `'portrait'` or `'landscape'`.
 *   **`sf.device.battery()`** gives `{ level, charging, full, plugged }`. `level` is a percentage, and `plugged` is `'ac'`, `'usb'`, `'wireless'`, `'dock'` or `nil`.
 *   **`sf.device.network()`** gives `{ connected, wifi, cellular, ethernet, vpn, metered }`.
 *   **`sf.device.volume(stream)`** gives `{ level, min, max, muted }` for `'media'` (the default), `'ring'`, `'notification'`, `'alarm'`, `'call'`, `'system'` or `'accessibility'`.
@@ -1000,11 +1000,11 @@ These need the `system` permission:
 
 ### Device controls
 
-*Version 6.* These reach the controls of the SandFly quick settings panel by name: `wifi`, `bluetooth`, `mobileData`, `hotspot`, `airplaneMode`, `dataSaver`, `doNotDisturb`, `soundMode`, `flashlight`, `flashlightBrightness`, `location`, `autoRotate`, `batterySaver`, `darkTheme`, `nightLight`, `extraDim`, `colorInversion`, `colorCorrection`, `nfc`, `microphoneAccess`, `cameraAccess`, `brightness`, `adaptiveBrightness`, `screenTimeout`, `fontSize`, `displaySize`, and the volumes `mediaVolume`, `callVolume`, `ringVolume`, `notificationVolume`, `alarmVolume`, `accessibilityVolume` and `systemVolume`.
+*Version 6.* These reach the controls of the Karsa quick settings panel by name: `wifi`, `bluetooth`, `mobileData`, `hotspot`, `airplaneMode`, `dataSaver`, `doNotDisturb`, `soundMode`, `flashlight`, `flashlightBrightness`, `location`, `autoRotate`, `batterySaver`, `darkTheme`, `nightLight`, `extraDim`, `colorInversion`, `colorCorrection`, `nfc`, `microphoneAccess`, `cameraAccess`, `brightness`, `adaptiveBrightness`, `screenTimeout`, `fontSize`, `displaySize`, and the volumes `mediaVolume`, `callVolume`, `ringVolume`, `notificationVolume`, `alarmVolume`, `accessibilityVolume` and `systemVolume`.
 
 *   **`sf.device.controls()`** gives a list of the names of the controls this device has.
 *   **`sf.device.get(name)`** reads one: `true` or `false` for a switch, `{ value, min, max }` for a slider, `{ value, label, options }` for a choice, with `min` and `max` for a choice that also takes any number between them, or `nil` when the device doesn't have it or it can't be read.
-*   **`sf.device.set(name, value)`** [waits](#waiting) and changes one: a switch to `true`, `false`, `'on'`, `'off'` or `'toggle'`; a slider to a number, a percent of its range such as `'50%'`, or `'+1'` or `'-1'` steps; a choice to the value or label of an option, or `'next'`. It gives `true`, and raises an error with the reason when the control can't be changed, such as Wi-Fi without Shizuku, or a setting whose permission SandFly doesn't have, when the Android page for it opens. Needs `system`.
+*   **`sf.device.set(name, value)`** [waits](#waiting) and changes one: a switch to `true`, `false`, `'on'`, `'off'` or `'toggle'`; a slider to a number, a percent of its range such as `'50%'`, or `'+1'` or `'-1'` steps; a choice to the value or label of an option, or `'next'`. It gives `true`, and raises an error with the reason when the control can't be changed, such as Wi-Fi without Shizuku, or a setting whose permission Karsa doesn't have, when the Android page for it opens. Needs `system`.
 
 `fontSize` also takes any percent from 25 to 200, or to 130 before Android 14, such as `50` or `'50%'`, including sizes below the 85% that Android settings offer. `displaySize` is the display size as a percent of the default density, as the Android Display size setting changes it. It takes any percent from `min`, which keeps the smaller side of the screen under 600 dp, where apps change to their tablet layouts, to `max`, which keeps it at least 320 dp. Setting it needs Shizuku. Some apps change their layout at a smaller size, so rules that match an activity or the items of a list may stop matching.
 
@@ -1026,7 +1026,7 @@ Put a JSON file for each language in the `locales` folder of the zip, named by l
 }
 ```
 
-SandFly reads the file of the device language, and of the language without its region, with the more specific file winning. It translates the name and description of the script, the titles, summaries and option labels of settings, the labels, speech, states, hints and action titles of rules, and the titles of commands and navigation entries. In code:
+Karsa reads the file of the device language, and of the language without its region, with the more specific file winning. It translates the name and description of the script, the titles, summaries and option labels of settings, the labels, speech, states, hints and action titles of rules, and the titles of commands and navigation entries. In code:
 
 *   **`sf._(text, params)`** gives the translation of `text`, or `text`, with `{name}` placeholders filled from `params`.
 *   **`sf.ngettext(singular, plural, count, params)`** gives the plural form for `count` in the language, with `{count}` and the other placeholders filled. The translation is looked up by `singular`.
@@ -1048,7 +1048,7 @@ sf.speak(sf.ngettext('{count} message', '{count} messages', n)) -- '3 messages'
     *   `removeRepeats`: removes repeated parts. Parts are the pieces between commas.
     *   `removeParts`: removes the parts that contain `find` (or match it, with `regex = true`).
     *   `keepParts`: keeps the first `count` parts.
-    *   `say`, `before` and `after`: say `text` instead, before or after; `{text}` in it is what SandFly would say.
+    *   `say`, `before` and `after`: say `text` instead, before or after; `{text}` in it is what Karsa would say.
     *   `silence`: say nothing.
 
 ```lua
@@ -1070,7 +1070,7 @@ end)
 *   **`sf.sleep(ms)`** [waits](#waiting) for `ms` milliseconds.
 *   **`sf.run(fn, ...)`** runs a function as a task, so that it can wait.
 *   **`sf.clock()`** *Version 2* gives a count of milliseconds that only goes up, for timing. `os.time()` and `os.date()` give the date and time.
-*   **`sf.apiVersion`** is the script API version of this SandFly.
+*   **`sf.apiVersion`** is the script API version of this Karsa.
 *   **`sf.manifest()`** gives the manifest of the script.
 
 ### Lua and files
@@ -1085,20 +1085,20 @@ These are the names for `gesture` in commands and `sf.bind`.
 
 `swipeUp`, `swipeDown`, `swipeLeft`, `swipeRight`, `swipeUpThenDown`, `swipeDownThenUp`, `swipeLeftThenRight`, `swipeRightThenLeft`, `swipeUpThenLeft`, `swipeUpThenRight`, `swipeDownThenLeft`, `swipeDownThenRight`, `swipeLeftThenUp`, `swipeLeftThenDown`, `swipeRightThenUp`, `swipeRightThenDown`, `doubleTap`, `doubleTapAndHold`, `twoFingerTap`, `twoFingerDoubleTap`, `twoFingerTripleTap`, `twoFingerTapAndHold`, `twoFingerDoubleTapAndHold`, `twoFingerTripleTapAndHold`, `twoFingerSwipeUp`, `twoFingerSwipeDown`, `twoFingerSwipeLeft`, `twoFingerSwipeRight`, `twoFingerSwipeUpThenLeft`, `twoFingerSwipeUpThenRight`, `twoFingerSwipeDownThenLeft`, `twoFingerSwipeDownThenRight`, `twoFingerSwipeLeftThenUp`, `twoFingerSwipeLeftThenDown`, `twoFingerSwipeRightThenUp`, `twoFingerSwipeRightThenDown`, `twoFingerRotateClockwise`, `twoFingerRotateCounterclockwise`, `threeFingerTap`, `threeFingerDoubleTap`, `threeFingerTripleTap`, `threeFingerQuadrupleTap`, `threeFingerTapAndHold`, `threeFingerDoubleTapAndHold`, `threeFingerTripleTapAndHold`, `threeFingerSwipeUp`, `threeFingerSwipeDown`, `threeFingerSwipeLeft`, `threeFingerSwipeRight`, `fourFingerTap`, `fourFingerDoubleTap`, `fourFingerTripleTap`, `fourFingerDoubleTapAndHold`, `fourFingerSwipeUp`, `fourFingerSwipeDown`, `fourFingerSwipeLeft`, `fourFingerSwipeRight`, `fingerprintSwipeUp`, `fingerprintSwipeDown`, `fingerprintSwipeLeft` and `fingerprintSwipeRight`.
 
-SandFly gestures, which SandFly recognizes only while a command or a script uses them: `tripleTap`, `quadrupleTap`, `edgeSwipeUpFromBottom`, `edgeLongSwipeUpFromBottom`, `edgeSwipeDownFromTopLeft`, `edgeLongSwipeDownFromTopLeft`, `edgeSwipeDownFromTopRight`, `edgeLongSwipeDownFromTopRight`, `edgeSwipeRightFromLeftTop`, `edgeLongSwipeRightFromLeftTop`, `edgeSwipeRightFromLeftBottom`, `edgeLongSwipeRightFromLeftBottom`, `edgeSwipeLeftFromRightTop`, `edgeLongSwipeLeftFromRightTop`, `edgeSwipeLeftFromRightBottom`, `edgeLongSwipeLeftFromRightBottom`, `edgeSwipeUpAlongLeft`, `edgeSwipeDownAlongLeft`, `edgeSwipeUpAlongRight`, `edgeSwipeDownAlongRight`, `edgeSwipeLeftAlongTop`, `edgeSwipeRightAlongTop`, `edgeSwipeLeftAlongBottom`, `edgeSwipeRightAlongBottom`, `cornerTapTopLeft`, `cornerDoubleTapTopLeft`, `cornerTripleTapTopLeft`, `cornerDoubleTapAndHoldTopLeft`, `cornerTripleTapAndHoldTopLeft`, `cornerTapTopRight`, `cornerDoubleTapTopRight`, `cornerTripleTapTopRight`, `cornerDoubleTapAndHoldTopRight`, `cornerTripleTapAndHoldTopRight`, `cornerTapBottomLeft`, `cornerDoubleTapBottomLeft`, `cornerTripleTapBottomLeft`, `cornerDoubleTapAndHoldBottomLeft`, `cornerTripleTapAndHoldBottomLeft`, `cornerTapBottomRight`, `cornerDoubleTapBottomRight`, `cornerTripleTapBottomRight`, `cornerDoubleTapAndHoldBottomRight`, `cornerTripleTapAndHoldBottomRight`, `twoFingerTapThenSwipeUp`, `twoFingerTapThenSwipeDown`, `twoFingerTapThenSwipeLeft`, `twoFingerTapThenSwipeRight`, `twoFingerDoubleTapThenSwipeUp`, `twoFingerDoubleTapThenSwipeDown`, `twoFingerDoubleTapThenSwipeLeft`, `twoFingerDoubleTapThenSwipeRight`, `twoFingerTripleTapThenSwipeUp`, `twoFingerTripleTapThenSwipeDown`, `twoFingerTripleTapThenSwipeLeft`, `twoFingerTripleTapThenSwipeRight`, `threeFingerTapThenSwipeUp`, `threeFingerTapThenSwipeDown`, `threeFingerTapThenSwipeLeft`, `threeFingerTapThenSwipeRight`, `threeFingerDoubleTapThenSwipeUp`, `threeFingerDoubleTapThenSwipeDown`, `threeFingerDoubleTapThenSwipeLeft`, `threeFingerDoubleTapThenSwipeRight`, `threeFingerTripleTapThenSwipeUp`, `threeFingerTripleTapThenSwipeDown`, `threeFingerTripleTapThenSwipeLeft`, `threeFingerTripleTapThenSwipeRight`, `fourFingerTapThenSwipeUp`, `fourFingerTapThenSwipeDown`, `fourFingerTapThenSwipeLeft`, `fourFingerTapThenSwipeRight`, `fourFingerDoubleTapThenSwipeUp`, `fourFingerDoubleTapThenSwipeDown`, `fourFingerDoubleTapThenSwipeLeft`, `fourFingerDoubleTapThenSwipeRight`, `fourFingerTripleTapThenSwipeUp`, `fourFingerTripleTapThenSwipeDown`, `fourFingerTripleTapThenSwipeLeft`, `fourFingerTripleTapThenSwipeRight`, `twoFingerTapThenOneFingerSwipeUp`, `twoFingerTapThenOneFingerSwipeDown`, `twoFingerTapThenOneFingerSwipeLeft`, `twoFingerTapThenOneFingerSwipeRight`, `twoFingerDoubleTapThenOneFingerSwipeUp`, `twoFingerDoubleTapThenOneFingerSwipeDown`, `twoFingerDoubleTapThenOneFingerSwipeLeft`, `twoFingerDoubleTapThenOneFingerSwipeRight`, `twoFingerTripleTapThenOneFingerSwipeUp`, `twoFingerTripleTapThenOneFingerSwipeDown`, `twoFingerTripleTapThenOneFingerSwipeLeft`, `twoFingerTripleTapThenOneFingerSwipeRight`, `twoFingerPinch`, `twoFingerSpread`, `threeFingerPinch`, `threeFingerSpread`, `fourFingerPinch`, `fourFingerSpread`, `twoFingerScrub`, and the swipe-and-hold gestures `swipeUpAndHold`, `swipeDownAndHold`, `swipeLeftAndHold`, `swipeRightAndHold`, `swipeUpThenDownAndHold`, `swipeDownThenUpAndHold`, `swipeLeftThenRightAndHold`, `swipeRightThenLeftAndHold`, `swipeUpThenLeftAndHold`, `swipeUpThenRightAndHold`, `swipeDownThenLeftAndHold`, `swipeDownThenRightAndHold`, `swipeLeftThenUpAndHold`, `swipeLeftThenDownAndHold`, `swipeRightThenUpAndHold` and `swipeRightThenDownAndHold`, and the three-part swipes, named in the same way, such as `swipeRightThenUpThenRight` and `swipeUpThenDownThenUp`, and the two-stroke swipes, such as `swipeRightLiftSwipeUp`, `swipeDownLiftSwipeDown`, `swipeUpThenLeftLiftSwipeRight` and `swipeUpLiftSwipeRightThenDown`, which also need **Time between two-stroke swipes** set. Slides along an edge that is an edge menu go to the menu instead, and so do slides in from that edge while its menu goes across the screen, with **Slide in from the edge** on.
+Karsa gestures, which Karsa recognizes only while a command or a script uses them: `tripleTap`, `quadrupleTap`, `edgeSwipeUpFromBottom`, `edgeLongSwipeUpFromBottom`, `edgeSwipeDownFromTopLeft`, `edgeLongSwipeDownFromTopLeft`, `edgeSwipeDownFromTopRight`, `edgeLongSwipeDownFromTopRight`, `edgeSwipeRightFromLeftTop`, `edgeLongSwipeRightFromLeftTop`, `edgeSwipeRightFromLeftBottom`, `edgeLongSwipeRightFromLeftBottom`, `edgeSwipeLeftFromRightTop`, `edgeLongSwipeLeftFromRightTop`, `edgeSwipeLeftFromRightBottom`, `edgeLongSwipeLeftFromRightBottom`, `edgeSwipeUpAlongLeft`, `edgeSwipeDownAlongLeft`, `edgeSwipeUpAlongRight`, `edgeSwipeDownAlongRight`, `edgeSwipeLeftAlongTop`, `edgeSwipeRightAlongTop`, `edgeSwipeLeftAlongBottom`, `edgeSwipeRightAlongBottom`, `cornerTapTopLeft`, `cornerDoubleTapTopLeft`, `cornerTripleTapTopLeft`, `cornerDoubleTapAndHoldTopLeft`, `cornerTripleTapAndHoldTopLeft`, `cornerTapTopRight`, `cornerDoubleTapTopRight`, `cornerTripleTapTopRight`, `cornerDoubleTapAndHoldTopRight`, `cornerTripleTapAndHoldTopRight`, `cornerTapBottomLeft`, `cornerDoubleTapBottomLeft`, `cornerTripleTapBottomLeft`, `cornerDoubleTapAndHoldBottomLeft`, `cornerTripleTapAndHoldBottomLeft`, `cornerTapBottomRight`, `cornerDoubleTapBottomRight`, `cornerTripleTapBottomRight`, `cornerDoubleTapAndHoldBottomRight`, `cornerTripleTapAndHoldBottomRight`, `twoFingerTapThenSwipeUp`, `twoFingerTapThenSwipeDown`, `twoFingerTapThenSwipeLeft`, `twoFingerTapThenSwipeRight`, `twoFingerDoubleTapThenSwipeUp`, `twoFingerDoubleTapThenSwipeDown`, `twoFingerDoubleTapThenSwipeLeft`, `twoFingerDoubleTapThenSwipeRight`, `twoFingerTripleTapThenSwipeUp`, `twoFingerTripleTapThenSwipeDown`, `twoFingerTripleTapThenSwipeLeft`, `twoFingerTripleTapThenSwipeRight`, `threeFingerTapThenSwipeUp`, `threeFingerTapThenSwipeDown`, `threeFingerTapThenSwipeLeft`, `threeFingerTapThenSwipeRight`, `threeFingerDoubleTapThenSwipeUp`, `threeFingerDoubleTapThenSwipeDown`, `threeFingerDoubleTapThenSwipeLeft`, `threeFingerDoubleTapThenSwipeRight`, `threeFingerTripleTapThenSwipeUp`, `threeFingerTripleTapThenSwipeDown`, `threeFingerTripleTapThenSwipeLeft`, `threeFingerTripleTapThenSwipeRight`, `fourFingerTapThenSwipeUp`, `fourFingerTapThenSwipeDown`, `fourFingerTapThenSwipeLeft`, `fourFingerTapThenSwipeRight`, `fourFingerDoubleTapThenSwipeUp`, `fourFingerDoubleTapThenSwipeDown`, `fourFingerDoubleTapThenSwipeLeft`, `fourFingerDoubleTapThenSwipeRight`, `fourFingerTripleTapThenSwipeUp`, `fourFingerTripleTapThenSwipeDown`, `fourFingerTripleTapThenSwipeLeft`, `fourFingerTripleTapThenSwipeRight`, `twoFingerTapThenOneFingerSwipeUp`, `twoFingerTapThenOneFingerSwipeDown`, `twoFingerTapThenOneFingerSwipeLeft`, `twoFingerTapThenOneFingerSwipeRight`, `twoFingerDoubleTapThenOneFingerSwipeUp`, `twoFingerDoubleTapThenOneFingerSwipeDown`, `twoFingerDoubleTapThenOneFingerSwipeLeft`, `twoFingerDoubleTapThenOneFingerSwipeRight`, `twoFingerTripleTapThenOneFingerSwipeUp`, `twoFingerTripleTapThenOneFingerSwipeDown`, `twoFingerTripleTapThenOneFingerSwipeLeft`, `twoFingerTripleTapThenOneFingerSwipeRight`, `twoFingerPinch`, `twoFingerSpread`, `threeFingerPinch`, `threeFingerSpread`, `fourFingerPinch`, `fourFingerSpread`, `twoFingerScrub`, and the swipe-and-hold gestures `swipeUpAndHold`, `swipeDownAndHold`, `swipeLeftAndHold`, `swipeRightAndHold`, `swipeUpThenDownAndHold`, `swipeDownThenUpAndHold`, `swipeLeftThenRightAndHold`, `swipeRightThenLeftAndHold`, `swipeUpThenLeftAndHold`, `swipeUpThenRightAndHold`, `swipeDownThenLeftAndHold`, `swipeDownThenRightAndHold`, `swipeLeftThenUpAndHold`, `swipeLeftThenDownAndHold`, `swipeRightThenUpAndHold` and `swipeRightThenDownAndHold`, and the three-part swipes, named in the same way, such as `swipeRightThenUpThenRight` and `swipeUpThenDownThenUp`, and the two-stroke swipes, such as `swipeRightLiftSwipeUp`, `swipeDownLiftSwipeDown`, `swipeUpThenLeftLiftSwipeRight` and `swipeUpLiftSwipeRightThenDown`, which also need **Time between two-stroke swipes** set. Slides along an edge that is an edge menu go to the menu instead, and so do slides in from that edge while its menu goes across the screen, with **Slide in from the edge** on.
 
 ## Testing and debugging
 
 ### The log
 
-**Log**, on the page of the script, lists what the script wrote with `print` and `sf.log`, every error, and warnings from SandFly, newest first, with the time and level of each. It keeps the last 300 entries of each script, up to 4,000 characters each, from the time SandFly started. **Copy log** copies it, oldest first; **Clear log** empties it.
+**Log**, on the page of the script, lists what the script wrote with `print` and `sf.log`, every error, and warnings from Karsa, newest first, with the time and level of each. It keeps the last 300 entries of each script, up to 4,000 characters each, from the time Karsa started. **Copy log** copies it, oldest first; **Clear log** empties it.
 
-SandFly also writes to the log:
+Karsa also writes to the log:
 
 *   "Loaded for *package*" each time the script loads, at the debug level.
 *   A warning, once, for each hook, rule, action or assignment skipped for a missing permission, such as "onFocus needs the screen permission, so it is not used".
 *   A warning for each rule action whose item isn't found, and, once, for each speech hook that takes longer than the speech deadline.
-*   A warning when the API versions of the manifest don't fit this SandFly.
+*   A warning when the API versions of the manifest don't fit this Karsa.
 
 Log entries reach the Android system log, with the tag `BacktalkScript`, only at the level set in **Developer settings** > **Log output level**. They can hold what is on screen, so the log of the script always has them and the system log doesn't by default.
 
@@ -1106,9 +1106,9 @@ Log entries reach the Android system log, with the tag `BacktalkScript`, only at
 
 An error in a hook, command, timer or callback goes to the log with where it happened, such as `onFocus:` or `command unread:`, the message and a traceback. The script stays loaded, and other hooks keep running. An error while `main.lua` runs as the script loads starts with `Loading:`, and the script isn't loaded.
 
-The import refuses a script whose manifest SandFly can't read, and shows why, such as "The manifest needs author" or "Unknown rule fields: lable".
+The import refuses a script whose manifest Karsa can't read, and shows why, such as "The manifest needs author" or "Unknown rule fields: lable".
 
-SandFly turns a script off after 5 errors in a minute, or after it runs out of time 3 times in 5 minutes, says "*name* turned off after repeated errors. See its log in Scripts.", and writes "Turned off after repeated errors" to the log. It also turns off a script when one call holds up all scripts for more than 20 seconds, and starts the other scripts again. Turn the script on again on its page after fixing it.
+Karsa turns a script off after 5 errors in a minute, or after it runs out of time 3 times in 5 minutes, says "*name* turned off after repeated errors. See its log in Scripts.", and writes "Turned off after repeated errors" to the log. It also turns off a script when one call holds up all scripts for more than 20 seconds, and starts the other scripts again. Turn the script on again on its page after fixing it.
 
 ### Reload a script
 
@@ -1130,7 +1130,7 @@ SandFly turns a script off after 5 errors in a minute, or after it runs out of t
 *   A script has 2 seconds to load its main file, and 2 seconds for each call into it, such as a hook or a command. Speech hooks share 30 milliseconds. `onActions` has 250 milliseconds, and its actions reach the menu only if it answers within 50. Searching the screen counts toward that time, and a search stops when the time is up.
 *   A task that waits doesn't use its time while it waits; each part between waits has 2 seconds.
 *   A script can use 32 MB of memory. `string.rep` can make text up to 8 MB.
-*   SandFly checks the time and memory every 10,000 Lua instructions, and stops the call with an error that `pcall` can't catch. A single library call, such as a pattern match on long text with several `.-` or `.*`, runs to its end, so keep patterns simple on long text.
+*   Karsa checks the time and memory every 10,000 Lua instructions, and stops the call with an error that `pcall` can't catch. A single library call, such as a pattern match on long text with several `.-` or `.*`, runs to its end, so keep patterns simple on long text.
 *   A manifest can have up to 500 rules, 100 of them with `match`, 50 commands and 20 navigation entries. A rule can have up to 10 actions, an action up to 10 steps, and `read` up to 12 parts.
 *   A script can add 200 rules, have 100 timers, 8 requests, 8 dialogs and windows, and 2 text recognitions at once, and keep 524,288 characters in storage.
 *   Text for speech and dialogs is cut at 20,000 characters, braille text at 1,000, log messages at 4,000, and texts for `sf.text` at 10,000. Keys in `sf.storage` are 1 to 200 characters; keys of settings and ids of commands up to 64.
@@ -1148,26 +1148,26 @@ To share a script, put the `.lua` or `.zip` file in a public repository on GitHu
 
 A source lists up to 200 `.lua` and `.zip` files directly in that folder. A user can also install a script from an `https` link to the file.
 
-SandFly checks installed scripts for a newer `version` once a day, in the source the script was installed from and by the same file name. A script installed without a known source is found by a file named after its `id`, such as `my-script.lua`. With **Update scripts automatically** on, SandFly installs a newer version without asking when it has the same `author`, needs no new permissions, fits the API version of this SandFly, and comes from the source of the script. Other newer versions are listed under **Updates** on the **Scripts** screen, and install after the install dialog, which lists new permissions and warns when the author changed.
+Karsa checks installed scripts for a newer `version` once a day, in the source the script was installed from and by the same file name. A script installed without a known source is found by a file named after its `id`, such as `my-script.lua`. With **Update scripts automatically** on, Karsa installs a newer version without asking when it has the same `author`, needs no new permissions, fits the API version of this Karsa, and comes from the source of the script. Other newer versions are listed under **Updates** on the **Scripts** screen, and install after the install dialog, which lists new permissions and warns when the author changed.
 
-SandFly signs the scripts in its own repository, [aaron-gh/sandfly-scripts](https://github.com/aaron-gh/sandfly-scripts). The signature is the last line of `main.lua`, starting with `-- SandFly signature:`, and covers every file of the script. The install dialog shows **Signed by SandFly.** for a signed script, that the signature doesn't match for a signed script changed after signing, and **Not signed by SandFly.** for other scripts. A newer version from the SandFly repository installs without asking only if SandFly signed it.
+Karsa signs the scripts in its own repository, [aaron-gh/karsa-scripts](https://github.com/starkrush123/karsa-scripts). The signature is the last line of `main.lua`, starting with `-- Karsa signature:`, and covers every file of the script. The install dialog shows **Signed by Karsa.** for a signed script, that the signature doesn't match for a signed script changed after signing, and **Not signed by Karsa.** for other scripts. A newer version from the Karsa repository installs without asking only if Karsa signed it.
 
 ## The script builder
 
-**Scripts** > **New script** makes a script without code, with apps, rules, reading controls, commands, triggers, speech changes, settings and Lua code. The [Scripts and custom labels](user-guide/en/20-scripts.md) chapter of the SandFly User Guide describes it, in **Build a script**. For script writers:
+**Scripts** > **New script** makes a script without code, with apps, rules, reading controls, commands, triggers, speech changes, settings and Lua code. The [Scripts and custom labels](user-guide/en/20-scripts.md) chapter of the Karsa User Guide describes it, in **Build a script**. For script writers:
 
 *   A built script is an ordinary script. The builder writes `main.lua` with the manifest, a line of Lua for each command, trigger and speech change, and the text of **Code** > **Lua code** at the end. It keeps the steps of each command and trigger in a file in `macros/`, run with [`sf.macros.run`](#macros).
 *   The builder adds the permissions its parts need to the manifest. **Code** > **Extra permissions** adds others, such as `java`. Lua code is checked for syntax errors before it is saved.
-*   A change that makes a manifest SandFly refuses, such as rules in a script loaded on demand, isn't saved, and SandFly shows why.
+*   A change that makes a manifest Karsa refuses, such as rules in a script loaded on demand, isn't saved, and Karsa shows why.
 *   **Copy to script builder**, on the page of a script not made in the builder, makes a built copy, with its manifest as parts of the builder, its code as Lua code, and its other files.
 *   **Export script** saves a built script as a `.zip` file, which **Import script** installs, still editable in the builder.
-*   **Build a script with SandFly Pro** and **Change with SandFly Pro** write a built script from a description. Until the user selects **Accept**, the script runs without the `network` and `java` permissions.
+*   **Build a script with Karsa Pro** and **Change with Karsa Pro** write a built script from a description. Until the user selects **Accept**, the script runs without the `network` and `java` permissions.
 
 ## Example scripts
 
 The examples are in [docs/scripting/examples](scripting/examples):
 
-*   [example-plugin.lua](scripting/examples/example-plugin.lua): says the name of each app you switch to, and counts how often each app opens. It shows `onAppEnter`, `sf.storage` and switch settings. It comes with SandFly: **Scripts** > **Add the example script** installs it.
-*   [notepad.lua](scripting/examples/notepad.lua): a notepad in SandFly windows, opened from the SandFly menu or with the SandFly modifier and N. It shows `sf.ui.window`, `items` lists with actions, `sf.ui.confirm` over a window, and storage.
+*   [example-plugin.lua](scripting/examples/example-plugin.lua): says the name of each app you switch to, and counts how often each app opens. It shows `onAppEnter`, `sf.storage` and switch settings. It comes with Karsa: **Scripts** > **Add the example script** installs it.
+*   [notepad.lua](scripting/examples/notepad.lua): a notepad in Karsa windows, opened from the Karsa menu or with the Karsa modifier and N. It shows `sf.ui.window`, `items` lists with actions, `sf.ui.confirm` over a window, and storage.
 *   [wikipedia-search.lua](scripting/examples/wikipedia-search.lua): searches Wikipedia and opens the chosen article. It shows a script loaded on demand, `sf.ui.prompt`, `sf.fetch` with JSON, `sf.ui.choose` and `sf.system.openUrl`.
 *   [talking-clock.lua](scripting/examples/talking-clock.lua): says the time every hour or half hour, and on a command. It shows `keepLoaded`, list settings, `onSettingChange` and timers.

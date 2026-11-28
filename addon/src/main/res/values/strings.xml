@@ -8,9 +8,9 @@
     <string name="addon_shizuku_denied">Shizuku: add-on denied. Allow it in the Shizuku app.</string>
     <string name="addon_shizuku_allowed">Shizuku: add-on allowed</string>
     <string name="addon_allow">Allow in Shizuku</string>
-    <string name="addon_sandfly_missing">Karsa: not installed</string>
-    <string name="addon_sandfly_other_key">Karsa: signed with a different key. The add-on doesn\'t work with this Karsa.</string>
-    <string name="addon_sandfly_ready">Karsa: installed</string>
+    <string name="addon_karsa_missing">Karsa: not installed</string>
+    <string name="addon_karsa_other_key">Karsa: signed with a different key. The add-on doesn\'t work with this Karsa.</string>
+    <string name="addon_karsa_ready">Karsa: installed</string>
     <string name="addon_check_updates">Check for updates</string>
     <string name="addon_checking">Checking for updates</string>
     <string name="addon_up_to_date">Up to date</string>

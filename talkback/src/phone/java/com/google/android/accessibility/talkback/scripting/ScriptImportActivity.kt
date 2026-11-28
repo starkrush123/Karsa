@@ -51,7 +51,7 @@ class ScriptImportActivity : Activity() {
       return
     }
     // A link another app sent is downloaded only once the user agrees: any app can send one,
-    // without the user choosing SandFly to share it with.
+    // without the user choosing Karsa to share it with.
     if (source is Source.FromLink) {
       AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
         .setTitle(R.string.script_import)

@@ -24,52 +24,52 @@ import com.google.android.accessibility.utils.SharedPreferencesUtils
  * The keys a keyboard phone keymap can be pressed with: Sym first, then keys that leave Sym to the
  * keyboard where the phone has them.
  */
-private val KEYBOARD_PHONE_SANDFLY_KEYS =
+private val KEYBOARD_PHONE_KARSA_KEYS =
   listOf(
-    SandFlyKey.SYM,
-    SandFlyKey.CTRL,
-    SandFlyKey.RIGHT_SHIFT,
-    SandFlyKey.FUNCTION,
-    SandFlyKey.RIGHT_ALT,
-    SandFlyKey.ALT,
-    SandFlyKey.META,
+    KarsaKey.SYM,
+    KarsaKey.CTRL,
+    KarsaKey.RIGHT_SHIFT,
+    KarsaKey.FUNCTION,
+    KarsaKey.RIGHT_ALT,
+    KarsaKey.ALT,
+    KarsaKey.META,
   )
 
-/** A set of default keyboard shortcuts, with the SandFly keys it can be used with. */
+/** A set of default keyboard shortcuts, with the Karsa keys it can be used with. */
 enum class Keymap(
   @StringRes val valueRes: Int,
   @StringRes val nameRes: Int,
   /** Where the keymap's shortcuts are saved. */
   val persisterPrefix: String,
-  /** Where the keymap's SandFly key is saved. */
-  val sandFlyKeyPref: String,
+  /** Where the keymap's Karsa key is saved. */
+  val karsaKeyPref: String,
   /**
-   * The keys that can be its SandFly key, its own first, which its defaults are written for. Only
+   * The keys that can be its Karsa key, its own first, which its defaults are written for. Only
    * keys that keep every default shortcut are offered.
    */
-  val sandFlyKeys: List<SandFlyKey>,
-  /** Default shortcuts, or null for SandFly's own, which NewKeyComboModel has. */
+  val karsaKeys: List<KarsaKey>,
+  /** Default shortcuts, or null for Karsa's own, which NewKeyComboModel has. */
   val defaults: KeymapDefaults?,
-  /** Whether SandFly key + R or O starts a shortcut of two keys one after the other. */
+  /** Whether Karsa key + R or O starts a shortcut of two keys one after the other. */
   val usesSequences: Boolean,
   /**
-   * Whether its shortcuts without the SandFly key, such as the arrow keys, work outside browse mode
+   * Whether its shortcuts without the Karsa key, such as the arrow keys, work outside browse mode
    * and text fields being edited, as a computer screen reader's do.
    */
   val arrowsNavigate: Boolean = false,
   /**
    * Whether it is for keyboards without Ctrl, Meta or arrow keys: its shortcuts are single keys,
-   * which work outside text fields being edited, and the SandFly key with one of them does the same
-   * anywhere. Shortcuts can be recorded without the SandFly key.
+   * which work outside text fields being edited, and the Karsa key with one of them does the same
+   * anywhere. Shortcuts can be recorded without the Karsa key.
    */
   val plainKeys: Boolean = false,
 ) {
-  SANDFLY(
+  KARSA(
     R.string.new_keymap_entry_value,
     R.string.value_new_keymap,
     NewKeyComboModel.PREF_KEY_PREFIX,
     "pref_new_keymap_trigger_modifier",
-    listOf(SandFlyKey.META, SandFlyKey.INSERT, SandFlyKey.NUMPAD_INSERT),
+    listOf(KarsaKey.META, KarsaKey.INSERT, KarsaKey.NUMPAD_INSERT),
     defaults = null,
     usesSequences = true,
   ),
@@ -79,7 +79,7 @@ enum class Keymap(
     "voiceover_key_combo_model",
     "pref_voiceover_keymap_trigger_modifier",
     // VoiceOver's own VO key, or Insert.
-    listOf(SandFlyKey.CTRL_ALT, SandFlyKey.INSERT, SandFlyKey.NUMPAD_INSERT),
+    listOf(KarsaKey.CTRL_ALT, KarsaKey.INSERT, KarsaKey.NUMPAD_INSERT),
     VoiceOverKeymap,
     usesSequences = true,
   ),
@@ -88,7 +88,7 @@ enum class Keymap(
     R.string.value_nvda_keymap,
     "nvda_key_combo_model",
     "pref_nvda_keymap_trigger_modifier",
-    listOf(SandFlyKey.INSERT, SandFlyKey.NUMPAD_INSERT, SandFlyKey.META),
+    listOf(KarsaKey.INSERT, KarsaKey.NUMPAD_INSERT, KarsaKey.META),
     NvdaKeymap,
     usesSequences = false,
     arrowsNavigate = true,
@@ -98,7 +98,7 @@ enum class Keymap(
     R.string.value_jaws_keymap,
     "jaws_key_combo_model",
     "pref_jaws_keymap_trigger_modifier",
-    listOf(SandFlyKey.INSERT, SandFlyKey.NUMPAD_INSERT, SandFlyKey.META),
+    listOf(KarsaKey.INSERT, KarsaKey.NUMPAD_INSERT, KarsaKey.META),
     JawsKeymap,
     usesSequences = false,
     arrowsNavigate = true,
@@ -108,7 +108,7 @@ enum class Keymap(
     R.string.value_orca_keymap,
     "orca_key_combo_model",
     "pref_orca_keymap_trigger_modifier",
-    listOf(SandFlyKey.INSERT, SandFlyKey.NUMPAD_INSERT, SandFlyKey.META, SandFlyKey.ALT),
+    listOf(KarsaKey.INSERT, KarsaKey.NUMPAD_INSERT, KarsaKey.META, KarsaKey.ALT),
     OrcaKeymap,
     usesSequences = false,
     arrowsNavigate = true,
@@ -118,7 +118,7 @@ enum class Keymap(
     R.string.value_keyboard_phone_keymap,
     "keyboard_phone_key_combo_model",
     "pref_keyboard_phone_keymap_trigger_modifier",
-    KEYBOARD_PHONE_SANDFLY_KEYS,
+    KEYBOARD_PHONE_KARSA_KEYS,
     KeyboardPhoneKeymap,
     usesSequences = false,
     arrowsNavigate = true,
@@ -129,7 +129,7 @@ enum class Keymap(
     R.string.value_keyboard_phone_single_key_keymap,
     "keyboard_phone_single_key_combo_model",
     "pref_keyboard_phone_single_keymap_trigger_modifier",
-    KEYBOARD_PHONE_SANDFLY_KEYS,
+    KEYBOARD_PHONE_KARSA_KEYS,
     KeyboardPhoneSingleKeyKeymap,
     usesSequences = false,
     arrowsNavigate = true,
@@ -140,44 +140,44 @@ enum class Keymap(
     R.string.value_blackberry_keymap,
     "blackberry_key_combo_model",
     "pref_blackberry_keymap_trigger_modifier",
-    KEYBOARD_PHONE_SANDFLY_KEYS,
+    KEYBOARD_PHONE_KARSA_KEYS,
     BlackBerryKeymap,
     usesSequences = false,
     arrowsNavigate = true,
     plainKeys = true,
   );
 
-  /** The SandFly key its defaults are written for. */
-  val nativeKey: SandFlyKey
-    get() = sandFlyKeys[0]
+  /** The Karsa key its defaults are written for. */
+  val nativeKey: KarsaKey
+    get() = karsaKeys[0]
 
   /**
-   * The SandFly key the user chose for this keymap, or its own: for the keyboard phone keymap, the
+   * The Karsa key the user chose for this keymap, or its own: for the keyboard phone keymap, the
    * key that the phone's keyboard has.
    */
-  fun sandFlyKey(context: Context): SandFlyKey =
-    SandFlyKey.fromValue(
+  fun karsaKey(context: Context): KarsaKey =
+    KarsaKey.fromValue(
         context,
-        SharedPreferencesUtils.getSharedPreferences(context).getString(sandFlyKeyPref, null),
+        SharedPreferencesUtils.getSharedPreferences(context).getString(karsaKeyPref, null),
       )
-      ?.takeIf { it in sandFlyKeys } ?: defaultSandFlyKey(context)
+      ?.takeIf { it in karsaKeys } ?: defaultKarsaKey(context)
 
-  private fun defaultSandFlyKey(context: Context): SandFlyKey =
-    if (plainKeys) KeyboardPhones.sandFlyKey(context) else nativeKey
+  private fun defaultKarsaKey(context: Context): KarsaKey =
+    if (plainKeys) KeyboardPhones.karsaKey(context) else nativeKey
 
-  /** Where shortcuts are saved with [sandFlyKey], so each SandFly key keeps its own changes. */
-  fun persisterPrefix(sandFlyKey: SandFlyKey): String =
-    if (sandFlyKey == nativeKey) persisterPrefix
-    else persisterPrefix + "_" + sandFlyKey.name.lowercase()
+  /** Where shortcuts are saved with [karsaKey], so each Karsa key keeps its own changes. */
+  fun persisterPrefix(karsaKey: KarsaKey): String =
+    if (karsaKey == nativeKey) persisterPrefix
+    else persisterPrefix + "_" + karsaKey.name.lowercase()
 
   companion object {
-    /** The keymap saved as [value]; the old classic keymap is the SandFly keymap. */
+    /** The keymap saved as [value]; the old classic keymap is the Karsa keymap. */
     @JvmStatic
     fun of(context: Context, value: String?): Keymap =
-      entries.firstOrNull { context.getString(it.valueRes) == value } ?: SANDFLY
+      entries.firstOrNull { context.getString(it.valueRes) == value } ?: KARSA
 
     /** The keymap used until one is chosen: the keyboard phone keymap on keyboard phones. */
     @JvmStatic
-    fun defaultKeymap(): Keymap = if (KeyboardPhones.isKeyboardPhone()) KEYBOARD_PHONE else SANDFLY
+    fun defaultKeymap(): Keymap = if (KeyboardPhones.isKeyboardPhone()) KEYBOARD_PHONE else KARSA
   }
 }

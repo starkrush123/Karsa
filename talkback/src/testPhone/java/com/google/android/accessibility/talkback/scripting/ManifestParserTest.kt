@@ -55,7 +55,7 @@ class ManifestParserTest {
     val later =
       """{"id":"s","name":"n","author":"a","minApiVersion":${ScriptManifest.API_VERSION + 1},""" +
         """"testedApiVersion":${ScriptManifest.API_VERSION + 1}}"""
-    assertEquals(ApiCompatibility.SANDFLY_TOO_OLD, ScriptManifest.parse(later).compatibility)
+    assertEquals(ApiCompatibility.KARSA_TOO_OLD, ScriptManifest.parse(later).compatibility)
   }
 
   @Test

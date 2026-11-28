@@ -137,7 +137,7 @@ class TutorialLessonsTest {
   @Test
   fun typingAcceptsTheWordInAnyCase() {
     val step = step("typing", 1)
-    val word = context.getString(R.string.sandfly_tutorial_typing_word)
+    val word = context.getString(R.string.karsa_tutorial_typing_word)
     assertNotNull(
       step.check(TutorialInput.TextChanged(Targets.NAME, word.uppercase() + " "), FakeContext(context))
     )

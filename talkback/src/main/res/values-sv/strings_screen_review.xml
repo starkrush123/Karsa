@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Granska slutet av raden</string>
     <string name="keycombo_menu_review_click">Klicka vid granskningsmarkören</string>
     <string name="keycombo_menu_review_long_click">Långt klick vid granskningsmarkören</string>
-    <string name="keycombo_menu_review_move_to_focus">Flytta granskningsmarkören till SandFly-fokus</string>
-    <string name="keycombo_menu_focus_review_cursor">Flytta SandFly-fokus till granskningsmarkören</string>
+    <string name="keycombo_menu_review_move_to_focus">Flytta granskningsmarkören till Karsa-fokus</string>
+    <string name="keycombo_menu_focus_review_cursor">Flytta Karsa-fokus till granskningsmarkören</string>
     <string name="keycombo_menu_review_cursor_on">Aktivera granskningsmarkören</string>
     <string name="keycombo_menu_review_cursor_off">Inaktivera granskningsmarkören</string>
     <string name="keycombo_menu_recognize_screen_text">Känn igen text på skärmen</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">Inget nästa objekt</string>
     <string name="object_navigation_no_previous">Inget föregående objekt</string>
     <string name="no_focusable_item">Inget fokuserbart objekt</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">Skicka tangenter utan SandFly-tangenten till den här appen</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Skicka tangenter utan Karsa-tangenten till den här appen</string>
     <string name="pass_keys_to_app_on">Skickar tangenter till %1$s</string>
     <string name="pass_keys_to_app_off">Skickar inte tangenter till %1$s</string>
     <plurals name="object_navigation_group">
         <item quantity="one">Grupp, %d objekt</item>
         <item quantity="other">Grupp, %d objekt</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">Slå på eller av SandFly-tangentbordsinmatning</string>
-    <string name="keyboard_input_off">SandFly-tangentbordsinmatning av</string>
-    <string name="keyboard_input_on">SandFly-tangentbordsinmatning på</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Slå på eller av Karsa-tangentbordsinmatning</string>
+    <string name="keyboard_input_off">Karsa-tangentbordsinmatning av</string>
+    <string name="keyboard_input_on">Karsa-tangentbordsinmatning på</string>
 </resources>

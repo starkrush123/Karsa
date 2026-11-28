@@ -1,6 +1,6 @@
-# Pliki pojedynczych elementów SandFly
+# Pliki pojedynczych elementów Karsa
 
-Plik pojedynczych elementów może zawierać makra, profile gestów, mapy klawiszy, gesty i skróty klawiszowe w aplikacjach, profile ustawień, wpisy słowników, własne znaki brajlowskie i własne polecenia głosowe. Możesz go wyeksportować, udostępnić, edytować lub napisać od początku. Możesz też wygenerować go za pomocą czatu AI. Gotowy plik zaimportujesz na dowolnym telefonie z SandFly.
+Plik pojedynczych elementów może zawierać makra, profile gestów, mapy klawiszy, gesty i skróty klawiszowe w aplikacjach, profile ustawień, wpisy słowników, własne znaki brajlowskie i własne polecenia głosowe. Możesz go wyeksportować, udostępnić, edytować lub napisać od początku. Możesz też wygenerować go za pomocą czatu AI. Gotowy plik zaimportujesz na dowolnym telefonie z Karsa.
 
 Taki plik zawiera tylko elementy, które w nim zapisano. Wszystkie ustawienia zapiszesz przez **Kopia zapasowa i przywracanie** > **Eksportuj ustawienia**.
 
@@ -24,17 +24,17 @@ Na każdym z poniższych ekranów znajdziesz **Eksportuj do pliku** i **Importuj
 
 Przycisk **Importuj z pliku** na każdym z tych ekranów wczytuje wszystkie pozycje z pliku. Nowa pozycja zastępuje pozycję tego samego rodzaju o tej samej nazwie, niezależnie od wielkości liter. Gdy importujesz słownik, liczy się szukany tekst i aplikacja. Dla znaków brajlowskich liczą się tekst i tabela, a dla poleceń głosowych fraza. Pozostałe pozycje pozostają bez zmian.
 
-Po imporcie SandFly wyświetla listę pominiętych pozycji. Mogą to być nieznane polecenia, gesty, klawisze lub ustawienia, wpisy bez nazwy i odrzucone wyrażenia regularne.
+Po imporcie Karsa wyświetla listę pominiętych pozycji. Mogą to być nieznane polecenia, gesty, klawisze lub ustawienia, wpisy bez nazwy i odrzucone wyrażenia regularne.
 
 **Kopia zapasowa i przywracanie** > **Opis formatu pliku eksportu** zapisuje opis wraz z gestami, poleceniami i ustawieniami dostępnymi na urządzeniu oraz ich aktualnymi wartościami. Jeśli chcesz przygotować plik za pomocą czatu AI, dołącz ten opis i podaj, jakie pozycje mają powstać.
 
 ## Struktura pliku {#the-file}
 
-Plik jest obiektem JSON. Pole `format` przyjmuje `"sandfly-items"`, a `version` wartość `1`. Każdy rodzaj ma własną listę. Listy możesz pominąć lub podać w dowolnej kolejności.
+Plik jest obiektem JSON. Pole `format` przyjmuje `"karsa-items"`, a `version` wartość `1`. Każdy rodzaj ma własną listę. Listy możesz pominąć lub podać w dowolnej kolejności.
 
 ```json
 {
-  "format": "sandfly-items",
+  "format": "karsa-items",
   "version": 1,
   "macros": [],
   "gestureProfiles": [],
@@ -49,7 +49,7 @@ Plik jest obiektem JSON. Pole `format` przyjmuje `"sandfly-items"`, a `version` 
 }
 ```
 
-SandFly ignoruje tekst przed pierwszym `{` i po ostatnim `}`. Możesz więc zapisać również odpowiedź czatu z otoczką bloku kodu. Dozwolone są komentarze zaczynające się od `//` lub `#`. Limit to 2 MB na plik i 1000 pozycji na listę.
+Karsa ignoruje tekst przed pierwszym `{` i po ostatnim `}`. Możesz więc zapisać również odpowiedź czatu z otoczką bloku kodu. Dozwolone są komentarze zaczynające się od `//` lub `#`. Limit to 2 MB na plik i 1000 pozycji na listę.
 
 ## Polecenia {#commands}
 
@@ -65,13 +65,13 @@ Zapisz gest za pomocą jego klucza. Na przykład `"pref_shortcut_up"` oznacza ge
 
 ## Skróty klawiszowe {#keyboard-shortcuts}
 
-Połącz nazwy klawiszy znakiem `+`, na przykład `"SandFly+Shift+Right"` lub `"Ctrl+Alt+H"`. `SandFly` oznacza klawisz z bieżącej mapy. Modyfikatory to `Shift`, `Ctrl`, `Alt`, `Meta`, `Sym` i `Fn`.
+Połącz nazwy klawiszy znakiem `+`, na przykład `"Karsa+Shift+Right"` lub `"Ctrl+Alt+H"`. `Karsa` oznacza klawisz z bieżącej mapy. Modyfikatory to `Shift`, `Ctrl`, `Alt`, `Meta`, `Sym` i `Fn`.
 
 Możesz podać literę, cyfrę lub nazwę. Przykłady to `Left`, `Right`, `Up`, `Down`, `Enter`, `Space`, `Backspace`, `Delete`, `Escape`, `Tab`, `PageUp`, `PageDown`, `Home`, `End`, `Insert`, `Menu`, `Grave`, `Minus`, `Equals`, `LeftBracket`, `RightBracket`, `Backslash`, `Semicolon`, `Apostrophe`, `Comma`, `Period` i `Slash`. Działa też nazwa Androida bez prefiksu `KEYCODE_`, na przykład `F5` lub `Numpad_5`. Wielkość liter nie ma znaczenia.
 
-Przecinek rozdziela części skrótu sekwencyjnego, na przykład `"SandFly+O, H"`. `"SandFly twice"` oznacza dwa naciśnięcia klawisza SandFly.
+Przecinek rozdziela części skrótu sekwencyjnego, na przykład `"Karsa+O, H"`. `"Karsa twice"` oznacza dwa naciśnięcia klawisza Karsa.
 
-Mapa telefonu z klawiaturą obsługuje dodatkowe zapisy. Dopisek `alone` oznacza naciśnięcie samych modyfikatorów, na przykład `"SandFly alone"` albo `"SandFly+Shift alone"`. Dopisek `twice` oznacza dwa naciśnięcia z rzędu, na przykład `"Enter twice"` albo `"Alt alone twice"`. Dopisek `held` oznacza przytrzymanie. Możesz go użyć z samymi modyfikatorami, na przykład `"Alt+Shift held"`, lub z innym klawiszem, na przykład `"K held"`. Poza wpisywaniem krótki nacisk klawisza z przypisaniem `held` nadal wykonuje jego zwykły skrót.
+Mapa telefonu z klawiaturą obsługuje dodatkowe zapisy. Dopisek `alone` oznacza naciśnięcie samych modyfikatorów, na przykład `"Karsa alone"` albo `"Karsa+Shift alone"`. Dopisek `twice` oznacza dwa naciśnięcia z rzędu, na przykład `"Enter twice"` albo `"Alt alone twice"`. Dopisek `held` oznacza przytrzymanie. Możesz go użyć z samymi modyfikatorami, na przykład `"Alt+Shift held"`, lub z innym klawiszem, na przykład `"K held"`. Poza wpisywaniem krótki nacisk klawisza z przypisaniem `held` nadal wykonuje jego zwykły skrót.
 
 ## Makra {#macros}
 
@@ -89,7 +89,7 @@ Mapa telefonu z klawiaturą obsługuje dodatkowe zapisy. Dopisek `alone` oznacza
 }
 ```
 
-`id` jest opcjonalne. Inne pozycje mogą się nim posłużyć. `condition` jest opcjonalne. Bez warunku makro może uruchomić się za każdym razem. Opcjonalne `app` ogranicza je do pakietu, na przykład `"com.whatsapp"`. Bez `app` makro działa we wszystkich aplikacjach. Jeśli pole `app` pominięto, ale `condition` zawiera test `app` bez zaprzeczenia i nie ma w nim `"or"`, SandFly ustawi pakiet zgodnie z tym testem.
+`id` jest opcjonalne. Inne pozycje mogą się nim posłużyć. `condition` jest opcjonalne. Bez warunku makro może uruchomić się za każdym razem. Opcjonalne `app` ogranicza je do pakietu, na przykład `"com.whatsapp"`. Bez `app` makro działa we wszystkich aplikacjach. Jeśli pole `app` pominięto, ale `condition` zawiera test `app` bez zaprzeczenia i nie ma w nim `"or"`, Karsa ustawi pakiet zgodnie z tym testem.
 
 `"actions": true` dodaje makro do menu **Czynności** elementów w danej aplikacji albo we wszystkich aplikacjach. Opcjonalne `actionsCondition` ma tę samą strukturę co `condition`. Jeśli je ustawisz, makro pojawi się w menu tylko po spełnieniu warunku, na przykład `[{ "test": "focused", "label": "Send", "not": true }]`.
 
@@ -104,7 +104,7 @@ Rodzaje kroków:
 | `touch_hold` | `label`, `hold`, `slide`, `distance`, `timeout`, `regex`, `field`, `kind` | Przytrzymuje środek przez `hold` ms, opcjonalnie przesuwa o `distance` dp w stronę `slide` i unosi. |
 | `focus_item` | `label`, `timeout`, `regex`, `field`, `kind` | Przenosi fokus dostępności na znaleziony element. |
 | `speak_item` | `label`, `timeout`, `regex`, `field`, `kind` | Czyta element. |
-| `act_item` | `act`, `label`, `times`, `timeout`, `regex`, `field`, `kind` | Przytrzymuje lub przewija `times` razy. `act` to `"long_press"`, `"scroll_forward"` lub `"scroll_backward"`. Jeśli w kroku przewijania nie ma `label`, SandFly przewija największą listę na ekranie. |
+| `act_item` | `act`, `label`, `times`, `timeout`, `regex`, `field`, `kind` | Przytrzymuje lub przewija `times` razy. `act` to `"long_press"`, `"scroll_forward"` lub `"scroll_backward"`. Jeśli w kroku przewijania nie ma `label`, Karsa przewija największą listę na ekranie. |
 | `speak_text` | `text` | Czyta tekst. |
 | `open_app` | `app` | Otwiera aplikację. Podaj polecenie otwarcia. |
 | `type_text` | `text`, `replace` | Wpisuje tekst w polu, na którym jest fokus. `replace` zastępuje zawartość tego pola. |
@@ -156,21 +156,21 @@ Gesty pominięte w `gestures` zachowują wcześniejsze działanie. Opcjonalne `s
 ```json
 {
   "name": "My keymap",
-  "sandFlyKey": "Insert",
+  "karsaKey": "Insert",
   "sequences": false,
   "arrowsNavigate": false,
   "plainKeys": false,
   "shortcuts": {
-    "NEXT": "SandFly+Right",
-    "PREVIOUS": "SandFly+Left",
-    "READ_FROM_TOP": "SandFly+A"
+    "NEXT": "Karsa+Right",
+    "PREVIOUS": "Karsa+Left",
+    "READ_FROM_TOP": "Karsa+A"
   }
 }
 ```
 
 Po imporcie mapa trafia do własnych map. Otwórz **Skróty klawiszowe** > **Wybierz mapę klawiszy** i wybierz ją z listy. Działania pominięte w `shortcuts` nie mają skrótu. Aby zmienić kilka skrótów, zacznij od eksportu działającej mapy. Każde polecenie ma jeden skrót i każdy skrót prowadzi do jednego polecenia.
 
-`sandFlyKey` przyjmuje `Meta`, `Alt`, `Ctrl+Alt`, `Ctrl+Meta`, `Insert`, `Numpad Insert`, `Sym`, `Right Alt`, `Ctrl`, `Right Shift` lub `Fn`. Domyślnie jest to `Meta`. `sequences` pozwala na skróty złożone. `arrowsNavigate` pozwala używać skrótów bez klawisza SandFly również poza trybem przeglądania, jak w NVDA. `plainKeys` pozwala wywoływać skrót dla zwykłego klawisza z dodanym klawiszem SandFly także podczas wpisywania, jak w mapie telefonu z klawiaturą. Początkowo jest wyłączone.
+`karsaKey` przyjmuje `Meta`, `Alt`, `Ctrl+Alt`, `Ctrl+Meta`, `Insert`, `Numpad Insert`, `Sym`, `Right Alt`, `Ctrl`, `Right Shift` lub `Fn`. Domyślnie jest to `Meta`. `sequences` pozwala na skróty złożone. `arrowsNavigate` pozwala używać skrótów bez klawisza Karsa również poza trybem przeglądania, jak w NVDA. `plainKeys` pozwala wywoływać skrót dla zwykłego klawisza z dodanym klawiszem Karsa także podczas wpisywania, jak w mapie telefonu z klawiaturą. Początkowo jest wyłączone.
 
 ## Gesty i skróty w aplikacjach {#gestures-and-keyboard-shortcuts-in-apps}
 
@@ -179,11 +179,11 @@ Po imporcie mapa trafia do własnych map. Otwórz **Skróty klawiszowe** > **Wyb
   "package": "org.telegram.messenger",
   "name": "Telegram",
   "gestures": { "pref_shortcut_up": "MACRO:Open mail" },
-  "keys": { "Ctrl+Enter": "UNASSIGNED", "SandFly+M": "READ_FROM_TOP" }
+  "keys": { "Ctrl+Enter": "UNASSIGNED", "Karsa+M": "READ_FROM_TOP" }
 }
 ```
 
-Każda pozycja odpowiada jednej aplikacji wskazanej nazwą pakietu. Import zastępuje jej dotychczasowe przypisania. Skrót w `keys` bez składnika `SandFly` działa bez tego klawisza.
+Każda pozycja odpowiada jednej aplikacji wskazanej nazwą pakietu. Import zastępuje jej dotychczasowe przypisania. Skrót w `keys` bez składnika `Karsa` działa bez tego klawisza.
 
 ## Profile ustawień {#settings-profiles}
 
@@ -216,7 +216,7 @@ Profil pomija klucze API, licencję Pro i stan urządzenia, na przykład informa
 { "find": "btw", "replace": "by the way", "regex": false, "wholeWord": true, "app": "", "appName": "" }
 ```
 
-Puste `replace` usuwa dopasowany tekst. `regex` i `wholeWord` są opcjonalne. Słownik symboli ich nie obsługuje. `app` ogranicza wpis do pakietu. Pusta wartość obejmuje wszystkie aplikacje. SandFly odrzuca powtarzane grupy zawierające inne powtórzenia lub alternatywy, na przykład `(a+)+`. Po imporcie limit to 500 wpisów dla symboli i 5000 dla mowy lub brajla.
+Puste `replace` usuwa dopasowany tekst. `regex` i `wholeWord` są opcjonalne. Słownik symboli ich nie obsługuje. `app` ogranicza wpis do pakietu. Pusta wartość obejmuje wszystkie aplikacje. Karsa odrzuca powtarzane grupy zawierające inne powtórzenia lub alternatywy, na przykład `(a+)+`. Po imporcie limit to 500 wpisów dla symboli i 5000 dla mowy lub brajla.
 
 ## Własne znaki brajlowskie {#custom-braille-characters}
 
@@ -226,7 +226,7 @@ W `brailleCharacters` można przypisać tekst do własnej kombinacji komórek w 
 { "text": ")", "cells": "56-2356", "table": "POLISH" }
 ```
 
-`text` ma od 1 do 50 znaków. `cells` to punkty od 1 do 8 w każdej komórce. Oddziel komórki myślnikiem. Maksimum to 20 komórek. `table` identyfikuje tablicę, na przykład `"POLISH"`, `"POLISH_COMP8"`, `"UEB"` lub `"GERMAN"`. Identyfikatory używanych tabel znajdziesz w pliku wyeksportowanym z ekranu **Własne znaki brajlowskie**. SandFly zachowuje do 500 znaków niestandardowych.
+`text` ma od 1 do 50 znaków. `cells` to punkty od 1 do 8 w każdej komórce. Oddziel komórki myślnikiem. Maksimum to 20 komórek. `table` identyfikuje tablicę, na przykład `"POLISH"`, `"POLISH_COMP8"`, `"UEB"` lub `"GERMAN"`. Identyfikatory używanych tabel znajdziesz w pliku wyeksportowanym z ekranu **Własne znaki brajlowskie**. Karsa zachowuje do 500 znaków niestandardowych.
 
 ## Własne polecenia głosowe {#custom-voice-commands}
 
@@ -234,4 +234,4 @@ W `brailleCharacters` można przypisać tekst do własnej kombinacji komórek w 
 { "phrase": "open mail", "command": "MACRO:Open mail" }
 ```
 
-SandFly zachowuje do 500 własnych poleceń głosowych.
+Karsa zachowuje do 500 własnych poleceń głosowych.

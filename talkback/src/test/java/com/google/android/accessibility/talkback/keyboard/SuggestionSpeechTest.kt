@@ -29,7 +29,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowLooper
 
-/** The SandFly keyboard's suggestion said right after the keyboard echo of a key. */
+/** The Karsa keyboard's suggestion said right after the keyboard echo of a key. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class SuggestionSpeechTest {
@@ -38,31 +38,31 @@ class SuggestionSpeechTest {
 
   @Before
   fun setUp() {
-    SandFlyKeyboardHost.resetSuggestionSpeech()
+    KarsaKeyboardHost.resetSuggestionSpeech()
     ShadowLooper.idleMainLooper(10, TimeUnit.MILLISECONDS)
-    SandFlyKeyboardHost.feedback = { feedback: Feedback ->
+    KarsaKeyboardHost.feedback = { feedback: Feedback ->
       val speech = feedback.failovers().first().speech()
       if (speech != null) {
         spoken += speech.text().toString() to speech.options()!!.mQueueMode
       }
       true
     }
-    SandFlyKeyboardHost.suggestionStopper = { stops++ }
+    KarsaKeyboardHost.suggestionStopper = { stops++ }
   }
 
   @After
   fun tearDown() {
-    SandFlyKeyboardHost.resetSuggestionSpeech()
-    SandFlyKeyboardHost.feedback = null
-    SandFlyKeyboardHost.suggestionStopper = null
+    KarsaKeyboardHost.resetSuggestionSpeech()
+    KarsaKeyboardHost.feedback = null
+    KarsaKeyboardHost.suggestionStopper = null
   }
 
   @Test
   fun waitsForTheTextChangeOfItsKey() {
     val keyTime = SystemClock.uptimeMillis()
-    SandFlyKeyboardHost.speakSuggestionAfterEcho("receive", keyTime)
+    KarsaKeyboardHost.speakSuggestionAfterEcho("receive", keyTime)
     assertTrue(spoken.isEmpty())
-    SandFlyKeyboardHost.onTextChangeHandled()
+    KarsaKeyboardHost.onTextChangeHandled()
     assertEquals(listOf("receive" to SpeechController.QUEUE_MODE_QUEUE), spoken)
   }
 
@@ -70,15 +70,15 @@ class SuggestionSpeechTest {
   fun spokenAtOnceAfterTheTextChangeWasHandled() {
     val keyTime = SystemClock.uptimeMillis()
     ShadowLooper.idleMainLooper(10, TimeUnit.MILLISECONDS)
-    SandFlyKeyboardHost.onTextChangeHandled()
-    SandFlyKeyboardHost.speakSuggestionAfterEcho("receive", keyTime)
+    KarsaKeyboardHost.onTextChangeHandled()
+    KarsaKeyboardHost.speakSuggestionAfterEcho("receive", keyTime)
     assertEquals(listOf("receive" to SpeechController.QUEUE_MODE_QUEUE), spoken)
   }
 
   @Test
   fun spokenWhenNoTextChangeComes() {
     ShadowLooper.idleMainLooper(10, TimeUnit.MILLISECONDS)
-    SandFlyKeyboardHost.speakSuggestionAfterEcho("receive", SystemClock.uptimeMillis())
+    KarsaKeyboardHost.speakSuggestionAfterEcho("receive", SystemClock.uptimeMillis())
     ShadowLooper.idleMainLooper(300, TimeUnit.MILLISECONDS)
     assertEquals(listOf("receive" to SpeechController.QUEUE_MODE_QUEUE), spoken)
   }
@@ -86,13 +86,13 @@ class SuggestionSpeechTest {
   @Test
   fun nextKeyStopsIt() {
     ShadowLooper.idleMainLooper(10, TimeUnit.MILLISECONDS)
-    SandFlyKeyboardHost.speakSuggestionAfterEcho("receive", SystemClock.uptimeMillis())
-    SandFlyKeyboardHost.stopSuggestion()
-    SandFlyKeyboardHost.onTextChangeHandled()
+    KarsaKeyboardHost.speakSuggestionAfterEcho("receive", SystemClock.uptimeMillis())
+    KarsaKeyboardHost.stopSuggestion()
+    KarsaKeyboardHost.onTextChangeHandled()
     ShadowLooper.idleMainLooper(300, TimeUnit.MILLISECONDS)
     assertTrue(spoken.isEmpty())
-    SandFlyKeyboardHost.speakSuggestion("keyboard")
-    SandFlyKeyboardHost.stopSuggestion()
+    KarsaKeyboardHost.speakSuggestion("keyboard")
+    KarsaKeyboardHost.stopSuggestion()
     assertEquals(1, stops)
   }
 }

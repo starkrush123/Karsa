@@ -6,7 +6,7 @@
     <string name="new_features_0_8_0_commands_title">Käsud ja seaded</string>
     <string name="new_features_0_8_0_speech_title">Heli, kõne ja tuvastamine</string>
     <string name="new_features_0_8_0_gesture_trainer_heading">Liigutuste treener</string>
-    <string name="new_features_0_8_0_gesture_trainer">Liigutuste treener mõõdab teie liigutusi SandFly kasutatavate piirväärtuste suhtes ja nimetab seaded, mida muuta. Avage Seaded, Abi ja tagasiside, Liigutuste treener, valige rühm ja tehke iga liigutust 3 korda. See vajab Android 13 või uuemat versiooni.</string>
+    <string name="new_features_0_8_0_gesture_trainer">Liigutuste treener mõõdab teie liigutusi Karsa kasutatavate piirväärtuste suhtes ja nimetab seaded, mida muuta. Avage Seaded, Abi ja tagasiside, Liigutuste treener, valige rühm ja tehke iga liigutust 3 korda. See vajab Android 13 või uuemat versiooni.</string>
     <string name="new_features_0_8_0_taps_heading">Kolmikpuudutamine ja Neljakordne puudutamine</string>
     <string name="new_features_0_8_0_taps">Ühe sõrmega puudutused ükskõik kus ekraanil. Avage Seaded, Liigutused, 1 sõrm. Vaikimisi pole neil käsku ja need vajavad Android 13 või uuemat versiooni.</string>
     <string name="new_features_0_8_0_hold_touch_heading">Fookuses oleva üksuse puudutuse hoidmine</string>
@@ -14,15 +14,15 @@
     <string name="new_features_0_8_0_blackberry_heading">BlackBerry režiim</string>
     <string name="new_features_0_8_0_blackberry">Liigutused, klahvid ja helid, mis sarnanevad BlackBerry 10 Screen Readeri omadega. Avage Seaded, Seadete profiilid, BlackBerry režiim või kasutage käsku BlackBerry režiim sisse/välja.</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">Klaviatuuri harjutamine</string>
-    <string name="new_features_0_8_0_keyboard_practice">SandFly ütleb iga vajutatud klahvi ja käsu, mida see käivitab, ilma seda käivitamata. Avage Seaded, Abi ja tagasiside, Klaviatuuri harjutamine või vajutage VoiceOveri klahvitabelis SandFly klahv + K. Lõpetamiseks vajutage samu klahve uuesti, Tagasi või Esc.</string>
+    <string name="new_features_0_8_0_keyboard_practice">Karsa ütleb iga vajutatud klahvi ja käsu, mida see käivitab, ilma seda käivitamata. Avage Seaded, Abi ja tagasiside, Klaviatuuri harjutamine või vajutage VoiceOveri klahvitabelis Karsa klahv + K. Lõpetamiseks vajutage samu klahve uuesti, Tagasi või Esc.</string>
     <string name="new_features_0_8_0_suggestions_heading">Automaatparandus ja Sõnaettepanekud</string>
-    <string name="new_features_0_8_0_suggestions">SandFly klaviatuur saab parandada valesti kirjutatud sõnu ja loetleda ettepanekuid sisestatava sõna jaoks. Ülesnool ja Allanool liiguvad ettepanekute vahel ning Enter sisestab ühe neist. Avage Seaded, Sisestamine, Füüsiline klaviatuur. Mõlemad on vaikimisi välja lülitatud.</string>
+    <string name="new_features_0_8_0_suggestions">Karsa klaviatuur saab parandada valesti kirjutatud sõnu ja loetleda ettepanekuid sisestatava sõna jaoks. Ülesnool ja Allanool liiguvad ettepanekute vahel ning Enter sisestab ühe neist. Avage Seaded, Sisestamine, Füüsiline klaviatuur. Mõlemad on vaikimisi välja lülitatud.</string>
     <string name="new_features_0_8_0_password_heading">Paroolimärkide ettelugemine</string>
-    <string name="new_features_0_8_0_password">SandFly klaviatuuriga ütleb SandFly paroolivälja sisestatud märgid. Avage Seaded, Sisestamine, Füüsiline klaviatuur, Paroolimärkide ettelugemine. Käsk Paroolivälja tähthaaval ettelugemine jaotises Seaded, Käsud, Teksti redigeerimine veerib välja.</string>
+    <string name="new_features_0_8_0_password">Karsa klaviatuuriga ütleb Karsa paroolivälja sisestatud märgid. Avage Seaded, Sisestamine, Füüsiline klaviatuur, Paroolimärkide ettelugemine. Käsk Paroolivälja tähthaaval ettelugemine jaotises Seaded, Käsud, Teksti redigeerimine veerib välja.</string>
     <string name="new_features_0_8_0_send_key_heading">Saatmisklahv</string>
     <string name="new_features_0_8_0_send_key">Klaviatuuriga telefonis vajutab saatmisklahv sõnumsiderakendustes nuppu Saada.</string>
     <string name="new_features_0_8_0_browse_mode_heading">Kiirotsing ja sirvimisrežiim</string>
-    <string name="new_features_0_8_0_browse_mode">Sirvimisrežiimis viib Kiirotsingu klahv koos tähega järgmise üksuseni, mis algab selle tähega. Avage Seaded, Klaviatuuri otseteed, Kiirotsing. Klahvikaardil „Klaviatuuriga telefoni üksikklahvide kaart” on sirvimisrežiim: vajutage kaks korda SandFly klahvi.</string>
+    <string name="new_features_0_8_0_browse_mode">Sirvimisrežiimis viib Kiirotsingu klahv koos tähega järgmise üksuseni, mis algab selle tähega. Avage Seaded, Klaviatuuri otseteed, Kiirotsing. Klahvikaardil „Klaviatuuriga telefoni üksikklahvide kaart” on sirvimisrežiim: vajutage kaks korda Karsa klahvi.</string>
     <string name="new_features_0_8_0_braille_heading">Braille</string>
     <string name="new_features_0_8_0_braille">Uued punktkirjatabelid: Indoneesia ja Unicode Braille. Avage Seaded, Braille, Braille klaviatuur, Keeled, Keele lisamine. Hoia klaviatuur pärast saatmist avatuna ja Naase eelmise klaviatuuri juurde asuvad jaotises Seaded, Braille, Braille klaviatuur.</string>
     <string name="new_features_0_8_0_voice_editing_heading">Alusta häälega redigeerimist</string>
@@ -38,7 +38,7 @@
     <string name="new_features_0_8_0_tiles_heading">Rakenduste paanid ja Süsteemi paanid</string>
     <string name="new_features_0_8_0_tiles">Käsukategooriad, mis aktiveerivad kiirseadete paane. Avage Seaded, Käsud.</string>
     <string name="new_features_0_8_0_search_commands_heading">Otsi käske</string>
-    <string name="new_features_0_8_0_search_commands">Otsinguväli jaotise Seaded, Käsud ülaosas loetleb käsud, mis vastavad sisestatud sõnadele. Iga käsu kuval on Tee liigutus, Käivita käsk ja Lisa SandFlyi menüüsse.</string>
+    <string name="new_features_0_8_0_search_commands">Otsinguväli jaotise Seaded, Käsud ülaosas loetleb käsud, mis vastavad sisestatud sõnadele. Iga käsu kuval on Tee liigutus, Käivita käsk ja Lisa Karsai menüüsse.</string>
     <string name="new_features_0_8_0_help_heading">Abi</string>
     <string name="new_features_0_8_0_help">Abi seadete kuvade rakenduseribal avab kasutusjuhendi jaotise selle kuva kohta.</string>
     <string name="new_features_0_8_0_script_code_heading">Skripti kood</string>

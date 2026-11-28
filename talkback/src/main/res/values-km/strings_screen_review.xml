@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">ពិនិត្យចុងជួរ</string>
     <string name="keycombo_menu_review_click">ចុចនៅទស្សន៍ទ្រនិចពិនិត្យ</string>
     <string name="keycombo_menu_review_long_click">ចុចយូរនៅទស្សន៍ទ្រនិចពិនិត្យ</string>
-    <string name="keycombo_menu_review_move_to_focus">ផ្លាស់ទីទស្សន៍ទ្រនិចពិនិត្យទៅការផ្ដោតរបស់ SandFly</string>
-    <string name="keycombo_menu_focus_review_cursor">ផ្លាស់ទីការផ្ដោតរបស់ SandFly ទៅទស្សន៍ទ្រនិចពិនិត្យ</string>
+    <string name="keycombo_menu_review_move_to_focus">ផ្លាស់ទីទស្សន៍ទ្រនិចពិនិត្យទៅការផ្ដោតរបស់ Karsa</string>
+    <string name="keycombo_menu_focus_review_cursor">ផ្លាស់ទីការផ្ដោតរបស់ Karsa ទៅទស្សន៍ទ្រនិចពិនិត្យ</string>
     <string name="keycombo_menu_review_cursor_on">បើកទស្សន៍ទ្រនិចពិនិត្យ</string>
     <string name="keycombo_menu_review_cursor_off">បិទទស្សន៍ទ្រនិចពិនិត្យ</string>
     <string name="keycombo_menu_recognize_screen_text">ស្គាល់អត្ថបទនៅលើអេក្រង់</string>
@@ -46,13 +46,13 @@
     <string name="object_navigation_no_next">គ្មានវត្ថុបន្ទាប់ទេ</string>
     <string name="object_navigation_no_previous">គ្មានវត្ថុពីមុនទេ</string>
     <string name="no_focusable_item">គ្មានធាតុដែលអាចផ្ដោតបានទេ</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">បញ្ជូនគ្រាប់ចុចដែលគ្មានគ្រាប់ចុច SandFly ទៅកម្មវិធីនេះ</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">បញ្ជូនគ្រាប់ចុចដែលគ្មានគ្រាប់ចុច Karsa ទៅកម្មវិធីនេះ</string>
     <string name="pass_keys_to_app_on">កំពុងបញ្ជូនគ្រាប់ចុចទៅ %1$s</string>
     <string name="pass_keys_to_app_off">មិនបញ្ជូនគ្រាប់ចុចទៅ %1$s</string>
     <plurals name="object_navigation_group">
         <item quantity="other">ក្រុម, ធាតុ %d</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">បើក ឬបិទការបញ្ចូលក្ដារចុច SandFly</string>
-    <string name="keyboard_input_off">បានបិទការបញ្ចូលក្ដារចុច SandFly</string>
-    <string name="keyboard_input_on">បានបើកការបញ្ចូលក្ដារចុច SandFly</string>
+    <string name="keycombo_menu_toggle_keyboard_input">បើក ឬបិទការបញ្ចូលក្ដារចុច Karsa</string>
+    <string name="keyboard_input_off">បានបិទការបញ្ចូលក្ដារចុច Karsa</string>
+    <string name="keyboard_input_on">បានបើកការបញ្ចូលក្ដារចុច Karsa</string>
 </resources>

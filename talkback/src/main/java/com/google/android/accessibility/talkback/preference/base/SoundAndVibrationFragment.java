@@ -153,8 +153,8 @@ public class SoundAndVibrationFragment extends TalkbackBaseFragment {
 
   /**
    * Resetting accessibility audio runs as the shell user, through Shizuku. Until Shizuku allows
-   * SandFly, the setting shows the adb command that resets it once, and has an action that copies
-   * it. Turning it on asks Shizuku to allow SandFly.
+   * Karsa, the setting shows the adb command that resets it once, and has an action that copies
+   * it. Turning it on asks Shizuku to allow Karsa.
    */
   private void updateResetAccessibilityAudioPreference() {
     Preference pref = findPreference(getString(R.string.pref_reset_accessibility_audio_key));

@@ -31,7 +31,7 @@ import com.google.android.libraries.accessibility.utils.device.ScreenUtils
 /**
  * Control sounds, as in the Unspoken add-on for NVDA: each kind of control has its own sound,
  * played from where the control is on the screen, in place of the focus sound. The kinds of
- * control are Unspoken's. Each has a sound and a vibration of SandFly's own, which a sound theme
+ * control are Unspoken's. Each has a sound and a vibration of Karsa's own, which a sound theme
  * can replace.
  */
 object ControlSounds {

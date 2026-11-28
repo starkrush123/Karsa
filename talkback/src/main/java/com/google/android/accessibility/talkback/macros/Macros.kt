@@ -219,7 +219,7 @@ object Macros {
     }
   }
 
-  /** SandFly's sounds a Play sound step plays, by the names scripts give them. */
+  /** Karsa's sounds a Play sound step plays, by the names scripts give them. */
   val SOUNDS = listOf("focus", "actionable", "click", "longClick", "scroll", "listEnter", "listExit", "end", "enter", "typo", "beep")
 
   /** The streams a Set volume step changes, by the names scripts give them. */
@@ -296,7 +296,7 @@ object Macros {
   const val USER_SCOPE = "user"
 
   /**
-   * Steps that need more than SandFly's own screen code: Android's settings pages, volume, keys
+   * Steps that need more than Karsa's own screen code: Android's settings pages, volume, keys
    * through Shizuku, messages, fetching and translating. The phone build sets them up when they
    * are first needed. [done] gets whether the step worked, and the value it gives, if any.
    */

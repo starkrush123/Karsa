@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">재현 단계</string>
     <string name="title_pref_problem_report_email">답장받을 이메일</string>
     <string name="title_pref_problem_report_device">장치 정보 포함</string>
-    <string name="title_pref_problem_report_log">SandFly 로그 포함</string>
+    <string name="title_pref_problem_report_log">Karsa 로그 포함</string>
     <string name="summary_pref_problem_report_log">화면의 텍스트가 포함될 수 있음</string>
     <string name="title_pref_problem_report_send">보내기</string>
     <string name="summary_pref_problem_report_sending">보내는 중</string>

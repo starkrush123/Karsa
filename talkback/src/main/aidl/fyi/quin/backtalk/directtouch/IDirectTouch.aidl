@@ -19,12 +19,12 @@ package fyi.quin.backtalk.directtouch;
 import android.graphics.Rect;
 
 /**
- * Deprecated: use io.github.aaron_gh.sandfly.directtouch.IDirectTouch, which is the same.
- * SandFly still takes this one from apps built against it.
+ * Deprecated: use io.github.starkrush123.karsa.directtouch.IDirectTouch, which is the same.
+ * Karsa still takes this one from apps built against it.
  *
  * Lets an app choose where it gets direct touch while it is in front. See docs/direct-touch-api.md.
  *
- * Every call passes client, a Binder the app keeps for as long as its process runs. SandFly drops
+ * Every call passes client, a Binder the app keeps for as long as its process runs. Karsa drops
  * the app's requests and state when that process ends. Each request replaces the previous one.
  */
 oneway interface IDirectTouch {

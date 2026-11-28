@@ -6,7 +6,7 @@
     <string name="new_features_0_8_0_commands_title">Commandes et paramètres</string>
     <string name="new_features_0_8_0_speech_title">Son, voix et reconnaissance</string>
     <string name="new_features_0_8_0_gesture_trainer_heading">Exercices de gestes</string>
-    <string name="new_features_0_8_0_gesture_trainer">Exercices de gestes mesure vos gestes par rapport aux limites utilisées par SandFly et indique les paramètres à modifier. Accédez à Paramètres, Aide et commentaires, Exercices de gestes, choisissez un groupe et effectuez chaque geste 3 fois. Nécessite Android 13 ou version ultérieure.</string>
+    <string name="new_features_0_8_0_gesture_trainer">Exercices de gestes mesure vos gestes par rapport aux limites utilisées par Karsa et indique les paramètres à modifier. Accédez à Paramètres, Aide et commentaires, Exercices de gestes, choisissez un groupe et effectuez chaque geste 3 fois. Nécessite Android 13 ou version ultérieure.</string>
     <string name="new_features_0_8_0_taps_heading">Appuyer trois fois et Appuyer quatre fois</string>
     <string name="new_features_0_8_0_taps">Appuis avec un doigt n\'importe où sur l\'écran. Accédez à Paramètres, Gestes, Gestes avec un doigt. Ils n\'ont aucune commande par défaut et nécessitent Android 13 ou version ultérieure.</string>
     <string name="new_features_0_8_0_hold_touch_heading">Maintenir un appui sur l\'élément sélectionné</string>
@@ -14,15 +14,15 @@
     <string name="new_features_0_8_0_blackberry_heading">Mode BlackBerry</string>
     <string name="new_features_0_8_0_blackberry">Gestes, touches et sons semblables à ceux de BlackBerry 10 Screen Reader. Accédez à Paramètres, Profils de paramètres, Mode BlackBerry, ou utilisez la commande Activer ou désactiver le mode BlackBerry.</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">Entraînement au clavier</string>
-    <string name="new_features_0_8_0_keyboard_practice">SandFly énonce chaque touche sur laquelle vous appuyez et la commande qu\'elle exécute, sans l\'exécuter. Accédez à Paramètres, Aide et commentaires, Entraînement au clavier, ou appuyez sur Touche SandFly + K dans le Jeu de raccourcis clavier VoiceOver. Appuyez de nouveau sur ces touches, sur Retour ou sur Échap pour arrêter.</string>
+    <string name="new_features_0_8_0_keyboard_practice">Karsa énonce chaque touche sur laquelle vous appuyez et la commande qu\'elle exécute, sans l\'exécuter. Accédez à Paramètres, Aide et commentaires, Entraînement au clavier, ou appuyez sur Touche Karsa + K dans le Jeu de raccourcis clavier VoiceOver. Appuyez de nouveau sur ces touches, sur Retour ou sur Échap pour arrêter.</string>
     <string name="new_features_0_8_0_suggestions_heading">Correction automatique et Suggestions de mots</string>
-    <string name="new_features_0_8_0_suggestions">Le clavier SandFly peut corriger les mots mal orthographiés et proposer des suggestions pour le mot que vous saisissez. Flèche haut et Flèche bas parcourent les suggestions, et Entrée en saisit une. Accédez à Paramètres, Saisie, Clavier physique. Les deux sont désactivées par défaut.</string>
+    <string name="new_features_0_8_0_suggestions">Le clavier Karsa peut corriger les mots mal orthographiés et proposer des suggestions pour le mot que vous saisissez. Flèche haut et Flèche bas parcourent les suggestions, et Entrée en saisit une. Accédez à Paramètres, Saisie, Clavier physique. Les deux sont désactivées par défaut.</string>
     <string name="new_features_0_8_0_password_heading">Énoncer les caractères des mots de passe</string>
-    <string name="new_features_0_8_0_password">Avec le clavier SandFly, SandFly énonce les caractères saisis dans un champ de mot de passe. Accédez à Paramètres, Saisie, Clavier physique, Énoncer les caractères des mots de passe. Épeler le champ de mot de passe, dans Paramètres, Commandes, Modification du texte, épelle le champ.</string>
+    <string name="new_features_0_8_0_password">Avec le clavier Karsa, Karsa énonce les caractères saisis dans un champ de mot de passe. Accédez à Paramètres, Saisie, Clavier physique, Énoncer les caractères des mots de passe. Épeler le champ de mot de passe, dans Paramètres, Commandes, Modification du texte, épelle le champ.</string>
     <string name="new_features_0_8_0_send_key_heading">Touche Envoyer</string>
     <string name="new_features_0_8_0_send_key">Sur un téléphone à clavier, la touche Envoyer appuie sur le bouton Envoyer dans les applis de chat.</string>
     <string name="new_features_0_8_0_browse_mode_heading">Recherche rapide et mode navigation</string>
-    <string name="new_features_0_8_0_browse_mode">En mode navigation, la touche de recherche rapide suivie d\'une lettre passe à l\'élément suivant qui commence par cette lettre. Accédez à Paramètres, Raccourcis clavier, Recherche rapide. Le jeu Touches uniques pour téléphone à clavier dispose du mode navigation : appuyez deux fois sur la touche SandFly.</string>
+    <string name="new_features_0_8_0_browse_mode">En mode navigation, la touche de recherche rapide suivie d\'une lettre passe à l\'élément suivant qui commence par cette lettre. Accédez à Paramètres, Raccourcis clavier, Recherche rapide. Le jeu Touches uniques pour téléphone à clavier dispose du mode navigation : appuyez deux fois sur la touche Karsa.</string>
     <string name="new_features_0_8_0_braille_heading">Braille</string>
     <string name="new_features_0_8_0_braille">Nouvelles tables braille : Indonésien et Braille Unicode. Accédez à Paramètres, Braille, Clavier braille, Langues, Ajouter une langue. Garder le clavier ouvert après l\'envoi et Revenir au clavier précédent se trouvent dans Paramètres, Braille, Clavier braille.</string>
     <string name="new_features_0_8_0_voice_editing_heading">Démarrer la modification vocale</string>
@@ -38,7 +38,7 @@
     <string name="new_features_0_8_0_tiles_heading">Vignettes d\'applications et Vignettes système</string>
     <string name="new_features_0_8_0_tiles">Catégories de commandes qui activent les vignettes des réglages rapides. Accédez à Paramètres, Commandes.</string>
     <string name="new_features_0_8_0_search_commands_heading">Rechercher des commandes</string>
-    <string name="new_features_0_8_0_search_commands">Le champ de recherche en haut de Paramètres, Commandes liste les commandes qui correspondent aux mots que vous saisissez. L\'écran de chaque commande propose Effectuer le geste, Exécuter la commande et Ajouter au menu SandFly.</string>
+    <string name="new_features_0_8_0_search_commands">Le champ de recherche en haut de Paramètres, Commandes liste les commandes qui correspondent aux mots que vous saisissez. L\'écran de chaque commande propose Effectuer le geste, Exécuter la commande et Ajouter au menu Karsa.</string>
     <string name="new_features_0_8_0_help_heading">Aide</string>
     <string name="new_features_0_8_0_help">Aide, dans la barre d\'application des écrans de paramètres, ouvre la section du Guide de l\'utilisateur consacrée à l\'écran.</string>
     <string name="new_features_0_8_0_script_code_heading">Code des scripts</string>

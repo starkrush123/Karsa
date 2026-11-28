@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Klepnite <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g>. Prsty položte naraz a naraz ich zdvihnite, rýchlo a bez posúvania.</string>
     <string name="gesture_trainer_how_taps_quick">Klepnutia robte rýchlo a na rovnakom mieste: ďalšie klepnutie musí prísť do <xliff:g id="gap">%1$d</xliff:g> ms od predchádzajúceho.</string>
     <string name="gesture_trainer_how_hold">Dotknite sa obrazovky naraz <xliff:g id="fingers">%1$s</xliff:g> a držte ich bez pohybu, bez posúvania, aspoň <xliff:g id="hold">%2$d</xliff:g> ms.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Ak nie je priradený iný príkaz, toto gesto vypne SandFly. V trénerovi nespustí nič.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Ak nie je priradený iný príkaz, toto gesto vypne Karsa. V trénerovi nespustí nič.</string>
     <string name="gesture_trainer_how_taps_hold">Klepnite <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g> a pri poslednom klepnutí nechajte prsty na obrazovke bez pohybu aspoň <xliff:g id="hold">%3$d</xliff:g> ms.</string>
     <string name="gesture_trainer_how_three_finger_hand">Použite palec, ukazovák a prostredník.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Položte ukazovák a prostredník vedľa seba a palec a prstenník niekoľko centimetrov od nich na oboch stranách. Potom spojte všetky štyri končeky prstov do jedného bodu.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Zatrasenia sú slabé. Vyššia hodnota <xliff:g id="setting">%1$s</xliff:g> rozpozná slabšie zatrasenia a môže rozpoznať aj nosenie telefónu ako zatrasenie.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Druhé potiahnutie začína neskoro. Dlhšia hodnota <xliff:g id="setting">%1$s</xliff:g> umožní neskoršie druhé potiahnutie a jednoduché potiahnutie potom pred spustením čaká dlhšie.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> je zapnuté.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> je vypnuté: potiahnutia 2 prstami posúvajú obsah aplikácie a rýchle prejdenie tam a späť väčšinou tiež posúva. So zapnutým nastavením potiahnutia 2 prstami spúšťajú príkazy SandFly namiesto posúvania.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> je vypnuté: potiahnutia 2 prstami posúvajú obsah aplikácie a rýchle prejdenie tam a späť väčšinou tiež posúva. So zapnutým nastavením potiahnutia 2 prstami spúšťajú príkazy Karsa namiesto posúvania.</string>
     <string name="gesture_trainer_measure_first_stroke">prvé potiahnutie <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">druhé potiahnutie <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">celé gesto <xliff:g id="ms">%1$d</xliff:g> ms</string>

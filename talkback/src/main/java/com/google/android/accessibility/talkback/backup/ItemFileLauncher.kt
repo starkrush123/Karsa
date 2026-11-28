@@ -102,7 +102,7 @@ class ItemFileLauncher(private val fragment: Fragment, private val onImported: (
     /**
      * What the file being created is written with, from the last export. Kept here rather than on
      * the screen, which is made again while the file picker is open when the device is rotated or
-     * folded; only one file picker is open at a time. Gone if SandFly's process was stopped.
+     * folded; only one file picker is open at a time. Gone if Karsa's process was stopped.
      */
     @Volatile private var pending: ((Context) -> String)? = null
 
@@ -120,7 +120,7 @@ class ItemFileLauncher(private val fragment: Fragment, private val onImported: (
 
     /** [name] as a file name, without characters that file systems refuse. */
     private fun fileName(name: String): String {
-      val safe = name.replace(Regex("[\\\\/:*?\"<>|\\p{Cntrl}]"), " ").trim().take(80).ifEmpty { "SandFly" }
+      val safe = name.replace(Regex("[\\\\/:*?\"<>|\\p{Cntrl}]"), " ").trim().take(80).ifEmpty { "Karsa" }
       return "$safe.json"
     }
 

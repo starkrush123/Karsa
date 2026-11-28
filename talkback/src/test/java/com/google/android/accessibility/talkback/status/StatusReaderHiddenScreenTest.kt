@@ -47,7 +47,7 @@ class StatusReaderHiddenScreenTest {
   }
 
   @Test
-  fun theScreenIsShownUntilSandFlySaysOtherwise() {
+  fun theScreenIsShownUntilKarsaSaysOtherwise() {
     assertEquals("", reader.describe(listOf(StatusItem.HIDDEN_SCREEN)))
   }
 

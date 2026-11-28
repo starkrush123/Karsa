@@ -26,7 +26,7 @@ import kotlin.system.exitProcess
 
 /**
  * Clears the output device that Android keeps for accessibility audio, as the shell user: in
- * SandFly's or the SandFly add-on's Shizuku service, or from adb, which runs [main] from the APK.
+ * Karsa's or the Karsa add-on's Shizuku service, or from adb, which runs [main] from the APK.
  *
  * Android has no call that clears the device it chose itself, but clearing an app's choice clears
  * the strategy's device in the audio policy, whoever chose it. So this chooses the speaker for

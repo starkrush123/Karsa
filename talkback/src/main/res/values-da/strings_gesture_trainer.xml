@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Tryk <xliff:g id="taps">%1$s</xliff:g> med <xliff:g id="fingers">%2$s</xliff:g>. Sæt fingrene ned samtidig, og løft dem samtidig, hurtigt og uden at glide.</string>
     <string name="gesture_trainer_how_taps_quick">Hold trykkene hurtige og på samme sted: det næste tryk skal komme inden for <xliff:g id="gap">%1$d</xliff:g> ms efter det forrige.</string>
     <string name="gesture_trainer_how_hold">Sæt <xliff:g id="fingers">%1$s</xliff:g> på skærmen samtidig, og hold dem stille uden at glide i mindst <xliff:g id="hold">%2$d</xliff:g> ms.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Uden en anden tildelt kommando slår denne bevægelse SandFly fra. I træningen kører den intet.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Uden en anden tildelt kommando slår denne bevægelse Karsa fra. I træningen kører den intet.</string>
     <string name="gesture_trainer_how_taps_hold">Tryk <xliff:g id="taps">%1$s</xliff:g> med <xliff:g id="fingers">%2$s</xliff:g>, og lad fingrene blive stille på skærmen ved sidste tryk i mindst <xliff:g id="hold">%3$d</xliff:g> ms.</string>
     <string name="gesture_trainer_how_three_finger_hand">Brug tommelfingeren, pegefingeren og langfingeren.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Sæt pegefingeren og langfingeren ved siden af hinanden og tommelfingeren og ringfingeren et par centimeter væk på hver side. Før derefter alle fire fingerspidser sammen til ét punkt.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Rystelser er lette. En højere <xliff:g id="setting">%1$s</xliff:g> registrerer lettere rystelser og kan registrere, at telefonen bæres, som en rystelse.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Den anden strygning starter sent. En længere <xliff:g id="setting">%1$s</xliff:g> tillader en senere anden strygning, og en enkelt strygning venter så længere, før den kører.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> er slået til.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> er slået fra: strygninger med to fingre ruller i appen, og frem og tilbage ruller oftest også. Med indstillingen slået til kører strygninger med to fingre SandFly-kommandoer i stedet for at rulle.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> er slået fra: strygninger med to fingre ruller i appen, og frem og tilbage ruller oftest også. Med indstillingen slået til kører strygninger med to fingre Karsa-kommandoer i stedet for at rulle.</string>
     <string name="gesture_trainer_measure_first_stroke">første strygning <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">anden strygning <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">hele bevægelsen <xliff:g id="ms">%1$d</xliff:g> ms</string>

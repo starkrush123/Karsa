@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> තට්ටු කරන්න. ඇඟිලි එකට තබා එකට ඔසවන්න, ඉක්මනින්, ලිස්සා යාමකින් තොරව.</string>
     <string name="gesture_trainer_how_taps_quick">තට්ටු ඉක්මන් සහ එකම ස්ථානයේ තබා ගන්න: ඊළඟ තට්ටුව පෙර එකෙන් <xliff:g id="gap">%1$d</xliff:g> මිලිතත්පර ඇතුළත පැමිණිය යුතුය.</string>
     <string name="gesture_trainer_how_hold"><xliff:g id="fingers">%1$s</xliff:g> තිරය එකවර ස්පර්ශ කර, ලිස්සා නොයවා, අවම වශයෙන් <xliff:g id="hold">%2$d</xliff:g> මිලිතත්පර නිශ්චලව තබා ගන්න.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">වෙනත් විධානයක් පවරා නොමැති විට, මෙම ඉංගිතය SandFly ක්‍රියාවිරහිත කරයි. පුහුණුකරුවේදී එය කිසිවක් ක්‍රියාත්මක නොකරයි.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">වෙනත් විධානයක් පවරා නොමැති විට, මෙම ඉංගිතය Karsa ක්‍රියාවිරහිත කරයි. පුහුණුකරුවේදී එය කිසිවක් ක්‍රියාත්මක නොකරයි.</string>
     <string name="gesture_trainer_how_taps_hold"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> තට්ටු කර, අවසන් තට්ටුවේදී ඇඟිලි තිරය මත අවම වශයෙන් <xliff:g id="hold">%3$d</xliff:g> මිලිතත්පර නිශ්චලව තබන්න.</string>
     <string name="gesture_trainer_how_three_finger_hand">මාපටැඟිල්ල, දබරැඟිල්ල සහ මැදැඟිල්ල භාවිතා කරන්න.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">දබරැඟිල්ල සහ මැදැඟිල්ල එකිනෙකට යාබදව ද, මාපටැඟිල්ල සහ මුදු ඇඟිල්ල දෙපසින් සෙන්ටිමීටර කිහිපයක් ඈතින් ද තබන්න. ඉන්පසු ඇඟිලි තුඩු හතරම එක් ලක්ෂ්‍යයකට එකතු කරන්න.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">සෙලවීම් සැහැල්ලුයි. ඉහළ <xliff:g id="setting">%1$s</xliff:g> සැහැල්ලු සෙලවීම් අනාවරණය කරයි, දුරකථනය රැගෙන යාම ද සෙලවීමක් ලෙස අනාවරණය කළ හැක.</string>
     <string name="gesture_trainer_advice_two_stroke_time">දෙවන ස්වයිප් එක ප්‍රමාදව ආරම්භ වේ. දිගු <xliff:g id="setting">%1$s</xliff:g> පසුව දෙවන ස්වයිප් එකකට ඉඩ දෙයි, එවිට තනි ස්වයිප් එකක් ක්‍රියාත්මක වීමට පෙර වැඩි වේලාවක් රැඳී සිටී.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> ක්‍රියාත්මකයි.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> ක්‍රියාවිරහිතයි: ඇඟිලි දෙකේ ස්වයිප් යෙදුම අනුචලනය කරයි, ස්ක්‍රබ් එකක් ද බොහෝ විට අනුචලනය කරයි. සැකසීම ක්‍රියාත්මක විට, ඇඟිලි දෙකේ ස්වයිප් අනුචලනය වෙනුවට SandFly විධාන ක්‍රියාත්මක කරයි.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> ක්‍රියාවිරහිතයි: ඇඟිලි දෙකේ ස්වයිප් යෙදුම අනුචලනය කරයි, ස්ක්‍රබ් එකක් ද බොහෝ විට අනුචලනය කරයි. සැකසීම ක්‍රියාත්මක විට, ඇඟිලි දෙකේ ස්වයිප් අනුචලනය වෙනුවට Karsa විධාන ක්‍රියාත්මක කරයි.</string>
     <string name="gesture_trainer_measure_first_stroke">පළමු ස්වයිප් එක <xliff:g id="ms">%1$d</xliff:g> මිලිතත්පර</string>
     <string name="gesture_trainer_measure_second_stroke">දෙවන ස්වයිප් එක <xliff:g id="ms">%1$d</xliff:g> මිලිතත්පර</string>
     <string name="gesture_trainer_measure_whole_gesture">සම්පූර්ණ ඉංගිතය <xliff:g id="ms">%1$d</xliff:g> මිලිතත්පර</string>

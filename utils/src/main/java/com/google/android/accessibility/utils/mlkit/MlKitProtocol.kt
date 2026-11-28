@@ -28,7 +28,7 @@ import java.io.DataOutputStream
 import java.io.IOException
 
 /**
- * The messages between [MlKitHelper] in SandFly's process and [MlKitHelperService] in the
+ * The messages between [MlKitHelper] in Karsa's process and [MlKitHelperService] in the
  * `:mlkit` process, and how their results are written. Each request carries its ID in arg1, and
  * its answer has the same ID.
  */

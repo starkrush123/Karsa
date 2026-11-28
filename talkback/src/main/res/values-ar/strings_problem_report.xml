@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">خطوات إعادة إنتاج المشكلة</string>
     <string name="title_pref_problem_report_email">البريد الإلكتروني للردود</string>
     <string name="title_pref_problem_report_device">تضمين معلومات الجهاز</string>
-    <string name="title_pref_problem_report_log">تضمين سجل SandFly</string>
+    <string name="title_pref_problem_report_log">تضمين سجل Karsa</string>
     <string name="summary_pref_problem_report_log">قد يحتوي على نص من الشاشة</string>
     <string name="title_pref_problem_report_send">إرسال</string>
     <string name="summary_pref_problem_report_sending">جارٍ الإرسال</string>

@@ -27,11 +27,11 @@ import com.google.android.accessibility.utils.SharedPreferencesUtils
 import rikka.shizuku.Shizuku
 
 /**
- * Shizuku or root, which the full build uses itself: Shizuku allows SandFly, and runs SandFly's own
+ * Shizuku or root, which the full build uses itself: Shizuku allows Karsa, and runs Karsa's own
  * [ShizukuGrantService], or, with Use root instead of Shizuku on, su runs it through [RootShell].
- * The Google Play build has its own ShellAccess, which goes through the SandFly add-on.
+ * The Google Play build has its own ShellAccess, which goes through the Karsa add-on.
  *
- * In root mode, "ready" means the switch is on, and "permission" means su gave SandFly root the
+ * In root mode, "ready" means the switch is on, and "permission" means su gave Karsa root the
  * last time it was asked.
  *
  * Everything here runs on the main thread.
@@ -39,20 +39,20 @@ import rikka.shizuku.Shizuku
 internal object ShellAccess {
   private const val REQUEST_CODE = 0x5F17
 
-  /** Whether SandFly has asked Shizuku for access by itself at start, which it does only once. */
+  /** Whether Karsa has asked Shizuku for access by itself at start, which it does only once. */
   const val PREF_ASKED_AT_START = "shizuku_asked_at_start"
 
   /** Gets the user's answer to [requestPermission]. */
   var permissionListener: ((Boolean) -> Unit)? = null
 
-  /** Called when Shizuku stops, or SandFly switches between Shizuku and root. */
+  /** Called when Shizuku stops, or Karsa switches between Shizuku and root. */
   var deadListener: (() -> Unit)? = null
 
   private val readyListeners = LinkedHashMap<() -> Unit, Shizuku.OnBinderReceivedListener>()
 
   private var prefs: SharedPreferences? = null
   private var rootKey: String? = null
-  /** Whether su gave SandFly root when last asked, in root mode. */
+  /** Whether su gave Karsa root when last asked, in root mode. */
   private var rootGranted = false
 
   private val prefListener =
@@ -75,7 +75,7 @@ internal object ShellAccess {
     return true
   }
 
-  /** Whether SandFly uses root instead of Shizuku. */
+  /** Whether Karsa uses root instead of Shizuku. */
   fun usesRoot(): Boolean {
     val key = rootKey ?: return false
     return prefs?.getBoolean(key, false) == true
@@ -100,7 +100,7 @@ internal object ShellAccess {
         false
       }
 
-  /** Whether Shizuku allows SandFly, or su gave it root. */
+  /** Whether Shizuku allows Karsa, or su gave it root. */
   fun hasPermission(): Boolean =
     if (usesRoot()) {
       rootGranted
@@ -118,7 +118,7 @@ internal object ShellAccess {
    */
   fun isPermissionDenied(): Boolean = !usesRoot() && Shizuku.shouldShowRequestPermissionRationale()
 
-  /** Shows Shizuku's request to allow SandFly, or asks su for root. Throws without Shizuku. */
+  /** Shows Shizuku's request to allow Karsa, or asks su for root. Throws without Shizuku. */
   fun requestPermission() {
     if (usesRoot()) {
       RootShell.check { granted ->
@@ -175,7 +175,7 @@ internal object ShellAccess {
   }
 
   /**
-   * Starts SandFly's shell service, in a process named after [tag], for [connection], through
+   * Starts Karsa's shell service, in a process named after [tag], for [connection], through
    * Shizuku or su. Returns what [unbind] takes. Throws if Shizuku can't start it.
    */
   fun bind(context: Context, tag: String, connection: ServiceConnection): Any {

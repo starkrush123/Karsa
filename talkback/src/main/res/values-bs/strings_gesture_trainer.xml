@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Dodirnite <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g>. Spustite prste zajedno i podignite ih zajedno, brzo, bez klizanja.</string>
     <string name="gesture_trainer_how_taps_quick">Neka dodiri budu brzi i na istom mjestu: sljedeći dodir mora doći u roku od <xliff:g id="gap">%1$d</xliff:g> ms nakon prethodnog.</string>
     <string name="gesture_trainer_how_hold">Dodirnite ekran <xliff:g id="fingers">%1$s</xliff:g> odjednom i zadržite dodir mirno, bez klizanja, najmanje <xliff:g id="hold">%2$d</xliff:g> ms.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Bez druge dodijeljene komande ovaj pokret isključuje SandFly. U treneru ne pokreće ništa.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Bez druge dodijeljene komande ovaj pokret isključuje Karsa. U treneru ne pokreće ništa.</string>
     <string name="gesture_trainer_how_taps_hold">Dodirnite <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g>, a pri posljednjem dodiru ostavite prste mirno na ekranu najmanje <xliff:g id="hold">%3$d</xliff:g> ms.</string>
     <string name="gesture_trainer_how_three_finger_hand">Koristite palac, kažiprst i srednji prst.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Stavite kažiprst i srednji prst jedan pored drugog, a palac i domali prst nekoliko centimetara dalje, s obje strane. Zatim spojite sva četiri vrha prstiju u jednu tačku.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Protresanja su slaba. Veća vrijednost postavke <xliff:g id="setting">%1$s</xliff:g> otkriva slabija protresanja, a može i nošenje telefona otkriti kao protresanje.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Drugo prevlačenje počinje kasno. Duža vrijednost postavke <xliff:g id="setting">%1$s</xliff:g> dozvoljava kasnije drugo prevlačenje, a pojedinačno prevlačenje tada čeka duže prije izvršavanja.</string>
     <string name="gesture_trainer_scrub_two_finger_on">Postavka <xliff:g id="setting">%1$s</xliff:g> je uključena.</string>
-    <string name="gesture_trainer_scrub_two_finger_off">Postavka <xliff:g id="setting">%1$s</xliff:g> je isključena: prevlačenja s dva prsta pomjeraju aplikaciju, a trljanje uglavnom također pomjera. Kada je postavka uključena, prevlačenja s dva prsta pokreću komande SandFlya umjesto pomjeranja.</string>
+    <string name="gesture_trainer_scrub_two_finger_off">Postavka <xliff:g id="setting">%1$s</xliff:g> je isključena: prevlačenja s dva prsta pomjeraju aplikaciju, a trljanje uglavnom također pomjera. Kada je postavka uključena, prevlačenja s dva prsta pokreću komande Karsaa umjesto pomjeranja.</string>
     <string name="gesture_trainer_measure_first_stroke">prvo prevlačenje <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">drugo prevlačenje <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">cijeli pokret <xliff:g id="ms">%1$d</xliff:g> ms</string>

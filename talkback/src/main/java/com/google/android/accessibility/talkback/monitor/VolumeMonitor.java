@@ -88,7 +88,7 @@ public class VolumeMonitor extends SameThreadBroadcastReceiver {
   /** Keep track of adjustments made by this class. */
   private final SparseIntArray selfAdjustments = new SparseIntArray(10);
 
-  /** When SandFly's own volume changes stop being ignored, by stream. */
+  /** When Karsa's own volume changes stop being ignored, by stream. */
   private final SparseLongArray selfAdjustedUntil = new SparseLongArray(10);
 
   private static final long SELF_ADJUSTMENT_MS = 1000;
@@ -132,7 +132,7 @@ public class VolumeMonitor extends SameThreadBroadcastReceiver {
     this.hintA11yVolumeControl = FeatureSupport.hasAccessibilityAudioStream(context);
   }
 
-  /** Sets the feedback that gets each volume change SandFly did not make. */
+  /** Sets the feedback that gets each volume change Karsa did not make. */
   public void setVolumeChangeFeedback(@Nullable VolumeChangeFeedback volumeChangeFeedback) {
     this.volumeChangeFeedback = volumeChangeFeedback;
   }
@@ -163,7 +163,7 @@ public class VolumeMonitor extends SameThreadBroadcastReceiver {
   }
 
   /**
-   * Keeps changes of {@code streamType} for a moment from being announced, because SandFly is
+   * Keeps changes of {@code streamType} for a moment from being announced, because Karsa is
    * making one and has said the new volume already. Android can report one change more than once,
    * for the streams that share a volume.
    */
@@ -479,7 +479,7 @@ public class VolumeMonitor extends SameThreadBroadcastReceiver {
   }
 
   /**
-   * Whether a phone call rings or goes on. The audio mode covers SandFly without the phone
+   * Whether a phone call rings or goes on. The audio mode covers Karsa without the phone
    * permission, and the volume changes Android reports before the call state.
    */
   private boolean isPhoneBusy() {

@@ -123,6 +123,39 @@ public final class GestureConfiguration {
             : DEFAULT_SWIPE_START_TIME_MS;
   }
 
+  /** The default distance a one-finger swipe moves before it is confirmed, in centimeters. */
+  public static final float DEFAULT_SWIPE_DISTANCE_CM = 0.7f;
+
+  private static final float MIN_SWIPE_DISTANCE_CM = 0.5f;
+
+  private static final float MAX_SWIPE_DISTANCE_CM = 1.3f;
+
+  private static volatile float swipeDistanceCm = DEFAULT_SWIPE_DISTANCE_CM;
+
+  /** Returns the user-set swipe confirmation distance in centimeters. */
+  public static float getSwipeDistanceCm() {
+    return swipeDistanceCm;
+  }
+
+  /**
+   * Sets the swipe confirmation distance in centimeters. Values outside the supported range fall
+   * back to the default so a corrupted backup cannot disable swipes.
+   */
+  public static void setSwipeDistanceCm(float distanceCm) {
+    swipeDistanceCm =
+        distanceCm >= MIN_SWIPE_DISTANCE_CM && distanceCm <= MAX_SWIPE_DISTANCE_CM
+            ? distanceCm
+            : DEFAULT_SWIPE_DISTANCE_CM;
+  }
+
+  /**
+   * Returns how long a before-lift one-finger swipe waits for a second finger to land. Uses one tap
+   * timeout rather than two so brisk swipes trigger sooner while two-finger touches still cancel.
+   */
+  public static int getBeforeLiftWaitMs() {
+    return ViewConfiguration.getTapTimeout();
+  }
+
   /**
    * Returns how long after a finger goes down the next finger of a {@code fingerCount}-finger swipe
    * may land.
@@ -218,7 +251,7 @@ public final class GestureConfiguration {
    * Returns the gestures that start with the one-finger swipe {@code swipeGestureId}: its swipe and
    * hold, the back-and-forth and angle gestures that start in its direction, their swipe and hold
    * versions, and the swipes in three directions that start in its direction. Empty for every other
-   * gesture. Swipe and hold gestures are SandFly's own
+   * gesture. Swipe and hold gestures are Karsa's own
    * detection's, from Android 13.
    */
   @RequiresApi(Build.VERSION_CODES.TIRAMISU)

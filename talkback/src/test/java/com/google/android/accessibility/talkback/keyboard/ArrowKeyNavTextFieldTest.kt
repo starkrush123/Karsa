@@ -56,7 +56,7 @@ class ArrowKeyNavTextFieldTest {
   private lateinit var field: AccessibilityNodeInfoCompat
   private lateinit var button: AccessibilityNodeInfoCompat
   private var inputFocusNode: AccessibilityNodeInfoCompat? = null
-  private var sandFlyFocusNode: AccessibilityNodeInfoCompat? = null
+  private var karsaFocusNode: AccessibilityNodeInfoCompat? = null
 
   @Before
   fun setUp() {
@@ -92,7 +92,7 @@ class ArrowKeyNavTextFieldTest {
         AccessibilityNodeInfo.obtain(View(context)).apply { text = "Chat" }
       )
     inputFocusNode = field
-    sandFlyFocusNode = button
+    karsaFocusNode = button
   }
 
   @After
@@ -100,14 +100,14 @@ class ArrowKeyNavTextFieldTest {
     TutorialHooks.listener = null
   }
 
-  private fun manager(keymap: Keymap, sandFlyKey: SandFlyKey? = null): KeyComboManager {
+  private fun manager(keymap: Keymap, karsaKey: KarsaKey? = null): KeyComboManager {
     val prefs = SharedPreferencesUtils.getSharedPreferences(context).edit()
     prefs.putString(
       context.getString(R.string.pref_select_keymap_key),
       context.getString(keymap.valueRes),
     )
-    if (sandFlyKey != null) {
-      prefs.putString(keymap.sandFlyKeyPref, context.getString(sandFlyKey.valueRes))
+    if (karsaKey != null) {
+      prefs.putString(keymap.karsaKeyPref, context.getString(karsaKey.valueRes))
     }
     prefs.commit()
     val monitor =
@@ -116,7 +116,7 @@ class ArrowKeyNavTextFieldTest {
 
         override fun getAccessibilityFocus(
           useInputFocusIfEmpty: Boolean
-        ): AccessibilityNodeInfoCompat? = sandFlyFocusNode
+        ): AccessibilityNodeInfoCompat? = karsaFocusNode
       }
     val service =
       object : AccessibilityService() {
@@ -163,7 +163,7 @@ class ArrowKeyNavTextFieldTest {
 
   private fun KeyComboManager.up(keyCode: Int) = key(KeyEvent.ACTION_UP, keyCode)
 
-  /** Presses and releases [keyCode]; returns whether SandFly took the press. */
+  /** Presses and releases [keyCode]; returns whether Karsa took the press. */
   private fun KeyComboManager.press(keyCode: Int): Boolean {
     val taken = down(keyCode)
     up(keyCode)
@@ -179,9 +179,9 @@ class ArrowKeyNavTextFieldTest {
     onAccessibilityEvent(event, null)
   }
 
-  /** Moves SandFly focus to [node], as the command just run does. */
+  /** Moves Karsa focus to [node], as the command just run does. */
   private fun KeyComboManager.focus(node: AccessibilityNodeInfoCompat) {
-    sandFlyFocusNode = node
+    karsaFocusNode = node
     event(AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED, node)
   }
 
@@ -196,8 +196,8 @@ class ArrowKeyNavTextFieldTest {
   fun keyboardPhoneArrowKeysMovePastATextFieldWithInputFocus() {
     for (keymap in listOf(Keymap.KEYBOARD_PHONE, Keymap.KEYBOARD_PHONE_SINGLE_KEYS)) {
       commands.clear()
-      sandFlyFocusNode = button
-      val manager = manager(keymap, SandFlyKey.SYM)
+      karsaFocusNode = button
+      val manager = manager(keymap, KarsaKey.SYM)
       manager.moveToField()
       assertTrue(manager.press(KeyEvent.KEYCODE_DPAD_RIGHT))
       assertTrue(manager.press(KeyEvent.KEYCODE_DPAD_LEFT))
@@ -207,7 +207,7 @@ class ArrowKeyNavTextFieldTest {
 
   @Test
   fun keyboardPhoneEnterActivatesATextFieldMovedToAndArrowKeysThenEdit() {
-    val manager = manager(Keymap.KEYBOARD_PHONE, SandFlyKey.SYM)
+    val manager = manager(Keymap.KEYBOARD_PHONE, KarsaKey.SYM)
     manager.moveToField()
     // Enter clicks the field instead of going to it.
     assertTrue(manager.press(KeyEvent.KEYCODE_ENTER))
@@ -225,7 +225,7 @@ class ArrowKeyNavTextFieldTest {
 
   @Test
   fun typingIntoATextFieldMovedToStartsEditing() {
-    val manager = manager(Keymap.KEYBOARD_PHONE, SandFlyKey.SYM)
+    val manager = manager(Keymap.KEYBOARD_PHONE, KarsaKey.SYM)
     manager.moveToField()
     assertFalse(manager.press(KeyEvent.KEYCODE_A))
     assertFalse(manager.press(KeyEvent.KEYCODE_DPAD_LEFT))
@@ -234,7 +234,7 @@ class ArrowKeyNavTextFieldTest {
 
   @Test
   fun keyboardPhoneNewScreenWithInputFocusInATextFieldLeavesArrowKeysToNavigation() {
-    val manager = manager(Keymap.KEYBOARD_PHONE, SandFlyKey.SYM)
+    val manager = manager(Keymap.KEYBOARD_PHONE, KarsaKey.SYM)
     manager.event(AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED)
     manager.focus(button)
     // Letters type into the field, which has input focus.
@@ -251,8 +251,8 @@ class ArrowKeyNavTextFieldTest {
   }
 
   @Test
-  fun aTextFieldThatANewScreenPutsSandFlyFocusOnIsEdited() {
-    val manager = manager(Keymap.KEYBOARD_PHONE, SandFlyKey.SYM)
+  fun aTextFieldThatANewScreenPutsKarsaFocusOnIsEdited() {
+    val manager = manager(Keymap.KEYBOARD_PHONE, KarsaKey.SYM)
     manager.event(AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED)
     manager.focus(field)
     assertFalse(manager.press(KeyEvent.KEYCODE_DPAD_RIGHT))
@@ -260,9 +260,9 @@ class ArrowKeyNavTextFieldTest {
   }
 
   @Test
-  fun sandFlyKeymapUpDownOrEnterOnATextFieldMovedToStartsEditing() {
+  fun karsaKeymapUpDownOrEnterOnATextFieldMovedToStartsEditing() {
     ArrowKeyNav.setOn(context, true)
-    val manager = manager(Keymap.SANDFLY)
+    val manager = manager(Keymap.KARSA)
     assertTrue(ArrowKeyNav.isOn(context))
     manager.moveToField()
     assertTrue(manager.press(KeyEvent.KEYCODE_DPAD_RIGHT))
@@ -287,7 +287,7 @@ class ArrowKeyNavTextFieldTest {
   @Test
   fun aClickOnATextFieldMovedToStartsEditing() {
     ArrowKeyNav.setOn(context, true)
-    val manager = manager(Keymap.SANDFLY)
+    val manager = manager(Keymap.KARSA)
     manager.moveToField()
     manager.event(AccessibilityEvent.TYPE_VIEW_CLICKED, field)
     assertFalse(manager.press(KeyEvent.KEYCODE_DPAD_RIGHT))

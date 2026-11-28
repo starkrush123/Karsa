@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Klepněte <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g>. Prsty položte současně a současně je zvedněte, rychle a bez posunutí.</string>
     <string name="gesture_trainer_how_taps_quick">Klepejte rychle a na stejné místo: další klepnutí musí přijít do <xliff:g id="gap">%1$d</xliff:g> ms od předchozího.</string>
     <string name="gesture_trainer_how_hold">Dotkněte se obrazovky současně <xliff:g id="fingers">%1$s</xliff:g> a nechte prsty bez pohybu a bez posunutí alespoň <xliff:g id="hold">%2$d</xliff:g> ms.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Pokud není přiřazen jiný příkaz, toto gesto vypne SandFly. V trenéru nespustí nic.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Pokud není přiřazen jiný příkaz, toto gesto vypne Karsa. V trenéru nespustí nic.</string>
     <string name="gesture_trainer_how_taps_hold">Klepněte <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g> a při posledním klepnutí nechte prsty na obrazovce bez pohybu alespoň <xliff:g id="hold">%3$d</xliff:g> ms.</string>
     <string name="gesture_trainer_how_three_finger_hand">Použijte palec, ukazováček a prostředníček.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Položte ukazováček a prostředníček vedle sebe a palec a prsteníček několik centimetrů od nich po obou stranách. Pak stáhněte všechny čtyři konečky prstů do jednoho bodu.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Zatřesení jsou slabá. Vyšší hodnota nastavení <xliff:g id="setting">%1$s</xliff:g> rozpozná slabší zatřesení a může rozpoznat i nošení telefonu jako zatřesení.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Druhé přejetí začíná pozdě. Delší hodnota nastavení <xliff:g id="setting">%1$s</xliff:g> umožní pozdější druhé přejetí a jednoduché přejetí pak déle čeká, než se spustí.</string>
     <string name="gesture_trainer_scrub_two_finger_on">Nastavení <xliff:g id="setting">%1$s</xliff:g> je zapnuto.</string>
-    <string name="gesture_trainer_scrub_two_finger_off">Nastavení <xliff:g id="setting">%1$s</xliff:g> je vypnuto: přejetí dvěma prsty posouvají obsah aplikace a přejetí tam a zpět většinou také posouvá. Se zapnutým nastavením spouštějí přejetí dvěma prsty místo posouvání příkazy SandFly.</string>
+    <string name="gesture_trainer_scrub_two_finger_off">Nastavení <xliff:g id="setting">%1$s</xliff:g> je vypnuto: přejetí dvěma prsty posouvají obsah aplikace a přejetí tam a zpět většinou také posouvá. Se zapnutým nastavením spouštějí přejetí dvěma prsty místo posouvání příkazy Karsa.</string>
     <string name="gesture_trainer_measure_first_stroke">první přejetí <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">druhé přejetí <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">celé gesto <xliff:g id="ms">%1$d</xliff:g> ms</string>

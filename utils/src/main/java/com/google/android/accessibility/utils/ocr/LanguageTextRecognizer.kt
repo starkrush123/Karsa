@@ -28,7 +28,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  * The recognizers run in the `:mlkit` process, through [MlKitHelper], since they load Google Play
  * services code, and an update of Google Play services stops every process with its code loaded.
  * Images are taken as bitmaps, not as ML Kit InputImages: InputImage.fromBitmap needs ML Kit's
- * context, which ML Kit's content provider sets up in SandFly's process only after the user unlocks
+ * context, which ML Kit's content provider sets up in Karsa's process only after the user unlocks
  * the phone once it has started.
  */
 class LanguageTextRecognizer

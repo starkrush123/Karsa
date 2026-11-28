@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="braille_ime_service_name">Брайлівська клавіатура SandFly</string>
+  <string name="braille_ime_service_name">Брайлівська клавіатура Karsa</string>
   <string name="braille_ime_bd_mode_name">Введення тексту на брайлівському дисплеї</string>
   <string name="switch_to_tabletop_announcement">Настільний режим. Поверніть пристрій зарядним портом ліворуч.</string>
   <string name="calibration_tip_announcement">Щоб оновити положення крапок, утримуйте екран %d пальцями.</string>
@@ -10,7 +10,7 @@
   <string name="switched_to_uncontracted_announcement">Ви перейшли на розширену брайлівську розкладку клавіатури</string>
   <string name="braille_ime_displayed_name">брайлівська клавіатура</string>
   <string name="multiple_languages_braille_ime_displayed_name">брайлівська клавіатура, %s</string>
-  <string name="input_view_caption">Брайлівська клавіатура SandFly. Щоб дізнатися більше, відвідайте сторінку g.co/help/braille</string>
+  <string name="input_view_caption">Брайлівська клавіатура Karsa. Щоб дізнатися більше, відвідайте сторінку g.co/help/braille</string>
   <string name="perform_action_next">Далі</string>
   <string name="perform_action_submitting">Надсилання тексту</string>
   <string name="calibration_step1_hold_left_or_right_finger_announcement">Почнімо оновлювати положення крапок. Спершу запишемо крапки для %s.</string>
@@ -101,12 +101,12 @@
   <string name="bk_pref_category_title_keyboard">Клавіатура</string>
   <string name="not_enough_touch_points_dialog_title">Ваш пристрій не підтримує брайлівську клавіатуру</string>
   <string name="not_enough_touch_points_dialog_message">Ваш пристрій підтримує недостатню кількість точок взаємодії. Щоб дізнатися більше, зв\'яжіться з виробником вашого пристрою.</string>
-  <string name="talkback_off_dialog_title">Увімкніть SandFly, щоб використовувати брайлівську клавіатуру</string>
+  <string name="talkback_off_dialog_title">Увімкніть Karsa, щоб використовувати брайлівську клавіатуру</string>
   <string name="talkback_off_dialog_positive_button">Увімкнути в налаштуваннях спеціальних можливостей</string>
-  <string name="talkback_suspend_dialog_title">Активувати SandFly для використання брайлівської клавіатури</string>
-  <string name="talkback_off_or_suspend_dialog_message">Коли ввімкнено SandFly, можна вводити брайлівські символи, торкаючись екрана.</string>
-  <string name="talkback_off_custom_gestures_dialog_title">Щоб змінити жест, увімкніть SandFly</string>
-  <string name="talkback_off_custom_gestures_dialog_message">Функцію SandFly вимкнено. Увімкніть її, щоб змінити жести для брайлівської клавіатури.</string>
+  <string name="talkback_suspend_dialog_title">Активувати Karsa для використання брайлівської клавіатури</string>
+  <string name="talkback_off_or_suspend_dialog_message">Коли ввімкнено Karsa, можна вводити брайлівські символи, торкаючись екрана.</string>
+  <string name="talkback_off_custom_gestures_dialog_title">Щоб змінити жест, увімкніть Karsa</string>
+  <string name="talkback_off_custom_gestures_dialog_message">Функцію Karsa вимкнено. Увімкніть її, щоб змінити жести для брайлівської клавіатури.</string>
   <string name="talkback_off_custom_gestures_dialog_positive_button">Відкрити налаштування</string>
   <string name="reset_gestures_dialog_title">Скинути всі жести?</string>
   <string name="reset_gestures_dialog_message">Для всіх жестів для брайлівської клавіатури буде відновлено значення за умовчанням</string>
@@ -121,7 +121,7 @@
   <string name="custom_gestures_dialog_reset_to_default_button">Відновити значення за умовчанням</string>
   <string name="custom_gestures_dialog_remove_button">Вилучити жест</string>
   <string name="change_gestures_dialog_message_title">Як змінити жест</string>
-  <string name="change_gestures_dialog_message">На наступному екрані відкриється брайлівська клавіатура, і ви не зможете використовувати жести SandFly.\n\nКоли ця клавіатура відкриється, виконайте потрібний жест або проведіть двома пальцями вниз, щоб її закрити й скасувати зміну жесту.\n\nПереглянути доступні жести\n</string>
+  <string name="change_gestures_dialog_message">На наступному екрані відкриється брайлівська клавіатура, і ви не зможете використовувати жести Karsa.\n\nКоли ця клавіатура відкриється, виконайте потрібний жест або проведіть двома пальцями вниз, щоб її закрити й скасувати зміну жесту.\n\nПереглянути доступні жести\n</string>
   <string name="change_gestures_dialog_message_link">Переглянути доступні жести</string>
   <string name="change_gestures_dialog_dont_show_checkbox">Більше не показувати це повідомлення</string>
   <string name="change_gestures_dialog_positive_button">Продовжити</string>
@@ -133,11 +133,11 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Не використовувати</string>
   <string name="next_keyboard">Наступна клавіатура</string>
   <string name="braille_tutorial_title">Навчальний посібник до брайлівської клавіатури</string>
-  <string name="tutorial_intro_description">Коли ввімкнено брайлівську розкладку клавіатури, ви можете вводити шестикрапкові брайлівські символи, торкаючись екрана.\n\nЗараз використовується уніфікований англійський шрифт Брайля. Щоб змінити мову введення, перейдіть у налаштування SandFly.\n\nЩоб вводити брайлівські символи, потрібно тримати й використовувати телефон по-іншому.</string>
+  <string name="tutorial_intro_description">Коли ввімкнено брайлівську розкладку клавіатури, ви можете вводити шестикрапкові брайлівські символи, торкаючись екрана.\n\nЗараз використовується уніфікований англійський шрифт Брайля. Щоб змінити мову введення, перейдіть у налаштування Karsa.\n\nЩоб вводити брайлівські символи, потрібно тримати й використовувати телефон по-іншому.</string>
   <string name="next_step">Далі</string>
   <string name="leave_keyboard">Закрити брайлівську клавіатуру</string>
-  <string name="hold_six_fingers_description">Ви не зможете використовувати звичайні жести SandFly із брайлівською клавіатурою.\n\nЩоб почати, налаштуємо положення шести брайлівських крапок для введення.</string>
-  <string name="rotate_orientation_description_1">Ви більше не зможете використовувати звичайні жести SandFly. Функція SandFly недоступна, коли використовується брайлівська клавіатура.</string>
+  <string name="hold_six_fingers_description">Ви не зможете використовувати звичайні жести Karsa із брайлівською клавіатурою.\n\nЩоб почати, налаштуємо положення шести брайлівських крапок для введення.</string>
+  <string name="rotate_orientation_description_1">Ви більше не зможете використовувати звичайні жести Karsa. Функція Karsa недоступна, коли використовується брайлівська клавіатура.</string>
   <string name="rotate_orientation_description_2">Щоб розпочати, тримайте телефон екраном від себе.</string>
   <string name="tap_to_continue">Двічі торкніться екрана, щоб продовжити</string>
   <string name="instruction_type_letter_a">Натисніть крапку 1 лівим вказівним пальцем, щоб ввести букву \"A\"</string>
@@ -155,7 +155,7 @@
   <string name="result_swipe_down">КУРСОР ПЕРЕМІЩЕНО ВПЕРЕД</string>
   <string name="result_swipe_down_2_fingers">СХОВАТИ КЛАВІАТУРУ</string>
   <string name="result_swipe_down_3_fingers">НАСТУПНА КЛАВІАТУРА</string>
-  <string name="rotate_orientation_announcement">Ви більше не зможете використовувати звичайні жести SandFly. Функція SandFly недоступна, коли використовується брайлівська клавіатура.\n\n%1$s</string>
+  <string name="rotate_orientation_announcement">Ви більше не зможете використовувати звичайні жести Karsa. Функція Karsa недоступна, коли використовується брайлівська клавіатура.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">Щоб розпочати, візьміть телефон екраном від себе.\n\nТепер поверніть його в горизонтальне положення та візьміть за коротші сторони корпусу. Сторона з USB-портом має бути в правій руці. Покладіть вказівний, середній і безіменний пальці кожної руки на екран. Підтримуйте телефон мізинцями й великими пальцями.\n\nКоли будете готові, двічі торкніться екрана, щоб продовжити.\n\nЩоб закрити брайлівську клавіатуру, проведіть трьома пальцями вниз. Ви перейдете до звичайної клавіатури.</string>
   <string name="rotate_orientation_continue_announcement">Ваш телефон у вертикальному положенні. Поверніть його в горизонтальне положення, довшим ребром донизу. Потім поверніть телефон екраном від себе. Коли будете готові, двічі торкніться екрана, щоб продовжити.</string>
   <string name="type_letter_a_announcement">Поверніть екран від себе. Тримайте телефон обома руками за торці, щоб вказівний, середній і безіменний пальці кожної руки могли торкатися екрана.\n\nЛівий вказівний палець має лежати на крапці 1. Тепер натисніть крапку 1, щоб ввести букву \"A\"</string>
@@ -171,7 +171,7 @@
   <string name="swipe_down_3_fingers_announcement">Щоб перейти до іншої клавіатури, проведіть трьома пальцями вниз. Спробуйте зараз.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Наступна клавіатура. Зазвичай ця команда вмикає наступну клавіатуру, але зараз брайлівська клавіатура залишиться відкритою, оскільки ви ще не завершили навчання.</string>
   <string name="swipe_up_3_fingers_announcement">Ви також можете вводити текст у настільному режимі, поклавши телефон на стіл. Щоб завершити навчання, проведіть трьома пальцями вгору та знайдіть відповідний варіант</string>
-  <string name="open_context_menu_announcement">Відкрито меню параметрів. Переверніть телефон екраном до себе й тримайте його як зазвичай. Тепер ви можете використовувати звичайні жести SandFly для навігації. Проведіть пальцем праворуч, щоб переглянути інші варіанти.</string>
+  <string name="open_context_menu_announcement">Відкрито меню параметрів. Переверніть телефон екраном до себе й тримайте його як зазвичай. Тепер ви можете використовувати звичайні жести Karsa для навігації. Проведіть пальцем праворуч, щоб переглянути інші варіанти.</string>
   <string name="hold_six_fingers_announcement">%s\nПокладіть пристрій на стіл. Натисніть і втримуйте екран безіменним, середнім та вказівним пальцями кожної руки в тому положенні, у якому вам зручно вводити текст.</string>
   <string name="hold_six_fingers_inactive_announcement">Покладіть пристрій на стіл. Натисніть і втримуйте екран безіменним, середнім та вказівним пальцями кожної руки в тому положенні, у якому вам зручно вводити текст.</string>
   <string name="finish_tutorial_announcement">Показ брайлівської клавіатури. Тримайте телефон екраном від себе. Потім поверніть його горизонтально. Почніть вводити текст.</string>
@@ -203,7 +203,7 @@
   <string name="custom_gesture_conflict_try_another">Цей жест використовується для дії \"%1$s\", і його не можна змінити. Спробуйте інший жест. %2$s</string>
   <string name="custom_gesture_cannot_used">Цей жест не можна використовувати</string>
   <string name="custom_gesture_no_gesture">Жест не виконано</string>
-  <string name="custom_gesture_try_another">Спробуйте інший жест. Щоб переглянути список усіх доступних жестів, перейдіть у Довідковий центр брайлівської клавіатури в SandFly. <xliff:g id="cancel">%s</xliff:g></string>
+  <string name="custom_gesture_try_another">Спробуйте інший жест. Щоб переглянути список усіх доступних жестів, перейдіть у Довідковий центр брайлівської клавіатури в Karsa. <xliff:g id="cancel">%s</xliff:g></string>
   <string name="custom_gesture_no_match">Жести не збігаються</string>
   <string name="custom_gesture_perform_again">Знову виконайте жест, який хочете використовувати. %s</string>
     <string name="tabletop_port_left_announcement">Настільний режим, порт зарядки зліва</string>

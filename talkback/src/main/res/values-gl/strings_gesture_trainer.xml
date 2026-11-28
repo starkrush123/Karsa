@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Toca <xliff:g id="taps">%1$s</xliff:g> con <xliff:g id="fingers">%2$s</xliff:g>. Pon os dedos á vez e levántaos á vez, rapidamente, sen deslizalos.</string>
     <string name="gesture_trainer_how_taps_quick">Fai os toques rápidos e no mesmo punto: o seguinte toque debe chegar antes de <xliff:g id="gap">%1$d</xliff:g> ms despois do anterior.</string>
     <string name="gesture_trainer_how_hold">Pon <xliff:g id="fingers">%1$s</xliff:g> na pantalla á vez e mantenos quietos, sen deslizalos, durante polo menos <xliff:g id="hold">%2$d</xliff:g> ms.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Se non ten outro comando asignado, este xesto desactiva SandFly. No adestramento non executa nada.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Se non ten outro comando asignado, este xesto desactiva Karsa. No adestramento non executa nada.</string>
     <string name="gesture_trainer_how_taps_hold">Toca <xliff:g id="taps">%1$s</xliff:g> con <xliff:g id="fingers">%2$s</xliff:g> e, no último toque, deixa os dedos quietos na pantalla durante polo menos <xliff:g id="hold">%3$d</xliff:g> ms.</string>
     <string name="gesture_trainer_how_three_finger_hand">Usa o polgar, o índice e o dedo medio.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Pon o índice e o dedo medio un ao lado do outro, e o polgar e o anular a poucos centímetros, un a cada lado. Despois xunta as catro puntas dos dedos nun só punto.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">As axitacións son leves. Un valor máis alto en <xliff:g id="setting">%1$s</xliff:g> detecta axitacións máis leves e pode detectar como axitación o feito de levar o teléfono.</string>
     <string name="gesture_trainer_advice_two_stroke_time">O segundo deslizamento comeza tarde. Un valor máis longo en <xliff:g id="setting">%1$s</xliff:g> permite un segundo deslizamento máis tardío, e entón un deslizamento único agarda máis antes de executarse.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> está activado.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> está desactivado: os deslizamentos con 2 dedos desprazan a aplicación, e o fregado tamén despraza case sempre. Coa opción activada, os deslizamentos con 2 dedos executan comandos de SandFly en lugar de desprazar.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> está desactivado: os deslizamentos con 2 dedos desprazan a aplicación, e o fregado tamén despraza case sempre. Coa opción activada, os deslizamentos con 2 dedos executan comandos de Karsa en lugar de desprazar.</string>
     <string name="gesture_trainer_measure_first_stroke">primeiro deslizamento <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">segundo deslizamento <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">xesto completo <xliff:g id="ms">%1$d</xliff:g> ms</string>

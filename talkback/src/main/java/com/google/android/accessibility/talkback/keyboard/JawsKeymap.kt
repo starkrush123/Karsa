@@ -19,9 +19,9 @@ import android.view.KeyEvent
 import com.google.android.accessibility.talkback.R
 
 /**
- * The default shortcuts of the JAWS keymap: JAWS's desktop keystrokes, with the SandFly key as the
+ * The default shortcuts of the JAWS keymap: JAWS's desktop keystrokes, with the Karsa key as the
  * JAWS key (Insert), and its laptop clicks and cursor keys, which need no number pad. The arrow keys
- * move SandFly focus as on a computer, and Tab moves between items that take input focus. The
+ * move Karsa focus as on a computer, and Tab moves between items that take input focus. The
  * review cursor works as the JAWS cursor: while it's on, the arrow keys move it over the screen as
  * it is laid out and clicks go where it is. In browse mode, single keys move as JAWS's quick
  * navigation keys do.
@@ -32,52 +32,52 @@ object JawsKeymap : KeymapDefaults() {
       putDesktopKeys()
       // Windows + D shows the desktop.
       putSystemKeys(META)
-      put(R.string.keycombo_shortcut_perform_click, sandFly(NONE, KeyEvent.KEYCODE_8))
-      put(R.string.keycombo_shortcut_perform_long_click, sandFly(NONE, KeyEvent.KEYCODE_9))
-      put(R.string.keycombo_shortcut_other_custom_actions, sandFly(NONE, KeyEvent.KEYCODE_MENU))
-      put(R.string.keycombo_shortcut_global_refocus_current_node, sandFly(NONE, KeyEvent.KEYCODE_DPAD_UP))
+      put(R.string.keycombo_shortcut_perform_click, karsa(NONE, KeyEvent.KEYCODE_8))
+      put(R.string.keycombo_shortcut_perform_long_click, karsa(NONE, KeyEvent.KEYCODE_9))
+      put(R.string.keycombo_shortcut_other_custom_actions, karsa(NONE, KeyEvent.KEYCODE_MENU))
+      put(R.string.keycombo_shortcut_global_refocus_current_node, karsa(NONE, KeyEvent.KEYCODE_DPAD_UP))
 
       // The JAWS cursor is the review cursor.
-      put(R.string.keycombo_shortcut_review_cursor_on, sandFly(NONE, KeyEvent.KEYCODE_P))
-      put(R.string.keycombo_shortcut_review_cursor_off, sandFly(NONE, KeyEvent.KEYCODE_SEMICOLON))
-      put(R.string.keycombo_shortcut_review_move_to_focus, sandFly(NONE, KeyEvent.KEYCODE_LEFT_BRACKET))
-      put(R.string.keycombo_shortcut_focus_review_cursor, sandFly(NONE, KeyEvent.KEYCODE_RIGHT_BRACKET))
-      put(R.string.keycombo_shortcut_recognize_screen_text, sandFly(SHIFT, KeyEvent.KEYCODE_O))
+      put(R.string.keycombo_shortcut_review_cursor_on, karsa(NONE, KeyEvent.KEYCODE_P))
+      put(R.string.keycombo_shortcut_review_cursor_off, karsa(NONE, KeyEvent.KEYCODE_SEMICOLON))
+      put(R.string.keycombo_shortcut_review_move_to_focus, karsa(NONE, KeyEvent.KEYCODE_LEFT_BRACKET))
+      put(R.string.keycombo_shortcut_focus_review_cursor, karsa(NONE, KeyEvent.KEYCODE_RIGHT_BRACKET))
+      put(R.string.keycombo_shortcut_recognize_screen_text, karsa(SHIFT, KeyEvent.KEYCODE_O))
 
-      put(R.string.keycombo_shortcut_other_read_from_cursor_item, sandFly(NONE, KeyEvent.KEYCODE_DPAD_DOWN))
-      put(R.string.keycombo_shortcut_other_read_from_top, sandFly(NONE, KeyEvent.KEYCODE_B))
-      put(R.string.keycombo_shortcut_global_announce_current_title, sandFly(NONE, KeyEvent.KEYCODE_T))
+      put(R.string.keycombo_shortcut_other_read_from_cursor_item, karsa(NONE, KeyEvent.KEYCODE_DPAD_DOWN))
+      put(R.string.keycombo_shortcut_other_read_from_top, karsa(NONE, KeyEvent.KEYCODE_B))
+      put(R.string.keycombo_shortcut_global_announce_current_title, karsa(NONE, KeyEvent.KEYCODE_T))
       put(
         R.string.keycombo_shortcut_global_announce_current_time_and_date,
-        sandFly(NONE, KeyEvent.KEYCODE_F12),
+        karsa(NONE, KeyEvent.KEYCODE_F12),
       )
-      put(R.string.keycombo_shortcut_global_notifications, sandFly(NONE, KeyEvent.KEYCODE_PAGE_DOWN))
-      put(R.string.keycombo_shortcut_other_read_current_url, sandFly(NONE, KeyEvent.KEYCODE_A))
+      put(R.string.keycombo_shortcut_global_notifications, karsa(NONE, KeyEvent.KEYCODE_PAGE_DOWN))
+      put(R.string.keycombo_shortcut_other_read_current_url, karsa(NONE, KeyEvent.KEYCODE_A))
 
-      put(R.string.keycombo_shortcut_other_talkback_context_menu, sandFly(NONE, KeyEvent.KEYCODE_J))
+      put(R.string.keycombo_shortcut_other_talkback_context_menu, karsa(NONE, KeyEvent.KEYCODE_J))
       // JAWS's keyboard help.
-      put(R.string.keycombo_shortcut_toggle_key_practice, sandFly(NONE, KeyEvent.KEYCODE_1))
+      put(R.string.keycombo_shortcut_toggle_key_practice, karsa(NONE, KeyEvent.KEYCODE_1))
       putReadingControlKeys()
       putSpeechKeys()
       put(
         R.string.keycombo_shortcut_other_show_keyboard_shortcuts_dialog,
-        sandFly(SHIFT, KeyEvent.KEYCODE_SLASH),
+        karsa(SHIFT, KeyEvent.KEYCODE_SLASH),
       )
 
-      // Keys for the app: JAWS's pass key through, and every key without the SandFly key.
+      // Keys for the app: JAWS's pass key through, and every key without the Karsa key.
       put(
         R.string.keycombo_shortcut_global_toggle_key_combo_pass_through_once,
-        sandFly(NONE, KeyEvent.KEYCODE_3),
+        karsa(NONE, KeyEvent.KEYCODE_3),
       )
-      put(R.string.keycombo_shortcut_toggle_pass_keys_to_app, sandFly(SHIFT, KeyEvent.KEYCODE_Z))
-      put(R.string.keycombo_shortcut_toggle_keyboard_input, sandFly(SHIFT, KeyEvent.KEYCODE_K))
+      put(R.string.keycombo_shortcut_toggle_pass_keys_to_app, karsa(SHIFT, KeyEvent.KEYCODE_Z))
+      put(R.string.keycombo_shortcut_toggle_keyboard_input, karsa(SHIFT, KeyEvent.KEYCODE_K))
 
       // The virtual cursor is browse mode.
-      put(R.string.keycombo_shortcut_other_toggle_browse_mode_extra, sandFly(NONE, KeyEvent.KEYCODE_Z))
-      put(R.string.keycombo_shortcut_other_show_control_list, sandFly(NONE, KeyEvent.KEYCODE_F5))
-      put(R.string.keycombo_shortcut_other_show_heading_list, sandFly(NONE, KeyEvent.KEYCODE_F6))
-      put(R.string.keycombo_shortcut_other_show_link_list, sandFly(NONE, KeyEvent.KEYCODE_F7))
-      put(R.string.keycombo_shortcut_other_toggle_search, sandFly(CTRL, KeyEvent.KEYCODE_F))
+      put(R.string.keycombo_shortcut_other_toggle_browse_mode_extra, karsa(NONE, KeyEvent.KEYCODE_Z))
+      put(R.string.keycombo_shortcut_other_show_control_list, karsa(NONE, KeyEvent.KEYCODE_F5))
+      put(R.string.keycombo_shortcut_other_show_heading_list, karsa(NONE, KeyEvent.KEYCODE_F6))
+      put(R.string.keycombo_shortcut_other_show_link_list, karsa(NONE, KeyEvent.KEYCODE_F7))
+      put(R.string.keycombo_shortcut_other_toggle_search, karsa(CTRL, KeyEvent.KEYCODE_F))
       put(R.string.keycombo_shortcut_navigate_next_row, browse(CTRL or ALT, KeyEvent.KEYCODE_DPAD_DOWN))
       put(R.string.keycombo_shortcut_navigate_previous_row, browse(CTRL or ALT, KeyEvent.KEYCODE_DPAD_UP))
       put(R.string.keycombo_shortcut_navigate_next_column, browse(CTRL or ALT, KeyEvent.KEYCODE_DPAD_RIGHT))

@@ -168,7 +168,7 @@ class SymbolDictionaryTest {
     SpeechDictionary.load(context, prefs)
     SpeechDictionary.onWindowShown("com.example")
 
-    // Where SandFly names the character, it says the entry's text instead.
+    // Where Karsa names the character, it says the entry's text instead.
     assertEquals("hashmark", SpeechCleanupUtils.getCleanValueFor(context, '#'))
     assertEquals("hashmark", SpeechCleanupUtils.characterToName(context, '#'))
     assertEquals("hashmark", SpeechCleanupUtils.cleanUp(context, "#").toString())
@@ -283,7 +283,7 @@ class SymbolDictionaryTest {
   }
 
   @Test
-  fun characterInSandFlyWindowsKeepsItsName() {
+  fun characterInKarsaWindowsKeepsItsName() {
     val context = RuntimeEnvironment.getApplication()
     SymbolDictionary.write(prefs, listOf(entry("#", "hashmark")))
     prefs.edit().commit()

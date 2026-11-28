@@ -23,8 +23,8 @@ import com.google.android.accessibility.utils.SharedPreferencesUtils
 
 /**
  * Lets automation apps, such as Tasker or MacroDroid, turn notification speech on or off, stop a
- * notification being read, or have the notifications read. Each action is SandFly's app ID
- * followed by [ON], [OFF], [TOGGLE], [STOP] or [READ_ALL], sent as a broadcast to SandFly. Any
+ * notification being read, or have the notifications read. Each action is Karsa's app ID
+ * followed by [ON], [OFF], [TOGGLE], [STOP] or [READ_ALL], sent as a broadcast to Karsa. Any
  * app can send them, so they work only after the user allows automation apps.
  */
 class NotificationAutomationReceiver : BroadcastReceiver() {

@@ -85,6 +85,7 @@ import android.graphics.Rect;
 import android.graphics.Region;
 import android.os.Build;
 import android.os.Handler;
+import android.os.Looper;
 import android.os.SystemClock;
 import android.text.TextUtils;
 import android.util.DisplayMetrics;
@@ -324,7 +325,7 @@ public class TouchInteractionMonitor
   private final Runnable edgeSwipeStallCheck = this::checkEdgeSwipeStall;
   // Taps in the corners of the screen, when a corner gesture has an action.
   private final CornerTapTracker cornerTapTracker;
-  // Watches have their own edge swipes, so SandFly's edge and corner gestures are off there.
+  // Watches have their own edge swipes, so Karsa's edge and corner gestures are off there.
   private final boolean edgeGesturesOff = FormFactorUtils.isAndroidWear();
   // The system tap timeout, the default corner tap time limit.
   private final long systemTapTimeoutMs;
@@ -374,7 +375,7 @@ public class TouchInteractionMonitor
   // Touches since the last clear state that ended in touch exploration, as when Android's touch
   // explorer keeps fingers that have lifted.
   private int endsWithoutClear = 0;
-  // Whether a finger went down, as Android reported to SandFly, since touch interacting began.
+  // Whether a finger went down, as Android reported to Karsa, since touch interacting began.
   private boolean fingerDownWhileInteracting = false;
   // A list of motion events that should be queued until a pending transition has taken place.
   private final Queue<MotionEvent> queuedMotionEvents = new LinkedList<>();
@@ -435,7 +436,7 @@ public class TouchInteractionMonitor
   private final Rect lastExploredBounds = new Rect();
   private boolean skipLookupsInLastExploredBounds;
   private final SharedPreferences sharedPreferences;
-  // Whether the touch in progress is one SandFly sent, which goes to the app as it is.
+  // Whether the touch in progress is one Karsa sent, which goes to the app as it is.
   private boolean passingSyntheticTouch;
   // Whether the touch in progress went down while touch was locked, and so does nothing.
   private boolean ignoringLockedTouch;
@@ -548,7 +549,7 @@ public class TouchInteractionMonitor
     displayId = context.getDisplay().getDisplayId();
     mainHandler = new Handler(context.getMainLooper());
     twoStrokeSwipes =
-        new TwoStrokeSwipes(mainHandler, this::isGestureAssignedForMatching, this::postGesture);
+        new TwoStrokeSwipes(mainHandler, this::isGestureAssignedForMatching, this::postGestureAsync);
     this.touchExplorationModeFailureReporter = touchExplorationModeFailureReporter;
     gestureDetector =
         new GestureManifold(
@@ -651,7 +652,7 @@ public class TouchInteractionMonitor
     readCornerSettings(prefs);
     readEdgeScrolls(prefs);
     readEdgeMenus(prefs);
-    // While SandFly takes two-finger swipes, up and down strokes have no other use, so a scrub may
+    // While Karsa takes two-finger swipes, up and down strokes have no other use, so a scrub may
     // go any way. Otherwise they scroll the app.
     scrubTracker =
         new TwoFingerScrubTracker(
@@ -773,6 +774,12 @@ public class TouchInteractionMonitor
             context.getResources(),
             R.string.pref_swipe_start_time_key,
             R.string.pref_swipe_start_time_default));
+    GestureConfiguration.setSwipeDistanceCm(
+        SharedPreferencesUtils.getFloatFromStringPref(
+            prefs,
+            context.getResources(),
+            R.string.pref_swipe_distance_key,
+            R.string.pref_swipe_distance_default));
     GestureConfiguration.setSwipesBeforeLift(SwipesBeforeLift.isOn(context));
     twoStrokeSwipes.setTimeMs(
         SharedPreferencesUtils.getIntFromStringPref(
@@ -935,6 +942,7 @@ public class TouchInteractionMonitor
         } else if (context.getString(R.string.pref_multi_tap_timeout_key).equals(key)
             || context.getString(R.string.pref_swipe_hold_time_key).equals(key)
             || context.getString(R.string.pref_swipe_start_time_key).equals(key)
+            || context.getString(R.string.pref_swipe_distance_key).equals(key)
             || context.getString(R.string.pref_swipes_before_lift_key).equals(key)
             || context.getString(R.string.pref_two_stroke_swipe_time_key).equals(key)
             || GestureProfiles.ACTIVE_KEY.equals(key)
@@ -998,7 +1006,7 @@ public class TouchInteractionMonitor
       lastFingerY = event.getY(0);
     }
     if (event.getActionMasked() == ACTION_DOWN && SyntheticTouches.takeIfExpected()) {
-      // SandFly's own touch, such as the swipe of pull to refresh: the app gets it as it is.
+      // Karsa's own touch, such as the swipe of pull to refresh: the app gets it as it is.
       passingSyntheticTouch = true;
       requestDelegating("syntheticTouch");
       return;
@@ -1006,7 +1014,7 @@ public class TouchInteractionMonitor
     if (passingSyntheticTouch) {
       return;
     }
-    // While touch is locked, a touch does nothing and nothing reaches the app. A gesture SandFly
+    // While touch is locked, a touch does nothing and nothing reaches the app. A gesture Karsa
     // sends itself, such as a script's, is expected and handed on above.
     if (event.getActionMasked() == ACTION_DOWN) {
       ignoringLockedTouch = false;
@@ -1159,7 +1167,7 @@ public class TouchInteractionMonitor
             break;
           case 2:
             if (!gestureDetector.isTwoFingerPassthroughEnabled()) {
-              // SandFly handles two-finger swipes, so a two-finger touch never goes to the app.
+              // Karsa handles two-finger swipes, so a two-finger touch never goes to the app.
               logTwoFingerWait("two-finger swipes handled");
               return;
             }
@@ -1396,10 +1404,10 @@ public class TouchInteractionMonitor
    * touch cancelled without its knowledge, and has it set up again.
    *
    * <p>Such a touch explorer ends each touch by going from touch exploration to touch interacting
-   * and back to touch exploration, never to the clear state, without SandFly asking for touch
+   * and back to touch exploration, never to the clear state, without Karsa asking for touch
    * exploration. Android ends a touch only once its last finger lifts, so a finger is down at that
    * moment only if the next touch began before the end of the last one, as in fast typing. Android
-   * then reports that touch's finger down to SandFly, while a stuck touch explorer reports none, as
+   * then reports that touch's finger down to Karsa, while a stuck touch explorer reports none, as
    * it takes the finger straight into touch exploration. It happening without a finger down for
    * {@link #ENDS_WITHOUT_CLEAR_TO_RESET} touches in a row means the touch explorer is stuck.
    */
@@ -1889,20 +1897,19 @@ public class TouchInteractionMonitor
     return new AccessibilityGestureEvent(gestureId, tap.getDisplayId(), tap.getMotionEvents());
   }
 
-  /** Dispatch a gesture event to the main thread of the service. */
   private void dispatchGestureToMainThreadAndClear(AccessibilityGestureEvent gestureEvent) {
-    // A one-finger swipe may wait for the second swipe of a two-stroke swipe, which this may be.
-    if (!twoStrokeSwipes.offer(gestureEvent)) {
-      postGesture(gestureEvent);
-    }
+    // A one-finger swipe may wait for the second swipe of a two-stroke swipe.
+    boolean handledByTwoStroke = twoStrokeSwipes.offer(gestureEvent);
     clear();
     clearGestureDetectorOnNextDown = true;
-    // A gesture recognized from events that corner taps hand back ended in the past, with the
-    // finger as those events left it.
+    // A gesture recognized from events that corner taps hand back ended in the past.
     if (fingerDown && !replayingCornerTaps) {
       followingHeldTouch = true;
       heldTouchOffsetX = 0;
       heldTouchOffsetY = 0;
+    }
+    if (!handledByTwoStroke) {
+      dispatchGestureNow(gestureEvent);
     }
   }
 
@@ -2686,14 +2693,22 @@ public class TouchInteractionMonitor
         new AccessibilityGestureEvent(gestureId, displayId, new ArrayList<MotionEvent>()));
   }
 
-  /** Dispatch a gesture event to the main thread of the service, but do not clear state. */
+  /** Dispatch a gesture event to the main thread of the service, without clearing touch state. */
   private void dispatchGestureToMainThread(AccessibilityGestureEvent gestureEvent) {
     twoStrokeSwipes.flush();
-    postGesture(gestureEvent);
+    dispatchGestureNow(gestureEvent);
   }
 
-  /** Runs a gesture on the main thread of the service. */
-  private void postGesture(AccessibilityGestureEvent gestureEvent) {
+  /** Runs a gesture directly when already on the main looper to avoid handler queue lag. */
+  private void dispatchGestureNow(AccessibilityGestureEvent gestureEvent) {
+    if (Looper.myLooper() == mainHandler.getLooper()) {
+      boolean unused = service.onGesture(gestureEvent);
+    } else {
+      postGestureAsync(gestureEvent);
+    }
+  }
+
+  private void postGestureAsync(AccessibilityGestureEvent gestureEvent) {
     mainHandler.post(
         () -> {
           boolean unused = service.onGesture(gestureEvent);
@@ -3042,7 +3057,7 @@ public class TouchInteractionMonitor
   }
 
   /**
-   * Notes Gboard's own hover enter {@code event}, not one for the hover SandFly sends it. Gboard
+   * Notes Gboard's own hover enter {@code event}, not one for the hover Karsa sends it. Gboard
    * sends one for the character it selects when its popup of alternative characters opens, and
    * some versions, such as Gboard beta, send no pane event for the popup: a hover on a key away
    * from the finger, in a container narrower than Gboard's window, opens the popup here. Gboard's

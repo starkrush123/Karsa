@@ -1,13 +1,13 @@
 ## Makra {#macros}
 
-Makro to nazwana lista kroków, które SandFly wykonuje po kolei. Kroki mogą uruchamiać polecenia, stukać w elementy, wpisywać tekst, czekać, sprawdzać ekran oraz powtarzać lub pomijać inne kroki. Każde makro jest poleceniem. Możesz je uruchomić gestem, skrótem klawiszowym, pozycją menu, poleceniem głosowym lub skrótem na ekranie głównym.
+Makro to nazwana lista kroków, które Karsa wykonuje po kolei. Kroki mogą uruchamiać polecenia, stukać w elementy, wpisywać tekst, czekać, sprawdzać ekran oraz powtarzać lub pomijać inne kroki. Każde makro jest poleceniem. Możesz je uruchomić gestem, skrótem klawiszowym, pozycją menu, poleceniem głosowym lub skrótem na ekranie głównym.
 
-Makra tworzysz na ekranie **Makra** w ustawieniach SandFly. Możesz dodawać kroki albo nagrywać swoje czynności. Na zegarkach makra są niedostępne. Więcej możliwości dają skrypty, opisane w [](#scripts).
+Makra tworzysz na ekranie **Makra** w ustawieniach Karsa. Możesz dodawać kroki albo nagrywać swoje czynności. Na zegarkach makra są niedostępne. Więcej możliwości dają skrypty, opisane w [](#scripts).
 
 ### Utwórz makro {#macros-add}
 
-1. W ustawieniach SandFly wybierz **Makra**.
-2. Wybierz **Dodaj makro** i wpisz nazwę. SandFly otworzy ekran nowego makra.
+1. W ustawieniach Karsa wybierz **Makra**.
+2. Wybierz **Dodaj makro** i wpisz nazwę. Karsa otworzy ekran nowego makra.
 3. Wybierz **Dodaj krok**, a potem rodzaj kroku. Uzupełnij pola określające, co ma się wykonać. Zobacz [](#macros-steps).
 4. Powtarzaj krok trzeci dla kolejnych czynności.
 5. Aby wypróbować makro, wybierz **Uruchom teraz**.
@@ -31,13 +31,13 @@ Makra są też zapisywane w kopiach zapasowych ustawień. Zobacz [](#profiles).
 
 Na ekranie konkretnego makra znajdziesz te opcje.
 
-- **Uruchom teraz** wykonuje makro. Gdy SandFly jest wyłączony, pojawia się komunikat o jego wyłączeniu.
+- **Uruchom teraz** wykonuje makro. Gdy Karsa jest wyłączony, pojawia się komunikat o jego wyłączeniu.
 - **Dodaj krok** dodaje czynność. Poniżej pojawia się miejsce wstawienia, np. **Na końcu**, **Na początku** albo za wybranym krokiem. Nowy krok trafia po ostatnio dodanym. Dzięki temu kroki dodane po **Jeśli** lub po początku powtarzania trafiają do jego wnętrza.
 - **Nagraj kroki** dodaje nagrane działania w tym samym miejscu co **Dodaj krok**. Zobacz [](#macros-record).
 - **Uruchamiaj tylko, gdy** pozwala ustawić warunek uruchomienia makra. Domyślnie wybrano **Zawsze**. Jeśli warunek jest niespełniony, makro się nie wykona, a **Uruchom teraz** odczyta informację o niespełnionym warunku. Zobacz [](#macros-conditions).
-- **Aplikacja** wskazuje aplikację, w której makro ma działać. Domyślna wartość to **Wszystkie aplikacje**. Makro przypisane do aplikacji działa tylko na jej pierwszym planie. Jeśli wybierzesz **Uruchom teraz** poza nią, SandFly poinformuje, w której aplikacji działa makro.
+- **Aplikacja** wskazuje aplikację, w której makro ma działać. Domyślna wartość to **Wszystkie aplikacje**. Makro przypisane do aplikacji działa tylko na jej pierwszym planie. Jeśli wybierzesz **Uruchom teraz** poza nią, Karsa poinformuje, w której aplikacji działa makro.
 - **Pokazuj w menu Czynności** dodaje makro do menu **Czynności** i do elementu **Czynności** w sterowaniu czytaniem. Pojawia się po czynnościach aplikacji dla każdego jej elementu lub w każdej aplikacji przy ustawieniu **Wszystkie aplikacje**. Wybierz makro na liście, aby je uruchomić. Domyślnie opcja jest wyłączona.
-- **Pokazuj w menu Czynności tylko, gdy** pojawia się po włączeniu **Pokazuj w menu Czynności**. Pozwala określić warunek, który musi spełnić element, aby pojawiło się makro. Jeśli ustawisz warunek, makro liczy się jako czynność elementu dla opcji **Automatycznie zmieniaj opcję sterowania czytaniem**. SandFly wybierze wtedy **Czynności** przy tym elemencie. Bez warunku makro nie wywołuje tej zmiany.
+- **Pokazuj w menu Czynności tylko, gdy** pojawia się po włączeniu **Pokazuj w menu Czynności**. Pozwala określić warunek, który musi spełnić element, aby pojawiło się makro. Jeśli ustawisz warunek, makro liczy się jako czynność elementu dla opcji **Automatycznie zmieniaj opcję sterowania czytaniem**. Karsa wybierze wtedy **Czynności** przy tym elemencie. Bez warunku makro nie wywołuje tej zmiany.
 - **Kroki** pokazują czynności w kolejności wykonania. Kroki w warunku **Jeśli** lub w pętli są wcięte.
 - **Gesty i skrót klawiszowy** pokazują gesty, strzałki, komórki brajlowskie oraz skrót uruchamiające makro.
 - **Dodaj do ekranu głównego** tworzy skrót uruchamiający makro na ekranie, z którego je otworzysz. Zmiana nazwy makra zmienia nazwę skrótu, a usunięcie makra go wyłącza. Skróty zależą od obsługi w aplikacji ekranu głównego.
@@ -45,19 +45,19 @@ Na ekranie konkretnego makra znajdziesz te opcje.
 
 Po wybraniu kroku możesz użyć **Edytuj**, **Dodaj krok po**, **Przenieś w górę**, **Przenieś w dół** i **Usuń**. Te same pozycje znajdziesz w czynnościach ułatwień dostępu kroku. Usunięcie **Jeśli** lub początku pętli usuwa powiązane kroki **W przeciwnym razie, jeśli**, **W przeciwnym razie** i krok kończący. Kroki znajdujące się w środku zostają. Makro może mieć najwyżej 200 kroków.
 
-Jeśli w makrze brakuje pasującego kroku kończącego, np. po **Jeśli** nie ma **Koniec warunku**, SandFly wskazuje krok i problem pod nagłówkiem **Kroki**. Makra z takim błędem nie można uruchomić.
+Jeśli w makrze brakuje pasującego kroku kończącego, np. po **Jeśli** nie ma **Koniec warunku**, Karsa wskazuje krok i problem pod nagłówkiem **Kroki**. Makra z takim błędem nie można uruchomić.
 
 ### Kroki {#macros-steps}
 
 Pod **Dodaj krok** znajdziesz poniższe rodzaje kroków.
 
 - **Uruchom polecenie** wykonuje dowolne polecenie poza innym makrem. Wybierz grupę i polecenie.
-- **Kliknij element** aktywuje pierwszy element ekranu, którego tekst lub opis zawiera podany fragment, niezależnie od wielkości liter. Pierwszeństwo ma element pasujący w całości. SandFly czeka, aż element się pojawi. Czas ustawisz w polu **Sekundy oczekiwania na element**. Domyślnie są to trzy sekundy.
+- **Kliknij element** aktywuje pierwszy element ekranu, którego tekst lub opis zawiera podany fragment, niezależnie od wielkości liter. Pierwszeństwo ma element pasujący w całości. Karsa czeka, aż element się pojawi. Czas ustawisz w polu **Sekundy oczekiwania na element**. Domyślnie są to trzy sekundy.
 - **Kliknij w pozycji** stuka w ekran na współrzędnych X i Y, podanych w pikselach od lewego górnego rogu. Wymaga Androida 11 lub nowszego.
 - **Naciśnij i przytrzymaj element** przytrzymuje środek elementu przez **Czas przytrzymania w sekundach**, domyślnie jedną sekundę. Potem unosi palec w miejscu albo przesuwa go w górę, w dół, w lewo lub w prawo o odległość podaną w dp. Przydaje się np. do przycisku nagrywania wiadomości głosowej, który działa w trakcie przytrzymania. Wymaga Androida 11 lub nowszego.
-- **Zaznacz element** szuka go tak jak **Kliknij element**. Przenosi na niego fokus ułatwień dostępu, więc SandFly go odczytuje.
+- **Zaznacz element** szuka go tak jak **Kliknij element**. Przenosi na niego fokus ułatwień dostępu, więc Karsa go odczytuje.
 - **Odczytaj element** szuka go tak jak **Kliknij element** i odczytuje jego nazwę bez przenoszenia fokusu.
-- **Przytrzymaj lub przewiń element** przytrzymuje albo przewija element do przodu lub do tyłu określoną liczbę razy. Jeśli sam element nie obsługuje czynności, SandFly korzysta z najbliższego elementu, który ją obsługuje, np. suwaka. Przewinięcie bez tekstu elementu przewija największą listę na ekranie.
+- **Przytrzymaj lub przewiń element** przytrzymuje albo przewija element do przodu lub do tyłu określoną liczbę razy. Jeśli sam element nie obsługuje czynności, Karsa korzysta z najbliższego elementu, który ją obsługuje, np. suwaka. Przewinięcie bez tekstu elementu przewija największą listę na ekranie.
 - **Odczytaj tekst** odczytuje podany tekst.
 - **Wpisz tekst** wpisuje tekst w miejscu kursora w polu edycji, na którym jest fokus. Po włączeniu **Zastąp tekst w polu** nowy tekst zastępuje zawartość pola.
 - **Otwórz aplikację** uruchamia wybraną aplikację.
@@ -68,7 +68,7 @@ Pod **Dodaj krok** znajdziesz poniższe rodzaje kroków.
 - **Powtarzaj**, **Powtarzaj, dopóki**, **Koniec powtarzania** i **Wyjdź z pętli** służą do ponownego wykonywania kroków. Zobacz [](#macros-repeat).
 - **Zatrzymaj makro** kończy wykonywanie makra.
 
-Jeśli krok się nie powiedzie, SandFly ogłasza zatrzymanie makra i podaje krok, który się nie udał. Jeśli zabraknie szukanego elementu, odczytuje też jego tekst. Gdy przekroczysz czas ustawiony w kroku **Czekaj, aż**, usłyszysz informację o przekroczeniu czasu i nazwę kroku.
+Jeśli krok się nie powiedzie, Karsa ogłasza zatrzymanie makra i podaje krok, który się nie udał. Jeśli zabraknie szukanego elementu, odczytuje też jego tekst. Gdy przekroczysz czas ustawiony w kroku **Czekaj, aż**, usłyszysz informację o przekroczeniu czasu i nazwę kroku.
 
 #### Znajdź element {#macros-find-items}
 
@@ -83,7 +83,7 @@ Polecenie **Sprawdź element z fokusem** pokazuje wartości poszczególnych pól
 
 #### Więcej kroków {#macros-more-steps}
 
-- **Odtwórz dźwięk** odtwarza jeden z dźwięków SandFly.
+- **Odtwórz dźwięk** odtwarza jeden z dźwięków Karsa.
 - **Wibruj** wywołuje wibrację, a **Odtwórz ton** odtwarza ton.
 - **Kopiuj tekst** zapisuje podany tekst w schowku.
 - **Otwórz link** otwiera adres.
@@ -91,7 +91,7 @@ Polecenie **Sprawdź element z fokusem** pokazuje wartości poszczególnych pól
 - **Udostępnij tekst** otwiera panel udostępniania z podanym tekstem.
 - **Ustaw głośność** ustawia procentową głośność wybranego rodzaju dźwięku, np. multimediów, dzwonka lub ułatwień dostępu.
 - **Ustaw tryb dzwonka** ustawia tryb zwykły, wibracje lub tryb cichy.
-- **Ustawienie urządzenia** zmienia jedną z opcji w szybkich ustawieniach SandFly, takich jak Wi-Fi, latarka, Nie przeszkadzać lub jasność. Dla przełącznika wybierz **Włącz**, **Wyłącz** albo **Włącz lub wyłącz**. Dla suwaka podaj liczbę, wartość procentową (np. 50%) albo +1 lub -1. Przy wyborze z listy podaj opcję albo wybierz następną. Zobacz [](#display).
+- **Ustawienie urządzenia** zmienia jedną z opcji w szybkich ustawieniach Karsa, takich jak Wi-Fi, latarka, Nie przeszkadzać lub jasność. Dla przełącznika wybierz **Włącz**, **Wyłącz** albo **Włącz lub wyłącz**. Dla suwaka podaj liczbę, wartość procentową (np. 50%) albo +1 lub -1. Przy wyborze z listy podaj opcję albo wybierz następną. Zobacz [](#display).
 - **Klawisz multimediów** wykonuje **Odtwórz lub wstrzymaj**, **Odtwórz**, **Wstrzymaj**, **Następny utwór**, **Poprzedni utwór**, **Zatrzymaj**, **Przewiń do tyłu** lub **Przewiń do przodu**.
 - **Ustaw timer** ustawia odliczanie w sekundach, do 86 400, z opcjonalną etykietą.
 - **Ustaw alarm** ustawia godzinę, np. 08:30, z opcjonalną etykietą.
@@ -135,15 +135,15 @@ Spójnik „i” ma pierwszeństwo przed „lub”. Wystarczy, że będą spełn
 
 #### Jeśli {#macros-if}
 
-Wybierz **Dodaj krok** > **Jeśli** i ustaw warunek. SandFly wstawi **Jeśli** wraz z **Koniec warunku**. Kolejne dodawane kroki trafią między nie. **W przeciwnym razie, jeśli** dodaje osobną gałąź z warunkiem. **W przeciwnym razie** dodaje gałąź wykonywaną, gdy żaden wcześniejszy warunek nie pasuje. Jeśli dodasz jeden z tych kroków tuż po **Koniec warunku**, SandFly wstawi go przed krokiem kończącym.
+Wybierz **Dodaj krok** > **Jeśli** i ustaw warunek. Karsa wstawi **Jeśli** wraz z **Koniec warunku**. Kolejne dodawane kroki trafią między nie. **W przeciwnym razie, jeśli** dodaje osobną gałąź z warunkiem. **W przeciwnym razie** dodaje gałąź wykonywaną, gdy żaden wcześniejszy warunek nie pasuje. Jeśli dodasz jeden z tych kroków tuż po **Koniec warunku**, Karsa wstawi go przed krokiem kończącym.
 
 #### Powtarzanie {#macros-repeat}
 
 - **Powtarzaj** wykonuje kroki do **Koniec powtarzania** określoną liczbę razy, od 1 do 1000.
-- **Powtarzaj, dopóki** wykonuje kroki do **Koniec powtarzania**, póki warunek jest spełniony. Przy jednym uruchomieniu makra może to zrobić do 1000 razy. Po osiągnięciu limitu SandFly odczyta informację o liczbie powtórzeń i krok, po czym zatrzyma makro.
+- **Powtarzaj, dopóki** wykonuje kroki do **Koniec powtarzania**, póki warunek jest spełniony. Przy jednym uruchomieniu makra może to zrobić do 1000 razy. Po osiągnięciu limitu Karsa odczyta informację o liczbie powtórzeń i krok, po czym zatrzyma makro.
 - **Wyjdź z pętli** przechodzi do pierwszego kroku za **Koniec powtarzania** bieżącej pętli.
 
-Po wstawieniu pętli przez **Dodaj krok** SandFly dodaje od razu **Koniec powtarzania**. Następne dodawane kroki trafią do wnętrza pętli.
+Po wstawieniu pętli przez **Dodaj krok** Karsa dodaje od razu **Koniec powtarzania**. Następne dodawane kroki trafią do wnętrza pętli.
 
 Aby przewijać listę do znalezienia elementu, a potem go otworzyć, wykonaj te kroki.
 
@@ -153,23 +153,23 @@ Aby przewijać listę do znalezienia elementu, a potem go otworzyć, wykonaj te 
 
 ### Nagraj makro {#macros-record}
 
-SandFly może zapisać czynności wykonywane przez Ciebie w aplikacjach jako kroki makra.
+Karsa może zapisać czynności wykonywane przez Ciebie w aplikacjach jako kroki makra.
 
 1. Otwórz ekran, na którym makro ma się zaczynać.
-2. Użyj polecenia **Nagraj makro** z grupy **Makra**. Najpierw przypisz je do gestu lub dodaj do menu SandFly. Zobacz [](#commands-assign) i [](#commands-edit-menu).
-3. SandFly utworzy makro o nazwie „Nagranie” z datą i godziną oraz pokaże powiadomienie **Nagrywanie kroków makra**.
+2. Użyj polecenia **Nagraj makro** z grupy **Makra**. Najpierw przypisz je do gestu lub dodaj do menu Karsa. Zobacz [](#commands-assign) i [](#commands-edit-menu).
+3. Karsa utworzy makro o nazwie „Nagranie” z datą i godziną oraz pokaże powiadomienie **Nagrywanie kroków makra**.
 4. Wykonaj czynności, które chcesz nagrać.
-5. Aby zakończyć, użyj ponownie **Nagraj makro**, użyj **Zatrzymaj makro** albo otwórz powiadomienie. SandFly otworzy ekran makra i pokaże nagrane kroki.
+5. Aby zakończyć, użyj ponownie **Nagraj makro**, użyj **Zatrzymaj makro** albo otwórz powiadomienie. Karsa otworzy ekran makra i pokaże nagrane kroki.
 6. Wybierz **Zapisz**, aby dodać kroki, **Nagraj ponownie**, aby zacząć od nowa, albo **Anuluj**, aby usunąć makro.
 
-Jeśli chcesz nagrać kroki do istniejącego makra, wybierz **Nagraj kroki** na jego ekranie. SandFly wróci do aplikacji otwartej przed ustawieniami albo otworzy aplikację przypisaną do makra, a następnie zacznie nagrywać. Kroki trafią do tego samego miejsca co przy użyciu **Dodaj krok**.
+Jeśli chcesz nagrać kroki do istniejącego makra, wybierz **Nagraj kroki** na jego ekranie. Karsa wróci do aplikacji otwartej przed ustawieniami albo otworzy aplikację przypisaną do makra, a następnie zacznie nagrywać. Kroki trafią do tego samego miejsca co przy użyciu **Dodaj krok**.
 
-SandFly nagrywa naciśnięcia i przytrzymania elementów dotykiem lub za pomocą SandFly, przewijanie, wpisywany tekst i otwieranie aplikacji z ekranu głównego. Zapisuje też polecenia **Wstecz**, **Ekran główny**, **Przegląd**, **Powiadomienia**, **Szybkie ustawienia**, **Wszystkie aplikacje**, **Zaznacz wszystko**, **Kopiuj**, **Wytnij** i **Wklej**. Jeśli użyjesz powiadomień, szybkich ustawień, przeglądu lub listy wszystkich aplikacji tylko po to, żeby zakończyć nagrywanie, polecenie zostanie pominięte. SandFly pomija też tekst wpisywany w polach haseł i czynności na własnych ekranach.
+Karsa nagrywa naciśnięcia i przytrzymania elementów dotykiem lub za pomocą Karsa, przewijanie, wpisywany tekst i otwieranie aplikacji z ekranu głównego. Zapisuje też polecenia **Wstecz**, **Ekran główny**, **Przegląd**, **Powiadomienia**, **Szybkie ustawienia**, **Wszystkie aplikacje**, **Zaznacz wszystko**, **Kopiuj**, **Wytnij** i **Wklej**. Jeśli użyjesz powiadomień, szybkich ustawień, przeglądu lub listy wszystkich aplikacji tylko po to, żeby zakończyć nagrywanie, polecenie zostanie pominięte. Karsa pomija też tekst wpisywany w polach haseł i czynności na własnych ekranach.
 
-Przy tworzeniu kroków SandFly uwzględnia przebieg nagrania.
+Przy tworzeniu kroków Karsa uwzględnia przebieg nagrania.
 
 - Seria przewinięć listy zakończona naciśnięciem elementu zamienia się w **Powtarzaj, dopóki**. Pętla przewija listę do chwili pojawienia się elementu. Po niej następuje naciśnięcie.
-- Czynność lub sekwencja powtórzona kilka razy staje się krokiem **Powtarzaj**. Jeśli po ostatnim powtórzeniu zniknął pierwszy naciskany element, SandFly wstawia **Powtarzaj, dopóki** i sprawdza, czy ten element jeszcze jest na ekranie.
+- Czynność lub sekwencja powtórzona kilka razy staje się krokiem **Powtarzaj**. Jeśli po ostatnim powtórzeniu zniknął pierwszy naciskany element, Karsa wstawia **Powtarzaj, dopóki** i sprawdza, czy ten element jeszcze jest na ekranie.
 - Naciśnięcie zmieniające stan przełącznika lub pola wyboru wykonuje się, gdy ma ono stan przeciwny do ustawionego w nagraniu.
 - Naciśnięcie na ekranie głównym, które otworzyło aplikację, staje się krokiem **Otwórz aplikację**.
 - Jeśli pierwsza czynność odbyła się w aplikacji widocznej na początku, makro ją najpierw otworzy, gdy nie jest już na pierwszym planie.
@@ -179,7 +179,7 @@ Nagrane kroki szukają pełnego tekstu elementów za pomocą wyrażeń regularny
 ### Uruchom makro {#macros-run}
 
 - Użyj przypisanego gestu, skrótu klawiszowego, strzałki lub komórki brajlowskiej. Zobacz [](#commands-assign).
-- Wybierz makro w menu. Dodasz je z grupy **Makra** do menu SandFly, własnego menu lub własnego sterowania czytaniem. Zobacz [](#commands).
+- Wybierz makro w menu. Dodasz je z grupy **Makra** do menu Karsa, własnego menu lub własnego sterowania czytaniem. Zobacz [](#commands).
 - Wybierz makro w menu **Czynności** lub w pozycji **Czynności** sterowania czytaniem, jeśli włączono **Pokazuj w menu Czynności**.
 - Użyj skrótu na ekranie głównym dodanego przez **Dodaj do ekranu głównego**.
 - Użyj polecenia głosowego. Powiedz nazwę makra albo „uruchom makro” i jego nazwę. Możesz też przypisać własny zwrot. Zobacz [](#voice-commands).
@@ -201,4 +201,4 @@ Aktywuj wiersz, aby skopiować jego wartość. **Kopiuj wszystko** kopiuje wszys
 
 **Kopiuj szczegóły elementu** kopiuje te same dane bez otwierania okna i odczytuje potwierdzenie. **Kopiuj drzewo ekranu** kopiuje wszystkie elementy jako tekst, po jednym w wierszu. Każdy wiersz zawiera klasę, identyfikator, rolę, stany i teksty przydatne przy pisaniu skryptów.
 
-Polecenia **Sprawdź element z fokusem**, **Kopiuj szczegóły elementu** i **Kopiuj drzewo ekranu** możesz dodać do menu SandFly. Domyślnie nie są tam dostępne. Aby sprawdzić element, przenieś na niego fokus, otwórz menu SandFly i wybierz **Sprawdź element z fokusem**. Okno pokaże element, na którym był fokus przed otwarciem menu.
+Polecenia **Sprawdź element z fokusem**, **Kopiuj szczegóły elementu** i **Kopiuj drzewo ekranu** możesz dodać do menu Karsa. Domyślnie nie są tam dostępne. Aby sprawdzić element, przenieś na niego fokus, otwórz menu Karsa i wybierz **Sprawdź element z fokusem**. Okno pokaże element, na którym był fokus przed otwarciem menu.

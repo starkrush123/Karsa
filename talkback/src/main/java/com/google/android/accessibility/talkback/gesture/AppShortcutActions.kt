@@ -46,13 +46,13 @@ import org.json.JSONObject
  * XML file; their actions save [PREFIX], the package name, "/" and the shortcut's ID, and the file
  * is read again to open one. Added shortcuts are those an app's create shortcut activity returned,
  * as launchers add them to the home screen; they are kept under [KEY], and their actions save
- * [ADDED_PREFIX] and the ID SandFly gave them. Shortcuts that only a launcher can read or open, such
+ * [ADDED_PREFIX] and the ID Karsa gave them. Shortcuts that only a launcher can read or open, such
  * as those apps publish while they run, go through Shizuku from Android 12, as static shortcuts;
  * Shizuku has to run them as the shell user, not root.
  *
- * Only activities are started, never the shortcut's selector, and never SandFly's own activities,
+ * Only activities are started, never the shortcut's selector, and never Karsa's own activities,
  * activities that aren't exported, or activities protected by a permission that the shortcut's app
- * doesn't hold, since they start with SandFly's identity rather than the app's.
+ * doesn't hold, since they start with Karsa's identity rather than the app's.
  */
 object AppShortcutActions {
   private const val TAG = "AppShortcutActions"
@@ -69,7 +69,7 @@ object AppShortcutActions {
   /** The shortcut names Shizuku listed last, by package name, "/" and ID. Not backed up. */
   const val LISTED_PREFS = "app_shortcuts"
 
-  /** Flags that would give the started activity SandFly's access to the intent's URIs. */
+  /** Flags that would give the started activity Karsa's access to the intent's URIs. */
   private const val GRANT_FLAGS =
     Intent.FLAG_GRANT_READ_URI_PERMISSION or
       Intent.FLAG_GRANT_WRITE_URI_PERMISSION or
@@ -88,7 +88,7 @@ object AppShortcutActions {
   }
 
   /**
-   * A shortcut that an app's create shortcut activity returned: the ID SandFly gave it, its name,
+   * A shortcut that an app's create shortcut activity returned: the ID Karsa gave it, its name,
    * the app's package name, and its intent as [Intent.toUri] gives it with
    * [Intent.URI_INTENT_SCHEME].
    */
@@ -229,7 +229,7 @@ object AppShortcutActions {
   private fun notOpened(context: Context, ref: Pair<String, String>): Opened =
     if (listed(context).contains("${ref.first}/${ref.second}")) Opened.NEEDS_SHIZUKU else Opened.NO
 
-  /** Sends a shortcut's [intent] as SandFly, which may start activities from the background. */
+  /** Sends a shortcut's [intent] as Karsa, which may start activities from the background. */
   private fun send(context: Context, intent: PendingIntent): Boolean =
     try {
       intent.send(context, 0, null, null, null, null, NotificationReplyActivity.startOptions())
@@ -311,7 +311,7 @@ object AppShortcutActions {
 
   /**
    * Returns a copy of [intent] without a selector, clip data or URI permission grants, or null when
-   * it names a component or package of [ownPackage], SandFly's.
+   * it names a component or package of [ownPackage], Karsa's.
    */
   @VisibleForTesting
   internal fun sanitized(intent: Intent, ownPackage: String): Intent? {
@@ -325,13 +325,13 @@ object AppShortcutActions {
     return copy
   }
 
-  /** Returns whether [intent], a shortcut of the app [sourcePackage], is one SandFly opens. */
+  /** Returns whether [intent], a shortcut of the app [sourcePackage], is one Karsa opens. */
   @JvmStatic
   fun openable(context: Context, intent: Intent, sourcePackage: String): Boolean =
     sanitized(intent, context.packageName)?.let { startable(context, it, sourcePackage) } == true
 
   /**
-   * Returns whether [intent] starts an exported activity outside SandFly that needs no permission,
+   * Returns whether [intent] starts an exported activity outside Karsa that needs no permission,
    * or one that [sourcePackage], the shortcut's app, holds.
    */
   private fun startable(context: Context, intent: Intent, sourcePackage: String): Boolean {

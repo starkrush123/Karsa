@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> teging. Barmoqlarni birga qoʻying va birga, tez, surmasdan koʻtaring.</string>
     <string name="gesture_trainer_how_taps_quick">Teginishlar tez va bir joyda boʻlsin: keyingi teginish oldingisidan keyin <xliff:g id="gap">%1$d</xliff:g> ms ichida boʻlishi kerak.</string>
     <string name="gesture_trainer_how_hold">Ekranga <xliff:g id="fingers">%1$s</xliff:g> bir vaqtda teging va surmasdan, qimirlatmasdan kamida <xliff:g id="hold">%2$d</xliff:g> ms ushlab turing.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Boshqa buyruq tayinlanmagan boʻlsa, bu imo-ishora SandFlyni oʻchiradi. Trenajyorda u hech narsani bajarmaydi.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Boshqa buyruq tayinlanmagan boʻlsa, bu imo-ishora Karsani oʻchiradi. Trenajyorda u hech narsani bajarmaydi.</string>
     <string name="gesture_trainer_how_taps_hold"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> teging va oxirgi teginishda barmoqlarni ekranda kamida <xliff:g id="hold">%3$d</xliff:g> ms qimirlatmay qoldiring.</string>
     <string name="gesture_trainer_how_three_finger_hand">Bosh barmoq, koʻrsatkich barmoq va oʻrta barmoqdan foydalaning.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Koʻrsatkich va oʻrta barmoqni yonma-yon qoʻying, bosh barmoq va nomsiz barmoqni esa ikki tomonda bir necha santimetr uzoqroqqa qoʻying. Keyin toʻrtala barmoq uchini bitta nuqtaga yigʻing.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Silkitishlar yengil. <xliff:g id="setting">%1$s</xliff:g> yuqoriroq boʻlsa, yengilroq silkitishlar aniqlanadi, lekin telefonni olib yurish ham silkitish sifatida aniqlanishi mumkin.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Ikkinchi surish kech boshlanadi. <xliff:g id="setting">%1$s</xliff:g> uzunroq boʻlsa, ikkinchi surishni kechroq boshlash mumkin, bitta surish esa bajarilishidan oldin uzoqroq kutadi.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> yoqilgan.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> oʻchirilgan: ikki barmoq bilan surishlar ilovani aylantiradi, ishqalash ham asosan aylantiradi. Sozlama yoqilganda ikki barmoq bilan surishlar aylantirish oʻrniga SandFly buyruqlarini bajaradi.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> oʻchirilgan: ikki barmoq bilan surishlar ilovani aylantiradi, ishqalash ham asosan aylantiradi. Sozlama yoqilganda ikki barmoq bilan surishlar aylantirish oʻrniga Karsa buyruqlarini bajaradi.</string>
     <string name="gesture_trainer_measure_first_stroke">birinchi surish <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">ikkinchi surish <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">butun imo-ishora <xliff:g id="ms">%1$d</xliff:g> ms</string>

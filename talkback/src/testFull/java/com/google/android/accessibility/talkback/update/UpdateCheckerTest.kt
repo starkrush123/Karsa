@@ -101,12 +101,12 @@ class UpdateCheckerTest {
 
   @Test
   fun moveIsOfferedWhateverTheBuild() {
-    val json = release(5, "bbbbbbb SandFly", "aaaaaaa Old", apk = "karsa.apk")
+    val json = release(5, "bbbbbbb Karsa", "aaaaaaa Old", apk = "karsa.apk")
     val move = UpdateChecker.parseMove(json, "aaaaaaa0")
     assertTrue(move!!.move)
     assertEquals(5, move.build)
     assertEquals("https://example.com/karsa.apk", move.downloadUrl)
-    assertEquals(listOf("SandFly"), move.changes)
+    assertEquals(listOf("Karsa"), move.changes)
   }
 
   @Test(expected = JSONException::class)

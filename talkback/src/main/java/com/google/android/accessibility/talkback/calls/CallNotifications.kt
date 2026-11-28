@@ -111,7 +111,7 @@ object CallNotifications {
 
   /**
    * Sends the intent [choose] picks, and passes the result to [done]. When there is none, the
-   * listener isn't connected and SandFly has notification access, connects the listener and tries
+   * listener isn't connected and Karsa has notification access, connects the listener and tries
    * again once it has connected.
    */
   private fun attempt(

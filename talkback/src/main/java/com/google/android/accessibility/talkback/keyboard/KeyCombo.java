@@ -191,7 +191,7 @@ public final class KeyCombo {
 
   /**
    * The key code of a shortcut of modifier keys pressed on their own, with no other key, such as Alt
-   * alone or Alt + Shift: its modifiers are the keys, and the SandFly key where it is used.
+   * alone or Alt + Shift: its modifiers are the keys, and the Karsa key where it is used.
    */
   public static final int MODIFIER_KEYS = 0x7FF0;
 
@@ -226,9 +226,9 @@ public final class KeyCombo {
   }
 
   /**
-   * Modifier bit of a shortcut, pressed without the SandFly key, that works only in browse mode, in
+   * Modifier bit of a shortcut, pressed without the Karsa key, that works only in browse mode, in
    * the keyboard phone keymaps. In browse mode it comes before the same keys without it, which the
-   * SandFly key with the keys then runs; outside browse mode the keys do what they do without it.
+   * Karsa key with the keys then runs; outside browse mode the keys do what they do without it.
    */
   public static final int IN_BROWSE_MODE = 0x04000000;
 
@@ -278,10 +278,10 @@ public final class KeyCombo {
   }
 
   /**
-   * Returns the shortcut of the SandFly key pressed twice, alone, written as its Meta key with no
+   * Returns the shortcut of the Karsa key pressed twice, alone, written as its Meta key with no
    * key after it. Only the browse mode toggle takes it.
    */
-  public static KeyCombo sandFlyKeyPressedTwice() {
+  public static KeyCombo karsaKeyPressedTwice() {
     return new KeyCombo(
         KeyComboModel.NO_MODIFIER,
         KeyEvent.KEYCODE_META_RIGHT,
@@ -289,9 +289,9 @@ public final class KeyCombo {
         /* triggerModifierUsed= */ true);
   }
 
-  /** Returns whether this is the SandFly key pressed twice. */
-  public boolean isSandFlyKeyPressedTwice() {
-    return equals(sandFlyKeyPressedTwice());
+  /** Returns whether this is the Karsa key pressed twice. */
+  public boolean isKarsaKeyPressedTwice() {
+    return equals(karsaKeyPressedTwice());
   }
 
   public boolean isSequenceKeyPrefixCombo() {

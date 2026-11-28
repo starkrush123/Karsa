@@ -46,7 +46,7 @@ object Distribution {
     Updater.stopAutomaticChecks()
   }
 
-  /** Called when Shizuku allows SandFly, after the service starts. */
+  /** Called when Shizuku allows Karsa, after the service starts. */
   fun onShizukuAllowed(context: Context) {
     // Puts Google Play back as the installer if the user wants it and an update dropped it.
     PlayInstaller.reapplyIfNeeded(context)

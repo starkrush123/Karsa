@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_gesture_layout">Διάταξη κινήσεων</string>
-    <string name="gesture_layout_sandfly">Κινήσεις SandFly</string>
+    <string name="gesture_layout_karsa">Κινήσεις Karsa</string>
     <string name="gesture_layout_voiceover">Κινήσεις VoiceOver</string>
     <string name="gesture_layout_dialog_title">Επιλογή κινήσεων</string>
-    <string name="title_pref_handle_two_finger_swipes">Χειρισμός συρσίματος με 2 δάχτυλα στο SandFly</string>
+    <string name="title_pref_handle_two_finger_swipes">Χειρισμός συρσίματος με 2 δάχτυλα στο Karsa</string>
     <string name="title_pref_shortcut_4finger_1tap_top">Πάτημα με 4 δάχτυλα στο πάνω μισό</string>
     <string name="title_pref_shortcut_4finger_1tap_bottom">Πάτημα με 4 δάχτυλα στο κάτω μισό</string>
     <string name="shortcut_speak_position">Εκφώνηση θέσης</string>

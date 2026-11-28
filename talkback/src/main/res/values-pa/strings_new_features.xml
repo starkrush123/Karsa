@@ -6,7 +6,7 @@
     <string name="new_features_0_8_0_commands_title">ਕਮਾਂਡਾਂ ਅਤੇ ਸੈਟਿੰਗਾਂ</string>
     <string name="new_features_0_8_0_speech_title">ਧੁਨੀ, ਬੋਲੀ ਅਤੇ ਪਛਾਣ</string>
     <string name="new_features_0_8_0_gesture_trainer_heading">ਇਸ਼ਾਰਾ ਟ੍ਰੇਨਰ</string>
-    <string name="new_features_0_8_0_gesture_trainer">ਇਸ਼ਾਰਾ ਟ੍ਰੇਨਰ ਤੁਹਾਡੇ ਇਸ਼ਾਰਿਆਂ ਨੂੰ SandFly ਵੱਲੋਂ ਵਰਤੀਆਂ ਜਾਂਦੀਆਂ ਸੀਮਾਵਾਂ ਨਾਲ ਮਾਪਦਾ ਹੈ ਅਤੇ ਬਦਲਣ ਵਾਲੀਆਂ ਸੈਟਿੰਗਾਂ ਦੇ ਨਾਮ ਦੱਸਦਾ ਹੈ। ਸੈਟਿੰਗਾਂ, ਮਦਦ ਅਤੇ ਵਿਚਾਰ, ਇਸ਼ਾਰਾ ਟ੍ਰੇਨਰ ’ਤੇ ਜਾਓ, ਕੋਈ ਗਰੁੱਪ ਚੁਣੋ ਅਤੇ ਹਰ ਇਸ਼ਾਰਾ 3 ਵਾਰ ਕਰੋ। ਇਸ ਲਈ Android 13 ਜਾਂ ਇਸ ਤੋਂ ਬਾਅਦ ਵਾਲਾ ਵਰਜਨ ਲੋੜੀਂਦਾ ਹੈ।</string>
+    <string name="new_features_0_8_0_gesture_trainer">ਇਸ਼ਾਰਾ ਟ੍ਰੇਨਰ ਤੁਹਾਡੇ ਇਸ਼ਾਰਿਆਂ ਨੂੰ Karsa ਵੱਲੋਂ ਵਰਤੀਆਂ ਜਾਂਦੀਆਂ ਸੀਮਾਵਾਂ ਨਾਲ ਮਾਪਦਾ ਹੈ ਅਤੇ ਬਦਲਣ ਵਾਲੀਆਂ ਸੈਟਿੰਗਾਂ ਦੇ ਨਾਮ ਦੱਸਦਾ ਹੈ। ਸੈਟਿੰਗਾਂ, ਮਦਦ ਅਤੇ ਵਿਚਾਰ, ਇਸ਼ਾਰਾ ਟ੍ਰੇਨਰ ’ਤੇ ਜਾਓ, ਕੋਈ ਗਰੁੱਪ ਚੁਣੋ ਅਤੇ ਹਰ ਇਸ਼ਾਰਾ 3 ਵਾਰ ਕਰੋ। ਇਸ ਲਈ Android 13 ਜਾਂ ਇਸ ਤੋਂ ਬਾਅਦ ਵਾਲਾ ਵਰਜਨ ਲੋੜੀਂਦਾ ਹੈ।</string>
     <string name="new_features_0_8_0_taps_heading">ਟ੍ਰਿਪਲ ਟੈਪ ਕਰੋ ਅਤੇ ਚਾਰ ਵਾਰ ਟੈਪ ਕਰੋ</string>
     <string name="new_features_0_8_0_taps">ਸਕ੍ਰੀਨ ’ਤੇ ਕਿਤੇ ਵੀ ਇੱਕ ਉਂਗਲ ਨਾਲ ਟੈਪ। ਸੈਟਿੰਗਾਂ, ਇਸ਼ਾਰੇ, 1 ਉਂਗਲ ’ਤੇ ਜਾਓ। ਪੂਰਵ-ਨਿਰਧਾਰਤ ਤੌਰ ’ਤੇ ਇਨ੍ਹਾਂ ਦੀ ਕੋਈ ਕਮਾਂਡ ਨਹੀਂ ਹੈ ਅਤੇ ਇਨ੍ਹਾਂ ਲਈ Android 13 ਜਾਂ ਇਸ ਤੋਂ ਬਾਅਦ ਵਾਲਾ ਵਰਜਨ ਲੋੜੀਂਦਾ ਹੈ।</string>
     <string name="new_features_0_8_0_hold_touch_heading">ਫੋਕਸ ਆਈਟਮ ’ਤੇ ਟੱਚ ਦਬਾ ਕੇ ਰੱਖੋ</string>
@@ -14,15 +14,15 @@
     <string name="new_features_0_8_0_blackberry_heading">BlackBerry ਮੋਡ</string>
     <string name="new_features_0_8_0_blackberry">BlackBerry 10 Screen Reader ਵਰਗੇ ਇਸ਼ਾਰੇ, ਕੁੰਜੀਆਂ ਅਤੇ ਧੁਨੀਆਂ। ਸੈਟਿੰਗਾਂ, ਸੈਟਿੰਗ ਪ੍ਰੋਫਾਈਲ, BlackBerry ਮੋਡ ’ਤੇ ਜਾਓ, ਜਾਂ “BlackBerry ਮੋਡ ਨੂੰ ਚਾਲੂ ਜਾਂ ਬੰਦ ਕਰੋ” ਕਮਾਂਡ ਵਰਤੋ।</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">ਕੀ-ਬੋਰਡ ਅਭਿਆਸ</string>
-    <string name="new_features_0_8_0_keyboard_practice">SandFly ਤੁਹਾਡੇ ਵੱਲੋਂ ਦਬਾਈ ਹਰ ਕੁੰਜੀ ਅਤੇ ਉਸ ਵੱਲੋਂ ਚਲਾਈ ਜਾਣ ਵਾਲੀ ਕਮਾਂਡ ਨੂੰ ਚਲਾਏ ਬਿਨਾਂ ਬੋਲਦਾ ਹੈ। ਸੈਟਿੰਗਾਂ, ਮਦਦ ਅਤੇ ਵਿਚਾਰ, ਕੀ-ਬੋਰਡ ਅਭਿਆਸ ’ਤੇ ਜਾਓ, ਜਾਂ VoiceOver ਕੀਮੈਪ ਵਿੱਚ SandFly ਕੁੰਜੀ + K ਦਬਾਓ। ਬੰਦ ਕਰਨ ਲਈ ਉਹ ਕੁੰਜੀਆਂ ਦੁਬਾਰਾ, ਪਿੱਛੇ ਜਾਂ Escape ਦਬਾਓ।</string>
+    <string name="new_features_0_8_0_keyboard_practice">Karsa ਤੁਹਾਡੇ ਵੱਲੋਂ ਦਬਾਈ ਹਰ ਕੁੰਜੀ ਅਤੇ ਉਸ ਵੱਲੋਂ ਚਲਾਈ ਜਾਣ ਵਾਲੀ ਕਮਾਂਡ ਨੂੰ ਚਲਾਏ ਬਿਨਾਂ ਬੋਲਦਾ ਹੈ। ਸੈਟਿੰਗਾਂ, ਮਦਦ ਅਤੇ ਵਿਚਾਰ, ਕੀ-ਬੋਰਡ ਅਭਿਆਸ ’ਤੇ ਜਾਓ, ਜਾਂ VoiceOver ਕੀਮੈਪ ਵਿੱਚ Karsa ਕੁੰਜੀ + K ਦਬਾਓ। ਬੰਦ ਕਰਨ ਲਈ ਉਹ ਕੁੰਜੀਆਂ ਦੁਬਾਰਾ, ਪਿੱਛੇ ਜਾਂ Escape ਦਬਾਓ।</string>
     <string name="new_features_0_8_0_suggestions_heading">ਆਪਣੇ-ਆਪ ਸੁਧਾਰ ਅਤੇ ਸ਼ਬਦ ਸੁਝਾਅ</string>
-    <string name="new_features_0_8_0_suggestions">SandFly ਕੀ-ਬੋਰਡ ਗਲਤ ਸ਼ਬਦ-ਜੋੜਾਂ ਵਾਲੇ ਸ਼ਬਦਾਂ ਨੂੰ ਠੀਕ ਕਰ ਸਕਦਾ ਹੈ ਅਤੇ ਤੁਹਾਡੇ ਵੱਲੋਂ ਟਾਈਪ ਕੀਤੇ ਜਾ ਰਹੇ ਸ਼ਬਦ ਲਈ ਸੁਝਾਅ ਸੂਚੀਬੱਧ ਕਰ ਸਕਦਾ ਹੈ। ਉੱਪਰ ਤੀਰ ਅਤੇ ਹੇਠਾਂ ਤੀਰ ਸੁਝਾਵਾਂ ਵਿੱਚ ਜਾਂਦੇ ਹਨ, ਅਤੇ Enter ਇੱਕ ਸੁਝਾਅ ਟਾਈਪ ਕਰਦਾ ਹੈ। ਸੈਟਿੰਗਾਂ, ਟਾਈਪਿੰਗ, ਭੌਤਿਕ ਕੀ-ਬੋਰਡ ’ਤੇ ਜਾਓ। ਦੋਵੇਂ ਪੂਰਵ-ਨਿਰਧਾਰਤ ਤੌਰ ’ਤੇ ਬੰਦ ਹਨ।</string>
+    <string name="new_features_0_8_0_suggestions">Karsa ਕੀ-ਬੋਰਡ ਗਲਤ ਸ਼ਬਦ-ਜੋੜਾਂ ਵਾਲੇ ਸ਼ਬਦਾਂ ਨੂੰ ਠੀਕ ਕਰ ਸਕਦਾ ਹੈ ਅਤੇ ਤੁਹਾਡੇ ਵੱਲੋਂ ਟਾਈਪ ਕੀਤੇ ਜਾ ਰਹੇ ਸ਼ਬਦ ਲਈ ਸੁਝਾਅ ਸੂਚੀਬੱਧ ਕਰ ਸਕਦਾ ਹੈ। ਉੱਪਰ ਤੀਰ ਅਤੇ ਹੇਠਾਂ ਤੀਰ ਸੁਝਾਵਾਂ ਵਿੱਚ ਜਾਂਦੇ ਹਨ, ਅਤੇ Enter ਇੱਕ ਸੁਝਾਅ ਟਾਈਪ ਕਰਦਾ ਹੈ। ਸੈਟਿੰਗਾਂ, ਟਾਈਪਿੰਗ, ਭੌਤਿਕ ਕੀ-ਬੋਰਡ ’ਤੇ ਜਾਓ। ਦੋਵੇਂ ਪੂਰਵ-ਨਿਰਧਾਰਤ ਤੌਰ ’ਤੇ ਬੰਦ ਹਨ।</string>
     <string name="new_features_0_8_0_password_heading">ਪਾਸਵਰਡ ਦੇ ਅੱਖਰ ਬੋਲੋ</string>
-    <string name="new_features_0_8_0_password">SandFly ਕੀ-ਬੋਰਡ ਨਾਲ, SandFly ਪਾਸਵਰਡ ਖੇਤਰ ਵਿੱਚ ਟਾਈਪ ਕੀਤੇ ਅੱਖਰ ਬੋਲਦਾ ਹੈ। ਸੈਟਿੰਗਾਂ, ਟਾਈਪਿੰਗ, ਭੌਤਿਕ ਕੀ-ਬੋਰਡ, ਪਾਸਵਰਡ ਦੇ ਅੱਖਰ ਬੋਲੋ ’ਤੇ ਜਾਓ। ਸੈਟਿੰਗਾਂ, ਕਮਾਂਡਾਂ, ਲਿਖਤ ਸੰਪਾਦਨ ਵਿੱਚ “ਪਾਸਵਰਡ ਖੇਤਰ ਦੇ ਸ਼ਬਦ-ਜੋੜ ਬੋਲੋ” ਕਮਾਂਡ ਖੇਤਰ ਦੇ ਸ਼ਬਦ-ਜੋੜ ਬੋਲਦੀ ਹੈ।</string>
+    <string name="new_features_0_8_0_password">Karsa ਕੀ-ਬੋਰਡ ਨਾਲ, Karsa ਪਾਸਵਰਡ ਖੇਤਰ ਵਿੱਚ ਟਾਈਪ ਕੀਤੇ ਅੱਖਰ ਬੋਲਦਾ ਹੈ। ਸੈਟਿੰਗਾਂ, ਟਾਈਪਿੰਗ, ਭੌਤਿਕ ਕੀ-ਬੋਰਡ, ਪਾਸਵਰਡ ਦੇ ਅੱਖਰ ਬੋਲੋ ’ਤੇ ਜਾਓ। ਸੈਟਿੰਗਾਂ, ਕਮਾਂਡਾਂ, ਲਿਖਤ ਸੰਪਾਦਨ ਵਿੱਚ “ਪਾਸਵਰਡ ਖੇਤਰ ਦੇ ਸ਼ਬਦ-ਜੋੜ ਬੋਲੋ” ਕਮਾਂਡ ਖੇਤਰ ਦੇ ਸ਼ਬਦ-ਜੋੜ ਬੋਲਦੀ ਹੈ।</string>
     <string name="new_features_0_8_0_send_key_heading">ਭੇਜੋ ਕੁੰਜੀ</string>
     <string name="new_features_0_8_0_send_key">ਕੀ-ਬੋਰਡ ਫ਼ੋਨ ’ਤੇ, ਭੇਜੋ ਕੁੰਜੀ ਸੁਨੇਹਾ ਐਪਾਂ ਵਿੱਚ ਭੇਜੋ ਬਟਨ ਦਬਾਉਂਦੀ ਹੈ।</string>
     <string name="new_features_0_8_0_browse_mode_heading">ਤੇਜ਼ ਖੋਜ ਅਤੇ ਬ੍ਰਾਊਜ਼ ਮੋਡ</string>
-    <string name="new_features_0_8_0_browse_mode">ਬ੍ਰਾਊਜ਼ ਮੋਡ ਵਿੱਚ, ਕਿਸੇ ਅੱਖਰ ਨਾਲ ਤੇਜ਼ ਖੋਜ ਕੁੰਜੀ ਉਸ ਅੱਖਰ ਨਾਲ ਸ਼ੁਰੂ ਹੋਣ ਵਾਲੀ ਅਗਲੀ ਆਈਟਮ ’ਤੇ ਲੈ ਜਾਂਦੀ ਹੈ। ਸੈਟਿੰਗਾਂ, ਕੀ-ਬੋਰਡ ਸ਼ਾਰਟਕੱਟ, ਤੇਜ਼ ਖੋਜ ’ਤੇ ਜਾਓ। ਕੀ-ਬੋਰਡ ਫ਼ੋਨ ਇੱਕ-ਕੁੰਜੀ ਕੀਮੈਪ ਵਿੱਚ ਬ੍ਰਾਊਜ਼ ਮੋਡ ਹੈ: SandFly ਕੁੰਜੀ ਦੋ ਵਾਰ ਦਬਾਓ।</string>
+    <string name="new_features_0_8_0_browse_mode">ਬ੍ਰਾਊਜ਼ ਮੋਡ ਵਿੱਚ, ਕਿਸੇ ਅੱਖਰ ਨਾਲ ਤੇਜ਼ ਖੋਜ ਕੁੰਜੀ ਉਸ ਅੱਖਰ ਨਾਲ ਸ਼ੁਰੂ ਹੋਣ ਵਾਲੀ ਅਗਲੀ ਆਈਟਮ ’ਤੇ ਲੈ ਜਾਂਦੀ ਹੈ। ਸੈਟਿੰਗਾਂ, ਕੀ-ਬੋਰਡ ਸ਼ਾਰਟਕੱਟ, ਤੇਜ਼ ਖੋਜ ’ਤੇ ਜਾਓ। ਕੀ-ਬੋਰਡ ਫ਼ੋਨ ਇੱਕ-ਕੁੰਜੀ ਕੀਮੈਪ ਵਿੱਚ ਬ੍ਰਾਊਜ਼ ਮੋਡ ਹੈ: Karsa ਕੁੰਜੀ ਦੋ ਵਾਰ ਦਬਾਓ।</string>
     <string name="new_features_0_8_0_braille_heading">ਬ੍ਰੇਲ</string>
     <string name="new_features_0_8_0_braille">ਨਵੀਆਂ ਬ੍ਰੇਲ ਸਾਰਣੀਆਂ: ਇੰਡੋਨੇਸ਼ੀਅਨ ਅਤੇ ਯੂਨੀਕੋਡ ਬਰੇਲ ਲਿਪੀ। ਸੈਟਿੰਗਾਂ, ਬ੍ਰੇਲ, ਬਰੇਲ ਕੀ-ਬੋਰਡ, ਭਾਸ਼ਾਵਾਂ, ਕੋਈ ਭਾਸ਼ਾ ਸ਼ਾਮਲ ਕਰੋ ’ਤੇ ਜਾਓ। “ਭੇਜਣ ਤੋਂ ਬਾਅਦ ਕੀ-ਬੋਰਡ ਖੁੱਲ੍ਹਾ ਰੱਖੋ” ਅਤੇ “ਪਿਛਲੇ ਕੀ-ਬੋਰਡ ’ਤੇ ਵਾਪਸ ਜਾਓ” ਸੈਟਿੰਗਾਂ, ਬ੍ਰੇਲ, ਬਰੇਲ ਕੀ-ਬੋਰਡ ਵਿੱਚ ਹਨ।</string>
     <string name="new_features_0_8_0_voice_editing_heading">ਅਵਾਜ਼ੀ ਸੰਪਾਦਨ ਸ਼ੁਰੂ ਕਰੋ</string>
@@ -38,7 +38,7 @@
     <string name="new_features_0_8_0_tiles_heading">ਐਪ ਟਾਇਲਾਂ ਅਤੇ ਸਿਸਟਮ ਟਾਇਲਾਂ</string>
     <string name="new_features_0_8_0_tiles">ਤਤਕਾਲ ਸੈਟਿੰਗਾਂ ਦੀਆਂ ਟਾਇਲਾਂ ਨੂੰ ਕਿਰਿਆਸ਼ੀਲ ਕਰਨ ਵਾਲੀਆਂ ਕਮਾਂਡ ਸ਼੍ਰੇਣੀਆਂ। ਸੈਟਿੰਗਾਂ, ਕਮਾਂਡਾਂ ’ਤੇ ਜਾਓ।</string>
     <string name="new_features_0_8_0_search_commands_heading">ਕਮਾਂਡਾਂ ਖੋਜੋ</string>
-    <string name="new_features_0_8_0_search_commands">ਸੈਟਿੰਗਾਂ, ਕਮਾਂਡਾਂ ਦੇ ਸਿਖਰ ’ਤੇ ਖੋਜ ਖੇਤਰ ਤੁਹਾਡੇ ਵੱਲੋਂ ਟਾਈਪ ਕੀਤੇ ਸ਼ਬਦਾਂ ਨਾਲ ਮੇਲ ਖਾਂਦੀਆਂ ਕਮਾਂਡਾਂ ਸੂਚੀਬੱਧ ਕਰਦਾ ਹੈ। ਹਰ ਕਮਾਂਡ ਦੀ ਸਕ੍ਰੀਨ ’ਤੇ ਇਸ਼ਾਰਾ ਕਰੋ, ਕਮਾਂਡ ਚਲਾਓ ਅਤੇ SandFly ਮੀਨੂ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ ਹਨ।</string>
+    <string name="new_features_0_8_0_search_commands">ਸੈਟਿੰਗਾਂ, ਕਮਾਂਡਾਂ ਦੇ ਸਿਖਰ ’ਤੇ ਖੋਜ ਖੇਤਰ ਤੁਹਾਡੇ ਵੱਲੋਂ ਟਾਈਪ ਕੀਤੇ ਸ਼ਬਦਾਂ ਨਾਲ ਮੇਲ ਖਾਂਦੀਆਂ ਕਮਾਂਡਾਂ ਸੂਚੀਬੱਧ ਕਰਦਾ ਹੈ। ਹਰ ਕਮਾਂਡ ਦੀ ਸਕ੍ਰੀਨ ’ਤੇ ਇਸ਼ਾਰਾ ਕਰੋ, ਕਮਾਂਡ ਚਲਾਓ ਅਤੇ Karsa ਮੀਨੂ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ ਹਨ।</string>
     <string name="new_features_0_8_0_help_heading">ਮਦਦ</string>
     <string name="new_features_0_8_0_help">ਸੈਟਿੰਗ ਸਕ੍ਰੀਨਾਂ ਦੀ ਐਪ ਬਾਰ ਵਿੱਚ ਮਦਦ, ਵਰਤੋਂਕਾਰ ਗਾਈਡ ਦਾ ਉਸ ਸਕ੍ਰੀਨ ਬਾਰੇ ਭਾਗ ਖੋਲ੍ਹਦੀ ਹੈ।</string>
     <string name="new_features_0_8_0_script_code_heading">ਸਕ੍ਰਿਪਟ ਕੋਡ</string>

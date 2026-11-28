@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Pregled konca vrstice</string>
     <string name="keycombo_menu_review_click">Klik na mestu preglednega kazalca</string>
     <string name="keycombo_menu_review_long_click">Dolgi klik na mestu preglednega kazalca</string>
-    <string name="keycombo_menu_review_move_to_focus">Premik preglednega kazalca na fokus SandFly</string>
-    <string name="keycombo_menu_focus_review_cursor">Premik fokusa SandFly na pregledni kazalec</string>
+    <string name="keycombo_menu_review_move_to_focus">Premik preglednega kazalca na fokus Karsa</string>
+    <string name="keycombo_menu_focus_review_cursor">Premik fokusa Karsa na pregledni kazalec</string>
     <string name="keycombo_menu_review_cursor_on">Vklop preglednega kazalca</string>
     <string name="keycombo_menu_review_cursor_off">Izklop preglednega kazalca</string>
     <string name="keycombo_menu_recognize_screen_text">Prepoznavanje besedila na zaslonu</string>
@@ -46,7 +46,7 @@
     <string name="object_navigation_no_next">Ni naslednjega predmeta</string>
     <string name="object_navigation_no_previous">Ni prejšnjega predmeta</string>
     <string name="no_focusable_item">Ni elementa z možnostjo izbire</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">Pošiljanje tipk brez tipke za SandFly tej aplikaciji</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Pošiljanje tipk brez tipke za Karsa tej aplikaciji</string>
     <string name="pass_keys_to_app_on">Tipke se pošiljajo aplikaciji %1$s</string>
     <string name="pass_keys_to_app_off">Tipke se ne pošiljajo aplikaciji %1$s</string>
     <plurals name="object_navigation_group">
@@ -55,7 +55,7 @@
         <item quantity="few">Skupina, %d elementi</item>
         <item quantity="other">Skupina, %d elementov</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">Vklop ali izklop upravljanja tipkovnice v SandFly</string>
-    <string name="keyboard_input_off">Upravljanje tipkovnice v SandFly je izklopljeno</string>
-    <string name="keyboard_input_on">Upravljanje tipkovnice v SandFly je vklopljeno</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Vklop ali izklop upravljanja tipkovnice v Karsa</string>
+    <string name="keyboard_input_off">Upravljanje tipkovnice v Karsa je izklopljeno</string>
+    <string name="keyboard_input_on">Upravljanje tipkovnice v Karsa je vklopljeno</string>
 </resources>

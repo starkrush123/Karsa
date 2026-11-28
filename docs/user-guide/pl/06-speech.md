@@ -1,25 +1,25 @@
 ## Mowa {#speech}
 
-Na ekranie **Mowa** w ustawieniach SandFly wybierasz syntezator, głos, szybkość, wysokość i głośność. Tutaj ustawisz też profile głosowe, języki, wymowę i zachowanie przy zatrzymywaniu mowy. Ustawienia są podzielone na **Głos**, **Języki**, **Wymowa**, **Zatrzymywanie mowy** i **Inne aplikacje**.
+Na ekranie **Mowa** w ustawieniach Karsa wybierasz syntezator, głos, szybkość, wysokość i głośność. Tutaj ustawisz też profile głosowe, języki, wymowę i zachowanie przy zatrzymywaniu mowy. Ustawienia są podzielone na **Głos**, **Języki**, **Wymowa**, **Zatrzymywanie mowy** i **Inne aplikacje**.
 
-Urządzenie odtwarzające, rodzaj głośności, wyciszanie tła i opcję **Dźwięk o niskim opóźnieniu** znajdziesz na ekranie **Wyjście audio**. Zobacz [](#sound). To, jakie informacje SandFly odczytuje przy elementach, w tym wskazówki obsługi, interpunkcję i emoji, ustawisz na ekranie **Szczegółowość**. Zobacz [](#verbosity).
+Urządzenie odtwarzające, rodzaj głośności, wyciszanie tła i opcję **Dźwięk o niskim opóźnieniu** znajdziesz na ekranie **Wyjście audio**. Zobacz [](#sound). To, jakie informacje Karsa odczytuje przy elementach, w tym wskazówki obsługi, interpunkcję i emoji, ustawisz na ekranie **Szczegółowość**. Zobacz [](#verbosity).
 
 ### Wybierz syntezator mowy {#speech-engine}
 
-SandFly ma własne ustawienie syntezatora mowy. Możesz wybrać inny syntezator niż domyślny w Androidzie.
+Karsa ma własne ustawienie syntezatora mowy. Możesz wybrać inny syntezator niż domyślny w Androidzie.
 
 1. Otwórz **Mowa** > **Syntezator mowy**.
 2. Wybierz zainstalowany syntezator lub **Domyślny syntezator systemowy**, aby użyć tego ustawionego w Androidzie.
 
 Opcja **Mowa** > **Systemowe ustawienia zamiany tekstu na mowę** otwiera ustawienia syntezy mowy w Androidzie. Możesz tam zainstalować głosy i wybrać domyślny syntezator systemu. Ta opcja jest niedostępna na telewizorach.
 
-Pozycja **Syntezator mowy** w sterowaniu czytaniem przełącza między zainstalowanymi syntezatorami po przesunięciu w górę lub w dół. Zmienia syntezator pozycji **Domyślny profil głosowy SandFly**, więc podczas używania innego profilu jest niedostępna. Domyślnie jej nie ma na liście. Dodasz ją na ekranie **Sterowanie czytaniem**. Zobacz [](#commands).
+Pozycja **Syntezator mowy** w sterowaniu czytaniem przełącza między zainstalowanymi syntezatorami po przesunięciu w górę lub w dół. Zmienia syntezator pozycji **Domyślny profil głosowy Karsa**, więc podczas używania innego profilu jest niedostępna. Domyślnie jej nie ma na liście. Dodasz ją na ekranie **Sterowanie czytaniem**. Zobacz [](#commands).
 
-Niektóre syntezatory same odtwarzają dźwięk, np. takie, które przekazują tekst dalej do innych syntezatorów. SandFly to wykrywa i odtwarza mowę zwykłym torem poza torem **Dźwięk o niskim opóźnieniu**.
+Niektóre syntezatory same odtwarzają dźwięk, np. takie, które przekazują tekst dalej do innych syntezatorów. Karsa to wykrywa i odtwarza mowę zwykłym torem poza torem **Dźwięk o niskim opóźnieniu**.
 
 ### Zmień szybkość, wysokość i głośność mowy {#speech-rate}
 
-Suwaki w grupie **Głos** ustawiają mowę dla pozycji **Domyślny profil głosowy SandFly**. Są dostępne, gdy SandFly jest włączony.
+Suwaki w grupie **Głos** ustawiają mowę dla pozycji **Domyślny profil głosowy Karsa**. Są dostępne, gdy Karsa jest włączony.
 
 - **Szybkość mowy** od 10% do 600%. Domyślnie 100%.
 - **Wysokość głosu** od 20% do 200%. Domyślnie 100%.
@@ -45,9 +45,9 @@ Przypisz polecenie do gestu lub skrótu klawiszowego albo dodaj je do menu. Zoba
 
 ### Profile głosowe {#speech-voice-profiles}
 
-Profil głosowy pozwala jednocześnie zmienić syntezator, język, głos, głośność, szybkość, wysokość, efekty głosu oraz ustawienie **Przekazuj długi tekst do syntezatora zdanie po zdaniu**. Możesz np. mieć profil z osobnym syntezatorem do długiego czytania i zachować szybki **Domyślny profil głosowy SandFly** do nawigacji.
+Profil głosowy pozwala jednocześnie zmienić syntezator, język, głos, głośność, szybkość, wysokość, efekty głosu oraz ustawienie **Przekazuj długi tekst do syntezatora zdanie po zdaniu**. Możesz np. mieć profil z osobnym syntezatorem do długiego czytania i zachować szybki **Domyślny profil głosowy Karsa** do nawigacji.
 
-Na liście zawsze jest **Domyślny profil głosowy SandFly**, który korzysta z ustawień na ekranie **Mowa**. Gdy używasz innego profilu, cała mowa korzysta z jego syntezatora i głosu. SandFly zwykle nie zmienia wtedy języka ani dialektu. Wyjątkiem są języki, które mają osobny profil w opcji **Głosy według języka**. Zobacz [](#speech-voices-by-language).
+Na liście zawsze jest **Domyślny profil głosowy Karsa**, który korzysta z ustawień na ekranie **Mowa**. Gdy używasz innego profilu, cała mowa korzysta z jego syntezatora i głosu. Karsa zwykle nie zmienia wtedy języka ani dialektu. Wyjątkiem są języki, które mają osobny profil w opcji **Głosy według języka**. Zobacz [](#speech-voices-by-language).
 
 Profile głosowe służą też do czytania emoji i tekstów w różnych językach. Zobacz [](#speech-emoji) i [](#speech-voices-by-language).
 
@@ -57,7 +57,7 @@ Profile głosowe służą też do czytania emoji i tekstów w różnych językac
 2. Wybierz **Dodaj profil głosowy**.
 3. Wpisz nazwę lub pozostaw pole puste, aby użyć sugerowanej nazwy, np. „Profil głosowy 1”. Wybierz **OK**.
 
-Otworzą się ustawienia nowego profilu. Początkowo przejmuje z pozycji **Domyślny profil głosowy SandFly** głośność, szybkość, wysokość i efekty głosu oraz ustawienie **Przekazuj długi tekst do syntezatora zdanie po zdaniu**.
+Otworzą się ustawienia nowego profilu. Początkowo przejmuje z pozycji **Domyślny profil głosowy Karsa** głośność, szybkość, wysokość i efekty głosu oraz ustawienie **Przekazuj długi tekst do syntezatora zdanie po zdaniu**.
 
 #### Ustawienia profilu głosowego {#speech-voice-profile-settings}
 
@@ -76,18 +76,18 @@ Aby zmienić ustawienia, otwórz **Mowa** > **Profile głosowe** i wybierz profi
 
 #### Przełącz profile głosowe {#speech-switch-voice-profile}
 
-- W menu **Mowa** > **Profile głosowe** > **Używany profil głosowy** wybierz **Domyślny profil głosowy SandFly** lub inny profil.
-- Wybierz **Profil głosowy** w sterowaniu czytaniem. Przesuwaj palec w górę lub w dół, aby przechodzić między pozycją **Domyślny profil głosowy SandFly** i profilami w kolejności z ekranu **Profile głosowe**. Domyślnie tej pozycji nie ma. Dodasz ją na ekranie **Sterowanie czytaniem**.
+- W menu **Mowa** > **Profile głosowe** > **Używany profil głosowy** wybierz **Domyślny profil głosowy Karsa** lub inny profil.
+- Wybierz **Profil głosowy** w sterowaniu czytaniem. Przesuwaj palec w górę lub w dół, aby przechodzić między pozycją **Domyślny profil głosowy Karsa** i profilami w kolejności z ekranu **Profile głosowe**. Domyślnie tej pozycji nie ma. Dodasz ją na ekranie **Sterowanie czytaniem**.
 - W grupie poleceń **Mowa** użyj **Wybierz profil głosowy**, **Następny profil głosowy** albo **Poprzedni profil głosowy**.
-- Gdy masz utworzony profil, w grupie **Profile głosowe** znajdziesz polecenia włączania każdego profilu i pozycji **Domyślny profil głosowy SandFly**. Możesz je przypisać do gestów, skrótów lub menu.
+- Gdy masz utworzony profil, w grupie **Profile głosowe** znajdziesz polecenia włączania każdego profilu i pozycji **Domyślny profil głosowy Karsa**. Możesz je przypisać do gestów, skrótów lub menu.
 
-Pozycję **Profil głosowy** możesz też dodać do menu SandFly. Zobacz [](#commands).
+Pozycję **Profil głosowy** możesz też dodać do menu Karsa. Zobacz [](#commands).
 
 #### Zmień kolejność, nazwę lub usuń profil {#speech-manage-voice-profiles}
 
 Na ekranie **Profile głosowe** możesz wykonać poniższe czynności.
 
-- Aby przenieść profil, przytrzymaj go i przeciągnij w górę lub w dół albo użyj **Przenieś w górę** lub **Przenieś w dół**. SandFly ogłosi, nad którym profilem lub pod którym profilem znalazła się przeniesiona pozycja.
+- Aby przenieść profil, przytrzymaj go i przeciągnij w górę lub w dół albo użyj **Przenieś w górę** lub **Przenieś w dół**. Karsa ogłosi, nad którym profilem lub pod którym profilem znalazła się przeniesiona pozycja.
 - Aby zmienić nazwę lub usunąć profil, użyj **Zmień nazwę** lub **Usuń**. Możesz też przytrzymać profil, aby otworzyć menu z tymi opcjami.
 
 **Utrzymuj uruchomiony syntezator mowy poprzedniego profilu głosowego** na ekranie **Profile głosowe** pozostawia syntezator poprzedniego profilu uruchomiony, gdy ekran jest włączony. Dzięki temu przy powrocie do tego profilu nie trzeba czekać na uruchomienie syntezatora. Domyślnie opcja jest wyłączona.
@@ -99,17 +99,17 @@ W grupie **Głos** są dwie opcje dotyczące odczytywania emoji.
 - W polu **Głos emoji** wybierz **Taki sam jak mowa** (domyślnie) lub profil głosowy.
 - **Szybkość mowy emoji** ustawia od 50% do 300% zwykłej szybkości mowy. Domyślnie jest to 100%.
 
-Obie opcje działają, gdy emoji czyta syntezator oraz gdy SandFly zastępuje je nazwami. Sposób odczytu wybierzesz w menu **Szczegółowość** > **Emoji**. Zobacz [](#verbosity-emoji).
+Obie opcje działają, gdy emoji czyta syntezator oraz gdy Karsa zastępuje je nazwami. Sposób odczytu wybierzesz w menu **Szczegółowość** > **Emoji**. Zobacz [](#verbosity-emoji).
 
 ### Efekty głosu {#voice-effects}
 
-Ekran **Mowa** > **Efekty głosu** udostępnia 11-pasmowy korektor i efekty kompresji dla pozycji **Domyślny profil głosowy SandFly**. W ustawieniach profilu pozycja **Efekty głosu** dotyczy wybranego profilu. Nowy profil przejmuje efekty z ustawień domyślnych. Efekty są niedostępne na zegarkach.
+Ekran **Mowa** > **Efekty głosu** udostępnia 11-pasmowy korektor i efekty kompresji dla pozycji **Domyślny profil głosowy Karsa**. W ustawieniach profilu pozycja **Efekty głosu** dotyczy wybranego profilu. Nowy profil przejmuje efekty z ustawień domyślnych. Efekty są niedostępne na zegarkach.
 
 Na ekranie **Efekty głosu** znajdziesz następujące opcje.
 
 - **Używaj efektów głosu** włącza lub wyłącza korektor i efekty. Ustawione wartości pozostają zapisane. Domyślnie opcja jest włączona.
 - **Ustawienie wstępne** pozwala wybrać **Płaski**, **Wyrazistość**, **Wzmocnienie basów**, **Redukcja basów**, **Wzmocnienie tonów wysokich**, **Redukcja tonów wysokich**, **Ciepły**, **Redukcja ostrości**, **Redukcja sybilantów**, **Mały głośnik**, **Głęboki bas** lub własne zapisane ustawienie. Każdy wybór zmienia wartości pasm i efektów. Początkowo pasma są płaskie, a efekty wyłączone. Zmiana pasma lub efektu przełącza **Ustawienie wstępne** na **Niestandardowy**.
-- **Zapisz jako ustawienie wstępne** zapisuje wartości pasm i efektów pod wybraną nazwą. Zapisane ustawienia są dostępne dla pozycji **Domyślny profil głosowy SandFly** oraz dla wszystkich profili. Możesz zapisać maksymalnie 50 ustawień.
+- **Zapisz jako ustawienie wstępne** zapisuje wartości pasm i efektów pod wybraną nazwą. Zapisane ustawienia są dostępne dla pozycji **Domyślny profil głosowy Karsa** oraz dla wszystkich profili. Możesz zapisać maksymalnie 50 ustawień.
 - **Zapisane ustawienia wstępne** pozwalają zmienić nazwę lub usunąć zapisane ustawienie. Usunięcie nie zmienia wartości już zastosowanych w efektach głosu.
 - W opcjach **Kompresja basów**, **Kompresja głosu** i **Kompresja wysokich tonów** wybierz **Wyłączone**, **Niski**, **Średni** lub **Wysoki**. Każda opcja zmniejsza różnice głośności w swoim zakresie i podnosi poziom cichszych fragmentów. Zakresy to poniżej 200 Hz, od 200 Hz do 4 kHz oraz powyżej 4 kHz. **Głęboki bas** ustawia **Kompresja basów** na **Średni**.
 - **Korektor** zawiera suwaki pasm 64 Hz, 125 Hz, 250 Hz, 500 Hz, 1 kHz, 2 kHz, 3 kHz, 4 kHz, 6 kHz, 8 kHz i 16 kHz. Zakres każdego suwaka wynosi od −12 dB do +12 dB.
@@ -122,35 +122,35 @@ Pozycja **Efekty głosu** w sterowaniu czytaniem włącza lub wyłącza efekty b
 
 ### Języki {#speech-languages}
 
-Jeśli aplikacja oznaczy tekst jako napisany w innym języku, SandFly przełącza głos. W grupie **Języki** możesz określić, kiedy to robi.
+Jeśli aplikacja oznaczy tekst jako napisany w innym języku, Karsa przełącza głos. W grupie **Języki** możesz określić, kiedy to robi.
 
 - **Automatycznie przełączaj język** zmienia głos dla tekstu w innym języku. Domyślnie opcja jest włączona.
 - **Automatycznie przełączaj dialekt** zmienia odmianę regionalną języka. Na przykład tekst oznaczony jako brytyjski angielski może zostać odczytany brytyjskim głosem, mimo że bieżący głos jest amerykański. Domyślnie opcja jest włączona.
 - **Głosy według języka** pozwalają przypisać głos do każdego języka, w którym czytasz. Zobacz [](#speech-voices-by-language).
 - **Rozpoznawaj języki na podstawie słów** rozróżnia języki zapisywane tym samym alfabetem, gdy aplikacja nie oznaczyła języka. Domyślnie opcja jest wyłączona.
 
-Gdy odpowiednie przełączanie jest wyłączone, SandFly odczytuje tekst bieżącym głosem bez pauz wokół tego fragmentu.
+Gdy odpowiednie przełączanie jest wyłączone, Karsa odczytuje tekst bieżącym głosem bez pauz wokół tego fragmentu.
 
-Przy włączonej opcji **Automatycznie przełączaj język** SandFly rozpoznaje języki nieoznaczone przez aplikację po piśmie, np. litery arabskie lub greckie w tekście angielskim, oraz po literach występujących tylko w jednym z Twoich języków. **Rozpoznawaj języki na podstawie słów** korzysta z rozpoznawania w Usługach Google Play na urządzeniu. Działa na fragmentach zawierających co najmniej 12 liter.
+Przy włączonej opcji **Automatycznie przełączaj język** Karsa rozpoznaje języki nieoznaczone przez aplikację po piśmie, np. litery arabskie lub greckie w tekście angielskim, oraz po literach występujących tylko w jednym z Twoich języków. **Rozpoznawaj języki na podstawie słów** korzysta z rozpoznawania w Usługach Google Play na urządzeniu. Działa na fragmentach zawierających co najmniej 12 liter.
 
 Polecenia **Automatycznie przełączaj język** i **Rozpoznawaj języki na podstawie słów** z grupy **Mowa** przełączają te ustawienia.
 
 #### Głosy według języka {#speech-voices-by-language}
 
-Ekran **Mowa** > **Głosy według języka** pokazuje dodane języki. Do każdego możesz wybrać **Domyślny profil głosowy SandFly**, który użyje głosu bieżącego syntezatora dla tego języka, lub osobny profil. Wybierz własny profil, jeśli głos domyślnego syntezatora Ci nie odpowiada.
+Ekran **Mowa** > **Głosy według języka** pokazuje dodane języki. Do każdego możesz wybrać **Domyślny profil głosowy Karsa**, który użyje głosu bieżącego syntezatora dla tego języka, lub osobny profil. Wybierz własny profil, jeśli głos domyślnego syntezatora Ci nie odpowiada.
 
 1. Otwórz **Mowa** > **Głosy według języka**.
-2. Wybierz **Dodaj język**. SandFly pokaże języki wszystkich zainstalowanych syntezatorów.
-3. Wybierz język. SandFly doda go z ustawieniem **Domyślny profil głosowy SandFly**.
+2. Wybierz **Dodaj język**. Karsa pokaże języki wszystkich zainstalowanych syntezatorów.
+3. Wybierz język. Karsa doda go z ustawieniem **Domyślny profil głosowy Karsa**.
 4. Jeśli chcesz użyć innego profilu, wybierz język na liście, a potem profil.
 
 Aby usunąć język, wybierz go, a następnie wybierz **Usuń język**.
 
-Jeśli co najmniej dwa języki z listy albo język z listy i język głosu używają tego samego pisma, na ekranie pojawia się wybór dla tego pisma. Tak jest np. z pismem łacińskim dla angielskiego i francuskiego. Ustawienie określa język tekstu zapisanego w tym piśmie, gdy SandFly nie może rozpoznać go w inny sposób.
+Jeśli co najmniej dwa języki z listy albo język z listy i język głosu używają tego samego pisma, na ekranie pojawia się wybór dla tego pisma. Tak jest np. z pismem łacińskim dla angielskiego i francuskiego. Ustawienie określa język tekstu zapisanego w tym piśmie, gdy Karsa nie może rozpoznać go w inny sposób.
 
 #### Zmień język wypowiedzi {#speech-spoken-language}
 
-Pozycja **Język wypowiedzi** w sterowaniu czytaniem i polecenie **Zmień język wypowiedzi** zmieniają domyślny język mowy SandFly. Gdy używasz profilu głosowego, język określa profil, a pozycja w sterowaniu czytaniem nie ma wartości. Domyślnie tej pozycji nie ma na liście.
+Pozycja **Język wypowiedzi** w sterowaniu czytaniem i polecenie **Zmień język wypowiedzi** zmieniają domyślny język mowy Karsa. Gdy używasz profilu głosowego, język określa profil, a pozycja w sterowaniu czytaniem nie ma wartości. Domyślnie tej pozycji nie ma na liście.
 
 ### Wymowa {#speech-pronunciation}
 
@@ -166,13 +166,13 @@ W grupie **Wymowa** znajdziesz poniższe ustawienia.
 Obie opcje fonetyczne mają po cztery wartości.
 
 - **Wyłączone** podaje tylko literę.
-- **Po literze, z pauzą, np. „h, Henryk”** to ustawienie domyślne. Przy przechodzeniu znak po znaku SandFly podaje słowo po krótkiej pauzie. Jeśli przejdziesz dalej wcześniej, słowo zostanie pominięte.
+- **Po literze, z pauzą, np. „h, Henryk”** to ustawienie domyślne. Przy przechodzeniu znak po znaku Karsa podaje słowo po krótkiej pauzie. Jeśli przejdziesz dalej wcześniej, słowo zostanie pominięte.
 - **Po literze, bez pauzy, np. „h Henryk”** odczytuje słowo zaraz po literze.
 - **Zamiast litery, np. „Henryk”** czyta samo słowo.
 
 ### Słownik mowy {#speech-dictionary}
 
-Opcja **Mowa** > **Słownik mowy** zmienia wymowę we wszystkich wypowiedziach, np. zastępuje słowo innym albo symbol spacją. Wpisy działają kolejno. Każdy zmienia tekst po zastosowaniu poprzedniego. Ekrany ustawień SandFly są odczytywane w oryginalnej postaci.
+Opcja **Mowa** > **Słownik mowy** zmienia wymowę we wszystkich wypowiedziach, np. zastępuje słowo innym albo symbol spacją. Wpisy działają kolejno. Każdy zmienia tekst po zastosowaniu poprzedniego. Ekrany ustawień Karsa są odczytywane w oryginalnej postaci.
 
 1. Otwórz **Mowa** > **Słownik mowy**.
 2. Wybierz **Dodaj zamiennik**.
@@ -200,11 +200,11 @@ Polecenie **Wstrzymaj lub wznów komunikaty głosowe** zatrzymuje mowę i pozwal
 
 Miejsce wznowienia zależy od sposobu odtwarzania.
 
-- Przy włączonej opcji **Wyjście audio** > **Dźwięk o niskim opóźnieniu** mowa może przerwać się w środku słowa. Wznawia się dokładnie w tym samym miejscu. SandFly zachowuje do dziesięciu sekund wstrzymanej mowy.
+- Przy włączonej opcji **Wyjście audio** > **Dźwięk o niskim opóźnieniu** mowa może przerwać się w środku słowa. Wznawia się dokładnie w tym samym miejscu. Karsa zachowuje do dziesięciu sekund wstrzymanej mowy.
 - Gdy ta opcja jest wyłączona, syntezator podający pozycje słów pozwala wznowić od słowa, na którym zatrzymano mowę.
-- Jeśli syntezator nie podaje pozycji słów, jak RHVoice lub Gryphon, SandFly szacuje miejsce na podstawie tempa wcześniejszych wypowiedzi i wznawia od początku zdania lub frazy. Może powtórzyć kilka słów, ale żadnego nie pominie.
+- Jeśli syntezator nie podaje pozycji słów, jak RHVoice lub Gryphon, Karsa szacuje miejsce na podstawie tempa wcześniejszych wypowiedzi i wznawia od początku zdania lub frazy. Może powtórzyć kilka słów, ale żadnego nie pominie.
 
-Przy wznowieniu SandFly pomija ponowne odtworzenie dźwięku i wibracji elementu.
+Przy wznowieniu Karsa pomija ponowne odtworzenie dźwięku i wibracji elementu.
 
 Polecenie **Włącz lub wyłącz komunikaty głosowe** przełącza całą mowę.
 
@@ -218,7 +218,7 @@ W grupie **Zatrzymywanie mowy** wybierasz, co ma ją przerywać.
 - **Przerywaj mowę podczas pisania** ustala, kiedy wpisanie znaku na klawiaturze fizycznej zatrzymuje mowę. Do wyboru są **Zawsze** (domyślnie), **W polach edycji** i **Gdy echo klawiatury odczytuje wpisany znak lub słowo**. Ostatnia opcja przerywa mowę, jeśli echo odczytuje znak lub słowo, które ten znak kończy. Opcja jest niedostępna na zegarkach.
 - **Przerywaj mowę po naciśnięciu klawisza Enter** dotyczy klawiatury fizycznej. Domyślnie opcja jest włączona. Jest niedostępna na zegarkach.
 - **Zakryj czujnik zbliżeniowy, by zatrzymać wypowiedź** wstrzymuje mowę po zasłonięciu czujnika. Domyślnie opcja jest wyłączona. Jest ukryta na telewizorach i urządzeniach bez czujnika zbliżeniowego.
-- **Wyłączaj mowę podczas nagrywania** ogranicza mowę, gdy aplikacja nagrywa bez podłączonych słuchawek. SandFly odczytuje tekst tylko do dwóch sekund po dotknięciu, geście, użyciu klawisza lub wpisaniu brajla. Pozostała mowa, np. powiadomienia, jest pomijana, aby nie trafiła do nagrania. Domyślnie opcja jest wyłączona.
+- **Wyłączaj mowę podczas nagrywania** ogranicza mowę, gdy aplikacja nagrywa bez podłączonych słuchawek. Karsa odczytuje tekst tylko do dwóch sekund po dotknięciu, geście, użyciu klawisza lub wpisaniu brajla. Pozostała mowa, np. powiadomienia, jest pomijana, aby nie trafiła do nagrania. Domyślnie opcja jest wyłączona.
 
 Na klawiaturze fizycznej mowę zatrzymuje każdy klawisz poza modyfikatorami, klawiszami blokad i regulacji głośności. Zatrzymują ją także wszystkie skróty z Ctrl, Alt lub Meta. Wpisywanie znaków i Enter działają zgodnie z powyższymi ustawieniami. Spacja poza polem edycji zawsze przerywa mowę.
 
@@ -226,26 +226,26 @@ Gdy inna aplikacja nagrywa przez mikrofon oraz w trakcie rozmowy, nadal możesz 
 
 ### Historia mowy {#speech-history}
 
-Polecenie **Historia mowy** z grupy **Czytanie** otwiera ostatnie 100 wypowiedzi SandFly, od najnowszej.
+Polecenie **Historia mowy** z grupy **Czytanie** otwiera ostatnie 100 wypowiedzi Karsa, od najnowszej.
 
 - Wybierz wypowiedź, aby użyć **Kopiuj** lub, gdy wpis został skrócony, **Pokaż wszystko**.
 - **Wyczyść historię** na końcu listy usuwa wszystkie wpisy.
 
-Historia jest przechowywana tylko w pamięci i znika po wyłączeniu SandFly. Nie jest zapisywana ani rejestrowana w dzienniku. Pomija wypowiedzi, gdy fokus jest w polu hasła lub gdy lista historii jest otwarta. Każdy wpis ma maksymalnie 2000 znaków.
+Historia jest przechowywana tylko w pamięci i znika po wyłączeniu Karsa. Nie jest zapisywana ani rejestrowana w dzienniku. Pomija wypowiedzi, gdy fokus jest w polu hasła lub gdy lista historii jest otwarta. Każdy wpis ma maksymalnie 2000 znaków.
 
 Przypisz polecenie do gestu lub skrótu albo dodaj je do menu. Zobacz [](#commands).
 
 ### Zezwól na odczyt tekstu z innych aplikacji {#speech-other-apps}
 
-Aplikacje i skrypty mogą przesyłać do SandFly tekst, który zostanie odczytany przy użyciu Twojego głosu i ustawień. W menu **Mowa** > **Zezwalaj innym aplikacjom na odczytywanie tekstu przez SandFly** znajdziesz poniższe opcje.
+Aplikacje i skrypty mogą przesyłać do Karsa tekst, który zostanie odczytany przy użyciu Twojego głosu i ustawień. W menu **Mowa** > **Zezwalaj innym aplikacjom na odczytywanie tekstu przez Karsa** znajdziesz poniższe opcje.
 
-- **Zezwalaj innym aplikacjom na odczytywanie tekstu przez SandFly** włącza lub wyłącza odczyt z innych aplikacji. Domyślnie jest wyłączone.
+- **Zezwalaj innym aplikacjom na odczytywanie tekstu przez Karsa** włącza lub wyłącza odczyt z innych aplikacji. Domyślnie jest wyłączone.
 - **Odtwarzaj dźwięk przed odczytaniem tekstu przekazanego przez inną aplikację** sygnalizuje przed każdą wypowiedzią, że tekst pochodzi z innej aplikacji. Domyślnie jest wyłączone.
 - **Aplikacje** pokazują programy, które się połączyły. Zaznacz pole wyboru przy aplikacji, aby jej zezwolić na odczyt. Jeśli aplikacja może mówić przy zablokowanym urządzeniu, ma też osobne pole z nazwą i informacją o ekranie blokady. Gdy lista jest pusta, pojawia się komunikat, że żadna aplikacja jeszcze się nie połączyła.
 
-Przy pierwszej próbie odczytu SandFly pokaże powiadomienie z nazwą aplikacji i przyciskami **Zezwól** oraz **Nie zezwalaj**. Tekst zostanie odczytany dopiero po przyznaniu dostępu. Gdy SandFly jest wyłączony lub wstrzymany, tekst z innych aplikacji jest pomijany. Inna aplikacja nie może przerwać ani zastąpić mowy SandFly.
+Przy pierwszej próbie odczytu Karsa pokaże powiadomienie z nazwą aplikacji i przyciskami **Zezwól** oraz **Nie zezwalaj**. Tekst zostanie odczytany dopiero po przyznaniu dostępu. Gdy Karsa jest wyłączony lub wstrzymany, tekst z innych aplikacji jest pomijany. Inna aplikacja nie może przerwać ani zastąpić mowy Karsa.
 
-Bieżąca klawiatura może odczytywać tekst bez dodawania do listy. Może też wyłączyć echo pisania SandFly na czas własnego wprowadzania tekstu.
+Bieżąca klawiatura może odczytywać tekst bez dodawania do listy. Może też wyłączyć echo pisania Karsa na czas własnego wprowadzania tekstu.
 
 Dokumentację dla programistów znajdziesz w [](#api-speech).
 

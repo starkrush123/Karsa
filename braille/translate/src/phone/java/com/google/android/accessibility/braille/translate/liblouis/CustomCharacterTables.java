@@ -217,7 +217,7 @@ public final class CustomCharacterTables {
    */
   @VisibleForTesting
   public static String rules(List<Entry> entries) {
-    StringBuilder out = new StringBuilder("# SandFly custom braille characters\n");
+    StringBuilder out = new StringBuilder("# Karsa custom braille characters\n");
     for (Entry entry : entries) {
       StringBuilder text = new StringBuilder();
       for (int i = 0; i < entry.text.length(); i++) {

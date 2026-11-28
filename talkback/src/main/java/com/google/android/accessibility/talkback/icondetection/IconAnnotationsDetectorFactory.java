@@ -25,7 +25,7 @@ public final class IconAnnotationsDetectorFactory {
 
   /**
    * Returns whether {@link #create} can return a detector. The open-source TalkBack code has no
-   * icon detection model or download for it, so SandFly has none.
+   * icon detection model or download for it, so Karsa has none.
    */
   public static boolean isAvailable() {
     return false;

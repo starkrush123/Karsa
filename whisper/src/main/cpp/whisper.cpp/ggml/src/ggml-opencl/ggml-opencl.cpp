@@ -12847,7 +12847,7 @@ static ggml_backend_buffer_t ggml_backend_opencl_buffer_type_alloc_buffer(ggml_b
     return ggml_backend_buffer_init(buffer_type, ggml_backend_opencl_buffer_interface, ctx, size);
 }
 
-// SandFly: whisper.cpp sizes and allocates the model's tensors before it creates the backend, so
+// Karsa: whisper.cpp sizes and allocates the model's tensors before it creates the backend, so
 // the backend context may not exist yet when the buffer type is first asked about them.
 static size_t ggml_backend_opencl_buffer_type_get_alignment(ggml_backend_buffer_type_t buffer_type) {
     return ggml_cl_init(buffer_type->device)->alignment;

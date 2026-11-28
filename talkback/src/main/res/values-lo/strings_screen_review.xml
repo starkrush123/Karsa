@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">ທົບທວນທ້າຍແຖວ</string>
     <string name="keycombo_menu_review_click">ຄລິກຢູ່ເຄີເຊີທົບທວນ</string>
     <string name="keycombo_menu_review_long_click">ຄລິກຄ້າງໄວ້ຢູ່ເຄີເຊີທົບທວນ</string>
-    <string name="keycombo_menu_review_move_to_focus">ຍ້າຍເຄີເຊີທົບທວນໄປຫາໂຟກັສ SandFly</string>
-    <string name="keycombo_menu_focus_review_cursor">ຍ້າຍໂຟກັສ SandFly ໄປຫາເຄີເຊີທົບທວນ</string>
+    <string name="keycombo_menu_review_move_to_focus">ຍ້າຍເຄີເຊີທົບທວນໄປຫາໂຟກັສ Karsa</string>
+    <string name="keycombo_menu_focus_review_cursor">ຍ້າຍໂຟກັສ Karsa ໄປຫາເຄີເຊີທົບທວນ</string>
     <string name="keycombo_menu_review_cursor_on">ເປີດເຄີເຊີທົບທວນ</string>
     <string name="keycombo_menu_review_cursor_off">ປິດເຄີເຊີທົບທວນ</string>
     <string name="keycombo_menu_recognize_screen_text">ຈຳແນກຂໍ້ຄວາມໃນໜ້າຈໍ</string>
@@ -46,13 +46,13 @@
     <string name="object_navigation_no_next">ບໍ່ມີວັດຖຸຕໍ່ໄປ</string>
     <string name="object_navigation_no_previous">ບໍ່ມີວັດຖຸກ່ອນໜ້າ</string>
     <string name="no_focusable_item">ບໍ່ມີລາຍການທີ່ໂຟກັສໄດ້</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">ສົ່ງປຸ່ມທີ່ກົດໂດຍບໍ່ມີປຸ່ມ SandFly ໄປຫາແອັບນີ້</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">ສົ່ງປຸ່ມທີ່ກົດໂດຍບໍ່ມີປຸ່ມ Karsa ໄປຫາແອັບນີ້</string>
     <string name="pass_keys_to_app_on">ກຳລັງສົ່ງປຸ່ມໄປຫາ %1$s</string>
     <string name="pass_keys_to_app_off">ບໍ່ໄດ້ສົ່ງປຸ່ມໄປຫາ %1$s</string>
     <plurals name="object_navigation_group">
         <item quantity="other">ກຸ່ມ, %d ລາຍການ</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">ເປີດ ຫຼື ປິດການປ້ອນຂໍ້ມູນດ້ວຍແປ້ນພິມຂອງ SandFly</string>
-    <string name="keyboard_input_off">ປິດການປ້ອນຂໍ້ມູນດ້ວຍແປ້ນພິມຂອງ SandFly ແລ້ວ</string>
-    <string name="keyboard_input_on">ເປີດການປ້ອນຂໍ້ມູນດ້ວຍແປ້ນພິມຂອງ SandFly ແລ້ວ</string>
+    <string name="keycombo_menu_toggle_keyboard_input">ເປີດ ຫຼື ປິດການປ້ອນຂໍ້ມູນດ້ວຍແປ້ນພິມຂອງ Karsa</string>
+    <string name="keyboard_input_off">ປິດການປ້ອນຂໍ້ມູນດ້ວຍແປ້ນພິມຂອງ Karsa ແລ້ວ</string>
+    <string name="keyboard_input_on">ເປີດການປ້ອນຂໍ້ມູນດ້ວຍແປ້ນພິມຂອງ Karsa ແລ້ວ</string>
 </resources>

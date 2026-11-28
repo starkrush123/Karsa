@@ -49,9 +49,9 @@ class GestureLayoutTest {
   }
 
   @Test
-  fun sandFlyGesturesUntilChosen() {
+  fun karsaGesturesUntilChosen() {
     assertFalse(GestureLayout.isChosen(prefs))
-    assertEquals(GestureLayout.SANDFLY, GestureLayout.current(prefs))
+    assertEquals(GestureLayout.KARSA, GestureLayout.current(prefs))
     assertEquals(up, GestureLayout.key(prefs, up))
     assertEquals(upDefault, GestureLayout.read(context, prefs, up, upDefault))
   }
@@ -59,11 +59,11 @@ class GestureLayoutTest {
   @Test
   fun savingTheListValueAloneIsNoChoice() {
     // The Gestures screen's list saves its value when the screen opens.
-    prefs.edit().putString(GestureLayout.KEY, GestureLayout.SANDFLY).commit()
+    prefs.edit().putString(GestureLayout.KEY, GestureLayout.KARSA).commit()
     assertFalse(GestureLayout.isChosen(prefs))
     GestureLayout.markAskPending(prefs)
     assertTrue(GestureLayout.isAskPending(prefs))
-    GestureLayout.select(prefs, GestureLayout.SANDFLY)
+    GestureLayout.select(prefs, GestureLayout.KARSA)
     assertTrue(GestureLayout.isChosen(prefs))
     assertFalse(GestureLayout.isAskPending(prefs))
   }
@@ -138,7 +138,7 @@ class GestureLayoutTest {
     GestureLayout.select(prefs, GestureLayout.VOICEOVER)
     prefs.edit().putString(GestureLayout.key(prefs, up), "HOME").commit()
     assertEquals("HOME", GestureLayout.read(context, prefs, up, upDefault))
-    GestureLayout.select(prefs, GestureLayout.SANDFLY)
+    GestureLayout.select(prefs, GestureLayout.KARSA)
     assertEquals(upDefault, GestureLayout.read(context, prefs, up, upDefault))
     GestureLayout.select(prefs, GestureLayout.VOICEOVER)
     assertEquals("HOME", GestureLayout.read(context, prefs, up, upDefault))
@@ -148,7 +148,7 @@ class GestureLayoutTest {
   fun choosingALayoutSetsTwoFingerSwipes() {
     GestureLayout.select(prefs, GestureLayout.VOICEOVER)
     assertTrue(prefs.getBoolean(GestureLayout.TWO_FINGER_SWIPES_KEY, false))
-    GestureLayout.select(prefs, GestureLayout.SANDFLY)
+    GestureLayout.select(prefs, GestureLayout.KARSA)
     assertFalse(prefs.getBoolean(GestureLayout.TWO_FINGER_SWIPES_KEY, true))
   }
 
@@ -156,7 +156,7 @@ class GestureLayoutTest {
   fun voiceOverDefaultsAreGesturesAndCommands() {
     FormFactorUtils.initialize(context)
     val gestures = context.resources.getStringArray(R.array.pref_shortcut_keys).toSet()
-    // The one-finger double tap and double tap and hold have no row; they keep SandFly's commands.
+    // The one-finger double tap and double tap and hold have no row; they keep Karsa's commands.
     val doubleTaps =
       mapOf(
         R.string.pref_shortcut_1finger_2tap_key to R.string.pref_shortcut_1finger_2tap_default,

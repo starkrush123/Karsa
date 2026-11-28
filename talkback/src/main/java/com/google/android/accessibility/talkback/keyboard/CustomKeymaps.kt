@@ -20,15 +20,15 @@ import android.content.SharedPreferences
 import androidx.core.content.edit
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 
-/** A keymap the user made: any shortcuts, with or without the SandFly key. */
+/** A keymap the user made: any shortcuts, with or without the Karsa key. */
 data class CustomKeymap(
   val id: String,
   val name: String,
   val usesSequences: Boolean,
-  /** Whether its shortcuts without the SandFly key leave text fields being edited alone. */
+  /** Whether its shortcuts without the Karsa key leave text fields being edited alone. */
   val arrowsNavigate: Boolean = false,
   /**
-   * Whether the SandFly key with a shortcut without it does the same anywhere, text fields too, as
+   * Whether the Karsa key with a shortcut without it does the same anywhere, text fields too, as
    * in the keyboard phone keymap.
    */
   val plainKeys: Boolean = false,
@@ -45,21 +45,21 @@ data class CustomKeymap(
   val originalPersisterPrefix: String
     get() = PREFIX + id + "_original"
 
-  /** Where its SandFly key, which can be any, is saved. */
-  val sandFlyKeyPref: String
-    get() = SANDFLY_KEY + id
+  /** Where its Karsa key, which can be any, is saved. */
+  val karsaKeyPref: String
+    get() = KARSA_KEY + id
 
-  /** The SandFly key chosen for this keymap, or Meta. */
-  fun sandFlyKey(context: Context): SandFlyKey =
-    SandFlyKey.fromValue(
+  /** The Karsa key chosen for this keymap, or Meta. */
+  fun karsaKey(context: Context): KarsaKey =
+    KarsaKey.fromValue(
       context,
-      SharedPreferencesUtils.getSharedPreferences(context).getString(sandFlyKeyPref, null),
-    ) ?: SandFlyKey.META
+      SharedPreferencesUtils.getSharedPreferences(context).getString(karsaKeyPref, null),
+    ) ?: KarsaKey.META
 
   companion object {
     const val VALUE_PREFIX = "custom_keymap:"
     private const val PREFIX = "custom_key_combo_model_"
-    const val SANDFLY_KEY = "pref_custom_keymap_sandfly_key_"
+    const val KARSA_KEY = "pref_custom_keymap_karsa_key_"
   }
 }
 
@@ -101,7 +101,7 @@ object CustomKeymaps {
   }
 
   /**
-   * Makes a keymap named [name] with [shortcuts], by command key, pressed with [sandFlyKey], which
+   * Makes a keymap named [name] with [shortcuts], by command key, pressed with [karsaKey], which
    * it also goes back to when reset. Returns it.
    */
   @JvmStatic
@@ -110,7 +110,7 @@ object CustomKeymaps {
     context: Context,
     name: String,
     usesSequences: Boolean,
-    sandFlyKey: SandFlyKey,
+    karsaKey: KarsaKey,
     shortcuts: Map<String, KeyCombo>,
     arrowsNavigate: Boolean = false,
     plainKeys: Boolean = false,
@@ -129,7 +129,7 @@ object CustomKeymaps {
       putBoolean(SEQUENCES + id, usesSequences)
       putBoolean(ARROWS_NAVIGATE + id, arrowsNavigate)
       putBoolean(PLAIN_KEYS + id, plainKeys)
-      putString(keymap.sandFlyKeyPref, context.getString(sandFlyKey.valueRes))
+      putString(keymap.karsaKeyPref, context.getString(karsaKey.valueRes))
       putString(IDS, (ids + id).joinToString(","))
     }
     return keymap
@@ -143,7 +143,7 @@ object CustomKeymaps {
     context: Context,
     keymap: CustomKeymap,
     usesSequences: Boolean,
-    sandFlyKey: SandFlyKey,
+    karsaKey: KarsaKey,
     shortcuts: Map<String, KeyCombo>,
     arrowsNavigate: Boolean,
     plainKeys: Boolean,
@@ -161,7 +161,7 @@ object CustomKeymaps {
       putBoolean(SEQUENCES + keymap.id, usesSequences)
       putBoolean(ARROWS_NAVIGATE + keymap.id, arrowsNavigate)
       putBoolean(PLAIN_KEYS + keymap.id, plainKeys)
-      putString(keymap.sandFlyKeyPref, context.getString(sandFlyKey.valueRes))
+      putString(keymap.karsaKeyPref, context.getString(karsaKey.valueRes))
     }
   }
 
@@ -185,7 +185,7 @@ object CustomKeymaps {
       remove(SEQUENCES + keymap.id)
       remove(ARROWS_NAVIGATE + keymap.id)
       remove(PLAIN_KEYS + keymap.id)
-      remove(keymap.sandFlyKeyPref)
+      remove(keymap.karsaKeyPref)
       putString(IDS, remaining.joinToString(","))
     }
   }

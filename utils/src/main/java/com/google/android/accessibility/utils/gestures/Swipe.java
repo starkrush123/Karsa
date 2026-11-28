@@ -39,7 +39,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 /**
  * This class is responsible for matching one-finger swipe gestures. Each instance matches one swipe
  * gesture. A swipe is specified as a series of one to three directions e.g. left, left and up, etc.
- * A swipe in three directions is SandFly's own, and is matched only while it has an action.
+ * A swipe in three directions is Karsa's own, and is matched only while it has an action.
  */
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 class Swipe extends GestureMatcher {
@@ -50,9 +50,9 @@ class Swipe extends GestureMatcher {
   public static final int RIGHT = 1;
   public static final int UP = 2;
   public static final int DOWN = 3;
-  // This is the calculated movement threshold used track if the user is still
-  // moving their finger.
-  private final float gestureDetectionThresholdPixels;
+  // Pixels per centimeter, used to compute the current swipe confirmation threshold dynamically.
+  private final float pixelsPerCm;
+  private float gestureDetectionThresholdPixels;
 
   // Buffer for storing points for gesture detection.
   private final ArrayList<PointF> strokeBuffer = new ArrayList<>(100);
@@ -92,10 +92,9 @@ class Swipe extends GestureMatcher {
   // Whether this one-direction swipe runs once it has moved the gesture confirm distance, before
   // the finger lifts. Decided when the finger goes down, from the actions gestures have then.
   private boolean runsBeforeLift;
-  // When the finger went down. A swipe that runs before the lift waits until a second finger can
-  // no longer land for a two-finger swipe.
+  // When the finger went down. A swipe that runs before the lift waits briefly for a second finger.
   private long downTime;
-  private final int secondFingerTimeoutMs = GestureConfiguration.multiFingerSwipeFingerTimeoutMs(2);
+  private final int beforeLiftWaitMs = GestureConfiguration.getBeforeLiftWaitMs();
   // Where the finger last moved beyond the touch slop, and when.
   private float restX;
   private float restY;
@@ -206,9 +205,8 @@ class Swipe extends GestureMatcher {
 
     this.directions = directions;
     DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
-    gestureDetectionThresholdPixels =
-        TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_MM, MM_PER_CM, displayMetrics)
-            * gestureConfirmDistanceCm;
+    pixelsPerCm = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_MM, MM_PER_CM, displayMetrics);
+    gestureDetectionThresholdPixels = pixelsPerCm * GestureConfiguration.getSwipeDistanceCm();
     // Calculate minimum gesture velocity
     final float pixelsPerCmX = displayMetrics.xdpi / 2.54f;
     final float pixelsPerCmY = displayMetrics.ydpi / 2.54f;
@@ -248,6 +246,7 @@ class Swipe extends GestureMatcher {
       baseY = event.getY();
       baseTime = event.getEventTime();
       downTime = baseTime;
+      gestureDetectionThresholdPixels = pixelsPerCm * GestureConfiguration.getSwipeDistanceCm();
       previousGestureX = baseX;
       previousGestureY = baseY;
       holdAssigned = holdGestureId != 0 && configProvider.isGestureAssigned(holdGestureId);
@@ -320,6 +319,11 @@ class Swipe extends GestureMatcher {
         processGesture(eventId, event);
       }
     }
+    if (getState() == STATE_CLEAR
+        && timeDelta > GestureConfiguration.scaleSwipeStartThresholdMs(maxStartThreshold)) {
+      cancelGesture(event);
+      return;
+    }
     if (moveDelta > gestureDetectionThresholdPixels) {
       if (invalidSwipeGestureEarlyDetection && timeDelta > maxContinueThreshold) {
         cancelGesture(event);
@@ -332,10 +336,6 @@ class Swipe extends GestureMatcher {
         baseTime = time;
         startGesture(event);
       }
-    } else if (getState() == STATE_CLEAR
-        && timeDelta > GestureConfiguration.scaleSwipeStartThresholdMs(maxStartThreshold)) {
-        cancelGesture(event);
-        return;
     } else if (getState() == STATE_GESTURE_STARTED && (timeDelta > maxContinueThreshold)) {
       // A rest at the end of a matching stroke waits for the hold timer.
       if (holdAssigned && (resting || (resting = strokeMatches(strokeWith(x, y))))) {
@@ -354,7 +354,7 @@ class Swipe extends GestureMatcher {
     // Before the second finger's time is up, the next move checks again.
     if (runsBeforeLift
         && getState() == STATE_GESTURE_STARTED
-        && time - downTime >= secondFingerTimeoutMs
+        && time - downTime >= beforeLiftWaitMs
         && !configProvider.holdsSwipeUntilLift()
         && strokeMatches(strokeWith(x, y))) {
       gestureMotionEventLog(VERBOSE, "Completed before the lift.");

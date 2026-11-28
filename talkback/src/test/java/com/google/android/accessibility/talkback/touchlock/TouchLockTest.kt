@@ -100,7 +100,7 @@ class TouchLockTest {
   }
 
   @Test
-  fun nothingLocksWithoutSandFlysGestureDetection() {
+  fun nothingLocksWithoutKarsasGestureDetection() {
     available = false
     assertFalse(TouchLock.toggle())
     assertFalse(TouchLock.isLocked())

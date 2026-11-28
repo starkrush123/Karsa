@@ -183,7 +183,7 @@ import com.google.android.accessibility.talkback.controller.TelevisionNavigation
 import com.google.android.accessibility.talkback.controlsounds.ControlSoundsSettings;
 import com.google.android.accessibility.talkback.dictation.DictationSettings;
 import com.google.android.accessibility.talkback.dictation.RecognitionModelKeeper;
-import com.google.android.accessibility.talkback.dictation.SandflyDictation;
+import com.google.android.accessibility.talkback.dictation.KarsaDictation;
 import com.google.android.accessibility.talkback.directtouch.DirectTouchController;
 import com.google.android.accessibility.talkback.feedbackpolicy.KeyboardWindowSounds;
 import com.google.android.accessibility.talkback.directtouch.DirectTouchSettings;
@@ -257,8 +257,8 @@ import com.google.android.accessibility.talkback.ipc.IpcService.ServerOnDestroyL
 import com.google.android.accessibility.talkback.keyboard.ArrowKeyNav;
 import com.google.android.accessibility.talkback.keyboard.FastSearch;
 import com.google.android.accessibility.talkback.keyboard.KeyComboManager;
-import com.google.android.accessibility.talkback.keyboard.SandFlyKeyboardHost;
-import com.google.android.accessibility.talkback.keyboard.SandFlyKey;
+import com.google.android.accessibility.talkback.keyboard.KarsaKeyboardHost;
+import com.google.android.accessibility.talkback.keyboard.KarsaKey;
 import com.google.android.accessibility.talkback.keyboardecho.KeyboardEchoSettings;
 import com.google.android.accessibility.talkback.labeling.CustomLabelManager;
 import com.google.android.accessibility.talkback.labeling.StoragelessLabelManager;
@@ -985,11 +985,11 @@ public class TalkBackService extends AccessibilityServiceCompat
   /** Volume keys > double, triple and long presses of each volume key. */
   @Nullable private VolumeKeyCommands volumeKeyCommands;
 
-  /** Alt+Tab through SandFly's overview. */
+  /** Alt+Tab through Karsa's overview. */
   @Nullable private AppSwitcherKeys appSwitcherKeys;
   @Nullable private SplitScreen splitScreen;
   @Nullable private AccelerometerGestures accelerometerGestures;
-  // Keep recognition models loaded, Until SandFly stops.
+  // Keep recognition models loaded, Until Karsa stops.
   @Nullable private RecognitionModelKeeper recognitionModelKeeper;
   // The strip at the bottom of the screen where lifting activates nothing with Lift to activate.
   @Nullable private LiftCancelStrip liftCancelStrip;
@@ -997,7 +997,7 @@ public class TalkBackService extends AccessibilityServiceCompat
   private final @NonNull SparseArray<TouchInteractionMonitor> displayIdToTouchInteractionMonitors =
       new SparseArray<>();
   // Sets up gesture detection on a display that appears or changes after it was set up on the
-  // others, such as the cover screen of a flip phone that was open when SandFly started.
+  // others, such as the cover screen of a flip phone that was open when Karsa started.
   private DisplayManager.@Nullable DisplayListener gestureDetectionDisplayListener;
 
   private IpcClientCallbackImpl ipcClientCallback;
@@ -1083,7 +1083,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     LogUtils.d(TAG, "onUnbind start");
     StallLog.stop();
     stopNodeQueries();
-    // First, while Android may still be connected to SandFly.
+    // First, while Android may still be connected to Karsa.
     boolean touchHandlingReleased = releaseTouchHandling();
     TurnOffLog.record(this, lastWindowPackage, touchHandlingReleased);
     final long turningOffTime = System.currentTimeMillis();
@@ -1192,7 +1192,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     if (callerAnnouncer != null) {
       callerAnnouncer.shutdown();
     }
-    NotificationListService.onSandFlyStopped();
+    NotificationListService.onKarsaStopped();
 
     if (oneUiVolumeKeys != null) {
       oneUiVolumeKeys.stop();
@@ -1243,8 +1243,8 @@ public class TalkBackService extends AccessibilityServiceCompat
     SpeechHistory.stop();
     ClipboardHistoryOverlay.close();
     HandwritingKeyboardHost.setFeedback(null);
-    SandFlyKeyboardHost.setFeedback(null);
-    SandFlyKeyboardHost.setSuggestionStopper(null);
+    KarsaKeyboardHost.setFeedback(null);
+    KarsaKeyboardHost.setSuggestionStopper(null);
     TutorialHooks.setFeedback(null);
     instance = null;
     // Shutdown and unregister all components.
@@ -1437,12 +1437,12 @@ public class TalkBackService extends AccessibilityServiceCompat
         && event.getEventType() != AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED) {
       return;
     }
-    // Android says that the shell pasted from the clipboard each time SandFly reads a copy through
+    // Android says that the shell pasted from the clipboard each time Karsa reads a copy through
     // Shizuku for the clipboard history.
     if (ShizukuClipboard.isReadToast(event)) {
       return;
     }
-    // SandFly's overview takes the place of the system's, which isn't announced.
+    // Karsa's overview takes the place of the system's, which isn't announced.
     if (SystemOverviewRedirect.onAccessibilityEvent(
         this,
         event,
@@ -1508,7 +1508,7 @@ public class TalkBackService extends AccessibilityServiceCompat
       if (isAppWindowType(windowType, lastWindowPackage) && showsWindow(event)) {
         SpeechDictionary.onWindowShown(lastWindowPackage);
         AppGestures.onWindowShown(lastWindowPackage);
-        // An event from SandFly whose window can't be told may be one of its overlays; the window
+        // An event from Karsa whose window can't be told may be one of its overlays; the window
         // list decides on the windows change that follows.
         SettingsProfiles.onAppShown(
             lastWindowPackage,
@@ -1600,7 +1600,7 @@ public class TalkBackService extends AccessibilityServiceCompat
         && shouldUseTalkbackGestureDetection()
         && displayIdToTouchInteractionMonitors.get(event.getDisplayId()) != null) {
       // Android sends this only while it detects gestures itself. Whether a service detects
-      // gestures is one value per display, and another screen reader that turns off after SandFly
+      // gestures is one value per display, and another screen reader that turns off after Karsa
       // set up its own detection, as in a quick switch, clears it: edge gestures, rotation, swipe
       // and hold and taps on the focus then stop working. The current touch stays with Android.
       LogUtils.w(
@@ -1724,7 +1724,7 @@ public class TalkBackService extends AccessibilityServiceCompat
   /** Whether the press of Ctrl now held was kept from apps, so its release is kept from them too. */
   private boolean ctrlKeptFromApps = false;
 
-  /** Returns whether SandFly keyboard input is off, so that every key goes to Android. */
+  /** Returns whether Karsa keyboard input is off, so that every key goes to Android. */
   private boolean isKeyboardInputOff() {
     return keyComboManager != null && keyComboManager.isKeyboardInputOff();
   }
@@ -1732,7 +1732,7 @@ public class TalkBackService extends AccessibilityServiceCompat
   /**
    * Returns whether a press or release of Ctrl on a physical keyboard is kept from apps, so that an
    * app such as YouTube doesn't act on Ctrl alone, which pauses speech. Ctrl shortcuts still reach
-   * apps, since the other key's event says that Ctrl is held. While SandFly keyboard input is off,
+   * apps, since the other key's event says that Ctrl is held. While Karsa keyboard input is off,
    * Ctrl reaches apps.
    */
   private boolean keepCtrlFromApps(KeyEvent keyEvent) {
@@ -1754,7 +1754,7 @@ public class TalkBackService extends AccessibilityServiceCompat
 
   /**
    * Pauses or resumes speech when Ctrl on a physical keyboard is pressed and released with no other
-   * key, as a two-finger tap does. A shortcut with Ctrl doesn't, nor does Ctrl while SandFly
+   * key, as a two-finger tap does. A shortcut with Ctrl doesn't, nor does Ctrl while Karsa
    * keyboard input is off.
    */
   private void handleCtrlTap(KeyEvent keyEvent, EventId eventId) {
@@ -1869,7 +1869,7 @@ public class TalkBackService extends AccessibilityServiceCompat
   protected final boolean onKeyEvent(KeyEvent keyEvent) {
     boolean result = onKeyEventInternal(keyEvent);
     if (result && keyEvent.getAction() == KeyEvent.ACTION_DOWN) {
-      SandFlyKeyboardHost.onKeyTaken();
+      KarsaKeyboardHost.onKeyTaken();
     }
     if (EnterKeyLog.isLogged(keyEvent.getKeyCode())
         && keyEvent.getAction() == KeyEvent.ACTION_DOWN
@@ -1964,7 +1964,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     boolean passThroughThisKey = false;
     boolean triggerModifierPressed =
         FeatureFlagReader.enableSpeechVolumeKeyboard(this)
-            && keyComboManager.isSandFlyKeyPressed(keyEvent);
+            && keyComboManager.isKarsaKeyPressed(keyEvent);
     if (NotificationReader.onKeyEvent(keyEvent)) {
       if (volumeKeyCommands != null) {
         volumeKeyCommands.cancel();
@@ -2085,7 +2085,7 @@ public class TalkBackService extends AccessibilityServiceCompat
   }
 
   /**
-   * Returns whether SandFly may keep a volume key press from Android now: where the key would
+   * Returns whether Karsa may keep a volume key press from Android now: where the key would
    * otherwise change the volume through Android, with the screen on and no call.
    */
   private boolean canUseVolumeKeyPresses(boolean triggerModifierPressed) {
@@ -2134,7 +2134,7 @@ public class TalkBackService extends AccessibilityServiceCompat
   }
 
   /**
-   * Returns whether SandFly may keep volume key presses from Android now. {@code whileRinging}
+   * Returns whether Karsa may keep volume key presses from Android now. {@code whileRinging}
    * allows it while a call rings, though not during a call.
    */
   private boolean canTakeVolumeKeys(boolean triggerModifierPressed, boolean whileRinging) {
@@ -2156,7 +2156,7 @@ public class TalkBackService extends AccessibilityServiceCompat
       return "touch interaction";
     }
     if (triggerModifierPressed) {
-      return "SandFly key held";
+      return "Karsa key held";
     }
     if (isBrailleImeTouchInteracting()) {
       return "braille keyboard touched";
@@ -2459,7 +2459,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     return feedbackController;
   }
 
-  /** Announce caller repeats and the Say caller command, or null before SandFly has started. */
+  /** Announce caller repeats and the Say caller command, or null before Karsa has started. */
   public @Nullable CallerAnnouncer getCallerAnnouncer() {
     return callerAnnouncer;
   }
@@ -2924,7 +2924,7 @@ public class TalkBackService extends AccessibilityServiceCompat
   }
 
   /**
-   * Notes a Back that one of SandFly's own screens runs, such as its settings showing the screen
+   * Notes a Back that one of Karsa's own screens runs, such as its settings showing the screen
    * before in the same window, so that focus returns to the item activated there. Called on the
    * main thread before the screen changes.
    */
@@ -2944,7 +2944,7 @@ public class TalkBackService extends AccessibilityServiceCompat
   }
 
   /**
-   * Keeps the volume monitor from announcing a volume change that SandFly made and has spoken
+   * Keeps the volume monitor from announcing a volume change that Karsa made and has spoken
    * itself, such as in its quick settings panel.
    */
   public void ignoreSelfVolumeChange(int streamType) {
@@ -2955,7 +2955,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     markOwnVolumeChange();
   }
 
-  /** Keeps a volume change SandFly is about to make from getting Volume change feedback. */
+  /** Keeps a volume change Karsa is about to make from getting Volume change feedback. */
   public void markOwnVolumeChange() {
     if (volumeChangeFeedback != null) {
       volumeChangeFeedback.noteOwnChange();
@@ -3568,7 +3568,7 @@ public class TalkBackService extends AccessibilityServiceCompat
             pipeline.getFeedbackReturner(),
             () ->
                 keyComboManager != null
-                    && keyComboManager.getSandFlyKey() == SandFlyKey.ALT);
+                    && keyComboManager.getKarsaKey() == KarsaKey.ALT);
 
     accelerometerGestures =
         new AccelerometerGestures(
@@ -3724,25 +3724,25 @@ public class TalkBackService extends AccessibilityServiceCompat
         new TextEventFilter(this, textCursorTracker, textEventHistory);
     // The handwriting keyboard echoes what it types itself, as its keyboard echo setting says.
     textEventFilter.setEchoSuppressor(eventTime -> HandwritingKeyboardHost.isTyping());
-    // So does a keyboard that speaks through SandFly and says so.
+    // So does a keyboard that speaks through Karsa and says so.
     textEventFilter.setOnScreenKeyboardEchoSuppressor(() -> KeyboardSpeech.isTypingSpoken(this));
     // Dictation that speaks the text it types.
     // And edits that say what they changed, such as text typed by voice.
     textEventFilter.setTextChangeSuppressor(
         eventTime ->
-            SandflyDictation.typedSpokenText(eventTime)
+            KarsaDictation.typedSpokenText(eventTime)
                 || editTextActionHistory.hasSpokenEditAtTime(eventTime));
-    // The SandFly keyboard, which says the characters of a password field with Speak password
+    // The Karsa keyboard, which says the characters of a password field with Speak password
     // characters on.
-    textEventFilter.setPasswordCharacterSuppressor(SandFlyKeyboardHost::speaksPasswordCharacters);
-    // The SandFly keyboard's corrections and word suggestions, which it says.
-    textEventFilter.setKeyboardEditSuppressor(SandFlyKeyboardHost::isKeyboardEdit);
-    // The SandFly keyboard's suggestion said right after the keyboard echo of a key.
-    textEventFilter.setTextChangeHandledListener(SandFlyKeyboardHost::onTextChangeHandled);
+    textEventFilter.setPasswordCharacterSuppressor(KarsaKeyboardHost::speaksPasswordCharacters);
+    // The Karsa keyboard's corrections and word suggestions, which it says.
+    textEventFilter.setKeyboardEditSuppressor(KarsaKeyboardHost::isKeyboardEdit);
+    // The Karsa keyboard's suggestion said right after the keyboard echo of a key.
+    textEventFilter.setTextChangeHandledListener(KarsaKeyboardHost::onTextChangeHandled);
     // Text changes after typing from Gboard's popup of alternative characters, for problem reports.
     textEventFilter.addListener(
         interpretation -> GboardPopupNotes.onTextEventKept(interpretation.event));
-    SandFlyKeyboardHost.setSuggestionStopper(
+    KarsaKeyboardHost.setSuggestionStopper(
         () -> {
           if (speechController != null) {
             speechController.stopUtteranceGroup(
@@ -3919,7 +3919,7 @@ public class TalkBackService extends AccessibilityServiceCompat
                     : getBrailleImeForTalkBack().getBrailleImeForBrailleDisplay());
 
     HandwritingKeyboardHost.setFeedback(pipeline.getFeedbackReturner());
-    SandFlyKeyboardHost.setFeedback(pipeline.getFeedbackReturner());
+    KarsaKeyboardHost.setFeedback(pipeline.getFeedbackReturner());
     TutorialHooks.setFeedback(pipeline.getFeedbackReturner());
     talkBackForBrailleIme =
         new TalkBackForBrailleImeImpl(
@@ -4081,7 +4081,7 @@ public class TalkBackService extends AccessibilityServiceCompat
 
   /**
    * Braille commands, app search and recording of braille cells on the screen, or null while
-   * SandFly is off.
+   * Karsa is off.
    */
   public @Nullable BrailleScreenInput getBrailleScreenInput() {
     return gestureController == null ? null : gestureController.getBrailleScreenInput();
@@ -4452,7 +4452,7 @@ public class TalkBackService extends AccessibilityServiceCompat
 
     prefs.unregisterOnSharedPreferenceChangeListener(sharedPreferenceChangeListener);
     prefs.unregisterOnSharedPreferenceChangeListener(analytics);
-    // Profiles used in apps and contexts don't apply while SandFly is off.
+    // Profiles used in apps and contexts don't apply while Karsa is off.
     SettingsProfiles.onServiceStopped(this);
     AppSpeechFilter.stop();
 
@@ -5544,7 +5544,7 @@ public class TalkBackService extends AccessibilityServiceCompat
       volumeKeyCommands.setScreenOffAllowed(!paused && isServiceActive());
     }
     if (paused) {
-      // A hidden screen would stay black while paused SandFly can't show it again.
+      // A hidden screen would stay black while paused Karsa can't show it again.
       dimScreenController.suspend();
       if (volumeKeyCommands != null) {
         // The release of a key held now goes to the pause, not to the volume key presses.
@@ -5663,7 +5663,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     return touchscreenState != Configuration.TOUCHSCREEN_NOTOUCH && supportsTouchScreen;
   }
 
-  /** The SandFly tutorial was closed, so it doesn't open again when SandFly starts. */
+  /** The Karsa tutorial was closed, so it doesn't open again when Karsa starts. */
   public void onTutorialClosed() {
     if (ipcClientCallback != null && !hasTrainingFinishedByUser()) {
       ipcClientCallback.onTrainingFinish();
@@ -5675,8 +5675,8 @@ public class TalkBackService extends AccessibilityServiceCompat
   }
 
   /**
-   * Whether to ask, before the tutorial the first time SandFly starts on a touch screen, for
-   * SandFly's gestures or VoiceOver's, or again when the dialog was left without a choice.
+   * Whether to ask, before the tutorial the first time Karsa starts on a touch screen, for
+   * Karsa's gestures or VoiceOver's, or again when the dialog was left without a choice.
    */
   private boolean shouldAskGestureLayout() {
     return (isFirstTimeUser() || GestureLayout.isAskPending(prefs))
@@ -5774,18 +5774,18 @@ public class TalkBackService extends AccessibilityServiceCompat
     disableTalkbackDialog.showDialog();
   }
 
-  /** Turns SandFly off, after giving touch handling back to Android. */
+  /** Turns Karsa off, after giving touch handling back to Android. */
   public void turnOff() {
     releaseTouchHandling();
     disableSelf();
   }
 
   /**
-   * Gives touch handling back to Android: ends SandFly's own gesture detection and clears its
-   * passthrough regions. Android keeps the gesture detection flag for the touch screen after SandFly
+   * Gives touch handling back to Android: ends Karsa's own gesture detection and clears its
+   * passthrough regions. Android keeps the gesture detection flag for the touch screen after Karsa
    * is turned off while another accessibility service still uses touch input, so a screen reader
    * turned on next would get no gestures. This works only while Android is still connected to
-   * SandFly, which it may no longer be by the time {@link #onUnbind} runs.
+   * Karsa, which it may no longer be by the time {@link #onUnbind} runs.
    *
    * @return whether Android was still connected
    */
@@ -5805,7 +5805,7 @@ public class TalkBackService extends AccessibilityServiceCompat
         TAG,
         connected
             ? "Touch handling given back to Android"
-            : "Android had already disconnected SandFly; touch handling not given back");
+            : "Android had already disconnected Karsa; touch handling not given back");
     return connected;
   }
 
@@ -5940,8 +5940,8 @@ public class TalkBackService extends AccessibilityServiceCompat
             return kotlin.Unit.INSTANCE;
           },
           () -> speechController.isSpeaking(),
-          // What silences SandFly's own speech silences the notification voice too, and nothing is
-          // said while SandFly is paused.
+          // What silences Karsa's own speech silences the notification voice too, and nothing is
+          // said while Karsa is paused.
           (overMedia, duringCalls) ->
               speechController.isMute()
                   || speechController.getShouldSilentSpeech()
@@ -5951,7 +5951,7 @@ public class TalkBackService extends AccessibilityServiceCompat
                   || isSsbActive()
                   || (!overMedia && isAudioPlaybackActive()),
           () -> isTouchInteracting);
-      NotificationListService.onSandFlyStarted(this);
+      NotificationListService.onKarsaStarted(this);
     }
     if (scriptHost != null || pipeline == null || !UserManagerCompat.isUserUnlocked(this)) {
       return;
@@ -5992,7 +5992,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     return true;
   }
 
-  /** What scripts reach in SandFly beyond feedback. */
+  /** What scripts reach in Karsa beyond feedback. */
   private class ScriptServicesImpl implements ScriptServices {
     @Override
     public boolean runCommand(String value) {
@@ -6272,7 +6272,7 @@ public class TalkBackService extends AccessibilityServiceCompat
   }
 
   /**
-   * Listens for displays that appear or change after gesture detection was set up. When SandFly
+   * Listens for displays that appear or change after gesture detection was set up. When Karsa
    * starts with a flip phone open, such as a Galaxy Z Flip, its cover screen gets no gesture
    * detection then, so touching the cover screen once the phone is closed speaks nothing. The
    * cover screen is set up when it appears or changes, as when the phone is closed.
@@ -6357,7 +6357,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     SyntheticTouches.setDetectionRegistered(false);
   }
 
-  /** Public for the SandFly AI module, which runs outside this package. */
+  /** Public for the Karsa AI module, which runs outside this package. */
   public Pipeline.@Nullable FeedbackReturner getFeedbackReturner() {
     if (pipeline != null) {
       return pipeline.getFeedbackReturner();
@@ -6638,7 +6638,7 @@ public class TalkBackService extends AccessibilityServiceCompat
   }
 
   /**
-   * Whether [event] comes from an app's window, or from SandFly's own overlays, rather than from
+   * Whether [event] comes from an app's window, or from Karsa's own overlays, rather than from
    * the keyboard or a system window. When its window can't be told, only the system UI's events
    * count as not an app's.
    */
@@ -6693,7 +6693,7 @@ public class TalkBackService extends AccessibilityServiceCompat
   // Whether appWindowId has been in the window list. A window state change can come before its
   // window is listed.
   private boolean appWindowSeen;
-  // Whether the window frontAppPackage last found in front is one of SandFly's own overlays.
+  // Whether the window frontAppPackage last found in front is one of Karsa's own overlays.
   private boolean frontAppIsOverlay;
 
   /**
@@ -6726,7 +6726,7 @@ public class TalkBackService extends AccessibilityServiceCompat
 
   /**
    * The package of the app window in front: the active window if it is an app's or one of
-   * SandFly's own overlays, else the focused app window. Null when neither is shown, or when
+   * Karsa's own overlays, else the focused app window. Null when neither is shown, or when
    * nothing changed: the window in front is the one the app in use was taken from, or the one last
    * found while the window of a later window state change is not yet listed or still shown. An
    * unknown window decides only until the next windows change. Recognized screen elements and
@@ -6779,7 +6779,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     if (appWindowShown) {
       appWindowSeen = true;
     }
-    // A window state change from another window, such as the SandFly menu's, decides until that
+    // A window state change from another window, such as the Karsa menu's, decides until that
     // window is gone. Closing it sends no window state change for the app under it.
     if (frontId == appWindowId
         || (frontId == lastFrontWindowId

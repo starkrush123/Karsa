@@ -34,7 +34,7 @@ class BrailleDictionaryTest {
   @Test
   fun brailleEntriesAreKeptApartFromSpeechEntries() {
     BrailleDictionary.write(prefs, listOf(DictionaryEntry(Replacement("&", "and"))))
-    SpeechDictionary.write(prefs, listOf(DictionaryEntry(Replacement("SF", "SandFly"))))
+    SpeechDictionary.write(prefs, listOf(DictionaryEntry(Replacement("SF", "Karsa"))))
     prefs.edit().commit()
 
     assertEquals(listOf("&"), BrailleDictionary.read(prefs).map { it.replacement.find })

@@ -21,14 +21,14 @@
     <string name="command_replace_gesture">Pokret „<xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g>“ pokreće komandu „<xliff:g id="old_command" example="Read from top">%2$s</xliff:g>“. Želite li da ga koristite za komandu „<xliff:g id="new_command" example="Describe image">%3$s</xliff:g>“?</string>
     <string name="commands_category_activation">Aktiviranje</string>
     <string name="commands_category_media">Mediji i jačina zvuka</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">Pomeranje</string>
     <string name="commands_category_speech">Govor</string>
     <string name="commands_category_tables">Tabele</string>
     <string name="commands_category_web">Veb</string>
     <string name="item_list_current">Trenutno</string>
     <string name="item_list_not_in_reading_controls">Nije u kontrolama čitanja</string>
-    <string name="item_list_not_in_sandfly_menu">Nije u SandFly meniju</string>
+    <string name="item_list_not_in_karsa_menu">Nije u Karsa meniju</string>
     <string name="item_list_options">Opcije</string>
     <string name="sounds_category_sounds">Zvukovi</string>
     <string name="sounds_category_vibration">Vibracija</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm">Izbrisati <xliff:g id="name" example="AI">%1$s</xliff:g> i sve u njemu?</string>
     <string name="menu_moved">Premešteno u: <xliff:g id="place" example="AI">%1$s</xliff:g></string>
     <string name="menu_reset">Vrati na podrazumevano</string>
-    <string name="menu_reset_confirm">Vratiti SandFly meni na podrazumevane stavke i redosled?</string>
+    <string name="menu_reset_confirm">Vratiti Karsa meni na podrazumevane stavke i redosled?</string>
     <string name="menu_assign">Pokreti i tasterska prečica</string>
     <string name="shortcut_app_gestures_for_app">Pokreti za ovu aplikaciju</string>
     <string name="title_pref_shizuku_root_screen">Shizuku i root</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">Izvedite pokret.</string>
     <string name="command_gesture_not_assignable">Nije moguće dodeliti: <xliff:g id="gesture" example="Pinch">%1$s</xliff:g></string>
     <string name="command_run">Pokreni komandu</string>
-    <string name="command_add_to_sandfly_menu">Dodaj u SandFly meni</string>
-    <string name="command_remove_from_sandfly_menu">Ukloni iz SandFly menija</string>
-    <string name="command_added_to_sandfly_menu">„<xliff:g id="command" example="Describe image">%1$s</xliff:g>“ je dodato u SandFly meni</string>
-    <string name="command_removed_from_sandfly_menu">„<xliff:g id="command" example="Describe image">%1$s</xliff:g>“ je uklonjeno iz SandFly menija</string>
+    <string name="command_add_to_karsa_menu">Dodaj u Karsa meni</string>
+    <string name="command_remove_from_karsa_menu">Ukloni iz Karsa menija</string>
+    <string name="command_added_to_karsa_menu">„<xliff:g id="command" example="Describe image">%1$s</xliff:g>“ je dodato u Karsa meni</string>
+    <string name="command_removed_from_karsa_menu">„<xliff:g id="command" example="Describe image">%1$s</xliff:g>“ je uklonjeno iz Karsa menija</string>
     <string name="commands_search_hint">Pretraži komande</string>
     <plurals name="commands_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> komanda</item>

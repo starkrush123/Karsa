@@ -1,22 +1,22 @@
 ## Explore and read the screen {#reading}
 
-SandFly reads the item that has SandFly focus. You move focus by touching the screen, by swiping, with a keyboard or a braille display, and SandFly reads each item it moves to. This chapter describes how to move through the screen, read text in pieces, read continuously and scroll, and lists the settings on the **Navigation** screen.
+Karsa reads the item that has Karsa focus. You move focus by touching the screen, by swiping, with a keyboard or a braille display, and Karsa reads each item it moves to. This chapter describes how to move through the screen, read text in pieces, read continuously and scroll, and lists the settings on the **Navigation** screen.
 
-The gestures in this chapter are those of the default gesture layout, **SandFly gestures**. With **Gestures** > **Gesture layout** set to **VoiceOver gestures**, some gestures differ. For every default gesture, see [](#appendix-gestures). To change gestures, see [](#gestures).
+The gestures in this chapter are those of the default gesture layout, **Karsa gestures**. With **Gestures** > **Gesture layout** set to **VoiceOver gestures**, some gestures differ. For every default gesture, see [](#appendix-gestures). To change gestures, see [](#gestures).
 
-### SandFly focus {#reading-focus}
+### Karsa focus {#reading-focus}
 
-SandFly focus is the item that SandFly reads and acts on. A rectangle on the screen shows where it is; to change how it looks, see [](#display).
+Karsa focus is the item that Karsa reads and acts on. A rectangle on the screen shows where it is; to change how it looks, see [](#display).
 
-SandFly focus is separate from input focus, the item that receives typing from a keyboard. Text fields, and some web content, can have input focus while SandFly focus is elsewhere.
+Karsa focus is separate from input focus, the item that receives typing from a keyboard. Text fields, and some web content, can have input focus while Karsa focus is elsewhere.
 
-An item can be a button, a line of text, a list row, a picture or anything else an app shows. Apps decide how their screens are divided into items. When an item contains other text, SandFly reads it all as one item, unless **Navigation** > **Focus text inside items separately** is on. See [](#reading-navigation-settings).
+An item can be a button, a line of text, a list row, a picture or anything else an app shows. Apps decide how their screens are divided into items. When an item contains other text, Karsa reads it all as one item, unless **Navigation** > **Focus text inside items separately** is on. See [](#reading-navigation-settings).
 
 ### Explore by touch {#reading-explore}
 
-Touch the screen and move your finger. SandFly focuses and reads the item under your finger. When your finger moves over an empty part of the screen, SandFly plays a sound.
+Touch the screen and move your finger. Karsa focuses and reads the item under your finger. When your finger moves over an empty part of the screen, Karsa plays a sound.
 
-SandFly waits a short time after you touch the screen, to tell a gesture from a touch, before it focuses the item under your finger. To change this wait, go to **Touch** > **Focus delay**. The default is 0.15 seconds. Touch settings are described in [](#touch).
+Karsa waits a short time after you touch the screen, to tell a gesture from a touch, before it focuses the item under your finger. To change this wait, go to **Touch** > **Focus delay**. The default is 0.15 seconds. Touch settings are described in [](#touch).
 
 - Touching between the icons of the home screen doesn't read the page, such as "Home screen 1 of 2". Swiping still reaches it.
 - A picture-in-picture window, such as a video that plays over the home screen, is one item, named after the app and "picture in picture". The controls in the window are actions of that item. Touch still reaches each control.
@@ -26,7 +26,7 @@ SandFly waits a short time after you touch the screen, to tell a gesture from a 
 - To move to the next item, swipe right.
 - To move to the previous item, swipe left.
 
-Items are read in the order the app gives them, which is usually from the top left to the bottom right. When the next item is off screen in a list, SandFly scrolls the list. See [](#reading-scroll).
+Items are read in the order the app gives them, which is usually from the top left to the bottom right. When the next item is off screen in a list, Karsa scrolls the list. See [](#reading-scroll).
 
 Swipes don't move into the status bar or the navigation bar. You reach them by touch, or with the **Windows** reading control. Swipes from the app don't move into the on-screen keyboard; see [](#typing).
 
@@ -75,7 +75,7 @@ A reading control sets what a swipe up or swipe down does. Most reading controls
 - To move by the selected reading control, swipe down to go forward and swipe up to go back. These are the **Move reading control down or forward** and **Move reading control up or backward** commands.
 - On reading controls that change a value, such as **Adjust slider**, **Adjust value** and **Speech rate**, the direction of the swipe sets the change, whichever of the two commands the swipe runs: a swipe up or right increases the value, a swipe down or left decreases it. This applies to straight swipes with one to four fingers. With a right-to-left language, a swipe left increases the value and a swipe right decreases it. With other gestures, keyboard shortcuts and braille display commands, **Move reading control up or backward** increases the value and **Move reading control down or forward** decreases it.
 
-SandFly reads the name of each reading control as you select it. Swiping right and left moves by item, whichever reading control is selected, except with **Rows and columns** in a table.
+Karsa reads the name of each reading control as you select it. Swiping right and left moves by item, whichever reading control is selected, except with **Rows and columns** in a table.
 
 Reading controls that go only with some items, such as **Actions** on an item with actions or **Rows and columns** in a table, appear in the list only where they apply. **Reading controls** > **Change reading control automatically**, on by default, selects such a reading control when focus moves onto an item that uses it, such as **Actions**, **Adjust slider**, **Adjust value** or **Proofread**, and selects the earlier reading control again when focus moves away. Turn it off to keep the reading control you selected. In tables, **Rows and columns** is selected this way only with **Navigation** > **Switch to table navigation in tables** on.
 
@@ -95,7 +95,7 @@ These reading controls move through the text of the focused item, and then on to
 
 In a text field that is being edited, these reading controls move the cursor, and swipes stay in the field. For editing text, see [](#typing).
 
-SandFly also moves through text that an app draws itself and doesn't let screen readers move through, such as messages in Telegram.
+Karsa also moves through text that an app draws itself and doesn't let screen readers move through, such as messages in Telegram.
 
 #### Move by kind of item {#reading-kinds}
 
@@ -107,7 +107,7 @@ These reading controls move to the next or previous item of one kind. Swipe down
 - **Containers**: out of the current container to the next or previous one. Containers are lists, grids, scroll views, toolbars, tab bars, navigation bars, search bars and panes. A bar inside a bar, such as a search bar in a toolbar, counts as one. Going back moves to the start of the previous container, except on web pages. Not in the list by default.
 - **Vertical navigation**: the item below or above. See [](#reading-vertical).
 - **Screen search**: the results of the last screen search. See [](#reading-search).
-- **Scroll**: scrolls the list forward when you swipe down and back when you swipe up. When a list doesn't respond to scrolling, SandFly sends a swipe to the list instead. Not in the list by default.
+- **Scroll**: scrolls the list forward when you swipe down and back when you swipe up. When a list doesn't respond to scrolling, Karsa sends a swipe to the list instead. Not in the list by default.
 
 The reading controls under **Element navigation** and **Heading levels** on the **Reading controls** screen, such as **Landmarks**, **Buttons**, **Edit fields**, **Lists** and **Tables**, move by the elements of web pages, and also work in apps. See [](#web).
 
@@ -119,23 +119,23 @@ You can assign a gesture or keyboard shortcut to move to the next or previous ch
 
 ### Read continuously {#reading-continuous}
 
-SandFly can read every item, one after another, and scroll lists on the way:
+Karsa can read every item, one after another, and scroll lists on the way:
 
 - **Read from top**: reads from the first item on the screen.
-- **Read from focused item**: reads from the focused item. It is in the SandFly menu by default.
+- **Read from focused item**: reads from the focused item. It is in the Karsa menu by default.
 - **Read from focused item by reading control**: reads from the focused item, and then only the items of the selected reading control, such as each heading or each link. A reading control that doesn't move between items of one kind reads every item.
 
-These commands are in the **Reading** category of commands and have no gesture by default. You can run them from the SandFly menu, which a tap with three fingers opens, or assign them to a gesture or a keyboard shortcut. See [](#commands).
+These commands are in the **Reading** category of commands and have no gesture by default. You can run them from the Karsa menu, which a tap with three fingers opens, or assign them to a gesture or a keyboard shortcut. See [](#commands).
 
-While SandFly reads continuously:
+While Karsa reads continuously:
 
 - Swipe right or left to skip to the next item or go back to the previous one. Reading goes on from there.
 - Press the volume keys to change the speech volume.
 - To stop reading, touch the screen or use another gesture.
 
-The first time you start continuous reading, SandFly shows **How continuous reading works**. To show it each time, select **Always show this message**.
+The first time you start continuous reading, Karsa shows **How continuous reading works**. To show it each time, select **Always show this message**.
 
-SandFly keeps the screen on while it reads.
+Karsa keeps the screen on while it reads.
 
 ### Scroll {#reading-scroll}
 
@@ -143,11 +143,11 @@ Swiping right and left scrolls lists by itself when the next item is off screen.
 
 - To scroll forward, swipe right then left. This is **Scroll forward**.
 - To scroll back, swipe left then right. This is **Scroll back**. At the top of a list, **Scroll back** pulls the list down, which refreshes it in most apps. Pulling needs Android 13 or later.
-- To scroll the app directly, drag two fingers on the screen, as you would drag one finger without SandFly.
+- To scroll the app directly, drag two fingers on the screen, as you would drag one finger without Karsa.
 
-In the default gesture layout, two-finger swipes go to the app and scroll it. With **Gestures** > **Handle two-finger swipes in SandFly** on, as in the VoiceOver gesture layout, two-finger swipes run commands instead: by default **Scroll up**, **Scroll down**, **Scroll left** and **Scroll right**, which move the content in the direction of the swipe. Where no item on the screen scrolls sideways, **Scroll left** and **Scroll right** send a one-finger swipe to the pager around the focused item, such as the folder tabs in Solid Explorer. These four commands need Android 11 or later, and aren't on watches.
+In the default gesture layout, two-finger swipes go to the app and scroll it. With **Gestures** > **Handle two-finger swipes in Karsa** on, as in the VoiceOver gesture layout, two-finger swipes run commands instead: by default **Scroll up**, **Scroll down**, **Scroll left** and **Scroll right**, which move the content in the direction of the swipe. Where no item on the screen scrolls sideways, **Scroll left** and **Scroll right** send a one-finger swipe to the pager around the focused item, such as the folder tabs in Solid Explorer. These four commands need Android 11 or later, and aren't on watches.
 
-On a phone, if a two-finger scroll moves the focused item out of view, SandFly can move focus to a visible item in the same list. When you run **Scroll forward** or **Scroll back** from a list item, focus moves with the list.
+On a phone, if a two-finger scroll moves the focused item out of view, Karsa can move focus to a visible item in the same list. When you run **Scroll forward** or **Scroll back** from a list item, focus moves with the list.
 
 When nothing on the screen can scroll that way, such as at the end of a list, **Scroll forward**, **Scroll back** and these four commands play the **Action done or end reached** sound. At the top of a list, **Scroll back** and **Scroll down** pull the list down instead, with no sound. From a braille display, **Scroll forward** and **Scroll back** play the **Braille command failed** sound instead.
 
@@ -156,19 +156,19 @@ These commands, in the **Scrolling** category, have no gesture by default:
 - **Scroll to top** and **Scroll to bottom** scroll the list that has focus to its start or end, a page at a time, and then focus its first or last item. A touch, gesture or key stops them. Not on watches.
 - **Refresh** scrolls the list to its top and pulls it down. It needs Android 13 or later.
 
-While you scroll with two fingers, SandFly plays the scroll sound and a light vibration for each item that scrolls past. The pitch of the scroll sound rises from the top of the list to the bottom. Scrolls that SandFly makes to reach the next item make no sound. For sound and vibration settings, see [](#sound).
+While you scroll with two fingers, Karsa plays the scroll sound and a light vibration for each item that scrolls past. The pitch of the scroll sound rises from the top of the list to the bottom. Scrolls that Karsa makes to reach the next item make no sound. For sound and vibration settings, see [](#sound).
 
 #### Scrolling during swipes {#reading-scroll-swipes}
 
 These settings on the **Navigation** screen change how swipes scroll lists:
 
-- **Scroll ahead to the next item**: When the focused item is the last item of a list on the screen, SandFly scrolls the list forward while it reads the item, until the next item is on the screen, so that the next swipe doesn't wait for a scroll. Focus stays on the item, and the scroll makes no sound. After a move back, SandFly scrolls back instead. It doesn't scroll ahead in text fields, in web content or during continuous reading, and stops when you touch the screen, press a key or a window changes. On by default.
-- **Speak the next item while scrolling**: When a swipe has to scroll a list to reach the next item, SandFly focuses and reads the item as soon as it comes on the screen, while the list is still moving. At the edge of an Android scroll view, SandFly can move on as soon as it confirms that scrolling has reached the end. Turn it off to wait until the list slows down. On by default.
-- **Speak items before they scroll into view**: When a swipe moves to an item that is only partly on the screen, SandFly reads it at once, including the parts still past the edge of the list, instead of waiting for the list to scroll. Off by default, because some apps keep hidden text outside an item instead of hiding it, and that text is then read.
+- **Scroll ahead to the next item**: When the focused item is the last item of a list on the screen, Karsa scrolls the list forward while it reads the item, until the next item is on the screen, so that the next swipe doesn't wait for a scroll. Focus stays on the item, and the scroll makes no sound. After a move back, Karsa scrolls back instead. It doesn't scroll ahead in text fields, in web content or during continuous reading, and stops when you touch the screen, press a key or a window changes. On by default.
+- **Speak the next item while scrolling**: When a swipe has to scroll a list to reach the next item, Karsa focuses and reads the item as soon as it comes on the screen, while the list is still moving. At the edge of an Android scroll view, Karsa can move on as soon as it confirms that scrolling has reached the end. Turn it off to wait until the list slows down. On by default.
+- **Speak items before they scroll into view**: When a swipe moves to an item that is only partly on the screen, Karsa reads it at once, including the parts still past the edge of the list, instead of waiting for the list to scroll. Off by default, because some apps keep hidden text outside an item instead of hiding it, and that text is then read.
 
 ### Lists and tables {#reading-lists-tables}
 
-When focus enters or leaves a list, SandFly reads list information, such as the position of the item. **Verbosity** > **Speak list information**, **Speak grid and table information** and **Always speak number of list items** set what is read. See [](#verbosity).
+When focus enters or leaves a list, Karsa reads list information, such as the position of the item. **Verbosity** > **Speak list information**, **Speak grid and table information** and **Always speak number of list items** set what is read. See [](#verbosity).
 
 The **List items** reading control and the list item gestures and keyboard shortcuts move to the next or previous item of the list that has focus. They pass over the buttons and other parts inside each item, such as the Share button of a post, and scroll the list when the next item is off screen. After the last item, they go on to the next list. Outside a list, they move to the next list item on the screen.
 
@@ -179,15 +179,15 @@ In a table, the **Rows and columns** reading control moves by cell:
 - Swipe down or up to move to the next or previous row.
 - Swipe right or left to move to the next or previous column.
 
-While **Rows and columns** is selected, swipe right and swipe left always move by column, whatever a gesture profile, an app gesture or a script assigns to them. When focus leaves the table, SandFly selects the earlier reading control again.
+While **Rows and columns** is selected, swipe right and swipe left always move by column, whatever a gesture profile, an app gesture or a script assigns to them. When focus leaves the table, Karsa selects the earlier reading control again.
 
 The **Row** and **Column** reading controls move only by row or only by column with swipes down and up. They aren't in the list by default. **Next row**, **Previous row**, **Next column** and **Previous column** are also commands, in the **Tables** category, that you can assign to gestures.
 
 **Navigation** > **Switch to table navigation in tables**, off by default, selects **Rows and columns** when focus enters a table.
 
-The table reading controls appear in the list only in tables. In Google Sheets, SandFly treats the grid of cells as a table, so the table reading controls and commands move between cells, and the actions of a cell include **Edit cell** and **Insert formula**.
+The table reading controls appear in the list only in tables. In Google Sheets, Karsa treats the grid of cells as a table, so the table reading controls and commands move between cells, and the actions of a cell include **Edit cell** and **Insert formula**.
 
-Whether SandFly reads row and column numbers and column headers with each cell is set by **Verbosity** > **Speak row and column numbers** and **Read column headers**. See [](#verbosity). Keyboard commands that read the row and column headers are described in [](#keyboards).
+Whether Karsa reads row and column numbers and column headers with each cell is set by **Verbosity** > **Speak row and column numbers** and **Read column headers**. See [](#verbosity). Keyboard commands that read the row and column headers are described in [](#keyboards).
 
 ### Windows, containers and items below {#reading-windows}
 
@@ -204,20 +204,20 @@ The **Move to item below** and **Move to item above** commands make the same mov
 
 ### Focus when the screen changes {#reading-screen-changes}
 
-When a window opens, or you go back to a screen, SandFly moves focus into it: to the item you were on, to the text field with the cursor, or to the first item. This also applies to SandFly menus and dialogs.
+When a window opens, or you go back to a screen, Karsa moves focus into it: to the item you were on, to the text field with the cursor, or to the first item. This also applies to Karsa menus and dialogs.
 
 After you activate an item in a list, such as a folder in a file manager or a page in Settings, and go back, focus returns to that item when the list shows it again within two seconds. This also works in apps that change the list without opening a new window.
 
-To leave focus where it is, turn off **Navigation** > **Move focus to new windows**. SandFly then reads only the name of the window, and the next swipe moves to the first item. Focus follows input focus only when you move input focus with a key, such as an arrow key or Tab. On TVs, focus always moves to new windows.
+To leave focus where it is, turn off **Navigation** > **Move focus to new windows**. Karsa then reads only the name of the window, and the next swipe moves to the first item. Focus follows input focus only when you move input focus with a key, such as an arrow key or Tab. On TVs, focus always moves to new windows.
 
-When the focused item disappears, such as an ad that collapses or a list row that is removed, SandFly focuses the item now at its place and reading goes on from there.
+When the focused item disappears, such as an ad that collapses or a list row that is removed, Karsa focuses the item now at its place and reading goes on from there.
 
 ### Search the screen {#reading-search}
 
 Screen search finds items on the screen by their text.
 
-1. Swipe left then down. This is the **Screen search** command, in the **SandFly** category.
-2. Type a word in the search field. SandFly lists the matching items and reads the number of matches.
+1. Swipe left then down. This is the **Screen search** command, in the **Karsa** category.
+2. Type a word in the search field. Karsa lists the matching items and reads the number of matches.
 3. Double-tap a result to move focus to it.
 
 The search window also has **Next screen** and **Previous screen**, which scroll the screen behind it to search more of a list, **Clear input** and **Close search**.
@@ -230,18 +230,18 @@ The **Addresses and numbers** reading control lists the web addresses, email add
 
 1. On the **Reading controls** screen, add **Addresses and numbers**. It is off by default.
 2. Focus the item, and select **Addresses and numbers**.
-3. Swipe up or down until SandFly reads the address or number you want.
+3. Swipe up or down until Karsa reads the address or number you want.
 4. Double-tap. A web address opens, an email address opens a new email, a phone number opens in the phone app (**Call** and the number), and a code is copied (**Copy** and the code).
 
-**Addresses and numbers** is also an item of the SandFly menu and a command, in the **Activation** category. **Reading controls** > **Addresses and numbers to include** turns each kind on or off: **Web addresses**, **Email addresses**, **Phone numbers** and **Codes**.
+**Addresses and numbers** is also an item of the Karsa menu and a command, in the **Activation** category. **Reading controls** > **Addresses and numbers to include** turns each kind on or off: **Web addresses**, **Email addresses**, **Phone numbers** and **Codes**.
 
-Phone numbers are found by the text classifier of Android, which also finds dates, times, street addresses and flight numbers. Digits in any of these, and digits joined to a word, a user name, a time or an amount, aren't listed as codes. Other numbers of 4 to 8 digits, such as a year in a headline, are listed as codes. The text is read when you swipe the reading control or open the SandFly menu, which can take up to a second. On Android 8, and when the text classifier doesn't answer within a second, only web and email addresses are listed.
+Phone numbers are found by the text classifier of Android, which also finds dates, times, street addresses and flight numbers. Digits in any of these, and digits joined to a word, a user name, a time or an amount, aren't listed as codes. Other numbers of 4 to 8 digits, such as a year in a headline, are listed as codes. The text is read when you swipe the reading control or open the Karsa menu, which can take up to a second. On Android 8, and when the text classifier doesn't answer within a second, only web and email addresses are listed.
 
 ### Copy text from screen {#reading-copy-text}
 
 **Copy text from screen**, a command in the **Text editing** category with no gesture by default, opens a window with the text on the screen as a list of check boxes.
 
-The window lists the text on the screen. When the screen has a list or page that scrolls, **Scroll up** above the list and **Scroll down** below it scroll that list a page past the text listed so far and add the text of that page. SandFly announces "Added" and the number of pieces added. Checked pieces stay checked. When the list is at its start or end, SandFly says "No more text". The list scrolls back to where it was when the window closes.
+The window lists the text on the screen. When the screen has a list or page that scrolls, **Scroll up** above the list and **Scroll down** below it scroll that list a page past the text listed so far and add the text of that page. Karsa announces "Added" and the number of pieces added. Checked pieces stay checked. When the list is at its start or end, Karsa says "No more text". The list scrolls back to where it was when the window closes.
 
 1. Run **Copy text from screen**.
 2. Under **Granularity**, choose how the text is divided: **Addresses and numbers**, **Characters**, **Words** or **Paragraphs**. **Words** is selected first.
@@ -254,7 +254,7 @@ The window holds at most 1,000 pieces; when the text is longer, it reads "List c
 
 ### Navigation settings {#reading-navigation-settings}
 
-The **Navigation** screen in SandFly settings has these settings:
+The **Navigation** screen in Karsa settings has these settings:
 
 - **Wrap around**: Swiping past the last item goes to the first, and past the first goes to the last. On by default. See [](#reading-wrap).
 - **Stop at the last item before wrapping**: The first swipe past the end stops there; the next one wraps. On by default.
@@ -273,5 +273,5 @@ The **Navigation** screen in SandFly settings has these settings:
 
 In Telegram and apps built from it, such as Nekogram:
 
-- With **Navigation** > **Read Telegram reply quotes with the message** on, which is the default, SandFly reads the quote of the message that a message replies to with the message, after the time, as "replying to" the sender and the text. The quote isn't focused on its own; **Go to quoted message**, in the actions of the message, shows the quoted message. Turn the setting off to have the quote as an item of its own; **Go to quoted message** isn't offered then.
+- With **Navigation** > **Read Telegram reply quotes with the message** on, which is the default, Karsa reads the quote of the message that a message replies to with the message, after the time, as "replying to" the sender and the text. The quote isn't focused on its own; **Go to quoted message**, in the actions of the message, shows the quoted message. Turn the setting off to have the quote as an item of its own; **Go to quoted message** isn't offered then.
 - The Share button beside each message in a channel isn't focused when you swipe or touch the screen. It is in the actions of the message, under the name Telegram gives it, such as **Share**.

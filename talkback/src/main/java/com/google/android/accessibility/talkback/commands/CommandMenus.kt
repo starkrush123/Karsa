@@ -27,11 +27,11 @@ import org.json.JSONException
 import org.json.JSONObject
 
 /**
- * The menus made of commands: the SandFly menu and the custom menus, which hold commands and
+ * The menus made of commands: the Karsa menu and the custom menus, which hold commands and
  * submenus, which hold the same, to [MAX_DEPTH] levels, and the custom reading controls, which hold
  * commands only.
  *
- * Until the SandFly menu is first changed here, it comes from the old switches and saved order,
+ * Until the Karsa menu is first changed here, it comes from the old switches and saved order,
  * which watches still edit.
  */
 object CommandMenus {
@@ -53,13 +53,13 @@ object CommandMenus {
   /** A place to move an item to, and its name, with the submenus above it. */
   data class Destination(val place: Place, val path: String)
 
-  /** The ID of the SandFly menu. */
-  const val SANDFLY_MENU = "sandfly"
+  /** The ID of the Karsa menu. */
+  const val KARSA_MENU = "karsa"
 
   /** The most levels of submenus kept and shown. */
   const val MAX_DEPTH = 12
 
-  private const val TREE_KEY = "pref_sandfly_menu_tree"
+  private const val TREE_KEY = "pref_karsa_menu_tree"
   private const val CUSTOM_KEY = "pref_custom_menus"
   private const val CONTROLS_KEY = "pref_custom_reading_controls"
   private const val CONTROL_PREFIX = "reading-control-"
@@ -135,7 +135,7 @@ object CommandMenus {
   /** Returns the top of the menu [menuId], or an empty list when there is no such menu. */
   @JvmStatic
   fun items(context: Context, prefs: SharedPreferences, menuId: String): List<Node> =
-    if (menuId == SANDFLY_MENU) sandflyItems(context, prefs)
+    if (menuId == KARSA_MENU) karsaItems(context, prefs)
     else find(prefs, menuId)?.items.orEmpty()
 
   /** Returns the list at [place], or an empty list when it is gone. */
@@ -147,11 +147,11 @@ object CommandMenus {
     write(context, prefs, place.menuId, withChildren(items(context, prefs, place.menuId), place.parent, children))
   }
 
-  /** Puts the SandFly menu back to its default items, in the default order. */
-  fun resetSandfly(context: Context, prefs: SharedPreferences) {
+  /** Puts the Karsa menu back to its default items, in the default order. */
+  fun resetKarsa(context: Context, prefs: SharedPreferences) {
     prefs.edit {
       remove(TREE_KEY)
-      remove(ItemOrder.SANDFLY_MENU_KEY)
+      remove(ItemOrder.KARSA_MENU_KEY)
       for (row in MenuCommands.rows(context)) {
         if (row.showKey != 0) remove(context.getString(row.showKey))
       }
@@ -159,7 +159,7 @@ object CommandMenus {
   }
 
   private fun write(context: Context, prefs: SharedPreferences, menuId: String, items: List<Node>) {
-    if (menuId != SANDFLY_MENU) {
+    if (menuId != KARSA_MENU) {
       writeStored(prefs, menuId, stored(prefs, menuId).map { if (it.id == menuId) it.copy(items = items) else it })
       return
     }
@@ -175,7 +175,7 @@ object CommandMenus {
     }
   }
 
-  private fun sandflyItems(context: Context, prefs: SharedPreferences): List<Node> {
+  private fun karsaItems(context: Context, prefs: SharedPreferences): List<Node> {
     val rows = MenuCommands.rows(context)
     val saved = prefs.getString(TREE_KEY, null) ?: return defaults(context, prefs)
     return try {
@@ -195,7 +195,7 @@ object CommandMenus {
   private fun defaults(context: Context, prefs: SharedPreferences): List<Node> {
     val rows = MenuCommands.rows(context)
     val byKey = rows.associateBy { it.key }
-    return ItemOrder.ordered(prefs, ItemOrder.SANDFLY_MENU_KEY, rows.map { it.key })
+    return ItemOrder.ordered(prefs, ItemOrder.KARSA_MENU_KEY, rows.map { it.key })
       .mapNotNull { byKey[it] }
       .filter { isDefault(context, prefs, it) }
       .map { Command(it.value) }
@@ -240,13 +240,13 @@ object CommandMenus {
     }
 
   /**
-   * Takes the command saved as [value] out of the SandFly menu, the custom menus and the custom
+   * Takes the command saved as [value] out of the Karsa menu, the custom menus and the custom
    * reading controls, and their submenus.
    */
   fun removeCommand(context: Context, prefs: SharedPreferences, value: String) {
-    val sandfly = sandflyItems(context, prefs)
-    if (value in commandsIn(sandfly)) {
-      write(context, prefs, SANDFLY_MENU, withoutCommand(sandfly, value))
+    val karsa = karsaItems(context, prefs)
+    if (value in commandsIn(karsa)) {
+      write(context, prefs, KARSA_MENU, withoutCommand(karsa, value))
     }
     val menus = custom(prefs)
     if (menus.any { value in commandsIn(it.items) }) {
@@ -258,23 +258,23 @@ object CommandMenus {
     }
   }
 
-  /** Returns whether the command saved as [value] is in the SandFly menu or its submenus. */
-  fun isInSandfly(context: Context, prefs: SharedPreferences, value: String): Boolean =
-    value in commandsIn(sandflyItems(context, prefs))
+  /** Returns whether the command saved as [value] is in the Karsa menu or its submenus. */
+  fun isInKarsa(context: Context, prefs: SharedPreferences, value: String): Boolean =
+    value in commandsIn(karsaItems(context, prefs))
 
-  /** Adds the command saved as [value] to the end of the SandFly menu, unless it is in it. */
-  fun addToSandfly(context: Context, prefs: SharedPreferences, value: String) {
-    val items = sandflyItems(context, prefs)
+  /** Adds the command saved as [value] to the end of the Karsa menu, unless it is in it. */
+  fun addToKarsa(context: Context, prefs: SharedPreferences, value: String) {
+    val items = karsaItems(context, prefs)
     if (value !in commandsIn(items)) {
-      write(context, prefs, SANDFLY_MENU, items + Command(value))
+      write(context, prefs, KARSA_MENU, items + Command(value))
     }
   }
 
-  /** Takes the command saved as [value] out of the SandFly menu and its submenus. */
-  fun removeFromSandfly(context: Context, prefs: SharedPreferences, value: String) {
-    val items = sandflyItems(context, prefs)
+  /** Takes the command saved as [value] out of the Karsa menu and its submenus. */
+  fun removeFromKarsa(context: Context, prefs: SharedPreferences, value: String) {
+    val items = karsaItems(context, prefs)
     if (value in commandsIn(items)) {
-      write(context, prefs, SANDFLY_MENU, withoutCommand(items, value))
+      write(context, prefs, KARSA_MENU, withoutCommand(items, value))
     }
   }
 
@@ -355,7 +355,7 @@ object CommandMenus {
         if (node is Submenu && node != moving) add(menuId, node.children, node.id, path + PATH_SEPARATOR + node.name)
       }
     }
-    add(SANDFLY_MENU, sandflyItems(context, prefs), null, context.getString(R.string.title_pref_category_context_menu))
+    add(KARSA_MENU, karsaItems(context, prefs), null, context.getString(R.string.title_pref_category_context_menu))
     for (menu in custom(prefs)) {
       add(menu.id, menu.items, null, menu.name)
     }

@@ -37,7 +37,7 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 
-/** Text removed by SandFly's clear text action, which announces it itself. */
+/** Text removed by Karsa's clear text action, which announces it itself. */
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 34)
 public class TextEventInterpreterClearTextTest {

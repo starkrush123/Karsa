@@ -65,7 +65,7 @@ data class DirectTouchRule(
  */
 class DirectTouchDeclaration(val rules: List<DirectTouchRule>) {
 
-  /** Whether any rule names an activity, so that SandFly has to follow the app's activities. */
+  /** Whether any rule names an activity, so that Karsa has to follow the app's activities. */
   val namesActivities: Boolean = rules.any { it.activity != null }
 
   /** What the rules give in [activity] and [state]. A matching screen rule wins over areas. */
@@ -87,7 +87,7 @@ class DirectTouchDeclaration(val rules: List<DirectTouchRule>) {
 
   companion object {
     /** Application meta-data that names the declaration's XML resource. */
-    const val META_DATA_KEY = "io.github.aaron_gh.sandfly.direct_touch"
+    const val META_DATA_KEY = "io.github.starkrush123.karsa.direct_touch"
 
     /** The deprecated key, read when an app has no [META_DATA_KEY]; see DeprecatedApiNames. */
     const val LEGACY_META_DATA_KEY = "fyi.quin.backtalk.direct_touch"
@@ -102,7 +102,7 @@ class DirectTouchDeclaration(val rules: List<DirectTouchRule>) {
     /**
      * Reads a declaration of [packageName] from [parser]. [resourceName] names a resource ID of the
      * app, such as "com.example.game:id/board". A malformed file gives the rules read before the
-     * error, and an element SandFly doesn't know is skipped.
+     * error, and an element Karsa doesn't know is skipped.
      */
     fun parse(
       parser: XmlPullParser,

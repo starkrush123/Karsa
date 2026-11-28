@@ -28,7 +28,7 @@ import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 
 /**
- * Uses the system's quick settings the way the user would, through SandFly's accessibility
+ * Uses the system's quick settings the way the user would, through Karsa's accessibility
  * service: it opens them, finds a tile by its name, clicks it and closes them again. This reaches
  * the tiles that only SystemUI can run, such as Hotspot, and apps' tiles without Shizuku.
  *
@@ -42,7 +42,7 @@ object SystemPanelClicker {
   private const val TAG = "SystemPanelClicker"
   private const val SYSTEM_UI = "com.android.systemui"
   private const val POLL_MS = 100L
-  /** How long the panel has to open before SandFly turns its pages to look for a tile. */
+  /** How long the panel has to open before Karsa turns its pages to look for a tile. */
   private const val SETTLE_MS = 700L
   private const val PAGE_MS = 450L
   private const val AFTER_CLICK_MS = 700L
@@ -73,7 +73,7 @@ object SystemPanelClicker {
   @Volatile private var quietUntil = 0L
 
   /**
-   * Whether the screen reader should drop an event, because SandFly is using the system's quick
+   * Whether the screen reader should drop an event, because Karsa is using the system's quick
    * settings or has just closed them.
    */
   @JvmStatic

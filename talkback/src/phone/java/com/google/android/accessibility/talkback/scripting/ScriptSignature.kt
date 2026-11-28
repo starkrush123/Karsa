@@ -25,26 +25,26 @@ import java.security.spec.X509EncodedKeySpec
 import java.util.Base64
 
 /**
- * Checks whether SandFly signed a script. The signature is the last line of main.lua, a comment
- * that covers every file of the script as SandFly reads it, with main.lua up to that line.
+ * Checks whether Karsa signed a script. The signature is the last line of main.lua, a comment
+ * that covers every file of the script as Karsa reads it, with main.lua up to that line.
  * tools/sign_script.py writes it, with the private key that belongs to [PUBLIC_KEY].
  */
 object ScriptSignature {
   enum class Status {
-    /** Signed by SandFly, and unchanged since. */
+    /** Signed by Karsa, and unchanged since. */
     SIGNED,
-    /** Has a signature, but it doesn't match the files: changed since, or not SandFly's. */
+    /** Has a signature, but it doesn't match the files: changed since, or not Karsa's. */
     CHANGED,
     UNSIGNED,
   }
 
-  const val PREFIX = "-- SandFly signature: "
-  private const val HEADER = "SandFly script signature 1\n"
+  const val PREFIX = "-- Karsa signature: "
+  private const val HEADER = "Karsa script signature 1\n"
   private const val ALGORITHM = "SHA256withECDSA"
   /** The most a signature line can hold after [PREFIX]; a P-256 signature is under 100 characters. */
   private const val MAX_SIGNATURE_CHARS = 200
 
-  /** SandFly's script signing key (EC P-256, X.509), SHA-256 0278323030068b4a…25a8bb. */
+  /** Karsa's script signing key (EC P-256, X.509), SHA-256 0278323030068b4a…25a8bb. */
   private const val PUBLIC_KEY =
     "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEX/hmvPKIkIBBtQvSevroddRdNGt5gr9hkcmjZubISke34ICwp6GkWzuZ" +
       "DotkGseH3oKZ7NnShYMsRz1agg67AA=="
@@ -54,7 +54,7 @@ object ScriptSignature {
       .generatePublic(X509EncodedKeySpec(Base64.getDecoder().decode(PUBLIC_KEY)))
   }
 
-  /** Whether SandFly signed [files], a script's files by name, with main.lua among them. */
+  /** Whether Karsa signed [files], a script's files by name, with main.lua among them. */
   fun check(files: Map<String, ByteArray>): Status = check(files, key)
 
   internal fun check(files: Map<String, ByteArray>, key: PublicKey): Status {

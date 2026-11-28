@@ -34,8 +34,8 @@ import java.io.FileOutputStream
 import java.util.concurrent.Executors
 
 /**
- * Lets the user choose the image that SandFly's wallpaper shows. The image is scaled down to the
- * screen and kept in SandFly's files, so the wallpaper needs no permission to read it.
+ * Lets the user choose the image that Karsa's wallpaper shows. The image is scaled down to the
+ * screen and kept in Karsa's files, so the wallpaper needs no permission to read it.
  */
 class WallpaperImageActivity : Activity() {
 
@@ -74,7 +74,7 @@ class WallpaperImageActivity : Activity() {
             Toast.LENGTH_SHORT,
           )
           .show()
-        if (saved) SandFlyWallpaperService.redraw()
+        if (saved) KarsaWallpaperService.redraw()
       }
     }
     finish()
@@ -106,7 +106,7 @@ class WallpaperImageActivity : Activity() {
         val bitmap =
           resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) }
             ?: return false
-        val target = SandFlyWallpaperService.imageFile(context)
+        val target = KarsaWallpaperService.imageFile(context)
         val temporary = File(target.parentFile, target.name + ".new")
         try {
           FileOutputStream(temporary).use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
@@ -115,7 +115,7 @@ class WallpaperImageActivity : Activity() {
         }
         FileReplace.replace(temporary, target)
       } catch (e: Throwable) {
-        // A broken or huge image, or running out of memory, must never take SandFly down.
+        // A broken or huge image, or running out of memory, must never take Karsa down.
         LogUtils.e(TAG, "Cannot use the image as the wallpaper: %s", e)
         false
       }

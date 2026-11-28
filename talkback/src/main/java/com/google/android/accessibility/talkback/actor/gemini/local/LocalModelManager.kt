@@ -191,7 +191,7 @@ class LocalModelManager private constructor(context: Context) {
   }
 
   private fun downloadNow(model: LocalModel, resumedFrom: Long) {
-    // Anything that escapes would stop SandFly and leave the model downloading for good.
+    // Anything that escapes would stop Karsa and leave the model downloading for good.
     try {
       var lastReportTime = SystemClock.elapsedRealtime()
       var lastReportBytes = resumedFrom

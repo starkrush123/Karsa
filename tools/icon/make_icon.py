@@ -1,6 +1,6 @@
-"""SandFly's icon: a stylised sandfly with S and F in braille in its eyes.
+"""Karsa's icon: a stylised karsa with S and F in braille in its eyes.
 
-python3 tools/icon/make_icon.py writes the adaptive icon's foreground for SandFly and the SandFly
+python3 tools/icon/make_icon.py writes the adaptive icon's foreground for Karsa and the Karsa
 add-on, and the Google Play icon and feature graphic as SVG in docs/play-store. Render those with
 render.swift (macOS): swift tools/icon/render.swift in.svg out.png width height."""
 import pathlib
@@ -36,7 +36,7 @@ for cx, raised in [(45, {2, 3, 4}), (63, {1, 2, 4})]:  # S, then F
 
 def vector(bg_color=None):
     out = ['<?xml version="1.0" encoding="utf-8"?>',
-           '<!-- SandFly: a sandfly with S and F in braille in its eyes. Made by tools/make_icon.py. -->',
+           '<!-- Karsa: a karsa with S and F in braille in its eyes. Made by tools/make_icon.py. -->',
            '<vector xmlns:android="http://schemas.android.com/apk/res/android"',
            '    android:width="108dp" android:height="108dp"',
            '    android:viewportWidth="108" android:viewportHeight="108">']
@@ -71,13 +71,13 @@ def feature_graphic():
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 500" width="1024" height="500">'
             f'<rect width="1024" height="500" fill="{BG}"/>'
             f'<g transform="translate(60,10) scale(4.5)">{svg_shapes()}</g>'
-            f'<text x="560" y="270" font-family="Helvetica, Arial, sans-serif" font-size="120" font-weight="bold" fill="{BODY}">SandFly</text>'
+            f'<text x="560" y="270" font-family="Helvetica, Arial, sans-serif" font-size="120" font-weight="bold" fill="{BODY}">Karsa</text>'
             f'</svg>')
 
 if __name__ == "__main__":
     root = pathlib.Path(__file__).resolve().parents[2]
     for res in ["talkback/src/main/res", "addon/src/main/res"]:
-        (root / res / "drawable" / "sandfly_icon_foreground.xml").write_text(vector())
+        (root / res / "drawable" / "karsa_icon_foreground.xml").write_text(vector())
     store = root / "docs" / "play-store"
     store.mkdir(parents=True, exist_ok=True)
     (store / "play_icon.svg").write_text(play_icon(BG))

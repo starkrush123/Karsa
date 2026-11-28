@@ -23,7 +23,7 @@ import java.io.File
  * The files LiteRT-LM writes to the cache folder so that a model loads faster: its weights prepared
  * for the CPU (`.xnnpack_cache`) or the GPU (`_mldrift_weight_cache.bin`), and compiled GPU
  * programs. Each can be nearly as large as the model. LiteRT-LM never deletes them, so they stay
- * after their model is deleted or another processor is chosen, until SandFly deletes them.
+ * after their model is deleted or another processor is chosen, until Karsa deletes them.
  */
 object LiteRtCaches {
   private const val TAG = "LiteRtCaches"

@@ -86,7 +86,7 @@ class AppGesturesTest {
     )
     AppGestures.load(prefs)
     // The app was taken from a menu window that closed without an event for the app under it.
-    AppGestures.onWindowShown("io.github.aaron_gh.sandfly")
+    AppGestures.onWindowShown("io.github.starkrush123.karsa")
     AppGestures.setFrontAppRefresh { AppGestures.onWindowShown("com.example.player") }
     assertEquals("FAST_FORWARD", AppGestures.action("pref_shortcut_up"))
   }

@@ -63,18 +63,18 @@ object ShizukuShell {
 
   /**
    * Whether this build can run commands through Shizuku at all: the full build always can, and the
-   * Google Play build only with the SandFly add-on installed. Features that work only through
+   * Google Play build only with the Karsa add-on installed. Features that work only through
    * Shizuku are left out without it.
    */
   @JvmStatic fun isAvailable(context: Context): Boolean = ShellAccess.isAvailable(context)
 
-  /** Whether SandFly runs commands through su instead of Shizuku (Use root instead of Shizuku). */
+  /** Whether Karsa runs commands through su instead of Shizuku (Use root instead of Shizuku). */
   @JvmStatic fun usesRoot(): Boolean = ShellAccess.usesRoot()
 
-  /** Whether Shizuku runs and allows SandFly, so that commands run without asking the user. */
+  /** Whether Shizuku runs and allows Karsa, so that commands run without asking the user. */
   fun isAllowed(): Boolean = ShizukuGrants.isReady() && ShizukuGrants.hasShizukuPermission()
 
-  /** Starts the service if Shizuku already allows SandFly, and keeps it until [release]. */
+  /** Starts the service if Shizuku already allows Karsa, and keeps it until [release]. */
   fun hold(context: Context) {
     holders++
     if (isAllowed()) {
@@ -109,7 +109,7 @@ object ShizukuShell {
   }
 
   /**
-   * Runs [command] with [argument], asking the user to allow SandFly in Shizuku first if needed.
+   * Runs [command] with [argument], asking the user to allow Karsa in Shizuku first if needed.
    * [onDone] gets whether it worked, and false at once without Shizuku.
    */
   fun run(context: Context, command: ShizukuCommand, argument: String, onDone: (Boolean) -> Unit) {
@@ -140,7 +140,7 @@ object ShizukuShell {
 
   /**
    * Reads whether [command]'s switch is on, without asking the user anything: [onResult] gets
-   * null at once unless Shizuku already allows SandFly, and when it can't be read.
+   * null at once unless Shizuku already allows Karsa, and when it can't be read.
    */
   fun state(context: Context, command: ShizukuCommand, onResult: (Boolean?) -> Unit) {
     if (!isAllowed()) {

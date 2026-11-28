@@ -57,7 +57,7 @@ data class RecentTask(
 }
 
 /**
- * The system's recent tasks, read and changed through SandFly's Shizuku shell service, which has
+ * The system's recent tasks, read and changed through Karsa's Shizuku shell service, which has
  * the shell's permissions to list every app's tasks, bring one to the front, remove one and put one
  * in split screen. Without Shizuku, the system's overview is used instead.
  *
@@ -79,7 +79,7 @@ object RecentTasks {
   /** UIDs of one user, as in UserHandle.PER_USER_RANGE. */
   private const val PER_USER_RANGE = 100_000
 
-  /** Whether the user has chosen SandFly's overview in place of the system's. */
+  /** Whether the user has chosen Karsa's overview in place of the system's. */
   @JvmStatic
   fun isEnabled(context: Context): Boolean =
     SharedPreferencesUtils.getBooleanPref(
@@ -108,7 +108,7 @@ object RecentTasks {
       )
       .coerceIn(1, MAX_COLUMNS)
 
-  /** Whether the tasks can be read now: Shizuku runs and allows SandFly. */
+  /** Whether the tasks can be read now: Shizuku runs and allows Karsa. */
   @JvmStatic fun isAvailable(context: Context): Boolean = ShizukuShell.isAvailable(context) && ShizukuShell.isAllowed()
 
   /** Reads the recent tasks, most recent first: [onResult] gets null if they can't be read. */
@@ -143,7 +143,7 @@ object RecentTasks {
       launcherApps.startMainActivity(activity.componentName, task.user, null, null)
       true
     } catch (e: RuntimeException) {
-      // SecurityException for a profile SandFly can't reach, ActivityNotFoundException for an app
+      // SecurityException for a profile Karsa can't reach, ActivityNotFoundException for an app
       // removed since the list was read.
       LogUtils.w(TAG, "start of %s failed: %s", task.packageName, e)
       false
@@ -319,7 +319,7 @@ object RecentTasks {
   }
 
   /**
-   * The tasks [service] reports, without SandFly's overview itself, which is in front while it's
+   * The tasks [service] reports, without Karsa's overview itself, which is in front while it's
    * open, unless [includeOverview].
    */
   private fun read(

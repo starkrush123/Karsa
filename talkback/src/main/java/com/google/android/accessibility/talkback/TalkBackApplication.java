@@ -20,6 +20,7 @@ import android.app.Application;
 import android.os.Build;
 import com.google.android.accessibility.braille.interfaces.ScreenReaderCommands;
 import com.google.android.accessibility.talkback.apinames.DeprecatedApiNotification;
+import com.google.android.accessibility.talkback.backup.LegacySettingsCompat;
 import com.google.android.accessibility.talkback.braille.BrailleDisplayCommands;
 import com.google.android.accessibility.talkback.report.CrashLog;
 import com.google.android.accessibility.talkback.report.ProblemReportSender;
@@ -50,6 +51,7 @@ public class TalkBackApplication extends Application {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P
         || getPackageName().equals(Application.getProcessName())) {
       SettingsImporter.importIfNeeded(this);
+      LegacySettingsCompat.migrateLocalPrefsIfNeeded(this);
     }
     // Its service runs in the main process, which makes the requests that need it.
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P

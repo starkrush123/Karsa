@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> টিপক। আঙুলিবোৰ একেলগে ৰাখক আৰু একেলগে, দ্ৰুতভাৱে, নচুঁচৰাকৈ উঠাওক।</string>
     <string name="gesture_trainer_how_taps_quick">টিপাবোৰ দ্ৰুত আৰু একে ঠাইত কৰক: পিছৰ টিপাটো আগৰটোৰ <xliff:g id="gap">%1$d</xliff:g> ms ৰ ভিতৰত হ’ব লাগিব।</string>
     <string name="gesture_trainer_how_hold"><xliff:g id="fingers">%1$s</xliff:g> একেলগে স্ক্ৰীন স্পৰ্শ কৰক আৰু নচুঁচৰাকৈ অতি কমেও <xliff:g id="hold">%2$d</xliff:g> ms স্থিৰ কৰি ৰাখক।</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">আন কোনো আদেশ নিৰ্ধাৰণ কৰা নাথাকিলে, এই নিৰ্দেশে SandFly অফ কৰে। প্ৰশিক্ষকত ই একো নচলায়।</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">আন কোনো আদেশ নিৰ্ধাৰণ কৰা নাথাকিলে, এই নিৰ্দেশে Karsa অফ কৰে। প্ৰশিক্ষকত ই একো নচলায়।</string>
     <string name="gesture_trainer_how_taps_hold"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> টিপক, আৰু শেষৰ টিপাত আঙুলিবোৰ অতি কমেও <xliff:g id="hold">%3$d</xliff:g> ms স্ক্ৰীনত স্থিৰ কৰি ৰাখক।</string>
     <string name="gesture_trainer_how_three_finger_hand">বুঢ়া আঙুলি, তৰ্জনী আৰু মধ্যমা ব্যৱহাৰ কৰক।</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">তৰ্জনী আৰু মধ্যমা ইটোৱে সিটোৰ কাষত ৰাখক, আৰু বুঢ়া আঙুলি আৰু অনামিকা দুয়োফালে কেইছেণ্টিমিটাৰমান আঁতৰত। তাৰ পাছত চাৰিওটা আঙুলিৰ আগ এটা বিন্দুত লগ লগাওক।</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">জোকাৰণিবোৰ পাতল। উচ্চ <xliff:g id="setting">%1$s</xliff:g>এ পাতল জোকাৰণি চিনাক্ত কৰে, আৰু ফোন কঢ়িয়াই নিয়াকো জোকাৰণি হিচাপে চিনাক্ত কৰিব পাৰে।</string>
     <string name="gesture_trainer_advice_two_stroke_time">দ্বিতীয় ছোৱাইপ পলমকৈ আৰম্ভ হয়। দীঘল <xliff:g id="setting">%1$s</xliff:g>এ পলমকৈ দ্বিতীয় ছোৱাইপৰ অনুমতি দিয়ে, আৰু তেতিয়া এটা অকলশৰীয়া ছোৱাইপে চলাৰ আগতে বেছি সময় অপেক্ষা কৰে।</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> অন আছে।</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> অফ আছে: দুটা আঙুলিৰ ছোৱাইপে এপ স্ক্ৰ’ল কৰে, আৰু ঘঁহাইও বেছিভাগ সময় স্ক্ৰ’ল কৰে। ছেটিংটো অন থাকিলে, দুটা আঙুলিৰ ছোৱাইপে স্ক্ৰ’ল কৰাৰ সলনি SandFlyৰ আদেশ চলায়।</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> অফ আছে: দুটা আঙুলিৰ ছোৱাইপে এপ স্ক্ৰ’ল কৰে, আৰু ঘঁহাইও বেছিভাগ সময় স্ক্ৰ’ল কৰে। ছেটিংটো অন থাকিলে, দুটা আঙুলিৰ ছোৱাইপে স্ক্ৰ’ল কৰাৰ সলনি Karsaৰ আদেশ চলায়।</string>
     <string name="gesture_trainer_measure_first_stroke">প্ৰথম ছোৱাইপ <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">দ্বিতীয় ছোৱাইপ <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">সম্পূৰ্ণ নিৰ্দেশ <xliff:g id="ms">%1$d</xliff:g> ms</string>

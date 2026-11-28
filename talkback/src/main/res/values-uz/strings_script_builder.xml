@@ -162,7 +162,7 @@
     <string name="script_builder_speech_find">Almashtiriladigan matn</string>
     <string name="script_builder_speech_replace_with">Bunga almashtirish</string>
     <string name="script_builder_speech_text">Matn</string>
-    <string name="script_builder_speech_text_help">{text} – SandFly aytadigan matn.</string>
+    <string name="script_builder_speech_text_help">{text} – Karsa aytadigan matn.</string>
     <string name="script_builder_when_app_leave">Ilova yopilganda</string>
     <string name="script_builder_when_text_change">Matn oʻzgarganda</string>
     <string name="script_builder_when_content_change">Ekran oʻzgarganda</string>
@@ -182,7 +182,7 @@
     <string name="script_builder_time">Vaqt</string>
     <string name="script_builder_time_error">Vaqtni kiriting, masalan, 08:30</string>
     <string name="script_builder_command_defaults">Ulashilgandagi birlamchi sozlamalar</string>
-    <string name="script_builder_command_menu">SandFly menyusida</string>
+    <string name="script_builder_command_menu">Karsa menyusida</string>
     <string name="script_builder_command_control">Oʻqish boshqaruvi sifatida</string>
     <string name="script_builder_command_gesture">Imo-ishora</string>
     <string name="script_builder_command_keys">Tugmalar</string>
@@ -219,7 +219,7 @@
         <item quantity="other">%1$d darajagacha</item>
     </plurals>
     <string name="script_builder_change_speech">Nutqni oʻzgartirish</string>
-    <string name="script_builder_change_speech_summary">SandFly element uchun aytadigan narsani olib tashlash, almashtirish yoki tartibini oʻzgartirish</string>
+    <string name="script_builder_change_speech_summary">Karsa element uchun aytadigan narsani olib tashlash, almashtirish yoki tartibini oʻzgartirish</string>
     <string name="script_builder_edits">Tahrirlar</string>
     <string name="script_builder_add_edit">Tahrir qoʻshish</string>
     <string name="script_builder_edit_remove">Matnni olib tashlash</string>
@@ -272,9 +272,9 @@
     <string name="script_builder_read_place">Ichidagi %1$s element</string>
     <string name="script_builder_read_text_before">Undan oldingi matn</string>
     <string name="script_builder_read_above">Boʻsh boʻlsa, yuqoridagi elementdan foydalanish</string>
-    <string name="script_ai_build">SandFly Pro bilan skript yaratish</string>
-    <string name="script_ai_change">SandFly Pro bilan oʻzgartirish</string>
-    <string name="script_ai_review">SandFly Pro yozgan</string>
+    <string name="script_ai_build">Karsa Pro bilan skript yaratish</string>
+    <string name="script_ai_change">Karsa Pro bilan oʻzgartirish</string>
+    <string name="script_ai_review">Karsa Pro yozgan</string>
     <string name="script_ai_held">Qabul qilinmaguncha ruxsat yoʻq: %1$s</string>
     <string name="script_ai_accept">Qabul qilish</string>
     <string name="script_ai_ask_changes">Oʻzgartirishlar soʻrash</string>

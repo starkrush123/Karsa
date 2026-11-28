@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">Hapat për riprodhim</string>
     <string name="title_pref_problem_report_email">Email për përgjigje</string>
     <string name="title_pref_problem_report_device">Përfshi informacionin e pajisjes</string>
-    <string name="title_pref_problem_report_log">Përfshi regjistrin SandFly</string>
+    <string name="title_pref_problem_report_log">Përfshi regjistrin Karsa</string>
     <string name="summary_pref_problem_report_log">Mund të përmbajë tekst nga ekrani</string>
     <string name="title_pref_problem_report_send">Dërgo</string>
     <string name="summary_pref_problem_report_sending">Dërgimi</string>

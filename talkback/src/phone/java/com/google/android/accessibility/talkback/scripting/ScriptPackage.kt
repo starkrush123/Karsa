@@ -24,7 +24,7 @@ import org.json.JSONException
 class ScriptPackage(
   val files: Map<String, ByteArray>,
   val manifest: ScriptManifest,
-  /** Whether SandFly signed the script. */
+  /** Whether Karsa signed the script. */
   val signature: ScriptSignature.Status = ScriptSignature.Status.UNSIGNED,
 ) {
 
@@ -47,7 +47,7 @@ class ScriptPackage(
 
     /**
      * The script of [files] with [main] as its main.lua, checked as [read] checks a script file:
-     * code typed in SandFly, with the other files of the installed script it replaces, if any.
+     * code typed in Karsa, with the other files of the installed script it replaces, if any.
      */
     fun withMain(files: Map<String, ByteArray>, main: String): ScriptPackage {
       val bytes = main.encodeToByteArray()

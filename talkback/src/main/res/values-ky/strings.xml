@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">SandFly күйүп турганда, экрандагы текст окулат. Бул функциянын азиздерге жана көздөрү начар көргөн адамдарга пайдасы тиет.\n\nSandFly менен чабыттоо:\n• Экрандагы нерселерди оңго же солго сүрүп, текстти окутуңуз\n• Экрандагы нерсени иштетүү үчүн аны эки жолу таптап коюңуз\n• Сыдыруу үчүн эки манжаңыз менен сүйрөңүз\n\nSandFly\'ти өчүрүү:\n• Которуштургучту таптаңыз. Контурду көрөсүз. Которуштургучту эки жолу таптаңыз.\n• Ырастоо билдирүүсүнөн \"Жарайт\" баскычын таптаңыз. Андан соң \"Жарайт\" баскычын эки жолу таптап коюңуз.</string>
-  <string name="talkback_service_html_description"><![CDATA[SandFly күйгүзүлсө, ал экрандагы текстти окуп бергендиктен, түзмөгүңүздү экранын карабай колдоносуз. SandFly экрандагы нерсе жакшы көрүнбөгөн жагдайлар же көрүүсү начар адамдар үчүн арналган.<br><br><b>SandFly\'ти кантип колдонуу керек</b><br>• Нерселердин биринен экинчисине өтүү үчүн экранды оңго же солго сүрүңүз<br>• Экрандагы нерсени иштетүү үчүн аны эки жолу таптап коюңуз<br>• Сыдыруу үчүн 2 манжаңыз менен сүйрөңүз<br><b>SandFly\'ти кантип өчүрүү керек</b><br>1. Параметрлерде <b>SandFly\'ти колдонуу</b> дегенди басыңыз. Контур көрүнөт. Аны эки жолу басыңыз.<br>2. Ырастоо билдирүүсүнөн <b>Токтотуу</b> дегенди басыңыз. Контур көрүнөт. Аны эки жолу басыңыз.]]></string>
+  <string name="talkback_service_description">Karsa күйүп турганда, экрандагы текст окулат. Бул функциянын азиздерге жана көздөрү начар көргөн адамдарга пайдасы тиет.\n\nKarsa менен чабыттоо:\n• Экрандагы нерселерди оңго же солго сүрүп, текстти окутуңуз\n• Экрандагы нерсени иштетүү үчүн аны эки жолу таптап коюңуз\n• Сыдыруу үчүн эки манжаңыз менен сүйрөңүз\n\nKarsa\'ти өчүрүү:\n• Которуштургучту таптаңыз. Контурду көрөсүз. Которуштургучту эки жолу таптаңыз.\n• Ырастоо билдирүүсүнөн \"Жарайт\" баскычын таптаңыз. Андан соң \"Жарайт\" баскычын эки жолу таптап коюңуз.</string>
+  <string name="talkback_service_html_description"><![CDATA[Karsa күйгүзүлсө, ал экрандагы текстти окуп бергендиктен, түзмөгүңүздү экранын карабай колдоносуз. Karsa экрандагы нерсе жакшы көрүнбөгөн жагдайлар же көрүүсү начар адамдар үчүн арналган.<br><br><b>Karsa\'ти кантип колдонуу керек</b><br>• Нерселердин биринен экинчисине өтүү үчүн экранды оңго же солго сүрүңүз<br>• Экрандагы нерсени иштетүү үчүн аны эки жолу таптап коюңуз<br>• Сыдыруу үчүн 2 манжаңыз менен сүйрөңүз<br><b>Karsa\'ти кантип өчүрүү керек</b><br>1. Параметрлерде <b>Karsa\'ти колдонуу</b> дегенди басыңыз. Контур көрүнөт. Аны эки жолу басыңыз.<br>2. Ырастоо билдирүүсүнөн <b>Токтотуу</b> дегенди басыңыз. Контур көрүнөт. Аны эки жолу басыңыз.]]></string>
   <string name="talkback_service_summary">Үн чыгарып айтылган нерселерди угуу үчүн экрандагыны окугучту колдонуңуз</string>
-  <string name="talkback_preferences_title">SandFly параметрлери</string>
+  <string name="talkback_preferences_title">Karsa параметрлери</string>
   <string name="tts_preferences_title">Кеп синтезатору</string>
   <string name="language_options">Тилдер</string>
   <string name="spoken_language">Колдонулуучу тилдер</string>
@@ -13,7 +13,7 @@
   <string name="label_manager_summary_title">Жеке энбелгилерди башкаруу</string>
   <string name="label_manager_package_title">%1$s жарлыктарын башкаруу</string>
   <string name="manage_label">Энбелгини башкаруу</string>
-  <string name="label_manager_no_packages_message">Азырынча жеке энбелгилер жок\n\n<b>Жеке энбелгини кантип түзүү керек</b>\nЭнбелги түзүү үчүн белгиленбеген сүрөттү тандап, SandFly менюсунан энбелги кошуңуз</string>
+  <string name="label_manager_no_packages_message">Азырынча жеке энбелгилер жок\n\n<b>Жеке энбелгини кантип түзүү керек</b>\nЭнбелги түзүү үчүн белгиленбеген сүрөттү тандап, Karsa менюсунан энбелги кошуңуз</string>
   <string name="label_manager_timestamp_text">Акыркы жолу өзгөргөн %1$s</string>
   <string name="search_mode_cancel">Издөө жокко чыгарылды.</string>
   <string name="notification_type_status_started">Башталды</string>
@@ -69,7 +69,7 @@
   <string name="summary_pref_allow_frequent_content_change_announcement">Канчалык жүктөлүп алынганын, унааңыз менен кайда баратканыңызды жана башка көптөгөн нерселерди угуп турасыз. Өчүрүп койсоңуз, укпай каласыз.</string>
   <string name="title_pref_explore_by_touch">Тийип изилдөө</string>
   <string name="title_pref_category_controls">Башкаруу элементтери</string>
-  <string name="title_pref_category_reduce_latency_summary">Бул жөндөөлөр SandFly экранга тийгенден кийин тезирээк жооп бериши үчүн</string>
+  <string name="title_pref_category_reduce_latency_summary">Бул жөндөөлөр Karsa экранга тийгенден кийин тезирээк жооп бериши үчүн</string>
   <string name="reset_latency_settings_title">Бардык кечигүү параметрлерин баштапкы абалга келтирүү</string>
   <string name="title_pref_single_tap">Иштетүү үчүн бир жолу басуу</string>
   <string name="summary_pref_single_tap">Тандалган нерсени иштетүү үчүн бир жолу таптаңыз. Эки жолу таптоого караганда ылдамыраак чабыттоо</string>
@@ -78,7 +78,7 @@
   <string name="title_pref_category_manage_focus_indicator">Фокус көрсөткүчү</string>
   <string name="title_pref_category_manage_gestures">Жаңсоолор</string>
   <string name="title_pref_manage_labels">Жеке энбелгилер</string>
-  <string name="title_pref_category_context_menu">SandFly менюсу</string>
+  <string name="title_pref_category_context_menu">Karsa менюсу</string>
   <string name="title_pref_category_selector_menu">Окууну башкаруу элементтери</string>
   <string name="title_pref_category_navigation_menu">Чабыттоо параметрлерин түзөтүү</string>
   <string name="title_pref_manage_keyboard_shortcuts">Ыкчам баскычтар</string>
@@ -88,13 +88,13 @@
   <string name="title_pref_show_tos">Тейлөө шарттары</string>
   <string name="title_pref_show_privacy_policy">Купуялык эрежелери</string>
   <string name="title_pref_category_fingerprint_touch_shortcuts">Манжа изинин жаңсоолору</string>
-  <string name="title_pref_category_tutorial">SandFly үйрөткүчү</string>
+  <string name="title_pref_category_tutorial">Karsa үйрөткүчү</string>
   <string name="title_pref_category_help_no_tutorial">Жардам</string>
   <string name="title_pref_advanced_settings">Кеңири параметрлер</string>
-  <string name="title_pref_show_exit_watermark">SandFly\'ти өчүрүү үчүн нускамаларды көрсөтүү</string>
-  <string name="summary_pref_show_exit_watermark">SandFly күйгөндө, аны кантип өчүрүү көрсөтүлөт</string>
-  <string name="talkback_exit_watermark_text">SandFly күйүк. Өчүрүү үчүн 2 манжаңызды экранда 5 секунд кармап туруңуз. Бул билдирүү көрсөтүлбөй калышы үчүн, SandFly менюсун 3 манжаңыз менен таптап коюп ачыңыз.</string>
-  <string name="talkback_exit_watermark_hint_text">SandFly күйгүзүлгөнүн көрсөткөн баннер. SandFly\'ти өчүрүү үчүн экранды 2 манжаңыз менен 5 секунд кармап туруңуз. Бул баннерди алып салуу үчүн SandFly параметрлерин күйгүзүңүз.</string>
+  <string name="title_pref_show_exit_watermark">Karsa\'ти өчүрүү үчүн нускамаларды көрсөтүү</string>
+  <string name="summary_pref_show_exit_watermark">Karsa күйгөндө, аны кантип өчүрүү көрсөтүлөт</string>
+  <string name="talkback_exit_watermark_text">Karsa күйүк. Өчүрүү үчүн 2 манжаңызды экранда 5 секунд кармап туруңуз. Бул билдирүү көрсөтүлбөй калышы үчүн, Karsa менюсун 3 манжаңыз менен таптап коюп ачыңыз.</string>
+  <string name="talkback_exit_watermark_hint_text">Karsa күйгүзүлгөнүн көрсөткөн баннер. Karsa\'ти өчүрүү үчүн экранды 2 манжаңыз менен 5 секунд кармап туруңуз. Бул баннерди алып салуу үчүн Karsa параметрлерин күйгүзүңүз.</string>
   <string name="reset_gesture_settings_title">Жаңсоо параметрлерин кайра коюу</string>
   <string name="one_finger_gestures_title">1 манжа</string>
   <string name="one_finger_back_forth_gestures_title">1 манжаны ары-бери жылдыруу</string>
@@ -110,7 +110,7 @@
   <string name="pref_verbosity_preset_change">Кепти дааналатуу деңгээли: %1$s.</string>
   <string name="pref_gesture_set_entry_0">0</string>
   <string name="pref_gesture_set_entry_1">1</string>
-  <string name="keycombo_keymap_changes_instruction_title">SandFly баскычтар жайгашуусун жаңыртыңыз</string>
+  <string name="keycombo_keymap_changes_instruction_title">Karsa баскычтар жайгашуусун жаңыртыңыз</string>
   <string name="keycombo_keymap_changes_activity_content">Ыкчам баскычтарды колдоно берүү үчүн Параметрлерге өтүп, классикалык конфигурациядан демейки айкалыш конфигурациясына которулуңуз.
       &lt;br&gt;&lt;br&gt;&lt;b&gt;Демейки айкалыш конфигурациясы эмнеси менен айырмаланат?&lt;/b&gt;
       &lt;br&gt;&lt;br&gt;&lt;ul&gt;&lt;li&gt;Анда өтүү жана Интернетте өтүү аракеттери көбүрөөк болот.&lt;/li&gt;
@@ -122,12 +122,12 @@
   <string name="keycombo_menu_select_keymap">Баскычтардын жайгашуусун тандоо</string>
   <string name="keycombo_menu_reset_keymap">Баскычтардын жайгашуусун кайра коюу</string>
   <string name="keycombo_menu_view_system_keyboard_shortcuts">Тутумдун ыкчам баскычтарын көрүү</string>
-  <string name="keycombo_menu_choose_trigger_modifier">SandFly баскычын тандоо</string>
-  <string name="keycombo_menu_announce_new_trigger_modifier">SandFly баскычы %1$s болуп өзгөрдү.</string>
+  <string name="keycombo_menu_choose_trigger_modifier">Karsa баскычын тандоо</string>
+  <string name="keycombo_menu_announce_new_trigger_modifier">Karsa баскычы %1$s болуп өзгөрдү.</string>
   <string name="keycombo_menu_announce_active_keymap">%1$s азыр иштеп жатат.</string>
   <string name="keycombo_menu_announce_reset_keymap">Баскычтардын жайгашуусу баштапкы абалга келтирилди.</string>
   <string name="keycombo_announce_shortcut_not_supported">Кыска жол колдоого алынбайт</string>
-  <string name="value_new_keymap">SandFly баскычтардын жайгашуусу</string>
+  <string name="value_new_keymap">Karsa баскычтардын жайгашуусу</string>
   <string name="keycombo_menu_category_navigation">Өтүү аракеттери</string>
   <string name="keycombo_menu_navigate_up">Мурунку категорияга өтүү (окууну башкаруу элементтеринин негизинде)</string>
   <string name="keycombo_menu_navigate_down">Кийинки категорияга өтүү (окууну башкаруу элементтеринин негизинде)</string>
@@ -174,12 +174,12 @@
   <string name="keycombo_menu_other_show_link_list">Шилтемелер тизмеси көрүнсүн</string>
   <string name="keycombo_menu_other_show_control_list">Башкаруу элементтер тизмеси көрүнсүн</string>
   <string name="keycombo_menu_other_show_table_list">Жадыбалдар тизмесин көрүнсүн</string>
-  <string name="keycombo_menu_other_talkback_context_menu">SandFly менюсун көрсөтүү</string>
+  <string name="keycombo_menu_other_talkback_context_menu">Karsa менюсун көрсөтүү</string>
   <string name="keycombo_menu_other_custom_actions">Аракеттерди көрсөтүү</string>
   <string name="keycombo_menu_other_language_options">Орнотулган тилдерди көрсөтүү</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">Акыркы айтылган сүйлөмдү көчүрүү</string>
   <string name="keycombo_menu_other_open_tts_settings">Кеп синтезаторунун параметрлерин ачыңыз</string>
-  <string name="keycombo_menu_other_open_talkback_settings">SandFly параметрлерин ачуу</string>
+  <string name="keycombo_menu_other_open_talkback_settings">Karsa параметрлерин ачуу</string>
   <string name="keycombo_menu_other_report_issue">Пикир билдирүү</string>
   <string name="keycombo_menu_other_cycle_typing_echo">Терүү жаңырыгынын мерчими</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">Ыкчам баскычтардын тизмесин айтып бер</string>
@@ -252,7 +252,7 @@
   <string name="message_in_reset_keymap_confirm_dialog">Бул баскычтар картасынын ыкчам баскычтарын калыбына келтиресизби? Бул аракет артка кайтарылбайт.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Баштапкы абалга келтирүү</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s кароо режиминде</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Жаңы ыкчам баскычты тууралоо үчүн баскычтардын айкалышын %1$s SandFly баскычы менен чогуу басыңыз.</string>
+  <string name="keycombo_assign_dialog_default_keymap_instruction">Жаңы ыкчам баскычты тууралоо үчүн баскычтардын айкалышын %1$s Karsa баскычы менен чогуу басыңыз.</string>
   <string name="keycombo_unassigned">Дайындалган эмес</string>
   <string name="save_button_in_keycombo_assign_dialog">Сактоо</string>
   <string name="clear_button_in_keycombo_assign_dialog">Тазалоо</string>
@@ -278,7 +278,7 @@
   <string name="pref_node_desc_order_title">Элементтин чоо-жайынын тартиби</string>
   <string name="pref_time_feedback_format_title">Убакыт форматы</string>
   <string name="title_pref_latency_reduction">Кечигүүнү азайтуу</string>
-  <string name="talkback_latency_reduction_summary">SandFly экранга тийгенден кийин тезирээк жооп берет</string>
+  <string name="talkback_latency_reduction_summary">Karsa экранга тийгенден кийин тезирээк жооп берет</string>
   <string name="summary_pref_intonation">Өчүрүлгөн тамгаларды бийик үн менен айтуу</string>
   <string name="title_pref_brailledisplay">Брайль дисплейи</string>
   <string name="title_pref_brailleime">Брайль баскычтобу</string>
@@ -304,14 +304,14 @@
   <string name="title_pref_typing_confirmation">Терүү ыкмасы</string>
   <string name="title_pref_typing_long_tap_duration">Терүүдө коё бербей басып туруу узактыгы</string>
   <string name="title_pref_touch_explore_timeout">Терүүдө фокустун кечигүүсү</string>
-  <string name="message_pref_touch_explore_latency">Кечигүү канчалык кыска болсо, баскычтопко тийгенден кийин SandFly ошончолук тезирээк сүйлөйт.\n\nКечигүүнү тандаңыз</string>
+  <string name="message_pref_touch_explore_latency">Кечигүү канчалык кыска болсо, баскычтопко тийгенден кийин Karsa ошончолук тезирээк сүйлөйт.\n\nКечигүүнү тандаңыз</string>
   <string name="title_pref_touch_focus_timeout">Фокустун кечигүүсү</string>
-  <string name="title_pref_talkback_gesture_detection">SandFly\'теги жаңсоолорду тууралоо</string>
-  <string name="toast_pref_talkback_gesture_detection">Параметрди иштетүү үчүн SandFly\'ти өчүрүп, кайра күйгүзүңүз.</string>
+  <string name="title_pref_talkback_gesture_detection">Karsa\'теги жаңсоолорду тууралоо</string>
+  <string name="toast_pref_talkback_gesture_detection">Параметрди иштетүү үчүн Karsa\'ти өчүрүп, кайра күйгүзүңүз.</string>
   <string name="title_pref_auto_image_captioning">Автоматтык учкай маалыматтар</string>
   <string name="title_pref_gemini_settings">Gemini параметрлери</string>
   <string name="title_pref_gemini_enabled">Gemini үн буйруктары</string>
-  <string name="title_pref_category_automatic_description_summary">SandFly менюсунан \"Сүрөт тууралуу учкай маалымат\" баскычын басып, жасалма интеллекттин жардамы менен сүрөттөр тууралуу толук маалыматты уга аласыз.\n\nОшондой эле сүрөткө же сүрөтчөгө өткөндө учкай маалыматты автоматтык түрдө ала аласыз. Автоматтык сүрөттөмөлөр Интернет байланышы жок иштейт.</string>
+  <string name="title_pref_category_automatic_description_summary">Karsa менюсунан \"Сүрөт тууралуу учкай маалымат\" баскычын басып, жасалма интеллекттин жардамы менен сүрөттөр тууралуу толук маалыматты уга аласыз.\n\nОшондой эле сүрөткө же сүрөтчөгө өткөндө учкай маалыматты автоматтык түрдө ала аласыз. Автоматтык сүрөттөмөлөр Интернет байланышы жок иштейт.</string>
   <string name="title_pref_icon_detection">Сүрөтчөлөр тууралуу автоматтык учкай маалыматтар</string>
   <string name="title_pref_image_description">Сүрөттөр тууралуу автоматтык учкай маалыматтар</string>
   <string name="title_pref_text_recognition">Сүрөттөрдөгү текст тууралуу автоматтык учкай маалыматтар</string>
@@ -343,8 +343,8 @@
   <string name="summary_pref_gemini_support_disabled">Gemini өчүрүлдү</string>
   <string name="screen_dimmed">Экран жашырылды</string>
   <string name="screen_brightness_restored">Экран көрсөтүлүүдө</string>
-  <string name="screen_dimming_exit_instruction_line1">SandFly атайын мүмкүнчүлүктөр кызматы экранды жашырды</string>
-  <string name="screen_dimming_exit_instruction_line2">Муну өзгөртүү үчүн <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> менен SandFly менюсун ачып, \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" объектин тандап, эки жолу таптаңыз.</string>
+  <string name="screen_dimming_exit_instruction_line1">Karsa атайын мүмкүнчүлүктөр кызматы экранды жашырды</string>
+  <string name="screen_dimming_exit_instruction_line2">Муну өзгөртүү үчүн <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> менен Karsa менюсун ачып, \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" объектин тандап, эки жолу таптаңыз.</string>
   <string name="shortcut_title_basic_navigation">Өтүү аракеттери</string>
   <string name="shortcut_title_system_actions">Системанын аракеттери</string>
   <string name="shortcut_title_reading_control">Окуу</string>
@@ -372,7 +372,7 @@
   <string name="shortcut_notifications">Билдирмелер</string>
   <string name="shortcut_quick_settings">Ыкчам параметрлер</string>
   <string name="shortcut_show_custom_actions">Ыңгайлаштырылган аракеттерди көрсөтүү</string>
-  <string name="shortcut_talkback_breakout">SandFly менюсун ачуу</string>
+  <string name="shortcut_talkback_breakout">Karsa менюсун ачуу</string>
   <string name="shortcut_pause_or_resume_feedback">Кепти тындыруу же улантуу</string>
   <string name="shortcut_toggle_voice_feedback">Кепти күйгүзүү же өчүрүү</string>
   <string name="shortcut_read_from_top">Башынан окуу</string>
@@ -387,10 +387,10 @@
   <string name="shortcut_perform_click_action">Иштетүү</string>
   <string name="shortcut_perform_double_click_action">Эки жолу чыкылдатуу</string>
   <string name="shortcut_perform_long_click_action">Кое бербей басып туруу</string>
-  <string name="talkback_menu_title">SandFly менюсу</string>
+  <string name="talkback_menu_title">Karsa менюсу</string>
   <string name="talkback_menu_close_button_text">@string/close_string</string>
   <string name="talkback_menu_more_options_text">Тууралап бүткөндөн же түзмөктүн кулпусун ачкандан кийин көбүрөөк меню параметрлери жеткиликтүү болот</string>
-  <string name="talkback_menu_title_content_description">SandFly менюсу. SandFly менюсундагы параметрлерди карап чыгуу үчүн оңго сүрүңүз.\n\nҮйрөткүчкө кайтуу үчүн экрандын четинен 2 манжаңыз менен солго же оңго сүрүңүз.</string>
+  <string name="talkback_menu_title_content_description">Karsa менюсу. Karsa менюсундагы параметрлерди карап чыгуу үчүн оңго сүрүңүз.\n\nҮйрөткүчкө кайтуу үчүн экрандын четинен 2 манжаңыз менен солго же оңго сүрүңүз.</string>
   <string name="shortcut_show_language_options">Колдонулуучу тилди өзгөртүү</string>
   <string name="shortcut_select_next_setting">Окууну башкаруучу кийинки элемент</string>
   <string name="shortcut_select_previous_setting">Окууну башкаруучу мурунку элемент</string>
@@ -468,7 +468,7 @@
   <string name="title_show_screen_search">Экранда издөө</string>
   <string name="title_show_voice_commands">Үн буйруктары</string>
   <string name="title_show_keyboard_shortcuts">Ыкчам баскычтар</string>
-  <string name="talkback_show_talkback_settings">SandFly параметрлери</string>
+  <string name="talkback_show_talkback_settings">Karsa параметрлери</string>
   <string name="title_show_braille_display_settings">Брайль дисплейинин параметрлери</string>
   <string name="title_granularity_default">Демейки чабыттоо</string>
   <string name="title_action_dismiss">Этибарга албоо</string>
@@ -487,15 +487,15 @@
   <string name="summary_granularity">Символдор, сөздөр, саптар ж.б. боюнча окулат</string>
   <string name="summary_read_from_top">Экрандагы бардык нерселер башынан баштап окулат</string>
   <string name="summary_read_from_current">Экрандагы тандалган нерседен баштап баары окулат</string>
-  <string name="summary_copy_last_spoken_phrase">SandFly айткан акыркы фразаны текстти чаптоо үчүн алмашуу буферине көчүрүү</string>
-  <string name="summary_spell_last_spoken_phrase">SandFly айткан акыркы сүйлөм тамгалап айтылат</string>
-  <string name="summary_repeat_last_spoken_phrase">SandFly айткан акыркы сүйлөм кайталанат</string>
+  <string name="summary_copy_last_spoken_phrase">Karsa айткан акыркы фразаны текстти чаптоо үчүн алмашуу буферине көчүрүү</string>
+  <string name="summary_spell_last_spoken_phrase">Karsa айткан акыркы сүйлөм тамгалап айтылат</string>
+  <string name="summary_repeat_last_spoken_phrase">Karsa айткан акыркы сүйлөм кайталанат</string>
   <string name="summary_perform_screen_search">Экранда изделе турган текстти киргизесиз</string>
-  <string name="summary_voice_commands">SandFly функциясын оозеки башкарасыз</string>
+  <string name="summary_voice_commands">Karsa функциясын оозеки башкарасыз</string>
   <string name="summary_show_hide_screen">Экраныңызды жашырасыз. Жаныңыздагы адамдарга андагы нерселер көрүнбөй калат. Баса, аны кайра кадимки абалга кайтарганды унутпаңыз.</string>
   <string name="summary_control_speak_time">Экранды күйгүзгөнүңүздө убакыт айтылып же айтылбай турганын өзгөртүңүз</string>
   <string name="summary_show_keyboard_shortcuts_preferences">Ыкчам баскычтардын тизмесин ач</string>
-  <string name="summary_talkback_preferences">SandFly параметрлерин ачуу</string>
+  <string name="summary_talkback_preferences">Karsa параметрлерин ачуу</string>
   <string name="summary_braile_display_preferences">Брайль дисплейинин параметрлерин ачуу</string>
   <string name="summary_system_actions">Бардык колдонмолорго жана ыкчам параметрлерге өтүү</string>
   <string name="summary_tts_settings">Кеп синтезаторунун параметрлерин ачасыз</string>
@@ -536,14 +536,14 @@
   <string name="summary_row">Жадыбалда бир саптан экинчисине өтөсүз</string>
   <string name="summary_column">Жадыбалда бир мамычадан экинчисине өтөсүз</string>
   <string name="summary_granularity_default">Ар бир нерсе бирден окулат</string>
-  <string name="summary_speech_rate">SandFly\'тин кеп ылдамдыгын өзгөртөсүз</string>
+  <string name="summary_speech_rate">Karsa\'тин кеп ылдамдыгын өзгөртөсүз</string>
   <string name="summary_selector_menu_verbosity">Баскычтар, кеңештер жана башка нерселер окулат</string>
   <string name="summary_selector_menu_punctuation">Тыныш белгилеринин жана символдордун айтылып же айтылбасын тандайсыз</string>
   <string name="summary_language">Кеп синтезаторундагы жеткиликтүү тилдердин бирине өзгөртөсүз</string>
   <string name="summary_sound_feedback">Менюнун бөлүмдөрүнө өткөндө сигнал угулуп, аракет ырасталат</string>
   <string name="summary_vibration_feedback">Бир нерсе тандалганда түзмөк дирилдейт. Колдонмолордун же системанын ишиндеги дирилдөөлөргө таасирин тийгизбейт.</string>
   <string name="summary_hide_screen">Экраныңызды башкаларга көрсөтпөө үчүн жашырып коюңуз</string>
-  <string name="summary_audio_ducking">SandFly сүйлөгөндө башка добуштар акырындайт</string>
+  <string name="summary_audio_ducking">Karsa сүйлөгөндө башка добуштар акырындайт</string>
   <string name="summary_support_scroll_seq">Алдыга же артка сыдыруу</string>
   <string name="summary_support_change_a11y_volume">Атайын мүмкүнчүлүктөрдүн үнүнүн катуулугун жогорулатуу же төмөндөтүү</string>
   <string name="summary_support_change_touch_explore_latency">Терүүдө фокустун кечигүүсүн көбөйтүү же азайтуу</string>
@@ -552,7 +552,7 @@
   <string name="summary_screen_overview_no_actions">Экрандагы контенттин корутундусун угуу</string>
   <string name="summary_image_caption">Тандалган сүрөттөгү текстти жана сүрөтчөлөрдү айтуу</string>
   <string name="summary_typo_suggestions">Курсор ката жазылган сөздө болгондо көрүнөт</string>
-  <string name="summary_cache_keyboard_keys">SandFly сиз терип жатканда кечиктирүүнү азайтуу үчүн, кеп боюнча дайындарды алдын ала жүктөйт</string>
+  <string name="summary_cache_keyboard_keys">Karsa сиз терип жатканда кечиктирүүнү азайтуу үчүн, кеп боюнча дайындарды алдын ала жүктөйт</string>
   <string name="summary_cache_keyboard_keys_disabled">Бул функцияны колдонуу үчүн, Google Кеп синтезаторун колдонуңуз</string>
   <string name="title_pref_shortcut_up">Өйдө сүрүү</string>
   <string name="title_pref_shortcut_up_xr">Экинчи алаканды өзүңүздү көздөй буруп, эки манжаны бириктирип, өйдө сүрүп коюу</string>
@@ -640,26 +640,26 @@
   <string name="title_pref_system_physical_keyboard">Android аппараттык баскычтобунун жөндөөлөрү</string>
   <string name="title_pref_keypad_letter_keys">Тамга баскычтары сандык баскычтоптун баскычтарын басат</string>
   <string name="title_pref_enter_sends_messages">Enter билдирүүлөрдү жөнөтөт</string>
-  <string name="sandfly_keyboard_name">SandFly баскычтобу</string>
-  <string name="title_pref_sandfly_keyboard_held_keys">Басылып турган баскычтардын киргизүүсү</string>
-  <string-array name="pref_sandfly_keyboard_held_keys_entries">
+  <string name="karsa_keyboard_name">Karsa баскычтобу</string>
+  <string name="title_pref_karsa_keyboard_held_keys">Басылып турган баскычтардын киргизүүсү</string>
+  <string-array name="pref_karsa_keyboard_held_keys_entries">
     <item>Alt символу</item>
     <item>Баш тамга</item>
     <item>Кайталанган символ</item>
   </string-array>
   <string name="shortcut_search_emoji">Эмодзи издөө</string>
   <string name="shortcut_choose_symbol">Символ тандоо</string>
-  <string name="sandfly_keyboard_emoji_search">Эмодзи издөө</string>
-  <string name="sandfly_keyboard_symbols">Символдор</string>
-  <string name="sandfly_keyboard_chooser_item">%1$s, %3$d ичинен %2$d</string>
-  <string name="sandfly_keyboard_no_matches">Дал келүүлөр жок</string>
-  <string name="sandfly_keyboard_chooser_closed">Жабылды</string>
-  <string name="sandfly_keyboard_needed">Текст талаасында SandFly баскычтобу керек</string>
+  <string name="karsa_keyboard_emoji_search">Эмодзи издөө</string>
+  <string name="karsa_keyboard_symbols">Символдор</string>
+  <string name="karsa_keyboard_chooser_item">%1$s, %3$d ичинен %2$d</string>
+  <string name="karsa_keyboard_no_matches">Дал келүүлөр жок</string>
+  <string name="karsa_keyboard_chooser_closed">Жабылды</string>
+  <string name="karsa_keyboard_needed">Текст талаасында Karsa баскычтобу керек</string>
   <string name="shortcut_toggle_editing_mode">Түзөтүү режимин күйгүзүү/өчүрүү</string>
-  <string name="sandfly_keyboard_editing_mode_on">Түзөтүү режими күйүк</string>
-  <string name="sandfly_keyboard_editing_mode_off">Түзөтүү режими өчүк</string>
-  <string name="sandfly_keyboard_selecting_on">Тандоо күйүк</string>
-  <string name="sandfly_keyboard_selecting_off">Тандоо өчүк</string>
+  <string name="karsa_keyboard_editing_mode_on">Түзөтүү режими күйүк</string>
+  <string name="karsa_keyboard_editing_mode_off">Түзөтүү режими өчүк</string>
+  <string name="karsa_keyboard_selecting_on">Тандоо күйүк</string>
+  <string name="karsa_keyboard_selecting_off">Тандоо өчүк</string>
   <string name="keycombo_only_while_editing">Түзөтүп жатканда гана</string>
   <string name="keycombo_keys_while_editing">Түзөтүп жатканда <xliff:g id="keys" example="Alt+Space">%1$s</xliff:g></string>
   <string name="value_keyboard_echo_none">Жок</string>
@@ -680,7 +680,7 @@
   <string name="label_dialog_text">Бул элемент үчүн энбелги катары колдонулуучу текстти киргизиңиз\nИчки аталышы: %1$s</string>
   <string name="label_dialog_edit_hint">Энбелгинин тексти</string>
   <string name="label_import">Жеке энбелгилерди өткөрүп алуу</string>
-  <string name="label_import_dialog_title">Жеке энбелгилерди SandFly\'ке өткөрүп алуу</string>
+  <string name="label_import_dialog_title">Жеке энбелгилерди Karsa\'ке өткөрүп алуу</string>
   <string name="label_import_dialog_message">Дал келбестик болуп калса, учурдагы энбелгилерди өзгөртүп коюуну же өткөрүп жиберүүнү тандаңыз</string>
   <string name="label_import_dialog_skip">Өткөрүп жиберүү</string>
   <string name="label_import_dialog_override">Өзгөртүп коюу</string>
@@ -693,7 +693,7 @@
   <string name="label_choose_app_to_import">Энбелгилерди өткөрүп алуу үчүн колдонмо тандаңыз:</string>
   <string name="label_choose_app_to_export">Энбелгилерди экспорттоо үчүн колдонмо тандаңыз:</string>
   <string name="dialog_title_dim_screen">Экран жашырылсынбы?</string>
-  <string name="dialog_message_dim_screen">Купуялыгыңызды жакшыраак коргоо үчүн экран өчүрүлөт. Бирок экрандын кайра күйгүзүлгөнү тууралуу билдирүүлөр же SandFly сыяктуу атайын мүмкүнчүлүктөрдүн менюлары жана башка айрым нерселер көрсөтүлө бериши мүмкүн.</string>
+  <string name="dialog_message_dim_screen">Купуялыгыңызды жакшыраак коргоо үчүн экран өчүрүлөт. Бирок экрандын кайра күйгүзүлгөнү тууралуу билдирүүлөр же Karsa сыяктуу атайын мүмкүнчүлүктөрдүн менюлары жана башка айрым нерселер көрсөтүлө бериши мүмкүн.</string>
   <string name="button_disable_all_events">Баары өчүрүлсүн</string>
   <string name="button_enable_all_events">Баары иштетилсин</string>
   <string name="dialog_title_disable_exploration">Тийип изилдөө мүмкүнчүлүгү өчүрүлсүнбү?</string>
@@ -710,7 +710,7 @@
   <string name="dialog_title_diagnosis_mode">Мүчүлүштүктөрдү аныктоо режими иштетилсинби?</string>
   <string name="dialog_message_diagnosis_mode">Мүчүлүштүктөрдү аныктоо режими мүчүлүштүктөрдү оңдоого жардам берет.  Мүчүлүштүктөрдү аныктоо режими экрандагыны системанын таржымалына 4 манжа менен тартып алуу жаңсоосун өзгөртөт.  Экранда жеке маалымат көрүнүп турушу мүмкүн. \n\n Мүчүлүштүктөрдү аныктоо режимин иштетесизби?</string>
   <string name="title_request_phone_permission">Телефонго кирүүгө уруксат бересизби?</string>
-  <string name="message_request_phone_permission">Телефон аркылуу сүйлөшүп жатканыңызда SandFly билдирмелердин санын азайтат</string>
+  <string name="message_request_phone_permission">Телефон аркылуу сүйлөшүп жатканыңызда Karsa билдирмелердин санын азайтат</string>
   <string name="continue_button">Улантуу</string>
   <string name="links">Шилтемелер</string>
   <string name="start_of_page">Мурунку %1$s жок</string>
@@ -766,7 +766,7 @@
   <string name="title_pref_a11y_volume">Атайын мүмкүнчүлүктөрдүн үнүнүн катуулугу</string>
   <string name="title_pref_touch_explore_latency">Терүүдө фокустун кечигүүсү</string>
   <string name="title_pref_touch_focus_latency">Фокустун кечигүүсү</string>
-  <string name="message_pref_touch_focus_latency">Кечигүү канчалык кыска болсо, экранга тийгенден кийин SandFly ошончолук тезирээк сүйлөйт</string>
+  <string name="message_pref_touch_focus_latency">Кечигүү канчалык кыска болсо, экранга тийгенден кийин Karsa ошончолук тезирээк сүйлөйт</string>
   <string name="message_pref_typing_method_prefix">Текстти терип жатканда кечигүүнү азайтуу үчүн \"Баскычты тандоо үчүн манжа менен коё бербей басып, андан кийин алып коюу\" параметрин тандаңыз</string>
   <string name="message_pref_typing_method_postfix">Ошондой эле каалаган убакта эки манжа менен тере аласыз. Ал үчүн каалаган баскычты бир манжаңыз менен коё бербей басып, экранды башка манжаңыз менен таптап коюңуз.</string>
   <string name="title_pref_talkback_speech_rate">Кеп ылдамдыгы</string>
@@ -796,13 +796,13 @@
   <string name="msg_matches_found">{matches,plural, =0{Бул экранда эч нерсе дал келген жок}=1{# дал келди}other{# дал келди}}</string>
   <string name="msg_no_matches">Бул экранда эч нерсе дал келген жок</string>
   <string name="dialog_title_continuous_reading_mode">Үзгүлтүксүз окуу функциясы кантип иштейт</string>
-  <string name="dialog_message_continuous_reading_mode">\"Башынан окууну\" же \"Тандалган нерседен баштап окууну\" тандагандан кийин, текст окулуп жаткан учурда мурунку же кийинки элементке дагы деле өтө аласыз. Бул оңой артка кайтууга же кийинкиге өткөрүп жиберүүгө мүмкүнчүлүк берет.\n\nSandFly сүйлөп жатканда үндүн катуулугун тууралоо үчүн үнүн катуулатуу же үнүн акырындатуу баскычын басыңыз.</string>
+  <string name="dialog_message_continuous_reading_mode">\"Башынан окууну\" же \"Тандалган нерседен баштап окууну\" тандагандан кийин, текст окулуп жаткан учурда мурунку же кийинки элементке дагы деле өтө аласыз. Бул оңой артка кайтууга же кийинкиге өткөрүп жиберүүгө мүмкүнчүлүк берет.\n\nKarsa сүйлөп жатканда үндүн катуулугун тууралоо үчүн үнүн катуулатуу же үнүн акырындатуу баскычын басыңыз.</string>
   <string name="always_show_this_message_label">Бул билдирүү ар дайым көрүнсүн</string>
-  <string name="dialog_title_voice_commands">SandFly\'ти көзөмөлдөө үчүн үн буйруктарын колдонуңуз</string>
-  <string name="dialog_message_voice_commands">Бул буйруктарды айтып көрүңүз:\n\n• Көчүр\n• Тандалган нерседен баштап окуу\n• [Сактоо] деген сөздү тап\n• [Тезирээк] сүйлө\n• SandFly параметрлери\n\nБардык үн буйруктарын көрүү үчүн \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" деп айтыңыз</string>
+  <string name="dialog_title_voice_commands">Karsa\'ти көзөмөлдөө үчүн үн буйруктарын колдонуңуз</string>
+  <string name="dialog_message_voice_commands">Бул буйруктарды айтып көрүңүз:\n\n• Көчүр\n• Тандалган нерседен баштап окуу\n• [Сактоо] деген сөздү тап\n• [Тезирээк] сүйлө\n• Karsa параметрлери\n\nБардык үн буйруктарын көрүү үчүн \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" деп айтыңыз</string>
   <string name="start_voice_command">Үн буйруктарын колдонуу</string>
-  <string name="dialog_title_pass_through_mode">SandFly жаңсоолорунун ордуна системанын жаңсоолорун колдонуу</string>
-  <string name="dialog_message_pass_through_mode">Коңгуроо угулганда, SandFly колдоого албаган тутум жаңсоосун колдоно аласыз. Бул өтмө жаңсоо катары белгилөө.</string>
+  <string name="dialog_title_pass_through_mode">Karsa жаңсоолорунун ордуна системанын жаңсоолорун колдонуу</string>
+  <string name="dialog_message_pass_through_mode">Коңгуроо угулганда, Karsa колдоого албаган тутум жаңсоосун колдоно аласыз. Бул өтмө жаңсоо катары белгилөө.</string>
   <string name="hint_pass_through_mode_on_for_keyboard_shortcuts">Кийинки баскычтын басылышын этибарга албоо</string>
   <string name="screen_search_hint_type_search_screen">Экрандан издөө</string>
   <string name="screen_search_hint_type_search_headings">Аталыштарды издөө</string>
@@ -811,7 +811,7 @@
   <string name="screen_search_hint_type_search_controls">Издөө кызматынын көзөмөлдөө каражаттары</string>
   <string name="screen_search_hint_type_search_tables">Таблицаларды издөө</string>
   <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">SandFly функциясынын билдирме каналы</string>
+  <string name="talkback_notification_channel_description">Karsa функциясынын билдирме каналы</string>
   <string name="speech_pitch_maximum">Эң жогорку сүйлөө тону</string>
   <string name="speech_pitch_minimum">Эң төмөнкү сүйлөө тону</string>
   <string name="reset_speech_rate_and_pitch">Кептин ылдамдыгын жана тонун баштапкы абалга келтирүү</string>
@@ -825,13 +825,13 @@
   <string name="adjust_granularity_hint">%2$s боюнча окуу үчүн %1$s</string>
   <string name="adjust_typo_hint">Сунуштарды көрүү үчүн %1$s.</string>
   <string name="use_action_hint">Аракетти аткаруу үчүн эки жолу басыңыз</string>
-  <string name="no_adjust_setting_gesture">Аны колдонуу үчүн SandFly параметрлерине өтүп, \"<xliff:g example="selected setting next action">%1$s</xliff:g>\" үчүн жаңсоо кошуңуз</string>
-  <string name="no_navigate_typo_gesture">Бул жаңсоону колдонуу үчүн SandFly параметрлерине өтүп, орфографиялык текшерүү жаңсоосун кошуңуз</string>
+  <string name="no_adjust_setting_gesture">Аны колдонуу үчүн Karsa параметрлерине өтүп, \"<xliff:g example="selected setting next action">%1$s</xliff:g>\" үчүн жаңсоо кошуңуз</string>
+  <string name="no_navigate_typo_gesture">Бул жаңсоону колдонуу үчүн Karsa параметрлерине өтүп, орфографиялык текшерүү жаңсоосун кошуңуз</string>
   <string name="use_spelling_suggestion_hint">Текстти алмаштыруу үчүн эки жолу басыңыз</string>
   <string name="screen_search_keyword_hint">ачкыч сөз: %1$s</string>
-  <string name="screen_search_no_keyword_hint">Азырынча ачкыч сөз жок. Жаңыдан издөө үчүн 3 манжаңыз менен коё бербей басып туруп же SandFly менюсунан экранда издөөнү ачыңыз.</string>
-  <string name="screen_search_no_keyword_hint_pre_r">Азырынча ачкыч сөз жок. Жаңыдан издөө үчүн солго, анан ылдый сүрүп же SandFly менюсунан экранда издөөнү ачыңыз.</string>
-  <string name="switch_to_braille_keyboard_failure_msg">Брайль баскычтобу күйгөн жок. SandFly параметрлеринен Брайль баскычтобун жөндөп, кайталап көрүңүз.</string>
+  <string name="screen_search_no_keyword_hint">Азырынча ачкыч сөз жок. Жаңыдан издөө үчүн 3 манжаңыз менен коё бербей басып туруп же Karsa менюсунан экранда издөөнү ачыңыз.</string>
+  <string name="screen_search_no_keyword_hint_pre_r">Азырынча ачкыч сөз жок. Жаңыдан издөө үчүн солго, анан ылдый сүрүп же Karsa менюсунан экранда издөөнү ачыңыз.</string>
+  <string name="switch_to_braille_keyboard_failure_msg">Брайль баскычтобу күйгөн жок. Karsa параметрлеринен Брайль баскычтобун жөндөп, кайталап көрүңүз.</string>
   <string name="suggestions_window_available">Сунуштар жеткиликтүү</string>
   <string name="suggestions_window_available_with_gesture">Сунуштар жеткиликтүү. Мүмкүнчүлүк алуу үчүн %1$s</string>
   <string name="heads_up_window_available">Билдирме жеткиликтүү</string>
@@ -845,25 +845,25 @@
   <string name="training_finish_button">Бүтүрүү</string>
   <string name="training_navigate_up">Жогору өтүү</string>
   <string name="training_tip">Кеңеш</string>
-  <string name="tv_training_overview_step_title">SandFly кантип иштейт</string>
-  <string name="tv_training_overview_step_summary">SandFly — Google TalkBack негизиндеги экрандан окугуч. Ал экрандагы текстти үн чыгарып окуйт жана үн менен жооп берет, ошондуктан түзмөктү экранды карабай колдоно аласыз.\n\nSandFly күйүк болгондо, экранда тандалган нерсе үн чыгарып айтылат, кээде кошумча маалымат же контекст менен.\n\nУлантуу үчүн «Тандоо» баскычын басыңыз. «Тандоо» баскычы багыт тактасынын ортосунда жайгашкан, ал — пульттун жогору жагындагы чоң, тегерек баскыч.</string>
+  <string name="tv_training_overview_step_title">Karsa кантип иштейт</string>
+  <string name="tv_training_overview_step_summary">Karsa — Google TalkBack негизиндеги экрандан окугуч. Ал экрандагы текстти үн чыгарып окуйт жана үн менен жооп берет, ошондуктан түзмөктү экранды карабай колдоно аласыз.\n\nKarsa күйүк болгондо, экранда тандалган нерсе үн чыгарып айтылат, кээде кошумча маалымат же контекст менен.\n\nУлантуу үчүн «Тандоо» баскычын басыңыз. «Тандоо» баскычы багыт тактасынын ортосунда жайгашкан, ал — пульттун жогору жагындагы чоң, тегерек баскыч.</string>
   <string name="tv_training_remote_step_title">Пультту колдонуу</string>
   <string name="tv_training_remote_step_summary">Пульттун жогору жагындагы тегерек баскычты колдонуп, экрандагы элементтерге өтүңүз. Элементти тандоо үчүн пульттун жогору жагындагы баскычтын ортосун басыңыз.\n\nСол жактагы экинчи сапта Артка баскычы бар. Оң жакта Үн жардамчысынын баскычы жайгашкан.\n\nСол жактагы үчүнчү сапта башкы бет баскычы бар. Оңдо үнүн басуу баскычы бар.\n\nСол жактагы төртүнчү сапта YouTube ыкчам баскычы жайгашкан. Оңдо Netflix ыкчам баскычы бар.\n\nЭң төмөнкү сапта эки кичинекей баскыч бар. Солдогу кубат баскычы. Оңдогу баскыч сыналгынын киргизүү менюсун ачат.\n\nҮндү катуулатуу/акырындатуу баскычтары пульттун оң капталында жайгашкан.\n\nУлантуу үчүн Тандоо баскычын басыңыз.</string>
-  <string name="tv_training_shortcut_step_title">SandFly ыкчам баскычы</string>
-  <string name="tv_training_shortcut_step_summary">SandFly ыкчам баскычын колдонуу үчүн ылдый жана артка баскычтарын чогуу басып, 3 секунд коё бербей туруңуз. Ушуну менен SandFly функциясы күйүп же өчөт.\n\nБул ыкчам баскычты сыналгынын параметрлеринен да колдоно аласыз.\n\nУлантуу үчүн Тандоо баскычын басыңыз.</string>
-  <string name="new_feature_in_talkback_title">SandFly версиясындагы жаңы функциялар</string>
+  <string name="tv_training_shortcut_step_title">Karsa ыкчам баскычы</string>
+  <string name="tv_training_shortcut_step_summary">Karsa ыкчам баскычын колдонуу үчүн ылдый жана артка баскычтарын чогуу басып, 3 секунд коё бербей туруңуз. Ушуну менен Karsa функциясы күйүп же өчөт.\n\nБул ыкчам баскычты сыналгынын параметрлеринен да колдоно аласыз.\n\nУлантуу үчүн Тандоо баскычын басыңыз.</string>
+  <string name="new_feature_in_talkback_title">Karsa версиясындагы жаңы функциялар</string>
   <string name="exit_tutorial_title">Көрүп бүттүңүзбү?</string>
-  <string name="exit_tutorial_content">Бул үйрөткүчтү каалаган убакта SandFly параметрлеринен көрө аласыз.</string>
-  <string name="exit_onboarding_content">Жаңы функцияларды каалаган убакта SandFly параметрлеринен карап чыга аласыз.</string>
+  <string name="exit_tutorial_content">Бул үйрөткүчтү каалаган убакта Karsa параметрлеринен көрө аласыз.</string>
+  <string name="exit_onboarding_content">Жаңы функцияларды каалаган убакта Karsa параметрлеринен карап чыга аласыз.</string>
   <string name="keep_reviewing_tutorial_button">Көрө берем</string>
-  <string name="welcome_to_updated_talkback_title">Жаңырган SandFly\'ке кош келиңиз</string>
+  <string name="welcome_to_updated_talkback_title">Жаңырган Karsa\'ке кош келиңиз</string>
   <string name="navigation_heading">Чабыттоо</string>
   <string name="setting_selector_heading">Окууну башкаруу элементтери</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">Видео же музыка колдонмосунда медианы тындыруу же ойнотуу үчүн 2 манжаңыз менен эки жолу басыңыз. Азыр байкап көрүңүз.</string>
   <string name="new_shortcut_gesture_pause_or_play_media_subtext">Башка колдонмолордо бул жаңсоо телефон чалууларга жооп берүү же бүтүрүү үчүн колдонулуп, айрым колдонмолордо иштебеши мүмкүн.</string>
   <string name="new_shortcut_gesture_pause_media_announcement">Медиа тындырылды же ойнотулду. Адатта, бул жаңсоо учурдагы видеону же музыканы тындырат же ойнотот. Улантуу үчүн экранды оңго сүрүңүз.</string>
-  <string name="new_shortcut_gesture_stop_speech_text">SandFly\'ти убактылуу тындыруу үчүн 2 манжаңыз менен таптап коюңуз.</string>
-  <string name="new_shortcut_gesture_stop_speech_announcement">SandFly токтотулду. Адатта, бул SandFly учурда айтып жаткан сүйлөмдү токтотот. Улантуу үчүн экранды оңго сүрүңүз.</string>
+  <string name="new_shortcut_gesture_stop_speech_text">Karsa\'ти убактылуу тындыруу үчүн 2 манжаңыз менен таптап коюңуз.</string>
+  <string name="new_shortcut_gesture_stop_speech_announcement">Karsa токтотулду. Адатта, бул Karsa учурда айтып жаткан сүйлөмдү токтотот. Улантуу үчүн экранды оңго сүрүңүз.</string>
   <string name="new_shortcut_gesture_copy_text_text">Текстти көчүрүү үчүн 3 манжаңыз менен эки жолу таптап коюңуз.</string>
   <string name="new_shortcut_gesture_copy_text_announcement">Текст көчүрүлдү. Адатта бул сиз тандаган текстти көчүрөт. Улантуу үчүн экранды оңго сүрүңүз.</string>
   <string name="new_shortcut_gesture_paste_text_text">Текстти чаптоо үчүн 3 манжаңыз менен үч жолу таптап коюңуз.</string>
@@ -873,27 +873,27 @@
   <string name="new_shortcut_gesture_selection_mode_text">Текст тандоо режимин күйгүзүү же өчүрүү үчүн 2 манжаңыз менен үч жолу таптап, коё бербей басып туруңуз.</string>
   <string name="new_shortcut_gesture_selection_mode_on_announcement">Тандоо режими өчүк же күйүк. Адатта, киргизүү талаасында турганыңызда текстти тандоо режимин иштетет же токтотот. Улантуу үчүн экранды оңго сүрүңүз.</string>
   <string name="new_shortcut_gesture_reading_menu_text">Окууну башкаруу элементтерин колдонуу үчүн экранды 3 манжаңыз менен солго же оңго сүрүңүз. Ошондой эле, экранды 3 манжаңыз менен өйдө же ылдый сүрсөңүз болот.</string>
-  <string name="new_shortcut_gesture_note">Эскертүү: Айрым жаңсоолорду ыңгайлаштыргансыз, андыктан бул маалымат так эмес болушу мүмкүн. Жаңсоолордун тизмесин көрүү үчүн SandFly параметрлерине өтүңүз.</string>
-  <string name="welcome_to_android11_text">SandFly\'ти тезирээк жана оңоюраак колдонуу үчүн жаңы жаңсоолор кошулду.\n\nБул экранда жаңы жаңсоолорду байкап көрсөңүз болот. Бул маалыматты SandFly параметрлеринен каалаган убакта карап чыга аласыз.</string>
-  <string name="new_gesture_notification_title">SandFly\'теги жаңы жаңсоолор</string>
-  <string name="new_gesture_notification_content">SandFly\'ти жаңы жаңсоолор менен кантип тезирээк колдонуу керектигин билип алуу үчүн таптаңыз.</string>
+  <string name="new_shortcut_gesture_note">Эскертүү: Айрым жаңсоолорду ыңгайлаштыргансыз, андыктан бул маалымат так эмес болушу мүмкүн. Жаңсоолордун тизмесин көрүү үчүн Karsa параметрлерине өтүңүз.</string>
+  <string name="welcome_to_android11_text">Karsa\'ти тезирээк жана оңоюраак колдонуу үчүн жаңы жаңсоолор кошулду.\n\nБул экранда жаңы жаңсоолорду байкап көрсөңүз болот. Бул маалыматты Karsa параметрлеринен каалаган убакта карап чыга аласыз.</string>
+  <string name="new_gesture_notification_title">Karsa\'теги жаңы жаңсоолор</string>
+  <string name="new_gesture_notification_content">Karsa\'ти жаңы жаңсоолор менен кантип тезирээк колдонуу керектигин билип алуу үчүн таптаңыз.</string>
   <string name="dump_node_tree_description">Түйүн дарагы таржымалдарда көрсөтүлдү.</string>
   <string name="report_gesture_description">Бул жерде акыркы жаңсоолор көрсөтүлгөн. Туура эмес жаңсоолорду белгилеп, кайсы вариант туура болорун кабарлап коюңуз.</string>
-  <string name="update_welcome_talkback_16.1">SandFly\'тин бул жаңыртуусунда \"Экранды сүрөттөп берүү\" функциясы көбүрөөк тилде иштейт жана кызматты ыңгайлуу колдонуу үчүн анын сапаты жакшырды.\n\nБул өзгөртүүлөр тууралуу кийинки бир нече экранда көбүрөөк маалымат аласыз.\n\nБул маалыматты кийинчерээк SandFly параметрлери &gt; SandFly версиясындагы жаңы функциялардан көрсөңүз болот.</string>
-  <string name="update_welcome_talkback_16.1_tts">SandFly\'тин бул жаңыртуусунда \"Экранды сүрөттөп берүү\" функциясы көбүрөөк тилде иштейт жана кызматты ыңгайлуу колдонуу үчүн анын сапаты жакшырды.\n\nБул өзгөртүүлөр тууралуу кийинки бир нече экранда көбүрөөк маалымат аласыз.\n\nБул маалыматты кийинчерээк SandFly параметрлерине, андан соң SandFly версиясындагы жаңы функцияларга өтүп, көрсөңүз болот.</string>
+  <string name="update_welcome_talkback_16.1">Karsa\'тин бул жаңыртуусунда \"Экранды сүрөттөп берүү\" функциясы көбүрөөк тилде иштейт жана кызматты ыңгайлуу колдонуу үчүн анын сапаты жакшырды.\n\nБул өзгөртүүлөр тууралуу кийинки бир нече экранда көбүрөөк маалымат аласыз.\n\nБул маалыматты кийинчерээк Karsa параметрлери &gt; Karsa версиясындагы жаңы функциялардан көрсөңүз болот.</string>
+  <string name="update_welcome_talkback_16.1_tts">Karsa\'тин бул жаңыртуусунда \"Экранды сүрөттөп берүү\" функциясы көбүрөөк тилде иштейт жана кызматты ыңгайлуу колдонуу үчүн анын сапаты жакшырды.\n\nБул өзгөртүүлөр тууралуу кийинки бир нече экранда көбүрөөк маалымат аласыз.\n\nБул маалыматты кийинчерээк Karsa параметрлерине, андан соң Karsa версиясындагы жаңы функцияларга өтүп, көрсөңүз болот.</string>
   <string name="shortcut_for_dictation_title">Айтып терүү үчүн ыкчам баскыч</string>
   <string name="shortcut_for_dictation_content">Gboard\'ду колдонуп жатканда айтып терүүнү баштоо же токтотуу үчүн эки манжа менен эки жолу таптап койсоңуз болот.
 &lt;br&gt;
 &lt;br&gt;Google Play аркылуу &lt;a href=\"https://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin\"&gt;Gboard\'ду жаңыртканыңызды текшериңиз&lt;/a&gt;.</string>
   <string name="shortcut_for_dictation_content_without_google_play">Gboard экранда көрсөтүлсө, сиз мындан ары айтып киргизүүнү күйгүзүү үчүн эки манжа менен эки жолу таптап, ошол эле жаңсоо аркылуу кайра токтото аласыз.</string>
   <string name="announcing_text_formatting_title">Тексттин форматын айтуу</string>
-  <string name="announcing_text_formatting_header">SandFly функциясы жоон жана жантык арип же тексттин түсү сыяктуу форматтагы өзгөрүүлөрдү айтып бере алат. Баштоо үчүн:</string>
-  <string name="announcing_text_formatting_option1">Форматтоосу бар элементке өтүп, SandFly менюсун ачып, \"Тексттин форматын сүрөттөп берүү\" дегенди тандаңыз же</string>
+  <string name="announcing_text_formatting_header">Karsa функциясы жоон жана жантык арип же тексттин түсү сыяктуу форматтагы өзгөрүүлөрдү айтып бере алат. Баштоо үчүн:</string>
+  <string name="announcing_text_formatting_option1">Форматтоосу бар элементке өтүп, Karsa менюсун ачып, \"Тексттин форматын сүрөттөп берүү\" дегенди тандаңыз же</string>
   <string name="announcing_text_formatting_option2">Формат өзгөргөнүн айтууну күйгүзүп же өчүрө турган текстти форматтоо үчүн окууну башкаруу параметрин кошуңуз.</string>
   <string name="announcing_text_formatting_middle">Аны колдонууга даяр болгонуңузда, бул жердеги форматталган тексттин мисалын караңыз:</string>
   <string name="announcing_text_formatting_tail">Эгер форматталган тексттин кандайча айтыларын өзгөрткүңүз келсе, %1$s бөлүмүнө өтүңүз.</string>
-  <string name="text_formatting_options_settings_path">SandFly параметрлери &gt; Кепти дааналатуу &gt; Текстти форматтоо параметрлери</string>
-  <string name="text_formatting_options_settings_path_tts">SandFly параметрлери, андан соң Кепти дааналатуу жана Текстти форматтоо параметрлери</string>
+  <string name="text_formatting_options_settings_path">Karsa параметрлери &gt; Кепти дааналатуу &gt; Текстти форматтоо параметрлери</string>
+  <string name="text_formatting_options_settings_path_tts">Karsa параметрлери, андан соң Кепти дааналатуу жана Текстти форматтоо параметрлери</string>
   <string name="announcing_text_formatiing_sample">Бул текст &lt;b&gt;жоон&lt;/b&gt;, ишенимдүү көрүнөт
 &lt;br&gt;Ал эми мунун &lt;u&gt;алды сызылган&lt;/u&gt;, күбүр-шыбыр сөздөй&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Розалар кызыл&lt;/span&gt;, накта классика,
@@ -904,30 +904,30 @@
 &lt;br&gt;
 &lt;br&gt;Түстөр чачырап, кооз көрүнүш берет,
 &lt;br&gt;&lt;font color=\"#db372d\"&gt;Кыпкызылдан&lt;/font&gt; &lt;font color=\"#128937\"&gt;жашылдын&lt;/font&gt; жумшак термелүүсүнө чейин.</string>
-  <string name="update_welcome_talkback_16.2">SandFly\'тин бул жаңыртуусунда физикалык баскычтоптор үчүн жаңы \"Жакшыртылган баскычтардын айкалыш конфигурациясы\" киргизилди, текстти форматтоо жөнүндө кулактандыруулар колдоого алынды жана параметрлердин жайгашуусу кайра иштелип чыкты. Ошондой эле SandFly\'ти колдонууну жеңилдеткен башка жакшыртуулар да бар.\n\nБул өзгөртүүлөр тууралуу кеңири маалыматты кийинки экрандарда аласыз.\n\nБул маалыматты кийинчерээк SandFly параметрлери &gt; SandFly версиясындагы жаңы функциялар бөлүмүнөн карап чыга аласыз.</string>
-  <string name="update_welcome_talkback_16.2_tts">SandFly\'тин бул жаңыртуусунда физикалык баскычтоптор үчүн жаңы \"Жакшыртылган баскычтардын айкалыш конфигурациясы\", текстти форматтоо жөнүндө кулактандырууларды колдоо жана параметрлердин кайра иштелип чыккан жайгашуусу, ошондой эле SandFly\'ти колдонууну жеңилдеткен башка жакшыртуулар сунушталат.\n\nБул өзгөрүүлөр тууралуу кеңири маалыматты кийинки экрандарда аласыз.\n\nБул маалыматты кийинчерээк SandFly параметрлерине өтүп, SandFly версиясындагы жаңы функциялар бөлүмүнөн карап чыга аласыз.</string>
+  <string name="update_welcome_talkback_16.2">Karsa\'тин бул жаңыртуусунда физикалык баскычтоптор үчүн жаңы \"Жакшыртылган баскычтардын айкалыш конфигурациясы\" киргизилди, текстти форматтоо жөнүндө кулактандыруулар колдоого алынды жана параметрлердин жайгашуусу кайра иштелип чыкты. Ошондой эле Karsa\'ти колдонууну жеңилдеткен башка жакшыртуулар да бар.\n\nБул өзгөртүүлөр тууралуу кеңири маалыматты кийинки экрандарда аласыз.\n\nБул маалыматты кийинчерээк Karsa параметрлери &gt; Karsa версиясындагы жаңы функциялар бөлүмүнөн карап чыга аласыз.</string>
+  <string name="update_welcome_talkback_16.2_tts">Karsa\'тин бул жаңыртуусунда физикалык баскычтоптор үчүн жаңы \"Жакшыртылган баскычтардын айкалыш конфигурациясы\", текстти форматтоо жөнүндө кулактандырууларды колдоо жана параметрлердин кайра иштелип чыккан жайгашуусу, ошондой эле Karsa\'ти колдонууну жеңилдеткен башка жакшыртуулар сунушталат.\n\nБул өзгөрүүлөр тууралуу кеңири маалыматты кийинки экрандарда аласыз.\n\nБул маалыматты кийинчерээк Karsa параметрлерине өтүп, Karsa версиясындагы жаңы функциялар бөлүмүнөн карап чыга аласыз.</string>
   <string name="new_settings_layout_title">Параметрлердин жаңы калыбы</string>
   <string name="new_settings_layout_text">Функцияларды оңой табуу үчүн параметрлердин топтору жаңыртылды. Баскычтоптун параметрлери сыяктуу жаңы параметрлердин категориялары да жеткиликтүү.</string>
   <string name="split_tap_everywhere_title">Бардык жерде эки манжа менен териңиз</string>
   <string name="split_tap_everywhere_text">Эми элементтерди иштетүү үчүн эки манжа менен тере аласыз. Баскычтоптон тышкары жерлерде да иштейт. Аны колдонуу үчүн экранды бир манжаңыз менен жылдырып, андан кийин манжаңызды көтөрбөстөн, учурда тандалган нерсени иштетүү үчүн экранды башка манжаңыз менен таптаңыз.</string>
   <string name="keyboard_enhanced_keymap_title">Баскычтоп: Жакшыртылган баскычтардын айкалыш конфигурациясы</string>
-  <string name="keyboard_enhanced_keymap_text">SandFly азыр физикалык баскычтоптор үчүн ар кандай жаңы буйруктарды жана жарлыктарды камтыган \"Жакшыртылган баскыч картасы\" бар. Бул өркүндөтүүгө физикалык клавиатурага таянган SandFly колдонуучулары үчүн натыйжалуураак веб навигациясы, навигацияны жана өз ара аракеттенүү үчүн \"карап чыгуу режими\" камтылган. <xliff:g id="settings_path">%1$s</xliff:g> ичинде \"Жакшыртылган баскыч картасына\" которула аласыз.\n\nЭгер сиз Брайль дисплейин колдонсоңуз, Брайль дисплейиңизден түз мазмунду кыдыруу үчүн жаңы серептөө режиминин жарлыктарын да колдоно аласыз. Кээ бир Брайл дисплей жарлыктары бул өзгөртүүгө ылайыкташтырылган. Брайл дисплейинин жарлыктарынын тизмесин <xliff:g id="braille_display_settings_path">%2$s</xliff:g> ичинде көрө аласыз.</string>
-  <string name="keyboard_shortcuts_link">SandFly параметрлери &gt; Ыкчам баскычтар</string>
-  <string name="keyboard_shortcuts_link_tts">SandFly параметрлери, андан соң Ыкчам баскычтар</string>
+  <string name="keyboard_enhanced_keymap_text">Karsa азыр физикалык баскычтоптор үчүн ар кандай жаңы буйруктарды жана жарлыктарды камтыган \"Жакшыртылган баскыч картасы\" бар. Бул өркүндөтүүгө физикалык клавиатурага таянган Karsa колдонуучулары үчүн натыйжалуураак веб навигациясы, навигацияны жана өз ара аракеттенүү үчүн \"карап чыгуу режими\" камтылган. <xliff:g id="settings_path">%1$s</xliff:g> ичинде \"Жакшыртылган баскыч картасына\" которула аласыз.\n\nЭгер сиз Брайль дисплейин колдонсоңуз, Брайль дисплейиңизден түз мазмунду кыдыруу үчүн жаңы серептөө режиминин жарлыктарын да колдоно аласыз. Кээ бир Брайл дисплей жарлыктары бул өзгөртүүгө ылайыкташтырылган. Брайл дисплейинин жарлыктарынын тизмесин <xliff:g id="braille_display_settings_path">%2$s</xliff:g> ичинде көрө аласыз.</string>
+  <string name="keyboard_shortcuts_link">Karsa параметрлери &gt; Ыкчам баскычтар</string>
+  <string name="keyboard_shortcuts_link_tts">Karsa параметрлери, андан соң Ыкчам баскычтар</string>
   <string name="braille_display_settings_link">Брайль дисплейинин параметрлери</string>
   <string name="keyboard_smart_browse_mode_title">Баскычтоп: Акылдуу кароо режими</string>
-  <string name="keyboard_smart_browse_mode_text">SandFly\'тин акылдуу кароо режими Интернетти карап жатканда физикалык баскычтоп менен терүүгө жардам берүү үчүн түзөтүү талаасындагы кароо режимин өчүрөт. Андан кийин Интернетте түзөтүлбөгөн талаага өткөндө, ал кайра күйөт, ошондо үзгүлтүксүз серептей берсеңиз болот. \"Акылдуу кароо режимин\" <xliff:g id="settings_path">%1$s</xliff:g> бөлүмүнөн күйгүзүп же өчүрө аласыз.</string>
+  <string name="keyboard_smart_browse_mode_text">Karsa\'тин акылдуу кароо режими Интернетти карап жатканда физикалык баскычтоп менен терүүгө жардам берүү үчүн түзөтүү талаасындагы кароо режимин өчүрөт. Андан кийин Интернетте түзөтүлбөгөн талаага өткөндө, ал кайра күйөт, ошондо үзгүлтүксүз серептей берсеңиз болот. \"Акылдуу кароо режимин\" <xliff:g id="settings_path">%1$s</xliff:g> бөлүмүнөн күйгүзүп же өчүрө аласыз.</string>
   <string name="keyboard_tutorial_title">Баскычтоп боюнча үйрөткүч</string>
-  <string name="keyboard_tutorial_text">Эми SandFly\'те физикалык баскычтопту колдонуп жатканда Жакшыртылган баскычтардын айкалыш конфигурациясы үчүн ыкчам баскычтарды жана буйруктарды үйрөнүүгө жардам берген Баскычтоп боюнча үйрөткүч бар. Үйрөткүчкө кирүү үчүн төмөнкүгө өтүңүз: <xliff:g id="settings_path">%1$s</xliff:g>.</string>
+  <string name="keyboard_tutorial_text">Эми Karsa\'те физикалык баскычтопту колдонуп жатканда Жакшыртылган баскычтардын айкалыш конфигурациясы үчүн ыкчам баскычтарды жана буйруктарды үйрөнүүгө жардам берген Баскычтоп боюнча үйрөткүч бар. Үйрөткүчкө кирүү үчүн төмөнкүгө өтүңүз: <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">Үйрөткүч</string>
-  <string name="welcome_to_talkback_title">SandFly кызматына кош келиңиз!</string>
-  <string name="talkback_is_on">SandFly күйүк</string>
-  <string name="talkback_turn_off_description">SandFly экраныңыздагы нерселерди үн чыгарып окуп, түзмөгүңүздөгү өтүү ыкмаңызды өзгөртөт. Аны өчүрүү үчүн “SandFly функциясын өчүрүү” дегенди 2 жолу басыңыз.</string>
-  <string name="turn_off_talkback">SandFly өчүрүү</string>
+  <string name="welcome_to_talkback_title">Karsa кызматына кош келиңиз!</string>
+  <string name="talkback_is_on">Karsa күйүк</string>
+  <string name="talkback_turn_off_description">Karsa экраныңыздагы нерселерди үн чыгарып окуп, түзмөгүңүздөгү өтүү ыкмаңызды өзгөртөт. Аны өчүрүү үчүн “Karsa функциясын өчүрүү” дегенди 2 жолу басыңыз.</string>
+  <string name="turn_off_talkback">Karsa өчүрүү</string>
   <string name="tap_again_to_turn_off">Өчүрүү үчүн кайра таптап коюңуз</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly экраныңыздагы нерселерди үн чыгарып окуп, түзмөгүңүздөгү өтүү ыкмаңызды өзгөртөт. Аны өчүрүү үчүн \"SandFly\'ти өчүрүү\" дегенди тандап же аны 2 жолу таптаңыз.</string>
-  <string name="welcome_to_talkback_text">SandFly экрандагы текстти окуп бергендиктен, түзмөгүңүздү экранын карабай колдоносуз. Бул функция көздөрү начар көргөн адамдарга арналган. \n\nЭгер үн баскычтарыңыздын жардамы менен SandFly\'ти тез күйгүзүп же өчүргүңүз келсе, SandFly параметрлеринен &gt; SandFly ыкчам баскычын тууралап алсаңыз болот.\n\nSandFly күйгүзүлсө, экрандагы тандалган элемент үн чыгарылып окулат.\n\nЭкранды оңго сүрсөңүз кийинки элемент, ал эми солго сүрсөңүз мурунку элемент окулат.\n\nКийинки баскычты табуу үчүн азыр оңго сүрүңүз.</string>
-  <string name="welcome_to_talkback_text_tts">SandFly экрандагы текстти окуп бергендиктен, түзмөгүңүздү экранын карабай колдоносуз. Бул функция көздөрү начар көргөн адамдарга арналган. \n\nЭгер үн баскычтарыңыздын жардамы менен SandFly\'ти тез күйгүзүп же өчүргүңүз келсе, SandFly параметрлериндеги \"SandFly ыкчам баскычы\" бөлүмүнө өтүп, ыкчам баскычты тууралап алсаңыз болот.\n\nSandFly күйгүзүлсө, экрандагы тандалган элемент үн чыгарылып окулат.\n\nЭкранды оңго сүргөндө кийинки элемент, ал эми солго сүргөндө мурунку элемент окулат.\n\nКийинки баскычты табуу үчүн оңго сүрүңүз.</string>
+  <string name="talkback_turn_off_description_pointer_and_touch">Karsa экраныңыздагы нерселерди үн чыгарып окуп, түзмөгүңүздөгү өтүү ыкмаңызды өзгөртөт. Аны өчүрүү үчүн \"Karsa\'ти өчүрүү\" дегенди тандап же аны 2 жолу таптаңыз.</string>
+  <string name="welcome_to_talkback_text">Karsa экрандагы текстти окуп бергендиктен, түзмөгүңүздү экранын карабай колдоносуз. Бул функция көздөрү начар көргөн адамдарга арналган. \n\nЭгер үн баскычтарыңыздын жардамы менен Karsa\'ти тез күйгүзүп же өчүргүңүз келсе, Karsa параметрлеринен &gt; Karsa ыкчам баскычын тууралап алсаңыз болот.\n\nKarsa күйгүзүлсө, экрандагы тандалган элемент үн чыгарылып окулат.\n\nЭкранды оңго сүрсөңүз кийинки элемент, ал эми солго сүрсөңүз мурунку элемент окулат.\n\nКийинки баскычты табуу үчүн азыр оңго сүрүңүз.</string>
+  <string name="welcome_to_talkback_text_tts">Karsa экрандагы текстти окуп бергендиктен, түзмөгүңүздү экранын карабай колдоносуз. Бул функция көздөрү начар көргөн адамдарга арналган. \n\nЭгер үн баскычтарыңыздын жардамы менен Karsa\'ти тез күйгүзүп же өчүргүңүз келсе, Karsa параметрлериндеги \"Karsa ыкчам баскычы\" бөлүмүнө өтүп, ыкчам баскычты тууралап алсаңыз болот.\n\nKarsa күйгүзүлсө, экрандагы тандалган элемент үн чыгарылып окулат.\n\nЭкранды оңго сүргөндө кийинки элемент, ал эми солго сүргөндө мурунку элемент окулат.\n\nКийинки баскычты табуу үчүн оңго сүрүңүз.</string>
   <string name="welcome_to_talkback_page_idle_announcement">Кийинки баскычты табуу үчүн оңго сүрүңүз</string>
   <string name="explore_by_touch_title">Изилдөө үчүн манжаңыз менен экранды сүрүңүз</string>
   <string name="explore_by_touch_text">Керектүү нерсеге өтүү үчүн аны тапканга чейин экранды манжаңыз менен жай сүрүңүз.\n\nЭкранга тийип, \"Кийинки\" деген баскычты тандамайынча төмөнкү сол бурчка жылыңыз.</string>
@@ -936,7 +936,7 @@
   <string name="scrolling_item_text">2 манжаңыз менен экранды өйдө же ылдый cүрүп, баракты сыдырып көрүңүз</string>
   <string name="scrolling_text_completed">Азаматсыз! Экрандын ылдый жагына чейин сыдырдыңыз.\n\n\"Кийинки\" баскычын табуу үчүн солго сүрүңүз.</string>
   <string name="system_gestures_title">Тутум жаңсоолоруна 1 манжа кошуңуз</string>
-  <string name="system_gestures_text">SandFly\'ти колдонуп жатканда 1 манжанын ордуна 2 манжаңыз менен ылдыйдан өйдө сүрүп, башкы экранга өтө аласыз.\n\nБул жаңсоолорду үйрөткүчтүн аягына чыккандан кийин жасап көрүңүз.</string>
+  <string name="system_gestures_text">Karsa\'ти колдонуп жатканда 1 манжанын ордуна 2 манжаңыз менен ылдыйдан өйдө сүрүп, башкы экранга өтө аласыз.\n\nБул жаңсоолорду үйрөткүчтүн аягына чыккандан кийин жасап көрүңүз.</string>
   <string name="system_gestures_home_text">Башкы экранга өтүү үчүн экранды ылдыйдан жогору карай 2 манжа менен сүрүңүз.</string>
   <string name="system_gestures_overview_screen_text">Акыркы колдонмолорду көрүү үчүн экранды 2 манжаңыз менен ылдый жагынан өйдө карай сүрүп, коё бербей басып туруңуз. Андан соң коё бериңиз. Жалпы маалымат экранына өтөсүз.</string>
   <string name="system_gestures_back_text">Артка кайтуу үчүн экранды 2 манжаңыз менен сол же оң кырынан ортосуна сүрүңүз.</string>
@@ -944,18 +944,18 @@
   <string name="system_gestures_open_notifications_text_for_3_button_navigation">Билдирмелерди ачуу үчүн экранды 2 манжаңыз менен өйдө жагынан ылдый карай сүрүңүз. Андан соң, билдирмелерди жабуу үчүн экранды 2 манжаңыз менен өйдө сүрүп коюңуз.\n\nАны азыр аткарып көрүңүз.</string>
   <string name="system_gestures_accessibility_shortcut_text">Атайын мүмкүнчүлүктөр ыкчам баскычын ачуу үчүн экранды 3 манжаңыз менен ылдый жагынан өйдө сүрүңүз.</string>
   <string name="adjusting_volume_title">Үндү катуулатуу/акырындатуу</string>
-  <string name="adjusting_volume_head">Атайын мүмкүнчүлүктөргө арналган SandFly кебинин үнүнүн катуулугу мультимедиянын үнүнө байланышпайт.\n\nSandFly кебинин үнүн катуулатуу үчүн:</string>
+  <string name="adjusting_volume_head">Атайын мүмкүнчүлүктөргө арналган Karsa кебинин үнүнүн катуулугу мультимедиянын үнүнө байланышпайт.\n\nKarsa кебинин үнүн катуулатуу үчүн:</string>
   <string name="adjusting_volume_first_instruction">Экранда 1 манжаңызды кармап туруңуз</string>
   <string name="adjusting_volume_second_instruction">Кармап туруп, түзмөгүңүздүн капталындагы үнүн катуулатуу же үнүн акырындатуу баскычын басыңыз</string>
   <string name="adjusting_volume_tail">Атайын мүмкүнчүлүктөрдүн үнүн бир нече секунддан кийин угасыз.\n\nАтайын мүмкүнчүлүктөрдүн үнүн азыр тууралап көрүңүз.</string>
   <string name="menus_title">Менюларды жана башкаруу элементтерин колдонуңуз</string>
-  <string name="menus_talkback_menu_text">SandFly менюсунда эң көп колдонулган параметрлер менен башкаруу элементтери камтылган.\n\nSandFly менюсун ачуу үчүн экранды 3 манжаңыз менен таптап коюңуз.</string>
-  <string name="menus_talkback_menu_text_pre_r">SandFly менюсунда эң көп колдонулган параметрлер менен башкаруу элементтери камтылган.\n\nSandFly менюсун ачуу үчүн экранды ылдый жана оңго сүрүңүз.</string>
-  <string name="menus_selector_text">Жаңсоолор менен параметрлерди ыкчам өзгөртөсүз. Мисалы, символдор боюнча окуу режиминен сөздөр боюнча окуу режимине которулуп же SandFly\'тин кеп ылдамдыгын өзгөртө аласыз.\n\nОкууну башкарган элементтерди тез өзгөртүү үчүн экранды 3 манжаңыз менен солго же оңго сүрүңүз.\n\nSandFly параметрлерине кийинчерээк кирип, SandFly менюсу менен окууну башкаруу элементтерин өзгөртүп алсаңыз болот.</string>
-  <string name="menus_selector_text_pre_r">Жаңсоолор менен параметрлерди ыкчам өзгөртөсүз. Мисалы, символдор боюнча окуу режиминен сөздөр боюнча окуу режимине которулуп же SandFly\'тин кеп ылдамдыгын өзгөртө аласыз.\n\nОкууну башкарган элементти ыкчам өзгөртүү үчүн алгач ылдый, анан өйдө сүрүп коюңуз.\n\nSandFly параметрлерине кийинчерээк кирип, SandFly менюсу менен окууну башкаруу элементтерин өзгөртүп алсаңыз болот.</string>
+  <string name="menus_talkback_menu_text">Karsa менюсунда эң көп колдонулган параметрлер менен башкаруу элементтери камтылган.\n\nKarsa менюсун ачуу үчүн экранды 3 манжаңыз менен таптап коюңуз.</string>
+  <string name="menus_talkback_menu_text_pre_r">Karsa менюсунда эң көп колдонулган параметрлер менен башкаруу элементтери камтылган.\n\nKarsa менюсун ачуу үчүн экранды ылдый жана оңго сүрүңүз.</string>
+  <string name="menus_selector_text">Жаңсоолор менен параметрлерди ыкчам өзгөртөсүз. Мисалы, символдор боюнча окуу режиминен сөздөр боюнча окуу режимине которулуп же Karsa\'тин кеп ылдамдыгын өзгөртө аласыз.\n\nОкууну башкарган элементтерди тез өзгөртүү үчүн экранды 3 манжаңыз менен солго же оңго сүрүңүз.\n\nKarsa параметрлерине кийинчерээк кирип, Karsa менюсу менен окууну башкаруу элементтерин өзгөртүп алсаңыз болот.</string>
+  <string name="menus_selector_text_pre_r">Жаңсоолор менен параметрлерди ыкчам өзгөртөсүз. Мисалы, символдор боюнча окуу режиминен сөздөр боюнча окуу режимине которулуп же Karsa\'тин кеп ылдамдыгын өзгөртө аласыз.\n\nОкууну башкарган элементти ыкчам өзгөртүү үчүн алгач ылдый, анан өйдө сүрүп коюңуз.\n\nKarsa параметрлерине кийинчерээк кирип, Karsa менюсу менен окууну башкаруу элементтерин өзгөртүп алсаңыз болот.</string>
   <string name="all_set_title">Бүттү!</string>
-  <string name="all_set_text">SandFly кызматын колдоно берсеңиз болот.\n\nБашка темалар менен таанышууну улантып же бул маалыматты каалаган убакта SandFly параметрлеринен карап чыксаңыз болот.</string>
-  <string name="talkback_tutorial_text">Тема тандоо үчүн экранды оңго сүрүңүз. Алгач SandFly\'ти күйгүзүп алыңыз.</string>
+  <string name="all_set_text">Karsa кызматын колдоно берсеңиз болот.\n\nБашка темалар менен таанышууну улантып же бул маалыматты каалаган убакта Karsa параметрлеринен карап чыксаңыз болот.</string>
+  <string name="talkback_tutorial_text">Тема тандоо үчүн экранды оңго сүрүңүз. Алгач Karsa\'ти күйгүзүп алыңыз.</string>
   <string name="basic_navigation_link_text">Чабытоо негиздери</string>
   <string name="basic_navigation_link_subtext">Бир нерседен экинчисине өтүү, сыдыруу, меню менен иштөө жана башка көптөгөн нерселер</string>
   <string name="text_editing_link_text">Текстти түзөтүү</string>
@@ -965,14 +965,14 @@
   <string name="image_description_link_text">Сүрөттүн түшүндүрмөсү</string>
   <string name="image_description_link_subtext">Сүрөттөрдүн түшүндүрмөлөрүн алып көрүү</string>
   <string name="voice_commands_link_text">Үн буйруктары</string>
-  <string name="voice_commands_link_subtext">SandFly функциясын оозеки башкарасыз</string>
+  <string name="voice_commands_link_subtext">Karsa функциясын оозеки башкарасыз</string>
   <string name="screen_search_link_text">Экрандан табуу</string>
   <string name="screen_search_link_subtext">Экрандагы нерселерди издөө</string>
   <string name="additional_tips_link_text">Күнүмдүк иштер</string>
   <string name="additional_tips_link_subtext">Чалганды, билдирүү жөнөткөндү жана башкаларды үйрөнүү</string>
   <string name="practice_gestures_link_text">Жаңсоолорду үйрөнүү</string>
   <string name="practice_gestures_link_subtext">Жаңсоолор менен таанышып, аларды колдонгонду үйрөнүңүз</string>
-  <string name="choose_tutorial_title">SandFly менен кантип аракеттешкиңиз келерин тандаңыз</string>
+  <string name="choose_tutorial_title">Karsa менен кантип аракеттешкиңиз келерин тандаңыз</string>
   <string name="touch_tutorial_button">Тийүү боюнча үйрөткүч</string>
   <string name="keyboard_tutorial_button">Баскычтоп боюнча үйрөткүч</string>
   <string name="using_text_boxes_title">Текст саптарын колдонуу</string>
@@ -982,23 +982,23 @@
   <string name="typing_text_title">Текст терүү</string>
   <string name="basic_typing_text_text">Текст жазылуучу жерге өткөндө баскычтоп экрандын ылдый жагында ачылат.</string>
   <string name="typing_text_text">Баскычтопту манжаңыз менен сүрүп, керектүү тамга угулганда манжаңызды алыңыз.\n\nТөмөнкү текст кутучасын иштетип, аты-жөнүңүздү жазып көрүңүз.</string>
-  <string name="typing_text_with_braille_keyboard_text">Брайль баскычтобу менен да терсеңиз болот. SandFly параметрлеринен издеңиз.</string>
+  <string name="typing_text_with_braille_keyboard_text">Брайль баскычтобу менен да терсеңиз болот. Karsa параметрлеринен издеңиз.</string>
   <string name="other_ways_to_type_title">Терүүнүн башка жолдору</string>
-  <string name="other_ways_to_type_text">SandFly\'те терүүнүн башка жолдору да бар. Мисалы, тамганы терүү үчүн аны эки жолу бассаңыз болот.</string>
-  <string name="basic_other_ways_to_type_text">SandFly’да терүүнүн башка жолдору да бар. Мисалы, тамганы эки жолу таптап киргизсеңиз болот. Муну кийин SandFly параметрлери &gt; Экрандагы баскычтоп &gt; Терүү ыкмасы бөлүмүнөн өзгөртө аласыз.</string>
-  <string name="basic_other_ways_to_type_text_tts">SandFly’да терүүнүн башка жолдору да бар. Мисалы, тамганы эки жолу таптап киргизсеңиз болот. Муну кийин SandFly параметрлери, андан кийин Экрандагы баскычтоп, андан кийин Терүү ыкмасы бөлүмүнөн өзгөртө аласыз.</string>
+  <string name="other_ways_to_type_text">Karsa\'те терүүнүн башка жолдору да бар. Мисалы, тамганы терүү үчүн аны эки жолу бассаңыз болот.</string>
+  <string name="basic_other_ways_to_type_text">Karsa’да терүүнүн башка жолдору да бар. Мисалы, тамганы эки жолу таптап киргизсеңиз болот. Муну кийин Karsa параметрлери &gt; Экрандагы баскычтоп &gt; Терүү ыкмасы бөлүмүнөн өзгөртө аласыз.</string>
+  <string name="basic_other_ways_to_type_text_tts">Karsa’да терүүнүн башка жолдору да бар. Мисалы, тамганы эки жолу таптап киргизсеңиз болот. Муну кийин Karsa параметрлери, андан кийин Экрандагы баскычтоп, андан кийин Терүү ыкмасы бөлүмүнөн өзгөртө аласыз.</string>
   <string name="change_typing_preference_text">Терүү жолун өзгөртүү</string>
   <string name="moving_cursor_title">Курсорду жылдыруу</string>
   <string name="moving_cursor_text">Текст кутучасын иштеткенден кийин бир тамгадан экинчисине өтүү үчүн экранды өйдө же ылдый сүрүңүз.\n\nТөмөнкү текст кутучасында машыгып көрүңүз.</string>
-  <string name="edit_box_text">SandFly кызматына кош келиңиз!</string>
+  <string name="edit_box_text">Karsa кызматына кош келиңиз!</string>
   <string name="selecting_text_title">Текст тандоо</string>
   <string name="selecting_text_text">Текст кутучасындагы текстти тандоо үчүн керектүү тексттин башына курсорду жылдырыңыз.\n\nТандап баштоо үчүн 2 манжаңыз менен эки жолу басып, коё бербей туруңуз. Андан соң курсорду тексттин аягына жылдырыңыз. Тандоо режиминен чыгуу үчүн 2 манжаңыз менен эки жолу басып, коё бербей туруңуз.\n\nТөмөнкү текст кутучасынан \"Кош келиңиз\" деген сөздү тандап көрүңүз.</string>
-  <string name="selecting_text_text_pre_r">Текст кутусундагы текстти тандоо үчүн керектүү тексттин башына курсорду жылдырыңыз.\n\nSandFly менюсун ачуу үчүн экранды ылдый, анан оңго сүрүңүз. Аракеттерди эки жолу басып, тандоо режимине кириңиз. Андан соң курсорду тексттин аягына жылдырыңыз.\n\nSandFly менюсун кайра ачып, аракеттерди эки жолу басып, тандоо режиминен чыгыңыз.\n\nТөмөнкү текст кутусунан \"Кош келиңиз\" деген сөздү тандап көрүңүз.</string>
+  <string name="selecting_text_text_pre_r">Текст кутусундагы текстти тандоо үчүн керектүү тексттин башына курсорду жылдырыңыз.\n\nKarsa менюсун ачуу үчүн экранды ылдый, анан оңго сүрүңүз. Аракеттерди эки жолу басып, тандоо режимине кириңиз. Андан соң курсорду тексттин аягына жылдырыңыз.\n\nKarsa менюсун кайра ачып, аракеттерди эки жолу басып, тандоо режиминен чыгыңыз.\n\nТөмөнкү текст кутусунан \"Кош келиңиз\" деген сөздү тандап көрүңүз.</string>
   <string name="copy_cut_paste_title">Көчүрүү, кесүү жана чаптоо</string>
   <string name="copy_text">Текстти тандагандан кийин, аны 3 манжаңыз менен эки жолу басып, көчүрүңүз.\n\nТөмөндөгү текст кутучасындагы сөздү көчүрүп көрүңүз.</string>
   <string name="cut_paste_text">Текстти кесүү үчүн 3 манжаңыз менен үч жолу таптап, коё бербей басып туруңуз.\n\nТекстти чаптоо үчүн 3 манжаңыз менен үч жолу басыңыз.\n\nКөчүрүлгөн сөздү төмөнкү текст кутучасына коюп көрүңүз.</string>
-  <string name="copy_text_pre_r">Текстти көчүргөндөн кийин аны SandFly менюсуна чаптай аласыз. SandFly менюсун ачуу үчүн экранды ылдый, анан оңго сүрүңүз. Аракеттерди эки жолу басып, көчүрүңүз.\n\nТөмөнкү кутучадагы сөздү көчүрүп көрүңүз.</string>
-  <string name="cut_paste_text_pre_r">Текстти кесүү же чаптоо үчүн SandFly менюсун ачып, аракеттерди эки жолу басыңыз.\n\nКөчүрүлгөн сөздү төмөнкү текст кутучасына коюп көрүңүз.</string>
+  <string name="copy_text_pre_r">Текстти көчүргөндөн кийин аны Karsa менюсуна чаптай аласыз. Karsa менюсун ачуу үчүн экранды ылдый, анан оңго сүрүңүз. Аракеттерди эки жолу басып, көчүрүңүз.\n\nТөмөнкү кутучадагы сөздү көчүрүп көрүңүз.</string>
+  <string name="cut_paste_text_pre_r">Текстти кесүү же чаптоо үчүн Karsa менюсун ачып, аракеттерди эки жолу басыңыз.\n\nКөчүрүлгөн сөздү төмөнкү текст кутучасына коюп көрүңүз.</string>
   <string name="edit_box_hint_paste_text">Текстти бул жерге чаптаңыз</string>
   <string name="typo_correction_title">Түзөтүү</string>
   <string name="typo_correction_text">Пруфридинг функциясы аркылуу текст кутусундагы орфографиялык же грамматикалык каталарды текшере аласыз.\n\nАны колдонуп көрүү үчүн орфографиялык каталар бар төмөнкү текст кутусуна өтүңүз. Андан соң \"Пруфридингди\" тапканга чейин 3 манжаңыз менен оңго сүрүңүз.</string>
@@ -1041,9 +1041,9 @@
   <string name="container_item_subtext_pre_r">Кийинки контейнерге өтүү үчүн ылдый сүрүңүз</string>
   <string name="container_item_exit_subtext_pre_r">Бул контейнерден чыгуу үчүн ылдый сүрүңүз</string>
   <string name="voice_commands_title">Үн буйруктары</string>
-  <string name="voice_commands_text">Убакытты үнөмдөгүңүз келсе, SandFly\'ти оозеки башкара аласыз.\n\nМисалы, үн буйруктары аркылуу чабыттоону тууралап, кийинки аталышка өтүп, текстти көчүрмөлөй аласыз.\n\nЭкранды оңго, андан кийин өйдө сүрүп көрүңүз.</string>
+  <string name="voice_commands_text">Убакытты үнөмдөгүңүз келсе, Karsa\'ти оозеки башкара аласыз.\n\nМисалы, үн буйруктары аркылуу чабыттоону тууралап, кийинки аталышка өтүп, текстти көчүрмөлөй аласыз.\n\nЭкранды оңго, андан кийин өйдө сүрүп көрүңүз.</string>
   <string name="using_screen_search_title">Экранда издөө функциясын колдонуу</string>
-  <string name="using_screen_search_text">Экранда издөө функциясы аркылуу экрандан керектүү нерселерди издей аласыз.\n\nАны колдонуп көрүү үчүн 3 манжаңыз менен таптап туруп SandFly менюсун ачып, менюдан \"экранда издөө\" дегенди табыңыз. Экрандан нерселерди издөө үчүн аларда камтылган ачкыч сөздү (мисалы, \"кийинки\") териңиз.\n\n\"Кийинки\" сөзү боюнча Кийинки баскычын таба аласыз.</string>
+  <string name="using_screen_search_text">Экранда издөө функциясы аркылуу экрандан керектүү нерселерди издей аласыз.\n\nАны колдонуп көрүү үчүн 3 манжаңыз менен таптап туруп Karsa менюсун ачып, менюдан \"экранда издөө\" дегенди табыңыз. Экрандан нерселерди издөө үчүн аларда камтылган ачкыч сөздү (мисалы, \"кийинки\") териңиз.\n\n\"Кийинки\" сөзү боюнча Кийинки баскычын таба аласыз.</string>
   <string name="screen_search_navigation_title">Экранда издөө менен элементтерге өтүңүз</string>
   <string name="screen_search_navigation_text">Табылган нерсени тандагандан кийин экранда издөө функциясы аркылуу табылган нерселердин арасында тез которула аласыз.\n\nАл үчүн экранды 3 манжаңыз менен солго же оңго сүрүп, окууну башкаруу параметрлерин колдонуңуз. Андан соң \"экранда издөө\" деп аталган элементти табыңыз.\n\nЭми аны колдонуп көрүңүз. Төмөндө \"аракет\" сөзүн камтыган 3 баскыч бар. Экранда издөө аркылуу \"аракет\" сөзүн издеп, ал баскычтардын арасында которулуңуз.</string>
   <string name="screen_search_action_button_1_text">1-аракет</string>
@@ -1064,40 +1064,40 @@
   <string name="lookout_text">Lookout камераңызды колдонуп, айланаңыздагы объекттер, сүрөттөр жана текст тууралуу маалымат алат.  Анын жардамы менен белгилерди окуп, почтаны иреттеп жана башка нерселерди жасай аласыз.</string>
   <string name="lookout_tips">Lookout сиз аткарууга аракет кылып жаткан ишке жараша бир нече режимге ээ. Мисалы, текстти скандоо үчүн документтер режимин тандаңыз.</string>
   <string name="checking_notifications_title">Билдирмелер текшерилүүдө</string>
-  <string name="checking_notifications_text_head">SandFly жаңы билдирме келгенде кабарлап турат.</string>
+  <string name="checking_notifications_text_head">Karsa жаңы билдирме келгенде кабарлап турат.</string>
   <string name="checking_notifications_step_one">Билдирмени көрүү үчүн алгач 4 манжаңыз менен ылдый сүрүңүз.</string>
   <string name="checking_notifications_step_two">Андан кийин билдирмедеги элементтерге өтүү үчүн солго же оңго сүрүңүз.</string>
   <string name="checking_notifications_text_tail">Параметрлер &gt; Билдирмелер бөлүмүнө өтүп, кайсы колдонмолордо билдирмелер күйгүзүлгөнүн текшере аласыз.</string>
   <string name="checking_notifications_text_tail_tts">Параметрлер, андан соң Билдирмелер бөлүмүнө өтүп, кайсы колдонмолордо билдирмелер күйгүзүлгөнүн текшере аласыз.</string>
   <string name="checking_notifications_tips">Билдирмелердин таржымалын көрүү үчүн 2 манжаңыз менен экрандын жогору жагынан төмөн карай сүрүңүз</string>
   <string name="image_description_playground_title">Сүрөттөрдүн түшүндүрмөлөрүн алып көрүү</string>
-  <string name="image_description_playground_content_one">Сүрөттү басып, SandFly менюсун ачып, \"Сүрөт тууралуу учкай маалымат\" параметрин тандаңыз.\n\nТөмөндө сүрөт берилди. Анын түшүндүрмөсүн угуп көрүңүз.</string>
-    <string name="image_description_playground_content_two">Сүрөттөрдү сүрөттөө жөндөөлөрүн каалаган убакта SandFly параметрлери &gt; Сүрөт жана экран сүрөттөмөлөрү бөлүмүнөн өзгөртө аласыз.</string>
-    <string name="image_description_playground_content_two_tts">Сүрөттөрдү сүрөттөө жөндөөлөрүн каалаган убакта SandFly параметрлеринен, андан кийин Сүрөт жана экран сүрөттөмөлөрү бөлүмүнөн өзгөртө аласыз.</string>
-  <string name="image_description_sample_image_content_description">Үлгү сүрөт; SandFly менюсун ачуу үчүн 3 манжаңыз менен таптап, түшүндүрмөсүн угуу үчүн \"Сүрөт тууралуу учкай маалымат\" параметрин тандаңыз.</string>
+  <string name="image_description_playground_content_one">Сүрөттү басып, Karsa менюсун ачып, \"Сүрөт тууралуу учкай маалымат\" параметрин тандаңыз.\n\nТөмөндө сүрөт берилди. Анын түшүндүрмөсүн угуп көрүңүз.</string>
+    <string name="image_description_playground_content_two">Сүрөттөрдү сүрөттөө жөндөөлөрүн каалаган убакта Karsa параметрлери &gt; Сүрөт жана экран сүрөттөмөлөрү бөлүмүнөн өзгөртө аласыз.</string>
+    <string name="image_description_playground_content_two_tts">Сүрөттөрдү сүрөттөө жөндөөлөрүн каалаган убакта Karsa параметрлеринен, андан кийин Сүрөт жана экран сүрөттөмөлөрү бөлүмүнөн өзгөртө аласыз.</string>
+  <string name="image_description_sample_image_content_description">Үлгү сүрөт; Karsa менюсун ачуу үчүн 3 манжаңыз менен таптап, түшүндүрмөсүн угуу үчүн \"Сүрөт тууралуу учкай маалымат\" параметрин тандаңыз.</string>
   <string name="practice_gestures_title">Жаңсоолорду үйрөнүү</string>
   <string name="practice_keyboard_gestures_title">Ыкчам баскычтарды үйрөнүү</string>
   <string name="pref_gesture_set_key_title">Жаңсоолордун топтому</string>
-  <string name="practice_gestures_text">Ушул экрандан SandFly\'тин каалаган жаңсоосун жасап көрүп, анын кандай аракетти аткара турганын билсеңиз болот.\n\nЭкранды эки манжаңыз менен басыңыз. Эки, үч же төрт манжаңыз менен бир, эки же үч жолу басып, үйрөнүп көрүңүз.\n\nОшондой эле эки, үч же төрт манжаңызды экрандан көтөрбөй сүрүп көрсөңүз болот.</string>
-  <string name="practice_gestures_text_pre_r">Ушул экрандан SandFly\'тин каалаган жаңсоосун жасап көрүп, анын кандай аракетти аткара турганын билсеңиз болот.\n\nЭкранды тик бурч болгудай кылып сүрүңүз. Мисалы, манжаңызды экрандан көтөрбөй туруп ылдый, андан соң оңго сүрүңүз.</string>
-  <string name="practice_keyboard_gestures_text">Кандай аракет аткарарын угуу үчүн кадимки баскычтоптогу баскычты же баскычтардын айкалышын басыңыз. Чыгуу үчүн Ctrl + W же Escape баскычын басыңыз.\n\nSandFly жаңсоолорун бул жерден үйрөнсөңүз да болот.</string>
+  <string name="practice_gestures_text">Ушул экрандан Karsa\'тин каалаган жаңсоосун жасап көрүп, анын кандай аракетти аткара турганын билсеңиз болот.\n\nЭкранды эки манжаңыз менен басыңыз. Эки, үч же төрт манжаңыз менен бир, эки же үч жолу басып, үйрөнүп көрүңүз.\n\nОшондой эле эки, үч же төрт манжаңызды экрандан көтөрбөй сүрүп көрсөңүз болот.</string>
+  <string name="practice_gestures_text_pre_r">Ушул экрандан Karsa\'тин каалаган жаңсоосун жасап көрүп, анын кандай аракетти аткара турганын билсеңиз болот.\n\nЭкранды тик бурч болгудай кылып сүрүңүз. Мисалы, манжаңызды экрандан көтөрбөй туруп ылдый, андан соң оңго сүрүңүз.</string>
+  <string name="practice_keyboard_gestures_text">Кандай аракет аткарарын угуу үчүн кадимки баскычтоптогу баскычты же баскычтардын айкалышын басыңыз. Чыгуу үчүн Ctrl + W же Escape баскычын басыңыз.\n\nKarsa жаңсоолорун бул жерден үйрөнсөңүз да болот.</string>
   <string name="button_1">1-баскыч</string>
   <string name="button_2">2-баскыч</string>
   <string name="button_3">3-баскыч</string>
   <string name="button_4">4-баскыч</string>
   <string name="activated_view">%1$s иштетилди</string>
-  <string name="talkback_inactive_title">SandFly өчүк</string>
-  <string name="talkback_inactive_warning_message">Бул үйрөткүч SandFly күйгүзүлсө, жакшы иштейт. Муну параметрлерден өзгөртө аласыз.\n\nЭгер SandFly\'ти күйгүзбөсөңүз, үйрөткүчтүн айрым бөлүмдөрү ойдогудай иштебеши мүмкүн.</string>
+  <string name="talkback_inactive_title">Karsa өчүк</string>
+  <string name="talkback_inactive_warning_message">Бул үйрөткүч Karsa күйгүзүлсө, жакшы иштейт. Муну параметрлерден өзгөртө аласыз.\n\nЭгер Karsa\'ти күйгүзбөсөңүз, үйрөткүчтүн айрым бөлүмдөрү ойдогудай иштебеши мүмкүн.</string>
   <string name="do_not_show_again_check_box">Экинчи көрүнбөсүн</string>
   <string name="talkback_inactive_warning_positive_button">Баары бир улантуу</string>
   <string name="talkback_inactive_go_to_settings_button">Параметрлерге өтүү</string>
   <string name="talkback_inactive_stay_in_tutorial_button">Үйрөткүчтө калуу</string>
   <string name="talkback_inactive_exit_tutorial_button">Үйрөткүчтөн чыгуу</string>
   <string name="talkback_inactive_not_now_button">Азыр эмес</string>
-  <string name="talkback_inactive_message_practice_gestures">Жаңсоолорду колдонуп көрүү үчүн адегенде SandFly функциясын күйгүзүңүз</string>
-  <string name="talkback_inactive_message_image_description">Сүрөттөрдүн түшүндүрмөлөрүн угуу үчүн адегенде SandFly функциясын күйгүзүңүз</string>
+  <string name="talkback_inactive_message_practice_gestures">Жаңсоолорду колдонуп көрүү үчүн адегенде Karsa функциясын күйгүзүңүз</string>
+  <string name="talkback_inactive_message_image_description">Сүрөттөрдүн түшүндүрмөлөрүн угуу үчүн адегенде Karsa функциясын күйгүзүңүз</string>
   <string name="talkback_inactive_close_tutorial_button">Үйрөткүчтү жабуу</string>
-  <string name="wear_training_welcome_paragraph">SandFly күйгүзүлсө, экранда тандалган нерсени үн чыгарып окуп берет.\n\nЭкранды оңго сүрсөңүз, кийинки нерсеге өтөт. Солго сүрсөңүз, мурунку нерсеге өтөт.\n\nКийинки баскыч табылмайынча, экранды оңго сүрүңүз.</string>
+  <string name="wear_training_welcome_paragraph">Karsa күйгүзүлсө, экранда тандалган нерсени үн чыгарып окуп берет.\n\nЭкранды оңго сүрсөңүз, кийинки нерсеге өтөт. Солго сүрсөңүз, мурунку нерсеге өтөт.\n\nКийинки баскыч табылмайынча, экранды оңго сүрүңүз.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">%1$d манжаңыз менен экранды жогору же ылдый сүрүңүз</string>
   <string name="wear_training_go_back_title">Артка кайтуу</string>
   <string name="wear_training_go_back_text" tools:ignore="PluralsCandidate">Артка кайтуу үчүн %1$d манжаңыз менен экрандын четинен оңго сүрүңүз</string>
@@ -1107,7 +1107,7 @@
   <string name="wear_training_volume_up_text">Экранды оңго, анан жогору сүрүңүз</string>
   <string name="wear_training_volume_down_title">Үнүн акырындатуу</string>
   <string name="wear_training_volume_down_text">Экранды оңго, анан ылдый сүрүңүз</string>
-  <string name="wear_training_open_talkback_menu_title">SandFly менюсун ачуу</string>
+  <string name="wear_training_open_talkback_menu_title">Karsa менюсун ачуу</string>
   <string name="wear_training_open_talkback_menu_text">Көп колдонулуучу параметрлерди жана башкаруу элементтерин ачуу үчүн экранды ылдый, анан оңго сүрүңүз</string>
   <string name="wear_training_typing_title">Терүү</string>
   <string name="wear_training_typing_text1">Баскычтопто терүү үчүн баскычтопту манжаңыз менен сүрүңүз. Керектүү тамга угулганда манжаңызды алыңыз.</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_typing_text4">Баскычтопту жаап, терүүнү жокко чыгаруу үчүн экранды 2 манжаңыз менен солдон оңго карай сүрүңүз.</string>
   <string name="wear_training_typing_text5">Азыр жасап көрүңүз.</string>
   <string name="wear_training_typing_practice_button_content_description">Баскычтоп менен терүү</string>
-  <string name="wear_training_end_tutorial_title">SandFly функциясын колдоно берсеңиз болот</string>
-  <string name="wear_new_feature_page_title">Жаңырган SandFly\'ке кош келиңиз</string>
+  <string name="wear_training_end_tutorial_title">Karsa функциясын колдоно берсеңиз болот</string>
+  <string name="wear_new_feature_page_title">Жаңырган Karsa\'ке кош келиңиз</string>
   <string name="wear_new_feature_page_content">Кээ бир мүчүлүштүктөрдү оңдоолорду жана фокуска киргизилген өзгөртүүлөрдү байкайсыз</string>
   <string name="wear_new_feature_page_button_content_description">Бүттү</string>
   <string name="watch_remote_intent_success_confirmation_text">Саатыңызда ачылды</string>
@@ -1202,7 +1202,7 @@
   <string name="confirm_download_all_image_captioning_message">Колдоого алынган колдонмолордогу сүрөткө же сүрөтчөгө өткөндө, анын кыскача түшүндүрмөсүн угасыз</string>
   <string name="confirm_download_checkbox_text">Экинчи көрүнбөсүн</string>
   <string name="confirm_download_positive_button_text">Жүктөп алуу</string>
-  <string name="confirm_download_negative_button_hint">SandFly сүрөттөрдөгү текстти дагы деле окуп бере алат</string>
+  <string name="confirm_download_negative_button_hint">Karsa сүрөттөрдөгү текстти дагы деле окуп бере алат</string>
   <string name="downloading_icon_detection_hint">Сүрөтчөлөрдүн автоматтык түшүндүрмөлөрү жүктөлүп алынууда</string>
   <string name="download_icon_detection_successful_hint">Сүрөтчөнүн учкай маалыматтары жүктөлүп алынды</string>
   <string name="download_icon_detection_failed_hint">Сүрөтчөлөрдүн автоматтык түшүндүрмөлөрү жүктөлүп алынбай жатат</string>
@@ -1224,14 +1224,14 @@
   <string name="delete_icon_detection_dialog_title">Сүрөтчөлөрдүн автоматтык түшүндүрмөлөрүн өчүрөсүзбү?</string>
   <string name="delete_image_description_dialog_title">Сүрөттөрдүн автоматтык түшүндүрмөлөрүн өчүрөсүзбү?</string>
   <string name="delete_all_image_captioning_dialog_title">Сүрөттөр менен сүрөтчөлөрдүн автоматтык түшүндүрмөлөрүн өчүрөсүзбү?</string>
-  <string name="delete_dialog_message">Учкай маалыматтарды дагы бир жолу алуу үчүн бул функцияны SandFly параметрлеринен жүктөп алыңыз.</string>
-  <string name="delete_all_dialog_message">Ушуну менен сүрөтчөлөр менен сүрөттөрдүн автоматтык түшүндүрмөлөрү өчүрүлөт.\n\nКийинчерээк түшүндүрмөлөрдү кайрадан угуу үчүн SandFly параметрлеринен бул функцияларды жүктөп алсаңыз болот.</string>
+  <string name="delete_dialog_message">Учкай маалыматтарды дагы бир жолу алуу үчүн бул функцияны Karsa параметрлеринен жүктөп алыңыз.</string>
+  <string name="delete_all_dialog_message">Ушуну менен сүрөтчөлөр менен сүрөттөрдүн автоматтык түшүндүрмөлөрү өчүрүлөт.\n\nКийинчерээк түшүндүрмөлөрдү кайрадан угуу үчүн Karsa параметрлеринен бул функцияларды жүктөп алсаңыз болот.</string>
   <string name="delete_dialog_positive_button_text">Өчүрүү</string>
   <string name="delete_dialog_negative_button_text">Жок</string>
   <string name="delete_icon_description_hint">Сүрөтчөлөрдүн автоматтык түшүндүрмөлөрү өчүрүлдү</string>
   <string name="delete_image_description_hint">Сүрөттөрдүн автоматтык түшүндүрмөлөрү өчүрүлдү</string>
   <string name="delete_all_image_captioning_hint">Сүрөттөр менен сүрөтчөлөрдүн автоматтык түшүндүрмөлөрү өчүрүлдү</string>
-  <string name="gemini_enable_dialog_title">Gemini\'ды SandFly\'те колдонуу</string>
+  <string name="gemini_enable_dialog_title">Gemini\'ды Karsa\'те колдонуу</string>
   <string name="gemini_disable_dialog_message">Экрандагыны Gemini менен түшүнүү</string>
   <string name="disable_gemini_dialog_subtext">Экрандагыны Gemini менен түшүнүү үчүн күйгүзүңүз</string>
   <string name="gemini_error_message">Бир жерден ката кетти. Кайталап көрүңүз.</string>
@@ -1291,14 +1291,14 @@
   <string name="browse_mode_off_hint">Кароо режими өчүк</string>
   <string name="browse_mode_double_trigger_modifier">%1$s %1$s</string>
   <string name="title_smart_browse_mode">Акылдуу кароо режими</string>
-  <string name="summary_smart_browse_mode">Сиз карап турган нерсенин негизинде кароо режимин автоматтык түрдө күйгүзүп же өчүрөт. Бул киргизилүүчү маалыматты SandFly\'теги маалымат менен шайкештирет.</string>
+  <string name="summary_smart_browse_mode">Сиз карап турган нерсенин негизинде кароо режимин автоматтык түрдө күйгүзүп же өчүрөт. Бул киргизилүүчү маалыматты Karsa\'теги маалымат менен шайкештирет.</string>
   <string name="typing_echo_change_visual_feedback">Аппараттык баскычтардын үнү: %1$s</string>
-  <string name="talkback_turn_off_title">SandFly өчүрүлсүнбү?</string>
+  <string name="talkback_turn_off_title">Karsa өчүрүлсүнбү?</string>
   <string name="talkback_turn_off_button">Өчүрүү</string>
   <string name="talkback_keep_on_button">Кала берсин</string>
   <string name="talkback_speech_bubble_label">@string/talkback_label</string>
   <string name="close_string">Жабуу</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="talkback_label">Karsa</string>
     <string name="title_pref_tts_engine">Текстти үнгө айландыруу кыймылдаткычы</string>
     <string name="title_pref_system_tts_settings">Системанын текстти сүйлөөгө орнотуулары</string>
     <string name="title_selector_vertical_navigation">Вертикалдуу навигация</string>
@@ -1307,7 +1307,7 @@
     <string name="summary_selector_switch_tts_engine">Орнотулган сүйлөө кыймылдаткычтарынын ортосунда которулуу</string>
     <string name="title_selector_voice_profile">Үн профили</string>
     <string name="title_pref_voice_profiles">Үн профилдери</string>
-    <string name="voice_profile_default">SandFly демейки</string>
+    <string name="voice_profile_default">Karsa демейки</string>
     <string name="voice_profile_in_use">Колдонууда: <xliff:g id="name" example="Reading">%1$s</xliff:g></string>
     <string name="spoken_language_unavailable_with_profile">Үн профилин колдонууда оозеки тил жеткиликсиз</string>
     <string name="speech_engine_unavailable_with_profile">Үн профилин колдонууда кеп кыймылдаткычы жеткиликсиз</string>
@@ -1352,10 +1352,10 @@
     </string-array>
     <string name="title_pref_speak_in_phrases">Узун текстти сүйлөм-сүйлөм менен жөнөтүү</string>
     <string name="summary_pref_speak_in_phrases">Gryphon сыяктуу жай токтогон кеп кыймылдаткычтары үчүн: сүрүү узун текстти дароо токтотот. Көп кыймылдаткычтар өзүнчө жөнөтүлгөн сүйлөмдөрдүн ортосунда узагыраак тыным жасайт, андыктан кыймылдаткычыңыз тез токтосо, муну өчүк калтырыңыз.</string>
-    <string name="battery_optimization_notification_title">Батареяны оптималдаштыруу SandFly\'ды токтотушу мүмкүн</string>
-    <string name="battery_optimization_notification_text">Бул телефондо экран өчкөндөн кийин батареяны үнөмдөгүч SandFly’ды токтотуп коюшу мүмкүн, анда ал кайра иштетилмейинче эч нерсе айтпайт. Батареяны оптималдаштырууну ачуу үчүн таптап, «Бардык колдонмолор» дегенди тандап, SandFly’ды таап, «Оптималдаштырбоо» дегенди тандаңыз.</string>
+    <string name="battery_optimization_notification_title">Батареяны оптималдаштыруу Karsa\'ды токтотушу мүмкүн</string>
+    <string name="battery_optimization_notification_text">Бул телефондо экран өчкөндөн кийин батареяны үнөмдөгүч Karsa’ды токтотуп коюшу мүмкүн, анда ал кайра иштетилмейинче эч нерсе айтпайт. Батареяны оптималдаштырууну ачуу үчүн таптап, «Бардык колдонмолор» дегенди тандап, Karsa’ды таап, «Оптималдаштырбоо» дегенди тандаңыз.</string>
     <string name="title_pref_mute_speech_while_recording">Жазып жатканда тынч</string>
-    <string name="summary_pref_mute_speech_while_recording">Колдонмо кулакчынсыз жаздырып жатканда, SandFly жаңсоолоруңузга, баскычтарга жана терүүңүзгө жооп катары гана сүйлөйт, ал эми билдирмелер сыяктуу нерселер жаздырылбашы үчүн аларды айтпайт.</string>
+    <string name="summary_pref_mute_speech_while_recording">Колдонмо кулакчынсыз жаздырып жатканда, Karsa жаңсоолоруңузга, баскычтарга жана терүүңүзгө жооп катары гана сүйлөйт, ал эми билдирмелер сыяктуу нерселер жаздырылбашы үчүн аларды айтпайт.</string>
     <string name="title_pref_switch_languages">Тилди автоматтык түрдө которуу</string>
     <string name="title_pref_switch_dialects">Диалекти автоматтык түрдө которуу</string>
     <string name="category_collapsed">Жыйыштырылган бөлүм</string>
@@ -1366,7 +1366,7 @@
     <string name="template_battery_level_unknown">Батарея деңгээли белгисиз</string>
     <string name="value_charger_connected">Заряддоочу туташтырылган</string>
     <string name="title_pref_screen_announcements">Экранды күйгүзүү жана өчүрүү</string>
-    <string name="summary_pref_screen_announcements">Экран өчкөндө же күйгөндө жана телефон кулпусу ачылганда SandFly эмне айта турганын тандаңыз</string>
+    <string name="summary_pref_screen_announcements">Экран өчкөндө же күйгөндө жана телефон кулпусу ачылганда Karsa эмне айта турганын тандаңыз</string>
     <string name="title_pref_screen_announcements_over_media">Медиа ойнотулуп жатканда айтуу</string>
     <string name="title_screen_announcements_screen_off">Экран өчкөндө</string>
     <string name="title_screen_announcements_screen_on">Экран күйгөндө</string>
@@ -1383,24 +1383,24 @@
     <string name="title_pref_navigation">Чабыттоо</string>
     <string name="title_pref_category_more">Дагы</string>
     <string name="title_pref_reserve_vibration_watch_gestures">Vibration Watch үчүн жаңсоолорду камдоо</string>
-    <string name="summary_pref_reserve_vibration_watch_gestures">SandFly эки манжа менен бир жолу жана эки жолу таптоолорду иштетпей калат, ошондо Samsung Vibration Watch аларды колдоно алат. Vibration Watch’ту саатыңыздын атайын мүмкүнчүлүктөр жөндөөлөрүнөн иштетиңиз.</string>
+    <string name="summary_pref_reserve_vibration_watch_gestures">Karsa эки манжа менен бир жолу жана эки жолу таптоолорду иштетпей калат, ошондо Samsung Vibration Watch аларды колдоно алат. Vibration Watch’ту саатыңыздын атайын мүмкүнчүлүктөр жөндөөлөрүнөн иштетиңиз.</string>
     <string name="title_pref_speakerphone_away_from_ear">Телефон кулактан алыс болгондо динамик</string>
     <string name="summary_pref_speakerphone_away_from_ear">Чалуу учурунда телефонду кулактан алыстатканда динамикке, кайра кулакка тосканда сүйлөшүү динамигине өтөт.</string>
     <string name="summary_pref_speakerphone_needs_permission">Android экрандан окугучтарга бербеген уруксат керек. Аны берүү үчүн бул буйрукту adb же Shizuku аркылуу аткарып, анан ушул экранга кайтыңыз: %1$s</string>
     <string name="action_copy_command">Буйрукту көчүрүү</string>
     <string name="command_copied">Буйрук көчүрүлдү</string>
     <string name="title_pref_speech_control">Башка колдонмолорго сүйлөөгө уруксат берүү</string>
-    <string name="summary_pref_speech_control">Уруксат берилген колдонмолор текстти SandFly үнү менен айта алат. Түзмөк кулпуланып турганда кулпуланган абалда да уруксат берилген колдонмолор гана сүйлөй алат.</string>
+    <string name="summary_pref_speech_control">Уруксат берилген колдонмолор текстти Karsa үнү менен айта алат. Түзмөк кулпуланып турганда кулпуланган абалда да уруксат берилген колдонмолор гана сүйлөй алат.</string>
     <string name="title_pref_speech_control_sound">Башка колдонмолор сүйлөй электе үн ойнотуу</string>
     <string name="speech_control_apps_category">Колдонмолор</string>
     <string name="speech_control_no_apps">Азырынча бир дагы колдонмо туташкан жок.</string>
-    <string name="speech_control_ask_title"><xliff:g id="app" example="Tasker">%1$s</xliff:g> SandFly аркылуу сүйлөөгө уруксат бересизби?</string>
+    <string name="speech_control_ask_title"><xliff:g id="app" example="Tasker">%1$s</xliff:g> Karsa аркылуу сүйлөөгө уруксат бересизби?</string>
     <string name="speech_control_allow">Уруксат берүү</string>
     <string name="speech_control_deny">Уруксат бербөө</string>
-    <string name="permission_speak_label">SandFly аркылуу сүйлөө</string>
-    <string name="permission_speak_description">Колдонмого текстти SandFly үнүңүз менен айтууга уруксат берет. SandFly колдонмо сүйлөй электе сизден сурайт.</string>
-    <string name="permission_braille_display_label">SandFly үчүн брайл дисплейи болууну сурануу</string>
-    <string name="permission_braille_display_description">Колдонмого SandFly үчүн Брайл дисплейи болууну суроого уруксат берет. Эгер SandFly’да уруксат берсеңиз, ал экрандагы баарын окуп, түзмөгүңүздү башкара алат. SandFly адегенде сизден сурайт.</string>
+    <string name="permission_speak_label">Karsa аркылуу сүйлөө</string>
+    <string name="permission_speak_description">Колдонмого текстти Karsa үнүңүз менен айтууга уруксат берет. Karsa колдонмо сүйлөй электе сизден сурайт.</string>
+    <string name="permission_braille_display_label">Karsa үчүн брайл дисплейи болууну сурануу</string>
+    <string name="permission_braille_display_description">Колдонмого Karsa үчүн Брайл дисплейи болууну суроого уруксат берет. Эгер Karsa’да уруксат берсеңиз, ал экрандагы баарын окуп, түзмөгүңүздү башкара алат. Karsa адегенде сизден сурайт.</string>
     <string name="title_pref_phonetic_letters_mode">Тамгаларды фонетикалык жактан сүйлөө</string>
     <string name="phonetic_letters_mode_off">Өчүк</string>
     <string name="phonetic_letters_mode_after_letter_delay">Тамгадан кийин, тыным менен, мисалы «а, Алма»</string>
@@ -1408,10 +1408,10 @@
     <string name="phonetic_letters_mode_instead_of_letter">Тамганын ордуна, мисалы «Алма»</string>
     <string name="title_pref_emoji_speech">Эмодзи</string>
     <string name="emoji_speech_engine">Кеп кыймылдаткычы окуйт</string>
-    <string name="emoji_speech_names">SandFly окуйт</string>
+    <string name="emoji_speech_names">Karsa окуйт</string>
     <string name="emoji_speech_none">Жок</string>
     <string name="summary_selector_menu_emoji">Быйтыкчаларды окуу ыкмасын өзгөртүү</string>
-    <string name="emoji_speech_state">Эмодзи: <xliff:g example="Read by SandFly" id="state">%1$s</xliff:g></string>
+    <string name="emoji_speech_state">Эмодзи: <xliff:g example="Read by Karsa" id="state">%1$s</xliff:g></string>
     <string name="title_pref_emoji_repeat_count">Кайталанган эмодзилерди саноо</string>
     <string name="emoji_repeat_count_off">Өчүк</string>
     <string name="emoji_repeat_count_2">2 же андан көп</string>
@@ -1428,11 +1428,11 @@
     <string name="pref_table_speak_row_column_numbers_summary">Таблица уячаларынын сап жана тилке номерлерин айтат</string>
     <string name="title_pref_speak_notifications">Билдирмелерди окуу</string>
     <string name="summary_pref_speak_notifications">Жаңы билдирмелерди келгенде үн чыгарып окуйт. Кирүүчү чалуулар ар дайым окулат.</string>
-    <string name="title_pref_notification_list">SandFly билдирмелер тизмесин колдонуу</string>
+    <string name="title_pref_notification_list">Karsa билдирмелер тизмесин колдонуу</string>
     <string name="title_pref_notification_parts">Билдирменин чоо-жайы</string>
     <string name="title_pref_play_installer">Google Play\'ден орнотулган көрүнөт</string>
-    <string name="summary_pref_play_installer">Башка колдонмолорго SandFly Google Play’ден орнотулганын билдирет. Кээ бир колдонмолор, мисалы, кээ бир банк колдонмолору, башка жерден орнотулган атайын мүмкүнчүлүктөр кызматтарын өчүрөт. Shizuku керек жана колдонмолорго SandFly кайдан орнотулганы тууралуу берилген маалыматты гана өзгөртөт.</string>
-    <string name="summary_pref_play_installer_pending">Күйүк, бирок Google Play орнотуучу катары жазыла элек. SandFly аны Shizuku жеткиликтүү болгондо орнотот.</string>
+    <string name="summary_pref_play_installer">Башка колдонмолорго Karsa Google Play’ден орнотулганын билдирет. Кээ бир колдонмолор, мисалы, кээ бир банк колдонмолору, башка жерден орнотулган атайын мүмкүнчүлүктөр кызматтарын өчүрөт. Shizuku керек жана колдонмолорго Karsa кайдан орнотулганы тууралуу берилген маалыматты гана өзгөртөт.</string>
+    <string name="summary_pref_play_installer_pending">Күйүк, бирок Google Play орнотуучу катары жазыла элек. Karsa аны Shizuku жеткиликтүү болгондо орнотот.</string>
     <string name="notification_part_title">Аталышы</string>
     <string name="notification_part_text">Текст</string>
     <string name="notification_part_app">Колдонмонун аты</string>
@@ -1458,7 +1458,7 @@
         <item quantity="one">%d эскертме</item>
         <item quantity="other">%d эскертмелер</item>
     </plurals>
-    <string name="title_pref_quick_settings">SandFly\'дын тез жөндөөлөрүн колдонуу</string>
+    <string name="title_pref_quick_settings">Karsa\'дын тез жөндөөлөрүн колдонуу</string>
     <string name="title_pref_quick_settings_items">Ыкчам орнотуулар панели</string>
     <string name="quick_settings_title">Ыкчам параметрлер</string>
     <string name="quick_settings_wifi">Wi-Fi</string>
@@ -1544,7 +1544,7 @@
     <string name="edge_gestures_title">Четтер</string>
     <string name="title_pref_vibration_strength">Вибрация күчү</string>
     <string name="title_pref_audio_output_device">Аудио чыгаруу аспабы</string>
-    <string name="dialog_title_audio_output_device">SandFly үнүн ойнотуучу жерди тандаңыз</string>
+    <string name="dialog_title_audio_output_device">Karsa үнүн ойнотуучу жерди тандаңыз</string>
     <string name="value_audio_output_device_default">Системанын демейкиси</string>
     <string name="value_audio_output_device_speaker">Телефон динамиги</string>
     <string name="value_audio_output_device_bluetooth_or_wired">Туташкан Bluetooth же зымдуу түзмөк</string>
@@ -1557,9 +1557,9 @@
     <string name="title_pref_speaker_devices">Бул түзмөктөр менен телефон динамиги</string>
     <string name="summary_pref_speaker_devices_none">Жок</string>
     <string name="summary_pref_speaker_devices_no_devices">Азырынча Bluetooth же зымдуу түзмөктөр туташа элек</string>
-    <string name="pref_reduce_window_delay_summary">SandFly анимациялар өчүк болгондо жаңы экрандарды тезирээк окуйт. Бул бүт телефон үчүн анимацияларды өчүрөт.</string>
+    <string name="pref_reduce_window_delay_summary">Karsa анимациялар өчүк болгондо жаңы экрандарды тезирээк окуйт. Бул бүт телефон үчүн анимацияларды өчүрөт.</string>
     <string name="dialog_message_detailed_ai_description">Тандалган сүрөттөр сүрөттөмө алуу үчүн Google’дун Gemini API’сине жөнөтүлөт. «Түзмөктөгү AI» күйгүзүлгөндө, алар ордуна бул телефондо сүрөттөлөт жана жөнөтүлбөйт.\n\nАкысыз API ачкычы менен Google алган маалыматты сактап, өнүмдөрүн жакшыртуу үчүн колдонуп, аны адамдарга карап чыгууга бериши мүмкүн. Генеративдик AI сыноо абалында, ошондуктан ката кетирет. <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> колдонулат.</string>
-    <string name="dialog_message_detailed_ai_promotion">Сүрөттөрдүн толук сүрөттөмөлөрүн генеративдик AI түзөт. Тандалган сүрөттөр сүрөттөмө алуу үчүн Google’дун Gemini API’сине жөнөтүлөт. «Түзмөктөгү AI» күйгүзүлгөндө, алар ордуна бул телефондо сүрөттөлөт жана жөнөтүлбөйт.\n\nАкысыз API ачкычы менен Google алган маалыматты сактап, өнүмдөрүн жакшыртуу үчүн колдонуп, аны адамдарга карап чыгууга бериши мүмкүн. Генеративдик AI сыноо абалында, ошондуктан ката кетирет. Сүрөттөрдүн толук сүрөттөмөлөрүн каалаган убакта SandFly параметрлеринен өчүрө аласыз.\n\n<xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> колдонулат.</string>
+    <string name="dialog_message_detailed_ai_promotion">Сүрөттөрдүн толук сүрөттөмөлөрүн генеративдик AI түзөт. Тандалган сүрөттөр сүрөттөмө алуу үчүн Google’дун Gemini API’сине жөнөтүлөт. «Түзмөктөгү AI» күйгүзүлгөндө, алар ордуна бул телефондо сүрөттөлөт жана жөнөтүлбөйт.\n\nАкысыз API ачкычы менен Google алган маалыматты сактап, өнүмдөрүн жакшыртуу үчүн колдонуп, аны адамдарга карап чыгууга бериши мүмкүн. Генеративдик AI сыноо абалында, ошондуктан ката кетирет. Сүрөттөрдүн толук сүрөттөмөлөрүн каалаган убакта Karsa параметрлеринен өчүрө аласыз.\n\n<xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> колдонулат.</string>
     <string name="dialog_message_screen_overview_promotion">Экрандын скриншоту сүрөттөмө алуу үчүн Google’дун Gemini API’сине жөнөтүлөт, бул бир нече секундга созулат. «Түзмөктөгү AI» күйгүзүлгөндө, ал ордуна бул телефондо сүрөттөлөт жана жөнөтүлбөйт.\n\nАкысыз API ачкычы менен Google алган маалыматты сактап, өнүмдөрүн жакшыртуу үчүн колдонуп, аны адамдарга карап чыгууга бериши мүмкүн. Генеративдик AI сыноо абалында, ошондуктан ката кетирет. <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> колдонулат.</string>
     <string name="shortcut_title_open_app">Колдонмону ачуу</string>
     <string name="shortcut_open_app"><xliff:g id="app_name" example="Gmail">%1$s</xliff:g> ачуу</string>
@@ -1582,7 +1582,7 @@
     <string name="handwriting_download_failed">Колжазманы таанууну жүктөп алуу мүмкүн эмес. Интернет байланышын текшериңиз.</string>
     <string name="handwriting_unsupported_language">Колжазманы таануу бул тилде жеткиликтүү эмес</string>
     <string name="title_pref_handwriting_keyboard">Колжазма клавиатурасы</string>
-    <string name="summary_pref_handwriting_keyboard">Android баскычтоп жөндөөлөрүндө SandFly колжазмасын күйгүзүңүз</string>
+    <string name="summary_pref_handwriting_keyboard">Android баскычтоп жөндөөлөрүндө Karsa колжазмасын күйгүзүңүз</string>
     <string name="title_pref_handwriting_wait">Жазгандан кийин күтүү</string>
     <string name="value_handwriting_wait_200">0,2 секунд</string>
     <string name="value_handwriting_wait_300">0,3 секунд</string>
@@ -1591,7 +1591,7 @@
     <string name="value_handwriting_wait_600">0,6 секунд</string>
     <string name="value_handwriting_wait_800">0,8 секунд</string>
     <string name="value_handwriting_wait_1000">1 секунд</string>
-    <string name="handwriting_keyboard_name">SandFly колжазма</string>
+    <string name="handwriting_keyboard_name">Karsa колжазма</string>
     <string name="handwriting_space">Боштук</string>
     <string name="handwriting_new_line">Жаңы сап</string>
     <string name="handwriting_tutorial_intro">Колжазма клавиатурасынын үйрөткүчү. Экрандын каалаган жерине бир манжа менен жазыңыз. Бир аз токтогондо жазганыңыз киргизилет. Үйрөткүчтү бүтүрүү үчүн үч манжа менен ылдый сүрүңүз.</string>
@@ -1669,7 +1669,7 @@
     <string name="value_rotor_step_45">45 градус</string>
     <string name="value_rotor_step_60">60 градус</string>
     <string name="title_pref_low_latency_audio">Кечигүүсү аз аудио</string>
-    <string name="summary_pref_low_latency_audio">SandFly’дын үндөрүн жана кебин телефондун эң ылдам аудио жолу аркылуу ойнотот, ошондо аларды тезирээк угасыз. Кеп же үндөр үзүлүп же туура эмес угулса, өчүрүңүз.</string>
+    <string name="summary_pref_low_latency_audio">Karsa’дын үндөрүн жана кебин телефондун эң ылдам аудио жолу аркылуу ойнотот, ошондо аларды тезирээк угасыз. Кеп же үндөр үзүлүп же туура эмес угулса, өчүрүңүз.</string>
     <string name="value_focus_delay_150ms_default">0,15 секунд (демейки)</string>
     <string name="value_focus_delay_300ms">0,3 секунд</string>
     <string name="title_pref_lift_to_activate">Жандыруу үчүн көтөрүңүз</string>
@@ -1681,12 +1681,12 @@
     <string name="title_pref_wrap_around">Циклдик өтүү</string>
     <string name="summary_pref_wrap_around">Акыркы нерседен ары сүрсөңүз биринчисине, биринчисинен ары сүрсөңүз акыркысына өтөт. Өчүк болсо, анын ордуна аягында үн ойнотулат.</string>
     <string name="title_pref_fix_stuck_touch_exploration">Капталган тийүү изилдөөсүн оңдоо</string>
-    <string name="summary_pref_fix_stuck_touch_exploration_no_dump">DUMP уруксатысыз SandFly тийүү менен изилдөө тыгылып калышы мүмкүн деп гана айта алат. Аны оңдоо үчүн төмөнкүнү иштетиңиз: adb shell pm grant <xliff:g id="package" example="fyi.quin.backtalk">%1$s</xliff:g> android.permission.DUMP</string>
+    <string name="summary_pref_fix_stuck_touch_exploration_no_dump">DUMP уруксатысыз Karsa тийүү менен изилдөө тыгылып калышы мүмкүн деп гана айта алат. Аны оңдоо үчүн төмөнкүнү иштетиңиз: adb shell pm grant <xliff:g id="package" example="fyi.quin.backtalk">%1$s</xliff:g> android.permission.DUMP</string>
     <string name="stuck_touch_exploration_fixing">Сенсордук изилдөөнү оңдоо</string>
     <string name="stuck_touch_exploration_fixed">Тийип изилдөө оңдолду</string>
     <string name="stuck_touch_exploration_not_fixed">«Тийип изилдөө» дагы эле тыгылып турат. Оңдоо үчүн телефонду өчүрүп күйгүзүңүз.</string>
     <string name="stuck_touch_exploration_restart">«Тийип изилдөө» тыгылып калышы мүмкүн. Оңдоо үчүн телефонду өчүрүп күйгүзүңүз.</string>
-    <string name="stuck_touch_exploration_grant_dump">«Тийип изилдөө» тыгылып калышы мүмкүн. Оңдоо үчүн телефонду өчүрүп күйгүзүңүз же SandFly оңдой алышы үчүн ага ADB аркылуу DUMP уруксатын бериңиз.</string>
+    <string name="stuck_touch_exploration_grant_dump">«Тийип изилдөө» тыгылып калышы мүмкүн. Оңдоо үчүн телефонду өчүрүп күйгүзүңүз же Karsa оңдой алышы үчүн ага ADB аркылуу DUMP уруксатын бериңиз.</string>
     <string name="title_pref_window_names">Терезе аттары</string>
     <string name="window_names_always">Ар дайым</string>
     <string name="window_names_until_first_item">Ар дайым, биринчи элемент үзөт</string>
@@ -1735,7 +1735,7 @@
     <string name="template_list_position"><xliff:g id="count" example="3">%2$d</xliff:g> ичинен <xliff:g id="position" example="2">%1$d</xliff:g>-орун</string>
     <string name="template_item_details_order_picked_up"><xliff:g id="detail" example="Name">%1$s</xliff:g> көтөрүлдү. <xliff:g id="position" example="Position 1 of 3">%2$s</xliff:g></string>
     <string name="template_item_details_order_dropped"><xliff:g id="detail" example="Name">%1$s</xliff:g> коюлду. <xliff:g id="position" example="Position 2 of 3">%2$s</xliff:g></string>
-    <string name="item_details_order_footer">SandFly буюмдун чоо-жайын ушул тартипте айтат. Аны өзгөртүү үчүн деталга тийип, кармап туруңуз, андан кийин аны өйдө же ылдый сүйрөңүз. SandFly күйгүзүлгөндө, эки жолу таптап, кармап туруңуз, анан сүйрөңүз. Сиз ошондой эле өйдө жана ылдый жылдыруу аракеттерин колдоно аласыз.</string>
+    <string name="item_details_order_footer">Karsa буюмдун чоо-жайын ушул тартипте айтат. Аны өзгөртүү үчүн деталга тийип, кармап туруңуз, андан кийин аны өйдө же ылдый сүйрөңүз. Karsa күйгүзүлгөндө, эки жолу таптап, кармап туруңуз, анан сүйрөңүз. Сиз ошондой эле өйдө жана ылдый жылдыруу аракеттерин колдоно аласыз.</string>
     <string name="title_pref_speak_items_before_scroll">Элементтерди көрүнүшкө жылганга чейин айтуу</string>
     <string name="gemini_error_api_key">Gemini API ачкычын кабыл алган жок. «AI кызматтары» жөндөөлөрүндөгү ачкычты текшериңиз.</string>
     <string name="gemini_error_quota">Gemini API ачкычыңыздын колдонуу чегине жеттиңиз. Кийинчерээк кайра аракет кылыңыз.</string>
@@ -1775,7 +1775,7 @@
     <string name="settings_export_done">Жөндөөлөр экспорттолду. API ачкычтары камтылган эмес</string>
     <string name="settings_export_failed">Жөндөөлөрдү экспорттоо мүмкүн болбоду</string>
     <string name="settings_import_done">Орнотуулар импорттолду</string>
-    <string name="settings_import_failed">Бул файл SandFly же Backtalk жөндөө файлы эмес же окуу мүмкүн эмес</string>
+    <string name="settings_import_failed">Бул файл Karsa же Backtalk жөндөө файлы эмес же окуу мүмкүн эмес</string>
     <string name="sound_mode_needs_access">Үнсүз режимди күйгүзүү же өчүрүү үчүн «Тынчымды алба» режимине мүмкүнчүлүк бериңиз.</string>
     <string name="keycombo_menu_category_arrow_key_nav">Жебе баскычтары менен чабыттоо</string>
     <string name="arrow_key_nav_toggle">Жебе баскычтары менен чабыттоону күйгүзүү/өчүрүү</string>
@@ -1801,13 +1801,13 @@
     </string-array>
     <string name="title_pref_dictation_auto_stop">Тынчтыктан кийин автоматтык түрдө токтотуу</string>
     <string name="dictation_ai_same">«AI кызматтары» бөлүмүндөгүдөй</string>
-    <string name="navigation_settings_link">SandFly параметрлери &gt; Чабыттоо</string>
-    <string name="navigation_settings_link_tts">SandFly параметрлери, андан соң Чабыттоо</string>
+    <string name="navigation_settings_link">Karsa параметрлери &gt; Чабыттоо</string>
+    <string name="navigation_settings_link_tts">Karsa параметрлери, андан соң Чабыттоо</string>
     <string name="shortcut_reserved_for_vibration_watch">«Жаңсоолор» бөлүмүндө Vibration Watch үчүн камдалган</string>
-    <string name="speech_control_ask_text">Ал текстти SandFly үнү менен айта алат. Муну «Параметрлер», «Кеп», «Башка колдонмолорго сүйлөөгө уруксат берүү» бөлүмүнөн өзгөртө аласыз.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly күйүк. Өчүрүү үчүн 2 манжаңызды экранда 5 секунд кармап туруңуз. Бул билдирүү көрсөтүлбөй калышы үчүн SandFly параметрлери &gt; Тындыруу жана өчүрүү &gt; SandFly\'ти өчүрүү үчүн нускамаларды көрсөтүү параметрин өчүрүңүз.</string>
-    <string name="tutorial_link">SandFly параметрлери &gt; Жардам жана пикир билдирүү &gt; SandFly үйрөткүчү</string>
-    <string name="tutorial_link_tts">SandFly параметрлери, андан соң Жардам жана пикир билдирүү, андан соң SandFly үйрөткүчү</string>
+    <string name="speech_control_ask_text">Ал текстти Karsa үнү менен айта алат. Муну «Параметрлер», «Кеп», «Башка колдонмолорго сүйлөөгө уруксат берүү» бөлүмүнөн өзгөртө аласыз.</string>
+    <string name="talkback_exit_watermark_text_no_menu_gesture">Karsa күйүк. Өчүрүү үчүн 2 манжаңызды экранда 5 секунд кармап туруңуз. Бул билдирүү көрсөтүлбөй калышы үчүн Karsa параметрлери &gt; Тындыруу жана өчүрүү &gt; Karsa\'ти өчүрүү үчүн нускамаларды көрсөтүү параметрин өчүрүңүз.</string>
+    <string name="tutorial_link">Karsa параметрлери &gt; Жардам жана пикир билдирүү &gt; Karsa үйрөткүчү</string>
+    <string name="tutorial_link_tts">Karsa параметрлери, андан соң Жардам жана пикир билдирүү, андан соң Karsa үйрөткүчү</string>
   <string name="shortcut_add_to_clipboard">Алмашуу буферине кошуу</string>
   <string name="title_clipboard_history">Алмашуу буферинин таржымалы</string>
   <string name="clipboard_history_empty">Эч нерсе көчүрүлгөн жок</string>
@@ -1834,10 +1834,10 @@
   <string name="keycombo_delete_keymap_title"><xliff:g id="keymap_name" example="Custom">%1$s</xliff:g> өчүрүлсүнбү?</string>
   <string name="keycombo_delete_keymap_button">Өчүрүү</string>
   <string name="keycombo_assign_dialog_custom_keymap_instruction">Жаңы ыкчам баскычтын баскычтарын басыңыз.</string>
-    <string name="title_pref_sandfly_wallpaper">Тушкагаз катары SandFly колдонуу</string>
-    <string name="summary_pref_sandfly_wallpaper_set">SandFly тушкагаз катары коюлган</string>
+    <string name="title_pref_karsa_wallpaper">Тушкагаз катары Karsa колдонуу</string>
+    <string name="summary_pref_karsa_wallpaper_set">Karsa тушкагаз катары коюлган</string>
     <string name="title_pref_wallpaper_image">Тушкагаздын сүрөтү</string>
-    <string name="sandfly_wallpaper_description">Батареяны үнөмдөгүч фондогу колдонмолорду токтоткон телефондордо SandFly иштей берет.</string>
+    <string name="karsa_wallpaper_description">Батареяны үнөмдөгүч фондогу колдонмолорду токтоткон телефондордо Karsa иштей берет.</string>
     <string name="wallpaper_image_set">Тушкагаздын сүрөтү коюлду</string>
     <string name="wallpaper_image_failed">Бул сүрөттү колдонууга болбойт</string>
     <string name="title_pref_swipe_hold_time">Сүрүүдөн кийин кармап туруу убактысы</string>
@@ -1944,10 +1944,10 @@
     <string name="title_pref_announce_full_charge">Толук кубатталганын билдирүү</string>
     <string name="battery_fully_charged">Батарея толук кубатталды</string>
     <string name="speech_control_locked_app"><xliff:g id="app" example="Tasker">%1$s</xliff:g>, түзмөк кулпуланып турганда</string>
-    <string name="speech_control_ask_locked_title"><xliff:g id="app" example="Tasker">%1$s</xliff:g> колдонмосуна түзмөк кулпуланып турганда SandFly аркылуу сүйлөөгө уруксат берилсинби?</string>
-    <string name="speech_control_ask_locked_text">Ал түзмөк кулпуланып турганда текстти SandFly үнүңүз менен айта алат. Уруксат берүү үчүн түзмөктүн кулпусу ачык болушу керек. Муну Параметрлер, Кеп, Башка колдонмолорго сүйлөөгө уруксат берүү бөлүмүнөн өзгөртө аласыз.</string>
-    <string name="permission_speak_when_locked_label">түзмөк кулпуланып турганда SandFly аркылуу сүйлөө</string>
-    <string name="permission_speak_when_locked_description">Колдонмого түзмөк кулпуланып турганда текстти SandFly үнүңүз менен айтууга суроо жөнөтүүгө мүмкүндүк берет. SandFly буга чейин сизден өзүнчө сурайт.</string>
+    <string name="speech_control_ask_locked_title"><xliff:g id="app" example="Tasker">%1$s</xliff:g> колдонмосуна түзмөк кулпуланып турганда Karsa аркылуу сүйлөөгө уруксат берилсинби?</string>
+    <string name="speech_control_ask_locked_text">Ал түзмөк кулпуланып турганда текстти Karsa үнүңүз менен айта алат. Уруксат берүү үчүн түзмөктүн кулпусу ачык болушу керек. Муну Параметрлер, Кеп, Башка колдонмолорго сүйлөөгө уруксат берүү бөлүмүнөн өзгөртө аласыз.</string>
+    <string name="permission_speak_when_locked_label">түзмөк кулпуланып турганда Karsa аркылуу сүйлөө</string>
+    <string name="permission_speak_when_locked_description">Колдонмого түзмөк кулпуланып турганда текстти Karsa үнүңүз менен айтууга суроо жөнөтүүгө мүмкүндүк берет. Karsa буга чейин сизден өзүнчө сурайт.</string>
     <string name="title_pref_category_back_tap">Аркасын таптоо</string>
     <string name="title_pref_keep_speech_off_casts">Трансляция учурунда кепти телефондо калтыруу</string>
     <string name="title_pref_app_shortcuts">Колдонмолордун ыкчам баскычтары</string>
@@ -2011,7 +2011,7 @@
     <string name="pref_speak_grid_positions_title">Тор жана таблица маалыматын окуу</string>
     <string name="pref_speak_role_without_pause_title">Элементтин түрүн тыныгуусуз окуу</string>
     <string name="title_pref_speak_actions_available">«Аракеттер жеткиликтүү» деп айтуу</string>
-    <string name="title_pref_overview">SandFly назарын колдонуу</string>
+    <string name="title_pref_overview">Karsa назарын колдонуу</string>
     <string name="title_pref_overview_newest_last">Эң акыркы колдонмо ылдыйда</string>
     <string name="title_pref_overview_columns">Мамычалар</string>
     <string name="overview_title">Назар</string>
@@ -2082,7 +2082,7 @@
     <string name="title_pref_phonetic_letters_review">Карап чыкканда тамгаларды фонетикалык окуу</string>
     <string name="title_pref_phonetic_letters_typing">Терүүдө тамгаларды фонетикалык окуу</string>
     <string name="overview_shizuku_not_running">Shizuku иштебей жатат</string>
-    <string name="overview_shizuku_not_allowed">Shizuku SandFly\'ге уруксат бербейт</string>
+    <string name="overview_shizuku_not_allowed">Shizuku Karsa\'ге уруксат бербейт</string>
     <string name="overview_no_older_app">Эски колдонмо жок</string>
     <string name="overview_no_newer_app">Жаңыраак колдонмо жок</string>
     <string name="stream_volume_needs_access">Бул үндүн деңгээлин өзгөртүү үчүн \"Тынчымды алба\" режимине мүмкүнчүлүк бериңиз.</string>
@@ -2122,6 +2122,11 @@
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Ылдыйкы оң бурчту эки жолу таптап кармап туруу</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Ылдыйкы оң бурчту үч жолу таптап кармап туруу</string>
     <string name="title_pref_swipe_start_time">Жаңсоону баштоо убактысы</string>
+    <string name="title_pref_swipe_distance">Сүрүү аралыгы</string>
+    <string name="value_swipe_distance_very_short">Өтө кыска (0,5 см)</string>
+    <string name="value_swipe_distance_short_default">Кыска (0,7 см, демейки)</string>
+    <string name="value_swipe_distance_standard">Стандарттык (1,0 см)</string>
+    <string name="value_swipe_distance_long">Узун (1,3 см)</string>
     <string name="title_pref_swipes_before_lift">Манжа көтөрүлгөнгө чейин сүрүүлөрдү таануу</string>
     <string name="summary_pref_swipes_before_lift">Алдыга-артка жана бурчтуу жаңсоолорду өчүрөт.</string>
     <string name="title_pref_corner_size_mm">Бурчтун өлчөмү</string>
@@ -2148,7 +2153,7 @@
     <item>@string/text_entity_phone</item>
     <item>@string/text_entity_code</item>
   </string-array>
-    <string name="value_keep_models_until_stopped">SandFly токтогонго чейин</string>
+    <string name="value_keep_models_until_stopped">Karsa токтогонго чейин</string>
     <string name="title_pref_model_download_server">Моделди жүктөө сервери</string>
     <string name="title_pref_settings_profiles">Параметр профилдери</string>
     <string name="title_pref_new_settings_profile">Жаңы параметр профили</string>
@@ -2228,8 +2233,8 @@
     <string name="screen_on_low_battery_20" formatted="false">20%дан төмөн</string>
     <string name="screen_on_low_battery_30" formatted="false">30%дан төмөн</string>
     <string name="screen_on_low_battery_50" formatted="false">50%дан төмөн</string>
-    <string name="permission_direct_touch_label">SandFly колдонмого түз тийүүнү кайда берерин тандоо</string>
-    <string name="permission_direct_touch_description">Колдонмо алдыңкы планда турганда, анын экранынын бөлүктөрү үчүн SandFly түз тийүүсүн күйгүзүүгө же өчүрүүгө мүмкүндүк берет. Бул колдонмо үчүн түз тийүүнү SandFly параметрлеринен өчүрө аласыз.</string>
+    <string name="permission_direct_touch_label">Karsa колдонмого түз тийүүнү кайда берерин тандоо</string>
+    <string name="permission_direct_touch_description">Колдонмо алдыңкы планда турганда, анын экранынын бөлүктөрү үчүн Karsa түз тийүүсүн күйгүзүүгө же өчүрүүгө мүмкүндүк берет. Бул колдонмо үчүн түз тийүүнү Karsa параметрлеринен өчүрө аласыз.</string>
     <string name="punctuation_none">Жок</string>
     <string name="title_pref_punctuation_none_keep_meaning">Маанини өзгөрткөн символдорду айтуу</string>
     <string name="title_pref_version_history">Версиялардын таржымалы</string>
@@ -2714,13 +2719,13 @@
     <string name="title_pref_wrap_around_reading_controls">Окууну башкаруу элементтеринде циклдик өтүү</string>
     <string name="title_pref_leave_system_bars">Абал тилкесинен жана чабыттоо тилкесинен башка терезелерге өтүү</string>
     <string name="title_pref_volume_change_silent_while_speaking">Сүйлөп жатканда кептин үнүн айтпай өзгөртүү</string>
-    <string name="title_pref_volume_keys_take_all">Үн баскычтарынын бардык басылыштарын SandFly иштетет</string>
+    <string name="title_pref_volume_keys_take_all">Үн баскычтарынын бардык басылыштарын Karsa иштетет</string>
     <string name="title_pref_volume_keys_hide_panel">Үн панелин жашыруу</string>
     <string name="title_pref_volume_keys_screen_off">Экран өчүк болгондо үн баскычтарынын ыкчам баскычтары</string>
     <string name="title_pref_volume_up_press">Үндү көтөрүү баскычын басуу</string>
     <string name="title_pref_volume_down_press">Үндү басаңдатуу баскычын басуу</string>
-    <string name="title_pref_sandfly_keyboard_double_press">Эки жолу басуудагы белгилер</string>
-    <string name="title_pref_sandfly_keyboard_double_space_period">Боштукту эки жолу басуу чекит терет</string>
+    <string name="title_pref_karsa_keyboard_double_press">Эки жолу басуудагы белгилер</string>
+    <string name="title_pref_karsa_keyboard_double_space_period">Боштукту эки жолу басуу чекит терет</string>
     <string name="double_press_add">Баскыч кошуу</string>
     <string name="double_press_item"><xliff:g id="key" example="g">%1$s</xliff:g>: <xliff:g id="characters" example="ğ">%2$s</xliff:g></string>
     <string name="double_press_key">Баскыч</string>
@@ -2776,7 +2781,7 @@
     <string name="keycombo_menu_toggle_key_practice">Баскычтоп көнүгүүсүн күйгүзүү же өчүрүү</string>
     <string name="key_practice_on">Баскычтоп көнүгүүсү күйүк</string>
     <string name="key_practice_off">Баскычтоп көнүгүүсү өчүк</string>
-    <string name="key_practice_sandfly_key">SandFly баскычы</string>
+    <string name="key_practice_karsa_key">Karsa баскычы</string>
     <string name="key_practice_title">Баскычтоп көнүгүүсү</string>
     <string name="key_practice_summary">Ар бир басылган баскычты жана анын буйругун аткарбай айтат. «Артка» баскычы же Escape аны өчүрөт.</string>
     <string name="keycombo_menu_touch_hold_focus">Фокустагы элементте тийүүнү кармап туруу</string>
@@ -2785,12 +2790,12 @@
     <string name="touch_hold_unavailable">Жеткиликсиз</string>
     <string name="touch_hold_no_focus">Эч бир элементте фокус жок</string>
     <string name="title_pref_speak_password_characters">Сырсөз белгилерин айтуу</string>
-    <string name="summary_pref_speak_password_characters">SandFly баскычтобу менен сырсөз талааларында терилген, өчүрүлгөн жана курсор өткөн белгилерди айтат</string>
+    <string name="summary_pref_speak_password_characters">Karsa баскычтобу менен сырсөз талааларында терилген, өчүрүлгөн жана курсор өткөн белгилерди айтат</string>
     <string name="shortcut_spell_password_field">Сырсөз талаасын тамгалап айтуу</string>
-    <string name="sandfly_keyboard_password_character"><xliff:g id="position" example="2">%1$d</xliff:g> <xliff:g id="character" example="capital B">%2$s</xliff:g></string>
-    <string name="sandfly_keyboard_not_password_field">Бул сырсөз талаасы эмес</string>
-    <string name="sandfly_keyboard_password_not_available">Сырсөз талаасынын тексти жеткиликсиз</string>
-    <string name="sandfly_keyboard_password_not_read">Сырсөз талааларында окулбайт</string>
+    <string name="karsa_keyboard_password_character"><xliff:g id="position" example="2">%1$d</xliff:g> <xliff:g id="character" example="capital B">%2$s</xliff:g></string>
+    <string name="karsa_keyboard_not_password_field">Бул сырсөз талаасы эмес</string>
+    <string name="karsa_keyboard_password_not_available">Сырсөз талаасынын тексти жеткиликсиз</string>
+    <string name="karsa_keyboard_password_not_read">Сырсөз талааларында окулбайт</string>
     <string name="title_pref_voice_profile_play_sample">Үлгүнү ойнотуу</string>
     <string name="voice_profile_sample_text">Бул үн профилинин үлгүсү.</string>
     <string name="voice_profile_sample_failed">Үлгү ойнотулган жок</string>
@@ -2820,8 +2825,8 @@
     <string name="shortcut_title_app_tiles">Колдонмо плиткалары</string>
     <string name="shortcut_title_system_tiles">Система плиткалары</string>
     <string name="app_shortcut_needs_shizuku">Колдонмонун ыкчам баскычы үчүн adb же мүчүлүштүктөрдү зымсыз оңдоо аркылуу иштетилген Shizuku керек</string>
-    <string name="deprecated_api_title"><xliff:g id="app" example="Example Game">%1$s</xliff:g> SandFly API аталыштарынын эскиргендерин колдонот</string>
-    <string name="deprecated_api_replace"><xliff:g id="deprecated_name" example="fyi.quin.backtalk.action.SPEAK">%1$s</xliff:g> ордуна <xliff:g id="name" example="io.github.aaron_gh.sandfly.action.SPEAK">%2$s</xliff:g> колдонуңуз.</string>
+    <string name="deprecated_api_title"><xliff:g id="app" example="Example Game">%1$s</xliff:g> Karsa API аталыштарынын эскиргендерин колдонот</string>
+    <string name="deprecated_api_replace"><xliff:g id="deprecated_name" example="fyi.quin.backtalk.action.SPEAK">%1$s</xliff:g> ордуна <xliff:g id="name" example="io.github.starkrush123.karsa.action.SPEAK">%2$s</xliff:g> колдонуңуз.</string>
   <string name="value_focus_delay_500ms">0,5 секунд</string>
   <string name="value_focus_delay_750ms">0,75 секунд</string>
   <string name="value_focus_delay_1000ms">1 секунд</string>
@@ -2837,25 +2842,25 @@
     <string name="speak_position_text_paragraph">Символ <xliff:g id="character" example="120">%1$d</xliff:g>, жалпы <xliff:g id="length" example="800">%2$d</xliff:g>, абзац <xliff:g id="paragraph" example="2">%3$d</xliff:g>, жалпы <xliff:g id="paragraphs" example="5">%4$d</xliff:g>, <xliff:g id="percent" example="15">%5$d</xliff:g>%%</string>
     <string name="speak_position_scroll">Жылдыруу абалы <xliff:g id="percent" example="40">%1$d</xliff:g>%%</string>
     <string name="shortcut_new_line">Жаңы сап</string>
-    <string name="title_pref_sandfly_keyboard_autocorrect">Автоматтык оңдоо</string>
-    <string name="title_pref_sandfly_keyboard_suggestions">Сөз сунуштары</string>
-    <string name="title_pref_sandfly_keyboard_suggestion_pause">Сунушту айтуу</string>
-    <string name="value_sandfly_keyboard_suggestion_pause_off">Өчүк</string>
-    <string name="value_sandfly_keyboard_suggestion_pause_immediately">Дароо</string>
-    <string name="title_pref_sandfly_keyboard_enter_types_suggestion">Enter айтылган сунушту терет</string>
-    <string name="sandfly_keyboard_pending_correction"><xliff:g id="word" example="receive">%1$s</xliff:g>, оңдоо</string>
-    <string name="title_pref_sandfly_keyboard_word_language">Сөздүк тили</string>
+    <string name="title_pref_karsa_keyboard_autocorrect">Автоматтык оңдоо</string>
+    <string name="title_pref_karsa_keyboard_suggestions">Сөз сунуштары</string>
+    <string name="title_pref_karsa_keyboard_suggestion_pause">Сунушту айтуу</string>
+    <string name="value_karsa_keyboard_suggestion_pause_off">Өчүк</string>
+    <string name="value_karsa_keyboard_suggestion_pause_immediately">Дароо</string>
+    <string name="title_pref_karsa_keyboard_enter_types_suggestion">Enter айтылган сунушту терет</string>
+    <string name="karsa_keyboard_pending_correction"><xliff:g id="word" example="receive">%1$s</xliff:g>, оңдоо</string>
+    <string name="title_pref_karsa_keyboard_word_language">Сөздүк тили</string>
     <string name="value_word_language_system">Системанын тили</string>
-    <string name="title_pref_sandfly_keyboard_delete_learned_words">Үйрөнгөн сөздөрдү өчүрүү</string>
-    <string name="sandfly_keyboard_learned_words_deleted">Үйрөнгөн сөздөр өчүрүлдү</string>
+    <string name="title_pref_karsa_keyboard_delete_learned_words">Үйрөнгөн сөздөрдү өчүрүү</string>
+    <string name="karsa_keyboard_learned_words_deleted">Үйрөнгөн сөздөр өчүрүлдү</string>
     <string name="shortcut_next_word_suggestion">Кийинки сөз сунушу</string>
     <string name="shortcut_previous_word_suggestion">Мурунку сөз сунушу</string>
     <string name="shortcut_type_word_suggestion">Сөз сунушун терүү</string>
-    <string name="sandfly_keyboard_no_suggestions">Сунуштар жок</string>
-    <string name="sandfly_keyboard_suggestions_off">Сөз сунуштары өчүк</string>
-    <string name="sandfly_keyboard_no_word_list">Бул тил үчүн сөздүк жок</string>
-    <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, оңдолду</string>
-    <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, оңдоо жокко чыгарылды</string>
+    <string name="karsa_keyboard_no_suggestions">Сунуштар жок</string>
+    <string name="karsa_keyboard_suggestions_off">Сөз сунуштары өчүк</string>
+    <string name="karsa_keyboard_no_word_list">Бул тил үчүн сөздүк жок</string>
+    <string name="karsa_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, оңдолду</string>
+    <string name="karsa_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, оңдоо жокко чыгарылды</string>
     <string name="word_suggestions_hint">Тандоо үчүн өйдө же ылдый сүрүңүз, андан соң терүү үчүн эки жолу таптаңыз</string>
     <string name="title_pref_cyrillic_text_recognition">Кириллица текстин таануу</string>
     <string name="cyrillic_text_model_missing"><xliff:g id="language" example="Russian">%1$s</xliff:g> тили үчүн текстти таануу модели жок. Аны Сүрөт жана экран сүрөттөмөлөрү, Кириллица текстин таануу бөлүмүнөн жүктөп алыңыз.</string>

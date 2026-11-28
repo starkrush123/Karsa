@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Tarkastele rivin loppua</string>
     <string name="keycombo_menu_review_click">Klikkaa tarkastelukohdistimen kohdalla</string>
     <string name="keycombo_menu_review_long_click">Klikkaa pitkään tarkastelukohdistimen kohdalla</string>
-    <string name="keycombo_menu_review_move_to_focus">Siirrä tarkastelukohdistin SandFly-korostukseen</string>
-    <string name="keycombo_menu_focus_review_cursor">Siirrä SandFly-korostus tarkastelukohdistimeen</string>
+    <string name="keycombo_menu_review_move_to_focus">Siirrä tarkastelukohdistin Karsa-korostukseen</string>
+    <string name="keycombo_menu_focus_review_cursor">Siirrä Karsa-korostus tarkastelukohdistimeen</string>
     <string name="keycombo_menu_review_cursor_on">Laita tarkastelukohdistin päälle</string>
     <string name="keycombo_menu_review_cursor_off">Laita tarkastelukohdistin pois päältä</string>
     <string name="keycombo_menu_recognize_screen_text">Tunnista näytön teksti</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">Ei seuraavaa objektia</string>
     <string name="object_navigation_no_previous">Ei edellistä objektia</string>
     <string name="no_focusable_item">Ei korostettavaa kohdetta</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">Välitä näppäimet ilman SandFly-näppäintä tälle sovellukselle</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Välitä näppäimet ilman Karsa-näppäintä tälle sovellukselle</string>
     <string name="pass_keys_to_app_on">Näppäimet välitetään sovellukselle %1$s</string>
     <string name="pass_keys_to_app_off">Näppäimiä ei välitetä sovellukselle %1$s</string>
     <plurals name="object_navigation_group">
         <item quantity="one">Ryhmä, %d kohde</item>
         <item quantity="other">Ryhmä, %d kohdetta</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">Laita SandFly-näppäimistösyöte päälle tai pois päältä</string>
-    <string name="keyboard_input_off">SandFly-näppäimistösyöte pois päältä</string>
-    <string name="keyboard_input_on">SandFly-näppäimistösyöte päällä</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Laita Karsa-näppäimistösyöte päälle tai pois päältä</string>
+    <string name="keyboard_input_off">Karsa-näppäimistösyöte pois päältä</string>
+    <string name="keyboard_input_on">Karsa-näppäimistösyöte päällä</string>
 </resources>

@@ -6,7 +6,7 @@
     <string name="new_features_0_8_0_commands_title">Kommandon och inställningar</string>
     <string name="new_features_0_8_0_speech_title">Ljud, tal och igenkänning</string>
     <string name="new_features_0_8_0_gesture_trainer_heading">Rörelsetränare</string>
-    <string name="new_features_0_8_0_gesture_trainer">Rörelsetränaren mäter dina rörelser mot de gränser som SandFly använder och anger vilka inställningar du ska ändra. Gå till Inställningar, Hjälp och feedback, Rörelsetränare, välj en grupp och gör varje rörelse 3 gånger. Den kräver Android 13 eller senare.</string>
+    <string name="new_features_0_8_0_gesture_trainer">Rörelsetränaren mäter dina rörelser mot de gränser som Karsa använder och anger vilka inställningar du ska ändra. Gå till Inställningar, Hjälp och feedback, Rörelsetränare, välj en grupp och gör varje rörelse 3 gånger. Den kräver Android 13 eller senare.</string>
     <string name="new_features_0_8_0_taps_heading">Trippeltryck och Fyrdubbeltryck</string>
     <string name="new_features_0_8_0_taps">Tryckningar med ett finger var som helst på skärmen. Gå till Inställningar, Rörelser, 1 finger. De har inget kommando som standard och kräver Android 13 eller senare.</string>
     <string name="new_features_0_8_0_hold_touch_heading">Håll en beröring på objektet i fokus</string>
@@ -14,15 +14,15 @@
     <string name="new_features_0_8_0_blackberry_heading">BlackBerry-läge</string>
     <string name="new_features_0_8_0_blackberry">Rörelser, tangenter och ljud som liknar dem i BlackBerry 10 Screen Reader. Gå till Inställningar, Inställningsprofiler, BlackBerry-läge, eller använd kommandot Slå på eller av BlackBerry-läget.</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">Tangentbordsövning</string>
-    <string name="new_features_0_8_0_keyboard_practice">SandFly läser upp varje tangent du trycker på och kommandot den kör, utan att köra det. Gå till Inställningar, Hjälp och feedback, Tangentbordsövning, eller tryck på SandFly-tangent + K i VoiceOver-tangentbordslayout. Tryck på tangenterna igen, Bakåt eller Esc för att avsluta.</string>
+    <string name="new_features_0_8_0_keyboard_practice">Karsa läser upp varje tangent du trycker på och kommandot den kör, utan att köra det. Gå till Inställningar, Hjälp och feedback, Tangentbordsövning, eller tryck på Karsa-tangent + K i VoiceOver-tangentbordslayout. Tryck på tangenterna igen, Bakåt eller Esc för att avsluta.</string>
     <string name="new_features_0_8_0_suggestions_heading">Autokorrigering och Ordförslag</string>
-    <string name="new_features_0_8_0_suggestions">SandFly-tangentbordet kan rätta felstavade ord och lista förslag för ordet du skriver. Uppåtpil och Nedåtpil flyttar mellan förslagen, och Retur skriver ett av dem. Gå till Inställningar, Skrivning, Fysiskt tangentbord. Båda är avstängda som standard.</string>
+    <string name="new_features_0_8_0_suggestions">Karsa-tangentbordet kan rätta felstavade ord och lista förslag för ordet du skriver. Uppåtpil och Nedåtpil flyttar mellan förslagen, och Retur skriver ett av dem. Gå till Inställningar, Skrivning, Fysiskt tangentbord. Båda är avstängda som standard.</string>
     <string name="new_features_0_8_0_password_heading">Läs upp lösenordstecken</string>
-    <string name="new_features_0_8_0_password">Med SandFly-tangentbordet läser SandFly upp tecknen som skrivs i ett lösenordsfält. Gå till Inställningar, Skrivning, Fysiskt tangentbord, Läs upp lösenordstecken. Bokstavera lösenordsfältet, i Inställningar, Kommandon, Textredigering, bokstaverar fältet.</string>
+    <string name="new_features_0_8_0_password">Med Karsa-tangentbordet läser Karsa upp tecknen som skrivs i ett lösenordsfält. Gå till Inställningar, Skrivning, Fysiskt tangentbord, Läs upp lösenordstecken. Bokstavera lösenordsfältet, i Inställningar, Kommandon, Textredigering, bokstaverar fältet.</string>
     <string name="new_features_0_8_0_send_key_heading">Skicka-tangent</string>
     <string name="new_features_0_8_0_send_key">På en tangentbordstelefon trycker Skicka-tangenten på knappen Skicka i meddelandeappar.</string>
     <string name="new_features_0_8_0_browse_mode_heading">Snabbsökning och läsläge</string>
-    <string name="new_features_0_8_0_browse_mode">I läsläge flyttar Tangent för snabbsökning tillsammans med en bokstav till nästa objekt som börjar med den bokstaven. Gå till Inställningar, Kortkommandon, Snabbsökning. ”Layout för tangentbordstelefon, enkla tangenter” har läsläge: tryck två gånger på SandFly-tangenten.</string>
+    <string name="new_features_0_8_0_browse_mode">I läsläge flyttar Tangent för snabbsökning tillsammans med en bokstav till nästa objekt som börjar med den bokstaven. Gå till Inställningar, Kortkommandon, Snabbsökning. ”Layout för tangentbordstelefon, enkla tangenter” har läsläge: tryck två gånger på Karsa-tangenten.</string>
     <string name="new_features_0_8_0_braille_heading">Punktskrift</string>
     <string name="new_features_0_8_0_braille">Nya punktskriftstabeller: indonesiska och Unicode-punktskrift. Gå till Inställningar, Punktskrift, Punktskriftstangentbord, Språk, Lägg till ett språk. Håll tangentbordet öppet efter sändning och Återgå till föregående tangentbord finns i Inställningar, Punktskrift, Punktskriftstangentbord.</string>
     <string name="new_features_0_8_0_voice_editing_heading">Starta röstredigering</string>
@@ -38,7 +38,7 @@
     <string name="new_features_0_8_0_tiles_heading">Appbrickor och Systembrickor</string>
     <string name="new_features_0_8_0_tiles">Kommandokategorier som aktiverar snabbinställningsbrickor. Gå till Inställningar, Kommandon.</string>
     <string name="new_features_0_8_0_search_commands_heading">Sök kommandon</string>
-    <string name="new_features_0_8_0_search_commands">Sökfältet högst upp i Inställningar, Kommandon listar de kommandon som matchar orden du skriver. Skärmen för varje kommando har Utför rörelse, Kör kommando och Lägg till i SandFly-menyn.</string>
+    <string name="new_features_0_8_0_search_commands">Sökfältet högst upp i Inställningar, Kommandon listar de kommandon som matchar orden du skriver. Skärmen för varje kommando har Utför rörelse, Kör kommando och Lägg till i Karsa-menyn.</string>
     <string name="new_features_0_8_0_help_heading">Hjälp</string>
     <string name="new_features_0_8_0_help">Hjälp, i appfältet på inställningsskärmar, öppnar avsnittet i användarhandboken om skärmen.</string>
     <string name="new_features_0_8_0_script_code_heading">Skriptkod</string>

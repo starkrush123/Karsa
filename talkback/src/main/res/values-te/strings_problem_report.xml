@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">సమస్యను మళ్లీ కలిగించే దశలు</string>
     <string name="title_pref_problem_report_email">ప్రత్యుత్తరాల కోసం ఇమెయిల్</string>
     <string name="title_pref_problem_report_device">పరికర సమాచారాన్ని చేర్చండి</string>
-    <string name="title_pref_problem_report_log">SandFly లాగ్‌ను చేర్చండి</string>
+    <string name="title_pref_problem_report_log">Karsa లాగ్‌ను చేర్చండి</string>
     <string name="summary_pref_problem_report_log">స్క్రీన్ నుండి వచనాన్ని కలిగి ఉండవచ్చు</string>
     <string name="title_pref_problem_report_send">పంపండి</string>
     <string name="summary_pref_problem_report_sending">పంపుతోంది</string>

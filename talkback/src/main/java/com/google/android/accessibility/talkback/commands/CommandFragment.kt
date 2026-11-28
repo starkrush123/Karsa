@@ -38,7 +38,7 @@ import com.google.android.accessibility.talkback.scripting.Scripts
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 
 /**
- * One command: Run command, its item in the SandFly menu, and the gestures, arrow keys and keyboard
+ * One command: Run command, its item in the Karsa menu, and the gestures, arrow keys and keyboard
  * shortcut that run it, to change or add to.
  */
 class CommandFragment : TalkbackBaseFragment() {
@@ -83,7 +83,7 @@ class CommandFragment : TalkbackBaseFragment() {
           R.string.command_remove_gesture,
           gestures,
         ),
-        // Keymaps whose arrow keys move SandFly focus, such as NVDA's, have no arrow key navigation.
+        // Keymaps whose arrow keys move Karsa focus, such as NVDA's, have no arrow key navigation.
         Section(
           "arrow_keys",
           R.string.keycombo_menu_category_arrow_key_nav,
@@ -116,7 +116,7 @@ class CommandFragment : TalkbackBaseFragment() {
     val command = command ?: return
 
     addRun(command)
-    addSandflyMenu(command)
+    addKarsaMenu(command)
     ButtonCommands.kindOf(context, command.value)?.let { addButtonWords(it) }
     for (section in sections) {
       addSection(section, command)
@@ -208,7 +208,7 @@ class CommandFragment : TalkbackBaseFragment() {
     }
   }
 
-  /** Adds Run command, which leaves SandFly settings and runs [command] in the app shown before. */
+  /** Adds Run command, which leaves Karsa settings and runs [command] in the app shown before. */
   private fun addRun(command: Commands.Command) {
     preferenceScreen.addPreference(
       AccessibilitySuitePreference(requireContext()).apply {
@@ -226,7 +226,7 @@ class CommandFragment : TalkbackBaseFragment() {
   }
 
   /**
-   * Leaves SandFly settings, bringing back the app shown before, and runs [command] there once that
+   * Leaves Karsa settings, bringing back the app shown before, and runs [command] there once that
    * app is in front.
    */
   private fun runCommand(command: Commands.Command) {
@@ -236,27 +236,27 @@ class CommandFragment : TalkbackBaseFragment() {
       .postDelayed({ TalkBackService.getInstance()?.performCommand(value) }, RUN_DELAY_MS)
   }
 
-  /** Adds Add to SandFly menu, or Remove from SandFly menu while [command] is in it. */
-  private fun addSandflyMenu(command: Commands.Command) {
+  /** Adds Add to Karsa menu, or Remove from Karsa menu while [command] is in it. */
+  private fun addKarsaMenu(command: Commands.Command) {
     val context = requireContext()
     preferenceScreen.addPreference(
       AccessibilitySuitePreference(context).apply {
-        key = "pref_command_sandfly_menu"
+        key = "pref_command_karsa_menu"
         isPersistent = false
         isIconSpaceReserved = false
-        title = sandflyMenuTitle(CommandMenus.isInSandfly(context, prefs, command.value))
+        title = karsaMenuTitle(CommandMenus.isInKarsa(context, prefs, command.value))
         setOnPreferenceClickListener { row ->
-          val add = !CommandMenus.isInSandfly(context, prefs, command.value)
+          val add = !CommandMenus.isInKarsa(context, prefs, command.value)
           if (add) {
-            CommandMenus.addToSandfly(context, prefs, command.value)
+            CommandMenus.addToKarsa(context, prefs, command.value)
           } else {
-            CommandMenus.removeFromSandfly(context, prefs, command.value)
+            CommandMenus.removeFromKarsa(context, prefs, command.value)
           }
-          row.title = sandflyMenuTitle(add)
+          row.title = karsaMenuTitle(add)
           PreferencesActivityUtils.announceText(
             getString(
-              if (add) R.string.command_added_to_sandfly_menu
-              else R.string.command_removed_from_sandfly_menu,
+              if (add) R.string.command_added_to_karsa_menu
+              else R.string.command_removed_from_karsa_menu,
               command.label,
             ),
             context,
@@ -267,10 +267,10 @@ class CommandFragment : TalkbackBaseFragment() {
     )
   }
 
-  private fun sandflyMenuTitle(inMenu: Boolean): String =
+  private fun karsaMenuTitle(inMenu: Boolean): String =
     getString(
-      if (inMenu) R.string.command_remove_from_sandfly_menu
-      else R.string.command_add_to_sandfly_menu
+      if (inMenu) R.string.command_remove_from_karsa_menu
+      else R.string.command_add_to_karsa_menu
     )
 
   /** Waits for a gesture, then asks to assign it to [command]. */
@@ -421,7 +421,7 @@ class CommandFragment : TalkbackBaseFragment() {
         isPersistent = false
         isIconSpaceReserved = false
         title = getString(R.string.command_add_braille_cell)
-        // The cell is typed on SandFly's braille surface.
+        // The cell is typed on Karsa's braille surface.
         isEnabled = brailleCells.canRecord
         setOnPreferenceClickListener {
           brailleCells.record { cell ->

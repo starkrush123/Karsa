@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">ସମସ୍ୟା ପୁଣି ଘଟାଇବାର ପଦକ୍ଷେପ</string>
     <string name="title_pref_problem_report_email">ଉତ୍ତର ପାଇଁ ଇମେଲ୍</string>
     <string name="title_pref_problem_report_device">ଉପକରଣ ସୂଚନା ଅନ୍ତର୍ଭୂକ୍ତ କରନ୍ତୁ</string>
-    <string name="title_pref_problem_report_log">SandFly ଲଗ ଅନ୍ତର୍ଭୂକ୍ତ କରନ୍ତୁ</string>
+    <string name="title_pref_problem_report_log">Karsa ଲଗ ଅନ୍ତର୍ଭୂକ୍ତ କରନ୍ତୁ</string>
     <string name="summary_pref_problem_report_log">ସ୍କ୍ରିନରୁ ଟେକ୍ସଟ୍ ଧାରଣ କରିପାରେ</string>
     <string name="title_pref_problem_report_send">ପଠାନ୍ତୁ</string>
     <string name="summary_pref_problem_report_sending">ପଠାଉଛି</string>

@@ -29,8 +29,8 @@ import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
 
 /**
  * Switches to the app before the one on screen, for the Previous app command and for the Overview
- * action performed again while SandFly's overview is on screen. Reads the recent tasks through
- * Shizuku when it runs and allows SandFly. Otherwise performs the system's Recents action twice.
+ * action performed again while Karsa's overview is on screen. Reads the recent tasks through
+ * Shizuku when it runs and allows Karsa. Otherwise performs the system's Recents action twice.
  *
  * Runs on the main thread.
  */
@@ -94,7 +94,7 @@ object PreviousApp {
   }
 
   /**
-   * The Recents action counts from the task in front, which is SandFly's overview when
+   * The Recents action counts from the task in front, which is Karsa's overview when
    * [fromOverview], so it would return to the app that the overview was opened from.
    */
   internal fun afterRead(

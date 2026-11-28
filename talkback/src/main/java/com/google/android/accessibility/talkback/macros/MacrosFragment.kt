@@ -531,7 +531,7 @@ class MacroFragment : MacroEditorFragment() {
   }
 
   /**
-   * Records steps as the user does them, to be added where Add step adds a step. SandFly's
+   * Records steps as the user does them, to be added where Add step adds a step. Karsa's
    * settings go to the back, showing the app before them, or the macro's app is opened. [created]
    * when the macro was made for the recording, which deletes it when nothing is kept.
    */

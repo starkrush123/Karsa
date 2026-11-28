@@ -162,7 +162,7 @@
     <string name="script_builder_speech_find">Cserélendő szöveg</string>
     <string name="script_builder_speech_replace_with">Csere erre</string>
     <string name="script_builder_speech_text">Szöveg</string>
-    <string name="script_builder_speech_text_help">A {text} az, amit a SandFly mondana.</string>
+    <string name="script_builder_speech_text_help">A {text} az, amit a Karsa mondana.</string>
     <string name="script_builder_when_app_leave">Amikor az alkalmazás bezárul</string>
     <string name="script_builder_when_text_change">Amikor a szöveg megváltozik</string>
     <string name="script_builder_when_content_change">Amikor a képernyő megváltozik</string>
@@ -182,7 +182,7 @@
     <string name="script_builder_time">Időpont</string>
     <string name="script_builder_time_error">Adjon meg egy időpontot, például 08:30</string>
     <string name="script_builder_command_defaults">Alapértelmezések megosztáskor</string>
-    <string name="script_builder_command_menu">A SandFly-menüben</string>
+    <string name="script_builder_command_menu">A Karsa-menüben</string>
     <string name="script_builder_command_control">Felolvasásvezérlőként</string>
     <string name="script_builder_command_gesture">Kézmozdulat</string>
     <string name="script_builder_command_keys">Billentyűk</string>
@@ -219,7 +219,7 @@
         <item quantity="other">Legfeljebb %1$d szint</item>
     </plurals>
     <string name="script_builder_change_speech">Beszéd módosítása</string>
-    <string name="script_builder_change_speech_summary">A SandFly által az elemhez mondott szöveg eltávolítása, cseréje vagy átrendezése</string>
+    <string name="script_builder_change_speech_summary">A Karsa által az elemhez mondott szöveg eltávolítása, cseréje vagy átrendezése</string>
     <string name="script_builder_edits">Szerkesztések</string>
     <string name="script_builder_add_edit">Szerkesztés hozzáadása</string>
     <string name="script_builder_edit_remove">Szöveg eltávolítása</string>
@@ -272,9 +272,9 @@
     <string name="script_builder_read_place">Benne lévő elem: %1$s</string>
     <string name="script_builder_read_text_before">Előtte lévő szöveg</string>
     <string name="script_builder_read_above">Ha üres, a fenti elem használata</string>
-    <string name="script_ai_build">Szkript készítése SandFly Pro segítségével</string>
-    <string name="script_ai_change">Módosítás SandFly Pro segítségével</string>
-    <string name="script_ai_review">Írta: SandFly Pro</string>
+    <string name="script_ai_build">Szkript készítése Karsa Pro segítségével</string>
+    <string name="script_ai_change">Módosítás Karsa Pro segítségével</string>
+    <string name="script_ai_review">Írta: Karsa Pro</string>
     <string name="script_ai_held">Elfogadásig nem engedélyezett: %1$s</string>
     <string name="script_ai_accept">Elfogadás</string>
     <string name="script_ai_ask_changes">Módosítások kérése</string>

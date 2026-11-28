@@ -186,12 +186,12 @@ class ScriptRuntime(
   override fun isOvertime(): Boolean = SystemClock.uptimeMillis() > deadline
 
   override fun call(method: String, json: String?): String? {
-    val call = calls[method] ?: apiError("SandFly has no $method")
+    val call = calls[method] ?: apiError("Karsa has no $method")
     call.permission?.let(::requirePermission)
     // Otherwise a script could keep Backtalk's settings from being used, or turn its own
     // permissions back on there.
     apiCheck(call.permission !in REFUSED_IN_BACKTALK || !manager.inBacktalk) {
-      "Scripts can't use ${call.permission?.key} on SandFly's own screens"
+      "Scripts can't use ${call.permission?.key} on Karsa's own screens"
     }
     // An empty Lua table is encoded as [].
     val result = call.handle(json?.takeUnless { it == "[]" }?.let { JSONObject(it) } ?: JSONObject())
@@ -238,7 +238,7 @@ class ScriptRuntime(
     on("speech.stop", SPEECH) { if (!manager.inBacktalk) manager.feedback.stopSpeech() }
     on("speech.isSpeaking") { manager.feedback.services.isSpeaking() }
     on("feedback.mute", SPEECH) { args ->
-      apiCheck(!manager.inBacktalk) { "Scripts can't mute SandFly on its own screens" }
+      apiCheck(!manager.inBacktalk) { "Scripts can't mute Karsa on its own screens" }
       val ms = args.optDouble("ms", Double.NaN)
       apiCheck(ms.isFinite() && ms > 0) {
         "sf.feedback.mute needs a time in milliseconds, up to ${OutputMute.MAX_MS}"
@@ -265,7 +265,7 @@ class ScriptRuntime(
     }
     on("commands.list") { commandList() }
     on("commands.run", INPUT) { args ->
-      apiCheck(!manager.inBacktalk) { "Scripts can't run commands on SandFly's own screens" }
+      apiCheck(!manager.inBacktalk) { "Scripts can't run commands on Karsa's own screens" }
       val value = args.optString("id")
       apiCheck(isKnownCommand(value)) {
         "Unknown command $value. sf.commands.list() gives the commands."
@@ -276,7 +276,7 @@ class ScriptRuntime(
     }
     // The permissions a macro needs are those of its steps, checked below.
     on("macros.run") { args ->
-      apiCheck(!manager.inBacktalk) { "Scripts can't run macros on SandFly's own screens" }
+      apiCheck(!manager.inBacktalk) { "Scripts can't run macros on Karsa's own screens" }
       val path = args.optString("file")
       apiCheck(path.isNotEmpty() && !path.startsWith("/")) { "macros.run needs a path in the script" }
       val file = store.file(id, path)
@@ -322,7 +322,7 @@ class ScriptRuntime(
     on("node.labeledBy", SCREEN) { nodes.labeledBy(handle(it)) }
     on("node.labelFor", SCREEN) { nodes.labelFor(handle(it)) }
     on("touch.lock", ACTIONS) { args ->
-      apiCheck(!manager.inBacktalk) { "Scripts can't lock touch on SandFly's own screens" }
+      apiCheck(!manager.inBacktalk) { "Scripts can't lock touch on Karsa's own screens" }
       val ms = args.optDouble("ms", Double.NaN)
       apiCheck(ms.isFinite() && ms > 0) {
         "sf.touch.lock needs a time in milliseconds, up to ${TouchLock.MAX_SCRIPT_MS}"
@@ -630,7 +630,7 @@ class ScriptRuntime(
   private var commandListCache: JSONArray? = null
 
   /**
-   * SandFly's commands that a script may run: all but script commands, Open app, App shortcuts and
+   * Karsa's commands that a script may run: all but script commands, Open app, App shortcuts and
    * turning scripts off.
    */
   private fun commandList(): JSONArray =
@@ -770,7 +770,7 @@ class ScriptRuntime(
           unsettled--
         }
         val outcome =
-          if (ok) "value" to value else "error" to (value as? String ?: "SandFly could not do it")
+          if (ok) "value" to value else "error" to (value as? String ?: "Karsa could not do it")
         dispatch("settle", jsonObject("id" to promiseId, "ok" to ok, outcome))
       }
     }
@@ -953,7 +953,7 @@ class ScriptRuntime(
     }
 
     /**
-     * Commands that pause or silence SandFly, act on the system or the microphone, or use the
+     * Commands that pause or silence Karsa, act on the system or the microphone, or use the
      * clipboard: they need the permission of the calls that do the same.
      */
     private val COMMAND_PERMISSIONS: Map<String, ScriptPermission> =

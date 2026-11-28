@@ -32,7 +32,7 @@
 
 namespace {
 
-constexpr const char* kTag = "SandFlyWhisper";
+constexpr const char* kTag = "KarsaWhisper";
 
 struct Model {
   whisper_context* context;

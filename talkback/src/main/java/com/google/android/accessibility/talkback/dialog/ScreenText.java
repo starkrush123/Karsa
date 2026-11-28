@@ -557,7 +557,7 @@ final class ScreenText {
       return moved;
     }
 
-    /** Sends the scroll from the main thread, recorded as SandFly's own, which says nothing. */
+    /** Sends the scroll from the main thread, recorded as Karsa's own, which says nothing. */
     private boolean send(int action) {
       FutureTask<Boolean> task =
           new FutureTask<>(

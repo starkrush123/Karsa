@@ -37,7 +37,7 @@
     <string name="notification_private_format_message">Жеке хабарландыру мазмұнының орнына айтылады. Толтырғыштар: {app}, {category} және {time}.</string>
     <string name="notification_category_voice">Дауыс</string>
     <string name="notification_voice_title">Дауыс</string>
-    <string name="notification_voice_sandfly">SandFly дауысы</string>
+    <string name="notification_voice_karsa">Karsa дауысы</string>
     <string name="notification_detect_language_title">Тілді анықтау</string>
     <string name="notification_detect_language_summary">Әр хабарландыруды өзі жазылған тілде айтады. «Сөйлеу» параметрлеріндегі «Тілді автоматты ауыстыру» қажет.</string>
     <string name="notification_sound_before_title">Хабарландырулар алдында дыбыс</string>
@@ -117,7 +117,7 @@
     <string name="notification_summary_newest_first_title">Алдымен ең жаңасы</string>
     <string name="notification_summary_name_title">Сіздің атыңыз</string>
     <string name="notification_summary_gap_title">Хабарландырулар арасында үзіліс</string>
-    <string name="notification_summary_needs_sandfly">Хабарландыруларды оқу үшін SandFly қосыңыз</string>
+    <string name="notification_summary_needs_karsa">Хабарландыруларды оқу үшін Karsa қосыңыз</string>
     <string name="notification_summary_no_access">Хабарландыруға қол жеткізу өшірулі</string>
     <string name="notification_summary_morning">Қайырлы таң.</string>
     <string name="notification_summary_afternoon">Қайырлы күн.</string>
@@ -199,7 +199,7 @@
     <string name="notification_outcome_busy">Оқылмады: басқа хабарландыру оқылды</string>
     <string name="notification_outcome_call">Қоңырау ретінде хабарланды</string>
     <string name="notification_outcome_waiting">Оқылуын күтуде</string>
-    <string name="notification_outcome_sandfly_voice">SandFly дауысымен оқылды: дауыс профилі істемеді</string>
+    <string name="notification_outcome_karsa_voice">Karsa дауысымен оқылды: дауыс профилі істемеді</string>
     <string name="notification_outcome_silenced">Оқылмады: сөйлеу өшірулі</string>
     <string name="notification_outcome_cancelled">Оқылмады: басталмай тұрып тоқтатылды</string>
     <string name="notification_outcome_too_many">Оқылмады: тым көп хабарландыру күтуде</string>
@@ -251,7 +251,7 @@
     <string name="notification_time_end">Дейін</string>
     <string name="notification_time_days">Күндер</string>
     <string name="notification_time_range"><xliff:g id="start" example="22:00">%1$s</xliff:g> - <xliff:g id="end" example="07:00">%2$s</xliff:g></string>
-    <string name="notification_permission_needed">SandFly осы шарт үшін сол рұқсатты қажет етеді</string>
+    <string name="notification_permission_needed">Karsa осы шарт үшін сол рұқсатты қажет етеді</string>
     <string name="notification_cond_bluetooth"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g> қосылған</string>
     <string name="notification_cond_bluetooth_not"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g> қосылмаған</string>
     <string name="notification_cond_bluetooth_any">Bluetooth аудио құрылғысы қосылған</string>
@@ -296,13 +296,13 @@
     <string name="notification_action_always_read">тыныш сағаттарда және хабарландырулар оқылмайтын басқа уақытта да оқу</string>
     <string name="notification_action_voice">дауыс профилімен оқу</string>
     <string name="notification_action_voice_value"><xliff:g id="profile" example="DECtalk">%1$s</xliff:g> арқылы оқу</string>
-    <string name="notification_action_voice_sandfly">SandFly дауысымен оқу</string>
+    <string name="notification_action_voice_karsa">Karsa дауысымен оқу</string>
     <string name="notification_voice_removed">Жойылған дауыс профилі</string>
     <string name="notification_action_format_value"><xliff:g id="format" example="{app}: {title}">%1$s</xliff:g> сөйлеу пішімін пайдалану</string>
     <string name="notification_action_max_words_value"><xliff:g id="words" example="10 words">%1$s</xliff:g> дейін оқу</string>
     <string name="notification_off">Өшірулі</string>
     <string name="notification_on">Қосулы</string>
-    <string name="notification_never_again">SandFly қайта іске қосылғанша</string>
+    <string name="notification_never_again">Karsa қайта іске қосылғанша</string>
     <string name="notification_percent"><xliff:g id="percent" example="100">%1$d</xliff:g>%%</string>
     <string name="notification_speech_tile_label">Хабарландыруларды дауыстап оқу</string>
     <string name="notification_speech_now_on">Хабарландыруларды дауыстап оқу қосылды</string>
@@ -313,8 +313,8 @@
     <string name="shortcut_read_last_notification">Соңғы хабарландыруды қайта оқу</string>
     <string name="shortcut_stop_notification">Хабарландыруды оқуды тоқтату</string>
     <string name="notification_test_posting">5 секундтан кейін сынақ хабарландыруы келеді</string>
-    <string name="notification_test_not_allowed">Алдымен SandFly-ға хабарландыруларды көрсетуге рұқсат беріңіз</string>
-    <string name="notification_test_content_title">SandFly сынақ</string>
+    <string name="notification_test_not_allowed">Алдымен Karsa-ға хабарландыруларды көрсетуге рұқсат беріңіз</string>
+    <string name="notification_test_content_title">Karsa сынақ</string>
     <string name="notification_test_content_text">Бұл хабарландыру параметрлеріңізге сай оқылатын сынақ хабарландыруы. 123456</string>
     <string name="notification_automation_on">Хабарландыруларды оқуды қосу</string>
     <string name="notification_automation_off">Хабарландыруларды оқуды өшіру</string>
@@ -398,5 +398,5 @@
         <item quantity="one"><xliff:g id="percent" example="76">%d</xliff:g> пайыз</item>
         <item quantity="other"><xliff:g id="percent" example="76">%d</xliff:g> пайыз</item>
     </plurals>
-    <string name="notification_over_other_voice_title">SandFly сөйлеуінің үстінен басқа дауыспен оқу</string>
+    <string name="notification_over_other_voice_title">Karsa сөйлеуінің үстінен басқа дауыспен оқу</string>
 </resources>

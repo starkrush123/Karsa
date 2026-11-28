@@ -52,7 +52,7 @@ import java.util.concurrent.TimeUnit
 
 /**
  * Web and email addresses, phone numbers and codes, such as one-time codes in a text message,
- * written in an item's text, offered by the Addresses and numbers item of the SandFly menu and
+ * written in an item's text, offered by the Addresses and numbers item of the Karsa menu and
  * reading control: addresses open, numbers open in the phone app, and codes are copied.
  *
  * Phone numbers, dates, times, addresses and flight numbers come from Android's text
@@ -84,7 +84,7 @@ class TextEntityMenu(private val pipeline: Pipeline.FeedbackReturner) : NodeMenu
     included(context).isNotEmpty()
 
   /**
-   * The items for the SandFly menu. None for the hint that actions are available
+   * The items for the Karsa menu. None for the hint that actions are available
    * ([includeAncestors] false), which would otherwise wait for the text classifier on focus.
    */
   override fun getMenuItemsForNode(
@@ -168,7 +168,7 @@ class TextEntityMenu(private val pipeline: Pipeline.FeedbackReturner) : NodeMenu
     private const val MAX_NODES = 40
     private const val MAX_CHARACTERS = 4_000
     private const val MAX_ENTITIES = 20
-    // The classifier answers in 20 to 250 ms on a Galaxy Z Fold7, and the SandFly menu and the
+    // The classifier answers in 20 to 250 ms on a Galaxy Z Fold7, and the Karsa menu and the
     // reading control's swipes wait for it.
     private const val CLASSIFY_TIMEOUT_MS = 1_000L
     private val MAY_HOLD = Regex("\\p{Nd}{4}|@|://|[a-zA-Z0-9]\\.[a-zA-Z]{2,}")
@@ -226,7 +226,7 @@ class TextEntityMenu(private val pipeline: Pipeline.FeedbackReturner) : NodeMenu
     private var lastText: String? = null
     private var lastClassified: List<Classified>? = null
 
-    /** The label of [entity] in the SandFly menu and the reading control. */
+    /** The label of [entity] in the Karsa menu and the reading control. */
     @JvmStatic
     fun labelOf(context: Context, entity: Entity): String =
       when (entity) {

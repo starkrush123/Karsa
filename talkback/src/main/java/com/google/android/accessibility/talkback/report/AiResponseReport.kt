@@ -26,7 +26,7 @@ import com.google.android.accessibility.utils.preference.BasePreferencesActivity
 /**
  * Report AI response: a problem report about the last text an AI model gave, such as an image
  * description, a screen description, live recognition or an AI agent task, for a response that is
- * offensive or wrong. The last response is kept in memory only, until SandFly stops.
+ * offensive or wrong. The last response is kept in memory only, until Karsa stops.
  */
 object AiResponseReport {
   @Volatile private var last: String? = null
@@ -39,7 +39,7 @@ object AiResponseReport {
     last = trimmed.take(MAX_RESPONSE)
   }
 
-  /** The last AI response, or null when there has been none since SandFly started. */
+  /** The last AI response, or null when there has been none since Karsa started. */
   @JvmStatic fun lastResponse(): String? = last
 
   /**

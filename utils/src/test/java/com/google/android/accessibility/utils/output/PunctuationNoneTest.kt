@@ -97,7 +97,7 @@ class PunctuationNoneTest {
   }
 
   @Test
-  fun charactersSaidBySandFly_stay() {
+  fun charactersSaidByKarsa_stay() {
     val text = SpannableStringBuilder("a, b")
     text.setSpan(TtsSpan.TextBuilder("comma").build(), 1, 2, Spanned.SPAN_INCLUSIVE_EXCLUSIVE)
     text.append(" (c)")

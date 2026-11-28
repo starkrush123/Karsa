@@ -30,7 +30,7 @@ import com.google.android.accessibility.talkback.shizuku.ShizukuShell;
 import com.google.android.accessibility.utils.FormFactorUtils;
 import kotlin.Unit;
 
-/** Volume keys: what the volume keys do while SandFly is on. */
+/** Volume keys: what the volume keys do while Karsa is on. */
 public class VolumeKeysFragment extends AdvancedSettingFragment {
   public VolumeKeysFragment() {
     super(R.xml.volume_keys_preferences, R.string.title_pref_volume_keys);
@@ -89,7 +89,7 @@ public class VolumeKeysFragment extends AdvancedSettingFragment {
         });
   }
 
-  /** Shows Volume up press and Volume down press only while SandFly handles every press. */
+  /** Shows Volume up press and Volume down press only while Karsa handles every press. */
   private void showSinglePresses(boolean takesAll) {
     setVisible(R.string.pref_volume_up_press_key, takesAll);
     setVisible(R.string.pref_volume_down_press_key, takesAll);

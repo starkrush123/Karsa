@@ -39,38 +39,47 @@ object PreparedFocusSpeech {
   const val MIN_AGE_MS = 100L
 
   private const val NO_WINDOW_ID = -1
+  private const val MAX_PREPARED = 4
 
   /**
-   * An announcement of focusing [node], which was read from the app to prepare it, and
-   * [containerTitle], the title of the container that working it out left focus in, which giving it
-   * must leave focus in too.
+   * An announcement of focusing [node], with [containerTitle] left as current container after
+   * building it, [expectedFrom] as the pivot it was computed from, and [fromCurrentCache] set when
+   * the node came from an unmodified traversal cache.
    */
   class Prepared(
     val node: AccessibilityNodeInfoCompat,
     val feedback: EventFeedback,
     val containerTitle: CharSequence,
+    val expectedFrom: AccessibilityNodeInfoCompat? = null,
+    val fromCurrentCache: Boolean = false,
   ) {
     internal val time = SystemClock.uptimeMillis()
 
     internal fun isFor(other: AccessibilityNodeInfoCompat): Boolean = node == other
   }
 
-  private val prepared = ArrayList<Prepared>(2)
+  private val prepared = ArrayList<Prepared>(MAX_PREPARED)
   private var windowId = NO_WINDOW_ID
 
   /** Keeps [feedback] as the announcement of focusing [node]; see [Prepared]. */
   @JvmStatic
+  @JvmOverloads
   fun put(
     node: AccessibilityNodeInfoCompat,
     feedback: EventFeedback,
     containerTitle: CharSequence,
+    expectedFrom: AccessibilityNodeInfoCompat? = null,
+    fromCurrentCache: Boolean = false,
   ) {
     if (node.windowId != windowId) {
       clear()
       windowId = node.windowId
     }
     prepared.removeAll { it.isFor(node) }
-    prepared += Prepared(node, feedback, containerTitle)
+    while (prepared.size >= MAX_PREPARED) {
+      prepared.removeAt(0)
+    }
+    prepared += Prepared(node, feedback, containerTitle, expectedFrom, fromCurrentCache)
   }
 
   /** Returns whether an announcement of focusing [node] is kept. */
@@ -78,23 +87,38 @@ object PreparedFocusSpeech {
   fun has(node: AccessibilityNodeInfoCompat): Boolean = find(node) != null
 
   /**
-   * Returns the announcement of focusing [node], or null if there is none or it was prepared less
-   * than [MIN_AGE_MS] ago, and forgets them all, since the focus is moving.
+   * Returns the ready announcement of focusing [node], or null if none is ready, and advances
+   * cached lookahead entries to keep only those prepared from [node].
    */
   @JvmStatic
   fun take(node: AccessibilityNodeInfoCompat): Prepared? {
     val found = find(node)
-    clear()
-    return found?.takeIf { isOldEnough(it.time, SystemClock.uptimeMillis()) }
+    advanceTo(node)
+    return found?.takeIf { isReady(it, SystemClock.uptimeMillis()) }
   }
 
   /**
-   * Returns the announcement of focusing [node], or null if there is none or it was prepared less
-   * than [MIN_AGE_MS] ago, and keeps them all.
+   * Returns the ready announcement of focusing [node], or null if none is ready, without mutating
+   * cached entries.
    */
   @JvmStatic
   fun peek(node: AccessibilityNodeInfoCompat): Prepared? =
-    find(node)?.takeIf { isOldEnough(it.time, SystemClock.uptimeMillis()) }
+    find(node)?.takeIf { isReady(it, SystemClock.uptimeMillis()) }
+
+  /** Retains only non-expired entries prepared from [newFocus] and discards the rest. */
+  @JvmStatic
+  fun advanceTo(newFocus: AccessibilityNodeInfoCompat) {
+    val now = SystemClock.uptimeMillis()
+    prepared.removeAll { now - it.time > MAX_AGE_MS || it.expectedFrom != newFocus }
+    if (prepared.isEmpty()) {
+      windowId = NO_WINDOW_ID
+    }
+  }
+
+  /** Whether [entry] may be used at [now]. Cache-backed entries need no freshness wait. */
+  @JvmStatic
+  fun isReady(entry: Prepared, now: Long): Boolean =
+    entry.fromCurrentCache || isOldEnough(entry.time, now)
 
   /** Whether an announcement prepared at [preparedTime] may be used at [now]; see [MIN_AGE_MS]. */
   @JvmStatic

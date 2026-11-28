@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Tocca <xliff:g id="taps">%1$s</xliff:g> con <xliff:g id="fingers">%2$s</xliff:g>. Appoggia le dita insieme e sollevale insieme, rapidamente, senza scorrere.</string>
     <string name="gesture_trainer_how_taps_quick">Fai i tocchi rapidi e nello stesso punto: il tocco successivo deve arrivare entro <xliff:g id="gap">%1$d</xliff:g> ms dal precedente.</string>
     <string name="gesture_trainer_how_hold">Appoggia <xliff:g id="fingers">%1$s</xliff:g> sullo schermo insieme e tienile ferme, senza scorrere, per almeno <xliff:g id="hold">%2$d</xliff:g> ms.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Se non è assegnato un altro comando, questo gesto disattiva SandFly. Nell\'allenatore non esegue nulla.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Se non è assegnato un altro comando, questo gesto disattiva Karsa. Nell\'allenatore non esegue nulla.</string>
     <string name="gesture_trainer_how_taps_hold">Tocca <xliff:g id="taps">%1$s</xliff:g> con <xliff:g id="fingers">%2$s</xliff:g> e, all\'ultimo tocco, lascia le dita ferme sullo schermo per almeno <xliff:g id="hold">%3$d</xliff:g> ms.</string>
     <string name="gesture_trainer_how_three_finger_hand">Usa il pollice, l\'indice e il medio.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Metti l\'indice e il medio uno accanto all\'altro, e il pollice e l\'anulare a qualche centimetro di distanza ai due lati. Poi unisci tutti e quattro i polpastrelli in un punto.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Gli scuotimenti sono leggeri. Un valore più alto di <xliff:g id="setting">%1$s</xliff:g> rileva scuotimenti più leggeri, e può rilevare come scuotimento il trasporto del telefono.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Il secondo scorrimento inizia tardi. Un valore più lungo di <xliff:g id="setting">%1$s</xliff:g> consente un secondo scorrimento più tardivo, e un singolo scorrimento attende quindi più a lungo prima di essere eseguito.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> è attivo.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> è disattivato: gli scorrimenti con due dita scorrono l\'app, e anche uno strofinamento per lo più scorre. Con l\'impostazione attiva, gli scorrimenti con due dita eseguono comandi di SandFly invece di scorrere.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> è disattivato: gli scorrimenti con due dita scorrono l\'app, e anche uno strofinamento per lo più scorre. Con l\'impostazione attiva, gli scorrimenti con due dita eseguono comandi di Karsa invece di scorrere.</string>
     <string name="gesture_trainer_measure_first_stroke">primo scorrimento <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">secondo scorrimento <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">gesto intero <xliff:g id="ms">%1$d</xliff:g> ms</string>

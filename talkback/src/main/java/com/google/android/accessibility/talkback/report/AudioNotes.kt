@@ -28,7 +28,7 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils
 
 /**
  * Notes for problem reports what plays and records each time that changes: the usage and output of
- * every player that plays, SandFly's own speech and sounds among them, the source of every
+ * every player that plays, Karsa's own speech and sounds among them, the source of every
  * recording and whether Android silences it, and the audio mode. Kept in memory, so the notes are
  * there on phones whose log apps can't read.
  */

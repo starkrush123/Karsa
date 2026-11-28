@@ -78,9 +78,9 @@ class BlackBerryModeTest {
   }
 
   @Test
-  fun unknownLayoutIsSandFly() {
+  fun unknownLayoutIsKarsa() {
     prefs.edit().putString(GestureLayout.KEY, "windows phone").commit()
-    assertEquals(GestureLayout.SANDFLY, GestureLayout.current(prefs))
+    assertEquals(GestureLayout.KARSA, GestureLayout.current(prefs))
   }
 
   @Test

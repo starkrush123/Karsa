@@ -162,7 +162,7 @@
     <string name="script_builder_speech_find">భర్తీ చేయాల్సిన టెక్స్ట్</string>
     <string name="script_builder_speech_replace_with">దీనితో భర్తీ చేయండి</string>
     <string name="script_builder_speech_text">టెక్స్ట్</string>
-    <string name="script_builder_speech_text_help">{text} అంటే SandFly చెప్పేది.</string>
+    <string name="script_builder_speech_text_help">{text} అంటే Karsa చెప్పేది.</string>
     <string name="script_builder_when_app_leave">యాప్ మూసివేసినప్పుడు</string>
     <string name="script_builder_when_text_change">టెక్స్ట్ మారినప్పుడు</string>
     <string name="script_builder_when_content_change">స్క్రీన్ మారినప్పుడు</string>
@@ -182,7 +182,7 @@
     <string name="script_builder_time">సమయం</string>
     <string name="script_builder_time_error">08:30 వంటి సమయాన్ని నమోదు చేయండి</string>
     <string name="script_builder_command_defaults">షేర్ చేసినప్పుడు డిఫాల్ట్‌లు</string>
-    <string name="script_builder_command_menu">SandFly మెనూలో</string>
+    <string name="script_builder_command_menu">Karsa మెనూలో</string>
     <string name="script_builder_command_control">రీడింగ్ కంట్రోల్‌గా</string>
     <string name="script_builder_command_gesture">సంజ్ఞ</string>
     <string name="script_builder_command_keys">కీలు</string>
@@ -219,7 +219,7 @@
         <item quantity="other">%1$d స్థాయిల వరకు</item>
     </plurals>
     <string name="script_builder_change_speech">స్పీచ్‌ను మార్చండి</string>
-    <string name="script_builder_change_speech_summary">ఐటెమ్ కోసం SandFly చెప్పేదాన్ని తీసివేయండి, భర్తీ చేయండి లేదా క్రమం మార్చండి</string>
+    <string name="script_builder_change_speech_summary">ఐటెమ్ కోసం Karsa చెప్పేదాన్ని తీసివేయండి, భర్తీ చేయండి లేదా క్రమం మార్చండి</string>
     <string name="script_builder_edits">సవరణలు</string>
     <string name="script_builder_add_edit">సవరణను జోడించండి</string>
     <string name="script_builder_edit_remove">టెక్స్ట్‌ను తీసివేయండి</string>
@@ -272,9 +272,9 @@
     <string name="script_builder_read_place">దానిలోని ఐటెమ్ %1$s</string>
     <string name="script_builder_read_text_before">దానికి ముందు టెక్స్ట్</string>
     <string name="script_builder_read_above">ఖాళీగా ఉంటే, పై ఐటెమ్‌ను ఉపయోగించండి</string>
-    <string name="script_ai_build">SandFly Pro తో స్క్రిప్ట్‌ను రూపొందించండి</string>
-    <string name="script_ai_change">SandFly Pro తో మార్చండి</string>
-    <string name="script_ai_review">SandFly Pro రాసింది</string>
+    <string name="script_ai_build">Karsa Pro తో స్క్రిప్ట్‌ను రూపొందించండి</string>
+    <string name="script_ai_change">Karsa Pro తో మార్చండి</string>
+    <string name="script_ai_review">Karsa Pro రాసింది</string>
     <string name="script_ai_held">ఆమోదించే వరకు అనుమతి లేదు: %1$s</string>
     <string name="script_ai_accept">ఆమోదించండి</string>
     <string name="script_ai_ask_changes">మార్పులు అడగండి</string>

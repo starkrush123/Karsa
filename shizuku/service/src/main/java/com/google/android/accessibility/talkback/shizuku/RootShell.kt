@@ -61,7 +61,7 @@ object RootShell {
   @Volatile private var shellUserWorks: Boolean? = null
 
   /**
-   * Checks whether su gives SandFly root, which may show the root manager's request. [onResult]
+   * Checks whether su gives Karsa root, which may show the root manager's request. [onResult]
    * gets the answer on the main thread. Checks that overlap share one su.
    */
   fun check(onResult: (Boolean) -> Unit) {

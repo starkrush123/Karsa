@@ -37,7 +37,7 @@
     <string name="notification_private_format_message">ເວົ້າແທນເນື້ອຫາຂອງການແຈ້ງເຕືອນສ່ວນຕົວ. ຕົວຍຶດ: {app}, {category} ແລະ {time}.</string>
     <string name="notification_category_voice">ສຽງ</string>
     <string name="notification_voice_title">ສຽງ</string>
-    <string name="notification_voice_sandfly">ສຽງຂອງ SandFly</string>
+    <string name="notification_voice_karsa">ສຽງຂອງ Karsa</string>
     <string name="notification_detect_language_title">ກວດພົບພາສາ</string>
     <string name="notification_detect_language_summary">ເວົ້າການແຈ້ງເຕືອນແຕ່ລະອັນເປັນພາສາທີ່ມັນຂຽນ. ຕ້ອງການ “ປ່ຽນພາສາໂດຍອັດຕະໂນມັດ” ໃນ ການປ່ຽນຂໍ້ຄວາມເປັນສຽງເວົ້າ.</string>
     <string name="notification_sound_before_title">ສຽງກ່ອນການແຈ້ງເຕືອນ</string>
@@ -117,7 +117,7 @@
     <string name="notification_summary_newest_first_title">ໃໝ່ສຸດກ່ອນ</string>
     <string name="notification_summary_name_title">ຊື່ຂອງເຈົ້າ</string>
     <string name="notification_summary_gap_title">ການຢຸດລະຫວ່າງການແຈ້ງເຕືອນ</string>
-    <string name="notification_summary_needs_sandfly">ເປີດ SandFly ເພື່ອອ່ານການແຈ້ງເຕືອນ</string>
+    <string name="notification_summary_needs_karsa">ເປີດ Karsa ເພື່ອອ່ານການແຈ້ງເຕືອນ</string>
     <string name="notification_summary_no_access">ການເຂົ້າເຖິງການແຈ້ງເຕືອນຖືກປິດ</string>
     <string name="notification_summary_morning">ສະບາຍດີຕອນເຊົ້າ.</string>
     <string name="notification_summary_afternoon">ສະບາຍດີຕອນບ່າຍ.</string>
@@ -199,7 +199,7 @@
     <string name="notification_outcome_busy">ບໍ່ໄດ້ອ່ານ: ອ່ານການແຈ້ງເຕືອນອື່ນແລ້ວ</string>
     <string name="notification_outcome_call">ປະກາດເປັນສາຍໂທເຂົ້າ</string>
     <string name="notification_outcome_waiting">ກຳລັງລໍຖ້າອ່ານ</string>
-    <string name="notification_outcome_sandfly_voice">ອ່ານດ້ວຍສຽງ SandFly: ໂປຣໄຟລ໌ສຽງລົ້ມເຫຼວ</string>
+    <string name="notification_outcome_karsa_voice">ອ່ານດ້ວຍສຽງ Karsa: ໂປຣໄຟລ໌ສຽງລົ້ມເຫຼວ</string>
     <string name="notification_outcome_silenced">ບໍ່ໄດ້ອ່ານ: ປິດສຽງການເວົ້າ</string>
     <string name="notification_outcome_cancelled">ບໍ່ໄດ້ອ່ານ: ຢຸດກ່ອນເລີ່ມ</string>
     <string name="notification_outcome_too_many">ບໍ່ໄດ້ອ່ານ: ມີການແຈ້ງເຕືອນລໍຖ້າຫຼາຍເກີນໄປ</string>
@@ -251,7 +251,7 @@
     <string name="notification_time_end">ເຖິງ</string>
     <string name="notification_time_days">ມື້</string>
     <string name="notification_time_range"><xliff:g id="start" example="22:00">%1$s</xliff:g> ຫາ <xliff:g id="end" example="07:00">%2$s</xliff:g></string>
-    <string name="notification_permission_needed">SandFly ຕ້ອງການການອະນຸຍາດນັ້ນສຳລັບເງື່ອນໄຂນີ້</string>
+    <string name="notification_permission_needed">Karsa ຕ້ອງການການອະນຸຍາດນັ້ນສຳລັບເງື່ອນໄຂນີ້</string>
     <string name="notification_cond_bluetooth"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g>ຖືກເຊື່ອມຕໍ່</string>
     <string name="notification_cond_bluetooth_not"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g> ບໍ່ໄດ້ເຊື່ອມຕໍ່</string>
     <string name="notification_cond_bluetooth_any">ອຸປະກອນສຽງ Bluetooth ເຊື່ອມຕໍ່ແລ້ວ</string>
@@ -296,13 +296,13 @@
     <string name="notification_action_always_read">ອ່ານແມ່ນແຕ່ໃນຊົ່ວໂມງງຽບ ແລະ ເວລາອື່ນທີ່ບໍ່ອ່ານການແຈ້ງເຕືອນ</string>
     <string name="notification_action_voice">ອ່ານດ້ວຍໂປຣໄຟລ໌ສຽງ</string>
     <string name="notification_action_voice_value">ອ່ານດ້ວຍ <xliff:g id="profile" example="DECtalk">%1$s</xliff:g></string>
-    <string name="notification_action_voice_sandfly">ອ່ານດ້ວຍສຽງຂອງ SandFly</string>
+    <string name="notification_action_voice_karsa">ອ່ານດ້ວຍສຽງຂອງ Karsa</string>
     <string name="notification_voice_removed">ໂປຣໄຟລ໌ສຽງທີ່ລຶບແລ້ວ</string>
     <string name="notification_action_format_value">ໃຊ້ຮູບແບບສຽງເວົ້າ <xliff:g id="format" example="{app}: {title}">%1$s</xliff:g></string>
     <string name="notification_action_max_words_value">ອ່ານເຖິງ <xliff:g id="words" example="10 words">%1$s</xliff:g></string>
     <string name="notification_off">ປິດ</string>
     <string name="notification_on">ເປີດ</string>
-    <string name="notification_never_again">ຈົນກ່ວາ SandFly ຣີສະຕາດ</string>
+    <string name="notification_never_again">ຈົນກ່ວາ Karsa ຣີສະຕາດ</string>
     <string name="notification_percent"><xliff:g id="percent" example="100">%1$d</xliff:g>%%</string>
     <string name="notification_speech_tile_label">ການອ່ານການແຈ້ງເຕືອນ</string>
     <string name="notification_speech_now_on">ເປີດການອ່ານການແຈ້ງເຕືອນດັງໆ</string>
@@ -313,8 +313,8 @@
     <string name="shortcut_read_last_notification">ອ່ານການແຈ້ງເຕືອນຫຼ້າສຸດອີກຄັ້ງ</string>
     <string name="shortcut_stop_notification">ຢຸດການອ່ານການແຈ້ງເຕືອນ</string>
     <string name="notification_test_posting">ການແຈ້ງເຕືອນທົດສອບຈະມາໃນ 5 ວິນາທີ</string>
-    <string name="notification_test_not_allowed">ອະນຸຍາດໃຫ້ SandFly ສະແດງການແຈ້ງເຕືອນກ່ອນ</string>
-    <string name="notification_test_content_title">ການທົດສອບ SandFly</string>
+    <string name="notification_test_not_allowed">ອະນຸຍາດໃຫ້ Karsa ສະແດງການແຈ້ງເຕືອນກ່ອນ</string>
+    <string name="notification_test_content_title">ການທົດສອບ Karsa</string>
     <string name="notification_test_content_text">ນີ້ແມ່ນການແຈ້ງເຕືອນທົດສອບ ທີ່ອ່ານຕາມການຕັ້ງຄ່າການແຈ້ງເຕືອນຂອງທ່ານ. 123456</string>
     <string name="notification_automation_on">ເປີດການອ່ານການແຈ້ງເຕືອນ</string>
     <string name="notification_automation_off">ປິດການອ່ານການແຈ້ງເຕືອນ</string>
@@ -397,5 +397,5 @@
     <plurals name="notification_clock_battery">
         <item quantity="other"><xliff:g id="percent" example="1">%d</xliff:g> ເປີເຊັນ</item>
     </plurals>
-    <string name="notification_over_other_voice_title">ອ່ານທັບການເວົ້າຂອງ SandFly ດ້ວຍສຽງອື່ນ</string>
+    <string name="notification_over_other_voice_title">ອ່ານທັບການເວົ້າຂອງ Karsa ດ້ວຍສຽງອື່ນ</string>
 </resources>

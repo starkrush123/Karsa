@@ -162,7 +162,7 @@
     <string name="script_builder_speech_find">बदला जाने वाला टेक्स्ट</string>
     <string name="script_builder_speech_replace_with">इससे बदलें</string>
     <string name="script_builder_speech_text">टेक्स्ट</string>
-    <string name="script_builder_speech_text_help">{text} वह है जो SandFly बोलता.</string>
+    <string name="script_builder_speech_text_help">{text} वह है जो Karsa बोलता.</string>
     <string name="script_builder_when_app_leave">जब ऐप्लिकेशन बंद हो</string>
     <string name="script_builder_when_text_change">जब टेक्स्ट बदले</string>
     <string name="script_builder_when_content_change">जब स्क्रीन बदले</string>
@@ -182,7 +182,7 @@
     <string name="script_builder_time">समय</string>
     <string name="script_builder_time_error">समय डालें, जैसे 08:30</string>
     <string name="script_builder_command_defaults">शेयर करने पर डिफ़ॉल्ट</string>
-    <string name="script_builder_command_menu">SandFly मेन्यू में</string>
+    <string name="script_builder_command_menu">Karsa मेन्यू में</string>
     <string name="script_builder_command_control">टेक्स्ट पढ़ने से जुड़े कंट्रोल के तौर पर</string>
     <string name="script_builder_command_gesture">जेस्चर</string>
     <string name="script_builder_command_keys">कुंजियां</string>
@@ -219,7 +219,7 @@
         <item quantity="other">%1$d स्तरों तक</item>
     </plurals>
     <string name="script_builder_change_speech">बोली बदलें</string>
-    <string name="script_builder_change_speech_summary">आइटम के लिए SandFly जो बोलता है, उसे हटाएं, बदलें या फिर से क्रम में लगाएं</string>
+    <string name="script_builder_change_speech_summary">आइटम के लिए Karsa जो बोलता है, उसे हटाएं, बदलें या फिर से क्रम में लगाएं</string>
     <string name="script_builder_edits">संपादन</string>
     <string name="script_builder_add_edit">संपादन जोड़ें</string>
     <string name="script_builder_edit_remove">टेक्स्ट हटाएं</string>
@@ -272,9 +272,9 @@
     <string name="script_builder_read_place">इसके अंदर का आइटम %1$s</string>
     <string name="script_builder_read_text_before">इससे पहले का टेक्स्ट</string>
     <string name="script_builder_read_above">खाली होने पर, ऊपर वाले आइटम का इस्तेमाल करें</string>
-    <string name="script_ai_build">SandFly Pro से स्क्रिप्ट बनाएं</string>
-    <string name="script_ai_change">SandFly Pro से बदलें</string>
-    <string name="script_ai_review">SandFly Pro द्वारा लिखी गई</string>
+    <string name="script_ai_build">Karsa Pro से स्क्रिप्ट बनाएं</string>
+    <string name="script_ai_change">Karsa Pro से बदलें</string>
+    <string name="script_ai_review">Karsa Pro द्वारा लिखी गई</string>
     <string name="script_ai_held">स्वीकार किए जाने तक अनुमति नहीं: %1$s</string>
     <string name="script_ai_accept">स्वीकार करें</string>
     <string name="script_ai_ask_changes">बदलाव का अनुरोध करें</string>

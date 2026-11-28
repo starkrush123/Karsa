@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Докоснете <xliff:g id="taps">%1$s</xliff:g> с <xliff:g id="fingers">%2$s</xliff:g>. Поставете пръстите едновременно и ги вдигнете едновременно, бързо, без плъзгане.</string>
     <string name="gesture_trainer_how_taps_quick">Докосвайте бързо и на едно и също място: следващото докосване трябва да е до <xliff:g id="gap">%1$d</xliff:g> мс след предишното.</string>
     <string name="gesture_trainer_how_hold">Поставете едновременно <xliff:g id="fingers">%1$s</xliff:g> на екрана и ги задръжте неподвижно, без плъзгане, поне <xliff:g id="hold">%2$d</xliff:g> мс.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Ако не е присвоена друга команда, този жест изключва SandFly. В тренажора той не изпълнява нищо.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Ако не е присвоена друга команда, този жест изключва Karsa. В тренажора той не изпълнява нищо.</string>
     <string name="gesture_trainer_how_taps_hold">Докоснете <xliff:g id="taps">%1$s</xliff:g> с <xliff:g id="fingers">%2$s</xliff:g> и при последното докосване оставете пръстите на екрана неподвижни поне <xliff:g id="hold">%3$d</xliff:g> мс.</string>
     <string name="gesture_trainer_how_three_finger_hand">Използвайте палеца, показалеца и средния пръст.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Поставете показалеца и средния пръст един до друг, а палеца и безименния пръст на няколко сантиметра встрани от тях от двете страни. След това съберете върховете на четирите пръста в една точка.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Разклащанията са слаби. По-висока стойност за „<xliff:g id="setting">%1$s</xliff:g>“ разпознава по-слаби разклащания, но може да разпознае носенето на телефона като разклащане.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Второто прекарване започва късно. По-голяма стойност за „<xliff:g id="setting">%1$s</xliff:g>“ позволява по-късно второ прекарване, но тогава единичното прекарване изчаква по-дълго, преди да се изпълни.</string>
     <string name="gesture_trainer_scrub_two_finger_on">„<xliff:g id="setting">%1$s</xliff:g>“ е включено.</string>
-    <string name="gesture_trainer_scrub_two_finger_off">„<xliff:g id="setting">%1$s</xliff:g>“ е изключено: прекарванията с два пръста превъртат приложението и бързото движение напред-назад също най-често превърта. При включена настройка прекарванията с два пръста изпълняват команди на SandFly вместо превъртане.</string>
+    <string name="gesture_trainer_scrub_two_finger_off">„<xliff:g id="setting">%1$s</xliff:g>“ е изключено: прекарванията с два пръста превъртат приложението и бързото движение напред-назад също най-често превърта. При включена настройка прекарванията с два пръста изпълняват команди на Karsa вместо превъртане.</string>
     <string name="gesture_trainer_measure_first_stroke">първо прекарване <xliff:g id="ms">%1$d</xliff:g> мс</string>
     <string name="gesture_trainer_measure_second_stroke">второ прекарване <xliff:g id="ms">%1$d</xliff:g> мс</string>
     <string name="gesture_trainer_measure_whole_gesture">целият жест <xliff:g id="ms">%1$d</xliff:g> мс</string>

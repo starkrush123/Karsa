@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">Қайталау қадамдары</string>
     <string name="title_pref_problem_report_email">Жауаптар үшін электрондық пошта</string>
     <string name="title_pref_problem_report_device">Құрылғы туралы ақпаратты қосу</string>
-    <string name="title_pref_problem_report_log">SandFly журналын қосу</string>
+    <string name="title_pref_problem_report_log">Karsa журналын қосу</string>
     <string name="summary_pref_problem_report_log">Экрандағы мәтінді қамтуы мүмкін</string>
     <string name="title_pref_problem_report_send">Жіберу</string>
     <string name="summary_pref_problem_report_sending">Жіберілуде</string>

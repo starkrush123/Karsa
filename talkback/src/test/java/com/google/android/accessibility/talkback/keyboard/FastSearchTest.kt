@@ -166,24 +166,24 @@ class FastSearchTest {
   }
 
   @Test
-  fun theSandFlyKeyCantBeTheFastSearchKey() {
-    // The SandFly keymap's SandFly key is Meta.
+  fun theKarsaKeyCantBeTheFastSearchKey() {
+    // The Karsa keymap's Karsa key is Meta.
     choose(FastSearchKey.LEFT_META.value)
     press(KeyEvent.KEYCODE_A, KeyEvent.META_META_ON or KeyEvent.META_META_LEFT_ON)
     assertTrue(searches.isEmpty())
   }
 
   @Test
-  fun availableKeysLeaveOutTheSandFlyKey() {
-    val withMeta = FastSearchKey.available(SandFlyKey.META)
+  fun availableKeysLeaveOutTheKarsaKey() {
+    val withMeta = FastSearchKey.available(KarsaKey.META)
     assertFalse(FastSearchKey.META in withMeta)
     assertFalse(FastSearchKey.RIGHT_META in withMeta)
     assertTrue(FastSearchKey.RIGHT_ALT in withMeta)
-    val withRightAlt = FastSearchKey.available(SandFlyKey.RIGHT_ALT)
+    val withRightAlt = FastSearchKey.available(KarsaKey.RIGHT_ALT)
     assertFalse(FastSearchKey.ALT in withRightAlt)
     assertFalse(FastSearchKey.RIGHT_ALT in withRightAlt)
     assertTrue(FastSearchKey.LEFT_ALT in withRightAlt)
-    val withCtrlAlt = FastSearchKey.available(SandFlyKey.CTRL_ALT)
+    val withCtrlAlt = FastSearchKey.available(KarsaKey.CTRL_ALT)
     assertEquals(
       listOf(
         FastSearchKey.META,
@@ -194,8 +194,8 @@ class FastSearchTest {
       ),
       withCtrlAlt,
     )
-    assertEquals(FastSearchKey.entries, FastSearchKey.available(SandFlyKey.INSERT))
-    assertNull(FastSearchKey.of(FastSearchKey.ALT.value, SandFlyKey.ALT))
+    assertEquals(FastSearchKey.entries, FastSearchKey.available(KarsaKey.INSERT))
+    assertNull(FastSearchKey.of(FastSearchKey.ALT.value, KarsaKey.ALT))
   }
 
   @Test

@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">Koraki za ponovitev</string>
     <string name="title_pref_problem_report_email">E-pošta za odgovore</string>
     <string name="title_pref_problem_report_device">Vključi informacije o napravi</string>
-    <string name="title_pref_problem_report_log">Vključi dnevnik SandFly</string>
+    <string name="title_pref_problem_report_log">Vključi dnevnik Karsa</string>
     <string name="summary_pref_problem_report_log">Lahko vsebuje besedilo z zaslona</string>
     <string name="title_pref_problem_report_send">Pošlji</string>
     <string name="summary_pref_problem_report_sending">Pošiljanje</string>

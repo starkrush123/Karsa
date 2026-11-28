@@ -25,7 +25,7 @@ import androidx.annotation.VisibleForTesting
 /**
  * The accessibility services turned on, with the flags, capabilities and event types each has now,
  * for problem reports: another service that requests touch exploration, key events or gestures, or
- * SandFly itself without its key event flag, changes how touches and keys reach SandFly.
+ * Karsa itself without its key event flag, changes how touches and keys reach Karsa.
  */
 object EnabledServices {
   /** One line for each enabled service, or null if there are none or they can't be read. */

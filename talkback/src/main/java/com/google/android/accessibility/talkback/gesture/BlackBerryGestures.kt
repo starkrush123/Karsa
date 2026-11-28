@@ -21,10 +21,10 @@ import com.google.android.accessibility.talkback.R
 
 /**
  * The commands of the BlackBerry 10 Screen Reader's gestures (OS 10.3), from BlackBerry's user
- * guides, by the preference key of the SandFly gesture that matches each. Every other gesture is
+ * guides, by the preference key of the Karsa gesture that matches each. Every other gesture is
  * Unassigned in the BlackBerry layout.
  *
- * Not mapped, as SandFly has no such gesture: two-finger swipe up or down and hold (top and bottom
+ * Not mapped, as Karsa has no such gesture: two-finger swipe up or down and hold (top and bottom
  * of a page), three-finger swipe down and hold (read from the current position), and the
  * two-finger back-and-forth swipes of text editing (cut, copy, paste).
  */

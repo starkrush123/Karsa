@@ -36,7 +36,7 @@ import com.google.android.accessibility.utils.output.FailoverTextToSpeech
 /**
  * Volume keys > Volume up/down press, double press, triple press and long press: runs their
  * commands, and changes the volume itself for presses that are kept from Android but run no
- * command. The single press commands apply only with SandFly handles every volume key press.
+ * command. The single press commands apply only with Karsa handles every volume key press.
  */
 class VolumeKeyCommands(
   private val context: Context,
@@ -66,7 +66,7 @@ class VolumeKeyCommands(
   private val handler = Handler(Looper.getMainLooper())
   private val screenOffKeys = ScreenOffVolumeKeys(context, perform)
 
-  /** Volume keys > SandFly handles every volume key press. */
+  /** Volume keys > Karsa handles every volume key press. */
   private var takesAllPresses = false
 
   /** Volume keys > Hide volume panel. */
@@ -291,7 +291,7 @@ class VolumeKeyCommands(
     }
 
     /**
-     * What the presses with no command do: with the screen on, Volume keys > SandFly handles every
+     * What the presses with no command do: with the screen on, Volume keys > Karsa handles every
      * volume key press, [takesAll], keeps them and changes no volume, and Hide volume panel,
      * [hidesPanel], keeps them and changes the volume without Android's volume panel. When they are
      * [replaced], such as by cursor movement in a text field, they do that instead, whatever the

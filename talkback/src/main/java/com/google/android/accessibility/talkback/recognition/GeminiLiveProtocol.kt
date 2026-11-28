@@ -86,7 +86,7 @@ internal object GeminiLiveProtocol {
 }
 
 /**
- * Collects one answer. The audio is dropped; its transcript is spoken with SandFly's voice.
+ * Collects one answer. The audio is dropped; its transcript is spoken with Karsa's voice.
  * [accept] says when the answer is complete, and [take] gets it.
  */
 internal class GeminiLiveResponse {

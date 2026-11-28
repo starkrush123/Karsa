@@ -19,7 +19,7 @@ package com.google.android.accessibility.utils
 import java.util.concurrent.CopyOnWriteArrayList
 
 /**
- * Passes on the accelerometer readings of a part of SandFly that reads the accelerometer fast, to
+ * Passes on the accelerometer readings of a part of Karsa that reads the accelerometer fast, to
  * parts that need only a few readings, so that they don't register listeners of their own. Android
  * sends every accelerometer listener in a process readings at the fastest rate any of them asked
  * for.

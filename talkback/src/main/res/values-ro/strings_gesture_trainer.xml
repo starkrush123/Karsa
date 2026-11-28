@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Atinge <xliff:g id="taps">%1$s</xliff:g> cu <xliff:g id="fingers">%2$s</xliff:g>. Pune degetele jos împreună și ridică-le împreună, rapid, fără să glisezi.</string>
     <string name="gesture_trainer_how_taps_quick">Atingerile trebuie să fie rapide și în același loc: următoarea atingere trebuie să vină în cel mult <xliff:g id="gap">%1$d</xliff:g> ms după cea anterioară.</string>
     <string name="gesture_trainer_how_hold">Pune <xliff:g id="fingers">%1$s</xliff:g> pe ecran împreună și ține-le nemișcate, fără să glisezi, cel puțin <xliff:g id="hold">%2$d</xliff:g> ms.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Dacă nu are altă comandă atribuită, acest gest dezactivează SandFly. În antrenor, nu rulează nimic.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Dacă nu are altă comandă atribuită, acest gest dezactivează Karsa. În antrenor, nu rulează nimic.</string>
     <string name="gesture_trainer_how_taps_hold">Atinge <xliff:g id="taps">%1$s</xliff:g> cu <xliff:g id="fingers">%2$s</xliff:g>, iar la ultima atingere lasă degetele pe ecran, nemișcate, cel puțin <xliff:g id="hold">%3$d</xliff:g> ms.</string>
     <string name="gesture_trainer_how_three_finger_hand">Folosește degetul mare, arătătorul și degetul mijlociu.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Pune arătătorul și degetul mijlociu unul lângă altul, iar degetul mare și inelarul la câțiva centimetri, de o parte și de alta. Apoi adu toate cele patru vârfuri ale degetelor într-un singur punct.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Scuturările sunt ușoare. O valoare mai mare pentru „<xliff:g id="setting">%1$s</xliff:g>” detectează scuturări mai ușoare și poate detecta purtarea telefonului ca scuturare.</string>
     <string name="gesture_trainer_advice_two_stroke_time">A doua glisare începe târziu. O valoare mai mare pentru „<xliff:g id="setting">%1$s</xliff:g>” permite o a doua glisare mai târzie, iar o glisare simplă așteaptă apoi mai mult înainte să ruleze.</string>
     <string name="gesture_trainer_scrub_two_finger_on">Opțiunea „<xliff:g id="setting">%1$s</xliff:g>” este activată.</string>
-    <string name="gesture_trainer_scrub_two_finger_off">Opțiunea „<xliff:g id="setting">%1$s</xliff:g>” este dezactivată: glisările cu două degete derulează aplicația, iar o frecare de obicei derulează și ea. Cu opțiunea activată, glisările cu două degete rulează comenzi SandFly în loc să deruleze.</string>
+    <string name="gesture_trainer_scrub_two_finger_off">Opțiunea „<xliff:g id="setting">%1$s</xliff:g>” este dezactivată: glisările cu două degete derulează aplicația, iar o frecare de obicei derulează și ea. Cu opțiunea activată, glisările cu două degete rulează comenzi Karsa în loc să deruleze.</string>
     <string name="gesture_trainer_measure_first_stroke">prima glisare <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">a doua glisare <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">întregul gest <xliff:g id="ms">%1$d</xliff:g> ms</string>

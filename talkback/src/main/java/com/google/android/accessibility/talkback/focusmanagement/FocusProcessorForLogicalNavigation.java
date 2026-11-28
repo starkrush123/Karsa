@@ -568,7 +568,7 @@ public class FocusProcessorForLogicalNavigation {
     return parent == null ? null : item;
   }
 
-  /** Scrolls {@code list} ahead of the focused item, as SandFly's own silent scroll. */
+  /** Scrolls {@code list} ahead of the focused item, as Karsa's own silent scroll. */
   boolean scrollListAhead(AccessibilityNodeInfoCompat list, int scrollAction) {
     countScrollAction();
     noteScrollWindow(list.getWindowId());
@@ -1302,7 +1302,7 @@ public class FocusProcessorForLogicalNavigation {
     }
     if (SheetsGrid.touchGridIfLost(pivot)) {
       // Google Sheets lists no cells, and the focus is on the grid's range label: a touch on
-      // the grid brings the cells back, and SandFly speaks the one touched.
+      // the grid brings the cells back, and Karsa speaks the one touched.
       return true;
     }
     if (SheetsGrid.isCell(pivot)) {
@@ -1843,7 +1843,7 @@ public class FocusProcessorForLogicalNavigation {
                       && AccessibilityNodeInfoUtils.shouldFocusNode(
                           n, traversalStrategy.getSpeakingNodesCache());
                 }));
-    // SandFly: the previous container is entered at its start, as the next one is, rather than at
+    // Karsa: the previous container is entered at its start, as the next one is, rather than at
     // its last item.
     // Web content keeps the old landing; stepping through a whole page would take long.
     if (target != null
@@ -1929,7 +1929,7 @@ public class FocusProcessorForLogicalNavigation {
     // Search up from start-node.
     @Nullable AccessibilityNodeInfoCompat container =
         AccessibilityNodeInfoUtils.getSelfOrMatchingAncestor(start, containerFilter);
-    // SandFly: a bar inside a bar, such as a search bar in a toolbar, is one stop: the outer bar.
+    // Karsa: a bar inside a bar, such as a search bar in a toolbar, is one stop: the outer bar.
     if (container != null && AccessibilityNodeInfoUtils.FILTER_BAR.accept(container)) {
       @Nullable AccessibilityNodeInfoCompat outer =
           AccessibilityNodeInfoUtils.getMatchingAncestor(
@@ -2348,7 +2348,7 @@ public class FocusProcessorForLogicalNavigation {
         if (past != null) {
           return setAccessibilityFocusInternal(past, navigationAction, eventId);
         }
-        // At the window's edge, the swipe goes on from the covered view as SandFly's own: to the
+        // At the window's edge, the swipe goes on from the covered view as Karsa's own: to the
         // next window, or around the app's window.
         leavingScreenElementsOf = anchor;
         try {
@@ -5910,7 +5910,7 @@ public class FocusProcessorForLogicalNavigation {
     if (shownItem != null) {
       // The item next to the pivot's, which holds nothing else to focus, has come on screen: its
       // first part is the next stop. Reading only that item rather than the whole list kept the
-      // app's own scroll from stalling SandFly for hundreds of milliseconds. The node cache can
+      // app's own scroll from stalling Karsa for hundreds of milliseconds. The node cache can
       // hold a recycled row's old parts until the scroll events reach this thread, so read the
       // item again.
       if (BuildVersionUtils.isAtLeastT()) {

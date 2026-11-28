@@ -43,7 +43,7 @@ import org.robolectric.annotation.Config
 class CommandMenusTest {
   private lateinit var context: Context
   private lateinit var prefs: SharedPreferences
-  private val top = Place(CommandMenus.SANDFLY_MENU, null)
+  private val top = Place(CommandMenus.KARSA_MENU, null)
 
   @Before
   fun setUp() {
@@ -53,7 +53,7 @@ class CommandMenusTest {
     prefs.edit().clear().commit()
   }
 
-  private fun sandfly() = CommandMenus.items(context, prefs, CommandMenus.SANDFLY_MENU)
+  private fun karsa() = CommandMenus.items(context, prefs, CommandMenus.KARSA_MENU)
 
   private fun readFromTop() = context.getString(R.string.shortcut_value_read_from_top)
 
@@ -65,7 +65,7 @@ class CommandMenusTest {
       MenuCommands.rows(context)
         .filter { it.showKey == 0 || context.resources.getBoolean(it.showDefault) }
         .map { Command(it.value) }
-    assertEquals(expected, sandfly())
+    assertEquals(expected, karsa())
   }
 
   @Test
@@ -74,8 +74,8 @@ class CommandMenusTest {
     val off = rows.first { it.value == readFromTop() }
     val first = rows.first { it.value == readFromCurrent() }
     prefs.edit().putBoolean(context.getString(off.showKey), false).commit()
-    ItemOrder.save(prefs, ItemOrder.SANDFLY_MENU_KEY, listOf(first.key) + rows.map { it.key }.filter { it != first.key })
-    val menu = sandfly()
+    ItemOrder.save(prefs, ItemOrder.KARSA_MENU_KEY, listOf(first.key) + rows.map { it.key }.filter { it != first.key })
+    val menu = karsa()
     assertEquals(Command(first.value), menu.first())
     assertFalse(Command(off.value) in menu)
   }
@@ -84,7 +84,7 @@ class CommandMenusTest {
   fun savedTreeIsReadBackAndKeepsTheOldSwitchesInStep() {
     val tree = listOf(Submenu("s", "Reading", listOf(Command(readFromTop()))), Command("X"))
     CommandMenus.setChildren(context, prefs, top, tree)
-    assertEquals(tree, sandfly())
+    assertEquals(tree, karsa())
     val row = MenuCommands.rows(context).first { it.value == readFromTop() }
     val other = MenuCommands.rows(context).first { it.value == readFromCurrent() }
     assertTrue(prefs.getBoolean(context.getString(row.showKey), false))
@@ -105,10 +105,10 @@ class CommandMenusTest {
 
   @Test
   fun resetRestoresTheDefaults() {
-    val defaults = sandfly()
+    val defaults = karsa()
     CommandMenus.setChildren(context, prefs, top, listOf(Command("X")))
-    CommandMenus.resetSandfly(context, prefs)
-    assertEquals(defaults, sandfly())
+    CommandMenus.resetKarsa(context, prefs)
+    assertEquals(defaults, karsa())
   }
 
   @Test
@@ -123,7 +123,7 @@ class CommandMenusTest {
     )
     CommandMenus.setChildren(context, prefs, top, listOf(Command("b")))
     assertTrue(CommandMenus.moveTo(context, prefs, top, 0, Place("m", "deep")))
-    assertEquals(emptyList<CommandMenus.Node>(), sandfly())
+    assertEquals(emptyList<CommandMenus.Node>(), karsa())
     assertEquals(
       listOf(Command("a"), Command("b")),
       CommandMenus.children(context, prefs, Place("m", "deep")),
@@ -131,19 +131,19 @@ class CommandMenusTest {
   }
 
   @Test
-  fun aCommandIsAddedToTheEndOfTheSandflyMenuOnce() {
+  fun aCommandIsAddedToTheEndOfTheKarsaMenuOnce() {
     CommandMenus.setChildren(context, prefs, top, listOf(Submenu("s", "Reading", listOf(Command("a")))))
-    assertTrue(CommandMenus.isInSandfly(context, prefs, "a"))
-    CommandMenus.addToSandfly(context, prefs, "a")
-    assertEquals(listOf(Submenu("s", "Reading", listOf(Command("a")))), sandfly())
-    assertFalse(CommandMenus.isInSandfly(context, prefs, "b"))
-    CommandMenus.addToSandfly(context, prefs, "b")
-    assertEquals(listOf(Submenu("s", "Reading", listOf(Command("a"))), Command("b")), sandfly())
-    assertTrue(CommandMenus.isInSandfly(context, prefs, "b"))
+    assertTrue(CommandMenus.isInKarsa(context, prefs, "a"))
+    CommandMenus.addToKarsa(context, prefs, "a")
+    assertEquals(listOf(Submenu("s", "Reading", listOf(Command("a")))), karsa())
+    assertFalse(CommandMenus.isInKarsa(context, prefs, "b"))
+    CommandMenus.addToKarsa(context, prefs, "b")
+    assertEquals(listOf(Submenu("s", "Reading", listOf(Command("a"))), Command("b")), karsa())
+    assertTrue(CommandMenus.isInKarsa(context, prefs, "b"))
   }
 
   @Test
-  fun removingFromTheSandflyMenuLeavesCustomMenus() {
+  fun removingFromTheKarsaMenuLeavesCustomMenus() {
     CommandMenus.writeCustom(prefs, listOf(Menu("m", "AI", listOf(Command("a")))))
     CommandMenus.setChildren(
       context,
@@ -151,9 +151,9 @@ class CommandMenusTest {
       top,
       listOf(Command("a"), Submenu("s", "Reading", listOf(Command("a"), Command("b")))),
     )
-    CommandMenus.removeFromSandfly(context, prefs, "a")
-    assertEquals(listOf(Submenu("s", "Reading", listOf(Command("b")))), sandfly())
-    assertFalse(CommandMenus.isInSandfly(context, prefs, "a"))
+    CommandMenus.removeFromKarsa(context, prefs, "a")
+    assertEquals(listOf(Submenu("s", "Reading", listOf(Command("b")))), karsa())
+    assertFalse(CommandMenus.isInKarsa(context, prefs, "a"))
     assertEquals(listOf(Command("a")), CommandMenus.items(context, prefs, "m"))
   }
 
@@ -206,8 +206,8 @@ class CommandMenusTest {
   @Test
   fun badSavedTextGivesNoMenus() {
     assertEquals(emptyList<Menu>(), CommandMenus.customFromJson("{not json"))
-    prefs.edit().putString("pref_sandfly_menu_tree", "[]").commit()
-    assertNotNull(sandfly())
+    prefs.edit().putString("pref_karsa_menu_tree", "[]").commit()
+    assertNotNull(karsa())
   }
 
   @Test

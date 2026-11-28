@@ -24,7 +24,7 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * Keeps the stack trace of SandFly's last crash, so that a problem report sent after it can include
+ * Keeps the stack trace of Karsa's last crash, so that a problem report sent after it can include
  * it: the report's log is only of the process that sends it, which starts after the crash.
  */
 object CrashLog {

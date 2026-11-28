@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The pages about SandFly's new features, shown once after an update and from "New features in
-     SandFly" at the top of the settings. Rewrite them, and raise the "shown" key, for each release.
+<!-- The pages about Karsa's new features, shown once after an update and from "New features in
+     Karsa" at the top of the settings. Rewrite them, and raise the "shown" key, for each release.
      Each page has a title, then a heading and text for each feature. In the text, names after
      "Settings," are a path of setting names, and other capitalized names are commands and settings;
-     translate them as they are named in SandFly. -->
+     translate them as they are named in Karsa. -->
 <resources>
     <!-- Page title. [CHAR_LIMIT=60] -->
     <string name="new_features_0_8_0_gestures_title">Gestures and touch</string>
@@ -18,7 +18,7 @@
     <!-- Heading of a feature on a new features page. [CHAR_LIMIT=60] -->
     <string name="new_features_0_8_0_gesture_trainer_heading">Gesture trainer</string>
     <!-- Text about a feature on a new features page. [CHAR_LIMIT=NONE] -->
-    <string name="new_features_0_8_0_gesture_trainer">The gesture trainer measures your gestures against the limits that SandFly uses, and names the settings to change. Go to Settings, Help &amp; feedback, Gesture trainer, choose a group, and make each gesture 3 times. It needs Android 13 or later.</string>
+    <string name="new_features_0_8_0_gesture_trainer">The gesture trainer measures your gestures against the limits that Karsa uses, and names the settings to change. Go to Settings, Help &amp; feedback, Gesture trainer, choose a group, and make each gesture 3 times. It needs Android 13 or later.</string>
     <!-- Heading of a feature on a new features page. [CHAR_LIMIT=60] -->
     <string name="new_features_0_8_0_taps_heading">Triple-tap and Quadruple-tap</string>
     <!-- Text about a feature on a new features page. [CHAR_LIMIT=NONE] -->
@@ -34,15 +34,15 @@
     <!-- Heading of a feature on a new features page. [CHAR_LIMIT=60] -->
     <string name="new_features_0_8_0_keyboard_practice_heading">Keyboard practice</string>
     <!-- Text about a feature on a new features page. [CHAR_LIMIT=NONE] -->
-    <string name="new_features_0_8_0_keyboard_practice">SandFly says each key you press and the command it runs, without running it. Go to Settings, Help &amp; feedback, Keyboard practice, or press SandFly key + K in the VoiceOver keymap. Press the keys again, Back or Escape to stop.</string>
+    <string name="new_features_0_8_0_keyboard_practice">Karsa says each key you press and the command it runs, without running it. Go to Settings, Help &amp; feedback, Keyboard practice, or press Karsa key + K in the VoiceOver keymap. Press the keys again, Back or Escape to stop.</string>
     <!-- Heading of a feature on a new features page. [CHAR_LIMIT=60] -->
     <string name="new_features_0_8_0_suggestions_heading">Auto-correct and Word suggestions</string>
     <!-- Text about a feature on a new features page. [CHAR_LIMIT=NONE] -->
-    <string name="new_features_0_8_0_suggestions">The SandFly keyboard can correct misspelled words and list suggestions for the word you type. Up Arrow and Down Arrow move through the suggestions, and Enter types one. Go to Settings, Typing, Physical keyboard. Both are off by default.</string>
+    <string name="new_features_0_8_0_suggestions">The Karsa keyboard can correct misspelled words and list suggestions for the word you type. Up Arrow and Down Arrow move through the suggestions, and Enter types one. Go to Settings, Typing, Physical keyboard. Both are off by default.</string>
     <!-- Heading of a feature on a new features page. [CHAR_LIMIT=60] -->
     <string name="new_features_0_8_0_password_heading">Speak password characters</string>
     <!-- Text about a feature on a new features page. [CHAR_LIMIT=NONE] -->
-    <string name="new_features_0_8_0_password">With the SandFly keyboard, SandFly says the characters typed in a password field. Go to Settings, Typing, Physical keyboard, Speak password characters. The Spell the password field command, in Settings, Commands, Text editing, spells the text of the field.</string>
+    <string name="new_features_0_8_0_password">With the Karsa keyboard, Karsa says the characters typed in a password field. Go to Settings, Typing, Physical keyboard, Speak password characters. The Spell the password field command, in Settings, Commands, Text editing, spells the text of the field.</string>
     <!-- Heading of a feature on a new features page. [CHAR_LIMIT=60] -->
     <string name="new_features_0_8_0_send_key_heading">Send key</string>
     <!-- Text about a feature on a new features page. [CHAR_LIMIT=NONE] -->
@@ -50,7 +50,7 @@
     <!-- Heading of a feature on a new features page. [CHAR_LIMIT=60] -->
     <string name="new_features_0_8_0_browse_mode_heading">Fast search and browse mode</string>
     <!-- Text about a feature on a new features page. [CHAR_LIMIT=NONE] -->
-    <string name="new_features_0_8_0_browse_mode">In browse mode, the Fast search key with a letter moves to the next item that starts with that letter. Go to Settings, Keyboard shortcuts, Fast search. The Keyboard phone single-key keymap has browse mode: press the SandFly key twice.</string>
+    <string name="new_features_0_8_0_browse_mode">In browse mode, the Fast search key with a letter moves to the next item that starts with that letter. Go to Settings, Keyboard shortcuts, Fast search. The Keyboard phone single-key keymap has browse mode: press the Karsa key twice.</string>
     <!-- Heading of a feature on a new features page. [CHAR_LIMIT=60] -->
     <string name="new_features_0_8_0_braille_heading">Braille</string>
     <!-- Text about a feature on a new features page. [CHAR_LIMIT=NONE] -->
@@ -82,7 +82,7 @@
     <!-- Heading of a feature on a new features page. [CHAR_LIMIT=60] -->
     <string name="new_features_0_8_0_search_commands_heading">Search commands</string>
     <!-- Text about a feature on a new features page. [CHAR_LIMIT=NONE] -->
-    <string name="new_features_0_8_0_search_commands">The search field at the top of Settings, Commands lists the commands that match the words you type. The screen of each command has Perform gesture, Run command and Add to SandFly menu.</string>
+    <string name="new_features_0_8_0_search_commands">The search field at the top of Settings, Commands lists the commands that match the words you type. The screen of each command has Perform gesture, Run command and Add to Karsa menu.</string>
     <!-- Heading of a feature on a new features page. [CHAR_LIMIT=60] -->
     <string name="new_features_0_8_0_help_heading">Help</string>
     <!-- Text about a feature on a new features page. [CHAR_LIMIT=NONE] -->

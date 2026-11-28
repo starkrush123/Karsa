@@ -71,7 +71,7 @@ public class HapticPatternParser {
   /** Vibration type: on and off times only. */
   public static final String TYPE_ON_OFF = "on_off";
 
-  /** The primitives SandFly's own patterns use. */
+  /** The primitives Karsa's own patterns use. */
   private static final int[] PATTERN_PRIMITIVES = {
     Composition.PRIMITIVE_CLICK,
     Composition.PRIMITIVE_QUICK_RISE,

@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">শাৰীৰ শেষ পৰ্যালোচনা কৰক</string>
     <string name="keycombo_menu_review_click">পৰ্যালোচনা কাৰ্ছৰত ক্লিক কৰক</string>
     <string name="keycombo_menu_review_long_click">পৰ্যালোচনা কাৰ্ছৰত দীঘলীয়াকৈ ক্লিক কৰক</string>
-    <string name="keycombo_menu_review_move_to_focus">পৰ্যালোচনা কাৰ্ছৰ SandFlyৰ ফ’কাছলৈ নিয়ক</string>
-    <string name="keycombo_menu_focus_review_cursor">SandFlyৰ ফ’কাছ পৰ্যালোচনা কাৰ্ছৰলৈ নিয়ক</string>
+    <string name="keycombo_menu_review_move_to_focus">পৰ্যালোচনা কাৰ্ছৰ Karsaৰ ফ’কাছলৈ নিয়ক</string>
+    <string name="keycombo_menu_focus_review_cursor">Karsaৰ ফ’কাছ পৰ্যালোচনা কাৰ্ছৰলৈ নিয়ক</string>
     <string name="keycombo_menu_review_cursor_on">পৰ্যালোচনা কাৰ্ছৰ অন কৰক</string>
     <string name="keycombo_menu_review_cursor_off">পৰ্যালোচনা কাৰ্ছৰ অফ কৰক</string>
     <string name="keycombo_menu_recognize_screen_text">স্ক্ৰীনত থকা পাঠ চিনাক্ত কৰক</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">পৰৱৰ্তী অবজেক্ট নাই</string>
     <string name="object_navigation_no_previous">পূৰ্বৱৰ্তী অবজেক্ট নাই</string>
     <string name="no_focusable_item">ফ’কাছ কৰিব পৰা কোনো বস্তু নাই</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">SandFly কী নোহোৱাকৈ টিপা কী এই এপলৈ পঠিয়াওক</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Karsa কী নোহোৱাকৈ টিপা কী এই এপলৈ পঠিয়াওক</string>
     <string name="pass_keys_to_app_on">কীসমূহ %1$sলৈ পঠিওৱা হৈছে</string>
     <string name="pass_keys_to_app_off">কীসমূহ %1$sলৈ পঠিওৱা হোৱা নাই</string>
     <plurals name="object_navigation_group">
         <item quantity="one">গোট, %d টা বস্তু</item>
         <item quantity="other">গোট, %d টা বস্তু</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">SandFly কীব’ৰ্ড ইনপুট অন অথবা অফ কৰক</string>
-    <string name="keyboard_input_off">SandFly কীব’ৰ্ড ইনপুট অফ আছে</string>
-    <string name="keyboard_input_on">SandFly কীব’ৰ্ড ইনপুট অন আছে</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Karsa কীব’ৰ্ড ইনপুট অন অথবা অফ কৰক</string>
+    <string name="keyboard_input_off">Karsa কীব’ৰ্ড ইনপুট অফ আছে</string>
+    <string name="keyboard_input_on">Karsa কীব’ৰ্ড ইনপুট অন আছে</string>
 </resources>

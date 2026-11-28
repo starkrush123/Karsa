@@ -35,11 +35,11 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils
 import java.util.Locale
 
 /**
- * Auto-correct and word suggestions of the SandFly keyboard. The app types the letters, so the
+ * Auto-correct and word suggestions of the Karsa keyboard. The app types the letters, so the
  * word being typed is read from the text field: the letters just before the cursor, while the
  * cursor has moved only by typing since.
  * - Word suggestions: while a word is being typed, Up and Down, as the Zinwa Q25's trackpad sends,
- *   go through corrections and completions of it, and so do SandFly's Next and Previous word
+ *   go through corrections and completions of it, and so do Karsa's Next and Previous word
  *   suggestion commands and the Word suggestions reading control. The one spoken is typed with a
  *   space by Enter or a trackpad click, or with the character typed by Space or punctuation. Back
  *   or Escape leave the list, and any other key leaves it and does what it does. Without a word
@@ -66,9 +66,9 @@ internal class WordInput(
    */
   var announce: (text: String, immediately: Boolean) -> Unit = { text, immediately ->
     if (immediately) {
-      SandFlyKeyboardHost.speakSuggestionAfterEcho(text, lastTypingTime)
+      KarsaKeyboardHost.speakSuggestionAfterEcho(text, lastTypingTime)
     } else {
-      SandFlyKeyboardHost.speakSuggestion(text)
+      KarsaKeyboardHost.speakSuggestion(text)
     }
   }
 
@@ -138,20 +138,20 @@ internal class WordInput(
 
   private fun autoCorrectOn(): Boolean =
     prefs.getBoolean(
-      context.getString(R.string.pref_sandfly_keyboard_autocorrect_key),
-      context.resources.getBoolean(R.bool.pref_sandfly_keyboard_autocorrect_default),
+      context.getString(R.string.pref_karsa_keyboard_autocorrect_key),
+      context.resources.getBoolean(R.bool.pref_karsa_keyboard_autocorrect_default),
     )
 
   fun suggestionsOn(): Boolean =
     prefs.getBoolean(
-      context.getString(R.string.pref_sandfly_keyboard_suggestions_key),
-      context.resources.getBoolean(R.bool.pref_sandfly_keyboard_suggestions_default),
+      context.getString(R.string.pref_karsa_keyboard_suggestions_key),
+      context.resources.getBoolean(R.bool.pref_karsa_keyboard_suggestions_default),
     )
 
   /** The language of the word list: the setting's, else the system's, or null if none has one. */
   private fun language(): WordLanguage? {
     val value =
-      prefs.getString(context.getString(R.string.pref_sandfly_keyboard_word_language_key), null)
+      prefs.getString(context.getString(R.string.pref_karsa_keyboard_word_language_key), null)
     return WordLanguage.fromCode(value) ?: WordLanguage.forLocale(Locale.getDefault())
   }
 
@@ -183,7 +183,7 @@ internal class WordInput(
   fun onFinishInput() {
     handler.removeCallbacks(pauseAnnouncement)
     offered = null
-    SandFlyKeyboardHost.stopSuggestion()
+    KarsaKeyboardHost.stopSuggestion()
     list = null
     correction = null
     wordActive = false
@@ -228,7 +228,7 @@ internal class WordInput(
     return false
   }
 
-  /** Whether SandFly should leave [keyCode] to the keyboard: the keys of the list. */
+  /** Whether Karsa should leave [keyCode] to the keyboard: the keys of the list. */
   fun takesKey(keyCode: Int): Boolean {
     if (list != null) return keyCode in LIST_KEYS
     if (keyCode in ENTER_KEYS) return validOffer() != null && enterTypesOffer()
@@ -244,8 +244,8 @@ internal class WordInput(
 
   private fun enterTypesOffer(): Boolean =
     prefs.getBoolean(
-      context.getString(R.string.pref_sandfly_keyboard_enter_types_suggestion_key),
-      context.resources.getBoolean(R.bool.pref_sandfly_keyboard_enter_types_suggestion_default),
+      context.getString(R.string.pref_karsa_keyboard_enter_types_suggestion_key),
+      context.resources.getBoolean(R.bool.pref_karsa_keyboard_enter_types_suggestion_default),
     )
 
   /** Whether a word is being typed with word suggestions on, for the reading control. */
@@ -260,7 +260,7 @@ internal class WordInput(
     // A key before the pause ends, Shift too, means typing goes on; the next key stops the
     // suggestion of the last.
     handler.removeCallbacks(pauseAnnouncement)
-    SandFlyKeyboardHost.stopSuggestion()
+    KarsaKeyboardHost.stopSuggestion()
     if (connection == null || KeyEvent.isModifierKey(keyCode)) return false
     // Said for the word as it is, before this key.
     val offer = validOffer()
@@ -349,7 +349,7 @@ internal class WordInput(
         lastMoveTime = event.eventTime
         if (burst) return true
         move(open, next = keyCode == KeyEvent.KEYCODE_DPAD_DOWN)
-        SandFlyKeyboardHost.speak(describe(open))
+        KarsaKeyboardHost.speak(describe(open))
         return true
       }
       KeyEvent.KEYCODE_ENTER,
@@ -362,7 +362,7 @@ internal class WordInput(
       KeyEvent.KEYCODE_BACK,
       KeyEvent.KEYCODE_ESCAPE -> {
         list = null
-        SandFlyKeyboardHost.speak(context.getString(R.string.sandfly_keyboard_chooser_closed))
+        KarsaKeyboardHost.speak(context.getString(R.string.karsa_keyboard_chooser_closed))
         return true
       }
     }
@@ -372,10 +372,10 @@ internal class WordInput(
     return true
   }
 
-  /** Moves through the list, or opens it, for SandFly's commands. Null without a text field. */
+  /** Moves through the list, or opens it, for Karsa's commands. Null without a text field. */
   fun step(next: Boolean, connection: InputConnection?, editing: Boolean): String? {
     if (!editing || connection == null) return null
-    if (!suggestionsOn()) return context.getString(R.string.sandfly_keyboard_suggestions_off)
+    if (!suggestionsOn()) return context.getString(R.string.karsa_keyboard_suggestions_off)
     val suggester = suggester() ?: return context.getString(noListMessage())
     val open = list
     if (open != null) {
@@ -383,7 +383,7 @@ internal class WordInput(
       return describe(open)
     }
     val word = if (wordActive) currentWord(connection) else null
-    if (word == null) return context.getString(R.string.sandfly_keyboard_no_suggestions)
+    if (word == null) return context.getString(R.string.karsa_keyboard_no_suggestions)
     val offer = validOffer()
     offered = null
     return openList(word, suggester, next, speak = false, offer = offer)
@@ -396,12 +396,12 @@ internal class WordInput(
   fun typeSuggestion(connection: InputConnection?, editing: Boolean): Boolean {
     if (!editing || connection == null) return false
     if (!suggestionsOn()) {
-      SandFlyKeyboardHost.speak(context.getString(R.string.sandfly_keyboard_suggestions_off))
+      KarsaKeyboardHost.speak(context.getString(R.string.karsa_keyboard_suggestions_off))
       return true
     }
     val suggester = suggester()
     if (suggester == null) {
-      SandFlyKeyboardHost.speak(context.getString(noListMessage()))
+      KarsaKeyboardHost.speak(context.getString(noListMessage()))
       return true
     }
     var open = list
@@ -412,7 +412,7 @@ internal class WordInput(
       val words =
         offer?.let { listOf(it.word) } ?: word?.let { suggester.suggestions(it.text) }.orEmpty()
       if (word == null || words.isEmpty()) {
-        SandFlyKeyboardHost.speak(context.getString(R.string.sandfly_keyboard_no_suggestions))
+        KarsaKeyboardHost.speak(context.getString(R.string.karsa_keyboard_no_suggestions))
         return true
       }
       open = Suggestions(word, words, 0)
@@ -423,8 +423,8 @@ internal class WordInput(
 
   /** Where the word list is still being read, or there is none for the language. */
   private fun noListMessage(): Int =
-    if (language() == null) R.string.sandfly_keyboard_no_word_list
-    else R.string.sandfly_keyboard_no_suggestions
+    if (language() == null) R.string.karsa_keyboard_no_word_list
+    else R.string.karsa_keyboard_no_suggestions
 
   /**
    * The pause after typing in a word after which the suggestion is said, [IMMEDIATELY] for right
@@ -433,8 +433,8 @@ internal class WordInput(
   private fun pauseMs(): Long {
     val value =
       prefs.getString(
-        context.getString(R.string.pref_sandfly_keyboard_suggestion_pause_key),
-        context.getString(R.string.pref_sandfly_keyboard_suggestion_pause_default),
+        context.getString(R.string.pref_karsa_keyboard_suggestion_pause_key),
+        context.getString(R.string.pref_karsa_keyboard_suggestion_pause_default),
       )
     if (value == SPEAK_IMMEDIATELY) return IMMEDIATELY
     return value?.toLongOrNull()?.coerceAtLeast(0L) ?: 0L
@@ -466,7 +466,7 @@ internal class WordInput(
       if (corrected != null && corrected != word.text) {
         offered = Offer(corrected, word.text, selStart)
         announce(
-          context.getString(R.string.sandfly_keyboard_pending_correction, corrected),
+          context.getString(R.string.karsa_keyboard_pending_correction, corrected),
           announceImmediately,
         )
         return
@@ -498,14 +498,14 @@ internal class WordInput(
     if (saidFirst != null) words = listOf(saidFirst.word) + words.filter { it != saidFirst.word }
     if (words.isEmpty()) {
       list = null
-      said = context.getString(R.string.sandfly_keyboard_no_suggestions)
+      said = context.getString(R.string.karsa_keyboard_no_suggestions)
     } else {
       val first = if (saidFirst != null && words.size > 1 && enterTypesOffer()) 1 else 0
       val open = Suggestions(word, words, if (next) first else words.size - 1)
       list = open
       said = describe(open)
     }
-    if (speak) SandFlyKeyboardHost.speak(said)
+    if (speak) KarsaKeyboardHost.speak(said)
     return said
   }
 
@@ -516,7 +516,7 @@ internal class WordInput(
 
   private fun describe(open: Suggestions): String =
     context.getString(
-      R.string.sandfly_keyboard_chooser_item,
+      R.string.karsa_keyboard_chooser_item,
       open.current,
       open.index + 1,
       open.words.size,
@@ -534,7 +534,7 @@ internal class WordInput(
     if (!replace(connection, open.typed, chosen + after, keepsWord = false)) return
     typedCharacter = after
     if (learning) suggester.recordUse(chosen)
-    SandFlyKeyboardHost.speak(chosen)
+    KarsaKeyboardHost.speak(chosen)
   }
 
   private fun correct(
@@ -556,7 +556,7 @@ internal class WordInput(
     }
     if (learning) suggester.recordUse(corrected)
     LogUtils.d(TAG, "Corrected a word of %d letters", word.text.length)
-    SandFlyKeyboardHost.speak(context.getString(R.string.sandfly_keyboard_corrected, corrected))
+    KarsaKeyboardHost.speak(context.getString(R.string.karsa_keyboard_corrected, corrected))
   }
 
   private fun undo(made: Correction, connection: InputConnection, suggester: WordSuggester) {
@@ -564,13 +564,13 @@ internal class WordInput(
     val word = Word(made.typed, start, sentenceStart = false)
     if (!replace(connection, word, made.original, keepsWord = true)) return
     if (learning) suggester.addWord(made.original)
-    SandFlyKeyboardHost.speak(
-      context.getString(R.string.sandfly_keyboard_correction_undone, made.original)
+    KarsaKeyboardHost.speak(
+      context.getString(R.string.karsa_keyboard_correction_undone, made.original)
     )
   }
 
   /**
-   * Replaces [word] with [text] in one edit, which SandFly doesn't speak as a text change: the
+   * Replaces [word] with [text] in one edit, which Karsa doesn't speak as a text change: the
    * keyboard says what it did. Returns false if the field has moved on.
    */
   private fun replace(
@@ -582,7 +582,7 @@ internal class WordInput(
     val end = word.start + word.text.length
     val before = connection.getTextBeforeCursor(word.text.length, 0)?.toString()
     if (before != word.text) return false
-    SandFlyKeyboardHost.expectEdit(removed = word.text.length, added = text.length)
+    KarsaKeyboardHost.expectEdit(removed = word.text.length, added = text.length)
     ownEditEnd = word.start + text.length
     ownEditUntil = SystemClock.uptimeMillis() + OWN_EDIT_MS
     ownEditKeepsWord = keepsWord
@@ -659,7 +659,7 @@ internal class WordInput(
   }
 
   private companion object {
-    const val TAG = "SandFlyKeyboard"
+    const val TAG = "KarsaKeyboard"
 
     /** The setting value, and [pauseMs], of saying the suggestion right after the echo. */
     const val SPEAK_IMMEDIATELY = "immediately"

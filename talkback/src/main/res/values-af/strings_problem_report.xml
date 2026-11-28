@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">Stappe om die probleem te herhaal</string>
     <string name="title_pref_problem_report_email">E-pos vir antwoorde</string>
     <string name="title_pref_problem_report_device">Sluit toestelinligting in</string>
-    <string name="title_pref_problem_report_log">Sluit SandFly log in</string>
+    <string name="title_pref_problem_report_log">Sluit Karsa log in</string>
     <string name="summary_pref_problem_report_log">Kan teks vanaf die skerm bevat</string>
     <string name="title_pref_problem_report_send">Stuur</string>
     <string name="summary_pref_problem_report_sending">Stuur tans</string>

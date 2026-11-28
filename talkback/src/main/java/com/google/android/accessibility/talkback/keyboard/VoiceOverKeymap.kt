@@ -20,11 +20,11 @@ import com.google.android.accessibility.talkback.R
 
 /**
  * The default shortcuts of the VoiceOver keymap: VoiceOver's keyboard commands on iPhone, with the
- * SandFly key as the VO key (Ctrl + Alt) and Meta as Command. In browse mode, single keys move as
+ * Karsa key as the VO key (Ctrl + Alt) and Meta as Command. In browse mode, single keys move as
  * VoiceOver's single-key Quick Nav does.
  */
 object VoiceOverKeymap : KeymapDefaults() {
-  private fun vo(modifiers: Int, keyCode: Int) = sandFly(modifiers, keyCode)
+  private fun vo(modifiers: Int, keyCode: Int) = karsa(modifiers, keyCode)
 
   override val defaults: Map<Int, KeyCombo> =
     buildMap {
@@ -126,10 +126,10 @@ object VoiceOverKeymap : KeymapDefaults() {
       put(R.string.keycombo_shortcut_toggle_key_practice, vo(NONE, KeyEvent.KEYCODE_K))
       put(R.string.keycombo_shortcut_other_show_tutorial, vo(SHIFT, KeyEvent.KEYCODE_K))
 
-      // Every key to Android, or to SandFly again. VO + Shift + K is the tutorial.
+      // Every key to Android, or to Karsa again. VO + Shift + K is the tutorial.
       put(R.string.keycombo_shortcut_toggle_keyboard_input, vo(SHIFT, KeyEvent.KEYCODE_SEMICOLON))
 
-      // Two keys one after the other, as in the SandFly keymap.
+      // Two keys one after the other, as in the Karsa keymap.
       put(R.string.keycombo_shortcut_other_read_current_url, sequence(KeyEvent.KEYCODE_R, KeyEvent.KEYCODE_U))
       put(R.string.keycombo_shortcut_global_screen_overview, sequence(KeyEvent.KEYCODE_R, KeyEvent.KEYCODE_S))
       put(R.string.keycombo_shortcut_global_describe_image, sequence(KeyEvent.KEYCODE_R, KeyEvent.KEYCODE_I))

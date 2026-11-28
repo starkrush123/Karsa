@@ -160,7 +160,7 @@
     <string name="script_builder_speech_find">ข้อความที่จะแทนที่</string>
     <string name="script_builder_speech_replace_with">แทนที่ด้วย</string>
     <string name="script_builder_speech_text">ข้อความ</string>
-    <string name="script_builder_speech_text_help">{text} คือสิ่งที่ SandFly จะพูด</string>
+    <string name="script_builder_speech_text_help">{text} คือสิ่งที่ Karsa จะพูด</string>
     <string name="script_builder_when_app_leave">เมื่อแอปปิด</string>
     <string name="script_builder_when_text_change">เมื่อข้อความเปลี่ยน</string>
     <string name="script_builder_when_content_change">เมื่อหน้าจอเปลี่ยน</string>
@@ -180,7 +180,7 @@
     <string name="script_builder_time">เวลา</string>
     <string name="script_builder_time_error">ป้อนเวลา เช่น 08:30</string>
     <string name="script_builder_command_defaults">ค่าเริ่มต้นเมื่อแชร์</string>
-    <string name="script_builder_command_menu">ในเมนู SandFly</string>
+    <string name="script_builder_command_menu">ในเมนู Karsa</string>
     <string name="script_builder_command_control">เป็นการควบคุมการอ่าน</string>
     <string name="script_builder_command_gesture">ท่าทางสัมผัส</string>
     <string name="script_builder_command_keys">ปุ่ม</string>
@@ -215,7 +215,7 @@
         <item quantity="other">สูงสุด %1$d ระดับ</item>
     </plurals>
     <string name="script_builder_change_speech">เปลี่ยนคำพูด</string>
-    <string name="script_builder_change_speech_summary">นำออก แทนที่ หรือจัดลำดับใหม่สิ่งที่ SandFly พูดสำหรับรายการ</string>
+    <string name="script_builder_change_speech_summary">นำออก แทนที่ หรือจัดลำดับใหม่สิ่งที่ Karsa พูดสำหรับรายการ</string>
     <string name="script_builder_edits">การแก้ไข</string>
     <string name="script_builder_add_edit">เพิ่มการแก้ไข</string>
     <string name="script_builder_edit_remove">นำข้อความออก</string>
@@ -265,9 +265,9 @@
     <string name="script_builder_read_place">รายการ %1$s ภายใน</string>
     <string name="script_builder_read_text_before">ข้อความก่อนหน้า</string>
     <string name="script_builder_read_above">หากว่าง ใช้รายการด้านบน</string>
-    <string name="script_ai_build">สร้างสคริปต์ด้วย SandFly Pro</string>
-    <string name="script_ai_change">เปลี่ยนด้วย SandFly Pro</string>
-    <string name="script_ai_review">เขียนโดย SandFly Pro</string>
+    <string name="script_ai_build">สร้างสคริปต์ด้วย Karsa Pro</string>
+    <string name="script_ai_change">เปลี่ยนด้วย Karsa Pro</string>
+    <string name="script_ai_review">เขียนโดย Karsa Pro</string>
     <string name="script_ai_held">ไม่อนุญาตจนกว่าจะยอมรับ: %1$s</string>
     <string name="script_ai_accept">ยอมรับ</string>
     <string name="script_ai_ask_changes">ขอให้เปลี่ยน</string>

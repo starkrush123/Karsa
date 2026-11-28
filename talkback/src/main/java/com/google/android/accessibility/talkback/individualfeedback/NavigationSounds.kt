@@ -20,7 +20,7 @@ import com.google.android.accessibility.talkback.R
 
 /**
  * Sounds for reading controls, edge gestures, the insertion point and grid rows, each with a
- * SandFly vibration.
+ * Karsa vibration.
  */
 object NavigationSounds {
   /** The sound of each, by the name of its theme sound and sound switch. */

@@ -105,7 +105,7 @@ class SpeechHistoryTest {
   }
 
   @Test
-  fun aPasswordFocusedBySandFlyIsLeftOutBeforeTheAppsEvent() {
+  fun aPasswordFocusedByKarsaIsLeftOutBeforeTheAppsEvent() {
     SpeechHistory.onAccessibilityFocusSet(password = true, time = 1_000L)
     SpeechHistory.record("Secret")
     // The event of the focus before, sent before the action, arriving late.
@@ -130,7 +130,7 @@ class SpeechHistoryTest {
   }
 
   @Test
-  fun nothingIsRecordedWhilePausedOrAfterSandFlyStops() {
+  fun nothingIsRecordedWhilePausedOrAfterKarsaStops() {
     SpeechHistory.setPaused(true)
     SpeechHistory.record("While shown")
     SpeechHistory.setPaused(false)

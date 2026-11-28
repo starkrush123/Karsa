@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">לחץ <xliff:g id="taps">%1$s</xliff:g> באמצעות <xliff:g id="fingers">%2$s</xliff:g>. הנח את האצבעות יחד והרם אותן יחד, במהירות, בלי להחליק.</string>
     <string name="gesture_trainer_how_taps_quick">שמור על לחיצות מהירות ובאותה נקודה: הלחיצה הבאה חייבת להגיע תוך <xliff:g id="gap">%1$d</xliff:g> ms מהקודמת.</string>
     <string name="gesture_trainer_how_hold">הנח <xliff:g id="fingers">%1$s</xliff:g> על המסך יחד והשאר אותן ללא תנועה, בלי להחליק, לפחות <xliff:g id="hold">%2$d</xliff:g> ms.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">כשלא מוקצית פקודה אחרת, התנועה הזאת משביתה את SandFly. במאמן היא לא מפעילה דבר.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">כשלא מוקצית פקודה אחרת, התנועה הזאת משביתה את Karsa. במאמן היא לא מפעילה דבר.</string>
     <string name="gesture_trainer_how_taps_hold">לחץ <xliff:g id="taps">%1$s</xliff:g> באמצעות <xliff:g id="fingers">%2$s</xliff:g>, ובלחיצה האחרונה השאר את האצבעות על המסך, ללא תנועה, לפחות <xliff:g id="hold">%3$d</xliff:g> ms.</string>
     <string name="gesture_trainer_how_three_finger_hand">השתמש באגודל, באצבע המורה ובאצבע האמצעית.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">הנח את האצבע המורה והאמצעית זו לצד זו, ואת האגודל והקמיצה כמה סנטימטרים מהן, אחת מכל צד. אחר כך קרב את כל ארבע קצות האצבעות לנקודה אחת.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">הניעורים קלים. ערך גבוה יותר בהגדרה <xliff:g id="setting">%1$s</xliff:g> מזהה ניעורים קלים יותר, ועלול לזהות נשיאת הטלפון כניעור.</string>
     <string name="gesture_trainer_advice_two_stroke_time">ההחלקה השנייה מתחילה מאוחר. ערך ארוך יותר בהגדרה <xliff:g id="setting">%1$s</xliff:g> מאפשר החלקה שנייה מאוחרת יותר, ואז החלקה בודדת ממתינה זמן רב יותר לפני שהיא מופעלת.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> מופעלת.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> מושבתת: החלקות בשתי אצבעות גוללות באפליקציה, וגם שפשוף בדרך כלל גולל. כשההגדרה מופעלת, החלקות בשתי אצבעות מפעילות פקודות SandFly במקום לגלול.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> מושבתת: החלקות בשתי אצבעות גוללות באפליקציה, וגם שפשוף בדרך כלל גולל. כשההגדרה מופעלת, החלקות בשתי אצבעות מפעילות פקודות Karsa במקום לגלול.</string>
     <string name="gesture_trainer_measure_first_stroke">החלקה ראשונה <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">החלקה שנייה <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">כל התנועה <xliff:g id="ms">%1$d</xliff:g> ms</string>

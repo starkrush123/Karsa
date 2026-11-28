@@ -106,8 +106,8 @@ class ShizukuCommandTest {
   }
 
   /**
-   * The service gets commands and grants by ordinal, and the SandFly add-on's service can be older
-   * or newer than SandFly, so the order must not change. Add new ones at the end of this list.
+   * The service gets commands and grants by ordinal, and the Karsa add-on's service can be older
+   * or newer than Karsa, so the order must not change. Add new ones at the end of this list.
    */
   @Test
   fun ordinalsDoNotChange() {

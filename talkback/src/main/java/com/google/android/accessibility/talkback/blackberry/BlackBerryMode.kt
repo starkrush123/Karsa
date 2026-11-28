@@ -28,7 +28,7 @@ import java.io.File
 import java.util.function.Consumer
 
 /**
- * BlackBerry mode: a settings profile, "BlackBerry mode", that makes SandFly work as the BlackBerry
+ * BlackBerry mode: a settings profile, "BlackBerry mode", that makes Karsa work as the BlackBerry
  * 10 Screen Reader did: its gestures, a keymap for keyboard phones with its keys, the BlackBerry
  * sound theme, and its short announcements. It is an overlay on the other settings, so everything
  * it doesn't set stays as it is, and its own settings can be changed like any profile's, with

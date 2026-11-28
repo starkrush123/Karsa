@@ -46,7 +46,7 @@ class ScriptDevice(private val context: Context) {
       "model" to Build.MODEL,
       "androidVersion" to Build.VERSION.RELEASE,
       "sdk" to Build.VERSION.SDK_INT,
-      "sandflyVersion" to
+      "karsaVersion" to
         runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }
           .getOrNull(),
       "screen" to
@@ -189,8 +189,8 @@ class ScriptDevice(private val context: Context) {
   }
 
   /**
-   * Whether SandFly can run commands through Shizuku, or through root with Use root instead of
-   * Shizuku on: `ready`, `not running` (also without the SandFly add-on in the Google Play build)
+   * Whether Karsa can run commands through Shizuku, or through root with Use root instead of
+   * Shizuku on: `ready`, `not running` (also without the Karsa add-on in the Google Play build)
    * or `not allowed`. It asks the user nothing.
    */
   fun shizuku(): String =
@@ -229,9 +229,9 @@ class ScriptDevice(private val context: Context) {
     }
     args.optJSONArray("categories").strings().forEach(intent::addCategory)
     args.optJSONObject("extras")?.let { intent.putExtras(extrasOf(it)) }
-    // Scripts change nothing in SandFly itself, and SandFly's own components trust their callers.
+    // Scripts change nothing in Karsa itself, and Karsa's own components trust their callers.
     val target = intent.component?.packageName ?: intent.`package`
-    apiCheck(target != context.packageName) { "Scripts can't start SandFly's own screens" }
+    apiCheck(target != context.packageName) { "Scripts can't start Karsa's own screens" }
     apiCheck(intent.action != null || intent.component != null) {
       "An intent needs an action or a className"
     }
@@ -254,11 +254,11 @@ class ScriptDevice(private val context: Context) {
   }
 
   private fun start(intent: Intent): Boolean {
-    // Explicit intents to SandFly were refused above. A chooser or implicit intent that only
-    // SandFly answers is refused here.
+    // Explicit intents to Karsa were refused above. A chooser or implicit intent that only
+    // Karsa answers is refused here.
     val resolved = intent.resolveActivity(context.packageManager)
     if (resolved?.packageName == context.packageName) {
-      apiError("Scripts can't start SandFly's own screens")
+      apiError("Scripts can't start Karsa's own screens")
     }
     return try {
       context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))

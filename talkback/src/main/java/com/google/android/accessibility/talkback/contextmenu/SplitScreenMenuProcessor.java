@@ -97,7 +97,7 @@ public final class SplitScreenMenuProcessor {
   }
 
   /**
-   * Fills the submenu in the SandFly menu.
+   * Fills the submenu in the Karsa menu.
    *
    * @return {@code false} if the split screen divider isn't on screen.
    */

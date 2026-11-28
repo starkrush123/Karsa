@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">Apabila SandFly dihidupkan, ciri ini memberikan maklum balas yang dituturkan supaya anda dapat menggunakan peranti anda tanpa melihat skrin. Ciri ini berguna untuk orang yang buta atau rabun.\n\nUntuk menavigasi penggunaan SandFly:\n•  Leret ke kanan atau kiri untuk bergerak antara item\n•  Ketik dua kali untuk mengaktifkan item\n•  Seret dua jari untuk menatal\n\nUntuk mematikan SandFly:\n•  Ketik suis. Anda akan melihat garis bentuk. Ketik suis dua kali.\n•  Pada mesej pengesahan, ketik OK. Kemudian, ketik OK dua kali.</string>
-  <string name="talkback_service_html_description"><![CDATA[Apabila SandFly dihidupkan, SandFly menyediakan maklum balas yang dituturkan supaya anda boleh menggunakan peranti anda tanpa melihat skrin. SandFly adalah khusus untuk situasi atau orang yang menghadapi kesukaran melihat skrin.<br><br><b>Cara menggunakan SandFly</b><br>• Leret ke kanan atau ke kiri untuk beralih antara item<br>• Ketik dua kali untuk mengaktifkan item<br>• Seret 2 jari untuk menatal skrin<br><b>Cara mematikan SandFly</b><br>1. Dalam Tetapan, ketik <b>Gunakan SandFly</b>. Garis bentuk akan dipaparkan. Ketik dua kali pada garis bentuk.<br>2. Pada mesej pengesahan, ketik <b>Berhenti</b>. Garis bentuk akan dipaparkan. Ketik dua kali pada garis bentuk.]]></string>
+  <string name="talkback_service_description">Apabila Karsa dihidupkan, ciri ini memberikan maklum balas yang dituturkan supaya anda dapat menggunakan peranti anda tanpa melihat skrin. Ciri ini berguna untuk orang yang buta atau rabun.\n\nUntuk menavigasi penggunaan Karsa:\n•  Leret ke kanan atau kiri untuk bergerak antara item\n•  Ketik dua kali untuk mengaktifkan item\n•  Seret dua jari untuk menatal\n\nUntuk mematikan Karsa:\n•  Ketik suis. Anda akan melihat garis bentuk. Ketik suis dua kali.\n•  Pada mesej pengesahan, ketik OK. Kemudian, ketik OK dua kali.</string>
+  <string name="talkback_service_html_description"><![CDATA[Apabila Karsa dihidupkan, Karsa menyediakan maklum balas yang dituturkan supaya anda boleh menggunakan peranti anda tanpa melihat skrin. Karsa adalah khusus untuk situasi atau orang yang menghadapi kesukaran melihat skrin.<br><br><b>Cara menggunakan Karsa</b><br>• Leret ke kanan atau ke kiri untuk beralih antara item<br>• Ketik dua kali untuk mengaktifkan item<br>• Seret 2 jari untuk menatal skrin<br><b>Cara mematikan Karsa</b><br>1. Dalam Tetapan, ketik <b>Gunakan Karsa</b>. Garis bentuk akan dipaparkan. Ketik dua kali pada garis bentuk.<br>2. Pada mesej pengesahan, ketik <b>Berhenti</b>. Garis bentuk akan dipaparkan. Ketik dua kali pada garis bentuk.]]></string>
   <string name="talkback_service_summary">Gunakan pembaca skrin untuk mendengar item dituturkan dengan kuat</string>
-  <string name="talkback_preferences_title">Tetapan SandFly</string>
+  <string name="talkback_preferences_title">Tetapan Karsa</string>
   <string name="tts_preferences_title">Teks kepada pertuturan</string>
   <string name="language_options">Bahasa</string>
   <string name="spoken_language">Bahasa pertuturan</string>
@@ -13,7 +13,7 @@
   <string name="label_manager_summary_title">Urus label tersuai</string>
   <string name="label_manager_package_title">Urus Label untuk %1$s</string>
   <string name="manage_label">Urus label</string>
-  <string name="label_manager_no_packages_message">Tiada label tersuai pada masa ini\n\n<b>Cara membuat label tersuai</b>\nNavigasi ke imej yang tidak berlabel dan tambahkan label daripada menu SandFly</string>
+  <string name="label_manager_no_packages_message">Tiada label tersuai pada masa ini\n\n<b>Cara membuat label tersuai</b>\nNavigasi ke imej yang tidak berlabel dan tambahkan label daripada menu Karsa</string>
   <string name="label_manager_timestamp_text">Terakhir diubah suai %1$s</string>
   <string name="search_mode_cancel">Carian dibatalkan.</string>
   <string name="notification_type_status_started">Dimulakan</string>
@@ -69,7 +69,7 @@
   <string name="summary_pref_allow_frequent_content_change_announcement">Merangkumi kemaskinian semasa memuat turun, mengikut arah memandu dan pelbagai lagi. Apabila dimatikan, anda masih menerima kemaskinian tetapi kurang kerap.</string>
   <string name="title_pref_explore_by_touch">Teroka melalui sentuhan</string>
   <string name="title_pref_category_controls">Kawalan</string>
-  <string name="title_pref_category_reduce_latency_summary">Tetapan ini menjadikan SandFly bertindak balas lebih pantas selepas anda menyentuh skrin</string>
+  <string name="title_pref_category_reduce_latency_summary">Tetapan ini menjadikan Karsa bertindak balas lebih pantas selepas anda menyentuh skrin</string>
   <string name="reset_latency_settings_title">Tetapkan semula semua tetapan penangguhan</string>
   <string name="title_pref_single_tap">Satu ketikan untuk mengaktifkan</string>
   <string name="summary_pref_single_tap">Ketik sekali pada item yang difokuskan untuk pengaktifan. Navigasi lebih pantas daripada ketik dua kali.</string>
@@ -78,7 +78,7 @@
   <string name="title_pref_category_manage_focus_indicator">Penunjuk fokus</string>
   <string name="title_pref_category_manage_gestures">Gerak isyarat</string>
   <string name="title_pref_manage_labels">Label tersuai</string>
-  <string name="title_pref_category_context_menu">Menu SandFly</string>
+  <string name="title_pref_category_context_menu">Menu Karsa</string>
   <string name="title_pref_category_selector_menu">Kawalan bacaan</string>
   <string name="title_pref_category_navigation_menu">Edit pilihan navigasi</string>
   <string name="title_pref_manage_keyboard_shortcuts">Pintasan papan kekunci</string>
@@ -88,13 +88,13 @@
   <string name="title_pref_show_tos">Syarat Perkhidmatan</string>
   <string name="title_pref_show_privacy_policy">Dasar privasi</string>
   <string name="title_pref_category_fingerprint_touch_shortcuts">Gerak isyarat cap jari</string>
-  <string name="title_pref_category_tutorial">Tutorial SandFly</string>
+  <string name="title_pref_category_tutorial">Tutorial Karsa</string>
   <string name="title_pref_category_help_no_tutorial">Bantuan</string>
   <string name="title_pref_advanced_settings">Tetapan terperinci</string>
-  <string name="title_pref_show_exit_watermark">Tunjukkan arahan untuk mematikan SandFly</string>
-  <string name="summary_pref_show_exit_watermark">Apabila SandFly dihidupkan, cara mematikannya ditunjukkan</string>
-  <string name="talkback_exit_watermark_text">SandFly dihidupkan. Tahan 2 jari pada skrin selama 5 saat untuk mematikan SandFly. Untuk berhenti memaparkan mesej ini, ketik dengan 3 jari untuk membuka menu SandFly.</string>
-  <string name="talkback_exit_watermark_hint_text">Sepanduk dipaparkan untuk menunjukkan SandFly dihidupkan. Untuk mematikan SandFly, tahan 2 jari pada skrin selama 5 saat. Untuk mengalih keluar sepanduk ini, akses Tetapan SandFly.</string>
+  <string name="title_pref_show_exit_watermark">Tunjukkan arahan untuk mematikan Karsa</string>
+  <string name="summary_pref_show_exit_watermark">Apabila Karsa dihidupkan, cara mematikannya ditunjukkan</string>
+  <string name="talkback_exit_watermark_text">Karsa dihidupkan. Tahan 2 jari pada skrin selama 5 saat untuk mematikan Karsa. Untuk berhenti memaparkan mesej ini, ketik dengan 3 jari untuk membuka menu Karsa.</string>
+  <string name="talkback_exit_watermark_hint_text">Sepanduk dipaparkan untuk menunjukkan Karsa dihidupkan. Untuk mematikan Karsa, tahan 2 jari pada skrin selama 5 saat. Untuk mengalih keluar sepanduk ini, akses Tetapan Karsa.</string>
   <string name="reset_gesture_settings_title">Tetapkan semula tetapan gerak isyarat</string>
   <string name="one_finger_gestures_title">1 jari</string>
   <string name="one_finger_back_forth_gestures_title">1 jari ulang-alik</string>
@@ -110,7 +110,7 @@
   <string name="pref_verbosity_preset_change">Maklumat berjela <xliff:g id="preset_name" example="High">%1$s</xliff:g> kini aktif.</string>
   <string name="pref_gesture_set_entry_0">0</string>
   <string name="pref_gesture_set_entry_1">1</string>
-  <string name="keycombo_keymap_changes_instruction_title">Kemas kinikan peta kekunci SandFly anda</string>
+  <string name="keycombo_keymap_changes_instruction_title">Kemas kinikan peta kekunci Karsa anda</string>
   <string name="keycombo_keymap_changes_activity_content">Untuk terus menggunakan pintasan papan kekunci, akses Tetapan &amp; beralih daripada peta kekunci klasik kepada lalai.
       &lt;br&gt;&lt;br&gt;&lt;b&gt;Perbezaan peta kekunci lalai?&lt;/b&gt;
       &lt;br&gt;&lt;br&gt;&lt;ul&gt;&lt;li&gt;Lebih banyak tindakan navigasi dan navigasi web.&lt;/li&gt;
@@ -122,12 +122,12 @@
   <string name="keycombo_menu_select_keymap">Pilih peta kekunci</string>
   <string name="keycombo_menu_reset_keymap">Tetapkan semula peta kekunci</string>
   <string name="keycombo_menu_view_system_keyboard_shortcuts">Lihat pintasan papan kekunci sistem</string>
-  <string name="keycombo_menu_choose_trigger_modifier">Pilih kekunci SandFly</string>
-  <string name="keycombo_menu_announce_new_trigger_modifier">Kekunci SandFly telah ditukar kepada %1$s.</string>
+  <string name="keycombo_menu_choose_trigger_modifier">Pilih kekunci Karsa</string>
+  <string name="keycombo_menu_announce_new_trigger_modifier">Kekunci Karsa telah ditukar kepada %1$s.</string>
   <string name="keycombo_menu_announce_active_keymap">%1$s kini aktif.</string>
   <string name="keycombo_menu_announce_reset_keymap">Peta kekunci telah ditetapkan semula.</string>
   <string name="keycombo_announce_shortcut_not_supported">Pintasan tidak disokong</string>
-  <string name="value_new_keymap">Peta kekunci SandFly</string>
+  <string name="value_new_keymap">Peta kekunci Karsa</string>
   <string name="keycombo_menu_category_navigation">Tindakan navigasi</string>
   <string name="keycombo_menu_navigate_up">Navigasi kepada kategori sebelumnya (berdasarkan kawalan bacaan)</string>
   <string name="keycombo_menu_navigate_down">Navigasi kepada kategori seterusnya (berdasarkan kawalan bacaan)</string>
@@ -174,12 +174,12 @@
   <string name="keycombo_menu_other_show_link_list">Paparkan senarai pautan</string>
   <string name="keycombo_menu_other_show_control_list">Paparkan senarai kawalan</string>
   <string name="keycombo_menu_other_show_table_list">Paparkan senarai jadual</string>
-  <string name="keycombo_menu_other_talkback_context_menu">Tunjukkan menu SandFly</string>
+  <string name="keycombo_menu_other_talkback_context_menu">Tunjukkan menu Karsa</string>
   <string name="keycombo_menu_other_custom_actions">Tunjukkan tindakan</string>
   <string name="keycombo_menu_other_language_options">Tunjukkan bahasa yang dipasang</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">Salin ungkapan terakhir yang dituturkan</string>
   <string name="keycombo_menu_other_open_tts_settings">Buka tetapan teks ke pertuturan</string>
-  <string name="keycombo_menu_other_open_talkback_settings">Buka tetapan SandFly</string>
+  <string name="keycombo_menu_other_open_talkback_settings">Buka tetapan Karsa</string>
   <string name="keycombo_menu_other_report_issue">Hantar maklum balas</string>
   <string name="keycombo_menu_other_cycle_typing_echo">Beralih antara gema penaipan</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">Tunjukkan senarai pintasan papan kekunci</string>
@@ -252,7 +252,7 @@
   <string name="message_in_reset_keymap_confirm_dialog">Adakah anda pasti ingin menetapkan semula kekunci pintasan untuk peta kekunci ini kepada nilai asalnya? Sila ambil perhatian bahawa tindakan ini tidak boleh dibuat asal.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Tetapkan semula</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s dalam mod semak imbas</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Tekan gabungan kekunci dengan kekunci SandFly %1$s untuk menetapkan pintasan baharu.</string>
+  <string name="keycombo_assign_dialog_default_keymap_instruction">Tekan gabungan kekunci dengan kekunci Karsa %1$s untuk menetapkan pintasan baharu.</string>
   <string name="keycombo_unassigned">Tidak ditentukan</string>
   <string name="save_button_in_keycombo_assign_dialog">Simpan</string>
   <string name="clear_button_in_keycombo_assign_dialog">Kosongkan</string>
@@ -278,7 +278,7 @@
   <string name="pref_node_desc_order_title">Susunan butiran item</string>
   <string name="pref_time_feedback_format_title">Format waktu</string>
   <string name="title_pref_latency_reduction">Kurangkan penangguhan</string>
-  <string name="talkback_latency_reduction_summary">Jadikan SandFly bertindak balas dengan lebih pantas selepas anda menyentuh skrin</string>
+  <string name="talkback_latency_reduction_summary">Jadikan Karsa bertindak balas dengan lebih pantas selepas anda menyentuh skrin</string>
   <string name="summary_pref_intonation">Sebut huruf yang dipadamkan dengan nada suara yang lebih tinggi</string>
   <string name="title_pref_brailledisplay">Paparan braille</string>
   <string name="title_pref_brailleime">Papan kekunci braille</string>
@@ -304,14 +304,14 @@
   <string name="title_pref_typing_confirmation">Kaedah menaip</string>
   <string name="title_pref_typing_long_tap_duration">Kelewatan sentuh dan tahan semasa penaipan</string>
   <string name="title_pref_touch_explore_timeout">Penangguhan fokus menaip</string>
-  <string name="message_pref_touch_explore_latency">Kelewatan yang lebih singkat menjadikan SandFly bercakap lebih cepat selepas anda menyentuh papan kekunci.\n\nPilih kelewatan</string>
+  <string name="message_pref_touch_explore_latency">Kelewatan yang lebih singkat menjadikan Karsa bercakap lebih cepat selepas anda menyentuh papan kekunci.\n\nPilih kelewatan</string>
   <string name="title_pref_touch_focus_timeout">Penangguhan fokus</string>
-  <string name="title_pref_talkback_gesture_detection">Kendalikan gerak isyarat dalam SandFly</string>
-  <string name="toast_pref_talkback_gesture_detection">Matikan SandFly kemudian hidupkan sekali lagi untuk mengaktifkan tetapan.</string>
+  <string name="title_pref_talkback_gesture_detection">Kendalikan gerak isyarat dalam Karsa</string>
+  <string name="toast_pref_talkback_gesture_detection">Matikan Karsa kemudian hidupkan sekali lagi untuk mengaktifkan tetapan.</string>
   <string name="title_pref_auto_image_captioning">Perihalan automatik</string>
   <string name="title_pref_gemini_settings">Tetapan Gemini</string>
   <string name="title_pref_gemini_enabled">Arahan suara Gemini</string>
-  <string name="title_pref_category_automatic_description_summary">Dapatkan perihalan imej AI yang terperinci apabila anda memilih \“Perihalkan imej\” daripada menu SandFly.\n\nAnda juga boleh mendapatkan perihalan automatik apabila anda memfokuskan imej atau ikon. Perihalan automatik berfungsi tanpa sambungan Internet.</string>
+  <string name="title_pref_category_automatic_description_summary">Dapatkan perihalan imej AI yang terperinci apabila anda memilih \“Perihalkan imej\” daripada menu Karsa.\n\nAnda juga boleh mendapatkan perihalan automatik apabila anda memfokuskan imej atau ikon. Perihalan automatik berfungsi tanpa sambungan Internet.</string>
   <string name="title_pref_icon_detection">Perihalan ikon automatik</string>
   <string name="title_pref_image_description">Perihalan imej automatik</string>
   <string name="title_pref_text_recognition">Perihalan automatik untuk teks dalam imej</string>
@@ -343,8 +343,8 @@
   <string name="summary_pref_gemini_support_disabled">Gemini dilumpuhkan</string>
   <string name="screen_dimmed">Skrin disembunyikan</string>
   <string name="screen_brightness_restored">Menunjukkan skrin</string>
-  <string name="screen_dimming_exit_instruction_line1">Perkhidmatan kebolehaksesan SandFly telah menyembunyikan skrin</string>
-  <string name="screen_dimming_exit_instruction_line2">Untuk menukar mod, <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> untuk membuka menu SandFly, pilih \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\", kemudian ketik dua kali.</string>
+  <string name="screen_dimming_exit_instruction_line1">Perkhidmatan kebolehaksesan Karsa telah menyembunyikan skrin</string>
+  <string name="screen_dimming_exit_instruction_line2">Untuk menukar mod, <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> untuk membuka menu Karsa, pilih \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\", kemudian ketik dua kali.</string>
   <string name="shortcut_title_basic_navigation">Navigasi Asas</string>
   <string name="shortcut_title_system_actions">Tindakan sistem</string>
   <string name="shortcut_title_reading_control">Membaca</string>
@@ -372,7 +372,7 @@
   <string name="shortcut_notifications">Pemberitahuan</string>
   <string name="shortcut_quick_settings">Tetapan Pantas</string>
   <string name="shortcut_show_custom_actions">Tunjukkan tindakan tersuai</string>
-  <string name="shortcut_talkback_breakout">Buka menu SandFly</string>
+  <string name="shortcut_talkback_breakout">Buka menu Karsa</string>
   <string name="shortcut_pause_or_resume_feedback">Jeda atau sambung semula pertuturan</string>
   <string name="shortcut_toggle_voice_feedback">Hidupkan atau matikan pertuturan</string>
   <string name="shortcut_read_from_top">Baca dari atas</string>
@@ -387,10 +387,10 @@
   <string name="shortcut_perform_click_action">Aktifkan</string>
   <string name="shortcut_perform_double_click_action">Klik dua kali</string>
   <string name="shortcut_perform_long_click_action">Sentuh dan tahan</string>
-  <string name="talkback_menu_title">Menu SandFly</string>
+  <string name="talkback_menu_title">Menu Karsa</string>
   <string name="talkback_menu_close_button_text">@string/close_string</string>
   <string name="talkback_menu_more_options_text">Lagi pilihan menu selepas persediaan selesai/peranti dibuka kunci</string>
-  <string name="talkback_menu_title_content_description">Menu SandFly. Leret ke kanan untuk menerokai pilihan dalam menu SandFly.\n\nUntuk kembali kepada tutorial, gunakan 2 jari untuk meleret ke kiri atau ke kanan dari pinggir skrin anda.</string>
+  <string name="talkback_menu_title_content_description">Menu Karsa. Leret ke kanan untuk menerokai pilihan dalam menu Karsa.\n\nUntuk kembali kepada tutorial, gunakan 2 jari untuk meleret ke kiri atau ke kanan dari pinggir skrin anda.</string>
   <string name="shortcut_show_language_options">Tukar bahasa pertuturan</string>
   <string name="shortcut_select_next_setting">Kawalan bacaan seterusnya</string>
   <string name="shortcut_select_previous_setting">Kawalan bacaan sebelumnya</string>
@@ -468,7 +468,7 @@
   <string name="title_show_screen_search">Carian skrin</string>
   <string name="title_show_voice_commands">Perintah suara</string>
   <string name="title_show_keyboard_shortcuts">Pintasan papan kekunci</string>
-  <string name="talkback_show_talkback_settings">Tetapan SandFly</string>
+  <string name="talkback_show_talkback_settings">Tetapan Karsa</string>
   <string name="title_show_braille_display_settings">Tetapan paparan braille</string>
   <string name="title_granularity_default">Navigasi lalai</string>
   <string name="title_action_dismiss">Ketepikan</string>
@@ -487,15 +487,15 @@
   <string name="summary_granularity">Baca mengikut aksara, perkataan, baris dan banyak lagi</string>
   <string name="summary_read_from_top">Bermula dari atas, baca semua item pada skrin</string>
   <string name="summary_read_from_current">Bermula daripada item yang difokuskan, baca semua item pada skrin</string>
-  <string name="summary_copy_last_spoken_phrase">Salin ungkapan terakhir yang dituturkan oleh SandFly ke papan keratan supaya anda dapat menampal teks</string>
-  <string name="summary_spell_last_spoken_phrase">Eja setiap huruf ungkapan terakhir yang dituturkan oleh SandFly</string>
-  <string name="summary_repeat_last_spoken_phrase">Dengar ungkapan terakhir yang dituturkan oleh SandFly sekali lagi</string>
+  <string name="summary_copy_last_spoken_phrase">Salin ungkapan terakhir yang dituturkan oleh Karsa ke papan keratan supaya anda dapat menampal teks</string>
+  <string name="summary_spell_last_spoken_phrase">Eja setiap huruf ungkapan terakhir yang dituturkan oleh Karsa</string>
+  <string name="summary_repeat_last_spoken_phrase">Dengar ungkapan terakhir yang dituturkan oleh Karsa sekali lagi</string>
   <string name="summary_perform_screen_search">Masukkan istilah carian untuk mencari teks tersebut pada skrin</string>
-  <string name="summary_voice_commands">Kawal SandFly dengan suara anda</string>
+  <string name="summary_voice_commands">Kawal Karsa dengan suara anda</string>
   <string name="summary_show_hide_screen">Sembunyikan paparan agar skrin tidak dapat dilihat oleh orang lain di tempat awam. Setelah disembunyikan, kembalikan skrin kepada keadaan biasa.</string>
   <string name="summary_control_speak_time">Tukar tetapan sama ada masa dimaklumkan dengan kuat atau tidak apabila anda menghidupkan skrin</string>
   <string name="summary_show_keyboard_shortcuts_preferences">Buka senarai pintasan papan kekunci</string>
-  <string name="summary_talkback_preferences">Buka tetapan SandFly</string>
+  <string name="summary_talkback_preferences">Buka tetapan Karsa</string>
   <string name="summary_braile_display_preferences">Buka tetapan paparan braille</string>
   <string name="summary_system_actions">Pergi ke semua apl dan Tetapan Pantas</string>
   <string name="summary_tts_settings">Buka tetapan teks kepada pertuturan</string>
@@ -536,14 +536,14 @@
   <string name="summary_row">Langkau antara baris dalam jadual</string>
   <string name="summary_column">Langkau antara lajur dalam jadual</string>
   <string name="summary_granularity_default">Baca item satu demi satu</string>
-  <string name="summary_speech_rate">Tukar kelajuan pertuturan SandFly</string>
+  <string name="summary_speech_rate">Tukar kelajuan pertuturan Karsa</string>
   <string name="summary_selector_menu_verbosity">Ubah kekunci, pembayang penggunaan dll untuk dibaca dengan kuat/tidak</string>
   <string name="summary_selector_menu_punctuation">Tukar sama ada tanda baca dan simbol dibaca dengan kuat atau tidak</string>
   <string name="summary_language">Ubah bahasa pertuturan daripada bahasa teks kepada pertuturan yang ada</string>
   <string name="summary_sound_feedback">Dengar kesan bunyi semasa anda menavigasi, seperti bunyi bip untuk mengesahkan tindakan</string>
   <string name="summary_vibration_feedback">Rasa getaran untuk tindakan seperti memilih item. Tidak mempengaruhi getaran yang berasal daripada apl atau sistem.</string>
   <string name="summary_hide_screen">Sembunyikan paparan agar skrin tidak dapat dilihat oleh orang lain</string>
-  <string name="summary_audio_ducking">Kurangkan kelantangan audio lain yang dimainkan semasa SandFly bertutur</string>
+  <string name="summary_audio_ducking">Kurangkan kelantangan audio lain yang dimainkan semasa Karsa bertutur</string>
   <string name="summary_support_scroll_seq">Tatal ke depan atau ke belakang</string>
   <string name="summary_support_change_a11y_volume">Tambahkan atau kurangkan kelantangan kebolehaksesan</string>
   <string name="summary_support_change_touch_explore_latency">Tambahkan atau kurangkan penangguhan fokus menaip</string>
@@ -552,7 +552,7 @@
   <string name="summary_screen_overview_no_actions">Dengar ringkasan kandungan pada skrin</string>
   <string name="summary_image_caption">Sebut teks dan ikon dalam imej yang dipilih</string>
   <string name="summary_typo_suggestions">Paparkan apabila kursor berada pada perkataan yang disalah eja</string>
-  <string name="summary_cache_keyboard_keys">SandFly dilengkapi pengumuman untuk mengurangkan penangguhan apabila anda menaip</string>
+  <string name="summary_cache_keyboard_keys">Karsa dilengkapi pengumuman untuk mengurangkan penangguhan apabila anda menaip</string>
   <string name="summary_cache_keyboard_keys_disabled">Gunakan Teks kepada pertuturan Google untuk menggunakan ciri ini</string>
   <string name="title_pref_shortcut_up">Leret ke atas</string>
   <string name="title_pref_shortcut_up_xr">Tapak tangan kedua ke hadapan, cubit dan leret ke atas</string>
@@ -640,26 +640,26 @@
   <string name="title_pref_system_physical_keyboard">Tetapan papan kekunci fizikal Android</string>
   <string name="title_pref_keypad_letter_keys">Kekunci huruf menekan butang pad kekunci</string>
   <string name="title_pref_enter_sends_messages">Enter menghantar mesej</string>
-  <string name="sandfly_keyboard_name">Papan kekunci SandFly</string>
-  <string name="title_pref_sandfly_keyboard_held_keys">Taipan kekunci yang ditahan</string>
-  <string-array name="pref_sandfly_keyboard_held_keys_entries">
+  <string name="karsa_keyboard_name">Papan kekunci Karsa</string>
+  <string name="title_pref_karsa_keyboard_held_keys">Taipan kekunci yang ditahan</string>
+  <string-array name="pref_karsa_keyboard_held_keys_entries">
     <item>Aksara Alt</item>
     <item>Huruf besar</item>
     <item>Aksara berulang</item>
   </string-array>
   <string name="shortcut_search_emoji">Cari emoji</string>
   <string name="shortcut_choose_symbol">Pilih simbol</string>
-  <string name="sandfly_keyboard_emoji_search">Carian emoji</string>
-  <string name="sandfly_keyboard_symbols">Simbol</string>
-  <string name="sandfly_keyboard_chooser_item">%1$s, %2$d daripada %3$d</string>
-  <string name="sandfly_keyboard_no_matches">Tiada padanan</string>
-  <string name="sandfly_keyboard_chooser_closed">Ditutup</string>
-  <string name="sandfly_keyboard_needed">Memerlukan papan kekunci SandFly dalam medan teks</string>
+  <string name="karsa_keyboard_emoji_search">Carian emoji</string>
+  <string name="karsa_keyboard_symbols">Simbol</string>
+  <string name="karsa_keyboard_chooser_item">%1$s, %2$d daripada %3$d</string>
+  <string name="karsa_keyboard_no_matches">Tiada padanan</string>
+  <string name="karsa_keyboard_chooser_closed">Ditutup</string>
+  <string name="karsa_keyboard_needed">Memerlukan papan kekunci Karsa dalam medan teks</string>
   <string name="shortcut_toggle_editing_mode">Hidupkan atau matikan mod pengeditan</string>
-  <string name="sandfly_keyboard_editing_mode_on">Mod pengeditan dihidupkan</string>
-  <string name="sandfly_keyboard_editing_mode_off">Mod pengeditan dimatikan</string>
-  <string name="sandfly_keyboard_selecting_on">Pemilihan dihidupkan</string>
-  <string name="sandfly_keyboard_selecting_off">Pemilihan dimatikan</string>
+  <string name="karsa_keyboard_editing_mode_on">Mod pengeditan dihidupkan</string>
+  <string name="karsa_keyboard_editing_mode_off">Mod pengeditan dimatikan</string>
+  <string name="karsa_keyboard_selecting_on">Pemilihan dihidupkan</string>
+  <string name="karsa_keyboard_selecting_off">Pemilihan dimatikan</string>
   <string name="keycombo_only_while_editing">Hanya semasa mengedit</string>
   <string name="keycombo_keys_while_editing"><xliff:g id="keys" example="Alt+Space">%1$s</xliff:g> semasa mengedit</string>
   <string name="value_keyboard_echo_none">Tiada</string>
@@ -680,7 +680,7 @@
   <string name="label_dialog_text">Masukkan teks untuk digunakan sebagai label unsur ini\nNama paparan dalaman: %1$s</string>
   <string name="label_dialog_edit_hint">Teks label</string>
   <string name="label_import">Import label tersuai</string>
-  <string name="label_import_dialog_title">Import label tersuai kepada SandFly</string>
+  <string name="label_import_dialog_title">Import label tersuai kepada Karsa</string>
   <string name="label_import_dialog_message">Pilih sama ada anda ingin membatalkan atau melangkau label sedia ada sekiranya berlaku konflik</string>
   <string name="label_import_dialog_skip">Langkau</string>
   <string name="label_import_dialog_override">Tolak</string>
@@ -693,7 +693,7 @@
   <string name="label_choose_app_to_import">Pilih aplikasi untuk mengimport label:</string>
   <string name="label_choose_app_to_export">Pilih aplikasi untuk mengeksport label:</string>
   <string name="dialog_title_dim_screen">Sembunyikan skrin?</string>
-  <string name="dialog_message_dim_screen">Pilihan ini akan mematikan paparan untuk meningkatkan privasi. Sesetengah kandungan mungkin masih dipaparkan, seperti mesej untuk menghidupkan semula paparan atau menu untuk ciri kebolehaksesan seperti SandFly.</string>
+  <string name="dialog_message_dim_screen">Pilihan ini akan mematikan paparan untuk meningkatkan privasi. Sesetengah kandungan mungkin masih dipaparkan, seperti mesej untuk menghidupkan semula paparan atau menu untuk ciri kebolehaksesan seperti Karsa.</string>
   <string name="button_disable_all_events">Lumpuhkan semua</string>
   <string name="button_enable_all_events">Dayakan semua</string>
   <string name="dialog_title_disable_exploration">Lumpuhkan Teroka melalui sentuhan?</string>
@@ -710,7 +710,7 @@
   <string name="dialog_title_diagnosis_mode">Dayakan mod diagnosis?</string>
   <string name="dialog_message_diagnosis_mode">Mod diagnosis membantu penyahpepijatan.  Untuk menangkap kandungan skrin pada log sistem, mod diagnosis mengatasi ketikan gerak isyarat dengan 4 jari.  Kandungan skrin mungkin mengandungi maklumat peribadi. \n\n Adakah anda mahu mendayakan mod diagnosis?</string>
   <string name="title_request_phone_permission">Benarkan akses telefon?</string>
-  <string name="message_request_phone_permission">Tindakan ini membantu SandFly mengurangkan pengumuman semasa anda membuat panggilan</string>
+  <string name="message_request_phone_permission">Tindakan ini membantu Karsa mengurangkan pengumuman semasa anda membuat panggilan</string>
   <string name="continue_button">Teruskan</string>
   <string name="links">Pautan</string>
   <string name="start_of_page">Tiada %1$s sebelumnya</string>
@@ -766,7 +766,7 @@
   <string name="title_pref_a11y_volume">Kelantangan kebolehaksesan</string>
   <string name="title_pref_touch_explore_latency">Penangguhan fokus menaip</string>
   <string name="title_pref_touch_focus_latency">Penangguhan fokus</string>
-  <string name="message_pref_touch_focus_latency">Kelewatan yang lebih singkat menjadikan SandFly bercakap lebih awal selepas anda menyentuh skrin</string>
+  <string name="message_pref_touch_focus_latency">Kelewatan yang lebih singkat menjadikan Karsa bercakap lebih awal selepas anda menyentuh skrin</string>
   <string name="message_pref_typing_method_prefix">Untuk penangguhan paling rendah semasa menaip, pilih \"Tahan jari untuk memilih mana-mana kekunci, kemudian angkat jari\"</string>
   <string name="message_pref_typing_method_postfix">Anda juga boleh menggunakan ketikan pisah untuk menaip pada bila-bila masa. Untuk berbuat demikian, tahan satu jari untuk memilih mana-mana kekunci dan gunakan jari lain untuk mengetik skrin.</string>
   <string name="title_pref_talkback_speech_rate">Kadar pertuturan</string>
@@ -796,13 +796,13 @@
   <string name="msg_matches_found">{matches,plural, =0{Tiada padanan pada skrin ini}=1{# padanan}other{# padanan}}</string>
   <string name="msg_no_matches">Tiada padanan pada skrin ini</string>
   <string name="dialog_title_continuous_reading_mode">Cara baca berterusan berfungsi</string>
-  <string name="dialog_message_continuous_reading_mode">Selepas memilih \"Baca dari atas\" atau \"Baca daripada item yang difokuskan\", anda masih boleh menavigasi kepada item yang terdahulu atau seterusnya semasa teks sedang dibaca. Tindakan ini membolehkan anda kembali atau melangkau ke hadapan dengan mudah\n\nUntuk melaraskan kelantangan semasa SandFly bertutur, tekan kekunci naikkan kelantangan atau kurangkan kelantangan.</string>
+  <string name="dialog_message_continuous_reading_mode">Selepas memilih \"Baca dari atas\" atau \"Baca daripada item yang difokuskan\", anda masih boleh menavigasi kepada item yang terdahulu atau seterusnya semasa teks sedang dibaca. Tindakan ini membolehkan anda kembali atau melangkau ke hadapan dengan mudah\n\nUntuk melaraskan kelantangan semasa Karsa bertutur, tekan kekunci naikkan kelantangan atau kurangkan kelantangan.</string>
   <string name="always_show_this_message_label">Sentiasa tunjukkan mesej ini</string>
-  <string name="dialog_title_voice_commands">Gunakan perintah suara untuk mengawal SandFly</string>
-  <string name="dialog_message_voice_commands">Berikut ialah beberapa perkara yang boleh anda sebut:\n\n• Salin\n• Baca daripada item yang difokuskan\n• Cari [simpan]\n• Cakap [lebih laju]\n• Tetapan SandFly\n\nSebut \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" untuk mendapatkan senarai semua perintah suara</string>
+  <string name="dialog_title_voice_commands">Gunakan perintah suara untuk mengawal Karsa</string>
+  <string name="dialog_message_voice_commands">Berikut ialah beberapa perkara yang boleh anda sebut:\n\n• Salin\n• Baca daripada item yang difokuskan\n• Cari [simpan]\n• Cakap [lebih laju]\n• Tetapan Karsa\n\nSebut \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" untuk mendapatkan senarai semua perintah suara</string>
   <string name="start_voice_command">Gunakan perintah suara</string>
-  <string name="dialog_title_pass_through_mode">Langkau isyarat SandFly untuk menggunakan gerak isyarat sistem</string>
-  <string name="dialog_message_pass_through_mode">Apabila anda mendengar bunyi loceng, anda boleh menggunakan gerak isyarat sistem yang tidak disokong oleh SandFly. Cara ini dikenali sebagai gerak isyarat masuk lalu.</string>
+  <string name="dialog_title_pass_through_mode">Langkau isyarat Karsa untuk menggunakan gerak isyarat sistem</string>
+  <string name="dialog_message_pass_through_mode">Apabila anda mendengar bunyi loceng, anda boleh menggunakan gerak isyarat sistem yang tidak disokong oleh Karsa. Cara ini dikenali sebagai gerak isyarat masuk lalu.</string>
   <string name="hint_pass_through_mode_on_for_keyboard_shortcuts">Mengabaikan tekanan kekunci seterusnya</string>
   <string name="screen_search_hint_type_search_screen">Cari skrin</string>
   <string name="screen_search_hint_type_search_headings">Cari pengepala</string>
@@ -811,7 +811,7 @@
   <string name="screen_search_hint_type_search_controls">Cari kawalan</string>
   <string name="screen_search_hint_type_search_tables">Cari jadual</string>
   <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">Saluran Pemberitahuan SandFly</string>
+  <string name="talkback_notification_channel_description">Saluran Pemberitahuan Karsa</string>
   <string name="speech_pitch_maximum">Nada pertuturan tertinggi</string>
   <string name="speech_pitch_minimum">Nada pertuturan terendah</string>
   <string name="reset_speech_rate_and_pitch">Tetapkan semula kadar dan nada pertuturan</string>
@@ -825,13 +825,13 @@
   <string name="adjust_granularity_hint">%1$s untuk membaca melalui %2$s</string>
   <string name="adjust_typo_hint">%1$s untuk cadangan.</string>
   <string name="use_action_hint">Ketik dua kali untuk melakukan tindakan</string>
-  <string name="no_adjust_setting_gesture">Untuk menggunakan ini, pergi ke tetapan SandFly dan tambahkan gerak isyarat untuk \'<xliff:g example="selected setting next action">%1$s</xliff:g>\'</string>
-  <string name="no_navigate_typo_gesture">Untuk menggunakan ini, pergi ke tetapan SandFly dan tambahkan gerak isyarat untuk semakan ejaan</string>
+  <string name="no_adjust_setting_gesture">Untuk menggunakan ini, pergi ke tetapan Karsa dan tambahkan gerak isyarat untuk \'<xliff:g example="selected setting next action">%1$s</xliff:g>\'</string>
+  <string name="no_navigate_typo_gesture">Untuk menggunakan ini, pergi ke tetapan Karsa dan tambahkan gerak isyarat untuk semakan ejaan</string>
   <string name="use_spelling_suggestion_hint">Ketik dua kali untuk menggantikan teks</string>
   <string name="screen_search_keyword_hint">kata kunci ialah %1$s</string>
-  <string name="screen_search_no_keyword_hint">Tiada kata kunci lagi. Untuk memulakan carian baharu, ketik dan tahan dengan 3 jari atau buka carian skrin daripada menu SandFly.</string>
-  <string name="screen_search_no_keyword_hint_pre_r">Tiada kata kunci lagi. Untuk memulakan carian baharu, leret ke kiri kemudian ke bawah atau buka carian skrin daripada menu SandFly.</string>
-  <string name="switch_to_braille_keyboard_failure_msg">Papan kekunci Braille tidak dihidupkan. Pergi ke tetapan SandFly, sediakan papan kekunci Braille dan cuba lagi.</string>
+  <string name="screen_search_no_keyword_hint">Tiada kata kunci lagi. Untuk memulakan carian baharu, ketik dan tahan dengan 3 jari atau buka carian skrin daripada menu Karsa.</string>
+  <string name="screen_search_no_keyword_hint_pre_r">Tiada kata kunci lagi. Untuk memulakan carian baharu, leret ke kiri kemudian ke bawah atau buka carian skrin daripada menu Karsa.</string>
+  <string name="switch_to_braille_keyboard_failure_msg">Papan kekunci Braille tidak dihidupkan. Pergi ke tetapan Karsa, sediakan papan kekunci Braille dan cuba lagi.</string>
   <string name="suggestions_window_available">Cadangan tersedia</string>
   <string name="suggestions_window_available_with_gesture">Cadangan tersedia. Untuk mengakses, %1$s</string>
   <string name="heads_up_window_available">Pemberitahuan tersedia</string>
@@ -845,25 +845,25 @@
   <string name="training_finish_button">Selesai</string>
   <string name="training_navigate_up">Navigasi ke atas</string>
   <string name="training_tip">Petua</string>
-  <string name="tv_training_overview_step_title">Cara SandFly berfungsi</string>
-  <string name="tv_training_overview_step_summary">SandFly ialah pembaca skrin berdasarkan Google TalkBack. Ia membaca dengan kuat teks pada skrin dan memberi anda maklum balas yang dituturkan, supaya anda boleh menggunakan peranti anda tanpa melihat skrin.\n\nDengan SandFly dihidupkan, item yang dipilih pada skrin dituturkan dengan kuat, kadangkala dengan maklumat tambahan atau konteks ditambah.\n\nTekan Pilih untuk meneruskan. Butang Pilih terletak di tengah pad arah, iaitu butang bulat besar di bahagian atas alat kawalan jauh anda.</string>
+  <string name="tv_training_overview_step_title">Cara Karsa berfungsi</string>
+  <string name="tv_training_overview_step_summary">Karsa ialah pembaca skrin berdasarkan Google TalkBack. Ia membaca dengan kuat teks pada skrin dan memberi anda maklum balas yang dituturkan, supaya anda boleh menggunakan peranti anda tanpa melihat skrin.\n\nDengan Karsa dihidupkan, item yang dipilih pada skrin dituturkan dengan kuat, kadangkala dengan maklumat tambahan atau konteks ditambah.\n\nTekan Pilih untuk meneruskan. Butang Pilih terletak di tengah pad arah, iaitu butang bulat besar di bahagian atas alat kawalan jauh anda.</string>
   <string name="tv_training_remote_step_title">Gunakan alat kawalan jauh anda</string>
   <string name="tv_training_remote_step_summary">Bergerak pada skrin dengan menggunakan butang arah berbentuk bulat di bahagian atas alat kawalan jauh anda. Untuk membuat pilihan, tekan bahagian tengah butang arah di bahagian atas alat kawalan jauh anda.\n\nDi baris kedua, butang kembali terletak di sebelah kiri. Butang Assistant suara terletak di sebelah kanan.\n\nDi baris ketiga, butang skrin utama terletak di sebelah kiri. Butang redam terletak di sebelah kanan.\n\nDi baris keempat, butang pintasan YouTube terletak di sebelah kiri. Pintasan Netflix terletak di sebelah kanan.\n\nTerdapat dua butang kecil di baris bawah. Butang kiri ialah butang kuasa. Butang kanan akan membuka menu input TV anda.\n\nButang kelantangan terletak di sebelah kanan alat kawalan jauh.\n\nTekan Pilih untuk teruskan.</string>
-  <string name="tv_training_shortcut_step_title">Pintasan SandFly</string>
-  <string name="tv_training_shortcut_step_summary">Untuk mengakses pintasan SandFly, tekan butang bawah dan butang kembali secara serentak, kemudian tahan selama 3 saat. Tindakan ini akan menghidupkan atau mematikan SandFly.\n\nAnda juga boleh mengakses pintasan ini dalam tetapan TV anda.\n\nTekan Pilih untuk teruskan.</string>
-  <string name="new_feature_in_talkback_title">Ciri baharu dalam SandFly</string>
+  <string name="tv_training_shortcut_step_title">Pintasan Karsa</string>
+  <string name="tv_training_shortcut_step_summary">Untuk mengakses pintasan Karsa, tekan butang bawah dan butang kembali secara serentak, kemudian tahan selama 3 saat. Tindakan ini akan menghidupkan atau mematikan Karsa.\n\nAnda juga boleh mengakses pintasan ini dalam tetapan TV anda.\n\nTekan Pilih untuk teruskan.</string>
+  <string name="new_feature_in_talkback_title">Ciri baharu dalam Karsa</string>
   <string name="exit_tutorial_title">Selesai meninjau?</string>
-  <string name="exit_tutorial_content">Anda boleh kembali kepada tutorial pada bila-bila masa dalam tetapan SandFly.</string>
-  <string name="exit_onboarding_content">Anda boleh kembali untuk menyemak ciri baharu pada bila-bila masa dalam tetapan SandFly.</string>
+  <string name="exit_tutorial_content">Anda boleh kembali kepada tutorial pada bila-bila masa dalam tetapan Karsa.</string>
+  <string name="exit_onboarding_content">Anda boleh kembali untuk menyemak ciri baharu pada bila-bila masa dalam tetapan Karsa.</string>
   <string name="keep_reviewing_tutorial_button">Teruskan meninjau</string>
-  <string name="welcome_to_updated_talkback_title">Selamat datang ke SandFly terbaharu</string>
+  <string name="welcome_to_updated_talkback_title">Selamat datang ke Karsa terbaharu</string>
   <string name="navigation_heading">Navigasi</string>
   <string name="setting_selector_heading">Kawalan bacaan</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">Untuk menjeda atau memainkan media dalam apl video atau muzik, ketik dua kali menggunakan 2 jari. Cubalah sekarang.</string>
   <string name="new_shortcut_gesture_pause_or_play_media_subtext">Apl lain mungkin menggunakan gerak isyarat ini untuk perkara seperti menjawab atau menamatkan panggilan telefon. Gerak isyarat ini mungkin tidak disokong oleh semua apl.</string>
   <string name="new_shortcut_gesture_pause_media_announcement">Media berhenti atau bermain. Biasanya, ini akan berhenti sebentar atau memainkan video atau muzik semasa. Leret ke kanan untuk meneruskan.</string>
-  <string name="new_shortcut_gesture_stop_speech_text">Untuk menghentikan pertuturan SandFly buat sementara waktu, ketik menggunakan 2 jari.</string>
-  <string name="new_shortcut_gesture_stop_speech_announcement">Pertuturan SandFly berhenti. Biasanya, tindakan ini akan menghentikan ungkapan semasa yang dituturkan oleh SandFly. Leret ke kanan untuk meneruskan.</string>
+  <string name="new_shortcut_gesture_stop_speech_text">Untuk menghentikan pertuturan Karsa buat sementara waktu, ketik menggunakan 2 jari.</string>
+  <string name="new_shortcut_gesture_stop_speech_announcement">Pertuturan Karsa berhenti. Biasanya, tindakan ini akan menghentikan ungkapan semasa yang dituturkan oleh Karsa. Leret ke kanan untuk meneruskan.</string>
   <string name="new_shortcut_gesture_copy_text_text">Untuk menyalin teks, ketik dua kali menggunakan 3 jari.</string>
   <string name="new_shortcut_gesture_copy_text_announcement">Teks telah disalin. Biasanya, tindakan ini akan menyalin teks yang telah anda pilih. Leret ke kanan untuk meneruskan.</string>
   <string name="new_shortcut_gesture_paste_text_text">Untuk menampal teks, ketik tiga kali menggunakan 3 jari.</string>
@@ -873,27 +873,27 @@
   <string name="new_shortcut_gesture_selection_mode_text">Untuk memulakan atau menamatkan mod pemilihan teks, ketik dua kali dan tahan menggunakan 2 jari.</string>
   <string name="new_shortcut_gesture_selection_mode_on_announcement">Mod pemilihan dihidupkan atau dimatikan. Biasanya, tindakan ini akan memulakan atau menghentikan mod pemilihan teks semasa anda berada dalam medan input. Leret ke kanan untuk meneruskan.</string>
   <string name="new_shortcut_gesture_reading_menu_text">Untuk menggunakan kawalan bacaan, leret ke kiri atau ke kanan menggunakan 3 jari. Anda juga boleh meleret ke atas atau ke bawah menggunakan 3 jari.</string>
-  <string name="new_shortcut_gesture_note">Nota: Anda telah menyesuaikan beberapa gerak isyarat anda, jadi maklumat ini mungkin tidak tepat. Untuk menyemak gerak isyarat anda, pergi ke tetapan SandFly.</string>
-  <string name="welcome_to_android11_text">Gerak isyarat baharu telah ditambahkan untuk menjadikan SandFly lebih cepat dan lebih mudah digunakan.\n\nAnda boleh mencuba gerak isyarat baharu pada skrin ini. Anda boleh menyemak maklumat ini dalam tetapan SandFly pada bila-bila masa.</string>
-  <string name="new_gesture_notification_title">Gerak isyarat baharu dalam SandFly</string>
-  <string name="new_gesture_notification_content">Ketik untuk mengetahui cara menggunakan SandFly dengan lebih pantas dengan gerak isyarat baharu.</string>
+  <string name="new_shortcut_gesture_note">Nota: Anda telah menyesuaikan beberapa gerak isyarat anda, jadi maklumat ini mungkin tidak tepat. Untuk menyemak gerak isyarat anda, pergi ke tetapan Karsa.</string>
+  <string name="welcome_to_android11_text">Gerak isyarat baharu telah ditambahkan untuk menjadikan Karsa lebih cepat dan lebih mudah digunakan.\n\nAnda boleh mencuba gerak isyarat baharu pada skrin ini. Anda boleh menyemak maklumat ini dalam tetapan Karsa pada bila-bila masa.</string>
+  <string name="new_gesture_notification_title">Gerak isyarat baharu dalam Karsa</string>
+  <string name="new_gesture_notification_content">Ketik untuk mengetahui cara menggunakan Karsa dengan lebih pantas dengan gerak isyarat baharu.</string>
   <string name="dump_node_tree_description">Pokok nod telah dicetak pada log.</string>
   <string name="report_gesture_description">Berikut ialah gerak isyarat yang dilakukan baru-baru ini. Sila laporkan gerak isyarat yang salah dan perkara yang dijangkakan.</string>
-  <string name="update_welcome_talkback_16.1">Kemaskinian SandFly ini memperkenalkan sokongan untuk Perihalkan skrin dalam lebih banyak bahasa dan peningkatan kualiti lain yang lebih memudahkan penggunaan SandFly.\n\nAnda akan mengetahui perubahan ini dengan lebih lanjut dalam beberapa skrin yang seterusnya.\n\nAnda boleh menyemak maklumat ini kemudian dalam tetapan SandFly &gt; Ciri baharu dalam SandFly.</string>
-  <string name="update_welcome_talkback_16.1_tts">Kemaskinian SandFly ini memperkenalkan sokongan untuk Perihalkan skrin dalam lebih banyak bahasa dan peningkatan kualiti lain yang lebih memudahkan penggunaan SandFly.\n\nAnda akan mengetahui perubahan ini dengan lebih lanjut dalam beberapa skrin seterusnya.\n\nAnda boleh menyemak maklumat ini kemudian dalam tetapan SandFly, kemudian Ciri baharu dalam SandFly.</string>
+  <string name="update_welcome_talkback_16.1">Kemaskinian Karsa ini memperkenalkan sokongan untuk Perihalkan skrin dalam lebih banyak bahasa dan peningkatan kualiti lain yang lebih memudahkan penggunaan Karsa.\n\nAnda akan mengetahui perubahan ini dengan lebih lanjut dalam beberapa skrin yang seterusnya.\n\nAnda boleh menyemak maklumat ini kemudian dalam tetapan Karsa &gt; Ciri baharu dalam Karsa.</string>
+  <string name="update_welcome_talkback_16.1_tts">Kemaskinian Karsa ini memperkenalkan sokongan untuk Perihalkan skrin dalam lebih banyak bahasa dan peningkatan kualiti lain yang lebih memudahkan penggunaan Karsa.\n\nAnda akan mengetahui perubahan ini dengan lebih lanjut dalam beberapa skrin seterusnya.\n\nAnda boleh menyemak maklumat ini kemudian dalam tetapan Karsa, kemudian Ciri baharu dalam Karsa.</string>
   <string name="shortcut_for_dictation_title">Pintasan untuk penaipan suara</string>
   <string name="shortcut_for_dictation_content">Semasa menggunakan Gboard, kini anda boleh menggunakan ketik dua kali dengan dua jari untuk memulakan atau menghentikan penaipan suara.
 &lt;br&gt;
 &lt;br&gt;Pastikan anda mempunyai versi terkini &lt;a href=\"https://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin\"&gt;Gboard daripada Google Play&lt;/a&gt;.</string>
   <string name="shortcut_for_dictation_content_without_google_play">Apabila Gboard dipaparkan pada skrin, kini anda boleh menggunakan dwiketik dua jari untuk memulakan pengimlakan suara, kemudian dwiketik dua jari untuk menghentikan pengimlakan suara.</string>
   <string name="announcing_text_formatting_title">Mengumumkan pemformatan teks</string>
-  <string name="announcing_text_formatting_header">Kini SandFly boleh mengumumkan perubahan dalam pemformatan teks, seperti huruf tebal, huruf condong dan warna teks. Untuk bermula:</string>
-  <string name="announcing_text_formatting_option1">Fokus pada item dengan pemformatan, buka menu SandFly dan pilih \"Perihalkan pemformatan teks\" atau</string>
+  <string name="announcing_text_formatting_header">Kini Karsa boleh mengumumkan perubahan dalam pemformatan teks, seperti huruf tebal, huruf condong dan warna teks. Untuk bermula:</string>
+  <string name="announcing_text_formatting_option1">Fokus pada item dengan pemformatan, buka menu Karsa dan pilih \"Perihalkan pemformatan teks\" atau</string>
   <string name="announcing_text_formatting_option2">Tambahkan kawalan bacaan untuk pemformatan teks yang akan menghidupkan atau mematikan pengumuman perubahan pemformatan.</string>
   <string name="announcing_text_formatting_middle">Apabila anda bersedia untuk mencuba, yang berikut ialah contoh teks yang diformatkan:</string>
   <string name="announcing_text_formatting_tail">Jika anda mahu menukar cara teks yang diformatkan diumumkan, anda boleh mengakses %1$s.</string>
-  <string name="text_formatting_options_settings_path">Tetapan SandFly &gt; Maklumat Berjela &gt; Pilihan pemformatan teks</string>
-  <string name="text_formatting_options_settings_path_tts">Tetapan SandFly, kemudian Maklumat Berjela, kemudian Pilihan pemformatan teks</string>
+  <string name="text_formatting_options_settings_path">Tetapan Karsa &gt; Maklumat Berjela &gt; Pilihan pemformatan teks</string>
+  <string name="text_formatting_options_settings_path_tts">Tetapan Karsa, kemudian Maklumat Berjela, kemudian Pilihan pemformatan teks</string>
   <string name="announcing_text_formatiing_sample">Teks ini dalam &lt;b&gt;huruf tebal&lt;/b&gt;, satu teriakan yakin,
 &lt;br&gt;Sementara ini pula &lt;u&gt;bergaris bawah&lt;/u&gt;, satu bisikan, tidak diragui.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Bunga ros berwarna merah&lt;/span&gt;, klasik, memang betul,
@@ -904,30 +904,30 @@
 &lt;br&gt;
 &lt;br&gt;Warna boleh menyerlahkan, paparan yang ceria,
 &lt;br&gt;Daripada &lt;font color=\"#db372d\"&gt;merah&lt;/font&gt; kepada &lt;font color=\"#128937\"&gt;hijau&lt;/font&gt; dengan begitu sahaja.</string>
-  <string name="update_welcome_talkback_16.2">Kemaskinian SandFly ini memperkenalkan \"Peta kekunci dipertingkatkan\" baharu untuk papan kekunci fizikal, sokongan untuk pengumuman pemformatan teks dan reka letak tetapan yang direka bentuk semula, bersama dengan peningkatan lain untuk menjadikan SandFly lebih mudah digunakan.\n\nAnda akan mengetahui perihal perubahan ini dengan lebih lanjut dalam beberapa skrin seterusnya.\n\nAnda boleh menyemak maklumat ini kemudian dalam tetapan SandFly &gt; Ciri baharu dalam SandFly.</string>
-  <string name="update_welcome_talkback_16.2_tts">Kemaskinian SandFly ini memperkenalkan \"Peta kekunci dipertingkatkan\" baharu untuk papan kekunci fizikal, sokongan untuk pengumuman pemformatan teks dan reka letak tetapan yang direka bentuk semula, bersama dengan peningkatan lain untuk menjadikan SandFly lebih mudah digunakan.\n\nAnda akan mengetahui perihal perubahan ini dengan lebih lanjut dalam beberapa skrin seterusnya.\n\nAnda boleh menyemak maklumat ini kemudian dalam tetapan SandFly, kemudian Ciri baharu dalam SandFly.</string>
+  <string name="update_welcome_talkback_16.2">Kemaskinian Karsa ini memperkenalkan \"Peta kekunci dipertingkatkan\" baharu untuk papan kekunci fizikal, sokongan untuk pengumuman pemformatan teks dan reka letak tetapan yang direka bentuk semula, bersama dengan peningkatan lain untuk menjadikan Karsa lebih mudah digunakan.\n\nAnda akan mengetahui perihal perubahan ini dengan lebih lanjut dalam beberapa skrin seterusnya.\n\nAnda boleh menyemak maklumat ini kemudian dalam tetapan Karsa &gt; Ciri baharu dalam Karsa.</string>
+  <string name="update_welcome_talkback_16.2_tts">Kemaskinian Karsa ini memperkenalkan \"Peta kekunci dipertingkatkan\" baharu untuk papan kekunci fizikal, sokongan untuk pengumuman pemformatan teks dan reka letak tetapan yang direka bentuk semula, bersama dengan peningkatan lain untuk menjadikan Karsa lebih mudah digunakan.\n\nAnda akan mengetahui perihal perubahan ini dengan lebih lanjut dalam beberapa skrin seterusnya.\n\nAnda boleh menyemak maklumat ini kemudian dalam tetapan Karsa, kemudian Ciri baharu dalam Karsa.</string>
   <string name="new_settings_layout_title">Reka letak tetapan baharu</string>
   <string name="new_settings_layout_text">Kumpulan tetapan telah dikemaskinikan untuk memudahkan ciri ditemukan. Kategori tetapan baharu juga tersedia, seperti tetapan papan kekunci.</string>
   <string name="split_tap_everywhere_title">Gunakan ketikan pisah di mana-mana sahaja</string>
   <string name="split_tap_everywhere_text">Kini anda boleh menggunakan ketikan pisah di mana-mana sahaja untuk mengaktifkan item, walaupun semasa tidak menggunakan papan kekunci. Untuk menggunakan ciri ini, terokai skrin dengan satu jari, kemudian tanpa mengangkat jari pertama, ketik skrin dengan jari yang lain untuk mengaktifkan item yang sedang difokuskan.</string>
   <string name="keyboard_enhanced_keymap_title">Papan kekunci: Peta kekunci dipertingkatkan</string>
-  <string name="keyboard_enhanced_keymap_text">SandFly kini mempunyai \"Peta kekunci dipertingkatkan\" untuk papan kekunci fizikal, menampilkan pelbagai perintah dan pintasan baharu. Peningkatan ini termasuk \"mod semak imbas\" untuk navigasi web yang lebih cekap, menyelaraskan navigasi dan interaksi untuk pengguna SandFly yang bergantung pada papan kekunci fizikal. Anda boleh bertukar kepada \"Peta kekunci dipertingkatkan\" dalam <xliff:g id="settings_path">%1$s</xliff:g>.\n\nJika anda menggunakan paparan Braille, anda juga boleh menggunakan pintasan mod semak imbas baharu untuk melintasi kandungan terus daripada paparan Braille anda. Beberapa pintasan paparan Braille telah ditukar untuk menampung perubahan ini. Anda boleh melihat senarai semua pintasan paparan Braille dalam <xliff:g id="braille_display_settings_path">%2$s</xliff:g>.</string>
-  <string name="keyboard_shortcuts_link">Tetapan SandFly &gt; Pintasan papan kekunci</string>
-  <string name="keyboard_shortcuts_link_tts">Tetapan SandFly, kemudian Pintasan papan kekunci</string>
+  <string name="keyboard_enhanced_keymap_text">Karsa kini mempunyai \"Peta kekunci dipertingkatkan\" untuk papan kekunci fizikal, menampilkan pelbagai perintah dan pintasan baharu. Peningkatan ini termasuk \"mod semak imbas\" untuk navigasi web yang lebih cekap, menyelaraskan navigasi dan interaksi untuk pengguna Karsa yang bergantung pada papan kekunci fizikal. Anda boleh bertukar kepada \"Peta kekunci dipertingkatkan\" dalam <xliff:g id="settings_path">%1$s</xliff:g>.\n\nJika anda menggunakan paparan Braille, anda juga boleh menggunakan pintasan mod semak imbas baharu untuk melintasi kandungan terus daripada paparan Braille anda. Beberapa pintasan paparan Braille telah ditukar untuk menampung perubahan ini. Anda boleh melihat senarai semua pintasan paparan Braille dalam <xliff:g id="braille_display_settings_path">%2$s</xliff:g>.</string>
+  <string name="keyboard_shortcuts_link">Tetapan Karsa &gt; Pintasan papan kekunci</string>
+  <string name="keyboard_shortcuts_link_tts">Tetapan Karsa, kemudian Pintasan papan kekunci</string>
   <string name="braille_display_settings_link">Tetapan paparan braille</string>
   <string name="keyboard_smart_browse_mode_title">Papan kekunci: Mod semak imbas pintar</string>
-  <string name="keyboard_smart_browse_mode_text">Mod semak imbas pintar SandFly mematikan mod semak imbas pada medan edit untuk membantu anda menaip dengan papan kekunci fizikal apabila anda menyemak imbas web. Kemudian, ciri ini akan dihidupkan semula apabila anda melangkau kepada medan bukan edit pada web supaya anda boleh meneruskan penyemakan imbas dengan cekap. Anda boleh menghidupkan atau mematikan \"Mod semak imbas pintar\" dalam <xliff:g id="settings_path">%1$s</xliff:g>.</string>
+  <string name="keyboard_smart_browse_mode_text">Mod semak imbas pintar Karsa mematikan mod semak imbas pada medan edit untuk membantu anda menaip dengan papan kekunci fizikal apabila anda menyemak imbas web. Kemudian, ciri ini akan dihidupkan semula apabila anda melangkau kepada medan bukan edit pada web supaya anda boleh meneruskan penyemakan imbas dengan cekap. Anda boleh menghidupkan atau mematikan \"Mod semak imbas pintar\" dalam <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="keyboard_tutorial_title">Tutorial papan kekunci</string>
-  <string name="keyboard_tutorial_text">Kini SandFly menyertakan Tutorial Papan Kekunci yang direka bentuk untuk membantu anda mempelajari pintasan papan kekunci dan perintah untuk Peta kekunci dipertingkatkan apabila menggunakan papan kekunci fizikal. Untuk mengakses tutorial, navigasi kepada: <xliff:g id="settings_path">%1$s</xliff:g>.</string>
+  <string name="keyboard_tutorial_text">Kini Karsa menyertakan Tutorial Papan Kekunci yang direka bentuk untuk membantu anda mempelajari pintasan papan kekunci dan perintah untuk Peta kekunci dipertingkatkan apabila menggunakan papan kekunci fizikal. Untuk mengakses tutorial, navigasi kepada: <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">Tutorial</string>
-  <string name="welcome_to_talkback_title">Selamat datang ke SandFly</string>
-  <string name="talkback_is_on">SandFly dihidupkan</string>
-  <string name="talkback_turn_off_description">SandFly membaca kandungan pada skrin anda dengan kuat dan mengubah cara navigasi berfungsi pada peranti anda. Untuk mematikan ciri ini, ketik “Matikan SandFly” 2 kali.</string>
-  <string name="turn_off_talkback">Matikan SandFly</string>
+  <string name="welcome_to_talkback_title">Selamat datang ke Karsa</string>
+  <string name="talkback_is_on">Karsa dihidupkan</string>
+  <string name="talkback_turn_off_description">Karsa membaca kandungan pada skrin anda dengan kuat dan mengubah cara navigasi berfungsi pada peranti anda. Untuk mematikan ciri ini, ketik “Matikan Karsa” 2 kali.</string>
+  <string name="turn_off_talkback">Matikan Karsa</string>
   <string name="tap_again_to_turn_off">Ketik sekali lagi untuk mematikan ciri</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly membaca kandungan pada skrin anda dengan kuat dan mengubah cara navigasi berfungsi pada peranti anda. Untuk mematikan ciri, pilih \"Matikan SandFly\" atau ketik ciri 2 kali.</string>
-  <string name="welcome_to_talkback_text">SandFly menyediakan maklum balas yang dituturkan supaya anda boleh menggunakan peranti tanpa melihat skrin. SandFly dapat membantu orang yang mengalami kesukaran melihat skrin. \n\nJika anda mahu menghidupkan atau mematikan SandFly dengan pantas menggunakan kekunci kelantangan, anda boleh menyediakan pintasan dalam Tetapan SandFly &gt; Pintasan SandFly.\n\nApabila SandFly dihidupkan, item yang difokuskan pada skrin akan dituturkan dengan kuat.\n\nTindakan meleret ke kanan akan menggerakkan kursor kepada item seterusnya dan tindakan meleret ke kiri akan menggerakkan kursor kepada item sebelumnya.\n\nLeret ke kanan sekarang untuk mencari butang seterusnya.</string>
-  <string name="welcome_to_talkback_text_tts">SandFly menyediakan maklum balas yang dituturkan supaya anda boleh menggunakan peranti anda tanpa melihat skrin. SandFly dapat membantu orang yang mengalami kesukaran melihat skrin. \n\nJika anda mahu menghidupkan atau mematikan SandFly dengan pantas menggunakan kekunci kelantangan anda, anda boleh menyediakan pintasan dalam tetapan SandFly, kemudian pintasan SandFly.\n\nApabila SandFly dihidupkan, item yang difokuskan pada skrin akan dituturkan dengan kuat.\n\nTindakan meleret ke kanan akan menggerakkan kursor kepada item seterusnya dan tindakan meleret ke kiri akan menggerakkan kursor kepada item sebelumnya.\n\nLeret ke kanan sekarang untuk menemukan butang seterusnya.</string>
+  <string name="talkback_turn_off_description_pointer_and_touch">Karsa membaca kandungan pada skrin anda dengan kuat dan mengubah cara navigasi berfungsi pada peranti anda. Untuk mematikan ciri, pilih \"Matikan Karsa\" atau ketik ciri 2 kali.</string>
+  <string name="welcome_to_talkback_text">Karsa menyediakan maklum balas yang dituturkan supaya anda boleh menggunakan peranti tanpa melihat skrin. Karsa dapat membantu orang yang mengalami kesukaran melihat skrin. \n\nJika anda mahu menghidupkan atau mematikan Karsa dengan pantas menggunakan kekunci kelantangan, anda boleh menyediakan pintasan dalam Tetapan Karsa &gt; Pintasan Karsa.\n\nApabila Karsa dihidupkan, item yang difokuskan pada skrin akan dituturkan dengan kuat.\n\nTindakan meleret ke kanan akan menggerakkan kursor kepada item seterusnya dan tindakan meleret ke kiri akan menggerakkan kursor kepada item sebelumnya.\n\nLeret ke kanan sekarang untuk mencari butang seterusnya.</string>
+  <string name="welcome_to_talkback_text_tts">Karsa menyediakan maklum balas yang dituturkan supaya anda boleh menggunakan peranti anda tanpa melihat skrin. Karsa dapat membantu orang yang mengalami kesukaran melihat skrin. \n\nJika anda mahu menghidupkan atau mematikan Karsa dengan pantas menggunakan kekunci kelantangan anda, anda boleh menyediakan pintasan dalam tetapan Karsa, kemudian pintasan Karsa.\n\nApabila Karsa dihidupkan, item yang difokuskan pada skrin akan dituturkan dengan kuat.\n\nTindakan meleret ke kanan akan menggerakkan kursor kepada item seterusnya dan tindakan meleret ke kiri akan menggerakkan kursor kepada item sebelumnya.\n\nLeret ke kanan sekarang untuk menemukan butang seterusnya.</string>
   <string name="welcome_to_talkback_page_idle_announcement">Leret ke kanan sekarang untuk menemukan butang seterusnya</string>
   <string name="explore_by_touch_title">Seret jari untuk meneroka</string>
   <string name="explore_by_touch_text">Anda juga boleh memfokus pada item dengan menyeret jari anda merentas skrin.\n\nCuba lakukan sekarang dengan menyentuh skrin dan menyeret jari ke arah penjuru kiri sebelah bawah sehingga anda menemukan butang seterusnya.</string>
@@ -936,7 +936,7 @@
   <string name="scrolling_item_text">Cuba tatal dengan meleret ke atas atau ke bawah menggunakan 2 jari</string>
   <string name="scrolling_text_completed">Syabas! Anda telah menatal ke bahagian bawah skrin.\n\nLeret ke kanan untuk mencari butang seterusnya.</string>
   <string name="system_gestures_title">Tambahkan 1 jari pada gerak isyarat sistem</string>
-  <string name="system_gestures_text">Hal ini bermakna apabila anda menggunakan SandFly, anda boleh kembali kepada skrin utama dengan meleret ke atas daripada bahagian bawah menggunakan 2 jari, bukannya 1 jari.\n\nJika anda mencuba gerak isyarat ini sekarang, tutorial akan ditutup. Sebaiknya tunggu hingga anda menyelesaikan tutorial ini.</string>
+  <string name="system_gestures_text">Hal ini bermakna apabila anda menggunakan Karsa, anda boleh kembali kepada skrin utama dengan meleret ke atas daripada bahagian bawah menggunakan 2 jari, bukannya 1 jari.\n\nJika anda mencuba gerak isyarat ini sekarang, tutorial akan ditutup. Sebaiknya tunggu hingga anda menyelesaikan tutorial ini.</string>
   <string name="system_gestures_home_text">Untuk mengakses skrin utama anda, leret ke atas daripada bahagian bawah skrin anda menggunakan 2 jari.</string>
   <string name="system_gestures_overview_screen_text">Untuk mengakses apl terbaharu anda, leret ke atas daripada bahagian bawah skrin anda menggunakan 2 jari dan tahan. Kemudian lepaskan. Tindakan ini akan membawa anda kepada skrin ikhtisar.</string>
   <string name="system_gestures_back_text">Untuk kembali, mula pada bahagian tepi sebelah kiri atau kanan dan leret ke bahagian tengah skrin anda menggunakan 2 jari.</string>
@@ -944,18 +944,18 @@
   <string name="system_gestures_open_notifications_text_for_3_button_navigation">Untuk membuka pemberitahuan, leret ke bawah daripada bahagian atas skrin menggunakan 2 jari. Kemudian anda boleh menutup pemberitahuan dengan meleret ke atas semula menggunakan 2 jari.\n\nCubalah sekarang.</string>
   <string name="system_gestures_accessibility_shortcut_text">Untuk membuka pintasan kebolehaksesan anda, leret ke atas daripada bahagian bawah skrin menggunakan 3 jari.</string>
   <string name="adjusting_volume_title">Laraskan kelantangan</string>
-  <string name="adjusting_volume_head">Kelantangan pertuturan SandFly dipanggil kelantangan kebolehaksesan. Kelantangan ini dilaraskan secara berasingan daripada kelantangan media.\n\nUntuk melaraskan kelantangan kebolehaksesan:</string>
+  <string name="adjusting_volume_head">Kelantangan pertuturan Karsa dipanggil kelantangan kebolehaksesan. Kelantangan ini dilaraskan secara berasingan daripada kelantangan media.\n\nUntuk melaraskan kelantangan kebolehaksesan:</string>
   <string name="adjusting_volume_first_instruction">Tahan 1 jari pada skrin</string>
   <string name="adjusting_volume_second_instruction">Semasa menahan jari, tekan kekunci naikkan kelantangan atau kurangkan kelantangan pada bahagian sisi peranti anda</string>
   <string name="adjusting_volume_tail">Anda akan mendengar kelantangan kebolehaksesan baharu selepas beberapa saat.\n\nCuba laraskan kelantangan kebolehaksesan sekarang.</string>
   <string name="menus_title">Gunakan menu dan kawalan</string>
-  <string name="menus_talkback_menu_text">Menu SandFly termasuk tetapan dan kawalan yang mungkin anda perlukan dengan kerap.\n\nBuka menu SandFly sekarang dengan mengetik skrin menggunakan 3 jari.</string>
-  <string name="menus_talkback_menu_text_pre_r">Menu SandFly termasuk tetapan dan kawalan yang mungkin anda perlukan dengan kerap.\n\nBuka menu SandFly sekarang dengan meleret ke bawah dan kemudian ke kanan.</string>
-  <string name="menus_selector_text">Pintasan ini boleh membantu anda menukar tetapan dengan pantas seperti menukar navigasi anda daripada aksara kepada perkataan atau menukar kadar pertuturan SandFly.\n\nUntuk menukar kawalan bacaan anda dengan pantas, leret ke kiri menggunakan 3 jari atau leret ke kanan menggunakan 3 jari.\n\nAnda boleh menyesuaikan menu SandFly dan kawalan bacaan anda dalam tetapan SandFly kemudian.</string>
-  <string name="menus_selector_text_pre_r">Pintasan ini boleh membantu anda menukar tetapan dengan pantas seperti menukar navigasi anda daripada aksara kepada perkataan atau menukar kadar pertuturan SandFly.\n\nUntuk menukar kawalan bacaan anda dengan pantas, leret ke bawah dan kemudian ke atas semula.\n\nAnda boleh menyesuaikan menu SandFly dan kawalan bacaan anda dalam tetapan SandFly kemudian.</string>
+  <string name="menus_talkback_menu_text">Menu Karsa termasuk tetapan dan kawalan yang mungkin anda perlukan dengan kerap.\n\nBuka menu Karsa sekarang dengan mengetik skrin menggunakan 3 jari.</string>
+  <string name="menus_talkback_menu_text_pre_r">Menu Karsa termasuk tetapan dan kawalan yang mungkin anda perlukan dengan kerap.\n\nBuka menu Karsa sekarang dengan meleret ke bawah dan kemudian ke kanan.</string>
+  <string name="menus_selector_text">Pintasan ini boleh membantu anda menukar tetapan dengan pantas seperti menukar navigasi anda daripada aksara kepada perkataan atau menukar kadar pertuturan Karsa.\n\nUntuk menukar kawalan bacaan anda dengan pantas, leret ke kiri menggunakan 3 jari atau leret ke kanan menggunakan 3 jari.\n\nAnda boleh menyesuaikan menu Karsa dan kawalan bacaan anda dalam tetapan Karsa kemudian.</string>
+  <string name="menus_selector_text_pre_r">Pintasan ini boleh membantu anda menukar tetapan dengan pantas seperti menukar navigasi anda daripada aksara kepada perkataan atau menukar kadar pertuturan Karsa.\n\nUntuk menukar kawalan bacaan anda dengan pantas, leret ke bawah dan kemudian ke atas semula.\n\nAnda boleh menyesuaikan menu Karsa dan kawalan bacaan anda dalam tetapan Karsa kemudian.</string>
   <string name="all_set_title">Siap!</string>
-  <string name="all_set_text">Anda sudah bersedia untuk menggunakan SandFly.\n\nTerus belajar tentang topik lain sekarang atau semak maklumat ini pada bila-bila masa dalam tetapan SandFly.</string>
-  <string name="talkback_tutorial_text">Leret ke kanan untuk memilih topik. Untuk mendapatkan pengalaman yang terbaik, hidupkan ciri SandFly sebelum bermula.</string>
+  <string name="all_set_text">Anda sudah bersedia untuk menggunakan Karsa.\n\nTerus belajar tentang topik lain sekarang atau semak maklumat ini pada bila-bila masa dalam tetapan Karsa.</string>
+  <string name="talkback_tutorial_text">Leret ke kanan untuk memilih topik. Untuk mendapatkan pengalaman yang terbaik, hidupkan ciri Karsa sebelum bermula.</string>
   <string name="basic_navigation_link_text">Navigasi asas</string>
   <string name="basic_navigation_link_subtext">Beralih antara item, tatal, guna menu dan banyak lagi</string>
   <string name="text_editing_link_text">Pengeditan teks</string>
@@ -965,14 +965,14 @@
   <string name="image_description_link_text">Perihalan imej</string>
   <string name="image_description_link_subtext">Cuba dapatkan perihalan bagi imej</string>
   <string name="voice_commands_link_text">Perintah suara</string>
-  <string name="voice_commands_link_subtext">Kawal SandFly dengan suara anda</string>
+  <string name="voice_commands_link_subtext">Kawal Karsa dengan suara anda</string>
   <string name="screen_search_link_text">Cari pada skrin</string>
   <string name="screen_search_link_subtext">Cari item tertentu pada skrin</string>
   <string name="additional_tips_link_text">Tugasan harian</string>
   <string name="additional_tips_link_subtext">Ketahui cara membuat panggilan, menghantar mesej dan banyak lagi</string>
   <string name="practice_gestures_link_text">Berlatih gerak isyarat</string>
   <string name="practice_gestures_link_subtext">Cuba gerak isyarat yang berbeza untuk mengetahui setiap fungsi</string>
-  <string name="choose_tutorial_title">Pilih cara anda mahu berinteraksi dengan SandFly</string>
+  <string name="choose_tutorial_title">Pilih cara anda mahu berinteraksi dengan Karsa</string>
   <string name="touch_tutorial_button">Tutorial sentuhan</string>
   <string name="keyboard_tutorial_button">Tutorial papan kekunci</string>
   <string name="using_text_boxes_title">Menggunakan kotak teks</string>
@@ -982,23 +982,23 @@
   <string name="typing_text_title">Menaip teks</string>
   <string name="basic_typing_text_text">Semasa anda menggunakan kotak teks, papan kekunci akan dibuka pada bahagian bawah skrin anda.</string>
   <string name="typing_text_text">Gerakkan jari anda merentasi papan kekunci. Apabila anda mendengar huruf yang ingin anda taip, angkat jari anda.\n\nCuba aktifkan kotak teks di bawah dan taipkan nama anda.</string>
-  <string name="typing_text_with_braille_keyboard_text">Anda juga boleh menaip dengan papan kekunci braille. Cari papan kekunci braille dalam tetapan SandFly.</string>
+  <string name="typing_text_with_braille_keyboard_text">Anda juga boleh menaip dengan papan kekunci braille. Cari papan kekunci braille dalam tetapan Karsa.</string>
   <string name="other_ways_to_type_title">Cara lain untuk menaip</string>
-  <string name="other_ways_to_type_text">Terdapat cara lain untuk menaip dalam SandFly. Sebagai contoh, anda boleh menggunakan dwiketik untuk memasukkan huruf.</string>
-  <string name="basic_other_ways_to_type_text">Terdapat cara lain untuk menaip dalam SandFly. Contohnya, anda boleh mengetik dua kali untuk memasukkan huruf. Anda boleh menukar tetapan ini kemudian dalam Tetapan SandFly &gt; Papan kekunci pada skrin &gt; Kaedah menaip.</string>
-  <string name="basic_other_ways_to_type_text_tts">Terdapat cara lain untuk menaip dalam SandFly. Contohnya, anda boleh mengetik dua kali untuk memasukkan huruf. Anda boleh menukar tetapan ini kemudian dalam Tetapan SandFly, kemudian Papan kekunci pada skrin, kemudian Kaedah menaip.</string>
+  <string name="other_ways_to_type_text">Terdapat cara lain untuk menaip dalam Karsa. Sebagai contoh, anda boleh menggunakan dwiketik untuk memasukkan huruf.</string>
+  <string name="basic_other_ways_to_type_text">Terdapat cara lain untuk menaip dalam Karsa. Contohnya, anda boleh mengetik dua kali untuk memasukkan huruf. Anda boleh menukar tetapan ini kemudian dalam Tetapan Karsa &gt; Papan kekunci pada skrin &gt; Kaedah menaip.</string>
+  <string name="basic_other_ways_to_type_text_tts">Terdapat cara lain untuk menaip dalam Karsa. Contohnya, anda boleh mengetik dua kali untuk memasukkan huruf. Anda boleh menukar tetapan ini kemudian dalam Tetapan Karsa, kemudian Papan kekunci pada skrin, kemudian Kaedah menaip.</string>
   <string name="change_typing_preference_text">Tukar pilihan penaipan</string>
   <string name="moving_cursor_title">Menggerakkan kursor</string>
   <string name="moving_cursor_text">Apabila anda telah mengaktifkan kotak teks, anda boleh menggerakkan kursor antara huruf dengan meleret ke atas atau ke bawah.\n\nCuba gerakkan kursor dalam kotak teks di bawah.</string>
-  <string name="edit_box_text">Selamat datang ke SandFly</string>
+  <string name="edit_box_text">Selamat datang ke Karsa</string>
   <string name="selecting_text_title">Memilih teks</string>
   <string name="selecting_text_text">Dalam kotak teks, gerakkan kursor ke permulaan teks yang ingin anda pilih.\n\nKetik dua kali dan tahan dengan 2 jari untuk memulakan mod pemilihan. Kemudian gerakkan kursor ke hujung teks. Ketik dua kali dan tahan dengan 2 jari sekali lagi untuk menamatkan mod pemilihan.\n\nCuba pilih frasa \"Selamat datang\" dalam kotak teks di bawah.</string>
-  <string name="selecting_text_text_pre_r">Dalam kotak teks, gerakkan kursor ke permulaan teks yang ingin anda pilih.\n\nLeret ke bawah, kemudian ke kanan untuk membuka menu SandFly. Ketik dua kali tindakan, kemudian mulakan mod pemilihan. Gerakkan kursor ke penghujung teks.\n\nBuka menu SandFly sekali lagi, kemudian ketik dua kali tindakan untuk menamatkan mod pemilihan.\n\nCuba pilih frasa \"Selamat Datang\" dalam kotak teks di bawah.</string>
+  <string name="selecting_text_text_pre_r">Dalam kotak teks, gerakkan kursor ke permulaan teks yang ingin anda pilih.\n\nLeret ke bawah, kemudian ke kanan untuk membuka menu Karsa. Ketik dua kali tindakan, kemudian mulakan mod pemilihan. Gerakkan kursor ke penghujung teks.\n\nBuka menu Karsa sekali lagi, kemudian ketik dua kali tindakan untuk menamatkan mod pemilihan.\n\nCuba pilih frasa \"Selamat Datang\" dalam kotak teks di bawah.</string>
   <string name="copy_cut_paste_title">Salin, potong dan tampal</string>
   <string name="copy_text">Selepas memilih teks, salin teks dengan mengetik dua kali menggunakan 3 jari.\n\nCuba salin satu perkataan dalam kotak teks di bawah.</string>
   <string name="cut_paste_text">Untuk memotong teks, ketik dua kali dan tahan menggunakan 3 jari.\n\nUntuk tampal teks, ketik tiga kali menggunakan 3 jari.\n\nCuba tampal satu perkataan dalam kotak teks di bawah.</string>
-  <string name="copy_text_pre_r">Selepas memilih teks, anda boleh menyalin teks dalam menu SandFly. Leret ke bawah, kemudian ke kanan untuk membuka menu SandFly. Ketik dua kali pada tindakan, kemudian salin.\n\nCuba salin satu perkataan dalam kotak teks di bawah.</string>
-  <string name="cut_paste_text_pre_r">Untuk memotong atau menampal teks, buka menu SandFly dan ketik dua kali pada tindakan.\n\nCuba tampal satu perkataan dalam kotak teks di bawah.</string>
+  <string name="copy_text_pre_r">Selepas memilih teks, anda boleh menyalin teks dalam menu Karsa. Leret ke bawah, kemudian ke kanan untuk membuka menu Karsa. Ketik dua kali pada tindakan, kemudian salin.\n\nCuba salin satu perkataan dalam kotak teks di bawah.</string>
+  <string name="cut_paste_text_pre_r">Untuk memotong atau menampal teks, buka menu Karsa dan ketik dua kali pada tindakan.\n\nCuba tampal satu perkataan dalam kotak teks di bawah.</string>
   <string name="edit_box_hint_paste_text">Tampal teks di sini</string>
   <string name="typo_correction_title">Pembacaan pruf</string>
   <string name="typo_correction_text">Anda boleh menggunakan bacaan pruf untuk menyemak ejaan atau tatabahasa dalam kotak teks.\n\nUntuk mencuba bacaan pruf, fokus pada kotak teks di bawah, yang mengandungi kesalahan ejaan. Kemudian, leret ke kanan menggunakan 3 jari sehingga anda menemukan \"Baca pruf\".</string>
@@ -1041,9 +1041,9 @@
   <string name="container_item_subtext_pre_r">Untuk mengakses bekas seterusnya, leret ke bawah</string>
   <string name="container_item_exit_subtext_pre_r">Untuk keluar daripada bekas ini, leret ke bawah</string>
   <string name="voice_commands_title">Perintah suara</string>
-  <string name="voice_commands_text">Anda boleh menggunakan suara anda untuk mengawal SandFly dengan cepat.\n\nSebagai contoh, berikan perintah untuk mengubah navigasi, melangkau ke tajuk seterusnya, menyalin teks dan banyak lagi.\n\nUntuk mencuba sekarang, leret ke kanan kemudian ke atas.</string>
+  <string name="voice_commands_text">Anda boleh menggunakan suara anda untuk mengawal Karsa dengan cepat.\n\nSebagai contoh, berikan perintah untuk mengubah navigasi, melangkau ke tajuk seterusnya, menyalin teks dan banyak lagi.\n\nUntuk mencuba sekarang, leret ke kanan kemudian ke atas.</string>
   <string name="using_screen_search_title">Menggunakan carian skrin</string>
-  <string name="using_screen_search_text">Ciri carian skrin membolehkan anda mencari kandungan tertentu pada skrin.\n\nUntuk mencuba ciri tersebut, buka menu SandFly dengan mengetik skrin menggunakan 3 jari dan temukan “carian skrin” dalam menu. Taip kata kunci, seperti “seterusnya”, untuk menemukan item dengan teks itu pada skrin.\n\nCuba cari “seterusnya” sekarang untuk menemukan butang seterusnya.</string>
+  <string name="using_screen_search_text">Ciri carian skrin membolehkan anda mencari kandungan tertentu pada skrin.\n\nUntuk mencuba ciri tersebut, buka menu Karsa dengan mengetik skrin menggunakan 3 jari dan temukan “carian skrin” dalam menu. Taip kata kunci, seperti “seterusnya”, untuk menemukan item dengan teks itu pada skrin.\n\nCuba cari “seterusnya” sekarang untuk menemukan butang seterusnya.</string>
   <string name="screen_search_navigation_title">Navigasi mengikut carian skrin</string>
   <string name="screen_search_navigation_text">Anda boleh beralih antara hasil carian yang berbeza dengan pantas daripada carian skrin selepas anda memilih hasil carian.\n\nUntuk berbuat demikian, gunakan kawalan bacaan dengan meleret ke kiri atau ke kanan menggunakan 3 jari dan cari item yang dipanggil carian skrin.\n\nMari cuba ciri ini sekarang. Yang berikut ialah senarai 3 butang, kesemua butang mengandungi teks “tindakan”. Cari “tindakan” menggunakan carian skrin, kemudian navigasi mengikut carian skrin untuk beralih antara carian skrin tersebut.</string>
   <string name="screen_search_action_button_1_text">Tindakan 1</string>
@@ -1064,40 +1064,40 @@
   <string name="lookout_text">Lookout menggunakan kamera anda untuk mendapatkan butiran tentang objek, imej dan teks di sekeliling anda.  Anda boleh menggunakan Lookout untuk membaca papan tanda, mengisih surat dan banyak lagi.</string>
   <string name="lookout_tips">Lookout menampilkan beberapa mod, bergantung pada tugasan yang anda cuba lakukan. Contohnya, untuk mengimbas halaman teks, pilih mod dokumen.</string>
   <string name="checking_notifications_title">Menyemak pemberitahuan</string>
-  <string name="checking_notifications_text_head">SandFly akan membuat pengumuman apabila anda menerima pemberitahuan baharu.</string>
+  <string name="checking_notifications_text_head">Karsa akan membuat pengumuman apabila anda menerima pemberitahuan baharu.</string>
   <string name="checking_notifications_step_one">Mula-mula, leret ke bawah menggunakan 4 jari untuk mengakses pemberitahuan.</string>
   <string name="checking_notifications_step_two">Kemudian, leret ke kiri atau kanan untuk menavigasi dalam pemberitahuan.</string>
   <string name="checking_notifications_text_tail">Anda boleh menyemak apl yang telah menghidupkan pemberitahuan dalam Tetapan &gt; Pemberitahuan.</string>
   <string name="checking_notifications_text_tail_tts">Anda boleh menyemak apl yang telah menghidupkan pemberitahuan dalam Tetapan, kemudian Pemberitahuan.</string>
   <string name="checking_notifications_tips">Untuk menyemak sejarah pemberitahuan anda, leret ke bawah menggunakan 2 jari daripada bahagian atas skrin anda</string>
   <string name="image_description_playground_title">Cuba dapatkan perihalan imej</string>
-  <string name="image_description_playground_content_one">Apabila anda memfokuskan imej, buka menu SandFly dan pilih “Perihalkan imej”.\n\nTerdapat satu foto di bawah. Cuba dapatkan perihalan untuk imej tersebut.</string>
-    <string name="image_description_playground_content_two">Anda boleh menukar tetapan perihalan imej pada bila-bila masa dalam tetapan SandFly &gt; Perihalan imej dan skrin.</string>
-    <string name="image_description_playground_content_two_tts">Anda boleh menukar tetapan perihalan imej pada bila-bila masa dalam tetapan SandFly kemudian Perihalan imej dan skrin.</string>
-  <string name="image_description_sample_image_content_description">Imej contoh, ketik dengan 3 jari untuk membuka menu SandFly dan pilih \"Perihalkan imej\" untuk mendengar perihalan.</string>
+  <string name="image_description_playground_content_one">Apabila anda memfokuskan imej, buka menu Karsa dan pilih “Perihalkan imej”.\n\nTerdapat satu foto di bawah. Cuba dapatkan perihalan untuk imej tersebut.</string>
+    <string name="image_description_playground_content_two">Anda boleh menukar tetapan perihalan imej pada bila-bila masa dalam tetapan Karsa &gt; Perihalan imej dan skrin.</string>
+    <string name="image_description_playground_content_two_tts">Anda boleh menukar tetapan perihalan imej pada bila-bila masa dalam tetapan Karsa kemudian Perihalan imej dan skrin.</string>
+  <string name="image_description_sample_image_content_description">Imej contoh, ketik dengan 3 jari untuk membuka menu Karsa dan pilih \"Perihalkan imej\" untuk mendengar perihalan.</string>
   <string name="practice_gestures_title">Berlatih gerak isyarat</string>
   <string name="practice_keyboard_gestures_title">Pintasan papan kekunci latihan</string>
   <string name="pref_gesture_set_key_title">Set gerak isyarat</string>
-  <string name="practice_gestures_text">Cuba mana-mana gerak isyarat SandFly pada skrin ini untuk mendengar perkara yang dilakukan oleh gerak isyarat tersebut.\n\nKetik skrin dengan 2 jari. Terus berlatih dengan mengetik satu kali, dua kali atau tiga kali menggunakan 2, 3 atau 4 jari.\n\nAnda juga boleh mengetik dua kali dan tahan menggunakan 2, 3 atau 4 jari.</string>
-  <string name="practice_gestures_text_pre_r">Cuba mana-mana gerak isyarat SandFly pada skrin ini untuk mendengar perkara yang dilakukan oleh gerak isyarat tersebut.\n\nCuba mana-mana gerak isyarat yang membentuk sudut tepat dengan dua leretan. Sebagai contoh, leret ke bawah kemudian ke kanan, tanpa mengangkat jari anda semasa meleret.</string>
-  <string name="practice_keyboard_gestures_text">Tekan kekunci papan kekunci fizikal atau gabungan kekunci untuk mendengar perkara yang dilakukan oleh kekunci tersebut. Tekan Ctrl + W atau Escape untuk keluar.\n\nAnda juga boleh membuat latihan gerak isyarat SandFly di sini.</string>
+  <string name="practice_gestures_text">Cuba mana-mana gerak isyarat Karsa pada skrin ini untuk mendengar perkara yang dilakukan oleh gerak isyarat tersebut.\n\nKetik skrin dengan 2 jari. Terus berlatih dengan mengetik satu kali, dua kali atau tiga kali menggunakan 2, 3 atau 4 jari.\n\nAnda juga boleh mengetik dua kali dan tahan menggunakan 2, 3 atau 4 jari.</string>
+  <string name="practice_gestures_text_pre_r">Cuba mana-mana gerak isyarat Karsa pada skrin ini untuk mendengar perkara yang dilakukan oleh gerak isyarat tersebut.\n\nCuba mana-mana gerak isyarat yang membentuk sudut tepat dengan dua leretan. Sebagai contoh, leret ke bawah kemudian ke kanan, tanpa mengangkat jari anda semasa meleret.</string>
+  <string name="practice_keyboard_gestures_text">Tekan kekunci papan kekunci fizikal atau gabungan kekunci untuk mendengar perkara yang dilakukan oleh kekunci tersebut. Tekan Ctrl + W atau Escape untuk keluar.\n\nAnda juga boleh membuat latihan gerak isyarat Karsa di sini.</string>
   <string name="button_1">Butang 1</string>
   <string name="button_2">Butang 2</string>
   <string name="button_3">Butang 3</string>
   <string name="button_4">Butang 4</string>
   <string name="activated_view">%1$s diaktifkan</string>
-  <string name="talkback_inactive_title">SandFly dimatikan</string>
-  <string name="talkback_inactive_warning_message">Tutorial ini berfungsi paling baik apabila SandFly dihidupkan. Anda boleh membuat perubahan ini dalam Tetapan.\n\nJika anda meneruskan proses dengan SandFly dimatikan, sesetengah tutorial mungkin tidak berfungsi seperti yang ditetapkan.</string>
+  <string name="talkback_inactive_title">Karsa dimatikan</string>
+  <string name="talkback_inactive_warning_message">Tutorial ini berfungsi paling baik apabila Karsa dihidupkan. Anda boleh membuat perubahan ini dalam Tetapan.\n\nJika anda meneruskan proses dengan Karsa dimatikan, sesetengah tutorial mungkin tidak berfungsi seperti yang ditetapkan.</string>
   <string name="do_not_show_again_check_box">Jangan tunjukkan dialog ini lagi</string>
   <string name="talkback_inactive_warning_positive_button">Teruskan juga</string>
   <string name="talkback_inactive_go_to_settings_button">Akses Tetapan</string>
   <string name="talkback_inactive_stay_in_tutorial_button">Kekal dalam tutorial</string>
   <string name="talkback_inactive_exit_tutorial_button">Keluar daripada tutorial</string>
   <string name="talkback_inactive_not_now_button">Bukan sekarang</string>
-  <string name="talkback_inactive_message_practice_gestures">Untuk berlatih gerak isyarat, hidupkan SandFly dahulu</string>
-  <string name="talkback_inactive_message_image_description">Untuk mendapatkan perihalan imej, hidupkan SandFly dahulu</string>
+  <string name="talkback_inactive_message_practice_gestures">Untuk berlatih gerak isyarat, hidupkan Karsa dahulu</string>
+  <string name="talkback_inactive_message_image_description">Untuk mendapatkan perihalan imej, hidupkan Karsa dahulu</string>
   <string name="talkback_inactive_close_tutorial_button">Tutup tutorial</string>
-  <string name="wear_training_welcome_paragraph">Apabila SandFly dihidupkan, item yang difokuskan pada skrin akan disebut dengan kuat.\n\nLeret ke kanan untuk beralih kepada item seterusnya. Leret ke kiri untuk beralih kepada item sebelumnya.\n\nLeret ke kanan sekarang sehingga anda menemukan butang seterusnya.</string>
+  <string name="wear_training_welcome_paragraph">Apabila Karsa dihidupkan, item yang difokuskan pada skrin akan disebut dengan kuat.\n\nLeret ke kanan untuk beralih kepada item seterusnya. Leret ke kiri untuk beralih kepada item sebelumnya.\n\nLeret ke kanan sekarang sehingga anda menemukan butang seterusnya.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">Leret ke atas atau ke bawah dengan %1$d jari.</string>
   <string name="wear_training_go_back_title">Kembali</string>
   <string name="wear_training_go_back_text" tools:ignore="PluralsCandidate">Apabila anda mahu kembali, gunakan %1$d jari untuk meleret ke kanan dari bahagian tepi skrin.</string>
@@ -1107,7 +1107,7 @@
   <string name="wear_training_volume_up_text">Leret ke kanan, kemudian ke atas</string>
   <string name="wear_training_volume_down_title">Rendahkan kelantangan</string>
   <string name="wear_training_volume_down_text">Leret ke kanan, kemudian ke bawah</string>
-  <string name="wear_training_open_talkback_menu_title">Buka menu SandFly</string>
+  <string name="wear_training_open_talkback_menu_title">Buka menu Karsa</string>
   <string name="wear_training_open_talkback_menu_text">Untuk membuka tetapan dan kawalan yang mungkin anda perlukan dengan kerap, leret ke bawah dan kemudian ke kanan</string>
   <string name="wear_training_typing_title">Menaip</string>
   <string name="wear_training_typing_text1">Untuk menaip dengan papan kekunci, gerakkan jari anda merentas papan kekunci. Apabila anda mendengar huruf yang mahu anda taip, angkat jari anda.</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_typing_text4">Untuk menutup papan kekunci dan membatalkan penaipan, leret skrin dari sisi kiri ke kanan dengan 2 jari.</string>
   <string name="wear_training_typing_text5">Cuba di bawah.</string>
   <string name="wear_training_typing_practice_button_content_description">Menaip menggunakan papan kekunci</string>
-  <string name="wear_training_end_tutorial_title">Anda sudah bersedia untuk mula menggunakan SandFly</string>
-  <string name="wear_new_feature_page_title">Selamat datang ke SandFly yang telah dikemaskinikan</string>
+  <string name="wear_training_end_tutorial_title">Anda sudah bersedia untuk mula menggunakan Karsa</string>
+  <string name="wear_new_feature_page_title">Selamat datang ke Karsa yang telah dikemaskinikan</string>
   <string name="wear_new_feature_page_content">Anda akan menemukan beberapa pembetulan pepijat dan perubahan terhadap cara fokus beralih</string>
   <string name="wear_new_feature_page_button_content_description">Selesai</string>
   <string name="watch_remote_intent_success_confirmation_text">Dibuka pada telefon anda</string>
@@ -1202,7 +1202,7 @@
   <string name="confirm_download_all_image_captioning_message">Anda akan mendengar perihalan ringkas apabila anda memfokuskan imej atau ikon pada apl yang disokong</string>
   <string name="confirm_download_checkbox_text">Jangan tunjukkan ini lagi</string>
   <string name="confirm_download_positive_button_text">Muat turun</string>
-  <string name="confirm_download_negative_button_hint">SandFly masih boleh memerihalkan teks dalam imej</string>
+  <string name="confirm_download_negative_button_hint">Karsa masih boleh memerihalkan teks dalam imej</string>
   <string name="downloading_icon_detection_hint">Memuat turun perihalan ikon automatik</string>
   <string name="download_icon_detection_successful_hint">Perihalan ikon telah dimuat turun</string>
   <string name="download_icon_detection_failed_hint">Tidak dapat memuat turun perihalan ikon automatik</string>
@@ -1224,14 +1224,14 @@
   <string name="delete_icon_detection_dialog_title">Padamkan perihalan ikon automatik?</string>
   <string name="delete_image_description_dialog_title">Padamkan perihalan imej automatik?</string>
   <string name="delete_all_image_captioning_dialog_title">Padamkan perihalan imej &amp; ikon automatik?</string>
-  <string name="delete_dialog_message">Untuk mendapatkan perihalan sekali lagi nanti, anda boleh memuat turun ciri ini melalui tetapan SandFly</string>
-  <string name="delete_all_dialog_message">Tindakan ini memadamkan perihalan automatik untuk ikon dan juga imej.\n\nUntuk mendapatkan perihalan sekali lagi nanti, anda boleh memuat turun ciri ini daripada tetapan SandFly.</string>
+  <string name="delete_dialog_message">Untuk mendapatkan perihalan sekali lagi nanti, anda boleh memuat turun ciri ini melalui tetapan Karsa</string>
+  <string name="delete_all_dialog_message">Tindakan ini memadamkan perihalan automatik untuk ikon dan juga imej.\n\nUntuk mendapatkan perihalan sekali lagi nanti, anda boleh memuat turun ciri ini daripada tetapan Karsa.</string>
   <string name="delete_dialog_positive_button_text">Padam</string>
   <string name="delete_dialog_negative_button_text">Batal</string>
   <string name="delete_icon_description_hint">Perihalan ikon automatik dipadamkan</string>
   <string name="delete_image_description_hint">Perihalan imej automatik dipadamkan</string>
   <string name="delete_all_image_captioning_hint">Perihalan imej &amp; ikon automatik dipadamkan</string>
-  <string name="gemini_enable_dialog_title">Gunakan Gemini pada SandFly</string>
+  <string name="gemini_enable_dialog_title">Gunakan Gemini pada Karsa</string>
   <string name="gemini_disable_dialog_message">Pemahaman skrin dengan Gemini</string>
   <string name="disable_gemini_dialog_subtext">Hidupkan untuk mendayakan pemahaman skrin dengan Gemini</string>
   <string name="gemini_error_message">Ada masalah. Cuba lagi.</string>
@@ -1291,14 +1291,14 @@
   <string name="browse_mode_off_hint">Mod semak imbas dimatikan</string>
   <string name="browse_mode_double_trigger_modifier">%1$s %1$s</string>
   <string name="title_smart_browse_mode">Mod semak imbas pintar</string>
-  <string name="summary_smart_browse_mode">Hidupkan atau matikan mod semak imbas secara automatik berdasarkan item yang sedang dicari. Tindakan ini menyegerakkan fokus input dengan fokus SandFly.</string>
+  <string name="summary_smart_browse_mode">Hidupkan atau matikan mod semak imbas secara automatik berdasarkan item yang sedang dicari. Tindakan ini menyegerakkan fokus input dengan fokus Karsa.</string>
   <string name="typing_echo_change_visual_feedback">Gema papan kekunci fizikal: %1$s</string>
-  <string name="talkback_turn_off_title">Matikan SandFly?</string>
+  <string name="talkback_turn_off_title">Matikan Karsa?</string>
   <string name="talkback_turn_off_button">Matikan</string>
   <string name="talkback_keep_on_button">Sentiasa hidupkan</string>
   <string name="talkback_speech_bubble_label">@string/talkback_label</string>
   <string name="close_string">Tutup</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="talkback_label">Karsa</string>
     <string name="title_pref_tts_engine">Enjin teks ke pertuturan</string>
     <string name="title_pref_system_tts_settings">Tetapan teks ke pertuturan sistem</string>
     <string name="title_selector_vertical_navigation">Navigasi menegak</string>
@@ -1307,7 +1307,7 @@
     <string name="summary_selector_switch_tts_engine">Tukar antara enjin pertuturan yang dipasang</string>
     <string name="title_selector_voice_profile">Profil suara</string>
     <string name="title_pref_voice_profiles">Profil suara</string>
-    <string name="voice_profile_default">Lalai SandFly</string>
+    <string name="voice_profile_default">Lalai Karsa</string>
     <string name="voice_profile_in_use">Sedang digunakan: <xliff:g id="name" example="Reading">%1$s</xliff:g></string>
     <string name="spoken_language_unavailable_with_profile">Bahasa pertuturan tidak tersedia semasa menggunakan profil suara</string>
     <string name="speech_engine_unavailable_with_profile">Enjin pertuturan tidak tersedia semasa menggunakan profil suara</string>
@@ -1352,10 +1352,10 @@
     </string-array>
     <string name="title_pref_speak_in_phrases">Hantar teks panjang satu ayat pada satu masa</string>
     <string name="summary_pref_speak_in_phrases">Untuk enjin pertuturan yang lambat berhenti, seperti Gryphon, supaya leretan menghentikan teks panjang dengan serta-merta. Banyak enjin berjeda lebih lama antara ayat yang dihantar berasingan, jadi biarkan ini mati jika enjin anda berhenti dengan cepat.</string>
-    <string name="battery_optimization_notification_title">Pengoptimuman bateri boleh menghentikan SandFly</string>
-    <string name="battery_optimization_notification_text">Pada telefon ini, penjimat bateri boleh menghentikan SandFly selepas skrin dimatikan, jadi SandFly senyap sehingga dimulakan semula. Ketik untuk membuka pengoptimuman bateri, pilih Semua apl, cari SandFly dan pilih Jangan optimumkan.</string>
+    <string name="battery_optimization_notification_title">Pengoptimuman bateri boleh menghentikan Karsa</string>
+    <string name="battery_optimization_notification_text">Pada telefon ini, penjimat bateri boleh menghentikan Karsa selepas skrin dimatikan, jadi Karsa senyap sehingga dimulakan semula. Ketik untuk membuka pengoptimuman bateri, pilih Semua apl, cari Karsa dan pilih Jangan optimumkan.</string>
     <string name="title_pref_mute_speech_while_recording">Senyap semasa merakam</string>
-    <string name="summary_pref_mute_speech_while_recording">Semasa apl merakam tanpa fon kepala disambungkan, SandFly hanya bercakap sebagai jawapan kepada gerak isyarat, kekunci dan menaip anda dan kekal senyap untuk perkara seperti pemberitahuan, supaya ia tidak dirakam.</string>
+    <string name="summary_pref_mute_speech_while_recording">Semasa apl merakam tanpa fon kepala disambungkan, Karsa hanya bercakap sebagai jawapan kepada gerak isyarat, kekunci dan menaip anda dan kekal senyap untuk perkara seperti pemberitahuan, supaya ia tidak dirakam.</string>
     <string name="title_pref_switch_languages">Tukar bahasa secara automatik</string>
     <string name="title_pref_switch_dialects">Tukar dialek secara automatik</string>
     <string name="category_collapsed">Bahagian dikuncupkan</string>
@@ -1366,7 +1366,7 @@
     <string name="template_battery_level_unknown">Tahap bateri tidak diketahui</string>
     <string name="value_charger_connected">Pengecas disambungkan</string>
     <string name="title_pref_screen_announcements">Skrin hidup dan mati</string>
-    <string name="summary_pref_screen_announcements">Pilih apa yang SandFly katakan apabila skrin dimatikan atau dihidupkan, dan apabila telefon dibuka kunci</string>
+    <string name="summary_pref_screen_announcements">Pilih apa yang Karsa katakan apabila skrin dimatikan atau dihidupkan, dan apabila telefon dibuka kunci</string>
     <string name="title_pref_screen_announcements_over_media">Sebut semasa media dimainkan</string>
     <string name="title_screen_announcements_screen_off">Apabila skrin dimatikan</string>
     <string name="title_screen_announcements_screen_on">Apabila skrin dihidupkan</string>
@@ -1383,24 +1383,24 @@
     <string name="title_pref_navigation">Navigasi</string>
     <string name="title_pref_category_more">Lagi</string>
     <string name="title_pref_reserve_vibration_watch_gestures">Khaskan gerak isyarat untuk Vibration Watch</string>
-    <string name="summary_pref_reserve_vibration_watch_gestures">SandFly berhenti mengendalikan ketikan tunggal dan ketikan dua kali dengan dua jari supaya Samsung Vibration Watch boleh menggunakannya. Dayakan Vibration Watch dalam tetapan kebolehaksesan jam tangan anda.</string>
+    <string name="summary_pref_reserve_vibration_watch_gestures">Karsa berhenti mengendalikan ketikan tunggal dan ketikan dua kali dengan dua jari supaya Samsung Vibration Watch boleh menggunakannya. Dayakan Vibration Watch dalam tetapan kebolehaksesan jam tangan anda.</string>
     <string name="title_pref_speakerphone_away_from_ear">Pembesar suara apabila jauh dari telinga anda</string>
     <string name="summary_pref_speakerphone_away_from_ear">Semasa panggilan, beralih kepada pembesar suara apabila anda menjauhkan telefon dari telinga, dan kembali kepada pembesar suara telinga apabila anda mendekatkannya semula.</string>
     <string name="summary_pref_speakerphone_needs_permission">Memerlukan kebenaran yang tidak diberikan oleh Android kepada pembaca skrin. Untuk memberikannya, jalankan arahan ini dengan adb atau Shizuku, kemudian kembali ke skrin ini: %1$s</string>
     <string name="action_copy_command">Salin arahan</string>
     <string name="command_copied">Perintah disalin</string>
     <string name="title_pref_speech_control">Biarkan apl lain bercakap</string>
-    <string name="summary_pref_speech_control">Apl yang anda benarkan boleh menyebut teks dengan suara SandFly. Semasa peranti dikunci, hanya apl yang turut anda benarkan semasa dikunci boleh bercakap.</string>
+    <string name="summary_pref_speech_control">Apl yang anda benarkan boleh menyebut teks dengan suara Karsa. Semasa peranti dikunci, hanya apl yang turut anda benarkan semasa dikunci boleh bercakap.</string>
     <string name="title_pref_speech_control_sound">Mainkan bunyi sebelum apl lain bercakap</string>
     <string name="speech_control_apps_category">Apl</string>
     <string name="speech_control_no_apps">Belum ada apl yang bersambung.</string>
-    <string name="speech_control_ask_title">Benarkan <xliff:g id="app" example="Tasker">%1$s</xliff:g> bercakap melalui SandFly?</string>
+    <string name="speech_control_ask_title">Benarkan <xliff:g id="app" example="Tasker">%1$s</xliff:g> bercakap melalui Karsa?</string>
     <string name="speech_control_allow">Benarkan</string>
     <string name="speech_control_deny">Jangan benarkan</string>
-    <string name="permission_speak_label">bercakap melalui SandFly</string>
-    <string name="permission_speak_description">Membenarkan apl meminta untuk menyebut teks dalam suara SandFly anda. SandFly bertanya kepada anda sebelum apl boleh bercakap.</string>
-    <string name="permission_braille_display_label">meminta untuk menjadi paparan braille bagi SandFly</string>
-    <string name="permission_braille_display_description">Membenarkan apl meminta untuk menjadi paparan braille untuk SandFly. Jika anda membenarkannya dalam SandFly, ia boleh membaca semua pada skrin dan mengawal peranti anda. SandFly bertanya kepada anda dahulu.</string>
+    <string name="permission_speak_label">bercakap melalui Karsa</string>
+    <string name="permission_speak_description">Membenarkan apl meminta untuk menyebut teks dalam suara Karsa anda. Karsa bertanya kepada anda sebelum apl boleh bercakap.</string>
+    <string name="permission_braille_display_label">meminta untuk menjadi paparan braille bagi Karsa</string>
+    <string name="permission_braille_display_description">Membenarkan apl meminta untuk menjadi paparan braille untuk Karsa. Jika anda membenarkannya dalam Karsa, ia boleh membaca semua pada skrin dan mengawal peranti anda. Karsa bertanya kepada anda dahulu.</string>
     <string name="title_pref_phonetic_letters_mode">Sebut huruf secara fonetik</string>
     <string name="phonetic_letters_mode_off">Mati</string>
     <string name="phonetic_letters_mode_after_letter_delay">Selepas huruf, dengan jeda, seperti “h, hotel”</string>
@@ -1408,10 +1408,10 @@
     <string name="phonetic_letters_mode_instead_of_letter">Sebagai ganti huruf, seperti “hotel”</string>
     <string name="title_pref_emoji_speech">Emoji</string>
     <string name="emoji_speech_engine">Dibaca oleh enjin pertuturan</string>
-    <string name="emoji_speech_names">Dibaca oleh SandFly</string>
+    <string name="emoji_speech_names">Dibaca oleh Karsa</string>
     <string name="emoji_speech_none">Tiada</string>
     <string name="summary_selector_menu_emoji">Tukar cara emoji dibaca</string>
-    <string name="emoji_speech_state">Emoji: <xliff:g example="Read by SandFly" id="state">%1$s</xliff:g></string>
+    <string name="emoji_speech_state">Emoji: <xliff:g example="Read by Karsa" id="state">%1$s</xliff:g></string>
     <string name="title_pref_emoji_repeat_count">Kira emoji berulang</string>
     <string name="emoji_repeat_count_off">Mati</string>
     <string name="emoji_repeat_count_2">2 atau lebih</string>
@@ -1428,11 +1428,11 @@
     <string name="pref_table_speak_row_column_numbers_summary">Menyebut nombor baris dan lajur bagi sel jadual</string>
     <string name="title_pref_speak_notifications">Sebut pemberitahuan</string>
     <string name="summary_pref_speak_notifications">Membaca pemberitahuan baharu dengan kuat apabila diterima. Panggilan masuk sentiasa dibaca.</string>
-    <string name="title_pref_notification_list">Gunakan senarai pemberitahuan SandFly</string>
+    <string name="title_pref_notification_list">Gunakan senarai pemberitahuan Karsa</string>
     <string name="title_pref_notification_parts">Butiran pemberitahuan</string>
     <string name="title_pref_play_installer">Kelihatan dipasang dari Google Play</string>
-    <string name="summary_pref_play_installer">Memberitahu apl lain bahawa SandFly dipasang daripada Google Play. Sesetengah apl, seperti sesetengah apl perbankan, mematikan perkhidmatan kebolehaksesan yang dipasang daripada sumber lain. Memerlukan Shizuku dan hanya menukar perkara yang diberitahu kepada apl tentang asal SandFly.</string>
-    <string name="summary_pref_play_installer_pending">Hidup, tetapi Google Play belum direkodkan sebagai pemasang. SandFly menetapkannya apabila Shizuku tersedia.</string>
+    <string name="summary_pref_play_installer">Memberitahu apl lain bahawa Karsa dipasang daripada Google Play. Sesetengah apl, seperti sesetengah apl perbankan, mematikan perkhidmatan kebolehaksesan yang dipasang daripada sumber lain. Memerlukan Shizuku dan hanya menukar perkara yang diberitahu kepada apl tentang asal Karsa.</string>
+    <string name="summary_pref_play_installer_pending">Hidup, tetapi Google Play belum direkodkan sebagai pemasang. Karsa menetapkannya apabila Shizuku tersedia.</string>
     <string name="notification_part_title">Tajuk</string>
     <string name="notification_part_text">Teks</string>
     <string name="notification_part_app">Nama apl</string>
@@ -1458,7 +1458,7 @@
         <item quantity="one">%d pemberitahuan</item>
         <item quantity="other">%d pemberitahuan</item>
     </plurals>
-    <string name="title_pref_quick_settings">Gunakan tetapan pantas SandFly</string>
+    <string name="title_pref_quick_settings">Gunakan tetapan pantas Karsa</string>
     <string name="title_pref_quick_settings_items">Panel tetapan pantas</string>
     <string name="quick_settings_title">Tetapan pantas</string>
     <string name="quick_settings_wifi">Wi-Fi</string>
@@ -1544,7 +1544,7 @@
     <string name="edge_gestures_title">Tepi</string>
     <string name="title_pref_vibration_strength">Kekuatan getaran</string>
     <string name="title_pref_audio_output_device">Peranti output audio</string>
-    <string name="dialog_title_audio_output_device">Pilih tempat untuk memainkan bunyi SandFly</string>
+    <string name="dialog_title_audio_output_device">Pilih tempat untuk memainkan bunyi Karsa</string>
     <string name="value_audio_output_device_default">Lalai sistem</string>
     <string name="value_audio_output_device_speaker">Pembesar suara telefon</string>
     <string name="value_audio_output_device_bluetooth_or_wired">Peranti Bluetooth atau berwayar yang disambungkan</string>
@@ -1557,9 +1557,9 @@
     <string name="title_pref_speaker_devices">Pembesar suara telefon dengan peranti ini</string>
     <string name="summary_pref_speaker_devices_none">Tiada</string>
     <string name="summary_pref_speaker_devices_no_devices">Tiada peranti Bluetooth atau berwayar disambungkan lagi</string>
-    <string name="pref_reduce_window_delay_summary">SandFly membaca skrin baharu dengan lebih pantas apabila animasi dimatikan. Ini mematikan animasi untuk keseluruhan telefon.</string>
+    <string name="pref_reduce_window_delay_summary">Karsa membaca skrin baharu dengan lebih pantas apabila animasi dimatikan. Ini mematikan animasi untuk keseluruhan telefon.</string>
     <string name="dialog_message_detailed_ai_description">Imej yang dipilih dihantar ke Gemini API Google untuk diterangkan. Apabila AI pada peranti dihidupkan, imej diterangkan pada telefon ini dan tidak dihantar.\n\nDengan kunci API percuma, Google boleh menyimpan perkara yang diterimanya, menggunakannya untuk menambah baik produknya dan meminta manusia menyemaknya. AI generatif masih dalam percubaan, jadi ia akan membuat kesilapan. <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> terpakai.</string>
-    <string name="dialog_message_detailed_ai_promotion">Penerangan imej terperinci dijana oleh AI generatif. Imej yang dipilih dihantar ke Gemini API Google untuk diterangkan. Apabila AI pada peranti dihidupkan, imej diterangkan pada telefon ini dan tidak dihantar.\n\nDengan kunci API percuma, Google boleh menyimpan perkara yang diterimanya, menggunakannya untuk menambah baik produknya dan meminta manusia menyemaknya. AI generatif masih dalam percubaan, jadi ia akan membuat kesilapan. Anda boleh mematikan penerangan imej terperinci pada bila-bila masa dalam Tetapan SandFly.\n\n<xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> terpakai.</string>
+    <string name="dialog_message_detailed_ai_promotion">Penerangan imej terperinci dijana oleh AI generatif. Imej yang dipilih dihantar ke Gemini API Google untuk diterangkan. Apabila AI pada peranti dihidupkan, imej diterangkan pada telefon ini dan tidak dihantar.\n\nDengan kunci API percuma, Google boleh menyimpan perkara yang diterimanya, menggunakannya untuk menambah baik produknya dan meminta manusia menyemaknya. AI generatif masih dalam percubaan, jadi ia akan membuat kesilapan. Anda boleh mematikan penerangan imej terperinci pada bila-bila masa dalam Tetapan Karsa.\n\n<xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> terpakai.</string>
     <string name="dialog_message_screen_overview_promotion">Tangkapan skrin dihantar ke Gemini API Google untuk diterangkan, dan ini mengambil masa beberapa saat. Apabila AI pada peranti dihidupkan, tangkapan skrin diterangkan pada telefon ini dan tidak dihantar.\n\nDengan kunci API percuma, Google boleh menyimpan perkara yang diterimanya, menggunakannya untuk menambah baik produknya dan meminta manusia menyemaknya. AI generatif masih dalam percubaan, jadi ia akan membuat kesilapan. <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> terpakai.</string>
     <string name="shortcut_title_open_app">Buka apl</string>
     <string name="shortcut_open_app">Buka <xliff:g id="app_name" example="Gmail">%1$s</xliff:g></string>
@@ -1582,7 +1582,7 @@
     <string name="handwriting_download_failed">Pengecaman tulisan tangan tidak dapat dimuat turun. Semak sambungan internet.</string>
     <string name="handwriting_unsupported_language">Pengecaman tulisan tangan tidak tersedia dalam bahasa ini</string>
     <string name="title_pref_handwriting_keyboard">Papan kekunci tulisan tangan</string>
-    <string name="summary_pref_handwriting_keyboard">Hidupkan tulisan tangan SandFly dalam tetapan papan kekunci Android</string>
+    <string name="summary_pref_handwriting_keyboard">Hidupkan tulisan tangan Karsa dalam tetapan papan kekunci Android</string>
     <string name="title_pref_handwriting_wait">Tunggu selepas menulis</string>
     <string name="value_handwriting_wait_200">0.2 saat</string>
     <string name="value_handwriting_wait_300">0.3 saat</string>
@@ -1591,7 +1591,7 @@
     <string name="value_handwriting_wait_600">0.6 saat</string>
     <string name="value_handwriting_wait_800">0.8 saat</string>
     <string name="value_handwriting_wait_1000">1 saat</string>
-    <string name="handwriting_keyboard_name">SandFly tulisan tangan</string>
+    <string name="handwriting_keyboard_name">Karsa tulisan tangan</string>
     <string name="handwriting_space">Jarak</string>
     <string name="handwriting_new_line">Baris baharu</string>
     <string name="handwriting_tutorial_intro">Tutorial papan kekunci tulisan tangan. Tulis dengan satu jari di mana-mana pada skrin. Apa yang anda tulis ditaip apabila anda berhenti seketika. Untuk menamatkan tutorial, leret ke bawah dengan tiga jari.</string>
@@ -1669,7 +1669,7 @@
     <string name="value_rotor_step_45">45 darjah</string>
     <string name="value_rotor_step_60">60 darjah</string>
     <string name="title_pref_low_latency_audio">Audio kependaman rendah</string>
-    <string name="summary_pref_low_latency_audio">Mainkan bunyi dan pertuturan SandFly melalui laluan audio terpantas telefon, supaya anda mendengarnya lebih cepat. Matikannya jika pertuturan atau bunyi terputus atau salah bunyi.</string>
+    <string name="summary_pref_low_latency_audio">Mainkan bunyi dan pertuturan Karsa melalui laluan audio terpantas telefon, supaya anda mendengarnya lebih cepat. Matikannya jika pertuturan atau bunyi terputus atau salah bunyi.</string>
     <string name="value_focus_delay_150ms_default">0.15 saat (lalai)</string>
     <string name="value_focus_delay_300ms">0.3 saat</string>
     <string name="title_pref_lift_to_activate">Angkat untuk mengaktifkan</string>
@@ -1681,12 +1681,12 @@
     <string name="title_pref_wrap_around">Kembali ke permulaan</string>
     <string name="summary_pref_wrap_around">Meleret melepasi item terakhir pergi ke yang pertama, dan melepasi yang pertama pergi ke yang terakhir. Apabila dimatikan, bunyi akan dimainkan pada penghujungnya.</string>
     <string name="title_pref_fix_stuck_touch_exploration">Betulkan penerokaan sentuhan yang tersekat</string>
-    <string name="summary_pref_fix_stuck_touch_exploration_no_dump">Tanpa kebenaran DUMP, SandFly hanya boleh mengatakan bahawa penerokaan sentuhan mungkin tersekat. Untuk membiarkannya membaikinya, jalankan: adb shell pm grant <xliff:g id="package" example="fyi.quin.backtalk">%1$s</xliff:g> android.permission.DUMP</string>
+    <string name="summary_pref_fix_stuck_touch_exploration_no_dump">Tanpa kebenaran DUMP, Karsa hanya boleh mengatakan bahawa penerokaan sentuhan mungkin tersekat. Untuk membiarkannya membaikinya, jalankan: adb shell pm grant <xliff:g id="package" example="fyi.quin.backtalk">%1$s</xliff:g> android.permission.DUMP</string>
     <string name="stuck_touch_exploration_fixing">Memperbaiki penerokaan sentuhan</string>
     <string name="stuck_touch_exploration_fixed">Penerokaan sentuh dibetulkan</string>
     <string name="stuck_touch_exploration_not_fixed">Penerokaan sentuhan masih tersekat. Mulakan semula telefon untuk membetulkannya.</string>
     <string name="stuck_touch_exploration_restart">Penerokaan sentuhan mungkin tersekat. Mulakan semula telefon untuk membetulkannya.</string>
-    <string name="stuck_touch_exploration_grant_dump">Penerokaan sentuhan mungkin tersekat. Mulakan semula telefon untuk membaikinya, atau berikan SandFly kebenaran DUMP dengan ADB supaya ia boleh membetulkannya.</string>
+    <string name="stuck_touch_exploration_grant_dump">Penerokaan sentuhan mungkin tersekat. Mulakan semula telefon untuk membaikinya, atau berikan Karsa kebenaran DUMP dengan ADB supaya ia boleh membetulkannya.</string>
     <string name="title_pref_window_names">Nama tetingkap</string>
     <string name="window_names_always">Sentiasa</string>
     <string name="window_names_until_first_item">Sentiasa, dihentikan oleh item pertama</string>
@@ -1735,7 +1735,7 @@
     <string name="template_list_position">Kedudukan <xliff:g id="position" example="2">%1$d</xliff:g> daripada <xliff:g id="count" example="3">%2$d</xliff:g></string>
     <string name="template_item_details_order_picked_up">Diambil <xliff:g id="detail" example="Name">%1$s</xliff:g>. <xliff:g id="position" example="Position 1 of 3">%2$s</xliff:g></string>
     <string name="template_item_details_order_dropped"><xliff:g id="detail" example="Name">%1$s</xliff:g> dilepaskan. <xliff:g id="position" example="Position 2 of 3">%2$s</xliff:g></string>
-    <string name="item_details_order_footer">SandFly menyebut butiran item dalam susunan ini. Untuk menukarnya, sentuh dan tahan butiran, kemudian seret ke atas atau ke bawah. Apabila SandFly dihidupkan, ketik dua kali dan tahan, kemudian seret. Anda juga boleh menggunakan tindakan Alihkan ke atas dan Alihkan ke bawah.</string>
+    <string name="item_details_order_footer">Karsa menyebut butiran item dalam susunan ini. Untuk menukarnya, sentuh dan tahan butiran, kemudian seret ke atas atau ke bawah. Apabila Karsa dihidupkan, ketik dua kali dan tahan, kemudian seret. Anda juga boleh menggunakan tindakan Alihkan ke atas dan Alihkan ke bawah.</string>
     <string name="title_pref_speak_items_before_scroll">Sebut item sebelum ditatal ke paparan</string>
     <string name="gemini_error_api_key">Gemini tidak menerima kunci API. Semak kunci dalam tetapan Perkhidmatan AI.</string>
     <string name="gemini_error_quota">Had penggunaan untuk kunci API Gemini anda telah dicapai. Cuba lagi nanti.</string>
@@ -1775,7 +1775,7 @@
     <string name="settings_export_done">Tetapan dieksport. Kunci API tidak disertakan</string>
     <string name="settings_export_failed">Tetapan tidak dapat dieksport</string>
     <string name="settings_import_done">Tetapan diimport</string>
-    <string name="settings_import_failed">Fail ini bukan fail tetapan SandFly atau Backtalk, atau tidak boleh dibaca</string>
+    <string name="settings_import_failed">Fail ini bukan fail tetapan Karsa atau Backtalk, atau tidak boleh dibaca</string>
     <string name="sound_mode_needs_access">Benarkan akses Jangan Ganggu untuk menghidupkan atau mematikan Redam.</string>
     <string name="keycombo_menu_category_arrow_key_nav">Navigasi kekunci anak panah</string>
     <string name="arrow_key_nav_toggle">Hidupkan atau matikan navigasi kekunci anak panah</string>
@@ -1801,13 +1801,13 @@
     </string-array>
     <string name="title_pref_dictation_auto_stop">Henti automatik selepas senyap</string>
     <string name="dictation_ai_same">Sama seperti Perkhidmatan AI</string>
-    <string name="navigation_settings_link">Tetapan SandFly &gt; Navigasi</string>
-    <string name="navigation_settings_link_tts">Tetapan SandFly, kemudian Navigasi</string>
+    <string name="navigation_settings_link">Tetapan Karsa &gt; Navigasi</string>
+    <string name="navigation_settings_link_tts">Tetapan Karsa, kemudian Navigasi</string>
     <string name="shortcut_reserved_for_vibration_watch">Dikhaskan untuk Vibration Watch di bawah Gerak isyarat</string>
-    <string name="speech_control_ask_text">Apl ini boleh menyebut teks dengan suara SandFly anda. Anda boleh menukar tetapan ini di bawah Tetapan, Pertuturan, Biarkan apl lain bercakap.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly dihidupkan. Tahan 2 jari pada skrin selama 5 saat untuk mematikan SandFly. Untuk berhenti memaparkan mesej ini, matikan Tetapan SandFly &gt; Jeda dan matikan &gt; Tunjukkan arahan untuk mematikan SandFly.</string>
-    <string name="tutorial_link">Tetapan SandFly &gt; Bantuan &amp; maklum balas &gt; Tutorial SandFly</string>
-    <string name="tutorial_link_tts">Tetapan SandFly, kemudian Bantuan &amp; maklum balas, kemudian Tutorial SandFly</string>
+    <string name="speech_control_ask_text">Apl ini boleh menyebut teks dengan suara Karsa anda. Anda boleh menukar tetapan ini di bawah Tetapan, Pertuturan, Biarkan apl lain bercakap.</string>
+    <string name="talkback_exit_watermark_text_no_menu_gesture">Karsa dihidupkan. Tahan 2 jari pada skrin selama 5 saat untuk mematikan Karsa. Untuk berhenti memaparkan mesej ini, matikan Tetapan Karsa &gt; Jeda dan matikan &gt; Tunjukkan arahan untuk mematikan Karsa.</string>
+    <string name="tutorial_link">Tetapan Karsa &gt; Bantuan &amp; maklum balas &gt; Tutorial Karsa</string>
+    <string name="tutorial_link_tts">Tetapan Karsa, kemudian Bantuan &amp; maklum balas, kemudian Tutorial Karsa</string>
   <string name="shortcut_add_to_clipboard">Tambah pada papan keratan</string>
   <string name="title_clipboard_history">Sejarah papan keratan</string>
   <string name="clipboard_history_empty">Tiada apa-apa disalin</string>
@@ -1834,10 +1834,10 @@
   <string name="keycombo_delete_keymap_title">Padamkan <xliff:g id="keymap_name" example="Custom">%1$s</xliff:g>?</string>
   <string name="keycombo_delete_keymap_button">Padam</string>
   <string name="keycombo_assign_dialog_custom_keymap_instruction">Tekan kekunci pintasan baharu.</string>
-    <string name="title_pref_sandfly_wallpaper">Gunakan SandFly sebagai kertas dinding</string>
-    <string name="summary_pref_sandfly_wallpaper_set">SandFly ialah kertas dinding</string>
+    <string name="title_pref_karsa_wallpaper">Gunakan Karsa sebagai kertas dinding</string>
+    <string name="summary_pref_karsa_wallpaper_set">Karsa ialah kertas dinding</string>
     <string name="title_pref_wallpaper_image">Imej kertas dinding</string>
-    <string name="sandfly_wallpaper_description">Memastikan SandFly terus berjalan pada telefon yang penjimat baterinya menghentikan apl latar belakang.</string>
+    <string name="karsa_wallpaper_description">Memastikan Karsa terus berjalan pada telefon yang penjimat baterinya menghentikan apl latar belakang.</string>
     <string name="wallpaper_image_set">Imej kertas dinding ditetapkan</string>
     <string name="wallpaper_image_failed">Tidak dapat menggunakan imej ini</string>
     <string name="title_pref_swipe_hold_time">Masa tahan selepas leretan</string>
@@ -1944,10 +1944,10 @@
     <string name="title_pref_announce_full_charge">Umumkan cas penuh</string>
     <string name="battery_fully_charged">Bateri dicas penuh</string>
     <string name="speech_control_locked_app"><xliff:g id="app" example="Tasker">%1$s</xliff:g> semasa peranti dikunci</string>
-    <string name="speech_control_ask_locked_title">Benarkan <xliff:g id="app" example="Tasker">%1$s</xliff:g> bercakap melalui SandFly semasa peranti dikunci?</string>
-    <string name="speech_control_ask_locked_text">Apl ini boleh menyebut teks dengan suara SandFly anda semasa peranti dikunci. Untuk memilih Benarkan, peranti perlu dibuka kunci. Anda boleh menukar tetapan ini di bawah Tetapan, Pertuturan, Biarkan apl lain bercakap.</string>
-    <string name="permission_speak_when_locked_label">bercakap melalui SandFly semasa peranti dikunci</string>
-    <string name="permission_speak_when_locked_description">Membolehkan apl meminta untuk menyebut teks dengan suara SandFly anda semasa peranti dikunci. SandFly bertanya kepada anda secara berasingan sebelum apl boleh berbuat demikian.</string>
+    <string name="speech_control_ask_locked_title">Benarkan <xliff:g id="app" example="Tasker">%1$s</xliff:g> bercakap melalui Karsa semasa peranti dikunci?</string>
+    <string name="speech_control_ask_locked_text">Apl ini boleh menyebut teks dengan suara Karsa anda semasa peranti dikunci. Untuk memilih Benarkan, peranti perlu dibuka kunci. Anda boleh menukar tetapan ini di bawah Tetapan, Pertuturan, Biarkan apl lain bercakap.</string>
+    <string name="permission_speak_when_locked_label">bercakap melalui Karsa semasa peranti dikunci</string>
+    <string name="permission_speak_when_locked_description">Membolehkan apl meminta untuk menyebut teks dengan suara Karsa anda semasa peranti dikunci. Karsa bertanya kepada anda secara berasingan sebelum apl boleh berbuat demikian.</string>
     <string name="title_pref_category_back_tap">Ketik belakang</string>
     <string name="title_pref_keep_speech_off_casts">Kekalkan pertuturan pada telefon semasa menghantar skrin</string>
     <string name="title_pref_app_shortcuts">Pintasan apl</string>
@@ -2011,7 +2011,7 @@
     <string name="pref_speak_grid_positions_title">Tuturkan maklumat grid dan jadual</string>
     <string name="pref_speak_role_without_pause_title">Tuturkan jenis item tanpa jeda</string>
     <string name="title_pref_speak_actions_available">Sebut Tindakan tersedia</string>
-    <string name="title_pref_overview">Gunakan ikhtisar SandFly</string>
+    <string name="title_pref_overview">Gunakan ikhtisar Karsa</string>
     <string name="title_pref_overview_newest_last">Apl terbaharu di bawah</string>
     <string name="title_pref_overview_columns">Lajur</string>
     <string name="overview_title">Ikhtisar</string>
@@ -2081,7 +2081,7 @@
     <string name="title_pref_phonetic_letters_review">Sebut huruf secara fonetik semasa menyemak</string>
     <string name="title_pref_phonetic_letters_typing">Sebut huruf secara fonetik semasa menaip</string>
     <string name="overview_shizuku_not_running">Shizuku tidak berjalan</string>
-    <string name="overview_shizuku_not_allowed">Shizuku tidak membenarkan SandFly</string>
+    <string name="overview_shizuku_not_allowed">Shizuku tidak membenarkan Karsa</string>
     <string name="overview_no_older_app">Tiada apl yang lebih lama</string>
     <string name="overview_no_newer_app">Tiada apl yang lebih baharu</string>
     <string name="stream_volume_needs_access">Benarkan akses Jangan Ganggu untuk menukar kelantangan ini.</string>
@@ -2121,6 +2121,11 @@
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Ketik dua kali dan tahan penjuru kanan bawah</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Ketik tiga kali dan tahan penjuru kanan bawah</string>
     <string name="title_pref_swipe_start_time">Masa mula gerak isyarat</string>
+    <string name="title_pref_swipe_distance">Jarak leret</string>
+    <string name="value_swipe_distance_very_short">Sangat pendek (0.5 cm)</string>
+    <string name="value_swipe_distance_short_default">Pendek (0.7 cm, lalai)</string>
+    <string name="value_swipe_distance_standard">Standard (1.0 cm)</string>
+    <string name="value_swipe_distance_long">Panjang (1.3 cm)</string>
     <string name="title_pref_swipes_before_lift">Kenali leretan sebelum jari diangkat</string>
     <string name="summary_pref_swipes_before_lift">Menyahaktifkan gerak isyarat ulang-alik dan sudut.</string>
     <string name="title_pref_corner_size_mm">Saiz penjuru</string>
@@ -2147,7 +2152,7 @@
     <item>@string/text_entity_phone</item>
     <item>@string/text_entity_code</item>
   </string-array>
-    <string name="value_keep_models_until_stopped">Sehingga SandFly berhenti</string>
+    <string name="value_keep_models_until_stopped">Sehingga Karsa berhenti</string>
     <string name="title_pref_model_download_server">Pelayan muat turun model</string>
     <string name="title_pref_settings_profiles">Profil tetapan</string>
     <string name="title_pref_new_settings_profile">Profil tetapan baharu</string>
@@ -2226,8 +2231,8 @@
     <string name="screen_on_low_battery_20" formatted="false">Di bawah 20%</string>
     <string name="screen_on_low_battery_30" formatted="false">Di bawah 30%</string>
     <string name="screen_on_low_battery_50" formatted="false">Di bawah 50%</string>
-    <string name="permission_direct_touch_label">pilih tempat SandFly memberi apl sentuhan terus</string>
-    <string name="permission_direct_touch_description">Membenarkan apl menghidupkan atau mematikan sentuhan terus SandFly untuk bahagian skrinnya semasa apl berada di hadapan. Anda boleh mematikan sentuhan terus untuk apl itu dalam tetapan SandFly.</string>
+    <string name="permission_direct_touch_label">pilih tempat Karsa memberi apl sentuhan terus</string>
+    <string name="permission_direct_touch_description">Membenarkan apl menghidupkan atau mematikan sentuhan terus Karsa untuk bahagian skrinnya semasa apl berada di hadapan. Anda boleh mematikan sentuhan terus untuk apl itu dalam tetapan Karsa.</string>
     <string name="punctuation_none">Tiada</string>
     <string name="title_pref_punctuation_none_keep_meaning">Sebut simbol yang mengubah makna</string>
     <string name="title_pref_version_history">Sejarah versi</string>
@@ -2709,13 +2714,13 @@
     <string name="title_pref_wrap_around_reading_controls">Kembali ke permulaan dalam kawalan bacaan</string>
     <string name="title_pref_leave_system_bars">Alih dari bar status dan bar navigasi ke tetingkap lain</string>
     <string name="title_pref_volume_change_silent_while_speaking">Tukar kelantangan pertuturan secara senyap semasa bertutur</string>
-    <string name="title_pref_volume_keys_take_all">SandFly mengendalikan setiap tekanan kekunci kelantangan</string>
+    <string name="title_pref_volume_keys_take_all">Karsa mengendalikan setiap tekanan kekunci kelantangan</string>
     <string name="title_pref_volume_keys_hide_panel">Sembunyikan panel kelantangan</string>
     <string name="title_pref_volume_keys_screen_off">Pintasan kekunci kelantangan semasa skrin dimatikan</string>
     <string name="title_pref_volume_up_press">Tekan sekali butang naikkan kelantangan</string>
     <string name="title_pref_volume_down_press">Tekan sekali butang turunkan kelantangan</string>
-    <string name="title_pref_sandfly_keyboard_double_press">Aksara tekan dua kali</string>
-    <string name="title_pref_sandfly_keyboard_double_space_period">Jarak dua kali menaip noktah</string>
+    <string name="title_pref_karsa_keyboard_double_press">Aksara tekan dua kali</string>
+    <string name="title_pref_karsa_keyboard_double_space_period">Jarak dua kali menaip noktah</string>
     <string name="double_press_add">Tambah kekunci</string>
     <string name="double_press_item"><xliff:g id="key" example="g">%1$s</xliff:g>: <xliff:g id="characters" example="ğ">%2$s</xliff:g></string>
     <string name="double_press_key">Kekunci</string>
@@ -2769,7 +2774,7 @@
     <string name="keycombo_menu_toggle_key_practice">Hidupkan atau matikan latihan papan kekunci</string>
     <string name="key_practice_on">Latihan papan kekunci dihidupkan</string>
     <string name="key_practice_off">Latihan papan kekunci dimatikan</string>
-    <string name="key_practice_sandfly_key">Kekunci SandFly</string>
+    <string name="key_practice_karsa_key">Kekunci Karsa</string>
     <string name="key_practice_title">Latihan papan kekunci</string>
     <string name="key_practice_summary">Menyebut setiap kekunci yang ditekan dan perintahnya tanpa menjalankannya. Kekunci Kembali atau Escape mematikannya.</string>
     <string name="keycombo_menu_touch_hold_focus">Tahan sentuhan pada item yang difokuskan</string>
@@ -2778,12 +2783,12 @@
     <string name="touch_hold_unavailable">Tidak tersedia</string>
     <string name="touch_hold_no_focus">Tiada item yang difokuskan</string>
     <string name="title_pref_speak_password_characters">Sebut aksara kata laluan</string>
-    <string name="summary_pref_speak_password_characters">Dengan papan kekunci SandFly, menyebut aksara yang ditaip, dipadam dan dilalui kursor dalam medan kata laluan</string>
+    <string name="summary_pref_speak_password_characters">Dengan papan kekunci Karsa, menyebut aksara yang ditaip, dipadam dan dilalui kursor dalam medan kata laluan</string>
     <string name="shortcut_spell_password_field">Eja medan kata laluan</string>
-    <string name="sandfly_keyboard_password_character"><xliff:g id="position" example="2">%1$d</xliff:g> <xliff:g id="character" example="capital B">%2$s</xliff:g></string>
-    <string name="sandfly_keyboard_not_password_field">Bukan medan kata laluan</string>
-    <string name="sandfly_keyboard_password_not_available">Teks medan kata laluan tidak tersedia</string>
-    <string name="sandfly_keyboard_password_not_read">Tidak dibaca dalam medan kata laluan</string>
+    <string name="karsa_keyboard_password_character"><xliff:g id="position" example="2">%1$d</xliff:g> <xliff:g id="character" example="capital B">%2$s</xliff:g></string>
+    <string name="karsa_keyboard_not_password_field">Bukan medan kata laluan</string>
+    <string name="karsa_keyboard_password_not_available">Teks medan kata laluan tidak tersedia</string>
+    <string name="karsa_keyboard_password_not_read">Tidak dibaca dalam medan kata laluan</string>
     <string name="title_pref_voice_profile_play_sample">Main sampel</string>
     <string name="voice_profile_sample_text">Ini ialah sampel profil suara ini.</string>
     <string name="voice_profile_sample_failed">Sampel tidak dimainkan</string>
@@ -2813,8 +2818,8 @@
     <string name="shortcut_title_app_tiles">Jubin apl</string>
     <string name="shortcut_title_system_tiles">Jubin sistem</string>
     <string name="app_shortcut_needs_shizuku">Pintasan apl memerlukan Shizuku yang dimulakan melalui adb atau penyahpepijatan wayarles</string>
-    <string name="deprecated_api_title"><xliff:g id="app" example="Example Game">%1$s</xliff:g> menggunakan nama API SandFly yang ditamatkan</string>
-    <string name="deprecated_api_replace">Gantikan <xliff:g id="deprecated_name" example="fyi.quin.backtalk.action.SPEAK">%1$s</xliff:g> dengan <xliff:g id="name" example="io.github.aaron_gh.sandfly.action.SPEAK">%2$s</xliff:g>.</string>
+    <string name="deprecated_api_title"><xliff:g id="app" example="Example Game">%1$s</xliff:g> menggunakan nama API Karsa yang ditamatkan</string>
+    <string name="deprecated_api_replace">Gantikan <xliff:g id="deprecated_name" example="fyi.quin.backtalk.action.SPEAK">%1$s</xliff:g> dengan <xliff:g id="name" example="io.github.starkrush123.karsa.action.SPEAK">%2$s</xliff:g>.</string>
   <string name="value_focus_delay_500ms">0.5 saat</string>
   <string name="value_focus_delay_750ms">0.75 saat</string>
   <string name="value_focus_delay_1000ms">1 saat</string>
@@ -2830,25 +2835,25 @@
     <string name="speak_position_text_paragraph">Aksara <xliff:g id="character" example="120">%1$d</xliff:g> daripada <xliff:g id="length" example="800">%2$d</xliff:g>, perenggan <xliff:g id="paragraph" example="2">%3$d</xliff:g> daripada <xliff:g id="paragraphs" example="5">%4$d</xliff:g>, <xliff:g id="percent" example="15">%5$d</xliff:g>%%</string>
     <string name="speak_position_scroll">Kedudukan tatal <xliff:g id="percent" example="40">%1$d</xliff:g>%%</string>
     <string name="shortcut_new_line">Baris baharu</string>
-    <string name="title_pref_sandfly_keyboard_autocorrect">Pembetulan automatik</string>
-    <string name="title_pref_sandfly_keyboard_suggestions">Cadangan perkataan</string>
-    <string name="title_pref_sandfly_keyboard_suggestion_pause">Sebut cadangan</string>
-    <string name="value_sandfly_keyboard_suggestion_pause_off">Mati</string>
-    <string name="value_sandfly_keyboard_suggestion_pause_immediately">Serta-merta</string>
-    <string name="title_pref_sandfly_keyboard_enter_types_suggestion">Enter menaip cadangan yang disebut</string>
-    <string name="sandfly_keyboard_pending_correction"><xliff:g id="word" example="receive">%1$s</xliff:g>, pembetulan</string>
-    <string name="title_pref_sandfly_keyboard_word_language">Bahasa senarai perkataan</string>
+    <string name="title_pref_karsa_keyboard_autocorrect">Pembetulan automatik</string>
+    <string name="title_pref_karsa_keyboard_suggestions">Cadangan perkataan</string>
+    <string name="title_pref_karsa_keyboard_suggestion_pause">Sebut cadangan</string>
+    <string name="value_karsa_keyboard_suggestion_pause_off">Mati</string>
+    <string name="value_karsa_keyboard_suggestion_pause_immediately">Serta-merta</string>
+    <string name="title_pref_karsa_keyboard_enter_types_suggestion">Enter menaip cadangan yang disebut</string>
+    <string name="karsa_keyboard_pending_correction"><xliff:g id="word" example="receive">%1$s</xliff:g>, pembetulan</string>
+    <string name="title_pref_karsa_keyboard_word_language">Bahasa senarai perkataan</string>
     <string name="value_word_language_system">Bahasa sistem</string>
-    <string name="title_pref_sandfly_keyboard_delete_learned_words">Padam perkataan yang dipelajari</string>
-    <string name="sandfly_keyboard_learned_words_deleted">Perkataan yang dipelajari dipadam</string>
+    <string name="title_pref_karsa_keyboard_delete_learned_words">Padam perkataan yang dipelajari</string>
+    <string name="karsa_keyboard_learned_words_deleted">Perkataan yang dipelajari dipadam</string>
     <string name="shortcut_next_word_suggestion">Cadangan perkataan seterusnya</string>
     <string name="shortcut_previous_word_suggestion">Cadangan perkataan sebelumnya</string>
     <string name="shortcut_type_word_suggestion">Taip cadangan perkataan</string>
-    <string name="sandfly_keyboard_no_suggestions">Tiada cadangan</string>
-    <string name="sandfly_keyboard_suggestions_off">Cadangan perkataan mati</string>
-    <string name="sandfly_keyboard_no_word_list">Tiada senarai perkataan untuk bahasa ini</string>
-    <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, dibetulkan</string>
-    <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, pembetulan dibatalkan</string>
+    <string name="karsa_keyboard_no_suggestions">Tiada cadangan</string>
+    <string name="karsa_keyboard_suggestions_off">Cadangan perkataan mati</string>
+    <string name="karsa_keyboard_no_word_list">Tiada senarai perkataan untuk bahasa ini</string>
+    <string name="karsa_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, dibetulkan</string>
+    <string name="karsa_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, pembetulan dibatalkan</string>
     <string name="word_suggestions_hint">Leret ke atas atau ke bawah untuk memilih, kemudian ketik dua kali untuk menaip</string>
     <string name="title_pref_cyrillic_text_recognition">Pengecaman teks Cyrillic</string>
     <string name="cyrillic_text_model_missing">Tiada model pengecaman teks untuk <xliff:g id="language" example="Russian">%1$s</xliff:g>. Muat turun dalam Perihalan imej dan skrin, Pengecaman teks Cyrillic.</string>

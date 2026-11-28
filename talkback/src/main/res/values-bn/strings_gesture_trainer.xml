@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps"><xliff:g id="fingers">%2$s</xliff:g> দিয়ে <xliff:g id="taps">%1$s</xliff:g> ট্যাপ করুন। আঙুলগুলি একসঙ্গে রাখুন এবং একসঙ্গে দ্রুত তুলুন, স্লাইড না করে।</string>
     <string name="gesture_trainer_how_taps_quick">ট্যাপগুলি দ্রুত ও একই জায়গায় করুন: পরের ট্যাপ আগের ট্যাপের <xliff:g id="gap">%1$d</xliff:g> ms-এর মধ্যে হতে হবে।</string>
     <string name="gesture_trainer_how_hold"><xliff:g id="fingers">%1$s</xliff:g> একসঙ্গে স্ক্রিনে রাখুন এবং স্লাইড না করে অন্তত <xliff:g id="hold">%2$d</xliff:g> ms স্থির রাখুন।</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">অন্য কোনও কমান্ড অ্যাসাইন না থাকলে এই জেসচার SandFly বন্ধ করে। ট্রেনারে এটি কিছুই চালায় না।</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">অন্য কোনও কমান্ড অ্যাসাইন না থাকলে এই জেসচার Karsa বন্ধ করে। ট্রেনারে এটি কিছুই চালায় না।</string>
     <string name="gesture_trainer_how_taps_hold"><xliff:g id="fingers">%2$s</xliff:g> দিয়ে <xliff:g id="taps">%1$s</xliff:g> ট্যাপ করুন এবং শেষ ট্যাপে আঙুলগুলি অন্তত <xliff:g id="hold">%3$d</xliff:g> ms স্ক্রিনে স্থির রেখে দিন।</string>
     <string name="gesture_trainer_how_three_finger_hand">বুড়ো আঙুল, তর্জনী ও মধ্যমা ব্যবহার করুন।</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">তর্জনী ও মধ্যমা পাশাপাশি রাখুন, আর বুড়ো আঙুল ও অনামিকা দুই পাশে কয়েক সেন্টিমিটার দূরে রাখুন। তারপর চারটি আঙুলের ডগা এক বিন্দুতে নিয়ে আসুন।</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">ঝাঁকানো হালকা। <xliff:g id="setting">%1$s</xliff:g> বাড়ালে হালকা ঝাঁকানোও শনাক্ত হয়, এবং ফোন বহন করাকেও ঝাঁকানো হিসেবে শনাক্ত করতে পারে।</string>
     <string name="gesture_trainer_advice_two_stroke_time">দ্বিতীয় সোয়াইপ দেরিতে শুরু হয়। <xliff:g id="setting">%1$s</xliff:g> বাড়ালে দ্বিতীয় সোয়াইপ দেরিতে করা যায়, আর তখন একক সোয়াইপ চলার আগে বেশিক্ষণ অপেক্ষা করে।</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> চালু আছে।</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> বন্ধ আছে: ২টি আঙুলের সোয়াইপ অ্যাপ স্ক্রল করে, আর স্ক্রাবও বেশিরভাগ ক্ষেত্রে স্ক্রল করে। সেটিংটি চালু থাকলে ২টি আঙুলের সোয়াইপ স্ক্রল না করে SandFly কমান্ড চালায়।</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> বন্ধ আছে: ২টি আঙুলের সোয়াইপ অ্যাপ স্ক্রল করে, আর স্ক্রাবও বেশিরভাগ ক্ষেত্রে স্ক্রল করে। সেটিংটি চালু থাকলে ২টি আঙুলের সোয়াইপ স্ক্রল না করে Karsa কমান্ড চালায়।</string>
     <string name="gesture_trainer_measure_first_stroke">প্রথম সোয়াইপ <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">দ্বিতীয় সোয়াইপ <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">পুরো জেসচার <xliff:g id="ms">%1$d</xliff:g> ms</string>

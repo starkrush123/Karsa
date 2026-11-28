@@ -5,7 +5,7 @@
 # for a task error, a task starting or finishing, a screen changing or refreshing, a switch,
 # checkbox or option changing, a menu opening or closing, the keyboard showing or hiding, and a
 # scroll finishing (BlackBerry's 10.3.1 user guides). The theme has a sound for each of those and
-# none for focus. The sounds are SandFly's own, made here; no BlackBerry audio is used.
+# none for focus. The sounds are Karsa's own, made here; no BlackBerry audio is used.
 #
 # Run from the repository root:
 #   python3 tools/blackberry_theme.py
@@ -47,7 +47,7 @@ def sounds():
     return s
 
 
-# Moving the focus is silent, as on BlackBerry 10; so are the cues SandFly adds around it.
+# Moving the focus is silent, as on BlackBerry 10; so are the cues Karsa adds around it.
 SILENT = [
     "focus", "focus_actionable", "actions_available", "view_entered", "chime_up", "chime_down",
     "next_reading_control", "previous_reading_control", "insertion_point_moved", "column_wrap",
@@ -57,7 +57,7 @@ SILENT = [
 MANIFEST = {
     "format": 1,
     "name": "BlackBerry",
-    "author": "SandFly",
+    "author": "Karsa",
     "description": "Sounds only for screen changes, clicks, scrolls, ends, errors and the keyboard, "
                    "with none for moving the focus, similar to the BlackBerry 10 Screen Reader.",
     "license": "Apache-2.0",

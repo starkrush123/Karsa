@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Tik <xliff:g id="taps">%1$s</xliff:g> met <xliff:g id="fingers">%2$s</xliff:g>. Zet de vingers tegelijk neer en til ze tegelijk op, snel en zonder te schuiven.</string>
     <string name="gesture_trainer_how_taps_quick">Houd de tikken snel en op dezelfde plek: de volgende tik moet binnen <xliff:g id="gap">%1$d</xliff:g> ms na de vorige komen.</string>
     <string name="gesture_trainer_how_hold">Zet <xliff:g id="fingers">%1$s</xliff:g> tegelijk op het scherm en houd ze stil, zonder te schuiven, gedurende minstens <xliff:g id="hold">%2$d</xliff:g> ms.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Zonder ander toegewezen commando zet dit gebaar SandFly uit. In de trainer voert het niets uit.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Zonder ander toegewezen commando zet dit gebaar Karsa uit. In de trainer voert het niets uit.</string>
     <string name="gesture_trainer_how_taps_hold">Tik <xliff:g id="taps">%1$s</xliff:g> met <xliff:g id="fingers">%2$s</xliff:g> en laat bij de laatste tik de vingers stil op het scherm liggen, gedurende minstens <xliff:g id="hold">%3$d</xliff:g> ms.</string>
     <string name="gesture_trainer_how_three_finger_hand">Gebruik de duim, wijsvinger en middelvinger.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Zet de wijs- en middelvinger naast elkaar, en de duim en ringvinger een paar centimeter verderop aan weerszijden. Breng dan alle vier vingertoppen samen naar één punt.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Er wordt licht geschud. Een hogere <xliff:g id="setting">%1$s</xliff:g> detecteert lichter schudden, en kan het dragen van de telefoon als schudden detecteren.</string>
     <string name="gesture_trainer_advice_two_stroke_time">De tweede swipe begint laat. Een langere <xliff:g id="setting">%1$s</xliff:g> staat een latere tweede swipe toe, en een enkele swipe wacht dan langer voordat die wordt uitgevoerd.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> staat aan.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> staat uit: swipes met twee vingers scrollen de app, en heen en weer vegen scrollt meestal ook. Met de instelling aan voeren swipes met twee vingers SandFly-commando\'s uit in plaats van te scrollen.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> staat uit: swipes met twee vingers scrollen de app, en heen en weer vegen scrollt meestal ook. Met de instelling aan voeren swipes met twee vingers Karsa-commando\'s uit in plaats van te scrollen.</string>
     <string name="gesture_trainer_measure_first_stroke">eerste swipe <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">tweede swipe <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">heel gebaar <xliff:g id="ms">%1$d</xliff:g> ms</string>

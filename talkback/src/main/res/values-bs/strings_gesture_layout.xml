@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_gesture_layout">Raspored pokreta</string>
-    <string name="gesture_layout_sandfly">SandFly pokreti</string>
+    <string name="gesture_layout_karsa">Karsa pokreti</string>
     <string name="gesture_layout_voiceover">VoiceOver pokreti</string>
     <string name="gesture_layout_dialog_title">Odaberite pokrete</string>
-    <string name="title_pref_handle_two_finger_swipes">Obrađuj prevlačenja s dva prsta u SandFlyu</string>
+    <string name="title_pref_handle_two_finger_swipes">Obrađuj prevlačenja s dva prsta u Karsau</string>
     <string name="title_pref_shortcut_4finger_1tap_top">Dodir s 4 prsta u gornjoj polovini</string>
     <string name="title_pref_shortcut_4finger_1tap_bottom">Dodir s 4 prsta u donjoj polovini</string>
     <string name="shortcut_speak_position">Izgovaranje pozicije</string>

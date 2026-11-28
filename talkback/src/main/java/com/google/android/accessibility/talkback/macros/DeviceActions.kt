@@ -36,7 +36,7 @@ import com.google.android.accessibility.talkback.shizuku.ShizukuShell
 import kotlin.math.roundToInt
 
 /**
- * What macros and scripts do to the device outside the screen: the controls of SandFly's quick
+ * What macros and scripts do to the device outside the screen: the controls of Karsa's quick
  * settings panel, such as Wi-Fi, the flashlight, Do Not Disturb, brightness and volumes, by the
  * names scripts give them; media keys; and timers, alarms, calls, messages and the camera, through
  * the apps that handle them.
@@ -285,7 +285,7 @@ object DeviceActions {
         .apply { if (!label.isNullOrBlank()) putExtra(AlarmClock.EXTRA_MESSAGE, label) },
     )
 
-  /** Calls [number], or opens the dialler with it when SandFly may not call. */
+  /** Calls [number], or opens the dialler with it when Karsa may not call. */
   fun call(context: Context, number: String): Boolean {
     val canCall = context.checkSelfPermission(Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED
     return start(context, Intent(if (canCall) Intent.ACTION_CALL else Intent.ACTION_DIAL, Uri.fromParts("tel", number.trim(), null)))

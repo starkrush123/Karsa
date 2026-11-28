@@ -162,7 +162,7 @@
     <string name="script_builder_speech_find">Maandishi ya kubadilisha</string>
     <string name="script_builder_speech_replace_with">Badilisha kuwa</string>
     <string name="script_builder_speech_text">Maandishi</string>
-    <string name="script_builder_speech_text_help">{text} ni kile ambacho SandFly ingesema.</string>
+    <string name="script_builder_speech_text_help">{text} ni kile ambacho Karsa ingesema.</string>
     <string name="script_builder_when_app_leave">Programu inapofungwa</string>
     <string name="script_builder_when_text_change">Maandishi yanapobadilika</string>
     <string name="script_builder_when_content_change">Skrini inapobadilika</string>
@@ -182,7 +182,7 @@
     <string name="script_builder_time">Saa</string>
     <string name="script_builder_time_error">Weka saa kama 08:30</string>
     <string name="script_builder_command_defaults">Chaguomsingi inaposhirikiwa</string>
-    <string name="script_builder_command_menu">Katika Menyu ya SandFly</string>
+    <string name="script_builder_command_menu">Katika Menyu ya Karsa</string>
     <string name="script_builder_command_control">Kama kidhibiti cha kusoma</string>
     <string name="script_builder_command_gesture">Ishara</string>
     <string name="script_builder_command_keys">Vitufe</string>
@@ -219,7 +219,7 @@
         <item quantity="other">Hadi viwango %1$d</item>
     </plurals>
     <string name="script_builder_change_speech">Badilisha matamshi</string>
-    <string name="script_builder_change_speech_summary">Ondoa, badilisha au panga upya kile SandFly inachosema kwa kipengee</string>
+    <string name="script_builder_change_speech_summary">Ondoa, badilisha au panga upya kile Karsa inachosema kwa kipengee</string>
     <string name="script_builder_edits">Uhariri</string>
     <string name="script_builder_add_edit">Ongeza uhariri</string>
     <string name="script_builder_edit_remove">Ondoa maandishi</string>
@@ -272,9 +272,9 @@
     <string name="script_builder_read_place">Kipengee %1$s ndani yake</string>
     <string name="script_builder_read_text_before">Maandishi kabla yake</string>
     <string name="script_builder_read_above">Ikiwa tupu, tumia kipengee cha juu</string>
-    <string name="script_ai_build">Unda skripti ukitumia SandFly Pro</string>
-    <string name="script_ai_change">Badilisha ukitumia SandFly Pro</string>
-    <string name="script_ai_review">Imeandikwa na SandFly Pro</string>
+    <string name="script_ai_build">Unda skripti ukitumia Karsa Pro</string>
+    <string name="script_ai_change">Badilisha ukitumia Karsa Pro</string>
+    <string name="script_ai_review">Imeandikwa na Karsa Pro</string>
     <string name="script_ai_held">Hairuhusiwi hadi ikubaliwe: %1$s</string>
     <string name="script_ai_accept">Kubali</string>
     <string name="script_ai_ask_changes">Omba mabadiliko</string>

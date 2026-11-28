@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_gesture_layout">ਇਸ਼ਾਰਿਆਂ ਦਾ ਖਾਕਾ</string>
-    <string name="gesture_layout_sandfly">SandFly ਇਸ਼ਾਰੇ</string>
+    <string name="gesture_layout_karsa">Karsa ਇਸ਼ਾਰੇ</string>
     <string name="gesture_layout_voiceover">VoiceOver ਇਸ਼ਾਰੇ</string>
     <string name="gesture_layout_dialog_title">ਇਸ਼ਾਰੇ ਚੁਣੋ</string>
-    <string name="title_pref_handle_two_finger_swipes">2 ਉਂਗਲਾਂ ਵਾਲੇ ਸਵਾਈਪ SandFly ਵਿੱਚ ਸੰਭਾਲੋ</string>
+    <string name="title_pref_handle_two_finger_swipes">2 ਉਂਗਲਾਂ ਵਾਲੇ ਸਵਾਈਪ Karsa ਵਿੱਚ ਸੰਭਾਲੋ</string>
     <string name="title_pref_shortcut_4finger_1tap_top">ਉੱਪਰਲੇ ਅੱਧ ’ਤੇ 4 ਉਂਗਲਾਂ ਨਾਲ ਟੈਪ ਕਰੋ</string>
     <string name="title_pref_shortcut_4finger_1tap_bottom">ਹੇਠਲੇ ਅੱਧ ’ਤੇ 4 ਉਂਗਲਾਂ ਨਾਲ ਟੈਪ ਕਰੋ</string>
     <string name="shortcut_speak_position">ਸਥਿਤੀ ਬੋਲੋ</string>

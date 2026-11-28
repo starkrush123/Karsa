@@ -504,7 +504,7 @@ class ThemeSoundsFragment : TalkbackBaseFragment() {
     }
   }
 
-  /** SandFly's settings, where the sound folder is kept for every theme and draft. */
+  /** Karsa's settings, where the sound folder is kept for every theme and draft. */
   private fun settings(): SharedPreferences =
     SharedPreferencesUtils.getSharedPreferences(requireContext())
 

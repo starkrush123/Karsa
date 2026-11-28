@@ -6,7 +6,7 @@
     <string name="new_features_0_8_0_commands_title">Opdragte en instellings</string>
     <string name="new_features_0_8_0_speech_title">Klank, spraak en herkenning</string>
     <string name="new_features_0_8_0_gesture_trainer_heading">Gebaarafrigter</string>
-    <string name="new_features_0_8_0_gesture_trainer">Die gebaarafrigter meet jou gebare teen die grense wat SandFly gebruik en noem die instellings wat jy moet verander. Gaan na Instellings, Hulp en terugvoer, Gebaarafrigter, kies \'n groep en maak elke gebaar 3 keer. Dit vereis Android 13 of later.</string>
+    <string name="new_features_0_8_0_gesture_trainer">Die gebaarafrigter meet jou gebare teen die grense wat Karsa gebruik en noem die instellings wat jy moet verander. Gaan na Instellings, Hulp en terugvoer, Gebaarafrigter, kies \'n groep en maak elke gebaar 3 keer. Dit vereis Android 13 of later.</string>
     <string name="new_features_0_8_0_taps_heading">Tripeltik en Tik 4 keer</string>
     <string name="new_features_0_8_0_taps">Tikke met een vinger enige plek op die skerm. Gaan na Instellings, Gebare, 1 vinger. Hulle het by verstek geen opdrag nie en vereis Android 13 of later.</string>
     <string name="new_features_0_8_0_hold_touch_heading">Hou \'n aanraking op die item met fokus</string>
@@ -14,15 +14,15 @@
     <string name="new_features_0_8_0_blackberry_heading">BlackBerry-modus</string>
     <string name="new_features_0_8_0_blackberry">Gebare, sleutels en klanke soortgelyk aan dié van die BlackBerry 10-skermleser. Gaan na Instellings, Instellingsprofiele, BlackBerry-modus, of gebruik die opdrag Skakel BlackBerry-modus aan of af.</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">Sleutelbordoefening</string>
-    <string name="new_features_0_8_0_keyboard_practice">SandFly sê elke sleutel wat jy druk en die opdrag wat dit uitvoer, sonder om dit uit te voer. Gaan na Instellings, Hulp en terugvoer, Sleutelbordoefening, of druk SandFly-sleutel + K in die VoiceOver-sleutelkaart. Druk die sleutels weer, Terug of Escape om te stop.</string>
+    <string name="new_features_0_8_0_keyboard_practice">Karsa sê elke sleutel wat jy druk en die opdrag wat dit uitvoer, sonder om dit uit te voer. Gaan na Instellings, Hulp en terugvoer, Sleutelbordoefening, of druk Karsa-sleutel + K in die VoiceOver-sleutelkaart. Druk die sleutels weer, Terug of Escape om te stop.</string>
     <string name="new_features_0_8_0_suggestions_heading">Outokorrigeer en Woordvoorstelle</string>
-    <string name="new_features_0_8_0_suggestions">Die SandFly-sleutelbord kan verkeerd gespelde woorde regmaak en voorstelle lys vir die woord wat jy tik. Pyltjie op en Pyltjie af beweeg deur die voorstelle, en Enter tik een. Gaan na Instellings, Tik, Fisieke sleutelbord. Albei is by verstek af.</string>
+    <string name="new_features_0_8_0_suggestions">Die Karsa-sleutelbord kan verkeerd gespelde woorde regmaak en voorstelle lys vir die woord wat jy tik. Pyltjie op en Pyltjie af beweeg deur die voorstelle, en Enter tik een. Gaan na Instellings, Tik, Fisieke sleutelbord. Albei is by verstek af.</string>
     <string name="new_features_0_8_0_password_heading">Sê wagwoordkarakters</string>
-    <string name="new_features_0_8_0_password">Met die SandFly-sleutelbord sê SandFly die karakters wat in \'n wagwoordveld getik word. Gaan na Instellings, Tik, Fisieke sleutelbord, Sê wagwoordkarakters. Spel die wagwoordveld, in Instellings, Opdragte, Teksredigering, spel die veld.</string>
+    <string name="new_features_0_8_0_password">Met die Karsa-sleutelbord sê Karsa die karakters wat in \'n wagwoordveld getik word. Gaan na Instellings, Tik, Fisieke sleutelbord, Sê wagwoordkarakters. Spel die wagwoordveld, in Instellings, Opdragte, Teksredigering, spel die veld.</string>
     <string name="new_features_0_8_0_send_key_heading">Stuursleutel</string>
     <string name="new_features_0_8_0_send_key">Op \'n sleutelbordfoon druk die Stuursleutel die Stuur-knoppie in boodskapprogramme.</string>
     <string name="new_features_0_8_0_browse_mode_heading">Vinnige soek en blaaimodus</string>
-    <string name="new_features_0_8_0_browse_mode">In blaaimodus beweeg die sleutel vir vinnige soek saam met \'n letter na die volgende item wat met daardie letter begin. Gaan na Instellings, Kortpadsleutels, Vinnige soek. Die Sleutelbordfoon-enkelsleutel-sleutelkaart het blaaimodus: druk die SandFly-sleutel twee keer.</string>
+    <string name="new_features_0_8_0_browse_mode">In blaaimodus beweeg die sleutel vir vinnige soek saam met \'n letter na die volgende item wat met daardie letter begin. Gaan na Instellings, Kortpadsleutels, Vinnige soek. Die Sleutelbordfoon-enkelsleutel-sleutelkaart het blaaimodus: druk die Karsa-sleutel twee keer.</string>
     <string name="new_features_0_8_0_braille_heading">Braille</string>
     <string name="new_features_0_8_0_braille">Nuwe brailletabelle: Indonesies en Unicode-braille. Gaan na Instellings, Braille, Braille-sleutelbord, Tale, Voeg ’n taal by. Hou die sleutelbord oop ná stuur en Keer terug na die vorige sleutelbord is in Instellings, Braille, Braille-sleutelbord.</string>
     <string name="new_features_0_8_0_voice_editing_heading">Begin stemredigering</string>
@@ -38,7 +38,7 @@
     <string name="new_features_0_8_0_tiles_heading">App-teëls en Stelselteëls</string>
     <string name="new_features_0_8_0_tiles">Opdragkategorieë wat kitsinstellingsteëls aktiveer. Gaan na Instellings, Opdragte.</string>
     <string name="new_features_0_8_0_search_commands_heading">Soek opdragte</string>
-    <string name="new_features_0_8_0_search_commands">Die soekveld bo-aan Instellings, Opdragte lys die opdragte wat ooreenstem met die woorde wat jy tik. Die skerm van elke opdrag het Voer gebaar uit, Voer opdrag uit en Voeg by SandFly-kieslys.</string>
+    <string name="new_features_0_8_0_search_commands">Die soekveld bo-aan Instellings, Opdragte lys die opdragte wat ooreenstem met die woorde wat jy tik. Die skerm van elke opdrag het Voer gebaar uit, Voer opdrag uit en Voeg by Karsa-kieslys.</string>
     <string name="new_features_0_8_0_help_heading">Hulp</string>
     <string name="new_features_0_8_0_help">Hulp, in die appbalk van instellingskerms, maak die afdeling van die gebruikersgids oor die skerm oop.</string>
     <string name="new_features_0_8_0_script_code_heading">Skripkode</string>

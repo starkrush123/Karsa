@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_scripts">Skripts</string>
-    <string name="summary_pref_scripts">Ändern, wie SandFly in Apps funktioniert</string>
+    <string name="summary_pref_scripts">Ändern, wie Karsa in Apps funktioniert</string>
     <string name="script_import">Skript importieren</string>
-    <string name="script_install_label">SandFly-Skript installieren</string>
+    <string name="script_install_label">Karsa-Skript installieren</string>
     <string name="script_import_nothing">Es gibt keine Skriptdatei zum Installieren.</string>
     <string name="script_import_cannot_open">Die Datei konnte nicht geöffnet werden.</string>
     <string name="script_import_repository">Dieser Link führt zu einem ganzen Repository. Öffne das gewünschte Skript und teile dann dessen Link.</string>
@@ -27,13 +27,13 @@
     <string name="script_author">Von <xliff:g id="author">%1$s</xliff:g></string>
     <string name="script_install_title"><xliff:g id="name">%1$s</xliff:g> installieren?</string>
     <string name="script_install_can">Das Skript kann:</string>
-    <string name="script_signed">Von SandFly signiert.</string>
-    <string name="script_signature_changed">Die SandFly-Signatur stimmt nicht: nach dem Signieren geändert oder nicht von SandFly signiert.</string>
-    <string name="script_unsigned">Nicht von SandFly signiert.</string>
+    <string name="script_signed">Von Karsa signiert.</string>
+    <string name="script_signature_changed">Die Karsa-Signatur stimmt nicht: nach dem Signieren geändert oder nicht von Karsa signiert.</string>
+    <string name="script_unsigned">Nicht von Karsa signiert.</string>
     <string name="script_from_file">Aus einer Datei.</string>
     <string name="script_from_link">Von <xliff:g id="link">%1$s</xliff:g>.</string>
     <string name="script_from_source">Aus der Skriptquelle <xliff:g id="source">%1$s</xliff:g>.</string>
-    <string name="script_from_sandfly">In SandFly enthalten.</string>
+    <string name="script_from_karsa">In Karsa enthalten.</string>
     <string name="script_install_no_permissions">Keine Berechtigungen erforderlich.</string>
     <string name="script_install_button">Installieren</string>
     <string name="script_update_title"><xliff:g id="name">%1$s</xliff:g> auf <xliff:g id="version">%2$s</xliff:g> aktualisieren?</string>
@@ -47,15 +47,15 @@
     <string name="script_permission_sensitive"><xliff:g id="permission">%1$s</xliff:g>. Nur für vertrauenswürdige Skripts zulassen.</string>
     <string name="script_permission_screen">Bildschirm lesen</string>
     <string name="script_permission_actions">Klicken, scrollen, tippen und Fokus verschieben</string>
-    <string name="script_permission_speech">Sprachausgabe von SandFly lesen und ändern</string>
+    <string name="script_permission_speech">Sprachausgabe von Karsa lesen und ändern</string>
     <string name="script_permission_passwords">Passwortfelder lesen</string>
-    <string name="script_permission_input">Touch-Gesten, Tasten, Menüpunkte und Vorleseoptionen hinzufügen und SandFly-Befehle ausführen</string>
+    <string name="script_permission_input">Touch-Gesten, Tasten, Menüpunkte und Vorleseoptionen hinzufügen und Karsa-Befehle ausführen</string>
     <string name="script_permission_network">Internet verwenden</string>
     <string name="script_permission_clipboard">Zwischenablage lesen und ändern</string>
     <string name="script_permission_notifications">Vorgelesene Benachrichtigungen lesen und ändern</string>
     <string name="script_permission_events">Alle Aktivitäten in jeder App sehen, einschließlich Eingaben</string>
     <string name="script_permission_dialogs">Dialogfelder über jeder App anzeigen</string>
-    <string name="script_permission_java">Java-Code mit allen Zugriffsrechten von SandFly in jeder App ausführen</string>
+    <string name="script_permission_java">Java-Code mit allen Zugriffsrechten von Karsa in jeder App ausführen</string>
     <string name="script_dialog_title"><xliff:g id="script">%1$s</xliff:g>: <xliff:g id="title">%2$s</xliff:g></string>
     <string name="script_enabled">Aktivieren</string>
     <string name="script_permissions_title">Berechtigungen</string>
@@ -70,7 +70,7 @@
     <string name="script_move_down">Später ausführen</string>
     <string name="script_order_summary">Reihenfolge für Skripts, die dieselbe Sprachausgabe ändern. App-Skripts werden zuerst ausgeführt.</string>
     <string name="script_log">Protokoll</string>
-    <string name="script_log_summary">Ausgaben und Fehler seit dem Start von SandFly</string>
+    <string name="script_log_summary">Ausgaben und Fehler seit dem Start von Karsa</string>
     <string name="script_clear_storage">Gespeicherte Daten löschen</string>
     <string name="script_storage_cleared">Gespeicherte Daten gelöscht</string>
     <string name="script_remove">Entfernen</string>
@@ -82,9 +82,9 @@
     <string name="script_log_copy">Protokoll kopieren</string>
     <string name="script_log_copied">Protokoll kopiert</string>
     <string name="script_log_entry"><xliff:g id="time">%1$s</xliff:g>, <xliff:g id="level">%2$s</xliff:g></string>
-    <string name="script_api_too_old">Erfordert Skript-API <xliff:g id="needed">%1$d</xliff:g> oder höher. Diese SandFly-Version hat <xliff:g id="current">%2$d</xliff:g>, daher funktionieren manche Teile eventuell nicht.</string>
-    <string name="script_api_untested">Getestet bis Skript-API <xliff:g id="tested">%1$d</xliff:g>. Diese SandFly-Version hat <xliff:g id="current">%2$d</xliff:g>, daher funktioniert das Skript eventuell nicht wie erwartet.</string>
-    <string name="script_state_incompatible">Funktioniert eventuell nicht mit dieser SandFly-Version</string>
+    <string name="script_api_too_old">Erfordert Skript-API <xliff:g id="needed">%1$d</xliff:g> oder höher. Diese Karsa-Version hat <xliff:g id="current">%2$d</xliff:g>, daher funktionieren manche Teile eventuell nicht.</string>
+    <string name="script_api_untested">Getestet bis Skript-API <xliff:g id="tested">%1$d</xliff:g>. Diese Karsa-Version hat <xliff:g id="current">%2$d</xliff:g>, daher funktioniert das Skript eventuell nicht wie erwartet.</string>
+    <string name="script_state_incompatible">Funktioniert eventuell nicht mit dieser Karsa-Version</string>
     <string name="script_api_range">Skript-API <xliff:g id="min">%1$d</xliff:g> bis <xliff:g id="tested">%2$d</xliff:g></string>
     <string name="script_compatibility_title">Kompatibilität</string>
     <string name="script_install_anyway">Trotzdem installieren</string>
@@ -103,13 +103,13 @@
     <string name="summary_copy_screen_tree_menu">Alle Elemente auf dem Bildschirm als Text kopieren, zum Schreiben von Skripts</string>
     <string name="script_inspect_clip_label">Elementdetails</string>
     <string name="summary_inspect_item_menu">Details des zuletzt fokussierten Elements anzeigen, zum Schreiben von Skripts und Makros</string>
-    <string name="script_keys_backtalk_modifier">SandFly-Modifikatortaste</string>
+    <string name="script_keys_backtalk_modifier">Karsa-Modifikatortaste</string>
     <string name="script_keys_then"><xliff:g id="first">%1$s</xliff:g>, dann <xliff:g id="second">%2$s</xliff:g></string>
     <string name="script_commands_category">Befehle</string>
-    <string name="script_commands_summary">Touch-Gesten und Tasten eines laufenden Skripts haben Vorrang vor denen von SandFly. Deaktiviere eine Zuweisung, um die von SandFly zu behalten.</string>
+    <string name="script_commands_summary">Touch-Gesten und Tasten eines laufenden Skripts haben Vorrang vor denen von Karsa. Deaktiviere eine Zuweisung, um die von Karsa zu behalten.</string>
     <string name="script_binding_gesture">Geste: <xliff:g id="gesture">%1$s</xliff:g></string>
     <string name="script_binding_keys">Tasten: <xliff:g id="keys">%1$s</xliff:g></string>
-    <string name="script_binding_menu">SandFly-Menü</string>
+    <string name="script_binding_menu">Karsa-Menü</string>
     <string name="script_binding_control">Vorleseoptionen</string>
     <string name="script_binding_none">Keine</string>
     <string name="script_binding_turn_on">Aktivieren</string>
@@ -117,7 +117,7 @@
     <string name="script_binding_restore">Standardeinstellungen wiederherstellen</string>
     <string name="script_binding_restored">Standardeinstellungen wiederhergestellt</string>
     <string name="script_binding_perform">Geste ausführen oder Tasten drücken</string>
-    <string name="script_binding_perform_summary">Die nächste Geste oder die nächsten mit der SandFly-Modifikatortaste gedrückten Tasten zuweisen</string>
+    <string name="script_binding_perform_summary">Die nächste Geste oder die nächsten mit der Karsa-Modifikatortaste gedrückten Tasten zuweisen</string>
     <string name="script_binding_perform_message">Führe die Geste aus oder drücke die Tasten.</string>
     <string name="script_binding_assign_title"><xliff:g id="binding">%1$s</xliff:g> dem Befehl „<xliff:g id="command">%2$s</xliff:g>“ zuweisen?</string>
     <string name="script_binding_assign">Zuweisen</string>
@@ -168,7 +168,7 @@
     <string name="item_details_script">Details für Skripts</string>
     <string name="item_details_app">App</string>
     <string name="script_permission_system">Zurück oder zum Startbildschirm gehen, Benachrichtigungen öffnen, Apps auflisten und öffnen, Einstellungen und Links öffnen, Intents an Apps senden, Lautstärke, Klingeltonmodus und Geräteeinstellungen wie Wi-Fi und die Taschenlampe ändern, Medien steuern, Timer und Wecker stellen sowie Anrufe und Nachrichten starten</string>
-    <string name="script_from_code">In SandFly eingegeben.</string>
+    <string name="script_from_code">In Karsa eingegeben.</string>
     <string name="script_code_view">Code anzeigen</string>
     <string name="script_code_edit">Code bearbeiten</string>
     <string name="script_code_new">Neues Skript aus Code</string>

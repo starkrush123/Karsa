@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">Mga hakbang para maulit ang problema</string>
     <string name="title_pref_problem_report_email">Email para sa mga tugon</string>
     <string name="title_pref_problem_report_device">Isama ang impormasyon ng device</string>
-    <string name="title_pref_problem_report_log">Isama ang SandFly log</string>
+    <string name="title_pref_problem_report_log">Isama ang Karsa log</string>
     <string name="summary_pref_problem_report_log">Maaaring naglalaman ng text mula sa screen</string>
     <string name="title_pref_problem_report_send">Ipadala</string>
     <string name="summary_pref_problem_report_sending">Nagpapadala</string>

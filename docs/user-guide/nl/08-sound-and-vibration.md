@@ -1,6 +1,6 @@
 ## Geluid, trilling en audio-uitvoer {#sound}
 
-SandFly speelt een geluid en een trilling af voor acties en gebeurtenissen, zoals focus verplaatsen, een item activeren, scrollen en een venster openen. **Geluid en trillen** in de instellingen van SandFly zet geluiden en trillingen aan en uit, bepaalt hun volume en sterkte, en bevat geluidsthema's en bedieningsgeluiden. **Audio-uitvoer** bepaalt waar spraak en geluiden worden afgespeeld, op welk volume, en wat er gebeurt met andere audio en met gesprekken terwijl SandFly aan staat.
+Karsa speelt een geluid en een trilling af voor acties en gebeurtenissen, zoals focus verplaatsen, een item activeren, scrollen en een venster openen. **Geluid en trillen** in de instellingen van Karsa zet geluiden en trillingen aan en uit, bepaalt hun volume en sterkte, en bevat geluidsthema's en bedieningsgeluiden. **Audio-uitvoer** bepaalt waar spraak en geluiden worden afgespeeld, op welk volume, en wat er gebeurt met andere audio en met gesprekken terwijl Karsa aan staat.
 
 Voor de spraakengine, stemmen, spreeksnelheid, spraakvolume en de stemeffecten, zie [](#speech). Voor de volumetoetsen en **Feedback bij volumewijziging**, zie [](#buttons).
 
@@ -8,7 +8,7 @@ Voor de spraakengine, stemmen, spreeksnelheid, spraakvolume en de stemeffecten, 
 
 De groep **Geluiden** van **Geluid en trillen** heeft deze instellingen:
 
-- **Geluidsfeedback**: speelt de SandFly-geluiden af. Standaard aan. Met dit uit, spelen trillingen nog steeds.
+- **Geluidsfeedback**: speelt de Karsa-geluiden af. Standaard aan. Met dit uit, spelen trillingen nog steeds.
 - **Volume geluidsfeedback**: het volume van de geluiden, van 5 tot 100 procent in stappen van 5. De standaardwaarde is 50 procent.
 - **Geluidsthema's**: opent de geïnstalleerde geluidsthema's, bedieningsgeluiden en 3D-audio. Zie [](#sound-themes).
 - **Geluid voor Acties beschikbaar**: wanneer het geluid **Acties beschikbaar** speelt: **Uit**, **Als het item focus krijgt**, de standaardwaarde, of **Nadat het item is uitgesproken**. Zie [](#sound-actions-available).
@@ -21,9 +21,9 @@ Om een los geluid uit te zetten en de rest te houden, zie [](#sound-individual).
 
 De groep **Trillen** van **Geluid en trillen** heeft deze instellingen. Op apparaten zonder trilmotor wordt de groep niet getoond.
 
-- **Trilfeedback**: speelt de SandFly-trillingen af. Standaard aan. Met dit uit, spelen geluiden nog steeds.
+- **Trilfeedback**: speelt de Karsa-trillingen af. Standaard aan. Met dit uit, spelen geluiden nog steeds.
 - **Trillingssterkte**: hoe sterk trillingen zijn, van 5 tot 200 procent. De standaardwaarde is 100 procent. De instelling wordt alleen getoond op apparaten waarvan de trilmotor de sterkte kan variëren.
-- **Type trilling**: hoe trillingen worden afgespeeld. De lijst toont alleen de typen die de trilmotor kan afspelen, en de instelling is verborgen wanneer er maar één type beschikbaar is. Tot je een type kiest, gebruikt SandFly het eerste in de lijst.
+- **Type trilling**: hoe trillingen worden afgespeeld. De lijst toont alleen de typen die de trilmotor kan afspelen, en de instelling is verborgen wanneer er maar één type beschikbaar is. Tot je een type kiest, gebruikt Karsa het eerste in de lijst.
   - **Haptische effecten**: samengestelde effecten zoals klikken en tikken, op Android 11 en later met een trilmotor die ze ondersteunt.
   - **Pulsen**: trillingen met wisselende sterkte, op trilmotoren die hun sterkte kunnen variëren.
   - **Aan en uit**: de trilmotor gaat aan en uit op volle sterkte. Elke trilmotor kan dit type afspelen.
@@ -54,7 +54,6 @@ De geluiden, bij de namen die worden getoond in **Afzonderlijke geluiden en tril
 | **Randgebaar onderaan**, **Randgebaar midden** en **Randgebaar bovenaan** | De fasen van een randgebaar. Niet op horloges. |
 | **Invoegpunt verplaatst** | Verplaatsen per teken, woord, regel of alinea verplaatst de cursor in een tekstveld dat je bewerkt. |
 | **Naar volgende rij** en **Naar vorige rij** | Een swipe verplaatst focus naar een item op een rij onder of boven de huidige. |
-| **Agenttaak gestart**, **Agenttaak voltooid**, **Vraag van agent**, **Agent gestopt bij gevoelige actie** en **Agenttaak mislukt** | De SandFly Pro-agent. Alleen in builds met SandFly Pro. Zie [](#pro). |
 | **Spelfout** | Een verkeerd gespeld woord. |
 | **Link** | Een link in tekst. |
 | **Opgemaakte tekst** | Opgemaakte tekst, zoals vet. |
@@ -65,7 +64,7 @@ De geluiden, bij de namen die worden getoond in **Afzonderlijke geluiden en tril
 | **AI-model op het apparaat wordt geladen** | Het AI-model op het apparaat wordt geladen. |
 | **Browsemodus aan** en **Browsemodus uit** | Browsemodus gaat aan of uit. Zie [](#web). |
 | **Toetsenbord geopend** en **Toetsenbord gesloten** | Een schermtoetsenbord opent of sluit. |
-| **SandFly-melding** | SandFly plaatst een melding op een meldingskanaal zonder geluid. |
+| **Karsa-melding** | Karsa plaatst een melding op een meldingskanaal zonder geluid. |
 | **Volledig opgeladen** | De batterij is volledig opgeladen, met **Volledig opgeladen batterij melden** aan. Zie [](#verbosity-announcements). |
 | **Cirkelmenu** | De items van het cirkelmenu, acht noten. |
 | **Brailleleesregel verbonden**, **Brailleleesregel losgekoppeld**, **Braille-opdracht mislukt**, **Automatisch braille scrollen aan**, **Automatisch braille scrollen uit** en **Brailletoetsenbord gekalibreerd** | Brailleleesregels en het brailletoetsenbord. Zie [](#braille). |
@@ -73,7 +72,7 @@ De geluiden, bij de namen die worden getoond in **Afzonderlijke geluiden en tril
 
 #### Navigatiegeluiden {#sound-navigation-sounds}
 
-SandFly speelt geen geluid wanneer een gebaar begint of eindigt. Deze geluiden geven in plaats daarvan feedback tijdens navigatie:
+Karsa speelt geen geluid wanneer een gebaar begint of eindigt. Deze geluiden geven in plaats daarvan feedback tijdens navigatie:
 
 - **Volgende leesinstelling** en **Vorige leesinstelling** spelen wanneer je met een gebaar, het cirkelmenu, een sneltoets of het brailletoetsenbord een andere leesinstelling kiest.
 - De randgebaargeluiden spelen wanneer een vinger een rand aanraakt waar een randgebaar begint (**Randgebaar onderaan**, een lage tik), wanneer het gebaar zijn eerste fase bereikt (**Randgebaar midden**), en wanneer het de tweede fase bereikt (**Randgebaar bovenaan**). Teruggleiden speelt het geluid van de fase waar de vinger naar teruggaat. Het optillen van de vinger speelt niets. Voor randgebaren, zie [](#gestures).
@@ -81,7 +80,7 @@ SandFly speelt geen geluid wanneer een gebaar begint of eindigt. Deze geluiden g
 
 #### Geluid voor Acties beschikbaar {#sound-actions-available}
 
-Het geluid **Acties beschikbaar** speelt voor een item met acties van de app naast de standaardacties, zoals Beantwoorden en Doorsturen bij een chatbericht in een berichten-app. Activeren, lang indrukken, scrollen, uitvouwen en andere standaardacties tellen niet mee, dus een gewone knop speelt geen geluid **Acties beschikbaar**. Toetsen van schermtoetsenborden tellen ook niet mee. De acties staan in de leesinstelling **Acties** en in het SandFly-menu.
+Het geluid **Acties beschikbaar** speelt voor een item met acties van de app naast de standaardacties, zoals Beantwoorden en Doorsturen bij een chatbericht in een berichten-app. Activeren, lang indrukken, scrollen, uitvouwen en andere standaardacties tellen niet mee, dus een gewone knop speelt geen geluid **Acties beschikbaar**. Toetsen van schermtoetsenborden tellen ook niet mee. De acties staan in de leesinstelling **Acties** en in het Karsa-menu.
 
 Het geluid heeft geen ingebouwde trilling; een geluidsthema kan het er een geven.
 
@@ -91,11 +90,11 @@ Het geluid heeft geen ingebouwde trilling; een geluidsthema kan het er een geven
 - **Als het item focus krijgt**: na het focusgeluid. De standaardwaarde. Een trilling die het thema het geluid geeft, speelt in plaats van de focustrilling.
 - **Nadat het item is uitgesproken**: zodra de beschrijving van het item tot het einde is uitgesproken. Als je eerder verder gaat, speelt het niet.
 
-Om SandFly "Acties beschikbaar" te laten zeggen na zulke items, zie [](#verbosity-items).
+Om Karsa "Acties beschikbaar" te laten zeggen na zulke items, zie [](#verbosity-items).
 
 #### Tikjes tijdens scrollen {#sound-scroll-ticks}
 
-Terwijl je met twee vingers een lijst scrolt, speelt SandFly een licht tikje voor elk item dat voorbijscrolt, zodat een trage sleepbeweging langzaam tikt en een snelle sleepbeweging snel tikt. In lijsten die hun items niet doorgeven, speelt een tikje voor elke 48 dp scrollen. Het eerste tikje speelt zodra de sleepbeweging de app bereikt. Het scrollgeluid speelt met de tikjes, hoogstens elke 250 ms, en zijn toonhoogte stijgt van de top van de lijst naar de onderkant. Scrolls die SandFly zelf maakt, spelen alleen het scrollgeluid.
+Terwijl je met twee vingers een lijst scrolt, speelt Karsa een licht tikje voor elk item dat voorbijscrolt, zodat een trage sleepbeweging langzaam tikt en een snelle sleepbeweging snel tikt. In lijsten die hun items niet doorgeven, speelt een tikje voor elke 48 dp scrollen. Het eerste tikje speelt zodra de sleepbeweging de app bereikt. Het scrollgeluid speelt met de tikjes, hoogstens elke 250 ms, en zijn toonhoogte stijgt van de top van de lijst naar de onderkant. Scrolls die Karsa zelf maakt, spelen alleen het scrollgeluid.
 
 ### Zet losse geluiden en trillingen uit {#sound-individual}
 
@@ -113,7 +112,7 @@ De lijst **Trillingen** heeft ook schakelaars voor trillingen zonder geluid: **M
 
 ### Geluidsthema's {#sound-themes}
 
-Een geluidsthema is een set geluiden en trillingen die de ingebouwde vervangen. Elk thema heeft ook eigen instellingen voor **Geluiden en trillingen van bedieningselementen**, **3D-audio** en **Toch het type bedieningselement uitspreken**. De ingebouwde geluiden zijn het thema **SandFly**, dat niet kan worden verwijderd.
+Een geluidsthema is een set geluiden en trillingen die de ingebouwde vervangen. Elk thema heeft ook eigen instellingen voor **Geluiden en trillingen van bedieningselementen**, **3D-audio** en **Toch het type bedieningselement uitspreken**. De ingebouwde geluiden zijn het thema **Karsa**, dat niet kan worden verwijderd.
 
 **Geluid en trillen** > **Geluidsthema's** heeft deze delen:
 
@@ -128,10 +127,10 @@ Een themabestand is een ZIP-bestand. Om een thema te installeren, gebruik je een
 
 - **Uit een bestand**: kies een themabestand met de systeembestandskiezer.
 - **Van een koppeling**: voer een koppeling naar een themabestand in of plak deze, of naar een GitHub-repository met een thema erin, en kies **Installeren**. Koppelingen moeten beginnen met `https`.
-- **Van een bron**: een lijst van repositories op GitHub, GitLab, Codeberg, Gitea of Bitbucket. Kies **Bron toevoegen** en voer het adres van een repository in, zoals `github.com/owner/repository`. Kies een bron om zijn themabestanden te tonen, en kies een themabestand om het te installeren. De lijst begint met de SandFly-themarepository. **Bron verwijderen** verwijdert een bron uit de lijst; thema's die daaruit zijn geïnstalleerd, blijven geïnstalleerd.
-- Open een themabestand met SandFly vanuit een bestandsbeheerder of de downloads van een browser, of deel een themabestand of koppeling met SandFly vanuit een andere app, en kies **Geluidsthema installeren**.
+- **Van een bron**: een lijst van repositories op GitHub, GitLab, Codeberg, Gitea of Bitbucket. Kies **Bron toevoegen** en voer het adres van een repository in, zoals `github.com/owner/repository`. Kies een bron om zijn themabestanden te tonen, en kies een themabestand om het te installeren. De lijst begint met de Karsa-themarepository. **Bron verwijderen** verwijdert een bron uit de lijst; thema's die daaruit zijn geïnstalleerd, blijven geïnstalleerd.
+- Open een themabestand met Karsa vanuit een bestandsbeheerder of de downloads van een browser, of deel een themabestand of koppeling met Karsa vanuit een andere app, en kies **Geluidsthema installeren**.
 
-Voordat het wordt geïnstalleerd, toont SandFly de auteur, de beschrijving, het aantal geluiden en trillingen, de licentie en bestanden die zijn weggelaten. Kies **Installeren en gebruiken** om het thema te installeren en te gebruiken, of **Installeren** om het te installeren en het huidige thema te houden. Een thema met dezelfde naam als een geïnstalleerd thema vervangt dit.
+Voordat het wordt geïnstalleerd, toont Karsa de auteur, de beschrijving, het aantal geluiden en trillingen, de licentie en bestanden die zijn weggelaten. Kies **Installeren en gebruiken** om het thema te installeren en te gebruiken, of **Installeren** om het te installeren en het huidige thema te houden. Een thema met dezelfde naam als een geïnstalleerd thema vervangt dit.
 
 Opmerking: Horloges hebben geen bestandskiezer. Installeer thema's op een horloge via een koppeling. **Van een bron** is alleen beschikbaar op telefoons.
 
@@ -143,11 +142,11 @@ Opmerking: Horloges hebben geen bestandskiezer. Installeer thema's op een horlog
    - **Dit thema gebruiken**: wisselt naar het thema, met zijn eigen instellingen voor bedieningsgeluiden.
    - **Over dit thema**: toont de auteur, de beschrijving, het aantal geluiden en trillingen, de licentie en de website.
    - **Opslaan als themabestand**: slaat het thema op als een ZIP-bestand dat je kunt delen.
-   - **Verwijderen**: verwijdert het thema. Niet beschikbaar voor het thema **SandFly**.
+   - **Verwijderen**: verwijdert het thema. Niet beschikbaar voor het thema **Karsa**.
 
 #### Vervang losse geluiden {#sound-themes-replace}
 
-Je kunt elk geluid van het thema dat in gebruik is vervangen door een geluidsbestand. Om geluiden te vervangen zonder een thema te installeren, gebruik je het thema **SandFly**.
+Je kunt elk geluid van het thema dat in gebruik is vervangen door een geluidsbestand. Om geluiden te vervangen zonder een thema te installeren, gebruik je het thema **Karsa**.
 
 1. Ga naar **Geluid en trillen** > **Geluidsthema's**.
 2. Kies onder de instellingen van het thema dat in gebruik is **Geluiden**.
@@ -158,9 +157,9 @@ Je kunt elk geluid van het thema dat in gebruik is vervangen door een geluidsbes
    - **Andere map**: opent de mapkiezer om een andere map te kiezen voor **Kiezen uit map**. Getoond nadat een map is gekozen.
    - **Beluisteren**: speelt het geluid af.
    - **Geen geluid**: speelt geen geluid af voor de gebeurtenis.
-   - **Geluid van SandFly gebruiken**: gaat terug naar het ingebouwde geluid.
+   - **Geluid van Karsa gebruiken**: gaat terug naar het ingebouwde geluid.
 
-De samenvatting van elk geluid toont **Geluid van SandFly**, **Themageluid** of **Geen geluid**. Dezelfde acties staan in het actiemenu van elk geluid, als **Beluisteren**, **Instellen op geen geluid**, **Geluid van SandFly gebruiken** en **Een geluidsbestand kiezen**. **De geluiden van SandFly voor alles gebruiken** verwijdert elk geluid van het thema en gebruikt de ingebouwde geluiden.
+De samenvatting van elk geluid toont **Geluid van Karsa**, **Themageluid** of **Geen geluid**. Dezelfde acties staan in het actiemenu van elk geluid, als **Beluisteren**, **Instellen op geen geluid**, **Geluid van Karsa gebruiken** en **Een geluidsbestand kiezen**. **De geluiden van Karsa voor alles gebruiken** verwijdert elk geluid van het thema en gebruikt de ingebouwde geluiden.
 
 De geluidslijst heeft ook geluiden die **Afzonderlijke geluiden en trillingen** niet heeft: **Volumewijziging**, dat speelt voor elke volumestap wanneer **Feedback bij volumewijziging** is ingesteld op een toon (zie [](#buttons)), en de typegeluiden van het brailletoetsenbord, die spelen met **Typegeluiden** aan in de instellingen van het brailletoetsenbord (zie [](#braille)).
 
@@ -174,7 +173,7 @@ De lijst toont eerst submappen, dan geluidsbestanden, elk gesorteerd op naam. Pe
 - Kies een bestand om het voor het geluid te gebruiken.
 - Kies een submap om de inhoud te tonen. **Bovenliggende map** of Terug gaat terug naar de map erboven.
 
-Als de map is verwijderd of SandFly de map niet meer kan lezen, opent de mapkiezer opnieuw.
+Als de map is verwijderd of Karsa de map niet meer kan lezen, opent de mapkiezer opnieuw.
 
 #### Maak een geluidsthema {#sound-themes-create}
 
@@ -196,11 +195,11 @@ Een themabestand is een ZIP-bestand met een `theme.json`-bestand en de geluidsbe
 - `theme.json` kan de naam, auteur, beschrijving, licentie en website van het thema instellen, zijn instellingen voor bedieningsgeluiden, geluiden die op geen geluid zijn gezet, en trillingen. Een trilling kan tot drie vormen hebben, voor de drie trillingstypen.
 - Licentie- en leesmij-bestanden, zoals `LICENSE.txt` of `README.md`, worden bij het thema gehouden. Andere bestanden worden weggelaten.
 
-Voor het volledige bestandsformaat, met elk geluid en elke trillingsnaam, zie [Sound themes](https://github.com/aaron-gh/SandFly/blob/master/themes.md).
+Voor het volledige bestandsformaat, met elk geluid en elke trillingsnaam, zie [Sound themes](https://github.com/starkrush123/Karsa/blob/master/themes.md).
 
 ### Geluiden en trillingen van bedieningselementen {#sound-control-sounds}
 
-Met bedieningsgeluiden aan, speelt focus op een bedieningselement een geluid en trilling voor zijn type bedieningselement in plaats van het focusgeluid en de focustrilling, en zegt SandFly het type bedieningselement niet, zoals "knop". Er zijn geluiden voor knoppen, keuzevakjes (ook schakelaars en keuzeknoppen), keuzerondjes, bewerkbare velden, keuzelijsten, schuifregelaars, afbeeldingen, klokken, tabbladen, menu-items en lijstitems, en op webpagina's, links en boomstructuuritems.
+Met bedieningsgeluiden aan, speelt focus op een bedieningselement een geluid en trilling voor zijn type bedieningselement in plaats van het focusgeluid en de focustrilling, en zegt Karsa het type bedieningselement niet, zoals "knop". Er zijn geluiden voor knoppen, keuzevakjes (ook schakelaars en keuzeknoppen), keuzerondjes, bewerkbare velden, keuzelijsten, schuifregelaars, afbeeldingen, klokken, tabbladen, menu-items en lijstitems, en op webpagina's, links en boomstructuuritems.
 
 Om bedieningsgeluiden aan te zetten:
 
@@ -211,9 +210,9 @@ De instellingen onder het thema dat in gebruik is:
 
 - **Geluiden en trillingen van bedieningselementen**: speelt bedieningsgeluiden en -trillingen af.
 - **3D-audio**: wanneer bedieningsgeluiden spelen vanaf de positie van het bedieningselement. Zie [](#sound-3d-audio).
-- **Toch het type bedieningselement uitspreken**: zegt het type bedieningselement na zijn geluid. Standaard aan voor het thema **SandFly**, uit voor andere thema's tenzij het thema dit instelt.
+- **Toch het type bedieningselement uitspreken**: zegt het type bedieningselement na zijn geluid. Standaard aan voor het thema **Karsa**, uit voor andere thema's tenzij het thema dit instelt.
 
-Een item dat zelf geen bedieningselement is, zoals een rij in Instellingen, speelt het geluid van het eerste bedieningselement erin, zoals zijn schakelaar, en anders het geluid van zijn type item, zoals een lijstitem. Toetsen van het schermtoetsenbord houden het focusgeluid. Een trilling van een bedieningselement speelt met **Geluidsfeedback** uit, zodat je bedieningselementen aan hun trilling kunt onderscheiden. Een type bedieningselement waarvan het geluid is uitgezet in **Afzonderlijke geluiden en trillingen**, of door het thema op geen geluid is gezet, speelt het focusgeluid, en SandFly zegt het type bedieningselement.
+Een item dat zelf geen bedieningselement is, zoals een rij in Instellingen, speelt het geluid van het eerste bedieningselement erin, zoals zijn schakelaar, en anders het geluid van zijn type item, zoals een lijstitem. Toetsen van het schermtoetsenbord houden het focusgeluid. Een trilling van een bedieningselement speelt met **Geluidsfeedback** uit, zodat je bedieningselementen aan hun trilling kunt onderscheiden. Een type bedieningselement waarvan het geluid is uitgezet in **Afzonderlijke geluiden en trillingen**, of door het thema op geen geluid is gezet, speelt het focusgeluid, en Karsa zegt het type bedieningselement.
 
 Elk thema houdt zijn eigen instellingen voor bedieningsgeluiden. Wisselen van thema wisselt deze mee.
 
@@ -223,17 +222,17 @@ Bedieningsgeluiden spelen vanaf de positie van het bedieningselement op het sche
 
 **3D-audio** heeft deze opties:
 
-- **Met koptelefoon**: de standaardwaarde. 3D-audio speelt wanneer SandFly-audio naar een bedrade of USB-koptelefoon, een Bluetooth-headset of -koptelefoon, of hoorapparaten gaat. Op Android 13 en later controleert SandFly waar zijn audio speelt, dus een verbonden Bluetooth-luidspreker of auto die geen SandFly-audio afspeelt, telt niet mee. Op eerdere versies telt elke verbonden koptelefoon mee.
+- **Met koptelefoon**: de standaardwaarde. 3D-audio speelt wanneer Karsa-audio naar een bedrade of USB-koptelefoon, een Bluetooth-headset of -koptelefoon, of hoorapparaten gaat. Op Android 13 en later controleert Karsa waar zijn audio speelt, dus een verbonden Bluetooth-luidspreker of auto die geen Karsa-audio afspeelt, telt niet mee. Op eerdere versies telt elke verbonden koptelefoon mee.
 - **Altijd**: 3D-audio ook op de telefoonluidspreker.
 - **Nooit, alleen links en rechts**: de geluiden bewegen alleen tussen links en rechts.
 - **Met koptelefoon, anders in het midden**: 3D-audio met koptelefoon, zoals **Met koptelefoon**. Op de telefoonluidspreker en andere uitvoer spelen de geluiden vanuit het midden, zonder tussen links en rechts te bewegen.
 
 ### Instellingen voor audio-uitvoer {#sound-audio-output}
 
-**Audio-uitvoer** in de instellingen van SandFly heeft deze instellingen:
+**Audio-uitvoer** in de instellingen van Karsa heeft deze instellingen:
 
 - **Audio-uitvoerapparaat**: waar spraak en geluiden worden afgespeeld. Zie [](#sound-output-device).
-- **Telefoonluidspreker bij deze apparaten**: uitvoer die SandFly-audio naar de telefoonluidspreker verplaatst terwijl verbonden. Zie [](#sound-speaker-devices).
+- **Telefoonluidspreker bij deze apparaten**: uitvoer die Karsa-audio naar de telefoonluidspreker verplaatst terwijl verbonden. Zie [](#sound-speaker-devices).
 - **Luidspreker wanneer de telefoon niet bij je oor is**: wisselt gesprekken tussen de oorspeaker en de luidspreker. Zie [](#sound-calls).
 - **Spraak op de telefoon houden tijdens casten**: zie [](#sound-casting).
 - **Toegankelijkheidsaudio resetten na gesprekken**: zie [](#sound-calls).
@@ -243,7 +242,7 @@ Bedieningsgeluiden spelen vanaf de positie van het bedieningselement op het sche
 
 ### Kies het audio-uitvoerapparaat {#sound-output-device}
 
-**Audio-uitvoer** > **Audio-uitvoerapparaat** bepaalt waar SandFly-spraak en -geluiden worden afgespeeld:
+**Audio-uitvoer** > **Audio-uitvoerapparaat** bepaalt waar Karsa-spraak en -geluiden worden afgespeeld:
 
 - **Systeemstandaard**: de standaardwaarde. Android kiest de uitvoer.
 - **Telefoonluidspreker**: de telefoonluidspreker, ook terwijl Bluetooth- of bedrade koptelefoons zijn verbonden.
@@ -257,13 +256,13 @@ De leesinstelling **Audio-uitvoerapparaat** verandert de instelling met een swip
 
 ### Speel op de telefoonluidspreker met sommige apparaten {#sound-speaker-devices}
 
-**Audio-uitvoer** > **Telefoonluidspreker bij deze apparaten** toont de nu verbonden Bluetooth-, bedrade en USB-uitvoer, en de uitvoer die eerder was verbonden terwijl SandFly aan stond. Terwijl een apparaat dat je aanvinkt is verbonden, speelt SandFly spraak en geluiden op de telefoonluidspreker, wat **Audio-uitvoerapparaat** ook is ingesteld. Vink bijvoorbeeld een Bluetooth-luidspreker aan om spraak op de telefoon te hebben terwijl muziek op de luidspreker speelt, en laat je oordopjes niet aangevinkt om spraak erin te hebben.
+**Audio-uitvoer** > **Telefoonluidspreker bij deze apparaten** toont de nu verbonden Bluetooth-, bedrade en USB-uitvoer, en de uitvoer die eerder was verbonden terwijl Karsa aan stond. Terwijl een apparaat dat je aanvinkt is verbonden, speelt Karsa spraak en geluiden op de telefoonluidspreker, wat **Audio-uitvoerapparaat** ook is ingesteld. Vink bijvoorbeeld een Bluetooth-luidspreker aan om spraak op de telefoon te hebben terwijl muziek op de luidspreker speelt, en laat je oordopjes niet aangevinkt om spraak erin te hebben.
 
 Apparaten worden op naam vermeld, dus twee apparaten met dezelfde naam zijn één keuze. Tot een apparaat is verbonden, toont de instelling "Nog geen Bluetooth- of bedrade apparaten verbonden".
 
 ### Kies het volume voor spraak {#sound-speech-volume}
 
-**Audio-uitvoer** > **Volumeregeling voor spraak** bepaalt het volume waarop spraak en SandFly-geluiden worden afgespeeld:
+**Audio-uitvoer** > **Volumeregeling voor spraak** bepaalt het volume waarop spraak en Karsa-geluiden worden afgespeeld:
 
 - **Toegankelijkheidsvolume**: de standaardwaarde.
 - **Mediavolume**.
@@ -276,13 +275,13 @@ Terwijl spraak het toegankelijkheidsvolume niet gebruikt, speelt Android de toeg
 
 De leesinstelling **Spraakvolume** wisselt tussen deze volumes, en de leesinstelling **Toegankelijkheidsvolume** verandert het toegankelijkheidsvolume. Zie [](#sound-reading-controls).
 
-### Verlaag ander geluid terwijl SandFly spreekt {#sound-ducking}
+### Verlaag ander geluid terwijl Karsa spreekt {#sound-ducking}
 
-**Audio-uitvoer** > **Audiovolume verlagen** verlaagt het volume van andere audio, zoals muziek, terwijl SandFly spreekt. Standaard aan. De leesinstelling **Audiovolume verlagen** en de opdracht **Audiovolume verlagen**, in de groep **Spraak** van de opdrachten, zetten dit aan en uit.
+**Audio-uitvoer** > **Audiovolume verlagen** verlaagt het volume van andere audio, zoals muziek, terwijl Karsa spreekt. Standaard aan. De leesinstelling **Audiovolume verlagen** en de opdracht **Audiovolume verlagen**, in de groep **Spraak** van de opdrachten, zetten dit aan en uit.
 
 ### Audio met lage latentie {#sound-low-latency}
 
-**Audio-uitvoer** > **Audio met lage latentie** speelt SandFly-geluiden en -spraak af via het snelste audiopad van het apparaat, zodat ze sneller beginnen. Standaard aan op telefoons en tablets en standaard uit op horloges. Als spraak of geluiden stotteren of verkeerd klinken, zet je dit uit.
+**Audio-uitvoer** > **Audio met lage latentie** speelt Karsa-geluiden en -spraak af via het snelste audiopad van het apparaat, zodat ze sneller beginnen. Standaard aan op telefoons en tablets en standaard uit op horloges. Als spraak of geluiden stotteren of verkeerd klinken, zet je dit uit.
 
 - Spraak gebruikt het snelle pad op Android 11 en later. Op eerdere versies gebruiken alleen geluiden dit.
 - Spraak speelt op de gewone manier tijdens gesprekken, kort na het begin of einde van een gesprek, terwijl een app met de microfoon opneemt, en met spraakengines die hun eigen audio afspelen.
@@ -290,22 +289,22 @@ De leesinstelling **Spraakvolume** wisselt tussen deze volumes, en de leesinstel
 
 ### Houd spraak op de telefoon tijdens casten {#sound-casting}
 
-**Audio-uitvoer** > **Spraak op de telefoon houden tijdens casten** stopt het casten en spiegelen van het scherm om SandFly-spraak en -geluiden naar de tv of luidspreker te sturen. Schermopnames hebben dan ook geen SandFly-audio. Standaard uit. Vereist Android 10 of later.
+**Audio-uitvoer** > **Spraak op de telefoon houden tijdens casten** stopt het casten en spiegelen van het scherm om Karsa-spraak en -geluiden naar de tv of luidspreker te sturen. Schermopnames hebben dan ook geen Karsa-audio. Standaard uit. Vereist Android 10 of later.
 
 ### Gesprekken {#sound-calls}
 
 **Audio-uitvoer** heeft twee instellingen voor gesprekken.
 
-**Luidspreker wanneer de telefoon niet bij je oor is** wisselt een gesprek naar de luidspreker wanneer je de telefoon van je oor weghaalt, en terug naar de oorspeaker wanneer je hem weer tegen je oor houdt. Standaard uit en vereist Android 12 of later. Dit werkt alleen terwijl SandFly aan staat en niet gepauzeerd is, en verplaatst het gesprek alleen tussen de oorspeaker en de luidspreker: Bluetooth- en bedrade headsets blijven in gebruik. Een gesprek dat begint met de telefoon weg van je oor gaat naar de luidspreker.
+**Luidspreker wanneer de telefoon niet bij je oor is** wisselt een gesprek naar de luidspreker wanneer je de telefoon van je oor weghaalt, en terug naar de oorspeaker wanneer je hem weer tegen je oor houdt. Standaard uit en vereist Android 12 of later. Dit werkt alleen terwijl Karsa aan staat en niet gepauzeerd is, en verplaatst het gesprek alleen tussen de oorspeaker en de luidspreker: Bluetooth- en bedrade headsets blijven in gebruik. Een gesprek dat begint met de telefoon weg van je oor gaat naar de luidspreker.
 
 De instelling heeft een rechtenmachtiging nodig die Android niet aan schermlezers geeft. Tot de machtiging is verleend, toont de samenvatting de opdracht die deze verleent. Om de machtiging te verlenen, doe je een van de volgende:
 
-- Met Shizuku actief, zet je de instelling aan. SandFly verleent de machtiging via Shizuku. Zie [](#updates).
+- Met Shizuku actief, zet je de instelling aan. Karsa verleent de machtiging via Shizuku. Zie [](#updates).
 - Voer de opdracht uit met adb. Om de opdracht te kopiëren, open je het actiemenu op de instelling en kies je **Opdracht kopiëren**. Ga daarna terug naar **Audio-uitvoer**. Zonder Shizuku is de schakelaar niet beschikbaar tot de machtiging is verleend.
 
-SandFly gebruikt de afstandssensor om te detecteren dat de telefoon bij je oor is.
+Karsa gebruikt de afstandssensor om te detecteren dat de telefoon bij je oor is.
 
-**Toegankelijkheidsaudio resetten na gesprekken** verplaatst SandFly-audio terug van de oorspeaker wanneer Android toegankelijkheidsaudio op de oorspeaker laat staan na een gesprek, zoals een gesprek in een berichtenapp. Standaard uit, vereist Android 13 of later, en werkt via Shizuku of root. Bij het aanzetten toont Shizuku een dialoogvenster om SandFly toe te staan. Zonder Shizuku toont de samenvatting een adb-opdracht die de audio eenmaal reset; open het actiemenu op de instelling en kies **Opdracht kopiëren** om deze te kopiëren.
+**Toegankelijkheidsaudio resetten na gesprekken** verplaatst Karsa-audio terug van de oorspeaker wanneer Android toegankelijkheidsaudio op de oorspeaker laat staan na een gesprek, zoals een gesprek in een berichtenapp. Standaard uit, vereist Android 13 of later, en werkt via Shizuku of root. Bij het aanzetten toont Shizuku een dialoogvenster om Karsa toe te staan. Zonder Shizuku toont de samenvatting een adb-opdracht die de audio eenmaal reset; open het actiemenu op de instelling en kies **Opdracht kopiëren** om deze te kopiëren.
 
 ### Leesinstellingen voor geluid en volume {#sound-reading-controls}
 

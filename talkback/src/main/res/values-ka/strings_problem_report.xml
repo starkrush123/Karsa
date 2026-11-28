@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">რეპროდუცირების ნაბიჯები</string>
     <string name="title_pref_problem_report_email">ელფოსტა პასუხებისთვის</string>
     <string name="title_pref_problem_report_device">მოწყობილობის ინფორმაციის დართვა</string>
-    <string name="title_pref_problem_report_log">SandFly-ის ჟურნალის დართვა</string>
+    <string name="title_pref_problem_report_log">Karsa-ის ჟურნალის დართვა</string>
     <string name="summary_pref_problem_report_log">შეიძლება შეიცავდეს ტექსტს ეკრანიდან</string>
     <string name="title_pref_problem_report_send">გაგზავნა</string>
     <string name="summary_pref_problem_report_sending">იგზავნება</string>

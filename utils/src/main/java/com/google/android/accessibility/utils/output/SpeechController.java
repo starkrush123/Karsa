@@ -143,11 +143,11 @@ public interface SpeechController {
   int UTTERANCE_GROUP_CONTENT_HINTS = 6;
   // Backtalk: speech that other apps ask for, so that it can be replaced or stopped on its own.
   int UTTERANCE_GROUP_OTHER_APPS = 7;
-  // SandFly: notifications being read, so that a shake or a newer notification can stop them.
+  // Karsa: notifications being read, so that a shake or a newer notification can stop them.
   int UTTERANCE_GROUP_NOTIFICATIONS = 8;
   // Camera descriptions can be stopped without cutting off the newly focused screen.
   int UTTERANCE_GROUP_LIVE_RECOGNITION = 9;
-  // SandFly: the SandFly keyboard's corrections and suggestions said while typing, which the next
+  // Karsa: the Karsa keyboard's corrections and suggestions said while typing, which the next
   // key stops.
   int UTTERANCE_GROUP_KEYBOARD_SUGGESTIONS = 10;
 

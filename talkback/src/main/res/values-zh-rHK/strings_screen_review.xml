@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">檢閱行尾</string>
     <string name="keycombo_menu_review_click">在檢閱游標處點擊</string>
     <string name="keycombo_menu_review_long_click">在檢閱游標處長點擊</string>
-    <string name="keycombo_menu_review_move_to_focus">將檢閱游標移至 SandFly 焦點</string>
-    <string name="keycombo_menu_focus_review_cursor">將 SandFly 焦點移至檢閱游標</string>
+    <string name="keycombo_menu_review_move_to_focus">將檢閱游標移至 Karsa 焦點</string>
+    <string name="keycombo_menu_focus_review_cursor">將 Karsa 焦點移至檢閱游標</string>
     <string name="keycombo_menu_review_cursor_on">開啟檢閱游標</string>
     <string name="keycombo_menu_review_cursor_off">關閉檢閱游標</string>
     <string name="keycombo_menu_recognize_screen_text">辨識畫面上的文字</string>
@@ -46,13 +46,13 @@
     <string name="object_navigation_no_next">沒有下一個物件</string>
     <string name="object_navigation_no_previous">沒有上一個物件</string>
     <string name="no_focusable_item">沒有可突顯的項目</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">將不含 SandFly 鍵的按鍵傳送至此應用程式</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">將不含 Karsa 鍵的按鍵傳送至此應用程式</string>
     <string name="pass_keys_to_app_on">正在將按鍵傳送至 %1$s</string>
     <string name="pass_keys_to_app_off">不會將按鍵傳送至 %1$s</string>
     <plurals name="object_navigation_group">
         <item quantity="other">群組，%d 個項目</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">開啟或關閉 SandFly 鍵盤輸入</string>
-    <string name="keyboard_input_off">SandFly 鍵盤輸入已關閉</string>
-    <string name="keyboard_input_on">SandFly 鍵盤輸入已開啟</string>
+    <string name="keycombo_menu_toggle_keyboard_input">開啟或關閉 Karsa 鍵盤輸入</string>
+    <string name="keyboard_input_off">Karsa 鍵盤輸入已關閉</string>
+    <string name="keyboard_input_on">Karsa 鍵盤輸入已開啟</string>
 </resources>

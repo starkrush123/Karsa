@@ -21,7 +21,7 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils
 import java.util.concurrent.atomic.AtomicInteger
 
 /**
- * A short mute of SandFly's speech, sounds or vibration that a script starts with
+ * A short mute of Karsa's speech, sounds or vibration that a script starts with
  * `sf.feedback.mute`. Output while muted is dropped, not queued. A mute ends after its time, at
  * most [MAX_MS], when the script releases it, unloads or raises an error, when the app it started
  * in leaves the screen, and on any touch, gesture or key press of the user. A new mute replaces

@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">સમસ્યા ફરી લાવવાનાં પગલાં</string>
     <string name="title_pref_problem_report_email">જવાબો માટે ઈમેલ</string>
     <string name="title_pref_problem_report_device">ઉપકરણ માહિતી શામેલ કરો</string>
-    <string name="title_pref_problem_report_log">SandFly લોગ શામેલ કરો</string>
+    <string name="title_pref_problem_report_log">Karsa લોગ શામેલ કરો</string>
     <string name="summary_pref_problem_report_log">સ્ક્રીનમાંથી ટેક્સ્ટ સમાવી શકે છે</string>
     <string name="title_pref_problem_report_send">મોકલો</string>
     <string name="summary_pref_problem_report_sending">મોકલી રહ્યું છે</string>

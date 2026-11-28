@@ -50,11 +50,11 @@ check('mention broken on GitHub', userComment('Ask @someone').includes('@​some
 const fromDeveloper = messageOf({ id: 2, body: 'Fixed in build 150.\n', created_at: 't2' });
 check('developer message', fromDeveloper.from === 'developer' && fromDeveloper.body === 'Fixed in build 150.');
 check('private note hidden', messageOf({ id: 3, body: '[Private] cause is X' }) === null);
-check('old log hidden', messageOf({ id: 4, body: 'SandFly log\n\n```text\nx\n```\n' }) === null);
+check('old log hidden', messageOf({ id: 4, body: 'Karsa log\n\n```text\nx\n```\n' }) === null);
 const report = parseReport({ type: 'Crash', title: 't', description: 'd', log: 'x' });
 check('new log hidden', messageOf({ id: 5, body: logComments(report)[0] }) === null);
 check('log has marker', logComments(report)[0].startsWith(LOG_MARKER));
-check('report id hidden in body', issueBody(report, 'ab12').startsWith('<!-- sandfly-report: ab12 -->\n'));
+check('report id hidden in body', issueBody(report, 'ab12').startsWith('<!-- karsa-report: ab12 -->\n'));
 check('no id without one', issueBody(report).startsWith('**Type:**'));
 
 // Status.

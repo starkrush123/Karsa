@@ -86,14 +86,14 @@ class KeyPracticeTest {
     TutorialHooks.listener = null
   }
 
-  private fun start(keymap: Keymap, sandFlyKey: SandFlyKey) {
+  private fun start(keymap: Keymap, karsaKey: KarsaKey) {
     SharedPreferencesUtils.getSharedPreferences(context)
       .edit()
       .putString(
         context.getString(R.string.pref_select_keymap_key),
         context.getString(keymap.valueRes),
       )
-      .putString(keymap.sandFlyKeyPref, context.getString(sandFlyKey.valueRes))
+      .putString(keymap.karsaKeyPref, context.getString(karsaKey.valueRes))
       .commit()
     manager =
       KeyComboManager.create(context).apply {
@@ -137,7 +137,7 @@ class KeyPracticeTest {
   }
 
   @Test
-  fun keyboardPhoneKeymapsTurnPracticeOnAndOffWithSandFlyShiftK() {
+  fun keyboardPhoneKeymapsTurnPracticeOnAndOffWithKarsaShiftK() {
     for (keymap in listOf(Keymap.KEYBOARD_PHONE, Keymap.KEYBOARD_PHONE_SINGLE_KEYS)) {
       SharedPreferencesUtils.getSharedPreferences(context).edit().clear().commit()
       assertEquals(
@@ -150,13 +150,13 @@ class KeyPracticeTest {
 
   @Test
   fun keysAreSpokenWithTheirCommandsAndNothingRuns() {
-    start(Keymap.KEYBOARD_PHONE, SandFlyKey.RIGHT_SHIFT)
+    start(Keymap.KEYBOARD_PHONE, KarsaKey.RIGHT_SHIFT)
     practiceOn()
 
-    // The SandFly key alone moves to the next item.
+    // The Karsa key alone moves to the next item.
     assertTrue(down(KeyEvent.KEYCODE_SHIFT_RIGHT, rightShift))
     assertEquals(
-      "Right Shift, SandFly key, " +
+      "Right Shift, Karsa key, " +
         command(TalkBackPhysicalKeyboardShortcut.NAVIGATE_NEXT_DEFAULT),
       spoken.last(),
     )
@@ -185,7 +185,7 @@ class KeyPracticeTest {
 
   @Test
   fun spellThePasswordFieldIsNamedLikeOtherCommands() {
-    start(Keymap.KEYBOARD_PHONE, SandFlyKey.RIGHT_SHIFT)
+    start(Keymap.KEYBOARD_PHONE, KarsaKey.RIGHT_SHIFT)
     practiceOn()
     assertTrue(down(KeyEvent.KEYCODE_SHIFT_RIGHT, rightShift))
     assertTrue(down(KeyEvent.KEYCODE_Y, rightShift))
@@ -201,7 +201,7 @@ class KeyPracticeTest {
 
   @Test
   fun repeatsAreNotSpokenAgain() {
-    start(Keymap.KEYBOARD_PHONE, SandFlyKey.RIGHT_SHIFT)
+    start(Keymap.KEYBOARD_PHONE, KarsaKey.RIGHT_SHIFT)
     practiceOn()
     assertTrue(down(KeyEvent.KEYCODE_A))
     assertTrue(key(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_A, repeat = 1))
@@ -212,7 +212,7 @@ class KeyPracticeTest {
 
   @Test
   fun keyPressedTwiceIsSpokenWithTheCommandOfTwoPresses() {
-    start(Keymap.KEYBOARD_PHONE, SandFlyKey.RIGHT_SHIFT)
+    start(Keymap.KEYBOARD_PHONE, KarsaKey.RIGHT_SHIFT)
     val twice =
       KeyCombo.modifierKeys(KeyEvent.META_ALT_ON, false).withPressType(KeyCombo.PRESSED_TWICE)
     val key = manager.keyComboModel.getKeyForKeyCombo(twice)
@@ -232,7 +232,7 @@ class KeyPracticeTest {
 
   @Test
   fun modifierKeysHeldAreSpokenWithTheirCommand() {
-    start(Keymap.KEYBOARD_PHONE, SandFlyKey.RIGHT_SHIFT)
+    start(Keymap.KEYBOARD_PHONE, KarsaKey.RIGHT_SHIFT)
     practiceOn()
     assertTrue(down(KeyEvent.KEYCODE_ALT_LEFT, alt))
     assertTrue(down(KeyEvent.KEYCODE_SHIFT_LEFT, alt or shift))
@@ -250,7 +250,7 @@ class KeyPracticeTest {
 
   @Test
   fun arrowKeysAreSpokenWithTheirArrowKeyNavigationCommands() {
-    start(Keymap.KEYBOARD_PHONE, SandFlyKey.RIGHT_SHIFT)
+    start(Keymap.KEYBOARD_PHONE, KarsaKey.RIGHT_SHIFT)
     practiceOn()
     press(KeyEvent.KEYCODE_DPAD_RIGHT)
     assertEquals("Arrow Right, " + Commands.label(context, "NEXT"), spoken.last())
@@ -267,7 +267,7 @@ class KeyPracticeTest {
 
   @Test
   fun theSecondKeyOfTwoInARowIsSpokenWithTheirCommand() {
-    start(Keymap.SANDFLY, SandFlyKey.META)
+    start(Keymap.KARSA, KarsaKey.META)
     val (key, sequence) =
       manager.keyComboModel.keyComboMap.entries.first {
         it.value.prefixKeyCode != 0 && it.value.isTriggerModifierUsed && it.value.modifiers == 0
@@ -275,7 +275,7 @@ class KeyPracticeTest {
     practiceOn()
     val meta = KeyEvent.META_META_ON or KeyEvent.META_META_LEFT_ON
     down(KeyEvent.KEYCODE_META_LEFT, meta)
-    assertEquals("Meta, SandFly key", spoken.last())
+    assertEquals("Meta, Karsa key", spoken.last())
     assertTrue(down(sequence.prefixKeyCode, meta))
     assertEquals("Meta + " + name(sequence.prefixKeyCode), spoken.last())
     up(sequence.prefixKeyCode, meta)
@@ -293,7 +293,7 @@ class KeyPracticeTest {
 
   @Test
   fun itsOwnKeysTurnPracticeOffAndTheirReleaseIsTaken() {
-    start(Keymap.KEYBOARD_PHONE, SandFlyKey.RIGHT_SHIFT)
+    start(Keymap.KEYBOARD_PHONE, KarsaKey.RIGHT_SHIFT)
     // Turned on by its keys, which are released where they were pressed.
     assertTrue(down(KeyEvent.KEYCODE_SHIFT_RIGHT, rightShift))
     down(KeyEvent.KEYCODE_SHIFT_LEFT, rightShift or shift)
@@ -328,7 +328,7 @@ class KeyPracticeTest {
 
   @Test
   fun backAndEscapeTurnPracticeOff() {
-    start(Keymap.KEYBOARD_PHONE, SandFlyKey.RIGHT_SHIFT)
+    start(Keymap.KEYBOARD_PHONE, KarsaKey.RIGHT_SHIFT)
     for (keyCode in listOf(KeyEvent.KEYCODE_BACK, KeyEvent.KEYCODE_ESCAPE)) {
       practiceOn()
       assertTrue(down(keyCode))
@@ -345,7 +345,7 @@ class KeyPracticeTest {
 
   @Test
   fun keysHeldWhenPracticeTurnsOnAreReleasedWhereTheyWerePressed() {
-    start(Keymap.KEYBOARD_PHONE, SandFlyKey.RIGHT_SHIFT)
+    start(Keymap.KEYBOARD_PHONE, KarsaKey.RIGHT_SHIFT)
     // A letter typed into an app.
     assertFalse(down(KeyEvent.KEYCODE_A))
     practiceOn()
@@ -355,8 +355,8 @@ class KeyPracticeTest {
   }
 
   @Test
-  fun practiceEndsWhenSandFlyIsSuspended() {
-    start(Keymap.KEYBOARD_PHONE, SandFlyKey.RIGHT_SHIFT)
+  fun practiceEndsWhenKarsaIsSuspended() {
+    start(Keymap.KEYBOARD_PHONE, KarsaKey.RIGHT_SHIFT)
     practiceOn()
     manager.onServiceStateChanged(ServiceStateListener.SERVICE_STATE_INACTIVE)
     assertFalse(manager.isKeyPracticeOn)
@@ -365,7 +365,7 @@ class KeyPracticeTest {
   }
 
   @Test
-  fun practiceIsACommandInTheSandFlyCategory() {
+  fun practiceIsACommandInTheKarsaCategory() {
     assertEquals("Turn keyboard practice on or off", Commands.label(context, toggleValue()))
   }
 }

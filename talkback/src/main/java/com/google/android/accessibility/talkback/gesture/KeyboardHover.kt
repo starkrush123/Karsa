@@ -33,13 +33,13 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils
 import java.util.concurrent.Executors
 
 /**
- * Sends a finger that SandFly explores on Gboard itself ([KeyboardExploration]) on to Gboard as
- * the hover events of touch exploration, injected through SandFly's shell service, Shizuku or root.
+ * Sends a finger that Karsa explores on Gboard itself ([KeyboardExploration]) on to Gboard as
+ * the hover events of touch exploration, injected through Karsa's shell service, Shizuku or root.
  * Gboard plays the feedback of its own settings, such as Vibrate on keypress, when a hover enters
- * its keys, and gets no hover while SandFly keeps the touch from touch exploration. Without Shizuku
+ * its keys, and gets no hover while Karsa keeps the touch from touch exploration. Without Shizuku
  * or root, nothing is sent.
  *
- * Gboard reports the hover with hover events of its own, which SandFly drops: see [isSentHover].
+ * Gboard reports the hover with hover events of its own, which Karsa drops: see [isSentHover].
  *
  * Everything here runs on the main thread, except the injections.
  */
@@ -117,7 +117,7 @@ object KeyboardHover {
       update()
     }
 
-    /** Holds the shell service while Gboard is shown and Shizuku or root allows SandFly. */
+    /** Holds the shell service while Gboard is shown and Shizuku or root allows Karsa. */
     private fun update() {
       if (shown && !holdingShell && ShizukuShell.isAvailable(context) && ShizukuShell.isAllowed()) {
         LogUtils.v(TAG, "Holding the shell service for Gboard")
@@ -154,11 +154,11 @@ object KeyboardHover {
     }
   }
 
-  /** Starts a hover at [x], [y], where the finger SandFly explores Gboard with is. */
+  /** Starts a hover at [x], [y], where the finger Karsa explores Gboard with is. */
   @JvmStatic
   fun enter(x: Float, y: Float) {
     if (shell == null) {
-      // Shizuku may have allowed SandFly only after Gboard's window appeared: the next touch gets
+      // Shizuku may have allowed Karsa only after Gboard's window appeared: the next touch gets
       // the hover.
       windowHandler?.onGboardTouched()
       return

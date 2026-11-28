@@ -40,7 +40,7 @@ import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils.Co
  * learns what is under it only from the app's hover enter events. Gboard's popup of alternative
  * characters posts its hover enter events, and on some phones, such as a Galaxy Z Fold7 and a Xiaomi
  * with Android 16, they never arrive, so nothing in the popup can be found. A touch on Gboard is
- * kept from touch exploration instead, its motion events stay with SandFly, and the node under the
+ * kept from touch exploration instead, its motion events stay with Karsa, and the node under the
  * finger is found here from the window's nodes.
  */
 object KeyboardExploration {
@@ -56,7 +56,7 @@ object KeyboardExploration {
 
   /**
    * The first Gboard version that selects the characters of its popup from touch exploration's
-   * hover and reports each one: 18.8. Gboard 18.4 (Pixelboard) and 18.5 report none, so SandFly
+   * hover and reports each one: 18.8. Gboard 18.4 (Pixelboard) and 18.5 report none, so Karsa
    * explores those itself.
    */
   private const val POPUP_REPORTING_MAJOR = 18
@@ -72,7 +72,7 @@ object KeyboardExploration {
   /**
    * Returns whether the Gboard-based keyboard [packageName] takes touch exploration as other
    * keyboards do: it selects the characters of its popup from the hover, reports each one, and
-   * types the selected one when the hover exits. Older versions are explored by SandFly itself.
+   * types the selected one when the hover exits. Older versions are explored by Karsa itself.
    */
   @JvmStatic
   fun usesTouchExploration(context: Context, packageName: CharSequence?): Boolean {

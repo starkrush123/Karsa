@@ -162,7 +162,7 @@
     <string name="script_builder_speech_find">Текст за замена</string>
     <string name="script_builder_speech_replace_with">Замени со</string>
     <string name="script_builder_speech_text">Текст</string>
-    <string name="script_builder_speech_text_help">{text} е она што SandFly би го кажал.</string>
+    <string name="script_builder_speech_text_help">{text} е она што Karsa би го кажал.</string>
     <string name="script_builder_when_app_leave">Кога апликацијата ќе се затвори</string>
     <string name="script_builder_when_text_change">Кога текстот ќе се промени</string>
     <string name="script_builder_when_content_change">Кога екранот ќе се промени</string>
@@ -182,7 +182,7 @@
     <string name="script_builder_time">Време</string>
     <string name="script_builder_time_error">Внесете време, на пр. 08:30</string>
     <string name="script_builder_command_defaults">Стандардни вредности при споделување</string>
-    <string name="script_builder_command_menu">Во менито на SandFly</string>
+    <string name="script_builder_command_menu">Во менито на Karsa</string>
     <string name="script_builder_command_control">Како контрола за читање</string>
     <string name="script_builder_command_gesture">Движење</string>
     <string name="script_builder_command_keys">Копчиња</string>
@@ -219,7 +219,7 @@
         <item quantity="other">До %1$d нивоа</item>
     </plurals>
     <string name="script_builder_change_speech">Промени го говорот</string>
-    <string name="script_builder_change_speech_summary">Отстрани, замени или преуреди што кажува SandFly за ставката</string>
+    <string name="script_builder_change_speech_summary">Отстрани, замени или преуреди што кажува Karsa за ставката</string>
     <string name="script_builder_edits">Измени</string>
     <string name="script_builder_add_edit">Додај измена</string>
     <string name="script_builder_edit_remove">Отстрани текст</string>
@@ -272,9 +272,9 @@
     <string name="script_builder_read_place">Ставка %1$s во неа</string>
     <string name="script_builder_read_text_before">Текст пред него</string>
     <string name="script_builder_read_above">Ако е празно, користи ја ставката погоре</string>
-    <string name="script_ai_build">Изгради скрипта со SandFly Pro</string>
-    <string name="script_ai_change">Промени со SandFly Pro</string>
-    <string name="script_ai_review">Напишано од SandFly Pro</string>
+    <string name="script_ai_build">Изгради скрипта со Karsa Pro</string>
+    <string name="script_ai_change">Промени со Karsa Pro</string>
+    <string name="script_ai_review">Напишано од Karsa Pro</string>
     <string name="script_ai_held">Не е дозволено додека не се прифати: %1$s</string>
     <string name="script_ai_accept">Прифати</string>
     <string name="script_ai_ask_changes">Побарај промени</string>

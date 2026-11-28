@@ -26,7 +26,7 @@ import com.google.android.accessibility.utils.SharedPreferencesUtils
  * Arrow key navigation: while it is on, the arrow keys, alone, two pressed together, or with Control
  * or Alt, run commands without the Meta key. Each of these [ArrowKeys] runs a command, as a gesture
  * does, saved as the command's value; the defaults are VoiceOver's keys on iOS. Each keymap has its
- * own commands and its own switch. Keymaps whose arrow keys move SandFly focus, such as NVDA's,
+ * own commands and its own switch. Keymaps whose arrow keys move Karsa focus, such as NVDA's,
  * don't have it. The keyboard phone keymaps have it on until it is turned off, for the arrow keys
  * that a trackpad such as the Zinwa Q25's sends.
  */
@@ -159,7 +159,7 @@ object ArrowKeyNav {
       return
     }
     val scopes =
-      listOf(Keymap.SANDFLY, Keymap.VOICEOVER).map { context.getString(it.valueRes) } +
+      listOf(Keymap.KARSA, Keymap.VOICEOVER).map { context.getString(it.valueRes) } +
         CustomKeymaps.all(context).filter { !it.arrowsNavigate }.map { it.value.replace(':', '_') }
     prefs.edit {
       for (scope in scopes) {

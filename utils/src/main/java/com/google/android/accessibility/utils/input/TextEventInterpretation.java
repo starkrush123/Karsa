@@ -160,7 +160,7 @@ public class TextEventInterpretation extends ReadOnly {
     return mIsPasteAction;
   }
 
-  /** Sets whether SandFly's clear text action, which announces it, removed the text. */
+  /** Sets whether Karsa's clear text action, which announces it, removed the text. */
   public void setIsClearTextAction(boolean isClearText) {
     checkIsWritable();
     isClearTextAction = isClearText;

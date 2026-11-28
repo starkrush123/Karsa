@@ -25,10 +25,10 @@ import com.google.android.accessibility.talkback.focusmanagement.HomeScreenPages
 import com.google.android.accessibility.utils.monitor.ScreenMonitor
 
 /**
- * SandFly's own swipe up, sent to what is in front as it is; see [SyntheticTouches]. On the lock
+ * Karsa's own swipe up, sent to what is in front as it is; see [SyntheticTouches]. On the lock
  * screen, two fingers unlock it or show the PIN, pattern or password, for the Home gesture of the
  * VoiceOver layout, as Home does on an iPhone. On the home screen, one finger opens the apps list,
- * as a two-finger swipe passed to the launcher does, for when SandFly takes two-finger swipes.
+ * as a two-finger swipe passed to the launcher does, for when Karsa takes two-finger swipes.
  */
 class SwipeUp(private val service: AccessibilityService) {
   private val handler = Handler(Looper.getMainLooper())

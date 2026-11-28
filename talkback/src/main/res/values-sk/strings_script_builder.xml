@@ -166,7 +166,7 @@
     <string name="script_builder_speech_find">Text na nahradenie</string>
     <string name="script_builder_speech_replace_with">Nahradiť textom</string>
     <string name="script_builder_speech_text">Text</string>
-    <string name="script_builder_speech_text_help">{text} je to, čo by SandFly povedal.</string>
+    <string name="script_builder_speech_text_help">{text} je to, čo by Karsa povedal.</string>
     <string name="script_builder_when_app_leave">Keď sa aplikácia zatvorí</string>
     <string name="script_builder_when_text_change">Keď sa zmení text</string>
     <string name="script_builder_when_content_change">Keď sa zmení obrazovka</string>
@@ -186,7 +186,7 @@
     <string name="script_builder_time">Čas</string>
     <string name="script_builder_time_error">Zadajte čas, napríklad 08:30</string>
     <string name="script_builder_command_defaults">Predvolené pri zdieľaní</string>
-    <string name="script_builder_command_menu">V ponuke SandFly</string>
+    <string name="script_builder_command_menu">V ponuke Karsa</string>
     <string name="script_builder_command_control">Ako ovládanie čítania</string>
     <string name="script_builder_command_gesture">Gesto</string>
     <string name="script_builder_command_keys">Klávesy</string>
@@ -227,7 +227,7 @@
         <item quantity="other">Do %1$d úrovní</item>
     </plurals>
     <string name="script_builder_change_speech">Zmeniť reč</string>
-    <string name="script_builder_change_speech_summary">Odstrániť, nahradiť alebo zmeniť poradie toho, čo SandFly hovorí pre položku</string>
+    <string name="script_builder_change_speech_summary">Odstrániť, nahradiť alebo zmeniť poradie toho, čo Karsa hovorí pre položku</string>
     <string name="script_builder_edits">Úpravy</string>
     <string name="script_builder_add_edit">Pridať úpravu</string>
     <string name="script_builder_edit_remove">Odstrániť text</string>
@@ -286,9 +286,9 @@
     <string name="script_builder_read_place">Položka %1$s v nej</string>
     <string name="script_builder_read_text_before">Text pred ňou</string>
     <string name="script_builder_read_above">Ak je prázdna, použiť položku vyššie</string>
-    <string name="script_ai_build">Vytvoriť skript pomocou SandFly Pro</string>
-    <string name="script_ai_change">Zmeniť pomocou SandFly Pro</string>
-    <string name="script_ai_review">Napísal SandFly Pro</string>
+    <string name="script_ai_build">Vytvoriť skript pomocou Karsa Pro</string>
+    <string name="script_ai_change">Zmeniť pomocou Karsa Pro</string>
+    <string name="script_ai_review">Napísal Karsa Pro</string>
     <string name="script_ai_held">Nepovolené do prijatia: %1$s</string>
     <string name="script_ai_accept">Prijať</string>
     <string name="script_ai_ask_changes">Požiadať o zmeny</string>

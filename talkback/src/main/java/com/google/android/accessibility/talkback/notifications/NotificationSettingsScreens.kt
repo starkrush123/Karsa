@@ -41,11 +41,11 @@ import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.utils.output.VoiceProfiles
 import java.util.Calendar
 
-/** The voices a list setting chooses from: SandFly's voice and the voice profiles, by name. */
+/** The voices a list setting chooses from: Karsa's voice and the voice profiles, by name. */
 object VoiceChoices {
   /**
    * Sets the choices of [preference]. With [notificationVoice], the voice set for notifications
-   * comes first, as [NotificationSettings.CLOCK_VOICE_NOTIFICATIONS]; SandFly's voice is the empty
+   * comes first, as [NotificationSettings.CLOCK_VOICE_NOTIFICATIONS]; Karsa's voice is the empty
    * value. A saved value that isn't one of the choices is changed to the first.
    */
   @JvmStatic
@@ -59,12 +59,12 @@ object VoiceChoices {
       VoiceProfiles.names(prefs, context.getString(R.string.voice_profile_default)) {
         context.getString(R.string.voice_profile_new_name, it)
       }
-    val sandFly = context.getString(R.string.notification_voice_sandfly)
+    val karsa = context.getString(R.string.notification_voice_karsa)
     val firstNames =
       if (notificationVoice) {
-        listOf(context.getString(R.string.notification_clock_voice_notifications), sandFly)
+        listOf(context.getString(R.string.notification_clock_voice_notifications), karsa)
       } else {
-        listOf(sandFly)
+        listOf(karsa)
       }
     val firstValues =
       if (notificationVoice) listOf(NotificationSettings.CLOCK_VOICE_NOTIFICATIONS, "") else listOf("")
@@ -208,14 +208,14 @@ abstract class NotificationXmlFragment(@XmlRes xml: Int, @StringRes private val 
       }
       key == KEY_SUMMARY_NOW -> preference.setOnPreferenceClickListener {
         if (!NotificationReader.readSummary()) {
-          android.widget.Toast.makeText(context, R.string.notification_summary_needs_sandfly, android.widget.Toast.LENGTH_SHORT).show()
+          android.widget.Toast.makeText(context, R.string.notification_summary_needs_karsa, android.widget.Toast.LENGTH_SHORT).show()
         }
         true
       }
     }
   }
 
-  /** Lists SandFly's voice and the voice profiles, by name, to read notifications with. */
+  /** Lists Karsa's voice and the voice profiles, by name, to read notifications with. */
   private fun setUpVoices(preference: ListPreference) {
     // The time's voice can also be the voice of notifications, its default.
     val clock = preference.key == NotificationSettings.Companion.Keys.CLOCK_VOICE_PROFILE
@@ -308,7 +308,7 @@ abstract class NotificationXmlFragment(@XmlRes xml: Int, @StringRes private val 
       return DateFormat.getTimeFormat(context).format(calendar.time)
     }
 
-    /** Opens the system setting where the user gives SandFly notification access. */
+    /** Opens the system setting where the user gives Karsa notification access. */
     fun openAccessSettings(context: Context) {
       val component = ComponentName(context, NotificationListService::class.java)
       val intents =

@@ -31,7 +31,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 
-/** The key combo model of the SandFly and VoiceOver keymaps. */
+/** The key combo model of the Karsa and VoiceOver keymaps. */
 public class NewKeyComboModel implements KeyComboModel {
   public static final String PREF_KEY_PREFIX = "new_key_combo_model";
 
@@ -45,24 +45,24 @@ public class NewKeyComboModel implements KeyComboModel {
   @Nullable private final CustomKeymap customKeymap;
   // A custom keymap's shortcuts as it was made, which are its defaults.
   @Nullable private final KeyComboPersister originalPersister;
-  private final SandFlyKey sandFlyKey;
-  // Default shortcuts as pressed with the chosen SandFly key, by key, and the ones given out.
+  private final KarsaKey karsaKey;
+  // Default shortcuts as pressed with the chosen Karsa key, by key, and the ones given out.
   private final Map<String, KeyCombo> defaultKeyCombos = new HashMap<>();
   private final Set<KeyCombo> givenDefaultKeyCombos = new HashSet<>();
   // Shortcuts saved before this model was made.
   private final Set<KeyCombo> savedKeyCombos = new HashSet<>();
 
   public NewKeyComboModel(Context context) {
-    this(context, Keymap.SANDFLY);
+    this(context, Keymap.KARSA);
   }
 
   public NewKeyComboModel(Context context, Keymap keymap) {
     this(context, keymap, /* customKeymap= */ null);
   }
 
-  /** Makes the model of [customKeymap], which any SandFly key can be used with. */
+  /** Makes the model of [customKeymap], which any Karsa key can be used with. */
   public NewKeyComboModel(Context context, CustomKeymap customKeymap) {
-    this(context, Keymap.SANDFLY, customKeymap);
+    this(context, Keymap.KARSA, customKeymap);
   }
 
   private NewKeyComboModel(
@@ -71,13 +71,13 @@ public class NewKeyComboModel implements KeyComboModel {
     this.keymap = keymap;
     this.customKeymap = customKeymap;
     if (customKeymap != null) {
-      sandFlyKey = customKeymap.sandFlyKey(context);
+      karsaKey = customKeymap.karsaKey(context);
       persister = new KeyComboPersister(context, customKeymap.getPersisterPrefix());
       originalPersister = new KeyComboPersister(context, customKeymap.getOriginalPersisterPrefix());
     } else {
-      sandFlyKey = keymap.sandFlyKey(context);
-      KeymapDefaultsUpdate.update(context, keymap, sandFlyKey, keymap.persisterPrefix(sandFlyKey));
-      persister = new KeyComboPersister(context, keymap.persisterPrefix(sandFlyKey));
+      karsaKey = keymap.karsaKey(context);
+      KeymapDefaultsUpdate.update(context, keymap, karsaKey, keymap.persisterPrefix(karsaKey));
+      persister = new KeyComboPersister(context, keymap.persisterPrefix(karsaKey));
       originalPersister = null;
     }
     moveBrowseModeToggle();
@@ -95,15 +95,15 @@ public class NewKeyComboModel implements KeyComboModel {
 
   @Override
   public int getTriggerModifier() {
-    return sandFlyKey.getModifiers();
+    return karsaKey.getModifiers();
   }
 
   /** Returns the key keymap shortcuts are pressed with. */
-  public SandFlyKey getSandFlyKey() {
-    return sandFlyKey;
+  public KarsaKey getKarsaKey() {
+    return karsaKey;
   }
 
-  /** Returns the built-in keymap, or the SandFly keymap for a custom one. */
+  /** Returns the built-in keymap, or the Karsa keymap for a custom one. */
   public Keymap getKeymap() {
     return keymap;
   }
@@ -114,32 +114,32 @@ public class NewKeyComboModel implements KeyComboModel {
     return customKeymap;
   }
 
-  /** Returns whether shortcuts without the SandFly key work outside browse mode. */
+  /** Returns whether shortcuts without the Karsa key work outside browse mode. */
   public boolean arrowsNavigate() {
     return customKeymap != null ? customKeymap.getArrowsNavigate() : keymap.getArrowsNavigate();
   }
 
   /**
    * Returns whether the keymap is for keyboards without Ctrl, Meta or arrow keys: its shortcuts may
-   * be keys without the SandFly key, and the SandFly key with one of them does the same anywhere.
+   * be keys without the Karsa key, and the Karsa key with one of them does the same anywhere.
    */
   public boolean plainKeys() {
     return customKeymap != null ? customKeymap.getPlainKeys() : keymap.getPlainKeys();
   }
 
-  /** Returns whether SandFly key + R or O starts a shortcut of two keys one after the other. */
+  /** Returns whether Karsa key + R or O starts a shortcut of two keys one after the other. */
   public boolean usesSequences() {
     return customKeymap != null ? customKeymap.getUsesSequences() : keymap.getUsesSequences();
   }
 
   @Override
   public void notifyTriggerModifierChanged() {
-    // KeyComboManager makes a new model for a new SandFly key, whose shortcuts are kept apart.
+    // KeyComboManager makes a new model for a new Karsa key, whose shortcuts are kept apart.
   }
 
   @Override
   public String getPreferenceKeyForTriggerModifier() {
-    return customKeymap != null ? customKeymap.getSandFlyKeyPref() : keymap.getSandFlyKeyPref();
+    return customKeymap != null ? customKeymap.getKarsaKeyPref() : keymap.getKarsaKeyPref();
   }
 
   @Override
@@ -184,7 +184,7 @@ public class NewKeyComboModel implements KeyComboModel {
     return adaptedDefaultKeyCombo(key);
   }
 
-  /** Returns the default shortcut of [key] as pressed with the chosen SandFly key. */
+  /** Returns the default shortcut of [key] as pressed with the chosen Karsa key. */
   private KeyCombo adaptedDefaultKeyCombo(String key) {
     // A custom keymap's defaults are its shortcuts as it was made, pressed as they were.
     if (originalPersister != null) {
@@ -192,20 +192,20 @@ public class NewKeyComboModel implements KeyComboModel {
     }
     KeyCombo keyCombo = getNativeDefaultKeyCombo(key);
     // Two keys held together, such as Ctrl + Alt, can't be pressed twice: browse mode turns on and
-    // off with SandFly key + Q instead.
-    if (keyCombo.isSandFlyKeyPressedTwice() && !sandFlyKey.getCanBePressedTwice()) {
+    // off with Karsa key + Q instead.
+    if (keyCombo.isKarsaKeyPressedTwice() && !karsaKey.getCanBePressedTwice()) {
       return new KeyCombo(
           NO_MODIFIER, NO_PREFIX_KEY_CODE, KeyEvent.KEYCODE_Q, /* triggerModifierUsed= */ true);
     }
-    // A keymap's own fallback where the SandFly key makes two defaults the same keys.
+    // A keymap's own fallback where the Karsa key makes two defaults the same keys.
     if (keymap.getDefaults() != null) {
-      return keymap.getDefaults().defaultKeyCombo(context, key, keymap.getNativeKey(), sandFlyKey);
+      return keymap.getDefaults().defaultKeyCombo(context, key, keymap.getNativeKey(), karsaKey);
     }
-    return SandFlyKey.adapt(keyCombo, keymap.getNativeKey(), sandFlyKey);
+    return KarsaKey.adapt(keyCombo, keymap.getNativeKey(), karsaKey);
   }
 
   /**
-   * Returns the default shortcut of [key] as pressed with the chosen SandFly key. Where two
+   * Returns the default shortcut of [key] as pressed with the chosen Karsa key. Where two
    * defaults become the same keys with it, the first keeps them and the later one is unassigned.
    */
   private KeyCombo giveDefaultKeyCombo(String key) {
@@ -223,7 +223,7 @@ public class NewKeyComboModel implements KeyComboModel {
     return keyCombo;
   }
 
-  /** Returns the default shortcut of [key] as written for the keymap's own SandFly key. */
+  /** Returns the default shortcut of [key] as written for the keymap's own Karsa key. */
   private KeyCombo getNativeDefaultKeyCombo(String key) {
     if (keymap.getDefaults() != null) {
       return keymap.getDefaults().defaultKeyCombo(context, key);
@@ -234,7 +234,7 @@ public class NewKeyComboModel implements KeyComboModel {
           NO_MODIFIER, NO_PREFIX_KEY_CODE, KeyEvent.KEYCODE_SPACE, /* triggerModifierUsed= */ true);
     }
 
-    // Every key goes to Android, or to SandFly again.
+    // Every key goes to Android, or to Karsa again.
     if (key.equals(context.getString(R.string.keycombo_shortcut_toggle_keyboard_input))) {
       return new KeyCombo(
           KeyEvent.META_SHIFT_ON,
@@ -243,9 +243,9 @@ public class NewKeyComboModel implements KeyComboModel {
           /* triggerModifierUsed= */ true);
     }
 
-    // Browse mode turns on and off with the SandFly key pressed twice.
+    // Browse mode turns on and off with the Karsa key pressed twice.
     if (key.equals(context.getString(R.string.keycombo_shortcut_other_toggle_browse_mode_extra))) {
-      return KeyCombo.sandFlyKeyPressedTwice();
+      return KeyCombo.karsaKeyPressedTwice();
     }
 
     if (key.equals(context.getString(R.string.keycombo_shortcut_perform_long_click))) {
@@ -1356,10 +1356,10 @@ public class NewKeyComboModel implements KeyComboModel {
     }
 
     int keyCode = keyCombo.getKeyCode();
-    // Do not allow a key combo which consists of only modifiers, or of only the SandFly key.
+    // Do not allow a key combo which consists of only modifiers, or of only the Karsa key.
     if (KeyEvent.isModifierKey(keyCode)
         || keyCode == KeyEvent.KEYCODE_UNKNOWN
-        || (sandFlyKey.isHeldKey() && keyCode == sandFlyKey.getKeyCode())) {
+        || (karsaKey.isHeldKey() && keyCode == karsaKey.getKeyCode())) {
       return false;
     }
 
@@ -1368,14 +1368,14 @@ public class NewKeyComboModel implements KeyComboModel {
       return false;
     }
 
-    // Shortcuts while editing are keys without the SandFly key, pressed once, in any keymap.
+    // Shortcuts while editing are keys without the Karsa key, pressed once, in any keymap.
     if (keyCombo.isWhileEditing()) {
       return !keyCombo.isTriggerModifierUsed()
           && (keyCombo.getModifiers() & KeyCombo.PRESS_TYPES) == 0
           && keyCombo.getPrefixKeyCode() == NO_PREFIX_KEY_CODE;
     }
 
-    // Shortcuts in browse mode are keys without the SandFly key, pressed once, in the keyboard phone
+    // Shortcuts in browse mode are keys without the Karsa key, pressed once, in the keyboard phone
     // keymaps.
     if (keyCombo.isInBrowseMode()) {
       return plainKeys()
@@ -1386,7 +1386,7 @@ public class NewKeyComboModel implements KeyComboModel {
     }
 
     // A custom keymap and the keyboard phone keymap take any keys; the others' shortcuts are
-    // pressed with the SandFly key.
+    // pressed with the Karsa key.
     return customKeymap != null || plainKeys() || keyCombo.isTriggerModifierUsed();
   }
 
@@ -1400,7 +1400,7 @@ public class NewKeyComboModel implements KeyComboModel {
   }
 
   private String getTriggerModifierName() {
-    return context.getString(sandFlyKey.getNameRes());
+    return context.getString(karsaKey.getNameRes());
   }
 
   private void addKeyCombos() {
@@ -1663,9 +1663,9 @@ public class NewKeyComboModel implements KeyComboModel {
   }
 
   /**
-   * Browse mode had two shortcuts: the SandFly key pressed twice, which couldn't be changed, and
-   * SandFly key + Q. They are one now. Where the first was saved and the second is still SandFly key
-   * + Q or unassigned, the SandFly key pressed twice takes its place.
+   * Browse mode had two shortcuts: the Karsa key pressed twice, which couldn't be changed, and
+   * Karsa key + Q. They are one now. Where the first was saved and the second is still Karsa key
+   * + Q or unassigned, the Karsa key pressed twice takes its place.
    */
   private void moveBrowseModeToggle() {
     String oldKey = context.getString(R.string.keycombo_shortcut_other_toggle_browse_mode);
@@ -1679,7 +1679,7 @@ public class NewKeyComboModel implements KeyComboModel {
       if (!saved.contains(oldKey)) {
         continue;
       }
-      boolean twice = saved.getKeyCombo(oldKey).isSandFlyKeyPressedTwice();
+      boolean twice = saved.getKeyCombo(oldKey).isKarsaKeyPressedTwice();
       saved.remove(oldKey);
       if (!twice) {
         continue;
@@ -1687,10 +1687,10 @@ public class NewKeyComboModel implements KeyComboModel {
       KeyCombo current = saved.contains(key) ? saved.getKeyCombo(key) : new KeyCombo();
       if (current.equals(plusQ) || current.getKeyComboCode() == KEY_COMBO_CODE_UNASSIGNED) {
         if (originalPersister == null) {
-          // The keymap's default, the SandFly key pressed twice where it can be, takes its place.
+          // The keymap's default, the Karsa key pressed twice where it can be, takes its place.
           saved.remove(key);
         } else {
-          saved.saveKeyCombo(key, KeyCombo.sandFlyKeyPressedTwice());
+          saved.saveKeyCombo(key, KeyCombo.karsaKeyPressedTwice());
         }
       }
     }

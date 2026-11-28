@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Саптын аягын карап чыгуу</string>
     <string name="keycombo_menu_review_click">Карап чыгуу курсорунда чыкылдатуу</string>
     <string name="keycombo_menu_review_long_click">Карап чыгуу курсорунда узакка басып чыкылдатуу</string>
-    <string name="keycombo_menu_review_move_to_focus">Карап чыгуу курсорун SandFly фокусуна жылдыруу</string>
-    <string name="keycombo_menu_focus_review_cursor">SandFly фокусун карап чыгуу курсоруна жылдыруу</string>
+    <string name="keycombo_menu_review_move_to_focus">Карап чыгуу курсорун Karsa фокусуна жылдыруу</string>
+    <string name="keycombo_menu_focus_review_cursor">Karsa фокусун карап чыгуу курсоруна жылдыруу</string>
     <string name="keycombo_menu_review_cursor_on">Карап чыгуу курсорун күйгүзүү</string>
     <string name="keycombo_menu_review_cursor_off">Карап чыгуу курсорун өчүрүү</string>
     <string name="keycombo_menu_recognize_screen_text">Экрандагы текстти таануу</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">Кийинки объект жок</string>
     <string name="object_navigation_no_previous">Мурунку объект жок</string>
     <string name="no_focusable_item">Фокусталуучу нерсе жок</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">SandFly баскычысыз баскычтарды бул колдонмого өткөрүү</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Karsa баскычысыз баскычтарды бул колдонмого өткөрүү</string>
     <string name="pass_keys_to_app_on">Баскычтар %1$s колдонмосуна өткөрүлүүдө</string>
     <string name="pass_keys_to_app_off">Баскычтар %1$s колдонмосуна өткөрүлбөйт</string>
     <plurals name="object_navigation_group">
         <item quantity="one">Топ, %d нерсе</item>
         <item quantity="other">Топ, %d нерсе</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">SandFly баскычтоп киргизүүсүн күйгүзүү же өчүрүү</string>
-    <string name="keyboard_input_off">SandFly баскычтоп киргизүүсү өчүк</string>
-    <string name="keyboard_input_on">SandFly баскычтоп киргизүүсү күйүк</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Karsa баскычтоп киргизүүсүн күйгүзүү же өчүрүү</string>
+    <string name="keyboard_input_off">Karsa баскычтоп киргизүүсү өчүк</string>
+    <string name="keyboard_input_on">Karsa баскычтоп киргизүүсү күйүк</string>
 </resources>

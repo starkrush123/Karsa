@@ -2,12 +2,12 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="braille_ime_name">Fizična braillova tipkovnica</string>
   <string name="bd_application_name">Orodja za dostopnost Androida</string>
-  <string name="bd_ime_unavailable_activity_name">Braillova tipkovnica SandFly ni na voljo</string>
-  <string name="bd_ime_disabled_dialog_title">Vklop braillove tipkovnice SandFly</string>
+  <string name="bd_ime_unavailable_activity_name">Braillova tipkovnica Karsa ni na voljo</string>
+  <string name="bd_ime_disabled_dialog_title">Vklop braillove tipkovnice Karsa</string>
   <string name="bd_ime_disabled_dialog_message">Če želite tipkati prek zaslona braille, ta način vnosa vklopite v nastavitvah vnosa.</string>
   <string name="bd_ime_disabled_dialog_title_positive">Nastavitve vnosa</string>
   <string name="bd_ime_not_default_dialog_title">Preklop načina vnosa</string>
-  <string name="bd_ime_not_default_dialog_message">Če želite nadaljevati s tipkanjem, kot način vnosa nastavite braillovo tipkovnico SandFly.</string>
+  <string name="bd_ime_not_default_dialog_message">Če želite nadaljevati s tipkanjem, kot način vnosa nastavite braillovo tipkovnico Karsa.</string>
   <string name="bd_ime_not_default_dialog_positive">Preklopi vnos</string>
   <string name="type_unlabeled">Brez oznake</string>
   <string name="type_unlabeled_edittext">Neoznačeno polje za urejanje</string>
@@ -25,8 +25,8 @@
   <string name="overlay_pan_left_button">Premakni v levo</string>
   <string name="overlay_pan_right_button">Premakni v desno</string>
   <string name="bd_preferences_title">Zaslon braille</string>
-  <string name="bd_preferences_banner_talkback_off_subtitle">Če želite uporabljati zaslon braille, najprej vklopite funkcijo SandFly.</string>
-  <string name="bd_preferences_banner_talkback_off_button">Odpri SandFly</string>
+  <string name="bd_preferences_banner_talkback_off_subtitle">Če želite uporabljati zaslon braille, najprej vklopite funkcijo Karsa.</string>
+  <string name="bd_preferences_banner_talkback_off_button">Odpri Karsa</string>
   <string name="bd_preferences_banner_bluetooth_off_subtitle">Če želite uporabljati zaslon braille, najprej vklopite Bluetooth.</string>
   <string name="bd_preferences_banner_bluetooth_off_button">Vklopi Bluetooth</string>
   <string name="bd_preferences_banner_nearby_devices_permission_not_granted_subtitle">Če želite uporabljati zaslon braille, potrebuje aplikacija %s dostop do naprav v bližini.</string>
@@ -58,7 +58,7 @@
   <string name="bd_enhanced_keymap_dialog_message">Če želite uporabljati brskalni način, morate s privzete razporeditve tipk preklopiti na izboljšano razporeditev tipk. S to spremembo bodo posodobljeni nekateri ukazi za zaslon braille.</string>
   <string name="bd_enhanced_keymap_dialog_positive_button">Nastavitve</string>
   <string name="bd_command_change_dialog_title">Nekateri ukazi so bili posodobljeni</string>
-  <string name="bd_command_change_dialog_message">Ti ukazi za zaslon braille so bili posodobljeni v tej različici funkcije SandFly:\n\n• Prejšnji element: Pritisnite piki 1, 7\n\n• Naslednji element: Pritisnite piki 4, 8\n\n• Prejšnji kontrolnik za branje: Pritisnite pike 2, 3, 7, 8\n\n• Naslednji kontrolnik za branje: Pritisnite pike 5, 6, 7, 8</string>
+  <string name="bd_command_change_dialog_message">Ti ukazi za zaslon braille so bili posodobljeni v tej različici funkcije Karsa:\n\n• Prejšnji element: Pritisnite piki 1, 7\n\n• Naslednji element: Pritisnite piki 4, 8\n\n• Prejšnji kontrolnik za branje: Pritisnite pike 2, 3, 7, 8\n\n• Naslednji kontrolnik za branje: Pritisnite pike 5, 6, 7, 8</string>
   <string name="bd_preference_braille_contracted">Skrčena braillova pisava</string>
   <string name="bd_preference_braille_uncontracted">Neskrčena braillova pisava</string>
   <string name="bd_braille_grade_tips">Če želite hitro preklopiti med skrčeno in neskrčeno pisavo na zaslonu braille, pritisnite preslednico ter pike 1, 2, 4 in 5.\n\nTa ukaz deluje, če uporabljate jezik z obema stopnjama braillove pisave.</string>
@@ -71,15 +71,15 @@
   <string name="bd_commands_bindings_category_navigation_summary">Premikanje po elementih</string>
   <string name="bd_commands_bindings_category_system_actions_title">Dejanja sistema</string>
   <string name="bd_commands_bindings_category_system_actions_summary">Nazaj, domov, obvestila in drugo</string>
-  <string name="bd_commands_bindings_category_talkback_features_title">Funkcije SandFly</string>
-  <string name="bd_commands_bindings_category_talkback_features_summary">Meniji in nastavitve SandFly</string>
+  <string name="bd_commands_bindings_category_talkback_features_title">Funkcije Karsa</string>
+  <string name="bd_commands_bindings_category_talkback_features_summary">Meniji in nastavitve Karsa</string>
   <string name="bd_commands_bindings_category_braille_settings_title">Nastavitve za braillovo pisavo</string>
   <string name="bd_commands_bindings_category_braille_settings_summary">Jezik in nastavitve za braillovo pisavo</string>
   <string name="bd_commands_bindings_category_text_editing_title">Urejanje besedila</string>
   <string name="bd_commands_bindings_category_text_editing_summary">Premikanje kazalca in brisanje besedila</string>
   <string name="bd_commands_bindings_category_web_navigation_title">Pomikanje po spletu</string>
   <string name="bd_commands_bindings_category_web_navigation_summary">Bližnjice za premikanje po spletni vsebini, na primer po naslovih</string>
-  <string name="bd_key_bindings_sandfly_commands">Ukazi SandFly</string>
+  <string name="bd_key_bindings_karsa_commands">Ukazi Karsa</string>
   <string name="bd_key_bindings_reset_all">Ponastavi vse tipke</string>
   <string name="bd_key_bindings_no_keys">Ni tipk</string>
   <string name="bd_key_bindings_change_keys">Spremeni tipke</string>
@@ -234,10 +234,10 @@
   <string name="bd_cmd_global_all_apps">Odpiranje vseh aplikacij</string>
   <string name="bd_cmd_toggle_screen_search">Odpiranje pregleda zaslona</string>
   <string name="bd_cmd_edit_custom_label">Urejanje oznake po meri</string>
-  <string name="bd_cmd_open_talkback_menu">Odpiranje menija SandFly</string>
-  <string name="bd_cmd_toggle_voice_feedback">Vklop ali izklop govora SandFly</string>
+  <string name="bd_cmd_open_talkback_menu">Odpiranje menija Karsa</string>
+  <string name="bd_cmd_toggle_voice_feedback">Vklop ali izklop govora Karsa</string>
   <string name="bd_cmd_read_stop">Ustavi branje</string>
-  <string name="bd_cmd_talkback_settings">Odpiranje nastavitev funkcije SandFly</string>
+  <string name="bd_cmd_talkback_settings">Odpiranje nastavitev funkcije Karsa</string>
   <string name="bd_cmd_switch_to_next_input_language">Preklop na naslednji jezik za tipkanje</string>
   <string name="bd_cmd_switch_to_next_output_language">Preklop na naslednji jezik za branje</string>
   <string name="bd_cmd_toggle_contracted_mode">Preklop med skrčeno in neskrčeno</string>
@@ -310,15 +310,15 @@
   <string name="bd_cmd_subcategory_web_navigation_description">Po spletnih straneh se lahko hitro premikate tako, da uporabite ukaz za preklop v brskalni način in nato vnesete naslednje črkovne ali številske bližnjice.\n\nTe bližnjice lahko uporabljate tudi brez preklopa v brskalni način, vendar morate ukazom za »naprej« ali »naslednji« dodati piko 8.</string>
   <string name="bd_cmd_subcategory_title_web_navigation">Premikanje po tabeli</string>
   <string name="bd_turn_off_bd_confirm_dialog_title">Želite izklopiti nastavitev zaslona braille?</string>
-  <string name="bd_turn_off_bd_confirm_dialog_message">Kadar koli ga lahko znova vklopite v nastavitvah funkcije SandFly.</string>
+  <string name="bd_turn_off_bd_confirm_dialog_message">Kadar koli ga lahko znova vklopite v nastavitvah funkcije Karsa.</string>
   <string name="bd_turn_off_bd_confirm_dialog_positive_button">Izklopi</string>
   <string name="bd_notify_navigation_commands_unavailable_dialog_title">Nekateri ukazi niso na voljo</string>
-  <string name="bd_notify_navigation_commands_unavailable_dialog_message">Ukazi za krmarjenje, braillovo pisavo in nekatere funkcije SandFly niso na voljo med tipkanjem ali urejanjem.\n\nČe želite uporabljati te ukaze, najprej zaprite tipkovnico.</string>
+  <string name="bd_notify_navigation_commands_unavailable_dialog_message">Ukazi za krmarjenje, braillovo pisavo in nekatere funkcije Karsa niso na voljo med tipkanjem ali urejanjem.\n\nČe želite uporabljati te ukaze, najprej zaprite tipkovnico.</string>
   <string name="bd_caption_tutorial_dialog_title">Podnapisi na zaslonu braille</string>
   <string name="bd_caption_tutorial_dialog_message">Če želite prikazati ali skriti podnapise za ta videoposnetek, pritisnite preslednico in pike 1, 4, 7, 8.\n\nZa samodejni prikaz podnapisov za podprto predstavnost vklopite »Pokaži podnapise na zaslonu braille« v nastavitvah.</string>
   <string name="bd_caption_tutorial_dialog_checkbox">Vedno pokaži to sporočilo, ko so podnapisi na voljo</string>
   <string name="bd_usb_connect_dialog_title">Zaslon braille je povezan prek kabla USB</string>
-  <string name="bd_usb_connect_dialog_message">Baterija naprave %s se uporablja za polnjenje zaslona braille.\n\nČe želite preklopiti na Bluetooth, odklopite kabel ali zvezdišče USB in odprite »Nastavitve funkcije SandFly« &gt; »Zaslon braille«.</string>
+  <string name="bd_usb_connect_dialog_message">Baterija naprave %s se uporablja za polnjenje zaslona braille.\n\nČe želite preklopiti na Bluetooth, odklopite kabel ali zvezdišče USB in odprite »Nastavitve funkcije Karsa« &gt; »Zaslon braille«.</string>
   <string name="bd_device">telefon</string>
   <string name="bd_battery_low_dialog_title">Baterija je skoraj prazna (%s)</string>
   <string name="bd_battery_low_dialog_message">Baterija %s naprave se uporablja za polnjenje zaslona braille.\n\nČe želite varčevati z energijo baterije:\n\n
@@ -330,19 +330,19 @@
   <string name="popup_message_history_clear">Počisti vse</string>
   <string name="popup_message_history_empty">Prazno</string>
   <string name="popup_message_history_consent_dialog_title">Želite vklopiti zgodovino sporočil v napravi?</string>
-  <string name="popup_message_history_consent_dialog_msg">S tem boste v funkciji SandFly shranili nekatera sporočila, kot so obvestila in alarmi. To nastavitev lahko kadar koli spremenite.</string>
+  <string name="popup_message_history_consent_dialog_msg">S tem boste v funkciji Karsa shranili nekatera sporočila, kot so obvestila in alarmi. To nastavitev lahko kadar koli spremenite.</string>
   <string name="popup_message_history_consent_dialog_positive_btn">Vklopi</string>
   <string name="popup_message_history_consent_dialog_negative_btn">Ne, hvala</string>
     <string name="external_display_channel">Zasloni braille iz drugih aplikacij</string>
-    <string name="external_display_ask_title">Dovoliti, da je <xliff:g id="app" example="Notetaker">%1$s</xliff:g> zaslon braille za SandFly?</string>
-    <string name="external_display_ask_text">SandFly ga ne bo uporabljal, dokler tega ne dovolite.</string>
-    <string name="external_display_warning">Aplikacija <xliff:g id="app" example="Notetaker">%1$s</xliff:g> bo lahko brala vse, kar SandFly prikaže v brajici, kar je lahko karkoli na zaslonu, vključno s sporočili in besedilom, ki ga vnašate. Napravo bo lahko tudi upravljala tako kot vi z zaslonom braille: tipkala, odpirala aplikacije in izvajala kateri koli ukaz SandFly. Dovolite samo aplikacije, ki jim zaupate.</string>
+    <string name="external_display_ask_title">Dovoliti, da je <xliff:g id="app" example="Notetaker">%1$s</xliff:g> zaslon braille za Karsa?</string>
+    <string name="external_display_ask_text">Karsa ga ne bo uporabljal, dokler tega ne dovolite.</string>
+    <string name="external_display_warning">Aplikacija <xliff:g id="app" example="Notetaker">%1$s</xliff:g> bo lahko brala vse, kar Karsa prikaže v brajici, kar je lahko karkoli na zaslonu, vključno s sporočili in besedilom, ki ga vnašate. Napravo bo lahko tudi upravljala tako kot vi z zaslonom braille: tipkala, odpirala aplikacije in izvajala kateri koli ukaz Karsa. Dovolite samo aplikacije, ki jim zaupate.</string>
     <string name="external_display_allow">Dovoli</string>
     <string name="external_display_deny">Ne dovoli</string>
     <string name="external_display_in_use_title"><xliff:g id="app" example="Notetaker">%1$s</xliff:g> je vaš zaslon braille</string>
-    <string name="external_display_in_use_text">Medtem ko ga SandFly uporablja, lahko <xliff:g id="app" example="Notetaker">%1$s</xliff:g> bere zaslon in upravlja napravo.</string>
+    <string name="external_display_in_use_text">Medtem ko ga Karsa uporablja, lahko <xliff:g id="app" example="Notetaker">%1$s</xliff:g> bere zaslon in upravlja napravo.</string>
     <string name="external_displays_title">Zasloni iz drugih aplikacij</string>
-    <string name="external_displays_summary">Aplikacije, ki jim dovolite, so lahko zasloni braille za SandFly. Aplikacija, ki je zaslon braille, lahko bere zaslon in upravlja napravo.</string>
+    <string name="external_displays_summary">Aplikacije, ki jim dovolite, so lahko zasloni braille za Karsa. Aplikacija, ki je zaslon braille, lahko bere zaslon in upravlja napravo.</string>
     <string name="external_displays_none">Nobena aplikacija ne more biti zaslon braille.</string>
     <string name="bd_preference_hide_screen_keyboard_title">Skrivanje zaslonske tipkovnice</string>
     <string name="bd_turn_braille_on_screen_overlay_on">Izhod v braillovi pisavi na zaslonu je vklopljen</string>

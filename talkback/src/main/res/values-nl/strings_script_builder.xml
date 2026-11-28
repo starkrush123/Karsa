@@ -162,7 +162,7 @@
     <string name="script_builder_speech_find">Te vervangen tekst</string>
     <string name="script_builder_speech_replace_with">Vervangen door</string>
     <string name="script_builder_speech_text">Tekst</string>
-    <string name="script_builder_speech_text_help">{text} is wat SandFly zou zeggen.</string>
+    <string name="script_builder_speech_text_help">{text} is wat Karsa zou zeggen.</string>
     <string name="script_builder_when_app_leave">Als de app wordt gesloten</string>
     <string name="script_builder_when_text_change">Als tekst verandert</string>
     <string name="script_builder_when_content_change">Als het scherm verandert</string>
@@ -182,7 +182,7 @@
     <string name="script_builder_time">Tijd</string>
     <string name="script_builder_time_error">Voer een tijd in zoals 08:30</string>
     <string name="script_builder_command_defaults">Standaardwaarden bij delen</string>
-    <string name="script_builder_command_menu">In het SandFly-menu</string>
+    <string name="script_builder_command_menu">In het Karsa-menu</string>
     <string name="script_builder_command_control">Als leesinstelling</string>
     <string name="script_builder_command_gesture">Gebaar</string>
     <string name="script_builder_command_keys">Toetsen</string>
@@ -219,7 +219,7 @@
         <item quantity="other">Tot %1$d niveaus</item>
     </plurals>
     <string name="script_builder_change_speech">Spraak wijzigen</string>
-    <string name="script_builder_change_speech_summary">Verwijderen, vervangen of herschikken wat SandFly voor het item zegt</string>
+    <string name="script_builder_change_speech_summary">Verwijderen, vervangen of herschikken wat Karsa voor het item zegt</string>
     <string name="script_builder_edits">Bewerkingen</string>
     <string name="script_builder_add_edit">Bewerking toevoegen</string>
     <string name="script_builder_edit_remove">Tekst verwijderen</string>
@@ -272,9 +272,9 @@
     <string name="script_builder_read_place">Item %1$s erin</string>
     <string name="script_builder_read_text_before">Tekst ervoor</string>
     <string name="script_builder_read_above">Indien leeg, het item erboven gebruiken</string>
-    <string name="script_ai_build">Script bouwen met SandFly Pro</string>
-    <string name="script_ai_change">Wijzigen met SandFly Pro</string>
-    <string name="script_ai_review">Geschreven door SandFly Pro</string>
+    <string name="script_ai_build">Script bouwen met Karsa Pro</string>
+    <string name="script_ai_change">Wijzigen met Karsa Pro</string>
+    <string name="script_ai_review">Geschreven door Karsa Pro</string>
     <string name="script_ai_held">Niet toegestaan tot geaccepteerd: %1$s</string>
     <string name="script_ai_accept">Accepteren</string>
     <string name="script_ai_ask_changes">Wijzigingen vragen</string>

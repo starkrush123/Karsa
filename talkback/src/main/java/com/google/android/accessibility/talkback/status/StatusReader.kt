@@ -69,7 +69,7 @@ class StatusReader(private val context: Context, private val batteryMonitor: Bat
   private val displayInfoCallbacks = mutableMapOf<Int, Pair<TelephonyManager, TelephonyCallback>>()
   private var subscriptionsListener: SubscriptionManager.OnSubscriptionsChangedListener? = null
 
-  /** Whether SandFly's hide screen curtain covers the screen now. */
+  /** Whether Karsa's hide screen curtain covers the screen now. */
   var screenHidden: BooleanSupplier = BooleanSupplier { false }
 
   /** Starts following the network type that the status bar shows for each active SIM. */

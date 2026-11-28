@@ -37,7 +37,7 @@
     <string name="notification_private_format_message">Shaxsiy bildirishnoma mazmuni oʻrniga aytiladi. Oʻrinbosarlar: {app}, {category} va {time}.</string>
     <string name="notification_category_voice">Ovoz</string>
     <string name="notification_voice_title">Ovoz</string>
-    <string name="notification_voice_sandfly">SandFlyning ovozi</string>
+    <string name="notification_voice_karsa">Karsaning ovozi</string>
     <string name="notification_detect_language_title">Tilni aniqlash</string>
     <string name="notification_detect_language_summary">Har bir bildirishnomani u yozilgan tilda aytadi. Matndan nutqqa boʻlimida “Tilni avtomatik almashtirish” kerak.</string>
     <string name="notification_sound_before_title">Bildirishnomalardan oldin ovoz</string>
@@ -117,7 +117,7 @@
     <string name="notification_summary_newest_first_title">Avval eng yangilari</string>
     <string name="notification_summary_name_title">Sizning ismingiz</string>
     <string name="notification_summary_gap_title">Bildirishnomalar orasida pauza</string>
-    <string name="notification_summary_needs_sandfly">Bildirishnomalarni oʻqish uchun SandFly-ni yoqing</string>
+    <string name="notification_summary_needs_karsa">Bildirishnomalarni oʻqish uchun Karsa-ni yoqing</string>
     <string name="notification_summary_no_access">Bildirishnomaga kirish oʻchirilgan</string>
     <string name="notification_summary_morning">Xayrli tong.</string>
     <string name="notification_summary_afternoon">Hayrli kun.</string>
@@ -199,7 +199,7 @@
     <string name="notification_outcome_busy">Oʻqilmadi: boshqa bildirishnoma oʻqildi</string>
     <string name="notification_outcome_call">Kiruvchi telefon qoʻngʻirogʻi sifatida eʼlon qilindi</string>
     <string name="notification_outcome_waiting">Oʻqilishini kutmoqda</string>
-    <string name="notification_outcome_sandfly_voice">SandFly ovozida oʻqildi: ovozli profil ishlamadi</string>
+    <string name="notification_outcome_karsa_voice">Karsa ovozida oʻqildi: ovozli profil ishlamadi</string>
     <string name="notification_outcome_silenced">Oʻqilmadi: nutq ovozsiz</string>
     <string name="notification_outcome_cancelled">Oʻqilmadi: boshlanishidan oldin toʻxtatildi</string>
     <string name="notification_outcome_too_many">Oʻqilmadi: juda koʻp bildirishnoma kutmoqda</string>
@@ -251,7 +251,7 @@
     <string name="notification_time_end">Tugash</string>
     <string name="notification_time_days">Kunlar</string>
     <string name="notification_time_range"><xliff:g id="start" example="22:00">%1$s</xliff:g> dan <xliff:g id="end" example="07:00">%2$s</xliff:g> gacha</string>
-    <string name="notification_permission_needed">SandFly ushbu shart uchun bu ruxsatni talab qiladi</string>
+    <string name="notification_permission_needed">Karsa ushbu shart uchun bu ruxsatni talab qiladi</string>
     <string name="notification_cond_bluetooth"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g> ulangan</string>
     <string name="notification_cond_bluetooth_not"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g> ulanmagan</string>
     <string name="notification_cond_bluetooth_any">Bluetooth audio qurilmasi ulangan</string>
@@ -296,13 +296,13 @@
     <string name="notification_action_always_read">sokin soatlarda va bildirishnomalar oʻqilmaydigan boshqa vaqtlarda ham oʻqish</string>
     <string name="notification_action_voice">ovoz profili bilan oʻqish</string>
     <string name="notification_action_voice_value"><xliff:g id="profile" example="DECtalk">%1$s</xliff:g> bilan oʻqish</string>
-    <string name="notification_action_voice_sandfly">SandFly ovozi bilan oʻqish</string>
+    <string name="notification_action_voice_karsa">Karsa ovozi bilan oʻqish</string>
     <string name="notification_voice_removed">Olib tashlangan ovoz profili</string>
     <string name="notification_action_format_value"><xliff:g id="format" example="{app}: {title}">%1$s</xliff:g> nutq formatidan foydalanish</string>
     <string name="notification_action_max_words_value"><xliff:g id="words" example="10 words">%1$s</xliff:g>gacha oʻqish</string>
     <string name="notification_off">Oʻchiq</string>
     <string name="notification_on">Yoniq</string>
-    <string name="notification_never_again">SandFly qayta ishga tushguncha</string>
+    <string name="notification_never_again">Karsa qayta ishga tushguncha</string>
     <string name="notification_percent"><xliff:g id="percent" example="100">%1$d</xliff:g>%%</string>
     <string name="notification_speech_tile_label">Bildirishnomalarni ovoz chiqarib oʻqish</string>
     <string name="notification_speech_now_on">Bildirishnomalarni ovoz chiqarib oʻqish yoqilgan</string>
@@ -313,8 +313,8 @@
     <string name="shortcut_read_last_notification">Oxirgi bildirishnomani qayta oʻqish</string>
     <string name="shortcut_stop_notification">Bildirishnomani oʻqishni toʻxtatish</string>
     <string name="notification_test_posting">5 soniyadan soʻng sinov bildirishnomasi keladi</string>
-    <string name="notification_test_not_allowed">Avval SandFly’ga bildirishnomalarni koʻrsatishga ruxsat bering</string>
-    <string name="notification_test_content_title">SandFly test</string>
+    <string name="notification_test_not_allowed">Avval Karsa’ga bildirishnomalarni koʻrsatishga ruxsat bering</string>
+    <string name="notification_test_content_title">Karsa test</string>
     <string name="notification_test_content_text">Bu bildirishnoma sozlamalaringiz boʻyicha oʻqiladigan sinov bildirishnomasi. 123456</string>
     <string name="notification_automation_on">Bildirishnomalarni oʻqishni yoqish</string>
     <string name="notification_automation_off">Bildirishnomalarni oʻqishni oʻchirish</string>
@@ -398,5 +398,5 @@
         <item quantity="one"><xliff:g id="percent" example="76">%d</xliff:g> foiz</item>
         <item quantity="other"><xliff:g id="percent" example="76">%d</xliff:g> foiz</item>
     </plurals>
-    <string name="notification_over_other_voice_title">SandFly nutqi ustidan boshqa ovozda oʻqish</string>
+    <string name="notification_over_other_voice_title">Karsa nutqi ustidan boshqa ovozda oʻqish</string>
 </resources>

@@ -3,7 +3,7 @@
     <!-- Help & feedback: opens the user guide. -->
     <string name="title_pref_user_guide">User guide</string>
     <!-- Title at the top of the user guide page. -->
-    <string name="user_guide_title">SandFly User Guide</string>
+    <string name="user_guide_title">Karsa User Guide</string>
     <!-- Heading of the table of contents of the user guide. -->
     <string name="user_guide_contents">Contents</string>
     <!-- Heading of an appendix of the user guide, such as "Appendix A: Default gestures". -->
@@ -16,8 +16,8 @@
     <string name="user_guide_command">Command</string>
     <!-- Column heading in the user guide's lists of keyboard shortcuts. -->
     <string name="user_guide_keyboard_shortcut">Keyboard shortcut</string>
-    <!-- Line before the keyboard shortcuts of a keymap in the user guide, such as "SandFly key: Insert". -->
-    <string name="user_guide_sandfly_key">SandFly key: <xliff:g id="key" example="Insert">%1$s</xliff:g></string>
+    <!-- Line before the keyboard shortcuts of a keymap in the user guide, such as "Karsa key: Insert". -->
+    <string name="user_guide_karsa_key">Karsa key: <xliff:g id="key" example="Insert">%1$s</xliff:g></string>
     <!-- Shown when the user guide can't be shown, such as without a web view. -->
     <string name="user_guide_unavailable">The user guide can\'t open on this device.</string>
 </resources>

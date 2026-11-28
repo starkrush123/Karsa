@@ -30,9 +30,9 @@ import java.io.File
 import java.io.FileNotFoundException
 
 /**
- * Shares Backtalk Aaron's settings and custom labels, read-only, with SandFly.
+ * Shares Backtalk Aaron's settings and custom labels, read-only, with Karsa.
  *
- * Only SandFly, signed with its own key, can use it, and only from Backtalk Aaron. It
+ * Only Karsa, signed with its own key, can use it, and only from Backtalk Aaron. It
  * lists the files at content://<authority>/files and opens one at
  * content://<authority>/file/<directory>/<name>. Only the files that [MigrationFiles] allows are
  * served, and only from their own directories.
@@ -75,7 +75,7 @@ class SettingsExportProvider : ContentProvider() {
     return ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
   }
 
-  /** Refuses every app but SandFly, and refuses everyone when this app is not Backtalk Aaron. */
+  /** Refuses every app but Karsa, and refuses everyone when this app is not Backtalk Aaron. */
   private fun checkCaller(context: Context) {
     val caller = callingPackage
     if (
@@ -83,7 +83,7 @@ class SettingsExportProvider : ContentProvider() {
         caller != AppIdMove.NEW_PACKAGE ||
         !AppIdMove.isSignedBy(context.packageManager, caller, AppIdMove.NEW_CERT_SHA256)
     ) {
-      throw SecurityException("Settings are shared only with SandFly, not with $caller")
+      throw SecurityException("Settings are shared only with Karsa, not with $caller")
     }
   }
 

@@ -38,7 +38,7 @@ public class ScrollActionRecord {
   // Calling features that caused scroll
   public static final String FOCUS = "FOCUS";
 
-  /** SandFly scrolling a list ahead so that the item after the focused one is on screen. */
+  /** Karsa scrolling a list ahead so that the item after the focused one is on screen. */
   public static final String SCROLL_AHEAD = "SCROLL_AHEAD";
 
   /** Copy text from screen scrolling a list or page to collect its text. */

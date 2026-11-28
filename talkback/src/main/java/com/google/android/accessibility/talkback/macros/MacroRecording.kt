@@ -91,7 +91,7 @@ object MacroRecording {
     val regex: Boolean = false,
   ) : Action()
 
-  /** A SandFly command, such as Back. */
+  /** A Karsa command, such as Back. */
   data class Command(override val time: Long, override val pkg: String?, val value: String) : Action()
 
   /** An app opened, by its [OpenAppActions][com.google.android.accessibility.talkback.gesture.OpenAppActions] value. */
@@ -117,7 +117,7 @@ object MacroRecording {
 
   private const val REGEX_SPECIAL = "\\^$.|?*+()[]{}"
 
-  /** The app SandFly reads the notification shade and quick settings of. */
+  /** The app Karsa reads the notification shade and quick settings of. */
   const val SYSTEM_UI = "com.android.systemui"
 
   /** The most actions a run that repeats can have. */

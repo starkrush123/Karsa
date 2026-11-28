@@ -458,7 +458,7 @@ class VolumeKeyPressesTest {
     assign(up = KeyCommands(null, null, "P"), down = KeyCommands("B", null, null))
     down(KEYCODE_VOLUME_UP)
     advance(400)
-    // The command paused SandFly, which took the release without cancelling.
+    // The command paused Karsa, which took the release without cancelling.
     presses.onKeyState(KEYCODE_VOLUME_UP, down = false)
     advance(1000)
     assertTrue(press(KEYCODE_VOLUME_DOWN))

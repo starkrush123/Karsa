@@ -667,7 +667,7 @@ class TrackedGestureTest {
   }
 
   @Test
-  fun twoFingerSwipeIsAGestureWhileSandFlyHandlesThem() {
+  fun twoFingerSwipeIsAGestureWhileKarsaHandlesThem() {
     monitor.setTwoFingerPassthroughEnabled(false)
     twoFingerMove(100f, 300f)
     assertEquals(false, requestedDragging())
@@ -706,7 +706,7 @@ class TrackedGestureTest {
   }
 
   @Test
-  fun rotationWorksWhileSandFlyHandlesTwoFingerSwipes() {
+  fun rotationWorksWhileKarsaHandlesTwoFingerSwipes() {
     monitor.setTwoFingerPassthroughEnabled(false)
     twoFingerTurn(60.0)
     assertEquals(true, service.gestures.isNotEmpty())
@@ -1183,14 +1183,14 @@ class TrackedGestureTest {
   }
 
   @Test
-  fun scrubIsStillAScrubWhileSandFlyHandlesTwoFingerSwipes() {
+  fun scrubIsStillAScrubWhileKarsaHandlesTwoFingerSwipes() {
     monitor.setTwoFingerPassthroughEnabled(false)
     twoFingerMove(100f, 200f, 100f)
     assertEquals(listOf(GESTURE_2_FINGER_SCRUB), service.gestures)
   }
 
   @Test
-  fun upAndDownScrubIsStillAScrubWhileSandFlyHandlesTwoFingerSwipes() {
+  fun upAndDownScrubIsStillAScrubWhileKarsaHandlesTwoFingerSwipes() {
     monitor.setTwoFingerPassthroughEnabled(false)
     twoFingerPath(0f, -110f, 0f, 0f)
     assertEquals(listOf(GESTURE_2_FINGER_SCRUB), service.gestures)

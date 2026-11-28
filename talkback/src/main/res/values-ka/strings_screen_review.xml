@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">ხაზის ბოლოს მიმოხილვა</string>
     <string name="keycombo_menu_review_click">დაწკაპუნება მიმოხილვის კურსორთან</string>
     <string name="keycombo_menu_review_long_click">ხანგრძლივი დაწკაპუნება მიმოხილვის კურსორთან</string>
-    <string name="keycombo_menu_review_move_to_focus">მიმოხილვის კურსორის გადატანა SandFly-ის ფოკუსზე</string>
-    <string name="keycombo_menu_focus_review_cursor">SandFly-ის ფოკუსის გადატანა მიმოხილვის კურსორზე</string>
+    <string name="keycombo_menu_review_move_to_focus">მიმოხილვის კურსორის გადატანა Karsa-ის ფოკუსზე</string>
+    <string name="keycombo_menu_focus_review_cursor">Karsa-ის ფოკუსის გადატანა მიმოხილვის კურსორზე</string>
     <string name="keycombo_menu_review_cursor_on">მიმოხილვის კურსორის ჩართვა</string>
     <string name="keycombo_menu_review_cursor_off">მიმოხილვის კურსორის გამორთვა</string>
     <string name="keycombo_menu_recognize_screen_text">ეკრანზე ტექსტის ამოცნობა</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">შემდეგი ობიექტი არ არის</string>
     <string name="object_navigation_no_previous">წინა ობიექტი არ არის</string>
     <string name="no_focusable_item">ფოკუსირებადი ერთეული არ არის</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">SandFly-ის კლავიშის გარეშე კლავიშების გადაცემა ამ აპისთვის</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Karsa-ის კლავიშის გარეშე კლავიშების გადაცემა ამ აპისთვის</string>
     <string name="pass_keys_to_app_on">კლავიშები გადაეცემა: %1$s</string>
     <string name="pass_keys_to_app_off">კლავიშები აღარ გადაეცემა: %1$s</string>
     <plurals name="object_navigation_group">
         <item quantity="one">ჯგუფი, %d ერთეული</item>
         <item quantity="other">ჯგუფი, %d ერთეული</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">SandFly-ის კლავიატურის შეყვანის ჩართვა და გამორთვა</string>
-    <string name="keyboard_input_off">SandFly-ის კლავიატურის შეყვანა გამორთულია</string>
-    <string name="keyboard_input_on">SandFly-ის კლავიატურის შეყვანა ჩართულია</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Karsa-ის კლავიატურის შეყვანის ჩართვა და გამორთვა</string>
+    <string name="keyboard_input_off">Karsa-ის კლავიატურის შეყვანა გამორთულია</string>
+    <string name="keyboard_input_on">Karsa-ის კლავიატურის შეყვანა ჩართულია</string>
 </resources>

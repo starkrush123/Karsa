@@ -1,16 +1,16 @@
 ## Gestures {#gestures}
 
-SandFly runs a command for each gesture you make on the touch screen: swipes, taps, slides from the edges of the screen, two-finger turns and more. Most gestures can run any command, and you can change them in **Gestures**. This chapter describes the kinds of gestures, the settings on the **Gestures** screen, gestures in single apps and gesture profiles.
+Karsa runs a command for each gesture you make on the touch screen: swipes, taps, slides from the edges of the screen, two-finger turns and more. Most gestures can run any command, and you can change them in **Gestures**. This chapter describes the kinds of gestures, the settings on the **Gestures** screen, gestures in single apps and gesture profiles.
 
 The commands that each gesture runs by default are listed in [](#appendix-gestures). The commands themselves are described in [](#commands).
 
-### How SandFly recognizes gestures {#gestures-recognition}
+### How Karsa recognizes gestures {#gestures-recognition}
 
-A touch that rests on the screen or moves slowly is touch exploration: SandFly reads the item under the finger. A touch that moves quickly, or taps, is a gesture. See [](#reading) for touch exploration.
+A touch that rests on the screen or moves slowly is touch exploration: Karsa reads the item under the finger. A touch that moves quickly, or taps, is a gesture. See [](#reading) for touch exploration.
 
-On Android 13 and later, SandFly recognizes gestures itself. Many gestures in this chapter need this: the rotor, edge gestures, corner gestures, the scrub, pinch and spread, swipe and hold, three-part swipes, two-stroke swipes, tap then swipe, two-finger angle gestures, the one-finger triple-tap and quadruple-tap, the quadruple-tap with three fingers, the two-finger double-tap at the top and bottom of the screen and the four-finger taps on the top or bottom half of the screen. The timing settings on the **Gestures** screen need it too. Gestures with two or more fingers need Android 11 or later.
+On Android 13 and later, Karsa recognizes gestures itself. Many gestures in this chapter need this: the rotor, edge gestures, corner gestures, the scrub, pinch and spread, swipe and hold, three-part swipes, two-stroke swipes, tap then swipe, two-finger angle gestures, the one-finger triple-tap and quadruple-tap, the quadruple-tap with three fingers, the two-finger double-tap at the top and bottom of the screen and the four-finger taps on the top or bottom half of the screen. The timing settings on the **Gestures** screen need it too. Gestures with two or more fingers need Android 11 or later.
 
-Recognition by SandFly is controlled by **Developer settings** > **Handle gestures in SandFly**, which is on by default. When you turn it off, Android recognizes gestures, and the gestures and settings above are not available. Turn SandFly off and on again after you change this setting.
+Recognition by Karsa is controlled by **Developer settings** > **Handle gestures in Karsa**, which is on by default. When you turn it off, Android recognizes gestures, and the gestures and settings above are not available. Turn Karsa off and on again after you change this setting.
 
 ### Taps {#gestures-taps}
 
@@ -19,23 +19,23 @@ Recognition by SandFly is controlled by **Developer settings** > **Handle gestur
 - **Two fingers at the top and bottom**: **Double-tap with 2 fingers, top and bottom** is a separate gesture. While it has a command, a two-finger double-tap with one finger in the top third of the screen and the other in the bottom third runs it instead of **Double-tap with 2 fingers**. Top and bottom are the ends of the device held upright: on a phone, the earpiece end and the charging port end, also when the screen is turned sideways.
 - **Four fingers on half of the screen**: **Tap with 4 fingers on top half** and **Tap with 4 fingers on bottom half** are separate gestures. While one of them has a command, a four-finger tap on that half runs it instead of **Tap with 4 fingers**.
 
-A tap with two, three or four fingers runs its command as the fingers lift, unless a longer gesture that starts with the same taps has a command, such as a further tap, a tap and hold, or a tap then swipe. Then SandFly waits for the next tap. When any finger moves during a multi-finger tap, the touch is no longer a tap. A quadruple-tap with three fingers always runs at once.
+A tap with two, three or four fingers runs its command as the fingers lift, unless a longer gesture that starts with the same taps has a command, such as a further tap, a tap and hold, or a tap then swipe. Then Karsa waits for the next tap. When any finger moves during a multi-finger tap, the touch is no longer a tap. A quadruple-tap with three fingers always runs at once.
 
-A one-finger double-tap runs as the finger lifts, unless **Triple-tap** or **Quadruple-tap** has a command. Then SandFly waits for a further tap, and a double-tap activates after that wait. A triple-tap waits only while **Quadruple-tap** has a command. In a corner with a corner gesture, taps are corner taps; see [](#gestures-corners).
+A one-finger double-tap runs as the finger lifts, unless **Triple-tap** or **Quadruple-tap** has a command. Then Karsa waits for a further tap, and a double-tap activates after that wait. A triple-tap waits only while **Quadruple-tap** has a command. In a corner with a corner gesture, taps are corner taps; see [](#gestures-corners).
 
-**Time between one-finger taps** sets how long SandFly waits for a further one-finger tap. See [](#gestures-timing).
+**Time between one-finger taps** sets how long Karsa waits for a further one-finger tap. See [](#gestures-timing).
 
 ### Swipes {#gestures-swipes}
 
 A swipe moves one or more fingers quickly across the screen in one direction. One-finger swipes left and right move to the previous and next item, and swipes up and down change the value of the current reading control. See [](#reading).
 
-Two-finger swipes either scroll the app or run SandFly commands; see [](#gestures-two-finger-swipes). Three- and four-finger swipes run SandFly commands.
+Two-finger swipes either scroll the app or run Karsa commands; see [](#gestures-two-finger-swipes). Three- and four-finger swipes run Karsa commands.
 
 #### Back-and-forth and angle gestures {#gestures-two-direction}
 
 A back-and-forth gesture swipes one way and back without lifting the finger, such as **Swipe up then down**. An angle gesture swipes one way and then turns at a right angle, such as **Swipe down then right**. They are in the **1 finger back-and-forth** and **1 finger angle** categories of the **Gestures** screen.
 
-**2 finger angle** has eight angle gestures with two fingers, such as **Swipe up then right with 2 fingers**. They do nothing by default, work only while **Handle two-finger swipes in SandFly** is on, and are hidden while it is off. Two fingers moved one way and back are the scrub, so there are no two-finger back-and-forth gestures.
+**2 finger angle** has eight angle gestures with two fingers, such as **Swipe up then right with 2 fingers**. They do nothing by default, work only while **Handle two-finger swipes in Karsa** is on, and are hidden while it is off. Two fingers moved one way and back are the scrub, so there are no two-finger back-and-forth gestures.
 
 **Recognize swipes before lifting** turns off and hides the one-finger back-and-forth and angle gestures and the two-finger angle gestures. See [](#gestures-swipes-before-lift).
 
@@ -55,7 +55,7 @@ These 16 gestures are at the end of the **1 finger**, **1 finger back-and-forth*
 
 A two-stroke swipe is two one-finger swipes with the finger lifted between them, such as **Swipe right, lift, then swipe up**. Either swipe can be a one-direction, back-and-forth or angle swipe, such as **Swipe up then left, lift, then swipe right** or **Swipe up, lift, then swipe right then down**, which makes 256 gestures, including the same swipe twice. They do nothing by default. On the **Gestures** screen, the 16 made of one-direction swipes are in the **Two-stroke swipes** category, those that start with a one-direction swipe and end with a back-and-forth or angle swipe are in **Two-stroke swipes ending with back-and-forth or angle**, and the others are in a category for each first swipe, such as **Two-stroke swipes starting with Swipe up then left**.
 
-They work only while **Time between two-stroke swipes** is set; see [](#gestures-timing). While it's **Off**, the two-stroke swipe categories are hidden. The second swipe must start within that time after the first lifts. After a swipe, SandFly waits for a second swipe only when a two-stroke swipe that starts with that swipe has a command, in the gesture layout, the gesture profile in use or the gestures of the app; other swipes run at once. When the time passes, or the next touch is a tap, touch exploration or a gesture with more fingers, the first swipe runs as an ordinary swipe.
+They work only while **Time between two-stroke swipes** is set; see [](#gestures-timing). While it's **Off**, the two-stroke swipe categories are hidden. The second swipe must start within that time after the first lifts. After a swipe, Karsa waits for a second swipe only when a two-stroke swipe that starts with that swipe has a command, in the gesture layout, the gesture profile in use or the gestures of the app; other swipes run at once. When the time passes, or the next touch is a tap, touch exploration or a gesture with more fingers, the first swipe runs as an ordinary swipe.
 
 A two-stroke swipe that starts with a back-and-forth or angle swipe makes no one-direction swipe wait for a second swipe, so commands can go on two-stroke swipes while one-direction swipes run at once. A back-and-forth or angle swipe in a two-stroke swipe with a command is recognized even when it has no command of its own. **Recognize swipes before lifting** turns off and hides the two-stroke swipes with a back-and-forth or angle swipe. Not on watches.
 
@@ -83,7 +83,7 @@ Edge gestures start at the very edge of the screen, such as on the gesture navig
 
 Slide one finger in from an edge:
 
-- **Swipe up from the bottom edge**: after about 1 cm, SandFly plays a click like a home button. Lift there to go to the home screen. Keep sliding about 4 cm more to a second click, and lift there for **Long swipe up from the bottom edge**, which opens the recent apps.
+- **Swipe up from the bottom edge**: after about 1 cm, Karsa plays a click like a home button. Lift there to go to the home screen. Keep sliding about 4 cm more to a second click, and lift there for **Long swipe up from the bottom edge**, which opens the recent apps.
 - **Swipe down from the top left** opens notifications and **Swipe down from the top right** opens quick settings, after the same first click. **Long swipe down from the top left** and **Long swipe down from the top right**, at the second click, do nothing by default.
 - Right from the left edge and left from the right edge. The top half and bottom half of each side edge are separate gestures, each with a short and a long swipe, such as **Swipe right from the left edge, top half**. They do nothing by default.
 
@@ -115,7 +115,7 @@ The left and right edges can each be a menu of commands. To set up an edge menu:
 
 Each command has **Change command**, **Move up**, **Move down** and **Remove**.
 
-To use the menu, start at the very edge and slide up or down along it. The commands divide the length of the edge equally, from the top, so each command is always at the same place. SandFly speaks the name of each command with a tick when the finger reaches it, and lifting runs the command under the finger. Moving in from the edge more than three times the edge width speaks "Cancel", and lifting there runs nothing; moving back to the edge returns to the commands.
+To use the menu, start at the very edge and slide up or down along it. The commands divide the length of the edge equally, from the top, so each command is always at the same place. Karsa speaks the name of each command with a tick when the finger reaches it, and lifting runs the command under the finger. Moving in from the edge more than three times the edge width speaks "Cancel", and lifting there runs nothing; moving back to the edge returns to the commands.
 
 While an edge is a menu, the gestures that slide along it and scrolling along it are not used. Slides in from that edge stay gestures, unless the menu goes across the screen, as described below. A slide that starts on the keyboard is not a menu, so the keys at the edge type as usual.
 
@@ -128,13 +128,13 @@ Under **Edges** on the **Gestures** screen:
 - **Edge width**: how far from the edge a touch can start, from 0.5 to 2 cm. The default is 0.5 cm.
 - **Distance to first click**: how far you slide in from the edge, or along it, to the first click, from 0.5 to 2 cm. The default is 1 cm.
 - **Distance from first to second click**: how far you slide on to the second click, from 1 to 5 cm. The default is 4 cm.
-- **Speak command at each click**: at each click of a slide in from an edge, SandFly speaks the command that lifting there runs, such as "Home". Off by default.
+- **Speak command at each click**: at each click of a slide in from an edge, Karsa speaks the command that lifting there runs, such as "Home". Off by default.
 
 ### Corner gestures {#gestures-corners}
 
 Each corner of the screen has five one-finger gestures, under **Corners**: tap, double-tap, triple-tap, double-tap and hold, and triple-tap and hold, such as **Double-tap top left corner**. They do nothing by default.
 
-A corner with no command assigned works as usual. In a corner with a command assigned, taps that SandFly doesn't use are ordinary taps: a double-tap still activates. A double-tap waits for a third tap only while the corner has a triple-tap command. A touch that moves, adds a finger, or rests without a hold gesture is an ordinary touch, so swipes and edge gestures from the corner still work. Corner gestures don't start on the keyboard.
+A corner with no command assigned works as usual. In a corner with a command assigned, taps that Karsa doesn't use are ordinary taps: a double-tap still activates. A double-tap waits for a third tap only while the corner has a triple-tap command. A touch that moves, adds a finger, or rests without a hold gesture is an ordinary touch, so swipes and edge gestures from the corner still work. Corner gestures don't start on the keyboard.
 
 - **Corner size**: the size of the square at each corner, from 0.5 to 2 cm. The default is **Same as edge width**.
 - **Corner tap time limit**: how long a tap in a corner can stay down before it counts as a hold, from 0.15 to 0.5 seconds. The default is **System default**.
@@ -149,7 +149,7 @@ The swipe is the next touch after the last tap and must start within 0.25 second
 
 ### Back tap {#gestures-back-tap}
 
-Tap the back of the phone two, three or four times with a finger to run **Double tap on back**, **Triple tap on back** or **Quadruple tap on back**, under **Back tap** on the **Gestures** screen. They do nothing by default. SandFly detects the taps with the accelerometer, only while the screen is on, SandFly isn't paused and a back tap has a command. Taps while you touch the screen don't count.
+Tap the back of the phone two, three or four times with a finger to run **Double tap on back**, **Triple tap on back** or **Quadruple tap on back**, under **Back tap** on the **Gestures** screen. They do nothing by default. Karsa detects the taps with the accelerometer, only while the screen is on, Karsa isn't paused and a back tap has a command. Taps while you touch the screen don't count.
 
 **Back tap sensitivity** sets how hard a tap must be: **Low** needs the hardest taps, **High** the lightest. The default is **Medium**. Raise it if taps are missed, and lower it if back taps run when you put the phone down or carry it.
 
@@ -157,7 +157,7 @@ Taps wait for a following tap only while a gesture with more taps has a command:
 
 ### Shake {#gestures-shake}
 
-Shake the phone quickly back and forth to run **Shake**, under **Shake** on the **Gestures** screen. It does nothing by default. A shake is at least two swings each way within about two thirds of a second. Shaking that goes on runs **Shake** once; the next shake counts after the phone has been still for a moment. SandFly detects shakes with the accelerometer, only while the screen is on, SandFly isn't paused and **Shake** has a command.
+Shake the phone quickly back and forth to run **Shake**, under **Shake** on the **Gestures** screen. It does nothing by default. A shake is at least two swings each way within about two thirds of a second. Shaking that goes on runs **Shake** once; the next shake counts after the phone has been still for a moment. Karsa detects shakes with the accelerometer, only while the screen is on, Karsa isn't paused and **Shake** has a command.
 
 **Shake sensitivity** sets how hard the phone must be shaken: **Low** needs the hardest shakes, **High** the lightest. The default is **Medium**.
 
@@ -169,12 +169,12 @@ On phones whose fingerprint sensor reports swipes, the **Fingerprint gestures** 
 
 ### The Gestures screen {#gestures-screen}
 
-**Gestures** in SandFly settings has, from the top:
+**Gestures** in Karsa settings has, from the top:
 
 - **Search**: finds a gesture by its name or by the command it runs, and opens its list of commands.
-- **Practice gestures**: opens a page where SandFly says what each gesture you make does. See [](#gestures-practice).
+- **Practice gestures**: opens a page where Karsa says what each gesture you make does. See [](#gestures-practice).
 - **Reset gesture settings**: see [](#gestures-reset).
-- **Gesture layout** and **Handle two-finger swipes in SandFly**: see [](#gestures-layout) and [](#gestures-two-finger-swipes).
+- **Gesture layout** and **Handle two-finger swipes in Karsa**: see [](#gestures-layout) and [](#gestures-two-finger-swipes).
 - The timing settings: see [](#gestures-timing).
 - **Recognize swipes before lifting**: see [](#gestures-swipes-before-lift).
 - **Gestures in apps**, **Gesture profiles** and **App shortcuts**: see [](#gestures-in-apps), [](#gestures-profiles) and [](#gestures-app-shortcuts).
@@ -188,15 +188,15 @@ On a watch, the screen also has **Reserve gestures for Vibration Watch**; see []
 
 **Gesture layout** chooses the gestures that the **Gestures** screen starts from:
 
-- **SandFly gestures**: the default gestures of SandFly.
+- **Karsa gestures**: the default gestures of Karsa.
 - **VoiceOver gestures**: the gestures of VoiceOver on iPhone, such as a two-finger tap to pause speech, a two-finger double-tap for **Dictate, play or pause media**, three-finger swipes to scroll and a three-finger tap for **Speak position**. Gestures that VoiceOver doesn't have are **Unassigned**, and you can assign them.
 - **BlackBerry gestures**: gestures similar to those of the BlackBerry 10 Screen Reader (BlackBerry 10 OS 10.3). Not every gesture is the same. Swipe right and left move by the navigation setting, and swipe up and down choose the next and previous navigation setting, such as characters, words or lines. Swipe down then left pauses speech, swipe down then right starts Quick Tasks, swipe down then up says the time and date, and swipe up then down says the status. A two-finger tap says the title of the screen, a two-finger double-tap is **Dictate, play or pause media**, which answers and ends calls, and a two-finger double-tap and hold ends a call. Two-finger swipe up and down scroll back and forward, and two-finger swipe down then left turns speech on or off. A three-finger swipe down reads from the top, and three-finger swipe right and left scroll left and right. **Swipe down from the top left** and **Swipe down from the top right** open quick settings, and the long swipes open notifications. Gestures that the BlackBerry 10 Screen Reader doesn't have are **Unassigned**, and you can assign them. See [](#gestures-quick-tasks). These gestures are likely to be unfamiliar if you haven't used BlackBerry 10, so choosing them opens the **Use BlackBerry gestures?** dialog; select **Use** to confirm. They aren't in the **Choose gestures** dialog.
 
-The first time SandFly starts, it opens the **Choose gestures** dialog, where you choose **SandFly gestures** or **VoiceOver gestures**. Each layout keeps its own changes, so switching back restores the gestures as you set them. Choosing a layout turns **Handle two-finger swipes in SandFly** on for **VoiceOver gestures** and **BlackBerry gestures**, and off for **SandFly gestures**. With **VoiceOver gestures** and **BlackBerry gestures**, **Home** on the lock screen sends a two-finger swipe up, which unlocks the phone or shows the PIN, pattern or password. Gestures in apps and gesture profiles apply to every layout.
+The first time Karsa starts, it opens the **Choose gestures** dialog, where you choose **Karsa gestures** or **VoiceOver gestures**. Each layout keeps its own changes, so switching back restores the gestures as you set them. Choosing a layout turns **Handle two-finger swipes in Karsa** on for **VoiceOver gestures** and **BlackBerry gestures**, and off for **Karsa gestures**. With **VoiceOver gestures** and **BlackBerry gestures**, **Home** on the lock screen sends a two-finger swipe up, which unlocks the phone or shows the PIN, pattern or password. Gestures in apps and gesture profiles apply to every layout.
 
 #### Quick Tasks {#gestures-quick-tasks}
 
-**Quick Tasks** is similar to Quick Tasks mode of the BlackBerry 10 Screen Reader. SandFly says "Quick Tasks", and for 3 seconds these gestures run these commands:
+**Quick Tasks** is similar to Quick Tasks mode of the BlackBerry 10 Screen Reader. Karsa says "Quick Tasks", and for 3 seconds these gestures run these commands:
 
 | Gesture | Command |
 | --- | --- |
@@ -206,26 +206,26 @@ The first time SandFly starts, it opens the **Choose gestures** dialog, where yo
 | Two-finger swipe down | Spell last spoken phrase |
 | Two-finger tap | Hide or show screen |
 
-Each of these gestures gives another 3 seconds. Any other gesture ends Quick Tasks and runs its own command. When the time runs out, the phone vibrates. In the BlackBerry layout, Quick Tasks is swipe down then right. In other layouts, assign it on the **Gestures** screen; it's under **SandFly** on the **Commands** screen.
+Each of these gestures gives another 3 seconds. Any other gesture ends Quick Tasks and runs its own command. When the time runs out, the phone vibrates. In the BlackBerry layout, Quick Tasks is swipe down then right. In other layouts, assign it on the **Gestures** screen; it's under **Karsa** on the **Commands** screen.
 
-#### Handle two-finger swipes in SandFly {#gestures-two-finger-swipes}
+#### Handle two-finger swipes in Karsa {#gestures-two-finger-swipes}
 
-With **Handle two-finger swipes in SandFly** off, two-finger swipes go to the app, which scrolls with them, and the four two-finger swipes on the **Gestures** screen show "not customizable". With it on, two-finger swipes run the commands assigned to them, and the **2 finger angle** gestures are available. On the lock screen and the home screen, the gesture for **Scroll up** sends a swipe up instead, which unlocks the phone or shows the PIN, pattern or password, or opens the apps list. This setting needs Android 11 or later.
+With **Handle two-finger swipes in Karsa** off, two-finger swipes go to the app, which scrolls with them, and the four two-finger swipes on the **Gestures** screen show "not customizable". With it on, two-finger swipes run the commands assigned to them, and the **2 finger angle** gestures are available. On the lock screen and the home screen, the gesture for **Scroll up** sends a swipe up instead, which unlocks the phone or shows the PIN, pattern or password, or opens the apps list. This setting needs Android 11 or later.
 
 #### Timing settings {#gestures-timing}
 
-- **Time between one-finger taps**: how long SandFly waits for a further tap before it decides that a one-finger tap gesture is finished, from 0.1 to 2 seconds. The default is 0.25 seconds. A shorter time makes one-finger double-taps respond faster, but a slow double-tap can then count as two taps. With a longer time, two taps on an item within that time activate it, and corner taps and multi-finger single taps wait longer. With a time longer than 0.3 seconds, a single tap focuses the item under the finger 0.25 seconds after the finger lifts, and a second tap within the time still activates that item. Taps with two or more fingers always allow at least 0.25 seconds between taps.
+- **Time between one-finger taps**: how long Karsa waits for a further tap before it decides that a one-finger tap gesture is finished, from 0.1 to 2 seconds. The default is 0.25 seconds. A shorter time makes one-finger double-taps respond faster, but a slow double-tap can then count as two taps. With a longer time, two taps on an item within that time activate it, and corner taps and multi-finger single taps wait longer. With a time longer than 0.3 seconds, a single tap focuses the item under the finger 0.25 seconds after the finger lifts, and a second tap within the time still activates that item. Taps with two or more fingers always allow at least 0.25 seconds between taps.
 - **Hold time after a swipe**: how long the finger rests after a swipe for a swipe and hold gesture, from 0.1 to 0.5 seconds. The default is 0.25 seconds. See [](#gestures-swipe-and-hold).
 - **Gesture start time**: how long a one-finger swipe can take to move its first centimeter before the touch becomes touch exploration, from 0.15 to 2 seconds. The default is 0.15 seconds. Choose a longer time if slow swipes start touch exploration.
 - **Time between two-stroke swipes**: how long after a swipe the second swipe of a two-stroke swipe can start: **Off**, 0.25, 0.5, 1, 1.5 or 2 seconds. The default is **Off**, which turns two-stroke swipes off and hides their categories. See [](#gestures-two-stroke).
 
-These settings need gesture recognition by SandFly; see [](#gestures-recognition). **Hold time after a swipe**, **Gesture start time** and **Time between two-stroke swipes** aren't on watches.
+These settings need gesture recognition by Karsa; see [](#gestures-recognition). **Hold time after a swipe**, **Gesture start time** and **Time between two-stroke swipes** aren't on watches.
 
 #### Recognize swipes before lifting {#gestures-swipes-before-lift}
 
 With **Recognize swipes before lifting** on, a one-finger swipe runs its command once the finger has moved 1 cm, before you lift it. Back-and-forth and angle gestures start like a single swipe, so this setting turns off and hides the **1 finger back-and-forth**, **1 finger angle**, **Three-part swipes** and **2 finger angle** categories and the two-stroke swipe categories with back-and-forth and angle swipes. A swipe still waits for the lift when the swipe and hold of its direction has a command, or when an edge gesture is still possible. It's off by default.
 
-With it off, a swipe also runs before the lift when no gesture that starts in its direction has a command: no back-and-forth or angle gesture, no swipe and hold of either, and no three-part swipe. With **SandFly gestures**, the back-and-forth gestures have commands; with **VoiceOver gestures**, none of these gestures do.
+With it off, a swipe also runs before the lift when no gesture that starts in its direction has a command: no back-and-forth or angle gesture, no swipe and hold of either, and no three-part swipe. With **Karsa gestures**, the back-and-forth gestures have commands; with **VoiceOver gestures**, none of these gestures do.
 
 Each gesture profile can turn this setting on or off for itself; see [](#gestures-profiles). Not on watches.
 
@@ -278,10 +278,10 @@ The screen of a profile also has **Rename**, **Move up**, **Move down**, **Expor
 To change the profile in use:
 
 - **Gestures** > **Gesture profiles** > **Gesture profile in use**.
-- The **Gesture profile** reading control and the **Gesture profile** item in the SandFly menu, shown once a profile exists.
+- The **Gesture profile** reading control and the **Gesture profile** item in the Karsa menu, shown once a profile exists.
 - The **Choose gesture profile**, **Next gesture profile** and **Previous gesture profile** commands, and **Use gesture profile** for each profile and **Default**. You can assign them to gestures, including gestures in a profile, and to keyboard shortcuts.
 
-SandFly speaks the name of the profile when it changes. Next and previous go through **Default** and then the profiles in the order of the **Gesture profiles** screen. Profiles don't change fingerprint gestures or keyboard shortcuts. Settings profiles, which change other settings, are described in [](#profiles).
+Karsa speaks the name of the profile when it changes. Next and previous go through **Default** and then the profiles in the order of the **Gesture profiles** screen. Profiles don't change fingerprint gestures or keyboard shortcuts. Settings profiles, which change other settings, are described in [](#profiles).
 
 ### App shortcuts {#gestures-app-shortcuts}
 
@@ -297,11 +297,11 @@ The shortcut is added to the list, where you can rename or delete it. See [](#co
 
 ### Practice gestures {#gestures-practice}
 
-**Gestures** > **Practice gestures** opens a page where you can try any gesture. SandFly says what the gesture does instead of running it. The **Practice gestures** command opens the same page.
+**Gestures** > **Practice gestures** opens a page where you can try any gesture. Karsa says what the gesture does instead of running it. The **Practice gestures** command opens the same page.
 
 ### Gesture trainer {#gestures-trainer}
 
-**Help & feedback** > **Gesture trainer** measures gestures against the limits SandFly uses with your settings. It needs Android 13 or later, and isn't on watches or TVs.
+**Help & feedback** > **Gesture trainer** measures gestures against the limits Karsa uses with your settings. It needs Android 13 or later, and isn't on watches or TVs.
 
 1. Choose a group, such as **One finger**, **Edge menus** or **Back tap**.
 2. Read the description of the gesture, and choose **Start**.

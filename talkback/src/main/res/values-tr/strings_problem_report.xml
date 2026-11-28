@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">Yeniden oluşturma adımları</string>
     <string name="title_pref_problem_report_email">Yanıtlar için e-posta</string>
     <string name="title_pref_problem_report_device">Cihaz bilgilerini ekle</string>
-    <string name="title_pref_problem_report_log">SandFly günlüğünü dahil et</string>
+    <string name="title_pref_problem_report_log">Karsa günlüğünü dahil et</string>
     <string name="summary_pref_problem_report_log">Ekrandan metin içerebilir</string>
     <string name="title_pref_problem_report_send">Gönder</string>
     <string name="summary_pref_problem_report_sending">Gönderiliyor</string>

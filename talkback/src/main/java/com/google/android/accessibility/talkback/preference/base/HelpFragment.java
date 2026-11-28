@@ -70,7 +70,7 @@ public class HelpFragment extends AdvancedSettingFragment {
   @Override
   public void onResume() {
     super.onResume();
-    // Keyboard practice runs in SandFly, so it can only turn on while SandFly is on.
+    // Keyboard practice runs in Karsa, so it can only turn on while Karsa is on.
     Preference keyPractice = findPreference(KEY_PRACTICE_KEY);
     if (keyPractice != null) {
       keyPractice.setEnabled(TalkBackService.isServiceActive());

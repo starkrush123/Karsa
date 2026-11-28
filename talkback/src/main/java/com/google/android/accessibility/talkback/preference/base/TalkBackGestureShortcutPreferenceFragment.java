@@ -356,7 +356,7 @@ public class TalkBackGestureShortcutPreferenceFragment extends TalkbackBaseFragm
       row.useKey(
           GestureShortcutMapping.getPrefKeyWithGestureSet(
               GestureLayout.key(prefs, baseKey), gestureSet),
-          GestureLayout.defaultValue(getContext(), prefs, baseKey, row.getSandFlyDefault()));
+          GestureLayout.defaultValue(getContext(), prefs, baseKey, row.getKarsaDefault()));
     }
   }
 
@@ -399,7 +399,7 @@ public class TalkBackGestureShortcutPreferenceFragment extends TalkbackBaseFragm
   }
 
   /**
-   * Two-finger swipes scroll in the app unless SandFly handles them, and can't be assigned while
+   * Two-finger swipes scroll in the app unless Karsa handles them, and can't be assigned while
    * they do.
    */
   private void updateTwoFingerSwipeRows() {

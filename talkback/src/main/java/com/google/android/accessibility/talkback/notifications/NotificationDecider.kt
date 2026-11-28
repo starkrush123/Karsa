@@ -52,9 +52,9 @@ enum class Outcome {
   CALL,
   /** To be read, and not started yet. */
   WAITING,
-  /** Read in SandFly's voice, as its voice profile's engine failed. */
-  READ_IN_SANDFLY_VOICE,
-  /** Not read, as speech was silenced, such as during a call, or SandFly was paused. */
+  /** Read in Karsa's voice, as its voice profile's engine failed. */
+  READ_IN_KARSA_VOICE,
+  /** Not read, as speech was silenced, such as during a call, or Karsa was paused. */
   SILENCED,
   /** Not read, as it was stopped before it started. */
   CANCELLED,
@@ -76,7 +76,7 @@ data class Decision(
   /** [text] before a start shared with the app's last notification was left out. */
   val fullText: String = text,
   /**
-   * The ID of the voice profile to read it with, empty for SandFly's voice, or null for the voice
+   * The ID of the voice profile to read it with, empty for Karsa's voice, or null for the voice
    * chosen for every notification.
    */
   val voiceProfile: String? = null,

@@ -649,7 +649,7 @@ class WebScrollFocusTest {
 
   @Test
   fun recoveryFocus_keepsTheFlingAUserScroll() {
-    // Times from the capture in SandFly#37: the recovery focused an item during the fling.
+    // Times from the capture in Karsa#37: the recovery focused an item during the fling.
     val touchStart = 83851810L
     val touchEnd = 83851991L
     val focus = 83852158L

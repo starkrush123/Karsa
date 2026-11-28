@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Peržiūrėti eilutės pabaigą</string>
     <string name="keycombo_menu_review_click">Spustelėti ties peržiūros žymekliu</string>
     <string name="keycombo_menu_review_long_click">Atlikti ilgą paspaudimą ties peržiūros žymekliu</string>
-    <string name="keycombo_menu_review_move_to_focus">Perkelti peržiūros žymeklį į SandFly fokusą</string>
-    <string name="keycombo_menu_focus_review_cursor">Perkelti SandFly fokusą į peržiūros žymeklį</string>
+    <string name="keycombo_menu_review_move_to_focus">Perkelti peržiūros žymeklį į Karsa fokusą</string>
+    <string name="keycombo_menu_focus_review_cursor">Perkelti Karsa fokusą į peržiūros žymeklį</string>
     <string name="keycombo_menu_review_cursor_on">Įjungti peržiūros žymeklį</string>
     <string name="keycombo_menu_review_cursor_off">Išjungti peržiūros žymeklį</string>
     <string name="keycombo_menu_recognize_screen_text">Atpažinti tekstą ekrane</string>
@@ -46,7 +46,7 @@
     <string name="object_navigation_no_next">Nėra kito objekto</string>
     <string name="object_navigation_no_previous">Nėra ankstesnio objekto</string>
     <string name="no_focusable_item">Nėra fokusuojamo elemento</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">Perduoti šiai programai klavišus be SandFly klavišo</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Perduoti šiai programai klavišus be Karsa klavišo</string>
     <string name="pass_keys_to_app_on">Klavišai perduodami programai %1$s</string>
     <string name="pass_keys_to_app_off">Klavišai neperduodami programai %1$s</string>
     <plurals name="object_navigation_group">
@@ -55,7 +55,7 @@
         <item quantity="many">Grupė, %d elemento</item>
         <item quantity="other">Grupė, %d elementų</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">Įjungti arba išjungti SandFly klaviatūros valdymą</string>
-    <string name="keyboard_input_off">SandFly klaviatūros valdymas išjungtas</string>
-    <string name="keyboard_input_on">SandFly klaviatūros valdymas įjungtas</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Įjungti arba išjungti Karsa klaviatūros valdymą</string>
+    <string name="keyboard_input_off">Karsa klaviatūros valdymas išjungtas</string>
+    <string name="keyboard_input_on">Karsa klaviatūros valdymas įjungtas</string>
 </resources>

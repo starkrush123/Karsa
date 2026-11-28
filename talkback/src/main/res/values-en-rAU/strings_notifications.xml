@@ -37,7 +37,7 @@
     <string name="notification_private_format_message">Said in place of a private notification\'s content. Placeholders: {app}, {category} and {time}.</string>
     <string name="notification_category_voice">Voice</string>
     <string name="notification_voice_title">Voice</string>
-    <string name="notification_voice_sandfly">SandFly\'s voice</string>
+    <string name="notification_voice_karsa">Karsa\'s voice</string>
     <string name="notification_detect_language_title">Detect language</string>
     <string name="notification_detect_language_summary">Say each notification in the language it is written in. Needs Switch language automatically in Speech settings.</string>
     <string name="notification_sound_before_title">Sound before notifications</string>
@@ -117,7 +117,7 @@
     <string name="notification_summary_newest_first_title">Newest first</string>
     <string name="notification_summary_name_title">Your name</string>
     <string name="notification_summary_gap_title">Pause between notifications</string>
-    <string name="notification_summary_needs_sandfly">Turn on SandFly to read notifications</string>
+    <string name="notification_summary_needs_karsa">Turn on Karsa to read notifications</string>
     <string name="notification_summary_no_access">Notification access is off</string>
     <string name="notification_summary_morning">Good morning.</string>
     <string name="notification_summary_afternoon">Good afternoon.</string>
@@ -199,7 +199,7 @@
     <string name="notification_outcome_busy">Not read: another notification was read</string>
     <string name="notification_outcome_call">Announced as a call</string>
     <string name="notification_outcome_waiting">Waiting to be read</string>
-    <string name="notification_outcome_sandfly_voice">Read in SandFly\'s voice: voice profile failed</string>
+    <string name="notification_outcome_karsa_voice">Read in Karsa\'s voice: voice profile failed</string>
     <string name="notification_outcome_silenced">Not read: speech silenced</string>
     <string name="notification_outcome_cancelled">Not read: stopped before it started</string>
     <string name="notification_outcome_too_many">Not read: too many notifications waiting</string>
@@ -251,7 +251,7 @@
     <string name="notification_time_end">Until</string>
     <string name="notification_time_days">Days</string>
     <string name="notification_time_range"><xliff:g id="start" example="22:00">%1$s</xliff:g> to <xliff:g id="end" example="07:00">%2$s</xliff:g></string>
-    <string name="notification_permission_needed">SandFly needs that permission for this condition</string>
+    <string name="notification_permission_needed">Karsa needs that permission for this condition</string>
     <string name="notification_cond_bluetooth"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g> is connected</string>
     <string name="notification_cond_bluetooth_not"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g> is not connected</string>
     <string name="notification_cond_bluetooth_any">A Bluetooth audio device is connected</string>
@@ -296,13 +296,13 @@
     <string name="notification_action_always_read">read even in quiet hours and other times notifications are not read</string>
     <string name="notification_action_voice">read with a voice profile</string>
     <string name="notification_action_voice_value">read with <xliff:g id="profile" example="DECtalk">%1$s</xliff:g></string>
-    <string name="notification_action_voice_sandfly">read with SandFly\'s voice</string>
+    <string name="notification_action_voice_karsa">read with Karsa\'s voice</string>
     <string name="notification_voice_removed">Removed voice profile</string>
     <string name="notification_action_format_value">use the speech format <xliff:g id="format" example="{app}: {title}">%1$s</xliff:g></string>
     <string name="notification_action_max_words_value">read up to <xliff:g id="words" example="10 words">%1$s</xliff:g></string>
     <string name="notification_off">Off</string>
     <string name="notification_on">On</string>
-    <string name="notification_never_again">Until SandFly restarts</string>
+    <string name="notification_never_again">Until Karsa restarts</string>
     <string name="notification_percent"><xliff:g id="percent" example="100">%1$d</xliff:g>%%</string>
     <string name="notification_speech_tile_label">Notification speech</string>
     <string name="notification_speech_now_on">Notification speech on</string>
@@ -313,8 +313,8 @@
     <string name="shortcut_read_last_notification">Read the last notification again</string>
     <string name="shortcut_stop_notification">Stop reading the notification</string>
     <string name="notification_test_posting">A test notification follows in 5 seconds</string>
-    <string name="notification_test_not_allowed">Allow SandFly to show notifications first</string>
-    <string name="notification_test_content_title">SandFly test</string>
+    <string name="notification_test_not_allowed">Allow Karsa to show notifications first</string>
+    <string name="notification_test_content_title">Karsa test</string>
     <string name="notification_test_content_text">This is a test notification, read with your notification settings. 123456</string>
     <string name="notification_automation_on">Turn notification speech on</string>
     <string name="notification_automation_off">Turn notification speech off</string>
@@ -398,5 +398,5 @@
         <item quantity="one"><xliff:g id="percent" example="1">%d</xliff:g> percent</item>
         <item quantity="other"><xliff:g id="percent" example="76">%d</xliff:g> percent</item>
     </plurals>
-    <string name="notification_over_other_voice_title">Read over SandFly\'s speech in a different voice</string>
+    <string name="notification_over_other_voice_title">Read over Karsa\'s speech in a different voice</string>
 </resources>

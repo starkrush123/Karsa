@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">با <xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> تک‌ضرب بزنید. انگشتان را با هم بگذارید و با هم، سریع و بدون لغزیدن، بلند کنید.</string>
     <string name="gesture_trainer_how_taps_quick">تک‌ضرب‌ها را سریع و در یک نقطه بزنید: تک‌ضرب بعدی باید در <xliff:g id="gap">%1$d</xliff:g> میلی‌ثانیه پس از قبلی بیاید.</string>
     <string name="gesture_trainer_how_hold"><xliff:g id="fingers">%1$s</xliff:g> را با هم روی صفحه بگذارید و دست‌کم <xliff:g id="hold">%2$d</xliff:g> میلی‌ثانیه بدون لغزیدن ثابت نگه دارید.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">اگر فرمان دیگری اختصاص داده نشده باشد، این اشاره SandFly را خاموش می‌کند. در تمرین‌دهنده، هیچ کاری اجرا نمی‌کند.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">اگر فرمان دیگری اختصاص داده نشده باشد، این اشاره Karsa را خاموش می‌کند. در تمرین‌دهنده، هیچ کاری اجرا نمی‌کند.</string>
     <string name="gesture_trainer_how_taps_hold">با <xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> تک‌ضرب بزنید و در آخرین تک‌ضرب، انگشتان را دست‌کم <xliff:g id="hold">%3$d</xliff:g> میلی‌ثانیه ثابت روی صفحه نگه دارید.</string>
     <string name="gesture_trainer_how_three_finger_hand">از شست، انگشت اشاره و انگشت میانی استفاده کنید.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">انگشت اشاره و میانی را کنار هم بگذارید و شست و انگشت حلقه را چند سانتی‌متر دورتر در دو طرف. سپس هر چهار سر انگشت را در یک نقطه به هم برسانید.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">تکان‌ها آرام‌اند. <xliff:g id="setting">%1$s</xliff:g> بالاتر تکان‌های آرام‌تر را تشخیص می‌دهد و ممکن است حمل تلفن را تکان تشخیص دهد.</string>
     <string name="gesture_trainer_advice_two_stroke_time">تند کشیدن دوم دیر شروع می‌شود. <xliff:g id="setting">%1$s</xliff:g> طولانی‌تر تند کشیدن دوم دیرتری را مجاز می‌کند و در این صورت یک تند کشیدن تکی پیش از اجرا بیشتر منتظر می‌ماند.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> روشن است.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> خاموش است: تند کشیدن‌های دوانگشتی برنامه را پیمایش می‌کنند و مالش هم بیشتر پیمایش می‌کند. با روشن بودن این تنظیم، تند کشیدن‌های دوانگشتی به‌جای پیمایش، فرمان‌های SandFly را اجرا می‌کنند.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> خاموش است: تند کشیدن‌های دوانگشتی برنامه را پیمایش می‌کنند و مالش هم بیشتر پیمایش می‌کند. با روشن بودن این تنظیم، تند کشیدن‌های دوانگشتی به‌جای پیمایش، فرمان‌های Karsa را اجرا می‌کنند.</string>
     <string name="gesture_trainer_measure_first_stroke">تند کشیدن اول <xliff:g id="ms">%1$d</xliff:g> میلی‌ثانیه</string>
     <string name="gesture_trainer_measure_second_stroke">تند کشیدن دوم <xliff:g id="ms">%1$d</xliff:g> میلی‌ثانیه</string>
     <string name="gesture_trainer_measure_whole_gesture">کل اشاره <xliff:g id="ms">%1$d</xliff:g> میلی‌ثانیه</string>

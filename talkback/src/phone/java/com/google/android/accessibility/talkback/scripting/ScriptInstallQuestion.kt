@@ -90,8 +90,8 @@ class ScriptInstallQuestion(
       (existing?.granted.orEmpty() intersect permissions) + addedPermissions(existing, permissions)
 
     /**
-     * Whether SandFly signed the script, and where it came from. A script's author is whatever its
-     * manifest says, so only the signature shows that a script is SandFly's own.
+     * Whether Karsa signed the script, and where it came from. A script's author is whatever its
+     * manifest says, so only the signature shows that a script is Karsa's own.
      */
     private fun fromText(
       context: Context,
@@ -104,7 +104,7 @@ class ScriptInstallQuestion(
           is ScriptFrom.Link -> context.getString(R.string.script_from_link, from.url)
           is ScriptFrom.Source -> context.getString(R.string.script_from_source, from.title)
           ScriptFrom.Code -> context.getString(R.string.script_from_code)
-          ScriptFrom.BuiltIn -> return context.getString(R.string.script_from_sandfly)
+          ScriptFrom.BuiltIn -> return context.getString(R.string.script_from_karsa)
         }
       val signed =
         when (signature) {

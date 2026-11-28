@@ -31,7 +31,7 @@ import com.google.android.accessibility.talkback.dialog.BaseDialog
  */
 object HandwritingDownload {
   /**
-   * Asks whether to download the model, in a dialog over the screen when [context] is SandFly's
+   * Asks whether to download the model, in a dialog over the screen when [context] is Karsa's
    * service, and downloads it with [recognizer] if the user agrees.
    */
   @JvmStatic

@@ -40,7 +40,7 @@ object AnswerCall {
     DONE,
     /** No call rings, or for End call, no call is in progress either. */
     NO_CALL,
-    /** SandFly lacks ANSWER_PHONE_CALLS, and has asked for it. */
+    /** Karsa lacks ANSWER_PHONE_CALLS, and has asked for it. */
     PERMISSION_REQUESTED,
     /** Telecom is missing or refused, or the app cancelled its call notification's intent. */
     FAILED,
@@ -48,7 +48,7 @@ object AnswerCall {
 
   /**
    * Answers the ringing call and passes the result to [done], at once or once the notification
-   * listener has connected. [callState] is the TelephonyManager call state SandFly follows, which stays
+   * listener has connected. [callState] is the TelephonyManager call state Karsa follows, which stays
    * idle without READ_PHONE_STATE. A ringing phone call is answered through Telecom; else an app's
    * ringing call through its notification; else, when the audio mode is the ringtone's, through
    * Telecom.

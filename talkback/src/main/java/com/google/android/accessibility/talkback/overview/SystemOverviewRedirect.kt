@@ -37,9 +37,9 @@ import com.google.android.accessibility.utils.output.SpeechController.SpeakOptio
 import java.util.Locale
 
 /**
- * Opens SandFly's overview when the system's overview opens by the navigation gesture or the
- * navigation bar's Recents button, which don't go through SandFly's actions. Android has no way to
- * replace the system's overview, so SandFly's opens on top of it.
+ * Opens Karsa's overview when the system's overview opens by the navigation gesture or the
+ * navigation bar's Recents button, which don't go through Karsa's actions. Android has no way to
+ * replace the system's overview, so Karsa's opens on top of it.
  *
  * Runs on the main thread.
  */
@@ -68,7 +68,7 @@ object SystemOverviewRedirect {
   /** How long a requested system overview has to open. */
   private const val KEEP_WAIT_MS = 3_000L
 
-  /** How long the launcher's events are dropped while SandFly's overview opens. */
+  /** How long the launcher's events are dropped while Karsa's overview opens. */
   private const val OPEN_WAIT_MS = 1_500L
 
   /**
@@ -77,7 +77,7 @@ object SystemOverviewRedirect {
    */
   private const val HOME_SETTLE_MS = 2_000L
 
-  /** Time for the system's overview to be active after SandFly's closes on top of it. */
+  /** Time for the system's overview to be active after Karsa's closes on top of it. */
   private const val UNCOVER_WAIT_MS = 500L
 
   private val handler = Handler(Looper.getMainLooper())
@@ -89,7 +89,7 @@ object SystemOverviewRedirect {
   private var keepUntil = 0L
   private var keepSeen = false
 
-  /** SandFly's overview is opening: the system's opening again doesn't open it twice. */
+  /** Karsa's overview is opening: the system's opening again doesn't open it twice. */
   private var openingUntil = 0L
 
   /** The launcher's events are dropped until then. */
@@ -110,7 +110,7 @@ object SystemOverviewRedirect {
     keepUntil = SystemClock.uptimeMillis() + KEEP_WAIT_MS
   }
 
-  /** Shows the system's overview that SandFly's overview covered, as SandFly's overview closes. */
+  /** Shows the system's overview that Karsa's overview covered, as Karsa's overview closes. */
   fun showCoveredOverview(service: AccessibilityService) {
     keepSystemOverview()
     handler.postDelayed(
@@ -124,18 +124,18 @@ object SystemOverviewRedirect {
     )
   }
 
-  /** Marks SandFly's overview as on screen, ending the drop of the launcher's events. */
+  /** Marks Karsa's overview as on screen, ending the drop of the launcher's events. */
   fun onOverviewShown() {
     openingUntil = 0
     dropUntil = 0
   }
 
-  /** Whether SandFly's overview was opened from the home screen rather than from an app. */
+  /** Whether Karsa's overview was opened from the home screen rather than from an app. */
   fun openedFromHome(): Boolean = openedFromHome
 
   /**
-   * Opens SandFly's overview if [event] shows that the system's has opened. [isAppWindow] is whether
-   * the event is from an app's window. Returns whether SandFly should ignore [event].
+   * Opens Karsa's overview if [event] shows that the system's has opened. [isAppWindow] is whether
+   * the event is from an app's window. Returns whether Karsa should ignore [event].
    */
   @JvmStatic
   fun onAccessibilityEvent(
@@ -247,8 +247,8 @@ object SystemOverviewRedirect {
       AccessibilityEvent.WINDOWS_CHANGE_TITLE
 
   /**
-   * Says why the system's overview opens in place of SandFly's when Shizuku isn't running or
-   * doesn't allow SandFly, at most once in [SHIZUKU_MESSAGE_GAP_MS]. Nothing is said on the lock
+   * Says why the system's overview opens in place of Karsa's when Shizuku isn't running or
+   * doesn't allow Karsa, at most once in [SHIZUKU_MESSAGE_GAP_MS]. Nothing is said on the lock
    * screen, where the system's overview is kept anyway.
    */
   @JvmStatic

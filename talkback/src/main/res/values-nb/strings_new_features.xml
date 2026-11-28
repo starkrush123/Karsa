@@ -6,7 +6,7 @@
     <string name="new_features_0_8_0_commands_title">Kommandoer og innstillinger</string>
     <string name="new_features_0_8_0_speech_title">Lyd, tale og gjenkjenning</string>
     <string name="new_features_0_8_0_gesture_trainer_heading">Bevegelsestrener</string>
-    <string name="new_features_0_8_0_gesture_trainer">Bevegelsestreneren måler bevegelsene dine mot grensene SandFly bruker, og viser hvilke innstillinger du må endre. Gå til Innstillinger, Hjelp og tilbakemelding, Bevegelsestrener, velg en gruppe, og utfør hver bevegelse 3 ganger. Krever Android 13 eller nyere.</string>
+    <string name="new_features_0_8_0_gesture_trainer">Bevegelsestreneren måler bevegelsene dine mot grensene Karsa bruker, og viser hvilke innstillinger du må endre. Gå til Innstillinger, Hjelp og tilbakemelding, Bevegelsestrener, velg en gruppe, og utfør hver bevegelse 3 ganger. Krever Android 13 eller nyere.</string>
     <string name="new_features_0_8_0_taps_heading">Trippeltrykk og Firedobbelttrykk</string>
     <string name="new_features_0_8_0_taps">Trykk med én finger hvor som helst på skjermen. Gå til Innstillinger, Bevegelser, 1 finger. De har ingen kommando som standard og krever Android 13 eller nyere.</string>
     <string name="new_features_0_8_0_hold_touch_heading">Hold en berøring på det fokuserte elementet</string>
@@ -14,15 +14,15 @@
     <string name="new_features_0_8_0_blackberry_heading">BlackBerry-modus</string>
     <string name="new_features_0_8_0_blackberry">Bevegelser, taster og lyder som ligner på dem i skjermleseren til BlackBerry 10. Gå til Innstillinger, Innstillingsprofiler, BlackBerry-modus, eller bruk kommandoen Slå BlackBerry-modus på eller av.</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">Tastaturøving</string>
-    <string name="new_features_0_8_0_keyboard_practice">SandFly leser opp hver tast du trykker på og kommandoen den kjører, uten å kjøre den. Gå til Innstillinger, Hjelp og tilbakemelding, Tastaturøving, eller trykk på SandFly-tast + K i VoiceOver-tastaturoppsettet. Trykk på tastene igjen, Tilbake eller Escape for å stoppe.</string>
+    <string name="new_features_0_8_0_keyboard_practice">Karsa leser opp hver tast du trykker på og kommandoen den kjører, uten å kjøre den. Gå til Innstillinger, Hjelp og tilbakemelding, Tastaturøving, eller trykk på Karsa-tast + K i VoiceOver-tastaturoppsettet. Trykk på tastene igjen, Tilbake eller Escape for å stoppe.</string>
     <string name="new_features_0_8_0_suggestions_heading">Autokorrigering og Ordforslag</string>
-    <string name="new_features_0_8_0_suggestions">SandFly-tastaturet kan rette feilstavede ord og vise forslag til ordet du skriver. Pil opp og Pil ned går gjennom forslagene, og Enter skriver ett av dem. Gå til Innstillinger, Skriving, Fysisk tastatur. Begge er av som standard.</string>
+    <string name="new_features_0_8_0_suggestions">Karsa-tastaturet kan rette feilstavede ord og vise forslag til ordet du skriver. Pil opp og Pil ned går gjennom forslagene, og Enter skriver ett av dem. Gå til Innstillinger, Skriving, Fysisk tastatur. Begge er av som standard.</string>
     <string name="new_features_0_8_0_password_heading">Les opp passordtegn</string>
-    <string name="new_features_0_8_0_password">Med SandFly-tastaturet leser SandFly opp tegnene som skrives i et passordfelt. Gå til Innstillinger, Skriving, Fysisk tastatur, Les opp passordtegn. Stav passordfeltet, i Innstillinger, Kommandoer, Tekstbehandling, staver feltet.</string>
+    <string name="new_features_0_8_0_password">Med Karsa-tastaturet leser Karsa opp tegnene som skrives i et passordfelt. Gå til Innstillinger, Skriving, Fysisk tastatur, Les opp passordtegn. Stav passordfeltet, i Innstillinger, Kommandoer, Tekstbehandling, staver feltet.</string>
     <string name="new_features_0_8_0_send_key_heading">Send-tast</string>
     <string name="new_features_0_8_0_send_key">På en tastaturtelefon trykker Send-tasten på Send-knappen i meldingsapper.</string>
     <string name="new_features_0_8_0_browse_mode_heading">Hurtigsøk og surfemodus</string>
-    <string name="new_features_0_8_0_browse_mode">I surfemodus flytter hurtigsøktasten sammen med en bokstav til neste element som begynner med den bokstaven. Gå til Innstillinger, Hurtigtaster, Hurtigsøk. Enkelttastoppsett for tastaturtelefoner har surfemodus: trykk på SandFly-tasten to ganger.</string>
+    <string name="new_features_0_8_0_browse_mode">I surfemodus flytter hurtigsøktasten sammen med en bokstav til neste element som begynner med den bokstaven. Gå til Innstillinger, Hurtigtaster, Hurtigsøk. Enkelttastoppsett for tastaturtelefoner har surfemodus: trykk på Karsa-tasten to ganger.</string>
     <string name="new_features_0_8_0_braille_heading">Punktskrift</string>
     <string name="new_features_0_8_0_braille">Nye punktskrifttabeller: indonesisk og Unicode-punktskrift. Gå til Innstillinger, Punktskrift, Punktskrifttastatur, Språk, Legg til et språk. La tastaturet være åpent etter sending og Gå tilbake til forrige tastatur ligger i Innstillinger, Punktskrift, Punktskrifttastatur.</string>
     <string name="new_features_0_8_0_voice_editing_heading">Start taleredigering</string>
@@ -38,7 +38,7 @@
     <string name="new_features_0_8_0_tiles_heading">Appfliser og Systemfliser</string>
     <string name="new_features_0_8_0_tiles">Kommandokategorier som aktiverer fliser i hurtiginnstillingene. Gå til Innstillinger, Kommandoer.</string>
     <string name="new_features_0_8_0_search_commands_heading">Søk i kommandoer</string>
-    <string name="new_features_0_8_0_search_commands">Søkefeltet øverst i Innstillinger, Kommandoer viser kommandoene som samsvarer med ordene du skriver. Skjermen for hver kommando har Utfør bevegelse, Kjør kommando og Legg til i SandFly-menyen.</string>
+    <string name="new_features_0_8_0_search_commands">Søkefeltet øverst i Innstillinger, Kommandoer viser kommandoene som samsvarer med ordene du skriver. Skjermen for hver kommando har Utfør bevegelse, Kjør kommando og Legg til i Karsa-menyen.</string>
     <string name="new_features_0_8_0_help_heading">Hjelp</string>
     <string name="new_features_0_8_0_help">Hjelp, i applinjen på innstillingsskjermer, åpner delen av brukerveiledningen om skjermen.</string>
     <string name="new_features_0_8_0_script_code_heading">Skriptkode</string>

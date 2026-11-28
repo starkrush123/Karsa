@@ -26,7 +26,7 @@ class GuideMarkdownTest {
 
   private val strings =
     GuideMarkdown.Strings(
-      title = "SandFly User Guide",
+      title = "Karsa User Guide",
       contents = "Contents",
       appendix = { letter, title -> "Appendix $letter: $title" },
       backToContents = "Back to contents",
@@ -133,7 +133,7 @@ class GuideMarkdownTest {
   fun includedDocumentsMoveDownALevelAndKeepTheirLinks() {
     val scripting =
       """
-      # Writing SandFly scripts
+      # Writing Karsa scripts
 
       Read [the manifest](#the-manifest), the [speech API](speech-api.md) and [examples](scripting/examples).
 
@@ -155,7 +155,7 @@ class GuideMarkdownTest {
           """,
         sources = Files(mapOf("scripting.md" to scripting, "speech-api.md" to "# Speech\n\nText.")),
       )
-    assertFalse(html.contains("Writing SandFly scripts"))
+    assertFalse(html.contains("Writing Karsa scripts"))
     assertTrue(html.contains("<h3 id=\"scripting-the-manifest\">A.1 The manifest</h3>"))
     assertTrue(html.contains("<h4 id=\"scripting-where-a-script-runs\">A.1.1 Where a script runs</h4>"))
     assertTrue(html.contains("<a href=\"#scripting-the-manifest\">the manifest</a>"))
@@ -190,9 +190,9 @@ class GuideMarkdownTest {
           ## Gestures {#appendix-gestures}
           <!-- generate: gestures -->
           """,
-        sources = Files(generated = mapOf("gestures" to "### SandFly {#appendix-gestures-sandfly}\n\n| Gesture | Command |\n| --- | --- |\n| Swipe right | Next |")),
+        sources = Files(generated = mapOf("gestures" to "### Karsa {#appendix-gestures-karsa}\n\n| Gesture | Command |\n| --- | --- |\n| Swipe right | Next |")),
       )
-    assertTrue(html.contains("<h3 id=\"appendix-gestures-sandfly\">A.1 SandFly</h3>"))
+    assertTrue(html.contains("<h3 id=\"appendix-gestures-karsa\">A.1 Karsa</h3>"))
     assertTrue(html.contains("<td>Swipe right</td><td>Next</td>"))
   }
 

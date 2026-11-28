@@ -21,14 +21,14 @@
     <string name="command_replace_gesture"><xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g> vykdo komandą „<xliff:g id="old_command" example="Read from top">%2$s</xliff:g>“. Naudoti jį komandai „<xliff:g id="new_command" example="Describe image">%3$s</xliff:g>“?</string>
     <string name="commands_category_activation">Suaktyvinimas</string>
     <string name="commands_category_media">Medija ir garsumas</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">Slinkimas</string>
     <string name="commands_category_speech">Kalba</string>
     <string name="commands_category_tables">Lentelės</string>
     <string name="commands_category_web">Žiniatinklis</string>
     <string name="item_list_current">Dabartiniai</string>
     <string name="item_list_not_in_reading_controls">Nėra skaitymo valdikliuose</string>
-    <string name="item_list_not_in_sandfly_menu">Nėra SandFly meniu</string>
+    <string name="item_list_not_in_karsa_menu">Nėra Karsa meniu</string>
     <string name="item_list_options">Parinktys</string>
     <string name="sounds_category_sounds">Garsai</string>
     <string name="sounds_category_vibration">Vibravimas</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm">Ištrinti „<xliff:g id="name" example="AI">%1$s</xliff:g>“ ir visa, kas jame yra?</string>
     <string name="menu_moved">Perkelta į <xliff:g id="place" example="AI">%1$s</xliff:g></string>
     <string name="menu_reset">Atkurti numatytuosius</string>
-    <string name="menu_reset_confirm">Atkurti numatytuosius SandFly meniu elementus ir jų tvarką?</string>
+    <string name="menu_reset_confirm">Atkurti numatytuosius Karsa meniu elementus ir jų tvarką?</string>
     <string name="menu_assign">Gestai ir spartusis klavišas</string>
     <string name="shortcut_app_gestures_for_app">Šios programos gestai</string>
     <string name="title_pref_shizuku_root_screen">Shizuku ir root</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">Atlikite gestą.</string>
     <string name="command_gesture_not_assignable">Negalima priskirti: <xliff:g id="gesture" example="Pinch">%1$s</xliff:g></string>
     <string name="command_run">Vykdyti komandą</string>
-    <string name="command_add_to_sandfly_menu">Pridėti prie SandFly meniu</string>
-    <string name="command_remove_from_sandfly_menu">Pašalinti iš SandFly meniu</string>
-    <string name="command_added_to_sandfly_menu">Pridėta prie SandFly meniu: <xliff:g id="command" example="Describe image">%1$s</xliff:g></string>
-    <string name="command_removed_from_sandfly_menu">Pašalinta iš SandFly meniu: <xliff:g id="command" example="Describe image">%1$s</xliff:g></string>
+    <string name="command_add_to_karsa_menu">Pridėti prie Karsa meniu</string>
+    <string name="command_remove_from_karsa_menu">Pašalinti iš Karsa meniu</string>
+    <string name="command_added_to_karsa_menu">Pridėta prie Karsa meniu: <xliff:g id="command" example="Describe image">%1$s</xliff:g></string>
+    <string name="command_removed_from_karsa_menu">Pašalinta iš Karsa meniu: <xliff:g id="command" example="Describe image">%1$s</xliff:g></string>
     <string name="commands_search_hint">Ieškoti komandų</string>
     <plurals name="commands_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> komanda</item>

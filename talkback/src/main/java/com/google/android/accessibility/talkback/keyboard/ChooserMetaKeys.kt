@@ -18,12 +18,12 @@ package com.google.android.accessibility.talkback.keyboard
 import android.view.KeyEvent
 
 /**
- * The modifier keys of a character chooser of the SandFly keyboard, whose meta key states are
+ * The modifier keys of a character chooser of the Karsa keyboard, whose meta key states are
  * cleared in the text field when the chooser closes.
  *
  * These are the modifiers held when the chooser opened, such as Alt of Alt + Space, and those
  * pressed while it was open. The text field gets their presses and releases but not the keys
- * between them, which SandFly or the chooser take. On keyboards whose modifiers also apply to the
+ * between them, which Karsa or the chooser take. On keyboards whose modifiers also apply to the
  * next key when pressed and released alone (KeyCharacterMap.MODIFIER_BEHAVIOR_CHORDED_OR_TOGGLED,
  * such as the Zinwa Q25's), a TextView's key listener then treats them as pressed alone and applies
  * them to the next key typed: after Alt + Space, Space types Alt + Space, U+EF01, which opens

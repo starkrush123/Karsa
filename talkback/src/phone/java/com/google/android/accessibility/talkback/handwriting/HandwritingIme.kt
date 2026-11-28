@@ -44,7 +44,7 @@ import kotlin.math.hypot
 
 /**
  * A keyboard that types what is written on the screen with one finger, recognized on the device.
- * It fills the screen, and while SandFly is on, touches on it go straight to it instead of through
+ * It fills the screen, and while Karsa is on, touches on it go straight to it instead of through
  * touch exploration. Two- and three-finger gestures type a space, delete, start a new line, choose
  * another reading of the last writing, read the text, and close or switch the keyboard.
  */
@@ -122,7 +122,7 @@ class HandwritingIme : InputMethodService() {
     outInsets.contentTopInsets = resources.displayMetrics.heightPixels
   }
 
-  /** Stays closed while the SandFly Pro agent acts, as the braille keyboard does. */
+  /** Stays closed while the Karsa Pro agent acts, as the braille keyboard does. */
   override fun onShowInputRequested(flags: Int, configChange: Boolean): Boolean =
     !OwnKeyboards.held && super.onShowInputRequested(flags, configChange)
 
@@ -272,7 +272,7 @@ class HandwritingIme : InputMethodService() {
         }
       3 ->
         when {
-          // SandFly says that the keyboard is hidden.
+          // Karsa says that the keyboard is hidden.
           !horizontal && dy > 0 -> requestHideSelf(0)
           // Before Android 9, the system's keyboard switcher does it.
           Build.VERSION.SDK_INT < Build.VERSION_CODES.P -> {}
@@ -359,7 +359,7 @@ class HandwritingIme : InputMethodService() {
 
   /**
    * Echoes the end of a word, as the keyboard echo for this keyboard says: the word, or what ended
-   * it, [separator]. The app's field is hidden behind the keyboard, so SandFly can't echo it.
+   * it, [separator]. The app's field is hidden behind the keyboard, so Karsa can't echo it.
    */
   private fun endWord(separator: String) {
     val echo = echo()
@@ -376,7 +376,7 @@ class HandwritingIme : InputMethodService() {
   private fun echo(): Int =
     KeyboardEchoSettings.read(prefs, resources, TextEventFilter.TypingInput.HANDWRITING_KEYBOARD)
 
-  /** Deletes the character before the cursor. SandFly says what was deleted, as for any keyboard. */
+  /** Deletes the character before the cursor. Karsa says what was deleted, as for any keyboard. */
   private fun deleteBack() {
     lastWriting = null
     val connection = currentInputConnection ?: return
@@ -391,7 +391,7 @@ class HandwritingIme : InputMethodService() {
         before.takeLast(if (before.length == 2 && Character.isSurrogatePair(before[0], before[1])) 2 else 1)
       }
     if (word.isNotEmpty()) word.setLength(word.length - 1)
-    // The app's field is hidden behind the keyboard, so SandFly can't say what was deleted.
+    // The app's field is hidden behind the keyboard, so Karsa can't say what was deleted.
     speak(
       when {
         deleted.isEmpty() -> getString(R.string.handwriting_tutorial_deleted)
@@ -424,7 +424,7 @@ class HandwritingIme : InputMethodService() {
   }
 
   /**
-   * Up to [length] characters before the cursor. SandFly's own fields answer on SandFly's main
+   * Up to [length] characters before the cursor. Karsa's own fields answer on Karsa's main
    * thread, which this keyboard runs on, so it doesn't ask them.
    */
   private fun textBefore(length: Int): String {
@@ -435,7 +435,7 @@ class HandwritingIme : InputMethodService() {
   /**
    * Hides the keyboard when handwriting can't be recognized yet, and asks to download the model if
    * it isn't on the phone. The question shows over the screen once the keyboard is hidden, so
-   * that SandFly's touch exploration reaches it.
+   * that Karsa's touch exploration reaches it.
    */
   private fun notReady(result: Result) {
     tutorial.cancel()

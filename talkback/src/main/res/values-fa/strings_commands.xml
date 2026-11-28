@@ -21,14 +21,14 @@
     <string name="command_replace_gesture">«<xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g>» فرمان «<xliff:g id="old_command" example="Read from top">%2$s</xliff:g>» را اجرا می‌کند. به‌جای آن برای «<xliff:g id="new_command" example="Describe image">%3$s</xliff:g>» استفاده شود؟</string>
     <string name="commands_category_activation">فعال‌سازی</string>
     <string name="commands_category_media">رسانه و میزان صدا</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">پیمایش</string>
     <string name="commands_category_speech">گفتار</string>
     <string name="commands_category_tables">جدول‌ها</string>
     <string name="commands_category_web">وب</string>
     <string name="item_list_current">فعلی</string>
     <string name="item_list_not_in_reading_controls">خارج از کنترل‌های خواندن</string>
-    <string name="item_list_not_in_sandfly_menu">خارج از منوی SandFly</string>
+    <string name="item_list_not_in_karsa_menu">خارج از منوی Karsa</string>
     <string name="item_list_options">گزینه‌ها</string>
     <string name="sounds_category_sounds">صداها</string>
     <string name="sounds_category_vibration">لرزش</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm">«<xliff:g id="name" example="AI">%1$s</xliff:g>» و همه موارد داخل آن حذف شود؟</string>
     <string name="menu_moved">به «<xliff:g id="place" example="AI">%1$s</xliff:g>» منتقل شد</string>
     <string name="menu_reset">بازنشانی به پیش‌فرض</string>
-    <string name="menu_reset_confirm">منوی SandFly به موارد و ترتیب پیش‌فرض بازنشانی شود؟</string>
+    <string name="menu_reset_confirm">منوی Karsa به موارد و ترتیب پیش‌فرض بازنشانی شود؟</string>
     <string name="menu_assign">اشاره‌ها و میان‌بر صفحه‌کلید</string>
     <string name="shortcut_app_gestures_for_app">اشاره‌ها برای این برنامه</string>
     <string name="title_pref_shizuku_root_screen">‏Shizuku و روت</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">اشاره را انجام دهید.</string>
     <string name="command_gesture_not_assignable">نمی‌توان <xliff:g id="gesture" example="Pinch">%1$s</xliff:g> را اختصاص داد</string>
     <string name="command_run">اجرای فرمان</string>
-    <string name="command_add_to_sandfly_menu">افزودن به منو SandFly</string>
-    <string name="command_remove_from_sandfly_menu">حذف از منو SandFly</string>
-    <string name="command_added_to_sandfly_menu">«<xliff:g id="command" example="Describe image">%1$s</xliff:g>» به منو SandFly افزوده شد</string>
-    <string name="command_removed_from_sandfly_menu">«<xliff:g id="command" example="Describe image">%1$s</xliff:g>» از منو SandFly حذف شد</string>
+    <string name="command_add_to_karsa_menu">افزودن به منو Karsa</string>
+    <string name="command_remove_from_karsa_menu">حذف از منو Karsa</string>
+    <string name="command_added_to_karsa_menu">«<xliff:g id="command" example="Describe image">%1$s</xliff:g>» به منو Karsa افزوده شد</string>
+    <string name="command_removed_from_karsa_menu">«<xliff:g id="command" example="Describe image">%1$s</xliff:g>» از منو Karsa حذف شد</string>
     <string name="commands_search_hint">جستجوی فرمان‌ها</string>
     <plurals name="commands_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> فرمان</item>

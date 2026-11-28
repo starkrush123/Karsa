@@ -43,8 +43,8 @@ class ScriptScreen(private val service: AccessibilityService) {
   private var closed = false
 
   /**
-   * Every window on screen, top first, with a snapshot of its top item. SandFly's own windows, such
-   * as its menu, are left out, as scripts change nothing in SandFly.
+   * Every window on screen, top first, with a snapshot of its top item. Karsa's own windows, such
+   * as its menu, are left out, as scripts change nothing in Karsa.
    */
   fun windows(snapshot: (AccessibilityNodeInfoCompat?) -> Any): JSONArray =
     JSONArray(

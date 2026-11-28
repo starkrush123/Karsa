@@ -20,7 +20,7 @@ import android.media.AudioManager
 
 /**
  * Volume keys > Change speech volume silently while speaking: a change of the speech volume that
- * follows a volume key press made while SandFly speaks or has speech queued gets no spoken volume.
+ * follows a volume key press made while Karsa speaks or has speech queued gets no spoken volume.
  * A press within [SERIES_MS] of the press before it keeps that press's decision when it was silent,
  * so a series of presses, or a held key, stays silent after speech ends. Presses while a finger is
  * on the screen, changes with no press before them and changes of other streams are announced.
@@ -33,7 +33,7 @@ class SilentSpeechVolume {
   private var silent = false
 
   /**
-   * Records a volume key press, or a repeat of a held key, at [now]: [speaking] whether SandFly
+   * Records a volume key press, or a repeat of a held key, at [now]: [speaking] whether Karsa
    * speaks or has speech queued, not counting its spoken volume, and [touching] whether a finger
    * is on the screen.
    */

@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">Stappen om te reproduceren</string>
     <string name="title_pref_problem_report_email">E-mail voor antwoorden</string>
     <string name="title_pref_problem_report_device">Apparaatinformatie toevoegen</string>
-    <string name="title_pref_problem_report_log">SandFly-logboek toevoegen</string>
+    <string name="title_pref_problem_report_log">Karsa-logboek toevoegen</string>
     <string name="summary_pref_problem_report_log">Kan tekst van het scherm bevatten</string>
     <string name="title_pref_problem_report_send">Verzenden</string>
     <string name="summary_pref_problem_report_sending">Verzenden</string>

@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Berrikusi lerroaren amaiera</string>
     <string name="keycombo_menu_review_click">Egin klik berrikuspen-kurtsorean</string>
     <string name="keycombo_menu_review_long_click">Sakatu luze berrikuspen-kurtsorean</string>
-    <string name="keycombo_menu_review_move_to_focus">Eraman berrikuspen-kurtsorea SandFly-en fokura</string>
-    <string name="keycombo_menu_focus_review_cursor">Eraman SandFly-en fokua berrikuspen-kurtsorera</string>
+    <string name="keycombo_menu_review_move_to_focus">Eraman berrikuspen-kurtsorea Karsa-en fokura</string>
+    <string name="keycombo_menu_focus_review_cursor">Eraman Karsa-en fokua berrikuspen-kurtsorera</string>
     <string name="keycombo_menu_review_cursor_on">Aktibatu berrikuspen-kurtsorea</string>
     <string name="keycombo_menu_review_cursor_off">Desaktibatu berrikuspen-kurtsorea</string>
     <string name="keycombo_menu_recognize_screen_text">Ezagutu pantailako testua</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">Ez dago hurrengo objekturik</string>
     <string name="object_navigation_no_previous">Ez dago aurreko objekturik</string>
     <string name="no_focusable_item">Ez dago elementu fokagarririk</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">Pasatu SandFly-en teklarik gabeko teklak aplikazio honi</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Pasatu Karsa-en teklarik gabeko teklak aplikazio honi</string>
     <string name="pass_keys_to_app_on">Teklak %1$s aplikazioari pasatzen zaizkio</string>
     <string name="pass_keys_to_app_off">Teklak ez zaizkio %1$s aplikazioari pasatzen</string>
     <plurals name="object_navigation_group">
         <item quantity="one">Taldea, %d elementu</item>
         <item quantity="other">Taldea, %d elementu</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">Aktibatu edo desaktibatu SandFly-en teklatu-sarrera</string>
-    <string name="keyboard_input_off">Desaktibatu da SandFly-en teklatu-sarrera</string>
-    <string name="keyboard_input_on">Aktibatu da SandFly-en teklatu-sarrera</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Aktibatu edo desaktibatu Karsa-en teklatu-sarrera</string>
+    <string name="keyboard_input_off">Desaktibatu da Karsa-en teklatu-sarrera</string>
+    <string name="keyboard_input_on">Aktibatu da Karsa-en teklatu-sarrera</string>
 </resources>

@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Gennemse slutningen af linjen</string>
     <string name="keycombo_menu_review_click">Klik ved gennemsynsmarkøren</string>
     <string name="keycombo_menu_review_long_click">Langt klik ved gennemsynsmarkøren</string>
-    <string name="keycombo_menu_review_move_to_focus">Flyt gennemsynsmarkøren til SandFly-fokus</string>
-    <string name="keycombo_menu_focus_review_cursor">Flyt SandFly-fokus til gennemsynsmarkøren</string>
+    <string name="keycombo_menu_review_move_to_focus">Flyt gennemsynsmarkøren til Karsa-fokus</string>
+    <string name="keycombo_menu_focus_review_cursor">Flyt Karsa-fokus til gennemsynsmarkøren</string>
     <string name="keycombo_menu_review_cursor_on">Slå gennemsynsmarkør til</string>
     <string name="keycombo_menu_review_cursor_off">Slå gennemsynsmarkør fra</string>
     <string name="keycombo_menu_recognize_screen_text">Genkend tekst på skærmen</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">Intet næste objekt</string>
     <string name="object_navigation_no_previous">Intet forrige objekt</string>
     <string name="no_focusable_item">Intet fokuserbart element</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">Send taster uden SandFly-tasten til denne app</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Send taster uden Karsa-tasten til denne app</string>
     <string name="pass_keys_to_app_on">Sender taster til %1$s</string>
     <string name="pass_keys_to_app_off">Sender ikke taster til %1$s</string>
     <plurals name="object_navigation_group">
         <item quantity="one">Gruppe, %d element</item>
         <item quantity="other">Gruppe, %d elementer</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">Slå SandFly-tastaturinput til eller fra</string>
-    <string name="keyboard_input_off">SandFly-tastaturinput fra</string>
-    <string name="keyboard_input_on">SandFly-tastaturinput til</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Slå Karsa-tastaturinput til eller fra</string>
+    <string name="keyboard_input_off">Karsa-tastaturinput fra</string>
+    <string name="keyboard_input_on">Karsa-tastaturinput til</string>
 </resources>

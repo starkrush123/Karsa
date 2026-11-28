@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">ជំហានដើម្បីបង្កើតបញ្ហាឡើងវិញ</string>
     <string name="title_pref_problem_report_email">អ៊ីមែលសម្រាប់ការឆ្លើយតប</string>
     <string name="title_pref_problem_report_device">រួមបញ្ចូលព័ត៌មានឧបករណ៍</string>
-    <string name="title_pref_problem_report_log">រួមបញ្ចូលកំណត់ហេតុ SandFly</string>
+    <string name="title_pref_problem_report_log">រួមបញ្ចូលកំណត់ហេតុ Karsa</string>
     <string name="summary_pref_problem_report_log">អាចមានអត្ថបទពីអេក្រង់</string>
     <string name="title_pref_problem_report_send">ផ្ញើ</string>
     <string name="summary_pref_problem_report_sending">កំពុងផ្ញើ</string>

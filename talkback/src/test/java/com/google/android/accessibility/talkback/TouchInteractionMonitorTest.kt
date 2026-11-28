@@ -531,7 +531,7 @@ class TouchInteractionMonitorTest {
 
   /**
    * One touch that moves 2 cm in each of [parts], as (x, y) steps, in four moves of 15 ms each, and
-   * lifts, with every gesture given a command, as a three-part swipe assigned in SandFly's layout.
+   * lifts, with every gesture given a command, as a three-part swipe assigned in Karsa's layout.
    */
   private fun strokeWithEveryGestureAssigned(vararg parts: Pair<Float, Float>) {
     Scripts.captureNext {}

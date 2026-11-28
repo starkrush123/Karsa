@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">ແຕະ<xliff:g id="taps">%1$s</xliff:g>ດ້ວຍ<xliff:g id="fingers">%2$s</xliff:g>. ວາງນິ້ວລົງພ້ອມກັນ ແລະ ຍົກຂຶ້ນພ້ອມກັນ, ຢ່າງໄວ, ໂດຍບໍ່ເລື່ອນ.</string>
     <string name="gesture_trainer_how_taps_quick">ແຕະໃຫ້ໄວ ແລະ ຢູ່ບ່ອນດຽວກັນ: ການແຕະຄັ້ງຕໍ່ໄປຕ້ອງມາພາຍໃນ <xliff:g id="gap">%1$d</xliff:g> ms ຫຼັງຈາກຄັ້ງກ່ອນ.</string>
     <string name="gesture_trainer_how_hold">ວາງ<xliff:g id="fingers">%1$s</xliff:g>ລົງເທິງໜ້າຈໍພ້ອມກັນ ແລະ ຄ້າງໄວ້ໂດຍບໍ່ເລື່ອນ, ຢ່າງໜ້ອຍ <xliff:g id="hold">%2$d</xliff:g> ms.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">ຖ້າບໍ່ມີຄຳສັ່ງອື່ນກຳນົດໄວ້, ທ່າທາງນີ້ຈະປິດ SandFly. ໃນຕົວຝຶກ, ມັນບໍ່ແລ່ນຫຍັງ.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">ຖ້າບໍ່ມີຄຳສັ່ງອື່ນກຳນົດໄວ້, ທ່າທາງນີ້ຈະປິດ Karsa. ໃນຕົວຝຶກ, ມັນບໍ່ແລ່ນຫຍັງ.</string>
     <string name="gesture_trainer_how_taps_hold">ແຕະ<xliff:g id="taps">%1$s</xliff:g>ດ້ວຍ<xliff:g id="fingers">%2$s</xliff:g>, ແລະ ໃນການແຕະຄັ້ງສຸດທ້າຍ ໃຫ້ຄ້າງນິ້ວໄວ້ເທິງໜ້າຈໍ ໂດຍບໍ່ເຄື່ອນ, ຢ່າງໜ້ອຍ <xliff:g id="hold">%3$d</xliff:g> ms.</string>
     <string name="gesture_trainer_how_three_finger_hand">ໃຊ້ໂປ້ມື, ນິ້ວຊີ້ ແລະ ນິ້ວກາງ.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">ວາງນິ້ວຊີ້ ແລະ ນິ້ວກາງຄຽງກັນ, ແລະ ວາງໂປ້ມື ແລະ ນິ້ວນາງຫ່າງອອກໄປສອງສາມຊັງຕີແມັດ ຢູ່ແຕ່ລະຂ້າງ. ຈາກນັ້ນ ຮວບປາຍນິ້ວທັງສີ່ເຂົ້າຫາຈຸດດຽວ.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">ການສັ່ນເບົາ. <xliff:g id="setting">%1$s</xliff:g> ທີ່ສູງຂຶ້ນຈະກວດຈັບການສັ່ນທີ່ເບົາກວ່າ, ແລະ ອາດກວດຈັບການຖືໂທລະສັບເດີນເປັນການສັ່ນ.</string>
     <string name="gesture_trainer_advice_two_stroke_time">ການປັດຄັ້ງທີສອງເລີ່ມຊ້າ. <xliff:g id="setting">%1$s</xliff:g> ທີ່ຍາວຂຶ້ນຈະອະນຸຍາດໃຫ້ປັດຄັ້ງທີສອງຊ້າລົງໄດ້, ແລະ ການປັດຄັ້ງດຽວຈະລໍຖ້າດົນຂຶ້ນກ່ອນແລ່ນ.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> ເປີດຢູ່.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> ປິດຢູ່: ການປັດສອງນິ້ວຈະເລື່ອນແອັບ, ແລະ ການຂັດສ່ວນຫຼາຍກໍຈະເລື່ອນເຊັ່ນກັນ. ເມື່ອເປີດການຕັ້ງຄ່າ, ການປັດສອງນິ້ວຈະແລ່ນຄຳສັ່ງ SandFly ແທນການເລື່ອນ.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> ປິດຢູ່: ການປັດສອງນິ້ວຈະເລື່ອນແອັບ, ແລະ ການຂັດສ່ວນຫຼາຍກໍຈະເລື່ອນເຊັ່ນກັນ. ເມື່ອເປີດການຕັ້ງຄ່າ, ການປັດສອງນິ້ວຈະແລ່ນຄຳສັ່ງ Karsa ແທນການເລື່ອນ.</string>
     <string name="gesture_trainer_measure_first_stroke">ການປັດຄັ້ງທຳອິດ <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">ການປັດຄັ້ງທີສອງ <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">ທ່າທາງທັງໝົດ <xliff:g id="ms">%1$d</xliff:g> ms</string>

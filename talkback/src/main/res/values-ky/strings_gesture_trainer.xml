@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps"><xliff:g id="fingers">%2$s</xliff:g> менен <xliff:g id="taps">%1$s</xliff:g> таптаңыз. Манжаларды бирге коюп, бирге, тез жана жылдырбастан көтөрүңүз.</string>
     <string name="gesture_trainer_how_taps_quick">Таптоолорду тез жана бир жерге жасаңыз: кийинки таптоо мурункусунан кийин <xliff:g id="gap">%1$d</xliff:g> мс ичинде болушу керек.</string>
     <string name="gesture_trainer_how_hold"><xliff:g id="fingers">%1$s</xliff:g> экранга бирге коюп, жылдырбастан кеминде <xliff:g id="hold">%2$d</xliff:g> мс кыймылсыз кармаңыз.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Башка буйрук дайындалбаса, бул жаңсоо SandFly\'ды өчүрөт. Машыктыргычта ал эч нерсе аткарбайт.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Башка буйрук дайындалбаса, бул жаңсоо Karsa\'ды өчүрөт. Машыктыргычта ал эч нерсе аткарбайт.</string>
     <string name="gesture_trainer_how_taps_hold"><xliff:g id="fingers">%2$s</xliff:g> менен <xliff:g id="taps">%1$s</xliff:g> таптап, акыркы таптоодо манжаларды экранда кеминде <xliff:g id="hold">%3$d</xliff:g> мс кыймылсыз калтырыңыз.</string>
     <string name="gesture_trainer_how_three_finger_hand">Бармакты, сөөмөйдү жана ортон манжаны колдонуңуз.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Сөөмөй менен ортон манжаны жанаша коюп, бармак менен аты жок манжаны эки тарапка бир нече сантиметр алыс коюңуз. Анан төрт манжанын учун бир чекитке чогултуңуз.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Силкилдетүүлөр жеңил. <xliff:g id="setting">%1$s</xliff:g> жогорураак болсо, жеңилирээк силкилдетүүлөрдү аныктайт жана телефонду көтөрүп жүрүүнү силкилдетүү катары аныкташы мүмкүн.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Экинчи сүрүү кеч башталат. <xliff:g id="setting">%1$s</xliff:g> узунураак болсо, экинчи сүрүүнү кечирээк баштоого уруксат берет, ал эми жалгыз сүрүү аткарылганга чейин узагыраак күтөт.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> күйүк.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> өчүк: 2 манжа менен сүрүүлөр колдонмону сыдырат, сүртүү да көбүнчө сыдырат. Жөндөө күйүк болсо, 2 манжа менен сүрүүлөр сыдыруунун ордуна SandFly буйруктарын аткарат.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> өчүк: 2 манжа менен сүрүүлөр колдонмону сыдырат, сүртүү да көбүнчө сыдырат. Жөндөө күйүк болсо, 2 манжа менен сүрүүлөр сыдыруунун ордуна Karsa буйруктарын аткарат.</string>
     <string name="gesture_trainer_measure_first_stroke">биринчи сүрүү <xliff:g id="ms">%1$d</xliff:g> мс</string>
     <string name="gesture_trainer_measure_second_stroke">экинчи сүрүү <xliff:g id="ms">%1$d</xliff:g> мс</string>
     <string name="gesture_trainer_measure_whole_gesture">бүт жаңсоо <xliff:g id="ms">%1$d</xliff:g> мс</string>

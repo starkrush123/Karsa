@@ -199,7 +199,7 @@ public class FocusActor implements UserInputEventListener {
   /**
    * Taps the centre of the part of {@code focus} on the screen, as a finger would, with touch passed
    * through to the app. On another display or while another feature holds the pass-through lock,
-   * Android's own tap on accessibility focus is used where SandFly detects gestures itself; that
+   * Android's own tap on accessibility focus is used where Karsa detects gestures itself; that
    * tap clicks the item first and touches it only when the click fails. Returns false before
    * Android 11 without that tap, or when the item is off the screen.
    */
@@ -467,7 +467,7 @@ public class FocusActor implements UserInputEventListener {
     focusManagerInternal.onBack();
   }
 
-  /** Notes a Back that an app runs itself, unless SandFly noted it already. */
+  /** Notes a Back that an app runs itself, unless Karsa noted it already. */
   public void onBackInApp() {
     focusManagerInternal.onBackInApp();
   }

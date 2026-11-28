@@ -21,17 +21,17 @@ import java.util.Locale
 
 /**
  * Keyboard shortcuts as text in files, the same in every language: modifiers and the key joined
- * with "+", such as "SandFly+Shift+Right" or "Ctrl+Alt+H". "SandFly" is the keymap's SandFly key. A
- * sequence has its first key, a comma and its second key, such as "SandFly+O, H". The SandFly key
- * pressed twice is "SandFly twice". Presses of the keyboard phone keymap end with words: modifier
- * keys on their own with "alone", such as "SandFly+Shift alone" or "Alt alone twice", any key pressed
+ * with "+", such as "Karsa+Shift+Right" or "Ctrl+Alt+H". "Karsa" is the keymap's Karsa key. A
+ * sequence has its first key, a comma and its second key, such as "Karsa+O, H". The Karsa key
+ * pressed twice is "Karsa twice". Presses of the keyboard phone keymap end with words: modifier
+ * keys on their own with "alone", such as "Karsa+Shift alone" or "Alt alone twice", any key pressed
  * twice with "twice", such as "Enter twice", and keys held down with "held", such as "Alt+Shift
  * held" or "K held". Shortcuts that work only while editing end with "while editing", and those
  * that work only in browse mode with "in browse mode", such as "B in browse mode".
  */
 object KeyText {
-  const val SANDFLY = "SandFly"
-  private const val TWICE = "SandFly twice"
+  const val KARSA = "Karsa"
+  private const val TWICE = "Karsa twice"
   private const val ALONE = " alone"
   private const val PRESSED_TWICE = " twice"
   private const val HELD = " held"
@@ -128,9 +128,9 @@ object KeyText {
     if (keyCombo.isInBrowseMode) {
       return of(keyCombo.withInBrowseMode(false))?.let { it + IN_BROWSE_MODE }
     }
-    if (keyCombo.isSandFlyKeyPressedTwice) return TWICE
+    if (keyCombo.isKarsaKeyPressedTwice) return TWICE
     val parts = mutableListOf<String>()
-    if (keyCombo.isTriggerModifierUsed) parts += SANDFLY
+    if (keyCombo.isTriggerModifierUsed) parts += KARSA
     val modifiers = keyCombo.modifiers
     for ((name, bit) in MODIFIERS) {
       if (modifiers and bit != 0) parts += name
@@ -164,19 +164,19 @@ object KeyText {
     if (trimmed.isEmpty() || trimmed.length > MAX_LENGTH) return null
     if (trimmed.lowercase(Locale.ROOT).endsWith(WHILE_EDITING)) {
       val keys = parse(trimmed.dropLast(WHILE_EDITING.length)) ?: return null
-      // Only keys without the SandFly key, pressed once, work while editing.
+      // Only keys without the Karsa key, pressed once, work while editing.
       if (keys.isTriggerModifierUsed || keys.modifiers and KeyCombo.PRESS_TYPES != 0) return null
       return keys.withWhileEditing(true)
     }
     if (trimmed.lowercase(Locale.ROOT).endsWith(IN_BROWSE_MODE)) {
       val keys = parse(trimmed.dropLast(IN_BROWSE_MODE.length)) ?: return null
-      // Only keys without the SandFly key, pressed once, work in browse mode.
+      // Only keys without the Karsa key, pressed once, work in browse mode.
       if (keys.isTriggerModifierUsed || keys.modifiers and KeyCombo.PRESS_TYPES != 0 || keys.isWhileEditing) {
         return null
       }
       return keys.withInBrowseMode(true)
     }
-    if (trimmed.equals(TWICE, ignoreCase = true)) return KeyCombo.sandFlyKeyPressedTwice()
+    if (trimmed.equals(TWICE, ignoreCase = true)) return KeyCombo.karsaKeyPressedTwice()
     parsePress(trimmed)?.let {
       return it
     }
@@ -188,7 +188,7 @@ object KeyText {
     var trigger = false
     var modifiers = 0
     for (part in parts.dropLast(1)) {
-      if (part.equals(SANDFLY, ignoreCase = true)) {
+      if (part.equals(KARSA, ignoreCase = true)) {
         trigger = true
         continue
       }
@@ -228,12 +228,12 @@ object KeyText {
     var modifiers = 0
     // Held keys are modifier keys on their own, or a key with the modifiers before it.
     val lastIsModifier =
-      parts.last().equals(SANDFLY, ignoreCase = true) ||
+      parts.last().equals(KARSA, ignoreCase = true) ||
         MODIFIER_NAMES.containsKey(parts.last().lowercase(Locale.ROOT))
     val modifierKeys = alone || (pressType == KeyCombo.HELD_DOWN && lastIsModifier)
     val modifierParts = if (modifierKeys) parts else parts.dropLast(1)
     for (part in modifierParts) {
-      if (part.equals(SANDFLY, ignoreCase = true)) {
+      if (part.equals(KARSA, ignoreCase = true)) {
         trigger = true
         continue
       }

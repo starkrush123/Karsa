@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">Khi ở trạng thái bật, ứng dụng SandFly sẽ cung cấp phản hồi bằng giọng nói để bạn có thể sử dụng thiết bị của mình mà không cần nhìn vào màn hình. Ứng dụng này có thể hữu ích cho người khiếm thị hoặc người có thị lực kém.\n\nĐể di chuyển bằng SandFly:\n• Vuốt sang phải hoặc sang trái để di chuyển giữa các mục\n• Nhấn đúp để kích hoạt một mục\n• Kéo hai ngón tay để cuộn\n\nCách tắt SandFly:\n• Nhấn vào nút chuyển. Bạn sẽ nhìn thấy một đường viền. Nhấn đúp vào nút này.\n• Trên thông báo xác nhận, hãy nhấn vào OK. Sau đó, nhấn đúp vào OK.</string>
-  <string name="talkback_service_html_description"><![CDATA[Khi SandFly đang bật, chức năng phản hồi bằng giọng nói sẽ hoạt động để bạn có thể sử dụng thiết bị mà không cần nhìn vào màn hình. SandFly dành cho các tình huống hoặc những người gặp khó khăn khi xem màn hình.<br><br><b>Cách dùng SandFly</b><br>• Vuốt sang phải hoặc sang trái để di chuyển giữa các mục<br>• Nhấn đúp để kích hoạt một mục<br>• Kéo 2 ngón tay để cuộn<br><b>Cách tắt SandFly</b><br>1. Trong phần Cài đặt, hãy nhấn vào <b>Sử dụng SandFly</b>. Một đường viền sẽ xuất hiện. Nhấn đúp vào đó.<br>2. Trên thông báo xác nhận, hãy nhấn vào <b>Dừng</b>. Một đường viền sẽ xuất hiện. Nhấn đúp vào đó.]]></string>
+  <string name="talkback_service_description">Khi ở trạng thái bật, ứng dụng Karsa sẽ cung cấp phản hồi bằng giọng nói để bạn có thể sử dụng thiết bị của mình mà không cần nhìn vào màn hình. Ứng dụng này có thể hữu ích cho người khiếm thị hoặc người có thị lực kém.\n\nĐể di chuyển bằng Karsa:\n• Vuốt sang phải hoặc sang trái để di chuyển giữa các mục\n• Nhấn đúp để kích hoạt một mục\n• Kéo hai ngón tay để cuộn\n\nCách tắt Karsa:\n• Nhấn vào nút chuyển. Bạn sẽ nhìn thấy một đường viền. Nhấn đúp vào nút này.\n• Trên thông báo xác nhận, hãy nhấn vào OK. Sau đó, nhấn đúp vào OK.</string>
+  <string name="talkback_service_html_description"><![CDATA[Khi Karsa đang bật, chức năng phản hồi bằng giọng nói sẽ hoạt động để bạn có thể sử dụng thiết bị mà không cần nhìn vào màn hình. Karsa dành cho các tình huống hoặc những người gặp khó khăn khi xem màn hình.<br><br><b>Cách dùng Karsa</b><br>• Vuốt sang phải hoặc sang trái để di chuyển giữa các mục<br>• Nhấn đúp để kích hoạt một mục<br>• Kéo 2 ngón tay để cuộn<br><b>Cách tắt Karsa</b><br>1. Trong phần Cài đặt, hãy nhấn vào <b>Sử dụng Karsa</b>. Một đường viền sẽ xuất hiện. Nhấn đúp vào đó.<br>2. Trên thông báo xác nhận, hãy nhấn vào <b>Dừng</b>. Một đường viền sẽ xuất hiện. Nhấn đúp vào đó.]]></string>
   <string name="talkback_service_summary">Sử dụng trình đọc màn hình để nghe các mục được đọc to</string>
-  <string name="talkback_preferences_title">Cài đặt SandFly</string>
+  <string name="talkback_preferences_title">Cài đặt Karsa</string>
   <string name="tts_preferences_title">Chuyển văn bản sang lời nói</string>
   <string name="language_options">Ngôn ngữ</string>
   <string name="spoken_language">Ngôn ngữ nói</string>
@@ -13,7 +13,7 @@
   <string name="label_manager_summary_title">Quản lý nhãn tùy chỉnh</string>
   <string name="label_manager_package_title">Quản lý nhãn cho %1$s</string>
   <string name="manage_label">Quản lý nhãn</string>
-  <string name="label_manager_no_packages_message">Hiện không có nhãn tùy chỉnh nào\n\n<b>Cách tạo nhãn tùy chỉnh</b>\nChuyển đến một hình ảnh chưa gắn nhãn rồi thêm một nhãn từ trình đơn SandFly</string>
+  <string name="label_manager_no_packages_message">Hiện không có nhãn tùy chỉnh nào\n\n<b>Cách tạo nhãn tùy chỉnh</b>\nChuyển đến một hình ảnh chưa gắn nhãn rồi thêm một nhãn từ trình đơn Karsa</string>
   <string name="label_manager_timestamp_text">Sửa đổi lần cuối %1$s</string>
   <string name="search_mode_cancel">Đã hủy tìm kiếm.</string>
   <string name="notification_type_status_started">Đã bắt đầu</string>
@@ -69,7 +69,7 @@
   <string name="summary_pref_allow_frequent_content_change_announcement">Bao gồm nội dung cập nhật trong khi tải xuống, lái xe theo chỉ dẫn và nhiều hoạt động khác. Khi tắt tính năng này, bạn vẫn sẽ nhận được các nội dung cập nhật, nhưng ít thường xuyên hơn.</string>
   <string name="title_pref_explore_by_touch">Khám phá bằng cách chạm</string>
   <string name="title_pref_category_controls">Các thành phần điều khiển</string>
-  <string name="title_pref_category_reduce_latency_summary">Những chế độ cài đặt này giúp SandFly phản hồi nhanh hơn sau khi bạn chạm vào màn hình</string>
+  <string name="title_pref_category_reduce_latency_summary">Những chế độ cài đặt này giúp Karsa phản hồi nhanh hơn sau khi bạn chạm vào màn hình</string>
   <string name="reset_latency_settings_title">Đặt lại mọi chế độ cài đặt độ trễ</string>
   <string name="title_pref_single_tap">Nhấn một lần để kích hoạt</string>
   <string name="summary_pref_single_tap">Nhấn một lần vào mục được lấy tiêu điểm để kích hoạt. Thao tác nhanh hơn so với thao tác nhấn đúp.</string>
@@ -78,7 +78,7 @@
   <string name="title_pref_category_manage_focus_indicator">Chỉ báo lấy tiêu điểm</string>
   <string name="title_pref_category_manage_gestures">Cử chỉ</string>
   <string name="title_pref_manage_labels">Nhãn tùy chỉnh</string>
-  <string name="title_pref_category_context_menu">Trình đơn SandFly</string>
+  <string name="title_pref_category_context_menu">Trình đơn Karsa</string>
   <string name="title_pref_category_selector_menu">Chế độ điều khiển chức năng đọc</string>
   <string name="title_pref_category_navigation_menu">Chỉnh sửa cách di chuyển</string>
   <string name="title_pref_manage_keyboard_shortcuts">Phím tắt</string>
@@ -88,13 +88,13 @@
   <string name="title_pref_show_tos">Điều khoản dịch vụ</string>
   <string name="title_pref_show_privacy_policy">Chính sách quyền riêng tư</string>
   <string name="title_pref_category_fingerprint_touch_shortcuts">Cử chỉ vân tay</string>
-  <string name="title_pref_category_tutorial">Hướng dẫn về SandFly</string>
+  <string name="title_pref_category_tutorial">Hướng dẫn về Karsa</string>
   <string name="title_pref_category_help_no_tutorial">Trợ giúp</string>
   <string name="title_pref_advanced_settings">Cài đặt nâng cao</string>
-  <string name="title_pref_show_exit_watermark">Hiện hướng dẫn tắt SandFly</string>
-  <string name="summary_pref_show_exit_watermark">Khi SandFly bật, hiện cách tắt SandFly</string>
-  <string name="talkback_exit_watermark_text">SandFly đang bật. Giữ 2 ngón tay trên màn hình trong 5 giây để tắt. Nếu muốn ngừng hiện thông báo này, hãy nhấn bằng 3 ngón tay để mở trình đơn SandFly.</string>
-  <string name="talkback_exit_watermark_hint_text">Hiện biểu ngữ cho biết SandFly đang bật. Để tắt SandFly, hãy giữ 2 ngón tay trên màn hình trong 5 giây. Để xoá biểu ngữ này, hãy chuyển đến phần Cài đặt SandFly.</string>
+  <string name="title_pref_show_exit_watermark">Hiện hướng dẫn tắt Karsa</string>
+  <string name="summary_pref_show_exit_watermark">Khi Karsa bật, hiện cách tắt Karsa</string>
+  <string name="talkback_exit_watermark_text">Karsa đang bật. Giữ 2 ngón tay trên màn hình trong 5 giây để tắt. Nếu muốn ngừng hiện thông báo này, hãy nhấn bằng 3 ngón tay để mở trình đơn Karsa.</string>
+  <string name="talkback_exit_watermark_hint_text">Hiện biểu ngữ cho biết Karsa đang bật. Để tắt Karsa, hãy giữ 2 ngón tay trên màn hình trong 5 giây. Để xoá biểu ngữ này, hãy chuyển đến phần Cài đặt Karsa.</string>
   <string name="reset_gesture_settings_title">Đặt lại chế độ cài đặt cử chỉ</string>
   <string name="one_finger_gestures_title">1 ngón tay</string>
   <string name="one_finger_back_forth_gestures_title">Cử chỉ tiến lùi bằng 1 ngón tay</string>
@@ -110,7 +110,7 @@
   <string name="pref_verbosity_preset_change">Độ chi tiết %1$s đang hoạt động.</string>
   <string name="pref_gesture_set_entry_0">0</string>
   <string name="pref_gesture_set_entry_1">1</string>
-  <string name="keycombo_keymap_changes_instruction_title">Cập nhật sơ đồ bàn phím SandFly</string>
+  <string name="keycombo_keymap_changes_instruction_title">Cập nhật sơ đồ bàn phím Karsa</string>
   <string name="keycombo_keymap_changes_activity_content">Để tiếp tục dùng phím tắt, hãy đổi từ sơ đồ bàn phím cũ sang sơ đồ bàn phím mặc định trong phần Cài đặt.
       &lt;br&gt;&lt;br&gt;&lt;b&gt;Sơ đồ bàn phím mặc định có gì khác?&lt;/b&gt;
 &lt;br&gt;&lt;br&gt;&lt;ul&gt;&lt;li&gt;Thêm nhiều thao tác điều hướng và di chuyển trên web.&lt;/li&gt;
@@ -122,12 +122,12 @@
   <string name="keycombo_menu_select_keymap">Chọn sơ đồ bàn phím</string>
   <string name="keycombo_menu_reset_keymap">Đặt lại sơ đồ bàn phím</string>
   <string name="keycombo_menu_view_system_keyboard_shortcuts">Xem các phím tắt của hệ thống</string>
-  <string name="keycombo_menu_choose_trigger_modifier">Chọn phím SandFly</string>
-  <string name="keycombo_menu_announce_new_trigger_modifier">Phím SandFly đã được thay đổi thành %1$s.</string>
+  <string name="keycombo_menu_choose_trigger_modifier">Chọn phím Karsa</string>
+  <string name="keycombo_menu_announce_new_trigger_modifier">Phím Karsa đã được thay đổi thành %1$s.</string>
   <string name="keycombo_menu_announce_active_keymap">%1$s đang hoạt động.</string>
   <string name="keycombo_menu_announce_reset_keymap">Đã đặt lại sơ đồ bàn phím.</string>
   <string name="keycombo_announce_shortcut_not_supported">Không hỗ trợ phím tắt</string>
-  <string name="value_new_keymap">Sơ đồ bàn phím SandFly</string>
+  <string name="value_new_keymap">Sơ đồ bàn phím Karsa</string>
   <string name="keycombo_menu_category_navigation">Thao tác di chuyển</string>
   <string name="keycombo_menu_navigate_up">Về danh mục trước (dựa vào chế độ điều khiển chức năng đọc)</string>
   <string name="keycombo_menu_navigate_down">Đến danh mục tiếp (dựa vào chế độ điều khiển chức năng đọc)</string>
@@ -174,12 +174,12 @@
   <string name="keycombo_menu_other_show_link_list">Hiện danh sách đường liên kết</string>
   <string name="keycombo_menu_other_show_control_list">Hiện danh sách nút điều khiển</string>
   <string name="keycombo_menu_other_show_table_list">Hiện danh sách bảng</string>
-  <string name="keycombo_menu_other_talkback_context_menu">Hiển thị trình đơn SandFly</string>
+  <string name="keycombo_menu_other_talkback_context_menu">Hiển thị trình đơn Karsa</string>
   <string name="keycombo_menu_other_custom_actions">Hiển thị thao tác</string>
   <string name="keycombo_menu_other_language_options">Hiển thị ngôn ngữ được cài đặt</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">Sao chép cụm từ được nói gần đây nhất</string>
   <string name="keycombo_menu_other_open_tts_settings">Mở phần cài đặt chuyển văn bản sang lời nói</string>
-  <string name="keycombo_menu_other_open_talkback_settings">Mở phần cài đặt SandFly</string>
+  <string name="keycombo_menu_other_open_talkback_settings">Mở phần cài đặt Karsa</string>
   <string name="keycombo_menu_other_report_issue">Gửi phản hồi</string>
   <string name="keycombo_menu_other_cycle_typing_echo">Chuyển đổi tuần tự mức phản hồi âm thanh khi gõ phím</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">Hiện danh sách phím tắt</string>
@@ -252,7 +252,7 @@
   <string name="message_in_reset_keymap_confirm_dialog">Bạn có chắc chắn muốn đặt lại các phím tắt của mình cho sơ đồ bàn phím này về các giá trị mặc định không? Xin lưu ý rằng bạn không thể hoàn tác hành động này.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Đặt lại</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s ở chế độ duyệt web</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Nhấn tổ hợp phím với phím SandFly %1$s để đặt phím tắt mới.</string>
+  <string name="keycombo_assign_dialog_default_keymap_instruction">Nhấn tổ hợp phím với phím Karsa %1$s để đặt phím tắt mới.</string>
   <string name="keycombo_unassigned">Chưa gán</string>
   <string name="save_button_in_keycombo_assign_dialog">Lưu</string>
   <string name="clear_button_in_keycombo_assign_dialog">Xoá</string>
@@ -278,7 +278,7 @@
   <string name="pref_node_desc_order_title">Thứ tự chi tiết của mục</string>
   <string name="pref_time_feedback_format_title">Định dạng thời gian</string>
   <string name="title_pref_latency_reduction">Giảm độ trễ</string>
-  <string name="talkback_latency_reduction_summary">Giúp SandFly phản hồi nhanh hơn sau khi bạn chạm vào màn hình</string>
+  <string name="talkback_latency_reduction_summary">Giúp Karsa phản hồi nhanh hơn sau khi bạn chạm vào màn hình</string>
   <string name="summary_pref_intonation">Đọc các chữ cái đã xoá bằng giọng có âm vực cao hơn</string>
   <string name="title_pref_brailledisplay">Màn hình chữ nổi</string>
   <string name="title_pref_brailleime">Bàn phím chữ nổi</string>
@@ -304,14 +304,14 @@
   <string name="title_pref_typing_confirmation">Phương thức nhập</string>
   <string name="title_pref_typing_long_tap_duration">Độ trễ của thao tác chạm và giữ khi nhập</string>
   <string name="title_pref_touch_explore_timeout">Độ trễ tiêu điểm khi nhập</string>
-  <string name="message_pref_touch_explore_latency">Độ trễ càng ngắn thì SandFly đọc càng sớm sau khi bạn chạm vào bàn phím.\n\nChọn độ trễ</string>
+  <string name="message_pref_touch_explore_latency">Độ trễ càng ngắn thì Karsa đọc càng sớm sau khi bạn chạm vào bàn phím.\n\nChọn độ trễ</string>
   <string name="title_pref_touch_focus_timeout">Độ trễ tiêu điểm</string>
-  <string name="title_pref_talkback_gesture_detection">Điều khiển cử chỉ trong SandFly</string>
-  <string name="toast_pref_talkback_gesture_detection">Tắt SandFly rồi bật lại để kích hoạt cài đặt.</string>
+  <string name="title_pref_talkback_gesture_detection">Điều khiển cử chỉ trong Karsa</string>
+  <string name="toast_pref_talkback_gesture_detection">Tắt Karsa rồi bật lại để kích hoạt cài đặt.</string>
   <string name="title_pref_auto_image_captioning">Tự động mô tả</string>
   <string name="title_pref_gemini_settings">Cài đặt Gemini</string>
   <string name="title_pref_gemini_enabled">Lệnh thoại Gemini</string>
-  <string name="title_pref_category_automatic_description_summary">Nhận nội dung mô tả do AI tạo về hình ảnh khi bạn chọn \“Mô tả hình ảnh\” trong trình đơn SandFly.\n\nBạn cũng có thể nhận được nội dung mô tả tự động khi đặt tiêu điểm vào một hình ảnh hoặc biểu tượng. Tính năng tự động mô tả hoạt động được mà không cần kết nối Internet.</string>
+  <string name="title_pref_category_automatic_description_summary">Nhận nội dung mô tả do AI tạo về hình ảnh khi bạn chọn \“Mô tả hình ảnh\” trong trình đơn Karsa.\n\nBạn cũng có thể nhận được nội dung mô tả tự động khi đặt tiêu điểm vào một hình ảnh hoặc biểu tượng. Tính năng tự động mô tả hoạt động được mà không cần kết nối Internet.</string>
   <string name="title_pref_icon_detection">Tự động mô tả biểu tượng</string>
   <string name="title_pref_image_description">Tự động mô tả hình ảnh</string>
   <string name="title_pref_text_recognition">Tự động mô tả văn bản có trong hình ảnh</string>
@@ -343,8 +343,8 @@
   <string name="summary_pref_gemini_support_disabled">Đã tắt Gemini</string>
   <string name="screen_dimmed">Đã làm mờ màn hình</string>
   <string name="screen_brightness_restored">Đang hiện rõ màn hình</string>
-  <string name="screen_dimming_exit_instruction_line1">Dịch vụ hỗ trợ tiếp cận SandFly đã ẩn màn hình</string>
-  <string name="screen_dimming_exit_instruction_line2">Để thay đổi chế độ cài đặt này, hãy <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> để mở trình đơn SandFly, chọn \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" rồi nhấn đúp.</string>
+  <string name="screen_dimming_exit_instruction_line1">Dịch vụ hỗ trợ tiếp cận Karsa đã ẩn màn hình</string>
+  <string name="screen_dimming_exit_instruction_line2">Để thay đổi chế độ cài đặt này, hãy <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> để mở trình đơn Karsa, chọn \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" rồi nhấn đúp.</string>
   <string name="shortcut_title_basic_navigation">Cách di chuyển cơ bản</string>
   <string name="shortcut_title_system_actions">Thao tác trên hệ thống</string>
   <string name="shortcut_title_reading_control">Đọc</string>
@@ -372,7 +372,7 @@
   <string name="shortcut_notifications">Thông báo</string>
   <string name="shortcut_quick_settings">Cài đặt nhanh</string>
   <string name="shortcut_show_custom_actions">Hiển thị các thao tác tùy chỉnh</string>
-  <string name="shortcut_talkback_breakout">Mở trình đơn SandFly</string>
+  <string name="shortcut_talkback_breakout">Mở trình đơn Karsa</string>
   <string name="shortcut_pause_or_resume_feedback">Tạm dừng hoặc tiếp tục giọng nói</string>
   <string name="shortcut_toggle_voice_feedback">Bật hoặc tắt giọng nói</string>
   <string name="shortcut_read_from_top">Đọc từ trên cùng</string>
@@ -387,14 +387,14 @@
   <string name="shortcut_perform_click_action">Kích hoạt</string>
   <string name="shortcut_perform_double_click_action">Nhấp đúp</string>
   <string name="shortcut_perform_long_click_action">Chạm và giữ</string>
-  <string name="talkback_menu_title">Trình đơn SandFly</string>
+  <string name="talkback_menu_title">Trình đơn Karsa</string>
   <string name="talkback_menu_close_button_text">@string/close_string</string>
   <string name="talkback_menu_more_options_text">Có thêm lựa chọn trên trình đơn sau khi bạn thiết lập xong hoặc mở khoá thiết bị</string>
-  <string name="talkback_menu_title_content_description">Trình đơn SandFly. Vuốt sang phải để khám phá các lựa chọn khác trong trình đơn SandFly.\n\nĐể quay lại phần hướng dẫn, hãy dùng 2 ngón tay vuốt sang trái hoặc sang phải từ mép màn hình.</string>
+  <string name="talkback_menu_title_content_description">Trình đơn Karsa. Vuốt sang phải để khám phá các lựa chọn khác trong trình đơn Karsa.\n\nĐể quay lại phần hướng dẫn, hãy dùng 2 ngón tay vuốt sang trái hoặc sang phải từ mép màn hình.</string>
   <string name="shortcut_show_language_options">Thay đổi ngôn ngữ nói</string>
   <string name="shortcut_select_next_setting">Chế độ điều khiển chức năng đọc tiếp theo</string>
   <string name="shortcut_select_previous_setting">Chế độ điều khiển chức năng đọc trước đó</string>
-  <string name="shortcut_pass_through_next">Bỏ qua cử chỉ SandFly để dùng cử chỉ hệ thống</string>
+  <string name="shortcut_pass_through_next">Bỏ qua cử chỉ Karsa để dùng cử chỉ hệ thống</string>
   <string name="shortcut_a11y_button">Lối tắt hỗ trợ tiếp cận</string>
   <string name="shortcut_a11y_button_long_press">Giữ lối tắt hỗ trợ tiếp cận</string>
   <string name="shortcut_selected_setting_next_action">Chuyển chế độ điều khiển chức năng đọc xuống dưới hoặc về phía trước</string>
@@ -468,7 +468,7 @@
   <string name="title_show_screen_search">Tìm kiếm trên màn hình</string>
   <string name="title_show_voice_commands">Lệnh thoại</string>
   <string name="title_show_keyboard_shortcuts">Phím tắt</string>
-  <string name="talkback_show_talkback_settings">Cài đặt SandFly</string>
+  <string name="talkback_show_talkback_settings">Cài đặt Karsa</string>
   <string name="title_show_braille_display_settings">Cài đặt màn hình chữ nổi</string>
   <string name="title_granularity_default">Cách di chuyển mặc định</string>
   <string name="title_action_dismiss">Loại bỏ</string>
@@ -487,15 +487,15 @@
   <string name="summary_granularity">Đọc theo ký tự, từ, dòng và những cách đọc khác</string>
   <string name="summary_read_from_top">Đọc mọi mục trên màn hình, bắt đầu từ trên cùng</string>
   <string name="summary_read_from_current">Đọc mọi mục trên màn hình, bắt đầu từ mục được đặt tiêu điểm</string>
-  <string name="summary_copy_last_spoken_phrase">Sao chép cụm từ gần đây nhất mà SandFly nói vào bảng nhớ tạm để bạn có thể dán văn bản</string>
-  <string name="summary_spell_last_spoken_phrase">Đánh vần từng chữ cái trong cụm từ gần đây nhất mà SandFly nói</string>
-  <string name="summary_repeat_last_spoken_phrase">Nghe lại cụm từ gần đây nhất mà SandFly nói</string>
+  <string name="summary_copy_last_spoken_phrase">Sao chép cụm từ gần đây nhất mà Karsa nói vào bảng nhớ tạm để bạn có thể dán văn bản</string>
+  <string name="summary_spell_last_spoken_phrase">Đánh vần từng chữ cái trong cụm từ gần đây nhất mà Karsa nói</string>
+  <string name="summary_repeat_last_spoken_phrase">Nghe lại cụm từ gần đây nhất mà Karsa nói</string>
   <string name="summary_perform_screen_search">Nhập một cụm từ tìm kiếm để tìm văn bản đó trên màn hình</string>
-  <string name="summary_voice_commands">Điều khiển SandFly bằng giọng nói</string>
+  <string name="summary_voice_commands">Điều khiển Karsa bằng giọng nói</string>
   <string name="summary_show_hide_screen">Ẩn màn hình để người khác không nhìn thấy màn hình của bạn ở nơi công cộng. Sau khi ẩn, hãy đưa màn hình về trạng thái bình thường.</string>
   <string name="summary_control_speak_time">Thay đổi việc có đọc to thời gian khi bạn bật màn hình hay không</string>
   <string name="summary_show_keyboard_shortcuts_preferences">Mở danh sách phím tắt</string>
-  <string name="summary_talkback_preferences">Mở phần cài đặt SandFly</string>
+  <string name="summary_talkback_preferences">Mở phần cài đặt Karsa</string>
   <string name="summary_braile_display_preferences">Mở phần cài đặt màn hình chữ nổi</string>
   <string name="summary_system_actions">Chuyển đến phần tất cả ứng dụng và Cài đặt nhanh</string>
   <string name="summary_tts_settings">Mở phần cài đặt chuyển văn bản sang lời nói</string>
@@ -536,14 +536,14 @@
   <string name="summary_row">Chuyển giữa các hàng trong bảng</string>
   <string name="summary_column">Chuyển giữa các cột trong bảng</string>
   <string name="summary_granularity_default">Đọc từng mục một</string>
-  <string name="summary_speech_rate">Thay đổi tốc độ nói của SandFly</string>
+  <string name="summary_speech_rate">Thay đổi tốc độ nói của Karsa</string>
   <string name="summary_selector_menu_verbosity">Thay đổi chế độ đọc to phím, gợi ý sử dụng và các chế độ khác</string>
   <string name="summary_selector_menu_punctuation">Thay đổi tùy chọn đọc to dấu câu và các ký hiệu</string>
   <string name="summary_language">Thay đổi ngôn ngữ nói từ ngôn ngữ chuyển văn bản sang lời nói có sẵn</string>
   <string name="summary_sound_feedback">Nghe thấy hiệu ứng âm thanh khi bạn thao tác, chẳng hạn như tiếng bíp để xác nhận một hành động</string>
   <string name="summary_vibration_feedback">Cảm thấy lực rung khi thực hiện các thao tác, chẳng hạn như chọn một mục. Lựa chọn này không ảnh hưởng đến chế độ rung của ứng dụng hoặc hệ thống.</string>
   <string name="summary_hide_screen">Ẩn màn hình của bạn để người khác không thấy được</string>
-  <string name="summary_audio_ducking">Giảm âm lượng của âm thanh khác đang phát khi SandFly nói</string>
+  <string name="summary_audio_ducking">Giảm âm lượng của âm thanh khác đang phát khi Karsa nói</string>
   <string name="summary_support_scroll_seq">Di chuyển về phía trước hoặc về phía sau</string>
   <string name="summary_support_change_a11y_volume">Tăng hoặc giảm âm lượng của dịch vụ hỗ trợ tiếp cận</string>
   <string name="summary_support_change_touch_explore_latency">Tăng hoặc giảm độ trễ tiêu điểm khi nhập</string>
@@ -552,7 +552,7 @@
   <string name="summary_screen_overview_no_actions">Nghe bản tóm tắt nội dung trên màn hình</string>
   <string name="summary_image_caption">Nói văn bản và biểu tượng trong một hình ảnh đã chọn</string>
   <string name="summary_typo_suggestions">Hiện khi con trỏ ở vị trí có lỗi chính tả</string>
-  <string name="summary_cache_keyboard_keys">SandFly tải sẵn thông báo để giảm độ trễ khi bạn nhập</string>
+  <string name="summary_cache_keyboard_keys">Karsa tải sẵn thông báo để giảm độ trễ khi bạn nhập</string>
   <string name="summary_cache_keyboard_keys_disabled">Dùng ứng dụng Chuyển văn bản sang lời nói của Google để sử dụng tính năng này</string>
   <string name="title_pref_shortcut_up">Vuốt lên</string>
   <string name="title_pref_shortcut_up_xr">Lòng bàn tay phụ hướng vào trong, chụm hai ngón tay rồi vuốt lên</string>
@@ -640,26 +640,26 @@
   <string name="title_pref_system_physical_keyboard">Cài đặt bàn phím thực của Android</string>
   <string name="title_pref_keypad_letter_keys">Phím chữ nhấn các nút trên bàn phím số</string>
   <string name="title_pref_enter_sends_messages">Enter gửi tin nhắn</string>
-  <string name="sandfly_keyboard_name">Bàn phím SandFly</string>
-  <string name="title_pref_sandfly_keyboard_held_keys">Nhập khi giữ phím</string>
-  <string-array name="pref_sandfly_keyboard_held_keys_entries">
+  <string name="karsa_keyboard_name">Bàn phím Karsa</string>
+  <string name="title_pref_karsa_keyboard_held_keys">Nhập khi giữ phím</string>
+  <string-array name="pref_karsa_keyboard_held_keys_entries">
     <item>Ký tự Alt</item>
     <item>Chữ cái viết hoa</item>
     <item>Ký tự lặp lại</item>
   </string-array>
   <string name="shortcut_search_emoji">Tìm biểu tượng cảm xúc</string>
   <string name="shortcut_choose_symbol">Chọn ký hiệu</string>
-  <string name="sandfly_keyboard_emoji_search">Tìm biểu tượng cảm xúc</string>
-  <string name="sandfly_keyboard_symbols">Ký hiệu</string>
-  <string name="sandfly_keyboard_chooser_item">%1$s, %2$d trên %3$d</string>
-  <string name="sandfly_keyboard_no_matches">Không có kết quả phù hợp</string>
-  <string name="sandfly_keyboard_chooser_closed">Đã đóng</string>
-  <string name="sandfly_keyboard_needed">Cần có bàn phím SandFly trong trường văn bản</string>
+  <string name="karsa_keyboard_emoji_search">Tìm biểu tượng cảm xúc</string>
+  <string name="karsa_keyboard_symbols">Ký hiệu</string>
+  <string name="karsa_keyboard_chooser_item">%1$s, %2$d trên %3$d</string>
+  <string name="karsa_keyboard_no_matches">Không có kết quả phù hợp</string>
+  <string name="karsa_keyboard_chooser_closed">Đã đóng</string>
+  <string name="karsa_keyboard_needed">Cần có bàn phím Karsa trong trường văn bản</string>
   <string name="shortcut_toggle_editing_mode">Bật hoặc tắt chế độ chỉnh sửa</string>
-  <string name="sandfly_keyboard_editing_mode_on">Đã bật chế độ chỉnh sửa</string>
-  <string name="sandfly_keyboard_editing_mode_off">Đã tắt chế độ chỉnh sửa</string>
-  <string name="sandfly_keyboard_selecting_on">Đang chọn</string>
-  <string name="sandfly_keyboard_selecting_off">Không chọn</string>
+  <string name="karsa_keyboard_editing_mode_on">Đã bật chế độ chỉnh sửa</string>
+  <string name="karsa_keyboard_editing_mode_off">Đã tắt chế độ chỉnh sửa</string>
+  <string name="karsa_keyboard_selecting_on">Đang chọn</string>
+  <string name="karsa_keyboard_selecting_off">Không chọn</string>
   <string name="keycombo_only_while_editing">Chỉ khi chỉnh sửa</string>
   <string name="keycombo_keys_while_editing"><xliff:g id="keys" example="Alt+Space">%1$s</xliff:g> khi chỉnh sửa</string>
   <string name="value_keyboard_echo_none">Không</string>
@@ -680,7 +680,7 @@
   <string name="label_dialog_text">Nhập văn bản sẽ được sử dụng làm nhãn cho thành phần này\nTên chế độ xem nội bộ: %1$s</string>
   <string name="label_dialog_edit_hint">Nội dung nhãn</string>
   <string name="label_import">Nhập nhãn tùy chỉnh</string>
-  <string name="label_import_dialog_title">Nhập nhãn tùy chỉnh vào SandFly</string>
+  <string name="label_import_dialog_title">Nhập nhãn tùy chỉnh vào Karsa</string>
   <string name="label_import_dialog_message">Chọn xem bạn muốn ghi đè hay bỏ qua nhãn hiện có trong trường hợp xung đột</string>
   <string name="label_import_dialog_skip">Bỏ qua</string>
   <string name="label_import_dialog_override">Ghi đè</string>
@@ -693,7 +693,7 @@
   <string name="label_choose_app_to_import">Chọn ứng dụng để nhập nhãn:</string>
   <string name="label_choose_app_to_export">Chọn ứng dụng để xuất nhãn:</string>
   <string name="dialog_title_dim_screen">Ẩn màn hình?</string>
-  <string name="dialog_message_dim_screen">Tính năng này tắt màn hình để cải thiện quyền riêng tư. Một số nội dung có thể vẫn hiển thị, chẳng hạn như thông báo về việc bật lại màn hình hoặc trình đơn cho bộ tính năng hỗ trợ tiếp cận như SandFly.</string>
+  <string name="dialog_message_dim_screen">Tính năng này tắt màn hình để cải thiện quyền riêng tư. Một số nội dung có thể vẫn hiển thị, chẳng hạn như thông báo về việc bật lại màn hình hoặc trình đơn cho bộ tính năng hỗ trợ tiếp cận như Karsa.</string>
   <string name="button_disable_all_events">Tắt tất cả</string>
   <string name="button_enable_all_events">Bật tất cả</string>
   <string name="dialog_title_disable_exploration">Tắt Khám phá bằng cách chạm?</string>
@@ -710,7 +710,7 @@
   <string name="dialog_title_diagnosis_mode">Bật chế độ chẩn đoán?</string>
   <string name="dialog_message_diagnosis_mode">Chế độ chẩn đoán giúp bạn gỡ lỗi.  Chế độ chẩn đoán ghi đè cử chỉ nhấn bằng 4 ngón tay để chụp các nội dung trên màn hình vào nhật ký hệ thống.  Nội dung trên màn hình có thể chứa thông tin cá nhân. \n\n Bạn có muốn bật chế độ chẩn đoán không?</string>
   <string name="title_request_phone_permission">Cho phép truy cập vào điện thoại?</string>
-  <string name="message_request_phone_permission">Thao tác này giúp SandFly giảm số lượng thông báo khi bạn đang nghe/gọi điện thoại</string>
+  <string name="message_request_phone_permission">Thao tác này giúp Karsa giảm số lượng thông báo khi bạn đang nghe/gọi điện thoại</string>
   <string name="continue_button">Tiếp tục</string>
   <string name="links">Đường liên kết</string>
   <string name="start_of_page">Không có %1$s trước đó</string>
@@ -766,7 +766,7 @@
   <string name="title_pref_a11y_volume">Âm lượng của dịch vụ Hỗ trợ tiếp cận</string>
   <string name="title_pref_touch_explore_latency">Độ trễ tiêu điểm khi nhập</string>
   <string name="title_pref_touch_focus_latency">Độ trễ tiêu điểm</string>
-  <string name="message_pref_touch_focus_latency">Độ trễ càng ngắn thì SandFly đọc càng sớm sau khi bạn chạm vào màn hình</string>
+  <string name="message_pref_touch_focus_latency">Độ trễ càng ngắn thì Karsa đọc càng sớm sau khi bạn chạm vào màn hình</string>
   <string name="message_pref_typing_method_prefix">Để giảm độ trễ xuống mức thấp nhất khi nhập, hãy chọn \"Giữ ngón tay để chọn phím bất kỳ rồi nhấc ngón tay lên\"</string>
   <string name="message_pref_typing_method_postfix">Bạn cũng có thể dùng tính năng nhấn bằng 2 ngón tay để nhập bất cứ lúc nào. Để thực hiện, hãy giữ một ngón tay để chọn phím bất kỳ rồi dùng một ngón tay khác để nhấn vào màn hình.</string>
   <string name="title_pref_talkback_speech_rate">Tốc độ lời nói</string>
@@ -796,13 +796,13 @@
   <string name="msg_matches_found">{matches,plural, =0{Không có kết quả trùng khớp nào trên màn hình này}=1{# kết quả trùng khớp}other{# kết quả trùng khớp}}</string>
   <string name="msg_no_matches">Không có kết quả nào phù hợp trên màn hình này</string>
   <string name="dialog_title_continuous_reading_mode">Cách hoạt động của chế độ đọc liên tục</string>
-  <string name="dialog_message_continuous_reading_mode">Sau khi chọn \"Đọc từ trên cùng\" hoặc \"Đọc từ mục được đặt tiêu điểm\", bạn vẫn có thể chuyển đến mục trước đó hoặc mục tiếp theo trong lúc văn bản đang được đọc. Tính năng này giúp bạn dễ dàng quay lại hoặc chuyển ngay sang mục tiếp theo.\n\nTrong khi SandFly nói, bạn có thể nhấn phím tăng hoặc giảm âm lượng để điều chỉnh âm lượng.</string>
+  <string name="dialog_message_continuous_reading_mode">Sau khi chọn \"Đọc từ trên cùng\" hoặc \"Đọc từ mục được đặt tiêu điểm\", bạn vẫn có thể chuyển đến mục trước đó hoặc mục tiếp theo trong lúc văn bản đang được đọc. Tính năng này giúp bạn dễ dàng quay lại hoặc chuyển ngay sang mục tiếp theo.\n\nTrong khi Karsa nói, bạn có thể nhấn phím tăng hoặc giảm âm lượng để điều chỉnh âm lượng.</string>
   <string name="always_show_this_message_label">Luôn hiển thị thông báo này</string>
-  <string name="dialog_title_voice_commands">Dùng lệnh thoại để điều khiển SandFly</string>
-  <string name="dialog_message_voice_commands">Sau đây là một số lệnh thoại mà bạn có thể nói:\n\n• Sao chép\n• Đọc từ mục được đặt tiêu điểm\n• Tìm [mục đã lưu]\n• Nói [nhanh hơn]\n• Cài đặt SandFly\n\nNói \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" để xem danh sách tất cả lệnh thoại</string>
+  <string name="dialog_title_voice_commands">Dùng lệnh thoại để điều khiển Karsa</string>
+  <string name="dialog_message_voice_commands">Sau đây là một số lệnh thoại mà bạn có thể nói:\n\n• Sao chép\n• Đọc từ mục được đặt tiêu điểm\n• Tìm [mục đã lưu]\n• Nói [nhanh hơn]\n• Cài đặt Karsa\n\nNói \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" để xem danh sách tất cả lệnh thoại</string>
   <string name="start_voice_command">Dùng lệnh thoại</string>
-  <string name="dialog_title_pass_through_mode">Bỏ qua cử chỉ SandFly để sử dụng cử chỉ hệ thống</string>
-  <string name="dialog_message_pass_through_mode">Khi nghe thấy tiếng chuông, bạn có thể sử dụng cử chỉ hệ thống mà SandFly không hỗ trợ. Đây là cử chỉ gạt qua.</string>
+  <string name="dialog_title_pass_through_mode">Bỏ qua cử chỉ Karsa để sử dụng cử chỉ hệ thống</string>
+  <string name="dialog_message_pass_through_mode">Khi nghe thấy tiếng chuông, bạn có thể sử dụng cử chỉ hệ thống mà Karsa không hỗ trợ. Đây là cử chỉ gạt qua.</string>
   <string name="hint_pass_through_mode_on_for_keyboard_shortcuts">Bỏ qua thao tác nhấn phím tiếp theo</string>
   <string name="screen_search_hint_type_search_screen">Tìm trên màn hình</string>
   <string name="screen_search_hint_type_search_headings">Tìm tiêu đề</string>
@@ -811,7 +811,7 @@
   <string name="screen_search_hint_type_search_controls">Tìm chế độ điều khiển</string>
   <string name="screen_search_hint_type_search_tables">Tìm bảng</string>
   <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">Kênh thông báo của SandFly</string>
+  <string name="talkback_notification_channel_description">Kênh thông báo của Karsa</string>
   <string name="speech_pitch_maximum">Cao độ giọng nói mức cao nhất</string>
   <string name="speech_pitch_minimum">Cao độ giọng nói mức thấp nhất</string>
   <string name="reset_speech_rate_and_pitch">Đặt lại tốc độ và cao độ lời nói</string>
@@ -825,13 +825,13 @@
   <string name="adjust_granularity_hint">%1$s để đọc theo %2$s</string>
   <string name="adjust_typo_hint">%1$s để xem nội dung đề xuất.</string>
   <string name="use_action_hint">Nhấn đúp để thực hiện thao tác</string>
-  <string name="no_adjust_setting_gesture">Để sử dụng cử chỉ này, hãy chuyển đến Cài đặt SandFly rồi thêm cử chỉ cho \"<xliff:g example="selected setting next action">%1$s</xliff:g>\"</string>
-  <string name="no_navigate_typo_gesture">Để sử dụng công cụ này, hãy chuyển đến Cài đặt SandFly rồi thêm một cử chỉ cho công cụ kiểm tra lỗi chính tả</string>
+  <string name="no_adjust_setting_gesture">Để sử dụng cử chỉ này, hãy chuyển đến Cài đặt Karsa rồi thêm cử chỉ cho \"<xliff:g example="selected setting next action">%1$s</xliff:g>\"</string>
+  <string name="no_navigate_typo_gesture">Để sử dụng công cụ này, hãy chuyển đến Cài đặt Karsa rồi thêm một cử chỉ cho công cụ kiểm tra lỗi chính tả</string>
   <string name="use_spelling_suggestion_hint">Nhấn đúp để thay thế văn bản</string>
   <string name="screen_search_keyword_hint">từ khoá là %1$s</string>
-  <string name="screen_search_no_keyword_hint">Chưa có từ khoá nào. Để bắt đầu một lượt tìm kiếm mới, hãy nhấn và giữ bằng 3 ngón tay hoặc mở tính năng tìm kiếm trên màn hình từ trình đơn SandFly.</string>
-  <string name="screen_search_no_keyword_hint_pre_r">Chưa có từ khoá nào. Để bắt đầu một lượt tìm kiếm mới, hãy vuốt sang trái rồi vuốt xuống hoặc mở tính năng tìm kiếm trên màn hình từ trình đơn SandFly.</string>
-  <string name="switch_to_braille_keyboard_failure_msg">Bàn phím chữ nổi chưa được bật. Hãy chuyển đến mục cài đặt SandFly, thiết lập bàn phím chữ nổi rồi thử lại.</string>
+  <string name="screen_search_no_keyword_hint">Chưa có từ khoá nào. Để bắt đầu một lượt tìm kiếm mới, hãy nhấn và giữ bằng 3 ngón tay hoặc mở tính năng tìm kiếm trên màn hình từ trình đơn Karsa.</string>
+  <string name="screen_search_no_keyword_hint_pre_r">Chưa có từ khoá nào. Để bắt đầu một lượt tìm kiếm mới, hãy vuốt sang trái rồi vuốt xuống hoặc mở tính năng tìm kiếm trên màn hình từ trình đơn Karsa.</string>
+  <string name="switch_to_braille_keyboard_failure_msg">Bàn phím chữ nổi chưa được bật. Hãy chuyển đến mục cài đặt Karsa, thiết lập bàn phím chữ nổi rồi thử lại.</string>
   <string name="suggestions_window_available">Đề xuất có sẵn</string>
   <string name="suggestions_window_available_with_gesture">Đề xuất có sẵn. Để sử dụng đề xuất này, hãy %1$s</string>
   <string name="heads_up_window_available">Có thông báo</string>
@@ -845,25 +845,25 @@
   <string name="training_finish_button">Hoàn tất</string>
   <string name="training_navigate_up">Di chuyển lên</string>
   <string name="training_tip">Mẹo</string>
-  <string name="tv_training_overview_step_title">Cách thức hoạt động của SandFly</string>
-  <string name="tv_training_overview_step_summary">SandFly là một trình đọc màn hình dựa trên TalkBack của Google. Ứng dụng này đọc thành tiếng văn bản trên màn hình và cung cấp phản hồi bằng giọng nói để bạn có thể sử dụng thiết bị mà không cần nhìn vào màn hình.\n\nKhi SandFly đang bật, một mục được chọn trên màn hình sẽ được đọc thành tiếng, đôi khi còn có thêm ngữ cảnh hoặc thông tin bổ sung.\n\nHãy nhấn Chọn để tiếp tục. Nút Chọn nằm ở chính giữa bàn phím di chuyển. Nút này là nút lớn hình tròn nằm ở phần đầu điều khiển từ xa.</string>
+  <string name="tv_training_overview_step_title">Cách thức hoạt động của Karsa</string>
+  <string name="tv_training_overview_step_summary">Karsa là một trình đọc màn hình dựa trên TalkBack của Google. Ứng dụng này đọc thành tiếng văn bản trên màn hình và cung cấp phản hồi bằng giọng nói để bạn có thể sử dụng thiết bị mà không cần nhìn vào màn hình.\n\nKhi Karsa đang bật, một mục được chọn trên màn hình sẽ được đọc thành tiếng, đôi khi còn có thêm ngữ cảnh hoặc thông tin bổ sung.\n\nHãy nhấn Chọn để tiếp tục. Nút Chọn nằm ở chính giữa bàn phím di chuyển. Nút này là nút lớn hình tròn nằm ở phần đầu điều khiển từ xa.</string>
   <string name="tv_training_remote_step_title">Sử dụng thiết bị điều khiển từ xa của bạn</string>
   <string name="tv_training_remote_step_summary">Di chuyển quanh màn hình bằng nút di chuyển hình tròn nằm ở phần đầu điều khiển từ xa. Để chọn, hãy nhấn vào giữa nút di chuyển ở phần đầu điều khiển từ xa.\n\nNút quay lại nằm ở hàng thứ hai phía bên trái. Nút Trợ lý thoại nằm ở bên phải.\n\nNút màn hình chính nằm ở hàng thứ ba phía bên trái. Nút tắt tiếng nằm ở bên phải.\n\nPhím tắt YouTube nằm ở hàng thứ tư bên trái. Bên phải là phím tắt Netflix.\n\nỞ hàng dưới cùng có 2 nút nhỏ. Nút nguồn nằm ở phía bên trái. Nút ở bên phải dùng để mở trình đơn cổng vào của TV.\n\nCác nút âm lượng nằm ở bên phải điều khiển từ xa.\n\nHãy nhấn Chọn để tiếp tục.</string>
-  <string name="tv_training_shortcut_step_title">Phím tắt SandFly</string>
-  <string name="tv_training_shortcut_step_summary">Để dùng phím tắt SandFly, hãy nhấn đồng thời nút mũi tên xuống và nút quay lại rồi giữ yên trong 3 giây. Thao tác này sẽ bật hoặc tắt SandFly.\n\nBạn cũng có thể dùng phím tắt này thông qua phần cài đặt của TV.\n\nHãy nhấn Chọn để tiếp tục.</string>
-  <string name="new_feature_in_talkback_title">Tính năng mới trong SandFly</string>
+  <string name="tv_training_shortcut_step_title">Phím tắt Karsa</string>
+  <string name="tv_training_shortcut_step_summary">Để dùng phím tắt Karsa, hãy nhấn đồng thời nút mũi tên xuống và nút quay lại rồi giữ yên trong 3 giây. Thao tác này sẽ bật hoặc tắt Karsa.\n\nBạn cũng có thể dùng phím tắt này thông qua phần cài đặt của TV.\n\nHãy nhấn Chọn để tiếp tục.</string>
+  <string name="new_feature_in_talkback_title">Tính năng mới trong Karsa</string>
   <string name="exit_tutorial_title">Đã xem xong?</string>
-  <string name="exit_tutorial_content">Bạn có thể xem lại hướng dẫn này bất cứ lúc nào trong phần cài đặt SandFly.</string>
-  <string name="exit_onboarding_content">Bất cứ lúc nào bạn cũng có thể quay lại xem các tính năng mới trong phần cài đặt SandFly.</string>
+  <string name="exit_tutorial_content">Bạn có thể xem lại hướng dẫn này bất cứ lúc nào trong phần cài đặt Karsa.</string>
+  <string name="exit_onboarding_content">Bất cứ lúc nào bạn cũng có thể quay lại xem các tính năng mới trong phần cài đặt Karsa.</string>
   <string name="keep_reviewing_tutorial_button">Tiếp tục xem</string>
-  <string name="welcome_to_updated_talkback_title">Chào mừng bạn đến với SandFly phiên bản mới</string>
+  <string name="welcome_to_updated_talkback_title">Chào mừng bạn đến với Karsa phiên bản mới</string>
   <string name="navigation_heading">Cách di chuyển</string>
   <string name="setting_selector_heading">Chế độ điều khiển chức năng đọc</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">Để tạm dừng hoặc phát nội dung nghe nhìn trong ứng dụng video hoặc nhạc, hãy nhấn đúp bằng 2 ngón tay. Hãy thử ngay.</string>
   <string name="new_shortcut_gesture_pause_or_play_media_subtext">Các ứng dụng khác có thể dùng cử chỉ này cho những việc như trả lời hoặc kết thúc cuộc gọi điện thoại. Không phải ứng dụng nào cũng hỗ trợ cử chỉ này.</string>
   <string name="new_shortcut_gesture_pause_media_announcement">Nội dung nghe nhìn đã tạm dừng hoặc đang phát. Thông thường, thao tác này sẽ tạm dừng hoặc phát video/bản nhạc hiện tại. Hãy vuốt sang phải để tiếp tục.</string>
-  <string name="new_shortcut_gesture_stop_speech_text">Để SandFly tạm thời ngừng nói, hãy nhấn bằng 2 ngón tay.</string>
-  <string name="new_shortcut_gesture_stop_speech_announcement">Đã dừng giọng nói của SandFly. Thông thường, khi bạn thực hiện thao tác này, SandFly sẽ ngừng nói cụm từ hiện tại. Vuốt sang phải để tiếp tục.</string>
+  <string name="new_shortcut_gesture_stop_speech_text">Để Karsa tạm thời ngừng nói, hãy nhấn bằng 2 ngón tay.</string>
+  <string name="new_shortcut_gesture_stop_speech_announcement">Đã dừng giọng nói của Karsa. Thông thường, khi bạn thực hiện thao tác này, Karsa sẽ ngừng nói cụm từ hiện tại. Vuốt sang phải để tiếp tục.</string>
   <string name="new_shortcut_gesture_copy_text_text">Để sao chép văn bản, hãy nhấn đúp bằng 3 ngón tay.</string>
   <string name="new_shortcut_gesture_copy_text_announcement">Đã sao chép văn bản. Thông thường, thao tác này sẽ sao chép văn bản mà bạn đã chọn. Hãy vuốt sang phải để tiếp tục.</string>
   <string name="new_shortcut_gesture_paste_text_text">Để dán văn bản, hãy nhấn ba lần bằng 3 ngón tay.</string>
@@ -873,27 +873,27 @@
   <string name="new_shortcut_gesture_selection_mode_text">Để bắt đầu hoặc kết thúc chế độ lựa chọn văn bản, hãy nhấn đúp và giữ bằng 2 ngón tay.</string>
   <string name="new_shortcut_gesture_selection_mode_on_announcement">Đã bật hoặc tắt chế độ lựa chọn. Thông thường, thao tác này sẽ bắt đầu hoặc dừng chế độ lựa chọn văn bản khi con trỏ nằm trong một trường nhập dữ liệu. Hãy vuốt sang phải để tiếp tục.</string>
   <string name="new_shortcut_gesture_reading_menu_text">Để dùng các chế độ điều khiển chức năng đọc, hãy vuốt sang trái hoặc sang phải bằng 3 ngón tay. Bạn cũng có thể vuốt lên hoặc vuốt xuống bằng 3 ngón tay.</string>
-  <string name="new_shortcut_gesture_note">Lưu ý: Bạn đã tùy chỉnh một số cử chỉ nên thông tin này có thể không chính xác. Để xem các cử chỉ của bạn, hãy chuyển đến phần cài đặt SandFly.</string>
-  <string name="welcome_to_android11_text">Chúng tôi đã thêm các cử chỉ mới để giúp bạn dùng SandFly nhanh hơn và dễ dàng hơn.\n\nBạn có thể dùng thử các cử chỉ mới trên màn hình này. Bạn có thể xem lại thông tin này trong phần cài đặt SandFly bất cứ lúc nào.</string>
-  <string name="new_gesture_notification_title">Cử chỉ mới trong SandFly</string>
-  <string name="new_gesture_notification_content">Nhấn để tìm hiểu cách sử dụng SandFly nhanh hơn bằng các cử chỉ mới.</string>
+  <string name="new_shortcut_gesture_note">Lưu ý: Bạn đã tùy chỉnh một số cử chỉ nên thông tin này có thể không chính xác. Để xem các cử chỉ của bạn, hãy chuyển đến phần cài đặt Karsa.</string>
+  <string name="welcome_to_android11_text">Chúng tôi đã thêm các cử chỉ mới để giúp bạn dùng Karsa nhanh hơn và dễ dàng hơn.\n\nBạn có thể dùng thử các cử chỉ mới trên màn hình này. Bạn có thể xem lại thông tin này trong phần cài đặt Karsa bất cứ lúc nào.</string>
+  <string name="new_gesture_notification_title">Cử chỉ mới trong Karsa</string>
+  <string name="new_gesture_notification_content">Nhấn để tìm hiểu cách sử dụng Karsa nhanh hơn bằng các cử chỉ mới.</string>
   <string name="dump_node_tree_description">Đã in cây nút vào nhật ký.</string>
   <string name="report_gesture_description">Đây là các cử chỉ được thực hiện gần đây, vui lòng báo cáo cử chỉ sai và mô tả cử chỉ đúng.</string>
-  <string name="update_welcome_talkback_16.1">Bản cập nhật SandFly này hỗ trợ tính năng Mô tả nội dung trên màn hình bằng nhiều ngôn ngữ hơn và các cải tiến khác về chất lượng giúp bạn dễ sử dụng SandFly hơn.\n\nBạn sẽ tìm hiểu thêm về những thay đổi này ở các màn hình tiếp theo.\n\nBạn có thể vào phần Cài đặt SandFly &gt; Tính năng mới trong SandFly để xem thông tin này sau.</string>
-  <string name="update_welcome_talkback_16.1_tts">Bản cập nhật SandFly này hỗ trợ tính năng Mô tả nội dung trên màn hình bằng nhiều ngôn ngữ hơn và các cải tiến khác về chất lượng giúp bạn dễ sử dụng SandFly hơn.\n\nBạn sẽ tìm hiểu thêm về những thay đổi này ở các màn hình tiếp theo.\n\nBạn có thể vào phần Cài đặt SandFly rồi chọn Tính năng mới trong SandFly để xem lại thông tin này sau.</string>
+  <string name="update_welcome_talkback_16.1">Bản cập nhật Karsa này hỗ trợ tính năng Mô tả nội dung trên màn hình bằng nhiều ngôn ngữ hơn và các cải tiến khác về chất lượng giúp bạn dễ sử dụng Karsa hơn.\n\nBạn sẽ tìm hiểu thêm về những thay đổi này ở các màn hình tiếp theo.\n\nBạn có thể vào phần Cài đặt Karsa &gt; Tính năng mới trong Karsa để xem thông tin này sau.</string>
+  <string name="update_welcome_talkback_16.1_tts">Bản cập nhật Karsa này hỗ trợ tính năng Mô tả nội dung trên màn hình bằng nhiều ngôn ngữ hơn và các cải tiến khác về chất lượng giúp bạn dễ sử dụng Karsa hơn.\n\nBạn sẽ tìm hiểu thêm về những thay đổi này ở các màn hình tiếp theo.\n\nBạn có thể vào phần Cài đặt Karsa rồi chọn Tính năng mới trong Karsa để xem lại thông tin này sau.</string>
   <string name="shortcut_for_dictation_title">Phím tắt cho tính năng nhập liệu bằng giọng nói</string>
   <string name="shortcut_for_dictation_content">Giờ đây, khi dùng Gboard, bạn có thể nhấn đúp bằng 2 ngón tay để bắt đầu hoặc dừng tính năng nhập liệu bằng giọng nói.
 &lt;br&gt;
 &lt;br&gt;Hãy đảm bảo rằng bạn đang dùng phiên bản mới nhất của &lt;a href=\"https://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin\"&gt;Gboard trên Google Play&lt;/a&gt;.</string>
   <string name="shortcut_for_dictation_content_without_google_play">Khi Gboard xuất hiện trên màn hình, bạn có thể nhấn đúp bằng 2 ngón tay để bắt đầu nhập văn bản bằng giọng nói rồi nhấn đúp bằng 2 ngón tay để dừng.</string>
   <string name="announcing_text_formatting_title">Thông báo về định dạng văn bản</string>
-  <string name="announcing_text_formatting_header">Giờ đây, SandFly có thể thông báo các thay đổi về định dạng văn bản, chẳng hạn như in đậm, in nghiêng và màu văn bản. Cách bắt đầu:</string>
-  <string name="announcing_text_formatting_option1">Lấy tiêu điểm vào mục có định dạng, mở trình đơn SandFly rồi chọn \"Mô tả định dạng văn bản\" hoặc</string>
+  <string name="announcing_text_formatting_header">Giờ đây, Karsa có thể thông báo các thay đổi về định dạng văn bản, chẳng hạn như in đậm, in nghiêng và màu văn bản. Cách bắt đầu:</string>
+  <string name="announcing_text_formatting_option1">Lấy tiêu điểm vào mục có định dạng, mở trình đơn Karsa rồi chọn \"Mô tả định dạng văn bản\" hoặc</string>
   <string name="announcing_text_formatting_option2">Thêm một chế độ điều khiển chức năng đọc cho định dạng văn bản để bật hoặc tắt tính năng thông báo về các thay đổi đối với định dạng.</string>
   <string name="announcing_text_formatting_middle">Khi bạn sẵn sàng dùng thử, hãy xem ví dụ sau đây về văn bản được định dạng:</string>
   <string name="announcing_text_formatting_tail">Nếu muốn thay đổi cách hệ thống định dạng thông báo văn bản, bạn có thể chuyển đến %1$s.</string>
-  <string name="text_formatting_options_settings_path">Cài đặt SandFly &gt; Độ chi tiết &gt; Lựa chọn định dạng văn bản</string>
-  <string name="text_formatting_options_settings_path_tts">Cài đặt SandFly, sau đó vào phần Độ chi tiết rồi đến Lựa chọn định dạng văn bản</string>
+  <string name="text_formatting_options_settings_path">Cài đặt Karsa &gt; Độ chi tiết &gt; Lựa chọn định dạng văn bản</string>
+  <string name="text_formatting_options_settings_path_tts">Cài đặt Karsa, sau đó vào phần Độ chi tiết rồi đến Lựa chọn định dạng văn bản</string>
   <string name="announcing_text_formatiing_sample">Văn bản này ở dạng &lt;b&gt;in đậm&lt;/b&gt;, tiếng hét vang, mạnh mẽ, tự tin
 &lt;br&gt;Trong khi văn bản này ở dạng &lt;u&gt;gạch chân&lt;/u&gt;, lời thì thầm, chẳng chút nghi ngại.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Hồng đỏ thắm&lt;/span&gt;, xưa nay vẫn vậy,
@@ -904,30 +904,30 @@
 &lt;br&gt;
 &lt;br&gt;Sắc màu tung hoành, rực rỡ hiện ra,
 &lt;br&gt;Từ &lt;font color=\"#db372d\"&gt;đỏ lửa cháy&lt;/font&gt; cho đến &lt;font color=\"#128937\"&gt;xanh lá&lt;/font&gt; dịu hoà.</string>
-  <string name="update_welcome_talkback_16.2">Bản cập nhật SandFly này ra mắt \"Sơ đồ bàn phím nâng cao\" mới dành cho bàn phím vật lý, bố cục mới cho chế độ cài đặt, hỗ trợ thông báo về định dạng văn bản cùng với những điểm cải tiến khác để bạn dùng SandFly dễ dàng hơn.\n\nBạn sẽ tìm hiểu thêm về những thay đổi này ở một số màn hình tiếp theo.\n\nBạn có thể vào phần Cài đặt SandFly &gt; Tính năng mới trong SandFly để xem lại thông tin này sau.</string>
-  <string name="update_welcome_talkback_16.2_tts">Bản cập nhật SandFly này ra mắt \"Sơ đồ bàn phím nâng cao\" mới dành cho bàn phím vật lý, bố cục mới cho chế độ cài đặt, hỗ trợ thông báo về định dạng văn bản cùng với những điểm cải tiến khác để bạn dùng SandFly dễ dàng hơn.\n\nBạn sẽ tìm hiểu thêm về những thay đổi này ở một số màn hình tiếp theo.\n\nBạn có thể vào phần Cài đặt SandFly rồi vào Tính năng mới trong SandFly để xem lại thông tin này sau.</string>
+  <string name="update_welcome_talkback_16.2">Bản cập nhật Karsa này ra mắt \"Sơ đồ bàn phím nâng cao\" mới dành cho bàn phím vật lý, bố cục mới cho chế độ cài đặt, hỗ trợ thông báo về định dạng văn bản cùng với những điểm cải tiến khác để bạn dùng Karsa dễ dàng hơn.\n\nBạn sẽ tìm hiểu thêm về những thay đổi này ở một số màn hình tiếp theo.\n\nBạn có thể vào phần Cài đặt Karsa &gt; Tính năng mới trong Karsa để xem lại thông tin này sau.</string>
+  <string name="update_welcome_talkback_16.2_tts">Bản cập nhật Karsa này ra mắt \"Sơ đồ bàn phím nâng cao\" mới dành cho bàn phím vật lý, bố cục mới cho chế độ cài đặt, hỗ trợ thông báo về định dạng văn bản cùng với những điểm cải tiến khác để bạn dùng Karsa dễ dàng hơn.\n\nBạn sẽ tìm hiểu thêm về những thay đổi này ở một số màn hình tiếp theo.\n\nBạn có thể vào phần Cài đặt Karsa rồi vào Tính năng mới trong Karsa để xem lại thông tin này sau.</string>
   <string name="new_settings_layout_title">Bố cục mới cho chế độ cài đặt</string>
   <string name="new_settings_layout_text">Đã cập nhật các nhóm chế độ cài đặt để dễ tìm thấy các tính năng hơn. Ngoài ra, còn có các danh mục chế độ cài đặt mới, chẳng hạn như chế độ cài đặt bàn phím.</string>
   <string name="split_tap_everywhere_title">Nhấn bằng 2 ngón tay ở vị trí bất kỳ</string>
   <string name="split_tap_everywhere_text">Giờ đây, bạn có thể dùng tính năng nhấn bằng 2 ngón tay ở vị trí bất kỳ để kích hoạt các mục, ngay cả các mục không ở trên bàn phím. Để sử dụng tính năng này, hãy di một ngón tay trên màn hình, sau đó, giữ nguyên ngón tay đó rồi dùng ngón tay khác nhấn vào màn hình để kích hoạt mục hiện được đặt tiêu điểm.</string>
   <string name="keyboard_enhanced_keymap_title">Bàn phím: Sơ đồ bàn phím nâng cao</string>
-  <string name="keyboard_enhanced_keymap_text">Hiện SandFly đã có \"Sơ đồ bàn phím nâng cao\" cho bàn phím vật lý cùng nhiều lệnh và phím tắt mới. Điểm cải tiến này bao gồm \"chế độ duyệt web\" để di chuyển hiệu quả hơn trên web, đồng thời giúp những người dùng SandFly bằng bàn phím vật lý dễ di chuyển và tương tác hơn. Bạn có thể chuyển sang \"Sơ đồ bàn phím nâng cao\" trong <xliff:g id="settings_path">%1$s</xliff:g>.\n\nNếu sử dụng màn hình chữ nổi, bạn cũng có thể dùng các phím tắt mới của chế độ duyệt web để di chuyển qua nội dung ngay từ màn hình chữ nổi. Một số phím tắt trên màn hình chữ nổi đã được điều chỉnh để phù hợp với thay đổi này. Bạn có thể xem danh sách tất cả các phím tắt trên màn hình chữ nổi ở <xliff:g id="braille_display_settings_path">%2$s</xliff:g>.</string>
-  <string name="keyboard_shortcuts_link">Cài đặt SandFly &gt; Phím tắt</string>
-  <string name="keyboard_shortcuts_link_tts">Cài đặt SandFly rồi vào phần Phím tắt</string>
+  <string name="keyboard_enhanced_keymap_text">Hiện Karsa đã có \"Sơ đồ bàn phím nâng cao\" cho bàn phím vật lý cùng nhiều lệnh và phím tắt mới. Điểm cải tiến này bao gồm \"chế độ duyệt web\" để di chuyển hiệu quả hơn trên web, đồng thời giúp những người dùng Karsa bằng bàn phím vật lý dễ di chuyển và tương tác hơn. Bạn có thể chuyển sang \"Sơ đồ bàn phím nâng cao\" trong <xliff:g id="settings_path">%1$s</xliff:g>.\n\nNếu sử dụng màn hình chữ nổi, bạn cũng có thể dùng các phím tắt mới của chế độ duyệt web để di chuyển qua nội dung ngay từ màn hình chữ nổi. Một số phím tắt trên màn hình chữ nổi đã được điều chỉnh để phù hợp với thay đổi này. Bạn có thể xem danh sách tất cả các phím tắt trên màn hình chữ nổi ở <xliff:g id="braille_display_settings_path">%2$s</xliff:g>.</string>
+  <string name="keyboard_shortcuts_link">Cài đặt Karsa &gt; Phím tắt</string>
+  <string name="keyboard_shortcuts_link_tts">Cài đặt Karsa rồi vào phần Phím tắt</string>
   <string name="braille_display_settings_link">Cài đặt màn hình chữ nổi</string>
   <string name="keyboard_smart_browse_mode_title">Bàn phím: Chế độ duyệt web thông minh</string>
-  <string name="keyboard_smart_browse_mode_text">Khi bạn duyệt web, chế độ duyệt web thông minh của SandFly sẽ tắt chế độ duyệt web trong trường chỉnh sửa để bạn có thể nhập bằng bàn phím vật lý. Sau đó, chế độ này sẽ bật lại khi bạn chuyển sang một trường không phải trường chỉnh sửa trên web để bạn có thể tiếp tục duyệt web một cách hiệu quả. Bạn có thể bật hoặc tắt \"Chế độ duyệt web thông minh\" ở <xliff:g id="settings_path">%1$s</xliff:g>.</string>
+  <string name="keyboard_smart_browse_mode_text">Khi bạn duyệt web, chế độ duyệt web thông minh của Karsa sẽ tắt chế độ duyệt web trong trường chỉnh sửa để bạn có thể nhập bằng bàn phím vật lý. Sau đó, chế độ này sẽ bật lại khi bạn chuyển sang một trường không phải trường chỉnh sửa trên web để bạn có thể tiếp tục duyệt web một cách hiệu quả. Bạn có thể bật hoặc tắt \"Chế độ duyệt web thông minh\" ở <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="keyboard_tutorial_title">Hướng dẫn dùng bàn phím</string>
-  <string name="keyboard_tutorial_text">SandFly hiện có một phần Hướng dẫn dùng bàn phím được thiết kế để giúp bạn tìm hiểu các phím tắt và lệnh cho Sơ đồ bàn phím nâng cao khi dùng bàn phím thực. Để xem hướng dẫn, hãy chuyển đến: <xliff:g id="settings_path">%1$s</xliff:g>.</string>
+  <string name="keyboard_tutorial_text">Karsa hiện có một phần Hướng dẫn dùng bàn phím được thiết kế để giúp bạn tìm hiểu các phím tắt và lệnh cho Sơ đồ bàn phím nâng cao khi dùng bàn phím thực. Để xem hướng dẫn, hãy chuyển đến: <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">Hướng dẫn</string>
-  <string name="welcome_to_talkback_title">Chào mừng bạn đến với SandFly</string>
-  <string name="talkback_is_on">SandFly đang bật</string>
-  <string name="talkback_turn_off_description">SandFly sẽ đọc to nội dung trên màn hình của bạn và thay đổi cách thức điều hướng trên thiết bị của bạn. Để tắt, hãy nhấn 2 lần vào “Tắt SandFly”.</string>
-  <string name="turn_off_talkback">Tắt SandFly</string>
+  <string name="welcome_to_talkback_title">Chào mừng bạn đến với Karsa</string>
+  <string name="talkback_is_on">Karsa đang bật</string>
+  <string name="talkback_turn_off_description">Karsa sẽ đọc to nội dung trên màn hình của bạn và thay đổi cách thức điều hướng trên thiết bị của bạn. Để tắt, hãy nhấn 2 lần vào “Tắt Karsa”.</string>
+  <string name="turn_off_talkback">Tắt Karsa</string>
   <string name="tap_again_to_turn_off">Nhấn thêm lần nữa để tắt</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly sẽ đọc to nội dung trên màn hình của bạn và thay đổi cách thức điều hướng trên thiết bị của bạn. Để tắt, hãy chọn \"Tắt SandFly\" hoặc nhấn 2 lần vào lựa chọn này.</string>
-  <string name="welcome_to_talkback_text">SandFly cung cấp phản hồi bằng giọng nói để bạn có thể sử dụng thiết bị mà không cần nhìn vào màn hình. SandFly có thể giúp ích cho những người có khả năng đọc thông tin trên màn hình không tốt. \n\nNếu muốn bật/tắt nhanh SandFly bằng phím âm lượng, bạn có thể thiết lập phím tắt trong phần Cài đặt SandFly &gt; Phím tắt SandFly.\n\nKhi bạn bật SandFly, mục mà bạn đặt tiêu điểm trên màn hình sẽ được đọc to.\n\nKhi vuốt sang phải, bạn sẽ chuyển sang mục kế tiếp và khi vuốt sang trái, bạn sẽ quay trở lại mục trước đó.\n\nHãy vuốt sang phải ngay để tìm nút tiếp theo.</string>
-  <string name="welcome_to_talkback_text_tts">SandFly cung cấp phản hồi bằng giọng nói để bạn có thể sử dụng thiết bị mà không cần nhìn vào màn hình. SandFly có thể giúp ích cho những người có khả năng đọc thông tin trên màn hình không tốt. \n\nNếu muốn bật/tắt nhanh SandFly bằng phím âm lượng, bạn có thể thiết lập phím tắt trong phần Cài đặt SandFly &gt; Phím tắt SandFly.\n\nKhi được bật, SandFly sẽ đọc thành tiếng mục mà bạn lấy làm tiêu điểm trên màn hình.\n\nKhi vuốt sang phải, bạn sẽ chuyển sang mục tiếp theo và khi vuốt sang trái, bạn sẽ quay trở lại mục trước.\n\nHãy vuốt ngay sang phải để tìm nút tiếp theo.</string>
+  <string name="talkback_turn_off_description_pointer_and_touch">Karsa sẽ đọc to nội dung trên màn hình của bạn và thay đổi cách thức điều hướng trên thiết bị của bạn. Để tắt, hãy chọn \"Tắt Karsa\" hoặc nhấn 2 lần vào lựa chọn này.</string>
+  <string name="welcome_to_talkback_text">Karsa cung cấp phản hồi bằng giọng nói để bạn có thể sử dụng thiết bị mà không cần nhìn vào màn hình. Karsa có thể giúp ích cho những người có khả năng đọc thông tin trên màn hình không tốt. \n\nNếu muốn bật/tắt nhanh Karsa bằng phím âm lượng, bạn có thể thiết lập phím tắt trong phần Cài đặt Karsa &gt; Phím tắt Karsa.\n\nKhi bạn bật Karsa, mục mà bạn đặt tiêu điểm trên màn hình sẽ được đọc to.\n\nKhi vuốt sang phải, bạn sẽ chuyển sang mục kế tiếp và khi vuốt sang trái, bạn sẽ quay trở lại mục trước đó.\n\nHãy vuốt sang phải ngay để tìm nút tiếp theo.</string>
+  <string name="welcome_to_talkback_text_tts">Karsa cung cấp phản hồi bằng giọng nói để bạn có thể sử dụng thiết bị mà không cần nhìn vào màn hình. Karsa có thể giúp ích cho những người có khả năng đọc thông tin trên màn hình không tốt. \n\nNếu muốn bật/tắt nhanh Karsa bằng phím âm lượng, bạn có thể thiết lập phím tắt trong phần Cài đặt Karsa &gt; Phím tắt Karsa.\n\nKhi được bật, Karsa sẽ đọc thành tiếng mục mà bạn lấy làm tiêu điểm trên màn hình.\n\nKhi vuốt sang phải, bạn sẽ chuyển sang mục tiếp theo và khi vuốt sang trái, bạn sẽ quay trở lại mục trước.\n\nHãy vuốt ngay sang phải để tìm nút tiếp theo.</string>
   <string name="welcome_to_talkback_page_idle_announcement">Vuốt ngay sang phải để tìm nút tiếp theo</string>
   <string name="explore_by_touch_title">Kéo ngón tay để khám phá</string>
   <string name="explore_by_touch_text">Bạn cũng có thể lấy tiêu điểm vào một mục bằng cách kéo ngón tay mình trên màn hình.\n\nBây giờ, hãy thử thực hiện thao tác này bằng cách chạm vào màn hình rồi kéo ngón tay xuống góc dưới cùng bên trái cho đến khi bạn thấy nút tiếp theo.</string>
@@ -936,7 +936,7 @@
   <string name="scrolling_item_text">Thử cuộn bằng cách dùng 2 ngón tay vuốt lên hoặc vuốt xuống</string>
   <string name="scrolling_text_completed">Tuyệt vời! Bạn đã cuộn xuống cuối màn hình.\n\nHãy vuốt sang phải để tìm nút tiếp theo.</string>
   <string name="system_gestures_title">Thêm 1 ngón tay vào cử chỉ hệ thống</string>
-  <string name="system_gestures_text">Có nghĩa là khi sử dụng SandFly bạn có thể chuyển đến màn hình chính bằng cách vuốt lên từ cuối màn hình bằng 2 ngón tay thay vì 1 ngón tay.\n\nPhần hướng dẫn sẽ đóng lại nếu bạn thử thực hiện các cử chỉ này ngay bây giờ. Bạn nên đợi cho đến khi xem xong phần hướng dẫn.</string>
+  <string name="system_gestures_text">Có nghĩa là khi sử dụng Karsa bạn có thể chuyển đến màn hình chính bằng cách vuốt lên từ cuối màn hình bằng 2 ngón tay thay vì 1 ngón tay.\n\nPhần hướng dẫn sẽ đóng lại nếu bạn thử thực hiện các cử chỉ này ngay bây giờ. Bạn nên đợi cho đến khi xem xong phần hướng dẫn.</string>
   <string name="system_gestures_home_text">Để chuyển đến màn hình chính, hãy vuốt từ cuối màn hình lên bằng 2 ngón tay.</string>
   <string name="system_gestures_overview_screen_text">Để chuyển đến các ứng dụng gần đây, hãy vuốt lên từ cuối màn hình bằng 2 ngón tay rồi giữ. Sau đó, thả ngón tay ra. Thao tác này sẽ chuyển bạn đến màn hình tổng quan.</string>
   <string name="system_gestures_back_text">Để quay lại, hãy bắt đầu từ mép bên trái hoặc bên phải rồi vuốt vào giữa màn hình bằng 2 ngón tay.</string>
@@ -944,18 +944,18 @@
   <string name="system_gestures_open_notifications_text_for_3_button_navigation">Để mở thông báo, hãy dùng 2 ngón tay vuốt xuống từ đầu màn hình. Sau đó, bạn có thể vuốt lên bằng 2 ngón tay để đóng thông báo.\n\nHãy thử ngay.</string>
   <string name="system_gestures_accessibility_shortcut_text">Để mở lối tắt hỗ trợ tiếp cận, hãy vuốt lên từ cuối màn hình bằng 3 ngón tay.</string>
   <string name="adjusting_volume_title">Điều chỉnh âm lượng</string>
-  <string name="adjusting_volume_head">Âm lượng cho giọng nói SandFly được gọi là âm lượng hỗ trợ tiếp cận. Âm lượng này được điều chỉnh tách biệt với âm lượng của nội dung nghe nhìn.\n\nCách điều chỉnh âm lượng hỗ trợ tiếp cận:</string>
+  <string name="adjusting_volume_head">Âm lượng cho giọng nói Karsa được gọi là âm lượng hỗ trợ tiếp cận. Âm lượng này được điều chỉnh tách biệt với âm lượng của nội dung nghe nhìn.\n\nCách điều chỉnh âm lượng hỗ trợ tiếp cận:</string>
   <string name="adjusting_volume_first_instruction">Giữ 1 ngón tay trên màn hình</string>
   <string name="adjusting_volume_second_instruction">Trong khi đang giữ ngón tay, hãy nhấn phím tăng hoặc giảm âm lượng ở cạnh bên của thiết bị</string>
   <string name="adjusting_volume_tail">Bạn sẽ nghe thông báo về mức âm lượng hỗ trợ tiếp cận mới sau vài giây.\n\nBây giờ, hãy thử điều chỉnh âm lượng hỗ trợ tiếp cận.</string>
   <string name="menus_title">Sử dụng các trình đơn và chế độ điều khiển</string>
-  <string name="menus_talkback_menu_text">Trình đơn SandFly có các chế độ cài đặt và thao tác điều khiển mà bạn có thể cần dùng thường xuyên.\n\nBây giờ, hãy mở trình đơn SandFly bằng cách dùng 3 ngón tay nhấn vào màn hình.</string>
-  <string name="menus_talkback_menu_text_pre_r">Trình đơn SandFly có các chế độ cài đặt và thao tác điều khiển mà bạn có thể cần dùng thường xuyên.\n\nBây giờ, hãy mở trình đơn SandFly bằng cách vuốt xuống rồi vuốt sang phải.</string>
-  <string name="menus_selector_text">Những phím tắt này có thể giúp bạn nhanh chóng thay đổi các chế độ cài đặt, chẳng hạn như chuyển đổi cách di chuyển từ ký tự sang từ hoặc thay đổi tốc độ nói của SandFly.\n\nĐể thay đổi nhanh các chế độ điều khiển chức năng đọc, hãy dùng 3 ngón tay vuốt sang trái hoặc sang phải.\n\nBạn có thể tuỳ chỉnh trình đơn SandFly và các chế độ điều khiển chức năng đọc bất cứ lúc nào trong phần cài đặt SandFly.</string>
-  <string name="menus_selector_text_pre_r">Những phím tắt này có thể giúp bạn nhanh chóng thay đổi các chế độ cài đặt, chẳng hạn như chuyển đổi cách di chuyển từ ký tự sang từ hoặc thay đổi tốc độ nói của SandFly.\n\nĐể thay đổi nhanh các chế độ điều khiển chức năng đọc, hãy vuốt xuống rồi vuốt lên.\n\nBạn có thể tuỳ chỉnh trình đơn SandFly và các chế độ điều khiển chức năng đọc bất cứ lúc nào trong phần cài đặt SandFly.</string>
+  <string name="menus_talkback_menu_text">Trình đơn Karsa có các chế độ cài đặt và thao tác điều khiển mà bạn có thể cần dùng thường xuyên.\n\nBây giờ, hãy mở trình đơn Karsa bằng cách dùng 3 ngón tay nhấn vào màn hình.</string>
+  <string name="menus_talkback_menu_text_pre_r">Trình đơn Karsa có các chế độ cài đặt và thao tác điều khiển mà bạn có thể cần dùng thường xuyên.\n\nBây giờ, hãy mở trình đơn Karsa bằng cách vuốt xuống rồi vuốt sang phải.</string>
+  <string name="menus_selector_text">Những phím tắt này có thể giúp bạn nhanh chóng thay đổi các chế độ cài đặt, chẳng hạn như chuyển đổi cách di chuyển từ ký tự sang từ hoặc thay đổi tốc độ nói của Karsa.\n\nĐể thay đổi nhanh các chế độ điều khiển chức năng đọc, hãy dùng 3 ngón tay vuốt sang trái hoặc sang phải.\n\nBạn có thể tuỳ chỉnh trình đơn Karsa và các chế độ điều khiển chức năng đọc bất cứ lúc nào trong phần cài đặt Karsa.</string>
+  <string name="menus_selector_text_pre_r">Những phím tắt này có thể giúp bạn nhanh chóng thay đổi các chế độ cài đặt, chẳng hạn như chuyển đổi cách di chuyển từ ký tự sang từ hoặc thay đổi tốc độ nói của Karsa.\n\nĐể thay đổi nhanh các chế độ điều khiển chức năng đọc, hãy vuốt xuống rồi vuốt lên.\n\nBạn có thể tuỳ chỉnh trình đơn Karsa và các chế độ điều khiển chức năng đọc bất cứ lúc nào trong phần cài đặt Karsa.</string>
   <string name="all_set_title">Đã xong!</string>
-  <string name="all_set_text">Bạn hiện có thể dùng SandFly.\n\nBạn có thể tiếp tục tìm hiểu về các chủ đề khác ngay bây giờ hoặc xem lại thông tin này bất cứ lúc nào trong phần Cài đặt SandFly.</string>
-  <string name="talkback_tutorial_text">Vuốt sang phải để chọn một chủ đề. Để có trải nghiệm tốt nhất, hãy bật SandFly trước khi bắt đầu.</string>
+  <string name="all_set_text">Bạn hiện có thể dùng Karsa.\n\nBạn có thể tiếp tục tìm hiểu về các chủ đề khác ngay bây giờ hoặc xem lại thông tin này bất cứ lúc nào trong phần Cài đặt Karsa.</string>
+  <string name="talkback_tutorial_text">Vuốt sang phải để chọn một chủ đề. Để có trải nghiệm tốt nhất, hãy bật Karsa trước khi bắt đầu.</string>
   <string name="basic_navigation_link_text">Cách di chuyển cơ bản</string>
   <string name="basic_navigation_link_subtext">Di chuyển giữa các mục, cuộn, sử dụng trình đơn và nhiều thao tác khác</string>
   <string name="text_editing_link_text">Chỉnh sửa văn bản</string>
@@ -965,14 +965,14 @@
   <string name="image_description_link_text">Nội dung mô tả hình ảnh</string>
   <string name="image_description_link_subtext">Thử nghe nội dung mô tả hình ảnh</string>
   <string name="voice_commands_link_text">Lệnh thoại</string>
-  <string name="voice_commands_link_subtext">Điều khiển SandFly bằng giọng nói</string>
+  <string name="voice_commands_link_subtext">Điều khiển Karsa bằng giọng nói</string>
   <string name="screen_search_link_text">Tìm trên màn hình</string>
   <string name="screen_search_link_subtext">Tìm các mục cụ thể trên màn hình</string>
   <string name="additional_tips_link_text">Việc hằng ngày</string>
   <string name="additional_tips_link_subtext">Tìm hiểu cách gọi điện, gửi tin nhắn và nhiều việc khác</string>
   <string name="practice_gestures_link_text">Thực hành cử chỉ</string>
   <string name="practice_gestures_link_subtext">Thử thực hiện các cử chỉ khác nhau để tìm hiểu chức năng tương ứng</string>
-  <string name="choose_tutorial_title">Chọn cách bạn muốn tương tác với SandFly</string>
+  <string name="choose_tutorial_title">Chọn cách bạn muốn tương tác với Karsa</string>
   <string name="touch_tutorial_button">Hướng dẫn dùng màn hình cảm ứng</string>
   <string name="keyboard_tutorial_button">Hướng dẫn dùng bàn phím</string>
   <string name="using_text_boxes_title">Dùng hộp văn bản</string>
@@ -982,23 +982,23 @@
   <string name="typing_text_title">Nhập văn bản</string>
   <string name="basic_typing_text_text">Khi bạn ở trong hộp văn bản, một bàn phím sẽ xuất hiện ở cuối màn hình.</string>
   <string name="typing_text_text">Di chuyển ngón tay trên bàn phím. Khi bạn nghe thấy chữ cái mình muốn nhập, hãy nhấc ngón tay lên.\n\nHãy thử kích hoạt hộp văn bản bên dưới và nhập tên của bạn.</string>
-  <string name="typing_text_with_braille_keyboard_text">Bạn cũng có thể nhập bằng bàn phím chữ nổi. Hãy tìm bàn phím này trong phần Cài đặt SandFly.</string>
+  <string name="typing_text_with_braille_keyboard_text">Bạn cũng có thể nhập bằng bàn phím chữ nổi. Hãy tìm bàn phím này trong phần Cài đặt Karsa.</string>
   <string name="other_ways_to_type_title">Những cách nhập khác</string>
-  <string name="other_ways_to_type_text">Bạn có thể nhập bằng nhiều cách khác trong SandFly. Ví dụ: bạn có thể nhấn đúp để nhập một chữ cái.</string>
-  <string name="basic_other_ways_to_type_text">Bạn có thể nhập bằng nhiều cách khác trong SandFly. Ví dụ: bạn có thể nhấn đúp để nhập một chữ cái. Bạn có thể thay đổi chế độ cài đặt này sau trong phần Cài đặt SandFly &gt; Bàn phím ảo &gt; Phương thức nhập.</string>
-  <string name="basic_other_ways_to_type_text_tts">Bạn có thể nhập bằng nhiều cách khác trong SandFly. Ví dụ: bạn có thể nhấn đúp để nhập một chữ cái. Bạn có thể thay đổi chế độ này sau trong phần Cài đặt SandFly, chọn Bàn phím ảo rồi chọn Phương thức nhập.</string>
+  <string name="other_ways_to_type_text">Bạn có thể nhập bằng nhiều cách khác trong Karsa. Ví dụ: bạn có thể nhấn đúp để nhập một chữ cái.</string>
+  <string name="basic_other_ways_to_type_text">Bạn có thể nhập bằng nhiều cách khác trong Karsa. Ví dụ: bạn có thể nhấn đúp để nhập một chữ cái. Bạn có thể thay đổi chế độ cài đặt này sau trong phần Cài đặt Karsa &gt; Bàn phím ảo &gt; Phương thức nhập.</string>
+  <string name="basic_other_ways_to_type_text_tts">Bạn có thể nhập bằng nhiều cách khác trong Karsa. Ví dụ: bạn có thể nhấn đúp để nhập một chữ cái. Bạn có thể thay đổi chế độ này sau trong phần Cài đặt Karsa, chọn Bàn phím ảo rồi chọn Phương thức nhập.</string>
   <string name="change_typing_preference_text">Thay đổi lựa chọn kiểu nhập ưu tiên</string>
   <string name="moving_cursor_title">Di chuyển con trỏ</string>
   <string name="moving_cursor_text">Sau khi kích hoạt hộp văn bản, bạn có thể di chuyển con trỏ giữa các chữ cái bằng cách vuốt lên hoặc vuốt xuống.\n\nHãy thử thực hiện thao tác này trong hộp văn bản bên dưới.</string>
-  <string name="edit_box_text">Chào mừng bạn đến với SandFly</string>
+  <string name="edit_box_text">Chào mừng bạn đến với Karsa</string>
   <string name="selecting_text_title">Chọn văn bản</string>
   <string name="selecting_text_text">Trong một hộp văn bản, hãy di chuyển con trỏ đến đầu văn bản mà bạn muốn chọn.\n\nNhấn đúp và giữ bằng 2 ngón tay để bắt đầu chế độ chọn. Sau đó, di chuyển con trỏ đến cuối văn bản. Nhấn đúp và giữ lần nữa bằng 2 ngón tay để kết thúc chế độ chọn.\n\nHãy thử chọn từ \"Chào mừng\" trong hộp văn bản bên dưới.</string>
-  <string name="selecting_text_text_pre_r">Trong hộp văn bản, hãy di chuyển con trỏ đến đầu văn bản mà bạn muốn chọn.\n\nVuốt xuống rồi vuốt sang phải để mở trình đơn SandFly. Nhấn đúp vào các thao tác rồi bắt đầu chế độ chọn. Di chuyển con trỏ đến cuối văn bản.\n\nMở lại trình đơn SandFly rồi nhấn đúp vào các thao tác để kết thúc chế độ chọn.\n\nHãy thử chọn từ \"Chào mừng\" trong hộp văn bản bên dưới.</string>
+  <string name="selecting_text_text_pre_r">Trong hộp văn bản, hãy di chuyển con trỏ đến đầu văn bản mà bạn muốn chọn.\n\nVuốt xuống rồi vuốt sang phải để mở trình đơn Karsa. Nhấn đúp vào các thao tác rồi bắt đầu chế độ chọn. Di chuyển con trỏ đến cuối văn bản.\n\nMở lại trình đơn Karsa rồi nhấn đúp vào các thao tác để kết thúc chế độ chọn.\n\nHãy thử chọn từ \"Chào mừng\" trong hộp văn bản bên dưới.</string>
   <string name="copy_cut_paste_title">Sao chép, cắt và dán</string>
   <string name="copy_text">Sau khi chọn văn bản, hãy nhấn đúp bằng 3 ngón tay để sao chép văn bản đó.\n\nHãy thử sao chép một từ trong hộp văn bản bên dưới.</string>
   <string name="cut_paste_text">Để cắt văn bản, hãy nhấn đúp và giữ bằng 3 ngón tay.\n\nĐể dán văn bản, hãy nhấn 3 lần bằng 3 ngón tay.\n\nHãy thử dán một từ vào hộp văn bản bên dưới.</string>
-  <string name="copy_text_pre_r">Sau khi chọn văn bản, bạn có thể sao chép văn bản đó trong trình đơn SandFly. Vuốt xuống rồi vuốt sang phải để mở trình đơn SandFly. Nhấn đúp vào các thao tác rồi sao chép.\n\nHãy thử sao chép một từ trong hộp văn bản ở bên dưới.</string>
-  <string name="cut_paste_text_pre_r">Để cắt hoặc dán văn bản, hãy mở trình đơn SandFly rồi nhấn đúp vào các thao tác.\n\nHãy thử dán một từ vào hộp văn bản ở bên dưới.</string>
+  <string name="copy_text_pre_r">Sau khi chọn văn bản, bạn có thể sao chép văn bản đó trong trình đơn Karsa. Vuốt xuống rồi vuốt sang phải để mở trình đơn Karsa. Nhấn đúp vào các thao tác rồi sao chép.\n\nHãy thử sao chép một từ trong hộp văn bản ở bên dưới.</string>
+  <string name="cut_paste_text_pre_r">Để cắt hoặc dán văn bản, hãy mở trình đơn Karsa rồi nhấn đúp vào các thao tác.\n\nHãy thử dán một từ vào hộp văn bản ở bên dưới.</string>
   <string name="edit_box_hint_paste_text">Dán văn bản vào đây</string>
   <string name="typo_correction_title">Hiệu đính</string>
   <string name="typo_correction_text">Bạn có thể sử dụng tính năng hiệu đính để kiểm tra chính tả hoặc ngữ pháp trong một hộp văn bản.\n\nĐể thử dùng tính năng này, hãy lấy tiêu điểm vào hộp văn bản bên dưới, trong đó có các lỗi chính tả. Sau đó, dùng 3 ngón tay vuốt sang phải cho tới khi bạn thấy phần \"Hiệu đính\".</string>
@@ -1041,9 +1041,9 @@
   <string name="container_item_subtext_pre_r">Để chuyển sang vùng chứa tiếp theo, hãy vuốt xuống</string>
   <string name="container_item_exit_subtext_pre_r">Để thoát khỏi vùng chứa này, hãy vuốt xuống</string>
   <string name="voice_commands_title">Lệnh thoại</string>
-  <string name="voice_commands_text">Bạn có thể điều khiển SandFly một cách nhanh chóng bằng giọng nói.\n\nVí dụ: nói một lệnh để thay đổi cách di chuyển, chuyển đến tiêu đề. Sau đó, sao chép văn bản và thực hiện các hành động khác.\n\nĐể thử ngay bây giờ, hãy vuốt sang phải rồi vuốt lên.</string>
+  <string name="voice_commands_text">Bạn có thể điều khiển Karsa một cách nhanh chóng bằng giọng nói.\n\nVí dụ: nói một lệnh để thay đổi cách di chuyển, chuyển đến tiêu đề. Sau đó, sao chép văn bản và thực hiện các hành động khác.\n\nĐể thử ngay bây giờ, hãy vuốt sang phải rồi vuốt lên.</string>
   <string name="using_screen_search_title">Dùng tính năng tìm kiếm trên màn hình</string>
-  <string name="using_screen_search_text">Bạn có thể tìm nội dung cụ thể trên màn hình bằng tính năng tìm kiếm trên màn hình.\n\nĐể dùng thử tính năng này, hãy nhấn bằng 3 ngón tay để mở trình đơn SandFly rồi tìm tính năng \"tìm kiếm trên màn hình\" trong trình đơn. Nhập một từ khoá, chẳng hạn như \"tiếp theo\", để tìm các mục có chứa cụm từ đó trên màn hình.\n\nHãy thử tìm cụm từ \"tiếp theo\" ngay để thấy nút tiếp theo.</string>
+  <string name="using_screen_search_text">Bạn có thể tìm nội dung cụ thể trên màn hình bằng tính năng tìm kiếm trên màn hình.\n\nĐể dùng thử tính năng này, hãy nhấn bằng 3 ngón tay để mở trình đơn Karsa rồi tìm tính năng \"tìm kiếm trên màn hình\" trong trình đơn. Nhập một từ khoá, chẳng hạn như \"tiếp theo\", để tìm các mục có chứa cụm từ đó trên màn hình.\n\nHãy thử tìm cụm từ \"tiếp theo\" ngay để thấy nút tiếp theo.</string>
   <string name="screen_search_navigation_title">Di chuyển bằng tính năng tìm kiếm trên màn hình</string>
   <string name="screen_search_navigation_text">Bạn có thể chuyển qua lại nhanh chóng giữa nhiều kết quả tìm kiếm mà tính năng tìm kiếm trên màn hình đưa ra sau khi đã chọn một kết quả.\n\nĐể làm việc này, hãy dùng chế độ điều khiển chức năng đọc bằng cách vuốt sang trái hoặc sang phải bằng 3 ngón tay rồi tìm mục có tên là tìm kiếm trên màn hình.\n\nHãy thử ngay bây giờ. Dưới đây là danh sách 3 nút, trong đó đều có chứa chữ \"hành động\". Hãy tìm nút có chữ \"hành động\" bằng tính năng tìm kiếm trên màn hình rồi chuyển qua lại giữa các nút bằng tính năng đó.</string>
   <string name="screen_search_action_button_1_text">Hành động 1</string>
@@ -1064,40 +1064,40 @@
   <string name="lookout_text">Lookout sử dụng máy ảnh của bạn để xem thông tin chi tiết về các vật thể, hình ảnh và văn bản xung quanh bạn.  Bạn có thể dùng ứng dụng này để đọc bảng hiệu, sắp xếp thư và làm nhiều việc khác.</string>
   <string name="lookout_tips">Ứng dụng Lookout cung cấp một số chế độ, tuỳ theo tác vụ mà bạn đang thực hiện. Ví dụ: để quét một trang văn bản, hãy chọn chế độ tài liệu.</string>
   <string name="checking_notifications_title">Kiểm tra thông báo</string>
-  <string name="checking_notifications_text_head">SandFly sẽ cho biết khi bạn nhận được một thông báo mới.</string>
+  <string name="checking_notifications_text_head">Karsa sẽ cho biết khi bạn nhận được một thông báo mới.</string>
   <string name="checking_notifications_step_one">Trước tiên, hãy dùng 4 ngón tay vuốt xuống để truy cập vào thông báo đó.</string>
   <string name="checking_notifications_step_two">Sau đó, vuốt sang trái hoặc phải để di chuyển trong thông báo.</string>
   <string name="checking_notifications_text_tail">Bạn có thể vào phần Cài đặt &gt; Thông báo để kiểm tra xem những ứng dụng nào đã bật thông báo.</string>
   <string name="checking_notifications_text_tail_tts">Bạn có thể vào phần Cài đặt, sau đó vào Thông báo để kiểm tra xem những ứng dụng nào đã bật thông báo.</string>
   <string name="checking_notifications_tips">Để kiểm tra nhật ký thông báo, hãy dùng 2 ngón tay vuốt xuống từ đầu màn hình</string>
   <string name="image_description_playground_title">Thử nghe nội dung mô tả hình ảnh</string>
-  <string name="image_description_playground_content_one">Khi bạn đã lấy tiêu điểm vào một hình ảnh, hãy mở trình đơn SandFly rồi chọn \"Mô tả hình ảnh\".\n\nCó một bức ảnh ở bên dưới. Hãy thử nghe nội dung mô tả hình ảnh đó.</string>
-  <string name="image_description_playground_content_two">Bạn có thể thay đổi chế độ cài đặt tính năng mô tả hình ảnh bất cứ lúc nào trong phần Cài đặt SandFly &gt; Mô tả hình ảnh và màn hình.</string>
-  <string name="image_description_playground_content_two_tts">Bạn có thể thay đổi chế độ cài đặt tính năng mô tả hình ảnh bất cứ lúc nào bằng cách chọn Mô tả hình ảnh và màn hình trong phần Cài đặt SandFly.</string>
-  <string name="image_description_sample_image_content_description">Hình ảnh minh hoạ; nhấn bằng 3 ngón tay để mở trình đơn SandFly rồi chọn \"Mô tả hình ảnh\" để nghe nội dung mô tả.</string>
+  <string name="image_description_playground_content_one">Khi bạn đã lấy tiêu điểm vào một hình ảnh, hãy mở trình đơn Karsa rồi chọn \"Mô tả hình ảnh\".\n\nCó một bức ảnh ở bên dưới. Hãy thử nghe nội dung mô tả hình ảnh đó.</string>
+  <string name="image_description_playground_content_two">Bạn có thể thay đổi chế độ cài đặt tính năng mô tả hình ảnh bất cứ lúc nào trong phần Cài đặt Karsa &gt; Mô tả hình ảnh và màn hình.</string>
+  <string name="image_description_playground_content_two_tts">Bạn có thể thay đổi chế độ cài đặt tính năng mô tả hình ảnh bất cứ lúc nào bằng cách chọn Mô tả hình ảnh và màn hình trong phần Cài đặt Karsa.</string>
+  <string name="image_description_sample_image_content_description">Hình ảnh minh hoạ; nhấn bằng 3 ngón tay để mở trình đơn Karsa rồi chọn \"Mô tả hình ảnh\" để nghe nội dung mô tả.</string>
   <string name="practice_gestures_title">Thực hành cử chỉ</string>
   <string name="practice_keyboard_gestures_title">Thực hành sử dụng các phím tắt</string>
   <string name="pref_gesture_set_key_title">Tổ hợp cử chỉ</string>
-  <string name="practice_gestures_text">Thử bất kỳ cử chỉ SandFly nào trên màn hình này để nghe thao tác mà cử chỉ sẽ thực hiện.\n\nNhấn vào màn hình bằng 2 ngón tay. Tiếp tục thực hành bằng cách nhấn một, hai hoặc ba lần bằng 2, 3 hoặc 4 ngón tay.\n\nBạn cũng có thể nhấn đúp và giữ bằng 2, 3 hoặc 4 ngón tay.</string>
-  <string name="practice_gestures_text_pre_r">Thử bất kỳ cử chỉ SandFly nào trên màn hình này để nghe thao tác mà cử chỉ sẽ thực hiện.\n\nThử cử chỉ bất kỳ trong đó 2 lượt vuốt hình thành nên một góc vuông. Ví dụ: vuốt xuống rồi vuốt sang phải mà không nhấc ngón tay lên trong khi làm vậy.</string>
-  <string name="practice_keyboard_gestures_text">Nhấn một phím hoặc tổ hợp phím trên bàn phím vật lý để nghe chức năng của phím đó. Nhấn tổ hợp phím Ctrl + W hoặc phím Escape để thoát.\n\nBạn cũng có thể thực hành sử dụng cử chỉ SandFly tại đây.</string>
+  <string name="practice_gestures_text">Thử bất kỳ cử chỉ Karsa nào trên màn hình này để nghe thao tác mà cử chỉ sẽ thực hiện.\n\nNhấn vào màn hình bằng 2 ngón tay. Tiếp tục thực hành bằng cách nhấn một, hai hoặc ba lần bằng 2, 3 hoặc 4 ngón tay.\n\nBạn cũng có thể nhấn đúp và giữ bằng 2, 3 hoặc 4 ngón tay.</string>
+  <string name="practice_gestures_text_pre_r">Thử bất kỳ cử chỉ Karsa nào trên màn hình này để nghe thao tác mà cử chỉ sẽ thực hiện.\n\nThử cử chỉ bất kỳ trong đó 2 lượt vuốt hình thành nên một góc vuông. Ví dụ: vuốt xuống rồi vuốt sang phải mà không nhấc ngón tay lên trong khi làm vậy.</string>
+  <string name="practice_keyboard_gestures_text">Nhấn một phím hoặc tổ hợp phím trên bàn phím vật lý để nghe chức năng của phím đó. Nhấn tổ hợp phím Ctrl + W hoặc phím Escape để thoát.\n\nBạn cũng có thể thực hành sử dụng cử chỉ Karsa tại đây.</string>
   <string name="button_1">Nút 1</string>
   <string name="button_2">Nút 2</string>
   <string name="button_3">Nút 3</string>
   <string name="button_4">Nút 4</string>
   <string name="activated_view">Đã kích hoạt %1$s</string>
-  <string name="talkback_inactive_title">SandFly đang tắt</string>
-  <string name="talkback_inactive_warning_message">Hướng dẫn này hoạt động tốt nhất khi SandFly đang bật. Bạn có thể bật SandFly trong phần Cài đặt.\n\nNếu bạn tiếp tục khi SandFly đang tắt, thì một số nội dung hướng dẫn có thể không hoạt động như dự định.</string>
+  <string name="talkback_inactive_title">Karsa đang tắt</string>
+  <string name="talkback_inactive_warning_message">Hướng dẫn này hoạt động tốt nhất khi Karsa đang bật. Bạn có thể bật Karsa trong phần Cài đặt.\n\nNếu bạn tiếp tục khi Karsa đang tắt, thì một số nội dung hướng dẫn có thể không hoạt động như dự định.</string>
   <string name="do_not_show_again_check_box">Không hiện lại hộp thoại này</string>
   <string name="talkback_inactive_warning_positive_button">Vẫn tiếp tục</string>
   <string name="talkback_inactive_go_to_settings_button">Vào phần Cài đặt</string>
   <string name="talkback_inactive_stay_in_tutorial_button">Ở lại phần hướng dẫn</string>
   <string name="talkback_inactive_exit_tutorial_button">Thoát khỏi phần hướng dẫn</string>
   <string name="talkback_inactive_not_now_button">Để sau</string>
-  <string name="talkback_inactive_message_practice_gestures">Để thực hành các cử chỉ, trước tiên hãy bật SandFly</string>
-  <string name="talkback_inactive_message_image_description">Để thử nghe nội dung mô tả hình ảnh, trước tiên hãy bật SandFly</string>
+  <string name="talkback_inactive_message_practice_gestures">Để thực hành các cử chỉ, trước tiên hãy bật Karsa</string>
+  <string name="talkback_inactive_message_image_description">Để thử nghe nội dung mô tả hình ảnh, trước tiên hãy bật Karsa</string>
   <string name="talkback_inactive_close_tutorial_button">Đóng hướng dẫn</string>
-  <string name="wear_training_welcome_paragraph">Khi được bật, SandFly sẽ nói mục mà bạn lấy làm tiêu điểm trên màn hình.\n\nVuốt sang phải để chuyển sang mục tiếp theo. Vuốt sang trái để chuyển sang mục trước.\n\nBây giờ, hãy vuốt sang phải cho đến khi bạn tìm được nút tiếp theo.</string>
+  <string name="wear_training_welcome_paragraph">Khi được bật, Karsa sẽ nói mục mà bạn lấy làm tiêu điểm trên màn hình.\n\nVuốt sang phải để chuyển sang mục tiếp theo. Vuốt sang trái để chuyển sang mục trước.\n\nBây giờ, hãy vuốt sang phải cho đến khi bạn tìm được nút tiếp theo.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">Vuốt lên hoặc xuống bằng %1$d ngón tay.</string>
   <string name="wear_training_go_back_title">Quay lại</string>
   <string name="wear_training_go_back_text" tools:ignore="PluralsCandidate">Khi bạn muốn quay lại, hãy vuốt sang phải từ cạnh màn hình bằng %1$d ngón tay.</string>
@@ -1107,7 +1107,7 @@
   <string name="wear_training_volume_up_text">Vuốt sang phải rồi vuốt lên</string>
   <string name="wear_training_volume_down_title">Giảm âm lượng</string>
   <string name="wear_training_volume_down_text">Vuốt sang phải rồi vuốt xuống</string>
-  <string name="wear_training_open_talkback_menu_title">Mở trình đơn SandFly</string>
+  <string name="wear_training_open_talkback_menu_title">Mở trình đơn Karsa</string>
   <string name="wear_training_open_talkback_menu_text">Để mở phần cài đặt và các chế độ điều khiển mà bạn có thể thường xuyên cần đến, hãy vuốt xuống rồi vuốt sang phải</string>
   <string name="wear_training_typing_title">Nhập</string>
   <string name="wear_training_typing_text1">Để nhập bằng bàn phím, hãy di chuyển ngón tay trên bàn phím. Khi bạn nghe thấy chữ cái mình muốn nhập, hãy nhấc ngón tay lên.</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_typing_text4">Để đóng bàn phím và huỷ thao tác nhập, hãy dùng 2 ngón tay vuốt sang phải từ cạnh trái của màn hình.</string>
   <string name="wear_training_typing_text5">Hãy thử ngay nào.</string>
   <string name="wear_training_typing_practice_button_content_description">Nhập bằng bàn phím</string>
-  <string name="wear_training_end_tutorial_title">Giờ thì bạn có thể bắt đầu dùng SandFly</string>
-  <string name="wear_new_feature_page_title">Chào mừng bạn đến với SandFly phiên bản mới</string>
+  <string name="wear_training_end_tutorial_title">Giờ thì bạn có thể bắt đầu dùng Karsa</string>
+  <string name="wear_new_feature_page_title">Chào mừng bạn đến với Karsa phiên bản mới</string>
   <string name="wear_new_feature_page_content">Bạn sẽ nhận thấy một số nội dung sửa lỗi và thay đổi về cách di chuyển tiêu điểm</string>
   <string name="wear_new_feature_page_button_content_description">Hoàn tất</string>
   <string name="watch_remote_intent_success_confirmation_text">Đã mở trên điện thoại của bạn</string>
@@ -1183,7 +1183,7 @@
   <string name="screen_overview_heres_the_elements">Sau đây là những phần tử mà tôi tìm thấy trong ứng dụng:</string>
   <string name="screen_overview_no_result">Không tóm tắt được màn hình</string>
   <string name="image_caption_no_result">Không thể mô tả hình ảnh</string>
-  <string name="image_caption_with_hide_screen">SandFly không thể mô tả hình ảnh khi màn hình bị ẩn. Hãy làm hiện màn hình rồi thử lại.</string>
+  <string name="image_caption_with_hide_screen">Karsa không thể mô tả hình ảnh khi màn hình bị ẩn. Hãy làm hiện màn hình rồi thử lại.</string>
   <string name="action_text_like_button">Đánh dấu là câu trả lời tốt</string>
   <string name="action_text_dislike_button">Đánh dấu là câu trả lời không tốt</string>
   <string name="action_text_clear_like_button">Xoá câu trả lời tốt</string>
@@ -1202,7 +1202,7 @@
   <string name="confirm_download_all_image_captioning_message">Bạn sẽ nghe thấy một đoạn mô tả ngắn khi đặt tiêu điểm vào một hình ảnh hoặc biểu tượng trong các ứng dụng được hỗ trợ</string>
   <string name="confirm_download_checkbox_text">Không hiện lại thông báo này</string>
   <string name="confirm_download_positive_button_text">Tải xuống</string>
-  <string name="confirm_download_negative_button_hint">SandFly vẫn có thể mô tả các văn bản trong hình ảnh</string>
+  <string name="confirm_download_negative_button_hint">Karsa vẫn có thể mô tả các văn bản trong hình ảnh</string>
   <string name="downloading_icon_detection_hint">Đang tải tính năng tự động mô tả biểu tượng</string>
   <string name="download_icon_detection_successful_hint">Đã tải nội dung mô tả biểu tượng</string>
   <string name="download_icon_detection_failed_hint">Không tải được tính năng tự động mô tả biểu tượng</string>
@@ -1224,14 +1224,14 @@
   <string name="delete_icon_detection_dialog_title">Xoá tính năng tự động mô tả biểu tượng?</string>
   <string name="delete_image_description_dialog_title">Xoá tính năng tự động mô tả hình ảnh?</string>
   <string name="delete_all_image_captioning_dialog_title">Xoá tính năng tự động mô tả hình ảnh và biểu tượng?</string>
-  <string name="delete_dialog_message">Sau này, nếu muốn dùng lại tính năng mô tả biểu tượng, bạn có thể tải tính năng này xuống từ phần Cài đặt SandFly</string>
-  <string name="delete_all_dialog_message">Thao tác này sẽ xoá cả tính năng tự động mô tả biểu tượng và hình ảnh.\n\nĐể dùng lại những tính năng này vào lúc khác, bạn có thể tải xuống từ phần cài đặt SandFly.</string>
+  <string name="delete_dialog_message">Sau này, nếu muốn dùng lại tính năng mô tả biểu tượng, bạn có thể tải tính năng này xuống từ phần Cài đặt Karsa</string>
+  <string name="delete_all_dialog_message">Thao tác này sẽ xoá cả tính năng tự động mô tả biểu tượng và hình ảnh.\n\nĐể dùng lại những tính năng này vào lúc khác, bạn có thể tải xuống từ phần cài đặt Karsa.</string>
   <string name="delete_dialog_positive_button_text">Xoá</string>
   <string name="delete_dialog_negative_button_text">Huỷ</string>
   <string name="delete_icon_description_hint">Đã xoá tính năng tự động mô tả biểu tượng</string>
   <string name="delete_image_description_hint">Đã xoá tính năng tự động mô tả hình ảnh</string>
   <string name="delete_all_image_captioning_hint">Đã xoá tính năng tự động mô tả hình ảnh và biểu tượng</string>
-  <string name="gemini_enable_dialog_title">Sử dụng Gemini trong SandFly</string>
+  <string name="gemini_enable_dialog_title">Sử dụng Gemini trong Karsa</string>
   <string name="gemini_disable_dialog_message">Tìm hiểu nội dung trên màn hình với Gemini</string>
   <string name="disable_gemini_dialog_subtext">Bật để kích hoạt tính năng Tìm hiểu nội dung trên màn hình với Gemini</string>
   <string name="gemini_error_message">Đã xảy ra lỗi. Hãy thử lại.</string>
@@ -1291,21 +1291,21 @@
   <string name="browse_mode_off_hint">Chế độ duyệt web đang tắt</string>
   <string name="browse_mode_double_trigger_modifier">%1$s %1$s</string>
   <string name="title_smart_browse_mode">Chế độ duyệt web thông minh</string>
-  <string name="summary_smart_browse_mode">Tự động bật hoặc tắt chế độ duyệt web dựa trên mục bạn đang xem. Chế độ này đồng bộ hoá tiêu điểm nhập với tiêu điểm của SandFly.</string>
+  <string name="summary_smart_browse_mode">Tự động bật hoặc tắt chế độ duyệt web dựa trên mục bạn đang xem. Chế độ này đồng bộ hoá tiêu điểm nhập với tiêu điểm của Karsa.</string>
   <string name="typing_echo_change_visual_feedback">Đọc to ký tự bàn phím vật lý: %1$s</string>
-  <string name="talkback_turn_off_title">Tắt SandFly?</string>
+  <string name="talkback_turn_off_title">Tắt Karsa?</string>
   <string name="talkback_turn_off_button">Tắt</string>
   <string name="talkback_keep_on_button">Tiếp tục bật</string>
   <string name="talkback_speech_bubble_label">@string/talkback_label</string>
   <string name="close_string">Đóng</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="talkback_label">Karsa</string>
     <string name="title_pref_tts_engine">Công cụ chuyển văn bản sang lời nói</string>
     <string name="title_pref_system_tts_settings">Cài đặt chuyển văn bản sang lời nói của hệ thống</string>
     <string name="title_selector_switch_tts_engine">Công cụ lời nói</string>
     <string name="summary_selector_switch_tts_engine">Chuyển đổi giữa các công cụ lời nói đã cài đặt</string>
     <string name="title_selector_voice_profile">Hồ sơ giọng nói</string>
     <string name="title_pref_voice_profiles">Hồ sơ giọng nói</string>
-    <string name="voice_profile_default">Mặc định của SandFly</string>
+    <string name="voice_profile_default">Mặc định của Karsa</string>
     <string name="voice_profile_in_use">Đang dùng: <xliff:g id="name" example="Reading">%1$s</xliff:g></string>
     <string name="spoken_language_unavailable_with_profile">Không thể đổi ngôn ngữ đọc khi đang dùng hồ sơ giọng nói</string>
     <string name="speech_engine_unavailable_with_profile">Không thể đổi công cụ lời nói khi đang dùng hồ sơ giọng nói</string>
@@ -1338,10 +1338,10 @@
     <string name="title_pref_speech_pitch">Cao độ giọng nói</string>
     <string name="title_pref_speak_in_phrases">Gửi văn bản dài theo từng câu</string>
     <string name="summary_pref_speak_in_phrases">Dành cho những công cụ lời nói dừng chậm, chẳng hạn như Gryphon, để khi vuốt đi thì văn bản dài dừng ngay. Nhiều công cụ ngắt quãng lâu hơn giữa các câu được gửi riêng, vì vậy hãy tắt tuỳ chọn này nếu công cụ của bạn dừng nhanh.</string>
-    <string name="battery_optimization_notification_title">Tính năng tối ưu hoá pin có thể dừng SandFly</string>
-    <string name="battery_optimization_notification_text">Trên điện thoại này, trình tiết kiệm pin có thể dừng SandFly sau khi màn hình tắt, khiến SandFly im lặng cho đến khi được khởi động lại. Nhấn để mở mục tối ưu hoá pin, chọn Tất cả ứng dụng, tìm SandFly rồi chọn Không tối ưu hoá.</string>
+    <string name="battery_optimization_notification_title">Tính năng tối ưu hoá pin có thể dừng Karsa</string>
+    <string name="battery_optimization_notification_text">Trên điện thoại này, trình tiết kiệm pin có thể dừng Karsa sau khi màn hình tắt, khiến Karsa im lặng cho đến khi được khởi động lại. Nhấn để mở mục tối ưu hoá pin, chọn Tất cả ứng dụng, tìm Karsa rồi chọn Không tối ưu hoá.</string>
     <string name="title_pref_mute_speech_while_recording">Im lặng khi ghi âm</string>
-    <string name="summary_pref_mute_speech_while_recording">Khi một ứng dụng ghi âm mà không kết nối tai nghe, SandFly chỉ đọc để phản hồi cử chỉ, phím và nội dung nhập của bạn, và im lặng với những nội dung như thông báo, để chúng không bị ghi lại.</string>
+    <string name="summary_pref_mute_speech_while_recording">Khi một ứng dụng ghi âm mà không kết nối tai nghe, Karsa chỉ đọc để phản hồi cử chỉ, phím và nội dung nhập của bạn, và im lặng với những nội dung như thông báo, để chúng không bị ghi lại.</string>
     <string name="title_pref_switch_languages">Tự động chuyển ngôn ngữ</string>
     <string name="title_pref_switch_dialects">Tự động chuyển phương ngữ</string>
     <string name="category_collapsed">Đã thu gọn</string>
@@ -1352,7 +1352,7 @@
     <string name="template_battery_level_unknown">Không rõ mức pin</string>
     <string name="value_charger_connected">Đã kết nối bộ sạc</string>
     <string name="title_pref_screen_announcements">Bật và tắt màn hình</string>
-    <string name="summary_pref_screen_announcements">Chọn nội dung SandFly đọc khi màn hình tắt hoặc bật, và khi mở khoá điện thoại</string>
+    <string name="summary_pref_screen_announcements">Chọn nội dung Karsa đọc khi màn hình tắt hoặc bật, và khi mở khoá điện thoại</string>
     <string name="title_pref_screen_announcements_over_media">Đọc khi đang phát nội dung nghe nhìn</string>
     <string name="title_screen_announcements_screen_off">Khi màn hình tắt</string>
     <string name="title_screen_announcements_screen_on">Khi màn hình bật</string>
@@ -1369,24 +1369,24 @@
     <string name="title_pref_navigation">Điều hướng</string>
     <string name="title_pref_category_more">Khác</string>
     <string name="title_pref_reserve_vibration_watch_gestures">Dành cử chỉ cho Vibration Watch</string>
-    <string name="summary_pref_reserve_vibration_watch_gestures">SandFly ngừng xử lý thao tác nhấn một lần và nhấn đúp bằng hai ngón tay để Samsung Vibration Watch có thể dùng các cử chỉ này. Hãy bật Vibration Watch trong phần cài đặt hỗ trợ tiếp cận của đồng hồ.</string>
+    <string name="summary_pref_reserve_vibration_watch_gestures">Karsa ngừng xử lý thao tác nhấn một lần và nhấn đúp bằng hai ngón tay để Samsung Vibration Watch có thể dùng các cử chỉ này. Hãy bật Vibration Watch trong phần cài đặt hỗ trợ tiếp cận của đồng hồ.</string>
     <string name="title_pref_speakerphone_away_from_ear">Dùng loa ngoài khi đưa điện thoại ra xa tai</string>
     <string name="summary_pref_speakerphone_away_from_ear">Trong cuộc gọi, chuyển sang loa ngoài khi bạn đưa điện thoại ra xa tai, và chuyển lại loa trong khi bạn áp điện thoại lên tai.</string>
     <string name="summary_pref_speakerphone_needs_permission">Cần một quyền mà Android không cấp cho trình đọc màn hình. Để cấp quyền, hãy chạy lệnh này bằng adb hoặc Shizuku rồi quay lại màn hình này: %1$s</string>
     <string name="action_copy_command">Sao chép lệnh</string>
     <string name="command_copied">Đã sao chép lệnh</string>
     <string name="title_pref_speech_control">Cho phép ứng dụng khác đọc</string>
-    <string name="summary_pref_speech_control">Các ứng dụng mà bạn cho phép có thể đọc văn bản bằng giọng nói SandFly của bạn. Khi thiết bị đang khoá, chỉ những ứng dụng mà bạn cũng cho phép khi khoá mới có thể đọc.</string>
+    <string name="summary_pref_speech_control">Các ứng dụng mà bạn cho phép có thể đọc văn bản bằng giọng nói Karsa của bạn. Khi thiết bị đang khoá, chỉ những ứng dụng mà bạn cũng cho phép khi khoá mới có thể đọc.</string>
     <string name="title_pref_speech_control_sound">Phát âm thanh trước khi ứng dụng khác đọc</string>
     <string name="speech_control_apps_category">Ứng dụng</string>
     <string name="speech_control_no_apps">Chưa có ứng dụng nào kết nối.</string>
-    <string name="speech_control_ask_title">Cho phép <xliff:g id="app" example="Tasker">%1$s</xliff:g> đọc thông qua SandFly?</string>
+    <string name="speech_control_ask_title">Cho phép <xliff:g id="app" example="Tasker">%1$s</xliff:g> đọc thông qua Karsa?</string>
     <string name="speech_control_allow">Cho phép</string>
     <string name="speech_control_deny">Không cho phép</string>
-    <string name="permission_speak_label">đọc thông qua SandFly</string>
-    <string name="permission_speak_description">Cho phép ứng dụng yêu cầu đọc văn bản bằng giọng nói SandFly của bạn. SandFly sẽ hỏi bạn trước khi ứng dụng có thể đọc.</string>
-    <string name="permission_braille_display_label">yêu cầu làm màn hình chữ nổi cho SandFly</string>
-    <string name="permission_braille_display_description">Cho phép ứng dụng yêu cầu làm màn hình chữ nổi cho SandFly. Nếu bạn cho phép trong SandFly, ứng dụng có thể đọc mọi nội dung trên màn hình và điều khiển thiết bị của bạn. SandFly sẽ hỏi bạn trước.</string>
+    <string name="permission_speak_label">đọc thông qua Karsa</string>
+    <string name="permission_speak_description">Cho phép ứng dụng yêu cầu đọc văn bản bằng giọng nói Karsa của bạn. Karsa sẽ hỏi bạn trước khi ứng dụng có thể đọc.</string>
+    <string name="permission_braille_display_label">yêu cầu làm màn hình chữ nổi cho Karsa</string>
+    <string name="permission_braille_display_description">Cho phép ứng dụng yêu cầu làm màn hình chữ nổi cho Karsa. Nếu bạn cho phép trong Karsa, ứng dụng có thể đọc mọi nội dung trên màn hình và điều khiển thiết bị của bạn. Karsa sẽ hỏi bạn trước.</string>
     <string name="title_pref_phonetic_letters_mode">Đọc chữ cái theo phiên âm</string>
     <string name="phonetic_letters_mode_off">Tắt</string>
     <string name="phonetic_letters_mode_after_letter_delay">Sau chữ cái, có ngắt quãng, như “b, bò”</string>
@@ -1394,10 +1394,10 @@
     <string name="phonetic_letters_mode_instead_of_letter">Thay cho chữ cái, như “bò”</string>
     <string name="title_pref_emoji_speech">Biểu tượng cảm xúc</string>
     <string name="emoji_speech_engine">Do công cụ chuyển văn bản sang lời nói đọc</string>
-    <string name="emoji_speech_names">Do SandFly đọc</string>
+    <string name="emoji_speech_names">Do Karsa đọc</string>
     <string name="emoji_speech_none">Không đọc</string>
     <string name="summary_selector_menu_emoji">Thay đổi cách đọc biểu tượng cảm xúc</string>
-    <string name="emoji_speech_state">Biểu tượng cảm xúc: <xliff:g example="Read by SandFly" id="state">%1$s</xliff:g></string>
+    <string name="emoji_speech_state">Biểu tượng cảm xúc: <xliff:g example="Read by Karsa" id="state">%1$s</xliff:g></string>
     <string name="title_pref_emoji_repeat_count">Đếm biểu tượng cảm xúc lặp lại</string>
     <string name="emoji_repeat_count_off">Tắt</string>
     <string name="emoji_repeat_count_2">Từ 2 trở lên</string>
@@ -1414,11 +1414,11 @@
     <string name="pref_table_speak_row_column_numbers_summary">Đọc số hàng và số cột của các ô trong bảng</string>
     <string name="title_pref_speak_notifications">Đọc thông báo</string>
     <string name="summary_pref_speak_notifications">Đọc to thông báo mới khi có thông báo. Cuộc gọi đến luôn được đọc.</string>
-    <string name="title_pref_notification_list">Dùng danh sách thông báo của SandFly</string>
+    <string name="title_pref_notification_list">Dùng danh sách thông báo của Karsa</string>
     <string name="title_pref_notification_parts">Chi tiết thông báo</string>
     <string name="title_pref_play_installer">Hiển thị là được cài đặt từ Google Play</string>
-    <string name="summary_pref_play_installer">Cho các ứng dụng khác biết rằng Google Play đã cài đặt SandFly. Một số ứng dụng, chẳng hạn như một số ứng dụng ngân hàng, tắt các dịch vụ hỗ trợ tiếp cận được cài đặt từ nguồn khác. Cần Shizuku và chỉ thay đổi thông tin mà các ứng dụng nhận được về nguồn cài đặt SandFly.</string>
-    <string name="summary_pref_play_installer_pending">Đang bật, nhưng Google Play chưa được ghi nhận là trình cài đặt. SandFly sẽ đặt khi có Shizuku.</string>
+    <string name="summary_pref_play_installer">Cho các ứng dụng khác biết rằng Google Play đã cài đặt Karsa. Một số ứng dụng, chẳng hạn như một số ứng dụng ngân hàng, tắt các dịch vụ hỗ trợ tiếp cận được cài đặt từ nguồn khác. Cần Shizuku và chỉ thay đổi thông tin mà các ứng dụng nhận được về nguồn cài đặt Karsa.</string>
+    <string name="summary_pref_play_installer_pending">Đang bật, nhưng Google Play chưa được ghi nhận là trình cài đặt. Karsa sẽ đặt khi có Shizuku.</string>
     <string name="notification_part_title">Tiêu đề</string>
     <string name="notification_part_text">Văn bản</string>
     <string name="notification_part_app">Tên ứng dụng</string>
@@ -1443,7 +1443,7 @@
     <plurals name="notification_list_group_count">
         <item quantity="other">%d thông báo</item>
     </plurals>
-    <string name="title_pref_quick_settings">Dùng cài đặt nhanh của SandFly</string>
+    <string name="title_pref_quick_settings">Dùng cài đặt nhanh của Karsa</string>
     <string name="title_pref_quick_settings_items">Bảng cài đặt nhanh</string>
     <string name="quick_settings_title">Cài đặt nhanh</string>
     <string name="quick_settings_wifi">Wi-Fi</string>
@@ -1525,7 +1525,7 @@
     <string name="quick_settings_removed">Đã xoá %1$s</string>
     <string name="edge_gestures_title">Cạnh màn hình</string>
     <string name="title_pref_audio_output_device">Thiết bị đầu ra âm thanh</string>
-    <string name="dialog_title_audio_output_device">Chọn nơi phát âm thanh của SandFly</string>
+    <string name="dialog_title_audio_output_device">Chọn nơi phát âm thanh của Karsa</string>
     <string name="value_audio_output_device_default">Mặc định của hệ thống</string>
     <string name="value_audio_output_device_speaker">Loa điện thoại</string>
     <string name="value_audio_output_device_bluetooth_or_wired">Thiết bị Bluetooth hoặc có dây đã kết nối</string>
@@ -1538,9 +1538,9 @@
     <string name="title_pref_speaker_devices">Dùng loa điện thoại với các thiết bị này</string>
     <string name="summary_pref_speaker_devices_none">Không có</string>
     <string name="summary_pref_speaker_devices_no_devices">Chưa kết nối thiết bị Bluetooth hoặc có dây nào</string>
-    <string name="pref_reduce_window_delay_summary">SandFly đọc màn hình mới nhanh hơn khi tắt hiệu ứng động. Thao tác này tắt hiệu ứng động trên toàn bộ điện thoại.</string>
+    <string name="pref_reduce_window_delay_summary">Karsa đọc màn hình mới nhanh hơn khi tắt hiệu ứng động. Thao tác này tắt hiệu ứng động trên toàn bộ điện thoại.</string>
     <string name="dialog_message_detailed_ai_description">Hình ảnh được chọn sẽ được gửi đến Gemini API của Google để mô tả. Khi bật AI trên thiết bị, hình ảnh sẽ được mô tả trên điện thoại này và không được gửi đi.\n\nVới khoá API miễn phí, Google có thể lưu giữ nội dung nhận được, dùng nội dung đó để cải thiện sản phẩm và cho nhân viên xem xét. AI tạo sinh đang trong giai đoạn thử nghiệm nên sẽ có sai sót. <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> được áp dụng.</string>
-    <string name="dialog_message_detailed_ai_promotion">Tính năng mô tả hình ảnh chi tiết dùng AI tạo sinh. Hình ảnh được chọn sẽ được gửi đến Gemini API của Google để mô tả. Khi bật AI trên thiết bị, hình ảnh sẽ được mô tả trên điện thoại này và không được gửi đi.\n\nVới khoá API miễn phí, Google có thể lưu giữ nội dung nhận được, dùng nội dung đó để cải thiện sản phẩm và cho nhân viên xem xét. AI tạo sinh đang trong giai đoạn thử nghiệm nên sẽ có sai sót. Bạn có thể tắt tính năng mô tả hình ảnh chi tiết bất cứ lúc nào trong phần cài đặt SandFly.\n\n<xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> được áp dụng.</string>
+    <string name="dialog_message_detailed_ai_promotion">Tính năng mô tả hình ảnh chi tiết dùng AI tạo sinh. Hình ảnh được chọn sẽ được gửi đến Gemini API của Google để mô tả. Khi bật AI trên thiết bị, hình ảnh sẽ được mô tả trên điện thoại này và không được gửi đi.\n\nVới khoá API miễn phí, Google có thể lưu giữ nội dung nhận được, dùng nội dung đó để cải thiện sản phẩm và cho nhân viên xem xét. AI tạo sinh đang trong giai đoạn thử nghiệm nên sẽ có sai sót. Bạn có thể tắt tính năng mô tả hình ảnh chi tiết bất cứ lúc nào trong phần cài đặt Karsa.\n\n<xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> được áp dụng.</string>
     <string name="dialog_message_screen_overview_promotion">Ảnh chụp màn hình sẽ được gửi đến Gemini API của Google để mô tả, việc này mất vài giây. Khi bật AI trên thiết bị, ảnh chụp màn hình sẽ được mô tả trên điện thoại này và không được gửi đi.\n\nVới khoá API miễn phí, Google có thể lưu giữ nội dung nhận được, dùng nội dung đó để cải thiện sản phẩm và cho nhân viên xem xét. AI tạo sinh đang trong giai đoạn thử nghiệm nên sẽ có sai sót. <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> được áp dụng.</string>
     <string name="shortcut_title_open_app">Mở ứng dụng</string>
     <string name="shortcut_open_app">Mở <xliff:g id="app_name" example="Gmail">%1$s</xliff:g></string>
@@ -1583,7 +1583,7 @@
     <string name="value_rotor_step_45">45 độ</string>
     <string name="value_rotor_step_60">60 độ</string>
     <string name="title_pref_low_latency_audio">Âm thanh có độ trễ thấp</string>
-    <string name="summary_pref_low_latency_audio">Phát âm thanh và lời nói của SandFly qua đường âm thanh nhanh nhất của điện thoại để bạn nghe thấy sớm hơn. Hãy tắt tuỳ chọn này nếu lời nói hoặc âm thanh bị ngắt quãng hoặc nghe không đúng.</string>
+    <string name="summary_pref_low_latency_audio">Phát âm thanh và lời nói của Karsa qua đường âm thanh nhanh nhất của điện thoại để bạn nghe thấy sớm hơn. Hãy tắt tuỳ chọn này nếu lời nói hoặc âm thanh bị ngắt quãng hoặc nghe không đúng.</string>
     <string name="value_focus_delay_150ms_default">0,15 giây (mặc định)</string>
     <string name="value_focus_delay_300ms">0,3 giây</string>
     <string name="title_pref_lift_to_activate">Nhấc ngón tay để kích hoạt</string>
@@ -1595,12 +1595,12 @@
     <string name="title_pref_wrap_around">Quay vòng</string>
     <string name="summary_pref_wrap_around">Vuốt qua mục cuối cùng sẽ chuyển đến mục đầu tiên, và vuốt qua mục đầu tiên sẽ chuyển đến mục cuối cùng. Khi tắt, một âm thanh sẽ phát ở cuối.</string>
     <string name="title_pref_fix_stuck_touch_exploration">Sửa lỗi khám phá bằng cách chạm bị treo</string>
-    <string name="summary_pref_fix_stuck_touch_exploration_no_dump">Khi không có quyền DUMP, SandFly chỉ có thể báo rằng tính năng khám phá bằng cách chạm có thể bị treo. Để SandFly sửa lỗi, hãy chạy: adb shell pm grant <xliff:g id="package" example="fyi.quin.backtalk">%1$s</xliff:g> android.permission.DUMP</string>
+    <string name="summary_pref_fix_stuck_touch_exploration_no_dump">Khi không có quyền DUMP, Karsa chỉ có thể báo rằng tính năng khám phá bằng cách chạm có thể bị treo. Để Karsa sửa lỗi, hãy chạy: adb shell pm grant <xliff:g id="package" example="fyi.quin.backtalk">%1$s</xliff:g> android.permission.DUMP</string>
     <string name="stuck_touch_exploration_fixing">Đang sửa lỗi khám phá bằng cách chạm</string>
     <string name="stuck_touch_exploration_fixed">Đã sửa lỗi khám phá bằng cách chạm</string>
     <string name="stuck_touch_exploration_not_fixed">Tính năng khám phá bằng cách chạm vẫn bị treo. Hãy khởi động lại điện thoại để khắc phục.</string>
     <string name="stuck_touch_exploration_restart">Tính năng khám phá bằng cách chạm có thể bị treo. Hãy khởi động lại điện thoại để khắc phục.</string>
-    <string name="stuck_touch_exploration_grant_dump">Tính năng khám phá bằng cách chạm có thể bị treo. Hãy khởi động lại điện thoại để khắc phục, hoặc cấp quyền DUMP cho SandFly bằng ADB để SandFly có thể sửa lỗi.</string>
+    <string name="stuck_touch_exploration_grant_dump">Tính năng khám phá bằng cách chạm có thể bị treo. Hãy khởi động lại điện thoại để khắc phục, hoặc cấp quyền DUMP cho Karsa bằng ADB để Karsa có thể sửa lỗi.</string>
     <string name="title_pref_window_names">Tên cửa sổ</string>
     <string name="window_names_always">Luôn luôn</string>
     <string name="window_names_until_first_item">Luôn luôn, dừng khi đến mục đầu tiên</string>
@@ -1647,7 +1647,7 @@
     <string name="template_list_position">Vị trí <xliff:g id="position" example="2">%1$d</xliff:g>/<xliff:g id="count" example="3">%2$d</xliff:g></string>
     <string name="template_item_details_order_picked_up">Đã chọn <xliff:g id="detail" example="Name">%1$s</xliff:g>. <xliff:g id="position" example="Position 1 of 3">%2$s</xliff:g></string>
     <string name="template_item_details_order_dropped">Đã thả <xliff:g id="detail" example="Name">%1$s</xliff:g>. <xliff:g id="position" example="Position 2 of 3">%2$s</xliff:g></string>
-    <string name="item_details_order_footer">SandFly đọc chi tiết của một mục theo thứ tự này. Để thay đổi, hãy chạm và giữ một chi tiết rồi kéo lên hoặc xuống. Khi SandFly đang bật, hãy nhấn đúp và giữ rồi kéo. Bạn cũng có thể dùng thao tác Di chuyển lên và Di chuyển xuống.</string>
+    <string name="item_details_order_footer">Karsa đọc chi tiết của một mục theo thứ tự này. Để thay đổi, hãy chạm và giữ một chi tiết rồi kéo lên hoặc xuống. Khi Karsa đang bật, hãy nhấn đúp và giữ rồi kéo. Bạn cũng có thể dùng thao tác Di chuyển lên và Di chuyển xuống.</string>
     <string name="title_pref_speak_items_before_scroll">Đọc các mục trước khi chúng được cuộn vào màn hình</string>
     <string name="gemini_error_api_key">Gemini không chấp nhận khoá API. Hãy kiểm tra khoá trong phần cài đặt Dịch vụ AI.</string>
     <string name="gemini_error_quota">Đã đạt đến giới hạn sử dụng của khoá API Gemini. Hãy thử lại sau.</string>
@@ -1661,7 +1661,7 @@
     <string name="settings_export_done">Đã xuất chế độ cài đặt. Không bao gồm khoá API</string>
     <string name="settings_export_failed">Không xuất được chế độ cài đặt</string>
     <string name="settings_import_done">Đã nhập chế độ cài đặt</string>
-    <string name="settings_import_failed">Tệp này không phải là tệp cài đặt SandFly hoặc không đọc được</string>
+    <string name="settings_import_failed">Tệp này không phải là tệp cài đặt Karsa hoặc không đọc được</string>
     <string name="title_selector_vertical_navigation">Điều hướng dọc</string>
     <string name="summary_selector_vertical_navigation">Chuyển đến mục bên dưới hoặc bên trên, bỏ qua các mục khác trong hàng</string>
     <string name="title_pref_speech_stream">Âm lượng lời nói</string>
@@ -1695,7 +1695,7 @@
     <string name="handwriting_download_failed">Không thể tải tính năng nhận dạng chữ viết tay. Hãy kiểm tra kết nối Internet.</string>
     <string name="handwriting_unsupported_language">Tính năng nhận dạng chữ viết tay không hỗ trợ ngôn ngữ này</string>
     <string name="title_pref_handwriting_keyboard">Bàn phím viết tay</string>
-    <string name="summary_pref_handwriting_keyboard">Bật tính năng viết tay SandFly trong phần cài đặt bàn phím của Android</string>
+    <string name="summary_pref_handwriting_keyboard">Bật tính năng viết tay Karsa trong phần cài đặt bàn phím của Android</string>
     <string name="title_pref_handwriting_wait">Thời gian chờ sau khi viết</string>
     <string name="value_handwriting_wait_200">0,2 giây</string>
     <string name="value_handwriting_wait_300">0,3 giây</string>
@@ -1704,7 +1704,7 @@
     <string name="value_handwriting_wait_600">0,6 giây</string>
     <string name="value_handwriting_wait_800">0,8 giây</string>
     <string name="value_handwriting_wait_1000">1 giây</string>
-    <string name="handwriting_keyboard_name">Viết tay SandFly</string>
+    <string name="handwriting_keyboard_name">Viết tay Karsa</string>
     <string name="handwriting_space">Dấu cách</string>
     <string name="handwriting_new_line">Dòng mới</string>
     <string name="handwriting_tutorial_intro">Hướng dẫn bàn phím viết tay. Viết bằng một ngón tay ở bất kỳ đâu trên màn hình. Nội dung bạn viết sẽ được nhập khi bạn dừng một lát. Để kết thúc hướng dẫn, hãy vuốt xuống bằng ba ngón tay.</string>
@@ -1797,13 +1797,13 @@
     <string name="sound_mode_needs_access">Cấp quyền truy cập Không làm phiền để bật hoặc tắt Tắt tiếng.</string>
     <string name="title_pref_dictation_auto_stop">Tự động dừng sau khoảng lặng</string>
     <string name="dictation_ai_same">Giống như Dịch vụ AI</string>
-    <string name="navigation_settings_link">Cài đặt SandFly &gt; Điều hướng</string>
-    <string name="navigation_settings_link_tts">Cài đặt SandFly rồi chọn Điều hướng</string>
+    <string name="navigation_settings_link">Cài đặt Karsa &gt; Điều hướng</string>
+    <string name="navigation_settings_link_tts">Cài đặt Karsa rồi chọn Điều hướng</string>
     <string name="shortcut_reserved_for_vibration_watch">Dành cho Vibration Watch trong phần Cử chỉ</string>
-    <string name="speech_control_ask_text">Ứng dụng này có thể đọc văn bản bằng giọng nói SandFly của bạn. Bạn có thể thay đổi tùy chọn này trong phần Cài đặt, Lời nói, Cho phép ứng dụng khác đọc.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly đang bật. Giữ 2 ngón tay trên màn hình trong 5 giây để tắt. Nếu muốn ngừng hiện thông báo này, hãy tắt Cài đặt SandFly &gt; Tạm dừng và tắt &gt; Hiện hướng dẫn tắt SandFly.</string>
-    <string name="tutorial_link">Cài đặt SandFly &gt; Trợ giúp và phản hồi &gt; Hướng dẫn về SandFly</string>
-    <string name="tutorial_link_tts">Cài đặt SandFly, chọn Trợ giúp và phản hồi rồi chọn Hướng dẫn về SandFly</string>
+    <string name="speech_control_ask_text">Ứng dụng này có thể đọc văn bản bằng giọng nói Karsa của bạn. Bạn có thể thay đổi tùy chọn này trong phần Cài đặt, Lời nói, Cho phép ứng dụng khác đọc.</string>
+    <string name="talkback_exit_watermark_text_no_menu_gesture">Karsa đang bật. Giữ 2 ngón tay trên màn hình trong 5 giây để tắt. Nếu muốn ngừng hiện thông báo này, hãy tắt Cài đặt Karsa &gt; Tạm dừng và tắt &gt; Hiện hướng dẫn tắt Karsa.</string>
+    <string name="tutorial_link">Cài đặt Karsa &gt; Trợ giúp và phản hồi &gt; Hướng dẫn về Karsa</string>
+    <string name="tutorial_link_tts">Cài đặt Karsa, chọn Trợ giúp và phản hồi rồi chọn Hướng dẫn về Karsa</string>
   <string name="shortcut_add_to_clipboard">Thêm vào khay nhớ tạm</string>
   <string name="title_clipboard_history">Nhật ký khay nhớ tạm</string>
   <string name="clipboard_history_empty">Chưa sao chép gì</string>
@@ -1830,10 +1830,10 @@
   <string name="keycombo_delete_keymap_title">Xóa <xliff:g id="keymap_name" example="Custom">%1$s</xliff:g>?</string>
   <string name="keycombo_delete_keymap_button">Xóa</string>
   <string name="keycombo_assign_dialog_custom_keymap_instruction">Nhấn các phím của phím tắt mới.</string>
-    <string name="title_pref_sandfly_wallpaper">Dùng SandFly làm hình nền</string>
-    <string name="summary_pref_sandfly_wallpaper_set">SandFly đang là hình nền</string>
+    <string name="title_pref_karsa_wallpaper">Dùng Karsa làm hình nền</string>
+    <string name="summary_pref_karsa_wallpaper_set">Karsa đang là hình nền</string>
     <string name="title_pref_wallpaper_image">Ảnh hình nền</string>
-    <string name="sandfly_wallpaper_description">Giúp SandFly tiếp tục chạy trên những điện thoại có trình tiết kiệm pin dừng các ứng dụng chạy ở chế độ nền.</string>
+    <string name="karsa_wallpaper_description">Giúp Karsa tiếp tục chạy trên những điện thoại có trình tiết kiệm pin dừng các ứng dụng chạy ở chế độ nền.</string>
     <string name="wallpaper_image_set">Đã đặt ảnh hình nền</string>
     <string name="wallpaper_image_failed">Không thể dùng hình ảnh này</string>
     <string name="title_pref_swipe_hold_time">Thời gian giữ sau khi vuốt</string>
@@ -1940,10 +1940,10 @@
     <string name="title_pref_announce_full_charge">Thông báo khi sạc đầy</string>
     <string name="battery_fully_charged">Pin đã sạc đầy</string>
     <string name="speech_control_locked_app"><xliff:g id="app" example="Tasker">%1$s</xliff:g> khi thiết bị đang khoá</string>
-    <string name="speech_control_ask_locked_title">Cho phép <xliff:g id="app" example="Tasker">%1$s</xliff:g> đọc thông qua SandFly khi thiết bị đang khoá?</string>
-    <string name="speech_control_ask_locked_text">Ứng dụng này có thể đọc văn bản bằng giọng nói SandFly của bạn khi thiết bị đang khoá. Cần mở khoá thiết bị để chọn Cho phép. Bạn có thể thay đổi tùy chọn này trong phần Cài đặt, Lời nói, Cho phép ứng dụng khác đọc.</string>
-    <string name="permission_speak_when_locked_label">đọc thông qua SandFly khi thiết bị đang khoá</string>
-    <string name="permission_speak_when_locked_description">Cho phép ứng dụng yêu cầu đọc văn bản bằng giọng nói SandFly của bạn khi thiết bị đang khoá. SandFly sẽ hỏi riêng bạn trước khi cho phép.</string>
+    <string name="speech_control_ask_locked_title">Cho phép <xliff:g id="app" example="Tasker">%1$s</xliff:g> đọc thông qua Karsa khi thiết bị đang khoá?</string>
+    <string name="speech_control_ask_locked_text">Ứng dụng này có thể đọc văn bản bằng giọng nói Karsa của bạn khi thiết bị đang khoá. Cần mở khoá thiết bị để chọn Cho phép. Bạn có thể thay đổi tùy chọn này trong phần Cài đặt, Lời nói, Cho phép ứng dụng khác đọc.</string>
+    <string name="permission_speak_when_locked_label">đọc thông qua Karsa khi thiết bị đang khoá</string>
+    <string name="permission_speak_when_locked_description">Cho phép ứng dụng yêu cầu đọc văn bản bằng giọng nói Karsa của bạn khi thiết bị đang khoá. Karsa sẽ hỏi riêng bạn trước khi cho phép.</string>
     <string name="title_pref_category_back_tap">Nhấn vào mặt sau</string>
     <string name="title_pref_keep_speech_off_casts">Giữ lời nói trên điện thoại khi truyền</string>
     <string name="title_pref_app_shortcuts">Lối tắt ứng dụng</string>
@@ -2007,7 +2007,7 @@
     <string name="pref_speak_grid_positions_title">Đọc thông tin lưới và bảng</string>
     <string name="pref_speak_role_without_pause_title">Đọc loại mục không ngắt quãng</string>
     <string name="title_pref_speak_actions_available">Đọc thông báo Có thao tác</string>
-    <string name="title_pref_overview">Dùng chế độ tổng quan của SandFly</string>
+    <string name="title_pref_overview">Dùng chế độ tổng quan của Karsa</string>
     <string name="title_pref_overview_newest_last">Ứng dụng gần đây nhất ở dưới cùng</string>
     <string name="title_pref_overview_columns">Cột</string>
     <string name="overview_title">Tổng quan</string>
@@ -2077,7 +2077,7 @@
     <string name="title_pref_phonetic_letters_review">Đọc chữ cái theo âm khi xem lại</string>
     <string name="title_pref_phonetic_letters_typing">Đọc chữ cái theo âm khi nhập</string>
     <string name="overview_shizuku_not_running">Shizuku không chạy</string>
-    <string name="overview_shizuku_not_allowed">Shizuku không cho phép SandFly</string>
+    <string name="overview_shizuku_not_allowed">Shizuku không cho phép Karsa</string>
     <string name="overview_no_older_app">Không có ứng dụng cũ hơn</string>
     <string name="overview_no_newer_app">Không có ứng dụng mới hơn</string>
     <string name="stream_volume_needs_access">Hãy cho phép truy cập chế độ Không làm phiền để thay đổi âm lượng này.</string>
@@ -2117,6 +2117,11 @@
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Nhấn đúp và giữ góc dưới bên phải</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Nhấn ba lần và giữ góc dưới bên phải</string>
     <string name="title_pref_swipe_start_time">Thời gian bắt đầu cử chỉ</string>
+    <string name="title_pref_swipe_distance">Khoảng cách vuốt</string>
+    <string name="value_swipe_distance_very_short">Rất ngắn (0,5 cm)</string>
+    <string name="value_swipe_distance_short_default">Ngắn (0,7 cm, mặc định)</string>
+    <string name="value_swipe_distance_standard">Tiêu chuẩn (1,0 cm)</string>
+    <string name="value_swipe_distance_long">Dài (1,3 cm)</string>
     <string name="title_pref_swipes_before_lift">Nhận dạng thao tác vuốt trước khi nhấc ngón tay</string>
     <string name="summary_pref_swipes_before_lift">Tắt cử chỉ qua lại và cử chỉ theo góc.</string>
     <string name="title_pref_corner_size_mm">Kích thước góc</string>
@@ -2143,7 +2148,7 @@
     <item>@string/text_entity_phone</item>
     <item>@string/text_entity_code</item>
   </string-array>
-    <string name="value_keep_models_until_stopped">Cho đến khi SandFly dừng</string>
+    <string name="value_keep_models_until_stopped">Cho đến khi Karsa dừng</string>
     <string name="title_pref_model_download_server">Máy chủ tải mô hình xuống</string>
     <string name="title_pref_settings_profiles">Hồ sơ cài đặt</string>
     <string name="title_pref_new_settings_profile">Hồ sơ cài đặt mới</string>
@@ -2222,8 +2227,8 @@
     <string name="screen_on_low_battery_20" formatted="false">Dưới 20%</string>
     <string name="screen_on_low_battery_30" formatted="false">Dưới 30%</string>
     <string name="screen_on_low_battery_50" formatted="false">Dưới 50%</string>
-    <string name="permission_direct_touch_label">chọn nơi SandFly cho phép ứng dụng chạm trực tiếp</string>
-    <string name="permission_direct_touch_description">Cho phép ứng dụng bật hoặc tắt chạm trực tiếp của SandFly cho các phần trên màn hình của ứng dụng khi ứng dụng đang ở phía trước. Bạn có thể tắt chạm trực tiếp cho ứng dụng trong phần cài đặt SandFly.</string>
+    <string name="permission_direct_touch_label">chọn nơi Karsa cho phép ứng dụng chạm trực tiếp</string>
+    <string name="permission_direct_touch_description">Cho phép ứng dụng bật hoặc tắt chạm trực tiếp của Karsa cho các phần trên màn hình của ứng dụng khi ứng dụng đang ở phía trước. Bạn có thể tắt chạm trực tiếp cho ứng dụng trong phần cài đặt Karsa.</string>
     <string name="punctuation_none">Không có</string>
     <string name="title_pref_punctuation_none_keep_meaning">Đọc ký hiệu làm thay đổi nghĩa</string>
     <string name="title_pref_version_history">Lịch sử phiên bản</string>
@@ -2705,13 +2710,13 @@
     <string name="title_pref_wrap_around_reading_controls">Quay vòng trong chế độ điều khiển chức năng đọc</string>
     <string name="title_pref_leave_system_bars">Di chuyển từ thanh trạng thái và thanh điều hướng sang các cửa sổ khác</string>
     <string name="title_pref_volume_change_silent_while_speaking">Thay đổi âm lượng lời nói mà không thông báo khi đang đọc</string>
-    <string name="title_pref_volume_keys_take_all">SandFly xử lý mọi lần nhấn phím âm lượng</string>
+    <string name="title_pref_volume_keys_take_all">Karsa xử lý mọi lần nhấn phím âm lượng</string>
     <string name="title_pref_volume_keys_hide_panel">Ẩn bảng điều khiển âm lượng</string>
     <string name="title_pref_volume_keys_screen_off">Phím tắt phím âm lượng khi màn hình tắt</string>
     <string name="title_pref_volume_up_press">Nhấn phím tăng âm lượng</string>
     <string name="title_pref_volume_down_press">Nhấn phím giảm âm lượng</string>
-    <string name="title_pref_sandfly_keyboard_double_press">Ký tự khi nhấn hai lần</string>
-    <string name="title_pref_sandfly_keyboard_double_space_period">Nhấn dấu cách hai lần để nhập dấu chấm</string>
+    <string name="title_pref_karsa_keyboard_double_press">Ký tự khi nhấn hai lần</string>
+    <string name="title_pref_karsa_keyboard_double_space_period">Nhấn dấu cách hai lần để nhập dấu chấm</string>
     <string name="double_press_add">Thêm phím</string>
     <string name="double_press_item"><xliff:g id="key" example="g">%1$s</xliff:g>: <xliff:g id="characters" example="ğ">%2$s</xliff:g></string>
     <string name="double_press_key">Phím</string>
@@ -2765,7 +2770,7 @@
     <string name="keycombo_menu_toggle_key_practice">Bật hoặc tắt thực hành bàn phím</string>
     <string name="key_practice_on">Đã bật thực hành bàn phím</string>
     <string name="key_practice_off">Đã tắt thực hành bàn phím</string>
-    <string name="key_practice_sandfly_key">Phím SandFly</string>
+    <string name="key_practice_karsa_key">Phím Karsa</string>
     <string name="key_practice_title">Thực hành bàn phím</string>
     <string name="key_practice_summary">Đọc từng phím được nhấn và lệnh của phím đó thay vì chạy lệnh. Phím Quay lại hoặc Escape sẽ tắt chế độ này.</string>
     <string name="keycombo_menu_touch_hold_focus">Giữ chạm trên mục đang có tiêu điểm</string>
@@ -2774,12 +2779,12 @@
     <string name="touch_hold_unavailable">Không có sẵn</string>
     <string name="touch_hold_no_focus">Không có mục nào có tiêu điểm</string>
     <string name="title_pref_speak_password_characters">Đọc ký tự mật khẩu</string>
-    <string name="summary_pref_speak_password_characters">Khi dùng bàn phím SandFly, đọc các ký tự được nhập, xoá và con trỏ đi qua trong trường mật khẩu</string>
+    <string name="summary_pref_speak_password_characters">Khi dùng bàn phím Karsa, đọc các ký tự được nhập, xoá và con trỏ đi qua trong trường mật khẩu</string>
     <string name="shortcut_spell_password_field">Đánh vần trường mật khẩu</string>
-    <string name="sandfly_keyboard_password_character"><xliff:g id="position" example="2">%1$d</xliff:g> <xliff:g id="character" example="capital B">%2$s</xliff:g></string>
-    <string name="sandfly_keyboard_not_password_field">Không phải trường mật khẩu</string>
-    <string name="sandfly_keyboard_password_not_available">Không lấy được văn bản trường mật khẩu</string>
-    <string name="sandfly_keyboard_password_not_read">Không đọc trong trường mật khẩu</string>
+    <string name="karsa_keyboard_password_character"><xliff:g id="position" example="2">%1$d</xliff:g> <xliff:g id="character" example="capital B">%2$s</xliff:g></string>
+    <string name="karsa_keyboard_not_password_field">Không phải trường mật khẩu</string>
+    <string name="karsa_keyboard_password_not_available">Không lấy được văn bản trường mật khẩu</string>
+    <string name="karsa_keyboard_password_not_read">Không đọc trong trường mật khẩu</string>
     <string name="title_pref_voice_profile_play_sample">Phát mẫu</string>
     <string name="voice_profile_sample_text">Đây là mẫu của hồ sơ giọng nói này.</string>
     <string name="voice_profile_sample_failed">Không phát được mẫu</string>
@@ -2809,8 +2814,8 @@
     <string name="shortcut_title_app_tiles">Ô của ứng dụng</string>
     <string name="shortcut_title_system_tiles">Ô hệ thống</string>
     <string name="app_shortcut_needs_shizuku">Lối tắt ứng dụng cần Shizuku được khởi động qua adb hoặc gỡ lỗi không dây</string>
-    <string name="deprecated_api_title"><xliff:g id="app" example="Example Game">%1$s</xliff:g> sử dụng tên API SandFly không còn dùng nữa</string>
-    <string name="deprecated_api_replace">Thay <xliff:g id="deprecated_name" example="fyi.quin.backtalk.action.SPEAK">%1$s</xliff:g> bằng <xliff:g id="name" example="io.github.aaron_gh.sandfly.action.SPEAK">%2$s</xliff:g>.</string>
+    <string name="deprecated_api_title"><xliff:g id="app" example="Example Game">%1$s</xliff:g> sử dụng tên API Karsa không còn dùng nữa</string>
+    <string name="deprecated_api_replace">Thay <xliff:g id="deprecated_name" example="fyi.quin.backtalk.action.SPEAK">%1$s</xliff:g> bằng <xliff:g id="name" example="io.github.starkrush123.karsa.action.SPEAK">%2$s</xliff:g>.</string>
   <string name="value_focus_delay_500ms">0,5 giây</string>
   <string name="value_focus_delay_750ms">0,75 giây</string>
   <string name="value_focus_delay_1000ms">1 giây</string>
@@ -2826,25 +2831,25 @@
     <string name="speak_position_text_paragraph">Ký tự <xliff:g id="character" example="120">%1$d</xliff:g> trên <xliff:g id="length" example="800">%2$d</xliff:g>, đoạn <xliff:g id="paragraph" example="2">%3$d</xliff:g> trên <xliff:g id="paragraphs" example="5">%4$d</xliff:g>, <xliff:g id="percent" example="15">%5$d</xliff:g>%%</string>
     <string name="speak_position_scroll">Vị trí cuộn <xliff:g id="percent" example="40">%1$d</xliff:g>%%</string>
     <string name="shortcut_new_line">Dòng mới</string>
-    <string name="title_pref_sandfly_keyboard_autocorrect">Tự động sửa</string>
-    <string name="title_pref_sandfly_keyboard_suggestions">Gợi ý từ</string>
-    <string name="title_pref_sandfly_keyboard_suggestion_pause">Đọc gợi ý</string>
-    <string name="value_sandfly_keyboard_suggestion_pause_off">Tắt</string>
-    <string name="value_sandfly_keyboard_suggestion_pause_immediately">Ngay lập tức</string>
-    <string name="title_pref_sandfly_keyboard_enter_types_suggestion">Enter nhập gợi ý đã đọc</string>
-    <string name="sandfly_keyboard_pending_correction"><xliff:g id="word" example="receive">%1$s</xliff:g>, sửa lỗi</string>
-    <string name="title_pref_sandfly_keyboard_word_language">Ngôn ngữ danh sách từ</string>
+    <string name="title_pref_karsa_keyboard_autocorrect">Tự động sửa</string>
+    <string name="title_pref_karsa_keyboard_suggestions">Gợi ý từ</string>
+    <string name="title_pref_karsa_keyboard_suggestion_pause">Đọc gợi ý</string>
+    <string name="value_karsa_keyboard_suggestion_pause_off">Tắt</string>
+    <string name="value_karsa_keyboard_suggestion_pause_immediately">Ngay lập tức</string>
+    <string name="title_pref_karsa_keyboard_enter_types_suggestion">Enter nhập gợi ý đã đọc</string>
+    <string name="karsa_keyboard_pending_correction"><xliff:g id="word" example="receive">%1$s</xliff:g>, sửa lỗi</string>
+    <string name="title_pref_karsa_keyboard_word_language">Ngôn ngữ danh sách từ</string>
     <string name="value_word_language_system">Ngôn ngữ hệ thống</string>
-    <string name="title_pref_sandfly_keyboard_delete_learned_words">Xoá các từ đã học</string>
-    <string name="sandfly_keyboard_learned_words_deleted">Đã xoá các từ đã học</string>
+    <string name="title_pref_karsa_keyboard_delete_learned_words">Xoá các từ đã học</string>
+    <string name="karsa_keyboard_learned_words_deleted">Đã xoá các từ đã học</string>
     <string name="shortcut_next_word_suggestion">Gợi ý từ tiếp theo</string>
     <string name="shortcut_previous_word_suggestion">Gợi ý từ trước</string>
     <string name="shortcut_type_word_suggestion">Nhập gợi ý từ</string>
-    <string name="sandfly_keyboard_no_suggestions">Không có gợi ý</string>
-    <string name="sandfly_keyboard_suggestions_off">Gợi ý từ đang tắt</string>
-    <string name="sandfly_keyboard_no_word_list">Không có danh sách từ cho ngôn ngữ này</string>
-    <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, đã sửa</string>
-    <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, đã hoàn tác việc sửa</string>
+    <string name="karsa_keyboard_no_suggestions">Không có gợi ý</string>
+    <string name="karsa_keyboard_suggestions_off">Gợi ý từ đang tắt</string>
+    <string name="karsa_keyboard_no_word_list">Không có danh sách từ cho ngôn ngữ này</string>
+    <string name="karsa_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, đã sửa</string>
+    <string name="karsa_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, đã hoàn tác việc sửa</string>
     <string name="word_suggestions_hint">Vuốt lên hoặc xuống để chọn, sau đó nhấn đúp để nhập</string>
     <string name="title_pref_cyrillic_text_recognition">Nhận dạng văn bản chữ Kirin</string>
     <string name="cyrillic_text_model_missing">Chưa có mô hình nhận dạng văn bản cho <xliff:g id="language" example="Russian">%1$s</xliff:g>. Hãy tải xuống trong Mô tả hình ảnh và màn hình, Nhận dạng văn bản chữ Kirin.</string>

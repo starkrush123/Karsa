@@ -40,12 +40,12 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
  * The apps that can provide a braille display, and which of them the user has allowed. An app can
- * only ask to be one; SandFly uses it once the user allows it in SandFly, not before.
+ * only ask to be one; Karsa uses it once the user allows it in Karsa, not before.
  */
 public final class ExternalDisplayApps {
   /** The action of a display app's service. */
   public static final String ACTION_BRAILLE_DISPLAY =
-      "io.github.aaron_gh.sandfly.action.BRAILLE_DISPLAY";
+      "io.github.starkrush123.karsa.action.BRAILLE_DISPLAY";
 
   /**
    * The deprecated action from Backtalk, whose service returns the deprecated interface. See
@@ -63,7 +63,7 @@ public final class ExternalDisplayApps {
     return context.getPackageName() + ".permission.BRAILLE_DISPLAY";
   }
 
-  /** The permission a display app's service requires, which only SandFly holds. */
+  /** The permission a display app's service requires, which only Karsa holds. */
   private static String permissionBindBrailleDisplay(Context context) {
     return context.getPackageName() + ".permission.BIND_BRAILLE_DISPLAY";
   }
@@ -209,7 +209,7 @@ public final class ExternalDisplayApps {
 
   /**
    * The display services of installed apps that can be displays, by package: the service must be one
-   * that only SandFly can bind, as an accessibility service must be one that only Android can bind,
+   * that only Karsa can bind, as an accessibility service must be one that only Android can bind,
    * and the app must hold the permission. A service with {@link #ACTION_BRAILLE_DISPLAY} comes before
    * one with only {@link #LEGACY_ACTION_BRAILLE_DISPLAY}. Whether the user allowed them isn't
    * checked here.

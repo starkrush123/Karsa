@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_gesture_layout">Układ gestów</string>
-    <string name="gesture_layout_sandfly">Gesty SandFly</string>
+    <string name="gesture_layout_karsa">Gesty Karsa</string>
     <string name="gesture_layout_voiceover">Gesty VoiceOver</string>
     <string name="gesture_layout_dialog_title">Wybierz gesty</string>
-    <string name="title_pref_handle_two_finger_swipes">Obsługuj przesunięcia dwoma palcami w SandFly</string>
+    <string name="title_pref_handle_two_finger_swipes">Obsługuj przesunięcia dwoma palcami w Karsa</string>
     <string name="title_pref_shortcut_4finger_1tap_top">Kliknij 4 palcami w górnej połowie</string>
     <string name="title_pref_shortcut_4finger_1tap_bottom">Kliknij 4 palcami w dolnej połowie</string>
     <string name="shortcut_speak_position">Odczytaj pozycję</string>

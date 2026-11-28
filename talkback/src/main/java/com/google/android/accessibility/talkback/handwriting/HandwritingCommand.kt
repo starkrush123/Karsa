@@ -105,7 +105,7 @@ class HandwritingCommand(
     )
   }
 
-  /** Closes the writing surface without any feedback, such as when SandFly stops. */
+  /** Closes the writing surface without any feedback, such as when Karsa stops. */
   fun dismiss() {
     handler.removeCallbacks(recognizeNow)
     handler.removeCallbacks(closeIdle)

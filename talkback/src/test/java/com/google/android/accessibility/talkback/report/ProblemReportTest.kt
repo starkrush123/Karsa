@@ -30,7 +30,7 @@ class ProblemReportTest {
       description = "It skips.\n",
       steps = "1. Open\n2. Swipe",
       email = "",
-      version = "SandFly 0.1.2, build 790",
+      version = "Karsa 0.1.2, build 790",
       device = listOf("Android 16 (API 36)"),
       log = null,
     )

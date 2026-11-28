@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Thepha <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g>. Beka iminwe ndawonye futhi uyiphakamise ndawonye, ngokushesha, ngaphandle kokushelela.</string>
     <string name="gesture_trainer_how_taps_quick">Gcina ukuthepha kusheshayo futhi kusendaweni efanayo: ukuthepha okulandelayo kumele kufike kungakapheli ama-ms angu-<xliff:g id="gap">%1$d</xliff:g> ngemva kokwedlule.</string>
     <string name="gesture_trainer_how_hold">Thinta isikrini <xliff:g id="fingers">%1$s</xliff:g> ngesikhathi esisodwa futhi uhlale uthule, ngaphandle kokushelela, okungenani ama-ms angu-<xliff:g id="hold">%2$d</xliff:g>.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Uma kungekho omunye umyalo onikeziwe, lokhu kunyakaza kuvala i-SandFly. Kumqeqeshi, akuqalisi lutho.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Uma kungekho omunye umyalo onikeziwe, lokhu kunyakaza kuvala i-Karsa. Kumqeqeshi, akuqalisi lutho.</string>
     <string name="gesture_trainer_how_taps_hold">Thepha <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g>, futhi ekuthepheni kokugcina shiya iminwe esikrinini, ithule, okungenani ama-ms angu-<xliff:g id="hold">%3$d</xliff:g>.</string>
     <string name="gesture_trainer_how_three_finger_hand">Sebenzisa isithupha, umunwe wokukhomba nomunwe ophakathi.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Beka umunwe wokukhomba nomunwe ophakathi eduze komunye nomunye, bese isithupha nomunwe weringi kude ngamasentimitha ambalwa ohlangothini ngalunye. Bese uhlanganisa zonke izihloko zeminwe emine endaweni eyodwa.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Ukunyakazisa kulula. I-<xliff:g id="setting">%1$s</xliff:g> ephezulu ithola ukunyakazisa okulula, futhi ingathola ukuphatha ifoni njengokunyakazisa.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Ukuswayipha kwesibili kuqala sekwephuzile. I-<xliff:g id="setting">%1$s</xliff:g> ende ivumela ukuswayipha kwesibili kamuva, futhi ukuswayipha okukodwa bese kulinda isikhathi eside ngaphambi kokuqalisa.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> kuvuliwe.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> kuvaliwe: ukuswayipha ngeminwe emi-2 kuskrola i-app, futhi ukukhuhla nakho kuvamise ukuskrola. Uma isethingi ivuliwe, ukuswayipha ngeminwe emi-2 kuqalisa imiyalo ye-SandFly esikhundleni sokuskrola.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> kuvaliwe: ukuswayipha ngeminwe emi-2 kuskrola i-app, futhi ukukhuhla nakho kuvamise ukuskrola. Uma isethingi ivuliwe, ukuswayipha ngeminwe emi-2 kuqalisa imiyalo ye-Karsa esikhundleni sokuskrola.</string>
     <string name="gesture_trainer_measure_first_stroke">ukuswayipha kokuqala ama-ms angu-<xliff:g id="ms">%1$d</xliff:g></string>
     <string name="gesture_trainer_measure_second_stroke">ukuswayipha kwesibili ama-ms angu-<xliff:g id="ms">%1$d</xliff:g></string>
     <string name="gesture_trainer_measure_whole_gesture">ukunyakaza konke ama-ms angu-<xliff:g id="ms">%1$d</xliff:g></string>

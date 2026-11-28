@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <!-- Czech translations for user-visible SandFly strings added after the previous localization audit. -->
+    <!-- Czech translations for user-visible Karsa strings added after the previous localization audit. -->
 
     <!-- Script sources -->
     <string name="script_sources">Zdroje skriptů</string>
@@ -23,10 +23,10 @@
     <string name="title_clear_selection">Zrušit výběr</string>
 
     <!-- Permission for apps that provide braille displays -->
-    <string name="permission_braille_display_label">požádat o použití jako hmatový displej pro SandFly</string>
-    <string name="permission_braille_display_description">Umožní aplikaci požádat, aby mohla sloužit jako hmatový displej pro SandFly. Pokud ji v SandFly povolíte, může číst vše na obrazovce a ovládat zařízení. SandFly se vás nejprve zeptá.</string>
+    <string name="permission_braille_display_label">požádat o použití jako hmatový displej pro Karsa</string>
+    <string name="permission_braille_display_description">Umožní aplikaci požádat, aby mohla sloužit jako hmatový displej pro Karsa. Pokud ji v Karsa povolíte, může číst vše na obrazovce a ovládat zařízení. Karsa se vás nejprve zeptá.</string>
 
     <!-- Battery optimization warning -->
-    <string name="battery_optimization_notification_title">Optimalizace baterie může SandFly zastavit</string>
-    <string name="battery_optimization_notification_text">V tomto telefonu může spořič baterie po vypnutí obrazovky SandFly zastavit, takže přestane mluvit, dokud nebude znovu spuštěn. Klepnutím otevřete optimalizaci baterie, zvolte Všechny aplikace, najděte SandFly a vyberte Neoptimalizovat.</string>
+    <string name="battery_optimization_notification_title">Optimalizace baterie může Karsa zastavit</string>
+    <string name="battery_optimization_notification_text">V tomto telefonu může spořič baterie po vypnutí obrazovky Karsa zastavit, takže přestane mluvit, dokud nebude znovu spuštěn. Klepnutím otevřete optimalizaci baterie, zvolte Všechny aplikace, najděte Karsa a vyberte Neoptimalizovat.</string>
 </resources>

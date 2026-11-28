@@ -46,7 +46,7 @@ object GuideMarkdown {
   }
 
   /** Where links to files of the repository that the guide doesn't include go. */
-  const val REPOSITORY_DOCS = "https://github.com/aaron-gh/SandFly/blob/master/docs/"
+  const val REPOSITORY_DOCS = "https://github.com/starkrush123/Karsa/blob/master/docs/"
 
   private val HEADING = Regex("""^(#{1,6})\s+(.*?)\s*$""")
   private val HEADING_ID = Regex("""\s*\{#([A-Za-z0-9_-]+)\}$""")

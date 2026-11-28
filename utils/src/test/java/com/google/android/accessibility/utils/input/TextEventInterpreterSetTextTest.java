@@ -37,7 +37,7 @@ import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 
 /**
- * Cursor events from SandFly setting a field's text, as typing by voice does: a TextView places
+ * Cursor events from Karsa setting a field's text, as typing by voice does: a TextView places
  * the cursor at the start and then at the end of the new text, which would otherwise be read as a
  * cursor move over the whole text.
  */

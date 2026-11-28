@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">लाइन का अंत रिव्यू करें</string>
     <string name="keycombo_menu_review_click">रिव्यू कर्सर पर क्लिक करें</string>
     <string name="keycombo_menu_review_long_click">रिव्यू कर्सर पर देर तक क्लिक करके रखें</string>
-    <string name="keycombo_menu_review_move_to_focus">रिव्यू कर्सर को SandFly फ़ोकस पर ले जाएं</string>
-    <string name="keycombo_menu_focus_review_cursor">SandFly फ़ोकस को रिव्यू कर्सर पर ले जाएं</string>
+    <string name="keycombo_menu_review_move_to_focus">रिव्यू कर्सर को Karsa फ़ोकस पर ले जाएं</string>
+    <string name="keycombo_menu_focus_review_cursor">Karsa फ़ोकस को रिव्यू कर्सर पर ले जाएं</string>
     <string name="keycombo_menu_review_cursor_on">रिव्यू कर्सर चालू करें</string>
     <string name="keycombo_menu_review_cursor_off">रिव्यू कर्सर बंद करें</string>
     <string name="keycombo_menu_recognize_screen_text">स्क्रीन पर मौजूद टेक्स्ट पहचानें</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">कोई अगला ऑब्जेक्ट नहीं है</string>
     <string name="object_navigation_no_previous">कोई पिछला ऑब्जेक्ट नहीं है</string>
     <string name="no_focusable_item">फ़ोकस किया जा सकने वाला कोई आइटम नहीं है</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">SandFly बटन के बिना दबाई गई कुंजियां इस ऐप को भेजें</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Karsa बटन के बिना दबाई गई कुंजियां इस ऐप को भेजें</string>
     <string name="pass_keys_to_app_on">कुंजियां %1$s को भेजी जा रही हैं</string>
     <string name="pass_keys_to_app_off">कुंजियां %1$s को नहीं भेजी जा रही हैं</string>
     <plurals name="object_navigation_group">
         <item quantity="one">ग्रुप, %d आइटम</item>
         <item quantity="other">ग्रुप, %d आइटम</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">SandFly कीबोर्ड इनपुट चालू या बंद करें</string>
-    <string name="keyboard_input_off">SandFly कीबोर्ड इनपुट बंद है</string>
-    <string name="keyboard_input_on">SandFly कीबोर्ड इनपुट चालू है</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Karsa कीबोर्ड इनपुट चालू या बंद करें</string>
+    <string name="keyboard_input_off">Karsa कीबोर्ड इनपुट बंद है</string>
+    <string name="keyboard_input_on">Karsa कीबोर्ड इनपुट चालू है</string>
 </resources>

@@ -517,9 +517,9 @@ public class FocusManagerInternal {
   }
 
   /**
-   * Notes a Back that an app runs itself, such as SandFly's settings showing the screen before,
-   * unless a Back that SandFly ran or saw still waits for its list: that Back is the same one.
-   * Backs from the navigation bar or the system Back gesture don't reach SandFly otherwise.
+   * Notes a Back that an app runs itself, such as Karsa's settings showing the screen before,
+   * unless a Back that Karsa ran or saw still waits for its list: that Back is the same one.
+   * Backs from the navigation bar or the system Back gesture don't reach Karsa otherwise.
    */
   void onBackInApp() {
     if (history.isBackPending(SystemClock.uptimeMillis())) {
@@ -618,7 +618,7 @@ public class FocusManagerInternal {
             .setTarget(node));
   }
 
-  /** Whether focus from {@code sourceAction} was placed by SandFly, not moved by the user. */
+  /** Whether focus from {@code sourceAction} was placed by Karsa, not moved by the user. */
   private static boolean isPlacedAutomatically(int sourceAction) {
     return sourceAction == FocusActionInfo.SCREEN_STATE_CHANGE
         || sourceAction == FocusActionInfo.ENSURE_ON_SCREEN

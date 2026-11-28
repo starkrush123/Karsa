@@ -21,14 +21,14 @@
     <string name="command_replace_gesture"><xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g> führt „<xliff:g id="old_command" example="Read from top">%2$s</xliff:g>“ aus. Stattdessen für „<xliff:g id="new_command" example="Describe image">%3$s</xliff:g>“ verwenden?</string>
     <string name="commands_category_activation">Aktivieren</string>
     <string name="commands_category_media">Medien und Lautstärke</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">Scrollen</string>
     <string name="commands_category_speech">Sprachausgabe</string>
     <string name="commands_category_tables">Tabellen</string>
     <string name="commands_category_web">Web</string>
     <string name="item_list_current">Aktuell</string>
     <string name="item_list_not_in_reading_controls">Nicht in den Vorleseoptionen</string>
-    <string name="item_list_not_in_sandfly_menu">Nicht im SandFly-Menü</string>
+    <string name="item_list_not_in_karsa_menu">Nicht im Karsa-Menü</string>
     <string name="item_list_options">Optionen</string>
     <string name="sounds_category_sounds">Töne</string>
     <string name="sounds_category_vibration">Vibration</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm"><xliff:g id="name" example="AI">%1$s</xliff:g> und alles darin löschen?</string>
     <string name="menu_moved">Verschoben nach <xliff:g id="place" example="AI">%1$s</xliff:g></string>
     <string name="menu_reset">Auf Standard zurücksetzen</string>
-    <string name="menu_reset_confirm">SandFly-Menü auf die Standardelemente und -reihenfolge zurücksetzen?</string>
+    <string name="menu_reset_confirm">Karsa-Menü auf die Standardelemente und -reihenfolge zurücksetzen?</string>
     <string name="menu_assign">Gesten und Tastenkombination</string>
     <string name="shortcut_app_gestures_for_app">Touch-Gesten für diese App</string>
     <string name="title_pref_shizuku_root_screen">Shizuku und Root</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">Führe die Geste aus.</string>
     <string name="command_gesture_not_assignable"><xliff:g id="gesture" example="Pinch">%1$s</xliff:g> kann nicht zugewiesen werden</string>
     <string name="command_run">Befehl ausführen</string>
-    <string name="command_add_to_sandfly_menu">Zum SandFly-Menü hinzufügen</string>
-    <string name="command_remove_from_sandfly_menu">Aus dem SandFly-Menü entfernen</string>
-    <string name="command_added_to_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> zum SandFly-Menü hinzugefügt</string>
-    <string name="command_removed_from_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> aus dem SandFly-Menü entfernt</string>
+    <string name="command_add_to_karsa_menu">Zum Karsa-Menü hinzufügen</string>
+    <string name="command_remove_from_karsa_menu">Aus dem Karsa-Menü entfernen</string>
+    <string name="command_added_to_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> zum Karsa-Menü hinzugefügt</string>
+    <string name="command_removed_from_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> aus dem Karsa-Menü entfernt</string>
     <string name="commands_search_hint">Befehle suchen</string>
     <plurals name="commands_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> Befehl</item>

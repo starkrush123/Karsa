@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> товшино уу. Хуруунуудаа хамт тавьж, хамт, хурдан, шудралгүйгээр өргөнө үү.</string>
     <string name="gesture_trainer_how_taps_quick">Товшилтуудыг хурдан, нэг цэгт хийнэ үү: дараагийн товшилт өмнөхөөсөө хойш <xliff:g id="gap">%1$d</xliff:g> ms дотор байх ёстой.</string>
     <string name="gesture_trainer_how_hold">Дэлгэцэд <xliff:g id="fingers">%1$s</xliff:g> нэгэн зэрэг хүрч, шудралгүйгээр хамгийн багадаа <xliff:g id="hold">%2$d</xliff:g> ms хөдөлгөөнгүй барина уу.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Өөр тушаал оноогоогүй бол энэ зангаа SandFly-г унтраана. Дасгалжуулагчид юу ч ажиллуулахгүй.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Өөр тушаал оноогоогүй бол энэ зангаа Karsa-г унтраана. Дасгалжуулагчид юу ч ажиллуулахгүй.</string>
     <string name="gesture_trainer_how_taps_hold"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> товшоод, сүүлийн товшилтод хуруунуудаа дэлгэцэн дээр хамгийн багадаа <xliff:g id="hold">%3$d</xliff:g> ms хөдөлгөөнгүй үлдээнэ үү.</string>
     <string name="gesture_trainer_how_three_finger_hand">Эрхий, долоовор, дунд хуруугаа ашиглана уу.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Долоовор, дунд хуруугаа зэрэгцүүлж, эрхий болон ядам хуруугаа хоёр талд нь хэдэн сантиметрийн зайтай тавина уу. Дараа нь дөрвөн хурууны үзүүрийг нэг цэгт нийлүүлнэ үү.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Сэгсрэлт сул байна. <xliff:g id="setting">%1$s</xliff:g>-г өндөрсгөвөл илүү сул сэгсрэлтийг илрүүлэх бөгөөд утсаа авч явахыг сэгсрэлт гэж илрүүлж болзошгүй.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Хоёр дахь шудралт хожуу эхэлж байна. <xliff:g id="setting">%1$s</xliff:g>-г уртасгавал хоёр дахь шудралтыг илүү хожуу хийхийг зөвшөөрөх бөгөөд ганц шудралт ажиллахаасаа өмнө илүү удаан хүлээнэ.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> асаалттай байна.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> унтраалттай: 2 хуруугаар шудрахад апп гүйлгэгдэх бөгөөд нааш цааш шудралт ч ихэвчлэн гүйлгэнэ. Тохиргоо асаалттай үед 2 хуруугаар шудрахад гүйлгэхийн оронд SandFly-н тушаал ажиллана.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> унтраалттай: 2 хуруугаар шудрахад апп гүйлгэгдэх бөгөөд нааш цааш шудралт ч ихэвчлэн гүйлгэнэ. Тохиргоо асаалттай үед 2 хуруугаар шудрахад гүйлгэхийн оронд Karsa-н тушаал ажиллана.</string>
     <string name="gesture_trainer_measure_first_stroke">эхний шудралт <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">хоёр дахь шудралт <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">бүх зангаа <xliff:g id="ms">%1$d</xliff:g> ms</string>

@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps"><xliff:g id="fingers">%2$s</xliff:g> ഉപയോഗിച്ച് <xliff:g id="taps">%1$s</xliff:g> ടാപ്പ് ചെയ്യുക. വിരലുകൾ ഒരുമിച്ച് വയ്ക്കുകയും ഒരുമിച്ച് ഉയർത്തുകയും ചെയ്യുക, വേഗത്തിൽ, നീക്കാതെ.</string>
     <string name="gesture_trainer_how_taps_quick">ടാപ്പുകൾ വേഗത്തിലും ഒരേ സ്ഥലത്തും ചെയ്യുക: അടുത്ത ടാപ്പ് മുമ്പത്തേതിന് ശേഷം <xliff:g id="gap">%1$d</xliff:g> ms-നുള്ളിൽ വരണം.</string>
     <string name="gesture_trainer_how_hold"><xliff:g id="fingers">%1$s</xliff:g> ഉപയോഗിച്ച് ഒരേ സമയം സ്ക്രീനിൽ സ്‌പർശിച്ച്, നീക്കാതെ, കുറഞ്ഞത് <xliff:g id="hold">%2$d</xliff:g> ms അനങ്ങാതെ വയ്ക്കുക.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">മറ്റൊരു കമാൻഡും നൽകിയിട്ടില്ലെങ്കിൽ, ഈ ജെസ്‌ച്ചർ SandFly ഓഫാക്കുന്നു. പരിശീലനത്തിൽ ഇത് ഒന്നും പ്രവർത്തിപ്പിക്കില്ല.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">മറ്റൊരു കമാൻഡും നൽകിയിട്ടില്ലെങ്കിൽ, ഈ ജെസ്‌ച്ചർ Karsa ഓഫാക്കുന്നു. പരിശീലനത്തിൽ ഇത് ഒന്നും പ്രവർത്തിപ്പിക്കില്ല.</string>
     <string name="gesture_trainer_how_taps_hold"><xliff:g id="fingers">%2$s</xliff:g> ഉപയോഗിച്ച് <xliff:g id="taps">%1$s</xliff:g> ടാപ്പ് ചെയ്യുക, അവസാന ടാപ്പിൽ വിരലുകൾ കുറഞ്ഞത് <xliff:g id="hold">%3$d</xliff:g> ms സ്ക്രീനിൽ അനങ്ങാതെ വയ്ക്കുക.</string>
     <string name="gesture_trainer_how_three_finger_hand">തള്ളവിരൽ, ചൂണ്ടുവിരൽ, നടുവിരൽ എന്നിവ ഉപയോഗിക്കുക.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">ചൂണ്ടുവിരലും നടുവിരലും അടുത്തടുത്ത് വയ്ക്കുക, തള്ളവിരലും മോതിരവിരലും ഇരുവശത്തും കുറച്ച് സെന്റിമീറ്റർ അകലെ വയ്ക്കുക. തുടർന്ന് നാല് വിരൽത്തുമ്പുകളും ഒരു ബിന്ദുവിലേക്ക് ഒരുമിച്ച് കൊണ്ടുവരിക.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">കുലുക്കലുകൾ നേരിയതാണ്. “<xliff:g id="setting">%1$s</xliff:g>” കൂട്ടിയാൽ കൂടുതൽ നേരിയ കുലുക്കലുകൾ കണ്ടെത്തും, ഫോൺ കൊണ്ടുനടക്കുന്നതിനെ കുലുക്കലായി കണ്ടെത്തിയേക്കാം.</string>
     <string name="gesture_trainer_advice_two_stroke_time">രണ്ടാമത്തെ സ്വൈപ്പ് വൈകിയാണ് തുടങ്ങുന്നത്. “<xliff:g id="setting">%1$s</xliff:g>” കൂട്ടിയാൽ വൈകിയുള്ള രണ്ടാമത്തെ സ്വൈപ്പ് അനുവദിക്കും, അപ്പോൾ ഒറ്റ സ്വൈപ്പ് പ്രവർത്തിക്കുന്നതിന് മുമ്പ് കൂടുതൽ നേരം കാത്തിരിക്കും.</string>
     <string name="gesture_trainer_scrub_two_finger_on">“<xliff:g id="setting">%1$s</xliff:g>” ഓണാണ്.</string>
-    <string name="gesture_trainer_scrub_two_finger_off">“<xliff:g id="setting">%1$s</xliff:g>” ഓഫാണ്: 2 വിരൽ സ്വൈപ്പുകൾ ആപ്പ് സ്ക്രോൾ ചെയ്യുന്നു, സ്‌ക്രബും മിക്കവാറും സ്ക്രോൾ ചെയ്യുന്നു. ക്രമീകരണം ഓണാക്കിയാൽ, 2 വിരൽ സ്വൈപ്പുകൾ സ്ക്രോൾ ചെയ്യുന്നതിന് പകരം SandFly കമാൻഡുകൾ പ്രവർത്തിപ്പിക്കും.</string>
+    <string name="gesture_trainer_scrub_two_finger_off">“<xliff:g id="setting">%1$s</xliff:g>” ഓഫാണ്: 2 വിരൽ സ്വൈപ്പുകൾ ആപ്പ് സ്ക്രോൾ ചെയ്യുന്നു, സ്‌ക്രബും മിക്കവാറും സ്ക്രോൾ ചെയ്യുന്നു. ക്രമീകരണം ഓണാക്കിയാൽ, 2 വിരൽ സ്വൈപ്പുകൾ സ്ക്രോൾ ചെയ്യുന്നതിന് പകരം Karsa കമാൻഡുകൾ പ്രവർത്തിപ്പിക്കും.</string>
     <string name="gesture_trainer_measure_first_stroke">ആദ്യ സ്വൈപ്പ് <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">രണ്ടാമത്തെ സ്വൈപ്പ് <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">മുഴുവൻ ജെസ്‌ച്ചർ <xliff:g id="ms">%1$d</xliff:g> ms</string>

@@ -6,17 +6,17 @@
     <string name="item_file_keymaps">Sleutelkaarte</string>
     <string name="item_file_exported">Uitgevoer</string>
     <string name="item_file_export_failed">Kon nie uitvoer nie</string>
-    <string name="item_file_not_read">Hierdie lêer is nie ’n SandFly-itemlêer nie, of kon nie gelees word nie</string>
+    <string name="item_file_not_read">Hierdie lêer is nie ’n Karsa-itemlêer nie, of kon nie gelees word nie</string>
     <string name="item_file_settings_file">Dit is ’n instellingslêer. Voer dit in met Rugsteun en teruglaai &gt; Voer instellings in</string>
-    <string name="item_file_newer">Hierdie lêer is van ’n nuwer weergawe van SandFly</string>
+    <string name="item_file_newer">Hierdie lêer is van ’n nuwer weergawe van Karsa</string>
     <string name="item_file_nothing_imported">Niks ingevoer nie</string>
     <string name="item_file_imported"><xliff:g id="items" example="2 macros, 1 gesture profile">%1$s</xliff:g> ingevoer</string>
     <string name="item_file_left_out">Weggelaat:</string>
     <string name="item_file_problem_not_read"><xliff:g id="kind" example="Macros">%1$s</xliff:g>, item <xliff:g id="number" example="3">%2$d</xliff:g>: nie gelees nie</string>
     <string name="item_file_problem_command"><xliff:g id="item" example="Open mail">%1$s</xliff:g>: onbekende opdrag <xliff:g id="command" example="READ_ALL">%2$s</xliff:g></string>
     <string name="item_file_problem_gesture"><xliff:g id="item" example="Reading">%1$s</xliff:g>: onbekende gebaar <xliff:g id="gesture" example="pref_shortcut_spin">%2$s</xliff:g></string>
-    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: sleutels nie verstaan nie: <xliff:g id="keys" example="SandFly+Foo">%2$s</xliff:g></string>
-    <string name="item_file_problem_keys_taken"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: sleutels reeds in gebruik: <xliff:g id="keys" example="SandFly+H">%2$s</xliff:g></string>
+    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: sleutels nie verstaan nie: <xliff:g id="keys" example="Karsa+Foo">%2$s</xliff:g></string>
+    <string name="item_file_problem_keys_taken"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: sleutels reeds in gebruik: <xliff:g id="keys" example="Karsa+H">%2$s</xliff:g></string>
     <string name="item_file_problem_setting"><xliff:g id="item" example="Reading">%1$s</xliff:g>: instelling <xliff:g id="key" example="pref_vibration">%2$s</xliff:g> is onbekend, kan nie in ’n profiel wees nie, of het ’n waarde van die verkeerde tipe</string>
     <string name="item_file_problem_regex"><xliff:g id="dictionary" example="Speech dictionary">%1$s</xliff:g>: gewone uitdrukking geweier: <xliff:g id="expression" example="(a+)+">%2$s</xliff:g></string>
     <string name="item_file_problem_limit"><xliff:g id="kind" example="Symbol dictionary">%1$s</xliff:g>: hoogstens <xliff:g id="number" example="500">%2$d</xliff:g> items</string>

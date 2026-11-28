@@ -20,7 +20,7 @@ import java.io.BufferedReader
 /**
  * The words of a language with their counts, in a trie held in arrays: each node is an index, with
  * its character, first child, next sibling and count. About 20 bytes a node, so that a list of
- * 80,000 words takes a few megabytes of SandFly's memory, not the tens a node object each would.
+ * 80,000 words takes a few megabytes of Karsa's memory, not the tens a node object each would.
  *
  * Words are kept in lowercase; a word listed with capitals, a name, keeps that form as its
  * [capitalForm]. Only the main thread uses a list once it is loaded.

@@ -210,12 +210,12 @@ class SettingsProfileStoreTest {
         """{"version": 1, "profiles": [{"id": "abc-1", "name": "Default"},
            {"id": "abc-2", "name": "Demo"}], "active": "abc-1"}"""
       )
-    File(directory, "abc-2.json").writeText("""{"format": "sandfly-settings", "files": {}}""")
+    File(directory, "abc-2.json").writeText("""{"format": "karsa-settings", "files": {}}""")
     val store = store()
     assertTrue(store.isLegacy())
     assertEquals("abc-1", store.legacyActive())
     assertNull(store.settings("abc-2"))
-    assertTrue(store.legacySettings("abc-2")!!.contains("sandfly-settings"))
+    assertTrue(store.legacySettings("abc-2")!!.contains("karsa-settings"))
 
     assertTrue(store.finishLegacy(mapOf("abc-2" to mapOf(rate to 80))))
     assertFalse(store.isLegacy())

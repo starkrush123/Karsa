@@ -6,7 +6,7 @@
     <string name="new_features_0_8_0_commands_title">명령 및 설정</string>
     <string name="new_features_0_8_0_speech_title">소리, 음성 및 인식</string>
     <string name="new_features_0_8_0_gesture_trainer_heading">동작 트레이너</string>
-    <string name="new_features_0_8_0_gesture_trainer">동작 트레이너는 SandFly가 사용하는 한계값과 비교하여 동작을 측정하고 변경할 설정을 알려 줍니다. 설정, 도움말 및 의견, 동작 트레이너로 이동하여 그룹을 선택하고 각 동작을 3번씩 수행하세요. Android 13 이상이 필요합니다.</string>
+    <string name="new_features_0_8_0_gesture_trainer">동작 트레이너는 Karsa가 사용하는 한계값과 비교하여 동작을 측정하고 변경할 설정을 알려 줍니다. 설정, 도움말 및 의견, 동작 트레이너로 이동하여 그룹을 선택하고 각 동작을 3번씩 수행하세요. Android 13 이상이 필요합니다.</string>
     <string name="new_features_0_8_0_taps_heading">세 번 탭 및 네 번 탭</string>
     <string name="new_features_0_8_0_taps">화면 어디에서나 한 손가락으로 탭합니다. 설정, 동작, 한 손가락으로 이동하세요. 기본적으로 지정된 명령이 없으며 Android 13 이상이 필요합니다.</string>
     <string name="new_features_0_8_0_hold_touch_heading">포커스된 항목에서 터치 유지</string>
@@ -14,15 +14,15 @@
     <string name="new_features_0_8_0_blackberry_heading">BlackBerry 모드</string>
     <string name="new_features_0_8_0_blackberry">BlackBerry 10 Screen Reader와 비슷한 동작, 키 및 소리입니다. 설정, 설정 프로필, BlackBerry 모드로 이동하거나 “BlackBerry 모드 켜기 또는 끄기” 명령을 사용하세요.</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">키보드 연습</string>
-    <string name="new_features_0_8_0_keyboard_practice">SandFly가 누른 각 키와 해당 키가 실행하는 명령을 실행하지 않고 읽습니다. 설정, 도움말 및 의견, 키보드 연습으로 이동하거나 VoiceOver 키맵에서 SandFly 키 + K를 누르세요. 중지하려면 키를 다시 누르거나 뒤로 또는 Esc 키를 누르세요.</string>
+    <string name="new_features_0_8_0_keyboard_practice">Karsa가 누른 각 키와 해당 키가 실행하는 명령을 실행하지 않고 읽습니다. 설정, 도움말 및 의견, 키보드 연습으로 이동하거나 VoiceOver 키맵에서 Karsa 키 + K를 누르세요. 중지하려면 키를 다시 누르거나 뒤로 또는 Esc 키를 누르세요.</string>
     <string name="new_features_0_8_0_suggestions_heading">자동 수정 및 단어 추천</string>
-    <string name="new_features_0_8_0_suggestions">SandFly 키보드는 철자가 틀린 단어를 수정하고 입력 중인 단어의 추천 단어를 표시할 수 있습니다. 위쪽 화살표와 아래쪽 화살표로 추천 단어 사이를 이동하고 Enter로 하나를 입력합니다. 설정, 입력, 물리적 키보드로 이동하세요. 두 기능 모두 기본적으로 꺼져 있습니다.</string>
+    <string name="new_features_0_8_0_suggestions">Karsa 키보드는 철자가 틀린 단어를 수정하고 입력 중인 단어의 추천 단어를 표시할 수 있습니다. 위쪽 화살표와 아래쪽 화살표로 추천 단어 사이를 이동하고 Enter로 하나를 입력합니다. 설정, 입력, 물리적 키보드로 이동하세요. 두 기능 모두 기본적으로 꺼져 있습니다.</string>
     <string name="new_features_0_8_0_password_heading">비밀번호 문자 읽기</string>
-    <string name="new_features_0_8_0_password">SandFly 키보드를 사용하면 SandFly가 비밀번호 필드에 입력한 문자를 읽습니다. 설정, 입력, 물리적 키보드, 비밀번호 문자 읽기로 이동하세요. 설정, 명령, 텍스트 수정에 있는 비밀번호 필드 철자 읽기는 필드의 철자를 읽습니다.</string>
+    <string name="new_features_0_8_0_password">Karsa 키보드를 사용하면 Karsa가 비밀번호 필드에 입력한 문자를 읽습니다. 설정, 입력, 물리적 키보드, 비밀번호 문자 읽기로 이동하세요. 설정, 명령, 텍스트 수정에 있는 비밀번호 필드 철자 읽기는 필드의 철자를 읽습니다.</string>
     <string name="new_features_0_8_0_send_key_heading">보내기 키</string>
     <string name="new_features_0_8_0_send_key">키보드 휴대전화에서 보내기 키는 메시지 앱의 보내기 버튼을 누릅니다.</string>
     <string name="new_features_0_8_0_browse_mode_heading">빠른 검색 및 탐색 모드</string>
-    <string name="new_features_0_8_0_browse_mode">탐색 모드에서 빠른 검색 키와 글자를 함께 누르면 그 글자로 시작하는 다음 항목으로 이동합니다. 설정, 단축키, 빠른 검색으로 이동하세요. 키보드 휴대전화 단일 키 키맵에는 탐색 모드가 있습니다. SandFly 키를 두 번 누르세요.</string>
+    <string name="new_features_0_8_0_browse_mode">탐색 모드에서 빠른 검색 키와 글자를 함께 누르면 그 글자로 시작하는 다음 항목으로 이동합니다. 설정, 단축키, 빠른 검색으로 이동하세요. 키보드 휴대전화 단일 키 키맵에는 탐색 모드가 있습니다. Karsa 키를 두 번 누르세요.</string>
     <string name="new_features_0_8_0_braille_heading">점자</string>
     <string name="new_features_0_8_0_braille">새 점자표: 인도네시아어 및 유니코드 점자. 설정, 점자, 점자 키보드, 언어, 언어 추가로 이동하세요. 보낸 후 키보드 열어 두기 및 이전 키보드로 돌아가기는 설정, 점자, 점자 키보드에 있습니다.</string>
     <string name="new_features_0_8_0_voice_editing_heading">음성 편집 시작</string>
@@ -38,7 +38,7 @@
     <string name="new_features_0_8_0_tiles_heading">앱 타일 및 시스템 타일</string>
     <string name="new_features_0_8_0_tiles">빠른 설정 타일을 활성화하는 명령 카테고리입니다. 설정, 명령으로 이동하세요.</string>
     <string name="new_features_0_8_0_search_commands_heading">명령 검색</string>
-    <string name="new_features_0_8_0_search_commands">설정, 명령 상단의 검색 입력란에 단어를 입력하면 일치하는 명령이 표시됩니다. 각 명령 화면에는 동작 수행, 명령 실행 및 SandFly 메뉴에 추가가 있습니다.</string>
+    <string name="new_features_0_8_0_search_commands">설정, 명령 상단의 검색 입력란에 단어를 입력하면 일치하는 명령이 표시됩니다. 각 명령 화면에는 동작 수행, 명령 실행 및 Karsa 메뉴에 추가가 있습니다.</string>
     <string name="new_features_0_8_0_help_heading">도움말</string>
     <string name="new_features_0_8_0_help">설정 화면의 앱 바에 있는 도움말은 사용 설명서에서 해당 화면에 관한 섹션을 엽니다.</string>
     <string name="new_features_0_8_0_script_code_heading">스크립트 코드</string>

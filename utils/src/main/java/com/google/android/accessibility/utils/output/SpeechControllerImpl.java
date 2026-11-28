@@ -123,14 +123,14 @@ public class SpeechControllerImpl implements SpeechController {
     speechFilter = filter;
   }
 
-  // SandFly: the speech dictionary, which says text the user chose differently.
+  // Karsa: the speech dictionary, which says text the user chose differently.
   private static volatile @Nullable SpeechFilter dictionaryFilter;
 
   public static void setDictionaryFilter(@Nullable SpeechFilter filter) {
     dictionaryFilter = filter;
   }
 
-  // SandFly: Read line breaks as spaces.
+  // Karsa: Read line breaks as spaces.
   private static volatile boolean lineBreaksAsSpaces;
 
   public static void setLineBreaksAsSpaces(boolean asSpaces) {
@@ -138,7 +138,7 @@ public class SpeechControllerImpl implements SpeechController {
   }
 
   /**
-   * SandFly: takes speech to change it before it is spoken, such as Automatic translation, which
+   * Karsa: takes speech to change it before it is spoken, such as Automatic translation, which
    * translates it. Called on the main thread for each utterance, in order.
    */
   public interface SpeechHold {
@@ -151,7 +151,7 @@ public class SpeechControllerImpl implements SpeechController {
   }
 
   /** Marks speech that a [SpeechHold] has released, so that it isn't held again. */
-  public static final String SPEECH_PARAM_RELEASED = "sandfly.released";
+  public static final String SPEECH_PARAM_RELEASED = "karsa.released";
 
   private static volatile @Nullable SpeechHold speechHold;
 
@@ -1680,7 +1680,7 @@ public class SpeechControllerImpl implements SpeechController {
     FeedbackItemFilter filter = new FeedbackItemFilter();
     if (SpeechController.hasQueueModeFlagSet(queueMode, QUEUE_MODE_BIT_INTERRUPT)) {
       filter.addFeedbackItemPredicate(new FeedbackItemInterruptiblePredicate());
-      // SandFly: notifications resist new speech, so that an app's own speech doesn't cut them
+      // Karsa: notifications resist new speech, so that an app's own speech doesn't cut them
       // off. Speech that follows a gesture or key the user made after a notification was handed
       // to speech does, as the user has moved on.
       if (RecentUserInput.isRecent()) {

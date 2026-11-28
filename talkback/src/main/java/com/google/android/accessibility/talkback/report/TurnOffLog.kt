@@ -30,7 +30,7 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * Keeps SandFly's log from when its screen reader was last turned off, so that a problem report sent
+ * Keeps Karsa's log from when its screen reader was last turned off, so that a problem report sent
  * after it can include it: on some phones, the log keeps only the last few minutes.
  */
 object TurnOffLog {

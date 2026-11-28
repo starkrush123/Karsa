@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Додирните <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g>. Спустите прсте заједно и подигните их заједно, брзо, без превлачења.</string>
     <string name="gesture_trainer_how_taps_quick">Додири треба да буду брзи и на истом месту: следећи додир мора да уследи у року од <xliff:g id="gap">%1$d</xliff:g> ms после претходног.</string>
     <string name="gesture_trainer_how_hold">Додирните екран <xliff:g id="fingers">%1$s</xliff:g> истовремено и држите прсте мирно, без превлачења, најмање <xliff:g id="hold">%2$d</xliff:g> ms.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Ако није додељена друга команда, овај покрет искључује SandFly. У тренеру не покреће ништа.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Ако није додељена друга команда, овај покрет искључује Karsa. У тренеру не покреће ништа.</string>
     <string name="gesture_trainer_how_taps_hold">Додирните <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g>, а при последњем додиру оставите прсте мирно на екрану најмање <xliff:g id="hold">%3$d</xliff:g> ms.</string>
     <string name="gesture_trainer_how_three_finger_hand">Користите палац, кажипрст и средњи прст.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Ставите кажипрст и средњи прст један поред другог, а палац и домали прст неколико центиметара даље, са сваке стране по један. Затим спојите сва четири врха прстију у једну тачку.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Протресања су слаба. Већа вредност за „<xliff:g id="setting">%1$s</xliff:g>“ открива слабија протресања, а може да открије и ношење телефона као протресање.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Друго превлачење почиње касно. Већа вредност за „<xliff:g id="setting">%1$s</xliff:g>“ дозвољава касније друго превлачење, а једно превлачење онда дуже чека пре покретања.</string>
     <string name="gesture_trainer_scrub_two_finger_on">„<xliff:g id="setting">%1$s</xliff:g>“ је укључено.</string>
-    <string name="gesture_trainer_scrub_two_finger_off">„<xliff:g id="setting">%1$s</xliff:g>“ је искључено: превлачења са два прста скролују апликацију, а и брзо превлачење напред-назад углавном скролује. Када је подешавање укључено, превлачења са два прста покрећу SandFly команде уместо скроловања.</string>
+    <string name="gesture_trainer_scrub_two_finger_off">„<xliff:g id="setting">%1$s</xliff:g>“ је искључено: превлачења са два прста скролују апликацију, а и брзо превлачење напред-назад углавном скролује. Када је подешавање укључено, превлачења са два прста покрећу Karsa команде уместо скроловања.</string>
     <string name="gesture_trainer_measure_first_stroke">прво превлачење <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">друго превлачење <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">цео покрет <xliff:g id="ms">%1$d</xliff:g> ms</string>

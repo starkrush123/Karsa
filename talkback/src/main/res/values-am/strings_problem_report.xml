@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">ችግሩን ለመድገም ደረጃዎች</string>
     <string name="title_pref_problem_report_email">ለምላሾች ኢሜይል</string>
     <string name="title_pref_problem_report_device">የመሣሪያ መረጃን ያካትቱ</string>
-    <string name="title_pref_problem_report_log">SandFly ሎግ ያካትቱ</string>
+    <string name="title_pref_problem_report_log">Karsa ሎግ ያካትቱ</string>
     <string name="summary_pref_problem_report_log">ከማያ ገጹ ጽሑፍ ሊይዝ ይችላል</string>
     <string name="title_pref_problem_report_send">ላክ</string>
     <string name="summary_pref_problem_report_sending">በመላክ ላይ</string>

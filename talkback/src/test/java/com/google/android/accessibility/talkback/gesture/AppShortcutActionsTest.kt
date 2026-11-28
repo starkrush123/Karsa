@@ -157,7 +157,7 @@ class AppShortcutActionsTest {
   }
 
   @Test
-  fun sanitizedRefusesSandFlysOwnActivities() {
+  fun sanitizedRefusesKarsasOwnActivities() {
     val own = context.packageName
     assertNull(AppShortcutActions.sanitized(Intent().setClassName(own, "$own.Settings"), own))
     assertNull(AppShortcutActions.sanitized(Intent(Intent.ACTION_VIEW).setPackage(own), own))
@@ -250,7 +250,7 @@ class AppShortcutActionsTest {
   }
 
   @Test
-  fun openRefusesSandFlysOwnActivities() {
+  fun openRefusesKarsasOwnActivities() {
     val own = ComponentName(context.packageName, "${context.packageName}.Settings")
     install(own, exported = false)
     add("own", "Settings", Intent().setComponent(own))

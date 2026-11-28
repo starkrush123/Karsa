@@ -34,7 +34,7 @@ import java.util.zip.ZipOutputStream
  * - settings.json: the settings, as [SettingsBackup.export] writes them.
  * - labels.json: custom labels, as Custom labels > Export writes them.
  * - settings-profiles.json: settings profiles, as an item file.
- * - wallpaper.png: the image of SandFly's wallpaper.
+ * - wallpaper.png: the image of Karsa's wallpaper.
  * - scripts/ID/PATH: the files of each installed script.
  * - sound-themes/ID.zip: each installed sound theme, as Export theme writes it.
  *

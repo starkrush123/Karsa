@@ -54,7 +54,7 @@ object MacroDeviceSteps : Macros.DeviceSteps {
           done(true, null)
         }
         Macros.DoKind.PRESS_KEYS -> {
-          if (!ShizukuShell.isAllowed()) return done(false, "Shizuku isn't running or doesn't allow SandFly")
+          if (!ShizukuShell.isAllowed()) return done(false, "Shizuku isn't running or doesn't allow Karsa")
           val codes = text.split(' ', ',').filter { it.isNotBlank() }.map { name ->
             val upper = name.trim().uppercase()
             val full = if (upper.startsWith("KEYCODE_")) upper else "KEYCODE_" + (ScriptTouch.KEY_ALIASES[upper] ?: upper)
@@ -102,6 +102,6 @@ object MacroDeviceSteps : Macros.DeviceSteps {
     }
   }
 
-  /** The owner of the messages of macros among SandFly's dialogs, which scripts own by their ids. */
+  /** The owner of the messages of macros among Karsa's dialogs, which scripts own by their ids. */
   private const val OWNER = "macro"
 }

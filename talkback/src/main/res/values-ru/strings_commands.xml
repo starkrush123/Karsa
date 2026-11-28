@@ -21,14 +21,14 @@
     <string name="command_replace_gesture">Жест «<xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g>» выполняет команду «<xliff:g id="old_command" example="Read from top">%2$s</xliff:g>». Использовать его для команды «<xliff:g id="new_command" example="Describe image">%3$s</xliff:g>»?</string>
     <string name="commands_category_activation">Активация</string>
     <string name="commands_category_media">Медиа и громкость</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">Прокрутка</string>
     <string name="commands_category_speech">Речь</string>
     <string name="commands_category_tables">Таблицы</string>
     <string name="commands_category_web">Веб</string>
     <string name="item_list_current">Текущие</string>
     <string name="item_list_not_in_reading_controls">Нет в управлении чтением</string>
-    <string name="item_list_not_in_sandfly_menu">Нет в меню SandFly</string>
+    <string name="item_list_not_in_karsa_menu">Нет в меню Karsa</string>
     <string name="item_list_options">Параметры</string>
     <string name="sounds_category_sounds">Звуки</string>
     <string name="sounds_category_vibration">Вибрация</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm">Удалить «<xliff:g id="name" example="AI">%1$s</xliff:g>» и всё, что в нём?</string>
     <string name="menu_moved">Перемещено в «<xliff:g id="place" example="AI">%1$s</xliff:g>»</string>
     <string name="menu_reset">Сбросить до настроек по умолчанию</string>
-    <string name="menu_reset_confirm">Сбросить меню SandFly до элементов и порядка по умолчанию?</string>
+    <string name="menu_reset_confirm">Сбросить меню Karsa до элементов и порядка по умолчанию?</string>
     <string name="menu_assign">Жесты и быстрая клавиша</string>
     <string name="shortcut_app_gestures_for_app">Жесты для этого приложения</string>
     <string name="title_pref_shizuku_root_screen">Shizuku и root</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">Выполните жест.</string>
     <string name="command_gesture_not_assignable">Нельзя назначить: <xliff:g id="gesture" example="Pinch">%1$s</xliff:g></string>
     <string name="command_run">Выполнить команду</string>
-    <string name="command_add_to_sandfly_menu">Добавить в меню SandFly</string>
-    <string name="command_remove_from_sandfly_menu">Удалить из меню SandFly</string>
-    <string name="command_added_to_sandfly_menu">Команда «<xliff:g id="command" example="Describe image">%1$s</xliff:g>» добавлена в меню SandFly</string>
-    <string name="command_removed_from_sandfly_menu">Команда «<xliff:g id="command" example="Describe image">%1$s</xliff:g>» удалена из меню SandFly</string>
+    <string name="command_add_to_karsa_menu">Добавить в меню Karsa</string>
+    <string name="command_remove_from_karsa_menu">Удалить из меню Karsa</string>
+    <string name="command_added_to_karsa_menu">Команда «<xliff:g id="command" example="Describe image">%1$s</xliff:g>» добавлена в меню Karsa</string>
+    <string name="command_removed_from_karsa_menu">Команда «<xliff:g id="command" example="Describe image">%1$s</xliff:g>» удалена из меню Karsa</string>
     <string name="commands_search_hint">Поиск команд</string>
     <plurals name="commands_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> команда</item>

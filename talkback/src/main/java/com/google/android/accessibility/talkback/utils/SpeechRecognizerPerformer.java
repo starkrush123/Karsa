@@ -17,7 +17,7 @@
 package com.google.android.accessibility.talkback.utils;
 
 import kotlin.Unit;
-import com.google.android.accessibility.talkback.dictation.SandflyDictation;
+import com.google.android.accessibility.talkback.dictation.KarsaDictation;
 import static android.speech.SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS;
 import static android.speech.SpeechRecognizer.ERROR_NO_MATCH;
 import static android.speech.SpeechRecognizer.ERROR_RECOGNIZER_BUSY;
@@ -91,12 +91,12 @@ public class SpeechRecognizerPerformer {
       };
   public @Nullable SpeechRecognizer speechRecognizer;
   private boolean isListening = false;
-  /** Whether SandFly's dictation is recording or recognizing for this performer. */
+  /** Whether Karsa's dictation is recording or recognizing for this performer. */
   private boolean dictating = false;
   /** Dictation is stopped after this long at least, if nothing stops it before. */
   private static final int MIN_DICTATION_MS = 60_000;
-  private final Runnable stopDictation = SandflyDictation::stop;
-  /** Whether SandFly's dictation corrects the text with AI when Correct dictation with AI is on. */
+  private final Runnable stopDictation = KarsaDictation::stop;
+  /** Whether Karsa's dictation corrects the text with AI when Correct dictation with AI is on. */
   private boolean correctsDictation = true;
   private boolean sessionActive = false;
   private final boolean partialResultFastFeedback;
@@ -300,7 +300,7 @@ public class SpeechRecognizerPerformer {
   }
 
   /**
-   * Sets whether SandFly's dictation corrects the text with AI when Correct dictation with AI is
+   * Sets whether Karsa's dictation corrects the text with AI when Correct dictation with AI is
    * on. Voice commands are matched word for word, so they aren't corrected.
    */
   public void setCorrectsDictation(boolean correctsDictation) {
@@ -360,7 +360,7 @@ public class SpeechRecognizerPerformer {
       LogUtils.e(TAG, "doListening:Speech listener's not set.");
       return;
     }
-    if (SandflyDictation.isAvailable()) {
+    if (KarsaDictation.isAvailable()) {
       listenWithDictation();
       return;
     }
@@ -393,7 +393,7 @@ public class SpeechRecognizerPerformer {
 
   public void stopListening() {
     if (dictating) {
-      SandflyDictation.stop();
+      KarsaDictation.stop();
       return;
     }
     sessionActive = false;
@@ -406,20 +406,20 @@ public class SpeechRecognizerPerformer {
   }
 
   /**
-   * Records with SandFly's dictation, which uses the engine and AI correction chosen in Dictation
+   * Records with Karsa's dictation, which uses the engine and AI correction chosen in Dictation
    * settings, until the speech pauses, listening is asked for again, [stopListening] is called, or
    * the time limit.
    */
   private void listenWithDictation() {
     if (dictating) {
-      SandflyDictation.stop();
+      KarsaDictation.stop();
       return;
     }
     dictating = true;
     speechRecognizerRequester.onFeedbackEvent(SpeechRecognizerRequester.EVENT_START_LISTENING);
     executeCommandDelayHandler.postDelayed(
         stopDictation, Math.max(maxRecognitionDelayMs, MIN_DICTATION_MS));
-    SandflyDictation.listen(
+    KarsaDictation.listen(
         correctsDictation,
         text -> {
           dictating = false;

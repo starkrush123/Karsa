@@ -107,7 +107,7 @@ import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.ErrorR
 import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.FinishReason;
 import com.google.android.accessibility.talkback.actor.gemini.GeminiOptInDialog;
 import com.google.android.accessibility.talkback.actor.gemini.ui.AiQuestionDialog;
-import com.google.android.accessibility.talkback.dictation.SandflyDictation;
+import com.google.android.accessibility.talkback.dictation.KarsaDictation;
 import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics;
 import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics.ImageCaptionLogKeys;
 import com.google.android.accessibility.talkback.dynamicfeature.DownloaderFactory;
@@ -1193,12 +1193,12 @@ public class ImageCaptioner extends Handler
 
   /**
    * Takes a screenshot of the screen, or of {@code node} when {@code wholeScreen} is false, and
-   * records a question about it with SandFly's dictation. The answer is spoken. While a question is
+   * records a question about it with Karsa's dictation. The answer is spoken. While a question is
    * recorded, this stops recording instead.
    */
   public boolean askAboutScreenshot(AccessibilityNodeInfoCompat node, boolean wholeScreen) {
-    if (SandflyDictation.isListening()) {
-      SandflyDictation.stop();
+    if (KarsaDictation.isListening()) {
+      KarsaDictation.stop();
       return true;
     }
     if (!canTakeScreenshot()) {
@@ -1272,7 +1272,7 @@ public class ImageCaptioner extends Handler
   }
 
   /**
-   * Records the question with SandFly's dictation, which stops after a pause in speech, and sends it
+   * Records the question with Karsa's dictation, which stops after a pause in speech, and sends it
    * with {@code imageBytes}. When recording can't start, other than for the microphone permission
    * or a dictation in progress, a text field for the question opens instead.
    */
@@ -1281,7 +1281,7 @@ public class ImageCaptioner extends Handler
     // The callback is called at once, with null, when recording can't start.
     boolean[] starting = {true};
     boolean started =
-        SandflyDictation.listen(
+        KarsaDictation.listen(
             text -> {
               if (starting[0]) {
                 return Unit.INSTANCE;
@@ -1299,7 +1299,7 @@ public class ImageCaptioner extends Handler
             });
     starting[0] = false;
     if (started
-        || SandflyDictation.isActive()
+        || KarsaDictation.isActive()
         || ContextCompat.checkSelfPermission(service, Manifest.permission.RECORD_AUDIO)
             != PackageManager.PERMISSION_GRANTED) {
       return;

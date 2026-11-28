@@ -262,7 +262,7 @@ public class VoiceProfileFragment extends TalkbackBaseFragment {
   }
 
   /**
-   * Says a sample sentence with this profile as it is set, in the profile's language where SandFly
+   * Says a sample sentence with this profile as it is set, in the profile's language where Karsa
    * has the sentence in it.
    */
   private void playSample() {

@@ -110,7 +110,7 @@ internal class RamblerLive(
     main.postDelayed(complete, if (waitForLast) FINISH_TIMEOUT_MS else SETTLE_MS)
   }
 
-  /** Ends the session without a result, as when SandFly turns off. */
+  /** Ends the session without a result, as when Karsa turns off. */
   fun cancel() {
     synchronized(lock) {
       failed = true

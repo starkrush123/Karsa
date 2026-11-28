@@ -25,18 +25,18 @@ import com.google.android.accessibility.talkback.R
  *
  * None is a letter or Space on its own, which typing needs: the most used
  * are presses of keys that typing leaves alone, as Key Mapper's are, and work anywhere, text fields
- * too. The SandFly key, Sym, pressed alone moves to the next item, with Shift to the previous one.
- * Enter activates the item SandFly focus moved to; after typing, it goes to the app, so it still
+ * too. The Karsa key, Sym, pressed alone moves to the next item, with Shift to the previous one.
+ * Enter activates the item Karsa focus moved to; after typing, it goes to the app, so it still
  * sends a message. Alt pressed twice plays or
  * pauses media and answers calls, and Alt + Shift held chooses the next reading control. The rest
- * are the SandFly key with a letter, which work anywhere as well: J chooses the previous reading
+ * are the Karsa key with a letter, which work anywhere as well: J chooses the previous reading
  * control, I and K move by it, T and B go to the top and bottom, as on BlackBerry.
  *
  * Arrow key navigation is on in this keymap, for the arrow keys that the Zinwa Q25 trackpad sends,
  * and a press of the trackpad is Enter.
  *
- * Written for Sym as the SandFly key; none uses Meta, so Right Alt and Meta can be the SandFly key
- * too, and Alt, where Alt + Shift held and Alt twice become the SandFly key's.
+ * Written for Sym as the Karsa key; none uses Meta, so Right Alt and Meta can be the Karsa key
+ * too, and Alt, where Alt + Shift held and Alt twice become the Karsa key's.
  */
 object KeyboardPhoneKeymap : KeymapDefaults() {
   public override val defaults: Map<Int, KeyCombo> =
@@ -57,104 +57,104 @@ object KeyboardPhoneKeymap : KeymapDefaults() {
         KeyCombo.modifierKeys(ALT or SHIFT, false).withPressType(KeyCombo.HELD_DOWN),
       )
 
-      // Moving, with the SandFly key.
-      put(R.string.keycombo_shortcut_global_scroll_backward_reading_menu, sandFly(NONE, KeyEvent.KEYCODE_J))
-      put(R.string.keycombo_shortcut_global_adjust_reading_setting_next, sandFly(NONE, KeyEvent.KEYCODE_K))
-      put(R.string.keycombo_shortcut_global_adjust_reading_settings_previous, sandFly(NONE, KeyEvent.KEYCODE_I))
-      put(R.string.keycombo_shortcut_navigate_first, sandFly(NONE, KeyEvent.KEYCODE_T))
-      put(R.string.keycombo_shortcut_navigate_last, sandFly(NONE, KeyEvent.KEYCODE_B))
-      sandFlyPair(
+      // Moving, with the Karsa key.
+      put(R.string.keycombo_shortcut_global_scroll_backward_reading_menu, karsa(NONE, KeyEvent.KEYCODE_J))
+      put(R.string.keycombo_shortcut_global_adjust_reading_setting_next, karsa(NONE, KeyEvent.KEYCODE_K))
+      put(R.string.keycombo_shortcut_global_adjust_reading_settings_previous, karsa(NONE, KeyEvent.KEYCODE_I))
+      put(R.string.keycombo_shortcut_navigate_first, karsa(NONE, KeyEvent.KEYCODE_T))
+      put(R.string.keycombo_shortcut_navigate_last, karsa(NONE, KeyEvent.KEYCODE_B))
+      karsaPair(
         R.string.keycombo_shortcut_navigate_next_heading,
         R.string.keycombo_shortcut_navigate_previous_heading,
         KeyEvent.KEYCODE_H,
       )
-      sandFlyPair(
+      karsaPair(
         R.string.keycombo_shortcut_navigate_next_link,
         R.string.keycombo_shortcut_navigate_previous_link,
         KeyEvent.KEYCODE_U,
       )
-      sandFlyPair(
+      karsaPair(
         R.string.keycombo_shortcut_navigate_next_control,
         R.string.keycombo_shortcut_navigate_previous_control,
         KeyEvent.KEYCODE_F,
       )
-      sandFlyPair(
+      karsaPair(
         R.string.keycombo_shortcut_navigate_next_edit_field,
         R.string.keycombo_shortcut_navigate_previous_edit_field,
         KeyEvent.KEYCODE_E,
       )
-      sandFlyPair(
+      karsaPair(
         R.string.keycombo_shortcut_navigate_next_graphic,
         R.string.keycombo_shortcut_navigate_previous_graphic,
         KeyEvent.KEYCODE_G,
       )
 
       // Acting.
-      put(R.string.keycombo_shortcut_perform_long_click, sandFly(NONE, KeyEvent.KEYCODE_ENTER))
-      put(R.string.keycombo_shortcut_global_back, sandFly(NONE, KeyEvent.KEYCODE_DEL))
-      put(R.string.keycombo_shortcut_global_home, sandFly(SHIFT, KeyEvent.KEYCODE_DEL))
-      put(R.string.keycombo_shortcut_global_notifications, sandFly(NONE, KeyEvent.KEYCODE_N))
-      put(R.string.keycombo_shortcut_global_recents, sandFly(SHIFT, KeyEvent.KEYCODE_N))
-      put(R.string.keycombo_shortcut_other_talkback_context_menu, sandFly(NONE, KeyEvent.KEYCODE_M))
-      put(R.string.keycombo_shortcut_other_custom_actions, sandFly(SHIFT, KeyEvent.KEYCODE_M))
-      put(R.string.keycombo_shortcut_other_toggle_search, sandFly(NONE, KeyEvent.KEYCODE_S))
-      put(R.string.keycombo_shortcut_other_open_talkback_settings, sandFly(SHIFT, KeyEvent.KEYCODE_S))
+      put(R.string.keycombo_shortcut_perform_long_click, karsa(NONE, KeyEvent.KEYCODE_ENTER))
+      put(R.string.keycombo_shortcut_global_back, karsa(NONE, KeyEvent.KEYCODE_DEL))
+      put(R.string.keycombo_shortcut_global_home, karsa(SHIFT, KeyEvent.KEYCODE_DEL))
+      put(R.string.keycombo_shortcut_global_notifications, karsa(NONE, KeyEvent.KEYCODE_N))
+      put(R.string.keycombo_shortcut_global_recents, karsa(SHIFT, KeyEvent.KEYCODE_N))
+      put(R.string.keycombo_shortcut_other_talkback_context_menu, karsa(NONE, KeyEvent.KEYCODE_M))
+      put(R.string.keycombo_shortcut_other_custom_actions, karsa(SHIFT, KeyEvent.KEYCODE_M))
+      put(R.string.keycombo_shortcut_other_toggle_search, karsa(NONE, KeyEvent.KEYCODE_S))
+      put(R.string.keycombo_shortcut_other_open_talkback_settings, karsa(SHIFT, KeyEvent.KEYCODE_S))
 
       // Reading.
-      put(R.string.keycombo_shortcut_other_read_from_cursor_item, sandFly(NONE, KeyEvent.KEYCODE_R))
-      put(R.string.keycombo_shortcut_other_read_from_top, sandFly(SHIFT, KeyEvent.KEYCODE_R))
-      put(R.string.keycombo_shortcut_global_announce_current_title, sandFly(NONE, KeyEvent.KEYCODE_W))
-      put(R.string.keycombo_shortcut_global_announce_current_time_and_date, sandFly(NONE, KeyEvent.KEYCODE_D))
-      put(R.string.keycombo_shortcut_global_announce_battery_state, sandFly(SHIFT, KeyEvent.KEYCODE_D))
-      put(R.string.keycombo_shortcut_other_repeat_last_spoken_phrase, sandFly(NONE, KeyEvent.KEYCODE_X))
-      put(R.string.keycombo_shortcut_other_copy_last_spoken_phrase, sandFly(SHIFT, KeyEvent.KEYCODE_X))
-      put(R.string.keycombo_shortcut_global_describe_image, sandFly(NONE, KeyEvent.KEYCODE_A))
-      put(R.string.keycombo_shortcut_global_hide_or_show_screen, sandFly(NONE, KeyEvent.KEYCODE_Z))
+      put(R.string.keycombo_shortcut_other_read_from_cursor_item, karsa(NONE, KeyEvent.KEYCODE_R))
+      put(R.string.keycombo_shortcut_other_read_from_top, karsa(SHIFT, KeyEvent.KEYCODE_R))
+      put(R.string.keycombo_shortcut_global_announce_current_title, karsa(NONE, KeyEvent.KEYCODE_W))
+      put(R.string.keycombo_shortcut_global_announce_current_time_and_date, karsa(NONE, KeyEvent.KEYCODE_D))
+      put(R.string.keycombo_shortcut_global_announce_battery_state, karsa(SHIFT, KeyEvent.KEYCODE_D))
+      put(R.string.keycombo_shortcut_other_repeat_last_spoken_phrase, karsa(NONE, KeyEvent.KEYCODE_X))
+      put(R.string.keycombo_shortcut_other_copy_last_spoken_phrase, karsa(SHIFT, KeyEvent.KEYCODE_X))
+      put(R.string.keycombo_shortcut_global_describe_image, karsa(NONE, KeyEvent.KEYCODE_A))
+      put(R.string.keycombo_shortcut_global_hide_or_show_screen, karsa(NONE, KeyEvent.KEYCODE_Z))
 
-      // SandFly and the keyboard.
-      put(R.string.keycombo_shortcut_other_show_keyboard_shortcuts_dialog, sandFly(NONE, KeyEvent.KEYCODE_Q))
-      put(R.string.keycombo_shortcut_toggle_pass_keys_to_app, sandFly(SHIFT, KeyEvent.KEYCODE_Q))
+      // Karsa and the keyboard.
+      put(R.string.keycombo_shortcut_other_show_keyboard_shortcuts_dialog, karsa(NONE, KeyEvent.KEYCODE_Q))
+      put(R.string.keycombo_shortcut_toggle_pass_keys_to_app, karsa(SHIFT, KeyEvent.KEYCODE_Q))
       put(
         R.string.keycombo_shortcut_global_toggle_key_combo_pass_through_once,
-        sandFly(NONE, KeyEvent.KEYCODE_P),
+        karsa(NONE, KeyEvent.KEYCODE_P),
       )
-      put(R.string.keycombo_shortcut_toggle_keyboard_input, sandFly(SHIFT, KeyEvent.KEYCODE_P))
+      put(R.string.keycombo_shortcut_toggle_keyboard_input, karsa(SHIFT, KeyEvent.KEYCODE_P))
       // Keyboard practice speaks each key and its command: K for keys.
-      put(R.string.keycombo_shortcut_toggle_key_practice, sandFly(SHIFT, KeyEvent.KEYCODE_K))
-      // A touch held on the focused item, as for recording a voice message: V for voice. The SandFly
+      put(R.string.keycombo_shortcut_toggle_key_practice, karsa(SHIFT, KeyEvent.KEYCODE_K))
+      // A touch held on the focused item, as for recording a voice message: V for voice. The Karsa
       // key and V are under the two thumbs, so both are easy to hold down.
-      put(R.string.keycombo_shortcut_touch_hold_focus, sandFly(NONE, KeyEvent.KEYCODE_V))
-      // No Ctrl: the SandFly key with the volume keys changes the speech rate, with Shift the speech
+      put(R.string.keycombo_shortcut_touch_hold_focus, karsa(NONE, KeyEvent.KEYCODE_V))
+      // No Ctrl: the Karsa key with the volume keys changes the speech rate, with Shift the speech
       // volume.
-      put(R.string.keycombo_shortcut_global_speech_rate_increase, sandFly(NONE, KeyEvent.KEYCODE_VOLUME_UP))
-      put(R.string.keycombo_shortcut_global_speech_rate_decrease, sandFly(NONE, KeyEvent.KEYCODE_VOLUME_DOWN))
+      put(R.string.keycombo_shortcut_global_speech_rate_increase, karsa(NONE, KeyEvent.KEYCODE_VOLUME_UP))
+      put(R.string.keycombo_shortcut_global_speech_rate_decrease, karsa(NONE, KeyEvent.KEYCODE_VOLUME_DOWN))
       put(
         R.string.keycombo_shortcut_global_speech_volume_increase,
-        sandFly(SHIFT, KeyEvent.KEYCODE_VOLUME_UP),
+        karsa(SHIFT, KeyEvent.KEYCODE_VOLUME_UP),
       )
       put(
         R.string.keycombo_shortcut_global_speech_volume_decrease,
-        sandFly(SHIFT, KeyEvent.KEYCODE_VOLUME_DOWN),
+        karsa(SHIFT, KeyEvent.KEYCODE_VOLUME_DOWN),
       )
     }
 
   // Touch can be locked from the keyboard, for people who use only the keyboard. In text fields,
-  // with the SandFly keyboard, O searches emoji, C turns editing mode on or off, Y spells the
-  // password field (the one letter left free with the SandFly key, and two keys with Right Shift as
-  // the SandFly key, where SandFly key + Shift would need both Shift keys), and Alt + Space chooses
+  // with the Karsa keyboard, O searches emoji, C turns editing mode on or off, Y spells the
+  // password field (the one letter left free with the Karsa key, and two keys with Right Shift as
+  // the Karsa key, where Karsa key + Shift would need both Shift keys), and Alt + Space chooses
   // a symbol, as on BlackBerry keyboards.
   public override val commandDefaults: Map<Int, KeyCombo> =
     mapOf(
-      R.string.shortcut_value_toggle_touch_lock to sandFly(NONE, KeyEvent.KEYCODE_L),
-      R.string.shortcut_value_search_emoji to sandFly(NONE, KeyEvent.KEYCODE_O),
-      R.string.shortcut_value_toggle_editing_mode to sandFly(NONE, KeyEvent.KEYCODE_C),
-      R.string.shortcut_value_spell_password_field to sandFly(NONE, KeyEvent.KEYCODE_Y),
+      R.string.shortcut_value_toggle_touch_lock to karsa(NONE, KeyEvent.KEYCODE_L),
+      R.string.shortcut_value_search_emoji to karsa(NONE, KeyEvent.KEYCODE_O),
+      R.string.shortcut_value_toggle_editing_mode to karsa(NONE, KeyEvent.KEYCODE_C),
+      R.string.shortcut_value_spell_password_field to karsa(NONE, KeyEvent.KEYCODE_Y),
       R.string.shortcut_value_choose_symbol to editing(ALT, KeyEvent.KEYCODE_SPACE),
     )
 
-  /** Puts SandFly key + [keyCode] for [next] and with Shift for [previous]. */
-  private fun MutableMap<Int, KeyCombo>.sandFlyPair(next: Int, previous: Int, keyCode: Int) {
-    put(next, sandFly(NONE, keyCode))
-    put(previous, sandFly(SHIFT, keyCode))
+  /** Puts Karsa key + [keyCode] for [next] and with Shift for [previous]. */
+  private fun MutableMap<Int, KeyCombo>.karsaPair(next: Int, previous: Int, keyCode: Int) {
+    put(next, karsa(NONE, keyCode))
+    put(previous, karsa(SHIFT, keyCode))
   }
 }

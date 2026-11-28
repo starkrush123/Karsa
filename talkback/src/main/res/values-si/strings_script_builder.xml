@@ -162,7 +162,7 @@
     <string name="script_builder_speech_find">ප්‍රතිස්ථාපනය කළ යුතු පෙළ</string>
     <string name="script_builder_speech_replace_with">මෙයින් ප්‍රතිස්ථාපනය කරන්න</string>
     <string name="script_builder_speech_text">පෙළ</string>
-    <string name="script_builder_speech_text_help">{text} යනු SandFly කියන දෙයයි.</string>
+    <string name="script_builder_speech_text_help">{text} යනු Karsa කියන දෙයයි.</string>
     <string name="script_builder_when_app_leave">යෙදුම වැසූ විට</string>
     <string name="script_builder_when_text_change">පෙළ වෙනස් වූ විට</string>
     <string name="script_builder_when_content_change">තිරය වෙනස් වූ විට</string>
@@ -182,7 +182,7 @@
     <string name="script_builder_time">වේලාව</string>
     <string name="script_builder_time_error">08:30 වැනි වේලාවක් ඇතුළත් කරන්න</string>
     <string name="script_builder_command_defaults">බෙදා ගත් විට පෙරනිමි</string>
-    <string name="script_builder_command_menu">SandFly මෙනුවේ</string>
+    <string name="script_builder_command_menu">Karsa මෙනුවේ</string>
     <string name="script_builder_command_control">කියවීම් පාලනයක් ලෙස</string>
     <string name="script_builder_command_gesture">ඉංගිතය</string>
     <string name="script_builder_command_keys">යතුරු</string>
@@ -219,7 +219,7 @@
         <item quantity="other">මට්ටම් %1$d දක්වා</item>
     </plurals>
     <string name="script_builder_change_speech">කථනය වෙනස් කරන්න</string>
-    <string name="script_builder_change_speech_summary">අයිතමය සඳහා SandFly කියන දේ ඉවත් කරන්න, ප්‍රතිස්ථාපනය කරන්න හෝ නැවත පිළිවෙළ කරන්න</string>
+    <string name="script_builder_change_speech_summary">අයිතමය සඳහා Karsa කියන දේ ඉවත් කරන්න, ප්‍රතිස්ථාපනය කරන්න හෝ නැවත පිළිවෙළ කරන්න</string>
     <string name="script_builder_edits">සංස්කරණ</string>
     <string name="script_builder_add_edit">සංස්කරණයක් එක් කරන්න</string>
     <string name="script_builder_edit_remove">පෙළ ඉවත් කරන්න</string>
@@ -272,9 +272,9 @@
     <string name="script_builder_read_place">එහි ඇති අයිතමය %1$s</string>
     <string name="script_builder_read_text_before">එයට පෙර පෙළ</string>
     <string name="script_builder_read_above">හිස් නම්, ඉහළ අයිතමය භාවිත කරන්න</string>
-    <string name="script_ai_build">SandFly Pro සමඟ ස්ක්‍රිප්ට් එකක් සාදන්න</string>
-    <string name="script_ai_change">SandFly Pro සමඟ වෙනස් කරන්න</string>
-    <string name="script_ai_review">SandFly Pro විසින් ලියන ලදී</string>
+    <string name="script_ai_build">Karsa Pro සමඟ ස්ක්‍රිප්ට් එකක් සාදන්න</string>
+    <string name="script_ai_change">Karsa Pro සමඟ වෙනස් කරන්න</string>
+    <string name="script_ai_review">Karsa Pro විසින් ලියන ලදී</string>
     <string name="script_ai_held">පිළිගන්නා තෙක් ඉඩ නොදේ: %1$s</string>
     <string name="script_ai_accept">පිළිගන්න</string>
     <string name="script_ai_ask_changes">වෙනස්කම් ඉල්ලන්න</string>

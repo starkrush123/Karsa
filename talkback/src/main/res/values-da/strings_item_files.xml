@@ -6,17 +6,17 @@
     <string name="item_file_keymaps">Tastaturoversigter</string>
     <string name="item_file_exported">Eksporteret</string>
     <string name="item_file_export_failed">Kunne ikke eksportere</string>
-    <string name="item_file_not_read">Filen er ikke en SandFly-elementfil eller kunne ikke læses</string>
+    <string name="item_file_not_read">Filen er ikke en Karsa-elementfil eller kunne ikke læses</string>
     <string name="item_file_settings_file">Dette er en indstillingsfil. Importér den med Sikkerhedskopiering og gendannelse &gt; Importér indstillinger</string>
-    <string name="item_file_newer">Filen stammer fra en nyere version af SandFly</string>
+    <string name="item_file_newer">Filen stammer fra en nyere version af Karsa</string>
     <string name="item_file_nothing_imported">Intet importeret</string>
     <string name="item_file_imported"><xliff:g id="items" example="2 macros, 1 gesture profile">%1$s</xliff:g> importeret</string>
     <string name="item_file_left_out">Udeladt:</string>
     <string name="item_file_problem_not_read"><xliff:g id="kind" example="Macros">%1$s</xliff:g>, element <xliff:g id="number" example="3">%2$d</xliff:g>: ikke læst</string>
     <string name="item_file_problem_command"><xliff:g id="item" example="Open mail">%1$s</xliff:g>: ukendt kommando <xliff:g id="command" example="READ_ALL">%2$s</xliff:g></string>
     <string name="item_file_problem_gesture"><xliff:g id="item" example="Reading">%1$s</xliff:g>: ukendt bevægelse <xliff:g id="gesture" example="pref_shortcut_spin">%2$s</xliff:g></string>
-    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: taster ikke forstået: <xliff:g id="keys" example="SandFly+Foo">%2$s</xliff:g></string>
-    <string name="item_file_problem_keys_taken"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: taster er allerede i brug: <xliff:g id="keys" example="SandFly+H">%2$s</xliff:g></string>
+    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: taster ikke forstået: <xliff:g id="keys" example="Karsa+Foo">%2$s</xliff:g></string>
+    <string name="item_file_problem_keys_taken"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: taster er allerede i brug: <xliff:g id="keys" example="Karsa+H">%2$s</xliff:g></string>
     <string name="item_file_problem_setting"><xliff:g id="item" example="Reading">%1$s</xliff:g>: indstillingen <xliff:g id="key" example="pref_vibration">%2$s</xliff:g> er ukendt, kan ikke indgå i en profil eller har en værdi af forkert type</string>
     <string name="item_file_problem_regex"><xliff:g id="dictionary" example="Speech dictionary">%1$s</xliff:g>: regulært udtryk afvist: <xliff:g id="expression" example="(a+)+">%2$s</xliff:g></string>
     <string name="item_file_problem_limit"><xliff:g id="kind" example="Symbol dictionary">%1$s</xliff:g>: højst <xliff:g id="number" example="500">%2$d</xliff:g> elementer</string>

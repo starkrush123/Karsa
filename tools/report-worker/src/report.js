@@ -1,4 +1,4 @@
-// Validates a SandFly problem report and writes it as a GitHub issue.
+// Validates a Karsa problem report and writes it as a GitHub issue.
 
 import { LOG_MARKER, reportIdLine } from './thread.js';
 
@@ -107,7 +107,7 @@ export function issueBody(report, id) {
     if (report.version) body += `- ${inline(report.version)}\n`;
     for (const line of report.device) body += `- ${inline(line)}\n`;
   }
-  if (report.log) body += '\nThe SandFly log is in the first comment, or the first few when it is long.\n';
+  if (report.log) body += '\nThe Karsa log is in the first comment, or the first few when it is long.\n';
   return body;
 }
 
@@ -120,7 +120,7 @@ export function issueTitle(report) {
 export const LOG_PART = 60000;
 
 /**
- * The comments with the SandFly log, in order, each holding at most LOG_PART characters of it, cut
+ * The comments with the Karsa log, in order, each holding at most LOG_PART characters of it, cut
  * between lines where it can be, in a code block that no line of the log can close.
  */
 export function logComments(report) {
@@ -139,7 +139,7 @@ export function logComments(report) {
   return parts.map((part, i) => {
     const longestRun = Math.max(2, ...(part.match(/`+/g) || []).map((run) => run.length));
     const fence = '`'.repeat(longestRun + 1);
-    const heading = parts.length > 1 ? `SandFly log, part ${i + 1} of ${parts.length}` : 'SandFly log';
+    const heading = parts.length > 1 ? `Karsa log, part ${i + 1} of ${parts.length}` : 'Karsa log';
     return `${LOG_MARKER}\n${heading}\n\n${fence}text\n${part}\n${fence}\n`;
   });
 }

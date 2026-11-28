@@ -24,14 +24,14 @@ import com.google.android.accessibility.utils.DeprecatedApiNames;
 
 /**
  * Asks the user, with a warning, whether an app may be a braille display. The notification that
- * SandFly shows when it finds a new display app opens this, and a display app can open it too, with
+ * Karsa shows when it finds a new display app opens this, and a display app can open it too, with
  * {@link #ACTION_ASK} and its package name in {@link #EXTRA_PACKAGE}.
  */
 public final class ExternalDisplayApprovalActivity extends Activity {
   /** Opens the question about the app in {@link #EXTRA_PACKAGE}. */
-  public static final String ACTION_ASK = "io.github.aaron_gh.sandfly.action.ASK_BRAILLE_DISPLAY";
+  public static final String ACTION_ASK = "io.github.starkrush123.karsa.action.ASK_BRAILLE_DISPLAY";
 
-  public static final String EXTRA_PACKAGE = "io.github.aaron_gh.sandfly.extra.PACKAGE";
+  public static final String EXTRA_PACKAGE = "io.github.starkrush123.karsa.extra.PACKAGE";
 
   // Deprecated names from Backtalk, still taken from apps; see DeprecatedApiNames.
   public static final String LEGACY_ACTION_ASK = "fyi.quin.backtalk.action.ASK_BRAILLE_DISPLAY";

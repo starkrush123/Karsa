@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">SandFly চালু করা থাকলে তা পড়ে শোনানোর সুবিধা প্রদান করে ফলে স্ক্রিনের দিকে না তাকিয়েই ডিভাইস ব্যবহার করতে পারবেন। দৃষ্টিহীন অথবা কম দৃষ্টিশক্তি সম্পন্ন মানুষদের এতে সুবিধা হতে পারে।\n\nSandFly ব্যবহার করে নেভিগেট করতে:\n•  ডানদিকে অথবা বাঁদিকে সোয়াইপ করে একটি আইটেম থেকে অন্যটিতে যান\n• কোনও আইটেম চালু করতে তাতে ডবল ট্যাপ করুন\n• স্ক্রল করতে দুটি আঙুল দিয়ে টেনে আনুন\n\nSandFly বন্ধ করতে:\n• সুইচে ট্যাপ করুন। একটি আউটলাইন দেখতে পাবেন। সুইচে ডবল ট্যাপ করুন।\n• কনফার্মেশন মেসেজ পেলে \'ঠিক আছে\' বোতামে ট্যাপ করুন। তারপর \'ঠিক আছে\' বোতামে ডবল ট্যাপ করুন।</string>
-  <string name="talkback_service_html_description"><![CDATA[SandFly চালু করা থাকলে তা পড়ে শোনানোর সুবিধা প্রদান করে ফলে স্ক্রিনের দিকে না তাকিয়েই আপনি ডিভাইস ব্যবহার করতে পারবেন। স্ক্রিনের দিকে তাকাতে সমস্যা হওয়ার পরিস্থিতিতে বা দৃষ্টিশক্তির সমস্যা থাকা ব্যক্তিদের জন্য SandFly ব্যবহার করা হয়।<br><br><b>SandFly কীভাবে ব্যবহার করবেন</b><br>• ডানদিকে অথবা বাঁদিকে সোয়াইপ করে একটি আইটেম থেকে অন্যটিতে যান<br>• কোনও আইটেম চালু করতে ডবল ট্যাপ করুন<br>• স্ক্রল করতে ২টি আঙুল দিয়ে টেনে আনুন<br><b>SandFly কীভাবে বন্ধ করবেন</b><br>১. সেটিংসে গিয়ে <b>SandFly ব্যবহার করুন</b> বিকল্পে ট্যাপ করুন। একটি আউটলাইন দেখা যাবে। এটিতে ডবল ট্যাপ করুন।<br>২. কনফার্মেশন মেসেজ পেলে <b>বন্ধ করুন</b> বিকল্পে ট্যাপ করুন। একটি আউটলাইন দেখা যাবে। এটিতে ডবল ট্যাপ করুন।]]></string>
+  <string name="talkback_service_description">Karsa চালু করা থাকলে তা পড়ে শোনানোর সুবিধা প্রদান করে ফলে স্ক্রিনের দিকে না তাকিয়েই ডিভাইস ব্যবহার করতে পারবেন। দৃষ্টিহীন অথবা কম দৃষ্টিশক্তি সম্পন্ন মানুষদের এতে সুবিধা হতে পারে।\n\nKarsa ব্যবহার করে নেভিগেট করতে:\n•  ডানদিকে অথবা বাঁদিকে সোয়াইপ করে একটি আইটেম থেকে অন্যটিতে যান\n• কোনও আইটেম চালু করতে তাতে ডবল ট্যাপ করুন\n• স্ক্রল করতে দুটি আঙুল দিয়ে টেনে আনুন\n\nKarsa বন্ধ করতে:\n• সুইচে ট্যাপ করুন। একটি আউটলাইন দেখতে পাবেন। সুইচে ডবল ট্যাপ করুন।\n• কনফার্মেশন মেসেজ পেলে \'ঠিক আছে\' বোতামে ট্যাপ করুন। তারপর \'ঠিক আছে\' বোতামে ডবল ট্যাপ করুন।</string>
+  <string name="talkback_service_html_description"><![CDATA[Karsa চালু করা থাকলে তা পড়ে শোনানোর সুবিধা প্রদান করে ফলে স্ক্রিনের দিকে না তাকিয়েই আপনি ডিভাইস ব্যবহার করতে পারবেন। স্ক্রিনের দিকে তাকাতে সমস্যা হওয়ার পরিস্থিতিতে বা দৃষ্টিশক্তির সমস্যা থাকা ব্যক্তিদের জন্য Karsa ব্যবহার করা হয়।<br><br><b>Karsa কীভাবে ব্যবহার করবেন</b><br>• ডানদিকে অথবা বাঁদিকে সোয়াইপ করে একটি আইটেম থেকে অন্যটিতে যান<br>• কোনও আইটেম চালু করতে ডবল ট্যাপ করুন<br>• স্ক্রল করতে ২টি আঙুল দিয়ে টেনে আনুন<br><b>Karsa কীভাবে বন্ধ করবেন</b><br>১. সেটিংসে গিয়ে <b>Karsa ব্যবহার করুন</b> বিকল্পে ট্যাপ করুন। একটি আউটলাইন দেখা যাবে। এটিতে ডবল ট্যাপ করুন।<br>২. কনফার্মেশন মেসেজ পেলে <b>বন্ধ করুন</b> বিকল্পে ট্যাপ করুন। একটি আউটলাইন দেখা যাবে। এটিতে ডবল ট্যাপ করুন।]]></string>
   <string name="talkback_service_summary">স্ক্রিন রিডার ব্যবহার করে স্ক্রিনে দেখানো আইটেম জোরে জোরে শুনুন</string>
-  <string name="talkback_preferences_title">SandFly সেটিংস</string>
+  <string name="talkback_preferences_title">Karsa সেটিংস</string>
   <string name="tts_preferences_title">টেক্সট-টু-স্পিচ</string>
   <string name="language_options">ভাষা</string>
   <string name="spoken_language">কথ্য ভাষা</string>
@@ -13,7 +13,7 @@
   <string name="label_manager_summary_title">কাস্টম লেবেল ম্যানেজ করা</string>
   <string name="label_manager_package_title">%1$s এর জন্য লেবেলগুলি পরিচালনা করুন</string>
   <string name="manage_label">লেবেল ম্যানেজ করুন</string>
-  <string name="label_manager_no_packages_message">বর্তমানে কোনও কাস্টম লেবেল নেই\n\n<b>কীভাবে কাস্টম লেবেলে তৈরি করবেন</b>\nলেবেল না থাকা কোনও ছবিতে নেভিগেট করুন এবং SandFly মেনু থেকে একটি লেবেল যোগ করুন</string>
+  <string name="label_manager_no_packages_message">বর্তমানে কোনও কাস্টম লেবেল নেই\n\n<b>কীভাবে কাস্টম লেবেলে তৈরি করবেন</b>\nলেবেল না থাকা কোনও ছবিতে নেভিগেট করুন এবং Karsa মেনু থেকে একটি লেবেল যোগ করুন</string>
   <string name="label_manager_timestamp_text">%1$s এ সর্বশেষ সংশোধিত হয়েছে</string>
   <string name="search_mode_cancel">সার্চ বাতিল করা হযেছে৷</string>
   <string name="notification_type_status_started">শুরু হয়েছে</string>
@@ -69,7 +69,7 @@
   <string name="summary_pref_allow_frequent_content_change_announcement">ডাউনলোড করা, গাড়ি চালানোর দিকনির্দেশ ফলো করা ও আরও অনেক আপডেট অন্তর্ভুক্ত রয়েছে। বন্ধ করা হলেও, আপনি আপডেট পাবেন, তবে ঘনঘন নয়।</string>
   <string name="title_pref_explore_by_touch">স্পর্শ করে অন্বেষণ করা</string>
   <string name="title_pref_category_controls">কন্ট্রোল</string>
-  <string name="title_pref_category_reduce_latency_summary">এইসব সেটিংস স্ক্রিন টাচ করার পরে SandFly-কে দ্রুত সাড়া দিতে সাহায্য করে</string>
+  <string name="title_pref_category_reduce_latency_summary">এইসব সেটিংস স্ক্রিন টাচ করার পরে Karsa-কে দ্রুত সাড়া দিতে সাহায্য করে</string>
   <string name="reset_latency_settings_title">সব ডিলে সেটিংস রিসেট করুন</string>
   <string name="title_pref_single_tap">চালু করতে একবার ট্যাপ করুন</string>
   <string name="summary_pref_single_tap">চালু করতে ফোকাস করা আইটেমে একবার ট্যাপ করুন। ডবল-ট্যাপ করার চেয়ে ঝটপট নেভিগেশন।</string>
@@ -78,7 +78,7 @@
   <string name="title_pref_category_manage_focus_indicator">ফোকাস ইন্ডিকেটর</string>
   <string name="title_pref_category_manage_gestures">জেসচার</string>
   <string name="title_pref_manage_labels">কাস্টম লেবেল</string>
-  <string name="title_pref_category_context_menu">SandFly মেনু</string>
+  <string name="title_pref_category_context_menu">Karsa মেনু</string>
   <string name="title_pref_category_selector_menu">রিডিং কন্ট্রোল</string>
   <string name="title_pref_category_navigation_menu">নেভিগেশন বিকল্প এডিট করুন</string>
   <string name="title_pref_manage_keyboard_shortcuts">কীবোর্ড শর্টকাট</string>
@@ -88,13 +88,13 @@
   <string name="title_pref_show_tos">পরিষেবার শর্তাবলী</string>
   <string name="title_pref_show_privacy_policy">গোপনীয়তা নীতি</string>
   <string name="title_pref_category_fingerprint_touch_shortcuts">আঙ্গুলের ছাপ সেন্সরের উপর করা জেসচার</string>
-  <string name="title_pref_category_tutorial">SandFly টিউটোরিয়াল</string>
+  <string name="title_pref_category_tutorial">Karsa টিউটোরিয়াল</string>
   <string name="title_pref_category_help_no_tutorial">সহায়তা</string>
   <string name="title_pref_advanced_settings">উন্নত সেটিংস</string>
-  <string name="title_pref_show_exit_watermark">SandFly বন্ধ করার নির্দেশাবলী দেখুন</string>
-  <string name="summary_pref_show_exit_watermark">SandFly চালু হলে, কীভাবে সেটি বন্ধ করতে হয় তা দেখায়</string>
-  <string name="talkback_exit_watermark_text">SandFly চালু আছে। বন্ধ করতে, দুটি আঙুল দিয়ে স্ক্রিনের উপর ৫ সেকেন্ড হোল্ড করুন। এই মেসেজ দেখানো বন্ধ করার জন্য, SandFly মেনু খুলতে ৩টি আঙুল দিয়ে ট্যাপ করুন।</string>
-  <string name="talkback_exit_watermark_hint_text">SandFly চালু হওয়ার ব্যানার দেখানো হচ্ছে। SandFly বন্ধ করতে, ৫ সেকেন্ডের জন্য স্ক্রিনে ২টি আঙুল দিয়ে হোল্ড করুন। এই ব্যানার সরাতে, \'SandFly সেটিংস\'-এ যান।</string>
+  <string name="title_pref_show_exit_watermark">Karsa বন্ধ করার নির্দেশাবলী দেখুন</string>
+  <string name="summary_pref_show_exit_watermark">Karsa চালু হলে, কীভাবে সেটি বন্ধ করতে হয় তা দেখায়</string>
+  <string name="talkback_exit_watermark_text">Karsa চালু আছে। বন্ধ করতে, দুটি আঙুল দিয়ে স্ক্রিনের উপর ৫ সেকেন্ড হোল্ড করুন। এই মেসেজ দেখানো বন্ধ করার জন্য, Karsa মেনু খুলতে ৩টি আঙুল দিয়ে ট্যাপ করুন।</string>
+  <string name="talkback_exit_watermark_hint_text">Karsa চালু হওয়ার ব্যানার দেখানো হচ্ছে। Karsa বন্ধ করতে, ৫ সেকেন্ডের জন্য স্ক্রিনে ২টি আঙুল দিয়ে হোল্ড করুন। এই ব্যানার সরাতে, \'Karsa সেটিংস\'-এ যান।</string>
   <string name="reset_gesture_settings_title">জেসচার সেটিংস রিসেট করুন</string>
   <string name="one_finger_gestures_title">১টি আঙুল ব্যবহার করে করা জেসচার</string>
   <string name="one_finger_back_forth_gestures_title">১টি আঙুল দিয়ে সামনে নিয়ে যাওয়া ও পিছনে নিয়ে আসার জেসচার</string>
@@ -110,7 +110,7 @@
   <string name="pref_verbosity_preset_change"><xliff:g id="preset_name" example="High">%1$s</xliff:g> ভার্বোসিটি এখন সক্রিয় আছে।</string>
   <string name="pref_gesture_set_entry_0">0</string>
   <string name="pref_gesture_set_entry_1">1</string>
-  <string name="keycombo_keymap_changes_instruction_title">আপনার SandFly কীম্যাপ আপডেট করুন</string>
+  <string name="keycombo_keymap_changes_instruction_title">আপনার Karsa কীম্যাপ আপডেট করুন</string>
   <string name="keycombo_keymap_changes_activity_content">কীবোর্ড শর্টকাট ব্যবহার করে যেতে, সেটিংসে গিয়ে ক্লাসিক কী-ম্যাপ থেকে ডিফল্ট কী-ম্যাপে বদল করুন।
       &lt;br&gt;&lt;br&gt;&lt;b&gt;ডিফল্ট কী-ম্যাপে আলাদা কী আছে?&lt;/b&gt;
       &lt;br&gt;&lt;br&gt;&lt;ul&gt;&lt;li&gt;এতে বেশি নেভিগেশন ও ওয়েব নেভিগেশন অ্যাকশন রয়েছে।&lt;/li&gt;
@@ -122,12 +122,12 @@
   <string name="keycombo_menu_select_keymap">একটি কীম্যাপ বাছুন</string>
   <string name="keycombo_menu_reset_keymap">কীম্যাপ রিসেট করুন</string>
   <string name="keycombo_menu_view_system_keyboard_shortcuts">সিস্টেম কীবোর্ড শর্টকাট দেখুন</string>
-  <string name="keycombo_menu_choose_trigger_modifier">\'SandFly কী\' বেছে নিন</string>
-  <string name="keycombo_menu_announce_new_trigger_modifier">\'SandFly কী\' পরিবর্তন করে %1$s করা হয়েছে।</string>
+  <string name="keycombo_menu_choose_trigger_modifier">\'Karsa কী\' বেছে নিন</string>
+  <string name="keycombo_menu_announce_new_trigger_modifier">\'Karsa কী\' পরিবর্তন করে %1$s করা হয়েছে।</string>
   <string name="keycombo_menu_announce_active_keymap">%1$s এখন সক্রিয়।</string>
   <string name="keycombo_menu_announce_reset_keymap">কীম্যাপ রিসেট করা হয়েছে।</string>
   <string name="keycombo_announce_shortcut_not_supported">শর্টকাট সমর্থিত নয়</string>
-  <string name="value_new_keymap">SandFly কীম্যাপ</string>
+  <string name="value_new_keymap">Karsa কীম্যাপ</string>
   <string name="keycombo_menu_category_navigation">নেভিগেশন অ্যাকশন</string>
   <string name="keycombo_menu_navigate_up">পূর্ববর্তী বিভাগে নেভিগেট করুন (রিডিং কন্ট্রোলের ভিত্তিতে)</string>
   <string name="keycombo_menu_navigate_down">পরবর্তী বিভাগে নেভিগেট করুন (রিডিং কন্ট্রোলের ভিত্তিতে)</string>
@@ -174,12 +174,12 @@
   <string name="keycombo_menu_other_show_link_list">লিঙ্কের তালিকা দেখুন</string>
   <string name="keycombo_menu_other_show_control_list">কন্ট্রোলের তালিকা দেখুন</string>
   <string name="keycombo_menu_other_show_table_list">টেবিলের তালিকা দেখুন</string>
-  <string name="keycombo_menu_other_talkback_context_menu">SandFly মেনু দেখান</string>
+  <string name="keycombo_menu_other_talkback_context_menu">Karsa মেনু দেখান</string>
   <string name="keycombo_menu_other_custom_actions">অ্যাকশনগুলি দেখুন</string>
   <string name="keycombo_menu_other_language_options">ইনস্টল করা ভাষাগুলি দেখুন</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">আপনার বলা শেষ কথাটি কপি করুন</string>
   <string name="keycombo_menu_other_open_tts_settings">\'টেক্সট-টু-স্পিচ\' সেটিংস খুলুন</string>
-  <string name="keycombo_menu_other_open_talkback_settings">SandFly সেটিংস খুলুন</string>
+  <string name="keycombo_menu_other_open_talkback_settings">Karsa সেটিংস খুলুন</string>
   <string name="keycombo_menu_other_report_issue">মতামত জানান</string>
   <string name="keycombo_menu_other_cycle_typing_echo">সাইকেল টাইপিং ইকো</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">কীবোর্ড শর্টকাট তালিকা দেখুন</string>
@@ -252,7 +252,7 @@
   <string name="message_in_reset_keymap_confirm_dialog">আপনি কি এই কীম্যাপটির জন্য আপনার শর্টকাট কীগুলি তাদের ডিফল্ট মানে রিসেট করতে চান? অনুগ্রহ করে মনে রাখবেন, এই ক্রিয়াটি পূর্বাবস্থায় ফেরানো যাবে না।</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">আবার সেট করুন</string>
   <string name="template_keycombo_menu_browse_mode_command">ব্রাউজ মোডে %1$s</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">নতুন শর্টকাট সেট করতে %1$s \'SandFly কী\'-সহ কী কম্বিনেশন প্রেস করুন।</string>
+  <string name="keycombo_assign_dialog_default_keymap_instruction">নতুন শর্টকাট সেট করতে %1$s \'Karsa কী\'-সহ কী কম্বিনেশন প্রেস করুন।</string>
   <string name="keycombo_unassigned">অ্যাসাইন করা নেই</string>
   <string name="save_button_in_keycombo_assign_dialog">সেভ করুন</string>
   <string name="clear_button_in_keycombo_assign_dialog">মুছে দিন</string>
@@ -278,7 +278,7 @@
   <string name="pref_node_desc_order_title">আইটেমের বিবরণের ক্রম</string>
   <string name="pref_time_feedback_format_title">টাইম ফর্ম্যাট</string>
   <string name="title_pref_latency_reduction">ডিলে কমানো</string>
-  <string name="talkback_latency_reduction_summary">স্ক্রিন টাচ করার পরে SandFly-কে দ্রুত সাড়া দেয়</string>
+  <string name="talkback_latency_reduction_summary">স্ক্রিন টাচ করার পরে Karsa-কে দ্রুত সাড়া দেয়</string>
   <string name="summary_pref_intonation">অক্ষর মোছার সময় উঁচু-স্বরে বলে শোনানো হবে</string>
   <string name="title_pref_brailledisplay">ব্রেইল ডিসপ্লে</string>
   <string name="title_pref_brailleime">ব্রেইল কীবোর্ড</string>
@@ -304,14 +304,14 @@
   <string name="title_pref_typing_confirmation">টাইপ করার পদ্ধতি</string>
   <string name="title_pref_typing_long_tap_duration">টাইপ করার সময় স্ক্রিন অনেকক্ষণ প্রেস করে রাখুন</string>
   <string name="title_pref_touch_explore_timeout">টাইপিং ফোকাস ডিলে</string>
-  <string name="message_pref_touch_explore_latency">ডিলে কম হলে কীবোর্ড টাচ করার পরে SandFly আরও তাড়াতাড়ি বলে।\n\nডিলে বেছে নিন</string>
+  <string name="message_pref_touch_explore_latency">ডিলে কম হলে কীবোর্ড টাচ করার পরে Karsa আরও তাড়াতাড়ি বলে।\n\nডিলে বেছে নিন</string>
   <string name="title_pref_touch_focus_timeout">ফোকাস ডিলে</string>
-  <string name="title_pref_talkback_gesture_detection">SandFly-এ জেসচার ম্যানেজ করুন</string>
-  <string name="toast_pref_talkback_gesture_detection">সেটিং অ্যাক্টিভেট করতে SandFly বন্ধ করে আবার চালু করুন।</string>
+  <string name="title_pref_talkback_gesture_detection">Karsa-এ জেসচার ম্যানেজ করুন</string>
+  <string name="toast_pref_talkback_gesture_detection">সেটিং অ্যাক্টিভেট করতে Karsa বন্ধ করে আবার চালু করুন।</string>
   <string name="title_pref_auto_image_captioning">অটোমেটিক বিবরণ</string>
   <string name="title_pref_gemini_settings">Gemini সেটিংস</string>
   <string name="title_pref_gemini_enabled">Gemini ভয়েস কমান্ড</string>
-  <string name="title_pref_category_automatic_description_summary">SandFly মেনু থেকে \"ছবির বিবরণ দিন\" বেছে নিয়ে AI ছবির বিস্তারিত বিবরণ পান।\n\nএছাড়াও, কোনও ছবি বা আইকনের উপর ফোকাস করলে আপনি অটোমেটিক বিবরণ পেতে পারেন। ইন্টারনেট কানেকশন না থাকলেও অটোমেটিক বিবরণ কাজ করে।</string>
+  <string name="title_pref_category_automatic_description_summary">Karsa মেনু থেকে \"ছবির বিবরণ দিন\" বেছে নিয়ে AI ছবির বিস্তারিত বিবরণ পান।\n\nএছাড়াও, কোনও ছবি বা আইকনের উপর ফোকাস করলে আপনি অটোমেটিক বিবরণ পেতে পারেন। ইন্টারনেট কানেকশন না থাকলেও অটোমেটিক বিবরণ কাজ করে।</string>
   <string name="title_pref_icon_detection">আইকনের অটোমেটিক বিবরণ</string>
   <string name="title_pref_image_description">ছবির অটোমেটিক বিবরণ</string>
   <string name="title_pref_text_recognition">ছবিতে দেখানো টেক্সটের অটোমেটিক বিবরণ</string>
@@ -343,8 +343,8 @@
   <string name="summary_pref_gemini_support_disabled">Gemini বন্ধ করা আছে</string>
   <string name="screen_dimmed">স্ক্রিন লুকানো হয়েছে</string>
   <string name="screen_brightness_restored">স্ক্রিন দেখানো হচ্ছে</string>
-  <string name="screen_dimming_exit_instruction_line1">SandFly অ্যাক্সেসযোগ্যতা পরিষেবা চালু আছে বলে স্ক্রিন লুকানো হয়েছে</string>
-  <string name="screen_dimming_exit_instruction_line2">এটি পরিবর্তন করতে, SandFly মেনু খুলতে <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g>, \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" বেছে নিন, তারপর ডবল ট্যাপ করুন।</string>
+  <string name="screen_dimming_exit_instruction_line1">Karsa অ্যাক্সেসযোগ্যতা পরিষেবা চালু আছে বলে স্ক্রিন লুকানো হয়েছে</string>
+  <string name="screen_dimming_exit_instruction_line2">এটি পরিবর্তন করতে, Karsa মেনু খুলতে <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g>, \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" বেছে নিন, তারপর ডবল ট্যাপ করুন।</string>
   <string name="shortcut_title_basic_navigation">প্রাথমিক নেভিগেশন</string>
   <string name="shortcut_title_system_actions">সিস্টেম সংক্রান্ত অ্যাকশন</string>
   <string name="shortcut_title_reading_control">রিডিং</string>
@@ -372,7 +372,7 @@
   <string name="shortcut_notifications">বিজ্ঞপ্তি</string>
   <string name="shortcut_quick_settings">দ্রুত সেটিংস</string>
   <string name="shortcut_show_custom_actions">পছন্দসই কাজগুলি দেখান</string>
-  <string name="shortcut_talkback_breakout">SandFly মেনু খুলুন</string>
+  <string name="shortcut_talkback_breakout">Karsa মেনু খুলুন</string>
   <string name="shortcut_pause_or_resume_feedback">কথা বলার মাধ্যমে মতামত দেওয়ার সুবিধা পজ করুন বা আবার শুরু করুন</string>
   <string name="shortcut_toggle_voice_feedback">স্পিচ চালু বা বন্ধ করুন</string>
   <string name="shortcut_read_from_top">উপর থেকে পড়ুন</string>
@@ -387,11 +387,11 @@
   <string name="shortcut_perform_click_action">চালু করুন</string>
   <string name="shortcut_perform_double_click_action">ডবল ক্লিক করুন</string>
   <string name="shortcut_perform_long_click_action">টাচ করে ধরে রাখুন</string>
-  <string name="talkback_menu_title">SandFly মেনু</string>
+  <string name="talkback_menu_title">Karsa মেনু</string>
   <string name="talkback_menu_close_button_text">@string/close_string</string>
   <string name="talkback_menu_more_options_text">আপনি সেটআপ সম্পূর্ণ করা অথবা ডিভাইস আনলক করার পরে আরও মেনু উপলভ্য হবে</string>
-  <string name="talkback_menu_title_content_description">SandFly মেনু। SandFly মেনুর বিভিন্ন বিকল্প দেখতে ডানদিকে সোয়াইপ করুন।\n\nটিউটোরিয়ালে ফিরে যেতে, ২ আঙুল দিয়ে স্ক্রিনের কোণ থেকে বাঁদিকে বা ডানদিকে সোয়াইপ করুন।</string>
-  <string name="shortcut_show_language_options">SandFly-এর বলার ভাষা বদলান</string>
+  <string name="talkback_menu_title_content_description">Karsa মেনু। Karsa মেনুর বিভিন্ন বিকল্প দেখতে ডানদিকে সোয়াইপ করুন।\n\nটিউটোরিয়ালে ফিরে যেতে, ২ আঙুল দিয়ে স্ক্রিনের কোণ থেকে বাঁদিকে বা ডানদিকে সোয়াইপ করুন।</string>
+  <string name="shortcut_show_language_options">Karsa-এর বলার ভাষা বদলান</string>
   <string name="shortcut_select_next_setting">পরবর্তী রিডিং কন্ট্রোল</string>
   <string name="shortcut_select_previous_setting">আগের রিডিং কন্ট্রোল</string>
   <string name="shortcut_pass_through_next">\'পাস-থ্রু\' সিস্টেম জেসচার</string>
@@ -468,7 +468,7 @@
   <string name="title_show_screen_search">স্ক্রিন সার্চ</string>
   <string name="title_show_voice_commands">ভয়েস কমান্ড</string>
   <string name="title_show_keyboard_shortcuts">কীবোর্ড শর্টকাট</string>
-  <string name="talkback_show_talkback_settings">SandFly সেটিংস</string>
+  <string name="talkback_show_talkback_settings">Karsa সেটিংস</string>
   <string name="title_show_braille_display_settings">ব্রেইল ডিসপ্লে সেটিংস</string>
   <string name="title_granularity_default">ডিফল্ট নেভিগেশন</string>
   <string name="title_action_dismiss">খারিজ করুন</string>
@@ -487,15 +487,15 @@
   <string name="summary_granularity">প্রতিটি অক্ষর, শব্দ, লাইন ও আরও অনেক কিছুর উপর ভিত্তি করে পড়ুন</string>
   <string name="summary_read_from_top">একদম উপর থেকে শুরু করে স্ক্রিনে দেখানো সব আইটেম পড়ুন</string>
   <string name="summary_read_from_current">ফোকাস করা আইটেম থেকে শুরু করে, স্ক্রিনের সবকটি আইটেম পড়ুন</string>
-  <string name="summary_copy_last_spoken_phrase">SandFly শেষবার যে বাক্যাংশ বলেছে তা ক্লিপবোর্ডে কপি করুন যাতে আপনি টেক্সট পেস্ট করতে পারেন</string>
-  <string name="summary_spell_last_spoken_phrase">SandFly শেষবার যে বাক্যাংশ বলেছে তার প্রত্যেকটি অক্ষর বানান করে বলুন</string>
-  <string name="summary_repeat_last_spoken_phrase">SandFly শেষবার যে বাক্যাংশ বলেছে তা আবার শুনুন</string>
+  <string name="summary_copy_last_spoken_phrase">Karsa শেষবার যে বাক্যাংশ বলেছে তা ক্লিপবোর্ডে কপি করুন যাতে আপনি টেক্সট পেস্ট করতে পারেন</string>
+  <string name="summary_spell_last_spoken_phrase">Karsa শেষবার যে বাক্যাংশ বলেছে তার প্রত্যেকটি অক্ষর বানান করে বলুন</string>
+  <string name="summary_repeat_last_spoken_phrase">Karsa শেষবার যে বাক্যাংশ বলেছে তা আবার শুনুন</string>
   <string name="summary_perform_screen_search">স্ক্রিনে কোনও টেক্সট খুঁজতে একটি সার্চের পদ লিখুন</string>
-  <string name="summary_voice_commands">আপনার ভয়েস ব্যবহার করে SandFly নিয়ন্ত্রণ করুন</string>
+  <string name="summary_voice_commands">আপনার ভয়েস ব্যবহার করে Karsa নিয়ন্ত্রণ করুন</string>
   <string name="summary_show_hide_screen">সর্বজনীন জায়গায় যাতে আপনার স্ক্রিন দেখা না যায় তার জন্য ডিসপ্লে আড়াল করে রাখুন। স্ক্রিন আড়াল করে রাখার পর, সেটি স্বাভাবিক অবস্থায় ফিরিয়ে আনুন।</string>
   <string name="summary_control_speak_time">আপনি স্ক্রিন চালু করলে সময় জোরে শোনা যাবে কিনা তা পরিবর্তন করুন</string>
   <string name="summary_show_keyboard_shortcuts_preferences">কীবোর্ড শর্টকাটের তালিকা খুলুন</string>
-  <string name="summary_talkback_preferences">SandFly সেটিংস খুলুন</string>
+  <string name="summary_talkback_preferences">Karsa সেটিংস খুলুন</string>
   <string name="summary_braile_display_preferences">ব্রেইল ডিসপ্লে সেটিংস খুলুন</string>
   <string name="summary_system_actions">সব অ্যাপ এবং \'দ্রুত সেটিংস\' বিকল্পে যান</string>
   <string name="summary_tts_settings">\'টেক্সট-টু-স্পিচ\' সেটিংস খুলুন</string>
@@ -536,14 +536,14 @@
   <string name="summary_row">কোনও টেবিলের একটি রো থেকে আরেকটিতে যান</string>
   <string name="summary_column">কোনও টেবিলের একটি কলাম থেকে আরেকটিতে যান</string>
   <string name="summary_granularity_default">একবারে শুধুমাত্র একটি আইটেম পড়ুন</string>
-  <string name="summary_speech_rate">SandFly কত দ্রুত কথা বলবে তা পরিবর্তন করুন</string>
+  <string name="summary_speech_rate">Karsa কত দ্রুত কথা বলবে তা পরিবর্তন করুন</string>
   <string name="summary_selector_menu_verbosity">\'কী\', ব্যবহার সম্পর্কিত পরামর্শ এবং আরও অনেক কিছু জোরে পড়া হবে কিনা তা পরিবর্তন করুন</string>
   <string name="summary_selector_menu_punctuation">যতিচিহ্ন এবং প্রতীক চিহ্ন পড়ে শোনানো হবে কিনা ঠিক করুন</string>
   <string name="summary_language">উপলভ্য থাকা টেক্সট-টু-স্পিচ ভাষা থেকে কথ্য ভাষা পরিবর্তন করুন</string>
   <string name="summary_sound_feedback">স্ক্রিনে এক জায়গা থেকে অন্য জায়গাতে নেভিগেট করে যাওয়ার সময় সাউন্ড এফেক্ট শুনুন, যেমন কোনও কাজ করা হয়েছে তা কনফার্ম করার জন্য \'বিপ\' করে শব্দ শোনা যায়</string>
   <string name="summary_vibration_feedback">আইটেম বেছে নেওয়ার মতো কোনও কাজ হলে ভাইব্রেশন অনুভব করুন। এটি অ্যাপ বা সিস্টেমে থেকে আসা ভাইব্রেশনে কোনও প্রভাব ফেলে না।</string>
   <string name="summary_hide_screen">আপনার ডিসপ্লে আড়াল করুন যাতে আপনার স্ক্রিন সবাই দেখতে না পান</string>
-  <string name="summary_audio_ducking">SandFly কথা বলার সময় ডিভাইসে চলতে থাকা অন্যান্য অডিওর ভলিউম কম করে দিন</string>
+  <string name="summary_audio_ducking">Karsa কথা বলার সময় ডিভাইসে চলতে থাকা অন্যান্য অডিওর ভলিউম কম করে দিন</string>
   <string name="summary_support_scroll_seq">সামনের দিকে অথবা পিছনের দিকে স্ক্রল করুন</string>
   <string name="summary_support_change_a11y_volume">অ্যাক্সেসিবিলিটি ভলিউম বাড়ায় অথবা কমায়</string>
   <string name="summary_support_change_touch_explore_latency">টাইপিং ফোকাস ডিলে বাড়ান বা কমান</string>
@@ -552,7 +552,7 @@
   <string name="summary_screen_overview_no_actions">স্ক্রিনে থাকা কন্টেন্টের সারসংক্ষেপ শুনুন</string>
   <string name="summary_image_caption">বাছাই করা ইমেজে থাকা টেক্সট ও আইকনগুলি পড়ে শোনাও</string>
   <string name="summary_typo_suggestions">টাইপোর উপরে কার্সার থাকার সময় এটি দেখায়</string>
-  <string name="summary_cache_keyboard_keys">আপনি টাইপ করার সময় ডিলে কমাতে, SandFly আগে থেকে ঘোষণা লোড করে</string>
+  <string name="summary_cache_keyboard_keys">আপনি টাইপ করার সময় ডিলে কমাতে, Karsa আগে থেকে ঘোষণা লোড করে</string>
   <string name="summary_cache_keyboard_keys_disabled">এই ফিচার ব্যবহার করতে Google স্পিচ-টু-টেক্সট ব্যবহার করুন</string>
   <string name="title_pref_shortcut_up">উপরের দিকে সোয়াইপ করুন</string>
   <string name="title_pref_shortcut_up_xr">সেকেন্ডারি পাম ভিতরের দিকে নিয়ে এসে পিঞ্চ করে উপরের দিকে সোয়াইপ করুন</string>
@@ -608,7 +608,7 @@
   <string name="title_pref_shortcut_2finger_3tap_hold">২টি আঙুল দিয়ে তিনবার ট্যাপ করে ধরে থাকুন</string>
   <string name="title_pref_shortcut_3finger_3tap_hold">৩টি আঙ্গুল দিয়ে ট্রিপল ট্যাপ করে ধরে থাকুন</string>
   <string name="gesture_name_unknown">অজানা জেসচার</string>
-  <string name="gesture_name_pass_through">সিস্টেম জেসচার ব্যবহার করতে SandFly জেসচার এড়িয়ে চলুন</string>
+  <string name="gesture_name_pass_through">সিস্টেম জেসচার ব্যবহার করতে Karsa জেসচার এড়িয়ে চলুন</string>
   <string name="gesture_name_touch_explore">টাচ করার মাধ্যমে কোনও টেক্সট পড়ে শোনানো</string>
   <string name="gesture_name_double_tap">ডবল ট্যাপ করুন</string>
   <string name="gesture_name_double_tap_xr">ডবল পিঞ্চ</string>
@@ -640,26 +640,26 @@
   <string name="title_pref_system_physical_keyboard">Android-এর ফিজিক্যাল কীবোর্ড সেটিংস</string>
   <string name="title_pref_keypad_letter_keys">অক্ষর কী দিয়ে কীপ্যাডের বোতাম প্রেস হয়</string>
   <string name="title_pref_enter_sends_messages">Enter প্রেস করলে মেসেজ পাঠানো হয়</string>
-  <string name="sandfly_keyboard_name">SandFly কীবোর্ড</string>
-  <string name="title_pref_sandfly_keyboard_held_keys">কী ধরে রাখলে যা টাইপ হয়</string>
-  <string-array name="pref_sandfly_keyboard_held_keys_entries">
+  <string name="karsa_keyboard_name">Karsa কীবোর্ড</string>
+  <string name="title_pref_karsa_keyboard_held_keys">কী ধরে রাখলে যা টাইপ হয়</string>
+  <string-array name="pref_karsa_keyboard_held_keys_entries">
     <item>Alt অক্ষর</item>
     <item>বড় হাতের অক্ষর</item>
     <item>রিপিট হওয়া অক্ষর</item>
   </string-array>
   <string name="shortcut_search_emoji">ইমোজি সার্চ করুন</string>
   <string name="shortcut_choose_symbol">একটি চিহ্ন বেছে নিন</string>
-  <string name="sandfly_keyboard_emoji_search">ইমোজি সার্চ</string>
-  <string name="sandfly_keyboard_symbols">চিহ্ন</string>
-  <string name="sandfly_keyboard_chooser_item">%1$s, %3$dটির মধ্যে %2$d</string>
-  <string name="sandfly_keyboard_no_matches">কোনো মিল নেই</string>
-  <string name="sandfly_keyboard_chooser_closed">বন্ধ হয়েছে</string>
-  <string name="sandfly_keyboard_needed">টেক্সট ফিল্ডে SandFly কীবোর্ড প্রয়োজন</string>
+  <string name="karsa_keyboard_emoji_search">ইমোজি সার্চ</string>
+  <string name="karsa_keyboard_symbols">চিহ্ন</string>
+  <string name="karsa_keyboard_chooser_item">%1$s, %3$dটির মধ্যে %2$d</string>
+  <string name="karsa_keyboard_no_matches">কোনো মিল নেই</string>
+  <string name="karsa_keyboard_chooser_closed">বন্ধ হয়েছে</string>
+  <string name="karsa_keyboard_needed">টেক্সট ফিল্ডে Karsa কীবোর্ড প্রয়োজন</string>
   <string name="shortcut_toggle_editing_mode">এডিটিং মোড চালু বা বন্ধ করুন</string>
-  <string name="sandfly_keyboard_editing_mode_on">এডিটিং মোড চালু</string>
-  <string name="sandfly_keyboard_editing_mode_off">এডিটিং মোড বন্ধ</string>
-  <string name="sandfly_keyboard_selecting_on">বেছে নেওয়া চালু</string>
-  <string name="sandfly_keyboard_selecting_off">বেছে নেওয়া বন্ধ</string>
+  <string name="karsa_keyboard_editing_mode_on">এডিটিং মোড চালু</string>
+  <string name="karsa_keyboard_editing_mode_off">এডিটিং মোড বন্ধ</string>
+  <string name="karsa_keyboard_selecting_on">বেছে নেওয়া চালু</string>
+  <string name="karsa_keyboard_selecting_off">বেছে নেওয়া বন্ধ</string>
   <string name="keycombo_only_while_editing">শুধু এডিট করার সময়</string>
   <string name="keycombo_keys_while_editing">এডিট করার সময় <xliff:g id="keys" example="Alt+Space">%1$s</xliff:g></string>
   <string name="value_keyboard_echo_none">কোনওটিই নয়</string>
@@ -680,7 +680,7 @@
   <string name="label_dialog_text">এই এলিমেন্টের লেবেল হিসেবে ব্যবহারের জন্য কিছু লিখুন\nঅভ্যন্তরীণ দৃশ্যের নাম: %1$s</string>
   <string name="label_dialog_edit_hint">লেবেলের পাঠ্য</string>
   <string name="label_import">কাস্টম লেবেলগুলি আমদানি করুন</string>
-  <string name="label_import_dialog_title">SandFly এ কাস্টম লেবেলগুলি আমদানি করুন</string>
+  <string name="label_import_dialog_title">Karsa এ কাস্টম লেবেলগুলি আমদানি করুন</string>
   <string name="label_import_dialog_message">কোনো দ্বন্দ্বের ক্ষেত্রে আপনি বিদ্যমান লেবেলগুলি ওভাররাইড করতে বা এড়িয়ে যেতে চান কি না নির্দিষ্ট করুন</string>
   <string name="label_import_dialog_skip">এড়িয়ে যান</string>
   <string name="label_import_dialog_override">ওভাররাইড করুন</string>
@@ -693,7 +693,7 @@
   <string name="label_choose_app_to_import">লেবেলগুলি আমদানি করার জন্য অ্যাপ্লিকেশান বেছে নিন:</string>
   <string name="label_choose_app_to_export">লেবেলগুলি রপ্তানি করতে অ্যাপ্লিকেশান চয়্ন করুন:</string>
   <string name="dialog_title_dim_screen">স্ক্রিন লুকাবেন?</string>
-  <string name="dialog_message_dim_screen">গোপনীয়তা উন্নত করতে এটি ডিসপ্লে বন্ধ করে দেয়। কিছু কন্টেন্ট এখনও দেখা যেতে পারে, যেমন ডিসপ্লে আবার চালু করার মেসেজ অথবা SandFly-এর মতো অ্যাক্সেসিবিলিটি ফিচারের মেনু।</string>
+  <string name="dialog_message_dim_screen">গোপনীয়তা উন্নত করতে এটি ডিসপ্লে বন্ধ করে দেয়। কিছু কন্টেন্ট এখনও দেখা যেতে পারে, যেমন ডিসপ্লে আবার চালু করার মেসেজ অথবা Karsa-এর মতো অ্যাক্সেসিবিলিটি ফিচারের মেনু।</string>
   <string name="button_disable_all_events">সবগুলি অক্ষম করুন</string>
   <string name="button_enable_all_events">সবগুলি সক্ষম করুন</string>
   <string name="dialog_title_disable_exploration">“স্পর্শ করে অন্বেষণ করা” বন্ধ করবেন?</string>
@@ -710,7 +710,7 @@
   <string name="dialog_title_diagnosis_mode">\'ডায়গনোসিস মোড\' চালু করবেন?</string>
   <string name="dialog_message_diagnosis_mode">\'ডায়গনোসিস মোড\' ডিবাগিং করতে সাহায্য করে।  \'ডায়গনোসিস মোড\' সিস্টেম লগে স্ক্রিনের কন্টেন্ট ক্যাপচার করতে ৪টি আঙ্গুলের মাধ্যম জেসচার ট্যাপ ওভাররাইড করে।  স্ক্রিন কন্টেন্টে ব্যক্তিগত তথ্য থাকতে পারে। \n\n \'ডায়গনোসিস মোড\' চালু করতে চান?</string>
   <string name="title_request_phone_permission">ফোন অ্যাক্সেস করার অনুমতি দেবেন?</string>
-  <string name="message_request_phone_permission">আপনি কলে থাকার সময় এটি SandFly-এর ঘোষণা কমাতে সাহায্য করে</string>
+  <string name="message_request_phone_permission">আপনি কলে থাকার সময় এটি Karsa-এর ঘোষণা কমাতে সাহায্য করে</string>
   <string name="continue_button">চালিয়ে যান</string>
   <string name="links">লিঙ্ক</string>
   <string name="start_of_page">এর আগে কোনও %1$s নেই</string>
@@ -766,7 +766,7 @@
   <string name="title_pref_a11y_volume">অ্যাক্সেসিবিলিটি ভলিউম</string>
   <string name="title_pref_touch_explore_latency">টাইপিং ফোকাস ডিলে</string>
   <string name="title_pref_touch_focus_latency">ফোকাস ডিলে</string>
-  <string name="message_pref_touch_focus_latency">ডিলে কম হলে স্ক্রিন টাচ করার পরে SandFly আরও তাড়াতাড়ি বলে</string>
+  <string name="message_pref_touch_focus_latency">ডিলে কম হলে স্ক্রিন টাচ করার পরে Karsa আরও তাড়াতাড়ি বলে</string>
   <string name="message_pref_typing_method_prefix">টাইপ করার সময় সবচেয়ে কম ডিলের জন্য, \"যেকোনও কী বেছে নিতে আঙুল দিয়ে টাচ করে ধরে থাকুন ও তারপর আঙুল সরিয়ে নিন\" বিকল্পটি বেছে নিন</string>
   <string name="message_pref_typing_method_postfix">এছাড়াও, আপনি যেকোনও সময় টাইপ করার জন্য স্প্লিট-ট্যাপ ব্যবহার করতে পারবেন। এই কাজটি করার জন্য, যেকোনও \'কী\' বেছে নিতে, একটি আঙুল দিয়ে হোল্ড করুন এবং স্ক্রিনে ট্যাপ করতে অন্য আঙুল ব্যবহার করুন।</string>
   <string name="title_pref_talkback_speech_rate">স্পিচ রেট</string>
@@ -796,13 +796,13 @@
   <string name="msg_matches_found">{matches,plural, =0{এই স্ক্রিনে মিলে যায় এমন কিছু নেই}=1{#টি মিল আছে}one{#টি মিল আছে}other{#টি মিল আছে}}</string>
   <string name="msg_no_matches">এই স্ক্রিনে এমন কিছু নেই</string>
   <string name="dialog_title_continuous_reading_mode">পড়তে থাকুন মোড কীভাবে কাজ করে</string>
-  <string name="dialog_message_continuous_reading_mode">\"উপর থেকে পড়ুন\" বা \"ফোকাস করা আইটেম থেকে পড়ুন\" বেছে নেওয়ার পরেও, টেক্সট পড়ার সময় আপনি পূর্ববর্তী বা পরবর্তী আইটেমে নেভিগেট করতে পারবেন। এর সাহায্যে আপনি সহজেই এগিয়ে যেতে বা ফিরে যেতে পারবেন।\n\nSandFly কথা বলার সময়, ভলিউম অ্যাডজাস্ট করতে, ভলিউম বাড়ানো বা কমানোর \'কী\' প্রেস করুন।</string>
+  <string name="dialog_message_continuous_reading_mode">\"উপর থেকে পড়ুন\" বা \"ফোকাস করা আইটেম থেকে পড়ুন\" বেছে নেওয়ার পরেও, টেক্সট পড়ার সময় আপনি পূর্ববর্তী বা পরবর্তী আইটেমে নেভিগেট করতে পারবেন। এর সাহায্যে আপনি সহজেই এগিয়ে যেতে বা ফিরে যেতে পারবেন।\n\nKarsa কথা বলার সময়, ভলিউম অ্যাডজাস্ট করতে, ভলিউম বাড়ানো বা কমানোর \'কী\' প্রেস করুন।</string>
   <string name="always_show_this_message_label">এই মেসেজটি সবসময় দেখানো হবে</string>
-  <string name="dialog_title_voice_commands">SandFly কন্ট্রোল করার জন্য ভয়েস কমান্ড ব্যবহার করুন</string>
-  <string name="dialog_message_voice_commands">এখানে কয়েকটি জিনিস আপনি বলতে পারেন:\n\n• কপি করুন\n• ফোকাস করা আইটেম থেকে পড়ুন\n• খুঁজুন [সেভ করুন]\n• বলুন [আরও দ্রুত]\n• SandFly সেটিংস\n\nসব ভয়েস কমান্ডের তালিকার জন্য \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" বলুন</string>
+  <string name="dialog_title_voice_commands">Karsa কন্ট্রোল করার জন্য ভয়েস কমান্ড ব্যবহার করুন</string>
+  <string name="dialog_message_voice_commands">এখানে কয়েকটি জিনিস আপনি বলতে পারেন:\n\n• কপি করুন\n• ফোকাস করা আইটেম থেকে পড়ুন\n• খুঁজুন [সেভ করুন]\n• বলুন [আরও দ্রুত]\n• Karsa সেটিংস\n\nসব ভয়েস কমান্ডের তালিকার জন্য \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" বলুন</string>
   <string name="start_voice_command">ভয়েস কমান্ড ব্যবহার করুন</string>
-  <string name="dialog_title_pass_through_mode">সিস্টেম জেসচার ব্যবহার করার জন্য SandFly জেসচার এড়িয়ে যান</string>
-  <string name="dialog_message_pass_through_mode">চাইম শুনলে, আপনি একটি সিস্টেম জেসচার ব্যবহার করতে পারবেন যা SandFly-এ ব্যবহার করা যায় না। এটিকে \'পাস-থ্রু\' জেসচার বলে।</string>
+  <string name="dialog_title_pass_through_mode">সিস্টেম জেসচার ব্যবহার করার জন্য Karsa জেসচার এড়িয়ে যান</string>
+  <string name="dialog_message_pass_through_mode">চাইম শুনলে, আপনি একটি সিস্টেম জেসচার ব্যবহার করতে পারবেন যা Karsa-এ ব্যবহার করা যায় না। এটিকে \'পাস-থ্রু\' জেসচার বলে।</string>
   <string name="hint_pass_through_mode_on_for_keyboard_shortcuts">পরবর্তী কী প্রেস করা এড়িয়ে যায়</string>
   <string name="screen_search_hint_type_search_screen">স্ক্রিনে সার্চ করুন</string>
   <string name="screen_search_hint_type_search_headings">শিরোনাম সার্চ করুন</string>
@@ -811,7 +811,7 @@
   <string name="screen_search_hint_type_search_controls">কন্ট্রোল সার্চ করুন</string>
   <string name="screen_search_hint_type_search_tables">টেবিল সার্চ করুন</string>
   <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">SandFly-এর বিজ্ঞপ্তি চ্যানেল</string>
+  <string name="talkback_notification_channel_description">Karsa-এর বিজ্ঞপ্তি চ্যানেল</string>
   <string name="speech_pitch_maximum">স্পিচের সবচেয়ে বেশি পিচ</string>
   <string name="speech_pitch_minimum">স্পিচের সবচেয়ে কম পিচ</string>
   <string name="reset_speech_rate_and_pitch">স্পিচ রেট ও পিচ রিসেট করুন</string>
@@ -825,13 +825,13 @@
   <string name="adjust_granularity_hint">%2$s-এর হিসেবে পড়ার জন্য %1$s</string>
   <string name="adjust_typo_hint">সাজেশনের জন্য %1$s।</string>
   <string name="use_action_hint">অ্যাকশনটি করতে ডবল ট্যাপ করুন</string>
-  <string name="no_adjust_setting_gesture">এটি ব্যবহার করার জন্য, SandFly সেটিংসে গিয়ে \'<xliff:g example="selected setting next action">%1$s</xliff:g>\'-এর জন্য জেসচার যোগ করুন</string>
-  <string name="no_navigate_typo_gesture">এটি ব্যবহার করার জন্য, SandFly সেটিংসে গিয়ে বানান পরীক্ষার জন্য জেসচার যোগ করুন</string>
+  <string name="no_adjust_setting_gesture">এটি ব্যবহার করার জন্য, Karsa সেটিংসে গিয়ে \'<xliff:g example="selected setting next action">%1$s</xliff:g>\'-এর জন্য জেসচার যোগ করুন</string>
+  <string name="no_navigate_typo_gesture">এটি ব্যবহার করার জন্য, Karsa সেটিংসে গিয়ে বানান পরীক্ষার জন্য জেসচার যোগ করুন</string>
   <string name="use_spelling_suggestion_hint">টেক্সট পরিবর্তন করতে ডবল ট্যাপ করুন</string>
   <string name="screen_search_keyword_hint">কীওয়ার্ড হল %1$s</string>
-  <string name="screen_search_no_keyword_hint">এখনও কোনও কীওয়ার্ড নেই। নতুন সার্চ শুরু করতে, ৩টি আঙুল দিয়ে ট্যাপ করে ধরে থাকুন অথবা SandFly মেনু থেকে \'স্ক্রিন সার্চ\' ফিচার খুলুন।</string>
-  <string name="screen_search_no_keyword_hint_pre_r">এখনও কোনও কীওয়ার্ড নেই। নতুন সার্চ শুরু করতে, বাঁদিকে তারপর নিচে সোয়াইপ করুন অথবা SandFly মেনু থেকে \'স্ক্রিন সার্চ\' ফিচার খুলুন।</string>
-  <string name="switch_to_braille_keyboard_failure_msg">ব্রেইল কীবোর্ড চালু করা নেই। SandFly সেটিংস থেকে ব্রেইল কীবোর্ড চালু করে আবার চেষ্টা করুন।</string>
+  <string name="screen_search_no_keyword_hint">এখনও কোনও কীওয়ার্ড নেই। নতুন সার্চ শুরু করতে, ৩টি আঙুল দিয়ে ট্যাপ করে ধরে থাকুন অথবা Karsa মেনু থেকে \'স্ক্রিন সার্চ\' ফিচার খুলুন।</string>
+  <string name="screen_search_no_keyword_hint_pre_r">এখনও কোনও কীওয়ার্ড নেই। নতুন সার্চ শুরু করতে, বাঁদিকে তারপর নিচে সোয়াইপ করুন অথবা Karsa মেনু থেকে \'স্ক্রিন সার্চ\' ফিচার খুলুন।</string>
+  <string name="switch_to_braille_keyboard_failure_msg">ব্রেইল কীবোর্ড চালু করা নেই। Karsa সেটিংস থেকে ব্রেইল কীবোর্ড চালু করে আবার চেষ্টা করুন।</string>
   <string name="suggestions_window_available">সাজেশন উপলভ্য</string>
   <string name="suggestions_window_available_with_gesture">সাজেশন উপলভ্য। অ্যাক্সেস করতে, %1$s</string>
   <string name="heads_up_window_available">বিজ্ঞপ্তি উপলভ্য আছে</string>
@@ -845,25 +845,25 @@
   <string name="training_finish_button">শেষ করুন</string>
   <string name="training_navigate_up">উপরের দিকে নেভিগেট করুন</string>
   <string name="training_tip">পরামর্শ</string>
-  <string name="tv_training_overview_step_title">SandFly কীভাবে কাজ করে</string>
-  <string name="tv_training_overview_step_summary">SandFly হল Google-এর TalkBack-এর উপর ভিত্তি করে তৈরি একটি স্ক্রিন রিডার। এটি স্ক্রিনে থাকা টেক্সট জোরে বলে এবং পড়ে শোনায়, যাতে আপনি স্ক্রিনের দিকে না তাকিয়েই ডিভাইস ব্যবহার করতে পারেন।\n\nSandFly চালু থাকলে, স্ক্রিনে বেছে নেওয়া আইটেম জোরে বলা হয়, কখনও কখনও অতিরিক্ত বা প্রাসঙ্গিক তথ্য যোগ করা হয়।\n\nচালিয়ে যেতে \'বেছে নিন\' বোতামে প্রেস করুন। \'বেছে নিন\' বোতামটি দিকনির্দেশ দেখানো প্যাডের মাঝখানে থাকে। এটি আপনার রিমোটের উপরে থাকা বড়, গোলাকার একটি বোতাম।</string>
+  <string name="tv_training_overview_step_title">Karsa কীভাবে কাজ করে</string>
+  <string name="tv_training_overview_step_summary">Karsa হল Google-এর TalkBack-এর উপর ভিত্তি করে তৈরি একটি স্ক্রিন রিডার। এটি স্ক্রিনে থাকা টেক্সট জোরে বলে এবং পড়ে শোনায়, যাতে আপনি স্ক্রিনের দিকে না তাকিয়েই ডিভাইস ব্যবহার করতে পারেন।\n\nKarsa চালু থাকলে, স্ক্রিনে বেছে নেওয়া আইটেম জোরে বলা হয়, কখনও কখনও অতিরিক্ত বা প্রাসঙ্গিক তথ্য যোগ করা হয়।\n\nচালিয়ে যেতে \'বেছে নিন\' বোতামে প্রেস করুন। \'বেছে নিন\' বোতামটি দিকনির্দেশ দেখানো প্যাডের মাঝখানে থাকে। এটি আপনার রিমোটের উপরে থাকা বড়, গোলাকার একটি বোতাম।</string>
   <string name="tv_training_remote_step_title">আপনার রিমোট ব্যবহার করে</string>
   <string name="tv_training_remote_step_summary">আপনার রিমোটের উপরে থাকা গোলাকার দিকনির্দেশ দেখানো বোতাম ব্যবহার করার মাধ্যমে স্ক্রিনের চারদিকে নেভিগেট করুন। বেছে নিতে, আপনার রিমোটের উপরে থাকা দিকনির্দেশ দেখানো বোতামের মাঝখানে প্রেস করুন।\n\nবাঁদিকে দ্বিতীয় সারিতে আপনি \'ফিরে যান\' বোতাম দেখতে পাবেন। ডানদিকে \'ভয়েস সহায়তা\' বোতাম দেখতে পাবেন।\n\nবাঁদিকে তৃতীয় সারিতে, \'হোম\' বোতাম দেখা যাবে। ডানদিকে \'মিউট\' বোতাম দেওয়া আছে।\n\nবাঁদিকে চতুর্থ সারিতে, \'YouTube শর্টকাট\' বোতাম রয়েছে। ডানদিকে \'Netflix শর্টকাট\' বোতাম দেওয়া আছে।\n\nনিচের সারিতে দু\'টি ছোট বোতাম রয়েছে। বাঁদিকের বোতামটি হল \'পাওয়ার\' বোতাম। ডানদিকের বোতামটি প্রেস করলে টিভির ইনপুট মেনু খুলবে।\n\nরিমোটের ডানদিকে, \'ভলিউম\' বোতাম রয়েছে।\n\nচালিয়ে যেতে \'বেছে নিন\' বোতামে প্রেস করুন।</string>
-  <string name="tv_training_shortcut_step_title">SandFly-এর শর্টকাট</string>
-  <string name="tv_training_shortcut_step_summary">SandFly-এর শর্টকাট অ্যাক্সেস করতে, নিচের ও ফিরে যাওয়ার বোতাম একসাথে প্রেস করে ৩ সেকেন্ড ধরে রাখুন। এর ফলে হয় SandFly বন্ধ বা চালু হবে।\n\nএছাড়াও, আপনার টিভির সেটিংস থেকে আপনি এই শর্টকাট ব্যবহার করতে পারবেন।\n\nচালিয়ে যেতে \'বেছে নিন\' বোতাম প্রেস করুন।</string>
-  <string name="new_feature_in_talkback_title">SandFly-এর নতুন ফিচার</string>
+  <string name="tv_training_shortcut_step_title">Karsa-এর শর্টকাট</string>
+  <string name="tv_training_shortcut_step_summary">Karsa-এর শর্টকাট অ্যাক্সেস করতে, নিচের ও ফিরে যাওয়ার বোতাম একসাথে প্রেস করে ৩ সেকেন্ড ধরে রাখুন। এর ফলে হয় Karsa বন্ধ বা চালু হবে।\n\nএছাড়াও, আপনার টিভির সেটিংস থেকে আপনি এই শর্টকাট ব্যবহার করতে পারবেন।\n\nচালিয়ে যেতে \'বেছে নিন\' বোতাম প্রেস করুন।</string>
+  <string name="new_feature_in_talkback_title">Karsa-এর নতুন ফিচার</string>
   <string name="exit_tutorial_title">রিভিউ করা শেষ হয়েছে?</string>
-  <string name="exit_tutorial_content">SandFly সেটিংস থেকে যেকোনও সময়ে আপনি টিউটোরিয়ালে ফিরে আসতে পারবেন।</string>
-  <string name="exit_onboarding_content">SandFly সেটিংস থেকে যেকোনও সময় নতুন ফিচার পর্যালোচনা করার জন্য ফিরতে পারবেন।</string>
+  <string name="exit_tutorial_content">Karsa সেটিংস থেকে যেকোনও সময়ে আপনি টিউটোরিয়ালে ফিরে আসতে পারবেন।</string>
+  <string name="exit_onboarding_content">Karsa সেটিংস থেকে যেকোনও সময় নতুন ফিচার পর্যালোচনা করার জন্য ফিরতে পারবেন।</string>
   <string name="keep_reviewing_tutorial_button">রিভিউ করা চালিয়ে যান</string>
-  <string name="welcome_to_updated_talkback_title">আপডেট করা SandFly-এ স্বাগতম</string>
+  <string name="welcome_to_updated_talkback_title">আপডেট করা Karsa-এ স্বাগতম</string>
   <string name="navigation_heading">নেভিগেশন</string>
   <string name="setting_selector_heading">রিডিং কন্ট্রোল</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">ভিডিও বা মিউজিক অ্যাপে মিডিয়া থামানো বা চালানোর জন্য, ২টি আঙুল দিয়ে ডবল-ট্যাপ করুন। এখনই ব্যবহার করে দেখুন।</string>
   <string name="new_shortcut_gesture_pause_or_play_media_subtext">ফোন কলে উত্তর দেওয়া বা কলটি শেষ করার মতো জিনিসের জন্য অন্য অ্যাপগুলি এই জেসচার ব্যবহার করতে পারে। সমস্ত অ্যাপে এই জেসচার কাজ নাও করতে পারে</string>
   <string name="new_shortcut_gesture_pause_media_announcement">মিডিয়া বন্ধ হয়ে গেছে বা চলছে। সাধারণত, বর্তমানে চলতে থাকা ভিডিও বা গান বন্ধ হয়ে যাবে বা চলতে থাকবে। চালিয়ে যাওয়ার জন্য ডানদিকে সোয়াইপ করুন।</string>
-  <string name="new_shortcut_gesture_stop_speech_text">SandFly-এর কথা বলা অস্থায়ীভাবে বন্ধ করার জন্য, ২টি আঙুল দিয়ে ট্যাপ করুন।</string>
-  <string name="new_shortcut_gesture_stop_speech_announcement">SandFly স্পিচ বন্ধ হয়ে গেছে। সাধারণত SandFly বর্তমানে যে কথাটা বলছে তার মাঝেই এটা বন্ধ হয়ে যায়। চালিয়ে যাওয়ার জন্য ডানদিকে সোয়াইপ করুন।</string>
+  <string name="new_shortcut_gesture_stop_speech_text">Karsa-এর কথা বলা অস্থায়ীভাবে বন্ধ করার জন্য, ২টি আঙুল দিয়ে ট্যাপ করুন।</string>
+  <string name="new_shortcut_gesture_stop_speech_announcement">Karsa স্পিচ বন্ধ হয়ে গেছে। সাধারণত Karsa বর্তমানে যে কথাটা বলছে তার মাঝেই এটা বন্ধ হয়ে যায়। চালিয়ে যাওয়ার জন্য ডানদিকে সোয়াইপ করুন।</string>
   <string name="new_shortcut_gesture_copy_text_text">টেক্সট কপি করার জন্য, ৩টি আঙুল দিয়ে ডবল-ট্যাপ করুন।</string>
   <string name="new_shortcut_gesture_copy_text_announcement">টেক্সট কপি করা হয়েছে। সাধারণত, এটি আপনার বেছে নেওয়া টেক্সটটি কপি করবে। চালিয়ে যাওয়ার জন্য ডানদিকে সোয়াইপ করুন।</string>
   <string name="new_shortcut_gesture_paste_text_text">টেক্সট পেস্ট করার জন্য, ৩টি আঙ্গুল দিয়ে ট্রিপল-ট্যাপ করুন।</string>
@@ -873,27 +873,27 @@
   <string name="new_shortcut_gesture_selection_mode_text">টেক্সট বেছে নেওয়ার মোড শুরু বা শেষ করতে, ২টি আঙ্গুল দিয়ে ডবল-ট্যাপ করে ধরে থাকুন।</string>
   <string name="new_shortcut_gesture_selection_mode_on_announcement">বেছে নেওয়ার মোড চালু অথবা বন্ধ আছে। সাধারণত, আপনি যদি কোনও ইনপুট ফিল্ডের মধ্যে থাকেন তাহলে এটি টেক্সট বেছে নেওয়ার মোডটি বন্ধ করবে। চালিয়ে যাওয়ার জন্য ডানদিকে সোয়াইপ করুন।</string>
   <string name="new_shortcut_gesture_reading_menu_text">রিডিং কন্ট্রোল ব্যবহার করার জন্য, ৩টি আঙুল দিয়ে বাঁদিকে অথবা ডানদিকে সোয়াইপ করুন। ৩টি আঙুল দিয়ে উপরে অথবা নিচের দিকেও সোয়াইপ করতে পারেন।</string>
-  <string name="new_shortcut_gesture_note">মনে রাখবেন: আপনার কয়েকটি জেসচার কাস্টমাইজ করেছেন, তাই এই তথ্যটি সঠিক নাও হতে পারে। আপনার জেসচার পর্যালোচনার জন্য, SandFly সেটিংসে যান।</string>
-  <string name="welcome_to_android11_text">আরও দ্রুত এবং সহজে যাতে SandFly ব্যবহার করা যায় তার জন্য নতুন জেসচার যোগ করা হয়েছে।\n\nএই স্ক্রিনে, নতুন জেসচারগুলি আপনি ব্যবহার করে দেখতে পারেন। আপনি যেকোনও সময় SandFly সেটিংস থেকে এই তথ্যটি পর্যালোচনা করতে পারেন।</string>
-  <string name="new_gesture_notification_title">SandFly-এ নতুন জেসচার</string>
-  <string name="new_gesture_notification_content">নতুন জেসচার সহ SandFly আরও দ্রুত কীভাবে ব্যবহার করা যায় তা জানতে ট্যাপ করুন।</string>
+  <string name="new_shortcut_gesture_note">মনে রাখবেন: আপনার কয়েকটি জেসচার কাস্টমাইজ করেছেন, তাই এই তথ্যটি সঠিক নাও হতে পারে। আপনার জেসচার পর্যালোচনার জন্য, Karsa সেটিংসে যান।</string>
+  <string name="welcome_to_android11_text">আরও দ্রুত এবং সহজে যাতে Karsa ব্যবহার করা যায় তার জন্য নতুন জেসচার যোগ করা হয়েছে।\n\nএই স্ক্রিনে, নতুন জেসচারগুলি আপনি ব্যবহার করে দেখতে পারেন। আপনি যেকোনও সময় Karsa সেটিংস থেকে এই তথ্যটি পর্যালোচনা করতে পারেন।</string>
+  <string name="new_gesture_notification_title">Karsa-এ নতুন জেসচার</string>
+  <string name="new_gesture_notification_content">নতুন জেসচার সহ Karsa আরও দ্রুত কীভাবে ব্যবহার করা যায় তা জানতে ট্যাপ করুন।</string>
   <string name="dump_node_tree_description">লগে নোড ট্রি প্রিন্ট করা হয়েছে।</string>
   <string name="report_gesture_description">সম্প্রতি পারফর্ম করা জেসচার এখানে দেওয়া হয়েছে, কোন জেসচারটি সঠিক নয় সেই বিষয়ে রিপোর্ট করুন এবং কীভাবে জেসচার উন্নত করা যায় তা বলুন।</string>
-  <string name="update_welcome_talkback_16.1">এই SandFly আপডেটের ফলে আরও অনেক ভাষায় \'স্ক্রিনের বিবরণ দিন\' ফিচার এবং অন্যান্য কোয়ালিটি সংক্রান্ত উন্নতি এসেছে, যা SandFly ব্যবহার করা আরও সহজ করে তোলে।\n\nপরবর্তী কয়েকটি স্ক্রিনে আপনি এইসব পরিবর্তন সম্পর্কে আরও জানতে পারবেন।\n\nআপনি পরে SandFly সেটিংস &gt; SandFly-এর নতুন ফিচার বিকল্পে গিয়ে এই তথ্য পর্যালোচনা করতে পারবেন।</string>
-  <string name="update_welcome_talkback_16.1_tts">এই SandFly আপডেটের ফলে আরও অনেক ভাষায় \'স্ক্রিনের বিবরণ দিন\' ফিচার এবং অন্যান্য কোয়ালিটি সংক্রান্ত উন্নতি এসেছে, যা SandFly ব্যবহার করা আরও সহজ করে তোলে।\n\nপরবর্তী কয়েকটি স্ক্রিনে আপনি এইসব পরিবর্তন সম্পর্কে আরও জানতে পারবেন।\n\nআপনি পরে SandFly সেটিংস তারপরে SandFly-এর নতুন ফিচার বিকল্পে গিয়ে এই তথ্য পর্যালোচনা করতে পারবেন।</string>
+  <string name="update_welcome_talkback_16.1">এই Karsa আপডেটের ফলে আরও অনেক ভাষায় \'স্ক্রিনের বিবরণ দিন\' ফিচার এবং অন্যান্য কোয়ালিটি সংক্রান্ত উন্নতি এসেছে, যা Karsa ব্যবহার করা আরও সহজ করে তোলে।\n\nপরবর্তী কয়েকটি স্ক্রিনে আপনি এইসব পরিবর্তন সম্পর্কে আরও জানতে পারবেন।\n\nআপনি পরে Karsa সেটিংস &gt; Karsa-এর নতুন ফিচার বিকল্পে গিয়ে এই তথ্য পর্যালোচনা করতে পারবেন।</string>
+  <string name="update_welcome_talkback_16.1_tts">এই Karsa আপডেটের ফলে আরও অনেক ভাষায় \'স্ক্রিনের বিবরণ দিন\' ফিচার এবং অন্যান্য কোয়ালিটি সংক্রান্ত উন্নতি এসেছে, যা Karsa ব্যবহার করা আরও সহজ করে তোলে।\n\nপরবর্তী কয়েকটি স্ক্রিনে আপনি এইসব পরিবর্তন সম্পর্কে আরও জানতে পারবেন।\n\nআপনি পরে Karsa সেটিংস তারপরে Karsa-এর নতুন ফিচার বিকল্পে গিয়ে এই তথ্য পর্যালোচনা করতে পারবেন।</string>
   <string name="shortcut_for_dictation_title">ভয়েস টাইপিংয়ের শর্টকাট</string>
   <string name="shortcut_for_dictation_content">Gboard ব্যবহার করার সময়, আপনি এখন ভয়েস টাইপিং শুরু বা বন্ধ করতে দুটি আঙুল দিয়ে ডবল ট্যাপ করতে পারবেন।
 &lt;br&gt;
 &lt;br&gt;নিশ্চিত করুন যে, আপনি Google Play থেকে Gboard-এর &lt;a href=\"https://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin\"&gt;লেটেস্ট ভার্সন ডাউনলোড করেছেন&lt;/a&gt;।</string>
   <string name="shortcut_for_dictation_content_without_google_play">Gboard স্ক্রিনে চালু থাকলে, আপনি এখন ভয়েস ডিকটেশন শুরু করতে দুটি আঙুল দিয়ে ডবল ট্যাপ করতে, তারপর তা বন্ধ করতে দুটি আঙুল দিয়ে ডবল ট্যাপ করতে পারবেন।</string>
   <string name="announcing_text_formatting_title">টেক্সট ফর্ম্যাটিং ঘোষণা করা</string>
-  <string name="announcing_text_formatting_header">SandFly এখন টেক্সট ফর্ম্যাটিংয়ের পরিবর্তন সম্পর্কে জানাতে পারে, যেমন বোল্ড, ইটালিক ও টেক্সটের রঙে পরিবর্তন। শুরু করতে:</string>
-  <string name="announcing_text_formatting_option1">ফর্ম্যাটিং থাকা আইটেমে ফোকাস করুন, SandFly মেনু খুলুন এবং \"টেক্সট ফর্ম্যাটিংয়ের বিবরণ দিন\" বিকল্প বেছে নিন অথবা</string>
+  <string name="announcing_text_formatting_header">Karsa এখন টেক্সট ফর্ম্যাটিংয়ের পরিবর্তন সম্পর্কে জানাতে পারে, যেমন বোল্ড, ইটালিক ও টেক্সটের রঙে পরিবর্তন। শুরু করতে:</string>
+  <string name="announcing_text_formatting_option1">ফর্ম্যাটিং থাকা আইটেমে ফোকাস করুন, Karsa মেনু খুলুন এবং \"টেক্সট ফর্ম্যাটিংয়ের বিবরণ দিন\" বিকল্প বেছে নিন অথবা</string>
   <string name="announcing_text_formatting_option2">টেক্সট ফর্ম্যাটিংয়ের জন্য রিডিং কন্ট্রোল যোগ করুন, যা ফর্ম্যাটিং পরিবর্তনের ঘোষণা চালু বা বন্ধ করবে।</string>
   <string name="announcing_text_formatting_middle">আপনি এটি ব্যবহার করার জন্য রেডি হলে, এখানে ফর্ম্যাট করা টেক্সটের একটি উদাহরণ দেওয়া হল:</string>
   <string name="announcing_text_formatting_tail">ফর্ম্যাট করা টেক্সট যেভাবে ঘোষণা করা হয় তা আপনি পরিবর্তন করতে চাইলে, %1$s-এ যেতে পারেন।</string>
-  <string name="text_formatting_options_settings_path">SandFly সেটিংস &gt; ভার্বোসিটি &gt; টেক্সট ফর্ম্যাটিংয়ের বিকল্প</string>
-  <string name="text_formatting_options_settings_path_tts">SandFly সেটিংস, তারপর ভার্বোসিটি, তারপর টেক্সট ফর্ম্যাটিংয়ের বিকল্প</string>
+  <string name="text_formatting_options_settings_path">Karsa সেটিংস &gt; ভার্বোসিটি &gt; টেক্সট ফর্ম্যাটিংয়ের বিকল্প</string>
+  <string name="text_formatting_options_settings_path_tts">Karsa সেটিংস, তারপর ভার্বোসিটি, তারপর টেক্সট ফর্ম্যাটিংয়ের বিকল্প</string>
   <string name="announcing_text_formatiing_sample">এই টেক্সটটি যেন &lt;b&gt;বোল্ড&lt;/b&gt; ফর্ম্যাটে আত্মবিশ্বাসী হুঙ্কার দিচ্ছে,
 &lt;br&gt;আর এই &lt;u&gt;আন্ডারলাইন করা&lt;/u&gt; টেক্সট যেন ফিসফিস করে কিছু বলছে।&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;গোলাপের রঙ লাল&lt;/span&gt;, সবার জানা কথা,
@@ -904,30 +904,30 @@
 &lt;br&gt;
 &lt;br&gt;রঙ ছড়িয়ে পড়ে, বর্ণচ্ছটায় মোহিত করে,
 &lt;br&gt;&lt;font color=\"#db372d\"&gt;উজ্জ্বল লাল&lt;/font&gt; থেকে &lt;font color=\"#128937\"&gt;সবুজের শ্যামলিমায়&lt;/font&gt; মনকে আবিষ্ট করে।</string>
-  <string name="update_welcome_talkback_16.2">এই SandFly আপডেটে ফিজিক্যাল কীবোর্ডে নতুন \"উন্নত কী-ম্যাপ\", টেক্সট ফর্ম্যাটিং সংক্রান্ত ঘোষণার সুবিধা এবং নতুন করে ডিজাইন করা সেটিংস লেআউটের পাশাপাশি SandFly-এর ব্যবহার আরও সহজ করতে অন্যান্য উন্নতিও করা হয়েছে।\n\nপরবর্তী কয়েকটি স্ক্রিনে আপনি এইসব পরিবর্তন সম্পর্কে আরও তথ্য জানতে পারবেন।\n\nআপনি পরে SandFly সেটিংস &gt; SandFly-এর নতুন ফিচার বিকল্পে গিয়ে এই তথ্য ভালো করে দেখে নিতে পারবেন।</string>
-  <string name="update_welcome_talkback_16.2_tts">এই SandFly আপডেটে ফিজিক্যাল কীবোর্ডে নতুন \"উন্নত কী-ম্যাপ\", টেক্সট ফর্ম্যাটিং সংক্রান্ত ঘোষণার সুবিধা এবং নতুন করে ডিজাইন করা সেটিংস লেআউটের পাশাপাশি SandFly-এর ব্যবহার আরও সহজ করতে অন্যান্য উন্নতিও করা হয়েছে।\n\nপরবর্তী কয়েকটি স্ক্রিনে আপনি এইসব পরিবর্তন সম্পর্কে আরও তথ্য জানতে পারবেন।\n\nআপনি পরে SandFly সেটিংস ও তারপর SandFly-এর নতুন ফিচার বিকল্পে গিয়ে এই তথ্য ভালো করে দেখে নিতে পারবেন।</string>
+  <string name="update_welcome_talkback_16.2">এই Karsa আপডেটে ফিজিক্যাল কীবোর্ডে নতুন \"উন্নত কী-ম্যাপ\", টেক্সট ফর্ম্যাটিং সংক্রান্ত ঘোষণার সুবিধা এবং নতুন করে ডিজাইন করা সেটিংস লেআউটের পাশাপাশি Karsa-এর ব্যবহার আরও সহজ করতে অন্যান্য উন্নতিও করা হয়েছে।\n\nপরবর্তী কয়েকটি স্ক্রিনে আপনি এইসব পরিবর্তন সম্পর্কে আরও তথ্য জানতে পারবেন।\n\nআপনি পরে Karsa সেটিংস &gt; Karsa-এর নতুন ফিচার বিকল্পে গিয়ে এই তথ্য ভালো করে দেখে নিতে পারবেন।</string>
+  <string name="update_welcome_talkback_16.2_tts">এই Karsa আপডেটে ফিজিক্যাল কীবোর্ডে নতুন \"উন্নত কী-ম্যাপ\", টেক্সট ফর্ম্যাটিং সংক্রান্ত ঘোষণার সুবিধা এবং নতুন করে ডিজাইন করা সেটিংস লেআউটের পাশাপাশি Karsa-এর ব্যবহার আরও সহজ করতে অন্যান্য উন্নতিও করা হয়েছে।\n\nপরবর্তী কয়েকটি স্ক্রিনে আপনি এইসব পরিবর্তন সম্পর্কে আরও তথ্য জানতে পারবেন।\n\nআপনি পরে Karsa সেটিংস ও তারপর Karsa-এর নতুন ফিচার বিকল্পে গিয়ে এই তথ্য ভালো করে দেখে নিতে পারবেন।</string>
   <string name="new_settings_layout_title">নতুন সেটিংস লেআউট</string>
   <string name="new_settings_layout_text">ফিচার আরও সহজে খুঁজে পেতে সেটিংস গ্রুপ আপডেট করা হয়েছে। এছাড়াও, কীবোর্ড সেটিংসের মতো নতুন সেটিংসের বিভাগ উপলভ্য।</string>
   <string name="split_tap_everywhere_title">সব জায়গায় স্প্লিট-ট্যাপ</string>
   <string name="split_tap_everywhere_text">আপনি এখন আইটেম চালু করতে সব জায়গায়, এমনকি কীবোর্ডের বাইরেও স্প্লিট-ট্যাপ ব্যবহার করতে পারবেন। এটি ব্যবহার করতে, এক আঙুল দিয়ে স্ক্রিন এক্সপ্লোর করুন, তারপর প্রথম আঙুলটি না সরিয়ে, বর্তমানে ফোকাস করা আইটেমটি অ্যাক্টিভেট করতে অন্য আঙুল দিয়ে স্ক্রিনে ট্যাপ করুন।</string>
   <string name="keyboard_enhanced_keymap_title">কীবোর্ড: উন্নত কী-ম্যাপ</string>
-  <string name="keyboard_enhanced_keymap_text">ফিজিক্যাল কীবোর্ডের জন্য SandFly-এ এখন \"উন্নত কী-ম্যাপ\" রয়েছে যেখানে বিভিন্ন ধরনের নতুন কমান্ড ও শর্টকাট আছে। এই উন্নতিতে আরও দক্ষ ওয়েব নেভিগেশনের জন্য \"ব্রাউজ মোড\" অন্তর্ভুক্ত রয়েছে, যা ফিজিক্যাল কীবোর্ডের উপর নির্ভরশীল SandFly ব্যবহারকারীদের জন্য নেভিগেশন ও ইন্টার‍্যাকশন স্ট্রিমলাইন করে। আপনি <xliff:g id="settings_path">%1$s</xliff:g>-এ \"উন্নত কী-ম্যাপ\" বেছে নিতে পারবেন।\n\nআপনি ব্রেইল ডিসপ্লে ব্যবহার করলে, ব্রাউজ মোডের নতুন শর্টকাট ব্যবহার করে সরাসরি ব্রেইল ডিসপ্লে থেকে কন্টেন্টে নেভিগেট করতে পারবেন। এই পরিবর্তনের সাথে মানানসই করার জন্য কিছু ব্রেইল ডিসপ্লে শর্টকাট পরিবর্তন করা হয়েছে। আপনি <xliff:g id="braille_display_settings_path">%2$s</xliff:g>-এ সব ব্রেইল ডিসপ্লে শর্টকাটের তালিকা দেখতে পাবেন।</string>
-  <string name="keyboard_shortcuts_link">SandFly সেটিংস &gt; কীবোর্ড শর্টকাট</string>
-  <string name="keyboard_shortcuts_link_tts">SandFly সেটিংস, তারপরে কীবোর্ড শর্টকাট</string>
+  <string name="keyboard_enhanced_keymap_text">ফিজিক্যাল কীবোর্ডের জন্য Karsa-এ এখন \"উন্নত কী-ম্যাপ\" রয়েছে যেখানে বিভিন্ন ধরনের নতুন কমান্ড ও শর্টকাট আছে। এই উন্নতিতে আরও দক্ষ ওয়েব নেভিগেশনের জন্য \"ব্রাউজ মোড\" অন্তর্ভুক্ত রয়েছে, যা ফিজিক্যাল কীবোর্ডের উপর নির্ভরশীল Karsa ব্যবহারকারীদের জন্য নেভিগেশন ও ইন্টার‍্যাকশন স্ট্রিমলাইন করে। আপনি <xliff:g id="settings_path">%1$s</xliff:g>-এ \"উন্নত কী-ম্যাপ\" বেছে নিতে পারবেন।\n\nআপনি ব্রেইল ডিসপ্লে ব্যবহার করলে, ব্রাউজ মোডের নতুন শর্টকাট ব্যবহার করে সরাসরি ব্রেইল ডিসপ্লে থেকে কন্টেন্টে নেভিগেট করতে পারবেন। এই পরিবর্তনের সাথে মানানসই করার জন্য কিছু ব্রেইল ডিসপ্লে শর্টকাট পরিবর্তন করা হয়েছে। আপনি <xliff:g id="braille_display_settings_path">%2$s</xliff:g>-এ সব ব্রেইল ডিসপ্লে শর্টকাটের তালিকা দেখতে পাবেন।</string>
+  <string name="keyboard_shortcuts_link">Karsa সেটিংস &gt; কীবোর্ড শর্টকাট</string>
+  <string name="keyboard_shortcuts_link_tts">Karsa সেটিংস, তারপরে কীবোর্ড শর্টকাট</string>
   <string name="braille_display_settings_link">ব্রেইল ডিসপ্লে সেটিংস</string>
   <string name="keyboard_smart_browse_mode_title">কীবোর্ড: স্মার্ট ব্রাউজ মোড</string>
-  <string name="keyboard_smart_browse_mode_text">আপনি ওয়েব ব্রাউজ করার সময় যাতে সহজে ফিজিক্যাল কীবোর্ডে টাইপ করতে পারেন সেজন্য SandFly স্মার্ট ব্রাউজ মোড এডিট ফিল্ডে ব্রাউজ মোড বন্ধ করে দেয়। এরপরে ওয়েবে কোনও এডিট করতে না পারার মতো ফিল্ডে গেলে এটি আবার চালু হয়ে যায় যাতে আপনি দক্ষতার সাথে ব্রাউজ করা চালিয়ে যেতে পারেন। আপনি <xliff:g id="settings_path">%1$s</xliff:g> থেকে \"স্মার্ট ব্রাউজ মোড\" চালু বা বন্ধ করতে পারবেন।</string>
+  <string name="keyboard_smart_browse_mode_text">আপনি ওয়েব ব্রাউজ করার সময় যাতে সহজে ফিজিক্যাল কীবোর্ডে টাইপ করতে পারেন সেজন্য Karsa স্মার্ট ব্রাউজ মোড এডিট ফিল্ডে ব্রাউজ মোড বন্ধ করে দেয়। এরপরে ওয়েবে কোনও এডিট করতে না পারার মতো ফিল্ডে গেলে এটি আবার চালু হয়ে যায় যাতে আপনি দক্ষতার সাথে ব্রাউজ করা চালিয়ে যেতে পারেন। আপনি <xliff:g id="settings_path">%1$s</xliff:g> থেকে \"স্মার্ট ব্রাউজ মোড\" চালু বা বন্ধ করতে পারবেন।</string>
   <string name="keyboard_tutorial_title">কীবোর্ড টিউটোরিয়াল</string>
-  <string name="keyboard_tutorial_text">SandFly-এ এখন কীবোর্ড টিউটোরিয়াল অন্তর্ভুক্ত করা হয়েছে যা ফিজিক্যাল কীবোর্ড ব্যবহার করার সময় উন্নত কী-ম্যাপের জন্য কীবোর্ড শর্টকাট ও কমান্ড শিখতে সাহায্য করার জন্য ডিজাইন করা হয়েছে। টিউটোরিয়াল অ্যাক্সেস করতে, এখানে নেভিগেট করুন: <xliff:g id="settings_path">%1$s</xliff:g>।</string>
+  <string name="keyboard_tutorial_text">Karsa-এ এখন কীবোর্ড টিউটোরিয়াল অন্তর্ভুক্ত করা হয়েছে যা ফিজিক্যাল কীবোর্ড ব্যবহার করার সময় উন্নত কী-ম্যাপের জন্য কীবোর্ড শর্টকাট ও কমান্ড শিখতে সাহায্য করার জন্য ডিজাইন করা হয়েছে। টিউটোরিয়াল অ্যাক্সেস করতে, এখানে নেভিগেট করুন: <xliff:g id="settings_path">%1$s</xliff:g>।</string>
   <string name="tutorial_entry_point_title">টিউটোরিয়াল</string>
-  <string name="welcome_to_talkback_title">SandFly-এ স্বাগতম</string>
-  <string name="talkback_is_on">SandFly চালু আছে</string>
-  <string name="talkback_turn_off_description">SandFly আপনার ডিভাইসে স্ক্রিনের কন্টেন্ট জোরে পড়ে। এছাড়াও, এই ফিচারটি আপনার ডিভাইসটিকে সম্পূর্ণ নতুন উপায়ে নেভিগেট করতে দেয়। এটি বন্ধ করতে, “SandFly বন্ধ করুন” বোতামে ২ বার ট্যাপ করুন।</string>
-  <string name="turn_off_talkback">SandFly বন্ধ করুন</string>
+  <string name="welcome_to_talkback_title">Karsa-এ স্বাগতম</string>
+  <string name="talkback_is_on">Karsa চালু আছে</string>
+  <string name="talkback_turn_off_description">Karsa আপনার ডিভাইসে স্ক্রিনের কন্টেন্ট জোরে পড়ে। এছাড়াও, এই ফিচারটি আপনার ডিভাইসটিকে সম্পূর্ণ নতুন উপায়ে নেভিগেট করতে দেয়। এটি বন্ধ করতে, “Karsa বন্ধ করুন” বোতামে ২ বার ট্যাপ করুন।</string>
+  <string name="turn_off_talkback">Karsa বন্ধ করুন</string>
   <string name="tap_again_to_turn_off">বন্ধ করতে আবার ট্যাপ করুন</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly আপনার ডিভাইসে স্ক্রিনের কন্টেন্ট জোরে পড়ে। এছাড়াও, এই ফিচারটি আপনার ডিভাইসটিকে সম্পূর্ণ নতুন উপায়ে নেভিগেট করতে দেয়। এটি বন্ধ করতে, \"SandFly বন্ধ করুন\" বিকল্প বেছে নিন অথবা এটিতে ২ বার ট্যাপ করুন।</string>
-  <string name="welcome_to_talkback_text">SandFly পড়ে শোনানোর সুবিধা দেয় যাতে ডিভাইসের স্ক্রিন না দেখেই আপনি ডিভাইস ব্যবহার করতে পারেন। যাদের স্ক্রিন দেখতে অসুবিধা হয় তাদের জন্য SandFly সহায়ক হতে পারে। \n\n\'ভলিউম\' কী ব্যবহার করে আপনি ঝটপট SandFly চালু বা বন্ধ করতে চাইলে, \'SandFly সেটিংস &gt; SandFly শর্টকাট\' বিকল্প থেকে শর্টকাট সেট-আপ করতে পারবেন।\n\nSandFly চালু করা থাকলে, স্ক্রিনের ফোকাস করা আইটেমটি জোরে পড়ে শোনানো হয়।\n\nডানদিকে সোয়াইপ করলে পরবর্তী আইটেমে যাবে এবং বাঁদিকে সোয়াইপ করলে আগের আইটেমে যাবে।\n\nএখনই ডানদিকে সোয়াইপ করে পরবর্তী বোতামটি খুঁজুন।</string>
-  <string name="welcome_to_talkback_text_tts">SandFly পড়ে শোনানোর সুবিধা দেয় যাতে ডিভাইসের স্ক্রিন না দেখেই আপনি ডিভাইস ব্যবহার করতে পারেন। যাদের স্ক্রিন দেখতে অসুবিধা হয় তাদের জন্য SandFly সহায়ক হতে পারে। \n\n\'ভলিউম কী\' ব্যবহার করে আপনি ঝটপট SandFly চালু বা বন্ধ করতে চাইলে, SandFly সেটিংস থেকে SandFly শর্টকাট বিকল্পে গিয়ে শর্টকাট সেট-আপ করতে পারবেন।\n\nSandFly চালু করা থাকলে, স্ক্রিনের ফোকাস করা আইটেমটি জোরে পড়ে শোনানো হয়।\n\nডানদিকে সোয়াইপ করলে পরবর্তী আইটেমে যাবে এবং বাঁদিকে সোয়াইপ করলে আগের আইটেমে যাবে।\n\nএখনই ডানদিকে সোয়াইপ করে পরবর্তী বোতামটি খুঁজুন।</string>
+  <string name="talkback_turn_off_description_pointer_and_touch">Karsa আপনার ডিভাইসে স্ক্রিনের কন্টেন্ট জোরে পড়ে। এছাড়াও, এই ফিচারটি আপনার ডিভাইসটিকে সম্পূর্ণ নতুন উপায়ে নেভিগেট করতে দেয়। এটি বন্ধ করতে, \"Karsa বন্ধ করুন\" বিকল্প বেছে নিন অথবা এটিতে ২ বার ট্যাপ করুন।</string>
+  <string name="welcome_to_talkback_text">Karsa পড়ে শোনানোর সুবিধা দেয় যাতে ডিভাইসের স্ক্রিন না দেখেই আপনি ডিভাইস ব্যবহার করতে পারেন। যাদের স্ক্রিন দেখতে অসুবিধা হয় তাদের জন্য Karsa সহায়ক হতে পারে। \n\n\'ভলিউম\' কী ব্যবহার করে আপনি ঝটপট Karsa চালু বা বন্ধ করতে চাইলে, \'Karsa সেটিংস &gt; Karsa শর্টকাট\' বিকল্প থেকে শর্টকাট সেট-আপ করতে পারবেন।\n\nKarsa চালু করা থাকলে, স্ক্রিনের ফোকাস করা আইটেমটি জোরে পড়ে শোনানো হয়।\n\nডানদিকে সোয়াইপ করলে পরবর্তী আইটেমে যাবে এবং বাঁদিকে সোয়াইপ করলে আগের আইটেমে যাবে।\n\nএখনই ডানদিকে সোয়াইপ করে পরবর্তী বোতামটি খুঁজুন।</string>
+  <string name="welcome_to_talkback_text_tts">Karsa পড়ে শোনানোর সুবিধা দেয় যাতে ডিভাইসের স্ক্রিন না দেখেই আপনি ডিভাইস ব্যবহার করতে পারেন। যাদের স্ক্রিন দেখতে অসুবিধা হয় তাদের জন্য Karsa সহায়ক হতে পারে। \n\n\'ভলিউম কী\' ব্যবহার করে আপনি ঝটপট Karsa চালু বা বন্ধ করতে চাইলে, Karsa সেটিংস থেকে Karsa শর্টকাট বিকল্পে গিয়ে শর্টকাট সেট-আপ করতে পারবেন।\n\nKarsa চালু করা থাকলে, স্ক্রিনের ফোকাস করা আইটেমটি জোরে পড়ে শোনানো হয়।\n\nডানদিকে সোয়াইপ করলে পরবর্তী আইটেমে যাবে এবং বাঁদিকে সোয়াইপ করলে আগের আইটেমে যাবে।\n\nএখনই ডানদিকে সোয়াইপ করে পরবর্তী বোতামটি খুঁজুন।</string>
   <string name="welcome_to_talkback_page_idle_announcement">এখনই ডানদিকে সোয়াইপ করে পরবর্তী বোতামটি খুঁজুন</string>
   <string name="explore_by_touch_title">আরও দেখতে আপনার আঙুল টেনে আনুন</string>
   <string name="explore_by_touch_text">এছাড়াও, আপনার আঙুল স্ক্রিন জুড়ে টেনে এনে একটি আইটেমের উপর ফোকাস করতে পারেন।\n\nপরবর্তী বোতাম খুঁজে না পাওয়া পর্যন্ত স্ক্রিনটি টাচ করে নিচের বাঁদিকের কোণ অবধি টেনে এখনই এটি করে দেখুন।</string>
@@ -936,7 +936,7 @@
   <string name="scrolling_item_text">২টি আঙুল দিয়ে উপরে বা নিচের দিকে সোয়াইপ করে স্ক্রল করার চেষ্টা করুন</string>
   <string name="scrolling_text_completed">অসাধারণ! আপনি স্ক্রল করে স্ক্রিনের নিচের দিকে গেছেন।\n\nপরবর্তী পৃষ্ঠায় যাওয়ার বোতাম খুঁজতে ডানদিকে সোয়াইপ করুন।</string>
   <string name="system_gestures_title">সিস্টেম জেসচারে ১টি আঙুল যোগ করুন</string>
-  <string name="system_gestures_text">এর অর্থ হল, SandFly ব্যবহার করার সময়, ১টি আঙুলের পরিবর্তে ২টি আঙুল দিয়ে নিচ থেকে উপরের দিকে সোয়াইপ করে হোম স্ক্রিনে যেতে পারবেন।\n\nএখন এইসব জেসচার ব্যবহার করে দেখলে টিউটোরিয়াল বন্ধ হয়ে যাবে। টিউটোরিয়াল সম্পূর্ণ না হওয়া পর্যন্ত আপনাকে অপেক্ষা করতে হতে পারে।</string>
+  <string name="system_gestures_text">এর অর্থ হল, Karsa ব্যবহার করার সময়, ১টি আঙুলের পরিবর্তে ২টি আঙুল দিয়ে নিচ থেকে উপরের দিকে সোয়াইপ করে হোম স্ক্রিনে যেতে পারবেন।\n\nএখন এইসব জেসচার ব্যবহার করে দেখলে টিউটোরিয়াল বন্ধ হয়ে যাবে। টিউটোরিয়াল সম্পূর্ণ না হওয়া পর্যন্ত আপনাকে অপেক্ষা করতে হতে পারে।</string>
   <string name="system_gestures_home_text">আপনার হোম স্ক্রিনে যেতে, আপনার ২টি আঙুল দিয়ে স্ক্রিনের নিচ থেকে উপরের দিকে সোয়াইপ করুন।</string>
   <string name="system_gestures_overview_screen_text">আপনার সাম্প্রতিক অ্যাপগুলিতে যাওয়ার জন্য, ২টি আঙুল দিয়ে নিচ থেকে উপরের দিকে সোয়াইপ করে ধরে থাকুন। তারপরে ছেড়ে দিন। এটি আপনাকে \'ওভারভিউ\' স্ক্রিনে নিয়ে যাবে।</string>
   <string name="system_gestures_back_text">ফিরে যেতে, আপনার স্ক্রিনের ডানদিক অথবা বাঁদিকের প্রান্ত থেকে ২টি আঙ্গুল দিয়ে মাঝখানের দিকে সোয়াইপ করুন।</string>
@@ -944,18 +944,18 @@
   <string name="system_gestures_open_notifications_text_for_3_button_navigation">বিজ্ঞপ্তি দেখতে, স্ক্রিনের উপর থেকে নিচের দিকে ২টি আঙুল দিয়ে সোয়াইপ করুন। তারপরে ২টি আঙুল দিয়ে আবার উপরের দিকে সোয়াইপ করে আপনি বিজ্ঞপ্তি বিকল্প বন্ধ করতে পারেন।\n\nএখনই করে দেখুন।</string>
   <string name="system_gestures_accessibility_shortcut_text">অ্যাক্সেসিবিলিটি শর্টকাট চালু করার জন্য, ৩টি আঙ্গুল দিয়ে নিচ থেকে উপরের দিকে সোয়াইপ করুন।</string>
   <string name="adjusting_volume_title">ভলিউম অ্যাডজাস্ট করুন</string>
-  <string name="adjusting_volume_head">SandFly স্পিচের ভলিউমকে অ্যাক্সেসিবিলিটি ভলিউম বলা হয়। মিডিয়া ভলিউম থেকে এটি আলাদাভাবে অ্যাডজাস্ট করা হয়েছে।\n\nঅ্যাক্সেসিবিলিটি ভলিউম অ্যাডজাস্ট করতে:</string>
+  <string name="adjusting_volume_head">Karsa স্পিচের ভলিউমকে অ্যাক্সেসিবিলিটি ভলিউম বলা হয়। মিডিয়া ভলিউম থেকে এটি আলাদাভাবে অ্যাডজাস্ট করা হয়েছে।\n\nঅ্যাক্সেসিবিলিটি ভলিউম অ্যাডজাস্ট করতে:</string>
   <string name="adjusting_volume_first_instruction">স্ক্রিনে ১টি আঙুল ধরে রাখুন</string>
   <string name="adjusting_volume_second_instruction">ধরে রাখার সময়, আপনার ডিভাইসের পাশে ভলিউম বাড়ানোর বা ভলিউম কমানোর কী প্রেস করুন</string>
   <string name="adjusting_volume_tail">কয়েক সেকেন্ড পরে নতুন অ্যাক্সেসিবিলিটি ভলিউম শুনতে পারবেন।\n\nএখন অ্যাক্সেসিবিলিটি ভলিউম অ্যাডজাস্ট করে দেখুন।</string>
   <string name="menus_title">মেনু ও কন্ট্রোল ব্যবহার করুন</string>
-  <string name="menus_talkback_menu_text">SandFly মেনুতে সেটিংস এবং নিয়ন্ত্রণ থাকে যা আপনার প্রায়ই প্রয়োজনে লাগে।\n\n৩টি আঙুল দিয়ে স্ক্রিনে ট্যাপ করে এখনই SandFly মেনু খুলুন।</string>
-  <string name="menus_talkback_menu_text_pre_r">SandFly মেনুতে সেটিংস এবং নিয়ন্ত্রণ থাকে যা আপনার প্রায়ই প্রয়োজনে লাগে।\n\nএখনই প্রথমে নিচের দিকে ও পরে ডানদিকে সোয়াইপ করে SandFly মেনু খুলুন।</string>
-  <string name="menus_selector_text">এই শর্টকাটগুলি আপনাকে দ্রুত সেটিংস পরিবর্তন করতে সাহায্য করে যেমন অক্ষর থেকে শব্দে আপনার নেভিগেশন পরিবর্তন করা বা SandFly-এর স্পিচের হার পরিবর্তন করা।\n\nআপনার রিডিং কন্ট্রোল দ্রুত পরিবর্তন করার জন্য ৩টি আঙুল দিয়ে বাঁদিকে বা ৩টি আঙুল দিয়ে ডানদিকে সোয়াইপ করুন।\n\nSandFly সেটিংস থেকে পরে আপনি SandFly মেনু এবং আপনার রিডিং কন্ট্রোল কাস্টমাইজ করতে পারেন।</string>
-  <string name="menus_selector_text_pre_r">এই শর্টকাটগুলি আপনাকে দ্রুত সেটিংস পরিবর্তন করতে সাহায্য করে যেমন অক্ষর থেকে শব্দে আপনার নেভিগেশন পরিবর্তন করা বা SandFly-এর স্পিচের হার পরিবর্তন করা।\n\nআপনার রিডিং কন্ট্রোল দ্রুত পরিবর্তন করার জন্য প্রথমে নিচের দিকে তারপরে উপরে পিছনের দিকে সোয়াইপ করুন।\n\nSandFly সেটিংস থেকে পরে আপনি SandFly মেনু এবং আপনার রিডিং কন্ট্রোল কাস্টমাইজ করতে পারেন।</string>
+  <string name="menus_talkback_menu_text">Karsa মেনুতে সেটিংস এবং নিয়ন্ত্রণ থাকে যা আপনার প্রায়ই প্রয়োজনে লাগে।\n\n৩টি আঙুল দিয়ে স্ক্রিনে ট্যাপ করে এখনই Karsa মেনু খুলুন।</string>
+  <string name="menus_talkback_menu_text_pre_r">Karsa মেনুতে সেটিংস এবং নিয়ন্ত্রণ থাকে যা আপনার প্রায়ই প্রয়োজনে লাগে।\n\nএখনই প্রথমে নিচের দিকে ও পরে ডানদিকে সোয়াইপ করে Karsa মেনু খুলুন।</string>
+  <string name="menus_selector_text">এই শর্টকাটগুলি আপনাকে দ্রুত সেটিংস পরিবর্তন করতে সাহায্য করে যেমন অক্ষর থেকে শব্দে আপনার নেভিগেশন পরিবর্তন করা বা Karsa-এর স্পিচের হার পরিবর্তন করা।\n\nআপনার রিডিং কন্ট্রোল দ্রুত পরিবর্তন করার জন্য ৩টি আঙুল দিয়ে বাঁদিকে বা ৩টি আঙুল দিয়ে ডানদিকে সোয়াইপ করুন।\n\nKarsa সেটিংস থেকে পরে আপনি Karsa মেনু এবং আপনার রিডিং কন্ট্রোল কাস্টমাইজ করতে পারেন।</string>
+  <string name="menus_selector_text_pre_r">এই শর্টকাটগুলি আপনাকে দ্রুত সেটিংস পরিবর্তন করতে সাহায্য করে যেমন অক্ষর থেকে শব্দে আপনার নেভিগেশন পরিবর্তন করা বা Karsa-এর স্পিচের হার পরিবর্তন করা।\n\nআপনার রিডিং কন্ট্রোল দ্রুত পরিবর্তন করার জন্য প্রথমে নিচের দিকে তারপরে উপরে পিছনের দিকে সোয়াইপ করুন।\n\nKarsa সেটিংস থেকে পরে আপনি Karsa মেনু এবং আপনার রিডিং কন্ট্রোল কাস্টমাইজ করতে পারেন।</string>
   <string name="all_set_title">সব রেডি!</string>
-  <string name="all_set_text">আপনি এখন SandFly ব্যবহার করতে পারবেন।\n\nএখন অন্যান্য বিষয়ের ব্যাপারে জানতে থাকুন অথবা SandFly সেটিংসে গিয়ে যখন খুশি এই তথ্য পর্যালোচনা করুন।</string>
-  <string name="talkback_tutorial_text">যেকোনও একটি বিষয় বেছে নিতে ডানদিকে সোয়াইপ করুন। সবচেয়ে ভালো অভিজ্ঞতার জন্য, শুরু করার আগে SandFly চালু করুন।</string>
+  <string name="all_set_text">আপনি এখন Karsa ব্যবহার করতে পারবেন।\n\nএখন অন্যান্য বিষয়ের ব্যাপারে জানতে থাকুন অথবা Karsa সেটিংসে গিয়ে যখন খুশি এই তথ্য পর্যালোচনা করুন।</string>
+  <string name="talkback_tutorial_text">যেকোনও একটি বিষয় বেছে নিতে ডানদিকে সোয়াইপ করুন। সবচেয়ে ভালো অভিজ্ঞতার জন্য, শুরু করার আগে Karsa চালু করুন।</string>
   <string name="basic_navigation_link_text">প্রাথমিক নেভিগেশন</string>
   <string name="basic_navigation_link_subtext">এক আইটেম থেকে অন্যটিতে যান, স্ক্রল করুন, মেনু ব্যবহার করুন এবং আরও অনেক কিছু করুন</string>
   <string name="text_editing_link_text">টেক্সট এডিটিং</string>
@@ -965,14 +965,14 @@
   <string name="image_description_link_text">ছবির বিবরণ</string>
   <string name="image_description_link_subtext">ছবির বিবরণ পাওয়ার চেষ্টা করুন</string>
   <string name="voice_commands_link_text">ভয়েস কমান্ড</string>
-  <string name="voice_commands_link_subtext">আপনার ভয়েস ব্যবহার করে SandFly নিয়ন্ত্রণ করুন</string>
+  <string name="voice_commands_link_subtext">আপনার ভয়েস ব্যবহার করে Karsa নিয়ন্ত্রণ করুন</string>
   <string name="screen_search_link_text">স্ক্রিনে খুঁজুন</string>
   <string name="screen_search_link_subtext">স্ক্রিনে নির্দিষ্ট আইটেমের জন্য সার্চ করুন</string>
   <string name="additional_tips_link_text">দৈনন্দিন টাস্ক</string>
   <string name="additional_tips_link_subtext">কীভাবে কল করতে হয়, মেসেজ পাঠাতে হয় এবং আরও অনেক কিছু জানুন</string>
   <string name="practice_gestures_link_text">জেসচার প্র্যাক্টিস করুন</string>
   <string name="practice_gestures_link_subtext">বিভিন্ন জেসচার ব্যবহার করে দেখুন সেগুলি কী কী কাজ করে</string>
-  <string name="choose_tutorial_title">আপনি কীভাবে SandFly-এর সাথে ইন্টার‍্যাক্ট করতে চান তা বেছে নিন</string>
+  <string name="choose_tutorial_title">আপনি কীভাবে Karsa-এর সাথে ইন্টার‍্যাক্ট করতে চান তা বেছে নিন</string>
   <string name="touch_tutorial_button">টাচ সম্পর্কিত টিউটোরিয়াল</string>
   <string name="keyboard_tutorial_button">কীবোর্ড সম্পর্কিত টিউটোরিয়াল</string>
   <string name="using_text_boxes_title">টেক্সট বক্সের ব্যবহার</string>
@@ -982,23 +982,23 @@
   <string name="typing_text_title">টেক্সট টাইপ করা</string>
   <string name="basic_typing_text_text">আপনি টেক্সট বক্সে লিখতে চাইলে, আপনার স্ক্রিনের নিচে কীবোর্ড খুলে যাবে।</string>
   <string name="typing_text_text">পুরো কীবোর্ড জুড়ে আপনার আঙুল এদিক-ওদিকে নাড়াচাড়া করুন। যে অক্ষর টাইপ করতে চাইছেন তা শুনতে পেলেই আঙুল স্ক্রিন থেকে তুলে নিন।\n\nনিচে থাকা টেক্সট বক্স চালু করে দেখুন ও আপনার নাম টাইপ করুন।</string>
-  <string name="typing_text_with_braille_keyboard_text">আপনি \'ব্রেইল কীবোর্ড\' ব্যবহার করেও টাইপ করতে পারেন। SandFly সেটিংসে গিয়ে এটি খুঁজে দেখুন।</string>
+  <string name="typing_text_with_braille_keyboard_text">আপনি \'ব্রেইল কীবোর্ড\' ব্যবহার করেও টাইপ করতে পারেন। Karsa সেটিংসে গিয়ে এটি খুঁজে দেখুন।</string>
   <string name="other_ways_to_type_title">টাইপ করার অন্যান্য উপায়</string>
-  <string name="other_ways_to_type_text">SandFly-এ টাইপ করার অন্যান্য উপায়ও আছে। যেমন, কোনও অক্ষর লিখতে আপনি ডবল ট্যাপ ব্যবহার করতে পারেন।</string>
-  <string name="basic_other_ways_to_type_text">SandFly-এ টাইপ করার অন্যান্য উপায়ও আছে। যেমন, কোনও অক্ষর লিখতে আপনি ডবল ট্যাপ ব্যবহার করতে পারেন। আপনি পরে \'SandFly সেটিংস &gt; স্ক্রিনের কীবোর্ড &gt; টাইপ করার পদ্ধতি\' বিকল্প থেকে এটি পরিবর্তন করতে পারবেন।</string>
-  <string name="basic_other_ways_to_type_text_tts">SandFly-এ টাইপ করার অন্যান্য উপায়ও আছে। যেমন, কোনও অক্ষর লিখতে আপনি ডবল ট্যাপ ব্যবহার করতে পারেন। আপনি এটি পরে পরিবর্তন করতে পারবেন। এর জন্য, SandFly সেটিংসে গিয়ে স্ক্রিনের কীবোর্ড বেছে নিন, তারপর টাইপ করার পদ্ধতি বেছে নিন।</string>
+  <string name="other_ways_to_type_text">Karsa-এ টাইপ করার অন্যান্য উপায়ও আছে। যেমন, কোনও অক্ষর লিখতে আপনি ডবল ট্যাপ ব্যবহার করতে পারেন।</string>
+  <string name="basic_other_ways_to_type_text">Karsa-এ টাইপ করার অন্যান্য উপায়ও আছে। যেমন, কোনও অক্ষর লিখতে আপনি ডবল ট্যাপ ব্যবহার করতে পারেন। আপনি পরে \'Karsa সেটিংস &gt; স্ক্রিনের কীবোর্ড &gt; টাইপ করার পদ্ধতি\' বিকল্প থেকে এটি পরিবর্তন করতে পারবেন।</string>
+  <string name="basic_other_ways_to_type_text_tts">Karsa-এ টাইপ করার অন্যান্য উপায়ও আছে। যেমন, কোনও অক্ষর লিখতে আপনি ডবল ট্যাপ ব্যবহার করতে পারেন। আপনি এটি পরে পরিবর্তন করতে পারবেন। এর জন্য, Karsa সেটিংসে গিয়ে স্ক্রিনের কীবোর্ড বেছে নিন, তারপর টাইপ করার পদ্ধতি বেছে নিন।</string>
   <string name="change_typing_preference_text">টাইপিং সংক্রান্ত পছন্দ পরিবর্তন করুন</string>
   <string name="moving_cursor_title">কার্সর এক জায়গা থেকে অন্য জায়গাতে নিয়ে যাওয়া</string>
   <string name="moving_cursor_text">আপনি কোনও টেক্সট বক্স চালু করলে, উপরের দিকে বা নিচের দিকে সোয়াইপ করে দুটি অক্ষরের মধ্যে কার্সর সরাতে পারবেন।\n\nনিচের টেক্সট বক্সে এটা করে দেখুন।</string>
-  <string name="edit_box_text">SandFly-এ স্বাগতম</string>
+  <string name="edit_box_text">Karsa-এ স্বাগতম</string>
   <string name="selecting_text_title">টেক্সট বেছে নিন</string>
   <string name="selecting_text_text">টেক্সট বক্সের মধ্যে আপনি যে টেক্সট বেছে নিতে চান, তার একদম শুরুতে কার্সর নিয়ে যান।\n\nটেক্সট বেছে নেওয়ার মোড শুরু করতে, ২টি আঙুল দিয়ে ডবল ট্যাপ করে ধরে থাকুন। তারপরে কার্সর টেক্সটের একদম শেষে নিয়ে যান। টেক্সট বেছে নেওয়ার মোড শেষ করতে আবার ২টি আঙুল দিয়ে ডবল ট্যাপ করে ধরে থাকুন।\n\nনিচের বক্সে লেখা “স্বাগতম” শব্দটি বেছে নিয়ে দেখুন।</string>
-  <string name="selecting_text_text_pre_r">টেক্সট বক্সের মধ্যে আপনি যে টেক্সট বেছে নিতে চান, তার একদম শুরুতে কার্সর নিয়ে যান।\n\nSandFly মেনু খুলতে নিচের দিকে সোয়াইপ করার পরে ডানদিকে সোয়াইপ করুন। টেক্সট বেছে নেওয়ার মোড শুরু করতে \'অ্যাকশন\' বিকল্পে ডবল ট্যাপ করুন। টেক্সট বক্সের একদম শেষে কার্সর নিয়ে যান।\n\nSandFly মেনু আবার খুলুন এবং তারপরে টেক্সট বেছে নেওয়ার মোড শেষ করতে \'অ্যাকশন\' বিকল্পে ডবল ট্যাপ করুন।\n\nনিচের টেক্সট বক্সে “স্বাগতম” শব্দটি বেছে নিয়ে দেখুন।</string>
+  <string name="selecting_text_text_pre_r">টেক্সট বক্সের মধ্যে আপনি যে টেক্সট বেছে নিতে চান, তার একদম শুরুতে কার্সর নিয়ে যান।\n\nKarsa মেনু খুলতে নিচের দিকে সোয়াইপ করার পরে ডানদিকে সোয়াইপ করুন। টেক্সট বেছে নেওয়ার মোড শুরু করতে \'অ্যাকশন\' বিকল্পে ডবল ট্যাপ করুন। টেক্সট বক্সের একদম শেষে কার্সর নিয়ে যান।\n\nKarsa মেনু আবার খুলুন এবং তারপরে টেক্সট বেছে নেওয়ার মোড শেষ করতে \'অ্যাকশন\' বিকল্পে ডবল ট্যাপ করুন।\n\nনিচের টেক্সট বক্সে “স্বাগতম” শব্দটি বেছে নিয়ে দেখুন।</string>
   <string name="copy_cut_paste_title">কপি, কাট ও পেস্ট করা</string>
   <string name="copy_text">টেক্সট বেছে নেওয়ার পরে, ৩টি আঙুল দিয়ে দু\'বার ট্যাপ করে কপি করুন।\n\nনিচের টেক্সট বক্স থেকে একটি শব্দ কপি করে দেখুন।</string>
   <string name="cut_paste_text">টেক্সট কাট করার জন্য, ৩টি আঙুল দিয়ে ডবল-ট্যাপ করে ধরে থাকুন।\n\nটেক্সট পেস্ট করতে, ৩টি আঙুল দিয়ে তিনবার ট্যাপ করুন।\n\nনিচের টেক্সট বক্সে একটি শব্দ পেস্ট করে দেখুন।</string>
-  <string name="copy_text_pre_r">টেক্সট বেছে নেওয়ার পরে এটিকে আপনি SandFly মেনুতে গিয়ে কপি করতে পারবেন। SandFly মেনু খুলতে নিচের দিকে সোয়াইপ করে তারপরে ডানদিকে সোয়াইপ করুন। অ্যাকশন ডবল ট্যাপ করে তারপর কপি করুন।\n\nনিচের টেক্সট বক্স থেকে একটি শব্দ কপি করে দেখুন।</string>
-  <string name="cut_paste_text_pre_r">টেক্সট কাট বা পেস্ট করতে, SandFly মেনু খুলে অ্যাকশন ডবল ট্যাপ করুন।\n\nনিচের টেক্সট বক্সে একটি শব্দ পেস্ট করে দেখুন।</string>
+  <string name="copy_text_pre_r">টেক্সট বেছে নেওয়ার পরে এটিকে আপনি Karsa মেনুতে গিয়ে কপি করতে পারবেন। Karsa মেনু খুলতে নিচের দিকে সোয়াইপ করে তারপরে ডানদিকে সোয়াইপ করুন। অ্যাকশন ডবল ট্যাপ করে তারপর কপি করুন।\n\nনিচের টেক্সট বক্স থেকে একটি শব্দ কপি করে দেখুন।</string>
+  <string name="cut_paste_text_pre_r">টেক্সট কাট বা পেস্ট করতে, Karsa মেনু খুলে অ্যাকশন ডবল ট্যাপ করুন।\n\nনিচের টেক্সট বক্সে একটি শব্দ পেস্ট করে দেখুন।</string>
   <string name="edit_box_hint_paste_text">এখানে টেক্সট পেস্ট করুন</string>
   <string name="typo_correction_title">প্রুফরিডিং</string>
   <string name="typo_correction_text">আপনি টেক্সট বক্সে থাকা বানান বা ব্যাকরণ চেক করতে প্রুফরিডিং সুবিধা ব্যবহার করতে পারেন।\n\nএটি ব্যবহার করে দেখতে, নিচের টেক্সট বক্সে ফোকাস করুন, এতে বানান ভুল আছে। তারপরে, \"প্রুফরিড\" খুঁজে না পাওয়া পর্যন্ত ৩টি আঙুল দিয়ে ডানদিকে সোয়াইপ করুন।</string>
@@ -1041,9 +1041,9 @@
   <string name="container_item_subtext_pre_r">পরবর্তী কন্টেনারে যেতে, নিচের দিকে সোয়াইপ করুন</string>
   <string name="container_item_exit_subtext_pre_r">এই কন্টেনার থেকে বেরিয়ে আসতে, নিচের দিকে সোয়াইপ করুন</string>
   <string name="voice_commands_title">ভয়েস কমান্ড</string>
-  <string name="voice_commands_text">SandFly খুব সহজে নিয়ন্ত্রণ করতে আপনার ভয়েসও ব্যবহার করতে পারেন।\n\nযেমন, নেভিগেশন বদল করতে, একটি হেডিং থেকে অন্য হেডিংয়ে যেতে, টেক্সট কপি করতে এবং আরও অনেক কিছু করতে, একটি কমান্ড দিন।\n\nএখন এটি করে দেখতে, ডানদিকে ও তারপরে উপরের দিকে সোয়াইপ করুন।</string>
+  <string name="voice_commands_text">Karsa খুব সহজে নিয়ন্ত্রণ করতে আপনার ভয়েসও ব্যবহার করতে পারেন।\n\nযেমন, নেভিগেশন বদল করতে, একটি হেডিং থেকে অন্য হেডিংয়ে যেতে, টেক্সট কপি করতে এবং আরও অনেক কিছু করতে, একটি কমান্ড দিন।\n\nএখন এটি করে দেখতে, ডানদিকে ও তারপরে উপরের দিকে সোয়াইপ করুন।</string>
   <string name="using_screen_search_title">স্ক্রিন সার্চ ব্যবহার করা</string>
-  <string name="using_screen_search_text">স্ক্রিন সার্চ ফিচার, স্ক্রিনে আপনাকে নির্দিষ্ট কন্টেন্ট সার্চ করতে দেয়।\n\nএটি ব্যবহার করে দেখতে, ৩টি আঙুলের মাধ্যমে ট্যাপ করে SandFly মেনু খুলুন ও মেনুতে “স্ক্রিন সার্চ” খুঁজুন। কীওয়ার্ড টাইপ করুন, যেমন “পরবর্তী”, যাতে স্ক্রিনে সেই টেক্সটের মাধ্যমে আইটেম খুঁজতে পারেন।\n\nএখন পরবর্তী বোতাম খুঁজতে “পরবর্তী” সার্চ করে দেখুন।</string>
+  <string name="using_screen_search_text">স্ক্রিন সার্চ ফিচার, স্ক্রিনে আপনাকে নির্দিষ্ট কন্টেন্ট সার্চ করতে দেয়।\n\nএটি ব্যবহার করে দেখতে, ৩টি আঙুলের মাধ্যমে ট্যাপ করে Karsa মেনু খুলুন ও মেনুতে “স্ক্রিন সার্চ” খুঁজুন। কীওয়ার্ড টাইপ করুন, যেমন “পরবর্তী”, যাতে স্ক্রিনে সেই টেক্সটের মাধ্যমে আইটেম খুঁজতে পারেন।\n\nএখন পরবর্তী বোতাম খুঁজতে “পরবর্তী” সার্চ করে দেখুন।</string>
   <string name="screen_search_navigation_title">স্ক্রিন সার্চের মাধ্যমে নেভিগেট করুন</string>
   <string name="screen_search_navigation_text">আপনি ফলাফল বেছে নেওয়ার পরে, স্ক্রিন সার্চ থেকে বিভিন্ন সার্চ ফলাফলের মধ্যে দ্রুত যেতে পারবেন।\n\nএটি করার জন্য, ৩টি আঙুলের মাধ্যমে বাঁদিকে বা ডানদিকে সোয়াইপ করে, রিডিং কন্ট্রোল ব্যবহার করুন এবং স্ক্রিনে সার্চ করুন আইটেম খুঁজুন।\n\nআসুন এটি এখনই শুরু করা যাক। নিচে ৩টি বোতামের তালিকা দেওয়া হয়েছে, সবকটিতে “অ্যাকশন” শব্দটি রয়েছে। স্ক্রিন সার্চ ব্যবহার করে, “অ্যাকশন” শব্দটি সার্চ করুন, তারপর সেগুলির মধ্যে যেতে স্ক্রিন সার্চের মাধ্যমে নেভিগেট করুন।</string>
   <string name="screen_search_action_button_1_text">অ্যাকশন ১</string>
@@ -1064,40 +1064,40 @@
   <string name="lookout_text">Lookout, আপনার আশেপাশের অবজেক্ট, ছবি ও টেক্সট সম্পর্কিত বিবরণ জানতে আপনার ক্যামেরা ব্যবহার করে। আপনি বিভিন্ন চিহ্নের অর্থ বুঝতে, মেল সাজাতে ও আরও অনেক কিছু করতে এটি ব্যবহার করতে পারেন।</string>
   <string name="lookout_tips">আপনি যে টাস্ক করার চেষ্টা করছেন তার উপর নির্ভর করে Lookout-এর বিভিন্ন মোড ব্যবহার করা যায়। যেমন, টেক্সট রয়েছে এমন পৃষ্ঠা স্ক্যান করতে, \'ডকুমেন্ট মোড\' বেছে নিন।</string>
   <string name="checking_notifications_title">বিজ্ঞপ্তি চেক করা হচ্ছে</string>
-  <string name="checking_notifications_text_head">আপনি নতুন বিজ্ঞপ্তি পেলে SandFly তা জানিয়ে দেবে।</string>
+  <string name="checking_notifications_text_head">আপনি নতুন বিজ্ঞপ্তি পেলে Karsa তা জানিয়ে দেবে।</string>
   <string name="checking_notifications_step_one">প্রথমে, বিজ্ঞপ্তি অ্যাক্সেস করতে ৪টি আঙুল দিয়ে নিচে সোয়াইপ করুন।</string>
   <string name="checking_notifications_step_two">তারপর, বিজ্ঞপ্তির মধ্যে নেভিগেট করতে বাঁদিকে বা ডানদিকে সোয়াইপ করুন।</string>
   <string name="checking_notifications_text_tail">আপনি \'সেটিংস &gt; বিজ্ঞপ্তি\'তে গিয়ে কোন অ্যাপে বিজ্ঞপ্তি চালু আছে তা চেক করতে পারেন।</string>
   <string name="checking_notifications_text_tail_tts">আপনি সেটিংস, তারপর বিজ্ঞপ্তিতে গিয়ে কোন অ্যাপে বিজ্ঞপ্তি চালু আছে তা চেক করতে পারেন।</string>
   <string name="checking_notifications_tips">আপনার বিজ্ঞপ্তির ইতিহাস চেক করতে, স্ক্রিনের একেবারে উপর থেকে ২টি আঙুলের মাধ্যমে নিচের দিকে সোয়াইপ করুন</string>
   <string name="image_description_playground_title">ছবির বিবরণ পাওয়ার চেষ্টা করুন</string>
-  <string name="image_description_playground_content_one">কোনও ছবির উপর ফোকাস করার সময়, SandFly মেনু খুলে “ছবির বিবরণ দিন” বিকল্প বেছে নিন।\n\nনিচে একটি ফটো আছে। এর জন্য বিবরণ পাওয়ার চেষ্টা করুন।</string>
-  <string name="image_description_playground_content_two">আপনি যেকোনও সময় \'SandFly সেটিংস &gt; ছবি ও স্ক্রিনের বিবরণ\' বিকল্প থেকে ছবির বিবরণের সেটিংস পরিবর্তন করতে পারবেন।</string>
-  <string name="image_description_playground_content_two_tts">আপনি যেকোনও সময় SandFly সেটিংস, তারপর ছবি ও স্ক্রিনের বিবরণ বিকল্প থেকে, ছবির বিবরণের সেটিংস পরিবর্তন করতে পারবেন।</string>
-  <string name="image_description_sample_image_content_description">নমুনা ছবি; SandFly মেনু খুলতে ৩টি আঙুল দিয়ে ট্যাপ করুন এবং বিবরণ শোনার জন্য \"ছবির বিবরণ দিন\" বিকল্পটি বেছে নিন।</string>
+  <string name="image_description_playground_content_one">কোনও ছবির উপর ফোকাস করার সময়, Karsa মেনু খুলে “ছবির বিবরণ দিন” বিকল্প বেছে নিন।\n\nনিচে একটি ফটো আছে। এর জন্য বিবরণ পাওয়ার চেষ্টা করুন।</string>
+  <string name="image_description_playground_content_two">আপনি যেকোনও সময় \'Karsa সেটিংস &gt; ছবি ও স্ক্রিনের বিবরণ\' বিকল্প থেকে ছবির বিবরণের সেটিংস পরিবর্তন করতে পারবেন।</string>
+  <string name="image_description_playground_content_two_tts">আপনি যেকোনও সময় Karsa সেটিংস, তারপর ছবি ও স্ক্রিনের বিবরণ বিকল্প থেকে, ছবির বিবরণের সেটিংস পরিবর্তন করতে পারবেন।</string>
+  <string name="image_description_sample_image_content_description">নমুনা ছবি; Karsa মেনু খুলতে ৩টি আঙুল দিয়ে ট্যাপ করুন এবং বিবরণ শোনার জন্য \"ছবির বিবরণ দিন\" বিকল্পটি বেছে নিন।</string>
   <string name="practice_gestures_title">জেসচার প্র্যাক্টিস করুন</string>
   <string name="practice_keyboard_gestures_title">কীবোর্ড শর্টকাট অনুশীলন করুন</string>
   <string name="pref_gesture_set_key_title">জেসচার সেট</string>
-  <string name="practice_gestures_text">জেসচার কী করে তা শুনতে, এই স্ক্রিনে যেকোনও SandFly জেসচার ব্যবহার করে দেখুন।\n\n২টি আঙুল দিয়ে স্ক্রিনে ট্যাপ করুন। ২টি, ৩টি বা ৪টি আঙুল দিয়ে একবার, দু\'বার, তিনবার ট্যাপ করার অভ্যাস চালিয়ে যান।\n\nআপনি ২টি, ৩টি বা ৪টি আঙুল দিয়ে ডবল ট্যাপ করে ধরেও থাকতে পারেন।</string>
-  <string name="practice_gestures_text_pre_r">জেসচার কী করে তা শুনতে, এই স্ক্রিনে যেকোনও SandFly জেসচার ব্যবহার করে দেখুন।\n\nএমন কোনও জেসচার ব্যবহার করে দেখুন যেখানে দু\'টি সোয়াইপ মিলে একটি সমকোণ তৈরি করা হয়। যেমন, সোয়াইপ করার সময় আপনার আঙুল না তুলে নিচের দিকে ও তারপরে ডানদিকে সোয়াইপ করুন।</string>
-  <string name="practice_keyboard_gestures_text">এটি কী করে তা শুনতে, ফিজিক্যাল কীবোর্ডের কী বা কী কম্বিনেশন প্রেস করুন। বেরিয়ে আসতে, Ctrl + W বা Escape প্রেস করুন।\n\nএছাড়াও, আপনি এখানে SandFly জেসচার অনুশীলন করতে পারেন।</string>
+  <string name="practice_gestures_text">জেসচার কী করে তা শুনতে, এই স্ক্রিনে যেকোনও Karsa জেসচার ব্যবহার করে দেখুন।\n\n২টি আঙুল দিয়ে স্ক্রিনে ট্যাপ করুন। ২টি, ৩টি বা ৪টি আঙুল দিয়ে একবার, দু\'বার, তিনবার ট্যাপ করার অভ্যাস চালিয়ে যান।\n\nআপনি ২টি, ৩টি বা ৪টি আঙুল দিয়ে ডবল ট্যাপ করে ধরেও থাকতে পারেন।</string>
+  <string name="practice_gestures_text_pre_r">জেসচার কী করে তা শুনতে, এই স্ক্রিনে যেকোনও Karsa জেসচার ব্যবহার করে দেখুন।\n\nএমন কোনও জেসচার ব্যবহার করে দেখুন যেখানে দু\'টি সোয়াইপ মিলে একটি সমকোণ তৈরি করা হয়। যেমন, সোয়াইপ করার সময় আপনার আঙুল না তুলে নিচের দিকে ও তারপরে ডানদিকে সোয়াইপ করুন।</string>
+  <string name="practice_keyboard_gestures_text">এটি কী করে তা শুনতে, ফিজিক্যাল কীবোর্ডের কী বা কী কম্বিনেশন প্রেস করুন। বেরিয়ে আসতে, Ctrl + W বা Escape প্রেস করুন।\n\nএছাড়াও, আপনি এখানে Karsa জেসচার অনুশীলন করতে পারেন।</string>
   <string name="button_1">বোতাম ১</string>
   <string name="button_2">বোতাম ২</string>
   <string name="button_3">বোতাম ৩</string>
   <string name="button_4">বোতাম ৪</string>
   <string name="activated_view">%1$s অ্যাক্টিভ আছে</string>
-  <string name="talkback_inactive_title">SandFly বন্ধ আছে</string>
-  <string name="talkback_inactive_warning_message">এই টিউটোরিয়াল SandFly চালু থাকলে সবচেয়ে ভালো কাজ করে। আপনি \'সেটিংস\' থেকে এই পরিবর্তন করতে পারবেন।\n\nআপনি SandFly বন্ধ রেখে চালিয়ে গেলে, কিছু টিউটোরিয়াল উদ্দেশ্য অনুযায়ী কাজ নাও করতে পারে।</string>
+  <string name="talkback_inactive_title">Karsa বন্ধ আছে</string>
+  <string name="talkback_inactive_warning_message">এই টিউটোরিয়াল Karsa চালু থাকলে সবচেয়ে ভালো কাজ করে। আপনি \'সেটিংস\' থেকে এই পরিবর্তন করতে পারবেন।\n\nআপনি Karsa বন্ধ রেখে চালিয়ে গেলে, কিছু টিউটোরিয়াল উদ্দেশ্য অনুযায়ী কাজ নাও করতে পারে।</string>
   <string name="do_not_show_again_check_box">এটি আর দেখতে চাই না</string>
   <string name="talkback_inactive_warning_positive_button">যাইহোক চালিয়ে যান</string>
   <string name="talkback_inactive_go_to_settings_button">সেটিংসে যান</string>
   <string name="talkback_inactive_stay_in_tutorial_button">টিউটোরিয়াল দেখতে থাকুন</string>
   <string name="talkback_inactive_exit_tutorial_button">টিউটোরিয়াল থেকে বেরিয়ে আসুন</string>
   <string name="talkback_inactive_not_now_button">এখন নয়</string>
-  <string name="talkback_inactive_message_practice_gestures">জেসচার অনুশীলন করতে, প্রথমে SandFly চালু করুন</string>
-  <string name="talkback_inactive_message_image_description">ছবির বিবরণ পাওয়ার চেষ্টা করতে, প্রথমে SandFly চালু করুন</string>
+  <string name="talkback_inactive_message_practice_gestures">জেসচার অনুশীলন করতে, প্রথমে Karsa চালু করুন</string>
+  <string name="talkback_inactive_message_image_description">ছবির বিবরণ পাওয়ার চেষ্টা করতে, প্রথমে Karsa চালু করুন</string>
   <string name="talkback_inactive_close_tutorial_button">টিউটোরিয়াল বন্ধ করুন</string>
-  <string name="wear_training_welcome_paragraph">SandFly চালু থাকলে, স্ক্রিনে ফোকাস করা আইটেম জোরে পড়ে শোনানো হয়।\n\nপরবর্তী আইটেমে যেতে ডানদিকে সোয়াইপ করুন। আগের আইটেমে যেতে বাঁদিকে সোয়াইপ করুন।\n\nএখন, পরবর্তী বোতামটি খুঁজে না পাওয়া পর্যন্ত ডানদিকে সোয়াইপ করুন।</string>
+  <string name="wear_training_welcome_paragraph">Karsa চালু থাকলে, স্ক্রিনে ফোকাস করা আইটেম জোরে পড়ে শোনানো হয়।\n\nপরবর্তী আইটেমে যেতে ডানদিকে সোয়াইপ করুন। আগের আইটেমে যেতে বাঁদিকে সোয়াইপ করুন।\n\nএখন, পরবর্তী বোতামটি খুঁজে না পাওয়া পর্যন্ত ডানদিকে সোয়াইপ করুন।</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">%1$dটি আঙুল দিয়ে উপরে বা নিচের দিকে সোয়াইপ করুন।</string>
   <string name="wear_training_go_back_title">ফিরে যান</string>
   <string name="wear_training_go_back_text" tools:ignore="PluralsCandidate">ফিরে যেতে চাইলে, %1$dটি আঙুল দিয়ে স্ক্রিনের প্রান্ত থেকে ডানদিকে সোয়াইপ করুন।</string>
@@ -1107,7 +1107,7 @@
   <string name="wear_training_volume_up_text">ডানদিকে সোয়াইপ করে তারপর উপরের দিকে সোয়াইপ করুন</string>
   <string name="wear_training_volume_down_title">ভলিউম কমান</string>
   <string name="wear_training_volume_down_text">ডানদিকে সোয়াইপ করে তারপর নিচের দিকে সোয়াইপ করুন</string>
-  <string name="wear_training_open_talkback_menu_title">SandFly মেনু খুলুন</string>
+  <string name="wear_training_open_talkback_menu_title">Karsa মেনু খুলুন</string>
   <string name="wear_training_open_talkback_menu_text">সেটিংস ও কন্ট্রোল খুলতে, আপনাকে প্রায়শই নিচের দিকে ও তারপরে ডানদিকে সোয়াইপ করতে হতে পারে</string>
   <string name="wear_training_typing_title">টাইপিং</string>
   <string name="wear_training_typing_text1">কীবোর্ডের সাহায্যে টাইপ করতে, আপনার আঙুল দিয়ে কীবোর্ড ব্যবহার করুন। আপনি যে অক্ষর টাইপ করতে চাইছেন সেটি শুনতে পেলেই আঙুল তুলে নিন।</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_typing_text4">কীবোর্ড বন্ধ করতে ও টাইপ করা বাতিল করতে, আপনার স্ক্রিনের বাঁদিকের প্রান্ত থেকে ২টি আঙুল দিয়ে ডানদিকে সোয়াইপ করুন।</string>
   <string name="wear_training_typing_text5">নিচে এটি ব্যবহার করে দেখুন।</string>
   <string name="wear_training_typing_practice_button_content_description">কীবোর্ডের সাহায্যে টাইপ করা</string>
-  <string name="wear_training_end_tutorial_title">আপনি SandFly ব্যবহার শুরু করার জন্য রেডি</string>
-  <string name="wear_new_feature_page_title">আপডেট করা SandFly-এ স্বাগতম</string>
+  <string name="wear_training_end_tutorial_title">আপনি Karsa ব্যবহার শুরু করার জন্য রেডি</string>
+  <string name="wear_new_feature_page_title">আপডেট করা Karsa-এ স্বাগতম</string>
   <string name="wear_new_feature_page_content">আপনি লক্ষ্য করলে দেখবেন যে কয়েকটি সমস্যার সমাধান এবং ফোকাস সরানোর পদ্ধতিতে পরিবর্তন করা হয়েছে</string>
   <string name="wear_new_feature_page_button_content_description">সম্পূর্ণ করুন</string>
   <string name="watch_remote_intent_success_confirmation_text">আপনার ফোনে খোলা হয়েছে</string>
@@ -1202,7 +1202,7 @@
   <string name="confirm_download_all_image_captioning_message">কাজ করে এমন অ্যাপে কোনও ছবি বা আইকনে ফোকাস করলে, আপনি সংক্ষিপ্ত বিবরণ শুনতে পাবেন</string>
   <string name="confirm_download_checkbox_text">এটি আর দেখতে চাই না</string>
   <string name="confirm_download_positive_button_text">ডাউনলোড করুন</string>
-  <string name="confirm_download_negative_button_hint">SandFly এখনও ছবিতে থাকা টেক্সটের বিবরণ দিতে পারবে</string>
+  <string name="confirm_download_negative_button_hint">Karsa এখনও ছবিতে থাকা টেক্সটের বিবরণ দিতে পারবে</string>
   <string name="downloading_icon_detection_hint">আইকনের অটোমেটিক বিবরণ ডাউনলোড করা হচ্ছে</string>
   <string name="download_icon_detection_successful_hint">আইকন সম্পর্কিত তথ্য ডাউনলোড করা হয়েছে</string>
   <string name="download_icon_detection_failed_hint">আইকনের অটোমেটিক বিবরণ ডাউনলোড করা যাচ্ছে না</string>
@@ -1224,14 +1224,14 @@
   <string name="delete_icon_detection_dialog_title">আইকনের অটোমেটিক বিবরণ মুছে ফেলতে চান?</string>
   <string name="delete_image_description_dialog_title">ছবির অটোমেটিক বিবরণ মুছে ফেলতে চান?</string>
   <string name="delete_all_image_captioning_dialog_title">ছবি ও আইকনের অটোমেটিক বিবরণ মুছে ফেলতে চান?</string>
-  <string name="delete_dialog_message">পরে আবার বিবরণ পেতে, SandFly সেটিংস থেকে আপনি এই ফিচার ডাউনলোড করতে পারবেন</string>
-  <string name="delete_all_dialog_message">এটি, আইকন এবং ছবি দুটির অটোমেটিক বিবরণ মুছে ফেলে।\n\nপরে বিবরণ আবার পেতে, SandFly সেটিংস থেকে আপনি এই ফিচার ডাউনলোড করতে পারবেন।</string>
+  <string name="delete_dialog_message">পরে আবার বিবরণ পেতে, Karsa সেটিংস থেকে আপনি এই ফিচার ডাউনলোড করতে পারবেন</string>
+  <string name="delete_all_dialog_message">এটি, আইকন এবং ছবি দুটির অটোমেটিক বিবরণ মুছে ফেলে।\n\nপরে বিবরণ আবার পেতে, Karsa সেটিংস থেকে আপনি এই ফিচার ডাউনলোড করতে পারবেন।</string>
   <string name="delete_dialog_positive_button_text">মুছে দিন</string>
   <string name="delete_dialog_negative_button_text">বাতিল করুন</string>
   <string name="delete_icon_description_hint">আইকনের অটোমেটিক বিবরণ মুছে ফেলা হয়েছে</string>
   <string name="delete_image_description_hint">ছবির অটোমেটিক বিবরণ মুছে ফেলা হয়েছে</string>
   <string name="delete_all_image_captioning_hint">ছবি ও আইকনের অটোমেটিক বিবরণ মুছে ফেলা হয়েছে</string>
-  <string name="gemini_enable_dialog_title">SandFly-এ Gemini ব্যবহার করুন</string>
+  <string name="gemini_enable_dialog_title">Karsa-এ Gemini ব্যবহার করুন</string>
   <string name="gemini_disable_dialog_message">Gemini-এর মাধ্যমে স্ক্রিনে থাকা কন্টেন্ট বোঝা</string>
   <string name="disable_gemini_dialog_subtext">Gemini-এর মাধ্যমে স্ক্রিনে থাকা কন্টেন্ট বোঝার সুবিধা পেতে চালু করুন</string>
   <string name="gemini_error_message">কোনও সমস্যা হয়েছে। আবার চেষ্টা করুন।</string>
@@ -1291,21 +1291,21 @@
   <string name="browse_mode_off_hint">ব্রাউজ মোড বন্ধ আছে</string>
   <string name="browse_mode_double_trigger_modifier">%1$s %1$s</string>
   <string name="title_smart_browse_mode">স্মার্ট ব্রাউজ মোড</string>
-  <string name="summary_smart_browse_mode">আপনার বেছে নেওয়া আইটেমের উপর নির্ভর করে, ব্রাউজ মোড অটোমেটিক চালু বা বন্ধ করে। এতে ইনপুট ফোকাস, SandFly ফোকাসের সাথে সিঙ্ক হয়ে যায়।</string>
+  <string name="summary_smart_browse_mode">আপনার বেছে নেওয়া আইটেমের উপর নির্ভর করে, ব্রাউজ মোড অটোমেটিক চালু বা বন্ধ করে। এতে ইনপুট ফোকাস, Karsa ফোকাসের সাথে সিঙ্ক হয়ে যায়।</string>
   <string name="typing_echo_change_visual_feedback">ফিজিক্যাল কীবোর্ড ইকো: %1$s</string>
-  <string name="talkback_turn_off_title">SandFly বন্ধ করবেন?</string>
+  <string name="talkback_turn_off_title">Karsa বন্ধ করবেন?</string>
   <string name="talkback_turn_off_button">বন্ধ করুন</string>
   <string name="talkback_keep_on_button">চালু রাখুন</string>
   <string name="talkback_speech_bubble_label">@string/talkback_label</string>
   <string name="close_string">বন্ধ করুন</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="talkback_label">Karsa</string>
     <string name="title_pref_tts_engine">টেক্সট-টু-স্পিচ ইঞ্জিন</string>
     <string name="title_pref_system_tts_settings">সিস্টেমের টেক্সট-টু-স্পিচ সেটিংস</string>
     <string name="title_selector_switch_tts_engine">স্পিচ ইঞ্জিন</string>
     <string name="summary_selector_switch_tts_engine">ইনস্টল করা স্পিচ ইঞ্জিনগুলির মধ্যে পাল্টান</string>
     <string name="title_selector_voice_profile">ভয়েস প্রোফাইল</string>
     <string name="title_pref_voice_profiles">ভয়েস প্রোফাইল</string>
-    <string name="voice_profile_default">SandFly ডিফল্ট</string>
+    <string name="voice_profile_default">Karsa ডিফল্ট</string>
     <string name="voice_profile_in_use">ব্যবহার করা হচ্ছে: <xliff:g id="name" example="Reading">%1$s</xliff:g></string>
     <string name="spoken_language_unavailable_with_profile">ভয়েস প্রোফাইল ব্যবহার করার সময় কথ্য ভাষা উপলভ্য নয়</string>
     <string name="speech_engine_unavailable_with_profile">ভয়েস প্রোফাইল ব্যবহার করার সময় স্পিচ ইঞ্জিন উপলভ্য নয়</string>
@@ -1338,10 +1338,10 @@
     <string name="title_pref_speech_pitch">স্পিচ পিচ</string>
     <string name="title_pref_speak_in_phrases">দীর্ঘ টেক্সট একবারে একটি বাক্য করে পাঠান</string>
     <string name="summary_pref_speak_in_phrases">যেসব স্পিচ ইঞ্জিন বন্ধ হতে দেরি করে, যেমন Gryphon, তাদের জন্য, যাতে সোয়াইপ করে সরে গেলে দীর্ঘ টেক্সট সঙ্গে সঙ্গে বন্ধ হয়। অনেক ইঞ্জিন আলাদাভাবে পাঠানো বাক্যগুলির মধ্যে বেশি সময় থামে, তাই আপনার ইঞ্জিন দ্রুত বন্ধ হলে এটি বন্ধ রাখুন।</string>
-    <string name="battery_optimization_notification_title">ব্যাটারি অপ্টিমাইজেশন SandFly বন্ধ করে দিতে পারে</string>
-    <string name="battery_optimization_notification_text">এই ফোনে স্ক্রিন বন্ধ হওয়ার পরে ব্যাটারি সেভার SandFly বন্ধ করে দিতে পারে, ফলে আবার চালু না করা পর্যন্ত কোনও স্পিচ আউটপুট হয় না। ব্যাটারি অপ্টিমাইজেশন খুলতে ট্যাপ করুন, সব অ্যাপ বেছে নিন, SandFly খুঁজুন এবং অপ্টিমাইজ করবেন না বেছে নিন।</string>
+    <string name="battery_optimization_notification_title">ব্যাটারি অপ্টিমাইজেশন Karsa বন্ধ করে দিতে পারে</string>
+    <string name="battery_optimization_notification_text">এই ফোনে স্ক্রিন বন্ধ হওয়ার পরে ব্যাটারি সেভার Karsa বন্ধ করে দিতে পারে, ফলে আবার চালু না করা পর্যন্ত কোনও স্পিচ আউটপুট হয় না। ব্যাটারি অপ্টিমাইজেশন খুলতে ট্যাপ করুন, সব অ্যাপ বেছে নিন, Karsa খুঁজুন এবং অপ্টিমাইজ করবেন না বেছে নিন।</string>
     <string name="title_pref_mute_speech_while_recording">রেকর্ড করার সময় স্পিচ বন্ধ রাখুন</string>
-    <string name="summary_pref_mute_speech_while_recording">হেডফোন কানেক্ট না থাকা অবস্থায় কোনও অ্যাপ রেকর্ড করলে, SandFly শুধু আপনার জেসচার, কী ও টাইপিংয়ের উত্তরে স্পিচ আউটপুট দেয় এবং বিজ্ঞপ্তির মতো জিনিস বলে না, যাতে সেগুলি রেকর্ড না হয়।</string>
+    <string name="summary_pref_mute_speech_while_recording">হেডফোন কানেক্ট না থাকা অবস্থায় কোনও অ্যাপ রেকর্ড করলে, Karsa শুধু আপনার জেসচার, কী ও টাইপিংয়ের উত্তরে স্পিচ আউটপুট দেয় এবং বিজ্ঞপ্তির মতো জিনিস বলে না, যাতে সেগুলি রেকর্ড না হয়।</string>
     <string name="title_pref_switch_languages">অটোমেটিক ভাষা পরিবর্তন করুন</string>
     <string name="title_pref_switch_dialects">অটোমেটিক উপভাষা পরিবর্তন করুন</string>
     <string name="category_collapsed">সংকুচিত</string>
@@ -1352,7 +1352,7 @@
     <string name="template_battery_level_unknown">ব্যাটারি লেভেল অজানা</string>
     <string name="value_charger_connected">চার্জার কানেক্ট করা আছে</string>
     <string name="title_pref_screen_announcements">স্ক্রিন চালু ও বন্ধ</string>
-    <string name="summary_pref_screen_announcements">স্ক্রিন বন্ধ বা চালু হলে এবং ফোন আনলক হলে SandFly কী বলবে তা বেছে নিন</string>
+    <string name="summary_pref_screen_announcements">স্ক্রিন বন্ধ বা চালু হলে এবং ফোন আনলক হলে Karsa কী বলবে তা বেছে নিন</string>
     <string name="title_pref_screen_announcements_over_media">মিডিয়া বাজার সময় বলুন</string>
     <string name="title_screen_announcements_screen_off">স্ক্রিন বন্ধ হলে</string>
     <string name="title_screen_announcements_screen_on">স্ক্রিন চালু হলে</string>
@@ -1369,24 +1369,24 @@
     <string name="title_pref_navigation">নেভিগেশন</string>
     <string name="title_pref_category_more">আরও</string>
     <string name="title_pref_reserve_vibration_watch_gestures">Vibration Watch-এর জন্য জেসচার সংরক্ষণ করুন</string>
-    <string name="summary_pref_reserve_vibration_watch_gestures">SandFly দুই আঙুলের সিঙ্গল ও ডবল ট্যাপ পরিচালনা করা বন্ধ করে, যাতে Samsung Vibration Watch সেগুলি ব্যবহার করতে পারে। আপনার ঘড়ির অ্যাক্সেসিবিলিটি সেটিংসে Vibration Watch চালু করুন।</string>
+    <string name="summary_pref_reserve_vibration_watch_gestures">Karsa দুই আঙুলের সিঙ্গল ও ডবল ট্যাপ পরিচালনা করা বন্ধ করে, যাতে Samsung Vibration Watch সেগুলি ব্যবহার করতে পারে। আপনার ঘড়ির অ্যাক্সেসিবিলিটি সেটিংসে Vibration Watch চালু করুন।</string>
     <string name="title_pref_speakerphone_away_from_ear">কান থেকে সরালে স্পিকার</string>
     <string name="summary_pref_speakerphone_away_from_ear">কল চলাকালীন ফোন কান থেকে সরালে স্পিকারে পাল্টায় এবং আবার কানের কাছে ধরলে ইয়ারপিসে ফেরে।</string>
     <string name="summary_pref_speakerphone_needs_permission">এমন একটি অনুমতি প্রয়োজন যা Android স্ক্রিন রিডারকে দেয় না। অনুমতি দিতে, adb বা Shizuku দিয়ে এই কমান্ড চালান, তারপর এই স্ক্রিনে ফিরে আসুন: %1$s</string>
     <string name="action_copy_command">কমান্ড কপি করুন</string>
     <string name="command_copied">কমান্ড কপি করা হয়েছে</string>
     <string name="title_pref_speech_control">অন্যান্য অ্যাপকে স্পিচ আউটপুট দিতে দিন</string>
-    <string name="summary_pref_speech_control">আপনি যেসব অ্যাপকে অনুমতি দেন সেগুলি আপনার SandFly ভয়েসে টেক্সট বলাতে পারে। ডিভাইস লক থাকলে শুধু সেইসব অ্যাপ বলতে পারে যেগুলিকে আপনি লক থাকা অবস্থাতেও অনুমতি দিয়েছেন।</string>
+    <string name="summary_pref_speech_control">আপনি যেসব অ্যাপকে অনুমতি দেন সেগুলি আপনার Karsa ভয়েসে টেক্সট বলাতে পারে। ডিভাইস লক থাকলে শুধু সেইসব অ্যাপ বলতে পারে যেগুলিকে আপনি লক থাকা অবস্থাতেও অনুমতি দিয়েছেন।</string>
     <string name="title_pref_speech_control_sound">অন্যান্য অ্যাপের স্পিচের আগে সাউন্ড চালান</string>
     <string name="speech_control_apps_category">অ্যাপ</string>
     <string name="speech_control_no_apps">এখনও কোনও অ্যাপ কানেক্ট হয়নি।</string>
-    <string name="speech_control_ask_title"><xliff:g id="app" example="Tasker">%1$s</xliff:g>-কে SandFly-এর মাধ্যমে স্পিচ আউটপুট দেওয়ার অনুমতি দেবেন?</string>
+    <string name="speech_control_ask_title"><xliff:g id="app" example="Tasker">%1$s</xliff:g>-কে Karsa-এর মাধ্যমে স্পিচ আউটপুট দেওয়ার অনুমতি দেবেন?</string>
     <string name="speech_control_allow">অনুমতি দিন</string>
     <string name="speech_control_deny">অনুমতি দেবেন না</string>
-    <string name="permission_speak_label">SandFly-এর মাধ্যমে স্পিচ আউটপুট দেওয়া</string>
-    <string name="permission_speak_description">অ্যাপকে আপনার SandFly ভয়েসে টেক্সট বলানোর অনুরোধ করতে দেয়। অ্যাপ স্পিচ আউটপুট দেওয়ার আগে SandFly আপনার অনুমতি চায়।</string>
-    <string name="permission_braille_display_label">SandFly-এর জন্য ব্রেইল ডিসপ্লে হওয়ার অনুরোধ করা</string>
-    <string name="permission_braille_display_description">অ্যাপকে SandFly-এর জন্য ব্রেইল ডিসপ্লে হওয়ার অনুরোধ করতে দেয়। SandFly-এ অনুমতি দিলে, এটি স্ক্রিনের সবকিছু পড়তে এবং আপনার ডিভাইস কন্ট্রোল করতে পারে। SandFly প্রথমে আপনার অনুমতি চায়।</string>
+    <string name="permission_speak_label">Karsa-এর মাধ্যমে স্পিচ আউটপুট দেওয়া</string>
+    <string name="permission_speak_description">অ্যাপকে আপনার Karsa ভয়েসে টেক্সট বলানোর অনুরোধ করতে দেয়। অ্যাপ স্পিচ আউটপুট দেওয়ার আগে Karsa আপনার অনুমতি চায়।</string>
+    <string name="permission_braille_display_label">Karsa-এর জন্য ব্রেইল ডিসপ্লে হওয়ার অনুরোধ করা</string>
+    <string name="permission_braille_display_description">অ্যাপকে Karsa-এর জন্য ব্রেইল ডিসপ্লে হওয়ার অনুরোধ করতে দেয়। Karsa-এ অনুমতি দিলে, এটি স্ক্রিনের সবকিছু পড়তে এবং আপনার ডিভাইস কন্ট্রোল করতে পারে। Karsa প্রথমে আপনার অনুমতি চায়।</string>
     <string name="title_pref_phonetic_letters_mode">অক্ষর ফোনেটিক উচ্চারণে বলুন</string>
     <string name="phonetic_letters_mode_off">বন্ধ</string>
     <string name="phonetic_letters_mode_after_letter_delay">অক্ষরের পরে, বিরতি দিয়ে, যেমন \"হ, হলুদ\"</string>
@@ -1394,10 +1394,10 @@
     <string name="phonetic_letters_mode_instead_of_letter">অক্ষরের বদলে, যেমন \"হলুদ\"</string>
     <string name="title_pref_emoji_speech">ইমোজি</string>
     <string name="emoji_speech_engine">স্পিচ ইঞ্জিন পড়ে</string>
-    <string name="emoji_speech_names">SandFly পড়ে</string>
+    <string name="emoji_speech_names">Karsa পড়ে</string>
     <string name="emoji_speech_none">কোনওটিই নয়</string>
     <string name="summary_selector_menu_emoji">ইমোজি কীভাবে পড়া হবে তা পরিবর্তন করুন</string>
-    <string name="emoji_speech_state">ইমোজি: <xliff:g example="Read by SandFly" id="state">%1$s</xliff:g></string>
+    <string name="emoji_speech_state">ইমোজি: <xliff:g example="Read by Karsa" id="state">%1$s</xliff:g></string>
     <string name="title_pref_emoji_repeat_count">রিপিট হওয়া ইমোজি গণনা করুন</string>
     <string name="emoji_repeat_count_off">বন্ধ</string>
     <string name="emoji_repeat_count_2">২ বা তার বেশি</string>
@@ -1414,7 +1414,7 @@
     <string name="pref_table_speak_row_column_numbers_summary">টেবিলের সেলের জন্য সারি ও কলামের নম্বর বলে</string>
     <string name="title_pref_speak_notifications">বিজ্ঞপ্তি বলুন</string>
     <string name="summary_pref_speak_notifications">নতুন বিজ্ঞপ্তি আসার সাথে সাথে পড়ে শোনায়। ইনকামিং কল সবসময় পড়া হয়।</string>
-    <string name="title_pref_notification_list">SandFly-এর বিজ্ঞপ্তির তালিকা ব্যবহার করুন</string>
+    <string name="title_pref_notification_list">Karsa-এর বিজ্ঞপ্তির তালিকা ব্যবহার করুন</string>
     <string name="title_pref_notification_parts">বিজ্ঞপ্তির বিবরণ</string>
     <string name="notification_part_title">শিরোনাম</string>
     <string name="notification_part_text">টেক্সট</string>
@@ -1441,7 +1441,7 @@
     </plurals>
     <string name="edge_gestures_title">কিনারা</string>
     <string name="title_pref_audio_output_device">অডিও আউটপুট ডিভাইস</string>
-    <string name="dialog_title_audio_output_device">SandFly-এর সাউন্ড কোথায় চালানো হবে বেছে নিন</string>
+    <string name="dialog_title_audio_output_device">Karsa-এর সাউন্ড কোথায় চালানো হবে বেছে নিন</string>
     <string name="value_audio_output_device_default">সিস্টেম ডিফল্ট</string>
     <string name="value_audio_output_device_speaker">ফোনের স্পিকার</string>
     <string name="value_audio_output_device_bluetooth_or_wired">কানেক্ট করা ব্লুটুথ বা তারযুক্ত ডিভাইস</string>
@@ -1454,9 +1454,9 @@
     <string name="title_pref_speaker_devices">এই ডিভাইসগুলির সাথে ফোনের স্পিকার</string>
     <string name="summary_pref_speaker_devices_none">কোনওটিই নয়</string>
     <string name="summary_pref_speaker_devices_no_devices">এখনও কোনও ব্লুটুথ বা তারযুক্ত ডিভাইস কানেক্ট করা হয়নি</string>
-    <string name="pref_reduce_window_delay_summary">অ্যানিমেশন বন্ধ থাকলে SandFly নতুন স্ক্রিন দ্রুত পড়ে। এটি পুরো ফোনের জন্য অ্যানিমেশন বন্ধ করে।</string>
+    <string name="pref_reduce_window_delay_summary">অ্যানিমেশন বন্ধ থাকলে Karsa নতুন স্ক্রিন দ্রুত পড়ে। এটি পুরো ফোনের জন্য অ্যানিমেশন বন্ধ করে।</string>
     <string name="dialog_message_detailed_ai_description">বেছে নেওয়া ছবির বিবরণ পেতে সেগুলি Google-এর Gemini API-তে পাঠানো হয়। ডিভাইসে থাকা AI চালু থাকলে, বিবরণ এই ফোনেই তৈরি হয় এবং ছবি পাঠানো হয় না।\n\nবিনামূল্যের API কী ব্যবহার করলে, Google যা পায় তা রেখে দিতে, নিজের প্রোডাক্ট উন্নত করতে ব্যবহার করতে এবং লোক দিয়ে পর্যালোচনা করাতে পারে। জেনারেটিভ AI পরীক্ষামূলক লেভেলে রয়েছে, তাই এটি ভুল করবে। <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> প্রযোজ্য।</string>
-    <string name="dialog_message_detailed_ai_promotion">ছবির বিস্তারিত বিবরণ জেনারেটিভ AI দিয়ে তৈরি হয়। বেছে নেওয়া ছবির বিবরণ পেতে সেগুলি Google-এর Gemini API-তে পাঠানো হয়। ডিভাইসে থাকা AI চালু থাকলে, বিবরণ এই ফোনেই তৈরি হয় এবং ছবি পাঠানো হয় না।\n\nবিনামূল্যের API কী ব্যবহার করলে, Google যা পায় তা রেখে দিতে, নিজের প্রোডাক্ট উন্নত করতে ব্যবহার করতে এবং লোক দিয়ে পর্যালোচনা করাতে পারে। জেনারেটিভ AI পরীক্ষামূলক লেভেলে রয়েছে, তাই এটি ভুল করবে। আপনি যেকোনও সময় SandFly সেটিংসে ছবির বিস্তারিত বিবরণ বন্ধ করতে পারবেন।\n\n<xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> প্রযোজ্য।</string>
+    <string name="dialog_message_detailed_ai_promotion">ছবির বিস্তারিত বিবরণ জেনারেটিভ AI দিয়ে তৈরি হয়। বেছে নেওয়া ছবির বিবরণ পেতে সেগুলি Google-এর Gemini API-তে পাঠানো হয়। ডিভাইসে থাকা AI চালু থাকলে, বিবরণ এই ফোনেই তৈরি হয় এবং ছবি পাঠানো হয় না।\n\nবিনামূল্যের API কী ব্যবহার করলে, Google যা পায় তা রেখে দিতে, নিজের প্রোডাক্ট উন্নত করতে ব্যবহার করতে এবং লোক দিয়ে পর্যালোচনা করাতে পারে। জেনারেটিভ AI পরীক্ষামূলক লেভেলে রয়েছে, তাই এটি ভুল করবে। আপনি যেকোনও সময় Karsa সেটিংসে ছবির বিস্তারিত বিবরণ বন্ধ করতে পারবেন।\n\n<xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> প্রযোজ্য।</string>
     <string name="dialog_message_screen_overview_promotion">বিবরণ পেতে স্ক্রিনের একটি স্ক্রিনশট Google-এর Gemini API-তে পাঠানো হয়, যাতে কয়েক সেকেন্ড সময় লাগে। ডিভাইসে থাকা AI চালু থাকলে, বিবরণ এই ফোনেই তৈরি হয় এবং স্ক্রিনশট পাঠানো হয় না।\n\nবিনামূল্যের API কী ব্যবহার করলে, Google যা পায় তা রেখে দিতে, নিজের প্রোডাক্ট উন্নত করতে ব্যবহার করতে এবং লোক দিয়ে পর্যালোচনা করাতে পারে। জেনারেটিভ AI পরীক্ষামূলক লেভেলে রয়েছে, তাই এটি ভুল করবে। <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> প্রযোজ্য।</string>
     <string name="shortcut_title_open_app">অ্যাপ খুলুন</string>
     <string name="shortcut_open_app"><xliff:g id="app_name" example="Gmail">%1$s</xliff:g> খুলুন</string>
@@ -1492,7 +1492,7 @@
     <string name="value_rotor_step_45">৪৫ ডিগ্রি</string>
     <string name="value_rotor_step_60">৬০ ডিগ্রি</string>
     <string name="title_pref_low_latency_audio">লো-ল্যাটেন্সি অডিও</string>
-    <string name="summary_pref_low_latency_audio">SandFly-এর সাউন্ড ও স্পিচ ফোনের দ্রুততম অডিও পাথ দিয়ে চালায়, ফলে সেগুলি আগে শোনা যায়। স্পিচ বা সাউন্ড ভেঙে গেলে বা ভুল শোনালে এটি বন্ধ করুন।</string>
+    <string name="summary_pref_low_latency_audio">Karsa-এর সাউন্ড ও স্পিচ ফোনের দ্রুততম অডিও পাথ দিয়ে চালায়, ফলে সেগুলি আগে শোনা যায়। স্পিচ বা সাউন্ড ভেঙে গেলে বা ভুল শোনালে এটি বন্ধ করুন।</string>
     <string name="value_focus_delay_150ms_default">০.১৫ সেকেন্ড (ডিফল্ট)</string>
     <string name="value_focus_delay_300ms">০.৩ সেকেন্ড</string>
     <string name="title_pref_lift_to_activate">আঙুল তুলে অ্যাক্টিভেট করুন</string>
@@ -1504,12 +1504,12 @@
     <string name="title_pref_wrap_around">শুরুতে ফিরে যান</string>
     <string name="summary_pref_wrap_around">শেষ আইটেমের পরে সোয়াইপ করলে প্রথম আইটেমে যায় এবং প্রথম আইটেমের আগে সোয়াইপ করলে শেষ আইটেমে যায়। বন্ধ থাকলে, তার বদলে শেষে একটি সাউন্ড বাজে।</string>
     <string name="title_pref_fix_stuck_touch_exploration">আটকে যাওয়া স্পর্শ করে অন্বেষণ ঠিক করুন</string>
-    <string name="summary_pref_fix_stuck_touch_exploration_no_dump">DUMP অনুমতি ছাড়া SandFly শুধু বলতে পারে যে স্পর্শ করে অন্বেষণ আটকে গিয়ে থাকতে পারে। SandFly-কে এটি ঠিক করতে দিতে, এটি চালান: adb shell pm grant <xliff:g id="package" example="fyi.quin.backtalk">%1$s</xliff:g> android.permission.DUMP</string>
+    <string name="summary_pref_fix_stuck_touch_exploration_no_dump">DUMP অনুমতি ছাড়া Karsa শুধু বলতে পারে যে স্পর্শ করে অন্বেষণ আটকে গিয়ে থাকতে পারে। Karsa-কে এটি ঠিক করতে দিতে, এটি চালান: adb shell pm grant <xliff:g id="package" example="fyi.quin.backtalk">%1$s</xliff:g> android.permission.DUMP</string>
     <string name="stuck_touch_exploration_fixing">স্পর্শ করে অন্বেষণ ঠিক করা হচ্ছে</string>
     <string name="stuck_touch_exploration_fixed">স্পর্শ করে অন্বেষণ ঠিক করা হয়েছে</string>
     <string name="stuck_touch_exploration_not_fixed">স্পর্শ করে অন্বেষণ এখনও আটকে আছে। ঠিক করতে ফোন রিস্টার্ট করুন।</string>
     <string name="stuck_touch_exploration_restart">স্পর্শ করে অন্বেষণ আটকে গিয়ে থাকতে পারে। ঠিক করতে ফোন রিস্টার্ট করুন।</string>
-    <string name="stuck_touch_exploration_grant_dump">স্পর্শ করে অন্বেষণ আটকে গিয়ে থাকতে পারে। ঠিক করতে ফোন রিস্টার্ট করুন, অথবা SandFly যাতে এটি ঠিক করতে পারে সেজন্য ADB দিয়ে SandFly-কে DUMP অনুমতি দিন।</string>
+    <string name="stuck_touch_exploration_grant_dump">স্পর্শ করে অন্বেষণ আটকে গিয়ে থাকতে পারে। ঠিক করতে ফোন রিস্টার্ট করুন, অথবা Karsa যাতে এটি ঠিক করতে পারে সেজন্য ADB দিয়ে Karsa-কে DUMP অনুমতি দিন।</string>
     <string name="title_pref_window_names">উইন্ডোর নাম</string>
     <string name="window_names_always">সবসময়</string>
     <string name="window_names_until_first_item">সবসময়, প্রথম আইটেম এলে থেমে যায়</string>
@@ -1546,7 +1546,7 @@
     <string name="template_list_position"><xliff:g id="count" example="3">%2$d</xliff:g>-এর মধ্যে <xliff:g id="position" example="2">%1$d</xliff:g> নম্বর অবস্থান</string>
     <string name="template_item_details_order_picked_up"><xliff:g id="detail" example="Name">%1$s</xliff:g> তোলা হয়েছে। <xliff:g id="position" example="Position 1 of 3">%2$s</xliff:g></string>
     <string name="template_item_details_order_dropped"><xliff:g id="detail" example="Name">%1$s</xliff:g> রাখা হয়েছে। <xliff:g id="position" example="Position 2 of 3">%2$s</xliff:g></string>
-    <string name="item_details_order_footer">SandFly কোনও আইটেমের বিবরণ এই ক্রমে বলে। পরিবর্তন করতে, কোনও বিবরণ টাচ করে ধরে রাখুন, তারপর উপরে বা নিচে টেনে আনুন। SandFly চালু থাকলে, ডবল ট্যাপ করে ধরে রাখুন, তারপর টেনে আনুন। এছাড়াও আপনি \'উপরে সরান\' ও \'নিচে সরান\' অ্যাকশন ব্যবহার করতে পারেন।</string>
+    <string name="item_details_order_footer">Karsa কোনও আইটেমের বিবরণ এই ক্রমে বলে। পরিবর্তন করতে, কোনও বিবরণ টাচ করে ধরে রাখুন, তারপর উপরে বা নিচে টেনে আনুন। Karsa চালু থাকলে, ডবল ট্যাপ করে ধরে রাখুন, তারপর টেনে আনুন। এছাড়াও আপনি \'উপরে সরান\' ও \'নিচে সরান\' অ্যাকশন ব্যবহার করতে পারেন।</string>
     <string name="title_pref_speak_items_before_scroll">স্ক্রল করে দেখানোর আগেই আইটেম বলুন</string>
     <string name="gemini_error_api_key">Gemini API কী গ্রহণ করেনি। “এআই পরিষেবা” সেটিংসে কী-টি চেক করুন।</string>
     <string name="gemini_error_quota">আপনার Gemini API কী-এর ব্যবহারের সীমা শেষ হয়ে গেছে। পরে আবার চেষ্টা করুন।</string>
@@ -1570,11 +1570,11 @@
         <item>@string/speech_stream_call</item>
     </string-array>
     <string name="title_pref_play_installer">Google Play থেকে ইনস্টল করা হিসেবে দেখান</string>
-    <string name="summary_pref_play_installer">অন্য অ্যাপকে জানায় যে SandFly Google Play থেকে ইনস্টল করা হয়েছে। কিছু অ্যাপ, যেমন কিছু ব্যাঙ্কিং অ্যাপ, অন্য কোনও উৎস থেকে ইনস্টল করা অ্যাক্সেসিবিলিটি পরিষেবা বন্ধ করে দেয়। Shizuku প্রয়োজন, এবং SandFly কোথা থেকে এসেছে সে বিষয়ে অ্যাপকে যা জানানো হয় শুধু সেটাই বদলায়।</string>
-    <string name="summary_pref_play_installer_pending">চালু আছে, কিন্তু Google Play এখনও ইনস্টলার হিসেবে রেকর্ড করা হয়নি। SandFly এটি সেট করে যখন Shizuku উপলব্ধ থাকে।</string>
+    <string name="summary_pref_play_installer">অন্য অ্যাপকে জানায় যে Karsa Google Play থেকে ইনস্টল করা হয়েছে। কিছু অ্যাপ, যেমন কিছু ব্যাঙ্কিং অ্যাপ, অন্য কোনও উৎস থেকে ইনস্টল করা অ্যাক্সেসিবিলিটি পরিষেবা বন্ধ করে দেয়। Shizuku প্রয়োজন, এবং Karsa কোথা থেকে এসেছে সে বিষয়ে অ্যাপকে যা জানানো হয় শুধু সেটাই বদলায়।</string>
+    <string name="summary_pref_play_installer_pending">চালু আছে, কিন্তু Google Play এখনও ইনস্টলার হিসেবে রেকর্ড করা হয়নি। Karsa এটি সেট করে যখন Shizuku উপলব্ধ থাকে।</string>
     <string name="notification_list_show_all">সব দেখান</string>
     <string name="notification_list_show_less">কম দেখান</string>
-    <string name="title_pref_quick_settings">SandFly এর দ্রুত সেটিংস ব্যবহার করুন</string>
+    <string name="title_pref_quick_settings">Karsa এর দ্রুত সেটিংস ব্যবহার করুন</string>
     <string name="title_pref_quick_settings_items">দ্রুত সেটিংস প্যানেল</string>
     <string name="quick_settings_title">দ্রুত সেটিংস</string>
     <string name="quick_settings_wifi">ওয়াই-ফাই</string>
@@ -1677,7 +1677,7 @@
     <string name="handwriting_download_failed">হাতের লেখার স্বীকৃতি ডাউনলোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।</string>
     <string name="handwriting_unsupported_language">এই ভাষায় হাতের লেখা শনাক্তকরণ উপলভ্য নয়</string>
     <string name="title_pref_handwriting_keyboard">হাতের লেখা কীবোর্ড</string>
-    <string name="summary_pref_handwriting_keyboard">Android-এর কীবোর্ড সেটিংসে SandFly হাতের লেখা চালু করুন</string>
+    <string name="summary_pref_handwriting_keyboard">Android-এর কীবোর্ড সেটিংসে Karsa হাতের লেখা চালু করুন</string>
     <string name="title_pref_handwriting_wait">লেখার পর অপেক্ষা করুন</string>
     <string name="value_handwriting_wait_200">০.২ সেকেন্ড</string>
     <string name="value_handwriting_wait_300">০.৩ সেকেন্ড</string>
@@ -1686,7 +1686,7 @@
     <string name="value_handwriting_wait_600">0.6 সেকেন্ড</string>
     <string name="value_handwriting_wait_800">0.8 সেকেন্ড</string>
     <string name="value_handwriting_wait_1000">১ সেকেন্ড</string>
-    <string name="handwriting_keyboard_name">SandFly হাতের লেখা</string>
+    <string name="handwriting_keyboard_name">Karsa হাতের লেখা</string>
     <string name="handwriting_space">স্পেস</string>
     <string name="handwriting_new_line">নতুন লাইন</string>
     <string name="handwriting_tutorial_intro">হস্তাক্ষর কীবোর্ড টিউটোরিয়াল। স্ক্রিনের যেকোনো জায়গায় এক আঙুল দিয়ে লিখুন। আপনি যা লিখছেন তা টাইপ করা হয় যখন আপনি কিছুক্ষণের জন্য থামেন। টিউটোরিয়ালটি শেষ করতে, তিনটি আঙ্গুল দিয়ে নিচের দিকে সোয়াইপ করুন।</string>
@@ -1775,7 +1775,7 @@
     <string name="settings_export_done">সেটিংস এক্সপোর্ট করা হয়েছে। API কী অন্তর্ভুক্ত করা হয় না</string>
     <string name="settings_export_failed">সেটিংস এক্সপোর্ট করা যায়নি</string>
     <string name="settings_import_done">সেটিংস ইমপোর্ট করা হয়েছে</string>
-    <string name="settings_import_failed">এই ফাইলটি একটি SandFly বা Backtalk সেটিংস ফাইল নয়, বা পড়া যাবে না</string>
+    <string name="settings_import_failed">এই ফাইলটি একটি Karsa বা Backtalk সেটিংস ফাইল নয়, বা পড়া যাবে না</string>
     <string name="arrow_key_nav_assign_instruction">একটি কী বা একসাথে দুটি কী টিপুন, মডিফায়ার কী সহ বা ছাড়া। মুছতে Backspace, ডিফল্টে রিসেট করতে Ctrl + Backspace, সেভ করতে Enter বা বাতিল করতে Escape টিপুন।</string>
     <string name="arrow_key_nav_off">অ্যারো কী নেভিগেশন বন্ধ</string>
     <string name="arrow_key_nav_on">অ্যারো কী নেভিগেশন চালু</string>
@@ -1801,13 +1801,13 @@
     <string name="sound_mode_needs_access">নিঃশব্দ চালু বা বন্ধ করতে “বিরক্ত করবে না” অ্যাক্সেসের অনুমতি দিন।</string>
     <string name="title_pref_dictation_auto_stop">নীরবতার পরে অটো স্টপ</string>
     <string name="dictation_ai_same">“এআই পরিষেবা”-এর মতো</string>
-    <string name="navigation_settings_link">SandFly সেটিংস &gt; নেভিগেশন</string>
-    <string name="navigation_settings_link_tts">SandFly সেটিংস, তারপর নেভিগেশন</string>
+    <string name="navigation_settings_link">Karsa সেটিংস &gt; নেভিগেশন</string>
+    <string name="navigation_settings_link_tts">Karsa সেটিংস, তারপর নেভিগেশন</string>
     <string name="shortcut_reserved_for_vibration_watch">“জেসচার”-এ Vibration Watch-এর জন্য সংরক্ষিত</string>
-    <string name="speech_control_ask_text">এটি আপনার SandFly ভয়েসে টেক্সট বলতে পারে। আপনি এটি “সেটিংস”, “স্পিচ”, “অন্যান্য অ্যাপকে স্পিচ আউটপুট দিতে দিন”-এ পরিবর্তন করতে পারেন।</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly চালু আছে। বন্ধ করতে, দুটি আঙুল দিয়ে স্ক্রিনের উপর ৫ সেকেন্ড হোল্ড করুন। এই মেসেজ দেখানো বন্ধ করতে, SandFly সেটিংস &gt; পজ ও বন্ধ করা &gt; “SandFly বন্ধ করার নির্দেশাবলী দেখুন” বন্ধ করুন।</string>
-    <string name="tutorial_link">SandFly সেটিংস &gt; সহায়তা ও মতামত &gt; SandFly টিউটোরিয়াল</string>
-    <string name="tutorial_link_tts">SandFly সেটিংস, তারপর সহায়তা ও মতামত, তারপর SandFly টিউটোরিয়াল</string>
+    <string name="speech_control_ask_text">এটি আপনার Karsa ভয়েসে টেক্সট বলতে পারে। আপনি এটি “সেটিংস”, “স্পিচ”, “অন্যান্য অ্যাপকে স্পিচ আউটপুট দিতে দিন”-এ পরিবর্তন করতে পারেন।</string>
+    <string name="talkback_exit_watermark_text_no_menu_gesture">Karsa চালু আছে। বন্ধ করতে, দুটি আঙুল দিয়ে স্ক্রিনের উপর ৫ সেকেন্ড হোল্ড করুন। এই মেসেজ দেখানো বন্ধ করতে, Karsa সেটিংস &gt; পজ ও বন্ধ করা &gt; “Karsa বন্ধ করার নির্দেশাবলী দেখুন” বন্ধ করুন।</string>
+    <string name="tutorial_link">Karsa সেটিংস &gt; সহায়তা ও মতামত &gt; Karsa টিউটোরিয়াল</string>
+    <string name="tutorial_link_tts">Karsa সেটিংস, তারপর সহায়তা ও মতামত, তারপর Karsa টিউটোরিয়াল</string>
   <string name="shortcut_add_to_clipboard">ক্লিপবোর্ডে যোগ করুন</string>
   <string name="title_clipboard_history">ক্লিপবোর্ডের ইতিহাস</string>
   <string name="clipboard_history_empty">কিছু কপি করা হয়নি</string>
@@ -1834,10 +1834,10 @@
   <string name="keycombo_delete_keymap_title"><xliff:g id="keymap_name" example="Custom">%1$s</xliff:g> মুছবেন?</string>
   <string name="keycombo_delete_keymap_button">মুছুন</string>
   <string name="keycombo_assign_dialog_custom_keymap_instruction">নতুন শর্টকাটের কীগুলি প্রেস করুন।</string>
-    <string name="title_pref_sandfly_wallpaper">SandFly-কে ওয়ালপেপার হিসেবে ব্যবহার করুন</string>
-    <string name="summary_pref_sandfly_wallpaper_set">SandFly ওয়ালপেপার হিসেবে সেট করা আছে</string>
+    <string name="title_pref_karsa_wallpaper">Karsa-কে ওয়ালপেপার হিসেবে ব্যবহার করুন</string>
+    <string name="summary_pref_karsa_wallpaper_set">Karsa ওয়ালপেপার হিসেবে সেট করা আছে</string>
     <string name="title_pref_wallpaper_image">ওয়ালপেপারের ছবি</string>
-    <string name="sandfly_wallpaper_description">যেসব ফোনের ব্যাটারি সেভার ব্যাকগ্রাউন্ড অ্যাপ বন্ধ করে দেয়, সেগুলিতে SandFly চালু রাখে।</string>
+    <string name="karsa_wallpaper_description">যেসব ফোনের ব্যাটারি সেভার ব্যাকগ্রাউন্ড অ্যাপ বন্ধ করে দেয়, সেগুলিতে Karsa চালু রাখে।</string>
     <string name="wallpaper_image_set">ওয়ালপেপারের ছবি সেট করা হয়েছে</string>
     <string name="wallpaper_image_failed">এই ছবিটি ব্যবহার করা যাবে না</string>
     <string name="title_pref_swipe_hold_time">সোয়াইপের পরে ধরে রাখার সময়</string>
@@ -1944,10 +1944,10 @@
     <string name="title_pref_announce_full_charge">পুরো চার্জ হলে জানান</string>
     <string name="battery_fully_charged">ব্যাটারি পুরো চার্জ হয়েছে</string>
     <string name="speech_control_locked_app">ডিভাইস লক থাকা অবস্থায় <xliff:g id="app" example="Tasker">%1$s</xliff:g></string>
-    <string name="speech_control_ask_locked_title">ডিভাইস লক থাকা অবস্থায় <xliff:g id="app" example="Tasker">%1$s</xliff:g>-কে SandFly-এর মাধ্যমে স্পিচ আউটপুট দেওয়ার অনুমতি দেবেন?</string>
-    <string name="speech_control_ask_locked_text">এটি ডিভাইস লক থাকা অবস্থায় আপনার SandFly ভয়েসে টেক্সট বলতে পারে। অনুমতি দিতে ডিভাইস আনলক থাকা দরকার। আপনি এটি “সেটিংস”, “স্পিচ”, “অন্যান্য অ্যাপকে স্পিচ আউটপুট দিতে দিন”-এ পরিবর্তন করতে পারেন।</string>
-    <string name="permission_speak_when_locked_label">ডিভাইস লক থাকা অবস্থায় SandFly-এর মাধ্যমে স্পিচ আউটপুট দেওয়া</string>
-    <string name="permission_speak_when_locked_description">ডিভাইস লক থাকা অবস্থায় অ্যাপকে আপনার SandFly ভয়েসে টেক্সট বলার অনুরোধ করতে দেয়। এটি করার আগে SandFly আপনাকে আলাদাভাবে জিজ্ঞাসা করে।</string>
+    <string name="speech_control_ask_locked_title">ডিভাইস লক থাকা অবস্থায় <xliff:g id="app" example="Tasker">%1$s</xliff:g>-কে Karsa-এর মাধ্যমে স্পিচ আউটপুট দেওয়ার অনুমতি দেবেন?</string>
+    <string name="speech_control_ask_locked_text">এটি ডিভাইস লক থাকা অবস্থায় আপনার Karsa ভয়েসে টেক্সট বলতে পারে। অনুমতি দিতে ডিভাইস আনলক থাকা দরকার। আপনি এটি “সেটিংস”, “স্পিচ”, “অন্যান্য অ্যাপকে স্পিচ আউটপুট দিতে দিন”-এ পরিবর্তন করতে পারেন।</string>
+    <string name="permission_speak_when_locked_label">ডিভাইস লক থাকা অবস্থায় Karsa-এর মাধ্যমে স্পিচ আউটপুট দেওয়া</string>
+    <string name="permission_speak_when_locked_description">ডিভাইস লক থাকা অবস্থায় অ্যাপকে আপনার Karsa ভয়েসে টেক্সট বলার অনুরোধ করতে দেয়। এটি করার আগে Karsa আপনাকে আলাদাভাবে জিজ্ঞাসা করে।</string>
     <string name="title_pref_category_back_tap">ডিভাইসের পিছনে ট্যাপ</string>
     <string name="title_pref_keep_speech_off_casts">কাস্ট করার সময় স্পিচ ফোনেই রাখুন</string>
     <string name="title_pref_app_shortcuts">অ্যাপ শর্টকাট</string>
@@ -2011,7 +2011,7 @@
     <string name="pref_speak_grid_positions_title">গ্রিড ও টেবিলের তথ্য বলুন</string>
     <string name="pref_speak_role_without_pause_title">বিরতি ছাড়া আইটেমের ধরন বলুন</string>
     <string name="title_pref_speak_actions_available">অ্যাকশন উপলভ্য আছে বলুন</string>
-    <string name="title_pref_overview">SandFly-এর এক নজরে ব্যবহার করুন</string>
+    <string name="title_pref_overview">Karsa-এর এক নজরে ব্যবহার করুন</string>
     <string name="title_pref_overview_newest_last">সাম্প্রতিকতম অ্যাপ নিচে</string>
     <string name="title_pref_overview_columns">কলাম</string>
     <string name="overview_title">এক নজরে</string>
@@ -2082,7 +2082,7 @@
     <string name="title_pref_phonetic_letters_review">রিভিউ করার সময় অক্ষর ফোনেটিক ভাবে বলুন</string>
     <string name="title_pref_phonetic_letters_typing">টাইপ করার সময় অক্ষর ফোনেটিক ভাবে বলুন</string>
     <string name="overview_shizuku_not_running">Shizuku চলছে না</string>
-    <string name="overview_shizuku_not_allowed">Shizuku SandFly-কে অনুমতি দেয় না</string>
+    <string name="overview_shizuku_not_allowed">Shizuku Karsa-কে অনুমতি দেয় না</string>
     <string name="overview_no_older_app">আর কোনও পুরনো অ্যাপ নেই</string>
     <string name="overview_no_newer_app">আর কোনও নতুন অ্যাপ নেই</string>
     <string name="stream_volume_needs_access">এই ভলিউম পরিবর্তন করতে বিরক্ত করবে না অ্যাক্সেসের অনুমতি দিন।</string>
@@ -2122,6 +2122,11 @@
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">নিচের ডান কোণে দুবার আলতো চেপে ধরে রাখুন</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">নিচের ডান কোণে তিনবার আলতো চেপে ধরে রাখুন</string>
     <string name="title_pref_swipe_start_time">জেসচার শুরুর সময়</string>
+    <string name="title_pref_swipe_distance">সোয়াইপের দূরত্ব</string>
+    <string name="value_swipe_distance_very_short">খুব ছোট (০.৫ সেমি)</string>
+    <string name="value_swipe_distance_short_default">ছোট (০.৭ সেমি, ডিফল্ট)</string>
+    <string name="value_swipe_distance_standard">স্ট্যান্ডার্ড (১.০ সেমি)</string>
+    <string name="value_swipe_distance_long">দীর্ঘ (১.৩ সেমি)</string>
     <string name="title_pref_swipes_before_lift">আঙুল তোলার আগে সোয়াইপ শনাক্ত করুন</string>
     <string name="summary_pref_swipes_before_lift">সামনে-পিছনে ও কোণ জেসচার বন্ধ করে।</string>
     <string name="title_pref_corner_size_mm">কোণের আকার</string>
@@ -2148,7 +2153,7 @@
     <item>@string/text_entity_phone</item>
     <item>@string/text_entity_code</item>
   </string-array>
-    <string name="value_keep_models_until_stopped">SandFly বন্ধ না হওয়া পর্যন্ত</string>
+    <string name="value_keep_models_until_stopped">Karsa বন্ধ না হওয়া পর্যন্ত</string>
     <string name="title_pref_model_download_server">মডেল ডাউনলোড সার্ভার</string>
     <string name="title_pref_settings_profiles">সেটিংস প্রোফাইল</string>
     <string name="title_pref_new_settings_profile">নতুন সেটিংস প্রোফাইল</string>
@@ -2228,8 +2233,8 @@
     <string name="screen_on_low_battery_20" formatted="false">২০%-এর নিচে</string>
     <string name="screen_on_low_battery_30" formatted="false">৩০%-এর নিচে</string>
     <string name="screen_on_low_battery_50" formatted="false">৫০%-এর নিচে</string>
-    <string name="permission_direct_touch_label">SandFly অ্যাপটিকে কোথায় ডাইরেক্ট টাচ দেবে তা বেছে নেওয়া</string>
-    <string name="permission_direct_touch_description">অ্যাপটি সামনে থাকার সময় তার স্ক্রিনের অংশের জন্য SandFly ডাইরেক্ট টাচ চালু বা বন্ধ করতে দেয়। SandFly সেটিংসে অ্যাপটির জন্য ডাইরেক্ট টাচ বন্ধ করা যায়।</string>
+    <string name="permission_direct_touch_label">Karsa অ্যাপটিকে কোথায় ডাইরেক্ট টাচ দেবে তা বেছে নেওয়া</string>
+    <string name="permission_direct_touch_description">অ্যাপটি সামনে থাকার সময় তার স্ক্রিনের অংশের জন্য Karsa ডাইরেক্ট টাচ চালু বা বন্ধ করতে দেয়। Karsa সেটিংসে অ্যাপটির জন্য ডাইরেক্ট টাচ বন্ধ করা যায়।</string>
     <string name="punctuation_none">কোনওটিই নয়</string>
     <string name="title_pref_punctuation_none_keep_meaning">অর্থ বদলায় এমন প্রতীক বলুন</string>
     <string name="title_pref_version_history">ভার্সন ইতিহাস</string>
@@ -2714,13 +2719,13 @@
     <string name="title_pref_wrap_around_reading_controls">রিডিং কন্ট্রোলে শুরুতে ফিরে যান</string>
     <string name="title_pref_leave_system_bars">স্ট্যাটাস বার ও নেভিগেশন বার থেকে অন্য উইন্ডোতে যান</string>
     <string name="title_pref_volume_change_silent_while_speaking">স্পিচ চলার সময় ঘোষণা ছাড়াই স্পিচের ভলিউম পরিবর্তন করুন</string>
-    <string name="title_pref_volume_keys_take_all">SandFly প্রতিটি ভলিউম কী প্রেস নিয়ন্ত্রণ করে</string>
+    <string name="title_pref_volume_keys_take_all">Karsa প্রতিটি ভলিউম কী প্রেস নিয়ন্ত্রণ করে</string>
     <string name="title_pref_volume_keys_hide_panel">ভলিউম প্যানেল লুকান</string>
     <string name="title_pref_volume_keys_screen_off">স্ক্রিন বন্ধ থাকলে ভলিউম কী শর্টকাট</string>
     <string name="title_pref_volume_up_press">ভলিউম বাড়ানোর বোতাম প্রেস করা</string>
     <string name="title_pref_volume_down_press">ভলিউম কমানোর বোতাম প্রেস করা</string>
-    <string name="title_pref_sandfly_keyboard_double_press">দুবার প্রেসের অক্ষর</string>
-    <string name="title_pref_sandfly_keyboard_double_space_period">দুবার স্পেস দিলে পূর্ণচ্ছেদ টাইপ হয়</string>
+    <string name="title_pref_karsa_keyboard_double_press">দুবার প্রেসের অক্ষর</string>
+    <string name="title_pref_karsa_keyboard_double_space_period">দুবার স্পেস দিলে পূর্ণচ্ছেদ টাইপ হয়</string>
     <string name="double_press_add">একটি কী যোগ করুন</string>
     <string name="double_press_item"><xliff:g id="key" example="g">%1$s</xliff:g>: <xliff:g id="characters" example="ğ">%2$s</xliff:g></string>
     <string name="double_press_key">কী</string>
@@ -2776,7 +2781,7 @@
     <string name="keycombo_menu_toggle_key_practice">কীবোর্ড অনুশীলন চালু বা বন্ধ করুন</string>
     <string name="key_practice_on">কীবোর্ড অনুশীলন চালু</string>
     <string name="key_practice_off">কীবোর্ড অনুশীলন বন্ধ</string>
-    <string name="key_practice_sandfly_key">SandFly কী</string>
+    <string name="key_practice_karsa_key">Karsa কী</string>
     <string name="key_practice_title">কীবোর্ড অনুশীলন</string>
     <string name="key_practice_summary">প্রেস করা প্রতিটি কী ও তার কমান্ড চালানোর বদলে বলে। ফিরে আসুন বা Escape প্রেস করলে এটি বন্ধ হয়।</string>
     <string name="keycombo_menu_touch_hold_focus">ফোকাস করা আইটেমে টাচ ধরে রাখুন</string>
@@ -2785,12 +2790,12 @@
     <string name="touch_hold_unavailable">উপলভ্য নয়</string>
     <string name="touch_hold_no_focus">কোনও আইটেমে ফোকাস নেই</string>
     <string name="title_pref_speak_password_characters">পাসওয়ার্ডের অক্ষর বলুন</string>
-    <string name="summary_pref_speak_password_characters">SandFly কীবোর্ডে, পাসওয়ার্ড ফিল্ডে টাইপ করা, মুছে ফেলা ও কার্সর দিয়ে পেরোনো অক্ষর বলে</string>
+    <string name="summary_pref_speak_password_characters">Karsa কীবোর্ডে, পাসওয়ার্ড ফিল্ডে টাইপ করা, মুছে ফেলা ও কার্সর দিয়ে পেরোনো অক্ষর বলে</string>
     <string name="shortcut_spell_password_field">পাসওয়ার্ড ফিল্ডের বানান বলুন</string>
-    <string name="sandfly_keyboard_password_character"><xliff:g id="position" example="2">%1$d</xliff:g> <xliff:g id="character" example="capital B">%2$s</xliff:g></string>
-    <string name="sandfly_keyboard_not_password_field">পাসওয়ার্ড ফিল্ড নয়</string>
-    <string name="sandfly_keyboard_password_not_available">পাসওয়ার্ড ফিল্ডের টেক্সট উপলভ্য নয়</string>
-    <string name="sandfly_keyboard_password_not_read">পাসওয়ার্ড ফিল্ডে পড়া হয় না</string>
+    <string name="karsa_keyboard_password_character"><xliff:g id="position" example="2">%1$d</xliff:g> <xliff:g id="character" example="capital B">%2$s</xliff:g></string>
+    <string name="karsa_keyboard_not_password_field">পাসওয়ার্ড ফিল্ড নয়</string>
+    <string name="karsa_keyboard_password_not_available">পাসওয়ার্ড ফিল্ডের টেক্সট উপলভ্য নয়</string>
+    <string name="karsa_keyboard_password_not_read">পাসওয়ার্ড ফিল্ডে পড়া হয় না</string>
     <string name="title_pref_voice_profile_play_sample">নমুনা চালান</string>
     <string name="voice_profile_sample_text">এটি এই ভয়েস প্রোফাইলের একটি নমুনা।</string>
     <string name="voice_profile_sample_failed">নমুনা চালানো হয়নি</string>
@@ -2820,8 +2825,8 @@
     <string name="shortcut_title_app_tiles">অ্যাপ টাইল</string>
     <string name="shortcut_title_system_tiles">সিস্টেম টাইল</string>
     <string name="app_shortcut_needs_shizuku">অ্যাপ শর্টকাটের জন্য adb বা ওয়্যারলেস ডিবাগিং দিয়ে চালু করা Shizuku প্রয়োজন</string>
-    <string name="deprecated_api_title"><xliff:g id="app" example="Example Game">%1$s</xliff:g> অপ্রচলিত SandFly API নাম ব্যবহার করে</string>
-    <string name="deprecated_api_replace"><xliff:g id="deprecated_name" example="fyi.quin.backtalk.action.SPEAK">%1$s</xliff:g>-এর বদলে <xliff:g id="name" example="io.github.aaron_gh.sandfly.action.SPEAK">%2$s</xliff:g> ব্যবহার করুন।</string>
+    <string name="deprecated_api_title"><xliff:g id="app" example="Example Game">%1$s</xliff:g> অপ্রচলিত Karsa API নাম ব্যবহার করে</string>
+    <string name="deprecated_api_replace"><xliff:g id="deprecated_name" example="fyi.quin.backtalk.action.SPEAK">%1$s</xliff:g>-এর বদলে <xliff:g id="name" example="io.github.starkrush123.karsa.action.SPEAK">%2$s</xliff:g> ব্যবহার করুন।</string>
   <string name="value_focus_delay_500ms">০.৫ সেকেন্ড</string>
   <string name="value_focus_delay_750ms">০.৭৫ সেকেন্ড</string>
   <string name="value_focus_delay_1000ms">১ সেকেন্ড</string>
@@ -2837,25 +2842,25 @@
     <string name="speak_position_text_paragraph">অক্ষর <xliff:g id="character" example="120">%1$d</xliff:g>/<xliff:g id="length" example="800">%2$d</xliff:g>, অনুচ্ছেদ <xliff:g id="paragraph" example="2">%3$d</xliff:g>/<xliff:g id="paragraphs" example="5">%4$d</xliff:g>, <xliff:g id="percent" example="15">%5$d</xliff:g>%%</string>
     <string name="speak_position_scroll">স্ক্রল অবস্থান <xliff:g id="percent" example="40">%1$d</xliff:g>%%</string>
     <string name="shortcut_new_line">নতুন লাইন</string>
-    <string name="title_pref_sandfly_keyboard_autocorrect">অটো-কারেক্ট</string>
-    <string name="title_pref_sandfly_keyboard_suggestions">শব্দের সাজেশন</string>
-    <string name="title_pref_sandfly_keyboard_suggestion_pause">সাজেশন বলুন</string>
-    <string name="value_sandfly_keyboard_suggestion_pause_off">বন্ধ</string>
-    <string name="value_sandfly_keyboard_suggestion_pause_immediately">তৎক্ষণাৎ</string>
-    <string name="title_pref_sandfly_keyboard_enter_types_suggestion">Enter বলা সাজেশন টাইপ করে</string>
-    <string name="sandfly_keyboard_pending_correction"><xliff:g id="word" example="receive">%1$s</xliff:g>, সংশোধন</string>
-    <string name="title_pref_sandfly_keyboard_word_language">শব্দ তালিকার ভাষা</string>
+    <string name="title_pref_karsa_keyboard_autocorrect">অটো-কারেক্ট</string>
+    <string name="title_pref_karsa_keyboard_suggestions">শব্দের সাজেশন</string>
+    <string name="title_pref_karsa_keyboard_suggestion_pause">সাজেশন বলুন</string>
+    <string name="value_karsa_keyboard_suggestion_pause_off">বন্ধ</string>
+    <string name="value_karsa_keyboard_suggestion_pause_immediately">তৎক্ষণাৎ</string>
+    <string name="title_pref_karsa_keyboard_enter_types_suggestion">Enter বলা সাজেশন টাইপ করে</string>
+    <string name="karsa_keyboard_pending_correction"><xliff:g id="word" example="receive">%1$s</xliff:g>, সংশোধন</string>
+    <string name="title_pref_karsa_keyboard_word_language">শব্দ তালিকার ভাষা</string>
     <string name="value_word_language_system">সিস্টেমের ভাষা</string>
-    <string name="title_pref_sandfly_keyboard_delete_learned_words">শেখা শব্দ মুছুন</string>
-    <string name="sandfly_keyboard_learned_words_deleted">শেখা শব্দ মুছে ফেলা হয়েছে</string>
+    <string name="title_pref_karsa_keyboard_delete_learned_words">শেখা শব্দ মুছুন</string>
+    <string name="karsa_keyboard_learned_words_deleted">শেখা শব্দ মুছে ফেলা হয়েছে</string>
     <string name="shortcut_next_word_suggestion">পরের শব্দের সাজেশন</string>
     <string name="shortcut_previous_word_suggestion">আগের শব্দের সাজেশন</string>
     <string name="shortcut_type_word_suggestion">শব্দের সাজেশন টাইপ করুন</string>
-    <string name="sandfly_keyboard_no_suggestions">কোনো সাজেশন নেই</string>
-    <string name="sandfly_keyboard_suggestions_off">শব্দের সাজেশন বন্ধ</string>
-    <string name="sandfly_keyboard_no_word_list">এই ভাষার জন্য শব্দ তালিকা নেই</string>
-    <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, সংশোধন করা হয়েছে</string>
-    <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, সংশোধন পূর্বাবস্থায় ফেরানো হয়েছে</string>
+    <string name="karsa_keyboard_no_suggestions">কোনো সাজেশন নেই</string>
+    <string name="karsa_keyboard_suggestions_off">শব্দের সাজেশন বন্ধ</string>
+    <string name="karsa_keyboard_no_word_list">এই ভাষার জন্য শব্দ তালিকা নেই</string>
+    <string name="karsa_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, সংশোধন করা হয়েছে</string>
+    <string name="karsa_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, সংশোধন পূর্বাবস্থায় ফেরানো হয়েছে</string>
     <string name="word_suggestions_hint">বেছে নিতে উপরে বা নিচে সোয়াইপ করুন, তারপর টাইপ করতে দুবার ট্যাপ করুন</string>
     <string name="title_pref_cyrillic_text_recognition">সিরিলিক টেক্সট শনাক্তকরণ</string>
     <string name="cyrillic_text_model_missing"><xliff:g id="language" example="Russian">%1$s</xliff:g>-এর জন্য টেক্সট শনাক্তকরণ মডেল নেই। ছবি ও স্ক্রিনের বিবরণ, সিরিলিক টেক্সট শনাক্তকরণে এটি ডাউনলোড করুন।</string>

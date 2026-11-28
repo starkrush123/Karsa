@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">ਲਾਈਨ ਦੇ ਅੰਤ ਦੀ ਸਮੀਖਿਆ ਕਰੋ</string>
     <string name="keycombo_menu_review_click">ਸਮੀਖਿਆ ਕਰਸਰ \'ਤੇ ਕਲਿੱਕ ਕਰੋ</string>
     <string name="keycombo_menu_review_long_click">ਸਮੀਖਿਆ ਕਰਸਰ \'ਤੇ ਦੇਰ ਤੱਕ ਕਲਿੱਕ ਕਰੋ</string>
-    <string name="keycombo_menu_review_move_to_focus">ਸਮੀਖਿਆ ਕਰਸਰ ਨੂੰ SandFly ਫੋਕਸ \'ਤੇ ਲਿਜਾਓ</string>
-    <string name="keycombo_menu_focus_review_cursor">SandFly ਫੋਕਸ ਨੂੰ ਸਮੀਖਿਆ ਕਰਸਰ \'ਤੇ ਲਿਜਾਓ</string>
+    <string name="keycombo_menu_review_move_to_focus">ਸਮੀਖਿਆ ਕਰਸਰ ਨੂੰ Karsa ਫੋਕਸ \'ਤੇ ਲਿਜਾਓ</string>
+    <string name="keycombo_menu_focus_review_cursor">Karsa ਫੋਕਸ ਨੂੰ ਸਮੀਖਿਆ ਕਰਸਰ \'ਤੇ ਲਿਜਾਓ</string>
     <string name="keycombo_menu_review_cursor_on">ਸਮੀਖਿਆ ਕਰਸਰ ਚਾਲੂ ਕਰੋ</string>
     <string name="keycombo_menu_review_cursor_off">ਸਮੀਖਿਆ ਕਰਸਰ ਬੰਦ ਕਰੋ</string>
     <string name="keycombo_menu_recognize_screen_text">ਸਕ੍ਰੀਨ \'ਤੇ ਲਿਖਤ ਦੀ ਪਛਾਣ ਕਰੋ</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">ਕੋਈ ਅਗਲਾ ਆਬਜੈਕਟ ਨਹੀਂ</string>
     <string name="object_navigation_no_previous">ਕੋਈ ਪਿਛਲਾ ਆਬਜੈਕਟ ਨਹੀਂ</string>
     <string name="no_focusable_item">ਕੋਈ ਫੋਕਸ ਕਰਨਯੋਗ ਆਈਟਮ ਨਹੀਂ</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">SandFly ਕੁੰਜੀ ਤੋਂ ਬਿਨਾਂ ਕੁੰਜੀਆਂ ਇਸ ਐਪ ਨੂੰ ਭੇਜੋ</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Karsa ਕੁੰਜੀ ਤੋਂ ਬਿਨਾਂ ਕੁੰਜੀਆਂ ਇਸ ਐਪ ਨੂੰ ਭੇਜੋ</string>
     <string name="pass_keys_to_app_on">ਕੁੰਜੀਆਂ %1$s ਨੂੰ ਭੇਜੀਆਂ ਜਾ ਰਹੀਆਂ ਹਨ</string>
     <string name="pass_keys_to_app_off">ਕੁੰਜੀਆਂ %1$s ਨੂੰ ਨਹੀਂ ਭੇਜੀਆਂ ਜਾ ਰਹੀਆਂ</string>
     <plurals name="object_navigation_group">
         <item quantity="one">ਗਰੁੱਪ, %d ਆਈਟਮ</item>
         <item quantity="other">ਗਰੁੱਪ, %d ਆਈਟਮਾਂ</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">SandFly ਕੀ-ਬੋਰਡ ਇਨਪੁੱਟ ਚਾਲੂ ਜਾਂ ਬੰਦ ਕਰੋ</string>
-    <string name="keyboard_input_off">SandFly ਕੀ-ਬੋਰਡ ਇਨਪੁੱਟ ਬੰਦ ਹੈ</string>
-    <string name="keyboard_input_on">SandFly ਕੀ-ਬੋਰਡ ਇਨਪੁੱਟ ਚਾਲੂ ਹੈ</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Karsa ਕੀ-ਬੋਰਡ ਇਨਪੁੱਟ ਚਾਲੂ ਜਾਂ ਬੰਦ ਕਰੋ</string>
+    <string name="keyboard_input_off">Karsa ਕੀ-ਬੋਰਡ ਇਨਪੁੱਟ ਬੰਦ ਹੈ</string>
+    <string name="keyboard_input_on">Karsa ਕੀ-ਬੋਰਡ ਇਨਪੁੱਟ ਚਾਲੂ ਹੈ</string>
 </resources>

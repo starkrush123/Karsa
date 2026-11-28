@@ -18,12 +18,12 @@ package com.google.android.accessibility.talkback.handwriting
 import com.google.android.accessibility.talkback.Pipeline
 
 /**
- * What the handwriting keyboard, which runs in SandFly's process, uses of SandFly: its speech and
- * feedback, while SandFly is on. The keyboard tells SandFly when it is open, since it echoes what
- * it types itself: the app's field is hidden behind it, and SandFly doesn't read hidden fields.
+ * What the handwriting keyboard, which runs in Karsa's process, uses of Karsa: its speech and
+ * feedback, while Karsa is on. The keyboard tells Karsa when it is open, since it echoes what
+ * it types itself: the app's field is hidden behind it, and Karsa doesn't read hidden fields.
  */
 object HandwritingKeyboardHost {
-  /** SandFly's feedback, or null while SandFly is off. */
+  /** Karsa's feedback, or null while Karsa is off. */
   @JvmStatic
   @Volatile
   var feedback: Pipeline.FeedbackReturner? = null

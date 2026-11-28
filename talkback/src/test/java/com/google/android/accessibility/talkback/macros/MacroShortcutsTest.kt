@@ -83,7 +83,7 @@ class MacroShortcutsTest {
   }
 
   @Test
-  fun intentRunsTheMacroInSandFly() {
+  fun intentRunsTheMacroInKarsa() {
     val intent = MacroShortcuts.intent(context, "a", token)
     assertEquals(MacroShortcuts.ACTION_RUN, intent.action)
     assertEquals(context.packageName, intent.component?.packageName)

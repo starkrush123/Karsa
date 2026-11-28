@@ -167,10 +167,10 @@
   <string name="voice_commands_write">Write</string>
   <!-- Voice-shortcut command word to input text to editable ui. [CHAR_LIMIT=20] -->
   <string name="voice_commands_Spell">Spell</string>
-  <!-- Voice-shortcut command to open SandFly settings, shown in the voice command help. Write it as the title of SandFly settings in this language. [CHAR_LIMIT=30] -->
-  <string name="voice_commands_sandfly_settings">SandFly settings</string>
-  <!-- Voice-shortcut command to open SandFly settings, singular form. [CHAR_LIMIT=30] -->
-  <string name="voice_commands_sandfly_setting">SandFly setting</string>
+  <!-- Voice-shortcut command to open Karsa settings, shown in the voice command help. Write it as the title of Karsa settings in this language. [CHAR_LIMIT=30] -->
+  <string name="voice_commands_karsa_settings">Karsa settings</string>
+  <!-- Voice-shortcut command to open Karsa settings, singular form. [CHAR_LIMIT=30] -->
+  <string name="voice_commands_karsa_setting">Karsa setting</string>
   <!-- Voice-shortcut command to launch TalkBack Settings. [CHAR_LIMIT=30] -->
   <string name="voice_commands_talkback_settings">TalkBack settings</string>
   <!-- Voice-shortcut command to launch TalkBack Settings. [CHAR_LIMIT=30] -->
@@ -275,7 +275,7 @@
   <!-- The hint of triggering voice command. [CHAR_LIMIT=NONE] -->
   <string name="voice_commands_help_hint">For best results, say the exact wording listed on the following screens.</string>
   <!-- The hint of triggering voice command in lock screen mode. [CHAR_LIMIT=NONE] -->
-  <string name="voice_command_screen_locked_hint">Voice commands are not available while the screen is locked. To use the SandFly menu instead, <xliff:g id="gesture" example="Swipe right then up">%1$s</xliff:g>.</string>
+  <string name="voice_command_screen_locked_hint">Voice commands are not available while the screen is locked. To use the Karsa menu instead, <xliff:g id="gesture" example="Swipe right then up">%1$s</xliff:g>.</string>
   <!-- The hint of triggering voice command in setup wizard. [CHAR_LIMIT=NONE] -->
   <string name="voice_commands_during_setup_hint">Voice commands are not available during setup.</string>
 
@@ -346,7 +346,7 @@
   <!-- The page title of voice command - other commands. [CHAR_LIMIT=NONE] -->
   <string name="voice_commands_help_other_commands_title">Other commands</string>
   <!-- The description of voice command - other commands. [CHAR_LIMIT=NONE] -->
-  <string name="voice_commands_help_other_commands_description">Go to SandFly settings, hide screen, see actions, add custom labels, and more</string>
+  <string name="voice_commands_help_other_commands_description">Go to Karsa settings, hide screen, see actions, add custom labels, and more</string>
   <!-- The description of voice command - label commands. [CHAR_LIMIT=70] -->
   <string name="voice_commands_help_label">Label [submit]</string>
 

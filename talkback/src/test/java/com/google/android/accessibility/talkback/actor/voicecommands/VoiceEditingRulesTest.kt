@@ -28,7 +28,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.w3c.dom.Element
 
-/** Voice editing's rules, with the English phrases of strings_voice_commands_sandfly.xml. */
+/** Voice editing's rules, with the English phrases of strings_voice_commands_karsa.xml. */
 class VoiceEditingRulesTest {
 
   @Test
@@ -286,8 +286,8 @@ class VoiceEditingRulesTest {
     private val arrays: Map<String, List<String>> by lazy {
       val file =
         listOf(
-            "src/main/res/values/strings_voice_commands_sandfly.xml",
-            "talkback/src/main/res/values/strings_voice_commands_sandfly.xml",
+            "src/main/res/values/strings_voice_commands_karsa.xml",
+            "talkback/src/main/res/values/strings_voice_commands_karsa.xml",
           )
           .map(::File)
           .first { it.exists() }

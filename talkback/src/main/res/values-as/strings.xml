@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">SandFly অন হৈ থাকিলে ই কথিত সঁহাৰি প্ৰদান কৰে যাতে আপুনি স্ক্ৰীনখনলৈ নোচোৱাকৈ আপোনাৰ ডিভাইচটো ব্যৱহাৰ কৰিব পাৰে। এইটো দৃষ্টিশক্তিহীন অথবা কম দৃষ্টিশক্তি থকা লোকৰ বাবে সহায়ক হ’ব পাৰে।\n\nSandFly ব্যৱহাৰ কৰি নেভিগে’ট কৰিবলৈ:\n•  বস্তুবোৰৰ মাজত ইফাল সিফাল কৰিবলৈ সোঁফালে অথবা বাওঁফালে ছোৱাইপ কৰক\n•  কোনো বস্তু সক্ৰিয় কৰিবলৈ দুবাৰ টিপক\n•  স্ক্ৰ’ল কৰিবলৈ দুটা আঙুলিৰে টানি আনি এৰক\n\nSandFly অফ কৰিবলৈ:\n•  ছুইচটোত টিপক। আপুনি এডাল সীমাৰেখা দেখা পাব। ছুইচটোত দুবাৰ টিপক।\n•  নিশ্চিতকৰণ বাৰ্তাটোত ঠিক আছেত টিপক। তাৰ পাছত ঠিক আছেত দুবাৰ টিপক।</string>
-  <string name="talkback_service_html_description"><![CDATA[SandFly অন হৈ থাকিলে ই কথিত সঁহাৰি প্ৰদান কৰে যাতে আপুনি স্ক্ৰীনখনলৈ নোচোৱাকৈ আপোনাৰ ডিভাইচটো ব্যৱহাৰ কৰিব পাৰে। স্ক্ৰীনখন দেখা পোৱাত অসুবিধা হোৱা অৱস্থা অথবা লোকৰ বাবে SandFly প্ৰস্তুত কৰা হৈছে।<br><br><b>SandFly কেনেকৈ ব্যৱহাৰ কৰিব লাগে</b><br>• বস্তুবোৰৰ মাজত ইফাল সিফাল কৰিবলৈ বাওঁফালে অথবা সোঁফালে ছোৱাইপ কৰক<br>• কোনো বস্তু সক্ৰিয় কৰিবলৈ দুবাৰ টিপক<br>• স্ক্ৰ’ল কৰিবলৈ ২ টা আঙুলিৰে টানি আনি এৰক<br><b>SandFly কেনেকৈ অফ কৰিব লাগে</b><br>১) ছেটিঙত, <b>SandFly ব্যৱহাৰ কৰক</b>ত টিপক। তাত এডাল সীমাৰেখা থাকিব। সেইডালত দুবাৰ টিপক।<br>২) নিশ্চিতকৰণ বাৰ্তাটোত, <b>বন্ধ কৰক</b>ত টিপক। তাত এডাল সীমাৰেখা থাকিব। সেইডালত দুবাৰ টিপক।]]></string>
+  <string name="talkback_service_description">Karsa অন হৈ থাকিলে ই কথিত সঁহাৰি প্ৰদান কৰে যাতে আপুনি স্ক্ৰীনখনলৈ নোচোৱাকৈ আপোনাৰ ডিভাইচটো ব্যৱহাৰ কৰিব পাৰে। এইটো দৃষ্টিশক্তিহীন অথবা কম দৃষ্টিশক্তি থকা লোকৰ বাবে সহায়ক হ’ব পাৰে।\n\nKarsa ব্যৱহাৰ কৰি নেভিগে’ট কৰিবলৈ:\n•  বস্তুবোৰৰ মাজত ইফাল সিফাল কৰিবলৈ সোঁফালে অথবা বাওঁফালে ছোৱাইপ কৰক\n•  কোনো বস্তু সক্ৰিয় কৰিবলৈ দুবাৰ টিপক\n•  স্ক্ৰ’ল কৰিবলৈ দুটা আঙুলিৰে টানি আনি এৰক\n\nKarsa অফ কৰিবলৈ:\n•  ছুইচটোত টিপক। আপুনি এডাল সীমাৰেখা দেখা পাব। ছুইচটোত দুবাৰ টিপক।\n•  নিশ্চিতকৰণ বাৰ্তাটোত ঠিক আছেত টিপক। তাৰ পাছত ঠিক আছেত দুবাৰ টিপক।</string>
+  <string name="talkback_service_html_description"><![CDATA[Karsa অন হৈ থাকিলে ই কথিত সঁহাৰি প্ৰদান কৰে যাতে আপুনি স্ক্ৰীনখনলৈ নোচোৱাকৈ আপোনাৰ ডিভাইচটো ব্যৱহাৰ কৰিব পাৰে। স্ক্ৰীনখন দেখা পোৱাত অসুবিধা হোৱা অৱস্থা অথবা লোকৰ বাবে Karsa প্ৰস্তুত কৰা হৈছে।<br><br><b>Karsa কেনেকৈ ব্যৱহাৰ কৰিব লাগে</b><br>• বস্তুবোৰৰ মাজত ইফাল সিফাল কৰিবলৈ বাওঁফালে অথবা সোঁফালে ছোৱাইপ কৰক<br>• কোনো বস্তু সক্ৰিয় কৰিবলৈ দুবাৰ টিপক<br>• স্ক্ৰ’ল কৰিবলৈ ২ টা আঙুলিৰে টানি আনি এৰক<br><b>Karsa কেনেকৈ অফ কৰিব লাগে</b><br>১) ছেটিঙত, <b>Karsa ব্যৱহাৰ কৰক</b>ত টিপক। তাত এডাল সীমাৰেখা থাকিব। সেইডালত দুবাৰ টিপক।<br>২) নিশ্চিতকৰণ বাৰ্তাটোত, <b>বন্ধ কৰক</b>ত টিপক। তাত এডাল সীমাৰেখা থাকিব। সেইডালত দুবাৰ টিপক।]]></string>
   <string name="talkback_service_summary">বস্তুবোৰ ডাঙৰকৈ পঢ়ি দিয়াটো শুনিবলৈ এটা স্ক্ৰীন ৰীডাৰ ব্যৱহাৰ কৰক</string>
-  <string name="talkback_preferences_title">SandFlyৰ ছেটিং</string>
+  <string name="talkback_preferences_title">Karsaৰ ছেটিং</string>
   <string name="tts_preferences_title">পাঠৰ পৰা কথন</string>
   <string name="language_options">ভাষাবোৰ</string>
   <string name="spoken_language">কথিত ভাষা</string>
@@ -13,7 +13,7 @@
   <string name="label_manager_summary_title">কাষ্টম লেবেল পৰিচালনা কৰক</string>
   <string name="label_manager_package_title">%1$sৰ লেবেলসমূহ পৰিচালনা কৰক</string>
   <string name="manage_label">লেবেল পৰিচালনা কৰক</string>
-  <string name="label_manager_no_packages_message">বৰ্তমান কোনো কাষ্টম লেবেল নাই।\n\n<b>কাষ্টম লেবেল কেনেকৈ সৃষ্টি কৰিব লাগে</b>\nএখন লেবেল নথকা প্ৰতিচ্ছবিলৈ নেভিগে’ট কৰক আৰু SandFlyৰ মেনুৰ পৰা এটা লেবেল যোগ দিয়ক</string>
+  <string name="label_manager_no_packages_message">বৰ্তমান কোনো কাষ্টম লেবেল নাই।\n\n<b>কাষ্টম লেবেল কেনেকৈ সৃষ্টি কৰিব লাগে</b>\nএখন লেবেল নথকা প্ৰতিচ্ছবিলৈ নেভিগে’ট কৰক আৰু Karsaৰ মেনুৰ পৰা এটা লেবেল যোগ দিয়ক</string>
   <string name="label_manager_timestamp_text">সংশোধন কৰা শেহতীয়া সময় %1$s</string>
   <string name="search_mode_cancel">অনুসন্ধান কাৰ্য বাতিল কৰা হ’ল।</string>
   <string name="notification_type_status_started">কাৰ্য আৰম্ভ হ’ল</string>
@@ -69,7 +69,7 @@
   <string name="summary_pref_allow_frequent_content_change_announcement">ডাউনল’ড কৰি থকা, গাড়ী চলাই থাকোঁতে পোৱা দিক্-নিৰ্দেশনা অনুসৰণ কৰি থকা আৰু অধিক কাম কৰাৰ সময়ত দিয়া আপডে’ট অন্তৰ্ভুক্ত। অফ কৰিলে, আপুনি তথাপি কম সঘনে আপডে’ট পাব।</string>
   <string name="title_pref_explore_by_touch">স্পৰ্শৰ দ্বাৰা অন্বেষণ কৰক</string>
   <string name="title_pref_category_controls">নিয়ন্ত্ৰণসমূহ</string>
-  <string name="title_pref_category_reduce_latency_summary">এই ছেটিংসমূহে আপুনি স্ক্ৰীন স্পৰ্শ কৰাৰ পাছত SandFlyক দ্ৰুত সঁহাৰি দিয়ায়</string>
+  <string name="title_pref_category_reduce_latency_summary">এই ছেটিংসমূহে আপুনি স্ক্ৰীন স্পৰ্শ কৰাৰ পাছত Karsaক দ্ৰুত সঁহাৰি দিয়ায়</string>
   <string name="reset_latency_settings_title">বিলম্বতাৰ আটাইবোৰ ছেটিং ৰিছেট কৰক</string>
   <string name="title_pref_single_tap">সক্ৰিয় কৰিবলৈ এবাৰ টিপক</string>
   <string name="summary_pref_single_tap">সক্ৰিয় কৰিবৰ বাবে ফ’কাছত থকা এটা বস্তুত এবাৰ টিপক। দুবাৰ টিপাতকৈ দ্ৰুত নেভিগেশ্বন।</string>
@@ -78,7 +78,7 @@
   <string name="title_pref_category_manage_focus_indicator">ফ’কাছৰ সূচক</string>
   <string name="title_pref_category_manage_gestures">আঙুলিৰ স্পৰ্শৰে নিৰ্দেশসমূহ</string>
   <string name="title_pref_manage_labels">কাষ্টম লেবেলসমূহ</string>
-  <string name="title_pref_category_context_menu">SandFlyৰ মেনু</string>
+  <string name="title_pref_category_context_menu">Karsaৰ মেনু</string>
   <string name="title_pref_category_selector_menu">পঢ়াৰ নিয়ন্ত্ৰণ</string>
   <string name="title_pref_category_navigation_menu">নেভিগেশ্বনৰ বিকল্পসমূহ সম্পাদনা কৰক</string>
   <string name="title_pref_manage_keyboard_shortcuts">কীব’ৰ্ডৰ শ্বৰ্টকাটসমূহ</string>
@@ -88,13 +88,13 @@
   <string name="title_pref_show_tos">সেৱাৰ চৰ্তাৱলী</string>
   <string name="title_pref_show_privacy_policy">গোপনীয়তাৰ নীতি</string>
   <string name="title_pref_category_fingerprint_touch_shortcuts">ফিংগাৰপ্ৰিণ্ট নিৰ্দেশ</string>
-  <string name="title_pref_category_tutorial">SandFlyৰ টিউট’ৰিয়েল</string>
+  <string name="title_pref_category_tutorial">Karsaৰ টিউট’ৰিয়েল</string>
   <string name="title_pref_category_help_no_tutorial">সহায়</string>
   <string name="title_pref_advanced_settings">উচ্চখাপৰ ছেটিং</string>
-  <string name="title_pref_show_exit_watermark">SandFly অফ কৰাৰ নিৰ্দেশনা দেখুৱাওক</string>
-  <string name="summary_pref_show_exit_watermark">SandFly অন হ’লে, ইয়াক কেনেকৈ অফ কৰিব লাগে দেখুৱাওক</string>
-  <string name="talkback_exit_watermark_text">SandFly অন হৈ আছে। অফ কৰিবলৈ স্ক্ৰীনত ২ টা আঙুলিৰে ৫ ছেকেণ্ডৰ বাবে হেঁচি ৰাখক। এই বাৰ্তাটো দেখুওৱা বন্ধ কৰিবলৈ, SandFlyৰ মেনুখন খুলিবলৈ ৩ টা আঙুলিৰে টিপক।</string>
-  <string name="talkback_exit_watermark_hint_text">SandFly অন থকাটো সূচাই বেনাৰ প্ৰদৰ্শন কৰি থকা হৈছে। SandFly অফ কৰিবলৈ, ২ টা আঙুলিৰে স্ক্ৰীনখনত ৫ ছেকেণ্ড ধৰি ৰাখক। এই বেনাৰখন আঁতৰাবলৈ, SandFlyৰ ছেটিঙলৈ যাওক।</string>
+  <string name="title_pref_show_exit_watermark">Karsa অফ কৰাৰ নিৰ্দেশনা দেখুৱাওক</string>
+  <string name="summary_pref_show_exit_watermark">Karsa অন হ’লে, ইয়াক কেনেকৈ অফ কৰিব লাগে দেখুৱাওক</string>
+  <string name="talkback_exit_watermark_text">Karsa অন হৈ আছে। অফ কৰিবলৈ স্ক্ৰীনত ২ টা আঙুলিৰে ৫ ছেকেণ্ডৰ বাবে হেঁচি ৰাখক। এই বাৰ্তাটো দেখুওৱা বন্ধ কৰিবলৈ, Karsaৰ মেনুখন খুলিবলৈ ৩ টা আঙুলিৰে টিপক।</string>
+  <string name="talkback_exit_watermark_hint_text">Karsa অন থকাটো সূচাই বেনাৰ প্ৰদৰ্শন কৰি থকা হৈছে। Karsa অফ কৰিবলৈ, ২ টা আঙুলিৰে স্ক্ৰীনখনত ৫ ছেকেণ্ড ধৰি ৰাখক। এই বেনাৰখন আঁতৰাবলৈ, Karsaৰ ছেটিঙলৈ যাওক।</string>
   <string name="reset_gesture_settings_title">নিৰ্দেশৰ ছেটিং ৰিছেট কৰক</string>
   <string name="one_finger_gestures_title">১ টা আঙুলি</string>
   <string name="one_finger_back_forth_gestures_title">১ টা আঙুলি আগলৈ আৰু পিছলৈ কৰি কৰা নিৰ্দেশ</string>
@@ -110,7 +110,7 @@
   <string name="pref_verbosity_preset_change">%1$s শব্দৰ বাহুল্যতা সক্ৰিয় হৈ আছে</string>
   <string name="pref_gesture_set_entry_0">০</string>
   <string name="pref_gesture_set_entry_1">১</string>
-  <string name="keycombo_keymap_changes_instruction_title">আপোনাৰ SandFly কীমেপ আপডে’ট কৰক</string>
+  <string name="keycombo_keymap_changes_instruction_title">আপোনাৰ Karsa কীমেপ আপডে’ট কৰক</string>
   <string name="keycombo_keymap_changes_activity_content">কীব’ৰ্ড শ্বৰ্টকাটসমূহ ব্যৱহাৰ কৰি থাকিবলৈ, ছেটিঙলৈ যাওক আৰু ক্লাছিক কীমেপৰ পৰা ডিফ’ল্ট কীমেপলৈ সলনি কৰক। &lt;br&gt;&lt;br&gt;&lt;b&gt;ডিফ’ল্ট কীমেপৰ ক্ষেত্ৰত কি বেলেগ?&lt;/b&gt; &lt;br&gt;&lt;br&gt;&lt;ul&gt;&lt;li&gt;ইয়াত অধিক নেভিগেশ্বন আৰু ৱেব নেভিগেশ্বনৰ কাৰ্য আছে।&lt;/li&gt; &lt;li&gt;কিছুমান সংশোধক কী বেলেগ।&lt;/li&gt;&lt;/ul&gt;</string>
   <string name="keycombo_keymap_changes_activity_content_learn_more">কীমেপৰ বিষয়ে অধিক জানক</string>
   <string name="keycombo_go_to_settings">ছেটিঙলৈ যাওক</string>
@@ -119,12 +119,12 @@
   <string name="keycombo_menu_select_keymap">কীমেপ বাছনি কৰক</string>
   <string name="keycombo_menu_reset_keymap">কীমেপ ৰিছেট কৰক</string>
   <string name="keycombo_menu_view_system_keyboard_shortcuts">ছিষ্টেম সম্পৰ্কীয় কীব’ৰ্ডৰ শ্বৰ্টকাটসমূহ চাওক</string>
-  <string name="keycombo_menu_choose_trigger_modifier">SandFly কী বাছনি কৰক</string>
-  <string name="keycombo_menu_announce_new_trigger_modifier">SandFly কীটো %1$sলৈ সলনি কৰা হৈছে।</string>
+  <string name="keycombo_menu_choose_trigger_modifier">Karsa কী বাছনি কৰক</string>
+  <string name="keycombo_menu_announce_new_trigger_modifier">Karsa কীটো %1$sলৈ সলনি কৰা হৈছে।</string>
   <string name="keycombo_menu_announce_active_keymap">%1$s এতিয়া সক্ৰিয় হৈ আছে।</string>
   <string name="keycombo_menu_announce_reset_keymap">কীমেপ ৰিছেট কৰা হ’ল।</string>
   <string name="keycombo_announce_shortcut_not_supported">শ্বৰ্টকাট ব্যৱহাৰ কৰিব পৰা নাযায়।</string>
-  <string name="value_new_keymap">SandFly কীমেপ</string>
+  <string name="value_new_keymap">Karsa কীমেপ</string>
   <string name="keycombo_menu_category_navigation">নেভিগেশ্বনৰ কাৰ্যসমূহ</string>
   <string name="keycombo_menu_navigate_up">পূৰ্বৱৰ্তী শিতানলৈ নেভিগে’ট কৰক (পঢ়াৰ নিয়ন্ত্ৰণৰ আধাৰত)</string>
   <string name="keycombo_menu_navigate_down">পৰৱৰ্তী শিতানলৈ নেভিগে’ট কৰক (পঢ়াৰ নিয়ন্ত্ৰণৰ আধাৰত)</string>
@@ -171,12 +171,12 @@
   <string name="keycombo_menu_other_show_link_list">লিংকৰ সূচী দেখুৱাওক</string>
   <string name="keycombo_menu_other_show_control_list">নিয়ন্ত্ৰণৰ সূচীখন দেখুৱাওক</string>
   <string name="keycombo_menu_other_show_table_list">তালিকাৰ সূচীখন দেখুৱাওক</string>
-  <string name="keycombo_menu_other_talkback_context_menu">SandFlyৰ মেনুখন দেখুৱাওক</string>
+  <string name="keycombo_menu_other_talkback_context_menu">Karsaৰ মেনুখন দেখুৱাওক</string>
   <string name="keycombo_menu_other_custom_actions">কাৰ্যসমূহ দেখুৱাওক</string>
   <string name="keycombo_menu_other_language_options">ইনষ্টল কৰা ভাষাসমূহ দেখুৱাওক</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">অন্তিম কথিত বাক্যাংশটো প্ৰতিলিপি কৰক</string>
   <string name="keycombo_menu_other_open_tts_settings">পাঠৰ পৰা কথনৰ ছেটিং খোলক</string>
-  <string name="keycombo_menu_other_open_talkback_settings">SandFlyৰ ছেটিং খোলক</string>
+  <string name="keycombo_menu_other_open_talkback_settings">Karsaৰ ছেটিং খোলক</string>
   <string name="keycombo_menu_other_report_issue">মতামত পঠিয়াওক</string>
   <string name="keycombo_menu_other_cycle_typing_echo">চাইকেল টাইপিঙৰ প্ৰতিধ্বনি</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">কীব’ৰ্ডৰ শ্বৰ্টকাটৰ সূচী দেখুৱাওক</string>
@@ -249,7 +249,7 @@
   <string name="message_in_reset_keymap_confirm_dialog">এই কীমেপৰ শ্বৰ্টকাট কীবোৰ পূৰ্বনিৰ্দ্ধাৰিত ধৰণ অনুসৰি ৰিছেট কৰিব খোজে বুলি আপুনি নিশ্চিতনে? মন কৰিব, এই কাৰ্য শুধৰাব পৰা নাযাব।</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">ৰিছেট কৰক</string>
   <string name="template_keycombo_menu_browse_mode_command">ব্ৰাউজ ম’ডত %1$s</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">নতুন শ্বৰ্টকাট ছেট কৰিবলৈ %1$s SandFly কীৰ সৈতে কীৰ সংমিশ্ৰণটো টিপক।</string>
+  <string name="keycombo_assign_dialog_default_keymap_instruction">নতুন শ্বৰ্টকাট ছেট কৰিবলৈ %1$s Karsa কীৰ সৈতে কীৰ সংমিশ্ৰণটো টিপক।</string>
   <string name="keycombo_unassigned">আৱণ্টন কৰা হোৱা নাই</string>
   <string name="save_button_in_keycombo_assign_dialog">ছেভ কৰক</string>
   <string name="clear_button_in_keycombo_assign_dialog">মচক</string>
@@ -275,7 +275,7 @@
   <string name="pref_node_desc_order_title">বস্তুৰ সবিশেষৰ ক্ৰম</string>
   <string name="pref_time_feedback_format_title">সময়ৰ ফৰ্মেট</string>
   <string name="title_pref_latency_reduction">বিলম্বতা হ্ৰাস কৰক</string>
-  <string name="talkback_latency_reduction_summary">আপুনি স্ক্ৰীন স্পৰ্শ কৰাৰ পাছত SandFlyক দ্ৰুত সঁহাৰি দিয়াওক</string>
+  <string name="talkback_latency_reduction_summary">আপুনি স্ক্ৰীন স্পৰ্শ কৰাৰ পাছত Karsaক দ্ৰুত সঁহাৰি দিয়াওক</string>
   <string name="summary_pref_intonation">মচা বৰ্ণসমূহ অধিক উচ্চ ভইচত কওক</string>
   <string name="title_pref_brailledisplay">ব্ৰেইল ডিছপ্লে’</string>
   <string name="title_pref_brailleime">ব্ৰেইল কীব’ৰ্ড</string>
@@ -301,14 +301,14 @@
   <string name="title_pref_typing_confirmation">টাইপিঙৰ পদ্ধতি</string>
   <string name="title_pref_typing_long_tap_duration">টাইপ কৰোঁতে দেৰিলৈকে স্পৰ্শ কৰি ধৰি ৰাখক</string>
   <string name="title_pref_touch_explore_timeout">টাইপিং ফ’কাছ বিলম্ব</string>
-  <string name="message_pref_touch_explore_latency">চুটি বিলম্ব হ’লে কীব’ৰ্ড স্পৰ্শ কৰাৰ পাছত SandFlyএ সোনকালে কথা কয়।\n\nএটা বিলম্ব বাছনি কৰক</string>
+  <string name="message_pref_touch_explore_latency">চুটি বিলম্ব হ’লে কীব’ৰ্ড স্পৰ্শ কৰাৰ পাছত Karsaএ সোনকালে কথা কয়।\n\nএটা বিলম্ব বাছনি কৰক</string>
   <string name="title_pref_touch_focus_timeout">ফ’কাছ বিলম্ব</string>
-  <string name="title_pref_talkback_gesture_detection">SandFlyত নিৰ্দেশনাসমূহ নিয়ন্ত্ৰণ কৰক</string>
-  <string name="toast_pref_talkback_gesture_detection">ছেটিংটো সক্ৰিয় কৰিবলৈ প্ৰথমে SandFly অফ কৰক আৰু তাৰ পাছত অন কৰক।</string>
+  <string name="title_pref_talkback_gesture_detection">Karsaত নিৰ্দেশনাসমূহ নিয়ন্ত্ৰণ কৰক</string>
+  <string name="toast_pref_talkback_gesture_detection">ছেটিংটো সক্ৰিয় কৰিবলৈ প্ৰথমে Karsa অফ কৰক আৰু তাৰ পাছত অন কৰক।</string>
   <string name="title_pref_auto_image_captioning">স্বয়ংক্ৰিয় বিৱৰণ</string>
   <string name="title_pref_gemini_settings">Geminiৰ ছেটিং</string>
   <string name="title_pref_gemini_enabled">Gemini ভইচ কামাণ্ড</string>
-  <string name="title_pref_category_automatic_description_summary">আপুনি SandFlyৰ মেনুৰ পৰা \“প্ৰতিচ্ছবিখনৰ বিৱৰণ দিয়ক\” বাছনি কৰিলে সবিশেষপূৰ্ণ AI প্ৰতিচ্ছবিৰ বিৱৰণ লাভ কৰিব।\n\nআপুনি কোনো প্ৰতিচ্ছবি বা চিহ্নত ফ’কাছ কৰিলে স্বয়ংক্ৰিয় বিৱৰণো পাব পাৰে। স্বয়ংক্ৰিয় বিৱৰণে ইণ্টাৰনেট সংযোগৰ অবিহনে কাম কৰে।</string>
+  <string name="title_pref_category_automatic_description_summary">আপুনি Karsaৰ মেনুৰ পৰা \“প্ৰতিচ্ছবিখনৰ বিৱৰণ দিয়ক\” বাছনি কৰিলে সবিশেষপূৰ্ণ AI প্ৰতিচ্ছবিৰ বিৱৰণ লাভ কৰিব।\n\nআপুনি কোনো প্ৰতিচ্ছবি বা চিহ্নত ফ’কাছ কৰিলে স্বয়ংক্ৰিয় বিৱৰণো পাব পাৰে। স্বয়ংক্ৰিয় বিৱৰণে ইণ্টাৰনেট সংযোগৰ অবিহনে কাম কৰে।</string>
   <string name="title_pref_icon_detection">স্বয়ংক্ৰিয় চিহ্নৰ বিৱৰণ</string>
   <string name="title_pref_image_description">স্বয়ংক্ৰিয় প্ৰতিচ্ছবিৰ বিৱৰণ</string>
   <string name="title_pref_text_recognition">প্ৰতিচ্ছবিত থকা পাঠৰ বাবে স্বয়ংক্ৰিয় বিৱৰণ</string>
@@ -340,8 +340,8 @@
   <string name="summary_pref_gemini_support_disabled">Gemini অক্ষম কৰা হৈছে</string>
   <string name="screen_dimmed">স্ক্ৰীনখন লুকুওৱা হৈছে</string>
   <string name="screen_brightness_restored">স্ক্ৰীনখন দেখুৱাই থকা হৈছে</string>
-  <string name="screen_dimming_exit_instruction_line1">SandFlyৰ সাধ্য-সুবিধাৰ সেৱাই স্ক্ৰীনখন লুকুৱাইছে</string>
-  <string name="screen_dimming_exit_instruction_line2">এইটো সলনি কৰিবলৈ, SandFlyৰ মেনুখন খুলিবলৈ <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> কৰক, \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" বাছনি কৰি দুবাৰ টিপক।</string>
+  <string name="screen_dimming_exit_instruction_line1">Karsaৰ সাধ্য-সুবিধাৰ সেৱাই স্ক্ৰীনখন লুকুৱাইছে</string>
+  <string name="screen_dimming_exit_instruction_line2">এইটো সলনি কৰিবলৈ, Karsaৰ মেনুখন খুলিবলৈ <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> কৰক, \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" বাছনি কৰি দুবাৰ টিপক।</string>
   <string name="shortcut_title_basic_navigation">প্ৰাথমিক নেভিগেশ্বন</string>
   <string name="shortcut_title_system_actions">ছিষ্টেমৰ কাৰ্যসমূহ</string>
   <string name="shortcut_title_reading_control">পঢ়া</string>
@@ -369,7 +369,7 @@
   <string name="shortcut_notifications">জাননী</string>
   <string name="shortcut_quick_settings">ক্ষিপ্ৰ ছেটিং</string>
   <string name="shortcut_show_custom_actions">কাষ্টম কৰা কাৰ্যসমূহ দেখুৱাওক</string>
-  <string name="shortcut_talkback_breakout">SandFlyৰ মেনুখন খোলক</string>
+  <string name="shortcut_talkback_breakout">Karsaৰ মেনুখন খোলক</string>
   <string name="shortcut_pause_or_resume_feedback">কথন পজ অথবা পুনৰ আৰম্ভ কৰক</string>
   <string name="shortcut_toggle_voice_feedback">কথন অন অথবা অফ কৰক</string>
   <string name="shortcut_read_from_top">শীৰ্ষৰ পৰা পঢ়ক</string>
@@ -384,10 +384,10 @@
   <string name="shortcut_perform_click_action">সক্ৰিয় কৰক</string>
   <string name="shortcut_perform_double_click_action">দুবাৰ ক্লিক</string>
   <string name="shortcut_perform_long_click_action">স্পৰ্শ কৰি ধৰি ৰাখক</string>
-  <string name="talkback_menu_title">SandFlyৰ মেনু</string>
+  <string name="talkback_menu_title">Karsaৰ মেনু</string>
   <string name="talkback_menu_close_button_text">@string/close_string</string>
   <string name="talkback_menu_more_options_text">আপুনি ছেটআপ সম্পূৰ্ণ কৰাৰ পাছত বা আপোনাৰ ডিভাইচটো আনলক কৰিলে অধিক মেনুৰ বিকল্প উপলব্ধ হ’ব</string>
-  <string name="talkback_menu_title_content_description">SandFlyৰ মেনু। SandFlyৰ মেনুত বিকল্পসমূহ অন্বেষণ কৰিবৰ বাবে সোঁফালে ছোৱাইপ কৰক।\n\nটিউট’ৰিয়েলটোলৈ উভতি যাবলৈ, আপোনাৰ স্ক্ৰীনখনৰ কাষৰ পৰা বাওঁফালে অথবা সোঁফালে যাবলৈ ২ টা আঙুলি ব্যৱহাৰ কৰক।</string>
+  <string name="talkback_menu_title_content_description">Karsaৰ মেনু। Karsaৰ মেনুত বিকল্পসমূহ অন্বেষণ কৰিবৰ বাবে সোঁফালে ছোৱাইপ কৰক।\n\nটিউট’ৰিয়েলটোলৈ উভতি যাবলৈ, আপোনাৰ স্ক্ৰীনখনৰ কাষৰ পৰা বাওঁফালে অথবা সোঁফালে যাবলৈ ২ টা আঙুলি ব্যৱহাৰ কৰক।</string>
   <string name="shortcut_show_language_options">কথিত ভাষা সলনি কৰক</string>
   <string name="shortcut_select_next_setting">পঢ়াৰ পৰৱৰ্তী নিয়ন্ত্ৰণ</string>
   <string name="shortcut_select_previous_setting">পঢ়াৰ পূৰ্বৱৰ্তী নিয়ন্ত্ৰণ</string>
@@ -465,7 +465,7 @@
   <string name="title_show_screen_search">স্ক্ৰীন সন্ধান</string>
   <string name="title_show_voice_commands">ভইচ কামাণ্ড</string>
   <string name="title_show_keyboard_shortcuts">কীব’ৰ্ডৰ শ্বৰ্টকাটসমূহ</string>
-  <string name="talkback_show_talkback_settings">SandFlyৰ ছেটিং</string>
+  <string name="talkback_show_talkback_settings">Karsaৰ ছেটিং</string>
   <string name="title_show_braille_display_settings">ব্ৰেইল ডিছপ্লে’ৰ ছেটিং</string>
   <string name="title_granularity_default">ডিফ’ল্ট নেভিগেশ্বন</string>
   <string name="title_action_dismiss">অগ্ৰাহ্য কৰক</string>
@@ -484,15 +484,15 @@
   <string name="summary_granularity">বৰ্ণ, শব্দ, শাৰী আৰু অন্য বহুত অনুসৰি পঢ়ক</string>
   <string name="summary_read_from_top">শীৰ্ষৰ পৰা আৰম্ভ কৰি স্ক্ৰীনখনত থকা আটাইবোৰ বস্তু পঢ়ক</string>
   <string name="summary_read_from_current">ফ’কাছ কৰা বস্তুটোৰ পৰা আৰম্ভ কৰি স্ক্ৰীনখনত থকা আটাইবোৰ বস্তু পঢ়ক</string>
-  <string name="summary_copy_last_spoken_phrase">SandFlyএ কোৱা অন্তিম বাক্যাংশ প্ৰতিলিপি কৰি ক্লিপব’ৰ্ডত থওক যাতে আপুনি পাঠটো পে’ষ্ট কৰিব পাৰে</string>
-  <string name="summary_spell_last_spoken_phrase">SandFlyএ কোৱা অন্তিম বাক্যাংশৰ প্ৰতিটো বৰ্ণ এটা এটাকৈ কওক</string>
-  <string name="summary_repeat_last_spoken_phrase">SandFlyএ কোৱা অন্তিম বাক্যাংশ পুনৰ শুনক</string>
+  <string name="summary_copy_last_spoken_phrase">Karsaএ কোৱা অন্তিম বাক্যাংশ প্ৰতিলিপি কৰি ক্লিপব’ৰ্ডত থওক যাতে আপুনি পাঠটো পে’ষ্ট কৰিব পাৰে</string>
+  <string name="summary_spell_last_spoken_phrase">Karsaএ কোৱা অন্তিম বাক্যাংশৰ প্ৰতিটো বৰ্ণ এটা এটাকৈ কওক</string>
+  <string name="summary_repeat_last_spoken_phrase">Karsaএ কোৱা অন্তিম বাক্যাংশ পুনৰ শুনক</string>
   <string name="summary_perform_screen_search">স্ক্ৰীনখনত সেই পাঠটো বিচাৰিবলৈ সন্ধান কৰা বস্তুটো দিয়ক</string>
-  <string name="summary_voice_commands">আপোনাৰ কণ্ঠস্বৰৰ জৰিয়তে SandFly নিয়ন্ত্ৰণ কৰক</string>
+  <string name="summary_voice_commands">আপোনাৰ কণ্ঠস্বৰৰ জৰিয়তে Karsa নিয়ন্ত্ৰণ কৰক</string>
   <string name="summary_show_hide_screen">ৰাজহুৱা স্থানত আপোনাৰ স্ক্ৰীনখন অন্য লোকে দেখা নাপাবলৈ ডিছপ্লে’ লুকুৱাওক। আপোনাৰ স্ক্ৰীনখন লুকুওৱাৰ পাছত ইয়াক সাধাৰণ অৱস্থালৈ আনক।</string>
   <string name="summary_control_speak_time">আপুনি স্ক্ৰীনখন অন কৰাৰ সময়ত সময়টো ডাঙৰকৈ কোৱা হয় নে নহয় সেইটো সলনি কৰক</string>
   <string name="summary_show_keyboard_shortcuts_preferences">কীব’ৰ্ডৰ শ্বৰ্টকাটৰ সূচী খোলক</string>
-  <string name="summary_talkback_preferences">SandFlyৰ ছেটিং খোলক</string>
+  <string name="summary_talkback_preferences">Karsaৰ ছেটিং খোলক</string>
   <string name="summary_braile_display_preferences">ব্ৰেইল ডিছপ্লে’ৰ ছেটিং খোলক</string>
   <string name="summary_system_actions">আটাইবোৰ এপ্‌ আৰু ক্ষিপ্ৰ ছেটিঙলৈ যাওক</string>
   <string name="summary_tts_settings">পাঠৰ পৰা কথনৰ ছেটিং খোলক</string>
@@ -533,14 +533,14 @@
   <string name="summary_row">এখন তালিকাত শাৰীৰ মাজত সলনাসলনি কৰক</string>
   <string name="summary_column">এখন তালিকাত স্তম্ভৰ মাজত সলনাসলনি কৰক</string>
   <string name="summary_granularity_default">এবাৰত এটাকৈ বস্তু পঢ়ক</string>
-  <string name="summary_speech_rate">SandFlyএ কিমান দ্ৰুতভাৱে কথা কয় সেয়া সলনি কৰক</string>
+  <string name="summary_speech_rate">Karsaএ কিমান দ্ৰুতভাৱে কথা কয় সেয়া সলনি কৰক</string>
   <string name="summary_selector_menu_verbosity">কী, ব্যৱহাৰৰ হিণ্ট আৰু অধিক ডাঙৰকৈ পঢ়িব লাগেনে নালাগে সেয়া সলনি কৰক</string>
   <string name="summary_selector_menu_punctuation">যতিচিহ্ন আৰু চিহ্নবোৰ ডাঙৰকৈ পঢ়িব লাগেনে নাই সেয়া সলনি কৰক</string>
   <string name="summary_language">উপলব্ধ পাঠৰ-পৰা-কথন ভাষাসমূহৰ পৰা কথিত ভাষা সলনি কৰক</string>
   <string name="summary_sound_feedback">আপুনি নেভিগে’ট কৰাৰ লগে লগে কোনো কাৰ্য নিশ্চিত কৰিবলৈ বজা এটা বীপৰ দৰে ধ্বনিৰ প্ৰভাৱ শুনক</string>
   <string name="summary_vibration_feedback">বস্তু বাছনি কৰাৰ দৰে কাৰ্যৰ বাবে কম্পন অনুভৱ কৰক। এপ্‌ অথবা ছিষ্টেমৰ পৰা উৎপন্ন হোৱা কম্পনসমূহ প্ৰভাৱিত নকৰে</string>
   <string name="summary_hide_screen">ডিছপ্লে’খন লুকুৱাওক, যাতে আপোনাৰ স্ক্ৰীনখন অন্য লোকে দেখা নাপায়</string>
-  <string name="summary_audio_ducking">SandFlyএ কথা কোৱাৰ সময়ত প্লে’ হৈ থকা অন্য অডিঅ’ৰ ভলিউম কম কৰক</string>
+  <string name="summary_audio_ducking">Karsaএ কথা কোৱাৰ সময়ত প্লে’ হৈ থকা অন্য অডিঅ’ৰ ভলিউম কম কৰক</string>
   <string name="summary_support_scroll_seq">আগলৈ অথবা পিছলৈ স্ক্ৰ’ল কৰক</string>
   <string name="summary_support_change_a11y_volume">সাধ্য সুবিধাৰ ভলিউম বঢ়াওক অথবা কমাওক</string>
   <string name="summary_support_change_touch_explore_latency">টাইপিং ফ’কাছ বিলম্ব বৃদ্ধি বা হ্ৰাস কৰক</string>
@@ -549,7 +549,7 @@
   <string name="summary_screen_overview_no_actions">স্ক্ৰীনৰ সমলৰ এটা সাৰাংশ শুনক</string>
   <string name="summary_image_caption">এখন বাছনি কৰা প্ৰতিচ্ছবিৰ ভিতৰত থকা পাঠ আৰু চিহ্নসমূহ কওক</string>
   <string name="summary_typo_suggestions">কাৰ্ছৰডাল টাইপ কৰাৰ সময়ত হোৱা ভুল শব্দ এটাত থাকিলে দেখুৱায়</string>
-  <string name="summary_cache_keyboard_keys">আপুনি লিখাৰ সময়ত পলম হোৱাটো হ্ৰাস কৰিবলৈ SandFly সুবিধাই ঘোষণাসমূহ আগৰেপৰা ল’ড কৰে</string>
+  <string name="summary_cache_keyboard_keys">আপুনি লিখাৰ সময়ত পলম হোৱাটো হ্ৰাস কৰিবলৈ Karsa সুবিধাই ঘোষণাসমূহ আগৰেপৰা ল’ড কৰে</string>
   <string name="summary_cache_keyboard_keys_disabled">এই সুবিধাটো ব্যৱহাৰ কৰিবলৈ Googleৰ পাঠৰ পৰা কথন ব্যৱহাৰ কৰক</string>
   <string name="title_pref_shortcut_up">ওপৰলৈ ছোৱাইপ কৰক</string>
   <string name="title_pref_shortcut_up_xr">গৌণ হাতৰ তলুৱা ভিতৰলৈ ঘূৰাওক, তাত পিঞ্চ কৰি ওপৰলৈ ছোৱাইপ কৰক</string>
@@ -637,26 +637,26 @@
   <string name="title_pref_system_physical_keyboard">Androidৰ কায়িক কীব’ৰ্ডৰ ছেটিং</string>
   <string name="title_pref_keypad_letter_keys">আখৰৰ কীয়ে কীপেডৰ বুটাম টিপে</string>
   <string name="title_pref_enter_sends_messages">Enter টিপিলে বাৰ্তা পঠিওৱা হয়</string>
-  <string name="sandfly_keyboard_name">SandFly কীব’ৰ্ড</string>
-  <string name="title_pref_sandfly_keyboard_held_keys">ধৰি ৰখা কীয়ে টাইপ কৰে</string>
-  <string-array name="pref_sandfly_keyboard_held_keys_entries">
+  <string name="karsa_keyboard_name">Karsa কীব’ৰ্ড</string>
+  <string name="title_pref_karsa_keyboard_held_keys">ধৰি ৰখা কীয়ে টাইপ কৰে</string>
+  <string-array name="pref_karsa_keyboard_held_keys_entries">
     <item>Alt বৰ্ণ</item>
     <item>বৰফলাৰ বৰ্ণ</item>
     <item>পুনৰাবৃত্তি হোৱা বৰ্ণ</item>
   </string-array>
   <string name="shortcut_search_emoji">ইম’জি সন্ধান কৰক</string>
   <string name="shortcut_choose_symbol">এটা চিহ্ন বাছনি কৰক</string>
-  <string name="sandfly_keyboard_emoji_search">ইম’জি সন্ধান</string>
-  <string name="sandfly_keyboard_symbols">চিহ্ন</string>
-  <string name="sandfly_keyboard_chooser_item">%1$s, %3$d ৰ %2$d</string>
-  <string name="sandfly_keyboard_no_matches">কোনো মিল পোৱা নগ’ল</string>
-  <string name="sandfly_keyboard_chooser_closed">বন্ধ কৰা হ’ল</string>
-  <string name="sandfly_keyboard_needed">এটা পাঠ ক্ষেত্ৰত SandFly কীব’ৰ্ডৰ প্ৰয়োজন</string>
+  <string name="karsa_keyboard_emoji_search">ইম’জি সন্ধান</string>
+  <string name="karsa_keyboard_symbols">চিহ্ন</string>
+  <string name="karsa_keyboard_chooser_item">%1$s, %3$d ৰ %2$d</string>
+  <string name="karsa_keyboard_no_matches">কোনো মিল পোৱা নগ’ল</string>
+  <string name="karsa_keyboard_chooser_closed">বন্ধ কৰা হ’ল</string>
+  <string name="karsa_keyboard_needed">এটা পাঠ ক্ষেত্ৰত Karsa কীব’ৰ্ডৰ প্ৰয়োজন</string>
   <string name="shortcut_toggle_editing_mode">সম্পাদনা ম’ড অন বা অফ কৰক</string>
-  <string name="sandfly_keyboard_editing_mode_on">সম্পাদনা ম’ড অন</string>
-  <string name="sandfly_keyboard_editing_mode_off">সম্পাদনা ম’ড অফ</string>
-  <string name="sandfly_keyboard_selecting_on">বাছনি অন</string>
-  <string name="sandfly_keyboard_selecting_off">বাছনি অফ</string>
+  <string name="karsa_keyboard_editing_mode_on">সম্পাদনা ম’ড অন</string>
+  <string name="karsa_keyboard_editing_mode_off">সম্পাদনা ম’ড অফ</string>
+  <string name="karsa_keyboard_selecting_on">বাছনি অন</string>
+  <string name="karsa_keyboard_selecting_off">বাছনি অফ</string>
   <string name="keycombo_only_while_editing">কেৱল সম্পাদনা কৰোঁতে</string>
   <string name="keycombo_keys_while_editing">সম্পাদনা কৰোঁতে <xliff:g id="keys" example="Alt+Space">%1$s</xliff:g></string>
   <string name="value_keyboard_echo_none">নাই</string>
@@ -677,7 +677,7 @@
   <string name="label_dialog_text">এই উপাদানটোৰ লেবেল হিচাপে ব্যৱহাৰ কৰিবলগীয়া শব্দ অন্তৰ্ভুক্ত কৰক\nঅভ্যন্তৰীণ দৃশ্যৰ নাম: %1$s</string>
   <string name="label_dialog_edit_hint">লেবেলৰ পাঠ</string>
   <string name="label_import">নিজৰ উপযোগিতা অনুসৰি সৃষ্টি কৰা লেবেলসমূহ আমদানি কৰক</string>
-  <string name="label_import_dialog_title">নিজৰ উপযোগিতা অনুসৰি সৃষ্টি কৰা লেবেলসমূহ SandFlyলৈ আমদানি কৰক</string>
+  <string name="label_import_dialog_title">নিজৰ উপযোগিতা অনুসৰি সৃষ্টি কৰা লেবেলসমূহ Karsaলৈ আমদানি কৰক</string>
   <string name="label_import_dialog_message">সংঘাতৰ অৱস্থাত আপুনি বৰ্তমান ব্যৱহাৰ কৰি থকা লেবেলটো অভাৰৰাইড কৰিব বিচাৰিবনে এৰি দিব বাছনি কৰক</string>
   <string name="label_import_dialog_skip">বাদ দিয়ক</string>
   <string name="label_import_dialog_override">অ’ভাৰৰাইড কৰক</string>
@@ -690,7 +690,7 @@
   <string name="label_choose_app_to_import">লেবেল আমদানি কৰিবৰ বাবে এপ্লিকেশ্বন বাছনি কৰক:</string>
   <string name="label_choose_app_to_export">লেবেলসমূহ ৰপ্তানি কৰিবলৈ এপ্লিকেশ্বন বাছনি কৰক:</string>
   <string name="dialog_title_dim_screen">স্ক্ৰীনখন লুকুৱাব নেকি?</string>
-  <string name="dialog_message_dim_screen">গোপনীয়তা উন্নত কৰিবলৈ এইটোৱে ডিছপ্লে’ অফ কৰে। কিছুমান সমল তথাপি দেখুওৱা হ’ব পাৰে, যেনে- ডিছপ্লে’খন পুনৰ অন কৰিবলৈ দিয়া বাৰ্তা বা SandFlyৰ দৰে দিব্যাংগসকলৰ বাবে থকা সুবিধাসমূহৰ মেনু।</string>
+  <string name="dialog_message_dim_screen">গোপনীয়তা উন্নত কৰিবলৈ এইটোৱে ডিছপ্লে’ অফ কৰে। কিছুমান সমল তথাপি দেখুওৱা হ’ব পাৰে, যেনে- ডিছপ্লে’খন পুনৰ অন কৰিবলৈ দিয়া বাৰ্তা বা Karsaৰ দৰে দিব্যাংগসকলৰ বাবে থকা সুবিধাসমূহৰ মেনু।</string>
   <string name="button_disable_all_events">আটাইবোৰ অক্ষম কৰক</string>
   <string name="button_enable_all_events">আটাইবোৰ সক্ষম কৰক</string>
   <string name="dialog_title_disable_exploration">“স্পৰ্শৰ দ্বাৰা অন্বেষণ কৰক” অফ কৰিবনে?</string>
@@ -707,7 +707,7 @@
   <string name="dialog_title_diagnosis_mode">ডায়গন’ছিছ ম’ড সক্ষম কৰিবনে?</string>
   <string name="dialog_message_diagnosis_mode">ডায়গন’ছিছ ম’ডে ডিবাগ কৰাত সহায় কৰে।  ডায়গন’ছিছ ম’ডে স্ক্ৰীনৰ সমল ছিষ্টেমৰ লগত কেপচাৰ কৰিবলৈ ৪ টা আঙুলিৰে স্পৰ্শ কৰি দিয়া নিৰ্দেশ অ’ভাৰৰাইড কৰে।  স্ক্ৰীনৰ সমলত ব্যক্তিগত তথ্য থাকিব পাৰে। \n\n আপুনি ডায়গন’ছিছ ম’ড সক্ষম কৰিবলৈ বিচাৰেনে?</string>
   <string name="title_request_phone_permission">ফ’ন এক্সেছ কৰাৰ অনুমতি দিবনে?</string>
-  <string name="message_request_phone_permission">আপুনি কল কৰি থাকোঁতে এই অনুমতিটোৱে SandFlyক ঘোষণা হ্ৰাস কৰাত সহায় কৰে</string>
+  <string name="message_request_phone_permission">আপুনি কল কৰি থাকোঁতে এই অনুমতিটোৱে Karsaক ঘোষণা হ্ৰাস কৰাত সহায় কৰে</string>
   <string name="continue_button">অব্যাহত ৰাখক</string>
   <string name="links">লিংকসমূহ</string>
   <string name="start_of_page">আগৰ কোনো %1$s নাই</string>
@@ -763,7 +763,7 @@
   <string name="title_pref_a11y_volume">সাধ্য সুবিধাৰ ভলিউম</string>
   <string name="title_pref_touch_explore_latency">টাইপিং ফ’কাছ বিলম্ব</string>
   <string name="title_pref_touch_focus_latency">ফ’কাছ বিলম্ব</string>
-  <string name="message_pref_touch_focus_latency">চুটি বিলম্ব হ’লে স্ক্ৰীন স্পৰ্শ কৰাৰ পাছত SandFlyএ সোনকালে কথা কয়</string>
+  <string name="message_pref_touch_focus_latency">চুটি বিলম্ব হ’লে স্ক্ৰীন স্পৰ্শ কৰাৰ পাছত Karsaএ সোনকালে কথা কয়</string>
   <string name="message_pref_typing_method_prefix">টাইপ কৰোঁতে আটাইতকৈ কম বিলম্ব হ’বলৈ, \"কোনো কী বাছনি কৰাৰ বাবে আঙুলিৰে ধৰি ৰাখক, তাৰ পাছত এৰি দিয়ক\"</string>
   <string name="message_pref_typing_method_postfix">আপুনি যিকোনো সময়তে টাইপ কৰিবলৈ ক্ষিপ্ৰ টাইপিং সুবিধাও ব্যৱহাৰ কৰিব পাৰে। এয়া কৰিবলৈ, কোনো কী বাছনি কৰাৰ বাবে এটা আঙুলিৰে ধৰি ৰাখক আৰু স্ক্ৰীনত টিপিবলৈ অন্য এটা আঙুলি ব্যৱহাৰ কৰক।</string>
   <string name="title_pref_talkback_speech_rate">কথা কোৱাৰ হাৰ</string>
@@ -793,13 +793,13 @@
   <string name="msg_matches_found">{matches,plural, =0{এইখন স্ক্ৰীনত কোনো মিল পোৱা নগ’ল}=1{# টা মিল}one{# টা মিল}other{# টা মিল}}</string>
   <string name="msg_no_matches">এইখন স্ক্ৰীনত কোনো মিল পোৱা নগ’ল</string>
   <string name="dialog_title_continuous_reading_mode">একেৰাহে পঢ়িব পৰা ম’ডে কেনেকৈ কাম কৰে</string>
-  <string name="dialog_message_continuous_reading_mode">\"শীৰ্ষৰ পৰা পঢ়ক\" অথবা \"ফ’কাছ কৰা বস্তুৰ পৰা পঢ়ক\" বাছনি কৰাৰ পাছত, পাঠখিনি পঢ়ি থকা অৱস্থাতো আপুনি পূৰ্বৱৰ্তী অথবা পৰৱৰ্তী বস্তুটোলৈ নেভিগে’ট কৰিব পাৰে। এইটোৱে আপোনাক উভতি যাবলৈ অথবা এৰি সহজে আগবাঢ়িবলৈ দিয়ে।\n\nSandFlyএ কথা কৈ থকাৰ সময়ত ভলিউম মিলাবলৈ ভলিউম বঢ়োৱা অথবা কমোৱা কীটো টিপক।</string>
+  <string name="dialog_message_continuous_reading_mode">\"শীৰ্ষৰ পৰা পঢ়ক\" অথবা \"ফ’কাছ কৰা বস্তুৰ পৰা পঢ়ক\" বাছনি কৰাৰ পাছত, পাঠখিনি পঢ়ি থকা অৱস্থাতো আপুনি পূৰ্বৱৰ্তী অথবা পৰৱৰ্তী বস্তুটোলৈ নেভিগে’ট কৰিব পাৰে। এইটোৱে আপোনাক উভতি যাবলৈ অথবা এৰি সহজে আগবাঢ়িবলৈ দিয়ে।\n\nKarsaএ কথা কৈ থকাৰ সময়ত ভলিউম মিলাবলৈ ভলিউম বঢ়োৱা অথবা কমোৱা কীটো টিপক।</string>
   <string name="always_show_this_message_label">এই বাৰ্তাটো সদায় দেখুৱাওক</string>
-  <string name="dialog_title_voice_commands">SandFly নিয়ন্ত্ৰণ কৰিবলৈ কণ্ঠস্বৰৰ নিৰ্দেশ ব্যৱহাৰ কৰক</string>
-  <string name="dialog_message_voice_commands">আপুনি এয়া কৈ চাব পাৰে:\n\n• প্ৰতিলিপি কৰক\n• ফ’কাছ কৰা বস্তুটোৰ পৰা পঢ়ক\n• [ছেভ] বিচাৰক\n• [ক্ষিপ্ৰতাৰে] কওক\n• SandFlyৰ ছেটিং\n\nআটাইবোৰ কণ্ঠস্বৰৰ নিৰ্দেশৰ এখন সূচী পাবলৈ \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" বুলি কওক</string>
+  <string name="dialog_title_voice_commands">Karsa নিয়ন্ত্ৰণ কৰিবলৈ কণ্ঠস্বৰৰ নিৰ্দেশ ব্যৱহাৰ কৰক</string>
+  <string name="dialog_message_voice_commands">আপুনি এয়া কৈ চাব পাৰে:\n\n• প্ৰতিলিপি কৰক\n• ফ’কাছ কৰা বস্তুটোৰ পৰা পঢ়ক\n• [ছেভ] বিচাৰক\n• [ক্ষিপ্ৰতাৰে] কওক\n• Karsaৰ ছেটিং\n\nআটাইবোৰ কণ্ঠস্বৰৰ নিৰ্দেশৰ এখন সূচী পাবলৈ \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" বুলি কওক</string>
   <string name="start_voice_command">কণ্ঠস্বৰৰ নিৰ্দেশ ব্যৱহাৰ কৰক</string>
-  <string name="dialog_title_pass_through_mode">ছিষ্টেমৰ নিৰ্দেশসমূহ ব্যৱহাৰ কৰিবলৈ SandFlyৰ নিৰ্দেশসমূহ এৰি যাওক</string>
-  <string name="dialog_message_pass_through_mode">আপুনি এটা সুৰযুক্ত ঘণ্টাধ্বনি শুনিলে, আপুনি SandFlyএ সমৰ্থন নকৰা এটা ছিষ্টেম নিৰ্দেশ ব্যৱহাৰ কৰিব পাৰে। এইটোক পাছ-থ্ৰু নিৰ্দেশ বুলি কোৱা হয়।</string>
+  <string name="dialog_title_pass_through_mode">ছিষ্টেমৰ নিৰ্দেশসমূহ ব্যৱহাৰ কৰিবলৈ Karsaৰ নিৰ্দেশসমূহ এৰি যাওক</string>
+  <string name="dialog_message_pass_through_mode">আপুনি এটা সুৰযুক্ত ঘণ্টাধ্বনি শুনিলে, আপুনি Karsaএ সমৰ্থন নকৰা এটা ছিষ্টেম নিৰ্দেশ ব্যৱহাৰ কৰিব পাৰে। এইটোক পাছ-থ্ৰু নিৰ্দেশ বুলি কোৱা হয়।</string>
   <string name="hint_pass_through_mode_on_for_keyboard_shortcuts">পৰৱৰ্তী কীটো হেঁচাটো অগ্ৰাহ্য কৰি থকা হৈছে</string>
   <string name="screen_search_hint_type_search_screen">স্ক্ৰীন সন্ধান কৰক</string>
   <string name="screen_search_hint_type_search_headings">শিৰোনাম সন্ধান কৰক</string>
@@ -808,7 +808,7 @@
   <string name="screen_search_hint_type_search_controls">Searchৰ নিয়ন্ত্ৰণ</string>
   <string name="screen_search_hint_type_search_tables">তালিকা সন্ধান কৰক</string>
   <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">SandFlyৰ জাননী চেনেল</string>
+  <string name="talkback_notification_channel_description">Karsaৰ জাননী চেনেল</string>
   <string name="speech_pitch_maximum">সৰ্বোচ্চ কথনৰ পিচ্চ</string>
   <string name="speech_pitch_minimum">সৰ্বনিম্ন কথন পিচ্চ</string>
   <string name="reset_speech_rate_and_pitch">কথা কোৱাৰ হাৰ আৰু পিটচ্ ৰিছেট কৰক</string>
@@ -822,13 +822,13 @@
   <string name="adjust_granularity_hint">%2$s হিচাপে পঢ়িবলৈ %1$s</string>
   <string name="adjust_typo_hint">পৰামৰ্শৰ বাবে %1$s।</string>
   <string name="use_action_hint">কাৰ্যটো কৰিবলৈ দুবাৰ টিপক</string>
-  <string name="no_adjust_setting_gesture">এইটো ব্যৱহাৰ কৰিবলৈ SandFlyৰ ছেটিঙলৈ যাওক আৰু “<xliff:g example="selected setting next action">%1$s</xliff:g>”ৰ বাবে এটা নিৰ্দেশ যোগ দিয়ক</string>
-  <string name="no_navigate_typo_gesture">এইটো ব্যৱহাৰ কৰিবলৈ, SandFlyৰ ছেটিঙলৈ যাওক আৰু বানান পৰীক্ষাৰ বাবে এটা নিৰ্দেশ যোগ দিয়ক</string>
+  <string name="no_adjust_setting_gesture">এইটো ব্যৱহাৰ কৰিবলৈ Karsaৰ ছেটিঙলৈ যাওক আৰু “<xliff:g example="selected setting next action">%1$s</xliff:g>”ৰ বাবে এটা নিৰ্দেশ যোগ দিয়ক</string>
+  <string name="no_navigate_typo_gesture">এইটো ব্যৱহাৰ কৰিবলৈ, Karsaৰ ছেটিঙলৈ যাওক আৰু বানান পৰীক্ষাৰ বাবে এটা নিৰ্দেশ যোগ দিয়ক</string>
   <string name="use_spelling_suggestion_hint">পাঠ সলনি কৰিবলৈ দুবাৰ টিপক</string>
   <string name="screen_search_keyword_hint">কীৱৰ্ড হৈছে %1$s</string>
-  <string name="screen_search_no_keyword_hint">এতিয়ালৈকে কোনো কীৱৰ্ড নাই। নতুনকৈ কিবা সন্ধান কৰিবলৈ, ৩ টা আঙুলিৰে টিপি কিছু সময় ধৰি থাকক বা SandFlyৰ মেনুখনৰ পৰা স্ক্ৰীনত সন্ধান কৰাটো খোলক।</string>
-  <string name="screen_search_no_keyword_hint_pre_r">এতিয়ালৈকে কোনো কীৱৰ্ড নাই। নতুনকৈ কিবা সন্ধান কৰিবলৈ, প্ৰথমে বাওঁফালে ছোৱাইপ কৰি তাৰ পাছত তললৈ ছোৱাইপ কৰক বা SandFlyৰ মেনুখনৰ পৰা স্ক্ৰীনত সন্ধান কৰাটো খোলক।</string>
-  <string name="switch_to_braille_keyboard_failure_msg">ব্ৰেইল কীব’ৰ্ড অন কৰা হোৱা নাই। SandFlyৰ ছেটিঙলৈ যাওক, ব্ৰেইল কীব’ৰ্ড ছেট আপ কৰক আৰু পুনৰ চেষ্টা কৰক।</string>
+  <string name="screen_search_no_keyword_hint">এতিয়ালৈকে কোনো কীৱৰ্ড নাই। নতুনকৈ কিবা সন্ধান কৰিবলৈ, ৩ টা আঙুলিৰে টিপি কিছু সময় ধৰি থাকক বা Karsaৰ মেনুখনৰ পৰা স্ক্ৰীনত সন্ধান কৰাটো খোলক।</string>
+  <string name="screen_search_no_keyword_hint_pre_r">এতিয়ালৈকে কোনো কীৱৰ্ড নাই। নতুনকৈ কিবা সন্ধান কৰিবলৈ, প্ৰথমে বাওঁফালে ছোৱাইপ কৰি তাৰ পাছত তললৈ ছোৱাইপ কৰক বা Karsaৰ মেনুখনৰ পৰা স্ক্ৰীনত সন্ধান কৰাটো খোলক।</string>
+  <string name="switch_to_braille_keyboard_failure_msg">ব্ৰেইল কীব’ৰ্ড অন কৰা হোৱা নাই। Karsaৰ ছেটিঙলৈ যাওক, ব্ৰেইল কীব’ৰ্ড ছেট আপ কৰক আৰু পুনৰ চেষ্টা কৰক।</string>
   <string name="suggestions_window_available">পৰামৰ্শ উপলব্ধ</string>
   <string name="suggestions_window_available_with_gesture">পৰামৰ্শ উপলব্ধ। %1$s এক্সেছ কৰিবলৈ</string>
   <string name="heads_up_window_available">জাননী উপলব্ধ</string>
@@ -842,25 +842,25 @@
   <string name="training_finish_button">সম্পূৰ্ণ কৰক</string>
   <string name="training_navigate_up">ওপৰলৈ যাওক</string>
   <string name="training_tip">কিটিপ</string>
-  <string name="tv_training_overview_step_title">SandFlyএ কেনেকৈ কাম কৰে</string>
-  <string name="tv_training_overview_step_summary">SandFly হৈছে Googleৰ TalkBackৰ ওপৰত ভিত্তি কৰি নিৰ্মিত এটা স্ক্ৰীন ৰীডাৰ। ই স্ক্ৰীনত থকা পাঠটো ডাঙৰকৈ পঢ়ে আৰু আপোনাক কথিত মতামত দিয়ে, যাতে আপুনি স্ক্ৰীনখনলৈ নোচোৱাকৈয়ে আপোনাৰ ডিভাইচটো ব্যৱহাৰ কৰিব পাৰে।\n\nSandFly অন থাকিলে, স্ক্ৰীনখনত বাছনি কৰা এটা বস্তু ডাঙৰকৈ পঢ়ি দিয়া হয়, কেতিয়াবা অতিৰিক্ত তথ্য অথবা প্ৰসংগ যোগ কৰি পঢ়ি দিয়া হয়।\n\nঅব্যাহত ৰাখিবলৈ, বাছনি কৰক টিপক। বাছনি কৰক বুটামটো দিশ সূচোৱা পেডখনৰ সোঁমাজত থাকে, যিটো হৈছে আপোনাৰ ৰিম’টৰ একেবাৰে ওপৰত থকা ডাঙৰ, ঘূৰণীয়া বুটাম।</string>
+  <string name="tv_training_overview_step_title">Karsaএ কেনেকৈ কাম কৰে</string>
+  <string name="tv_training_overview_step_summary">Karsa হৈছে Googleৰ TalkBackৰ ওপৰত ভিত্তি কৰি নিৰ্মিত এটা স্ক্ৰীন ৰীডাৰ। ই স্ক্ৰীনত থকা পাঠটো ডাঙৰকৈ পঢ়ে আৰু আপোনাক কথিত মতামত দিয়ে, যাতে আপুনি স্ক্ৰীনখনলৈ নোচোৱাকৈয়ে আপোনাৰ ডিভাইচটো ব্যৱহাৰ কৰিব পাৰে।\n\nKarsa অন থাকিলে, স্ক্ৰীনখনত বাছনি কৰা এটা বস্তু ডাঙৰকৈ পঢ়ি দিয়া হয়, কেতিয়াবা অতিৰিক্ত তথ্য অথবা প্ৰসংগ যোগ কৰি পঢ়ি দিয়া হয়।\n\nঅব্যাহত ৰাখিবলৈ, বাছনি কৰক টিপক। বাছনি কৰক বুটামটো দিশ সূচোৱা পেডখনৰ সোঁমাজত থাকে, যিটো হৈছে আপোনাৰ ৰিম’টৰ একেবাৰে ওপৰত থকা ডাঙৰ, ঘূৰণীয়া বুটাম।</string>
   <string name="tv_training_remote_step_title">আপোনাৰ ৰিম’টটো ব্যৱহাৰ কৰি</string>
   <string name="tv_training_remote_step_summary">আপোনাৰ ৰিম’টটোৰ একেবাৰে ওপৰৰ অংশত থকা বৃত্ত আকৃতিৰ দিশ সূচোৱা বুটামটো ব্যৱহাৰ কৰি স্ক্ৰীনত ইফাল-সিফাল কৰক। বাছনি কৰিবলৈ, আপোনাৰ ৰিম’টটোৰ একেবাৰে ওপৰৰ অংশত থকা দিশ সূচোৱা বুটামটোৰ মাজভাগত টিপক।\n\nবাঁওফালৰ দ্বিতীয় শাৰীটোত উভতি যাওক বুটামটো আছে। সোঁফালে Voice Assistant বুটামটো আছে।\n\nবাঁওফালে তৃতীয় শাৰীটোত, গৃহপৃষ্ঠা বুটামটো আছে। সোঁফালে মিউট কৰক বুটামটো আছে।\n\nবাঁওফালৰ চতুৰ্থ শাৰীটোত YouTubeৰ শ্বৰ্টকাটটো আছে। সোঁফালে Netflixৰ শ্বৰ্টকাটটো আছে।\n\nএকেবাৰে তলৰ শাৰীটোত দুটা সৰু বুটাম আছে। বাঁওফালে থকা বুটামটো হৈছে পাৱাৰ বুটাম। সোঁফালৰটোৱে আপোনাৰ টিভিৰ ইনপুট মেনুখন খুলিব।\n\nভলিউমৰ বুটামকেইটা ৰিম’টটোৰ সোঁফালে আছে।\n\nঅব্যাহত ৰাখিবলৈ বাছনি কৰকত টিপক।</string>
-  <string name="tv_training_shortcut_step_title">SandFlyৰ শ্বৰ্টকাট</string>
-  <string name="tv_training_shortcut_step_summary">SandFlyৰ শ্বৰ্টকাট এক্সেছ কৰিবলৈ, তলমুৱা আৰু উভতি যোৱাৰ বুটাম দুটা একে সময়তে ৩ ছেকেণ্ড টিপি ধৰি ৰাখক। এইটোৱে SandFly হয় অন অথবা অফ কৰিব।\n\nআপুনি আপোনাৰ টিভিৰ ছেটিঙৰ ভিতৰতো এই শ্বৰ্টকাটটো এক্সেছ কৰিব পাৰে।\n\nঅব্যাহত ৰাখিবলৈ বাছনি কৰকত টিপক।</string>
-  <string name="new_feature_in_talkback_title">SandFlyত থকা নতুন সুবিধা</string>
+  <string name="tv_training_shortcut_step_title">Karsaৰ শ্বৰ্টকাট</string>
+  <string name="tv_training_shortcut_step_summary">Karsaৰ শ্বৰ্টকাট এক্সেছ কৰিবলৈ, তলমুৱা আৰু উভতি যোৱাৰ বুটাম দুটা একে সময়তে ৩ ছেকেণ্ড টিপি ধৰি ৰাখক। এইটোৱে Karsa হয় অন অথবা অফ কৰিব।\n\nআপুনি আপোনাৰ টিভিৰ ছেটিঙৰ ভিতৰতো এই শ্বৰ্টকাটটো এক্সেছ কৰিব পাৰে।\n\nঅব্যাহত ৰাখিবলৈ বাছনি কৰকত টিপক।</string>
+  <string name="new_feature_in_talkback_title">Karsaত থকা নতুন সুবিধা</string>
   <string name="exit_tutorial_title">পৰ্যালোচনা সমাপ্ত হৈছেনে?</string>
-  <string name="exit_tutorial_content">আপুনি SandFlyৰ ছেটিঙত যিকোনো সময়তে টিউট’ৰিয়েললৈ উভতি আহিব পাৰে।</string>
-  <string name="exit_onboarding_content">আপুনি SandFlyৰ ছেটিঙত নতুন সুবিধাসমূহ পৰ্যালোচনা কৰিবলৈ যিকোনো সময়তে উভতি আহিব পাৰে।</string>
+  <string name="exit_tutorial_content">আপুনি Karsaৰ ছেটিঙত যিকোনো সময়তে টিউট’ৰিয়েললৈ উভতি আহিব পাৰে।</string>
+  <string name="exit_onboarding_content">আপুনি Karsaৰ ছেটিঙত নতুন সুবিধাসমূহ পৰ্যালোচনা কৰিবলৈ যিকোনো সময়তে উভতি আহিব পাৰে।</string>
   <string name="keep_reviewing_tutorial_button">পৰ্যালোচনা কৰি থাকক</string>
-  <string name="welcome_to_updated_talkback_title">আপডে’ট কৰা SandFlyলৈ স্বাগতম</string>
+  <string name="welcome_to_updated_talkback_title">আপডে’ট কৰা Karsaলৈ স্বাগতম</string>
   <string name="navigation_heading">নেভিগেশ্বন</string>
   <string name="setting_selector_heading">পঢ়াৰ নিয়ন্ত্ৰণ</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">এটা ভিডিঅ’ অথবা মিউজিক এপত মিডিয়া পজ অথবা প্লে’ কৰিবলৈ ২ টা আঙুলিৰে দুবাৰ টিপক। এতিয়াই চেষ্টা কৰি চাওক।</string>
   <string name="new_shortcut_gesture_pause_or_play_media_subtext">অন্য এপ্‌সমূহে এটা ফ’ন কলৰ উত্তৰ দিয়া অথবা সমাপ্ত কৰাৰ দৰে কাৰ্যৰ বাবে হয়তো এই নিৰ্দেশটো ব্যৱহাৰ কৰিব পাৰে। এই নিৰ্দেশটো আটাইবোৰ এপৰ দ্বাৰা সমৰ্থিত নহ’বও পাৰে।</string>
   <string name="new_shortcut_gesture_pause_media_announcement">মিডিয়া পজ অথবা প্লে’ কৰা হৈছে। সাধাৰণতে, এইটোৱে বৰ্তমানৰ ভিডিঅ’টো অথবা সংগীত প্লে’ অথবা পজ কৰিব। অব্যাহত ৰাখিবলৈ সোঁফালে ছোৱাইপ কৰক।</string>
-  <string name="new_shortcut_gesture_stop_speech_text">SandFlyএ সাময়িকভাবে কথা কোৱা বন্ধ কৰিবলৈ, ২ টা আঙুলিৰে টিপক।</string>
-  <string name="new_shortcut_gesture_stop_speech_announcement">SandFlyৰ কথন বন্ধ কৰা হৈছে। সাধাৰণতে, এইটোৱে SandFlyএ বৰ্তমান কৈ থকা বাক্যাংশ বন্ধ কৰিব। অব্যাহত ৰাখিবলৈ সোঁফালে ছোৱাইপ কৰক।</string>
+  <string name="new_shortcut_gesture_stop_speech_text">Karsaএ সাময়িকভাবে কথা কোৱা বন্ধ কৰিবলৈ, ২ টা আঙুলিৰে টিপক।</string>
+  <string name="new_shortcut_gesture_stop_speech_announcement">Karsaৰ কথন বন্ধ কৰা হৈছে। সাধাৰণতে, এইটোৱে Karsaএ বৰ্তমান কৈ থকা বাক্যাংশ বন্ধ কৰিব। অব্যাহত ৰাখিবলৈ সোঁফালে ছোৱাইপ কৰক।</string>
   <string name="new_shortcut_gesture_copy_text_text">পাঠৰ প্ৰতিলিপি কৰিবলৈ ৩ টা আঙুলিৰে দুবাৰ টিপক।</string>
   <string name="new_shortcut_gesture_copy_text_announcement">পাঠৰ প্ৰতিলিপি কৰা হৈছে। সাধাৰণতে, এইটোৱে আপুনি বাছনি কৰা পাঠৰ প্ৰতিলিপি কৰিব। অব্যাহত ৰাখিবলৈ সোঁফালে ছোৱাইপ কৰক।</string>
   <string name="new_shortcut_gesture_paste_text_text">পাঠ পে’ষ্ট কৰিবলৈ ৩ টা আঙুলিৰে তিনিবাৰ টিপক।</string>
@@ -870,27 +870,27 @@
   <string name="new_shortcut_gesture_selection_mode_text">পাঠ বাছনি কৰা ম’ড আৰম্ভ অথবা সমাপ্ত কৰিবলৈ ২ টা আঙুলিৰে দুবাৰ টিপক আৰু ধৰি ৰাখক।</string>
   <string name="new_shortcut_gesture_selection_mode_on_announcement">বাছনি কৰা ম’ড অন অথবা অফ হৈ আছে। সাধাৰণতে, এইটোৱে আপুনি এখন ইনপুট ক্ষেত্ৰৰ ভিতৰত থকাৰ সময়ত পাঠ বাছনি কৰা ম’ড আৰম্ভ অথবা বন্ধ কৰিব। অব্যাহত ৰাখিবলৈ সোঁফালে ছোৱাইপ কৰক।</string>
   <string name="new_shortcut_gesture_reading_menu_text">পঢ়াৰ নিয়ন্ত্ৰণ ব্যৱহাৰ কৰিবলৈ, ৩ টা আঙুলিৰে বাওঁফালে অথবা সোঁফালে ছোৱাইপ কৰক। আপুনি ৩ টা আঙুলিৰে ওপৰলৈ অথবা তললৈ ছোৱাইপ কৰিবও পাৰে।</string>
-  <string name="new_shortcut_gesture_note">টোকা: আপুনি আপোনাৰ কিছুমান নিৰ্দেশ কাষ্টমাইজ কৰিছে, সেয়ে এই তথ্য সঠিক নহ’বও পাৰে। আপোনাৰ নিৰ্দেশসমূহ পৰ্যালোচনা কৰিবলৈ SandFlyৰ ছেটিঙলৈ যাওক।</string>
-  <string name="welcome_to_android11_text">SandFlyক ক্ষিপ্ৰতাৰে আৰু সহজে ব্যৱহাৰ কৰিব পৰা কৰি তুলিবলৈ নতুন নিৰ্দেশসমূহ যোগ দিয়া হৈছে।\n\nএই স্ক্ৰীনখনত আপুনি নতুন নিৰ্দেশসমূহ ব্যৱহাৰ কৰি চাব পাৰে। আপুনি যিকোনো সময়তে SandFlyৰ ছেটিঙত এই তথ্যৰ পৰ্যালোচনা কৰিব পাৰে।</string>
-  <string name="new_gesture_notification_title">SandFlyত নতুন নিৰ্দেশসমূহ</string>
-  <string name="new_gesture_notification_content">নতুন নিৰ্দেশসমূহৰ সৈতে SandFly কেনেকৈ দ্ৰুততাৰে ব্যৱহাৰ কৰিব পাৰি জানিবলৈ টিপক।</string>
+  <string name="new_shortcut_gesture_note">টোকা: আপুনি আপোনাৰ কিছুমান নিৰ্দেশ কাষ্টমাইজ কৰিছে, সেয়ে এই তথ্য সঠিক নহ’বও পাৰে। আপোনাৰ নিৰ্দেশসমূহ পৰ্যালোচনা কৰিবলৈ Karsaৰ ছেটিঙলৈ যাওক।</string>
+  <string name="welcome_to_android11_text">Karsaক ক্ষিপ্ৰতাৰে আৰু সহজে ব্যৱহাৰ কৰিব পৰা কৰি তুলিবলৈ নতুন নিৰ্দেশসমূহ যোগ দিয়া হৈছে।\n\nএই স্ক্ৰীনখনত আপুনি নতুন নিৰ্দেশসমূহ ব্যৱহাৰ কৰি চাব পাৰে। আপুনি যিকোনো সময়তে Karsaৰ ছেটিঙত এই তথ্যৰ পৰ্যালোচনা কৰিব পাৰে।</string>
+  <string name="new_gesture_notification_title">Karsaত নতুন নিৰ্দেশসমূহ</string>
+  <string name="new_gesture_notification_content">নতুন নিৰ্দেশসমূহৰ সৈতে Karsa কেনেকৈ দ্ৰুততাৰে ব্যৱহাৰ কৰিব পাৰি জানিবলৈ টিপক।</string>
   <string name="dump_node_tree_description">লগত ন’ড ট্ৰী প্ৰিণ্ট কৰা হৈছে।</string>
   <string name="report_gesture_description">শেহতীয়াকৈ এইসমূহ নিৰ্দেশ ব্যৱহাৰ কৰা হৈছে, অনুগ্ৰহ কৰি কোনটো নিৰ্দেশ ভুল সেই বিষয়ে অভিযোগ দিয়ক আৰু সঠিক নিৰ্দেশ কি হোৱা উচিত সেয়া আমাক জনাওক।</string>
-  <string name="update_welcome_talkback_16.1">SandFlyৰ এই আপডে’টটোৱে অধিক ভাষাত “স্ক্ৰীনখন বৰ্ণনা কৰক” সুবিধাৰ সমৰ্থন আৰু ইয়াক ব্যৱহাৰ কৰিবলৈ সহজ কৰি তোলা আন গুণগত মানৰ উন্নীতকৰণ আগবঢ়ায়।\n\nএই সালসলনিসমূহৰ বিষয়ে আপুনি পৰৱৰ্তী কেইখনমান স্ক্ৰীনত অধিক জানিবলৈ পাব।\n\nআপুনি পাছত SandFlyৰ ছেটিং &gt; SandFlyত থকা নতুন সুবিধালৈ গৈ এই তথ্য পৰ্যালোচনা কৰিব পাৰে।</string>
-  <string name="update_welcome_talkback_16.1_tts">SandFlyৰ এই আপডে’টটোৱে অধিক ভাষাত “স্ক্ৰীনখন বৰ্ণনা কৰক” সুবিধাৰ সমৰ্থন আৰু ইয়াক ব্যৱহাৰ কৰিবলৈ সহজ কৰি তোলা আন গুণগত মানৰ উন্নীতকৰণ আগবঢ়ায়।\n\nএই সালসলনিসমূহৰ বিষয়ে আপুনি পৰৱৰ্তী কেইখনমান স্ক্ৰীনত অধিক জানিবলৈ পাব।\n\nআপুনি পাছত SandFlyৰ ছেটিং আৰু তাৰ পাছত SandFlyত থকা নতুন সুবিধালৈ গৈ এই তথ্য পৰ্যালোচনা কৰিব পাৰে।</string>
+  <string name="update_welcome_talkback_16.1">Karsaৰ এই আপডে’টটোৱে অধিক ভাষাত “স্ক্ৰীনখন বৰ্ণনা কৰক” সুবিধাৰ সমৰ্থন আৰু ইয়াক ব্যৱহাৰ কৰিবলৈ সহজ কৰি তোলা আন গুণগত মানৰ উন্নীতকৰণ আগবঢ়ায়।\n\nএই সালসলনিসমূহৰ বিষয়ে আপুনি পৰৱৰ্তী কেইখনমান স্ক্ৰীনত অধিক জানিবলৈ পাব।\n\nআপুনি পাছত Karsaৰ ছেটিং &gt; Karsaত থকা নতুন সুবিধালৈ গৈ এই তথ্য পৰ্যালোচনা কৰিব পাৰে।</string>
+  <string name="update_welcome_talkback_16.1_tts">Karsaৰ এই আপডে’টটোৱে অধিক ভাষাত “স্ক্ৰীনখন বৰ্ণনা কৰক” সুবিধাৰ সমৰ্থন আৰু ইয়াক ব্যৱহাৰ কৰিবলৈ সহজ কৰি তোলা আন গুণগত মানৰ উন্নীতকৰণ আগবঢ়ায়।\n\nএই সালসলনিসমূহৰ বিষয়ে আপুনি পৰৱৰ্তী কেইখনমান স্ক্ৰীনত অধিক জানিবলৈ পাব।\n\nআপুনি পাছত Karsaৰ ছেটিং আৰু তাৰ পাছত Karsaত থকা নতুন সুবিধালৈ গৈ এই তথ্য পৰ্যালোচনা কৰিব পাৰে।</string>
   <string name="shortcut_for_dictation_title">ভইচ টাইপিঙৰ বাবে শ্বৰ্টকাট</string>
   <string name="shortcut_for_dictation_content">Gboard ব্যৱহাৰ কৰাৰ সময়ত, আপুনি এতিয়া ভইচ টাইপিং আৰম্ভ বা বন্ধ কৰিবলৈ দুটা আঙুলিৰে দুবাৰ টিপাৰ সুবিধা ব্যৱহাৰ কৰিব পাৰে।
 &lt;br&gt;
 &lt;br&gt;আপোনাৰ ওচৰত &lt;a href=\"https://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin\"&gt;Google Playৰ পৰা ডাউনল’ড কৰা Gboard&lt;/a&gt;ৰ শেহতীয়া সংস্কৰণটো থকাটো নিশ্চিত কৰক।</string>
   <string name="shortcut_for_dictation_content_without_google_play">Gboard স্ক্ৰীনখনত ওলাই থাকিলে, আপুনি এতিয়া ভইচেৰে দিয়া শ্ৰুতলিপি আৰম্ভ কৰিবলৈ দুটা আঙুলিৰে দুবাৰ টিপা আৰু তাৰ পাছত সেয়া বন্ধ কৰিবলৈ দুটা আঙুলিৰে দুবাৰ টিপাৰ সুবিধা ব্যৱহাৰ কৰিব পাৰে।</string>
   <string name="announcing_text_formatting_title">পাঠৰ ফৰ্মেটিং ঘোষণা কৰা</string>
-  <string name="announcing_text_formatting_header">SandFlyএ এতিয়া ব’ল্ড, ইটালিক আৰু পাঠৰ ৰঙৰ দৰে পাঠৰ ফৰ্মেটিঙৰ ক্ষেত্ৰত কৰা সালসলনি ঘোষণা কৰিব পাৰে। আৰম্ভ কৰিবলৈ:</string>
-  <string name="announcing_text_formatting_option1">ফৰ্মেটিং থকা বস্তুটোত ফ’কাছ কৰক, SandFlyৰ মেনুখন খোলক আৰু \"পাঠৰ ফৰ্মেট বৰ্ণনা কৰক\" বাছনি কৰক বা</string>
+  <string name="announcing_text_formatting_header">Karsaএ এতিয়া ব’ল্ড, ইটালিক আৰু পাঠৰ ৰঙৰ দৰে পাঠৰ ফৰ্মেটিঙৰ ক্ষেত্ৰত কৰা সালসলনি ঘোষণা কৰিব পাৰে। আৰম্ভ কৰিবলৈ:</string>
+  <string name="announcing_text_formatting_option1">ফৰ্মেটিং থকা বস্তুটোত ফ’কাছ কৰক, Karsaৰ মেনুখন খোলক আৰু \"পাঠৰ ফৰ্মেট বৰ্ণনা কৰক\" বাছনি কৰক বা</string>
   <string name="announcing_text_formatting_option2">পাঠৰ ফৰ্মেটিঙৰ বাবে এটা পঢ়াৰ নিয়ন্ত্ৰণ যোগ দিয়ক যিয়ে ফৰ্মেটিঙৰ ক্ষেত্ৰত কৰা সালসলনিৰ ঘোষণা অন বা অফ কৰিব।</string>
   <string name="announcing_text_formatting_middle">আপুনি এইটো ব্যৱহাৰ কৰি চাবলৈ সাজু হ’লে, এয়া হৈছে ফৰ্মেট কৰা পাঠৰ এটা উদাহৰণ:</string>
   <string name="announcing_text_formatting_tail">যদি আপুনি ফৰ্মেট কৰা পাঠ কেনেকৈ ঘোষণা কৰা হয় সেয়া সলনি কৰিব বিচাৰে, আপুনি %1$sলৈ যাব পাৰে।</string>
-  <string name="text_formatting_options_settings_path">SandFlyৰ ছেটিং &gt; শব্দৰ বাহুল্যতা &gt; পাঠ ফৰ্মেটিঙৰ বিকল্পসমূহ</string>
-  <string name="text_formatting_options_settings_path_tts">SandFlyৰ ছেটিং, তাৰ পাছত শব্দৰ বাহুল্যতা, তাৰ পাছত পাঠ ফৰ্মেটিঙৰ বিকল্পসমূহ</string>
+  <string name="text_formatting_options_settings_path">Karsaৰ ছেটিং &gt; শব্দৰ বাহুল্যতা &gt; পাঠ ফৰ্মেটিঙৰ বিকল্পসমূহ</string>
+  <string name="text_formatting_options_settings_path_tts">Karsaৰ ছেটিং, তাৰ পাছত শব্দৰ বাহুল্যতা, তাৰ পাছত পাঠ ফৰ্মেটিঙৰ বিকল্পসমূহ</string>
   <string name="announcing_text_formatiing_sample">এই পাঠটো &lt;b&gt;ব’ল্ড&lt;/b&gt;ত আছে, এটা আত্মবিশ্বাসী উচ্চ স্বৰ,
 &lt;br&gt;যদিও এইটো &lt;u&gt;আণ্ডাৰলাইন কৰা আছে&lt;/u&gt;, এটা ফুচফুচনি, কোনো সন্দেহ নাই।&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;গোলাপ ফুলবোৰ ৰঙা&lt;/span&gt;, এটা ক্লাছিক, এয়া সত্য,
@@ -901,30 +901,30 @@
 &lt;br&gt;
 &lt;br&gt;ৰঙে স্প্লেশ্ব কৰিব পাৰে, এক সজীৱ ডিছপ্লে’,
 &lt;br&gt;&lt;font color=\"#db372d\"&gt;উজ্জ্বল ৰঙা&lt;/font&gt;ৰ পৰা &lt;font color=\"#128937\"&gt;সতেজ সেউজীয়া&lt;/font&gt;লৈ এক মৃদু দোলনশীল গতি।</string>
-  <string name="update_welcome_talkback_16.2">SandFlyৰ এই আপডে’টটোৱে SandFly ব্যৱহাৰ কৰাটো সহজ কৰি তুলিবলৈ কৰা অন্য উন্নীতকৰণসমূহৰ লগতে কায়িক কীব’ৰ্ডৰ বাবে এটা নতুন \"বৰ্ধিত কীমেপ\", পাঠৰ ফৰ্মেটিং সম্পৰ্কীয় ঘোষণাৰ সমৰ্থন আৰু এটা নতুনকৈ ডিজাইন কৰা ছেটিঙৰ লে’আউট আগবঢ়ায়।\n\nআপুনি পৰৱৰ্তী কেইখনমান স্ক্ৰীনত এই সালসলনিসমূহৰ বিষয়ে অধিক জানিব।\n\nআপুনি এই তথ্যখিনি পাছত SandFlyৰ ছেটিং &gt; SandFlyত থকা নতুন সুবিধাত পৰ্যালোচনা কৰিব পাৰে।</string>
-  <string name="update_welcome_talkback_16.2_tts">SandFlyৰ এই আপডে’টটোৱে SandFly ব্যৱহাৰ কৰাটো সহজ কৰি তুলিবলৈ কৰা অন্য উন্নীতকৰণসমূহৰ লগতে কায়িক কীব’ৰ্ডৰ বাবে এটা নতুন \"বৰ্ধিত কীমেপ\", পাঠৰ ফৰ্মেটিং সম্পৰ্কীয় ঘোষণাৰ সমৰ্থন আৰু এটা নতুনকৈ ডিজাইন কৰা ছেটিঙৰ লে’আউট আগবঢ়ায়।\n\nআপুনি পৰৱৰ্তী কেইখনমান স্ক্ৰীনত এই সালসলনিসমূহৰ বিষয়ে অধিক জানিব।\n\nআপুনি এই তথ্যখিনি পাছত SandFlyৰ ছেটিং, তাৰ পাছত SandFlyত থকা নতুন সুবিধাত পৰ্যালোচনা কৰিব পাৰে।</string>
+  <string name="update_welcome_talkback_16.2">Karsaৰ এই আপডে’টটোৱে Karsa ব্যৱহাৰ কৰাটো সহজ কৰি তুলিবলৈ কৰা অন্য উন্নীতকৰণসমূহৰ লগতে কায়িক কীব’ৰ্ডৰ বাবে এটা নতুন \"বৰ্ধিত কীমেপ\", পাঠৰ ফৰ্মেটিং সম্পৰ্কীয় ঘোষণাৰ সমৰ্থন আৰু এটা নতুনকৈ ডিজাইন কৰা ছেটিঙৰ লে’আউট আগবঢ়ায়।\n\nআপুনি পৰৱৰ্তী কেইখনমান স্ক্ৰীনত এই সালসলনিসমূহৰ বিষয়ে অধিক জানিব।\n\nআপুনি এই তথ্যখিনি পাছত Karsaৰ ছেটিং &gt; Karsaত থকা নতুন সুবিধাত পৰ্যালোচনা কৰিব পাৰে।</string>
+  <string name="update_welcome_talkback_16.2_tts">Karsaৰ এই আপডে’টটোৱে Karsa ব্যৱহাৰ কৰাটো সহজ কৰি তুলিবলৈ কৰা অন্য উন্নীতকৰণসমূহৰ লগতে কায়িক কীব’ৰ্ডৰ বাবে এটা নতুন \"বৰ্ধিত কীমেপ\", পাঠৰ ফৰ্মেটিং সম্পৰ্কীয় ঘোষণাৰ সমৰ্থন আৰু এটা নতুনকৈ ডিজাইন কৰা ছেটিঙৰ লে’আউট আগবঢ়ায়।\n\nআপুনি পৰৱৰ্তী কেইখনমান স্ক্ৰীনত এই সালসলনিসমূহৰ বিষয়ে অধিক জানিব।\n\nআপুনি এই তথ্যখিনি পাছত Karsaৰ ছেটিং, তাৰ পাছত Karsaত থকা নতুন সুবিধাত পৰ্যালোচনা কৰিব পাৰে।</string>
   <string name="new_settings_layout_title">নতুন ছেটিঙৰ লে’আউট</string>
   <string name="new_settings_layout_text">সুবিধাসমূহ বিচাৰি পোৱাটো সহজ কৰি তুলিবলৈ ছেটিঙৰ গোটসমূহ আপডে’ট কৰা হৈছে। কীব’ৰ্ডৰ ছেটিঙৰ দৰে নতুন ছেটিঙৰ শিতানসমূহো উপলব্ধ।</string>
   <string name="split_tap_everywhere_title">আটাইবোৰ ঠাইতে ক্ষিপ্ৰ টাইপিং</string>
   <string name="split_tap_everywhere_text">আপুনি এতিয়া বস্তুসমূহ সক্ৰিয় কৰিবলৈ কীব’ৰ্ডৰ বাহিৰতো যিকোনো ঠাইতে ক্ষিপ্ৰ টাইপিঙৰ সুবিধা ব্যৱহাৰ কৰিব পাৰে। এইটো ব্যৱহাৰ কৰিবলৈ, এটা আঙুলিৰে স্ক্ৰীনখন অন্বেষণ কৰক, তাৰ পাছত প্ৰথম আঙুলিটোৰে হেঁচি ধৰি ৰাখিয়েই, বৰ্তমান ফ’কাছ কৰা বস্তুটো সক্ৰিয় কৰিবলৈ আন এটা আঙুলিৰে স্ক্ৰীনখনত টিপক।</string>
   <string name="keyboard_enhanced_keymap_title">কীব’ৰ্ড: বৰ্ধিত কীমেপ</string>
-  <string name="keyboard_enhanced_keymap_text">SandFlyৰ এতিয়া কায়িক কীব’ৰ্ডৰ বাবে এক \"বৰ্ধিত কীমেপ\" আছে, য’ত বিভিন্ন ধৰণৰ নতুন কামাণ্ড আৰু শ্বৰ্টকাটৰ সুবিধা আছে। এই উন্নীতকৰণটোত ৱেবত আগতকৈ ভালকৈ নেভিগে’ট কৰিবলৈ এটা \"ব্ৰাউজ ম’ড\"ৰ সুবিধা, কায়িক কীব’ৰ্ডৰ ওপৰত নিৰ্ভৰশীল SandFly ব্যৱহাৰকাৰীৰ বাবে নেভিগেশ্বন আৰু ভাব-বিনিময় সুশৃংখলিত কৰা আদি অন্তৰ্ভুক্ত। আপুনি <xliff:g id="settings_path">%1$s</xliff:g>ত \"বৰ্ধিত কীমেপ\"লৈ সলনি কৰিব পাৰে।\n\nযদি আপুনি কোনো ব্ৰেইল ডিছপ্লে’ ব্যৱহাৰ কৰে, আপুনি নিজৰ ব্ৰেইল ডিছপ্লে’ৰ পৰা পোনপটীয়াকৈ সমল লাভ কৰিবলৈ নতুন ব্ৰাউজ ম’ডৰ শ্বৰ্টকাটসমূহো ব্যৱহাৰ কৰিব পাৰে। এই সালসলনিটোৰ সৈতে খাপ খুৱাবলৈ কিছুমান ব্ৰেইল ডিছপ্লে’ৰ শ্বৰ্টকাট সলনি কৰা হৈছে। আপুনি <xliff:g id="braille_display_settings_path">%2$s</xliff:g>ত ব্ৰেইল ডিছপ্লে’ৰ আটাইবোৰ শ্বৰ্টকাটৰ এখন সূচী চাব পাৰে।</string>
-  <string name="keyboard_shortcuts_link">SandFlyৰ ছেটিং &gt; কীব’ৰ্ডৰ শ্বৰ্টকাট</string>
-  <string name="keyboard_shortcuts_link_tts">SandFlyৰ ছেটিং, তাৰ পাছত কীব’ৰ্ডৰ শ্বৰ্টকাট</string>
+  <string name="keyboard_enhanced_keymap_text">Karsaৰ এতিয়া কায়িক কীব’ৰ্ডৰ বাবে এক \"বৰ্ধিত কীমেপ\" আছে, য’ত বিভিন্ন ধৰণৰ নতুন কামাণ্ড আৰু শ্বৰ্টকাটৰ সুবিধা আছে। এই উন্নীতকৰণটোত ৱেবত আগতকৈ ভালকৈ নেভিগে’ট কৰিবলৈ এটা \"ব্ৰাউজ ম’ড\"ৰ সুবিধা, কায়িক কীব’ৰ্ডৰ ওপৰত নিৰ্ভৰশীল Karsa ব্যৱহাৰকাৰীৰ বাবে নেভিগেশ্বন আৰু ভাব-বিনিময় সুশৃংখলিত কৰা আদি অন্তৰ্ভুক্ত। আপুনি <xliff:g id="settings_path">%1$s</xliff:g>ত \"বৰ্ধিত কীমেপ\"লৈ সলনি কৰিব পাৰে।\n\nযদি আপুনি কোনো ব্ৰেইল ডিছপ্লে’ ব্যৱহাৰ কৰে, আপুনি নিজৰ ব্ৰেইল ডিছপ্লে’ৰ পৰা পোনপটীয়াকৈ সমল লাভ কৰিবলৈ নতুন ব্ৰাউজ ম’ডৰ শ্বৰ্টকাটসমূহো ব্যৱহাৰ কৰিব পাৰে। এই সালসলনিটোৰ সৈতে খাপ খুৱাবলৈ কিছুমান ব্ৰেইল ডিছপ্লে’ৰ শ্বৰ্টকাট সলনি কৰা হৈছে। আপুনি <xliff:g id="braille_display_settings_path">%2$s</xliff:g>ত ব্ৰেইল ডিছপ্লে’ৰ আটাইবোৰ শ্বৰ্টকাটৰ এখন সূচী চাব পাৰে।</string>
+  <string name="keyboard_shortcuts_link">Karsaৰ ছেটিং &gt; কীব’ৰ্ডৰ শ্বৰ্টকাট</string>
+  <string name="keyboard_shortcuts_link_tts">Karsaৰ ছেটিং, তাৰ পাছত কীব’ৰ্ডৰ শ্বৰ্টকাট</string>
   <string name="braille_display_settings_link">ব্ৰেইল ডিছপ্লে’ৰ ছেটিং</string>
   <string name="keyboard_smart_browse_mode_title">কীব’ৰ্ড: স্মাৰ্ট ব্ৰাউজ ম’ড</string>
-  <string name="keyboard_smart_browse_mode_text">SandFlyৰ স্মাৰ্ট ব্ৰাউজ ম’ডে আপুনি ৱেব ব্ৰাউজ কৰাৰ সময়ত কায়িক কীব’ৰ্ডৰ জৰিয়তে টাইপ কৰাত সহায় কৰিবলৈ এটা সম্পাদনা ক্ষেত্ৰত ব্ৰাউজ ম’ড অফ কৰে। তাৰ পাছত আপুনি ৱেবত সম্পাদনা নকৰা ক্ষেত্ৰলৈ পোনপটীয়াকৈ যাওঁতে ই সেইটো পুনৰ অন কৰে যাতে আপুনি দক্ষতাৰে ব্ৰাউজ কৰি থাকিব পাৰে। আপুনি <xliff:g id="settings_path">%1$s</xliff:g>ত \"স্মাৰ্ট ব্ৰাউজ ম’ড\" অন বা অফ কৰিব পাৰে।</string>
+  <string name="keyboard_smart_browse_mode_text">Karsaৰ স্মাৰ্ট ব্ৰাউজ ম’ডে আপুনি ৱেব ব্ৰাউজ কৰাৰ সময়ত কায়িক কীব’ৰ্ডৰ জৰিয়তে টাইপ কৰাত সহায় কৰিবলৈ এটা সম্পাদনা ক্ষেত্ৰত ব্ৰাউজ ম’ড অফ কৰে। তাৰ পাছত আপুনি ৱেবত সম্পাদনা নকৰা ক্ষেত্ৰলৈ পোনপটীয়াকৈ যাওঁতে ই সেইটো পুনৰ অন কৰে যাতে আপুনি দক্ষতাৰে ব্ৰাউজ কৰি থাকিব পাৰে। আপুনি <xliff:g id="settings_path">%1$s</xliff:g>ত \"স্মাৰ্ট ব্ৰাউজ ম’ড\" অন বা অফ কৰিব পাৰে।</string>
   <string name="keyboard_tutorial_title">কীব’ৰ্ড টিউট’ৰিয়েল</string>
-  <string name="keyboard_tutorial_text">SandFlyত এতিয়া এটা কীব’ৰ্ডৰ টিউট’ৰিয়েল অন্তৰ্ভুক্ত, যিটো কায়িক কীব’ৰ্ড ব্যৱহাৰ কৰাৰ সময়ত বৰ্ধিত কীমেপৰ বাবে কীব’ৰ্ডৰ শ্বৰ্টকাট আৰু নিৰ্দেশ সমূহৰ বিষয়ে জনাত আপোনাক সহায় কৰিবলৈ ডিজাইন কৰা হৈছে। টিউট’ৰিয়েলটো এক্সেছ কৰিবলৈ, ইয়ালৈ নেভিগে’ট কৰক: <xliff:g id="settings_path">%1$s</xliff:g>।</string>
+  <string name="keyboard_tutorial_text">Karsaত এতিয়া এটা কীব’ৰ্ডৰ টিউট’ৰিয়েল অন্তৰ্ভুক্ত, যিটো কায়িক কীব’ৰ্ড ব্যৱহাৰ কৰাৰ সময়ত বৰ্ধিত কীমেপৰ বাবে কীব’ৰ্ডৰ শ্বৰ্টকাট আৰু নিৰ্দেশ সমূহৰ বিষয়ে জনাত আপোনাক সহায় কৰিবলৈ ডিজাইন কৰা হৈছে। টিউট’ৰিয়েলটো এক্সেছ কৰিবলৈ, ইয়ালৈ নেভিগে’ট কৰক: <xliff:g id="settings_path">%1$s</xliff:g>।</string>
   <string name="tutorial_entry_point_title">টিউট’ৰিয়েল</string>
-  <string name="welcome_to_talkback_title">SandFlyলৈ স্বাগতম</string>
-  <string name="talkback_is_on">SandFly অন আছে</string>
-  <string name="talkback_turn_off_description">SandFlyএ আপোনাৰ স্ক্ৰীনত থকা সমল ডাঙৰকৈ পঢ়ি দিয়ে আৰু আপোনাৰ ডিভাইচত নেভিগেশ্বনে কিদৰে কাম কৰে সেয়া সলনি কৰে। এইটো অফ কৰিবলৈ, “SandFly অফ কৰক”ত ২ বাৰ টিপক।</string>
-  <string name="turn_off_talkback">SandFly অফ কৰক</string>
+  <string name="welcome_to_talkback_title">Karsaলৈ স্বাগতম</string>
+  <string name="talkback_is_on">Karsa অন আছে</string>
+  <string name="talkback_turn_off_description">Karsaএ আপোনাৰ স্ক্ৰীনত থকা সমল ডাঙৰকৈ পঢ়ি দিয়ে আৰু আপোনাৰ ডিভাইচত নেভিগেশ্বনে কিদৰে কাম কৰে সেয়া সলনি কৰে। এইটো অফ কৰিবলৈ, “Karsa অফ কৰক”ত ২ বাৰ টিপক।</string>
+  <string name="turn_off_talkback">Karsa অফ কৰক</string>
   <string name="tap_again_to_turn_off">অফ কৰিব কৰিবলৈ পুনৰ টিপক</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFlyএ আপোনাৰ স্ক্ৰীনত থকা সমল ডাঙৰকৈ পঢ়ি দিয়ে আৰু আপোনাৰ ডিভাইচত নেভিগেশ্বনে কিদৰে কাম কৰে সেয়া সলনি কৰে। এইটো অফ কৰিবলৈ, \"SandFly অফ কৰক\" বাছনি কৰক বা সেইটোত ২ বাৰ টিপক।</string>
-  <string name="welcome_to_talkback_text">SandFlyএ কথিত সঁহাৰি প্ৰদান কৰে যাতে আপুনি স্ক্ৰীনখনলৈ নোচোৱাকৈ আপোনাৰ ডিভাইচটো ব্যৱহাৰ কৰিব পাৰে। স্ক্ৰীনখন দেখা পোৱাত অসুবিধা পোৱা লোকৰ বাবে SandFly সহায়ক হ’ব পাৰে। \n\nযদি আপুনি আপোনাৰ ভলিউম কীসমূহ ব্যৱহাৰ কৰি SandFly ক্ষিপ্ৰতাৰে অন বা অফ কৰিব বিচাৰে, তেন্তে আপুনি SandFlyৰ ছেটিং &gt; SandFlyৰ শ্বৰ্টকাটত এটা শ্বৰ্টকাট ছেট আপ কৰিব পাৰে।\n\nSandFly অন কৰা থাকিলে, স্ক্ৰীনত ফ’কাছ কৰা বস্তুটো ডাঙৰকৈ পঢ়ি দিয়া হয়।\n\nসোঁফালে ছোৱাইপ কৰিলে পৰৱৰ্তী বস্তুটোলৈ আৰু বাওঁফালে ছোৱাইপ কৰিলে পূৰ্বৱৰ্তী বস্তুটোলৈ স্থানান্তৰ হ’ব।\n\nপৰৱৰ্তী বুটামটো বিচাৰিবলৈ এতিয়া সোঁফালে ছোৱাইপ কৰক।</string>
-  <string name="welcome_to_talkback_text_tts">SandFlyএ কথিত সঁহাৰি প্ৰদান কৰে যাতে আপুনি স্ক্ৰীনখনলৈ নোচোৱাকৈ আপোনাৰ ডিভাইচটো ব্যৱহাৰ কৰিব পাৰে। স্ক্ৰীনখন দেখা পোৱাত অসুবিধা পোৱা লোকৰ বাবে SandFly সহায়ক হ’ব পাৰে। \n\nযদি আপুনি আপোনাৰ ভলিউম কীসমূহ ব্যৱহাৰ কৰি SandFly ক্ষিপ্ৰতাৰে অন বা অফ কৰিব বিচাৰে, তেন্তে আপুনি প্ৰথমে SandFlyৰ ছেটিং তাৰ পাছত SandFlyৰ শ্বৰ্টকাটত এটা শ্বৰ্টকাট ছেট আপ কৰিব পাৰে।\n\nSandFly অন কৰা থাকিলে, স্ক্ৰীনত ফ’কাছ কৰা বস্তুটো ডাঙৰকৈ পঢ়ি দিয়া হয়।\n\nসোঁফালে ছোৱাইপ কৰিলে পৰৱৰ্তী বস্তুটোলৈ আৰু বাওঁফালে ছোৱাইপ কৰিলে পূৰ্বৱৰ্তী বস্তুটোলৈ স্থানান্তৰ হ’ব।\n\nপৰৱৰ্তী বুটামটো বিচাৰিবলৈ এতিয়া সোঁফালে ছোৱাইপ কৰক।</string>
+  <string name="talkback_turn_off_description_pointer_and_touch">Karsaএ আপোনাৰ স্ক্ৰীনত থকা সমল ডাঙৰকৈ পঢ়ি দিয়ে আৰু আপোনাৰ ডিভাইচত নেভিগেশ্বনে কিদৰে কাম কৰে সেয়া সলনি কৰে। এইটো অফ কৰিবলৈ, \"Karsa অফ কৰক\" বাছনি কৰক বা সেইটোত ২ বাৰ টিপক।</string>
+  <string name="welcome_to_talkback_text">Karsaএ কথিত সঁহাৰি প্ৰদান কৰে যাতে আপুনি স্ক্ৰীনখনলৈ নোচোৱাকৈ আপোনাৰ ডিভাইচটো ব্যৱহাৰ কৰিব পাৰে। স্ক্ৰীনখন দেখা পোৱাত অসুবিধা পোৱা লোকৰ বাবে Karsa সহায়ক হ’ব পাৰে। \n\nযদি আপুনি আপোনাৰ ভলিউম কীসমূহ ব্যৱহাৰ কৰি Karsa ক্ষিপ্ৰতাৰে অন বা অফ কৰিব বিচাৰে, তেন্তে আপুনি Karsaৰ ছেটিং &gt; Karsaৰ শ্বৰ্টকাটত এটা শ্বৰ্টকাট ছেট আপ কৰিব পাৰে।\n\nKarsa অন কৰা থাকিলে, স্ক্ৰীনত ফ’কাছ কৰা বস্তুটো ডাঙৰকৈ পঢ়ি দিয়া হয়।\n\nসোঁফালে ছোৱাইপ কৰিলে পৰৱৰ্তী বস্তুটোলৈ আৰু বাওঁফালে ছোৱাইপ কৰিলে পূৰ্বৱৰ্তী বস্তুটোলৈ স্থানান্তৰ হ’ব।\n\nপৰৱৰ্তী বুটামটো বিচাৰিবলৈ এতিয়া সোঁফালে ছোৱাইপ কৰক।</string>
+  <string name="welcome_to_talkback_text_tts">Karsaএ কথিত সঁহাৰি প্ৰদান কৰে যাতে আপুনি স্ক্ৰীনখনলৈ নোচোৱাকৈ আপোনাৰ ডিভাইচটো ব্যৱহাৰ কৰিব পাৰে। স্ক্ৰীনখন দেখা পোৱাত অসুবিধা পোৱা লোকৰ বাবে Karsa সহায়ক হ’ব পাৰে। \n\nযদি আপুনি আপোনাৰ ভলিউম কীসমূহ ব্যৱহাৰ কৰি Karsa ক্ষিপ্ৰতাৰে অন বা অফ কৰিব বিচাৰে, তেন্তে আপুনি প্ৰথমে Karsaৰ ছেটিং তাৰ পাছত Karsaৰ শ্বৰ্টকাটত এটা শ্বৰ্টকাট ছেট আপ কৰিব পাৰে।\n\nKarsa অন কৰা থাকিলে, স্ক্ৰীনত ফ’কাছ কৰা বস্তুটো ডাঙৰকৈ পঢ়ি দিয়া হয়।\n\nসোঁফালে ছোৱাইপ কৰিলে পৰৱৰ্তী বস্তুটোলৈ আৰু বাওঁফালে ছোৱাইপ কৰিলে পূৰ্বৱৰ্তী বস্তুটোলৈ স্থানান্তৰ হ’ব।\n\nপৰৱৰ্তী বুটামটো বিচাৰিবলৈ এতিয়া সোঁফালে ছোৱাইপ কৰক।</string>
   <string name="welcome_to_talkback_page_idle_announcement">পৰৱৰ্তী বুটামটো বিচাৰিবলৈ এতিয়া সোঁফালে ছোৱাইপ কৰক</string>
   <string name="explore_by_touch_title">অন্বেষণ কৰিবলৈ আপোনাৰ আঙুলিটো টানি আনি এৰক</string>
   <string name="explore_by_touch_text">আপুনি স্ক্ৰীনখনৰ ওপৰেৰে নিজৰ আঙুলি টানি আনি এৰি দি কোনো বস্তুৰ ওপৰত ফ’কাছ কৰিবও পাৰে।\n\nএতিয়া স্ক্ৰীনখন স্পৰ্শ কৰি আৰু আপুনি পৰৱৰ্তী বুটামটো বিচাৰি নোপোৱা পৰ্যন্ত একেবাৰে তলৰ বাওঁ কোণলৈ টানি আনি এইটো ব্যৱহাৰ কৰি চাওক।</string>
@@ -933,7 +933,7 @@
   <string name="scrolling_item_text">২ টা আঙুলিৰে ওপৰলৈ অথবা তললৈ ছোৱাইপ কৰি স্ক্ৰ’ল কৰি চাওক</string>
   <string name="scrolling_text_completed">বঢ়িয়া! আপুনি স্ক্ৰ’ল কৰি স্ক্ৰীনখনৰ একেবাৰে তল পাইছেহি।\n\nপৰৱৰ্তী বুটামটো বিচাৰি পাবলৈ সোঁফালে ছোৱাইপ কৰক।</string>
   <string name="system_gestures_title">ছিষ্টেম নিৰ্দেশসমূহত ১ টা আঙুলি যোগ দিয়ক</string>
-  <string name="system_gestures_text">ইয়াৰ অৰ্থ হৈছে আপুনি SandFly ব্যৱহাৰ কৰাৰ সময়ত, তলৰ পৰা ওপৰলৈ ১ টা আঙুলিৰ সলনি ২ টা আঙুলিৰে ছোৱাইপ কৰি গৃহ স্ক্ৰীনখনলৈ যাব পাৰে।\n\nএতিয়া এই নিৰ্দেশসমূহ ব্যৱহাৰ কৰি চোৱাটোৱে টিউট’ৰিয়েলটো বন্ধ কৰিব। আপুনি টিউট’ৰিয়েলটো সম্পূৰ্ণ কৰালৈ অপেক্ষা কৰিবলৈ বিচাৰিব পাৰে।</string>
+  <string name="system_gestures_text">ইয়াৰ অৰ্থ হৈছে আপুনি Karsa ব্যৱহাৰ কৰাৰ সময়ত, তলৰ পৰা ওপৰলৈ ১ টা আঙুলিৰ সলনি ২ টা আঙুলিৰে ছোৱাইপ কৰি গৃহ স্ক্ৰীনখনলৈ যাব পাৰে।\n\nএতিয়া এই নিৰ্দেশসমূহ ব্যৱহাৰ কৰি চোৱাটোৱে টিউট’ৰিয়েলটো বন্ধ কৰিব। আপুনি টিউট’ৰিয়েলটো সম্পূৰ্ণ কৰালৈ অপেক্ষা কৰিবলৈ বিচাৰিব পাৰে।</string>
   <string name="system_gestures_home_text">আপোনাৰ গৃহ স্ক্ৰীনলৈ যাবলৈ, আপোনাৰ স্ক্ৰীনখনৰ একেবাৰে তলৰ পৰা ওপৰলৈ ২ টা আঙুলিৰে ছোৱাইপ কৰক।</string>
   <string name="system_gestures_overview_screen_text">আপোনাৰ শেহতীয়া এপ্‌সমূহলৈ যাবলৈ নিজৰ স্ক্ৰীনৰ তলৰ অংশৰ পৰা ২ টা আঙুলিৰে ওপৰলৈ ছোৱাইপ কৰক আৰু ধৰি ৰাখক। তাৰ পাছত এৰি দিয়ক। এই কাৰ্যই আপোনাক ৰূপৰেখা স্ক্ৰীনখনলৈ লৈ যায়।</string>
   <string name="system_gestures_back_text">উভতি যাবলৈ বাওঁ অথবা সোঁ কাষৰ পৰা আৰম্ভ কৰক আৰু ২ টা আঙুলিৰে আপোনাৰ স্ক্ৰীনৰ মাজলৈ ছোৱাইপ কৰক।</string>
@@ -941,18 +941,18 @@
   <string name="system_gestures_open_notifications_text_for_3_button_navigation">জাননী খুলিবলৈ স্ক্ৰীনখনৰ শীৰ্ষৰ পৰা ২ টা আঙুলিৰে তললৈ ছোৱাইপ কৰক। তাৰ পাছত আপুনি ২ টা আঙুলিৰে পুনৰ ওপৰলৈ ছোপাইপ কৰি জাননী বন্ধ কৰিব পাৰে।\n\nএইটো এতিয়াই ব্যৱহাৰ কৰি চাওক।</string>
   <string name="system_gestures_accessibility_shortcut_text">আপোনাৰ সাধ্য সুবিধাৰ শ্বৰ্টকাটটো খুলিবলৈ স্ক্ৰীনখনৰ একেবাৰে তলৰ পৰা ৩ টা আঙুলিৰে ওপৰলৈ ছোৱাইপ কৰক।</string>
   <string name="adjusting_volume_title">ভলিউম মিলাওক</string>
-  <string name="adjusting_volume_head">SandFlyৰ কথনৰ ভলিউমক সাধ্য সুবিধাৰ ভলিউম বুলি কোৱা হয়। এইটো মিডিয়াৰ ভলিউমৰ পৰা পৃথকে মিলোৱা হয়।\n\nসাধ্য সুবিধাৰ ভলিউম মিলাবলৈ:</string>
+  <string name="adjusting_volume_head">Karsaৰ কথনৰ ভলিউমক সাধ্য সুবিধাৰ ভলিউম বুলি কোৱা হয়। এইটো মিডিয়াৰ ভলিউমৰ পৰা পৃথকে মিলোৱা হয়।\n\nসাধ্য সুবিধাৰ ভলিউম মিলাবলৈ:</string>
   <string name="adjusting_volume_first_instruction">স্ক্ৰীনখনত ১ টা আঙুলি কিছু সময় ৰাখক</string>
   <string name="adjusting_volume_second_instruction">কিছু সময় ৰাখোঁতে, আপোনাৰ ডিভাইচটোৰ কাষত থকা ভলিউম বঢ়োৱা অথবা কমোৱাৰ কীটো টিপক</string>
   <string name="adjusting_volume_tail">আপুনি কেইছেকেণ্ডমানৰ পাছত নতুন সাধ্য সুবিধাৰ ভলিউম শুনিব।\n\nএতিয়াই সাধ্য সুবিধাৰ ভলিউম মিলাই চাওক।</string>
   <string name="menus_title">মেনু আৰু নিয়ন্ত্ৰণসমূহ ব্যৱহাৰ কৰক</string>
-  <string name="menus_talkback_menu_text">SandFlyৰ মেনুখনত আপোনাক প্ৰায়েই প্ৰয়োজন হ’ব পৰা ছেটিং আৰু নিয়ন্ত্ৰণসমূহ থাকে।\n\nএতিয়া ৩ টা আঙুলিৰে স্ক্ৰীনখন টিপি SandFlyৰ মেনুখন খোলক।</string>
-  <string name="menus_talkback_menu_text_pre_r">SandFlyৰ মেনুখনত আপোনাক প্ৰায়েই প্ৰয়োজন হ’ব পৰা ছেটিং আৰু নিয়ন্ত্ৰণসমূহ থাকে।\n\nএতিয়া প্ৰথমে তললৈ আৰু তাৰ পাছত সোঁফালে ছোৱাইপ কৰি SandFlyৰ মেনুখন খোলক।</string>
-  <string name="menus_selector_text">এই শ্বৰ্টকাটসমূহে আপোনাক ক্ষিপ্ৰতাৰে ছেটিং সলনি কৰাত সহায় কৰিব পাৰে, যেনে আপোনাৰ নেভিগেশ্বন বৰ্ণৰ পৰা শব্দলৈ সলনি কৰা অথবা SandFly কথনৰ হাৰ সলনি কৰা।\n\nআপোনাৰ পঢ়াৰ নিয়ন্ত্ৰণ ক্ষিপ্ৰতাৰে সলনি কৰিবলৈ ৩ টা আঙুলিৰে বাওঁফালে অথবা সোঁফালে ছোৱাইপ কৰক।\n\nআপুনি পাছত SandFlyৰ ছেটিঙত SandFlyৰ মেনুখন আৰু আপোনাৰ পঢ়াৰ নিয়ন্ত্ৰণসমূহ কাষ্টমাইজ কৰিব পাৰে।</string>
-  <string name="menus_selector_text_pre_r">এই শ্বৰ্টকাটসমূহে আপোনাক ক্ষিপ্ৰতাৰে ছেটিং সলনি কৰাত সহায় কৰিব পাৰে, যেনে আপোনাৰ নেভিগেশ্বন বৰ্ণৰ পৰা শব্দলৈ সলনি কৰা অথবা SandFlyৰ কথনৰ হাৰ সলনি কৰা।\n\nআপোনাৰ পঢ়াৰ নিয়ন্ত্ৰণ ক্ষিপ্ৰতাৰে সলনি কৰিবলৈ প্ৰথমে তললৈ তাৰ পাছত পুনৰ ওপৰলৈ ছোৱাইপ কৰক।\n\nআপুনি পাছত SandFlyৰ ছেটিঙত SandFlyৰ মেনুখন আৰু আপোনাৰ পঢ়াৰ নিয়ন্ত্ৰণসমূহ কাষ্টমাইজ কৰিব পাৰে।</string>
+  <string name="menus_talkback_menu_text">Karsaৰ মেনুখনত আপোনাক প্ৰায়েই প্ৰয়োজন হ’ব পৰা ছেটিং আৰু নিয়ন্ত্ৰণসমূহ থাকে।\n\nএতিয়া ৩ টা আঙুলিৰে স্ক্ৰীনখন টিপি Karsaৰ মেনুখন খোলক।</string>
+  <string name="menus_talkback_menu_text_pre_r">Karsaৰ মেনুখনত আপোনাক প্ৰায়েই প্ৰয়োজন হ’ব পৰা ছেটিং আৰু নিয়ন্ত্ৰণসমূহ থাকে।\n\nএতিয়া প্ৰথমে তললৈ আৰু তাৰ পাছত সোঁফালে ছোৱাইপ কৰি Karsaৰ মেনুখন খোলক।</string>
+  <string name="menus_selector_text">এই শ্বৰ্টকাটসমূহে আপোনাক ক্ষিপ্ৰতাৰে ছেটিং সলনি কৰাত সহায় কৰিব পাৰে, যেনে আপোনাৰ নেভিগেশ্বন বৰ্ণৰ পৰা শব্দলৈ সলনি কৰা অথবা Karsa কথনৰ হাৰ সলনি কৰা।\n\nআপোনাৰ পঢ়াৰ নিয়ন্ত্ৰণ ক্ষিপ্ৰতাৰে সলনি কৰিবলৈ ৩ টা আঙুলিৰে বাওঁফালে অথবা সোঁফালে ছোৱাইপ কৰক।\n\nআপুনি পাছত Karsaৰ ছেটিঙত Karsaৰ মেনুখন আৰু আপোনাৰ পঢ়াৰ নিয়ন্ত্ৰণসমূহ কাষ্টমাইজ কৰিব পাৰে।</string>
+  <string name="menus_selector_text_pre_r">এই শ্বৰ্টকাটসমূহে আপোনাক ক্ষিপ্ৰতাৰে ছেটিং সলনি কৰাত সহায় কৰিব পাৰে, যেনে আপোনাৰ নেভিগেশ্বন বৰ্ণৰ পৰা শব্দলৈ সলনি কৰা অথবা Karsaৰ কথনৰ হাৰ সলনি কৰা।\n\nআপোনাৰ পঢ়াৰ নিয়ন্ত্ৰণ ক্ষিপ্ৰতাৰে সলনি কৰিবলৈ প্ৰথমে তললৈ তাৰ পাছত পুনৰ ওপৰলৈ ছোৱাইপ কৰক।\n\nআপুনি পাছত Karsaৰ ছেটিঙত Karsaৰ মেনুখন আৰু আপোনাৰ পঢ়াৰ নিয়ন্ত্ৰণসমূহ কাষ্টমাইজ কৰিব পাৰে।</string>
   <string name="all_set_title">সকলো সাজু!</string>
-  <string name="all_set_text">আপুনি SandFly ব্যৱহাৰ কৰিবলৈ সাজু।\n\nএতিয়া অন্য বিষয়বস্তুবোৰৰ বিষয়ে জানি থাকক অথবা এই তথ্যখিনি যিকোনো সময়তে SandFlyৰ ছেটিঙত পৰ্যালোচনা কৰক।</string>
-  <string name="talkback_tutorial_text">কোনো বিষয়বস্তু বাছনি কৰিবলৈ সোঁফাললৈ ছোৱাইপ কৰক। শ্ৰেষ্ঠ অভিজ্ঞতা পাবলৈ আৰম্ভ কৰাৰ পূৰ্বে SandFly অন কৰক।</string>
+  <string name="all_set_text">আপুনি Karsa ব্যৱহাৰ কৰিবলৈ সাজু।\n\nএতিয়া অন্য বিষয়বস্তুবোৰৰ বিষয়ে জানি থাকক অথবা এই তথ্যখিনি যিকোনো সময়তে Karsaৰ ছেটিঙত পৰ্যালোচনা কৰক।</string>
+  <string name="talkback_tutorial_text">কোনো বিষয়বস্তু বাছনি কৰিবলৈ সোঁফাললৈ ছোৱাইপ কৰক। শ্ৰেষ্ঠ অভিজ্ঞতা পাবলৈ আৰম্ভ কৰাৰ পূৰ্বে Karsa অন কৰক।</string>
   <string name="basic_navigation_link_text">প্ৰাথমিক নেভিগেশ্বন</string>
   <string name="basic_navigation_link_subtext">বস্তুবোৰৰ মাজত ইফাল সিফাল কৰক, স্ক্ৰ’ল কৰক, মেনু ব্যৱহাৰ কৰক আৰু বহুতো কৰক</string>
   <string name="text_editing_link_text">পাঠ সম্পাদনা</string>
@@ -962,14 +962,14 @@
   <string name="image_description_link_text">প্ৰতিচ্ছবিৰ বিৱৰণ</string>
   <string name="image_description_link_subtext">প্ৰতিচ্ছবিৰ বিৱৰণ পাবলৈ চেষ্টা কৰক</string>
   <string name="voice_commands_link_text">ভইচ কামাণ্ড</string>
-  <string name="voice_commands_link_subtext">আপোনাৰ কণ্ঠস্বৰৰ জৰিয়তে SandFly নিয়ন্ত্ৰণ কৰক</string>
+  <string name="voice_commands_link_subtext">আপোনাৰ কণ্ঠস্বৰৰ জৰিয়তে Karsa নিয়ন্ত্ৰণ কৰক</string>
   <string name="screen_search_link_text">স্ক্ৰীনত বিচাৰক</string>
   <string name="screen_search_link_subtext">স্ক্ৰীনত নিৰ্দিষ্ট বস্তু বিচাৰক</string>
   <string name="additional_tips_link_text">প্ৰতিদিনৰ কাৰ্য</string>
   <string name="additional_tips_link_subtext">কল কেনেকৈ কৰিব লাগে, বাৰ্তা কেনেকৈ পঠিয়াব লাগে আৰু আন বহুতো কাম শিকক</string>
   <string name="practice_gestures_link_text">অনুশীলনৰ নিৰ্দেশ</string>
   <string name="practice_gestures_link_subtext">বিভিন্ন নিৰ্দেশসমূহে কি কৰে জানিবলৈ সেইবোৰ ব্যৱহাৰ কৰি চাওক</string>
-  <string name="choose_tutorial_title">আপুনি SandFlyৰ সৈতে কেনেকৈ ভাব-বিনিময় কৰিব সেয়া বাছনি কৰক</string>
+  <string name="choose_tutorial_title">আপুনি Karsaৰ সৈতে কেনেকৈ ভাব-বিনিময় কৰিব সেয়া বাছনি কৰক</string>
   <string name="touch_tutorial_button">স্পৰ্শ টিউট’ৰিয়েল</string>
   <string name="keyboard_tutorial_button">কীব’ৰ্ড টিউট’ৰিয়েল</string>
   <string name="using_text_boxes_title">পাঠৰ বাকচ ব্যৱহাৰ কৰা</string>
@@ -979,23 +979,23 @@
   <string name="typing_text_title">পাঠ টাইপ কৰা</string>
   <string name="basic_typing_text_text">আপুনি কোনো পাঠ বাকচত থাকিলে আপোনাৰ স্ক্ৰীনখনৰ একেবাৰে তলত এখন কীব’ৰ্ড খোল খাব।</string>
   <string name="typing_text_text">কীব’ৰ্ডখনৰ ওপৰত আপোনাৰ আঙুলি বুলাওক। আপুনি টাইপ কৰিবলৈ বিচৰা আখৰটো শুনিলে আপোনাৰ আঙুলি উঠাওক।\n\nতলৰ পাঠ বাকচটো সক্ৰিয় কৰি চাওক আৰু আপোনাৰ নামটো টাইপ কৰক।</string>
-  <string name="typing_text_with_braille_keyboard_text">আপুনি ব্ৰেইল কীব’ৰ্ডখনৰ জৰিয়তেও টাইপ কৰিব পাৰে। এইটো SandFlyৰ ছেটিঙত পাওক।</string>
+  <string name="typing_text_with_braille_keyboard_text">আপুনি ব্ৰেইল কীব’ৰ্ডখনৰ জৰিয়তেও টাইপ কৰিব পাৰে। এইটো Karsaৰ ছেটিঙত পাওক।</string>
   <string name="other_ways_to_type_title">টাইপ কৰাৰ অন্য উপায়</string>
-  <string name="other_ways_to_type_text">SandFlyত টাইপ কৰাৰ অন্য উপায়ো আছে। উদাহৰণস্বৰূপে, কোনো আখৰ ভৰাবলৈ আপুনি দুবাৰ টিপিব পাৰে।</string>
-  <string name="basic_other_ways_to_type_text">SandFlyত টাইপ কৰাৰ অন্য উপায়ো আছে। উদাহৰণস্বৰূপে, কোনো আখৰ ভৰাবলৈ আপুনি দুবাৰ টিপিব পাৰে। আপুনি পাছত SandFlyৰ ছেটিং &gt; অন-স্ক্ৰীন কীব’ৰ্ড &gt; টাইপিঙৰ পদ্ধতিত এইটো সলনি কৰিব পাৰে।</string>
-  <string name="basic_other_ways_to_type_text_tts">SandFlyত টাইপ কৰাৰ অন্য উপায়ো আছে। উদাহৰণস্বৰূপে, কোনো আখৰ ভৰাবলৈ আপুনি দুবাৰ টিপিব পাৰে। আপুনি পাছত SandFlyৰ ছেটিং, তাৰ পাছত অন-স্ক্ৰীন কীব’ৰ্ড, তাৰ পাছত টাইপিঙৰ পদ্ধতিলৈ গৈ এইটো সলনি কৰিব পাৰে।</string>
+  <string name="other_ways_to_type_text">Karsaত টাইপ কৰাৰ অন্য উপায়ো আছে। উদাহৰণস্বৰূপে, কোনো আখৰ ভৰাবলৈ আপুনি দুবাৰ টিপিব পাৰে।</string>
+  <string name="basic_other_ways_to_type_text">Karsaত টাইপ কৰাৰ অন্য উপায়ো আছে। উদাহৰণস্বৰূপে, কোনো আখৰ ভৰাবলৈ আপুনি দুবাৰ টিপিব পাৰে। আপুনি পাছত Karsaৰ ছেটিং &gt; অন-স্ক্ৰীন কীব’ৰ্ড &gt; টাইপিঙৰ পদ্ধতিত এইটো সলনি কৰিব পাৰে।</string>
+  <string name="basic_other_ways_to_type_text_tts">Karsaত টাইপ কৰাৰ অন্য উপায়ো আছে। উদাহৰণস্বৰূপে, কোনো আখৰ ভৰাবলৈ আপুনি দুবাৰ টিপিব পাৰে। আপুনি পাছত Karsaৰ ছেটিং, তাৰ পাছত অন-স্ক্ৰীন কীব’ৰ্ড, তাৰ পাছত টাইপিঙৰ পদ্ধতিলৈ গৈ এইটো সলনি কৰিব পাৰে।</string>
   <string name="change_typing_preference_text">টাইপিঙৰ অগ্ৰাধিকাৰ সলনি কৰক</string>
   <string name="moving_cursor_title">কাৰ্ছৰ লৰচৰ কৰা</string>
   <string name="moving_cursor_text">আপুনি এটা পাঠ বাকচ সক্ৰিয় কৰাৰ সময়ত, কাৰ্ছৰডাল ওপৰলৈ অথবা তললৈ ছোৱাইপ কৰি আখৰসমূহৰ মাজত লৰচৰ কৰিব পাৰে।\n\nতলৰ পাঠ বাকচত এইটো কৰি চাওক।</string>
-  <string name="edit_box_text">SandFlyলৈ স্বাগতম</string>
+  <string name="edit_box_text">Karsaলৈ স্বাগতম</string>
   <string name="selecting_text_title">পাঠ বাছনি কৰা</string>
   <string name="selecting_text_text">কাৰ্ছৰডাল এটা পাঠ বাকচত আপুনি বাছনি কৰিব বিচৰা পাঠৰ আৰম্ভণিলৈ নিয়ক।\n\nবাছনি কৰাৰ ম’ড আৰম্ভ কৰিবলৈ ২ টা আঙুলিৰে দুবাৰ টিপক আৰু ধৰি ৰাখক। তাৰ পাছত কাৰ্ছৰডাল পাঠটোৰ শেষলৈ নিয়ক। বাছনি কৰাৰ ম’ড সমাপ্ত কৰিবলৈ পুনৰ ২ টা আঙুলিৰে দুবাৰ টিপক আৰু ধৰি ৰাখক।\n\nতলৰ পাঠ বাকচটোত থকা \"স্বাগতম\" শব্দটো বাছনি কৰিবলৈ চেষ্টা কৰক।</string>
-  <string name="selecting_text_text_pre_r">এটা পাঠ বাকচত, আপুনি বাছনি কৰিব বিচৰা পাঠৰ আৰম্ভণিলৈ কাৰ্ছৰডাল নিয়ক।\n\nSandFlyৰ মেনুখন খুলিবলৈ প্ৰথমে তললৈ আৰু তাৰ পাছত সোঁফাললৈ ছোৱাইপ কৰক। কাৰ্যসমূহত দুবাৰ টিপক আৰু তাৰ পাছত বাছনি কৰাৰ ম’ডটো আৰম্ভ কৰক। কাৰ্ছৰডাল পাঠটোৰ শেষলৈ নিয়ক।\n\nSandFlyৰ মেনুখন পুনৰ খোলক, তাৰ পাছত বাছনি কৰাৰ ম’ড সমাপ্ত কৰিবলৈ কাৰ্যসমূহত দুবাৰ টিপক।\n\nতলৰ পাঠৰ বাকচটোত থকা \"স্বাগতম\" শব্দটো বাছনি কৰিবলৈ চেষ্টা কৰক।</string>
+  <string name="selecting_text_text_pre_r">এটা পাঠ বাকচত, আপুনি বাছনি কৰিব বিচৰা পাঠৰ আৰম্ভণিলৈ কাৰ্ছৰডাল নিয়ক।\n\nKarsaৰ মেনুখন খুলিবলৈ প্ৰথমে তললৈ আৰু তাৰ পাছত সোঁফাললৈ ছোৱাইপ কৰক। কাৰ্যসমূহত দুবাৰ টিপক আৰু তাৰ পাছত বাছনি কৰাৰ ম’ডটো আৰম্ভ কৰক। কাৰ্ছৰডাল পাঠটোৰ শেষলৈ নিয়ক।\n\nKarsaৰ মেনুখন পুনৰ খোলক, তাৰ পাছত বাছনি কৰাৰ ম’ড সমাপ্ত কৰিবলৈ কাৰ্যসমূহত দুবাৰ টিপক।\n\nতলৰ পাঠৰ বাকচটোত থকা \"স্বাগতম\" শব্দটো বাছনি কৰিবলৈ চেষ্টা কৰক।</string>
   <string name="copy_cut_paste_title">প্ৰতিলিপি কৰক, কাট কৰক আৰু পে’ষ্ট কৰক</string>
   <string name="copy_text">পাঠটো বাছনি কৰাৰ পাছত, ৩ টা আঙুলিৰে দুবাৰ টিপি এইটোৰ প্ৰতিলিপি কৰক।\n\nতলৰ পাঠ বাকচটোত থকা এটা শব্দ প্ৰতিলিপি কৰিবলৈ চেষ্টা কৰক।</string>
   <string name="cut_paste_text">পাঠ কাট কৰিবলৈ ৩ টা আঙুলিৰে দুবাৰ টিপক আৰু ধৰি ৰাখক।\n\nপাঠ পে’ষ্ট কৰিবলৈ ৩ টা আঙুলিৰে তিনিবাৰ টিপক।\n\nতলৰ পাঠ বাকচটোত এটা শব্দ পে’ষ্ট কৰিবলৈ চেষ্টা কৰক।</string>
-  <string name="copy_text_pre_r">পাঠ বাছনি কৰাৰ পাছত আপুনি SandFlyৰ মেনুত সেইটোৰ প্ৰতিলিপি কৰিব পাৰে। SandFlyৰ মেনুখন খুলিবলৈ তললৈ আৰু তাৰ পাছত সোঁফাললৈ ছোৱাইপ কৰক। কাৰ্যসমূহত দুবাৰ টিপক আৰু তাৰ পাছত প্ৰতিলিপি কৰক।\n\nতলৰ পাঠ বাকচটোত এটা শব্দ প্ৰতিলিপি কৰিবলৈ চেষ্টা কৰক।</string>
-  <string name="cut_paste_text_pre_r">পাঠ কাট অথবা পে’ষ্ট কৰিবলৈ SandFlyৰ মেনু খোলক আৰু কাৰ্যসমূহত দুবাৰ টিপক।\n\nতলৰ পাঠ বাকচটোত এটা শব্দ পে’ষ্ট কৰিবলৈ চেষ্টা কৰক।</string>
+  <string name="copy_text_pre_r">পাঠ বাছনি কৰাৰ পাছত আপুনি Karsaৰ মেনুত সেইটোৰ প্ৰতিলিপি কৰিব পাৰে। Karsaৰ মেনুখন খুলিবলৈ তললৈ আৰু তাৰ পাছত সোঁফাললৈ ছোৱাইপ কৰক। কাৰ্যসমূহত দুবাৰ টিপক আৰু তাৰ পাছত প্ৰতিলিপি কৰক।\n\nতলৰ পাঠ বাকচটোত এটা শব্দ প্ৰতিলিপি কৰিবলৈ চেষ্টা কৰক।</string>
+  <string name="cut_paste_text_pre_r">পাঠ কাট অথবা পে’ষ্ট কৰিবলৈ Karsaৰ মেনু খোলক আৰু কাৰ্যসমূহত দুবাৰ টিপক।\n\nতলৰ পাঠ বাকচটোত এটা শব্দ পে’ষ্ট কৰিবলৈ চেষ্টা কৰক।</string>
   <string name="edit_box_hint_paste_text">ইয়াত পাঠ পে’ষ্ট কৰক</string>
   <string name="typo_correction_title">খচৰা শুধৰণি</string>
   <string name="typo_correction_text">আপুনি কোনো পাঠৰ বাকচৰ ভিতৰৰ বানান বা ব্যাকৰণ পৰীক্ষা কৰিবলৈ খচৰা শুধৰণিৰ সুবিধাটো ব্যৱহাৰ কৰিব পাৰে।\n\nএইটো কৰি চাবলৈ, তলত দিয়া বানান ভুল থকা পাঠৰ বাকচটোত মনোযোগ দিয়ক। আপুনি \"খচৰা শুধৰণি\"ৰ সুবিধাটো বিচাৰি নোপোৱালৈকে ৩ টা আঙুলিৰে সোঁফালে ছোৱাইপ কৰক।</string>
@@ -1038,9 +1038,9 @@
   <string name="container_item_subtext_pre_r">পৰৱৰ্তী কণ্টেইনাৰটোলৈ যাবলৈ তললৈ ছোৱাইপ কৰক</string>
   <string name="container_item_exit_subtext_pre_r">এই কণ্টেইনাৰটোৰ পৰা বাহিৰ হ’বলৈ, তললৈ ছোৱাইপ কৰক</string>
   <string name="voice_commands_title">ভইচ কামাণ্ড</string>
-  <string name="voice_commands_text">আপুনি SandFly ক্ষিপ্ৰতাৰে নিয়ন্ত্ৰণ কৰিবলৈ আপোনাৰ কণ্ঠস্বৰ ব্যৱহাৰ কৰিব পাৰে।\n\nউদাহৰণস্বৰূপে, নেভিগেশ্বন সলনি কৰিবলৈ এটা নিৰ্দেশ দিয়ক, পৰৱৰ্তী শিৰোনামটোলৈ সলনি কৰক, পাঠ প্ৰতিলিপি আৰু বহুতো কাৰ্য কৰক।\n\nএতিয়াই সেয়া কৰি চাবলৈ সোঁফাললৈ আৰু তাৰ পাছত ওপৰলৈ ছোৱাইপ কৰক।</string>
+  <string name="voice_commands_text">আপুনি Karsa ক্ষিপ্ৰতাৰে নিয়ন্ত্ৰণ কৰিবলৈ আপোনাৰ কণ্ঠস্বৰ ব্যৱহাৰ কৰিব পাৰে।\n\nউদাহৰণস্বৰূপে, নেভিগেশ্বন সলনি কৰিবলৈ এটা নিৰ্দেশ দিয়ক, পৰৱৰ্তী শিৰোনামটোলৈ সলনি কৰক, পাঠ প্ৰতিলিপি আৰু বহুতো কাৰ্য কৰক।\n\nএতিয়াই সেয়া কৰি চাবলৈ সোঁফাললৈ আৰু তাৰ পাছত ওপৰলৈ ছোৱাইপ কৰক।</string>
   <string name="using_screen_search_title">স্ক্ৰীনত সন্ধান কৰাৰ সুবিধাটো ব্যৱহাৰ কৰি</string>
-  <string name="using_screen_search_text">স্ক্ৰীনত সন্ধান কৰাৰ সুবিধাটোৱে আপোনাক স্ক্ৰীনত নিৰ্দিষ্ট সমল বিচাৰিবলৈ দিয়ে।\n\nএইটো ব্যৱহাৰ কৰি চাবলৈ, ৩ টা আঙুলিৰে টিপি SandFlyৰ মেনুখন খোলক আৰু মেনুখনত “স্ক্ৰীনত সন্ধান কৰক” বিচাৰক। স্ক্ৰীনখনত এটা শব্দৰ সৈতে জড়িত বস্তু বিচাৰিবলৈ এটা কীৱৰ্ড টাইপ কৰক, যেনে, “পৰৱতী”।\n\nপৰৱৰ্তী বুটামটো বিচাৰিবলৈ এতিয়া “পৰৱৰ্তী” বিচাৰি চাওক।</string>
+  <string name="using_screen_search_text">স্ক্ৰীনত সন্ধান কৰাৰ সুবিধাটোৱে আপোনাক স্ক্ৰীনত নিৰ্দিষ্ট সমল বিচাৰিবলৈ দিয়ে।\n\nএইটো ব্যৱহাৰ কৰি চাবলৈ, ৩ টা আঙুলিৰে টিপি Karsaৰ মেনুখন খোলক আৰু মেনুখনত “স্ক্ৰীনত সন্ধান কৰক” বিচাৰক। স্ক্ৰীনখনত এটা শব্দৰ সৈতে জড়িত বস্তু বিচাৰিবলৈ এটা কীৱৰ্ড টাইপ কৰক, যেনে, “পৰৱতী”।\n\nপৰৱৰ্তী বুটামটো বিচাৰিবলৈ এতিয়া “পৰৱৰ্তী” বিচাৰি চাওক।</string>
   <string name="screen_search_navigation_title">স্ক্ৰীনত সন্ধান কৰাৰ সুবিধাটোৰ জৰিয়তে নেভিগে’ট কৰক</string>
   <string name="screen_search_navigation_text">আপুনি এটা ফলাফল বাছনি কৰাৰ পাছত বিভিন্ন সন্ধানৰ ফলাফল ক্ষিপ্ৰভাৱে সালসলনিকৈ চাব পাৰিব।\n\nএনে কৰিবলৈ, ৩ টা আঙুলিৰে সোঁফালে বা বাওঁফালে ছোৱাইপ কৰি পঢ়াৰ নিয়ন্ত্ৰণ ব্যৱহাৰ কৰক আৰু স্ক্ৰীনত সন্ধান কৰাৰ সুবিধাটো বিচাৰক।\n\nআহক এইটো এতিয়া ব্যৱহাৰ কৰি চাওঁ। তলত ৩ টা বিন্দুৰ এখন সূচী আছে, সেইসমূহৰ আটাইবোৰতে “কাৰ্য” পাঠটো আছে। স্ক্ৰীনত সন্ধান কৰাৰ সুবিধাটো “কাৰ্য” সন্ধান কৰক, তাৰ পাছত সেইসমূহ সালসলনিকৈ চাবলৈ স্ক্ৰীনত সন্ধান কৰাৰ জৰিয়তে নেভিগে’ট কৰক।</string>
   <string name="screen_search_action_button_1_text">একশ্বন ১</string>
@@ -1061,40 +1061,40 @@
   <string name="lookout_text">Lookoutএ আপোনাৰ আশে-পাশে থকা বস্তু, প্ৰতিচ্ছবি আৰু পাঠৰ সবিশেষ লাভ কৰিবলৈ আপোনাৰ কেমেৰা ব্যৱহাৰ কৰে।  আপুনি প্ৰতীকসমূহ পঢ়িবলৈ, ইমেইল শৃংখলাবদ্ধ কৰিবলৈ আৰু আন বহুতো কাম কৰিবলৈ এইটো ব্যৱহাৰ কৰিব পাৰে।</string>
   <string name="lookout_tips">আপুনি কৰিবলৈ চেষ্টা কৰি থকা কামটোৰ ওপৰত নিৰ্ভৰ কৰি, Lookoutৰ বহুত ম’ড আছে। উদাহৰণস্বৰূপে, পাঠৰ এখন পৃষ্ঠা স্কেন কৰিবলৈ, নথিৰ ম’ডটো বাছনি কৰক।</string>
   <string name="checking_notifications_title">জাননী পৰীক্ষা কৰি থকা হৈছে</string>
-  <string name="checking_notifications_text_head">আপুনি কোনো নতুন জাননী পালে SandFlyএ ঘোষণা কৰিব।</string>
+  <string name="checking_notifications_text_head">আপুনি কোনো নতুন জাননী পালে Karsaএ ঘোষণা কৰিব।</string>
   <string name="checking_notifications_step_one">প্ৰথমে, জাননী এক্সেছ কৰিবলৈ ৪ টা আঙুলিৰে তললৈ ছোৱাইপ কৰক।</string>
   <string name="checking_notifications_step_two">তাৰ পাছত, জাননীৰ ভিতৰতে ইফাল সিফাল কৰিবলৈ বাওঁফালে বা সোঁফালে ছোৱাইপ কৰক।</string>
   <string name="checking_notifications_text_tail">আপুনি জাননী অন কৰা এপ্‌সমূহ ছেটিং &gt; জাননীত চাব পাৰে।</string>
   <string name="checking_notifications_text_tail_tts">আপুনি জাননী অন কৰা এপ্‌সমূহ প্ৰথমে ছেটিং, তাৰ পাছত জাননীলৈ গৈ চাব পাৰে।</string>
   <string name="checking_notifications_tips">জাননীৰ ইতিহাস চাবলৈ, আপোনাৰ স্ক্ৰীনৰ একেবাৰে ওপৰৰ পৰা তললৈ ২ টা আঙুলিৰে ছোৱাইপ কৰক</string>
   <string name="image_description_playground_title">প্ৰতিচ্ছবিৰ বিৱৰণ পাবলৈ চেষ্টা কৰক</string>
-  <string name="image_description_playground_content_one">আপুনি কোনো প্ৰতিচ্ছবিত ফ’কাছ হৈ থাকোঁতে, SandFlyৰ মেনুখন খোলক আৰু \"প্ৰতিচ্ছবিখনৰ বিৱৰণ দিয়ক\" বাছনি কৰক।\n\nতলত এখন ফট’ আছে। ইয়াৰ বাবে বৰ্ণনা এটা লাভ কৰিবলৈ চেষ্টা কৰক।</string>
-  <string name="image_description_playground_content_two">আপুনি SandFlyৰ ছেটিং &gt; প্ৰতিচ্ছবি আৰু স্ক্ৰীনৰ বিৱৰণত যিকোনো সময়তে প্ৰতিচ্ছবিৰ বিৱৰণৰ ছেটিং সলনি কৰিব পাৰে।</string>
-  <string name="image_description_playground_content_two_tts">আপুনি প্ৰথমে SandFlyৰ ছেটিঙলৈ গৈ তাৰ পাছত প্ৰতিচ্ছবি আৰু স্ক্ৰীনৰ বিৱৰণলৈ গৈ যিকোনো সময়তে প্ৰতিচ্ছবিৰ বিৱৰণৰ ছেটিং সলনি কৰিব পাৰে।</string>
-  <string name="image_description_sample_image_content_description">আৰ্হি প্ৰতিচ্ছবি; SandFlyৰ মেনুখন খুলিবলৈ ৩ টা আঙুলিৰে টিপক আৰু বিৱৰণটো শুনিবলৈ \"প্ৰতিচ্ছবিখনৰ বিৱৰণ দিয়ক\" বাছনি কৰক।</string>
+  <string name="image_description_playground_content_one">আপুনি কোনো প্ৰতিচ্ছবিত ফ’কাছ হৈ থাকোঁতে, Karsaৰ মেনুখন খোলক আৰু \"প্ৰতিচ্ছবিখনৰ বিৱৰণ দিয়ক\" বাছনি কৰক।\n\nতলত এখন ফট’ আছে। ইয়াৰ বাবে বৰ্ণনা এটা লাভ কৰিবলৈ চেষ্টা কৰক।</string>
+  <string name="image_description_playground_content_two">আপুনি Karsaৰ ছেটিং &gt; প্ৰতিচ্ছবি আৰু স্ক্ৰীনৰ বিৱৰণত যিকোনো সময়তে প্ৰতিচ্ছবিৰ বিৱৰণৰ ছেটিং সলনি কৰিব পাৰে।</string>
+  <string name="image_description_playground_content_two_tts">আপুনি প্ৰথমে Karsaৰ ছেটিঙলৈ গৈ তাৰ পাছত প্ৰতিচ্ছবি আৰু স্ক্ৰীনৰ বিৱৰণলৈ গৈ যিকোনো সময়তে প্ৰতিচ্ছবিৰ বিৱৰণৰ ছেটিং সলনি কৰিব পাৰে।</string>
+  <string name="image_description_sample_image_content_description">আৰ্হি প্ৰতিচ্ছবি; Karsaৰ মেনুখন খুলিবলৈ ৩ টা আঙুলিৰে টিপক আৰু বিৱৰণটো শুনিবলৈ \"প্ৰতিচ্ছবিখনৰ বিৱৰণ দিয়ক\" বাছনি কৰক।</string>
   <string name="practice_gestures_title">অনুশীলনৰ নিৰ্দেশ</string>
   <string name="practice_keyboard_gestures_title">কীব’ৰ্ডৰ শ্বৰ্টকাটৰ অনুশীলন কৰক</string>
   <string name="pref_gesture_set_key_title">নিৰ্দেশৰ ছেট</string>
-  <string name="practice_gestures_text">SandFlyৰ যিকোনো এটা নিৰ্দেশে কি কৰে সেয়া শুনিবলৈ এই স্ক্ৰীনখনত সেইটো ব্যৱহাৰ কৰি চাওক।\n\n২ টা আঙুলিৰে স্ক্ৰীনখনত টিপক। ২, ৩ অথবা ৪ টা আঙুলিৰে এবাৰ, দুবাৰ অথবা তিনিবাৰ টিপি অভ্যাস কৰি থাকক।\n\nআপুনি ২, ৩ অথবা ৪ টা আঙুলিৰে দুবাৰ টিপিব আৰু ধৰি ৰাখিবও পাৰে।</string>
-  <string name="practice_gestures_text_pre_r">SandFlyৰ যিকোনো এটা নিৰ্দেশে কি কৰে সেয়া শুনিবলৈ এই স্ক্ৰীনখনত সেইটো ব্যৱহাৰ কৰি চাওক।\n\nদুটা ছোৱাইপে এটা সমকোণ গঠন কৰা ঠাইত যিকোনো নিৰ্দেশ ব্যৱহাৰ কৰি চাওক। উদাহৰণস্বৰূপে, আপোনাৰ আঙুলিটো মাজতে নুঠোৱাকৈ তললৈ আৰু তাৰ পাছত সোঁফাললৈ ছোৱাইপ কৰক।</string>
-  <string name="practice_keyboard_gestures_text">এইটোৱে কি কৰে সেয়া শুনিবলৈ এটা ভৌতিক কীব‘ৰ্ডৰ কী বা কীৰ সংমিশ্ৰণত টিপক। বাহিৰ হ‘বলৈ Ctrl + W বা এস্কে’প টিপক।\n\nআপুনি লগতে SandFly নিৰ্দেশসমূহ ইয়াত অনুশীলন কৰিব পাৰে।</string>
+  <string name="practice_gestures_text">Karsaৰ যিকোনো এটা নিৰ্দেশে কি কৰে সেয়া শুনিবলৈ এই স্ক্ৰীনখনত সেইটো ব্যৱহাৰ কৰি চাওক।\n\n২ টা আঙুলিৰে স্ক্ৰীনখনত টিপক। ২, ৩ অথবা ৪ টা আঙুলিৰে এবাৰ, দুবাৰ অথবা তিনিবাৰ টিপি অভ্যাস কৰি থাকক।\n\nআপুনি ২, ৩ অথবা ৪ টা আঙুলিৰে দুবাৰ টিপিব আৰু ধৰি ৰাখিবও পাৰে।</string>
+  <string name="practice_gestures_text_pre_r">Karsaৰ যিকোনো এটা নিৰ্দেশে কি কৰে সেয়া শুনিবলৈ এই স্ক্ৰীনখনত সেইটো ব্যৱহাৰ কৰি চাওক।\n\nদুটা ছোৱাইপে এটা সমকোণ গঠন কৰা ঠাইত যিকোনো নিৰ্দেশ ব্যৱহাৰ কৰি চাওক। উদাহৰণস্বৰূপে, আপোনাৰ আঙুলিটো মাজতে নুঠোৱাকৈ তললৈ আৰু তাৰ পাছত সোঁফাললৈ ছোৱাইপ কৰক।</string>
+  <string name="practice_keyboard_gestures_text">এইটোৱে কি কৰে সেয়া শুনিবলৈ এটা ভৌতিক কীব‘ৰ্ডৰ কী বা কীৰ সংমিশ্ৰণত টিপক। বাহিৰ হ‘বলৈ Ctrl + W বা এস্কে’প টিপক।\n\nআপুনি লগতে Karsa নিৰ্দেশসমূহ ইয়াত অনুশীলন কৰিব পাৰে।</string>
   <string name="button_1">বুটাম ১</string>
   <string name="button_2">বুটাম ২</string>
   <string name="button_3">বুটাম ৩</string>
   <string name="button_4">বুটাম ৪</string>
   <string name="activated_view">%1$s সক্ৰিয় কৰা হ’ল</string>
-  <string name="talkback_inactive_title">SandFly অফ কৰা আছে</string>
-  <string name="talkback_inactive_warning_message">SandFly অন থকাৰ অৱস্থাত এই টিউট’ৰিয়েলটোৱে আটাইতকৈ ভালকৈ কাম কৰে। আপুনি ছেটিঙত এই সালসলনিখিনি কৰিব পাৰে।\n\nযদি আপুনি SandFly অফ থকা অৱস্থাত অব্যাহত ৰাখে, কিছুমান টিউট’ৰিয়েলে আশা কৰা ধৰণে কাম নকৰিব পাৰে।</string>
+  <string name="talkback_inactive_title">Karsa অফ কৰা আছে</string>
+  <string name="talkback_inactive_warning_message">Karsa অন থকাৰ অৱস্থাত এই টিউট’ৰিয়েলটোৱে আটাইতকৈ ভালকৈ কাম কৰে। আপুনি ছেটিঙত এই সালসলনিখিনি কৰিব পাৰে।\n\nযদি আপুনি Karsa অফ থকা অৱস্থাত অব্যাহত ৰাখে, কিছুমান টিউট’ৰিয়েলে আশা কৰা ধৰণে কাম নকৰিব পাৰে।</string>
   <string name="do_not_show_again_check_box">এইটো পুনৰ নেদেখুৱাব</string>
   <string name="talkback_inactive_warning_positive_button">তথাপি অব্যাহত ৰাখক</string>
   <string name="talkback_inactive_go_to_settings_button">ছেটিঙলৈ যাওক</string>
   <string name="talkback_inactive_stay_in_tutorial_button">টিউট’ৰিয়েলত থাকক</string>
   <string name="talkback_inactive_exit_tutorial_button">টিউট’ৰিয়েলৰ পৰা বাহিৰ হওক</string>
   <string name="talkback_inactive_not_now_button">এতিয়া নহয়</string>
-  <string name="talkback_inactive_message_practice_gestures">আঙুলিৰ স্পৰ্শৰে নিৰ্দেশসমূহ ব্যৱহাৰ কৰি চাবলৈ, প্ৰথমে SandFly অন কৰক</string>
-  <string name="talkback_inactive_message_image_description">প্ৰতিচ্ছবিৰ বিৱৰণ পাবলৈ চেষ্টা কৰাটো আৰম্ভ কৰিবলৈ, প্ৰথমে SandFly অন কৰক</string>
+  <string name="talkback_inactive_message_practice_gestures">আঙুলিৰ স্পৰ্শৰে নিৰ্দেশসমূহ ব্যৱহাৰ কৰি চাবলৈ, প্ৰথমে Karsa অন কৰক</string>
+  <string name="talkback_inactive_message_image_description">প্ৰতিচ্ছবিৰ বিৱৰণ পাবলৈ চেষ্টা কৰাটো আৰম্ভ কৰিবলৈ, প্ৰথমে Karsa অন কৰক</string>
   <string name="talkback_inactive_close_tutorial_button">টিউট’ৰিয়েল বন্ধ কৰক</string>
-  <string name="wear_training_welcome_paragraph">SandFly অন হৈ থাকিলে, স্ক্ৰীনত ফ’কাছ কৰা বস্তুটো ডাঙৰকৈ কোৱা হয়।\n\nসোঁফালে ছোৱাইপ কৰিলে পৰৱৰ্তী বস্তুটোলৈ যায়। বাওঁফালে ছোৱাইপ কৰিলে পূৰ্বৱৰ্তী বস্তুটোলৈ যায়।\n\nপৰৱৰ্তী বুটামটো বিচাৰি নোপোৱা পৰ্যন্ত এতিয়াই সোঁফালে ছোৱাইপ কৰক।</string>
+  <string name="wear_training_welcome_paragraph">Karsa অন হৈ থাকিলে, স্ক্ৰীনত ফ’কাছ কৰা বস্তুটো ডাঙৰকৈ কোৱা হয়।\n\nসোঁফালে ছোৱাইপ কৰিলে পৰৱৰ্তী বস্তুটোলৈ যায়। বাওঁফালে ছোৱাইপ কৰিলে পূৰ্বৱৰ্তী বস্তুটোলৈ যায়।\n\nপৰৱৰ্তী বুটামটো বিচাৰি নোপোৱা পৰ্যন্ত এতিয়াই সোঁফালে ছোৱাইপ কৰক।</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">%1$d টা আঙুলিৰে ওপৰলৈ বা তললৈ ছোৱাইপ কৰক।</string>
   <string name="wear_training_go_back_title">উভতি যাওক</string>
   <string name="wear_training_go_back_text" tools:ignore="PluralsCandidate">আপুনি উভতি যাব বিচাৰিলে স্ক্ৰীনখনৰ কাষৰ পৰা সোঁফালে ছোৱাইপ কৰিবলৈ %1$d টা আঙুলি ব্যৱহাৰ কৰক।</string>
@@ -1104,7 +1104,7 @@
   <string name="wear_training_volume_up_text">প্ৰথমে সোঁফালে তাৰ পাছত ওপৰলৈ ছোৱাইপ কৰক</string>
   <string name="wear_training_volume_down_title">ভলিউম কমাওক</string>
   <string name="wear_training_volume_down_text">প্ৰথমে সোঁফালে তাৰ পাছত তললৈ ছোৱাইপ কৰক</string>
-  <string name="wear_training_open_talkback_menu_title">SandFlyৰ মেনুখন খোলক</string>
+  <string name="wear_training_open_talkback_menu_title">Karsaৰ মেনুখন খোলক</string>
   <string name="wear_training_open_talkback_menu_text">আপোনাক সঘনাই প্ৰয়োজন হ’ব পৰা ছেটিং আৰু নিয়ন্ত্ৰণসমূহ খুলিবলৈ, প্ৰথমে তললৈ আৰু তাৰ পাছত সোঁফালে ছোৱাইপ কৰক</string>
   <string name="wear_training_typing_title">টাইপিং</string>
   <string name="wear_training_typing_text1">কীব’ৰ্ডৰ জৰিয়তে টাইপ কৰিবলৈ, কীব’ৰ্ডৰ ওপৰত আপোনাৰ আঙুলি পিছলাই নিয়ক। আপুনি টাইপ কৰিবলৈ বিচৰা আখৰটো শুনিলে আপোনাৰ আঙুলি উঠাওক।</string>
@@ -1113,8 +1113,8 @@
   <string name="wear_training_typing_text4">কীব’ৰ্ডখন বন্ধ কৰিবলৈ আৰু টাইপিং বাতিল কৰিবলৈ, ২ টা আঙুলিৰে আপোনাৰ স্ক্ৰীনখনৰ বাওঁফালৰ পৰা সোঁফাললৈ ছোৱাইপ কৰক।</string>
   <string name="wear_training_typing_text5">এইটো তলত কৰি চাওক।</string>
   <string name="wear_training_typing_practice_button_content_description">কীব’ৰ্ডৰ জৰিয়তে টাইপ কৰা</string>
-  <string name="wear_training_end_tutorial_title">আপুনি SandFly ব্যৱহাৰ কৰা আৰম্ভ কৰিবলৈ সাজু</string>
-  <string name="wear_new_feature_page_title">আপডে’ট কৰা SandFlyলৈ স্বাগতম</string>
+  <string name="wear_training_end_tutorial_title">আপুনি Karsa ব্যৱহাৰ কৰা আৰম্ভ কৰিবলৈ সাজু</string>
+  <string name="wear_new_feature_page_title">আপডে’ট কৰা Karsaলৈ স্বাগতম</string>
   <string name="wear_new_feature_page_content">আপুনি কিছুমান বাগ সমাধান আৰু ফ’কাছ কেনেকৈ গতি কৰে সেই বিষয়ে সালসলনি দেখা পাব</string>
   <string name="wear_new_feature_page_button_content_description">সমাপ্ত কৰক</string>
   <string name="watch_remote_intent_success_confirmation_text">আপোনাৰ ফ’নত খোলা হৈছে</string>
@@ -1199,7 +1199,7 @@
   <string name="confirm_download_all_image_captioning_message">আপুনি সমৰ্থিত এপত কোনো প্ৰতিচ্ছবি বা চিহ্নত ফ’কাছ কৰিলে চমু বিৱৰণ শুনিবলৈ পাব</string>
   <string name="confirm_download_checkbox_text">এইটো পুনৰ নেদেখুৱাব</string>
   <string name="confirm_download_positive_button_text">ডাউনল’ড কৰক</string>
-  <string name="confirm_download_negative_button_hint">SandFlyএ তথাপি প্ৰতিচ্ছবিত থকা পাঠৰ বৰ্ণনা দিব পাৰে</string>
+  <string name="confirm_download_negative_button_hint">Karsaএ তথাপি প্ৰতিচ্ছবিত থকা পাঠৰ বৰ্ণনা দিব পাৰে</string>
   <string name="downloading_icon_detection_hint">চিহ্নৰ স্বয়ংক্ৰিয় বিৱৰণ ডাউনল’ড কৰি থকা হৈছে</string>
   <string name="download_icon_detection_successful_hint">চিহ্নৰ বিৱৰণসমূহ ডাউনল’ড কৰা হৈছে</string>
   <string name="download_icon_detection_failed_hint">চিহ্নৰ স্বয়ংক্ৰিয় বিৱৰণ ডাউনল’ড কৰিব নোৱাৰি</string>
@@ -1221,14 +1221,14 @@
   <string name="delete_icon_detection_dialog_title">চিহ্নৰ স্বয়ংক্ৰিয় বিৱৰণ মচিবনে?</string>
   <string name="delete_image_description_dialog_title">প্ৰতিচ্ছবিৰ স্বয়ংক্ৰিয় বিৱৰণ মচিবনে?</string>
   <string name="delete_all_image_captioning_dialog_title">প্ৰতিচ্ছবি আৰু চিহ্নৰ স্বয়ংক্ৰিয় বিৱৰণ মচিবনে?</string>
-  <string name="delete_dialog_message">বৰ্ণনা পাছত পুনৰ লাভ কৰিবলৈ, আপুনি SandFlyৰ ছেটিঙৰ পৰা এই সুবিধাটো ডাউনল’ড কৰিব পাৰে</string>
-  <string name="delete_all_dialog_message">এইটোৱে চিহ্ন আৰু প্ৰতিচ্ছবি দুয়োটাৰ বাবেই স্বয়ংক্ৰিয় বিৱৰণ মচে।\n\nপাছত পুনৰ বিৱৰণ পাবলৈ, আপুনি SandFlyৰ ছেটিঙৰ পৰা এই সুবিধাসমূহ ডাউনল’ড কৰিব পাৰে।</string>
+  <string name="delete_dialog_message">বৰ্ণনা পাছত পুনৰ লাভ কৰিবলৈ, আপুনি Karsaৰ ছেটিঙৰ পৰা এই সুবিধাটো ডাউনল’ড কৰিব পাৰে</string>
+  <string name="delete_all_dialog_message">এইটোৱে চিহ্ন আৰু প্ৰতিচ্ছবি দুয়োটাৰ বাবেই স্বয়ংক্ৰিয় বিৱৰণ মচে।\n\nপাছত পুনৰ বিৱৰণ পাবলৈ, আপুনি Karsaৰ ছেটিঙৰ পৰা এই সুবিধাসমূহ ডাউনল’ড কৰিব পাৰে।</string>
   <string name="delete_dialog_positive_button_text">মচক</string>
   <string name="delete_dialog_negative_button_text">বাতিল কৰক</string>
   <string name="delete_icon_description_hint">চিহ্নৰ স্বয়ংক্ৰিয় বিৱৰণ মচা হৈছে</string>
   <string name="delete_image_description_hint">প্ৰতিচ্ছবিৰ স্বয়ংক্ৰিয় বিৱৰণ মচা হৈছে</string>
   <string name="delete_all_image_captioning_hint">প্ৰতিচ্ছবি আৰু চিহ্নৰ স্বয়ংক্ৰিয় বিৱৰণ মচা হৈছে</string>
-  <string name="gemini_enable_dialog_title">SandFlyত Gemini ব্যৱহাৰ কৰক</string>
+  <string name="gemini_enable_dialog_title">Karsaত Gemini ব্যৱহাৰ কৰক</string>
   <string name="gemini_disable_dialog_message">Geminiৰ জৰিয়তে স্ক্ৰীনত থকা কথাবোৰ বুজি পোৱাৰ সুবিধা</string>
   <string name="disable_gemini_dialog_subtext">Geminiৰ জৰিয়তে স্ক্ৰীনত থকা কথাবোৰ বুজি পোৱাৰ সুবিধাটো সক্ষম কৰিবলৈ অন কৰক</string>
   <string name="gemini_error_message">কিবা ভুল হৈছে। পুনৰ চেষ্টা কৰক।</string>
@@ -1288,21 +1288,21 @@
   <string name="browse_mode_off_hint">ব্ৰাউজ ম’ড অফ আছে</string>
   <string name="browse_mode_double_trigger_modifier">%1$s %1$s</string>
   <string name="title_smart_browse_mode">স্মাৰ্ট ব্ৰাউজ ম’ড</string>
-  <string name="summary_smart_browse_mode">আপুনি থকা বস্তুটোৰ আধাৰত স্বয়ংক্ৰিয়ভাৱে ব্ৰাউজ ম’ড অন বা অফ কৰে। এইটোৱে ইনপুট ফ’কাছক SandFly ফ’কাছৰ সৈতে ছিংক কৰে।</string>
+  <string name="summary_smart_browse_mode">আপুনি থকা বস্তুটোৰ আধাৰত স্বয়ংক্ৰিয়ভাৱে ব্ৰাউজ ম’ড অন বা অফ কৰে। এইটোৱে ইনপুট ফ’কাছক Karsa ফ’কাছৰ সৈতে ছিংক কৰে।</string>
   <string name="typing_echo_change_visual_feedback">কায়িক কীব’ৰ্ড প্ৰতিধ্বনি: %1$s</string>
-  <string name="talkback_turn_off_title">SandFly অফ কৰক</string>
+  <string name="talkback_turn_off_title">Karsa অফ কৰক</string>
   <string name="talkback_turn_off_button">অফ কৰক</string>
   <string name="talkback_keep_on_button">অন ৰাখক</string>
   <string name="talkback_speech_bubble_label">@string/talkback_label</string>
   <string name="close_string">বন্ধ কৰক</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="talkback_label">Karsa</string>
     <string name="title_pref_tts_engine">পাঠৰ পৰা কথনৰ ইঞ্জিন</string>
     <string name="title_pref_system_tts_settings">ছিষ্টেমৰ পাঠৰ পৰা কথনৰ ছেটিং</string>
     <string name="title_selector_switch_tts_engine">কথনৰ ইঞ্জিন</string>
     <string name="summary_selector_switch_tts_engine">ইনষ্টল কৰা কথনৰ ইঞ্জিনৰ মাজত সলনি কৰক</string>
     <string name="title_selector_voice_profile">কণ্ঠৰ প্ৰ’ফাইল</string>
     <string name="title_pref_voice_profiles">কণ্ঠৰ প্ৰ’ফাইল</string>
-    <string name="voice_profile_default">SandFly ডিফ’ল্ট</string>
+    <string name="voice_profile_default">Karsa ডিফ’ল্ট</string>
     <string name="voice_profile_in_use">ব্যৱহাৰ হৈ আছে: <xliff:g id="name" example="Reading">%1$s</xliff:g></string>
     <string name="spoken_language_unavailable_with_profile">কণ্ঠৰ প্ৰ’ফাইল ব্যৱহাৰ কৰি থকাৰ সময়ত কথিত ভাষা উপলব্ধ নহয়</string>
     <string name="speech_engine_unavailable_with_profile">কণ্ঠৰ প্ৰ’ফাইল ব্যৱহাৰ কৰি থকাৰ সময়ত কথনৰ ইঞ্জিন উপলব্ধ নহয়</string>
@@ -1335,10 +1335,10 @@
     <string name="title_pref_speech_pitch">কথনৰ পিচ</string>
     <string name="title_pref_speak_in_phrases">দীঘল পাঠ এবাৰত এটা বাক্যকৈ পঠিয়াওক</string>
     <string name="summary_pref_speak_in_phrases">Gryphonৰ দৰে বন্ধ হ’বলৈ লেহেমীয়া কথনৰ ইঞ্জিনৰ বাবে, যাতে ছোৱাইপ কৰিলে দীঘল পাঠ তৎক্ষণাৎ বন্ধ হয়। বহুতো ইঞ্জিনে পৃথকে পঠিওৱা বাক্যৰ মাজত অধিক সময় ৰয়, সেয়ে আপোনাৰ ইঞ্জিন সোনকালে বন্ধ হ’লে এইটো অফ ৰাখক।</string>
-    <string name="battery_optimization_notification_title">বেটাৰী অপ্টিমাইজেশ্বনে SandFly বন্ধ কৰিব পাৰে</string>
-    <string name="battery_optimization_notification_text">এই ফ’নটোত, স্ক্ৰীন অফ হোৱাৰ পাছত বেটাৰী সঞ্চয়কাৰীয়ে SandFly বন্ধ কৰিব পাৰে, ফলত পুনৰ আৰম্ভ নকৰালৈকে ই নীৰৱ হৈ থাকে। বেটাৰী অপ্টিমাইজেশ্বন খুলিবলৈ টিপক, আটাইবোৰ এপ বাছনি কৰক, SandFly বিচাৰি উলিয়াওক আৰু অপ্টিমাইজ নকৰিব বাছনি কৰক।</string>
+    <string name="battery_optimization_notification_title">বেটাৰী অপ্টিমাইজেশ্বনে Karsa বন্ধ কৰিব পাৰে</string>
+    <string name="battery_optimization_notification_text">এই ফ’নটোত, স্ক্ৰীন অফ হোৱাৰ পাছত বেটাৰী সঞ্চয়কাৰীয়ে Karsa বন্ধ কৰিব পাৰে, ফলত পুনৰ আৰম্ভ নকৰালৈকে ই নীৰৱ হৈ থাকে। বেটাৰী অপ্টিমাইজেশ্বন খুলিবলৈ টিপক, আটাইবোৰ এপ বাছনি কৰক, Karsa বিচাৰি উলিয়াওক আৰু অপ্টিমাইজ নকৰিব বাছনি কৰক।</string>
     <string name="title_pref_mute_speech_while_recording">ৰেকৰ্ড কৰাৰ সময়ত নীৰৱ</string>
-    <string name="summary_pref_mute_speech_while_recording">হেডফ’ন সংযোগ নোহোৱাকৈ কোনো এপে ৰেকৰ্ড কৰি থাকোঁতে, SandFlyএ কেৱল আপোনাৰ নিৰ্দেশ, কী আৰু টাইপিঙৰ উত্তৰত কথা কয়, আৰু জাননীৰ দৰে বস্তুৰ বাবে নীৰৱ হৈ থাকে, যাতে সেইবোৰ ৰেকৰ্ড নহয়।</string>
+    <string name="summary_pref_mute_speech_while_recording">হেডফ’ন সংযোগ নোহোৱাকৈ কোনো এপে ৰেকৰ্ড কৰি থাকোঁতে, Karsaএ কেৱল আপোনাৰ নিৰ্দেশ, কী আৰু টাইপিঙৰ উত্তৰত কথা কয়, আৰু জাননীৰ দৰে বস্তুৰ বাবে নীৰৱ হৈ থাকে, যাতে সেইবোৰ ৰেকৰ্ড নহয়।</string>
     <string name="title_pref_switch_languages">স্বয়ংক্ৰিয়ভাৱে ভাষা সলনি কৰক</string>
     <string name="title_pref_switch_dialects">স্বয়ংক্ৰিয়ভাৱে উপভাষা সলনি কৰক</string>
     <string name="category_collapsed">সংকুচিত কৰা আছে</string>
@@ -1349,7 +1349,7 @@
     <string name="template_battery_level_unknown">বেটাৰীৰ স্তৰ অজ্ঞাত</string>
     <string name="value_charger_connected">চাৰ্জাৰ সংযোগ কৰা আছে</string>
     <string name="title_pref_screen_announcements">স্ক্ৰীন অন আৰু অফ</string>
-    <string name="summary_pref_screen_announcements">স্ক্ৰীন অফ বা অন হ’লে, আৰু ফ’নটো আনলক কৰিলে SandFlyএ কি কয় বাছনি কৰক</string>
+    <string name="summary_pref_screen_announcements">স্ক্ৰীন অফ বা অন হ’লে, আৰু ফ’নটো আনলক কৰিলে Karsaএ কি কয় বাছনি কৰক</string>
     <string name="title_pref_screen_announcements_over_media">মিডিয়া চলি থকাৰ সময়ত কওক</string>
     <string name="title_screen_announcements_screen_off">স্ক্ৰীন অফ হ’লে</string>
     <string name="title_screen_announcements_screen_on">স্ক্ৰীন অন হ’লে</string>
@@ -1366,24 +1366,24 @@
     <string name="title_pref_navigation">নেভিগেশ্বন</string>
     <string name="title_pref_category_more">অধিক</string>
     <string name="title_pref_reserve_vibration_watch_gestures">Vibration Watchৰ বাবে নিৰ্দেশ সংৰক্ষিত কৰক</string>
-    <string name="summary_pref_reserve_vibration_watch_gestures">SandFlyএ দুটা আঙুলিৰে এবাৰ আৰু দুবাৰ টিপা নিয়ন্ত্ৰণ কৰা বন্ধ কৰে, যাতে Samsung Vibration Watchএ সেইবোৰ ব্যৱহাৰ কৰিব পাৰে। আপোনাৰ ঘড়ীৰ সাধ্য সুবিধাৰ ছেটিঙত Vibration Watch সক্ষম কৰক।</string>
+    <string name="summary_pref_reserve_vibration_watch_gestures">Karsaএ দুটা আঙুলিৰে এবাৰ আৰু দুবাৰ টিপা নিয়ন্ত্ৰণ কৰা বন্ধ কৰে, যাতে Samsung Vibration Watchএ সেইবোৰ ব্যৱহাৰ কৰিব পাৰে। আপোনাৰ ঘড়ীৰ সাধ্য সুবিধাৰ ছেটিঙত Vibration Watch সক্ষম কৰক।</string>
     <string name="title_pref_speakerphone_away_from_ear">কাণৰ পৰা আঁতৰালে স্পীকাৰ</string>
     <string name="summary_pref_speakerphone_away_from_ear">কলৰ সময়ত, আপুনি ফ’নটো কাণৰ পৰা আঁতৰালে স্পীকাৰলৈ সলনি কৰে, আৰু পুনৰ কাণত ধৰিলে ইয়েৰপিচলৈ সলনি কৰে।</string>
     <string name="summary_pref_speakerphone_needs_permission">Androidএ স্ক্ৰীন ৰীডাৰক নিদিয়া এটা অনুমতিৰ প্ৰয়োজন। এইটো দিবলৈ, adb বা Shizukuৰে এই কামাণ্ডটো চলাওক, তাৰ পাছত এই স্ক্ৰীনলৈ উভতি আহক: %1$s</string>
     <string name="action_copy_command">কামাণ্ড প্ৰতিলিপি কৰক</string>
     <string name="command_copied">কামাণ্ড প্ৰতিলিপি কৰা হ’ল</string>
     <string name="title_pref_speech_control">অন্য এপক কথা ক’বলৈ দিয়ক</string>
-    <string name="summary_pref_speech_control">আপুনি অনুমতি দিয়া এপে আপোনাৰ SandFly কণ্ঠত পাঠ ক’ব পাৰে। ডিভাইচ লক হৈ থাকোঁতে কেৱল সেই এপেহে ক’ব পাৰে যিবোৰক আপুনি লক হৈ থাকোঁতেও অনুমতি দিছে।</string>
+    <string name="summary_pref_speech_control">আপুনি অনুমতি দিয়া এপে আপোনাৰ Karsa কণ্ঠত পাঠ ক’ব পাৰে। ডিভাইচ লক হৈ থাকোঁতে কেৱল সেই এপেহে ক’ব পাৰে যিবোৰক আপুনি লক হৈ থাকোঁতেও অনুমতি দিছে।</string>
     <string name="title_pref_speech_control_sound">অন্য এপে কথা কোৱাৰ আগতে এটা ধ্বনি বজাওক</string>
     <string name="speech_control_apps_category">এপ</string>
     <string name="speech_control_no_apps">এতিয়ালৈকে কোনো এপ সংযোগ হোৱা নাই।</string>
-    <string name="speech_control_ask_title"><xliff:g id="app" example="Tasker">%1$s</xliff:g>ক SandFlyৰ জৰিয়তে কথা ক’বলৈ অনুমতি দিবনে?</string>
+    <string name="speech_control_ask_title"><xliff:g id="app" example="Tasker">%1$s</xliff:g>ক Karsaৰ জৰিয়তে কথা ক’বলৈ অনুমতি দিবনে?</string>
     <string name="speech_control_allow">অনুমতি দিয়ক</string>
     <string name="speech_control_deny">অনুমতি নিদিব</string>
-    <string name="permission_speak_label">SandFlyৰ জৰিয়তে কথা কোৱা</string>
-    <string name="permission_speak_description">এপটোক আপোনাৰ SandFly কণ্ঠত পাঠ ক’বলৈ অনুৰোধ কৰিবলৈ দিয়ে। এপটোৱে কথা কোৱাৰ আগতে SandFlyএ আপোনাৰ অনুমতি বিচাৰে।</string>
-    <string name="permission_braille_display_label">SandFlyৰ বাবে ব্ৰেইল ডিছপ্লে’ হ’বলৈ অনুৰোধ কৰা</string>
-    <string name="permission_braille_display_description">এপটোক SandFlyৰ বাবে ব্ৰেইল ডিছপ্লে’ হ’বলৈ অনুৰোধ কৰিবলৈ দিয়ে। আপুনি SandFlyত অনুমতি দিলে, ই স্ক্ৰীনৰ সকলো পঢ়িব আৰু আপোনাৰ ডিভাইচ নিয়ন্ত্ৰণ কৰিব পাৰে। SandFlyএ প্ৰথমে আপোনাৰ অনুমতি বিচাৰে।</string>
+    <string name="permission_speak_label">Karsaৰ জৰিয়তে কথা কোৱা</string>
+    <string name="permission_speak_description">এপটোক আপোনাৰ Karsa কণ্ঠত পাঠ ক’বলৈ অনুৰোধ কৰিবলৈ দিয়ে। এপটোৱে কথা কোৱাৰ আগতে Karsaএ আপোনাৰ অনুমতি বিচাৰে।</string>
+    <string name="permission_braille_display_label">Karsaৰ বাবে ব্ৰেইল ডিছপ্লে’ হ’বলৈ অনুৰোধ কৰা</string>
+    <string name="permission_braille_display_description">এপটোক Karsaৰ বাবে ব্ৰেইল ডিছপ্লে’ হ’বলৈ অনুৰোধ কৰিবলৈ দিয়ে। আপুনি Karsaত অনুমতি দিলে, ই স্ক্ৰীনৰ সকলো পঢ়িব আৰু আপোনাৰ ডিভাইচ নিয়ন্ত্ৰণ কৰিব পাৰে। Karsaএ প্ৰথমে আপোনাৰ অনুমতি বিচাৰে।</string>
     <string name="title_pref_phonetic_letters_mode">ধ্বনিগতভাৱে বৰ্ণ কওক</string>
     <string name="phonetic_letters_mode_off">অফ</string>
     <string name="phonetic_letters_mode_after_letter_delay">বৰ্ণৰ পাছত, বিলম্বৰ সৈতে, যেনে “হ, হাতী”</string>
@@ -1391,10 +1391,10 @@
     <string name="phonetic_letters_mode_instead_of_letter">বৰ্ণৰ সলনি, যেনে “হাতী”</string>
     <string name="title_pref_emoji_speech">ইম’জি</string>
     <string name="emoji_speech_engine">কথনৰ ইঞ্জিনে পঢ়ে</string>
-    <string name="emoji_speech_names">SandFlyএ পঢ়ে</string>
+    <string name="emoji_speech_names">Karsaএ পঢ়ে</string>
     <string name="emoji_speech_none">নাই</string>
     <string name="summary_selector_menu_emoji">ইম’জি কেনেকৈ পঢ়া হয় সলনি কৰক</string>
-    <string name="emoji_speech_state">ইম’জি: <xliff:g example="Read by SandFly" id="state">%1$s</xliff:g></string>
+    <string name="emoji_speech_state">ইম’জি: <xliff:g example="Read by Karsa" id="state">%1$s</xliff:g></string>
     <string name="title_pref_emoji_repeat_count">পুনৰাবৃত্তি হোৱা ইম’জি গণনা কৰক</string>
     <string name="emoji_repeat_count_off">অফ</string>
     <string name="emoji_repeat_count_2">২ বা তাতকৈ অধিক</string>
@@ -1411,7 +1411,7 @@
     <string name="pref_table_speak_row_column_numbers_summary">টেবুলৰ কোষৰ শাৰী আৰু স্তম্ভৰ নম্বৰ কয়</string>
     <string name="title_pref_speak_notifications">জাননী কওক</string>
     <string name="summary_pref_speak_notifications">নতুন জাননী অহাৰ লগে লগে ডাঙৰকৈ পঢ়ক। অন্তৰ্গামী কল সদায় পঢ়া হয়।</string>
-    <string name="title_pref_notification_list">SandFlyৰ জাননীৰ সূচী ব্যৱহাৰ কৰক</string>
+    <string name="title_pref_notification_list">Karsaৰ জাননীৰ সূচী ব্যৱহাৰ কৰক</string>
     <string name="title_pref_notification_parts">জাননীৰ সবিশেষ</string>
     <string name="notification_part_title">শিৰোনাম</string>
     <string name="notification_part_text">পাঠ</string>
@@ -1438,7 +1438,7 @@
     </plurals>
     <string name="edge_gestures_title">কাষ</string>
     <string name="title_pref_audio_output_device">অডিঅ’ আউটপুট ডিভাইচ</string>
-    <string name="dialog_title_audio_output_device">SandFlyৰ ধ্বনি ক’ত বজাব বাছনি কৰক</string>
+    <string name="dialog_title_audio_output_device">Karsaৰ ধ্বনি ক’ত বজাব বাছনি কৰক</string>
     <string name="value_audio_output_device_default">ছিষ্টেম ডিফ’ল্ট</string>
     <string name="value_audio_output_device_speaker">ফ’নৰ স্পীকাৰ</string>
     <string name="value_audio_output_device_bluetooth_or_wired">সংযুক্ত ব্লুটুথ বা তাঁৰযুক্ত ডিভাইচ</string>
@@ -1451,9 +1451,9 @@
     <string name="title_pref_speaker_devices">এই ডিভাইচবোৰৰ সৈতে ফ’নৰ স্পীকাৰ</string>
     <string name="summary_pref_speaker_devices_none">নাই</string>
     <string name="summary_pref_speaker_devices_no_devices">এতিয়ালৈকে কোনো ব্লুটুথ বা তাঁৰযুক্ত ডিভাইচ সংযোগ কৰা নাই</string>
-    <string name="pref_reduce_window_delay_summary">এনিমেশ্বন অফ থাকিলে SandFlyএ নতুন স্ক্ৰীন দ্ৰুতভাৱে পঢ়ে। এইটোৱে গোটেই ফ’নৰ বাবে এনিমেশ্বন অফ কৰে।</string>
+    <string name="pref_reduce_window_delay_summary">এনিমেশ্বন অফ থাকিলে Karsaএ নতুন স্ক্ৰীন দ্ৰুতভাৱে পঢ়ে। এইটোৱে গোটেই ফ’নৰ বাবে এনিমেশ্বন অফ কৰে।</string>
     <string name="dialog_message_detailed_ai_description">বাছনি কৰা প্ৰতিচ্ছবিসমূহ বিৱৰণৰ বাবে Googleৰ Gemini APIলৈ পঠিওৱা হয়। ডিভাইচত থকা AI অন থাকিলে, সেইবোৰৰ বিৱৰণ ইয়াৰ সলনি এই ফ’নতে প্ৰস্তুত কৰা হয় আৰু পঠিওৱা নহয়।\n\nবিনামূলীয়া API কীৰ সৈতে, Googleএ পোৱা তথ্য ৰাখিব পাৰে, নিজৰ প্ৰডাক্ট উন্নত কৰিবলৈ ব্যৱহাৰ কৰিব পাৰে, আৰু মানুহৰ দ্বাৰা পৰ্যালোচনা কৰাব পাৰে। Generative AI পৰীক্ষামূলক, সেয়ে ই ভুল কৰিব। <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> প্ৰযোজ্য।</string>
-    <string name="dialog_message_detailed_ai_promotion">সবিশেষ প্ৰতিচ্ছবিৰ বিৱৰণ Generative AIৰ দ্বাৰা চালিত। বাছনি কৰা প্ৰতিচ্ছবিসমূহ বিৱৰণৰ বাবে Googleৰ Gemini APIলৈ পঠিওৱা হয়। ডিভাইচত থকা AI অন থাকিলে, সেইবোৰৰ বিৱৰণ ইয়াৰ সলনি এই ফ’নতে প্ৰস্তুত কৰা হয় আৰু পঠিওৱা নহয়।\n\nবিনামূলীয়া API কীৰ সৈতে, Googleএ পোৱা তথ্য ৰাখিব পাৰে, নিজৰ প্ৰডাক্ট উন্নত কৰিবলৈ ব্যৱহাৰ কৰিব পাৰে, আৰু মানুহৰ দ্বাৰা পৰ্যালোচনা কৰাব পাৰে। Generative AI পৰীক্ষামূলক, সেয়ে ই ভুল কৰিব। আপুনি যিকোনো সময়তে SandFlyৰ ছেটিঙত সবিশেষ প্ৰতিচ্ছবিৰ বিৱৰণ অফ কৰিব পাৰে।\n\n<xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> প্ৰযোজ্য।</string>
+    <string name="dialog_message_detailed_ai_promotion">সবিশেষ প্ৰতিচ্ছবিৰ বিৱৰণ Generative AIৰ দ্বাৰা চালিত। বাছনি কৰা প্ৰতিচ্ছবিসমূহ বিৱৰণৰ বাবে Googleৰ Gemini APIলৈ পঠিওৱা হয়। ডিভাইচত থকা AI অন থাকিলে, সেইবোৰৰ বিৱৰণ ইয়াৰ সলনি এই ফ’নতে প্ৰস্তুত কৰা হয় আৰু পঠিওৱা নহয়।\n\nবিনামূলীয়া API কীৰ সৈতে, Googleএ পোৱা তথ্য ৰাখিব পাৰে, নিজৰ প্ৰডাক্ট উন্নত কৰিবলৈ ব্যৱহাৰ কৰিব পাৰে, আৰু মানুহৰ দ্বাৰা পৰ্যালোচনা কৰাব পাৰে। Generative AI পৰীক্ষামূলক, সেয়ে ই ভুল কৰিব। আপুনি যিকোনো সময়তে Karsaৰ ছেটিঙত সবিশেষ প্ৰতিচ্ছবিৰ বিৱৰণ অফ কৰিব পাৰে।\n\n<xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> প্ৰযোজ্য।</string>
     <string name="dialog_message_screen_overview_promotion">স্ক্ৰীনখনৰ এটা স্ক্ৰীনশ্বট বিৱৰণৰ বাবে Googleৰ Gemini APIলৈ পঠিওৱা হয়, যাৰ বাবে কেইছেকেণ্ডমান সময় লাগে। ডিভাইচত থকা AI অন থাকিলে, ইয়াৰ বিৱৰণ ইয়াৰ সলনি এই ফ’নতে প্ৰস্তুত কৰা হয় আৰু পঠিওৱা নহয়।\n\nবিনামূলীয়া API কীৰ সৈতে, Googleএ পোৱা তথ্য ৰাখিব পাৰে, নিজৰ প্ৰডাক্ট উন্নত কৰিবলৈ ব্যৱহাৰ কৰিব পাৰে, আৰু মানুহৰ দ্বাৰা পৰ্যালোচনা কৰাব পাৰে। Generative AI পৰীক্ষামূলক, সেয়ে ই ভুল কৰিব। <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> প্ৰযোজ্য।</string>
     <string name="shortcut_title_open_app">এপ খোলক</string>
     <string name="shortcut_open_app"><xliff:g id="app_name" example="Gmail">%1$s</xliff:g> খোলক</string>
@@ -1489,7 +1489,7 @@
     <string name="value_rotor_step_45">৪৫ ডিগ্ৰী</string>
     <string name="value_rotor_step_60">৬০ ডিগ্ৰী</string>
     <string name="title_pref_low_latency_audio">কম বিলম্বতাৰ অডিঅ’</string>
-    <string name="summary_pref_low_latency_audio">SandFlyৰ ধ্বনি আৰু কথন ফ’নটোৰ আটাইতকৈ দ্ৰুত অডিঅ’ পথেৰে বজাওক, যাতে সেইবোৰ সোনকালে শুনা যায়। কথন বা ধ্বনি ভাঙি গ’লে বা ভুল শুনা গ’লে এইটো অফ কৰক।</string>
+    <string name="summary_pref_low_latency_audio">Karsaৰ ধ্বনি আৰু কথন ফ’নটোৰ আটাইতকৈ দ্ৰুত অডিঅ’ পথেৰে বজাওক, যাতে সেইবোৰ সোনকালে শুনা যায়। কথন বা ধ্বনি ভাঙি গ’লে বা ভুল শুনা গ’লে এইটো অফ কৰক।</string>
     <string name="value_focus_delay_150ms_default">০.১৫ ছেকেণ্ড (ডিফ’ল্ট)</string>
     <string name="value_focus_delay_300ms">০.৩ ছেকেণ্ড</string>
     <string name="title_pref_lift_to_activate">সক্ৰিয় কৰিবলৈ আঙুলি উঠাওক</string>
@@ -1501,12 +1501,12 @@
     <string name="title_pref_wrap_around">ঘূৰি আৰম্ভলৈ যাওক</string>
     <string name="summary_pref_wrap_around">শেষৰ বস্তুটোৰ পিছলৈ ছোৱাইপ কৰিলে প্ৰথমটোলৈ যায়, আৰু প্ৰথমটোৰ আগলৈ ছোৱাইপ কৰিলে শেষৰটোলৈ যায়। অফ থাকিলে, ইয়াৰ সলনি শেষত এটা ধ্বনি বাজে।</string>
     <string name="title_pref_fix_stuck_touch_exploration">আবদ্ধ স্পৰ্শৰ অন্বেষণ ঠিক কৰক</string>
-    <string name="summary_pref_fix_stuck_touch_exploration_no_dump">DUMP অনুমতি নহ’লে, SandFlyএ কেৱল স্পৰ্শৰ অন্বেষণ আবদ্ধ হৈ থাকিব পাৰে বুলি ক’ব পাৰে। ইয়াক ঠিক কৰিবলৈ দিবলৈ, চলাওক: adb shell pm grant <xliff:g id="package" example="fyi.quin.backtalk">%1$s</xliff:g> android.permission.DUMP</string>
+    <string name="summary_pref_fix_stuck_touch_exploration_no_dump">DUMP অনুমতি নহ’লে, Karsaএ কেৱল স্পৰ্শৰ অন্বেষণ আবদ্ধ হৈ থাকিব পাৰে বুলি ক’ব পাৰে। ইয়াক ঠিক কৰিবলৈ দিবলৈ, চলাওক: adb shell pm grant <xliff:g id="package" example="fyi.quin.backtalk">%1$s</xliff:g> android.permission.DUMP</string>
     <string name="stuck_touch_exploration_fixing">স্পৰ্শৰ অন্বেষণ ঠিক কৰি থকা হৈছে</string>
     <string name="stuck_touch_exploration_fixed">স্পৰ্শৰ অন্বেষণ ঠিক কৰা হ’ল</string>
     <string name="stuck_touch_exploration_not_fixed">স্পৰ্শৰ অন্বেষণ এতিয়াও আবদ্ধ হৈ আছে। ঠিক কৰিবলৈ ফ’নটো ৰিষ্টাৰ্ট কৰক।</string>
     <string name="stuck_touch_exploration_restart">স্পৰ্শৰ অন্বেষণ আবদ্ধ হৈ থাকিব পাৰে। ঠিক কৰিবলৈ ফ’নটো ৰিষ্টাৰ্ট কৰক।</string>
-    <string name="stuck_touch_exploration_grant_dump">স্পৰ্শৰ অন্বেষণ আবদ্ধ হৈ থাকিব পাৰে। ঠিক কৰিবলৈ ফ’নটো ৰিষ্টাৰ্ট কৰক, অথবা SandFlyএ ঠিক কৰিব পৰাকৈ ADBৰে ইয়াক DUMP অনুমতি দিয়ক।</string>
+    <string name="stuck_touch_exploration_grant_dump">স্পৰ্শৰ অন্বেষণ আবদ্ধ হৈ থাকিব পাৰে। ঠিক কৰিবলৈ ফ’নটো ৰিষ্টাৰ্ট কৰক, অথবা Karsaএ ঠিক কৰিব পৰাকৈ ADBৰে ইয়াক DUMP অনুমতি দিয়ক।</string>
     <string name="title_pref_window_names">ৱিণ্ড’ৰ নাম</string>
     <string name="window_names_always">সদায়</string>
     <string name="window_names_until_first_item">সদায়, প্ৰথম বস্তুৱে বাধা দিয়ে</string>
@@ -1543,7 +1543,7 @@
     <string name="template_list_position"><xliff:g id="count" example="3">%2$d</xliff:g>ৰ ভিতৰত <xliff:g id="position" example="2">%1$d</xliff:g> নম্বৰ স্থান</string>
     <string name="template_item_details_order_picked_up"><xliff:g id="detail" example="Name">%1$s</xliff:g> তুলি লোৱা হ’ল। <xliff:g id="position" example="Position 1 of 3">%2$s</xliff:g></string>
     <string name="template_item_details_order_dropped"><xliff:g id="detail" example="Name">%1$s</xliff:g> এৰি দিয়া হ’ল। <xliff:g id="position" example="Position 2 of 3">%2$s</xliff:g></string>
-    <string name="item_details_order_footer">SandFlyএ এটা বস্তুৰ সবিশেষ এই ক্ৰমত কয়। সলনি কৰিবলৈ, এটা সবিশেষ স্পৰ্শ কৰি ধৰি ৰাখক, তাৰ পাছত ওপৰলৈ বা তললৈ টানি নিয়ক। SandFly অন থাকিলে, দুবাৰ টিপি ধৰি ৰাখক, তাৰ পাছত টানি নিয়ক। আপুনি “ওপৰলৈ নিয়ক” আৰু “তললৈ নিয়ক” কাৰ্যও ব্যৱহাৰ কৰিব পাৰে।</string>
+    <string name="item_details_order_footer">Karsaএ এটা বস্তুৰ সবিশেষ এই ক্ৰমত কয়। সলনি কৰিবলৈ, এটা সবিশেষ স্পৰ্শ কৰি ধৰি ৰাখক, তাৰ পাছত ওপৰলৈ বা তললৈ টানি নিয়ক। Karsa অন থাকিলে, দুবাৰ টিপি ধৰি ৰাখক, তাৰ পাছত টানি নিয়ক। আপুনি “ওপৰলৈ নিয়ক” আৰু “তললৈ নিয়ক” কাৰ্যও ব্যৱহাৰ কৰিব পাৰে।</string>
     <string name="title_pref_speak_items_before_scroll">বস্তুবোৰ স্ক্ৰ’ল হৈ দৃশ্যমান হোৱাৰ আগতে কওক</string>
     <string name="gemini_error_api_key">Geminiএ API কীটো গ্ৰহণ নকৰিলে। “এআই সেৱা”ৰ ছেটিঙত কীটো পৰীক্ষা কৰক।</string>
     <string name="gemini_error_quota">আপোনাৰ Gemini API কীৰ ব্যৱহাৰৰ সীমা পাৰ হৈছে। পিছত পুনৰ চেষ্টা কৰক।</string>
@@ -1567,11 +1567,11 @@
         <item>@string/speech_stream_call</item>
     </string-array>
     <string name="title_pref_play_installer">Google Play ৰ পৰা ইনষ্টল কৰা যেন লাগে</string>
-    <string name="summary_pref_play_installer">আন এপক জনায় যে SandFly Google Playৰ পৰা ইনষ্টল কৰা হৈছে। কিছুমান এপে, যেনে কিছুমান বেংকিং এপে, আন যিকোনো ঠাইৰ পৰা ইনষ্টল কৰা সাধ্য সুবিধা সেৱা অফ কৰি দিয়ে। Shizuku লাগে, আৰু SandFly ক’ৰ পৰা আহিছে সেই বিষয়ে এপক কি কোৱা হয় কেৱল সেইটোহে সলনি কৰে।</string>
-    <string name="summary_pref_play_installer_pending">অন, কিন্তু Google Play এতিয়াও ইনষ্টলাৰ হিচাপে ৰেকৰ্ড কৰা হোৱা নাই। SandFly এ ইয়াক ছেট কৰে যেতিয়া Shizuku উপলব্ধ হয়।</string>
+    <string name="summary_pref_play_installer">আন এপক জনায় যে Karsa Google Playৰ পৰা ইনষ্টল কৰা হৈছে। কিছুমান এপে, যেনে কিছুমান বেংকিং এপে, আন যিকোনো ঠাইৰ পৰা ইনষ্টল কৰা সাধ্য সুবিধা সেৱা অফ কৰি দিয়ে। Shizuku লাগে, আৰু Karsa ক’ৰ পৰা আহিছে সেই বিষয়ে এপক কি কোৱা হয় কেৱল সেইটোহে সলনি কৰে।</string>
+    <string name="summary_pref_play_installer_pending">অন, কিন্তু Google Play এতিয়াও ইনষ্টলাৰ হিচাপে ৰেকৰ্ড কৰা হোৱা নাই। Karsa এ ইয়াক ছেট কৰে যেতিয়া Shizuku উপলব্ধ হয়।</string>
     <string name="notification_list_show_all">সকলো দেখুৱাওক</string>
     <string name="notification_list_show_less">কম দেখুৱাওক</string>
-    <string name="title_pref_quick_settings">SandFly ৰ দ্ৰুত ছেটিংছ ব্যৱহাৰ কৰক</string>
+    <string name="title_pref_quick_settings">Karsa ৰ দ্ৰুত ছেটিংছ ব্যৱহাৰ কৰক</string>
     <string name="title_pref_quick_settings_items">দ্ৰুত ছেটিংছ পেনেল</string>
     <string name="quick_settings_title">ক্ষিপ্ৰ ছেটিং</string>
     <string name="quick_settings_wifi">ৱাই-ফাই</string>
@@ -1674,7 +1674,7 @@
     <string name="handwriting_download_failed">হাতৰ আখৰ চিনাক্তকৰণ ডাউনলোড কৰিব পৰা নগ’ল। ইণ্টাৰনেট সংযোগ পৰীক্ষা কৰক।</string>
     <string name="handwriting_unsupported_language">এই ভাষাত হাতৰ আখৰ চিনাক্তকৰণ উপলব্ধ নহয়</string>
     <string name="title_pref_handwriting_keyboard">হাতৰ আখৰৰ কিবৰ্ড</string>
-    <string name="summary_pref_handwriting_keyboard">Android ৰ কিবৰ্ড ছেটিংছত SandFly হস্তলিপি অন কৰক</string>
+    <string name="summary_pref_handwriting_keyboard">Android ৰ কিবৰ্ড ছেটিংছত Karsa হস্তলিপি অন কৰক</string>
     <string name="title_pref_handwriting_wait">লিখাৰ পিছত অপেক্ষা কৰক</string>
     <string name="value_handwriting_wait_200">০.২ ছেকেণ্ড</string>
     <string name="value_handwriting_wait_300">০.৩ ছেকেণ্ড</string>
@@ -1683,7 +1683,7 @@
     <string name="value_handwriting_wait_600">০.৬ ছেকেণ্ড</string>
     <string name="value_handwriting_wait_800">০.৮ ছেকেণ্ড</string>
     <string name="value_handwriting_wait_1000">১ ছেকেণ্ড</string>
-    <string name="handwriting_keyboard_name">SandFly হাতৰ আখৰ</string>
+    <string name="handwriting_keyboard_name">Karsa হাতৰ আখৰ</string>
     <string name="handwriting_space">স্পেচ</string>
     <string name="handwriting_new_line">নতুন শাৰী</string>
     <string name="handwriting_tutorial_intro">হাতৰ আখৰৰ কিবৰ্ডৰ টিউটোৰিয়েল। স্ক্ৰীনৰ যিকোনো ঠাইত এটা আঙুলিৰে লিখক। আপুনি ক্ষন্তেক ৰ’লে আপুনি লিখা আখৰ টাইপ হয়। টিউটোৰিয়েলটো শেষ কৰিবলৈ তিনিটা আঙুলিৰে তললৈ ছোৱাইপ কৰক।</string>
@@ -1772,7 +1772,7 @@
     <string name="settings_export_done">ছেটিংছ ৰপ্তানি কৰা হৈছে। API কি’সমূহ অন্তৰ্ভুক্ত কৰা হোৱা নাই</string>
     <string name="settings_export_failed">ছেটিংছ ৰপ্তানি কৰিব পৰা নগ’ল</string>
     <string name="settings_import_done">ছেটিংছ আমদানি কৰা হৈছে</string>
-    <string name="settings_import_failed">এই ফাইলটো SandFly বা Backtalkৰ ছেটিঙৰ ফাইল নহয়, বা পঢ়িব পৰা নগ’ল</string>
+    <string name="settings_import_failed">এই ফাইলটো Karsa বা Backtalkৰ ছেটিঙৰ ফাইল নহয়, বা পঢ়িব পৰা নগ’ল</string>
     <string name="arrow_key_nav_assign_instruction">এটা কী বা একেলগে দুটা কী টিপক, মডিফায়াৰ কীৰ সৈতে বা নোহোৱাকৈ। মচিবলৈ Backspace, ডিফ’ল্টলৈ ৰিছেট কৰিবলৈ Ctrl + Backspace, ছেভ কৰিবলৈ Enter, বা বাতিল কৰিবলৈ Escape টিপক।</string>
     <string name="arrow_key_nav_off">এৰ’ কী নেভিগেশ্বন অফ</string>
     <string name="arrow_key_nav_on">এৰ’ কী নেভিগেশ্বন অন</string>
@@ -1798,13 +1798,13 @@
     <string name="sound_mode_needs_access">নিস্তব্ধ অন বা অফ কৰিবলৈ “অসুবিধা নিদিব”ৰ এক্সেছৰ অনুমতি দিয়ক।</string>
     <string name="title_pref_dictation_auto_stop">নীৰৱতাৰ পাছত স্বয়ংক্ৰিয়ভাৱে বন্ধ</string>
     <string name="dictation_ai_same">“এআই সেৱা”ৰ দৰে একে</string>
-    <string name="navigation_settings_link">SandFlyৰ ছেটিং &gt; নেভিগেশ্বন</string>
-    <string name="navigation_settings_link_tts">SandFlyৰ ছেটিং, তাৰ পাছত নেভিগেশ্বন</string>
+    <string name="navigation_settings_link">Karsaৰ ছেটিং &gt; নেভিগেশ্বন</string>
+    <string name="navigation_settings_link_tts">Karsaৰ ছেটিং, তাৰ পাছত নেভিগেশ্বন</string>
     <string name="shortcut_reserved_for_vibration_watch">“আঙুলিৰ স্পৰ্শৰে নিৰ্দেশসমূহ”ত Vibration Watchৰ বাবে সংৰক্ষিত</string>
-    <string name="speech_control_ask_text">ই আপোনাৰ SandFly কণ্ঠত পাঠ ক’ব পাৰে। আপুনি ইয়াক “ছেটিং”, “কথন”, “অন্য এপক কথা ক’বলৈ দিয়ক”ত সলনি কৰিব পাৰে।</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly অন হৈ আছে। অফ কৰিবলৈ স্ক্ৰীনত ২ টা আঙুলিৰে ৫ ছেকেণ্ডৰ বাবে হেঁচি ৰাখক। এই বাৰ্তাটো দেখুওৱা বন্ধ কৰিবলৈ, SandFlyৰ ছেটিং &gt; পজ আৰু অফ কৰা &gt; “SandFly অফ কৰাৰ নিৰ্দেশনা দেখুৱাওক” অফ কৰক।</string>
-    <string name="tutorial_link">SandFlyৰ ছেটিং &gt; সহায় আৰু প্ৰতিক্ৰিয়া &gt; SandFlyৰ টিউট’ৰিয়েল</string>
-    <string name="tutorial_link_tts">SandFlyৰ ছেটিং, তাৰ পাছত সহায় আৰু প্ৰতিক্ৰিয়া, তাৰ পাছত SandFlyৰ টিউট’ৰিয়েল</string>
+    <string name="speech_control_ask_text">ই আপোনাৰ Karsa কণ্ঠত পাঠ ক’ব পাৰে। আপুনি ইয়াক “ছেটিং”, “কথন”, “অন্য এপক কথা ক’বলৈ দিয়ক”ত সলনি কৰিব পাৰে।</string>
+    <string name="talkback_exit_watermark_text_no_menu_gesture">Karsa অন হৈ আছে। অফ কৰিবলৈ স্ক্ৰীনত ২ টা আঙুলিৰে ৫ ছেকেণ্ডৰ বাবে হেঁচি ৰাখক। এই বাৰ্তাটো দেখুওৱা বন্ধ কৰিবলৈ, Karsaৰ ছেটিং &gt; পজ আৰু অফ কৰা &gt; “Karsa অফ কৰাৰ নিৰ্দেশনা দেখুৱাওক” অফ কৰক।</string>
+    <string name="tutorial_link">Karsaৰ ছেটিং &gt; সহায় আৰু প্ৰতিক্ৰিয়া &gt; Karsaৰ টিউট’ৰিয়েল</string>
+    <string name="tutorial_link_tts">Karsaৰ ছেটিং, তাৰ পাছত সহায় আৰু প্ৰতিক্ৰিয়া, তাৰ পাছত Karsaৰ টিউট’ৰিয়েল</string>
   <string name="shortcut_add_to_clipboard">ক্লিপব’ৰ্ডত যোগ কৰক</string>
   <string name="title_clipboard_history">ক্লিপব’ৰ্ডৰ ইতিহাস</string>
   <string name="clipboard_history_empty">একো প্ৰতিলিপি কৰা হোৱা নাই</string>
@@ -1831,10 +1831,10 @@
   <string name="keycombo_delete_keymap_title"><xliff:g id="keymap_name" example="Custom">%1$s</xliff:g> মচিবনে?</string>
   <string name="keycombo_delete_keymap_button">মচক</string>
   <string name="keycombo_assign_dialog_custom_keymap_instruction">নতুন শ্বৰ্টকাটটোৰ কীসমূহ টিপক।</string>
-    <string name="title_pref_sandfly_wallpaper">SandFlyক ৱালপেপাৰ হিচাপে ব্যৱহাৰ কৰক</string>
-    <string name="summary_pref_sandfly_wallpaper_set">SandFly ৱালপেপাৰ হিচাপে ছেট কৰা আছে</string>
+    <string name="title_pref_karsa_wallpaper">Karsaক ৱালপেপাৰ হিচাপে ব্যৱহাৰ কৰক</string>
+    <string name="summary_pref_karsa_wallpaper_set">Karsa ৱালপেপাৰ হিচাপে ছেট কৰা আছে</string>
     <string name="title_pref_wallpaper_image">ৱালপেপাৰৰ প্ৰতিচ্ছবি</string>
-    <string name="sandfly_wallpaper_description">বেটাৰী সঞ্চয়কাৰীয়ে নেপথ্যৰ এপ্ বন্ধ কৰা ফ’নত SandFly চলি থকাকৈ ৰাখে।</string>
+    <string name="karsa_wallpaper_description">বেটাৰী সঞ্চয়কাৰীয়ে নেপথ্যৰ এপ্ বন্ধ কৰা ফ’নত Karsa চলি থকাকৈ ৰাখে।</string>
     <string name="wallpaper_image_set">ৱালপেপাৰৰ প্ৰতিচ্ছবি ছেট কৰা হ’ল</string>
     <string name="wallpaper_image_failed">এই প্ৰতিচ্ছবিটো ব্যৱহাৰ কৰিব নোৱাৰি</string>
     <string name="title_pref_swipe_hold_time">ছোৱাইপৰ পাছত ধৰি ৰখাৰ সময়</string>
@@ -1941,10 +1941,10 @@
     <string name="title_pref_announce_full_charge">সম্পূৰ্ণ চাৰ্জ হ’লে কওক</string>
     <string name="battery_fully_charged">বেটাৰী সম্পূৰ্ণ চাৰ্জ হ’ল</string>
     <string name="speech_control_locked_app">ডিভাইচ লক হৈ থাকোঁতে <xliff:g id="app" example="Tasker">%1$s</xliff:g></string>
-    <string name="speech_control_ask_locked_title">ডিভাইচ লক হৈ থাকোঁতে <xliff:g id="app" example="Tasker">%1$s</xliff:g>ক SandFlyৰ জৰিয়তে কথা ক’বলৈ অনুমতি দিবনে?</string>
-    <string name="speech_control_ask_locked_text">ই ডিভাইচ লক হৈ থাকোঁতে আপোনাৰ SandFly কণ্ঠত পাঠ ক’ব পাৰে। অনুমতি দিবলৈ ডিভাইচ আনলক হৈ থাকিব লাগিব। আপুনি ইয়াক “ছেটিং”, “কথন”, “অন্য এপক কথা ক’বলৈ দিয়ক”ত সলনি কৰিব পাৰে।</string>
-    <string name="permission_speak_when_locked_label">ডিভাইচ লক হৈ থাকোঁতে SandFlyৰ জৰিয়তে কথা কোৱা</string>
-    <string name="permission_speak_when_locked_description">এপটোক ডিভাইচ লক হৈ থাকোঁতে আপোনাৰ SandFly কণ্ঠত পাঠ ক’বলৈ অনুৰোধ কৰিবলৈ দিয়ে। ই ক’ব পৰাৰ আগতে SandFlyয়ে আপোনাক পৃথকে সোধে।</string>
+    <string name="speech_control_ask_locked_title">ডিভাইচ লক হৈ থাকোঁতে <xliff:g id="app" example="Tasker">%1$s</xliff:g>ক Karsaৰ জৰিয়তে কথা ক’বলৈ অনুমতি দিবনে?</string>
+    <string name="speech_control_ask_locked_text">ই ডিভাইচ লক হৈ থাকোঁতে আপোনাৰ Karsa কণ্ঠত পাঠ ক’ব পাৰে। অনুমতি দিবলৈ ডিভাইচ আনলক হৈ থাকিব লাগিব। আপুনি ইয়াক “ছেটিং”, “কথন”, “অন্য এপক কথা ক’বলৈ দিয়ক”ত সলনি কৰিব পাৰে।</string>
+    <string name="permission_speak_when_locked_label">ডিভাইচ লক হৈ থাকোঁতে Karsaৰ জৰিয়তে কথা কোৱা</string>
+    <string name="permission_speak_when_locked_description">এপটোক ডিভাইচ লক হৈ থাকোঁতে আপোনাৰ Karsa কণ্ঠত পাঠ ক’বলৈ অনুৰোধ কৰিবলৈ দিয়ে। ই ক’ব পৰাৰ আগতে Karsaয়ে আপোনাক পৃথকে সোধে।</string>
     <string name="title_pref_category_back_tap">ডিভাইচৰ পিছফালে টিপা</string>
     <string name="title_pref_keep_speech_off_casts">কাষ্ট কৰোঁতে কথন ফোনতে ৰাখক</string>
     <string name="title_pref_app_shortcuts">এপৰ শ্বৰ্টকাট</string>
@@ -2008,7 +2008,7 @@
     <string name="pref_speak_grid_positions_title">গ্ৰিড আৰু টেবুলৰ তথ্য কওক</string>
     <string name="pref_speak_role_without_pause_title">বস্তুৰ প্ৰকাৰ বিৰতি নোহোৱাকৈ কওক</string>
     <string name="title_pref_speak_actions_available">কাৰ্য উপলব্ধ কওক</string>
-    <string name="title_pref_overview">SandFlyৰ ৰূপৰেখা ব্যৱহাৰ কৰক</string>
+    <string name="title_pref_overview">Karsaৰ ৰূপৰেখা ব্যৱহাৰ কৰক</string>
     <string name="title_pref_overview_newest_last">শেহতীয়া এপ্‌ তলত</string>
     <string name="title_pref_overview_columns">স্তম্ভ</string>
     <string name="overview_title">ৰূপৰেখা</string>
@@ -2079,7 +2079,7 @@
     <string name="title_pref_phonetic_letters_review">পুনৰীক্ষণৰ সময়ত আখৰ ধ্বনি অনুসৰি কওক</string>
     <string name="title_pref_phonetic_letters_typing">টাইপ কৰাৰ সময়ত আখৰ ধ্বনি অনুসৰি কওক</string>
     <string name="overview_shizuku_not_running">Shizuku চলি থকা নাই</string>
-    <string name="overview_shizuku_not_allowed">Shizukuএ SandFly ক অনুমতি নিদিয়ে</string>
+    <string name="overview_shizuku_not_allowed">Shizukuএ Karsa ক অনুমতি নিদিয়ে</string>
     <string name="overview_no_older_app">পুৰণি এপ নাই</string>
     <string name="overview_no_newer_app">নতুন এপ নাই</string>
     <string name="stream_volume_needs_access">এই ভলিউম সলনি কৰিবলৈ অসুবিধা নিদিব এক্সেছৰ অনুমতি দিয়ক।</string>
@@ -2119,6 +2119,11 @@
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">তলৰ সোঁফালৰ চুক দুবাৰ টিপি ধৰি ৰাখক</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">তলৰ সোঁফালৰ চুক তিনিবাৰ টিপি ধৰি ৰাখক</string>
     <string name="title_pref_swipe_start_time">আঙুলিৰ স্পৰ্শৰে নিৰ্দেশ আৰম্ভ হোৱাৰ সময়</string>
+    <string name="title_pref_swipe_distance">ছোৱাইপৰ দূৰত্ব</string>
+    <string name="value_swipe_distance_very_short">অতি চুটি (0.5 ছে.মি.)</string>
+    <string name="value_swipe_distance_short_default">চুটি (0.7 ছে.মি., ডিফ\'ল্ট)</string>
+    <string name="value_swipe_distance_standard">মানক (1.0 ছে.মি.)</string>
+    <string name="value_swipe_distance_long">দীঘল (1.3 ছে.মি.)</string>
     <string name="title_pref_swipes_before_lift">আঙুলি তুলিবৰ আগতে ছোৱাইপ চিনাক্ত কৰক</string>
     <string name="summary_pref_swipes_before_lift">আগপিছ আৰু কোণৰ নিৰ্দেশ অফ কৰে।</string>
     <string name="title_pref_corner_size_mm">চুকৰ আকাৰ</string>
@@ -2145,7 +2150,7 @@
     <item>@string/text_entity_phone</item>
     <item>@string/text_entity_code</item>
   </string-array>
-    <string name="value_keep_models_until_stopped">SandFly বন্ধ নোহোৱালৈকে</string>
+    <string name="value_keep_models_until_stopped">Karsa বন্ধ নোহোৱালৈকে</string>
     <string name="title_pref_model_download_server">মডেল ডাউনলোড ছাৰ্ভাৰ</string>
     <string name="title_pref_settings_profiles">ছেটিং প্ৰ’ফাইল</string>
     <string name="title_pref_new_settings_profile">নতুন ছেটিং প্ৰ’ফাইল</string>
@@ -2225,8 +2230,8 @@
     <string name="screen_on_low_battery_20" formatted="false">20%ৰ তলত</string>
     <string name="screen_on_low_battery_30" formatted="false">30%ৰ তলত</string>
     <string name="screen_on_low_battery_50" formatted="false">50%ৰ তলত</string>
-    <string name="permission_direct_touch_label">SandFlyয়ে এপটোক ক’ত প্ৰত্যক্ষ স্পৰ্শ দিয়ে বাছনি কৰা</string>
-    <string name="permission_direct_touch_description">এপটো সন্মুখত থকাৰ সময়ত ইয়াৰ স্ক্ৰীনৰ অংশৰ বাবে SandFly প্ৰত্যক্ষ স্পৰ্শ অন বা অফ কৰিবলৈ দিয়ে। আপুনি SandFlyৰ ছেটিঙত এপটোৰ বাবে প্ৰত্যক্ষ স্পৰ্শ অফ কৰিব পাৰে।</string>
+    <string name="permission_direct_touch_label">Karsaয়ে এপটোক ক’ত প্ৰত্যক্ষ স্পৰ্শ দিয়ে বাছনি কৰা</string>
+    <string name="permission_direct_touch_description">এপটো সন্মুখত থকাৰ সময়ত ইয়াৰ স্ক্ৰীনৰ অংশৰ বাবে Karsa প্ৰত্যক্ষ স্পৰ্শ অন বা অফ কৰিবলৈ দিয়ে। আপুনি Karsaৰ ছেটিঙত এপটোৰ বাবে প্ৰত্যক্ষ স্পৰ্শ অফ কৰিব পাৰে।</string>
     <string name="punctuation_none">একো নাই</string>
     <string name="title_pref_punctuation_none_keep_meaning">অৰ্থ সলনি কৰা চিহ্ন কওক</string>
     <string name="title_pref_version_history">সংস্কৰণৰ ইতিহাস</string>
@@ -2711,13 +2716,13 @@
     <string name="title_pref_wrap_around_reading_controls">পঢ়াৰ নিয়ন্ত্ৰণত ঘূৰি আৰম্ভলৈ যাওক</string>
     <string name="title_pref_leave_system_bars">স্থিতি বাৰ আৰু নেভিগেশ্বন বাৰৰ পৰা অন্য ৱিণ্ড’লৈ যাওক</string>
     <string name="title_pref_volume_change_silent_while_speaking">কথা কোৱাৰ সময়ত নিঃশব্দে কথনৰ ভলিউম সলনি কৰক</string>
-    <string name="title_pref_volume_keys_take_all">SandFlyয়ে প্ৰতিবাৰ ভলিউম কী টিপা নিয়ন্ত্ৰণ কৰে</string>
+    <string name="title_pref_volume_keys_take_all">Karsaয়ে প্ৰতিবাৰ ভলিউম কী টিপা নিয়ন্ত্ৰণ কৰে</string>
     <string name="title_pref_volume_keys_hide_panel">ভলিউম পেনেল লুকুৱাওক</string>
     <string name="title_pref_volume_keys_screen_off">স্ক্ৰীন অফ থকাৰ সময়ত ভলিউম কীৰ শ্বৰ্টকাট</string>
     <string name="title_pref_volume_up_press">ভলিউম বঢ়োৱা কী টিপা</string>
     <string name="title_pref_volume_down_press">ভলিউম কমোৱা কী টিপা</string>
-    <string name="title_pref_sandfly_keyboard_double_press">দুবাৰ টিপাৰ বৰ্ণ</string>
-    <string name="title_pref_sandfly_keyboard_double_space_period">দুবাৰ স্পেচ টিপিলে ফুলষ্টপ টাইপ হয়</string>
+    <string name="title_pref_karsa_keyboard_double_press">দুবাৰ টিপাৰ বৰ্ণ</string>
+    <string name="title_pref_karsa_keyboard_double_space_period">দুবাৰ স্পেচ টিপিলে ফুলষ্টপ টাইপ হয়</string>
     <string name="double_press_add">এটা কী যোগ দিয়ক</string>
     <string name="double_press_item"><xliff:g id="key" example="g">%1$s</xliff:g>: <xliff:g id="characters" example="ğ">%2$s</xliff:g></string>
     <string name="double_press_key">কী</string>
@@ -2773,7 +2778,7 @@
     <string name="keycombo_menu_toggle_key_practice">কীব’ৰ্ডৰ অনুশীলন অন অথবা অফ কৰক</string>
     <string name="key_practice_on">কীব’ৰ্ডৰ অনুশীলন অন আছে</string>
     <string name="key_practice_off">কীব’ৰ্ডৰ অনুশীলন অফ আছে</string>
-    <string name="key_practice_sandfly_key">SandFly কী</string>
+    <string name="key_practice_karsa_key">Karsa কী</string>
     <string name="key_practice_title">কীব’ৰ্ডৰ অনুশীলন</string>
     <string name="key_practice_summary">টিপা প্ৰতিটো কী আৰু তাৰ কামাণ্ড চলোৱাৰ সলনি কয়। উভতি যাওক বা এস্কে’প টিপিলে এইটো অফ হয়।</string>
     <string name="keycombo_menu_touch_hold_focus">ফ’কাছ কৰা বস্তুটোত স্পৰ্শ ধৰি ৰাখক</string>
@@ -2782,12 +2787,12 @@
     <string name="touch_hold_unavailable">উপলব্ধ নহয়</string>
     <string name="touch_hold_no_focus">কোনো বস্তুত ফ’কাছ নাই</string>
     <string name="title_pref_speak_password_characters">পাছৱৰ্ডৰ বৰ্ণ কওক</string>
-    <string name="summary_pref_speak_password_characters">SandFly কীব’ৰ্ডৰ সৈতে, পাছৱৰ্ডৰ ফিল্ডত টাইপ কৰা, মচা আৰু কাৰ্ছৰে পাৰ হোৱা বৰ্ণসমূহ কয়</string>
+    <string name="summary_pref_speak_password_characters">Karsa কীব’ৰ্ডৰ সৈতে, পাছৱৰ্ডৰ ফিল্ডত টাইপ কৰা, মচা আৰু কাৰ্ছৰে পাৰ হোৱা বৰ্ণসমূহ কয়</string>
     <string name="shortcut_spell_password_field">পাছৱৰ্ডৰ ফিল্ডৰ বানান কওক</string>
-    <string name="sandfly_keyboard_password_character"><xliff:g id="position" example="2">%1$d</xliff:g> <xliff:g id="character" example="capital B">%2$s</xliff:g></string>
-    <string name="sandfly_keyboard_not_password_field">পাছৱৰ্ডৰ ফিল্ড নহয়</string>
-    <string name="sandfly_keyboard_password_not_available">পাছৱৰ্ডৰ ফিল্ডৰ পাঠ উপলব্ধ নহয়</string>
-    <string name="sandfly_keyboard_password_not_read">পাছৱৰ্ডৰ ফিল্ডত পঢ়া নহয়</string>
+    <string name="karsa_keyboard_password_character"><xliff:g id="position" example="2">%1$d</xliff:g> <xliff:g id="character" example="capital B">%2$s</xliff:g></string>
+    <string name="karsa_keyboard_not_password_field">পাছৱৰ্ডৰ ফিল্ড নহয়</string>
+    <string name="karsa_keyboard_password_not_available">পাছৱৰ্ডৰ ফিল্ডৰ পাঠ উপলব্ধ নহয়</string>
+    <string name="karsa_keyboard_password_not_read">পাছৱৰ্ডৰ ফিল্ডত পঢ়া নহয়</string>
     <string name="title_pref_voice_profile_play_sample">নমুনা প্লে’ কৰক</string>
     <string name="voice_profile_sample_text">এইটো এই কণ্ঠৰ প্ৰ’ফাইলৰ এটা নমুনা।</string>
     <string name="voice_profile_sample_failed">নমুনা প্লে’ কৰা নহ’ল</string>
@@ -2817,8 +2822,8 @@
     <string name="shortcut_title_app_tiles">এপৰ টাইল</string>
     <string name="shortcut_title_system_tiles">চিস্টেমৰ টাইল</string>
     <string name="app_shortcut_needs_shizuku">এপৰ শ্বৰ্টকাটৰ বাবে adb বা ৱায়াৰলেছ ডিবাগিঙৰ জৰিয়তে আৰম্ভ কৰা Shizuku লাগে</string>
-    <string name="deprecated_api_title"><xliff:g id="app" example="Example Game">%1$s</xliff:g>-এ অপ্ৰচলিত SandFly API নাম ব্যৱহাৰ কৰে</string>
-    <string name="deprecated_api_replace"><xliff:g id="deprecated_name" example="fyi.quin.backtalk.action.SPEAK">%1$s</xliff:g>-ৰ সলনি <xliff:g id="name" example="io.github.aaron_gh.sandfly.action.SPEAK">%2$s</xliff:g> ব্যৱহাৰ কৰক।</string>
+    <string name="deprecated_api_title"><xliff:g id="app" example="Example Game">%1$s</xliff:g>-এ অপ্ৰচলিত Karsa API নাম ব্যৱহাৰ কৰে</string>
+    <string name="deprecated_api_replace"><xliff:g id="deprecated_name" example="fyi.quin.backtalk.action.SPEAK">%1$s</xliff:g>-ৰ সলনি <xliff:g id="name" example="io.github.starkrush123.karsa.action.SPEAK">%2$s</xliff:g> ব্যৱহাৰ কৰক।</string>
   <string name="value_focus_delay_500ms">০.৫ ছেকেণ্ড</string>
   <string name="value_focus_delay_750ms">০.৭৫ ছেকেণ্ড</string>
   <string name="value_focus_delay_1000ms">১ ছেকেণ্ড</string>
@@ -2834,25 +2839,25 @@
     <string name="speak_position_text_paragraph">বৰ্ণ <xliff:g id="character" example="120">%1$d</xliff:g>, মুঠ <xliff:g id="length" example="800">%2$d</xliff:g>, পেৰাগ্ৰাফ <xliff:g id="paragraph" example="2">%3$d</xliff:g>, মুঠ <xliff:g id="paragraphs" example="5">%4$d</xliff:g>, <xliff:g id="percent" example="15">%5$d</xliff:g>%%</string>
     <string name="speak_position_scroll">স্ক্ৰ’ল অৱস্থান <xliff:g id="percent" example="40">%1$d</xliff:g>%%</string>
     <string name="shortcut_new_line">নতুন শাৰী</string>
-    <string name="title_pref_sandfly_keyboard_autocorrect">স্বয়ংক্ৰিয় সংশোধন</string>
-    <string name="title_pref_sandfly_keyboard_suggestions">শব্দৰ পৰামৰ্শ</string>
-    <string name="title_pref_sandfly_keyboard_suggestion_pause">পৰামৰ্শ কওক</string>
-    <string name="value_sandfly_keyboard_suggestion_pause_off">অফ</string>
-    <string name="value_sandfly_keyboard_suggestion_pause_immediately">তৎক্ষণাৎ</string>
-    <string name="title_pref_sandfly_keyboard_enter_types_suggestion">Enter-এ কোৱা পৰামৰ্শ টাইপ কৰে</string>
-    <string name="sandfly_keyboard_pending_correction"><xliff:g id="word" example="receive">%1$s</xliff:g>, সংশোধন</string>
-    <string name="title_pref_sandfly_keyboard_word_language">শব্দ তালিকাৰ ভাষা</string>
+    <string name="title_pref_karsa_keyboard_autocorrect">স্বয়ংক্ৰিয় সংশোধন</string>
+    <string name="title_pref_karsa_keyboard_suggestions">শব্দৰ পৰামৰ্শ</string>
+    <string name="title_pref_karsa_keyboard_suggestion_pause">পৰামৰ্শ কওক</string>
+    <string name="value_karsa_keyboard_suggestion_pause_off">অফ</string>
+    <string name="value_karsa_keyboard_suggestion_pause_immediately">তৎক্ষণাৎ</string>
+    <string name="title_pref_karsa_keyboard_enter_types_suggestion">Enter-এ কোৱা পৰামৰ্শ টাইপ কৰে</string>
+    <string name="karsa_keyboard_pending_correction"><xliff:g id="word" example="receive">%1$s</xliff:g>, সংশোধন</string>
+    <string name="title_pref_karsa_keyboard_word_language">শব্দ তালিকাৰ ভাষা</string>
     <string name="value_word_language_system">ছিষ্টেমৰ ভাষা</string>
-    <string name="title_pref_sandfly_keyboard_delete_learned_words">শিকা শব্দ মচক</string>
-    <string name="sandfly_keyboard_learned_words_deleted">শিকা শব্দ মচা হ’ল</string>
+    <string name="title_pref_karsa_keyboard_delete_learned_words">শিকা শব্দ মচক</string>
+    <string name="karsa_keyboard_learned_words_deleted">শিকা শব্দ মচা হ’ল</string>
     <string name="shortcut_next_word_suggestion">পৰৱৰ্তী শব্দৰ পৰামৰ্শ</string>
     <string name="shortcut_previous_word_suggestion">পূৰ্বৱৰ্তী শব্দৰ পৰামৰ্শ</string>
     <string name="shortcut_type_word_suggestion">শব্দৰ পৰামৰ্শ টাইপ কৰক</string>
-    <string name="sandfly_keyboard_no_suggestions">কোনো পৰামৰ্শ নাই</string>
-    <string name="sandfly_keyboard_suggestions_off">শব্দৰ পৰামৰ্শ অফ</string>
-    <string name="sandfly_keyboard_no_word_list">এই ভাষাৰ বাবে কোনো শব্দ তালিকা নাই</string>
-    <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, সংশোধন কৰা হ’ল</string>
-    <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, সংশোধন আনডু কৰা হ’ল</string>
+    <string name="karsa_keyboard_no_suggestions">কোনো পৰামৰ্শ নাই</string>
+    <string name="karsa_keyboard_suggestions_off">শব্দৰ পৰামৰ্শ অফ</string>
+    <string name="karsa_keyboard_no_word_list">এই ভাষাৰ বাবে কোনো শব্দ তালিকা নাই</string>
+    <string name="karsa_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, সংশোধন কৰা হ’ল</string>
+    <string name="karsa_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, সংশোধন আনডু কৰা হ’ল</string>
     <string name="word_suggestions_hint">বাছনি কৰিবলৈ ওপৰলৈ বা তললৈ ছোৱাইপ কৰক, তাৰ পিছত টাইপ কৰিবলৈ দুবাৰ টেপ কৰক</string>
     <string name="title_pref_cyrillic_text_recognition">ছিৰিলিক পাঠ চিনাক্তকৰণ</string>
     <string name="cyrillic_text_model_missing"><xliff:g id="language" example="Russian">%1$s</xliff:g>ৰ বাবে কোনো পাঠ চিনাক্তকৰণৰ মডেল নাই। প্ৰতিচ্ছবি আৰু স্ক্ৰীনৰ বিৱৰণ, ছিৰিলিক পাঠ চিনাক্তকৰণত ডাউনল’ড কৰক।</string>

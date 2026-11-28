@@ -67,8 +67,8 @@ import com.google.android.accessibility.utils.preference.BasePreferencesActivity
 
 /**
  * Teaches gestures: the user picks a group, and for each gesture the trainer explains how to make
- * it, takes [TRIES] tries, says after each whether SandFly recognized it, and then shows what the
- * fingers did against the limits SandFly allows, with what to change and settings that can help.
+ * it, takes [TRIES] tries, says after each whether Karsa recognized it, and then shows what the
+ * fingers did against the limits Karsa allows, with what to change and settings that can help.
  *
  * While tries are taken, every touch on the screen is a try, and the gestures made do nothing else.
  */
@@ -484,7 +484,7 @@ class GestureTrainerActivity : AppCompatActivity() {
     takingTries = true
     newTry()
     // Spoken by moving focus to it, not by speech of its own: the Start button just left the
-    // screen, and the focus SandFly moves then would cut such speech short.
+    // screen, and the focus Karsa moves then would cut such speech short.
     showTop(instructions)
     // At once, so that a try started right away is seen whole. The double tap on Start is no try:
     // touches that began before now are left out.
@@ -797,7 +797,7 @@ class GestureTrainerActivity : AppCompatActivity() {
     )
 
   /**
-   * Says whether SandFly handles two-finger swipes, which the scrub needs: while it doesn't, they
+   * Says whether Karsa handles two-finger swipes, which the scrub needs: while it doesn't, they
    * scroll the app and a scrub mostly does too. Offers the setting that turns them on.
    */
   private fun addTwoFingerSwipesState() {
@@ -1411,7 +1411,7 @@ class GestureTrainerActivity : AppCompatActivity() {
       then?.let { handler.postDelayed(it, NO_SPEECH_DELAY_MS) }
       return
     }
-    // Forced, as speech the user asks for is: SandFly drops other speech while audio plays.
+    // Forced, as speech the user asks for is: Karsa drops other speech while audio plays.
     val options =
       SpeechController.SpeakOptions.create()
         .setQueueMode(SpeechController.QUEUE_MODE_INTERRUPT)
@@ -1456,13 +1456,13 @@ class GestureTrainerActivity : AppCompatActivity() {
         LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
     }
 
-  /** Scrolls to the top and puts SandFly's focus on [view], which SandFly then reads. */
+  /** Scrolls to the top and puts Karsa's focus on [view], which Karsa then reads. */
   private fun showTop(view: View) {
     scroll.scrollTo(0, 0)
     view.post { focus(view) }
   }
 
-  // The trainer moves focus as a screen reader does: it is part of SandFly.
+  // The trainer moves focus as a screen reader does: it is part of Karsa.
   @SuppressLint("AccessibilityFocus")
   private fun focus(view: View) {
     view.performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)

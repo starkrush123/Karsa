@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Мөрийн төгсгөлийг хянах</string>
     <string name="keycombo_menu_review_click">Хянах курсорын байрлалд товших</string>
     <string name="keycombo_menu_review_long_click">Хянах курсорын байрлалд удаан дарах</string>
-    <string name="keycombo_menu_review_move_to_focus">Хянах курсорыг SandFly-н фокус руу зөөх</string>
-    <string name="keycombo_menu_focus_review_cursor">SandFly-н фокусыг хянах курсор руу зөөх</string>
+    <string name="keycombo_menu_review_move_to_focus">Хянах курсорыг Karsa-н фокус руу зөөх</string>
+    <string name="keycombo_menu_focus_review_cursor">Karsa-н фокусыг хянах курсор руу зөөх</string>
     <string name="keycombo_menu_review_cursor_on">Хянах курсорыг асаах</string>
     <string name="keycombo_menu_review_cursor_off">Хянах курсорыг унтраах</string>
     <string name="keycombo_menu_recognize_screen_text">Дэлгэц дээрх текстийг таних</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">Дараагийн объект алга</string>
     <string name="object_navigation_no_previous">Өмнөх объект алга</string>
     <string name="no_focusable_item">Сонгох боломжтой зүйл алга</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">SandFly-н товчгүй дарсан товчийг энэ апп руу дамжуулах</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Karsa-н товчгүй дарсан товчийг энэ апп руу дамжуулах</string>
     <string name="pass_keys_to_app_on">Товчийг %1$s руу дамжуулж байна</string>
     <string name="pass_keys_to_app_off">Товчийг %1$s руу дамжуулахгүй байна</string>
     <plurals name="object_navigation_group">
         <item quantity="one">Бүлэг, %d зүйл</item>
         <item quantity="other">Бүлэг, %d зүйл</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">SandFly-н гарын оролтыг асаах эсвэл унтраах</string>
-    <string name="keyboard_input_off">SandFly-н гарын оролт унтраалттай</string>
-    <string name="keyboard_input_on">SandFly-н гарын оролт асаалттай</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Karsa-н гарын оролтыг асаах эсвэл унтраах</string>
+    <string name="keyboard_input_off">Karsa-н гарын оролт унтраалттай</string>
+    <string name="keyboard_input_on">Karsa-н гарын оролт асаалттай</string>
 </resources>

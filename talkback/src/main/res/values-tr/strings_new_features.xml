@@ -6,7 +6,7 @@
     <string name="new_features_0_8_0_commands_title">Komutlar ve ayarlar</string>
     <string name="new_features_0_8_0_speech_title">Ses, konuşma ve tanıma</string>
     <string name="new_features_0_8_0_gesture_trainer_heading">Hareket eğitmeni</string>
-    <string name="new_features_0_8_0_gesture_trainer">Hareket eğitmeni, hareketlerinizi SandFly\'ın kullandığı sınırlara göre ölçer ve değiştirmeniz gereken ayarları söyler. Ayarlar, Yardım ve geri bildirim, Hareket eğitmeni bölümüne gidin, bir grup seçin ve her hareketi 3 kez yapın. Android 13 veya sonraki bir sürüm gerektirir.</string>
+    <string name="new_features_0_8_0_gesture_trainer">Hareket eğitmeni, hareketlerinizi Karsa\'ın kullandığı sınırlara göre ölçer ve değiştirmeniz gereken ayarları söyler. Ayarlar, Yardım ve geri bildirim, Hareket eğitmeni bölümüne gidin, bir grup seçin ve her hareketi 3 kez yapın. Android 13 veya sonraki bir sürüm gerektirir.</string>
     <string name="new_features_0_8_0_taps_heading">Üç kez dokunma ve Dört kez dokunma</string>
     <string name="new_features_0_8_0_taps">Ekranın herhangi bir yerinde tek parmakla dokunma. Ayarlar, Hareketler, 1 parmak bölümüne gidin. Varsayılan olarak komutları yoktur ve Android 13 veya sonraki bir sürüm gerektirir.</string>
     <string name="new_features_0_8_0_hold_touch_heading">Odaklanılan öğede dokunmayı basılı tut</string>
@@ -14,15 +14,15 @@
     <string name="new_features_0_8_0_blackberry_heading">BlackBerry modu</string>
     <string name="new_features_0_8_0_blackberry">BlackBerry 10 Screen Reader\'dakilere benzer hareketler, tuşlar ve sesler. Ayarlar, Ayar profilleri, BlackBerry modu bölümüne gidin veya “BlackBerry modunu aç veya kapat” komutunu kullanın.</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">Klavye alıştırması</string>
-    <string name="new_features_0_8_0_keyboard_practice">SandFly, bastığınız her tuşu ve çalıştırdığı komutu, komutu çalıştırmadan seslendirir. Ayarlar, Yardım ve geri bildirim, Klavye alıştırması bölümüne gidin veya VoiceOver tuş eşlemesinde SandFly tuşu + K tuşlarına basın. Durdurmak için aynı tuşlara yeniden, Geri\'ye veya Escape\'e basın.</string>
+    <string name="new_features_0_8_0_keyboard_practice">Karsa, bastığınız her tuşu ve çalıştırdığı komutu, komutu çalıştırmadan seslendirir. Ayarlar, Yardım ve geri bildirim, Klavye alıştırması bölümüne gidin veya VoiceOver tuş eşlemesinde Karsa tuşu + K tuşlarına basın. Durdurmak için aynı tuşlara yeniden, Geri\'ye veya Escape\'e basın.</string>
     <string name="new_features_0_8_0_suggestions_heading">Otomatik düzeltme ve Kelime önerileri</string>
-    <string name="new_features_0_8_0_suggestions">SandFly klavyesi yanlış yazılan kelimeleri düzeltebilir ve yazdığınız kelime için önerileri listeleyebilir. Yukarı Ok ve Aşağı Ok öneriler arasında gezinir, Enter bir öneriyi yazar. Ayarlar, Yazma, Fiziksel klavye bölümüne gidin. İkisi de varsayılan olarak kapalıdır.</string>
+    <string name="new_features_0_8_0_suggestions">Karsa klavyesi yanlış yazılan kelimeleri düzeltebilir ve yazdığınız kelime için önerileri listeleyebilir. Yukarı Ok ve Aşağı Ok öneriler arasında gezinir, Enter bir öneriyi yazar. Ayarlar, Yazma, Fiziksel klavye bölümüne gidin. İkisi de varsayılan olarak kapalıdır.</string>
     <string name="new_features_0_8_0_password_heading">Şifre karakterlerini seslendir</string>
-    <string name="new_features_0_8_0_password">SandFly klavyesiyle SandFly, şifre alanına yazılan karakterleri seslendirir. Ayarlar, Yazma, Fiziksel klavye, Şifre karakterlerini seslendir bölümüne gidin. Ayarlar, Komutlar, Metin düzenleme bölümündeki “Şifre alanını harf harf oku” komutu alanı harf harf okur.</string>
+    <string name="new_features_0_8_0_password">Karsa klavyesiyle Karsa, şifre alanına yazılan karakterleri seslendirir. Ayarlar, Yazma, Fiziksel klavye, Şifre karakterlerini seslendir bölümüne gidin. Ayarlar, Komutlar, Metin düzenleme bölümündeki “Şifre alanını harf harf oku” komutu alanı harf harf okur.</string>
     <string name="new_features_0_8_0_send_key_heading">Gönder tuşu</string>
     <string name="new_features_0_8_0_send_key">Klavyeli bir telefonda Gönder tuşu, mesajlaşma uygulamalarındaki Gönder düğmesine basar.</string>
     <string name="new_features_0_8_0_browse_mode_heading">Hızlı arama ve tarayıcı modu</string>
-    <string name="new_features_0_8_0_browse_mode">Tarayıcı modunda, hızlı arama tuşuyla birlikte bir harfe basmak, o harfle başlayan sonraki öğeye gider. Ayarlar, Klavye kısayolları, Hızlı arama bölümüne gidin. Klavyeli telefon tek tuş eşlemesinde tarayıcı modu vardır: SandFly tuşuna iki kez basın.</string>
+    <string name="new_features_0_8_0_browse_mode">Tarayıcı modunda, hızlı arama tuşuyla birlikte bir harfe basmak, o harfle başlayan sonraki öğeye gider. Ayarlar, Klavye kısayolları, Hızlı arama bölümüne gidin. Klavyeli telefon tek tuş eşlemesinde tarayıcı modu vardır: Karsa tuşuna iki kez basın.</string>
     <string name="new_features_0_8_0_braille_heading">Braille</string>
     <string name="new_features_0_8_0_braille">Yeni Braille tabloları: Endonezce ve Unicode Braille. Ayarlar, Braille, Braille klavye, Diller, Dil ekleyin bölümüne gidin. “Gönderdikten sonra klavyeyi açık tut” ve “Önceki klavyeye dön” Ayarlar, Braille, Braille klavye bölümündedir.</string>
     <string name="new_features_0_8_0_voice_editing_heading">Sesli düzenlemeyi başlat</string>
@@ -38,7 +38,7 @@
     <string name="new_features_0_8_0_tiles_heading">Uygulama kutucukları ve Sistem kutucukları</string>
     <string name="new_features_0_8_0_tiles">Hızlı ayarlar kutucuklarını etkinleştiren komut kategorileri. Ayarlar, Komutlar bölümüne gidin.</string>
     <string name="new_features_0_8_0_search_commands_heading">Komutlarda ara</string>
-    <string name="new_features_0_8_0_search_commands">Ayarlar, Komutlar bölümünün üstündeki arama alanı, yazdığınız kelimelerle eşleşen komutları listeler. Her komutun ekranında Hareketi yapın, Komutu çalıştır ve SandFly menüsüne ekle bulunur.</string>
+    <string name="new_features_0_8_0_search_commands">Ayarlar, Komutlar bölümünün üstündeki arama alanı, yazdığınız kelimelerle eşleşen komutları listeler. Her komutun ekranında Hareketi yapın, Komutu çalıştır ve Karsa menüsüne ekle bulunur.</string>
     <string name="new_features_0_8_0_help_heading">Yardım</string>
     <string name="new_features_0_8_0_help">Ayar ekranlarının uygulama çubuğundaki Yardım, kullanım kılavuzunun o ekranla ilgili bölümünü açar.</string>
     <string name="new_features_0_8_0_script_code_heading">Komut dosyası kodu</string>

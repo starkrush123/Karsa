@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> တို့ပါ။ လက်ချောင်းများကို တစ်ပြိုင်နက် ချပြီး တစ်ပြိုင်နက် မြန်မြန် ကြွပါ၊ မဆွဲပါနှင့်။</string>
     <string name="gesture_trainer_how_taps_quick">တို့ချက်များကို မြန်မြန်နှင့် နေရာတစ်ခုတည်းတွင် လုပ်ပါ- နောက်တို့ချက်သည် ယခင်တို့ချက်မှ <xliff:g id="gap">%1$d</xliff:g> ms အတွင်း လာရမည်။</string>
     <string name="gesture_trainer_how_hold"><xliff:g id="fingers">%1$s</xliff:g> မျက်နှာပြင်ကို တစ်ပြိုင်နက် ထိပြီး မဆွဲဘဲ အနည်းဆုံး <xliff:g id="hold">%2$d</xliff:g> ms ငြိမ်ငြိမ် ထားပါ။</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">အခြား ညွှန်ကြားချက် သတ်မှတ်မထားပါက ဤလက်ဟန်သည် SandFly ကို ပိတ်သည်။ လေ့ကျင့်ရေးတွင် ဘာမျှ မလုပ်ဆောင်ပါ။</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">အခြား ညွှန်ကြားချက် သတ်မှတ်မထားပါက ဤလက်ဟန်သည် Karsa ကို ပိတ်သည်။ လေ့ကျင့်ရေးတွင် ဘာမျှ မလုပ်ဆောင်ပါ။</string>
     <string name="gesture_trainer_how_taps_hold"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> တို့ပါ၊ နောက်ဆုံးတို့ချက်တွင် လက်ချောင်းများကို မျက်နှာပြင်ပေါ်တွင် အနည်းဆုံး <xliff:g id="hold">%3$d</xliff:g> ms ငြိမ်ငြိမ် ထားပါ။</string>
     <string name="gesture_trainer_how_three_finger_hand">လက်မ၊ လက်ညှိုးနှင့် လက်ခလယ်ကို သုံးပါ။</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">လက်ညှိုးနှင့် လက်ခလယ်ကို ဘေးချင်းကပ်ထားပြီး လက်မနှင့် လက်သူကြွယ်ကို ဘေးတစ်ဖက်စီတွင် စင်တီမီတာ အနည်းငယ် ခွာထားပါ။ ထို့နောက် လက်ချောင်းထိပ် လေးခုလုံးကို အမှတ်တစ်ခုတည်းသို့ စုလိုက်ပါ။</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">လှုပ်ခါမှုများ ပေါ့သည်။ <xliff:g id="setting">%1$s</xliff:g> ကို ပိုမြင့်စွာ သတ်မှတ်လျှင် ပိုပေါ့သော လှုပ်ခါမှုများကို သိရှိပြီး ဖုန်းသယ်ဆောင်ခြင်းကိုလည်း လှုပ်ခါမှုအဖြစ် သိရှိနိုင်သည်။</string>
     <string name="gesture_trainer_advice_two_stroke_time">ဒုတိယ ပွတ်ဆွဲမှု နောက်ကျ၍ စသည်။ <xliff:g id="setting">%1$s</xliff:g> ကို ပိုရှည်စွာ သတ်မှတ်လျှင် ပိုနောက်ကျသော ဒုတိယ ပွတ်ဆွဲမှုကို ခွင့်ပြုပြီး တစ်ကြိမ်တည်း ပွတ်ဆွဲမှုသည် မလုပ်ဆောင်မီ ပိုကြာကြာ စောင့်သည်။</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> ဖွင့်ထားသည်။</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> ပိတ်ထားသည်- လက်ချောင်းနှစ်ချောင်း ပွတ်ဆွဲမှုများသည် အက်ပ်ကို လှိမ့်ပြီး ပွတ်တိုက်မှုသည်လည်း အများအားဖြင့် လှိမ့်သည်။ ဆက်တင် ဖွင့်ထားလျှင် လက်ချောင်းနှစ်ချောင်း ပွတ်ဆွဲမှုများသည် လှိမ့်မည့်အစား SandFly ညွှန်ကြားချက်များကို လုပ်ဆောင်သည်။</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> ပိတ်ထားသည်- လက်ချောင်းနှစ်ချောင်း ပွတ်ဆွဲမှုများသည် အက်ပ်ကို လှိမ့်ပြီး ပွတ်တိုက်မှုသည်လည်း အများအားဖြင့် လှိမ့်သည်။ ဆက်တင် ဖွင့်ထားလျှင် လက်ချောင်းနှစ်ချောင်း ပွတ်ဆွဲမှုများသည် လှိမ့်မည့်အစား Karsa ညွှန်ကြားချက်များကို လုပ်ဆောင်သည်။</string>
     <string name="gesture_trainer_measure_first_stroke">ပထမ ပွတ်ဆွဲမှု <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">ဒုတိယ ပွတ်ဆွဲမှု <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">လက်ဟန်တစ်ခုလုံး <xliff:g id="ms">%1$d</xliff:g> ms</string>

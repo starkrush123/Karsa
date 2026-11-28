@@ -6,7 +6,7 @@
     <string name="new_features_0_8_0_commands_title">Əmrlər və ayarlar</string>
     <string name="new_features_0_8_0_speech_title">Səs, nitq və tanıma</string>
     <string name="new_features_0_8_0_gesture_trainer_heading">Jest trenajoru</string>
-    <string name="new_features_0_8_0_gesture_trainer">Jest trenajoru jestlərinizi SandFly-ın istifadə etdiyi hədlərlə ölçür və dəyişdirilməli ayarları adlandırır. Ayarlar, Yardım və rəy, Jest trenajoru bölməsinə keçin, qrup seçin və hər jesti 3 dəfə edin. Android 13 və ya daha yeni versiya tələb olunur.</string>
+    <string name="new_features_0_8_0_gesture_trainer">Jest trenajoru jestlərinizi Karsa-ın istifadə etdiyi hədlərlə ölçür və dəyişdirilməli ayarları adlandırır. Ayarlar, Yardım və rəy, Jest trenajoru bölməsinə keçin, qrup seçin və hər jesti 3 dəfə edin. Android 13 və ya daha yeni versiya tələb olunur.</string>
     <string name="new_features_0_8_0_taps_heading">Üç dəfə toxunun və Dörd dəfə toxunun</string>
     <string name="new_features_0_8_0_taps">Ekranın istənilən yerində bir barmaqla toxunuşlar. Ayarlar, Jestlər, 1 barmaq bölməsinə keçin. Onların defolt olaraq əmri yoxdur və Android 13 və ya daha yeni versiya tələb edirlər.</string>
     <string name="new_features_0_8_0_hold_touch_heading">Fokuslanmış elementdə toxunuşu saxla</string>
@@ -14,15 +14,15 @@
     <string name="new_features_0_8_0_blackberry_heading">BlackBerry rejimi</string>
     <string name="new_features_0_8_0_blackberry">BlackBerry 10 Screen Reader-dəkilərə bənzər jestlər, düymələr və səslər. Ayarlar, Ayar profilləri, BlackBerry rejimi bölməsinə keçin və ya BlackBerry rejimini aktiv və ya deaktiv et əmrindən istifadə edin.</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">Klaviatura məşqi</string>
-    <string name="new_features_0_8_0_keyboard_practice">SandFly basdığınız hər düyməni və onun icra etdiyi əmri icra etmədən səsləndirir. Ayarlar, Yardım və rəy, Klaviatura məşqi bölməsinə keçin və ya VoiceOver əsas xəritəsində SandFly düyməsi + K basın. Dayandırmaq üçün düymələri yenidən, Geri və ya Escape basın.</string>
+    <string name="new_features_0_8_0_keyboard_practice">Karsa basdığınız hər düyməni və onun icra etdiyi əmri icra etmədən səsləndirir. Ayarlar, Yardım və rəy, Klaviatura məşqi bölməsinə keçin və ya VoiceOver əsas xəritəsində Karsa düyməsi + K basın. Dayandırmaq üçün düymələri yenidən, Geri və ya Escape basın.</string>
     <string name="new_features_0_8_0_suggestions_heading">Avtomatik düzəliş və Söz təklifləri</string>
-    <string name="new_features_0_8_0_suggestions">SandFly klaviaturası səhv yazılmış sözləri düzəldə və yazdığınız söz üçün təkliflər siyahısı göstərə bilər. Yuxarı Ox və Aşağı Ox təkliflər arasında hərəkət edir, Enter isə birini yazır. Ayarlar, Yazmaq, Fiziki klaviatura bölməsinə keçin. Hər ikisi defolt olaraq deaktivdir.</string>
+    <string name="new_features_0_8_0_suggestions">Karsa klaviaturası səhv yazılmış sözləri düzəldə və yazdığınız söz üçün təkliflər siyahısı göstərə bilər. Yuxarı Ox və Aşağı Ox təkliflər arasında hərəkət edir, Enter isə birini yazır. Ayarlar, Yazmaq, Fiziki klaviatura bölməsinə keçin. Hər ikisi defolt olaraq deaktivdir.</string>
     <string name="new_features_0_8_0_password_heading">Parol simvollarını səsləndir</string>
-    <string name="new_features_0_8_0_password">SandFly klaviaturası ilə SandFly parol sahəsinə yazılan simvolları səsləndirir. Ayarlar, Yazmaq, Fiziki klaviatura, Parol simvollarını səsləndir bölməsinə keçin. Ayarlar, Əmrlər, Mətn redaktəsi bölməsindəki Parol sahəsini hərflər üzrə tələffüz et əmri sahəni hərf-hərf oxuyur.</string>
+    <string name="new_features_0_8_0_password">Karsa klaviaturası ilə Karsa parol sahəsinə yazılan simvolları səsləndirir. Ayarlar, Yazmaq, Fiziki klaviatura, Parol simvollarını səsləndir bölməsinə keçin. Ayarlar, Əmrlər, Mətn redaktəsi bölməsindəki Parol sahəsini hərflər üzrə tələffüz et əmri sahəni hərf-hərf oxuyur.</string>
     <string name="new_features_0_8_0_send_key_heading">Göndərmə düyməsi</string>
     <string name="new_features_0_8_0_send_key">Klaviaturalı telefonda Göndərmə düyməsi mesajlaşma tətbiqlərində Göndər düyməsini basır.</string>
     <string name="new_features_0_8_0_browse_mode_heading">Sürətli axtarış və axtarış rejimi</string>
-    <string name="new_features_0_8_0_browse_mode">Axtarış rejimində Sürətli axtarış düyməsi hərflə birlikdə həmin hərflə başlayan növbəti elementə keçir. Ayarlar, Klaviatura qısayolları, Sürətli axtarış bölməsinə keçin. Klaviaturalı telefon tək düymə xəritəsində axtarış rejimi var: SandFly düyməsini iki dəfə basın.</string>
+    <string name="new_features_0_8_0_browse_mode">Axtarış rejimində Sürətli axtarış düyməsi hərflə birlikdə həmin hərflə başlayan növbəti elementə keçir. Ayarlar, Klaviatura qısayolları, Sürətli axtarış bölməsinə keçin. Klaviaturalı telefon tək düymə xəritəsində axtarış rejimi var: Karsa düyməsini iki dəfə basın.</string>
     <string name="new_features_0_8_0_braille_heading">Brayl</string>
     <string name="new_features_0_8_0_braille">Yeni brayl cədvəlləri: İndoneziya və Unicode Brayl. Ayarlar, Brayl, Brayl klaviaturası, Dillər, Dil əlavə edin bölməsinə keçin. Göndərdikdən sonra klaviaturanı açıq saxla və Əvvəlki klaviaturaya qayıt Ayarlar, Brayl, Brayl klaviaturası bölməsindədir.</string>
     <string name="new_features_0_8_0_voice_editing_heading">Səsli redaktəni başladın</string>
@@ -38,7 +38,7 @@
     <string name="new_features_0_8_0_tiles_heading">Tətbiq xanaları və Sistem xanaları</string>
     <string name="new_features_0_8_0_tiles">Sürətli ayarlar xanalarını aktivləşdirən əmr kateqoriyaları. Ayarlar, Əmrlər bölməsinə keçin.</string>
     <string name="new_features_0_8_0_search_commands_heading">Əmrlərin axtarışı</string>
-    <string name="new_features_0_8_0_search_commands">Ayarlar, Əmrlər bölməsinin yuxarısındakı axtarış sahəsi yazdığınız sözlərə uyğun əmrləri göstərir. Hər əmrin ekranında Jesti edin, Əmri icra edin və SandFly menyusuna əlavə edin var.</string>
+    <string name="new_features_0_8_0_search_commands">Ayarlar, Əmrlər bölməsinin yuxarısındakı axtarış sahəsi yazdığınız sözlərə uyğun əmrləri göstərir. Hər əmrin ekranında Jesti edin, Əmri icra edin və Karsa menyusuna əlavə edin var.</string>
     <string name="new_features_0_8_0_help_heading">Yardım</string>
     <string name="new_features_0_8_0_help">Ayarlar ekranlarının tətbiq panelindəki Yardım istifadəçi təlimatının həmin ekran haqqında bölməsini açır.</string>
     <string name="new_features_0_8_0_script_code_heading">Skript kodu</string>

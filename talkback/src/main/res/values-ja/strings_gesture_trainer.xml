@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps"><xliff:g id="fingers">%2$s</xliff:g>で<xliff:g id="taps">%1$s</xliff:g>タップします。指を同時に置いて同時に離し、すばやく、スライドせずに行います。</string>
     <string name="gesture_trainer_how_taps_quick">タップはすばやく同じ場所で行ってください。次のタップは前のタップから <xliff:g id="gap">%1$d</xliff:g> ミリ秒以内に行う必要があります。</string>
     <string name="gesture_trainer_how_hold"><xliff:g id="fingers">%1$s</xliff:g>を同時に画面に置き、スライドせずに <xliff:g id="hold">%2$d</xliff:g> ミリ秒以上動かさないでください。</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">他のコマンドが割り当てられていない場合、このジェスチャーは SandFly をオフにします。トレーナーでは何も実行されません。</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">他のコマンドが割り当てられていない場合、このジェスチャーは Karsa をオフにします。トレーナーでは何も実行されません。</string>
     <string name="gesture_trainer_how_taps_hold"><xliff:g id="fingers">%2$s</xliff:g>で<xliff:g id="taps">%1$s</xliff:g>タップし、最後のタップで指を画面に置いたまま <xliff:g id="hold">%3$d</xliff:g> ミリ秒以上動かさないでください。</string>
     <string name="gesture_trainer_how_three_finger_hand">親指、人差し指、中指を使います。</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">人差し指と中指を並べて置き、親指と薬指をそれぞれ数センチ離して両側に置きます。次に、4 本の指先を 1 点に集めます。</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">振りが弱くなっています。<xliff:g id="setting">%1$s</xliff:g>を高くすると弱い振りも検出されますが、スマートフォンを持ち運ぶ動きを振りとして検出することがあります。</string>
     <string name="gesture_trainer_advice_two_stroke_time">2 回目のスワイプの開始が遅くなっています。<xliff:g id="setting">%1$s</xliff:g>を長くすると遅い 2 回目のスワイプも認識されますが、1 回だけのスワイプは実行までの待ち時間が長くなります。</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g>はオンです。</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g>はオフです: 2 本の指のスワイプはアプリをスクロールし、こする動作もほとんどの場合スクロールになります。この設定をオンにすると、2 本の指のスワイプはスクロールではなく SandFly のコマンドを実行します。</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g>はオフです: 2 本の指のスワイプはアプリをスクロールし、こする動作もほとんどの場合スクロールになります。この設定をオンにすると、2 本の指のスワイプはスクロールではなく Karsa のコマンドを実行します。</string>
     <string name="gesture_trainer_measure_first_stroke">1 回目のスワイプ <xliff:g id="ms">%1$d</xliff:g> ミリ秒</string>
     <string name="gesture_trainer_measure_second_stroke">2 回目のスワイプ <xliff:g id="ms">%1$d</xliff:g> ミリ秒</string>
     <string name="gesture_trainer_measure_whole_gesture">ジェスチャー全体 <xliff:g id="ms">%1$d</xliff:g> ミリ秒</string>

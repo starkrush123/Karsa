@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Tippe <xliff:g id="taps">%1$s</xliff:g> mit <xliff:g id="fingers">%2$s</xliff:g>. Setze die Finger gleichzeitig auf und hebe sie gleichzeitig an, schnell und ohne zu verschieben.</string>
     <string name="gesture_trainer_how_taps_quick">Tippe schnell und an derselben Stelle: Das nächste Tippen muss innerhalb von <xliff:g id="gap">%1$d</xliff:g> ms nach dem letzten erfolgen.</string>
     <string name="gesture_trainer_how_hold">Berühre den Bildschirm gleichzeitig mit <xliff:g id="fingers">%1$s</xliff:g> und halte mindestens <xliff:g id="hold">%2$d</xliff:g> ms still, ohne zu verschieben.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Ohne anderen zugewiesenen Befehl schaltet diese Geste SandFly aus. Im Trainer führt sie nichts aus.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Ohne anderen zugewiesenen Befehl schaltet diese Geste Karsa aus. Im Trainer führt sie nichts aus.</string>
     <string name="gesture_trainer_how_taps_hold">Tippe <xliff:g id="taps">%1$s</xliff:g> mit <xliff:g id="fingers">%2$s</xliff:g> und lasse beim letzten Tippen die Finger mindestens <xliff:g id="hold">%3$d</xliff:g> ms still auf dem Bildschirm.</string>
     <string name="gesture_trainer_how_three_finger_hand">Verwende Daumen, Zeigefinger und Mittelfinger.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Lege Zeige- und Mittelfinger nebeneinander und Daumen und Ringfinger einige Zentimeter entfernt auf beiden Seiten. Führe dann alle vier Fingerspitzen an einem Punkt zusammen.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Das Schütteln ist leicht. Ein höherer Wert für <xliff:g id="setting">%1$s</xliff:g> erkennt leichteres Schütteln und kann das Tragen des Telefons als Schütteln erkennen.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Die zweite Wischgeste beginnt spät. Ein längerer Wert für <xliff:g id="setting">%1$s</xliff:g> erlaubt eine spätere zweite Wischgeste, und eine einzelne Wischgeste wartet dann länger, bevor sie ausgeführt wird.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> ist aktiviert.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> ist deaktiviert: Wischgesten mit zwei Fingern scrollen die App, und Hin-und-her-Wischen scrollt meist ebenfalls. Mit aktivierter Einstellung führen Wischgesten mit zwei Fingern SandFly-Befehle aus, statt zu scrollen.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> ist deaktiviert: Wischgesten mit zwei Fingern scrollen die App, und Hin-und-her-Wischen scrollt meist ebenfalls. Mit aktivierter Einstellung führen Wischgesten mit zwei Fingern Karsa-Befehle aus, statt zu scrollen.</string>
     <string name="gesture_trainer_measure_first_stroke">erste Wischgeste <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">zweite Wischgeste <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">ganze Geste <xliff:g id="ms">%1$d</xliff:g> ms</string>

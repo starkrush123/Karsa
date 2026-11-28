@@ -6,17 +6,17 @@
     <string name="item_file_keymaps">Lyklaskipanir</string>
     <string name="item_file_exported">Flutt út</string>
     <string name="item_file_export_failed">Ekki tókst að flytja út</string>
-    <string name="item_file_not_read">Þessi skrá er ekki SandFly-atriðaskrá eða ekki tókst að lesa hana</string>
+    <string name="item_file_not_read">Þessi skrá er ekki Karsa-atriðaskrá eða ekki tókst að lesa hana</string>
     <string name="item_file_settings_file">Þetta er stillingaskrá. Fluttu hana inn með Öryggisafrit og endurheimt &gt; Flytja inn stillingar</string>
-    <string name="item_file_newer">Þessi skrá er úr nýrri útgáfu af SandFly</string>
+    <string name="item_file_newer">Þessi skrá er úr nýrri útgáfu af Karsa</string>
     <string name="item_file_nothing_imported">Engu var flutt inn</string>
     <string name="item_file_imported"><xliff:g id="items" example="2 macros, 1 gesture profile">%1$s</xliff:g> flutt inn</string>
     <string name="item_file_left_out">Sleppt:</string>
     <string name="item_file_problem_not_read"><xliff:g id="kind" example="Macros">%1$s</xliff:g>, atriði <xliff:g id="number" example="3">%2$d</xliff:g>: ekki lesið</string>
     <string name="item_file_problem_command"><xliff:g id="item" example="Open mail">%1$s</xliff:g>: óþekkt skipun <xliff:g id="command" example="READ_ALL">%2$s</xliff:g></string>
     <string name="item_file_problem_gesture"><xliff:g id="item" example="Reading">%1$s</xliff:g>: óþekkt bending <xliff:g id="gesture" example="pref_shortcut_spin">%2$s</xliff:g></string>
-    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: lyklar ekki skildir: <xliff:g id="keys" example="SandFly+Foo">%2$s</xliff:g></string>
-    <string name="item_file_problem_keys_taken"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: lyklar eru þegar í notkun: <xliff:g id="keys" example="SandFly+H">%2$s</xliff:g></string>
+    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: lyklar ekki skildir: <xliff:g id="keys" example="Karsa+Foo">%2$s</xliff:g></string>
+    <string name="item_file_problem_keys_taken"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: lyklar eru þegar í notkun: <xliff:g id="keys" example="Karsa+H">%2$s</xliff:g></string>
     <string name="item_file_problem_setting"><xliff:g id="item" example="Reading">%1$s</xliff:g>: stillingin <xliff:g id="key" example="pref_vibration">%2$s</xliff:g> er óþekkt, getur ekki verið í sniði eða hefur gildi af röngu tagi</string>
     <string name="item_file_problem_regex"><xliff:g id="dictionary" example="Speech dictionary">%1$s</xliff:g>: reglulegri segð hafnað: <xliff:g id="expression" example="(a+)+">%2$s</xliff:g></string>
     <string name="item_file_problem_limit"><xliff:g id="kind" example="Symbol dictionary">%1$s</xliff:g>: í mesta lagi <xliff:g id="number" example="500">%2$d</xliff:g> atriði</string>

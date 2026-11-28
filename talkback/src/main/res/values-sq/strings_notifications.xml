@@ -37,7 +37,7 @@
     <string name="notification_private_format_message">Thuhet në vend të përmbajtjes së një njoftimi privat. Vendmbajtësit: {app}, {category} dhe {time}.</string>
     <string name="notification_category_voice">Zëri</string>
     <string name="notification_voice_title">Zëri</string>
-    <string name="notification_voice_sandfly">Zëri i SandFly</string>
+    <string name="notification_voice_karsa">Zëri i Karsa</string>
     <string name="notification_detect_language_title">Zbulo gjuhën</string>
     <string name="notification_detect_language_summary">Thotë çdo njoftim në gjuhën në të cilën është shkruar. Kërkon “Ndërro gjuhën automatikisht” te cilësimet e Ligjërimit.</string>
     <string name="notification_sound_before_title">Tingulli përpara njoftimeve</string>
@@ -117,7 +117,7 @@
     <string name="notification_summary_newest_first_title">Më të rejat e para</string>
     <string name="notification_summary_name_title">Emri juaj</string>
     <string name="notification_summary_gap_title">Pauzë ndërmjet njoftimeve</string>
-    <string name="notification_summary_needs_sandfly">Aktivizo SandFly për të lexuar njoftimet</string>
+    <string name="notification_summary_needs_karsa">Aktivizo Karsa për të lexuar njoftimet</string>
     <string name="notification_summary_no_access">Qasja te njoftimet është joaktive</string>
     <string name="notification_summary_morning">Mirëmëngjes.</string>
     <string name="notification_summary_afternoon">Mirëdita.</string>
@@ -199,7 +199,7 @@
     <string name="notification_outcome_busy">Nuk u lexua: u lexua një njoftim tjetër</string>
     <string name="notification_outcome_call">Shpallur si telefonatë hyrëse</string>
     <string name="notification_outcome_waiting">Në pritje për t\'u lexuar</string>
-    <string name="notification_outcome_sandfly_voice">U lexua me zërin e SandFly: profili i zërit dështoi</string>
+    <string name="notification_outcome_karsa_voice">U lexua me zërin e Karsa: profili i zërit dështoi</string>
     <string name="notification_outcome_silenced">Nuk u lexua: të folurit u heshtua</string>
     <string name="notification_outcome_cancelled">Nuk u lexua: u ndal para se të fillonte</string>
     <string name="notification_outcome_too_many">Nuk u lexua: shumë njoftime në pritje</string>
@@ -251,7 +251,7 @@
     <string name="notification_time_end">Deri</string>
     <string name="notification_time_days">Ditët</string>
     <string name="notification_time_range"><xliff:g id="start" example="22:00">%1$s</xliff:g> deri në <xliff:g id="end" example="07:00">%2$s</xliff:g></string>
-    <string name="notification_permission_needed">SandFly ka nevojë për atë leje për këtë kusht</string>
+    <string name="notification_permission_needed">Karsa ka nevojë për atë leje për këtë kusht</string>
     <string name="notification_cond_bluetooth"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g> është i lidhur</string>
     <string name="notification_cond_bluetooth_not"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g> nuk është i lidhur</string>
     <string name="notification_cond_bluetooth_any">Është lidhur një pajisje audio Bluetooth</string>
@@ -296,13 +296,13 @@
     <string name="notification_action_always_read">lexo edhe gjatë orëve të qeta dhe në kohë të tjera kur njoftimet nuk lexohen</string>
     <string name="notification_action_voice">lexo me një profil zëri</string>
     <string name="notification_action_voice_value">lexo me <xliff:g id="profile" example="DECtalk">%1$s</xliff:g></string>
-    <string name="notification_action_voice_sandfly">lexo me zërin e SandFly</string>
+    <string name="notification_action_voice_karsa">lexo me zërin e Karsa</string>
     <string name="notification_voice_removed">Profil zëri i hequr</string>
     <string name="notification_action_format_value">përdor formatin e të folurit <xliff:g id="format" example="{app}: {title}">%1$s</xliff:g></string>
     <string name="notification_action_max_words_value">lexo deri në <xliff:g id="words" example="10 words">%1$s</xliff:g></string>
     <string name="notification_off">Joaktive</string>
     <string name="notification_on">Aktive</string>
-    <string name="notification_never_again">Derisa të rifillojë SandFly</string>
+    <string name="notification_never_again">Derisa të rifillojë Karsa</string>
     <string name="notification_percent"><xliff:g id="percent" example="100">%1$d</xliff:g>%%</string>
     <string name="notification_speech_tile_label">Leximi i njoftimeve me zë të lartë</string>
     <string name="notification_speech_now_on">Leximi i njoftimeve me zë të lartë është aktivizuar</string>
@@ -313,8 +313,8 @@
     <string name="shortcut_read_last_notification">Lexo sërish njoftimin e fundit</string>
     <string name="shortcut_stop_notification">Ndalo leximin e njoftimit</string>
     <string name="notification_test_posting">Një njoftim testimi vjen pas 5 sekondash</string>
-    <string name="notification_test_not_allowed">Fillimisht lejo SandFly të shfaqë njoftime</string>
-    <string name="notification_test_content_title">Test SandFly</string>
+    <string name="notification_test_not_allowed">Fillimisht lejo Karsa të shfaqë njoftime</string>
+    <string name="notification_test_content_title">Test Karsa</string>
     <string name="notification_test_content_text">Ky është një njoftim prove, i lexuar sipas cilësimeve të njoftimeve. 123456</string>
     <string name="notification_automation_on">Aktivizo leximin e njoftimeve</string>
     <string name="notification_automation_off">Çaktivizo leximin e njoftimeve</string>
@@ -398,5 +398,5 @@
         <item quantity="one"><xliff:g id="percent" example="76">%d</xliff:g> përqind</item>
         <item quantity="other"><xliff:g id="percent" example="76">%d</xliff:g> përqind</item>
     </plurals>
-    <string name="notification_over_other_voice_title">Lexo mbi ligjërimin e SandFly me një zë tjetër</string>
+    <string name="notification_over_other_voice_title">Lexo mbi ligjërimin e Karsa me një zë tjetër</string>
 </resources>

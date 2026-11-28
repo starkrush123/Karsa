@@ -385,7 +385,7 @@ class MlKitHelperTest {
 
   @Test
   fun textRecognizer_sendsTheBitmapWithoutMlKitContext() {
-    // ML Kit's context is not set up in this test, as in SandFly's process on the lock screen
+    // ML Kit's context is not set up in this test, as in Karsa's process on the lock screen
     // after the phone starts.
     val service = FakeService()
     service.answer = {

@@ -160,7 +160,7 @@
     <string name="script_builder_speech_find">Teks yang diganti</string>
     <string name="script_builder_speech_replace_with">Ganti dengan</string>
     <string name="script_builder_speech_text">Teks</string>
-    <string name="script_builder_speech_text_help">{text} adalah yang akan diucapkan SandFly.</string>
+    <string name="script_builder_speech_text_help">{text} adalah yang akan diucapkan Karsa.</string>
     <string name="script_builder_when_app_leave">Saat aplikasi ditutup</string>
     <string name="script_builder_when_text_change">Saat teks berubah</string>
     <string name="script_builder_when_content_change">Saat layar berubah</string>
@@ -180,7 +180,7 @@
     <string name="script_builder_time">Waktu</string>
     <string name="script_builder_time_error">Masukkan waktu seperti 08:30</string>
     <string name="script_builder_command_defaults">Default saat dibagikan</string>
-    <string name="script_builder_command_menu">Di menu SandFly</string>
+    <string name="script_builder_command_menu">Di menu Karsa</string>
     <string name="script_builder_command_control">Sebagai kontrol pembacaan</string>
     <string name="script_builder_command_gesture">Gerakan</string>
     <string name="script_builder_command_keys">Tombol</string>
@@ -215,7 +215,7 @@
         <item quantity="other">Hingga %1$d level</item>
     </plurals>
     <string name="script_builder_change_speech">Ubah ucapan</string>
-    <string name="script_builder_change_speech_summary">Hapus, ganti, atau ubah urutan yang diucapkan SandFly untuk item</string>
+    <string name="script_builder_change_speech_summary">Hapus, ganti, atau ubah urutan yang diucapkan Karsa untuk item</string>
     <string name="script_builder_edits">Edit</string>
     <string name="script_builder_add_edit">Tambahkan edit</string>
     <string name="script_builder_edit_remove">Hapus teks</string>
@@ -265,9 +265,9 @@
     <string name="script_builder_read_place">Item %1$s di dalamnya</string>
     <string name="script_builder_read_text_before">Teks sebelum bagian ini</string>
     <string name="script_builder_read_above">Jika kosong, gunakan item di atasnya</string>
-    <string name="script_ai_build">Buat skrip dengan SandFly Pro</string>
-    <string name="script_ai_change">Ubah dengan SandFly Pro</string>
-    <string name="script_ai_review">Ditulis oleh SandFly Pro</string>
+    <string name="script_ai_build">Buat skrip dengan Karsa Pro</string>
+    <string name="script_ai_change">Ubah dengan Karsa Pro</string>
+    <string name="script_ai_review">Ditulis oleh Karsa Pro</string>
     <string name="script_ai_held">Tidak diizinkan sampai diterima: %1$s</string>
     <string name="script_ai_accept">Terima</string>
     <string name="script_ai_ask_changes">Minta perubahan</string>

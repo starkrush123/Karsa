@@ -89,7 +89,7 @@ class RequestDescriberTest {
   @Test fun aSpokenFailureStopsAtOnce() {
     val describer = describer()
     describer.describe("a", setOf(RecognitionMode.SCENES), true)
-    val failure = GeminiFailure.spoken("SandFly Pro is not active.")
+    val failure = GeminiFailure.spoken("Karsa Pro is not active.")
     answers.last()(null, failure)
     assertEquals(listOf(failure), failures)
     assertFalse(describer.canRequest())

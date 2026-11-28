@@ -29,7 +29,7 @@ import java.util.zip.ZipInputStream
 /**
  * The libraries through which LiteRT-LM reaches a phone's NPU. They are downloaded on the phones
  * that use them, from the packages that Google and Qualcomm publish on Maven, so that they are
- * neither in SandFly nor loaded on other phones, and checked against the hashes recorded here.
+ * neither in Karsa nor loaded on other phones, and checked against the hashes recorded here.
  *
  * - Google Tensor: LiteRT's dispatch library for Tensor.
  * - Snapdragon: LiteRT's dispatch library for Qualcomm, and Qualcomm's QNN runtime for the chip's
@@ -56,7 +56,7 @@ object NpuRuntime {
 
   /**
    * A library in the 64-bit ARM folder of a package. [preload] marks one that another library
-   * opens by its bare name, which Android looks for only in SandFly's own library folder, so
+   * opens by its bare name, which Android looks for only in Karsa's own library folder, so
    * [load] loads it from the download folder first.
    */
   private class Library(
@@ -96,7 +96,7 @@ object NpuRuntime {
       ),
     )
 
-  /** The libraries for [chip]'s NPU, or empty when SandFly has none for it. */
+  /** The libraries for [chip]'s NPU, or empty when Karsa has none for it. */
   private fun librariesFor(chip: String): List<Library> =
     when (chip) {
       Accelerators.TENSOR_G5,

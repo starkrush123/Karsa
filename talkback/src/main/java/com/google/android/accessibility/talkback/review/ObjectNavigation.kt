@@ -37,9 +37,9 @@ import com.google.android.accessibility.utils.traversal.TraversalStrategy
 import com.google.android.accessibility.utils.traversal.TraversalStrategyUtils
 
 /**
- * Moves SandFly focus through the tree of items as apps build it: to the item that contains the
+ * Moves Karsa focus through the tree of items as apps build it: to the item that contains the
  * focused one, the first item it contains, and the items beside it, including containers that
- * focus otherwise skips. Also moves input focus and SandFly focus together to the next or previous
+ * focus otherwise skips. Also moves input focus and Karsa focus together to the next or previous
  * item that can take input focus, as Tab does on a computer.
  */
 class ObjectNavigation(
@@ -61,7 +61,7 @@ class ObjectNavigation(
     return true
   }
 
-  /** SandFly focus, or input focus when there is none, or the active window. */
+  /** Karsa focus, or input focus when there is none, or the active window. */
   private fun current(): AccessibilityNodeInfoCompat? =
     focusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false)
       ?: focusMonitor.inputFocus
@@ -134,7 +134,7 @@ class ObjectNavigation(
       speak(R.string.no_focusable_item, eventId)
       return
     }
-    // SandFly focus last, so that what it says interrupts what input focus says.
+    // Karsa focus last, so that what it says interrupts what input focus says.
     target.performAction(AccessibilityNodeInfoCompat.ACTION_FOCUS)
     focus(target, eventId)
   }

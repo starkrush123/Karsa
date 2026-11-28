@@ -42,7 +42,7 @@ enum class Severity {
   CLOSE,
 }
 
-/** Something the fingers did, compared with what SandFly allows. */
+/** Something the fingers did, compared with what Karsa allows. */
 enum class FindingKind {
   WRONG_FINGER_COUNT,
   FINGERS_LANDED_APART,
@@ -174,7 +174,7 @@ class Measure(val kind: MeasureKind, val value: Float)
 
 class AttemptReport(
   val success: Boolean,
-  /** The gestures SandFly recognized, in order. */
+  /** The gestures Karsa recognized, in order. */
   val recognized: List<Int>,
   /** The edge menu item the finger lifted at, [NO_MENU_ITEM], or null if no menu opened. */
   val menuChoice: Int?,
@@ -187,7 +187,7 @@ class AttemptReport(
 }
 
 /**
- * Measures an attempt at an exercise against the limits that SandFly's gesture matchers and
+ * Measures an attempt at an exercise against the limits that Karsa's gesture matchers and
  * trackers use, to say how close it came and what to change.
  */
 class AttemptAnalyzer(private val limits: TrainerLimits) {
@@ -425,10 +425,10 @@ class AttemptAnalyzer(private val limits: TrainerLimits) {
     shape.half?.let { half -> checkHalf(check, touches.last(), half) }
   }
 
-  /** Checks that the fingers lifted in [half] of the screen, as SandFly takes their middle there. */
+  /** Checks that the fingers lifted in [half] of the screen, as Karsa takes their middle there. */
   private fun checkHalf(check: Checks, touch: Touch, half: ScreenHalf) {
     if (half == ScreenHalf.TOP_AND_BOTTOM) {
-      // SandFly takes where the fingers of the last tap went down, along the device held upright.
+      // Karsa takes where the fingers of the last tap went down, along the device held upright.
       val ys = touch.fingers.map { TopAndBottomTap.alongDevice(it.start.x, it.start.y, limits.rotation) }
       val length = TopAndBottomTap.deviceLength(limits.screenWidth, limits.screenHeight, limits.rotation)
       val topAndBottom = ys.size == 2 && TopAndBottomTap.isTopAndBottom(ys[0], ys[1], length)
@@ -914,7 +914,7 @@ class AttemptAnalyzer(private val limits: TrainerLimits) {
 
     /**
      * The largest share of a limit used by a check within its limit: 1 is at the limit. A
-     * recognized gesture is rated by it alone, as the trainer's estimate of a limit SandFly passed
+     * recognized gesture is rated by it alone, as the trainer's estimate of a limit Karsa passed
      * was wrong.
      */
     private var closeness = 0f

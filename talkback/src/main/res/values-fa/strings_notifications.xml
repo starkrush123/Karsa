@@ -37,7 +37,7 @@
     <string name="notification_private_format_message">به‌جای محتوای اعلان خصوصی گفته می‌شود. متغیرهای مکان: {app}، {category} و {time}.</string>
     <string name="notification_category_voice">صدا</string>
     <string name="notification_voice_title">صدا</string>
-    <string name="notification_voice_sandfly">صدای SandFly</string>
+    <string name="notification_voice_karsa">صدای Karsa</string>
     <string name="notification_detect_language_title">تشخیص زبان</string>
     <string name="notification_detect_language_summary">هر اعلان را به زبانی که نوشته شده می‌خواند. به «تغییر خودکار زبان» در نوشتار به گفتار نیاز دارد.</string>
     <string name="notification_sound_before_title">صدا قبل از اعلان ها</string>
@@ -117,7 +117,7 @@
     <string name="notification_summary_newest_first_title">اول جدیدترین</string>
     <string name="notification_summary_name_title">نام شما</string>
     <string name="notification_summary_gap_title">مکث بین اعلان‌ها</string>
-    <string name="notification_summary_needs_sandfly">برای خواندن اعلان‌ها، SandFly را روشن کنید</string>
+    <string name="notification_summary_needs_karsa">برای خواندن اعلان‌ها، Karsa را روشن کنید</string>
     <string name="notification_summary_no_access">دسترسی به اعلان خاموش است</string>
     <string name="notification_summary_morning">صبح بخیر.</string>
     <string name="notification_summary_afternoon">بعدازظهر بخیر.</string>
@@ -199,7 +199,7 @@
     <string name="notification_outcome_busy">خوانده نشد: اعلان دیگری خوانده شد</string>
     <string name="notification_outcome_call">به عنوان تماس تلفنی دریافتی اعلام شد</string>
     <string name="notification_outcome_waiting">در انتظار خوانده شدن</string>
-    <string name="notification_outcome_sandfly_voice">با صدای SandFly خوانده شد: نمایه صدا ناموفق بود</string>
+    <string name="notification_outcome_karsa_voice">با صدای Karsa خوانده شد: نمایه صدا ناموفق بود</string>
     <string name="notification_outcome_silenced">خوانده نشد: گفتار بی‌صدا شد</string>
     <string name="notification_outcome_cancelled">خوانده نشد: پیش از شروع متوقف شد</string>
     <string name="notification_outcome_too_many">خوانده نشد: اعلان‌های بیش از حد در انتظار</string>
@@ -251,7 +251,7 @@
     <string name="notification_time_end">تا</string>
     <string name="notification_time_days">روزها</string>
     <string name="notification_time_range"><xliff:g id="start" example="22:00">%1$s</xliff:g> تا <xliff:g id="end" example="07:00">%2$s</xliff:g></string>
-    <string name="notification_permission_needed">SandFly برای این شرط به آن مجوز نیاز دارد</string>
+    <string name="notification_permission_needed">Karsa برای این شرط به آن مجوز نیاز دارد</string>
     <string name="notification_cond_bluetooth"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g> متصل است</string>
     <string name="notification_cond_bluetooth_not"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g> متصل نیست</string>
     <string name="notification_cond_bluetooth_any">یک دستگاه صوتی Bluetooth متصل است</string>
@@ -296,13 +296,13 @@
     <string name="notification_action_always_read">حتی در ساعات خلوت و دیگر زمان‌هایی که اعلان‌ها خوانده نمی‌شوند خوانده شود</string>
     <string name="notification_action_voice">با نمایه صدا خوانده شود</string>
     <string name="notification_action_voice_value">با <xliff:g id="profile" example="DECtalk">%1$s</xliff:g> خوانده شود</string>
-    <string name="notification_action_voice_sandfly">با صدای SandFly خوانده شود</string>
+    <string name="notification_action_voice_karsa">با صدای Karsa خوانده شود</string>
     <string name="notification_voice_removed">نمایه صدا حذف‌شده</string>
     <string name="notification_action_format_value">از قالب گفتار <xliff:g id="format" example="{app}: {title}">%1$s</xliff:g> استفاده شود</string>
     <string name="notification_action_max_words_value">تا <xliff:g id="words" example="10 words">%1$s</xliff:g> خوانده شود</string>
     <string name="notification_off">خاموش</string>
     <string name="notification_on">روشن</string>
-    <string name="notification_never_again">تا زمانی که SandFly راه اندازی مجدد شود</string>
+    <string name="notification_never_again">تا زمانی که Karsa راه اندازی مجدد شود</string>
     <string name="notification_percent"><xliff:g id="percent" example="100">%1$d</xliff:g>%%</string>
     <string name="notification_speech_tile_label">خواندن اعلان ها با صدای بلند</string>
     <string name="notification_speech_now_on">خواندن اعلان‌ها با صدای بلند فعال شد</string>
@@ -313,8 +313,8 @@
     <string name="shortcut_read_last_notification">خواندن دوباره آخرین اعلان</string>
     <string name="shortcut_stop_notification">توقف خواندن اعلان</string>
     <string name="notification_test_posting">یک اعلان آزمایشی ۵ ثانیه دیگر نمایش داده می‌شود</string>
-    <string name="notification_test_not_allowed">ابتدا به SandFly اجازه نمایش اعلان بدهید</string>
-    <string name="notification_test_content_title">آزمایش SandFly</string>
+    <string name="notification_test_not_allowed">ابتدا به Karsa اجازه نمایش اعلان بدهید</string>
+    <string name="notification_test_content_title">آزمایش Karsa</string>
     <string name="notification_test_content_text">این یک اعلان آزمایشی است که طبق تنظیمات اعلان شما خوانده می‌شود. 123456</string>
     <string name="notification_automation_on">روشن کردن خواندن اعلان‌ها</string>
     <string name="notification_automation_off">خاموش کردن خواندن اعلان‌ها</string>
@@ -398,5 +398,5 @@
         <item quantity="one"><xliff:g id="percent" example="76">%d</xliff:g> درصد</item>
         <item quantity="other"><xliff:g id="percent" example="76">%d</xliff:g> درصد</item>
     </plurals>
-    <string name="notification_over_other_voice_title">‏خواندن هم‌زمان با گفتار SandFly با صدای دیگر</string>
+    <string name="notification_over_other_voice_title">‏خواندن هم‌زمان با گفتار Karsa با صدای دیگر</string>
 </resources>

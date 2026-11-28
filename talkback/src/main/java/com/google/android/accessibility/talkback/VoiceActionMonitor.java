@@ -88,7 +88,7 @@ public class VoiceActionMonitor implements VoiceActionDelegate {
           // that is left to finish.
           if (isListeningForVoice()) {
             interruptTalkBackAudio(MEDIA_RECORDER);
-            // A voice profile's engine reading a notification isn't SandFly's speech.
+            // A voice profile's engine reading a notification isn't Karsa's speech.
             NotificationReader.onVoiceInputStarted();
           }
         }

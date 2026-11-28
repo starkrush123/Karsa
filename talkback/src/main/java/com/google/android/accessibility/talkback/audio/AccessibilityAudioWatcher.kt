@@ -37,7 +37,7 @@ import java.util.concurrent.Executor
 /**
  * Resets the accessibility audio output with [AccessibilityAudioReset] when Android sends it to the
  * earpiece outside a call, if the setting is on and Shizuku already
- * allows SandFly. It checks when the audio mode, the communication device, the connected devices or
+ * allows Karsa. It checks when the audio mode, the communication device, the connected devices or
  * the playing audio change.
  */
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)

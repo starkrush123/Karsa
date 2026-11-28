@@ -21,14 +21,14 @@
     <string name="command_replace_gesture"><xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g> hozir <xliff:g id="old_command" example="Read from top">%2$s</xliff:g> buyrugʻini bajaradi. Uning oʻrniga <xliff:g id="new_command" example="Describe image">%3$s</xliff:g> uchun ishlatilsinmi?</string>
     <string name="commands_category_activation">Faollashtirish</string>
     <string name="commands_category_media">Media va tovush balandligi</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">Varaqlash</string>
     <string name="commands_category_speech">Nutq</string>
     <string name="commands_category_tables">Jadvallar</string>
     <string name="commands_category_web">Veb</string>
     <string name="item_list_current">Joriy</string>
     <string name="item_list_not_in_reading_controls">Oʻqish boshqaruvida yoʻqlar</string>
-    <string name="item_list_not_in_sandfly_menu">SandFly menyusida yoʻqlar</string>
+    <string name="item_list_not_in_karsa_menu">Karsa menyusida yoʻqlar</string>
     <string name="item_list_options">Parametrlar</string>
     <string name="sounds_category_sounds">Tovushlar</string>
     <string name="sounds_category_vibration">Tebranish</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm"><xliff:g id="name" example="AI">%1$s</xliff:g> va uning ichidagi hamma narsa oʻchirilsinmi?</string>
     <string name="menu_moved"><xliff:g id="place" example="AI">%1$s</xliff:g> ichiga koʻchirildi</string>
     <string name="menu_reset">Standart holatga qaytarish</string>
-    <string name="menu_reset_confirm">SandFly menyusi standart elementlari va tartibiga qaytarilsinmi?</string>
+    <string name="menu_reset_confirm">Karsa menyusi standart elementlari va tartibiga qaytarilsinmi?</string>
     <string name="menu_assign">Imo-ishoralar va klaviatura yorligʻi</string>
     <string name="shortcut_app_gestures_for_app">Bu ilova uchun imo-ishoralar</string>
     <string name="title_pref_shizuku_root_screen">Shizuku va root</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">Imo-ishora qiling.</string>
     <string name="command_gesture_not_assignable"><xliff:g id="gesture" example="Pinch">%1$s</xliff:g> tayinlab boʻlmaydi</string>
     <string name="command_run">Buyruqni bajarish</string>
-    <string name="command_add_to_sandfly_menu">SandFly menyusiga qoʻshish</string>
-    <string name="command_remove_from_sandfly_menu">SandFly menyusidan olib tashlash</string>
-    <string name="command_added_to_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> SandFly menyusiga qoʻshildi</string>
-    <string name="command_removed_from_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> SandFly menyusidan olib tashlandi</string>
+    <string name="command_add_to_karsa_menu">Karsa menyusiga qoʻshish</string>
+    <string name="command_remove_from_karsa_menu">Karsa menyusidan olib tashlash</string>
+    <string name="command_added_to_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> Karsa menyusiga qoʻshildi</string>
+    <string name="command_removed_from_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> Karsa menyusidan olib tashlandi</string>
     <string name="commands_search_hint">Buyruqlarni qidirish</string>
     <plurals name="commands_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ta buyruq</item>

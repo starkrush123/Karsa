@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">بازبینی انتهای خط</string>
     <string name="keycombo_menu_review_click">کلیک در مکان‌نمای بازبینی</string>
     <string name="keycombo_menu_review_long_click">کلیک طولانی در مکان‌نمای بازبینی</string>
-    <string name="keycombo_menu_review_move_to_focus">انتقال مکان‌نمای بازبینی به تمرکز SandFly</string>
-    <string name="keycombo_menu_focus_review_cursor">انتقال تمرکز SandFly به مکان‌نمای بازبینی</string>
+    <string name="keycombo_menu_review_move_to_focus">انتقال مکان‌نمای بازبینی به تمرکز Karsa</string>
+    <string name="keycombo_menu_focus_review_cursor">انتقال تمرکز Karsa به مکان‌نمای بازبینی</string>
     <string name="keycombo_menu_review_cursor_on">روشن کردن مکان‌نمای بازبینی</string>
     <string name="keycombo_menu_review_cursor_off">خاموش کردن مکان‌نمای بازبینی</string>
     <string name="keycombo_menu_recognize_screen_text">تشخیص نوشتار روی صفحه</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">شیء بعدی وجود ندارد</string>
     <string name="object_navigation_no_previous">شیء قبلی وجود ندارد</string>
     <string name="no_focusable_item">مورد قابل تمرکزی وجود ندارد</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">ارسال کلیدهای بدون کلید SandFly به این برنامه</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">ارسال کلیدهای بدون کلید Karsa به این برنامه</string>
     <string name="pass_keys_to_app_on">کلیدها به %1$s ارسال می‌شوند</string>
     <string name="pass_keys_to_app_off">کلیدها به %1$s ارسال نمی‌شوند</string>
     <plurals name="object_navigation_group">
         <item quantity="one">گروه، %d مورد</item>
         <item quantity="other">گروه، %d مورد</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">روشن یا خاموش کردن ورودی صفحه‌کلید SandFly</string>
-    <string name="keyboard_input_off">ورودی صفحه‌کلید SandFly خاموش</string>
-    <string name="keyboard_input_on">ورودی صفحه‌کلید SandFly روشن</string>
+    <string name="keycombo_menu_toggle_keyboard_input">روشن یا خاموش کردن ورودی صفحه‌کلید Karsa</string>
+    <string name="keyboard_input_off">ورودی صفحه‌کلید Karsa خاموش</string>
+    <string name="keyboard_input_on">ورودی صفحه‌کلید Karsa روشن</string>
 </resources>

@@ -1,9 +1,9 @@
-// The conversation about a report: what SandFly shows the reporter of the issue and its comments.
+// The conversation about a report: what Karsa shows the reporter of the issue and its comments.
 
-/** Marks a comment that the reporter wrote in SandFly. */
-export const USER_MARKER = '<!-- sandfly-user -->';
-/** Marks the comment that holds the SandFly log, which the reporter doesn't see. */
-export const LOG_MARKER = '<!-- sandfly-log -->';
+/** Marks a comment that the reporter wrote in Karsa. */
+export const USER_MARKER = '<!-- karsa-user -->';
+/** Marks the comment that holds the Karsa log, which the reporter doesn't see. */
+export const LOG_MARKER = '<!-- karsa-log -->';
 /** A developer comment that starts with this stays on GitHub and isn't shown to the reporter. */
 export const PRIVATE_PREFIX = '[private]';
 
@@ -14,7 +14,7 @@ const TOKEN = /^[A-Za-z0-9_-]{32,64}$/;
 
 /** The hidden line in the issue body that names the report, for finding it again. */
 export function reportIdLine(id) {
-  return `<!-- sandfly-report: ${id} -->`;
+  return `<!-- karsa-report: ${id} -->`;
 }
 
 /** Returns the reply text from parsed JSON, or throws an Error naming the bad field. */
@@ -42,9 +42,9 @@ function parseToken(value) {
   return value;
 }
 
-/** The comment that carries a reply the reporter wrote in SandFly. */
+/** The comment that carries a reply the reporter wrote in Karsa. */
 export function userComment(body) {
-  return `${USER_MARKER}\n**Reporter's reply, sent from SandFly:**\n\n${noMentions(body)}\n`;
+  return `${USER_MARKER}\n**Reporter's reply, sent from Karsa:**\n\n${noMentions(body)}\n`;
 }
 
 /**
@@ -53,11 +53,11 @@ export function userComment(body) {
  */
 export function messageOf(comment) {
   const body = comment.body || '';
-  if (body.includes(LOG_MARKER) || body.startsWith('SandFly log\n')) return null;
+  if (body.includes(LOG_MARKER) || body.startsWith('Karsa log\n')) return null;
   if (body.startsWith(USER_MARKER)) {
     const text = body
       .slice(USER_MARKER.length)
-      .replace(/^\s*\*\*Reporter's reply, sent from SandFly:\*\*\s*/, '')
+      .replace(/^\s*\*\*Reporter's reply, sent from Karsa:\*\*\s*/, '')
       .trim();
     return { id: comment.id, from: 'reporter', body: unbreakMentions(text), at: comment.created_at };
   }
@@ -78,7 +78,7 @@ export function statusOf(issue) {
   }
 }
 
-/** The thread for one report, as SandFly receives it. */
+/** The thread for one report, as Karsa receives it. */
 export function threadOf(token, issue, comments) {
   return {
     token,

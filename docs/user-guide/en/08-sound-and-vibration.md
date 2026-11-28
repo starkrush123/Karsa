@@ -1,6 +1,6 @@
 ## Sound, vibration and audio output {#sound}
 
-SandFly plays a sound and a vibration for actions and events, such as moving focus, activating an item, scrolling and opening a window. **Sound and vibration** in SandFly settings turns sounds and vibrations on and off, sets their volume and strength, and holds sound themes and control sounds. **Audio output** sets where speech and sounds play, at which volume, and what happens to other audio and to calls while SandFly is on.
+Karsa plays a sound and a vibration for actions and events, such as moving focus, activating an item, scrolling and opening a window. **Sound and vibration** in Karsa settings turns sounds and vibrations on and off, sets their volume and strength, and holds sound themes and control sounds. **Audio output** sets where speech and sounds play, at which volume, and what happens to other audio and to calls while Karsa is on.
 
 For the speech engine, voices, speech rate, speech volume and voice effects, see [](#speech). For the volume keys and **Volume change feedback**, see [](#buttons).
 
@@ -8,7 +8,7 @@ For the speech engine, voices, speech rate, speech volume and voice effects, see
 
 The **Sounds** group of **Sound and vibration** has these settings:
 
-- **Sound feedback**: plays the SandFly sounds. On by default. With it off, vibrations still play.
+- **Sound feedback**: plays the Karsa sounds. On by default. With it off, vibrations still play.
 - **Sound feedback volume**: the volume of the sounds, from 5 to 100 percent in steps of 5. The default is 50 percent.
 - **Sound themes**: opens the installed sound themes, control sounds and 3D audio. See [](#sound-themes).
 - **Actions available sound**: when the **Actions available** sound plays: **Off**, **When the item gets focus**, the default, or **After the item is spoken**. See [](#sound-actions-available).
@@ -21,9 +21,9 @@ To turn off a single sound and keep the rest, see [](#sound-individual).
 
 The **Vibration** group of **Sound and vibration** has these settings. On devices without a vibrator, the group isn't shown.
 
-- **Vibration feedback**: plays the SandFly vibrations. On by default. With it off, sounds still play.
+- **Vibration feedback**: plays the Karsa vibrations. On by default. With it off, sounds still play.
 - **Vibration strength**: how strong vibrations are, from 5 to 200 percent. The default is 100 percent. The setting is shown only on devices whose vibrator can vary its strength.
-- **Vibration type**: how vibrations are played. The list shows only the types the vibrator can play, and the setting is hidden when only one type is available. Until you choose a type, SandFly uses the first one in the list.
+- **Vibration type**: how vibrations are played. The list shows only the types the vibrator can play, and the setting is hidden when only one type is available. Until you choose a type, Karsa uses the first one in the list.
   - **Haptic effects**: composed effects such as clicks and ticks, on Android 11 and later with a vibrator that supports them.
   - **Pulses**: vibrations of varying strength, on vibrators that can vary their strength.
   - **On and off**: the vibrator turns on and off at full strength. Every vibrator can play this type.
@@ -54,7 +54,6 @@ The sounds, by the names shown in **Individual sounds and vibrations** and in th
 | **Edge gesture bottom**, **Edge gesture middle** and **Edge gesture top** | The stages of an edge gesture. Not on watches. |
 | **Insertion point moved** | Moving by character, word, line or paragraph moves the cursor in a text field that you edit. |
 | **Column wrap** and **Column wrap back** | A swipe moves focus to an item on a row below or above. |
-| **Agent task started**, **Agent task complete**, **Agent question**, **Agent stopped at a sensitive action** and **Agent task failed** | The SandFly Pro agent. Only in builds with SandFly Pro. See [](#pro). |
 | **Spelling error** | A misspelled word. |
 | **Link** | A link in text. |
 | **Formatted text** | Formatted text, such as bold. |
@@ -65,7 +64,7 @@ The sounds, by the names shown in **Individual sounds and vibrations** and in th
 | **On-device AI model loading** | The on-device AI model is loading. |
 | **Browse mode on** and **Browse mode off** | Browse mode turns on or off. See [](#web). |
 | **Keyboard opened** and **Keyboard closed** | An on-screen keyboard opens or closes. |
-| **SandFly notification** | SandFly posts a notification on a notification channel without a sound. |
+| **Karsa notification** | Karsa posts a notification on a notification channel without a sound. |
 | **Full charge** | The battery is fully charged, with **Announce full charge** on. See [](#verbosity-announcements). |
 | **Circle menu** | The items of the circle menu, eight notes. |
 | **Braille display connected**, **Braille display disconnected**, **Braille command failed**, **Braille auto scroll on**, **Braille auto scroll off** and **Braille keyboard calibrated** | Braille displays and the braille keyboard. See [](#braille). |
@@ -73,7 +72,7 @@ The sounds, by the names shown in **Individual sounds and vibrations** and in th
 
 #### Navigation sounds {#sound-navigation-sounds}
 
-SandFly plays no sound when a gesture starts or ends. These sounds give feedback during navigation instead:
+Karsa plays no sound when a gesture starts or ends. These sounds give feedback during navigation instead:
 
 - **Next reading control** and **Previous reading control** play when you select another reading control with a gesture, the circle menu, a keyboard shortcut or the braille keyboard.
 - The edge gesture sounds play when a finger touches an edge where an edge gesture starts (**Edge gesture bottom**, a low tick), when the gesture reaches its first stage (**Edge gesture middle**), and when it reaches its second stage (**Edge gesture top**). Sliding back plays the sound of the stage the finger returns to. Lifting the finger plays nothing. For edge gestures, see [](#gestures).
@@ -81,7 +80,7 @@ SandFly plays no sound when a gesture starts or ends. These sounds give feedback
 
 #### Actions available sound {#sound-actions-available}
 
-The **Actions available** sound plays for an item with actions of its app beyond the standard ones, such as Reply and Forward on a chat message in a messaging app. Activating, long pressing, scrolling, expanding and other standard actions don't count, so an ordinary button plays no **Actions available** sound. Keys of on-screen keyboards don't count either. The actions are in the **Actions** reading control and in the SandFly menu.
+The **Actions available** sound plays for an item with actions of its app beyond the standard ones, such as Reply and Forward on a chat message in a messaging app. Activating, long pressing, scrolling, expanding and other standard actions don't count, so an ordinary button plays no **Actions available** sound. Keys of on-screen keyboards don't count either. The actions are in the **Actions** reading control and in the Karsa menu.
 
 The sound has no built-in vibration; a sound theme can give it one.
 
@@ -91,11 +90,11 @@ The sound has no built-in vibration; a sound theme can give it one.
 - **When the item gets focus**: after the focus sound. The default. A vibration that the theme gives it plays in place of the focus vibration.
 - **After the item is spoken**: once the description of the item has been spoken to the end. If you move on before then, it doesn't play.
 
-To have SandFly say "Actions available" after such items, see [](#verbosity-items).
+To have Karsa say "Actions available" after such items, see [](#verbosity-items).
 
 #### Ticks while scrolling {#sound-scroll-ticks}
 
-While you scroll a list with two fingers, SandFly plays a light tick for each item that scrolls past, so a slow drag ticks slowly and a fast drag ticks quickly. In lists that don't report their items, a tick plays for every 48 dp of scrolling. The first tick plays as soon as the drag reaches the app. The scroll sound plays with the ticks, at most every 250 ms, and its pitch rises from the top of the list to the bottom. Scrolls that SandFly makes itself play the scroll sound only.
+While you scroll a list with two fingers, Karsa plays a light tick for each item that scrolls past, so a slow drag ticks slowly and a fast drag ticks quickly. In lists that don't report their items, a tick plays for every 48 dp of scrolling. The first tick plays as soon as the drag reaches the app. The scroll sound plays with the ticks, at most every 250 ms, and its pitch rises from the top of the list to the bottom. Scrolls that Karsa makes itself play the scroll sound only.
 
 ### Turn off individual sounds and vibrations {#sound-individual}
 
@@ -113,7 +112,7 @@ The **Vibrations** list also has switches for vibrations without a sound: **Anno
 
 ### Sound themes {#sound-themes}
 
-A sound theme is a set of sounds and vibrations that replace the built-in ones. Each theme also has its own **Control sounds and vibrations**, **3D audio** and **Still say the kind of control** settings. The built-in sounds are the **SandFly** theme, which can't be removed.
+A sound theme is a set of sounds and vibrations that replace the built-in ones. Each theme also has its own **Control sounds and vibrations**, **3D audio** and **Still say the kind of control** settings. The built-in sounds are the **Karsa** theme, which can't be removed.
 
 **Sound and vibration** > **Sound themes** has these parts:
 
@@ -128,10 +127,10 @@ A theme file is a ZIP file. To install one, use one of these:
 
 - **From a file**: choose a theme file with the system file picker.
 - **From a link**: enter or paste a link to a theme file, or to a GitHub repository with a theme in it, and choose **Install**. Links must start with `https`.
-- **From a source**: a list of repositories on GitHub, GitLab, Codeberg, Gitea or Bitbucket. Choose **Add source** and enter the address of a repository, such as `github.com/owner/repository`. Choose a source to list its theme files, and choose a theme file to install it. The list starts with the SandFly themes repository. **Remove source** removes a source from the list; themes installed from it stay installed.
-- Open a theme file with SandFly from a file manager or the downloads of a browser, or share a theme file or a link with SandFly from another app, and choose **Install sound theme**.
+- **From a source**: a list of repositories on GitHub, GitLab, Codeberg, Gitea or Bitbucket. Choose **Add source** and enter the address of a repository, such as `github.com/owner/repository`. Choose a source to list its theme files, and choose a theme file to install it. The list starts with the Karsa themes repository. **Remove source** removes a source from the list; themes installed from it stay installed.
+- Open a theme file with Karsa from a file manager or the downloads of a browser, or share a theme file or a link with Karsa from another app, and choose **Install sound theme**.
 
-Before installing, SandFly shows the author, the description, the number of sounds and vibrations, the license and any files it left out. Choose **Install and use** to install the theme and use it, or **Install** to install it and keep the theme in use. A theme with the same name as an installed theme replaces it.
+Before installing, Karsa shows the author, the description, the number of sounds and vibrations, the license and any files it left out. Choose **Install and use** to install the theme and use it, or **Install** to install it and keep the theme in use. A theme with the same name as an installed theme replaces it.
 
 Note: Watches have no file picker. On a watch, install themes from a link. **From a source** is available on phones only.
 
@@ -143,11 +142,11 @@ Note: Watches have no file picker. On a watch, install themes from a link. **Fro
    - **Use this theme**: switches to the theme, with its own control sound settings.
    - **About this theme**: shows the author, the description, the number of sounds and vibrations, the license and the website.
    - **Save as a theme file**: saves the theme as a ZIP file that you can share.
-   - **Remove**: removes the theme. Not available for the **SandFly** theme.
+   - **Remove**: removes the theme. Not available for the **Karsa** theme.
 
 #### Replace single sounds {#sound-themes-replace}
 
-You can replace any sound of the theme in use with a sound file. To replace sounds without installing a theme, use the **SandFly** theme.
+You can replace any sound of the theme in use with a sound file. To replace sounds without installing a theme, use the **Karsa** theme.
 
 1. Go to **Sound and vibration** > **Sound themes**.
 2. Under the settings of the theme in use, choose **Sounds**.
@@ -158,9 +157,9 @@ You can replace any sound of the theme in use with a sound file. To replace soun
    - **Change folder**: opens the folder picker to choose another folder for **Choose from folder**. Shown after a folder is chosen.
    - **Preview**: plays the sound.
    - **No sound**: plays no sound for the event.
-   - **Use SandFly's sound**: goes back to the built-in sound.
+   - **Use Karsa's sound**: goes back to the built-in sound.
 
-The summary of each sound shows **SandFly's sound**, **Theme sound** or **No sound**. The same actions are in the actions menu of each sound, as **Preview**, **Set to no sound**, **Use SandFly's sound** and **Choose a sound file**. **Use SandFly's sounds for all** removes every sound of the theme and uses the built-in sounds.
+The summary of each sound shows **Karsa's sound**, **Theme sound** or **No sound**. The same actions are in the actions menu of each sound, as **Preview**, **Set to no sound**, **Use Karsa's sound** and **Choose a sound file**. **Use Karsa's sounds for all** removes every sound of the theme and uses the built-in sounds.
 
 The sound list also has sounds that **Individual sounds and vibrations** doesn't: **Volume change**, which plays for each volume step when **Volume change feedback** is set to a tone (see [](#buttons)), and the braille keyboard typing sounds, which play with **Typing sounds** on in the braille keyboard settings (see [](#braille)).
 
@@ -174,7 +173,7 @@ The list shows subfolders first, then sound files, each sorted by name. Up to 2,
 - Choose a file to use it for the sound.
 - Choose a subfolder to list it. **Parent folder** or Back returns to the folder above.
 
-If the folder is removed or SandFly can no longer read it, the folder picker opens again.
+If the folder is removed or Karsa can no longer read it, the folder picker opens again.
 
 #### Create a sound theme {#sound-themes-create}
 
@@ -196,11 +195,11 @@ A theme file is a ZIP file with a `theme.json` file and the sound files, in the 
 - `theme.json` can set the name, author, description, license and website of the theme, its control sound settings, sounds set to no sound, and vibrations. A vibration can have up to three forms, for the three vibration types.
 - License and readme files, such as `LICENSE.txt` or `README.md`, are kept with the theme. Other files are left out.
 
-For the complete file format, with every sound and vibration name, see [Sound themes](https://github.com/aaron-gh/SandFly/blob/master/themes.md).
+For the complete file format, with every sound and vibration name, see [Sound themes](https://github.com/starkrush123/Karsa/blob/master/themes.md).
 
 ### Control sounds and vibrations {#sound-control-sounds}
 
-With control sounds on, focus on a control plays a sound and a vibration for its kind of control in place of the focus sound and vibration, and SandFly doesn't say the kind of control, such as "button". There are sounds for buttons, checkboxes (also switches and toggle buttons), radio buttons, edit fields, drop-down lists, sliders, images, clocks, tabs, menu items and list items, and on web pages, links and tree items.
+With control sounds on, focus on a control plays a sound and a vibration for its kind of control in place of the focus sound and vibration, and Karsa doesn't say the kind of control, such as "button". There are sounds for buttons, checkboxes (also switches and toggle buttons), radio buttons, edit fields, drop-down lists, sliders, images, clocks, tabs, menu items and list items, and on web pages, links and tree items.
 
 To turn on control sounds:
 
@@ -211,9 +210,9 @@ The settings under the theme in use:
 
 - **Control sounds and vibrations**: plays control sounds and vibrations.
 - **3D audio**: when control sounds play from the position of the control. See [](#sound-3d-audio).
-- **Still say the kind of control**: says the kind of control after its sound. On by default for the **SandFly** theme, off for other themes unless the theme sets it.
+- **Still say the kind of control**: says the kind of control after its sound. On by default for the **Karsa** theme, off for other themes unless the theme sets it.
 
-An item that isn't a control itself, such as a row in Settings, plays the sound of the first control in it, such as its switch, and otherwise the sound of its kind of item, such as a list item. Keys of the on-screen keyboard keep the focus sound. A control vibration plays with **Sound feedback** off, so you can tell controls apart by vibration. A kind of control whose sound is turned off in **Individual sounds and vibrations**, or set to no sound by the theme, plays the focus sound, and SandFly says the kind of control.
+An item that isn't a control itself, such as a row in Settings, plays the sound of the first control in it, such as its switch, and otherwise the sound of its kind of item, such as a list item. Keys of the on-screen keyboard keep the focus sound. A control vibration plays with **Sound feedback** off, so you can tell controls apart by vibration. A kind of control whose sound is turned off in **Individual sounds and vibrations**, or set to no sound by the theme, plays the focus sound, and Karsa says the kind of control.
 
 Each theme keeps its own control sound settings. Switching themes switches them.
 
@@ -223,17 +222,17 @@ Control sounds play from the position of the control on the screen: from the lef
 
 **3D audio** has these options:
 
-- **With headphones**: the default. 3D audio plays when SandFly audio goes to wired or USB headphones, a Bluetooth headset or headphones, or hearing aids. On Android 13 and later, SandFly checks where its audio plays, so a connected Bluetooth speaker or car that doesn't play SandFly audio doesn't count. On earlier versions, any connected headphones count.
+- **With headphones**: the default. 3D audio plays when Karsa audio goes to wired or USB headphones, a Bluetooth headset or headphones, or hearing aids. On Android 13 and later, Karsa checks where its audio plays, so a connected Bluetooth speaker or car that doesn't play Karsa audio doesn't count. On earlier versions, any connected headphones count.
 - **Always**: 3D audio also on the phone speaker.
 - **Never, only left and right**: the sounds move only between left and right.
 - **With headphones, centred otherwise**: 3D audio with headphones, as **With headphones**. On the phone speaker and other outputs, the sounds play from the centre, without moving between left and right.
 
 ### Audio output settings {#sound-audio-output}
 
-**Audio output** in SandFly settings has these settings:
+**Audio output** in Karsa settings has these settings:
 
 - **Audio output device**: where speech and sounds play. See [](#sound-output-device).
-- **Phone speaker with these devices**: outputs that move SandFly audio to the phone speaker while connected. See [](#sound-speaker-devices).
+- **Phone speaker with these devices**: outputs that move Karsa audio to the phone speaker while connected. See [](#sound-speaker-devices).
 - **Speaker when away from your ear**: switches calls between the earpiece and the speaker. See [](#sound-calls).
 - **Keep speech on the phone while casting**: see [](#sound-casting).
 - **Reset accessibility audio after calls**: see [](#sound-calls).
@@ -243,7 +242,7 @@ Control sounds play from the position of the control on the screen: from the lef
 
 ### Choose the audio output device {#sound-output-device}
 
-**Audio output** > **Audio output device** sets where SandFly speech and sounds play:
+**Audio output** > **Audio output device** sets where Karsa speech and sounds play:
 
 - **System default**: the default. Android chooses the output.
 - **Phone speaker**: the phone speaker, also while Bluetooth or wired headphones are connected.
@@ -257,13 +256,13 @@ The **Audio output device** reading control changes the setting with a swipe up 
 
 ### Play on the phone speaker with some devices {#sound-speaker-devices}
 
-**Audio output** > **Phone speaker with these devices** lists the Bluetooth, wired and USB outputs connected now and those connected before while SandFly was on. While a device that you check is connected, SandFly plays speech and sounds on the phone speaker, whatever **Audio output device** is set to. For example, check a Bluetooth speaker to have speech on the phone while music plays on the speaker, and leave your earbuds unchecked to have speech in them.
+**Audio output** > **Phone speaker with these devices** lists the Bluetooth, wired and USB outputs connected now and those connected before while Karsa was on. While a device that you check is connected, Karsa plays speech and sounds on the phone speaker, whatever **Audio output device** is set to. For example, check a Bluetooth speaker to have speech on the phone while music plays on the speaker, and leave your earbuds unchecked to have speech in them.
 
 Devices are listed by name, so two devices with the same name are one choice. Until a device has been connected, the setting shows "No Bluetooth or wired devices connected yet".
 
 ### Choose the volume for speech {#sound-speech-volume}
 
-**Audio output** > **Volume control for speech** sets the volume that speech and SandFly sounds play at:
+**Audio output** > **Volume control for speech** sets the volume that speech and Karsa sounds play at:
 
 - **Accessibility volume**: the default.
 - **Media volume**.
@@ -276,13 +275,13 @@ While speech doesn't use the accessibility volume, Android plays the accessibili
 
 The **Speech volume** reading control switches between these volumes, and the **Accessibility volume** reading control changes the accessibility volume. See [](#sound-reading-controls).
 
-### Lower other audio while SandFly speaks {#sound-ducking}
+### Lower other audio while Karsa speaks {#sound-ducking}
 
-**Audio output** > **Audio ducking** lowers the volume of other audio, such as music, while SandFly speaks. It's on by default. The **Audio ducking** reading control and the **Audio ducking** command, in the **Speech** group of commands, turn it on and off.
+**Audio output** > **Audio ducking** lowers the volume of other audio, such as music, while Karsa speaks. It's on by default. The **Audio ducking** reading control and the **Audio ducking** command, in the **Speech** group of commands, turn it on and off.
 
 ### Low-latency audio {#sound-low-latency}
 
-**Audio output** > **Low-latency audio** plays SandFly sounds and speech through the fastest audio path of the device, so they start sooner. It's on by default on phones and tablets and off by default on watches. If speech or sounds break up or sound wrong, turn it off.
+**Audio output** > **Low-latency audio** plays Karsa sounds and speech through the fastest audio path of the device, so they start sooner. It's on by default on phones and tablets and off by default on watches. If speech or sounds break up or sound wrong, turn it off.
 
 - Speech uses the fast path on Android 11 and later. On earlier versions, only sounds use it.
 - Speech plays the usual way during calls, shortly after a call starts or ends, while an app records with the microphone, and with speech engines that play their own audio.
@@ -290,22 +289,22 @@ The **Speech volume** reading control switches between these volumes, and the **
 
 ### Keep speech on the phone while casting {#sound-casting}
 
-**Audio output** > **Keep speech on the phone while casting** stops screen casting and screen mirroring from sending SandFly speech and sounds to the TV or speaker. Screen recordings then have no SandFly audio either. It's off by default. Requires Android 10 or later.
+**Audio output** > **Keep speech on the phone while casting** stops screen casting and screen mirroring from sending Karsa speech and sounds to the TV or speaker. Screen recordings then have no Karsa audio either. It's off by default. Requires Android 10 or later.
 
 ### Calls {#sound-calls}
 
 **Audio output** has two settings for calls.
 
-**Speaker when away from your ear** switches a call to the speaker when you take the phone away from your ear, and back to the earpiece when you hold it up again. It's off by default and requires Android 12 or later. It works only while SandFly is on and not paused, and only moves the call between the earpiece and the speaker: Bluetooth and wired headsets stay in use. A call that starts with the phone away from your ear goes to the speaker.
+**Speaker when away from your ear** switches a call to the speaker when you take the phone away from your ear, and back to the earpiece when you hold it up again. It's off by default and requires Android 12 or later. It works only while Karsa is on and not paused, and only moves the call between the earpiece and the speaker: Bluetooth and wired headsets stay in use. A call that starts with the phone away from your ear goes to the speaker.
 
 The setting needs a permission that Android doesn't give to screen readers. Until the permission is granted, the summary shows the command that grants it. To grant it, do one of these:
 
-- With Shizuku running, turn on the setting. SandFly grants the permission through Shizuku. See [](#updates).
+- With Shizuku running, turn on the setting. Karsa grants the permission through Shizuku. See [](#updates).
 - Run the command with adb. To copy the command, open the actions menu on the setting and choose **Copy command**. Then return to **Audio output**. Without Shizuku, the switch is unavailable until the permission is granted.
 
-SandFly uses the proximity sensor to detect the phone at your ear.
+Karsa uses the proximity sensor to detect the phone at your ear.
 
-**Reset accessibility audio after calls** moves SandFly audio back from the earpiece when Android leaves accessibility audio on the earpiece after a call, such as a call in a messaging app. It's off by default, requires Android 13 or later, and runs through Shizuku or root. Turning it on asks Shizuku to allow SandFly. Without Shizuku, the summary shows an adb command that resets the audio once; open the actions menu on the setting and choose **Copy command** to copy it.
+**Reset accessibility audio after calls** moves Karsa audio back from the earpiece when Android leaves accessibility audio on the earpiece after a call, such as a call in a messaging app. It's off by default, requires Android 13 or later, and runs through Shizuku or root. Turning it on asks Shizuku to allow Karsa. Without Shizuku, the summary shows an adb command that resets the audio once; open the actions menu on the setting and choose **Copy command** to copy it.
 
 ### Reading controls for sound and volume {#sound-reading-controls}
 

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_scripts">סקריפטים</string>
-    <string name="summary_pref_scripts">שינוי אופן הפעולה של SandFly באפליקציות</string>
+    <string name="summary_pref_scripts">שינוי אופן הפעולה של Karsa באפליקציות</string>
     <string name="script_import">ייבוא סקריפט</string>
-    <string name="script_install_label">התקנת סקריפט של SandFly</string>
+    <string name="script_install_label">התקנת סקריפט של Karsa</string>
     <string name="script_import_nothing">אין קובץ סקריפט להתקנה.</string>
     <string name="script_import_cannot_open">לא ניתן היה לפתוח את הקובץ.</string>
     <string name="script_import_repository">הקישור הזה מוביל למאגר שלם. יש לפתוח את הסקריפט הרצוי ולשתף את הקישור שלו.</string>
@@ -27,13 +27,13 @@
     <string name="script_author">מאת <xliff:g id="author">%1$s</xliff:g></string>
     <string name="script_install_title">להתקין את <xliff:g id="name">%1$s</xliff:g>?</string>
     <string name="script_install_can">זה יכול:</string>
-    <string name="script_signed">חתום על ידי SandFly.</string>
-    <string name="script_signature_changed">החתימה של SandFly לא תואמת: הסקריפט שונה אחרי החתימה, או שלא נחתם על ידי SandFly.</string>
-    <string name="script_unsigned">לא חתום על ידי SandFly.</string>
+    <string name="script_signed">חתום על ידי Karsa.</string>
+    <string name="script_signature_changed">החתימה של Karsa לא תואמת: הסקריפט שונה אחרי החתימה, או שלא נחתם על ידי Karsa.</string>
+    <string name="script_unsigned">לא חתום על ידי Karsa.</string>
     <string name="script_from_file">מקובץ.</string>
     <string name="script_from_link">מהקישור <xliff:g id="link">%1$s</xliff:g>.</string>
     <string name="script_from_source">ממקור הסקריפטים <xliff:g id="source">%1$s</xliff:g>.</string>
-    <string name="script_from_sandfly">כלול ב-SandFly.</string>
+    <string name="script_from_karsa">כלול ב-Karsa.</string>
     <string name="script_install_no_permissions">אין צורך בהרשאות.</string>
     <string name="script_install_button">התקנה</string>
     <string name="script_update_title">לעדכן את <xliff:g id="name">%1$s</xliff:g> ל<xliff:g id="version">%2$s</xliff:g>?</string>
@@ -47,15 +47,15 @@
     <string name="script_permission_sensitive"><xliff:g id="permission">%1$s</xliff:g>. יש לאפשר רק לסקריפטים מהימנים.</string>
     <string name="script_permission_screen">קריאת המסך</string>
     <string name="script_permission_actions">לחיצה, גלילה, הקלדה והזזת המיקוד</string>
-    <string name="script_permission_speech">קבלה ושינוי של הדיבור של SandFly</string>
+    <string name="script_permission_speech">קבלה ושינוי של הדיבור של Karsa</string>
     <string name="script_permission_passwords">קריאת שדות סיסמה</string>
-    <string name="script_permission_input">הוספת תנועות, מקשים, פריטי תפריט וכפתורי הקראה, והרצת פקודות של SandFly</string>
+    <string name="script_permission_input">הוספת תנועות, מקשים, פריטי תפריט וכפתורי הקראה, והרצת פקודות של Karsa</string>
     <string name="script_permission_network">שימוש באינטרנט</string>
     <string name="script_permission_clipboard">קריאה ושינוי של הלוח</string>
     <string name="script_permission_notifications">קריאה ושינוי של התראות מוקראות</string>
     <string name="script_permission_events">צפייה בכל הפעילות בכל אפליקציה, כולל הקלדה</string>
     <string name="script_permission_dialogs">הצגת תיבות דו-שיח מעל כל אפליקציה</string>
-    <string name="script_permission_java">הרצת קוד Java עם כל ההרשאות של SandFly, בכל אפליקציה</string>
+    <string name="script_permission_java">הרצת קוד Java עם כל ההרשאות של Karsa, בכל אפליקציה</string>
     <string name="script_dialog_title"><xliff:g id="script">%1$s</xliff:g>: <xliff:g id="title">%2$s</xliff:g></string>
     <string name="script_enabled">הפעלה</string>
     <string name="script_permissions_title">הרשאות</string>
@@ -70,7 +70,7 @@
     <string name="script_move_down">הרצה מאוחר יותר</string>
     <string name="script_order_summary">סדר ההפעלה של סקריפטים שמשנים את אותו דיבור. סקריפטים של אפליקציות פועלים ראשונים.</string>
     <string name="script_log">יומן</string>
-    <string name="script_log_summary">פלט ושגיאות מאז הפעלת SandFly</string>
+    <string name="script_log_summary">פלט ושגיאות מאז הפעלת Karsa</string>
     <string name="script_clear_storage">ניקוי נתונים מאוחסנים</string>
     <string name="script_storage_cleared">הנתונים המאוחסנים נוקו</string>
     <string name="script_remove">הסרה</string>
@@ -82,9 +82,9 @@
     <string name="script_log_copy">העתקת היומן</string>
     <string name="script_log_copied">יומן הועתק</string>
     <string name="script_log_entry"><xliff:g id="time">%1$s</xliff:g>, <xliff:g id="level">%2$s</xliff:g></string>
-    <string name="script_api_too_old">נדרש script API <xliff:g id="needed">%1$d</xliff:g> ואילך. ב-SandFly הזה יש <xliff:g id="current">%2$d</xliff:g>, ולכן חלקים מסוימים עשויים לא לעבוד.</string>
-    <string name="script_api_untested">נבדק עד script API <xliff:g id="tested">%1$d</xliff:g>. ב-SandFly הזה יש <xliff:g id="current">%2$d</xliff:g>, ולכן ייתכן שהסקריפט לא יעבוד כמצופה.</string>
-    <string name="script_state_incompatible">ייתכן שלא יעבוד עם גרסה זו של SandFly</string>
+    <string name="script_api_too_old">נדרש script API <xliff:g id="needed">%1$d</xliff:g> ואילך. ב-Karsa הזה יש <xliff:g id="current">%2$d</xliff:g>, ולכן חלקים מסוימים עשויים לא לעבוד.</string>
+    <string name="script_api_untested">נבדק עד script API <xliff:g id="tested">%1$d</xliff:g>. ב-Karsa הזה יש <xliff:g id="current">%2$d</xliff:g>, ולכן ייתכן שהסקריפט לא יעבוד כמצופה.</string>
+    <string name="script_state_incompatible">ייתכן שלא יעבוד עם גרסה זו של Karsa</string>
     <string name="script_api_range">API של סקריפטים מ-<xliff:g id="min">%1$d</xliff:g> עד <xliff:g id="tested">%2$d</xliff:g></string>
     <string name="script_compatibility_title">תאימות</string>
     <string name="script_install_anyway">התקנה בכל זאת</string>
@@ -103,13 +103,13 @@
     <string name="summary_copy_screen_tree_menu">העתקת כל הפריטים במסך כטקסט, לכתיבת סקריפטים</string>
     <string name="script_inspect_clip_label">פרטי פריט</string>
     <string name="summary_inspect_item_menu">הצגת פרטי הפריט האחרון שהיה בפוקוס, לכתיבת סקריפטים ומאקרו</string>
-    <string name="script_keys_backtalk_modifier">מקש השינוי של SandFly</string>
+    <string name="script_keys_backtalk_modifier">מקש השינוי של Karsa</string>
     <string name="script_keys_then"><xliff:g id="first">%1$s</xliff:g>, ואז <xliff:g id="second">%2$s</xliff:g></string>
     <string name="script_commands_category">פקודות</string>
-    <string name="script_commands_summary">תנועות ומקשים של סקריפט פועל קודמים לאלה של SandFly. כדי לשמור על אלה של SandFly, יש להשבית אותם בסקריפט.</string>
+    <string name="script_commands_summary">תנועות ומקשים של סקריפט פועל קודמים לאלה של Karsa. כדי לשמור על אלה של Karsa, יש להשבית אותם בסקריפט.</string>
     <string name="script_binding_gesture">תנועה: <xliff:g id="gesture">%1$s</xliff:g></string>
     <string name="script_binding_keys">מקשים: <xliff:g id="keys">%1$s</xliff:g></string>
-    <string name="script_binding_menu">תפריט SandFly</string>
+    <string name="script_binding_menu">תפריט Karsa</string>
     <string name="script_binding_control">כפתורי ההקראה</string>
     <string name="script_binding_none">ללא</string>
     <string name="script_binding_turn_on">הפעלה</string>
@@ -117,7 +117,7 @@
     <string name="script_binding_restore">שחזור ברירות המחדל</string>
     <string name="script_binding_restored">ברירות המחדל שוחזרו</string>
     <string name="script_binding_perform">יש לבצע תנועה או ללחוץ על מקשים</string>
-    <string name="script_binding_perform_summary">הקצאת התנועה הבאה, או מקשים שנלחצים עם מקש השינוי של SandFly</string>
+    <string name="script_binding_perform_summary">הקצאת התנועה הבאה, או מקשים שנלחצים עם מקש השינוי של Karsa</string>
     <string name="script_binding_perform_message">יש לבצע את התנועה או ללחוץ על המקשים.</string>
     <string name="script_binding_assign_title">להקצות את <xliff:g id="binding">%1$s</xliff:g> ל-<xliff:g id="command">%2$s</xliff:g>?</string>
     <string name="script_binding_assign">הקצאה</string>
@@ -169,7 +169,7 @@
     <string name="item_details_script">פרטים לסקריפטים</string>
     <string name="item_details_app">אפליקציה</string>
     <string name="script_permission_system">חזרה אחורה או למסך הבית, פתיחת התראות, הצגת רשימת האפליקציות ופתיחת אפליקציות, הגדרות וקישורים, שליחת Intent לאפליקציות, שינוי עוצמת הקול, מצב הצלצול והגדרות המכשיר כמו Wi-Fi והפנס, שליטה במדיה, הגדרת טיימרים ושעונים מעוררים והתחלת שיחות והודעות</string>
-    <string name="script_from_code">הוזן ב-SandFly.</string>
+    <string name="script_from_code">הוזן ב-Karsa.</string>
     <string name="script_code_view">הצגת הקוד</string>
     <string name="script_code_edit">עריכת הקוד</string>
     <string name="script_code_new">סקריפט חדש מקוד</string>

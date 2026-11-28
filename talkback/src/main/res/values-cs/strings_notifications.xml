@@ -37,7 +37,7 @@
     <string name="notification_private_format_message">Vysloví se místo obsahu soukromého oznámení. Zástupné symboly: {app}, {category} a {time}.</string>
     <string name="notification_category_voice">Hlas</string>
     <string name="notification_voice_title">Hlas</string>
-    <string name="notification_voice_sandfly">Hlas SandFly</string>
+    <string name="notification_voice_karsa">Hlas Karsa</string>
     <string name="notification_detect_language_title">Zjistit jazyk</string>
     <string name="notification_detect_language_summary">Každé oznámení se přečte v jazyce, ve kterém je napsané. Vyžaduje „Automaticky přepínat jazyk“ v sekci Převod textu na řeč.</string>
     <string name="notification_sound_before_title">Zvuk před oznámením</string>
@@ -117,7 +117,7 @@
     <string name="notification_summary_newest_first_title">Nejdříve nejnovější</string>
     <string name="notification_summary_name_title">Vaše jméno</string>
     <string name="notification_summary_gap_title">Pauza mezi oznámeními</string>
-    <string name="notification_summary_needs_sandfly">Chcete-li číst oznámení, zapněte SandFly</string>
+    <string name="notification_summary_needs_karsa">Chcete-li číst oznámení, zapněte Karsa</string>
     <string name="notification_summary_no_access">Přístup k oznámením je vypnutý</string>
     <string name="notification_summary_morning">Dobré ráno.</string>
     <string name="notification_summary_afternoon">Dobré odpoledne.</string>
@@ -199,7 +199,7 @@
     <string name="notification_outcome_busy">Nepřečteno: bylo přečteno jiné oznámení</string>
     <string name="notification_outcome_call">Oznámeno jako příchozí telefonní hovor</string>
     <string name="notification_outcome_waiting">Čeká na přečtení</string>
-    <string name="notification_outcome_sandfly_voice">Přečteno hlasem SandFly: hlasový profil selhal</string>
+    <string name="notification_outcome_karsa_voice">Přečteno hlasem Karsa: hlasový profil selhal</string>
     <string name="notification_outcome_silenced">Nepřečteno: řeč ztlumena</string>
     <string name="notification_outcome_cancelled">Nepřečteno: zastaveno před začátkem</string>
     <string name="notification_outcome_too_many">Nepřečteno: čeká příliš mnoho oznámení</string>
@@ -251,7 +251,7 @@
     <string name="notification_time_end">Do</string>
     <string name="notification_time_days">Dny</string>
     <string name="notification_time_range"><xliff:g id="start" example="22:00">%1$s</xliff:g> až <xliff:g id="end" example="07:00">%2$s</xliff:g></string>
-    <string name="notification_permission_needed">SandFly potřebuje toto povolení pro tuto podmínku</string>
+    <string name="notification_permission_needed">Karsa potřebuje toto povolení pro tuto podmínku</string>
     <string name="notification_cond_bluetooth"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g> je připojeno</string>
     <string name="notification_cond_bluetooth_not"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g> není připojeno</string>
     <string name="notification_cond_bluetooth_any">Je připojeno audio zařízení Bluetooth</string>
@@ -296,13 +296,13 @@
     <string name="notification_action_always_read">číst i v tichých hodinách a dalších dobách, kdy se oznámení nečtou</string>
     <string name="notification_action_voice">číst hlasovým profilem</string>
     <string name="notification_action_voice_value">číst profilem <xliff:g id="profile" example="DECtalk">%1$s</xliff:g></string>
-    <string name="notification_action_voice_sandfly">číst hlasem SandFly</string>
+    <string name="notification_action_voice_karsa">číst hlasem Karsa</string>
     <string name="notification_voice_removed">Odstraněný hlasový profil</string>
     <string name="notification_action_format_value">použít formát řeči <xliff:g id="format" example="{app}: {title}">%1$s</xliff:g></string>
     <string name="notification_action_max_words_value">číst až <xliff:g id="words" example="10 words">%1$s</xliff:g></string>
     <string name="notification_off">Vypnuto</string>
     <string name="notification_on">Zapnuto</string>
-    <string name="notification_never_again">Dokud se SandFly nerestartuje</string>
+    <string name="notification_never_again">Dokud se Karsa nerestartuje</string>
     <string name="notification_percent"><xliff:g id="percent" example="100">%1$d</xliff:g>%%</string>
     <string name="notification_speech_tile_label">Čtení oznámení nahlas</string>
     <string name="notification_speech_now_on">Čtení oznámení nahlas povoleno</string>
@@ -313,8 +313,8 @@
     <string name="shortcut_read_last_notification">Znovu přečíst poslední oznámení</string>
     <string name="shortcut_stop_notification">Zastavit čtení oznámení</string>
     <string name="notification_test_posting">Za 5 sekund se zobrazí testovací oznámení</string>
-    <string name="notification_test_not_allowed">Nejprve povolte SandFly zobrazovat oznámení</string>
-    <string name="notification_test_content_title">SandFly test</string>
+    <string name="notification_test_not_allowed">Nejprve povolte Karsa zobrazovat oznámení</string>
+    <string name="notification_test_content_title">Karsa test</string>
     <string name="notification_test_content_text">Toto je testovací oznámení přečtené podle vašeho nastavení oznámení. 123456</string>
     <string name="notification_automation_on">Zapnout čtení oznámení</string>
     <string name="notification_automation_off">Vypnout čtení oznámení</string>
@@ -416,5 +416,5 @@
         <item quantity="many"><xliff:g id="percent" example="76">%d</xliff:g> procenta</item>
         <item quantity="other"><xliff:g id="percent" example="76">%d</xliff:g> procent</item>
     </plurals>
-    <string name="notification_over_other_voice_title">Číst přes řeč SandFly jiným hlasem</string>
+    <string name="notification_over_other_voice_title">Číst přes řeč Karsa jiným hlasem</string>
 </resources>

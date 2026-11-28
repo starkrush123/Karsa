@@ -21,14 +21,14 @@
     <string name="command_replace_gesture"><xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g> đang chạy lệnh <xliff:g id="old_command" example="Read from top">%2$s</xliff:g>. Dùng cử chỉ này cho <xliff:g id="new_command" example="Describe image">%3$s</xliff:g>?</string>
     <string name="commands_category_activation">Kích hoạt</string>
     <string name="commands_category_media">Nội dung nghe nhìn và âm lượng</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">Cuộn</string>
     <string name="commands_category_speech">Lời nói</string>
     <string name="commands_category_tables">Bảng</string>
     <string name="commands_category_web">Web</string>
     <string name="item_list_current">Hiện tại</string>
     <string name="item_list_not_in_reading_controls">Không có trong Chế độ điều khiển chức năng đọc</string>
-    <string name="item_list_not_in_sandfly_menu">Không có trong Trình đơn SandFly</string>
+    <string name="item_list_not_in_karsa_menu">Không có trong Trình đơn Karsa</string>
     <string name="item_list_options">Tuỳ chọn</string>
     <string name="sounds_category_sounds">Âm thanh</string>
     <string name="sounds_category_vibration">Rung</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm">Xoá <xliff:g id="name" example="AI">%1$s</xliff:g> và mọi thứ trong đó?</string>
     <string name="menu_moved">Đã chuyển đến <xliff:g id="place" example="AI">%1$s</xliff:g></string>
     <string name="menu_reset">Đặt lại về mặc định</string>
-    <string name="menu_reset_confirm">Đặt lại trình đơn SandFly về các mục và thứ tự mặc định?</string>
+    <string name="menu_reset_confirm">Đặt lại trình đơn Karsa về các mục và thứ tự mặc định?</string>
     <string name="menu_assign">Cử chỉ và phím tắt</string>
     <string name="shortcut_app_gestures_for_app">Cử chỉ cho ứng dụng này</string>
     <string name="title_pref_shizuku_root_screen">Shizuku và root</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">Hãy thực hiện cử chỉ.</string>
     <string name="command_gesture_not_assignable">Không gán được <xliff:g id="gesture" example="Pinch">%1$s</xliff:g></string>
     <string name="command_run">Chạy lệnh</string>
-    <string name="command_add_to_sandfly_menu">Thêm vào trình đơn SandFly</string>
-    <string name="command_remove_from_sandfly_menu">Xoá khỏi trình đơn SandFly</string>
-    <string name="command_added_to_sandfly_menu">Đã thêm <xliff:g id="command" example="Describe image">%1$s</xliff:g> vào trình đơn SandFly</string>
-    <string name="command_removed_from_sandfly_menu">Đã xoá <xliff:g id="command" example="Describe image">%1$s</xliff:g> khỏi trình đơn SandFly</string>
+    <string name="command_add_to_karsa_menu">Thêm vào trình đơn Karsa</string>
+    <string name="command_remove_from_karsa_menu">Xoá khỏi trình đơn Karsa</string>
+    <string name="command_added_to_karsa_menu">Đã thêm <xliff:g id="command" example="Describe image">%1$s</xliff:g> vào trình đơn Karsa</string>
+    <string name="command_removed_from_karsa_menu">Đã xoá <xliff:g id="command" example="Describe image">%1$s</xliff:g> khỏi trình đơn Karsa</string>
     <string name="commands_search_hint">Tìm lệnh</string>
     <plurals name="commands_search_results">
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> lệnh</item>

@@ -21,14 +21,14 @@
     <string name="command_replace_gesture"><xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g> သည် <xliff:g id="old_command" example="Read from top">%2$s</xliff:g> ကို လုပ်ဆောင်သည်။ ၎င်းကို <xliff:g id="new_command" example="Describe image">%3$s</xliff:g> အတွက် အစားသုံးမလား။</string>
     <string name="commands_category_activation">စတင်အသုံးပြုခြင်း</string>
     <string name="commands_category_media">မီဒီယာနှင့် အသံအတိုးအကျယ်</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">လှိမ့်ခြင်း</string>
     <string name="commands_category_speech">စကားပြော</string>
     <string name="commands_category_tables">ဇယားများ</string>
     <string name="commands_category_web">ဝဘ်</string>
     <string name="item_list_current">လက်ရှိ</string>
     <string name="item_list_not_in_reading_controls">စာဖတ်ခြင်းထိန်းချုပ်မှုများတွင် မပါ</string>
-    <string name="item_list_not_in_sandfly_menu">SandFly မီနူးတွင် မပါ</string>
+    <string name="item_list_not_in_karsa_menu">Karsa မီနူးတွင် မပါ</string>
     <string name="item_list_options">ရွေးစရာများ</string>
     <string name="sounds_category_sounds">အသံများ</string>
     <string name="sounds_category_vibration">တုန်ခါမှု</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm"><xliff:g id="name" example="AI">%1$s</xliff:g> နှင့် အထဲရှိ အားလုံးကို ဖျက်မလား။</string>
     <string name="menu_moved"><xliff:g id="place" example="AI">%1$s</xliff:g> သို့ ရွှေ့ပြီး</string>
     <string name="menu_reset">ပုံသေသို့ ပြန်လည်သတ်မှတ်ရန်</string>
-    <string name="menu_reset_confirm">SandFly မီနူးကို ပုံသေ အရာများနှင့် အစီအစဉ်သို့ ပြန်လည်သတ်မှတ်မလား။</string>
+    <string name="menu_reset_confirm">Karsa မီနူးကို ပုံသေ အရာများနှင့် အစီအစဉ်သို့ ပြန်လည်သတ်မှတ်မလား။</string>
     <string name="menu_assign">လက်ဟန်များနှင့် လက်ကွက်ဖြတ်လမ်း</string>
     <string name="shortcut_app_gestures_for_app">ဤအက်ပ်အတွက် လက်ဟန်များ</string>
     <string name="title_pref_shizuku_root_screen">Shizuku နှင့် root</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">လက်ဟန်ကို လုပ်ပါ။</string>
     <string name="command_gesture_not_assignable"><xliff:g id="gesture" example="Pinch">%1$s</xliff:g> ကို သတ်မှတ်၍မရပါ</string>
     <string name="command_run">ကွန်မန်း လုပ်ဆောင်ရန်</string>
-    <string name="command_add_to_sandfly_menu">SandFly မီနူးသို့ ထည့်ရန်</string>
-    <string name="command_remove_from_sandfly_menu">SandFly မီနူးမှ ဖယ်ရှားရန်</string>
-    <string name="command_added_to_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> ကို SandFly မီနူးသို့ ထည့်ပြီးပါပြီ</string>
-    <string name="command_removed_from_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> ကို SandFly မီနူးမှ ဖယ်ရှားပြီးပါပြီ</string>
+    <string name="command_add_to_karsa_menu">Karsa မီနူးသို့ ထည့်ရန်</string>
+    <string name="command_remove_from_karsa_menu">Karsa မီနူးမှ ဖယ်ရှားရန်</string>
+    <string name="command_added_to_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> ကို Karsa မီနူးသို့ ထည့်ပြီးပါပြီ</string>
+    <string name="command_removed_from_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> ကို Karsa မီနူးမှ ဖယ်ရှားပြီးပါပြီ</string>
     <string name="commands_search_hint">ကွန်မန်းများ ရှာရန်</string>
     <plurals name="commands_search_results">
         <item quantity="other">ကွန်မန်း <xliff:g id="count" example="12">%d</xliff:g> ခု</item>

@@ -32,7 +32,7 @@ enum class ScriptPermission(val key: String, val sensitive: Boolean, @StringRes 
   NOTIFICATIONS("notifications", true, R.string.script_permission_notifications),
   EVENTS("events", true, R.string.script_permission_events),
   DIALOGS("dialogs", true, R.string.script_permission_dialogs),
-  // LuaJava's java module: the script can do anything SandFly can, and no other permission limits it.
+  // LuaJava's java module: the script can do anything Karsa can, and no other permission limits it.
   JAVA("java", true, R.string.script_permission_java);
 
   companion object {
@@ -77,7 +77,7 @@ data class ScriptSetting(
     NUMBER("number"),
     BUTTON("button", hasValue = false),
     /**
-     * A SandFly command that the user chooses as for a gesture, or one of the script's own
+     * A Karsa command that the user chooses as for a gesture, or one of the script's own
      * [options], or an empty text for none.
      */
     COMMAND("command"),
@@ -254,7 +254,7 @@ data class ScriptCommand(
 
 enum class ApiCompatibility {
   COMPATIBLE,
-  SANDFLY_TOO_OLD,
+  KARSA_TOO_OLD,
   UNTESTED,
 }
 
@@ -288,7 +288,7 @@ data class ScriptManifest(
   val compatibility: ApiCompatibility
     get() =
       when {
-        API_VERSION < minApiVersion -> ApiCompatibility.SANDFLY_TOO_OLD
+        API_VERSION < minApiVersion -> ApiCompatibility.KARSA_TOO_OLD
         BREAKING_API_VERSION > testedApiVersion -> ApiCompatibility.UNTESTED
         else -> ApiCompatibility.COMPATIBLE
       }
@@ -327,7 +327,7 @@ data class ScriptManifest(
   fun compatibilityWarning(context: Context): String? =
     when (compatibility) {
       ApiCompatibility.COMPATIBLE -> null
-      ApiCompatibility.SANDFLY_TOO_OLD ->
+      ApiCompatibility.KARSA_TOO_OLD ->
         context.getString(R.string.script_api_too_old, minApiVersion, API_VERSION)
       ApiCompatibility.UNTESTED ->
         context.getString(R.string.script_api_untested, testedApiVersion, API_VERSION)

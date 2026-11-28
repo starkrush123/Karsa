@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="update_move_title">Backtalk Aaron が SandFly になりました</string>
-    <string name="update_move_notification_text">SandFly をインストールしてください。設定とカスタムラベルは SandFly にコピーされます。タップしてインストールします。</string>
-    <string name="update_move_dialog_message">Backtalk Aaron は別のスクリーン リーダー SandFly になり、今後は更新されません。SandFly をインストールしてください。設定とカスタムラベルは SandFly にコピーされます。その後 SandFly をオンにすると、Backtalk Aaron はオフになります。</string>
-    <string name="update_move_installing">SandFly をインストールしています。設定とカスタムラベルは SandFly にコピーされます。</string>
-    <string name="update_move_turn_on">SandFly をオンにしてください。その後 Backtalk Aaron はオフになります。</string>
+    <string name="update_move_title">Backtalk Aaron が Karsa になりました</string>
+    <string name="update_move_notification_text">Karsa をインストールしてください。設定とカスタムラベルは Karsa にコピーされます。タップしてインストールします。</string>
+    <string name="update_move_dialog_message">Backtalk Aaron は別のスクリーン リーダー Karsa になり、今後は更新されません。Karsa をインストールしてください。設定とカスタムラベルは Karsa にコピーされます。その後 Karsa をオンにすると、Backtalk Aaron はオフになります。</string>
+    <string name="update_move_installing">Karsa をインストールしています。設定とカスタムラベルは Karsa にコピーされます。</string>
+    <string name="update_move_turn_on">Karsa をオンにしてください。その後 Backtalk Aaron はオフになります。</string>
     <string name="update_wrong_package">ダウンロードしたファイルはこのアプリのビルドではないため、インストールされませんでした</string>
     <string name="migration_moved_title">Backtalk Aaron からコピーされた設定</string>
     <string name="migration_moved_text">タップすると Backtalk Aaron をアンインストールします。</string>

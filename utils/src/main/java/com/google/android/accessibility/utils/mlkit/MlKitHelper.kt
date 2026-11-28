@@ -373,7 +373,7 @@ constructor(
     @Volatile private var appContext: Context? = null
     @Volatile private var instance: MlKitHelper? = null
 
-    /** Called when SandFly's process starts, for the users that have no context. */
+    /** Called when Karsa's process starts, for the users that have no context. */
     @JvmStatic
     fun initialize(context: Context) {
       appContext = context.applicationContext ?: context

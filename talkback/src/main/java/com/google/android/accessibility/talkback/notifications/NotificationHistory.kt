@@ -20,7 +20,7 @@ import androidx.annotation.MainThread
 
 /**
  * The notifications that arrived lately, read or not, with why each was not read. It is kept in
- * memory only, so it is gone when SandFly stops, and holds at most [MAX] notifications.
+ * memory only, so it is gone when Karsa stops, and holds at most [MAX] notifications.
  */
 object NotificationHistory {
   const val MAX = 100
@@ -44,7 +44,7 @@ object NotificationHistory {
   /** The newest notification that was read. */
   @MainThread
   fun lastRead(): Entry? =
-    entries.lastOrNull { it.outcome == Outcome.READ || it.outcome == Outcome.READ_IN_SANDFLY_VOICE }
+    entries.lastOrNull { it.outcome == Outcome.READ || it.outcome == Outcome.READ_IN_KARSA_VOICE }
 
   @MainThread
   fun add(entry: Entry) {

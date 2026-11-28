@@ -35,7 +35,7 @@ class ScriptKeysTest {
   }
 
   @Test
-  fun keysAreTheSandFlyModifierOtherModifiersAndAKey() {
+  fun keysAreTheKarsaModifierOtherModifiersAndAKey() {
     assertEquals(ScriptInput.Keys(0, KeyEvent.KEYCODE_N), ScriptInput.parseKeys("sf+n"))
     assertEquals(
       ScriptInput.Keys(KeyEvent.META_SHIFT_ON, KeyEvent.KEYCODE_N),
@@ -61,13 +61,13 @@ class ScriptKeysTest {
   }
 
   @Test
-  fun onlyTheFirstKeysIncludeTheSandFlyModifier() {
+  fun onlyTheFirstKeysIncludeTheKarsaModifier() {
     rejects("sf+t, sf+s")
     rejects("t, sf+s")
   }
 
   @Test
-  fun keysCanLeaveOutTheSandFlyModifier() {
+  fun keysCanLeaveOutTheKarsaModifier() {
     assertEquals(ScriptInput.Keys(0, KeyEvent.KEYCODE_K, plain = true), ScriptInput.parseKeys("k"))
     assertEquals(
       ScriptInput.Keys(KeyEvent.META_SHIFT_ON, KeyEvent.KEYCODE_N, plain = true),
@@ -84,7 +84,7 @@ class ScriptKeysTest {
   }
 
   @Test
-  fun aSecondKeyFollowsKeysWithoutTheSandFlyModifier() {
+  fun aSecondKeyFollowsKeysWithoutTheKarsaModifier() {
     val keys = ScriptInput.parseKeys("t, s")
 
     assertEquals(ScriptInput.Keys(0, KeyEvent.KEYCODE_T, plain = true), keys.first)
@@ -92,7 +92,7 @@ class ScriptKeysTest {
   }
 
   @Test
-  fun keysWithAndWithoutTheSandFlyModifierDiffer() {
+  fun keysWithAndWithoutTheKarsaModifierDiffer() {
     val plain = ScriptInput.parseKeys("shift+n")
     val withModifier = ScriptInput.parseKeys("sf+shift+n")
 

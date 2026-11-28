@@ -120,7 +120,7 @@ object CommandBindings {
       } else {
         0
       }
-    // Two-finger swipes scroll on their own while multi-finger gestures work, unless SandFly
+    // Two-finger swipes scroll on their own while multi-finger gestures work, unless Karsa
     // handles them.
     val reserved =
       if (
@@ -140,7 +140,7 @@ object CommandBindings {
             gestureSet,
           ),
           it.title ?: it.baseKey,
-          GestureLayout.defaultValue(context, prefs, it.baseKey, it.sandFlyDefault),
+          GestureLayout.defaultValue(context, prefs, it.baseKey, it.karsaDefault),
           it.baseKey,
         )
       }

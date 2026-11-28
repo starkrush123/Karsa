@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Appuyez <xliff:g id="taps">%1$s</xliff:g> avec <xliff:g id="fingers">%2$s</xliff:g>. Posez les doigts ensemble et levez-les ensemble, rapidement, sans glisser.</string>
     <string name="gesture_trainer_how_taps_quick">Faites des appuis rapides et au même endroit : l\'appui suivant doit venir dans les <xliff:g id="gap">%1$d</xliff:g> ms après le précédent.</string>
     <string name="gesture_trainer_how_hold">Posez <xliff:g id="fingers">%1$s</xliff:g> ensemble sur l\'écran et gardez-les immobiles, sans glisser, pendant au moins <xliff:g id="hold">%2$d</xliff:g> ms.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Si aucune autre commande n\'est attribuée, ce geste désactive SandFly. Pendant les exercices, il n\'exécute rien.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Si aucune autre commande n\'est attribuée, ce geste désactive Karsa. Pendant les exercices, il n\'exécute rien.</string>
     <string name="gesture_trainer_how_taps_hold">Appuyez <xliff:g id="taps">%1$s</xliff:g> avec <xliff:g id="fingers">%2$s</xliff:g>, et au dernier appui laissez les doigts sur l\'écran, immobiles, pendant au moins <xliff:g id="hold">%3$d</xliff:g> ms.</string>
     <string name="gesture_trainer_how_three_finger_hand">Utilisez le pouce, l\'index et le majeur.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Placez l\'index et le majeur l\'un à côté de l\'autre, et le pouce et l\'annulaire à quelques centimètres de chaque côté. Puis rapprochez les quatre bouts des doigts en un seul point.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Les secousses sont légères. Une valeur plus élevée pour <xliff:g id="setting">%1$s</xliff:g> détecte des secousses plus légères, et peut détecter le transport du téléphone comme une secousse.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Le deuxième balayage commence tard. Une valeur plus longue pour <xliff:g id="setting">%1$s</xliff:g> permet un deuxième balayage plus tardif, et un balayage simple attend alors plus longtemps avant de s\'exécuter.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> est activé.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> est désactivé : les balayages à deux doigts font défiler l\'application, et un frottement fait le plus souvent défiler aussi. Avec ce paramètre activé, les balayages à deux doigts exécutent des commandes SandFly au lieu de faire défiler.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> est désactivé : les balayages à deux doigts font défiler l\'application, et un frottement fait le plus souvent défiler aussi. Avec ce paramètre activé, les balayages à deux doigts exécutent des commandes Karsa au lieu de faire défiler.</string>
     <string name="gesture_trainer_measure_first_stroke">premier balayage <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">deuxième balayage <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">geste entier <xliff:g id="ms">%1$d</xliff:g> ms</string>

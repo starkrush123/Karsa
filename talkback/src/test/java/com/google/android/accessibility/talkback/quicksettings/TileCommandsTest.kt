@@ -64,7 +64,7 @@ class TileCommandsTest {
 
   @Test
   fun systemTileIsNamedAsTheSystemNamesItNow() {
-    // After the phone's language changed, SandFly found the tile under its new name.
+    // After the phone's language changed, Karsa found the tile under its new name.
     SystemTiles.remember(context, listOf(QuickItem.SystemTile("DeviceControl", "Urządzenia")))
     assertEquals("Urządzenia", TileCommands.label(context, TileCommands.valueOf(smartThings)))
     // A tile found by its name alone keeps that name.
@@ -73,7 +73,7 @@ class TileCommandsTest {
   }
 
   @Test
-  fun controlIsNamedAsSandFlysPanelNamesIt() {
+  fun controlIsNamedAsKarsasPanelNamesIt() {
     val value = TileCommands.valueOf(QuickItem.Control(QuickControl.WIFI))
     assertEquals("QS_TILE:WIFI", value)
     assertEquals(context.getString(R.string.quick_settings_wifi), TileCommands.label(context, value))
@@ -123,7 +123,7 @@ class TileCommandsTest {
   }
 
   @Test
-  fun foundSystemTilesAreCommandsWithSandFlysControlsForThem() {
+  fun foundSystemTilesAreCommandsWithKarsasControlsForThem() {
     // Galaxy phones name the sound mode tile by the mode, and Pixels have Wi-Fi as Internet.
     SystemTiles.remember(
       context,
@@ -178,7 +178,7 @@ class TileCommandsTest {
   }
 
   @Test
-  fun controlsNeedShizukuOnlyForWhatAndroidDoesNotLetSandFlyChange() {
+  fun controlsNeedShizukuOnlyForWhatAndroidDoesNotLetKarsaChange() {
     val controls = QuickControls(context)
     assertTrue(controls.needsShizuku(QuickControl.WIFI))
     assertFalse(controls.needsShizuku(QuickControl.SOUND_MODE))

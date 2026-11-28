@@ -827,7 +827,7 @@ public class AccessibilityFocusInterpreter
 
   /**
    * Whether the user's fingers scrolled the page. The page also scrolls itself to show an item that
-   * a swipe or continuous reading focused, and that scroll is not one of SandFly's scroll actions.
+   * a swipe or continuous reading focused, and that scroll is not one of Karsa's scroll actions.
    */
   private boolean isUserScroll(
       ManualScrollInterpretation interpretation, @Nullable AccessibilityNodeInfoCompat scrolled) {

@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps"><xliff:g id="fingers">%2$s</xliff:g> سے <xliff:g id="taps">%1$s</xliff:g> تھپتھپائیں۔ انگلیوں کو ایک ساتھ رکھیں اور ایک ساتھ، تیزی سے، سلائیڈ کیے بغیر اٹھائیں۔</string>
     <string name="gesture_trainer_how_taps_quick">تھپتھپاہٹیں تیز اور ایک ہی جگہ پر رکھیں: اگلی تھپتھپاہٹ پچھلی کے <xliff:g id="gap">%1$d</xliff:g> ms کے اندر ہونی چاہیے۔</string>
     <string name="gesture_trainer_how_hold"><xliff:g id="fingers">%1$s</xliff:g> کو ایک ساتھ اسکرین پر رکھیں اور سلائیڈ کیے بغیر کم از کم <xliff:g id="hold">%2$d</xliff:g> ms تک ساکن رکھیں۔</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">کوئی اور کمانڈ تفویض نہ ہو تو یہ اشارہ SandFly کو بند کر دیتا ہے۔ ٹرینر میں یہ کچھ نہیں چلاتا۔</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">کوئی اور کمانڈ تفویض نہ ہو تو یہ اشارہ Karsa کو بند کر دیتا ہے۔ ٹرینر میں یہ کچھ نہیں چلاتا۔</string>
     <string name="gesture_trainer_how_taps_hold"><xliff:g id="fingers">%2$s</xliff:g> سے <xliff:g id="taps">%1$s</xliff:g> تھپتھپائیں، اور آخری تھپتھپاہٹ پر انگلیوں کو کم از کم <xliff:g id="hold">%3$d</xliff:g> ms تک اسکرین پر ساکن چھوڑ دیں۔</string>
     <string name="gesture_trainer_how_three_finger_hand">انگوٹھا، شہادت کی انگلی اور درمیانی انگلی استعمال کریں۔</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">شہادت کی انگلی اور درمیانی انگلی کو ساتھ ساتھ رکھیں، اور انگوٹھے اور انگوٹھی والی انگلی کو دونوں طرف چند سینٹی میٹر دور رکھیں۔ پھر چاروں انگلیوں کے سروں کو ایک نقطے پر لے آئیں۔</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">ہلانا ہلکا ہے۔ زیادہ <xliff:g id="setting">%1$s</xliff:g> ہلکے ہلانے کو پہچانتا ہے، اور فون کو ساتھ لے جانے کو ہلانا سمجھ سکتا ہے۔</string>
     <string name="gesture_trainer_advice_two_stroke_time">دوسرا سوائپ دیر سے شروع ہوتا ہے۔ لمبا <xliff:g id="setting">%1$s</xliff:g> دوسرے سوائپ کو دیر سے شروع کرنے کی اجازت دیتا ہے، اور تب اکیلا سوائپ چلنے سے پہلے زیادہ انتظار کرتا ہے۔</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> آن ہے۔</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> آف ہے: 2 انگلیوں والے سوائپس ایپ کو اسکرول کرتے ہیں، اور رگڑنا بھی زیادہ تر اسکرول کرتا ہے۔ ترتیب آن ہونے پر 2 انگلیوں والے سوائپس اسکرول کرنے کے بجائے SandFly کمانڈز چلاتے ہیں۔</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> آف ہے: 2 انگلیوں والے سوائپس ایپ کو اسکرول کرتے ہیں، اور رگڑنا بھی زیادہ تر اسکرول کرتا ہے۔ ترتیب آن ہونے پر 2 انگلیوں والے سوائپس اسکرول کرنے کے بجائے Karsa کمانڈز چلاتے ہیں۔</string>
     <string name="gesture_trainer_measure_first_stroke">پہلا سوائپ <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">دوسرا سوائپ <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">پورا اشارہ <xliff:g id="ms">%1$d</xliff:g> ms</string>

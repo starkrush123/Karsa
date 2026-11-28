@@ -39,7 +39,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowLooper
 
-/** One-finger swipes in three directions, through the gesture matchers as SandFly sets them up. */
+/** One-finger swipes in three directions, through the gesture matchers as Karsa sets them up. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class ThreePartSwipesTest {

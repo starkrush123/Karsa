@@ -45,8 +45,8 @@ public class PerformActionUtils {
   private static volatile long lastActionOutsideKeyboard = Long.MIN_VALUE / 2;
 
   /**
-   * When SandFly last clicked an item or moved a cursor outside the keyboard, in uptime
-   * milliseconds: the cursor moves and text changes that follow are SandFly's, not the keyboard's.
+   * When Karsa last clicked an item or moved a cursor outside the keyboard, in uptime
+   * milliseconds: the cursor moves and text changes that follow are Karsa's, not the keyboard's.
    */
   public static long lastActionOutsideKeyboard() {
     return lastActionOutsideKeyboard;

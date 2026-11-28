@@ -34,7 +34,7 @@ import org.json.JSONObject
 
 /**
  * Records an action of a built script's rule as the user does it: each item pressed or
- * long-pressed, with SandFly or by touch, becomes a step. The first press on an item the rule names
+ * long-pressed, with Karsa or by touch, becomes a step. The first press on an item the rule names
  * makes it the action's item; later presses in it are found in the item, and others, such as menu
  * entries, on screen. Steps are kept as queries that find the same item in any item like it.
  */
@@ -51,7 +51,7 @@ object ScriptActionRecorder {
   @Volatile private var recording: Recording? = null
 
   private val listener =
-    PerformActionUtils.ActionListener { node, action -> record(node, action, fromSandFly = true) }
+    PerformActionUtils.ActionListener { node, action -> record(node, action, fromKarsa = true) }
 
   /** Starts recording, ending any recording before it, and shows the notification that ends it. */
   fun start(context: Context, scriptId: String, ruleIndex: Int, title: String, match: JSONObject) {
@@ -74,7 +74,7 @@ object ScriptActionRecorder {
     return ended?.let { synchronized(it) { it.steps.toList() } }.orEmpty()
   }
 
-  /** A press made by touch, which the app reports. Presses SandFly made are recorded already. */
+  /** A press made by touch, which the app reports. Presses Karsa made are recorded already. */
   fun onEvent(event: AccessibilityEvent) {
     if (recording == null) return
     val action =
@@ -84,16 +84,16 @@ object ScriptActionRecorder {
         else -> return
       }
     val source = event.source ?: return
-    record(AccessibilityNodeInfoCompat.wrap(source), action, fromSandFly = false)
+    record(AccessibilityNodeInfoCompat.wrap(source), action, fromKarsa = false)
   }
 
-  private fun record(node: AccessibilityNodeInfoCompat, action: Int, fromSandFly: Boolean) {
+  private fun record(node: AccessibilityNodeInfoCompat, action: Int, fromKarsa: Boolean) {
     if (action != AccessibilityNodeInfo.ACTION_CLICK && action != AccessibilityNodeInfo.ACTION_LONG_CLICK) return
     val current = recording ?: return
     synchronized(current) {
       val now = SystemClock.uptimeMillis()
-      // The app reports a press SandFly made too, on the same item or one around it.
-      if (!fromSandFly && now - current.lastTime < SAME_PRESS_MS) return
+      // The app reports a press Karsa made too, on the same item or one around it.
+      if (!fromKarsa && now - current.lastTime < SAME_PRESS_MS) return
       if (node == current.lastNode && now - current.lastTime < SAME_PRESS_MS) return
       var item = current.item
       if (item == null) {
@@ -107,12 +107,12 @@ object ScriptActionRecorder {
       val target =
         if (node == item) JSONObject()
         else ItemPattern.target(current.row, ItemInspector.snapshot(node, TARGET_DEPTH)) ?: return
-      // A long press by touch, or SandFly's double-tap and hold, which passes a held touch to the
+      // A long press by touch, or Karsa's double-tap and hold, which passes a held touch to the
       // app, is kept as a held touch: some apps act only on that.
       val verb =
         when {
           action != AccessibilityNodeInfo.ACTION_LONG_CLICK -> "click"
-          fromSandFly -> "longClick"
+          fromKarsa -> "longClick"
           else -> "touchHold"
         }
       current.steps += JSONObject().put(verb, target).put("where", if (inItem) "item" else "screen")

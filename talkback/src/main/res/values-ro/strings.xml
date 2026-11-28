@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">Când este activată, aplicația SandFly oferă feedback rostit, astfel încât să-ți poți folosi dispozitivul fără a privi ecranul. Poate fi utilă persoanelor nevăzătoare sau cu vedere slabă.\n\nPentru a naviga folosind SandFly:\n• glisează la dreapta sau la stânga pentru a trece de la un element la altul; \n• atinge de două ori pentru a activa un element;\n• trage cu două degete pentru a derula.\n\nPentru a dezactiva SandFly:\n• atinge comutatorul. Va apărea un contur. Atinge de două ori comutatorul.\n• pe mesajul de confirmare, atinge OK. Apoi atinge de două ori OK.</string>
-  <string name="talkback_service_html_description"><![CDATA[Când funcția SandFly este activată, oferă feedback rostit, ca să poți folosi dispozitivul fără să te uiți la ecran. Funcția SandFly este destinată situațiilor sau utilizatorilor cu dificultăți în a vedea ecranul.<br><br><b>Cum se folosește SandFly</b><br>• Glisează spre dreapta sau spre stânga pentru a trece de la un element la altul<br>• Atinge de două ori pentru a activa un element<br>• Trage cu două degete pentru a derula<br><b>Cum se dezactivează SandFly</b><br>1. În Setări, atinge <b>Folosește SandFly</b>. Va apărea un contur. Atinge-l de două ori.<br>2. În mesajul de confirmare, atinge <b>Oprește</b>. Va apărea un contur. Atinge-l de două ori.]]></string>
+  <string name="talkback_service_description">Când este activată, aplicația Karsa oferă feedback rostit, astfel încât să-ți poți folosi dispozitivul fără a privi ecranul. Poate fi utilă persoanelor nevăzătoare sau cu vedere slabă.\n\nPentru a naviga folosind Karsa:\n• glisează la dreapta sau la stânga pentru a trece de la un element la altul; \n• atinge de două ori pentru a activa un element;\n• trage cu două degete pentru a derula.\n\nPentru a dezactiva Karsa:\n• atinge comutatorul. Va apărea un contur. Atinge de două ori comutatorul.\n• pe mesajul de confirmare, atinge OK. Apoi atinge de două ori OK.</string>
+  <string name="talkback_service_html_description"><![CDATA[Când funcția Karsa este activată, oferă feedback rostit, ca să poți folosi dispozitivul fără să te uiți la ecran. Funcția Karsa este destinată situațiilor sau utilizatorilor cu dificultăți în a vedea ecranul.<br><br><b>Cum se folosește Karsa</b><br>• Glisează spre dreapta sau spre stânga pentru a trece de la un element la altul<br>• Atinge de două ori pentru a activa un element<br>• Trage cu două degete pentru a derula<br><b>Cum se dezactivează Karsa</b><br>1. În Setări, atinge <b>Folosește Karsa</b>. Va apărea un contur. Atinge-l de două ori.<br>2. În mesajul de confirmare, atinge <b>Oprește</b>. Va apărea un contur. Atinge-l de două ori.]]></string>
   <string name="talkback_service_summary">Folosește un cititor de ecran pentru a auzi elementele rostite cu voce tare</string>
-  <string name="talkback_preferences_title">Setări SandFly</string>
+  <string name="talkback_preferences_title">Setări Karsa</string>
   <string name="tts_preferences_title">Redarea vocală a textului</string>
   <string name="language_options">Limbi</string>
   <string name="spoken_language">Limba vorbită</string>
@@ -13,7 +13,7 @@
   <string name="label_manager_summary_title">Gestionează etichetele personalizate</string>
   <string name="label_manager_package_title">Gestionează etichete pentru %1$s</string>
   <string name="manage_label">Gestionează eticheta</string>
-  <string name="label_manager_no_packages_message">Momentan nu există etichete personalizate\n\n<b>Cum să creezi o etichetă personalizată</b>\nNavighează la o imagine neetichetată și adaugă o etichetă din meniul SandFly</string>
+  <string name="label_manager_no_packages_message">Momentan nu există etichete personalizate\n\n<b>Cum să creezi o etichetă personalizată</b>\nNavighează la o imagine neetichetată și adaugă o etichetă din meniul Karsa</string>
   <string name="label_manager_timestamp_text">Ultima modificare: %1$s</string>
   <string name="search_mode_cancel">Căutare anulată.</string>
   <string name="notification_type_status_started">A început</string>
@@ -69,7 +69,7 @@
   <string name="summary_pref_allow_frequent_content_change_announcement">Aici sunt incluse actualizările la descărcare, urmărirea indicațiilor rutiere și multe altele. Când opțiunea este dezactivată, vei primi actualizări mai puțin frecvente.</string>
   <string name="title_pref_explore_by_touch">Explorează prin atingere</string>
   <string name="title_pref_category_controls">Comenzi</string>
-  <string name="title_pref_category_reduce_latency_summary">Aceste setări fac ca SandFly să răspundă mai rapid după ce atingeți ecranul</string>
+  <string name="title_pref_category_reduce_latency_summary">Aceste setări fac ca Karsa să răspundă mai rapid după ce atingeți ecranul</string>
   <string name="reset_latency_settings_title">Restabilește toate setările pentru decalaj</string>
   <string name="title_pref_single_tap">Atinge o singură dată pentru a activa</string>
   <string name="summary_pref_single_tap">Atinge o dată elementul focalizat pentru a activa. Navigare mai rapidă decât cu atingerea dublă.</string>
@@ -78,7 +78,7 @@
   <string name="title_pref_category_manage_focus_indicator">Indicator de focalizare</string>
   <string name="title_pref_category_manage_gestures">Gesturi</string>
   <string name="title_pref_manage_labels">Etichete personalizate</string>
-  <string name="title_pref_category_context_menu">Meniul SandFly</string>
+  <string name="title_pref_category_context_menu">Meniul Karsa</string>
   <string name="title_pref_category_selector_menu">Comenzi pentru citire</string>
   <string name="title_pref_category_navigation_menu">Editează opțiunile de navigare</string>
   <string name="title_pref_manage_keyboard_shortcuts">Comenzi rapide de la tastatură</string>
@@ -88,13 +88,13 @@
   <string name="title_pref_show_tos">Termeni și condiții</string>
   <string name="title_pref_show_privacy_policy">Politica de confidențialitate</string>
   <string name="title_pref_category_fingerprint_touch_shortcuts">Redea gesturi ce implică amprenta</string>
-  <string name="title_pref_category_tutorial">Tutorial SandFly</string>
+  <string name="title_pref_category_tutorial">Tutorial Karsa</string>
   <string name="title_pref_category_help_no_tutorial">Ajutor</string>
   <string name="title_pref_advanced_settings">Setări avansate</string>
-  <string name="title_pref_show_exit_watermark">Afișează instrucțiunile pentru dezactivarea SandFly</string>
-  <string name="summary_pref_show_exit_watermark">Când SandFly pornește, se afișează cum poate fi dezactivat</string>
-  <string name="talkback_exit_watermark_text">SandFly este activat. Apasă lung ecranul cu două degete timp de 5 secunde pentru a-l dezactiva. Pentru a nu mai afișa acest mesaj, atinge cu trei degete pentru a deschide meniul SandFly.</string>
-  <string name="talkback_exit_watermark_hint_text">Se afișează un banner care indică faptul că SandFly este activat. Pentru a dezactiva SandFly, apasă ecranul cu două degete timp de 5 secunde. Pentru a elimina bannerul, accesează Setările SandFly.</string>
+  <string name="title_pref_show_exit_watermark">Afișează instrucțiunile pentru dezactivarea Karsa</string>
+  <string name="summary_pref_show_exit_watermark">Când Karsa pornește, se afișează cum poate fi dezactivat</string>
+  <string name="talkback_exit_watermark_text">Karsa este activat. Apasă lung ecranul cu două degete timp de 5 secunde pentru a-l dezactiva. Pentru a nu mai afișa acest mesaj, atinge cu trei degete pentru a deschide meniul Karsa.</string>
+  <string name="talkback_exit_watermark_hint_text">Se afișează un banner care indică faptul că Karsa este activat. Pentru a dezactiva Karsa, apasă ecranul cu două degete timp de 5 secunde. Pentru a elimina bannerul, accesează Setările Karsa.</string>
   <string name="reset_gesture_settings_title">Setările de resetare a gesturilor</string>
   <string name="one_finger_gestures_title">Cu un deget</string>
   <string name="one_finger_back_forth_gestures_title">Cu un deget înainte și înapoi</string>
@@ -110,7 +110,7 @@
   <string name="pref_verbosity_preset_change">Presetarea „%1$s” pentru informațiile rostite este acum activă.</string>
   <string name="pref_gesture_set_entry_0">0</string>
   <string name="pref_gesture_set_entry_1">1</string>
-  <string name="keycombo_keymap_changes_instruction_title">Actualizează configurarea de taste SandFly</string>
+  <string name="keycombo_keymap_changes_instruction_title">Actualizează configurarea de taste Karsa</string>
   <string name="keycombo_keymap_changes_activity_content">Pentru a folosi comenzile rapide, accesează Setări și treci de la configurarea de taste clasică la cea prestabilită.
       &lt;br&gt;&lt;br&gt;&lt;b&gt;Ce diferă la configurarea de taste prestabilită?&lt;/b&gt;
       &lt;br&gt;&lt;br&gt;&lt;ul&gt;&lt;li&gt;Există mai multe acțiuni de navigare și navigare pe web.&lt;/li&gt;
@@ -122,12 +122,12 @@
   <string name="keycombo_menu_select_keymap">Alege o aranjare a tastelor</string>
   <string name="keycombo_menu_reset_keymap">Resetează aranjarea tastelor</string>
   <string name="keycombo_menu_view_system_keyboard_shortcuts">Vezi comenzile rapide de la tastatură ale sistemului</string>
-  <string name="keycombo_menu_choose_trigger_modifier">Alege tasta SandFly</string>
-  <string name="keycombo_menu_announce_new_trigger_modifier">Tasta SandFly a fost schimbată în %1$s.</string>
+  <string name="keycombo_menu_choose_trigger_modifier">Alege tasta Karsa</string>
+  <string name="keycombo_menu_announce_new_trigger_modifier">Tasta Karsa a fost schimbată în %1$s.</string>
   <string name="keycombo_menu_announce_active_keymap">%1$s este acum activă.</string>
   <string name="keycombo_menu_announce_reset_keymap">Aranjarea tastelor a fost resetată.</string>
   <string name="keycombo_announce_shortcut_not_supported">Comanda rapidă nu este acceptată</string>
-  <string name="value_new_keymap">Aranjarea tastelor SandFly</string>
+  <string name="value_new_keymap">Aranjarea tastelor Karsa</string>
   <string name="keycombo_menu_category_navigation">Acțiuni de navigare</string>
   <string name="keycombo_menu_navigate_up">Categoria anterioară (pe baza comenzilor pentru citire)</string>
   <string name="keycombo_menu_navigate_down">Categoria următoare (pe baza comenzilor pentru citire)</string>
@@ -174,12 +174,12 @@
   <string name="keycombo_menu_other_show_link_list">Afișează lista de linkuri</string>
   <string name="keycombo_menu_other_show_control_list">Afișează lista de comenzi</string>
   <string name="keycombo_menu_other_show_table_list">Afișează lista de tabele</string>
-  <string name="keycombo_menu_other_talkback_context_menu">Afișați meniul SandFly</string>
+  <string name="keycombo_menu_other_talkback_context_menu">Afișați meniul Karsa</string>
   <string name="keycombo_menu_other_custom_actions">Afișează acțiunile</string>
   <string name="keycombo_menu_other_language_options">Afișează limbile instalate</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">Copiază ultima expresie rostită</string>
   <string name="keycombo_menu_other_open_tts_settings">Deschide setările redării vocale a textului</string>
-  <string name="keycombo_menu_other_open_talkback_settings">Deschide setările SandFly</string>
+  <string name="keycombo_menu_other_open_talkback_settings">Deschide setările Karsa</string>
   <string name="keycombo_menu_other_report_issue">Trimite feedback</string>
   <string name="keycombo_menu_other_cycle_typing_echo">Repetă ecoul la tastare</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">Afișează lista de comenzi rapide de la tastatură</string>
@@ -252,7 +252,7 @@
   <string name="message_in_reset_keymap_confirm_dialog">Sigur dorești să resetezi tastele de comenzi rapide pentru această aranjare a tastelor la valorile prestabilite? Reține că acțiunea este ireversibilă.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Resetează</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s în modul de navigare</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Apasă combinația de taste cu tasta SandFly %1$s pentru a seta o nouă comandă rapidă.</string>
+  <string name="keycombo_assign_dialog_default_keymap_instruction">Apasă combinația de taste cu tasta Karsa %1$s pentru a seta o nouă comandă rapidă.</string>
   <string name="keycombo_unassigned">Neatribuit</string>
   <string name="save_button_in_keycombo_assign_dialog">Salvează</string>
   <string name="clear_button_in_keycombo_assign_dialog">Șterge</string>
@@ -278,7 +278,7 @@
   <string name="pref_node_desc_order_title">Ordinea detaliilor articolului</string>
   <string name="pref_time_feedback_format_title">Formatul orei</string>
   <string name="title_pref_latency_reduction">Redu decalajul</string>
-  <string name="talkback_latency_reduction_summary">Faceți SandFly să răspundă mai rapid după ce atingeți ecranul</string>
+  <string name="talkback_latency_reduction_summary">Faceți Karsa să răspundă mai rapid după ce atingeți ecranul</string>
   <string name="summary_pref_intonation">Rostește literele șterse pe un ton mai înalt</string>
   <string name="title_pref_brailledisplay">Afișaj Braille</string>
   <string name="title_pref_brailleime">Tastatura Braille</string>
@@ -304,14 +304,14 @@
   <string name="title_pref_typing_confirmation">Metoda de tastare</string>
   <string name="title_pref_typing_long_tap_duration">Întârziere la atingerea lungă în timpul introducerii textului</string>
   <string name="title_pref_touch_explore_timeout">Decalajul focalizării pentru introducerea textului</string>
-  <string name="message_pref_touch_explore_latency">O întârziere mai scurtă face ca SandFly să vorbească mai devreme după ce atingeți tastatura.\n\nAlegeți o întârziere</string>
+  <string name="message_pref_touch_explore_latency">O întârziere mai scurtă face ca Karsa să vorbească mai devreme după ce atingeți tastatura.\n\nAlegeți o întârziere</string>
   <string name="title_pref_touch_focus_timeout">Decalajul focalizării</string>
-  <string name="title_pref_talkback_gesture_detection">Gestionează gesturile în SandFly</string>
-  <string name="toast_pref_talkback_gesture_detection">Dezactivează, apoi reactivează SandFly pentru a activa setarea.</string>
+  <string name="title_pref_talkback_gesture_detection">Gestionează gesturile în Karsa</string>
+  <string name="toast_pref_talkback_gesture_detection">Dezactivează, apoi reactivează Karsa pentru a activa setarea.</string>
   <string name="title_pref_auto_image_captioning">Descrieri automate</string>
   <string name="title_pref_gemini_settings">Setări pentru Gemini</string>
   <string name="title_pref_gemini_enabled">Comenzi vocale Gemini</string>
-  <string name="title_pref_category_automatic_description_summary">Obține descrieri detaliate ale imaginilor AI când selectezi Descrie imaginea din meniul SandFly.\n\nPoți obține descrieri automate și când focalizezi pe o imagine sau o pictogramă. Descrierile automate funcționează fără conexiune la internet.</string>
+  <string name="title_pref_category_automatic_description_summary">Obține descrieri detaliate ale imaginilor AI când selectezi Descrie imaginea din meniul Karsa.\n\nPoți obține descrieri automate și când focalizezi pe o imagine sau o pictogramă. Descrierile automate funcționează fără conexiune la internet.</string>
   <string name="title_pref_icon_detection">Descrieri automate ale pictogramelor</string>
   <string name="title_pref_image_description">Descrieri automate ale imaginilor</string>
   <string name="title_pref_text_recognition">Descrieri automate pentru textul din imagini</string>
@@ -343,8 +343,8 @@
   <string name="summary_pref_gemini_support_disabled">Gemini este dezactivat</string>
   <string name="screen_dimmed">Ecranul a fost ascuns</string>
   <string name="screen_brightness_restored">Se afișează ecranul</string>
-  <string name="screen_dimming_exit_instruction_line1">Serviciul de accesibilitate SandFly a ascuns ecranul</string>
-  <string name="screen_dimming_exit_instruction_line2">Ca să schimbi, <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> ca să deschizi meniul SandFly, selectează „<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\", apoi atinge de două ori.</string>
+  <string name="screen_dimming_exit_instruction_line1">Serviciul de accesibilitate Karsa a ascuns ecranul</string>
+  <string name="screen_dimming_exit_instruction_line2">Ca să schimbi, <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> ca să deschizi meniul Karsa, selectează „<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\", apoi atinge de două ori.</string>
   <string name="shortcut_title_basic_navigation">Navigarea de bază</string>
   <string name="shortcut_title_system_actions">Acțiuni asupra sistemului</string>
   <string name="shortcut_title_reading_control">Lectură</string>
@@ -372,7 +372,7 @@
   <string name="shortcut_notifications">Notificări</string>
   <string name="shortcut_quick_settings">Setări rapide</string>
   <string name="shortcut_show_custom_actions">Afișează acțiuni personalizate</string>
-  <string name="shortcut_talkback_breakout">Deschide meniul SandFly</string>
+  <string name="shortcut_talkback_breakout">Deschide meniul Karsa</string>
   <string name="shortcut_pause_or_resume_feedback">Întrerupe sau reia vorbirea</string>
   <string name="shortcut_toggle_voice_feedback">Activează sau dezactivează vorbirea</string>
   <string name="shortcut_read_from_top">Citește de sus</string>
@@ -387,10 +387,10 @@
   <string name="shortcut_perform_click_action">Activează</string>
   <string name="shortcut_perform_double_click_action">Dă dublu clic</string>
   <string name="shortcut_perform_long_click_action">Atinge lung</string>
-  <string name="talkback_menu_title">Meniul SandFly</string>
+  <string name="talkback_menu_title">Meniul Karsa</string>
   <string name="talkback_menu_close_button_text">@string/close_string</string>
   <string name="talkback_menu_more_options_text">Mai multe opțiuni de meniu sunt disponibile după ce finalizezi configurarea sau deblochezi dispozitivul</string>
-  <string name="talkback_menu_title_content_description">Meniul SandFly. Glisează spre dreapta pentru a explora opțiunile din meniul SandFly.\n\nPentru a reveni la tutorial, glisează spre stânga sau spre dreapta cu două degete dinspre marginea ecranului.</string>
+  <string name="talkback_menu_title_content_description">Meniul Karsa. Glisează spre dreapta pentru a explora opțiunile din meniul Karsa.\n\nPentru a reveni la tutorial, glisează spre stânga sau spre dreapta cu două degete dinspre marginea ecranului.</string>
   <string name="shortcut_show_language_options">Schimbă limba vorbită</string>
   <string name="shortcut_select_next_setting">Următoarea comandă pentru citire</string>
   <string name="shortcut_select_previous_setting">Comanda pentru citire anterioară</string>
@@ -468,7 +468,7 @@
   <string name="title_show_screen_search">Căutare pe ecran</string>
   <string name="title_show_voice_commands">Comenzi vocale</string>
   <string name="title_show_keyboard_shortcuts">Comenzi rapide de la tastatură</string>
-  <string name="talkback_show_talkback_settings">Setări SandFly</string>
+  <string name="talkback_show_talkback_settings">Setări Karsa</string>
   <string name="title_show_braille_display_settings">Setări pentru afișajul Braille</string>
   <string name="title_granularity_default">Navigare prestabilită</string>
   <string name="title_action_dismiss">Închide</string>
@@ -487,15 +487,15 @@
   <string name="summary_granularity">Citește pe caractere, cuvinte, rânduri și altele</string>
   <string name="summary_read_from_top">Începând de sus, citește toate elementele de pe ecran</string>
   <string name="summary_read_from_current">Începând de la elementul focalizat, citește toate elementele de pe ecran</string>
-  <string name="summary_copy_last_spoken_phrase">Copiază ultima expresie rostită de SandFly în clipboard ca să poți insera textul</string>
-  <string name="summary_spell_last_spoken_phrase">Rostește fiecare literă a ultimei expresii rostite de SandFly</string>
-  <string name="summary_repeat_last_spoken_phrase">Ascultă din nou ultima expresie rostită de SandFly</string>
+  <string name="summary_copy_last_spoken_phrase">Copiază ultima expresie rostită de Karsa în clipboard ca să poți insera textul</string>
+  <string name="summary_spell_last_spoken_phrase">Rostește fiecare literă a ultimei expresii rostite de Karsa</string>
+  <string name="summary_repeat_last_spoken_phrase">Ascultă din nou ultima expresie rostită de Karsa</string>
   <string name="summary_perform_screen_search">Introdu un termen de căutare ca să găsești textul respectiv pe ecran</string>
-  <string name="summary_voice_commands">Folosește vocea pentru a controla SandFly</string>
+  <string name="summary_voice_commands">Folosește vocea pentru a controla Karsa</string>
   <string name="summary_show_hide_screen">Ascunde ecranul, astfel încât să nu fie vizibil pentru alte persoane în locurile publice. După ascunderea ecranului, adu-l înapoi în starea normală.</string>
   <string name="summary_control_speak_time">Schimbă opțiunea de rostire a orei cu voce tare când activezi ecranul</string>
   <string name="summary_show_keyboard_shortcuts_preferences">Deschide lista de comenzi rapide de la tastatură</string>
-  <string name="summary_talkback_preferences">Deschide setările SandFly</string>
+  <string name="summary_talkback_preferences">Deschide setările Karsa</string>
   <string name="summary_braile_display_preferences">Deschide setările afișajului Braille</string>
   <string name="summary_system_actions">Accesează Toate aplicațiile &gt; Setări rapide</string>
   <string name="summary_tts_settings">Deschide setările redării vocale a textului</string>
@@ -536,14 +536,14 @@
   <string name="summary_row">Treci de la un rând la altul într-un tabel</string>
   <string name="summary_column">Treci de la o coloană la alta într-un tabel</string>
   <string name="summary_granularity_default">Citește câte un element pe rând</string>
-  <string name="summary_speech_rate">Modifică viteza de rostire a funcției SandFly</string>
+  <string name="summary_speech_rate">Modifică viteza de rostire a funcției Karsa</string>
   <string name="summary_selector_menu_verbosity">Stabilește dacă tastele, indiciile și altele sunt citite cu voce tare</string>
   <string name="summary_selector_menu_punctuation">Schimbă opțiunea de citire a punctuației și simbolurilor</string>
   <string name="summary_language">Schimbă limba vorbită dintre limbile disponibile pentru redare vocală</string>
   <string name="summary_sound_feedback">Auzi efecte sonore pe măsură ce navighezi, cum ar fi un bip care confirmă o acțiune</string>
   <string name="summary_vibration_feedback">Simte vibrații pentru acțiuni ca selectarea unui element. Această opțiune nu influențează vibrațiile inițiate de aplicații sau de sistem.</string>
   <string name="summary_hide_screen">Ascunde ecranul, astfel încât să nu fie vizibil pentru alte persoane</string>
-  <string name="summary_audio_ducking">Redu volumul altor sunete redate în timp ce SandFly vorbește</string>
+  <string name="summary_audio_ducking">Redu volumul altor sunete redate în timp ce Karsa vorbește</string>
   <string name="summary_support_scroll_seq">Derulează înainte și înapoi</string>
   <string name="summary_support_change_a11y_volume">Mărește sau micșorează volumul pentru accesibilitate</string>
   <string name="summary_support_change_touch_explore_latency">Mărește sau redu decalajul focalizării pentru introducerea textului</string>
@@ -552,7 +552,7 @@
   <string name="summary_screen_overview_no_actions">Ascultă un rezumat al conținutului de pe ecran</string>
   <string name="summary_image_caption">Oferă feedback rostit pentru text și pictograme dintr-o imagine selectată</string>
   <string name="summary_typo_suggestions">Apare când cursorul este plasat deasupra unei greșeli de ortografie</string>
-  <string name="summary_cache_keyboard_keys">SandFly preîncarcă anunțurile pentru a reduce decalajul când tastezi</string>
+  <string name="summary_cache_keyboard_keys">Karsa preîncarcă anunțurile pentru a reduce decalajul când tastezi</string>
   <string name="summary_cache_keyboard_keys_disabled">Folosește Redarea vocală a textului Google pentru a folosi această funcție</string>
   <string name="title_pref_shortcut_up">Glisează în sus</string>
   <string name="title_pref_shortcut_up_xr">Palma mâinii non-dominante spre tine, ciupește și glisează în sus</string>
@@ -640,26 +640,26 @@
   <string name="title_pref_system_physical_keyboard">Setările tastaturii fizice Android</string>
   <string name="title_pref_keypad_letter_keys">Tastele cu litere apasă butoanele tastaturii numerice</string>
   <string name="title_pref_enter_sends_messages">Enter trimite mesajele</string>
-  <string name="sandfly_keyboard_name">Tastatură SandFly</string>
-  <string name="title_pref_sandfly_keyboard_held_keys">Introducere la apăsarea lungă a tastelor</string>
-  <string-array name="pref_sandfly_keyboard_held_keys_entries">
+  <string name="karsa_keyboard_name">Tastatură Karsa</string>
+  <string name="title_pref_karsa_keyboard_held_keys">Introducere la apăsarea lungă a tastelor</string>
+  <string-array name="pref_karsa_keyboard_held_keys_entries">
     <item>Caracter Alt</item>
     <item>Majusculă</item>
     <item>Caracter repetat</item>
   </string-array>
   <string name="shortcut_search_emoji">Caută emoji</string>
   <string name="shortcut_choose_symbol">Alege un simbol</string>
-  <string name="sandfly_keyboard_emoji_search">Căutare de emoji</string>
-  <string name="sandfly_keyboard_symbols">Simboluri</string>
-  <string name="sandfly_keyboard_chooser_item">%1$s, %2$d din %3$d</string>
-  <string name="sandfly_keyboard_no_matches">Nu sunt rezultate</string>
-  <string name="sandfly_keyboard_chooser_closed">Închis</string>
-  <string name="sandfly_keyboard_needed">Necesită tastatura SandFly într-un câmp de text</string>
+  <string name="karsa_keyboard_emoji_search">Căutare de emoji</string>
+  <string name="karsa_keyboard_symbols">Simboluri</string>
+  <string name="karsa_keyboard_chooser_item">%1$s, %2$d din %3$d</string>
+  <string name="karsa_keyboard_no_matches">Nu sunt rezultate</string>
+  <string name="karsa_keyboard_chooser_closed">Închis</string>
+  <string name="karsa_keyboard_needed">Necesită tastatura Karsa într-un câmp de text</string>
   <string name="shortcut_toggle_editing_mode">Activează sau dezactivează modul de editare</string>
-  <string name="sandfly_keyboard_editing_mode_on">Mod de editare activat</string>
-  <string name="sandfly_keyboard_editing_mode_off">Mod de editare dezactivat</string>
-  <string name="sandfly_keyboard_selecting_on">Selectare activată</string>
-  <string name="sandfly_keyboard_selecting_off">Selectare dezactivată</string>
+  <string name="karsa_keyboard_editing_mode_on">Mod de editare activat</string>
+  <string name="karsa_keyboard_editing_mode_off">Mod de editare dezactivat</string>
+  <string name="karsa_keyboard_selecting_on">Selectare activată</string>
+  <string name="karsa_keyboard_selecting_off">Selectare dezactivată</string>
   <string name="keycombo_only_while_editing">Numai în timpul editării</string>
   <string name="keycombo_keys_while_editing"><xliff:g id="keys" example="Alt+Space">%1$s</xliff:g> în timpul editării</string>
   <string name="value_keyboard_echo_none">Fără</string>
@@ -680,7 +680,7 @@
   <string name="label_dialog_text">Introdu textul care va fi folosit ca etichetă pentru acest element\nNumele afișării interne: %1$s</string>
   <string name="label_dialog_edit_hint">Textul etichetei</string>
   <string name="label_import">Importă etichete personalizate</string>
-  <string name="label_import_dialog_title">Importă etichete personalizate în SandFly</string>
+  <string name="label_import_dialog_title">Importă etichete personalizate în Karsa</string>
   <string name="label_import_dialog_message">Alege dacă dorești să înlocuiești sau să omiți etichetele existente în cazul unui conflict</string>
   <string name="label_import_dialog_skip">Omite</string>
   <string name="label_import_dialog_override">Înlocuiește</string>
@@ -693,7 +693,7 @@
   <string name="label_choose_app_to_import">Alege aplicația pentru a importa etichete:</string>
   <string name="label_choose_app_to_export">Alege aplicația pentru exportul etichetelor:</string>
   <string name="dialog_title_dim_screen">Ascunzi ecranul?</string>
-  <string name="dialog_message_dim_screen">Astfel, ecranul se stinge pentru a-ți îmbunătăți confidențialitatea. Unele tipuri de conținut se pot afișa în continuare, de exemplu, mesajele pentru reactivarea ecranului sau meniurile pentru funcții de accesibilitate, cum ar fi SandFly.</string>
+  <string name="dialog_message_dim_screen">Astfel, ecranul se stinge pentru a-ți îmbunătăți confidențialitatea. Unele tipuri de conținut se pot afișa în continuare, de exemplu, mesajele pentru reactivarea ecranului sau meniurile pentru funcții de accesibilitate, cum ar fi Karsa.</string>
   <string name="button_disable_all_events">Dezactivează-le pe toate</string>
   <string name="button_enable_all_events">Activează-le pe toate</string>
   <string name="dialog_title_disable_exploration">Dezactivezi funcția Explorează prin atingere?</string>
@@ -710,7 +710,7 @@
   <string name="dialog_title_diagnosis_mode">Activezi modul de diagnosticare?</string>
   <string name="dialog_message_diagnosis_mode">Modul de diagnosticare ajută la remedierea erorilor. Acesta înlocuiește atingerea cu patru degete pentru a captura conținutul ecranului în jurnalele de sistem.  Conținutul ecranului poate include informații cu caracter personal. \n\n Dorești să activezi modul de diagnosticare?</string>
   <string name="title_request_phone_permission">Permiți accesul la telefon?</string>
-  <string name="message_request_phone_permission">Cu ajutorul acestei setări, SandFly poate să reducă anunțurile când participi la un apel</string>
+  <string name="message_request_phone_permission">Cu ajutorul acestei setări, Karsa poate să reducă anunțurile când participi la un apel</string>
   <string name="continue_button">Continuă</string>
   <string name="links">Linkuri</string>
   <string name="start_of_page">Nu există %1$s precedente</string>
@@ -766,7 +766,7 @@
   <string name="title_pref_a11y_volume">Volumul pentru Accesibilitate</string>
   <string name="title_pref_touch_explore_latency">Decalajul focalizării pentru introducerea textului</string>
   <string name="title_pref_touch_focus_latency">Decalajul focalizării</string>
-  <string name="message_pref_touch_focus_latency">O întârziere mai scurtă face ca SandFly să vorbească mai devreme după ce atingeți ecranul</string>
+  <string name="message_pref_touch_focus_latency">O întârziere mai scurtă face ca Karsa să vorbească mai devreme după ce atingeți ecranul</string>
   <string name="message_pref_typing_method_prefix">Pentru cea mai mică întârziere la tastare, alege opțiunea Ține apăsat pentru a selecta orice tastă, apoi ridică degetul</string>
   <string name="message_pref_typing_method_postfix">Poți folosi oricând atingerea ramificată pentru a tasta. Pentru a face acest lucru, ține apăsat cu un deget pentru a selecta orice tastă și folosește alt deget pentru a atinge ecranul.</string>
   <string name="title_pref_talkback_speech_rate">Viteza vorbirii</string>
@@ -796,13 +796,13 @@
   <string name="msg_matches_found">{matches,plural, =0{Nu sunt potriviri pe acest ecran}=1{# potrivire}few{# potriviri}other{# de potriviri}}</string>
   <string name="msg_no_matches">Nu sunt rezultate pe acest ecran</string>
   <string name="dialog_title_continuous_reading_mode">Cum funcționează citirea continuă</string>
-  <string name="dialog_message_continuous_reading_mode">După ce selectezi „Citește de sus” sau „Citește din elementul focalizat”, poți naviga la elementul anterior sau următor în timp ce textul este citit. Astfel, poți să te întorci sau să treci mai departe cu ușurință.\n\nPentru a ajusta volumul în timp ce SandFly rostește conținut, apasă pe butonul de creștere sau de reducere a volumului.</string>
+  <string name="dialog_message_continuous_reading_mode">După ce selectezi „Citește de sus” sau „Citește din elementul focalizat”, poți naviga la elementul anterior sau următor în timp ce textul este citit. Astfel, poți să te întorci sau să treci mai departe cu ușurință.\n\nPentru a ajusta volumul în timp ce Karsa rostește conținut, apasă pe butonul de creștere sau de reducere a volumului.</string>
   <string name="always_show_this_message_label">Afișează acest mesaj întotdeauna</string>
-  <string name="dialog_title_voice_commands">Folosește comenzi vocale pentru a controla SandFly</string>
-  <string name="dialog_message_voice_commands">Iată câteva lucruri pe care le poți spune:\n\n• „Copiază”;\n• „Citește de la elementul focalizat”;\n• „Caută [salvează]”;\n• „Vorbește [mai repede]”;\n• „Setări SandFly”.\n\nRostește „<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>” pentru lista completă a comenzilor vocale.</string>
+  <string name="dialog_title_voice_commands">Folosește comenzi vocale pentru a controla Karsa</string>
+  <string name="dialog_message_voice_commands">Iată câteva lucruri pe care le poți spune:\n\n• „Copiază”;\n• „Citește de la elementul focalizat”;\n• „Caută [salvează]”;\n• „Vorbește [mai repede]”;\n• „Setări Karsa”.\n\nRostește „<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>” pentru lista completă a comenzilor vocale.</string>
   <string name="start_voice_command">Folosește comenzi vocale</string>
-  <string name="dialog_title_pass_through_mode">Omite gesturile SandFly ca să folosești gesturi de sistem</string>
-  <string name="dialog_message_pass_through_mode">Când auzi un semnal sonor, poți să folosești un gest de sistem care nu este acceptat de SandFly. Acesta se numește gest direct.</string>
+  <string name="dialog_title_pass_through_mode">Omite gesturile Karsa ca să folosești gesturi de sistem</string>
+  <string name="dialog_message_pass_through_mode">Când auzi un semnal sonor, poți să folosești un gest de sistem care nu este acceptat de Karsa. Acesta se numește gest direct.</string>
   <string name="hint_pass_through_mode_on_for_keyboard_shortcuts">Se ignoră următoarea apăsare de tastă</string>
   <string name="screen_search_hint_type_search_screen">Caută pe ecran</string>
   <string name="screen_search_hint_type_search_headings">Caută titluri</string>
@@ -811,7 +811,7 @@
   <string name="screen_search_hint_type_search_controls">Caută comenzi</string>
   <string name="screen_search_hint_type_search_tables">Caută tabele</string>
   <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">Canalul de notificări al funcției SandFly</string>
+  <string name="talkback_notification_channel_description">Canalul de notificări al funcției Karsa</string>
   <string name="speech_pitch_maximum">Tonalitatea cea mai înaltă a vorbirii</string>
   <string name="speech_pitch_minimum">Tonalitatea cea mai joasă a vorbirii</string>
   <string name="reset_speech_rate_and_pitch">Resetează viteza și tonalitatea vorbirii</string>
@@ -825,13 +825,13 @@
   <string name="adjust_granularity_hint">%1$s pentru a citi cu %2$s</string>
   <string name="adjust_typo_hint">%1$s pentru sugestii.</string>
   <string name="use_action_hint">Atinge de două ori pentru a realiza acțiunea</string>
-  <string name="no_adjust_setting_gesture">Pentru a folosi opțiunea, accesează setările SandFly și adaugă un gest pentru „<xliff:g example="selected setting next action">%1$s</xliff:g>”</string>
-  <string name="no_navigate_typo_gesture">Pentru a folosi opțiunea, accesează setările SandFly și adaugă un gest pentru verificarea ortografiei</string>
+  <string name="no_adjust_setting_gesture">Pentru a folosi opțiunea, accesează setările Karsa și adaugă un gest pentru „<xliff:g example="selected setting next action">%1$s</xliff:g>”</string>
+  <string name="no_navigate_typo_gesture">Pentru a folosi opțiunea, accesează setările Karsa și adaugă un gest pentru verificarea ortografiei</string>
   <string name="use_spelling_suggestion_hint">Atinge de două ori pentru a înlocui textul</string>
   <string name="screen_search_keyword_hint">cuvântul cheie este %1$s</string>
-  <string name="screen_search_no_keyword_hint">Încă nu există cuvinte cheie. Pentru a începe o nouă căutare, atinge lung cu trei degete sau deschide căutarea pe ecran din meniul SandFly.</string>
-  <string name="screen_search_no_keyword_hint_pre_r">Încă nu există cuvinte cheie. Pentru a începe o nouă căutare, glisează spre stânga, apoi în jos sau deschide căutarea pe ecran din meniul SandFly.</string>
-  <string name="switch_to_braille_keyboard_failure_msg">Tastatura Braille nu e activată. Configurează tastatura Braille în setările SandFly și încearcă din nou.</string>
+  <string name="screen_search_no_keyword_hint">Încă nu există cuvinte cheie. Pentru a începe o nouă căutare, atinge lung cu trei degete sau deschide căutarea pe ecran din meniul Karsa.</string>
+  <string name="screen_search_no_keyword_hint_pre_r">Încă nu există cuvinte cheie. Pentru a începe o nouă căutare, glisează spre stânga, apoi în jos sau deschide căutarea pe ecran din meniul Karsa.</string>
+  <string name="switch_to_braille_keyboard_failure_msg">Tastatura Braille nu e activată. Configurează tastatura Braille în setările Karsa și încearcă din nou.</string>
   <string name="suggestions_window_available">Sunt disponibile sugestii</string>
   <string name="suggestions_window_available_with_gesture">Sunt disponibile sugestii. Pentru a le accesa, %1$s</string>
   <string name="heads_up_window_available">Notificare disponibilă</string>
@@ -845,25 +845,25 @@
   <string name="training_finish_button">Finalizează</string>
   <string name="training_navigate_up">Navighează în sus</string>
   <string name="training_tip">Sfat</string>
-  <string name="tv_training_overview_step_title">Cum funcționează SandFly</string>
-  <string name="tv_training_overview_step_summary">SandFly este un cititor de ecran bazat pe TalkBack de la Google. Citește cu voce tare textul de pe ecran și oferă feedback vocal, ca să puteți folosi dispozitivul fără să vă uitați la ecran.\n\nCu SandFly activat, elementul selectat pe ecran este rostit, uneori cu informații sau context suplimentar.\n\nApăsați Selectați pentru a continua. Butonul Selectați se află în centrul butonului direcțional, care este butonul mare și rotund din partea de sus a telecomenzii.</string>
+  <string name="tv_training_overview_step_title">Cum funcționează Karsa</string>
+  <string name="tv_training_overview_step_summary">Karsa este un cititor de ecran bazat pe TalkBack de la Google. Citește cu voce tare textul de pe ecran și oferă feedback vocal, ca să puteți folosi dispozitivul fără să vă uitați la ecran.\n\nCu Karsa activat, elementul selectat pe ecran este rostit, uneori cu informații sau context suplimentar.\n\nApăsați Selectați pentru a continua. Butonul Selectați se află în centrul butonului direcțional, care este butonul mare și rotund din partea de sus a telecomenzii.</string>
   <string name="tv_training_remote_step_title">Folosirea telecomenzii</string>
   <string name="tv_training_remote_step_summary">Deplasează-te pe ecran folosind butonul direcțional rotund din partea de sus a telecomenzii. Pentru selectare, apasă pe centrul butonului direcțional din partea de sus a telecomenzii.\n\nPe cel de-al doilea rând în stânga se găsește butonul Înapoi. În dreapta se află butonul Asistentului vocal.\n\nPe cel de-al treilea rând în stânga se găsește butonul ecran de pornire. În dreapta se află butonul de dezactivare a sunetului.\n\nPe cel de-al patrulea rând în stânga se află comanda rapidă pentru YouTube. În dreapta se găsește comanda rapidă pentru Netflix.\n\nPe rândul de jos se găsesc două butoane mici. Butonul din stânga este butonul de pornire. Cel din dreapta deschide meniul de intrare al televizorului.\n\nButoanele de volum se găsesc în partea dreaptă a telecomenzii.\n\nApasă pe Selectează pentru a continua.</string>
-  <string name="tv_training_shortcut_step_title">Comanda rapidă pentru SandFly</string>
-  <string name="tv_training_shortcut_step_summary">Ca să accesezi comanda rapidă pentru SandFly, apasă simultan butoanele Jos și Înapoi și ține-le apăsate timp de trei secunde. Astfel, se va activa sau dezactiva SandFly.\n\nPoți accesa comanda rapidă și din setările televizorului.\n\nApasă pe Selectează pentru a continua.</string>
-  <string name="new_feature_in_talkback_title">Funcții noi în SandFly</string>
+  <string name="tv_training_shortcut_step_title">Comanda rapidă pentru Karsa</string>
+  <string name="tv_training_shortcut_step_summary">Ca să accesezi comanda rapidă pentru Karsa, apasă simultan butoanele Jos și Înapoi și ține-le apăsate timp de trei secunde. Astfel, se va activa sau dezactiva Karsa.\n\nPoți accesa comanda rapidă și din setările televizorului.\n\nApasă pe Selectează pentru a continua.</string>
+  <string name="new_feature_in_talkback_title">Funcții noi în Karsa</string>
   <string name="exit_tutorial_title">Ai finalizat examinarea?</string>
-  <string name="exit_tutorial_content">Poți reveni oricând la tutorial din setările SandFly.</string>
-  <string name="exit_onboarding_content">Poți să revii oricând pentru a vedea funcțiile noi din setările SandFly.</string>
+  <string name="exit_tutorial_content">Poți reveni oricând la tutorial din setările Karsa.</string>
+  <string name="exit_onboarding_content">Poți să revii oricând pentru a vedea funcțiile noi din setările Karsa.</string>
   <string name="keep_reviewing_tutorial_button">Continuă examinarea</string>
-  <string name="welcome_to_updated_talkback_title">Bun venit la versiunea SandFly actualizată</string>
+  <string name="welcome_to_updated_talkback_title">Bun venit la versiunea Karsa actualizată</string>
   <string name="navigation_heading">Navigare</string>
   <string name="setting_selector_heading">Comenzi pentru citire</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">Ca să întrerupi sau să redai elemente media într-o aplicație video sau de muzică, atinge de două ori cu două degete. Încearcă acum.</string>
   <string name="new_shortcut_gesture_pause_or_play_media_subtext">Alte aplicații pot folosi acest gest pentru acțiuni precum răspunsul la un apel telefonic sau încheierea acestuia. Gestul poate să nu fie acceptat de toate aplicațiile.</string>
   <string name="new_shortcut_gesture_pause_media_announcement">Conținut media întrerupt sau în redare. De obicei, această acțiune va întrerupe sau va reda videoclipul sau melodia actuală. Glisează spre dreapta ca să continui.</string>
-  <string name="new_shortcut_gesture_stop_speech_text">Pentru ca SandFly să nu mai vorbească temporar, atinge cu două degete.</string>
-  <string name="new_shortcut_gesture_stop_speech_announcement">Vorbirea SandFly s-a întrerupt. De obicei, această acțiune va întrerupe fraza pe care o rostește SandFly. Glisează spre dreapta ca să continui.</string>
+  <string name="new_shortcut_gesture_stop_speech_text">Pentru ca Karsa să nu mai vorbească temporar, atinge cu două degete.</string>
+  <string name="new_shortcut_gesture_stop_speech_announcement">Vorbirea Karsa s-a întrerupt. De obicei, această acțiune va întrerupe fraza pe care o rostește Karsa. Glisează spre dreapta ca să continui.</string>
   <string name="new_shortcut_gesture_copy_text_text">Ca să copiezi textul, atinge de două ori cu trei degete.</string>
   <string name="new_shortcut_gesture_copy_text_announcement">S-a copiat textul. De obicei, această acțiune va copia textul selectat. Glisează spre dreapta ca să continui.</string>
   <string name="new_shortcut_gesture_paste_text_text">Ca să inserezi text, atinge de trei ori cu trei degete.</string>
@@ -873,27 +873,27 @@
   <string name="new_shortcut_gesture_selection_mode_text">Ca să începi sau să închei modul de selectare a textului, atinge de două ori și ține apăsat cu două degete.</string>
   <string name="new_shortcut_gesture_selection_mode_on_announcement">Modul de selectare este activat sau dezactivat. De obicei, această acțiune va porni sau va opri modul de selectare a textului dacă ești într-un câmp de introducere a textului. Glisează spre dreapta ca să continui.</string>
   <string name="new_shortcut_gesture_reading_menu_text">Ca să folosești comenzile pentru citire, glisează spre stânga sau spre dreapta cu trei degete. Poți și să glisezi în sus sau în jos cu trei degete.</string>
-  <string name="new_shortcut_gesture_note">Notă: ai personalizat unele gesturi, așa că este posibil ca aceste informații să nu fie exacte. Ca să examinezi gesturile, accesează setările SandFly.</string>
-  <string name="welcome_to_android11_text">S-au adăugat gesturi noi pentru a face SandFly mai rapid și mai ușor de folosit.\n\nPe acest ecran poți testa gesturile noi. Poți consulta informațiile oricând în setările SandFly.</string>
-  <string name="new_gesture_notification_title">Gesturi noi în SandFly</string>
-  <string name="new_gesture_notification_content">Atinge ca să afli cum să folosești SandFly mai repede cu noile gesturi.</string>
+  <string name="new_shortcut_gesture_note">Notă: ai personalizat unele gesturi, așa că este posibil ca aceste informații să nu fie exacte. Ca să examinezi gesturile, accesează setările Karsa.</string>
+  <string name="welcome_to_android11_text">S-au adăugat gesturi noi pentru a face Karsa mai rapid și mai ușor de folosit.\n\nPe acest ecran poți testa gesturile noi. Poți consulta informațiile oricând în setările Karsa.</string>
+  <string name="new_gesture_notification_title">Gesturi noi în Karsa</string>
+  <string name="new_gesture_notification_content">Atinge ca să afli cum să folosești Karsa mai repede cu noile gesturi.</string>
   <string name="dump_node_tree_description">Arborele a fost înregistrat în jurnale.</string>
   <string name="report_gesture_description">Acestea sunt gesturile făcute recent. Raportează gesturile incorecte și ce se așteaptă.</string>
-  <string name="update_welcome_talkback_16.1">Această actualizare pentru SandFly introduce compatibilitatea cu funcția Descrie ecranul în mai multe limbi și alte îmbunătățiri ale calității care facilitează folosirea funcției SandFly.\n\nVei afla mai multe despre aceste modificări în următoarele ecrane.\n\nPoți să consulți mai târziu aceste informații în Setări SandFly &gt; Funcții noi în SandFly.</string>
-  <string name="update_welcome_talkback_16.1_tts">Această actualizare pentru SandFly introduce compatibilitatea cu funcția Descrie ecranul în mai multe limbi și alte îmbunătățiri ale calității care facilitează folosirea funcției SandFly.\n\nVei afla mai multe despre aceste modificări în următoarele ecrane.\n\nPoți să consulți mai târziu aceste informații în Setări SandFly, apoi Funcții noi în SandFly.</string>
+  <string name="update_welcome_talkback_16.1">Această actualizare pentru Karsa introduce compatibilitatea cu funcția Descrie ecranul în mai multe limbi și alte îmbunătățiri ale calității care facilitează folosirea funcției Karsa.\n\nVei afla mai multe despre aceste modificări în următoarele ecrane.\n\nPoți să consulți mai târziu aceste informații în Setări Karsa &gt; Funcții noi în Karsa.</string>
+  <string name="update_welcome_talkback_16.1_tts">Această actualizare pentru Karsa introduce compatibilitatea cu funcția Descrie ecranul în mai multe limbi și alte îmbunătățiri ale calității care facilitează folosirea funcției Karsa.\n\nVei afla mai multe despre aceste modificări în următoarele ecrane.\n\nPoți să consulți mai târziu aceste informații în Setări Karsa, apoi Funcții noi în Karsa.</string>
   <string name="shortcut_for_dictation_title">Comandă rapidă pentru tastarea vocală</string>
   <string name="shortcut_for_dictation_content">Când folosești Gboard, poți să atingi de două ori cu două degete ca să pornești sau să oprești tastarea vocală.
 &lt;br&gt;
 &lt;br&gt;Asigură-te că ai cea mai recentă versiune de &lt;a href=\"https://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin\"&gt;Gboard din Google Play&lt;/a&gt;.</string>
   <string name="shortcut_for_dictation_content_without_google_play">Când Gboard este pe ecran, acum poți folosi o atingere dublă cu două degete pentru a începe dictarea, apoi o atingere dublă cu două degete pentru a o opri.</string>
   <string name="announcing_text_formatting_title">Anunț despre formatarea textului</string>
-  <string name="announcing_text_formatting_header">SandFly poate acum să anunțe modificările formatării textului, cum ar fi stilul aldin sau cursiv și culoarea textului. Pentru a începe:</string>
-  <string name="announcing_text_formatting_option1">Focalizează pe elementul cu formatare, deschide meniul SandFly și selectează Descrie formatarea textului sau</string>
+  <string name="announcing_text_formatting_header">Karsa poate acum să anunțe modificările formatării textului, cum ar fi stilul aldin sau cursiv și culoarea textului. Pentru a începe:</string>
+  <string name="announcing_text_formatting_option1">Focalizează pe elementul cu formatare, deschide meniul Karsa și selectează Descrie formatarea textului sau</string>
   <string name="announcing_text_formatting_option2">adaugă o comandă pentru citire legată de formatarea textului, care va activa sau va dezactiva anunțarea modificărilor de formatare;</string>
   <string name="announcing_text_formatting_middle">când ești gata să încerci, iată un exemplu de text formatat:</string>
   <string name="announcing_text_formatting_tail">Dacă vrei să schimbi modul în care este anunțat textul formatat, poți accesa %1$s.</string>
-  <string name="text_formatting_options_settings_path">Setări SandFly &gt; Informații rostite &gt; Opțiuni de formatare a textului</string>
-  <string name="text_formatting_options_settings_path_tts">Setări SandFly, apoi Informații rostite, apoi Opțiuni de formatare a textului</string>
+  <string name="text_formatting_options_settings_path">Setări Karsa &gt; Informații rostite &gt; Opțiuni de formatare a textului</string>
+  <string name="text_formatting_options_settings_path_tts">Setări Karsa, apoi Informații rostite, apoi Opțiuni de formatare a textului</string>
   <string name="announcing_text_formatiing_sample">Acest text este &lt;b&gt;aldin&lt;/b&gt;, un strigăt încrezător,
 &lt;br&gt;În timp ce acesta este &lt;u&gt;subliniat&lt;/u&gt;, în șoaptă, fără îndoială.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Trandafirii sunt roșii&lt;/span&gt;; un citat clasic, e adevărat,
@@ -904,30 +904,30 @@
 &lt;br&gt;
 &lt;br&gt;Culorile pot fi explozive, o imagine vie,
 &lt;br&gt;De la &lt;font color=\"#db372d\"&gt;roșu aprins&lt;/font&gt; la &lt;font color=\"#128937\"&gt;verde crud&lt;/font&gt;.</string>
-  <string name="update_welcome_talkback_16.2">Această actualizare pentru SandFly aduce o nouă configurare de taste îmbunătățită pentru tastaturile fizice, compatibilitate cu anunțurile privind formatarea textului și un aspect reproiectat al setărilor, împreună cu alte îmbunătățiri pentru a face SandFly mai ușor de folosit.\n\nVei afla mai multe despre aceste modificări în următoarele ecrane.\n\nPoți să consulți mai târziu aceste informații în Setări SandFly &gt; Funcții noi în SandFly.</string>
-  <string name="update_welcome_talkback_16.2_tts">Această actualizare pentru SandFly introduce o nouă configurare de taste îmbunătățită pentru tastaturile fizice, compatibilitate cu anunțurile privind formatarea textului și un aspect reproiectat al setărilor, împreună cu alte îmbunătățiri pentru a face SandFly mai ușor de folosit.\n\nVei afla mai multe despre aceste modificări în următoarele ecrane.\n\nPoți să consulți mai târziu aceste informații în Setări SandFly, apoi Funcții noi în SandFly.</string>
+  <string name="update_welcome_talkback_16.2">Această actualizare pentru Karsa aduce o nouă configurare de taste îmbunătățită pentru tastaturile fizice, compatibilitate cu anunțurile privind formatarea textului și un aspect reproiectat al setărilor, împreună cu alte îmbunătățiri pentru a face Karsa mai ușor de folosit.\n\nVei afla mai multe despre aceste modificări în următoarele ecrane.\n\nPoți să consulți mai târziu aceste informații în Setări Karsa &gt; Funcții noi în Karsa.</string>
+  <string name="update_welcome_talkback_16.2_tts">Această actualizare pentru Karsa introduce o nouă configurare de taste îmbunătățită pentru tastaturile fizice, compatibilitate cu anunțurile privind formatarea textului și un aspect reproiectat al setărilor, împreună cu alte îmbunătățiri pentru a face Karsa mai ușor de folosit.\n\nVei afla mai multe despre aceste modificări în următoarele ecrane.\n\nPoți să consulți mai târziu aceste informații în Setări Karsa, apoi Funcții noi în Karsa.</string>
   <string name="new_settings_layout_title">Noul aspect al setărilor</string>
   <string name="new_settings_layout_text">Grupurile de setări au fost actualizate pentru a face funcțiile mai ușor de găsit. Sunt disponibile și categorii noi de setări, cum ar fi setările pentru tastatură.</string>
   <string name="split_tap_everywhere_title">Atinge ramificat oriunde</string>
   <string name="split_tap_everywhere_text">Acum poți folosi atingerea ramificată oriunde pentru a activa elemente, chiar și în afara tastaturii. Pentru a-l folosi, explorează ecranul cu un deget, apoi, fără să ridici primul deget, atinge ecranul cu alt deget pentru a activa elementul focalizat.</string>
   <string name="keyboard_enhanced_keymap_title">Tastatură: configurare de taste îmbunătățită</string>
-  <string name="keyboard_enhanced_keymap_text">SandFly are acum o „Hartă de taste îmbunătățită” pentru tastaturi fizice, cu o varietate de comenzi și comenzi rapide noi. Această îmbunătățire include un „mod de navigare” pentru o navigare web mai eficientă, simplificând navigarea și interacțiunea pentru utilizatorii SandFly care se bazează pe tastaturi fizice. Puteți comuta la „Harta tastelor îmbunătățită” în <xliff:g id="settings_path">%1$s</xliff:g>.\n\nDacă utilizați un afișaj Braille, puteți utiliza, de asemenea, noile comenzi rapide ale modului de navigare pentru a parcurge conținutul direct de pe afișajul Braille. Unele comenzi rapide de afișare Braille au fost modificate pentru a se adapta la această modificare. Puteți vedea o listă cu toate comenzile rapide de afișare Braille în <xliff:g id="braille_display_settings_path">%2$s</xliff:g>.</string>
-  <string name="keyboard_shortcuts_link">Setări SandFly &gt; Comenzi rapide de la tastatură</string>
-  <string name="keyboard_shortcuts_link_tts">Setări SandFly, apoi Comenzi rapide de la tastatură</string>
+  <string name="keyboard_enhanced_keymap_text">Karsa are acum o „Hartă de taste îmbunătățită” pentru tastaturi fizice, cu o varietate de comenzi și comenzi rapide noi. Această îmbunătățire include un „mod de navigare” pentru o navigare web mai eficientă, simplificând navigarea și interacțiunea pentru utilizatorii Karsa care se bazează pe tastaturi fizice. Puteți comuta la „Harta tastelor îmbunătățită” în <xliff:g id="settings_path">%1$s</xliff:g>.\n\nDacă utilizați un afișaj Braille, puteți utiliza, de asemenea, noile comenzi rapide ale modului de navigare pentru a parcurge conținutul direct de pe afișajul Braille. Unele comenzi rapide de afișare Braille au fost modificate pentru a se adapta la această modificare. Puteți vedea o listă cu toate comenzile rapide de afișare Braille în <xliff:g id="braille_display_settings_path">%2$s</xliff:g>.</string>
+  <string name="keyboard_shortcuts_link">Setări Karsa &gt; Comenzi rapide de la tastatură</string>
+  <string name="keyboard_shortcuts_link_tts">Setări Karsa, apoi Comenzi rapide de la tastatură</string>
   <string name="braille_display_settings_link">Setări pentru afișajul Braille</string>
   <string name="keyboard_smart_browse_mode_title">Tastatură: modul de navigare inteligentă</string>
-  <string name="keyboard_smart_browse_mode_text">Modul de navigare inteligentă SandFly dezactivează modul de navigare într-un câmp de editare pentru a te ajuta să scrii cu o tastatură fizică atunci când navighezi pe web. Apoi îl reactivează când treci la un câmp care nu este de editare pe web, astfel încât să poți continua să navighezi eficient. Poți să activezi sau să dezactivezi Modul de navigare inteligentă în <xliff:g id="settings_path">%1$s</xliff:g>.</string>
+  <string name="keyboard_smart_browse_mode_text">Modul de navigare inteligentă Karsa dezactivează modul de navigare într-un câmp de editare pentru a te ajuta să scrii cu o tastatură fizică atunci când navighezi pe web. Apoi îl reactivează când treci la un câmp care nu este de editare pe web, astfel încât să poți continua să navighezi eficient. Poți să activezi sau să dezactivezi Modul de navigare inteligentă în <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="keyboard_tutorial_title">Tutorial pentru tastatură</string>
-  <string name="keyboard_tutorial_text">SandFly include acum un Tutorial pentru tastatură, creat pentru a te ajuta să înveți comenzile rapide de la tastatură și comenzile pentru configurarea de taste îmbunătățită când folosești o tastatură fizică. Pentru a accesa tutorialul, navighează la: <xliff:g id="settings_path">%1$s</xliff:g>.</string>
+  <string name="keyboard_tutorial_text">Karsa include acum un Tutorial pentru tastatură, creat pentru a te ajuta să înveți comenzile rapide de la tastatură și comenzile pentru configurarea de taste îmbunătățită când folosești o tastatură fizică. Pentru a accesa tutorialul, navighează la: <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">Tutorial</string>
-  <string name="welcome_to_talkback_title">Bun venit la SandFly</string>
-  <string name="talkback_is_on">SandFly este activat</string>
-  <string name="talkback_turn_off_description">SandFly citește cu voce tare conținutul de pe ecran și schimbă modul în care funcționează navigarea pe dispozitiv. Pentru a dezactiva funcția, atinge de două ori butonul Dezactivează SandFly.</string>
-  <string name="turn_off_talkback">Dezactivează SandFly</string>
+  <string name="welcome_to_talkback_title">Bun venit la Karsa</string>
+  <string name="talkback_is_on">Karsa este activat</string>
+  <string name="talkback_turn_off_description">Karsa citește cu voce tare conținutul de pe ecran și schimbă modul în care funcționează navigarea pe dispozitiv. Pentru a dezactiva funcția, atinge de două ori butonul Dezactivează Karsa.</string>
+  <string name="turn_off_talkback">Dezactivează Karsa</string>
   <string name="tap_again_to_turn_off">Atinge din nou pentru a dezactiva</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly citește cu voce tare conținutul de pe ecran și schimbă modul în care funcționează navigarea pe dispozitiv. Pentru a dezactiva funcția, selectează Dezactivează SandFly sau atinge de două ori.</string>
-  <string name="welcome_to_talkback_text">SandFly oferă feedback rostit, ca să poți folosi dispozitivul fără să te uiți la ecran. Funcția le poate fi utilă utilizatorilor cu dificultăți în a vedea ecranul. \n\nDacă vrei să activezi sau să dezactivezi rapid SandFly folosind butoanele de volum, poți să creezi o comandă rapidă în Setări SandFly &gt; Comandă rapidă pentru SandFly.\n\nCând SandFly este activat, elementul focalizat de pe ecran este rostit cu voce tare.\n\nDacă glisezi spre dreapta vei trece la următorul element, iar dacă glisezi spre stânga vei trece la elementul anterior.\n\nGlisează acum spre dreapta pentru a trece la butonul următor.</string>
-  <string name="welcome_to_talkback_text_tts">SandFly oferă feedback rostit, ca să poți folosi dispozitivul fără să te uiți la ecran. Funcția le poate fi utilă utilizatorilor cu dificultăți în a vedea ecranul. \n\nDacă vrei să activezi sau să dezactivezi rapid SandFly folosind butoanele de volum, poți să creezi o comandă rapidă în Setări SandFly, apoi Comandă rapidă pentru SandFly.\n\nCând SandFly este activat, elementul focalizat de pe ecran este rostit cu voce tare.\n\nDacă glisezi spre dreapta vei trece la următorul element, iar dacă glisezi spre stânga vei trece la elementul anterior.\n\nGlisează acum spre dreapta pentru a trece la butonul următor.</string>
+  <string name="talkback_turn_off_description_pointer_and_touch">Karsa citește cu voce tare conținutul de pe ecran și schimbă modul în care funcționează navigarea pe dispozitiv. Pentru a dezactiva funcția, selectează Dezactivează Karsa sau atinge de două ori.</string>
+  <string name="welcome_to_talkback_text">Karsa oferă feedback rostit, ca să poți folosi dispozitivul fără să te uiți la ecran. Funcția le poate fi utilă utilizatorilor cu dificultăți în a vedea ecranul. \n\nDacă vrei să activezi sau să dezactivezi rapid Karsa folosind butoanele de volum, poți să creezi o comandă rapidă în Setări Karsa &gt; Comandă rapidă pentru Karsa.\n\nCând Karsa este activat, elementul focalizat de pe ecran este rostit cu voce tare.\n\nDacă glisezi spre dreapta vei trece la următorul element, iar dacă glisezi spre stânga vei trece la elementul anterior.\n\nGlisează acum spre dreapta pentru a trece la butonul următor.</string>
+  <string name="welcome_to_talkback_text_tts">Karsa oferă feedback rostit, ca să poți folosi dispozitivul fără să te uiți la ecran. Funcția le poate fi utilă utilizatorilor cu dificultăți în a vedea ecranul. \n\nDacă vrei să activezi sau să dezactivezi rapid Karsa folosind butoanele de volum, poți să creezi o comandă rapidă în Setări Karsa, apoi Comandă rapidă pentru Karsa.\n\nCând Karsa este activat, elementul focalizat de pe ecran este rostit cu voce tare.\n\nDacă glisezi spre dreapta vei trece la următorul element, iar dacă glisezi spre stânga vei trece la elementul anterior.\n\nGlisează acum spre dreapta pentru a trece la butonul următor.</string>
   <string name="welcome_to_talkback_page_idle_announcement">Glisează spre dreapta acum pentru a găsi butonul următor</string>
   <string name="explore_by_touch_title">Trage cu degetul pentru a explora</string>
   <string name="explore_by_touch_text">Poți focaliza pe un element dacă tragi cu degetul pe ecran.\n\nÎncearcă acum această acțiune atingând ecranul și trăgând spre colțul din stânga jos până când apare butonul Înainte.</string>
@@ -936,7 +936,7 @@
   <string name="scrolling_item_text">Derulează glisând în sus sau în jos cu două degete</string>
   <string name="scrolling_text_completed">Excelent! Ai derulat până în partea de jos a ecranului.\n\nGlisează spre dreapta ca să găsești butonul următor.</string>
   <string name="system_gestures_title">Adaugă un deget la gesturile de sistem</string>
-  <string name="system_gestures_text">Astfel, când folosești SandFly, poți să revii la ecranul de pornire glisând în sus din partea de jos cu două degete în loc de unul.\n\nDacă încerci acum aceste gesturi, tutorialul se va închide. Îți recomandăm să aștepți până când finalizezi tutorialul.</string>
+  <string name="system_gestures_text">Astfel, când folosești Karsa, poți să revii la ecranul de pornire glisând în sus din partea de jos cu două degete în loc de unul.\n\nDacă încerci acum aceste gesturi, tutorialul se va închide. Îți recomandăm să aștepți până când finalizezi tutorialul.</string>
   <string name="system_gestures_home_text">Pentru a accesa ecranul de pornire, glisează în sus cu două degete din partea de jos a ecranului.</string>
   <string name="system_gestures_overview_screen_text">Ca să accesezi aplicațiile recente, glisează în sus cu două degete din partea de jos a ecranului și menține apăsat. Apoi eliberează. Astfel, accesezi ecranul Recente.</string>
   <string name="system_gestures_back_text">Pentru a reveni, glisează cu două degete spre mijlocul ecranului dinspre marginea stângă sau dreaptă.</string>
@@ -944,18 +944,18 @@
   <string name="system_gestures_open_notifications_text_for_3_button_navigation">Pentru a deschide notificările, glisează în jos cu două degete din partea de sus a ecranului. Apoi poți închide notificările glisând în sus cu două degete.\n\nÎncearcă acum.</string>
   <string name="system_gestures_accessibility_shortcut_text">Pentru a deschide comanda rapidă de accesibilitate, glisează în sus cu trei degete din partea de jos a ecranului.</string>
   <string name="adjusting_volume_title">Ajustează volumul</string>
-  <string name="adjusting_volume_head">Volumul vorbirii în SandFly se numește volum pentru accesibilitate. Se ajustează separat de volumul media.\n\nCa să ajustezi volumul pentru accesibilitate:</string>
+  <string name="adjusting_volume_head">Volumul vorbirii în Karsa se numește volum pentru accesibilitate. Se ajustează separat de volumul media.\n\nCa să ajustezi volumul pentru accesibilitate:</string>
   <string name="adjusting_volume_first_instruction">ține un deget pe ecran;</string>
   <string name="adjusting_volume_second_instruction">menține apăsat și apasă butonul de creștere a volumului sau butonul de reducere a volumului de pe partea laterală a dispozitivului.</string>
   <string name="adjusting_volume_tail">După câteva secunde vei auzi noul volum pentru accesibilitate.\n\nÎncearcă să ajustezi volumul pentru accesibilitate acum.</string>
   <string name="menus_title">Folosește meniuri și comenzi</string>
-  <string name="menus_talkback_menu_text">Meniul SandFly conține setări și opțiuni de care este posibil să ai nevoie frecvent.\n\nDeschide acum meniul SandFly atingând ecranul cu trei degete.</string>
-  <string name="menus_talkback_menu_text_pre_r">Meniul SandFly conține setări și opțiuni de care este posibil să ai nevoie frecvent.\n\nDeschide acum meniul SandFly glisând în jos, apoi la dreapta.</string>
-  <string name="menus_selector_text">Aceste comenzi rapide te pot ajuta să modifici rapid setările, de exemplu să schimbi navigarea de la caractere la cuvinte sau să schimbi ritmul vorbirii din SandFly.\n\nCa să schimbi rapid comenzile pentru citire, glisează spre stânga sau dreapta cu trei degete.\n\nPoți personaliza meniul SandFly și comenzile pentru citire din setările SandFly.</string>
-  <string name="menus_selector_text_pre_r">Aceste comenzi rapide te pot ajuta să modifici rapid setările, de exemplu să schimbi navigarea de la caractere la cuvinte sau să schimbi ritmul vorbirii din SandFly.\n\nCa să schimbi rapid comenzile pentru citire, glisează în jos și apoi în sus.\n\nPoți personaliza meniul SandFly și comenzile pentru citire mai târziu din setările SandFly.</string>
+  <string name="menus_talkback_menu_text">Meniul Karsa conține setări și opțiuni de care este posibil să ai nevoie frecvent.\n\nDeschide acum meniul Karsa atingând ecranul cu trei degete.</string>
+  <string name="menus_talkback_menu_text_pre_r">Meniul Karsa conține setări și opțiuni de care este posibil să ai nevoie frecvent.\n\nDeschide acum meniul Karsa glisând în jos, apoi la dreapta.</string>
+  <string name="menus_selector_text">Aceste comenzi rapide te pot ajuta să modifici rapid setările, de exemplu să schimbi navigarea de la caractere la cuvinte sau să schimbi ritmul vorbirii din Karsa.\n\nCa să schimbi rapid comenzile pentru citire, glisează spre stânga sau dreapta cu trei degete.\n\nPoți personaliza meniul Karsa și comenzile pentru citire din setările Karsa.</string>
+  <string name="menus_selector_text_pre_r">Aceste comenzi rapide te pot ajuta să modifici rapid setările, de exemplu să schimbi navigarea de la caractere la cuvinte sau să schimbi ritmul vorbirii din Karsa.\n\nCa să schimbi rapid comenzile pentru citire, glisează în jos și apoi în sus.\n\nPoți personaliza meniul Karsa și comenzile pentru citire mai târziu din setările Karsa.</string>
   <string name="all_set_title">Gata!</string>
-  <string name="all_set_text">Ești gata să folosești SandFly.\n\nAflă în continuare despre alte subiecte acum sau examinează oricând aceste informații din setările SandFly.</string>
-  <string name="talkback_tutorial_text">Glisează la dreapta pentru a selecta un subiect. Pentru o experiență optimă, activează SandFly înainte să începi.</string>
+  <string name="all_set_text">Ești gata să folosești Karsa.\n\nAflă în continuare despre alte subiecte acum sau examinează oricând aceste informații din setările Karsa.</string>
+  <string name="talkback_tutorial_text">Glisează la dreapta pentru a selecta un subiect. Pentru o experiență optimă, activează Karsa înainte să începi.</string>
   <string name="basic_navigation_link_text">Navigarea de bază</string>
   <string name="basic_navigation_link_subtext">Parcurge pe rând elementele, derulează, folosește meniuri și altele</string>
   <string name="text_editing_link_text">Editarea textului</string>
@@ -965,14 +965,14 @@
   <string name="image_description_link_text">Descrierile imaginilor</string>
   <string name="image_description_link_subtext">Încearcă să obții descrieri ale imaginilor</string>
   <string name="voice_commands_link_text">Comenzi vocale</string>
-  <string name="voice_commands_link_subtext">Folosește vocea pentru a controla SandFly</string>
+  <string name="voice_commands_link_subtext">Folosește vocea pentru a controla Karsa</string>
   <string name="screen_search_link_text">Găsește pe ecran</string>
   <string name="screen_search_link_subtext">Caută anumite elemente pe ecran</string>
   <string name="additional_tips_link_text">Activități zilnice</string>
   <string name="additional_tips_link_subtext">Află cum să inițiezi apeluri, să trimiți mesaje și multe altele</string>
   <string name="practice_gestures_link_text">Exersarea gesturilor</string>
   <string name="practice_gestures_link_subtext">Încearcă diferite gesturi pentru a afla ce fac</string>
-  <string name="choose_tutorial_title">Alege modul în care vrei să interacționezi cu SandFly</string>
+  <string name="choose_tutorial_title">Alege modul în care vrei să interacționezi cu Karsa</string>
   <string name="touch_tutorial_button">Tutorial privind atingerea</string>
   <string name="keyboard_tutorial_button">Tutorial pentru tastatură</string>
   <string name="using_text_boxes_title">Folosirea casetelor de text</string>
@@ -982,23 +982,23 @@
   <string name="typing_text_title">Introducerea textului</string>
   <string name="basic_typing_text_text">Când ești într-o casetă text, în partea de jos a ecranului se va deschide o tastatură.</string>
   <string name="typing_text_text">Deplasează degetul pe tastatură. Când auzi litera pe care vrei să o introduci, ridică degetul.\n\nÎncearcă să activezi caseta text de mai jos și să-ți scrii numele.</string>
-  <string name="typing_text_with_braille_keyboard_text">Poți introduce text și de la tastatura Braille. O găsești în setările SandFly.</string>
+  <string name="typing_text_with_braille_keyboard_text">Poți introduce text și de la tastatura Braille. O găsești în setările Karsa.</string>
   <string name="other_ways_to_type_title">Alte moduri de a scrie</string>
-  <string name="other_ways_to_type_text">Există și alte moduri de a scrie în SandFly. De exemplu, poți să atingi de două ori pentru a introduce o literă.</string>
-  <string name="basic_other_ways_to_type_text">Există și alte moduri de a scrie în SandFly. De exemplu, puteți atinge de două ori pentru a introduce o literă. Puteți modifica acest lucru mai târziu în Setări SandFly &gt; Tastatură pe ecran &gt; Metoda de tastare.</string>
-  <string name="basic_other_ways_to_type_text_tts">Există și alte moduri de a scrie în SandFly. De exemplu, puteți atinge de două ori pentru a introduce o literă. Puteți modifica acest lucru mai târziu în Setări SandFly, apoi Tastatură pe ecran, apoi Metoda de tastare.</string>
+  <string name="other_ways_to_type_text">Există și alte moduri de a scrie în Karsa. De exemplu, poți să atingi de două ori pentru a introduce o literă.</string>
+  <string name="basic_other_ways_to_type_text">Există și alte moduri de a scrie în Karsa. De exemplu, puteți atinge de două ori pentru a introduce o literă. Puteți modifica acest lucru mai târziu în Setări Karsa &gt; Tastatură pe ecran &gt; Metoda de tastare.</string>
+  <string name="basic_other_ways_to_type_text_tts">Există și alte moduri de a scrie în Karsa. De exemplu, puteți atinge de două ori pentru a introduce o literă. Puteți modifica acest lucru mai târziu în Setări Karsa, apoi Tastatură pe ecran, apoi Metoda de tastare.</string>
   <string name="change_typing_preference_text">Schimbă preferința pentru introducerea textului</string>
   <string name="moving_cursor_title">Deplasarea cursorului</string>
   <string name="moving_cursor_text">După ce activezi o casetă text, poți deplasa cursorul între litere glisând în sus sau în jos.\n\nÎncearcă în caseta de text de mai jos.</string>
-  <string name="edit_box_text">Bun venit la SandFly</string>
+  <string name="edit_box_text">Bun venit la Karsa</string>
   <string name="selecting_text_title">Selectarea textului</string>
   <string name="selecting_text_text">Într-o casetă de text, mută cursorul la începutul textului pe care vrei să îl selectezi.\n\nAtinge de două ori și ține apăsat cu două degete pentru a intra în modul de selectare. Apoi mută cursorul la sfârșitul textului. Atinge de două ori și ține apăsat cu două degete din nou pentru a ieși din modul de selectare.\n\nÎncearcă să selectezi cuvintele „Bun venit” în caseta de text de mai jos.</string>
-  <string name="selecting_text_text_pre_r">Într-o casetă text, mută cursorul la începutul textului pe care vrei să îl selectezi.\n\nGlisează în jos, apoi la dreapta pentru a deschide meniul SandFly. Atinge de două ori acțiunile și intră în modul de selectare. Mută cursorul la sfârșitul textului.\n\nDeschide din nou meniul SandFly, apoi atinge de două ori acțiunile pentru a ieși din modul de selectare.\n\nÎncearcă să selectezi cuvintele Bun venit în caseta text de mai jos.</string>
+  <string name="selecting_text_text_pre_r">Într-o casetă text, mută cursorul la începutul textului pe care vrei să îl selectezi.\n\nGlisează în jos, apoi la dreapta pentru a deschide meniul Karsa. Atinge de două ori acțiunile și intră în modul de selectare. Mută cursorul la sfârșitul textului.\n\nDeschide din nou meniul Karsa, apoi atinge de două ori acțiunile pentru a ieși din modul de selectare.\n\nÎncearcă să selectezi cuvintele Bun venit în caseta text de mai jos.</string>
   <string name="copy_cut_paste_title">Copierea, decuparea și inserarea</string>
   <string name="copy_text">După ce selectezi un text, copiază-l atingând de două ori cu 3 degete.\n\nÎncearcă să copiezi un cuvânt din caseta de text de mai jos.</string>
   <string name="cut_paste_text">Pentru a decupa un text, atinge-l de două ori și ține apăsat cu 3 degete.\n\nPentru a insera un text, atinge de trei ori cu 3 degete.\n\nÎncearcă să inserezi un cuvânt în caseta text de mai jos.</string>
-  <string name="copy_text_pre_r">După ce selectezi un text, îl poți copia în meniul SandFly. Glisează în jos și la dreapta pentru a deschide meniul SandFly. Atinge de două ori acțiunile și copiază.\n\nÎncearcă să copiezi un cuvânt în caseta text de mai jos.</string>
-  <string name="cut_paste_text_pre_r">Ca să decupezi sau să inserezi un text, deschide meniul SandFly și atinge de două ori acțiunile.\n\nÎncearcă să inserezi un cuvânt în caseta text de mai jos.</string>
+  <string name="copy_text_pre_r">După ce selectezi un text, îl poți copia în meniul Karsa. Glisează în jos și la dreapta pentru a deschide meniul Karsa. Atinge de două ori acțiunile și copiază.\n\nÎncearcă să copiezi un cuvânt în caseta text de mai jos.</string>
+  <string name="cut_paste_text_pre_r">Ca să decupezi sau să inserezi un text, deschide meniul Karsa și atinge de două ori acțiunile.\n\nÎncearcă să inserezi un cuvânt în caseta text de mai jos.</string>
   <string name="edit_box_hint_paste_text">Inserează text aici</string>
   <string name="typo_correction_title">Verificare</string>
   <string name="typo_correction_text">Poți folosi verificarea ca să analizezi ortografia sau gramatica dintr-o casetă text.\n\nCa s-o încerci, focalizează pe caseta text de mai jos, care conține greșeli de ortografie. Apoi glisează spre dreapta cu trei degete până când găsești opțiunea Verificare.</string>
@@ -1041,9 +1041,9 @@
   <string name="container_item_subtext_pre_r">Pentru a accesa următorul container, glisează în jos</string>
   <string name="container_item_exit_subtext_pre_r">Pentru a ieși din container, glisează în jos</string>
   <string name="voice_commands_title">Comenzi vocale</string>
-  <string name="voice_commands_text">Îți poți folosi vocea ca să controlezi rapid SandFly.\n\nDe exemplu, rostește o comandă ca să schimbi navigarea, să treci la următorul titlu, să copiezi text și multe altele.\n\nCa să încerci acum, glisează spre dreapta și apoi în sus.</string>
+  <string name="voice_commands_text">Îți poți folosi vocea ca să controlezi rapid Karsa.\n\nDe exemplu, rostește o comandă ca să schimbi navigarea, să treci la următorul titlu, să copiezi text și multe altele.\n\nCa să încerci acum, glisează spre dreapta și apoi în sus.</string>
   <string name="using_screen_search_title">Se folosește căutarea pe ecran</string>
-  <string name="using_screen_search_text">Funcția de căutare pe ecran îți permite să cauți un anumit conținut pe ecran.\n\nCa să o încerci, deschide meniul SandFly atingând cu trei degete și găsește „căutare pe ecran” în meniu. Introdu un cuvânt cheie, cum ar fi „înainte”, pentru a găsi elemente cu textul respectiv pe ecran.\n\nÎncearcă să cauți „înainte” acum pentru a găsi butonul Înainte.</string>
+  <string name="using_screen_search_text">Funcția de căutare pe ecran îți permite să cauți un anumit conținut pe ecran.\n\nCa să o încerci, deschide meniul Karsa atingând cu trei degete și găsește „căutare pe ecran” în meniu. Introdu un cuvânt cheie, cum ar fi „înainte”, pentru a găsi elemente cu textul respectiv pe ecran.\n\nÎncearcă să cauți „înainte” acum pentru a găsi butonul Înainte.</string>
   <string name="screen_search_navigation_title">Navighează folosind căutarea pe ecran</string>
   <string name="screen_search_navigation_text">După ce ai selectat un rezultat, poți să treci rapid de la un rezultat la altul din căutarea pe ecran.\n\nPentru aceasta, folosește comenzile pentru citire glisând spre stânga sau spre dreapta cu trei degete și găsește elementul denumit căutare pe ecran.\n\nÎncearcă acum. Mai jos este o listă cu trei butoane, toate conținând textul „acțiune”. Caută „acțiune” folosind căutarea pe ecran, apoi navighează folosind căutarea pe ecran pentru a te deplasa între ele.</string>
   <string name="screen_search_action_button_1_text">Acțiunea 1</string>
@@ -1064,40 +1064,40 @@
   <string name="lookout_text">Aplicația Lookout folosește camera pentru a obține detalii despre obiecte, imagini și text din jur.  O poți utiliza pentru a citi indicatoare, a sorta corespondența și multe altele.</string>
   <string name="lookout_tips">Lookout are mai multe moduri, în funcție de activitatea pe care o încerci. De exemplu, pentru a scana o pagină cu text, selectează modul Documente.</string>
   <string name="checking_notifications_title">Verificarea notificărilor</string>
-  <string name="checking_notifications_text_head">SandFly va anunța când primești o nouă notificare.</string>
+  <string name="checking_notifications_text_head">Karsa va anunța când primești o nouă notificare.</string>
   <string name="checking_notifications_step_one">Mai întâi, glisează în jos cu patru degete ca să accesezi notificarea.</string>
   <string name="checking_notifications_step_two">Apoi glisează la stânga sau la dreapta ca să navighezi prin notificare.</string>
   <string name="checking_notifications_text_tail">Poți să verifici care aplicații au notificările activate în Setări &gt; Notificări.</string>
   <string name="checking_notifications_text_tail_tts">Poți să verifici care aplicații au notificările activate în Setări, apoi Notificări.</string>
   <string name="checking_notifications_tips">Pentru a consulta istoricul notificărilor, glisează în jos cu două degete din partea de sus a ecranului</string>
   <string name="image_description_playground_title">Încearcă să obții descrieri ale imaginilor</string>
-  <string name="image_description_playground_content_one">Când focalizezi pe o imagine, deschide meniul SandFly și selectează Descrie imaginea.\n\nMai jos este o fotografie. Solicită o descriere a acesteia.</string>
-    <string name="image_description_playground_content_two">Puteți modifica oricând setările pentru descrierea imaginilor în Setări SandFly &gt; Descrieri de imagini și ecran.</string>
-    <string name="image_description_playground_content_two_tts">Puteți modifica oricând setările pentru descrierea imaginii în setările SandFly, apoi în Descrieri de imagini și ecran.</string>
-  <string name="image_description_sample_image_content_description">Imagine de testare; atinge cu trei degete pentru a deschide meniul SandFly și selectează Descrie imaginea ca să auzi o descriere.</string>
+  <string name="image_description_playground_content_one">Când focalizezi pe o imagine, deschide meniul Karsa și selectează Descrie imaginea.\n\nMai jos este o fotografie. Solicită o descriere a acesteia.</string>
+    <string name="image_description_playground_content_two">Puteți modifica oricând setările pentru descrierea imaginilor în Setări Karsa &gt; Descrieri de imagini și ecran.</string>
+    <string name="image_description_playground_content_two_tts">Puteți modifica oricând setările pentru descrierea imaginii în setările Karsa, apoi în Descrieri de imagini și ecran.</string>
+  <string name="image_description_sample_image_content_description">Imagine de testare; atinge cu trei degete pentru a deschide meniul Karsa și selectează Descrie imaginea ca să auzi o descriere.</string>
   <string name="practice_gestures_title">Exersarea gesturilor</string>
   <string name="practice_keyboard_gestures_title">Exersează comenzi rapide de la tastatură</string>
   <string name="pref_gesture_set_key_title">Set de gesturi</string>
-  <string name="practice_gestures_text">Încearcă orice gest SandFly pe acest ecran ca să auzi ce face gestul.\n\nAtinge ecranul cu două degete. Atinge o dată, de două ori sau de trei ori cu 2, 3 sau 4 degete.\n\nMai poți și să atingi de două ori și să ții apăsat cu 2, 3 sau 4 degete.</string>
-  <string name="practice_gestures_text_pre_r">Încearcă orice gest SandFly pe acest ecran ca să auzi ce face gestul.\n\nÎncearcă orice gest în care două glisări formează un unghi drept. De exemplu, glisează în jos și la dreapta fără să ridici degetul între cele două acțiuni.</string>
-  <string name="practice_keyboard_gestures_text">Apasă o tastă sau o combinație de taste de pe tastatura fizică pentru a auzi ce rol are. Apasă pe Ctrl + W sau pe Esc pentru a ieși.\n\nPoți și să exersezi gesturile de SandFly aici.</string>
+  <string name="practice_gestures_text">Încearcă orice gest Karsa pe acest ecran ca să auzi ce face gestul.\n\nAtinge ecranul cu două degete. Atinge o dată, de două ori sau de trei ori cu 2, 3 sau 4 degete.\n\nMai poți și să atingi de două ori și să ții apăsat cu 2, 3 sau 4 degete.</string>
+  <string name="practice_gestures_text_pre_r">Încearcă orice gest Karsa pe acest ecran ca să auzi ce face gestul.\n\nÎncearcă orice gest în care două glisări formează un unghi drept. De exemplu, glisează în jos și la dreapta fără să ridici degetul între cele două acțiuni.</string>
+  <string name="practice_keyboard_gestures_text">Apasă o tastă sau o combinație de taste de pe tastatura fizică pentru a auzi ce rol are. Apasă pe Ctrl + W sau pe Esc pentru a ieși.\n\nPoți și să exersezi gesturile de Karsa aici.</string>
   <string name="button_1">Buton 1</string>
   <string name="button_2">Buton 2</string>
   <string name="button_3">Buton 3</string>
   <string name="button_4">Buton 4</string>
   <string name="activated_view">Ai activat %1$s</string>
-  <string name="talkback_inactive_title">SandFly este dezactivat</string>
-  <string name="talkback_inactive_warning_message">Acest tutorial funcționează cel mai bine cu SandFly activat. Poți face modificarea în Setări.\n\nDacă continui cu SandFly dezactivat, este posibil ca o parte din tutorial să nu funcționeze conform așteptărilor.</string>
+  <string name="talkback_inactive_title">Karsa este dezactivat</string>
+  <string name="talkback_inactive_warning_message">Acest tutorial funcționează cel mai bine cu Karsa activat. Poți face modificarea în Setări.\n\nDacă continui cu Karsa dezactivat, este posibil ca o parte din tutorial să nu funcționeze conform așteptărilor.</string>
   <string name="do_not_show_again_check_box">Nu mai afișa acest mesaj</string>
   <string name="talkback_inactive_warning_positive_button">Continuă oricum</string>
   <string name="talkback_inactive_go_to_settings_button">Accesează Setările</string>
   <string name="talkback_inactive_stay_in_tutorial_button">Continuă tutorialul</string>
   <string name="talkback_inactive_exit_tutorial_button">Părăsește tutorialul</string>
   <string name="talkback_inactive_not_now_button">Nu acum</string>
-  <string name="talkback_inactive_message_practice_gestures">Ca să exersezi gesturile, activează întâi SandFly</string>
-  <string name="talkback_inactive_message_image_description">Ca să încerci să obții descrieri ale imaginilor, activează mai întâi SandFly</string>
+  <string name="talkback_inactive_message_practice_gestures">Ca să exersezi gesturile, activează întâi Karsa</string>
+  <string name="talkback_inactive_message_image_description">Ca să încerci să obții descrieri ale imaginilor, activează mai întâi Karsa</string>
   <string name="talkback_inactive_close_tutorial_button">Închide tutorialul</string>
-  <string name="wear_training_welcome_paragraph">Când SandFly este activat, elementul focalizat de pe ecran este rostit cu voce tare.\n\nDacă glisezi spre dreapta vei trece la următorul element. Dacă glisezi spre stânga vei trece la elementul anterior.\n\nGlisează acum spre dreapta pentru a trece la butonul Înainte.</string>
+  <string name="wear_training_welcome_paragraph">Când Karsa este activat, elementul focalizat de pe ecran este rostit cu voce tare.\n\nDacă glisezi spre dreapta vei trece la următorul element. Dacă glisezi spre stânga vei trece la elementul anterior.\n\nGlisează acum spre dreapta pentru a trece la butonul Înainte.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">Glisează în sus sau în jos cu %1$d degete.</string>
   <string name="wear_training_go_back_title">Înapoi</string>
   <string name="wear_training_go_back_text" tools:ignore="PluralsCandidate">Atunci când vrei să revii, folosește %1$d degete pentru a glisa spre dreapta dinspre marginea ecranului.</string>
@@ -1107,7 +1107,7 @@
   <string name="wear_training_volume_up_text">Glisează spre dreapta, apoi în sus</string>
   <string name="wear_training_volume_down_title">Micșorează volumul</string>
   <string name="wear_training_volume_down_text">Glisează spre dreapta, apoi în jos</string>
-  <string name="wear_training_open_talkback_menu_title">Deschide meniul SandFly</string>
+  <string name="wear_training_open_talkback_menu_title">Deschide meniul Karsa</string>
   <string name="wear_training_open_talkback_menu_text">Pentru a deschide setările și comenzile de care ai nevoie frecvent, glisează în jos, apoi la dreapta</string>
   <string name="wear_training_typing_title">Cum să introduci text</string>
   <string name="wear_training_typing_text1">Pentru a introduce text de la tastatură, deplasează degetul deasupra tastaturii. Când auzi litera pe care vrei să o introduci, ridică degetul.</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_typing_text4">Ca să închizi tastatura și să anulezi introducerea textului, glisează spre dreapta dinspre marginea stângă a ecranului cu două degete.</string>
   <string name="wear_training_typing_text5">Încearcă mai jos.</string>
   <string name="wear_training_typing_practice_button_content_description">Introducerea textului de la tastatură</string>
-  <string name="wear_training_end_tutorial_title">Ești gata să folosești SandFly</string>
-  <string name="wear_new_feature_page_title">Bun venit la versiunea SandFly actualizată</string>
+  <string name="wear_training_end_tutorial_title">Ești gata să folosești Karsa</string>
+  <string name="wear_new_feature_page_title">Bun venit la versiunea Karsa actualizată</string>
   <string name="wear_new_feature_page_content">Vei observa remedieri de erori și schimbări privind mișcarea focalizării</string>
   <string name="wear_new_feature_page_button_content_description">Finalizează</string>
   <string name="watch_remote_intent_success_confirmation_text">S-a deschis pe telefon</string>
@@ -1202,7 +1202,7 @@
   <string name="confirm_download_all_image_captioning_message">Vei auzi o scurtă descriere când focalizezi pe o imagine sau o pictogramă din aplicațiile acceptate</string>
   <string name="confirm_download_checkbox_text">Nu mai afișa acest mesaj</string>
   <string name="confirm_download_positive_button_text">Descarcă</string>
-  <string name="confirm_download_negative_button_hint">SandFly poate în continuare să descrie textul din imagini</string>
+  <string name="confirm_download_negative_button_hint">Karsa poate în continuare să descrie textul din imagini</string>
   <string name="downloading_icon_detection_hint">Se descarcă descrierile automate ale pictogramelor</string>
   <string name="download_icon_detection_successful_hint">Descrierile pictogramelor s-au descărcat</string>
   <string name="download_icon_detection_failed_hint">Nu se pot descărca descrierile automate ale pictogramelor</string>
@@ -1224,14 +1224,14 @@
   <string name="delete_icon_detection_dialog_title">Ștergi descrierile automate ale pictogramelor?</string>
   <string name="delete_image_description_dialog_title">Ștergi descrierile automate ale imaginilor?</string>
   <string name="delete_all_image_captioning_dialog_title">Ștergi descrierile automate ale imaginilor și pictogramelor?</string>
-  <string name="delete_dialog_message">Ca să primești din nou descrierile, poți descărca funcția din setările SandFly</string>
-  <string name="delete_all_dialog_message">Astfel, se șterg descrierile automate pentru pictograme și imagini.\n\nCa să primești din nou descrieri mai târziu, poți să descarci aceste funcții din setările SandFly.</string>
+  <string name="delete_dialog_message">Ca să primești din nou descrierile, poți descărca funcția din setările Karsa</string>
+  <string name="delete_all_dialog_message">Astfel, se șterg descrierile automate pentru pictograme și imagini.\n\nCa să primești din nou descrieri mai târziu, poți să descarci aceste funcții din setările Karsa.</string>
   <string name="delete_dialog_positive_button_text">Șterge</string>
   <string name="delete_dialog_negative_button_text">Anulează</string>
   <string name="delete_icon_description_hint">Descrierile automate ale pictogramelor au fost șterse</string>
   <string name="delete_image_description_hint">Descrierile automate ale imaginilor au fost șterse</string>
   <string name="delete_all_image_captioning_hint">Descrierile automate ale imaginilor și pictogramelor au fost șterse</string>
-  <string name="gemini_enable_dialog_title">Folosește Gemini în SandFly</string>
+  <string name="gemini_enable_dialog_title">Folosește Gemini în Karsa</string>
   <string name="gemini_disable_dialog_message">Înțelegerea conținutului de pe ecran cu ajutorul Gemini</string>
   <string name="disable_gemini_dialog_subtext">Activează pentru a permite înțelegerea conținutului de pe ecran cu ajutorul Gemini</string>
   <string name="gemini_error_message">A apărut o eroare. Încearcă din nou.</string>
@@ -1291,14 +1291,14 @@
   <string name="browse_mode_off_hint">Modul de navigare este dezactivat</string>
   <string name="browse_mode_double_trigger_modifier">%1$s %1$s</string>
   <string name="title_smart_browse_mode">Modul de navigare inteligentă</string>
-  <string name="summary_smart_browse_mode">Activează sau dezactivează automat modul de navigare în funcție de elementul focalizat. Astfel, focalizarea pe intrare se sincronizează cu focalizarea SandFly.</string>
+  <string name="summary_smart_browse_mode">Activează sau dezactivează automat modul de navigare în funcție de elementul focalizat. Astfel, focalizarea pe intrare se sincronizează cu focalizarea Karsa.</string>
   <string name="typing_echo_change_visual_feedback">Rostirea tastelor fizice: %1$s</string>
-  <string name="talkback_turn_off_title">Dezactivezi SandFly?</string>
+  <string name="talkback_turn_off_title">Dezactivezi Karsa?</string>
   <string name="talkback_turn_off_button">Dezactivează</string>
   <string name="talkback_keep_on_button">Menține activat</string>
   <string name="talkback_speech_bubble_label">@string/talkback_label</string>
   <string name="close_string">Închide</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="talkback_label">Karsa</string>
     <string name="title_pref_tts_engine">Motor de transformare text în vorbire</string>
     <string name="title_pref_system_tts_settings">Setările sistemului pentru redarea vocală a textului</string>
     <string name="title_selector_vertical_navigation">Navigare pe verticală</string>
@@ -1307,7 +1307,7 @@
     <string name="summary_selector_switch_tts_engine">Comută între motoarele de vorbire instalate</string>
     <string name="title_selector_voice_profile">Profil vocal</string>
     <string name="title_pref_voice_profiles">Profiluri vocale</string>
-    <string name="voice_profile_default">Implicit SandFly</string>
+    <string name="voice_profile_default">Implicit Karsa</string>
     <string name="voice_profile_in_use">În uz: <xliff:g id="name" example="Reading">%1$s</xliff:g></string>
     <string name="spoken_language_unavailable_with_profile">Limba vorbită nu este disponibilă în timpul utilizării unui profil vocal</string>
     <string name="speech_engine_unavailable_with_profile">Motorul de vorbire nu este disponibil în timp ce utilizați un profil vocal</string>
@@ -1352,10 +1352,10 @@
     </string-array>
     <string name="title_pref_speak_in_phrases">Trimite textul lung câte o propoziție</string>
     <string name="summary_pref_speak_in_phrases">Pentru motoarele de vorbire care se opresc greu, cum ar fi Gryphon, astfel încât o glisare să oprească imediat textul lung. Multe motoare fac pauze mai lungi între propozițiile trimise separat, așa că lăsați opțiunea dezactivată dacă motorul dvs. se oprește repede.</string>
-    <string name="battery_optimization_notification_title">Optimizarea bateriei poate opri SandFly</string>
-    <string name="battery_optimization_notification_text">Pe acest telefon, economisirea bateriei poate opri SandFly după ce se stinge ecranul, iar SandFly rămâne tăcut până la repornire. Atingeți pentru a deschide optimizarea bateriei, alegeți Toate aplicațiile, găsiți SandFly și alegeți Nu optimizați.</string>
+    <string name="battery_optimization_notification_title">Optimizarea bateriei poate opri Karsa</string>
+    <string name="battery_optimization_notification_text">Pe acest telefon, economisirea bateriei poate opri Karsa după ce se stinge ecranul, iar Karsa rămâne tăcut până la repornire. Atingeți pentru a deschide optimizarea bateriei, alegeți Toate aplicațiile, găsiți Karsa și alegeți Nu optimizați.</string>
     <string name="title_pref_mute_speech_while_recording">Silențios în timpul înregistrării</string>
-    <string name="summary_pref_mute_speech_while_recording">În timp ce o aplicație înregistrează fără căștile conectate, SandFly vorbește doar ca răspuns la gesturile, tastele și tastarea dvs. și rămâne tăcută pentru lucruri precum notificări, astfel încât acestea să nu fie înregistrate.</string>
+    <string name="summary_pref_mute_speech_while_recording">În timp ce o aplicație înregistrează fără căștile conectate, Karsa vorbește doar ca răspuns la gesturile, tastele și tastarea dvs. și rămâne tăcută pentru lucruri precum notificări, astfel încât acestea să nu fie înregistrate.</string>
     <string name="title_pref_switch_languages">Schimbă automat limba</string>
     <string name="title_pref_switch_dialects">Schimbă automat dialectul</string>
     <string name="category_collapsed">Secțiune restrânsă</string>
@@ -1366,7 +1366,7 @@
     <string name="template_battery_level_unknown">Nivelul bateriei necunoscut</string>
     <string name="value_charger_connected">Încărcător conectat</string>
     <string name="title_pref_screen_announcements">Pornirea și oprirea ecranului</string>
-    <string name="summary_pref_screen_announcements">Alegeți ce spune SandFly când ecranul se stinge sau pornește și când telefonul este deblocat</string>
+    <string name="summary_pref_screen_announcements">Alegeți ce spune Karsa când ecranul se stinge sau pornește și când telefonul este deblocat</string>
     <string name="title_pref_screen_announcements_over_media">Rostește în timpul redării media</string>
     <string name="title_screen_announcements_screen_off">Când ecranul se stinge</string>
     <string name="title_screen_announcements_screen_on">Când ecranul se aprinde</string>
@@ -1383,24 +1383,24 @@
     <string name="title_pref_navigation">Navigare</string>
     <string name="title_pref_category_more">Mai multe</string>
     <string name="title_pref_reserve_vibration_watch_gestures">Rezervă gesturi pentru Vibration Watch</string>
-    <string name="summary_pref_reserve_vibration_watch_gestures">SandFly nu mai procesează atingerile simple și duble cu două degete, ca Samsung Vibration Watch să le poată folosi. Activați Vibration Watch în setările de accesibilitate ale ceasului.</string>
+    <string name="summary_pref_reserve_vibration_watch_gestures">Karsa nu mai procesează atingerile simple și duble cu două degete, ca Samsung Vibration Watch să le poată folosi. Activați Vibration Watch în setările de accesibilitate ale ceasului.</string>
     <string name="title_pref_speakerphone_away_from_ear">Difuzor când telefonul e departe de ureche</string>
     <string name="summary_pref_speakerphone_away_from_ear">În timpul unui apel, comută la difuzor când îndepărtați telefonul de ureche și înapoi la casca telefonului când îl duceți din nou la ureche.</string>
     <string name="summary_pref_speakerphone_needs_permission">Necesită o permisiune pe care Android nu o acordă cititoarelor de ecran. Pentru a o acorda, rulați această comandă cu adb sau Shizuku, apoi reveniți la acest ecran: %1$s</string>
     <string name="action_copy_command">Copiază comanda</string>
     <string name="command_copied">Comanda a fost copiată</string>
     <string name="title_pref_speech_control">Lasă alte aplicații să vorbească</string>
-    <string name="summary_pref_speech_control">Aplicațiile permise pot rosti text cu vocea SandFly. Cât timp dispozitivul este blocat, pot vorbi doar aplicațiile pe care le permiți și când este blocat.</string>
+    <string name="summary_pref_speech_control">Aplicațiile permise pot rosti text cu vocea Karsa. Cât timp dispozitivul este blocat, pot vorbi doar aplicațiile pe care le permiți și când este blocat.</string>
     <string name="title_pref_speech_control_sound">Redă un sunet înainte ca alte aplicații să vorbească</string>
     <string name="speech_control_apps_category">Aplicații</string>
     <string name="speech_control_no_apps">Nicio aplicație nu s-a conectat încă.</string>
-    <string name="speech_control_ask_title">Permiți aplicației <xliff:g id="app" example="Tasker">%1$s</xliff:g> să vorbească prin SandFly?</string>
+    <string name="speech_control_ask_title">Permiți aplicației <xliff:g id="app" example="Tasker">%1$s</xliff:g> să vorbească prin Karsa?</string>
     <string name="speech_control_allow">Permite</string>
     <string name="speech_control_deny">Nu permite</string>
-    <string name="permission_speak_label">vorbire prin SandFly</string>
-    <string name="permission_speak_description">Permite aplicației să solicite rostirea textului cu vocea dvs. SandFly. SandFly vă întreabă înainte ca aplicația să poată vorbi.</string>
-    <string name="permission_braille_display_label">solicitarea de a fi afișaj braille pentru SandFly</string>
-    <string name="permission_braille_display_description">Permite aplicației să solicite să funcționeze ca afișaj braille pentru SandFly. Dacă permiteți acest lucru în SandFly, aplicația poate citi tot ce este pe ecran și vă poate controla dispozitivul. SandFly vă întreabă mai întâi.</string>
+    <string name="permission_speak_label">vorbire prin Karsa</string>
+    <string name="permission_speak_description">Permite aplicației să solicite rostirea textului cu vocea dvs. Karsa. Karsa vă întreabă înainte ca aplicația să poată vorbi.</string>
+    <string name="permission_braille_display_label">solicitarea de a fi afișaj braille pentru Karsa</string>
+    <string name="permission_braille_display_description">Permite aplicației să solicite să funcționeze ca afișaj braille pentru Karsa. Dacă permiteți acest lucru în Karsa, aplicația poate citi tot ce este pe ecran și vă poate controla dispozitivul. Karsa vă întreabă mai întâi.</string>
     <string name="title_pref_phonetic_letters_mode">Rostește literele fonetic</string>
     <string name="phonetic_letters_mode_off">Dezactivată</string>
     <string name="phonetic_letters_mode_after_letter_delay">După literă, cu pauză, ca „h, Horia”</string>
@@ -1408,10 +1408,10 @@
     <string name="phonetic_letters_mode_instead_of_letter">În locul literei, ca „Horia”</string>
     <string name="title_pref_emoji_speech">Emoji</string>
     <string name="emoji_speech_engine">Citite de motorul de vorbire</string>
-    <string name="emoji_speech_names">Citit de SandFly</string>
+    <string name="emoji_speech_names">Citit de Karsa</string>
     <string name="emoji_speech_none">Fără</string>
     <string name="summary_selector_menu_emoji">Schimbă modul în care sunt citite emoji-urile</string>
-    <string name="emoji_speech_state">Emoji: <xliff:g example="Read by SandFly" id="state">%1$s</xliff:g></string>
+    <string name="emoji_speech_state">Emoji: <xliff:g example="Read by Karsa" id="state">%1$s</xliff:g></string>
     <string name="title_pref_emoji_repeat_count">Numără emoji-urile repetate</string>
     <string name="emoji_repeat_count_off">Dezactivată</string>
     <string name="emoji_repeat_count_2">2 sau mai multe</string>
@@ -1428,11 +1428,11 @@
     <string name="pref_table_speak_row_column_numbers_summary">Anunță numerele rândului și coloanei pentru celulele tabelului</string>
     <string name="title_pref_speak_notifications">Rostește notificările</string>
     <string name="summary_pref_speak_notifications">Citește cu voce tare notificările noi când sosesc. Apelurile primite sunt citite întotdeauna.</string>
-    <string name="title_pref_notification_list">Folosește lista de notificări SandFly</string>
+    <string name="title_pref_notification_list">Folosește lista de notificări Karsa</string>
     <string name="title_pref_notification_parts">Detaliile notificării</string>
     <string name="title_pref_play_installer">Apare instalat din Google Play</string>
-    <string name="summary_pref_play_installer">Comunică altor aplicații că SandFly a fost instalat din Google Play. Unele aplicații, cum ar fi unele aplicații bancare, dezactivează serviciile de accesibilitate instalate din orice altă sursă. Necesită Shizuku și modifică doar informațiile primite de aplicații despre sursa SandFly.</string>
-    <string name="summary_pref_play_installer_pending">Activat, dar Google Play nu este încă înregistrat ca program de instalare. SandFly îl setează când Shizuku este disponibil.</string>
+    <string name="summary_pref_play_installer">Comunică altor aplicații că Karsa a fost instalat din Google Play. Unele aplicații, cum ar fi unele aplicații bancare, dezactivează serviciile de accesibilitate instalate din orice altă sursă. Necesită Shizuku și modifică doar informațiile primite de aplicații despre sursa Karsa.</string>
+    <string name="summary_pref_play_installer_pending">Activat, dar Google Play nu este încă înregistrat ca program de instalare. Karsa îl setează când Shizuku este disponibil.</string>
     <string name="notification_part_title">Titlu</string>
     <string name="notification_part_text">Text</string>
     <string name="notification_part_app">Numele aplicației</string>
@@ -1459,7 +1459,7 @@
         <item quantity="few">%d notificări</item>
         <item quantity="other">%d de notificări</item>
     </plurals>
-    <string name="title_pref_quick_settings">Folosește setările rapide SandFly</string>
+    <string name="title_pref_quick_settings">Folosește setările rapide Karsa</string>
     <string name="title_pref_quick_settings_items">Panou de setări rapide</string>
     <string name="quick_settings_title">Setări rapide</string>
     <string name="quick_settings_wifi">Wi-Fi</string>
@@ -1548,7 +1548,7 @@
     <string name="edge_gestures_title">Margini</string>
     <string name="title_pref_vibration_strength">Intensitatea vibrațiilor</string>
     <string name="title_pref_audio_output_device">Dispozitiv de ieșire audio</string>
-    <string name="dialog_title_audio_output_device">Alege unde se redă sunetul SandFly</string>
+    <string name="dialog_title_audio_output_device">Alege unde se redă sunetul Karsa</string>
     <string name="value_audio_output_device_default">Implicit de sistem</string>
     <string name="value_audio_output_device_speaker">Difuzor telefon</string>
     <string name="value_audio_output_device_bluetooth_or_wired">Dispozitiv Bluetooth conectat sau cu fir</string>
@@ -1561,9 +1561,9 @@
     <string name="title_pref_speaker_devices">Difuzor telefon cu aceste dispozitive</string>
     <string name="summary_pref_speaker_devices_none">Fără</string>
     <string name="summary_pref_speaker_devices_no_devices">Niciun dispozitiv Bluetooth sau cu fir conectat încă</string>
-    <string name="pref_reduce_window_delay_summary">SandFly citește mai rapid ecranele noi când animațiile sunt oprite. Aceasta dezactivează animațiile pentru întregul telefon.</string>
+    <string name="pref_reduce_window_delay_summary">Karsa citește mai rapid ecranele noi când animațiile sunt oprite. Aceasta dezactivează animațiile pentru întregul telefon.</string>
     <string name="dialog_message_detailed_ai_description">Imaginile selectate sunt trimise la API-ul Gemini de la Google pentru a fi descrise. Cu AI pe dispozitiv activat, sunt descrise pe acest telefon și nu sunt trimise.\n\nCu o cheie API gratuită, Google poate păstra ce primește, îl poate folosi pentru a-și îmbunătăți produsele și îl poate da spre verificare unor oameni. AI generativ este experimental, așa că va face greșeli. Se aplică <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g>.</string>
-    <string name="dialog_message_detailed_ai_promotion">Descrierile detaliate ale imaginilor sunt generate de AI generativ. Imaginile selectate sunt trimise la API-ul Gemini de la Google pentru a fi descrise. Cu AI pe dispozitiv activat, sunt descrise pe acest telefon și nu sunt trimise.\n\nCu o cheie API gratuită, Google poate păstra ce primește, îl poate folosi pentru a-și îmbunătăți produsele și îl poate da spre verificare unor oameni. AI generativ este experimental, așa că va face greșeli. Puteți dezactiva oricând descrierile detaliate ale imaginilor din Setări SandFly.\n\nSe aplică <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g>.</string>
+    <string name="dialog_message_detailed_ai_promotion">Descrierile detaliate ale imaginilor sunt generate de AI generativ. Imaginile selectate sunt trimise la API-ul Gemini de la Google pentru a fi descrise. Cu AI pe dispozitiv activat, sunt descrise pe acest telefon și nu sunt trimise.\n\nCu o cheie API gratuită, Google poate păstra ce primește, îl poate folosi pentru a-și îmbunătăți produsele și îl poate da spre verificare unor oameni. AI generativ este experimental, așa că va face greșeli. Puteți dezactiva oricând descrierile detaliate ale imaginilor din Setări Karsa.\n\nSe aplică <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g>.</string>
     <string name="dialog_message_screen_overview_promotion">O captură de ecran este trimisă la API-ul Gemini de la Google pentru a fi descrisă, ceea ce durează câteva secunde. Cu AI pe dispozitiv activat, este descrisă pe acest telefon și nu este trimisă.\n\nCu o cheie API gratuită, Google poate păstra ce primește, îl poate folosi pentru a-și îmbunătăți produsele și îl poate da spre verificare unor oameni. AI generativ este experimental, așa că va face greșeli. Se aplică <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g>.</string>
     <string name="shortcut_title_open_app">Deschide aplicația</string>
     <string name="shortcut_open_app">Deschide <xliff:g id="app_name" example="Gmail">%1$s</xliff:g></string>
@@ -1586,7 +1586,7 @@
     <string name="handwriting_download_failed">Recunoașterea scrisului de mână nu a putut fi descărcată. Verificați conexiunea la internet.</string>
     <string name="handwriting_unsupported_language">Recunoașterea scrisului de mână nu este disponibilă în această limbă</string>
     <string name="title_pref_handwriting_keyboard">Tastatură pentru scris de mână</string>
-    <string name="summary_pref_handwriting_keyboard">Activează scrisul de mână SandFly în setările tastaturii Android</string>
+    <string name="summary_pref_handwriting_keyboard">Activează scrisul de mână Karsa în setările tastaturii Android</string>
     <string name="title_pref_handwriting_wait">Așteptare după scriere</string>
     <string name="value_handwriting_wait_200">0,2 secunde</string>
     <string name="value_handwriting_wait_300">0,3 secunde</string>
@@ -1595,7 +1595,7 @@
     <string name="value_handwriting_wait_600">0,6 secunde</string>
     <string name="value_handwriting_wait_800">0,8 secunde</string>
     <string name="value_handwriting_wait_1000">O secundă</string>
-    <string name="handwriting_keyboard_name">SandFly scris de mână</string>
+    <string name="handwriting_keyboard_name">Karsa scris de mână</string>
     <string name="handwriting_space">Spațiu</string>
     <string name="handwriting_new_line">Rând nou</string>
     <string name="handwriting_tutorial_intro">Tutorial pentru tastatura pentru scris de mână. Scrieți cu un deget oriunde pe ecran. Ce scrieți este introdus când vă opriți o clipă. Pentru a încheia tutorialul, glisați în jos cu trei degete.</string>
@@ -1673,7 +1673,7 @@
     <string name="value_rotor_step_45">45 de grade</string>
     <string name="value_rotor_step_60">60 de grade</string>
     <string name="title_pref_low_latency_audio">Audio cu latență scăzută</string>
-    <string name="summary_pref_low_latency_audio">Redă sunetele și vorbirea SandFly prin cea mai rapidă cale audio a telefonului, ca să le auziți mai repede. Dezactivați dacă vorbirea sau sunetele se întrerup ori sună greșit.</string>
+    <string name="summary_pref_low_latency_audio">Redă sunetele și vorbirea Karsa prin cea mai rapidă cale audio a telefonului, ca să le auziți mai repede. Dezactivați dacă vorbirea sau sunetele se întrerup ori sună greșit.</string>
     <string name="value_focus_delay_150ms_default">0,15 secunde (implicit)</string>
     <string name="value_focus_delay_300ms">0,3 secunde</string>
     <string name="title_pref_lift_to_activate">Ridicați pentru a activa</string>
@@ -1685,12 +1685,12 @@
     <string name="title_pref_wrap_around">Navigare circulară</string>
     <string name="summary_pref_wrap_around">Trecerea cu degetul peste ultimul element duce la primul, iar peste primul trece la ultimul. Când este oprit, se redă un sunet la sfârșit.</string>
     <string name="title_pref_fix_stuck_touch_exploration">Remediază explorarea prin atingere blocată</string>
-    <string name="summary_pref_fix_stuck_touch_exploration_no_dump">Fără permisiunea DUMP, SandFly poate spune doar că explorarea tactilă poate fi blocată. Pentru a-l lăsa să remedieze, rulați: adb shell pm grant <xliff:g id="package" example="fyi.quin.backtalk">%1$s</xliff:g> android.permission.DUMP</string>
+    <string name="summary_pref_fix_stuck_touch_exploration_no_dump">Fără permisiunea DUMP, Karsa poate spune doar că explorarea tactilă poate fi blocată. Pentru a-l lăsa să remedieze, rulați: adb shell pm grant <xliff:g id="package" example="fyi.quin.backtalk">%1$s</xliff:g> android.permission.DUMP</string>
     <string name="stuck_touch_exploration_fixing">Remedierea explorării tactile</string>
     <string name="stuck_touch_exploration_fixed">Explorarea atingerii a fost remediată</string>
     <string name="stuck_touch_exploration_not_fixed">Explorarea tactilă este încă blocată. Reporniți telefonul pentru a-l repara.</string>
     <string name="stuck_touch_exploration_restart">Explorarea tactilă poate fi blocată. Reporniți telefonul pentru a-l repara.</string>
-    <string name="stuck_touch_exploration_grant_dump">Explorarea tactilă poate fi blocată. Reporniți telefonul pentru a-l remedia sau acordați SandFly permisiunea DUMP cu ADB, astfel încât să îl poată repara.</string>
+    <string name="stuck_touch_exploration_grant_dump">Explorarea tactilă poate fi blocată. Reporniți telefonul pentru a-l remedia sau acordați Karsa permisiunea DUMP cu ADB, astfel încât să îl poată repara.</string>
     <string name="title_pref_window_names">Numele ferestrelor</string>
     <string name="window_names_always">Întotdeauna</string>
     <string name="window_names_until_first_item">Întotdeauna, întrerupt de primul element</string>
@@ -1739,7 +1739,7 @@
     <string name="template_list_position">Poziția <xliff:g id="position" example="2">%1$d</xliff:g> din <xliff:g id="count" example="3">%2$d</xliff:g></string>
     <string name="template_item_details_order_picked_up"><xliff:g id="detail" example="Name">%1$s</xliff:g> ridicat. <xliff:g id="position" example="Position 1 of 3">%2$s</xliff:g></string>
     <string name="template_item_details_order_dropped">Plasat: <xliff:g id="detail" example="Name">%1$s</xliff:g>. <xliff:g id="position" example="Position 2 of 3">%2$s</xliff:g></string>
-    <string name="item_details_order_footer">SandFly spune detaliile unui articol în această ordine. Pentru a-l schimba, atingeți lung un detaliu, apoi trageți-l în sus sau în jos. Cu SandFly activat, atingeți de două ori și mențineți apăsat, apoi trageți. De asemenea, puteți utiliza acțiunile Mutare în sus și Mutare în jos.</string>
+    <string name="item_details_order_footer">Karsa spune detaliile unui articol în această ordine. Pentru a-l schimba, atingeți lung un detaliu, apoi trageți-l în sus sau în jos. Cu Karsa activat, atingeți de două ori și mențineți apăsat, apoi trageți. De asemenea, puteți utiliza acțiunile Mutare în sus și Mutare în jos.</string>
     <string name="title_pref_speak_items_before_scroll">Rostește elementele înainte să fie derulate în vizualizare</string>
     <string name="gemini_error_api_key">Gemini nu a acceptat cheia API. Verificați cheia în setările Servicii AI.</string>
     <string name="gemini_error_quota">Limita de utilizare pentru cheia API Gemini a fost atinsă. Încercați din nou mai târziu.</string>
@@ -1779,7 +1779,7 @@
     <string name="settings_export_done">Setările au fost exportate. Cheile API nu sunt incluse</string>
     <string name="settings_export_failed">Setările nu au putut fi exportate</string>
     <string name="settings_import_done">Setări importate</string>
-    <string name="settings_import_failed">Acest fișier nu este un fișier de setări SandFly sau Backtalk sau nu a putut fi citit</string>
+    <string name="settings_import_failed">Acest fișier nu este un fișier de setări Karsa sau Backtalk sau nu a putut fi citit</string>
     <string name="sound_mode_needs_access">Permiteți accesul la Nu deranja pentru a activa sau dezactiva modul Silențios.</string>
     <string name="keycombo_menu_category_arrow_key_nav">Navigare cu săgeți</string>
     <string name="arrow_key_nav_toggle">Activează sau dezactivează navigarea cu săgeți</string>
@@ -1805,13 +1805,13 @@
     </string-array>
     <string name="title_pref_dictation_auto_stop">Oprire automată după liniște</string>
     <string name="dictation_ai_same">La fel ca în Servicii AI</string>
-    <string name="navigation_settings_link">Setări SandFly &gt; Navigare</string>
-    <string name="navigation_settings_link_tts">Setări SandFly, apoi Navigare</string>
+    <string name="navigation_settings_link">Setări Karsa &gt; Navigare</string>
+    <string name="navigation_settings_link_tts">Setări Karsa, apoi Navigare</string>
     <string name="shortcut_reserved_for_vibration_watch">Rezervat pentru Vibration Watch în Gesturi</string>
-    <string name="speech_control_ask_text">Poate rosti text cu vocea SandFly. Poți schimba acest lucru în Setări, Vorbire, Lasă alte aplicații să vorbească.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly este activat. Apasă lung ecranul cu două degete timp de 5 secunde pentru a-l dezactiva. Pentru a nu mai afișa acest mesaj, dezactivează Setări SandFly &gt; Întrerupere și dezactivare &gt; Afișează instrucțiunile pentru dezactivarea SandFly.</string>
-    <string name="tutorial_link">Setări SandFly &gt; Ajutor și feedback &gt; Tutorial SandFly</string>
-    <string name="tutorial_link_tts">Setări SandFly, apoi Ajutor și feedback, apoi Tutorial SandFly</string>
+    <string name="speech_control_ask_text">Poate rosti text cu vocea Karsa. Poți schimba acest lucru în Setări, Vorbire, Lasă alte aplicații să vorbească.</string>
+    <string name="talkback_exit_watermark_text_no_menu_gesture">Karsa este activat. Apasă lung ecranul cu două degete timp de 5 secunde pentru a-l dezactiva. Pentru a nu mai afișa acest mesaj, dezactivează Setări Karsa &gt; Întrerupere și dezactivare &gt; Afișează instrucțiunile pentru dezactivarea Karsa.</string>
+    <string name="tutorial_link">Setări Karsa &gt; Ajutor și feedback &gt; Tutorial Karsa</string>
+    <string name="tutorial_link_tts">Setări Karsa, apoi Ajutor și feedback, apoi Tutorial Karsa</string>
   <string name="shortcut_add_to_clipboard">Adaugă în clipboard</string>
   <string name="title_clipboard_history">Istoricul clipboardului</string>
   <string name="clipboard_history_empty">Nu s-a copiat nimic</string>
@@ -1838,10 +1838,10 @@
   <string name="keycombo_delete_keymap_title">Ștergi <xliff:g id="keymap_name" example="Custom">%1$s</xliff:g>?</string>
   <string name="keycombo_delete_keymap_button">Șterge</string>
   <string name="keycombo_assign_dialog_custom_keymap_instruction">Apasă tastele noii comenzi rapide.</string>
-    <string name="title_pref_sandfly_wallpaper">Folosește SandFly ca imagine de fundal</string>
-    <string name="summary_pref_sandfly_wallpaper_set">SandFly este imaginea de fundal</string>
+    <string name="title_pref_karsa_wallpaper">Folosește Karsa ca imagine de fundal</string>
+    <string name="summary_pref_karsa_wallpaper_set">Karsa este imaginea de fundal</string>
     <string name="title_pref_wallpaper_image">Imaginea fundalului</string>
-    <string name="sandfly_wallpaper_description">Menține SandFly în funcțiune pe telefoanele pe care economisirea bateriei oprește aplicațiile din fundal.</string>
+    <string name="karsa_wallpaper_description">Menține Karsa în funcțiune pe telefoanele pe care economisirea bateriei oprește aplicațiile din fundal.</string>
     <string name="wallpaper_image_set">Imaginea fundalului a fost setată</string>
     <string name="wallpaper_image_failed">Imaginea nu poate fi folosită</string>
     <string name="title_pref_swipe_hold_time">Timp de menținere după glisare</string>
@@ -1948,10 +1948,10 @@
     <string name="title_pref_announce_full_charge">Anunță încărcarea completă</string>
     <string name="battery_fully_charged">Baterie încărcată complet</string>
     <string name="speech_control_locked_app"><xliff:g id="app" example="Tasker">%1$s</xliff:g> cât timp dispozitivul este blocat</string>
-    <string name="speech_control_ask_locked_title">Permiți aplicației <xliff:g id="app" example="Tasker">%1$s</xliff:g> să vorbească prin SandFly cât timp dispozitivul este blocat?</string>
-    <string name="speech_control_ask_locked_text">Poate rosti text cu vocea SandFly cât timp dispozitivul este blocat. Pentru Permite, dispozitivul trebuie să fie deblocat. Poți schimba acest lucru în Setări, Vorbire, Lasă alte aplicații să vorbească.</string>
-    <string name="permission_speak_when_locked_label">vorbire prin SandFly cât timp dispozitivul este blocat</string>
-    <string name="permission_speak_when_locked_description">Permite aplicației să solicite rostirea textului cu vocea SandFly cât timp dispozitivul este blocat. SandFly te întreabă separat înainte ca aplicația să poată face asta.</string>
+    <string name="speech_control_ask_locked_title">Permiți aplicației <xliff:g id="app" example="Tasker">%1$s</xliff:g> să vorbească prin Karsa cât timp dispozitivul este blocat?</string>
+    <string name="speech_control_ask_locked_text">Poate rosti text cu vocea Karsa cât timp dispozitivul este blocat. Pentru Permite, dispozitivul trebuie să fie deblocat. Poți schimba acest lucru în Setări, Vorbire, Lasă alte aplicații să vorbească.</string>
+    <string name="permission_speak_when_locked_label">vorbire prin Karsa cât timp dispozitivul este blocat</string>
+    <string name="permission_speak_when_locked_description">Permite aplicației să solicite rostirea textului cu vocea Karsa cât timp dispozitivul este blocat. Karsa te întreabă separat înainte ca aplicația să poată face asta.</string>
     <string name="title_pref_category_back_tap">Atingere pe spate</string>
     <string name="title_pref_keep_speech_off_casts">Păstrează vorbirea pe telefon în timpul proiectării</string>
     <string name="title_pref_app_shortcuts">Comenzi rapide pentru aplicații</string>
@@ -2015,7 +2015,7 @@
     <string name="pref_speak_grid_positions_title">Rostește informațiile despre grile și tabele</string>
     <string name="pref_speak_role_without_pause_title">Rostește tipul elementului fără pauză</string>
     <string name="title_pref_speak_actions_available">Rostește „Acțiuni disponibile”</string>
-    <string name="title_pref_overview">Folosește lista Recente a SandFly</string>
+    <string name="title_pref_overview">Folosește lista Recente a Karsa</string>
     <string name="title_pref_overview_newest_last">Aplicația recentă la sfârșit</string>
     <string name="title_pref_overview_columns">Coloane</string>
     <string name="overview_title">Recente</string>
@@ -2087,7 +2087,7 @@
     <string name="title_pref_phonetic_letters_review">Rostește literele fonetic la revizuire</string>
     <string name="title_pref_phonetic_letters_typing">Rostește literele fonetic la introducerea textului</string>
     <string name="overview_shizuku_not_running">Shizuku nu rulează</string>
-    <string name="overview_shizuku_not_allowed">Shizuku nu permite SandFly</string>
+    <string name="overview_shizuku_not_allowed">Shizuku nu permite Karsa</string>
     <string name="overview_no_older_app">Nicio aplicație mai veche</string>
     <string name="overview_no_newer_app">Nicio aplicație mai nouă</string>
     <string name="stream_volume_needs_access">Permite accesul la Nu deranja pentru a schimba acest volum.</string>
@@ -2127,6 +2127,11 @@
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Atinge de două ori și ține apăsat colțul din dreapta jos</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Atinge de trei ori și ține apăsat colțul din dreapta jos</string>
     <string name="title_pref_swipe_start_time">Momentul de început al gestului</string>
+    <string name="title_pref_swipe_distance">Distanța de glisare</string>
+    <string name="value_swipe_distance_very_short">Foarte scurtă (0,5 cm)</string>
+    <string name="value_swipe_distance_short_default">Scurtă (0,7 cm, implicit)</string>
+    <string name="value_swipe_distance_standard">Standard (1,0 cm)</string>
+    <string name="value_swipe_distance_long">Lungă (1,3 cm)</string>
     <string name="title_pref_swipes_before_lift">Recunoaște glisările înainte de ridicarea degetului</string>
     <string name="summary_pref_swipes_before_lift">Dezactivează gesturile înainte și înapoi și cele în unghi.</string>
     <string name="title_pref_corner_size_mm">Dimensiunea colțurilor</string>
@@ -2153,7 +2158,7 @@
     <item>@string/text_entity_phone</item>
     <item>@string/text_entity_code</item>
   </string-array>
-    <string name="value_keep_models_until_stopped">Până când SandFly se oprește</string>
+    <string name="value_keep_models_until_stopped">Până când Karsa se oprește</string>
     <string name="title_pref_model_download_server">Server de descărcare a modelelor</string>
     <string name="title_pref_settings_profiles">Profiluri de setări</string>
     <string name="title_pref_new_settings_profile">Profil de setări nou</string>
@@ -2234,8 +2239,8 @@
     <string name="screen_on_low_battery_20" formatted="false">Sub 20%</string>
     <string name="screen_on_low_battery_30" formatted="false">Sub 30%</string>
     <string name="screen_on_low_battery_50" formatted="false">Sub 50%</string>
-    <string name="permission_direct_touch_label">alegerea zonelor în care SandFly oferă aplicației atingere directă</string>
-    <string name="permission_direct_touch_description">Permite aplicației să activeze sau să dezactiveze atingerea directă SandFly pentru părți ale ecranului său cât timp este în prim-plan. Poți dezactiva atingerea directă pentru aplicație în setările SandFly.</string>
+    <string name="permission_direct_touch_label">alegerea zonelor în care Karsa oferă aplicației atingere directă</string>
+    <string name="permission_direct_touch_description">Permite aplicației să activeze sau să dezactiveze atingerea directă Karsa pentru părți ale ecranului său cât timp este în prim-plan. Poți dezactiva atingerea directă pentru aplicație în setările Karsa.</string>
     <string name="punctuation_none">Niciunul</string>
     <string name="title_pref_punctuation_none_keep_meaning">Rostește simbolurile care schimbă sensul</string>
     <string name="title_pref_version_history">Istoricul versiunilor</string>
@@ -2723,13 +2728,13 @@
     <string name="title_pref_wrap_around_reading_controls">Navigare circulară în comenzile pentru citire</string>
     <string name="title_pref_leave_system_bars">Treci din bara de stare și bara de navigare în alte ferestre</string>
     <string name="title_pref_volume_change_silent_while_speaking">Schimbă fără anunț volumul vorbirii în timpul vorbirii</string>
-    <string name="title_pref_volume_keys_take_all">SandFly gestionează fiecare apăsare a tastelor de volum</string>
+    <string name="title_pref_volume_keys_take_all">Karsa gestionează fiecare apăsare a tastelor de volum</string>
     <string name="title_pref_volume_keys_hide_panel">Ascunde panoul de volum</string>
     <string name="title_pref_volume_keys_screen_off">Comenzi rapide cu tastele de volum cu ecranul stins</string>
     <string name="title_pref_volume_up_press">Apăsarea tastei de creștere a volumului</string>
     <string name="title_pref_volume_down_press">Apăsarea tastei de reducere a volumului</string>
-    <string name="title_pref_sandfly_keyboard_double_press">Caractere la apăsare dublă</string>
-    <string name="title_pref_sandfly_keyboard_double_space_period">Spațiu dublu introduce un punct</string>
+    <string name="title_pref_karsa_keyboard_double_press">Caractere la apăsare dublă</string>
+    <string name="title_pref_karsa_keyboard_double_space_period">Spațiu dublu introduce un punct</string>
     <string name="double_press_add">Adaugă o tastă</string>
     <string name="double_press_item"><xliff:g id="key" example="g">%1$s</xliff:g>: <xliff:g id="characters" example="ğ">%2$s</xliff:g></string>
     <string name="double_press_key">Tastă</string>
@@ -2787,7 +2792,7 @@
     <string name="keycombo_menu_toggle_key_practice">Activează sau dezactivează exersarea tastaturii</string>
     <string name="key_practice_on">Exersarea tastaturii activată</string>
     <string name="key_practice_off">Exersarea tastaturii dezactivată</string>
-    <string name="key_practice_sandfly_key">tasta SandFly</string>
+    <string name="key_practice_karsa_key">tasta Karsa</string>
     <string name="key_practice_title">Exersarea tastaturii</string>
     <string name="key_practice_summary">Rostește fiecare tastă apăsată și comanda ei, în loc să o execute. Înapoi sau Esc o dezactivează.</string>
     <string name="keycombo_menu_touch_hold_focus">Menține o atingere pe elementul focalizat</string>
@@ -2796,12 +2801,12 @@
     <string name="touch_hold_unavailable">Indisponibil</string>
     <string name="touch_hold_no_focus">Niciun element nu are focalizarea</string>
     <string name="title_pref_speak_password_characters">Rostește caracterele parolei</string>
-    <string name="summary_pref_speak_password_characters">Cu tastatura SandFly, rostește caracterele introduse, șterse și parcurse cu cursorul în câmpurile de parolă</string>
+    <string name="summary_pref_speak_password_characters">Cu tastatura Karsa, rostește caracterele introduse, șterse și parcurse cu cursorul în câmpurile de parolă</string>
     <string name="shortcut_spell_password_field">Rostește pe litere câmpul de parolă</string>
-    <string name="sandfly_keyboard_password_character"><xliff:g id="position" example="2">%1$d</xliff:g> <xliff:g id="character" example="capital B">%2$s</xliff:g></string>
-    <string name="sandfly_keyboard_not_password_field">Nu este un câmp de parolă</string>
-    <string name="sandfly_keyboard_password_not_available">Textul câmpului de parolă nu este disponibil</string>
-    <string name="sandfly_keyboard_password_not_read">Nu se citește în câmpurile de parolă</string>
+    <string name="karsa_keyboard_password_character"><xliff:g id="position" example="2">%1$d</xliff:g> <xliff:g id="character" example="capital B">%2$s</xliff:g></string>
+    <string name="karsa_keyboard_not_password_field">Nu este un câmp de parolă</string>
+    <string name="karsa_keyboard_password_not_available">Textul câmpului de parolă nu este disponibil</string>
+    <string name="karsa_keyboard_password_not_read">Nu se citește în câmpurile de parolă</string>
     <string name="title_pref_voice_profile_play_sample">Redă un exemplu</string>
     <string name="voice_profile_sample_text">Acesta este un exemplu al acestui profil vocal.</string>
     <string name="voice_profile_sample_failed">Exemplul nu a fost redat</string>
@@ -2831,8 +2836,8 @@
     <string name="shortcut_title_app_tiles">Panourile aplicațiilor</string>
     <string name="shortcut_title_system_tiles">Panourile sistemului</string>
     <string name="app_shortcut_needs_shizuku">Comanda rapidă pentru aplicație necesită Shizuku pornit prin adb sau remedierea erorilor wireless</string>
-    <string name="deprecated_api_title"><xliff:g id="app" example="Example Game">%1$s</xliff:g> folosește nume învechite din API-ul SandFly</string>
-    <string name="deprecated_api_replace">Înlocuiți <xliff:g id="deprecated_name" example="fyi.quin.backtalk.action.SPEAK">%1$s</xliff:g> cu <xliff:g id="name" example="io.github.aaron_gh.sandfly.action.SPEAK">%2$s</xliff:g>.</string>
+    <string name="deprecated_api_title"><xliff:g id="app" example="Example Game">%1$s</xliff:g> folosește nume învechite din API-ul Karsa</string>
+    <string name="deprecated_api_replace">Înlocuiți <xliff:g id="deprecated_name" example="fyi.quin.backtalk.action.SPEAK">%1$s</xliff:g> cu <xliff:g id="name" example="io.github.starkrush123.karsa.action.SPEAK">%2$s</xliff:g>.</string>
   <string name="value_focus_delay_500ms">0,5 secunde</string>
   <string name="value_focus_delay_750ms">0,75 secunde</string>
   <string name="value_focus_delay_1000ms">O secundă</string>
@@ -2848,25 +2853,25 @@
     <string name="speak_position_text_paragraph">Caracterul <xliff:g id="character" example="120">%1$d</xliff:g> din <xliff:g id="length" example="800">%2$d</xliff:g>, paragraful <xliff:g id="paragraph" example="2">%3$d</xliff:g> din <xliff:g id="paragraphs" example="5">%4$d</xliff:g>, <xliff:g id="percent" example="15">%5$d</xliff:g>%%</string>
     <string name="speak_position_scroll">Poziția de derulare <xliff:g id="percent" example="40">%1$d</xliff:g>%%</string>
     <string name="shortcut_new_line">Linie nouă</string>
-    <string name="title_pref_sandfly_keyboard_autocorrect">Autocorectare</string>
-    <string name="title_pref_sandfly_keyboard_suggestions">Sugestii de cuvinte</string>
-    <string name="title_pref_sandfly_keyboard_suggestion_pause">Rostește sugestia</string>
-    <string name="value_sandfly_keyboard_suggestion_pause_off">Dezactivat</string>
-    <string name="value_sandfly_keyboard_suggestion_pause_immediately">Imediat</string>
-    <string name="title_pref_sandfly_keyboard_enter_types_suggestion">Enter tastează sugestia rostită</string>
-    <string name="sandfly_keyboard_pending_correction"><xliff:g id="word" example="receive">%1$s</xliff:g>, corecție</string>
-    <string name="title_pref_sandfly_keyboard_word_language">Limba listei de cuvinte</string>
+    <string name="title_pref_karsa_keyboard_autocorrect">Autocorectare</string>
+    <string name="title_pref_karsa_keyboard_suggestions">Sugestii de cuvinte</string>
+    <string name="title_pref_karsa_keyboard_suggestion_pause">Rostește sugestia</string>
+    <string name="value_karsa_keyboard_suggestion_pause_off">Dezactivat</string>
+    <string name="value_karsa_keyboard_suggestion_pause_immediately">Imediat</string>
+    <string name="title_pref_karsa_keyboard_enter_types_suggestion">Enter tastează sugestia rostită</string>
+    <string name="karsa_keyboard_pending_correction"><xliff:g id="word" example="receive">%1$s</xliff:g>, corecție</string>
+    <string name="title_pref_karsa_keyboard_word_language">Limba listei de cuvinte</string>
     <string name="value_word_language_system">Limba sistemului</string>
-    <string name="title_pref_sandfly_keyboard_delete_learned_words">Șterge cuvintele învățate</string>
-    <string name="sandfly_keyboard_learned_words_deleted">Cuvinte învățate șterse</string>
+    <string name="title_pref_karsa_keyboard_delete_learned_words">Șterge cuvintele învățate</string>
+    <string name="karsa_keyboard_learned_words_deleted">Cuvinte învățate șterse</string>
     <string name="shortcut_next_word_suggestion">Sugestia de cuvânt următoare</string>
     <string name="shortcut_previous_word_suggestion">Sugestia de cuvânt anterioară</string>
     <string name="shortcut_type_word_suggestion">Tastează sugestia de cuvânt</string>
-    <string name="sandfly_keyboard_no_suggestions">Nicio sugestie</string>
-    <string name="sandfly_keyboard_suggestions_off">Sugestii de cuvinte dezactivate</string>
-    <string name="sandfly_keyboard_no_word_list">Nicio listă de cuvinte pentru această limbă</string>
-    <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, corectat</string>
-    <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, corecție anulată</string>
+    <string name="karsa_keyboard_no_suggestions">Nicio sugestie</string>
+    <string name="karsa_keyboard_suggestions_off">Sugestii de cuvinte dezactivate</string>
+    <string name="karsa_keyboard_no_word_list">Nicio listă de cuvinte pentru această limbă</string>
+    <string name="karsa_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, corectat</string>
+    <string name="karsa_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, corecție anulată</string>
     <string name="word_suggestions_hint">Glisează în sus sau în jos pentru a alege, apoi atinge de două ori pentru a tasta</string>
     <string name="title_pref_cyrillic_text_recognition">Recunoașterea textului chirilic</string>
     <string name="cyrillic_text_model_missing">Niciun model de recunoaștere a textului pentru <xliff:g id="language" example="Russian">%1$s</xliff:g>. Descarcă-l în Descrieri de imagini și ecran, Recunoașterea textului chirilic.</string>

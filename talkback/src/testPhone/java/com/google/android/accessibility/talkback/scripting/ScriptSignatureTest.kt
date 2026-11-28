@@ -17,44 +17,58 @@
 package com.google.android.accessibility.talkback.scripting
 
 import com.google.android.accessibility.talkback.scripting.ScriptSignature.Status
+import java.io.ByteArrayOutputStream
+import java.security.KeyPair
+import java.security.KeyPairGenerator
+import java.security.Signature
+import java.security.spec.ECGenParameterSpec
 import java.util.Base64
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** Scripts signed by tools/sign_script.py, checked as SandFly checks them. */
+/** Verifies script signing and tamper detection against EC P-256 keys. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class ScriptSignatureTest {
-  private val signed =
+  private val keyPair: KeyPair =
+    KeyPairGenerator.getInstance("EC").apply { initialize(ECGenParameterSpec("secp256r1")) }.generateKeyPair()
+
+  private val unsignedBody =
     """
     local manifest = {
       id = 'signed-test',
       name = 'Signed test',
       version = '1.0',
-      author = 'SandFly',
+      author = 'Karsa',
       minApiVersion = 1,
       testedApiVersion = 2,
     }
 
     sf.speak('Hello')
-    -- SandFly signature: MEUCIQCvX3DDoisDJkZRsD2KjD4bxs6OyLPmMXZhiY8HQfqOeAIgOwkJMEfvyFHEyzFamfiKtiebldqlh/n0kmB/ZOAktEs=
-
     """
-      .trimIndent()
+      .trimIndent() + "\n"
 
-  /** pkg/main.lua and pkg/data.txt ("hello"), signed. */
-  private val signedZip =
-    "UEsDBBQAAAAIAFC1XV1fpYMvywAAAPsAAAAMAAAAcGtnL21haW4ubHVhVcvBa4MwGAXwe/+K79bDKqQKazfowcU4nHqQrbJ6" +
-      "Cybar9UkaCyrY//7tJTBTo/3471Gl7yBliusZG9hB9+AYorliMaxEy1XoHgrZyrQwJ0usutRq1nXU+WDPepubu9cibC5Ttai" +
-      "8g3mf8P16naW4p+68LNwHLjfoMdacTt08hlStqcRLVWUnYIkIQMxxsbeGH1W569S6PotLx6KRGwy78BYfox9ZP6Gxow+dqMb" +
-      "nOttVKWXK83Sp6B8DQ+abF2iveBjeCFhftrvFr9QSwMECgAAAAAAULVdXYamEDYFAAAABQAAAAwAAABwa2cvZGF0YS50eHRo" +
-      "ZWxsb1BLAQIeAxQAAAAIAFC1XV1fpYMvywAAAPsAAAAMAAAAAAAAAAEAAACkgQAAAABwa2cvbWFpbi5sdWFQSwECHgMKAAAA" +
-      "AABQtV1dhqYQNgUAAAAFAAAADAAAAAAAAAABAAAApIH1AAAAcGtnL2RhdGEudHh0UEsFBgAAAAACAAIAdAAAACQBAAAAAA=="
+  private fun sign(files: Map<String, ByteArray>): String {
+    val signer = Signature.getInstance("SHA256withECDSA")
+    signer.initSign(keyPair.private)
+    signer.update(ScriptSignature.signedBytes(files))
+    return Base64.getEncoder().encodeToString(signer.sign())
+  }
 
-  private fun statusOf(source: String) = ScriptPackage.read(source.toByteArray()).signature
+  private val signed: String by lazy {
+    val sig = sign(mapOf(ScriptPackage.MAIN to unsignedBody.toByteArray()))
+    "$unsignedBody${ScriptSignature.PREFIX}$sig\n"
+  }
+
+  private fun statusOf(source: String): Status {
+    val pkg = ScriptPackage.read(source.toByteArray())
+    return ScriptSignature.check(pkg.files, keyPair.public)
+  }
 
   @Test
   fun aSignedScriptIsSigned() {
@@ -73,8 +87,9 @@ class ScriptSignatureTest {
 
   @Test
   fun anotherSignatureIsChanged() {
-    val other = signed.replace("X3DDoisD", "X3DDoisA")
-    assertEquals(Status.CHANGED, statusOf(other))
+    val sigLine = signed.substringAfter(ScriptSignature.PREFIX).trim()
+    val tampered = (if (sigLine.startsWith("A")) "B" else "A") + sigLine.drop(1)
+    assertEquals(Status.CHANGED, statusOf(signed.replace(sigLine, tampered)))
   }
 
   @Test
@@ -84,12 +99,33 @@ class ScriptSignatureTest {
 
   @Test
   fun aSignatureCoversEveryFileOfAZip() {
-    val zip = Base64.getDecoder().decode(signedZip)
-    val pkg = ScriptPackage.read(zip)
-    assertEquals(Status.SIGNED, pkg.signature)
+    val dataBytes = "hello".toByteArray()
+    val sig =
+      sign(
+        mapOf(
+          ScriptPackage.MAIN to unsignedBody.toByteArray(),
+          "data.txt" to dataBytes,
+        )
+      )
+    val signedMain = "$unsignedBody${ScriptSignature.PREFIX}$sig\n".toByteArray()
+    val zipBytes =
+      ByteArrayOutputStream().use { out ->
+        ZipOutputStream(out).use { zip ->
+          zip.putNextEntry(ZipEntry("pkg/main.lua"))
+          zip.write(signedMain)
+          zip.closeEntry()
+          zip.putNextEntry(ZipEntry("pkg/data.txt"))
+          zip.write(dataBytes)
+          zip.closeEntry()
+        }
+        out.toByteArray()
+      }
+
+    val pkg = ScriptPackage.read(zipBytes)
+    assertEquals(Status.SIGNED, ScriptSignature.check(pkg.files, keyPair.public))
     val changed = pkg.files + ("data.txt" to "hullo".toByteArray())
-    assertEquals(Status.CHANGED, ScriptSignature.check(changed))
+    assertEquals(Status.CHANGED, ScriptSignature.check(changed, keyPair.public))
     val added = pkg.files + ("more.lua" to "x = 1".toByteArray())
-    assertEquals(Status.CHANGED, ScriptSignature.check(added))
+    assertEquals(Status.CHANGED, ScriptSignature.check(added, keyPair.public))
   }
 }

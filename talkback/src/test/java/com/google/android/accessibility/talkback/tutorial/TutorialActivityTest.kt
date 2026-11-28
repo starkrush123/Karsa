@@ -95,7 +95,7 @@ class TutorialActivityTest {
     texts(window.decorView).firstOrNull { it.text.toString() == text.toString() }
 
   private fun TutorialActivity.instruction(): String =
-    texts(window.decorView).first { it.text.startsWith(getString(R.string.sandfly_tutorial_step).take(4)) }
+    texts(window.decorView).first { it.text.startsWith(getString(R.string.karsa_tutorial_step).take(4)) }
       .text
       .toString()
 
@@ -119,25 +119,25 @@ class TutorialActivityTest {
     assertNotNull(listener)
     listener!!.onGesture(GESTURE_SWIPE_RIGHT, activity.getString(R.string.shortcut_value_next))
     activity
-      .find(activity.getString(R.string.sandfly_tutorial_item_eggs))!!
+      .find(activity.getString(R.string.karsa_tutorial_item_eggs))!!
       .performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
     shadowOf(Looper.getMainLooper()).idle()
     val after = activity.instruction()
-    assertTrue(before.contains(activity.getString(R.string.sandfly_tutorial_item_eggs)))
-    assertTrue(after.contains(activity.getString(R.string.sandfly_tutorial_item_bread)))
+    assertTrue(before.contains(activity.getString(R.string.karsa_tutorial_item_eggs)))
+    assertTrue(after.contains(activity.getString(R.string.karsa_tutorial_item_bread)))
   }
 
   @Test
   fun aFinishedLessonShowsTheNextLessonButton() {
     val activity = open("activate").get()
-    activity.find(activity.getString(R.string.sandfly_tutorial_skip_step))!!.apply {
+    activity.find(activity.getString(R.string.karsa_tutorial_skip_step))!!.apply {
       repeat(3) { performClick() }
     }
     shadowOf(Looper.getMainLooper()).idle()
     val next =
       activity.getString(
-        R.string.sandfly_tutorial_next_lesson,
-        activity.getString(R.string.sandfly_tutorial_pause_title),
+        R.string.karsa_tutorial_next_lesson,
+        activity.getString(R.string.karsa_tutorial_pause_title),
       )
     assertNotNull(activity.find(next))
   }
@@ -145,7 +145,7 @@ class TutorialActivityTest {
   @Test
   fun contentsListsEveryLesson() {
     val activity = open("welcome").get()
-    activity.find(activity.getString(R.string.sandfly_tutorial_contents))!!.performClick()
+    activity.find(activity.getString(R.string.karsa_tutorial_contents))!!.performClick()
     for (lesson in TutorialLessons.all) {
       assertNotNull(lesson.id, activity.find(activity.getString(lesson.title)))
     }
@@ -169,10 +169,10 @@ class TutorialActivityTest {
   @Test
   fun enhancedKeymapNamesEveryKeyboardLessonsKeys() {
     useEnhancedKeymap()
-    val missing = context.getString(R.string.sandfly_keyboard_tutorial_no_key).substringAfter("%1\$s")
+    val missing = context.getString(R.string.karsa_keyboard_tutorial_no_key).substringAfter("%1\$s")
     for (lesson in TutorialLessons.keyboard) {
       val activity = openKeyboard(lesson.id).get()
-      activity.find(activity.getString(R.string.sandfly_tutorial_skip_step))!!.apply {
+      activity.find(activity.getString(R.string.karsa_tutorial_skip_step))!!.apply {
         for (step in lesson.steps) {
           assertFalse(
             lesson.id,
@@ -190,7 +190,7 @@ class TutorialActivityTest {
     val activity = openKeyboard("welcome").get()
     assertNotNull(
       texts(activity.window.decorView).firstOrNull {
-        it.text.contains(activity.getString(R.string.sandfly_keyboard_tutorial_action_key_location))
+        it.text.contains(activity.getString(R.string.karsa_keyboard_tutorial_action_key_location))
       }
     )
   }
@@ -201,10 +201,10 @@ class TutorialActivityTest {
     val listener = TutorialHooks.listener!!
     assertFalse(listener.onKeys("Alt + Right arrow", activity.getString(R.string.shortcut_value_next)))
     activity
-      .find(activity.getString(R.string.sandfly_tutorial_item_eggs))!!
+      .find(activity.getString(R.string.karsa_tutorial_item_eggs))!!
       .performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
     shadowOf(Looper.getMainLooper()).idle()
-    assertTrue(activity.instruction().contains(activity.getString(R.string.sandfly_tutorial_item_bread)))
+    assertTrue(activity.instruction().contains(activity.getString(R.string.karsa_tutorial_item_bread)))
   }
 
   @Test
@@ -215,7 +215,7 @@ class TutorialActivityTest {
     focusWindow(activity)
     assertTrue(listener.onSystemKeys(KeyEvent.KEYCODE_ESCAPE))
     shadowOf(Looper.getMainLooper()).idle()
-    assertTrue(activity.instruction().startsWith(activity.getString(R.string.sandfly_tutorial_step).take(4)))
+    assertTrue(activity.instruction().startsWith(activity.getString(R.string.karsa_tutorial_step).take(4)))
     assertTrue(activity.instruction().contains("H"))
   }
 
@@ -223,12 +223,12 @@ class TutorialActivityTest {
   fun keyboardAndTouchTutorialsKeepTheirOwnLesson() {
     openKeyboard("typing")
     val touch = open("move").get()
-    assertNotNull(touch.find(touch.getString(R.string.sandfly_tutorial_item_eggs)))
+    assertNotNull(touch.find(touch.getString(R.string.karsa_tutorial_item_eggs)))
     val keyboard =
       Robolectric.buildActivity(TutorialActivity::class.java, TutorialActivity.keyboardIntent(context))
         .setup()
         .get()
-    assertNotNull(keyboard.find(keyboard.getString(R.string.sandfly_tutorial_name)))
+    assertNotNull(keyboard.find(keyboard.getString(R.string.karsa_tutorial_name)))
   }
 
   @Test
@@ -236,8 +236,8 @@ class TutorialActivityTest {
     val activity = open("move").get()
     activity.onBackPressedDispatcher.onBackPressed()
     assertFalse(activity.isFinishing)
-    assertNotNull(activity.find(activity.getString(R.string.sandfly_tutorial_item_eggs)))
-    activity.find(activity.getString(R.string.sandfly_tutorial_contents))!!.performClick()
+    assertNotNull(activity.find(activity.getString(R.string.karsa_tutorial_item_eggs)))
+    activity.find(activity.getString(R.string.karsa_tutorial_contents))!!.performClick()
     activity.onBackPressedDispatcher.onBackPressed()
     assertTrue(activity.isFinishing)
   }

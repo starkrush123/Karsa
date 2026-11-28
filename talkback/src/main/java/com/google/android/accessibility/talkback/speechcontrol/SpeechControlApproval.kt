@@ -32,20 +32,20 @@ import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 
 /**
- * Asks the user, with a notification, whether an app may speak through SandFly, the first time
+ * Asks the user, with a notification, whether an app may speak through Karsa, the first time
  * it tries. Nothing the app sends is said until the user allows it, so that an app the user never
- * chose can't speak in SandFly's voice.
+ * chose can't speak in Karsa's voice.
  */
 object SpeechControlApproval {
   private const val TAG = "SpeechControlApproval"
-  private const val ACTION_ALLOW = "io.github.aaron_gh.sandfly.action.ALLOW_APP_SPEECH"
-  private const val ACTION_DENY = "io.github.aaron_gh.sandfly.action.DENY_APP_SPEECH"
-  private const val ACTION_DISMISSED = "io.github.aaron_gh.sandfly.action.DISMISS_APP_SPEECH"
+  private const val ACTION_ALLOW = "io.github.starkrush123.karsa.action.ALLOW_APP_SPEECH"
+  private const val ACTION_DENY = "io.github.starkrush123.karsa.action.DENY_APP_SPEECH"
+  private const val ACTION_DISMISSED = "io.github.starkrush123.karsa.action.DISMISS_APP_SPEECH"
   internal const val ACTION_ALLOW_LOCKED =
-    "io.github.aaron_gh.sandfly.action.ALLOW_APP_SPEECH_LOCKED"
-  private const val ACTION_DENY_LOCKED = "io.github.aaron_gh.sandfly.action.DENY_APP_SPEECH_LOCKED"
+    "io.github.starkrush123.karsa.action.ALLOW_APP_SPEECH_LOCKED"
+  private const val ACTION_DENY_LOCKED = "io.github.starkrush123.karsa.action.DENY_APP_SPEECH_LOCKED"
   private const val ACTION_DISMISSED_LOCKED =
-    "io.github.aaron_gh.sandfly.action.DISMISS_APP_SPEECH_LOCKED"
+    "io.github.starkrush123.karsa.action.DISMISS_APP_SPEECH_LOCKED"
   internal const val EXTRA_APP = "app"
   private const val NOTIFICATION_ID_BASE = 0x5ec0
 
@@ -61,7 +61,7 @@ object SpeechControlApproval {
   fun ask(context: Context, app: String) {
     // Not counted as asked when it can't be: it is asked once notifications are allowed.
     if (!NotificationUtils.canShowNotifications(context)) {
-      LogUtils.w(TAG, "Can't ask about %s, since SandFly notifications are off", app)
+      LogUtils.w(TAG, "Can't ask about %s, since Karsa notifications are off", app)
       return
     }
     if (!shouldAsk(context, asked, app, notificationId(app))) return
@@ -89,7 +89,7 @@ object SpeechControlApproval {
    */
   fun askWhileLocked(context: Context, app: String) {
     if (!NotificationUtils.canShowNotifications(context)) {
-      LogUtils.w(TAG, "Can't ask about %s while locked, since SandFly notifications are off", app)
+      LogUtils.w(TAG, "Can't ask about %s while locked, since Karsa notifications are off", app)
       return
     }
     if (!shouldAsk(context, askedLocked, app, lockedNotificationId(app))) return

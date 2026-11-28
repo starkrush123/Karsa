@@ -21,14 +21,14 @@
     <string name="command_replace_gesture"><xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g> ప్రస్తుతం <xliff:g id="old_command" example="Read from top">%2$s</xliff:g>ని రన్ చేస్తుంది. బదులుగా దీన్ని <xliff:g id="new_command" example="Describe image">%3$s</xliff:g> కోసం ఉపయోగించాలా?</string>
     <string name="commands_category_activation">యాక్టివేషన్</string>
     <string name="commands_category_media">మీడియా, వాల్యూమ్</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">స్క్రోలింగ్</string>
     <string name="commands_category_speech">స్పీచ్</string>
     <string name="commands_category_tables">టేబుల్స్</string>
     <string name="commands_category_web">వెబ్</string>
     <string name="item_list_current">ప్రస్తుతం ఉన్నవి</string>
     <string name="item_list_not_in_reading_controls">రీడింగ్ కంట్రోల్స్‌లో లేనివి</string>
-    <string name="item_list_not_in_sandfly_menu">SandFly మెనూలో లేనివి</string>
+    <string name="item_list_not_in_karsa_menu">Karsa మెనూలో లేనివి</string>
     <string name="item_list_options">ఆప్షన్‌లు</string>
     <string name="sounds_category_sounds">సౌండ్‌లు</string>
     <string name="sounds_category_vibration">వైబ్రేషన్</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm"><xliff:g id="name" example="AI">%1$s</xliff:g>ని, దానిలోని అన్నింటినీ తొలగించాలా?</string>
     <string name="menu_moved"><xliff:g id="place" example="AI">%1$s</xliff:g>కు తరలించబడింది</string>
     <string name="menu_reset">డిఫాల్ట్‌కు రీసెట్ చేయండి</string>
-    <string name="menu_reset_confirm">SandFly మెనూను దాని డిఫాల్ట్ ఐటెమ్‌లు, క్రమానికి రీసెట్ చేయాలా?</string>
+    <string name="menu_reset_confirm">Karsa మెనూను దాని డిఫాల్ట్ ఐటెమ్‌లు, క్రమానికి రీసెట్ చేయాలా?</string>
     <string name="menu_assign">సంజ్ఞలు, కీబోర్డ్ షార్ట్‌కట్</string>
     <string name="shortcut_app_gestures_for_app">ఈ యాప్ కోసం సంజ్ఞలు</string>
     <string name="title_pref_shizuku_root_screen">Shizuku మరియు రూట్</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">సంజ్ఞను ఇప్పుడు చేయండి.</string>
     <string name="command_gesture_not_assignable"><xliff:g id="gesture" example="Pinch">%1$s</xliff:g>ను కేటాయించడం సాధ్యం కాదు</string>
     <string name="command_run">ఆదేశాన్ని రన్ చేయండి</string>
-    <string name="command_add_to_sandfly_menu">SandFly మెనూకు జోడించండి</string>
-    <string name="command_remove_from_sandfly_menu">SandFly మెనూ నుండి తీసివేయండి</string>
-    <string name="command_added_to_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> SandFly మెనూకు జోడించబడింది</string>
-    <string name="command_removed_from_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> SandFly మెనూ నుండి తీసివేయబడింది</string>
+    <string name="command_add_to_karsa_menu">Karsa మెనూకు జోడించండి</string>
+    <string name="command_remove_from_karsa_menu">Karsa మెనూ నుండి తీసివేయండి</string>
+    <string name="command_added_to_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> Karsa మెనూకు జోడించబడింది</string>
+    <string name="command_removed_from_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> Karsa మెనూ నుండి తీసివేయబడింది</string>
     <string name="commands_search_hint">ఆదేశాలను సెర్చ్ చేయండి</string>
     <plurals name="commands_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ఆదేశం</item>

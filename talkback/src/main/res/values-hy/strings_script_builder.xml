@@ -162,7 +162,7 @@
     <string name="script_builder_speech_find">Փոխարինվող տեքստ</string>
     <string name="script_builder_speech_replace_with">Փոխարինել հետևյալով</string>
     <string name="script_builder_speech_text">Տեքստ</string>
-    <string name="script_builder_speech_text_help">{text}-ը այն է, ինչ SandFly-ը կասեր։</string>
+    <string name="script_builder_speech_text_help">{text}-ը այն է, ինչ Karsa-ը կասեր։</string>
     <string name="script_builder_when_app_leave">Երբ հավելվածը փակվում է</string>
     <string name="script_builder_when_text_change">Երբ տեքստը փոխվում է</string>
     <string name="script_builder_when_content_change">Երբ էկրանը փոխվում է</string>
@@ -182,7 +182,7 @@
     <string name="script_builder_time">Ժամ</string>
     <string name="script_builder_time_error">Մուտքագրեք ժամ, օրինակ՝ 08:30</string>
     <string name="script_builder_command_defaults">Կանխադրվածները տարածելիս</string>
-    <string name="script_builder_command_menu">SandFly-ի ընտրացանկում</string>
+    <string name="script_builder_command_menu">Karsa-ի ընտրացանկում</string>
     <string name="script_builder_command_control">Որպես ընթերցման կառավարման տարր</string>
     <string name="script_builder_command_gesture">Ժեստ</string>
     <string name="script_builder_command_keys">Ստեղներ</string>
@@ -219,7 +219,7 @@
         <item quantity="other">Մինչև %1$d մակարդակ</item>
     </plurals>
     <string name="script_builder_change_speech">Փոխել խոսքը</string>
-    <string name="script_builder_change_speech_summary">Հեռացնել, փոխարինել կամ վերադասավորել այն, ինչ SandFly-ն ասում է տարրի համար</string>
+    <string name="script_builder_change_speech_summary">Հեռացնել, փոխարինել կամ վերադասավորել այն, ինչ Karsa-ն ասում է տարրի համար</string>
     <string name="script_builder_edits">Խմբագրումներ</string>
     <string name="script_builder_add_edit">Ավելացնել խմբագրում</string>
     <string name="script_builder_edit_remove">Հեռացնել տեքստը</string>
@@ -272,9 +272,9 @@
     <string name="script_builder_read_place">Ներսի տարր %1$s</string>
     <string name="script_builder_read_text_before">Տեքստ դրանից առաջ</string>
     <string name="script_builder_read_above">Եթե դատարկ է, օգտագործել վերևի տարրը</string>
-    <string name="script_ai_build">Ստեղծել սկրիպտ SandFly Pro-ով</string>
-    <string name="script_ai_change">Փոխել SandFly Pro-ով</string>
-    <string name="script_ai_review">Գրված է SandFly Pro-ի կողմից</string>
+    <string name="script_ai_build">Ստեղծել սկրիպտ Karsa Pro-ով</string>
+    <string name="script_ai_change">Փոխել Karsa Pro-ով</string>
+    <string name="script_ai_review">Գրված է Karsa Pro-ի կողմից</string>
     <string name="script_ai_held">Չի թույլատրվում մինչև ընդունումը՝ %1$s</string>
     <string name="script_ai_accept">Ընդունել</string>
     <string name="script_ai_ask_changes">Խնդրել փոփոխություններ</string>

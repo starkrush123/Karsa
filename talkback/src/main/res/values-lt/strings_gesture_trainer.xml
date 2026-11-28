@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Palieskite <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g>. Padėkite pirštus kartu ir kartu greitai pakelkite, neslinkdami.</string>
     <string name="gesture_trainer_how_taps_quick">Palietimai turi būti greiti ir toje pačioje vietoje: kitas palietimas turi būti per <xliff:g id="gap">%1$d</xliff:g> ms nuo ankstesnio.</string>
     <string name="gesture_trainer_how_hold">Palieskite ekraną <xliff:g id="fingers">%1$s</xliff:g> vienu metu ir laikykite nejudindami, neslinkdami, bent <xliff:g id="hold">%2$d</xliff:g> ms.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Jei nepriskirta jokia kita komanda, šis gestas išjungia SandFly. Treniruoklyje jis nieko nevykdo.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Jei nepriskirta jokia kita komanda, šis gestas išjungia Karsa. Treniruoklyje jis nieko nevykdo.</string>
     <string name="gesture_trainer_how_taps_hold">Palieskite <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g>, o paskutinio palietimo metu palikite pirštus ant ekrano nejudindami bent <xliff:g id="hold">%3$d</xliff:g> ms.</string>
     <string name="gesture_trainer_how_three_finger_hand">Naudokite nykštį, smilių ir didįjį pirštą.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Padėkite smilių ir didįjį pirštą vieną šalia kito, o nykštį ir bevardį pirštą keleto centimetrų atstumu iš abiejų pusių. Tada suveskite visų keturių pirštų galiukus į vieną tašką.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Purtymai silpni. Didesnė „<xliff:g id="setting">%1$s</xliff:g>“ vertė aptinka silpnesnius purtymus ir gali palaikyti telefono nešimą purtymu.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Antrasis perbraukimas prasideda vėlai. Ilgesnė „<xliff:g id="setting">%1$s</xliff:g>“ vertė leidžia vėlesnį antrąjį perbraukimą, tačiau tada pavienis perbraukimas ilgiau laukia, kol bus įvykdytas.</string>
     <string name="gesture_trainer_scrub_two_finger_on">„<xliff:g id="setting">%1$s</xliff:g>“ įjungta.</string>
-    <string name="gesture_trainer_scrub_two_finger_off">„<xliff:g id="setting">%1$s</xliff:g>“ išjungta: perbraukimai dviem pirštais slenka programą, o braukimas pirmyn ir atgal dažniausiai irgi slenka. Kai nustatymas įjungtas, perbraukimai dviem pirštais vykdo SandFly komandas, o ne slenka.</string>
+    <string name="gesture_trainer_scrub_two_finger_off">„<xliff:g id="setting">%1$s</xliff:g>“ išjungta: perbraukimai dviem pirštais slenka programą, o braukimas pirmyn ir atgal dažniausiai irgi slenka. Kai nustatymas įjungtas, perbraukimai dviem pirštais vykdo Karsa komandas, o ne slenka.</string>
     <string name="gesture_trainer_measure_first_stroke">pirmasis perbraukimas <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">antrasis perbraukimas <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">visas gestas <xliff:g id="ms">%1$d</xliff:g> ms</string>

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_gesture_layout">Ժեստերի դասավորություն</string>
-    <string name="gesture_layout_sandfly">SandFly-ի ժեստեր</string>
+    <string name="gesture_layout_karsa">Karsa-ի ժեստեր</string>
     <string name="gesture_layout_voiceover">VoiceOver-ի ժեստեր</string>
     <string name="gesture_layout_dialog_title">Ընտրեք ժեստերը</string>
-    <string name="title_pref_handle_two_finger_swipes">Երկու մատով սահեցումները մշակել SandFly-ում</string>
+    <string name="title_pref_handle_two_finger_swipes">Երկու մատով սահեցումները մշակել Karsa-ում</string>
     <string name="title_pref_shortcut_4finger_1tap_top">Չորս մատով հպել վերևի կեսին</string>
     <string name="title_pref_shortcut_4finger_1tap_bottom">Չորս մատով հպել ներքևի կեսին</string>
     <string name="shortcut_speak_position">Հնչեցնել դիրքը</string>

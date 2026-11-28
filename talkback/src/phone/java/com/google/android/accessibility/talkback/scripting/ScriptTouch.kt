@@ -79,8 +79,8 @@ class ScriptTouch(private val service: AccessibilityService, private val feedbac
     val description = asApiError { builder.build() }
     mainHandler.post {
       if (closed) return@post done(false)
-      // Touch exploration would take the strokes as SandFly gestures, so touch passes through to
-      // apps until the gesture ends. A lock the person or another SandFly screen holds stays theirs.
+      // Touch exploration would take the strokes as Karsa gestures, so touch passes through to
+      // apps until the gesture ends. A lock the person or another Karsa screen holds stays theirs.
       if (gestures++ == 0) ownsPassThrough = !feedback.services.isPassThroughActive()
       if (gestures == 1 && ownsPassThrough) feedback.passThrough(true)
       val ended = injecting()
@@ -99,7 +99,7 @@ class ScriptTouch(private val service: AccessibilityService, private val feedbac
       // Android applies the pass-through region a moment later.
       mainHandler.postDelayed(
         {
-          // While touch is locked, no touch passes through, so SandFly hands the gesture's own
+          // While touch is locked, no touch passes through, so Karsa hands the gesture's own
           // touches to the app as they come.
           if (!closed && TouchLock.isLocked()) SyntheticTouches.expectAll(length)
           if (closed || !service.dispatchGesture(description, callback, mainHandler)) finish(false)
@@ -224,7 +224,7 @@ class ScriptTouch(private val service: AccessibilityService, private val feedbac
 
   private fun requireShizuku(what: String) =
     apiCheck(ShizukuShell.isAllowed()) {
-      "$what needs Shizuku running and allowed for SandFly"
+      "$what needs Shizuku running and allowed for Karsa"
     }
 
   private fun keyCodeName(name: String): String {

@@ -92,6 +92,6 @@ class KeepScreenOnWindow(private val context: Context) : ScreenOnKeeper.Window {
 
   private companion object {
     const val TAG = "KeepScreenOnWindow"
-    const val WINDOW_TITLE = "SandFly keep screen on"
+    const val WINDOW_TITLE = "Karsa keep screen on"
   }
 }

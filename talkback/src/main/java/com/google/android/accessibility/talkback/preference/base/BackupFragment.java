@@ -18,7 +18,7 @@ package com.google.android.accessibility.talkback.preference.base;
 
 import com.google.android.accessibility.talkback.R;
 
-/** Back up and restore: export and import SandFly's settings. */
+/** Back up and restore: export and import Karsa's settings. */
 public class BackupFragment extends AdvancedSettingFragment {
   public BackupFragment() {
     super(R.xml.backup_preferences, R.string.title_pref_backup);

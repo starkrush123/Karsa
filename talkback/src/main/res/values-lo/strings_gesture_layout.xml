@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_gesture_layout">ໂຄງຮ່າງທ່າທາງ</string>
-    <string name="gesture_layout_sandfly">ທ່າທາງ SandFly</string>
+    <string name="gesture_layout_karsa">ທ່າທາງ Karsa</string>
     <string name="gesture_layout_voiceover">ທ່າທາງ VoiceOver</string>
     <string name="gesture_layout_dialog_title">ເລືອກທ່າທາງ</string>
-    <string name="title_pref_handle_two_finger_swipes">ຈັດການການປັດດ້ວຍ 2 ນິ້ວໃນ SandFly</string>
+    <string name="title_pref_handle_two_finger_swipes">ຈັດການການປັດດ້ວຍ 2 ນິ້ວໃນ Karsa</string>
     <string name="title_pref_shortcut_4finger_1tap_top">ແຕະດ້ວຍ 4 ນິ້ວຢູ່ເຄິ່ງເທິງ</string>
     <string name="title_pref_shortcut_4finger_1tap_bottom">ແຕະດ້ວຍ 4 ນິ້ວຢູ່ເຄິ່ງລຸ່ມ</string>
     <string name="shortcut_speak_position">ເວົ້າຕຳແໜ່ງ</string>

@@ -39,7 +39,7 @@ class OffScreenTextTest {
 
   @Test
   fun rowWithItsTitleCutOffAtTheListEdgeHasTextOffScreen() {
-    // Xiaomi Settings (SandFly#155): a clickable row with no text of its own, its title cut off
+    // Xiaomi Settings (Karsa#155): a clickable row with no text of its own, its title cut off
     // by the list's bottom padding behind the navigation bar.
     val row = node()
     node(row)

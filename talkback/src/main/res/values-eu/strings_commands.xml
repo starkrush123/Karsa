@@ -21,14 +21,14 @@
     <string name="command_replace_gesture"><xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g> keinuak «<xliff:g id="old_command" example="Read from top">%2$s</xliff:g>» exekutatzen du. «<xliff:g id="new_command" example="Describe image">%3$s</xliff:g>» aginduarekin erabili nahi duzu haren ordez?</string>
     <string name="commands_category_activation">Aktibazioa</string>
     <string name="commands_category_media">Multimedia eta bolumena</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">Korritzea</string>
     <string name="commands_category_speech">Hizketa</string>
     <string name="commands_category_tables">Taulak</string>
     <string name="commands_category_web">Weba</string>
     <string name="item_list_current">Unekoak</string>
     <string name="item_list_not_in_reading_controls">Irakurketa kontrolatzeko aukeretan ez daudenak</string>
-    <string name="item_list_not_in_sandfly_menu">SandFly-en menuan ez daudenak</string>
+    <string name="item_list_not_in_karsa_menu">Karsa-en menuan ez daudenak</string>
     <string name="item_list_options">Aukerak</string>
     <string name="sounds_category_sounds">Soinuak</string>
     <string name="sounds_category_vibration">Dardara</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm"><xliff:g id="name" example="AI">%1$s</xliff:g> eta bere eduki guztia ezabatu nahi dituzu?</string>
     <string name="menu_moved">Hona eraman da: <xliff:g id="place" example="AI">%1$s</xliff:g></string>
     <string name="menu_reset">Berrezarri balio lehenetsietara</string>
-    <string name="menu_reset_confirm">SandFly-en menua bere elementu eta ordena lehenetsietara berrezarri nahi duzu?</string>
+    <string name="menu_reset_confirm">Karsa-en menua bere elementu eta ordena lehenetsietara berrezarri nahi duzu?</string>
     <string name="menu_assign">Keinuak eta lasterbidea</string>
     <string name="shortcut_app_gestures_for_app">Aplikazio honetarako keinuak</string>
     <string name="title_pref_shizuku_root_screen">Shizuku eta root</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">Egin keinua.</string>
     <string name="command_gesture_not_assignable">Ezin da esleitu <xliff:g id="gesture" example="Pinch">%1$s</xliff:g></string>
     <string name="command_run">Exekutatu agindua</string>
-    <string name="command_add_to_sandfly_menu">Gehitu SandFly-en menuan</string>
-    <string name="command_remove_from_sandfly_menu">Kendu SandFly-en menutik</string>
-    <string name="command_added_to_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> SandFly-en menuan gehitu da</string>
-    <string name="command_removed_from_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> SandFly-en menutik kendu da</string>
+    <string name="command_add_to_karsa_menu">Gehitu Karsa-en menuan</string>
+    <string name="command_remove_from_karsa_menu">Kendu Karsa-en menutik</string>
+    <string name="command_added_to_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> Karsa-en menuan gehitu da</string>
+    <string name="command_removed_from_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> Karsa-en menutik kendu da</string>
     <string name="commands_search_hint">Bilatu aginduak</string>
     <plurals name="commands_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> agindu</item>

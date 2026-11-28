@@ -21,14 +21,14 @@
     <string name="command_replace_gesture"><xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g>は「<xliff:g id="old_command" example="Read from top">%2$s</xliff:g>」を実行します。代わりに「<xliff:g id="new_command" example="Describe image">%3$s</xliff:g>」に使用しますか？</string>
     <string name="commands_category_activation">有効化</string>
     <string name="commands_category_media">メディアと音量</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">スクロール</string>
     <string name="commands_category_speech">読み上げ</string>
     <string name="commands_category_tables">テーブル</string>
     <string name="commands_category_web">ウェブ</string>
     <string name="item_list_current">現在</string>
     <string name="item_list_not_in_reading_controls">読み上げコントロールにないもの</string>
-    <string name="item_list_not_in_sandfly_menu">SandFly メニューにないもの</string>
+    <string name="item_list_not_in_karsa_menu">Karsa メニューにないもの</string>
     <string name="item_list_options">オプション</string>
     <string name="sounds_category_sounds">音</string>
     <string name="sounds_category_vibration">バイブレーション</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm"><xliff:g id="name" example="AI">%1$s</xliff:g> とその中のすべてを削除しますか?</string>
     <string name="menu_moved"><xliff:g id="place" example="AI">%1$s</xliff:g> に移動しました</string>
     <string name="menu_reset">デフォルトにリセット</string>
-    <string name="menu_reset_confirm">SandFly メニューをデフォルトの項目と順序にリセットしますか?</string>
+    <string name="menu_reset_confirm">Karsa メニューをデフォルトの項目と順序にリセットしますか?</string>
     <string name="menu_assign">ジェスチャーとキーボード ショートカット</string>
     <string name="shortcut_app_gestures_for_app">このアプリのジェスチャー</string>
     <string name="title_pref_shizuku_root_screen">Shizuku と root</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">ジェスチャーを行ってください。</string>
     <string name="command_gesture_not_assignable"><xliff:g id="gesture" example="Pinch">%1$s</xliff:g> は割り当てられません</string>
     <string name="command_run">コマンドを実行</string>
-    <string name="command_add_to_sandfly_menu">SandFly メニューに追加</string>
-    <string name="command_remove_from_sandfly_menu">SandFly メニューから削除</string>
-    <string name="command_added_to_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> を SandFly メニューに追加しました</string>
-    <string name="command_removed_from_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> を SandFly メニューから削除しました</string>
+    <string name="command_add_to_karsa_menu">Karsa メニューに追加</string>
+    <string name="command_remove_from_karsa_menu">Karsa メニューから削除</string>
+    <string name="command_added_to_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> を Karsa メニューに追加しました</string>
+    <string name="command_removed_from_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> を Karsa メニューから削除しました</string>
     <string name="commands_search_hint">コマンドを検索</string>
     <plurals name="commands_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> 件のコマンド</item>

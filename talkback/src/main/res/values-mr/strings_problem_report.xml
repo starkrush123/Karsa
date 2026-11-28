@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">समस्या पुन्हा घडवण्याच्या पायऱ्या</string>
     <string name="title_pref_problem_report_email">उत्तरांसाठी ईमेल</string>
     <string name="title_pref_problem_report_device">डिव्हाइस माहिती समाविष्ट करा</string>
-    <string name="title_pref_problem_report_log">SandFly लॉग समाविष्ट करा</string>
+    <string name="title_pref_problem_report_log">Karsa लॉग समाविष्ट करा</string>
     <string name="summary_pref_problem_report_log">स्क्रीनवरील मजकूर असू शकतो</string>
     <string name="title_pref_problem_report_send">पाठवा</string>
     <string name="summary_pref_problem_report_sending">पाठवत आहे</string>

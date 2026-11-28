@@ -169,7 +169,7 @@ data class RuleAction(val type: Type, val value: String = "", val number: Int = 
     PRIORITY,
     /** It is read even while notifications would be quiet, as in quiet hours. */
     ALWAYS_READ,
-    /** It is read with the voice profile whose ID is [value], or SandFly's voice when empty. */
+    /** It is read with the voice profile whose ID is [value], or Karsa's voice when empty. */
     VOICE,
   }
 

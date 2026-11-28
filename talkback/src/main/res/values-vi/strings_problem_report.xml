@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">Các bước tái hiện</string>
     <string name="title_pref_problem_report_email">Email để nhận phản hồi</string>
     <string name="title_pref_problem_report_device">Bao gồm thông tin thiết bị</string>
-    <string name="title_pref_problem_report_log">Bao gồm nhật ký SandFly</string>
+    <string name="title_pref_problem_report_log">Bao gồm nhật ký Karsa</string>
     <string name="summary_pref_problem_report_log">Có thể chứa văn bản trên màn hình</string>
     <string name="title_pref_problem_report_send">Gửi báo cáo</string>
     <string name="summary_pref_problem_report_sending">Đang gửi</string>

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_gesture_layout">اشاروں کا لے آؤٹ</string>
-    <string name="gesture_layout_sandfly">SandFly اشارے</string>
+    <string name="gesture_layout_karsa">Karsa اشارے</string>
     <string name="gesture_layout_voiceover">VoiceOver اشارے</string>
     <string name="gesture_layout_dialog_title">اشارے منتخب کریں</string>
-    <string name="title_pref_handle_two_finger_swipes">2 انگلیوں والی سوائپس SandFly میں ہینڈل کریں</string>
+    <string name="title_pref_handle_two_finger_swipes">2 انگلیوں والی سوائپس Karsa میں ہینڈل کریں</string>
     <string name="title_pref_shortcut_4finger_1tap_top">اوپری نصف پر 4 انگلیوں سے تھپتھپائیں</string>
     <string name="title_pref_shortcut_4finger_1tap_bottom">نچلے نصف پر 4 انگلیوں سے تھپتھپائیں</string>
     <string name="shortcut_speak_position">پوزیشن بولیں</string>

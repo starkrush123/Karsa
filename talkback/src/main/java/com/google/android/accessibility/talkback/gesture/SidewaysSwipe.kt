@@ -36,7 +36,7 @@ object SidewaysSwipe {
 
   /**
    * Sends [line], from [swipeLine], once the gesture that asked for it has ended. Returns false
-   * when SandFly can't send touches.
+   * when Karsa can't send touches.
    */
   @JvmStatic
   fun send(service: AccessibilityService, line: FloatArray): Boolean {

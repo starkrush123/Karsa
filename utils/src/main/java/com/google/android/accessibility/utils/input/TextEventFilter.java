@@ -100,7 +100,7 @@ public class TextEventFilter {
   }
 
   private static final int PHYSICAL_KEY_TIMEOUT = 100;
-  private static final long SANDFLY_ACTION_MS = 1000;
+  private static final long KARSA_ACTION_MS = 1000;
 
   /**
    * Tells, for a text change at an event time, whether a keyboard that speaks for itself typed it,
@@ -112,19 +112,19 @@ public class TextEventFilter {
   private @Nullable BooleanSupplier onScreenKeyboardEchoSuppressor;
 
   /**
-   * Tells, for a text change at an event time, whether SandFly typed and spoke the text itself, so
+   * Tells, for a text change at an event time, whether Karsa typed and spoke the text itself, so
    * that the change isn't spoken.
    */
   private @Nullable LongPredicate textChangeSuppressor;
 
   /**
-   * Tells whether the SandFly keyboard says the characters of the password field being edited, so
+   * Tells whether the Karsa keyboard says the characters of the password field being edited, so
    * that a character typed, deleted or moved over there isn't spoken again as a bullet.
    */
   private @Nullable BooleanSupplier passwordCharacterSuppressor;
 
   /**
-   * Tells whether a text change is the SandFly keyboard's own edit, a correction or a word
+   * Tells whether a text change is the Karsa keyboard's own edit, a correction or a word
    * suggestion it typed, which it says itself.
    */
   private @Nullable Predicate<AccessibilityEvent> keyboardEditSuppressor;
@@ -282,15 +282,15 @@ public class TextEventFilter {
             return;
           }
           if (textChangeSuppressor != null && textChangeSuppressor.test(event.getEventTime())) {
-            LogUtils.d(TAG, "Drop text change: SandFly spoke the text it typed.");
+            LogUtils.d(TAG, "Drop text change: Karsa spoke the text it typed.");
             return;
           }
           if (isOneCharacterChange(event) && isPasswordSpokenByKeyboard(event)) {
-            LogUtils.d(TAG, "Drop text change: the SandFly keyboard says the password character.");
+            LogUtils.d(TAG, "Drop text change: the Karsa keyboard says the password character.");
             return;
           }
           if (keyboardEditSuppressor != null && keyboardEditSuppressor.test(event)) {
-            LogUtils.d(TAG, "Drop text change: the SandFly keyboard says the word it typed.");
+            LogUtils.d(TAG, "Drop text change: the Karsa keyboard says the word it typed.");
             return;
           }
         }
@@ -338,7 +338,7 @@ public class TextEventFilter {
           if (textEventInterpreted != null
               && isOneCharacterMove(textEventInterpreted)
               && isPasswordSpokenByKeyboard(event)) {
-            LogUtils.d(TAG, "Drop cursor move: the SandFly keyboard says the password character.");
+            LogUtils.d(TAG, "Drop cursor move: the Karsa keyboard says the password character.");
             return;
           }
         }
@@ -418,7 +418,7 @@ public class TextEventFilter {
     return echo == null ? PREF_ECHO_CHARACTERS_AND_WORDS : echo;
   }
 
-  /** Cursor moves and selection changes the app reports, not SandFly's own edit actions. */
+  /** Cursor moves and selection changes the app reports, not Karsa's own edit actions. */
   private static boolean isCursorMove(int interpretedEvent) {
     return switch (interpretedEvent) {
       case TextEventInterpretation.SELECTION_MOVE_CURSOR_NO_SELECTION,
@@ -447,7 +447,7 @@ public class TextEventFilter {
     return traversed != null && traversed.length() == 1;
   }
 
-  /** Whether [event] is from a password field whose characters the SandFly keyboard says. */
+  /** Whether [event] is from a password field whose characters the Karsa keyboard says. */
   private boolean isPasswordSpokenByKeyboard(AccessibilityEvent event) {
     return event.isPassword()
         && passwordCharacterSuppressor != null
@@ -458,8 +458,8 @@ public class TextEventFilter {
   private boolean isTypingSpokenByKeyboard(long textEventTime) {
     return onScreenKeyboardEchoSuppressor != null
         && getTypingInput(textEventTime) == TypingInput.ON_SCREEN_KEYBOARD
-        // A cursor placed or text cleared by SandFly's own click is SandFly's to say.
-        && textEventTime - PerformActionUtils.lastActionOutsideKeyboard() > SANDFLY_ACTION_MS
+        // A cursor placed or text cleared by Karsa's own click is Karsa's to say.
+        && textEventTime - PerformActionUtils.lastActionOutsideKeyboard() > KARSA_ACTION_MS
         && onScreenKeyboardEchoSuppressor.getAsBoolean();
   }
 
@@ -473,7 +473,7 @@ public class TextEventFilter {
   }
 
   /**
-   * Leaves out the text changes that [suppressor] accepts, the SandFly keyboard's own edits, which
+   * Leaves out the text changes that [suppressor] accepts, the Karsa keyboard's own edits, which
    * it says itself.
    */
   public void setTextChangeHandledListener(@Nullable Runnable listener) {
@@ -496,7 +496,7 @@ public class TextEventFilter {
 
   /**
    * Leaves out one-character text changes and cursor moves in password fields while [suppressor]
-   * is true, as the SandFly keyboard then says those characters itself.
+   * is true, as the Karsa keyboard then says those characters itself.
    */
   public void setPasswordCharacterSuppressor(@Nullable BooleanSupplier suppressor) {
     this.passwordCharacterSuppressor = suppressor;

@@ -45,7 +45,7 @@ import java.util.TreeMap;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
- * Voices by language: the languages the user reads, each said with SandFly default's voice for it
+ * Voices by language: the languages the user reads, each said with Karsa default's voice for it
  * or a voice profile, and the language of each script that several of them are written in.
  */
 public class LanguageVoicesFragment extends TalkbackBaseFragment {
@@ -83,7 +83,7 @@ public class LanguageVoicesFragment extends TalkbackBaseFragment {
   public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
     Context context = requireContext();
     prefs = SharedPreferencesUtils.getSharedPreferences(context);
-    // SandFly's settings are in device protected storage; see VoiceProfilesFragment.
+    // Karsa's settings are in device protected storage; see VoiceProfilesFragment.
     getPreferenceManager().setStorageDeviceProtected();
     setPreferenceScreen(getPreferenceManager().createPreferenceScreen(context));
     updateRows();

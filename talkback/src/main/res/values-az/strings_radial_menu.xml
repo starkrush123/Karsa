@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_radial_menu">Dairəvi menyu</string>
-    <string name="summary_pref_radial_menu">SandFly menyusunu ekranın ortasında dairə kimi göstərin. Elementə doğru sürüşdürün və seçmək üçün barmağınızı qaldırın.</string>
+    <string name="summary_pref_radial_menu">Karsa menyusunu ekranın ortasında dairə kimi göstərin. Elementə doğru sürüşdürün və seçmək üçün barmağınızı qaldırın.</string>
     <string name="template_radial_menu_submenu"><xliff:g id="title" example="Navigation">%1$s</xliff:g> menyusu</string>
     <string name="radial_menu_cancel">Ləğv et</string>
     <string name="radial_menu_closed">Menyu bağlandı</string>

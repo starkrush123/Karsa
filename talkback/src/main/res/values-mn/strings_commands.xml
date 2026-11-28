@@ -21,14 +21,14 @@
     <string name="command_replace_gesture"><xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g> одоо <xliff:g id="old_command" example="Read from top">%2$s</xliff:g> тушаалыг гүйцэтгэдэг. Оронд нь <xliff:g id="new_command" example="Describe image">%3$s</xliff:g>-д ашиглах уу?</string>
     <string name="commands_category_activation">Идэвхжүүлэлт</string>
     <string name="commands_category_media">Медиа ба дууны түвшин</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">Гүйлгэх</string>
     <string name="commands_category_speech">Яриа</string>
     <string name="commands_category_tables">Хүснэгт</string>
     <string name="commands_category_web">Веб</string>
     <string name="item_list_current">Одоогийн</string>
     <string name="item_list_not_in_reading_controls">Уншилтын хяналтад байхгүй</string>
-    <string name="item_list_not_in_sandfly_menu">SandFly цэсэд байхгүй</string>
+    <string name="item_list_not_in_karsa_menu">Karsa цэсэд байхгүй</string>
     <string name="item_list_options">Сонголтууд</string>
     <string name="sounds_category_sounds">Дуунууд</string>
     <string name="sounds_category_vibration">Чичиргээ</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm">«<xliff:g id="name" example="AI">%1$s</xliff:g>» болон доторх бүхнийг устгах уу?</string>
     <string name="menu_moved">«<xliff:g id="place" example="AI">%1$s</xliff:g>» руу зөөгдлөө</string>
     <string name="menu_reset">Өгөгдмөл болгох</string>
-    <string name="menu_reset_confirm">SandFly цэсийг өгөгдмөл зүйлс болон дарааллаар нь дахин тохируулах уу?</string>
+    <string name="menu_reset_confirm">Karsa цэсийг өгөгдмөл зүйлс болон дарааллаар нь дахин тохируулах уу?</string>
     <string name="menu_assign">Зангаа ба гарын товчлол</string>
     <string name="shortcut_app_gestures_for_app">Энэ аппын зангаа</string>
     <string name="title_pref_shizuku_root_screen">Shizuku ба root</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">Зангаагаа хийнэ үү.</string>
     <string name="command_gesture_not_assignable"><xliff:g id="gesture" example="Pinch">%1$s</xliff:g>-г оноох боломжгүй</string>
     <string name="command_run">Тушаалыг ажиллуулах</string>
-    <string name="command_add_to_sandfly_menu">SandFly цэсэнд нэмэх</string>
-    <string name="command_remove_from_sandfly_menu">SandFly цэснээс хасах</string>
-    <string name="command_added_to_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g>-г SandFly цэсэнд нэмлээ</string>
-    <string name="command_removed_from_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g>-г SandFly цэснээс хаслаа</string>
+    <string name="command_add_to_karsa_menu">Karsa цэсэнд нэмэх</string>
+    <string name="command_remove_from_karsa_menu">Karsa цэснээс хасах</string>
+    <string name="command_added_to_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g>-г Karsa цэсэнд нэмлээ</string>
+    <string name="command_removed_from_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g>-г Karsa цэснээс хаслаа</string>
     <string name="commands_search_hint">Тушаал хайх</string>
     <plurals name="commands_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> тушаал</item>

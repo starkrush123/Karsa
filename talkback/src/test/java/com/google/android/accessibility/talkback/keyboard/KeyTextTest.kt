@@ -32,12 +32,12 @@ class KeyTextTest {
   fun writesAndReadsShortcuts() {
     val shortcuts =
       listOf(
-        KeyCombo(KeyEvent.META_SHIFT_ON, KeyEvent.KEYCODE_DPAD_RIGHT, true) to "SandFly+Shift+Right",
+        KeyCombo(KeyEvent.META_SHIFT_ON, KeyEvent.KEYCODE_DPAD_RIGHT, true) to "Karsa+Shift+Right",
         KeyCombo(KeyEvent.META_CTRL_ON or KeyEvent.META_ALT_ON, KeyEvent.KEYCODE_H, false) to "Ctrl+Alt+H",
-        KeyCombo(0, KeyEvent.KEYCODE_O, KeyEvent.KEYCODE_H, true) to "SandFly+O, H",
+        KeyCombo(0, KeyEvent.KEYCODE_O, KeyEvent.KEYCODE_H, true) to "Karsa+O, H",
         KeyCombo(0, KeyEvent.KEYCODE_F5, false) to "F5",
-        KeyCombo(0, KeyEvent.KEYCODE_FORWARD_DEL, true) to "SandFly+Delete",
-        KeyCombo.sandFlyKeyPressedTwice() to "SandFly twice",
+        KeyCombo(0, KeyEvent.KEYCODE_FORWARD_DEL, true) to "Karsa+Delete",
+        KeyCombo.karsaKeyPressedTwice() to "Karsa twice",
       )
     for ((keyCombo, text) in shortcuts) {
       assertEquals(text, KeyText.of(keyCombo))
@@ -50,8 +50,8 @@ class KeyTextTest {
     val keyCombo = KeyCombo(KeyEvent.META_ALT_ON, KeyEvent.KEYCODE_SPACE, false).withWhileEditing(true)
     assertEquals("Alt+Space while editing", KeyText.of(keyCombo))
     assertEquals(keyCombo, KeyText.parse("Alt+Space while editing"))
-    // Not with the SandFly key, nor pressed twice.
-    assertEquals(null, KeyText.parse("SandFly+Space while editing"))
+    // Not with the Karsa key, nor pressed twice.
+    assertEquals(null, KeyText.parse("Karsa+Space while editing"))
     assertEquals(null, KeyText.parse("Enter twice while editing"))
   }
 
@@ -59,7 +59,7 @@ class KeyTextTest {
   fun readsOtherSpellings() {
     assertEquals(
       KeyCombo(KeyEvent.META_CTRL_ON, KeyEvent.KEYCODE_ESCAPE, true),
-      KeyText.parse(" sandfly + control + esc "),
+      KeyText.parse(" karsa + control + esc "),
     )
     assertEquals(KeyCombo(0, KeyEvent.KEYCODE_NUMPAD_5, false), KeyText.parse("NUMPAD_5"))
     assertEquals(KeyCombo(KeyEvent.META_META_ON, KeyEvent.KEYCODE_A, false), KeyText.parse("Meta+a"))
@@ -67,7 +67,7 @@ class KeyTextTest {
 
   @Test
   fun refusesWhatIsNoShortcut() {
-    for (text in listOf("", "SandFly+", "SandFly+Foo", "Hyper+H", "Shift", "SandFly+H, ", "Ctrl+Shift")) {
+    for (text in listOf("", "Karsa+", "Karsa+Foo", "Hyper+H", "Shift", "Karsa+H, ", "Ctrl+Shift")) {
       assertNull(text, KeyText.parse(text))
     }
     assertNull(KeyText.of(KeyCombo()))
@@ -77,8 +77,8 @@ class KeyTextTest {
   fun pressesOfTheKeyboardPhoneKeymapGoBothWays() {
     val presses =
       mapOf(
-        "SandFly alone" to KeyCombo.modifierKeys(0, true),
-        "SandFly+Shift alone" to KeyCombo.modifierKeys(KeyEvent.META_SHIFT_ON, true),
+        "Karsa alone" to KeyCombo.modifierKeys(0, true),
+        "Karsa+Shift alone" to KeyCombo.modifierKeys(KeyEvent.META_SHIFT_ON, true),
         "Alt alone twice" to
           KeyCombo.modifierKeys(KeyEvent.META_ALT_ON, false).withPressType(KeyCombo.PRESSED_TWICE),
         "Shift+Alt held" to
@@ -88,7 +88,7 @@ class KeyTextTest {
           KeyCombo(0, 0, KeyEvent.KEYCODE_ENTER, false).withPressType(KeyCombo.PRESSED_TWICE),
         "K held" to KeyCombo(0, 0, KeyEvent.KEYCODE_K, false).withPressType(KeyCombo.HELD_DOWN),
         "Sym alone" to KeyCombo.modifierKeys(KeyEvent.META_SYM_ON, false),
-        "SandFly+Shift+K held" to
+        "Karsa+Shift+K held" to
           KeyCombo(KeyEvent.META_SHIFT_ON, 0, KeyEvent.KEYCODE_K, true)
             .withPressType(KeyCombo.HELD_DOWN),
       )
@@ -96,7 +96,7 @@ class KeyTextTest {
       assertEquals(text, combo, KeyText.parse(text))
       assertEquals(text, combo, KeyText.parse(KeyText.of(combo)!!))
     }
-    // The SandFly key twice is still browse mode's.
-    assertEquals(KeyCombo.sandFlyKeyPressedTwice(), KeyText.parse("SandFly twice"))
+    // The Karsa key twice is still browse mode's.
+    assertEquals(KeyCombo.karsaKeyPressedTwice(), KeyText.parse("Karsa twice"))
   }
 }

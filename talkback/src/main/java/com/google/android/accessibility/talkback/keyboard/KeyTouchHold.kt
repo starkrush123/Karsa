@@ -28,7 +28,7 @@ import com.google.android.accessibility.utils.AccessibilityWindowInfoUtils
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 
 /**
- * Hold a touch on the focused item: a touch held down on the item with SandFly focus, passed
+ * Hold a touch on the focused item: a touch held down on the item with Karsa focus, passed
  * through to the app, for buttons that act while a finger stays on them, such as the voice message
  * button of Telegram, which records while the touch is down and sends the message when it lifts.
  *
@@ -36,7 +36,7 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils
  * When the key is released within [LATCH_MS], or the command is run by a gesture or a menu, the
  * touch is latched: it stays down until the command runs again or Back or Escape is pressed.
  * "Touch held" is spoken when the touch latches and "Touch lifted" when a latched touch lifts.
- * Every touch lifts after [MAX_HOLD_MS], when its item is no longer on the screen, and when SandFly
+ * Every touch lifts after [MAX_HOLD_MS], when its item is no longer on the screen, and when Karsa
  * is suspended or stops.
  */
 class KeyTouchHold(private val context: Context, private val speaker: (String) -> Unit) {
@@ -44,7 +44,7 @@ class KeyTouchHold(private val context: Context, private val speaker: (String) -
   /** What holds the touch. */
   fun interface Toucher {
     /**
-     * Puts a touch down on the item with SandFly focus and holds it until [stopped] turns true or
+     * Puts a touch down on the item with Karsa focus and holds it until [stopped] turns true or
      * the item is gone, then lifts it and calls [ended]. Returns whether the touch started.
      */
     fun start(stopped: () -> Boolean, ended: () -> Unit): Start
@@ -134,7 +134,7 @@ class KeyTouchHold(private val context: Context, private val speaker: (String) -
    * Returns whether [event] is the touch hold's, so that nothing else gets it: repeats of the key
    * holding the touch, and Back or Escape without modifiers, which lift it. The release of the key
    * holding the touch lifts or latches it and goes on, so that the keymap sees it. [modifiers] are
-   * the modifiers of [event], with the SandFly key's.
+   * the modifiers of [event], with the Karsa key's.
    */
   fun onKeyEvent(event: KeyEvent, modifiers: Int): Boolean {
     val keyCode = event.keyCode
@@ -171,7 +171,7 @@ class KeyTouchHold(private val context: Context, private val speaker: (String) -
     return false
   }
 
-  /** Lifts the touch held without a word, as SandFly is suspended or stops. */
+  /** Lifts the touch held without a word, as Karsa is suspended or stops. */
   fun reset() {
     hold?.let { lift(it, spoken = false) }
     taken.clear()
@@ -201,7 +201,7 @@ class KeyTouchHold(private val context: Context, private val speaker: (String) -
 
   /**
    * Holds the touch on the centre of the part on the screen of the item that [focus] gives, the
-   * item with SandFly focus, through [PassThroughTouch]. The touch lifts when the item is no longer
+   * item with Karsa focus, through [PassThroughTouch]. The touch lifts when the item is no longer
    * in the app's window, which is checked every [ITEM_CHECK_MS].
    */
   class FocusToucher(

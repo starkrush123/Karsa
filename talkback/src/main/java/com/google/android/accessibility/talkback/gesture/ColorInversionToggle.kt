@@ -23,7 +23,7 @@ import com.google.android.accessibility.talkback.quicksettings.QuickControls
 
 /**
  * Turns Android's color inversion on or off. It is a secure setting, written with the permission
- * SandFly grants itself through Shizuku; without Shizuku, Android's accessibility settings open.
+ * Karsa grants itself through Shizuku; without Shizuku, Android's accessibility settings open.
  */
 object ColorInversionToggle {
   /** Receives what to say once color inversion has changed. */
@@ -34,7 +34,7 @@ object ColorInversionToggle {
   /**
    * Returns whether color inversion changed or a change started, and false when settings opened
    * or nothing changed. [announcer] gets what to say once the setting has changed, which is later
-   * when SandFly first grants itself the permission through Shizuku.
+   * when Karsa first grants itself the permission through Shizuku.
    */
   @JvmStatic
   fun toggle(context: Context, announcer: Announcer): Boolean {

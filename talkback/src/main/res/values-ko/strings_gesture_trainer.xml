@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps"><xliff:g id="fingers">%2$s</xliff:g>으로 <xliff:g id="taps">%1$s</xliff:g> 탭하세요. 손가락을 함께 내려놓고 함께 빠르게 떼며, 밀지 마세요.</string>
     <string name="gesture_trainer_how_taps_quick">탭을 빠르게, 같은 위치에서 하세요. 다음 탭은 이전 탭 후 <xliff:g id="gap">%1$d</xliff:g> ms 이내에 해야 합니다.</string>
     <string name="gesture_trainer_how_hold"><xliff:g id="fingers">%1$s</xliff:g>을 화면에 함께 올려놓고 밀지 말고 <xliff:g id="hold">%2$d</xliff:g> ms 이상 움직이지 마세요.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">다른 명령이 할당되지 않은 경우 이 동작은 SandFly를 끕니다. 트레이너에서는 아무것도 실행하지 않습니다.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">다른 명령이 할당되지 않은 경우 이 동작은 Karsa를 끕니다. 트레이너에서는 아무것도 실행하지 않습니다.</string>
     <string name="gesture_trainer_how_taps_hold"><xliff:g id="fingers">%2$s</xliff:g>으로 <xliff:g id="taps">%1$s</xliff:g> 탭하고, 마지막 탭에서 손가락을 화면에 댄 채 <xliff:g id="hold">%3$d</xliff:g> ms 이상 움직이지 마세요.</string>
     <string name="gesture_trainer_how_three_finger_hand">엄지, 검지, 중지를 사용하세요.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">검지와 중지를 나란히 놓고, 엄지와 약지를 양쪽으로 몇 센티미터 떨어뜨려 놓으세요. 그런 다음 네 손가락 끝을 한 점으로 모으세요.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">흔들기가 약합니다. ‘<xliff:g id="setting">%1$s</xliff:g>’ 값을 높이면 더 약한 흔들기도 감지되지만, 휴대전화를 들고 다니는 것도 흔들기로 감지될 수 있습니다.</string>
     <string name="gesture_trainer_advice_two_stroke_time">두 번째 스와이프가 늦게 시작됩니다. ‘<xliff:g id="setting">%1$s</xliff:g>’ 값을 길게 하면 두 번째 스와이프를 더 늦게 시작해도 되지만, 한 번의 스와이프는 실행되기 전에 더 오래 기다립니다.</string>
     <string name="gesture_trainer_scrub_two_finger_on">‘<xliff:g id="setting">%1$s</xliff:g>’ 설정이 켜져 있습니다.</string>
-    <string name="gesture_trainer_scrub_two_finger_off">‘<xliff:g id="setting">%1$s</xliff:g>’ 설정이 꺼져 있습니다: 두 손가락 스와이프는 앱을 스크롤하며, 문지르기도 대부분 스크롤됩니다. 이 설정을 켜면 두 손가락 스와이프가 스크롤 대신 SandFly 명령을 실행합니다.</string>
+    <string name="gesture_trainer_scrub_two_finger_off">‘<xliff:g id="setting">%1$s</xliff:g>’ 설정이 꺼져 있습니다: 두 손가락 스와이프는 앱을 스크롤하며, 문지르기도 대부분 스크롤됩니다. 이 설정을 켜면 두 손가락 스와이프가 스크롤 대신 Karsa 명령을 실행합니다.</string>
     <string name="gesture_trainer_measure_first_stroke">첫 번째 스와이프 <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">두 번째 스와이프 <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">전체 동작 <xliff:g id="ms">%1$d</xliff:g> ms</string>

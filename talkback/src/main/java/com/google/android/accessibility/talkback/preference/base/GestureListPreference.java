@@ -75,7 +75,7 @@ public final class GestureListPreference extends AccessibilitySuiteDialogPrefere
   // The gesture's key and command as the Gestures screen defines them, before useKey() points the
   // row at the gesture layout and set in use.
   @Nullable private String baseKey;
-  @Nullable private String sandFlyDefault;
+  @Nullable private String karsaDefault;
   // In a gesture profile: the command that the gesture runs without the profile.
   @Nullable private String commandWithoutProfile;
 
@@ -213,9 +213,9 @@ public final class GestureListPreference extends AccessibilitySuiteDialogPrefere
     return baseKey != null ? baseKey : getKey();
   }
 
-  /** Returns the command the gesture runs until changed with SandFly's gestures. */
-  public String getSandFlyDefault() {
-    return sandFlyDefault != null ? sandFlyDefault : initialValue;
+  /** Returns the command the gesture runs until changed with Karsa's gestures. */
+  public String getKarsaDefault() {
+    return karsaDefault != null ? karsaDefault : initialValue;
   }
 
   /**
@@ -225,7 +225,7 @@ public final class GestureListPreference extends AccessibilitySuiteDialogPrefere
   public void useKey(String key, String defaultValue) {
     if (baseKey == null) {
       baseKey = getKey();
-      sandFlyDefault = initialValue;
+      karsaDefault = initialValue;
     }
     setKey(key);
     initialValue = defaultValue;

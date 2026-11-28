@@ -21,14 +21,14 @@
     <string name="command_replace_gesture">«<xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g>» سے «<xliff:g id="old_command" example="Read from top">%2$s</xliff:g>» چلتا ہے۔ اس کے بجائے اسے «<xliff:g id="new_command" example="Describe image">%3$s</xliff:g>» کیلئے استعمال کریں؟</string>
     <string name="commands_category_activation">فعال کرنا</string>
     <string name="commands_category_media">میڈیا اور والیوم</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">اسکرولنگ</string>
     <string name="commands_category_speech">اسپیچ</string>
     <string name="commands_category_tables">ٹیبلز</string>
     <string name="commands_category_web">ویب</string>
     <string name="item_list_current">موجودہ</string>
     <string name="item_list_not_in_reading_controls">ریڈنگ کنٹرولز میں نہیں</string>
-    <string name="item_list_not_in_sandfly_menu">SandFly مینو میں نہیں</string>
+    <string name="item_list_not_in_karsa_menu">Karsa مینو میں نہیں</string>
     <string name="item_list_options">اختیارات</string>
     <string name="sounds_category_sounds">آوازیں</string>
     <string name="sounds_category_vibration">وائبریشن</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm">“<xliff:g id="name" example="AI">%1$s</xliff:g>” اور اس کے اندر موجود سب کچھ حذف کریں؟</string>
     <string name="menu_moved">“<xliff:g id="place" example="AI">%1$s</xliff:g>” میں منتقل کر دیا گیا</string>
     <string name="menu_reset">ڈیفالٹ پر ری سیٹ کریں</string>
-    <string name="menu_reset_confirm">SandFly مینو کو اس کے ڈیفالٹ آئٹمز اور ترتیب پر ری سیٹ کریں؟</string>
+    <string name="menu_reset_confirm">Karsa مینو کو اس کے ڈیفالٹ آئٹمز اور ترتیب پر ری سیٹ کریں؟</string>
     <string name="menu_assign">اشارے اور کی بورڈ شارٹ کٹ</string>
     <string name="shortcut_app_gestures_for_app">اس ایپ کے لیے اشارے</string>
     <string name="title_pref_shizuku_root_screen">Shizuku اور روٹ</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">اشارہ کریں۔</string>
     <string name="command_gesture_not_assignable"><xliff:g id="gesture" example="Pinch">%1$s</xliff:g> تفویض نہیں کیا جا سکتا</string>
     <string name="command_run">کمانڈ چلائیں</string>
-    <string name="command_add_to_sandfly_menu">SandFly مینو میں شامل کریں</string>
-    <string name="command_remove_from_sandfly_menu">SandFly مینو سے ہٹائیں</string>
-    <string name="command_added_to_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> SandFly مینو میں شامل ہو گئی</string>
-    <string name="command_removed_from_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> SandFly مینو سے ہٹا دی گئی</string>
+    <string name="command_add_to_karsa_menu">Karsa مینو میں شامل کریں</string>
+    <string name="command_remove_from_karsa_menu">Karsa مینو سے ہٹائیں</string>
+    <string name="command_added_to_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> Karsa مینو میں شامل ہو گئی</string>
+    <string name="command_removed_from_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> Karsa مینو سے ہٹا دی گئی</string>
     <string name="commands_search_hint">کمانڈز تلاش کریں</string>
     <plurals name="commands_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> کمانڈ</item>

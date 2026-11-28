@@ -43,8 +43,8 @@ class VolumeToneGate {
 
 /**
  * Whether media plays, from the [usages] and [contentTypes] of the active players, in the same
- * order. When SandFly's own audio may have a media usage, [ownMediaAudio], players whose content is
- * speech or sonification are taken to be SandFly's, as its speech and sounds have those types.
+ * order. When Karsa's own audio may have a media usage, [ownMediaAudio], players whose content is
+ * speech or sonification are taken to be Karsa's, as its speech and sounds have those types.
  */
 fun isMediaPlaying(usages: List<Int>, contentTypes: List<Int>, ownMediaAudio: Boolean): Boolean =
   usages.indices.any { i ->

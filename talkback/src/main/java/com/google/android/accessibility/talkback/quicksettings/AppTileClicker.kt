@@ -25,7 +25,7 @@ import com.google.android.accessibility.talkback.shizuku.ShizukuGrants
 import com.google.android.accessibility.talkback.shizuku.ShizukuShell
 
 /**
- * Clicks an app's tile for SandFly's quick settings panel and the App tiles commands, adding it to
+ * Clicks an app's tile for Karsa's quick settings panel and the App tiles commands, adding it to
  * the system's quick settings first if it isn't there, since SystemUI runs only the tiles it shows.
  *
  * The tile is clicked in the open system quick settings, as a finger would. Many tiles act on the
@@ -41,7 +41,7 @@ object AppTileClicker {
 
   private val mainHandler = Handler(Looper.getMainLooper())
 
-  /** Tiles added to the system's quick settings while SandFly runs. */
+  /** Tiles added to the system's quick settings while Karsa runs. */
   private val added = HashSet<ComponentName>()
 
   sealed class Result {
@@ -65,7 +65,7 @@ object AppTileClicker {
 
   /**
    * Clicks [component]'s tile, named [label] in the system's quick settings. [inSystem] is whether
-   * the tile is in the system's quick settings, or null when SandFly can't tell, which counts the
+   * the tile is in the system's quick settings, or null when Karsa can't tell, which counts the
    * tiles it added itself. [isWanted] is checked before each later step, which stops when it
    * returns false. [onDone] runs on the main thread.
    */

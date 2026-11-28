@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">Kroky na reprodukciu</string>
     <string name="title_pref_problem_report_email">Email pre odpovede</string>
     <string name="title_pref_problem_report_device">Zahrnúť informácie o zariadení</string>
-    <string name="title_pref_problem_report_log">Zahrnúť denník SandFly</string>
+    <string name="title_pref_problem_report_log">Zahrnúť denník Karsa</string>
     <string name="summary_pref_problem_report_log">Môže obsahovať text z obrazovky</string>
     <string name="title_pref_problem_report_send">Odoslať</string>
     <string name="summary_pref_problem_report_sending">Odosielanie</string>

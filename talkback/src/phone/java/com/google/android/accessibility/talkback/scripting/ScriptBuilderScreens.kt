@@ -53,7 +53,7 @@ abstract class ScriptBuilderBaseFragment : NotificationCodeFragment(R.string.scr
     } catch (e: IOException) {
       Toast.makeText(requireContext(), getString(R.string.script_builder_save_failed, e.message), Toast.LENGTH_LONG).show()
     } catch (e: ManifestException) {
-      // The script stays as it was: the change makes a manifest SandFly refuses.
+      // The script stays as it was: the change makes a manifest Karsa refuses.
       Toast.makeText(requireContext(), getString(R.string.script_builder_save_failed, e.message), Toast.LENGTH_LONG).show()
     }
     rebuild()
@@ -930,7 +930,7 @@ class ScriptRuleFragment : ScriptBuilderBaseFragment() {
     }
 
     changes.action(getString(R.string.script_builder_change_speech), getString(R.string.script_builder_change_speech_summary)) {
-      // A speech change for this rule's item, which edits what SandFly says for it.
+      // A speech change for this rule's item, which edits what Karsa says for it.
       edit { draft ->
         draft.getOrPutArray(ScriptBuilder.SPEECH)
           .put(
@@ -1053,7 +1053,7 @@ class ScriptRuleFragment : ScriptBuilderBaseFragment() {
     }
   }
 
-  /** What SandFly says for [text] after [edits]. */
+  /** What Karsa says for [text] after [edits]. */
   private fun spokenText(text: String, edits: JSONArray): String =
     when (val result = SpeechEdits.apply(text, edits)) {
       is SpeechEdits.Result.Speak -> result.text
@@ -1095,7 +1095,7 @@ class ScriptRuleFragment : ScriptBuilderBaseFragment() {
     }
   }
 
-  /** Lists the parts SandFly reads for the inspected item; the ones unchecked are removed from every item like it. */
+  /** Lists the parts Karsa reads for the inspected item; the ones unchecked are removed from every item like it. */
   private fun chooseRead(sample: JSONObject, grouped: Boolean) {
     val item = ItemPattern.item(sample) ?: return
     val rule = rule() ?: return

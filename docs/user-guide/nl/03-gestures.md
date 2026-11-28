@@ -1,16 +1,16 @@
 ## Gebaren {#gestures}
 
-SandFly voert een opdracht uit voor elk gebaar dat je op het aanraakscherm maakt: swipes, tikken, bewegingen vanaf de randen van het scherm, draaien met twee vingers en meer. De meeste gebaren kunnen elke opdracht uitvoeren, en je kunt ze veranderen in **Gebaren**. Dit hoofdstuk beschrijft de soorten gebaren, de instellingen op het scherm **Gebaren**, gebaren in afzonderlijke apps en gebarenprofielen.
+Karsa voert een opdracht uit voor elk gebaar dat je op het aanraakscherm maakt: swipes, tikken, bewegingen vanaf de randen van het scherm, draaien met twee vingers en meer. De meeste gebaren kunnen elke opdracht uitvoeren, en je kunt ze veranderen in **Gebaren**. Dit hoofdstuk beschrijft de soorten gebaren, de instellingen op het scherm **Gebaren**, gebaren in afzonderlijke apps en gebarenprofielen.
 
 De opdrachten die elk gebaar standaard uitvoert, staan vermeld in [](#appendix-gestures). De opdrachten zelf worden beschreven in [](#commands).
 
-### Hoe SandFly gebaren herkent {#gestures-recognition}
+### Hoe Karsa gebaren herkent {#gestures-recognition}
 
-Een aanraking die op het scherm rust of langzaam beweegt, is verkennen via aanraking: SandFly leest het item onder de vinger voor. Een aanraking die snel beweegt, of een tik, is een gebaar. Zie [](#reading) voor verkennen via aanraking.
+Een aanraking die op het scherm rust of langzaam beweegt, is verkennen via aanraking: Karsa leest het item onder de vinger voor. Een aanraking die snel beweegt, of een tik, is een gebaar. Zie [](#reading) voor verkennen via aanraking.
 
-Op Android 13 en hoger herkent SandFly gebaren zelf. Veel gebaren in dit hoofdstuk hebben dit nodig: de rotor, randgebaren, hoekgebaren, de schrobbeweging, knijpen en spreiden, swipe en vasthouden, swipes in drie delen, swipes in twee halen, tikken dan swipen, hoekgebaren met twee vingers, 3 keer en viervoudig tikken met één vinger, de viervoudige tik met drie vingers, de dubbele tik met twee vingers aan de boven- en onderkant van het scherm en de tikken met vier vingers op de bovenste of onderste helft van het scherm. De tijdsinstellingen op het scherm **Gebaren** hebben dit ook nodig. Gebaren met twee of meer vingers hebben Android 11 of hoger nodig.
+Op Android 13 en hoger herkent Karsa gebaren zelf. Veel gebaren in dit hoofdstuk hebben dit nodig: de rotor, randgebaren, hoekgebaren, de schrobbeweging, knijpen en spreiden, swipe en vasthouden, swipes in drie delen, swipes in twee halen, tikken dan swipen, hoekgebaren met twee vingers, 3 keer en viervoudig tikken met één vinger, de viervoudige tik met drie vingers, de dubbele tik met twee vingers aan de boven- en onderkant van het scherm en de tikken met vier vingers op de bovenste of onderste helft van het scherm. De tijdsinstellingen op het scherm **Gebaren** hebben dit ook nodig. Gebaren met twee of meer vingers hebben Android 11 of hoger nodig.
 
-Herkenning door SandFly wordt bepaald door **Ontwikkelaarsinstellingen** > **Gebaren verwerken in SandFly**, wat standaard aan staat. Wanneer je dit uitzet, herkent Android gebaren, en zijn de gebaren en instellingen hierboven niet beschikbaar. Zet SandFly uit en weer aan na het veranderen van deze instelling.
+Herkenning door Karsa wordt bepaald door **Ontwikkelaarsinstellingen** > **Gebaren verwerken in Karsa**, wat standaard aan staat. Wanneer je dit uitzet, herkent Android gebaren, en zijn de gebaren en instellingen hierboven niet beschikbaar. Zet Karsa uit en weer aan na het veranderen van deze instelling.
 
 ### Tikken {#gestures-taps}
 
@@ -19,23 +19,23 @@ Herkenning door SandFly wordt bepaald door **Ontwikkelaarsinstellingen** > **Geb
 - **Twee vingers boven en onder**: **Dubbeltikken met 2 vingers, boven en onder** is een afzonderlijk gebaar. Terwijl het een opdracht heeft, voert een dubbele tik met twee vingers, met één vinger in het bovenste derde deel van het scherm en de andere in het onderste derde deel, deze opdracht uit in plaats van **Dubbeltikken met 2 vingers**. Boven en onder volgen het scherm zoals getoond, ook in liggende stand.
 - **Vier vingers op helft van het scherm**: **Tikken met 4 vingers op bovenste helft** en **Tikken met 4 vingers op onderste helft** zijn afzonderlijke gebaren. Terwijl een van deze een opdracht heeft, voert een tik met vier vingers op die helft die opdracht uit in plaats van **Tikken met 4 vingers**.
 
-Een tik met twee, drie of vier vingers voert zijn opdracht uit zodra de vingers worden opgetild, tenzij een langer gebaar dat met dezelfde tikken begint een opdracht heeft, zoals een verdere tik, een tik en vasthouden, of tikken dan swipen. Dan wacht SandFly op de volgende tik. Als een vinger beweegt tijdens een tik met meerdere vingers, is de aanraking geen tik meer. Een viervoudige tik met drie vingers wordt altijd meteen uitgevoerd.
+Een tik met twee, drie of vier vingers voert zijn opdracht uit zodra de vingers worden opgetild, tenzij een langer gebaar dat met dezelfde tikken begint een opdracht heeft, zoals een verdere tik, een tik en vasthouden, of tikken dan swipen. Dan wacht Karsa op de volgende tik. Als een vinger beweegt tijdens een tik met meerdere vingers, is de aanraking geen tik meer. Een viervoudige tik met drie vingers wordt altijd meteen uitgevoerd.
 
-Een dubbeltik met één vinger wordt uitgevoerd zodra de vinger wordt opgetild, tenzij **3 keer tikken** of **Viervoudig tikken** een opdracht heeft. Dan wacht SandFly op een verdere tik, en activeert een dubbeltik na die wachttijd. Een 3 keer tikken wacht alleen terwijl **Viervoudig tikken** een opdracht heeft. In een hoek met een hoekgebaar zijn tikken hoektikken; zie [](#gestures-corners).
+Een dubbeltik met één vinger wordt uitgevoerd zodra de vinger wordt opgetild, tenzij **3 keer tikken** of **Viervoudig tikken** een opdracht heeft. Dan wacht Karsa op een verdere tik, en activeert een dubbeltik na die wachttijd. Een 3 keer tikken wacht alleen terwijl **Viervoudig tikken** een opdracht heeft. In een hoek met een hoekgebaar zijn tikken hoektikken; zie [](#gestures-corners).
 
-**Tijd tussen tikken met één vinger** stelt in hoe lang SandFly wacht op een verdere tik met 1 vinger. Zie [](#gestures-timing).
+**Tijd tussen tikken met één vinger** stelt in hoe lang Karsa wacht op een verdere tik met 1 vinger. Zie [](#gestures-timing).
 
 ### Swipes {#gestures-swipes}
 
 Een swipe beweegt een of meer vingers snel over het scherm in één richting. Swipes met 1 vinger naar links en rechts bewegen naar het vorige en volgende item, en swipes omhoog en omlaag veranderen de waarde van de huidige leesinstelling. Zie [](#reading).
 
-Swipes met twee vingers scrollen de app of voeren SandFly-opdrachten uit; zie [](#gestures-two-finger-swipes). Swipes met drie en vier vingers voeren SandFly-opdrachten uit.
+Swipes met twee vingers scrollen de app of voeren Karsa-opdrachten uit; zie [](#gestures-two-finger-swipes). Swipes met drie en vier vingers voeren Karsa-opdrachten uit.
 
 #### Heen-en-weergebaren en hoekgebaren {#gestures-two-direction}
 
 Een heen-en-weergebaar swipet de ene kant op en terug zonder de vinger op te tillen, zoals **Omhoog, dan omlaag swipen**. Een hoekgebaar swipet de ene kant op en draait dan haaks af, zoals **Omlaag en naar rechts swipen**. Deze staan in de categorieën **Heen en weer met 1 vinger** en **Hoekgebaar met 1 vinger** van het scherm **Gebaren**.
 
-**Hoekgebaar met 2 vingers** heeft acht hoekgebaren met twee vingers, zoals **Met 2 vingers omhoog en naar rechts swipen**. Deze doen standaard niets, werken alleen terwijl **Swipes met twee vingers in SandFly verwerken** aan staat, en zijn verborgen terwijl dit uit staat. Twee vingers die de ene kant op bewegen en terug zijn de schrobbeweging, dus er zijn geen heen-en-weergebaren met twee vingers.
+**Hoekgebaar met 2 vingers** heeft acht hoekgebaren met twee vingers, zoals **Met 2 vingers omhoog en naar rechts swipen**. Deze doen standaard niets, werken alleen terwijl **Swipes met twee vingers in Karsa verwerken** aan staat, en zijn verborgen terwijl dit uit staat. Twee vingers die de ene kant op bewegen en terug zijn de schrobbeweging, dus er zijn geen heen-en-weergebaren met twee vingers.
 
 **Veegbewegingen herkennen voor het loslaten** zet de heen-en-weergebaren en hoekgebaren met 1 vinger en de hoekgebaren met 2 vingers uit en verbergt ze. Zie [](#gestures-swipes-before-lift).
 
@@ -55,7 +55,7 @@ Deze 16 gebaren staan aan het einde van de categorieën **1 vinger**, **Heen en 
 
 Een swipe in twee halen is twee swipes met 1 vinger met de vinger opgetild ertussen, zoals **Naar rechts swipen, loslaten, dan omhoog swipen**. Elke swipe kan een swipe in één richting, een heen-en-weerswipe of een hoekswipe zijn, zoals **Omhoog en naar links swipen, loslaten, dan naar rechts swipen** of **Omhoog swipen, loslaten, dan naar rechts en omlaag swipen**, wat 256 gebaren maakt, inclusief dezelfde swipe twee keer. Ze doen standaard niets. Op het scherm **Gebaren** staan de 16 die zijn opgebouwd uit swipes in één richting in de categorie **Swipes in twee halen**, die beginnen met een swipe in één richting en eindigen met een heen-en-weer- of hoekswipe staan in **Swipes in twee halen die eindigen met heen en weer of hoekgebaar**, en de andere staan in een categorie per eerste swipe, zoals **Swipes in twee halen, beginnend met Omhoog en naar links swipen**.
 
-Ze werken alleen terwijl **Tijd tussen swipes in twee halen** is ingesteld; zie [](#gestures-timing). Terwijl dit **Uit** staat, zijn de categorieën voor swipes in twee halen verborgen. De tweede swipe moet binnen die tijd na het optillen van de eerste beginnen. Na een swipe wacht SandFly alleen op een tweede swipe wanneer een swipe in twee halen die met die swipe begint een opdracht heeft, in de gebarenindeling, het gebarenprofiel in gebruik of de gebaren van de app; andere swipes worden meteen uitgevoerd. Wanneer de tijd verstrijkt, of de volgende aanraking is een tik, verkennen via aanraking of een gebaar met meer vingers, wordt de eerste swipe uitgevoerd als een gewone swipe.
+Ze werken alleen terwijl **Tijd tussen swipes in twee halen** is ingesteld; zie [](#gestures-timing). Terwijl dit **Uit** staat, zijn de categorieën voor swipes in twee halen verborgen. De tweede swipe moet binnen die tijd na het optillen van de eerste beginnen. Na een swipe wacht Karsa alleen op een tweede swipe wanneer een swipe in twee halen die met die swipe begint een opdracht heeft, in de gebarenindeling, het gebarenprofiel in gebruik of de gebaren van de app; andere swipes worden meteen uitgevoerd. Wanneer de tijd verstrijkt, of de volgende aanraking is een tik, verkennen via aanraking of een gebaar met meer vingers, wordt de eerste swipe uitgevoerd als een gewone swipe.
 
 Een swipe in twee halen die begint met een heen-en-weer- of hoekswipe laat geen swipe in één richting wachten op een tweede swipe, zodat opdrachten op swipes in twee halen kunnen staan terwijl swipes in één richting meteen worden uitgevoerd. Een heen-en-weer- of hoekswipe in een swipe in twee halen met een opdracht wordt herkend, ook wanneer deze zelf geen opdracht heeft. **Veegbewegingen herkennen voor het loslaten** zet de swipes in twee halen met een heen-en-weer- of hoekswipe uit en verbergt ze. Niet op horloges.
 
@@ -83,7 +83,7 @@ Randgebaren beginnen precies aan de rand van het scherm, zoals op de navigatieba
 
 Beweeg één vinger vanaf een rand naar binnen:
 
-- **Veeg omhoog vanaf de onderrand**: na ongeveer 1 cm speelt SandFly een klik zoals een thuisknop. Til daar je vinger op om naar het startscherm te gaan. Blijf nog ongeveer 4 cm verder bewegen tot een tweede klik, en til daar je vinger op voor **Veeg lang omhoog vanaf de onderrand**, wat de recente apps opent.
+- **Veeg omhoog vanaf de onderrand**: na ongeveer 1 cm speelt Karsa een klik zoals een thuisknop. Til daar je vinger op om naar het startscherm te gaan. Blijf nog ongeveer 4 cm verder bewegen tot een tweede klik, en til daar je vinger op voor **Veeg lang omhoog vanaf de onderrand**, wat de recente apps opent.
 - **Veeg naar beneden vanaf linksboven** opent meldingen en **Veeg naar beneden vanaf rechtsboven** opent snelle instellingen, na dezelfde eerste klik. **Veeg lang naar beneden vanaf linksboven** en **Veeg lang naar beneden vanaf rechtsboven**, bij de tweede klik, doen standaard niets.
 - Naar rechts vanaf de linkerrand en naar links vanaf de rechterrand. De bovenste en onderste helft van elke zijrand zijn afzonderlijke gebaren, elk met een korte en een lange swipe, zoals **Veeg naar rechts vanaf de linkerrand, bovenste helft**. Deze doen standaard niets.
 
@@ -115,7 +115,7 @@ De linker- en rechterrand kunnen elk een menu van opdrachten zijn. Zo stel je ee
 
 Elke opdracht heeft **Commando wijzigen**, **Omhoog verplaatsen**, **Omlaag verplaatsen** en **Verwijderen**.
 
-Om het menu te gebruiken, begin precies aan de rand en beweeg omhoog of omlaag langs de rand. De opdrachten verdelen de lengte van de rand gelijk, vanaf boven, zodat elke opdracht altijd op dezelfde plek staat. SandFly spreekt de naam van elke opdracht uit met een tikgeluid wanneer de vinger deze bereikt, en optillen voert de opdracht onder de vinger uit. Meer dan drie keer de randbreedte naar binnen bewegen zegt "Annuleren", en daar optillen voert niets uit; teruggaan naar de rand keert terug naar de opdrachten.
+Om het menu te gebruiken, begin precies aan de rand en beweeg omhoog of omlaag langs de rand. De opdrachten verdelen de lengte van de rand gelijk, vanaf boven, zodat elke opdracht altijd op dezelfde plek staat. Karsa spreekt de naam van elke opdracht uit met een tikgeluid wanneer de vinger deze bereikt, en optillen voert de opdracht onder de vinger uit. Meer dan drie keer de randbreedte naar binnen bewegen zegt "Annuleren", en daar optillen voert niets uit; teruggaan naar de rand keert terug naar de opdrachten.
 
 Terwijl een rand een menu is, worden de gebaren die er langs bewegen en het scrollen er langs niet gebruikt. Bewegingen vanaf die rand naar binnen blijven gebaren. Een beweging die op het toetsenbord begint, is geen menu, zodat de toetsen aan de rand als gewoonlijk typen.
 
@@ -126,13 +126,13 @@ Onder **Randen** op het scherm **Gebaren**:
 - **Randbreedte**: hoe ver van de rand een aanraking kan beginnen, van 0,5 tot 2 cm. De standaardwaarde is 0,5 cm.
 - **Afstand tot eerste klik**: hoe ver je vanaf de rand, of er langs, naar binnen beweegt tot de eerste klik, van 0,5 tot 2 cm. De standaardwaarde is 1 cm.
 - **Afstand van de eerste tot de tweede klik**: hoe ver je verder beweegt tot de tweede klik, van 1 tot 5 cm. De standaardwaarde is 4 cm.
-- **Opdracht uitspreken bij elke klik**: bij elke klik van een beweging vanaf een rand naar binnen spreekt SandFly de opdracht uit die optillen daar uitvoert, zoals "Home". Standaard uit.
+- **Opdracht uitspreken bij elke klik**: bij elke klik van een beweging vanaf een rand naar binnen spreekt Karsa de opdracht uit die optillen daar uitvoert, zoals "Home". Standaard uit.
 
 ### Hoekgebaren {#gestures-corners}
 
 Elke hoek van het scherm heeft vijf gebaren met 1 vinger, onder **Hoeken**: tikken, dubbeltikken, 3 keer tikken, dubbeltikken en vasthouden, en 3 keer tikken en vasthouden, zoals **Dubbeltikken in de hoek linksboven**. Deze doen standaard niets.
 
-Een hoek zonder toegewezen opdracht werkt als gewoonlijk. In een hoek met een toegewezen opdracht zijn tikken die SandFly niet gebruikt gewone tikken: een dubbeltik activeert nog steeds. Een dubbeltik wacht alleen op een derde tik terwijl de hoek een opdracht voor 3 keer tikken heeft. Een aanraking die beweegt, een vinger toevoegt, of rust zonder vasthoudgebaar is een gewone aanraking, zodat swipes en randgebaren vanuit de hoek nog steeds werken. Hoekgebaren beginnen niet op het toetsenbord.
+Een hoek zonder toegewezen opdracht werkt als gewoonlijk. In een hoek met een toegewezen opdracht zijn tikken die Karsa niet gebruikt gewone tikken: een dubbeltik activeert nog steeds. Een dubbeltik wacht alleen op een derde tik terwijl de hoek een opdracht voor 3 keer tikken heeft. Een aanraking die beweegt, een vinger toevoegt, of rust zonder vasthoudgebaar is een gewone aanraking, zodat swipes en randgebaren vanuit de hoek nog steeds werken. Hoekgebaren beginnen niet op het toetsenbord.
 
 - **Hoekgrootte**: de grootte van het vierkant bij elke hoek, van 0,5 tot 2 cm. De standaardwaarde is **Zelfde als randbreedte**.
 - **Maximale tiktijd in hoek**: hoe lang een tik in een hoek ingedrukt kan blijven voordat deze als vasthouden telt, van 0,15 tot 0,5 seconden. De standaardwaarde is **Systeemstandaard**.
@@ -147,7 +147,7 @@ De swipe is de volgende aanraking na de laatste tik en moet binnen 0,25 seconden
 
 ### Tikken op achterkant {#gestures-back-tap}
 
-Tik twee, drie of vier keer op de achterkant van de telefoon met een vinger om **Dubbeltikken op achterkant**, **3 keer tikken op achterkant** of **4 keer tikken op achterkant** uit te voeren, onder **Tikken op achterkant** op het scherm **Gebaren**. Deze doen standaard niets. SandFly herkent de tikken met de versnellingsmeter, alleen terwijl het scherm aan staat, SandFly niet is gepauzeerd en een tik op de achterkant een opdracht heeft. Tikken terwijl je het scherm aanraakt, tellen niet.
+Tik twee, drie of vier keer op de achterkant van de telefoon met een vinger om **Dubbeltikken op achterkant**, **3 keer tikken op achterkant** of **4 keer tikken op achterkant** uit te voeren, onder **Tikken op achterkant** op het scherm **Gebaren**. Deze doen standaard niets. Karsa herkent de tikken met de versnellingsmeter, alleen terwijl het scherm aan staat, Karsa niet is gepauzeerd en een tik op de achterkant een opdracht heeft. Tikken terwijl je het scherm aanraakt, tellen niet.
 
 **Gevoeligheid van tikken op achterkant** stelt in hoe hard een tik moet zijn: **Laag** heeft de hardste tikken nodig, **Hoog** de lichtste. De standaardwaarde is **Gemiddeld**. Verhoog dit als tikken worden gemist, en verlaag het als tikken op de achterkant worden uitgevoerd wanneer je de telefoon neerlegt of draagt.
 
@@ -155,7 +155,7 @@ Tikken wachten alleen op een volgende tik terwijl een gebaar met meer tikken een
 
 ### Schudden {#gestures-shake}
 
-Schud de telefoon snel heen en weer om **Schudden** uit te voeren, onder **Schudden** op het scherm **Gebaren**. Dit doet standaard niets. Een schudbeweging is minstens twee slagen in elke richting binnen ongeveer twee derde van een seconde. Schudden dat doorgaat, voert **Schudden** één keer uit; de volgende schudbeweging telt nadat de telefoon een moment stil heeft gelegen. SandFly herkent schudbewegingen met de versnellingsmeter, alleen terwijl het scherm aan staat, SandFly niet is gepauzeerd en **Schudden** een opdracht heeft.
+Schud de telefoon snel heen en weer om **Schudden** uit te voeren, onder **Schudden** op het scherm **Gebaren**. Dit doet standaard niets. Een schudbeweging is minstens twee slagen in elke richting binnen ongeveer twee derde van een seconde. Schudden dat doorgaat, voert **Schudden** één keer uit; de volgende schudbeweging telt nadat de telefoon een moment stil heeft gelegen. Karsa herkent schudbewegingen met de versnellingsmeter, alleen terwijl het scherm aan staat, Karsa niet is gepauzeerd en **Schudden** een opdracht heeft.
 
 **Gevoeligheid van schudden** stelt in hoe hard de telefoon moet worden geschud: **Laag** heeft de hardste schudbewegingen nodig, **Hoog** de lichtste. De standaardwaarde is **Gemiddeld**.
 
@@ -167,12 +167,12 @@ Op telefoons waarvan de vingerafdruksensor swipes meldt, heeft de categorie **Vi
 
 ### Het scherm Gebaren {#gestures-screen}
 
-**Gebaren** in de instellingen voor SandFly heeft, van boven naar onder:
+**Gebaren** in de instellingen voor Karsa heeft, van boven naar onder:
 
 - **Zoeken**: vindt een gebaar op naam of op de opdracht die het uitvoert, en opent de lijst met opdrachten daarvan.
-- **Gebaren oefenen**: opent een pagina waar SandFly zegt wat elk gebaar dat je maakt doet. Zie [](#gestures-practice).
+- **Gebaren oefenen**: opent een pagina waar Karsa zegt wat elk gebaar dat je maakt doet. Zie [](#gestures-practice).
 - **Instellingen voor gebaren resetten**: zie [](#gestures-reset).
-- **Gebarenindeling** en **Swipes met twee vingers in SandFly verwerken**: zie [](#gestures-layout) en [](#gestures-two-finger-swipes).
+- **Gebarenindeling** en **Swipes met twee vingers in Karsa verwerken**: zie [](#gestures-layout) en [](#gestures-two-finger-swipes).
 - De tijdsinstellingen: zie [](#gestures-timing).
 - **Veegbewegingen herkennen voor het loslaten**: zie [](#gestures-swipes-before-lift).
 - **Gebaren in apps**, **Gebarenprofielen** en **App-snelkoppelingen**: zie [](#gestures-in-apps), [](#gestures-profiles) en [](#gestures-app-shortcuts).
@@ -186,15 +186,15 @@ Op een horloge heeft het scherm ook **Gebaren reserveren voor Vibration Watch**;
 
 **Gebarenindeling** kiest de gebaren waarvan het scherm **Gebaren** uitgaat:
 
-- **SandFly-gebaren**: de standaardgebaren van SandFly.
+- **Karsa-gebaren**: de standaardgebaren van Karsa.
 - **VoiceOver-gebaren**: de gebaren van VoiceOver op iPhone, zoals een tik met twee vingers om spraak te pauzeren, een dubbeltik met twee vingers voor **Dicteren, media afspelen of pauzeren**, swipes met drie vingers om te scrollen en een tik met drie vingers voor **Positie uitspreken**. Gebaren die VoiceOver niet heeft, staan op **Niet toegewezen**, en je kunt ze toewijzen.
 - **BlackBerry-gebaren**: gebaren die lijken op die van de BlackBerry 10 Screen Reader (BlackBerry 10 OS 10.3). Niet elk gebaar is hetzelfde. Naar rechts en links swipen beweegt volgens de navigatie-instelling, en omhoog en omlaag swipen kiest de volgende en vorige navigatie-instelling, zoals tekens, woorden of regels. Omlaag en dan naar links swipen pauzeert spraak, omlaag en dan naar rechts swipen start Snelle taken, omlaag en dan omhoog swipen zegt de tijd en datum, en omhoog en dan omlaag swipen zegt de status. Een tik met twee vingers zegt de titel van het scherm, een dubbeltik met twee vingers is **Dicteren, media afspelen of pauzeren**, wat gesprekken beantwoordt en beëindigt, en dubbeltikken en vasthouden met twee vingers beëindigt een gesprek. Met twee vingers omhoog en omlaag swipen scrolt terug en vooruit, en met twee vingers omlaag en dan naar links swipen zet spraak aan of uit. Met drie vingers omlaag swipen leest vanaf het begin, en met drie vingers naar rechts en links swipen scrolt naar links en rechts. **Veeg naar beneden vanaf linksboven** en **Veeg naar beneden vanaf rechtsboven** openen snelle instellingen, en de lange swipes openen meldingen. Gebaren die de BlackBerry 10 Screen Reader niet heeft, staan op **Niet toegewezen**, en je kunt ze toewijzen. Zie [](#gestures-quick-tasks). Deze gebaren zijn waarschijnlijk onbekend als je BlackBerry 10 niet hebt gebruikt, dus het kiezen ervan opent het dialoogvenster **BlackBerry-gebaren gebruiken?**; selecteer **Gebruiken** om te bevestigen. Ze staan niet in het dialoogvenster **Gebaren kiezen**.
 
-De eerste keer dat SandFly start, opent het dialoogvenster **Gebaren kiezen**, waar je **SandFly-gebaren** of **VoiceOver-gebaren** kiest. Elke indeling behoudt zijn eigen veranderingen, zodat terugschakelen de gebaren herstelt zoals jij ze hebt ingesteld. Het kiezen van een indeling zet **Swipes met twee vingers in SandFly verwerken** aan voor **VoiceOver-gebaren** en **BlackBerry-gebaren**, en uit voor **SandFly-gebaren**. Met **VoiceOver-gebaren** en **BlackBerry-gebaren** stuurt **Home** op het vergrendelscherm een swipe met twee vingers omhoog, wat de telefoon ontgrendelt of de pincode, het patroon of het wachtwoord toont. Gebaren in apps en gebarenprofielen zijn van toepassing op elke indeling.
+De eerste keer dat Karsa start, opent het dialoogvenster **Gebaren kiezen**, waar je **Karsa-gebaren** of **VoiceOver-gebaren** kiest. Elke indeling behoudt zijn eigen veranderingen, zodat terugschakelen de gebaren herstelt zoals jij ze hebt ingesteld. Het kiezen van een indeling zet **Swipes met twee vingers in Karsa verwerken** aan voor **VoiceOver-gebaren** en **BlackBerry-gebaren**, en uit voor **Karsa-gebaren**. Met **VoiceOver-gebaren** en **BlackBerry-gebaren** stuurt **Home** op het vergrendelscherm een swipe met twee vingers omhoog, wat de telefoon ontgrendelt of de pincode, het patroon of het wachtwoord toont. Gebaren in apps en gebarenprofielen zijn van toepassing op elke indeling.
 
 #### Snelle taken {#gestures-quick-tasks}
 
-**Snelle taken** lijkt op de modus Quick Tasks van de BlackBerry 10 Screen Reader. SandFly zegt "Snelle taken", en 3 seconden lang voeren deze gebaren deze opdrachten uit:
+**Snelle taken** lijkt op de modus Quick Tasks van de BlackBerry 10 Screen Reader. Karsa zegt "Snelle taken", en 3 seconden lang voeren deze gebaren deze opdrachten uit:
 
 | Gebaar | Opdracht |
 | --- | --- |
@@ -204,26 +204,26 @@ De eerste keer dat SandFly start, opent het dialoogvenster **Gebaren kiezen**, w
 | Met twee vingers omlaag swipen | Laatst uitgesproken woordgroep spellen |
 | Tik met twee vingers | Scherm verbergen of tonen |
 
-Elk van deze gebaren geeft 3 seconden extra. Elk ander gebaar beëindigt Snelle taken en voert de eigen opdracht uit. Als de tijd om is, trilt de telefoon. In de BlackBerry-indeling is Snelle taken omlaag en dan naar rechts swipen. Wijs het in andere indelingen toe op het scherm **Gebaren**; het staat onder **SandFly** op het scherm **Commando's**.
+Elk van deze gebaren geeft 3 seconden extra. Elk ander gebaar beëindigt Snelle taken en voert de eigen opdracht uit. Als de tijd om is, trilt de telefoon. In de BlackBerry-indeling is Snelle taken omlaag en dan naar rechts swipen. Wijs het in andere indelingen toe op het scherm **Gebaren**; het staat onder **Karsa** op het scherm **Commando's**.
 
-#### Swipes met twee vingers in SandFly verwerken {#gestures-two-finger-swipes}
+#### Swipes met twee vingers in Karsa verwerken {#gestures-two-finger-swipes}
 
-Met **Swipes met twee vingers in SandFly verwerken** uit, gaan swipes met twee vingers naar de app, die er mee scrolt, en tonen de vier swipes met twee vingers op het scherm **Gebaren** "niet aan te passen". Met dit aan voeren swipes met twee vingers de opdrachten uit die erop zijn toegewezen, en zijn de gebaren **Hoekgebaar met 2 vingers** beschikbaar. Op het vergrendelscherm en het startscherm stuurt het gebaar voor **Omhoog scrollen** in plaats daarvan een swipe omhoog, wat de telefoon ontgrendelt of de pincode, het patroon of het wachtwoord toont, of de lijst met apps opent. Deze instelling heeft Android 11 of hoger nodig.
+Met **Swipes met twee vingers in Karsa verwerken** uit, gaan swipes met twee vingers naar de app, die er mee scrolt, en tonen de vier swipes met twee vingers op het scherm **Gebaren** "niet aan te passen". Met dit aan voeren swipes met twee vingers de opdrachten uit die erop zijn toegewezen, en zijn de gebaren **Hoekgebaar met 2 vingers** beschikbaar. Op het vergrendelscherm en het startscherm stuurt het gebaar voor **Omhoog scrollen** in plaats daarvan een swipe omhoog, wat de telefoon ontgrendelt of de pincode, het patroon of het wachtwoord toont, of de lijst met apps opent. Deze instelling heeft Android 11 of hoger nodig.
 
 #### Tijdsinstellingen {#gestures-timing}
 
-- **Tijd tussen tikken met één vinger**: hoe lang SandFly wacht op een verdere tik voordat het besluit dat een gebaar met tikken met 1 vinger klaar is, van 0,1 tot 2 seconden. De standaardwaarde is 0,25 seconden. Een kortere tijd maakt dubbeltikken met 1 vinger sneller, maar een trage dubbeltik kan dan als twee tikken tellen. Met een langere tijd activeren twee tikken op een item binnen die tijd het item, en wachten hoektikken en tikken met meerdere vingers langer. Met een tijd langer dan 0,3 seconden focust een enkele tik het item onder de vinger 0,25 seconden nadat de vinger is opgetild, en een tweede tik binnen de tijd activeert dat item nog steeds. Tikken met twee of meer vingers laten altijd minstens 0,25 seconden tussen tikken toe.
+- **Tijd tussen tikken met één vinger**: hoe lang Karsa wacht op een verdere tik voordat het besluit dat een gebaar met tikken met 1 vinger klaar is, van 0,1 tot 2 seconden. De standaardwaarde is 0,25 seconden. Een kortere tijd maakt dubbeltikken met 1 vinger sneller, maar een trage dubbeltik kan dan als twee tikken tellen. Met een langere tijd activeren twee tikken op een item binnen die tijd het item, en wachten hoektikken en tikken met meerdere vingers langer. Met een tijd langer dan 0,3 seconden focust een enkele tik het item onder de vinger 0,25 seconden nadat de vinger is opgetild, en een tweede tik binnen de tijd activeert dat item nog steeds. Tikken met twee of meer vingers laten altijd minstens 0,25 seconden tussen tikken toe.
 - **Vasthoudtijd na een swipe**: hoe lang de vinger rust na een swipe voor een swipe en vasthouden-gebaar, van 0,1 tot 0,5 seconden. De standaardwaarde is 0,25 seconden. Zie [](#gestures-swipe-and-hold).
 - **Starttijd van gebaar**: hoe lang een swipe met 1 vinger kan duren om de eerste centimeter te bewegen voordat de aanraking verkennen via aanraking wordt, van 0,15 tot 2 seconden. De standaardwaarde is 0,15 seconden. Kies een langere tijd als trage swipes verkennen via aanraking starten.
 - **Tijd tussen swipes in twee halen**: hoe lang na een swipe de tweede swipe van een swipe in twee halen kan beginnen: **Uit**, 0,25, 0,5, 1, 1,5 of 2 seconden. De standaardwaarde is **Uit**, wat swipes in twee halen uitzet en de categorieën ervan verbergt. Zie [](#gestures-two-stroke).
 
-Deze instellingen hebben gebaarherkenning door SandFly nodig; zie [](#gestures-recognition). **Vasthoudtijd na een swipe**, **Starttijd van gebaar** en **Tijd tussen swipes in twee halen** staan niet op horloges.
+Deze instellingen hebben gebaarherkenning door Karsa nodig; zie [](#gestures-recognition). **Vasthoudtijd na een swipe**, **Starttijd van gebaar** en **Tijd tussen swipes in twee halen** staan niet op horloges.
 
 #### Veegbewegingen herkennen voor het loslaten {#gestures-swipes-before-lift}
 
 Met **Veegbewegingen herkennen voor het loslaten** aan, voert een swipe met 1 vinger zijn opdracht uit zodra de vinger 1 cm heeft bewogen, voordat je deze optilt. Heen-en-weer- en hoekgebaren beginnen als een enkele swipe, zodat deze instelling de categorieën **Heen en weer met 1 vinger**, **Hoekgebaar met 1 vinger**, **Swipes in drie delen** en **Hoekgebaar met 2 vingers** en de categorieën voor swipes in twee halen met heen-en-weer- en hoekswipes uitzet en verbergt. Een swipe wacht nog steeds op het optillen wanneer de swipe en vasthouden van zijn richting een opdracht heeft, of wanneer een randgebaar nog mogelijk is. Dit staat standaard uit.
 
-Met dit uit, wordt een swipe ook voor het optillen uitgevoerd wanneer geen gebaar dat in die richting begint een opdracht heeft: geen heen-en-weer- of hoekgebaar, geen swipe en vasthouden van beide, en geen swipe in drie delen. Met **SandFly-gebaren** hebben de heen-en-weergebaren opdrachten; met **VoiceOver-gebaren** heeft geen van deze gebaren een opdracht.
+Met dit uit, wordt een swipe ook voor het optillen uitgevoerd wanneer geen gebaar dat in die richting begint een opdracht heeft: geen heen-en-weer- of hoekgebaar, geen swipe en vasthouden van beide, en geen swipe in drie delen. Met **Karsa-gebaren** hebben de heen-en-weergebaren opdrachten; met **VoiceOver-gebaren** heeft geen van deze gebaren een opdracht.
 
 Elk gebarenprofiel kan deze instelling voor zichzelf aan of uit zetten; zie [](#gestures-profiles). Niet op horloges.
 
@@ -276,10 +276,10 @@ Het scherm van een profiel heeft ook **Naam wijzigen**, **Omhoog verplaatsen**, 
 Zo verander je het profiel in gebruik:
 
 - **Gebaren** > **Gebarenprofielen** > **Gebarenprofiel in gebruik**.
-- De leesinstelling **Gebarenprofiel** en het item **Gebarenprofiel** in het SandFly-menu, getoond zodra er een profiel bestaat.
+- De leesinstelling **Gebarenprofiel** en het item **Gebarenprofiel** in het Karsa-menu, getoond zodra er een profiel bestaat.
 - De opdrachten **Gebarenprofiel kiezen**, **Volgend gebarenprofiel** en **Vorig gebarenprofiel**, en **Gebarenprofiel gebruiken** voor elk profiel en **Standaard**. Je kunt deze toewijzen aan gebaren, ook gebaren in een profiel, en aan sneltoetsen.
 
-SandFly spreekt de naam van het profiel uit wanneer het verandert. Volgend en vorig gaan door **Standaard** en dan de profielen in de volgorde van het scherm **Gebarenprofielen**. Profielen veranderen vingerafdrukgebaren of sneltoetsen niet. Instellingenprofielen, die andere instellingen veranderen, worden beschreven in [](#profiles).
+Karsa spreekt de naam van het profiel uit wanneer het verandert. Volgend en vorig gaan door **Standaard** en dan de profielen in de volgorde van het scherm **Gebarenprofielen**. Profielen veranderen vingerafdrukgebaren of sneltoetsen niet. Instellingenprofielen, die andere instellingen veranderen, worden beschreven in [](#profiles).
 
 ### App-snelkoppelingen {#gestures-app-shortcuts}
 
@@ -295,11 +295,11 @@ De snelkoppeling wordt toegevoegd aan de lijst, waar je deze kunt hernoemen of v
 
 ### Gebaren oefenen {#gestures-practice}
 
-**Gebaren** > **Gebaren oefenen** opent een pagina waar je elk gebaar kunt proberen. SandFly zegt wat het gebaar doet in plaats van het uit te voeren. De opdracht **Gebaren oefenen** opent dezelfde pagina.
+**Gebaren** > **Gebaren oefenen** opent een pagina waar je elk gebaar kunt proberen. Karsa zegt wat het gebaar doet in plaats van het uit te voeren. De opdracht **Gebaren oefenen** opent dezelfde pagina.
 
 ### Gebarentrainer {#gestures-trainer}
 
-**Hulp en feedback** > **Gebarentrainer** meet gebaren af aan de limieten die SandFly met je instellingen gebruikt. Dit heeft Android 13 of hoger nodig, en staat niet op horloges of tv's.
+**Hulp en feedback** > **Gebarentrainer** meet gebaren af aan de limieten die Karsa met je instellingen gebruikt. Dit heeft Android 13 of hoger nodig, en staat niet op horloges of tv's.
 
 1. Kies een groep, zoals **Eén vinger**, **Randmenu's** of **Tikken op achterkant**.
 2. Lees de beschrijving van het gebaar, en kies **Starten**.

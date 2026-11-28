@@ -37,7 +37,7 @@ class ArrowKeyNavKeyHandler(private val context: Context, private val callbacks:
 
     /**
      * Whether a text field is being edited, so that single arrow keys go to it. A text field that
-     * SandFly focus moved to isn't, until it is activated or typed into.
+     * Karsa focus moved to isn't, until it is activated or typed into.
      */
     fun isEditingText(): Boolean
   }
@@ -110,7 +110,7 @@ class ArrowKeyNavKeyHandler(private val context: Context, private val callbacks:
       return false
     }
 
-    // Keymaps whose arrow keys move SandFly focus, such as NVDA's, don't have it.
+    // Keymaps whose arrow keys move Karsa focus, such as NVDA's, don't have it.
     if (!ArrowKeyNav.isAvailable(context)) {
       return false
     }

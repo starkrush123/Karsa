@@ -21,14 +21,14 @@
     <string name="command_replace_gesture"><xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g> keyrir „<xliff:g id="old_command" example="Read from top">%2$s</xliff:g>“. Nota hana frekar fyrir „<xliff:g id="new_command" example="Describe image">%3$s</xliff:g>“?</string>
     <string name="commands_category_activation">Virkjun</string>
     <string name="commands_category_media">Margmiðlun og hljóðstyrkur</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">Fletting</string>
     <string name="commands_category_speech">Tal</string>
     <string name="commands_category_tables">Töflur</string>
     <string name="commands_category_web">Vefur</string>
     <string name="item_list_current">Núverandi</string>
     <string name="item_list_not_in_reading_controls">Ekki í lesstýringum</string>
-    <string name="item_list_not_in_sandfly_menu">Ekki í SandFly-valmynd</string>
+    <string name="item_list_not_in_karsa_menu">Ekki í Karsa-valmynd</string>
     <string name="item_list_options">Valkostir</string>
     <string name="sounds_category_sounds">Hljóð</string>
     <string name="sounds_category_vibration">Titringur</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm">Eyða <xliff:g id="name" example="AI">%1$s</xliff:g> og öllu í henni?</string>
     <string name="menu_moved">Fært í <xliff:g id="place" example="AI">%1$s</xliff:g></string>
     <string name="menu_reset">Endurstilla á sjálfgefið</string>
-    <string name="menu_reset_confirm">Endurstilla SandFly-valmynd á sjálfgefin atriði og röð?</string>
+    <string name="menu_reset_confirm">Endurstilla Karsa-valmynd á sjálfgefin atriði og röð?</string>
     <string name="menu_assign">Bendingar og flýtilykill</string>
     <string name="shortcut_app_gestures_for_app">Bendingar fyrir þetta forrit</string>
     <string name="title_pref_shizuku_root_screen">Shizuku og rót</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">Gerðu bendinguna.</string>
     <string name="command_gesture_not_assignable">Ekki hægt að úthluta <xliff:g id="gesture" example="Pinch">%1$s</xliff:g></string>
     <string name="command_run">Keyra skipun</string>
-    <string name="command_add_to_sandfly_menu">Bæta við SandFly-valmynd</string>
-    <string name="command_remove_from_sandfly_menu">Fjarlægja úr SandFly-valmynd</string>
-    <string name="command_added_to_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> bætt við SandFly-valmynd</string>
-    <string name="command_removed_from_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> fjarlægt úr SandFly-valmynd</string>
+    <string name="command_add_to_karsa_menu">Bæta við Karsa-valmynd</string>
+    <string name="command_remove_from_karsa_menu">Fjarlægja úr Karsa-valmynd</string>
+    <string name="command_added_to_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> bætt við Karsa-valmynd</string>
+    <string name="command_removed_from_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> fjarlægt úr Karsa-valmynd</string>
     <string name="commands_search_hint">Leita í skipunum</string>
     <plurals name="commands_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> skipun</item>

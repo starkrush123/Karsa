@@ -29,7 +29,7 @@ import com.google.android.accessibility.talkback.keyboard.KeyComboManager;
 import com.google.android.accessibility.talkback.keyboard.KeyComboModel;
 import com.google.android.accessibility.talkback.keyboard.Keymap;
 import com.google.android.accessibility.talkback.keyboard.NewKeyComboModel;
-import com.google.android.accessibility.talkback.keyboard.SandFlyKey;
+import com.google.android.accessibility.talkback.keyboard.KarsaKey;
 import com.google.android.accessibility.utils.WindowUtils;
 import com.google.android.libraries.accessibility.utils.log.LogUtils;
 import com.google.common.collect.ImmutableSet;
@@ -81,9 +81,9 @@ public final class TutorialShortcuts {
     data.putBoolean(
         KEYMAP_AS_WRITTEN,
         model instanceof NewKeyComboModel newModel
-            && newModel.getKeymap() == Keymap.SANDFLY
+            && newModel.getKeymap() == Keymap.KARSA
             && newModel.getCustomKeymap() == null
-            && newModel.getSandFlyKey() == SandFlyKey.META);
+            && newModel.getKarsaKey() == KarsaKey.META);
     for (String key : model.getKeyComboMap().keySet()) {
       KeyCombo combo = model.getKeyComboForKey(key);
       data.putString(

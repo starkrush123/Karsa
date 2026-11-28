@@ -164,7 +164,7 @@
     <string name="script_builder_speech_find">Aizstājamais teksts</string>
     <string name="script_builder_speech_replace_with">Aizstāt ar</string>
     <string name="script_builder_speech_text">Teksts</string>
-    <string name="script_builder_speech_text_help">{text} ir tas, ko SandFly izrunātu.</string>
+    <string name="script_builder_speech_text_help">{text} ir tas, ko Karsa izrunātu.</string>
     <string name="script_builder_when_app_leave">Kad tiek aizvērta lietotne</string>
     <string name="script_builder_when_text_change">Kad mainās teksts</string>
     <string name="script_builder_when_content_change">Kad mainās ekrāns</string>
@@ -184,7 +184,7 @@
     <string name="script_builder_time">Laiks</string>
     <string name="script_builder_time_error">Ievadiet laiku, piemēram, 08:30</string>
     <string name="script_builder_command_defaults">Noklusējumi, kopīgojot</string>
-    <string name="script_builder_command_menu">SandFly izvēlnē</string>
+    <string name="script_builder_command_menu">Karsa izvēlnē</string>
     <string name="script_builder_command_control">Kā lasīšanas vadīkla</string>
     <string name="script_builder_command_gesture">Žests</string>
     <string name="script_builder_command_keys">Taustiņi</string>
@@ -223,7 +223,7 @@
         <item quantity="other">Līdz %1$d līmeņiem</item>
     </plurals>
     <string name="script_builder_change_speech">Mainīt runu</string>
-    <string name="script_builder_change_speech_summary">Noņemt, aizstāt vai pārkārtot to, ko SandFly saka par vienumu</string>
+    <string name="script_builder_change_speech_summary">Noņemt, aizstāt vai pārkārtot to, ko Karsa saka par vienumu</string>
     <string name="script_builder_edits">Labojumi</string>
     <string name="script_builder_add_edit">Pievienot labojumu</string>
     <string name="script_builder_edit_remove">Noņemt tekstu</string>
@@ -279,9 +279,9 @@
     <string name="script_builder_read_place">Vienums %1$s tajā</string>
     <string name="script_builder_read_text_before">Teksts pirms tās</string>
     <string name="script_builder_read_above">Ja tukšs, izmantot vienumu augstāk</string>
-    <string name="script_ai_build">Veidot skriptu ar SandFly Pro</string>
-    <string name="script_ai_change">Mainīt ar SandFly Pro</string>
-    <string name="script_ai_review">Uzrakstīja SandFly Pro</string>
+    <string name="script_ai_build">Veidot skriptu ar Karsa Pro</string>
+    <string name="script_ai_change">Mainīt ar Karsa Pro</string>
+    <string name="script_ai_review">Uzrakstīja Karsa Pro</string>
     <string name="script_ai_held">Nav atļauts, kamēr nav pieņemts: %1$s</string>
     <string name="script_ai_accept">Pieņemt</string>
     <string name="script_ai_ask_changes">Lūgt izmaiņas</string>

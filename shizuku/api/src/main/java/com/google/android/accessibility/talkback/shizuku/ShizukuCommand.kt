@@ -17,10 +17,10 @@
 package com.google.android.accessibility.talkback.shizuku
 
 /**
- * A command that SandFly runs as the shell user, through Shizuku.
+ * A command that Karsa runs as the shell user, through Shizuku.
  *
- * The service gets a command by its ordinal, and the SandFly add-on may run an older or newer
- * service than SandFly, so add new commands only at the end.
+ * The service gets a command by its ordinal, and the Karsa add-on may run an older or newer
+ * service than Karsa, so add new commands only at the end.
  */
 enum class ShizukuCommand {
   WIFI,

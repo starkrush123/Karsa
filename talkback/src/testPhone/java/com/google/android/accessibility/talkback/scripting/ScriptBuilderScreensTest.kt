@@ -295,7 +295,7 @@ class ScriptBuilderScreensTest {
   }
 
   @Test
-  fun scriptWrittenBySandFlyPro_isReviewedInTheBuilder() {
+  fun scriptWrittenByKarsaPro_isReviewedInTheBuilder() {
     val source = "local manifest = { name = 'Episodes', version = '1', permissions = { 'speech', 'network' }, rules = { { match = { id = 'row' }, label = 'Episode' } } }\n"
     val saved = ScriptAi.save(context, null, source)
     val scriptId = saved.id!!

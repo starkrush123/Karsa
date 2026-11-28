@@ -277,7 +277,7 @@ public class HintEventInterpreter implements AccessibilityEventListener, Interpr
       return;
     }
 
-    // A field can report the same cursor position many times a second, such as SandFly's report
+    // A field can report the same cursor position many times a second, such as Karsa's report
     // form. The hint and its sound are for reaching a misspelled word, once.
     SpellingSuggestion suggestion = suggestions.get(0);
     String typo = suggestion.start() + ":" + suggestion.end() + ":" + node.getText();

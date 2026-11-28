@@ -16,9 +16,9 @@
         android:layout_marginBottom="@dimen/tutorial_chooser_dialog_title_margin_bottom"/>
 
     <com.google.android.material.button.MaterialButton
-        android:id="@+id/sandfly_gestures_button"
+        android:id="@+id/karsa_gestures_button"
         style="@style/TutorialChooserButton"
-        android:text="@string/gesture_layout_sandfly" />
+        android:text="@string/gesture_layout_karsa" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/voiceover_gestures_button"

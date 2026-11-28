@@ -22,7 +22,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 /**
  * The gesture IDs of two-stroke swipes, such as {@link
  * GestureManifold#GESTURE_SWIPE_RIGHT_LIFT_SWIPE_UP}: two one-finger swipes with the finger lifted
- * between them. Only SandFly's own gesture detection, from Android 13, reports them, but their IDs
+ * between them. Only Karsa's own gesture detection, from Android 13, reports them, but their IDs
  * and names are used on every version.
  */
 public final class TwoStrokeSwipeIds {

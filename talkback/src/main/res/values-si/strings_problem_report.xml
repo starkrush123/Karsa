@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">ගැටලුව නැවත ඇති කිරීමේ පියවර</string>
     <string name="title_pref_problem_report_email">පිළිතුරු සඳහා විද්‍යුත් තැපෑල</string>
     <string name="title_pref_problem_report_device">උපාංග තොරතුරු ඇතුළත් කරන්න</string>
-    <string name="title_pref_problem_report_log">SandFly ලොගය ඇතුළත් කරන්න</string>
+    <string name="title_pref_problem_report_log">Karsa ලොගය ඇතුළත් කරන්න</string>
     <string name="summary_pref_problem_report_log">තිරයෙන් පෙළ අඩංගු විය හැක</string>
     <string name="title_pref_problem_report_send">යවන්න</string>
     <string name="summary_pref_problem_report_sending">යවමින්</string>

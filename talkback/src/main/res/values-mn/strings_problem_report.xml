@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">Дахин үүсгэх алхамууд</string>
     <string name="title_pref_problem_report_email">Хариу авах имэйл</string>
     <string name="title_pref_problem_report_device">Төхөөрөмжийн мэдээллийг оруулах</string>
-    <string name="title_pref_problem_report_log">SandFly-н бүртгэлийг оруулах</string>
+    <string name="title_pref_problem_report_log">Karsa-н бүртгэлийг оруулах</string>
     <string name="summary_pref_problem_report_log">Дэлгэцийн текст агуулж болно</string>
     <string name="title_pref_problem_report_send">Илгээх</string>
     <string name="summary_pref_problem_report_sending">Илгээж байна</string>

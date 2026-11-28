@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Tinjau akhir baris</string>
     <string name="keycombo_menu_review_click">Klik di kursor tinjauan</string>
     <string name="keycombo_menu_review_long_click">Klik lama di kursor tinjauan</string>
-    <string name="keycombo_menu_review_move_to_focus">Pindahkan kursor tinjauan ke fokus SandFly</string>
-    <string name="keycombo_menu_focus_review_cursor">Pindahkan fokus SandFly ke kursor tinjauan</string>
+    <string name="keycombo_menu_review_move_to_focus">Pindahkan kursor tinjauan ke fokus Karsa</string>
+    <string name="keycombo_menu_focus_review_cursor">Pindahkan fokus Karsa ke kursor tinjauan</string>
     <string name="keycombo_menu_review_cursor_on">Aktifkan kursor tinjauan</string>
     <string name="keycombo_menu_review_cursor_off">Nonaktifkan kursor tinjauan</string>
     <string name="keycombo_menu_recognize_screen_text">Kenali teks di layar</string>
@@ -46,13 +46,13 @@
     <string name="object_navigation_no_next">Tidak ada objek berikutnya</string>
     <string name="object_navigation_no_previous">Tidak ada objek sebelumnya</string>
     <string name="no_focusable_item">Tidak ada item yang dapat difokuskan</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">Teruskan tombol tanpa tombol SandFly ke aplikasi ini</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Teruskan tombol tanpa tombol Karsa ke aplikasi ini</string>
     <string name="pass_keys_to_app_on">Meneruskan tombol ke %1$s</string>
     <string name="pass_keys_to_app_off">Tidak meneruskan tombol ke %1$s</string>
     <plurals name="object_navigation_group">
         <item quantity="other">Grup, %d item</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">Aktifkan atau nonaktifkan input keyboard SandFly</string>
-    <string name="keyboard_input_off">Input keyboard SandFly nonaktif</string>
-    <string name="keyboard_input_on">Input keyboard SandFly aktif</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Aktifkan atau nonaktifkan input keyboard Karsa</string>
+    <string name="keyboard_input_off">Input keyboard Karsa nonaktif</string>
+    <string name="keyboard_input_on">Input keyboard Karsa aktif</string>
 </resources>

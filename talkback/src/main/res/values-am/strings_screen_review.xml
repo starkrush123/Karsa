@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">የመስመሩን መጨረሻ ገምግም</string>
     <string name="keycombo_menu_review_click">በግምገማ ጠቋሚው ላይ ጠቅ አድርግ</string>
     <string name="keycombo_menu_review_long_click">በግምገማ ጠቋሚው ላይ በረዥሙ ጠቅ አድርግ</string>
-    <string name="keycombo_menu_review_move_to_focus">የግምገማ ጠቋሚን ወደ SandFly ትኩረት አንቀሳቅስ</string>
-    <string name="keycombo_menu_focus_review_cursor">የSandFly ትኩረትን ወደ የግምገማ ጠቋሚ አንቀሳቅስ</string>
+    <string name="keycombo_menu_review_move_to_focus">የግምገማ ጠቋሚን ወደ Karsa ትኩረት አንቀሳቅስ</string>
+    <string name="keycombo_menu_focus_review_cursor">የKarsa ትኩረትን ወደ የግምገማ ጠቋሚ አንቀሳቅስ</string>
     <string name="keycombo_menu_review_cursor_on">የግምገማ ጠቋሚን አብራ</string>
     <string name="keycombo_menu_review_cursor_off">የግምገማ ጠቋሚን አጥፋ</string>
     <string name="keycombo_menu_recognize_screen_text">በማያ ገጽ ላይ ያለ ጽሑፍን ለይቶ ማወቅ</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">ቀጣይ ነገር የለም</string>
     <string name="object_navigation_no_previous">ቀዳሚ ነገር የለም</string>
     <string name="no_focusable_item">ትኩረት ሊደረግበት የሚችል ንጥል የለም</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">ያለ SandFly ቁልፍ የተጫኑ ቁልፎችን ወደዚህ መተግበሪያ አሳልፍ</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">ያለ Karsa ቁልፍ የተጫኑ ቁልፎችን ወደዚህ መተግበሪያ አሳልፍ</string>
     <string name="pass_keys_to_app_on">ቁልፎች ወደ %1$s እየተላለፉ ነው</string>
     <string name="pass_keys_to_app_off">ቁልፎች ወደ %1$s እየተላለፉ አይደለም</string>
     <plurals name="object_navigation_group">
         <item quantity="one">ቡድን፣ %d ንጥል</item>
         <item quantity="other">ቡድን፣ %d ንጥሎች</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">የSandFly ቁልፍ ሰሌዳ ግቤትን አብራ ወይም አጥፋ</string>
-    <string name="keyboard_input_off">የSandFly ቁልፍ ሰሌዳ ግቤት ጠፍቷል</string>
-    <string name="keyboard_input_on">የSandFly ቁልፍ ሰሌዳ ግቤት በርቷል</string>
+    <string name="keycombo_menu_toggle_keyboard_input">የKarsa ቁልፍ ሰሌዳ ግቤትን አብራ ወይም አጥፋ</string>
+    <string name="keyboard_input_off">የKarsa ቁልፍ ሰሌዳ ግቤት ጠፍቷል</string>
+    <string name="keyboard_input_on">የKarsa ቁልፍ ሰሌዳ ግቤት በርቷል</string>
 </resources>

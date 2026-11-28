@@ -42,10 +42,8 @@ class TapUpToTouchExplore extends GestureMatcher {
   private float baseX;
   private float baseY;
   private long firstDownTime;
-  // This is the calculated movement threshold used track if the user is still
-  // moving their finger.
+  private float pixelsPerCm;
   private float gestureDetectionThresholdPixels;
-  // Time threshold in millisecond to determine if an interaction is a gesture or not.
   private int maxStartThreshold;
 
   TapUpToTouchExplore(
@@ -67,9 +65,8 @@ class TapUpToTouchExplore extends GestureMatcher {
     float gestureConfirmDistanceCm =
         context.getResources().getFloat(R.dimen.config_gesture_confirm_distance_cm);
     DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
-    gestureDetectionThresholdPixels =
-        TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_MM, MM_PER_CM, displayMetrics)
-            * gestureConfirmDistanceCm;
+    pixelsPerCm = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_MM, MM_PER_CM, displayMetrics);
+    gestureDetectionThresholdPixels = pixelsPerCm * GestureConfiguration.getSwipeDistanceCm();
     int maxTimeToStartSwipeMsPerCm =
         context.getResources().getInteger(R.integer.config_max_time_to_start_swipe_ms_per_cm);
     maxStartThreshold = (int) (maxTimeToStartSwipeMsPerCm * gestureConfirmDistanceCm);
@@ -88,6 +85,7 @@ class TapUpToTouchExplore extends GestureMatcher {
     baseX = event.getX();
     baseY = event.getY();
     firstDownTime = event.getEventTime();
+    gestureDetectionThresholdPixels = pixelsPerCm * GestureConfiguration.getSwipeDistanceCm();
   }
 
   @Override

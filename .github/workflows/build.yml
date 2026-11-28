@@ -97,12 +97,12 @@ jobs:
       - name: Check the release version
         if: startsWith(github.ref, 'refs/tags/v')
         run: |
-          version=$(sed -n 's/^ *sandflyVersion = "\(.*\)"/\1/p' version.gradle)
+          version=$(sed -n 's/^ *karsaVersion = "\(.*\)"/\1/p' version.gradle)
           if [ "v$version" != "$GITHUB_REF_NAME" ]; then
             echo "The tag is $GITHUB_REF_NAME, but version.gradle says $version." >&2
             exit 1
           fi
-          echo "GRADLE_RELEASE_FLAG=-Psandfly.release=true" >> "$GITHUB_ENV"
+          echo "GRADLE_RELEASE_FLAG=-Pkarsa.release=true" >> "$GITHUB_ENV"
 
       # AGP downloads the SDK platform and NDK it needs if the runner lacks them.
       - name: Run ${{ matrix.tasks }}

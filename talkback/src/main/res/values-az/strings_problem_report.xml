@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">Problemi təkrarlamaq üçün addımlar</string>
     <string name="title_pref_problem_report_email">Cavablar üçün e-poçt</string>
     <string name="title_pref_problem_report_device">Cihaz məlumatlarını daxil et</string>
-    <string name="title_pref_problem_report_log">SandFly jurnalını daxil et</string>
+    <string name="title_pref_problem_report_log">Karsa jurnalını daxil et</string>
     <string name="summary_pref_problem_report_log">Ekrandakı mətni ehtiva edə bilər</string>
     <string name="title_pref_problem_report_send">Göndər</string>
     <string name="summary_pref_problem_report_sending">Göndərilir</string>

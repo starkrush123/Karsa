@@ -68,7 +68,7 @@ object OpenAppActions {
     val found =
       packageManager
         .queryIntentActivities(homeScreenIntent(), /* flags= */ 0)
-        // SandFly has a launcher icon of its own, which opens its settings; leave it out of the list.
+        // Karsa has a launcher icon of its own, which opens its settings; leave it out of the list.
         .filterNot { it.activityInfo.packageName == context.packageName }
     return synchronized(labels) {
         val apps =

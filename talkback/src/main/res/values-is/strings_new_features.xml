@@ -6,7 +6,7 @@
     <string name="new_features_0_8_0_commands_title">Skipanir og stillingar</string>
     <string name="new_features_0_8_0_speech_title">Hljóð, tal og greining</string>
     <string name="new_features_0_8_0_gesture_trainer_heading">Bendingaþjálfi</string>
-    <string name="new_features_0_8_0_gesture_trainer">Bendingaþjálfinn mælir bendingarnar þínar miðað við mörkin sem SandFly notar og nefnir stillingarnar sem þarf að breyta. Farðu í Stillingar, Hjálp og ábendingar, Bendingaþjálfi, veldu hóp og gerðu hverja bendingu 3 sinnum. Krefst Android 13 eða nýrri útgáfu.</string>
+    <string name="new_features_0_8_0_gesture_trainer">Bendingaþjálfinn mælir bendingarnar þínar miðað við mörkin sem Karsa notar og nefnir stillingarnar sem þarf að breyta. Farðu í Stillingar, Hjálp og ábendingar, Bendingaþjálfi, veldu hóp og gerðu hverja bendingu 3 sinnum. Krefst Android 13 eða nýrri útgáfu.</string>
     <string name="new_features_0_8_0_taps_heading">Ýta þrisvar og Ýta fjórum sinnum</string>
     <string name="new_features_0_8_0_taps">Ýtt með einum fingri hvar sem er á skjáinn. Farðu í Stillingar, Bendingar, 1 fingur. Engin skipun er tengd þeim sjálfgefið og þær krefjast Android 13 eða nýrri útgáfu.</string>
     <string name="new_features_0_8_0_hold_touch_heading">Halda snertingu á atriði í fókus</string>
@@ -14,15 +14,15 @@
     <string name="new_features_0_8_0_blackberry_heading">BlackBerry-hamur</string>
     <string name="new_features_0_8_0_blackberry">Bendingar, lyklar og hljóð svipuð þeim í BlackBerry 10 Screen Reader. Farðu í Stillingar, Stillingasnið, BlackBerry-hamur, eða notaðu skipunina „Kveikja eða slökkva á BlackBerry-ham“.</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">Lyklaborðsæfing</string>
-    <string name="new_features_0_8_0_keyboard_practice">SandFly les upp hvern lykil sem þú ýtir á og skipunina sem hann keyrir, án þess að keyra hana. Farðu í Stillingar, Hjálp og ábendingar, Lyklaborðsæfing, eða ýttu á SandFly-lykill + K í VoiceOver-lyklaskipan. Ýttu aftur á lyklana, Til baka eða Esc til að hætta.</string>
+    <string name="new_features_0_8_0_keyboard_practice">Karsa les upp hvern lykil sem þú ýtir á og skipunina sem hann keyrir, án þess að keyra hana. Farðu í Stillingar, Hjálp og ábendingar, Lyklaborðsæfing, eða ýttu á Karsa-lykill + K í VoiceOver-lyklaskipan. Ýttu aftur á lyklana, Til baka eða Esc til að hætta.</string>
     <string name="new_features_0_8_0_suggestions_heading">Sjálfvirk leiðrétting og Orðatillögur</string>
-    <string name="new_features_0_8_0_suggestions">SandFly-lyklaborðið getur leiðrétt rangt stafsett orð og birt tillögur að orðinu sem þú skrifar. Örvar upp og niður fara á milli tillagnanna og Enter slær inn eina þeirra. Farðu í Stillingar, Innsláttur, Vélbúnaðarlyklaborð. Slökkt er á hvoru tveggja sjálfgefið.</string>
+    <string name="new_features_0_8_0_suggestions">Karsa-lyklaborðið getur leiðrétt rangt stafsett orð og birt tillögur að orðinu sem þú skrifar. Örvar upp og niður fara á milli tillagnanna og Enter slær inn eina þeirra. Farðu í Stillingar, Innsláttur, Vélbúnaðarlyklaborð. Slökkt er á hvoru tveggja sjálfgefið.</string>
     <string name="new_features_0_8_0_password_heading">Lesa upp stafi aðgangsorða</string>
-    <string name="new_features_0_8_0_password">Með SandFly-lyklaborðinu les SandFly upp stafina sem eru slegnir inn í aðgangsorðsreit. Farðu í Stillingar, Innsláttur, Vélbúnaðarlyklaborð, Lesa upp stafi aðgangsorða. Stafa aðgangsorðsreitinn, í Stillingar, Skipanir, Texta breytt, stafar reitinn.</string>
+    <string name="new_features_0_8_0_password">Með Karsa-lyklaborðinu les Karsa upp stafina sem eru slegnir inn í aðgangsorðsreit. Farðu í Stillingar, Innsláttur, Vélbúnaðarlyklaborð, Lesa upp stafi aðgangsorða. Stafa aðgangsorðsreitinn, í Stillingar, Skipanir, Texta breytt, stafar reitinn.</string>
     <string name="new_features_0_8_0_send_key_heading">Sendingarlykill</string>
     <string name="new_features_0_8_0_send_key">Á lyklaborðssíma ýtir sendingarlykillinn á Senda-hnappinn í skilaboðaforritum.</string>
     <string name="new_features_0_8_0_browse_mode_heading">Flýtileit og flettihamur</string>
-    <string name="new_features_0_8_0_browse_mode">Í flettiham færir flýtileitarlykillinn ásamt bókstaf á næsta atriði sem byrjar á þeim staf. Farðu í Stillingar, Flýtilyklar, Flýtileit. Einslykla lyklaskipan fyrir lyklaborðssíma er með flettiham: ýttu tvisvar á SandFly-lykilinn.</string>
+    <string name="new_features_0_8_0_browse_mode">Í flettiham færir flýtileitarlykillinn ásamt bókstaf á næsta atriði sem byrjar á þeim staf. Farðu í Stillingar, Flýtilyklar, Flýtileit. Einslykla lyklaskipan fyrir lyklaborðssíma er með flettiham: ýttu tvisvar á Karsa-lykilinn.</string>
     <string name="new_features_0_8_0_braille_heading">Blindraletur</string>
     <string name="new_features_0_8_0_braille">Nýjar blindraleturstöflur: Indónesíska og Unicode-blindraletur. Farðu í Stillingar, Blindraletur, Blindraleturslyklaborð, Tungumál, Bæta tungumáli við. Halda lyklaborðinu opnu eftir sendingu og Fara aftur í fyrra lyklaborð eru í Stillingar, Blindraletur, Blindraleturslyklaborð.</string>
     <string name="new_features_0_8_0_voice_editing_heading">Hefja breytingar með rödd</string>
@@ -38,7 +38,7 @@
     <string name="new_features_0_8_0_tiles_heading">Forritsreitir og Kerfisreitir</string>
     <string name="new_features_0_8_0_tiles">Skipanaflokkar sem virkja reiti í flýtistillingum. Farðu í Stillingar, Skipanir.</string>
     <string name="new_features_0_8_0_search_commands_heading">Leita í skipunum</string>
-    <string name="new_features_0_8_0_search_commands">Leitarreiturinn efst í Stillingar, Skipanir sýnir skipanirnar sem passa við orðin sem þú skrifar. Á skjá hverrar skipunar eru Framkvæma bendingu, Keyra skipun og Bæta við SandFly-valmynd.</string>
+    <string name="new_features_0_8_0_search_commands">Leitarreiturinn efst í Stillingar, Skipanir sýnir skipanirnar sem passa við orðin sem þú skrifar. Á skjá hverrar skipunar eru Framkvæma bendingu, Keyra skipun og Bæta við Karsa-valmynd.</string>
     <string name="new_features_0_8_0_help_heading">Hjálp</string>
     <string name="new_features_0_8_0_help">Hjálp, á forritastikunni á stillingaskjám, opnar þann hluta notendahandbókarinnar sem fjallar um skjáinn.</string>
     <string name="new_features_0_8_0_script_code_heading">Kóði skrifta</string>

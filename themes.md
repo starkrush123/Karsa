@@ -1,18 +1,18 @@
 # Sound themes
 
-A sound theme is a set of sounds and vibrations that replace SandFly's own, with its own settings
-for control sounds and 3D audio. Install as many as you like and switch between them. SandFly's
-own sounds are the **SandFly** theme, which is always there.
+A sound theme is a set of sounds and vibrations that replace Karsa's own, with its own settings
+for control sounds and 3D audio. Install as many as you like and switch between them. Karsa's
+own sounds are the **Karsa** theme, which is always there.
 
-Sound themes are in SandFly settings, under **Sound and vibration** > **Sound themes**.
+Sound themes are in Karsa settings, under **Sound and vibration** > **Sound themes**.
 
 ## Installing a theme
 
 A theme comes as a theme file, which is a ZIP file. There are several ways to install one:
 
-*   **Open it with SandFly.** Open a theme file from your file manager or your browser's
+*   **Open it with Karsa.** Open a theme file from your file manager or your browser's
     downloads, and choose **Install sound theme**.
-*   **Share it with SandFly.** Share a theme file, or a link to one, from another app, and choose
+*   **Share it with Karsa.** Share a theme file, or a link to one, from another app, and choose
     **Install sound theme**. Sharing a page from your browser works too, as long as it is a link
     to a theme file or to a GitHub repository with a theme in it.
 *   **From a file.** In **Sound themes**, under **Install a theme**, choose **From a file**.
@@ -22,11 +22,11 @@ A theme comes as a theme file, which is a ZIP file. There are several ways to in
 *   **From a source.** In **Sound themes**, under **Install a theme**, choose **From a source**,
     and add the address of a repository, or of a branch or folder in one, on GitHub, GitLab,
     Codeberg, Gitea or Bitbucket. Its theme files are listed, and choosing one installs it.
-    The list starts with SandFly's own themes,
-    [aaron-gh/sandfly-themes](https://github.com/aaron-gh/sandfly-themes), until it is removed.
+    The list starts with Karsa's own themes,
+    [aaron-gh/karsa-themes](https://github.com/starkrush123/karsa-themes), until it is removed.
     **Remove source** removes a source from the list; themes installed from it stay installed.
 
-Before installing, SandFly says who made the theme, what it has, and anything in it that it could
+Before installing, Karsa says who made the theme, what it has, and anything in it that it could
 not use. Choose **Install and use** to switch to it at once, or **Install** to keep using the theme
 you have. Installing a theme with the same name as one you have replaces it.
 
@@ -40,25 +40,25 @@ Under **Settings of** the theme in use:
 *   **Control sounds and vibrations** gives each kind of control, such as buttons, checkboxes
     and edit fields, its own sound and its own vibration, in place of the focus sound and
     vibration, as the [Unspoken](https://github.com/ahicks92/Unspoken) add-on does for NVDA with
-    sounds. SandFly has a control sound and vibration of its own for each, which the theme can
-    replace. When a control's sound or vibration plays, SandFly leaves out saying what kind of
+    sounds. Karsa has a control sound and vibration of its own for each, which the theme can
+    replace. When a control's sound or vibration plays, Karsa leaves out saying what kind of
     control it is. A control's vibration plays even with **Sound feedback** off, so you can learn
     the kinds of control by touch alone. A kind of control whose sound the theme sets to no sound
-    plays the focus sound with its own vibration, and SandFly says what kind of control it is.
+    plays the focus sound with its own vibration, and Karsa says what kind of control it is.
 *   **3D audio** sets when control sounds play in 3D: with headphones, always, never, or with headphones and centred otherwise.
 *   **Still say the kind of control** says the kind of control, such as "button", after its
-    sound. It is on by default for SandFly's theme and off for others.
+    sound. It is on by default for Karsa's theme and off for others.
 *   **Sounds** lists every sound, where you can replace any of them with a sound file of your own,
-    preview it, or go back to SandFly's sound.
+    preview it, or go back to Karsa's sound.
 
 Each theme remembers its own **Control sounds and vibrations**, **3D audio** and **Still say the
 kind of control** settings, so switching themes switches them too. A theme starts with the
 settings in its `theme.json`.
 
-To replace a few sounds without installing anything, use **Sounds** with the SandFly theme in use.
+To replace a few sounds without installing anything, use **Sounds** with the Karsa theme in use.
 To share your sounds, select the theme and choose **Save as a theme file**.
 
-## Creating a theme in SandFly
+## Creating a theme in Karsa
 
 Choose **Create new theme** above the installed themes. Enter a **Name**, and optionally a
 **Description**, **Author**, and **Website**, then choose **OK**. **Cancel** leaves your themes
@@ -74,7 +74,7 @@ setting untouched, it is enabled automatically when the saved theme contains con
 
 A theme file is a ZIP file with a `theme.json` and the sound files, all in the same folder. Name
 each sound after the sound it replaces, such as `focus.wav`. A theme only needs the sounds it
-changes. Every other sound stays SandFly's own.
+changes. Every other sound stays Karsa's own.
 
     my-theme.zip
         theme.json
@@ -89,7 +89,7 @@ its link installs it.
 
 Files called `LICENSE`, `LICENCE`, `COPYING`, `README`, `NOTICE`, `AUTHORS` or `CREDITS`, with
 `.txt`, `.md` or no extension, are kept with the theme, and saved with it when someone shares it
-again. Put the license of your sounds there. SandFly leaves out any other files.
+again. Put the license of your sounds there. Karsa leaves out any other files.
 
 The circle menu has eight sounds, `radial_menu_1` to `radial_menu_8`. A file called `radial_menu` replaces all eight. A file called after one of
 them, such as `radial_menu_3.ogg`, replaces that one, and comes before `radial_menu`.
@@ -126,7 +126,7 @@ Every field is optional.
 
 | Field | What it is |
 | --- | --- |
-| `format` | The version of this format, 1. A theme for a newer SandFly still installs, with a warning. |
+| `format` | The version of this format, 1. A theme for a newer Karsa still installs, with a warning. |
 | `name` | The theme's name. Without one, the theme is named after its file. A theme with the same name as an installed one replaces it. |
 | `author` | Who made it. |
 | `description` | A sentence or two about it. |
@@ -142,7 +142,7 @@ Every field is optional.
 
 Name each sound file after one of these, with the extension of its format. WAV, OGG, MP3, FLAC,
 M4A, AAC and Opus all work, up to 5 MB each and 50 MB for the whole theme. A file Android can't
-play is left out when the theme is installed, and SandFly says so.
+play is left out when the theme is installed, and Karsa says so.
 
 | Name | Plays for |
 | --- | --- |
@@ -165,7 +165,7 @@ play is left out when the theme is installed, and SandFly says so.
 | `insertion_point_moved` | Moving by character, word, line or paragraph moves the cursor in a text field being edited |
 | `column_wrap` | Swiping forward to an item on a row below |
 | `column_wrap_back` | Swiping back to an item on a row above |
-| `agentic_interaction_start` | The SandFly Pro agent starts a task |
+| `agentic_interaction_start` | The Karsa Pro agent starts a task |
 | `agentic_interaction_complete` | The agent finishes a task |
 | `agentic_interaction_ask` | The agent asks a question or asks to confirm an action |
 | `agentic_interaction_sensitive_stop` | The safety check stops an action of the agent |
@@ -184,7 +184,7 @@ play is left out when the theme is installed, and SandFly says so.
 | `browse_mode_off_v4_2` | Browse mode off |
 | `keyboard_opened` | An on-screen keyboard opens |
 | `keyboard_closed` | An on-screen keyboard closes |
-| `sandfly_notification` | SandFly posts a notification on a notification channel without a sound |
+| `karsa_notification` | Karsa posts a notification on a notification channel without a sound |
 | `full_charge` | The battery is fully charged, with Announce full charge on |
 | `radial_menu` | Circle menu (all eight notes play this one sound) |
 | `display_connected` | Braille display connected |
@@ -221,16 +221,16 @@ A theme can also set any sound to `"none"` in `theme.json` to silence it:
 }
 ```
 
-This is useful for themes modeled after other screen readers, such as iOS VoiceOver, which play fewer sounds. In SandFly under **Sounds**, you can also select **No sound** (or use the accessibility action **Set to no sound**) for any sound event.
+This is useful for themes modeled after other screen readers, such as iOS VoiceOver, which play fewer sounds. In Karsa under **Sounds**, you can also select **No sound** (or use the accessibility action **Set to no sound**) for any sound event.
 
 The braille keyboard sounds play only with **Typing sounds** on in the braille keyboard's
 settings.
 
 `volume_change` plays at the volume of the stream that changed, such as media or ring, and not at
-the **Sound feedback volume**. A step while it plays starts it again. Without it, SandFly plays a
+the **Sound feedback volume**. A step while it plays starts it again. Without it, Karsa plays a
 generated tone. It has no vibration.
 
-The names are also shown in SandFly: in **Sounds**, selecting a sound shows its name after its
+The names are also shown in Karsa: in **Sounds**, selecting a sound shows its name after its
 title, such as "Click (tick)".
 
 Tips:
@@ -240,24 +240,24 @@ Tips:
 *   Control sounds, and the focus and list sounds while control sounds are on, come from where the
     item is on the screen. They are mixed down to mono for that, so make them mono to hear them as
     you made them.
-*   Leave some headroom. SandFly plays sounds at the volume of its **Sound feedback volume**
+*   Leave some headroom. Karsa plays sounds at the volume of its **Sound feedback volume**
     setting, which can't make a quiet sound louder than it is.
 
 ### Vibrations
 
-A theme can replace every vibration SandFly plays, and define each pattern itself. A vibration
-the theme leaves out keeps SandFly's.
+A theme can replace every vibration Karsa plays, and define each pattern itself. A vibration
+the theme leaves out keeps Karsa's.
 
 Each sound has a vibration, which plays with it even when sound feedback is off. A theme gives a
 sound its own vibration by the name of the sound, as in the table above. It then replaces that
-vibration everywhere it plays: with the sound, and wherever SandFly plays the same vibration
+vibration everywhere it plays: with the sound, and wherever Karsa plays the same vibration
 without the sound, such as the click vibration of the circle menu and the focus vibration of
 selection. `radial_menu` replaces the vibrations of all eight circle menu notes. `control_link`
 plays the vibration of `hyperlink`, but a theme can give it one of its own. `column_wrap` and
 `column_wrap_back` play with the focus sound, and their vibrations play in place of the focus
 vibration.
 
-`actions_available` has no vibration of SandFly's own; a theme can give it one. It plays for an
+`actions_available` has no vibration of Karsa's own; a theme can give it one. It plays for an
 item with custom actions of its app, which have a label and an ID
 that isn't one of Android's, such as Reply and Forward on a chat message. Android's actions, such as
 click, long click, scroll, expand and dismiss, don't count, and neither do keys of on-screen
@@ -265,7 +265,7 @@ keyboards. **Sound and vibration** > **Actions available sound** turns it **Off*
 item gets focus**, after the focus sound, with its vibration in place of the focus vibration, or
 **After the item is spoken**.
 
-`emoji` has no vibration of SandFly's own either; a theme can give it one. It plays after each
+`emoji` has no vibration of Karsa's own either; a theme can give it one. It plays after each
 emoji, or after emoji next to each other, while **Verbosity** > **After emoji names** is **Play a
 sound**.
 
@@ -290,7 +290,7 @@ touch's vibration setting on.
 #### Control vibrations
 
 A theme can give each kind of control its own vibration, by the names of the control sounds, such
-as `control_button`, so that people can tell what a control is by touch alone. SandFly has none
+as `control_button`, so that people can tell what a control is by touch alone. Karsa has none
 of its own. A control vibration:
 
 *   plays in place of the focus vibration, with **Control sounds and vibrations** on;
@@ -341,7 +341,7 @@ instead, and many phones lack `thud` and `spin`, so `click`, `tick`, `quick_rise
 `quick_fall` are the safest.
 
 Times can be up to 5000 ms, and each form up to 64 steps. A vibration that is not well formed is
-left out when the theme is installed, and SandFly says why.
+left out when the theme is installed, and Karsa says why.
 
 The **Vibrations** switches in **Individual sounds and vibrations** turn off a theme's vibrations
 too: the switch of the vibration a theme's vibration replaces turns it off, and plays the theme's
@@ -350,9 +350,9 @@ vibration when you preview it.
 ### Sharing a theme
 
 *   Put the theme in a GitHub repository, with `theme.json` and the sounds at the top, and share
-    the repository's link. Anyone can paste it into **From a link**, or share it to SandFly from
+    the repository's link. Anyone can paste it into **From a link**, or share it to Karsa from
     their browser.
-*   Or share the theme file itself, for anyone to open with SandFly.
+*   Or share the theme file itself, for anyone to open with Karsa.
 *   To make a theme file from sounds on your phone, choose them in **Sounds** and use **Save as a
     theme file**. Its `theme.json` has the theme's settings.
 

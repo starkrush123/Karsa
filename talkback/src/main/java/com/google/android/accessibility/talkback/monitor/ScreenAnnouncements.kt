@@ -20,7 +20,7 @@ import android.content.SharedPreferences
 import com.google.android.accessibility.talkback.status.StatusItem
 
 /**
- * The three times SandFly can read status items: when the screen turns off, when it turns on, and
+ * The three times Karsa can read status items: when the screen turns off, when it turns on, and
  * when the phone is unlocked. Each has the same items, with keys that start with [prefix].
  */
 enum class ScreenEvent(val prefix: String) {
@@ -29,7 +29,7 @@ enum class ScreenEvent(val prefix: String) {
   UNLOCK("pref_unlock_"),
 }
 
-/** An item that SandFly can read at a [ScreenEvent], in the order they are read. */
+/** An item that Karsa can read at a [ScreenEvent], in the order they are read. */
 enum class ScreenReadoutItem(val status: StatusItem?) {
   TIME(null),
   NOTIFICATION_COUNT(null),
@@ -42,9 +42,9 @@ enum class ScreenReadoutItem(val status: StatusItem?) {
 }
 
 /**
- * What SandFly says when the screen turns off or on and when the phone is unlocked. Each event can
+ * What Karsa says when the screen turns off or on and when the phone is unlocked. Each event can
  * read the same items, chosen separately. The time when the screen turns on keeps its own older
- * setting, which the SandFly menu and gestures also change. The keys are also in
+ * setting, which the Karsa menu and gestures also change. The keys are also in
  * res/xml/screen_announcement_preferences.xml.
  */
 object ScreenAnnouncementSettings {
@@ -140,7 +140,7 @@ object ScreenAnnouncementSettings {
     ScreenEvent.entries.map { notificationCountKey(it) }.toSet()
 
   /**
-   * Each switch's default, which is what SandFly said before these settings existed, except the
+   * Each switch's default, which is what Karsa said before these settings existed, except the
    * number of notifications when the screen turns on, which is on. The screen-on time has its own
    * default in the resources.
    */

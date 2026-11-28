@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Mag-tap <xliff:g id="taps">%1$s</xliff:g> gamit ang <xliff:g id="fingers">%2$s</xliff:g>. Ilapat nang sabay ang mga daliri at iangat nang sabay, nang mabilis, nang hindi nag-i-slide.</string>
     <string name="gesture_trainer_how_taps_quick">Panatilihing mabilis at nasa parehong lugar ang mga tap: dapat dumating ang susunod na tap sa loob ng <xliff:g id="gap">%1$d</xliff:g> ms mula sa nauna.</string>
     <string name="gesture_trainer_how_hold">Ilapat nang sabay ang <xliff:g id="fingers">%1$s</xliff:g> sa screen at panatilihing hindi gumagalaw, nang hindi nag-i-slide, nang hindi bababa sa <xliff:g id="hold">%2$d</xliff:g> ms.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Kapag walang ibang command na nakatalaga, ino-off ng galaw na ito ang SandFly. Sa tagasanay, wala itong pinapatakbo.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Kapag walang ibang command na nakatalaga, ino-off ng galaw na ito ang Karsa. Sa tagasanay, wala itong pinapatakbo.</string>
     <string name="gesture_trainer_how_taps_hold">Mag-tap <xliff:g id="taps">%1$s</xliff:g> gamit ang <xliff:g id="fingers">%2$s</xliff:g>, at sa huling tap ay iwan ang mga daliri sa screen, nang hindi gumagalaw, nang hindi bababa sa <xliff:g id="hold">%3$d</xliff:g> ms.</string>
     <string name="gesture_trainer_how_three_finger_hand">Gamitin ang hinlalaki, hintuturo at hinlalato.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Ilagay nang magkatabi ang hintuturo at hinlalato, at ang hinlalaki at palasingsingan nang ilang sentimetro ang layo sa magkabilang gilid. Pagkatapos ay pagdikitin ang apat na dulo ng daliri sa iisang punto.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Mahina ang mga pag-alog. Natutukoy ng mas mataas na <xliff:g id="setting">%1$s</xliff:g> ang mas mahihinang pag-alog, at maaaring matukoy ang pagdadala ng telepono bilang pag-alog.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Huli nang nagsisimula ang ikalawang swipe. Pinapayagan ng mas mahabang <xliff:g id="setting">%1$s</xliff:g> ang mas huling ikalawang swipe, at mas matagal namang naghihintay ang isang swipe bago ito tumakbo.</string>
     <string name="gesture_trainer_scrub_two_finger_on">Naka-on ang <xliff:g id="setting">%1$s</xliff:g>.</string>
-    <string name="gesture_trainer_scrub_two_finger_off">Naka-off ang <xliff:g id="setting">%1$s</xliff:g>: nag-i-scroll ng app ang mga pag-swipe gamit ang 2 daliri, at kadalasang nag-i-scroll din ang scrub. Kapag naka-on ang setting, nagpapatakbo ng mga command ng SandFly ang mga pag-swipe gamit ang 2 daliri sa halip na mag-scroll.</string>
+    <string name="gesture_trainer_scrub_two_finger_off">Naka-off ang <xliff:g id="setting">%1$s</xliff:g>: nag-i-scroll ng app ang mga pag-swipe gamit ang 2 daliri, at kadalasang nag-i-scroll din ang scrub. Kapag naka-on ang setting, nagpapatakbo ng mga command ng Karsa ang mga pag-swipe gamit ang 2 daliri sa halip na mag-scroll.</string>
     <string name="gesture_trainer_measure_first_stroke">unang swipe <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">ikalawang swipe <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">buong galaw <xliff:g id="ms">%1$d</xliff:g> ms</string>

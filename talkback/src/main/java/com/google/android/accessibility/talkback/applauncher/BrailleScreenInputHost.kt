@@ -15,7 +15,7 @@
  */
 package com.google.android.accessibility.talkback.applauncher
 
-/** What braille commands reach in SandFly. */
+/** What braille commands reach in Karsa. */
 interface BrailleScreenInputHost {
   /** Runs the command saved as [value], as a gesture assigned to it would. */
   fun runCommand(value: String)

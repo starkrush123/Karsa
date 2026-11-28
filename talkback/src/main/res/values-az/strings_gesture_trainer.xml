@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> toxunun. Barmaqları birlikdə qoyun və birlikdə, tez, sürüşdürmədən qaldırın.</string>
     <string name="gesture_trainer_how_taps_quick">Toxunuşları sürətli və eyni yerdə edin: növbəti toxunuş əvvəlkindən sonra <xliff:g id="gap">%1$d</xliff:g> ms ərzində olmalıdır.</string>
     <string name="gesture_trainer_how_hold">Ekrana <xliff:g id="fingers">%1$s</xliff:g> birlikdə toxunun və onları sürüşdürmədən ən azı <xliff:g id="hold">%2$d</xliff:g> ms hərəkətsiz saxlayın.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Başqa əmr təyin edilməyibsə, bu jest SandFly-ı deaktiv edir. Trenajorda heç nə icra etmir.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Başqa əmr təyin edilməyibsə, bu jest Karsa-ı deaktiv edir. Trenajorda heç nə icra etmir.</string>
     <string name="gesture_trainer_how_taps_hold"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> toxunun və son toxunuşda barmaqları ekranda ən azı <xliff:g id="hold">%3$d</xliff:g> ms hərəkətsiz saxlayın.</string>
     <string name="gesture_trainer_how_three_finger_hand">Baş barmaq, şəhadət barmağı və orta barmaqdan istifadə edin.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Şəhadət və orta barmağı yan-yana, baş barmaq və adsız barmağı isə hər iki tərəfdə bir neçə santimetr aralı qoyun. Sonra dörd barmaq ucunu bir nöqtəyə yığın.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Silkələmələr yüngüldür. Daha yüksək <xliff:g id="setting">%1$s</xliff:g> daha yüngül silkələmələri aşkarlayır və telefonu daşımağı da silkələmə kimi aşkarlaya bilər.</string>
     <string name="gesture_trainer_advice_two_stroke_time">İkinci sürüşdürmə gec başlayır. Daha uzun <xliff:g id="setting">%1$s</xliff:g> ikinci sürüşdürmənin daha gec başlamasına imkan verir, bu zaman tək sürüşdürmə icra olunmazdan əvvəl daha uzun gözləyir.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> aktivdir.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> deaktivdir: iki barmaqla sürüşdürmələr tətbiqi sürüşdürür və silmə də əsasən sürüşdürür. Ayar aktiv olduqda iki barmaqla sürüşdürmələr sürüşdürmək əvəzinə SandFly əmrlərini icra edir.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> deaktivdir: iki barmaqla sürüşdürmələr tətbiqi sürüşdürür və silmə də əsasən sürüşdürür. Ayar aktiv olduqda iki barmaqla sürüşdürmələr sürüşdürmək əvəzinə Karsa əmrlərini icra edir.</string>
     <string name="gesture_trainer_measure_first_stroke">birinci sürüşdürmə <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">ikinci sürüşdürmə <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">bütün jest <xliff:g id="ms">%1$d</xliff:g> ms</string>

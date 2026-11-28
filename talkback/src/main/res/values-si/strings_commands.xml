@@ -21,14 +21,14 @@
     <string name="command_replace_gesture"><xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g> මගින් <xliff:g id="old_command" example="Read from top">%2$s</xliff:g> ධාවනය වේ. ඒ වෙනුවට එය <xliff:g id="new_command" example="Describe image">%3$s</xliff:g> සඳහා භාවිත කරන්නද?</string>
     <string name="commands_category_activation">සක්‍රිය කිරීම</string>
     <string name="commands_category_media">මාධ්‍ය සහ හඬ පරිමාව</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">අනුචලනය</string>
     <string name="commands_category_speech">කථනය</string>
     <string name="commands_category_tables">වගු</string>
     <string name="commands_category_web">වෙබ්</string>
     <string name="item_list_current">වත්මන්</string>
     <string name="item_list_not_in_reading_controls">කියවීම් පාලනවල නැත</string>
-    <string name="item_list_not_in_sandfly_menu">SandFly මෙනුවේ නැත</string>
+    <string name="item_list_not_in_karsa_menu">Karsa මෙනුවේ නැත</string>
     <string name="item_list_options">විකල්ප</string>
     <string name="sounds_category_sounds">ශබ්ද</string>
     <string name="sounds_category_vibration">කම්පනය</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm"><xliff:g id="name" example="AI">%1$s</xliff:g> සහ එහි ඇති සියල්ල මකන්නද?</string>
     <string name="menu_moved"><xliff:g id="place" example="AI">%1$s</xliff:g> වෙත ගෙන යන ලදී</string>
     <string name="menu_reset">පෙරනිමියට යළි සකසන්න</string>
-    <string name="menu_reset_confirm">SandFly මෙනුව එහි පෙරනිමි අයිතම සහ අනුපිළිවෙළට යළි සකසන්නද?</string>
+    <string name="menu_reset_confirm">Karsa මෙනුව එහි පෙරනිමි අයිතම සහ අනුපිළිවෙළට යළි සකසන්නද?</string>
     <string name="menu_assign">ඉංගිත සහ යතුරු පුවරු කෙටිමඟ</string>
     <string name="shortcut_app_gestures_for_app">මෙම යෙදුම සඳහා ඉංගිත</string>
     <string name="title_pref_shizuku_root_screen">Shizuku සහ root</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">ඉංගිතය කරන්න.</string>
     <string name="command_gesture_not_assignable"><xliff:g id="gesture" example="Pinch">%1$s</xliff:g> පැවරිය නොහැක</string>
     <string name="command_run">විධානය ධාවනය කරන්න</string>
-    <string name="command_add_to_sandfly_menu">SandFly මෙනුවට එක් කරන්න</string>
-    <string name="command_remove_from_sandfly_menu">SandFly මෙනුවෙන් ඉවත් කරන්න</string>
-    <string name="command_added_to_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> SandFly මෙනුවට එක් කරන ලදී</string>
-    <string name="command_removed_from_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> SandFly මෙනුවෙන් ඉවත් කරන ලදී</string>
+    <string name="command_add_to_karsa_menu">Karsa මෙනුවට එක් කරන්න</string>
+    <string name="command_remove_from_karsa_menu">Karsa මෙනුවෙන් ඉවත් කරන්න</string>
+    <string name="command_added_to_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> Karsa මෙනුවට එක් කරන ලදී</string>
+    <string name="command_removed_from_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> Karsa මෙනුවෙන් ඉවත් කරන ලදී</string>
     <string name="commands_search_hint">විධාන සොයන්න</string>
     <plurals name="commands_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> විධාන</item>

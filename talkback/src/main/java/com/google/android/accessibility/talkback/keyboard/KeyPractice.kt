@@ -25,10 +25,10 @@ import com.google.android.accessibility.talkback.gesture.AppGestures
 
 /**
  * Keyboard practice, as NVDA's input help: while it is on, each key pressed is spoken with the
- * command its keys run, and nothing runs. Keys don't reach apps or SandFly's other key handling.
+ * command its keys run, and nothing runs. Keys don't reach apps or Karsa's other key handling.
  *
- * Keys are named as the keyboard shortcuts list names them, and the SandFly key pressed alone is
- * also named as the SandFly key. A modifier key is spoken when it goes down, with the command of
+ * Keys are named as the keyboard shortcuts list names them, and the Karsa key pressed alone is
+ * also named as the Karsa key. A modifier key is spoken when it goes down, with the command of
  * the modifier keys down pressed alone. Keys pressed twice, keys held down and the second key of
  * two in a row are spoken with the command of that press, as [KeyPresses] and [KeyComboManager]
  * match them.
@@ -66,7 +66,7 @@ class KeyPractice(
   private var lastPress: KeyCombo? = null
   private var lastPressTime = 0L
 
-  /** The first key of two in a row, SandFly key + R or O, while the second may follow. */
+  /** The first key of two in a row, Karsa key + R or O, while the second may follow. */
   private var sequenceStart: KeyCombo? = null
   private var sequenceStartTime = 0L
 
@@ -90,7 +90,7 @@ class KeyPractice(
     speaker(context.getString(if (on) R.string.key_practice_on else R.string.key_practice_off))
   }
 
-  /** Turns keyboard practice off without a word and forgets the keys down, as SandFly stops. */
+  /** Turns keyboard practice off without a word and forgets the keys down, as Karsa stops. */
   fun reset() {
     isOn = false
     taken.clear()
@@ -142,7 +142,7 @@ class KeyPractice(
       sessionPress = null
       sessionTwice = false
     }
-    val heldKey = manager.sandFlyKey?.takeIf { it.isHeldKey }
+    val heldKey = manager.karsaKey?.takeIf { it.isHeldKey }
     val bit = KeyPresses.modifierBitOf(event, heldKey)
     down[event.keyCode] = bit
     val modifiers = manager.modifiersOf(event)
@@ -162,23 +162,23 @@ class KeyPractice(
     lastPressTime = event.eventTime
   }
 
-  /** A modifier key, or the SandFly key, went down: [bits] are the modifiers down with it. */
+  /** A modifier key, or the Karsa key, went down: [bits] are the modifiers down with it. */
   private fun onModifierPress(event: KeyEvent, bits: Int, bit: Int) {
     val trigger = manager.keyComboModel.triggerModifier
     val combo = KeyPresses.comboOf(bits, trigger)
-    val sandFlyAlone = combo == KeyCombo.modifierKeys(KeyComboModel.NO_MODIFIER, true)
+    val karsaAlone = combo == KeyCombo.modifierKeys(KeyComboModel.NO_MODIFIER, true)
     val keys = if (bits == bit) modifierKeyName(event) else keysText(combo)
-    val sandFlyName =
-      if (sandFlyAlone) context.getString(R.string.key_practice_sandfly_key) else null
+    val karsaName =
+      if (karsaAlone) context.getString(R.string.key_practice_karsa_key) else null
     // A modifier key pressed with another key down is part of that key's shortcut, not alone.
     if (sessionKeyCount > 0) {
-      speak(keys, sandFlyName, null)
+      speak(keys, karsaName, null)
       return
     }
     if (sessionMaybeTwice && combo == lastPress) {
       val twice =
         find(combo.withPressType(KeyCombo.PRESSED_TWICE))
-          ?: if (sandFlyAlone) find(KeyCombo.sandFlyKeyPressedTwice()) else null
+          ?: if (karsaAlone) find(KeyCombo.karsaKeyPressedTwice()) else null
       if (twice != null) {
         sessionTwice = true
         sessionPress = null
@@ -192,7 +192,7 @@ class KeyPractice(
       setOn(false)
       return
     }
-    speak(keys, sandFlyName, found?.name)
+    speak(keys, karsaName, found?.name)
     scheduleHeld(combo.withPressType(KeyCombo.HELD_DOWN), event.keyCode)
   }
 
@@ -219,7 +219,7 @@ class KeyPractice(
       )
     sessionPress = if (sessionKeyCount == 1) combo else null
 
-    // The second key of two in a row, such as SandFly key + O, then H.
+    // The second key of two in a row, such as Karsa key + O, then H.
     val start = sequenceStart
     sequenceStart = null
     if (
@@ -289,7 +289,7 @@ class KeyPractice(
 
   /**
    * Returns what [combo] runs, pressed as a key: as it is, then as the same keys while editing, and
-   * where the keymap's single keys work with the SandFly key too, as the key without it.
+   * where the keymap's single keys work with the Karsa key too, as the key without it.
    */
   private fun findKeys(combo: KeyCombo): Found? {
     // Numpad Enter and the centre of a D-pad are Enter in the keyboard phone keymaps.
@@ -304,7 +304,7 @@ class KeyPractice(
       } else {
         combo
       }
-    // In browse mode, keys without the SandFly key run their browse mode shortcut first.
+    // In browse mode, keys without the Karsa key run their browse mode shortcut first.
     if (
       plainKeys() &&
         manager.isBrowseModeEnabled &&
@@ -416,10 +416,10 @@ class KeyPractice(
     return KeyEvent.keyCodeToString(combo.keyCode).removePrefix("KEYCODE_").replace('_', ' ')
   }
 
-  /** The name of the modifier key, or held SandFly key, that [event] presses. */
+  /** The name of the modifier key, or held Karsa key, that [event] presses. */
   private fun modifierKeyName(event: KeyEvent): String {
-    val sandFlyKey = manager.sandFlyKey
-    if (sandFlyKey != null && sandFlyKey.isKey(event)) return context.getString(sandFlyKey.nameRes)
+    val karsaKey = manager.karsaKey
+    if (karsaKey != null && karsaKey.isKey(event)) return context.getString(karsaKey.nameRes)
     val res =
       when (event.keyCode) {
         KeyEvent.KEYCODE_SHIFT_LEFT -> R.string.keycombo_key_modifier_shift

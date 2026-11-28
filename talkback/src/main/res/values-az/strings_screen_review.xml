@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Sətrin sonunu nəzərdən keçirin</string>
     <string name="keycombo_menu_review_click">Nəzərdən keçirmə kursorunda klikləyin</string>
     <string name="keycombo_menu_review_long_click">Nəzərdən keçirmə kursorunda davamlı klikləyin</string>
-    <string name="keycombo_menu_review_move_to_focus">Nəzərdən keçirmə kursorunu SandFly fokusuna köçürün</string>
-    <string name="keycombo_menu_focus_review_cursor">SandFly fokusunu nəzərdən keçirmə kursoruna köçürün</string>
+    <string name="keycombo_menu_review_move_to_focus">Nəzərdən keçirmə kursorunu Karsa fokusuna köçürün</string>
+    <string name="keycombo_menu_focus_review_cursor">Karsa fokusunu nəzərdən keçirmə kursoruna köçürün</string>
     <string name="keycombo_menu_review_cursor_on">Nəzərdən keçirmə kursorunu aktiv edin</string>
     <string name="keycombo_menu_review_cursor_off">Nəzərdən keçirmə kursorunu deaktiv edin</string>
     <string name="keycombo_menu_recognize_screen_text">Ekrandakı mətni tanıyın</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">Növbəti obyekt yoxdur</string>
     <string name="object_navigation_no_previous">Əvvəlki obyekt yoxdur</string>
     <string name="no_focusable_item">Fokuslana bilən element yoxdur</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">SandFly düyməsi olmadan basılan düymələri bu tətbiqə ötürün</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Karsa düyməsi olmadan basılan düymələri bu tətbiqə ötürün</string>
     <string name="pass_keys_to_app_on">Düymələr %1$s tətbiqinə ötürülür</string>
     <string name="pass_keys_to_app_off">Düymələr %1$s tətbiqinə ötürülmür</string>
     <plurals name="object_navigation_group">
         <item quantity="one">Qrup, %d element</item>
         <item quantity="other">Qrup, %d element</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">SandFly klaviatura daxiletməsini aktiv və ya deaktiv edin</string>
-    <string name="keyboard_input_off">SandFly klaviatura daxiletməsi deaktivdir</string>
-    <string name="keyboard_input_on">SandFly klaviatura daxiletməsi aktivdir</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Karsa klaviatura daxiletməsini aktiv və ya deaktiv edin</string>
+    <string name="keyboard_input_off">Karsa klaviatura daxiletməsi deaktivdir</string>
+    <string name="keyboard_input_on">Karsa klaviatura daxiletməsi aktivdir</string>
 </resources>

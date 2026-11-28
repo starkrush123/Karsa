@@ -30,17 +30,17 @@ import android.os.PatternMatcher
 import android.os.RemoteException
 import androidx.core.content.ContextCompat
 import com.google.android.libraries.accessibility.utils.log.LogUtils
-import io.github.aaron_gh.sandfly.addon.AddonContract
-import io.github.aaron_gh.sandfly.addon.IAddon
-import io.github.aaron_gh.sandfly.addon.IAddonListener
-import io.github.aaron_gh.sandfly.addon.IShellConnection
+import io.github.starkrush123.karsa.addon.AddonContract
+import io.github.starkrush123.karsa.addon.IAddon
+import io.github.starkrush123.karsa.addon.IAddonListener
+import io.github.starkrush123.karsa.addon.IShellConnection
 
 /**
- * Shizuku, through the SandFly add-on, which the Google Play build uses instead of Shizuku itself:
+ * Shizuku, through the Karsa add-on, which the Google Play build uses instead of Shizuku itself:
  * Shizuku allows the add-on, and runs the add-on's shell service, whose binder the add-on gives to
- * SandFly. Without the add-on, Shizuku is treated as not running.
+ * Karsa. Without the add-on, Shizuku is treated as not running.
  *
- * SandFly binds to the add-on while the service runs, if the add-on is signed with SandFly's key,
+ * Karsa binds to the add-on while the service runs, if the add-on is signed with Karsa's key,
  * and binds again when the add-on is installed or updated.
  *
  * Everything here runs on the main thread.
@@ -49,7 +49,7 @@ internal object ShellAccess {
   private const val TAG = "ShellAccess"
 
   /**
-   * Whether SandFly has asked Shizuku for access for the add-on by itself at start, which it does
+   * Whether Karsa has asked Shizuku for access for the add-on by itself at start, which it does
    * only once. Asking for the full build's own access doesn't count.
    */
   const val PREF_ASKED_AT_START = "shizuku_addon_asked_at_start"
@@ -82,10 +82,10 @@ internal object ShellAccess {
       }
     }
 
-  /** Whether the add-on is installed and signed with SandFly's key. */
-  fun isAvailable(context: Context): Boolean = isSignedLikeSandFly(context)
+  /** Whether the add-on is installed and signed with Karsa's key. */
+  fun isAvailable(context: Context): Boolean = isSignedLikeKarsa(context)
 
-  /** Whether SandFly uses root instead of Shizuku, which this build can't. */
+  /** Whether Karsa uses root instead of Shizuku, which this build can't. */
   fun usesRoot(): Boolean = false
 
   /** Whether the add-on is connected, and Shizuku is running and new enough. */
@@ -201,11 +201,11 @@ internal object ShellAccess {
     context = null
   }
 
-  /** Binds to the add-on's service, if the add-on is installed and signed with SandFly's key. */
+  /** Binds to the add-on's service, if the add-on is installed and signed with Karsa's key. */
   private fun bindAddon() {
     val appContext = context ?: return
     if (connection != null) return
-    if (!isSignedLikeSandFly(appContext)) return
+    if (!isSignedLikeKarsa(appContext)) return
     val serviceConnection =
       object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
@@ -275,7 +275,7 @@ internal object ShellAccess {
     if (wasConnected) deadListener?.invoke()
   }
 
-  private fun isSignedLikeSandFly(context: Context): Boolean =
+  private fun isSignedLikeKarsa(context: Context): Boolean =
     context.packageManager.checkSignatures(context.packageName, AddonContract.PACKAGE) ==
       PackageManager.SIGNATURE_MATCH
 
@@ -297,7 +297,7 @@ internal object ShellAccess {
 
   /** Calls the add-on. Throws if it isn't connected or the call fails. */
   private inline fun <T> call(work: (IAddon) -> T): T {
-    val connected = addon ?: throw IllegalStateException("The SandFly add-on isn't connected")
+    val connected = addon ?: throw IllegalStateException("The Karsa add-on isn't connected")
     return try {
       work(connected)
     } catch (e: RemoteException) {

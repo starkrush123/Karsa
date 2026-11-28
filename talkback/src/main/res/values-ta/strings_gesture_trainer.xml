@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> தட்டுங்கள். விரல்களை ஒன்றாக வைத்து, ஒன்றாக, விரைவாக, நகர்த்தாமல் எடுங்கள்.</string>
     <string name="gesture_trainer_how_taps_quick">தட்டல்களை விரைவாகவும் ஒரே இடத்திலும் செய்யுங்கள்: அடுத்த தட்டல் முந்தையதிலிருந்து <xliff:g id="gap">%1$d</xliff:g> மி.வி-க்குள் வர வேண்டும்.</string>
     <string name="gesture_trainer_how_hold"><xliff:g id="fingers">%1$s</xliff:g> ஒரே நேரத்தில் திரையைத் தொட்டு, நகர்த்தாமல் குறைந்தது <xliff:g id="hold">%2$d</xliff:g> மி.வி அசையாமல் வைத்திருங்கள்.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">வேறு கட்டளை ஒதுக்கப்படவில்லை எனில், இந்தச் சைகை SandFly-ஐ முடக்கும். பயிற்றுவிப்பானில் இது எதையும் இயக்காது.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">வேறு கட்டளை ஒதுக்கப்படவில்லை எனில், இந்தச் சைகை Karsa-ஐ முடக்கும். பயிற்றுவிப்பானில் இது எதையும் இயக்காது.</string>
     <string name="gesture_trainer_how_taps_hold"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> தட்டுங்கள், கடைசி தட்டலில் விரல்களைக் குறைந்தது <xliff:g id="hold">%3$d</xliff:g> மி.வி திரையில் அசையாமல் வைத்திருங்கள்.</string>
     <string name="gesture_trainer_how_three_finger_hand">கட்டைவிரல், ஆள்காட்டி விரல், நடுவிரல் ஆகியவற்றைப் பயன்படுத்துங்கள்.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">ஆள்காட்டி விரலையும் நடுவிரலையும் அருகருகே வைத்து, கட்டைவிரலையும் மோதிர விரலையும் இருபுறமும் சில சென்டிமீட்டர் தொலைவில் வையுங்கள். பின்னர் நான்கு விரல் நுனிகளையும் ஒரே புள்ளிக்குக் கொண்டு வாருங்கள்.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">குலுக்கல்கள் இலேசாக உள்ளன. அதிக <xliff:g id="setting">%1$s</xliff:g> இலேசான குலுக்கல்களைக் கண்டறியும், மேலும் ஃபோனை எடுத்துச் செல்வதையும் குலுக்கலாகக் கண்டறியக்கூடும்.</string>
     <string name="gesture_trainer_advice_two_stroke_time">இரண்டாவது ஸ்வைப் தாமதமாகத் தொடங்குகிறது. நீண்ட <xliff:g id="setting">%1$s</xliff:g> தாமதமான இரண்டாவது ஸ்வைப்பை அனுமதிக்கும், அப்போது ஒற்றை ஸ்வைப் இயங்குவதற்கு முன் நீண்ட நேரம் காத்திருக்கும்.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> இயக்கத்தில் உள்ளது.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> முடக்கத்தில் உள்ளது: இரண்டு விரல் ஸ்வைப்கள் ஆப்ஸை ஸ்க்ரோல் செய்யும், தேய்த்தலும் பெரும்பாலும் ஸ்க்ரோல் செய்யும். இந்த அமைப்பு இயக்கத்தில் இருக்கும்போது, இரண்டு விரல் ஸ்வைப்கள் ஸ்க்ரோல் செய்வதற்குப் பதிலாக SandFly கட்டளைகளை இயக்கும்.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> முடக்கத்தில் உள்ளது: இரண்டு விரல் ஸ்வைப்கள் ஆப்ஸை ஸ்க்ரோல் செய்யும், தேய்த்தலும் பெரும்பாலும் ஸ்க்ரோல் செய்யும். இந்த அமைப்பு இயக்கத்தில் இருக்கும்போது, இரண்டு விரல் ஸ்வைப்கள் ஸ்க்ரோல் செய்வதற்குப் பதிலாக Karsa கட்டளைகளை இயக்கும்.</string>
     <string name="gesture_trainer_measure_first_stroke">முதல் ஸ்வைப் <xliff:g id="ms">%1$d</xliff:g> மி.வி</string>
     <string name="gesture_trainer_measure_second_stroke">இரண்டாவது ஸ்வைப் <xliff:g id="ms">%1$d</xliff:g> மி.வி</string>
     <string name="gesture_trainer_measure_whole_gesture">முழுச் சைகை <xliff:g id="ms">%1$d</xliff:g> மி.வி</string>

@@ -21,14 +21,14 @@
     <string name="command_replace_gesture"><xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g>当前运行“<xliff:g id="old_command" example="Read from top">%2$s</xliff:g>”。要改为用于“<xliff:g id="new_command" example="Describe image">%3$s</xliff:g>”吗？</string>
     <string name="commands_category_activation">激活</string>
     <string name="commands_category_media">媒体和音量</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">滚动</string>
     <string name="commands_category_speech">语音</string>
     <string name="commands_category_tables">表格</string>
     <string name="commands_category_web">网页</string>
     <string name="item_list_current">当前</string>
     <string name="item_list_not_in_reading_controls">不在朗读控件中</string>
-    <string name="item_list_not_in_sandfly_menu">不在 SandFly 菜单中</string>
+    <string name="item_list_not_in_karsa_menu">不在 Karsa 菜单中</string>
     <string name="item_list_options">选项</string>
     <string name="sounds_category_sounds">提示音</string>
     <string name="sounds_category_vibration">振动</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm">删除<xliff:g id="name" example="AI">%1$s</xliff:g>及其中的所有内容？</string>
     <string name="menu_moved">已移到<xliff:g id="place" example="AI">%1$s</xliff:g></string>
     <string name="menu_reset">重置为默认设置</string>
-    <string name="menu_reset_confirm">将 SandFly 菜单重置为默认项目和顺序？</string>
+    <string name="menu_reset_confirm">将 Karsa 菜单重置为默认项目和顺序？</string>
     <string name="menu_assign">手势和键盘快捷键</string>
     <string name="shortcut_app_gestures_for_app">此应用的手势</string>
     <string name="title_pref_shizuku_root_screen">Shizuku 和 root</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">请做出手势。</string>
     <string name="command_gesture_not_assignable">无法分配 <xliff:g id="gesture" example="Pinch">%1$s</xliff:g></string>
     <string name="command_run">运行命令</string>
-    <string name="command_add_to_sandfly_menu">添加到 SandFly 菜单</string>
-    <string name="command_remove_from_sandfly_menu">从 SandFly 菜单中移除</string>
-    <string name="command_added_to_sandfly_menu">已将 <xliff:g id="command" example="Describe image">%1$s</xliff:g> 添加到 SandFly 菜单</string>
-    <string name="command_removed_from_sandfly_menu">已将 <xliff:g id="command" example="Describe image">%1$s</xliff:g> 从 SandFly 菜单中移除</string>
+    <string name="command_add_to_karsa_menu">添加到 Karsa 菜单</string>
+    <string name="command_remove_from_karsa_menu">从 Karsa 菜单中移除</string>
+    <string name="command_added_to_karsa_menu">已将 <xliff:g id="command" example="Describe image">%1$s</xliff:g> 添加到 Karsa 菜单</string>
+    <string name="command_removed_from_karsa_menu">已将 <xliff:g id="command" example="Describe image">%1$s</xliff:g> 从 Karsa 菜单中移除</string>
     <string name="commands_search_hint">搜索命令</string>
     <plurals name="commands_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> 个命令</item>

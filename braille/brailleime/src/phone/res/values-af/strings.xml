@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="braille_ime_service_name">SandFly se braille-sleutelbord</string>
+  <string name="braille_ime_service_name">Karsa se braille-sleutelbord</string>
   <string name="braille_ime_bd_mode_name">Brailleskerm-invoer</string>
   <string name="switch_to_tabletop_announcement">Tafelbladmodus. Plaas jou toestel met die laaipoort na links.</string>
   <string name="calibration_tip_announcement">Hou die puntposisie met %d vingers in om dit op te dateer.</string>
@@ -10,7 +10,7 @@
   <string name="switched_to_uncontracted_announcement">Het na nie-verkorte braille toe oorgeskakel</string>
   <string name="braille_ime_displayed_name">braille-sleutelbord</string>
   <string name="multiple_languages_braille_ime_displayed_name">braille-sleutelbord, %s</string>
-  <string name="input_view_caption">SandFly se braille-sleutelbord – besoek g.co/help/braille vir hulp</string>
+  <string name="input_view_caption">Karsa se braille-sleutelbord – besoek g.co/help/braille vir hulp</string>
   <string name="perform_action_next">Volgende</string>
   <string name="perform_action_submitting">Dien tans teks in</string>
   <string name="calibration_step1_hold_left_or_right_finger_announcement">Dateer tans puntposisie op. Kom ons teken eers die punte op jou %s aan.</string>
@@ -101,12 +101,12 @@
   <string name="bk_pref_category_title_keyboard">Sleutelbord</string>
   <string name="not_enough_touch_points_dialog_title">Jou toestel steun nie braille-sleutelbord nie</string>
   <string name="not_enough_touch_points_dialog_message">Jou toestel steun nie genoeg raakpunte nie. Kontak jou toestelvervaardiger vir meer inligting.</string>
-  <string name="talkback_off_dialog_title">Skakel SandFly aan om braille-sleutelbord te gebruik</string>
+  <string name="talkback_off_dialog_title">Skakel Karsa aan om braille-sleutelbord te gebruik</string>
   <string name="talkback_off_dialog_positive_button">Skakel in toeganklikheidinstellings aan</string>
-  <string name="talkback_suspend_dialog_title">Hervat SandFly om braillesleutelbord te gebruik</string>
-  <string name="talkback_off_or_suspend_dialog_message">Wanneer SandFly aan is, kan jy op jou skerm tik om braillesimbole in te voer.</string>
-  <string name="talkback_off_custom_gestures_dialog_title">Skakel SandFly aan om gebaar te verander</string>
-  <string name="talkback_off_custom_gestures_dialog_message">SandFly is af. Skakel dit aan om gebare op die braillesleutelbord te verander.</string>
+  <string name="talkback_suspend_dialog_title">Hervat Karsa om braillesleutelbord te gebruik</string>
+  <string name="talkback_off_or_suspend_dialog_message">Wanneer Karsa aan is, kan jy op jou skerm tik om braillesimbole in te voer.</string>
+  <string name="talkback_off_custom_gestures_dialog_title">Skakel Karsa aan om gebaar te verander</string>
+  <string name="talkback_off_custom_gestures_dialog_message">Karsa is af. Skakel dit aan om gebare op die braillesleutelbord te verander.</string>
   <string name="talkback_off_custom_gestures_dialog_positive_button">Gaan na Instellings</string>
   <string name="reset_gestures_dialog_title">Stel alle gebare terug?</string>
   <string name="reset_gestures_dialog_message">Alle gebare op die braillesleutelbord sal na verstek teruggestel word</string>
@@ -121,7 +121,7 @@
   <string name="custom_gestures_dialog_reset_to_default_button">Stel terug na verstek</string>
   <string name="custom_gestures_dialog_remove_button">Verwyder gebaar</string>
   <string name="change_gestures_dialog_message_title">Hoe om ’n gebaar te verander</string>
-  <string name="change_gestures_dialog_message">Braillesleutelbord sal op die volgende skerm oopmaak en jy sal nie SandFly-gebare kan gebruik nie.\n\nWanneer die braillesleutelbord oopmaak, moet jy die gebaar uitvoer wat jy wil gebruik of jy moet met 2 vingers afswiep om die braillesleutelbord toe te maak en gebaarverandering te kanselleer.\n\nSien beskikbare gebare wat jy kan uitvoer\n</string>
+  <string name="change_gestures_dialog_message">Braillesleutelbord sal op die volgende skerm oopmaak en jy sal nie Karsa-gebare kan gebruik nie.\n\nWanneer die braillesleutelbord oopmaak, moet jy die gebaar uitvoer wat jy wil gebruik of jy moet met 2 vingers afswiep om die braillesleutelbord toe te maak en gebaarverandering te kanselleer.\n\nSien beskikbare gebare wat jy kan uitvoer\n</string>
   <string name="change_gestures_dialog_message_link">Sien beskikbare gebare</string>
   <string name="change_gestures_dialog_dont_show_checkbox">Moenie weer hierdie boodskap wys nie</string>
   <string name="change_gestures_dialog_positive_button">Gaan voort</string>
@@ -133,11 +133,11 @@
   <string name="mirrored_gesture_dialog_conflict_negative_button">Moenie gebruik nie</string>
   <string name="next_keyboard">Volgende sleutelbord</string>
   <string name="braille_tutorial_title">Braille-sleutelbordtutoriaal</string>
-  <string name="tutorial_intro_description">Met die braillesleutelbord kan jy op jou skerm tik om 6-puntbraille in te voer.\n\nJy gebruik tans Verenigde Engelse Braille. Gaan na SandFly-instellings om jou tiktaal te wissel.\n\nJy moet jou foon anders vashou en gebruik om braille te tik.</string>
+  <string name="tutorial_intro_description">Met die braillesleutelbord kan jy op jou skerm tik om 6-puntbraille in te voer.\n\nJy gebruik tans Verenigde Engelse Braille. Gaan na Karsa-instellings om jou tiktaal te wissel.\n\nJy moet jou foon anders vashou en gebruik om braille te tik.</string>
   <string name="next_step">Volgende</string>
   <string name="leave_keyboard">Verlaat braille-sleutelbord</string>
-  <string name="hold_six_fingers_description">Jy sal nie gewone SandFly-gebare in die braillesleutelbord kan gebruik nie.\n\nOm aan die gang te kom, kan ons die posisie opstel van die 6 braillepunte wanneer jy tik.</string>
-  <string name="rotate_orientation_description_1">Jy sal van nou af nie meer gewone SandFly-gebare kan gebruik nie. SandFly is nie beskikbaar terwyl jy die braille-sleutelbord gebruik nie.</string>
+  <string name="hold_six_fingers_description">Jy sal nie gewone Karsa-gebare in die braillesleutelbord kan gebruik nie.\n\nOm aan die gang te kom, kan ons die posisie opstel van die 6 braillepunte wanneer jy tik.</string>
+  <string name="rotate_orientation_description_1">Jy sal van nou af nie meer gewone Karsa-gebare kan gebruik nie. Karsa is nie beskikbaar terwyl jy die braille-sleutelbord gebruik nie.</string>
   <string name="rotate_orientation_description_2">Om te begin, moet jy jou foon só vashou met die skerm wat weg van jou af wys.</string>
   <string name="tap_to_continue">Dubbeltik enige plek om voort te gaan</string>
   <string name="instruction_type_letter_a">Tik op punt 1 met jou linkerwysvinger om die letter \"A\" te tik</string>
@@ -155,7 +155,7 @@
   <string name="result_swipe_down">SKERMPYLTJIE VORENTOE GESKUIF</string>
   <string name="result_swipe_down_2_fingers">VERSTEEK SLEUTELBORD</string>
   <string name="result_swipe_down_3_fingers">VOLGENDE SLEUTELBORD</string>
-  <string name="rotate_orientation_announcement">Jy sal van nou af nie meer gewone SandFly-gebare kan gebruik nie. SandFly is nie beskikbaar terwyl jy die braillesleutelbord gebruik nie.\n\n%1$s</string>
+  <string name="rotate_orientation_announcement">Jy sal van nou af nie meer gewone Karsa-gebare kan gebruik nie. Karsa is nie beskikbaar terwyl jy die braillesleutelbord gebruik nie.\n\n%1$s</string>
   <string name="rotate_orientation_inactive_announcement">Draai eers jou foon sodat die skerm weg van jou af wys.\n\nDraai die foon dan horisontaal sodat dit in landskapposisie is. Jou hande moet die kort kante van die foon vashou. Jou regterhand moet die kant met die USB-poort vashou. Rus jou 3 middelvingers op die skerm en gebruik jou pinkie en duim om die foon vas te hou.\n\nDubbeltik wanneer jy gereed is op die skerm om voort te gaan.\n\nSwiep met 3 vingers af na die grond toe om die braillesleutelbord te verlaat. Jy sal dan na jou oorspronklike sleutelbord toe terugkeer.</string>
   <string name="rotate_orientation_continue_announcement">Jou foon is in ’n vertikale posisie. Om voort te gaan, draai jou foon horisontaal sodat die lang kant onder is. Draai die skerm dan só dat dit weg van jou af wys. Dubbeltik wanneer jy gereed is op die skerm om voort te gaan.</string>
   <string name="type_letter_a_announcement">Hou die skerm só vas dat dit weg van jou af wys. Hou jou foon in albei hande vas, op die kort kante van die foon, sodat die middelste 3 vingers van elke hand die skerm kan raak.\n\nJou linkerwysvinger moet op punt 1 wees. Tik nou op punt 1 om die letter “A” te tik.</string>
@@ -171,7 +171,7 @@
   <string name="swipe_down_3_fingers_announcement">Swiep af met 3 vingers om na jou ander sleutelbord toe oor te skakel. Probeer dit nou.</string>
   <string name="swipe_down_3_fingers_completed_announcement">Volgende sleutelbord. Dit sal gewoonlik na die volgende sleutelbord toe oorskakel. Hierdie keer sal jy in die braille-sleutelbord bly omdat jy steeds in die tutoriaal is.</string>
   <string name="swipe_up_3_fingers_announcement">Jy kan ook in tafelbladmodus tik deur jou foon plat op ’n tafel te plaas. Om die tutoriaal te voltooi, moet jy met 3 vingers opswiep en die \"voltooi tutoriaal\"-opsie kry</string>
-  <string name="open_context_menu_announcement">Die opsieskieslys is oop. Keer jou foon om sodat dit na jou toe wys en hou dit normaal vas. Jy kan nou die gewone SandFly-gebare gebruik om te navigeer. Swiep regs om meer opsies te sien.</string>
+  <string name="open_context_menu_announcement">Die opsieskieslys is oop. Keer jou foon om sodat dit na jou toe wys en hou dit normaal vas. Jy kan nou die gewone Karsa-gebare gebruik om te navigeer. Swiep regs om meer opsies te sien.</string>
   <string name="hold_six_fingers_announcement">%s\nSit jou toestel plat op ’n tafel neer. Raak en hou dan die skerm met die middelste 3 vingers van elke hand in ’n posisie waarin dit vir jou gemaklik is om te tik.</string>
   <string name="hold_six_fingers_inactive_announcement">Sit jou toestel plat op ’n tafel neer. Raak en hou dan die skerm met die middelste 3 vingers van elke hand in ’n posisie waarin dit vir jou gemaklik is om te tik.</string>
   <string name="finish_tutorial_announcement">Wys tans braillesleutelbord. Draai jou foon sodat die skerm weg van jou af wys. Draai die foon dan horisontaal sodat dit in landskapposisie is. Begin dan tik.</string>
@@ -203,7 +203,7 @@
   <string name="custom_gesture_conflict_try_another">Hierdie gebaar word vir “%1$s” gebruik en kan nie verander word nie. Probeer ’n ander gebaar. %2$s</string>
   <string name="custom_gesture_cannot_used">Hierdie gebaar kan nie gebruik word nie</string>
   <string name="custom_gesture_no_gesture">Geen gebaar uitgevoer nie</string>
-  <string name="custom_gesture_try_another">Probeer ’n ander gebaar. Besoek die SandFly-hulpsentrum vir braillesleutelbord om ’n lys van al die beskikbare gebare te sien. <xliff:g id="cancel">%s</xliff:g></string>
+  <string name="custom_gesture_try_another">Probeer ’n ander gebaar. Besoek die Karsa-hulpsentrum vir braillesleutelbord om ’n lys van al die beskikbare gebare te sien. <xliff:g id="cancel">%s</xliff:g></string>
   <string name="custom_gesture_no_match">Gebare het nie gepas nie</string>
   <string name="custom_gesture_perform_again">Voer die gebaar uit wat jy weer wil gebruik. %s</string>
     <string name="tabletop_port_left_announcement">Tafelmodus, laaipoort aan die linkerkant</string>

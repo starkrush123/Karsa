@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">انقر <xliff:g id="taps">%1$s</xliff:g> باستخدام <xliff:g id="fingers">%2$s</xliff:g>. ضع الأصابع معًا وارفعها معًا، بسرعة، من دون تمرير.</string>
     <string name="gesture_trainer_how_taps_quick">اجعل النقرات سريعة وفي المكان نفسه: يجب أن تأتي النقرة التالية خلال <xliff:g id="gap">%1$d</xliff:g> ملي ثانية من النقرة السابقة.</string>
     <string name="gesture_trainer_how_hold">ضع <xliff:g id="fingers">%1$s</xliff:g> على الشاشة معًا وأبقِها ثابتة، من دون تمرير، لمدة <xliff:g id="hold">%2$d</xliff:g> ملي ثانية على الأقل.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">إذا لم يتم تعيين أمر آخر، فإن هذه الإيماءة توقف SandFly. في المدرّب، لا تنفّذ أي شيء.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">إذا لم يتم تعيين أمر آخر، فإن هذه الإيماءة توقف Karsa. في المدرّب، لا تنفّذ أي شيء.</string>
     <string name="gesture_trainer_how_taps_hold">انقر <xliff:g id="taps">%1$s</xliff:g> باستخدام <xliff:g id="fingers">%2$s</xliff:g>، وفي النقرة الأخيرة أبقِ الأصابع على الشاشة ثابتة لمدة <xliff:g id="hold">%3$d</xliff:g> ملي ثانية على الأقل.</string>
     <string name="gesture_trainer_how_three_finger_hand">استخدم الإبهام والسبابة والإصبع الوسطى.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">ضع السبابة والإصبع الوسطى بجانب بعضهما، والإبهام والبنصر على بعد بضعة سنتيمترات على كل جانب. ثم اجمع أطراف الأصابع الأربعة في نقطة واحدة.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">الهزات خفيفة. ترصد قيمة أعلى لـ«<xliff:g id="setting">%1$s</xliff:g>» الهزات الأخف، وقد ترصد حمل الهاتف كهزة.</string>
     <string name="gesture_trainer_advice_two_stroke_time">يبدأ التمرير الثاني متأخرًا. تسمح قيمة أطول لـ«<xliff:g id="setting">%1$s</xliff:g>» بتمرير ثانٍ متأخر، ويصبح التمرير المفرد بعد ذلك ينتظر مدة أطول قبل تنفيذه.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> مفعّل.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> غير مفعّل: التمريرات السريعة بإصبعين تمرّر محتوى التطبيق، والفرك يمرّر المحتوى غالبًا أيضًا. عند تفعيل الإعداد، تنفّذ التمريرات السريعة بإصبعين أوامر SandFly بدلًا من تمرير المحتوى.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> غير مفعّل: التمريرات السريعة بإصبعين تمرّر محتوى التطبيق، والفرك يمرّر المحتوى غالبًا أيضًا. عند تفعيل الإعداد، تنفّذ التمريرات السريعة بإصبعين أوامر Karsa بدلًا من تمرير المحتوى.</string>
     <string name="gesture_trainer_measure_first_stroke">التمرير الأول <xliff:g id="ms">%1$d</xliff:g> ملي ثانية</string>
     <string name="gesture_trainer_measure_second_stroke">التمرير الثاني <xliff:g id="ms">%1$d</xliff:g> ملي ثانية</string>
     <string name="gesture_trainer_measure_whole_gesture">الإيماءة كاملة <xliff:g id="ms">%1$d</xliff:g> ملي ثانية</string>

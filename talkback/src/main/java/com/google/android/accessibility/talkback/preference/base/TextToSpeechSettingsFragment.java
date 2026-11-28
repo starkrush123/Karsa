@@ -272,7 +272,7 @@ public class TextToSpeechSettingsFragment extends TalkbackBaseFragment {
   }
 
   /**
-   * Shows SandFly default's equalizer preset. Watches have no low-latency audio, which the equalizer
+   * Shows Karsa default's equalizer preset. Watches have no low-latency audio, which the equalizer
    * needs, so they don't show it.
    */
   private void updateEqualizerSummary() {

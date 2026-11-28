@@ -83,7 +83,7 @@ public final class GestureProfileMenuProcessor {
   }
 
   /**
-   * Fills the submenu in the SandFly menu.
+   * Fills the submenu in the Karsa menu.
    *
    * @return {@code false} if there are no profiles to choose between.
    */

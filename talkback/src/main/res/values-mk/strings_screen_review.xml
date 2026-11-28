@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Прегледај го крајот на редот</string>
     <string name="keycombo_menu_review_click">Кликни на курсорот за преглед</string>
     <string name="keycombo_menu_review_long_click">Кликни долго на курсорот за преглед</string>
-    <string name="keycombo_menu_review_move_to_focus">Премести го курсорот за преглед на фокусот на SandFly</string>
-    <string name="keycombo_menu_focus_review_cursor">Премести го фокусот на SandFly на курсорот за преглед</string>
+    <string name="keycombo_menu_review_move_to_focus">Премести го курсорот за преглед на фокусот на Karsa</string>
+    <string name="keycombo_menu_focus_review_cursor">Премести го фокусот на Karsa на курсорот за преглед</string>
     <string name="keycombo_menu_review_cursor_on">Вклучи го курсорот за преглед</string>
     <string name="keycombo_menu_review_cursor_off">Исклучи го курсорот за преглед</string>
     <string name="keycombo_menu_recognize_screen_text">Препознај текст на екранот</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">Нема следен објект</string>
     <string name="object_navigation_no_previous">Нема претходен објект</string>
     <string name="no_focusable_item">Нема ставка што може да се нагласи</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">Пренесувај копчиња без копчето за SandFly до апликацијава</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Пренесувај копчиња без копчето за Karsa до апликацијава</string>
     <string name="pass_keys_to_app_on">Копчињата се пренесуваат до %1$s</string>
     <string name="pass_keys_to_app_off">Копчињата не се пренесуваат до %1$s</string>
     <plurals name="object_navigation_group">
         <item quantity="one">Група, %d ставка</item>
         <item quantity="other">Група, %d ставки</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">Вклучи или исклучи го внесувањето од тастатура на SandFly</string>
-    <string name="keyboard_input_off">Внесувањето од тастатура на SandFly е исклучено</string>
-    <string name="keyboard_input_on">Внесувањето од тастатура на SandFly е вклучено</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Вклучи или исклучи го внесувањето од тастатура на Karsa</string>
+    <string name="keyboard_input_off">Внесувањето од тастатура на Karsa е исклучено</string>
+    <string name="keyboard_input_on">Внесувањето од тастатура на Karsa е вклучено</string>
 </resources>

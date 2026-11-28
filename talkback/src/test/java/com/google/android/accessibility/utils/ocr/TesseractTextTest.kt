@@ -92,7 +92,7 @@ class TesseractTextTest {
   }
 
   @Test
-  fun resultIsSentToSandFlyLikeMlKitText() {
+  fun resultIsSentToKarsaLikeMlKitText() {
     val text = TesseractText("bg")
     text.add(word("Здравей", 0, 0, block = true, line = true))
 

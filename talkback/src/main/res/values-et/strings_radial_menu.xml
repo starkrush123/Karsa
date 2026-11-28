@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_radial_menu">Ringmenüü</string>
-    <string name="summary_pref_radial_menu">SandFlyi menüü kuvamine ringina ekraani keskel. Libistage sõrm üksuseni ja tõstke see valimiseks üles.</string>
+    <string name="summary_pref_radial_menu">Karsai menüü kuvamine ringina ekraani keskel. Libistage sõrm üksuseni ja tõstke see valimiseks üles.</string>
     <string name="template_radial_menu_submenu">Menüü <xliff:g id="title" example="Navigation">%1$s</xliff:g></string>
     <string name="radial_menu_cancel">Tühista</string>
     <string name="radial_menu_closed">Menüü on suletud</string>

@@ -57,7 +57,7 @@ object VoiceCommandAi {
     }
     val items = screen.joinToString("\n")
     return """
-      |You turn a spoken command for SandFly, an Android screen reader, into steps that it runs. The
+      |You turn a spoken command for Karsa, an Android screen reader, into steps that it runs. The
       |person speaking uses the screen reader to use the phone.
       |
       |Answer with JSON only, in the form {"steps":[...]}. Each step is one of these:

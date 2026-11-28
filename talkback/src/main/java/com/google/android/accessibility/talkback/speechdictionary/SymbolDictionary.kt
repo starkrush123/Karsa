@@ -71,7 +71,7 @@ object SymbolDictionary {
       val replace = entry.replacement.replace
       if (find.isEmpty()) continue
       // Punctuation that the punctuation verbosity leaves out of speech, and that engines don't
-      // read aloud, stays out. Where SandFly names the character, such as when moving by character
+      // read aloud, stays out. Where Karsa names the character, such as when moving by character
       // or deleting it, SpeechCleanupUtils has already put in the entry's text. At None with Say
       // symbols that change meaning, the entry applies where the symbol stays in speech.
       val hidden = forSpeech && find.length == 1 && isSilentWhenHidden(find[0])

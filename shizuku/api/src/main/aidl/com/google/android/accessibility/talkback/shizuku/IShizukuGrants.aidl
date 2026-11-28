@@ -22,8 +22,8 @@ import com.google.android.accessibility.talkback.shizuku.IClipboardWatcher;
 import com.google.android.accessibility.talkback.shizuku.IVolumeKeyCommandListener;
 
 /**
- * Runs as the shell user through Shizuku. Grants SandFly one of a few fixed permissions, and runs
- * the fixed commands of SandFly's quick settings.
+ * Runs as the shell user through Shizuku. Grants Karsa one of a few fixed permissions, and runs
+ * the fixed commands of Karsa's quick settings.
  */
 interface IShizukuGrants {
     /** Shizuku calls this when it stops the service. */
@@ -101,7 +101,7 @@ interface IShizukuGrants {
 
     /**
      * Routes assigned presses of dedicated built-in volume keys while the display is off.
-     * speechUsage is the audio usage of SandFly's speech, which tells app calls apart. Returns null
+     * speechUsage is the audio usage of Karsa's speech, which tells app calls apart. Returns null
      * if registration succeeds, or what went wrong.
      */
     String watchScreenOffVolumeKeys(

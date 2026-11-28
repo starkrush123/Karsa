@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">Стъпки за възпроизвеждане</string>
     <string name="title_pref_problem_report_email">Имейл за отговори</string>
     <string name="title_pref_problem_report_device">Включване на информация за устройството</string>
-    <string name="title_pref_problem_report_log">Включване на дневника на SandFly</string>
+    <string name="title_pref_problem_report_log">Включване на дневника на Karsa</string>
     <string name="summary_pref_problem_report_log">Може да съдържа текст от екрана</string>
     <string name="title_pref_problem_report_send">Изпращане</string>
     <string name="summary_pref_problem_report_sending">Изпращане</string>

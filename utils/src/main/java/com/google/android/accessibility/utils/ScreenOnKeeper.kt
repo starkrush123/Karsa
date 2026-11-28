@@ -87,7 +87,7 @@ class ScreenOnKeeper(
     }
   }
 
-  /** Takes whether SandFly is paused. Pausing ends every request. */
+  /** Takes whether Karsa is paused. Pausing ends every request. */
   fun setPaused(paused: Boolean) {
     this.paused = paused
     if (paused) {

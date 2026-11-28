@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">Hatua za kurudia tatizo</string>
     <string name="title_pref_problem_report_email">Barua pepe kwa majibu</string>
     <string name="title_pref_problem_report_device">Jumuisha maelezo ya kifaa</string>
-    <string name="title_pref_problem_report_log">Jumuisha kumbukumbu za SandFly</string>
+    <string name="title_pref_problem_report_log">Jumuisha kumbukumbu za Karsa</string>
     <string name="summary_pref_problem_report_log">Huenda ikawa na maandishi kutoka kwenye skrini</string>
     <string name="title_pref_problem_report_send">Tuma</string>
     <string name="summary_pref_problem_report_sending">Inatuma</string>

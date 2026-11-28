@@ -192,7 +192,7 @@ public class DimScreenActor implements OnConfigurationChangedListener {
 
   /**
    * Whether the curtain covers the screen now. The setting can be on while it doesn't, such as
-   * while SandFly is paused.
+   * while Karsa is paused.
    */
   public boolean isScreenHidden() {
     return isDimmed;
@@ -371,7 +371,7 @@ public class DimScreenActor implements OnConfigurationChangedListener {
     if (isDimmingEnabled()) {
       makeScreenDim();
     } else {
-      // Restores the brightness that SandFly lowered if it stopped while the screen was hidden.
+      // Restores the brightness that Karsa lowered if it stopped while the screen was hidden.
       HiddenScreenBrightness.restore(service);
     }
   }

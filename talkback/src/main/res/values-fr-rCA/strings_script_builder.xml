@@ -164,7 +164,7 @@
     <string name="script_builder_speech_find">Texte à remplacer</string>
     <string name="script_builder_speech_replace_with">Remplacer par</string>
     <string name="script_builder_speech_text">Texte</string>
-    <string name="script_builder_speech_text_help">{text} est ce que SandFly dirait.</string>
+    <string name="script_builder_speech_text_help">{text} est ce que Karsa dirait.</string>
     <string name="script_builder_when_app_leave">Quand l\'application se ferme</string>
     <string name="script_builder_when_text_change">Quand le texte change</string>
     <string name="script_builder_when_content_change">Quand l\'écran change</string>
@@ -184,7 +184,7 @@
     <string name="script_builder_time">Heure</string>
     <string name="script_builder_time_error">Entrez une heure comme 08:30</string>
     <string name="script_builder_command_defaults">Valeurs par défaut lors du partage</string>
-    <string name="script_builder_command_menu">Dans le menu SandFly</string>
+    <string name="script_builder_command_menu">Dans le menu Karsa</string>
     <string name="script_builder_command_control">Comme commande de lecture</string>
     <string name="script_builder_command_gesture">Geste</string>
     <string name="script_builder_command_keys">Touches</string>
@@ -223,7 +223,7 @@
         <item quantity="other">Jusqu\'à %1$d niveaux</item>
     </plurals>
     <string name="script_builder_change_speech">Modifier la parole</string>
-    <string name="script_builder_change_speech_summary">Supprimer, remplacer ou réordonner ce que SandFly dit pour l\'élément</string>
+    <string name="script_builder_change_speech_summary">Supprimer, remplacer ou réordonner ce que Karsa dit pour l\'élément</string>
     <string name="script_builder_edits">Modifications</string>
     <string name="script_builder_add_edit">Ajouter une modification</string>
     <string name="script_builder_edit_remove">Supprimer du texte</string>
@@ -278,9 +278,9 @@
     <string name="script_builder_read_place">Élément %1$s qu\'il contient</string>
     <string name="script_builder_read_text_before">Texte avant</string>
     <string name="script_builder_read_above">Si vide, utiliser l\'élément au-dessus</string>
-    <string name="script_ai_build">Créer un script avec SandFly Pro</string>
-    <string name="script_ai_change">Modifier avec SandFly Pro</string>
-    <string name="script_ai_review">Écrit par SandFly Pro</string>
+    <string name="script_ai_build">Créer un script avec Karsa Pro</string>
+    <string name="script_ai_change">Modifier avec Karsa Pro</string>
+    <string name="script_ai_review">Écrit par Karsa Pro</string>
     <string name="script_ai_held">Non autorisé avant acceptation : %1$s</string>
     <string name="script_ai_accept">Accepter</string>
     <string name="script_ai_ask_changes">Demander des modifications</string>

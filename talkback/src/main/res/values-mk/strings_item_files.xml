@@ -6,17 +6,17 @@
     <string name="item_file_keymaps">Распореди на копчиња</string>
     <string name="item_file_exported">Извезено</string>
     <string name="item_file_export_failed">Не може да се извезе</string>
-    <string name="item_file_not_read">Оваа датотека не е датотека со ставки на SandFly или не може да се прочита</string>
+    <string name="item_file_not_read">Оваа датотека не е датотека со ставки на Karsa или не може да се прочита</string>
     <string name="item_file_settings_file">Ова е датотека со поставки. Увезете ја преку „Резервна копија и враќање“ &gt; „Увези поставки“</string>
-    <string name="item_file_newer">Оваа датотека е од понова верзија на SandFly</string>
+    <string name="item_file_newer">Оваа датотека е од понова верзија на Karsa</string>
     <string name="item_file_nothing_imported">Ништо не е увезено</string>
     <string name="item_file_imported">Увезено: <xliff:g id="items" example="2 macros, 1 gesture profile">%1$s</xliff:g></string>
     <string name="item_file_left_out">Изоставено:</string>
     <string name="item_file_problem_not_read"><xliff:g id="kind" example="Macros">%1$s</xliff:g>, ставка <xliff:g id="number" example="3">%2$d</xliff:g>: не е прочитана</string>
     <string name="item_file_problem_command"><xliff:g id="item" example="Open mail">%1$s</xliff:g>: непозната наредба <xliff:g id="command" example="READ_ALL">%2$s</xliff:g></string>
     <string name="item_file_problem_gesture"><xliff:g id="item" example="Reading">%1$s</xliff:g>: непознато движење <xliff:g id="gesture" example="pref_shortcut_spin">%2$s</xliff:g></string>
-    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: копчињата не се разбрани: <xliff:g id="keys" example="SandFly+Foo">%2$s</xliff:g></string>
-    <string name="item_file_problem_keys_taken"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: копчињата се веќе користени: <xliff:g id="keys" example="SandFly+H">%2$s</xliff:g></string>
+    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: копчињата не се разбрани: <xliff:g id="keys" example="Karsa+Foo">%2$s</xliff:g></string>
+    <string name="item_file_problem_keys_taken"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: копчињата се веќе користени: <xliff:g id="keys" example="Karsa+H">%2$s</xliff:g></string>
     <string name="item_file_problem_setting"><xliff:g id="item" example="Reading">%1$s</xliff:g>: поставката <xliff:g id="key" example="pref_vibration">%2$s</xliff:g> е непозната, не може да биде во профил или има вредност од погрешен тип</string>
     <string name="item_file_problem_regex"><xliff:g id="dictionary" example="Speech dictionary">%1$s</xliff:g>: регуларниот израз е одбиен: <xliff:g id="expression" example="(a+)+">%2$s</xliff:g></string>
     <string name="item_file_problem_limit"><xliff:g id="kind" example="Symbol dictionary">%1$s</xliff:g>: најмногу <xliff:g id="number" example="500">%2$d</xliff:g> ставки</string>

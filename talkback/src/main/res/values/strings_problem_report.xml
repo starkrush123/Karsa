@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <!-- Title of the settings screen and SandFly menu item for sending a problem report or suggestion to the SandFly developers. [CHAR LIMIT=40] -->
+    <!-- Title of the settings screen and Karsa menu item for sending a problem report or suggestion to the Karsa developers. [CHAR LIMIT=40] -->
     <string name="title_pref_problem_report">Send feedback</string>
-    <!-- Help & feedback item that opens SandFly's privacy policy in the browser. [CHAR LIMIT=40] -->
+    <!-- Help & feedback item that opens Karsa's privacy policy in the browser. [CHAR LIMIT=40] -->
     <string name="title_pref_privacy_policy">Privacy policy</string>
     <!-- Title of the list that sets the type of feedback in a problem report. [CHAR LIMIT=40] -->
     <string name="title_pref_problem_report_type">Type of feedback</string>
-    <!-- Title of the list that sets the part of SandFly a problem report is about. [CHAR LIMIT=40] -->
+    <!-- Title of the list that sets the part of Karsa a problem report is about. [CHAR LIMIT=40] -->
     <string name="title_pref_problem_report_area">Area</string>
     <!-- Title of the text field for the title of a problem report. [CHAR LIMIT=40] -->
     <string name="title_pref_problem_report_title">Title</string>
@@ -22,11 +22,11 @@
     <string name="title_pref_problem_report_email">Email for replies</string>
     <!-- Title of the switch that adds the Android version and device model to a problem report. [CHAR LIMIT=40] -->
     <string name="title_pref_problem_report_device">Include device information</string>
-    <!-- Title of the switch that adds SandFly's recent log to a problem report. [CHAR LIMIT=40] -->
-    <string name="title_pref_problem_report_log">Include SandFly log</string>
+    <!-- Title of the switch that adds Karsa's recent log to a problem report. [CHAR LIMIT=40] -->
+    <string name="title_pref_problem_report_log">Include Karsa log</string>
     <!-- Summary of the log switch. The log can contain spoken text. [CHAR LIMIT=NONE] -->
     <string name="summary_pref_problem_report_log">May contain text from the screen</string>
-    <!-- Title of the action that sends the problem report to the SandFly developers. [CHAR LIMIT=40] -->
+    <!-- Title of the action that sends the problem report to the Karsa developers. [CHAR LIMIT=40] -->
     <string name="title_pref_problem_report_send">Send</string>
     <!-- Summary of the send action while the report is being sent. [CHAR LIMIT=NONE] -->
     <string name="summary_pref_problem_report_sending">Sending</string>
@@ -50,7 +50,7 @@
         <item>Slow or unresponsive</item>
         <item>Suggestion</item>
     </string-array>
-    <!-- Parts of SandFly a problem report can be about. Must match problem_report_area_values. -->
+    <!-- Parts of Karsa a problem report can be about. Must match problem_report_area_values. -->
     <string-array name="problem_report_area_entries">
         <item>Speech</item>
         <item>Gestures</item>

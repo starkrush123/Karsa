@@ -95,7 +95,7 @@ public class ScreenReaderCommandKeysActivity extends PreferencesActivity {
       List<ScreenReaderCommands.Category> categories = commands.categories(getContext());
       int index = getActivity().getIntent().getIntExtra(CATEGORY_KEY, -1);
       if (index < 0 || index >= categories.size()) {
-        getActivity().setTitle(R.string.bd_key_bindings_sandfly_commands);
+        getActivity().setTitle(R.string.bd_key_bindings_karsa_commands);
         for (int i = 0; i < categories.size(); i++) {
           Preference preference = new Preference(getContext());
           preference.setTitle(categories.get(i).title);

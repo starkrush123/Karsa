@@ -160,7 +160,7 @@
     <string name="script_builder_speech_find">ຂໍ້ຄວາມທີ່ຈະແທນ</string>
     <string name="script_builder_speech_replace_with">ແທນດ້ວຍ</string>
     <string name="script_builder_speech_text">ຂໍ້ຄວາມ</string>
-    <string name="script_builder_speech_text_help">{text} ແມ່ນສິ່ງທີ່ SandFly ຈະເວົ້າ.</string>
+    <string name="script_builder_speech_text_help">{text} ແມ່ນສິ່ງທີ່ Karsa ຈະເວົ້າ.</string>
     <string name="script_builder_when_app_leave">ເມື່ອແອັບປິດ</string>
     <string name="script_builder_when_text_change">ເມື່ອຂໍ້ຄວາມປ່ຽນ</string>
     <string name="script_builder_when_content_change">ເມື່ອໜ້າຈໍປ່ຽນ</string>
@@ -180,7 +180,7 @@
     <string name="script_builder_time">ເວລາ</string>
     <string name="script_builder_time_error">ໃສ່ເວລາ ເຊັ່ນ 08:30</string>
     <string name="script_builder_command_defaults">ຄ່າເລີ່ມຕົ້ນເມື່ອແບ່ງປັນ</string>
-    <string name="script_builder_command_menu">ໃນເມນູ SandFly</string>
+    <string name="script_builder_command_menu">ໃນເມນູ Karsa</string>
     <string name="script_builder_command_control">ເປັນຕົວຄວບຄຸມການອ່ານ</string>
     <string name="script_builder_command_gesture">ທ່າທາງ</string>
     <string name="script_builder_command_keys">ປຸ່ມ</string>
@@ -215,7 +215,7 @@
         <item quantity="other">ສູງສຸດ %1$d ຊັ້ນ</item>
     </plurals>
     <string name="script_builder_change_speech">ປ່ຽນການເວົ້າ</string>
-    <string name="script_builder_change_speech_summary">ເອົາອອກ, ແທນທີ່ ຫຼື ຈັດລຳດັບໃໝ່ສິ່ງທີ່ SandFly ເວົ້າສຳລັບລາຍການ</string>
+    <string name="script_builder_change_speech_summary">ເອົາອອກ, ແທນທີ່ ຫຼື ຈັດລຳດັບໃໝ່ສິ່ງທີ່ Karsa ເວົ້າສຳລັບລາຍການ</string>
     <string name="script_builder_edits">ການແກ້ໄຂ</string>
     <string name="script_builder_add_edit">ເພີ່ມການແກ້ໄຂ</string>
     <string name="script_builder_edit_remove">ເອົາຂໍ້ຄວາມອອກ</string>
@@ -265,9 +265,9 @@
     <string name="script_builder_read_place">ລາຍການ %1$s ຢູ່ໃນມັນ</string>
     <string name="script_builder_read_text_before">ຂໍ້ຄວາມກ່ອນມັນ</string>
     <string name="script_builder_read_above">ຖ້າຫວ່າງເປົ່າ, ໃຊ້ລາຍການຂ້າງເທິງ</string>
-    <string name="script_ai_build">ສ້າງສະຄຣິບດ້ວຍ SandFly Pro</string>
-    <string name="script_ai_change">ປ່ຽນດ້ວຍ SandFly Pro</string>
-    <string name="script_ai_review">ຂຽນໂດຍ SandFly Pro</string>
+    <string name="script_ai_build">ສ້າງສະຄຣິບດ້ວຍ Karsa Pro</string>
+    <string name="script_ai_change">ປ່ຽນດ້ວຍ Karsa Pro</string>
+    <string name="script_ai_review">ຂຽນໂດຍ Karsa Pro</string>
     <string name="script_ai_held">ບໍ່ອະນຸຍາດຈົນກວ່າຈະຍອມຮັບ: %1$s</string>
     <string name="script_ai_accept">ຍອມຮັບ</string>
     <string name="script_ai_ask_changes">ຂໍການປ່ຽນແປງ</string>

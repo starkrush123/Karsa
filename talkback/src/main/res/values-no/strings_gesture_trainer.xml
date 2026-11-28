@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Trykk <xliff:g id="taps">%1$s</xliff:g> med <xliff:g id="fingers">%2$s</xliff:g>. Sett fingrene ned samtidig og løft dem samtidig, raskt, uten å dra.</string>
     <string name="gesture_trainer_how_taps_quick">Hold trykkene raske og på samme sted: neste trykk må komme innen <xliff:g id="gap">%1$d</xliff:g> ms etter det forrige.</string>
     <string name="gesture_trainer_how_hold">Sett <xliff:g id="fingers">%1$s</xliff:g> på skjermen samtidig og hold dem i ro, uten å dra, i minst <xliff:g id="hold">%2$d</xliff:g> ms.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Uten noen annen kommando tilordnet slår denne bevegelsen av SandFly. I treneren kjører den ingenting.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Uten noen annen kommando tilordnet slår denne bevegelsen av Karsa. I treneren kjører den ingenting.</string>
     <string name="gesture_trainer_how_taps_hold">Trykk <xliff:g id="taps">%1$s</xliff:g> med <xliff:g id="fingers">%2$s</xliff:g>, og la fingrene ligge i ro på skjermen ved siste trykk i minst <xliff:g id="hold">%3$d</xliff:g> ms.</string>
     <string name="gesture_trainer_how_three_finger_hand">Bruk tommelen, pekefingeren og langfingeren.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Sett pekefingeren og langfingeren ved siden av hverandre, og tommelen og ringfingeren noen centimeter unna på hver side. Før deretter alle fire fingertuppene sammen til ett punkt.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Ristingene er lette. En høyere <xliff:g id="setting">%1$s</xliff:g> registrerer lettere risting, og kan registrere at telefonen bæres, som risting.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Det andre sveipet starter sent. En lengre <xliff:g id="setting">%1$s</xliff:g> tillater et senere andre sveip, og et enkelt sveip venter da lenger før det kjøres.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> er på.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> er av: sveip med to fingre ruller i appen, og et raskt sveip frem og tilbake ruller også som oftest. Med innstillingen på kjører sveip med to fingre SandFly-kommandoer i stedet for å rulle.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> er av: sveip med to fingre ruller i appen, og et raskt sveip frem og tilbake ruller også som oftest. Med innstillingen på kjører sveip med to fingre Karsa-kommandoer i stedet for å rulle.</string>
     <string name="gesture_trainer_measure_first_stroke">første sveip <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">andre sveip <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">hele bevegelsen <xliff:g id="ms">%1$d</xliff:g> ms</string>

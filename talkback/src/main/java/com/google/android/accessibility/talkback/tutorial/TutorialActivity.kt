@@ -64,7 +64,7 @@ import com.google.android.accessibility.talkback.gesture.OpenAppActions
 import com.google.android.accessibility.talkback.keyboard.ArrowKeyNav
 import com.google.android.accessibility.talkback.keyboard.KeyCombo
 import com.google.android.accessibility.talkback.keyboard.KeyComboModel
-import com.google.android.accessibility.talkback.keyboard.SandFlyKey
+import com.google.android.accessibility.talkback.keyboard.KarsaKey
 import com.google.android.accessibility.talkback.keyboard.TalkBackPhysicalKeyboardShortcut
 import com.google.android.accessibility.talkback.quicksettings.TileCommands
 import com.google.android.accessibility.talkback.selector.SelectorController
@@ -76,7 +76,7 @@ import com.google.android.accessibility.utils.widget.KeyboardSafeEditText
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 
 /**
- * SandFly's tutorial: lessons in chapters, each with an instruction and practice items. Each step
+ * Karsa's tutorial: lessons in chapters, each with an instruction and practice items. Each step
  * waits until the user has done what it says, with their own gestures, then says the next one.
  * Gestures that would leave the tutorial are taken in the steps that teach them, and said instead.
  * The keyboard tutorial does the same with the user's keyboard shortcuts and its own lessons. The
@@ -152,15 +152,15 @@ class TutorialActivity : AppCompatActivity() {
         when {
           lesson?.id == TutorialLessons.PRACTICE_LESSON && !lessonDone ->
             speakNow(
-              getString(R.string.sandfly_tutorial_practice_gesture, systemKeyName(keyCode), name)
+              getString(R.string.karsa_tutorial_practice_gesture, systemKeyName(keyCode), name)
             )
           step?.systemKey == keyCode -> {
             speakNow(name)
             handler.post { onInput(TutorialInput.SystemKey(keyCode)) }
           }
           keyCode == KeyEvent.KEYCODE_ESCAPE ->
-            speakNow(getString(R.string.sandfly_tutorial_back_in_lesson))
-          else -> speakNow(getString(R.string.sandfly_tutorial_not_in_lesson, name))
+            speakNow(getString(R.string.karsa_tutorial_back_in_lesson))
+          else -> speakNow(getString(R.string.karsa_tutorial_not_in_lesson, name))
         }
         return true
       }
@@ -205,16 +205,16 @@ class TutorialActivity : AppCompatActivity() {
         }
         handler.post { onInput(TutorialInput.Command(action)) }
         if (!taken && focused && action == getString(R.string.shortcut_value_back) && keepsBack()) {
-          speakNow(getString(R.string.sandfly_tutorial_back_in_lesson))
+          speakNow(getString(R.string.karsa_tutorial_back_in_lesson))
           return true
         }
         if (!taken && focused && lessonIndex >= 0) {
           if (leavesLesson(action)) {
-            speakNow(getString(R.string.sandfly_tutorial_not_in_lesson, actionName(action)))
+            speakNow(getString(R.string.karsa_tutorial_not_in_lesson, actionName(action)))
             return true
           }
           if (TutorialLessons.SILENCING_ACTIONS.any { commandValue(it) == action }) {
-            speakNow(getString(R.string.sandfly_tutorial_not_in_lesson_short, actionName(action)))
+            speakNow(getString(R.string.karsa_tutorial_not_in_lesson_short, actionName(action)))
             return true
           }
         }
@@ -242,11 +242,11 @@ class TutorialActivity : AppCompatActivity() {
 
     content = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
     scroll = ScrollView(this).apply { addView(content) }
-    nextButton = button(R.string.sandfly_tutorial_skip_step) { next() }
+    nextButton = button(R.string.karsa_tutorial_skip_step) { next() }
     bottomBar =
       LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
-        addView(button(R.string.sandfly_tutorial_contents) { showContents() }, weight())
+        addView(button(R.string.karsa_tutorial_contents) { showContents() }, weight())
         addView(nextButton, weight())
       }
     val root =
@@ -270,7 +270,7 @@ class TutorialActivity : AppCompatActivity() {
       this,
       object : OnBackPressedCallback(true) {
         override fun handleOnBackPressed() {
-          if (keepsBack()) speakNow(getString(R.string.sandfly_tutorial_back_in_lesson))
+          if (keepsBack()) speakNow(getString(R.string.karsa_tutorial_back_in_lesson))
           else finish()
         }
       },
@@ -345,7 +345,7 @@ class TutorialActivity : AppCompatActivity() {
       lostWindowFocus = true
     } else if (!shown) {
       shown = true
-      // In case SandFly restored focus to another item.
+      // In case Karsa restored focus to another item.
       handler.postDelayed({ if (lessonText != null) heading?.let { focus(it) } }, FIRST_FOCUS_MS)
     } else if (lostWindowFocus) {
       lostWindowFocus = false
@@ -369,7 +369,7 @@ class TutorialActivity : AppCompatActivity() {
     val heading =
       heading(
           getString(
-            R.string.sandfly_tutorial_lesson_heading,
+            R.string.karsa_tutorial_lesson_heading,
             getString(lesson.title),
             index + 1,
             lessons.size,
@@ -391,10 +391,10 @@ class TutorialActivity : AppCompatActivity() {
     content.addView(instruction)
     addPractice(lesson.practice)
     bottomBar.visibility = View.VISIBLE
-    nextButton.setText(R.string.sandfly_tutorial_skip_step)
+    nextButton.setText(R.string.karsa_tutorial_skip_step)
     lessonText = introText + "\n" + showInstruction()
     scroll.scrollTo(0, 0)
-    // When the window opens, SandFly focuses its first item, the heading, itself.
+    // When the window opens, Karsa focuses its first item, the heading, itself.
     if (hasWindowFocus()) heading.post { focus(heading) }
     this.heading = heading
   }
@@ -405,11 +405,11 @@ class TutorialActivity : AppCompatActivity() {
     val step = step
     val text =
       when {
-        step == null -> getString(R.string.sandfly_tutorial_lesson_complete)
+        step == null -> getString(R.string.karsa_tutorial_lesson_complete)
         lesson.steps.size == 1 -> instructionOf(step)
         else ->
           getString(
-            R.string.sandfly_tutorial_step,
+            R.string.karsa_tutorial_step,
             stepIndex + 1,
             lesson.steps.size,
             instructionOf(step),
@@ -431,7 +431,7 @@ class TutorialActivity : AppCompatActivity() {
     if (step.distinct && key in hits) return
     hits += key
     if (hits.size < step.count) {
-      speakLater(getString(R.string.sandfly_tutorial_progress, hits.size, step.count))
+      speakLater(getString(R.string.karsa_tutorial_progress, hits.size, step.count))
       return
     }
     // A gesture's action, such as a scroll, can take a while to be said.
@@ -452,7 +452,7 @@ class TutorialActivity : AppCompatActivity() {
       completeLesson(lesson)
       return
     }
-    // SandFly reads the instruction again itself when it has focus and changes.
+    // Karsa reads the instruction again itself when it has focus and changes.
     val focused = instructionFocused
     val text = showInstruction()
     if (say && !focused) speakLater(text)
@@ -465,13 +465,13 @@ class TutorialActivity : AppCompatActivity() {
     prefs().edit { putStringSet(prefDone(), done) }
     val next = lessons.getOrNull(lessonIndex + 1)
     nextButton.text =
-      if (next == null) getString(R.string.sandfly_tutorial_finish)
-      else getString(R.string.sandfly_tutorial_next_lesson, getString(next.title))
+      if (next == null) getString(R.string.karsa_tutorial_finish)
+      else getString(R.string.karsa_tutorial_next_lesson, getString(next.title))
     val since = lastActionTime
     speakLater(completionText()) {
       // Unless the user went on with gestures meanwhile.
       if (lastActionTime == since && lessonDone) focus(nextButton)
-      // Changed after focus has moved, so that SandFly doesn't read it again.
+      // Changed after focus has moved, so that Karsa doesn't read it again.
       if (lessonDone) showInstruction()
     }
   }
@@ -482,14 +482,14 @@ class TutorialActivity : AppCompatActivity() {
       inputName(
         if (keyboard) R.string.shortcut_value_perform_click_action
         else R.string.shortcut_value_action_setting_activate_current_action
-      ) ?: return getString(R.string.sandfly_tutorial_lesson_complete)
+      ) ?: return getString(R.string.karsa_tutorial_lesson_complete)
     val last = lessonIndex + 1 >= lessons.size
     return getString(
       when {
-        keyboard && last -> R.string.sandfly_keyboard_tutorial_lesson_complete_last
-        keyboard -> R.string.sandfly_keyboard_tutorial_lesson_complete_next
-        last -> R.string.sandfly_tutorial_lesson_complete_last
-        else -> R.string.sandfly_tutorial_lesson_complete_next
+        keyboard && last -> R.string.karsa_keyboard_tutorial_lesson_complete_last
+        keyboard -> R.string.karsa_keyboard_tutorial_lesson_complete_next
+        last -> R.string.karsa_tutorial_lesson_complete_last
+        else -> R.string.karsa_tutorial_lesson_complete_next
       },
       activate,
     )
@@ -514,7 +514,7 @@ class TutorialActivity : AppCompatActivity() {
    */
   private fun instructionOf(step: TutorialStep): String {
     val names = step.names.map { getString(it) }.toMutableList()
-    if (step.listItem > 0) names += getString(R.string.sandfly_tutorial_list_item, step.listItem)
+    if (step.listItem > 0) names += getString(R.string.karsa_tutorial_list_item, step.listItem)
     if (step.systemKey != 0) {
       return getString(step.text, systemKeyName(step.systemKey), *names.toTypedArray())
     }
@@ -528,8 +528,8 @@ class TutorialActivity : AppCompatActivity() {
     }
     val missing = step.actions.first { inputName(it) == null }
     return getString(
-      if (keyboard) R.string.sandfly_keyboard_tutorial_no_key
-      else R.string.sandfly_tutorial_no_gesture,
+      if (keyboard) R.string.karsa_keyboard_tutorial_no_key
+      else R.string.karsa_tutorial_no_gesture,
       actionName(commandValue(missing)),
     )
   }
@@ -561,7 +561,7 @@ class TutorialActivity : AppCompatActivity() {
     val model = manager.keyComboModel ?: return null
     val value = commandValue(action)
     if (value == getString(R.string.shortcut_value_toggle_browse_mode)) {
-      // Browse mode turns on and off with the SandFly key pressed twice, or with its own shortcut
+      // Browse mode turns on and off with the Karsa key pressed twice, or with its own shortcut
       // where the keymap has no double press.
       if (!manager.isBrowseModeSupported) return null
       val twice = model.getKeyComboForKey(getString(R.string.keycombo_shortcut_other_toggle_browse_mode))
@@ -610,23 +610,23 @@ class TutorialActivity : AppCompatActivity() {
   /** The introduction of [lesson], with the key that keyboard shortcuts use where it names it. */
   private fun introOf(lesson: TutorialLesson): String {
     if (!lesson.introNamesKey) return getString(lesson.intro)
-    val key = CommandBindings.keyComboManager(this).sandFlyKey ?: SandFlyKey.META
+    val key = CommandBindings.keyComboManager(this).karsaKey ?: KarsaKey.META
     return getString(
       lesson.intro,
       getString(key.nameRes),
       getString(
         when (key) {
-          SandFlyKey.META -> R.string.sandfly_keyboard_tutorial_action_key_location
-          SandFlyKey.ALT -> R.string.sandfly_keyboard_tutorial_alt_key_location
-          SandFlyKey.CTRL_ALT -> R.string.sandfly_keyboard_tutorial_ctrl_alt_key_location
-          SandFlyKey.CTRL_META -> R.string.sandfly_keyboard_tutorial_ctrl_meta_key_location
-          SandFlyKey.INSERT -> R.string.sandfly_keyboard_tutorial_insert_key_location
-          SandFlyKey.NUMPAD_INSERT -> R.string.sandfly_keyboard_tutorial_numpad_insert_key_location
-          SandFlyKey.SYM -> R.string.sandfly_keyboard_tutorial_sym_key_location
-          SandFlyKey.RIGHT_ALT -> R.string.sandfly_keyboard_tutorial_right_alt_key_location
-          SandFlyKey.CTRL -> R.string.sandfly_keyboard_tutorial_ctrl_key_location
-          SandFlyKey.RIGHT_SHIFT -> R.string.sandfly_keyboard_tutorial_right_shift_key_location
-          SandFlyKey.FUNCTION -> R.string.sandfly_keyboard_tutorial_function_key_location
+          KarsaKey.META -> R.string.karsa_keyboard_tutorial_action_key_location
+          KarsaKey.ALT -> R.string.karsa_keyboard_tutorial_alt_key_location
+          KarsaKey.CTRL_ALT -> R.string.karsa_keyboard_tutorial_ctrl_alt_key_location
+          KarsaKey.CTRL_META -> R.string.karsa_keyboard_tutorial_ctrl_meta_key_location
+          KarsaKey.INSERT -> R.string.karsa_keyboard_tutorial_insert_key_location
+          KarsaKey.NUMPAD_INSERT -> R.string.karsa_keyboard_tutorial_numpad_insert_key_location
+          KarsaKey.SYM -> R.string.karsa_keyboard_tutorial_sym_key_location
+          KarsaKey.RIGHT_ALT -> R.string.karsa_keyboard_tutorial_right_alt_key_location
+          KarsaKey.CTRL -> R.string.karsa_keyboard_tutorial_ctrl_key_location
+          KarsaKey.RIGHT_SHIFT -> R.string.karsa_keyboard_tutorial_right_shift_key_location
+          KarsaKey.FUNCTION -> R.string.karsa_keyboard_tutorial_function_key_location
         }
       ),
     )
@@ -674,7 +674,7 @@ class TutorialActivity : AppCompatActivity() {
     val actionName = actionName(action)
     val text =
       if (inputName == null) actionName
-      else getString(R.string.sandfly_tutorial_practice_gesture, inputName, actionName)
+      else getString(R.string.karsa_tutorial_practice_gesture, inputName, actionName)
     val performed =
       (if (keyboard) TutorialLessons.KEYBOARD_PRACTICE_PERFORMED
         else TutorialLessons.PRACTICE_PERFORMED)
@@ -735,7 +735,7 @@ class TutorialActivity : AppCompatActivity() {
     content.removeAllViews()
     val title = heading(getString(titleRes()))
     content.addView(title)
-    content.addView(text(getString(R.string.sandfly_tutorial_contents_intro)))
+    content.addView(text(getString(R.string.karsa_tutorial_contents_intro)))
     val done = prefs().getStringSet(prefDone(), emptySet()) ?: emptySet()
     var chapter = 0
     lessons.forEachIndexed { index, lesson ->
@@ -745,7 +745,7 @@ class TutorialActivity : AppCompatActivity() {
       }
       val button = button(lesson.title) { openLesson(index) }
       if (lesson.id in done) {
-        val state = getString(R.string.sandfly_tutorial_done)
+        val state = getString(R.string.karsa_tutorial_done)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
           button.stateDescription = state
         } else {
@@ -754,7 +754,7 @@ class TutorialActivity : AppCompatActivity() {
       }
       content.addView(button)
     }
-    content.addView(button(R.string.sandfly_tutorial_close) { finish() })
+    content.addView(button(R.string.karsa_tutorial_close) { finish() })
     bottomBar.visibility = View.GONE
     scroll.scrollTo(0, 0)
     heading = null
@@ -769,35 +769,35 @@ class TutorialActivity : AppCompatActivity() {
       Practice.TILES -> {
         content.addView(
           row(
-            tile(R.string.sandfly_tutorial_tile_sun, Targets.SUN, 0xFFF9A825.toInt()),
-            tile(R.string.sandfly_tutorial_tile_moon, Targets.MOON, 0xFF5C6BC0.toInt()),
+            tile(R.string.karsa_tutorial_tile_sun, Targets.SUN, 0xFFF9A825.toInt()),
+            tile(R.string.karsa_tutorial_tile_moon, Targets.MOON, 0xFF5C6BC0.toInt()),
           )
         )
         content.addView(
           row(
-            tile(R.string.sandfly_tutorial_tile_star, Targets.STAR, 0xFF8E24AA.toInt()),
-            tile(R.string.sandfly_tutorial_tile_cloud, Targets.CLOUD, 0xFF78909C.toInt()),
+            tile(R.string.karsa_tutorial_tile_star, Targets.STAR, 0xFF8E24AA.toInt()),
+            tile(R.string.karsa_tutorial_tile_cloud, Targets.CLOUD, 0xFF78909C.toInt()),
           )
         )
       }
       Practice.SHOPPING_LIST -> {
         listOf(
-            R.string.sandfly_tutorial_item_apples to Targets.APPLES,
-            R.string.sandfly_tutorial_item_bread to Targets.BREAD,
-            R.string.sandfly_tutorial_item_cheese to Targets.CHEESE,
-            R.string.sandfly_tutorial_item_dates to Targets.DATES,
-            R.string.sandfly_tutorial_item_eggs to Targets.EGGS,
+            R.string.karsa_tutorial_item_apples to Targets.APPLES,
+            R.string.karsa_tutorial_item_bread to Targets.BREAD,
+            R.string.karsa_tutorial_item_cheese to Targets.CHEESE,
+            R.string.karsa_tutorial_item_dates to Targets.DATES,
+            R.string.karsa_tutorial_item_eggs to Targets.EGGS,
           )
           .forEach { (label, target) -> content.addView(watched(text(getString(label)), target)) }
       }
       Practice.CONTROLS -> {
-        val rung = text(getString(R.string.sandfly_tutorial_bell_rung, 0))
+        val rung = text(getString(R.string.karsa_tutorial_bell_rung, 0))
         var times = 0
         content.addView(
           watched(
-            button(R.string.sandfly_tutorial_bell) {
+            button(R.string.karsa_tutorial_bell) {
               times++
-              rung.text = getString(R.string.sandfly_tutorial_bell_rung, times)
+              rung.text = getString(R.string.karsa_tutorial_bell_rung, times)
               onInput(TutorialInput.Clicked(Targets.BELL))
             },
             Targets.BELL,
@@ -807,7 +807,7 @@ class TutorialActivity : AppCompatActivity() {
         content.addView(
           watched(
             CheckBox(this).apply {
-              setText(R.string.sandfly_tutorial_extra_cheese)
+              setText(R.string.karsa_tutorial_extra_cheese)
               setOnCheckedChangeListener { _, checked ->
                 onInput(TutorialInput.Checked(Targets.EXTRA_CHEESE, checked))
               }
@@ -818,9 +818,9 @@ class TutorialActivity : AppCompatActivity() {
         val details = text("")
         content.addView(
           watched(
-            button(R.string.sandfly_tutorial_details) {}.apply {
+            button(R.string.karsa_tutorial_details) {}.apply {
               setOnLongClickListener {
-                details.setText(R.string.sandfly_tutorial_details_shown)
+                details.setText(R.string.karsa_tutorial_details_shown)
                 onInput(TutorialInput.LongClicked(Targets.DETAILS))
                 true
               }
@@ -831,26 +831,26 @@ class TutorialActivity : AppCompatActivity() {
         content.addView(details)
       }
       Practice.STORY ->
-        content.addView(watched(text(getString(R.string.sandfly_tutorial_story)), Targets.STORY))
+        content.addView(watched(text(getString(R.string.karsa_tutorial_story)), Targets.STORY))
       Practice.SENTENCE ->
         content.addView(
-          watched(text(getString(R.string.sandfly_tutorial_sentence)), Targets.SENTENCE)
+          watched(text(getString(R.string.karsa_tutorial_sentence)), Targets.SENTENCE)
         )
       Practice.FORECAST -> {
         listOf(
             Triple(
-              R.string.sandfly_tutorial_forecast_today,
-              R.string.sandfly_tutorial_forecast_today_text,
+              R.string.karsa_tutorial_forecast_today,
+              R.string.karsa_tutorial_forecast_today_text,
               Targets.TODAY,
             ),
             Triple(
-              R.string.sandfly_tutorial_forecast_tomorrow,
-              R.string.sandfly_tutorial_forecast_tomorrow_text,
+              R.string.karsa_tutorial_forecast_tomorrow,
+              R.string.karsa_tutorial_forecast_tomorrow_text,
               Targets.TOMORROW,
             ),
             Triple(
-              R.string.sandfly_tutorial_forecast_weekend,
-              R.string.sandfly_tutorial_forecast_weekend_text,
+              R.string.karsa_tutorial_forecast_weekend,
+              R.string.karsa_tutorial_forecast_weekend_text,
               Targets.WEEKEND,
             ),
           )
@@ -866,11 +866,11 @@ class TutorialActivity : AppCompatActivity() {
       }
       Practice.RECIPE -> {
         listOf(
-            R.string.sandfly_tutorial_recipe_1,
-            R.string.sandfly_tutorial_recipe_2,
-            R.string.sandfly_tutorial_recipe_3,
-            R.string.sandfly_tutorial_recipe_4,
-            R.string.sandfly_tutorial_recipe_5,
+            R.string.karsa_tutorial_recipe_1,
+            R.string.karsa_tutorial_recipe_2,
+            R.string.karsa_tutorial_recipe_3,
+            R.string.karsa_tutorial_recipe_4,
+            R.string.karsa_tutorial_recipe_5,
           )
           .forEachIndexed { index, line ->
             val view = text(getString(line))
@@ -887,7 +887,7 @@ class TutorialActivity : AppCompatActivity() {
           LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(LIST_HEIGHT_DP)),
         )
       Practice.SLIDER -> {
-        val label = text(getString(R.string.sandfly_tutorial_brightness))
+        val label = text(getString(R.string.karsa_tutorial_brightness))
         content.addView(label)
         content.addView(
           watched(
@@ -895,7 +895,7 @@ class TutorialActivity : AppCompatActivity() {
               id = View.generateViewId()
               max = SLIDER_MAX
               progress = SLIDER_START
-              contentDescription = getString(R.string.sandfly_tutorial_brightness)
+              contentDescription = getString(R.string.karsa_tutorial_brightness)
               setPadding(dp(16), dp(16), dp(16), dp(16))
               setOnSeekBarChangeListener(
                 object : SeekBar.OnSeekBarChangeListener {
@@ -916,15 +916,15 @@ class TutorialActivity : AppCompatActivity() {
       }
       Practice.MESSAGE ->
         content.addView(
-          text(getString(R.string.sandfly_tutorial_message)).apply {
+          text(getString(R.string.karsa_tutorial_message)).apply {
             accessibilityDelegate =
               Watch(
                 Targets.MESSAGE,
                 actions =
                   listOf(
-                    R.string.sandfly_tutorial_message_reply,
-                    R.string.sandfly_tutorial_message_archive,
-                    R.string.sandfly_tutorial_message_delete,
+                    R.string.karsa_tutorial_message_reply,
+                    R.string.karsa_tutorial_message_archive,
+                    R.string.karsa_tutorial_message_delete,
                   ),
               )
           }
@@ -934,7 +934,7 @@ class TutorialActivity : AppCompatActivity() {
           KeyboardSafeEditText(this).apply {
             id = View.generateViewId()
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
-            setHint(R.string.sandfly_tutorial_name)
+            setHint(R.string.karsa_tutorial_name)
             setOnClickListener { onInput(TutorialInput.Clicked(Targets.NAME)) }
             setOnFocusChangeListener { _, hasFocus ->
               if (hasFocus) onInput(TutorialInput.Clicked(Targets.NAME))
@@ -952,7 +952,7 @@ class TutorialActivity : AppCompatActivity() {
             )
           }
         content.addView(
-          text(getString(R.string.sandfly_tutorial_name)).apply {
+          text(getString(R.string.karsa_tutorial_name)).apply {
             labelFor = field.id
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
           }
@@ -961,7 +961,7 @@ class TutorialActivity : AppCompatActivity() {
       }
       Practice.END_PRACTICE ->
         content.addView(
-          button(R.string.sandfly_tutorial_end_practice) {
+          button(R.string.karsa_tutorial_end_practice) {
             onInput(TutorialInput.Clicked(Targets.END_PRACTICE))
           }
         )
@@ -1007,9 +1007,9 @@ class TutorialActivity : AppCompatActivity() {
 
   private fun actionId(@StringRes label: Int): Int =
     when (label) {
-      R.string.sandfly_tutorial_message_reply -> R.id.sandfly_tutorial_action_reply
-      R.string.sandfly_tutorial_message_archive -> R.id.sandfly_tutorial_action_archive
-      else -> R.id.sandfly_tutorial_action_delete
+      R.string.karsa_tutorial_message_reply -> R.id.karsa_tutorial_action_reply
+      R.string.karsa_tutorial_message_archive -> R.id.karsa_tutorial_action_archive
+      else -> R.id.karsa_tutorial_action_delete
     }
 
   /** A list item that reports focus, since RecyclerView gives its items delegates of its own. */
@@ -1046,14 +1046,14 @@ class TutorialActivity : AppCompatActivity() {
       )
 
     override fun onBindViewHolder(holder: ItemHolder, position: Int) {
-      holder.view.text = getString(R.string.sandfly_tutorial_list_item, position + 1)
+      holder.view.text = getString(R.string.karsa_tutorial_list_item, position + 1)
       holder.view.target = Targets.listItem(position + 1)
     }
   }
 
   // Speech
 
-  /** Says [text] after what SandFly says about the gesture or focus that led to it. */
+  /** Says [text] after what Karsa says about the gesture or focus that led to it. */
   private fun speakLater(text: CharSequence, then: (() -> Unit)? = null) {
     val say = { speak(text, SpeechController.QUEUE_MODE_QUEUE, then) }
     if (reading) afterReading = say else handler.postDelayed(say, speechDelay)
@@ -1069,7 +1069,7 @@ class TutorialActivity : AppCompatActivity() {
       @Suppress("DEPRECATION") window.decorView.announceForAccessibility(text)
       return
     }
-    // Forced, as speech the user asks for is: SandFly drops other speech while audio plays.
+    // Forced, as speech the user asks for is: Karsa drops other speech while audio plays.
     val options =
       SpeechController.SpeakOptions.create()
         .setQueueMode(queueMode)
@@ -1135,7 +1135,7 @@ class TutorialActivity : AppCompatActivity() {
       accessibilityDelegate = Watch("")
     }
 
-  // The tutorial moves focus as a screen reader does: it is part of SandFly.
+  // The tutorial moves focus as a screen reader does: it is part of Karsa.
   @SuppressLint("AccessibilityFocus")
   private fun focus(view: View) {
     view.performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
@@ -1152,12 +1152,12 @@ class TutorialActivity : AppCompatActivity() {
   private fun prefDone() = if (keyboard) PREF_KEYBOARD_DONE else PREF_DONE
 
   private fun titleRes() =
-    if (keyboard) R.string.sandfly_keyboard_tutorial_title else R.string.sandfly_tutorial_title
+    if (keyboard) R.string.karsa_keyboard_tutorial_title else R.string.karsa_tutorial_title
 
   private fun indexOf(id: String?): Int = lessons.indexOfFirst { it.id == id }
 
   companion object {
-    private const val TAG = "SandFlyTutorial"
+    private const val TAG = "KarsaTutorial"
 
     /** The ID of the lesson to open, instead of the one the tutorial was last on. */
     const val EXTRA_LESSON = "lesson"
@@ -1165,15 +1165,15 @@ class TutorialActivity : AppCompatActivity() {
     /** Opens the keyboard tutorial. */
     const val EXTRA_KEYBOARD = "keyboard"
 
-    private const val PREF_LESSON = "pref_sandfly_tutorial_lesson"
-    private const val PREF_DONE = "pref_sandfly_tutorial_done"
-    private const val PREF_KEYBOARD_LESSON = "pref_sandfly_keyboard_tutorial_lesson"
-    private const val PREF_KEYBOARD_DONE = "pref_sandfly_keyboard_tutorial_done"
+    private const val PREF_LESSON = "pref_karsa_tutorial_lesson"
+    private const val PREF_DONE = "pref_karsa_tutorial_done"
+    private const val PREF_KEYBOARD_LESSON = "pref_karsa_keyboard_tutorial_lesson"
+    private const val PREF_KEYBOARD_DONE = "pref_karsa_keyboard_tutorial_done"
 
     /** How long a gesture counts as the one that moved focus. */
     private const val RECENT_ACTION_MS = 3000L
 
-    /** Lets SandFly start saying the result of a gesture before the tutorial adds to it. */
+    /** Lets Karsa start saying the result of a gesture before the tutorial adds to it. */
     private const val SPEECH_DELAY_MS = 300L
     private const val GESTURE_SPEECH_DELAY_MS = 1000L
 
@@ -1181,7 +1181,7 @@ class TutorialActivity : AppCompatActivity() {
     private const val REPEAT_MS = 25_000L
     private const val MAX_REPEATS = 3
 
-    /** How long SandFly has to focus the first item of the window when it opens. */
+    /** How long Karsa has to focus the first item of the window when it opens. */
     private const val FIRST_FOCUS_MS = 2500L
 
     /** One-finger swipes, double tap, and double tap and hold. */

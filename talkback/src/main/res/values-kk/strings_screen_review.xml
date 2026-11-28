@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Жолдың соңын шолу</string>
     <string name="keycombo_menu_review_click">Шолу курсорында басу</string>
     <string name="keycombo_menu_review_long_click">Шолу курсорында ұзақ басу</string>
-    <string name="keycombo_menu_review_move_to_focus">Шолу курсорын SandFly фокусына жылжыту</string>
-    <string name="keycombo_menu_focus_review_cursor">SandFly фокусын шолу курсорына жылжыту</string>
+    <string name="keycombo_menu_review_move_to_focus">Шолу курсорын Karsa фокусына жылжыту</string>
+    <string name="keycombo_menu_focus_review_cursor">Karsa фокусын шолу курсорына жылжыту</string>
     <string name="keycombo_menu_review_cursor_on">Шолу курсорын қосу</string>
     <string name="keycombo_menu_review_cursor_off">Шолу курсорын өшіру</string>
     <string name="keycombo_menu_recognize_screen_text">Экрандағы мәтінді тану</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">Келесі объекті жоқ</string>
     <string name="object_navigation_no_previous">Алдыңғы объекті жоқ</string>
     <string name="no_focusable_item">Фокусталатын элемент жоқ</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">SandFly пернесінсіз басылған пернелерді осы қолданбаға жіберу</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Karsa пернесінсіз басылған пернелерді осы қолданбаға жіберу</string>
     <string name="pass_keys_to_app_on">Пернелер %1$s қолданбасына жіберілуде</string>
     <string name="pass_keys_to_app_off">Пернелер %1$s қолданбасына жіберілмейді</string>
     <plurals name="object_navigation_group">
         <item quantity="one">Топ, %d элемент</item>
         <item quantity="other">Топ, %d элемент</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">SandFly пернетақта енгізуін қосу не өшіру</string>
-    <string name="keyboard_input_off">SandFly пернетақта енгізуі өшірулі</string>
-    <string name="keyboard_input_on">SandFly пернетақта енгізуі қосулы</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Karsa пернетақта енгізуін қосу не өшіру</string>
+    <string name="keyboard_input_off">Karsa пернетақта енгізуі өшірулі</string>
+    <string name="keyboard_input_on">Karsa пернетақта енгізуі қосулы</string>
 </resources>

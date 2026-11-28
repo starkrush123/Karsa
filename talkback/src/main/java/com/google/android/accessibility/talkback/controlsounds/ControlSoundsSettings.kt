@@ -37,7 +37,7 @@ object ControlSoundsSettings {
 
   /**
    * Whether to still say "button" and the like when a control's sound plays. Until set, it is on
-   * with SandFly's own theme and off with others.
+   * with Karsa's own theme and off with others.
    */
   @JvmStatic
   fun speakRoles(prefs: SharedPreferences): Boolean =

@@ -268,7 +268,7 @@ public class AccessibilityNodeInfoUtils {
           ROLE_SCROLL_VIEW,
           ROLE_HORIZONTAL_SCROLL_VIEW,
           ROLE_WEB_VIEW,
-          // SandFly: areas of an app, so container navigation stops at its bars too.
+          // Karsa: areas of an app, so container navigation stops at its bars too.
           ROLE_TAB_BAR,
           ROLE_NAVIGATION,
           ROLE_SEARCH);

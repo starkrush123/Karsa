@@ -6,17 +6,17 @@
     <string name="item_file_keymaps">కీమ్యాప్‌లు</string>
     <string name="item_file_exported">ఎగుమతి చేయబడింది</string>
     <string name="item_file_export_failed">ఎగుమతి చేయలేకపోయింది</string>
-    <string name="item_file_not_read">ఈ ఫైల్ SandFly ఐటెమ్ ఫైల్ కాదు, లేదా చదవలేకపోయింది</string>
+    <string name="item_file_not_read">ఈ ఫైల్ Karsa ఐటెమ్ ఫైల్ కాదు, లేదా చదవలేకపోయింది</string>
     <string name="item_file_settings_file">ఇది సెట్టింగ్‌ల ఫైల్. బ్యాకప్, పునరుద్ధరణ &gt; సెట్టింగ్‌లను దిగుమతి చేయండి ద్వారా దీన్ని దిగుమతి చేయండి</string>
-    <string name="item_file_newer">ఈ ఫైల్ SandFly యొక్క కొత్త వెర్షన్‌కు చెందినది</string>
+    <string name="item_file_newer">ఈ ఫైల్ Karsa యొక్క కొత్త వెర్షన్‌కు చెందినది</string>
     <string name="item_file_nothing_imported">ఏదీ దిగుమతి కాలేదు</string>
     <string name="item_file_imported">దిగుమతి చేయబడింది: <xliff:g id="items" example="2 macros, 1 gesture profile">%1$s</xliff:g></string>
     <string name="item_file_left_out">వదిలివేయబడినవి:</string>
     <string name="item_file_problem_not_read"><xliff:g id="kind" example="Macros">%1$s</xliff:g>, ఐటెమ్ <xliff:g id="number" example="3">%2$d</xliff:g>: చదవలేదు</string>
     <string name="item_file_problem_command"><xliff:g id="item" example="Open mail">%1$s</xliff:g>: తెలియని ఆదేశం <xliff:g id="command" example="READ_ALL">%2$s</xliff:g></string>
     <string name="item_file_problem_gesture"><xliff:g id="item" example="Reading">%1$s</xliff:g>: తెలియని సంజ్ఞ <xliff:g id="gesture" example="pref_shortcut_spin">%2$s</xliff:g></string>
-    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: కీలు అర్థం కాలేదు: <xliff:g id="keys" example="SandFly+Foo">%2$s</xliff:g></string>
-    <string name="item_file_problem_keys_taken"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: కీలు ఇప్పటికే వాడుకలో ఉన్నాయి: <xliff:g id="keys" example="SandFly+H">%2$s</xliff:g></string>
+    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: కీలు అర్థం కాలేదు: <xliff:g id="keys" example="Karsa+Foo">%2$s</xliff:g></string>
+    <string name="item_file_problem_keys_taken"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: కీలు ఇప్పటికే వాడుకలో ఉన్నాయి: <xliff:g id="keys" example="Karsa+H">%2$s</xliff:g></string>
     <string name="item_file_problem_setting"><xliff:g id="item" example="Reading">%1$s</xliff:g>: సెట్టింగ్ <xliff:g id="key" example="pref_vibration">%2$s</xliff:g> తెలియనిది, ప్రొఫైల్‌లో ఉండకూడనిది, లేదా తప్పు రకం విలువ కలిగి ఉంది</string>
     <string name="item_file_problem_regex"><xliff:g id="dictionary" example="Speech dictionary">%1$s</xliff:g>: రెగ్యులర్ ఎక్స్‌ప్రెషన్ తిరస్కరించబడింది: <xliff:g id="expression" example="(a+)+">%2$s</xliff:g></string>
     <string name="item_file_problem_limit"><xliff:g id="kind" example="Symbol dictionary">%1$s</xliff:g>: గరిష్టంగా <xliff:g id="number" example="500">%2$d</xliff:g> ఐటెమ్‌లు</string>

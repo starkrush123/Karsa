@@ -261,7 +261,7 @@ class DirectTouchControllerTest {
     assertTranscript()
 
     request(DirectTouchTarget.Areas(screenAreas = listOf(Rect(0, 0, 1080, 1170))))
-    // The status bar stays with SandFly.
+    // The status bar stays with Karsa.
     assertTranscript("region [0,80][1080,1170] complex=false", "say \"Direct touch on\"")
 
     transcript.clear()
@@ -390,7 +390,7 @@ class DirectTouchControllerTest {
     assertEquals(listOf(NAVIGATION_BAR_REGION), transcript.distinct())
 
     // The keyboard draws itself in an accessibility overlay instead of an input method window.
-    // The overlay goes with every region sent, so a region sent before SandFly saw the overlay
+    // The overlay goes with every region sent, so a region sent before Karsa saw the overlay
     // can't keep the keyboard's touches.
     transcript.clear()
     windowsChange(
@@ -539,7 +539,7 @@ class DirectTouchControllerTest {
       keyboard(BRAILLE_KEYBOARD_PACKAGE, Rect(0, 1500, 1080, 2220)),
     )
 
-    // The keyboard stays with SandFly.
+    // The keyboard stays with Karsa.
     assertEquals(listOf("region [0,80][1080,1500] complex=false"), transcript.distinct())
   }
 

@@ -31,7 +31,7 @@ import com.google.android.accessibility.talkback.preference.PreferencesActivityU
 import com.google.android.accessibility.utils.SharedPreferencesUtils;
 import java.util.List;
 
-/** SandFly menu: the items in the menu, in order, and those that aren't. */
+/** Karsa menu: the items in the menu, in order, and those that aren't. */
 public class ContextMenuFragment extends ItemListFragment {
 
   // Prevents from runtime exception that will occur in some cases during state restore if the
@@ -53,12 +53,12 @@ public class ContextMenuFragment extends ItemListFragment {
 
   @Override
   protected String getOrderKey() {
-    return ItemOrder.SANDFLY_MENU_KEY;
+    return ItemOrder.KARSA_MENU_KEY;
   }
 
   @Override
   protected int getNotInListTitle() {
-    return R.string.item_list_not_in_sandfly_menu;
+    return R.string.item_list_not_in_karsa_menu;
   }
 
   @Override

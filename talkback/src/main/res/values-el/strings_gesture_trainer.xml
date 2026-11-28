@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Πατήστε <xliff:g id="taps">%1$s</xliff:g> με <xliff:g id="fingers">%2$s</xliff:g>. Ακουμπήστε τα δάχτυλα μαζί και σηκώστε τα μαζί, γρήγορα, χωρίς να τα σύρετε.</string>
     <string name="gesture_trainer_how_taps_quick">Κάντε τα πατήματα γρήγορα και στο ίδιο σημείο: το επόμενο πάτημα πρέπει να γίνει εντός <xliff:g id="gap">%1$d</xliff:g> ms από το προηγούμενο.</string>
     <string name="gesture_trainer_how_hold">Ακουμπήστε <xliff:g id="fingers">%1$s</xliff:g> στην οθόνη μαζί και κρατήστε τα ακίνητα, χωρίς να τα σύρετε, για τουλάχιστον <xliff:g id="hold">%2$d</xliff:g> ms.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Αν δεν έχει εκχωρηθεί άλλη εντολή, αυτή η κίνηση απενεργοποιεί το SandFly. Στην εκπαίδευση δεν εκτελεί τίποτα.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Αν δεν έχει εκχωρηθεί άλλη εντολή, αυτή η κίνηση απενεργοποιεί το Karsa. Στην εκπαίδευση δεν εκτελεί τίποτα.</string>
     <string name="gesture_trainer_how_taps_hold">Πατήστε <xliff:g id="taps">%1$s</xliff:g> με <xliff:g id="fingers">%2$s</xliff:g> και στο τελευταίο πάτημα αφήστε τα δάχτυλα στην οθόνη, ακίνητα, για τουλάχιστον <xliff:g id="hold">%3$d</xliff:g> ms.</string>
     <string name="gesture_trainer_how_three_finger_hand">Χρησιμοποιήστε τον αντίχειρα, τον δείκτη και τον μέσο.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Τοποθετήστε τον δείκτη και τον μέσο τον έναν δίπλα στον άλλον, και τον αντίχειρα και τον παράμεσο λίγα εκατοστά μακριά, έναν σε κάθε πλευρά. Μετά φέρτε και τις τέσσερις άκρες των δαχτύλων μαζί σε ένα σημείο.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Οι ανακινήσεις είναι ελαφριές. Μεγαλύτερη τιμή στη ρύθμιση <xliff:g id="setting">%1$s</xliff:g> εντοπίζει ελαφρύτερες ανακινήσεις και ίσως εντοπίσει τη μεταφορά του τηλεφώνου ως ανακίνηση.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Το δεύτερο σύρσιμο ξεκινά αργά. Μεγαλύτερη τιμή στη ρύθμιση <xliff:g id="setting">%1$s</xliff:g> επιτρέπει πιο αργό δεύτερο σύρσιμο και τότε ένα μονό σύρσιμο περιμένει περισσότερο πριν εκτελεστεί.</string>
     <string name="gesture_trainer_scrub_two_finger_on">Η ρύθμιση <xliff:g id="setting">%1$s</xliff:g> είναι ενεργή.</string>
-    <string name="gesture_trainer_scrub_two_finger_off">Η ρύθμιση <xliff:g id="setting">%1$s</xliff:g> είναι ανενεργή: τα συρσίματα με 2 δάχτυλα κάνουν κύλιση στην εφαρμογή και ένα τρίψιμο κάνει κυρίως κι αυτό κύλιση. Με τη ρύθμιση ενεργή, τα συρσίματα με 2 δάχτυλα εκτελούν εντολές του SandFly αντί για κύλιση.</string>
+    <string name="gesture_trainer_scrub_two_finger_off">Η ρύθμιση <xliff:g id="setting">%1$s</xliff:g> είναι ανενεργή: τα συρσίματα με 2 δάχτυλα κάνουν κύλιση στην εφαρμογή και ένα τρίψιμο κάνει κυρίως κι αυτό κύλιση. Με τη ρύθμιση ενεργή, τα συρσίματα με 2 δάχτυλα εκτελούν εντολές του Karsa αντί για κύλιση.</string>
     <string name="gesture_trainer_measure_first_stroke">πρώτο σύρσιμο <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">δεύτερο σύρσιμο <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">ολόκληρη η κίνηση <xliff:g id="ms">%1$d</xliff:g> ms</string>

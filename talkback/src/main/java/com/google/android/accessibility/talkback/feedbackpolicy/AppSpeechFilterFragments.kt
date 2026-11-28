@@ -55,7 +55,7 @@ class SpeakUserFocusAppsFragment :
 
 /**
  * Verbosity > Keyboards with their own speech: the keyboards whose keys, typing and cursor movement
- * SandFly doesn't speak while they are shown.
+ * Karsa doesn't speak while they are shown.
  */
 class KeyboardsWithOwnSpeechFragment :
   NotificationCodeFragment(R.string.title_pref_keyboards_with_own_speech) {

@@ -1,10 +1,10 @@
-name = "sandfly-reports"
+name = "karsa-reports"
 main = "src/index.js"
 compatibility_date = "2026-10-01"
 
 [vars]
 # The private repository that receives the reports.
-REPO = "aaron-gh/SandFly-reports"
+REPO = "aaron-gh/Karsa-reports"
 
 # Two reports a minute from one address.
 [[ratelimits]]
@@ -12,7 +12,7 @@ name = "PER_ADDRESS"
 namespace_id = "1001"
 simple = { limit = 2, period = 60 }
 
-# Reading replies: SandFly reads up to three times within seconds when Reports is opened.
+# Reading replies: Karsa reads up to three times within seconds when Reports is opened.
 [[ratelimits]]
 name = "THREADS_PER_ADDRESS"
 namespace_id = "1002"

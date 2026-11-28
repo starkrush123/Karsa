@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">סקירת סוף השורה</string>
     <string name="keycombo_menu_review_click">לחיצה במיקום סמן הסקירה</string>
     <string name="keycombo_menu_review_long_click">לחיצה ארוכה במיקום סמן הסקירה</string>
-    <string name="keycombo_menu_review_move_to_focus">העברת סמן הסקירה למיקוד של SandFly</string>
-    <string name="keycombo_menu_focus_review_cursor">העברת המיקוד של SandFly לסמן הסקירה</string>
+    <string name="keycombo_menu_review_move_to_focus">העברת סמן הסקירה למיקוד של Karsa</string>
+    <string name="keycombo_menu_focus_review_cursor">העברת המיקוד של Karsa לסמן הסקירה</string>
     <string name="keycombo_menu_review_cursor_on">הפעלת סמן הסקירה</string>
     <string name="keycombo_menu_review_cursor_off">השבתת סמן הסקירה</string>
     <string name="keycombo_menu_recognize_screen_text">זיהוי טקסט במסך</string>
@@ -46,7 +46,7 @@
     <string name="object_navigation_no_next">אין אובייקט הבא</string>
     <string name="object_navigation_no_previous">אין אובייקט קודם</string>
     <string name="no_focusable_item">אין פריט שניתן למיקוד</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">העברת מקשים בלי מקש SandFly לאפליקציה הזו</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">העברת מקשים בלי מקש Karsa לאפליקציה הזו</string>
     <string name="pass_keys_to_app_on">המקשים מועברים אל %1$s</string>
     <string name="pass_keys_to_app_off">המקשים לא מועברים אל %1$s</string>
     <plurals name="object_navigation_group">
@@ -54,7 +54,7 @@
         <item quantity="two">קבוצה, %d פריטים</item>
         <item quantity="other">קבוצה, %d פריטים</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">הפעלה או השבתה של קלט המקלדת ב-SandFly</string>
-    <string name="keyboard_input_off">קלט המקלדת ב-SandFly מושבת</string>
-    <string name="keyboard_input_on">קלט המקלדת ב-SandFly מופעל</string>
+    <string name="keycombo_menu_toggle_keyboard_input">הפעלה או השבתה של קלט המקלדת ב-Karsa</string>
+    <string name="keyboard_input_off">קלט המקלדת ב-Karsa מושבת</string>
+    <string name="keyboard_input_on">קלט המקלדת ב-Karsa מופעל</string>
 </resources>

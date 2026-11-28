@@ -184,7 +184,7 @@ import com.google.android.accessibility.talkback.utils.FocusIndicatorUtils;
 import com.google.android.accessibility.talkback.utils.GeminiCommandUtils;
 import com.google.android.accessibility.talkback.keyboard.CharacterChooser;
 import com.google.android.accessibility.talkback.keyboard.KeyComboManager;
-import com.google.android.accessibility.talkback.keyboard.SandFlyKeyboardHost;
+import com.google.android.accessibility.talkback.keyboard.KarsaKeyboardHost;
 import com.google.android.accessibility.talkback.labeling.LabelDialogManager;
 import com.google.android.accessibility.talkback.keyboard.NextKeyboard;
 import com.google.android.accessibility.talkback.overview.PreviousApp;
@@ -818,36 +818,36 @@ public class GestureController {
     } else if (action.equals(service.getString(R.string.shortcut_value_search_emoji))
         || action.equals(service.getString(R.string.shortcut_value_choose_symbol))) {
       result =
-          SandFlyKeyboardHost.openChooser(
+          KarsaKeyboardHost.openChooser(
               action.equals(service.getString(R.string.shortcut_value_search_emoji))
                   ? CharacterChooser.Kind.EMOJI
                   : CharacterChooser.Kind.SYMBOL);
       if (!result) {
-        SandFlyKeyboardHost.speak(service.getString(R.string.sandfly_keyboard_needed));
+        KarsaKeyboardHost.speak(service.getString(R.string.karsa_keyboard_needed));
       }
     } else if (action.equals(service.getString(R.string.shortcut_value_toggle_editing_mode))) {
-      result = SandFlyKeyboardHost.toggleEditingMode();
+      result = KarsaKeyboardHost.toggleEditingMode();
       if (!result) {
-        SandFlyKeyboardHost.speak(service.getString(R.string.sandfly_keyboard_needed));
+        KarsaKeyboardHost.speak(service.getString(R.string.karsa_keyboard_needed));
       }
     } else if (action.equals(service.getString(R.string.shortcut_value_spell_password_field))) {
-      // Only the SandFly keyboard has the text of a password field.
-      result = SandFlyKeyboardHost.spellPasswordField();
+      // Only the Karsa keyboard has the text of a password field.
+      result = KarsaKeyboardHost.spellPasswordField();
       if (!result) {
-        SandFlyKeyboardHost.speak(service.getString(R.string.sandfly_keyboard_needed));
+        KarsaKeyboardHost.speak(service.getString(R.string.karsa_keyboard_needed));
       }
     } else if (action.equals(service.getString(R.string.shortcut_value_next_word_suggestion))
         || action.equals(service.getString(R.string.shortcut_value_previous_word_suggestion))) {
       String said =
-          SandFlyKeyboardHost.stepSuggestion(
+          KarsaKeyboardHost.stepSuggestion(
               action.equals(service.getString(R.string.shortcut_value_next_word_suggestion)));
       result = said != null;
-      SandFlyKeyboardHost.speak(
-          said != null ? said : service.getString(R.string.sandfly_keyboard_needed));
+      KarsaKeyboardHost.speak(
+          said != null ? said : service.getString(R.string.karsa_keyboard_needed));
     } else if (action.equals(service.getString(R.string.shortcut_value_type_word_suggestion))) {
-      result = SandFlyKeyboardHost.typeSuggestion();
+      result = KarsaKeyboardHost.typeSuggestion();
       if (!result) {
-        SandFlyKeyboardHost.speak(service.getString(R.string.sandfly_keyboard_needed));
+        KarsaKeyboardHost.speak(service.getString(R.string.karsa_keyboard_needed));
       }
     } else if (action.equals(service.getString(R.string.shortcut_value_refresh))) {
       result = pullToRefresh.refresh(eventId);
@@ -1020,7 +1020,7 @@ public class GestureController {
       selectorController.changeVoiceProfile(eventId, /* isNext= */ false);
     } else if (action.equals(service.getString(R.string.shortcut_value_next_voice_profile))) {
       selectorController.changeVoiceProfile(eventId, /* isNext= */ true);
-    } else if (action.equals(service.getString(R.string.shortcut_value_turn_off_sandfly))) {
+    } else if (action.equals(service.getString(R.string.shortcut_value_turn_off_karsa))) {
       service.showDisableTalkBackDialog();
       result = true;
     } else if (action.equals(service.getString(R.string.shortcut_value_gesture_profiles))) {
@@ -1795,8 +1795,8 @@ public class GestureController {
   }
 
   /**
-   * While SandFly takes two-finger swipes, the lock screen and the launcher never see one, so the
-   * gesture for Scroll up, Two-finger swipe up by default, sends SandFly's own swipe up there
+   * While Karsa takes two-finger swipes, the lock screen and the launcher never see one, so the
+   * gesture for Scroll up, Two-finger swipe up by default, sends Karsa's own swipe up there
    * instead of scrolling: two fingers on the lock screen to unlock it or show the PIN, pattern or
    * password, one finger on the launcher to open its apps list. A gesture with another command,
    * Two-finger swipe up included, runs that command. Returns whether the swipe was sent.

@@ -21,44 +21,44 @@ import com.google.android.accessibility.talkback.R
 
 /**
  * The default shortcuts of the BlackBerry keymap: the BlackBerry 10 Screen Reader's keys for an
- * external keyboard (OS 10.3), with the SandFly key for Ctrl, on keyboard phones such as the Zinwa
+ * external keyboard (OS 10.3), with the Karsa key for Ctrl, on keyboard phones such as the Zinwa
  * Q25 and the BlackBerry KEYone and KEY2, which have no Ctrl key.
  *
- * - SandFly key + A reads from the top, + Shift + A from the current item.
- * - SandFly key + Enter speaks the item in focus.
- * - SandFly key + S stops speech, + Shift + S hides or shows the screen (Dark Screen Mode).
- * - SandFly key + . says where the focus is.
+ * - Karsa key + A reads from the top, + Shift + A from the current item.
+ * - Karsa key + Enter speaks the item in focus.
+ * - Karsa key + S stops speech, + Shift + S hides or shows the screen (Dark Screen Mode).
+ * - Karsa key + . says where the focus is.
  * - The arrow keys, such as those a trackpad sends, move by the text chunk with right
  *   and left, and change the size of the text chunk with up and down (arrow key navigation).
  *
- * - SandFly key + Shift + T starts Quick Tasks.
+ * - Karsa key + Shift + T starts Quick Tasks.
  *
  * The rest are the keyboard phone keymap's. Its shortcuts on keys that BlackBerry uses move: long
- * press to SandFly key + Shift + Enter, search to SandFly key + Shift + Space, SandFly settings to
- * SandFly key + Shift + O, describe image to SandFly key + Z, which hid the screen there.
+ * press to Karsa key + Shift + Enter, search to Karsa key + Shift + Space, Karsa settings to
+ * Karsa key + Shift + O, describe image to Karsa key + Z, which hid the screen there.
  */
 object BlackBerryKeymap : KeymapDefaults() {
   override val defaults: Map<Int, KeyCombo> =
     buildMap {
       putAll(KeyboardPhoneKeymap.defaults)
 
-      put(R.string.keycombo_shortcut_other_read_from_top, sandFly(NONE, KeyEvent.KEYCODE_A))
-      put(R.string.keycombo_shortcut_other_read_from_cursor_item, sandFly(SHIFT, KeyEvent.KEYCODE_A))
-      put(R.string.keycombo_shortcut_global_refocus_current_node, sandFly(NONE, KeyEvent.KEYCODE_ENTER))
-      put(R.string.keycombo_shortcut_global_hide_or_show_screen, sandFly(SHIFT, KeyEvent.KEYCODE_S))
-      put(R.string.keycombo_shortcut_global_announce_current_title, sandFly(NONE, KeyEvent.KEYCODE_PERIOD))
+      put(R.string.keycombo_shortcut_other_read_from_top, karsa(NONE, KeyEvent.KEYCODE_A))
+      put(R.string.keycombo_shortcut_other_read_from_cursor_item, karsa(SHIFT, KeyEvent.KEYCODE_A))
+      put(R.string.keycombo_shortcut_global_refocus_current_node, karsa(NONE, KeyEvent.KEYCODE_ENTER))
+      put(R.string.keycombo_shortcut_global_hide_or_show_screen, karsa(SHIFT, KeyEvent.KEYCODE_S))
+      put(R.string.keycombo_shortcut_global_announce_current_title, karsa(NONE, KeyEvent.KEYCODE_PERIOD))
 
-      put(R.string.keycombo_shortcut_perform_long_click, sandFly(SHIFT, KeyEvent.KEYCODE_ENTER))
-      put(R.string.keycombo_shortcut_other_toggle_search, sandFly(SHIFT, KeyEvent.KEYCODE_SPACE))
-      put(R.string.keycombo_shortcut_other_open_talkback_settings, sandFly(SHIFT, KeyEvent.KEYCODE_O))
-      put(R.string.keycombo_shortcut_global_describe_image, sandFly(NONE, KeyEvent.KEYCODE_Z))
+      put(R.string.keycombo_shortcut_perform_long_click, karsa(SHIFT, KeyEvent.KEYCODE_ENTER))
+      put(R.string.keycombo_shortcut_other_toggle_search, karsa(SHIFT, KeyEvent.KEYCODE_SPACE))
+      put(R.string.keycombo_shortcut_other_open_talkback_settings, karsa(SHIFT, KeyEvent.KEYCODE_O))
+      put(R.string.keycombo_shortcut_global_describe_image, karsa(NONE, KeyEvent.KEYCODE_Z))
     }
 
   // S stops speech, as Ctrl + S does on BlackBerry 10; Quick Tasks had no key there.
   override val commandDefaults: Map<Int, KeyCombo> =
     KeyboardPhoneKeymap.commandDefaults +
       mapOf(
-        R.string.shortcut_value_pause_or_resume_feedback to sandFly(NONE, KeyEvent.KEYCODE_S),
-        R.string.shortcut_value_quick_tasks to sandFly(SHIFT, KeyEvent.KEYCODE_T),
+        R.string.shortcut_value_pause_or_resume_feedback to karsa(NONE, KeyEvent.KEYCODE_S),
+        R.string.shortcut_value_quick_tasks to karsa(SHIFT, KeyEvent.KEYCODE_T),
       )
 }

@@ -317,7 +317,7 @@ class JumpToNextRowTest {
 
   @Test
   fun itemAtTheEdgeLeavesWithAPageNotMeasured() {
-    // SandFly#72: a settings row ending at the bottom of a list 2112 px tall, whose page scrolled
+    // Karsa#72: a settings row ending at the bottom of a list 2112 px tall, whose page scrolled
     // 2120 px.
     val list = Rect(0, 364, 1220, 2476)
     assertFalse(FocusProcessorForLogicalNavigation.staysAfterPage(Rect(0, 2280, 1220, 2476), list, 0, 183, true))

@@ -573,7 +573,7 @@ abstract class NotificationCodeFragment(@StringRes private val title: Int) : Tal
           Outcome.BUSY -> R.string.notification_outcome_busy
           Outcome.CALL -> R.string.notification_outcome_call
           Outcome.WAITING -> R.string.notification_outcome_waiting
-          Outcome.READ_IN_SANDFLY_VOICE -> R.string.notification_outcome_sandfly_voice
+          Outcome.READ_IN_KARSA_VOICE -> R.string.notification_outcome_karsa_voice
           Outcome.SILENCED -> R.string.notification_outcome_silenced
           Outcome.CANCELLED -> R.string.notification_outcome_cancelled
           Outcome.TOO_MANY -> R.string.notification_outcome_too_many
@@ -611,7 +611,7 @@ class NotificationAppsFragment : NotificationCodeFragment(R.string.notification_
             modeText(context, app.mode),
             app.spokenName.takeIf { it.isNotEmpty() }?.let { getString(R.string.notification_app_said_as, it) },
             app.voiceProfile?.let { id ->
-              if (id.isEmpty()) getString(R.string.notification_action_voice_sandfly)
+              if (id.isEmpty()) getString(R.string.notification_action_voice_karsa)
               else getString(R.string.notification_action_voice_value, voiceNames[id] ?: getString(R.string.notification_voice_removed))
             },
           )
@@ -697,13 +697,13 @@ class NotificationAppFragment : NotificationCodeFragment(R.string.notification_a
         null
       }
     }
-    // Null is the voice of every notification, empty SandFly's voice.
+    // Null is the voice of every notification, empty Karsa's voice.
     val voiceNames = voiceProfileNames(context)
     val voiceIds = listOf<String?>(null, "") + voiceNames.keys
     fun voiceText(id: String?) =
       when (id) {
         null -> getString(R.string.notification_app_mode_default)
-        "" -> getString(R.string.notification_voice_sandfly)
+        "" -> getString(R.string.notification_voice_karsa)
         else -> voiceNames[id] ?: getString(R.string.notification_voice_removed)
       }
     screen.action(getString(R.string.notification_voice_title), voiceText(app.voiceProfile)) {
@@ -803,7 +803,7 @@ class NotificationWordsFragment : NotificationCodeFragment(R.string.notification
 }
 
 /**
- * Notifications > History: the notifications that arrived since SandFly started, whether each
+ * Notifications > History: the notifications that arrived since Karsa started, whether each
  * was read, and settings made from one.
  */
 class NotificationHistoryFragment : NotificationCodeFragment(R.string.notification_history_title) {

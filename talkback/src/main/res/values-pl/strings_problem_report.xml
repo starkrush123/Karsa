@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">Kroki do odtworzenia</string>
     <string name="title_pref_problem_report_email">E-mail do odpowiedzi</string>
     <string name="title_pref_problem_report_device">Dołącz informacje o urządzeniu</string>
-    <string name="title_pref_problem_report_log">Dołącz dziennik SandFly</string>
+    <string name="title_pref_problem_report_log">Dołącz dziennik Karsa</string>
     <string name="summary_pref_problem_report_log">Może zawierać tekst z ekranu</string>
     <string name="title_pref_problem_report_send">Wyślij</string>
     <string name="summary_pref_problem_report_sending">Wysyłanie</string>

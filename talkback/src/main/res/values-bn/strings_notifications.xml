@@ -37,7 +37,7 @@
     <string name="notification_private_format_message">ব্যক্তিগত বিজ্ঞপ্তির বিষয়বস্তুর বদলে বলা হয়। স্থানধারক: {app}, {category} এবং {time}।</string>
     <string name="notification_category_voice">ভয়েস</string>
     <string name="notification_voice_title">ভয়েস</string>
-    <string name="notification_voice_sandfly">SandFly এর কন্ঠ</string>
+    <string name="notification_voice_karsa">Karsa এর কন্ঠ</string>
     <string name="notification_detect_language_title">ভাষা সনাক্ত করুন</string>
     <string name="notification_detect_language_summary">প্রতিটি বিজ্ঞপ্তি যে ভাষায় লেখা, সেই ভাষায় বলে। টেক্সট-টু-স্পিচ-এ “অটোমেটিক ভাষা পরিবর্তন করুন” দরকার।</string>
     <string name="notification_sound_before_title">বিজ্ঞপ্তির আগে শব্দ</string>
@@ -117,7 +117,7 @@
     <string name="notification_summary_newest_first_title">নতুনগুলো আগে</string>
     <string name="notification_summary_name_title">আপনার নাম</string>
     <string name="notification_summary_gap_title">বিজ্ঞপ্তিগুলির মধ্যে বিরতি</string>
-    <string name="notification_summary_needs_sandfly">বিজ্ঞপ্তি পড়তে SandFly চালু করুন</string>
+    <string name="notification_summary_needs_karsa">বিজ্ঞপ্তি পড়তে Karsa চালু করুন</string>
     <string name="notification_summary_no_access">বিজ্ঞপ্তির অ্যাক্সেস বন্ধ আছে</string>
     <string name="notification_summary_morning">শুভ সকাল।</string>
     <string name="notification_summary_afternoon">শুভ বিকাল।</string>
@@ -199,7 +199,7 @@
     <string name="notification_outcome_busy">পড়া হয়নি: আরেকটি বিজ্ঞপ্তি পড়া হয়েছে</string>
     <string name="notification_outcome_call">কল হিসেবে ঘোষণা করা হয়েছে</string>
     <string name="notification_outcome_waiting">পড়ার জন্য অপেক্ষা করছে</string>
-    <string name="notification_outcome_sandfly_voice">SandFly-এর ভয়েসে পড়া হয়েছে: ভয়েস প্রোফাইল ব্যর্থ হয়েছে</string>
+    <string name="notification_outcome_karsa_voice">Karsa-এর ভয়েসে পড়া হয়েছে: ভয়েস প্রোফাইল ব্যর্থ হয়েছে</string>
     <string name="notification_outcome_silenced">পড়া হয়নি: স্পিচ নীরব করা হয়েছে</string>
     <string name="notification_outcome_cancelled">পড়া হয়নি: শুরু হওয়ার আগে থামানো হয়েছে</string>
     <string name="notification_outcome_too_many">পড়া হয়নি: অনেক বেশি বিজ্ঞপ্তি অপেক্ষায়</string>
@@ -251,7 +251,7 @@
     <string name="notification_time_end">পর্যন্ত</string>
     <string name="notification_time_days">দিন</string>
     <string name="notification_time_range"><xliff:g id="start" example="22:00">%1$s</xliff:g> থেকে <xliff:g id="end" example="07:00">%2$s</xliff:g></string>
-    <string name="notification_permission_needed">এই শর্তটির জন্য SandFly-এর ওই অনুমতি প্রয়োজন</string>
+    <string name="notification_permission_needed">এই শর্তটির জন্য Karsa-এর ওই অনুমতি প্রয়োজন</string>
     <string name="notification_cond_bluetooth"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g> সংযুক্ত</string>
     <string name="notification_cond_bluetooth_not"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g> সংযুক্ত নেই</string>
     <string name="notification_cond_bluetooth_any">একটি Bluetooth অডিও ডিভাইস সংযুক্ত আছে</string>
@@ -296,13 +296,13 @@
     <string name="notification_action_always_read">শান্ত ঘন্টায় এবং বিজ্ঞপ্তি না পড়ার অন্যান্য সময়েও পড়ুন</string>
     <string name="notification_action_voice">ভয়েস প্রোফাইল দিয়ে পড়ুন</string>
     <string name="notification_action_voice_value"><xliff:g id="profile" example="DECtalk">%1$s</xliff:g> দিয়ে পড়ুন</string>
-    <string name="notification_action_voice_sandfly">SandFly-এর ভয়েসে পড়ুন</string>
+    <string name="notification_action_voice_karsa">Karsa-এর ভয়েসে পড়ুন</string>
     <string name="notification_voice_removed">সরানো ভয়েস প্রোফাইল</string>
     <string name="notification_action_format_value">স্পিচ ফর্ম্যাট <xliff:g id="format" example="{app}: {title}">%1$s</xliff:g> ব্যবহার করুন</string>
     <string name="notification_action_max_words_value"><xliff:g id="words" example="10 words">%1$s</xliff:g> পর্যন্ত পড়ুন</string>
     <string name="notification_off">বন্ধ</string>
     <string name="notification_on">চালু</string>
-    <string name="notification_never_again">SandFly রিস্টার্ট না হওয়া পর্যন্ত</string>
+    <string name="notification_never_again">Karsa রিস্টার্ট না হওয়া পর্যন্ত</string>
     <string name="notification_percent"><xliff:g id="percent" example="100">%1$d</xliff:g>%%</string>
     <string name="notification_speech_tile_label">উচ্চস্বরে বিজ্ঞপ্তি পড়া</string>
     <string name="notification_speech_now_on">জোরে জোরে বিজ্ঞপ্তি পড়া সক্ষম</string>
@@ -313,8 +313,8 @@
     <string name="shortcut_read_last_notification">শেষ বিজ্ঞপ্তিটি আবার পড়ুন</string>
     <string name="shortcut_stop_notification">বিজ্ঞপ্তি পড়া বন্ধ করুন</string>
     <string name="notification_test_posting">5 সেকেন্ড পরে একটি পরীক্ষামূলক বিজ্ঞপ্তি আসবে</string>
-    <string name="notification_test_not_allowed">প্রথমে SandFly-কে বিজ্ঞপ্তি দেখানোর অনুমতি দিন</string>
-    <string name="notification_test_content_title">SandFly পরীক্ষা</string>
+    <string name="notification_test_not_allowed">প্রথমে Karsa-কে বিজ্ঞপ্তি দেখানোর অনুমতি দিন</string>
+    <string name="notification_test_content_title">Karsa পরীক্ষা</string>
     <string name="notification_test_content_text">এটি একটি পরীক্ষামূলক বিজ্ঞপ্তি, যা আপনার বিজ্ঞপ্তি সেটিংস অনুযায়ী পড়া হয়। 123456</string>
     <string name="notification_automation_on">বিজ্ঞপ্তি পড়া চালু করুন</string>
     <string name="notification_automation_off">বিজ্ঞপ্তি পড়া বন্ধ করুন</string>
@@ -398,5 +398,5 @@
         <item quantity="one"><xliff:g id="percent" example="1">%d</xliff:g> শতাংশ</item>
         <item quantity="other"><xliff:g id="percent" example="76">%d</xliff:g> শতাংশ</item>
     </plurals>
-    <string name="notification_over_other_voice_title">SandFly-এর স্পিচের উপর অন্য ভয়েসে পড়ুন</string>
+    <string name="notification_over_other_voice_title">Karsa-এর স্পিচের উপর অন্য ভয়েসে পড়ুন</string>
 </resources>

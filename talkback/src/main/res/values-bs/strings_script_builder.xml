@@ -164,7 +164,7 @@
     <string name="script_builder_speech_find">Tekst za zamjenu</string>
     <string name="script_builder_speech_replace_with">Zamijeni sa</string>
     <string name="script_builder_speech_text">Tekst</string>
-    <string name="script_builder_speech_text_help">{text} je ono što bi SandFly izgovorio.</string>
+    <string name="script_builder_speech_text_help">{text} je ono što bi Karsa izgovorio.</string>
     <string name="script_builder_when_app_leave">Kada se aplikacija zatvori</string>
     <string name="script_builder_when_text_change">Kada se tekst promijeni</string>
     <string name="script_builder_when_content_change">Kada se ekran promijeni</string>
@@ -184,7 +184,7 @@
     <string name="script_builder_time">Vrijeme</string>
     <string name="script_builder_time_error">Unesite vrijeme, npr. 08:30</string>
     <string name="script_builder_command_defaults">Zadane postavke pri dijeljenju</string>
-    <string name="script_builder_command_menu">U meniju SandFlya</string>
+    <string name="script_builder_command_menu">U meniju Karsaa</string>
     <string name="script_builder_command_control">Kao kontrola za čitanje</string>
     <string name="script_builder_command_gesture">Pokret</string>
     <string name="script_builder_command_keys">Tipke</string>
@@ -223,7 +223,7 @@
         <item quantity="other">Do %1$d nivoa</item>
     </plurals>
     <string name="script_builder_change_speech">Promijeni govor</string>
-    <string name="script_builder_change_speech_summary">Ukloni, zamijeni ili promijeni redoslijed onoga što SandFly izgovara za stavku</string>
+    <string name="script_builder_change_speech_summary">Ukloni, zamijeni ili promijeni redoslijed onoga što Karsa izgovara za stavku</string>
     <string name="script_builder_edits">Izmjene</string>
     <string name="script_builder_add_edit">Dodaj izmjenu</string>
     <string name="script_builder_edit_remove">Ukloni tekst</string>
@@ -279,9 +279,9 @@
     <string name="script_builder_read_place">Stavka %1$s u njoj</string>
     <string name="script_builder_read_text_before">Tekst prije njega</string>
     <string name="script_builder_read_above">Ako je prazno, koristi stavku iznad</string>
-    <string name="script_ai_build">Napravi skriptu pomoću SandFly Pro</string>
-    <string name="script_ai_change">Promijeni pomoću SandFly Pro</string>
-    <string name="script_ai_review">Napisao SandFly Pro</string>
+    <string name="script_ai_build">Napravi skriptu pomoću Karsa Pro</string>
+    <string name="script_ai_change">Promijeni pomoću Karsa Pro</string>
+    <string name="script_ai_review">Napisao Karsa Pro</string>
     <string name="script_ai_held">Nije dozvoljeno dok se ne prihvati: %1$s</string>
     <string name="script_ai_accept">Prihvati</string>
     <string name="script_ai_ask_changes">Zatraži izmjene</string>

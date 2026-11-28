@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">Cuando SandFly está activado, proporciona mensajes de voz para que puedas usar el dispositivo sin mirar a la pantalla. Puede resultar útil a personas invidentes o con baja visión.\n\nPara desplazarte por la pantalla con SandFly:\n• Desliza el dedo hacia la derecha o hacia la izquierda para pasar de un elemento a otro.\n• Toca dos veces un elemento para activarlo.\n• Arrastra dos dedos para desplazarte.\n\nPara desactivar SandFly:\n• Toca el interruptor. Aparecerá un contorno. Toca el interruptor dos veces.\n• En el mensaje de confirmación, toca Aceptar. A continuación, toca Aceptar dos veces.</string>
-  <string name="talkback_service_html_description"><![CDATA[Cuando SandFly está activado, tu dispositivo te lee mensajes de voz para que puedas usarlo sin mirar la pantalla. Esta función está pensada para usarse en situaciones en las que no se pueda mirar la pantalla o para personas a quienes les cueste verla.<br><br><b>Cómo usar SandFly</b><br>• Desliza hacia la derecha o hacia la izquierda para pasar de un elemento a otro.<br>• Toca dos veces para activar un elemento.<br>• Arrastra 2 dedos para desplazarte.<br><b>Cómo desactivar SandFly</b><br>1. En Ajustes, toca <b>Usar SandFly</b>. Aparecerá un contorno. Tócalo dos veces.<br>2. En el mensaje de confirmación, toca <b>Detener</b>. Aparecerá un contorno. Tócalo dos veces.]]></string>
+  <string name="talkback_service_description">Cuando Karsa está activado, proporciona mensajes de voz para que puedas usar el dispositivo sin mirar a la pantalla. Puede resultar útil a personas invidentes o con baja visión.\n\nPara desplazarte por la pantalla con Karsa:\n• Desliza el dedo hacia la derecha o hacia la izquierda para pasar de un elemento a otro.\n• Toca dos veces un elemento para activarlo.\n• Arrastra dos dedos para desplazarte.\n\nPara desactivar Karsa:\n• Toca el interruptor. Aparecerá un contorno. Toca el interruptor dos veces.\n• En el mensaje de confirmación, toca Aceptar. A continuación, toca Aceptar dos veces.</string>
+  <string name="talkback_service_html_description"><![CDATA[Cuando Karsa está activado, tu dispositivo te lee mensajes de voz para que puedas usarlo sin mirar la pantalla. Esta función está pensada para usarse en situaciones en las que no se pueda mirar la pantalla o para personas a quienes les cueste verla.<br><br><b>Cómo usar Karsa</b><br>• Desliza hacia la derecha o hacia la izquierda para pasar de un elemento a otro.<br>• Toca dos veces para activar un elemento.<br>• Arrastra 2 dedos para desplazarte.<br><b>Cómo desactivar Karsa</b><br>1. En Ajustes, toca <b>Usar Karsa</b>. Aparecerá un contorno. Tócalo dos veces.<br>2. En el mensaje de confirmación, toca <b>Detener</b>. Aparecerá un contorno. Tócalo dos veces.]]></string>
   <string name="talkback_service_summary">Usa un lector de pantalla para oír los elementos en voz alta</string>
-  <string name="talkback_preferences_title">Ajustes de SandFly</string>
+  <string name="talkback_preferences_title">Ajustes de Karsa</string>
   <string name="tts_preferences_title">Conversión de texto a voz</string>
   <string name="language_options">Idiomas</string>
   <string name="spoken_language">Idioma hablado</string>
@@ -13,7 +13,7 @@
   <string name="label_manager_summary_title">Gestionar etiquetas personalizadas</string>
   <string name="label_manager_package_title">Gestionar etiquetas de %1$s</string>
   <string name="manage_label">Gestionar etiqueta</string>
-  <string name="label_manager_no_packages_message">Actualmente no hay etiquetas personalizadas\n\n<b>Cómo crear una etiqueta personalizada</b>\nVe a una imagen que no tenga etiquetas y añádele una desde el menú de SandFly</string>
+  <string name="label_manager_no_packages_message">Actualmente no hay etiquetas personalizadas\n\n<b>Cómo crear una etiqueta personalizada</b>\nVe a una imagen que no tenga etiquetas y añádele una desde el menú de Karsa</string>
   <string name="label_manager_timestamp_text">Última modificación: %1$s</string>
   <string name="search_mode_cancel">Búsqueda cancelada.</string>
   <string name="notification_type_status_started">Iniciado</string>
@@ -69,7 +69,7 @@
   <string name="summary_pref_allow_frequent_content_change_announcement">Incluye actualizaciones al descargar contenido, seguir indicaciones y más. Si se desactiva, seguirás recibiendo actualizaciones menos frecuentemente.</string>
   <string name="title_pref_explore_by_touch">Exploración táctil</string>
   <string name="title_pref_category_controls">Controles</string>
-  <string name="title_pref_category_reduce_latency_summary">Estos ajustes hacen que SandFly responda más rápido después de tocar la pantalla</string>
+  <string name="title_pref_category_reduce_latency_summary">Estos ajustes hacen que Karsa responda más rápido después de tocar la pantalla</string>
   <string name="reset_latency_settings_title">Restablecer todos los ajustes de latencia</string>
   <string name="title_pref_single_tap">Activar con solo un toque</string>
   <string name="summary_pref_single_tap">Toca una vez un elemento enfocado para activarlo. Es una forma de navegar más rápida que dar dos toques.</string>
@@ -78,7 +78,7 @@
   <string name="title_pref_category_manage_focus_indicator">Indicador de enfoque</string>
   <string name="title_pref_category_manage_gestures">Gestos</string>
   <string name="title_pref_manage_labels">Etiquetas personalizadas</string>
-  <string name="title_pref_category_context_menu">Menú de SandFly</string>
+  <string name="title_pref_category_context_menu">Menú de Karsa</string>
   <string name="title_pref_category_selector_menu">Controles de lectura</string>
   <string name="title_pref_category_navigation_menu">Editar opciones de navegación</string>
   <string name="title_pref_manage_keyboard_shortcuts">Combinaciones de teclas</string>
@@ -88,13 +88,13 @@
   <string name="title_pref_show_tos">Términos del Servicio</string>
   <string name="title_pref_show_privacy_policy">Política de privacidad</string>
   <string name="title_pref_category_fingerprint_touch_shortcuts">Gestos de huella digital</string>
-  <string name="title_pref_category_tutorial">Tutorial de SandFly</string>
+  <string name="title_pref_category_tutorial">Tutorial de Karsa</string>
   <string name="title_pref_category_help_no_tutorial">Ayuda</string>
   <string name="title_pref_advanced_settings">Ajustes avanzados</string>
-  <string name="title_pref_show_exit_watermark">Mostrar instrucciones para desactivar SandFly</string>
-  <string name="summary_pref_show_exit_watermark">Cuando SandFly se activa, muestra cómo desactivarlo</string>
-  <string name="talkback_exit_watermark_text">SandFly está activado. Mantén pulsada la pantalla con 2 dedos durante 5 segundos para desactivarlo. Para que no se muestre este mensaje, toca con 3 dedos para abrir el menú de SandFly.</string>
-  <string name="talkback_exit_watermark_hint_text">Se muestra un aviso que indica que SandFly está activado. Para desactivar SandFly, mantén pulsada la pantalla con 2 dedos durante 5 segundos. Para quitar este aviso, ve a los ajustes de SandFly.</string>
+  <string name="title_pref_show_exit_watermark">Mostrar instrucciones para desactivar Karsa</string>
+  <string name="summary_pref_show_exit_watermark">Cuando Karsa se activa, muestra cómo desactivarlo</string>
+  <string name="talkback_exit_watermark_text">Karsa está activado. Mantén pulsada la pantalla con 2 dedos durante 5 segundos para desactivarlo. Para que no se muestre este mensaje, toca con 3 dedos para abrir el menú de Karsa.</string>
+  <string name="talkback_exit_watermark_hint_text">Se muestra un aviso que indica que Karsa está activado. Para desactivar Karsa, mantén pulsada la pantalla con 2 dedos durante 5 segundos. Para quitar este aviso, ve a los ajustes de Karsa.</string>
   <string name="reset_gesture_settings_title">Borrar ajustes de gestos</string>
   <string name="one_finger_gestures_title">1 dedo</string>
   <string name="one_finger_back_forth_gestures_title">1 dedo hacia un lado y luego a otro</string>
@@ -110,7 +110,7 @@
   <string name="pref_verbosity_preset_change">Se ha activado la verbosidad en %1$s.</string>
   <string name="pref_gesture_set_entry_0">0</string>
   <string name="pref_gesture_set_entry_1">1</string>
-  <string name="keycombo_keymap_changes_instruction_title">Actualiza el mapa de teclas de SandFly</string>
+  <string name="keycombo_keymap_changes_instruction_title">Actualiza el mapa de teclas de Karsa</string>
   <string name="keycombo_keymap_changes_activity_content">Para seguir usando combinaciones de teclas, ve a Ajustes y cambia del mapa de teclas clásico al predeterminado.
       &lt;br&gt;&lt;br&gt;&lt;b&gt;¿En qué se diferencia?&lt;/b&gt;
       &lt;br&gt;&lt;br&gt;&lt;ul&gt;&lt;li&gt;Incluye más acciones de navegación y navegación web.&lt;/li&gt;
@@ -122,12 +122,12 @@
   <string name="keycombo_menu_select_keymap">Seleccionar un mapa de teclas</string>
   <string name="keycombo_menu_reset_keymap">Restablecer el mapa de teclas</string>
   <string name="keycombo_menu_view_system_keyboard_shortcuts">Ver combinaciones de teclas del sistema</string>
-  <string name="keycombo_menu_choose_trigger_modifier">Elegir tecla de SandFly</string>
-  <string name="keycombo_menu_announce_new_trigger_modifier">La tecla de SandFly se ha cambiado a %1$s.</string>
+  <string name="keycombo_menu_choose_trigger_modifier">Elegir tecla de Karsa</string>
+  <string name="keycombo_menu_announce_new_trigger_modifier">La tecla de Karsa se ha cambiado a %1$s.</string>
   <string name="keycombo_menu_announce_active_keymap">%1$s ya está activo.</string>
   <string name="keycombo_menu_announce_reset_keymap">Se ha restablecido el mapa de teclas.</string>
   <string name="keycombo_announce_shortcut_not_supported">Combinación de teclas no admitida</string>
-  <string name="value_new_keymap">Mapa de teclas de SandFly</string>
+  <string name="value_new_keymap">Mapa de teclas de Karsa</string>
   <string name="keycombo_menu_category_navigation">Acciones de navegación</string>
   <string name="keycombo_menu_navigate_up">Ir a la categoría anterior (según los controles de lectura)</string>
   <string name="keycombo_menu_navigate_down">Ir a la categoría siguiente (según los controles de lectura)</string>
@@ -174,12 +174,12 @@
   <string name="keycombo_menu_other_show_link_list">Mostrar la lista de enlaces</string>
   <string name="keycombo_menu_other_show_control_list">Mostrar lista de controles</string>
   <string name="keycombo_menu_other_show_table_list">Mostrar la lista de tablas</string>
-  <string name="keycombo_menu_other_talkback_context_menu">Mostrar menú de SandFly</string>
+  <string name="keycombo_menu_other_talkback_context_menu">Mostrar menú de Karsa</string>
   <string name="keycombo_menu_other_custom_actions">Mostrar acciones</string>
   <string name="keycombo_menu_other_language_options">Mostrar idiomas instalados</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">Copiar la última frase leída</string>
   <string name="keycombo_menu_other_open_tts_settings">Abrir los ajustes de la conversión de texto a voz</string>
-  <string name="keycombo_menu_other_open_talkback_settings">Abrir los ajustes de SandFly</string>
+  <string name="keycombo_menu_other_open_talkback_settings">Abrir los ajustes de Karsa</string>
   <string name="keycombo_menu_other_report_issue">Enviar comentarios</string>
   <string name="keycombo_menu_other_cycle_typing_echo">Cambiar el eco de teclado</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">Mostrar lista de combinaciones de teclas</string>
@@ -252,7 +252,7 @@
   <string name="message_in_reset_keymap_confirm_dialog">¿Seguro que quieres restablecer las combinaciones de teclas de este mapa a sus valores predeterminados? Ten en cuenta que esta acción no se puede deshacer.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Restablecer</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s en modo de navegación</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Pulsa cualquier combinación de teclas con la tecla de SandFly %1$s para establecer un nuevo método abreviado.</string>
+  <string name="keycombo_assign_dialog_default_keymap_instruction">Pulsa cualquier combinación de teclas con la tecla de Karsa %1$s para establecer un nuevo método abreviado.</string>
   <string name="keycombo_unassigned">Sin asignar</string>
   <string name="save_button_in_keycombo_assign_dialog">Guardar</string>
   <string name="clear_button_in_keycombo_assign_dialog">Quitar</string>
@@ -278,7 +278,7 @@
   <string name="pref_node_desc_order_title">Orden de los detalles del elemento</string>
   <string name="pref_time_feedback_format_title">Formato de hora</string>
   <string name="title_pref_latency_reduction">Reducir latencia</string>
-  <string name="talkback_latency_reduction_summary">Hace que SandFly responda más rápido después de tocar la pantalla</string>
+  <string name="talkback_latency_reduction_summary">Hace que Karsa responda más rápido después de tocar la pantalla</string>
   <string name="summary_pref_intonation">Anuncia las letras eliminadas con una voz más aguda</string>
   <string name="title_pref_brailledisplay">Pantalla braille</string>
   <string name="title_pref_brailleime">Teclado braille</string>
@@ -304,14 +304,14 @@
   <string name="title_pref_typing_confirmation">Método de escritura</string>
   <string name="title_pref_typing_long_tap_duration">Retraso en la acción de mantener pulsado al escribir</string>
   <string name="title_pref_touch_explore_timeout">Latencia de enfoque de escritura</string>
-  <string name="message_pref_touch_explore_latency">Con una latencia más corta, SandFly habla antes después de tocar el teclado.\n\nElige una latencia</string>
+  <string name="message_pref_touch_explore_latency">Con una latencia más corta, Karsa habla antes después de tocar el teclado.\n\nElige una latencia</string>
   <string name="title_pref_touch_focus_timeout">Latencia de enfoque</string>
-  <string name="title_pref_talkback_gesture_detection">Controlar gestos en SandFly</string>
-  <string name="toast_pref_talkback_gesture_detection">Desactiva y vuelve a activar SandFly para activar este ajuste.</string>
+  <string name="title_pref_talkback_gesture_detection">Controlar gestos en Karsa</string>
+  <string name="toast_pref_talkback_gesture_detection">Desactiva y vuelve a activar Karsa para activar este ajuste.</string>
   <string name="title_pref_auto_image_captioning">Descripciones automáticas</string>
   <string name="title_pref_gemini_settings">Ajustes de Gemini</string>
   <string name="title_pref_gemini_enabled">Comandos de voz de Gemini</string>
-  <string name="title_pref_category_automatic_description_summary">Obtén descripciones de imágenes detalladas generadas por IA al seleccionar \“Describir imagen\” en el menú de SandFly.\n\nTambién puedes obtener descripciones automáticas al enfocar una imagen o un icono. Las descripciones automáticas funcionan sin conexión a Internet.</string>
+  <string name="title_pref_category_automatic_description_summary">Obtén descripciones de imágenes detalladas generadas por IA al seleccionar \“Describir imagen\” en el menú de Karsa.\n\nTambién puedes obtener descripciones automáticas al enfocar una imagen o un icono. Las descripciones automáticas funcionan sin conexión a Internet.</string>
   <string name="title_pref_icon_detection">Descripciones automáticas de iconos</string>
   <string name="title_pref_image_description">Descripciones automáticas de imágenes</string>
   <string name="title_pref_text_recognition">Descripciones automáticas de texto en imágenes</string>
@@ -343,8 +343,8 @@
   <string name="summary_pref_gemini_support_disabled">Gemini está inhabilitado</string>
   <string name="screen_dimmed">Pantalla oculta</string>
   <string name="screen_brightness_restored">Se muestra la pantalla</string>
-  <string name="screen_dimming_exit_instruction_line1">El servicio de accesibilidad SandFly ha ocultado la pantalla</string>
-  <string name="screen_dimming_exit_instruction_line2">Para cambiarlo, <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> para abrir el menú de SandFly, selecciona \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" y, a continuación, toca dos veces.</string>
+  <string name="screen_dimming_exit_instruction_line1">El servicio de accesibilidad Karsa ha ocultado la pantalla</string>
+  <string name="screen_dimming_exit_instruction_line2">Para cambiarlo, <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> para abrir el menú de Karsa, selecciona \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" y, a continuación, toca dos veces.</string>
   <string name="shortcut_title_basic_navigation">Navegación básica</string>
   <string name="shortcut_title_system_actions">Acciones del sistema</string>
   <string name="shortcut_title_reading_control">Lectura</string>
@@ -372,7 +372,7 @@
   <string name="shortcut_notifications">Notificaciones</string>
   <string name="shortcut_quick_settings">Ajustes rápidos</string>
   <string name="shortcut_show_custom_actions">Mostrar acciones personalizadas</string>
-  <string name="shortcut_talkback_breakout">Abrir el menú de SandFly</string>
+  <string name="shortcut_talkback_breakout">Abrir el menú de Karsa</string>
   <string name="shortcut_pause_or_resume_feedback">Pausar o reanudar voz</string>
   <string name="shortcut_toggle_voice_feedback">Activar o desactivar la voz</string>
   <string name="shortcut_read_from_top">Leer desde la parte superior</string>
@@ -387,10 +387,10 @@
   <string name="shortcut_perform_click_action">Activar</string>
   <string name="shortcut_perform_double_click_action">Hacer doble clic</string>
   <string name="shortcut_perform_long_click_action">Mantener pulsado</string>
-  <string name="talkback_menu_title">Menú de SandFly</string>
+  <string name="talkback_menu_title">Menú de Karsa</string>
   <string name="talkback_menu_close_button_text">@string/close_string</string>
   <string name="talkback_menu_more_options_text">Verás más opciones de menú tras configurar o desbloquear el dispositivo</string>
-  <string name="talkback_menu_title_content_description">Menú de SandFly. Desliza hacia la derecha para ver las opciones del menú de SandFly.\n\nPara volver al tutorial, desliza 2 dedos hacia la izquierda o la derecha desde el borde de la pantalla.</string>
+  <string name="talkback_menu_title_content_description">Menú de Karsa. Desliza hacia la derecha para ver las opciones del menú de Karsa.\n\nPara volver al tutorial, desliza 2 dedos hacia la izquierda o la derecha desde el borde de la pantalla.</string>
   <string name="shortcut_show_language_options">Cambiar el idioma hablado</string>
   <string name="shortcut_select_next_setting">Control de lectura siguiente</string>
   <string name="shortcut_select_previous_setting">Control de lectura anterior</string>
@@ -468,7 +468,7 @@
   <string name="title_show_screen_search">Búsqueda directa</string>
   <string name="title_show_voice_commands">Comandos de voz</string>
   <string name="title_show_keyboard_shortcuts">Combinaciones de teclas</string>
-  <string name="talkback_show_talkback_settings">Ajustes de SandFly</string>
+  <string name="talkback_show_talkback_settings">Ajustes de Karsa</string>
   <string name="title_show_braille_display_settings">Ajustes de la pantalla braille</string>
   <string name="title_granularity_default">Navegación predeterminada</string>
   <string name="title_action_dismiss">Cerrar</string>
@@ -487,15 +487,15 @@
   <string name="summary_granularity">Lee por caracteres, palabras, líneas y más</string>
   <string name="summary_read_from_top">Lee todos los elementos que aparecen en la pantalla empezando por la parte superior</string>
   <string name="summary_read_from_current">Lee todos los elementos que aparecen en la pantalla a partir del elemento enfocado</string>
-  <string name="summary_copy_last_spoken_phrase">Copia en el portapapeles la última frase que ha leído SandFly para que puedas pegar el texto</string>
-  <string name="summary_spell_last_spoken_phrase">Deletrea las palabras de la última frase que ha leído SandFly</string>
-  <string name="summary_repeat_last_spoken_phrase">Reproduce de nuevo la última frase que ha leído SandFly</string>
+  <string name="summary_copy_last_spoken_phrase">Copia en el portapapeles la última frase que ha leído Karsa para que puedas pegar el texto</string>
+  <string name="summary_spell_last_spoken_phrase">Deletrea las palabras de la última frase que ha leído Karsa</string>
+  <string name="summary_repeat_last_spoken_phrase">Reproduce de nuevo la última frase que ha leído Karsa</string>
   <string name="summary_perform_screen_search">Escribe un término de búsqueda para encontrar el texto en la pantalla</string>
-  <string name="summary_voice_commands">Controla SandFly con la voz</string>
+  <string name="summary_voice_commands">Controla Karsa con la voz</string>
   <string name="summary_show_hide_screen">Oculta la pantalla para que nadie pueda verla cuando estés en espacios públicos. Puedes hacer que la pantalla vuelva a su estado normal después de ocultarla.</string>
   <string name="summary_control_speak_time">Cambia si quieres que se diga la hora en voz alta cuando enciendas la pantalla</string>
   <string name="summary_show_keyboard_shortcuts_preferences">Abre la lista de combinaciones de teclas</string>
-  <string name="summary_talkback_preferences">Abre los ajustes de SandFly</string>
+  <string name="summary_talkback_preferences">Abre los ajustes de Karsa</string>
   <string name="summary_braile_display_preferences">Abre los ajustes de la pantalla braille</string>
   <string name="summary_system_actions">Accede a todas las aplicaciones y a los ajustes rápidos</string>
   <string name="summary_tts_settings">Abre los ajustes de la conversión de texto a voz</string>
@@ -536,14 +536,14 @@
   <string name="summary_row">Pasa de una fila a otra en una tabla</string>
   <string name="summary_column">Pasa de una columna a otra en una tabla</string>
   <string name="summary_granularity_default">Lee los elementos de uno en uno</string>
-  <string name="summary_speech_rate">Cambia la velocidad de lectura de SandFly</string>
+  <string name="summary_speech_rate">Cambia la velocidad de lectura de Karsa</string>
   <string name="summary_selector_menu_verbosity">Cambia si las teclas, las sugerencias y más se leen en voz alta</string>
   <string name="summary_selector_menu_punctuation">Cambia si la puntuación y los símbolos se dictan</string>
   <string name="summary_language">Cambia a un idioma de conversión de texto a voz disponible</string>
   <string name="summary_sound_feedback">Suenan efectos de sonido mientras navegas (como pitidos para confirmar acciones)</string>
   <string name="summary_vibration_feedback">Activa vibraciones para acciones como seleccionar un elemento. No afecta a las vibraciones de las aplicaciones o del sistema.</string>
   <string name="summary_hide_screen">Oculta la pantalla para que nadie pueda verla</string>
-  <string name="summary_audio_ducking">Baja el volumen del audio que se esté reproduciendo cuando SandFly hable</string>
+  <string name="summary_audio_ducking">Baja el volumen del audio que se esté reproduciendo cuando Karsa hable</string>
   <string name="summary_support_scroll_seq">Desplázate hacia adelante o hacia atrás</string>
   <string name="summary_support_change_a11y_volume">Sube o baja el volumen de accesibilidad</string>
   <string name="summary_support_change_touch_explore_latency">Aumentar o reducir la latencia de enfoque de escritura</string>
@@ -552,7 +552,7 @@
   <string name="summary_screen_overview_no_actions">Escucha un resumen del contenido de la pantalla</string>
   <string name="summary_image_caption">Explica el texto y los iconos de una imagen seleccionada</string>
   <string name="summary_typo_suggestions">Se muestra cuando el cursor está sobre un error tipográfico</string>
-  <string name="summary_cache_keyboard_keys">SandFly precarga los anuncios para reducir la latencia al escribir</string>
+  <string name="summary_cache_keyboard_keys">Karsa precarga los anuncios para reducir la latencia al escribir</string>
   <string name="summary_cache_keyboard_keys_disabled">Usa Conversión de texto a voz de Google para usar esta función</string>
   <string name="title_pref_shortcut_up">Deslizar hacia arriba</string>
   <string name="title_pref_shortcut_up_xr">Palma no dominante hacia ti, pellizcar y deslizar hacia arriba</string>
@@ -640,26 +640,26 @@
   <string name="title_pref_system_physical_keyboard">Ajustes del teclado físico de Android</string>
   <string name="title_pref_keypad_letter_keys">Las teclas de letras pulsan los botones del teclado numérico</string>
   <string name="title_pref_enter_sends_messages">Intro envía mensajes</string>
-  <string name="sandfly_keyboard_name">Teclado SandFly</string>
-  <string name="title_pref_sandfly_keyboard_held_keys">Escritura al mantener pulsada una tecla</string>
-  <string-array name="pref_sandfly_keyboard_held_keys_entries">
+  <string name="karsa_keyboard_name">Teclado Karsa</string>
+  <string name="title_pref_karsa_keyboard_held_keys">Escritura al mantener pulsada una tecla</string>
+  <string-array name="pref_karsa_keyboard_held_keys_entries">
     <item>Carácter Alt</item>
     <item>Letra mayúscula</item>
     <item>Carácter repetido</item>
   </string-array>
   <string name="shortcut_search_emoji">Buscar emojis</string>
   <string name="shortcut_choose_symbol">Elegir un símbolo</string>
-  <string name="sandfly_keyboard_emoji_search">Búsqueda de emojis</string>
-  <string name="sandfly_keyboard_symbols">Símbolos</string>
-  <string name="sandfly_keyboard_chooser_item">%1$s, %2$d de %3$d</string>
-  <string name="sandfly_keyboard_no_matches">No hay coincidencias</string>
-  <string name="sandfly_keyboard_chooser_closed">Cerrado</string>
-  <string name="sandfly_keyboard_needed">Requiere el teclado SandFly en un campo de texto</string>
+  <string name="karsa_keyboard_emoji_search">Búsqueda de emojis</string>
+  <string name="karsa_keyboard_symbols">Símbolos</string>
+  <string name="karsa_keyboard_chooser_item">%1$s, %2$d de %3$d</string>
+  <string name="karsa_keyboard_no_matches">No hay coincidencias</string>
+  <string name="karsa_keyboard_chooser_closed">Cerrado</string>
+  <string name="karsa_keyboard_needed">Requiere el teclado Karsa en un campo de texto</string>
   <string name="shortcut_toggle_editing_mode">Activar o desactivar el modo de edición</string>
-  <string name="sandfly_keyboard_editing_mode_on">Modo de edición activado</string>
-  <string name="sandfly_keyboard_editing_mode_off">Modo de edición desactivado</string>
-  <string name="sandfly_keyboard_selecting_on">Seleccionando</string>
-  <string name="sandfly_keyboard_selecting_off">Sin seleccionar</string>
+  <string name="karsa_keyboard_editing_mode_on">Modo de edición activado</string>
+  <string name="karsa_keyboard_editing_mode_off">Modo de edición desactivado</string>
+  <string name="karsa_keyboard_selecting_on">Seleccionando</string>
+  <string name="karsa_keyboard_selecting_off">Sin seleccionar</string>
   <string name="keycombo_only_while_editing">Solo durante la edición</string>
   <string name="keycombo_keys_while_editing"><xliff:g id="keys" example="Alt+Space">%1$s</xliff:g> durante la edición</string>
   <string name="value_keyboard_echo_none">Nada</string>
@@ -680,7 +680,7 @@
   <string name="label_dialog_text">Introduce el texto que quieras utilizar como etiqueta de este elemento\nNombre interno: %1$s</string>
   <string name="label_dialog_edit_hint">Texto de la etiqueta</string>
   <string name="label_import">Importar etiquetas personalizadas</string>
-  <string name="label_import_dialog_title">Importar etiquetas personalizadas a SandFly</string>
+  <string name="label_import_dialog_title">Importar etiquetas personalizadas a Karsa</string>
   <string name="label_import_dialog_message">Elige si quieres anular o saltar las etiquetas en caso de conflicto</string>
   <string name="label_import_dialog_skip">Saltar</string>
   <string name="label_import_dialog_override">Anular</string>
@@ -693,7 +693,7 @@
   <string name="label_choose_app_to_import">Elegir una aplicación para importar etiquetas:</string>
   <string name="label_choose_app_to_export">Selecciona una aplicación para exportar etiquetas:</string>
   <string name="dialog_title_dim_screen">¿Ocultar la pantalla?</string>
-  <string name="dialog_message_dim_screen">Se apagará la pantalla para mejorar la privacidad. Es posible que siga mostrándose parte del contenido, como mensajes para volver a encender la pantalla o menús de funciones de accesibilidad como SandFly.</string>
+  <string name="dialog_message_dim_screen">Se apagará la pantalla para mejorar la privacidad. Es posible que siga mostrándose parte del contenido, como mensajes para volver a encender la pantalla o menús de funciones de accesibilidad como Karsa.</string>
   <string name="button_disable_all_events">Inhabilitar todo</string>
   <string name="button_enable_all_events">Habilitar todo</string>
   <string name="dialog_title_disable_exploration">¿Quieres inhabilitar la exploración táctil?</string>
@@ -710,7 +710,7 @@
   <string name="dialog_title_diagnosis_mode">¿Habilitar el modo de diagnóstico?</string>
   <string name="dialog_message_diagnosis_mode">El modo de diagnóstico ayuda en la depuración.  En este modo se usa el toque con 4 dedos para capturar el contenido de la pantalla y enviarlo a los registros del sistema.  El contenido de la pantalla puede incluir información personal. \n\n ¿Quieres habilitar el modo de diagnóstico?</string>
   <string name="title_request_phone_permission">¿Permitir acceso al teléfono?</string>
-  <string name="message_request_phone_permission">Con esta opción, SandFly reduce los avisos que recibes cuando estás en una llamada</string>
+  <string name="message_request_phone_permission">Con esta opción, Karsa reduce los avisos que recibes cuando estás en una llamada</string>
   <string name="continue_button">Continuar</string>
   <string name="links">Enlaces</string>
   <string name="start_of_page">Este es el primer %1$s</string>
@@ -766,7 +766,7 @@
   <string name="title_pref_a11y_volume">Volumen de accesibilidad</string>
   <string name="title_pref_touch_explore_latency">Latencia de enfoque de escritura</string>
   <string name="title_pref_touch_focus_latency">Latencia de enfoque</string>
-  <string name="message_pref_touch_focus_latency">Con una latencia más corta, SandFly habla antes después de tocar la pantalla</string>
+  <string name="message_pref_touch_focus_latency">Con una latencia más corta, Karsa habla antes después de tocar la pantalla</string>
   <string name="message_pref_typing_method_prefix">Para que haya el menor retraso al escribir, elige \"Mantener pulsada una tecla para seleccionarla y levantar el dedo\"</string>
   <string name="message_pref_typing_method_postfix">También puedes usar el toque dividido para escribir en cualquier momento. Para ello, mantén pulsada cualquier tecla con un dedo y toca la pantalla con otro.</string>
   <string name="title_pref_talkback_speech_rate">Velocidad de la voz</string>
@@ -796,13 +796,13 @@
   <string name="msg_matches_found">{matches,plural, =0{No hay coincidencias en esta pantalla}=1{# coincidencia}other{# coincidencias}}</string>
   <string name="msg_no_matches">No hay coincidencias en esta pantalla</string>
   <string name="dialog_title_continuous_reading_mode">Cómo funciona la lectura continua</string>
-  <string name="dialog_message_continuous_reading_mode">Después de seleccionar Leer desde la parte superior o Leer a partir del elemento enfocado, aún puedes desplazarte al elemento anterior o siguiente mientras se lee el texto. De esta forma, puedes volver atrás o saltar contenido fácilmente.\n\nPara ajustar el volumen de SandFly mientras suena, pulsa el botón de subir o bajar volumen.</string>
+  <string name="dialog_message_continuous_reading_mode">Después de seleccionar Leer desde la parte superior o Leer a partir del elemento enfocado, aún puedes desplazarte al elemento anterior o siguiente mientras se lee el texto. De esta forma, puedes volver atrás o saltar contenido fácilmente.\n\nPara ajustar el volumen de Karsa mientras suena, pulsa el botón de subir o bajar volumen.</string>
   <string name="always_show_this_message_label">Mostrar siempre este mensaje</string>
-  <string name="dialog_title_voice_commands">Controla SandFly con comandos de voz</string>
-  <string name="dialog_message_voice_commands">Por ejemplo, puedes decir esto:\n\n• Copiar\n• Leer a partir del elemento enfocado\n• Buscar [guardar]\n• Hablar [más rápido]\n• Ajustes de SandFly\n\nDi \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" para consultar todos los comandos de voz</string>
+  <string name="dialog_title_voice_commands">Controla Karsa con comandos de voz</string>
+  <string name="dialog_message_voice_commands">Por ejemplo, puedes decir esto:\n\n• Copiar\n• Leer a partir del elemento enfocado\n• Buscar [guardar]\n• Hablar [más rápido]\n• Ajustes de Karsa\n\nDi \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" para consultar todos los comandos de voz</string>
   <string name="start_voice_command">Usar comandos de voz</string>
-  <string name="dialog_title_pass_through_mode">Obviar los gestos de SandFly para usar los gestos del sistema</string>
-  <string name="dialog_message_pass_through_mode">Cuando oigas un sonido, podrás utilizar un gesto de paso, que son gestos del sistema que no son compatibles con SandFly.</string>
+  <string name="dialog_title_pass_through_mode">Obviar los gestos de Karsa para usar los gestos del sistema</string>
+  <string name="dialog_message_pass_through_mode">Cuando oigas un sonido, podrás utilizar un gesto de paso, que son gestos del sistema que no son compatibles con Karsa.</string>
   <string name="hint_pass_through_mode_on_for_keyboard_shortcuts">Ignorando siguiente pulsación de tecla</string>
   <string name="screen_search_hint_type_search_screen">Buscar en pantalla</string>
   <string name="screen_search_hint_type_search_headings">Buscar en encabezados</string>
@@ -811,7 +811,7 @@
   <string name="screen_search_hint_type_search_controls">Buscar en controles</string>
   <string name="screen_search_hint_type_search_tables">Buscar en tablas</string>
   <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">Canal de notificación de SandFly</string>
+  <string name="talkback_notification_channel_description">Canal de notificación de Karsa</string>
   <string name="speech_pitch_maximum">Tono de voz más agudo disponible</string>
   <string name="speech_pitch_minimum">Tono de voz más grave disponible</string>
   <string name="reset_speech_rate_and_pitch">Restablecer velocidad y tono de la voz</string>
@@ -825,13 +825,13 @@
   <string name="adjust_granularity_hint">%1$s para que se lea por %2$s</string>
   <string name="adjust_typo_hint">%1$s para ver las sugerencias.</string>
   <string name="use_action_hint">Toca dos veces para realizar la acción</string>
-  <string name="no_adjust_setting_gesture">Para usarlo, ve a los ajustes de SandFly y añade el gesto de <xliff:g example="selected setting next action">%1$s</xliff:g></string>
-  <string name="no_navigate_typo_gesture">Para usar esta función, ve a los ajustes de SandFly y añade un gesto para el corrector ortográfico</string>
+  <string name="no_adjust_setting_gesture">Para usarlo, ve a los ajustes de Karsa y añade el gesto de <xliff:g example="selected setting next action">%1$s</xliff:g></string>
+  <string name="no_navigate_typo_gesture">Para usar esta función, ve a los ajustes de Karsa y añade un gesto para el corrector ortográfico</string>
   <string name="use_spelling_suggestion_hint">Toca dos veces para reemplazar el texto</string>
   <string name="screen_search_keyword_hint">la palabra clave es %1$s</string>
-  <string name="screen_search_no_keyword_hint">Aún no hay palabras clave. Para iniciar una nueva búsqueda, mantén pulsado con tres dedos o abre Búsqueda directa desde el menú de SandFly.</string>
-  <string name="screen_search_no_keyword_hint_pre_r">Aún no hay palabras clave. Para iniciar una nueva búsqueda, desliza hacia la izquierda y luego hacia abajo, o abre Búsqueda directa desde el menú de SandFly.</string>
-  <string name="switch_to_braille_keyboard_failure_msg">El teclado braille no está activado. Configúralo en los ajustes de SandFly e inténtalo de nuevo.</string>
+  <string name="screen_search_no_keyword_hint">Aún no hay palabras clave. Para iniciar una nueva búsqueda, mantén pulsado con tres dedos o abre Búsqueda directa desde el menú de Karsa.</string>
+  <string name="screen_search_no_keyword_hint_pre_r">Aún no hay palabras clave. Para iniciar una nueva búsqueda, desliza hacia la izquierda y luego hacia abajo, o abre Búsqueda directa desde el menú de Karsa.</string>
+  <string name="switch_to_braille_keyboard_failure_msg">El teclado braille no está activado. Configúralo en los ajustes de Karsa e inténtalo de nuevo.</string>
   <string name="suggestions_window_available">Hay sugerencias disponibles</string>
   <string name="suggestions_window_available_with_gesture">Hay sugerencias disponibles. Para acceder, %1$s.</string>
   <string name="heads_up_window_available">Notificación disponible</string>
@@ -845,25 +845,25 @@
   <string name="training_finish_button">Finalizar</string>
   <string name="training_navigate_up">Desplazarse hacia arriba</string>
   <string name="training_tip">Consejo</string>
-  <string name="tv_training_overview_step_title">Cómo funciona SandFly</string>
-  <string name="tv_training_overview_step_summary">SandFly es un lector de pantalla basado en TalkBack de Google. Lee en voz alta el texto de la pantalla y te ofrece mensajes de voz para que puedas usar el dispositivo sin mirarla.\n\nSi SandFly está activado, el elemento que selecciones de la pantalla se leerá en voz alta, a veces con información o contexto adicionales.\n\nPulsa Seleccionar para continuar. El botón Seleccionar está situado en el centro de la cruceta. Es el botón grande y circular de la parte superior del mando.</string>
+  <string name="tv_training_overview_step_title">Cómo funciona Karsa</string>
+  <string name="tv_training_overview_step_summary">Karsa es un lector de pantalla basado en TalkBack de Google. Lee en voz alta el texto de la pantalla y te ofrece mensajes de voz para que puedas usar el dispositivo sin mirarla.\n\nSi Karsa está activado, el elemento que selecciones de la pantalla se leerá en voz alta, a veces con información o contexto adicionales.\n\nPulsa Seleccionar para continuar. El botón Seleccionar está situado en el centro de la cruceta. Es el botón grande y circular de la parte superior del mando.</string>
   <string name="tv_training_remote_step_title">Utilizar el mando a distancia</string>
   <string name="tv_training_remote_step_summary">Muévete por la pantalla con el botón direccional en forma de círculo que se encuentra en la parte superior del mando. Para seleccionar un elemento, pulsa el centro del botón direccional, en la parte superior del mando.\n\nEn la segunda fila a la izquierda, tienes el botón para volver atrás. A la derecha está el botón del Asistente de voz.\n\nEn la tercera fila a la izquierda, tienes el botón de inicio. A la derecha está el botón Silenciar.\n\nEn la cuarta fila a la izquierda, tienes el acceso directo a YouTube. A la derecha está el acceso directo a Netflix.\n\nEn la fila de abajo del todo hay dos botones pequeños. El izquierdo es el botón de encendido. El derecho abre el menú de entrada de la televisión.\n\nLos botones de volumen se encuentran en el lado derecho del mando.\n\nPulsa Seleccionar para continuar.</string>
-  <string name="tv_training_shortcut_step_title">Acceso directo a SandFly</string>
-  <string name="tv_training_shortcut_step_summary">Para acceder al acceso directo de SandFly, pulsa el botón de dirección hacia abajo y el botón para volver atrás al mismo tiempo y mantenlos pulsados durante 3 segundos. Con esta acción se activa o desactiva SandFly.\n\nTambién puedes usar este acceso directo desde los ajustes de tu televisión.\n\nPulsa Seleccionar para continuar.</string>
-  <string name="new_feature_in_talkback_title">Funciones nuevas en SandFly</string>
+  <string name="tv_training_shortcut_step_title">Acceso directo a Karsa</string>
+  <string name="tv_training_shortcut_step_summary">Para acceder al acceso directo de Karsa, pulsa el botón de dirección hacia abajo y el botón para volver atrás al mismo tiempo y mantenlos pulsados durante 3 segundos. Con esta acción se activa o desactiva Karsa.\n\nTambién puedes usar este acceso directo desde los ajustes de tu televisión.\n\nPulsa Seleccionar para continuar.</string>
+  <string name="new_feature_in_talkback_title">Funciones nuevas en Karsa</string>
   <string name="exit_tutorial_title">¿Has terminado el tutorial?</string>
-  <string name="exit_tutorial_content">Puedes volver al tutorial cuando quieras en los ajustes de SandFly.</string>
-  <string name="exit_onboarding_content">Puedes volver a consultar las nuevas funciones cuando quieras en los ajustes de SandFly.</string>
+  <string name="exit_tutorial_content">Puedes volver al tutorial cuando quieras en los ajustes de Karsa.</string>
+  <string name="exit_onboarding_content">Puedes volver a consultar las nuevas funciones cuando quieras en los ajustes de Karsa.</string>
   <string name="keep_reviewing_tutorial_button">Continuar el tutorial</string>
-  <string name="welcome_to_updated_talkback_title">Te damos la bienvenida a la versión actualizada de SandFly</string>
+  <string name="welcome_to_updated_talkback_title">Te damos la bienvenida a la versión actualizada de Karsa</string>
   <string name="navigation_heading">Navegación</string>
   <string name="setting_selector_heading">Controles de lectura</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">Para pausar o reproducir contenido multimedia en una aplicación de vídeo o música, tócalo dos veces con dos dedos. Pruébalo ahora.</string>
   <string name="new_shortcut_gesture_pause_or_play_media_subtext">Es posible que, en otras aplicaciones, ese gesto se utilice para otras acciones, como responder o finalizar una llamada. Puede que el gesto no pueda usarse en todas las aplicaciones.</string>
   <string name="new_shortcut_gesture_pause_media_announcement">Contenido multimedia pausado o reproduciéndose. Por lo general, así puedes pausar o reanudar el vídeo o la canción que se esté reproduciendo. Desliza el dedo hacia la derecha para continuar.</string>
-  <string name="new_shortcut_gesture_stop_speech_text">Para evitar temporalmente que SandFly hable, toca la pantalla con dos dedos.</string>
-  <string name="new_shortcut_gesture_stop_speech_announcement">Voz de SandFly silenciada. Normalmente, esta acción detiene la frase que SandFly está diciendo. Desliza el dedo hacia la derecha para continuar.</string>
+  <string name="new_shortcut_gesture_stop_speech_text">Para evitar temporalmente que Karsa hable, toca la pantalla con dos dedos.</string>
+  <string name="new_shortcut_gesture_stop_speech_announcement">Voz de Karsa silenciada. Normalmente, esta acción detiene la frase que Karsa está diciendo. Desliza el dedo hacia la derecha para continuar.</string>
   <string name="new_shortcut_gesture_copy_text_text">Para copiar texto, tócalo dos veces con tres dedos.</string>
   <string name="new_shortcut_gesture_copy_text_announcement">Texto copiado. Normalmente se copia el texto seleccionado. Desliza el dedo hacia la derecha para continuar.</string>
   <string name="new_shortcut_gesture_paste_text_text">Para pegar texto, toca la pantalla tres veces con tres dedos.</string>
@@ -873,27 +873,27 @@
   <string name="new_shortcut_gesture_selection_mode_text">Para iniciar o finalizar el modo de selección de texto, toca dos veces y mantén pulsada la pantalla con dos dedos.</string>
   <string name="new_shortcut_gesture_selection_mode_on_announcement">Modo de selección activado o desactivado. Por lo general, así puedes iniciar o detener el modo de selección de texto cuando estás en un campo de entrada. Desliza el dedo hacia la derecha para continuar.</string>
   <string name="new_shortcut_gesture_reading_menu_text">Para utilizar los controles de lectura, desliza tres dedos hacia la izquierda o la derecha. También puedes deslizar tres dedos hacia arriba o abajo.</string>
-  <string name="new_shortcut_gesture_note">Nota: Como has personalizado algunos gestos, es posible que esta información no sea precisa. Puedes consultar tus gestos en los ajustes de SandFly.</string>
-  <string name="welcome_to_android11_text">Se han añadido gestos nuevos para que usar SandFly sea más fácil y rápido.\n\nPuedes probarlos en esta pantalla. Puedes consultar de nuevo esta información en cualquier momento en los ajustes de SandFly.</string>
-  <string name="new_gesture_notification_title">Gestos nuevos en SandFly</string>
-  <string name="new_gesture_notification_content">Toca esta opción para aprender a utilizar SandFly más rápido con los gestos nuevos.</string>
+  <string name="new_shortcut_gesture_note">Nota: Como has personalizado algunos gestos, es posible que esta información no sea precisa. Puedes consultar tus gestos en los ajustes de Karsa.</string>
+  <string name="welcome_to_android11_text">Se han añadido gestos nuevos para que usar Karsa sea más fácil y rápido.\n\nPuedes probarlos en esta pantalla. Puedes consultar de nuevo esta información en cualquier momento en los ajustes de Karsa.</string>
+  <string name="new_gesture_notification_title">Gestos nuevos en Karsa</string>
+  <string name="new_gesture_notification_content">Toca esta opción para aprender a utilizar Karsa más rápido con los gestos nuevos.</string>
   <string name="dump_node_tree_description">El árbol de nodos se ha incluido en los registros.</string>
   <string name="report_gesture_description">Estos son los gestos que has realizado últimamente. Indica qué gesto no funciona bien y cómo debería ser.</string>
-  <string name="update_welcome_talkback_16.1">Esta actualización de SandFly incluye compatibilidad con Describir pantalla en más idiomas y otras mejoras de calidad que facilitan el uso de SandFly.\n\nObtendrás más información sobre estos cambios en las siguientes pantallas.\n\nPuedes volver a consultar esta información cuando quieras en Ajustes de SandFly &gt; Funciones nuevas en SandFly.</string>
-  <string name="update_welcome_talkback_16.1_tts">Esta actualización de SandFly incluye compatibilidad con Describir pantalla en más idiomas y otras mejoras de calidad que facilitan el uso de SandFly.\n\nObtendrás más información sobre estos cambios en las siguientes pantallas.\n\nPuedes volver a consultar esta información cuando quieras en Ajustes de SandFly y, a continuación, Funciones nuevas en SandFly.</string>
+  <string name="update_welcome_talkback_16.1">Esta actualización de Karsa incluye compatibilidad con Describir pantalla en más idiomas y otras mejoras de calidad que facilitan el uso de Karsa.\n\nObtendrás más información sobre estos cambios en las siguientes pantallas.\n\nPuedes volver a consultar esta información cuando quieras en Ajustes de Karsa &gt; Funciones nuevas en Karsa.</string>
+  <string name="update_welcome_talkback_16.1_tts">Esta actualización de Karsa incluye compatibilidad con Describir pantalla en más idiomas y otras mejoras de calidad que facilitan el uso de Karsa.\n\nObtendrás más información sobre estos cambios en las siguientes pantallas.\n\nPuedes volver a consultar esta información cuando quieras en Ajustes de Karsa y, a continuación, Funciones nuevas en Karsa.</string>
   <string name="shortcut_for_dictation_title">Acceso directo para Escribir por voz</string>
   <string name="shortcut_for_dictation_content">Ahora, cuando uses Gboard, puedes tocar dos veces con dos dedos para iniciar o detener Escribir por voz.
 &lt;br&gt;
 &lt;br&gt;Asegúrate de tener la última versión de &lt;a href=\"https://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin\"&gt;Gboard de Google Play&lt;/a&gt;.</string>
   <string name="shortcut_for_dictation_content_without_google_play">Ahora, cuando Gboard esté en pantalla, puedes tocar dos veces con dos dedos para iniciar el dictado y, después, volver a tocar dos veces con dos dedos para detenerlo.</string>
   <string name="announcing_text_formatting_title">Anunciar el formato del texto</string>
-  <string name="announcing_text_formatting_header">Ahora SandFly puede anunciar cambios en el formato del texto, como negrita, cursiva y color. Para empezar:</string>
-  <string name="announcing_text_formatting_option1">Selecciona el elemento con formato, abre el menú de SandFly y luego selecciona \"Describir el formato del texto\", o bien...</string>
+  <string name="announcing_text_formatting_header">Ahora Karsa puede anunciar cambios en el formato del texto, como negrita, cursiva y color. Para empezar:</string>
+  <string name="announcing_text_formatting_option1">Selecciona el elemento con formato, abre el menú de Karsa y luego selecciona \"Describir el formato del texto\", o bien...</string>
   <string name="announcing_text_formatting_option2">Añade un control de lectura para el formato de texto que active o desactive el anuncio de los cambios de formato.</string>
   <string name="announcing_text_formatting_middle">Cuando quieras probarlo, aquí tienes un ejemplo de texto con formato:</string>
   <string name="announcing_text_formatting_tail">Si quieres cambiar cómo se anuncia el texto con formato, ve a %1$s.</string>
-  <string name="text_formatting_options_settings_path">Ajustes de SandFly &gt; Verbosidad &gt; Opciones de formato del texto</string>
-  <string name="text_formatting_options_settings_path_tts">Ajustes de SandFly, Verbosidad y, a continuación, Opciones de formato del texto</string>
+  <string name="text_formatting_options_settings_path">Ajustes de Karsa &gt; Verbosidad &gt; Opciones de formato del texto</string>
+  <string name="text_formatting_options_settings_path_tts">Ajustes de Karsa, Verbosidad y, a continuación, Opciones de formato del texto</string>
   <string name="announcing_text_formatiing_sample">Este texto está en &lt;b&gt;negrita&lt;/b&gt;,
 &lt;br&gt;mientras que este está &lt;u&gt;subrayado&lt;/u&gt;.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Las rosas son rojas&lt;/span&gt;, todo un clásico.
@@ -904,30 +904,30 @@
 &lt;br&gt;
 &lt;br&gt;Los colores pueden ser llamativos,
 &lt;br&gt;desde el &lt;font color=\"#db372d\"&gt;rojo vivo&lt;/font&gt; hasta el &lt;font color=\"#128937\"&gt;verde hoja&lt;/font&gt;.</string>
-  <string name="update_welcome_talkback_16.2">Esta actualización de SandFly incluye un nuevo mapa de teclas mejorado para teclados físicos, compatibilidad con anuncios de formato de texto y una distribución rediseñada de los ajustes, además de otras mejoras para que SandFly sea más fácil de usar.\n\nObtendrás más información sobre estos cambios en las pantallas siguientes.\n\nPuedes volver a consultar esta información cuando quieras en Ajustes de SandFly &gt; Funciones nuevas en SandFly.</string>
-  <string name="update_welcome_talkback_16.2_tts">Esta actualización de SandFly incluye un nuevo mapa de teclas mejorado para teclados físicos, compatibilidad con anuncios de formato de texto y una distribución rediseñada de los ajustes, además de otras mejoras para que SandFly sea más fácil de usar.\n\nObtendrás más información sobre estos cambios en las pantallas siguientes.\n\nPuedes volver a consultar esta información cuando quieras en Ajustes de SandFly y, a continuación, Funciones nuevas en SandFly.</string>
+  <string name="update_welcome_talkback_16.2">Esta actualización de Karsa incluye un nuevo mapa de teclas mejorado para teclados físicos, compatibilidad con anuncios de formato de texto y una distribución rediseñada de los ajustes, además de otras mejoras para que Karsa sea más fácil de usar.\n\nObtendrás más información sobre estos cambios en las pantallas siguientes.\n\nPuedes volver a consultar esta información cuando quieras en Ajustes de Karsa &gt; Funciones nuevas en Karsa.</string>
+  <string name="update_welcome_talkback_16.2_tts">Esta actualización de Karsa incluye un nuevo mapa de teclas mejorado para teclados físicos, compatibilidad con anuncios de formato de texto y una distribución rediseñada de los ajustes, además de otras mejoras para que Karsa sea más fácil de usar.\n\nObtendrás más información sobre estos cambios en las pantallas siguientes.\n\nPuedes volver a consultar esta información cuando quieras en Ajustes de Karsa y, a continuación, Funciones nuevas en Karsa.</string>
   <string name="new_settings_layout_title">Nueva distribución de ajustes</string>
   <string name="new_settings_layout_text">Los grupos de ajustes se han actualizado para que las funciones sean más fáciles de encontrar. También hay disponibles nuevas categorías de ajustes, como los ajustes del teclado.</string>
   <string name="split_tap_everywhere_title">Toque dividido en cualquier lugar</string>
   <string name="split_tap_everywhere_text">Ahora, puedes usar el toque dividido en cualquier lugar para activar elementos, incluso sin usar el teclado. Para usarlo, explora la pantalla con un dedo y, sin levantar el primer dedo, toca la pantalla con otro dedo para activar el elemento enfocado.</string>
   <string name="keyboard_enhanced_keymap_title">Teclado: mapa de teclas mejorado</string>
-  <string name="keyboard_enhanced_keymap_text">SandFly ahora tiene un mapa de teclas mejorado para teclados físicos, con una variedad de comandos y combinaciones de teclas nuevos. Esta mejora incluye un modo de navegación para desplazarse por la Web de forma más eficiente, lo que agiliza la navegación y la interacción a los usuarios de SandFly que dependen de teclados físicos. Puedes cambiar al mapa de teclas mejorado en <xliff:g id="settings_path">%1$s</xliff:g>.\n\nCon una pantalla braille, también puedes usar nuevas combinaciones de teclas del modo de navegación para desplazarte por el contenido directamente desde la pantalla braille. Algunas combinaciones de teclas de la pantalla braille se han modificado para adaptarse a este cambio. Puedes ver una lista de todas las combinaciones de teclas de la pantalla braille en <xliff:g id="braille_display_settings_path">%2$s</xliff:g>.</string>
-  <string name="keyboard_shortcuts_link">Ajustes de SandFly &gt; Combinaciones de teclas</string>
-  <string name="keyboard_shortcuts_link_tts">Ajustes de SandFly y, a continuación, Combinaciones de teclas</string>
+  <string name="keyboard_enhanced_keymap_text">Karsa ahora tiene un mapa de teclas mejorado para teclados físicos, con una variedad de comandos y combinaciones de teclas nuevos. Esta mejora incluye un modo de navegación para desplazarse por la Web de forma más eficiente, lo que agiliza la navegación y la interacción a los usuarios de Karsa que dependen de teclados físicos. Puedes cambiar al mapa de teclas mejorado en <xliff:g id="settings_path">%1$s</xliff:g>.\n\nCon una pantalla braille, también puedes usar nuevas combinaciones de teclas del modo de navegación para desplazarte por el contenido directamente desde la pantalla braille. Algunas combinaciones de teclas de la pantalla braille se han modificado para adaptarse a este cambio. Puedes ver una lista de todas las combinaciones de teclas de la pantalla braille en <xliff:g id="braille_display_settings_path">%2$s</xliff:g>.</string>
+  <string name="keyboard_shortcuts_link">Ajustes de Karsa &gt; Combinaciones de teclas</string>
+  <string name="keyboard_shortcuts_link_tts">Ajustes de Karsa y, a continuación, Combinaciones de teclas</string>
   <string name="braille_display_settings_link">Ajustes de la pantalla braille</string>
   <string name="keyboard_smart_browse_mode_title">Teclado: modo de navegación inteligente</string>
-  <string name="keyboard_smart_browse_mode_text">El modo de navegación inteligente de SandFly desactiva el modo de navegación en un campo de edición para ayudarte a escribir con un teclado físico cuando navegas por la Web. Después, se vuelve a activar cuando pasas a un campo que no se puede editar en la Web para que puedas seguir navegando de forma eficiente. Puedes activar o desactivar el modo de navegación inteligente en <xliff:g id="settings_path">%1$s</xliff:g>.</string>
+  <string name="keyboard_smart_browse_mode_text">El modo de navegación inteligente de Karsa desactiva el modo de navegación en un campo de edición para ayudarte a escribir con un teclado físico cuando navegas por la Web. Después, se vuelve a activar cuando pasas a un campo que no se puede editar en la Web para que puedas seguir navegando de forma eficiente. Puedes activar o desactivar el modo de navegación inteligente en <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="keyboard_tutorial_title">Tutorial del teclado</string>
-  <string name="keyboard_tutorial_text">SandFly ahora incluye un tutorial del teclado, diseñado para ayudarte a aprender las combinaciones de teclas y los comandos del mapa de teclas mejorado al usar un teclado físico. Para acceder al tutorial, ve a <xliff:g id="settings_path">%1$s</xliff:g>.</string>
+  <string name="keyboard_tutorial_text">Karsa ahora incluye un tutorial del teclado, diseñado para ayudarte a aprender las combinaciones de teclas y los comandos del mapa de teclas mejorado al usar un teclado físico. Para acceder al tutorial, ve a <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">Tutorial</string>
-  <string name="welcome_to_talkback_title">Te damos la bienvenida a SandFly</string>
-  <string name="talkback_is_on">SandFly está activado</string>
-  <string name="talkback_turn_off_description">SandFly lee en voz alta el contenido de la pantalla y cambia la manera de navegar por el dispositivo. Para desactivarlo, toca dos veces Desactivar SandFly.</string>
-  <string name="turn_off_talkback">Desactivar SandFly</string>
+  <string name="welcome_to_talkback_title">Te damos la bienvenida a Karsa</string>
+  <string name="talkback_is_on">Karsa está activado</string>
+  <string name="talkback_turn_off_description">Karsa lee en voz alta el contenido de la pantalla y cambia la manera de navegar por el dispositivo. Para desactivarlo, toca dos veces Desactivar Karsa.</string>
+  <string name="turn_off_talkback">Desactivar Karsa</string>
   <string name="tap_again_to_turn_off">Toca de nuevo para desactivarlo</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly lee en voz alta el contenido de la pantalla y cambia la manera de navegar por el dispositivo. Para desactivarlo, selecciona Desactivar SandFly o tócalo 2 veces.</string>
-  <string name="welcome_to_talkback_text">SandFly proporciona mensajes de voz para que puedas usar tu dispositivo sin mirar la pantalla. SandFly puede ser útil para personas a quienes les cuesta ver la pantalla. \n\nSi quieres activar o desactivar SandFly rápidamente con las teclas de volumen, puedes configurar un acceso directo en Ajustes de SandFly &gt; Acceso directo a SandFly.\n\nCuando SandFly está activado, el elemento enfocado de la pantalla se lee en voz alta.\n\nSi deslizas hacia la derecha, irás al siguiente elemento, y si lo haces hacia la izquierda, volverás al anterior.\n\nDesliza el dedo hacia la derecha ahora para pasar al botón Siguiente.</string>
-  <string name="welcome_to_talkback_text_tts">SandFly proporciona mensajes de voz para que puedas usar tu dispositivo sin mirar la pantalla. SandFly puede ser útil para personas a quienes les cuesta ver la pantalla. \n\nSi quieres activar o desactivar SandFly rápidamente con las teclas de volumen, puedes configurar un acceso directo en Ajustes de SandFly y, a continuación, en Acceso directo a SandFly.\n\nCuando SandFly está activado, el elemento enfocado de la pantalla se lee en voz alta.\n\nSi deslizas hacia la derecha, irás al siguiente elemento, y si lo haces hacia la izquierda, volverás al anterior.\n\nDesliza el dedo hacia la derecha ahora para encontrar el siguiente botón.</string>
+  <string name="talkback_turn_off_description_pointer_and_touch">Karsa lee en voz alta el contenido de la pantalla y cambia la manera de navegar por el dispositivo. Para desactivarlo, selecciona Desactivar Karsa o tócalo 2 veces.</string>
+  <string name="welcome_to_talkback_text">Karsa proporciona mensajes de voz para que puedas usar tu dispositivo sin mirar la pantalla. Karsa puede ser útil para personas a quienes les cuesta ver la pantalla. \n\nSi quieres activar o desactivar Karsa rápidamente con las teclas de volumen, puedes configurar un acceso directo en Ajustes de Karsa &gt; Acceso directo a Karsa.\n\nCuando Karsa está activado, el elemento enfocado de la pantalla se lee en voz alta.\n\nSi deslizas hacia la derecha, irás al siguiente elemento, y si lo haces hacia la izquierda, volverás al anterior.\n\nDesliza el dedo hacia la derecha ahora para pasar al botón Siguiente.</string>
+  <string name="welcome_to_talkback_text_tts">Karsa proporciona mensajes de voz para que puedas usar tu dispositivo sin mirar la pantalla. Karsa puede ser útil para personas a quienes les cuesta ver la pantalla. \n\nSi quieres activar o desactivar Karsa rápidamente con las teclas de volumen, puedes configurar un acceso directo en Ajustes de Karsa y, a continuación, en Acceso directo a Karsa.\n\nCuando Karsa está activado, el elemento enfocado de la pantalla se lee en voz alta.\n\nSi deslizas hacia la derecha, irás al siguiente elemento, y si lo haces hacia la izquierda, volverás al anterior.\n\nDesliza el dedo hacia la derecha ahora para encontrar el siguiente botón.</string>
   <string name="welcome_to_talkback_page_idle_announcement">Desliza hacia la derecha ahora para encontrar el siguiente botón</string>
   <string name="explore_by_touch_title">Arrastrar el dedo para explorar</string>
   <string name="explore_by_touch_text">También puedes seleccionar un elemento arrastrando el dedo por la pantalla.\n\nPruébalo ahora tocando la pantalla y arrastrando el dedo hacia la esquina inferior izquierda hasta que encuentres el botón Siguiente.</string>
@@ -936,7 +936,7 @@
   <string name="scrolling_item_text">Prueba a desplazarte deslizando dos dedos hacia arriba o hacia abajo</string>
   <string name="scrolling_text_completed">¡Bien hecho! Te has desplazado hasta el final de la pantalla.\n\nDesliza hacia la derecha para encontrar el botón Siguiente.</string>
   <string name="system_gestures_title">Añadir un dedo a los gestos del sistema</string>
-  <string name="system_gestures_text">Al usar SandFly, puedes ir a la pantalla de inicio deslizando desde la parte inferior con dos dedos en vez de uno.\n\nSi pruebas estos gestos ahora, se cerrará el tutorial. Te recomendamos esperar a que hayas terminado el tutorial.</string>
+  <string name="system_gestures_text">Al usar Karsa, puedes ir a la pantalla de inicio deslizando desde la parte inferior con dos dedos en vez de uno.\n\nSi pruebas estos gestos ahora, se cerrará el tutorial. Te recomendamos esperar a que hayas terminado el tutorial.</string>
   <string name="system_gestures_home_text">Para ir a la pantalla de inicio, desliza hacia arriba desde la parte inferior de la pantalla con dos dedos.</string>
   <string name="system_gestures_overview_screen_text">Para ir a tus apps recientes, desliza dos dedos hacia arriba desde la parte inferior de la pantalla, mantenla pulsada y, a continuación, levanta los dedos. Con este gesto, llegarás a la pantalla de apps recientes.</string>
   <string name="system_gestures_back_text">Para volver atrás, desde el borde izquierdo o derecho, desliza dos dedos hacia el centro de la pantalla.</string>
@@ -944,18 +944,18 @@
   <string name="system_gestures_open_notifications_text_for_3_button_navigation">Para abrir las notificaciones, desliza dos dedos hacia abajo desde la parte superior de la pantalla. Después, puedes cerrar las notificaciones deslizando hacia arriba de nuevo con dos dedos.\n\nPruébalo ahora.</string>
   <string name="system_gestures_accessibility_shortcut_text">Para abrir el acceso directo de accesibilidad, desliza tres dedos hacia arriba desde la parte inferior de la pantalla.</string>
   <string name="adjusting_volume_title">Ajustar el volumen</string>
-  <string name="adjusting_volume_head">El volumen de la voz de SandFly se llama \"volumen de accesibilidad\". Se ajusta por separado del volumen multimedia.\n\nPara ajustar el volumen de accesibilidad, sigue estos pasos:</string>
+  <string name="adjusting_volume_head">El volumen de la voz de Karsa se llama \"volumen de accesibilidad\". Se ajusta por separado del volumen multimedia.\n\nPara ajustar el volumen de accesibilidad, sigue estos pasos:</string>
   <string name="adjusting_volume_first_instruction">Mantén un dedo sobre la pantalla.</string>
   <string name="adjusting_volume_second_instruction">Mientras mantienes el dedo, pulsa los botones de subir o bajar volumen situados en el lateral del dispositivo.</string>
   <string name="adjusting_volume_tail">Tras unos segundos, oirás el nuevo volumen de accesibilidad.\n\nPrueba a ajustar el volumen de accesibilidad ahora.</string>
   <string name="menus_title">Usar menús y controles</string>
-  <string name="menus_talkback_menu_text">El menú de SandFly incluye ajustes y controles que puedes necesitar a menudo.\n\nÁbrelo ahora tocando la pantalla con tres dedos.</string>
-  <string name="menus_talkback_menu_text_pre_r">El menú de SandFly incluye ajustes y controles que puedes necesitar a menudo.\n\nÁbrelo ahora deslizando el dedo hacia abajo y después hacia la derecha.</string>
-  <string name="menus_selector_text">Estos gestos te ayudan a cambiar los ajustes rápidamente; por ejemplo, puedes cambiar la navegación de caracteres a palabras, o la velocidad de la voz de SandFly.\n\nPara cambiar rápidamente los controles de lectura, desliza tres dedos hacia la izquierda o hacia la derecha.\n\nPuedes personalizar el menú de SandFly y los controles de lectura en otro momento desde los ajustes de SandFly.</string>
-  <string name="menus_selector_text_pre_r">Estos gestos te ayudan a cambiar los ajustes rápidamente. Por ejemplo, puedes cambiar la navegación de caracteres a palabras o la velocidad de la voz de SandFly.\n\nPara cambiar rápidamente los controles de lectura, desliza hacia abajo y después hacia arriba.\n\nPuedes personalizar el menú de SandFly y los controles de lectura en otro momento desde los ajustes de SandFly.</string>
+  <string name="menus_talkback_menu_text">El menú de Karsa incluye ajustes y controles que puedes necesitar a menudo.\n\nÁbrelo ahora tocando la pantalla con tres dedos.</string>
+  <string name="menus_talkback_menu_text_pre_r">El menú de Karsa incluye ajustes y controles que puedes necesitar a menudo.\n\nÁbrelo ahora deslizando el dedo hacia abajo y después hacia la derecha.</string>
+  <string name="menus_selector_text">Estos gestos te ayudan a cambiar los ajustes rápidamente; por ejemplo, puedes cambiar la navegación de caracteres a palabras, o la velocidad de la voz de Karsa.\n\nPara cambiar rápidamente los controles de lectura, desliza tres dedos hacia la izquierda o hacia la derecha.\n\nPuedes personalizar el menú de Karsa y los controles de lectura en otro momento desde los ajustes de Karsa.</string>
+  <string name="menus_selector_text_pre_r">Estos gestos te ayudan a cambiar los ajustes rápidamente. Por ejemplo, puedes cambiar la navegación de caracteres a palabras o la velocidad de la voz de Karsa.\n\nPara cambiar rápidamente los controles de lectura, desliza hacia abajo y después hacia arriba.\n\nPuedes personalizar el menú de Karsa y los controles de lectura en otro momento desde los ajustes de Karsa.</string>
   <string name="all_set_title">¡Ya está!</string>
-  <string name="all_set_text">Ya está todo listo para usar SandFly.\n\nPuedes seguir aprendiendo sobre otros temas ahora o consultar esta información cuando quieras desde los ajustes de SandFly.</string>
-  <string name="talkback_tutorial_text">Desliza hacia la derecha para seleccionar un tema. Para disfrutar de la mejor experiencia, activa SandFly antes de empezar.</string>
+  <string name="all_set_text">Ya está todo listo para usar Karsa.\n\nPuedes seguir aprendiendo sobre otros temas ahora o consultar esta información cuando quieras desde los ajustes de Karsa.</string>
+  <string name="talkback_tutorial_text">Desliza hacia la derecha para seleccionar un tema. Para disfrutar de la mejor experiencia, activa Karsa antes de empezar.</string>
   <string name="basic_navigation_link_text">Navegación básica</string>
   <string name="basic_navigation_link_subtext">Pasar de un elemento a otro, desplazarse, usar menús y más</string>
   <string name="text_editing_link_text">Edición de texto</string>
@@ -965,14 +965,14 @@
   <string name="image_description_link_text">Descripciones de imágenes</string>
   <string name="image_description_link_subtext">Obtener descripciones de imágenes</string>
   <string name="voice_commands_link_text">Comandos de voz</string>
-  <string name="voice_commands_link_subtext">Controla SandFly con la voz</string>
+  <string name="voice_commands_link_subtext">Controla Karsa con la voz</string>
   <string name="screen_search_link_text">Buscar en la pantalla</string>
   <string name="screen_search_link_subtext">Busca elementos específicos en la pantalla</string>
   <string name="additional_tips_link_text">Tareas diarias</string>
   <string name="additional_tips_link_subtext">Hacer llamadas, enviar mensajes y más</string>
   <string name="practice_gestures_link_text">Practicar gestos</string>
   <string name="practice_gestures_link_subtext">Probar varios gestos para saber qué hacen</string>
-  <string name="choose_tutorial_title">Elige cómo quieres interactuar con SandFly</string>
+  <string name="choose_tutorial_title">Elige cómo quieres interactuar con Karsa</string>
   <string name="touch_tutorial_button">Tutorial de gestos táctiles</string>
   <string name="keyboard_tutorial_button">Tutorial del teclado</string>
   <string name="using_text_boxes_title">Usar cuadros de texto</string>
@@ -982,23 +982,23 @@
   <string name="typing_text_title">Escribir texto</string>
   <string name="basic_typing_text_text">Cuando estés en un cuadro de texto, se abrirá un teclado en la parte inferior de la pantalla.</string>
   <string name="typing_text_text">Mueve el dedo por el teclado. Cuando oigas la letra que quieres escribir, levanta el dedo.\n\nPrueba a activar el cuadro de texto que hay a continuación y escribe tu nombre.</string>
-  <string name="typing_text_with_braille_keyboard_text">También puedes escribir con el teclado braille. Puedes encontrarlo en los ajustes de SandFly.</string>
+  <string name="typing_text_with_braille_keyboard_text">También puedes escribir con el teclado braille. Puedes encontrarlo en los ajustes de Karsa.</string>
   <string name="other_ways_to_type_title">Otras formas de escribir</string>
-  <string name="other_ways_to_type_text">Hay otras formas de escribir en SandFly. Por ejemplo, puedes tocar dos veces para introducir una letra.</string>
-  <string name="basic_other_ways_to_type_text">Hay otras formas de escribir en SandFly. Por ejemplo, puedes tocar dos veces para introducir una letra. Puedes cambiar esta opción más tarde en Ajustes de SandFly &gt; Teclado en pantalla &gt; Método de escritura.</string>
-  <string name="basic_other_ways_to_type_text_tts">Hay otras formas de escribir en SandFly. Por ejemplo, puedes tocar dos veces para introducir una letra. Puedes cambiar esta opción más adelante en Ajustes de SandFly, Teclado en pantalla y, a continuación, Método de escritura.</string>
+  <string name="other_ways_to_type_text">Hay otras formas de escribir en Karsa. Por ejemplo, puedes tocar dos veces para introducir una letra.</string>
+  <string name="basic_other_ways_to_type_text">Hay otras formas de escribir en Karsa. Por ejemplo, puedes tocar dos veces para introducir una letra. Puedes cambiar esta opción más tarde en Ajustes de Karsa &gt; Teclado en pantalla &gt; Método de escritura.</string>
+  <string name="basic_other_ways_to_type_text_tts">Hay otras formas de escribir en Karsa. Por ejemplo, puedes tocar dos veces para introducir una letra. Puedes cambiar esta opción más adelante en Ajustes de Karsa, Teclado en pantalla y, a continuación, Método de escritura.</string>
   <string name="change_typing_preference_text">Cambiar preferencia de escritura</string>
   <string name="moving_cursor_title">Mover el cursor</string>
   <string name="moving_cursor_text">Después de activar un cuadro de texto, puedes mover el cursor por las letras deslizando el dedo hacia arriba o hacia abajo.\n\nPruébalo con el cuadro de texto que hay a continuación.</string>
-  <string name="edit_box_text">Te damos la bienvenida a SandFly</string>
+  <string name="edit_box_text">Te damos la bienvenida a Karsa</string>
   <string name="selecting_text_title">Seleccionar texto</string>
   <string name="selecting_text_text">En un cuadro de texto, desplaza el cursor hasta el principio del texto que quieres seleccionar.\n\nTócalo dos veces y mantenlo pulsado con dos dedos para iniciar el modo de selección. Después, desplaza el cursor hasta el final del texto. Vuelve a tocarlo dos veces y a mantenerlo pulsado con dos dedos para salir del modo de selección.\n\nIntenta seleccionar la palabra \"bienvenida\" en el cuadro de texto que hay a continuación.</string>
-  <string name="selecting_text_text_pre_r">En un cuadro de texto, desplaza el cursor hasta el principio del texto que quieres seleccionar.\n\nDesliza el dedo hacia abajo y, luego, hacia la derecha para abrir el menú de SandFly. Toca dos veces Acciones y, luego, inicia el modo de selección. Desplaza el cursor hasta el final del texto.\n\nVuelve a abrir el menú de SandFly y toca dos veces Acciones para finalizar el modo de selección.\n\nIntenta seleccionar la palabra \"bienvenida\" en el cuadro de texto que hay a continuación.</string>
+  <string name="selecting_text_text_pre_r">En un cuadro de texto, desplaza el cursor hasta el principio del texto que quieres seleccionar.\n\nDesliza el dedo hacia abajo y, luego, hacia la derecha para abrir el menú de Karsa. Toca dos veces Acciones y, luego, inicia el modo de selección. Desplaza el cursor hasta el final del texto.\n\nVuelve a abrir el menú de Karsa y toca dos veces Acciones para finalizar el modo de selección.\n\nIntenta seleccionar la palabra \"bienvenida\" en el cuadro de texto que hay a continuación.</string>
   <string name="copy_cut_paste_title">Copiar, cortar y pegar</string>
   <string name="copy_text">Puedes copiar cualquier texto seleccionado tocándolo dos veces con tres dedos.\n\nIntenta copiar una palabra del siguiente cuadro de texto.</string>
   <string name="cut_paste_text">Para cortar texto, tócalo dos veces y mantenlo pulsado con tres dedos.\n\nPara pegar texto, toca tres veces con tres dedos.\n\nIntenta pegar una palabra en el cuadro de texto que hay a continuación.</string>
-  <string name="copy_text_pre_r">Después de seleccionar texto, puedes copiarlo en el menú de SandFly. Para abrir este menú, desliza el dedo hacia abajo y luego hacia la derecha. Toca dos veces las acciones y luego copia el texto.\n\nIntenta copiar una palabra del cuadro de texto que hay a continuación.</string>
-  <string name="cut_paste_text_pre_r">Para cortar o pegar texto, abre el menú de SandFly y toca dos veces las acciones.\n\nIntenta pegar una palabra en el cuadro de texto que hay a continuación.</string>
+  <string name="copy_text_pre_r">Después de seleccionar texto, puedes copiarlo en el menú de Karsa. Para abrir este menú, desliza el dedo hacia abajo y luego hacia la derecha. Toca dos veces las acciones y luego copia el texto.\n\nIntenta copiar una palabra del cuadro de texto que hay a continuación.</string>
+  <string name="cut_paste_text_pre_r">Para cortar o pegar texto, abre el menú de Karsa y toca dos veces las acciones.\n\nIntenta pegar una palabra en el cuadro de texto que hay a continuación.</string>
   <string name="edit_box_hint_paste_text">Pega el texto aquí</string>
   <string name="typo_correction_title">Revisión de textos</string>
   <string name="typo_correction_text">Puedes usar la revisión para comprobar la ortografía o la gramática en un cuadro de texto.\n\nPara probarlo, enfoca el cuadro de texto siguiente, que contiene errores de ortografía. A continuación, desliza tres dedos hacia la derecha hasta que aparezca \"Revisión\".</string>
@@ -1041,9 +1041,9 @@
   <string name="container_item_subtext_pre_r">Para ir al siguiente contenedor, desliza hacia abajo</string>
   <string name="container_item_exit_subtext_pre_r">Para salir de este contenedor, desliza hacia abajo</string>
   <string name="voice_commands_title">Comandos de voz</string>
-  <string name="voice_commands_text">Puedes controlar SandFly rápidamente con la voz.\n\nPor ejemplo, puedes decir un comando para cambiar la navegación, pasar al siguiente encabezado o copiar texto.\n\nPara probarlo ahora, desliza el dedo hacia la derecha y luego hacia arriba.</string>
+  <string name="voice_commands_text">Puedes controlar Karsa rápidamente con la voz.\n\nPor ejemplo, puedes decir un comando para cambiar la navegación, pasar al siguiente encabezado o copiar texto.\n\nPara probarlo ahora, desliza el dedo hacia la derecha y luego hacia arriba.</string>
   <string name="using_screen_search_title">Usar Búsqueda directa</string>
-  <string name="using_screen_search_text">La función Búsqueda directa te permite buscar contenido específico en la pantalla.\n\nPara probarla, abre el menú de SandFly tocando con 3 dedos y busca \"Búsqueda directa\" en el menú. Escribe una palabra clave, como \"siguiente\", para encontrar elementos con ese texto en la pantalla.\n\nIntenta buscar \"siguiente\" ahora para encontrar el botón Siguiente.</string>
+  <string name="using_screen_search_text">La función Búsqueda directa te permite buscar contenido específico en la pantalla.\n\nPara probarla, abre el menú de Karsa tocando con 3 dedos y busca \"Búsqueda directa\" en el menú. Escribe una palabra clave, como \"siguiente\", para encontrar elementos con ese texto en la pantalla.\n\nIntenta buscar \"siguiente\" ahora para encontrar el botón Siguiente.</string>
   <string name="screen_search_navigation_title">Desplazarse por Búsqueda directa</string>
   <string name="screen_search_navigation_text">Puedes moverte rápidamente entre los diferentes resultados de Búsqueda directa después de seleccionar un resultado.\n\nPara ello, usa los controles de lectura deslizando 3 dedos hacia la izquierda o hacia la derecha y busca el elemento llamado \"Búsqueda directa\".\n\nPruébalo ahora. Abajo hay una lista de 3 botones, todos ellos con el texto \"acción\". Busca \"acción\" con Búsqueda directa y, a continuación, desplázate por Búsqueda directa para ir de uno a otro.</string>
   <string name="screen_search_action_button_1_text">Acción 1</string>
@@ -1064,40 +1064,40 @@
   <string name="lookout_text">Lookout usa tu cámara para obtener información sobre los objetos, las imágenes y el texto de tu entorno.  Puedes usarlo para leer señales, organizar el correo y más.</string>
   <string name="lookout_tips">Lookout tiene varios modos, según la tarea que estés haciendo. Por ejemplo, si quieres escanear una página de texto, selecciona el modo Documentos.</string>
   <string name="checking_notifications_title">Consultar notificaciones</string>
-  <string name="checking_notifications_text_head">SandFly te avisará cuando recibas una nueva notificación.</string>
+  <string name="checking_notifications_text_head">Karsa te avisará cuando recibas una nueva notificación.</string>
   <string name="checking_notifications_step_one">Primero, desliza 4 dedos hacia abajo para acceder a la notificación.</string>
   <string name="checking_notifications_step_two">A continuación, desliza hacia la izquierda o la derecha para desplazarte por la notificación.</string>
   <string name="checking_notifications_text_tail">Puedes comprobar qué apps tienen activadas las notificaciones en Ajustes &gt; Notificaciones.</string>
   <string name="checking_notifications_text_tail_tts">Puedes comprobar qué apps tienen activadas las notificaciones si vas a Ajustes y, a continuación, a Notificaciones.</string>
   <string name="checking_notifications_tips">Para consultar tu historial de notificaciones, desliza 2 dedos hacia abajo desde la parte superior de la pantalla.</string>
   <string name="image_description_playground_title">Prueba a obtener descripciones de imágenes</string>
-  <string name="image_description_playground_content_one">Cuando enfoques una imagen, abre el menú de SandFly y selecciona Describir imagen.\n\nAbajo hay una foto. Prueba a obtener una descripción.</string>
-    <string name="image_description_playground_content_two">Puedes cambiar los ajustes de descripción de imágenes cuando quieras en Ajustes de SandFly &gt; Descripciones de imagen y pantalla.</string>
-    <string name="image_description_playground_content_two_tts">Puedes cambiar los ajustes de descripción de imágenes cuando quieras en Ajustes de SandFly y, a continuación, en Descripciones de imagen y pantalla.</string>
-  <string name="image_description_sample_image_content_description">Imagen de ejemplo. Toca con 3 dedos para abrir el menú de SandFly y selecciona Describir imagen para oír una descripción.</string>
+  <string name="image_description_playground_content_one">Cuando enfoques una imagen, abre el menú de Karsa y selecciona Describir imagen.\n\nAbajo hay una foto. Prueba a obtener una descripción.</string>
+    <string name="image_description_playground_content_two">Puedes cambiar los ajustes de descripción de imágenes cuando quieras en Ajustes de Karsa &gt; Descripciones de imagen y pantalla.</string>
+    <string name="image_description_playground_content_two_tts">Puedes cambiar los ajustes de descripción de imágenes cuando quieras en Ajustes de Karsa y, a continuación, en Descripciones de imagen y pantalla.</string>
+  <string name="image_description_sample_image_content_description">Imagen de ejemplo. Toca con 3 dedos para abrir el menú de Karsa y selecciona Describir imagen para oír una descripción.</string>
   <string name="practice_gestures_title">Practicar gestos</string>
   <string name="practice_keyboard_gestures_title">Practicar combinaciones de teclas</string>
   <string name="pref_gesture_set_key_title">Conjunto de gestos</string>
-  <string name="practice_gestures_text">Prueba cualquier gesto de SandFly en esta pantalla para oír lo que hace.\n\nToca la pantalla con dos dedos. Sigue practicando tocando una, dos o tres veces la pantalla con dos, tres o cuatro dedos.\n\nTambién puedes tocar dos veces y mantener pulsada la pantalla con dos, tres o cuatro dedos.</string>
-  <string name="practice_gestures_text_pre_r">Prueba cualquier gesto de SandFly en esta pantalla para oír lo que hace.\n\nPrueba con cualquier gesto en el que tengas que hacer un ángulo recto mientras deslizas el dedo. Por ejemplo, desliza el dedo hacia abajo y luego hacia la derecha sin levantarlo de la pantalla.</string>
-  <string name="practice_keyboard_gestures_text">Pulsa una tecla o una combinación de teclas del teclado físico para oír lo que hace. Pulsa Ctrl + W o Esc para salir.\n\nTambién puedes practicar gestos de SandFly aquí.</string>
+  <string name="practice_gestures_text">Prueba cualquier gesto de Karsa en esta pantalla para oír lo que hace.\n\nToca la pantalla con dos dedos. Sigue practicando tocando una, dos o tres veces la pantalla con dos, tres o cuatro dedos.\n\nTambién puedes tocar dos veces y mantener pulsada la pantalla con dos, tres o cuatro dedos.</string>
+  <string name="practice_gestures_text_pre_r">Prueba cualquier gesto de Karsa en esta pantalla para oír lo que hace.\n\nPrueba con cualquier gesto en el que tengas que hacer un ángulo recto mientras deslizas el dedo. Por ejemplo, desliza el dedo hacia abajo y luego hacia la derecha sin levantarlo de la pantalla.</string>
+  <string name="practice_keyboard_gestures_text">Pulsa una tecla o una combinación de teclas del teclado físico para oír lo que hace. Pulsa Ctrl + W o Esc para salir.\n\nTambién puedes practicar gestos de Karsa aquí.</string>
   <string name="button_1">Botón 1</string>
   <string name="button_2">Botón 2</string>
   <string name="button_3">Botón 3</string>
   <string name="button_4">Botón 4</string>
   <string name="activated_view">%1$s activado</string>
-  <string name="talkback_inactive_title">SandFly está desactivado</string>
-  <string name="talkback_inactive_warning_message">Este tutorial funciona mejor si tienes SandFly activado. Puedes hacer ese cambio en Ajustes.\n\nSi no activas SandFly, puede que parte del tutorial no funcione correctamente.</string>
+  <string name="talkback_inactive_title">Karsa está desactivado</string>
+  <string name="talkback_inactive_warning_message">Este tutorial funciona mejor si tienes Karsa activado. Puedes hacer ese cambio en Ajustes.\n\nSi no activas Karsa, puede que parte del tutorial no funcione correctamente.</string>
   <string name="do_not_show_again_check_box">No volver a mostrar</string>
   <string name="talkback_inactive_warning_positive_button">Continuar de todos modos</string>
   <string name="talkback_inactive_go_to_settings_button">Ir a Ajustes</string>
   <string name="talkback_inactive_stay_in_tutorial_button">Seguir en el tutorial</string>
   <string name="talkback_inactive_exit_tutorial_button">Salir del tutorial</string>
   <string name="talkback_inactive_not_now_button">Ahora no</string>
-  <string name="talkback_inactive_message_practice_gestures">Para practicar los gestos, primero debes activar SandFly</string>
-  <string name="talkback_inactive_message_image_description">Para probar a obtener descripciones de imágenes, activa primero SandFly</string>
+  <string name="talkback_inactive_message_practice_gestures">Para practicar los gestos, primero debes activar Karsa</string>
+  <string name="talkback_inactive_message_image_description">Para probar a obtener descripciones de imágenes, activa primero Karsa</string>
   <string name="talkback_inactive_close_tutorial_button">Cerrar tutorial</string>
-  <string name="wear_training_welcome_paragraph">Cuando SandFly está activado, el elemento enfocado de la pantalla se lee en voz alta.\n\nSi deslizas hacia la derecha, irás al siguiente elemento. Si deslizas hacia la izquierda, volverás al elemento anterior.\n\nDesliza hacia la derecha ahora para encontrar el siguiente botón.</string>
+  <string name="wear_training_welcome_paragraph">Cuando Karsa está activado, el elemento enfocado de la pantalla se lee en voz alta.\n\nSi deslizas hacia la derecha, irás al siguiente elemento. Si deslizas hacia la izquierda, volverás al elemento anterior.\n\nDesliza hacia la derecha ahora para encontrar el siguiente botón.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">Desliza %1$d dedos hacia arriba o hacia abajo.</string>
   <string name="wear_training_go_back_title">Ir atrás</string>
   <string name="wear_training_go_back_text" tools:ignore="PluralsCandidate">Si quieres ir atrás, desliza %1$d dedos hacia la derecha desde el borde de la pantalla.</string>
@@ -1107,7 +1107,7 @@
   <string name="wear_training_volume_up_text">Desliza el dedo hacia la derecha y después hacia arriba</string>
   <string name="wear_training_volume_down_title">Bajar el volumen</string>
   <string name="wear_training_volume_down_text">Desliza el dedo hacia la derecha y después hacia abajo</string>
-  <string name="wear_training_open_talkback_menu_title">Abrir el menú de SandFly</string>
+  <string name="wear_training_open_talkback_menu_title">Abrir el menú de Karsa</string>
   <string name="wear_training_open_talkback_menu_text">Para abrir los ajustes y los controles que puedes necesitar a menudo, desliza hacia abajo y, después, hacia la derecha</string>
   <string name="wear_training_typing_title">Escribir</string>
   <string name="wear_training_typing_text1">Para escribir, desliza el dedo por el teclado. Cuando oigas la letra que quieres escribir, levanta el dedo.</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_typing_text4">Para cerrar el teclado y cancelar la escritura, desliza dos dedos hacia la derecha desde el borde izquierdo de la pantalla.</string>
   <string name="wear_training_typing_text5">Pruébalo a continuación.</string>
   <string name="wear_training_typing_practice_button_content_description">Escribir con el teclado</string>
-  <string name="wear_training_end_tutorial_title">Ya puedes empezar a usar SandFly</string>
-  <string name="wear_new_feature_page_title">Te damos la bienvenida a la versión actualizada de SandFly</string>
+  <string name="wear_training_end_tutorial_title">Ya puedes empezar a usar Karsa</string>
+  <string name="wear_new_feature_page_title">Te damos la bienvenida a la versión actualizada de Karsa</string>
   <string name="wear_new_feature_page_content">Verás algunas correcciones de errores y cambios en la forma en la que se mueve el enfoque</string>
   <string name="wear_new_feature_page_button_content_description">Finalizar</string>
   <string name="watch_remote_intent_success_confirmation_text">Se ha abierto en el teléfono</string>
@@ -1202,7 +1202,7 @@
   <string name="confirm_download_all_image_captioning_message">Oirás una descripción breve cuando enfoques una imagen o un icono en apps compatibles</string>
   <string name="confirm_download_checkbox_text">No volver a mostrar</string>
   <string name="confirm_download_positive_button_text">Descargar</string>
-  <string name="confirm_download_negative_button_hint">SandFly aún puede describir el texto en imágenes</string>
+  <string name="confirm_download_negative_button_hint">Karsa aún puede describir el texto en imágenes</string>
   <string name="downloading_icon_detection_hint">Descargando descripciones automáticas de iconos</string>
   <string name="download_icon_detection_successful_hint">Se han descargado las descripciones de los iconos</string>
   <string name="download_icon_detection_failed_hint">No se pueden descargar las descripciones automáticas de iconos</string>
@@ -1224,14 +1224,14 @@
   <string name="delete_icon_detection_dialog_title">¿Eliminar descripciones automáticas de iconos?</string>
   <string name="delete_image_description_dialog_title">¿Eliminar descripciones automáticas de imágenes?</string>
   <string name="delete_all_image_captioning_dialog_title">¿Eliminar descripciones automáticas de imágenes e iconos?</string>
-  <string name="delete_dialog_message">Si quieres recuperar las descripciones más tarde, puedes descargar esta función en los ajustes de SandFly</string>
-  <string name="delete_all_dialog_message">Se eliminarán las descripciones automáticas tanto de los iconos como de las imágenes.\n\nSi quieres recuperarlas más adelante, puedes descargar estas funciones en los ajustes de SandFly.</string>
+  <string name="delete_dialog_message">Si quieres recuperar las descripciones más tarde, puedes descargar esta función en los ajustes de Karsa</string>
+  <string name="delete_all_dialog_message">Se eliminarán las descripciones automáticas tanto de los iconos como de las imágenes.\n\nSi quieres recuperarlas más adelante, puedes descargar estas funciones en los ajustes de Karsa.</string>
   <string name="delete_dialog_positive_button_text">Eliminar</string>
   <string name="delete_dialog_negative_button_text">Cancelar</string>
   <string name="delete_icon_description_hint">Descripciones automáticas de iconos eliminadas</string>
   <string name="delete_image_description_hint">Descripciones automáticas de imágenes eliminadas</string>
   <string name="delete_all_image_captioning_hint">Descripciones automáticas de imágenes e iconos eliminadas</string>
-  <string name="gemini_enable_dialog_title">Usar Gemini en SandFly</string>
+  <string name="gemini_enable_dialog_title">Usar Gemini en Karsa</string>
   <string name="gemini_disable_dialog_message">Identificar contenido de la pantalla con Gemini</string>
   <string name="disable_gemini_dialog_subtext">Habilitar la identificación del contenido de la pantalla con Gemini</string>
   <string name="gemini_error_message">Se ha producido un error. Inténtalo de nuevo.</string>
@@ -1291,21 +1291,21 @@
   <string name="browse_mode_off_hint">Modo de navegación desactivado</string>
   <string name="browse_mode_double_trigger_modifier">%1$s %1$s</string>
   <string name="title_smart_browse_mode">Modo de navegación inteligente</string>
-  <string name="summary_smart_browse_mode">Activa o desactiva automáticamente el modo de navegación en función del elemento en el que estés. Así, se sincroniza el enfoque de entrada con el enfoque de SandFly.</string>
+  <string name="summary_smart_browse_mode">Activa o desactiva automáticamente el modo de navegación en función del elemento en el que estés. Así, se sincroniza el enfoque de entrada con el enfoque de Karsa.</string>
   <string name="typing_echo_change_visual_feedback">Eco del teclado físico: %1$s</string>
-  <string name="talkback_turn_off_title">¿Desactivar SandFly?</string>
+  <string name="talkback_turn_off_title">¿Desactivar Karsa?</string>
   <string name="talkback_turn_off_button">Desactivar</string>
   <string name="talkback_keep_on_button">Mantener activada</string>
   <string name="talkback_speech_bubble_label">@string/talkback_label</string>
   <string name="close_string">Cerrar</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="talkback_label">Karsa</string>
     <string name="title_pref_tts_engine">Motor de conversión de texto a voz</string>
     <string name="title_pref_system_tts_settings">Ajustes de conversión de texto a voz del sistema</string>
     <string name="title_selector_switch_tts_engine">Motor de voz</string>
     <string name="summary_selector_switch_tts_engine">Cambia entre los motores de voz instalados</string>
     <string name="title_selector_voice_profile">Perfil de voz</string>
     <string name="title_pref_voice_profiles">Perfiles de voz</string>
-    <string name="voice_profile_default">Predeterminado de SandFly</string>
+    <string name="voice_profile_default">Predeterminado de Karsa</string>
     <string name="voice_profile_in_use">En uso: <xliff:g id="name" example="Reading">%1$s</xliff:g></string>
     <string name="spoken_language_unavailable_with_profile">Idioma hablado no disponible con un perfil de voz en uso</string>
     <string name="speech_engine_unavailable_with_profile">Motor de voz no disponible con un perfil de voz en uso</string>
@@ -1338,10 +1338,10 @@
     <string name="title_pref_speech_pitch">Tono de la voz</string>
     <string name="title_pref_speak_in_phrases">Enviar el texto largo frase a frase</string>
     <string name="summary_pref_speak_in_phrases">Para motores de voz que tardan en detenerse, como Gryphon, de modo que al deslizar el dedo el texto largo se detenga al instante. Muchos motores hacen pausas más largas entre frases enviadas por separado, así que déjalo desactivado si el tuyo se detiene rápido.</string>
-    <string name="battery_optimization_notification_title">La optimización de batería puede detener SandFly</string>
-    <string name="battery_optimization_notification_text">En este teléfono, el ahorro de batería puede detener SandFly cuando se apaga la pantalla, y SandFly no vuelve a hablar hasta que se reinicia. Toca para abrir la optimización de batería, elige Todas las aplicaciones, busca SandFly y elige No optimizar.</string>
+    <string name="battery_optimization_notification_title">La optimización de batería puede detener Karsa</string>
+    <string name="battery_optimization_notification_text">En este teléfono, el ahorro de batería puede detener Karsa cuando se apaga la pantalla, y Karsa no vuelve a hablar hasta que se reinicia. Toca para abrir la optimización de batería, elige Todas las aplicaciones, busca Karsa y elige No optimizar.</string>
     <string name="title_pref_mute_speech_while_recording">Silencio durante la grabación</string>
-    <string name="summary_pref_mute_speech_while_recording">Mientras una aplicación graba sin auriculares conectados, SandFly solo habla en respuesta a tus gestos, teclas y escritura, y no lee cosas como las notificaciones, para que no se graben.</string>
+    <string name="summary_pref_mute_speech_while_recording">Mientras una aplicación graba sin auriculares conectados, Karsa solo habla en respuesta a tus gestos, teclas y escritura, y no lee cosas como las notificaciones, para que no se graben.</string>
     <string name="title_pref_switch_languages">Cambiar de idioma automáticamente</string>
     <string name="title_pref_switch_dialects">Cambiar de dialecto automáticamente</string>
     <string name="category_collapsed">Contraído</string>
@@ -1352,7 +1352,7 @@
     <string name="template_battery_level_unknown">Nivel de batería desconocido</string>
     <string name="value_charger_connected">Cargador conectado</string>
     <string name="title_pref_screen_announcements">Pantalla encendida y apagada</string>
-    <string name="summary_pref_screen_announcements">Elige qué dice SandFly cuando la pantalla se apaga o se enciende, y cuando se desbloquea el teléfono</string>
+    <string name="summary_pref_screen_announcements">Elige qué dice Karsa cuando la pantalla se apaga o se enciende, y cuando se desbloquea el teléfono</string>
     <string name="title_pref_screen_announcements_over_media">Enunciar durante la reproducción de contenido multimedia</string>
     <string name="title_screen_announcements_screen_off">Al apagarse la pantalla</string>
     <string name="title_screen_announcements_screen_on">Al encenderse la pantalla</string>
@@ -1369,24 +1369,24 @@
     <string name="title_pref_navigation">Navegación</string>
     <string name="title_pref_category_more">Más</string>
     <string name="title_pref_reserve_vibration_watch_gestures">Reservar gestos para Vibration Watch</string>
-    <string name="summary_pref_reserve_vibration_watch_gestures">SandFly deja de gestionar los toques y dobles toques con dos dedos para que Samsung Vibration Watch pueda usarlos. Activa Vibration Watch en los ajustes de accesibilidad del reloj.</string>
+    <string name="summary_pref_reserve_vibration_watch_gestures">Karsa deja de gestionar los toques y dobles toques con dos dedos para que Samsung Vibration Watch pueda usarlos. Activa Vibration Watch en los ajustes de accesibilidad del reloj.</string>
     <string name="title_pref_speakerphone_away_from_ear">Altavoz al alejar el teléfono de la oreja</string>
     <string name="summary_pref_speakerphone_away_from_ear">Durante una llamada, cambia al altavoz cuando alejas el teléfono de la oreja, y vuelve al auricular cuando lo acercas de nuevo.</string>
     <string name="summary_pref_speakerphone_needs_permission">Necesita un permiso que Android no concede a los lectores de pantalla. Para concederlo, ejecuta este comando con adb o Shizuku y vuelve a esta pantalla: %1$s</string>
     <string name="action_copy_command">Copiar comando</string>
     <string name="command_copied">Comando copiado</string>
     <string name="title_pref_speech_control">Permitir que otras aplicaciones hablen</string>
-    <string name="summary_pref_speech_control">Las aplicaciones que permitas pueden decir texto con tu voz de SandFly. Mientras el dispositivo está bloqueado, solo pueden hablar las aplicaciones que también permitas con el dispositivo bloqueado.</string>
+    <string name="summary_pref_speech_control">Las aplicaciones que permitas pueden decir texto con tu voz de Karsa. Mientras el dispositivo está bloqueado, solo pueden hablar las aplicaciones que también permitas con el dispositivo bloqueado.</string>
     <string name="title_pref_speech_control_sound">Reproducir un sonido antes de que hablen otras aplicaciones</string>
     <string name="speech_control_apps_category">Aplicaciones</string>
     <string name="speech_control_no_apps">Todavía no se ha conectado ninguna aplicación.</string>
-    <string name="speech_control_ask_title">¿Permitir que <xliff:g id="app" example="Tasker">%1$s</xliff:g> hable a través de SandFly?</string>
+    <string name="speech_control_ask_title">¿Permitir que <xliff:g id="app" example="Tasker">%1$s</xliff:g> hable a través de Karsa?</string>
     <string name="speech_control_allow">Permitir</string>
     <string name="speech_control_deny">No permitir</string>
-    <string name="permission_speak_label">hablar a través de SandFly</string>
-    <string name="permission_speak_description">Permite que la aplicación pida decir texto con tu voz de SandFly. SandFly te pide permiso antes de que la aplicación pueda hablar.</string>
-    <string name="permission_braille_display_label">pedir ser una pantalla braille para SandFly</string>
-    <string name="permission_braille_display_description">Permite que la aplicación pida ser una pantalla braille para SandFly. Si lo permites en SandFly, puede leer todo lo que hay en la pantalla y controlar el dispositivo. SandFly te pide permiso primero.</string>
+    <string name="permission_speak_label">hablar a través de Karsa</string>
+    <string name="permission_speak_description">Permite que la aplicación pida decir texto con tu voz de Karsa. Karsa te pide permiso antes de que la aplicación pueda hablar.</string>
+    <string name="permission_braille_display_label">pedir ser una pantalla braille para Karsa</string>
+    <string name="permission_braille_display_description">Permite que la aplicación pida ser una pantalla braille para Karsa. Si lo permites en Karsa, puede leer todo lo que hay en la pantalla y controlar el dispositivo. Karsa te pide permiso primero.</string>
     <string name="title_pref_phonetic_letters_mode">Deletreo fonético</string>
     <string name="phonetic_letters_mode_off">Desactivado</string>
     <string name="phonetic_letters_mode_after_letter_delay">Después de la letra, con pausa, como \"h, hotel\"</string>
@@ -1394,10 +1394,10 @@
     <string name="phonetic_letters_mode_instead_of_letter">En lugar de la letra, como \"hotel\"</string>
     <string name="title_pref_emoji_speech">Emojis</string>
     <string name="emoji_speech_engine">Leídos por el motor de voz</string>
-    <string name="emoji_speech_names">Leídos por SandFly</string>
+    <string name="emoji_speech_names">Leídos por Karsa</string>
     <string name="emoji_speech_none">Ninguno</string>
     <string name="summary_selector_menu_emoji">Cambia cómo se leen los emojis</string>
-    <string name="emoji_speech_state">Emojis: <xliff:g example="Read by SandFly" id="state">%1$s</xliff:g></string>
+    <string name="emoji_speech_state">Emojis: <xliff:g example="Read by Karsa" id="state">%1$s</xliff:g></string>
     <string name="title_pref_emoji_repeat_count">Contar emojis repetidos</string>
     <string name="emoji_repeat_count_off">Desactivado</string>
     <string name="emoji_repeat_count_2">2 o más</string>
@@ -1414,7 +1414,7 @@
     <string name="pref_table_speak_row_column_numbers_summary">Anuncia los números de fila y columna de las celdas de tablas</string>
     <string name="title_pref_speak_notifications">Decir notificaciones</string>
     <string name="summary_pref_speak_notifications">Lee en voz alta las notificaciones nuevas cuando llegan. Las llamadas entrantes siempre se leen.</string>
-    <string name="title_pref_notification_list">Usar la lista de notificaciones de SandFly</string>
+    <string name="title_pref_notification_list">Usar la lista de notificaciones de Karsa</string>
     <string name="title_pref_notification_parts">Detalles de las notificaciones</string>
     <string name="notification_part_title">Título</string>
     <string name="notification_part_text">Texto</string>
@@ -1442,7 +1442,7 @@
     </plurals>
     <string name="edge_gestures_title">Bordes</string>
     <string name="title_pref_audio_output_device">Dispositivo de salida de audio</string>
-    <string name="dialog_title_audio_output_device">Dónde reproducir el sonido de SandFly</string>
+    <string name="dialog_title_audio_output_device">Dónde reproducir el sonido de Karsa</string>
     <string name="value_audio_output_device_default">Predeterminado del sistema</string>
     <string name="value_audio_output_device_speaker">Altavoz del teléfono</string>
     <string name="value_audio_output_device_bluetooth_or_wired">Dispositivo Bluetooth o con cable conectado</string>
@@ -1455,9 +1455,9 @@
     <string name="title_pref_speaker_devices">Altavoz del teléfono con estos dispositivos</string>
     <string name="summary_pref_speaker_devices_none">Ninguno</string>
     <string name="summary_pref_speaker_devices_no_devices">Todavía no se ha conectado ningún dispositivo Bluetooth o con cable</string>
-    <string name="pref_reduce_window_delay_summary">SandFly lee las pantallas nuevas más rápido con las animaciones desactivadas. Desactiva las animaciones en todo el teléfono.</string>
+    <string name="pref_reduce_window_delay_summary">Karsa lee las pantallas nuevas más rápido con las animaciones desactivadas. Desactiva las animaciones en todo el teléfono.</string>
     <string name="dialog_message_detailed_ai_description">Las imágenes seleccionadas se envían a la API de Gemini de Google para que se describan. Si la IA en el dispositivo está activada, se describen en este teléfono y no se envían.\n\nCon una clave de API gratuita, Google puede conservar lo que recibe, usarlo para mejorar sus productos y hacer que lo revisen personas. La IA generativa es experimental, por lo que cometerá errores. Se aplican los <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g>.</string>
-    <string name="dialog_message_detailed_ai_promotion">Las descripciones detalladas de imágenes se generan con IA generativa. Las imágenes seleccionadas se envían a la API de Gemini de Google para que se describan. Si la IA en el dispositivo está activada, se describen en este teléfono y no se envían.\n\nCon una clave de API gratuita, Google puede conservar lo que recibe, usarlo para mejorar sus productos y hacer que lo revisen personas. La IA generativa es experimental, por lo que cometerá errores. Puedes desactivar las descripciones detalladas de imágenes cuando quieras en los ajustes de SandFly.\n\nSe aplican los <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g>.</string>
+    <string name="dialog_message_detailed_ai_promotion">Las descripciones detalladas de imágenes se generan con IA generativa. Las imágenes seleccionadas se envían a la API de Gemini de Google para que se describan. Si la IA en el dispositivo está activada, se describen en este teléfono y no se envían.\n\nCon una clave de API gratuita, Google puede conservar lo que recibe, usarlo para mejorar sus productos y hacer que lo revisen personas. La IA generativa es experimental, por lo que cometerá errores. Puedes desactivar las descripciones detalladas de imágenes cuando quieras en los ajustes de Karsa.\n\nSe aplican los <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g>.</string>
     <string name="dialog_message_screen_overview_promotion">Se envía una captura de la pantalla a la API de Gemini de Google para que se describa, lo que tarda varios segundos. Si la IA en el dispositivo está activada, se describe en este teléfono y no se envía.\n\nCon una clave de API gratuita, Google puede conservar lo que recibe, usarlo para mejorar sus productos y hacer que lo revisen personas. La IA generativa es experimental, por lo que cometerá errores. Se aplican los <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g>.</string>
     <string name="shortcut_title_open_app">Abrir aplicación</string>
     <string name="shortcut_open_app">Abrir <xliff:g id="app_name" example="Gmail">%1$s</xliff:g></string>
@@ -1493,7 +1493,7 @@
     <string name="value_rotor_step_45">45 grados</string>
     <string name="value_rotor_step_60">60 grados</string>
     <string name="title_pref_low_latency_audio">Audio de baja latencia</string>
-    <string name="summary_pref_low_latency_audio">Reproduce los sonidos y la voz de SandFly por la ruta de audio más rápida del teléfono, para que suenen antes. Desactívalo si la voz o los sonidos se cortan o suenan mal.</string>
+    <string name="summary_pref_low_latency_audio">Reproduce los sonidos y la voz de Karsa por la ruta de audio más rápida del teléfono, para que suenen antes. Desactívalo si la voz o los sonidos se cortan o suenan mal.</string>
     <string name="value_focus_delay_150ms_default">0,15 segundos (predeterminado)</string>
     <string name="value_focus_delay_300ms">0,3 segundos</string>
     <string name="title_pref_lift_to_activate">Levantar para activar</string>
@@ -1505,12 +1505,12 @@
     <string name="title_pref_wrap_around">Navegación circular</string>
     <string name="summary_pref_wrap_around">Al deslizar más allá del último elemento se va al primero, y más allá del primero, al último. Si está desactivado, se reproduce un sonido al llegar al final.</string>
     <string name="title_pref_fix_stuck_touch_exploration">Corregir bloqueo de la exploración táctil</string>
-    <string name="summary_pref_fix_stuck_touch_exploration_no_dump">Sin el permiso DUMP, SandFly solo puede avisar de que la exploración táctil puede estar bloqueada. Para que pueda corregirlo, ejecuta: adb shell pm grant <xliff:g id="package" example="fyi.quin.backtalk">%1$s</xliff:g> android.permission.DUMP</string>
+    <string name="summary_pref_fix_stuck_touch_exploration_no_dump">Sin el permiso DUMP, Karsa solo puede avisar de que la exploración táctil puede estar bloqueada. Para que pueda corregirlo, ejecuta: adb shell pm grant <xliff:g id="package" example="fyi.quin.backtalk">%1$s</xliff:g> android.permission.DUMP</string>
     <string name="stuck_touch_exploration_fixing">Corrigiendo la exploración táctil</string>
     <string name="stuck_touch_exploration_fixed">Exploración táctil corregida</string>
     <string name="stuck_touch_exploration_not_fixed">La exploración táctil sigue bloqueada. Reinicia el teléfono para corregirlo.</string>
     <string name="stuck_touch_exploration_restart">Puede que la exploración táctil esté bloqueada. Reinicia el teléfono para corregirlo.</string>
-    <string name="stuck_touch_exploration_grant_dump">Puede que la exploración táctil esté bloqueada. Reinicia el teléfono para corregirlo o concede a SandFly el permiso DUMP con ADB para que pueda corregirlo.</string>
+    <string name="stuck_touch_exploration_grant_dump">Puede que la exploración táctil esté bloqueada. Reinicia el teléfono para corregirlo o concede a Karsa el permiso DUMP con ADB para que pueda corregirlo.</string>
     <string name="title_pref_window_names">Nombres de ventanas</string>
     <string name="window_names_always">Siempre</string>
     <string name="window_names_until_first_item">Siempre, interrumpido por el primer elemento</string>
@@ -1547,7 +1547,7 @@
     <string name="template_list_position">Posición <xliff:g id="position" example="2">%1$d</xliff:g> de <xliff:g id="count" example="3">%2$d</xliff:g></string>
     <string name="template_item_details_order_picked_up"><xliff:g id="detail" example="Name">%1$s</xliff:g> seleccionado. <xliff:g id="position" example="Position 1 of 3">%2$s</xliff:g></string>
     <string name="template_item_details_order_dropped"><xliff:g id="detail" example="Name">%1$s</xliff:g> soltado. <xliff:g id="position" example="Position 2 of 3">%2$s</xliff:g></string>
-    <string name="item_details_order_footer">SandFly dice los detalles de un elemento en este orden. Para cambiarlo, mantén pulsado un detalle y arrástralo hacia arriba o hacia abajo. Con SandFly activado, toca dos veces, mantén pulsado y arrastra. También puedes usar las acciones Subir y Bajar.</string>
+    <string name="item_details_order_footer">Karsa dice los detalles de un elemento en este orden. Para cambiarlo, mantén pulsado un detalle y arrástralo hacia arriba o hacia abajo. Con Karsa activado, toca dos veces, mantén pulsado y arrastra. También puedes usar las acciones Subir y Bajar.</string>
     <string name="title_pref_speak_items_before_scroll">Decir los elementos antes de que se muestren al desplazarse</string>
     <string name="gemini_error_api_key">Gemini no ha aceptado la clave de API. Comprueba la clave en los ajustes de Servicios de IA.</string>
     <string name="gemini_error_quota">Se ha alcanzado el límite de uso de tu clave de API de Gemini. Vuelve a intentarlo más tarde.</string>
@@ -1571,11 +1571,11 @@
         <item>@string/speech_stream_call</item>
     </string-array>
     <string name="title_pref_play_installer">Aparecer como instalado desde Google Play</string>
-    <string name="summary_pref_play_installer">Indica a otras aplicaciones que SandFly se instaló desde Google Play. Algunas aplicaciones, como algunas aplicaciones bancarias, desactivan los servicios de accesibilidad instalados desde cualquier otro origen. Requiere Shizuku y solo cambia lo que se indica a las aplicaciones sobre el origen de SandFly.</string>
-    <string name="summary_pref_play_installer_pending">Activado, pero Google Play aún no está registrado como instalador. SandFly lo establece cuando Shizuku está disponible.</string>
+    <string name="summary_pref_play_installer">Indica a otras aplicaciones que Karsa se instaló desde Google Play. Algunas aplicaciones, como algunas aplicaciones bancarias, desactivan los servicios de accesibilidad instalados desde cualquier otro origen. Requiere Shizuku y solo cambia lo que se indica a las aplicaciones sobre el origen de Karsa.</string>
+    <string name="summary_pref_play_installer_pending">Activado, pero Google Play aún no está registrado como instalador. Karsa lo establece cuando Shizuku está disponible.</string>
     <string name="notification_list_show_all">Mostrar todo</string>
     <string name="notification_list_show_less">Mostrar menos</string>
-    <string name="title_pref_quick_settings">Usar los ajustes rápidos de SandFly</string>
+    <string name="title_pref_quick_settings">Usar los ajustes rápidos de Karsa</string>
     <string name="title_pref_quick_settings_items">Panel de ajustes rápidos</string>
     <string name="quick_settings_title">Ajustes rápidos</string>
     <string name="quick_settings_wifi">Wi-Fi</string>
@@ -1681,7 +1681,7 @@
     <string name="handwriting_download_failed">No se pudo descargar el reconocimiento de escritura a mano. Verifica la conexión a Internet.</string>
     <string name="handwriting_unsupported_language">El reconocimiento de escritura a mano no está disponible en este idioma</string>
     <string name="title_pref_handwriting_keyboard">Teclado de escritura a mano</string>
-    <string name="summary_pref_handwriting_keyboard">Activa la escritura a mano SandFly en la configuración del teclado de Android</string>
+    <string name="summary_pref_handwriting_keyboard">Activa la escritura a mano Karsa en la configuración del teclado de Android</string>
     <string name="title_pref_handwriting_wait">Espera tras escribir</string>
     <string name="value_handwriting_wait_200">0,2 segundos</string>
     <string name="value_handwriting_wait_300">0,3 segundos</string>
@@ -1690,7 +1690,7 @@
     <string name="value_handwriting_wait_600">0,6 segundos</string>
     <string name="value_handwriting_wait_800">0,8 segundos</string>
     <string name="value_handwriting_wait_1000">1 segundo</string>
-    <string name="handwriting_keyboard_name">Escritura a mano de SandFly</string>
+    <string name="handwriting_keyboard_name">Escritura a mano de Karsa</string>
     <string name="handwriting_space">Espacio</string>
     <string name="handwriting_new_line">Nueva línea</string>
     <string name="handwriting_tutorial_intro">Tutorial del teclado de escritura a mano. Escribe con un dedo en cualquier parte de la pantalla. Lo que escribes se introduce cuando te detienes un momento. Para terminar el tutorial, desliza tres dedos hacia abajo.</string>
@@ -1779,7 +1779,7 @@
     <string name="settings_export_done">Ajustes exportados. No se incluyen las claves API</string>
     <string name="settings_export_failed">La configuración no se pudo exportar</string>
     <string name="settings_import_done">Configuraciones importadas</string>
-    <string name="settings_import_failed">Este archivo no es un archivo de configuración SandFly o Backtalk, o no se pudo leer</string>
+    <string name="settings_import_failed">Este archivo no es un archivo de configuración Karsa o Backtalk, o no se pudo leer</string>
     <string name="sound_mode_needs_access">Permite el acceso a No molestar para activar o desactivar Silencio.</string>
     <string name="keycombo_menu_category_arrow_key_nav">Navegación con flechas</string>
     <string name="arrow_key_nav_toggle">Activar o desactivar la navegación con flechas</string>
@@ -1805,13 +1805,13 @@
     </string-array>
     <string name="title_pref_dictation_auto_stop">Detener automáticamente tras un silencio</string>
     <string name="dictation_ai_same">Igual que en \"Servicios de IA\"</string>
-    <string name="navigation_settings_link">Ajustes de SandFly &gt; Navegación</string>
-    <string name="navigation_settings_link_tts">Ajustes de SandFly y, luego, Navegación</string>
+    <string name="navigation_settings_link">Ajustes de Karsa &gt; Navegación</string>
+    <string name="navigation_settings_link_tts">Ajustes de Karsa y, luego, Navegación</string>
     <string name="shortcut_reserved_for_vibration_watch">Reservado para Vibration Watch en \"Gestos\"</string>
-    <string name="speech_control_ask_text">Puede decir texto con tu voz de SandFly. Puedes cambiarlo en Ajustes, Voz, Permitir que otras aplicaciones hablen.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly está activado. Mantén pulsada la pantalla con 2 dedos durante 5 segundos para desactivarlo. Para que no se muestre este mensaje, desactiva Ajustes de SandFly &gt; Pausar y desactivar &gt; Mostrar instrucciones para desactivar SandFly.</string>
-    <string name="tutorial_link">Ajustes de SandFly &gt; Ayuda y comentarios &gt; Tutorial de SandFly</string>
-    <string name="tutorial_link_tts">Ajustes de SandFly, luego Ayuda y comentarios y, luego, Tutorial de SandFly</string>
+    <string name="speech_control_ask_text">Puede decir texto con tu voz de Karsa. Puedes cambiarlo en Ajustes, Voz, Permitir que otras aplicaciones hablen.</string>
+    <string name="talkback_exit_watermark_text_no_menu_gesture">Karsa está activado. Mantén pulsada la pantalla con 2 dedos durante 5 segundos para desactivarlo. Para que no se muestre este mensaje, desactiva Ajustes de Karsa &gt; Pausar y desactivar &gt; Mostrar instrucciones para desactivar Karsa.</string>
+    <string name="tutorial_link">Ajustes de Karsa &gt; Ayuda y comentarios &gt; Tutorial de Karsa</string>
+    <string name="tutorial_link_tts">Ajustes de Karsa, luego Ayuda y comentarios y, luego, Tutorial de Karsa</string>
   <string name="shortcut_add_to_clipboard">Añadir al portapapeles</string>
   <string name="title_clipboard_history">Historial del portapapeles</string>
   <string name="clipboard_history_empty">No se ha copiado nada</string>
@@ -1838,10 +1838,10 @@
   <string name="keycombo_delete_keymap_title">¿Eliminar <xliff:g id="keymap_name" example="Custom">%1$s</xliff:g>?</string>
   <string name="keycombo_delete_keymap_button">Eliminar</string>
   <string name="keycombo_assign_dialog_custom_keymap_instruction">Pulsa las teclas del nuevo método abreviado.</string>
-    <string name="title_pref_sandfly_wallpaper">Usar SandFly como fondo de pantalla</string>
-    <string name="summary_pref_sandfly_wallpaper_set">SandFly es el fondo de pantalla</string>
+    <string name="title_pref_karsa_wallpaper">Usar Karsa como fondo de pantalla</string>
+    <string name="summary_pref_karsa_wallpaper_set">Karsa es el fondo de pantalla</string>
     <string name="title_pref_wallpaper_image">Imagen del fondo de pantalla</string>
-    <string name="sandfly_wallpaper_description">Mantiene SandFly en funcionamiento en teléfonos cuyo ahorro de batería detiene las aplicaciones en segundo plano.</string>
+    <string name="karsa_wallpaper_description">Mantiene Karsa en funcionamiento en teléfonos cuyo ahorro de batería detiene las aplicaciones en segundo plano.</string>
     <string name="wallpaper_image_set">Imagen de fondo establecida</string>
     <string name="wallpaper_image_failed">No se puede usar esta imagen</string>
     <string name="title_pref_swipe_hold_time">Tiempo de pausa tras deslizar</string>
@@ -1948,10 +1948,10 @@
     <string name="title_pref_announce_full_charge">Anunciar la carga completa</string>
     <string name="battery_fully_charged">Batería cargada por completo</string>
     <string name="speech_control_locked_app"><xliff:g id="app" example="Tasker">%1$s</xliff:g> con el dispositivo bloqueado</string>
-    <string name="speech_control_ask_locked_title">¿Permitir que <xliff:g id="app" example="Tasker">%1$s</xliff:g> hable a través de SandFly con el dispositivo bloqueado?</string>
-    <string name="speech_control_ask_locked_text">Puede decir texto con tu voz de SandFly mientras el dispositivo está bloqueado. Para permitirlo, el dispositivo debe estar desbloqueado. Puedes cambiarlo en Ajustes, Voz, Permitir que otras aplicaciones hablen.</string>
-    <string name="permission_speak_when_locked_label">hablar a través de SandFly con el dispositivo bloqueado</string>
-    <string name="permission_speak_when_locked_description">Permite que la aplicación solicite decir texto con tu voz de SandFly mientras el dispositivo está bloqueado. SandFly te lo pregunta por separado antes de permitirlo.</string>
+    <string name="speech_control_ask_locked_title">¿Permitir que <xliff:g id="app" example="Tasker">%1$s</xliff:g> hable a través de Karsa con el dispositivo bloqueado?</string>
+    <string name="speech_control_ask_locked_text">Puede decir texto con tu voz de Karsa mientras el dispositivo está bloqueado. Para permitirlo, el dispositivo debe estar desbloqueado. Puedes cambiarlo en Ajustes, Voz, Permitir que otras aplicaciones hablen.</string>
+    <string name="permission_speak_when_locked_label">hablar a través de Karsa con el dispositivo bloqueado</string>
+    <string name="permission_speak_when_locked_description">Permite que la aplicación solicite decir texto con tu voz de Karsa mientras el dispositivo está bloqueado. Karsa te lo pregunta por separado antes de permitirlo.</string>
     <string name="title_pref_category_back_tap">Toque en la parte trasera</string>
     <string name="title_pref_keep_speech_off_casts">Mantener la voz en el teléfono durante la transmisión</string>
     <string name="title_pref_app_shortcuts">Accesos directos de aplicaciones</string>
@@ -2015,7 +2015,7 @@
     <string name="pref_speak_grid_positions_title">Decir información de cuadrículas y tablas</string>
     <string name="pref_speak_role_without_pause_title">Decir el tipo de elemento sin pausa</string>
     <string name="title_pref_speak_actions_available">Enunciar Acciones disponibles</string>
-    <string name="title_pref_overview">Usar la lista de aplicaciones recientes de SandFly</string>
+    <string name="title_pref_overview">Usar la lista de aplicaciones recientes de Karsa</string>
     <string name="title_pref_overview_newest_last">Aplicación más reciente al final</string>
     <string name="title_pref_overview_columns">Columnas</string>
     <string name="overview_title">Aplicaciones recientes</string>
@@ -2098,7 +2098,7 @@
     <string name="title_pref_phonetic_letters_review">Deletrear con ejemplos al revisar</string>
     <string name="title_pref_phonetic_letters_typing">Deletrear con ejemplos al escribir</string>
     <string name="overview_shizuku_not_running">Shizuku no se está ejecutando</string>
-    <string name="overview_shizuku_not_allowed">Shizuku no permite SandFly</string>
+    <string name="overview_shizuku_not_allowed">Shizuku no permite Karsa</string>
     <string name="overview_no_older_app">No hay una aplicación más antigua</string>
     <string name="overview_no_newer_app">No hay una aplicación más reciente</string>
     <string name="stream_volume_needs_access">Permite el acceso a No molestar para cambiar este volumen.</string>
@@ -2138,6 +2138,11 @@
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Doble toque y mantener pulsado en la esquina inferior derecha</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Triple toque y mantener pulsado en la esquina inferior derecha</string>
     <string name="title_pref_swipe_start_time">Tiempo de inicio del gesto</string>
+    <string name="title_pref_swipe_distance">Distancia de deslizamiento</string>
+    <string name="value_swipe_distance_very_short">Muy corta (0,5 cm)</string>
+    <string name="value_swipe_distance_short_default">Corta (0,7 cm, predeterminada)</string>
+    <string name="value_swipe_distance_standard">Estándar (1,0 cm)</string>
+    <string name="value_swipe_distance_long">Larga (1,3 cm)</string>
     <string name="title_pref_swipes_before_lift">Reconocer deslizamientos antes de levantar el dedo</string>
     <string name="summary_pref_swipes_before_lift">Desactiva los gestos de ida y vuelta y en ángulo.</string>
     <string name="title_pref_corner_size_mm">Tamaño de las esquinas</string>
@@ -2164,7 +2169,7 @@
     <item>@string/text_entity_phone</item>
     <item>@string/text_entity_code</item>
   </string-array>
-    <string name="value_keep_models_until_stopped">Hasta que SandFly se detenga</string>
+    <string name="value_keep_models_until_stopped">Hasta que Karsa se detenga</string>
     <string name="title_pref_model_download_server">Servidor de descarga de modelos</string>
     <string name="title_pref_settings_profiles">Perfiles de ajustes</string>
     <string name="title_pref_new_settings_profile">Nuevo perfil de ajustes</string>
@@ -2233,8 +2238,8 @@
     <string name="screen_on_low_battery_20" formatted="false">Por debajo del 20 %</string>
     <string name="screen_on_low_battery_30" formatted="false">Por debajo del 30 %</string>
     <string name="screen_on_low_battery_50" formatted="false">Por debajo del 50 %</string>
-    <string name="permission_direct_touch_label">elegir dónde da SandFly toque directo a la aplicación</string>
-    <string name="permission_direct_touch_description">Permite que la aplicación active o desactive el toque directo de SandFly en partes de su pantalla mientras está en primer plano. Puedes desactivar el toque directo para la aplicación en los ajustes de SandFly.</string>
+    <string name="permission_direct_touch_label">elegir dónde da Karsa toque directo a la aplicación</string>
+    <string name="permission_direct_touch_description">Permite que la aplicación active o desactive el toque directo de Karsa en partes de su pantalla mientras está en primer plano. Puedes desactivar el toque directo para la aplicación en los ajustes de Karsa.</string>
     <string name="punctuation_none">Ninguno</string>
     <string name="title_pref_punctuation_none_keep_meaning">Decir símbolos que cambian el significado</string>
     <string name="title_pref_version_history">Historial de versiones</string>
@@ -2721,14 +2726,14 @@
     <string name="title_pref_stop_before_wrap">Detenerse en el último elemento antes de volver al principio</string>
     <string name="title_pref_wrap_around_reading_controls">Navegación circular en los controles de lectura</string>
     <string name="title_pref_leave_system_bars">Pasar de la barra de estado y la barra de navegación a otras ventanas</string>
-    <string name="title_pref_volume_change_silent_while_speaking">Cambiar el volumen de la voz sin anunciarlo mientras SandFly habla</string>
-    <string name="title_pref_volume_keys_take_all">SandFly gestiona todas las pulsaciones de las teclas de volumen</string>
+    <string name="title_pref_volume_change_silent_while_speaking">Cambiar el volumen de la voz sin anunciarlo mientras Karsa habla</string>
+    <string name="title_pref_volume_keys_take_all">Karsa gestiona todas las pulsaciones de las teclas de volumen</string>
     <string name="title_pref_volume_keys_hide_panel">Ocultar el panel de volumen</string>
     <string name="title_pref_volume_keys_screen_off">Accesos directos de las teclas de volumen con la pantalla apagada</string>
     <string name="title_pref_volume_up_press">Pulsación de subir volumen</string>
     <string name="title_pref_volume_down_press">Pulsación de bajar volumen</string>
-    <string name="title_pref_sandfly_keyboard_double_press">Caracteres de doble pulsación</string>
-    <string name="title_pref_sandfly_keyboard_double_space_period">Doble espacio escribe un punto</string>
+    <string name="title_pref_karsa_keyboard_double_press">Caracteres de doble pulsación</string>
+    <string name="title_pref_karsa_keyboard_double_space_period">Doble espacio escribe un punto</string>
     <string name="double_press_add">Añadir una tecla</string>
     <string name="double_press_item"><xliff:g id="key" example="g">%1$s</xliff:g>: <xliff:g id="characters" example="ğ">%2$s</xliff:g></string>
     <string name="double_press_key">Tecla</string>
@@ -2786,7 +2791,7 @@
     <string name="keycombo_menu_toggle_key_practice">Activar o desactivar la práctica de teclado</string>
     <string name="key_practice_on">Práctica de teclado activada</string>
     <string name="key_practice_off">Práctica de teclado desactivada</string>
-    <string name="key_practice_sandfly_key">Tecla de SandFly</string>
+    <string name="key_practice_karsa_key">Tecla de Karsa</string>
     <string name="key_practice_title">Práctica de teclado</string>
     <string name="key_practice_summary">Enuncia cada tecla pulsada y su comando en lugar de ejecutarlo. Atrás o Escape la desactiva.</string>
     <string name="keycombo_menu_touch_hold_focus">Mantener un toque en el elemento enfocado</string>
@@ -2795,12 +2800,12 @@
     <string name="touch_hold_unavailable">No disponible</string>
     <string name="touch_hold_no_focus">Ningún elemento tiene el foco</string>
     <string name="title_pref_speak_password_characters">Enunciar caracteres de contraseñas</string>
-    <string name="summary_pref_speak_password_characters">Con el teclado SandFly, enuncia los caracteres escritos, eliminados y recorridos por el cursor en los campos de contraseña</string>
+    <string name="summary_pref_speak_password_characters">Con el teclado Karsa, enuncia los caracteres escritos, eliminados y recorridos por el cursor en los campos de contraseña</string>
     <string name="shortcut_spell_password_field">Deletrear el campo de contraseña</string>
-    <string name="sandfly_keyboard_password_character"><xliff:g id="position" example="2">%1$d</xliff:g> <xliff:g id="character" example="capital B">%2$s</xliff:g></string>
-    <string name="sandfly_keyboard_not_password_field">No es un campo de contraseña</string>
-    <string name="sandfly_keyboard_password_not_available">Texto del campo de contraseña no disponible</string>
-    <string name="sandfly_keyboard_password_not_read">No se lee en los campos de contraseña</string>
+    <string name="karsa_keyboard_password_character"><xliff:g id="position" example="2">%1$d</xliff:g> <xliff:g id="character" example="capital B">%2$s</xliff:g></string>
+    <string name="karsa_keyboard_not_password_field">No es un campo de contraseña</string>
+    <string name="karsa_keyboard_password_not_available">Texto del campo de contraseña no disponible</string>
+    <string name="karsa_keyboard_password_not_read">No se lee en los campos de contraseña</string>
     <string name="title_pref_voice_profile_play_sample">Reproducir muestra</string>
     <string name="voice_profile_sample_text">Esta es una muestra de este perfil de voz.</string>
     <string name="voice_profile_sample_failed">Muestra no reproducida</string>
@@ -2830,8 +2835,8 @@
     <string name="shortcut_title_app_tiles">Mosaicos de aplicaciones</string>
     <string name="shortcut_title_system_tiles">Mosaicos del sistema</string>
     <string name="app_shortcut_needs_shizuku">El acceso directo de aplicación requiere Shizuku iniciado mediante adb o depuración inalámbrica</string>
-    <string name="deprecated_api_title"><xliff:g id="app" example="Example Game">%1$s</xliff:g> usa nombres obsoletos de la API de SandFly</string>
-    <string name="deprecated_api_replace">Sustituye <xliff:g id="deprecated_name" example="fyi.quin.backtalk.action.SPEAK">%1$s</xliff:g> por <xliff:g id="name" example="io.github.aaron_gh.sandfly.action.SPEAK">%2$s</xliff:g>.</string>
+    <string name="deprecated_api_title"><xliff:g id="app" example="Example Game">%1$s</xliff:g> usa nombres obsoletos de la API de Karsa</string>
+    <string name="deprecated_api_replace">Sustituye <xliff:g id="deprecated_name" example="fyi.quin.backtalk.action.SPEAK">%1$s</xliff:g> por <xliff:g id="name" example="io.github.starkrush123.karsa.action.SPEAK">%2$s</xliff:g>.</string>
   <string name="value_focus_delay_500ms">0,5 segundos</string>
   <string name="value_focus_delay_750ms">0,75 segundos</string>
   <string name="value_focus_delay_1000ms">1 segundo</string>
@@ -2847,25 +2852,25 @@
     <string name="speak_position_text_paragraph">Carácter <xliff:g id="character" example="120">%1$d</xliff:g> de <xliff:g id="length" example="800">%2$d</xliff:g>, párrafo <xliff:g id="paragraph" example="2">%3$d</xliff:g> de <xliff:g id="paragraphs" example="5">%4$d</xliff:g>, <xliff:g id="percent" example="15">%5$d</xliff:g> %%</string>
     <string name="speak_position_scroll">Posición de desplazamiento <xliff:g id="percent" example="40">%1$d</xliff:g> %%</string>
     <string name="shortcut_new_line">Nueva línea</string>
-    <string name="title_pref_sandfly_keyboard_autocorrect">Autocorrección</string>
-    <string name="title_pref_sandfly_keyboard_suggestions">Sugerencias de palabras</string>
-    <string name="title_pref_sandfly_keyboard_suggestion_pause">Enunciar sugerencia</string>
-    <string name="value_sandfly_keyboard_suggestion_pause_off">Desactivado</string>
-    <string name="value_sandfly_keyboard_suggestion_pause_immediately">Inmediatamente</string>
-    <string name="title_pref_sandfly_keyboard_enter_types_suggestion">Intro escribe la sugerencia enunciada</string>
-    <string name="sandfly_keyboard_pending_correction"><xliff:g id="word" example="receive">%1$s</xliff:g>, corrección</string>
-    <string name="title_pref_sandfly_keyboard_word_language">Idioma de la lista de palabras</string>
+    <string name="title_pref_karsa_keyboard_autocorrect">Autocorrección</string>
+    <string name="title_pref_karsa_keyboard_suggestions">Sugerencias de palabras</string>
+    <string name="title_pref_karsa_keyboard_suggestion_pause">Enunciar sugerencia</string>
+    <string name="value_karsa_keyboard_suggestion_pause_off">Desactivado</string>
+    <string name="value_karsa_keyboard_suggestion_pause_immediately">Inmediatamente</string>
+    <string name="title_pref_karsa_keyboard_enter_types_suggestion">Intro escribe la sugerencia enunciada</string>
+    <string name="karsa_keyboard_pending_correction"><xliff:g id="word" example="receive">%1$s</xliff:g>, corrección</string>
+    <string name="title_pref_karsa_keyboard_word_language">Idioma de la lista de palabras</string>
     <string name="value_word_language_system">Idioma del sistema</string>
-    <string name="title_pref_sandfly_keyboard_delete_learned_words">Eliminar palabras aprendidas</string>
-    <string name="sandfly_keyboard_learned_words_deleted">Palabras aprendidas eliminadas</string>
+    <string name="title_pref_karsa_keyboard_delete_learned_words">Eliminar palabras aprendidas</string>
+    <string name="karsa_keyboard_learned_words_deleted">Palabras aprendidas eliminadas</string>
     <string name="shortcut_next_word_suggestion">Siguiente sugerencia de palabra</string>
     <string name="shortcut_previous_word_suggestion">Sugerencia de palabra anterior</string>
     <string name="shortcut_type_word_suggestion">Escribir sugerencia de palabra</string>
-    <string name="sandfly_keyboard_no_suggestions">Sin sugerencias</string>
-    <string name="sandfly_keyboard_suggestions_off">Sugerencias de palabras desactivadas</string>
-    <string name="sandfly_keyboard_no_word_list">No hay lista de palabras para este idioma</string>
-    <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, corregido</string>
-    <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, corrección deshecha</string>
+    <string name="karsa_keyboard_no_suggestions">Sin sugerencias</string>
+    <string name="karsa_keyboard_suggestions_off">Sugerencias de palabras desactivadas</string>
+    <string name="karsa_keyboard_no_word_list">No hay lista de palabras para este idioma</string>
+    <string name="karsa_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, corregido</string>
+    <string name="karsa_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, corrección deshecha</string>
     <string name="word_suggestions_hint">Desliza hacia arriba o abajo para elegir y toca dos veces para escribir</string>
     <string name="title_pref_cyrillic_text_recognition">Reconocimiento de texto cirílico</string>
     <string name="cyrillic_text_model_missing">No hay modelo de reconocimiento de texto para <xliff:g id="language" example="Russian">%1$s</xliff:g>. Descárgalo en Descripciones de imagen y pantalla, Reconocimiento de texto cirílico.</string>

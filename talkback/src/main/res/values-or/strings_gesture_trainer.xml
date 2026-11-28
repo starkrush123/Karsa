@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps"><xliff:g id="fingers">%2$s</xliff:g> ସହିତ <xliff:g id="taps">%1$s</xliff:g> ଟାପ୍ କରନ୍ତୁ। ଆଙ୍ଗୁଠିଗୁଡ଼ିକୁ ଏକାସାଙ୍ଗରେ ରଖନ୍ତୁ ଏବଂ ଏକାସାଙ୍ଗରେ ଶୀଘ୍ର ଉଠାନ୍ତୁ, ସ୍ଲାଇଡ୍ ନକରି।</string>
     <string name="gesture_trainer_how_taps_quick">ଟାପ୍‌ଗୁଡ଼ିକ ଶୀଘ୍ର ଏବଂ ସମାନ ସ୍ଥାନରେ କରନ୍ତୁ: ପରବର୍ତ୍ତୀ ଟାପ୍ ପୂର୍ବ ଟାପ୍‌ର <xliff:g id="gap">%1$d</xliff:g> ms ମଧ୍ୟରେ ହେବା ଆବଶ୍ୟକ।</string>
     <string name="gesture_trainer_how_hold"><xliff:g id="fingers">%1$s</xliff:g> ଏକାସାଙ୍ଗରେ ସ୍କ୍ରିନରେ ରଖନ୍ତୁ ଏବଂ ସ୍ଲାଇଡ୍ ନକରି ଅତି କମରେ <xliff:g id="hold">%2$d</xliff:g> ms ସ୍ଥିର ରଖନ୍ତୁ।</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">ଅନ୍ୟ କୌଣସି କମାଣ୍ଡ ନ୍ୟସ୍ତ ନଥିଲେ, ଏହି ଜେଶ୍ଚର SandFly ବନ୍ଦ କରେ। ପ୍ରଶିକ୍ଷକରେ, ଏହା କିଛି ଚଲାଏ ନାହିଁ।</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">ଅନ୍ୟ କୌଣସି କମାଣ୍ଡ ନ୍ୟସ୍ତ ନଥିଲେ, ଏହି ଜେଶ୍ଚର Karsa ବନ୍ଦ କରେ। ପ୍ରଶିକ୍ଷକରେ, ଏହା କିଛି ଚଲାଏ ନାହିଁ।</string>
     <string name="gesture_trainer_how_taps_hold"><xliff:g id="fingers">%2$s</xliff:g> ସହିତ <xliff:g id="taps">%1$s</xliff:g> ଟାପ୍ କରନ୍ତୁ, ଏବଂ ଶେଷ ଟାପ୍‌ରେ ଆଙ୍ଗୁଠିଗୁଡ଼ିକୁ ସ୍କ୍ରିନରେ ଅତି କମରେ <xliff:g id="hold">%3$d</xliff:g> ms ସ୍ଥିର ରଖନ୍ତୁ।</string>
     <string name="gesture_trainer_how_three_finger_hand">ବୁଢ଼ା ଆଙ୍ଗୁଠି, ତର୍ଜନୀ ଏବଂ ମଧ୍ୟମା ବ୍ୟବହାର କରନ୍ତୁ।</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">ତର୍ଜନୀ ଏବଂ ମଧ୍ୟମାକୁ ପାଖାପାଖି ରଖନ୍ତୁ, ଏବଂ ବୁଢ଼ା ଆଙ୍ଗୁଠି ଓ ଅନାମିକାକୁ ଦୁଇ ପଟେ କିଛି ସେଣ୍ଟିମିଟର ଦୂରରେ ରଖନ୍ତୁ। ତା’ପରେ ଚାରୋଟି ଆଙ୍ଗୁଠିର ଅଗ୍ରଭାଗକୁ ଗୋଟିଏ ବିନ୍ଦୁରେ ଏକାଠି କରନ୍ତୁ।</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">ହଲାଇବା ହାଲୁକା। ଅଧିକ ଉଚ୍ଚ <xliff:g id="setting">%1$s</xliff:g> ହାଲୁକା ହଲାଇବା ଚିହ୍ନଟ କରେ, ଏବଂ ଫୋନ୍ ବହନ କରିବାକୁ ହଲାଇବା ଭାବେ ଚିହ୍ନଟ କରିପାରେ।</string>
     <string name="gesture_trainer_advice_two_stroke_time">ଦ୍ୱିତୀୟ ସ୍ୱାଇପ୍ ବିଳମ୍ବରେ ଆରମ୍ଭ ହୁଏ। ଅଧିକ ଲମ୍ବା <xliff:g id="setting">%1$s</xliff:g> ବିଳମ୍ବିତ ଦ୍ୱିତୀୟ ସ୍ୱାଇପ୍‌କୁ ଅନୁମତି ଦିଏ, ଏବଂ ତା’ପରେ ଗୋଟିଏ ସ୍ୱାଇପ୍ ଚାଲିବା ପୂର୍ବରୁ ଅଧିକ ସମୟ ଅପେକ୍ଷା କରେ।</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> ଚାଲୁ ଅଛି।</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> ବନ୍ଦ ଅଛି: ଦୁଇ-ଆଙ୍ଗୁଠି ସ୍ୱାଇପ୍ ଆପ୍‌କୁ ସ୍କ୍ରୋଲ୍ କରେ, ଏବଂ ସ୍କ୍ରବ୍ ମଧ୍ୟ ଅଧିକାଂଶ ସମୟରେ ସ୍କ୍ରୋଲ୍ କରେ। ସେଟିଂ ଚାଲୁ ଥିଲେ, ଦୁଇ-ଆଙ୍ଗୁଠି ସ୍ୱାଇପ୍ ସ୍କ୍ରୋଲ୍ କରିବା ବଦଳରେ SandFly କମାଣ୍ଡ ଚଲାଏ।</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> ବନ୍ଦ ଅଛି: ଦୁଇ-ଆଙ୍ଗୁଠି ସ୍ୱାଇପ୍ ଆପ୍‌କୁ ସ୍କ୍ରୋଲ୍ କରେ, ଏବଂ ସ୍କ୍ରବ୍ ମଧ୍ୟ ଅଧିକାଂଶ ସମୟରେ ସ୍କ୍ରୋଲ୍ କରେ। ସେଟିଂ ଚାଲୁ ଥିଲେ, ଦୁଇ-ଆଙ୍ଗୁଠି ସ୍ୱାଇପ୍ ସ୍କ୍ରୋଲ୍ କରିବା ବଦଳରେ Karsa କମାଣ୍ଡ ଚଲାଏ।</string>
     <string name="gesture_trainer_measure_first_stroke">ପ୍ରଥମ ସ୍ୱାଇପ୍ <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">ଦ୍ୱିତୀୟ ସ୍ୱାଇପ୍ <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">ପୂରା ଜେଶ୍ଚର <xliff:g id="ms">%1$d</xliff:g> ms</string>

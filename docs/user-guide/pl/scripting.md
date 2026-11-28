@@ -1,6 +1,6 @@
-# Pisanie skryptów SandFly
+# Pisanie skryptów Karsa
 
-Ten dodatek opisuje wersję 6 API skryptów SandFly. Skrypt to program w Lua, który zmienia działanie SandFly w wybranej aplikacji lub we wszystkich aplikacjach. Może też dodawać własne polecenia. Instalację, zarządzanie skryptami i tworzenie ich bez pisania kodu opisano w rozdziale „Skrypty i własne etykiety”.
+Ten dodatek opisuje wersję 6 API skryptów Karsa. Skrypt to program w Lua, który zmienia działanie Karsa w wybranej aplikacji lub we wszystkich aplikacjach. Może też dodawać własne polecenia. Instalację, zarządzanie skryptami i tworzenie ich bez pisania kodu opisano w rozdziale „Skrypty i własne etykiety”.
 
 ## Możliwości {#overview}
 
@@ -14,20 +14,20 @@ Skrypty działają na telefonach i tabletach. Zegarki i telewizory ich nie obsł
 - [Polecenia](#commands) mogą działać z gestu, klawiatury, menu i sterowania czytaniem. [Opcje nawigacji](#navigation) przechodzą po wybranych elementach.
 - Kod może znajdować elementy na ekranie, klikać, przewijać, wpisywać tekst, przekazywać dotknięcia, naciskać klawisze i rozpoznawać tekst w wybranym obszarze.
 - Skrypt może odczytywać tekst, odtwarzać dźwięki i tony, uruchamiać wibracje i wyświetlać tekst w brajlu.
-- Może wyświetlać okna dialogowe i pełnoekranowe, zapisywać dane i ustawienia, pobierać dane z internetu, tłumaczyć tekst, uruchamiać makra i polecenia SandFly oraz otwierać aplikacje, linki i strony ustawień. Może też zmieniać ustawienia urządzenia, takie jak Wi-Fi i głośność.
+- Może wyświetlać okna dialogowe i pełnoekranowe, zapisywać dane i ustawienia, pobierać dane z internetu, tłumaczyć tekst, uruchamiać makra i polecenia Karsa oraz otwierać aplikacje, linki i strony ustawień. Może też zmieniać ustawienia urządzenia, takie jak Wi-Fi i głośność.
 
 ### Ograniczenia skryptu {#what-a-script-cant-do}
 
 - Skrypt może korzystać tylko z [uprawnień wymienionych w manifeście](#permissions). Użytkownik widzi je przed instalacją i może wyłączyć każde z osobna.
-- Skrypt nie zmienia [ekranów SandFly](#sandfly-screens), na przykład jego ustawień.
+- Skrypt nie zmienia [ekranów Karsa](#karsa-screens), na przykład jego ustawień.
 - Dostęp do plików ogranicza się do odczytu zawartości własnego pakietu. Funkcje `io`, `os.execute`, `debug` i `package` są niedostępne.
 - Wywołania Javy lub Androida wymagają [uprawnienia `java`](#java).
 - Każde wywołanie skryptu ma limit 2 sekund. Zobacz [Limity](#limits).
-- Skrypty nie działają po wstrzymaniu SandFly ani po włączeniu **Wyłącz wszystkie skrypty**. [Działanie przy wygaszonym ekranie](#with-the-screen-off) wymaga osobnej zgody.
+- Skrypty nie działają po wstrzymaniu Karsa ani po włączeniu **Wyłącz wszystkie skrypty**. [Działanie przy wygaszonym ekranie](#with-the-screen-off) wymaga osobnej zgody.
 
 ### Wersje API {#api-versions}
 
-`sf.apiVersion` zwraca wersję API tej kompilacji SandFly, w której skrypt działa. Elementy dodane po wersji 1 mają adnotację, na przykład *Od wersji 2*. W `minApiVersion` w manifeście podaj najwyższą wersję wymaganą przez elementy, z których korzysta skrypt. Wersje od 2 do 6 rozszerzają API. Skrypty korzystające z wersji 1 działają dalej na tych samych zasadach.
+`sf.apiVersion` zwraca wersję API tej kompilacji Karsa, w której skrypt działa. Elementy dodane po wersji 1 mają adnotację, na przykład *Od wersji 2*. W `minApiVersion` w manifeście podaj najwyższą wersję wymaganą przez elementy, z których korzysta skrypt. Wersje od 2 do 6 rozszerzają API. Skrypty korzystające z wersji 1 działają dalej na tych samych zasadach.
 
 ## Pierwszy skrypt {#write-your-first-script}
 
@@ -58,13 +58,13 @@ sf.onCommand('hello', function(event)
 end)
 ```
 
-Tabela `manifest` opisuje skrypt, jego zasięg i uprawnienia. SandFly odczytuje ją bez wykonywania kodu. Reszta uruchamia się przy każdym załadowaniu. Dodaje obsługę `onAppEnter` i polecenia `hello`.
+Tabela `manifest` opisuje skrypt, jego zasięg i uprawnienia. Karsa odczytuje ją bez wykonywania kodu. Reszta uruchamia się przy każdym załadowaniu. Dodaje obsługę `onAppEnter` i polecenia `hello`.
 
 1. Zapisz skrypt jako plik tekstowy `hello.lua`. Umieść go na telefonie, na przykład w katalogu pobranych plików.
-2. W ustawieniach SandFly otwórz **Skrypty** > **Importuj skrypt** i wybierz `hello.lua`.
+2. W ustawieniach Karsa otwórz **Skrypty** > **Importuj skrypt** i wybierz `hello.lua`.
 3. Sprawdź dane w oknie instalacji i wybierz **Zainstaluj**. Po instalacji skrypt jest włączony.
 4. Otwórz ustawienia Androida. Usłyszysz „Hello from a script”.
-5. W ustawieniach SandFly otwórz **Skrypty** > **Hello** > **Dziennik**. Funkcja `print` zapisała tam wiersz `Started in com.android.settings`.
+5. W ustawieniach Karsa otwórz **Skrypty** > **Hello** > **Dziennik**. Funkcja `print` zapisała tam wiersz `Started in com.android.settings`.
 6. Otwórz **Polecenia** > **Skrypty** i przypisz gest do **Hello: Say hello**. Wróć do ustawień Androida i wykonaj gest. Usłyszysz „Hello, run from command”.
 
 Żeby zaktualizować skrypt, zmień plik, zwiększ `version` i zaimportuj ponownie. Ten sam `id` zastąpi poprzednią wersję. Dane, ustawienia i wybory uprawnień zostaną zachowane. W [części o testowaniu i diagnozowaniu](#testing-and-debugging) opisano dziennik, błędy i przeładowywanie skryptów. Dłuższe skrypty do wykorzystania jako punkt wyjścia znajdziesz w [przykładach](#example-scripts).
@@ -76,11 +76,11 @@ Tabela `manifest` opisuje skrypt, jego zasięg i uprawnienia. SandFly odczytuje 
 
 Nazwa pliku musi mieć rozszerzenie `.lua` lub `.zip`. Do plików w archiwum można sięgnąć przez [require i sf.readFile](#lua-and-files), [sf.playSound](#speech-sound-and-vibration) oraz [sf.macros.run](#macros). [Tłumaczenia](#translations) znajdują się w `locales`.
 
-Instalację rozpocznij przez **Skrypty** > **Importuj skrypt** albo otwórz lub udostępnij plik `.lua`, `.zip` lub prowadzący do niego adres `https` przez **Zainstaluj skrypt SandFly**. Okno instalacji pokazuje pochodzenie skryptu, informację o podpisie SandFly, uprawnienia i polecenia.
+Instalację rozpocznij przez **Skrypty** > **Importuj skrypt** albo otwórz lub udostępnij plik `.lua`, `.zip` lub prowadzący do niego adres `https` przez **Zainstaluj skrypt Karsa**. Okno instalacji pokazuje pochodzenie skryptu, informację o podpisie Karsa, uprawnienia i polecenia.
 
 ### Środowisko Lua {#the-lua-environment}
 
-SandFly uruchamia [Lua 5.4](https://www.lua.org/manual/5.4/) przez [LuaJava](https://github.com/gudzpoz/luajava). Wczytuje wyłącznie tekst źródłowy. W skrypcie są dostępne następujące funkcje i biblioteki.
+Karsa uruchamia [Lua 5.4](https://www.lua.org/manual/5.4/) przez [LuaJava](https://github.com/gudzpoz/luajava). Wczytuje wyłącznie tekst źródłowy. W skrypcie są dostępne następujące funkcje i biblioteki.
 
 - Funkcje `assert`, `error`, `ipairs`, `next`, `pairs`, `pcall`, `xpcall`, `print`, `rawequal`, `rawget`, `rawlen`, `rawset`, `select`, `tonumber`, `tostring`, `type`, `getmetatable`, `setmetatable`, `load`, `require`, `collectgarbage`, `_G`, `_VERSION`.
 - Biblioteki `string`, `table`, `math`, `utf8` i `coroutine`.
@@ -100,7 +100,7 @@ Pozostałe funkcje `os` oraz `io`, `debug`, `package`, `dofile` i `loadfile` są
 
 ## Manifest {#the-manifest}
 
-Umieść `local manifest = { ... }` przed kodem w `main.lua`. SandFly odczyta wartości tekstowe, liczby, `true`, `false`, `nil` i tabele. Komentarze są dozwolone. Zmienne, wywołania funkcji i operator `..` są niedozwolone.
+Umieść `local manifest = { ... }` przed kodem w `main.lua`. Karsa odczyta wartości tekstowe, liczby, `true`, `false`, `nil` i tabele. Komentarze są dozwolone. Zmienne, wywołania funkcji i operator `..` są niedozwolone.
 
 Tabela z wartościami jest listą, na przykład `{ 'speech', 'screen' }`. Tabela z polami o nazwach jest rekordem, na przykład `{ id = 'x' }`. Nie mieszaj tych postaci. `{}` oznacza pustą listę. W kodzie możesz odczytać manifest przez `sf.manifest()`.
 
@@ -110,7 +110,7 @@ Tabela z wartościami jest listą, na przykład `{ 'speech', 'screen' }`. Tabela
 | `name` | Tekst | Wymagany. Widoczny na liście skryptów i na początku tytułu okien skryptu. |
 | `author` | Tekst | Wymagany. |
 | `minApiVersion` | Liczba | Wymagana najstarsza [wersja API](#api-versions). |
-| `testedApiVersion` | Liczba | Najwyższa sprawdzona wersja. Wymagana, nie niższa od `minApiVersion`. SandFly może ostrzec o zmianie wywołań po podanej wersji. Między wersjami 1 i 6 takie zmiany nie występują. |
+| `testedApiVersion` | Liczba | Najwyższa sprawdzona wersja. Wymagana, nie niższa od `minApiVersion`. Karsa może ostrzec o zmianie wywołań po podanej wersji. Między wersjami 1 i 6 takie zmiany nie występują. |
 | `version` | Tekst | Wersja skryptu, na przykład `'1.2'`. Domyślna to `'1'`. Porównywana po częściach liczbowych, więc `'1.10'` jest nowsza od `'1.9'`. Zwiększ przy [publikacji zmian](#publish-a-script). |
 | `description` | Tekst | Opis na stronie skryptu i przy instalacji. |
 | `homepage` | Tekst | Adres `http` lub `https`. Na stronie skryptu pojawia się wtedy **Otwórz stronę domową**. |
@@ -123,7 +123,7 @@ Tabela z wartościami jest listą, na przykład `{ 'speech', 'screen' }`. Tabela
 | `onDemand` | Wartość logiczna | Od wersji 4. [Ładuje skrypt](#scripts-loaded-on-demand) wyłącznie do wykonania polecenia. |
 | `keepLoaded` | Wartość logiczna | Od wersji 5. Dodaje **Działaj przy wyłączonym ekranie** na stronie skryptu. Zobacz [działanie przy wygaszonym ekranie](#with-the-screen-off). |
 
-SandFly ignoruje inne pola najwyższego poziomu. Nieznane pola reguł, zapytań, czynności lub nawigacji powodują odrzucenie manifestu. SandFly poda nazwę pola. Jeśli `minApiVersion` jest za wysokie, nadal możesz zainstalować skrypt, ale SandFly wyświetli informację o zgodności przy instalacji, na stronie i w dzienniku.
+Karsa ignoruje inne pola najwyższego poziomu. Nieznane pola reguł, zapytań, czynności lub nawigacji powodują odrzucenie manifestu. Karsa poda nazwę pola. Jeśli `minApiVersion` jest za wysokie, nadal możesz zainstalować skrypt, ale Karsa wyświetli informację o zgodności przy instalacji, na stronie i w dzienniku.
 
 ### Gdzie działa skrypt {#where-a-script-runs}
 
@@ -137,24 +137,24 @@ apps = {
 },
 ```
 
-- `activity` ogranicza działanie do jednego ekranu aplikacji. Podaj pełną nazwę klasy aktywności albo końcową część tej nazwy. SandFly rozpoznaje aktywność, gdy zmienia się okno aplikacji. Do pierwszej zmiany, na przykład tuż po uruchomieniu SandFly przy otwartej aplikacji, skrypt działa na wszystkich jej ekranach.
+- `activity` ogranicza działanie do jednego ekranu aplikacji. Podaj pełną nazwę klasy aktywności albo końcową część tej nazwy. Karsa rozpoznaje aktywność, gdy zmienia się okno aplikacji. Do pierwszej zmiany, na przykład tuż po uruchomieniu Karsa przy otwartej aplikacji, skrypt działa na wszystkich jej ekranach.
 - `window` ogranicza działanie do okien, których tytuł zawiera podany tekst. Wielkość liter nie ma znaczenia.
 
-Skrypt aplikacji ładuje się, gdy ta pojawia się na pierwszym planie, i zostaje usunięty z pamięci po wyjściu. Za każdym razem startuje od nowa. Żeby zachować wartości, użyj [sf.storage](#storage). Jeśli nie podasz aktywności ani okna, pasuje również inne okno tego pakietu, w którym jest fokus SandFly, na przykład okno klawiatury.
+Skrypt aplikacji ładuje się, gdy ta pojawia się na pierwszym planie, i zostaje usunięty z pamięci po wyjściu. Za każdym razem startuje od nowa. Żeby zachować wartości, użyj [sf.storage](#storage). Jeśli nie podasz aktywności ani okna, pasuje również inne okno tego pakietu, w którym jest fokus Karsa, na przykład okno klawiatury.
 
 Skrypt bez `apps` działa we wszystkich aplikacjach. Pozostaje w pamięci, dopóki jest włączony, chyba że [ładuje się na żądanie](#scripts-loaded-on-demand).
 
-Wszystkie skrypty są zwalniane z pamięci po wstrzymaniu SandFly albo po włączeniu opcji **Wyłącz wszystkie skrypty**. Są zwalniane też po wygaszeniu ekranu, z wyjątkiem tych, które mają wtedy [pozostać aktywne](#with-the-screen-off). Po zwolnieniu skryptu kończą się jego liczniki czasu i żądania, a otwarte przez niego okna są zamykane.
+Wszystkie skrypty są zwalniane z pamięci po wstrzymaniu Karsa albo po włączeniu opcji **Wyłącz wszystkie skrypty**. Są zwalniane też po wygaszeniu ekranu, z wyjątkiem tych, które mają wtedy [pozostać aktywne](#with-the-screen-off). Po zwolnieniu skryptu kończą się jego liczniki czasu i żądania, a otwarte przez niego okna są zamykane.
 
-### Ekrany SandFly {#sandfly-screens}
+### Ekrany Karsa {#karsa-screens}
 
-Skrypty nie zmieniają ekranów SandFly. Dzięki temu **Skrypty** w ustawieniach można otworzyć niezależnie od działania skryptu. Gdy ekran SandFly jest na pierwszym planie, obowiązują następujące zasady.
+Skrypty nie zmieniają ekranów Karsa. Dzięki temu **Skrypty** w ustawieniach można otworzyć niezależnie od działania skryptu. Gdy ekran Karsa jest na pierwszym planie, obowiązują następujące zasady.
 
-- SandFly pomija reguły, przechwytywanie mowy, czynności, gesty, klawisze, pozycje menu i opcje sterowania czytaniem dodane przez skrypty. Skrypty nie otrzymują zdarzeń z SandFly.
-- Wywołania wymagające `screen`, `actions`, `system` lub `dialogs` zgłaszają błąd. Dotyczy to też `sf.commands.run`, `sf.macros.run`, `sf.feedback.mute` i `sf.touch.lock`. Tych błędów SandFly nie liczy do limitu powodującego wyłączenie skryptu.
+- Karsa pomija reguły, przechwytywanie mowy, czynności, gesty, klawisze, pozycje menu i opcje sterowania czytaniem dodane przez skrypty. Skrypty nie otrzymują zdarzeń z Karsa.
+- Wywołania wymagające `screen`, `actions`, `system` lub `dialogs` zgłaszają błąd. Dotyczy to też `sf.commands.run`, `sf.macros.run`, `sf.feedback.mute` i `sf.touch.lock`. Tych błędów Karsa nie liczy do limitu powodującego wyłączenie skryptu.
 - `sf.speak` nie przerywa trwającej wypowiedzi, a `sf.speech.stop` nie zatrzymuje mowy.
 
-Nie można wskazać SandFly w `apps`. Skrypt globalny pozostaje załadowany, więc działają jego ustawienia. Uprawnienie `java` daje pełny dostęp i wykracza poza te ograniczenia.
+Nie można wskazać Karsa w `apps`. Skrypt globalny pozostaje załadowany, więc działają jego ustawienia. Uprawnienie `java` daje pełny dostęp i wykracza poza te ograniczenia.
 
 ### Działanie przy wygaszonym ekranie {#with-the-screen-off}
 
@@ -164,7 +164,7 @@ Przy wygaszonym ekranie nadal działają liczniki, żądania i `sf.speak`. Zdarz
 
 ### Ładowanie na żądanie {#scripts-loaded-on-demand}
 
-Od wersji 4 `onDemand = true` pozwala trzymać skrypt poza pamięcią, dopóki nie uruchomisz jednego z jego poleceń. SandFly ładuje skrypt, wykonuje polecenie, a po zakończeniu czeka jeszcze około dwóch sekund przed zwolnieniem skryptu z pamięci. Odliczanie zaczyna się, gdy skrypt nie ma żadnych otwartych okien, liczników ani oczekujących operacji, w tym wywołań [obiektów `java.proxy`](#java).
+Od wersji 4 `onDemand = true` pozwala trzymać skrypt poza pamięcią, dopóki nie uruchomisz jednego z jego poleceń. Karsa ładuje skrypt, wykonuje polecenie, a po zakończeniu czeka jeszcze około dwóch sekund przed zwolnieniem skryptu z pamięci. Odliczanie zaczyna się, gdy skrypt nie ma żadnych otwartych okien, liczników ani oczekujących operacji, w tym wywołań [obiektów `java.proxy`](#java).
 
 Zmienne nie przechodzą między uruchomieniami. Do trwałych danych użyj [`sf.storage`](#storage). Obsługa zdarzeń działa tylko przy załadowanym skrypcie. Skrypt ładowany na żądanie ma następujące ograniczenia.
 
@@ -197,18 +197,18 @@ Wywołanie bez wymaganego dostępu zgłosi błąd „This script needs the *name
 
 Bez uprawnień można odtwarzać dźwięki, tony i wibracje, używać `sf.speech.isSpeaking`, odczytywać informacje o urządzeniu oraz używać danych, ustawień, liczników, `sf.text`, `sf.readFile`, `require`, `sf.commands.list`, dziennika, JSON i lokalizacji. `sf.app()` nie potrzebuje dodatkowej zgody w skrypcie z `apps`.
 
-SandFly oznacza `passwords`, `network`, `clipboard`, `system`, `notifications`, `events`, `dialogs` i `java` jako uprawnienia dla zaufanych skryptów. Bez `input` SandFly odrzuci manifest z `navigation` lub z poleceniami zawierającymi własne przypisania `gesture`, `keys`, `menu` albo `control`.
+Karsa oznacza `passwords`, `network`, `clipboard`, `system`, `notifications`, `events`, `dialogs` i `java` jako uprawnienia dla zaufanych skryptów. Bez `input` Karsa odrzuci manifest z `navigation` lub z poleceniami zawierającymi własne przypisania `gesture`, `keys`, `menu` albo `control`.
 
 ### Java {#java}
 
-Uprawnienie `java` włącza [moduł LuaJava](https://luajava.iroiro.party/api.html), między innymi `java.import`, `java.new` i `java.proxy`. Kod może wykonywać wywołania Javy z dostępem SandFly w każdej aplikacji. Pozostałe uprawnienia skryptu nie ograniczają wywołań Javy. Potrzebujesz go na przykład do operacji niedostępnych w `sf`, jak zapisanie zrzutu do pliku lub udostępnienie pliku innej aplikacji.
+Uprawnienie `java` włącza [moduł LuaJava](https://luajava.iroiro.party/api.html), między innymi `java.import`, `java.new` i `java.proxy`. Kod może wykonywać wywołania Javy z dostępem Karsa w każdej aplikacji. Pozostałe uprawnienia skryptu nie ograniczają wywołań Javy. Potrzebujesz go na przykład do operacji niedostępnych w `sf`, jak zapisanie zrzutu do pliku lub udostępnienie pliku innej aplikacji.
 
 ```lua
 local Build = java.import('android.os.Build')
 sf.speak('This is a ' .. Build.MODEL)
 ```
 
-Gdy skrypt działa, jego stan Lua jest zajęty. Wywołanie metody `java.proxy` z innego wątku poczeka na zakończenie bieżącego wywołania. Skrypt nie powinien czekać synchronicznie na czynność, która potrzebuje wątku głównego SandFly. Po zwolnieniu skryptu z pamięci wywołanie metody obiektu z `java.proxy` nie wykona żadnej czynności. Zwróci `nil`, 0 lub `false`. Wcześniej wyrejestruj obiekty w Androidzie, na przykład w `onAppLeave`.
+Gdy skrypt działa, jego stan Lua jest zajęty. Wywołanie metody `java.proxy` z innego wątku poczeka na zakończenie bieżącego wywołania. Skrypt nie powinien czekać synchronicznie na czynność, która potrzebuje wątku głównego Karsa. Po zwolnieniu skryptu z pamięci wywołanie metody obiektu z `java.proxy` nie wykona żadnej czynności. Zwróci `nil`, 0 lub `false`. Wcześniej wyrejestruj obiekty w Androidzie, na przykład w `onAppLeave`.
 
 W skrypcie [ładowanym na żądanie](#scripts-loaded-on-demand) taki obiekt utrzymuje skrypt w pamięci do końca pierwszego wywołania albo przez 30 sekund. Może tak czekać najwyżej 100 obiektów jednocześnie. Trwale zarejestrowany słuchacz potrzebuje skryptu bez `onDemand`. Tabela lub funkcja przekazana bezpośrednio do metody nie jest liczona do limitu. Gdy potrzebujesz utrzymać skrypt na czas wywołania, użyj `java.proxy`.
 
@@ -238,7 +238,7 @@ Reguła musi zawierać przynajmniej jedną zmianę:
 | `label` | Tekst | Zastępuje nazwę elementu odczytywaną z aplikacji. |
 | `speak` | Tekst | Zastępuje całą wypowiedź o elemencie, łącznie z nazwą, rolą i stanem. |
 | `hide` | `true` lub `'all'` | `true` pomija element przy przesuwaniu fokusu. `'all'` pomija też jego zawartość. Ukryty element nadal jest na ekranie, więc skrypt może go kliknąć. |
-| `silence` | `true` lub `'all'` | `true` wycisza zmiany, zaznaczenia i komunikaty elementu, na przykład aktualizacje paska postępu. `'all'` wycisza także zawartość, na przykład suwak w zgrupowanym wierszu. Po przejściu fokusem na element SandFly nadal go odczytuje. |
+| `silence` | `true` lub `'all'` | `true` wycisza zmiany, zaznaczenia i komunikaty elementu, na przykład aktualizacje paska postępu. `'all'` wycisza także zawartość, na przykład suwak w zgrupowanym wierszu. Po przejściu fokusem na element Karsa nadal go odczytuje. |
 | `role` | Tekst | Zmienia rolę, na przykład na `'button'`. Nieznana wartość powoduje błąd z listą ról. |
 | `state` | Tekst | Ustawia stan elementu, na przykład `'Selected'`. |
 | `hint` | Tekst | Ustawia podpowiedź dotyczącą użycia elementu. |
@@ -291,16 +291,16 @@ Każda czynność ma `title` i jedno z pól:
 | --- | --- | --- |
 | `click`, `longClick` | ID lub zapytanie | Klika lub przytrzymuje. |
 | `touchHold` | ID lub zapytanie | Od wersji 6. Trzyma dotyk przez sekundę, tak jak podwójne stuknięcie i przytrzymanie. Przydaje się, gdy przycisk reaguje tylko na przytrzymany dotyk, na przykład gdy przycisk polubienia w ten sposób pokazuje reakcje. |
-| `focus` | ID lub zapytanie | Przenosi fokus SandFly. |
+| `focus` | ID lub zapytanie | Przenosi fokus Karsa. |
 | `scrollForward`, `scrollBackward` | ID lub zapytanie | Przewija element. |
 | `speak` | Tekst albo `{ textOf = item }` | Czyta podany tekst lub treść elementu określonego identyfikatorem albo zapytaniem. `textOf` wymaga `screen`. |
 | `steps` | Lista | Od wersji 6. Do dziesięciu kroków wykonywanych po kolei. |
 
 Wszystkie poza `speak` wymagają `actions`. Od wersji 5 możesz dodać `first = true`, żeby czynność pojawiała się przed czynnościami aplikacji, na przykład `{ title = 'Archive', click = 'archive_button', first = true }`. Domyślnie czynności skryptu pojawiają się po czynnościach aplikacji.
 
-SandFly najpierw szuka wewnątrz elementu, do którego należy menu, potem w całym oknie. Jeśli znajduje na przykład napis przycisku, idzie do najbliższego rodzica obsługującego działanie, do sześciu poziomów wyżej. Gdy nie ma dopasowania, odtwarza dźwięk i wpisuje ostrzeżenie do dziennika. Jeśli w każdym wierszu jest taki sam przycisk, użyj [onActions](#hooks) i wyszukiwania od wiersza, żeby uniknąć kliknięcia pierwszego przycisku z okna.
+Karsa najpierw szuka wewnątrz elementu, do którego należy menu, potem w całym oknie. Jeśli znajduje na przykład napis przycisku, idzie do najbliższego rodzica obsługującego działanie, do sześciu poziomów wyżej. Gdy nie ma dopasowania, odtwarza dźwięk i wpisuje ostrzeżenie do dziennika. Jeśli w każdym wierszu jest taki sam przycisk, użyj [onActions](#hooks) i wyszukiwania od wiersza, żeby uniknąć kliknięcia pierwszego przycisku z okna.
 
-Od wersji 6 krok w `steps` ma postać `{ click = item, where = 'item' }`. Zamiast `click` możesz podać `longClick`, `touchHold`, `focus`, `scrollForward` lub `scrollBackward`. Wartością jest zapytanie, lista do sześciu kolejnych prób albo `{}` dla samego elementu czynności. Domyślne `where = 'item'` szuka wewnątrz niego. `where = 'screen'` szuka w oknach aplikacji, na przykład w menu z poprzedniego kroku. SandFly zamyka własne menu i czeka do 2 sekund na każdy krok. Po niepowodzeniu odtwarza dźwięk i naciska Wstecz, jeśli wcześniejszy krok się wykonał.
+Od wersji 6 krok w `steps` ma postać `{ click = item, where = 'item' }`. Zamiast `click` możesz podać `longClick`, `touchHold`, `focus`, `scrollForward` lub `scrollBackward`. Wartością jest zapytanie, lista do sześciu kolejnych prób albo `{}` dla samego elementu czynności. Domyślne `where = 'item'` szuka wewnątrz niego. `where = 'screen'` szuka w oknach aplikacji, na przykład w menu z poprzedniego kroku. Karsa zamyka własne menu i czeka do 2 sekund na każdy krok. Po niepowodzeniu odtwarza dźwięk i naciska Wstecz, jeśli wcześniejszy krok się wykonał.
 
 ```lua
 { title = 'Add to queue', steps = {
@@ -311,7 +311,7 @@ Od wersji 6 krok w `steps` ma postać `{ click = item, where = 'item' }`. Zamias
 
 ### Jak sprawdzić dane elementu {#find-the-details-of-an-item}
 
-Do napisania reguły lub zapytania potrzebujesz identyfikatora, klasy, roli i tekstów elementu. Pokazują je trzy pozycje w kategorii **Ustawienia programisty** na ekranie **Polecenia**. Możesz przypisać im gest albo dodać je do menu SandFly.
+Do napisania reguły lub zapytania potrzebujesz identyfikatora, klasy, roli i tekstów elementu. Pokazują je trzy pozycje w kategorii **Ustawienia programisty** na ekranie **Polecenia**. Możesz przypisać im gest albo dodać je do menu Karsa.
 
 - **Sprawdź element z fokusem** otwiera **Szczegóły elementu**. W **Elementy wewnątrz** znajdziesz listę zawartości elementu w kolejności odczytu. Przy każdej pozycji zobaczysz poziom, klasę, klikalność i teksty. Poziom 1 oznacza bezpośrednie dzieci. Dzięki tym danym możesz odróżnić zwykły tekst od przycisku z takim samym napisem.
 - **Kopiuj szczegóły elementu** kopiuje te dane do schowka.
@@ -355,7 +355,7 @@ Obsługa zdarzeń, polecenia, czynności i `sf.screen` przekazują migawkę elem
 | `windowId`, `childCount` | Liczby. |
 | `bounds` | `{ left, top, right, bottom }` w pikselach ekranu. |
 | `selectionStart`, `selectionEnd` | Granice zaznaczenia od 0 albo -1. |
-| `checkable`, `checked`, `clickable`, `longClickable`, `focusable`, `focused`, `accessibilityFocused`, `selected`, `enabled`, `editable`, `password`, `scrollable`, `visible`, `heading` | `true` lub `false`. `focused` to fokus klawiatury, a `accessibilityFocused` to fokus SandFly. |
+| `checkable`, `checked`, `clickable`, `longClickable`, `focusable`, `focused`, `accessibilityFocused`, `selected`, `enabled`, `editable`, `password`, `scrollable`, `visible`, `heading` | `true` lub `false`. `focused` to fokus klawiatury, a `accessibilityFocused` to fokus Karsa. |
 | `actions` | Lista `{ id, label }` dla czynności z etykietą lub znanych metodzie `item:perform`. |
 | `roleDescription` | Od wersji 2. Rola podana przez aplikację, na przykład `"tab"` na stronie. |
 | `error` | Od wersji 2. Tekst błędu pola. |
@@ -387,7 +387,7 @@ Te metody wymagają `actions`. Jeśli mogą [poczekać](#waiting), zwracają `tr
 
 - `item:click()`, `item:longClick()`, `item:scrollForward()`, `item:scrollBackward()` klikają, przytrzymują i przewijają.
 - Od wersji 2 `item:showOnScreen()`, `item:expand()`, `item:collapse()`, `item:dismiss()` pokazują, rozwijają, zwijają i odrzucają.
-- `item:focus()` przenosi fokus SandFly na element.
+- `item:focus()` przenosi fokus Karsa na element.
 - `item:setText(text)` zastępuje tekst w polu edycji.
 - Od wersji 2 `item:setSelection(start, end)` zaznacza tekst od pozycji liczonych od 0. Bez `end` przesuwa sam kursor.
 - Od wersji 2 `item:moveCursor(unit, direction, extend)` przechodzi po `'character'` (domyślnie), `'word'`, `'line'`, `'paragraph'` lub `'page'`, w kierunku `'next'` (domyślnie) lub `'previous'`. `extend = true` zaznacza mijany tekst.
@@ -409,7 +409,7 @@ if field then
 end
 ```
 
-SandFly pamięta do 500 ostatnio używanych elementów. Użycie starszego elementu powoduje błąd „That item is no longer available”.
+Karsa pamięta do 500 ostatnio używanych elementów. Użycie starszego elementu powoduje błąd „That item is no longer available”.
 
 ## Oczekiwanie na wynik {#waiting}
 
@@ -444,7 +444,7 @@ stop() -- removes it
 | Funkcja | Moment wywołania | Argumenty | Uprawnienie |
 | --- | --- | --- | --- |
 | `sf.onFocus` | Przed odczytaniem elementu, na którym jest fokus. | Element i planowany tekst. | `screen` |
-| `sf.onSpeech` | Przed wypowiedzią SandFly. | Tekst. | `speech` |
+| `sf.onSpeech` | Przed wypowiedzią Karsa. | Tekst. | `speech` |
 | `sf.onNotification` | Przed odczytem powiadomienia lub krótkiego komunikatu Androida. | `{ package, toast, title, text, category }` i tekst odczytu. `toast` ma wartość `true` dla krótkiego komunikatu typu toast. | `notifications` |
 | `sf.onAnnouncement` | Przed komunikatem aplikacji obsługiwanej przez skrypt. | `{ package, text }` i tekst odczytu. | `screen` |
 | `sf.onAppEnter`, `sf.onAppLeave` | Przy ładowaniu i usuwaniu skryptu, a globalnie także przy zmianie aplikacji na pierwszym planie. | `{ package, activity, window, meta }`, jak z `sf.app()` bez `label`. | `screen` w skrypcie globalnym |
@@ -460,7 +460,7 @@ stop() -- removes it
 | `sf.onButton` | Po naciśnięciu przycisku w ustawieniach skryptu. | Klucz. | Brak |
 | `sf.onActions` | Przy przygotowaniu menu czynności. | Element. Zwróć listę `{ title, run }`. | `input` |
 
-`node` to źródłowy element lub `nil`. Bez `passwords` tekst pola hasła jest zastąpiony przez `nil`. Procedury z polem `node` dostają zdarzenia tylko z aplikacji objętych skryptem. SandFly pomija własne zdarzenia. Przy 100 oczekujących `onEvent` odrzuca następne.
+`node` to źródłowy element lub `nil`. Bez `passwords` tekst pola hasła jest zastąpiony przez `nil`. Procedury z polem `node` dostają zdarzenia tylko z aplikacji objętych skryptem. Karsa pomija własne zdarzenia. Przy 100 oczekujących `onEvent` odrzuca następne.
 
 `onAppEnter` działa też przy załadowaniu skryptu z aplikacją na pierwszym planie. `onAppLeave` dla skryptu z `apps` ma przy usuwaniu z pamięci 250 ms.
 
@@ -495,11 +495,11 @@ end)
 
 Zmiany wymagają `speech`. Każda kolejna procedura otrzymuje wynik poprzedniej. Najpierw działają skrypty aplikacji, potem pozostałe według kolejności **Uruchamiaj wcześniej** i **Uruchamiaj później**.
 
-SandFly czeka łącznie do 30 ms, a po przekroczeniu czasu czyta bez zmian. Procedury mowy muszą odpowiadać bez [oczekiwania na wynik](#waiting). Dostają pierwszeństwo przed pracą czekającą w kolejce, lecz nie przerywają wykonywanego kodu Lua. Gdy skrypt właśnie zajmuje się dłuższym zadaniem, SandFly nie czeka. [sf.text.edit](#text) wykonuje zmiany takie jak kreator.
+Karsa czeka łącznie do 30 ms, a po przekroczeniu czasu czyta bez zmian. Procedury mowy muszą odpowiadać bez [oczekiwania na wynik](#waiting). Dostają pierwszeństwo przed pracą czekającą w kolejce, lecz nie przerywają wykonywanego kodu Lua. Gdy skrypt właśnie zajmuje się dłuższym zadaniem, Karsa nie czeka. [sf.text.edit](#text) wykonuje zmiany takie jak kreator.
 
 ## Polecenia {#commands}
 
-Zadeklaruj polecenie w manifeście i dodaj obsługę w kodzie. Użytkownik może je wywołać gestem, klawiszami, z menu SandFly, ze sterowania czytaniem albo przez własne przypisanie na ekranie **Polecenia**.
+Zadeklaruj polecenie w manifeście i dodaj obsługę w kodzie. Użytkownik może je wywołać gestem, klawiszami, z menu Karsa, ze sterowania czytaniem albo przez własne przypisanie na ekranie **Polecenia**.
 
 ```lua
 commands = {
@@ -516,7 +516,7 @@ commands = {
 | `title` | Wymagana nazwa pokazywana na ekranie **Polecenia**, w menu i przy sterowaniu czytaniem. |
 | `gesture` | Nazwa [gestu](#gestures) lub lista nazw. |
 | `keys` | [Klawisze](#keys) lub ich lista. |
-| `menu` | `true` dodaje do menu SandFly. |
+| `menu` | `true` dodaje do menu Karsa. |
 | `control` | `true` dodaje do sterowania czytaniem. Ruch w górę lub w dół wywołuje polecenie z `direction` równym `'previous'` lub `'next'`. |
 
 `gesture`, `keys`, `menu` i `control` wymagają `input`. Od wersji 6 polecenie zawierające tylko `id` i `title` nie potrzebuje tego uprawnienia. Wcześniej wymagało go każde polecenie. Skrypt wykonujący zadanie po użyciu polecenia, na przykład włączający latarkę, deklaruje tylko uprawnienia potrzebne do wykonania zadania. Manifest mieści do 50 poleceń.
@@ -536,23 +536,23 @@ Rekord zdarzenia zawiera:
 - `direction` równe `'next'` albo `'previous'` przy sterowaniu czytaniem, w pozostałych przypadkach `nil`,
 - `node`, czyli element, na którym jest fokus lub na którym otwarto menu. Bez `screen` jest to `nil`.
 
-Zwróć `false` przed czekaniem na jakikolwiek wynik, żeby SandFly wykonał standardowe przypisanie gestu lub klawiszy. Skróty skryptu mają pierwszeństwo przed zwykłymi przypisaniami. Wyjątkiem jest gest **Włącz lub wyłącz wszystkie skrypty**. Gdy dwa skrypty używają tego samego gestu lub klawiszy, pierwszeństwo mają skrypty aplikacji. Później liczy się kolejność ustawiona przez **Uruchamiaj wcześniej** i **Uruchamiaj później** na stronach skryptów. Użytkownik może na stronie skryptu wyłączyć lub zmienić każdy gest i skrót.
+Zwróć `false` przed czekaniem na jakikolwiek wynik, żeby Karsa wykonał standardowe przypisanie gestu lub klawiszy. Skróty skryptu mają pierwszeństwo przed zwykłymi przypisaniami. Wyjątkiem jest gest **Włącz lub wyłącz wszystkie skrypty**. Gdy dwa skrypty używają tego samego gestu lub klawiszy, pierwszeństwo mają skrypty aplikacji. Później liczy się kolejność ustawiona przez **Uruchamiaj wcześniej** i **Uruchamiaj później** na stronach skryptów. Użytkownik może na stronie skryptu wyłączyć lub zmienić każdy gest i skrót.
 
-Od wersji 4 wszystkie polecenia włączonego skryptu pojawiają się w **Polecenia** > **Skrypty**. Każda pozycja zawiera nazwę skryptu i polecenia, na przykład **Hello: Say hello**. Tak jak przy poleceniach SandFly użytkownik może przypisać pozycję do gestu lub skrótu, dodać ją do menu SandFly, własnego menu lub własnej opcji sterowania czytaniem albo przypisać do gestu w aplikacji. Takie przypisania mają `event.via = 'command'` i nie pojawiają się na stronie skryptu.
+Od wersji 4 wszystkie polecenia włączonego skryptu pojawiają się w **Polecenia** > **Skrypty**. Każda pozycja zawiera nazwę skryptu i polecenia, na przykład **Hello: Say hello**. Tak jak przy poleceniach Karsa użytkownik może przypisać pozycję do gestu lub skrótu, dodać ją do menu Karsa, własnego menu lub własnej opcji sterowania czytaniem albo przypisać do gestu w aplikacji. Takie przypisania mają `event.via = 'command'` i nie pojawiają się na stronie skryptu.
 
-Jeśli polecenie uruchomi się przy wyłączonym skrypcie, poza aplikacjami, w których ten działa, albo na ekranie SandFly, usłyszysz komunikat o niedostępności skryptu na tym ekranie.
+Jeśli polecenie uruchomi się przy wyłączonym skrypcie, poza aplikacjami, w których ten działa, albo na ekranie Karsa, usłyszysz komunikat o niedostępności skryptu na tym ekranie.
 
 ### Skróty klawiszowe {#keys}
 
 Podaj jedną kombinację albo dwie oddzielone przecinkiem. Elementy kombinacji łączy `+`.
 
-- `sf` to klawisz SandFly. Od wersji 2 można go pominąć.
+- `sf` to klawisz Karsa. Od wersji 2 można go pominąć.
 - Modyfikatory to `shift`, `ctrl` lub `control`, `alt` i `meta` lub `search`.
 - Możesz podać literę, cyfrę lub jeden z symboli (`.`, `/`, `;`, `'`, `-`, `=`, `[`, `]`, `\` lub znak grawisu). Możesz też użyć nazwy klawisza Androida bez prefiksu `KEYCODE_`, na przykład `space`, `enter`, `tab` lub `f5`, albo jednej z nazw `up`, `down`, `left`, `right`, `backspace`, `delete`, `esc`, `home`, `end`, `pageup`, `pagedown` i `return`.
 
-Przykłady to `'sf+shift+n'`, `'sf+t, s'`, `'k'`, `'shift+n'`, `'space'` i `'t, s'`. `sf` może być tylko w pierwszej kombinacji. Po pierwszej części SandFly gra dźwięk i czeka 3 sekundy. Jeśli drugi klawisz nie uruchamia żadnego polecenia, SandFly odtwarza inny dźwięk.
+Przykłady to `'sf+shift+n'`, `'sf+t, s'`, `'k'`, `'shift+n'`, `'space'` i `'t, s'`. `sf` może być tylko w pierwszej kombinacji. Po pierwszej części Karsa gra dźwięk i czeka 3 sekundy. Jeśli drugi klawisz nie uruchamia żadnego polecenia, Karsa odtwarza inny dźwięk.
 
-Od wersji 2 skróty bez `sf` są pomijane w polu edycji. Poza nim SandFly czeka na procedurę do 30 ms. Żeby klawisz trafił do aplikacji, procedura musi w tym czasie zwrócić `false`, zanim zacznie czekać na wynik. Po tym czasie `false` nie przekaże już klawisza do aplikacji. Przytrzymanie powtarza polecenie przy każdym powtórzeniu klawisza. Włączona nawigacja strzałkami ma pierwszeństwo dla strzałek.
+Od wersji 2 skróty bez `sf` są pomijane w polu edycji. Poza nim Karsa czeka na procedurę do 30 ms. Żeby klawisz trafił do aplikacji, procedura musi w tym czasie zwrócić `false`, zanim zacznie czekać na wynik. Po tym czasie `false` nie przekaże już klawisza do aplikacji. Przytrzymanie powtarza polecenie przy każdym powtórzeniu klawisza. Włączona nawigacja strzałkami ma pierwszeństwo dla strzałek.
 
 ### Przypisywanie gestów i klawiszy w kodzie {#assign-gestures-and-keys-from-code}
 
@@ -594,24 +594,24 @@ if sf.speak('Done', { wait = true }) then sf.playSound('end') end
 | --- | --- |
 | `sf.message(text, options)` | Od wersji 2. Czyta i pokazuje tekst na podłączonym monitorze brajlowskim. Domyślnie `interrupt` to `true`. Wymaga `speech`. |
 | `sf.speech.stop()` | Od wersji 2. Zatrzymuje mowę. Wymaga `speech`. |
-| `sf.speech.isSpeaking()` | Od wersji 2. Sprawdza, czy SandFly mówi. |
-| `sf.speech.last()` | Od wersji 2. [Czeka na wynik](#waiting) i zwraca tekst ostatniej wypowiedzi SandFly lub `nil`. Wymaga `screen`. |
-| `sf.braille.show(text)` | Od wersji 2. Przez chwilę pokazuje do 1000 znaków na podłączonym monitorze, tak jak SandFly pokazuje komunikaty. Wymaga `speech`. |
+| `sf.speech.isSpeaking()` | Od wersji 2. Sprawdza, czy Karsa mówi. |
+| `sf.speech.last()` | Od wersji 2. [Czeka na wynik](#waiting) i zwraca tekst ostatniej wypowiedzi Karsa lub `nil`. Wymaga `screen`. |
+| `sf.braille.show(text)` | Od wersji 2. Przez chwilę pokazuje do 1000 znaków na podłączonym monitorze, tak jak Karsa pokazuje komunikaty. Wymaga `speech`. |
 | `sf.playSound(name)` | Odtwarza nazwany dźwięk lub plik pakietu, na przykład `'sounds/chime.wav'`. W zadaniu zwraca informację, czy dźwięk został odtworzony. W przypadku pliku czeka na koniec odtwarzania. |
 | `sf.playTone(frequency, ms, options)` | Odtwarza ton sinusoidalny. `frequency` podaj w hercach, domyślnie 440. `ms` to czas w milisekundach, domyślnie 100. `options.volume` ma zakres od 0 do 1, domyślnie 0,5. |
 | `sf.playAudio(samples, options)` | Odtwarza próbki od -1 do 1, do 10 sekund. `options.sampleRate` od 8000 do 48 000, domyślnie 22 050. `options.volume` od 0 do 1, domyślnie 1. |
 | `sf.vibrate(pattern)` | Czas w ms, domyślnie 50, albo lista do 20 wartości określających na przemian wibrację i przerwę. Pierwsza wartość to czas wibracji. Pojedynczy czas to do 2000 ms, suma do 5000 ms. |
 
-Nazwy wbudowanych dźwięków to `focus`, `actionable`, `click`, `longClick`, `scroll`, `listEnter`, `listExit`, `end`, `enter`, `typo` i `beep`. Dźwięki, tony i wibracje nie wymagają uprawnień. Stosują ustawienia **Sygnał dźwiękowy** i **Sygnał wibracyjny**. Podczas wstrzymania lub wyciszenia SandFly nie są odtwarzane. Skrypt może odtwarzać równocześnie maksymalnie cztery pliki, tony i strumienie próbek. Następne są pomijane.
+Nazwy wbudowanych dźwięków to `focus`, `actionable`, `click`, `longClick`, `scroll`, `listEnter`, `listExit`, `end`, `enter`, `typo` i `beep`. Dźwięki, tony i wibracje nie wymagają uprawnień. Stosują ustawienia **Sygnał dźwiękowy** i **Sygnał wibracyjny**. Podczas wstrzymania lub wyciszenia Karsa nie są odtwarzane. Skrypt może odtwarzać równocześnie maksymalnie cztery pliki, tony i strumienie próbek. Następne są pomijane.
 
 Od wersji 6 `sf.feedback.mute(what, ms)` wycisza mowę, dźwięki lub wibracje do 10 000 ms. W rekordzie `what` ustaw co najmniej jedno z `speech`, `sounds`, `vibration` na `true`. Trwająca mowa zostaje przerwana. W czasie wyciszenia nowe wypowiedzi, dźwięki i wibracje są pomijane. Dotyczy to również `sf.speak` i dźwięków samego skryptu. Nic z tego nie trafia do kolejki. Uprawnienie `speech` jest wymagane. Wywołaj `release()` na zwróconym uchwycie, żeby zakończyć wyciszenie.
 
 Od wersji 6 `sf.feedback.unmute()` kończy wyciszenie rozpoczęte przez ten skrypt.
 
-Wyciszenie kończy się również po usunięciu skryptu lub błędzie, zmianie aplikacji oraz dotknięciu, geście lub klawiszu użytkownika. Działania skryptu go nie kończą. Kolejne wyciszenie zastępuje poprzednie. Wyciszenie na ekranie SandFly jest niedostępne.
+Wyciszenie kończy się również po usunięciu skryptu lub błędzie, zmianie aplikacji oraz dotknięciu, geście lub klawiszu użytkownika. Działania skryptu go nie kończą. Kolejne wyciszenie zastępuje poprzednie. Wyciszenie na ekranie Karsa jest niedostępne.
 
 ```lua
--- In a command: silence SandFly while the script pages through a list.
+-- In a command: silence Karsa while the script pages through a list.
 local list = sf.screen.find({ scrollable = true })
 if list then
   local mute = sf.feedback.mute({ speech = true, sounds = true }, 3000)
@@ -622,17 +622,17 @@ end
 
 ## Ekran {#screen}
 
-Wywołania wymagają `screen` i działają na aktywnym oknie aplikacji. Na ekranie SandFly zwracają błąd.
+Wywołania wymagają `screen` i działają na aktywnym oknie aplikacji. Na ekranie Karsa zwracają błąd.
 
 | Funkcja | Wynik |
 | --- | --- |
-| `sf.screen.focused()` | Element z bieżącym fokusem SandFly albo `nil`. |
+| `sf.screen.focused()` | Element z bieżącym fokusem Karsa albo `nil`. |
 | `sf.screen.inputFocused()` | Od wersji 2. Element, do którego trafia klawiatura, albo `nil`. |
 | `sf.screen.root()` | Korzeń aktywnego okna albo `nil`. |
 | `sf.screen.find(query)` | Pierwsze [dopasowanie](#queries) albo `nil`. |
 | `sf.screen.findAll(query, limit)` | Lista do `limit` elementów, domyślnie 50, maksymalnie 200. Wyszukiwanie sprawdza rodzica przed dziećmi, maksymalnie 3000 elementów i do [końca czasu](#limits). |
 | `sf.screen.at(x, y)` | Od wersji 2. Najgłębiej zagnieżdżony widoczny element w punkcie podanym w pikselach, w najwyższym oknie w tym miejscu. |
-| `sf.screen.windows()` | Od wersji 2. Lista okien od najwyższego, bez okien SandFly, takich jak menu SandFly. Każde okno ma pola `{ id, type, title, layer, active, focused, bounds, root }`. `root` jest najwyższym elementem okna. Przez `window.root:find(query)` możesz szukać w innym oknie, na przykład klawiaturze. |
+| `sf.screen.windows()` | Od wersji 2. Lista okien od najwyższego, bez okien Karsa, takich jak menu Karsa. Każde okno ma pola `{ id, type, title, layer, active, focused, bounds, root }`. `root` jest najwyższym elementem okna. Przez `window.root:find(query)` możesz szukać w innym oknie, na przykład klawiaturze. |
 | `sf.screen.waitFor(query, timeout, interval)` | Od wersji 2. [Czeka](#waiting), aż pojawi się dopasowanie w aktywnym oknie. Zwraca znaleziony element lub `nil` po upływie `timeout` milisekund. Domyślnie czeka 5000 ms, najwyżej 60 000. Sprawdza co `interval` milisekund, domyślnie co 250, co najmniej co 100. |
 | `sf.screen.click(query)` | Od wersji 2. Szuka elementu lub przyjmuje element i go klika, a bez czynności kliknięcia dotyka. Zwraca powodzenie lub `false`, gdy nie ma wyniku. Wymaga też `actions`. |
 | `sf.screen.recognizeText()` | Od wersji 2. [Rozpoznaje tekst](#recognizing-text) na całym ekranie. |
@@ -654,7 +654,7 @@ Od wersji 2 `sf.screen.recognizeText()` i `item:recognizeText()` rozpoznają tek
 
 Wywołanie [czeka na wynik](#waiting) i wymaga `screen` oraz Androida 11 lub nowszego. Zwraca `{ text, blocks }`. Blok to `{ text, bounds, lines }`, a wiersz `{ text, bounds }`. Współrzędne są w pikselach. Możesz ich użyć do dotknięcia wyniku przez `sf.touch.tap`.
 
-Skrypt może mieć dwa równoległe rozpoznania. Android ogranicza liczbę zrzutów na sekundę. SandFly ponawia odrzucony zrzut dwukrotnie, a potem zgłasza błąd. Zgłosi go także dla elementu spoza ekranu.
+Skrypt może mieć dwa równoległe rozpoznania. Android ogranicza liczbę zrzutów na sekundę. Karsa ponawia odrzucony zrzut dwukrotnie, a potem zgłasza błąd. Zgłosi go także dla elementu spoza ekranu.
 
 ```lua
 -- In a command: tap the first line that says Skip.
@@ -676,7 +676,7 @@ Od wersji 2. Wymagają `actions`, a gdy można [poczekać](#waiting), zwracają 
 
 ### Dotykanie ekranu {#touch-the-screen}
 
-Dotykanie ekranu wymaga Androida 11 lub nowszego. Punkty to współrzędne ekranu w pikselach, od 0. Podczas dotyku wykonywanego przez skrypt dotknięcia trafiają bezpośrednio do aplikacji. Dzięki temu SandFly nie rozpoznaje dotknięć skryptu jako swoich gestów.
+Dotykanie ekranu wymaga Androida 11 lub nowszego. Punkty to współrzędne ekranu w pikselach, od 0. Podczas dotyku wykonywanego przez skrypt dotknięcia trafiają bezpośrednio do aplikacji. Dzięki temu Karsa nie rozpoznaje dotknięć skryptu jako swoich gestów.
 
 - `sf.touch.tap(x, y)` dotyka punktu.
 - `sf.touch.doubleTap(x, y)` dotyka go dwa razy.
@@ -694,7 +694,7 @@ sf.touch.gesture({
 
 Od wersji 6 `sf.touch.lock(ms)` blokuje dotyk przez `ms` milisekund, najwyżej 10 000. Dotknięcia i gesty użytkownika w tym czasie nie działają ani nie trafiają do aplikacji. Gesty skryptu z `sf.touch` nadal do niej trafiają. Funkcja zwraca uchwyt z metodą `release()`. Metoda kończy blokadę. Możesz też wywołać `sf.touch.unlock()`, żeby zakończyć blokadę rozpoczętą przez ten skrypt.
 
-Blokada kończy się, gdy skrypt zostanie zwolniony z pamięci, zgłosi błąd lub aplikacja, w której ją włączono, przestanie być widoczna. Użytkownik może ją zakończyć, naciskając oba klawisze głośności jednocześnie lub wykonując **Zablokuj lub odblokuj dotyk**. Nowa blokada zastępuje poprzednią także wtedy, gdy pochodzi z innego skryptu. Blokada jest niedostępna na ekranach SandFly. Do jej działania wymagany jest Android 13 lub nowszy oraz włączone **Używaj gestów w SandFly**.
+Blokada kończy się, gdy skrypt zostanie zwolniony z pamięci, zgłosi błąd lub aplikacja, w której ją włączono, przestanie być widoczna. Użytkownik może ją zakończyć, naciskając oba klawisze głośności jednocześnie lub wykonując **Zablokuj lub odblokuj dotyk**. Nowa blokada zastępuje poprzednią także wtedy, gdy pochodzi z innego skryptu. Blokada jest niedostępna na ekranach Karsa. Do jej działania wymagany jest Android 13 lub nowszy oraz włączone **Używaj gestów w Karsa**.
 
 ### Pisanie i naciskanie klawiszy {#type-and-press-keys}
 
@@ -702,7 +702,7 @@ Blokada kończy się, gdy skrypt zostanie zwolniony z pamięci, zgłosi błąd l
 
 `sf.keys.press(keys)` naciska przez Shizuku od 1 do 100 klawiszy po kolei. Podaj listę albo nazwy oddzielone spacją. Możesz użyć nazw Androida z `KEYCODE_` lub bez niego, niezależnie od wielkości liter. Możesz na przykład podać `'enter'`, `'tab'` lub `'KEYCODE_MEDIA_PLAY_PAUSE'`. Dostępne są też `up`, `down`, `left`, `right`, `center`, `backspace`, `delete`, `esc`, `return`, `home`, `end`, `pageup`, `pagedown`, `playpause`, `next`, `previous`, `volumeup` i `volumedown`. `home` i `end` odnoszą się do wiersza. Aby przejść na ekran główny, użyj `sf.system.home()`.
 
-Bez uruchomionego Shizuku i zgody dla SandFly operacje wymagające Shizuku zgłoszą błąd. Zobacz ustawienia **Shizuku i root**.
+Bez uruchomionego Shizuku i zgody dla Karsa operacje wymagające Shizuku zgłoszą błąd. Zobacz ustawienia **Shizuku i root**.
 
 ```lua
 sf.keys.type('Meeting at 3')
@@ -711,11 +711,11 @@ sf.keys.press('enter')
 
 ### Przekazywanie wszystkich klawiszy do aplikacji {#pass-every-key-to-the-app}
 
-Od wersji 3 `sf.keys.passAll(on)` przekazuje wszystkie klawisze Androidowi i aplikacji na pierwszym planie, tak jak polecenie **Włącz lub wyłącz obsługę klawiatury przez SandFly**. Dotyczy to klawisza SandFly i jego skrótów, klawiszy trybu przeglądania, nawigacji strzałkami, kursora przeglądu oraz skrótów wszystkich skryptów, w tym bieżącego. Nadal działa przypisanie samego polecenia **Włącz lub wyłącz obsługę klawiatury przez SandFly**.
+Od wersji 3 `sf.keys.passAll(on)` przekazuje wszystkie klawisze Androidowi i aplikacji na pierwszym planie, tak jak polecenie **Włącz lub wyłącz obsługę klawiatury przez Karsa**. Dotyczy to klawisza Karsa i jego skrótów, klawiszy trybu przeglądania, nawigacji strzałkami, kursora przeglądu oraz skrótów wszystkich skryptów, w tym bieżącego. Nadal działa przypisanie samego polecenia **Włącz lub wyłącz obsługę klawiatury przez Karsa**.
 
 Użyj `sf.keys.passAll()` lub `sf.keys.passAll(true)`, żeby zacząć przekazywanie. `sf.keys.passAll(false)` je kończy. Wymagane jest `input`.
 
-Przekazywanie działa, dopóki skrypt jest w pamięci. Skrypt z `apps` kończy przekazywanie po opuszczeniu jego aplikacji. Skrypt działający we wszystkich aplikacjach przekazuje klawisze, dopóki nie zakończy pracy. Ekrany SandFly nie przekazują klawiszy w tym trybie. Użycie skrótu **Włącz lub wyłącz obsługę klawiatury przez SandFly** kończy przekazywanie aż do ponownego wywołania `sf.keys.passAll`. SandFly nie ogłasza początku ani końca przekazywania ze skryptu. Dodaj więc własny komunikat dla użytkownika.
+Przekazywanie działa, dopóki skrypt jest w pamięci. Skrypt z `apps` kończy przekazywanie po opuszczeniu jego aplikacji. Skrypt działający we wszystkich aplikacjach przekazuje klawisze, dopóki nie zakończy pracy. Ekrany Karsa nie przekazują klawiszy w tym trybie. Użycie skrótu **Włącz lub wyłącz obsługę klawiatury przez Karsa** kończy przekazywanie aż do ponownego wywołania `sf.keys.passAll`. Karsa nie ogłasza początku ani końca przekazywania ze skryptu. Dodaj więc własny komunikat dla użytkownika.
 
 ```lua
 -- A game that uses every key.
@@ -732,11 +732,11 @@ sf.message('Keys go to the game')
 
 ## Makra {#macros}
 
-Od wersji 6 **`sf.macros.run(file, values)`** uruchamia makro z pliku w pakiecie, na przykład `'macros/reply.json'`, tak jak SandFly uruchamia makra użytkownika. Plik może mieć do 1 MB i korzysta z tego samego formatu co **Eksportuj do pliku**. SandFly uruchamia pierwsze makro z pliku. Zobacz [Makra w opisie formatu plików](item-files.md#macros).
+Od wersji 6 **`sf.macros.run(file, values)`** uruchamia makro z pliku w pakiecie, na przykład `'macros/reply.json'`, tak jak Karsa uruchamia makra użytkownika. Plik może mieć do 1 MB i korzysta z tego samego formatu co **Eksportuj do pliku**. Karsa uruchamia pierwsze makro z pliku. Zobacz [Makra w opisie formatu plików](item-files.md#macros).
 
 - Jeśli inne makro już działa, zostanie zatrzymane. Funkcja zwraca `true` od razu. Kroki są wykonywane po wznowieniu skryptu, więc możesz wywołać funkcję z dowolnej procedury obsługi zdarzenia.
 - `values` to rekord tekstów wstawianych w miejscach `{name}` w krokach, na przykład `{ text = item.text }`. Możesz podać do 200 nazw, każdą do 64 znaków. Używaj liter, cyfr, kropek (`.`), łączników (`-`) i podkreśleń (`_`). Każda wartość może mieć do 10 000 znaków. Makro otrzymuje też wartości zapisane przez makra tego skryptu krokami **Ustaw wartość**, **Pobierz z linku** i **Przetłumacz tekst**.
-- Wywołanie zgłasza błąd na ekranie SandFly, przy pliku bez makra lub jeśli makro używa polecenia **Włącz lub wyłącz wszystkie skrypty** albo **Włącz lub wyłącz obsługę klawiatury przez SandFly**.
+- Wywołanie zgłasza błąd na ekranie Karsa, przy pliku bez makra lub jeśli makro używa polecenia **Włącz lub wyłącz wszystkie skrypty** albo **Włącz lub wyłącz obsługę klawiatury przez Karsa**.
 
 Skrypt potrzebuje uprawnień kroków:
 
@@ -746,7 +746,7 @@ Skrypt potrzebuje uprawnień kroków:
 | `screen` razem z `actions` | Klika, przytrzymuje, przenosi fokus lub działa na znalezionym elemencie. |
 | `actions` | Dotyk w punkcie, wpisywanie i naciskanie klawiszy. |
 | `speech` | Czytanie tekstu. |
-| `input` | Uruchamianie poleceń. Obowiązują również uprawnienia poszczególnych poleceń, tak jak przy [`sf.commands.run`](#run-sandfly-commands). |
+| `input` | Uruchamianie poleceń. Obowiązują również uprawnienia poszczególnych poleceń, tak jak przy [`sf.commands.run`](#run-karsa-commands). |
 | `system` | Otwieranie aplikacji, adresów i ustawień, udostępnianie, zmiany głośności i trybu dzwonka, opcje urządzenia, multimedia, alarmy, minutniki, połączenia, wiadomości i aparat. |
 | `clipboard` | Kopiowanie i `{clipboard}`. |
 | `dialogs` | Wyświetlanie komunikatu. |
@@ -754,17 +754,17 @@ Skrypt potrzebuje uprawnień kroków:
 
 **`sf.macros.stop()`** zatrzymuje makro uruchomione przez ten skrypt. Kreator umieszcza kroki poleceń i wyzwalaczy w plikach `macros/` i uruchamia je przez `sf.macros.run`.
 
-## Uruchamianie poleceń SandFly {#run-sandfly-commands}
+## Uruchamianie poleceń Karsa {#run-karsa-commands}
 
-Od wersji 2 skrypt może uruchamiać polecenia, którym w SandFly można przypisać gest lub klawisze. Może na przykład przejść do następnego nagłówka, rozpocząć czytanie od góry lub zmienić sterowanie czytaniem.
+Od wersji 2 skrypt może uruchamiać polecenia, którym w Karsa można przypisać gest lub klawisze. Może na przykład przejść do następnego nagłówka, rozpocząć czytanie od góry lub zmienić sterowanie czytaniem.
 
-**`sf.commands.list()`** zwraca rekordy `{ id, title, category }` w kolejności z ekranu **Polecenia** w ustawieniach SandFly. Lista pomija **Włącz lub wyłącz wszystkie skrypty**, **Włącz lub wyłącz obsługę klawiatury przez SandFly**, **Otwórz aplikację**, skróty do aplikacji oraz polecenia skryptów.
+**`sf.commands.list()`** zwraca rekordy `{ id, title, category }` w kolejności z ekranu **Polecenia** w ustawieniach Karsa. Lista pomija **Włącz lub wyłącz wszystkie skrypty**, **Włącz lub wyłącz obsługę klawiatury przez Karsa**, **Otwórz aplikację**, skróty do aplikacji oraz polecenia skryptów.
 
-**`sf.commands.run(id)`** uruchamia działanie z listy i zwraca wynik, tak jak jego gest. Wymaga `input`. Na ekranie SandFly albo przy nieznanym ID powoduje błąd.
+**`sf.commands.run(id)`** uruchamia działanie z listy i zwraca wynik, tak jak jego gest. Wymaga `input`. Na ekranie Karsa albo przy nieznanym ID powoduje błąd.
 
 Niektóre polecenia wymagają dodatkowych uprawnień.
 
-- `system` jest potrzebne do wstrzymania lub wyciszenia SandFly oraz do zmiany odczytu powiadomień. Dotyczy też poleceń systemowych, takich jak Wstecz, ekran główny, ostatnie aplikacje, poprzednia aplikacja, powiadomienia, szybkie ustawienia, zrzuty, blokada ekranu, menu zasilania, wszystkie aplikacje i przycisk ułatwień dostępu. Wymagają go również odbieranie połączeń, regulacja głośności, zmiana klawiatury, użycie mikrofonu do dyktowania lub poleceń głosowych, przełączanie powiększenia, monitora brajlowskiego, przekazywania gestu i dotyku bezpośredniego oraz polecenia SandFly Pro.
+- `system` jest potrzebne do wstrzymania lub wyciszenia Karsa oraz do zmiany odczytu powiadomień. Dotyczy też poleceń systemowych, takich jak Wstecz, ekran główny, ostatnie aplikacje, poprzednia aplikacja, powiadomienia, szybkie ustawienia, zrzuty, blokada ekranu, menu zasilania, wszystkie aplikacje i przycisk ułatwień dostępu. Wymagają go również odbieranie połączeń, regulacja głośności, zmiana klawiatury, użycie mikrofonu do dyktowania lub poleceń głosowych, przełączanie powiększenia, monitora brajlowskiego, przekazywania gestu i dotyku bezpośredniego oraz polecenia Karsa Pro.
 - `clipboard` jest potrzebne do kopiowania, wycinania, wklejania i dodawania do schowka. Wymagają go również kopiowanie tekstu z ekranu, ostatniej wypowiedzi, drzewa ekranu lub szczegółów elementu, zaznaczanie ostatniej wypowiedzi oraz otwieranie schowka lub historii mowy.
 
 ```lua
@@ -904,7 +904,7 @@ Te funkcje wymagają `system`.
 - **`sf.system.openUrl(url)`** od wersji 2 przekazuje do aplikacji adres `http`, `https`, `mailto`, `tel`, `sms`, `smsto`, `geo` lub `market` i zwraca wynik.
 - **`sf.system.share(text, options)`** od wersji 2 otwiera ekran udostępniania Androida z podanym tekstem. W `options` możesz ustawić `title` tego ekranu i `subject`.
 - **`sf.system.openSettings(page, packageName)`** od wersji 2 otwiera ekran ustawień i wraca z wynikiem. Dozwolone wartości to `settings` (domyślnie), `wifi`, `bluetooth`, `mobileData`, `airplaneMode`, `nfc`, `location`, `sound`, `display`, `battery`, `batterySaver`, `accessibility`, `apps`, `defaultApps`, `notifications`, `doNotDisturb`, `dateTime`, `language`, `keyboard`, `storage`, `security`, `privacy`, `developer`, `about`, `castScreen`, `hotspot`. Z nazwą pakietu możesz podać `app` lub `appNotifications`.
-- **`sf.system.startActivity(intent)`** i **`sf.system.sendBroadcast(intent)`** od wersji 2 przyjmują `{ action, data, type, package, className, categories, extras }`. Konieczne jest `action` lub `className`, a przy klasie także `package`. Komunikat rozgłoszeniowy wymaga pakietu. `extras` zawiera tekst, liczby, `true` lub `false`. Tych wywołań nie można kierować do SandFly. Otwarcie aktywności zwraca powodzenie.
+- **`sf.system.startActivity(intent)`** i **`sf.system.sendBroadcast(intent)`** od wersji 2 przyjmują `{ action, data, type, package, className, categories, extras }`. Konieczne jest `action` lub `className`, a przy klasie także `package`. Komunikat rozgłoszeniowy wymaga pakietu. `extras` zawiera tekst, liczby, `true` lub `false`. Tych wywołań nie można kierować do Karsa. Otwarcie aktywności zwraca powodzenie.
 
 ```lua
 sf.system.startActivity({
@@ -922,7 +922,7 @@ Od wersji 6 kilka funkcji przekazuje żądanie do obsługującej je aplikacji i 
 - **`sf.system.message(number, text)`** otwiera aplikację wiadomości z podanym tekstem.
 - **`sf.system.camera(video)`** otwiera aparat. `video = true` wybiera film.
 
-**`sf.resume()`** wznawia wstrzymany SandFly.
+**`sf.resume()`** wznawia wstrzymany Karsa.
 
 ## Sieć {#network}
 
@@ -954,7 +954,7 @@ Od wersji 2 **`sf.translate(text, options)`** tłumaczy przez usługę wybraną 
 
 Od wersji 2 odczyty działają bez dodatkowych uprawnień.
 
-- **`sf.device.info()`** zwraca `{ manufacturer, model, androidVersion, sdk, sandflyVersion, screen }`. `screen` ma `{ width, height, density, orientation }`. Orientacja to `'portrait'` lub `'landscape'`.
+- **`sf.device.info()`** zwraca `{ manufacturer, model, androidVersion, sdk, karsaVersion, screen }`. `screen` ma `{ width, height, density, orientation }`. Orientacja to `'portrait'` lub `'landscape'`.
 - **`sf.device.battery()`** zwraca `{ level, charging, full, plugged }`. `level` to procent, `plugged` to `'ac'`, `'usb'`, `'wireless'`, `'dock'` lub `nil`.
 - **`sf.device.network()`** zwraca `{ connected, wifi, cellular, ethernet, vpn, metered }`.
 - **`sf.device.volume(stream)`** zwraca `{ level, min, max, muted }`. Kanały to `'media'` (domyślny), `'ring'`, `'notification'`, `'alarm'`, `'call'`, `'system'` i `'accessibility'`.
@@ -968,7 +968,7 @@ Do zmian potrzebne jest `system`.
 
 ### Szybkie ustawienia urządzenia {#device-controls}
 
-Od wersji 6 funkcje mogą odwoływać się do elementów panelu szybkich ustawień SandFly przez ich nazwy.
+Od wersji 6 funkcje mogą odwoływać się do elementów panelu szybkich ustawień Karsa przez ich nazwy.
 
 `wifi`, `bluetooth`, `mobileData`, `hotspot`, `airplaneMode`, `dataSaver`, `doNotDisturb`, `soundMode`, `flashlight`, `flashlightBrightness`, `location`, `autoRotate`, `batterySaver`, `darkTheme`, `nightLight`, `extraDim`, `colorInversion`, `colorCorrection`, `nfc`, `microphoneAccess`, `cameraAccess`, `brightness`, `adaptiveBrightness`, `screenTimeout`, `fontSize`, `displaySize`, `mediaVolume`, `callVolume`, `ringVolume`, `notificationVolume`, `alarmVolume`, `accessibilityVolume` i `systemVolume`.
 
@@ -996,7 +996,7 @@ W katalogu `locales` archiwum umieść pliki JSON nazwane według znacznika jęz
 }
 ```
 
-SandFly czyta plik dla języka urządzenia oraz języka bez regionu. Bardziej szczegółowa wersja ma pierwszeństwo. Tłumaczenie obejmuje nazwę i opis skryptu, nazwy, opisy i opcje ustawień, etykiety i wypowiedzi z reguł, stany, podpowiedzi, nazwy czynności oraz poleceń i nawigacji.
+Karsa czyta plik dla języka urządzenia oraz języka bez regionu. Bardziej szczegółowa wersja ma pierwszeństwo. Tłumaczenie obejmuje nazwę i opis skryptu, nazwy, opisy i opcje ustawień, etykiety i wypowiedzi z reguł, stany, podpowiedzi, nazwy czynności oraz poleceń i nawigacji.
 
 - **`sf._(text, params)`** zwraca tłumaczenie albo oryginał. Uzupełnia pola `{name}` z `params`.
 - **`sf.ngettext(singular, plural, count, params)`** szuka tłumaczenia według `singular` i wybiera formę dla `count`. Wstawia `{count}` i pozostałe pola.
@@ -1044,7 +1044,7 @@ end)
 - **`sf.sleep(ms)`** [czeka](#waiting) `ms` milisekund.
 - **`sf.run(fn, ...)`** uruchamia funkcję w zadaniu, które może czekać.
 - **`sf.clock()`** od wersji 2 zwraca monotoniczny czas w milisekundach do pomiarów. **`os.time()`** i **`os.date()`** podają datę i godzinę.
-- **`sf.apiVersion`** podaje wersję API skryptów tej kompilacji SandFly.
+- **`sf.apiVersion`** podaje wersję API skryptów tej kompilacji Karsa.
 - **`sf.manifest()`** zwraca manifest skryptu.
 
 ### Lua i pliki {#lua-and-files}
@@ -1063,7 +1063,7 @@ Nazw z tej listy używaj w polu `gesture` i w `sf.bind`.
 - Cztery palce. `fourFingerTap`, `fourFingerDoubleTap`, `fourFingerTripleTap`, `fourFingerDoubleTapAndHold`, `fourFingerSwipeUp`, `fourFingerSwipeDown`, `fourFingerSwipeLeft`, `fourFingerSwipeRight`.
 - Czytnik linii papilarnych. `fingerprintSwipeUp`, `fingerprintSwipeDown`, `fingerprintSwipeLeft`, `fingerprintSwipeRight`.
 
-Poniższe dodatkowe gesty SandFly rozpoznaje tylko wtedy, gdy używa ich polecenie lub skrypt.
+Poniższe dodatkowe gesty Karsa rozpoznaje tylko wtedy, gdy używa ich polecenie lub skrypt.
 
 - Trzy lub cztery stuknięcia jednym palcem. `tripleTap`, `quadrupleTap`.
 
@@ -1082,14 +1082,14 @@ Przesunięcia trzyczęściowe mają nazwy takie jak `swipeRightThenUpThenRight`,
 
 ### Dziennik {#the-log}
 
-Na stronie skryptu otwórz **Dziennik**, żeby zobaczyć tekst zapisany przez `print` i `sf.log`, wszystkie błędy skryptu i ostrzeżenia SandFly. Wpisy są uporządkowane od najnowszego, a przy każdym jest czas i poziom. SandFly przechowuje 300 ostatnich wpisów na skrypt od chwili swojego uruchomienia. Każdy wpis ma do 4000 znaków. **Kopiuj dziennik** kopiuje wpisy od najstarszego. **Wyczyść dziennik** je usuwa.
+Na stronie skryptu otwórz **Dziennik**, żeby zobaczyć tekst zapisany przez `print` i `sf.log`, wszystkie błędy skryptu i ostrzeżenia Karsa. Wpisy są uporządkowane od najnowszego, a przy każdym jest czas i poziom. Karsa przechowuje 300 ostatnich wpisów na skrypt od chwili swojego uruchomienia. Każdy wpis ma do 4000 znaków. **Kopiuj dziennik** kopiuje wpisy od najstarszego. **Wyczyść dziennik** je usuwa.
 
-SandFly zapisuje też własne wpisy.
+Karsa zapisuje też własne wpisy.
 
 - „Loaded for *pakiet*” na poziomie diagnostycznym przy każdym załadowaniu skryptu.
 - Jedno ostrzeżenie dla każdej procedury obsługi zdarzenia, reguły, czynności lub przypisania pominiętego z powodu braku uprawnienia, na przykład „onFocus needs the screen permission, so it is not used”.
 - Ostrzeżenie przy każdej czynności reguły, która nie znalazła elementu, oraz po jednym ostrzeżeniu dla każdej procedury mowy, która przekracza limit czasu.
-- Ostrzeżenie, jeśli wersje API z manifestu nie pasują do tej wersji SandFly.
+- Ostrzeżenie, jeśli wersje API z manifestu nie pasują do tej wersji Karsa.
 
 **Ustawienia programisty** > **Poziom rejestrowania** określa, które wpisy trafiają do dziennika systemowego z tagiem `BacktalkScript`. Mogą zawierać tekst ekranu. Dziennik skryptu zachowuje je także wtedy, gdy domyślne ustawienia pomijają je w dzienniku systemowym.
 
@@ -1097,9 +1097,9 @@ SandFly zapisuje też własne wpisy.
 
 Gdy procedura obsługi zdarzenia, polecenie, licznik lub funkcja wywołana przez okno zgłosi błąd, w dzienniku pojawi się miejsce wystąpienia, komunikat i stos wywołań. Przykładowe oznaczenie miejsca to `onFocus:` albo `command unread:`. Skrypt pozostanie w pamięci, a pozostałe procedury nadal będą działać. Błąd podczas wykonywania `main.lua` przy ładowaniu zaczyna się od `Loading:`. Skrypt nie zostanie wtedy załadowany.
 
-Podczas importu SandFly odrzuca skrypt, jeśli nie może odczytać manifestu. Wyświetla powód, na przykład „The manifest needs author” lub „Unknown rule fields: lable”.
+Podczas importu Karsa odrzuca skrypt, jeśli nie może odczytać manifestu. Wyświetla powód, na przykład „The manifest needs author” lub „Unknown rule fields: lable”.
 
-SandFly wyłącza skrypt po pięciu błędach w minutę albo trzech przekroczeniach czasu w pięć minut. Usłyszysz nazwę wyłączonego skryptu i wskazówkę, żeby sprawdzić jego dziennik w **Skrypty**. Dziennik zawiera wpis „Turned off after repeated errors”. Jeśli pojedyncze wywołanie blokuje wszystkie skrypty przez ponad 20 sekund, SandFly wyłącza dany skrypt i ponownie uruchamia pozostałe. Po naprawie użyj **Włącz** na stronie skryptu.
+Karsa wyłącza skrypt po pięciu błędach w minutę albo trzech przekroczeniach czasu w pięć minut. Usłyszysz nazwę wyłączonego skryptu i wskazówkę, żeby sprawdzić jego dziennik w **Skrypty**. Dziennik zawiera wpis „Turned off after repeated errors”. Jeśli pojedyncze wywołanie blokuje wszystkie skrypty przez ponad 20 sekund, Karsa wyłącza dany skrypt i ponownie uruchamia pozostałe. Po naprawie użyj **Włącz** na stronie skryptu.
 
 ### Ponowne ładowanie {#reload-a-script}
 
@@ -1128,7 +1128,7 @@ SandFly wyłącza skrypt po pięciu błędach w minutę albo trzech przekroczeni
 | Tekst | Do 20 000 znaków mowy lub okna, 1000 znaków w brajlu, 4000 znaków wpisu i 10 000 znaków dla `sf.text`. |
 | Pliki | `.lua` do 1 MB. `.zip` do 5 MB przed i po rozpakowaniu oraz 200 plików. `sf.readFile` i plik makra do 1 MB. |
 
-SandFly sprawdza czas i pamięć co 10 000 instrukcji Lua. Przekroczenie powoduje błąd, którego `pcall` nie przechwyci. Wywołanie biblioteczne trwa do końca, więc używaj prostych wzorców przy długim tekście, zwłaszcza przy `.-` i `.*`.
+Karsa sprawdza czas i pamięć co 10 000 instrukcji Lua. Przekroczenie powoduje błąd, którego `pcall` nie przechwyci. Wywołanie biblioteczne trwa do końca, więc używaj prostych wzorców przy długim tekście, zwłaszcza przy `.-` i `.*`.
 
 ## Publikowanie skryptu {#publish-a-script}
 
@@ -1142,9 +1142,9 @@ SandFly sprawdza czas i pamięć co 10 000 instrukcji Lua. Przekroczenie powodu
 
 Źródło pokazuje do 200 plików `.lua` i `.zip` umieszczonych bezpośrednio w danym katalogu. Skrypt możesz też zainstalować z adresu `https` prowadzącego do pliku.
 
-Raz dziennie SandFly sprawdza, czy w źródle instalacji pod tą samą nazwą pliku jest nowsza `version`. Skrypt zainstalowany bez zapamiętanego źródła może znaleźć po nazwie pliku pochodzącej z `id`, na przykład `my-script.lua`. Gdy **Aktualizuj skrypty automatycznie** jest włączone, SandFly automatycznie instaluje nowszą wersję, jeśli pochodzi z tego samego źródła, ma ten sam `author`, nie wymaga nowych uprawnień i jest zgodna z wersją API tej kompilacji SandFly. Pozostałe aktualizacje znajdziesz w **Skrypty** > **Aktualizacje**. Okno instalacji pokazuje nowe uprawnienia i informuje o zmianie autora.
+Raz dziennie Karsa sprawdza, czy w źródle instalacji pod tą samą nazwą pliku jest nowsza `version`. Skrypt zainstalowany bez zapamiętanego źródła może znaleźć po nazwie pliku pochodzącej z `id`, na przykład `my-script.lua`. Gdy **Aktualizuj skrypty automatycznie** jest włączone, Karsa automatycznie instaluje nowszą wersję, jeśli pochodzi z tego samego źródła, ma ten sam `author`, nie wymaga nowych uprawnień i jest zgodna z wersją API tej kompilacji Karsa. Pozostałe aktualizacje znajdziesz w **Skrypty** > **Aktualizacje**. Okno instalacji pokazuje nowe uprawnienia i informuje o zmianie autora.
 
-SandFly podpisuje pliki w [oficjalnym repozytorium skryptów](https://github.com/aaron-gh/sandfly-scripts). Ostatni wiersz `main.lua` zaczyna się od `-- SandFly signature:`. Podpis obejmuje wszystkie pliki. W oknie instalacji zobaczysz **Podpisany przez SandFly.** przy poprawnym podpisie lub **Niepodpisany przez SandFly.** przy braku podpisu. Jeśli plik zmienił się po podpisaniu, zobaczysz informację o niezgodności podpisu. Aktualizacja z oficjalnego repozytorium instaluje się automatycznie tylko przy poprawnym podpisie.
+Karsa podpisuje pliki w [oficjalnym repozytorium skryptów](https://github.com/starkrush123/karsa-scripts). Ostatni wiersz `main.lua` zaczyna się od `-- Karsa signature:`. Podpis obejmuje wszystkie pliki. W oknie instalacji zobaczysz **Podpisany przez Karsa.** przy poprawnym podpisie lub **Niepodpisany przez Karsa.** przy braku podpisu. Jeśli plik zmienił się po podpisaniu, zobaczysz informację o niezgodności podpisu. Aktualizacja z oficjalnego repozytorium instaluje się automatycznie tylko przy poprawnym podpisie.
 
 ## Kreator skryptów {#the-script-builder}
 
@@ -1155,12 +1155,12 @@ Przez **Skrypty** > **Nowy skrypt** możesz tworzyć skrypty bez pisania kodu. W
 - Jeśli zmiana utworzyłaby błędny manifest, na przykład reguły w skrypcie ładowanym na żądanie, kreator jej nie zapisze i poda powód.
 - Na stronie skryptu utworzonego poza kreatorem **Kopiuj do kreatora skryptów** tworzy jego edytowalną kopię. Przenosi pola manifestu do odpowiednich części kreatora, kod do **Kod Lua** i dołącza pozostałe pliki.
 - **Eksportuj skrypt** zapisuje projekt jako `.zip`. **Importuj skrypt** instaluje go z zachowaniem możliwości dalszej edycji w kreatorze.
-- **Utwórz skrypt za pomocą SandFly Pro** i **Zmień za pomocą SandFly Pro** tworzą lub zmieniają projekt na podstawie opisu. Dopóki użytkownik nie wybierze **Akceptuj**, skrypt działa bez uprawnień `network` i `java`.
+- **Utwórz skrypt za pomocą Karsa Pro** i **Zmień za pomocą Karsa Pro** tworzą lub zmieniają projekt na podstawie opisu. Dopóki użytkownik nie wybierze **Akceptuj**, skrypt działa bez uprawnień `network` i `java`.
 
 ## Przykładowe skrypty {#example-scripts}
 
 - [example-plugin.lua](scripting/examples/example-plugin.lua) odczytuje nazwę aplikacji po przełączeniu i liczy jej otwarcia. Pokazuje `onAppEnter`, `sf.storage` i przełącznik. Wbudowaną kopię znajdziesz w **Skrypty** > **Dodaj przykładowy skrypt**.
-- [notepad.lua](scripting/examples/notepad.lua) otwiera notatnik z menu SandFly lub po naciśnięciu klawisza SandFly z N. Pokazuje `sf.ui.window`, listy `items` z czynnościami, okno potwierdzenia `sf.ui.confirm` otwierane nad innym oknem oraz zapisywanie danych.
+- [notepad.lua](scripting/examples/notepad.lua) otwiera notatnik z menu Karsa lub po naciśnięciu klawisza Karsa z N. Pokazuje `sf.ui.window`, listy `items` z czynnościami, okno potwierdzenia `sf.ui.confirm` otwierane nad innym oknem oraz zapisywanie danych.
 - [wikipedia-search.lua](scripting/examples/wikipedia-search.lua) wyszukuje artykuł i otwiera wybrany. Pokazuje ładowanie na żądanie, `sf.ui.prompt`, `sf.fetch` z JSON, `sf.ui.choose` i `sf.system.openUrl`.
 - [talking-clock.lua](scripting/examples/talking-clock.lua) odczytuje godzinę co godzinę albo pół godziny i na polecenie. Pokazuje `keepLoaded`, ustawienia listy, `onSettingChange` i liczniki.
 

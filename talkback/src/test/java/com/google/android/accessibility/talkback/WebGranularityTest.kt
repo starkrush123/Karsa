@@ -32,7 +32,7 @@ import org.robolectric.annotation.Config
 
 /**
  * Web elements Chrome gives no movement granularities, such as an element named with aria-label,
- * are moved through by character and word by SandFly. Report 621.
+ * are moved through by character and word by Karsa. Report 621.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -61,7 +61,7 @@ class WebGranularityTest {
   }
 
   @Test
-  fun aWebElementWithoutGranularitiesIsMovedThroughBySandFly() {
+  fun aWebElementWithoutGranularitiesIsMovedThroughByKarsa() {
     assertTrue(GranularityTraversal.shouldHandleGranularityTraversalInTalkback(labelledLink()))
   }
 
@@ -99,7 +99,7 @@ class WebGranularityTest {
   }
 
   @Test
-  fun selectableWebTextWithoutGranularitiesIsMovedThroughBySandFly() {
+  fun selectableWebTextWithoutGranularitiesIsMovedThroughByKarsa() {
     val paragraph = webNode {
       text = "Rockstar showed the map"
       unwrap().isTextSelectable = true

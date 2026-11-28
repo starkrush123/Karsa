@@ -6,7 +6,7 @@
     <string name="new_features_0_8_0_commands_title">Lệnh và cài đặt</string>
     <string name="new_features_0_8_0_speech_title">Âm thanh, lời nói và nhận dạng</string>
     <string name="new_features_0_8_0_gesture_trainer_heading">Luyện cử chỉ</string>
-    <string name="new_features_0_8_0_gesture_trainer">Luyện cử chỉ đo các cử chỉ của bạn so với giới hạn mà SandFly sử dụng và cho biết những cài đặt cần thay đổi. Hãy chuyển đến Cài đặt, Trợ giúp và phản hồi, Luyện cử chỉ, chọn một nhóm và thực hiện mỗi cử chỉ 3 lần. Cần Android 13 trở lên.</string>
+    <string name="new_features_0_8_0_gesture_trainer">Luyện cử chỉ đo các cử chỉ của bạn so với giới hạn mà Karsa sử dụng và cho biết những cài đặt cần thay đổi. Hãy chuyển đến Cài đặt, Trợ giúp và phản hồi, Luyện cử chỉ, chọn một nhóm và thực hiện mỗi cử chỉ 3 lần. Cần Android 13 trở lên.</string>
     <string name="new_features_0_8_0_taps_heading">Nhấn 3 lần và Nhấn 4 lần</string>
     <string name="new_features_0_8_0_taps">Các thao tác nhấn bằng 1 ngón tay ở bất kỳ đâu trên màn hình. Hãy chuyển đến Cài đặt, Cử chỉ, 1 ngón tay. Theo mặc định, các thao tác này không có lệnh nào và cần Android 13 trở lên.</string>
     <string name="new_features_0_8_0_hold_touch_heading">Giữ chạm trên mục đang có tiêu điểm</string>
@@ -14,15 +14,15 @@
     <string name="new_features_0_8_0_blackberry_heading">Chế độ BlackBerry</string>
     <string name="new_features_0_8_0_blackberry">Cử chỉ, phím và âm thanh tương tự như của Trình đọc màn hình BlackBerry 10. Hãy chuyển đến Cài đặt, Hồ sơ cài đặt, Chế độ BlackBerry hoặc dùng lệnh Bật hoặc tắt chế độ BlackBerry.</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">Thực hành bàn phím</string>
-    <string name="new_features_0_8_0_keyboard_practice">SandFly đọc từng phím bạn nhấn và lệnh mà phím đó chạy, nhưng không chạy lệnh. Hãy chuyển đến Cài đặt, Trợ giúp và phản hồi, Thực hành bàn phím hoặc nhấn Phím SandFly + K trong Sơ đồ bàn phím VoiceOver. Nhấn lại các phím đó, phím Quay lại hoặc Escape để dừng.</string>
+    <string name="new_features_0_8_0_keyboard_practice">Karsa đọc từng phím bạn nhấn và lệnh mà phím đó chạy, nhưng không chạy lệnh. Hãy chuyển đến Cài đặt, Trợ giúp và phản hồi, Thực hành bàn phím hoặc nhấn Phím Karsa + K trong Sơ đồ bàn phím VoiceOver. Nhấn lại các phím đó, phím Quay lại hoặc Escape để dừng.</string>
     <string name="new_features_0_8_0_suggestions_heading">Tự động sửa và Gợi ý từ</string>
-    <string name="new_features_0_8_0_suggestions">Bàn phím SandFly có thể sửa những từ viết sai chính tả và liệt kê gợi ý cho từ bạn đang nhập. Mũi tên lên và Mũi tên xuống di chuyển qua các gợi ý, còn Enter nhập một gợi ý. Hãy chuyển đến Cài đặt, Nhập, Bàn phím thực. Theo mặc định, cả hai đều tắt.</string>
+    <string name="new_features_0_8_0_suggestions">Bàn phím Karsa có thể sửa những từ viết sai chính tả và liệt kê gợi ý cho từ bạn đang nhập. Mũi tên lên và Mũi tên xuống di chuyển qua các gợi ý, còn Enter nhập một gợi ý. Hãy chuyển đến Cài đặt, Nhập, Bàn phím thực. Theo mặc định, cả hai đều tắt.</string>
     <string name="new_features_0_8_0_password_heading">Đọc ký tự mật khẩu</string>
-    <string name="new_features_0_8_0_password">Khi dùng Bàn phím SandFly, SandFly đọc các ký tự được nhập vào trường mật khẩu. Hãy chuyển đến Cài đặt, Nhập, Bàn phím thực, Đọc ký tự mật khẩu. Lệnh Đánh vần trường mật khẩu, trong Cài đặt, Lệnh, Chỉnh sửa văn bản, đánh vần trường này.</string>
+    <string name="new_features_0_8_0_password">Khi dùng Bàn phím Karsa, Karsa đọc các ký tự được nhập vào trường mật khẩu. Hãy chuyển đến Cài đặt, Nhập, Bàn phím thực, Đọc ký tự mật khẩu. Lệnh Đánh vần trường mật khẩu, trong Cài đặt, Lệnh, Chỉnh sửa văn bản, đánh vần trường này.</string>
     <string name="new_features_0_8_0_send_key_heading">Phím gửi</string>
     <string name="new_features_0_8_0_send_key">Trên điện thoại có bàn phím, phím gửi nhấn nút Gửi trong các ứng dụng nhắn tin.</string>
     <string name="new_features_0_8_0_browse_mode_heading">Tìm kiếm nhanh và chế độ duyệt web</string>
-    <string name="new_features_0_8_0_browse_mode">Trong chế độ duyệt web, phím tìm kiếm nhanh cùng với một chữ cái sẽ di chuyển đến mục tiếp theo bắt đầu bằng chữ cái đó. Hãy chuyển đến Cài đặt, Phím tắt, Tìm kiếm nhanh. Sơ đồ phím đơn cho điện thoại bàn phím có chế độ duyệt web: nhấn Phím SandFly 2 lần.</string>
+    <string name="new_features_0_8_0_browse_mode">Trong chế độ duyệt web, phím tìm kiếm nhanh cùng với một chữ cái sẽ di chuyển đến mục tiếp theo bắt đầu bằng chữ cái đó. Hãy chuyển đến Cài đặt, Phím tắt, Tìm kiếm nhanh. Sơ đồ phím đơn cho điện thoại bàn phím có chế độ duyệt web: nhấn Phím Karsa 2 lần.</string>
     <string name="new_features_0_8_0_braille_heading">Chữ nổi</string>
     <string name="new_features_0_8_0_braille">Bảng chữ nổi mới: Tiếng Indonesia và Chữ nổi Unicode. Hãy chuyển đến Cài đặt, Chữ nổi, Bàn phím chữ nổi, Ngôn ngữ, Thêm ngôn ngữ. Giữ bàn phím mở sau khi gửi và Quay lại bàn phím trước đó nằm trong Cài đặt, Chữ nổi, Bàn phím chữ nổi.</string>
     <string name="new_features_0_8_0_voice_editing_heading">Bắt đầu chỉnh sửa bằng giọng nói</string>
@@ -38,7 +38,7 @@
     <string name="new_features_0_8_0_tiles_heading">Ô của ứng dụng và Ô hệ thống</string>
     <string name="new_features_0_8_0_tiles">Các danh mục lệnh kích hoạt ô cài đặt nhanh. Hãy chuyển đến Cài đặt, Lệnh.</string>
     <string name="new_features_0_8_0_search_commands_heading">Tìm lệnh</string>
-    <string name="new_features_0_8_0_search_commands">Trường tìm kiếm ở đầu Cài đặt, Lệnh liệt kê các lệnh khớp với những từ bạn nhập. Màn hình của mỗi lệnh có Thực hiện cử chỉ, Chạy lệnh và Thêm vào trình đơn SandFly.</string>
+    <string name="new_features_0_8_0_search_commands">Trường tìm kiếm ở đầu Cài đặt, Lệnh liệt kê các lệnh khớp với những từ bạn nhập. Màn hình của mỗi lệnh có Thực hiện cử chỉ, Chạy lệnh và Thêm vào trình đơn Karsa.</string>
     <string name="new_features_0_8_0_help_heading">Trợ giúp</string>
     <string name="new_features_0_8_0_help">Trợ giúp, trên thanh ứng dụng của các màn hình cài đặt, mở phần trong Hướng dẫn sử dụng về màn hình đó.</string>
     <string name="new_features_0_8_0_script_code_heading">Mã tập lệnh</string>

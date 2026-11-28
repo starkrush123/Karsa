@@ -33,7 +33,7 @@ import com.google.android.accessibility.talkback.keyboard.CustomKeymaps
 import com.google.android.accessibility.talkback.keyboard.KeyCombo
 import com.google.android.accessibility.talkback.keyboard.KeyText
 import com.google.android.accessibility.talkback.keyboard.NewKeyComboModel
-import com.google.android.accessibility.talkback.keyboard.SandFlyKey
+import com.google.android.accessibility.talkback.keyboard.KarsaKey
 import com.google.android.accessibility.talkback.keyboard.TalkBackPhysicalKeyboardShortcut
 import com.google.android.accessibility.talkback.macros.Macros
 import com.google.android.accessibility.talkback.notifications.Replacement
@@ -49,15 +49,15 @@ import org.json.JSONObject
 import org.xmlpull.v1.XmlPullParser
 
 /**
- * Files of SandFly items, such as macros and gesture profiles, to share or to write by hand: a JSON
- * object with "format": "sandfly-items" and a list for each kind of item. The format is described
+ * Files of Karsa items, such as macros and gesture profiles, to share or to write by hand: a JSON
+ * object with "format": "karsa-items" and a list for each kind of item. The format is described
  * in docs/reference/item-files.md, which the file reference starts with.
  *
  * Importing adds the items, or replaces those with the same name, and leaves the others. Commands,
- * gestures, keys and settings that SandFly doesn't have are left out and listed.
+ * gestures, keys and settings that Karsa doesn't have are left out and listed.
  */
 object ItemFiles {
-  const val FORMAT = "sandfly-items"
+  const val FORMAT = "karsa-items"
   const val VERSION = 1
 
   /** The largest file read. */
@@ -79,7 +79,7 @@ object ItemFiles {
   private const val MAX_FIND = 1_000
   private const val MAX_REPLACE = 10_000
 
-  private const val SETTINGS_FORMAT = "sandfly-settings"
+  private const val SETTINGS_FORMAT = "karsa-settings"
 
   /** A kind of item: its list's name in files, its name and how many were imported. */
   enum class Kind(val key: String, @StringRes val title: Int, @PluralsRes val count: Int) {
@@ -137,28 +137,28 @@ object ItemFiles {
     }
   }
 
-  /** SandFly keys by their names in files. */
-  private val SANDFLY_KEYS =
+  /** Karsa keys by their names in files. */
+  private val KARSA_KEYS =
     linkedMapOf(
-      SandFlyKey.META to "Meta",
-      SandFlyKey.ALT to "Alt",
-      SandFlyKey.CTRL_ALT to "Ctrl+Alt",
-      SandFlyKey.CTRL_META to "Ctrl+Meta",
-      SandFlyKey.INSERT to "Insert",
-      SandFlyKey.NUMPAD_INSERT to "Numpad Insert",
-      SandFlyKey.SYM to "Sym",
-      SandFlyKey.RIGHT_ALT to "Right Alt",
-      SandFlyKey.CTRL to "Ctrl",
-      SandFlyKey.RIGHT_SHIFT to "Right Shift",
-      SandFlyKey.FUNCTION to "Fn",
+      KarsaKey.META to "Meta",
+      KarsaKey.ALT to "Alt",
+      KarsaKey.CTRL_ALT to "Ctrl+Alt",
+      KarsaKey.CTRL_META to "Ctrl+Meta",
+      KarsaKey.INSERT to "Insert",
+      KarsaKey.NUMPAD_INSERT to "Numpad Insert",
+      KarsaKey.SYM to "Sym",
+      KarsaKey.RIGHT_ALT to "Right Alt",
+      KarsaKey.CTRL to "Ctrl",
+      KarsaKey.RIGHT_SHIFT to "Right Shift",
+      KarsaKey.FUNCTION to "Fn",
     )
 
-  /** The names of the SandFly keys in files, for the file reference. */
-  fun sandFlyKeyNames(): Collection<String> = SANDFLY_KEYS.values
+  /** The names of the Karsa keys in files, for the file reference. */
+  fun karsaKeyNames(): Collection<String> = KARSA_KEYS.values
 
-  private fun sandFlyKeyOf(name: String): SandFlyKey? {
+  private fun karsaKeyOf(name: String): KarsaKey? {
     val wanted = name.filterNot { it.isWhitespace() }.lowercase(Locale.ROOT)
-    return SANDFLY_KEYS.entries.firstOrNull { (_, text) ->
+    return KARSA_KEYS.entries.firstOrNull { (_, text) ->
       text.filterNot { it.isWhitespace() }.lowercase(Locale.ROOT) == wanted
     }?.key
   }
@@ -215,9 +215,9 @@ object ItemFiles {
 
   /**
    * Returns a file of the keymap of [model], the keymap in use, as a custom keymap named [name] with
-   * its SandFly key [sandFlyKey], and the macros its shortcuts run.
+   * its Karsa key [karsaKey], and the macros its shortcuts run.
    */
-  fun exportKeymap(context: Context, model: NewKeyComboModel, name: String, sandFlyKey: SandFlyKey?): String {
+  fun exportKeymap(context: Context, model: NewKeyComboModel, name: String, karsaKey: KarsaKey?): String {
     val shortcuts = JSONObject()
     val values = mutableListOf<String>()
     for ((key, keyCombo) in model.keyComboMap.toSortedMap()) {
@@ -229,7 +229,7 @@ object ItemFiles {
     val item =
       JSONObject()
         .put("name", name)
-        .put("sandFlyKey", SANDFLY_KEYS[sandFlyKey ?: SandFlyKey.META])
+        .put("karsaKey", KARSA_KEYS[karsaKey ?: KarsaKey.META])
         .put("sequences", model.usesSequences())
         .put("arrowsNavigate", model.arrowsNavigate())
         .put("plainKeys", model.plainKeys())
@@ -374,8 +374,8 @@ object ItemFiles {
         return Result.NotRead
       }
     val format = root.optString("format")
-    if (format == SETTINGS_FORMAT || root.has("stores")) return Result.SettingsFile
-    if (format.isNotEmpty() && format != FORMAT) return Result.NotRead
+    if (LegacySettingsCompat.isSettingsFormat(format) || root.has("stores")) return Result.SettingsFile
+    if (format.isNotEmpty() && !LegacySettingsCompat.isItemsFormat(format)) return Result.NotRead
     if (Kind.entries.none { root.has(it.key) }) return Result.NotRead
     if (root.optInt("version", VERSION) > VERSION) return Result.Newer
     return Importer(context, root).run()
@@ -507,7 +507,8 @@ object ItemFiles {
      * name, replaced with that item's ID on this phone, and an app named by its package with its
      * launcher activity.
      */
-    private fun remap(value: String): String {
+    private fun remap(rawValue: String): String {
+      val value = LegacySettingsCompat.normalizeCommand(rawValue)
       // An app by its package name opens its launcher activity.
       if (value.startsWith(OPEN_APP) && '/' !in value) {
         val launch =
@@ -531,7 +532,7 @@ object ItemFiles {
       return value
     }
 
-    /** Every command of the file, after [remap], that SandFly has or that the file adds. */
+    /** Every command of the file, after [remap], that Karsa has or that the file adds. */
     private fun knownCommands(): Set<String> {
       val values = LinkedHashSet<String>()
       fun addAll(obj: JSONObject?) {
@@ -560,7 +561,7 @@ object ItemFiles {
         context.getString(R.string.shortcut_value_unassigned)
     }
 
-    /** The command [value] as saved, or null when SandFly doesn't have it, which is reported for [item]. */
+    /** The command [value] as saved, or null when Karsa doesn't have it, which is reported for [item]. */
     private fun command(item: String, value: String): String? {
       val remapped = remap(value.trim())
       if (remapped in known) return remapped
@@ -609,7 +610,7 @@ object ItemFiles {
           problem(R.string.item_file_problem_not_read, context.getString(Kind.MACROS.title), number)
           continue
         }
-        // A step whose command SandFly doesn't have stays, shown as unavailable, so the blocks still match.
+        // A step whose command Karsa doesn't have stays, shown as unavailable, so the blocks still match.
         val steps =
           macro.steps.map { step ->
             if (step !is Macros.RunCommand) step
@@ -652,20 +653,23 @@ object ItemFiles {
       var count = 0
       for ((number, item) in items) {
         val name = name(Kind.KEYMAPS, number, item) ?: continue
-        val sandFlyKey =
-          item.optString("sandFlyKey").takeIf { it.isNotBlank() }?.let { text ->
-            sandFlyKeyOf(text) ?: run {
+        val karsaKeyText =
+          item.optString("karsaKey").takeIf { it.isNotBlank() }
+            ?: item.optString(LegacySettingsCompat.LEGACY_KEYMAP_KEY_FIELD).takeIf { it.isNotBlank() }
+        val karsaKey =
+          karsaKeyText?.let { text ->
+            karsaKeyOf(text) ?: run {
               problem(R.string.item_file_problem_keys, name, text)
               null
             }
-          } ?: SandFlyKey.META
+          } ?: KarsaKey.META
         val shortcuts = LinkedHashMap<String, KeyCombo>()
         val taken = HashSet<KeyCombo>()
         val json = item.optJSONObject("shortcuts") ?: JSONObject()
         for (value in json.keys()) {
           val keysText = json.optString(value)
           val command = command(name, value) ?: continue
-          val keyCombo = KeyText.parse(keysText)
+          val keyCombo = KeyText.parse(LegacySettingsCompat.normalizeKeyText(keysText))
           if (keyCombo == null) {
             problem(R.string.item_file_problem_keys, name, keysText)
             continue
@@ -682,9 +686,9 @@ object ItemFiles {
         val plainKeys = item.optBoolean("plainKeys", false)
         val existing = CustomKeymaps.all(context).firstOrNull { it.name.equals(name, ignoreCase = true) }
         if (existing != null) {
-          CustomKeymaps.replace(context, existing, sequences, sandFlyKey, shortcuts, arrows, plainKeys)
+          CustomKeymaps.replace(context, existing, sequences, karsaKey, shortcuts, arrows, plainKeys)
         } else {
-          CustomKeymaps.create(context, name, sequences, sandFlyKey, shortcuts, arrows, plainKeys)
+          CustomKeymaps.create(context, name, sequences, karsaKey, shortcuts, arrows, plainKeys)
         }
         count++
       }
@@ -706,7 +710,7 @@ object ItemFiles {
         val keys = LinkedHashMap<String, String>()
         val json = item.optJSONObject("keys") ?: JSONObject()
         for (keysText in json.keys()) {
-          val keyCombo = KeyText.parse(keysText)
+          val keyCombo = KeyText.parse(LegacySettingsCompat.normalizeKeyText(keysText))
           if (keyCombo == null) {
             problem(R.string.item_file_problem_keys, appName, keysText)
             continue
@@ -838,14 +842,18 @@ object ItemFiles {
         val name = name(Kind.SETTINGS_PROFILES, number, item)?.take(SettingsProfileStore.MAX_NAME_LENGTH) ?: continue
         val settings = LinkedHashMap<String, Any?>()
         val json = item.optJSONObject("settings") ?: JSONObject()
-        for (key in json.keys()) {
+        for (rawKey in json.keys()) {
+          val key = LegacySettingsCompat.normalizePrefKey(rawKey)
           val profileKey = if (key.contains('/')) key else SettingsBackup.profileKey(SettingsBackup.DEFAULT_PREFS, key)
-          val raw = json.opt(key)
-          val value =
+          val raw = json.opt(rawKey)
+          val normalizedRaw =
             if (raw == null || raw == JSONObject.NULL) null
-            else SettingsBackup.profileValueFromJson(context, profileKey, raw) ?: SETTING_NOT_SET
+            else LegacySettingsCompat.normalizePrefValue(SettingsBackup.keyOf(profileKey), raw)
+          val value =
+            if (normalizedRaw == null) null
+            else SettingsBackup.profileValueFromJson(context, profileKey, normalizedRaw) ?: SETTING_NOT_SET
           if (value === SETTING_NOT_SET || !SettingsBackup.canSetProfileValue(context, profileKey, value)) {
-            problem(R.string.item_file_problem_setting, name, key)
+            problem(R.string.item_file_problem_setting, name, rawKey)
             continue
           }
           settings[profileKey] = value

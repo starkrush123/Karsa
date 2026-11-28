@@ -346,7 +346,7 @@ object Commands {
       descriptions()
       liveRecognition()
       braille()
-      sandFly()
+      karsa()
       developer()
       settingValues()
       if (withApps) {
@@ -943,7 +943,7 @@ object Commands {
         gesture(R.string.shortcut_value_continuous_copy, R.string.title_continuous_copy)
         gesture(R.string.shortcut_value_granular_editing, R.string.granular_editing_title)
         gesture(R.string.shortcut_value_typo_suggestions, R.string.title_edittext_typo_suggestions)
-        // The SandFly keyboard is in the phone build only.
+        // The Karsa keyboard is in the phone build only.
         gesture(
           R.string.shortcut_value_search_emoji,
           R.string.shortcut_search_emoji,
@@ -1228,8 +1228,8 @@ object Commands {
         keyboard(Key.TOGGLE_BRAILLE_ON_SCREEN_OVERLAY, available = display)
       }
 
-    private fun sandFly() =
-      category(R.string.commands_category_sandfly) {
+    private fun karsa() =
+      category(R.string.commands_category_karsa) {
         gesture(
           R.string.shortcut_value_pause_backtalk,
           R.string.title_pause_backtalk,
@@ -1284,7 +1284,7 @@ object Commands {
         gesture(R.string.shortcut_value_toggle_scripts, R.string.shortcut_toggle_scripts)
         gesture(R.string.shortcut_value_script_commands, R.string.shortcut_script_commands)
         gesture(R.string.shortcut_value_verbosity_settings, R.string.title_pref_selector_verbosity)
-        gesture(R.string.shortcut_value_turn_off_sandfly, R.string.turn_off_talkback)
+        gesture(R.string.shortcut_value_turn_off_karsa, R.string.turn_off_talkback)
         keyboard(Key.OPEN_TALKBACK_SETTINGS)
         keyboard(Key.OPEN_MANAGE_KEYBOARD_SHORTCUTS)
         gesture(R.string.shortcut_value_tutorial, R.string.shortcut_tutorial, Key.SHOW_TUTORIAL)

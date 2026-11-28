@@ -25,7 +25,7 @@ import com.google.android.accessibility.talkback.notifications.RowAction
 
 /** Typing > Physical keyboard > Double-press characters: each key with what its double press types. */
 class DoublePressCharactersFragment :
-  NotificationCodeFragment(R.string.title_pref_sandfly_keyboard_double_press) {
+  NotificationCodeFragment(R.string.title_pref_karsa_keyboard_double_press) {
 
   override fun build(screen: PreferenceGroup) {
     val entries = DoublePressCharacters.read(prefs)

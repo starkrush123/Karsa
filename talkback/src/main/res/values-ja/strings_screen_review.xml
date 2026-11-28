@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">行末をレビュー</string>
     <string name="keycombo_menu_review_click">レビュー カーソルの位置でクリック</string>
     <string name="keycombo_menu_review_long_click">レビュー カーソルの位置で押し続ける</string>
-    <string name="keycombo_menu_review_move_to_focus">レビュー カーソルを SandFly のフォーカスに移動</string>
-    <string name="keycombo_menu_focus_review_cursor">SandFly のフォーカスをレビュー カーソルに移動</string>
+    <string name="keycombo_menu_review_move_to_focus">レビュー カーソルを Karsa のフォーカスに移動</string>
+    <string name="keycombo_menu_focus_review_cursor">Karsa のフォーカスをレビュー カーソルに移動</string>
     <string name="keycombo_menu_review_cursor_on">レビュー カーソルをオン</string>
     <string name="keycombo_menu_review_cursor_off">レビュー カーソルをオフ</string>
     <string name="keycombo_menu_recognize_screen_text">画面上のテキストを認識</string>
@@ -46,13 +46,13 @@
     <string name="object_navigation_no_next">次のオブジェクトがありません</string>
     <string name="object_navigation_no_previous">前のオブジェクトがありません</string>
     <string name="no_focusable_item">フォーカス可能な項目がありません</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">SandFly キーなしのキーをこのアプリに渡す</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Karsa キーなしのキーをこのアプリに渡す</string>
     <string name="pass_keys_to_app_on">%1$s にキーを渡しています</string>
     <string name="pass_keys_to_app_off">%1$s にキーを渡していません</string>
     <plurals name="object_navigation_group">
         <item quantity="other">グループ、%d 個の項目</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">SandFly のキーボード入力の ON / OFF を切り替える</string>
-    <string name="keyboard_input_off">SandFly のキーボード入力は OFF です</string>
-    <string name="keyboard_input_on">SandFly のキーボード入力は ON です</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Karsa のキーボード入力の ON / OFF を切り替える</string>
+    <string name="keyboard_input_off">Karsa のキーボード入力は OFF です</string>
+    <string name="keyboard_input_on">Karsa のキーボード入力は ON です</string>
 </resources>

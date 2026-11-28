@@ -109,7 +109,7 @@ class ManualScrollRecoveryCompletionTest {
       ClassParameter.from(Boolean::class.javaPrimitiveType, true))
     assertEquals(if (outcome == WebFocusRecovery.FOUND) 1 else 0, focusCalls)
 
-    // Chrome can scroll a horizontal carousel to show the card SandFly just focused.
+    // Chrome can scroll a horizontal carousel to show the card Karsa just focused.
     // It is not a new user scroll, and must not send focus to a fixed page header.
     interpreter.onManualScroll(scroll(node(true), 30))
     val repeated = ReflectionHelpers.getField<ManualScrollInterpretation?>(interpreter,

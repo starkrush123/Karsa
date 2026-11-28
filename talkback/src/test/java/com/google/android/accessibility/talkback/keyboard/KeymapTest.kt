@@ -46,27 +46,27 @@ class KeymapTest {
   }
 
   @Test
-  fun removedKeymapsBecomeTheSandFlyKeymap() {
-    assertEquals(Keymap.SANDFLY, Keymap.of(context, "default_keymap"))
-    assertEquals(Keymap.SANDFLY, Keymap.of(context, "classic_keymap"))
-    assertEquals(Keymap.SANDFLY, Keymap.of(context, null))
-    assertEquals(Keymap.SANDFLY, Keymap.of(context, "new_keymap"))
+  fun removedKeymapsBecomeTheKarsaKeymap() {
+    assertEquals(Keymap.KARSA, Keymap.of(context, "default_keymap"))
+    assertEquals(Keymap.KARSA, Keymap.of(context, "classic_keymap"))
+    assertEquals(Keymap.KARSA, Keymap.of(context, null))
+    assertEquals(Keymap.KARSA, Keymap.of(context, "new_keymap"))
     assertEquals(Keymap.VOICEOVER, Keymap.of(context, "voiceover_keymap"))
   }
 
-  private fun choose(keymap: Keymap, sandFlyKey: SandFlyKey) {
+  private fun choose(keymap: Keymap, karsaKey: KarsaKey) {
     SharedPreferencesUtils.getSharedPreferences(context)
       .edit()
-      .putString(keymap.sandFlyKeyPref, context.getString(sandFlyKey.valueRes))
+      .putString(keymap.karsaKeyPref, context.getString(karsaKey.valueRes))
       .commit()
   }
 
   @Test
   fun eachKeymapUsesItsOwnKeyUntilAnotherIsChosen() {
-    assertEquals(SandFlyKey.META, NewKeyComboModel(context, Keymap.SANDFLY).sandFlyKey)
-    assertEquals(SandFlyKey.CTRL_ALT, NewKeyComboModel(context, Keymap.VOICEOVER).sandFlyKey)
+    assertEquals(KarsaKey.META, NewKeyComboModel(context, Keymap.KARSA).karsaKey)
+    assertEquals(KarsaKey.CTRL_ALT, NewKeyComboModel(context, Keymap.VOICEOVER).karsaKey)
     val nvda = NewKeyComboModel(context, Keymap.NVDA)
-    assertEquals(SandFlyKey.INSERT, nvda.sandFlyKey)
+    assertEquals(KarsaKey.INSERT, nvda.karsaKey)
     // NVDA's Insert + Shift + Right.
     assertEquals(
       KeyCombo(KeyEvent.META_SHIFT_ON, 0, KeyEvent.KEYCODE_DPAD_RIGHT, true),
@@ -99,7 +99,7 @@ class KeymapTest {
         key(R.string.keycombo_shortcut_navigate_previous_focusable),
       )
     }
-    assertFalse(Keymap.SANDFLY.arrowsNavigate)
+    assertFalse(Keymap.KARSA.arrowsNavigate)
     assertFalse(Keymap.VOICEOVER.arrowsNavigate)
   }
 
@@ -138,22 +138,22 @@ class KeymapTest {
   @Test
   fun keymapsOfferTheirOwnKeys() {
     assertEquals(
-      listOf(SandFlyKey.CTRL_ALT, SandFlyKey.INSERT, SandFlyKey.NUMPAD_INSERT),
-      Keymap.VOICEOVER.sandFlyKeys,
+      listOf(KarsaKey.CTRL_ALT, KarsaKey.INSERT, KarsaKey.NUMPAD_INSERT),
+      Keymap.VOICEOVER.karsaKeys,
     )
     assertEquals(
-      listOf(SandFlyKey.META, SandFlyKey.INSERT, SandFlyKey.NUMPAD_INSERT),
-      Keymap.SANDFLY.sandFlyKeys,
+      listOf(KarsaKey.META, KarsaKey.INSERT, KarsaKey.NUMPAD_INSERT),
+      Keymap.KARSA.karsaKeys,
     )
     for (keymap in listOf(Keymap.NVDA, Keymap.JAWS, Keymap.ORCA)) {
-      assertFalse(SandFlyKey.CTRL_ALT in keymap.sandFlyKeys)
-      assertFalse(SandFlyKey.CTRL_META in keymap.sandFlyKeys)
+      assertFalse(KarsaKey.CTRL_ALT in keymap.karsaKeys)
+      assertFalse(KarsaKey.CTRL_META in keymap.karsaKeys)
     }
   }
 
   @Test
   fun voiceOverCommandShortcutsWithInsert() {
-    choose(Keymap.VOICEOVER, SandFlyKey.INSERT)
+    choose(Keymap.VOICEOVER, KarsaKey.INSERT)
     val model = NewKeyComboModel(context, Keymap.VOICEOVER)
     // VO + Command + Right is Insert + Meta + Right.
     assertEquals(
@@ -165,19 +165,19 @@ class KeymapTest {
   }
 
   @Test
-  fun chosenSandFlyKeyIsUsed() {
-    choose(Keymap.SANDFLY, SandFlyKey.INSERT)
-    val model = NewKeyComboModel(context, Keymap.SANDFLY)
-    assertEquals(SandFlyKey.INSERT, model.sandFlyKey)
+  fun chosenKarsaKeyIsUsed() {
+    choose(Keymap.KARSA, KarsaKey.INSERT)
+    val model = NewKeyComboModel(context, Keymap.KARSA)
+    assertEquals(KarsaKey.INSERT, model.karsaKey)
     assertEquals(KeyComboModel.HELD_KEY_MODIFIER, model.triggerModifier)
     // Insert alone can't be a shortcut.
     assertFalse(model.isEligibleKeyCombo(KeyCombo(0, 0, KeyEvent.KEYCODE_INSERT, true)))
     assertTrue(model.isEligibleKeyCombo(KeyCombo(0, 0, KeyEvent.KEYCODE_J, true)))
   }
 
-  /** The defaults of [keymap] with [sandFlyKey], unassigned ones left out. */
-  private fun defaults(keymap: Keymap, sandFlyKey: SandFlyKey): Map<String, KeyCombo> {
-    choose(keymap, sandFlyKey)
+  /** The defaults of [keymap] with [karsaKey], unassigned ones left out. */
+  private fun defaults(keymap: Keymap, karsaKey: KarsaKey): Map<String, KeyCombo> {
+    choose(keymap, karsaKey)
     val model = NewKeyComboModel(context, keymap)
     return model.keyComboMap.keys
       .associateWith { model.getDefaultKeyCombo(it) }
@@ -185,11 +185,11 @@ class KeymapTest {
   }
 
   @Test
-  fun everyOfferedSandFlyKeyKeepsEveryDefault() {
+  fun everyOfferedKarsaKeyKeepsEveryDefault() {
     for (keymap in Keymap.entries) {
       val own = defaults(keymap, keymap.nativeKey).keys
-      for (sandFlyKey in keymap.sandFlyKeys) {
-        assertEquals("$keymap with $sandFlyKey", own, defaults(keymap, sandFlyKey).keys)
+      for (karsaKey in keymap.karsaKeys) {
+        assertEquals("$keymap with $karsaKey", own, defaults(keymap, karsaKey).keys)
       }
     }
   }
@@ -197,16 +197,16 @@ class KeymapTest {
   @Test
   fun defaultShortcutsAreUniqueAndPressableWithEveryOfferedKey() {
     for (keymap in Keymap.entries) {
-      for (sandFlyKey in keymap.sandFlyKeys) {
+      for (karsaKey in keymap.karsaKeys) {
         val seen = mutableMapOf<KeyCombo, String>()
-        for ((key, combo) in defaults(keymap, sandFlyKey)) {
+        for ((key, combo) in defaults(keymap, karsaKey)) {
           val other = seen.put(combo, key)
-          assertEquals("$keymap with $sandFlyKey: $key and $other share $combo", null, other)
-          val shared = combo.modifiers and sandFlyKey.modifiers
+          assertEquals("$keymap with $karsaKey: $key and $other share $combo", null, other)
+          val shared = combo.modifiers and karsaKey.modifiers
           if (combo.isTriggerModifierUsed) {
-            assertEquals("$keymap with $sandFlyKey: $key", 0, shared)
+            assertEquals("$keymap with $karsaKey: $key", 0, shared)
           } else {
-            assertTrue("$keymap with $sandFlyKey: $key", shared != sandFlyKey.modifiers)
+            assertTrue("$keymap with $karsaKey: $key", shared != karsaKey.modifiers)
           }
         }
       }
@@ -214,37 +214,37 @@ class KeymapTest {
   }
 
   @Test
-  fun browseModeTogglesWithTheSandFlyKeyTwiceOnlyWhereAssigned() {
+  fun browseModeTogglesWithTheKarsaKeyTwiceOnlyWhereAssigned() {
     val key = context.getString(R.string.keycombo_shortcut_other_toggle_browse_mode_extra)
-    assertTrue(NewKeyComboModel(context, Keymap.SANDFLY).getKeyComboForKey(key).isSandFlyKeyPressedTwice)
+    assertTrue(NewKeyComboModel(context, Keymap.KARSA).getKeyComboForKey(key).isKarsaKeyPressedTwice)
     assertEquals(
       KeyCombo(0, 0, KeyEvent.KEYCODE_SPACE, true),
       NewKeyComboModel(context, Keymap.NVDA).getKeyComboForKey(key),
     )
-    assertFalse(NewKeyComboModel(context, Keymap.VOICEOVER).getKeyComboForKey(key).isSandFlyKeyPressedTwice)
+    assertFalse(NewKeyComboModel(context, Keymap.VOICEOVER).getKeyComboForKey(key).isKarsaKeyPressedTwice)
   }
 
   @Test
-  fun bothOldBrowseModeShortcutsBecomeTheSandFlyKeyTwice() {
-    val persister = KeyComboPersister(context, Keymap.SANDFLY.persisterPrefix)
+  fun bothOldBrowseModeShortcutsBecomeTheKarsaKeyTwice() {
+    val persister = KeyComboPersister(context, Keymap.KARSA.persisterPrefix)
     val oldKey = context.getString(R.string.keycombo_shortcut_other_toggle_browse_mode)
     val key = context.getString(R.string.keycombo_shortcut_other_toggle_browse_mode_extra)
-    persister.saveKeyCombo(oldKey, KeyCombo.sandFlyKeyPressedTwice())
+    persister.saveKeyCombo(oldKey, KeyCombo.karsaKeyPressedTwice())
     persister.saveKeyCombo(key, KeyCombo(0, 0, KeyEvent.KEYCODE_Q, true))
-    assertTrue(NewKeyComboModel(context, Keymap.SANDFLY).getKeyComboForKey(key).isSandFlyKeyPressedTwice)
+    assertTrue(NewKeyComboModel(context, Keymap.KARSA).getKeyComboForKey(key).isKarsaKeyPressedTwice)
     assertFalse(persister.contains(oldKey))
   }
 
   @Test
   fun aChangedBrowseModeShortcutStays() {
-    val persister = KeyComboPersister(context, Keymap.SANDFLY.persisterPrefix)
+    val persister = KeyComboPersister(context, Keymap.KARSA.persisterPrefix)
     val oldKey = context.getString(R.string.keycombo_shortcut_other_toggle_browse_mode)
     val key = context.getString(R.string.keycombo_shortcut_other_toggle_browse_mode_extra)
-    persister.saveKeyCombo(oldKey, KeyCombo.sandFlyKeyPressedTwice())
+    persister.saveKeyCombo(oldKey, KeyCombo.karsaKeyPressedTwice())
     persister.saveKeyCombo(key, KeyCombo(0, 0, KeyEvent.KEYCODE_B, true))
     assertEquals(
       KeyCombo(0, 0, KeyEvent.KEYCODE_B, true),
-      NewKeyComboModel(context, Keymap.SANDFLY).getKeyComboForKey(key),
+      NewKeyComboModel(context, Keymap.KARSA).getKeyComboForKey(key),
     )
   }
 
@@ -253,19 +253,19 @@ class KeymapTest {
     val numLockOff = KeyEvent(0, 0, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_NUMPAD_0, 0, 0)
     val numLockOn =
       KeyEvent(0, 0, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_NUMPAD_0, 0, KeyEvent.META_NUM_LOCK_ON)
-    assertTrue(SandFlyKey.NUMPAD_INSERT.isKey(numLockOff))
-    assertFalse(SandFlyKey.NUMPAD_INSERT.isKey(numLockOn))
-    assertFalse(SandFlyKey.META.isKey(numLockOff))
+    assertTrue(KarsaKey.NUMPAD_INSERT.isKey(numLockOff))
+    assertFalse(KarsaKey.NUMPAD_INSERT.isKey(numLockOn))
+    assertFalse(KarsaKey.META.isKey(numLockOff))
   }
 
   @Test
   fun keyboardOnlyCommandsKeepShortcutsUnderTheirActions() {
     val urlKey = context.getString(R.string.keycombo_shortcut_other_read_current_url)
     val oldKey = Commands.shortcutKey(Commands.KEYBOARD_PREFIX + urlKey)
-    val persister = KeyComboPersister(context, Keymap.SANDFLY.persisterPrefix)
+    val persister = KeyComboPersister(context, Keymap.KARSA.persisterPrefix)
     val shortcut = KeyCombo(KeyEvent.META_SHIFT_ON, 0, KeyEvent.KEYCODE_U, true)
     persister.saveKeyCombo(oldKey, shortcut)
-    val model = NewKeyComboModel(context, Keymap.SANDFLY)
+    val model = NewKeyComboModel(context, Keymap.KARSA)
     assertEquals(shortcut, model.getKeyComboForKey(urlKey))
     assertFalse(persister.contains(oldKey))
     val command = Commands.find(context, Commands.KEYBOARD_PREFIX + urlKey)!!
@@ -305,8 +305,8 @@ class KeymapTest {
   }
 
   @Test
-  fun showDesktopWithMetaAsSandFlyKeyIsSandFlyKeyPlusD() {
-    choose(Keymap.NVDA, SandFlyKey.META)
+  fun showDesktopWithMetaAsKarsaKeyIsKarsaKeyPlusD() {
+    choose(Keymap.NVDA, KarsaKey.META)
     assertEquals(
       KeyCombo(0, 0, KeyEvent.KEYCODE_D, true),
       NewKeyComboModel(context, Keymap.NVDA)
@@ -316,12 +316,12 @@ class KeymapTest {
 
   @Test
   fun computerKeymapsPassKeysToTheApp() {
-    fun sandFly(modifiers: Int, keyCode: Int) = KeyCombo(modifiers, 0, keyCode, true)
+    fun karsa(modifiers: Int, keyCode: Int) = KeyCombo(modifiers, 0, keyCode, true)
     val keys =
       mapOf(
-        Keymap.NVDA to (sandFly(0, KeyEvent.KEYCODE_F2) to sandFly(KeyEvent.META_SHIFT_ON, KeyEvent.KEYCODE_SPACE)),
-        Keymap.JAWS to (sandFly(0, KeyEvent.KEYCODE_3) to sandFly(KeyEvent.META_SHIFT_ON, KeyEvent.KEYCODE_Z)),
-        Keymap.ORCA to (sandFly(0, KeyEvent.KEYCODE_DEL) to sandFly(KeyEvent.META_SHIFT_ON, KeyEvent.KEYCODE_A)),
+        Keymap.NVDA to (karsa(0, KeyEvent.KEYCODE_F2) to karsa(KeyEvent.META_SHIFT_ON, KeyEvent.KEYCODE_SPACE)),
+        Keymap.JAWS to (karsa(0, KeyEvent.KEYCODE_3) to karsa(KeyEvent.META_SHIFT_ON, KeyEvent.KEYCODE_Z)),
+        Keymap.ORCA to (karsa(0, KeyEvent.KEYCODE_DEL) to karsa(KeyEvent.META_SHIFT_ON, KeyEvent.KEYCODE_A)),
       )
     for ((keymap, expected) in keys) {
       val model = NewKeyComboModel(context, keymap)
@@ -352,12 +352,12 @@ class KeymapTest {
   fun keyboardInputTurnsOnAndOffInEveryKeymapWithEveryOfferedKey() {
     val key = context.getString(R.string.keycombo_shortcut_toggle_keyboard_input)
     for (keymap in Keymap.entries) {
-      for (sandFlyKey in keymap.sandFlyKeys) {
+      for (karsaKey in keymap.karsaKeys) {
         SharedPreferencesUtils.getSharedPreferences(context).edit().clear().commit()
-        choose(keymap, sandFlyKey)
+        choose(keymap, karsaKey)
         val combo = NewKeyComboModel(context, keymap).getKeyComboForKey(key)
-        assertTrue("$keymap with $sandFlyKey", combo.isTriggerModifierUsed)
-        assertTrue("$keymap with $sandFlyKey", combo.keyCode != 0)
+        assertTrue("$keymap with $karsaKey", combo.isTriggerModifierUsed)
+        assertTrue("$keymap with $karsaKey", combo.keyCode != 0)
       }
     }
     SharedPreferencesUtils.getSharedPreferences(context).edit().clear().commit()
@@ -406,7 +406,7 @@ class KeymapTest {
       key(R.string.keycombo_shortcut_navigate_previous_paragraph_extra),
     )
     // Other keymaps have no second paragraph keys.
-    for (keymap in listOf(Keymap.SANDFLY, Keymap.JAWS, Keymap.ORCA, Keymap.VOICEOVER)) {
+    for (keymap in listOf(Keymap.KARSA, Keymap.JAWS, Keymap.ORCA, Keymap.VOICEOVER)) {
       assertEquals(
         KeyCombo(),
         NewKeyComboModel(context, keymap)
@@ -494,10 +494,10 @@ class KeymapTest {
     val value = context.getString(R.string.shortcut_value_repeat_last_spoken_phrase)
     val oldKey = Commands.shortcutKey(value)
     val actionKey = context.getString(R.string.keycombo_shortcut_other_repeat_last_spoken_phrase)
-    val persister = KeyComboPersister(context, Keymap.SANDFLY.persisterPrefix)
+    val persister = KeyComboPersister(context, Keymap.KARSA.persisterPrefix)
     val shortcut = KeyCombo(KeyEvent.META_SHIFT_ON, 0, KeyEvent.KEYCODE_L, true)
     persister.saveKeyCombo(oldKey, shortcut)
-    val model = NewKeyComboModel(context, Keymap.SANDFLY)
+    val model = NewKeyComboModel(context, Keymap.KARSA)
     assertEquals(shortcut, model.getKeyComboForKey(actionKey))
     assertFalse(persister.contains(oldKey))
     val command = Commands.find(context, value)!!
@@ -518,7 +518,7 @@ class KeymapTest {
         context,
         "Mine",
         usesSequences = false,
-        SandFlyKey.META,
+        KarsaKey.META,
         mapOf(repeatOld to repeat, urlOld to url),
       )
     val model = NewKeyComboModel(context, custom)
@@ -536,7 +536,7 @@ class KeymapTest {
   }
 
   @Test
-  fun keyboardPhoneKeymapTakesKeysWithoutTheSandFlyKey() {
+  fun keyboardPhoneKeymapTakesKeysWithoutTheKarsaKey() {
     val phone = NewKeyComboModel(context, Keymap.KEYBOARD_PHONE)
     assertTrue(phone.plainKeys())
     assertTrue(phone.isEligibleKeyCombo(KeyCombo(0, 0, KeyEvent.KEYCODE_Y, false)))
@@ -548,14 +548,14 @@ class KeymapTest {
       KeyCombo(0, 0, KeyEvent.KEYCODE_ENTER, false),
       phone.getKeyComboForKey(context.getString(R.string.keycombo_shortcut_perform_click)),
     )
-    val sandFly = NewKeyComboModel(context, Keymap.SANDFLY)
-    assertFalse(sandFly.plainKeys())
-    assertFalse(sandFly.isEligibleKeyCombo(KeyCombo(0, 0, KeyEvent.KEYCODE_Y, false)))
+    val karsa = NewKeyComboModel(context, Keymap.KARSA)
+    assertFalse(karsa.plainKeys())
+    assertFalse(karsa.isEligibleKeyCombo(KeyCombo(0, 0, KeyEvent.KEYCODE_Y, false)))
   }
 
   @Test
   fun firstKeyboardPhoneSingleKeysGiveWayToPresses() {
-    choose(Keymap.KEYBOARD_PHONE, SandFlyKey.SYM)
+    choose(Keymap.KEYBOARD_PHONE, KarsaKey.SYM)
     val prefix = Keymap.KEYBOARD_PHONE.persisterPrefix
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
     prefs.edit().putInt(prefix + "_defaults_version", 5).commit()
@@ -597,23 +597,23 @@ class KeymapTest {
     assertFalse(KeyboardPhones.isKeyboardPhone("Xelex", "X10"))
     assertFalse(KeyboardPhones.isKeyboardPhone("Google", "Pixel 9"))
     // Keys typing doesn't need come first, so that Sym stays the keyboard's.
-    assertEquals(SandFlyKey.RIGHT_SHIFT, KeyboardPhones.sandFlyKey("Zinwa", "Q25", hasSym = false))
-    assertEquals(SandFlyKey.RIGHT_SHIFT, KeyboardPhones.sandFlyKey("Xelex", "Q25", hasSym = false))
+    assertEquals(KarsaKey.RIGHT_SHIFT, KeyboardPhones.karsaKey("Zinwa", "Q25", hasSym = false))
+    assertEquals(KarsaKey.RIGHT_SHIFT, KeyboardPhones.karsaKey("Xelex", "Q25", hasSym = false))
     assertEquals(
-      SandFlyKey.RIGHT_SHIFT,
-      KeyboardPhones.sandFlyKey("Unihertz", "Titan 2 Elite", hasSym = true, fnIsCtrl = true),
+      KarsaKey.RIGHT_SHIFT,
+      KeyboardPhones.karsaKey("Unihertz", "Titan 2 Elite", hasSym = true, fnIsCtrl = true),
     )
     assertEquals(
-      SandFlyKey.CTRL,
-      KeyboardPhones.sandFlyKey("Unihertz", "Titan 2", hasSym = true, fnIsCtrl = true),
+      KarsaKey.CTRL,
+      KeyboardPhones.karsaKey("Unihertz", "Titan 2", hasSym = true, fnIsCtrl = true),
     )
-    assertEquals(SandFlyKey.SYM, KeyboardPhones.sandFlyKey("Unihertz", "Titan 2", hasSym = true))
+    assertEquals(KarsaKey.SYM, KeyboardPhones.karsaKey("Unihertz", "Titan 2", hasSym = true))
     assertEquals(
-      SandFlyKey.RIGHT_SHIFT,
-      KeyboardPhones.sandFlyKey("BlackBerry", "BBF100-1", hasSym = true, hasRightShift = true),
+      KarsaKey.RIGHT_SHIFT,
+      KeyboardPhones.karsaKey("BlackBerry", "BBF100-1", hasSym = true, hasRightShift = true),
     )
-    assertEquals(SandFlyKey.SYM, KeyboardPhones.sandFlyKey("BlackBerry", "BBF100-1", hasSym = true))
-    assertEquals(SandFlyKey.ALT, KeyboardPhones.sandFlyKey("Unihertz", "Titan", hasSym = false))
+    assertEquals(KarsaKey.SYM, KeyboardPhones.karsaKey("BlackBerry", "BBF100-1", hasSym = true))
+    assertEquals(KarsaKey.ALT, KeyboardPhones.karsaKey("Unihertz", "Titan", hasSym = false))
   }
 
   @Test
@@ -638,22 +638,22 @@ class KeymapTest {
   }
 
   @Test
-  fun keyboardPhoneKeymapsSpellThePasswordFieldWithSandFlyKeyY() {
+  fun keyboardPhoneKeymapsSpellThePasswordFieldWithKarsaKeyY() {
     val key = Commands.shortcutKey(context.getString(R.string.shortcut_value_spell_password_field))
     for (keymap in listOf(Keymap.KEYBOARD_PHONE, Keymap.KEYBOARD_PHONE_SINGLE_KEYS)) {
-      for (sandFlyKey in keymap.sandFlyKeys) {
+      for (karsaKey in keymap.karsaKeys) {
         assertEquals(
-          "$keymap with $sandFlyKey",
+          "$keymap with $karsaKey",
           KeyCombo(0, 0, KeyEvent.KEYCODE_Y, true),
-          defaults(keymap, sandFlyKey)[key],
+          defaults(keymap, karsaKey)[key],
         )
       }
     }
     // Other keymaps have no default.
-    assertEquals(null, defaults(Keymap.SANDFLY, Keymap.SANDFLY.nativeKey)[key])
+    assertEquals(null, defaults(Keymap.KARSA, Keymap.KARSA.nativeKey)[key])
   }
 
-  /** The keyboard help key of each computer screen reader keymap, with its SandFly key. */
+  /** The keyboard help key of each computer screen reader keymap, with its Karsa key. */
   private val helpKeys =
     mapOf(
       Keymap.VOICEOVER to KeyEvent.KEYCODE_K,

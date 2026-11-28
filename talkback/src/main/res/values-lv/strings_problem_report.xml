@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">Atveidošanas darbības</string>
     <string name="title_pref_problem_report_email">E-pasts atbildēm</string>
     <string name="title_pref_problem_report_device">Iekļaut ierīces informāciju</string>
-    <string name="title_pref_problem_report_log">Iekļaut SandFly žurnālu</string>
+    <string name="title_pref_problem_report_log">Iekļaut Karsa žurnālu</string>
     <string name="summary_pref_problem_report_log">Var saturēt tekstu no ekrāna</string>
     <string name="title_pref_problem_report_send">Sūtīt</string>
     <string name="summary_pref_problem_report_sending">Nosūtīšana</string>

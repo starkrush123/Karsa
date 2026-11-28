@@ -39,7 +39,7 @@ object AccessibilityShortcutActions {
   private fun valueOf(component: ComponentName): String = PREFIX + component.flattenToString()
 
   /**
-   * Returns the features with an accessibility shortcut, other than SandFly, by name. Accessibility
+   * Returns the features with an accessibility shortcut, other than Karsa, by name. Accessibility
    * services are left out where this build can't use Shizuku, which runs their shortcuts.
    */
   @JvmStatic

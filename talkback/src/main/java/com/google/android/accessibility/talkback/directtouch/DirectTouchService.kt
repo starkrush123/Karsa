@@ -25,11 +25,11 @@ import android.os.IBinder
 import android.os.Looper
 import com.google.android.accessibility.utils.DeprecatedApiNames
 import fyi.quin.backtalk.directtouch.IDirectTouch as LegacyDirectTouch
-import io.github.aaron_gh.sandfly.directtouch.IDirectTouch
+import io.github.starkrush123.karsa.directtouch.IDirectTouch
 
 /**
  * Takes direct touch requests from apps that bind to it, for the app making each call, which
- * Android names. A request counts only while direct touch is on for the app in SandFly's settings.
+ * Android names. A request counts only while direct touch is on for the app in Karsa's settings.
  */
 class DirectTouchService : Service() {
   private val mainHandler = Handler(Looper.getMainLooper())
@@ -118,7 +118,7 @@ class DirectTouchService : Service() {
     DeprecatedApiNames.warn(
       callingApps().firstOrNull(),
       "fyi.quin.backtalk.directtouch.IDirectTouch",
-      "io.github.aaron_gh.sandfly.directtouch.IDirectTouch",
+      "io.github.starkrush123.karsa.directtouch.IDirectTouch",
     )
   }
 
@@ -128,7 +128,7 @@ class DirectTouchService : Service() {
 
   companion object {
     /** The action that binds this service. */
-    const val ACTION_DIRECT_TOUCH = "io.github.aaron_gh.sandfly.action.DIRECT_TOUCH"
+    const val ACTION_DIRECT_TOUCH = "io.github.starkrush123.karsa.action.DIRECT_TOUCH"
     /** Deprecated; see DeprecatedApiNames. */
     const val LEGACY_ACTION_DIRECT_TOUCH = "fyi.quin.backtalk.action.DIRECT_TOUCH"
 

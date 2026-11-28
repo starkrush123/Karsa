@@ -260,7 +260,7 @@ class SettingsProfilesTest {
   }
 
   @Test
-  fun keyboardProfilesAreNotUsedInSandFly() {
+  fun keyboardProfilesAreNotUsedInKarsa() {
     profile("Braille", mapOf(rate to 50), SettingsProfileStore.Triggers(keyboards = setOf("com.example.braille/.Ime")))
     SettingsProfiles.setContext(context.packageName, keyboard = "com.example.braille/.Ime")
     SettingsProfiles.applyNow(context)
@@ -268,7 +268,7 @@ class SettingsProfilesTest {
   }
 
   @Test
-  fun profilesUsedAutomaticallyAreNotUsedInSandFly() {
+  fun profilesUsedAutomaticallyAreNotUsedInKarsa() {
     profile("Web", mapOf(rate to 20), SettingsProfileStore.Triggers(web = true))
     SettingsProfiles.setContext(context.packageName, web = true)
     SettingsProfiles.applyNow(context)
@@ -276,7 +276,7 @@ class SettingsProfilesTest {
   }
 
   @Test
-  fun sandFlyOverlaysKeepTheAppAndItsContext() {
+  fun karsaOverlaysKeepTheAppAndItsContext() {
     profile("Messaging", mapOf(rate to 80))
     profile("Web", mapOf(other to true), SettingsProfileStore.Triggers(web = true))
     SettingsProfiles.setContext(app, web = true)
@@ -372,7 +372,7 @@ class SettingsProfilesTest {
     File(directory, "abc-1.json").writeText(SettingsBackup.export(context))
     File(directory, "abc-2.json")
       .writeText(
-        """{"format": "sandfly-settings", "version": 1, "files": {"device": {"default":
+        """{"format": "karsa-settings", "version": 1, "files": {"device": {"default":
            {"rate": {"type": "int", "value": 2}}}}}"""
       )
 

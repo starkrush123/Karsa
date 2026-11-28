@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">مسئلہ دہرانے کے اقدامات</string>
     <string name="title_pref_problem_report_email">جوابات کے لیے ای میل</string>
     <string name="title_pref_problem_report_device">ڈیوائس کی معلومات شامل کریں</string>
-    <string name="title_pref_problem_report_log">SandFly لاگ شامل کریں</string>
+    <string name="title_pref_problem_report_log">Karsa لاگ شامل کریں</string>
     <string name="summary_pref_problem_report_log">اسکرین کا متن شامل ہو سکتا ہے</string>
     <string name="title_pref_problem_report_send">بھیجیں</string>
     <string name="summary_pref_problem_report_sending">بھیج رہا ہے</string>

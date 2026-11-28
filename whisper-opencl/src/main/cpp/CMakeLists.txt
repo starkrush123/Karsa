@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(sandfly_whisper_opencl C CXX)
+project(karsa_whisper_opencl C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(WHISPER_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../../../whisper/src/main/cpp/whisper.cpp)
@@ -35,18 +35,18 @@ set(GGML_OPENCL_USE_ADRENO_KERNELS ON CACHE BOOL "" FORCE)
 add_compile_options(-O3)
 add_subdirectory(${WHISPER_DIR}/ggml ggml)
 
-add_library(sandfly_whisper_opencl SHARED
+add_library(karsa_whisper_opencl SHARED
     ${WHISPER_DIR}/src/whisper.cpp
     ${WHISPER_DIR}/src/aneforge/whisper-aneforge.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../../../whisper/src/main/cpp/whisper_jni.cpp)
-target_include_directories(sandfly_whisper_opencl PRIVATE
+target_include_directories(karsa_whisper_opencl PRIVATE
     ${WHISPER_DIR}/include
     ${WHISPER_DIR}/src
     ${WHISPER_DIR}/ggml/include)
-target_compile_definitions(sandfly_whisper_opencl PRIVATE
+target_compile_definitions(karsa_whisper_opencl PRIVATE
     WHISPER_VERSION="1.9.5"
     WHISPER_JNI_CLASS=WhisperOpenClNative)
-target_compile_options(sandfly_whisper_opencl PRIVATE -O3 -fvisibility=hidden -ffunction-sections -fdata-sections)
-target_link_options(sandfly_whisper_opencl PRIVATE -Wl,--gc-sections -Wl,--exclude-libs,ALL)
+target_compile_options(karsa_whisper_opencl PRIVATE -O3 -fvisibility=hidden -ffunction-sections -fdata-sections)
+target_link_options(karsa_whisper_opencl PRIVATE -Wl,--gc-sections -Wl,--exclude-libs,ALL)
 find_library(LOG_LIB log)
-target_link_libraries(sandfly_whisper_opencl PRIVATE ggml ${LOG_LIB})
+target_link_libraries(karsa_whisper_opencl PRIVATE ggml ${LOG_LIB})

@@ -162,7 +162,7 @@
     <string name="script_builder_speech_find">نوشتار برای جایگزینی</string>
     <string name="script_builder_speech_replace_with">جایگزینی با</string>
     <string name="script_builder_speech_text">نوشتار</string>
-    <string name="script_builder_speech_text_help">‏{text} همان چیزی است که SandFly می‌گفت.</string>
+    <string name="script_builder_speech_text_help">‏{text} همان چیزی است که Karsa می‌گفت.</string>
     <string name="script_builder_when_app_leave">وقتی برنامه بسته می‌شود</string>
     <string name="script_builder_when_text_change">وقتی نوشتار تغییر می‌کند</string>
     <string name="script_builder_when_content_change">وقتی صفحه تغییر می‌کند</string>
@@ -182,7 +182,7 @@
     <string name="script_builder_time">زمان</string>
     <string name="script_builder_time_error">زمانی مانند 08:30 وارد کنید</string>
     <string name="script_builder_command_defaults">پیش‌فرض‌ها هنگام هم‌رسانی</string>
-    <string name="script_builder_command_menu">در منو SandFly</string>
+    <string name="script_builder_command_menu">در منو Karsa</string>
     <string name="script_builder_command_control">به‌عنوان کنترل خواندن</string>
     <string name="script_builder_command_gesture">اشاره</string>
     <string name="script_builder_command_keys">کلیدها</string>
@@ -219,7 +219,7 @@
         <item quantity="other">تا %1$d سطح</item>
     </plurals>
     <string name="script_builder_change_speech">تغییر دادن گفتار</string>
-    <string name="script_builder_change_speech_summary">برداشتن، جایگزینی یا تغییر ترتیب آنچه SandFly برای مورد می‌گوید</string>
+    <string name="script_builder_change_speech_summary">برداشتن، جایگزینی یا تغییر ترتیب آنچه Karsa برای مورد می‌گوید</string>
     <string name="script_builder_edits">ویرایش‌ها</string>
     <string name="script_builder_add_edit">افزودن ویرایش</string>
     <string name="script_builder_edit_remove">برداشتن نوشتار</string>
@@ -272,9 +272,9 @@
     <string name="script_builder_read_place">مورد %1$s درون آن</string>
     <string name="script_builder_read_text_before">متن پیش از آن</string>
     <string name="script_builder_read_above">اگر خالی است، از مورد بالایی استفاده شود</string>
-    <string name="script_ai_build">ساخت اسکریپت با SandFly Pro</string>
-    <string name="script_ai_change">تغییر با SandFly Pro</string>
-    <string name="script_ai_review">نوشته‌شده توسط SandFly Pro</string>
+    <string name="script_ai_build">ساخت اسکریپت با Karsa Pro</string>
+    <string name="script_ai_change">تغییر با Karsa Pro</string>
+    <string name="script_ai_review">نوشته‌شده توسط Karsa Pro</string>
     <string name="script_ai_held">تا پذیرفتن مجاز نیست: %1$s</string>
     <string name="script_ai_accept">پذیرفتن</string>
     <string name="script_ai_ask_changes">درخواست تغییرات</string>

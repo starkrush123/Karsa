@@ -22,7 +22,7 @@ import android.os.Bundle
 import android.os.Parcelable
 
 /**
- * What SandFly reads from a notification: its app and texts, and the facts the filters look at.
+ * What Karsa reads from a notification: its app and texts, and the facts the filters look at.
  * Texts are plain strings, cut to [MAX_TEXT], since apps can post far more than anyone hears.
  */
 data class NotificationInfo(

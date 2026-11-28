@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Prehliadať koniec riadka</string>
     <string name="keycombo_menu_review_click">Kliknúť na prehliadací kurzor</string>
     <string name="keycombo_menu_review_long_click">Dlho kliknúť na prehliadací kurzor</string>
-    <string name="keycombo_menu_review_move_to_focus">Presunúť prehliadací kurzor na zameranie SandFly</string>
-    <string name="keycombo_menu_focus_review_cursor">Presunúť zameranie SandFly na prehliadací kurzor</string>
+    <string name="keycombo_menu_review_move_to_focus">Presunúť prehliadací kurzor na zameranie Karsa</string>
+    <string name="keycombo_menu_focus_review_cursor">Presunúť zameranie Karsa na prehliadací kurzor</string>
     <string name="keycombo_menu_review_cursor_on">Zapnúť prehliadací kurzor</string>
     <string name="keycombo_menu_review_cursor_off">Vypnúť prehliadací kurzor</string>
     <string name="keycombo_menu_recognize_screen_text">Rozpoznať text na obrazovke</string>
@@ -46,7 +46,7 @@
     <string name="object_navigation_no_next">Žiadny ďalší objekt</string>
     <string name="object_navigation_no_previous">Žiadny predchádzajúci objekt</string>
     <string name="no_focusable_item">Žiadna zamerateľná položka</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">Odovzdávať tejto aplikácii klávesy bez klávesu SandFly</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Odovzdávať tejto aplikácii klávesy bez klávesu Karsa</string>
     <string name="pass_keys_to_app_on">Klávesy sa odovzdávajú aplikácii %1$s</string>
     <string name="pass_keys_to_app_off">Klávesy sa neodovzdávajú aplikácii %1$s</string>
     <plurals name="object_navigation_group">
@@ -55,7 +55,7 @@
         <item quantity="many">Skupina, %d položky</item>
         <item quantity="other">Skupina, %d položiek</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">Zapnúť alebo vypnúť ovládanie klávesnice SandFly</string>
-    <string name="keyboard_input_off">Ovládanie klávesnice SandFly je vypnuté</string>
-    <string name="keyboard_input_on">Ovládanie klávesnice SandFly je zapnuté</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Zapnúť alebo vypnúť ovládanie klávesnice Karsa</string>
+    <string name="keyboard_input_off">Ovládanie klávesnice Karsa je vypnuté</string>
+    <string name="keyboard_input_on">Ovládanie klávesnice Karsa je zapnuté</string>
 </resources>

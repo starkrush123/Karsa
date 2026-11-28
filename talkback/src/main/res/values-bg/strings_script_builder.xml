@@ -162,7 +162,7 @@
     <string name="script_builder_speech_find">Текст за замяна</string>
     <string name="script_builder_speech_replace_with">Замяна с</string>
     <string name="script_builder_speech_text">Текст</string>
-    <string name="script_builder_speech_text_help">{text} е това, което SandFly би изговорил.</string>
+    <string name="script_builder_speech_text_help">{text} е това, което Karsa би изговорил.</string>
     <string name="script_builder_when_app_leave">Когато приложението се затвори</string>
     <string name="script_builder_when_text_change">Когато текстът се промени</string>
     <string name="script_builder_when_content_change">Когато екранът се промени</string>
@@ -182,7 +182,7 @@
     <string name="script_builder_time">Час</string>
     <string name="script_builder_time_error">Въведете час, например 08:30</string>
     <string name="script_builder_command_defaults">Стойности по подразбиране при споделяне</string>
-    <string name="script_builder_command_menu">В менюто на SandFly</string>
+    <string name="script_builder_command_menu">В менюто на Karsa</string>
     <string name="script_builder_command_control">Като контрола за четене</string>
     <string name="script_builder_command_gesture">Жест</string>
     <string name="script_builder_command_keys">Клавиши</string>
@@ -219,7 +219,7 @@
         <item quantity="other">До %1$d нива</item>
     </plurals>
     <string name="script_builder_change_speech">Промяна на говора</string>
-    <string name="script_builder_change_speech_summary">Премахване, замяна или пренареждане на това, което SandFly казва за елемента</string>
+    <string name="script_builder_change_speech_summary">Премахване, замяна или пренареждане на това, което Karsa казва за елемента</string>
     <string name="script_builder_edits">Редакции</string>
     <string name="script_builder_add_edit">Добавяне на редакция</string>
     <string name="script_builder_edit_remove">Премахване на текст</string>
@@ -272,9 +272,9 @@
     <string name="script_builder_read_place">Елемент %1$s в него</string>
     <string name="script_builder_read_text_before">Текст преди него</string>
     <string name="script_builder_read_above">Ако е празно, да се използва елементът отгоре</string>
-    <string name="script_ai_build">Създаване на скрипт със SandFly Pro</string>
-    <string name="script_ai_change">Промяна със SandFly Pro</string>
-    <string name="script_ai_review">Написано от SandFly Pro</string>
+    <string name="script_ai_build">Създаване на скрипт със Karsa Pro</string>
+    <string name="script_ai_change">Промяна със Karsa Pro</string>
+    <string name="script_ai_review">Написано от Karsa Pro</string>
     <string name="script_ai_held">Не е разрешено до приемане: %1$s</string>
     <string name="script_ai_accept">Приемане</string>
     <string name="script_ai_ask_changes">Заявка за промени</string>

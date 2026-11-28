@@ -107,7 +107,7 @@ class ScriptManager(
   }
   private var layer: ScriptInput.Keys? = null
   /**
-   * The keys without the SandFly modifier that a script last took, and the command their key
+   * The keys without the Karsa modifier that a script last took, and the command their key
    * repeats run, if any.
    */
   private var takenPlainKeys: Pair<ScriptInput.Keys, BoundCommand?>? = null
@@ -286,7 +286,7 @@ class ScriptManager(
   }
 
   /**
-   * Runs a command for keys pressed without the SandFly modifier, and returns whether to take the
+   * Runs a command for keys pressed without the Karsa modifier, and returns whether to take the
    * keys from the app. The app gets them if the command returns false before it waits for anything,
    * within [KEY_WAIT_MS]. A key event can't be given back once taken, so the key filter waits.
    */
@@ -718,7 +718,7 @@ class ScriptManager(
 
 /**
  * Runs the script thread's work so that an exception in it, such as from a node an app filled
- * with values SandFly doesn't expect, is logged instead of stopping the screen reader. Lua errors
+ * with values Karsa doesn't expect, is logged instead of stopping the screen reader. Lua errors
  * are already handled where scripts are called.
  */
 private class GuardedHandler(looper: Looper) : Handler(looper) {

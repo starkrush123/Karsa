@@ -84,7 +84,7 @@ public class KeyboardUtils {
 
   /**
    * Gets the id of the input method {@code component}, among the enabled ones if {@code
-   * enabledOnly}, or empty if there is none. A package can have several input methods, as SandFly
+   * enabledOnly}, or empty if there is none. A package can have several input methods, as Karsa
    * has the braille and the handwriting keyboard, so look one up by its component.
    */
   public static String getImeId(Context context, ComponentName component, boolean enabledOnly) {

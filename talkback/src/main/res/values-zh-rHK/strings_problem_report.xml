@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">重現步驟</string>
     <string name="title_pref_problem_report_email">接收回覆的電子郵件</string>
     <string name="title_pref_problem_report_device">包含設備資訊</string>
-    <string name="title_pref_problem_report_log">包含 SandFly 記錄</string>
+    <string name="title_pref_problem_report_log">包含 Karsa 記錄</string>
     <string name="summary_pref_problem_report_log">可能包含螢幕上的文字</string>
     <string name="title_pref_problem_report_send">傳送</string>
     <string name="summary_pref_problem_report_sending">正在傳送</string>

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_gesture_layout">Aspectul gesturilor</string>
-    <string name="gesture_layout_sandfly">Gesturi SandFly</string>
+    <string name="gesture_layout_karsa">Gesturi Karsa</string>
     <string name="gesture_layout_voiceover">Gesturi VoiceOver</string>
     <string name="gesture_layout_dialog_title">Alege gesturile</string>
-    <string name="title_pref_handle_two_finger_swipes">Gestionează glisările cu două degete în SandFly</string>
+    <string name="title_pref_handle_two_finger_swipes">Gestionează glisările cu două degete în Karsa</string>
     <string name="title_pref_shortcut_4finger_1tap_top">Atinge cu patru degete în jumătatea de sus</string>
     <string name="title_pref_shortcut_4finger_1tap_bottom">Atinge cu patru degete în jumătatea de jos</string>
     <string name="shortcut_speak_position">Rostește poziția</string>

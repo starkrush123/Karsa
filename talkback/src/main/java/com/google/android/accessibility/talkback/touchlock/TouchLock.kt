@@ -36,7 +36,7 @@ import java.util.concurrent.atomic.AtomicInteger
  * lock screen, or while the proximity sensor is covered), and for up to [MAX_SCRIPT_MS] by a script.
  * Pressing both volume keys together always unlocks it.
  *
- * Only SandFly's own gesture detection, from Android 13, sees touches before apps, so the lock
+ * Only Karsa's own gesture detection, from Android 13, sees touches before apps, so the lock
  * exists only where it is registered.
  */
 object TouchLock {
@@ -45,7 +45,7 @@ object TouchLock {
   /** The longest a script locks touch. */
   const val MAX_SCRIPT_MS = 10_000L
 
-  /** What SandFly does when a touch goes down while touch is locked. */
+  /** What Karsa does when a touch goes down while touch is locked. */
   enum class LockedTouchFeedback {
     NONE,
     SOUND,
@@ -66,7 +66,7 @@ object TouchLock {
 
   /** What touch lock needs from the service. */
   interface Host {
-    /** Whether SandFly's own gesture detection is registered, so touches come to SandFly first. */
+    /** Whether Karsa's own gesture detection is registered, so touches come to Karsa first. */
     fun isAvailable(): Boolean
 
     fun speak(text: CharSequence)
@@ -138,7 +138,7 @@ object TouchLock {
     swallowUps.clear()
     volumeUpHeld = false
     volumeDownHeld = false
-    update("SandFly stopped")
+    update("Karsa stopped")
     host = null
     context = null
     prefs = null
@@ -150,7 +150,7 @@ object TouchLock {
   @JvmStatic
   fun isLocked(): Boolean = byUser || byLockScreen || byProximity || scriptLock() != null
 
-  /** Whether touch can lock: only where SandFly's own gesture detection sees touches first. */
+  /** Whether touch can lock: only where Karsa's own gesture detection sees touches first. */
   private fun canLock(): Boolean = host?.isAvailable() == true
 
   /** A touch went down while touch is locked: gives the feedback chosen for it. */

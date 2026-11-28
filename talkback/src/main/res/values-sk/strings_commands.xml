@@ -21,14 +21,14 @@
     <string name="command_replace_gesture"><xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g> spúšťa príkaz <xliff:g id="old_command" example="Read from top">%2$s</xliff:g>. Použiť ho namiesto toho pre príkaz <xliff:g id="new_command" example="Describe image">%3$s</xliff:g>?</string>
     <string name="commands_category_activation">Aktivácia</string>
     <string name="commands_category_media">Médiá a hlasitosť</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">Posúvanie</string>
     <string name="commands_category_speech">Reč</string>
     <string name="commands_category_tables">Tabuľky</string>
     <string name="commands_category_web">Web</string>
     <string name="item_list_current">Aktuálne</string>
     <string name="item_list_not_in_reading_controls">Mimo ovládania čítania</string>
-    <string name="item_list_not_in_sandfly_menu">Mimo ponuky SandFly</string>
+    <string name="item_list_not_in_karsa_menu">Mimo ponuky Karsa</string>
     <string name="item_list_options">Možnosti</string>
     <string name="sounds_category_sounds">Zvuky</string>
     <string name="sounds_category_vibration">Vibrovanie</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm">Odstrániť <xliff:g id="name" example="AI">%1$s</xliff:g> a všetko v nej?</string>
     <string name="menu_moved">Presunuté do <xliff:g id="place" example="AI">%1$s</xliff:g></string>
     <string name="menu_reset">Obnoviť predvolené</string>
-    <string name="menu_reset_confirm">Obnoviť predvolené položky a poradie ponuky SandFly?</string>
+    <string name="menu_reset_confirm">Obnoviť predvolené položky a poradie ponuky Karsa?</string>
     <string name="menu_assign">Gestá a klávesová skratka</string>
     <string name="shortcut_app_gestures_for_app">Gestá pre túto aplikáciu</string>
     <string name="title_pref_shizuku_root_screen">Shizuku a root</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">Urobte gesto.</string>
     <string name="command_gesture_not_assignable">Nie je možné priradiť <xliff:g id="gesture" example="Pinch">%1$s</xliff:g></string>
     <string name="command_run">Spustiť príkaz</string>
-    <string name="command_add_to_sandfly_menu">Pridať do ponuky SandFly</string>
-    <string name="command_remove_from_sandfly_menu">Odstrániť z ponuky SandFly</string>
-    <string name="command_added_to_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> pridané do ponuky SandFly</string>
-    <string name="command_removed_from_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> odstránené z ponuky SandFly</string>
+    <string name="command_add_to_karsa_menu">Pridať do ponuky Karsa</string>
+    <string name="command_remove_from_karsa_menu">Odstrániť z ponuky Karsa</string>
+    <string name="command_added_to_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> pridané do ponuky Karsa</string>
+    <string name="command_removed_from_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> odstránené z ponuky Karsa</string>
     <string name="commands_search_hint">Hľadať príkazy</string>
     <plurals name="commands_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> príkaz</item>

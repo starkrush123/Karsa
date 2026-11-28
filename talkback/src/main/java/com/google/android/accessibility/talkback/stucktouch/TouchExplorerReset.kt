@@ -28,7 +28,7 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils
  * When the screen turns off during a touch, Android cancels the touch with an event that its
  * accessibility input filter passes on without giving it to the touch explorer. The touch explorer
  * keeps those fingers as down, and from then on every touch ends in touch exploration instead of
- * the clear state: SandFly gets no motion events, so no gesture, double tap or edge swipe is
+ * the clear state: Karsa gets no motion events, so no gesture, double tap or edge swipe is
  * detected, and only exploring works. Only a new touch explorer clears it.
  *
  * Turning explore by touch off removes the touch explorer, and turning it on makes a new one.

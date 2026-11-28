@@ -27,7 +27,7 @@ import com.google.android.accessibility.utils.ValueSteps
 
 /**
  * The commands of the AI actions reading control: Describe screen, Describe image, their spoken and
- * question versions, Share image of focused item and Share screenshot, and SandFly Pro's AI agent
+ * question versions, Share image of focused item and Share screenshot, and Karsa Pro's AI agent
  * command in builds that include it. The user chooses which of them the reading control offers.
  */
 object AiActions {

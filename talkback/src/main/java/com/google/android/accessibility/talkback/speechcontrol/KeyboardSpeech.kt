@@ -24,11 +24,11 @@ import android.provider.Settings
  * The current keyboard's speech through [SpeechControl]. The keyboard the user typed with already
  * sees everything they type, so it speaks without being allowed in Let other apps speak, and like
  * keyboard echo: without the rate limit or sound, while the device is locked, and interrupting
- * SandFly's own speech. A keyboard that says what is typed with it can also turn off SandFly's
+ * Karsa's own speech. A keyboard that says what is typed with it can also turn off Karsa's
  * echo of its typing, so it isn't said twice.
  *
  * Only the app that is the current keyboard can do either. Once the user switches keyboards, the
- * old one speaks as any other app and SandFly echoes typing again.
+ * old one speaks as any other app and Karsa echoes typing again.
  */
 object KeyboardSpeech {
   /** The keyboard that says what is typed with it, by package. */
@@ -54,7 +54,7 @@ object KeyboardSpeech {
     return true
   }
 
-  /** Whether the current keyboard says what is typed with it, so SandFly doesn't echo it. */
+  /** Whether the current keyboard says what is typed with it, so Karsa doesn't echo it. */
   @JvmStatic
   fun isTypingSpoken(context: Context): Boolean {
     val keyboard = typingSpokenBy ?: return false

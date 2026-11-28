@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_gesture_layout">Struktura e gjesteve</string>
-    <string name="gesture_layout_sandfly">Gjestet e SandFly</string>
+    <string name="gesture_layout_karsa">Gjestet e Karsa</string>
     <string name="gesture_layout_voiceover">Gjestet e VoiceOver</string>
     <string name="gesture_layout_dialog_title">Zgjidh gjestet</string>
-    <string name="title_pref_handle_two_finger_swipes">Trajto rrëshqitjet me 2 gishta në SandFly</string>
+    <string name="title_pref_handle_two_finger_swipes">Trajto rrëshqitjet me 2 gishta në Karsa</string>
     <string name="title_pref_shortcut_4finger_1tap_top">Trokit me 4 gishta në gjysmën e sipërme</string>
     <string name="title_pref_shortcut_4finger_1tap_bottom">Trokit me 4 gishta në gjysmën e poshtme</string>
     <string name="shortcut_speak_position">Thuaj pozicionin</string>

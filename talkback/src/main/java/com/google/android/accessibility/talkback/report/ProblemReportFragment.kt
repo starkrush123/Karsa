@@ -157,7 +157,7 @@ class ProblemReportFragment : TalkbackBaseFragment(R.xml.problem_report_preferen
         description = description.text.orEmpty(),
         steps = steps.text,
         email = email.text?.trim(),
-        version = "SandFly ${BuildConfig.SANDFLY_VERSION}, build ${BuildConfig.COMMIT_COUNT}",
+        version = "Karsa ${BuildConfig.KARSA_VERSION}, build ${BuildConfig.COMMIT_COUNT}",
         device = if (device.isChecked) deviceInformation() else emptyList(),
         log = null,
       )

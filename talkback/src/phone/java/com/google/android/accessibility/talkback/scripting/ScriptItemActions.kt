@@ -164,7 +164,7 @@ class ScriptItemActions(
    * with Back.
    */
   private fun runSteps(runtime: ScriptRuntime, action: RuleItemAction, node: AccessibilityNodeInfoCompat) {
-    // SandFly's Actions menu closes first; a long click under it would not reach the app.
+    // Karsa's Actions menu closes first; a long click under it would not reach the app.
     Thread.sleep(MENU_CLOSE_MS)
     action.steps.forEachIndexed { index, step ->
       val deadline = SystemClock.uptimeMillis() + STEP_WAIT_MS

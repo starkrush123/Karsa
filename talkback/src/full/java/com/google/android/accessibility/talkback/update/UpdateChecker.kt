@@ -33,7 +33,7 @@ import org.json.JSONObject
 
 /** A stable release or development build that is newer than the running one. */
 data class UpdateInfo(
-  /** The build number, which counts the commits since SandFly began numbering its builds. */
+  /** The build number, which counts the commits since Karsa began numbering its builds. */
   val build: Int,
   /** Where to download the APK. */
   val downloadUrl: String,
@@ -42,7 +42,7 @@ data class UpdateInfo(
    * of the commits that are newer than the running build, newest first.
    */
   val changes: List<String>,
-  /** True if the build is SandFly, which installs as a new app. */
+  /** True if the build is Karsa, which installs as a new app. */
   val move: Boolean = false,
   /** The GitHub API address of the APK, tried when [downloadUrl] fails. */
   val apiDownloadUrl: String? = null,
@@ -56,7 +56,7 @@ data class UpdateInfo(
  *
  * Stable releases are the latest release, and development builds the rolling "dev" pre-release.
  * Whichever has the higher build number is offered, so a development build is offered the next
- * stable release. Backtalk Aaron first checks SandFly's latest release, and offers it as a move
+ * stable release. Backtalk Aaron first checks Karsa's latest release, and offers it as a move
  * whenever there is one.
  *
  * CI writes the release notes as a line "build: <build number>". A development build's notes go on
@@ -81,7 +81,7 @@ object UpdateChecker {
   @VisibleForTesting const val PHONE_APK_NAME = "karsa.apk"
   /** The watch build, so that a watch never installs the phone app. */
   @VisibleForTesting const val WATCH_APK_NAME = "karsa-wear.apk"
-  /** SandFly's phone and watch builds, for the move from Backtalk Aaron. */
+  /** Karsa's phone and watch builds, for the move from Backtalk Aaron. */
   @VisibleForTesting const val MOVE_PHONE_APK_NAME = PHONE_APK_NAME
   @VisibleForTesting const val MOVE_WATCH_APK_NAME = WATCH_APK_NAME
   private const val SHORT_HASH_LENGTH = 7
@@ -108,7 +108,7 @@ object UpdateChecker {
     while (true) {
       val releases = urls.mapNotNull { fetchRelease(context, it) }
       if (releases.isEmpty()) {
-        throw IOException("GitHub has no SandFly release")
+        throw IOException("GitHub has no Karsa release")
       }
       try {
         return newest(releases, BuildConfig.COMMIT_COUNT, BuildConfig.COMMIT_HASH, apkName())
@@ -140,7 +140,7 @@ object UpdateChecker {
     }
 
   /**
-   * Returns SandFly's latest release, whatever its build number, since SandFly is always the way
+   * Returns Karsa's latest release, whatever its build number, since Karsa is always the way
    * forward. Returns null if there is none yet or it cannot be read, so Backtalk Aaron still gets
    * updates of its own.
    */
@@ -151,7 +151,7 @@ object UpdateChecker {
         parseMove(it, BuildConfig.COMMIT_HASH, moveApkName())
       }
     } catch (e: Exception) {
-      LogUtils.w(TAG, "Cannot check for SandFly: %s", e)
+      LogUtils.w(TAG, "Cannot check for Karsa: %s", e)
       null
     }
 
@@ -178,7 +178,7 @@ object UpdateChecker {
     }
   }
 
-  /** Parses a SandFly release as a move, which is offered whatever its build. */
+  /** Parses a Karsa release as a move, which is offered whatever its build. */
   @VisibleForTesting
   fun parseMove(
     json: String,
@@ -195,7 +195,7 @@ object UpdateChecker {
       (network?.openConnection(URL(url)) ?: URL(url).openConnection()) as HttpURLConnection
     connection.connectTimeout = TIMEOUT_MS
     connection.readTimeout = TIMEOUT_MS
-    connection.setRequestProperty("User-Agent", "SandFly/${versionName(context)}")
+    connection.setRequestProperty("User-Agent", "Karsa/${versionName(context)}")
     return connection
   }
 

@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> dokunun. Parmakları birlikte koyun ve kaydırmadan, hızlıca birlikte kaldırın.</string>
     <string name="gesture_trainer_how_taps_quick">Dokunuşları hızlı ve aynı noktada yapın: sonraki dokunuş bir öncekinden sonra en fazla <xliff:g id="gap">%1$d</xliff:g> ms içinde gelmelidir.</string>
     <string name="gesture_trainer_how_hold">Ekrana <xliff:g id="fingers">%1$s</xliff:g> birlikte dokunun ve parmakları kaydırmadan en az <xliff:g id="hold">%2$d</xliff:g> ms hareketsiz tutun.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Başka bir komut atanmamışsa bu hareket SandFly\'ı kapatır. Eğitmende hiçbir şey çalıştırmaz.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Başka bir komut atanmamışsa bu hareket Karsa\'ı kapatır. Eğitmende hiçbir şey çalıştırmaz.</string>
     <string name="gesture_trainer_how_taps_hold"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> dokunun ve son dokunuşta parmakları en az <xliff:g id="hold">%3$d</xliff:g> ms boyunca ekranda hareketsiz bırakın.</string>
     <string name="gesture_trainer_how_three_finger_hand">Başparmağı, işaret parmağını ve orta parmağı kullanın.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">İşaret ve orta parmağı yan yana koyun, başparmağı ve yüzük parmağını her iki yanda birkaç santimetre uzağa koyun. Ardından dört parmak ucunu tek bir noktada birleştirin.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Sallamalar hafif. Daha yüksek bir <xliff:g id="setting">%1$s</xliff:g> değeri daha hafif sallamaları algılar ve telefonu taşımayı da sallama olarak algılayabilir.</string>
     <string name="gesture_trainer_advice_two_stroke_time">İkinci kaydırma geç başlıyor. Daha uzun bir <xliff:g id="setting">%1$s</xliff:g> değeri ikinci kaydırmanın daha geç başlamasına izin verir; bu durumda tek bir kaydırma da çalışmadan önce daha uzun bekler.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> açık.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> kapalı: iki parmakla kaydırmalar uygulamayı kaydırır ve ileri geri kaydırma da çoğunlukla kaydırma yapar. Bu ayar açıkken iki parmakla kaydırmalar, kaydırma yerine SandFly komutlarını çalıştırır.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> kapalı: iki parmakla kaydırmalar uygulamayı kaydırır ve ileri geri kaydırma da çoğunlukla kaydırma yapar. Bu ayar açıkken iki parmakla kaydırmalar, kaydırma yerine Karsa komutlarını çalıştırır.</string>
     <string name="gesture_trainer_measure_first_stroke">ilk kaydırma <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">ikinci kaydırma <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">tüm hareket <xliff:g id="ms">%1$d</xliff:g> ms</string>

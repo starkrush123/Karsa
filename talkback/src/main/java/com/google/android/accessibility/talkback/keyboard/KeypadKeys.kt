@@ -313,8 +313,8 @@ class KeypadKeys(private val service: AccessibilityService) {
       GestureDescription.Builder()
         .addStroke(GestureDescription.StrokeDescription(path, 0, SWIPE_MS))
         .build()
-    // Where SandFly recognizes gestures itself, a plain dispatched swipe goes through its gesture
-    // detection, which takes it as a SandFly gesture, and touch lock drops it; as SandFly's own
+    // Where Karsa recognizes gestures itself, a plain dispatched swipe goes through its gesture
+    // detection, which takes it as a Karsa gesture, and touch lock drops it; as Karsa's own
     // touch it goes to the lock screen as it is.
     val sent =
       if (SyntheticTouches.isAvailable()) {
@@ -322,7 +322,7 @@ class KeypadKeys(private val service: AccessibilityService) {
       } else {
         service.dispatchGesture(gesture, null, null)
       }
-    LogUtils.e(TAG, "Lock screen swipe sent: %s, as SandFly's own touch: %s", sent, SyntheticTouches.isAvailable())
+    LogUtils.e(TAG, "Lock screen swipe sent: %s, as Karsa's own touch: %s", sent, SyntheticTouches.isAvailable())
     return sent
   }
 

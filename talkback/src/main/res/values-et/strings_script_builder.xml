@@ -162,7 +162,7 @@
     <string name="script_builder_speech_find">Asendatav tekst</string>
     <string name="script_builder_speech_replace_with">Asenda tekstiga</string>
     <string name="script_builder_speech_text">Tekst</string>
-    <string name="script_builder_speech_text_help">{text} on see, mida SandFly ütleks.</string>
+    <string name="script_builder_speech_text_help">{text} on see, mida Karsa ütleks.</string>
     <string name="script_builder_when_app_leave">Kui rakendus suletakse</string>
     <string name="script_builder_when_text_change">Kui tekst muutub</string>
     <string name="script_builder_when_content_change">Kui ekraanikuva muutub</string>
@@ -182,7 +182,7 @@
     <string name="script_builder_time">Kellaaeg</string>
     <string name="script_builder_time_error">Sisestage kellaaeg, nt 08:30</string>
     <string name="script_builder_command_defaults">Vaikeseaded jagamisel</string>
-    <string name="script_builder_command_menu">SandFlyi menüüs</string>
+    <string name="script_builder_command_menu">Karsai menüüs</string>
     <string name="script_builder_command_control">Lugemise juhtelemendina</string>
     <string name="script_builder_command_gesture">Liigutus</string>
     <string name="script_builder_command_keys">Klahvid</string>
@@ -219,7 +219,7 @@
         <item quantity="other">Kuni %1$d taset</item>
     </plurals>
     <string name="script_builder_change_speech">Muuda kõnet</string>
-    <string name="script_builder_change_speech_summary">Eemalda, asenda või järjesta ümber, mida SandFly üksuse kohta ütleb</string>
+    <string name="script_builder_change_speech_summary">Eemalda, asenda või järjesta ümber, mida Karsa üksuse kohta ütleb</string>
     <string name="script_builder_edits">Muudatused</string>
     <string name="script_builder_add_edit">Lisa muudatus</string>
     <string name="script_builder_edit_remove">Eemalda tekst</string>
@@ -272,9 +272,9 @@
     <string name="script_builder_read_place">Üksus %1$s selle sees</string>
     <string name="script_builder_read_text_before">Tekst enne seda</string>
     <string name="script_builder_read_above">Kui tühi, kasuta ülemist üksust</string>
-    <string name="script_ai_build">Koosta skript SandFly Pro abil</string>
-    <string name="script_ai_change">Muuda SandFly Pro abil</string>
-    <string name="script_ai_review">Kirjutas SandFly Pro</string>
+    <string name="script_ai_build">Koosta skript Karsa Pro abil</string>
+    <string name="script_ai_change">Muuda Karsa Pro abil</string>
+    <string name="script_ai_review">Kirjutas Karsa Pro</string>
     <string name="script_ai_held">Pole lubatud enne nõustumist: %1$s</string>
     <string name="script_ai_accept">Nõustu</string>
     <string name="script_ai_ask_changes">Küsi muudatusi</string>

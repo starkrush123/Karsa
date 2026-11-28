@@ -26,8 +26,8 @@ import android.content.SharedPreferences
  * keep that device after the call: on a Galaxy Z Fold, Telecom kept the earpiece after a WhatsApp
  * call. Speech then plays on the earpiece, and other audio on the
  * same output stops while it plays. Only the shell user can clear it, as it needs
- * MODIFY_AUDIO_ROUTING: SandFly does it through Shizuku, and the user with adb, which runs
- * [AccessibilityAudioOutput] from SandFly's APK.
+ * MODIFY_AUDIO_ROUTING: Karsa does it through Shizuku, and the user with adb, which runs
+ * [AccessibilityAudioOutput] from Karsa's APK.
  */
 object AccessibilityAudioReset {
   const val PREF_ENABLED = "pref_reset_accessibility_audio"
@@ -37,7 +37,7 @@ object AccessibilityAudioReset {
 
   /**
    * The adb command that resets the output once, which runs [AccessibilityAudioOutput] from the
-   * installed APK. The APK's path changes when SandFly is updated.
+   * installed APK. The APK's path changes when Karsa is updated.
    */
   fun command(context: Context): String =
     "adb shell CLASSPATH=${context.applicationInfo.sourceDir} app_process / " +

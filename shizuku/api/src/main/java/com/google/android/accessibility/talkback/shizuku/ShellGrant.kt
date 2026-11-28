@@ -19,8 +19,8 @@ package com.google.android.accessibility.talkback.shizuku
 /**
  * A permission that the shell service grants an app, which Android only gives through adb.
  *
- * The service gets a grant by its ordinal, and the SandFly add-on may run an older or newer service
- * than SandFly, so add new grants only at the end.
+ * The service gets a grant by its ordinal, and the Karsa add-on may run an older or newer service
+ * than Karsa, so add new grants only at the end.
  */
 enum class ShellGrant {
   DUMP,

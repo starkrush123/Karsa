@@ -169,8 +169,8 @@ public class KeyComboManager
     return KeyCombo.computeKeyComboCode(modifier, getConvertedKeyCode(keyEvent));
   }
 
-  /** Returns keyComboCode that represents [keyEvent], with the SandFly key while it's held. */
-  public long getKeyComboCodeWithSandFlyKey(KeyEvent keyEvent) {
+  /** Returns keyComboCode that represents [keyEvent], with the Karsa key while it's held. */
+  public long getKeyComboCodeWithKarsaKey(KeyEvent keyEvent) {
     return KeyCombo.computeKeyComboCode(modifiersOf(keyEvent), getConvertedKeyCode(keyEvent));
   }
 
@@ -209,15 +209,15 @@ public class KeyComboManager
   private final Set<Integer> keyComboPassThroughPressedKeys = new HashSet<>();
 
   /**
-   * Whether the user turned SandFly keyboard input off: every key goes to Android, except the keys
-   * of Turn SandFly keyboard input on or off. Not kept when SandFly restarts.
+   * Whether the user turned Karsa keyboard input off: every key goes to Android, except the keys
+   * of Turn Karsa keyboard input on or off. Not kept when Karsa restarts.
    */
   private boolean keyboardInputOff;
 
-  /** Keys whose key down went to Android while SandFly keyboard input was off. */
+  /** Keys whose key down went to Android while Karsa keyboard input was off. */
   private final Set<Integer> keysPassedWhileInputOff = new HashSet<>();
 
-  /** Keys whose key down turned SandFly keyboard input on or off while it was off. */
+  /** Keys whose key down turned Karsa keyboard input on or off while it was off. */
   private final Set<Integer> keysTakenWhileInputOff = new HashSet<>();
 
   /** Keyboard practice, which says each key pressed and its command instead of running it. */
@@ -272,8 +272,8 @@ public class KeyComboManager
   private TalkBackAnalytics analytics;
   private int hardwareKeyboardStatus = HARDKEYBOARDHIDDEN_UNDEFINED;
   private A11yAlertDialogWrapper updateModifierKeysDialog;
-  // Whether a SandFly key that Android doesn't treat as a modifier, such as Insert, is down.
-  private boolean sandFlyKeyHeld;
+  // Whether a Karsa key that Android doesn't treat as a modifier, such as Insert, is down.
+  private boolean karsaKeyHeld;
   private KeyComboPassThroughState keyComboPassThroughState = KeyComboPassThroughState.INACTIVE;
   private ScheduledExecutorService scheduler;
   private Future<Boolean> scheduleToOpenSearchApp;
@@ -291,12 +291,12 @@ public class KeyComboManager
   /** Keys of shortcuts while editing that ran, whose repeats and release are taken too. */
   private final Set<Integer> editingShortcutKeys = new HashSet<>();
 
-  /** Keys pressed while a chooser of the SandFly keyboard was open, released there too. */
+  /** Keys pressed while a chooser of the Karsa keyboard was open, released there too. */
   private final Set<Integer> keysPassedToChooser = new HashSet<>();
 
   /** Browse mode's fast search, which focuses items by their first letter or digit. */
   private @Nullable FastSearch fastSearch;
-  // Whether the user ran a SandFly command or touched the screen since a key last went to the app
+  // Whether the user ran a Karsa command or touched the screen since a key last went to the app
   // or a new screen opened. While not, and a text field has input focus, the keyboard phone keymaps'
   // single keys and Enter go to the text field.
   private boolean navigatedSinceTyping;
@@ -304,7 +304,7 @@ public class KeyComboManager
   // focus in a text field starts with typing, but the arrow keys go to the field only once the user
   // types.
   private boolean typedOnScreen;
-  // The text field that SandFly focus moved to and that the arrow keys move past until the user
+  // The text field that Karsa focus moved to and that the arrow keys move past until the user
   // activates it or types into it.
   private final TextFieldActivation textFieldActivation = new TextFieldActivation();
   // Modifier keys pressed alone, keys pressed twice and modifier keys held, in the keyboard phone
@@ -318,9 +318,9 @@ public class KeyComboManager
             }
 
             @Override
-            public @Nullable SandFlyKey heldSandFlyKey() {
-              @Nullable SandFlyKey sandFlyKey = getSandFlyKey();
-              return sandFlyKey != null && sandFlyKey.isHeldKey() ? sandFlyKey : null;
+            public @Nullable KarsaKey heldKarsaKey() {
+              @Nullable KarsaKey karsaKey = getKarsaKey();
+              return karsaKey != null && karsaKey.isHeldKey() ? karsaKey : null;
             }
 
             @Override
@@ -543,8 +543,8 @@ public class KeyComboManager
     if (keyComboMapper != null) {
       keyComboMapper.getScreenReview().resetKeys();
     }
-    // The up event of a held SandFly key may be lost the same way.
-    sandFlyKeyHeld = false;
+    // The up event of a held Karsa key may be lost the same way.
+    karsaKeyHeld = false;
     if (keypadKeys != null) {
       keypadKeys.reset();
     }
@@ -560,7 +560,7 @@ public class KeyComboManager
     textFieldActivation.reset();
     keysPassedWhileInputOff.clear();
     keysTakenWhileInputOff.clear();
-    // Keyboard practice ends, and a touch held lifts, when SandFly is suspended or stops.
+    // Keyboard practice ends, and a touch held lifts, when Karsa is suspended or stops.
     if (newState != SERVICE_STATE_ACTIVE) {
       keyPractice.reset();
       touchHold.reset();
@@ -586,13 +586,13 @@ public class KeyComboManager
   }
 
   private boolean handleKeyEvent(KeyEvent event, EventId eventId) {
-    trackSandFlyKey(event);
+    trackKarsaKey(event);
     if (event.getAction() == KeyEvent.ACTION_DOWN
         && event.getRepeatCount() == 0
         && !KeyEvent.isModifierKey(event.getKeyCode())) {
       textFieldActivation.onInput();
     }
-    // A key pressed while SandFly keyboard input was off is released where it was pressed, even
+    // A key pressed while Karsa keyboard input was off is released where it was pressed, even
     // after keyboard input is turned on again, so that the app doesn't see a key held forever.
     @Nullable Boolean whileInputOff = finishKeyPressedWhileInputOff(event);
     if (whileInputOff != null) {
@@ -634,16 +634,16 @@ public class KeyComboManager
       return true;
     }
 
-    // While the SandFly keyboard's emoji search or symbol chooser is open, every key pressed is its
-    // own, up to its release; in its editing mode, every key pressed without the SandFly key; while
+    // While the Karsa keyboard's emoji search or symbol chooser is open, every key pressed is its
+    // own, up to its release; in its editing mode, every key pressed without the Karsa key; while
     // a word is typed with word suggestions on, Up and Down, and while its list is open, the keys
     // that move through it, type a suggestion and close it. Keys pressed before, such as the
     // shortcut that opened it, are released here.
     if (event.getAction() == KeyEvent.ACTION_DOWN) {
       if (keysPassedToChooser.contains(event.getKeyCode())
-          || SandFlyKeyboardHost.isChoosing()
-          || (SandFlyKeyboardHost.isEditingModeOn() && !isSandFlyKeyEvent(event))
-          || (!isSandFlyKeyEvent(event) && SandFlyKeyboardHost.takesKey(event.getKeyCode()))) {
+          || KarsaKeyboardHost.isChoosing()
+          || (KarsaKeyboardHost.isEditingModeOn() && !isKarsaKeyEvent(event))
+          || (!isKarsaKeyEvent(event) && KarsaKeyboardHost.takesKey(event.getKeyCode()))) {
         keysPassedToChooser.add(event.getKeyCode());
         return false;
       }
@@ -654,8 +654,8 @@ public class KeyComboManager
       return false;
     }
 
-    // Letter keys on keypads and Enter in message fields, before shortcuts. While SandFly is
-    // suspended, only the releases of keys they took. Enter on a message field that SandFly focus
+    // Letter keys on keypads and Enter in message fields, before shortcuts. While Karsa is
+    // suspended, only the releases of keys they took. Enter on a message field that Karsa focus
     // moved to activates the field instead; the Send key still sends.
     if (serviceState == SERVICE_STATE_ACTIVE || event.getAction() != KeyEvent.ACTION_DOWN) {
       boolean enter = isEnterKey(event.getKeyCode());
@@ -663,7 +663,7 @@ public class KeyComboManager
           || messageEnterKeys.onKeyEvent(
               event,
               () -> accessibilityFocusMonitor == null ? null : accessibilityFocusMonitor.getInputFocus(),
-              () -> isEditingText() && !(enter && isSandFlyFocusOnTextFieldMovedTo()))) {
+              () -> isEditingText() && !(enter && isKarsaFocusOnTextFieldMovedTo()))) {
         arrowKeyNavKeyHandler.onKeyEventConsumedElsewhere(event);
         return true;
       }
@@ -676,7 +676,7 @@ public class KeyComboManager
 
     // In browse mode, the fast search key with a letter or digit focuses the next item starting
     // with it, with Shift the previous one.
-    if (fastSearch != null && fastSearch.onKeyEvent(event, getSandFlyKey(), this::canFastSearch)) {
+    if (fastSearch != null && fastSearch.onKeyEvent(event, getKarsaKey(), this::canFastSearch)) {
       navigatedSinceTyping = true;
       arrowKeyNavKeyHandler.onKeyEventConsumedElsewhere(event);
       return true;
@@ -685,7 +685,7 @@ public class KeyComboManager
     if (plainKeys() && keyPresses.onKeyEvent(event)) {
       navigatedSinceTyping = true;
       arrowKeyNavKeyHandler.onKeyEventConsumedElsewhere(event);
-      // A held SandFly key's release taken here still ends Pass the next key's own keys, so the
+      // A held Karsa key's release taken here still ends Pass the next key's own keys, so the
       // next key, such as Sym for the keyboard's symbols, goes to the app.
       if (event.getAction() == KeyEvent.ACTION_UP
           && keyComboPassThroughState
@@ -704,22 +704,22 @@ public class KeyComboManager
             || (serviceState == SERVICE_STATE_ACTIVE
                 && matchKeyCombo
                 && keyComboPassThroughState != KeyComboPassThroughState.ACTIVE
-                && !sandFlyKeyHeld))
+                && !karsaKeyHeld))
         && screenReview.onKeyEvent(event)) {
       arrowKeyNavKeyHandler.onKeyEventConsumedElsewhere(event);
       return true;
     }
 
-    // Arrow keys pressed with a held SandFly key are SandFly key shortcuts, not arrow key
+    // Arrow keys pressed with a held Karsa key are Karsa key shortcuts, not arrow key
     // navigation; the held key itself is a modifier to arrow key navigation.
-    if (!isHeldSandFlyKey(event)
+    if (!isHeldKarsaKey(event)
         && arrowKeyNavKeyHandler.onKeyEvent(
             event,
             /* canAct= */ serviceState == SERVICE_STATE_ACTIVE
                 && matchKeyCombo
                 && keyComboMapper != null
                 && keyComboPassThroughState != KeyComboPassThroughState.ACTIVE
-                && !sandFlyKeyHeld
+                && !karsaKeyHeld
                 && !isPassingKeysToApp())) {
       // Moving with the arrow keys, such as the Zinwa Q25 trackpad's, ends typing as a shortcut
       // does, so that Enter activates the item moved to.
@@ -740,7 +740,7 @@ public class KeyComboManager
           case KeyEvent.ACTION_UP -> onKeyUp(event);
           default -> false;
         };
-    // A key that went to the app, such as one typed into a message, or a SandFly shortcut.
+    // A key that went to the app, such as one typed into a message, or a Karsa shortcut.
     if (event.getAction() == KeyEvent.ACTION_DOWN
         && !KeyEvent.isModifierKey(event.getKeyCode())
         && !isEnterKey(event.getKeyCode())) {
@@ -764,10 +764,10 @@ public class KeyComboManager
 
   /**
    * The state that decides where Enter goes, for the Enter key log: whether the user is typing,
-   * and the kinds and view IDs of the items with SandFly focus and input focus, without their text.
+   * and the kinds and view IDs of the items with Karsa focus and input focus, without their text.
    */
   public String describeEnterState() {
-    @Nullable Boolean editing = SandFlyKeyboardHost.isEditing();
+    @Nullable Boolean editing = KarsaKeyboardHost.isEditing();
     @Nullable AccessibilityNodeInfoCompat focus =
         accessibilityFocusMonitor == null
             ? null
@@ -776,8 +776,8 @@ public class KeyComboManager
         accessibilityFocusMonitor == null ? null : accessibilityFocusMonitor.getInputFocus();
     return String.format(
         Locale.ROOT,
-        "typing %s, moved since typing %s, SandFly keyboard %s, SandFly focus %s, input focus %s,"
-            + " SandFly focus on input focus %s, text field moved to and not activated %s,"
+        "typing %s, moved since typing %s, Karsa keyboard %s, Karsa focus %s, input focus %s,"
+            + " Karsa focus on input focus %s, text field moved to and not activated %s,"
             + " keymap %s",
         yesNo(isTyping()),
         yesNo(navigatedSinceTyping),
@@ -817,7 +817,7 @@ public class KeyComboManager
   public int getEventTypes() {
     return AccessibilityEvent.TYPE_VIEW_FOCUSED
         | AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED
-        // A click on a text field that SandFly focus moved to starts editing it.
+        // A click on a text field that Karsa focus moved to starts editing it.
         | AccessibilityEvent.TYPE_VIEW_CLICKED
         // The screen review reads the window again after these.
         | AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
@@ -906,7 +906,7 @@ public class KeyComboManager
   public void refreshKeyComboModel() {
     keyComboModel = createKeyComboModel();
     keyPresses.clear();
-    sandFlyKeyHeld = false;
+    karsaKeyHeld = false;
   }
 
   /** Returns key combo model. */
@@ -933,15 +933,15 @@ public class KeyComboManager
     if (keyCombo.getKeyComboCode() == KeyComboModel.KEY_COMBO_CODE_UNASSIGNED) {
       return context.getString(R.string.keycombo_unassigned);
     }
-    // Browse mode's toggle is written as the SandFly key's Meta key with no key after it.
+    // Browse mode's toggle is written as the Karsa key's Meta key with no key after it.
     @Nullable
-    SandFlyKey sandFlyKey = model instanceof NewKeyComboModel newModel ? newModel.getSandFlyKey() : null;
-    if (sandFlyKey != null
+    KarsaKey karsaKey = model instanceof NewKeyComboModel newModel ? newModel.getKarsaKey() : null;
+    if (karsaKey != null
         && keyCombo.isTriggerModifierUsed()
         && keyCombo.getPrefixKeyCode() == KeyEvent.KEYCODE_META_RIGHT
         && keyCombo.getKeyCode() == KeyComboModel.KEY_COMBO_CODE_UNASSIGNED) {
       return context.getString(
-          R.string.sandfly_keyboard_tutorial_key_twice, context.getString(sandFlyKey.getNameRes()));
+          R.string.karsa_keyboard_tutorial_key_twice, context.getString(karsaKey.getNameRes()));
     }
 
     int triggerModifier = model.getTriggerModifier();
@@ -950,11 +950,11 @@ public class KeyComboManager
             && (keyCombo.getPrefixKeyCode() != KeyComboModel.NO_PREFIX_KEY_CODE);
 
     StringBuilder assignedShortcut = new StringBuilder();
-    // Append the SandFly key if key combo code contains it.
+    // Append the Karsa key if key combo code contains it.
     if (keyCombo.isTriggerModifierUsed()) {
-      // The SandFly key looked up above.
-      if (sandFlyKey != null) {
-        assignedShortcut.append(context.getString(sandFlyKey.getNameRes()));
+      // The Karsa key looked up above.
+      if (karsaKey != null) {
+        assignedShortcut.append(context.getString(karsaKey.getNameRes()));
       } else {
         appendModifiers(triggerModifier, assignedShortcut);
       }
@@ -963,14 +963,14 @@ public class KeyComboManager
     appendModifiers(keyCombo.getModifiers(), assignedShortcut);
     // Append prefix key code if it's in sequenced key mode.
     if (sequenceKeyCombo) {
-      appendKey(keyCombo.getPrefixKeyCode(), assignedShortcut, sandFlyKey);
+      appendKey(keyCombo.getPrefixKeyCode(), assignedShortcut, karsaKey);
     }
     // Append key code.
-    appendKey(keyCombo.getKeyCode(), assignedShortcut, sandFlyKey);
+    appendKey(keyCombo.getKeyCode(), assignedShortcut, karsaKey);
 
     String keys = assignedShortcut.toString();
     if (keyCombo.isPressedTwice()) {
-      return context.getString(R.string.sandfly_keyboard_tutorial_key_twice, keys);
+      return context.getString(R.string.karsa_keyboard_tutorial_key_twice, keys);
     }
     if (keyCombo.isHeldDown()) {
       return context.getString(R.string.keycombo_keys_held, keys);
@@ -988,8 +988,8 @@ public class KeyComboManager
   public void onConfigurationChanged(Configuration newConfig) {
     if (newConfig.hardKeyboardHidden != hardwareKeyboardStatus) {
       hardwareKeyboardStatus = newConfig.hardKeyboardHidden;
-      // A keyboard that went away can't send the up event of a held SandFly key.
-      sandFlyKeyHeld = false;
+      // A keyboard that went away can't send the up event of a held Karsa key.
+      karsaKeyHeld = false;
       if (serviceState == SERVICE_STATE_ACTIVE) {
         if (hardwareKeyboardStatus == KEYBOARDHIDDEN_YES) {
           analytics.onKeymapTypeUsed(keyComboModel);
@@ -1027,9 +1027,9 @@ public class KeyComboManager
 
   /** Returns the user facing name of the given modifier. */
   public String getTriggerKeyUserFacingName(int modifier) {
-    @Nullable SandFlyKey sandFlyKey = getSandFlyKey();
-    if (sandFlyKey != null && sandFlyKey.getModifiers() == modifier) {
-      return context.getString(sandFlyKey.getNameRes());
+    @Nullable KarsaKey karsaKey = getKarsaKey();
+    if (karsaKey != null && karsaKey.getModifiers() == modifier) {
+      return context.getString(karsaKey.getNameRes());
     }
     return switch (modifier) {
       case KeyEvent.META_ALT_ON -> context.getString(R.string.keycombo_key_modifier_alt);
@@ -1072,15 +1072,15 @@ public class KeyComboManager
   }
 
   /**
-   * Returns whether SandFly keyboard input is off, turned off by the user or by a script for the
-   * app shown: every key goes to Android except the keys of Turn SandFly keyboard input on or off.
+   * Returns whether Karsa keyboard input is off, turned off by the user or by a script for the
+   * app shown: every key goes to Android except the keys of Turn Karsa keyboard input on or off.
    */
   public boolean isKeyboardInputOff() {
     return keyboardInputOff || Scripts.passesAllKeys();
   }
 
   /**
-   * Turns SandFly keyboard input off, or back on, and says which. Turning it on also ends a script's
+   * Turns Karsa keyboard input off, or back on, and says which. Turning it on also ends a script's
    * request to pass all keys to the app shown, until the script asks again.
    */
   public void toggleKeyboardInput() {
@@ -1089,7 +1089,7 @@ public class KeyComboManager
     if (!off) {
       Scripts.stopPassingAllKeys();
     }
-    LogUtils.i(TAG, "SandFly keyboard input %s", off ? "off" : "on");
+    LogUtils.i(TAG, "Karsa keyboard input %s", off ? "off" : "on");
     if (pipeline == null) {
       return;
     }
@@ -1101,8 +1101,8 @@ public class KeyComboManager
   }
 
   /**
-   * Handles a key event while SandFly keyboard input is off. Only the keys of Turn SandFly keyboard
-   * input on or off are taken; every other key, the SandFly key and its shortcuts too, goes to
+   * Handles a key event while Karsa keyboard input is off. Only the keys of Turn Karsa keyboard
+   * input on or off are taken; every other key, the Karsa key and its shortcuts too, goes to
    * Android. Keys pressed before keyboard input was turned off are released the way they were
    * pressed.
    */
@@ -1145,8 +1145,8 @@ public class KeyComboManager
   }
 
   /**
-   * Returns where the key repeat or key up of a key pressed while SandFly keyboard input was off
-   * goes: true when SandFly takes it, false when Android gets it, or null for other keys.
+   * Returns where the key repeat or key up of a key pressed while Karsa keyboard input was off
+   * goes: true when Karsa takes it, false when Android gets it, or null for other keys.
    */
   private @Nullable Boolean finishKeyPressedWhileInputOff(KeyEvent event) {
     int keyCode = event.getKeyCode();
@@ -1164,7 +1164,7 @@ public class KeyComboManager
     return null;
   }
 
-  /** Whether the key down [event] completes the keys of Turn SandFly keyboard input on or off. */
+  /** Whether the key down [event] completes the keys of Turn Karsa keyboard input on or off. */
   private boolean isKeyboardInputToggle(KeyEvent event) {
     if (keyComboModel == null || KeyEvent.isModifierKey(event.getKeyCode())) {
       return false;
@@ -1175,8 +1175,8 @@ public class KeyComboManager
     if (target == null || target.getKeyComboCode() == KeyComboModel.KEY_COMBO_CODE_UNASSIGNED) {
       return false;
     }
-    @Nullable SandFlyKey sandFlyKey = getSandFlyKey();
-    if (sandFlyKey != null && sandFlyKey.isKey(event)) {
+    @Nullable KarsaKey karsaKey = getKarsaKey();
+    if (karsaKey != null && karsaKey.isKey(event)) {
       return false;
     }
     int triggerModifier = keyComboModel.getTriggerModifier();
@@ -1193,13 +1193,13 @@ public class KeyComboManager
     return pressed.matchWith(triggerModifier, target) == EXACT_MATCH;
   }
 
-  /** Returns whether the app shown gets the keys pressed without the SandFly key. */
+  /** Returns whether the app shown gets the keys pressed without the Karsa key. */
   private boolean isPassingKeysToApp() {
     return PassKeysApps.isOn(context, focusedPackage);
   }
 
   /**
-   * Makes the app shown get the keys pressed without the SandFly key, such as the arrow keys, or
+   * Makes the app shown get the keys pressed without the Karsa key, such as the arrow keys, or
    * stop getting them, and says which. Returns false when no app is shown.
    */
   public boolean togglePassKeysToApp() {
@@ -1261,7 +1261,7 @@ public class KeyComboManager
 
   /**
    * Runs Hold a touch on the focused item: lifts the touch held, or holds a touch on the item with
-   * SandFly focus, while the keys that ran it are down, or latched when they are released at once
+   * Karsa focus, while the keys that ran it are down, or latched when they are released at once
    * or it didn't run from keys.
    */
   public void toggleTouchHold() {
@@ -1302,7 +1302,7 @@ public class KeyComboManager
 
   /**
    * Runs the command saved as {@code command}, as a key or gesture assigned to it would, for
-   * callers outside the keyboard such as the SandFly Pro agent.
+   * callers outside the keyboard such as the Karsa Pro agent.
    */
   public void performCommand(String command) {
     performCommandFromKeyboard(command, EVENT_ID_UNTRACKED);
@@ -1324,7 +1324,7 @@ public class KeyComboManager
 
   /**
    * Returns whether the command saved under [key] works only in browse mode. Moving by character,
-   * word, line and paragraph works anywhere in keymaps where arrow keys move SandFly focus.
+   * word, line and paragraph works anywhere in keymaps where arrow keys move Karsa focus.
    */
   private boolean isBrowseModeOnly(String key) {
     return browseModeOnlyCommands.contains(key)
@@ -1334,14 +1334,14 @@ public class KeyComboManager
 
   /**
    * Returns whether the keymap is for keyboards without Ctrl, Meta or arrow keys, whose single keys
-   * work outside text fields and, with the SandFly key, anywhere.
+   * work outside text fields and, with the Karsa key, anywhere.
    */
   private boolean plainKeys() {
     return keyComboModel instanceof NewKeyComboModel model && model.plainKeys();
   }
 
   /**
-   * Returns [keyCombo], pressed without the SandFly key, as the keymap's shortcut of the same keys
+   * Returns [keyCombo], pressed without the Karsa key, as the keymap's shortcut of the same keys
    * in browse mode, where browse mode is on in a keyboard phone keymap and the keys have one;
    * otherwise [keyCombo].
    */
@@ -1361,7 +1361,7 @@ public class KeyComboManager
         : keyCombo;
   }
 
-  /** Returns whether arrow keys without the SandFly key move SandFly focus, as in NVDA. */
+  /** Returns whether arrow keys without the Karsa key move Karsa focus, as in NVDA. */
   private boolean arrowsNavigate() {
     return keyComboModel instanceof NewKeyComboModel model && model.arrowsNavigate();
   }
@@ -1389,12 +1389,12 @@ public class KeyComboManager
     return false;
   }
 
-  /** Whether [event] is the SandFly key, or a key pressed with it. */
-  private boolean isSandFlyKeyEvent(KeyEvent event) {
-    @Nullable SandFlyKey sandFlyKey = getSandFlyKey();
-    return sandFlyKeyHeld
-        || isSandFlyKeyPressed(event)
-        || (sandFlyKey != null && sandFlyKey.isKey(event));
+  /** Whether [event] is the Karsa key, or a key pressed with it. */
+  private boolean isKarsaKeyEvent(KeyEvent event) {
+    @Nullable KarsaKey karsaKey = getKarsaKey();
+    return karsaKeyHeld
+        || isKarsaKeyPressed(event)
+        || (karsaKey != null && karsaKey.isKey(event));
   }
 
   /** Whether [keyCode] is Enter, Numpad Enter or the centre of a D-pad. */
@@ -1404,8 +1404,8 @@ public class KeyComboManager
         || keyCode == KeyEvent.KEYCODE_DPAD_CENTER;
   }
 
-  /** Whether SandFly focus is on an item other than the one with input focus. */
-  private boolean isSandFlyFocusAwayFromInputFocus() {
+  /** Whether Karsa focus is on an item other than the one with input focus. */
+  private boolean isKarsaFocusAwayFromInputFocus() {
     if (accessibilityFocusMonitor == null) {
       return false;
     }
@@ -1416,14 +1416,14 @@ public class KeyComboManager
 
   /**
    * Whether the user is typing: a text field has input focus, and since a key last went to the app
-   * or the screen changed, the user ran no SandFly command and didn't touch the screen.
+   * or the screen changed, the user ran no Karsa command and didn't touch the screen.
    */
   private boolean isTyping() {
     if (navigatedSinceTyping) {
       return false;
     }
-    // The SandFly keyboard knows whether a text field takes what is typed, without asking the app.
-    @Nullable Boolean editing = SandFlyKeyboardHost.isEditing();
+    // The Karsa keyboard knows whether a text field takes what is typed, without asking the app.
+    @Nullable Boolean editing = KarsaKeyboardHost.isEditing();
     if (editing != null) {
       return editing;
     }
@@ -1436,7 +1436,7 @@ public class KeyComboManager
 
   /**
    * Runs the shortcut while editing that [event] presses, in a text field being edited, which then
-   * doesn't get the keys. Only keys pressed without the SandFly key look anything up.
+   * doesn't get the keys. Only keys pressed without the Karsa key look anything up.
    */
   private boolean onEditingShortcut(KeyEvent event) {
     int keyCode = event.getKeyCode();
@@ -1455,8 +1455,8 @@ public class KeyComboManager
         || event.getRepeatCount() > 0
         || KeyEvent.isModifierKey(keyCode)
         || keyComboPassThroughState == KeyComboPassThroughState.ACTIVE
-        || isSandFlyKeyPressed(event)
-        || sandFlyKeyHeld) {
+        || isKarsaKeyPressed(event)
+        || karsaKeyHeld) {
       return false;
     }
     KeyCombo keys =
@@ -1486,7 +1486,7 @@ public class KeyComboManager
         && matchKeyCombo
         && isBrowseModeEnabled()
         && keyComboPassThroughState != KeyComboPassThroughState.ACTIVE
-        && !sandFlyKeyHeld
+        && !karsaKeyHeld
         && !isPassingKeysToApp()
         && !isEditingTextWithAccessibilityFocus()
         && !(plainKeys() && isTyping());
@@ -1516,12 +1516,12 @@ public class KeyComboManager
     fastSearch = new FastSearch(context, searcher, this::sayNotFound);
   }
 
-  /** Whether the user is typing in a text field or SandFly focus is on the one being edited. */
+  /** Whether the user is typing in a text field or Karsa focus is on the one being edited. */
   private boolean isEditingText() {
     return isEditingTextWithAccessibilityFocus() || isTyping();
   }
 
-  /** Whether SandFly focus is on the text field being edited. */
+  /** Whether Karsa focus is on the text field being edited. */
   private boolean isEditingTextWithAccessibilityFocus() {
     if (accessibilityFocusMonitor == null) {
       return false;
@@ -1535,10 +1535,10 @@ public class KeyComboManager
   }
 
   /**
-   * Whether single arrow keys go to a text field instead of arrow key navigation. SandFly focus is on
-   * the text field with input focus, unless SandFly focus moved there and the field wasn't activated
+   * Whether single arrow keys go to a text field instead of arrow key navigation. Karsa focus is on
+   * the text field with input focus, unless Karsa focus moved there and the field wasn't activated
    * or typed into since; or, in the keyboard phone keymaps, the user typed into the text field with
-   * input focus and ran no SandFly command since, wherever SandFly focus is.
+   * input focus and ran no Karsa command since, wherever Karsa focus is.
    */
   private boolean isEditingTextForArrowKeys() {
     if (plainKeys() && typedOnScreen && isTyping()) {
@@ -1553,28 +1553,28 @@ public class KeyComboManager
     if (isTextFieldMovedTo(focus)) {
       LogUtils.w(
           TAG,
-          "Arrow keys move on: SandFly focus moved to the text field with input focus %s, not"
+          "Arrow keys move on: Karsa focus moved to the text field with input focus %s, not"
               + " activated or typed into since",
           describeForLog(focus));
       return false;
     }
     LogUtils.w(
         TAG,
-        "Arrow keys edit: SandFly focus on the text field with input focus %s, %s",
+        "Arrow keys edit: Karsa focus on the text field with input focus %s, %s",
         describeForLog(focus),
         navigatedSinceTyping ? "activated or put there by the app" : "typed into or on a new screen");
     return true;
   }
 
-  /** Whether SandFly focus is on a text field it moved to, not activated or typed into since. */
-  private boolean isSandFlyFocusOnTextFieldMovedTo() {
+  /** Whether Karsa focus is on a text field it moved to, not activated or typed into since. */
+  private boolean isKarsaFocusOnTextFieldMovedTo() {
     return accessibilityFocusMonitor != null
         && isTextFieldMovedTo(
             accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false));
   }
 
   /**
-   * Whether {@code focus} is a text field that SandFly focus moved to, not activated or typed into
+   * Whether {@code focus} is a text field that Karsa focus moved to, not activated or typed into
    * since, in a keymap where such a field waits for activation.
    */
   private boolean isTextFieldMovedTo(@Nullable AccessibilityNodeInfoCompat focus) {
@@ -1589,7 +1589,7 @@ public class KeyComboManager
     }
   }
 
-  /** Follows SandFly focus moving to text fields, and clicks on them. */
+  /** Follows Karsa focus moving to text fields, and clicks on them. */
   private void onTextFieldActivationEvent(AccessibilityEvent event) {
     int type = event.getEventType();
     if (type != AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED
@@ -1629,7 +1629,7 @@ public class KeyComboManager
   /**
    * When focus moves to another app, sets browse mode as the user last left it there, if
    * Remember browse mode in each app is on. In an app where the user hasn't turned it on or off,
-   * browse mode is off, unless smart browse mode turns it on in web content. Focus in SandFly's
+   * browse mode is off, unless smart browse mode turns it on in web content. Focus in Karsa's
    * own windows, the keyboard or the system's windows leaves it as it is.
    */
   private void applyRememberedBrowseMode(AccessibilityEvent event) {
@@ -1720,7 +1720,7 @@ public class KeyComboManager
    */
   /**
    * Returns the commands whose shortcuts work only in browse mode: the ones browse mode has, and
-   * ones the keymap gives keys without the SandFly key, unless such keys work anywhere in it.
+   * ones the keymap gives keys without the Karsa key, unless such keys work anywhere in it.
    */
   public ImmutableSet<String> getBrowseModeOnlyCommands() {
     ImmutableSet.Builder<String> commands = ImmutableSet.<String>builder();
@@ -1743,19 +1743,19 @@ public class KeyComboManager
 
 
   /**
-   * Saves the SandFly keymap for new users and for users of the classic keymap, or the keyboard
+   * Saves the Karsa keymap for new users and for users of the classic keymap, or the keyboard
    * phone keymap on keyboard phones, and keeps the removed Default keymap as a custom keymap for the
    * users who chose it.
    */
   private void initializeDefaultPreferenceValues() {
     String key = context.getString(R.string.pref_select_keymap_key);
     String keymapValue = sharedPreferences.getString(key, null);
-    // Once, keyboard phones that had the SandFly keymap, which needs Meta, get the keyboard phone
+    // Once, keyboard phones that had the Karsa keymap, which needs Meta, get the keyboard phone
     // keymap.
     if (KeyboardPhones.isKeyboardPhone()
         && !sharedPreferences.getBoolean(PREF_KEYBOARD_PHONE_KEYMAP_CHOSEN, false)) {
       if (keymapValue == null
-          || (Keymap.of(context, keymapValue) == Keymap.SANDFLY
+          || (Keymap.of(context, keymapValue) == Keymap.KARSA
               && CustomKeymaps.of(context, keymapValue) == null
               && !DEFAULT_KEYMAP_VALUE.equals(keymapValue))) {
         keymapValue = context.getString(Keymap.KEYBOARD_PHONE.getValueRes());
@@ -1909,16 +1909,16 @@ public class KeyComboManager
 
   /** Appends string representation of target key code. */
   private void appendKey(int keyCode, StringBuilder sb) {
-    appendKey(keyCode, sb, getSandFlyKey());
+    appendKey(keyCode, sb, getKarsaKey());
   }
 
-  /** Appends the name of {@code keyCode}, unless it is the held SandFly key {@code sandFlyKey}. */
-  private void appendKey(int keyCode, StringBuilder sb, @Nullable SandFlyKey sandFlyKey) {
+  /** Appends the name of {@code keyCode}, unless it is the held Karsa key {@code karsaKey}. */
+  private void appendKey(int keyCode, StringBuilder sb, @Nullable KarsaKey karsaKey) {
     if (keyCode <= 0 || KeyEvent.isModifierKey(keyCode) || keyCode == KeyCombo.MODIFIER_KEYS) {
       return;
     }
-    // A held SandFly key is named with the SandFly key.
-    if (sandFlyKey != null && sandFlyKey.isHeldKey() && keyCode == sandFlyKey.getKeyCode()) {
+    // A held Karsa key is named with the Karsa key.
+    if (karsaKey != null && karsaKey.isHeldKey() && keyCode == karsaKey.getKeyCode()) {
       return;
     }
 
@@ -1991,10 +1991,10 @@ public class KeyComboManager
       }
     }
 
-    // A held SandFly key is SandFly's alone. Pressed twice, it turns browse mode on or off, as
+    // A held Karsa key is Karsa's alone. Pressed twice, it turns browse mode on or off, as
     // Meta does.
-    @Nullable SandFlyKey sandFlyKey = getSandFlyKey();
-    if (sandFlyKey != null && sandFlyKey.isKey(event)) {
+    @Nullable KarsaKey karsaKey = getKarsaKey();
+    if (karsaKey != null && karsaKey.isKey(event)) {
       if (event.getRepeatCount() == 0) {
         currentKeyCombo =
             new KeyCombo(
@@ -2032,18 +2032,18 @@ public class KeyComboManager
     int modifiers = modifiersOf(event);
     boolean pressedTriggerModifier =
         hasModifier && ((triggerModifier & modifiers) == triggerModifier);
-    // Only a pressed SandFly key leaves the modifiers, so Ctrl alone stays Ctrl where the SandFly key
+    // Only a pressed Karsa key leaves the modifiers, so Ctrl alone stays Ctrl where the Karsa key
     // is Ctrl + Alt.
     int otherModifiers = modifiers & ~(pressedTriggerModifier ? triggerModifier : 0);
     boolean startedSequenceKeyCombo =
         isSequenceKeyInfraSupported()
             && previousKeyCombo.getPrefixKeyCode() != KeyComboModel.KEY_COMBO_CODE_UNASSIGNED;
-    // Where Alt is the SandFly key of a keyboard phone, Alt with a letter types a digit or symbol
+    // Where Alt is the Karsa key of a keyboard phone, Alt with a letter types a digit or symbol
     // in a text field being edited.
     if (pressedTriggerModifier
         && plainKeys()
-        && sandFlyKey != null
-        && sandFlyKey.getTypesWithLetters()
+        && karsaKey != null
+        && karsaKey.getTypesWithLetters()
         && event.isPrintingKey()
         && event.getKeyCode() != KeyEvent.KEYCODE_SPACE
         && (isEditingTextWithAccessibilityFocus() || isTyping())) {
@@ -2074,7 +2074,7 @@ public class KeyComboManager
     // * Browse mode is on.
     boolean triggerModifierNotPressedWhenNeeded =
         hasModifier && !pressedTriggerModifier && !startedSequenceKeyCombo && !enabledBrowseMode;
-    // In an app that gets them, keys without the SandFly key are the app's, browse mode's too.
+    // In an app that gets them, keys without the Karsa key are the app's, browse mode's too.
     if (hasModifier
         && !pressedTriggerModifier
         && !startedSequenceKeyCombo
@@ -2082,10 +2082,10 @@ public class KeyComboManager
       passedKeys.addAll(currentKeysDown);
       return false;
     }
-    // Enter in the keyboard phone keymap, where a shortcut is Enter alone: after SandFly focus moved
+    // Enter in the keyboard phone keymap, where a shortcut is Enter alone: after Karsa focus moved
     // to an item, it activates that item; after a key went to the app, as while typing a message,
-    // it goes to the app, which may send the message. Where SandFly focus is on the text field
-    // with input focus, it goes to the app, unless SandFly focus moved to that field and it wasn't
+    // it goes to the app, which may send the message. Where Karsa focus is on the text field
+    // with input focus, it goes to the app, unless Karsa focus moved to that field and it wasn't
     // activated or typed into since. Numpad Enter and the centre of a D-pad are Enter here, as a
     // press of the Zinwa Q25 trackpad is.
     if (hasModifier
@@ -2103,7 +2103,7 @@ public class KeyComboManager
         if (event.getRepeatCount() > 0) {
           return enterKeys.equals(currentKeyCombo) && performedCombo;
         }
-        if ((isSandFlyFocusAwayFromInputFocus() || isSandFlyFocusOnTextFieldMovedTo())
+        if ((isKarsaFocusAwayFromInputFocus() || isKarsaFocusOnTextFieldMovedTo())
             && !isTyping()) {
           currentKeyCombo = enterKeys;
           performedCombo = matchAndPerformKeyCombo(enterKeys, triggerModifier);
@@ -2118,13 +2118,13 @@ public class KeyComboManager
         return false;
       }
     }
-    // Keys without the SandFly key in keymaps whose shortcuts without it work outside browse mode.
+    // Keys without the Karsa key in keymaps whose shortcuts without it work outside browse mode.
     if (hasModifier
         && !pressedTriggerModifier
         && !startedSequenceKeyCombo
         && (isCustomKeymap() || arrowsNavigate())
         && !KeyEvent.isModifierKey(event.getKeyCode())) {
-      // Enter clicks SandFly focus where arrow keys move it, unless input focus is there already.
+      // Enter clicks Karsa focus where arrow keys move it, unless input focus is there already.
       // In the keyboard phone keymap, Enter goes to the app unless a shortcut takes it.
       boolean enter =
           arrowsNavigate()
@@ -2163,7 +2163,7 @@ public class KeyComboManager
         passedKeys.addAll(currentKeysDown);
         return false;
       }
-      if (enter && isSandFlyFocusAwayFromInputFocus()) {
+      if (enter && isKarsaFocusAwayFromInputFocus()) {
         currentKeyCombo =
             new KeyCombo(
                 KeyComboModel.NO_MODIFIER,
@@ -2177,7 +2177,7 @@ public class KeyComboManager
       }
     }
     if (triggerModifierNotPressedWhenNeeded) {
-      // A custom keymap's shortcuts without the SandFly key work anywhere, as do the NVDA, JAWS and
+      // A custom keymap's shortcuts without the Karsa key work anywhere, as do the NVDA, JAWS and
       // Orca keymaps'. Modifier keys pressed on their own always go to the app.
       if ((isCustomKeymap() || arrowsNavigate()) && !KeyEvent.isModifierKey(event.getKeyCode())) {
         KeyCombo plainKeyCombo =
@@ -2244,7 +2244,7 @@ public class KeyComboManager
     if (performedCombo) {
       return true;
     }
-    // The SandFly key with a single-key shortcut of a keyboard phone keymap does what the key does
+    // The Karsa key with a single-key shortcut of a keyboard phone keymap does what the key does
     // outside text fields, anywhere, and outside browse mode where browse mode gives the key another
     // shortcut.
     if (pressedTriggerModifier && plainKeys() && !KeyEvent.isModifierKey(event.getKeyCode())) {
@@ -2265,9 +2265,9 @@ public class KeyComboManager
         && currentKeyComboTime - previousKeyComboTime < TIME_TO_DETECT_DOUBLE_TAP.toMillis()
         && currentKeyCombo.getModifiers() == KeyComboModel.NO_MODIFIER
         && currentKeyCombo.getPrefixKeyCode() == KeyComboModel.KEY_COMBO_CODE_UNASSIGNED
-        && sandFlyKey != null
-        && sandFlyKey.getCanBePressedTwice()
-        && sandFlyKey.hasKey(currentKeyCombo.getKeyCode())) {
+        && karsaKey != null
+        && karsaKey.getCanBePressedTwice()
+        && karsaKey.hasKey(currentKeyCombo.getKeyCode())) {
       if (isBrowseModeSupported() && isBrowseModeToggleAssigned()) {
         // If `isBrowseModeSupported()`, cancel the executor for opening the search app and toggle
         // Browse Mode if the user has pressed search key (meta key) twice within
@@ -2332,7 +2332,7 @@ public class KeyComboManager
   }
 
   /**
-   * Runs the shortcut [keyCombo] presses. With [browseModeKeys], keys without the SandFly key run
+   * Runs the shortcut [keyCombo] presses. With [browseModeKeys], keys without the Karsa key run
    * the keymap's shortcut of the same keys in browse mode first while browse mode is on.
    */
   private boolean matchAndPerformKeyCombo(
@@ -2521,21 +2521,21 @@ public class KeyComboManager
     keyComboPassThroughState = nextState;
   }
 
-  /** Returns the SandFly key of the keymap. */
-  public @Nullable SandFlyKey getSandFlyKey() {
-    return keyComboModel instanceof NewKeyComboModel model ? model.getSandFlyKey() : null;
+  /** Returns the Karsa key of the keymap. */
+  public @Nullable KarsaKey getKarsaKey() {
+    return keyComboModel instanceof NewKeyComboModel model ? model.getKarsaKey() : null;
   }
 
   /**
    * Keeps the removed Default keymap, with its shortcuts, changed or not, as a custom keymap named
-   * Custom, and its modifier, Alt or Meta, as the SandFly key. Returns the custom keymap.
+   * Custom, and its modifier, Alt or Meta, as the Karsa key. Returns the custom keymap.
    */
   private CustomKeymap keepDefaultKeymapAsCustomKeymap() {
-    SandFlyKey sandFlyKey =
+    KarsaKey karsaKey =
         "trigger_modifier_meta"
                 .equals(sharedPreferences.getString("pref_default_keymap_trigger_modifier", null))
-            ? SandFlyKey.META
-            : SandFlyKey.ALT;
+            ? KarsaKey.META
+            : KarsaKey.ALT;
     KeyComboPersister from = new KeyComboPersister(context, "default_key_combo_model");
     Map<String, KeyCombo> shortcuts = new HashMap<>();
     for (String key : from.keysStartingWith("")) {
@@ -2545,7 +2545,7 @@ public class KeyComboManager
         context,
         context.getString(R.string.keycombo_custom_keymap_default_name),
         /* usesSequences= */ false,
-        sandFlyKey,
+        karsaKey,
         shortcuts);
   }
 
@@ -2554,60 +2554,60 @@ public class KeyComboManager
     return keyComboModel instanceof NewKeyComboModel model && model.getCustomKeymap() != null;
   }
 
-  /** Returns whether the keymap turns browse mode on and off with the SandFly key pressed twice. */
+  /** Returns whether the keymap turns browse mode on and off with the Karsa key pressed twice. */
   private boolean isBrowseModeToggleAssigned() {
     return keyComboModel
         .getKeyComboForKey(
             context.getString(R.string.keycombo_shortcut_other_toggle_browse_mode_extra))
-        .isSandFlyKeyPressedTwice();
+        .isKarsaKeyPressedTwice();
   }
 
-  /** Returns whether [event] presses or releases the SandFly key where it's a held key. */
-  private boolean isHeldSandFlyKey(KeyEvent event) {
-    @Nullable SandFlyKey sandFlyKey = getSandFlyKey();
-    return sandFlyKey != null
-        && sandFlyKey.isHeldKey()
-        && event.getKeyCode() == sandFlyKey.getKeyCode();
+  /** Returns whether [event] presses or releases the Karsa key where it's a held key. */
+  private boolean isHeldKarsaKey(KeyEvent event) {
+    @Nullable KarsaKey karsaKey = getKarsaKey();
+    return karsaKey != null
+        && karsaKey.isHeldKey()
+        && event.getKeyCode() == karsaKey.getKeyCode();
   }
 
   /**
-   * Notes whether a held SandFly key, such as Insert, is down. Callers that see key events before
+   * Notes whether a held Karsa key, such as Insert, is down. Callers that see key events before
    * this manager, such as the pause controller, call it too.
    */
-  public void trackSandFlyKey(KeyEvent event) {
-    @Nullable SandFlyKey sandFlyKey = getSandFlyKey();
-    if (sandFlyKey == null || event.getKeyCode() != sandFlyKey.getKeyCode()) {
+  public void trackKarsaKey(KeyEvent event) {
+    @Nullable KarsaKey karsaKey = getKarsaKey();
+    if (karsaKey == null || event.getKeyCode() != karsaKey.getKeyCode()) {
       return;
     }
     if (event.getAction() == KeyEvent.ACTION_UP) {
-      sandFlyKeyHeld = false;
-    } else if (event.getAction() == KeyEvent.ACTION_DOWN && sandFlyKey.isKey(event)) {
-      sandFlyKeyHeld = true;
+      karsaKeyHeld = false;
+    } else if (event.getAction() == KeyEvent.ACTION_DOWN && karsaKey.isKey(event)) {
+      karsaKeyHeld = true;
     }
   }
 
-  /** Returns the modifiers of [event], with the SandFly key's bit while a held SandFly key is down. */
+  /** Returns the modifiers of [event], with the Karsa key's bit while a held Karsa key is down. */
   public int modifiersOf(KeyEvent event) {
     int modifiers = event.getModifiers() & KEY_EVENT_MODIFIER_MASK;
-    if (!sandFlyKeyHeld) {
+    if (!karsaKeyHeld) {
       return modifiers;
     }
-    @Nullable SandFlyKey sandFlyKey = getSandFlyKey();
-    if (sandFlyKey != null) {
-      modifiers = sandFlyKey.withoutOwnModifiers(modifiers, event.getMetaState());
+    @Nullable KarsaKey karsaKey = getKarsaKey();
+    if (karsaKey != null) {
+      modifiers = karsaKey.withoutOwnModifiers(modifiers, event.getMetaState());
     }
     return modifiers | KeyComboModel.HELD_KEY_MODIFIER;
   }
 
-  /** Returns whether the SandFly key is down while [event] happens. */
-  public boolean isSandFlyKeyPressed(KeyEvent event) {
+  /** Returns whether the Karsa key is down while [event] happens. */
+  public boolean isKarsaKeyPressed(KeyEvent event) {
     int triggerModifier = keyComboModel.getTriggerModifier();
     return triggerModifier != KeyComboModel.NO_MODIFIER
         && (modifiersOf(event) & triggerModifier) == triggerModifier;
   }
 
   private boolean isAnyModifierKeyPressed(KeyEvent event) {
-    // Check if any of the modifiers, a held SandFly key among them, are set.
+    // Check if any of the modifiers, a held Karsa key among them, are set.
     return modifiersOf(event) != 0;
   }
 
@@ -2673,7 +2673,7 @@ public class KeyComboManager
     // key (meta key) once.
     if (isBrowseModeSupported()
         && maxKeysDown == 1
-        && getSandFlyKey() == SandFlyKey.META
+        && getKarsaKey() == KarsaKey.META
         && isMetaKey(event.getKeyCode())
         && !isEqualToLastKeyComboAndDurationLessThanThreshold()) {
       // Schedule to open search app if it's not already scheduled.

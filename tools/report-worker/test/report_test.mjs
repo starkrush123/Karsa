@@ -27,7 +27,7 @@ const valid = {
   description: 'Ask @someone, mail me at a@b.co\n',
   steps: '1. Open\n2. Swipe',
   email: 'reporter@example.com',
-  version: 'SandFly 0.1.2, build 790',
+  version: 'Karsa 0.1.2, build 790',
   device: ['Android 16 (API 36)', 'samsung SM-F966B'],
   log: 'line one\n````\nline three\n',
 };
@@ -46,7 +46,7 @@ check('body has email in code', body.includes('**Email:** `reporter@example.com`
 check('mention is broken', body.includes('Ask @​someone'));
 check('email in prose is kept', body.includes('a@b.co'));
 check('body has steps', body.includes('### Steps to reproduce\n\n1. Open\n2. Swipe\n'));
-check('body has device', body.includes('- SandFly 0.1.2, build 790\n- Android 16 (API 36)\n'));
+check('body has device', body.includes('- Karsa 0.1.2, build 790\n- Android 16 (API 36)\n'));
 check('body points to the log', body.includes('first comment'));
 
 const suggestion = issueBody(parseReport({ ...valid, type: 'Suggestion', log: '' }));
@@ -58,14 +58,14 @@ check('optional fields empty', minimal.area === '' && minimal.device.length === 
 check('minimal body', issueBody(minimal) === '**Type:** Crash\n\n### Description\n\nD\n');
 
 const comments = logComments(report);
-check('a short log is one comment', comments.length === 1 && comments[0].includes('\nSandFly log\n'));
+check('a short log is one comment', comments.length === 1 && comments[0].includes('\nKarsa log\n'));
 check('log fence is longer than any run', comments[0].includes('`````text\nline one\n````\nline three\n`````\n'));
 
 const line = 'x'.repeat(99) + '\n';
 const longLog = line.repeat(1500);
 const parts = logComments(parseReport({ ...valid, log: longLog }));
 check('a long log is split', parts.length === 3);
-check('parts are numbered', parts[1].includes('SandFly log, part 2 of 3'));
+check('parts are numbered', parts[1].includes('Karsa log, part 2 of 3'));
 check('parts fit in a comment', parts.every((part) => part.length < 65536));
 check('parts are cut between lines', parts.every((part) => part.includes('```text\n' + 'x'.repeat(99) + '\n')));
 const kept = parts.map((part) => part.split('```text\n')[1].split('\n```')[0]).join('\n');

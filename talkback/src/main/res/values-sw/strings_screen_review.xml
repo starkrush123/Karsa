@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Kagua mwisho wa mstari</string>
     <string name="keycombo_menu_review_click">Bofya kwenye kishale cha ukaguzi</string>
     <string name="keycombo_menu_review_long_click">Bofya na ushikilie kwa muda kwenye kishale cha ukaguzi</string>
-    <string name="keycombo_menu_review_move_to_focus">Hamishia kishale cha ukaguzi kwenye ulengaji wa SandFly</string>
-    <string name="keycombo_menu_focus_review_cursor">Hamishia ulengaji wa SandFly kwenye kishale cha ukaguzi</string>
+    <string name="keycombo_menu_review_move_to_focus">Hamishia kishale cha ukaguzi kwenye ulengaji wa Karsa</string>
+    <string name="keycombo_menu_focus_review_cursor">Hamishia ulengaji wa Karsa kwenye kishale cha ukaguzi</string>
     <string name="keycombo_menu_review_cursor_on">Washa kishale cha ukaguzi</string>
     <string name="keycombo_menu_review_cursor_off">Zima kishale cha ukaguzi</string>
     <string name="keycombo_menu_recognize_screen_text">Tambua maandishi kwenye skrini</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">Hakuna kitu kinachofuata</string>
     <string name="object_navigation_no_previous">Hakuna kitu kilichotangulia</string>
     <string name="no_focusable_item">Hakuna kipengee kinachoweza kulengwa</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">Peleka vitufe visivyo na kitufe cha SandFly kwenye programu hii</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Peleka vitufe visivyo na kitufe cha Karsa kwenye programu hii</string>
     <string name="pass_keys_to_app_on">Inapeleka vitufe kwenye %1$s</string>
     <string name="pass_keys_to_app_off">Haipeleki vitufe kwenye %1$s</string>
     <plurals name="object_navigation_group">
         <item quantity="one">Kikundi, kipengee %d</item>
         <item quantity="other">Kikundi, vipengee %d</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">Washa au uzime ingizo la kibodi la SandFly</string>
-    <string name="keyboard_input_off">Ingizo la kibodi la SandFly limezimwa</string>
-    <string name="keyboard_input_on">Ingizo la kibodi la SandFly limewashwa</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Washa au uzime ingizo la kibodi la Karsa</string>
+    <string name="keyboard_input_off">Ingizo la kibodi la Karsa limezimwa</string>
+    <string name="keyboard_input_on">Ingizo la kibodi la Karsa limewashwa</string>
 </resources>

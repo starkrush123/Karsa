@@ -42,7 +42,7 @@ android {
         // which types a key when the finger slides off the keyboard, unless the screen reader's
         // package has the support_lift_to_type meta-data and a version code of at least 60105832.
         versionCode = 100000000 + gitCommitCount
-        versionName = sandflyVersionName
+        versionName = karsaVersionName
         minSdk = 26
         targetSdk = 36
         testInstrumentationRunner = 'android.test.InstrumentationTestRunner'
@@ -95,7 +95,7 @@ android {
         full {
             dimension = "distribution"
         }
-        // Published on Google Play: it uses Shizuku through the SandFly add-on.
+        // Published on Google Play: it uses Shizuku through the Karsa add-on.
         play {
             dimension = "distribution"
         }

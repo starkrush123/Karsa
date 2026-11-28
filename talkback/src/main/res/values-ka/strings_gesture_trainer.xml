@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">შეეხეთ <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g>. თითები ერთად დადეთ და ერთად აწიეთ, სწრაფად, გასრიალების გარეშე.</string>
     <string name="gesture_trainer_how_taps_quick">შეხებები იყოს სწრაფი და ერთსა და იმავე ადგილას: შემდეგი შეხება წინადან <xliff:g id="gap">%1$d</xliff:g> მწ-ში უნდა მოხდეს.</string>
     <string name="gesture_trainer_how_hold">შეეხეთ ეკრანს <xliff:g id="fingers">%1$s</xliff:g> ერთდროულად და გააჩერეთ თითები, გასრიალების გარეშე, სულ მცირე <xliff:g id="hold">%2$d</xliff:g> მწ.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">თუ სხვა ბრძანება არ არის მინიჭებული, ეს ჟესტი SandFly-ს გამორთავს. ტრენაჟორში ის არაფერს უშვებს.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">თუ სხვა ბრძანება არ არის მინიჭებული, ეს ჟესტი Karsa-ს გამორთავს. ტრენაჟორში ის არაფერს უშვებს.</string>
     <string name="gesture_trainer_how_taps_hold">შეეხეთ <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g> და ბოლო შეხებისას დატოვეთ თითები ეკრანზე უძრავად სულ მცირე <xliff:g id="hold">%3$d</xliff:g> მწ.</string>
     <string name="gesture_trainer_how_three_finger_hand">გამოიყენეთ ცერი, საჩვენებელი და შუა თითი.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">საჩვენებელი და შუა თითი ერთმანეთის გვერდით დადეთ, ხოლო ცერი და არათითი რამდენიმე სანტიმეტრის მოშორებით ორივე მხარეს. შემდეგ ოთხივე თითის წვერი ერთ წერტილში შეაერთეთ.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">შერყევები სუსტია. უფრო მაღალი „<xliff:g id="setting">%1$s</xliff:g>“ უფრო სუსტ შერყევებს ამოიცნობს და შეიძლება ტელეფონის ტარებაც შერყევად ამოიცნოს.</string>
     <string name="gesture_trainer_advice_two_stroke_time">მეორე გადაფურცვლა გვიან იწყება. უფრო გრძელი „<xliff:g id="setting">%1$s</xliff:g>“ უფრო გვიან მეორე გადაფურცვლას უშვებს, ხოლო ცალკეული გადაფურცვლა გაშვებამდე უფრო დიდხანს ელოდება.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> ჩართულია.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> გამორთულია: ორი თითით გადაფურცვლები აპს გადაახვევს და წინ-უკან გასმაც ძირითადად გადაახვევს. პარამეტრის ჩართვისას ორი თითით გადაფურცვლები გადახვევის ნაცვლად SandFly-ის ბრძანებებს უშვებს.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> გამორთულია: ორი თითით გადაფურცვლები აპს გადაახვევს და წინ-უკან გასმაც ძირითადად გადაახვევს. პარამეტრის ჩართვისას ორი თითით გადაფურცვლები გადახვევის ნაცვლად Karsa-ის ბრძანებებს უშვებს.</string>
     <string name="gesture_trainer_measure_first_stroke">პირველი გადაფურცვლა <xliff:g id="ms">%1$d</xliff:g> მწ</string>
     <string name="gesture_trainer_measure_second_stroke">მეორე გადაფურცვლა <xliff:g id="ms">%1$d</xliff:g> მწ</string>
     <string name="gesture_trainer_measure_whole_gesture">მთელი ჟესტი <xliff:g id="ms">%1$d</xliff:g> მწ</string>

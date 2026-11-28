@@ -89,7 +89,7 @@ class CustomBrailleCharactersTest {
       )
     assertEquals(
       """
-      # SandFly custom braille characters
+      # Karsa custom braille characters
       punctuation \x0029 56-2356
       always \x0029 56-2356
       math \x003d 3-2356

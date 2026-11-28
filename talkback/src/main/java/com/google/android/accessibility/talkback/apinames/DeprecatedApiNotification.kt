@@ -29,9 +29,9 @@ import com.google.android.accessibility.utils.DeprecatedApiNames
 
 /**
  * Posts a notification when a debuggable app, which is almost always a developer's own build, uses
- * a deprecated API name, so that its developer sees it without reading SandFly's log. Release builds
+ * a deprecated API name, so that its developer sees it without reading Karsa's log. Release builds
  * of apps get only the log warning. One notification per app, listing each name it used while
- * SandFly runs.
+ * Karsa runs.
  */
 object DeprecatedApiNotification {
   private const val NOTIFICATION_ID_BASE = 0x0DE9_0000

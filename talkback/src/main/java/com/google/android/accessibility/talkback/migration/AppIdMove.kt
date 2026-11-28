@@ -22,8 +22,8 @@ import android.os.Build
 import java.security.MessageDigest
 
 /**
- * The move from Backtalk Aaron, app ID io.github.aaron_gh.backtalk, to SandFly, app ID
- * io.github.aaron_gh.sandfly.
+ * The move from Backtalk Aaron, app ID io.github.aaron_gh.backtalk, to Karsa, app ID
+ * io.github.starkrush123.karsa.
  *
  * The old app installs the new one, shares its settings with it through [SettingsExportProvider],
  * and turns itself off when the new one tells it through [HandOverReceiver]. The two apps are
@@ -34,17 +34,17 @@ object AppIdMove {
   /** The app ID of Backtalk Aaron. */
   const val OLD_PACKAGE = "io.github.aaron_gh.backtalk"
 
-  /** The app ID of SandFly. */
-  const val NEW_PACKAGE = "io.github.aaron_gh.sandfly"
+  /** The app ID of Karsa. */
+  const val NEW_PACKAGE = "io.github.starkrush123.karsa"
 
   /** SHA-256 of the certificate that Backtalk Aaron is signed with. */
   const val OLD_CERT_SHA256 = "dab34c182d6f17df819cebf20854dcf38189b3414d363465dd6ce0fefc43616c"
 
-  /** SHA-256 of the certificate that SandFly is signed with. */
+  /** SHA-256 of the certificate that Karsa is signed with. */
   const val NEW_CERT_SHA256 = "bd5fd3c56cabfb69fdbc851aae7ba1e955c9e971caab1a8115c61243d46f576a"
 
   /** Sent by the new app to the old one when the new screen reader is on. */
-  const val ACTION_HAND_OVER = "io.github.aaron_gh.sandfly.action.HAND_OVER"
+  const val ACTION_HAND_OVER = "io.github.starkrush123.karsa.action.HAND_OVER"
 
   /** The class of the screen reader service, the same in both apps. */
   const val SERVICE_CLASS = "com.google.android.marvin.talkback.TalkBackService"
@@ -68,7 +68,7 @@ object AppIdMove {
   enum class InstallKind {
     /** The APK is a newer build of this app. */
     UPDATE,
-    /** The APK is SandFly, which installs next to this app. */
+    /** The APK is Karsa, which installs next to this app. */
     MOVE,
     /** The APK is something else. */
     REFUSE,
@@ -77,7 +77,7 @@ object AppIdMove {
   /**
    * Decides how to install an APK whose app ID is [apkPackage] while this app is [ownPackage].
    * [sameSigner] is false only when the APK is known to be signed with a different key than this
-   * app, and [newSigner] only when it is known not to be signed with SandFly's key.
+   * app, and [newSigner] only when it is known not to be signed with Karsa's key.
    */
   fun installKind(
     apkPackage: String?,

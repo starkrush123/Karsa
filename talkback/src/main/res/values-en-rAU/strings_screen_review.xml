@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Review end of line</string>
     <string name="keycombo_menu_review_click">Click at review cursor</string>
     <string name="keycombo_menu_review_long_click">Long click at review cursor</string>
-    <string name="keycombo_menu_review_move_to_focus">Move review cursor to SandFly focus</string>
-    <string name="keycombo_menu_focus_review_cursor">Move SandFly focus to review cursor</string>
+    <string name="keycombo_menu_review_move_to_focus">Move review cursor to Karsa focus</string>
+    <string name="keycombo_menu_focus_review_cursor">Move Karsa focus to review cursor</string>
     <string name="keycombo_menu_review_cursor_on">Turn on review cursor</string>
     <string name="keycombo_menu_review_cursor_off">Turn off review cursor</string>
     <string name="keycombo_menu_recognize_screen_text">Recognise text on screen</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">No next object</string>
     <string name="object_navigation_no_previous">No previous object</string>
     <string name="no_focusable_item">No focusable item</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">Pass keys without the SandFly key to this app</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Pass keys without the Karsa key to this app</string>
     <string name="pass_keys_to_app_on">Passing keys to %1$s</string>
     <string name="pass_keys_to_app_off">Not passing keys to %1$s</string>
     <plurals name="object_navigation_group">
         <item quantity="one">Group, %d item</item>
         <item quantity="other">Group, %d items</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">Turn SandFly keyboard input on or off</string>
-    <string name="keyboard_input_off">SandFly keyboard input off</string>
-    <string name="keyboard_input_on">SandFly keyboard input on</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Turn Karsa keyboard input on or off</string>
+    <string name="keyboard_input_off">Karsa keyboard input off</string>
+    <string name="keyboard_input_on">Karsa keyboard input on</string>
 </resources>

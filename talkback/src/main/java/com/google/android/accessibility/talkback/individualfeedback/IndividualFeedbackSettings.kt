@@ -42,7 +42,7 @@ object IndividualFeedbackSettings {
   /** The sound after emoji names, with Verbosity > After emoji names set to Play a sound. */
   const val EMOJI = "emoji"
 
-  /** SandFly AI's agent sounds, which builds without SandFly AI leave out. */
+  /** Karsa AI's agent sounds, which builds without Karsa AI leave out. */
   val AGENT_SOUNDS =
     listOf(
       FeedbackItem("agentic_interaction_start", R.string.individual_sound_agentic_interaction_start),
@@ -100,7 +100,7 @@ object IndividualFeedbackSettings {
       FeedbackItem("browse_mode_off_v4_2", R.string.individual_sound_browse_mode_off),
       FeedbackItem("keyboard_opened", R.string.individual_sound_keyboard_opened),
       FeedbackItem("keyboard_closed", R.string.individual_sound_keyboard_closed),
-      FeedbackItem("sandfly_notification", R.string.individual_sound_sandfly_notification),
+      FeedbackItem("karsa_notification", R.string.individual_sound_karsa_notification),
       FeedbackItem("full_charge", R.string.individual_sound_full_charge),
       FeedbackItem(
         "radial_menu",
@@ -217,8 +217,8 @@ object IndividualFeedbackSettings {
       FeedbackItem("keyboard_opened_pattern", R.string.individual_sound_keyboard_opened),
       FeedbackItem("keyboard_closed_pattern", R.string.individual_sound_keyboard_closed),
       FeedbackItem(
-        "sandfly_notification_pattern",
-        R.string.individual_sound_sandfly_notification,
+        "karsa_notification_pattern",
+        R.string.individual_sound_karsa_notification,
       ),
       FeedbackItem("full_charge_pattern", R.string.individual_sound_full_charge),
       FeedbackItem(

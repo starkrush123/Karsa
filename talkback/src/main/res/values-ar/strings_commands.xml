@@ -21,14 +21,14 @@
     <string name="command_replace_gesture">الإيماءة «<xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g>» تنفّذ الأمر «<xliff:g id="old_command" example="Read from top">%2$s</xliff:g>». هل تريد استخدامها للأمر «<xliff:g id="new_command" example="Describe image">%3$s</xliff:g>» بدلاً منه؟</string>
     <string name="commands_category_activation">التفعيل</string>
     <string name="commands_category_media">الوسائط ومستوى الصوت</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">التنقّل في الصفحات</string>
     <string name="commands_category_speech">الكلام</string>
     <string name="commands_category_tables">الجداول</string>
     <string name="commands_category_web">الويب</string>
     <string name="item_list_current">الحالية</string>
     <string name="item_list_not_in_reading_controls">غير موجودة في عناصر التحكّم في القراءة</string>
-    <string name="item_list_not_in_sandfly_menu">غير موجودة في قائمة SandFly</string>
+    <string name="item_list_not_in_karsa_menu">غير موجودة في قائمة Karsa</string>
     <string name="item_list_options">الخيارات</string>
     <string name="sounds_category_sounds">الأصوات</string>
     <string name="sounds_category_vibration">الاهتزاز</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm">هل تريد حذف <xliff:g id="name" example="AI">%1$s</xliff:g> وكل ما فيها؟</string>
     <string name="menu_moved">تم النقل إلى <xliff:g id="place" example="AI">%1$s</xliff:g></string>
     <string name="menu_reset">إعادة الضبط إلى الإعداد التلقائي</string>
-    <string name="menu_reset_confirm">هل تريد إعادة ضبط قائمة SandFly إلى عناصرها وترتيبها التلقائيين؟</string>
+    <string name="menu_reset_confirm">هل تريد إعادة ضبط قائمة Karsa إلى عناصرها وترتيبها التلقائيين؟</string>
     <string name="menu_assign">الإيماءات واختصارات لوحة المفاتيح</string>
     <string name="shortcut_app_gestures_for_app">إيماءات هذا التطبيق</string>
     <string name="title_pref_shizuku_root_screen">Shizuku والجذر</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">نفّذ الإيماءة.</string>
     <string name="command_gesture_not_assignable">يتعذّر تخصيص <xliff:g id="gesture" example="Pinch">%1$s</xliff:g></string>
     <string name="command_run">تنفيذ الأمر</string>
-    <string name="command_add_to_sandfly_menu">إضافة إلى قائمة SandFly</string>
-    <string name="command_remove_from_sandfly_menu">إزالة من قائمة SandFly</string>
-    <string name="command_added_to_sandfly_menu">تمت إضافة <xliff:g id="command" example="Describe image">%1$s</xliff:g> إلى قائمة SandFly</string>
-    <string name="command_removed_from_sandfly_menu">تمت إزالة <xliff:g id="command" example="Describe image">%1$s</xliff:g> من قائمة SandFly</string>
+    <string name="command_add_to_karsa_menu">إضافة إلى قائمة Karsa</string>
+    <string name="command_remove_from_karsa_menu">إزالة من قائمة Karsa</string>
+    <string name="command_added_to_karsa_menu">تمت إضافة <xliff:g id="command" example="Describe image">%1$s</xliff:g> إلى قائمة Karsa</string>
+    <string name="command_removed_from_karsa_menu">تمت إزالة <xliff:g id="command" example="Describe image">%1$s</xliff:g> من قائمة Karsa</string>
     <string name="commands_search_hint">البحث في الأوامر</string>
     <plurals name="commands_search_results">
         <item quantity="zero"><xliff:g id="count" example="12">%d</xliff:g> أمر</item>

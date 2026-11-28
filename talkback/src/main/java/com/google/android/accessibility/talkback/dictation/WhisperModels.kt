@@ -232,7 +232,7 @@ class WhisperModels private constructor(context: Context) {
   }
 
   /**
-   * Copies the model file at [uri], named [name], into SandFly and uses it, and calls [onDone] on
+   * Copies the model file at [uri], named [name], into Karsa and uses it, and calls [onDone] on
    * the main thread with null, or why it failed. A file that doesn't start as whisper.cpp's models
    * do is refused, and so is one larger than [MAX_CUSTOM_BYTES].
    */

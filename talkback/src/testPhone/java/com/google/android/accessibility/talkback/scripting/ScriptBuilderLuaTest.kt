@@ -134,7 +134,7 @@ class ScriptBuilderLuaTest {
   }
 
   @Test
-  fun deviceAndSystemCalls_reachSandFly() {
+  fun deviceAndSystemCalls_reachKarsa() {
     val host = Host()
     val engine = LuaEngine(host, false)
     engine.start(prelude, 32L * 1024 * 1024)

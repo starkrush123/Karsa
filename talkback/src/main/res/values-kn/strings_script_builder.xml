@@ -162,7 +162,7 @@
     <string name="script_builder_speech_find">ಬದಲಿಸಬೇಕಾದ ಪಠ್ಯ</string>
     <string name="script_builder_speech_replace_with">ಇದರಿಂದ ಬದಲಿಸಿ</string>
     <string name="script_builder_speech_text">ಪಠ್ಯ</string>
-    <string name="script_builder_speech_text_help">{text} ಎಂಬುದು SandFly ಹೇಳುತ್ತಿದ್ದ ಮಾತು.</string>
+    <string name="script_builder_speech_text_help">{text} ಎಂಬುದು Karsa ಹೇಳುತ್ತಿದ್ದ ಮಾತು.</string>
     <string name="script_builder_when_app_leave">ಆ್ಯಪ್ ಮುಚ್ಚಿದಾಗ</string>
     <string name="script_builder_when_text_change">ಪಠ್ಯ ಬದಲಾದಾಗ</string>
     <string name="script_builder_when_content_change">ಸ್ಕ್ರೀನ್ ಬದಲಾದಾಗ</string>
@@ -182,7 +182,7 @@
     <string name="script_builder_time">ಸಮಯ</string>
     <string name="script_builder_time_error">08:30 ರಂತಹ ಸಮಯವನ್ನು ನಮೂದಿಸಿ</string>
     <string name="script_builder_command_defaults">ಹಂಚಿಕೊಂಡಾಗ ಡೀಫಾಲ್ಟ್</string>
-    <string name="script_builder_command_menu">SandFly ಮೆನುವಿನಲ್ಲಿ</string>
+    <string name="script_builder_command_menu">Karsa ಮೆನುವಿನಲ್ಲಿ</string>
     <string name="script_builder_command_control">ಓದುವಿಕೆ ನಿಯಂತ್ರಣವಾಗಿ</string>
     <string name="script_builder_command_gesture">ಗೆಸ್ಚರ್</string>
     <string name="script_builder_command_keys">ಕೀಗಳು</string>
@@ -219,7 +219,7 @@
         <item quantity="other">%1$d ಹಂತಗಳವರೆಗೆ</item>
     </plurals>
     <string name="script_builder_change_speech">ಮಾತು ಬದಲಿಸಿ</string>
-    <string name="script_builder_change_speech_summary">ಐಟಂಗಾಗಿ SandFly ಹೇಳುವುದನ್ನು ತೆಗೆದುಹಾಕಿ, ಬದಲಿಸಿ ಅಥವಾ ಮರುಕ್ರಮಗೊಳಿಸಿ</string>
+    <string name="script_builder_change_speech_summary">ಐಟಂಗಾಗಿ Karsa ಹೇಳುವುದನ್ನು ತೆಗೆದುಹಾಕಿ, ಬದಲಿಸಿ ಅಥವಾ ಮರುಕ್ರಮಗೊಳಿಸಿ</string>
     <string name="script_builder_edits">ಸಂಪಾದನೆಗಳು</string>
     <string name="script_builder_add_edit">ಸಂಪಾದನೆ ಸೇರಿಸಿ</string>
     <string name="script_builder_edit_remove">ಪಠ್ಯ ತೆಗೆದುಹಾಕಿ</string>
@@ -272,9 +272,9 @@
     <string name="script_builder_read_place">ಇದರೊಳಗಿನ ಐಟಂ %1$s</string>
     <string name="script_builder_read_text_before">ಇದರ ಮೊದಲಿನ ಪಠ್ಯ</string>
     <string name="script_builder_read_above">ಖಾಲಿಯಾಗಿದ್ದರೆ, ಮೇಲಿನ ಐಟಂ ಬಳಸಿ</string>
-    <string name="script_ai_build">SandFly Pro ಮೂಲಕ ಸ್ಕ್ರಿಪ್ಟ್ ನಿರ್ಮಿಸಿ</string>
-    <string name="script_ai_change">SandFly Pro ಮೂಲಕ ಬದಲಾಯಿಸಿ</string>
-    <string name="script_ai_review">SandFly Pro ಬರೆದದ್ದು</string>
+    <string name="script_ai_build">Karsa Pro ಮೂಲಕ ಸ್ಕ್ರಿಪ್ಟ್ ನಿರ್ಮಿಸಿ</string>
+    <string name="script_ai_change">Karsa Pro ಮೂಲಕ ಬದಲಾಯಿಸಿ</string>
+    <string name="script_ai_review">Karsa Pro ಬರೆದದ್ದು</string>
     <string name="script_ai_held">ಸ್ವೀಕರಿಸುವವರೆಗೆ ಅನುಮತಿಸಲಾಗಿಲ್ಲ: %1$s</string>
     <string name="script_ai_accept">ಸ್ವೀಕರಿಸು</string>
     <string name="script_ai_ask_changes">ಬದಲಾವಣೆಗಳನ್ನು ಕೇಳು</string>

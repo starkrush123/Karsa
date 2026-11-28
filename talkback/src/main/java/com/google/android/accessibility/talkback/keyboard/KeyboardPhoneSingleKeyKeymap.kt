@@ -21,26 +21,26 @@ import com.google.android.accessibility.talkback.R
 /**
  * The default shortcuts of the keyboard phone single-key keymap, for the same phones as the keyboard
  * phone keymap, by keys alone. Single keys work outside text fields being edited, Shift with most of
- * them goes the other way, and the SandFly key with any of them does the same anywhere, text fields
- * too, so SandFly key + Space moves out of a text field. Space moves by item, as the space bar
+ * them goes the other way, and the Karsa key with any of them does the same anywhere, text fields
+ * too, so Karsa key + Space moves out of a text field. Space moves by item, as the space bar
  * scrolls on BlackBerry, and T and B go to the top and bottom, as on BlackBerry. Enter activates the
- * item SandFly focus moved to; after typing, it goes to the app. Alt pressed twice plays or pauses
+ * item Karsa focus moved to; after typing, it goes to the app. Alt pressed twice plays or pauses
  * media and answers calls.
  *
- * In browse mode, letters move by element as in the SandFly keymap's browse mode: B buttons, C
+ * In browse mode, letters move by element as in the Karsa keymap's browse mode: B buttons, C
  * combo boxes, D landmarks, I list items, K links, L lists, R radio buttons, T tables, U unvisited
  * links, V visited links, X check boxes and 1 to 6 heading levels, with Shift backwards, besides H,
- * F, E and G, which do the same in and outside browse mode. The SandFly key with one of these
- * letters does what the letter does outside browse mode, such as SandFly key + B to the bottom. The
- * SandFly key pressed twice turns browse mode on or off.
+ * F, E and G, which do the same in and outside browse mode. The Karsa key with one of these
+ * letters does what the letter does outside browse mode, such as Karsa key + B to the bottom. The
+ * Karsa key pressed twice turns browse mode on or off.
  *
- * Written for Sym as the SandFly key; none uses Meta, so Right Alt, Alt and Meta can be the SandFly
- * key too. Where Alt is the SandFly key, Alt pressed twice stays Play or pause, and SandFly key + Q
+ * Written for Sym as the Karsa key; none uses Meta, so Right Alt, Alt and Meta can be the Karsa
+ * key too. Where Alt is the Karsa key, Alt pressed twice stays Play or pause, and Karsa key + Q
  * turns browse mode on or off.
  */
 object KeyboardPhoneSingleKeyKeymap : KeymapDefaults() {
-  /** The SandFly key pressed twice on its own; before [defaults], which uses it. */
-  private val SANDFLY_KEY_TWICE: KeyCombo =
+  /** The Karsa key pressed twice on its own; before [defaults], which uses it. */
+  private val KARSA_KEY_TWICE: KeyCombo =
     KeyCombo.modifierKeys(NONE, /* triggerModifierUsed= */ true).withPressType(KeyCombo.PRESSED_TWICE)
 
   override val defaults: Map<Int, KeyCombo> =
@@ -85,9 +85,9 @@ object KeyboardPhoneSingleKeyKeymap : KeymapDefaults() {
         KeyEvent.KEYCODE_G,
       )
 
-      // Browse mode: the SandFly keymap's letters, which come before the keys above while browse
+      // Browse mode: the Karsa keymap's letters, which come before the keys above while browse
       // mode is on. H, F, E and G are the same in both.
-      put(R.string.keycombo_shortcut_other_toggle_browse_mode_extra, SANDFLY_KEY_TWICE)
+      put(R.string.keycombo_shortcut_other_toggle_browse_mode_extra, KARSA_KEY_TWICE)
       inBrowseModePair(
         R.string.keycombo_shortcut_navigate_next_aria_landmark,
         R.string.keycombo_shortcut_navigate_previous_aria_landmark,
@@ -178,52 +178,52 @@ object KeyboardPhoneSingleKeyKeymap : KeymapDefaults() {
       put(R.string.keycombo_shortcut_global_describe_image, plain(NONE, KeyEvent.KEYCODE_A))
       put(R.string.keycombo_shortcut_global_hide_or_show_screen, plain(NONE, KeyEvent.KEYCODE_Z))
 
-      // SandFly and the keyboard.
+      // Karsa and the keyboard.
       put(R.string.keycombo_shortcut_other_show_keyboard_shortcuts_dialog, plain(NONE, KeyEvent.KEYCODE_Q))
       put(R.string.keycombo_shortcut_toggle_pass_keys_to_app, plain(SHIFT, KeyEvent.KEYCODE_Q))
-      // Only with the SandFly key: with keyboard input off, or for the next key, every other key
+      // Only with the Karsa key: with keyboard input off, or for the next key, every other key
       // goes to the app.
       put(
         R.string.keycombo_shortcut_global_toggle_key_combo_pass_through_once,
-        sandFly(NONE, KeyEvent.KEYCODE_P),
+        karsa(NONE, KeyEvent.KEYCODE_P),
       )
-      put(R.string.keycombo_shortcut_toggle_keyboard_input, sandFly(SHIFT, KeyEvent.KEYCODE_P))
+      put(R.string.keycombo_shortcut_toggle_keyboard_input, karsa(SHIFT, KeyEvent.KEYCODE_P))
       // Keyboard practice speaks each key and its command: K for keys.
-      put(R.string.keycombo_shortcut_toggle_key_practice, sandFly(SHIFT, KeyEvent.KEYCODE_K))
-      // A touch held on the focused item, as for recording a voice message: V for voice. The SandFly
+      put(R.string.keycombo_shortcut_toggle_key_practice, karsa(SHIFT, KeyEvent.KEYCODE_K))
+      // A touch held on the focused item, as for recording a voice message: V for voice. The Karsa
       // key and V are under the two thumbs, so both are easy to hold down.
-      put(R.string.keycombo_shortcut_touch_hold_focus, sandFly(NONE, KeyEvent.KEYCODE_V))
-      // No Ctrl: the SandFly key with the volume keys changes the speech rate, with Shift the speech
+      put(R.string.keycombo_shortcut_touch_hold_focus, karsa(NONE, KeyEvent.KEYCODE_V))
+      // No Ctrl: the Karsa key with the volume keys changes the speech rate, with Shift the speech
       // volume.
-      put(R.string.keycombo_shortcut_global_speech_rate_increase, sandFly(NONE, KeyEvent.KEYCODE_VOLUME_UP))
-      put(R.string.keycombo_shortcut_global_speech_rate_decrease, sandFly(NONE, KeyEvent.KEYCODE_VOLUME_DOWN))
+      put(R.string.keycombo_shortcut_global_speech_rate_increase, karsa(NONE, KeyEvent.KEYCODE_VOLUME_UP))
+      put(R.string.keycombo_shortcut_global_speech_rate_decrease, karsa(NONE, KeyEvent.KEYCODE_VOLUME_DOWN))
       put(
         R.string.keycombo_shortcut_global_speech_volume_increase,
-        sandFly(SHIFT, KeyEvent.KEYCODE_VOLUME_UP),
+        karsa(SHIFT, KeyEvent.KEYCODE_VOLUME_UP),
       )
       put(
         R.string.keycombo_shortcut_global_speech_volume_decrease,
-        sandFly(SHIFT, KeyEvent.KEYCODE_VOLUME_DOWN),
+        karsa(SHIFT, KeyEvent.KEYCODE_VOLUME_DOWN),
       )
     }
 
   // Touch can be locked from the keyboard, next to Z, which hides the screen. In text fields,
-  // with the SandFly keyboard, the SandFly key with O searches emoji, with C turns editing mode on
+  // with the Karsa keyboard, the Karsa key with O searches emoji, with C turns editing mode on
   // or off and with Y spells the password field, as in the keyboard phone keymap, and Alt + Space
   // chooses a symbol, as on BlackBerry keyboards.
   override val commandDefaults: Map<Int, KeyCombo> =
     mapOf(
       R.string.shortcut_value_toggle_touch_lock to plain(SHIFT, KeyEvent.KEYCODE_Z),
-      R.string.shortcut_value_search_emoji to sandFly(NONE, KeyEvent.KEYCODE_O),
-      R.string.shortcut_value_toggle_editing_mode to sandFly(NONE, KeyEvent.KEYCODE_C),
-      R.string.shortcut_value_spell_password_field to sandFly(NONE, KeyEvent.KEYCODE_Y),
+      R.string.shortcut_value_search_emoji to karsa(NONE, KeyEvent.KEYCODE_O),
+      R.string.shortcut_value_toggle_editing_mode to karsa(NONE, KeyEvent.KEYCODE_C),
+      R.string.shortcut_value_spell_password_field to karsa(NONE, KeyEvent.KEYCODE_Y),
       R.string.shortcut_value_choose_symbol to editing(ALT, KeyEvent.KEYCODE_SPACE),
     )
 
-  // Alt pressed twice plays or pauses media; where Alt is the SandFly key, browse mode turns on and
-  // off with SandFly key + Q instead.
+  // Alt pressed twice plays or pauses media; where Alt is the Karsa key, browse mode turns on and
+  // off with Karsa key + Q instead.
   override val fallbackDefaults: Map<Int, KeyCombo> =
-    mapOf(R.string.keycombo_shortcut_other_toggle_browse_mode_extra to sandFly(NONE, KeyEvent.KEYCODE_Q))
+    mapOf(R.string.keycombo_shortcut_other_toggle_browse_mode_extra to karsa(NONE, KeyEvent.KEYCODE_Q))
 
   /** Puts [keyCode] for [next] and Shift + [keyCode] for [previous], outside text fields. */
   private fun MutableMap<Int, KeyCombo>.plainPair(next: Int, previous: Int, keyCode: Int) {

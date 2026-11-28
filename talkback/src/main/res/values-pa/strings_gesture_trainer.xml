@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> ਟੈਪ ਕਰੋ। ਉਂਗਲਾਂ ਇਕੱਠੇ ਰੱਖੋ ਅਤੇ ਇਕੱਠੇ ਚੁੱਕੋ, ਤੇਜ਼ੀ ਨਾਲ, ਸਲਾਈਡ ਕੀਤੇ ਬਿਨਾਂ।</string>
     <string name="gesture_trainer_how_taps_quick">ਟੈਪ ਤੇਜ਼ ਅਤੇ ਇੱਕੋ ਥਾਂ ’ਤੇ ਰੱਖੋ: ਅਗਲਾ ਟੈਪ ਪਿਛਲੇ ਟੈਪ ਤੋਂ <xliff:g id="gap">%1$d</xliff:g> ms ਦੇ ਅੰਦਰ ਆਉਣਾ ਚਾਹੀਦਾ ਹੈ।</string>
     <string name="gesture_trainer_how_hold">ਸਕ੍ਰੀਨ ਨੂੰ <xliff:g id="fingers">%1$s</xliff:g> ਇਕੱਠੇ ਛੂਹੋ ਅਤੇ ਉਂਗਲਾਂ ਨੂੰ ਸਲਾਈਡ ਕੀਤੇ ਬਿਨਾਂ ਘੱਟੋ-ਘੱਟ <xliff:g id="hold">%2$d</xliff:g> ms ਲਈ ਸਥਿਰ ਰੱਖੋ।</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">ਜੇ ਕੋਈ ਹੋਰ ਕਮਾਂਡ ਨਿਰਧਾਰਤ ਨਹੀਂ ਹੈ, ਤਾਂ ਇਹ ਇਸ਼ਾਰਾ SandFly ਨੂੰ ਬੰਦ ਕਰਦਾ ਹੈ। ਟ੍ਰੇਨਰ ਵਿੱਚ, ਇਹ ਕੁਝ ਨਹੀਂ ਚਲਾਉਂਦਾ।</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">ਜੇ ਕੋਈ ਹੋਰ ਕਮਾਂਡ ਨਿਰਧਾਰਤ ਨਹੀਂ ਹੈ, ਤਾਂ ਇਹ ਇਸ਼ਾਰਾ Karsa ਨੂੰ ਬੰਦ ਕਰਦਾ ਹੈ। ਟ੍ਰੇਨਰ ਵਿੱਚ, ਇਹ ਕੁਝ ਨਹੀਂ ਚਲਾਉਂਦਾ।</string>
     <string name="gesture_trainer_how_taps_hold"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> ਟੈਪ ਕਰੋ, ਅਤੇ ਆਖਰੀ ਟੈਪ ’ਤੇ ਉਂਗਲਾਂ ਨੂੰ ਘੱਟੋ-ਘੱਟ <xliff:g id="hold">%3$d</xliff:g> ms ਲਈ ਸਕ੍ਰੀਨ ’ਤੇ ਸਥਿਰ ਛੱਡ ਦਿਓ।</string>
     <string name="gesture_trainer_how_three_finger_hand">ਅੰਗੂਠਾ, ਪਹਿਲੀ ਉਂਗਲ ਅਤੇ ਵਿਚਕਾਰਲੀ ਉਂਗਲ ਵਰਤੋ।</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">ਪਹਿਲੀ ਅਤੇ ਵਿਚਕਾਰਲੀ ਉਂਗਲ ਨੂੰ ਇੱਕ-ਦੂਜੇ ਦੇ ਨਾਲ ਰੱਖੋ, ਅਤੇ ਅੰਗੂਠੇ ਤੇ ਅਨਾਮਿਕਾ ਨੂੰ ਦੋਵੇਂ ਪਾਸੇ ਕੁਝ ਸੈਂਟੀਮੀਟਰ ਦੂਰ ਰੱਖੋ। ਫਿਰ ਚਾਰੇ ਉਂਗਲਾਂ ਦੇ ਸਿਰਿਆਂ ਨੂੰ ਇੱਕ ਬਿੰਦੂ ’ਤੇ ਇਕੱਠਾ ਕਰੋ।</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">ਹਿਲਾਉਣਾ ਹਲਕਾ ਹੈ। <xliff:g id="setting">%1$s</xliff:g> ਵਧਾਉਣ ਨਾਲ ਹਲਕਾ ਹਿਲਾਉਣਾ ਖੋਜਿਆ ਜਾਂਦਾ ਹੈ, ਅਤੇ ਫ਼ੋਨ ਨੂੰ ਨਾਲ ਲਿਜਾਣਾ ਵੀ ਹਿਲਾਉਣ ਵਜੋਂ ਖੋਜਿਆ ਜਾ ਸਕਦਾ ਹੈ।</string>
     <string name="gesture_trainer_advice_two_stroke_time">ਦੂਜਾ ਸਵਾਈਪ ਦੇਰ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ। <xliff:g id="setting">%1$s</xliff:g> ਵਧਾਉਣ ਨਾਲ ਦੂਜਾ ਸਵਾਈਪ ਬਾਅਦ ਵਿੱਚ ਸ਼ੁਰੂ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਮਿਲਦੀ ਹੈ, ਅਤੇ ਫਿਰ ਇਕੱਲਾ ਸਵਾਈਪ ਚੱਲਣ ਤੋਂ ਪਹਿਲਾਂ ਹੋਰ ਉਡੀਕ ਕਰਦਾ ਹੈ।</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> ਚਾਲੂ ਹੈ।</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> ਬੰਦ ਹੈ: 2 ਉਂਗਲਾਂ ਵਾਲੇ ਸਵਾਈਪ ਐਪ ਨੂੰ ਸਕ੍ਰੋਲ ਕਰਦੇ ਹਨ, ਅਤੇ ਰਗੜਨਾ ਵੀ ਜ਼ਿਆਦਾਤਰ ਸਕ੍ਰੋਲ ਕਰਦਾ ਹੈ। ਸੈਟਿੰਗ ਚਾਲੂ ਹੋਣ ’ਤੇ, 2 ਉਂਗਲਾਂ ਵਾਲੇ ਸਵਾਈਪ ਸਕ੍ਰੋਲ ਕਰਨ ਦੀ ਬਜਾਏ SandFly ਕਮਾਂਡਾਂ ਚਲਾਉਂਦੇ ਹਨ।</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> ਬੰਦ ਹੈ: 2 ਉਂਗਲਾਂ ਵਾਲੇ ਸਵਾਈਪ ਐਪ ਨੂੰ ਸਕ੍ਰੋਲ ਕਰਦੇ ਹਨ, ਅਤੇ ਰਗੜਨਾ ਵੀ ਜ਼ਿਆਦਾਤਰ ਸਕ੍ਰੋਲ ਕਰਦਾ ਹੈ। ਸੈਟਿੰਗ ਚਾਲੂ ਹੋਣ ’ਤੇ, 2 ਉਂਗਲਾਂ ਵਾਲੇ ਸਵਾਈਪ ਸਕ੍ਰੋਲ ਕਰਨ ਦੀ ਬਜਾਏ Karsa ਕਮਾਂਡਾਂ ਚਲਾਉਂਦੇ ਹਨ।</string>
     <string name="gesture_trainer_measure_first_stroke">ਪਹਿਲਾ ਸਵਾਈਪ <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">ਦੂਜਾ ਸਵਾਈਪ <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">ਪੂਰਾ ਇਸ਼ਾਰਾ <xliff:g id="ms">%1$d</xliff:g> ms</string>

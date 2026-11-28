@@ -162,7 +162,7 @@
     <string name="script_builder_speech_find">Алмаштырылуучу текст</string>
     <string name="script_builder_speech_replace_with">Муну менен алмаштыруу</string>
     <string name="script_builder_speech_text">Текст</string>
-    <string name="script_builder_speech_text_help">{text} – SandFly айта турган текст.</string>
+    <string name="script_builder_speech_text_help">{text} – Karsa айта турган текст.</string>
     <string name="script_builder_when_app_leave">Колдонмо жабылганда</string>
     <string name="script_builder_when_text_change">Текст өзгөргөндө</string>
     <string name="script_builder_when_content_change">Экран өзгөргөндө</string>
@@ -182,7 +182,7 @@
     <string name="script_builder_time">Убакыт</string>
     <string name="script_builder_time_error">Убакытты киргизиңиз, мисалы 08:30</string>
     <string name="script_builder_command_defaults">Бөлүшкөндөгү демейки маанилер</string>
-    <string name="script_builder_command_menu">SandFly менюсунда</string>
+    <string name="script_builder_command_menu">Karsa менюсунда</string>
     <string name="script_builder_command_control">Окууну башкаруу элементи катары</string>
     <string name="script_builder_command_gesture">Жаңсоо</string>
     <string name="script_builder_command_keys">Баскычтар</string>
@@ -219,7 +219,7 @@
         <item quantity="other">%1$d деңгээлге чейин</item>
     </plurals>
     <string name="script_builder_change_speech">Кепти өзгөртүү</string>
-    <string name="script_builder_change_speech_summary">SandFly объект үчүн айткан кепти алып салуу, алмаштыруу же кайра иреттөө</string>
+    <string name="script_builder_change_speech_summary">Karsa объект үчүн айткан кепти алып салуу, алмаштыруу же кайра иреттөө</string>
     <string name="script_builder_edits">Түзөтүүлөр</string>
     <string name="script_builder_add_edit">Түзөтүү кошуу</string>
     <string name="script_builder_edit_remove">Текстти алып салуу</string>
@@ -272,9 +272,9 @@
     <string name="script_builder_read_place">Ичиндеги %1$s объекти</string>
     <string name="script_builder_read_text_before">Алдындагы текст</string>
     <string name="script_builder_read_above">Бош болсо, жогорудагы объектти колдонуу</string>
-    <string name="script_ai_build">SandFly Pro менен скрипт түзүү</string>
-    <string name="script_ai_change">SandFly Pro менен өзгөртүү</string>
-    <string name="script_ai_review">SandFly Pro жазган</string>
+    <string name="script_ai_build">Karsa Pro менен скрипт түзүү</string>
+    <string name="script_ai_change">Karsa Pro менен өзгөртүү</string>
+    <string name="script_ai_review">Karsa Pro жазган</string>
     <string name="script_ai_held">Кабыл алынганга чейин уруксат жок: %1$s</string>
     <string name="script_ai_accept">Кабыл алуу</string>
     <string name="script_ai_ask_changes">Өзгөртүүлөрдү суроо</string>

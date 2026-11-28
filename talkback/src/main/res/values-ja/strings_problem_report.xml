@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">再現手順</string>
     <string name="title_pref_problem_report_email">返信先メールアドレス</string>
     <string name="title_pref_problem_report_device">デバイス情報を含める</string>
-    <string name="title_pref_problem_report_log">SandFly ログを含める</string>
+    <string name="title_pref_problem_report_log">Karsa ログを含める</string>
     <string name="summary_pref_problem_report_log">画面のテキストが含まれる場合があります</string>
     <string name="title_pref_problem_report_send">送信</string>
     <string name="summary_pref_problem_report_sending">送信中</string>

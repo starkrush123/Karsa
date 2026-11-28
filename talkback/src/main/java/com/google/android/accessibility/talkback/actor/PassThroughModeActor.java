@@ -175,7 +175,7 @@ public class PassThroughModeActor {
 
   /**
    * Sets the pass-through region. While touch is locked it waits until touch unlocks, unless a
-   * feature holds the pass-through lock: the touches SandFly sends itself, such as Activate with a
+   * feature holds the pass-through lock: the touches Karsa sends itself, such as Activate with a
    * tap and held touches, need it to reach the app, as touch exploration drops locked touches.
    */
   private void setRegion(int displayId, Region region) {

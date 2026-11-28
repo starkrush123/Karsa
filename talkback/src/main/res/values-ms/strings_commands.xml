@@ -21,14 +21,14 @@
     <string name="command_replace_gesture"><xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g> menjalankan <xliff:g id="old_command" example="Read from top">%2$s</xliff:g>. Gunakannya untuk <xliff:g id="new_command" example="Describe image">%3$s</xliff:g>?</string>
     <string name="commands_category_activation">Pengaktifan</string>
     <string name="commands_category_media">Media dan kelantangan</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">Penatalan</string>
     <string name="commands_category_speech">Pertuturan</string>
     <string name="commands_category_tables">Jadual</string>
     <string name="commands_category_web">Web</string>
     <string name="item_list_current">Semasa</string>
     <string name="item_list_not_in_reading_controls">Tiada dalam kawalan bacaan</string>
-    <string name="item_list_not_in_sandfly_menu">Tiada dalam menu SandFly</string>
+    <string name="item_list_not_in_karsa_menu">Tiada dalam menu Karsa</string>
     <string name="item_list_options">Pilihan</string>
     <string name="sounds_category_sounds">Bunyi</string>
     <string name="sounds_category_vibration">Getaran</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm">Padam <xliff:g id="name" example="AI">%1$s</xliff:g> dan semua yang ada di dalamnya?</string>
     <string name="menu_moved">Dialihkan ke <xliff:g id="place" example="AI">%1$s</xliff:g></string>
     <string name="menu_reset">Tetapkan semula kepada lalai</string>
-    <string name="menu_reset_confirm">Tetapkan semula menu SandFly kepada item dan susunan lalai?</string>
+    <string name="menu_reset_confirm">Tetapkan semula menu Karsa kepada item dan susunan lalai?</string>
     <string name="menu_assign">Gerak isyarat dan pintasan papan kekunci</string>
     <string name="shortcut_app_gestures_for_app">Gerak isyarat untuk apl ini</string>
     <string name="title_pref_shizuku_root_screen">Shizuku dan root</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">Lakukan gerak isyarat.</string>
     <string name="command_gesture_not_assignable">Tidak dapat menetapkan <xliff:g id="gesture" example="Pinch">%1$s</xliff:g></string>
     <string name="command_run">Jalankan perintah</string>
-    <string name="command_add_to_sandfly_menu">Tambah pada menu SandFly</string>
-    <string name="command_remove_from_sandfly_menu">Alih keluar daripada menu SandFly</string>
-    <string name="command_added_to_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> ditambahkan pada menu SandFly</string>
-    <string name="command_removed_from_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> dialih keluar daripada menu SandFly</string>
+    <string name="command_add_to_karsa_menu">Tambah pada menu Karsa</string>
+    <string name="command_remove_from_karsa_menu">Alih keluar daripada menu Karsa</string>
+    <string name="command_added_to_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> ditambahkan pada menu Karsa</string>
+    <string name="command_removed_from_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> dialih keluar daripada menu Karsa</string>
     <string name="commands_search_hint">Cari perintah</string>
     <plurals name="commands_search_results">
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> perintah</item>

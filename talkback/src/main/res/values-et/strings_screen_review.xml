@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Rea lõpu ülevaatus</string>
     <string name="keycombo_menu_review_click">Klõpsamine ülevaatekursori kohal</string>
     <string name="keycombo_menu_review_long_click">Pikalt klõpsamine ülevaatekursori kohal</string>
-    <string name="keycombo_menu_review_move_to_focus">Ülevaatekursori viimine SandFlyi fookusesse</string>
-    <string name="keycombo_menu_focus_review_cursor">SandFlyi fookuse viimine ülevaatekursorile</string>
+    <string name="keycombo_menu_review_move_to_focus">Ülevaatekursori viimine Karsai fookusesse</string>
+    <string name="keycombo_menu_focus_review_cursor">Karsai fookuse viimine ülevaatekursorile</string>
     <string name="keycombo_menu_review_cursor_on">Ülevaatekursori sisselülitamine</string>
     <string name="keycombo_menu_review_cursor_off">Ülevaatekursori väljalülitamine</string>
     <string name="keycombo_menu_recognize_screen_text">Ekraanil oleva teksti tuvastamine</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">Järgmist objekti pole</string>
     <string name="object_navigation_no_previous">Eelmist objekti pole</string>
     <string name="no_focusable_item">Fokuseeritavat üksust pole</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">Ilma SandFlyi klahvita vajutatud klahvide edastamine sellele rakendusele</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Ilma Karsai klahvita vajutatud klahvide edastamine sellele rakendusele</string>
     <string name="pass_keys_to_app_on">Klahvid edastatakse rakendusele %1$s</string>
     <string name="pass_keys_to_app_off">Klahve ei edastata rakendusele %1$s</string>
     <plurals name="object_navigation_group">
         <item quantity="one">Rühm, %d üksus</item>
         <item quantity="other">Rühm, %d üksust</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">SandFlyi klaviatuurisisendi sisse- või väljalülitamine</string>
-    <string name="keyboard_input_off">SandFlyi klaviatuurisisend väljas</string>
-    <string name="keyboard_input_on">SandFlyi klaviatuurisisend sees</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Karsai klaviatuurisisendi sisse- või väljalülitamine</string>
+    <string name="keyboard_input_off">Karsai klaviatuurisisend väljas</string>
+    <string name="keyboard_input_on">Karsai klaviatuurisisend sees</string>
 </resources>

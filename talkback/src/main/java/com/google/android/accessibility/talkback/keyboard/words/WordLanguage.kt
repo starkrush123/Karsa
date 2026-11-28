@@ -18,7 +18,7 @@ package com.google.android.accessibility.talkback.keyboard.words
 import java.util.Locale
 
 /**
- * The languages of the SandFly keyboard's word lists, from TapType: the word list file in
+ * The languages of the Karsa keyboard's word lists, from TapType: the word list file in
  * `assets/word_lists`, letters typed for others that the keyboard may lack, and words always
  * written with a capital.
  */

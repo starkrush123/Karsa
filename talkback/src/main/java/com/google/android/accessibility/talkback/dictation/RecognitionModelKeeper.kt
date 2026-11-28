@@ -28,9 +28,9 @@ import java.util.concurrent.ScheduledThreadPoolExecutor
 import java.util.concurrent.TimeUnit
 
 /**
- * Keep recognition models loaded, Until SandFly stops: loads the on-device model a minute after
- * SandFly starts, and when that value is chosen. Releases Whisper and the on-device model when
- * SandFly stops, and when another value is chosen.
+ * Keep recognition models loaded, Until Karsa stops: loads the on-device model a minute after
+ * Karsa starts, and when that value is chosen. Releases Whisper and the on-device model when
+ * Karsa stops, and when another value is chosen.
  *
  * Loading and releasing run in order on one background thread, so that a release always comes
  * after a load that was under way.
@@ -79,7 +79,7 @@ class RecognitionModelKeeper(context: Context) {
       }
     }
 
-  /** Call when SandFly starts. */
+  /** Call when Karsa starts. */
   fun start() {
     if (started || stopped) return
     started = true
@@ -89,7 +89,7 @@ class RecognitionModelKeeper(context: Context) {
     if (untilStopped) schedulePreload(PRELOAD_DELAY_MS)
   }
 
-  /** Call when SandFly stops. Releases the models, whatever the setting. */
+  /** Call when Karsa stops. Releases the models, whatever the setting. */
   fun stop() {
     if (stopped) return
     stopped = true
@@ -107,7 +107,7 @@ class RecognitionModelKeeper(context: Context) {
   }
 
   private fun preload() {
-    // Anything that escapes would stop SandFly.
+    // Anything that escapes would stop Karsa.
     try {
       if (stopped || !ModelRetention.untilStopped(prefs)) return
       LocalModelManager.get(appContext).preload()
@@ -128,7 +128,7 @@ class RecognitionModelKeeper(context: Context) {
   private companion object {
     const val TAG = "RecognitionModelKeeper"
 
-    /** After SandFly starts, so that loading does not slow down the start. */
+    /** After Karsa starts, so that loading does not slow down the start. */
     const val PRELOAD_DELAY_MS = 60_000L
 
     /** Settings that change which on-device model answers requests, or whether one does. */

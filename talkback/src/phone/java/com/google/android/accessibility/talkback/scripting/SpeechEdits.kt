@@ -22,9 +22,9 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Edits of a text SandFly says, in order: removing and replacing text, removing repeated or
+ * Edits of a text Karsa says, in order: removing and replacing text, removing repeated or
  * unwanted parts, keeping the first parts, and saying something instead, before or after. Parts
- * are the pieces between commas, as SandFly joins an item's texts. Regular expressions are found
+ * are the pieces between commas, as Karsa joins an item's texts. Regular expressions are found
  * ignoring case, as in macros.
  */
 object SpeechEdits {

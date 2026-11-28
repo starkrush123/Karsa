@@ -164,7 +164,7 @@
     <string name="script_builder_speech_find">טקסט להחלפה</string>
     <string name="script_builder_speech_replace_with">החלפה ב-</string>
     <string name="script_builder_speech_text">טקסט</string>
-    <string name="script_builder_speech_text_help">{text} הוא מה ש-SandFly היה אומר.</string>
+    <string name="script_builder_speech_text_help">{text} הוא מה ש-Karsa היה אומר.</string>
     <string name="script_builder_when_app_leave">כשהאפליקציה נסגרת</string>
     <string name="script_builder_when_text_change">כשהטקסט משתנה</string>
     <string name="script_builder_when_content_change">כשהמסך משתנה</string>
@@ -184,7 +184,7 @@
     <string name="script_builder_time">שעה</string>
     <string name="script_builder_time_error">יש להזין שעה כמו 08:30</string>
     <string name="script_builder_command_defaults">ברירות מחדל בשיתוף</string>
-    <string name="script_builder_command_menu">בתפריט SandFly</string>
+    <string name="script_builder_command_menu">בתפריט Karsa</string>
     <string name="script_builder_command_control">ככפתור הקראה</string>
     <string name="script_builder_command_gesture">תנועה</string>
     <string name="script_builder_command_keys">מקשים</string>
@@ -223,7 +223,7 @@
         <item quantity="other">עד %1$d רמות</item>
     </plurals>
     <string name="script_builder_change_speech">שינוי הדיבור</string>
-    <string name="script_builder_change_speech_summary">הסרה, החלפה או שינוי סדר של מה ש-SandFly אומר עבור הפריט</string>
+    <string name="script_builder_change_speech_summary">הסרה, החלפה או שינוי סדר של מה ש-Karsa אומר עבור הפריט</string>
     <string name="script_builder_edits">עריכות</string>
     <string name="script_builder_add_edit">הוספת עריכה</string>
     <string name="script_builder_edit_remove">הסרת טקסט</string>
@@ -279,9 +279,9 @@
     <string name="script_builder_read_place">פריט %1$s שבתוכו</string>
     <string name="script_builder_read_text_before">טקסט לפניו</string>
     <string name="script_builder_read_above">אם ריק, שימוש בפריט שמעליו</string>
-    <string name="script_ai_build">בניית סקריפט עם SandFly Pro</string>
-    <string name="script_ai_change">שינוי עם SandFly Pro</string>
-    <string name="script_ai_review">נכתב על ידי SandFly Pro</string>
+    <string name="script_ai_build">בניית סקריפט עם Karsa Pro</string>
+    <string name="script_ai_change">שינוי עם Karsa Pro</string>
+    <string name="script_ai_review">נכתב על ידי Karsa Pro</string>
     <string name="script_ai_held">לא מותר עד לאישור: %1$s</string>
     <string name="script_ai_accept">אישור</string>
     <string name="script_ai_ask_changes">בקשת שינויים</string>

@@ -51,6 +51,14 @@
       android:summary="%s"
       android:title="@string/title_pref_swipe_start_time" />
   <com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
+      android:defaultValue="@string/pref_swipe_distance_default"
+      android:dialogTitle="@string/title_pref_swipe_distance"
+      android:entries="@array/pref_swipe_distance_entries"
+      android:entryValues="@array/pref_swipe_distance_values"
+      android:key="@string/pref_swipe_distance_key"
+      android:summary="%s"
+      android:title="@string/title_pref_swipe_distance" />
+  <com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
       android:defaultValue="@string/pref_two_stroke_swipe_time_default"
       android:dialogTitle="@string/title_pref_two_stroke_swipe_time"
       android:entries="@array/pref_two_stroke_swipe_time_entries"

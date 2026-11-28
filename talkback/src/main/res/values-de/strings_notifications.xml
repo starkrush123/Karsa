@@ -37,7 +37,7 @@
     <string name="notification_private_format_message">Wird anstelle des Inhalts einer privaten Benachrichtigung verwendet. Platzhalter: {app}, {category} und {time}.</string>
     <string name="notification_category_voice">Stimme</string>
     <string name="notification_voice_title">Stimme</string>
-    <string name="notification_voice_sandfly">SandFlys Stimme</string>
+    <string name="notification_voice_karsa">Karsas Stimme</string>
     <string name="notification_detect_language_title">Sprache erkennen</string>
     <string name="notification_detect_language_summary">Jede Benachrichtigung in ihrer Sprache vorlesen. Erfordert „Sprache automatisch wechseln“ in den Sprachausgabe-Einstellungen.</string>
     <string name="notification_sound_before_title">Ton vor Benachrichtigungen</string>
@@ -117,7 +117,7 @@
     <string name="notification_summary_newest_first_title">Das Neueste zuerst</string>
     <string name="notification_summary_name_title">Dein Name</string>
     <string name="notification_summary_gap_title">Pause zwischen Benachrichtigungen</string>
-    <string name="notification_summary_needs_sandfly">SandFly einschalten, um Benachrichtigungen vorzulesen</string>
+    <string name="notification_summary_needs_karsa">Karsa einschalten, um Benachrichtigungen vorzulesen</string>
     <string name="notification_summary_no_access">Benachrichtigungszugriff ist deaktiviert</string>
     <string name="notification_summary_morning">Guten Morgen.</string>
     <string name="notification_summary_afternoon">Guten Tag.</string>
@@ -199,7 +199,7 @@
     <string name="notification_outcome_busy">Nicht vorgelesen: eine andere Benachrichtigung wurde vorgelesen</string>
     <string name="notification_outcome_call">Als Anruf angekündigt</string>
     <string name="notification_outcome_waiting">Wartet aufs Vorlesen</string>
-    <string name="notification_outcome_sandfly_voice">Mit der SandFly-Stimme vorgelesen: Stimmprofil fehlgeschlagen</string>
+    <string name="notification_outcome_karsa_voice">Mit der Karsa-Stimme vorgelesen: Stimmprofil fehlgeschlagen</string>
     <string name="notification_outcome_silenced">Nicht vorgelesen: Sprachausgabe stummgeschaltet</string>
     <string name="notification_outcome_cancelled">Nicht vorgelesen: vor dem Start angehalten</string>
     <string name="notification_outcome_too_many">Nicht vorgelesen: zu viele Benachrichtigungen warten</string>
@@ -251,7 +251,7 @@
     <string name="notification_time_end">Bis</string>
     <string name="notification_time_days">Tage</string>
     <string name="notification_time_range"><xliff:g id="start" example="22:00">%1$s</xliff:g> bis <xliff:g id="end" example="07:00">%2$s</xliff:g></string>
-    <string name="notification_permission_needed">SandFly benötigt diese Berechtigung für diese Bedingung</string>
+    <string name="notification_permission_needed">Karsa benötigt diese Berechtigung für diese Bedingung</string>
     <string name="notification_cond_bluetooth"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g> ist verbunden</string>
     <string name="notification_cond_bluetooth_not"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g> ist nicht verbunden</string>
     <string name="notification_cond_bluetooth_any">Ein Bluetooth-Audiogerät ist verbunden</string>
@@ -296,13 +296,13 @@
     <string name="notification_action_always_read">auch während Ruhezeiten und zu anderen Zeiten vorlesen, zu denen Benachrichtigungen sonst nicht vorgelesen werden</string>
     <string name="notification_action_voice">mit einem Stimmprofil vorlesen</string>
     <string name="notification_action_voice_value">mit <xliff:g id="profile" example="DECtalk">%1$s</xliff:g> vorlesen</string>
-    <string name="notification_action_voice_sandfly">mit der Stimme von SandFly vorlesen</string>
+    <string name="notification_action_voice_karsa">mit der Stimme von Karsa vorlesen</string>
     <string name="notification_voice_removed">Entferntes Stimmprofil</string>
     <string name="notification_action_format_value">das Sprachausgabeformat <xliff:g id="format" example="{app}: {title}">%1$s</xliff:g> verwenden</string>
     <string name="notification_action_max_words_value">bis zu <xliff:g id="words" example="10 words">%1$s</xliff:g> vorlesen</string>
     <string name="notification_off">Aus</string>
     <string name="notification_on">An</string>
-    <string name="notification_never_again">Bis SandFly neu startet</string>
+    <string name="notification_never_again">Bis Karsa neu startet</string>
     <string name="notification_percent"><xliff:g id="percent" example="100">%1$d</xliff:g>%%</string>
     <string name="notification_speech_tile_label">Benachrichtigungen vorlesen</string>
     <string name="notification_speech_now_on">Vorlesen von Benachrichtigungen eingeschaltet</string>
@@ -313,8 +313,8 @@
     <string name="shortcut_read_last_notification">Letzte Benachrichtigung erneut vorlesen</string>
     <string name="shortcut_stop_notification">Vorlesen der Benachrichtigung beenden</string>
     <string name="notification_test_posting">Eine Testbenachrichtigung folgt in 5 Sekunden</string>
-    <string name="notification_test_not_allowed">Erlaube SandFly zuerst, Benachrichtigungen anzuzeigen</string>
-    <string name="notification_test_content_title">SandFly-Test</string>
+    <string name="notification_test_not_allowed">Erlaube Karsa zuerst, Benachrichtigungen anzuzeigen</string>
+    <string name="notification_test_content_title">Karsa-Test</string>
     <string name="notification_test_content_text">Dies ist eine Testbenachrichtigung. Sie wird mit deinen Benachrichtigungseinstellungen vorgelesen. 123456</string>
     <string name="notification_automation_on">Vorlesen von Benachrichtigungen einschalten</string>
     <string name="notification_automation_off">Vorlesen von Benachrichtigungen ausschalten</string>
@@ -398,5 +398,5 @@
         <item quantity="one"><xliff:g id="percent" example="1">%d</xliff:g> Prozent</item>
         <item quantity="other"><xliff:g id="percent" example="76">%d</xliff:g> Prozent</item>
     </plurals>
-    <string name="notification_over_other_voice_title">Mit anderer Stimme parallel zur SandFly-Sprachausgabe vorlesen</string>
+    <string name="notification_over_other_voice_title">Mit anderer Stimme parallel zur Karsa-Sprachausgabe vorlesen</string>
 </resources>

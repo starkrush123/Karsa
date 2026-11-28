@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_gesture_layout">ଜେଶ୍ଚର ଲେଆଉଟ</string>
-    <string name="gesture_layout_sandfly">SandFly ଜେଶ୍ଚର</string>
+    <string name="gesture_layout_karsa">Karsa ଜେଶ୍ଚର</string>
     <string name="gesture_layout_voiceover">VoiceOver ଜେଶ୍ଚର</string>
     <string name="gesture_layout_dialog_title">ଜେଶ୍ଚର ବାଛନ୍ତୁ</string>
-    <string name="title_pref_handle_two_finger_swipes">2ଟି ଆଙ୍ଗୁଠିର ସ୍ୱାଇପ୍ SandFlyରେ ପରିଚାଳନା କରନ୍ତୁ</string>
+    <string name="title_pref_handle_two_finger_swipes">2ଟି ଆଙ୍ଗୁଠିର ସ୍ୱାଇପ୍ Karsaରେ ପରିଚାଳନା କରନ୍ତୁ</string>
     <string name="title_pref_shortcut_4finger_1tap_top">ଉପର ଅର୍ଦ୍ଧରେ 4ଟି ଆଙ୍ଗୁଠିରେ ଟାପ୍ କରନ୍ତୁ</string>
     <string name="title_pref_shortcut_4finger_1tap_bottom">ତଳ ଅର୍ଦ୍ଧରେ 4ଟି ଆଙ୍ଗୁଠିରେ ଟାପ୍ କରନ୍ତୁ</string>
     <string name="shortcut_speak_position">ସ୍ଥିତି କୁହନ୍ତୁ</string>

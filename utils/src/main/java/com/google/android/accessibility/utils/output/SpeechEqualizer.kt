@@ -32,21 +32,21 @@ import org.json.JSONException
 import org.json.JSONObject
 
 /**
- * Voice effects for speech, set for SandFly default and for each voice profile: an 11-band graphic
+ * Voice effects for speech, set for Karsa default and for each voice profile: an 11-band graphic
  * equalizer and compression of the bass, voice and treble ranges. They filter speech that
  * [LowLatencyAudio] plays, and [SessionEqualizer] applies them to speech the engine plays itself.
  *
  * Each setting is the gain of every band in dB, separated by commas, then, if any effect is on, a
  * semicolon and the level of every effect, separated by commas. A missing or damaged setting is
- * flat with no effects. Presets that the user saves are shared by SandFly default and every voice
+ * flat with no effects. Presets that the user saves are shared by Karsa default and every voice
  * profile, in [PREF_PRESETS].
  */
 object SpeechEqualizer {
 
-  /** SandFly default's equalizer. */
+  /** Karsa default's equalizer. */
   const val PREF_DEFAULT = "pref_speech_equalizer"
 
-  /** Whether SandFly default's equalizer is on. Off keeps its gains. */
+  /** Whether Karsa default's equalizer is on. Off keeps its gains. */
   const val PREF_DEFAULT_ON = "pref_speech_equalizer_on"
 
   /**
@@ -152,18 +152,18 @@ object SpeechEqualizer {
       get() = name.lowercase()
   }
 
-  /** The setting that holds the equalizer of profile [profileId], or of SandFly default if empty. */
+  /** The setting that holds the equalizer of profile [profileId], or of Karsa default if empty. */
   @JvmStatic
   fun key(profileId: String): String =
     if (profileId.isEmpty()) PREF_DEFAULT else VoiceProfiles.key(profileId, VoiceProfiles.EQUALIZER)
 
-  /** The setting that says whether the equalizer of [profileId], or SandFly default's, is on. */
+  /** The setting that says whether the equalizer of [profileId], or Karsa default's, is on. */
   @JvmStatic
   fun onKey(profileId: String): String =
     if (profileId.isEmpty()) PREF_DEFAULT_ON
     else VoiceProfiles.key(profileId, VoiceProfiles.EQUALIZER_ON)
 
-  /** Whether [key] is an equalizer's gains or switch, of SandFly default or of a profile. */
+  /** Whether [key] is an equalizer's gains or switch, of Karsa default or of a profile. */
   @JvmStatic
   fun isKey(key: String?): Boolean =
     key != null &&
@@ -174,7 +174,7 @@ object SpeechEqualizer {
             key.endsWith("_" + VoiceProfiles.EQUALIZER_ON)) &&
           VoiceProfiles.isProfileKey(key)))
 
-  /** Whether the equalizer of [profileId], or SandFly default's if empty, is on. */
+  /** Whether the equalizer of [profileId], or Karsa default's if empty, is on. */
   @JvmStatic
   fun isOn(prefs: SharedPreferences, profileId: String): Boolean =
     try {
@@ -183,14 +183,14 @@ object SpeechEqualizer {
       true
     }
 
-  /** Turns the equalizer of [profileId], or SandFly default's if empty, on or off. */
+  /** Turns the equalizer of [profileId], or Karsa default's if empty, on or off. */
   @JvmStatic
   fun setOn(prefs: SharedPreferences, profileId: String, on: Boolean) {
     prefs.edit { putBoolean(onKey(profileId), on) }
   }
 
   /**
-   * Changes band [band] of the equalizer of [profileId], or SandFly default's if empty, by [step] dB
+   * Changes band [band] of the equalizer of [profileId], or Karsa default's if empty, by [step] dB
    * within [MAX_GAIN_DB], and returns its new gain.
    */
   @JvmStatic
@@ -201,16 +201,16 @@ object SpeechEqualizer {
     return gains[band]
   }
 
-  /** The gains of profile [profileId], or of SandFly default if empty. */
+  /** The gains of profile [profileId], or of Karsa default if empty. */
   @JvmStatic
   fun read(prefs: SharedPreferences, profileId: String): IntArray = parse(stored(prefs, profileId))
 
-  /** The effect levels of profile [profileId], or of SandFly default if empty. */
+  /** The effect levels of profile [profileId], or of Karsa default if empty. */
   @JvmStatic
   fun readEffects(prefs: SharedPreferences, profileId: String): IntArray =
     parseEffects(stored(prefs, profileId))
 
-  /** The gains and effect levels of profile [profileId], or of SandFly default if empty. */
+  /** The gains and effect levels of profile [profileId], or of Karsa default if empty. */
   @JvmStatic
   fun readValues(prefs: SharedPreferences, profileId: String): Values =
     parseValues(stored(prefs, profileId))
@@ -222,33 +222,33 @@ object SpeechEqualizer {
       null
     }
 
-  /** Saves [gains] for profile [profileId], or for SandFly default if empty, keeping its effects. */
+  /** Saves [gains] for profile [profileId], or for Karsa default if empty, keeping its effects. */
   @JvmStatic
   fun save(prefs: SharedPreferences, profileId: String, gains: IntArray) {
     save(prefs, profileId, Values(gains, readEffects(prefs, profileId)))
   }
 
-  /** Saves [effects] for profile [profileId], or for SandFly default if empty, keeping its gains. */
+  /** Saves [effects] for profile [profileId], or for Karsa default if empty, keeping its gains. */
   @JvmStatic
   fun saveEffects(prefs: SharedPreferences, profileId: String, effects: IntArray) {
     save(prefs, profileId, Values(read(prefs, profileId), effects))
   }
 
-  /** Saves [values] for profile [profileId], or for SandFly default if empty. */
+  /** Saves [values] for profile [profileId], or for Karsa default if empty. */
   @JvmStatic
   fun save(prefs: SharedPreferences, profileId: String, values: Values) {
     prefs.edit { putString(key(profileId), format(values)) }
   }
 
   /**
-   * The values of the voice in use, the active profile's or SandFly default's, or null if its
+   * The values of the voice in use, the active profile's or Karsa default's, or null if its
    * equalizer is off, or flat with no effects, and speech needs no filtering.
    */
   @JvmStatic
   fun inUse(prefs: SharedPreferences): Values? = inUse(prefs, VoiceProfiles.activeId(prefs))
 
   /**
-   * The values of profile [profileId], or of SandFly default if empty, or null if its equalizer is
+   * The values of profile [profileId], or of Karsa default if empty, or null if its equalizer is
    * off, or flat with no effects.
    */
   @JvmStatic

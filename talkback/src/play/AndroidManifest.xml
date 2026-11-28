@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The Google Play build: Google Play updates it, and it uses Shizuku through the SandFly add-on. -->
+<!-- The Google Play build: Google Play updates it, and it uses Shizuku through the Karsa add-on. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Binding to the SandFly add-on. The add-on defines it too, so that it exists whichever app
-         is installed first. Only apps signed with SandFly's key get it. -->
+    <!-- Binding to the Karsa add-on. The add-on defines it too, so that it exists whichever app
+         is installed first. Only apps signed with Karsa's key get it. -->
     <permission
         android:name="io.github.starkrush123.karsa.permission.ADDON"
         android:protectionLevel="signature" />

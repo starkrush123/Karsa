@@ -290,7 +290,7 @@ public class AccessibilityEventProcessor implements DisplayStateChangedListener 
     }
 
     if (KeyboardHover.isSentHover(event)) {
-      // Gboard reporting the hover SandFly sent it, not the user's touch exploration.
+      // Gboard reporting the hover Karsa sent it, not the user's touch exploration.
       LogUtils.v(
           TAG,
           "Dropped Gboard's %s for the hover sent to it",

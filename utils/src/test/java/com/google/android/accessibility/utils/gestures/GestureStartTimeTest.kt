@@ -63,8 +63,10 @@ class GestureStartTimeTest {
   private var y = 10 * pixelsPerCm
 
   @After
-  fun resetStartTime() =
+  fun resetStartTime() {
     GestureConfiguration.setSwipeStartTimeMs(GestureConfiguration.DEFAULT_SWIPE_START_TIME_MS)
+    GestureConfiguration.setSwipeDistanceCm(GestureConfiguration.DEFAULT_SWIPE_DISTANCE_CM)
+  }
 
   private fun send(action: Int) {
     val event = MotionEvent.obtain(downTime, SystemClock.uptimeMillis(), action, x, y, 0)
@@ -124,5 +126,34 @@ class GestureStartTimeTest {
     GestureConfiguration.setSwipeStartTimeMs(250)
     slowStartSwipeRight()
     assertEquals(listOf(GESTURE_SWIPE_RIGHT), completed)
+  }
+
+  @Test
+  fun swipeDistance_clampsInvalidValuesToDefault() {
+    GestureConfiguration.setSwipeDistanceCm(0f)
+    assertEquals(GestureConfiguration.DEFAULT_SWIPE_DISTANCE_CM, GestureConfiguration.getSwipeDistanceCm(), 0.001f)
+    GestureConfiguration.setSwipeDistanceCm(0.2f)
+    assertEquals(GestureConfiguration.DEFAULT_SWIPE_DISTANCE_CM, GestureConfiguration.getSwipeDistanceCm(), 0.001f)
+    GestureConfiguration.setSwipeDistanceCm(2.0f)
+    assertEquals(GestureConfiguration.DEFAULT_SWIPE_DISTANCE_CM, GestureConfiguration.getSwipeDistanceCm(), 0.001f)
+    GestureConfiguration.setSwipeDistanceCm(0.5f)
+    assertEquals(0.5f, GestureConfiguration.getSwipeDistanceCm(), 0.001f)
+    GestureConfiguration.setSwipeDistanceCm(1.3f)
+    assertEquals(1.3f, GestureConfiguration.getSwipeDistanceCm(), 0.001f)
+  }
+
+  @Test
+  fun shortSwipe_matchesAtDefaultDistanceButNotAtLongDistance() {
+    send(MotionEvent.ACTION_DOWN)
+    move(0.8f, 4, 10)
+    send(MotionEvent.ACTION_UP)
+    assertEquals(listOf(GESTURE_SWIPE_RIGHT), completed)
+
+    completed.clear()
+    GestureConfiguration.setSwipeDistanceCm(1.3f)
+    send(MotionEvent.ACTION_DOWN)
+    move(0.8f, 4, 10)
+    send(MotionEvent.ACTION_UP)
+    assertTrue(completed.isEmpty())
   }
 }

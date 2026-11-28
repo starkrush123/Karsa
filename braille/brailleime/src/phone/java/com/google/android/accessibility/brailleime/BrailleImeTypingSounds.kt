@@ -23,7 +23,7 @@ import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
 
 /**
  * Plays the braille keyboard's typing sounds, when the user turns on typing sounds: one for a
- * character, and one each for space, delete and new line. They play like SandFly's other sounds,
+ * character, and one each for space, delete and new line. They play like Karsa's other sounds,
  * the sound theme's if it has them.
  */
 object BrailleImeTypingSounds {
@@ -41,7 +41,7 @@ object BrailleImeTypingSounds {
       return
     }
     // The braille keyboard vibrates on its own. Typing sounds have their own switch, so they play
-    // also while SandFly's sound feedback is off.
+    // also while Karsa's sound feedback is off.
     BrailleIme.feedbackController()?.playOwnSwitchSound(key.resId, EVENT_ID_UNTRACKED)
   }
 }

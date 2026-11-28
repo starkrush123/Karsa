@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Revisar final de línea</string>
     <string name="keycombo_menu_review_click">Hacer clic en el cursor de revisión</string>
     <string name="keycombo_menu_review_long_click">Hacer clic largo en el cursor de revisión</string>
-    <string name="keycombo_menu_review_move_to_focus">Mover cursor de revisión al foco de SandFly</string>
-    <string name="keycombo_menu_focus_review_cursor">Mover foco de SandFly al cursor de revisión</string>
+    <string name="keycombo_menu_review_move_to_focus">Mover cursor de revisión al foco de Karsa</string>
+    <string name="keycombo_menu_focus_review_cursor">Mover foco de Karsa al cursor de revisión</string>
     <string name="keycombo_menu_review_cursor_on">Activar cursor de revisión</string>
     <string name="keycombo_menu_review_cursor_off">Desactivar cursor de revisión</string>
     <string name="keycombo_menu_recognize_screen_text">Reconocer texto en pantalla</string>
@@ -46,7 +46,7 @@
     <string name="object_navigation_no_next">No hay objeto siguiente</string>
     <string name="object_navigation_no_previous">No hay objeto anterior</string>
     <string name="no_focusable_item">No hay ningún elemento enfocable</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">Pasar teclas sin la tecla de SandFly a esta aplicación</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Pasar teclas sin la tecla de Karsa a esta aplicación</string>
     <string name="pass_keys_to_app_on">Se pasan las teclas a %1$s</string>
     <string name="pass_keys_to_app_off">No se pasan las teclas a %1$s</string>
     <plurals name="object_navigation_group">
@@ -54,7 +54,7 @@
         <item quantity="many">Grupo, %d de elementos</item>
         <item quantity="other">Grupo, %d elementos</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">Activar o desactivar la entrada de teclado de SandFly</string>
-    <string name="keyboard_input_off">Entrada de teclado de SandFly desactivada</string>
-    <string name="keyboard_input_on">Entrada de teclado de SandFly activada</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Activar o desactivar la entrada de teclado de Karsa</string>
+    <string name="keyboard_input_off">Entrada de teclado de Karsa desactivada</string>
+    <string name="keyboard_input_on">Entrada de teclado de Karsa activada</string>
 </resources>

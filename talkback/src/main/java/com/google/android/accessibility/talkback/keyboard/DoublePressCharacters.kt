@@ -20,12 +20,12 @@ import android.content.SharedPreferences
 import java.util.Locale
 
 /**
- * Double presses of the SandFly keyboard: a key pressed twice puts its double-press characters in
+ * Double presses of the Karsa keyboard: a key pressed twice puts its double-press characters in
  * place of the character the first press typed, such as G G for ğ, and Space pressed twice after a
  * letter or digit types a period and a space, with Double space types a period.
  */
 object DoublePressCharacters {
-  const val KEY = "pref_sandfly_keyboard_double_press"
+  const val KEY = "pref_karsa_keyboard_double_press"
 
   const val MAX_ENTRIES = 200
 

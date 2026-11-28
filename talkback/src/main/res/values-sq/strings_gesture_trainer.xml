@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Trokit <xliff:g id="taps">%1$s</xliff:g> me <xliff:g id="fingers">%2$s</xliff:g>. Vendosi gishtat njëkohësisht dhe ngriji njëkohësisht, shpejt, pa rrëshqitur.</string>
     <string name="gesture_trainer_how_taps_quick">Mbaji trokitjet të shpejta dhe në të njëjtin vend: trokitja tjetër duhet të vijë brenda <xliff:g id="gap">%1$d</xliff:g> ms pas së mëparshmes.</string>
     <string name="gesture_trainer_how_hold">Vendos <xliff:g id="fingers">%1$s</xliff:g> njëkohësisht në ekran dhe mbaji të palëvizur, pa rrëshqitur, për të paktën <xliff:g id="hold">%2$d</xliff:g> ms.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Kur nuk ka komandë tjetër të caktuar, ky gjest çaktivizon SandFly. Në trajner nuk ekzekuton asgjë.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Kur nuk ka komandë tjetër të caktuar, ky gjest çaktivizon Karsa. Në trajner nuk ekzekuton asgjë.</string>
     <string name="gesture_trainer_how_taps_hold">Trokit <xliff:g id="taps">%1$s</xliff:g> me <xliff:g id="fingers">%2$s</xliff:g> dhe në trokitjen e fundit lëri gishtat në ekran, të palëvizur, për të paktën <xliff:g id="hold">%3$d</xliff:g> ms.</string>
     <string name="gesture_trainer_how_three_finger_hand">Përdor gishtin e madh, gishtin tregues dhe gishtin e mesëm.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Vendos gishtin tregues dhe të mesmin pranë njëri-tjetrit, dhe gishtin e madh e unazorin disa centimetra larg, në të dyja anët. Pastaj bashko të katër majat e gishtave në një pikë.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Shkundjet janë të lehta. Një vlerë më e lartë për <xliff:g id="setting">%1$s</xliff:g> zbulon shkundje më të lehta, dhe mund ta zbulojë mbajtjen e telefonit gjatë ecjes si shkundje.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Rrëshqitja e dytë fillon vonë. Një vlerë më e gjatë për <xliff:g id="setting">%1$s</xliff:g> lejon një rrëshqitje të dytë më të vonë, dhe atëherë një rrëshqitje e vetme pret më gjatë para se të ekzekutohet.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> është aktiv.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> është joaktiv: rrëshqitjet me dy gishta lëvizin aplikacionin, dhe lëvizja para-mbrapa zakonisht e lëviz gjithashtu. Me cilësimin aktiv, rrëshqitjet me dy gishta ekzekutojnë komanda të SandFly në vend që të lëvizin përmbajtjen.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> është joaktiv: rrëshqitjet me dy gishta lëvizin aplikacionin, dhe lëvizja para-mbrapa zakonisht e lëviz gjithashtu. Me cilësimin aktiv, rrëshqitjet me dy gishta ekzekutojnë komanda të Karsa në vend që të lëvizin përmbajtjen.</string>
     <string name="gesture_trainer_measure_first_stroke">rrëshqitja e parë <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">rrëshqitja e dytë <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">i gjithë gjesti <xliff:g id="ms">%1$d</xliff:g> ms</string>

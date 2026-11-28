@@ -5,7 +5,7 @@
     <string name="direct_touch_tile_label">Toʻgʻridan-toʻgʻri teginish</string>
     <string name="title_pref_direct_touch">Toʻgʻridan-toʻgʻri teginish</string>
     <string name="pref_direct_touch_master">Toʻgʻridan-toʻgʻri teginish</string>
-    <string name="pref_direct_touch_master_summary">Teginishlar quyida tanlangan ilovalarga toʻgʻridan-toʻgʻri uzatiladi, dialog oynalari, matn maydonlari, klaviatura va tizim ekranlarida esa ularni yana SandFly qayta ishlaydi.</string>
+    <string name="pref_direct_touch_master_summary">Teginishlar quyida tanlangan ilovalarga toʻgʻridan-toʻgʻri uzatiladi, dialog oynalari, matn maydonlari, klaviatura va tizim ekranlarida esa ularni yana Karsa qayta ishlaydi.</string>
     <string name="pref_direct_touch_speech">Toʻgʻridan-toʻgʻri teginish oʻzgarganda aytish</string>
     <string name="pref_direct_touch_haptics">Toʻgʻridan-toʻgʻri teginish oʻzgarganda tebranish</string>
     <string name="pref_direct_touch_backup">Sozlamalarni zaxiralash</string>

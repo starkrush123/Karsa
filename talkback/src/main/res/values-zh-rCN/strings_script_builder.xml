@@ -160,7 +160,7 @@
     <string name="script_builder_speech_find">要替换的文字</string>
     <string name="script_builder_speech_replace_with">替换为</string>
     <string name="script_builder_speech_text">文字</string>
-    <string name="script_builder_speech_text_help">{text} 是 SandFly 原本要说的内容。</string>
+    <string name="script_builder_speech_text_help">{text} 是 Karsa 原本要说的内容。</string>
     <string name="script_builder_when_app_leave">应用关闭时</string>
     <string name="script_builder_when_text_change">文字变化时</string>
     <string name="script_builder_when_content_change">屏幕变化时</string>
@@ -180,7 +180,7 @@
     <string name="script_builder_time">时间</string>
     <string name="script_builder_time_error">请输入时间，例如 08:30</string>
     <string name="script_builder_command_defaults">共享时的默认设置</string>
-    <string name="script_builder_command_menu">在 SandFly 菜单中</string>
+    <string name="script_builder_command_menu">在 Karsa 菜单中</string>
     <string name="script_builder_command_control">作为朗读控件</string>
     <string name="script_builder_command_gesture">手势</string>
     <string name="script_builder_command_keys">按键</string>
@@ -215,7 +215,7 @@
         <item quantity="other">最多%1$d层</item>
     </plurals>
     <string name="script_builder_change_speech">更改语音</string>
-    <string name="script_builder_change_speech_summary">移除、替换或重新排列 SandFly 为该项目读出的内容</string>
+    <string name="script_builder_change_speech_summary">移除、替换或重新排列 Karsa 为该项目读出的内容</string>
     <string name="script_builder_edits">编辑</string>
     <string name="script_builder_add_edit">添加编辑</string>
     <string name="script_builder_edit_remove">移除文字</string>
@@ -265,9 +265,9 @@
     <string name="script_builder_read_place">其中的项目 %1$s</string>
     <string name="script_builder_read_text_before">部分前的文字</string>
     <string name="script_builder_read_above">如为空，使用上方项目</string>
-    <string name="script_ai_build">使用 SandFly Pro 构建脚本</string>
-    <string name="script_ai_change">使用 SandFly Pro 更改</string>
-    <string name="script_ai_review">由 SandFly Pro 编写</string>
+    <string name="script_ai_build">使用 Karsa Pro 构建脚本</string>
+    <string name="script_ai_change">使用 Karsa Pro 更改</string>
+    <string name="script_ai_review">由 Karsa Pro 编写</string>
     <string name="script_ai_held">接受前不允许：%1$s</string>
     <string name="script_ai_accept">接受</string>
     <string name="script_ai_ask_changes">要求更改</string>

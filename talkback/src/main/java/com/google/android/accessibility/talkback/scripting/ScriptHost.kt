@@ -50,8 +50,8 @@ interface ScriptHost {
   fun bindsGesture(name: String): Boolean = false
 
   /**
-   * Offers a key press to scripts, and returns whether a script took it. [fallback] runs SandFly's
-   * own command for keys pressed with the SandFly modifier when the script's command hands them
+   * Offers a key press to scripts, and returns whether a script took it. [fallback] runs Karsa's
+   * own command for keys pressed with the Karsa modifier when the script's command hands them
    * back. Keys pressed without it that a script hands back in time are not taken, so they go on as
    * if no script ran. [repeated] is true for key repeats of a key held down.
    */
@@ -82,7 +82,7 @@ interface ScriptHost {
   fun toggleAll(): Boolean?
 
   /**
-   * Whether a script running in the app shown asked for every key to go to Android, as with SandFly
+   * Whether a script running in the app shown asked for every key to go to Android, as with Karsa
    * keyboard input off. Called for every key event, so it must be fast.
    */
   fun passesAllKeys(): Boolean = false
@@ -136,7 +136,7 @@ class NodeRule(
     get() = hideInside || group
 }
 
-/** What scripts can do with the running SandFly beyond giving feedback. Called on the main thread. */
+/** What scripts can do with the running Karsa beyond giving feedback. Called on the main thread. */
 interface ScriptServices {
   /** Runs the command saved as [value], as a gesture assigned to it would. */
   fun runCommand(value: String): Boolean
@@ -145,10 +145,10 @@ interface ScriptServices {
 
   fun isSpeaking(): Boolean
 
-  /** Whether touch already passes through to apps, held by the person or another SandFly screen. */
+  /** Whether touch already passes through to apps, held by the person or another Karsa screen. */
   fun isPassThroughActive(): Boolean
 
-  /** The text of the last thing SandFly said, as Copy last spoken phrase copies it. */
+  /** The text of the last thing Karsa said, as Copy last spoken phrase copies it. */
   fun lastSpeech(): String?
 
   /** Shows [text] on a connected braille display for a while, as an announcement. */
@@ -281,7 +281,7 @@ object Scripts {
 
   /**
    * Returns whether a running script binds the gesture [gestureId], or a script command's gesture
-   * is being chosen by performing it, so that SandFly recognizes gestures it otherwise recognizes
+   * is being chosen by performing it, so that Karsa recognizes gestures it otherwise recognizes
    * only when a command is assigned to them, such as edge gestures and pinches.
    */
   @JvmStatic

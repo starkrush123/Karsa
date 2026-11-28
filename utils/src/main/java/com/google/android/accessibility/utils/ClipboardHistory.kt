@@ -25,7 +25,7 @@ import org.json.JSONArray
 import org.json.JSONException
 
 /**
- * The texts SandFly put on the clipboard, newest first, and those it found there while one of its
+ * The texts Karsa put on the clipboard, newest first, and those it found there while one of its
  * own windows had focus: since Android 10, apps can't read the clipboard from the background, so
  * texts other apps copy are only seen that way, unless Shizuku reads them (ShizukuClipboard).
  *
@@ -63,7 +63,7 @@ object ClipboardHistory {
     val clipboard = context.getSystemService(ClipboardManager::class.java) ?: return false
     clipboard.setPrimaryClip(ClipData.newPlainText(null, text))
     record(context, text)
-    // The clip is SandFly's own, and in the history already.
+    // The clip is Karsa's own, and in the history already.
     readClipTime = clipboard.primaryClipDescription?.timestamp ?: readClipTime
     return true
   }
@@ -80,7 +80,7 @@ object ClipboardHistory {
   }
 
   /**
-   * The text on the clipboard, which only SandFly windows with focus may read, or else the newest
+   * The text on the clipboard, which only Karsa windows with focus may read, or else the newest
    * text in the history.
    */
   @JvmStatic
@@ -114,7 +114,7 @@ object ClipboardHistory {
     return combined
   }
 
-  /** Adds the clipboard's text to the history, if SandFly may read it. */
+  /** Adds the clipboard's text to the history, if Karsa may read it. */
   @JvmStatic
   fun recordClipboard(context: Context) {
     readClipboard(context)?.let { record(context, it) }
@@ -186,7 +186,7 @@ object ClipboardHistory {
   }
 
   /** The name the exported history's, or the exported entries', file is offered with. */
-  const val EXPORT_FILE_NAME = "sandfly-clipboard-history.txt"
+  const val EXPORT_FILE_NAME = "karsa-clipboard-history.txt"
 
   /** The line between two entries in the exported file. */
   const val EXPORT_SEPARATOR = "---"

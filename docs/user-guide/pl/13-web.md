@@ -6,19 +6,19 @@ Przechodzenie między elementami, sterowanie czytaniem i czytanie ciągłe opisu
 
 ### Czytaj stronę internetową {#web-read}
 
-- Przesuń palec w prawo lub w lewo, aby przejść do następnego lub poprzedniego elementu strony. Gdy przesuniesz palec za ostatnim elementem strony, SandFly przejdzie dalej do elementów poza treścią internetową, np. do paska narzędzi przeglądarki.
+- Przesuń palec w prawo lub w lewo, aby przejść do następnego lub poprzedniego elementu strony. Gdy przesuniesz palec za ostatnim elementem strony, Karsa przejdzie dalej do elementów poza treścią internetową, np. do paska narzędzi przeglądarki.
 - Dotknij ekranu, aby usłyszeć element pod palcem.
 - Aby przeczytać całą stronę, użyj polecenia **Czytaj od góry** lub **Czytaj od zaznaczonego elementu**. Zobacz [](#reading-continuous).
 
-SandFly przechodzi od jednego elementu do drugiego zgodnie z kolejnością na stronie. Gdy trzeba, prosi stronę o kolejny element. Dzięki temu elementy właśnie otwartej strony nie są pomijane.
+Karsa przechodzi od jednego elementu do drugiego zgodnie z kolejnością na stronie. Gdy trzeba, prosi stronę o kolejny element. Dzięki temu elementy właśnie otwartej strony nie są pomijane.
 
-Jeśli samodzielnie przewiniesz stronę dwoma palcami lub poleceniem przewijania, a element, na którym jest fokus, zniknie z widoku, SandFly przeniesie fokus na pierwszy widoczny element. Przy przewijaniu wstecz wybierze ostatni widoczny element. Gdy strona się zmieni lub odświeży i dotychczasowy element zniknie, fokus trafi na element, który znalazł się w jego miejscu.
+Jeśli samodzielnie przewiniesz stronę dwoma palcami lub poleceniem przewijania, a element, na którym jest fokus, zniknie z widoku, Karsa przeniesie fokus na pierwszy widoczny element. Przy przewijaniu wstecz wybierze ostatni widoczny element. Gdy strona się zmieni lub odświeży i dotychczasowy element zniknie, fokus trafi na element, który znalazł się w jego miejscu.
 
-Niektóre elementy SandFly odczytuje w następujący sposób.
+Niektóre elementy Karsa odczytuje w następujący sposób.
 
 - Przy punkcie orientacyjnym, takim jak obszar nawigacji lub treść główna, podaje jego typ i nazwę. Zawartość możesz czytać osobno.
 - Przy polu wyboru lub przycisku opcji odczytuje jego etykietę.
-- Jeśli strona przenosi fokus na element, np. na wpis w Mastodonie po naciśnięciu J lub K, SandFly czyta tekst zawartych w nim linków, np. autora, czas i hasztagi. Pomija przyciski oraz spacje między linkami.
+- Jeśli strona przenosi fokus na element, np. na wpis w Mastodonie po naciśnięciu J lub K, Karsa czyta tekst zawartych w nim linków, np. autora, czas i hasztagi. Pomija przyciski oraz spacje między linkami.
 
 Uwaga: Niektóre syntezatory, np. Gryphon, przerywają mowę tylko między przekazanymi fragmentami tekstu. Jeśli po przejściu z długiego akapitu na kolejny element mowa zaczyna się z opóźnieniem, włącz **Mowa** > **Przekazuj długi tekst do syntezatora zdanie po zdaniu**. Zobacz [](#speech-pronunciation).
 
@@ -53,11 +53,11 @@ O dodawaniu pozycji przeczytasz w [](#commands), a o wybieraniu ich podczas nawi
 
 Możesz też przechodzić po elementach bez zmieniania bieżącego sterowania czytaniem. Przypisz gesty do poleceń z grupy **Nawigacja według elementu**, np. **Następny nagłówek**, **Poprzedni nagłówek** lub **Następny nagłówek 1**. Zobacz [](#gestures). Na klawiaturze fizycznej każdy rodzaj elementu ma własny skrót. Zobacz [](#keyboards).
 
-Polecenie **Nawigacja** możesz dodać do menu SandFly. Otwiera listę rodzajów nawigacji, np. po znakach, nagłówkach albo punktach orientacyjnych. Gdy dodasz je do menu, poniżej niego na ekranie **Menu SandFly** znajdziesz **Edytuj opcje nawigacji**. Tam wybierzesz, co ma się znaleźć na liście. Zobacz [](#commands).
+Polecenie **Nawigacja** możesz dodać do menu Karsa. Otwiera listę rodzajów nawigacji, np. po znakach, nagłówkach albo punktach orientacyjnych. Gdy dodasz je do menu, poniżej niego na ekranie **Menu Karsa** znajdziesz **Edytuj opcje nawigacji**. Tam wybierzesz, co ma się znaleźć na liście. Zobacz [](#commands).
 
 #### Elementy w aplikacjach {#web-elements-in-apps}
 
-Każdy element sterowania czytaniem, gest i skrót związany z tymi elementami działa też w aplikacjach. Tych samych poleceń możesz więc używać na stronach i w aplikacjach. W aplikacjach SandFly rozpoznaje poniższe elementy.
+Każdy element sterowania czytaniem, gest i skrót związany z tymi elementami działa też w aplikacjach. Tych samych poleceń możesz więc używać na stronach i w aplikacjach. W aplikacjach Karsa rozpoznaje poniższe elementy.
 
 | Element | W aplikacjach |
 | --- | --- |
@@ -75,14 +75,13 @@ Każdy element sterowania czytaniem, gest i skrót związany z tymi elementami d
 | **Listy** | Listy i inne zbiory elementów poza tabelami. |
 | **Pozycje na liście** | Wiersze listy, w której znajduje się fokus. Zobacz [](#reading-lists-tables). |
 | **Tabele** | Tabele i siatki z wierszami i kolumnami. |
-| **Kliknięte linki** | Aplikacje nie wskazują, które linki były odwiedzone. SandFly informuje, że nie ma następnego odwiedzonego linku. |
+| **Kliknięte linki** | Aplikacje nie wskazują, które linki były odwiedzone. Karsa informuje, że nie ma następnego odwiedzonego linku. |
 | **Nieotwarte linki** | Wszystkie linki. |
 
-Gdy kolejny element jest poza ekranem, SandFly przewija listę, w której się znajduje, najwyżej dziesięć razy.
+Gdy kolejny element jest poza ekranem, Karsa przewija listę, w której się znajduje, najwyżej dziesięć razy.
 
 Opcja **Sterowanie czytaniem** > **Łącza i elementy sterujące tylko w treści internetowej** ukrywa pozycje **Linki** i **Kontrolki** poza treścią internetową. Domyślnie jest wyłączona. Powiązane gesty i skróty klawiaturowe nadal działają wszędzie.
 
-Jeśli aplikacja nie udostępnia elementów, rozpoznawanie ekranu w SandFly Pro może je dodać. Możesz je wtedy odczytać, znaleźć dotykiem i przechodzić między nimi tak samo jak między zwykłymi elementami aplikacji. Zobacz [](#pro).
 
 ### Tabele na stronach internetowych {#web-tables}
 
@@ -92,7 +91,7 @@ Klawiatura fizyczna udostępnia dodatkowe polecenia z grupy **Tabele**, np. prze
 
 ### Czynności na stronach internetowych {#web-actions}
 
-Po włączeniu **Sterowanie czytaniem** > **Automatycznie zmieniaj opcję sterowania czytaniem** SandFly wybiera **Czynności**, gdy fokus przechodzi na element z dostępnymi czynnościami. Na stronie robi to tylko wtedy, gdy element ma własne czynności. Podczas czytania tekstu lub linków w tekście nadal obowiązuje wybrana wcześniej opcja, np. **Nagłówki**. Gdy przejdziesz do kolejnego elementu bez czynności, SandFly przywróci wcześniejsze ustawienie. Jeśli **Czynności** zostały wybrane automatycznie i na bieżącym elemencie nie ma żadnej czynności, przesunięcie palcem w górę lub w dół użyje wcześniejszego sterowania czytaniem.
+Po włączeniu **Sterowanie czytaniem** > **Automatycznie zmieniaj opcję sterowania czytaniem** Karsa wybiera **Czynności**, gdy fokus przechodzi na element z dostępnymi czynnościami. Na stronie robi to tylko wtedy, gdy element ma własne czynności. Podczas czytania tekstu lub linków w tekście nadal obowiązuje wybrana wcześniej opcja, np. **Nagłówki**. Gdy przejdziesz do kolejnego elementu bez czynności, Karsa przywróci wcześniejsze ustawienie. Jeśli **Czynności** zostały wybrane automatycznie i na bieżącym elemencie nie ma żadnej czynności, przesunięcie palcem w górę lub w dół użyje wcześniejszego sterowania czytaniem.
 
 ### Tryb przeglądania {#web-browse-mode}
 
@@ -104,7 +103,7 @@ W trybie przeglądania klawisz szybkiego wyszukiwania z literą lub cyfrą przen
 
 Na ekranie **Nawigacja** znajdziesz dwie powiązane opcje.
 
-- **Inteligentny tryb przeglądania** dopasowuje tryb do elementu, na którym jest fokus. Domyślnie opcja jest włączona. SandFly włącza tryb przy wejściu na treść internetową. Wyłącza go w polach tekstowych i na elementach obsługiwanych strzałkami, takich jak suwaki, pola listy, paski menu, menu, widoki drzewa, siatki, pola kombi czy pola z przyciskami zmiany wartości. Jeśli przejdziesz do takiego elementu poleceniem klawiaturowym, przejdzie na niego też fokus wprowadzania. Jeśli ręcznie wyłączysz tryb podczas przeglądania strony, poruszanie się w obrębie treści internetowej go nie włączy. Tryb wyłącza się też, gdy fokus wprowadzania trafi do pola tekstowego lub na suwak w aplikacji.
+- **Inteligentny tryb przeglądania** dopasowuje tryb do elementu, na którym jest fokus. Domyślnie opcja jest włączona. Karsa włącza tryb przy wejściu na treść internetową. Wyłącza go w polach tekstowych i na elementach obsługiwanych strzałkami, takich jak suwaki, pola listy, paski menu, menu, widoki drzewa, siatki, pola kombi czy pola z przyciskami zmiany wartości. Jeśli przejdziesz do takiego elementu poleceniem klawiaturowym, przejdzie na niego też fokus wprowadzania. Jeśli ręcznie wyłączysz tryb podczas przeglądania strony, poruszanie się w obrębie treści internetowej go nie włączy. Tryb wyłącza się też, gdy fokus wprowadzania trafi do pola tekstowego lub na suwak w aplikacji.
 - **Zapamiętaj tryb przeglądania w każdej aplikacji** przywraca stan, jaki ostatnio ustawiłeś w danej aplikacji. Jeśli jeszcze nie przełączałeś trybu w tej aplikacji, jest wyłączony, chyba że **Inteligentny tryb przeglądania** włączy go w treści internetowej. Zapamiętywanie jest domyślnie wyłączone.
 
 ### Listy elementów i adresy {#web-lists}

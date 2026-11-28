@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">வரியின் முடிவை மதிப்பாய்வு செய்ய</string>
     <string name="keycombo_menu_review_click">மதிப்பாய்வு கர்சரில் கிளிக் செய்ய</string>
     <string name="keycombo_menu_review_long_click">மதிப்பாய்வு கர்சரில் நீண்ட கிளிக் செய்ய</string>
-    <string name="keycombo_menu_review_move_to_focus">மதிப்பாய்வு கர்சரை SandFly ஃபோகஸுக்கு நகர்த்த</string>
-    <string name="keycombo_menu_focus_review_cursor">SandFly ஃபோகஸை மதிப்பாய்வு கர்சருக்கு நகர்த்த</string>
+    <string name="keycombo_menu_review_move_to_focus">மதிப்பாய்வு கர்சரை Karsa ஃபோகஸுக்கு நகர்த்த</string>
+    <string name="keycombo_menu_focus_review_cursor">Karsa ஃபோகஸை மதிப்பாய்வு கர்சருக்கு நகர்த்த</string>
     <string name="keycombo_menu_review_cursor_on">மதிப்பாய்வு கர்சரை இயக்க</string>
     <string name="keycombo_menu_review_cursor_off">மதிப்பாய்வு கர்சரை முடக்க</string>
     <string name="keycombo_menu_recognize_screen_text">திரையிலுள்ள உரையை அறி</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">அடுத்த பொருள் இல்லை</string>
     <string name="object_navigation_no_previous">முந்தைய பொருள் இல்லை</string>
     <string name="no_focusable_item">ஃபோகஸ் செய்யக்கூடிய உருப்படி இல்லை</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">SandFly பட்டன் இல்லாத விசைகளை இந்த ஆப்ஸுக்கு அனுப்பு</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Karsa பட்டன் இல்லாத விசைகளை இந்த ஆப்ஸுக்கு அனுப்பு</string>
     <string name="pass_keys_to_app_on">விசைகள் %1$s ஆப்ஸுக்கு அனுப்பப்படுகின்றன</string>
     <string name="pass_keys_to_app_off">விசைகள் %1$s ஆப்ஸுக்கு அனுப்பப்படவில்லை</string>
     <plurals name="object_navigation_group">
         <item quantity="one">குழு, %d உருப்படி</item>
         <item quantity="other">குழு, %d உருப்படிகள்</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">SandFly கீபோர்டு உள்ளீட்டை ஆன்/ஆஃப் செய்</string>
-    <string name="keyboard_input_off">SandFly கீபோர்டு உள்ளீடு முடக்கப்பட்டது</string>
-    <string name="keyboard_input_on">SandFly கீபோர்டு உள்ளீடு இயக்கப்பட்டது</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Karsa கீபோர்டு உள்ளீட்டை ஆன்/ஆஃப் செய்</string>
+    <string name="keyboard_input_off">Karsa கீபோர்டு உள்ளீடு முடக்கப்பட்டது</string>
+    <string name="keyboard_input_on">Karsa கீபோர்டு உள்ளீடு இயக்கப்பட்டது</string>
 </resources>

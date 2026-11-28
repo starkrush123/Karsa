@@ -31,19 +31,19 @@ import com.google.android.accessibility.utils.output.SpeechController.SpeakOptio
 import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
 
 /**
- * Alt+Tab with SandFly's overview: while Alt is held, Tab moves to the next recent task and
- * Shift+Tab to the one before, and SandFly says each task's name; releasing Alt switches to the task
+ * Alt+Tab with Karsa's overview: while Alt is held, Tab moves to the next recent task and
+ * Shift+Tab to the one before, and Karsa says each task's name; releasing Alt switches to the task
  * said. The first Tab moves to the task before the current one. Escape leaves the current task in
  * front. No window is shown, so focus doesn't move until the switch.
  *
- * It takes Alt+Tab only while SandFly's overview is chosen, Shizuku allows SandFly, and Alt isn't
- * the SandFly key.
+ * It takes Alt+Tab only while Karsa's overview is chosen, Shizuku allows Karsa, and Alt isn't
+ * the Karsa key.
  */
 class AppSwitcherKeys(
   private val context: Context,
   private val pipeline: Pipeline.FeedbackReturner,
-  /** Whether Alt is the SandFly key, whose shortcuts Alt+Tab may be one of. */
-  private val altIsSandFlyKey: () -> Boolean,
+  /** Whether Alt is the Karsa key, whose shortcuts Alt+Tab may be one of. */
+  private val altIsKarsaKey: () -> Boolean,
 ) {
   private val handler = Handler(Looper.getMainLooper())
 
@@ -77,7 +77,7 @@ class AppSwitcherKeys(
     val keyCode = event.keyCode
     val down = event.action == KeyEvent.ACTION_DOWN
     if (switching && !event.isAltPressed && !isAlt(keyCode)) {
-      // Alt was released without SandFly seeing it, such as when the keyboard disconnected.
+      // Alt was released without Karsa seeing it, such as when the keyboard disconnected.
       finish()
     }
     if (switching && switchWhenRead) {
@@ -142,7 +142,7 @@ class AppSwitcherKeys(
   }
 
   private fun isUsable(): Boolean =
-    RecentTasks.isEnabled(context) && RecentTasks.isAvailable(context) && !altIsSandFlyKey()
+    RecentTasks.isEnabled(context) && RecentTasks.isAvailable(context) && !altIsKarsaKey()
 
   private fun isAlt(keyCode: Int) =
     keyCode == KeyEvent.KEYCODE_ALT_LEFT || keyCode == KeyEvent.KEYCODE_ALT_RIGHT

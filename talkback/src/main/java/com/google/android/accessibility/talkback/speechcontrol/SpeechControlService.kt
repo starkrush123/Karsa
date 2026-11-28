@@ -24,11 +24,11 @@ import android.os.IBinder
 import android.os.Looper
 import com.google.android.accessibility.utils.DeprecatedApiNames
 import fyi.quin.backtalk.speech.ISpeechControl as LegacySpeechControl
-import io.github.aaron_gh.sandfly.speech.ISpeechControl
+import io.github.starkrush123.karsa.speech.ISpeechControl
 
 /**
  * Takes speech requests from apps that bind to it. Each call is checked against the app that made
- * it, which Android tells SandFly, so it works on every version.
+ * it, which Android tells Karsa, so it works on every version.
  */
 class SpeechControlService : Service() {
   private val mainHandler = Handler(Looper.getMainLooper())
@@ -96,7 +96,7 @@ class SpeechControlService : Service() {
     DeprecatedApiNames.warn(
       callingApps().firstOrNull(),
       "fyi.quin.backtalk.speech.ISpeechControl",
-      "io.github.aaron_gh.sandfly.speech.ISpeechControl",
+      "io.github.starkrush123.karsa.speech.ISpeechControl",
     )
   }
 

@@ -171,7 +171,7 @@ class NotificationRulesFragment : NotificationCodeFragment(R.string.notification
         RuleAction.Type.PRIORITY -> context.getString(R.string.notification_action_priority)
         RuleAction.Type.ALWAYS_READ -> context.getString(R.string.notification_action_always_read)
         RuleAction.Type.VOICE ->
-          if (a.value.isEmpty()) context.getString(R.string.notification_action_voice_sandfly)
+          if (a.value.isEmpty()) context.getString(R.string.notification_action_voice_karsa)
           else
             context.getString(
               R.string.notification_action_voice_value,
@@ -447,7 +447,7 @@ class NotificationRuleFragment : NotificationCodeFragment(R.string.notification_
         RuleAction.Type.VOICE -> {
           val names = voiceProfileNames(context)
           val ids = listOf("") + names.keys
-          val labels = listOf(getString(R.string.notification_voice_sandfly)) + names.values
+          val labels = listOf(getString(R.string.notification_voice_karsa)) + names.values
           choose(getString(R.string.notification_voice_title), labels) {
             update { rule -> rule.copy(actions = rule.actions + RuleAction(type, value = ids[it])) }
           }

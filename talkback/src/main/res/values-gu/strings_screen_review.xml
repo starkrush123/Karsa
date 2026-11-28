@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">લાઇનના અંતની સમીક્ષા કરો</string>
     <string name="keycombo_menu_review_click">સમીક્ષા કર્સર પર ક્લિક કરો</string>
     <string name="keycombo_menu_review_long_click">સમીક્ષા કર્સર પર લાંબી ક્લિક કરો</string>
-    <string name="keycombo_menu_review_move_to_focus">સમીક્ષા કર્સરને SandFly ફોકસ પર ખસેડો</string>
-    <string name="keycombo_menu_focus_review_cursor">SandFly ફોકસને સમીક્ષા કર્સર પર ખસેડો</string>
+    <string name="keycombo_menu_review_move_to_focus">સમીક્ષા કર્સરને Karsa ફોકસ પર ખસેડો</string>
+    <string name="keycombo_menu_focus_review_cursor">Karsa ફોકસને સમીક્ષા કર્સર પર ખસેડો</string>
     <string name="keycombo_menu_review_cursor_on">સમીક્ષા કર્સર ચાલુ કરો</string>
     <string name="keycombo_menu_review_cursor_off">સમીક્ષા કર્સર બંધ કરો</string>
     <string name="keycombo_menu_recognize_screen_text">સ્ક્રીન પરની ટેક્સ્ટ ઓળખો</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">કોઈ આગલો ઑબ્જેક્ટ નથી</string>
     <string name="object_navigation_no_previous">કોઈ પાછલો ઑબ્જેક્ટ નથી</string>
     <string name="no_focusable_item">ફોકસ કરી શકાય તેવી કોઈ આઇટમ નથી</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">SandFly કી વિના દબાવેલી કી આ ઍપને મોકલો</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Karsa કી વિના દબાવેલી કી આ ઍપને મોકલો</string>
     <string name="pass_keys_to_app_on">કી %1$sને મોકલાઈ રહી છે</string>
     <string name="pass_keys_to_app_off">કી %1$sને મોકલાતી નથી</string>
     <plurals name="object_navigation_group">
         <item quantity="one">ગ્રૂપ, %d આઇટમ</item>
         <item quantity="other">ગ્રૂપ, %d આઇટમ</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">SandFly કીબોર્ડ ઇનપુટ ચાલુ અથવા બંધ કરો</string>
-    <string name="keyboard_input_off">SandFly કીબોર્ડ ઇનપુટ બંધ</string>
-    <string name="keyboard_input_on">SandFly કીબોર્ડ ઇનપુટ ચાલુ</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Karsa કીબોર્ડ ઇનપુટ ચાલુ અથવા બંધ કરો</string>
+    <string name="keyboard_input_off">Karsa કીબોર્ડ ઇનપુટ બંધ</string>
+    <string name="keyboard_input_on">Karsa કીબોર્ડ ઇનપુટ ચાલુ</string>
 </resources>

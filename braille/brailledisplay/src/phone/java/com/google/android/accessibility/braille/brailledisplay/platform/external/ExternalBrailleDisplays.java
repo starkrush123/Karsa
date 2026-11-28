@@ -42,8 +42,8 @@ import com.google.android.accessibility.braille.brailledisplay.platform.Displaye
 import com.google.android.accessibility.braille.brailledisplay.platform.external.ExternalDisplayApps.State;
 import com.google.android.accessibility.braille.brltty.BrailleInputEvent;
 import com.google.android.accessibility.utils.DeprecatedApiNames;
-import io.github.aaron_gh.sandfly.braille.IBrailleDisplay;
-import io.github.aaron_gh.sandfly.braille.IBrailleDisplayHost;
+import io.github.starkrush123.karsa.braille.IBrailleDisplay;
+import io.github.starkrush123.karsa.braille.IBrailleDisplayHost;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.HashMap;
@@ -52,8 +52,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Braille displays that other apps provide. SandFly binds the display service of each app that the
- * user has allowed in SandFly, and asks about apps it hasn't been told about. One display at a time
+ * Braille displays that other apps provide. Karsa binds the display service of each app that the
+ * user has allowed in Karsa, and asks about apps it hasn't been told about. One display at a time
  * drives the braille controller. A display connected through BRLTTY comes first: while one is, the
  * others wait, and one that is in use steps aside when it connects. See
  * docs/braille-display-api.md.
@@ -61,9 +61,9 @@ import java.util.Objects;
 public final class ExternalBrailleDisplays {
   private static final String TAG = "ExternalBrailleDisplays";
 
-  /** A display app sends this to SandFly to have it look for displays again. */
+  /** A display app sends this to Karsa to have it look for displays again. */
   public static final String ACTION_BRAILLE_DISPLAYS_CHANGED =
-      "io.github.aaron_gh.sandfly.action.BRAILLE_DISPLAYS_CHANGED";
+      "io.github.starkrush123.karsa.action.BRAILLE_DISPLAYS_CHANGED";
 
   /** The deprecated name of {@link #ACTION_BRAILLE_DISPLAYS_CHANGED}; see DeprecatedApiNames. */
   public static final String LEGACY_ACTION_BRAILLE_DISPLAYS_CHANGED =
@@ -247,7 +247,7 @@ public final class ExternalBrailleDisplays {
     }
     mainHandler.removeCallbacks(refreshWhenUnlocked);
     if (!context.getSystemService(UserManager.class).isUserUnlocked()) {
-      // After a reboot, SandFly starts before the user is unlocked, and a display app that can't
+      // After a reboot, Karsa starts before the user is unlocked, and a display app that can't
       // run until then isn't found. The broadcast that says the user is unlocked can come many
       // seconds later, behind the rest of the boot, so if such a display is waiting, check every
       // second.
@@ -260,7 +260,7 @@ public final class ExternalBrailleDisplays {
     Iterator<Map.Entry<ComponentName, Connection>> it = connections.entrySet().iterator();
     while (it.hasNext()) {
       Map.Entry<ComponentName, Connection> entry = it.next();
-      // A display app updated from the deprecated interface to SandFly's is bound again.
+      // A display app updated from the deprecated interface to Karsa's is bound again.
       if (!Objects.equals(allowed.get(entry.getKey()), entry.getValue().legacy)) {
         stopDisplay(entry.getValue());
         entry.getValue().unbind();

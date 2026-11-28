@@ -38,7 +38,7 @@ import com.google.android.accessibility.talkback.preference.search.SettingsSearc
 import com.google.android.accessibility.talkback.selector.ReadingControlCommands
 
 /**
- * The SandFly menu, a custom menu or one of their submenus: its commands and submenus in order,
+ * The Karsa menu, a custom menu or one of their submenus: its commands and submenus in order,
  * each of which can be moved, moved to another menu, renamed or removed.
  */
 class CommandMenuFragment :
@@ -46,15 +46,15 @@ class CommandMenuFragment :
 
   private val place: Place by lazy {
     Place(
-      arguments?.getString(ARG_MENU) ?: CommandMenus.SANDFLY_MENU,
+      arguments?.getString(ARG_MENU) ?: CommandMenus.KARSA_MENU,
       arguments?.getString(ARG_PARENT),
     )
   }
 
-  private val isSandflyTop: Boolean
-    get() = place.menuId == CommandMenus.SANDFLY_MENU && place.parent == null
+  private val isKarsaTop: Boolean
+    get() = place.menuId == CommandMenus.KARSA_MENU && place.parent == null
 
-  // The settings of the SandFly menu screen: those of one command, and the rest.
+  // The settings of the Karsa menu screen: those of one command, and the rest.
   private val commandOptions = HashMap<String, MutableList<Preference>>()
   private val generalOptions = ArrayList<Preference>()
 
@@ -94,7 +94,7 @@ class CommandMenuFragment :
     if (parentId != null) {
       return findSubmenu(CommandMenus.items(context, prefs, place.menuId), parentId)?.name.orEmpty()
     }
-    return if (place.menuId == CommandMenus.SANDFLY_MENU) {
+    return if (place.menuId == CommandMenus.KARSA_MENU) {
       getText(R.string.title_pref_category_context_menu)
     } else {
       customMenu()?.name.orEmpty()
@@ -151,7 +151,7 @@ class CommandMenuFragment :
       }
     }
 
-    if (isSandflyTop) {
+    if (isKarsaTop) {
       generalOptions.forEach { option ->
         option.parent?.removePreference(option)
         option.order = Preference.DEFAULT_ORDER
@@ -285,7 +285,7 @@ class CommandMenuFragment :
     dialog()
       .setMessage(R.string.menu_reset_confirm)
       .setPositiveButton(R.string.menu_reset) { _, _ ->
-        CommandMenus.resetSandfly(requireContext(), prefs)
+        CommandMenus.resetKarsa(requireContext(), prefs)
         rebuild()
       }
       .setNegativeButton(android.R.string.cancel, null)
@@ -436,7 +436,7 @@ class MenuAddCommandFragment : NotificationCodeFragment(R.string.edge_menu_add_c
 
   private val place: Place by lazy {
     Place(
-      arguments?.getString(CommandMenuFragment.ARG_MENU) ?: CommandMenus.SANDFLY_MENU,
+      arguments?.getString(CommandMenuFragment.ARG_MENU) ?: CommandMenus.KARSA_MENU,
       arguments?.getString(CommandMenuFragment.ARG_PARENT),
     )
   }

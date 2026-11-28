@@ -21,7 +21,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.util.ReflectionHelpers
 
 /**
- * Threads (SandFly#440): on its main tabs, touch exploration's hover reaches only an empty
+ * Threads (Karsa#440): on its main tabs, touch exploration's hover reaches only an empty
  * container as large as the window, over Compose items with correct bounds.
  */
 @RunWith(RobolectricTestRunner::class)

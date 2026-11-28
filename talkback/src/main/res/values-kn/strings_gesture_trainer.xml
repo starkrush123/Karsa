@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> ಟ್ಯಾಪ್ ಮಾಡಿ. ಬೆರಳುಗಳನ್ನು ಒಟ್ಟಿಗೆ ಇರಿಸಿ ಮತ್ತು ಸ್ಲೈಡ್ ಮಾಡದೆ ವೇಗವಾಗಿ ಒಟ್ಟಿಗೆ ಎತ್ತಿ.</string>
     <string name="gesture_trainer_how_taps_quick">ಟ್ಯಾಪ್‌ಗಳನ್ನು ವೇಗವಾಗಿ ಮತ್ತು ಒಂದೇ ಸ್ಥಳದಲ್ಲಿ ಮಾಡಿ: ಮುಂದಿನ ಟ್ಯಾಪ್ ಹಿಂದಿನದರ <xliff:g id="gap">%1$d</xliff:g> ms ಒಳಗೆ ಬರಬೇಕು.</string>
     <string name="gesture_trainer_how_hold">ಸ್ಕ್ರೀನ್ ಅನ್ನು <xliff:g id="fingers">%1$s</xliff:g> ಒಟ್ಟಿಗೆ ಸ್ಪರ್ಶಿಸಿ ಮತ್ತು ಬೆರಳುಗಳನ್ನು ಸ್ಲೈಡ್ ಮಾಡದೆ ಕನಿಷ್ಠ <xliff:g id="hold">%2$d</xliff:g> ms ಸ್ಥಿರವಾಗಿ ಇರಿಸಿ.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">ಬೇರೆ ಯಾವುದೇ ಆಜ್ಞೆ ನಿಯೋಜಿಸದಿದ್ದರೆ, ಈ ಜೆಸ್ಚರ್ SandFly ಅನ್ನು ಆಫ್ ಮಾಡುತ್ತದೆ. ತರಬೇತುದಾರದಲ್ಲಿ ಇದು ಏನನ್ನೂ ರನ್ ಮಾಡುವುದಿಲ್ಲ.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">ಬೇರೆ ಯಾವುದೇ ಆಜ್ಞೆ ನಿಯೋಜಿಸದಿದ್ದರೆ, ಈ ಜೆಸ್ಚರ್ Karsa ಅನ್ನು ಆಫ್ ಮಾಡುತ್ತದೆ. ತರಬೇತುದಾರದಲ್ಲಿ ಇದು ಏನನ್ನೂ ರನ್ ಮಾಡುವುದಿಲ್ಲ.</string>
     <string name="gesture_trainer_how_taps_hold"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> ಟ್ಯಾಪ್ ಮಾಡಿ, ಮತ್ತು ಕೊನೆಯ ಟ್ಯಾಪ್‌ನಲ್ಲಿ ಬೆರಳುಗಳನ್ನು ಕನಿಷ್ಠ <xliff:g id="hold">%3$d</xliff:g> ms ಸ್ಕ್ರೀನ್ ಮೇಲೆ ಸ್ಥಿರವಾಗಿ ಬಿಡಿ.</string>
     <string name="gesture_trainer_how_three_finger_hand">ಹೆಬ್ಬೆರಳು, ತೋರುಬೆರಳು ಮತ್ತು ಮಧ್ಯದ ಬೆರಳನ್ನು ಬಳಸಿ.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">ತೋರುಬೆರಳು ಮತ್ತು ಮಧ್ಯದ ಬೆರಳನ್ನು ಪರಸ್ಪರ ಪಕ್ಕದಲ್ಲಿ ಇರಿಸಿ, ಮತ್ತು ಹೆಬ್ಬೆರಳು ಹಾಗೂ ಉಂಗುರದ ಬೆರಳನ್ನು ಎರಡೂ ಬದಿಯಲ್ಲಿ ಕೆಲವು ಸೆಂಟಿಮೀಟರ್ ದೂರದಲ್ಲಿ ಇರಿಸಿ. ನಂತರ ನಾಲ್ಕೂ ಬೆರಳ ತುದಿಗಳನ್ನು ಒಂದೇ ಬಿಂದುವಿಗೆ ಒಟ್ಟುಗೂಡಿಸಿ.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">ಅಲ್ಲಾಡಿಸುವಿಕೆಗಳು ಹಗುರವಾಗಿವೆ. <xliff:g id="setting">%1$s</xliff:g> ಅನ್ನು ಹೆಚ್ಚಿಸಿದರೆ ಹಗುರವಾದ ಅಲ್ಲಾಡಿಸುವಿಕೆಗಳು ಪತ್ತೆಯಾಗುತ್ತವೆ, ಮತ್ತು ಫೋನ್ ಅನ್ನು ಒಯ್ಯುವುದೂ ಅಲ್ಲಾಡಿಸುವಿಕೆಯಾಗಿ ಪತ್ತೆಯಾಗಬಹುದು.</string>
     <string name="gesture_trainer_advice_two_stroke_time">ಎರಡನೇ ಸ್ವೈಪ್ ತಡವಾಗಿ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ. <xliff:g id="setting">%1$s</xliff:g> ಅನ್ನು ಹೆಚ್ಚಿಸಿದರೆ ಎರಡನೇ ಸ್ವೈಪ್ ತಡವಾಗಿ ಬರಲು ಅನುಮತಿ ಸಿಗುತ್ತದೆ, ಮತ್ತು ಆಗ ಒಂದೇ ಸ್ವೈಪ್ ರನ್ ಆಗುವ ಮೊದಲು ಹೆಚ್ಚು ಸಮಯ ಕಾಯುತ್ತದೆ.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> ಆನ್ ಆಗಿದೆ.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> ಆಫ್ ಆಗಿದೆ: ಎರಡು ಬೆರಳಿನ ಸ್ವೈಪ್‌ಗಳು ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ಸ್ಕ್ರಾಲ್ ಮಾಡುತ್ತವೆ, ಮತ್ತು ಸ್ಕ್ರಬ್ ಕೂಡ ಹೆಚ್ಚಾಗಿ ಸ್ಕ್ರಾಲ್ ಮಾಡುತ್ತದೆ. ಸೆಟ್ಟಿಂಗ್ ಆನ್ ಆಗಿದ್ದಾಗ, ಎರಡು ಬೆರಳಿನ ಸ್ವೈಪ್‌ಗಳು ಸ್ಕ್ರಾಲ್ ಮಾಡುವ ಬದಲು SandFly ಆಜ್ಞೆಗಳನ್ನು ರನ್ ಮಾಡುತ್ತವೆ.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> ಆಫ್ ಆಗಿದೆ: ಎರಡು ಬೆರಳಿನ ಸ್ವೈಪ್‌ಗಳು ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ಸ್ಕ್ರಾಲ್ ಮಾಡುತ್ತವೆ, ಮತ್ತು ಸ್ಕ್ರಬ್ ಕೂಡ ಹೆಚ್ಚಾಗಿ ಸ್ಕ್ರಾಲ್ ಮಾಡುತ್ತದೆ. ಸೆಟ್ಟಿಂಗ್ ಆನ್ ಆಗಿದ್ದಾಗ, ಎರಡು ಬೆರಳಿನ ಸ್ವೈಪ್‌ಗಳು ಸ್ಕ್ರಾಲ್ ಮಾಡುವ ಬದಲು Karsa ಆಜ್ಞೆಗಳನ್ನು ರನ್ ಮಾಡುತ್ತವೆ.</string>
     <string name="gesture_trainer_measure_first_stroke">ಮೊದಲ ಸ್ವೈಪ್ <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">ಎರಡನೇ ಸ್ವೈಪ್ <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">ಸಂಪೂರ್ಣ ಜೆಸ್ಚರ್ <xliff:g id="ms">%1$d</xliff:g> ms</string>

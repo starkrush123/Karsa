@@ -34,7 +34,7 @@ import com.google.android.accessibility.talkback.notificationlist.NotificationLi
  * Android gives a volume key press to the media session that plays, such as a cast session, which
  * changes its own volume, or a local session, which changes the volume of its stream. An app's
  * volume change goes to the suggested stream instead whenever that app started audio last, which
- * SandFly does with every utterance, so the session is chosen here. Sessions are seen only with
+ * Karsa does with every utterance, so the session is chosen here. Sessions are seen only with
  * notification access; without it, the change goes to the suggested stream.
  *
  * Not followed: the stream that the app on screen sets for its volume keys, which apps can't read.
@@ -135,7 +135,7 @@ class VolumeKeyVolume(private val context: Context) {
 
     /**
      * The stream to change when no session takes the keys. Left to Android with the default stream,
-     * a change from SandFly goes to the accessibility stream, so the music stream is named when
+     * a change from Karsa goes to the accessibility stream, so the music stream is named when
      * music plays.
      */
     @JvmStatic

@@ -21,14 +21,14 @@
     <string name="command_replace_gesture">Жестът „<xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g>“ изпълнява „<xliff:g id="old_command" example="Read from top">%2$s</xliff:g>“. Да се използва ли вместо това за „<xliff:g id="new_command" example="Describe image">%3$s</xliff:g>“?</string>
     <string name="commands_category_activation">Активиране</string>
     <string name="commands_category_media">Мултимедия и сила на звука</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">Превъртане</string>
     <string name="commands_category_speech">Говор</string>
     <string name="commands_category_tables">Таблици</string>
     <string name="commands_category_web">Уеб</string>
     <string name="item_list_current">Текущи</string>
     <string name="item_list_not_in_reading_controls">Не са в контролите за четене</string>
-    <string name="item_list_not_in_sandfly_menu">Не са в менюто на SandFly</string>
+    <string name="item_list_not_in_karsa_menu">Не са в менюто на Karsa</string>
     <string name="item_list_options">Опции</string>
     <string name="sounds_category_sounds">Звуци</string>
     <string name="sounds_category_vibration">Вибриране</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm">Да се изтрие ли <xliff:g id="name" example="AI">%1$s</xliff:g> и всичко в него?</string>
     <string name="menu_moved">Преместено в <xliff:g id="place" example="AI">%1$s</xliff:g></string>
     <string name="menu_reset">Връщане към стандартните</string>
-    <string name="menu_reset_confirm">Да се върне ли менюто на SandFly към стандартните елементи и ред?</string>
+    <string name="menu_reset_confirm">Да се върне ли менюто на Karsa към стандартните елементи и ред?</string>
     <string name="menu_assign">Жестове и клавишна комбинация</string>
     <string name="shortcut_app_gestures_for_app">Жестове за това приложение</string>
     <string name="title_pref_shizuku_root_screen">Shizuku и root</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">Направете жеста.</string>
     <string name="command_gesture_not_assignable"><xliff:g id="gesture" example="Pinch">%1$s</xliff:g> не може да бъде зададен</string>
     <string name="command_run">Изпълнение на командата</string>
-    <string name="command_add_to_sandfly_menu">Добавяне в менюто на SandFly</string>
-    <string name="command_remove_from_sandfly_menu">Премахване от менюто на SandFly</string>
-    <string name="command_added_to_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> е добавено в менюто на SandFly</string>
-    <string name="command_removed_from_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> е премахнато от менюто на SandFly</string>
+    <string name="command_add_to_karsa_menu">Добавяне в менюто на Karsa</string>
+    <string name="command_remove_from_karsa_menu">Премахване от менюто на Karsa</string>
+    <string name="command_added_to_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> е добавено в менюто на Karsa</string>
+    <string name="command_removed_from_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> е премахнато от менюто на Karsa</string>
     <string name="commands_search_hint">Търсене на команди</string>
     <plurals name="commands_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> команда</item>

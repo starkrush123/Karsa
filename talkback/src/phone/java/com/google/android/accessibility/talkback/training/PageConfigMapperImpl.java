@@ -112,16 +112,16 @@ public final class PageConfigMapperImpl implements PageConfigMapper {
         return VoiceCommandAndHelpConfigs.VoiceCommandDeviceNavigation.build();
       case PAGE_ID_VOICE_COMMAND_OTHER_COMMANDS:
         return VoiceCommandAndHelpConfigs.VoiceCommandOtherCommands.build();
-      case PAGE_ID_SANDFLY_GESTURES:
-        return OnboardingConfigs.sandflyGestures.build();
-      case PAGE_ID_SANDFLY_OTHER:
-        return OnboardingConfigs.sandflyVoice.build();
-      case PAGE_ID_SANDFLY_SPEECH:
-        return OnboardingConfigs.sandflySpeech.build();
-      case PAGE_ID_SANDFLY_COMMANDS:
-        return OnboardingConfigs.sandflyKeyboards.build();
-      case PAGE_ID_SANDFLY_AI:
-        return OnboardingConfigs.sandflyCommands.build();
+      case PAGE_ID_KARSA_GESTURES:
+        return OnboardingConfigs.karsaGestures.build();
+      case PAGE_ID_KARSA_OTHER:
+        return OnboardingConfigs.karsaVoice.build();
+      case PAGE_ID_KARSA_SPEECH:
+        return OnboardingConfigs.karsaSpeech.build();
+      case PAGE_ID_KARSA_COMMANDS:
+        return OnboardingConfigs.karsaKeyboards.build();
+      case PAGE_ID_KARSA_AI:
+        return OnboardingConfigs.karsaCommands.build();
       case PAGE_ID_UPDATE_WELCOME:
         return OnboardingConfigs.updateWelcome.build();
       case PAGE_ID_NEW_SETTINGS_LAYOUT:

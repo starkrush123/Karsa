@@ -63,7 +63,7 @@ public class TextEventFilterDropTest {
     filter.filterAndSendInterpretation(event, /* eventId= */ null, interpretation);
   }
 
-  /** A selection change in a focused field, which SandFly speaks unless it drops it. */
+  /** A selection change in a focused field, which Karsa speaks unless it drops it. */
   private void selection(long time, int eventType, int kind) {
     AccessibilityEvent event = AccessibilityEvent.obtain(eventType);
     event.setEventTime(time);
@@ -108,7 +108,7 @@ public class TextEventFilterDropTest {
   }
 
   @Test
-  public void selectAllBySandFlyIsSentWhileTheKeyboardSpeaksTyping() {
+  public void selectAllByKarsaIsSentWhileTheKeyboardSpeaksTyping() {
     filter.setOnScreenKeyboardEchoSuppressor(() -> true);
     selection(
         START,
@@ -141,7 +141,7 @@ public class TextEventFilterDropTest {
   }
 
   @Test
-  public void changeOfTextSandFlySpokeIsDropped() {
+  public void changeOfTextKarsaSpokeIsDropped() {
     filter.setTextChangeSuppressor(time -> time == START);
     change(START, TextEventInterpretation.TEXT_ADD, "");
     change(START + 500, TextEventInterpretation.TEXT_REPLACE, "");
@@ -185,7 +185,7 @@ public class TextEventFilterDropTest {
   }
 
   @Test
-  public void passwordCharacterIsDroppedWhileTheSandFlyKeyboardSaysIt() {
+  public void passwordCharacterIsDroppedWhileTheKarsaKeyboardSaysIt() {
     filter.setPasswordCharacterSuppressor(() -> true);
     passwordChange(START, /* password= */ true, /* added= */ 1, /* removed= */ 0);
     passwordChange(START + 1000, /* password= */ true, /* added= */ 0, /* removed= */ 1);
@@ -195,7 +195,7 @@ public class TextEventFilterDropTest {
   }
 
   @Test
-  public void passwordCharacterIsSentWhileTheSandFlyKeyboardDoesNotSayIt() {
+  public void passwordCharacterIsSentWhileTheKarsaKeyboardDoesNotSayIt() {
     filter.setPasswordCharacterSuppressor(() -> false);
     passwordChange(START, /* password= */ true, /* added= */ 1, /* removed= */ 0);
     passwordMove(START + 1000, /* password= */ true, "\u2022");

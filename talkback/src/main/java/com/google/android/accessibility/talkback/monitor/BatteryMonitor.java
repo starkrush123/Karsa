@@ -42,9 +42,9 @@ public class BatteryMonitor extends SameThreadBroadcastReceiver {
   private int batteryLevel = UNKNOWN_LEVEL;
   private boolean powerConnected;
   private boolean powerSaveMode;
-  // Whether this charge has been announced as full, or was full before SandFly started.
+  // Whether this charge has been announced as full, or was full before Karsa started.
   private boolean fullAnnounced;
-  // Whether a battery change has been received: the first is the state SandFly started in.
+  // Whether a battery change has been received: the first is the state Karsa started in.
   private boolean batteryStateKnown;
   // Whether the last battery change had the charger connected or the battery charging.
   private boolean charging;
@@ -115,7 +115,7 @@ public class BatteryMonitor extends SameThreadBroadcastReceiver {
 
   /**
    * Says once per charge that the battery is full, with Announce full charge, while the charger is
-   * connected. A charge ends when the charger is disconnected. A battery already full when SandFly
+   * connected. A charge ends when the charger is disconnected. A battery already full when Karsa
    * starts isn't announced.
    */
   private void onBatteryState(boolean plugged, boolean full) {

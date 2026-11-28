@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">用<xliff:g id="fingers">%2$s</xliff:g>輕觸<xliff:g id="taps">%1$s</xliff:g>。手指同時放下、同時抬起，動作要快，不要滑動。</string>
     <string name="gesture_trainer_how_taps_quick">每次輕觸要快且在同一位置：下一次輕觸必須在上一次之後 <xliff:g id="gap">%1$d</xliff:g> 毫秒內。</string>
     <string name="gesture_trainer_how_hold">將<xliff:g id="fingers">%1$s</xliff:g>同時放在螢幕上並保持不動，不要滑動，至少 <xliff:g id="hold">%2$d</xliff:g> 毫秒。</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">如果沒有指派其他指令，這個手勢會關閉 SandFly。在訓練中，它不會執行任何動作。</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">如果沒有指派其他指令，這個手勢會關閉 Karsa。在訓練中，它不會執行任何動作。</string>
     <string name="gesture_trainer_how_taps_hold">用<xliff:g id="fingers">%2$s</xliff:g>輕觸<xliff:g id="taps">%1$s</xliff:g>，最後一次輕觸時將手指留在螢幕上保持不動，至少 <xliff:g id="hold">%3$d</xliff:g> 毫秒。</string>
     <string name="gesture_trainer_how_three_finger_hand">使用拇指、食指和中指。</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">將食指和中指並排放下，拇指和無名指放在兩側幾公分外。然後將四個指尖一起併攏到同一點。</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">搖晃較輕。將「<xliff:g id="setting">%1$s</xliff:g>」設高一點可以偵測較輕的搖晃，但可能會將攜帶手機偵測為搖晃。</string>
     <string name="gesture_trainer_advice_two_stroke_time">第二次滑動開始得晚。將「<xliff:g id="setting">%1$s</xliff:g>」設長一點可以允許較晚的第二次滑動，但單次滑動在執行前也會等待較久。</string>
     <string name="gesture_trainer_scrub_two_finger_on">「<xliff:g id="setting">%1$s</xliff:g>」已開啟。</string>
-    <string name="gesture_trainer_scrub_two_finger_off">「<xliff:g id="setting">%1$s</xliff:g>」已關閉：雙指滑動會捲動應用程式，來回滑動通常也會捲動。開啟此設定後，雙指滑動會執行 SandFly 指令，而不是捲動。</string>
+    <string name="gesture_trainer_scrub_two_finger_off">「<xliff:g id="setting">%1$s</xliff:g>」已關閉：雙指滑動會捲動應用程式，來回滑動通常也會捲動。開啟此設定後，雙指滑動會執行 Karsa 指令，而不是捲動。</string>
     <string name="gesture_trainer_measure_first_stroke">第一次滑動 <xliff:g id="ms">%1$d</xliff:g> 毫秒</string>
     <string name="gesture_trainer_measure_second_stroke">第二次滑動 <xliff:g id="ms">%1$d</xliff:g> 毫秒</string>
     <string name="gesture_trainer_measure_whole_gesture">整個手勢 <xliff:g id="ms">%1$d</xliff:g> 毫秒</string>

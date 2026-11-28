@@ -51,7 +51,7 @@ class SoundThemeInstallActivity : AppCompatActivity() {
       return
     }
     // A link another app sent is downloaded only once the user agrees: any app can send one,
-    // without the user choosing SandFly to share it with.
+    // without the user choosing Karsa to share it with.
     if (source is Source.FromLink && intent.component?.className != LINK_ALIAS) {
       AlertDialog.Builder(this)
         .setTitle(R.string.sound_theme_install_label)

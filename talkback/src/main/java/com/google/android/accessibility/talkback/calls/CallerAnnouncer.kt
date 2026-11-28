@@ -46,7 +46,7 @@ import java.util.function.IntSupplier
  *
  * Repeats run only while a call rings: from the first announcement until neither the call state, the
  * audio mode nor an incoming call notification in the shade shows a ringing call, the call state
- * changes, the setting changes, [MAX_REPEAT_MS] has passed, or SandFly stops. Without notification
+ * changes, the setting changes, [MAX_REPEAT_MS] has passed, or Karsa stops. Without notification
  * access, an app's call is repeated only while the audio mode is the ringtone's.
  */
 class CallerAnnouncer
@@ -167,7 +167,7 @@ constructor(
     lastCaller = null
   }
 
-  /** Called when SandFly stops. */
+  /** Called when Karsa stops. */
   @MainThread
   fun shutdown() {
     stopRepeats()
@@ -185,7 +185,7 @@ constructor(
 
     /** How long after an announcement the caller is said again. */
     const val REPEAT_MS = 5_000L
-    /** How long a repeat waits for SandFly to stop speaking before it checks again. */
+    /** How long a repeat waits for Karsa to stop speaking before it checks again. */
     const val BUSY_RETRY_MS = 1_000L
     /** How long repeats run at most, in case a ringing state is never cleared. */
     const val MAX_REPEAT_MS = 180_000L

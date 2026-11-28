@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">সমস্যাটো পুনৰ ঘটোৱাৰ পদক্ষেপ</string>
     <string name="title_pref_problem_report_email">উত্তৰৰ বাবে ইমেইল</string>
     <string name="title_pref_problem_report_device">ডিভাইচৰ তথ্য অন্তৰ্ভুক্ত কৰক</string>
-    <string name="title_pref_problem_report_log">SandFly লগ অন্তৰ্ভুক্ত কৰক</string>
+    <string name="title_pref_problem_report_log">Karsa লগ অন্তৰ্ভুক্ত কৰক</string>
     <string name="summary_pref_problem_report_log">স্ক্ৰীনৰ লিখনী থাকিব পাৰে</string>
     <string name="title_pref_problem_report_send">পঠিয়াওক</string>
     <string name="summary_pref_problem_report_sending">পঠিয়াই আছে</string>

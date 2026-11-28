@@ -21,7 +21,7 @@
     <!-- Group of commands that play or pause media, change tracks and change volume. [CHAR LIMIT=40] -->
     <string name="commands_category_media">Media and volume</string>
     <!-- Group of commands that control the screen reader itself: pause it, hide the screen, open its tutorial. [CHAR LIMIT=40] -->
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <!-- Heading above the gestures assigned to a command. [CHAR LIMIT=40] -->
     <string name="command_gestures">Gestures</string>
     <!-- Heading above the keyboard shortcut of a command. [CHAR LIMIT=40] -->
@@ -34,7 +34,7 @@
     <string name="command_choose_gesture">Choose gesture</string>
     <!-- Title of the settings screen of the apps in which gestures run other commands than elsewhere. [CHAR LIMIT=40] -->
     <string name="title_pref_app_gestures">Gestures in apps</string>
-    <!-- SandFly menu item and command that opens the Gestures in apps settings of the app in front, to give it gestures of its own. [CHAR LIMIT=40] -->
+    <!-- Karsa menu item and command that opens the Gestures in apps settings of the app in front, to give it gestures of its own. [CHAR LIMIT=40] -->
     <string name="shortcut_app_gestures_for_app">Gestures for this app</string>
     <!-- Action on the Gestures in apps screen that chooses an app to give gestures of its own. [CHAR LIMIT=40] -->
     <string name="app_gestures_add_app">Add app</string>
@@ -60,16 +60,16 @@
     <string name="command_perform_gesture_message">Make the gesture.</string>
     <!-- Spoken when the gesture or keys performed have no setting that assigns them a command. %1$s is the gesture or keys. [CHAR LIMIT=NONE] -->
     <string name="command_gesture_not_assignable">Can\'t assign <xliff:g id="gesture" example="Pinch">%1$s</xliff:g></string>
-    <!-- Item on a command's screen: leaves SandFly settings and runs the command in the app shown before. [CHAR LIMIT=40] -->
+    <!-- Item on a command's screen: leaves Karsa settings and runs the command in the app shown before. [CHAR LIMIT=40] -->
     <string name="command_run">Run command</string>
-    <!-- Item on a command's screen: adds the command to the end of the SandFly menu. [CHAR LIMIT=40] -->
-    <string name="command_add_to_sandfly_menu">Add to SandFly menu</string>
-    <!-- Item on a command's screen, shown while the command is in the SandFly menu: takes it out. [CHAR LIMIT=40] -->
-    <string name="command_remove_from_sandfly_menu">Remove from SandFly menu</string>
-    <!-- Spoken after a command is added to the SandFly menu. %1$s is the command. [CHAR LIMIT=NONE] -->
-    <string name="command_added_to_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> added to SandFly menu</string>
-    <!-- Spoken after a command is taken out of the SandFly menu. %1$s is the command. [CHAR LIMIT=NONE] -->
-    <string name="command_removed_from_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> removed from SandFly menu</string>
+    <!-- Item on a command's screen: adds the command to the end of the Karsa menu. [CHAR LIMIT=40] -->
+    <string name="command_add_to_karsa_menu">Add to Karsa menu</string>
+    <!-- Item on a command's screen, shown while the command is in the Karsa menu: takes it out. [CHAR LIMIT=40] -->
+    <string name="command_remove_from_karsa_menu">Remove from Karsa menu</string>
+    <!-- Spoken after a command is added to the Karsa menu. %1$s is the command. [CHAR LIMIT=NONE] -->
+    <string name="command_added_to_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> added to Karsa menu</string>
+    <!-- Spoken after a command is taken out of the Karsa menu. %1$s is the command. [CHAR LIMIT=NONE] -->
+    <string name="command_removed_from_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> removed from Karsa menu</string>
     <!-- Hint of the search field at the top of the Commands screen, which lists the commands whose names have the words typed. [CHAR LIMIT=40] -->
     <string name="commands_search_hint">Search commands</string>
     <!-- Spoken after the commands found by the search field of the Commands screen are listed. [CHAR LIMIT=NONE] -->
@@ -91,14 +91,14 @@
     <string name="verbosity_category_text">Text and symbols</string>
     <!-- Group of verbosity settings for what is spoken when the screen changes: window names, scrolling, volume. [CHAR LIMIT=40] -->
     <string name="verbosity_category_announcements">Announcements</string>
-    <!-- Heading of the reading controls or SandFly menu items that are in the list, in its order; each can be moved or removed. [CHAR LIMIT=40] -->
+    <!-- Heading of the reading controls or Karsa menu items that are in the list, in its order; each can be moved or removed. [CHAR LIMIT=40] -->
     <string name="item_list_current">Current</string>
-    <!-- Heading of the other settings of the Reading controls or SandFly menu screen. [CHAR LIMIT=40] -->
+    <!-- Heading of the other settings of the Reading controls or Karsa menu screen. [CHAR LIMIT=40] -->
     <string name="item_list_options">Options</string>
     <!-- Heading above the groups of reading controls that aren't in the reading controls; tapping one adds it. [CHAR LIMIT=60] -->
     <string name="item_list_not_in_reading_controls">Not in reading controls</string>
-    <!-- Heading above the groups of SandFly menu items that aren't in the menu; tapping one adds it. [CHAR LIMIT=60] -->
-    <string name="item_list_not_in_sandfly_menu">Not in SandFly menu</string>
+    <!-- Heading above the groups of Karsa menu items that aren't in the menu; tapping one adds it. [CHAR LIMIT=60] -->
+    <string name="item_list_not_in_karsa_menu">Not in Karsa menu</string>
     <!-- Group of Speech settings: engine, voice profile, rate, pitch and volume. [CHAR LIMIT=40] -->
     <string name="speech_category_voice">Voice</string>
     <!-- Group of Speech settings for switching languages and dialects. [CHAR LIMIT=40] -->
@@ -107,9 +107,9 @@
     <string name="speech_category_pronunciation">Pronunciation</string>
     <!-- Group of Speech settings for what stops or silences speech. [CHAR LIMIT=40] -->
     <string name="speech_category_stopping">Stopping speech</string>
-    <!-- Group of Speech settings for other apps that speak with SandFly's voice. [CHAR LIMIT=40] -->
+    <!-- Group of Speech settings for other apps that speak with Karsa's voice. [CHAR LIMIT=40] -->
     <string name="speech_category_other_apps">Other apps</string>
-    <!-- Group of Sound and vibration settings for SandFly's sounds. [CHAR LIMIT=40] -->
+    <!-- Group of Sound and vibration settings for Karsa's sounds. [CHAR LIMIT=40] -->
     <string name="sounds_category_sounds">Sounds</string>
     <!-- Group of Sound and vibration settings for vibration. [CHAR LIMIT=40] -->
     <string name="sounds_category_vibration">Vibration</string>
@@ -123,19 +123,19 @@
     <string name="typing_category_other_input">Other ways to type</string>
     <!-- Title of the settings screen for the focus indicator and screen animations. [CHAR LIMIT=40] -->
     <string name="title_pref_display">Display</string>
-    <!-- Title of the settings screen for SandFly's quick settings panel. [CHAR LIMIT=40] -->
+    <!-- Title of the settings screen for Karsa's quick settings panel. [CHAR LIMIT=40] -->
     <string name="title_pref_quick_settings_screen">Quick settings</string>
-    <!-- Title of the settings screen of SandFly's own overview, the list of recent apps. [CHAR_LIMIT=NONE] -->
+    <!-- Title of the settings screen of Karsa's own overview, the list of recent apps. [CHAR_LIMIT=NONE] -->
     <string name="title_pref_overview_screen">Overview</string>
-    <!-- Title of the settings screen for when SandFly resumes after a pause and how it is turned off. [CHAR LIMIT=40] -->
+    <!-- Title of the settings screen for when Karsa resumes after a pause and how it is turned off. [CHAR LIMIT=40] -->
     <string name="title_pref_pause">Pause and turn off</string>
     <!-- Title of the settings screen with Export settings and Import settings. [CHAR LIMIT=40] -->
     <string name="title_pref_backup">Back up and restore</string>
-    <!-- Title of the settings screen for checking for SandFly updates and how SandFly appears installed. [CHAR LIMIT=40] -->
+    <!-- Title of the settings screen for checking for Karsa updates and how Karsa appears installed. [CHAR LIMIT=40] -->
     <string name="title_pref_updates">Updates and installation</string>
-    <!-- Title of the settings screen for how SandFly runs the commands that need Shizuku or root. "Shizuku" is an app's name. [CHAR LIMIT=40] -->
+    <!-- Title of the settings screen for how Karsa runs the commands that need Shizuku or root. "Shizuku" is an app's name. [CHAR LIMIT=40] -->
     <string name="title_pref_shizuku_root_screen">Shizuku and root</string>
-    <!-- Switch: SandFly runs the commands that need Shizuku through su (Magisk, KernelSU, APatch) instead. [CHAR LIMIT=60] -->
+    <!-- Switch: Karsa runs the commands that need Shizuku through su (Magisk, KernelSU, APatch) instead. [CHAR LIMIT=60] -->
     <string name="title_pref_use_root">Use root instead of Shizuku</string>
     <!-- Audio output setting: which volume control, such as Accessibility volume or Media volume, sets how loud speech is. [CHAR LIMIT=60] -->
     <string name="title_pref_speech_stream_control">Volume control for speech</string>
@@ -155,7 +155,7 @@
     <string name="command_next_value"><xliff:g id="setting" example="Punctuation">%1$s</xliff:g>: next value</string>
     <!-- Name of a command that sets the previous value of a setting. setting is the name of the setting. [CHAR LIMIT=60] -->
     <string name="command_previous_value"><xliff:g id="setting" example="Punctuation">%1$s</xliff:g>: previous value</string>
-    <!-- Name of the command and SandFly menu item with the commands of the running scripts. [CHAR LIMIT=40] -->
+    <!-- Name of the command and Karsa menu item with the commands of the running scripts. [CHAR LIMIT=40] -->
     <string name="shortcut_script_commands">Script commands</string>
     <!-- Name of a command that makes a reading control the selected one. control is its name. [CHAR LIMIT=60] -->
     <string name="shortcut_set_reading_control">Set reading control to <xliff:g id="control" example="Headings">%1$s</xliff:g></string>
@@ -181,10 +181,10 @@
     <string name="menu_delete_confirm">Delete <xliff:g id="name" example="AI">%1$s</xliff:g> and everything in it?</string>
     <!-- Spoken after an item moves to another menu. place is the menu or submenu. [CHAR LIMIT=NONE] -->
     <string name="menu_moved">Moved to <xliff:g id="place" example="AI">%1$s</xliff:g></string>
-    <!-- Button that puts the SandFly menu back to its default items and order. [CHAR LIMIT=40] -->
+    <!-- Button that puts the Karsa menu back to its default items and order. [CHAR LIMIT=40] -->
     <string name="menu_reset">Reset to default</string>
-    <!-- Question before putting the SandFly menu back to its defaults. [CHAR LIMIT=NONE] -->
-    <string name="menu_reset_confirm">Reset the SandFly menu to its default items and order?</string>
+    <!-- Question before putting the Karsa menu back to its defaults. [CHAR LIMIT=NONE] -->
+    <string name="menu_reset_confirm">Reset the Karsa menu to its default items and order?</string>
     <!-- Link to the gestures and keyboard shortcut that open a custom menu. [CHAR LIMIT=60] -->
     <string name="menu_assign">Gestures and keyboard shortcut</string>
 </resources>

@@ -6,17 +6,17 @@
     <string name="item_file_keymaps">Peta kekunci</string>
     <string name="item_file_exported">Dieksport</string>
     <string name="item_file_export_failed">Tidak dapat mengeksport</string>
-    <string name="item_file_not_read">Fail ini bukan fail item SandFly, atau tidak dapat dibaca</string>
+    <string name="item_file_not_read">Fail ini bukan fail item Karsa, atau tidak dapat dibaca</string>
     <string name="item_file_settings_file">Ini fail tetapan. Import dengan Sandarkan dan pulihkan > Import tetapan</string>
-    <string name="item_file_newer">Fail ini daripada versi SandFly yang lebih baharu</string>
+    <string name="item_file_newer">Fail ini daripada versi Karsa yang lebih baharu</string>
     <string name="item_file_nothing_imported">Tiada yang diimport</string>
     <string name="item_file_imported">Diimport: <xliff:g id="items" example="2 macros, 1 gesture profile">%1$s</xliff:g></string>
     <string name="item_file_left_out">Ditinggalkan:</string>
     <string name="item_file_problem_not_read"><xliff:g id="kind" example="Macros">%1$s</xliff:g>, item <xliff:g id="number" example="3">%2$d</xliff:g>: tidak dibaca</string>
     <string name="item_file_problem_command"><xliff:g id="item" example="Open mail">%1$s</xliff:g>: perintah tidak dikenali <xliff:g id="command" example="READ_ALL">%2$s</xliff:g></string>
     <string name="item_file_problem_gesture"><xliff:g id="item" example="Reading">%1$s</xliff:g>: gerak isyarat tidak dikenali <xliff:g id="gesture" example="pref_shortcut_spin">%2$s</xliff:g></string>
-    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: kekunci tidak difahami: <xliff:g id="keys" example="SandFly+Foo">%2$s</xliff:g></string>
-    <string name="item_file_problem_keys_taken"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: kekunci sudah digunakan: <xliff:g id="keys" example="SandFly+H">%2$s</xliff:g></string>
+    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: kekunci tidak difahami: <xliff:g id="keys" example="Karsa+Foo">%2$s</xliff:g></string>
+    <string name="item_file_problem_keys_taken"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: kekunci sudah digunakan: <xliff:g id="keys" example="Karsa+H">%2$s</xliff:g></string>
     <string name="item_file_problem_setting"><xliff:g id="item" example="Reading">%1$s</xliff:g>: tetapan <xliff:g id="key" example="pref_vibration">%2$s</xliff:g> tidak dikenali, tidak boleh berada dalam profil, atau mempunyai nilai jenis yang salah</string>
     <string name="item_file_problem_regex"><xliff:g id="dictionary" example="Speech dictionary">%1$s</xliff:g>: ungkapan nalar ditolak: <xliff:g id="expression" example="(a+)+">%2$s</xliff:g></string>
     <string name="item_file_problem_limit"><xliff:g id="kind" example="Symbol dictionary">%1$s</xliff:g>: maksimum <xliff:g id="number" example="500">%2$d</xliff:g> item</string>

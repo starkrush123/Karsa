@@ -162,7 +162,7 @@
     <string name="script_builder_speech_find">Ordeztu beharreko testua</string>
     <string name="script_builder_speech_replace_with">Ordeztu honekin</string>
     <string name="script_builder_speech_text">Testua</string>
-    <string name="script_builder_speech_text_help">{text} da SandFly-ek esango lukeena.</string>
+    <string name="script_builder_speech_text_help">{text} da Karsa-ek esango lukeena.</string>
     <string name="script_builder_when_app_leave">Aplikazioa ixten denean</string>
     <string name="script_builder_when_text_change">Testua aldatzen denean</string>
     <string name="script_builder_when_content_change">Pantaila aldatzen denean</string>
@@ -182,7 +182,7 @@
     <string name="script_builder_time">Ordua</string>
     <string name="script_builder_time_error">Sartu ordu bat; adibidez, 08:30</string>
     <string name="script_builder_command_defaults">Lehenespenak partekatzean</string>
-    <string name="script_builder_command_menu">SandFly-en menuan</string>
+    <string name="script_builder_command_menu">Karsa-en menuan</string>
     <string name="script_builder_command_control">Irakurketa kontrolatzeko aukera gisa</string>
     <string name="script_builder_command_gesture">Keinua</string>
     <string name="script_builder_command_keys">Teklak</string>
@@ -219,7 +219,7 @@
         <item quantity="other">Gehienez %1$d maila</item>
     </plurals>
     <string name="script_builder_change_speech">Aldatu hizketa</string>
-    <string name="script_builder_change_speech_summary">Kendu, ordeztu edo berrantolatu SandFly-k elementuari buruz esaten duena</string>
+    <string name="script_builder_change_speech_summary">Kendu, ordeztu edo berrantolatu Karsa-k elementuari buruz esaten duena</string>
     <string name="script_builder_edits">Edizioak</string>
     <string name="script_builder_add_edit">Gehitu edizioa</string>
     <string name="script_builder_edit_remove">Kendu testua</string>
@@ -272,9 +272,9 @@
     <string name="script_builder_read_place">Barruko %1$s elementua</string>
     <string name="script_builder_read_text_before">Aurreko testua</string>
     <string name="script_builder_read_above">Hutsik badago, erabili goiko elementua</string>
-    <string name="script_ai_build">Sortu script bat SandFly Pro-rekin</string>
-    <string name="script_ai_change">Aldatu SandFly Pro-rekin</string>
-    <string name="script_ai_review">SandFly Pro-k idatzia</string>
+    <string name="script_ai_build">Sortu script bat Karsa Pro-rekin</string>
+    <string name="script_ai_change">Aldatu Karsa Pro-rekin</string>
+    <string name="script_ai_review">Karsa Pro-k idatzia</string>
     <string name="script_ai_held">Ez dago baimenduta onartu arte: %1$s</string>
     <string name="script_ai_accept">Onartu</string>
     <string name="script_ai_ask_changes">Eskatu aldaketak</string>

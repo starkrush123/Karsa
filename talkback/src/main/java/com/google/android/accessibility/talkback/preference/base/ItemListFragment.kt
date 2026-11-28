@@ -38,7 +38,7 @@ import com.google.android.accessibility.utils.FormFactorUtils
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 
 /**
- * A list the user puts together, such as the reading controls or the SandFly menu. Current lists
+ * A list the user puts together, such as the reading controls or the Karsa menu. Current lists
  * what is in it, in its order, each with Move up, Move down and Remove, as accessibility actions
  * and on a double tap. Below a "Not in" heading, the screen's groups list what isn't in it; a
  * double tap adds one at the end of Current.

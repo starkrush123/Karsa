@@ -12,7 +12,7 @@
         android:name="io.github.starkrush123.karsa.permission.ADDON"
         android:protectionLevel="signature" />
 
-    <!-- Update checks, and installing the add-on's updates from SandFly's GitHub releases. -->
+    <!-- Update checks, and installing the add-on's updates from Karsa's GitHub releases. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />

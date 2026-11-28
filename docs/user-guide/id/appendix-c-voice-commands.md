@@ -1,6 +1,6 @@
 ## Perintah suara {#appendix-voice-commands}
 
-Daftar ini berisi frasa bahasa Indonesia yang diterima SandFly sebagai perintah suara. Kata dengan huruf kapital mewakili kata yang Anda ucapkan sebagai penggantinya, seperti nama atau teks. Kata di dalam tanda kurung bersifat opsional, dan garis miring memisahkan kata yang dapat saling menggantikan: "deskripsikan (gambar/foto) (ini)" berarti "deskripsikan gambar", "deskripsikan foto", "deskripsikan gambar ini", atau "deskripsikan foto ini". Huruf besar/kecil dan tanda baca yang ditambahkan oleh pengenal ucapan tidak berpengaruh. Untuk cara memulai perintah suara, merangkai perintah, dan membuat frasa Anda sendiri, lihat [](#voice-commands).
+Daftar ini berisi frasa bahasa Indonesia yang diterima Karsa sebagai perintah suara. Kata dengan huruf kapital mewakili kata yang Anda ucapkan sebagai penggantinya, seperti nama atau teks. Kata di dalam tanda kurung bersifat opsional, dan garis miring memisahkan kata yang dapat saling menggantikan: "deskripsikan (gambar/foto) (ini)" berarti "deskripsikan gambar", "deskripsikan foto", "deskripsikan gambar ini", atau "deskripsikan foto ini". Huruf besar/kecil dan tanda baca yang ditambahkan oleh pengenal ucapan tidak berpengaruh. Untuk cara memulai perintah suara, merangkai perintah, dan membuat frasa Anda sendiri, lihat [](#voice-commands).
 
 Selain frasa-frasa ini, Anda dapat mengucapkan nama perintah apa pun sebagaimana ditampilkan di layar **Perintah**, seperti "Baca dari atas", "Item berikutnya", atau "Deskripsikan gambar", termasuk nama makro, menu kustom, dan perintah skrip. Nama aplikasi membuka aplikasi tersebut, kecuali jika ada perintah dengan nama itu. Perintah suara kustom diprioritaskan di atas semua frasa di sini. Lihat [](#voice-commands-phrases).
 
@@ -41,7 +41,7 @@ Beberapa frasa dikenali di bagian mana pun dari ucapan Anda: frasa tersebut dita
 | --- | --- |
 | "Baca dari atas" | Membaca layar dari atas. |
 | "Baca dari item yang difokuskan", atau "baca dari kursor" | Membaca layar mulai dari item yang difokuskan. |
-| "Salin frasa yang terakhir diucapkan" | Menyalin frasa terakhir yang diucapkan SandFly. |
+| "Salin frasa yang terakhir diucapkan" | Menyalin frasa terakhir yang diucapkan Karsa. |
 
 ### Pengeditan teks {#appendix-voice-commands-text-editing}
 
@@ -61,7 +61,7 @@ Frasa ini berlaku pada kolom teks yang difokuskan.
 
 ### Teks di kolom teks {#appendix-voice-commands-text}
 
-Frasa berikut berlaku pada teks di kolom teks yang memiliki fokus input. JUMLAH adalah angka dan "karakter", "kata", "kalimat", "baris", atau "paragraf", seperti "3 kata" atau "lima kata", atau salah satunya saja, seperti "kata". Angkanya 1 hingga 20 dalam bentuk kata, atau berupa digit. "Huruf" juga dapat digunakan untuk karakter. UNIT adalah "kata", "kalimat", "baris", "paragraf", atau "teks"; "kolom", "kolom teks", dan "dokumen" juga berarti teks. Untuk cara frasa menghitung dan apa yang diucapkan SandFly, lihat [](#voice-commands-text).
+Frasa berikut berlaku pada teks di kolom teks yang memiliki fokus input. JUMLAH adalah angka dan "karakter", "kata", "kalimat", "baris", atau "paragraf", seperti "3 kata" atau "lima kata", atau salah satunya saja, seperti "kata". Angkanya 1 hingga 20 dalam bentuk kata, atau berupa digit. "Huruf" juga dapat digunakan untuk karakter. UNIT adalah "kata", "kalimat", "baris", "paragraf", atau "teks"; "kolom", "kolom teks", dan "dokumen" juga berarti teks. Untuk cara frasa menghitung dan apa yang diucapkan Karsa, lihat [](#voice-commands-text).
 
 | Ucapkan | Yang terjadi |
 | --- | --- |
@@ -101,14 +101,14 @@ Frasa berikut berlaku pada teks di kolom teks yang memiliki fokus input. JUMLAH 
 | "Aplikasi terbaru", atau frasa yang mengandung "ringkasan" atau "terbaru" | Membuka aplikasi terbaru. |
 | Frasa yang mengandung "asisten" | Membuka asisten suara perangkat. |
 
-### SandFly {#appendix-voice-commands-sandfly}
+### Karsa {#appendix-voice-commands-karsa}
 
 | Ucapkan | Yang terjadi |
 | --- | --- |
-| "Setelan SandFly", atau "Setelan TalkBack" | Membuka setelan SandFly. |
+| "Setelan Karsa", atau "Setelan TalkBack" | Membuka setelan Karsa. |
 | "Sembunyikan layar", atau frasa yang mengandung "redupkan" atau "gelapkan" | Menyembunyikan layar. |
 | "Tampilkan layar", atau "cerahkan layar", "kembalikan kecerahan layar", atau "batal sembunyikan layar" | Menampilkan layar kembali. |
-| "Label TEKS" | Memberi item yang difokuskan label khusus. SandFly mengucapkan "Label disimpan". |
+| "Label TEKS" | Memberi item yang difokuskan label khusus. Karsa mengucapkan "Label disimpan". |
 | Frasa yang mengandung "bantuan", atau yang mengandung "apa" dan "ucapkan", seperti "Apa yang bisa saya ucapkan" | Membuka **Ringkasan perintah suara**. |
 | "Stop", "batal", "batalkan", "tidak jadi", "lupakan", "sudahlah", atau "diam", atau frasa yang mengandung "berhenti", "keluar", "bisukan", atau "jeda" | Menghentikan perintah suara yang sedang berjalan. |
 
@@ -125,7 +125,7 @@ Frasa berikut berlaku pada teks di kolom teks yang memiliki fokus input. JUMLAH 
 
 ### Panggilan dan pesan {#appendix-voice-commands-calls}
 
-NAMA adalah nama kontak atau nomor telepon. APLIKASI adalah nama aplikasi perpesanan, seperti WhatsApp. Tanpa menyebutkan aplikasi, atau dengan "SMS", "teks", "pesan teks", atau "pesan", pesan dikirim melalui aplikasi SMS default. Di aplikasi SMS dan WhatsApp, SandFly menulis pesan ke kontak tersebut, lalu meminta konfirmasi sebelum mengirimnya. Aplikasi lain hanya menerima teksnya, dan Anda memilih chat di aplikasi tersebut.
+NAMA adalah nama kontak atau nomor telepon. APLIKASI adalah nama aplikasi perpesanan, seperti WhatsApp. Tanpa menyebutkan aplikasi, atau dengan "SMS", "teks", "pesan teks", atau "pesan", pesan dikirim melalui aplikasi SMS default. Di aplikasi SMS dan WhatsApp, Karsa menulis pesan ke kontak tersebut, lalu meminta konfirmasi sebelum mengirimnya. Aplikasi lain hanya menerima teksnya, dan Anda memilih chat di aplikasi tersebut.
 
 | Ucapkan | Yang terjadi |
 | --- | --- |
@@ -136,7 +136,7 @@ NAMA adalah nama kontak atau nomor telepon. APLIKASI adalah nama aplikasi perpes
 | "Kirim pesan APLIKASI ke NAMA" | Merekam teks, lalu menulis pesan di aplikasi tersebut. |
 | "Jawab panggilan" atau "Akhiri panggilan" | Menjalankan perintah dengan nama tersebut: menjawab panggilan masuk, atau menolaknya atau mengakhiri panggilan yang sedang berlangsung. |
 
-SandFly mengucapkan "Kirim ke NAMA: TEKS?", atau "Kirim ke NAMA?" untuk deskripsi. Ucapkan "ya", "iya", "yap", "kirim", "kirim saja", "oke", "ok", "baik", "tentu", atau "lakukan" untuk menekan **Kirim**. Jawaban lain akan membiarkan pesan tidak terkirim, dan SandFly mengucapkan "Pesan tidak dikirim".
+Karsa mengucapkan "Kirim ke NAMA: TEKS?", atau "Kirim ke NAMA?" untuk deskripsi. Ucapkan "ya", "iya", "yap", "kirim", "kirim saja", "oke", "ok", "baik", "tentu", atau "lakukan" untuk menekan **Kirim**. Jawaban lain akan membiarkan pesan tidak terkirim, dan Karsa mengucapkan "Pesan tidak dikirim".
 
 ### Deskripsi {#appendix-voice-commands-descriptions}
 
@@ -144,8 +144,8 @@ SandFly mengucapkan "Kirim ke NAMA: TEKS?", atau "Kirim ke NAMA?" untuk deskrips
 | --- | --- |
 | "Jelaskan layar", atau "deskripsikan layar", "jelaskan apa yang ada di layar", "apa yang ada di layar", atau "apa isi layar" | Membacakan deskripsi layar. |
 | "Jelaskan (gambar/foto) (ini)", atau "deskripsikan (gambar/foto) (ini)", "apa yang ada di (gambar/foto) (ini)", atau "apa isi (gambar/foto) (ini)" | Membacakan deskripsi gambar yang difokuskan. |
-| "Salin itu", atau "salin", "salin deskripsinya", "salin yang baru kamu ucapkan", "salin frasa terakhir yang diucapkan", "salin frasa terakhir", atau "salin ucapan terakhir" | Menyalin deskripsi dari perintah sebelumnya, atau frasa terakhir yang diucapkan SandFly. |
-| "Kirim ke NAMA", atau "kirim itu ke NAMA", "kirim deskripsinya ke NAMA", "bagikan ke NAMA", "kirim ke NAMA lewat APLIKASI", atau "kirim ke NAMA di APLIKASI" | Mengirim deskripsi dari perintah sebelumnya, atau frasa terakhir yang diucapkan SandFly, sebagai pesan. |
+| "Salin itu", atau "salin", "salin deskripsinya", "salin yang baru kamu ucapkan", "salin frasa terakhir yang diucapkan", "salin frasa terakhir", atau "salin ucapan terakhir" | Menyalin deskripsi dari perintah sebelumnya, atau frasa terakhir yang diucapkan Karsa. |
+| "Kirim ke NAMA", atau "kirim itu ke NAMA", "kirim deskripsinya ke NAMA", "bagikan ke NAMA", "kirim ke NAMA lewat APLIKASI", atau "kirim ke NAMA di APLIKASI" | Mengirim deskripsi dari perintah sebelumnya, atau frasa terakhir yang diucapkan Karsa, sebagai pesan. |
 | "Kirim deskripsi gambar ke NAMA", atau "kirim deskripsi (dari) (gambar/foto) ini ke NAMA", "kirim deskripsi foto ke NAMA", atau "kirimkan deskripsi gambar ke NAMA" | Mendeskripsikan gambar yang difokuskan dan mengirim deskripsinya sebagai pesan. |
 | "Kirim deskripsi layar ke NAMA", atau "kirim deskripsi (dari) layar ke NAMA", atau "kirimkan deskripsi layar ke NAMA" | Mendeskripsikan layar dan mengirim deskripsinya sebagai pesan. |
 

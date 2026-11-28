@@ -1,12 +1,12 @@
 ## Physical keyboards {#keyboards}
 
-You can use SandFly with a Bluetooth or USB keyboard, or with the built-in keyboard of a keyboard phone. SandFly runs commands from keyboard shortcuts, moves with the arrow keys and single letters where your keymap uses them, and can leave keys to the app you use. This chapter describes **Keyboard shortcuts** in SandFly settings and the physical keyboard settings in **Typing**. For the default shortcut of each command, see [](#appendix-keyboard-shortcuts).
+You can use Karsa with a Bluetooth or USB keyboard, or with the built-in keyboard of a keyboard phone. Karsa runs commands from keyboard shortcuts, moves with the arrow keys and single letters where your keymap uses them, and can leave keys to the app you use. This chapter describes **Keyboard shortcuts** in Karsa settings and the physical keyboard settings in **Typing**. For the default shortcut of each command, see [](#appendix-keyboard-shortcuts).
 
 To learn the keyboard shortcuts step by step, use the keyboard tutorial. See [](#getting-started).
 
-### The SandFly key {#keyboards-sandfly-key}
+### The Karsa key {#keyboards-karsa-key}
 
-Most keyboard shortcuts use the SandFly key with other keys, such as SandFly key + Right Arrow to move to the next item. The SandFly key is a key, or two keys held together, that you choose for each keymap. It can be one of these keys, depending on the keymap:
+Most keyboard shortcuts use the Karsa key with other keys, such as Karsa key + Right Arrow to move to the next item. The Karsa key is a key, or two keys held together, that you choose for each keymap. It can be one of these keys, depending on the keymap:
 
 - **Meta**: the Windows key, next to the left Alt key. On Apple keyboards, the Command key.
 - **Alt**
@@ -17,48 +17,48 @@ Most keyboard shortcuts use the SandFly key with other keys, such as SandFly key
 - **Numpad Insert**: the 0 key of the number pad, with Num Lock off.
 - **Sym**, **Right Alt**, **Right Shift** and **Fn**: keys of keyboard phones. See [](#keyboards-phones).
 
-Insert, Numpad Insert, Sym, Right Alt, Right Shift and Fn are keys that Android doesn't treat as modifier keys. SandFly takes them while they are held, and they don't reach apps.
+Insert, Numpad Insert, Sym, Right Alt, Right Shift and Fn are keys that Android doesn't treat as modifier keys. Karsa takes them while they are held, and they don't reach apps.
 
-With Meta as the SandFly key, pressing Meta alone once opens the list of all apps, as Android does. Pressing the SandFly key twice quickly turns browse mode on or off in keymaps where that is the shortcut for it. See [](#keyboards-browse-mode).
+With Meta as the Karsa key, pressing Meta alone once opens the list of all apps, as Android does. Pressing the Karsa key twice quickly turns browse mode on or off in keymaps where that is the shortcut for it. See [](#keyboards-browse-mode).
 
-To choose the SandFly key, see [](#keyboards-choose-sandfly-key).
+To choose the Karsa key, see [](#keyboards-choose-karsa-key).
 
 ### Keymaps {#keyboards-keymaps}
 
-A keymap is a set of keyboard shortcuts. SandFly has these keymaps:
+A keymap is a set of keyboard shortcuts. Karsa has these keymaps:
 
-- **SandFly keymap**: the default keymap. Its SandFly key is Meta, Insert or Numpad Insert, Meta by default.
-- **VoiceOver keymap**: the keyboard commands of VoiceOver on iPhone, with the SandFly key as the VO key. Its SandFly key is Ctrl + Alt, Insert or Numpad Insert, Ctrl + Alt by default. Meta takes the place of Command. In browse mode, single keys move as single-key Quick Nav does in VoiceOver.
-- **NVDA keymap**: the laptop layout of NVDA, which needs no number pad, with the SandFly key as the NVDA key. Its SandFly key is Insert, Numpad Insert or Meta, Insert by default.
-- **JAWS keymap**: the desktop keystrokes of JAWS, with its laptop keys for clicks and cursors, with the SandFly key as the JAWS key. Its SandFly key is Insert, Numpad Insert or Meta, Insert by default.
-- **Orca keymap**: the laptop layout of Orca, with the SandFly key as the Orca modifier. Its SandFly key is Insert, Numpad Insert, Meta or Alt, Insert by default.
+- **Karsa keymap**: the default keymap. Its Karsa key is Meta, Insert or Numpad Insert, Meta by default.
+- **VoiceOver keymap**: the keyboard commands of VoiceOver on iPhone, with the Karsa key as the VO key. Its Karsa key is Ctrl + Alt, Insert or Numpad Insert, Ctrl + Alt by default. Meta takes the place of Command. In browse mode, single keys move as single-key Quick Nav does in VoiceOver.
+- **NVDA keymap**: the laptop layout of NVDA, which needs no number pad, with the Karsa key as the NVDA key. Its Karsa key is Insert, Numpad Insert or Meta, Insert by default.
+- **JAWS keymap**: the desktop keystrokes of JAWS, with its laptop keys for clicks and cursors, with the Karsa key as the JAWS key. Its Karsa key is Insert, Numpad Insert or Meta, Insert by default.
+- **Orca keymap**: the laptop layout of Orca, with the Karsa key as the Orca modifier. Its Karsa key is Insert, Numpad Insert, Meta or Alt, Insert by default.
 - **Keyboard phone keymap** and **Keyboard phone single-key keymap**: for phones with a built-in keyboard that has no Ctrl, Meta or arrow keys. See [](#keyboards-phones).
 - **BlackBerry keymap**: keys similar to those of the BlackBerry 10 Screen Reader, for keyboard phones. BlackBerry mode chooses it on keyboard phones. See [](#keyboards-phones) and [](#profiles-blackberry-mode).
 - Keymaps that you make. See [](#keyboards-custom-keymaps).
 
-In the NVDA, JAWS and Orca keymaps, the arrow keys and Tab move without the SandFly key, as on a computer. See [](#keyboards-desktop).
+In the NVDA, JAWS and Orca keymaps, the arrow keys and Tab move without the Karsa key, as on a computer. See [](#keyboards-desktop).
 
-On a keyboard phone, the keyboard phone keymap is the default keymap. SandFly switches a keyboard phone from the SandFly keymap to the keyboard phone keymap once, the first time it starts on it.
+On a keyboard phone, the keyboard phone keymap is the default keymap. Karsa switches a keyboard phone from the Karsa keymap to the keyboard phone keymap once, the first time it starts on it.
 
 #### Choose a keymap {#keyboards-choose-keymap}
 
-1. In SandFly settings, open **Keyboard shortcuts**.
+1. In Karsa settings, open **Keyboard shortcuts**.
 2. Select **Choose a keymap**.
 3. Choose a keymap.
 
-SandFly announces the keymap that is now active. Each keymap keeps its own shortcuts, its own SandFly key and its own arrow key navigation settings, so changing keymaps doesn't change another keymap.
+Karsa announces the keymap that is now active. Each keymap keeps its own shortcuts, its own Karsa key and its own arrow key navigation settings, so changing keymaps doesn't change another keymap.
 
-#### Choose the SandFly key {#keyboards-choose-sandfly-key}
+#### Choose the Karsa key {#keyboards-choose-karsa-key}
 
-1. In SandFly settings, open **Keyboard shortcuts**.
-2. Select **Choose SandFly key**.
+1. In Karsa settings, open **Keyboard shortcuts**.
+2. Select **Choose Karsa key**.
 3. Choose a key.
 
-**Choose SandFly key** sets the SandFly key of the keymap in use. It lists only the keys that keep every default shortcut of the keymap; a keymap that you make offers every SandFly key. Each default shortcut keeps its keys, with the new SandFly key in place of the old one. Shortcuts that you changed are kept separately for each SandFly key of a keymap.
+**Choose Karsa key** sets the Karsa key of the keymap in use. It lists only the keys that keep every default shortcut of the keymap; a keymap that you make offers every Karsa key. Each default shortcut keeps its keys, with the new Karsa key in place of the old one. Shortcuts that you changed are kept separately for each Karsa key of a keymap.
 
 #### Custom keymaps {#keyboards-custom-keymaps}
 
-You can make keymaps of your own. A new keymap starts as a copy of the keymap in use, with its shortcuts, its SandFly key and the way its keys work, such as arrow keys that move as in the NVDA keymap.
+You can make keymaps of your own. A new keymap starts as a copy of the keymap in use, with its shortcuts, its Karsa key and the way its keys work, such as arrow keys that move as in the NVDA keymap.
 
 To make a keymap:
 
@@ -67,7 +67,7 @@ To make a keymap:
 3. Enter a name, or leave the field empty to use the name shown, such as "Copy of NVDA keymap".
 4. Select **OK**.
 
-The new keymap is then in use. In a keymap that you make, shortcuts can use any keys, with or without the SandFly key. Shortcuts without the SandFly key work anywhere except in a text field being edited, where the keys go to the text field. In keymaps copied from the SandFly or VoiceOver keymap, such shortcuts with Ctrl or Alt work in text fields too. Modifier keys pressed on their own always go to the app.
+The new keymap is then in use. In a keymap that you make, shortcuts can use any keys, with or without the Karsa key. Shortcuts without the Karsa key work anywhere except in a text field being edited, where the keys go to the text field. In keymaps copied from the Karsa or VoiceOver keymap, such shortcuts with Ctrl or Alt work in text fields too. Modifier keys pressed on their own always go to the app.
 
 While a keymap that you made is in use, **Keyboard shortcuts** also has:
 
@@ -76,34 +76,34 @@ While a keymap that you made is in use, **Keyboard shortcuts** also has:
 
 #### Export and import keymaps {#keyboards-keymap-files}
 
-- **Export to file**: saves the keymap in use, with its shortcuts and SandFly key, to a file that you choose.
+- **Export to file**: saves the keymap in use, with its shortcuts and Karsa key, to a file that you choose.
 - **Import from file**: adds a keymap from a file.
 
 These aren't available on watches. For the file format, see [](#api-item-files).
 
 #### Reset a keymap {#keyboards-reset-keymap}
 
-**Reset the keymap** gives every shortcut of the keymap in use its default keys again, and every arrow key its default command. SandFly asks you to confirm first. You can't undo a reset.
+**Reset the keymap** gives every shortcut of the keymap in use its default keys again, and every arrow key its default command. Karsa asks you to confirm first. You can't undo a reset.
 
 ### The Keyboard shortcuts screen {#keyboards-settings}
 
-**Keyboard shortcuts** in SandFly settings has:
+**Keyboard shortcuts** in Karsa settings has:
 
 - **Search**: finds a command or an arrow key by its name or its keys, and opens its shortcut.
-- **Keymap**: **Choose a keymap**, **Choose SandFly key**, **Reset the keymap**, **View system keyboard shortcuts**, **New keymap**, **Export to file**, **Import from file**, and for keymaps that you made, **Rename keymap** and **Delete keymap**. **View system keyboard shortcuts** opens the list of the keyboard shortcuts of Android and the app in use.
+- **Keymap**: **Choose a keymap**, **Choose Karsa key**, **Reset the keymap**, **View system keyboard shortcuts**, **New keymap**, **Export to file**, **Import from file**, and for keymaps that you made, **Rename keymap** and **Delete keymap**. **View system keyboard shortcuts** opens the list of the keyboard shortcuts of Android and the app in use.
 - **Keyboard shortcuts in apps**: shortcuts that run other commands in one app. See [](#keyboards-app-shortcuts).
 - **Keyboard practice**: turns keyboard practice on. See [](#keyboards-practice).
 - **Arrow key navigation**: in keymaps that have it. See [](#keyboards-arrow-keys).
 - **Fast search**: **Fast search key** and **Wrap around**. See [](#keyboards-fast-search).
 - The commands, by category, each with its shortcut. Each category opens and closes. A command whose shortcut works only in browse mode has "in browse mode" after its name, such as "Navigate to next heading in browse mode".
 
-You can change shortcuts and reset the keymap only while SandFly is on.
+You can change shortcuts and reset the keymap only while Karsa is on.
 
 You can also see and change the keyboard shortcut of a command on its screen in **Commands**. See [](#commands).
 
 ### Change a keyboard shortcut {#keyboards-change-shortcut}
 
-1. In SandFly settings, open **Keyboard shortcuts**.
+1. In Karsa settings, open **Keyboard shortcuts**.
 2. Open the category of the command, or select **Search** and type its name.
 3. Select the command.
 4. Press the new keys.
@@ -112,26 +112,26 @@ You can also see and change the keyboard shortcut of a command on its screen in 
 In the dialog:
 
 - Backspace clears the shortcut, so the command has none. **Clear** does the same.
-- Ctrl + Backspace sets the default shortcut again, in the SandFly and VoiceOver keymaps and in keymaps copied from them.
+- Ctrl + Backspace sets the default shortcut again, in the Karsa and VoiceOver keymaps and in keymaps copied from them.
 - Escape, or **Cancel**, closes the dialog without a change.
 
-If another command has the keys, SandFly shows "Currently assigned to" and the name of that command. When you save, the **Key already in use** dialog asks whether to take the keys from that command; select **OK** to assign them to the command you are changing.
+If another command has the keys, Karsa shows "Currently assigned to" and the name of that command. When you save, the **Key already in use** dialog asks whether to take the keys from that command; select **OK** to assign them to the command you are changing.
 
-The shortcut for **Turn browse mode on or off** can also be the SandFly key pressed twice: press it twice within half a second. Ctrl + Alt and Ctrl + Meta can't be pressed twice.
+The shortcut for **Turn browse mode on or off** can also be the Karsa key pressed twice: press it twice within half a second. Ctrl + Alt and Ctrl + Meta can't be pressed twice.
 
 #### Shortcuts of two keys in a row {#keyboards-sequences}
 
-In the SandFly keymap and the VoiceOver keymap, and in keymaps copied from them, a shortcut can be the SandFly key + R or the SandFly key + O followed by a third key, such as SandFly key + O, then H. Press the third key within 3 seconds, with or without the SandFly key. The third key can't be Escape, Backspace, Enter or a modifier key.
+In the Karsa keymap and the VoiceOver keymap, and in keymaps copied from them, a shortcut can be the Karsa key + R or the Karsa key + O followed by a third key, such as Karsa key + O, then H. Press the third key within 3 seconds, with or without the Karsa key. The third key can't be Escape, Backspace, Enter or a modifier key.
 
-To record such a shortcut, press SandFly key + R or SandFly key + O, then the third key.
+To record such a shortcut, press Karsa key + R or Karsa key + O, then the third key.
 
 #### Shortcuts that work only while editing {#keyboards-while-editing}
 
-Select **Only while editing** in the shortcut dialog for a shortcut that works only while a text field is being edited. Such a shortcut is pressed without the SandFly key, and SandFly takes its keys from the text field. Outside text fields, the keys work as they would without the shortcut. The shortcut is shown with "while editing" after its keys, such as "Alt + Space while editing".
+Select **Only while editing** in the shortcut dialog for a shortcut that works only while a text field is being edited. Such a shortcut is pressed without the Karsa key, and Karsa takes its keys from the text field. Outside text fields, the keys work as they would without the shortcut. The shortcut is shown with "while editing" after its keys, such as "Alt + Space while editing".
 
 #### Shortcuts that work only in browse mode {#keyboards-in-browse-mode}
 
-In the keyboard phone keymaps, select **Only in browse mode** in the shortcut dialog for a shortcut that works only in browse mode. Such a shortcut is pressed without the SandFly key. In browse mode, it comes before a shortcut of the same keys without **Only in browse mode**, which the SandFly key with the keys then runs. Outside browse mode, the keys work as they would without the shortcut. The shortcut is shown with "in browse mode" after its keys, such as "B in browse mode".
+In the keyboard phone keymaps, select **Only in browse mode** in the shortcut dialog for a shortcut that works only in browse mode. Such a shortcut is pressed without the Karsa key. In browse mode, it comes before a shortcut of the same keys without **Only in browse mode**, which the Karsa key with the keys then runs. Outside browse mode, the keys work as they would without the shortcut. The shortcut is shown with "in browse mode" after its keys, such as "B in browse mode".
 
 #### Presses in keyboard phone keymaps {#keyboards-presses}
 
@@ -153,50 +153,50 @@ To record these, press the keys the same way in the shortcut dialog. In these ke
 3. Under **Keyboard shortcuts**, select **Add keyboard shortcut**, press the keys, and select **Save**.
 4. Choose a category, then a command, or choose **Unassigned**.
 
-**Add keyboard shortcut** is available only while SandFly is on. Select a shortcut for **Choose command** or **Remove**. **Remove app** removes the gestures and shortcuts of the app.
+**Add keyboard shortcut** is available only while Karsa is on. Select a shortcut for **Choose command** or **Remove**. **Remove app** removes the gestures and shortcuts of the app.
 
 The same screen has the gestures of each app. For gestures in apps, see [](#gestures).
 
 ### Find a keyboard shortcut {#keyboards-shortcut-list}
 
-**Show keyboard shortcuts list** opens a list of every command and its shortcut, which you can search. Its default shortcut is SandFly key + Shift + / in the SandFly, VoiceOver, NVDA, JAWS and Orca keymaps, SandFly key + Q in the keyboard phone and BlackBerry keymaps, and Q in the keyboard phone single-key keymap.
+**Show keyboard shortcuts list** opens a list of every command and its shortcut, which you can search. Its default shortcut is Karsa key + Shift + / in the Karsa, VoiceOver, NVDA, JAWS and Orca keymaps, Karsa key + Q in the keyboard phone and BlackBerry keymaps, and Q in the keyboard phone single-key keymap.
 
 **Keyboard shortcuts** > **Search** finds a command by its name or keys in settings. For the default shortcuts of every keymap, see [](#appendix-keyboard-shortcuts).
 
 ### Keyboard practice {#keyboards-practice}
 
-While keyboard practice is on, SandFly says each key that you press and the command that it runs, and runs nothing. Keys don't reach apps. Use it to learn the keys of a keyboard and the shortcuts of your keymap.
+While keyboard practice is on, Karsa says each key that you press and the command that it runs, and runs nothing. Keys don't reach apps. Use it to learn the keys of a keyboard and the shortcuts of your keymap.
 
 - Keys are said as the keyboard shortcuts list names them, followed by their command, such as "Right Shift + W, Speak window title". Keys without a command are said alone.
-- A modifier key is said when you press it, with the command of the modifier keys pressed alone. The SandFly key pressed alone is also said as the SandFly key, such as "Right Shift, SandFly key, Next item".
+- A modifier key is said when you press it, with the command of the modifier keys pressed alone. The Karsa key pressed alone is also said as the Karsa key, such as "Right Shift, Karsa key, Next item".
 - Keys pressed twice, keys held down and the second key of a shortcut of two keys in a row are said with their command, such as "Alt twice" or "Alt + Shift held".
 - While arrow key navigation is on, the arrow keys are said with their arrow key navigation commands.
 - A key held down is said once.
 
-To turn keyboard practice on, select **Keyboard shortcuts** > **Keyboard practice** or **Help & feedback** > **Keyboard practice**, or press the shortcut of **Turn keyboard practice on or off**: SandFly key + K in the VoiceOver keymap, SandFly key + 1 in the NVDA and JAWS keymaps, SandFly key + H in the Orca keymap, and SandFly key + Shift + K in the keyboard phone keymaps. The SandFly keymap has no default shortcut. SandFly says "Keyboard practice on".
+To turn keyboard practice on, select **Keyboard shortcuts** > **Keyboard practice** or **Help & feedback** > **Keyboard practice**, or press the shortcut of **Turn keyboard practice on or off**: Karsa key + K in the VoiceOver keymap, Karsa key + 1 in the NVDA and JAWS keymaps, Karsa key + H in the Orca keymap, and Karsa key + Shift + K in the keyboard phone keymaps. The Karsa keymap has no default shortcut. Karsa says "Keyboard practice on".
 
-To turn it off, press the shortcut again, Back or Escape. SandFly says "Keyboard practice off". Keyboard practice also turns off when SandFly restarts or is suspended.
+To turn it off, press the shortcut again, Back or Escape. Karsa says "Keyboard practice off". Keyboard practice also turns off when Karsa restarts or is suspended.
 
-**Turn keyboard practice on or off** is in the **SandFly** category, so you can also assign it to a gesture or add it to the SandFly menu. Volume keys pressed without the SandFly key change the volume as usual. The **Keyboard practice** lesson of the keyboard tutorial is different: it says only keyboard shortcuts, on the tutorial screen. To open it, choose **Contents** in the keyboard tutorial, or run **Practice keyboard shortcuts**, SandFly key + 0 in the SandFly keymap.
+**Turn keyboard practice on or off** is in the **Karsa** category, so you can also assign it to a gesture or add it to the Karsa menu. Volume keys pressed without the Karsa key change the volume as usual. The **Keyboard practice** lesson of the keyboard tutorial is different: it says only keyboard shortcuts, on the tutorial screen. To open it, choose **Contents** in the keyboard tutorial, or run **Practice keyboard shortcuts**, Karsa key + 0 in the Karsa keymap.
 
 ### Browse mode {#keyboards-browse-mode}
 
-In browse mode, single keys without the SandFly key move SandFly focus, as on a computer screen reader: in the SandFly keymap, H moves to the next heading, K to the next link, B to the next button, D to the next landmark and F to the next control, and Shift with the key moves back. The arrow keys move by line and character, and Ctrl with the Left or Right Arrow by word. Browse mode works in web content and in apps.
+In browse mode, single keys without the Karsa key move Karsa focus, as on a computer screen reader: in the Karsa keymap, H moves to the next heading, K to the next link, B to the next button, D to the next landmark and F to the next control, and Shift with the key moves back. The arrow keys move by line and character, and Ctrl with the Left or Right Arrow by word. Browse mode works in web content and in apps.
 
 The default shortcut of **Turn browse mode on or off** is:
 
 | Keymap | Shortcut |
 | --- | --- |
-| SandFly keymap | SandFly key pressed twice |
-| VoiceOver keymap | SandFly key + Q |
-| NVDA keymap | SandFly key + Space |
-| JAWS keymap | SandFly key + Z |
-| Orca keymap | SandFly key + A |
-| Keyboard phone single-key keymap | SandFly key pressed twice; SandFly key + Q with Alt as the SandFly key |
+| Karsa keymap | Karsa key pressed twice |
+| VoiceOver keymap | Karsa key + Q |
+| NVDA keymap | Karsa key + Space |
+| JAWS keymap | Karsa key + Z |
+| Orca keymap | Karsa key + A |
+| Keyboard phone single-key keymap | Karsa key pressed twice; Karsa key + Q with Alt as the Karsa key |
 
-SandFly plays a sound or says "Browse mode on" or "Browse mode off".
+Karsa plays a sound or says "Browse mode on" or "Browse mode off".
 
-In the keyboard phone keymaps, the commands that need browse mode in other keymaps work without it. In the keyboard phone single-key keymap, browse mode changes what letters do: B, C, D, I, K, L, R, T, U, V, X and the number keys 1 to 6 move as in browse mode of the SandFly keymap, and H, F, E and G move by heading, control, edit field and graphic in and outside browse mode. The SandFly key with one of these letters runs its shortcut outside browse mode, such as SandFly key + B for the bottom of the screen and SandFly key + K to move by the reading control. K and Shift + K in browse mode are **Navigate to next link, second key** and **Navigate to previous link, second key** in **Keyboard shortcuts**. See [](#keyboards-phones).
+In the keyboard phone keymaps, the commands that need browse mode in other keymaps work without it. In the keyboard phone single-key keymap, browse mode changes what letters do: B, C, D, I, K, L, R, T, U, V, X and the number keys 1 to 6 move as in browse mode of the Karsa keymap, and H, F, E and G move by heading, control, edit field and graphic in and outside browse mode. The Karsa key with one of these letters runs its shortcut outside browse mode, such as Karsa key + B for the bottom of the screen and Karsa key + K to move by the reading control. K and Shift + K in browse mode are **Navigate to next link, second key** and **Navigate to previous link, second key** in **Keyboard shortcuts**. See [](#keyboards-phones).
 
 Two settings in **Navigation** change when browse mode is on:
 
@@ -207,17 +207,17 @@ For navigation by web elements, see [](#web).
 
 #### Fast search {#keyboards-fast-search}
 
-In browse mode, the fast search key with a letter or digit moves SandFly focus to the next item that starts with that letter or digit. Shift with both keys moves to the previous one. Case and accents don't matter: E finds "Email" and "Écran".
+In browse mode, the fast search key with a letter or digit moves Karsa focus to the next item that starts with that letter or digit. Shift with both keys moves to the previous one. Case and accents don't matter: E finds "Email" and "Écran".
 
-To choose the key, go to **Keyboard shortcuts** > **Fast search** > **Fast search key**. It's Off by default. The list has Alt, Ctrl, Meta, each of them left or right, Sym and Fn, except keys that are part of the SandFly key of the keymap. If you change the SandFly key to one that includes the fast search key, fast search is off for that keymap.
+To choose the key, go to **Keyboard shortcuts** > **Fast search** > **Fast search key**. It's Off by default. The list has Alt, Ctrl, Meta, each of them left or right, Sym and Fn, except keys that are part of the Karsa key of the keymap. If you change the Karsa key to one that includes the fast search key, fast search is off for that keymap.
 
 Fast search doesn't work in a text field you are typing in. While the fast search key is held, its letters and digits don't run other shortcuts.
 
-**Keyboard shortcuts** > **Fast search** > **Wrap around**: when no item after SandFly focus starts with the letter, the search continues from the top of the screen, or from the bottom when moving back. It's on by default. When no item is found, SandFly says "Not found".
+**Keyboard shortcuts** > **Fast search** > **Wrap around**: when no item after Karsa focus starts with the letter, the search continues from the top of the screen, or from the bottom when moving back. It's on by default. When no item is found, Karsa says "Not found".
 
 ### Arrow key navigation {#keyboards-arrow-keys}
 
-While arrow key navigation is on, the arrow keys run commands without the SandFly key: alone, two pressed together, or with Ctrl or Alt. The default commands are those of the arrow keys in VoiceOver on iPhone:
+While arrow key navigation is on, the arrow keys run commands without the Karsa key: alone, two pressed together, or with Ctrl or Alt. The default commands are those of the arrow keys in VoiceOver on iPhone:
 
 | Keys | Command |
 | --- | --- |
@@ -242,17 +242,17 @@ To change the command of an arrow key:
 
 A key that is part of two keys pressed together runs its command when you release it, unless you press the second key first. While a text field is being edited, single arrow keys move the cursor; keys pressed together still run their commands, and Left Arrow + Right Arrow turns arrow key navigation off once both are held for 0.4 seconds.
 
-While arrow key navigation is on, moving to a text field reads it without giving it input focus, and the arrow keys move on past it, also where the app already gave the field input focus. The field is being edited once you activate it, such as with Up Arrow + Down Arrow, or type into it. In the keyboard phone keymaps, Enter activates it too. A new screen that opens with SandFly focus on a text field with input focus starts with the field being edited. In the keyboard phone keymaps, on a new screen where another item has SandFly focus, letters type into the text field with input focus, and the arrow keys go to it once you have typed.
+While arrow key navigation is on, moving to a text field reads it without giving it input focus, and the arrow keys move on past it, also where the app already gave the field input focus. The field is being edited once you activate it, such as with Up Arrow + Down Arrow, or type into it. In the keyboard phone keymaps, Enter activates it too. A new screen that opens with Karsa focus on a text field with input focus starts with the field being edited. In the keyboard phone keymaps, on a new screen where another item has Karsa focus, letters type into the text field with input focus, and the arrow keys go to it once you have typed.
 
-Each keymap has its own arrow key commands and its own switch. The NVDA, JAWS and Orca keymaps don't have arrow key navigation, as their arrow keys move SandFly focus; there, the command says "No arrow key navigation in this keymap".
+Each keymap has its own arrow key commands and its own switch. The NVDA, JAWS and Orca keymaps don't have arrow key navigation, as their arrow keys move Karsa focus; there, the command says "No arrow key navigation in this keymap".
 
 ### Desktop navigation {#keyboards-desktop}
 
 In the NVDA, JAWS and Orca keymaps, and in keymaps copied from them:
 
 - Down Arrow and Up Arrow move to the next and previous item. Left Arrow and Right Arrow move by character, and Ctrl with them by word. Ctrl + Home and Ctrl + End move to the first and last item.
-- Tab and Shift + Tab move input focus and SandFly focus to the next and previous item that can take input focus.
-- Enter clicks the item with SandFly focus, unless it has input focus.
+- Tab and Shift + Tab move input focus and Karsa focus to the next and previous item that can take input focus.
+- Enter clicks the item with Karsa focus, unless it has input focus.
 - Escape is Back.
 - In a text field being edited, these keys go to the text field.
 
@@ -262,7 +262,7 @@ Ctrl + Down Arrow and Ctrl + Up Arrow move to the next and previous paragraph. I
 
 #### Object navigation {#keyboards-object-navigation}
 
-The **Object navigation** commands move SandFly focus through the items as the app arranges them, including containers that SandFly focus otherwise skips:
+The **Object navigation** commands move Karsa focus through the items as the app arranges them, including containers that Karsa focus otherwise skips:
 
 - **Move to containing object**
 - **Move to first contained object**
@@ -273,18 +273,18 @@ A container without a label is read as "Group" with its number of items.
 
 #### Review cursor {#keyboards-review-cursor}
 
-The review cursor reads the text on screen by line, word and character as it is laid out, top to bottom and left to right, without moving SandFly focus. Items side by side on screen are read as one line. The **Screen review** commands are:
+The review cursor reads the text on screen by line, word and character as it is laid out, top to bottom and left to right, without moving Karsa focus. Items side by side on screen are read as one line. The **Screen review** commands are:
 
 - **Review previous line**, **Review current line**, **Review next line**
 - **Review previous word**, **Review current word**, **Review next word**
 - **Review previous character**, **Review current character**, **Review next character**
 - **Review top line**, **Review bottom line**, **Review start of line**, **Review end of line**
 - **Click at review cursor**, **Long click at review cursor**: click the item at the review cursor, or tap the screen there.
-- **Move review cursor to SandFly focus**, **Move SandFly focus to review cursor**
+- **Move review cursor to Karsa focus**, **Move Karsa focus to review cursor**
 - **Turn on review cursor**, **Turn off review cursor**
 - **Recognize text on screen**: recognizes the text in a screenshot of the screen and shows it to review, including text that apps don't report. It needs Android 11 or later.
 
-Review commands start where SandFly focus is, unless the review cursor is on. While the review cursor is on, and while recognized text is shown, these keys move and click the review cursor instead of reaching the app:
+Review commands start where Karsa focus is, unless the review cursor is on. While the review cursor is on, and while recognized text is shown, these keys move and click the review cursor instead of reaching the app:
 
 - Up Arrow and Down Arrow: previous and next line.
 - Left Arrow and Right Arrow: previous and next character. With Ctrl: previous and next word.
@@ -297,86 +297,86 @@ In the JAWS keymap, the review cursor works as the JAWS cursor; in the Orca keym
 
 ### Leave keys to apps {#keyboards-pass-keys}
 
-Some apps use keys that SandFly also uses. These commands leave keys to the app:
+Some apps use keys that Karsa also uses. These commands leave keys to the app:
 
-- **Pass through to system**: the next key, or keys pressed together, that you press after the shortcut go to the app instead of SandFly. SandFly says "Ignoring next key press".
-- **Pass keys without the SandFly key to this app**: the app shown gets every key pressed without the SandFly key, such as the arrow keys and the browse mode letters, until you run the command again in that app. SandFly says "Passing keys to" or "Not passing keys to" and the name of the app, and keeps the choice for each app. While the review cursor is on, it still takes its keys.
-- **Turn SandFly keyboard input on or off**: every key goes to Android, shortcuts with the SandFly key too, until you press the shortcut of this command again. SandFly says "SandFly keyboard input off" or "SandFly keyboard input on". Keyboard input is on again when SandFly restarts.
+- **Pass through to system**: the next key, or keys pressed together, that you press after the shortcut go to the app instead of Karsa. Karsa says "Ignoring next key press".
+- **Pass keys without the Karsa key to this app**: the app shown gets every key pressed without the Karsa key, such as the arrow keys and the browse mode letters, until you run the command again in that app. Karsa says "Passing keys to" or "Not passing keys to" and the name of the app, and keeps the choice for each app. While the review cursor is on, it still takes its keys.
+- **Turn Karsa keyboard input on or off**: every key goes to Android, shortcuts with the Karsa key too, until you press the shortcut of this command again. Karsa says "Karsa keyboard input off" or "Karsa keyboard input on". Keyboard input is on again when Karsa restarts.
 
 The default shortcuts are:
 
-| Keymap | Pass through to system | Pass keys without the SandFly key to this app | Turn SandFly keyboard input on or off |
+| Keymap | Pass through to system | Pass keys without the Karsa key to this app | Turn Karsa keyboard input on or off |
 | --- | --- | --- | --- |
-| SandFly keymap | SandFly key + Shift + Escape | None | SandFly key + Shift + K |
-| VoiceOver keymap | None | None | SandFly key + Shift + ; |
-| NVDA keymap | SandFly key + F2 | SandFly key + Shift + Space | SandFly key + Shift + K |
-| JAWS keymap | SandFly key + 3 | SandFly key + Shift + Z | SandFly key + Shift + K |
-| Orca keymap | SandFly key + Backspace | SandFly key + Shift + A | SandFly key + Shift + ; |
-| Keyboard phone keymap | SandFly key + P | SandFly key + Shift + Q | SandFly key + Shift + P |
-| Keyboard phone single-key keymap | SandFly key + P | Shift + Q | SandFly key + Shift + P |
+| Karsa keymap | Karsa key + Shift + Escape | None | Karsa key + Shift + K |
+| VoiceOver keymap | None | None | Karsa key + Shift + ; |
+| NVDA keymap | Karsa key + F2 | Karsa key + Shift + Space | Karsa key + Shift + K |
+| JAWS keymap | Karsa key + 3 | Karsa key + Shift + Z | Karsa key + Shift + K |
+| Orca keymap | Karsa key + Backspace | Karsa key + Shift + A | Karsa key + Shift + ; |
+| Keyboard phone keymap | Karsa key + P | Karsa key + Shift + Q | Karsa key + Shift + P |
+| Keyboard phone single-key keymap | Karsa key + P | Shift + Q | Karsa key + Shift + P |
 
-These commands are in the **Activation** category. A script can also have SandFly pass every key to its app; turning SandFly keyboard input on again ends that. See [](#scripts).
+These commands are in the **Activation** category. A script can also have Karsa pass every key to its app; turning Karsa keyboard input on again ends that. See [](#scripts).
 
 ### Hold a touch {#keyboards-touch-hold}
 
 **Hold a touch on the focused item** puts a touch down on the middle of the focused item, as a finger would, and holds it down for as long as you choose. Use it for buttons that act while a finger stays on them, such as the voice message button of Telegram: recording runs while the touch is down, and the message is sent when the touch lifts. **Touch and hold** doesn't do this.
 
-- Hold the keys down: the touch goes down and stays down while you hold them. Releasing the last key of the shortcut, such as V, lifts it; the SandFly key can be released first. SandFly says nothing.
-- Press and release the keys within half a second: the touch stays down without the keys. SandFly says "Touch held". To lift it, press the shortcut again, Back or Escape. SandFly says "Touch lifted".
+- Hold the keys down: the touch goes down and stays down while you hold them. Releasing the last key of the shortcut, such as V, lifts it; the Karsa key can be released first. Karsa says nothing.
+- Press and release the keys within half a second: the touch stays down without the keys. Karsa says "Touch held". To lift it, press the shortcut again, Back or Escape. Karsa says "Touch lifted".
 
-The default shortcut is SandFly key + V in the keyboard phone keymaps; other keymaps have none. While a touch is held, other keys work as usual, and touch is passed through to the app over the whole screen. The touch lifts after 10 minutes, when the item is no longer on the screen, and when SandFly is suspended. Another touch sent to the screen, such as **Activate with a tap**, cancels it.
+The default shortcut is Karsa key + V in the keyboard phone keymaps; other keymaps have none. While a touch is held, other keys work as usual, and touch is passed through to the app over the whole screen. The touch lifts after 10 minutes, when the item is no longer on the screen, and when Karsa is suspended. Another touch sent to the screen, such as **Activate with a tap**, cancels it.
 
-The command is in the **Activation** category, so you can also assign it to a gesture or add it to the SandFly menu; run that way, the touch stays down until you run the command again or press Back or Escape. It needs Android 11 or later; before that, and when the item isn't on the screen, SandFly says "Not available". When no item has focus, SandFly says "No item has focus".
+The command is in the **Activation** category, so you can also assign it to a gesture or add it to the Karsa menu; run that way, the touch stays down until you run the command again or press Back or Escape. It needs Android 11 or later; before that, and when the item isn't on the screen, Karsa says "Not available". When no item has focus, Karsa says "No item has focus".
 
 ### Keyboard phones {#keyboards-phones}
 
-Keyboard phones are phones with a built-in keyboard that has letters, Shift, Alt and often Sym, but no Ctrl, Meta or arrow keys: the Unihertz Titan phones, the BlackBerry KEYone, KEY2 and KEY2 LE, and Zinwa phones such as the Q25. SandFly recognizes these phones and uses the **Keyboard phone keymap** on them. You can choose either keymap for keyboard phones on any phone.
+Keyboard phones are phones with a built-in keyboard that has letters, Shift, Alt and often Sym, but no Ctrl, Meta or arrow keys: the Unihertz Titan phones, the BlackBerry KEYone, KEY2 and KEY2 LE, and Zinwa phones such as the Q25. Karsa recognizes these phones and uses the **Keyboard phone keymap** on them. You can choose either keymap for keyboard phones on any phone.
 
-- **Keyboard phone keymap**: the most used shortcuts are presses of keys that typing doesn't use, and work anywhere, text fields too. The SandFly key pressed alone moves to the next item, and Shift + the SandFly key to the previous item. Enter activates the item that SandFly focus moved to. Alt pressed twice plays or pauses media and answers calls. Alt + Shift held selects the next reading control. The other shortcuts are the SandFly key with a letter, such as SandFly key + J, I and K for reading controls, and T and B for the top and bottom of the screen.
-- **BlackBerry keymap**: the keyboard phone keymap with keys similar to those of the BlackBerry 10 Screen Reader for an external keyboard, with the SandFly key in place of Ctrl. SandFly key + A reads from the top, and SandFly key + Shift + A from the focused item. SandFly key + Enter speaks the focused item. SandFly key + S pauses speech, and SandFly key + Shift + S hides or shows the screen. SandFly key + . says the title of the screen. SandFly key + Shift + T starts Quick Tasks; see [](#gestures-quick-tasks). The arrow keys, such as those of the Zinwa Q25 trackpad, move by the navigation setting with Right and Left, and choose the next and previous navigation setting with Up and Down. Shortcuts of the keyboard phone keymap on those keys move: long press to SandFly key + Shift + Enter, **Search on screen** to SandFly key + Shift + Space, **Open SandFly settings** to SandFly key + Shift + O, and **Describe image** to SandFly key + Z.
-- **Keyboard phone single-key keymap**: single keys run commands, such as Space for the next item and Shift + Space for the previous item, H for the next heading, and J, L, I and K for reading controls. Single keys work outside text fields being edited. The SandFly key with any of these keys does the same anywhere, text fields too, so SandFly key + Space moves out of a text field. Shift + Z locks or unlocks touch. The SandFly key pressed twice turns browse mode on or off. In browse mode, letters move by element as in the SandFly keymap, such as B to the next button and K to the next link, and the SandFly key with a letter runs its shortcut outside browse mode, such as SandFly key + T for the top of the screen. See [](#keyboards-browse-mode).
+- **Keyboard phone keymap**: the most used shortcuts are presses of keys that typing doesn't use, and work anywhere, text fields too. The Karsa key pressed alone moves to the next item, and Shift + the Karsa key to the previous item. Enter activates the item that Karsa focus moved to. Alt pressed twice plays or pauses media and answers calls. Alt + Shift held selects the next reading control. The other shortcuts are the Karsa key with a letter, such as Karsa key + J, I and K for reading controls, and T and B for the top and bottom of the screen.
+- **BlackBerry keymap**: the keyboard phone keymap with keys similar to those of the BlackBerry 10 Screen Reader for an external keyboard, with the Karsa key in place of Ctrl. Karsa key + A reads from the top, and Karsa key + Shift + A from the focused item. Karsa key + Enter speaks the focused item. Karsa key + S pauses speech, and Karsa key + Shift + S hides or shows the screen. Karsa key + . says the title of the screen. Karsa key + Shift + T starts Quick Tasks; see [](#gestures-quick-tasks). The arrow keys, such as those of the Zinwa Q25 trackpad, move by the navigation setting with Right and Left, and choose the next and previous navigation setting with Up and Down. Shortcuts of the keyboard phone keymap on those keys move: long press to Karsa key + Shift + Enter, **Search on screen** to Karsa key + Shift + Space, **Open Karsa settings** to Karsa key + Shift + O, and **Describe image** to Karsa key + Z.
+- **Keyboard phone single-key keymap**: single keys run commands, such as Space for the next item and Shift + Space for the previous item, H for the next heading, and J, L, I and K for reading controls. Single keys work outside text fields being edited. The Karsa key with any of these keys does the same anywhere, text fields too, so Karsa key + Space moves out of a text field. Shift + Z locks or unlocks touch. The Karsa key pressed twice turns browse mode on or off. In browse mode, letters move by element as in the Karsa keymap, such as B to the next button and K to the next link, and the Karsa key with a letter runs its shortcut outside browse mode, such as Karsa key + T for the top of the screen. See [](#keyboards-browse-mode).
 
 In all three keymaps:
 
-- Enter, pressed after SandFly focus moved to an item, activates that item. After you type, Enter goes to the app, so that it sends a message. Where SandFly focus is on the text field being edited, Enter goes to the app. On a text field that SandFly focus moved to, Enter activates the field, even where it has input focus.
+- Enter, pressed after Karsa focus moved to an item, activates that item. After you type, Enter goes to the app, so that it sends a message. Where Karsa focus is on the text field being edited, Enter goes to the app. On a text field that Karsa focus moved to, Enter activates the field, even where it has input focus.
 - The commands that need browse mode in other keymaps work without it.
 - Arrow key navigation is on by default. A press of a trackpad that sends Enter, such as on the Zinwa Q25, activates the item.
-- With Alt as the SandFly key, Alt with a letter types its digit or symbol in a text field being edited.
+- With Alt as the Karsa key, Alt with a letter types its digit or symbol in a text field being edited.
 - Shortcuts with Sym, Fn or Ctrl work in text fields too.
-- SandFly key + L locks or unlocks touch in the keyboard phone and BlackBerry keymaps, and Shift + Z in the keyboard phone single-key keymap. See [](#touch).
-- SandFly key + V holds a touch on the focused item, such as the voice message button of a messaging app. See [](#keyboards-touch-hold).
-- SandFly key + Y spells the password field being edited. See [](#keyboards-passwords).
+- Karsa key + L locks or unlocks touch in the keyboard phone and BlackBerry keymaps, and Shift + Z in the keyboard phone single-key keymap. See [](#touch).
+- Karsa key + V holds a touch on the focused item, such as the voice message button of a messaging app. See [](#keyboards-touch-hold).
+- Karsa key + Y spells the password field being edited. See [](#keyboards-passwords).
 
 For the full list of shortcuts, see [](#appendix-keyboard-shortcuts).
 
-#### The SandFly key on keyboard phones {#keyboards-phone-sandfly-key}
+#### The Karsa key on keyboard phones {#keyboards-phone-karsa-key}
 
-The keyboard phone keymaps and the BlackBerry keymap offer Sym, Ctrl, Right Shift, Fn, Right Alt, Alt and Meta as the SandFly key. By default, SandFly chooses a key that typing doesn't need on the phone:
+The keyboard phone keymaps and the BlackBerry keymap offer Sym, Ctrl, Right Shift, Fn, Right Alt, Alt and Meta as the Karsa key. By default, Karsa chooses a key that typing doesn't need on the phone:
 
 - Ctrl, on Unihertz phones whose keyboard settings set the Fn key to work as Ctrl, except the Titan 2 Elite.
 - Right Shift, on the Unihertz Titan 2 Elite, the Zinwa Q25 and BlackBerry phones with a right Shift key.
 - Sym, on other phones with a Sym key.
 - Alt, on phones without a Sym key, such as the first Unihertz Titan.
 
-With Sym as the SandFly key, the symbol layer of the keyboard isn't available from Sym. On the Zinwa Q25, the key labelled Sym sends Right Alt. On the BlackBerry KEY2, Fn is the Speed key.
+With Sym as the Karsa key, the symbol layer of the keyboard isn't available from Sym. On the Zinwa Q25, the key labelled Sym sends Right Alt. On the BlackBerry KEY2, Fn is the Speed key.
 
 #### Physical keyboard settings in Typing {#keyboards-typing-settings}
 
 **Typing** > **Physical keyboard** is shown while a physical keyboard is connected:
 
 - **Letter keys press keypad buttons**: on keyboards whose letters carry numbers, as on BlackBerry, Unihertz and Zinwa phones where W, E and R are 1, 2 and 3, letter keys press the buttons of the lock screen PIN pad, the call keypad, where they play the keypad tones, and calculators, where the Alt characters of letters, such as + and -, press the operator buttons. On the lock screen, digit keys also press the PIN pad buttons, and Enter and Backspace press its Enter and Delete buttons. A letter or digit pressed before the PIN pad shows opens it and types the digit, or unlocks the device where no PIN is needed, as while Extend Unlock keeps it unlocked. Keys with a modifier, digit keys outside the lock screen, and keys typed into a text field, such as a lock screen password field, aren't taken. It's on by default, and shown only for such keyboards.
-- **Enter sends messages**: in the message field of a messaging app, such as Messages, WhatsApp, Telegram, Signal or Slack, with text in it, Enter presses the Send button of the app. Shift + Enter and Alt + Enter go to the app, which types a new line. While arrow key navigation is on, and in the keyboard phone keymaps, Enter on a message field that SandFly focus moved to doesn't send until the field is activated or typed into. It works with any physical keyboard, and is off by default. The Send key of a keyboard phone, such as the green call key of the Zinwa Q25, presses the Send button in the same message fields whether this setting is on or off. In those apps it also presses a Send button shown outside the field, such as the one for a voice message being recorded; elsewhere it goes to the phone as usual.
-- **SandFly keyboard**: opens the list of keyboards in Android settings, where you turn on the SandFly keyboard. See [](#keyboards-sandfly-keyboard).
-- **Held keys type**: what a key held down types with the SandFly keyboard.
-- **Double-press characters**: what a key pressed twice types with the SandFly keyboard. See [](#keyboards-double-press).
-- **Double space types a period**: with the SandFly keyboard, Space pressed twice after a word types a period and a space. Off by default.
-- **Auto-correct**, **Word suggestions**, **Speak suggestion**, **Enter types the spoken suggestion**, **Word list language** and **Delete learned words**: corrections and suggestions for the word being typed with the SandFly keyboard. **Auto-correct** and **Word suggestions** are off by default. See [](#keyboards-word-suggestions).
-- **Speak password characters**: with the SandFly keyboard, in password fields, SandFly says each character typed, deleted or passed over instead of "bullet". Off by default. See [](#keyboards-passwords).
+- **Enter sends messages**: in the message field of a messaging app, such as Messages, WhatsApp, Telegram, Signal or Slack, with text in it, Enter presses the Send button of the app. Shift + Enter and Alt + Enter go to the app, which types a new line. While arrow key navigation is on, and in the keyboard phone keymaps, Enter on a message field that Karsa focus moved to doesn't send until the field is activated or typed into. It works with any physical keyboard, and is off by default. The Send key of a keyboard phone, such as the green call key of the Zinwa Q25, presses the Send button in the same message fields whether this setting is on or off. In those apps it also presses a Send button shown outside the field, such as the one for a voice message being recorded; elsewhere it goes to the phone as usual.
+- **Karsa keyboard**: opens the list of keyboards in Android settings, where you turn on the Karsa keyboard. See [](#keyboards-karsa-keyboard).
+- **Held keys type**: what a key held down types with the Karsa keyboard.
+- **Double-press characters**: what a key pressed twice types with the Karsa keyboard. See [](#keyboards-double-press).
+- **Double space types a period**: with the Karsa keyboard, Space pressed twice after a word types a period and a space. Off by default.
+- **Auto-correct**, **Word suggestions**, **Speak suggestion**, **Enter types the spoken suggestion**, **Word list language** and **Delete learned words**: corrections and suggestions for the word being typed with the Karsa keyboard. **Auto-correct** and **Word suggestions** are off by default. See [](#keyboards-word-suggestions).
+- **Speak password characters**: with the Karsa keyboard, in password fields, Karsa says each character typed, deleted or passed over instead of "bullet". Off by default. See [](#keyboards-passwords).
 - **Android physical keyboard settings**: opens the physical keyboard settings of Android, such as the keyboard layout.
 
-### The SandFly keyboard {#keyboards-sandfly-keyboard}
+### The Karsa keyboard {#keyboards-karsa-keyboard}
 
-The SandFly keyboard is an input method for physical keyboards. It shows no keys on the screen. Keys type as they do without it; the SandFly keyboard adds:
+The Karsa keyboard is an input method for physical keyboards. It shows no keys on the screen. Keys type as they do without it; the Karsa keyboard adds:
 
 - Exact information about whether a text field takes what you type, so that single-key shortcuts and Enter in the keyboard phone keymaps work in the right places.
 - Held keys that type the Alt character of the key or its capital letter.
@@ -387,30 +387,30 @@ The SandFly keyboard is an input method for physical keyboards. It shows no keys
 - Auto-correct and word suggestions.
 - The characters of password fields, which Android gives screen readers only as bullets.
 
-The SandFly keyboard isn't available on watches and TVs.
+The Karsa keyboard isn't available on watches and TVs.
 
-#### Turn on the SandFly keyboard {#keyboards-turn-on-sandfly-keyboard}
+#### Turn on the Karsa keyboard {#keyboards-turn-on-karsa-keyboard}
 
 1. Connect the keyboard, or use the built-in keyboard of a keyboard phone.
-2. In SandFly settings, open **Typing** > **Physical keyboard** > **SandFly keyboard**.
-3. Turn on **SandFly keyboard** in the list of keyboards.
-4. In a text field, switch to the SandFly keyboard with the keyboard switcher of Android, or with the **Switch keyboard** command, which switches to the next keyboard that is turned on. **Switch keyboard** needs Android 11 or later.
+2. In Karsa settings, open **Typing** > **Physical keyboard** > **Karsa keyboard**.
+3. Turn on **Karsa keyboard** in the list of keyboards.
+4. In a text field, switch to the Karsa keyboard with the keyboard switcher of Android, or with the **Switch keyboard** command, which switches to the next keyboard that is turned on. **Switch keyboard** needs Android 11 or later.
 
-While the SandFly keyboard is in use, no on-screen keyboard shows.
+While the Karsa keyboard is in use, no on-screen keyboard shows.
 
 #### Held keys {#keyboards-held-keys}
 
-**Typing** > **Physical keyboard** > **Held keys type** sets what a printing key held down types with the SandFly keyboard:
+**Typing** > **Physical keyboard** > **Held keys type** sets what a printing key held down types with the Karsa keyboard:
 
 - **Alt character**: the Alt character of the key, as on BlackBerry keyboards, or its capital letter where it has none. This is the default.
 - **Capital letter**: its capital letter.
-- **Repeated character**: the character, repeated, as without the SandFly keyboard.
+- **Repeated character**: the character, repeated, as without the Karsa keyboard.
 
-The key types its own character first; when Android starts to repeat it, the SandFly keyboard puts the held character in its place.
+The key types its own character first; when Android starts to repeat it, the Karsa keyboard puts the held character in its place.
 
 #### Double presses {#keyboards-double-press}
 
-**Typing** > **Physical keyboard** > **Double-press characters** lists keys and what each types when pressed twice with the SandFly keyboard, such as ğ for G, ö for O or ä for E. **Add a key** adds one: enter the character of the key in **Key**, and 1 to 16 characters in **Double press types**. Select a key for **Edit** or **Remove**. The list is empty by default.
+**Typing** > **Physical keyboard** > **Double-press characters** lists keys and what each types when pressed twice with the Karsa keyboard, such as ğ for G, ö for O or ä for E. **Add a key** adds one: enter the character of the key in **Key**, and 1 to 16 characters in **Double press types**. Select a key for **Edit** or **Remove**. The list is empty by default.
 
 The first press types the character of the key. A second press of the same key within 350 milliseconds, with no other key or cursor move between, puts the double-press characters in its place. After a capital, such as with Shift, the double press types the capital, such as Ğ. Keys not in the list type as usual.
 
@@ -422,18 +422,18 @@ Double presses don't apply in password fields.
 
 **Search emoji** and **Choose a symbol** open a list in the text field being edited:
 
-1. Run **Search emoji** or **Choose a symbol**. SandFly says "Emoji search" or "Symbols". The characters you chose most recently come first.
+1. Run **Search emoji** or **Choose a symbol**. Karsa says "Emoji search" or "Symbols". The characters you chose most recently come first.
 2. Type words of the name of the character, such as "thumbs up". Each typed word must start a word of the name. Emoji names are in the language of your phone.
-3. Press the arrow keys, or Tab and Shift + Tab, to move through the matches. SandFly reads each match with its position, such as "1 of 5".
+3. Press the arrow keys, or Tab and Shift + Tab, to move through the matches. Karsa reads each match with its position, such as "1 of 5".
 4. Press Enter to type the character.
 
-Backspace deletes the last letter typed, and closes the list when nothing is typed. Back or Escape closes the list. If the SandFly keyboard isn't in use in a text field, the commands say "Needs the SandFly keyboard in a text field".
+Backspace deletes the last letter typed, and closes the list when nothing is typed. Back or Escape closes the list. If the Karsa keyboard isn't in use in a text field, the commands say "Needs the Karsa keyboard in a text field".
 
-In the keyboard phone keymaps, **Search emoji** is SandFly key + O, and **Choose a symbol** is Alt + Space while editing. On the Zinwa Q25, Alt + Space opens the symbol list too. In other keymaps, you can assign them in **Keyboard shortcuts**, in the **Text editing** category.
+In the keyboard phone keymaps, **Search emoji** is Karsa key + O, and **Choose a symbol** is Alt + Space while editing. On the Zinwa Q25, Alt + Space opens the symbol list too. In other keymaps, you can assign them in **Keyboard shortcuts**, in the **Text editing** category.
 
 #### Editing mode {#keyboards-editing-mode}
 
-**Turn editing mode on or off** turns on editing mode in the text field being edited. SandFly says "Editing mode on". In editing mode, single keys move the cursor and edit instead of typing, and SandFly reads the moves:
+**Turn editing mode on or off** turns on editing mode in the text field being edited. Karsa says "Editing mode on". In editing mode, single keys move the cursor and edit instead of typing, and Karsa reads the moves:
 
 - J and L, or Left Arrow and Right Arrow: previous and next character.
 - I and K, or Up Arrow and Down Arrow: previous and next line.
@@ -441,20 +441,20 @@ In the keyboard phone keymaps, **Search emoji** is SandFly key + O, and **Choose
 - Alt + J and Alt + L: start and end of the line. Alt + I and Alt + K: start and end of the text.
 - T and B: start and end of the text.
 - Home and End: start and end of the line. With Ctrl: start and end of the text.
-- Shift with a move selects. S starts selecting, and SandFly says "Selecting"; press S again to stop.
+- Shift with a move selects. S starts selecting, and Karsa says "Selecting"; press S again to stop.
 - A selects all, C copies, X cuts, V pastes.
 - Z undoes, Shift + Z redoes.
 - R reads the selection, or the line if nothing is selected.
 - Delete keys delete.
 - Enter, Escape or Back turns editing mode off.
 
-Other keys that type do nothing in editing mode. In a password field, R says "Not read in password fields", and C copies without saying the text. Editing mode needs the SandFly keyboard. In the keyboard phone keymaps, its shortcut is SandFly key + C.
+Other keys that type do nothing in editing mode. In a password field, R says "Not read in password fields", and C copies without saying the text. Editing mode needs the Karsa keyboard. In the keyboard phone keymaps, its shortcut is Karsa key + C.
 
 #### Auto-correct and word suggestions {#keyboards-word-suggestions}
 
-The SandFly keyboard can correct the word you type and suggest words for it. Both are off by default, in **Typing** > **Physical keyboard**:
+The Karsa keyboard can correct the word you type and suggest words for it. Both are off by default, in **Typing** > **Physical keyboard**:
 
-- **Auto-correct**: when you type Space, punctuation or Enter after a misspelled word, the correction goes in its place, and SandFly says it, such as "receive, corrected". Words that start with a capital in the middle of a sentence, words with capitals after the first letter, and words typed in capitals are left as typed. English i, im and dont become I, I'm and don't.
+- **Auto-correct**: when you type Space, punctuation or Enter after a misspelled word, the correction goes in its place, and Karsa says it, such as "receive, corrected". Words that start with a capital in the middle of a sentence, words with capitals after the first letter, and words typed in capitals are left as typed. English i, im and dont become I, I'm and don't.
 - **Word suggestions**: while you type a word, Up Arrow and Down Arrow go through corrections and longer words that start with what you typed, such as "keyboard, 1 of 8" for "keyb". On the Zinwa Q25, the trackpad sends these keys. Enter, or a trackpad click, types the suggestion with a space; Space or punctuation types it followed by that character. Back or Escape closes the list and keeps the word as typed. Any other key closes the list and does what it does, so Backspace deletes a letter and a letter types. While no word is being typed, after Space, punctuation or a cursor move, Up Arrow and Down Arrow move in the text as before.
 
 **Speak suggestion**: while you type a word, the keyboard says, at a lower pitch, the correction that Space would type, such as "receive, correction", or else the first word suggestion, such as "keyboard" for "keyboa". Type on to keep the word, press Down Arrow for other suggestions, or Space to take the correction. The next key stops it. Choose when it is said:
@@ -469,7 +469,7 @@ It applies while **Auto-correct** or **Word suggestions** is on.
 
 A trackpad swipe sends two or more arrow presses; in the list, presses in the same direction less than 0.1 seconds apart move once.
 
-To undo a correction, press Backspace straight after it. SandFly says the word as you typed it, such as "recieve, correction undone", and the word is never corrected again.
+To undo a correction, press Backspace straight after it. Karsa says the word as you typed it, such as "recieve, correction undone", and the word is never corrected again.
 
 Words you type and choose rank higher in suggestions. These learned words, and the words whose correction you undid, are kept on the phone only, for each language. **Delete learned words** deletes them. Nothing is learned in password fields or in fields that turn off learning, such as private browsing.
 
@@ -477,13 +477,13 @@ Words you type and choose rank higher in suggestions. These learned words, and t
 
 Auto-correct and word suggestions aren't used in password, email address, web address and number fields, nor in fields marked for no suggestions.
 
-Without arrow keys, use the commands **Next word suggestion**, **Previous word suggestion** and **Type word suggestion**, in the **Text editing** category. They have no default shortcuts: assign them in **Keyboard shortcuts**, where **Only while editing** keeps the keys for typing elsewhere, or assign them to gestures. **Type word suggestion** types the suggestion said last, or the first suggestion for the word typed. With touch, add the **Word suggestions** reading control, in the **Actions for current item** group of **Reading controls**: while a word is typed, swipe up or down to go through the suggestions, and double-tap to type the one SandFly said. It is off by default and needs Android 11 or later.
+Without arrow keys, use the commands **Next word suggestion**, **Previous word suggestion** and **Type word suggestion**, in the **Text editing** category. They have no default shortcuts: assign them in **Keyboard shortcuts**, where **Only while editing** keeps the keys for typing elsewhere, or assign them to gestures. **Type word suggestion** types the suggestion said last, or the first suggestion for the word typed. With touch, add the **Word suggestions** reading control, in the **Actions for current item** group of **Reading controls**: while a word is typed, swipe up or down to go through the suggestions, and double-tap to type the one Karsa said. It is off by default and needs Android 11 or later.
 
 #### Password fields {#keyboards-passwords}
 
-Android gives screen readers only bullets for the text of a password field, so SandFly says "bullet" for each character. The SandFly keyboard reads the text of the field it types into, and SandFly can say the characters in two ways.
+Android gives screen readers only bullets for the text of a password field, so Karsa says "bullet" for each character. The Karsa keyboard reads the text of the field it types into, and Karsa can say the characters in two ways.
 
-**Typing** > **Physical keyboard** > **Speak password characters**, off by default: in a password field being edited with the SandFly keyboard, SandFly says:
+**Typing** > **Physical keyboard** > **Speak password characters**, off by default: in a password field being edited with the Karsa keyboard, Karsa says:
 
 - Each character typed, such as "capital P", "at" or "1". Characters are named as in other text fields, and capital letters follow **Verbosity** > **Capital letters**.
 - Each character deleted with Backspace or Delete, such as "a deleted".
@@ -492,14 +492,14 @@ Android gives screen readers only bullets for the text of a password field, so S
 
 Text pasted or filled in, a cleared field, a selection and moves over more than one character are spoken as before, with bullets.
 
-**Spell the password field**, in the **Text editing** category of commands, spells the whole text of the password field being edited, each character with its position, such as "1 capital P, 2 a, 3 at, 4 1". Capital letters are always said as "capital". It works whether **Speak password characters** is on or off. In a text field that isn't a password field, it says "Not a password field"; without the SandFly keyboard in a text field, "Needs the SandFly keyboard in a text field". In the keyboard phone keymaps, its shortcut is SandFly key + Y. In other keymaps, assign it in **Keyboard shortcuts**. You can also assign it to a gesture or add it to the SandFly menu.
+**Spell the password field**, in the **Text editing** category of commands, spells the whole text of the password field being edited, each character with its position, such as "1 capital P, 2 a, 3 at, 4 1". Capital letters are always said as "capital". It works whether **Speak password characters** is on or off. In a text field that isn't a password field, it says "Not a password field"; without the Karsa keyboard in a text field, "Needs the Karsa keyboard in a text field". In the keyboard phone keymaps, its shortcut is Karsa key + Y. In other keymaps, assign it in **Keyboard shortcuts**. You can also assign it to a gesture or add it to the Karsa menu.
 
-Password characters are spoken only in these two ways. They aren't kept for **Repeat last spoken phrase**, **Spell last spoken phrase**, **Copy last spoken phrase** or **Speech history**, and SandFly logs only how many characters a field has.
+Password characters are spoken only in these two ways. They aren't kept for **Repeat last spoken phrase**, **Spell last spoken phrase**, **Copy last spoken phrase** or **Speech history**, and Karsa logs only how many characters a field has.
 
-Standard Android text fields give the SandFly keyboard their text, and so do most apps. Where an app gives none, SandFly says "bullet" as before, and **Spell the password field** says "Password field text not available".
+Standard Android text fields give the Karsa keyboard their text, and so do most apps. Where an app gives none, Karsa says "bullet" as before, and **Spell the password field** says "Password field text not available".
 
 ### Other keyboard settings {#keyboards-other-settings}
 
-- **Typing** > **Keyboard echo** > **Physical keyboard** sets what SandFly says as you type on a physical keyboard. See [](#typing).
+- **Typing** > **Keyboard echo** > **Physical keyboard** sets what Karsa says as you type on a physical keyboard. See [](#typing).
 - Every key on a physical keyboard stops speech, except modifier keys such as Shift, Caps Lock, Num Lock, Scroll Lock and the volume keys. **Speech** > **Interrupt speech when typing** sets when typed characters stop speech, and **Speech** > **Interrupt speech on Enter** whether Enter does. Ctrl pressed alone pauses or resumes speech. See [](#speech-stop).
-- With a physical keyboard connected the first time SandFly starts, the keyboard tutorial opens instead of the touch tutorial. When you open the tutorial later with a keyboard connected to a device with a touch screen, SandFly offers **Touch tutorial** and **Keyboard tutorial**. See [](#getting-started).
+- With a physical keyboard connected the first time Karsa starts, the keyboard tutorial opens instead of the touch tutorial. When you open the tutorial later with a keyboard connected to a device with a touch screen, Karsa offers **Touch tutorial** and **Keyboard tutorial**. See [](#getting-started).

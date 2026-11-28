@@ -21,14 +21,14 @@
     <string name="command_replace_gesture"><xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g> 동작은 ‘<xliff:g id="old_command" example="Read from top">%2$s</xliff:g>’ 명령을 실행합니다. 대신 ‘<xliff:g id="new_command" example="Describe image">%3$s</xliff:g>’에 사용하시겠습니까?</string>
     <string name="commands_category_activation">활성화</string>
     <string name="commands_category_media">미디어 및 볼륨</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">스크롤</string>
     <string name="commands_category_speech">음성</string>
     <string name="commands_category_tables">표</string>
     <string name="commands_category_web">웹</string>
     <string name="item_list_current">현재</string>
     <string name="item_list_not_in_reading_controls">읽기 제어 설정에 없는 항목</string>
-    <string name="item_list_not_in_sandfly_menu">SandFly 메뉴에 없는 항목</string>
+    <string name="item_list_not_in_karsa_menu">Karsa 메뉴에 없는 항목</string>
     <string name="item_list_options">옵션</string>
     <string name="sounds_category_sounds">소리</string>
     <string name="sounds_category_vibration">진동</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm"><xliff:g id="name" example="AI">%1$s</xliff:g>과(와) 그 안의 모든 항목을 삭제하시겠습니까?</string>
     <string name="menu_moved"><xliff:g id="place" example="AI">%1$s</xliff:g>(으)로 이동했습니다</string>
     <string name="menu_reset">기본값으로 재설정</string>
-    <string name="menu_reset_confirm">SandFly 메뉴를 기본 항목과 순서로 재설정하시겠습니까?</string>
+    <string name="menu_reset_confirm">Karsa 메뉴를 기본 항목과 순서로 재설정하시겠습니까?</string>
     <string name="menu_assign">동작 및 단축키</string>
     <string name="shortcut_app_gestures_for_app">이 앱의 동작</string>
     <string name="title_pref_shizuku_root_screen">Shizuku 및 루트</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">동작을 하세요.</string>
     <string name="command_gesture_not_assignable"><xliff:g id="gesture" example="Pinch">%1$s</xliff:g>을(를) 할당할 수 없음</string>
     <string name="command_run">명령 실행</string>
-    <string name="command_add_to_sandfly_menu">SandFly 메뉴에 추가</string>
-    <string name="command_remove_from_sandfly_menu">SandFly 메뉴에서 삭제</string>
-    <string name="command_added_to_sandfly_menu">SandFly 메뉴에 <xliff:g id="command" example="Describe image">%1$s</xliff:g> 추가됨</string>
-    <string name="command_removed_from_sandfly_menu">SandFly 메뉴에서 <xliff:g id="command" example="Describe image">%1$s</xliff:g> 삭제됨</string>
+    <string name="command_add_to_karsa_menu">Karsa 메뉴에 추가</string>
+    <string name="command_remove_from_karsa_menu">Karsa 메뉴에서 삭제</string>
+    <string name="command_added_to_karsa_menu">Karsa 메뉴에 <xliff:g id="command" example="Describe image">%1$s</xliff:g> 추가됨</string>
+    <string name="command_removed_from_karsa_menu">Karsa 메뉴에서 <xliff:g id="command" example="Describe image">%1$s</xliff:g> 삭제됨</string>
     <string name="commands_search_hint">명령 검색</string>
     <plurals name="commands_search_results">
         <item quantity="one">명령 <xliff:g id="count" example="1">%d</xliff:g>개</item>

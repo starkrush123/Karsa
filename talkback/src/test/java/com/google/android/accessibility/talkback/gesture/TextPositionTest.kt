@@ -83,7 +83,7 @@ class TextPositionTest {
   }
 
   @Test
-  fun otherTextUsesSandFlysCursorBeforeTheAppsCursor() {
+  fun otherTextUsesKarsasCursorBeforeTheAppsCursor() {
     val text = node(TextView::class.java.name, "Some text")
     val own = TextCursor("Some text", 4)
     val traversed = TextCursor("Some text", 2)

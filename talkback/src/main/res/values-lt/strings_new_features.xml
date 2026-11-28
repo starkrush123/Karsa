@@ -6,7 +6,7 @@
     <string name="new_features_0_8_0_commands_title">Komandos ir nustatymai</string>
     <string name="new_features_0_8_0_speech_title">Garsas, kalba ir atpažinimas</string>
     <string name="new_features_0_8_0_gesture_trainer_heading">Gestų treniruoklis</string>
-    <string name="new_features_0_8_0_gesture_trainer">Gestų treniruoklis išmatuoja jūsų gestus pagal SandFly naudojamas ribas ir nurodo, kuriuos nustatymus pakeisti. Eikite į „Nustatymai“, „Pagalba ir atsiliepimai“, „Gestų treniruoklis“, pasirinkite grupę ir atlikite kiekvieną gestą 3 kartus. Reikia „Android 13“ ar naujesnės versijos.</string>
+    <string name="new_features_0_8_0_gesture_trainer">Gestų treniruoklis išmatuoja jūsų gestus pagal Karsa naudojamas ribas ir nurodo, kuriuos nustatymus pakeisti. Eikite į „Nustatymai“, „Pagalba ir atsiliepimai“, „Gestų treniruoklis“, pasirinkite grupę ir atlikite kiekvieną gestą 3 kartus. Reikia „Android 13“ ar naujesnės versijos.</string>
     <string name="new_features_0_8_0_taps_heading">Palietimas tris kartus ir Palietimas keturis kartus</string>
     <string name="new_features_0_8_0_taps">Palietimai vienu pirštu bet kurioje ekrano vietoje. Eikite į „Nustatymai“, „Gestai“, „Vienas pirštas“. Pagal numatytuosius nustatymus jiems nepriskirta jokia komanda, ir jiems reikia „Android 13“ ar naujesnės versijos.</string>
     <string name="new_features_0_8_0_hold_touch_heading">Laikyti prisilietimą ant sufokusuoto elemento</string>
@@ -14,15 +14,15 @@
     <string name="new_features_0_8_0_blackberry_heading">BlackBerry režimas</string>
     <string name="new_features_0_8_0_blackberry">Gestai, klavišai ir garsai, panašūs į „BlackBerry 10“ ekrano skaitytuvo. Eikite į „Nustatymai“, „Nustatymų profiliai“, „BlackBerry režimas“ arba naudokite komandą „Įjungti arba išjungti BlackBerry režimą“.</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">Klaviatūros praktika</string>
-    <string name="new_features_0_8_0_keyboard_practice">SandFly ištaria kiekvieną paspaustą klavišą ir jo vykdomą komandą, bet jos nevykdo. Eikite į „Nustatymai“, „Pagalba ir atsiliepimai“, „Klaviatūros praktika“ arba „VoiceOver“ klavišų schemoje paspauskite SandFly klavišas + K. Norėdami sustabdyti, vėl paspauskite tuos klavišus, „Atgal“ arba „Escape“.</string>
+    <string name="new_features_0_8_0_keyboard_practice">Karsa ištaria kiekvieną paspaustą klavišą ir jo vykdomą komandą, bet jos nevykdo. Eikite į „Nustatymai“, „Pagalba ir atsiliepimai“, „Klaviatūros praktika“ arba „VoiceOver“ klavišų schemoje paspauskite Karsa klavišas + K. Norėdami sustabdyti, vėl paspauskite tuos klavišus, „Atgal“ arba „Escape“.</string>
     <string name="new_features_0_8_0_suggestions_heading">Automatinis taisymas ir Žodžių pasiūlymai</string>
-    <string name="new_features_0_8_0_suggestions">SandFly klaviatūra gali taisyti klaidingai parašytus žodžius ir pateikti rašomo žodžio pasiūlymų sąrašą. Rodyklė aukštyn ir Rodyklė žemyn juda per pasiūlymus, o „Enter“ įveda pasirinktą. Eikite į „Nustatymai“, „Teksto įvedimas“, „Fizinė klaviatūra“. Pagal numatytuosius nustatymus abu išjungti.</string>
+    <string name="new_features_0_8_0_suggestions">Karsa klaviatūra gali taisyti klaidingai parašytus žodžius ir pateikti rašomo žodžio pasiūlymų sąrašą. Rodyklė aukštyn ir Rodyklė žemyn juda per pasiūlymus, o „Enter“ įveda pasirinktą. Eikite į „Nustatymai“, „Teksto įvedimas“, „Fizinė klaviatūra“. Pagal numatytuosius nustatymus abu išjungti.</string>
     <string name="new_features_0_8_0_password_heading">Tarti slaptažodžio simbolius</string>
-    <string name="new_features_0_8_0_password">Naudojant SandFly klaviatūrą, SandFly ištaria slaptažodžio lauke įvestus simbolius. Eikite į „Nustatymai“, „Teksto įvedimas“, „Fizinė klaviatūra“, „Tarti slaptažodžio simbolius“. Komanda „Paraidžiui ištarti slaptažodžio lauką“ skiltyje „Nustatymai“, „Komandos“, „Teksto redagavimas“ ištaria lauką paraidžiui.</string>
+    <string name="new_features_0_8_0_password">Naudojant Karsa klaviatūrą, Karsa ištaria slaptažodžio lauke įvestus simbolius. Eikite į „Nustatymai“, „Teksto įvedimas“, „Fizinė klaviatūra“, „Tarti slaptažodžio simbolius“. Komanda „Paraidžiui ištarti slaptažodžio lauką“ skiltyje „Nustatymai“, „Komandos“, „Teksto redagavimas“ ištaria lauką paraidžiui.</string>
     <string name="new_features_0_8_0_send_key_heading">Siuntimo klavišas</string>
     <string name="new_features_0_8_0_send_key">Klaviatūriniame telefone siuntimo klavišas paspaudžia mygtuką „Siųsti“ susirašinėjimo programose.</string>
     <string name="new_features_0_8_0_browse_mode_heading">Greitoji paieška ir naršymo režimas</string>
-    <string name="new_features_0_8_0_browse_mode">Naršymo režimu greitosios paieškos klavišas su raide pereina prie kito elemento, prasidedančio ta raide. Eikite į „Nustatymai“, „Spartieji klavišai“, „Greitoji paieška“. „Klaviatūrinio telefono vieno klavišo schema“ turi naršymo režimą: du kartus paspauskite SandFly klavišą.</string>
+    <string name="new_features_0_8_0_browse_mode">Naršymo režimu greitosios paieškos klavišas su raide pereina prie kito elemento, prasidedančio ta raide. Eikite į „Nustatymai“, „Spartieji klavišai“, „Greitoji paieška“. „Klaviatūrinio telefono vieno klavišo schema“ turi naršymo režimą: du kartus paspauskite Karsa klavišą.</string>
     <string name="new_features_0_8_0_braille_heading">Brailio raštas</string>
     <string name="new_features_0_8_0_braille">Naujos Brailio lentelės: indoneziečių ir Unicode Brailio raštas. Eikite į „Nustatymai“, „Brailio raštas“, „Brailio rašmenų klaviatūra“, „Kalbos“, „Pridėkite kalbą“. „Palikti klaviatūrą atidarytą po siuntimo“ ir „Grįžti į ankstesnę klaviatūrą“ yra skiltyje „Nustatymai“, „Brailio raštas“, „Brailio rašmenų klaviatūra“.</string>
     <string name="new_features_0_8_0_voice_editing_heading">Pradėti redagavimą balsu</string>
@@ -38,7 +38,7 @@
     <string name="new_features_0_8_0_tiles_heading">Programų plytelės ir Sistemos plytelės</string>
     <string name="new_features_0_8_0_tiles">Komandų kategorijos, kurios suaktyvina sparčiųjų nustatymų plyteles. Eikite į „Nustatymai“, „Komandos“.</string>
     <string name="new_features_0_8_0_search_commands_heading">Ieškoti komandų</string>
-    <string name="new_features_0_8_0_search_commands">Paieškos laukas skilties „Nustatymai“, „Komandos“ viršuje pateikia komandas, atitinkančias įvestus žodžius. Kiekvienos komandos ekrane yra „Atlikti gestą“, „Vykdyti komandą“ ir „Pridėti prie SandFly meniu“.</string>
+    <string name="new_features_0_8_0_search_commands">Paieškos laukas skilties „Nustatymai“, „Komandos“ viršuje pateikia komandas, atitinkančias įvestus žodžius. Kiekvienos komandos ekrane yra „Atlikti gestą“, „Vykdyti komandą“ ir „Pridėti prie Karsa meniu“.</string>
     <string name="new_features_0_8_0_help_heading">Pagalba</string>
     <string name="new_features_0_8_0_help">„Pagalba“ nustatymų ekranų programos juostoje atidaro naudotojo vadovo skyrių apie tą ekraną.</string>
     <string name="new_features_0_8_0_script_code_heading">Scenarijaus kodas</string>

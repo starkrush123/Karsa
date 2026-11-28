@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Преглед на края на реда</string>
     <string name="keycombo_menu_review_click">Кликване на мястото на курсора за преглед</string>
     <string name="keycombo_menu_review_long_click">Продължително кликване на мястото на курсора за преглед</string>
-    <string name="keycombo_menu_review_move_to_focus">Преместване на курсора за преглед до фокуса на SandFly</string>
-    <string name="keycombo_menu_focus_review_cursor">Преместване на фокуса на SandFly до курсора за преглед</string>
+    <string name="keycombo_menu_review_move_to_focus">Преместване на курсора за преглед до фокуса на Karsa</string>
+    <string name="keycombo_menu_focus_review_cursor">Преместване на фокуса на Karsa до курсора за преглед</string>
     <string name="keycombo_menu_review_cursor_on">Включване на курсора за преглед</string>
     <string name="keycombo_menu_review_cursor_off">Изключване на курсора за преглед</string>
     <string name="keycombo_menu_recognize_screen_text">Разпознаване на текста на екрана</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">Няма следващ обект</string>
     <string name="object_navigation_no_previous">Няма предишен обект</string>
     <string name="no_focusable_item">Няма елемент, който може да получи фокус</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">Подаване на клавишите без клавиша за SandFly към това приложение</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Подаване на клавишите без клавиша за Karsa към това приложение</string>
     <string name="pass_keys_to_app_on">Клавишите се подават към %1$s</string>
     <string name="pass_keys_to_app_off">Клавишите не се подават към %1$s</string>
     <plurals name="object_navigation_group">
         <item quantity="one">Група, %d елемент</item>
         <item quantity="other">Група, %d елемента</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">Включване/изключване на клавиатурното въвеждане на SandFly</string>
-    <string name="keyboard_input_off">Клавиатурното въвеждане на SandFly е изключено</string>
-    <string name="keyboard_input_on">Клавиатурното въвеждане на SandFly е включено</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Включване/изключване на клавиатурното въвеждане на Karsa</string>
+    <string name="keyboard_input_off">Клавиатурното въвеждане на Karsa е изключено</string>
+    <string name="keyboard_input_on">Клавиатурното въвеждане на Karsa е включено</string>
 </resources>

@@ -30,7 +30,7 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
 /**
- * Runs SandFly's network requests while SandFly is a foreground service when Android blocks its
+ * Runs Karsa's network requests while Karsa is a foreground service when Android blocks its
  * network. An accessibility service runs as a bound service while another app is in front, and
  * some phones, such as Xiaomi's with HyperOS on Android 16, block the network of apps in that
  * state. A foreground service lifts the block.
@@ -64,7 +64,7 @@ object NetworkForeground {
 
   private val NONE = Lease(false)
 
-  /** Called once in SandFly's main process; requests in other processes run as they are. */
+  /** Called once in Karsa's main process; requests in other processes run as they are. */
   @JvmStatic
   fun initialize(context: Context) {
     appContext = context.applicationContext
@@ -113,7 +113,7 @@ object NetworkForeground {
       // Android refuses its foreground start, before it is in the foreground.
       context.startService(Intent(context, NetworkForegroundService::class.java)) != null
     } catch (e: RuntimeException) {
-      // IllegalStateException when Android doesn't let SandFly start services in the background.
+      // IllegalStateException when Android doesn't let Karsa start services in the background.
       LogUtils.w(TAG, "Cannot start the network service: %s", e)
       false
     }

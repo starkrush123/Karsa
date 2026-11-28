@@ -42,10 +42,10 @@
     <string name="keycombo_menu_review_click">Click at review cursor</string>
     <!-- Name of a screen reader command, in keyboard shortcut and command lists. [CHAR LIMIT=60] -->
     <string name="keycombo_menu_review_long_click">Long click at review cursor</string>
-    <!-- Name of a command that moves the review cursor, which reads screen text by line, word and character, to the focused item. SandFly is the app name. [CHAR LIMIT=60] -->
-    <string name="keycombo_menu_review_move_to_focus">Move review cursor to SandFly focus</string>
-    <!-- Name of a command that focuses the item under the review cursor. SandFly is the app name. [CHAR LIMIT=60] -->
-    <string name="keycombo_menu_focus_review_cursor">Move SandFly focus to review cursor</string>
+    <!-- Name of a command that moves the review cursor, which reads screen text by line, word and character, to the focused item. Karsa is the app name. [CHAR LIMIT=60] -->
+    <string name="keycombo_menu_review_move_to_focus">Move review cursor to Karsa focus</string>
+    <!-- Name of a command that focuses the item under the review cursor. Karsa is the app name. [CHAR LIMIT=60] -->
+    <string name="keycombo_menu_focus_review_cursor">Move Karsa focus to review cursor</string>
     <!-- Name of a command after which arrow keys move the review cursor over screen text instead of reaching the app, like the JAWS cursor. [CHAR LIMIT=60] -->
     <string name="keycombo_menu_review_cursor_on">Turn on review cursor</string>
     <!-- Name of a screen reader command, in keyboard shortcut and command lists. [CHAR LIMIT=60] -->
@@ -97,16 +97,16 @@
         <item quantity="one">Group, %d item</item>
         <item quantity="other">Group, %d items</item>
     </plurals>
-    <!-- Name of a command that makes the app shown get keys pressed without the SandFly key, such as the arrow keys, or stop getting them. SandFly is the app name. [CHAR LIMIT=60] -->
-    <string name="keycombo_menu_toggle_pass_keys_to_app">Pass keys without the SandFly key to this app</string>
-    <!-- Spoken when keys pressed without the SandFly key go to the app shown from now on. %1$s is the app name. [CHAR LIMIT=NONE] -->
+    <!-- Name of a command that makes the app shown get keys pressed without the Karsa key, such as the arrow keys, or stop getting them. Karsa is the app name. [CHAR LIMIT=60] -->
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Pass keys without the Karsa key to this app</string>
+    <!-- Spoken when keys pressed without the Karsa key go to the app shown from now on. %1$s is the app name. [CHAR LIMIT=NONE] -->
     <string name="pass_keys_to_app_on">Passing keys to %1$s</string>
-    <!-- Spoken when keys pressed without the SandFly key go to SandFly again in the app shown. %1$s is the app name. [CHAR LIMIT=NONE] -->
+    <!-- Spoken when keys pressed without the Karsa key go to Karsa again in the app shown. %1$s is the app name. [CHAR LIMIT=NONE] -->
     <string name="pass_keys_to_app_off">Not passing keys to %1$s</string>
-    <!-- Name of a command that turns SandFly's handling of keyboard keys off, so that every key, SandFly key shortcuts included, goes to Android and the app shown, except the keys of this command; or turns it back on. SandFly is the app name. [CHAR LIMIT=60] -->
-    <string name="keycombo_menu_toggle_keyboard_input">Turn SandFly keyboard input on or off</string>
-    <!-- Spoken when every key from now on goes to Android and the app shown, except the keys that turn SandFly keyboard input on again. SandFly is the app name. [CHAR LIMIT=NONE] -->
-    <string name="keyboard_input_off">SandFly keyboard input off</string>
-    <!-- Spoken when SandFly handles keyboard keys again. SandFly is the app name. [CHAR LIMIT=NONE] -->
-    <string name="keyboard_input_on">SandFly keyboard input on</string>
+    <!-- Name of a command that turns Karsa's handling of keyboard keys off, so that every key, Karsa key shortcuts included, goes to Android and the app shown, except the keys of this command; or turns it back on. Karsa is the app name. [CHAR LIMIT=60] -->
+    <string name="keycombo_menu_toggle_keyboard_input">Turn Karsa keyboard input on or off</string>
+    <!-- Spoken when every key from now on goes to Android and the app shown, except the keys that turn Karsa keyboard input on again. Karsa is the app name. [CHAR LIMIT=NONE] -->
+    <string name="keyboard_input_off">Karsa keyboard input off</string>
+    <!-- Spoken when Karsa handles keyboard keys again. Karsa is the app name. [CHAR LIMIT=NONE] -->
+    <string name="keyboard_input_on">Karsa keyboard input on</string>
 </resources>

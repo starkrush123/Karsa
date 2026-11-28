@@ -103,12 +103,12 @@ public final class SheetsGrid {
 
   /**
    * Whether an injected touch rests on the grid so Sheets lists its cells again: its hover events
-   * must reach SandFly, which focuses the cell under it, so they aren't dropped.
+   * must reach Karsa, which focuses the cell under it, so they aren't dropped.
    */
   private static boolean touching = false;
 
   /**
-   * Whether a gesture SandFly injected is on the screen, so the touch interaction it starts isn't
+   * Whether a gesture Karsa injected is on the screen, so the touch interaction it starts isn't
    * taken for the user's.
    */
   private static boolean injecting = false;
@@ -201,7 +201,7 @@ public final class SheetsGrid {
   /**
    * When the focus is on the Sheets grid's range label and the grid lists no cells (after a
    * scroll a swipe interrupted), rests a touch on the middle of the grid so Sheets lists its cells
-   * and SandFly focuses and speaks the one touched. Returns whether it did.
+   * and Karsa focuses and speaks the one touched. Returns whether it did.
    */
   public static boolean touchGridIfLost(@Nullable AccessibilityNodeInfoCompat pivot) {
     if (pivot == null
@@ -373,7 +373,7 @@ public final class SheetsGrid {
   }
 
   /**
-   * Called for each focus action SandFly takes: a focus move by the user (by gesture, key or
+   * Called for each focus action Karsa takes: a focus move by the user (by gesture, key or
    * reading) stops the move in progress, so it doesn't move the focus back.
    */
   public static void onFocusAction(@FocusActionInfo.SourceAction int sourceAction) {
@@ -700,7 +700,7 @@ public final class SheetsGrid {
       return;
     }
     if (!TalkBackService.isServiceActive() || otherAppInFront()) {
-      cancel("SandFly is suspended or Sheets is no longer in front", /* restorePivot= */ false);
+      cancel("Karsa is suspended or Sheets is no longer in front", /* restorePivot= */ false);
       return;
     }
     move.chunkStart = SystemClock.uptimeMillis();
@@ -1013,7 +1013,7 @@ public final class SheetsGrid {
     Move move = scroll.move;
     // Sheets focuses the cell the drag starts on; don't speak it.
     silence(null, PASS_THROUGH_WAIT_MS + DRAG_MS + REST_MS + SCROLL_TIMEOUT_MS + RELIST_TIMEOUT_MS);
-    // SandFly explores the screen by touch, and injected touches too, so the drag goes through a
+    // Karsa explores the screen by touch, and injected touches too, so the drag goes through a
     // pass-through strip. A real touch while it's set stops the move, which clears it.
     move.setPassThrough(
         new Region(

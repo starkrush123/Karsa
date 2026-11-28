@@ -6,7 +6,7 @@
     <string name="new_features_0_8_0_commands_title">ຄໍາສັ່ງ ແລະ ການຕັ້ງຄ່າ</string>
     <string name="new_features_0_8_0_speech_title">ສຽງ, ການເວົ້າ ແລະ ການຈຳແນກ</string>
     <string name="new_features_0_8_0_gesture_trainer_heading">ຕົວຝຶກທ່າທາງ</string>
-    <string name="new_features_0_8_0_gesture_trainer">ຕົວຝຶກທ່າທາງວັດແທກທ່າທາງຂອງທ່ານທຽບກັບຂີດຈຳກັດທີ່ SandFly ໃຊ້ ແລະ ບອກຊື່ການຕັ້ງຄ່າທີ່ຄວນປ່ຽນ. ໄປທີ່ ການຕັ້ງຄ່າ, ຊ່ວຍເຫຼືອ ແລະ ຕິຊົມ, ຕົວຝຶກທ່າທາງ, ເລືອກກຸ່ມ ແລະ ເຮັດແຕ່ລະທ່າທາງ 3 ເທື່ອ. ຕ້ອງໃຊ້ Android 13 ຫຼື ໃໝ່ກວ່າ.</string>
+    <string name="new_features_0_8_0_gesture_trainer">ຕົວຝຶກທ່າທາງວັດແທກທ່າທາງຂອງທ່ານທຽບກັບຂີດຈຳກັດທີ່ Karsa ໃຊ້ ແລະ ບອກຊື່ການຕັ້ງຄ່າທີ່ຄວນປ່ຽນ. ໄປທີ່ ການຕັ້ງຄ່າ, ຊ່ວຍເຫຼືອ ແລະ ຕິຊົມ, ຕົວຝຶກທ່າທາງ, ເລືອກກຸ່ມ ແລະ ເຮັດແຕ່ລະທ່າທາງ 3 ເທື່ອ. ຕ້ອງໃຊ້ Android 13 ຫຼື ໃໝ່ກວ່າ.</string>
     <string name="new_features_0_8_0_taps_heading">ແຕະສາມເທື່ອ ແລະ ແຕະສີ່ເທື່ອ</string>
     <string name="new_features_0_8_0_taps">ການແຕະດ້ວຍນິ້ວດຽວຢູ່ບ່ອນໃດກໍໄດ້ໃນໜ້າຈໍ. ໄປທີ່ ການຕັ້ງຄ່າ, ທ່າທາງ, 1 ນິ້ວ. ຕາມຄ່າເລີ່ມຕົ້ນ ພວກມັນບໍ່ມີຄຳສັ່ງ ແລະ ຕ້ອງໃຊ້ Android 13 ຫຼື ໃໝ່ກວ່າ.</string>
     <string name="new_features_0_8_0_hold_touch_heading">ແຕະຄ້າງໄວ້ໃສ່ລາຍການທີ່ໂຟກັສ</string>
@@ -14,15 +14,15 @@
     <string name="new_features_0_8_0_blackberry_heading">ໂໝດ BlackBerry</string>
     <string name="new_features_0_8_0_blackberry">ທ່າທາງ, ປຸ່ມ ແລະ ສຽງທີ່ຄ້າຍກັບຂອງ BlackBerry 10 Screen Reader. ໄປທີ່ ການຕັ້ງຄ່າ, ໂປຣໄຟລ໌ການຕັ້ງຄ່າ, ໂໝດ BlackBerry, ຫຼື ໃຊ້ຄຳສັ່ງ “ເປີດ ຫຼື ປິດໂໝດ BlackBerry”.</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">ຝຶກຊ້ອມແປ້ນພິມ</string>
-    <string name="new_features_0_8_0_keyboard_practice">SandFly ເວົ້າແຕ່ລະປຸ່ມທີ່ທ່ານກົດ ແລະ ຄຳສັ່ງທີ່ມັນເອີ້ນໃຊ້ ໂດຍບໍ່ເອີ້ນໃຊ້ຄຳສັ່ງນັ້ນ. ໄປທີ່ ການຕັ້ງຄ່າ, ຊ່ວຍເຫຼືອ ແລະ ຕິຊົມ, ຝຶກຊ້ອມແປ້ນພິມ, ຫຼື ກົດ ປຸ່ມ SandFly + K ໃນຄີແມັບ VoiceOver. ກົດປຸ່ມເຫຼົ່ານັ້ນອີກ, Back ຫຼື Escape ເພື່ອຢຸດ.</string>
+    <string name="new_features_0_8_0_keyboard_practice">Karsa ເວົ້າແຕ່ລະປຸ່ມທີ່ທ່ານກົດ ແລະ ຄຳສັ່ງທີ່ມັນເອີ້ນໃຊ້ ໂດຍບໍ່ເອີ້ນໃຊ້ຄຳສັ່ງນັ້ນ. ໄປທີ່ ການຕັ້ງຄ່າ, ຊ່ວຍເຫຼືອ ແລະ ຕິຊົມ, ຝຶກຊ້ອມແປ້ນພິມ, ຫຼື ກົດ ປຸ່ມ Karsa + K ໃນຄີແມັບ VoiceOver. ກົດປຸ່ມເຫຼົ່ານັ້ນອີກ, Back ຫຼື Escape ເພື່ອຢຸດ.</string>
     <string name="new_features_0_8_0_suggestions_heading">ແກ້ຄຳຜິດອັດຕະໂນມັດ ແລະ ຄຳແນະນຳຄຳສັບ</string>
-    <string name="new_features_0_8_0_suggestions">ແປ້ນພິມ SandFly ສາມາດແກ້ຄຳທີ່ສະກົດຜິດ ແລະ ສະແດງລາຍການຄຳແນະນຳສຳລັບຄຳທີ່ທ່ານພິມ. ລູກສອນຂຶ້ນ ແລະ ລູກສອນລົງ ຍ້າຍໄປມາລະຫວ່າງຄຳແນະນຳ, ແລະ Enter ພິມຄຳໃດໜຶ່ງ. ໄປທີ່ ການຕັ້ງຄ່າ, ການພິມ, ແປ້ນພິມພາຍນອກ. ທັງສອງຢ່າງປິດຢູ່ຕາມຄ່າເລີ່ມຕົ້ນ.</string>
+    <string name="new_features_0_8_0_suggestions">ແປ້ນພິມ Karsa ສາມາດແກ້ຄຳທີ່ສະກົດຜິດ ແລະ ສະແດງລາຍການຄຳແນະນຳສຳລັບຄຳທີ່ທ່ານພິມ. ລູກສອນຂຶ້ນ ແລະ ລູກສອນລົງ ຍ້າຍໄປມາລະຫວ່າງຄຳແນະນຳ, ແລະ Enter ພິມຄຳໃດໜຶ່ງ. ໄປທີ່ ການຕັ້ງຄ່າ, ການພິມ, ແປ້ນພິມພາຍນອກ. ທັງສອງຢ່າງປິດຢູ່ຕາມຄ່າເລີ່ມຕົ້ນ.</string>
     <string name="new_features_0_8_0_password_heading">ເວົ້າຕົວອັກສອນລະຫັດຜ່ານ</string>
-    <string name="new_features_0_8_0_password">ດ້ວຍແປ້ນພິມ SandFly, SandFly ເວົ້າຕົວອັກສອນທີ່ພິມໃນຊ່ອງໃສ່ລະຫັດຜ່ານ. ໄປທີ່ ການຕັ້ງຄ່າ, ການພິມ, ແປ້ນພິມພາຍນອກ, ເວົ້າຕົວອັກສອນລະຫັດຜ່ານ. “ສະກົດຊ່ອງລະຫັດຜ່ານ” ໃນ ການຕັ້ງຄ່າ, ຄໍາສັ່ງ, ການແກ້ໄຂຂໍ້ຄວາມ ຈະສະກົດຊ່ອງນັ້ນ.</string>
+    <string name="new_features_0_8_0_password">ດ້ວຍແປ້ນພິມ Karsa, Karsa ເວົ້າຕົວອັກສອນທີ່ພິມໃນຊ່ອງໃສ່ລະຫັດຜ່ານ. ໄປທີ່ ການຕັ້ງຄ່າ, ການພິມ, ແປ້ນພິມພາຍນອກ, ເວົ້າຕົວອັກສອນລະຫັດຜ່ານ. “ສະກົດຊ່ອງລະຫັດຜ່ານ” ໃນ ການຕັ້ງຄ່າ, ຄໍາສັ່ງ, ການແກ້ໄຂຂໍ້ຄວາມ ຈະສະກົດຊ່ອງນັ້ນ.</string>
     <string name="new_features_0_8_0_send_key_heading">ປຸ່ມສົ່ງ</string>
     <string name="new_features_0_8_0_send_key">ໃນໂທລະສັບມີແປ້ນພິມ, ປຸ່ມສົ່ງຈະກົດປຸ່ມ ສົ່ງ ໃນແອັບສົ່ງຂໍ້ຄວາມ.</string>
     <string name="new_features_0_8_0_browse_mode_heading">ຊອກຫາດ່ວນ ແລະ ໂໝດທ່ອງເວັບ</string>
-    <string name="new_features_0_8_0_browse_mode">ໃນໂໝດທ່ອງເວັບ, ປຸ່ມຊອກຫາດ່ວນພ້ອມກັບຕົວອັກສອນຈະຍ້າຍໄປຫາລາຍການຖັດໄປທີ່ເລີ່ມຕົ້ນດ້ວຍຕົວອັກສອນນັ້ນ. ໄປທີ່ ການຕັ້ງຄ່າ, ປຸ່ມລັດແປ້ນພິມ, ຊອກຫາດ່ວນ. “ແຜນທີ່ປຸ່ມດຽວໂທລະສັບມີແປ້ນພິມ” ມີໂໝດທ່ອງເວັບ: ກົດປຸ່ມ SandFly ສອງເທື່ອ.</string>
+    <string name="new_features_0_8_0_browse_mode">ໃນໂໝດທ່ອງເວັບ, ປຸ່ມຊອກຫາດ່ວນພ້ອມກັບຕົວອັກສອນຈະຍ້າຍໄປຫາລາຍການຖັດໄປທີ່ເລີ່ມຕົ້ນດ້ວຍຕົວອັກສອນນັ້ນ. ໄປທີ່ ການຕັ້ງຄ່າ, ປຸ່ມລັດແປ້ນພິມ, ຊອກຫາດ່ວນ. “ແຜນທີ່ປຸ່ມດຽວໂທລະສັບມີແປ້ນພິມ” ມີໂໝດທ່ອງເວັບ: ກົດປຸ່ມ Karsa ສອງເທື່ອ.</string>
     <string name="new_features_0_8_0_braille_heading">ອັກສອນນູນ</string>
     <string name="new_features_0_8_0_braille">ຕາຕະລາງອັກສອນນູນໃໝ່: ອິນໂດເນເຊຍ ແລະ ອັກສອນນູນ Unicode. ໄປທີ່ ການຕັ້ງຄ່າ, ອັກສອນນູນ, ແປ້ນພິມອັກສອນນູນ, ພາສາ, ເພີ່ມພາສາ. “ເປີດແປ້ນພິມໄວ້ຫຼັງຈາກສົ່ງ” ແລະ “ກັບໄປຫາແປ້ນພິມກ່ອນໜ້າ” ຢູ່ໃນ ການຕັ້ງຄ່າ, ອັກສອນນູນ, ແປ້ນພິມອັກສອນນູນ.</string>
     <string name="new_features_0_8_0_voice_editing_heading">ເລີ່ມການແກ້ໄຂດ້ວຍສຽງ</string>
@@ -38,7 +38,7 @@
     <string name="new_features_0_8_0_tiles_heading">ປຸ່ມແອັບ ແລະ ປຸ່ມລະບົບ</string>
     <string name="new_features_0_8_0_tiles">ໝວດໝູ່ຄຳສັ່ງທີ່ເປີດນຳໃຊ້ປຸ່ມການຕັ້ງຄ່າດ່ວນ. ໄປທີ່ ການຕັ້ງຄ່າ, ຄໍາສັ່ງ.</string>
     <string name="new_features_0_8_0_search_commands_heading">ຊອກຫາຄຳສັ່ງ</string>
-    <string name="new_features_0_8_0_search_commands">ຊ່ອງຊອກຫາຢູ່ເທິງສຸດຂອງ ການຕັ້ງຄ່າ, ຄໍາສັ່ງ ສະແດງລາຍການຄຳສັ່ງທີ່ກົງກັບຄຳທີ່ທ່ານພິມ. ໜ້າຈໍຂອງແຕ່ລະຄຳສັ່ງມີ ເຮັດທ່າທາງ, ເອີ້ນໃຊ້ຄຳສັ່ງ ແລະ ເພີ່ມໃສ່ເມນູ SandFly.</string>
+    <string name="new_features_0_8_0_search_commands">ຊ່ອງຊອກຫາຢູ່ເທິງສຸດຂອງ ການຕັ້ງຄ່າ, ຄໍາສັ່ງ ສະແດງລາຍການຄຳສັ່ງທີ່ກົງກັບຄຳທີ່ທ່ານພິມ. ໜ້າຈໍຂອງແຕ່ລະຄຳສັ່ງມີ ເຮັດທ່າທາງ, ເອີ້ນໃຊ້ຄຳສັ່ງ ແລະ ເພີ່ມໃສ່ເມນູ Karsa.</string>
     <string name="new_features_0_8_0_help_heading">ຊ່ວຍເຫຼືອ</string>
     <string name="new_features_0_8_0_help">ຊ່ວຍເຫຼືອ ໃນແຖບແອັບຂອງໜ້າຈໍການຕັ້ງຄ່າ ຈະເປີດພາກສ່ວນຂອງຄູ່ມືຜູ້ໃຊ້ກ່ຽວກັບໜ້າຈໍນັ້ນ.</string>
     <string name="new_features_0_8_0_script_code_heading">ລະຫັດສະຄຣິບ</string>

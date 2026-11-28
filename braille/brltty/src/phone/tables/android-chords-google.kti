@@ -79,7 +79,7 @@ ifVar chord8 bind \{chord8} KEY_FUNCTION+130
 # Turn off braille display
 bind \{chord1}+\{chord2}+\{chord3}+\{chord4}+\{chord5}+\{chord6}+\{chord7}+\{chord8} KEY_FUNCTION+131
 # Space with dot 3, 6, 2 and 5. A table that sets noCharacterWordChords leaves them unbound, so
-# they reach SandFly as Space chords that can be assigned apart from other keys.
+# they reach Karsa as Space chords that can be assigned apart from other keys.
 # Previous character
 ifNotVar noCharacterWordChords bind \{chord}+\{chord3} KEY_FUNCTION+132
 # Next character
@@ -147,8 +147,8 @@ bind \{chord}+\{chord4}+\{chord5}+\{chord6}+\{chord7}+\{chord8} KEY_FUNCTION+160
 # Show announcement history
 bind \{chord}+\{chord1}+\{chord3}+\{chord4}+\{chord5}+\{chord7}+\{chord8} KEY_FUNCTION+161
 # Enter or exit captions
-# SandFly: captions are off (FeatureFlagReader.useShowCaptions), so the command did nothing and its
-# keys couldn't be assigned. Without the binding, Space with dots 1 4 7 8 reaches SandFly as a
+# Karsa: captions are off (FeatureFlagReader.useShowCaptions), so the command did nothing and its
+# keys couldn't be assigned. Without the binding, Space with dots 1 4 7 8 reaches Karsa as a
 # Space chord, which runs nothing until assigned in Braille display commands.
 #bind \{chord}+\{chord1}+\{chord4}+\{chord7}+\{chord8} KEY_FUNCTION+162
 

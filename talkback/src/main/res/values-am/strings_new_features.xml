@@ -6,7 +6,7 @@
     <string name="new_features_0_8_0_commands_title">ትዕዛዞች እና ቅንብሮች</string>
     <string name="new_features_0_8_0_speech_title">ድምፅ፣ ንግግር እና ለይቶ ማወቅ</string>
     <string name="new_features_0_8_0_gesture_trainer_heading">የእጅ ምልክት አሰልጣኝ</string>
-    <string name="new_features_0_8_0_gesture_trainer">የእጅ ምልክት አሰልጣኙ የእጅ ምልክቶችዎን SandFly ከሚጠቀምባቸው ገደቦች ጋር ይለካል፣ እና የሚቀየሩትን ቅንብሮች ይጠቅሳል። ወደ ቅንብሮች፣ እገዛ እና ግብረመልስ፣ የእጅ ምልክት አሰልጣኝ ይሂዱ፣ ቡድን ይምረጡ፣ እና እያንዳንዱን የእጅ ምልክት 3 ጊዜ ያድርጉ። Android 13 ወይም ከዚያ በኋላ ያስፈልገዋል።</string>
+    <string name="new_features_0_8_0_gesture_trainer">የእጅ ምልክት አሰልጣኙ የእጅ ምልክቶችዎን Karsa ከሚጠቀምባቸው ገደቦች ጋር ይለካል፣ እና የሚቀየሩትን ቅንብሮች ይጠቅሳል። ወደ ቅንብሮች፣ እገዛ እና ግብረመልስ፣ የእጅ ምልክት አሰልጣኝ ይሂዱ፣ ቡድን ይምረጡ፣ እና እያንዳንዱን የእጅ ምልክት 3 ጊዜ ያድርጉ። Android 13 ወይም ከዚያ በኋላ ያስፈልገዋል።</string>
     <string name="new_features_0_8_0_taps_heading">ሶስቴ መታ ያድርጉ እና አራቴ መታ ያድርጉ</string>
     <string name="new_features_0_8_0_taps">በማያ ገጹ ላይ በየትኛውም ቦታ በአንድ ጣት መታ ማድረግ። ወደ ቅንብሮች፣ የእጅ ምልክቶች፣ 1 ጣት ይሂዱ። በነባሪነት ምንም ትዕዛዝ የላቸውም፣ እና Android 13 ወይም ከዚያ በኋላ ያስፈልጋቸዋል።</string>
     <string name="new_features_0_8_0_hold_touch_heading">ትኩረት በተደረገበት ንጥል ላይ ንክኪን ይያዙ</string>
@@ -14,15 +14,15 @@
     <string name="new_features_0_8_0_blackberry_heading">የBlackBerry ሁነታ</string>
     <string name="new_features_0_8_0_blackberry">ከBlackBerry 10 Screen Reader ጋር የሚመሳሰሉ የእጅ ምልክቶች፣ ቁልፎች እና ድምፆች። ወደ ቅንብሮች፣ የቅንብር መገለጫዎች፣ የBlackBerry ሁነታ ይሂዱ፣ ወይም የBlackBerry ሁነታን ያብሩ ወይም ያጥፉ የሚለውን ትዕዛዝ ይጠቀሙ።</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">የቁልፍ ሰሌዳ ልምምድ</string>
-    <string name="new_features_0_8_0_keyboard_practice">SandFly የሚጫኑትን እያንዳንዱን ቁልፍ እና የሚያሄደውን ትዕዛዝ ሳያሄደው ይናገራል። ወደ ቅንብሮች፣ እገዛ እና ግብረመልስ፣ የቁልፍ ሰሌዳ ልምምድ ይሂዱ፣ ወይም በVoiceOver ቁልፍ ካርታ ውስጥ የSandFly ቁልፍ + K ይጫኑ። ለማቆም ቁልፎቹን እንደገና፣ Back ወይም Escape ይጫኑ።</string>
+    <string name="new_features_0_8_0_keyboard_practice">Karsa የሚጫኑትን እያንዳንዱን ቁልፍ እና የሚያሄደውን ትዕዛዝ ሳያሄደው ይናገራል። ወደ ቅንብሮች፣ እገዛ እና ግብረመልስ፣ የቁልፍ ሰሌዳ ልምምድ ይሂዱ፣ ወይም በVoiceOver ቁልፍ ካርታ ውስጥ የKarsa ቁልፍ + K ይጫኑ። ለማቆም ቁልፎቹን እንደገና፣ Back ወይም Escape ይጫኑ።</string>
     <string name="new_features_0_8_0_suggestions_heading">ራስ-ሰር ማስተካከያ እና የቃል ጥቆማዎች</string>
-    <string name="new_features_0_8_0_suggestions">SandFly ቁልፍ ሰሌዳ የተሳሳቱ ቃላትን ማስተካከል እና ለሚተይቡት ቃል ጥቆማዎችን መዘርዘር ይችላል። ላይ ቀስት እና ታች ቀስት በጥቆማዎቹ መካከል ይንቀሳቀሳሉ፣ Enter ደግሞ አንዱን ይተይባል። ወደ ቅንብሮች፣ መተየብ፣ አካላዊ የቁልፍ ሰሌዳ ይሂዱ። ሁለቱም በነባሪነት ጠፍተዋል።</string>
+    <string name="new_features_0_8_0_suggestions">Karsa ቁልፍ ሰሌዳ የተሳሳቱ ቃላትን ማስተካከል እና ለሚተይቡት ቃል ጥቆማዎችን መዘርዘር ይችላል። ላይ ቀስት እና ታች ቀስት በጥቆማዎቹ መካከል ይንቀሳቀሳሉ፣ Enter ደግሞ አንዱን ይተይባል። ወደ ቅንብሮች፣ መተየብ፣ አካላዊ የቁልፍ ሰሌዳ ይሂዱ። ሁለቱም በነባሪነት ጠፍተዋል።</string>
     <string name="new_features_0_8_0_password_heading">የይለፍ ቃል ቁምፊዎችን ተናገር</string>
-    <string name="new_features_0_8_0_password">በSandFly ቁልፍ ሰሌዳ፣ SandFly በይለፍ ቃል መስክ ውስጥ የተተየቡትን ቁምፊዎች ይናገራል። ወደ ቅንብሮች፣ መተየብ፣ አካላዊ የቁልፍ ሰሌዳ፣ የይለፍ ቃል ቁምፊዎችን ተናገር ይሂዱ። በቅንብሮች፣ ትዕዛዞች፣ የጽሑፍ አርትዖት ውስጥ ያለው «የይለፍ ቃል መስኩን ፊደል በፊደል ተናገር» መስኩን ፊደል በፊደል ይናገራል።</string>
+    <string name="new_features_0_8_0_password">በKarsa ቁልፍ ሰሌዳ፣ Karsa በይለፍ ቃል መስክ ውስጥ የተተየቡትን ቁምፊዎች ይናገራል። ወደ ቅንብሮች፣ መተየብ፣ አካላዊ የቁልፍ ሰሌዳ፣ የይለፍ ቃል ቁምፊዎችን ተናገር ይሂዱ። በቅንብሮች፣ ትዕዛዞች፣ የጽሑፍ አርትዖት ውስጥ ያለው «የይለፍ ቃል መስኩን ፊደል በፊደል ተናገር» መስኩን ፊደል በፊደል ይናገራል።</string>
     <string name="new_features_0_8_0_send_key_heading">የመላኪያ ቁልፍ</string>
     <string name="new_features_0_8_0_send_key">የቁልፍ ሰሌዳ ባለው ስልክ ላይ የመላኪያ ቁልፉ በመልዕክት መላላኪያ መተግበሪያዎች ውስጥ ያለውን ላክ አዝራር ይጫናል።</string>
     <string name="new_features_0_8_0_browse_mode_heading">ፈጣን ፍለጋ እና የአሰሳ ሁነታ</string>
-    <string name="new_features_0_8_0_browse_mode">በአሰሳ ሁነታ ውስጥ የፈጣን ፍለጋ ቁልፍ ከፊደል ጋር በዚያ ፊደል ወደሚጀምረው ቀጣዩ ንጥል ይሄዳል። ወደ ቅንብሮች፣ የቁልፍ ሰሌዳ አቋራጮች፣ ፈጣን ፍለጋ ይሂዱ። «የቁልፍ ሰሌዳ ስልክ ነጠላ ቁልፍ ካርታ» የአሰሳ ሁነታ አለው፦ የSandFly ቁልፍን ሁለቴ ይጫኑ።</string>
+    <string name="new_features_0_8_0_browse_mode">በአሰሳ ሁነታ ውስጥ የፈጣን ፍለጋ ቁልፍ ከፊደል ጋር በዚያ ፊደል ወደሚጀምረው ቀጣዩ ንጥል ይሄዳል። ወደ ቅንብሮች፣ የቁልፍ ሰሌዳ አቋራጮች፣ ፈጣን ፍለጋ ይሂዱ። «የቁልፍ ሰሌዳ ስልክ ነጠላ ቁልፍ ካርታ» የአሰሳ ሁነታ አለው፦ የKarsa ቁልፍን ሁለቴ ይጫኑ።</string>
     <string name="new_features_0_8_0_braille_heading">ብሬይል</string>
     <string name="new_features_0_8_0_braille">አዲስ የብሬይል ሰንጠረዦች፦ ኢንዶኔዥያኛ እና ዩኒኮድ ብሬይል። ወደ ቅንብሮች፣ ብሬይል፣ የብሬይል ቁልፍ ሰሌዳ፣ ቋንቋዎች፣ ቋንቋ ያክሉ ይሂዱ። «ከመላክ በኋላ የቁልፍ ሰሌዳውን ክፍት አቆይ» እና «ወደ ቀዳሚው የቁልፍ ሰሌዳ ተመለስ» በቅንብሮች፣ ብሬይል፣ የብሬይል ቁልፍ ሰሌዳ ውስጥ ናቸው።</string>
     <string name="new_features_0_8_0_voice_editing_heading">የድምፅ አርትዖት ጀምር</string>
@@ -38,7 +38,7 @@
     <string name="new_features_0_8_0_tiles_heading">የመተግበሪያ ንጣፎች እና የስርዓት ንጣፎች</string>
     <string name="new_features_0_8_0_tiles">የፈጣን ቅንብሮች ንጣፎችን የሚያገብሩ የትዕዛዝ ምድቦች። ወደ ቅንብሮች፣ ትዕዛዞች ይሂዱ።</string>
     <string name="new_features_0_8_0_search_commands_heading">ትዕዛዞችን ፈልግ</string>
-    <string name="new_features_0_8_0_search_commands">በቅንብሮች፣ ትዕዛዞች አናት ላይ ያለው የፍለጋ መስክ ከሚተይቧቸው ቃላት ጋር የሚዛመዱትን ትዕዛዞች ይዘረዝራል። የእያንዳንዱ ትዕዛዝ ማያ ገጽ «የእጅ ምልክት ያድርጉ»፣ «ትዕዛዝ አሂድ» እና «ወደ SandFly ምናሌ አክል» አለው።</string>
+    <string name="new_features_0_8_0_search_commands">በቅንብሮች፣ ትዕዛዞች አናት ላይ ያለው የፍለጋ መስክ ከሚተይቧቸው ቃላት ጋር የሚዛመዱትን ትዕዛዞች ይዘረዝራል። የእያንዳንዱ ትዕዛዝ ማያ ገጽ «የእጅ ምልክት ያድርጉ»፣ «ትዕዛዝ አሂድ» እና «ወደ Karsa ምናሌ አክል» አለው።</string>
     <string name="new_features_0_8_0_help_heading">እገዛ</string>
     <string name="new_features_0_8_0_help">በቅንብሮች ማያ ገጾች የመተግበሪያ አሞሌ ውስጥ ያለው እገዛ ስለ ማያ ገጹ የሚገልጸውን የተጠቃሚ መመሪያ ክፍል ይከፍታል።</string>
     <string name="new_features_0_8_0_script_code_heading">የስክሪፕት ኮድ</string>

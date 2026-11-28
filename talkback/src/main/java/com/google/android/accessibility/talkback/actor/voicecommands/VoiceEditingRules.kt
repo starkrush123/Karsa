@@ -84,7 +84,7 @@ object VoiceEditingRules {
   }
 
   /**
-   * Whether recording waits longer for SandFly's speech: while it speaks, up to [maxMs], and for up
+   * Whether recording waits longer for Karsa's speech: while it speaks, up to [maxMs], and for up
    * to [graceMs] for speech to start when none has. [elapsed] counts from the start of the wait.
    */
   @JvmStatic

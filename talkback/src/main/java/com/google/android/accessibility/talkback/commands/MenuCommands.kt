@@ -25,13 +25,13 @@ import com.google.android.accessibility.talkback.keyboard.TalkBackPhysicalKeyboa
 
 /**
  * The commands that have their own item in a menu, built by TalkbackMenuProcessor, in the default
- * order of the SandFly menu. Such an item can show a current state, hold a submenu or depend on the
+ * order of the Karsa menu. Such an item can show a current state, hold a submenu or depend on the
  * focused item. Every other command gets a plain item that runs it.
  */
 object MenuCommands {
   /**
-   * One command with a menu item of its own. [key] names it in the saved order of the SandFly menu.
-   * [showKey] is the switch that held whether it was in the SandFly menu, 0 when there is none.
+   * One command with a menu item of its own. [key] names it in the saved order of the Karsa menu.
+   * [showKey] is the switch that held whether it was in the Karsa menu, 0 when there is none.
    * [ids] are the IDs of the menu items that perform it.
    */
   class Row(
@@ -47,10 +47,10 @@ object MenuCommands {
 
   @Volatile private var cached: List<Row>? = null
 
-  /** Returns every row, in the default order of the SandFly menu. */
+  /** Returns every row, in the default order of the Karsa menu. */
   @JvmStatic fun rows(context: Context): List<Row> = cached ?: build(context).also { cached = it }
 
-  /** Returns the keys of the rows, in the default order of the SandFly menu. */
+  /** Returns the keys of the rows, in the default order of the Karsa menu. */
   @JvmStatic fun defaultOrderKeys(context: Context): List<String> = rows(context).map { it.key }
 
   /** Returns whether only a menu item performs the command saved as [value]. */
@@ -301,8 +301,8 @@ object MenuCommands {
     command(
       R.string.pref_show_context_menu_turn_off_setting_key,
       R.bool.pref_show_context_menu_turn_off_default,
-      R.string.shortcut_value_turn_off_sandfly,
-      R.id.turn_off_sandfly,
+      R.string.shortcut_value_turn_off_karsa,
+      R.id.turn_off_karsa,
     )
     keyboard(
       R.string.pref_show_context_menu_show_keyboard_shortcuts_setting_key,

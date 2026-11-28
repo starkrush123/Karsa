@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Zeilenende lesen</string>
     <string name="keycombo_menu_review_click">Am Lesecursor klicken</string>
     <string name="keycombo_menu_review_long_click">Am Lesecursor lange klicken</string>
-    <string name="keycombo_menu_review_move_to_focus">Lesecursor zum SandFly-Fokus bewegen</string>
-    <string name="keycombo_menu_focus_review_cursor">SandFly-Fokus zum Lesecursor bewegen</string>
+    <string name="keycombo_menu_review_move_to_focus">Lesecursor zum Karsa-Fokus bewegen</string>
+    <string name="keycombo_menu_focus_review_cursor">Karsa-Fokus zum Lesecursor bewegen</string>
     <string name="keycombo_menu_review_cursor_on">Lesecursor einschalten</string>
     <string name="keycombo_menu_review_cursor_off">Lesecursor ausschalten</string>
     <string name="keycombo_menu_recognize_screen_text">Text auf dem Bildschirm erkennen</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">Kein nächstes Objekt</string>
     <string name="object_navigation_no_previous">Kein vorheriges Objekt</string>
     <string name="no_focusable_item">Kein fokussierbares Element</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">Tasten ohne SandFly-Taste an diese App weitergeben</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Tasten ohne Karsa-Taste an diese App weitergeben</string>
     <string name="pass_keys_to_app_on">Tasten werden an %1$s weitergegeben</string>
     <string name="pass_keys_to_app_off">Tasten werden nicht an %1$s weitergegeben</string>
     <plurals name="object_navigation_group">
         <item quantity="one">Gruppe, %d Element</item>
         <item quantity="other">Gruppe, %d Elemente</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">SandFly-Tastatureingabe ein- oder ausschalten</string>
-    <string name="keyboard_input_off">SandFly-Tastatureingabe aus</string>
-    <string name="keyboard_input_on">SandFly-Tastatureingabe ein</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Karsa-Tastatureingabe ein- oder ausschalten</string>
+    <string name="keyboard_input_off">Karsa-Tastatureingabe aus</string>
+    <string name="keyboard_input_on">Karsa-Tastatureingabe ein</string>
 </resources>

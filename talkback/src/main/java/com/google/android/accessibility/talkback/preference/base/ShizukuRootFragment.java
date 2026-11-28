@@ -18,7 +18,7 @@ package com.google.android.accessibility.talkback.preference.base;
 
 import com.google.android.accessibility.talkback.R;
 
-/** Shizuku and root: how SandFly runs the commands that Android gives only to adb. */
+/** Shizuku and root: how Karsa runs the commands that Android gives only to adb. */
 public class ShizukuRootFragment extends AdvancedSettingFragment {
   public ShizukuRootFragment() {
     super(R.xml.shizuku_root_preferences, R.string.title_pref_shizuku_root_screen);

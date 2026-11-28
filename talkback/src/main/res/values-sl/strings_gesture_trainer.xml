@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Dotaknite se <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g>. Prste položite skupaj in jih skupaj dvignite, hitro, brez drsenja.</string>
     <string name="gesture_trainer_how_taps_quick">Dotiki naj bodo hitri in na istem mestu: naslednji dotik mora priti v <xliff:g id="gap">%1$d</xliff:g> ms po prejšnjem.</string>
     <string name="gesture_trainer_how_hold">Hkrati se dotaknite zaslona <xliff:g id="fingers">%1$s</xliff:g> in brez drsenja mirujte vsaj <xliff:g id="hold">%2$d</xliff:g> ms.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Če ni dodeljen noben drug ukaz, ta poteza izklopi SandFly. V vadnici ne zažene ničesar.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Če ni dodeljen noben drug ukaz, ta poteza izklopi Karsa. V vadnici ne zažene ničesar.</string>
     <string name="gesture_trainer_how_taps_hold">Dotaknite se <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g> in ob zadnjem dotiku pustite prste na zaslonu, pri miru, vsaj <xliff:g id="hold">%3$d</xliff:g> ms.</string>
     <string name="gesture_trainer_how_three_finger_hand">Uporabite palec, kazalec in sredinec.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Kazalec in sredinec položite drug ob drugega, palec in prstanec pa nekaj centimetrov stran, vsakega na eno stran. Nato vse štiri konice prstov združite v eno točko.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Stresanja so šibka. Višja vrednost nastavitve <xliff:g id="setting">%1$s</xliff:g> zazna šibkejša stresanja, lahko pa tudi nošenje telefona zazna kot stresanje.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Drugo vlečenje se začne pozno. Daljša vrednost nastavitve <xliff:g id="setting">%1$s</xliff:g> dovoli poznejše drugo vlečenje, posamezno vlečenje pa nato dlje čaka, preden se zažene.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> je vklopljeno.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> je izklopljeno: vlečenja z 2 prstoma pomikajo vsebino aplikacije in tudi drgnjenje večinoma pomika vsebino. Ko je nastavitev vklopljena, vlečenja z 2 prstoma namesto pomikanja zaženejo ukaze SandFly.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> je izklopljeno: vlečenja z 2 prstoma pomikajo vsebino aplikacije in tudi drgnjenje večinoma pomika vsebino. Ko je nastavitev vklopljena, vlečenja z 2 prstoma namesto pomikanja zaženejo ukaze Karsa.</string>
     <string name="gesture_trainer_measure_first_stroke">prvo vlečenje <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">drugo vlečenje <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">cela poteza <xliff:g id="ms">%1$d</xliff:g> ms</string>

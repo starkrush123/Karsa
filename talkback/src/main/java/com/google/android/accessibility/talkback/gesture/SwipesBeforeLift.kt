@@ -27,7 +27,7 @@ import com.google.android.accessibility.utils.SharedPreferencesUtils
  * Recognize swipes before lifting: a one-finger swipe runs once it has moved the gesture confirm
  * distance, with the finger still down. Back-and-forth and angle gestures and three-part swipes
  * start the same way, so they are off and hidden while it is on, and so are the two-stroke swipes
- * with a back-and-forth or angle stroke and the two-finger angle gestures. Only SandFly's own
+ * with a back-and-forth or angle stroke and the two-finger angle gestures. Only Karsa's own
  * gesture detection does this.
  *
  * With it off, a swipe still runs before the lift while no back-and-forth or angle gesture that
@@ -85,7 +85,7 @@ object SwipesBeforeLift {
    * Returns whether the Gestures screen category with [key] is hidden while swipes run before the
    * finger lifts is [swipesBeforeLift]. The two-stroke swipe categories are also hidden while Time
    * between two-stroke swipes is Off, and the two-finger angle gestures while two-finger swipes
-   * scroll in the app, as SandFly recognizes them only while it handles two-finger swipes.
+   * scroll in the app, as Karsa recognizes them only while it handles two-finger swipes.
    */
   @JvmStatic
   fun hidesCategory(context: Context, key: String?, swipesBeforeLift: Boolean): Boolean {

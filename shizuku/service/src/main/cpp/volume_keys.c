@@ -90,7 +90,7 @@ JNIEXPORT jboolean JNICALL JNI_NAME(createOutput)(JNIEnv *env, jobject self, jin
     (void)self;
     const struct uinput_setup setup = {
         .id = {.bustype = BUS_USB, .vendor = 0x18d2, .product = 0x7d7e, .version = 1},
-        .name = "SandFly Volume Keys",
+        .name = "Karsa Volume Keys",
     };
     return ioctl(fd, UI_SET_EVBIT, EV_KEY) == 0 &&
            ioctl(fd, UI_SET_KEYBIT, KEY_VOLUMEUP) == 0 &&

@@ -20,7 +20,7 @@ import android.os.Bundle
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
 
-/** Settings > Notifications: how SandFly reads notifications, and SandFly's notification list. */
+/** Settings > Notifications: how Karsa reads notifications, and Karsa's notification list. */
 class NotificationsFragment : TalkbackBaseFragment(R.xml.notification_preferences) {
   override fun getTitle(): CharSequence = getString(R.string.notification_category_title)
 

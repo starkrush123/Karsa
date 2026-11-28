@@ -105,7 +105,7 @@ class DeviceStateReader(private val context: Context) {
         it.type == AudioDeviceInfo.TYPE_USB_HEADSET
     } == true
 
-  /** The Bluetooth audio devices connected, by address, when SandFly may see them. */
+  /** The Bluetooth audio devices connected, by address, when Karsa may see them. */
   @SuppressLint("MissingPermission")
   private fun bluetoothDevices(): Set<String> {
     if (!canUseBluetooth(context)) return emptySet()
@@ -149,13 +149,13 @@ class DeviceStateReader(private val context: Context) {
         AudioDeviceInfo.TYPE_BLE_SPEAKER,
       )
 
-    /** Whether SandFly may list Bluetooth devices, which needs a permission on Android 12. */
+    /** Whether Karsa may list Bluetooth devices, which needs a permission on Android 12. */
     fun canUseBluetooth(context: Context): Boolean =
       Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
         context.checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) ==
           PackageManager.PERMISSION_GRANTED
 
-    /** Whether SandFly may read the Wi-Fi network's name, which needs location access. */
+    /** Whether Karsa may read the Wi-Fi network's name, which needs location access. */
     fun canReadWifiName(context: Context): Boolean =
       context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) ==
         PackageManager.PERMISSION_GRANTED

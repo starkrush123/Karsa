@@ -26,7 +26,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.w3c.dom.Element
 
-/** Reads commands with the English patterns of strings_voice_commands_sandfly.xml. */
+/** Reads commands with the English patterns of strings_voice_commands_karsa.xml. */
 class VoiceGrammarTest {
 
   private val commands =
@@ -380,7 +380,7 @@ class VoiceGrammarTest {
 
     private val englishArrays: Map<String, List<String>> by lazy {
       val file =
-        listOf("src/main/res/values/strings_voice_commands_sandfly.xml", "talkback/src/main/res/values/strings_voice_commands_sandfly.xml")
+        listOf("src/main/res/values/strings_voice_commands_karsa.xml", "talkback/src/main/res/values/strings_voice_commands_karsa.xml")
           .map(::File)
           .first { it.exists() }
       val document = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(file)

@@ -37,7 +37,7 @@
     <string name="notification_private_format_message">Dit à la place du contenu d\'une notification privée. Espaces réservés : {app}, {category} et {time}.</string>
     <string name="notification_category_voice">Voix</string>
     <string name="notification_voice_title">Voix</string>
-    <string name="notification_voice_sandfly">La voix de SandFly</string>
+    <string name="notification_voice_karsa">La voix de Karsa</string>
     <string name="notification_detect_language_title">Détecter la langue</string>
     <string name="notification_detect_language_summary">Lire chaque notification dans sa langue. Nécessite Changer de langue automatiquement dans les paramètres Synthèse vocale.</string>
     <string name="notification_sound_before_title">Son avant les notifications</string>
@@ -117,7 +117,7 @@
     <string name="notification_summary_newest_first_title">Le plus récent en premier</string>
     <string name="notification_summary_name_title">Votre nom</string>
     <string name="notification_summary_gap_title">Pause entre les notifications</string>
-    <string name="notification_summary_needs_sandfly">Activez SandFly pour lire les notifications</string>
+    <string name="notification_summary_needs_karsa">Activez Karsa pour lire les notifications</string>
     <string name="notification_summary_no_access">L\'accès aux notifications est désactivé</string>
     <string name="notification_summary_morning">Bonjour.</string>
     <string name="notification_summary_afternoon">Bon après-midi.</string>
@@ -199,7 +199,7 @@
     <string name="notification_outcome_busy">Non lue : une autre notification a été lue</string>
     <string name="notification_outcome_call">Annoncée comme un appel</string>
     <string name="notification_outcome_waiting">En attente de lecture</string>
-    <string name="notification_outcome_sandfly_voice">Lue avec la voix de SandFly : échec du profil vocal</string>
+    <string name="notification_outcome_karsa_voice">Lue avec la voix de Karsa : échec du profil vocal</string>
     <string name="notification_outcome_silenced">Non lue : parole coupée</string>
     <string name="notification_outcome_cancelled">Non lue : arrêtée avant le début</string>
     <string name="notification_outcome_too_many">Non lue : trop de notifications en attente</string>
@@ -251,7 +251,7 @@
     <string name="notification_time_end">Jusqu\'à</string>
     <string name="notification_time_days">Jours</string>
     <string name="notification_time_range"><xliff:g id="start" example="22:00">%1$s</xliff:g> à <xliff:g id="end" example="07:00">%2$s</xliff:g></string>
-    <string name="notification_permission_needed">SandFly a besoin de cette autorisation pour cette condition</string>
+    <string name="notification_permission_needed">Karsa a besoin de cette autorisation pour cette condition</string>
     <string name="notification_cond_bluetooth"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g> est connecté</string>
     <string name="notification_cond_bluetooth_not"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g> n\'est pas connecté</string>
     <string name="notification_cond_bluetooth_any">Un périphérique audio Bluetooth est connecté</string>
@@ -296,13 +296,13 @@
     <string name="notification_action_always_read">lire même pendant les heures calmes et aux autres moments où les notifications ne sont normalement pas lues</string>
     <string name="notification_action_voice">lire avec un profil vocal</string>
     <string name="notification_action_voice_value">lire avec <xliff:g id="profile" example="DECtalk">%1$s</xliff:g></string>
-    <string name="notification_action_voice_sandfly">lire avec la voix de SandFly</string>
+    <string name="notification_action_voice_karsa">lire avec la voix de Karsa</string>
     <string name="notification_voice_removed">Profil vocal supprimé</string>
     <string name="notification_action_format_value">utiliser le format de lecture <xliff:g id="format" example="{app}: {title}">%1$s</xliff:g></string>
     <string name="notification_action_max_words_value">lire jusqu\'à <xliff:g id="words" example="10 words">%1$s</xliff:g></string>
     <string name="notification_off">Désactivé</string>
     <string name="notification_on">Activé</string>
-    <string name="notification_never_again">Jusqu\'au redémarrage de SandFly</string>
+    <string name="notification_never_again">Jusqu\'au redémarrage de Karsa</string>
     <string name="notification_percent"><xliff:g id="percent" example="100">%1$d</xliff:g>%%</string>
     <string name="notification_speech_tile_label">Lecture des notifications</string>
     <string name="notification_speech_now_on">Lecture des notifications activée</string>
@@ -313,8 +313,8 @@
     <string name="shortcut_read_last_notification">Relire la dernière notification</string>
     <string name="shortcut_stop_notification">Arrêter la lecture de la notification</string>
     <string name="notification_test_posting">Une notification de test arrive dans 5 secondes</string>
-    <string name="notification_test_not_allowed">Autorisez d’abord SandFly à afficher les notifications</string>
-    <string name="notification_test_content_title">Test SandFly</string>
+    <string name="notification_test_not_allowed">Autorisez d’abord Karsa à afficher les notifications</string>
+    <string name="notification_test_content_title">Test Karsa</string>
     <string name="notification_test_content_text">Ceci est une notification de test, lue selon vos paramètres de notifications. 123456</string>
     <string name="notification_automation_on">Activer la lecture des notifications</string>
     <string name="notification_automation_off">Désactiver la lecture des notifications</string>
@@ -406,5 +406,5 @@
         <item quantity="one"><xliff:g id="percent" example="1">%d</xliff:g> pour cent</item>
         <item quantity="other"><xliff:g id="percent" example="76">%d</xliff:g> pour cent</item>
     </plurals>
-    <string name="notification_over_other_voice_title">Lire par-dessus la voix de SandFly avec une autre voix</string>
+    <string name="notification_over_other_voice_title">Lire par-dessus la voix de Karsa avec une autre voix</string>
 </resources>

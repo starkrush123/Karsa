@@ -26,9 +26,9 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * How SandFly's last processes ended, as Android recorded it, for problem reports: a process that
+ * How Karsa's last processes ended, as Android recorded it, for problem reports: a process that
  * the phone stops, such as when a phone maker's power or security manager kills it, leaves nothing
- * in SandFly's own log.
+ * in Karsa's own log.
  */
 object ExitReasons {
   private const val MAX_EXITS = 10

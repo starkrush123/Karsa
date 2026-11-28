@@ -6,17 +6,17 @@
     <string name="item_file_keymaps">Assignacions de tecles</string>
     <string name="item_file_exported">Exportat</string>
     <string name="item_file_export_failed">No s\'ha pogut exportar</string>
-    <string name="item_file_not_read">Aquest fitxer no és un fitxer d\'elements de SandFly o no s\'ha pogut llegir</string>
+    <string name="item_file_not_read">Aquest fitxer no és un fitxer d\'elements de Karsa o no s\'ha pogut llegir</string>
     <string name="item_file_settings_file">Aquest és un fitxer de configuració. Importa\'l amb Còpia de seguretat i restauració &gt; Importa la configuració</string>
-    <string name="item_file_newer">Aquest fitxer és d\'una versió més recent de SandFly</string>
+    <string name="item_file_newer">Aquest fitxer és d\'una versió més recent de Karsa</string>
     <string name="item_file_nothing_imported">No s\'ha importat res</string>
     <string name="item_file_imported">Importat: <xliff:g id="items" example="2 macros, 1 gesture profile">%1$s</xliff:g></string>
     <string name="item_file_left_out">Omès:</string>
     <string name="item_file_problem_not_read"><xliff:g id="kind" example="Macros">%1$s</xliff:g>, element <xliff:g id="number" example="3">%2$d</xliff:g>: no s\'ha pogut llegir</string>
     <string name="item_file_problem_command"><xliff:g id="item" example="Open mail">%1$s</xliff:g>: ordre desconeguda <xliff:g id="command" example="READ_ALL">%2$s</xliff:g></string>
     <string name="item_file_problem_gesture"><xliff:g id="item" example="Reading">%1$s</xliff:g>: gest desconegut <xliff:g id="gesture" example="pref_shortcut_spin">%2$s</xliff:g></string>
-    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: tecles no reconegudes: <xliff:g id="keys" example="SandFly+Foo">%2$s</xliff:g></string>
-    <string name="item_file_problem_keys_taken"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: tecles ja en ús: <xliff:g id="keys" example="SandFly+H">%2$s</xliff:g></string>
+    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: tecles no reconegudes: <xliff:g id="keys" example="Karsa+Foo">%2$s</xliff:g></string>
+    <string name="item_file_problem_keys_taken"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: tecles ja en ús: <xliff:g id="keys" example="Karsa+H">%2$s</xliff:g></string>
     <string name="item_file_problem_setting"><xliff:g id="item" example="Reading">%1$s</xliff:g>: la configuració <xliff:g id="key" example="pref_vibration">%2$s</xliff:g> és desconeguda, no pot ser en un perfil o té un valor del tipus incorrecte</string>
     <string name="item_file_problem_regex"><xliff:g id="dictionary" example="Speech dictionary">%1$s</xliff:g>: expressió regular rebutjada: <xliff:g id="expression" example="(a+)+">%2$s</xliff:g></string>
     <string name="item_file_problem_limit"><xliff:g id="kind" example="Symbol dictionary">%1$s</xliff:g>: com a màxim <xliff:g id="number" example="500">%2$d</xliff:g> elements</string>

@@ -26,16 +26,16 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils
 import java.io.File
 
 /**
- * Changes the package Android records as having installed SandFly. Some apps, such as some banking
+ * Changes the package Android records as having installed Karsa. Some apps, such as some banking
  * apps, turn off accessibility services that Android records as installed from anywhere but Google
- * Play, which stops a blind user who installed SandFly from a release using it. At the user's
- * choice, and only for SandFly itself, this records Google Play as the installer so those apps keep
+ * Play, which stops a blind user who installed Karsa from a release using it. At the user's
+ * choice, and only for Karsa itself, this records Google Play as the installer so those apps keep
  * working.
  *
  * Android only lets the installer be recorded when an app is installed, and only by the shell or
- * the system, so SandFly reinstalls its own APK through Shizuku, naming Google Play. The app is the
+ * the system, so Karsa reinstalls its own APK through Shizuku, naming Google Play. The app is the
  * same one the user installed; only what apps are told about where it came from changes. Reinstall-
- * ing restarts SandFly, so speech stops for a moment. The in-app updater does the same install
+ * ing restarts Karsa, so speech stops for a moment. The in-app updater does the same install
  * through Shizuku while this is on, so an update keeps the recorded installer.
  */
 object PlayInstaller {
@@ -45,13 +45,13 @@ object PlayInstaller {
   /** The real installer, kept so that turning the setting off puts it back. */
   private const val PREF_REAL_INSTALLER = "real_installer"
 
-  /** Whether the user wants Google Play recorded, kept so SandFly can restore it after a reset. */
+  /** Whether the user wants Google Play recorded, kept so Karsa can restore it after a reset. */
   private const val PREF_WANTED = "play_installer_wanted"
 
-  /** Whether SandFly has tried to restore the installer this run, so it does so at most once. */
+  /** Whether Karsa has tried to restore the installer this run, so it does so at most once. */
   @Volatile private var reapplied = false
 
-  /** Whether Android records Google Play as SandFly's installer now. */
+  /** Whether Android records Google Play as Karsa's installer now. */
   fun isPlay(context: Context): Boolean = installer(context) == PLAY
 
   /** Whether the user has turned the setting on, whatever the installer reads now. */
@@ -72,14 +72,14 @@ object PlayInstaller {
 
   /** The adb command that a user without Shizuku can run themselves to do the same thing. */
   fun command(context: Context, play: Boolean): String =
-    if (play) "adb install -r -i $PLAY sandfly.apk" else "adb install -r sandfly.apk"
+    if (play) "adb install -r -i $PLAY karsa.apk" else "adb install -r karsa.apk"
 
   /**
-   * Reinstalls SandFly through Shizuku so that Android records Google Play as the installer, or
+   * Reinstalls Karsa through Shizuku so that Android records Google Play as the installer, or
    * the real one again. [onDone] gets whether it worked, and false at once without Shizuku. The
    * real installer is kept the first time, so that turning the setting off restores it.
    *
-   * SandFly restarts during the reinstall, so [onDone] may not run; the setting reads the result
+   * Karsa restarts during the reinstall, so [onDone] may not run; the setting reads the result
    * the next time it is shown.
    */
   fun set(context: Context, play: Boolean, onDone: Consumer<Boolean>) {
@@ -88,7 +88,7 @@ object PlayInstaller {
     if (play && !isPlay(appContext)) {
       prefs.edit { putString(PREF_REAL_INSTALLER, installer(appContext).orEmpty()) }
     }
-    // Kept before the reinstall, which restarts SandFly, so the choice survives and can be
+    // Kept before the reinstall, which restarts Karsa, so the choice survives and can be
     // restored after an update or a reset.
     prefs.edit { putBoolean(PREF_WANTED, play) }
     install(appContext, target(appContext, play)) { worked -> onDone.accept(worked) }
@@ -97,8 +97,8 @@ object PlayInstaller {
   /**
    * Restores Google Play as the installer if the user wants it and it isn't recorded now, which
    * happens after an update that Shizuku couldn't do. Does nothing, and never prompts, unless
-   * Shizuku already allows SandFly. Runs at most once per process, since the reinstall restarts
-   * SandFly and this runs again then.
+   * Shizuku already allows Karsa. Runs at most once per process, since the reinstall restarts
+   * Karsa and this runs again then.
    */
   fun reapplyIfNeeded(context: Context) {
     val appContext = context.applicationContext
@@ -114,7 +114,7 @@ object PlayInstaller {
   /**
    * Installs a downloaded [apk] through Shizuku, recording Google Play as the installer, so that
    * an in-app update keeps the recorded installer while the setting is on. [onDone] gets whether
-   * it worked. Used only when [isEnabled] and Shizuku allows SandFly.
+   * it worked. Used only when [isEnabled] and Shizuku allows Karsa.
    */
   fun installUpdateAsPlay(context: Context, apk: File, onDone: Consumer<Boolean>) {
     val appContext = context.applicationContext
@@ -141,7 +141,7 @@ object PlayInstaller {
    */
   fun isEnabled(context: Context): Boolean = isWanted(context)
 
-  /** Reinstalls SandFly's own APKs through Shizuku, recording [installer]. */
+  /** Reinstalls Karsa's own APKs through Shizuku, recording [installer]. */
   private fun install(context: Context, installer: String, onDone: (Boolean) -> Unit) {
     val apks = apkFiles(context)
     if (apks.isEmpty()) {
@@ -158,7 +158,7 @@ object PlayInstaller {
     ShizukuShell.install(context, descriptors, apks.map { it.length() }, context.packageName, installer, onDone)
   }
 
-  /** SandFly's installed APKs: the base, and the splits if the release has any. */
+  /** Karsa's installed APKs: the base, and the splits if the release has any. */
   private fun apkFiles(context: Context): List<File> {
     val info = context.applicationInfo
     val paths = mutableListOf(info.sourceDir)
@@ -166,14 +166,14 @@ object PlayInstaller {
     return paths.filterNotNull().map { File(it) }.filter { it.exists() }
   }
 
-  /** The installer to record: Google Play, or the real one kept before, or SandFly itself. */
+  /** The installer to record: Google Play, or the real one kept before, or Karsa itself. */
   private fun target(context: Context, play: Boolean): String {
     if (play) {
       return PLAY
     }
     val real =
       SharedPreferencesUtils.getSharedPreferences(context).getString(PREF_REAL_INSTALLER, null)
-    // The install needs an installer name, so without a real one SandFly names itself, which is
+    // The install needs an installer name, so without a real one Karsa names itself, which is
     // clearly not Google Play.
     return real?.takeIf { it.isNotEmpty() } ?: context.packageName
   }

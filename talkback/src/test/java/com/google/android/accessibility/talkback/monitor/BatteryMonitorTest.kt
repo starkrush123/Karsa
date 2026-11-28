@@ -88,7 +88,7 @@ class BatteryMonitorTest {
   }
 
   @Test
-  fun batteryFullWhenSandFlyStartsIsNotSaid() {
+  fun batteryFullWhenKarsaStartsIsNotSaid() {
     battery(100, plugged = true, full = true)
     battery(100, plugged = true, full = true)
     assertEquals(0, announced.size)

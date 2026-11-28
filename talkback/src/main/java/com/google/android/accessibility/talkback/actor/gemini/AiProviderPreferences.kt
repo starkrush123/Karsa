@@ -27,7 +27,7 @@ import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 
 /**
- * The AI services in AI services settings: which one SandFly uses, and a settings screen for each,
+ * The AI services in AI services settings: which one Karsa uses, and a settings screen for each,
  * such as Gemini settings and Claude settings.
  */
 object AiProviderPreferences {

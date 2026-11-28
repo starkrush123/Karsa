@@ -187,7 +187,7 @@ public class DataFieldUtils {
       IMAGE_ENCODER.execute(
           () -> {
             byte @Nullable [] bytes = null;
-            // An OutOfMemoryError while compressing would otherwise stop SandFly.
+            // An OutOfMemoryError while compressing would otherwise stop Karsa.
             try {
               if (!toEncode.isRecycled()) {
                 bytes = encodeImageToByteArray(toEncode);

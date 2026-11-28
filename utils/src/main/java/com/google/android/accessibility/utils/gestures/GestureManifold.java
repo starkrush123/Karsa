@@ -83,7 +83,7 @@ public class GestureManifold implements GestureMatcher.StateChangeListener {
   public static final int GESTURE_EDGE_LONG_SWIPE_LEFT_FROM_RIGHT_TOP = -30;
   public static final int GESTURE_EDGE_SWIPE_LEFT_FROM_RIGHT_BOTTOM = -31;
   public static final int GESTURE_EDGE_LONG_SWIPE_LEFT_FROM_RIGHT_BOTTOM = -32;
-  // One-finger swipes whose finger rests at the end before lifting, which SandFly's own detection
+  // One-finger swipes whose finger rests at the end before lifting, which Karsa's own detection
   // reports in place of the swipe when they have an action.
   public static final int GESTURE_SWIPE_UP_AND_HOLD = -40;
   public static final int GESTURE_SWIPE_DOWN_AND_HOLD = -41;
@@ -139,7 +139,7 @@ public class GestureManifold implements GestureMatcher.StateChangeListener {
   public static final int GESTURE_CORNER_BOTTOM_RIGHT_TRIPLE_TAP_AND_HOLD = -85;
 
   // Taps with two, three or four fingers followed by a swipe with as many fingers. Recognized by
-  // SandFly's own detection only while they have an action.
+  // Karsa's own detection only while they have an action.
   public static final int GESTURE_2_FINGER_SINGLE_TAP_SWIPE_UP = -86;
   public static final int GESTURE_2_FINGER_SINGLE_TAP_SWIPE_DOWN = -87;
   public static final int GESTURE_2_FINGER_SINGLE_TAP_SWIPE_LEFT = -88;
@@ -178,7 +178,7 @@ public class GestureManifold implements GestureMatcher.StateChangeListener {
   public static final int GESTURE_4_FINGER_TRIPLE_TAP_SWIPE_RIGHT = -121;
 
   // Two fingers swiping one way and then turning at a right angle, as the one-finger angle
-  // gestures do. Recognized by SandFly's own detection while it handles two-finger swipes.
+  // gestures do. Recognized by Karsa's own detection while it handles two-finger swipes.
   public static final int GESTURE_2_FINGER_SWIPE_UP_AND_LEFT = -122;
   public static final int GESTURE_2_FINGER_SWIPE_UP_AND_RIGHT = -123;
   public static final int GESTURE_2_FINGER_SWIPE_DOWN_AND_LEFT = -124;
@@ -188,7 +188,7 @@ public class GestureManifold implements GestureMatcher.StateChangeListener {
   public static final int GESTURE_2_FINGER_SWIPE_RIGHT_AND_UP = -128;
   public static final int GESTURE_2_FINGER_SWIPE_RIGHT_AND_DOWN = -129;
 
-  // Taps with two fingers followed by a swipe with one finger. Recognized by SandFly's own
+  // Taps with two fingers followed by a swipe with one finger. Recognized by Karsa's own
   // detection only while they have an action.
   public static final int GESTURE_2_FINGER_SINGLE_TAP_1_FINGER_SWIPE_UP = -130;
   public static final int GESTURE_2_FINGER_SINGLE_TAP_1_FINGER_SWIPE_DOWN = -131;
@@ -204,7 +204,7 @@ public class GestureManifold implements GestureMatcher.StateChangeListener {
   public static final int GESTURE_2_FINGER_TRIPLE_TAP_1_FINGER_SWIPE_RIGHT = -141;
 
   // One-finger swipes in three directions in one stroke, each turning from the one before, such
-  // as right, up, then right. Recognized by SandFly's own detection only while they have an action.
+  // as right, up, then right. Recognized by Karsa's own detection only while they have an action.
   public static final int GESTURE_SWIPE_UP_AND_DOWN_AND_UP = -142;
   public static final int GESTURE_SWIPE_UP_AND_DOWN_AND_LEFT = -143;
   public static final int GESTURE_SWIPE_UP_AND_DOWN_AND_RIGHT = -144;
@@ -268,7 +268,7 @@ public class GestureManifold implements GestureMatcher.StateChangeListener {
   public static final int GESTURE_2_FINGER_DOUBLE_TAP_TOP_AND_BOTTOM = -194;
 
   // Three and four taps with one finger. Android has no one-finger gestures beyond the double tap,
-  // so SandFly's own detection adds these. Recognized only while they have an action.
+  // so Karsa's own detection adds these. Recognized only while they have an action.
   public static final int GESTURE_TRIPLE_TAP = -195;
   public static final int GESTURE_QUADRUPLE_TAP = -196;
 

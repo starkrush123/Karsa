@@ -41,7 +41,7 @@ import java.util.concurrent.Executors
 /**
  * Grants the permissions that some settings need, which Android only gives through adb, with
  * Shizuku when it is installed and running. The first time, Shizuku asks the user to allow
- * SandFly, or in the Google Play build the SandFly add-on, through which that build uses Shizuku
+ * Karsa, or in the Google Play build the Karsa add-on, through which that build uses Shizuku
  * (see [ShellAccess]). Without Shizuku, the settings keep their adb commands.
  *
  * Everything here runs on the main thread, except the grant itself.
@@ -50,7 +50,7 @@ object ShizukuGrants {
   private const val TAG = "ShizukuGrants"
   private const val CONNECT_TIMEOUT_MS = 15_000L
 
-  /** The permissions that SandFly can grant itself through Shizuku. */
+  /** The permissions that Karsa can grant itself through Shizuku. */
   enum class Grant {
     /** Lets "Fix stuck touch exploration" find and cancel the stuck touch. */
     DUMP,
@@ -85,7 +85,7 @@ object ShizukuGrants {
   }
 
   /**
-   * Whether SandFly may dump system services that show app usage, as `dumpsys activity` does:
+   * Whether Karsa may dump system services that show app usage, as `dumpsys activity` does:
    * Android checks the permission, and then that the user hasn't turned usage access off.
    */
   @Suppress("DEPRECATION") // unsafeCheckOpNoThrow needs Android 10.
@@ -147,8 +147,8 @@ object ShizukuGrants {
   fun isReady(): Boolean = ShellAccess.isReady()
 
   /**
-   * Grants [grant] through Shizuku, asking the user to allow SandFly in Shizuku first if needed.
-   * [onDone] gets whether SandFly has the permission afterwards, and false at once without
+   * Grants [grant] through Shizuku, asking the user to allow Karsa in Shizuku first if needed.
+   * [onDone] gets whether Karsa has the permission afterwards, and false at once without
    * Shizuku, or when the user told Shizuku not to ask again.
    */
   fun request(context: Context, grant: Grant, onDone: (Boolean) -> Unit) {
@@ -176,10 +176,10 @@ object ShizukuGrants {
   }
 
   /**
-   * Called when the service starts. When Shizuku is or becomes ready, SandFly asks the user to
+   * Called when the service starts. When Shizuku is or becomes ready, Karsa asks the user to
    * allow it in Shizuku, once, if Shizuku doesn't already, and then grants itself what the
    * features that are on need and it doesn't have. The system's tiles are read again for the tile
-   * commands when SandFly can read them.
+   * commands when Karsa can read them.
    */
   @JvmStatic
   fun onServiceConnected(context: Context) {
@@ -217,7 +217,7 @@ object ShizukuGrants {
   }
 
   /**
-   * The permissions that the features the user has on need and SandFly doesn't have: DUMP for
+   * The permissions that the features the user has on need and Karsa doesn't have: DUMP for
    * touch exploration fixes, and DUMP and usage access for the quick settings panel's tiles.
    */
   private fun wantedAtStart(context: Context, prefs: SharedPreferences): List<Grant> {
@@ -262,7 +262,7 @@ object ShizukuGrants {
 
   fun hasShizukuPermission(): Boolean = ShellAccess.hasPermission()
 
-  /** Calls [onResult] with whether Shizuku allows SandFly, asking the user first if needed. */
+  /** Calls [onResult] with whether Shizuku allows Karsa, asking the user first if needed. */
   fun withShizukuPermission(onResult: (Boolean) -> Unit) {
     try {
       when {

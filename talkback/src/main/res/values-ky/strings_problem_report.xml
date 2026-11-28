@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">Кайталоо кадамдары</string>
     <string name="title_pref_problem_report_email">Жооптор үчүн электрондук почта</string>
     <string name="title_pref_problem_report_device">Түзмөк маалыматын кошуу</string>
-    <string name="title_pref_problem_report_log">SandFly журналын кошуу</string>
+    <string name="title_pref_problem_report_log">Karsa журналын кошуу</string>
     <string name="summary_pref_problem_report_log">Экрандагы текстти камтышы мүмкүн</string>
     <string name="title_pref_problem_report_send">Жөнөтүү</string>
     <string name="summary_pref_problem_report_sending">Жөнөтүлүүдө</string>

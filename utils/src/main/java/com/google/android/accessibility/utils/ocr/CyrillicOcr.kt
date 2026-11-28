@@ -65,7 +65,7 @@ object CyrillicOcr {
   fun languages(model: String, latinInstalled: Boolean): String =
     if (latinInstalled && model != LATIN_MODEL) "$model+$LATIN_MODEL" else model
 
-  /** Whether [languages], as Tesseract takes them, names only models SandFly downloads. */
+  /** Whether [languages], as Tesseract takes them, names only models Karsa downloads. */
   @JvmStatic
   fun isValidLanguages(languages: String): Boolean {
     val models = languages.split('+')

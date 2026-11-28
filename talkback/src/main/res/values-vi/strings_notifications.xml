@@ -37,7 +37,7 @@
     <string name="notification_private_format_message">Nội dung được đọc thay cho nội dung của thông báo riêng tư. Biến thay thế: {app}, {category} và {time}.</string>
     <string name="notification_category_voice">Giọng nói</string>
     <string name="notification_voice_title">Giọng nói</string>
-    <string name="notification_voice_sandfly">Giọng nói của SandFly</string>
+    <string name="notification_voice_karsa">Giọng nói của Karsa</string>
     <string name="notification_detect_language_title">Phát hiện ngôn ngữ</string>
     <string name="notification_detect_language_summary">Đọc mỗi thông báo bằng ngôn ngữ của thông báo đó. Cần bật Tự động chuyển ngôn ngữ trong phần cài đặt Lời nói.</string>
     <string name="notification_sound_before_title">Âm thanh trước thông báo</string>
@@ -117,7 +117,7 @@
     <string name="notification_summary_newest_first_title">Thông báo mới nhất trước</string>
     <string name="notification_summary_name_title">Tên của bạn</string>
     <string name="notification_summary_gap_title">Khoảng dừng giữa các thông báo</string>
-    <string name="notification_summary_needs_sandfly">Bật SandFly để đọc thông báo</string>
+    <string name="notification_summary_needs_karsa">Bật Karsa để đọc thông báo</string>
     <string name="notification_summary_no_access">Quyền truy cập thông báo đang tắt</string>
     <string name="notification_summary_morning">Chào buổi sáng.</string>
     <string name="notification_summary_afternoon">Chào buổi chiều.</string>
@@ -199,7 +199,7 @@
     <string name="notification_outcome_busy">Không đọc: đang đọc thông báo khác</string>
     <string name="notification_outcome_call">Đã thông báo như cuộc gọi</string>
     <string name="notification_outcome_waiting">Đang chờ đọc</string>
-    <string name="notification_outcome_sandfly_voice">Đã đọc bằng giọng SandFly: hồ sơ giọng nói bị lỗi</string>
+    <string name="notification_outcome_karsa_voice">Đã đọc bằng giọng Karsa: hồ sơ giọng nói bị lỗi</string>
     <string name="notification_outcome_silenced">Không đọc: giọng nói bị tắt tiếng</string>
     <string name="notification_outcome_cancelled">Không đọc: đã dừng trước khi bắt đầu</string>
     <string name="notification_outcome_too_many">Không đọc: quá nhiều thông báo đang chờ</string>
@@ -251,7 +251,7 @@
     <string name="notification_time_end">Đến</string>
     <string name="notification_time_days">Ngày</string>
     <string name="notification_time_range">Từ <xliff:g id="start" example="22:00">%1$s</xliff:g> đến <xliff:g id="end" example="07:00">%2$s</xliff:g></string>
-    <string name="notification_permission_needed">SandFly cần quyền đó cho điều kiện này</string>
+    <string name="notification_permission_needed">Karsa cần quyền đó cho điều kiện này</string>
     <string name="notification_cond_bluetooth">Đã kết nối <xliff:g id="device" example="Pixel Buds">%1$s</xliff:g></string>
     <string name="notification_cond_bluetooth_not">Chưa kết nối <xliff:g id="device" example="Pixel Buds">%1$s</xliff:g></string>
     <string name="notification_cond_bluetooth_any">Đã kết nối thiết bị âm thanh Bluetooth</string>
@@ -296,13 +296,13 @@
     <string name="notification_action_always_read">đọc cả trong giờ yên lặng và những lúc không đọc thông báo</string>
     <string name="notification_action_voice">đọc bằng hồ sơ giọng nói</string>
     <string name="notification_action_voice_value">đọc bằng <xliff:g id="profile" example="DECtalk">%1$s</xliff:g></string>
-    <string name="notification_action_voice_sandfly">đọc bằng giọng nói của SandFly</string>
+    <string name="notification_action_voice_karsa">đọc bằng giọng nói của Karsa</string>
     <string name="notification_voice_removed">Hồ sơ giọng nói đã xoá</string>
     <string name="notification_action_format_value">dùng định dạng lời đọc <xliff:g id="format" example="{app}: {title}">%1$s</xliff:g></string>
     <string name="notification_action_max_words_value">đọc tối đa <xliff:g id="words" example="10 words">%1$s</xliff:g></string>
     <string name="notification_off">Tắt</string>
     <string name="notification_on">Bật</string>
-    <string name="notification_never_again">Đến khi SandFly khởi động lại</string>
+    <string name="notification_never_again">Đến khi Karsa khởi động lại</string>
     <string name="notification_percent"><xliff:g id="percent" example="100">%1$d</xliff:g>%%</string>
     <string name="notification_speech_tile_label">Đọc thông báo</string>
     <string name="notification_speech_now_on">Đã bật đọc thông báo</string>
@@ -313,8 +313,8 @@
     <string name="shortcut_read_last_notification">Đọc lại thông báo gần nhất</string>
     <string name="shortcut_stop_notification">Dừng đọc thông báo</string>
     <string name="notification_test_posting">Thông báo thử sẽ xuất hiện sau 5 giây</string>
-    <string name="notification_test_not_allowed">Trước tiên, hãy cho phép SandFly hiển thị thông báo</string>
-    <string name="notification_test_content_title">Thử nghiệm SandFly</string>
+    <string name="notification_test_not_allowed">Trước tiên, hãy cho phép Karsa hiển thị thông báo</string>
+    <string name="notification_test_content_title">Thử nghiệm Karsa</string>
     <string name="notification_test_content_text">Đây là thông báo thử, được đọc theo cài đặt thông báo của bạn. 123456</string>
     <string name="notification_automation_on">Bật đọc thông báo</string>
     <string name="notification_automation_off">Tắt đọc thông báo</string>
@@ -397,5 +397,5 @@
     <plurals name="notification_clock_battery">
         <item quantity="other"><xliff:g id="percent" example="76">%d</xliff:g> phần trăm</item>
     </plurals>
-    <string name="notification_over_other_voice_title">Đọc chồng lên lời nói của SandFly bằng giọng khác</string>
+    <string name="notification_over_other_voice_title">Đọc chồng lên lời nói của Karsa bằng giọng khác</string>
 </resources>

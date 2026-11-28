@@ -324,7 +324,7 @@ public class CursorGranularityManager {
   }
 
   /**
-   * Returns the cursor that SandFly keeps in the text of the item within {@code node} last moved
+   * Returns the cursor that Karsa keeps in the text of the item within {@code node} last moved
    * through by character, word, sentence or paragraph, or null when navigation was not locked to
    * {@code node}, nothing was moved through, or the app keeps the cursor of that text.
    */
@@ -408,7 +408,7 @@ public class CursorGranularityManager {
       return;
     }
     AccessibilityNodeInfoCompat node = navigableNodes.get(currentNodeIndex);
-    // Text SandFly moves through keeps one position for every granularity, and a focused edit
+    // Text Karsa moves through keeps one position for every granularity, and a focused edit
     // text moves by sentence from the field's cursor.
     if (GranularityTraversal.shouldHandleGranularityTraversalInTalkback(node)
         || (Role.getRole(node) == Role.ROLE_EDIT_TEXT && node.isFocused())) {

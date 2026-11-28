@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- What SandFly says when the screen turns off or on and when the phone is unlocked. Each event
+<!-- What Karsa says when the screen turns off or on and when the phone is unlocked. Each event
      has the same items. The keys and defaults match ScreenAnnouncementSettings, except the
      screen-on time, which is an older setting. The status items are separate from the status
      gesture's Status readout. -->

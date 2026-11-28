@@ -27,7 +27,7 @@ import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
 import com.google.android.accessibility.utils.Performance.EventId
 
 /**
- * Feedback for the clicks SandFly sends itself, with a double tap, the activation key or a braille
+ * Feedback for the clicks Karsa sends itself, with a double tap, the activation key or a braille
  * display.
  *
  * The click sound and vibration are given as the click is sent. A new state, such as "On", is said
@@ -71,7 +71,7 @@ class ClickFeedback(
   }
 
   /**
-   * [feedback] for an app's [event], without what was already given for a click SandFly sent.
+   * [feedback] for an app's [event], without what was already given for a click Karsa sent.
    * [type] is the compositor's event type.
    */
   fun filter(
@@ -174,20 +174,20 @@ class ClickFeedback(
 
     /**
      * Whether [stateDescription], reported by an app at [eventTime], was already said for a click
-     * SandFly sent.
+     * Karsa sent.
      */
     @JvmStatic
     fun isSaid(eventTime: Long, stateDescription: CharSequence?): Boolean =
       !TextUtils.isEmpty(stateDescription) && SENT.isSaid(eventTime, stateDescription.toString())
 
-    /** Forgets every click, such as when SandFly turns off. */
+    /** Forgets every click, such as when Karsa turns off. */
     @JvmStatic
     fun clear() = SENT.clear()
   }
 }
 
 /**
- * The clicks SandFly sent, by the [clock] time they were sent and returned, with the state said for
+ * The clicks Karsa sent, by the [clock] time they were sent and returned, with the state said for
  * each. Apps send a click's events with the time they sent them. Most send its click event while
  * carrying it out, before the click returns; web content and some apps carry it out afterwards.
  */
@@ -208,7 +208,7 @@ class SentClicks(private val clock: () -> Long) {
 
   /**
    * Whether a click event that [packageName] sent at [eventTime] is the app's report of a click
-   * SandFly sent: the first from that app since the click was sent, and within [CLICK_EVENT_MS] of
+   * Karsa sent: the first from that app since the click was sent, and within [CLICK_EVENT_MS] of
    * its return. Each click matches one event.
    */
   fun takeClickEvent(eventTime: Long, packageName: String?): Boolean {

@@ -162,7 +162,7 @@
     <string name="script_builder_speech_find">সলনি কৰিবলগীয়া পাঠ</string>
     <string name="script_builder_speech_replace_with">ইয়াৰে সলনি কৰক</string>
     <string name="script_builder_speech_text">পাঠ</string>
-    <string name="script_builder_speech_text_help">{text} হৈছে SandFlyএ ক’বলগীয়া কথা।</string>
+    <string name="script_builder_speech_text_help">{text} হৈছে Karsaএ ক’বলগীয়া কথা।</string>
     <string name="script_builder_when_app_leave">যেতিয়া এপটো বন্ধ হয়</string>
     <string name="script_builder_when_text_change">যেতিয়া পাঠ সলনি হয়</string>
     <string name="script_builder_when_content_change">যেতিয়া স্ক্ৰীন সলনি হয়</string>
@@ -182,7 +182,7 @@
     <string name="script_builder_time">সময়</string>
     <string name="script_builder_time_error">08:30 ৰ দৰে সময় দিয়ক</string>
     <string name="script_builder_command_defaults">শ্বেয়াৰ কৰোঁতে ডিফ’ল্ট</string>
-    <string name="script_builder_command_menu">SandFlyৰ মেনুত</string>
+    <string name="script_builder_command_menu">Karsaৰ মেনুত</string>
     <string name="script_builder_command_control">পঢ়াৰ নিয়ন্ত্ৰণ হিচাপে</string>
     <string name="script_builder_command_gesture">নিৰ্দেশ</string>
     <string name="script_builder_command_keys">কী</string>
@@ -219,7 +219,7 @@
         <item quantity="other">%1$d টা স্তৰলৈকে</item>
     </plurals>
     <string name="script_builder_change_speech">কথন সলনি কৰক</string>
-    <string name="script_builder_change_speech_summary">বস্তুটোৰ বাবে SandFly এ কোৱা কথা আঁতৰাওক, সলনি কৰক বা পুনৰ সজাওক</string>
+    <string name="script_builder_change_speech_summary">বস্তুটোৰ বাবে Karsa এ কোৱা কথা আঁতৰাওক, সলনি কৰক বা পুনৰ সজাওক</string>
     <string name="script_builder_edits">সম্পাদনাসমূহ</string>
     <string name="script_builder_add_edit">সম্পাদনা যোগ দিয়ক</string>
     <string name="script_builder_edit_remove">পাঠ আঁতৰাওক</string>
@@ -272,9 +272,9 @@
     <string name="script_builder_read_place">ইয়াৰ ভিতৰৰ বস্তু %1$s</string>
     <string name="script_builder_read_text_before">ইয়াৰ আগৰ পাঠ</string>
     <string name="script_builder_read_above">খালী হ’লে ওপৰৰ বস্তুটো ব্যৱহাৰ কৰক</string>
-    <string name="script_ai_build">SandFly Proৰে স্ক্ৰিপ্ট নিৰ্মাণ কৰক</string>
-    <string name="script_ai_change">SandFly Proৰে সলনি কৰক</string>
-    <string name="script_ai_review">SandFly Proৰ দ্বাৰা লিখা</string>
+    <string name="script_ai_build">Karsa Proৰে স্ক্ৰিপ্ট নিৰ্মাণ কৰক</string>
+    <string name="script_ai_change">Karsa Proৰে সলনি কৰক</string>
+    <string name="script_ai_review">Karsa Proৰ দ্বাৰা লিখা</string>
     <string name="script_ai_held">গ্ৰহণ নকৰালৈকে অনুমতি নাই: %1$s</string>
     <string name="script_ai_accept">গ্ৰহণ কৰক</string>
     <string name="script_ai_ask_changes">সলনিৰ অনুৰোধ কৰক</string>

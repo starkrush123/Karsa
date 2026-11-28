@@ -21,14 +21,14 @@
     <string name="command_replace_gesture"><xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g> தற்போது <xliff:g id="old_command" example="Read from top">%2$s</xliff:g> கட்டளையை இயக்குகிறது. அதற்குப் பதிலாக <xliff:g id="new_command" example="Describe image">%3$s</xliff:g> கட்டளைக்கு இதைப் பயன்படுத்தவா?</string>
     <string name="commands_category_activation">செயல்படுத்துதல்</string>
     <string name="commands_category_media">மீடியா மற்றும் ஒலியளவு</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">நகர்த்துதல்</string>
     <string name="commands_category_speech">பேச்சு</string>
     <string name="commands_category_tables">அட்டவணைகள்</string>
     <string name="commands_category_web">இணையம்</string>
     <string name="item_list_current">தற்போதுள்ளவை</string>
     <string name="item_list_not_in_reading_controls">வாசிப்புக் கட்டுப்பாடுகளில் இல்லாதவை</string>
-    <string name="item_list_not_in_sandfly_menu">SandFly மெனுவில் இல்லாதவை</string>
+    <string name="item_list_not_in_karsa_menu">Karsa மெனுவில் இல்லாதவை</string>
     <string name="item_list_options">விருப்பங்கள்</string>
     <string name="sounds_category_sounds">ஒலிகள்</string>
     <string name="sounds_category_vibration">அதிர்வு</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm"><xliff:g id="name" example="AI">%1$s</xliff:g> மற்றும் அதிலுள்ள அனைத்தையும் நீக்கவா?</string>
     <string name="menu_moved"><xliff:g id="place" example="AI">%1$s</xliff:g> க்கு நகர்த்தப்பட்டது</string>
     <string name="menu_reset">இயல்புநிலைக்கு மீட்டமை</string>
-    <string name="menu_reset_confirm">SandFly மெனுவை அதன் இயல்புநிலை உருப்படிகளுக்கும் வரிசைக்கும் மீட்டமைக்கவா?</string>
+    <string name="menu_reset_confirm">Karsa மெனுவை அதன் இயல்புநிலை உருப்படிகளுக்கும் வரிசைக்கும் மீட்டமைக்கவா?</string>
     <string name="menu_assign">சைகைகளும் விசைப்பலகை குறுக்குவழியும்</string>
     <string name="shortcut_app_gestures_for_app">இந்த ஆப்ஸுக்கான சைகைகள்</string>
     <string name="title_pref_shizuku_root_screen">Shizuku மற்றும் ரூட்</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">சைகையைச் செய்யவும்.</string>
     <string name="command_gesture_not_assignable"><xliff:g id="gesture" example="Pinch">%1$s</xliff:g> ஐ ஒதுக்க முடியாது</string>
     <string name="command_run">கட்டளையை இயக்கு</string>
-    <string name="command_add_to_sandfly_menu">SandFly மெனுவில் சேர்</string>
-    <string name="command_remove_from_sandfly_menu">SandFly மெனுவிலிருந்து அகற்று</string>
-    <string name="command_added_to_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> SandFly மெனுவில் சேர்க்கப்பட்டது</string>
-    <string name="command_removed_from_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> SandFly மெனுவிலிருந்து அகற்றப்பட்டது</string>
+    <string name="command_add_to_karsa_menu">Karsa மெனுவில் சேர்</string>
+    <string name="command_remove_from_karsa_menu">Karsa மெனுவிலிருந்து அகற்று</string>
+    <string name="command_added_to_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> Karsa மெனுவில் சேர்க்கப்பட்டது</string>
+    <string name="command_removed_from_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> Karsa மெனுவிலிருந்து அகற்றப்பட்டது</string>
     <string name="commands_search_hint">கட்டளைகளைத் தேடு</string>
     <plurals name="commands_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> கட்டளை</item>

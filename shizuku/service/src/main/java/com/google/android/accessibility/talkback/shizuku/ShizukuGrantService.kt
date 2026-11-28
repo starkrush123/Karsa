@@ -57,7 +57,7 @@ import kotlin.system.exitProcess
  * runs only the commands in [ShellGrant], for a package name that it checks, and in
  * [ShizukuCommand], with an argument that it checks.
  *
- * Shizuku gives it a [Context] of the package that started it, SandFly or the SandFly add-on,
+ * Shizuku gives it a [Context] of the package that started it, Karsa or the Karsa add-on,
  * from which it makes one of the shell's, for the calls to Android that have no shell command.
  * Android's own shell commands use hidden APIs in the same kind of process, so they are open to it
  * too.
@@ -201,7 +201,7 @@ class ShizukuGrantService(private val context: Context?) : IShizukuGrants.Stub()
   private var tethering: Any? = null
 
   /**
-   * A TetheringManager that calls as the shell. Android's own would name SandFly's package, which
+   * A TetheringManager that calls as the shell. Android's own would name Karsa's package, which
    * the tethering service refuses from the shell's user ID, so this one gets a context that names
    * the shell's package.
    */
@@ -545,14 +545,14 @@ class ShizukuGrantService(private val context: Context?) : IShizukuGrants.Stub()
     try {
       watcher.onClipText(text?.takeUnless { it.isBlank() })
     } catch (e: Exception) {
-      // SandFly has stopped.
+      // Karsa has stopped.
       watchClipboard(null)
     }
   }
 
   /**
    * A ClipboardManager that calls as the shell, which may read the clipboard in the background.
-   * Android's own would name SandFly's package, which the clipboard service refuses from the
+   * Android's own would name Karsa's package, which the clipboard service refuses from the
    * shell's user ID. Its listeners run on a thread of their own.
    */
   private fun shellClipboard(): ClipboardManager? {
@@ -592,7 +592,7 @@ class ShizukuGrantService(private val context: Context?) : IShizukuGrants.Stub()
     }
     // No -p (inherit from the installed package): the caller gives the complete APKs, and
     // inheriting fails a version upgrade because the inherited files are the old version's.
-    // Only for SandFly's own user: pm installs for every user by default, which would add SandFly
+    // Only for Karsa's own user: pm installs for every user by default, which would add Karsa
     // to a work profile, private space and other users.
     val user = (Binder.getCallingUid() / PER_USER_RANGE).toString()
     val create = shell(listOf("pm", "install-create", "-r", "--user", user, "-i", installer), null)
@@ -849,7 +849,7 @@ class ShizukuGrantService(private val context: Context?) : IShizukuGrants.Stub()
     const val GESTURE_SHORTCUT = 32
     const val ENABLED_SERVICES_SETTING = "enabled_accessibility_services"
     /** The volume keys shortcut as it was while a shortcut run has changed it. */
-    const val VOLUME_KEYS_BACKUP = "/data/local/tmp/sandfly-volume-keys-shortcut"
+    const val VOLUME_KEYS_BACKUP = "/data/local/tmp/karsa-volume-keys-shortcut"
     /** What [runAsShortcut] returns where Android has no call to run a shortcut. */
     const val NO_SHORTCUT_CALL = "No accessibility shortcut call"
     /** Written to [VOLUME_KEYS_BACKUP] when the shortcut had no setting. */

@@ -45,7 +45,7 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils
 
 /**
  * An element that an app draws without exposing it to accessibility services, found by other
- * means, such as SandFly Pro's screen recognition.
+ * means, such as Karsa Pro's screen recognition.
  *
  * @param bounds where the element is on screen, in pixels.
  */
@@ -467,7 +467,7 @@ object ScreenElements {
 
   /**
    * Clears the elements when the screen under them changes, and tells [listener]. Called for every
-   * event before SandFly handles it.
+   * event before Karsa handles it.
    */
   @JvmStatic
   fun onAccessibilityEvent(event: AccessibilityEvent) {
@@ -489,7 +489,7 @@ object ScreenElements {
         if (showing && !hostInFront()) clear("window $hostWindowId no longer in front")
       }
       AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED -> {
-        // SandFly's own screens, such as its settings, cover the app; its menu and dialogs don't.
+        // Karsa's own screens, such as its settings, cover the app; its menu and dialogs don't.
         if (showing && !hostInFront()) {
           clear("window $hostWindowId no longer in front")
           if (pkg != own) scheduleChange(pkg, Change.WINDOW)
@@ -742,7 +742,7 @@ class ScreenElementWindows(
     private const val TAG = "ScreenElements"
 
     /** The title of every element window. */
-    const val WINDOW_TITLE = "SandFly screen elements"
+    const val WINDOW_TITLE = "Karsa screen elements"
 
     private const val PASS_THROUGH_WAIT_MS = 350L
     private const val SETTLE_MS = 600L

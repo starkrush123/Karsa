@@ -260,7 +260,7 @@
     <string name="script_builder_setting_number">Number</string>
     <!-- Kind of setting: a button that runs a trigger's steps. [CHAR LIMIT=40] -->
     <string name="script_builder_setting_button">Button</string>
-    <!-- Kind of setting: a SandFly command that the user chooses from the list of commands used for gestures. [CHAR LIMIT=40] -->
+    <!-- Kind of setting: a Karsa command that the user chooses from the list of commands used for gestures. [CHAR LIMIT=40] -->
     <string name="script_builder_setting_command">Command</string>
     <!-- Summary of a setting. %1$s is its kind, %2$s how steps use its value, such as {setting.s1}. [CHAR LIMIT=NONE] -->
     <string name="script_builder_setting_value">%1$s, in steps as %2$s</string>
@@ -274,7 +274,7 @@
     <string name="script_builder_setting_options_help">One option a line.</string>
     <!-- The first option of a new list setting. [CHAR LIMIT=40] -->
     <string name="script_builder_option_one">Option 1</string>
-    <!-- Heading of the changes the script makes to what SandFly says. [CHAR LIMIT=40] -->
+    <!-- Heading of the changes the script makes to what Karsa says. [CHAR LIMIT=40] -->
     <string name="script_builder_speech_changes">Speech changes</string>
     <!-- Action that adds a speech change. [CHAR LIMIT=40] -->
     <string name="script_builder_add_speech_change">Add speech change</string>
@@ -282,13 +282,13 @@
     <string name="script_builder_speech_change">Speech change</string>
     <!-- Which speech a speech change changes. [CHAR LIMIT=40] -->
     <string name="script_builder_speech_which">Speech it changes</string>
-    <!-- Choice: what SandFly says when focus moves to an item. [CHAR LIMIT=60] -->
+    <!-- Choice: what Karsa says when focus moves to an item. [CHAR LIMIT=60] -->
     <string name="script_builder_speech_focus">Speech for an item</string>
-    <!-- Choice: what SandFly says for notifications and toasts. [CHAR LIMIT=60] -->
+    <!-- Choice: what Karsa says for notifications and toasts. [CHAR LIMIT=60] -->
     <string name="script_builder_speech_notifications">Notifications</string>
-    <!-- Choice: what SandFly says for apps' announcements. [CHAR LIMIT=60] -->
+    <!-- Choice: what Karsa says for apps' announcements. [CHAR LIMIT=60] -->
     <string name="script_builder_speech_announcements">Announcements</string>
-    <!-- Choice: everything SandFly says. [CHAR LIMIT=60] -->
+    <!-- Choice: everything Karsa says. [CHAR LIMIT=60] -->
     <string name="script_builder_speech_all">All speech</string>
     <!-- The app whose notifications or announcements a speech change changes. [CHAR LIMIT=40] -->
     <string name="script_builder_speech_app">App</string>
@@ -323,7 +323,7 @@
     <!-- The text a speech change says. [CHAR LIMIT=40] -->
     <string name="script_builder_speech_text">Text</string>
     <!-- Message of the dialog for a speech change's text. Keep {text}. [CHAR LIMIT=NONE] -->
-    <string name="script_builder_speech_text_help">{text} is what SandFly would say.</string>
+    <string name="script_builder_speech_text_help">{text} is what Karsa would say.</string>
     <!-- Kind of trigger: one of the script's apps leaves the front. [CHAR LIMIT=60] -->
     <string name="script_builder_when_app_leave">When the app closes</string>
     <!-- Kind of trigger: the text of an edit field changes. [CHAR LIMIT=60] -->
@@ -362,8 +362,8 @@
     <string name="script_builder_time_error">Enter a time such as 08:30</string>
     <!-- Heading of the gesture, keys and menu a command has when the script is installed elsewhere. [CHAR LIMIT=60] -->
     <string name="script_builder_command_defaults">Defaults when shared</string>
-    <!-- The command is in the SandFly menu. [CHAR LIMIT=60] -->
-    <string name="script_builder_command_menu">In the SandFly menu</string>
+    <!-- The command is in the Karsa menu. [CHAR LIMIT=60] -->
+    <string name="script_builder_command_menu">In the Karsa menu</string>
     <!-- The command is a reading control; swiping up or down runs it with {direction}. [CHAR LIMIT=60] -->
     <string name="script_builder_command_control">As a reading control</string>
     <!-- The command's default gesture. [CHAR LIMIT=40] -->
@@ -428,10 +428,10 @@
         <item quantity="one">Directly inside</item>
         <item quantity="other">Up to %1$d levels</item>
     </plurals>
-    <!-- Action on a rule that adds a speech change for the rule's item, to edit what SandFly says for it. [CHAR LIMIT=40] -->
+    <!-- Action on a rule that adds a speech change for the rule's item, to edit what Karsa says for it. [CHAR LIMIT=40] -->
     <string name="script_builder_change_speech">Change speech</string>
     <!-- Summary of Change speech. [CHAR LIMIT=NONE] -->
-    <string name="script_builder_change_speech_summary">Remove, replace or reorder what SandFly says for the item</string>
+    <string name="script_builder_change_speech_summary">Remove, replace or reorder what Karsa says for the item</string>
     <!-- Heading of the edits of a speech change, applied in order. [CHAR LIMIT=40] -->
     <string name="script_builder_edits">Edits</string>
     <!-- Action that adds an edit to a speech change. [CHAR LIMIT=40] -->
@@ -476,7 +476,7 @@
     <string name="script_builder_one_item_actions">Read as one item, with its buttons as actions</string>
     <!-- Script builder: the actions Read as one item, with its buttons as actions adds. %1$s: their titles. -->
     <string name="script_builder_actions_value">Actions: %1$s</string>
-    <!-- Script builder: a list of the parts SandFly reads for an item, to choose which are read. -->
+    <!-- Script builder: a list of the parts Karsa reads for an item, to choose which are read. -->
     <string name="script_builder_choose_read">Choose what is read</string>
     <!-- Script builder: adds an action to a rule by recording what the user presses in the app. -->
     <string name="script_builder_record_action">Record an action</string>
@@ -527,19 +527,19 @@
     <string name="script_builder_read_text_before">Text before it</string>
     <!-- Script builder: an empty part is taken from the nearest item above in the same list, such as a message's sender. -->
     <string name="script_builder_read_above">If empty, use the item above</string>
-    <!-- Scripts screen: describe a script and have SandFly Pro's agent write it. -->
-    <string name="script_ai_build">Build a script with SandFly Pro</string>
-    <!-- Script builder: have SandFly Pro's agent change this script. -->
-    <string name="script_ai_change">Change with SandFly Pro</string>
-    <!-- Script builder: heading over a script SandFly Pro wrote that the person hasn't accepted. -->
-    <string name="script_ai_review">Written by SandFly Pro</string>
-    <!-- Script builder: permissions a script SandFly Pro wrote gets only when accepted. %1$s: their names, such as network, java. -->
+    <!-- Scripts screen: describe a script and have Karsa Pro's agent write it. -->
+    <string name="script_ai_build">Build a script with Karsa Pro</string>
+    <!-- Script builder: have Karsa Pro's agent change this script. -->
+    <string name="script_ai_change">Change with Karsa Pro</string>
+    <!-- Script builder: heading over a script Karsa Pro wrote that the person hasn't accepted. -->
+    <string name="script_ai_review">Written by Karsa Pro</string>
+    <!-- Script builder: permissions a script Karsa Pro wrote gets only when accepted. %1$s: their names, such as network, java. -->
     <string name="script_ai_held">Not allowed until accepted: %1$s</string>
-    <!-- Script builder: keeps the script SandFly Pro wrote. -->
+    <!-- Script builder: keeps the script Karsa Pro wrote. -->
     <string name="script_ai_accept">Accept</string>
-    <!-- Script builder: asks SandFly Pro to change the script it wrote. -->
+    <!-- Script builder: asks Karsa Pro to change the script it wrote. -->
     <string name="script_ai_ask_changes">Ask for changes</string>
-    <!-- Script builder: removes the script SandFly Pro wrote. -->
+    <!-- Script builder: removes the script Karsa Pro wrote. -->
     <string name="script_ai_discard">Discard</string>
     <!-- Script builder: choice of what a new rule from the inspected item is for. -->
     <string name="script_builder_rule_for">Rule for</string>

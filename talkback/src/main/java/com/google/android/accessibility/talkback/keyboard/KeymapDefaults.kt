@@ -32,9 +32,9 @@ abstract class KeymapDefaults {
   protected open val commandDefaults: Map<Int, KeyCombo> = emptyMap()
 
   /**
-   * Default shortcuts used instead of those in [defaults] where the chosen SandFly key makes one
-   * the same keys as another default, such as the SandFly key pressed twice where Alt, pressed
-   * twice for another command, is the SandFly key.
+   * Default shortcuts used instead of those in [defaults] where the chosen Karsa key makes one
+   * the same keys as another default, such as the Karsa key pressed twice where Alt, pressed
+   * twice for another command, is the Karsa key.
    */
   protected open val fallbackDefaults: Map<Int, KeyCombo> = emptyMap()
 
@@ -61,14 +61,14 @@ abstract class KeymapDefaults {
    * Returns the default shortcut of the command saved under [key] as pressed with [chosen] instead
    * of [native], or its fallback default where another default becomes the same keys.
    */
-  fun defaultKeyCombo(context: Context, key: String, native: SandFlyKey, chosen: SandFlyKey): KeyCombo {
-    val combo = SandFlyKey.adapt(defaultKeyCombo(context, key), native, chosen)
+  fun defaultKeyCombo(context: Context, key: String, native: KarsaKey, chosen: KarsaKey): KeyCombo {
+    val combo = KarsaKey.adapt(defaultKeyCombo(context, key), native, chosen)
     val fallback =
       fallbackDefaults.entries.firstOrNull { context.getString(it.key) == key }?.value ?: return combo
     val others =
       defaults.filterKeys { context.getString(it) != key }.values + commandDefaults.values
-    return if (others.any { SandFlyKey.adapt(it, native, chosen) == combo }) {
-      SandFlyKey.adapt(fallback, native, chosen)
+    return if (others.any { KarsaKey.adapt(it, native, chosen) == combo }) {
+      KarsaKey.adapt(fallback, native, chosen)
     } else {
       combo
     }
@@ -81,21 +81,21 @@ abstract class KeymapDefaults {
     const val ALT = KeyEvent.META_ALT_ON
     const val META = KeyEvent.META_META_ON
 
-    /** A shortcut pressed with the SandFly key. */
-    fun sandFly(modifiers: Int, keyCode: Int) =
+    /** A shortcut pressed with the Karsa key. */
+    fun karsa(modifiers: Int, keyCode: Int) =
       KeyCombo(modifiers, KeyComboModel.NO_PREFIX_KEY_CODE, keyCode, /* triggerModifierUsed= */ true)
 
-    /** A SandFly key shortcut pressed as two keys one after the other, like SandFly + R, then U. */
+    /** A Karsa key shortcut pressed as two keys one after the other, like Karsa + R, then U. */
     fun sequence(prefixKeyCode: Int, keyCode: Int) =
       KeyCombo(NONE, prefixKeyCode, keyCode, /* triggerModifierUsed= */ true)
 
-    /** A key that works without the SandFly key in browse mode. */
+    /** A key that works without the Karsa key in browse mode. */
     fun browse(modifiers: Int, keyCode: Int) =
       KeyCombo(modifiers, KeyComboModel.NO_PREFIX_KEY_CODE, keyCode, /* triggerModifierUsed= */ false)
 
     /**
-     * A key without the SandFly key that works only in browse mode, in the keyboard phone keymaps,
-     * before the same key's [plain] shortcut, which the SandFly key with the key then runs.
+     * A key without the Karsa key that works only in browse mode, in the keyboard phone keymaps,
+     * before the same key's [plain] shortcut, which the Karsa key with the key then runs.
      */
     fun inBrowseMode(modifiers: Int, keyCode: Int) = plain(modifiers, keyCode).withInBrowseMode(true)
 
@@ -109,61 +109,61 @@ abstract class KeymapDefaults {
     fun editing(modifiers: Int, keyCode: Int) = plain(modifiers, keyCode).withWhileEditing(true)
 
     /**
-     * A key that works without the SandFly key outside text fields being edited, in keymaps where
-     * arrow keys move SandFly focus. Pressed as [browse] keys are.
+     * A key that works without the Karsa key outside text fields being edited, in keymaps where
+     * arrow keys move Karsa focus. Pressed as [browse] keys are.
      */
     fun plain(modifiers: Int, keyCode: Int) = browse(modifiers, keyCode)
 
-    /** Puts the SandFly key with the volume keys for speech volume, with Shift pitch, Ctrl rate. */
+    /** Puts the Karsa key with the volume keys for speech volume, with Shift pitch, Ctrl rate. */
     fun MutableMap<Int, KeyCombo>.putSpeechKeys() {
       put(
         R.string.keycombo_shortcut_global_speech_volume_increase,
-        sandFly(NONE, KeyEvent.KEYCODE_VOLUME_UP),
+        karsa(NONE, KeyEvent.KEYCODE_VOLUME_UP),
       )
       put(
         R.string.keycombo_shortcut_global_speech_volume_decrease,
-        sandFly(NONE, KeyEvent.KEYCODE_VOLUME_DOWN),
+        karsa(NONE, KeyEvent.KEYCODE_VOLUME_DOWN),
       )
       put(
         R.string.keycombo_shortcut_global_speech_pitch_increase,
-        sandFly(SHIFT, KeyEvent.KEYCODE_VOLUME_UP),
+        karsa(SHIFT, KeyEvent.KEYCODE_VOLUME_UP),
       )
       put(
         R.string.keycombo_shortcut_global_speech_pitch_decrease,
-        sandFly(SHIFT, KeyEvent.KEYCODE_VOLUME_DOWN),
+        karsa(SHIFT, KeyEvent.KEYCODE_VOLUME_DOWN),
       )
-      put(R.string.keycombo_shortcut_global_speech_rate_increase, sandFly(CTRL, KeyEvent.KEYCODE_VOLUME_UP))
+      put(R.string.keycombo_shortcut_global_speech_rate_increase, karsa(CTRL, KeyEvent.KEYCODE_VOLUME_UP))
       put(
         R.string.keycombo_shortcut_global_speech_rate_decrease,
-        sandFly(CTRL, KeyEvent.KEYCODE_VOLUME_DOWN),
+        karsa(CTRL, KeyEvent.KEYCODE_VOLUME_DOWN),
       )
     }
 
     /**
-     * Puts the reading controls on the SandFly key with [modifiers] and the arrows: left and right
+     * Puts the reading controls on the Karsa key with [modifiers] and the arrows: left and right
      * choose one, up and down move by it or change it, as NVDA's synth settings ring.
      */
     fun MutableMap<Int, KeyCombo>.putReadingControlKeys(modifiers: Int = CTRL) {
       put(
         R.string.keycombo_shortcut_global_scroll_forward_reading_menu,
-        sandFly(modifiers, KeyEvent.KEYCODE_DPAD_RIGHT),
+        karsa(modifiers, KeyEvent.KEYCODE_DPAD_RIGHT),
       )
       put(
         R.string.keycombo_shortcut_global_scroll_backward_reading_menu,
-        sandFly(modifiers, KeyEvent.KEYCODE_DPAD_LEFT),
+        karsa(modifiers, KeyEvent.KEYCODE_DPAD_LEFT),
       )
       put(
         R.string.keycombo_shortcut_global_adjust_reading_setting_next,
-        sandFly(modifiers, KeyEvent.KEYCODE_DPAD_DOWN),
+        karsa(modifiers, KeyEvent.KEYCODE_DPAD_DOWN),
       )
       put(
         R.string.keycombo_shortcut_global_adjust_reading_settings_previous,
-        sandFly(modifiers, KeyEvent.KEYCODE_DPAD_UP),
+        karsa(modifiers, KeyEvent.KEYCODE_DPAD_UP),
       )
     }
 
     /**
-     * Puts the keys of a computer without the SandFly key, which work anywhere but in a text field
+     * Puts the keys of a computer without the Karsa key, which work anywhere but in a text field
      * being edited: up and down arrows by item, left and right by character, Ctrl + left and right
      * by word, Ctrl + up and down by paragraph, Ctrl + Home and End to the first and last item, and
      * Tab and Shift + Tab between items that take input focus.
@@ -188,7 +188,7 @@ abstract class KeymapDefaults {
 
     /**
      * Puts Back on Escape and Home on [homeModifiers] + D, the computer's show desktop keys, without
-     * the SandFly key, as [putDesktopKeys] does.
+     * the Karsa key, as [putDesktopKeys] does.
      */
     fun MutableMap<Int, KeyCombo>.putSystemKeys(homeModifiers: Int) {
       put(R.string.keycombo_shortcut_global_back, plain(NONE, KeyEvent.KEYCODE_ESCAPE))

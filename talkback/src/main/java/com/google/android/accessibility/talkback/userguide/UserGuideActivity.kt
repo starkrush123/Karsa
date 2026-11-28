@@ -140,7 +140,7 @@ class UserGuideActivity : AppCompatActivity() {
     private const val TAG = "UserGuideActivity"
 
     // The page has no files or network resources; links to its headings resolve against this.
-    private const val BASE_URL = "https://user-guide.sandfly.invalid/"
+    private const val BASE_URL = "https://user-guide.karsa.invalid/"
 
     /** Whether the guide can open: not on watches, which have no web view. */
     @JvmStatic fun isAvailable(): Boolean = !FormFactorUtils.isAndroidWear()

@@ -98,7 +98,7 @@ public final class EmojiSpeech {
    * Marks a fragment of speech that is emoji, for {@link #rate} and the emoji voice. Speech
    * parameters with this key are passed on to the speech engine as text, which engines ignore.
    */
-  public static final String SPEECH_PARAM_EMOJI = "sandfly_emoji";
+  public static final String SPEECH_PARAM_EMOJI = "karsa_emoji";
 
   /**
    * Most languages kept loaded: the voice's and those text switches to. Each holds only its names,

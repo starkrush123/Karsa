@@ -39,13 +39,13 @@ public final class SystemActionPerformer {
   public static final int GLOBAL_ACTION_SYSTEM_NOTIFICATIONS = -4;
 
   /**
-   * Opens the system's quick settings even when SandFly's quick settings panel takes the place of
+   * Opens the system's quick settings even when Karsa's quick settings panel takes the place of
    * {@link AccessibilityService#GLOBAL_ACTION_QUICK_SETTINGS}. Not an Android action.
    */
   public static final int GLOBAL_ACTION_SYSTEM_QUICK_SETTINGS = -5;
 
   /**
-   * Opens the system's overview even when SandFly's overview takes the place of {@link
+   * Opens the system's overview even when Karsa's overview takes the place of {@link
    * AccessibilityService#GLOBAL_ACTION_RECENTS}. Not an Android action.
    */
   public static final int GLOBAL_ACTION_SYSTEM_OVERVIEW = -6;

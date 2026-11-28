@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps"><xliff:g id="fingers">%2$s</xliff:g> વડે <xliff:g id="taps">%1$s</xliff:g> ટૅપ કરો. આંગળીઓ એકસાથે મૂકો અને એકસાથે, ઝડપથી, સ્લાઇડ કર્યા વિના ઉઠાવો.</string>
     <string name="gesture_trainer_how_taps_quick">ટૅપ ઝડપી અને એક જ જગ્યાએ રાખો: આગલો ટૅપ છેલ્લા ટૅપ પછી <xliff:g id="gap">%1$d</xliff:g> ms ની અંદર થવો જોઈએ.</string>
     <string name="gesture_trainer_how_hold"><xliff:g id="fingers">%1$s</xliff:g> એકસાથે સ્ક્રીન પર મૂકો અને તેને ઓછામાં ઓછા <xliff:g id="hold">%2$d</xliff:g> ms સુધી સ્લાઇડ કર્યા વિના સ્થિર રાખો.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">બીજો કોઈ આદેશ સોંપેલો ન હોય, તો આ સંકેત SandFly બંધ કરે છે. ટ્રેનરમાં, તે કશું ચલાવતો નથી.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">બીજો કોઈ આદેશ સોંપેલો ન હોય, તો આ સંકેત Karsa બંધ કરે છે. ટ્રેનરમાં, તે કશું ચલાવતો નથી.</string>
     <string name="gesture_trainer_how_taps_hold"><xliff:g id="fingers">%2$s</xliff:g> વડે <xliff:g id="taps">%1$s</xliff:g> ટૅપ કરો, અને છેલ્લા ટૅપ વખતે આંગળીઓ ઓછામાં ઓછા <xliff:g id="hold">%3$d</xliff:g> ms સુધી સ્ક્રીન પર સ્થિર રહેવા દો.</string>
     <string name="gesture_trainer_how_three_finger_hand">અંગૂઠો, તર્જની અને વચલી આંગળીનો ઉપયોગ કરો.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">તર્જની અને વચલી આંગળીને એકબીજાની બાજુમાં મૂકો, અને અંગૂઠો અને અનામિકા બંને બાજુએ થોડા સેન્ટિમીટર દૂર મૂકો. પછી ચારેય આંગળીઓનાં ટેરવાં એક બિંદુ પર ભેગાં કરો.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">હલાવવું હળવું છે. <xliff:g id="setting">%1$s</xliff:g> વધારવાથી હળવું હલાવવું ઓળખાય છે, અને ફોન લઈ જવાને પણ હલાવવા તરીકે ઓળખી શકાય છે.</string>
     <string name="gesture_trainer_advice_two_stroke_time">બીજો સ્વાઇપ મોડો શરૂ થાય છે. <xliff:g id="setting">%1$s</xliff:g> વધારવાથી બીજો સ્વાઇપ મોડો કરવો માન્ય થાય છે, અને ત્યારે એક સ્વાઇપ ચાલતા પહેલાં વધુ રાહ જુએ છે.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> ચાલુ છે.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> બંધ છે: બે આંગળી વડે સ્વાઇપ ઍપને સ્ક્રોલ કરે છે, અને સ્ક્રબ પણ મોટે ભાગે સ્ક્રોલ કરે છે. સેટિંગ ચાલુ હોય ત્યારે, બે આંગળી વડે સ્વાઇપ સ્ક્રોલ કરવાને બદલે SandFlyના આદેશો ચલાવે છે.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> બંધ છે: બે આંગળી વડે સ્વાઇપ ઍપને સ્ક્રોલ કરે છે, અને સ્ક્રબ પણ મોટે ભાગે સ્ક્રોલ કરે છે. સેટિંગ ચાલુ હોય ત્યારે, બે આંગળી વડે સ્વાઇપ સ્ક્રોલ કરવાને બદલે Karsaના આદેશો ચલાવે છે.</string>
     <string name="gesture_trainer_measure_first_stroke">પહેલો સ્વાઇપ <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">બીજો સ્વાઇપ <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">આખો સંકેત <xliff:g id="ms">%1$d</xliff:g> ms</string>

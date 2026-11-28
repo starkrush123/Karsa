@@ -1,22 +1,22 @@
 ## Notifikasi {#notifications}
 
-SandFly membacakan notifikasi baru saat masuk. SandFly juga dapat membacakan notifikasi di panel notifikasi saat diminta atau pada waktu yang ditetapkan. **Notifikasi** di setelan SandFly mengatur notifikasi mana yang dibacakan SandFly, apa yang diucapkan, dengan suara apa, dan kapan. Layar ini juga mengaktifkan daftar notifikasi SandFly, yang dapat menggantikan panel notifikasi sistem.
+Karsa membacakan notifikasi baru saat masuk. Karsa juga dapat membacakan notifikasi di panel notifikasi saat diminta atau pada waktu yang ditetapkan. **Notifikasi** di setelan Karsa mengatur notifikasi mana yang dibacakan Karsa, apa yang diucapkan, dengan suara apa, dan kapan. Layar ini juga mengaktifkan daftar notifikasi Karsa, yang dapat menggantikan panel notifikasi sistem.
 
 Panggilan masuk selalu dibacakan, apa pun setelan notifikasinya.
 
 ### Akses notifikasi {#notifications-access}
 
-Beberapa fitur memerlukan akses notifikasi untuk SandFly. Akses ini diberikan melalui setelan Android. Fitur tersebut adalah:
+Beberapa fitur memerlukan akses notifikasi untuk Karsa. Akses ini diberikan melalui setelan Android. Fitur tersebut adalah:
 
 - Membacakan notifikasi yang tidak diumumkan Android ke pembaca layar. Lihat [](#notifications-not-announced).
 - Membacakan notifikasi pribadi secara penuh saat ponsel terkunci.
-- **Baca notifikasi yang diizinkan oleh mode Jangan Ganggu**. Tanpa akses notifikasi, SandFly tidak membacakan notifikasi apa pun saat mode Jangan Ganggu aktif dengan pilihan ini.
+- **Baca notifikasi yang diizinkan oleh mode Jangan Ganggu**. Tanpa akses notifikasi, Karsa tidak membacakan notifikasi apa pun saat mode Jangan Ganggu aktif dengan pilihan ini.
 - Menghentikan pembacaan notifikasi saat notifikasi itu ditutup atau dihapus.
 - Ringkasan notifikasi di panel notifikasi.
-- Daftar notifikasi SandFly.
+- Daftar notifikasi Karsa.
 - Mengakhiri panggilan yang sedang berlangsung di aplikasi seperti WhatsApp dengan perintah **Akhiri panggilan**. Lihat [](#commands-calls).
 
-Untuk memberikan akses notifikasi, pilih **Aktifkan akses notifikasi** di layar **Kapan dibaca**, **Berhenti membaca**, atau **Ringkasan dan waktu**, lalu aktifkan SandFly di daftar tersebut. Item ini hanya ditampilkan saat SandFly tidak memiliki akses notifikasi. SandFly hanya terhubung ke notifikasi saat SandFly aktif.
+Untuk memberikan akses notifikasi, pilih **Aktifkan akses notifikasi** di layar **Kapan dibaca**, **Berhenti membaca**, atau **Ringkasan dan waktu**, lalu aktifkan Karsa di daftar tersebut. Item ini hanya ditampilkan saat Karsa tidak memiliki akses notifikasi. Karsa hanya terhubung ke notifikasi saat Karsa aktif.
 
 ### Mengaktifkan atau menonaktifkan pembacaan notifikasi {#notifications-speech-on-off}
 
@@ -25,7 +25,7 @@ Untuk memberikan akses notifikasi, pilih **Aktifkan akses notifikasi** di layar 
 Anda juga dapat mengaktifkan atau menonaktifkan pembacaan notifikasi dengan:
 
 - Kartu setelan cepat **Pembacaan notifikasi**.
-- Perintah **Pembacaan notifikasi aktif atau nonaktif**, yang dapat Anda tetapkan ke gerakan atau pintasan keyboard. SandFly mengucapkan "Pembacaan notifikasi diaktifkan" atau "Pembacaan notifikasi dinonaktifkan".
+- Perintah **Pembacaan notifikasi aktif atau nonaktif**, yang dapat Anda tetapkan ke gerakan atau pintasan keyboard. Karsa mengucapkan "Pembacaan notifikasi diaktifkan" atau "Pembacaan notifikasi dinonaktifkan".
 - Aplikasi otomatisasi. Lihat [](#notifications-automation).
 
 ### Perintah untuk notifikasi {#notifications-commands}
@@ -33,21 +33,21 @@ Anda juga dapat mengaktifkan atau menonaktifkan pembacaan notifikasi dengan:
 Kategori **Notifikasi** di **Perintah** berisi:
 
 - **Baca notifikasi**: membacakan notifikasi di panel notifikasi, sesuai setelan **Ringkasan dan waktu**. Lihat [](#notifications-summary).
-- **Baca lagi notifikasi terakhir**: mengucapkan kembali notifikasi terakhir yang dibacakan SandFly. SandFly mengucapkan "Tidak ada notifikasi yang dibacakan" jika belum ada.
+- **Baca lagi notifikasi terakhir**: mengucapkan kembali notifikasi terakhir yang dibacakan Karsa. Karsa mengucapkan "Tidak ada notifikasi yang dibacakan" jika belum ada.
 - **Hentikan pembacaan notifikasi**: menghentikan notifikasi yang sedang dibacakan serta notifikasi yang masih mengantre untuk dibacakan.
 - **Pembacaan notifikasi aktif atau nonaktif**
-- **Pengumuman waktu aktif atau nonaktif**: menyetel **Ucapkan waktunya setiap** ke **Nonaktif**, atau mengembalikannya ke interval sebelumnya. Jika sebelumnya belum ada interval, perintah ini menyetelnya ke 1 jam. SandFly mengucapkan "Pengumuman waktu aktif" atau "Pengumuman waktu nonaktif".
+- **Pengumuman waktu aktif atau nonaktif**: menyetel **Ucapkan waktunya setiap** ke **Nonaktif**, atau mengembalikannya ke interval sebelumnya. Jika sebelumnya belum ada interval, perintah ini menyetelnya ke 1 jam. Karsa mengucapkan "Pengumuman waktu aktif" atau "Pengumuman waktu nonaktif".
 
 Anda dapat menetapkan perintah-perintah ini ke gerakan, pintasan keyboard, dan input lainnya. Lihat [](#commands).
 
-Jika Anda memakai gerakan, pintasan keyboard, atau tombol saat notifikasi dibacakan, pembacaan berhenti. SandFly lalu mengucapkan tindakan yang dilakukan gerakan atau tombol tersebut.
+Jika Anda memakai gerakan, pintasan keyboard, atau tombol saat notifikasi dibacakan, pembacaan berhenti. Karsa lalu mengucapkan tindakan yang dilakukan gerakan atau tombol tersebut.
 
 ### Mengubah apa yang diucapkan {#notifications-reading}
 
-**Notifikasi** > **Pembacaan notifikasi** mengatur apa yang diucapkan SandFly untuk notifikasi dan bagaimana cara membacakannya. Di bawah **Apa yang dikatakan**:
+**Notifikasi** > **Pembacaan notifikasi** mengatur apa yang diucapkan Karsa untuk notifikasi dan bagaimana cara membacakannya. Di bawah **Apa yang dikatakan**:
 
-- **Format ucapan**: teks yang diucapkan SandFly untuk setiap notifikasi. Teks ini tersusun dari placeholder: `{app}`, `{title}`, `{text}`, `{content}` (keseluruhan teks), `{bigtext}`, `{subtext}`, `{ticker}`, `{category}`, dan `{time}`. Default-nya adalah `{category}, {title}, {text}`.
-- **Pembacaan notifikasi pribadi**: teks yang diucapkan SandFly sebagai pengganti isi notifikasi pribadi, dengan placeholder `{app}`, `{category}`, dan `{time}`. Default-nya adalah `{app}`.
+- **Format ucapan**: teks yang diucapkan Karsa untuk setiap notifikasi. Teks ini tersusun dari placeholder: `{app}`, `{title}`, `{text}`, `{content}` (keseluruhan teks), `{bigtext}`, `{subtext}`, `{ticker}`, `{category}`, dan `{time}`. Default-nya adalah `{category}, {title}, {text}`.
+- **Pembacaan notifikasi pribadi**: teks yang diucapkan Karsa sebagai pengganti isi notifikasi pribadi, dengan placeholder `{app}`, `{category}`, dan `{time}`. Default-nya adalah `{app}`.
 
 Di bawah **Teks**:
 
@@ -76,9 +76,9 @@ Untuk setelan suara di layar ini, lihat [](#notifications-voice).
 
 Di bawah **Notifikasi** > **Pembacaan notifikasi** > **Suara**:
 
-- **Suara**: membacakan notifikasi dengan salah satu profil suara Anda beserta semua setelannya, seperti mesin ucapan lain, kecepatan, dan nada suara. Default-nya adalah **Suara SandFly**.
+- **Suara**: membacakan notifikasi dengan salah satu profil suara Anda beserta semua setelannya, seperti mesin ucapan lain, kecepatan, dan nada suara. Default-nya adalah **Suara Karsa**.
 - **Profil suara**: membuka daftar profil suara, tempat Anda membuat dan mengubah profil. Lihat [](#speech-voice-profiles).
-- **Bacakan bersamaan dengan ucapan SandFly, dengan suara berbeda**: lihat di bawah. Nonaktif secara default.
+- **Bacakan bersamaan dengan ucapan Karsa, dengan suara berbeda**: lihat di bawah. Nonaktif secara default.
 - **Deteksi bahasa**: mengucapkan setiap notifikasi dalam bahasa penulisannya. Setelan ini memerlukan **Ucapan** > **Ganti bahasa secara otomatis**. Lihat [](#speech-languages). Nonaktif secara default.
 - **Suara sebelum notifikasi**: memutar suara sebelum setiap notifikasi. Nonaktif secara default.
 
@@ -86,28 +86,28 @@ Aplikasi dan aturan dapat memiliki suaranya sendiri. Lihat [](#notifications-app
 
 Cara notifikasi dengan suara berbeda dibacakan:
 
-- Notifikasi yang memakai profil suara yang sama dengan suara SandFly saat ini dibacakan setelah ucapan yang sedang berlangsung, dalam antrean ucapan yang sama.
-- Notifikasi dengan suara berbeda juga dibacakan setelah ucapan yang sedang berlangsung, agar dua suara tidak berbicara bersamaan. Notifikasi itu menunggu paling lama 45 detik. Jika **Bacakan bersamaan dengan ucapan SandFly, dengan suara berbeda** aktif, notifikasi langsung dibacakan, menimpa ucapan yang sedang berlangsung.
-- **Bacakan bersamaan dengan ucapan SandFly, dengan suara berbeda** tidak berlaku saat **Ucapkan hanya fokus yang dipindahkan pengguna** berlaku pada aplikasi yang sedang tampil, atau saat asisten atau panggilan memutar audio. Lihat [](#verbosity-own-speech).
+- Notifikasi yang memakai profil suara yang sama dengan suara Karsa saat ini dibacakan setelah ucapan yang sedang berlangsung, dalam antrean ucapan yang sama.
+- Notifikasi dengan suara berbeda juga dibacakan setelah ucapan yang sedang berlangsung, agar dua suara tidak berbicara bersamaan. Notifikasi itu menunggu paling lama 45 detik. Jika **Bacakan bersamaan dengan ucapan Karsa, dengan suara berbeda** aktif, notifikasi langsung dibacakan, menimpa ucapan yang sedang berlangsung.
+- **Bacakan bersamaan dengan ucapan Karsa, dengan suara berbeda** tidak berlaku saat **Ucapkan hanya fokus yang dipindahkan pengguna** berlaku pada aplikasi yang sedang tampil, atau saat asisten atau panggilan memutar audio. Lihat [](#verbosity-own-speech).
 - Saat **Senyap saat merekam**, di **Ucapan**, berlaku, tidak ada notifikasi yang dibacakan. Lihat [](#speech).
 - Jika beberapa notifikasi dengan suara berbeda masuk bersamaan, setiap notifikasi menunggu notifikasi sebelumnya selesai.
 
-Jika mesin ucapan suatu profil suara gagal, SandFly membacakan notifikasi dengan suaranya sendiri.
+Jika mesin ucapan suatu profil suara gagal, Karsa membacakan notifikasi dengan suaranya sendiri.
 
 ### Aplikasi {#notifications-apps}
 
 **Notifikasi** > **Aplikasi** mengatur cara pembacaan notifikasi setiap aplikasi.
 
-- **Aplikasi lain**: cara SandFly membacakan notifikasi dari aplikasi yang tidak memiliki setelan khusus: **Baca** (default), **Hanya nama aplikasi**, atau **Jangan baca**.
+- **Aplikasi lain**: cara Karsa membacakan notifikasi dari aplikasi yang tidak memiliki setelan khusus: **Baca** (default), **Hanya nama aplikasi**, atau **Jangan baca**.
 - **Aplikasi**: aplikasi di peluncur, aplikasi yang memiliki setelan, dan aplikasi di riwayat, diurutkan menurut nama. Setiap aplikasi menampilkan setelannya.
 
 Untuk satu aplikasi:
 
 - **Notifikasi**: **Seperti aplikasi lainnya** (default), **Baca**, **Hanya nama aplikasi**, **Baca dulu**, atau **Jangan baca**. **Hanya nama aplikasi** tidak pernah membacakan isi notifikasi. Notifikasi dari aplikasi dengan setelan **Baca dulu** memotong notifikasi yang sedang dibacakan.
-- **Nama yang diucapkan**: nama yang diucapkan SandFly untuk aplikasi tersebut.
+- **Nama yang diucapkan**: nama yang diucapkan Karsa untuk aplikasi tersebut.
 - **Jeda antara notifikasi dari aplikasi yang sama**: jeda tersingkat antara dua notifikasi aplikasi ini yang dibacakan. **Seperti aplikasi lainnya** menggunakan setelan di **Pengulangan**.
 - **Format ucapan**: format ucapan khusus untuk aplikasi tersebut. Lihat [](#notifications-reading).
-- **Suara**: **Seperti aplikasi lainnya**, **Suara SandFly**, atau profil suara, seperti profil dengan mesin ucapan lain.
+- **Suara**: **Seperti aplikasi lainnya**, **Suara Karsa**, atau profil suara, seperti profil dengan mesin ucapan lain.
 - **Setel ulang**: menghapus setelan khusus aplikasi tersebut. Hanya ditampilkan untuk aplikasi yang memiliki setelan.
 
 ### Kata dan pengganti {#notifications-words}
@@ -117,7 +117,7 @@ Untuk satu aplikasi:
 - **Hanya bacakan notifikasi yang berisi**: jika daftar ini berisi kata, hanya notifikasi yang memuat salah satu kata itu yang dibacakan.
 - **Jangan bacakan notifikasi yang berisi**: notifikasi yang memuat salah satu kata ini tidak dibacakan.
 - **Bacakan hanya nama aplikasi untuk notifikasi yang berisi**: untuk notifikasi yang memuat salah satu kata ini, hanya nama aplikasi yang diucapkan.
-- **Ucapkan secara berbeda**: teks yang diucapkan SandFly secara berbeda, seperti "lol" sebagai "tertawa". Setiap pengganti memiliki **Teks**, **Ucapkan sebagai**, **Hanya kata utuh** (aktif secara default), dan **Ekspresi reguler**.
+- **Ucapkan secara berbeda**: teks yang diucapkan Karsa secara berbeda, seperti "lol" sebagai "tertawa". Setiap pengganti memiliki **Teks**, **Ucapkan sebagai**, **Hanya kata utuh** (aktif secara default), dan **Ekspresi reguler**.
 
 Untuk menambahkan kata, pilih **Tambahkan kata** di bawah daftarnya, masukkan teks, lalu pilih **Oke**. Untuk menambahkan pengganti, pilih **Tambahkan pengganti**. Pilih item untuk **Edit** atau **Hapus**.
 
@@ -171,7 +171,7 @@ Sebuah aturan memiliki:
 - **Lalu**: daftar tindakan. Pilih tindakan untuk menghapusnya.
 - **Hapus aturan**
 
-Kondisinya adalah **Perangkat Bluetooth** (perangkat yang Anda pilih atau **Perangkat apa pun**), **Headphone berkabel**, **Jaringan Wi-Fi** (berdasarkan nama), **Waktu dalam sehari** (dengan **Dari**, **Sampai**, dan **Hari**), **Layar menyala**, **Ponsel terkunci**, **Notifikasi dari aplikasi**, **Aplikasi di latar depan**, **Notifikasi berisi** (teks atau ekspresi reguler), **Level baterai di bawah** (persentase), **Mengisi daya**, **Lanskap**, **Mode senyap atau getar**, dan **Pemutaran media**. **Perangkat Bluetooth** memerlukan izin Perangkat di sekitar pada Android 12 ke atas, dan **Jaringan Wi-Fi** memerlukan izin lokasi. SandFly meminta izin tersebut saat Anda menambahkan kondisinya.
+Kondisinya adalah **Perangkat Bluetooth** (perangkat yang Anda pilih atau **Perangkat apa pun**), **Headphone berkabel**, **Jaringan Wi-Fi** (berdasarkan nama), **Waktu dalam sehari** (dengan **Dari**, **Sampai**, dan **Hari**), **Layar menyala**, **Ponsel terkunci**, **Notifikasi dari aplikasi**, **Aplikasi di latar depan**, **Notifikasi berisi** (teks atau ekspresi reguler), **Level baterai di bawah** (persentase), **Mengisi daya**, **Lanskap**, **Mode senyap atau getar**, dan **Pemutaran media**. **Perangkat Bluetooth** memerlukan izin Perangkat di sekitar pada Android 12 ke atas, dan **Jaringan Wi-Fi** memerlukan izin lokasi. Karsa meminta izin tersebut saat Anda menambahkan kondisinya.
 
 Tindakannya adalah: jangan bacakan, bacakan nama aplikasi saja, bacakan seluruhnya meskipun pribadi, gunakan format ucapan, bacakan hingga sejumlah kata, bacakan tanpa batas panjang, pertahankan emoji, satukan angka, bacakan lebih dulu, bacakan bahkan saat jam tenang dan waktu lain ketika notifikasi tidak dibacakan, dan bacakan dengan profil suara.
 
@@ -181,12 +181,12 @@ Templat yang tersedia adalah **Hanya dengan headphone**, **Senyap di malam hari*
 
 **Notifikasi** > **Pengulangan** menangani notifikasi yang muncul berulang dan aplikasi yang mengirim banyak notifikasi:
 
-- **Lewati notifikasi yang sama selama**: jika teks notifikasi sama dengan notifikasi yang sudah dibacakan dalam rentang waktu ini, notifikasi itu tidak dibacakan lagi. Pilihannya adalah **Nonaktif** (default), dari 10 detik hingga 1 jam, dan **Hingga SandFly dimulai ulang**.
+- **Lewati notifikasi yang sama selama**: jika teks notifikasi sama dengan notifikasi yang sudah dibacakan dalam rentang waktu ini, notifikasi itu tidak dibacakan lagi. Pilihannya adalah **Nonaktif** (default), dari 10 detik hingga 1 jam, dan **Hingga Karsa dimulai ulang**.
 - **Angka dianggap sama**: notifikasi yang hanya berbeda pada angkanya, seperti persentase unduhan, dianggap sama. Nonaktif secara default.
 - **Jeda antara notifikasi dari aplikasi yang sama**: jeda tersingkat antara dua notifikasi dari aplikasi yang sama yang dibacakan, dari 5 detik hingga 15 menit. **Nonaktif** secara default. Setiap aplikasi dapat memiliki setelannya sendiri. Lihat [](#notifications-apps).
-- **Hilangkan awal yang berulang**: menghilangkan awalan yang berulang pada notifikasi suatu aplikasi, seperti nama grup dalam chat. Nonaktif secara default. **Ingat awal selama** mengatur berapa lama SandFly mengingat awalan tersebut, dari 30 detik hingga 15 menit. Default-nya 1 menit.
+- **Hilangkan awal yang berulang**: menghilangkan awalan yang berulang pada notifikasi suatu aplikasi, seperti nama grup dalam chat. Nonaktif secara default. **Ingat awal selama** mengatur berapa lama Karsa mengingat awalan tersebut, dari 30 detik hingga 15 menit. Default-nya 1 menit.
 
-SandFly juga hanya membacakan notifikasi satu kali jika aplikasi mengirimnya lagi dengan judul dan teks yang sama dalam 5 detik, atau mengirim teks yang sama sebagai ringkasan grup.
+Karsa juga hanya membacakan notifikasi satu kali jika aplikasi mengirimnya lagi dengan judul dan teks yang sama dalam 5 detik, atau mengirim teks yang sama sebagai ringkasan grup.
 
 ### Berhenti membaca {#notifications-stop}
 
@@ -204,8 +204,8 @@ Semua kecuali **Mode saku** dan **Juga ketika notifikasi ditutup di jam tangan**
 
 **Notifikasi** > **Ringkasan dan waktu** membacakan notifikasi di panel notifikasi dan mengucapkan waktu secara berkala. Di bawah **Ringkasan**:
 
-- **Aktifkan akses notifikasi**: ringkasan memerlukan akses ini. Hanya ditampilkan saat SandFly tidak memiliki akses notifikasi.
-- **Baca notifikasi sekarang**: membacakan notifikasi di panel notifikasi. SandFly harus aktif.
+- **Aktifkan akses notifikasi**: ringkasan memerlukan akses ini. Hanya ditampilkan saat Karsa tidak memiliki akses notifikasi.
+- **Baca notifikasi sekarang**: membacakan notifikasi di panel notifikasi. Karsa harus aktif.
 - **Baca notifikasi setiap hari**: membacakannya setiap hari pada **Waktu**, 08:00 secara default.
 - **Yang terbaru dulu**: membacakan notifikasi terbaru lebih dulu. Nonaktif secara default.
 - **Nama Anda**: nama untuk sapaan di awal, seperti "Selamat pagi. Sam."
@@ -216,9 +216,9 @@ Ringkasan dimulai dengan sapaan dan jumlah notifikasi, seperti "Anda memiliki 5 
 Di bawah **Pengumuman waktu**:
 
 - **Ucapkan waktunya setiap**: **Nonaktif** (default), 15 menit, 30 menit, 1 jam, atau 3 jam.
-- **Aktifkan Alarm dan pengingat**: membuka setelan Android yang memungkinkan SandFly mengucapkan waktu tepat pada waktunya. Tanpa izin ini, Android dapat menunda pengumuman. Item ini hanya ditampilkan saat **Ucapkan waktunya setiap** tidak disetel ke **Nonaktif** dan setelan Android tersebut nonaktif. SandFly juga membuka setelan Android ini saat Anda memilih interval untuk **Ucapkan waktunya setiap** atau mengaktifkan **Baca notifikasi setiap hari**, kecuali jika setelan tersebut sudah aktif.
-- **Format waktu**: teks yang diucapkan SandFly, dengan placeholder `{time}`, `{date}`, dan `{battery}` (persentase baterai). Default-nya adalah "Sekarang pukul {time}".
-- **Suara**: **Suara notifikasi** (default), **Suara SandFly**, atau profil suara.
+- **Aktifkan Alarm dan pengingat**: membuka setelan Android yang memungkinkan Karsa mengucapkan waktu tepat pada waktunya. Tanpa izin ini, Android dapat menunda pengumuman. Item ini hanya ditampilkan saat **Ucapkan waktunya setiap** tidak disetel ke **Nonaktif** dan setelan Android tersebut nonaktif. Karsa juga membuka setelan Android ini saat Anda memilih interval untuk **Ucapkan waktunya setiap** atau mengaktifkan **Baca notifikasi setiap hari**, kecuali jika setelan tersebut sudah aktif.
+- **Format waktu**: teks yang diucapkan Karsa, dengan placeholder `{time}`, `{date}`, dan `{battery}` (persentase baterai). Default-nya adalah "Sekarang pukul {time}".
+- **Suara**: **Suara notifikasi** (default), **Suara Karsa**, atau profil suara.
 
 Ringkasan dibacakan dengan suara notifikasi.
 
@@ -226,7 +226,7 @@ Agar tingkat baterai diucapkan pada interval tertentu, lihat **Panjang respons**
 
 ### Riwayat notifikasi {#notifications-history}
 
-**Notifikasi** > **Riwayat notifikasi** mencantumkan 100 notifikasi terakhir yang masuk sejak SandFly dimulai. Untuk setiap notifikasi, daftar ini menampilkan waktu masuknya, apakah notifikasi dibacakan, alasan jika tidak dibacakan (seperti "Tidak dibacakan: Jangan Ganggu"), dan apa yang diucapkan SandFly. Riwayat hanya disimpan di memori.
+**Notifikasi** > **Riwayat notifikasi** mencantumkan 100 notifikasi terakhir yang masuk sejak Karsa dimulai. Untuk setiap notifikasi, daftar ini menampilkan waktu masuknya, apakah notifikasi dibacakan, alasan jika tidak dibacakan (seperti "Tidak dibacakan: Jangan Ganggu"), dan apa yang diucapkan Karsa. Riwayat hanya disimpan di memori.
 
 - **Simpan riwayat notifikasi**: aktif secara default.
 - **Hapus riwayat**
@@ -241,11 +241,11 @@ Pilih notifikasi untuk tindakan berikut. Tindakan ini ditampilkan dengan nama ap
 
 ### Menguji setelan {#notifications-test}
 
-**Notifikasi** > **Kirim notifikasi uji** menampilkan notifikasi uji SandFly setelah 5 detik. Dengan begitu, Anda sempat mematikan layar atau membuka aplikasi lain terlebih dahulu. SandFly membacakannya sesuai setelan notifikasi Anda. SandFly memerlukan izin untuk menampilkan notifikasi.
+**Notifikasi** > **Kirim notifikasi uji** menampilkan notifikasi uji Karsa setelah 5 detik. Dengan begitu, Anda sempat mematikan layar atau membuka aplikasi lain terlebih dahulu. Karsa membacakannya sesuai setelan notifikasi Anda. Karsa memerlukan izin untuk menampilkan notifikasi.
 
 ### Otomatisasi {#notifications-automation}
 
-Aplikasi otomatisasi, seperti Tasker atau MacroDroid, dapat mengontrol pembacaan notifikasi melalui siaran (broadcast) ke SandFly. Aktifkan **Notifikasi** > **Izinkan aplikasi otomatisasi** terlebih dahulu. Setelan ini nonaktif secara default karena aplikasi mana pun dapat mengirim siaran. **Notifikasi** > **Otomatisasi** mencantumkan tindakan yang tersedia, masing-masing dengan tindakan siarannya. Tindakan siaran terdiri dari nama paket SandFly diikuti tindakan seperti `.action.READ_NOTIFICATIONS`. Pilih tindakan untuk menyalin tindakan siarannya:
+Aplikasi otomatisasi, seperti Tasker atau MacroDroid, dapat mengontrol pembacaan notifikasi melalui siaran (broadcast) ke Karsa. Aktifkan **Notifikasi** > **Izinkan aplikasi otomatisasi** terlebih dahulu. Setelan ini nonaktif secara default karena aplikasi mana pun dapat mengirim siaran. **Notifikasi** > **Otomatisasi** mencantumkan tindakan yang tersedia, masing-masing dengan tindakan siarannya. Tindakan siaran terdiri dari nama paket Karsa diikuti tindakan seperti `.action.READ_NOTIFICATIONS`. Pilih tindakan untuk menyalin tindakan siarannya:
 
 - **Aktifkan pembacaan notifikasi**
 - **Nonaktifkan pembacaan notifikasi**
@@ -253,9 +253,9 @@ Aplikasi otomatisasi, seperti Tasker atau MacroDroid, dapat mengontrol pembacaan
 - **Hentikan pembacaan notifikasi**
 - **Baca notifikasi**
 
-### Daftar notifikasi SandFly {#notifications-list}
+### Daftar notifikasi Karsa {#notifications-list}
 
-Jika **Notifikasi** > **Gunakan daftar notifikasi SandFly** aktif, perintah **Notifikasi** membuka daftar milik SandFly alih-alih panel notifikasi sistem. Di beberapa ponsel, seperti ponsel Samsung yang memiliki banyak notifikasi, panel sistem terlalu sering digambar ulang sehingga navigasi di dalamnya lambat. Setelan ini nonaktif secara default dan memerlukan akses notifikasi.
+Jika **Notifikasi** > **Gunakan daftar notifikasi Karsa** aktif, perintah **Notifikasi** membuka daftar milik Karsa alih-alih panel notifikasi sistem. Di beberapa ponsel, seperti ponsel Samsung yang memiliki banyak notifikasi, panel sistem terlalu sering digambar ulang sehingga navigasi di dalamnya lambat. Setelan ini nonaktif secara default dan memerlukan akses notifikasi.
 
 Di dalam daftar:
 
@@ -268,7 +268,7 @@ Di dalam daftar:
 - **Tutup** menghapus satu notifikasi, dan **Hapus semua** menghapus semua notifikasi yang dapat dihapus.
 - **Setelan cepat** membuka setelan cepat.
 
-Saat ponsel terkunci, perintah **Notifikasi** membuka panel sistem. Panel sistem menyembunyikan hal-hal yang Anda pilih untuk disembunyikan di layar kunci. Perintah **Panel notifikasi sistem** selalu membuka panel sistem. Daftar SandFly terbuka sebagai layar tersendiri, sehingga aplikasi yang sedang tampil dijeda. Beberapa aplikasi menghentikan proses yang sedang berjalan saat dijeda. Contohnya, penyandingan debug nirkabel di Setelan gagal jika kode penyandingan dimasukkan dari daftar SandFly. Gunakan **Panel notifikasi sistem** untuk keperluan tersebut.
+Saat ponsel terkunci, perintah **Notifikasi** membuka panel sistem. Panel sistem menyembunyikan hal-hal yang Anda pilih untuk disembunyikan di layar kunci. Perintah **Panel notifikasi sistem** selalu membuka panel sistem. Daftar Karsa terbuka sebagai layar tersendiri, sehingga aplikasi yang sedang tampil dijeda. Beberapa aplikasi menghentikan proses yang sedang berjalan saat dijeda. Contohnya, penyandingan debug nirkabel di Setelan gagal jika kode penyandingan dimasukkan dari daftar Karsa. Gunakan **Panel notifikasi sistem** untuk keperluan tersebut.
 
 Setelan untuk daftar ini:
 
@@ -278,15 +278,15 @@ Setelan untuk daftar ini:
 
 ### Notifikasi yang tidak diumumkan Android {#notifications-not-announced}
 
-Android hanya memberi tahu pembaca layar tentang notifikasi baru jika notifikasi tersebut berbunyi atau memberi peringatan. Notifikasi berikut tidak diumumkan: notifikasi yang ditahan mode Jangan Ganggu, dan pembaruan yang dikirim aplikasi tanpa memberi peringatan ulang, seperti aplikasi bel pintu yang mengganti peringatan gerakan terakhirnya. Jika SandFly memiliki akses notifikasi, SandFly tetap menerima notifikasi tersebut dan membacakannya sesuai setelan notifikasi. Jadi, **Kapan dibaca** > **Jangan Ganggu** juga berlaku untuk notifikasi ini. Notifikasi progres dan notifikasi yang sedang berlangsung dikecualikan.
+Android hanya memberi tahu pembaca layar tentang notifikasi baru jika notifikasi tersebut berbunyi atau memberi peringatan. Notifikasi berikut tidak diumumkan: notifikasi yang ditahan mode Jangan Ganggu, dan pembaruan yang dikirim aplikasi tanpa memberi peringatan ulang, seperti aplikasi bel pintu yang mengganti peringatan gerakan terakhirnya. Jika Karsa memiliki akses notifikasi, Karsa tetap menerima notifikasi tersebut dan membacakannya sesuai setelan notifikasi. Jadi, **Kapan dibaca** > **Jangan Ganggu** juga berlaku untuk notifikasi ini. Notifikasi progres dan notifikasi yang sedang berlangsung dikecualikan.
 
-Saat ponsel terkunci, Android hanya memberikan versi publik dari notifikasi pribadi kepada pembaca layar, padahal banyak aplikasi tidak menyediakan versi publik. Dengan akses notifikasi, SandFly membacakan seluruh notifikasi sesuai setelan notifikasi Anda, seperti **Pembacaan notifikasi pribadi** dan **Hanya nama aplikasi saat ponsel terkunci**.
+Saat ponsel terkunci, Android hanya memberikan versi publik dari notifikasi pribadi kepada pembaca layar, padahal banyak aplikasi tidak menyediakan versi publik. Dengan akses notifikasi, Karsa membacakan seluruh notifikasi sesuai setelan notifikasi Anda, seperti **Pembacaan notifikasi pribadi** dan **Hanya nama aplikasi saat ponsel terkunci**.
 
 ### Perilaku notifikasi lainnya {#notifications-other}
 
 - Toast, yaitu pesan singkat yang ditampilkan aplikasi di bagian bawah layar, tetap dibacakan saat mode Jangan Ganggu aktif. Setelan Jangan Ganggu hanya berlaku untuk notifikasi.
-- Di layar kunci dan panel notifikasi, SandFly tidak mengucapkan "diciutkan" untuk setiap notifikasi. SandFly mengucapkan "diluaskan" saat Anda meluaskan notifikasi.
-- Di ponsel yang menampilkan panel notifikasi saat notifikasi mengambang (heads-up) masuk, seperti ponsel Vivo, SandFly tidak mengucapkan nama panel dalam 3 detik setelah notifikasi masuk. Pengecualiannya, jika dalam waktu itu Anda menyentuh layar, menekan tombol, menggunakan penampil braille, atau memberikan perintah suara.
-- Anda dapat menutup notifikasi SandFly, seperti notifikasi tentang pembaruan atau perubahan gerakan, bahkan di layar kunci. Notifikasi saat SandFly dijeda dan saat mengunduh model di perangkat tetap ada selama proses tersebut berlangsung.
-- Di jam tangan Samsung, SandFly membacakan kartu notifikasi dengan urutan aplikasi dan judul, lalu pesan, lalu waktu. Ini juga berlaku jika label kartu tidak menyertakan pesannya. Lihat [](#devices).
+- Di layar kunci dan panel notifikasi, Karsa tidak mengucapkan "diciutkan" untuk setiap notifikasi. Karsa mengucapkan "diluaskan" saat Anda meluaskan notifikasi.
+- Di ponsel yang menampilkan panel notifikasi saat notifikasi mengambang (heads-up) masuk, seperti ponsel Vivo, Karsa tidak mengucapkan nama panel dalam 3 detik setelah notifikasi masuk. Pengecualiannya, jika dalam waktu itu Anda menyentuh layar, menekan tombol, menggunakan penampil braille, atau memberikan perintah suara.
+- Anda dapat menutup notifikasi Karsa, seperti notifikasi tentang pembaruan atau perubahan gerakan, bahkan di layar kunci. Notifikasi saat Karsa dijeda dan saat mengunduh model di perangkat tetap ada selama proses tersebut berlangsung.
+- Di jam tangan Samsung, Karsa membacakan kartu notifikasi dengan urutan aplikasi dan judul, lalu pesan, lalu waktu. Ini juga berlaku jika label kartu tidak menyertakan pesannya. Lihat [](#devices).
 - Untuk menerjemahkan notifikasi, lihat [](#translation).

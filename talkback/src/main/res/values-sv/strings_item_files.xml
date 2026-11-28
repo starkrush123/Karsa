@@ -6,17 +6,17 @@
     <string name="item_file_keymaps">Tangentbordslayouter</string>
     <string name="item_file_exported">Exporterad</string>
     <string name="item_file_export_failed">Kunde inte exportera</string>
-    <string name="item_file_not_read">Filen är inte en SandFly-objektfil eller kunde inte läsas</string>
+    <string name="item_file_not_read">Filen är inte en Karsa-objektfil eller kunde inte läsas</string>
     <string name="item_file_settings_file">Det här är en inställningsfil. Importera den med Säkerhetskopiera och återställ &gt; Importera inställningar</string>
-    <string name="item_file_newer">Filen kommer från en nyare version av SandFly</string>
+    <string name="item_file_newer">Filen kommer från en nyare version av Karsa</string>
     <string name="item_file_nothing_imported">Inget importerat</string>
     <string name="item_file_imported"><xliff:g id="items" example="2 macros, 1 gesture profile">%1$s</xliff:g> importerad</string>
     <string name="item_file_left_out">Utelämnat:</string>
     <string name="item_file_problem_not_read"><xliff:g id="kind" example="Macros">%1$s</xliff:g>, objekt <xliff:g id="number" example="3">%2$d</xliff:g>: inte läst</string>
     <string name="item_file_problem_command"><xliff:g id="item" example="Open mail">%1$s</xliff:g>: okänt kommando <xliff:g id="command" example="READ_ALL">%2$s</xliff:g></string>
     <string name="item_file_problem_gesture"><xliff:g id="item" example="Reading">%1$s</xliff:g>: okänd rörelse <xliff:g id="gesture" example="pref_shortcut_spin">%2$s</xliff:g></string>
-    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: tangenter förstods inte: <xliff:g id="keys" example="SandFly+Foo">%2$s</xliff:g></string>
-    <string name="item_file_problem_keys_taken"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: tangenter används redan: <xliff:g id="keys" example="SandFly+H">%2$s</xliff:g></string>
+    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: tangenter förstods inte: <xliff:g id="keys" example="Karsa+Foo">%2$s</xliff:g></string>
+    <string name="item_file_problem_keys_taken"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: tangenter används redan: <xliff:g id="keys" example="Karsa+H">%2$s</xliff:g></string>
     <string name="item_file_problem_setting"><xliff:g id="item" example="Reading">%1$s</xliff:g>: inställningen <xliff:g id="key" example="pref_vibration">%2$s</xliff:g> är okänd, kan inte ingå i en profil eller har ett värde av fel typ</string>
     <string name="item_file_problem_regex"><xliff:g id="dictionary" example="Speech dictionary">%1$s</xliff:g>: reguljärt uttryck avvisades: <xliff:g id="expression" example="(a+)+">%2$s</xliff:g></string>
     <string name="item_file_problem_limit"><xliff:g id="kind" example="Symbol dictionary">%1$s</xliff:g>: högst <xliff:g id="number" example="500">%2$d</xliff:g> objekt</string>

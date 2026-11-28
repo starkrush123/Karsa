@@ -91,8 +91,8 @@ class NotificationDeciderTest {
     val dectalk = NotificationSettings(apps = mapOf("com.example.chat" to AppSettings(voiceProfile = "2")))
     assertEquals("2", decide(dectalk).voiceProfile)
 
-    val sandFly = NotificationSettings(apps = mapOf("com.example.chat" to AppSettings(voiceProfile = "")))
-    assertEquals("", decide(sandFly).voiceProfile)
+    val karsa = NotificationSettings(apps = mapOf("com.example.chat" to AppSettings(voiceProfile = "")))
+    assertEquals("", decide(karsa).voiceProfile)
 
     // A rule's voice wins over the app's.
     val rule =

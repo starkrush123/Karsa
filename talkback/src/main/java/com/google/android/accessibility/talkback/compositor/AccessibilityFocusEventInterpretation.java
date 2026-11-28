@@ -120,7 +120,7 @@ public class AccessibilityFocusEventInterpretation extends ReadOnly {
 
   /**
    * Sets whether the user moved the focus, by touch, gestures, keys, a braille display or commands,
-   * rather than the app or SandFly after a window change.
+   * rather than the app or Karsa after a window change.
    */
   public void setIsMovedByUser(boolean isMovedByUser) {
     checkIsWritable();

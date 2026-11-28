@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Puudutage <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g>. Asetage sõrmed alla koos ja tõstke need koos üles, kiiresti, libistamata.</string>
     <string name="gesture_trainer_how_taps_quick">Puudutage kiiresti ja samas kohas: järgmine puudutus peab tulema <xliff:g id="gap">%1$d</xliff:g> ms jooksul pärast eelmist.</string>
     <string name="gesture_trainer_how_hold">Puudutage ekraani korraga <xliff:g id="fingers">%1$s</xliff:g> ja hoidke sõrmi paigal, libistamata, vähemalt <xliff:g id="hold">%2$d</xliff:g> ms.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Kui muud käsku pole määratud, lülitab see liigutus SandFly välja. Treeneris ei käivita see midagi.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Kui muud käsku pole määratud, lülitab see liigutus Karsa välja. Treeneris ei käivita see midagi.</string>
     <string name="gesture_trainer_how_taps_hold">Puudutage <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g> ja jätke viimasel puudutusel sõrmed ekraanile paigale vähemalt <xliff:g id="hold">%3$d</xliff:g> ms.</string>
     <string name="gesture_trainer_how_three_finger_hand">Kasutage pöialt, nimetissõrme ja keskmist sõrme.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Asetage nimetissõrm ja keskmine sõrm kõrvuti ning pöial ja sõrmusesõrm mõne sentimeetri kaugusele kummalegi poole. Seejärel tooge kõik neli sõrmeotsa kokku ühte punkti.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Raputused on kerged. Seade <xliff:g id="setting">%1$s</xliff:g> suurem väärtus tuvastab kergemaid raputusi ja võib tuvastada telefoni kandmise raputusena.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Teine pühkimine algab hilja. Seade <xliff:g id="setting">%1$s</xliff:g> pikem väärtus lubab hilisemat teist pühkimist ja üksik pühkimine ootab siis enne käivitumist kauem.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> on sees.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> on väljas: kahe sõrmega pühkimised kerivad rakendust ja ka hõõrumine enamasti kerib. Kui seade on sees, käivitavad kahe sõrmega pühkimised kerimise asemel SandFly käske.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> on väljas: kahe sõrmega pühkimised kerivad rakendust ja ka hõõrumine enamasti kerib. Kui seade on sees, käivitavad kahe sõrmega pühkimised kerimise asemel Karsa käske.</string>
     <string name="gesture_trainer_measure_first_stroke">esimene pühkimine <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">teine pühkimine <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">kogu liigutus <xliff:g id="ms">%1$d</xliff:g> ms</string>

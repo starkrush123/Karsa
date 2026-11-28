@@ -29,7 +29,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34])
 class OverOtherVoiceSettingTest {
   @Test
-  fun notificationsInAnotherVoiceWaitForSandFlysSpeechUntilTheSwitchIsOn() {
+  fun notificationsInAnotherVoiceWaitForKarsasSpeechUntilTheSwitchIsOn() {
     val prefs =
       RuntimeEnvironment.getApplication().getSharedPreferences("over-other-voice", Context.MODE_PRIVATE)
     assertFalse(NotificationSettings.read(prefs).overOtherVoice)

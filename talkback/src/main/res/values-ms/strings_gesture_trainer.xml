@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Ketik <xliff:g id="taps">%1$s</xliff:g> dengan <xliff:g id="fingers">%2$s</xliff:g>. Letakkan jari serentak dan angkat serentak, dengan pantas, tanpa menggelongsor.</string>
     <string name="gesture_trainer_how_taps_quick">Pastikan ketikan pantas dan di tempat yang sama: ketikan seterusnya mesti berlaku dalam <xliff:g id="gap">%1$d</xliff:g> ms selepas ketikan sebelumnya.</string>
     <string name="gesture_trainer_how_hold">Letakkan <xliff:g id="fingers">%1$s</xliff:g> pada skrin serentak dan tahan tanpa bergerak, tanpa menggelongsor, sekurang-kurangnya <xliff:g id="hold">%2$d</xliff:g> ms.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Jika tiada perintah lain ditetapkan, gerak isyarat ini mematikan SandFly. Dalam jurulatih, gerak isyarat ini tidak menjalankan apa-apa.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Jika tiada perintah lain ditetapkan, gerak isyarat ini mematikan Karsa. Dalam jurulatih, gerak isyarat ini tidak menjalankan apa-apa.</string>
     <string name="gesture_trainer_how_taps_hold">Ketik <xliff:g id="taps">%1$s</xliff:g> dengan <xliff:g id="fingers">%2$s</xliff:g>, dan pada ketikan terakhir biarkan jari pada skrin, tanpa bergerak, sekurang-kurangnya <xliff:g id="hold">%3$d</xliff:g> ms.</string>
     <string name="gesture_trainer_how_three_finger_hand">Gunakan ibu jari, jari telunjuk dan jari hantu.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Letakkan jari telunjuk dan jari hantu bersebelahan, dan ibu jari serta jari manis beberapa sentimeter jauhnya di kedua-dua sisi. Kemudian rapatkan keempat-empat hujung jari ke satu titik.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Goncangan lemah. <xliff:g id="setting">%1$s</xliff:g> yang lebih tinggi mengesan goncangan yang lebih lemah, dan mungkin mengesan telefon yang dibawa sebagai goncangan.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Leretan kedua bermula lewat. <xliff:g id="setting">%1$s</xliff:g> yang lebih lama membenarkan leretan kedua yang lebih lewat, dan leretan tunggal kemudian menunggu lebih lama sebelum dijalankan.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> hidup.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> mati: leretan dua jari menatal apl, dan gosokan kebanyakannya menatal juga. Dengan tetapan ini hidup, leretan dua jari menjalankan perintah SandFly dan tidak menatal.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> mati: leretan dua jari menatal apl, dan gosokan kebanyakannya menatal juga. Dengan tetapan ini hidup, leretan dua jari menjalankan perintah Karsa dan tidak menatal.</string>
     <string name="gesture_trainer_measure_first_stroke">leretan pertama <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">leretan kedua <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">seluruh gerak isyarat <xliff:g id="ms">%1$d</xliff:g> ms</string>

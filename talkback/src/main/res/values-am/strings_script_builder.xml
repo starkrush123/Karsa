@@ -162,7 +162,7 @@
     <string name="script_builder_speech_find">የሚተካ ጽሑፍ</string>
     <string name="script_builder_speech_replace_with">በዚህ ተካ</string>
     <string name="script_builder_speech_text">ጽሑፍ</string>
-    <string name="script_builder_speech_text_help">{text} SandFly የሚናገረው ነው።</string>
+    <string name="script_builder_speech_text_help">{text} Karsa የሚናገረው ነው።</string>
     <string name="script_builder_when_app_leave">መተግበሪያው ሲዘጋ</string>
     <string name="script_builder_when_text_change">ጽሑፍ ሲቀየር</string>
     <string name="script_builder_when_content_change">ማያ ገጹ ሲቀየር</string>
@@ -182,7 +182,7 @@
     <string name="script_builder_time">ሰዓት</string>
     <string name="script_builder_time_error">እንደ 08:30 ያለ ሰዓት ያስገቡ</string>
     <string name="script_builder_command_defaults">ሲጋራ ነባሪዎች</string>
-    <string name="script_builder_command_menu">በSandFly ምናሌ ውስጥ</string>
+    <string name="script_builder_command_menu">በKarsa ምናሌ ውስጥ</string>
     <string name="script_builder_command_control">እንደ የንባብ መቆጣጠሪያ</string>
     <string name="script_builder_command_gesture">የእጅ ምልክት</string>
     <string name="script_builder_command_keys">ቁልፎች</string>
@@ -219,7 +219,7 @@
         <item quantity="other">እስከ %1$d ደረጃዎች</item>
     </plurals>
     <string name="script_builder_change_speech">ንግግር ቀይር</string>
-    <string name="script_builder_change_speech_summary">SandFly ለንጥሉ የሚናገረውን አስወግድ፣ ተካ ወይም ቅደም ተከተሉን ቀይር</string>
+    <string name="script_builder_change_speech_summary">Karsa ለንጥሉ የሚናገረውን አስወግድ፣ ተካ ወይም ቅደም ተከተሉን ቀይር</string>
     <string name="script_builder_edits">አርትዖቶች</string>
     <string name="script_builder_add_edit">አርትዖት አክል</string>
     <string name="script_builder_edit_remove">ጽሑፍ አስወግድ</string>
@@ -272,9 +272,9 @@
     <string name="script_builder_read_place">በውስጡ ያለ ንጥል %1$s</string>
     <string name="script_builder_read_text_before">ከእሱ በፊት ያለ ጽሑፍ</string>
     <string name="script_builder_read_above">ባዶ ከሆነ ከላይ ያለውን ንጥል ተጠቀም</string>
-    <string name="script_ai_build">በSandFly Pro ስክሪፕት ገንባ</string>
-    <string name="script_ai_change">በSandFly Pro ቀይር</string>
-    <string name="script_ai_review">በSandFly Pro የተጻፈ</string>
+    <string name="script_ai_build">በKarsa Pro ስክሪፕት ገንባ</string>
+    <string name="script_ai_change">በKarsa Pro ቀይር</string>
+    <string name="script_ai_review">በKarsa Pro የተጻፈ</string>
     <string name="script_ai_held">እስኪቀበሉት ድረስ አይፈቀድም፦ %1$s</string>
     <string name="script_ai_accept">ተቀበል</string>
     <string name="script_ai_ask_changes">ለውጦችን ጠይቅ</string>

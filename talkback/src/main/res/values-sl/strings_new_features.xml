@@ -6,7 +6,7 @@
     <string name="new_features_0_8_0_commands_title">Ukazi in nastavitve</string>
     <string name="new_features_0_8_0_speech_title">Zvok, govor in prepoznavanje</string>
     <string name="new_features_0_8_0_gesture_trainer_heading">Vadnica potez</string>
-    <string name="new_features_0_8_0_gesture_trainer">Vadnica potez izmeri vaše poteze glede na omejitve, ki jih uporablja SandFly, in navede nastavitve, ki jih morate spremeniti. Odprite Nastavitve, Pomoč in povratne informacije, Vadnica potez, izberite skupino in vsako potezo izvedite 3-krat. Zahteva Android 13 ali novejšo različico.</string>
+    <string name="new_features_0_8_0_gesture_trainer">Vadnica potez izmeri vaše poteze glede na omejitve, ki jih uporablja Karsa, in navede nastavitve, ki jih morate spremeniti. Odprite Nastavitve, Pomoč in povratne informacije, Vadnica potez, izberite skupino in vsako potezo izvedite 3-krat. Zahteva Android 13 ali novejšo različico.</string>
     <string name="new_features_0_8_0_taps_heading">Trikratni dotik in Štirikratni dotik</string>
     <string name="new_features_0_8_0_taps">Dotiki z enim prstom kjer koli na zaslonu. Odprite Nastavitve, Poteze, 1 prst. Privzeto nimajo ukaza in zahtevajo Android 13 ali novejšo različico.</string>
     <string name="new_features_0_8_0_hold_touch_heading">Pridrži dotik na elementu v fokusu</string>
@@ -14,15 +14,15 @@
     <string name="new_features_0_8_0_blackberry_heading">Način BlackBerry</string>
     <string name="new_features_0_8_0_blackberry">Poteze, tipke in zvoki, podobni tistim v BlackBerry 10 Screen Reader. Odprite Nastavitve, Profili nastavitev, Način BlackBerry, ali uporabite ukaz »Vklop ali izklop načina BlackBerry«.</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">Vadba tipkovnice</string>
-    <string name="new_features_0_8_0_keyboard_practice">SandFly izgovori vsako tipko, ki jo pritisnete, in ukaz, ki ga izvede, ne da bi ga izvedel. Odprite Nastavitve, Pomoč in povratne informacije, Vadba tipkovnice, ali v razporeditvi tipk VoiceOver pritisnite tipko za SandFly + K. Za ustavitev znova pritisnite te tipke, Nazaj ali Esc.</string>
+    <string name="new_features_0_8_0_keyboard_practice">Karsa izgovori vsako tipko, ki jo pritisnete, in ukaz, ki ga izvede, ne da bi ga izvedel. Odprite Nastavitve, Pomoč in povratne informacije, Vadba tipkovnice, ali v razporeditvi tipk VoiceOver pritisnite tipko za Karsa + K. Za ustavitev znova pritisnite te tipke, Nazaj ali Esc.</string>
     <string name="new_features_0_8_0_suggestions_heading">Samopopravljanje in Predlogi besed</string>
-    <string name="new_features_0_8_0_suggestions">Tipkovnica SandFly lahko popravi napačno črkovane besede in prikaže predloge za besedo, ki jo tipkate. Puščica gor in Puščica dol se premikata po predlogih, Enter pa vnese enega. Odprite Nastavitve, Tipkanje, Fizična tipkovnica. Obe možnosti sta privzeto izklopljeni.</string>
+    <string name="new_features_0_8_0_suggestions">Tipkovnica Karsa lahko popravi napačno črkovane besede in prikaže predloge za besedo, ki jo tipkate. Puščica gor in Puščica dol se premikata po predlogih, Enter pa vnese enega. Odprite Nastavitve, Tipkanje, Fizična tipkovnica. Obe možnosti sta privzeto izklopljeni.</string>
     <string name="new_features_0_8_0_password_heading">Izgovarjaj znake gesla</string>
-    <string name="new_features_0_8_0_password">S tipkovnico SandFly SandFly izgovori znake, vtipkane v polje za geslo. Odprite Nastavitve, Tipkanje, Fizična tipkovnica, Izgovarjaj znake gesla. Ukaz »Črkovanje polja za geslo« v Nastavitve, Ukazi, Urejanje besedila črkuje polje.</string>
+    <string name="new_features_0_8_0_password">S tipkovnico Karsa Karsa izgovori znake, vtipkane v polje za geslo. Odprite Nastavitve, Tipkanje, Fizična tipkovnica, Izgovarjaj znake gesla. Ukaz »Črkovanje polja za geslo« v Nastavitve, Ukazi, Urejanje besedila črkuje polje.</string>
     <string name="new_features_0_8_0_send_key_heading">Tipka za pošiljanje</string>
     <string name="new_features_0_8_0_send_key">Na telefonu s tipkovnico tipka za pošiljanje pritisne gumb Pošlji v aplikacijah za sporočanje.</string>
     <string name="new_features_0_8_0_browse_mode_heading">Hitro iskanje in brskalni način</string>
-    <string name="new_features_0_8_0_browse_mode">V brskalnem načinu se s tipko za hitro iskanje in črko premaknete na naslednji element, ki se začne s to črko. Odprite Nastavitve, Bližnjične tipke, Hitro iskanje. Razporeditev Posamezne tipke za telefon s tipkovnico ima brskalni način: dvakrat pritisnite tipko za SandFly.</string>
+    <string name="new_features_0_8_0_browse_mode">V brskalnem načinu se s tipko za hitro iskanje in črko premaknete na naslednji element, ki se začne s to črko. Odprite Nastavitve, Bližnjične tipke, Hitro iskanje. Razporeditev Posamezne tipke za telefon s tipkovnico ima brskalni način: dvakrat pritisnite tipko za Karsa.</string>
     <string name="new_features_0_8_0_braille_heading">Brajica</string>
     <string name="new_features_0_8_0_braille">Nove brajevske tabele: indonezijščina in Braillova pisava Unicode. Odprite Nastavitve, Brajica, Braillova tipkovnica, Jeziki, Dodajanje jezika. »Ohranitev odprte tipkovnice po pošiljanju« in »Vrnitev na prejšnjo tipkovnico« sta v Nastavitve, Brajica, Braillova tipkovnica.</string>
     <string name="new_features_0_8_0_voice_editing_heading">Začni glasovno urejanje</string>
@@ -38,7 +38,7 @@
     <string name="new_features_0_8_0_tiles_heading">Ploščice aplikacij in Sistemske ploščice</string>
     <string name="new_features_0_8_0_tiles">Kategoriji ukazov, ki aktivirata ploščice hitrih nastavitev. Odprite Nastavitve, Ukazi.</string>
     <string name="new_features_0_8_0_search_commands_heading">Iskanje ukazov</string>
-    <string name="new_features_0_8_0_search_commands">Iskalno polje na vrhu Nastavitve, Ukazi prikaže ukaze, ki se ujemajo z besedami, ki jih vtipkate. Zaslon vsakega ukaza ima »Izvedi potezo«, »Zaženi ukaz« in »Dodaj v meni SandFly«.</string>
+    <string name="new_features_0_8_0_search_commands">Iskalno polje na vrhu Nastavitve, Ukazi prikaže ukaze, ki se ujemajo z besedami, ki jih vtipkate. Zaslon vsakega ukaza ima »Izvedi potezo«, »Zaženi ukaz« in »Dodaj v meni Karsa«.</string>
     <string name="new_features_0_8_0_help_heading">Pomoč</string>
     <string name="new_features_0_8_0_help">»Pomoč« v vrstici aplikacije na zaslonih nastavitev odpre razdelek uporabniškega priročnika o tem zaslonu.</string>
     <string name="new_features_0_8_0_script_code_heading">Koda skripte</string>

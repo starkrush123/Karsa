@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_gesture_layout">Rozložení gest</string>
-    <string name="gesture_layout_sandfly">Gesta SandFly</string>
+    <string name="gesture_layout_karsa">Gesta Karsa</string>
     <string name="gesture_layout_voiceover">Gesta VoiceOver</string>
     <string name="gesture_layout_dialog_title">Vyberte gesta</string>
-    <string name="title_pref_handle_two_finger_swipes">Zpracovávat přejetí dvěma prsty v SandFly</string>
+    <string name="title_pref_handle_two_finger_swipes">Zpracovávat přejetí dvěma prsty v Karsa</string>
     <string name="title_pref_shortcut_4finger_1tap_top">Klepnutí čtyřmi prsty v horní polovině</string>
     <string name="title_pref_shortcut_4finger_1tap_bottom">Klepnutí čtyřmi prsty v dolní polovině</string>
     <string name="shortcut_speak_position">Oznámit pozici</string>

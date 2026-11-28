@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">Skref til að endurskapa</string>
     <string name="title_pref_problem_report_email">Tölvupóstur fyrir svör</string>
     <string name="title_pref_problem_report_device">Láta upplýsingar um tæki fylgja</string>
-    <string name="title_pref_problem_report_log">Láta SandFly-annál fylgja</string>
+    <string name="title_pref_problem_report_log">Láta Karsa-annál fylgja</string>
     <string name="summary_pref_problem_report_log">Getur innihaldið texta af skjánum</string>
     <string name="title_pref_problem_report_send">Senda</string>
     <string name="summary_pref_problem_report_sending">Sendir</string>

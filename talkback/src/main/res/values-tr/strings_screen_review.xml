@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Satır sonunu incele</string>
     <string name="keycombo_menu_review_click">İnceleme imlecinde tıkla</string>
     <string name="keycombo_menu_review_long_click">İnceleme imlecinde uzun tıkla</string>
-    <string name="keycombo_menu_review_move_to_focus">İnceleme imlecini SandFly odağına taşı</string>
-    <string name="keycombo_menu_focus_review_cursor">SandFly odağını inceleme imlecine taşı</string>
+    <string name="keycombo_menu_review_move_to_focus">İnceleme imlecini Karsa odağına taşı</string>
+    <string name="keycombo_menu_focus_review_cursor">Karsa odağını inceleme imlecine taşı</string>
     <string name="keycombo_menu_review_cursor_on">İnceleme imlecini aç</string>
     <string name="keycombo_menu_review_cursor_off">İnceleme imlecini kapat</string>
     <string name="keycombo_menu_recognize_screen_text">Ekrandaki metni tanı</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">Sonraki nesne yok</string>
     <string name="object_navigation_no_previous">Önceki nesne yok</string>
     <string name="no_focusable_item">Odaklanılabilir öğe yok</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">SandFly tuşu olmadan basılan tuşları bu uygulamaya ilet</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Karsa tuşu olmadan basılan tuşları bu uygulamaya ilet</string>
     <string name="pass_keys_to_app_on">Tuşlar %1$s uygulamasına iletiliyor</string>
     <string name="pass_keys_to_app_off">Tuşlar %1$s uygulamasına iletilmiyor</string>
     <plurals name="object_navigation_group">
         <item quantity="one">Grup, %d öğe</item>
         <item quantity="other">Grup, %d öğe</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">SandFly klavye girişini aç veya kapat</string>
-    <string name="keyboard_input_off">SandFly klavye girişi kapalı</string>
-    <string name="keyboard_input_on">SandFly klavye girişi açık</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Karsa klavye girişini aç veya kapat</string>
+    <string name="keyboard_input_off">Karsa klavye girişi kapalı</string>
+    <string name="keyboard_input_on">Karsa klavye girişi açık</string>
 </resources>

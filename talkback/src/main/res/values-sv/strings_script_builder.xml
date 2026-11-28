@@ -162,7 +162,7 @@
     <string name="script_builder_speech_find">Text att ersätta</string>
     <string name="script_builder_speech_replace_with">Ersätt med</string>
     <string name="script_builder_speech_text">Text</string>
-    <string name="script_builder_speech_text_help">{text} är det som SandFly skulle säga.</string>
+    <string name="script_builder_speech_text_help">{text} är det som Karsa skulle säga.</string>
     <string name="script_builder_when_app_leave">När appen stängs</string>
     <string name="script_builder_when_text_change">När text ändras</string>
     <string name="script_builder_when_content_change">När skärmen ändras</string>
@@ -182,7 +182,7 @@
     <string name="script_builder_time">Tid</string>
     <string name="script_builder_time_error">Ange en tid, till exempel 08:30</string>
     <string name="script_builder_command_defaults">Standardvärden vid delning</string>
-    <string name="script_builder_command_menu">I SandFly-menyn</string>
+    <string name="script_builder_command_menu">I Karsa-menyn</string>
     <string name="script_builder_command_control">Som läsinställning</string>
     <string name="script_builder_command_gesture">Rörelse</string>
     <string name="script_builder_command_keys">Tangenter</string>
@@ -219,7 +219,7 @@
         <item quantity="other">Upp till %1$d nivåer</item>
     </plurals>
     <string name="script_builder_change_speech">Ändra tal</string>
-    <string name="script_builder_change_speech_summary">Ta bort, ersätt eller ändra ordning på det SandFly säger för objektet</string>
+    <string name="script_builder_change_speech_summary">Ta bort, ersätt eller ändra ordning på det Karsa säger för objektet</string>
     <string name="script_builder_edits">Redigeringar</string>
     <string name="script_builder_add_edit">Lägg till redigering</string>
     <string name="script_builder_edit_remove">Ta bort text</string>
@@ -272,9 +272,9 @@
     <string name="script_builder_read_place">Objekt %1$s i det</string>
     <string name="script_builder_read_text_before">Text före</string>
     <string name="script_builder_read_above">Om tom, använd objektet ovanför</string>
-    <string name="script_ai_build">Bygg ett skript med SandFly Pro</string>
-    <string name="script_ai_change">Ändra med SandFly Pro</string>
-    <string name="script_ai_review">Skrivet av SandFly Pro</string>
+    <string name="script_ai_build">Bygg ett skript med Karsa Pro</string>
+    <string name="script_ai_change">Ändra med Karsa Pro</string>
+    <string name="script_ai_review">Skrivet av Karsa Pro</string>
     <string name="script_ai_held">Inte tillåtet förrän det godkänts: %1$s</string>
     <string name="script_ai_accept">Godkänn</string>
     <string name="script_ai_ask_changes">Be om ändringar</string>

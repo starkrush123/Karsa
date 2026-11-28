@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_scripts">Skriptit</string>
-    <string name="summary_pref_scripts">Muuta SandFlyn toimintaa sovelluksissa</string>
+    <string name="summary_pref_scripts">Muuta Karsan toimintaa sovelluksissa</string>
     <string name="script_import">Tuo skripti</string>
-    <string name="script_install_label">Asenna SandFly-skripti</string>
+    <string name="script_install_label">Asenna Karsa-skripti</string>
     <string name="script_import_nothing">Asennettavaa skriptitiedostoa ei ole.</string>
     <string name="script_import_cannot_open">Tiedostoa ei voitu avata.</string>
     <string name="script_import_repository">Linkki osoittaa koko tietovarastoon. Avaa haluamasi skripti ja jaa sen linkki.</string>
@@ -27,13 +27,13 @@
     <string name="script_author">Tekijä: <xliff:g id="author">%1$s</xliff:g></string>
     <string name="script_install_title">Asennetaanko <xliff:g id="name">%1$s</xliff:g>?</string>
     <string name="script_install_can">Se voi:</string>
-    <string name="script_signed">SandFlyn allekirjoittama.</string>
-    <string name="script_signature_changed">SandFly-allekirjoitus ei täsmää: muutettu allekirjoittamisen jälkeen tai ei SandFlyn allekirjoittama.</string>
-    <string name="script_unsigned">Ei SandFlyn allekirjoittama.</string>
+    <string name="script_signed">Karsan allekirjoittama.</string>
+    <string name="script_signature_changed">Karsa-allekirjoitus ei täsmää: muutettu allekirjoittamisen jälkeen tai ei Karsan allekirjoittama.</string>
+    <string name="script_unsigned">Ei Karsan allekirjoittama.</string>
     <string name="script_from_file">Tiedostosta.</string>
     <string name="script_from_link">Linkistä <xliff:g id="link">%1$s</xliff:g>.</string>
     <string name="script_from_source">Skriptilähteestä <xliff:g id="source">%1$s</xliff:g>.</string>
-    <string name="script_from_sandfly">Sisältyy SandFlyhin.</string>
+    <string name="script_from_karsa">Sisältyy Karsahin.</string>
     <string name="script_install_no_permissions">Lupia ei tarvita.</string>
     <string name="script_install_button">Asenna</string>
     <string name="script_update_title">Päivitetäänkö <xliff:g id="name">%1$s</xliff:g> versioon <xliff:g id="version">%2$s</xliff:g>?</string>
@@ -47,15 +47,15 @@
     <string name="script_permission_sensitive"><xliff:g id="permission">%1$s</xliff:g>. Salli vain luotetuille skripteille.</string>
     <string name="script_permission_screen">Lukea näyttöä</string>
     <string name="script_permission_actions">Napauttaa, vierittää, kirjoittaa ja siirtää kohdistusta</string>
-    <string name="script_permission_speech">Vastaanottaa ja muuttaa SandFlyn puhetta</string>
+    <string name="script_permission_speech">Vastaanottaa ja muuttaa Karsan puhetta</string>
     <string name="script_permission_passwords">Lukea salasanakenttiä</string>
-    <string name="script_permission_input">Lisätä eleitä, näppäimiä, valikkokohteita ja lukuasetuksia sekä suorittaa SandFlyn komentoja</string>
+    <string name="script_permission_input">Lisätä eleitä, näppäimiä, valikkokohteita ja lukuasetuksia sekä suorittaa Karsan komentoja</string>
     <string name="script_permission_network">Käyttää internetiä</string>
     <string name="script_permission_clipboard">Lukea ja muuttaa leikepöytää</string>
     <string name="script_permission_notifications">Lukea ja muuttaa luettavia ilmoituksia</string>
     <string name="script_permission_events">Nähdä kaikki toiminta kaikissa sovelluksissa, myös kirjoittaminen</string>
     <string name="script_permission_dialogs">Näyttää valintaikkunoita minkä tahansa sovelluksen päällä</string>
-    <string name="script_permission_java">Suorittaa Java-koodia kaikilla SandFlyn käyttöoikeuksilla kaikissa sovelluksissa</string>
+    <string name="script_permission_java">Suorittaa Java-koodia kaikilla Karsan käyttöoikeuksilla kaikissa sovelluksissa</string>
     <string name="script_dialog_title"><xliff:g id="script">%1$s</xliff:g>: <xliff:g id="title">%2$s</xliff:g></string>
     <string name="script_enabled">Ota käyttöön</string>
     <string name="script_permissions_title">Luvat</string>
@@ -70,7 +70,7 @@
     <string name="script_move_down">Suorita myöhemmin</string>
     <string name="script_order_summary">Järjestys skripteille, jotka muuttavat samaa puhetta. Sovellusskriptit suoritetaan ensin.</string>
     <string name="script_log">Loki</string>
-    <string name="script_log_summary">Tulosteet ja virheet SandFlyn käynnistymisen jälkeen</string>
+    <string name="script_log_summary">Tulosteet ja virheet Karsan käynnistymisen jälkeen</string>
     <string name="script_clear_storage">Tyhjennä tallennetut tiedot</string>
     <string name="script_storage_cleared">Tallennetut tiedot tyhjennetty</string>
     <string name="script_remove">Poista</string>
@@ -82,9 +82,9 @@
     <string name="script_log_copy">Kopioi loki</string>
     <string name="script_log_copied">Loki kopioitu</string>
     <string name="script_log_entry"><xliff:g id="time">%1$s</xliff:g>, <xliff:g id="level">%2$s</xliff:g></string>
-    <string name="script_api_too_old">Vaatii skripti-API:n <xliff:g id="needed">%1$d</xliff:g> tai uudemman. Tässä SandFlyssa on <xliff:g id="current">%2$d</xliff:g>, joten osat eivät ehkä toimi.</string>
-    <string name="script_api_untested">Testattu skripti-API:iin <xliff:g id="tested">%1$d</xliff:g> asti. Tässä SandFlyssa on <xliff:g id="current">%2$d</xliff:g>, joten se ei ehkä toimi odotetusti.</string>
-    <string name="script_state_incompatible">Ei ehkä toimi tämän SandFlyn kanssa</string>
+    <string name="script_api_too_old">Vaatii skripti-API:n <xliff:g id="needed">%1$d</xliff:g> tai uudemman. Tässä Karsassa on <xliff:g id="current">%2$d</xliff:g>, joten osat eivät ehkä toimi.</string>
+    <string name="script_api_untested">Testattu skripti-API:iin <xliff:g id="tested">%1$d</xliff:g> asti. Tässä Karsassa on <xliff:g id="current">%2$d</xliff:g>, joten se ei ehkä toimi odotetusti.</string>
+    <string name="script_state_incompatible">Ei ehkä toimi tämän Karsan kanssa</string>
     <string name="script_api_range">Skripti-API <xliff:g id="min">%1$d</xliff:g>–<xliff:g id="tested">%2$d</xliff:g></string>
     <string name="script_compatibility_title">Yhteensopivuus</string>
     <string name="script_install_anyway">Asenna silti</string>
@@ -103,13 +103,13 @@
     <string name="summary_copy_screen_tree_menu">Kopioi kaikki näytön kohteet tekstinä skriptien kirjoittamista varten</string>
     <string name="script_inspect_clip_label">Kohteen tiedot</string>
     <string name="summary_inspect_item_menu">Näyttää valitun kohteen tiedot skriptien ja makrojen kirjoittamista varten</string>
-    <string name="script_keys_backtalk_modifier">SandFly-muokkausnäppäin</string>
+    <string name="script_keys_backtalk_modifier">Karsa-muokkausnäppäin</string>
     <string name="script_keys_then"><xliff:g id="first">%1$s</xliff:g>, sitten <xliff:g id="second">%2$s</xliff:g></string>
     <string name="script_commands_category">Komennot</string>
-    <string name="script_commands_summary">Käynnissä olevan skriptin eleet ja näppäimet ohittavat SandFlyn omat. Poista yksi käytöstä, jos haluat säilyttää SandFlyn oman.</string>
+    <string name="script_commands_summary">Käynnissä olevan skriptin eleet ja näppäimet ohittavat Karsan omat. Poista yksi käytöstä, jos haluat säilyttää Karsan oman.</string>
     <string name="script_binding_gesture">Ele: <xliff:g id="gesture">%1$s</xliff:g></string>
     <string name="script_binding_keys">Näppäimet: <xliff:g id="keys">%1$s</xliff:g></string>
-    <string name="script_binding_menu">SandFly-valikko</string>
+    <string name="script_binding_menu">Karsa-valikko</string>
     <string name="script_binding_control">Lukuasetukset</string>
     <string name="script_binding_none">Ei mitään</string>
     <string name="script_binding_turn_on">Ota käyttöön</string>
@@ -117,7 +117,7 @@
     <string name="script_binding_restore">Palauta oletukset</string>
     <string name="script_binding_restored">Oletukset palautettu</string>
     <string name="script_binding_perform">Tee ele tai paina näppäimiä</string>
-    <string name="script_binding_perform_summary">Määritä seuraava ele tai SandFly-muokkausnäppäimen kanssa painetut näppäimet</string>
+    <string name="script_binding_perform_summary">Määritä seuraava ele tai Karsa-muokkausnäppäimen kanssa painetut näppäimet</string>
     <string name="script_binding_perform_message">Tee ele tai paina näppäimiä.</string>
     <string name="script_binding_assign_title">Määritetäänkö <xliff:g id="binding">%1$s</xliff:g> komennolle <xliff:g id="command">%2$s</xliff:g>?</string>
     <string name="script_binding_assign">Määritä</string>
@@ -168,7 +168,7 @@
     <string name="item_details_script">Skriptin tiedot</string>
     <string name="item_details_app">Sovellus</string>
     <string name="script_permission_system">Palata takaisin tai aloitusnäytölle, avata ilmoituksia, näyttää sovellusluettelon, avata sovelluksia, asetuksia ja linkkejä, lähettää intentejä sovelluksille, muuttaa äänenvoimakkuutta, soittoäänitilaa ja laiteasetuksia, kuten Wi-Fiä ja taskulamppua, ohjata median toistoa, asettaa ajastimia ja herätyksiä sekä aloittaa puheluita ja viestejä</string>
-    <string name="script_from_code">Kirjoitettu SandFlyssa.</string>
+    <string name="script_from_code">Kirjoitettu Karsassa.</string>
     <string name="script_code_view">Näytä koodi</string>
     <string name="script_code_edit">Muokkaa koodia</string>
     <string name="script_code_new">Uusi skripti koodista</string>

@@ -2,10 +2,10 @@ plugins {
     id 'com.android.library'
 }
 
-// The shell service that Shizuku runs as the shell user, in SandFly's full build and in the SandFly
+// The shell service that Shizuku runs as the shell user, in Karsa's full build and in the Karsa
 // add-on.
 android {
-    namespace = "io.github.aaron_gh.sandfly.shizuku.service"
+    namespace = "io.github.starkrush123.karsa.shizuku.service"
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }

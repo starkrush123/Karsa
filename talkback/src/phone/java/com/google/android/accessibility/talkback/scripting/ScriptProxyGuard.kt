@@ -23,7 +23,7 @@ import party.iroiro.luajava.LuaException
 
 /**
  * Makes a script's Java proxy safe to call after the script has unloaded. LuaJava throws then, and
- * on the main thread that would stop SandFly. The prelude calls this for every `java.proxy`.
+ * on the main thread that would stop Karsa. The prelude calls this for every `java.proxy`.
  */
 object ScriptProxyGuard {
   private const val CLOSED = "lua state closed"

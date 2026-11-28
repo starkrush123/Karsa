@@ -51,7 +51,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 public final class ContinuousCopy {
 
   private static final String TAG = "ContinuousCopy";
-  private static final String WAKE_LOCK_TAG = "SandFly:ContinuousCopy";
+  private static final String WAKE_LOCK_TAG = "Karsa:ContinuousCopy";
 
   /** The most items collected. */
   @VisibleForTesting static final int MAX_ITEMS = 2000;

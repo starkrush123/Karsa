@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">مراحل بازتولید مشکل</string>
     <string name="title_pref_problem_report_email">ایمیل برای پاسخ</string>
     <string name="title_pref_problem_report_device">گنجاندن اطلاعات دستگاه</string>
-    <string name="title_pref_problem_report_log">گنجاندن گزارش SandFly</string>
+    <string name="title_pref_problem_report_log">گنجاندن گزارش Karsa</string>
     <string name="summary_pref_problem_report_log">ممکن است حاوی متنی از صفحه باشد</string>
     <string name="title_pref_problem_report_send">ارسال</string>
     <string name="summary_pref_problem_report_sending">در حال ارسال</string>

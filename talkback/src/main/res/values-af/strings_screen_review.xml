@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Hersien einde van reël</string>
     <string name="keycombo_menu_review_click">Klik by hersieningswyser</string>
     <string name="keycombo_menu_review_long_click">Langklik by hersieningswyser</string>
-    <string name="keycombo_menu_review_move_to_focus">Skuif hersieningswyser na SandFly-fokus</string>
-    <string name="keycombo_menu_focus_review_cursor">Skuif SandFly-fokus na hersieningswyser</string>
+    <string name="keycombo_menu_review_move_to_focus">Skuif hersieningswyser na Karsa-fokus</string>
+    <string name="keycombo_menu_focus_review_cursor">Skuif Karsa-fokus na hersieningswyser</string>
     <string name="keycombo_menu_review_cursor_on">Skakel hersieningswyser aan</string>
     <string name="keycombo_menu_review_cursor_off">Skakel hersieningswyser af</string>
     <string name="keycombo_menu_recognize_screen_text">Herken teks op skerm</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">Geen volgende objek nie</string>
     <string name="object_navigation_no_previous">Geen vorige objek nie</string>
     <string name="no_focusable_item">Geen fokusbare item nie</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">Stuur sleutels sonder die SandFly-sleutel na hierdie app</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Stuur sleutels sonder die Karsa-sleutel na hierdie app</string>
     <string name="pass_keys_to_app_on">Sleutels gaan na %1$s</string>
     <string name="pass_keys_to_app_off">Sleutels gaan nie na %1$s nie</string>
     <plurals name="object_navigation_group">
         <item quantity="one">Groep, %d item</item>
         <item quantity="other">Groep, %d items</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">Skakel SandFly-sleutelbordinvoer aan of af</string>
-    <string name="keyboard_input_off">SandFly-sleutelbordinvoer af</string>
-    <string name="keyboard_input_on">SandFly-sleutelbordinvoer aan</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Skakel Karsa-sleutelbordinvoer aan of af</string>
+    <string name="keyboard_input_off">Karsa-sleutelbordinvoer af</string>
+    <string name="keyboard_input_on">Karsa-sleutelbordinvoer aan</string>
 </resources>

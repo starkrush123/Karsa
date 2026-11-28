@@ -6,7 +6,7 @@
     <string name="new_features_0_8_0_commands_title">命令和设置</string>
     <string name="new_features_0_8_0_speech_title">声音、语音和识别</string>
     <string name="new_features_0_8_0_gesture_trainer_heading">手势训练器</string>
-    <string name="new_features_0_8_0_gesture_trainer">手势训练器根据 SandFly 使用的限值测量您的手势，并指出需要更改的设置。依次前往“设置”、“帮助和反馈”、“手势训练器”，选择一个组，然后将每个手势做 3 次。需要 Android 13 或更高版本。</string>
+    <string name="new_features_0_8_0_gesture_trainer">手势训练器根据 Karsa 使用的限值测量您的手势，并指出需要更改的设置。依次前往“设置”、“帮助和反馈”、“手势训练器”，选择一个组，然后将每个手势做 3 次。需要 Android 13 或更高版本。</string>
     <string name="new_features_0_8_0_taps_heading">三击和四击</string>
     <string name="new_features_0_8_0_taps">在屏幕任意位置进行的单指点按。依次前往“设置”、“手势”、“单指”。默认未分配命令，需要 Android 13 或更高版本。</string>
     <string name="new_features_0_8_0_hold_touch_heading">在焦点项上保持触摸</string>
@@ -14,15 +14,15 @@
     <string name="new_features_0_8_0_blackberry_heading">BlackBerry 模式</string>
     <string name="new_features_0_8_0_blackberry">与 BlackBerry 10 Screen Reader 类似的手势、按键和提示音。依次前往“设置”、“设置配置”、“BlackBerry 模式”，或使用“开启或关闭 BlackBerry 模式”命令。</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">键盘练习</string>
-    <string name="new_features_0_8_0_keyboard_practice">SandFly 会读出您按下的每个键及其运行的命令，但不运行命令。依次前往“设置”、“帮助和反馈”、“键盘练习”，或在 VoiceOver 按键映射中按 SandFly 键 + K。再次按这些键、返回键或 Esc 键即可停止。</string>
+    <string name="new_features_0_8_0_keyboard_practice">Karsa 会读出您按下的每个键及其运行的命令，但不运行命令。依次前往“设置”、“帮助和反馈”、“键盘练习”，或在 VoiceOver 按键映射中按 Karsa 键 + K。再次按这些键、返回键或 Esc 键即可停止。</string>
     <string name="new_features_0_8_0_suggestions_heading">自动更正和字词建议</string>
-    <string name="new_features_0_8_0_suggestions">SandFly 键盘可以更正拼错的字词，并列出您正在输入的字词的建议。向上箭头和向下箭头可在建议之间移动，Enter 键可输入其中一个建议。依次前往“设置”、“输入”、“实体键盘”。两者默认均为关闭。</string>
+    <string name="new_features_0_8_0_suggestions">Karsa 键盘可以更正拼错的字词，并列出您正在输入的字词的建议。向上箭头和向下箭头可在建议之间移动，Enter 键可输入其中一个建议。依次前往“设置”、“输入”、“实体键盘”。两者默认均为关闭。</string>
     <string name="new_features_0_8_0_password_heading">读出密码字符</string>
-    <string name="new_features_0_8_0_password">使用 SandFly 键盘时，SandFly 会读出在密码字段中输入的字符。依次前往“设置”、“输入”、“实体键盘”、“读出密码字符”。“设置”、“命令”、“文本编辑”中的“拼读密码字段”可拼读该字段。</string>
+    <string name="new_features_0_8_0_password">使用 Karsa 键盘时，Karsa 会读出在密码字段中输入的字符。依次前往“设置”、“输入”、“实体键盘”、“读出密码字符”。“设置”、“命令”、“文本编辑”中的“拼读密码字段”可拼读该字段。</string>
     <string name="new_features_0_8_0_send_key_heading">发送键</string>
     <string name="new_features_0_8_0_send_key">在键盘手机上，发送键会按下消息应用中的“发送”按钮。</string>
     <string name="new_features_0_8_0_browse_mode_heading">快速搜索和浏览模式</string>
-    <string name="new_features_0_8_0_browse_mode">在浏览模式下，按快速搜索键和一个字母可移到以该字母开头的下一项。依次前往“设置”、“键盘快捷键”、“快速搜索”。“键盘手机单键按键映射”支持浏览模式：按两次 SandFly 键。</string>
+    <string name="new_features_0_8_0_browse_mode">在浏览模式下，按快速搜索键和一个字母可移到以该字母开头的下一项。依次前往“设置”、“键盘快捷键”、“快速搜索”。“键盘手机单键按键映射”支持浏览模式：按两次 Karsa 键。</string>
     <string name="new_features_0_8_0_braille_heading">盲文</string>
     <string name="new_features_0_8_0_braille">新的盲文表：印度尼西亚语和 Unicode 盲文。依次前往“设置”、“盲文”、“盲文键盘”、“语言”、“添加语言”。“发送后保持键盘打开”和“返回上一个键盘”位于“设置”、“盲文”、“盲文键盘”中。</string>
     <string name="new_features_0_8_0_voice_editing_heading">开始语音编辑</string>
@@ -38,7 +38,7 @@
     <string name="new_features_0_8_0_tiles_heading">应用磁贴和系统磁贴</string>
     <string name="new_features_0_8_0_tiles">用于激活快速设置磁贴的命令类别。依次前往“设置”、“命令”。</string>
     <string name="new_features_0_8_0_search_commands_heading">搜索命令</string>
-    <string name="new_features_0_8_0_search_commands">“设置”、“命令”顶部的搜索字段会列出与您输入的字词匹配的命令。每个命令的屏幕都有“执行手势”、“运行命令”和“添加到 SandFly 菜单”。</string>
+    <string name="new_features_0_8_0_search_commands">“设置”、“命令”顶部的搜索字段会列出与您输入的字词匹配的命令。每个命令的屏幕都有“执行手势”、“运行命令”和“添加到 Karsa 菜单”。</string>
     <string name="new_features_0_8_0_help_heading">帮助</string>
     <string name="new_features_0_8_0_help">设置屏幕应用栏中的“帮助”会打开用户指南中有关该屏幕的部分。</string>
     <string name="new_features_0_8_0_script_code_heading">脚本代码</string>

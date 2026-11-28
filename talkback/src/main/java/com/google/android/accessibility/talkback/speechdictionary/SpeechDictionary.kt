@@ -41,7 +41,7 @@ data class DictionaryEntry(val replacement: Replacement, val app: String = "", v
 /**
  * Settings > Speech > Speech dictionary: text that all speech says differently, such as a word as
  * another word, or a symbol as a space. Entries apply in order, each to the text the one before it
- * left, and those of one app only while that app's window is the last one shown. SandFly's own
+ * left, and those of one app only while that app's window is the last one shown. Karsa's own
  * windows are left as they are, so that the entries are read as written.
  *
  * The replaced text keeps the spans of the text around it, such as its language.
@@ -61,15 +61,15 @@ object SpeechDictionary {
 
   private var ownPackage: String = ""
 
-  // How many of SandFly's screens whose text is changed, such as the notification list, are
+  // How many of Karsa's screens whose text is changed, such as the notification list, are
   // started. One screen's onStop can come after the next one's onStart.
   private var ownWindowScreens = 0
 
-  // Whether text in SandFly's own windows is changed.
+  // Whether text in Karsa's own windows is changed.
   @Volatile private var appliesInOwnWindows: Boolean = false
 
   /**
-   * Sets whether entries apply in SandFly's own windows, which the notification list and granular
+   * Sets whether entries apply in Karsa's own windows, which the notification list and granular
    * editing need: true from a screen's onStart, false from its onStop. Called on the main thread.
    */
   @JvmStatic
@@ -115,7 +115,7 @@ object SpeechDictionary {
   private val replacedCharacters = ConcurrentHashMap<Char, String>()
 
   /**
-   * The text the symbol dictionary says [key] as, in place of its name, where SandFly names it, such
+   * The text the symbol dictionary says [key] as, in place of its name, where Karsa names it, such
    * as when moving by character or deleting it; or null if it keeps its name. Symbol entries
    * replace a character wherever it is; a speech dictionary entry may match the character only on
    * its own, so its name stays. An entry that removes a character from speech leaves its name for
@@ -137,7 +137,7 @@ object SpeechDictionary {
 
   /**
    * Returns [text] with [entries], such as the braille dictionary's, and then the symbol dictionary
-   * applied for the app shown last, or null when none changed it. Text in SandFly's own windows is
+   * applied for the app shown last, or null when none changed it. Text in Karsa's own windows is
    * left as it is.
    */
   fun applyInCurrentApp(

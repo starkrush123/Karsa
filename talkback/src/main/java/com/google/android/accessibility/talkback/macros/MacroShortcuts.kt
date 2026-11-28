@@ -32,7 +32,7 @@ import java.security.SecureRandom
  * Home screen shortcuts that run a macro, through [MacroShortcutActivity].
  *
  * The activity isn't exported: the launcher starts a pinned shortcut through
- * LauncherApps.startShortcut, which starts its intent as SandFly. Each shortcut also carries a
+ * LauncherApps.startShortcut, which starts its intent as Karsa. Each shortcut also carries a
  * random token saved with its macro, which the activity checks.
  */
 object MacroShortcuts {

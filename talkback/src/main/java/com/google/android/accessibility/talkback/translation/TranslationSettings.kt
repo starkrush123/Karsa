@@ -61,7 +61,7 @@ enum class TranslationService(
   }
 }
 
-/** Translation settings, kept in SandFly's device-protected settings. */
+/** Translation settings, kept in Karsa's device-protected settings. */
 object TranslationSettings {
   const val PREF_SERVICE = "pref_translation_service"
   const val PREF_SOURCE = "pref_translation_source"

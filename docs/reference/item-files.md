@@ -1,6 +1,6 @@
-# SandFly item files
+# Karsa item files
 
-An item file holds SandFly items: macros, gesture profiles, keymaps, gestures and keyboard shortcuts in apps, settings profiles, dictionary entries, custom braille characters and custom voice commands. Item files can be exported, shared, edited, written by hand or written by an AI chat, and imported on any phone with SandFly.
+An item file holds Karsa items: macros, gesture profiles, keymaps, gestures and keyboard shortcuts in apps, settings profiles, dictionary entries, custom braille characters and custom voice commands. Item files can be exported, shared, edited, written by hand or written by an AI chat, and imported on any phone with Karsa.
 
 An item file is not a settings file. Back up and restore > Export settings writes every setting; an item file holds only the items in it.
 
@@ -24,17 +24,17 @@ Each screen of items has Export to file and Import from file. Export to file on 
 
 Import from file on any of these screens imports everything in the file. An imported item replaces the item of the same kind with the same name, ignoring case; other items stay. Dictionary entries replace entries with the same text to find in the same app. Custom braille characters replace those with the same text in the same braille table. Custom voice commands replace those with the same phrase.
 
-After an import, SandFly lists what it left out: unknown commands, gestures, keys and settings, entries without a name, and regular expressions it refuses.
+After an import, Karsa lists what it left out: unknown commands, gestures, keys and settings, entries without a name, and regular expressions it refuses.
 
 Back up and restore > Export file format reference writes this document followed by the gestures, commands and settings of the phone, with the value each setting has now. Give that file to an AI chat together with a description of the items to write.
 
 ## The file
 
-An item file is a JSON object. `format` is `"sandfly-items"` and `version` is `1`. Each kind of item is a list under its own name. A file can hold any of the lists, in any order.
+An item file is a JSON object. `format` is `"karsa-items"` and `version` is `1`. Each kind of item is a list under its own name. A file can hold any of the lists, in any order.
 
 ```json
 {
-  "format": "sandfly-items",
+  "format": "karsa-items",
   "version": 1,
   "macros": [],
   "gestureProfiles": [],
@@ -65,11 +65,11 @@ A gesture is written as its key, such as `"pref_shortcut_up"` for Swipe up. The 
 
 ## Keyboard shortcuts
 
-A keyboard shortcut is written as its keys joined with `+`, such as `"SandFly+Shift+Right"` or `"Ctrl+Alt+H"`. `SandFly` is the keymap's SandFly key. Modifiers are `Shift`, `Ctrl`, `Alt`, `Meta`, `Sym` and `Fn`. A key is a letter, a digit, or a name: `Left`, `Right`, `Up`, `Down`, `Enter`, `Space`, `Backspace`, `Delete`, `Escape`, `Tab`, `PageUp`, `PageDown`, `Home`, `End`, `Insert`, `Menu`, `Grave`, `Minus`, `Equals`, `LeftBracket`, `RightBracket`, `Backslash`, `Semicolon`, `Apostrophe`, `Comma`, `Period`, `Slash`, or Android's name for the key without `KEYCODE_`, such as `F5` or `Numpad_5`. Names are not case-sensitive.
+A keyboard shortcut is written as its keys joined with `+`, such as `"Karsa+Shift+Right"` or `"Ctrl+Alt+H"`. `Karsa` is the keymap's Karsa key. Modifiers are `Shift`, `Ctrl`, `Alt`, `Meta`, `Sym` and `Fn`. A key is a letter, a digit, or a name: `Left`, `Right`, `Up`, `Down`, `Enter`, `Space`, `Backspace`, `Delete`, `Escape`, `Tab`, `PageUp`, `PageDown`, `Home`, `End`, `Insert`, `Menu`, `Grave`, `Minus`, `Equals`, `LeftBracket`, `RightBracket`, `Backslash`, `Semicolon`, `Apostrophe`, `Comma`, `Period`, `Slash`, or Android's name for the key without `KEYCODE_`, such as `F5` or `Numpad_5`. Names are not case-sensitive.
 
-A sequence, as in the SandFly keymap, has its first keys, a comma and the second key: `"SandFly+O, H"`. The SandFly key pressed twice is `"SandFly twice"`.
+A sequence, as in the Karsa keymap, has its first keys, a comma and the second key: `"Karsa+O, H"`. The Karsa key pressed twice is `"Karsa twice"`.
 
-The keyboard phone keymap also takes presses. Modifier keys pressed on their own end with `alone`: `"SandFly alone"`, `"SandFly+Shift alone"`. A key or modifier keys pressed twice in a row end with `twice`: `"Enter twice"`, `"Alt alone twice"`. Keys held down end with `held`: modifier keys on their own, `"Alt+Shift held"`, or a key, `"K held"`, which outside typing runs its shortcut when held and the key's own shortcut when pressed briefly.
+The keyboard phone keymap also takes presses. Modifier keys pressed on their own end with `alone`: `"Karsa alone"`, `"Karsa+Shift alone"`. A key or modifier keys pressed twice in a row end with `twice`: `"Enter twice"`, `"Alt alone twice"`. Keys held down end with `held`: modifier keys on their own, `"Alt+Shift held"`, or a key, `"K held"`, which outside typing runs its shortcut when held and the key's own shortcut when pressed briefly.
 
 ## Macros
 
@@ -150,21 +150,21 @@ A gesture left out of `gestures` runs what it runs without the profile. `swipesB
 ```json
 {
   "name": "My keymap",
-  "sandFlyKey": "Insert",
+  "karsaKey": "Insert",
   "sequences": false,
   "arrowsNavigate": false,
   "plainKeys": false,
   "shortcuts": {
-    "NEXT": "SandFly+Right",
-    "PREVIOUS": "SandFly+Left",
-    "READ_FROM_TOP": "SandFly+A"
+    "NEXT": "Karsa+Right",
+    "PREVIOUS": "Karsa+Left",
+    "READ_FROM_TOP": "Karsa+A"
   }
 }
 ```
 
 An imported keymap is a custom keymap; choose it in Settings > Keyboard shortcuts > Choose a keymap. Commands left out of `shortcuts` have no keyboard shortcut in it, so start from an exported keymap to change a few shortcuts. Each command has one shortcut, and two commands can't have the same keys.
 
-`sandFlyKey` is `Meta`, `Alt`, `Ctrl+Alt`, `Ctrl+Meta`, `Insert`, `Numpad Insert`, `Sym`, `Right Alt`, `Ctrl`, `Right Shift` or `Fn`; `Meta` by default. `sequences` is whether shortcuts can be sequences. `arrowsNavigate` is whether arrow keys and other shortcuts without the SandFly key work outside browse mode, as in NVDA. `plainKeys` is optional, `false` by default: whether the SandFly key with a shortcut without it runs that shortcut anywhere, text fields too, as in the keyboard phone keymap.
+`karsaKey` is `Meta`, `Alt`, `Ctrl+Alt`, `Ctrl+Meta`, `Insert`, `Numpad Insert`, `Sym`, `Right Alt`, `Ctrl`, `Right Shift` or `Fn`; `Meta` by default. `sequences` is whether shortcuts can be sequences. `arrowsNavigate` is whether arrow keys and other shortcuts without the Karsa key work outside browse mode, as in NVDA. `plainKeys` is optional, `false` by default: whether the Karsa key with a shortcut without it runs that shortcut anywhere, text fields too, as in the keyboard phone keymap.
 
 ## Gestures and keyboard shortcuts in apps
 
@@ -173,11 +173,11 @@ An imported keymap is a custom keymap; choose it in Settings > Keyboard shortcut
   "package": "org.telegram.messenger",
   "name": "Telegram",
   "gestures": { "pref_shortcut_up": "MACRO:Open mail" },
-  "keys": { "Ctrl+Enter": "UNASSIGNED", "SandFly+M": "READ_FROM_TOP" }
+  "keys": { "Ctrl+Enter": "UNASSIGNED", "Karsa+M": "READ_FROM_TOP" }
 }
 ```
 
-Each item is one app, by its package name, and replaces what that app had. In `keys`, keys without `SandFly` work without the SandFly key.
+Each item is one app, by its package name, and replaces what that app had. In `keys`, keys without `Karsa` work without the Karsa key.
 
 ## Settings profiles
 
@@ -200,7 +200,7 @@ Each item is one app, by its package name, and replaces what that app had. In `k
 
 `settings` holds each setting the profile sets, by its key, with a value of the type the file format reference shows for it now: `true` or `false`, a number, text in quotes, or a list of texts. A setting saved as text, such as a choice in a list, takes text: `"1.5"`, not `1.5`. `null` sets a setting back to its default while the profile is used. Settings of the braille keyboard and braille display have their file before the key, as the reference shows them: `"braille_keyboard/key"`.
 
-API keys, SandFly Pro and the state of the phone, such as which tutorials were shown, can't be in a profile.
+API keys, Karsa Pro and the state of the phone, such as which tutorials were shown, can't be in a profile.
 
 ## Dictionaries
 

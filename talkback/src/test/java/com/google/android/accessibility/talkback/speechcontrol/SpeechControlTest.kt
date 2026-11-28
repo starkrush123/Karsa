@@ -157,7 +157,7 @@ class SpeechControlTest {
   }
 
   @Test
-  fun setTypingSpoken_isRecordedBeforeSandFlyStarts() {
+  fun setTypingSpoken_isRecordedBeforeKarsaStarts() {
     SpeechControl.detach()
     useKeyboard(APP)
     assertTrue(SpeechControl.setTypingSpoken(context, listOf(APP), true))

@@ -21,7 +21,7 @@ class VolumeChangeFilter {
   enum class Kind {
     /** The volume is the same as before. */
     NONE,
-    /** SandFly made the change. */
+    /** Karsa made the change. */
     OWN,
     /** Another report of the change just classified, for a stream sharing the same volume. */
     REPEAT,
@@ -34,7 +34,7 @@ class VolumeChangeFilter {
   private var lastValue = -1
   private var lastAt = NEVER
 
-  /** Records that SandFly is changing a volume at [now], on any stream. */
+  /** Records that Karsa is changing a volume at [now], on any stream. */
   fun noteOwnChange(now: Long) {
     ownUntil = now + OWN_CHANGE_MS
   }
@@ -59,7 +59,7 @@ class VolumeChangeFilter {
   private companion object {
     private const val NEVER = Long.MIN_VALUE
 
-    /** How long after SandFly changes a volume the reported changes are SandFly's. */
+    /** How long after Karsa changes a volume the reported changes are Karsa's. */
     private const val OWN_CHANGE_MS = 500L
 
     /** How long Android can take to report one change for each stream that shares the volume. */

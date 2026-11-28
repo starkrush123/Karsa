@@ -6,7 +6,7 @@
     <string name="new_features_0_8_0_commands_title">Komennot ja asetukset</string>
     <string name="new_features_0_8_0_speech_title">Ääni, puhe ja tunnistus</string>
     <string name="new_features_0_8_0_gesture_trainer_heading">Eleharjoittelija</string>
-    <string name="new_features_0_8_0_gesture_trainer">Eleharjoittelija mittaa eleesi SandFlyn käyttämiä rajoja vasten ja kertoo, mitä asetuksia muuttaa. Valitse Asetukset, Ohjeet ja palaute, Eleharjoittelija, valitse ryhmä ja tee jokainen ele 3 kertaa. Vaatii Android 13:n tai uudemman.</string>
+    <string name="new_features_0_8_0_gesture_trainer">Eleharjoittelija mittaa eleesi Karsan käyttämiä rajoja vasten ja kertoo, mitä asetuksia muuttaa. Valitse Asetukset, Ohjeet ja palaute, Eleharjoittelija, valitse ryhmä ja tee jokainen ele 3 kertaa. Vaatii Android 13:n tai uudemman.</string>
     <string name="new_features_0_8_0_taps_heading">Kolmoisnapauta ja Napauta neljästi</string>
     <string name="new_features_0_8_0_taps">Yhden sormen napautukset missä tahansa näytöllä. Valitse Asetukset, Eleet, 1 sormi. Niillä ei ole oletuksena komentoa, ja ne vaativat Android 13:n tai uudemman.</string>
     <string name="new_features_0_8_0_hold_touch_heading">Pidä kosketus valitussa kohteessa</string>
@@ -14,15 +14,15 @@
     <string name="new_features_0_8_0_blackberry_heading">BlackBerry-tila</string>
     <string name="new_features_0_8_0_blackberry">Eleet, näppäimet ja äänet, jotka muistuttavat BlackBerry 10 Screen Readerin eleitä, näppäimiä ja ääniä. Valitse Asetukset, Asetusprofiilit, BlackBerry-tila tai käytä komentoa Laita BlackBerry-tila päälle tai pois.</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">Näppäimistöharjoittelu</string>
-    <string name="new_features_0_8_0_keyboard_practice">SandFly sanoo jokaisen painamasi näppäimen ja sen suorittaman komennon suorittamatta sitä. Valitse Asetukset, Ohjeet ja palaute, Näppäimistöharjoittelu tai paina SandFly-näppäin + K VoiceOver-näppäinkartassa. Lopeta painamalla näppäimiä uudelleen, Takaisin tai Esc.</string>
+    <string name="new_features_0_8_0_keyboard_practice">Karsa sanoo jokaisen painamasi näppäimen ja sen suorittaman komennon suorittamatta sitä. Valitse Asetukset, Ohjeet ja palaute, Näppäimistöharjoittelu tai paina Karsa-näppäin + K VoiceOver-näppäinkartassa. Lopeta painamalla näppäimiä uudelleen, Takaisin tai Esc.</string>
     <string name="new_features_0_8_0_suggestions_heading">Automaattinen korjaus ja Sanaehdotukset</string>
-    <string name="new_features_0_8_0_suggestions">SandFly-näppäimistö voi korjata väärin kirjoitetut sanat ja näyttää ehdotuksia kirjoittamallesi sanalle. Ylänuolinäppäin ja Alanuolinäppäin liikkuvat ehdotuksissa, ja Enter kirjoittaa ehdotuksen. Valitse Asetukset, Kirjoittaminen, Fyysinen näppäimistö. Molemmat ovat oletuksena pois päältä.</string>
+    <string name="new_features_0_8_0_suggestions">Karsa-näppäimistö voi korjata väärin kirjoitetut sanat ja näyttää ehdotuksia kirjoittamallesi sanalle. Ylänuolinäppäin ja Alanuolinäppäin liikkuvat ehdotuksissa, ja Enter kirjoittaa ehdotuksen. Valitse Asetukset, Kirjoittaminen, Fyysinen näppäimistö. Molemmat ovat oletuksena pois päältä.</string>
     <string name="new_features_0_8_0_password_heading">Sano salasanan merkit</string>
-    <string name="new_features_0_8_0_password">SandFly-näppäimistöä käytettäessä SandFly sanoo salasanakenttään kirjoitetut merkit. Valitse Asetukset, Kirjoittaminen, Fyysinen näppäimistö, Sano salasanan merkit. Komento Tavaa salasanakenttä kohdassa Asetukset, Komennot, Tekstin muokkaaminen tavaa kentän.</string>
+    <string name="new_features_0_8_0_password">Karsa-näppäimistöä käytettäessä Karsa sanoo salasanakenttään kirjoitetut merkit. Valitse Asetukset, Kirjoittaminen, Fyysinen näppäimistö, Sano salasanan merkit. Komento Tavaa salasanakenttä kohdassa Asetukset, Komennot, Tekstin muokkaaminen tavaa kentän.</string>
     <string name="new_features_0_8_0_send_key_heading">Lähetysnäppäin</string>
     <string name="new_features_0_8_0_send_key">Näppäimistöpuhelimessa lähetysnäppäin painaa viestisovellusten Lähetä-painiketta.</string>
     <string name="new_features_0_8_0_browse_mode_heading">Pikahaku ja selaustila</string>
-    <string name="new_features_0_8_0_browse_mode">Selaustilassa pikahakunäppäin ja kirjain siirtävät seuraavaan kohteeseen, joka alkaa kyseisellä kirjaimella. Valitse Asetukset, Pikanäppäimet, Pikahaku. Näppäimistöpuhelimen yksinäppäinkartassa on selaustila: paina SandFly-näppäintä kahdesti.</string>
+    <string name="new_features_0_8_0_browse_mode">Selaustilassa pikahakunäppäin ja kirjain siirtävät seuraavaan kohteeseen, joka alkaa kyseisellä kirjaimella. Valitse Asetukset, Pikanäppäimet, Pikahaku. Näppäimistöpuhelimen yksinäppäinkartassa on selaustila: paina Karsa-näppäintä kahdesti.</string>
     <string name="new_features_0_8_0_braille_heading">Pistekirjoitus</string>
     <string name="new_features_0_8_0_braille">Uudet pistekirjoitustaulukot: indonesia ja Unicode-pistekirjoitus. Valitse Asetukset, Pistekirjoitus, Pistekirjoitusnäppäimistö, Kielet, Lisää kieli. Pidä näppäimistö auki lähettämisen jälkeen ja Palaa edelliseen näppäimistöön ovat kohdassa Asetukset, Pistekirjoitus, Pistekirjoitusnäppäimistö.</string>
     <string name="new_features_0_8_0_voice_editing_heading">Aloita äänimuokkaus</string>
@@ -38,7 +38,7 @@
     <string name="new_features_0_8_0_tiles_heading">Sovellusruudut ja Järjestelmäruudut</string>
     <string name="new_features_0_8_0_tiles">Komentoluokat, jotka aktivoivat pika-asetusruutuja. Valitse Asetukset, Komennot.</string>
     <string name="new_features_0_8_0_search_commands_heading">Komentojen haku</string>
-    <string name="new_features_0_8_0_search_commands">Asetukset, Komennot -näytön yläreunan hakukenttä näyttää komennot, jotka vastaavat kirjoittamiasi sanoja. Jokaisen komennon näytössä on Tee ele, Suorita komento ja Lisää SandFly-valikkoon.</string>
+    <string name="new_features_0_8_0_search_commands">Asetukset, Komennot -näytön yläreunan hakukenttä näyttää komennot, jotka vastaavat kirjoittamiasi sanoja. Jokaisen komennon näytössä on Tee ele, Suorita komento ja Lisää Karsa-valikkoon.</string>
     <string name="new_features_0_8_0_help_heading">Ohje</string>
     <string name="new_features_0_8_0_help">Asetusnäyttöjen sovelluspalkin Ohje avaa käyttöoppaan osion, joka käsittelee näyttöä.</string>
     <string name="new_features_0_8_0_script_code_heading">Skriptin koodi</string>

@@ -25,13 +25,13 @@ class SentClicksTest {
   private val clicks = SentClicks { now }
 
   @Test
-  fun aClickEventSentWhileTheClickWasCarriedOutIsSandFlys() {
+  fun aClickEventSentWhileTheClickWasCarriedOutIsKarsas() {
     clicks.add(start = 1_000L, end = 1_030L, packageName = "app")
     assertTrue(clicks.takeClickEvent(1_010L, "app"))
   }
 
   @Test
-  fun aClickEventSentAfterTheClickReturnedIsSandFlys() {
+  fun aClickEventSentAfterTheClickReturnedIsKarsas() {
     // Web content carries the click out after the click returns.
     clicks.add(start = 1_000L, end = 1_001L, packageName = "app")
     assertTrue(clicks.takeClickEvent(1_027L, "app"))
@@ -45,13 +45,13 @@ class SentClicksTest {
   }
 
   @Test
-  fun aClickEventFromAnotherAppIsNotSandFlys() {
+  fun aClickEventFromAnotherAppIsNotKarsas() {
     clicks.add(start = 1_000L, end = 1_030L, packageName = "app")
     assertFalse(clicks.takeClickEvent(1_010L, "other"))
   }
 
   @Test
-  fun aClickEventSentBeforeOrLongAfterTheClickIsNotSandFlys() {
+  fun aClickEventSentBeforeOrLongAfterTheClickIsNotKarsas() {
     clicks.add(start = 1_000L, end = 1_030L, packageName = "app")
     assertFalse(clicks.takeClickEvent(990L, "app"))
     assertFalse(clicks.takeClickEvent(2_100L, "app"))

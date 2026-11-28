@@ -150,7 +150,7 @@ public class GeminiRestRequestPerformer {
       JSONObject postData,
       GeminiRestResponseCallback unloggedCallback) {
     // Callers that pass no URLs rely on another service, which can stop being set up meanwhile,
-    // such as a SandFly Pro code that was revoked during live recognition.
+    // such as a Karsa Pro code that was revoked during live recognition.
     if (urls.isEmpty()) {
       loggingFailures(unloggedCallback).onFailure(GeminiFailure.other("No AI service is set up"));
       return;

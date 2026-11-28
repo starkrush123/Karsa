@@ -125,7 +125,7 @@ class VolumeChangeFeedback(private val context: Context) {
 
   /**
    * Sets the theme's replacement for the tone: a sound file's path, [SoundThemeManifest.NONE] for
-   * no sound, or null for SandFly's tone.
+   * no sound, or null for Karsa's tone.
    */
   fun setCustomSound(path: String?) {
     if (path != customSound) {
@@ -134,13 +134,13 @@ class VolumeChangeFeedback(private val context: Context) {
     }
   }
 
-  /** Records that SandFly itself is changing a volume, which gets no feedback. */
+  /** Records that Karsa itself is changing a volume, which gets no feedback. */
   fun noteOwnChange() {
     filter.noteOwnChange(SystemClock.uptimeMillis())
   }
 
   /**
-   * Records a volume key press, or a repeat of a held key: [speaking] whether SandFly speaks or has
+   * Records a volume key press, or a repeat of a held key: [speaking] whether Karsa speaks or has
    * speech queued, not counting its spoken volume, and [touching] whether a finger is on the screen.
    */
   fun onVolumeKeyDown(speaking: Boolean, touching: Boolean) {
@@ -152,7 +152,7 @@ class VolumeChangeFeedback(private val context: Context) {
    * neither a phone call, [phoneCallActive], nor an app call is going on. Returns whether this
    * change is to be announced. Media playback silences the tone or the announcement when the user
    * has chosen so, and Change speech volume silently while speaking the announcement of a speech
-   * volume change made with the volume keys while SandFly speaks.
+   * volume change made with the volume keys while Karsa speaks.
    */
   fun onVolumeChanged(stream: Int, value: Int, prevValue: Int, phoneCallActive: Boolean): Boolean {
     if (!playsTone && !speaksVolume) {
@@ -182,7 +182,7 @@ class VolumeChangeFeedback(private val context: Context) {
       FeatureSupport.hasAccessibilityAudioStream(context),
     )
 
-  /** Releases the tone's track and player, for when the setting is turned off or SandFly stops. */
+  /** Releases the tone's track and player, for when the setting is turned off or Karsa stops. */
   fun release() {
     handler.removeCallbacks(releaseTrackTask)
     track?.release()

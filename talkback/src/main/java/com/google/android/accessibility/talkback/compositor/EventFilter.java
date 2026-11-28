@@ -97,11 +97,8 @@ public class EventFilter {
   private final Handler handler = new Handler(Looper.getMainLooper());
   private final Runnable prepareSwipeTargets = this::prepareSwipeTargets;
 
-  /**
-   * How long after focus moves the announcements of the next and previous nodes are prepared: after
-   * the app's focus event has been handled, and usually before the next swipe starts.
-   */
-  private static final long PREPARE_DELAY_MS = 30;
+  // Post immediately after focus moves so rapid consecutive swipes still hit prepared speech.
+  private static final long PREPARE_DELAY_MS = 0;
 
   /**
    * Whether a swipe's target that is only partly on screen is spoken before the swipe has scrolled
@@ -415,7 +412,7 @@ public class EventFilter {
   }
 
   /**
-   * Told just before SandFly performs the action that sets accessibility focus on {@code node},
+   * Told just before Karsa performs the action that sets accessibility focus on {@code node},
    * which waits for the app's main thread. Speaks the focus then, as {@link #speakFocusEarly} would
    * after the action, when it can work out what to say without the action, so that the speech
    * starts while the app sets the focus. Otherwise the focus is handled as usual after the action.
@@ -484,8 +481,8 @@ public class EventFilter {
       globalVariables.restoreFocusState(saved);
       return false;
     }
-    // The focus is moving, so the prepared announcements are used now or not at all.
-    PreparedFocusSpeech.clear();
+    // Keep any chained lookahead prepared specifically from focusedNode; discard everything else.
+    PreparedFocusSpeech.advanceTo(focusedNode);
     lastHoverEnteredNode = null;
     // The speech history must know whether the node is a password before the speech starts; the
     // action, and the app's focus event, come after.
@@ -511,6 +508,7 @@ public class EventFilter {
     @Nullable SpokenFirst first = spokenFirst;
     spokenFirst = null;
     if (first != null && first.focusedNode.equals(focusedNode)) {
+      PreparedFocusSpeech.clear();
       // The focus stays where it was, which may be a password field.
       SpeechHistory.onFocusUnknown();
       globalVariables.restoreFocusState(first.saved);
@@ -668,7 +666,7 @@ public class EventFilter {
 
   /**
    * Whether focus on {@code node} may be spoken before the action that sets it. Unlike after the
-   * action, items of web content may: a page sends nothing more for focus that SandFly set than
+   * action, items of web content may: a page sends nothing more for focus that Karsa set than
    * the item's node. The page itself is still spoken from its event.
    */
   private boolean shouldSpeakFocusBeforeAction(AccessibilityNodeInfoCompat node) {
@@ -717,7 +715,7 @@ public class EventFilter {
   /**
    * Whether {@code node} has no name of its own and nothing inside it that names it, so that only
    * the app's focus event can. The app fills that event with the text of views left out of the
-   * node tree, such as the app name on a card of a launcher's recent apps screen. A SandFly-made
+   * node tree, such as the app name on a card of a launcher's recent apps screen. A Karsa-made
    * event has only the node's own text, so speaking it early would say "Unlabeled".
    */
   static boolean isNamedOnlyByFocusEvent(AccessibilityNodeInfoCompat node) {
@@ -749,63 +747,134 @@ public class EventFilter {
   }
 
   /**
-   * Works out the announcement of the node that a swipe from the focused node, in the direction of
-   * the last one, would most likely reach, while the user listens to the focused node, so that the swipe can
-   * speak one at once. Finding them also fetches them from the app, so that the swipe's own search
-   * finds them already fetched.
+   * Precomputes announcements in the last swipe direction (two steps ahead) and the opposite
+   * direction (one step) so both rapid swiping and sudden reversals speak without recomputing.
    */
   private void prepareSwipeTargets() {
     @Nullable AccessibilityNodeInfoCompat pivot = lastFocusedNode;
-    if (pivot == null || targetPredictor == null || fingerDown.getAsBoolean()) {
-      // A swipe may be starting, and must not wait for this.
+    if (pivot == null || targetPredictor == null) {
       return;
     }
-    // Only in the direction of the last move: each target is read from the app again and its
-    // announcement worked out, and the next swipe mostly goes the same way.
-    @Nullable AccessibilityNodeInfoCompat target;
-    try {
-      target = targetPredictor.predictTarget(pivot, lastDirection.getAsInt());
-    } catch (RuntimeException e) {
-      LogUtils.e(TAG, "Cannot predict swipe target: %s", e);
+    boolean cacheCurrent = TraversalTreeCache.holdsCurrent(pivot);
+    if (fingerDown.getAsBoolean() && !cacheCurrent) {
+      // Avoid Binder IPC while a finger is down so an incoming swipe does not wait on this.
       return;
     }
-    if (target != null && !PreparedFocusSpeech.has(target)) {
-      prepareFocusSpeech(target);
+    int primaryDirection = lastDirection.getAsInt();
+    int oppositeDirection =
+        primaryDirection == TraversalStrategy.SEARCH_FOCUS_BACKWARD
+            ? TraversalStrategy.SEARCH_FOCUS_FORWARD
+            : TraversalStrategy.SEARCH_FOCUS_BACKWARD;
+    @Nullable AccessibilityNodeInfoCompat next1 = predictTargetSafe(pivot, primaryDirection);
+    if (next1 != null) {
+      prepareChainedTargets(pivot, next1, primaryDirection);
+    }
+    @Nullable AccessibilityNodeInfoCompat opposite = predictTargetSafe(pivot, oppositeDirection);
+    if (opposite != null && !opposite.equals(next1) && !PreparedFocusSpeech.has(opposite)) {
+      prepareSingleTarget(pivot, opposite);
     }
   }
 
-  /** Works out and keeps what focusing {@code focusedNode} by a swipe would say. */
-  private void prepareFocusSpeech(AccessibilityNodeInfoCompat focusedNode) {
-    // Read the node again from the app, as a swipe to it would, rather than prepare from a copy
-    // that the saved reading order may have kept since before its text or state changed.
-    @SuppressWarnings("deprecation") // obtain(): copy, so that the saved node is left as it was.
-    AccessibilityNodeInfoCompat node = AccessibilityNodeInfoCompat.obtain(focusedNode);
-    if (!node.refresh()) {
-      return;
+  private @Nullable AccessibilityNodeInfoCompat predictTargetSafe(
+      AccessibilityNodeInfoCompat pivot, @SearchDirection int direction) {
+    if (targetPredictor == null) {
+      return null;
     }
-    if (globalVariables.hasSkipFocusProcessing() || !shouldSpeakFocusEarly(node)) {
-      return;
-    }
-    AccessibilityEvent event = focusEventFor(node);
-    FocusActionInfo info =
-        FocusActionInfo.builder().setSourceAction(FocusActionInfo.LOGICAL_NAVIGATION).build();
-    // Working it out moves the focus state to the node, as a swipe would, so put it back after.
-    GlobalVariables.SavedFocusState saved = globalVariables.saveFocusState();
-    EventFeedback feedback;
-    CharSequence containerTitle;
     try {
-      globalVariables.updateStateFromFocusedNode(node);
-      globalVariables.updateCollectionStateFromFocusedNode(node, event);
-      feedback = getSwipeTargetFeedback(event, node, focusInterpretation(info));
-      containerTitle = EventTypeViewAccessibilityFocusedFeedbackRule.currentContainerTitle;
+      return targetPredictor.predictTarget(pivot, direction);
+    } catch (RuntimeException e) {
+      LogUtils.e(TAG, "Cannot predict swipe target: %s", e);
+      return null;
+    }
+  }
+
+  /**
+   * Prepares [next1] from [pivot] and chains [next2] from [next1] while keeping collection and
+   * container state transitions accurate, then restores [globalVariables].
+   */
+  private void prepareChainedTargets(
+      AccessibilityNodeInfoCompat pivot,
+      AccessibilityNodeInfoCompat next1,
+      @SearchDirection int direction) {
+    if (globalVariables.hasSkipFocusProcessing()) {
+      return;
+    }
+    AccessibilityNodeInfoCompat node1 = resolveNodeForPrepare(next1);
+    if (node1 == null || !shouldSpeakFocusEarly(node1)) {
+      return;
+    }
+    boolean fromCache1 = TraversalTreeCache.holdsCurrent(next1);
+    GlobalVariables.SavedFocusState saved = globalVariables.saveFocusState();
+    try {
+      if (!PreparedFocusSpeech.has(next1)) {
+        computeAndStorePrepared(node1, pivot, fromCache1);
+      } else {
+        // Advance focus state to node1 so step 2 sees the same collection and container state.
+        AccessibilityEvent event1 = focusEventFor(node1);
+        globalVariables.updateStateFromFocusedNode(node1);
+        globalVariables.updateCollectionStateFromFocusedNode(node1, event1);
+      }
+      if (!fingerDown.getAsBoolean() || fromCache1) {
+        @Nullable AccessibilityNodeInfoCompat next2 = predictTargetSafe(next1, direction);
+        if (next2 != null && !next2.equals(pivot) && !next2.equals(next1) && !PreparedFocusSpeech.has(next2)) {
+          AccessibilityNodeInfoCompat node2 = resolveNodeForPrepare(next2);
+          if (node2 != null && shouldSpeakFocusEarly(node2)) {
+            computeAndStorePrepared(node2, next1, TraversalTreeCache.holdsCurrent(next2));
+          }
+        }
+      }
     } catch (RuntimeException e) {
       LogUtils.e(TAG, "Cannot prepare focus speech: %s", e);
-      return;
     } finally {
       globalVariables.restoreFocusState(saved);
     }
+  }
+
+  /** Prepares a single target [focusedNode] from [pivot], restoring [globalVariables] afterward. */
+  private void prepareSingleTarget(
+      AccessibilityNodeInfoCompat pivot, AccessibilityNodeInfoCompat focusedNode) {
+    if (globalVariables.hasSkipFocusProcessing()) {
+      return;
+    }
+    AccessibilityNodeInfoCompat node = resolveNodeForPrepare(focusedNode);
+    if (node == null || !shouldSpeakFocusEarly(node)) {
+      return;
+    }
+    boolean fromCache = TraversalTreeCache.holdsCurrent(focusedNode);
+    GlobalVariables.SavedFocusState saved = globalVariables.saveFocusState();
+    try {
+      computeAndStorePrepared(node, pivot, fromCache);
+    } catch (RuntimeException e) {
+      LogUtils.e(TAG, "Cannot prepare focus speech: %s", e);
+    } finally {
+      globalVariables.restoreFocusState(saved);
+    }
+  }
+
+  private @Nullable AccessibilityNodeInfoCompat resolveNodeForPrepare(
+      AccessibilityNodeInfoCompat focusedNode) {
+    if (TraversalTreeCache.holdsCurrent(focusedNode)) {
+      return focusedNode;
+    }
+    @SuppressWarnings("deprecation") // obtain(): copy so the cached node stays unchanged.
+    AccessibilityNodeInfoCompat copy = AccessibilityNodeInfoCompat.obtain(focusedNode);
+    return copy.refresh() ? copy : null;
+  }
+
+  private void computeAndStorePrepared(
+      AccessibilityNodeInfoCompat node,
+      AccessibilityNodeInfoCompat expectedFrom,
+      boolean fromCurrentCache) {
+    AccessibilityEvent event = focusEventFor(node);
+    FocusActionInfo info =
+        FocusActionInfo.builder().setSourceAction(FocusActionInfo.LOGICAL_NAVIGATION).build();
+    globalVariables.updateStateFromFocusedNode(node);
+    globalVariables.updateCollectionStateFromFocusedNode(node, event);
+    EventFeedback feedback = getSwipeTargetFeedback(event, node, focusInterpretation(info));
+    CharSequence containerTitle =
+        EventTypeViewAccessibilityFocusedFeedbackRule.currentContainerTitle;
     if (hasSpeech(feedback)) {
-      PreparedFocusSpeech.put(node, feedback, containerTitle);
+      PreparedFocusSpeech.put(node, feedback, containerTitle, expectedFrom, fromCurrentCache);
     }
   }
 

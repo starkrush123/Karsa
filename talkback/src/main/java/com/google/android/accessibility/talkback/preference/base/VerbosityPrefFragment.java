@@ -55,7 +55,7 @@ public class VerbosityPrefFragment extends TalkbackBaseFragment {
   @Override
   public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
     preferences = SharedPreferencesUtils.getSharedPreferences(getContext());
-    // Before the list shows its value, as when SandFly hasn't run since the switch it replaced.
+    // Before the list shows its value, as when Karsa hasn't run since the switch it replaced.
     EmojiSpeech.migrateSuffix(preferences);
     super.onCreatePreferences(savedInstanceState, rootKey);
     setupTellTimePreference();
@@ -72,7 +72,7 @@ public class VerbosityPrefFragment extends TalkbackBaseFragment {
     setupBatteryLevelVoicePreference();
   }
 
-  /** Lists the notification voice, SandFly's voice and the voice profiles for the battery level. */
+  /** Lists the notification voice, Karsa's voice and the voice profiles for the battery level. */
   private void setupBatteryLevelVoicePreference() {
     Preference voice = findPreference(BatteryLevelAnnouncements.KEY_VOICE);
     if (voice instanceof ListPreference voiceList && preferences != null) {
@@ -123,7 +123,7 @@ public class VerbosityPrefFragment extends TalkbackBaseFragment {
   }
 
   /**
-   * Counting repeated emoji only applies while SandFly names emoji; After emoji names also applies
+   * Counting repeated emoji only applies while Karsa names emoji; After emoji names also applies
    * while the speech engine reads them.
    */
   private void setupEmojiRepeatCountPreference() {

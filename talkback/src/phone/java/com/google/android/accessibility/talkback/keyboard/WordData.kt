@@ -29,17 +29,17 @@ import java.io.File
 import java.util.concurrent.Executors
 
 /**
- * The word list and learned words of the SandFly keyboard's auto-correct and word suggestions, for
+ * The word list and learned words of the Karsa keyboard's auto-correct and word suggestions, for
  * one language at a time. A list is read on a thread of its own the first time a text field needs
  * it, and kept until another language is needed; until then there are no suggestions. Learned words
- * are saved in the app's files, `sandfly_keyboard_words_<language>.txt`, on a thread of their own.
+ * are saved in the app's files, `karsa_keyboard_words_<language>.txt`, on a thread of their own.
  */
 internal object WordData {
-  private const val TAG = "SandFlyKeyboardWords"
+  private const val TAG = "KarsaKeyboardWords"
   private const val LIST_DIRECTORY = "word_lists"
 
   private val main = Handler(Looper.getMainLooper())
-  private val saver = Executors.newSingleThreadExecutor { Thread(it, "SandFlyKeyboardWordsSave") }
+  private val saver = Executors.newSingleThreadExecutor { Thread(it, "KarsaKeyboardWordsSave") }
 
   private var loaded: WordSuggester? = null
   private var loading: WordLanguage? = null
@@ -78,12 +78,12 @@ internal object WordData {
               loading = null
               if (suggester != null) {
                 loaded = suggester
-                SandFlyKeyboardHost.learnedWordsDeleter = ::deleteLearned
+                KarsaKeyboardHost.learnedWordsDeleter = ::deleteLearned
               }
             }
           }
         },
-        "SandFlyKeyboardWords",
+        "KarsaKeyboardWords",
       )
       .apply { isDaemon = true }
       .start()
@@ -126,7 +126,7 @@ internal object WordData {
     saver.execute { files?.forEach { AtomicFile(it).delete() } }
   }
 
-  private const val LEARNED_PREFIX = SandFlyKeyboardHost.LEARNED_WORDS_PREFIX
+  private const val LEARNED_PREFIX = KarsaKeyboardHost.LEARNED_WORDS_PREFIX
 
   /** Saved learned words are far smaller; a bigger file isn't read. */
   private const val MAX_LEARNED_BYTES = 1L shl 20

@@ -37,7 +37,7 @@
     <string name="notification_private_format_message">Tiek izrunāts privāta paziņojuma satura vietā. Vietturi: {app}, {category} un {time}.</string>
     <string name="notification_category_voice">Balss</string>
     <string name="notification_voice_title">Balss</string>
-    <string name="notification_voice_sandfly">SandFly balss</string>
+    <string name="notification_voice_karsa">Karsa balss</string>
     <string name="notification_detect_language_title">Noteikt valodu</string>
     <string name="notification_detect_language_summary">Katru paziņojumu nolasa tajā valodā, kurā tas ir rakstīts. Nepieciešams iestatījums “Automātiski pārslēgt valodu” sadaļā Runa.</string>
     <string name="notification_sound_before_title">Skaņa pirms paziņojumiem</string>
@@ -117,7 +117,7 @@
     <string name="notification_summary_newest_first_title">Jaunākie vispirms</string>
     <string name="notification_summary_name_title">Jūsu vārds</string>
     <string name="notification_summary_gap_title">Pauze starp paziņojumiem</string>
-    <string name="notification_summary_needs_sandfly">Ieslēdziet SandFly, lai lasītu paziņojumus</string>
+    <string name="notification_summary_needs_karsa">Ieslēdziet Karsa, lai lasītu paziņojumus</string>
     <string name="notification_summary_no_access">Piekļuve paziņojumiem ir izslēgta</string>
     <string name="notification_summary_morning">Labrīt.</string>
     <string name="notification_summary_afternoon">Laba pēcpusdiena.</string>
@@ -199,7 +199,7 @@
     <string name="notification_outcome_busy">Nav nolasīts: tika lasīts cits paziņojums</string>
     <string name="notification_outcome_call">Izziņots kā ienākošs telefona zvans</string>
     <string name="notification_outcome_waiting">Gaida nolasīšanu</string>
-    <string name="notification_outcome_sandfly_voice">Nolasīts ar SandFly balsi: balss profils nedarbojās</string>
+    <string name="notification_outcome_karsa_voice">Nolasīts ar Karsa balsi: balss profils nedarbojās</string>
     <string name="notification_outcome_silenced">Nav nolasīts: runa izslēgta</string>
     <string name="notification_outcome_cancelled">Nav nolasīts: apturēts pirms sākuma</string>
     <string name="notification_outcome_too_many">Nav nolasīts: gaida pārāk daudz paziņojumu</string>
@@ -251,7 +251,7 @@
     <string name="notification_time_end">Līdz plkst</string>
     <string name="notification_time_days">Dienas</string>
     <string name="notification_time_range"><xliff:g id="start" example="22:00">%1$s</xliff:g> līdz <xliff:g id="end" example="07:00">%2$s</xliff:g></string>
-    <string name="notification_permission_needed">SandFly šim nosacījumam ir nepieciešama šī atļauja</string>
+    <string name="notification_permission_needed">Karsa šim nosacījumam ir nepieciešama šī atļauja</string>
     <string name="notification_cond_bluetooth"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g> ir pievienots</string>
     <string name="notification_cond_bluetooth_not"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g> nav savienots</string>
     <string name="notification_cond_bluetooth_any">Ir pievienota Bluetooth audio ierīce</string>
@@ -296,13 +296,13 @@
     <string name="notification_action_always_read">lasīt arī klusajās stundās un citos laikos, kad paziņojumi netiek lasīti</string>
     <string name="notification_action_voice">lasīt ar balss profilu</string>
     <string name="notification_action_voice_value">lasīt ar <xliff:g id="profile" example="DECtalk">%1$s</xliff:g></string>
-    <string name="notification_action_voice_sandfly">lasīt ar SandFly balsi</string>
+    <string name="notification_action_voice_karsa">lasīt ar Karsa balsi</string>
     <string name="notification_voice_removed">Noņemts balss profils</string>
     <string name="notification_action_format_value">izmantot runas formātu <xliff:g id="format" example="{app}: {title}">%1$s</xliff:g></string>
     <string name="notification_action_max_words_value">lasīt līdz <xliff:g id="words" example="10 words">%1$s</xliff:g></string>
     <string name="notification_off">Izslēgts</string>
     <string name="notification_on">Ieslēgts</string>
-    <string name="notification_never_again">Līdz SandFly restartējas</string>
+    <string name="notification_never_again">Līdz Karsa restartējas</string>
     <string name="notification_percent"><xliff:g id="percent" example="100">%1$d</xliff:g>%%</string>
     <string name="notification_speech_tile_label">Paziņojumu lasīšana skaļi</string>
     <string name="notification_speech_now_on">Paziņojumu skaļa lasīšana ir iespējota</string>
@@ -313,8 +313,8 @@
     <string name="shortcut_read_last_notification">Vēlreiz nolasīt pēdējo paziņojumu</string>
     <string name="shortcut_stop_notification">Apturēt paziņojuma lasīšanu</string>
     <string name="notification_test_posting">Pēc 5 sekundēm tiks parādīts testa paziņojums</string>
-    <string name="notification_test_not_allowed">Vispirms ļaujiet SandFly rādīt paziņojumus</string>
-    <string name="notification_test_content_title">SandFly tests</string>
+    <string name="notification_test_not_allowed">Vispirms ļaujiet Karsa rādīt paziņojumus</string>
+    <string name="notification_test_content_title">Karsa tests</string>
     <string name="notification_test_content_text">Šis ir testa paziņojums, kas tiek nolasīts atbilstoši jūsu paziņojumu iestatījumiem. 123456</string>
     <string name="notification_automation_on">Ieslēgt paziņojumu lasīšanu</string>
     <string name="notification_automation_off">Izslēgt paziņojumu lasīšanu</string>
@@ -403,5 +403,5 @@
     <string name="notification_clock_now_on">Laika paziņojumi ieslēgti</string>
     <string name="notification_clock_now_off">Laika paziņojumi izslēgti</string>
     <plurals name="notification_clock_battery"><item quantity="zero"><xliff:g id="percent" example="76">%d</xliff:g> procentu</item><item quantity="one"><xliff:g id="percent" example="76">%d</xliff:g> procents</item><item quantity="other"><xliff:g id="percent" example="76">%d</xliff:g> procenti</item></plurals>
-    <string name="notification_over_other_voice_title">Lasīt citā balsī vienlaikus ar SandFly runu</string>
+    <string name="notification_over_other_voice_title">Lasīt citā balsī vienlaikus ar Karsa runu</string>
 </resources>

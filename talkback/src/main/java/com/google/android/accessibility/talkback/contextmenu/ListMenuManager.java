@@ -354,7 +354,7 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
           CommandMenus.items(
               service,
               SharedPreferencesUtils.getSharedPreferences(service),
-              CommandMenus.SANDFLY_MENU));
+              CommandMenus.KARSA_MENU));
       menu.setTitle(service.getString(R.string.talkback_menu_title));
     } else if (menuId == COMMANDS) {
       new TalkbackMenuProcessor(service, actorState, pipeline, nodeMenuRuleProcessor, currentNode)

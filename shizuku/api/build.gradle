@@ -2,10 +2,10 @@ plugins {
     id 'com.android.library'
 }
 
-// What SandFly and the SandFly add-on share to run commands as the shell user: the shell service's
+// What Karsa and the Karsa add-on share to run commands as the shell user: the shell service's
 // interface and commands, and the add-on's interface.
 android {
-    namespace = "io.github.aaron_gh.sandfly.shizuku.api"
+    namespace = "io.github.starkrush123.karsa.shizuku.api"
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }

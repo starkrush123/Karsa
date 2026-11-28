@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Վերանայել տողի վերջը</string>
     <string name="keycombo_menu_review_click">Սեղմել վերանայման կուրսորի վրա</string>
     <string name="keycombo_menu_review_long_click">Երկար սեղմել վերանայման կուրսորի վրա</string>
-    <string name="keycombo_menu_review_move_to_focus">Տեղափոխել վերանայման կուրսորը SandFly-ի ֆոկուսին</string>
-    <string name="keycombo_menu_focus_review_cursor">Տեղափոխել SandFly-ի ֆոկուսը վերանայման կուրսորին</string>
+    <string name="keycombo_menu_review_move_to_focus">Տեղափոխել վերանայման կուրսորը Karsa-ի ֆոկուսին</string>
+    <string name="keycombo_menu_focus_review_cursor">Տեղափոխել Karsa-ի ֆոկուսը վերանայման կուրսորին</string>
     <string name="keycombo_menu_review_cursor_on">Միացնել վերանայման կուրսորը</string>
     <string name="keycombo_menu_review_cursor_off">Անջատել վերանայման կուրսորը</string>
     <string name="keycombo_menu_recognize_screen_text">Ճանաչել էկրանի տեքստը</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">Հաջորդ օբյեկտ չկա</string>
     <string name="object_navigation_no_previous">Նախորդ օբյեկտ չկա</string>
     <string name="no_focusable_item">Ֆոկուսավորվող տարր չկա</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">Փոխանցել ստեղներն այս հավելվածին առանց SandFly-ի ստեղնի</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Փոխանցել ստեղներն այս հավելվածին առանց Karsa-ի ստեղնի</string>
     <string name="pass_keys_to_app_on">Ստեղները փոխանցվում են %1$s հավելվածին</string>
     <string name="pass_keys_to_app_off">Ստեղները չեն փոխանցվում %1$s հավելվածին</string>
     <plurals name="object_navigation_group">
         <item quantity="one">Խումբ, %d տարր</item>
         <item quantity="other">Խումբ, %d տարր</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">Միացնել/անջատել SandFly-ի ստեղնաշարի կառավարումը</string>
-    <string name="keyboard_input_off">SandFly-ի ստեղնաշարի կառավարումն անջատված է</string>
-    <string name="keyboard_input_on">SandFly-ի ստեղնաշարի կառավարումը միացված է</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Միացնել/անջատել Karsa-ի ստեղնաշարի կառավարումը</string>
+    <string name="keyboard_input_off">Karsa-ի ստեղնաշարի կառավարումն անջատված է</string>
+    <string name="keyboard_input_on">Karsa-ի ստեղնաշարի կառավարումը միացված է</string>
 </resources>

@@ -32,7 +32,7 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils
  *
  * Some apps, such as Threads on its main tabs, report touch exploration's hover only for an empty
  * container as large as the window, while their items are in the node tree with correct bounds.
- * When SandFly detects gestures itself, it knows where the finger was when it requested touch
+ * When Karsa detects gestures itself, it knows where the finger was when it requested touch
  * exploration. A hover entering such a container then focuses the item under that point instead.
  *
  * Everything here runs on the main thread.
@@ -53,7 +53,7 @@ object HoverlessWindows {
   private var hasStart = false
 
   /**
-   * Notes where the finger is as SandFly requests touch exploration for it, from the touch's motion
+   * Notes where the finger is as Karsa requests touch exploration for it, from the touch's motion
    * events, which stop once touch exploration starts.
    */
   @JvmStatic
@@ -64,7 +64,7 @@ object HoverlessWindows {
     hasStart = true
   }
 
-  /** Forgets the finger position, as a new touch starts or SandFly stops detecting gestures. */
+  /** Forgets the finger position, as a new touch starts or Karsa stops detecting gestures. */
   @JvmStatic
   fun clearStart() {
     hasStart = false

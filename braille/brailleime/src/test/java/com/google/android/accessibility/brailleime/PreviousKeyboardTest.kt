@@ -21,7 +21,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PreviousKeyboardTest {
-  private val pkg = "io.github.aaron_gh.sandfly"
+  private val pkg = "io.github.starkrush123.karsa"
   private val cls = "com.google.android.accessibility.brailleime.BrailleIme"
 
   @Test

@@ -18,7 +18,7 @@ package com.google.android.accessibility.talkback.preference.base;
 
 import com.google.android.accessibility.talkback.R;
 
-/** Updates and installation: SandFly updates and how it appears installed. */
+/** Updates and installation: Karsa updates and how it appears installed. */
 public class UpdatesFragment extends AdvancedSettingFragment {
   public UpdatesFragment() {
     super(R.xml.updates_preferences, R.string.title_pref_updates);

@@ -26,8 +26,8 @@ import java.util.Locale
 
 /**
  * Adds every text copied in any app to the clipboard history, while Shizuku runs and allows
- * SandFly: Shizuku's service, as the shell user, may read the clipboard in the background, which
- * SandFly itself may not. Without Shizuku, the history has only what SandFly copied and what it
+ * Karsa: Shizuku's service, as the shell user, may read the clipboard in the background, which
+ * Karsa itself may not. Without Shizuku, the history has only what Karsa copied and what it
  * found while its own screens had focus.
  */
 object ShizukuClipboard {
@@ -52,7 +52,7 @@ object ShizukuClipboard {
 
   private val onConnected: (IShizukuGrants) -> Unit = { it.watchClipboard(watcher) }
 
-  /** Starts watching the clipboard, if Shizuku runs and allows SandFly already. */
+  /** Starts watching the clipboard, if Shizuku runs and allows Karsa already. */
   @JvmStatic
   fun start(context: Context) {
     if (watching || !ShizukuShell.isAllowed() || !isWanted(context)) return

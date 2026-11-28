@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Հպեք <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g>։ Մատները դրեք միասին և բարձրացրեք միասին, արագ, առանց սահեցնելու։</string>
     <string name="gesture_trainer_how_taps_quick">Հպումները կատարեք արագ և նույն տեղում․ հաջորդ հպումը պետք է լինի նախորդից <xliff:g id="gap">%1$d</xliff:g> մվ-ի ընթացքում։</string>
     <string name="gesture_trainer_how_hold">Միաժամանակ հպեք էկրանին <xliff:g id="fingers">%1$s</xliff:g> և պահեք անշարժ, առանց սահեցնելու, առնվազն <xliff:g id="hold">%2$d</xliff:g> մվ։</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Եթե այլ հրաման նշանակված չէ, այս ժեստն անջատում է SandFly-ը։ Մարզիչում այն ոչինչ չի կատարում։</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Եթե այլ հրաման նշանակված չէ, այս ժեստն անջատում է Karsa-ը։ Մարզիչում այն ոչինչ չի կատարում։</string>
     <string name="gesture_trainer_how_taps_hold">Հպեք <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g>, և վերջին հպման ժամանակ մատները թողեք էկրանին անշարժ առնվազն <xliff:g id="hold">%3$d</xliff:g> մվ։</string>
     <string name="gesture_trainer_how_three_finger_hand">Օգտագործեք բութ մատը, ցուցամատը և միջնամատը։</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Ցուցամատը և միջնամատը դրեք կողք կողքի, իսկ բութ մատը և մատնեմատը՝ մի քանի սանտիմետր հեռու՝ երկու կողմերում։ Ապա չորս մատների ծայրերը միացրեք մեկ կետում։</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Թափահարումները թույլ են։ «<xliff:g id="setting">%1$s</xliff:g>»-ի ավելի բարձր արժեքը ճանաչում է ավելի թույլ թափահարումներ և կարող է հեռախոսը տեղափոխելը ճանաչել որպես թափահարում։</string>
     <string name="gesture_trainer_advice_two_stroke_time">Երկրորդ սահեցումը ուշ է սկսվում։ «<xliff:g id="setting">%1$s</xliff:g>»-ի ավելի երկար արժեքը թույլ է տալիս ավելի ուշ երկրորդ սահեցում, և այդ դեպքում մեկ սահեցումն ավելի երկար է սպասում մինչև կատարվելը։</string>
     <string name="gesture_trainer_scrub_two_finger_on">«<xliff:g id="setting">%1$s</xliff:g>» կարգավորումը միացված է։</string>
-    <string name="gesture_trainer_scrub_two_finger_off">«<xliff:g id="setting">%1$s</xliff:g>» կարգավորումն անջատված է․ երկու մատով սահեցումները ոլորում են հավելվածը, և այս ու այն կողմ արագ սահեցումը նույնպես հիմնականում ոլորում է։ Կարգավորումը միացնելու դեպքում երկու մատով սահեցումները ոլորելու փոխարեն կատարում են SandFly-ի հրամաններ։</string>
+    <string name="gesture_trainer_scrub_two_finger_off">«<xliff:g id="setting">%1$s</xliff:g>» կարգավորումն անջատված է․ երկու մատով սահեցումները ոլորում են հավելվածը, և այս ու այն կողմ արագ սահեցումը նույնպես հիմնականում ոլորում է։ Կարգավորումը միացնելու դեպքում երկու մատով սահեցումները ոլորելու փոխարեն կատարում են Karsa-ի հրամաններ։</string>
     <string name="gesture_trainer_measure_first_stroke">առաջին սահեցում՝ <xliff:g id="ms">%1$d</xliff:g> մվ</string>
     <string name="gesture_trainer_measure_second_stroke">երկրորդ սահեցում՝ <xliff:g id="ms">%1$d</xliff:g> մվ</string>
     <string name="gesture_trainer_measure_whole_gesture">ամբողջ ժեստը՝ <xliff:g id="ms">%1$d</xliff:g> մվ</string>

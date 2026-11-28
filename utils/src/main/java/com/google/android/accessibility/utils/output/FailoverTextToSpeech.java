@@ -2003,7 +2003,7 @@ public class FailoverTextToSpeech {
     @Nullable Locale language = setProfileVoice(profile);
     if (language != null) {
       // Language detection compares text with the language the profile's voice speaks, not with
-      // SandFly default's.
+      // Karsa default's.
       profileVoiceLanguage = LanguageVoices.normalized(language);
       updateVoiceLanguage();
     }
@@ -3646,7 +3646,7 @@ public class FailoverTextToSpeech {
   /**
    * Returns the engines to keep started: those of the voice profiles with {@link
    * VoiceProfiles#KEEP_STARTED} on, and the engine used before the one in use, if keeping it is on,
-   * the screen is on, and a voice profile or SandFly default uses it.
+   * the screen is on, and a voice profile or Karsa default uses it.
    */
   private Set<String> voiceProfileEngines() {
     Set<String> targets = new HashSet<>();
@@ -3778,7 +3778,7 @@ public class FailoverTextToSpeech {
   }
 
   /**
-   * Shuts down an engine no longer in use, or keeps it started if a voice profile or SandFly
+   * Shuts down an engine no longer in use, or keeps it started if a voice profile or Karsa
    * default uses it.
    */
   private void retireEngine(

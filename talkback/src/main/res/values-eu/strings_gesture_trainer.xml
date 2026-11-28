@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Sakatu <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g>. Jarri hatzak batera eta altxatu batera, azkar, irristatu gabe.</string>
     <string name="gesture_trainer_how_taps_quick">Egin sakatzeak azkar eta leku berean: hurrengo sakatzeak aurrekoaren ondorengo <xliff:g id="gap">%1$d</xliff:g> ms-en barruan izan behar du.</string>
     <string name="gesture_trainer_how_hold">Ukitu pantaila <xliff:g id="fingers">%1$s</xliff:g>, aldi berean, eta eutsi hatzak geldirik, irristatu gabe, gutxienez <xliff:g id="hold">%2$d</xliff:g> ms.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Beste komandorik esleituta ez badago, keinu honek SandFly desaktibatzen du. Entrenatzailean ez du ezer exekutatzen.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Beste komandorik esleituta ez badago, keinu honek Karsa desaktibatzen du. Entrenatzailean ez du ezer exekutatzen.</string>
     <string name="gesture_trainer_how_taps_hold">Sakatu <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g> eta, azken sakatzean, utzi hatzak pantailan geldirik gutxienez <xliff:g id="hold">%3$d</xliff:g> ms.</string>
     <string name="gesture_trainer_how_three_finger_hand">Erabili erpuru, hatz erakusle eta erdiko hatza.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Jarri hatz erakuslea eta erdiko hatza elkarren ondoan, eta erpurua eta eraztun-hatza zentimetro batzuetara, alde banatan. Gero, elkartu lau hatz-muturrak puntu bakar batean.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Astintzeak arinak dira. «<xliff:g id="setting">%1$s</xliff:g>» ezarpenaren balio handiago batek astintze arinagoak hautematen ditu, eta baliteke telefonoa eramatea astintze gisa hautematea.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Bigarren pasatzea berandu hasten da. «<xliff:g id="setting">%1$s</xliff:g>» ezarpenaren balio luzeago batek beranduago egindako bigarren pasatzea onartzen du, eta pasatze bakarrak denbora gehiago itxaroten du exekutatu aurretik.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> aktibatuta dago.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> desaktibatuta dago: bi hatzez pasatzeek aplikazioan gora eta behera egiten dute, eta igurtzeak ere gehienetan gora eta behera egiten du. Ezarpena aktibatuta, bi hatzez pasatzeek SandFly-en komandoak exekutatzen dituzte gora eta behera egin beharrean.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> desaktibatuta dago: bi hatzez pasatzeek aplikazioan gora eta behera egiten dute, eta igurtzeak ere gehienetan gora eta behera egiten du. Ezarpena aktibatuta, bi hatzez pasatzeek Karsa-en komandoak exekutatzen dituzte gora eta behera egin beharrean.</string>
     <string name="gesture_trainer_measure_first_stroke">lehenengo pasatzea: <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">bigarren pasatzea: <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">keinu osoa: <xliff:g id="ms">%1$d</xliff:g> ms</string>

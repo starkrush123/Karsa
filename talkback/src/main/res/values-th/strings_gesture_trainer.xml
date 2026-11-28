@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">แตะ<xliff:g id="taps">%1$s</xliff:g>ด้วย<xliff:g id="fingers">%2$s</xliff:g> วางนิ้วลงพร้อมกันและยกขึ้นพร้อมกันอย่างรวดเร็ว โดยไม่เลื่อนนิ้ว</string>
     <string name="gesture_trainer_how_taps_quick">แตะให้เร็วและที่จุดเดิม การแตะครั้งถัดไปต้องเกิดขึ้นภายใน <xliff:g id="gap">%1$d</xliff:g> ms หลังครั้งก่อน</string>
     <string name="gesture_trainer_how_hold">วาง<xliff:g id="fingers">%1$s</xliff:g>บนหน้าจอพร้อมกันและค้างไว้นิ่งๆ โดยไม่เลื่อน อย่างน้อย <xliff:g id="hold">%2$d</xliff:g> ms</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">หากไม่ได้กำหนดคำสั่งอื่น ท่าทางสัมผัสนี้จะปิด SandFly ในตัวฝึก ท่าทางนี้จะไม่เรียกใช้สิ่งใด</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">หากไม่ได้กำหนดคำสั่งอื่น ท่าทางสัมผัสนี้จะปิด Karsa ในตัวฝึก ท่าทางนี้จะไม่เรียกใช้สิ่งใด</string>
     <string name="gesture_trainer_how_taps_hold">แตะ<xliff:g id="taps">%1$s</xliff:g>ด้วย<xliff:g id="fingers">%2$s</xliff:g> และในการแตะครั้งสุดท้าย ให้วางนิ้วค้างไว้นิ่งๆ บนหน้าจออย่างน้อย <xliff:g id="hold">%3$d</xliff:g> ms</string>
     <string name="gesture_trainer_how_three_finger_hand">ใช้นิ้วโป้ง นิ้วชี้ และนิ้วกลาง</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">วางนิ้วชี้และนิ้วกลางชิดกัน และวางนิ้วโป้งกับนิ้วนางห่างออกไปสองสามเซนติเมตรด้านละนิ้ว จากนั้นบีบปลายนิ้วทั้งสี่เข้าหาจุดเดียวกัน</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">การเขย่าเบา <xliff:g id="setting">%1$s</xliff:g> ที่สูงขึ้นจะตรวจจับการเขย่าที่เบากว่าได้ และอาจตรวจจับการถือโทรศัพท์เดินเป็นการเขย่า</string>
     <string name="gesture_trainer_advice_two_stroke_time">การปัดครั้งที่สองเริ่มช้า <xliff:g id="setting">%1$s</xliff:g> ที่ยาวขึ้นจะยอมให้การปัดครั้งที่สองเริ่มช้าลงได้ และการปัดครั้งเดียวจะรอนานขึ้นก่อนทำงาน</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> เปิดอยู่</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> ปิดอยู่: การปัดด้วย 2 นิ้วจะเลื่อนแอป และการขัดส่วนใหญ่ก็จะเลื่อนด้วย เมื่อเปิดการตั้งค่านี้ การปัดด้วย 2 นิ้วจะเรียกใช้คำสั่งของ SandFly แทนการเลื่อน</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> ปิดอยู่: การปัดด้วย 2 นิ้วจะเลื่อนแอป และการขัดส่วนใหญ่ก็จะเลื่อนด้วย เมื่อเปิดการตั้งค่านี้ การปัดด้วย 2 นิ้วจะเรียกใช้คำสั่งของ Karsa แทนการเลื่อน</string>
     <string name="gesture_trainer_measure_first_stroke">การปัดครั้งแรก <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">การปัดครั้งที่สอง <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">ทั้งท่าทางสัมผัส <xliff:g id="ms">%1$d</xliff:g> ms</string>

@@ -24,9 +24,9 @@ import android.os.Build
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 
 /**
- * Whether other apps may capture SandFly's speech and sounds, such as screen casting and
+ * Whether other apps may capture Karsa's speech and sounds, such as screen casting and
  * mirroring, which then play them on the TV or speaker. With Keep speech on the phone while
- * casting, no app may capture them; screen recordings then have no SandFly audio either.
+ * casting, no app may capture them; screen recordings then have no Karsa audio either.
  */
 object CapturePolicy {
   private const val TAG = "CapturePolicy"
@@ -35,13 +35,13 @@ object CapturePolicy {
   @JvmStatic
   fun keepsOffCasts(prefs: SharedPreferences): Boolean = prefs.getBoolean(PREF_KEEP_OFF_CASTS, false)
 
-  /** The capture policy for SandFly's audio. */
+  /** The capture policy for Karsa's audio. */
   @JvmStatic
   fun policy(prefs: SharedPreferences): Int =
     if (keepsOffCasts(prefs)) AudioAttributes.ALLOW_CAPTURE_BY_NONE
     else AudioAttributes.ALLOW_CAPTURE_BY_ALL
 
-  /** Applies the policy to everything SandFly's own process plays. */
+  /** Applies the policy to everything Karsa's own process plays. */
   @JvmStatic
   fun applyToProcess(context: Context, prefs: SharedPreferences) {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return
@@ -54,7 +54,7 @@ object CapturePolicy {
 
   /**
    * Applies the policy to [builder], for speech that a speech engine plays in its own process with
-   * SandFly's attributes.
+   * Karsa's attributes.
    */
   @JvmStatic
   fun applyTo(builder: AudioAttributes.Builder, prefs: SharedPreferences): AudioAttributes.Builder {

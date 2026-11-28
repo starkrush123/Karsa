@@ -37,18 +37,18 @@ import com.google.android.accessibility.utils.output.SpeechControllerImpl
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 
 /**
- * Lets apps the user chose speak through SandFly, in the user's voice and settings, from
+ * Lets apps the user chose speak through Karsa, in the user's voice and settings, from
  * [SpeechControlReceiver] and [SpeechControlService]. See docs/speech-api.md.
  *
  * Speech from other apps can't be turned against the user:
  * - Nothing is said unless Let other apps speak is on and the user allowed that app, which
- *   SandFly asks about the first time the app tries.
- * - A sound can play before each thing an app says, so it can't pass for SandFly.
- * - Nothing is said while SandFly is off or paused. While the device is locked, nothing is said
+ *   Karsa asks about the first time the app tries.
+ * - A sound can play before each thing an app says, so it can't pass for Karsa.
+ * - Nothing is said while Karsa is off or paused. While the device is locked, nothing is said
  *   unless the app declares [permissionWhenLocked] in its manifest and the user separately allowed
- *   it to speak while locked, which SandFly asks about the first time it tries.
+ *   it to speak while locked, which Karsa asks about the first time it tries.
  * - Each app can speak a few times at once, then about once a second.
- * - Apps can replace or stop only speech from other apps, never SandFly's own.
+ * - Apps can replace or stop only speech from other apps, never Karsa's own.
  *
  * The current keyboard is the exception, see [KeyboardSpeech].
  *
@@ -59,10 +59,10 @@ object SpeechControl {
 
   private const val PERMISSION_WHEN_LOCKED_SUFFIX = ".permission.SPEAK_WHEN_LOCKED"
 
-  const val ACTION_SPEAK = "io.github.aaron_gh.sandfly.action.SPEAK"
-  const val ACTION_STOP = "io.github.aaron_gh.sandfly.action.STOP_SPEECH"
+  const val ACTION_SPEAK = "io.github.starkrush123.karsa.action.SPEAK"
+  const val ACTION_STOP = "io.github.starkrush123.karsa.action.STOP_SPEECH"
   /** The action that binds [SpeechControlService]. */
-  const val ACTION_SPEECH_CONTROL = "io.github.aaron_gh.sandfly.action.SPEECH_CONTROL"
+  const val ACTION_SPEECH_CONTROL = "io.github.starkrush123.karsa.action.SPEECH_CONTROL"
 
   // Deprecated names from Backtalk, still taken from apps; see DeprecatedApiNames.
   const val LEGACY_ACTION_SPEAK = "fyi.quin.backtalk.action.SPEAK"
@@ -84,7 +84,7 @@ object SpeechControl {
   private var stopOtherAppsSpeech: Runnable? = null
   private val rateLimiter = SpeechControlPolicy.RateLimiter()
 
-  /** Called by SandFly when it starts, so that apps can speak through it. */
+  /** Called by Karsa when it starts, so that apps can speak through it. */
   @JvmStatic
   @MainThread
   fun attach(
@@ -103,7 +103,7 @@ object SpeechControl {
     this.stopOtherAppsSpeech = stopOtherAppsSpeech
   }
 
-  /** Called by SandFly when it stops. */
+  /** Called by Karsa when it stops. */
   @JvmStatic
   @MainThread
   fun detach() {
@@ -115,7 +115,7 @@ object SpeechControl {
 
   /**
    * The permission an app declares to ask to speak while the device is locked. Named after the app
-   * ID, as SPEAK is: io.github.aaron_gh.sandfly.permission.SPEAK_WHEN_LOCKED.
+   * ID, as SPEAK is: io.github.starkrush123.karsa.permission.SPEAK_WHEN_LOCKED.
    */
   fun permissionWhenLocked(context: Context): String =
     context.packageName + PERMISSION_WHEN_LOCKED_SUFFIX
@@ -145,7 +145,7 @@ object SpeechControl {
   /**
    * Records the caller, the first of [apps], so that Let other apps speak lists it and the user can
    * allow it there without the notification. Skipped if the user answered for one of [apps] or the
-   * caller is the current keyboard. Recorded while SandFly is off too.
+   * caller is the current keyboard. Recorded while Karsa is off too.
    */
   @MainThread
   fun recordCaller(context: Context, apps: List<String>) {
@@ -200,7 +200,7 @@ object SpeechControl {
           SpeechControlPolicy.clampScale(pitch),
           SpeechControlPolicy.clampVolume(volume),
         ),
-        // Replaces only what other apps were saying, never SandFly's own speech.
+        // Replaces only what other apps were saying, never Karsa's own speech.
         if (interrupt) {
           FLAG_CLEAR_QUEUED_UTTERANCES_WITH_SAME_UTTERANCE_GROUP or
             FLAG_INTERRUPT_CURRENT_UTTERANCE_WITH_SAME_UTTERANCE_GROUP
@@ -260,7 +260,7 @@ object SpeechControl {
 
   /**
    * Records whether the current keyboard, if it is one of [apps], says what is typed with it, so
-   * SandFly doesn't echo that typing. Recorded even before SandFly starts, such as when the
+   * Karsa doesn't echo that typing. Recorded even before Karsa starts, such as when the
    * keyboard binds during boot.
    */
   @MainThread

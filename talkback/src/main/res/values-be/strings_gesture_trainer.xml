@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Націсніце <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g>. Стаўце пальцы разам і адрывайце іх разам, хутка, без слізгання.</string>
     <string name="gesture_trainer_how_taps_quick">Націскайце хутка і ў адно месца: наступны дотык павінен быць не пазней чым праз <xliff:g id="gap">%1$d</xliff:g> мс пасля папярэдняга.</string>
     <string name="gesture_trainer_how_hold">Дакраніцеся да экрана <xliff:g id="fingers">%1$s</xliff:g> адначасова і трымайце пальцы нерухома, без слізгання, не менш за <xliff:g id="hold">%2$d</xliff:g> мс.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Калі іншая каманда не прызначана, гэты жэст выключае SandFly. У трэнажоры ён нічога не выконвае.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Калі іншая каманда не прызначана, гэты жэст выключае Karsa. У трэнажоры ён нічога не выконвае.</string>
     <string name="gesture_trainer_how_taps_hold">Націсніце <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g>, а пры апошнім дотыку пакіньце пальцы на экране нерухома не менш за <xliff:g id="hold">%3$d</xliff:g> мс.</string>
     <string name="gesture_trainer_how_three_finger_hand">Выкарыстоўвайце вялікі, указальны і сярэдні пальцы.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Пастаўце ўказальны і сярэдні пальцы побач, а вялікі і безыменны — на некалькі сантыметраў па баках. Потым звядзіце ўсе чатыры кончыкі пальцаў у адну кропку.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Страсанні слабыя. Большае значэнне налады «<xliff:g id="setting">%1$s</xliff:g>» выяўляе больш слабыя страсанні і можа ўспрымаць нашэнне тэлефона як страсанне.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Другое правядзенне пачынаецца позна. Большае значэнне налады «<xliff:g id="setting">%1$s</xliff:g>» дазваляе пачынаць другое правядзенне пазней, але тады адзінкавае правядзенне чакае даўжэй перад выкананнем.</string>
     <string name="gesture_trainer_scrub_two_finger_on">Налада «<xliff:g id="setting">%1$s</xliff:g>» уключана.</string>
-    <string name="gesture_trainer_scrub_two_finger_off">Налада «<xliff:g id="setting">%1$s</xliff:g>» выключана: правядзенні двума пальцамі пракручваюць праграму, і рух туды і назад таксама збольшага пракручвае. Калі налада ўключана, правядзенні двума пальцамі выконваюць каманды SandFly замест пракручвання.</string>
+    <string name="gesture_trainer_scrub_two_finger_off">Налада «<xliff:g id="setting">%1$s</xliff:g>» выключана: правядзенні двума пальцамі пракручваюць праграму, і рух туды і назад таксама збольшага пракручвае. Калі налада ўключана, правядзенні двума пальцамі выконваюць каманды Karsa замест пракручвання.</string>
     <string name="gesture_trainer_measure_first_stroke">першае правядзенне <xliff:g id="ms">%1$d</xliff:g> мс</string>
     <string name="gesture_trainer_measure_second_stroke">другое правядзенне <xliff:g id="ms">%1$d</xliff:g> мс</string>
     <string name="gesture_trainer_measure_whole_gesture">увесь жэст <xliff:g id="ms">%1$d</xliff:g> мс</string>

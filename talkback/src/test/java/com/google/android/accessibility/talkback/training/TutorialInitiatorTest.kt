@@ -30,7 +30,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
-/** Checks which tutorial opens the first time SandFly starts. */
+/** Checks which tutorial opens the first time Karsa starts. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class TutorialInitiatorTest {
@@ -67,7 +67,7 @@ class TutorialInitiatorTest {
   }
 
   /**
-   * After the user chooses SandFly's or VoiceOver's gestures on a touch screen, the tutorial that
+   * After the user chooses Karsa's or VoiceOver's gestures on a touch screen, the tutorial that
    * opens teaches gestures, even when the phone reports a keyboard (some phones report their side
    * buttons as one).
    */

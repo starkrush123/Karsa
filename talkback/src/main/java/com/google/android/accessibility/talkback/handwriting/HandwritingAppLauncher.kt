@@ -36,7 +36,7 @@ import kotlin.math.hypot
 
 /**
  * Opens an app by the start of its name, written on the screen. Each piece of writing adds to the
- * letters, and SandFly says the first app whose name, or a word of it, starts with them, and how
+ * letters, and Karsa says the first app whose name, or a word of it, starts with them, and how
  * many apps do. Two-finger swipes up and down go to the next and previous app, left deletes the
  * last letter, and a two-finger tap says the app again. A two-finger swipe right switches between
  * the device's language and English, for app names written in Latin letters. A three-finger swipe
@@ -137,7 +137,7 @@ class HandwritingAppLauncher(
     )
   }
 
-  /** Closes the writing surface without any feedback, such as when SandFly stops. */
+  /** Closes the writing surface without any feedback, such as when Karsa stops. */
   fun dismiss() {
     handler.removeCallbacks(recognizeNow)
     handler.removeCallbacks(closeIdle)

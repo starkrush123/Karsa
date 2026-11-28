@@ -73,8 +73,8 @@ class SwipesBeforeLiftDefaultsTest {
     }
 
   @Test
-  fun sandFlyLayout_everySwipeWaitsForTheLift() {
-    // Every back-and-forth and angle gesture has a command in SandFly's layout.
+  fun karsaLayout_everySwipeWaitsForTheLift() {
+    // Every back-and-forth and angle gesture has a command in Karsa's layout.
     assertEquals(emptyList<Int>(), beforeLift(GestureShortcutMapping(context)))
   }
 

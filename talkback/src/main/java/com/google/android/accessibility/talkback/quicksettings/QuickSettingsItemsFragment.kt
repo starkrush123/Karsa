@@ -37,7 +37,7 @@ import com.google.android.accessibility.talkback.shizuku.ShizukuShell
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 
 /**
- * Chooses what SandFly's quick settings panel shows, and in what order. Each item has Move up, Move
+ * Chooses what Karsa's quick settings panel shows, and in what order. Each item has Move up, Move
  * down and Remove accessibility actions, which a double tap also offers. Add control, Add app tile
  * and Add system tile list what isn't in the panel yet.
  */
@@ -56,7 +56,7 @@ class QuickSettingsItemsFragment : TalkbackBaseFragment() {
 
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
     val context = requireContext()
-    // Built in code, so it must ask for the storage that SandFly's settings use itself.
+    // Built in code, so it must ask for the storage that Karsa's settings use itself.
     preferenceManager.setStorageDeviceProtected()
     prefs = SharedPreferencesUtils.getSharedPreferences(context)
     controls = QuickControls(context)
@@ -160,7 +160,7 @@ class QuickSettingsItemsFragment : TalkbackBaseFragment() {
   }
 
   /**
-   * Offers the system tiles that aren't in the panel. One that SandFly has a control for is added
+   * Offers the system tiles that aren't in the panel. One that Karsa has a control for is added
    * as that control, and one that is an app's tile as the app's tile, since both work without the
    * system's quick settings.
    */
@@ -192,7 +192,7 @@ class QuickSettingsItemsFragment : TalkbackBaseFragment() {
       .keepButtonCase()
   }
 
-  /** What a system tile is added as: SandFly's control for it, an app's tile, or itself. */
+  /** What a system tile is added as: Karsa's control for it, an app's tile, or itself. */
   private fun replacement(tile: QuickItem.SystemTile): QuickItem {
     QuickSettingsItems.controlFor(tile.spec)
       ?.takeIf { controls.isAvailable(it) }
@@ -242,7 +242,7 @@ class QuickSettingsItemsFragment : TalkbackBaseFragment() {
 
   /**
    * Puts an item in the cell at [to]. The items between its old and new cells move one cell to
-   * make room, and SandFly says how many did.
+   * make room, and Karsa says how many did.
    */
   private fun moveTo(item: QuickItem, to: Int) {
     val from = items.indexOf(item)

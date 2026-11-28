@@ -6,7 +6,7 @@
     <string name="new_features_0_8_0_commands_title">Imiyalo namasethingi</string>
     <string name="new_features_0_8_0_speech_title">Umsindo, inkulumo nokubona</string>
     <string name="new_features_0_8_0_gesture_trainer_heading">Umqeqeshi wokunyakaza</string>
-    <string name="new_features_0_8_0_gesture_trainer">Umqeqeshi wokunyakaza ukala ukunyakaza kwakho uqhathanisa nemikhawulo esetshenziswa yi-SandFly, futhi usho amasethingi okufanele uwashintshe. Iya ku-Amasethingi, Usizo nempendulo, Umqeqeshi wokunyakaza, khetha iqembu, bese wenza ukunyakaza ngakunye izikhathi ezi-3. Kudinga i-Android 13 noma kamuva.</string>
+    <string name="new_features_0_8_0_gesture_trainer">Umqeqeshi wokunyakaza ukala ukunyakaza kwakho uqhathanisa nemikhawulo esetshenziswa yi-Karsa, futhi usho amasethingi okufanele uwashintshe. Iya ku-Amasethingi, Usizo nempendulo, Umqeqeshi wokunyakaza, khetha iqembu, bese wenza ukunyakaza ngakunye izikhathi ezi-3. Kudinga i-Android 13 noma kamuva.</string>
     <string name="new_features_0_8_0_taps_heading">“Thepha kathathu” kanye no-“Thepha kane”</string>
     <string name="new_features_0_8_0_taps">Ukuthepha ngomunwe owodwa noma yikuphi esikrinini. Iya ku-Amasethingi, Ukunyakaza, umunwe o-1. Azinawo umyalo ngokuzenzakalelayo futhi zidinga i-Android 13 noma kamuva.</string>
     <string name="new_features_0_8_0_hold_touch_heading">Bamba ukuthinta entweni egxilisiwe</string>
@@ -14,15 +14,15 @@
     <string name="new_features_0_8_0_blackberry_heading">Imodi ye-BlackBerry</string>
     <string name="new_features_0_8_0_blackberry">Ukunyakaza, okhiye nemisindo efana neye-BlackBerry 10 Screen Reader. Iya ku-Amasethingi, Amaphrofayili ezilungiselelo, Imodi ye-BlackBerry, noma usebenzise umyalo othi “Vula noma vala imodi ye-BlackBerry”.</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">Ukuzijwayeza ikhibhodi</string>
-    <string name="new_features_0_8_0_keyboard_practice">I-SandFly isho ukhiye ngamunye owucindezelayo nomyalo owusebenzisayo, ngaphandle kokuwusebenzisa. Iya ku-Amasethingi, Usizo nempendulo, Ukuzijwayeza ikhibhodi, noma ucindezele Ukhiye weSandFly + K ku-Imephu yokhiye ye-VoiceOver. Cindezela labo khiye futhi, u-Emuva noma u-Escape ukuze umise.</string>
+    <string name="new_features_0_8_0_keyboard_practice">I-Karsa isho ukhiye ngamunye owucindezelayo nomyalo owusebenzisayo, ngaphandle kokuwusebenzisa. Iya ku-Amasethingi, Usizo nempendulo, Ukuzijwayeza ikhibhodi, noma ucindezele Ukhiye weKarsa + K ku-Imephu yokhiye ye-VoiceOver. Cindezela labo khiye futhi, u-Emuva noma u-Escape ukuze umise.</string>
     <string name="new_features_0_8_0_suggestions_heading">Ukulungisa okuzenzakalelayo kanye neziphakamiso zamagama</string>
-    <string name="new_features_0_8_0_suggestions">Ikhibhodi ye-SandFly ingalungisa amagama apelwe kabi futhi ibhale uhlu lweziphakamiso zegama olithayiphayo. Umcibisholo Phezulu noMcibisholo Phansi bahamba eziphakamisweni, futhi u-Enter uthayipha esisodwa. Iya ku-Amasethingi, Ukuthayipha, Ikhibhodi engokoqobo. Kokubili kuvaliwe ngokuzenzakalelayo.</string>
+    <string name="new_features_0_8_0_suggestions">Ikhibhodi ye-Karsa ingalungisa amagama apelwe kabi futhi ibhale uhlu lweziphakamiso zegama olithayiphayo. Umcibisholo Phezulu noMcibisholo Phansi bahamba eziphakamisweni, futhi u-Enter uthayipha esisodwa. Iya ku-Amasethingi, Ukuthayipha, Ikhibhodi engokoqobo. Kokubili kuvaliwe ngokuzenzakalelayo.</string>
     <string name="new_features_0_8_0_password_heading">Isho izinhlamvu zephasiwedi</string>
-    <string name="new_features_0_8_0_password">Nge-Ikhibhodi ye-SandFly, i-SandFly isho izinhlamvu ezithayiphwe enkambwini yephasiwedi. Iya ku-Amasethingi, Ukuthayipha, Ikhibhodi engokoqobo, Isho izinhlamvu zephasiwedi. Umyalo othi “Pela inkambu yephasiwedi”, ku-Amasethingi, Imiyalo, Ukuhlela umbhalo, upela inkambu.</string>
+    <string name="new_features_0_8_0_password">Nge-Ikhibhodi ye-Karsa, i-Karsa isho izinhlamvu ezithayiphwe enkambwini yephasiwedi. Iya ku-Amasethingi, Ukuthayipha, Ikhibhodi engokoqobo, Isho izinhlamvu zephasiwedi. Umyalo othi “Pela inkambu yephasiwedi”, ku-Amasethingi, Imiyalo, Ukuhlela umbhalo, upela inkambu.</string>
     <string name="new_features_0_8_0_send_key_heading">Ukhiye wokuthumela</string>
     <string name="new_features_0_8_0_send_key">Efonini enekhibhodi, ukhiye wokuthumela ucindezela inkinobho ethi Thumela kuma-app okuthumela imilayezo.</string>
     <string name="new_features_0_8_0_browse_mode_heading">Ukusesha okusheshayo nemodi yokubhrawuza</string>
-    <string name="new_features_0_8_0_browse_mode">Kumodi yokubhrawuza, ukhiye wokusesha okusheshayo nohlamvu kuya entweni elandelayo eqala ngalolo hlamvu. Iya ku-Amasethingi, Izinqamuleli zekhibhodi, Ukusesha okusheshayo. I-Imephu yokhiye abalodwa yefoni enekhibhodi inemodi yokubhrawuza: cindezela ukhiye weSandFly kabili.</string>
+    <string name="new_features_0_8_0_browse_mode">Kumodi yokubhrawuza, ukhiye wokusesha okusheshayo nohlamvu kuya entweni elandelayo eqala ngalolo hlamvu. Iya ku-Amasethingi, Izinqamuleli zekhibhodi, Ukusesha okusheshayo. I-Imephu yokhiye abalodwa yefoni enekhibhodi inemodi yokubhrawuza: cindezela ukhiye weKarsa kabili.</string>
     <string name="new_features_0_8_0_braille_heading">I-Braille</string>
     <string name="new_features_0_8_0_braille">Amathebula amasha e-Braille: Isi-Indonesian ne-Unicode Braille. Iya ku-Amasethingi, I-Braille, Ikhibhodi ye-Braille, Izilimi, Engeza ulimi. “Gcina ikhibhodi ivulekile ngemva kokuthumela” kanye no-“Buyela kukhibhodi yangaphambilini” kusendaweni ethi Amasethingi, I-Braille, Ikhibhodi ye-Braille.</string>
     <string name="new_features_0_8_0_voice_editing_heading">Qalisa ukuhlela ngezwi</string>
@@ -38,7 +38,7 @@
     <string name="new_features_0_8_0_tiles_heading">Amathayela ama-app kanye namathayela esistimu</string>
     <string name="new_features_0_8_0_tiles">Izigaba zemiyalo ezenza amathayela amasethingi asheshayo asebenze. Iya ku-Amasethingi, Imiyalo.</string>
     <string name="new_features_0_8_0_search_commands_heading">Sesha imiyalo</string>
-    <string name="new_features_0_8_0_search_commands">Inkambu yokusesha phezulu ku-Amasethingi, Imiyalo ibhala uhlu lwemiyalo efana namagama owathayiphayo. Isikrini somyalo ngamunye sino-“Yenza ukunyakaza”, “Qalisa umyalo” no-“Engeza kumenyu ye-SandFly”.</string>
+    <string name="new_features_0_8_0_search_commands">Inkambu yokusesha phezulu ku-Amasethingi, Imiyalo ibhala uhlu lwemiyalo efana namagama owathayiphayo. Isikrini somyalo ngamunye sino-“Yenza ukunyakaza”, “Qalisa umyalo” no-“Engeza kumenyu ye-Karsa”.</string>
     <string name="new_features_0_8_0_help_heading">Usizo</string>
     <string name="new_features_0_8_0_help">Usizo, kubha ye-app yezikrini zamasethingi, luvula ingxenye yomhlahlandlela womsebenzisi emayelana nesikrini.</string>
     <string name="new_features_0_8_0_script_code_heading">Ikhodi yeskripthi</string>

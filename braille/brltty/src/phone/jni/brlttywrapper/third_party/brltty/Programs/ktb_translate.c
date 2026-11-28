@@ -502,7 +502,7 @@ isRepeatableCommand (int command) {
     switch (command & BRL_MSK_BLK) {
       case BRL_CMD_BLK(PASSDOTS):
 #ifdef __ANDROID__
-        /* SandFly: a Space + dots or Backspace + dots chord runs once, when released. */
+        /* Karsa: a Space + dots or Backspace + dots chord runs once, when released. */
         if (command & (BRL_DOTC | KTB_DOTB)) return 0;
 #endif
         /* fall through */
@@ -525,7 +525,7 @@ isRepeatableCommand (int command) {
 
           case BRL_CMD_KEY(BACKSPACE):
 #ifdef __ANDROID__
-          /* SandFly: EuroBraille Backspace, bound apart from Dot 7 so it can be assigned. */
+          /* Karsa: EuroBraille Backspace, bound apart from Dot 7 so it can be assigned. */
           case BRL_CMD_KEY(FUNCTION) + 226:
 #endif
           case BRL_CMD_KEY(DELETE):
@@ -674,8 +674,8 @@ processKeyEvent (
 
 #ifdef __ANDROID__
       if (command == EOF) {
-        /* SandFly: report an unbound Space + dots chord, with BRL_DOTC set, so that the
-         * user can assign a command to it. SandFly ignores chords that have no command. */
+        /* Karsa: report an unbound Space + dots chord, with BRL_DOTC set, so that the
+         * user can assign a command to it. Karsa ignores chords that have no command. */
         int cmd = makeKeyboardCommand(table, context, 1);
 
         if ((cmd != EOF) && (cmd & BRL_DOTC) && (cmd & BRL_ALL_DOTS)) {

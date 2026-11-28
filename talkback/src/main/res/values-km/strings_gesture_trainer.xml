@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">ចុច<xliff:g id="taps">%1$s</xliff:g>ដោយ<xliff:g id="fingers">%2$s</xliff:g>។ ដាក់ម្រាមដៃចុះជាមួយគ្នា ហើយលើកវាជាមួយគ្នាយ៉ាងលឿន ដោយមិនរុញ។</string>
     <string name="gesture_trainer_how_taps_quick">ចុចឱ្យលឿន និងនៅកន្លែងដដែល៖ ការចុចបន្ទាប់ត្រូវតែកើតឡើងក្នុងរយៈពេល <xliff:g id="gap">%1$d</xliff:g> ms បន្ទាប់ពីការចុចមុន។</string>
     <string name="gesture_trainer_how_hold">ដាក់<xliff:g id="fingers">%1$s</xliff:g>លើអេក្រង់ជាមួយគ្នា ហើយទុកវាឱ្យនៅស្ងៀម ដោយមិនរុញ យ៉ាងហោចណាស់ <xliff:g id="hold">%2$d</xliff:g> ms។</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">ប្រសិនបើមិនមានពាក្យបញ្ជាផ្សេងត្រូវបានកំណត់ទេ ចលនានេះបិទ SandFly។ នៅក្នុងកម្មវិធីហ្វឹកហាត់ វាមិនដំណើរការអ្វីទេ។</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">ប្រសិនបើមិនមានពាក្យបញ្ជាផ្សេងត្រូវបានកំណត់ទេ ចលនានេះបិទ Karsa។ នៅក្នុងកម្មវិធីហ្វឹកហាត់ វាមិនដំណើរការអ្វីទេ។</string>
     <string name="gesture_trainer_how_taps_hold">ចុច<xliff:g id="taps">%1$s</xliff:g>ដោយ<xliff:g id="fingers">%2$s</xliff:g> ហើយនៅការចុចចុងក្រោយ ទុកម្រាមដៃលើអេក្រង់ឱ្យនៅស្ងៀម យ៉ាងហោចណាស់ <xliff:g id="hold">%3$d</xliff:g> ms។</string>
     <string name="gesture_trainer_how_three_finger_hand">ប្រើមេដៃ ម្រាមចង្អុល និងម្រាមកណ្ដាល។</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">ដាក់ម្រាមចង្អុល និងម្រាមកណ្ដាលនៅជាប់គ្នា ហើយដាក់មេដៃ និងម្រាមនាងឱ្យឃ្លាតពីរបីសង់ទីម៉ែត្រនៅសងខាង។ បន្ទាប់មកនាំចុងម្រាមដៃទាំងបួនមកជួបគ្នានៅចំណុចតែមួយ។</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">ការអ្រងួនស្រាល។ <xliff:g id="setting">%1$s</xliff:g> ដែលខ្ពស់ជាងរកឃើញការអ្រងួនស្រាលជាង ហើយអាចរកឃើញការកាន់ទូរសព្ទដើរថាជាការអ្រងួន។</string>
     <string name="gesture_trainer_advice_two_stroke_time">ការអូសលើកទីពីរចាប់ផ្ដើមយឺត។ <xliff:g id="setting">%1$s</xliff:g> ដែលវែងជាងអនុញ្ញាតឱ្យការអូសលើកទីពីរចាប់ផ្ដើមយឺតជាង ហើយការអូសតែមួយនឹងរង់ចាំយូរជាងមុនមុនពេលដំណើរការ។</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> កំពុងបើក។</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> កំពុងបិទ៖ ការអូសដោយម្រាមដៃ 2 រំកិលកម្មវិធី ហើយការជូតភាគច្រើនក៏រំកិលដែរ។ ពេលការកំណត់នេះបើក ការអូសដោយម្រាមដៃ 2 ដំណើរការពាក្យបញ្ជា SandFly ជំនួសឱ្យការរំកិល។</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> កំពុងបិទ៖ ការអូសដោយម្រាមដៃ 2 រំកិលកម្មវិធី ហើយការជូតភាគច្រើនក៏រំកិលដែរ។ ពេលការកំណត់នេះបើក ការអូសដោយម្រាមដៃ 2 ដំណើរការពាក្យបញ្ជា Karsa ជំនួសឱ្យការរំកិល។</string>
     <string name="gesture_trainer_measure_first_stroke">ការអូសលើកទីមួយ <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">ការអូសលើកទីពីរ <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">ចលនាទាំងមូល <xliff:g id="ms">%1$d</xliff:g> ms</string>

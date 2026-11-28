@@ -30,12 +30,12 @@ import com.google.android.accessibility.talkback.R
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 
 /**
- * Keeps SandFly in the foreground while [NetworkForeground] runs network requests that Android
+ * Keeps Karsa in the foreground while [NetworkForeground] runs network requests that Android
  * would block otherwise. Started with startService, not startForegroundService, so that stopping
- * it before it is in the foreground, or Android refusing the foreground, doesn't crash SandFly.
+ * it before it is in the foreground, or Android refusing the foreground, doesn't crash Karsa.
  *
  * Its notification is on a channel of minimal importance: no sound, no status bar icon and no
- * accessibility event, so SandFly doesn't read it.
+ * accessibility event, so Karsa doesn't read it.
  */
 class NetworkForegroundService : Service() {
   private var lastStartId = 0
@@ -80,7 +80,7 @@ class NetworkForegroundService : Service() {
 
   /**
    * Android 15 and later give data sync services 6 hours a day, then call this. The service must
-   * leave the foreground within seconds or Android stops SandFly. Requests still running go on as
+   * leave the foreground within seconds or Android stops Karsa. Requests still running go on as
    * they are.
    */
   override fun onTimeout(startId: Int, fgsType: Int) {

@@ -1,8 +1,8 @@
-// Cloudflare Worker that turns problem reports sent from SandFly into GitHub issues, so that
+// Cloudflare Worker that turns problem reports sent from Karsa into GitHub issues, so that
 // reporters need no GitHub account, and carries the conversation about each report between the
-// issue and SandFly. Only this Worker holds the GitHub token.
+// issue and Karsa. Only this Worker holds the GitHub token.
 //
-// Each report gets a secret token that only the reporter's SandFly holds. The Worker keeps the
+// Each report gets a secret token that only the reporter's Karsa holds. The Worker keeps the
 // SHA-256 of each token in KV, with the issue number, so the token itself is stored nowhere else.
 
 import { issueBody, issueTitle, labels, logComments, parseReport } from './report.js';
@@ -48,7 +48,7 @@ const ROUTES = {
   '/reply': { maxBytes: MAX_SMALL_REQUEST_BYTES, handle: addReply },
 };
 
-/** Creates the issue, and returns the token that SandFly uses to follow it. */
+/** Creates the issue, and returns the token that Karsa uses to follow it. */
 async function createReport(json, request, env) {
   let report;
   try {
@@ -88,7 +88,7 @@ async function createReport(json, request, env) {
   return json201({ sent: true, token });
 }
 
-/** Returns the status and messages of each report whose token SandFly sends. */
+/** Returns the status and messages of each report whose token Karsa sends. */
 async function readThreads(json, request, env) {
   let tokens;
   try {
@@ -251,7 +251,7 @@ function github(env, method, path, body) {
       accept: 'application/vnd.github+json',
       authorization: `Bearer ${env.GITHUB_TOKEN}`,
       'content-type': 'application/json',
-      'user-agent': 'sandfly-reports',
+      'user-agent': 'karsa-reports',
       'x-github-api-version': '2022-11-28',
     },
     body: body === undefined ? undefined : JSON.stringify(body),

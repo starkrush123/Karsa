@@ -34,7 +34,7 @@ import org.xmlpull.v1.XmlPullParser
 
 /**
  * The user guide: the chapter files in the assets under user-guide/, in the language of the
- * device where translated, with the lists that SandFly makes from its defaults.
+ * device where translated, with the lists that Karsa makes from its defaults.
  */
 object UserGuide {
   private const val ROOT = "user-guide"
@@ -125,7 +125,7 @@ object UserGuide {
   /** The default gestures of each gesture layout, by the groups of the Gestures screen. */
   private fun gestures(context: Context): String {
     val android = "http://schemas.android.com/apk/res/android"
-    class Gesture(val key: String, val title: String, val sandFlyDefault: String?)
+    class Gesture(val key: String, val title: String, val karsaDefault: String?)
     val groups = mutableListOf<Pair<String, MutableList<Gesture>>>()
     context.resources.getXml(R.xml.gesture_preferences).use { parser ->
       while (parser.next() != XmlPullParser.END_DOCUMENT) {
@@ -147,7 +147,7 @@ object UserGuide {
     val text = StringBuilder()
     for ((layout, nameRes) in
       listOf(
-        GestureLayout.SANDFLY to R.string.gesture_layout_sandfly,
+        GestureLayout.KARSA to R.string.gesture_layout_karsa,
         GestureLayout.VOICEOVER to R.string.gesture_layout_voiceover,
         GestureLayout.BLACKBERRY to R.string.gesture_layout_blackberry,
       )) {
@@ -156,7 +156,7 @@ object UserGuide {
         val rows =
           group.second.mapNotNull { gesture ->
             val value =
-              if (layout == GestureLayout.SANDFLY) gesture.sandFlyDefault
+              if (layout == GestureLayout.KARSA) gesture.karsaDefault
               else GestureLayout.layoutDefault(context, layout, gesture.key)
             if (value == null || value == unassigned) return@mapNotNull null
             val command = Commands.label(context, value) ?: return@mapNotNull null
@@ -178,7 +178,7 @@ object UserGuide {
       val model = NewKeyComboModel(context, keymap)
       val id = keymap.name.lowercase(Locale.ROOT).replace('_', '-')
       text.append("### ").append(cell(context.getString(keymap.nameRes))).append(" {#appendix-keyboard-shortcuts-").append(id).append("}\n\n")
-      text.append(context.getString(R.string.user_guide_sandfly_key, context.getString(model.sandFlyKey.nameRes))).append("\n\n")
+      text.append(context.getString(R.string.user_guide_karsa_key, context.getString(model.karsaKey.nameRes))).append("\n\n")
       val seen = HashSet<String>()
       for ((index, category) in categories.withIndex()) {
         val rows =

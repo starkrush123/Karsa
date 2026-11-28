@@ -23,14 +23,14 @@ import com.google.android.accessibility.talkback.actor.gemini.local.LiteRtLmLoca
 object ModelRetention {
   const val KEY = "pref_keep_models_loaded_minutes"
   private const val DEFAULT_MINUTES = "0"
-  /** The value of Until SandFly stops. The others are minutes. */
+  /** The value of Until Karsa stops. The others are minutes. */
   private const val UNTIL_STOPPED_VALUE = "until_stopped"
   private const val MS_PER_MINUTE = 60_000L
 
-  /** What [keepLoadedMs] and [onDeviceIdleMs] return for Until SandFly stops: never unload. */
+  /** What [keepLoadedMs] and [onDeviceIdleMs] return for Until Karsa stops: never unload. */
   const val UNTIL_STOPPED = Long.MAX_VALUE
 
-  /** Whether models stay loaded until SandFly stops, and the on-device model loads at its start. */
+  /** Whether models stay loaded until Karsa stops, and the on-device model loads at its start. */
   @JvmStatic
   fun untilStopped(prefs: SharedPreferences): Boolean =
     prefs.getString(KEY, DEFAULT_MINUTES) == UNTIL_STOPPED_VALUE

@@ -35,10 +35,10 @@ internal interface NativeWhisper {
   ): ByteArray?
 }
 
-/** whisper.cpp for the CPU, in libsandfly_whisper.so. */
+/** whisper.cpp for the CPU, in libkarsa_whisper.so. */
 internal object WhisperNative : NativeWhisper {
   init {
-    System.loadLibrary("sandfly_whisper")
+    System.loadLibrary("karsa_whisper")
   }
 
   external override fun nativeLoad(path: String, gpu: Boolean): Long
@@ -59,12 +59,12 @@ internal object WhisperNative : NativeWhisper {
 }
 
 /**
- * whisper.cpp with its OpenCL backend for Adreno GPUs, in libsandfly_whisper_opencl.so. That
+ * whisper.cpp with its OpenCL backend for Adreno GPUs, in libkarsa_whisper_opencl.so. That
  * library needs the GPU vendor's libOpenCL.so, so it is loaded only when the GPU is used.
  */
 internal object WhisperOpenClNative : NativeWhisper {
   init {
-    System.loadLibrary("sandfly_whisper_opencl")
+    System.loadLibrary("karsa_whisper_opencl")
   }
 
   external override fun nativeLoad(path: String, gpu: Boolean): Long

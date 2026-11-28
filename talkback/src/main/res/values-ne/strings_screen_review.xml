@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">लाइनको अन्त्य रिभ्यु गर्नुहोस्</string>
     <string name="keycombo_menu_review_click">रिभ्यु कर्सरमा क्लिक गर्नुहोस्</string>
     <string name="keycombo_menu_review_long_click">रिभ्यु कर्सरमा लामो समयसम्म क्लिक गर्नुहोस्</string>
-    <string name="keycombo_menu_review_move_to_focus">रिभ्यु कर्सर SandFly फोकसमा सार्नुहोस्</string>
-    <string name="keycombo_menu_focus_review_cursor">SandFly फोकस रिभ्यु कर्सरमा सार्नुहोस्</string>
+    <string name="keycombo_menu_review_move_to_focus">रिभ्यु कर्सर Karsa फोकसमा सार्नुहोस्</string>
+    <string name="keycombo_menu_focus_review_cursor">Karsa फोकस रिभ्यु कर्सरमा सार्नुहोस्</string>
     <string name="keycombo_menu_review_cursor_on">रिभ्यु कर्सर अन गर्नुहोस्</string>
     <string name="keycombo_menu_review_cursor_off">रिभ्यु कर्सर अफ गर्नुहोस्</string>
     <string name="keycombo_menu_recognize_screen_text">स्क्रिनमा भएको टेक्स्ट पहिचान गर्नुहोस्</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">अर्को अब्जेक्ट छैन</string>
     <string name="object_navigation_no_previous">अघिल्लो अब्जेक्ट छैन</string>
     <string name="no_focusable_item">फोकस गर्न मिल्ने कुनै वस्तु छैन</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">SandFly की बिनाका कीहरू यो एपमा पठाउनुहोस्</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Karsa की बिनाका कीहरू यो एपमा पठाउनुहोस्</string>
     <string name="pass_keys_to_app_on">कीहरू %1$s मा पठाइँदै छ</string>
     <string name="pass_keys_to_app_off">कीहरू %1$s मा पठाइँदैन</string>
     <plurals name="object_navigation_group">
         <item quantity="one">समूह, %d वस्तु</item>
         <item quantity="other">समूह, %d वस्तुहरू</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">SandFly किबोर्ड इनपुट अन वा अफ गर्नुहोस्</string>
-    <string name="keyboard_input_off">SandFly किबोर्ड इनपुट अफ गरिएको छ</string>
-    <string name="keyboard_input_on">SandFly किबोर्ड इनपुट अन गरिएको छ</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Karsa किबोर्ड इनपुट अन वा अफ गर्नुहोस्</string>
+    <string name="keyboard_input_off">Karsa किबोर्ड इनपुट अफ गरिएको छ</string>
+    <string name="keyboard_input_on">Karsa किबोर्ड इनपुट अन गरिएको छ</string>
 </resources>

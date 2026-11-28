@@ -49,9 +49,9 @@ class WordSelectionDialogTest {
 
   @Test
   fun wordsModeSplitsByWhitespaceAndCaps() {
-    val input = listOf("Hello world from SandFly", "Second line")
+    val input = listOf("Hello world from Karsa", "Second line")
     val tokens = WordSelectionDialog.extractTokens(input, Granularity.WORDS)
-    assertEquals(listOf("Hello", "world", "from", "SandFly", "Second", "line"), tokens.texts())
+    assertEquals(listOf("Hello", "world", "from", "Karsa", "Second", "line"), tokens.texts())
     assertFalse(tokens.truncated)
 
     val manyWords = List(1500) { "word$it" }

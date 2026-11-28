@@ -32,7 +32,7 @@ import com.google.android.accessibility.utils.preference.PreferencesActivity.FRA
 import java.util.UUID
 
 /**
- * The texts SandFly spoke lately, newest first, as they were when the screen showed. Each can be
+ * The texts Karsa spoke lately, newest first, as they were when the screen showed. Each can be
  * copied, and shown whole when the list shortens it. Speech isn't recorded while the screen shows.
  * The settings activity is exported, so the list is empty unless the Speech history command opened
  * it.

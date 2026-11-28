@@ -20,15 +20,15 @@ import android.content.SharedPreferences
 import androidx.core.content.edit
 
 /**
- * The order the user gave the items of a list such as the reading controls or the SandFly menu,
+ * The order the user gave the items of a list such as the reading controls or the Karsa menu,
  * saved as their setting keys. Whether an item is in the list stays in its own switch setting.
  */
 object ItemOrder {
   /** Setting with the order of the reading controls. */
   const val READING_CONTROLS_KEY = "pref_reading_controls_order"
 
-  /** Setting with the order of the SandFly menu. */
-  const val SANDFLY_MENU_KEY = "pref_sandfly_menu_order"
+  /** Setting with the order of the Karsa menu. */
+  const val KARSA_MENU_KEY = "pref_karsa_menu_order"
 
   private const val SEPARATOR = ","
 

@@ -166,7 +166,7 @@
     <string name="script_builder_speech_find">Тэкст для замены</string>
     <string name="script_builder_speech_replace_with">Замяніць на</string>
     <string name="script_builder_speech_text">Тэкст</string>
-    <string name="script_builder_speech_text_help">{text} – тое, што сказаў бы SandFly.</string>
+    <string name="script_builder_speech_text_help">{text} – тое, што сказаў бы Karsa.</string>
     <string name="script_builder_when_app_leave">Калі праграма закрываецца</string>
     <string name="script_builder_when_text_change">Калі змяняецца тэкст</string>
     <string name="script_builder_when_content_change">Калі змяняецца экран</string>
@@ -186,7 +186,7 @@
     <string name="script_builder_time">Час</string>
     <string name="script_builder_time_error">Увядзіце час, напрыклад 08:30</string>
     <string name="script_builder_command_defaults">Па змаўчанні пры абагульванні</string>
-    <string name="script_builder_command_menu">У меню SandFly</string>
+    <string name="script_builder_command_menu">У меню Karsa</string>
     <string name="script_builder_command_control">Як элемент кіравання чытаннем</string>
     <string name="script_builder_command_gesture">Жэст</string>
     <string name="script_builder_command_keys">Клавішы</string>
@@ -227,7 +227,7 @@
         <item quantity="other">Да %1$d узроўня</item>
     </plurals>
     <string name="script_builder_change_speech">Змяніць маўленне</string>
-    <string name="script_builder_change_speech_summary">Выдаліць, замяніць або змяніць парадак таго, што SandFly кажа для элемента</string>
+    <string name="script_builder_change_speech_summary">Выдаліць, замяніць або змяніць парадак таго, што Karsa кажа для элемента</string>
     <string name="script_builder_edits">Праўкі</string>
     <string name="script_builder_add_edit">Дадаць праўку</string>
     <string name="script_builder_edit_remove">Выдаліць тэкст</string>
@@ -286,9 +286,9 @@
     <string name="script_builder_read_place">Элемент %1$s унутры</string>
     <string name="script_builder_read_text_before">Тэкст перад ім</string>
     <string name="script_builder_read_above">Калі пуста, узяць элемент вышэй</string>
-    <string name="script_ai_build">Стварыць скрыпт з дапамогай SandFly Pro</string>
-    <string name="script_ai_change">Змяніць з дапамогай SandFly Pro</string>
-    <string name="script_ai_review">Напісана SandFly Pro</string>
+    <string name="script_ai_build">Стварыць скрыпт з дапамогай Karsa Pro</string>
+    <string name="script_ai_change">Змяніць з дапамогай Karsa Pro</string>
+    <string name="script_ai_review">Напісана Karsa Pro</string>
     <string name="script_ai_held">Не дазволена да прыняцця: %1$s</string>
     <string name="script_ai_accept">Прыняць</string>
     <string name="script_ai_ask_changes">Папрасіць змяненняў</string>

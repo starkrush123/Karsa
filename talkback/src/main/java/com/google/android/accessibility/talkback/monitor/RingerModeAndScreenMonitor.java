@@ -247,7 +247,7 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
     if (action == null) {
       return;
     }
-    // The screen state is kept while SandFly is suspended too, so that it is right when SandFly
+    // The screen state is kept while Karsa is suspended too, so that it is right when Karsa
     // resumes.
     if (!TalkBackService.isServiceActive()) {
       if (Intent.ACTION_SCREEN_ON.equals(action)) {
@@ -404,7 +404,7 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
     // The volume of the screen-off sound, which plays only while the ringer rings, or -1 for none.
     float soundVolume = -1;
     if (!isWatch && ringerMode == AudioManager.RINGER_MODE_NORMAL) {
-      // Gets the volume of SandFly's sounds, which use the speech volume.
+      // Gets the volume of Karsa's sounds, which use the speech volume.
       final float talkbackVolume =
           getStreamVolume(FailoverTextToSpeech.getSpeechAudioStream(service));
       if ((talkbackVolume > 0)
@@ -627,7 +627,7 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
   }
 
   /**
-   * Appends how many notifications there are, if there are any and SandFly's notification listener
+   * Appends how many notifications there are, if there are any and Karsa's notification listener
    * is connected, which needs notification access.
    */
   private void appendNotificationCount(SpannableStringBuilder builder) {

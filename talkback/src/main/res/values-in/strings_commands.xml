@@ -21,14 +21,14 @@
     <string name="command_replace_gesture"><xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g> menjalankan <xliff:g id="old_command" example="Read from top">%2$s</xliff:g>. Gunakan untuk <xliff:g id="new_command" example="Describe image">%3$s</xliff:g> sebagai gantinya?</string>
     <string name="commands_category_activation">Aktivasi</string>
     <string name="commands_category_media">Media dan volume</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">Gulir</string>
     <string name="commands_category_speech">Ucapan</string>
     <string name="commands_category_tables">Tabel</string>
     <string name="commands_category_web">Web</string>
     <string name="item_list_current">Saat ini</string>
     <string name="item_list_not_in_reading_controls">Tidak ada di kontrol pembacaan</string>
-    <string name="item_list_not_in_sandfly_menu">Tidak ada di menu SandFly</string>
+    <string name="item_list_not_in_karsa_menu">Tidak ada di menu Karsa</string>
     <string name="item_list_options">Opsi</string>
     <string name="sounds_category_sounds">Suara</string>
     <string name="sounds_category_vibration">Getaran</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm">Hapus <xliff:g id="name" example="AI">%1$s</xliff:g> beserta seluruh isinya?</string>
     <string name="menu_moved">Dipindahkan ke <xliff:g id="place" example="AI">%1$s</xliff:g></string>
     <string name="menu_reset">Reset ke default</string>
-    <string name="menu_reset_confirm">Reset menu SandFly ke item dan urutan default?</string>
+    <string name="menu_reset_confirm">Reset menu Karsa ke item dan urutan default?</string>
     <string name="menu_assign">Gerakan dan pintasan keyboard</string>
     <string name="shortcut_app_gestures_for_app">Gerakan untuk aplikasi ini</string>
     <string name="title_pref_shizuku_root_screen">Shizuku dan root</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">Lakukan gerakannya.</string>
     <string name="command_gesture_not_assignable">Tidak dapat menetapkan <xliff:g id="gesture" example="Pinch">%1$s</xliff:g></string>
     <string name="command_run">Jalankan perintah</string>
-    <string name="command_add_to_sandfly_menu">Tambahkan ke menu SandFly</string>
-    <string name="command_remove_from_sandfly_menu">Hapus dari menu SandFly</string>
-    <string name="command_added_to_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> ditambahkan ke menu SandFly</string>
-    <string name="command_removed_from_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> dihapus dari menu SandFly</string>
+    <string name="command_add_to_karsa_menu">Tambahkan ke menu Karsa</string>
+    <string name="command_remove_from_karsa_menu">Hapus dari menu Karsa</string>
+    <string name="command_added_to_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> ditambahkan ke menu Karsa</string>
+    <string name="command_removed_from_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> dihapus dari menu Karsa</string>
     <string name="commands_search_hint">Telusuri perintah</string>
     <plurals name="commands_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> perintah</item>

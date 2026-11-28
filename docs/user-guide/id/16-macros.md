@@ -1,13 +1,13 @@
 ## Makro {#macros}
 
-Makro adalah daftar langkah bernama yang dijalankan SandFly secara berurutan. Langkahnya dapat berupa perintah, ketukan pada item, teks yang diketik, jeda tunggu, atau langkah yang memeriksa layar lalu mengulangi atau melewati langkah lain. Setiap makro adalah sebuah perintah, sehingga gerakan, pintasan keyboard, item menu, perintah suara, atau pintasan layar utama dapat menjalankannya.
+Makro adalah daftar langkah bernama yang dijalankan Karsa secara berurutan. Langkahnya dapat berupa perintah, ketukan pada item, teks yang diketik, jeda tunggu, atau langkah yang memeriksa layar lalu mengulangi atau melewati langkah lain. Setiap makro adalah sebuah perintah, sehingga gerakan, pintasan keyboard, item menu, perintah suara, atau pintasan layar utama dapat menjalankannya.
 
-Anda membuat makro di **Makro** pada setelan SandFly, dengan menambahkan langkah atau dengan merekam tindakan Anda. Makro tidak tersedia di jam tangan. Skrip dapat melakukan lebih banyak hal daripada makro. Lihat [](#scripts).
+Anda membuat makro di **Makro** pada setelan Karsa, dengan menambahkan langkah atau dengan merekam tindakan Anda. Makro tidak tersedia di jam tangan. Skrip dapat melakukan lebih banyak hal daripada makro. Lihat [](#scripts).
 
 ### Membuat makro {#macros-add}
 
-1. Di setelan SandFly, pilih **Makro**.
-2. Pilih **Tambahkan makro** dan masukkan nama. SandFly membuka layar makro baru tersebut.
+1. Di setelan Karsa, pilih **Makro**.
+2. Pilih **Tambahkan makro** dan masukkan nama. Karsa membuka layar makro baru tersebut.
 3. Pilih **Tambahkan langkah**, pilih jenis langkahnya, lalu isi apa yang harus dilakukan langkah itu. Lihat [](#macros-steps).
 4. Ulangi langkah 3 untuk setiap langkah.
 5. Untuk mencoba makro, pilih **Jalankan sekarang**.
@@ -31,8 +31,8 @@ Makro juga disimpan dalam cadangan setelan. Lihat [](#profiles).
 
 Layar sebuah makro memiliki:
 
-- **Jalankan sekarang**: menjalankan makro. Saat SandFly nonaktif, item ini menampilkan "SandFly nonaktif".
-- **Tambahkan langkah**: menambahkan langkah. Di bawahnya, SandFly menunjukkan posisi langkah baru: **Di akhir**, **Di awal**, atau setelah suatu langkah. Langkah baru masuk setelah langkah yang terakhir Anda tambahkan. Jadi, langkah yang ditambahkan setelah **Jika** atau perulangan masuk ke dalam bloknya.
+- **Jalankan sekarang**: menjalankan makro. Saat Karsa nonaktif, item ini menampilkan "Karsa nonaktif".
+- **Tambahkan langkah**: menambahkan langkah. Di bawahnya, Karsa menunjukkan posisi langkah baru: **Di akhir**, **Di awal**, atau setelah suatu langkah. Langkah baru masuk setelah langkah yang terakhir Anda tambahkan. Jadi, langkah yang ditambahkan setelah **Jika** atau perulangan masuk ke dalam bloknya.
 - **Rekam langkah**: merekam langkah di posisi yang sama dengan tempat **Tambahkan langkah** menambahkan langkah. Lihat [](#macros-record).
 - **Jalankan hanya jika**: kondisi yang harus terpenuhi agar makro berjalan. **Selalu** secara default. Jika kondisi tidak terpenuhi, makro tidak melakukan apa pun, dan **Jalankan sekarang** mengucapkan "Makro tidak dijalankan. Jalankan hanya jika: tidak terpenuhi". Lihat [](#macros-conditions).
 - **Aplikasi**: aplikasi tempat makro berjalan, atau **Semua aplikasi** (default). Makro dengan aplikasi tertentu hanya berjalan saat aplikasi tersebut sedang tampil. Di tempat lain, **Jalankan sekarang** mengucapkan "Makro tidak dijalankan. Hanya berjalan di" diikuti nama aplikasi tersebut.
@@ -52,12 +52,12 @@ Jika blok makro tidak berpasangan, seperti **Jika** tanpa **Akhir jika**, layar 
 **Tambahkan langkah** menyediakan langkah-langkah berikut:
 
 - **Jalankan perintah**: menjalankan perintah apa pun selain makro. Pilih kategori, lalu perintahnya.
-- **Ketuk item**: mengaktifkan item pertama di layar yang teks atau deskripsinya memuat teks tertentu, tanpa membedakan huruf besar/kecil. Item yang seluruh teksnya cocok didahulukan. SandFly menunggu item muncul selama waktu yang diatur di **Lama menunggu item (detik)**, 3 detik secara default.
+- **Ketuk item**: mengaktifkan item pertama di layar yang teks atau deskripsinya memuat teks tertentu, tanpa membedakan huruf besar/kecil. Item yang seluruh teksnya cocok didahulukan. Karsa menunggu item muncul selama waktu yang diatur di **Lama menunggu item (detik)**, 3 detik secara default.
 - **Ketuk di posisi**: mengetuk layar pada koordinat X dan Y dalam piksel dari kiri atas. Memerlukan Android 11 ke atas.
 - **Sentuh lama item**: menyentuh bagian tengah item selama **Detik untuk menahan**, 1 detik secara default, lalu mengangkatnya di tempat, atau menggeser ke atas, bawah, kiri, atau kanan sejauh jarak tertentu dalam dp sebelum mengangkatnya. Langkah ini berguna untuk tombol yang bekerja selama ditahan, seperti tombol pesan suara di aplikasi chat. Memerlukan Android 11 atau yang lebih baru.
 - **Fokus ke item**: menemukan item dengan cara yang sama seperti **Ketuk item**, lalu memindahkan fokus aksesibilitas ke item itu sehingga item dibacakan.
 - **Ucapkan item**: menemukan item dengan cara yang sama seperti **Ketuk item**, lalu membacakan namanya tanpa memindahkan fokus.
-- **Sentuh lama atau gulir item**: menyentuh lama, menggulir maju, atau menggulir mundur suatu item beberapa kali. Jika item tidak mendukung tindakan itu, SandFly menggunakan item terdekat di sekitarnya yang mendukung, seperti bilah geser. Jika teks item dikosongkan, pengguliran dilakukan pada daftar terbesar di layar.
+- **Sentuh lama atau gulir item**: menyentuh lama, menggulir maju, atau menggulir mundur suatu item beberapa kali. Jika item tidak mendukung tindakan itu, Karsa menggunakan item terdekat di sekitarnya yang mendukung, seperti bilah geser. Jika teks item dikosongkan, pengguliran dilakukan pada daftar terbesar di layar.
 - **Ucapkan teks**: membacakan sebuah teks.
 - **Ketik teks**: mengetikkan teks di kolom teks yang difokuskan, pada posisi kursor. Dengan **Ganti teks di kolom**, teks tersebut menggantikan seluruh teks di kolom.
 - **Buka aplikasi**: membuka sebuah aplikasi.
@@ -68,7 +68,7 @@ Jika blok makro tidak berpasangan, seperti **Jika** tanpa **Akhir jika**, layar 
 - **Ulangi**, **Ulangi selama**, **Akhir ulangi**, dan **Keluar dari perulangan**: menjalankan langkah lebih dari sekali. Lihat [](#macros-repeat).
 - **Hentikan makro**: menghentikan makro.
 
-Jika suatu langkah gagal, SandFly mengucapkan "Makro dihentikan. Gagal:" diikuti nama langkahnya, lalu makro berhenti. Jika item suatu langkah tidak ditemukan, SandFly mengucapkan "Makro dihentikan. Tidak ditemukan:" diikuti teks item tersebut. **Tunggu sampai** yang kehabisan waktu mengucapkan "Makro dihentikan. Waktu habis:" diikuti nama langkahnya.
+Jika suatu langkah gagal, Karsa mengucapkan "Makro dihentikan. Gagal:" diikuti nama langkahnya, lalu makro berhenti. Jika item suatu langkah tidak ditemukan, Karsa mengucapkan "Makro dihentikan. Tidak ditemukan:" diikuti teks item tersebut. **Tunggu sampai** yang kehabisan waktu mengucapkan "Makro dihentikan. Waktu habis:" diikuti nama langkahnya.
 
 #### Menemukan item {#macros-find-items}
 
@@ -83,7 +83,7 @@ Untuk melihat isi setiap kolom suatu item dan jenis item yang dimilikinya, gunak
 
 #### Langkah lainnya {#macros-more-steps}
 
-- **Putar suara**: memutar salah satu suara SandFly.
+- **Putar suara**: memutar salah satu suara Karsa.
 - **Getar** dan **Putar nada**.
 - **Salin teks**: menyalin teks ke papan klip.
 - **Buka tautan**: membuka sebuah alamat.
@@ -91,7 +91,7 @@ Untuk melihat isi setiap kolom suatu item dan jenis item yang dimilikinya, gunak
 - **Bagikan teks**: membuka layar berbagi dengan sebuah teks.
 - **Setel volume**: menyetel volume suatu aliran audio dalam persen, seperti media, dering, atau aksesibilitas.
 - **Setel mode pendering**: normal, getar, atau senyap.
-- **Setelan perangkat**: mengubah kontrol pada panel setelan cepat SandFly, seperti Wi-Fi, senter, Jangan Ganggu, atau kecerahan. Untuk sakelar, gunakan **Aktifkan**, **Nonaktifkan**, atau **Aktifkan atau nonaktifkan**. Untuk penggeser, gunakan angka, persentase seperti 50%, atau +1 atau -1. Untuk pilihan, gunakan salah satu opsi atau `next`. Lihat [](#display).
+- **Setelan perangkat**: mengubah kontrol pada panel setelan cepat Karsa, seperti Wi-Fi, senter, Jangan Ganggu, atau kecerahan. Untuk sakelar, gunakan **Aktifkan**, **Nonaktifkan**, atau **Aktifkan atau nonaktifkan**. Untuk penggeser, gunakan angka, persentase seperti 50%, atau +1 atau -1. Untuk pilihan, gunakan salah satu opsi atau `next`. Lihat [](#display).
 - **Tombol media**: **Putar atau jeda**, **Putar**, **Jeda**, **Berikutnya**, **Sebelumnya**, **Berhenti**, **Mundur**, atau **Maju cepat**.
 - **Setel pengatur waktu**: jumlah detik, hingga 86.400, dengan label opsional.
 - **Setel alarm**: waktu seperti 08:30, dengan label opsional.
@@ -140,7 +140,7 @@ Saat kondisi sudah memiliki pengujian, **Tambahkan pengujian** terlebih dahulu m
 #### Ulangi {#macros-repeat}
 
 - **Ulangi**: menjalankan langkah hingga **Akhir ulangi** sejumlah kali, dari 1 hingga 1.000.
-- **Ulangi selama**: menjalankan langkah hingga **Akhir ulangi** selama kondisi terpenuhi, maksimal 1.000 kali dalam satu kali makro dijalankan. Setelah 1.000 kali, SandFly mengucapkan "Makro dihentikan. Diulang 1000 kali:" diikuti nama langkahnya, lalu makro berhenti.
+- **Ulangi selama**: menjalankan langkah hingga **Akhir ulangi** selama kondisi terpenuhi, maksimal 1.000 kali dalam satu kali makro dijalankan. Setelah 1.000 kali, Karsa mengucapkan "Makro dihentikan. Diulang 1000 kali:" diikuti nama langkahnya, lalu makro berhenti.
 - **Keluar dari perulangan**: melanjutkan ke langkah setelah **Akhir ulangi** milik perulangan yang memuat langkah ini.
 
 **Tambahkan langkah** menambahkan blok perulangan beserta **Akhir ulangi**, dan langkah yang Anda tambahkan berikutnya masuk ke dalamnya.
@@ -153,20 +153,20 @@ Untuk menggulir daftar hingga suatu item muncul lalu membukanya:
 
 ### Merekam makro {#macros-record}
 
-SandFly dapat merekam langkah makro sementara Anda melakukannya di aplikasi.
+Karsa dapat merekam langkah makro sementara Anda melakukannya di aplikasi.
 
 Untuk merekam makro baru:
 
 1. Buka layar tempat makro dimulai.
-2. Gunakan perintah **Rekam makro** di kategori **Makro**. Tetapkan ke gerakan terlebih dahulu, atau tambahkan ke menu SandFly. Lihat [](#commands-assign) dan [](#commands-edit-menu).
-3. SandFly membuat makro bernama "Rekaman" diikuti tanggal dan waktu, lalu menampilkan notifikasi **Merekam langkah makro**.
+2. Gunakan perintah **Rekam makro** di kategori **Makro**. Tetapkan ke gerakan terlebih dahulu, atau tambahkan ke menu Karsa. Lihat [](#commands-assign) dan [](#commands-edit-menu).
+3. Karsa membuat makro bernama "Rekaman" diikuti tanggal dan waktu, lalu menampilkan notifikasi **Merekam langkah makro**.
 4. Lakukan langkah-langkahnya.
-5. Untuk berhenti, gunakan **Rekam makro** lagi, gunakan **Hentikan makro**, atau buka notifikasinya. SandFly membuka makro tersebut dan mencantumkan langkah yang terekam.
+5. Untuk berhenti, gunakan **Rekam makro** lagi, gunakan **Hentikan makro**, atau buka notifikasinya. Karsa membuka makro tersebut dan mencantumkan langkah yang terekam.
 6. Pilih **Simpan** untuk menambahkan langkah, **Rekam lagi** untuk mengulang dari awal, atau **Batal**. **Batal** menghapus makro tersebut.
 
-Untuk merekam langkah ke dalam makro yang sudah ada, pilih **Rekam langkah** di layarnya. SandFly kembali ke aplikasi yang terbuka sebelum setelan, atau membuka aplikasi milik makro tersebut, lalu mulai merekam. Langkah masuk ke posisi yang sama dengan tempat **Tambahkan langkah** menambahkan langkah.
+Untuk merekam langkah ke dalam makro yang sudah ada, pilih **Rekam langkah** di layarnya. Karsa kembali ke aplikasi yang terbuka sebelum setelan, atau membuka aplikasi milik makro tersebut, lalu mulai merekam. Langkah masuk ke posisi yang sama dengan tempat **Tambahkan langkah** menambahkan langkah.
 
-SandFly merekam ketukan dan sentuhan lama pada item (langsung dengan jari atau melalui SandFly), pengguliran, teks yang diketik, aplikasi yang dibuka dari peluncur, serta perintah **Kembali**, **Layar utama**, **Ringkasan**, **Notifikasi**, **Setelan Cepat**, **Semua aplikasi**, **Pilih semua**, **Salin**, **Potong**, dan **Tempel**. Perintah notifikasi, Setelan Cepat, ringkasan, atau semua aplikasi yang Anda gunakan di akhir untuk menghentikan perekaman tidak ikut direkam. Teks yang diketik di kolom sandi dan tindakan di layar SandFly tidak direkam.
+Karsa merekam ketukan dan sentuhan lama pada item (langsung dengan jari atau melalui Karsa), pengguliran, teks yang diketik, aplikasi yang dibuka dari peluncur, serta perintah **Kembali**, **Layar utama**, **Ringkasan**, **Notifikasi**, **Setelan Cepat**, **Semua aplikasi**, **Pilih semua**, **Salin**, **Potong**, dan **Tempel**. Perintah notifikasi, Setelan Cepat, ringkasan, atau semua aplikasi yang Anda gunakan di akhir untuk menghentikan perekaman tidak ikut direkam. Teks yang diketik di kolom sandi dan tindakan di layar Karsa tidak direkam.
 
 Langkah yang direkam juga menangkap maksud tindakan Anda:
 
@@ -181,7 +181,7 @@ Langkah yang direkam mencari item berdasarkan seluruh teksnya, dalam bentuk eksp
 ### Menjalankan makro {#macros-run}
 
 - Gerakan, pintasan keyboard, tombol panah, atau sel braille yang ditetapkan padanya. Lihat [](#commands-assign).
-- Item menu: tambahkan makro ke menu SandFly, menu kustom, atau kontrol pembacaan kustom dari kategori **Makro**. Lihat [](#commands).
+- Item menu: tambahkan makro ke menu Karsa, menu kustom, atau kontrol pembacaan kustom dari kategori **Makro**. Lihat [](#commands).
 - Menu atau kontrol pembacaan **Tindakan**, jika **Tampilkan di Tindakan** aktif.
 - Pintasan layar utama, dengan **Tambahkan ke layar utama**.
 - Perintah suara: ucapkan nama makro, atau "jalankan makro" diikuti namanya. Perintah suara kustom juga dapat menjalankannya. Lihat [](#voice-commands).
@@ -203,4 +203,4 @@ Aktifkan suatu baris untuk menyalin nilainya. **Salin semua** menyalin semua det
 
 **Salin detail item** menyalin detail yang sama tanpa membuka jendela, dan mengucapkan "Detail item disalin". **Salin hierarki layar** menyalin semua item di layar sebagai teks, satu baris per item beserta kelas, ID, peran, status, dan teksnya. Hasilnya berguna untuk menulis skrip.
 
-**Periksa item yang difokuskan**, **Salin detail item**, dan **Salin hierarki layar** dapat ditambahkan ke menu SandFly. Ketiganya nonaktif secara default. Untuk memeriksa item, pindahkan fokus ke item tersebut, buka menu SandFly, lalu pilih **Periksa item yang difokuskan**. Jendela akan menampilkan item yang difokuskan sebelum menu dibuka.
+**Periksa item yang difokuskan**, **Salin detail item**, dan **Salin hierarki layar** dapat ditambahkan ke menu Karsa. Ketiganya nonaktif secara default. Untuk memeriksa item, pindahkan fokus ke item tersebut, buka menu Karsa, lalu pilih **Periksa item yang difokuskan**. Jendela akan menampilkan item yang difokuskan sebelum menu dibuka.

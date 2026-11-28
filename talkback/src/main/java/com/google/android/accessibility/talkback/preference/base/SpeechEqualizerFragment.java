@@ -57,14 +57,14 @@ import java.util.List;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
- * The voice effects of SandFly default or of one voice profile: a switch, a preset list, buttons
+ * The voice effects of Karsa default or of one voice profile: a switch, a preset list, buttons
  * that save the bands and effects as a preset and rename or delete saved presets, a list per
- * effect, and a slider per equalizer band. Saved presets are shared by SandFly default and every
+ * effect, and a slider per equalizer band. Saved presets are shared by Karsa default and every
  * voice profile.
  */
 public class SpeechEqualizerFragment extends TalkbackBaseFragment {
 
-  /** The ID of the profile whose equalizer to show, or empty for SandFly default. */
+  /** The ID of the profile whose equalizer to show, or empty for Karsa default. */
   static final String ARG_PROFILE_ID = "profile_id";
 
   private static final String CUSTOM = "custom";
@@ -93,7 +93,7 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
     prefs = SharedPreferencesUtils.getSharedPreferences(context);
     Bundle args = getArguments();
     id = (args == null) ? "" : args.getString(ARG_PROFILE_ID, "");
-    // SandFly's settings are in device protected storage; see VoiceProfileFragment.
+    // Karsa's settings are in device protected storage; see VoiceProfileFragment.
     getPreferenceManager().setStorageDeviceProtected();
     PreferenceScreen screen = getPreferenceManager().createPreferenceScreen(context);
     setPreferenceScreen(screen);
@@ -490,7 +490,7 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
   }
 
   /**
-   * What the equalizer of profile {@code profileId}, or of SandFly default if empty, is set to, for
+   * What the equalizer of profile {@code profileId}, or of Karsa default if empty, is set to, for
    * the screen that opens it.
    */
   static String summary(Context context, SharedPreferences prefs, String profileId) {
@@ -563,7 +563,7 @@ public class SpeechEqualizerFragment extends TalkbackBaseFragment {
     }
   }
 
-  /** Opens the equalizer of profile {@code profileId}, or of SandFly default if empty. */
+  /** Opens the equalizer of profile {@code profileId}, or of Karsa default if empty. */
   static void setUp(Preference preference, String profileId) {
     preference.setFragment(SpeechEqualizerFragment.class.getName());
     preference.getExtras().putString(ARG_PROFILE_ID, profileId);

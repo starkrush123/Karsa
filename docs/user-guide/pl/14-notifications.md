@@ -1,21 +1,21 @@
 ## Powiadomienia {#notifications}
 
-SandFly odczytuje nowe powiadomienia, gdy przychodzą. Może też odczytać powiadomienia z panelu na żądanie lub o ustalonej porze. Na ekranie **Powiadomienia** w ustawieniach SandFly wybierasz, które powiadomienia mają być czytane, kiedy, w jakiej postaci i jakim głosem. Możesz tam również włączyć listę powiadomień SandFly w miejsce panelu Androida.
+Karsa odczytuje nowe powiadomienia, gdy przychodzą. Może też odczytać powiadomienia z panelu na żądanie lub o ustalonej porze. Na ekranie **Powiadomienia** w ustawieniach Karsa wybierasz, które powiadomienia mają być czytane, kiedy, w jakiej postaci i jakim głosem. Możesz tam również włączyć listę powiadomień Karsa w miejsce panelu Androida.
 
 Połączenia przychodzące są odczytywane niezależnie od ustawień powiadomień.
 
 ### Dostęp do powiadomień {#notifications-access}
 
-Niektóre funkcje wymagają przyznania SandFly dostępu do powiadomień w ustawieniach Androida.
+Niektóre funkcje wymagają przyznania Karsa dostępu do powiadomień w ustawieniach Androida.
 
 - Odczytywanie powiadomień, których Android nie przekazuje czytnikom ekranu. Zobacz [](#notifications-not-announced).
 - Odczytywanie całej treści prywatnych powiadomień przy zablokowanym telefonie.
-- **Czytaj powiadomienia dozwolone w trybie Nie przeszkadzać**. Bez dostępu przy tym ustawieniu SandFly pomija wszystkie powiadomienia, gdy tryb jest włączony.
+- **Czytaj powiadomienia dozwolone w trybie Nie przeszkadzać**. Bez dostępu przy tym ustawieniu Karsa pomija wszystkie powiadomienia, gdy tryb jest włączony.
 - Zatrzymanie odczytu powiadomienia po jego zamknięciu lub usunięciu.
 - Podsumowania powiadomień z panelu.
-- Lista powiadomień SandFly.
+- Lista powiadomień Karsa.
 
-Aby przyznać dostęp, wybierz **Włącz dostęp do powiadomień** na ekranie **Kiedy czytać**, **Przestań czytać** albo **Podsumowanie i pora**. Na liście, która się otworzy, włącz SandFly. Opcja pojawia się, dopóki SandFly nie ma dostępu. SandFly korzysta z dostępu tylko wtedy, gdy jest włączony.
+Aby przyznać dostęp, wybierz **Włącz dostęp do powiadomień** na ekranie **Kiedy czytać**, **Przestań czytać** albo **Podsumowanie i pora**. Na liście, która się otworzy, włącz Karsa. Opcja pojawia się, dopóki Karsa nie ma dostępu. Karsa korzysta z dostępu tylko wtedy, gdy jest włączony.
 
 ### Włącz lub wyłącz mowę powiadomień {#notifications-speech-on-off}
 
@@ -24,7 +24,7 @@ Opcja **Powiadomienia** > **Odczytuj powiadomienia** włącza lub wyłącza odcz
 Odczyt powiadomień możesz także przełączać na trzy inne sposoby.
 
 - Kafelkiem **Czytanie powiadomień na głos** w szybkich ustawieniach.
-- Poleceniem **Włączanie i wyłączanie czytania powiadomień**, które możesz przypisać do gestu lub klawiszy. SandFly odczyta informację, czy czytanie jest włączone.
+- Poleceniem **Włączanie i wyłączanie czytania powiadomień**, które możesz przypisać do gestu lub klawiszy. Karsa odczyta informację, czy czytanie jest włączone.
 - Aplikacją do automatyzacji. Zobacz [](#notifications-automation).
 
 ### Polecenia dotyczące powiadomień {#notifications-commands}
@@ -32,21 +32,21 @@ Odczyt powiadomień możesz także przełączać na trzy inne sposoby.
 W grupie **Powiadomienia** na ekranie **Polecenia** znajdziesz następujące pozycje.
 
 - **Czytaj powiadomienia** odczytuje powiadomienia z panelu według opcji **Podsumowanie i pora**. Zobacz [](#notifications-summary).
-- **Przeczytaj jeszcze raz ostatnie powiadomienie** powtarza ostatnie odczytane powiadomienie. Jeśli SandFly nie przeczytał jeszcze żadnego, usłyszysz odpowiedni komunikat.
+- **Przeczytaj jeszcze raz ostatnie powiadomienie** powtarza ostatnie odczytane powiadomienie. Jeśli Karsa nie przeczytał jeszcze żadnego, usłyszysz odpowiedni komunikat.
 - **Zatrzymaj czytanie powiadomienia** zatrzymuje bieżący odczyt i pomija powiadomienia czekające w kolejce.
 - **Włączanie i wyłączanie czytania powiadomień** przełącza odczyt.
-- **Ogłaszanie godziny włączone lub wyłączone** ustawia **Podawaj godzinę co** na **Wyłączone** albo przywraca poprzedni odstęp. Jeśli odstępu wcześniej nie ustawiono, wybiera jedną godzinę. SandFly informuje, czy podawanie godziny jest włączone.
+- **Ogłaszanie godziny włączone lub wyłączone** ustawia **Podawaj godzinę co** na **Wyłączone** albo przywraca poprzedni odstęp. Jeśli odstępu wcześniej nie ustawiono, wybiera jedną godzinę. Karsa informuje, czy podawanie godziny jest włączone.
 
 Polecenia możesz przypisać m.in. do gestów lub skrótów klawiszowych. Zobacz [](#commands).
 
-Jeśli użyjesz gestu, skrótu albo klawisza w trakcie odczytu, odczyt się zatrzyma, a SandFly powie, co robi to działanie.
+Jeśli użyjesz gestu, skrótu albo klawisza w trakcie odczytu, odczyt się zatrzyma, a Karsa powie, co robi to działanie.
 
 ### Zmień sposób odczytywania {#notifications-reading}
 
-W menu **Powiadomienia** > **Czytanie powiadomień na głos** określasz, co i w jaki sposób ma odczytywać SandFly. W grupie **Co jest czytane** są dwie opcje.
+W menu **Powiadomienia** > **Czytanie powiadomień na głos** określasz, co i w jaki sposób ma odczytywać Karsa. W grupie **Co jest czytane** są dwie opcje.
 
 - **Format mowy** określa tekst wypowiadany przy każdym powiadomieniu. Możesz użyć znaczników `{app}`, `{title}`, `{text}`, `{content}` (pełna treść), `{bigtext}`, `{subtext}`, `{ticker}`, `{category}` i `{time}`. Domyślny format to `{category}, {title}, {text}`.
-- **Odczytywanie prywatnych powiadomień** określa, co SandFly powie zamiast treści prywatnego powiadomienia. Możesz użyć `{app}`, `{category}` i `{time}`. Domyślnie jest to `{app}`.
+- **Odczytywanie prywatnych powiadomień** określa, co Karsa powie zamiast treści prywatnego powiadomienia. Możesz użyć `{app}`, `{category}` i `{time}`. Domyślnie jest to `{app}`.
 
 W grupie **Tekst** znajdziesz poniższe ustawienia.
 
@@ -75,9 +75,9 @@ O wyborze głosu przeczytasz w [](#notifications-voice).
 
 W menu **Powiadomienia** > **Czytanie powiadomień na głos** > **Głos** znajdziesz poniższe opcje.
 
-- **Głos** pozwala czytać powiadomienia przy użyciu jednego z Twoich profili głosowych wraz z jego ustawieniami, np. syntezatorem, szybkością i wysokością mowy. Domyślna opcja to **Głos SandFly**.
+- **Głos** pozwala czytać powiadomienia przy użyciu jednego z Twoich profili głosowych wraz z jego ustawieniami, np. syntezatorem, szybkością i wysokością mowy. Domyślna opcja to **Głos Karsa**.
 - **Profile głosowe** otwierają ekran tworzenia i edycji profili. Zobacz [](#speech-voice-profiles).
-- **Czytaj podczas mowy SandFly innym głosem** włącza jednoczesny odczyt różnymi głosami. Szczegóły są poniżej. Domyślnie opcja jest wyłączona.
+- **Czytaj podczas mowy Karsa innym głosem** włącza jednoczesny odczyt różnymi głosami. Szczegóły są poniżej. Domyślnie opcja jest wyłączona.
 - **Wykryj język** czyta każde powiadomienie w języku, w którym je napisano. Wymaga **Mowa** > **Automatycznie przełączaj język**. Domyślnie opcja jest wyłączona. Zobacz [](#speech-languages).
 - **Dźwięk przed powiadomieniami** odtwarza sygnał przed każdym powiadomieniem. Domyślnie opcja jest wyłączona.
 
@@ -85,13 +85,13 @@ Aplikacje i reguły mogą mieć własny głos. Zobacz [](#notifications-apps) i 
 
 Przy różnych głosach odczyt działa w następujący sposób.
 
-- Jeśli powiadomienie używa tego samego profilu głosowego co SandFly, trafia do tej samej kolejki i jest odczytywane po bieżącej wypowiedzi.
-- Powiadomienie z innym głosem również czeka na koniec wypowiedzi, najwyżej 45 sekund. Dzięki temu dwa głosy nie mówią jednocześnie. Po włączeniu **Czytaj podczas mowy SandFly innym głosem** powiadomienie zostanie odczytane od razu, równocześnie z bieżącą wypowiedzią.
-- **Czytaj podczas mowy SandFly innym głosem** jest pomijane, gdy w aplikacji na pierwszym planie obowiązuje **Odczytuj tylko fokus przeniesiony przez użytkownika** albo trwa odtwarzanie dźwięku asystenta lub rozmowy. Zobacz [](#verbosity-own-speech).
+- Jeśli powiadomienie używa tego samego profilu głosowego co Karsa, trafia do tej samej kolejki i jest odczytywane po bieżącej wypowiedzi.
+- Powiadomienie z innym głosem również czeka na koniec wypowiedzi, najwyżej 45 sekund. Dzięki temu dwa głosy nie mówią jednocześnie. Po włączeniu **Czytaj podczas mowy Karsa innym głosem** powiadomienie zostanie odczytane od razu, równocześnie z bieżącą wypowiedzią.
+- **Czytaj podczas mowy Karsa innym głosem** jest pomijane, gdy w aplikacji na pierwszym planie obowiązuje **Odczytuj tylko fokus przeniesiony przez użytkownika** albo trwa odtwarzanie dźwięku asystenta lub rozmowy. Zobacz [](#verbosity-own-speech).
 - Gdy działa **Wyłączaj mowę podczas nagrywania** na ekranie **Mowa**, powiadomienia pozostają ciche. Zobacz [](#speech).
 - Jeśli powiadomienia przeznaczone dla różnych głosów przyjdą jednocześnie, każde poczeka na poprzednie.
 
-Jeśli syntezator profilu głosowego nie zadziała, SandFly odczyta powiadomienie swoim głosem.
+Jeśli syntezator profilu głosowego nie zadziała, Karsa odczyta powiadomienie swoim głosem.
 
 ### Aplikacje {#notifications-apps}
 
@@ -103,10 +103,10 @@ W menu **Powiadomienia** > **Aplikacje** wybierasz sposób odczytu dla poszczeg�
 Dla pojedynczej aplikacji dostępne są poniższe ustawienia.
 
 - **Powiadomienia** mogą mieć ustawienie **Jak inne aplikacje** (domyślnie), **Czytaj**, **Tylko nazwa aplikacji**, **Najpierw przeczytaj** lub **Nie czytaj**. **Tylko nazwa aplikacji** pomija treść. **Najpierw przeczytaj** przerywa odczyt poprzedniego powiadomienia.
-- **Wypowiadana nazwa** to nazwa, którą SandFly odczytuje dla tej aplikacji.
+- **Wypowiadana nazwa** to nazwa, którą Karsa odczytuje dla tej aplikacji.
 - **Czas pomiędzy powiadomieniami aplikacji** to najmniejszy odstęp między dwoma odczytanymi powiadomieniami tej aplikacji. **Jak inne aplikacje** stosuje ustawienie z grupy **Powtórzenia**.
 - **Format mowy** pozwala ustawić osobny format dla danej aplikacji. Zobacz [](#notifications-reading).
-- W polu **Głos** wybierz **Jak inne aplikacje**, **Głos SandFly** lub wybrany profil głosowy, np. z innym syntezatorem.
+- W polu **Głos** wybierz **Jak inne aplikacje**, **Głos Karsa** lub wybrany profil głosowy, np. z innym syntezatorem.
 - **Zresetuj** usuwa własne ustawienia aplikacji. Opcja pojawia się, gdy aplikacja ma takie ustawienia.
 
 ### Słowa i zamienniki {#notifications-words}
@@ -136,7 +136,7 @@ Poza **Pomiń odtwarzacze multimedialne** wszystkie powyższe opcje są domyśln
 
 ### Kiedy czytać {#notifications-when}
 
-W menu **Powiadomienia** > **Kiedy czytać** ustawisz, w jakich sytuacjach SandFly odczytuje powiadomienia.
+W menu **Powiadomienia** > **Kiedy czytać** ustawisz, w jakich sytuacjach Karsa odczytuje powiadomienia.
 
 - **Gdy ekran jest włączony** jest domyślnie włączone.
 - **Gdy ekran jest wyłączony** jest domyślnie wyłączone.
@@ -153,7 +153,7 @@ W menu **Powiadomienia** > **Kiedy czytać** ustawisz, w jakich sytuacjach SandF
 
 ### Reguły {#notifications-rules}
 
-W menu **Powiadomienia** > **Reguły** możesz zmienić odczyt powiadomień w określonych sytuacjach. Reguła składa się z warunków i czynności. Jeśli warunki są spełnione, SandFly stosuje do powiadomienia zapisane czynności. Reguła bez warunków dotyczy wszystkich powiadomień. Głos wybrany w regule zastępuje głos ustawiony dla aplikacji.
+W menu **Powiadomienia** > **Reguły** możesz zmienić odczyt powiadomień w określonych sytuacjach. Reguła składa się z warunków i czynności. Jeśli warunki są spełnione, Karsa stosuje do powiadomienia zapisane czynności. Reguła bez warunków dotyczy wszystkich powiadomień. Głos wybrany w regule zastępuje głos ustawiony dla aplikacji.
 
 1. Wybierz **Dodaj regułę**, wpisz nazwę i wybierz **OK**. Możesz też użyć **Dodaj regułę z szablonu** i wybrać szablon.
 2. W sekcji **Kiedy** wybierz **Dodaj warunek** i ustaw warunek.
@@ -176,14 +176,14 @@ Możesz skorzystać z szablonów **Tylko ze słuchawkami**, **W nocy cicho** (od
 
 ### Powtórzenia {#notifications-repeats}
 
-W menu **Powiadomienia** > **Powtórzenia** możesz ustawić, jak SandFly obsługuje ponawiane i częste powiadomienia.
+W menu **Powiadomienia** > **Powtórzenia** możesz ustawić, jak Karsa obsługuje ponawiane i częste powiadomienia.
 
-- **Pomijaj to samo powiadomienie przez** pomija powiadomienie, którego tekst jest taki sam jak tekst odczytany w wybranym czasie. Do wyboru są **Wyłączone** (domyślnie), odstęp od dziesięciu sekund do godziny i **Do ponownego uruchomienia SandFly**.
+- **Pomijaj to samo powiadomienie przez** pomija powiadomienie, którego tekst jest taki sam jak tekst odczytany w wybranym czasie. Do wyboru są **Wyłączone** (domyślnie), odstęp od dziesięciu sekund do godziny i **Do ponownego uruchomienia Karsa**.
 - **Liczby są traktowane jako takie same** uznaje za powtórzenie powiadomienia różniące się tylko liczbami, np. procentem pobierania. Domyślnie opcja jest wyłączona.
 - **Czas pomiędzy powiadomieniami aplikacji** określa najkrótszy odstęp między dwoma odczytami z jednej aplikacji, od pięciu sekund do 15 minut. Domyślna wartość to **Wyłączone**. Możesz ustawić osobny odstęp dla każdej aplikacji. Zobacz [](#notifications-apps).
-- **Pomijaj powtarzający się początek** pomija taki sam początek kolejnych powiadomień z aplikacji, np. nazwę grupy w komunikatorze. Domyślnie opcja jest wyłączona. W **Pamiętaj początek przez** ustaw, jak długo SandFly ma go pamiętać. Zakres wynosi od 30 sekund do 15 minut, a domyślna wartość to minuta.
+- **Pomijaj powtarzający się początek** pomija taki sam początek kolejnych powiadomień z aplikacji, np. nazwę grupy w komunikatorze. Domyślnie opcja jest wyłączona. W **Pamiętaj początek przez** ustaw, jak długo Karsa ma go pamiętać. Zakres wynosi od 30 sekund do 15 minut, a domyślna wartość to minuta.
 
-Jeśli aplikacja ponownie wyśle w ciągu pięciu sekund powiadomienie z takim samym tytułem i tekstem albo wyśle ten sam tekst jako podsumowanie grupy, SandFly odczyta powiadomienie raz.
+Jeśli aplikacja ponownie wyśle w ciągu pięciu sekund powiadomienie z takim samym tytułem i tekstem albo wyśle ten sam tekst jako podsumowanie grupy, Karsa odczyta powiadomienie raz.
 
 ### Przerwij odczyt {#notifications-stop}
 
@@ -201,21 +201,21 @@ Poza **Tryb kieszeni** i **Również wtedy, gdy powiadomienie zostanie odrzucone
 
 W menu **Powiadomienia** > **Podsumowanie i pora** możesz odczytywać powiadomienia z panelu i ogłaszać godzinę w określonych odstępach. W grupie **Podsumowanie** znajdziesz poniższe opcje.
 
-- **Włącz dostęp do powiadomień** przyznaje dostęp wymagany przez podsumowania. Opcja jest widoczna, dopóki SandFly nie ma tego dostępu.
-- **Przeczytaj powiadomienia teraz** odczytuje powiadomienia z panelu. SandFly musi być włączony.
+- **Włącz dostęp do powiadomień** przyznaje dostęp wymagany przez podsumowania. Opcja jest widoczna, dopóki Karsa nie ma tego dostępu.
+- **Przeczytaj powiadomienia teraz** odczytuje powiadomienia z panelu. Karsa musi być włączony.
 - **Czytaj powiadomienia codziennie** uruchamia odczyt każdego dnia o porze ustawionej w polu **Godzina**. Domyślnie jest to 08:00.
 - **Najpierw najnowsze** rozpoczyna odczyt od najnowszego powiadomienia. Domyślnie opcja jest wyłączona.
 - W polu **Twoje imię** wpisz imię używane w powitaniu, np. „Dzień dobry, Aniu”.
 - W polu **Przerwa między powiadomieniami** ustaw czas do pięciu sekund lub zostaw domyślne **Wyłączone**.
 
-Podsumowanie zaczyna się od powitania i liczby powiadomień, np. „Masz 5 powiadomień”. Potem SandFly odczytuje dla każdego aplikację, tytuł i tekst. Podsumowania grup i stałe powiadomienia są pomijane. Obowiązują ustawienia z ekranów **Aplikacje**, **Słowa i zamienniki**, **Rodzaje powiadomień** i **Reguły**. Pominięte zgodnie z nimi powiadomienia nie są wliczane do wyniku.
+Podsumowanie zaczyna się od powitania i liczby powiadomień, np. „Masz 5 powiadomień”. Potem Karsa odczytuje dla każdego aplikację, tytuł i tekst. Podsumowania grup i stałe powiadomienia są pomijane. Obowiązują ustawienia z ekranów **Aplikacje**, **Słowa i zamienniki**, **Rodzaje powiadomień** i **Reguły**. Pominięte zgodnie z nimi powiadomienia nie są wliczane do wyniku.
 
 W grupie **Ogłaszanie godziny** znajdziesz następujące opcje.
 
 - W polu **Podawaj godzinę co** wybierz **Wyłączone** (domyślnie), 15 minut, 30 minut, godzinę lub trzy godziny.
 - **Włącz Alarmy i przypomnienia** otwiera ustawienie Androida, które pozwala ogłosić godzinę punktualnie. Bez tego Android może opóźnić odczyt. Pozycja jest widoczna, jeśli **Podawaj godzinę co** ma ustawiony odstęp, a uprawnienie jest wyłączone. Android otwiera to ustawienie również przy wyborze odstępu lub włączeniu **Czytaj powiadomienia codziennie**, jeśli uprawnienia jeszcze nie przyznano.
 - **Format godziny** określa odczytywany tekst. Możesz użyć `{time}`, `{date}` i `{battery}` oznaczającego procent baterii. Domyślny format to „Jest `{time}`”.
-- W polu **Głos** wybierz **Głos powiadomień** (domyślnie), **Głos SandFly** lub profil głosowy.
+- W polu **Głos** wybierz **Głos powiadomień** (domyślnie), **Głos Karsa** lub profil głosowy.
 
 Podsumowania są odczytywane głosem powiadomień.
 
@@ -223,7 +223,7 @@ Aby ogłaszać poziom baterii co określony czas, skorzystaj z opcji **Szczegó�
 
 ### Historia {#notifications-history}
 
-Ekran **Powiadomienia** > **Historia powiadomień** pokazuje do 100 powiadomień od uruchomienia SandFly. Przy każdym znajdziesz godzinę nadejścia, informację o odczycie lub przyczynę pominięcia, np. tryb Nie przeszkadzać, oraz tekst odczytany przez SandFly. Historia jest przechowywana tylko w pamięci.
+Ekran **Powiadomienia** > **Historia powiadomień** pokazuje do 100 powiadomień od uruchomienia Karsa. Przy każdym znajdziesz godzinę nadejścia, informację o odczycie lub przyczynę pominięcia, np. tryb Nie przeszkadzać, oraz tekst odczytany przez Karsa. Historia jest przechowywana tylko w pamięci.
 
 - **Zapisz historię powiadomień** jest domyślnie włączone.
 - **Wyczyść historię** usuwa dotychczasowe wpisy.
@@ -238,11 +238,11 @@ Wybierz powiadomienie, aby wyświetlić czynności z nazwą aplikacji, np. Chat.
 
 ### Sprawdź ustawienia {#notifications-test}
 
-Opcja **Powiadomienia** > **Wyślij powiadomienie testowe** tworzy powiadomienie SandFly po pięciu sekundach. W tym czasie możesz wygasić ekran lub otworzyć inną aplikację. SandFly przeczyta je zgodnie z ustawieniami powiadomień. Potrzebuje uprawnienia do wyświetlania powiadomień.
+Opcja **Powiadomienia** > **Wyślij powiadomienie testowe** tworzy powiadomienie Karsa po pięciu sekundach. W tym czasie możesz wygasić ekran lub otworzyć inną aplikację. Karsa przeczyta je zgodnie z ustawieniami powiadomień. Potrzebuje uprawnienia do wyświetlania powiadomień.
 
 ### Automatyzacja {#notifications-automation}
 
-Aplikacje do automatyzacji, takie jak Tasker i MacroDroid, mogą sterować odczytem przez komunikaty rozgłoszeniowe wysyłane do SandFly. Najpierw włącz **Powiadomienia** > **Zezwól aplikacjom do automatyzacji**. Domyślnie opcja jest wyłączona, ponieważ komunikat może wysłać dowolna aplikacja. W menu **Powiadomienia** > **Automatyzacja** znajdziesz listę działań i odpowiadające im akcje komunikatów. Każda akcja to nazwa pakietu SandFly i końcówka, np. `.action.READ_NOTIFICATIONS`. Wybierz działanie, aby skopiować jego akcję.
+Aplikacje do automatyzacji, takie jak Tasker i MacroDroid, mogą sterować odczytem przez komunikaty rozgłoszeniowe wysyłane do Karsa. Najpierw włącz **Powiadomienia** > **Zezwól aplikacjom do automatyzacji**. Domyślnie opcja jest wyłączona, ponieważ komunikat może wysłać dowolna aplikacja. W menu **Powiadomienia** > **Automatyzacja** znajdziesz listę działań i odpowiadające im akcje komunikatów. Każda akcja to nazwa pakietu Karsa i końcówka, np. `.action.READ_NOTIFICATIONS`. Wybierz działanie, aby skopiować jego akcję.
 
 - **Włącz czytanie powiadomień na głos**.
 - **Wyłącz czytanie powiadomień na głos**.
@@ -250,9 +250,9 @@ Aplikacje do automatyzacji, takie jak Tasker i MacroDroid, mogą sterować odczy
 - **Zatrzymaj czytanie powiadomienia**.
 - **Czytaj powiadomienia**.
 
-### Lista powiadomień SandFly {#notifications-list}
+### Lista powiadomień Karsa {#notifications-list}
 
-Gdy włączysz **Powiadomienia** > **Używaj listy powiadomień SandFly**, polecenie **Powiadomienia** otworzy listę SandFly w miejsce panelu systemowego. Na niektórych telefonach, np. w urządzeniach Samsung z wieloma powiadomieniami, panel systemowy jest tak często odświeżany, że przechodzenie po nim jest powolne. Domyślnie opcja jest wyłączona. Lista wymaga dostępu do powiadomień.
+Gdy włączysz **Powiadomienia** > **Używaj listy powiadomień Karsa**, polecenie **Powiadomienia** otworzy listę Karsa w miejsce panelu systemowego. Na niektórych telefonach, np. w urządzeniach Samsung z wieloma powiadomieniami, panel systemowy jest tak często odświeżany, że przechodzenie po nim jest powolne. Domyślnie opcja jest wyłączona. Lista wymaga dostępu do powiadomień.
 
 Na liście możesz wykonywać poniższe czynności.
 
@@ -265,25 +265,25 @@ Na liście możesz wykonywać poniższe czynności.
 - **Zamknij** usuwa dane powiadomienie. **Wyczyść wszystko** usuwa wszystkie powiadomienia, które da się usunąć.
 - **Szybkie ustawienia** otwierają panel szybkich ustawień.
 
-Przy zablokowanym telefonie polecenie **Powiadomienia** otwiera panel systemowy. Android ukrywa w nim treści, które wybrano do ukrycia na ekranie blokady. Polecenie **Systemowy obszar powiadomień** zawsze otwiera panel systemowy. Lista SandFly otwiera się jako osobny ekran, więc aplikacja na pierwszym planie zostaje wstrzymana. Niektóre aplikacje kończą wtedy bieżącą czynność. Na przykład parowanie w debugowaniu bezprzewodowym nie powiedzie się, jeśli wpiszesz kod przy otwartej liście SandFly. W takich przypadkach użyj **Systemowy obszar powiadomień**.
+Przy zablokowanym telefonie polecenie **Powiadomienia** otwiera panel systemowy. Android ukrywa w nim treści, które wybrano do ukrycia na ekranie blokady. Polecenie **Systemowy obszar powiadomień** zawsze otwiera panel systemowy. Lista Karsa otwiera się jako osobny ekran, więc aplikacja na pierwszym planie zostaje wstrzymana. Niektóre aplikacje kończą wtedy bieżącą czynność. Na przykład parowanie w debugowaniu bezprzewodowym nie powiedzie się, jeśli wpiszesz kod przy otwartej liście Karsa. W takich przypadkach użyj **Systemowy obszar powiadomień**.
 
 Lista ma poniższe ustawienia.
 
-- **Wyświetlaj powiadomienia od najnowszych, bez grup** pokazuje każde powiadomienie jako osobną pozycję, od najnowszego. SandFly odczytuje nazwę aplikacji, godzinę, tytuł i tekst. Domyślnie opcja jest wyłączona.
+- **Wyświetlaj powiadomienia od najnowszych, bez grup** pokazuje każde powiadomienie jako osobną pozycję, od najnowszego. Karsa odczytuje nazwę aplikacji, godzinę, tytuł i tekst. Domyślnie opcja jest wyłączona.
 - **Pomijaj odtwarzacze multimediów na liście powiadomień** ukrywa powiadomienia odtwarzaczy. Są też pomijane przy podawaniu liczby powiadomień po włączeniu ekranu. Domyślnie opcja jest wyłączona.
 - **Szczegóły powiadomienia** określają odczytywane części i ich kolejność. Do wyboru są **Tytuł**, **Tekst**, **Nazwa aplikacji**, **Godzina** oraz **Odtwarzanie lub wstrzymanie**. Każda część ma pole wyboru, domyślnie zaznaczone. Kolejność zmienisz przez **Przenieś w górę** i **Przenieś w dół**.
 
 ### Powiadomienia nieogłaszane przez Androida {#notifications-not-announced}
 
-Android przekazuje czytnikom ekranu informacje o nowym powiadomieniu wtedy, gdy wywołuje ono alert. Może pominąć powiadomienie wyciszone przez tryb Nie przeszkadzać albo cichą aktualizację istniejącego powiadomienia. Tak się dzieje np. wtedy, gdy aplikacja dzwonka do drzwi podmienia ostatni alert o ruchu bez ponownego sygnału. Gdy SandFly ma dostęp do powiadomień, odbiera również takie powiadomienia i stosuje swoje ustawienia odczytu, w tym **Kiedy czytać** > **Nie przeszkadzać**. Powiadomienia o postępie i stałe powiadomienia są pomijane.
+Android przekazuje czytnikom ekranu informacje o nowym powiadomieniu wtedy, gdy wywołuje ono alert. Może pominąć powiadomienie wyciszone przez tryb Nie przeszkadzać albo cichą aktualizację istniejącego powiadomienia. Tak się dzieje np. wtedy, gdy aplikacja dzwonka do drzwi podmienia ostatni alert o ruchu bez ponownego sygnału. Gdy Karsa ma dostęp do powiadomień, odbiera również takie powiadomienia i stosuje swoje ustawienia odczytu, w tym **Kiedy czytać** > **Nie przeszkadzać**. Powiadomienia o postępie i stałe powiadomienia są pomijane.
 
-Przy zablokowanym telefonie Android przekazuje czytnikom tylko jawną wersję prywatnego powiadomienia. W wielu aplikacjach takiej wersji nie ma. Po przyznaniu dostępu SandFly może odczytać całe powiadomienie zgodnie z ustawieniami, m.in. **Odczytywanie prywatnych powiadomień** i **Tylko nazwa aplikacji, gdy telefon jest zablokowany**.
+Przy zablokowanym telefonie Android przekazuje czytnikom tylko jawną wersję prywatnego powiadomienia. W wielu aplikacjach takiej wersji nie ma. Po przyznaniu dostępu Karsa może odczytać całe powiadomienie zgodnie z ustawieniami, m.in. **Odczytywanie prywatnych powiadomień** i **Tylko nazwa aplikacji, gdy telefon jest zablokowany**.
 
 ### Inne zachowania powiadomień {#notifications-other}
 
 - Krótkie komunikaty wyświetlane u dołu ekranu nadal są czytane w trybie Nie przeszkadzać. Ustawienia tego trybu dotyczą tylko powiadomień.
-- Na ekranie blokady i w panelu powiadomień SandFly pomija informację „zwinięte” przy każdym powiadomieniu. Po rozwinięciu powiadomienia odczytuje „rozwinięte”.
-- Na telefonach, które pokazują panel przy powiadomieniu wyskakującym, np. niektórych urządzeniach Vivo, SandFly przez trzy sekundy od nadejścia powiadomienia pomija nazwę panelu. Odczyt wraca wcześniej po dotknięciu ekranu, naciśnięciu klawisza, użyciu monitora brajlowskiego lub wydaniu polecenia głosowego.
-- Powiadomienia SandFly, np. o aktualizacji lub zmianie gestów, można odrzucić także na ekranie blokady. Powiadomienie o wstrzymaniu SandFly lub pobieraniu modelu na urządzenie pozostaje, dopóki trwa wstrzymanie lub pobieranie.
-- Na zegarku Samsung SandFly odczytuje na karcie powiadomienia nazwę aplikacji i tytuł, potem wiadomość, a na końcu godzinę. Treść wiadomości jest czytana także wtedy, gdy brakuje jej w etykiecie karty. Zobacz [](#devices).
+- Na ekranie blokady i w panelu powiadomień Karsa pomija informację „zwinięte” przy każdym powiadomieniu. Po rozwinięciu powiadomienia odczytuje „rozwinięte”.
+- Na telefonach, które pokazują panel przy powiadomieniu wyskakującym, np. niektórych urządzeniach Vivo, Karsa przez trzy sekundy od nadejścia powiadomienia pomija nazwę panelu. Odczyt wraca wcześniej po dotknięciu ekranu, naciśnięciu klawisza, użyciu monitora brajlowskiego lub wydaniu polecenia głosowego.
+- Powiadomienia Karsa, np. o aktualizacji lub zmianie gestów, można odrzucić także na ekranie blokady. Powiadomienie o wstrzymaniu Karsa lub pobieraniu modelu na urządzenie pozostaje, dopóki trwa wstrzymanie lub pobieranie.
+- Na zegarku Samsung Karsa odczytuje na karcie powiadomienia nazwę aplikacji i tytuł, potem wiadomość, a na końcu godzinę. Treść wiadomości jest czytana także wtedy, gdy brakuje jej w etykiecie karty. Zobacz [](#devices).
 - O tłumaczeniu powiadomień przeczytasz w [](#translation).

@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">مراجعة نهاية السطر</string>
     <string name="keycombo_menu_review_click">النقر عند مؤشر المراجعة</string>
     <string name="keycombo_menu_review_long_click">النقر طويلاً عند مؤشر المراجعة</string>
-    <string name="keycombo_menu_review_move_to_focus">نقل مؤشر المراجعة إلى تركيز SandFly</string>
-    <string name="keycombo_menu_focus_review_cursor">نقل تركيز SandFly إلى مؤشر المراجعة</string>
+    <string name="keycombo_menu_review_move_to_focus">نقل مؤشر المراجعة إلى تركيز Karsa</string>
+    <string name="keycombo_menu_focus_review_cursor">نقل تركيز Karsa إلى مؤشر المراجعة</string>
     <string name="keycombo_menu_review_cursor_on">تفعيل مؤشر المراجعة</string>
     <string name="keycombo_menu_review_cursor_off">إيقاف مؤشر المراجعة</string>
     <string name="keycombo_menu_recognize_screen_text">التعرّف على النص على الشاشة</string>
@@ -46,7 +46,7 @@
     <string name="object_navigation_no_next">لا يوجد كائن تالٍ</string>
     <string name="object_navigation_no_previous">لا يوجد كائن سابق</string>
     <string name="no_focusable_item">لا يوجد عنصر قابل للتركيز</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">تمرير المفاتيح بدون مفتاح SandFly إلى هذا التطبيق</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">تمرير المفاتيح بدون مفتاح Karsa إلى هذا التطبيق</string>
     <string name="pass_keys_to_app_on">يتم تمرير المفاتيح إلى %1$s</string>
     <string name="pass_keys_to_app_off">لا يتم تمرير المفاتيح إلى %1$s</string>
     <plurals name="object_navigation_group">
@@ -57,7 +57,7 @@
         <item quantity="many">مجموعة، %d عنصرًا</item>
         <item quantity="other">مجموعة، %d عنصر</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">تفعيل إدخال لوحة المفاتيح في SandFly أو إيقافه</string>
-    <string name="keyboard_input_off">تم إيقاف إدخال لوحة المفاتيح في SandFly</string>
-    <string name="keyboard_input_on">تم تفعيل إدخال لوحة المفاتيح في SandFly</string>
+    <string name="keycombo_menu_toggle_keyboard_input">تفعيل إدخال لوحة المفاتيح في Karsa أو إيقافه</string>
+    <string name="keyboard_input_off">تم إيقاف إدخال لوحة المفاتيح في Karsa</string>
+    <string name="keyboard_input_on">تم تفعيل إدخال لوحة المفاتيح في Karsa</string>
 </resources>

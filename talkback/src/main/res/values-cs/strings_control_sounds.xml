@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- SandFly-specific Czech translations for control sounds and 3D audio. -->
+    <!-- Karsa-specific Czech translations for control sounds and 3D audio. -->
     <string name="title_pref_control_sounds">Zvuky a vibrace ovládacích prvků</string>
     <string name="title_pref_control_sounds_speak_roles">Stále oznamovat typ ovládacího prvku</string>
     <string name="title_pref_control_sounds_3d">3D zvuk</string>

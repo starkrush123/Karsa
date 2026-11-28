@@ -21,14 +21,14 @@
     <string name="command_replace_gesture"><xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g> hutekeleza <xliff:g id="old_command" example="Read from top">%2$s</xliff:g>. Iitumie kwa <xliff:g id="new_command" example="Describe image">%3$s</xliff:g> badala yake?</string>
     <string name="commands_category_activation">Kuwasha vipengee</string>
     <string name="commands_category_media">Maudhui na sauti</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">Kusogeza</string>
     <string name="commands_category_speech">Matamshi</string>
     <string name="commands_category_tables">Majedwali</string>
     <string name="commands_category_web">Wavuti</string>
     <string name="item_list_current">Vilivyopo</string>
     <string name="item_list_not_in_reading_controls">Haviko kwenye vidhibiti vya kusoma</string>
-    <string name="item_list_not_in_sandfly_menu">Haviko kwenye menyu ya SandFly</string>
+    <string name="item_list_not_in_karsa_menu">Haviko kwenye menyu ya Karsa</string>
     <string name="item_list_options">Chaguo</string>
     <string name="sounds_category_sounds">Sauti</string>
     <string name="sounds_category_vibration">Mtetemo</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm">Futa <xliff:g id="name" example="AI">%1$s</xliff:g> na kila kitu kilicho ndani yake?</string>
     <string name="menu_moved">Imehamishiwa <xliff:g id="place" example="AI">%1$s</xliff:g></string>
     <string name="menu_reset">Badilisha iwe chaguomsingi</string>
-    <string name="menu_reset_confirm">Badilisha menyu ya SandFly iwe vipengee na mpangilio chaguomsingi?</string>
+    <string name="menu_reset_confirm">Badilisha menyu ya Karsa iwe vipengee na mpangilio chaguomsingi?</string>
     <string name="menu_assign">Ishara na njia ya mkato ya kibodi</string>
     <string name="shortcut_app_gestures_for_app">Ishara za programu hii</string>
     <string name="title_pref_shizuku_root_screen">Shizuku na root</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">Fanya ishara sasa.</string>
     <string name="command_gesture_not_assignable">Haiwezekani kukabidhi <xliff:g id="gesture" example="Pinch">%1$s</xliff:g></string>
     <string name="command_run">Tekeleza amri</string>
-    <string name="command_add_to_sandfly_menu">Ongeza kwenye Menyu ya SandFly</string>
-    <string name="command_remove_from_sandfly_menu">Ondoa kwenye Menyu ya SandFly</string>
-    <string name="command_added_to_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> imeongezwa kwenye Menyu ya SandFly</string>
-    <string name="command_removed_from_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> imeondolewa kwenye Menyu ya SandFly</string>
+    <string name="command_add_to_karsa_menu">Ongeza kwenye Menyu ya Karsa</string>
+    <string name="command_remove_from_karsa_menu">Ondoa kwenye Menyu ya Karsa</string>
+    <string name="command_added_to_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> imeongezwa kwenye Menyu ya Karsa</string>
+    <string name="command_removed_from_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> imeondolewa kwenye Menyu ya Karsa</string>
     <string name="commands_search_hint">Tafuta amri</string>
     <plurals name="commands_search_results">
         <item quantity="one">Amri <xliff:g id="count" example="1">%d</xliff:g></item>

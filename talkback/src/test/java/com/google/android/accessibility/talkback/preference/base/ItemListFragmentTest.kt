@@ -114,7 +114,7 @@ class ItemListFragmentTest {
     val navigationOptions = context.getString(R.string.pref_show_context_menu_granularity_detail_setting_key)
     assertNull(find(navigationOptions))
 
-    find("${ItemOrder.SANDFLY_MENU_KEY}_available_$navigation")!!.performClick()
+    find("${ItemOrder.KARSA_MENU_KEY}_available_$navigation")!!.performClick()
     shadowOf(Looper.getMainLooper()).idle()
     assertTrue(find(navigationOptions)!!.isEnabled)
   }

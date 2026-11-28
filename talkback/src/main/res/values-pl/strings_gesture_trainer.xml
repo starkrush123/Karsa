@@ -248,7 +248,7 @@
     <string name="gesture_trainer_left_out_two_finger_swipes">Pominięto przesunięcia dwoma palcami: opcja <xliff:g id="setting">%1$s</xliff:g> jest wyłączona, więc przewijają one aplikacje.</string>
     <string name="gesture_trainer_go">Wykonaj gest <xliff:g id="tries">%1$d</xliff:g> razy, w dowolnym miejscu ekranu. Każde dotknięcie to jedna próba.</string>
     <string name="gesture_trainer_how_swipe">Dotknij ekranu <xliff:g id="fingers">%1$s</xliff:g> i bez czekania przesuń <xliff:g id="direction">%2$s</xliff:g> w linii prostej na około 2–3 cm, potem podnieś. Zacznij ruch od razu: palec, który najpierw spoczywa, uruchamia eksplorację dotykową.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Bez przypisanego innego polecenia ten gest wyłącza SandFly. W trenerze nic nie uruchamia.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Bez przypisanego innego polecenia ten gest wyłącza Karsa. W trenerze nic nie uruchamia.</string>
     <string name="gesture_trainer_how_three_finger_hand">Użyj kciuka, palca wskazującego i środkowego.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Połóż palec wskazujący i środkowy obok siebie, a kciuk i palec serdeczny kilka centymetrów dalej, po obu stronach. Potem zsuń wszystkie cztery opuszki do jednego punktu.</string>
     <string name="gesture_trainer_how_edge">Połóż jeden palec <xliff:g id="edge">%1$s</xliff:g>, najwyżej <xliff:g id="edge_width">%2$d</xliff:g> mm od krawędzi, i przesuń <xliff:g id="direction">%3$s</xliff:g> w głąb ekranu do pierwszego kliknięcia, około <xliff:g id="distance">%4$d</xliff:g> mm. Potem od razu podnieś: za drugim kliknięciem przesunięcie jest długim przesunięciem.</string>
@@ -295,5 +295,5 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Potrząśnięcia są słabe. Wyższa wartość opcji <xliff:g id="setting">%1$s</xliff:g> wykrywa słabsze potrząśnięcia i może wykrywać noszenie telefonu jako potrząśnięcie.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Drugie przesunięcie zaczyna się późno. Dłuższa wartość opcji <xliff:g id="setting">%1$s</xliff:g> pozwala na późniejsze drugie przesunięcie, a pojedyncze przesunięcie czeka wtedy dłużej, zanim się wykona.</string>
     <string name="gesture_trainer_scrub_two_finger_on">Opcja <xliff:g id="setting">%1$s</xliff:g> jest włączona.</string>
-    <string name="gesture_trainer_scrub_two_finger_off">Opcja <xliff:g id="setting">%1$s</xliff:g> jest wyłączona: przesunięcia dwoma palcami przewijają aplikację, a wycieranie przeważnie też przewija. Gdy opcja jest włączona, przesunięcia dwoma palcami uruchamiają polecenia SandFly zamiast przewijania.</string>
+    <string name="gesture_trainer_scrub_two_finger_off">Opcja <xliff:g id="setting">%1$s</xliff:g> jest wyłączona: przesunięcia dwoma palcami przewijają aplikację, a wycieranie przeważnie też przewija. Gdy opcja jest włączona, przesunięcia dwoma palcami uruchamiają polecenia Karsa zamiast przewijania.</string>
 </resources>

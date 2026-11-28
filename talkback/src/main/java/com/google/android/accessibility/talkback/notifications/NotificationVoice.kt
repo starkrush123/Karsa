@@ -38,13 +38,13 @@ import java.util.Locale
 
 /**
  * A speech engine of its own for notifications, set up from one of the user's voice profiles, so
- * that notifications are read in another engine or voice than SandFly's. It plays on the
- * accessibility stream, as SandFly's speech does.
+ * that notifications are read in another engine or voice than Karsa's. It plays on the
+ * accessibility stream, as Karsa's speech does.
  *
  * The engine is connected only while there is something to say, and released [IDLE_MS] after, as
  * an engine kept connected while idle can be stopped by Android or the engine itself, and the
  * connection doesn't come back. Text the engine fails, or takes without starting to say it, is said
- * in SandFly's voice instead, and text it stops saying without reporting it is ended.
+ * in Karsa's voice instead, and text it stops saying without reporting it is ended.
  */
 class NotificationVoice(private val context: Context) {
   /** Told when an utterance starts and when it ends, on the main thread. */
@@ -296,7 +296,7 @@ class NotificationVoice(private val context: Context) {
     releaseWhenIdle()
   }
 
-  /** A request the engine failed before saying any of it is said in SandFly's voice instead. */
+  /** A request the engine failed before saying any of it is said in Karsa's voice instead. */
   private fun onFailed(utteranceId: String, errorCode: Int) {
     val request = pieces[utteranceId]?.request?.let { unstarted[it] }
     if (request == null) {
@@ -304,7 +304,7 @@ class NotificationVoice(private val context: Context) {
       endRequest(utteranceId)
       return
     }
-    LogUtils.e(TAG, "%s failed to say %s, said in SandFly's voice: %d", profile?.engine, request.id, errorCode)
+    LogUtils.e(TAG, "%s failed to say %s, said in Karsa's voice: %d", profile?.engine, request.id, errorCode)
     forget(request.id)
     request.listener?.onUnavailable()
     watchStart()
@@ -333,14 +333,14 @@ class NotificationVoice(private val context: Context) {
   private fun checkStarted() {
     if (unstarted.isEmpty() || speaking.isNotEmpty()) return
     val waited = SystemClock.uptimeMillis() - waitingSince
-    // The engine can be saying another app's text, such as SandFly's when both use it.
+    // The engine can be saying another app's text, such as Karsa's when both use it.
     val busy = runCatching { tts?.isSpeaking }.getOrNull() == true
     if (busy && waited < BUSY_START_TIMEOUT_MS) {
       handler.postDelayed(startTimeout, START_TIMEOUT_MS)
       return
     }
     LogUtils.e(TAG, "%s didn't start saying the text within %d ms", profile?.engine, waited)
-    // Sent again on a new connection, or said in SandFly's voice if that was done already.
+    // Sent again on a new connection, or said in Karsa's voice if that was done already.
     val waiting = unstarted.values.toList()
     waiting.forEach { forget(it.id) }
     disconnect()
@@ -387,7 +387,7 @@ class NotificationVoice(private val context: Context) {
   }
 
   /**
-   * Sets the profile's voice as SandFly's own speech does: its voice, else its language, else the
+   * Sets the profile's voice as Karsa's own speech does: its voice, else its language, else the
    * engine's default voice. Each is tried in turn, since a listed voice can still fail to be set.
    *
    * @return whether the profile's voice was set, or it names none
@@ -478,7 +478,7 @@ class NotificationVoice(private val context: Context) {
     } else if (request.locale != null) {
       applyVoice()
     }
-    // As SandFly's own speech does, the profile's rate and pitch are multiples of Android's
+    // As Karsa's own speech does, the profile's rate and pitch are multiples of Android's
     // default text-to-speech rate and pitch, which an engine connection of its own doesn't apply.
     val resolver = context.contentResolver
     val defaultRate = Settings.Secure.getInt(resolver, Settings.Secure.TTS_DEFAULT_RATE, 100) / 100f
@@ -492,7 +492,7 @@ class NotificationVoice(private val context: Context) {
     request.listener?.let { listeners[request.id] = it }
     unstarted[request.id] = request
     val text = request.text.let { if (it.length > MAX_LENGTH) it.subSequence(0, MAX_LENGTH) else it }
-    // With phrases on, long text is sent a sentence at a time, as SandFly's own speech sends it.
+    // With phrases on, long text is sent a sentence at a time, as Karsa's own speech sends it.
     val starts =
       if (profile.phrases) SpeechChunker.chunkStarts(text, request.locale ?: Locale.getDefault())
       else listOf(0)
@@ -536,7 +536,7 @@ class NotificationVoice(private val context: Context) {
   /** Stops what the voice is saying and what waits to be said. */
   @MainThread
   fun stop() {
-    // Text the engine hasn't started on ends now, so it isn't said in SandFly's voice later.
+    // Text the engine hasn't started on ends now, so it isn't said in Karsa's voice later.
     val dropped = pending.toList() + unstarted.values
     pending.clear()
     dropped.forEach {
@@ -585,7 +585,7 @@ class NotificationVoice(private val context: Context) {
     const val TAG = "NotificationVoice"
     /** How long the engine stays connected after the last text. */
     const val IDLE_MS = 10_000L
-    /** How long the engine has to start before the text is said in SandFly's voice. */
+    /** How long the engine has to start before the text is said in Karsa's voice. */
     const val INIT_TIMEOUT_MS = 10_000L
     /** How long text waits for a started engine to take the profile's voice. */
     const val VOICE_WAIT_MS = 8_000L

@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Pregledaj kraj reda</string>
     <string name="keycombo_menu_review_click">Klikni na kursoru za pregled</string>
     <string name="keycombo_menu_review_long_click">Dugo klikni na kursoru za pregled</string>
-    <string name="keycombo_menu_review_move_to_focus">Pomeri kursor za pregled na fokus SandFly-a</string>
-    <string name="keycombo_menu_focus_review_cursor">Pomeri fokus SandFly-a na kursor za pregled</string>
+    <string name="keycombo_menu_review_move_to_focus">Pomeri kursor za pregled na fokus Karsa-a</string>
+    <string name="keycombo_menu_focus_review_cursor">Pomeri fokus Karsa-a na kursor za pregled</string>
     <string name="keycombo_menu_review_cursor_on">Uključi kursor za pregled</string>
     <string name="keycombo_menu_review_cursor_off">Isključi kursor za pregled</string>
     <string name="keycombo_menu_recognize_screen_text">Prepoznaj tekst na ekranu</string>
@@ -46,7 +46,7 @@
     <string name="object_navigation_no_next">Nema sledećeg objekta</string>
     <string name="object_navigation_no_previous">Nema prethodnog objekta</string>
     <string name="no_focusable_item">Nema stavke koja može da se fokusira</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">Prosleđuj ovoj aplikaciji tastere bez tastera za SandFly</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Prosleđuj ovoj aplikaciji tastere bez tastera za Karsa</string>
     <string name="pass_keys_to_app_on">Tasteri se prosleđuju aplikaciji %1$s</string>
     <string name="pass_keys_to_app_off">Tasteri se ne prosleđuju aplikaciji %1$s</string>
     <plurals name="object_navigation_group">
@@ -54,7 +54,7 @@
         <item quantity="few">Grupa, %d stavke</item>
         <item quantity="other">Grupa, %d stavki</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">Uključi ili isključi unos sa tastature u SandFly-u</string>
-    <string name="keyboard_input_off">Unos sa tastature u SandFly-u je isključen</string>
-    <string name="keyboard_input_on">Unos sa tastature u SandFly-u je uključen</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Uključi ili isključi unos sa tastature u Karsa-u</string>
+    <string name="keyboard_input_off">Unos sa tastature u Karsa-u je isključen</string>
+    <string name="keyboard_input_on">Unos sa tastature u Karsa-u je uključen</string>
 </resources>

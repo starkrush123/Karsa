@@ -1,6 +1,6 @@
 ## Spraakopdrachten {#appendix-voice-commands}
 
-Dit zijn de Nederlandse zinnen die SandFly accepteert als spraakopdracht. Woorden in hoofdletters staan voor wat je in plaats daarvan zegt, zoals een naam of een tekst. Woorden tussen haakjes zijn optioneel, en een schuine streep scheidt woorden die elkaars plaats kunnen innemen: "beschrijf (de/deze) afbeelding" is "beschrijf afbeelding", "beschrijf de afbeelding" of "beschrijf deze afbeelding". Hoofdletters en de leestekens die de spraakherkenning toevoegt, maken niet uit. Zie [](#voice-commands) voor hoe je een spraakopdracht start, opdrachten aan elkaar koppelt en je eigen zinnen maakt.
+Dit zijn de Nederlandse zinnen die Karsa accepteert als spraakopdracht. Woorden in hoofdletters staan voor wat je in plaats daarvan zegt, zoals een naam of een tekst. Woorden tussen haakjes zijn optioneel, en een schuine streep scheidt woorden die elkaars plaats kunnen innemen: "beschrijf (de/deze) afbeelding" is "beschrijf afbeelding", "beschrijf de afbeelding" of "beschrijf deze afbeelding". Hoofdletters en de leestekens die de spraakherkenning toevoegt, maken niet uit. Zie [](#voice-commands) voor hoe je een spraakopdracht start, opdrachten aan elkaar koppelt en je eigen zinnen maakt.
 
 Behalve deze zinnen kun je ook de naam zeggen van elke opdracht zoals die wordt weergegeven op het scherm **Commando's**, zoals "Lezen vanaf het begin", "Volgend item" of "Afbeelding beschrijven", inclusief de namen van macro's, aangepaste menu's en scriptopdrachten. De naam van een app opent de app, tenzij een opdracht die naam heeft. Aangepaste spraakopdrachten gaan voor elke zin hier. Zie [](#voice-commands-phrases).
 
@@ -41,7 +41,7 @@ Sommige zinnen worden overal in wat je zegt herkend: ze zijn gemarkeerd met "een
 | --- | --- |
 | "Lezen vanaf het begin" | Leest het scherm vanaf het begin. |
 | "Lezen vanaf gefocust item", of "lezen vanaf cursor" | Leest het scherm vanaf het gefocuste item. |
-| "Laatst uitgesproken zin kopiëren" | Kopieert de laatste zin die SandFly uitsprak. |
+| "Laatst uitgesproken zin kopiëren" | Kopieert de laatste zin die Karsa uitsprak. |
 
 ### Tekst bewerken {#appendix-voice-commands-text-editing}
 
@@ -61,7 +61,7 @@ Deze zinnen werken op het gefocuste tekstvak.
 
 ### Tekst in een tekstveld {#appendix-voice-commands-text}
 
-Deze zinnen werken op de tekst van het tekstveld met invoerfocus. EENHEDEN is een aantal en "tekens", "woorden", "zinnen", "regels" of "alinea's", zoals "3 woorden" of "vijf woorden", of een ervan alleen, zoals "woord". Het aantal is 1 tot 20 in woorden, of cijfers. "Teken", "letter", "letters", "karakter", "karakters", "lijn", "lijnen", "paragraaf" en "paragrafen" werken ook. EENHEID is "woord", "zin", "regel", "alinea" of "tekst"; "veld", "tekstveld" en "document" zijn ook de tekst. Zie [](#voice-commands-text) voor hoe de zinnen tellen en wat SandFly zegt.
+Deze zinnen werken op de tekst van het tekstveld met invoerfocus. EENHEDEN is een aantal en "tekens", "woorden", "zinnen", "regels" of "alinea's", zoals "3 woorden" of "vijf woorden", of een ervan alleen, zoals "woord". Het aantal is 1 tot 20 in woorden, of cijfers. "Teken", "letter", "letters", "karakter", "karakters", "lijn", "lijnen", "paragraaf" en "paragrafen" werken ook. EENHEID is "woord", "zin", "regel", "alinea" of "tekst"; "veld", "tekstveld" en "document" zijn ook de tekst. Zie [](#voice-commands-text) voor hoe de zinnen tellen en wat Karsa zegt.
 
 | Zeg | Wat er gebeurt |
 | --- | --- |
@@ -101,14 +101,14 @@ Deze zinnen werken op de tekst van het tekstveld met invoerfocus. EENHEDEN is ee
 | "Recente apps", of een zin met "overzicht", "recent" of "recente" | Opent de recente apps. |
 | Een zin met "assistent" | Opent de spraakassistent van het apparaat. |
 
-### SandFly {#appendix-voice-commands-sandfly}
+### Karsa {#appendix-voice-commands-karsa}
 
 | Zeg | Wat er gebeurt |
 | --- | --- |
-| "Instellingen voor SandFly", of "instelling voor SandFly", "instellingen voor TalkBack" of "instelling voor TalkBack" | Opent Instellingen voor SandFly. |
+| "Instellingen voor Karsa", of "instelling voor Karsa", "instellingen voor TalkBack" of "instelling voor TalkBack" | Opent Instellingen voor Karsa. |
 | "Scherm verbergen", of een zin met "dimmen" of "donkerder" | Verbergt het scherm. |
 | "Scherm tonen", of "scherm helderder maken", "scherm herstellen" of "scherm verbergen annuleren" | Toont het scherm weer. |
-| "Label TEKST" | Geeft het gefocuste item het aangepaste label. SandFly zegt "Label opgeslagen". |
+| "Label TEKST" | Geeft het gefocuste item het aangepaste label. Karsa zegt "Label opgeslagen". |
 | Een zin met "hulp", of met "wat" en "zeggen", zoals "Wat kan ik zeggen" | Opent **Overzicht van spraakopdrachten**. |
 | "Stop", "annuleer", "annuleren", "laat maar" of "hou op", of een zin met "stoppen", "afsluiten", "stil" of "onderbreken" | Stopt de spraakopdracht die wordt uitgevoerd. |
 
@@ -125,7 +125,7 @@ Deze zinnen werken op de tekst van het tekstveld met invoerfocus. EENHEDEN is ee
 
 ### Bellen en berichten {#appendix-voice-commands-calls}
 
-NAAM is een contactnaam of een telefoonnummer. APP is de naam van een berichtenapp, zoals WhatsApp. Zonder app, of met "sms", "sms-bericht", "tekstbericht" of "berichten", gaat het bericht naar de standaard-sms-app. In de sms-app en WhatsApp schrijft SandFly het bericht aan het contact en vraagt daarna om bevestiging voordat het wordt verstuurd. Andere apps krijgen alleen de tekst, en je kiest het gesprek in de app.
+NAAM is een contactnaam of een telefoonnummer. APP is de naam van een berichtenapp, zoals WhatsApp. Zonder app, of met "sms", "sms-bericht", "tekstbericht" of "berichten", gaat het bericht naar de standaard-sms-app. In de sms-app en WhatsApp schrijft Karsa het bericht aan het contact en vraagt daarna om bevestiging voordat het wordt verstuurd. Andere apps krijgen alleen de tekst, en je kiest het gesprek in de app.
 
 | Zeg | Wat er gebeurt |
 | --- | --- |
@@ -136,7 +136,7 @@ NAAM is een contactnaam of een telefoonnummer. APP is de naam van een berichtena
 | "Stuur (een) APP bericht naar NAAM" | Neemt de tekst op en schrijft het bericht daarna in de app. |
 | "Gesprek beantwoorden" of "Gesprek beëindigen" | Voert de opdracht met die naam uit: beantwoordt het inkomende gesprek, of weigert het of beëindigt het lopende gesprek. |
 
-SandFly zegt "Versturen naar NAAM: TEKST?", of "Versturen naar NAAM?" voor een beschrijving. Zeg "ja", "jazeker", "jep", "verstuur", "verstuur het", "stuur", "stuur het", "ok", "oké", "okay", "prima" of "doe maar" om op **Verzenden** te drukken. Elk ander antwoord laat het bericht onverstuurd, en SandFly zegt "Bericht niet verstuurd".
+Karsa zegt "Versturen naar NAAM: TEKST?", of "Versturen naar NAAM?" voor een beschrijving. Zeg "ja", "jazeker", "jep", "verstuur", "verstuur het", "stuur", "stuur het", "ok", "oké", "okay", "prima" of "doe maar" om op **Verzenden** te drukken. Elk ander antwoord laat het bericht onverstuurd, en Karsa zegt "Bericht niet verstuurd".
 
 ### Beschrijvingen {#appendix-voice-commands-descriptions}
 
@@ -144,8 +144,8 @@ SandFly zegt "Versturen naar NAAM: TEKST?", of "Versturen naar NAAM?" voor een b
 | --- | --- |
 | "Beschrijf (het) scherm", of "beschrijf wat er op (het) scherm staat", "wat staat er op (het/mijn) scherm" of "wat is er te zien op (het/mijn) scherm" | Leest een beschrijving van het scherm voor. |
 | "Beschrijf (de/deze) afbeelding", of "beschrijf (de/deze) foto", "wat staat er op (de/deze) afbeelding", "wat staat er op (de/deze) foto", "wat is er te zien op (de/deze) afbeelding" of "wat is er te zien op (de/deze) foto" | Leest een beschrijving van de gefocuste afbeelding voor. |
-| "Kopieer het", of "kopieer dat", "kopieer de beschrijving", "kopieer wat je (net) zei", "kopieer (de/het) laatst gesproken (zin)" of "kopieer (de) laatste zin" | Kopieert de beschrijving van de vorige opdracht, of anders de laatste zin die SandFly uitsprak. |
-| "Stuur het naar NAAM", of "stuur dat naar NAAM", "stuur de beschrijving naar NAAM", "deel het met NAAM" of "stuur het naar NAAM via APP" | Stuurt de beschrijving van de vorige opdracht, of anders de laatste zin die SandFly uitsprak, als bericht. |
+| "Kopieer het", of "kopieer dat", "kopieer de beschrijving", "kopieer wat je (net) zei", "kopieer (de/het) laatst gesproken (zin)" of "kopieer (de) laatste zin" | Kopieert de beschrijving van de vorige opdracht, of anders de laatste zin die Karsa uitsprak. |
+| "Stuur het naar NAAM", of "stuur dat naar NAAM", "stuur de beschrijving naar NAAM", "deel het met NAAM" of "stuur het naar NAAM via APP" | Stuurt de beschrijving van de vorige opdracht, of anders de laatste zin die Karsa uitsprak, als bericht. |
 | "Stuur (de/een) afbeeldingsbeschrijving naar NAAM", of "stuur (de/een) beschrijving van (de/deze) afbeelding naar NAAM", "stuur (de/een) fotobeschrijving naar NAAM" of "stuur (de/een) beschrijving van (de/deze) foto naar NAAM" | Beschrijft de gefocuste afbeelding en stuurt de beschrijving als bericht. |
 | "Stuur (de/een) schermbeschrijving naar NAAM", of "stuur (de/een) beschrijving van (het) scherm naar NAAM" | Beschrijft het scherm en stuurt de beschrijving als bericht. |
 

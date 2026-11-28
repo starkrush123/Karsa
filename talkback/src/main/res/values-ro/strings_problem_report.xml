@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">Pași de reproducere</string>
     <string name="title_pref_problem_report_email">E-mail pentru răspunsuri</string>
     <string name="title_pref_problem_report_device">Include informații despre dispozitiv</string>
-    <string name="title_pref_problem_report_log">Include jurnalul SandFly</string>
+    <string name="title_pref_problem_report_log">Include jurnalul Karsa</string>
     <string name="summary_pref_problem_report_log">Poate conține text de pe ecran</string>
     <string name="title_pref_problem_report_send">Trimite</string>
     <string name="summary_pref_problem_report_sending">Se trimite</string>

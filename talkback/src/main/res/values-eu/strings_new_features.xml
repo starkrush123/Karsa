@@ -6,7 +6,7 @@
     <string name="new_features_0_8_0_commands_title">Aginduak eta ezarpenak</string>
     <string name="new_features_0_8_0_speech_title">Soinua, hizketa eta ezagutza</string>
     <string name="new_features_0_8_0_gesture_trainer_heading">Keinuen entrenatzailea</string>
-    <string name="new_features_0_8_0_gesture_trainer">Keinuen entrenatzaileak zure keinuak neurtzen ditu SandFly-k erabiltzen dituen mugekin alderatuta, eta aldatu beharreko ezarpenak esaten ditu. Joan hona: Ezarpenak, Laguntza eta iritziak, Keinuen entrenatzailea; aukeratu talde bat eta egin keinu bakoitza 3 aldiz. Android 13 edo berriagoa behar du.</string>
+    <string name="new_features_0_8_0_gesture_trainer">Keinuen entrenatzaileak zure keinuak neurtzen ditu Karsa-k erabiltzen dituen mugekin alderatuta, eta aldatu beharreko ezarpenak esaten ditu. Joan hona: Ezarpenak, Laguntza eta iritziak, Keinuen entrenatzailea; aukeratu talde bat eta egin keinu bakoitza 3 aldiz. Android 13 edo berriagoa behar du.</string>
     <string name="new_features_0_8_0_taps_heading">Sakatu hirutan eta Sakatu lau aldiz</string>
     <string name="new_features_0_8_0_taps">Hatz bateko sakatzeak pantailako edozein lekutan. Joan hona: Ezarpenak, Keinuak, Hatz bat. Ez dute agindurik modu lehenetsian, eta Android 13 edo berriagoa behar dute.</string>
     <string name="new_features_0_8_0_hold_touch_heading">Mantendu ukipena fokuratutako elementuan</string>
@@ -14,15 +14,15 @@
     <string name="new_features_0_8_0_blackberry_heading">BlackBerry modua</string>
     <string name="new_features_0_8_0_blackberry">BlackBerry 10 pantaila-irakurgailuaren antzeko keinuak, teklak eta soinuak. Joan hona: Ezarpenak, Ezarpen-profilak, BlackBerry modua, edo erabili Aktibatu edo desaktibatu BlackBerry modua agindua.</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">Teklatu-praktika</string>
-    <string name="new_features_0_8_0_keyboard_practice">SandFly-k sakatzen duzun tekla bakoitza eta exekutatzen duen agindua esaten ditu, exekutatu gabe. Joan hona: Ezarpenak, Laguntza eta iritziak, Teklatu-praktika; edo sakatu SandFly-en tekla + K VoiceOver-en teklen mapan. Gelditzeko, sakatu berriro teklak, Atzera edo Escape.</string>
+    <string name="new_features_0_8_0_keyboard_practice">Karsa-k sakatzen duzun tekla bakoitza eta exekutatzen duen agindua esaten ditu, exekutatu gabe. Joan hona: Ezarpenak, Laguntza eta iritziak, Teklatu-praktika; edo sakatu Karsa-en tekla + K VoiceOver-en teklen mapan. Gelditzeko, sakatu berriro teklak, Atzera edo Escape.</string>
     <string name="new_features_0_8_0_suggestions_heading">Zuzenketa automatikoa eta Hitz-iradokizunak</string>
-    <string name="new_features_0_8_0_suggestions">SandFly teklatuak gaizki idatzitako hitzak zuzendu eta idazten ari zaren hitzaren iradokizunak zerrendatu ditzake. Gora gezia eta Behera gezia iradokizunetan zehar mugitzen dira, eta Sartu teklak bat idazten du. Joan hona: Ezarpenak, Idaztea, Teklatu fisikoa. Biak desaktibatuta daude modu lehenetsian.</string>
+    <string name="new_features_0_8_0_suggestions">Karsa teklatuak gaizki idatzitako hitzak zuzendu eta idazten ari zaren hitzaren iradokizunak zerrendatu ditzake. Gora gezia eta Behera gezia iradokizunetan zehar mugitzen dira, eta Sartu teklak bat idazten du. Joan hona: Ezarpenak, Idaztea, Teklatu fisikoa. Biak desaktibatuta daude modu lehenetsian.</string>
     <string name="new_features_0_8_0_password_heading">Esan pasahitzaren karaktereak</string>
-    <string name="new_features_0_8_0_password">SandFly teklatuarekin, SandFly-k pasahitz-eremu batean idatzitako karaktereak esaten ditu. Joan hona: Ezarpenak, Idaztea, Teklatu fisikoa, Esan pasahitzaren karaktereak. Letrakatu pasahitz-eremua aginduak (Ezarpenak, Aginduak, Testua editatzea) eremua letrakatzen du.</string>
+    <string name="new_features_0_8_0_password">Karsa teklatuarekin, Karsa-k pasahitz-eremu batean idatzitako karaktereak esaten ditu. Joan hona: Ezarpenak, Idaztea, Teklatu fisikoa, Esan pasahitzaren karaktereak. Letrakatu pasahitz-eremua aginduak (Ezarpenak, Aginduak, Testua editatzea) eremua letrakatzen du.</string>
     <string name="new_features_0_8_0_send_key_heading">Bidaltzeko tekla</string>
     <string name="new_features_0_8_0_send_key">Teklatua duen telefono batean, bidaltzeko teklak Bidali botoia sakatzen du mezularitza-aplikazioetan.</string>
     <string name="new_features_0_8_0_browse_mode_heading">Bilaketa azkarra eta arakatze modua</string>
-    <string name="new_features_0_8_0_browse_mode">Arakatze moduan, bilaketa azkarraren teklak letra batekin letra horrekin hasten den hurrengo elementura eramaten zaitu. Joan hona: Ezarpenak, Lasterbideak, Bilaketa azkarra. Teklatu-telefonoen tekla bakarreko mapak arakatze modua du: sakatu SandFly-en tekla bi aldiz.</string>
+    <string name="new_features_0_8_0_browse_mode">Arakatze moduan, bilaketa azkarraren teklak letra batekin letra horrekin hasten den hurrengo elementura eramaten zaitu. Joan hona: Ezarpenak, Lasterbideak, Bilaketa azkarra. Teklatu-telefonoen tekla bakarreko mapak arakatze modua du: sakatu Karsa-en tekla bi aldiz.</string>
     <string name="new_features_0_8_0_braille_heading">Braillea</string>
     <string name="new_features_0_8_0_braille">Braille-taula berriak: indonesiera eta Unicode braillea. Joan hona: Ezarpenak, Braillea, Braille-teklatua, Hizkuntzak, Gehitu hizkuntza bat. Mantendu teklatua irekita bidali ondoren eta Itzuli aurreko teklatura hemen daude: Ezarpenak, Braillea, Braille-teklatua.</string>
     <string name="new_features_0_8_0_voice_editing_heading">Hasi ahots bidezko edizioa</string>
@@ -38,7 +38,7 @@
     <string name="new_features_0_8_0_tiles_heading">Aplikazioen fitxak eta Sistemaren fitxak</string>
     <string name="new_features_0_8_0_tiles">Ezarpen bizkorren fitxak aktibatzen dituzten agindu-kategoriak. Joan hona: Ezarpenak, Aginduak.</string>
     <string name="new_features_0_8_0_search_commands_heading">Bilatu aginduak</string>
-    <string name="new_features_0_8_0_search_commands">Ezarpenak, Aginduak pantailaren goiko bilaketa-eremuak idazten dituzun hitzekin bat datozen aginduak zerrendatzen ditu. Agindu bakoitzaren pantailak Egin keinua, Exekutatu agindua eta Gehitu SandFly-en menuan ditu.</string>
+    <string name="new_features_0_8_0_search_commands">Ezarpenak, Aginduak pantailaren goiko bilaketa-eremuak idazten dituzun hitzekin bat datozen aginduak zerrendatzen ditu. Agindu bakoitzaren pantailak Egin keinua, Exekutatu agindua eta Gehitu Karsa-en menuan ditu.</string>
     <string name="new_features_0_8_0_help_heading">Laguntza</string>
     <string name="new_features_0_8_0_help">Ezarpen-pantailetako aplikazio-barrako Laguntza aukerak pantailari buruzko Erabiltzailearen gidaren atala irekitzen du.</string>
     <string name="new_features_0_8_0_script_code_heading">Scripten kodea</string>

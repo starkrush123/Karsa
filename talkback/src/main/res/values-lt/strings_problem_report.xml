@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">Atkūrimo veiksmai</string>
     <string name="title_pref_problem_report_email">El. paštas atsakymams</string>
     <string name="title_pref_problem_report_device">Įtraukti įrenginio informaciją</string>
-    <string name="title_pref_problem_report_log">Įtraukti SandFly žurnalą</string>
+    <string name="title_pref_problem_report_log">Įtraukti Karsa žurnalą</string>
     <string name="summary_pref_problem_report_log">Gali būti teksto iš ekrano</string>
     <string name="title_pref_problem_report_send">Siųsti</string>
     <string name="summary_pref_problem_report_sending">Siuntimas</string>

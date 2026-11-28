@@ -25,7 +25,7 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils
 
 /**
  * Notes for problem reports on typing from the popup of alternative characters of Gboard 18.8 and
- * later, which Gboard types itself when touch exploration's hover ends: SandFly's long press of the
+ * later, which Gboard types itself when touch exploration's hover ends: Karsa's long press of the
  * key, the end of the touch, and each text change that follows, received and kept for keyboard
  * echo. A text change received but not kept was dropped by the text event filter; none received
  * means the app or Gboard sent none. Notes name no texts, only classes and counts. (#609, #647)
@@ -38,7 +38,7 @@ object GboardPopupNotes {
 
   @Volatile private var touchEndTime = -1L
 
-  /** SandFly has long-pressed a key of a Gboard that runs its popup from touch exploration. */
+  /** Karsa has long-pressed a key of a Gboard that runs its popup from touch exploration. */
   @JvmStatic
   fun onLongPress(key: AccessibilityNodeInfoCompat?) {
     note("Long press of a Gboard key, class ${key?.className}")
@@ -54,7 +54,7 @@ object GboardPopupNotes {
     )
   }
 
-  /** Notes a text change [event] that SandFly received. */
+  /** Notes a text change [event] that Karsa received. */
   @JvmStatic
   fun onEventReceived(event: AccessibilityEvent) {
     if (event.eventType != AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED) return

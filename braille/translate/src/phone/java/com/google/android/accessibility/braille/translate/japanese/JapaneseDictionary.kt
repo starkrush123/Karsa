@@ -137,7 +137,7 @@ object JapaneseDictionary {
               false
             } catch (e: Throwable) {
               // Also what reading damaged files throws, such as IndexOutOfBoundsException, and
-              // OutOfMemoryError, which would otherwise stop SandFly.
+              // OutOfMemoryError, which would otherwise stop Karsa.
               LogUtils.e(TAG, "Download failed: %s", e)
               false
             }

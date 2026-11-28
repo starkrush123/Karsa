@@ -47,7 +47,7 @@ object WhisperEngines {
    * Transcribes with the model in [file], on the GPU when [gpu] is true and it can. The model stays
    * loaded for [keepLoadedMs] after a transcription, until [releaseKept] for
    * [ModelRetention.UNTIL_STOPPED], or is closed at once for 0. [build] tells this install of
-   * SandFly from others, as [load] says. With [shortContext], for models fine-tuned for it, only
+   * Karsa from others, as [load] says. With [shortContext], for models fine-tuned for it, only
    * the spoken audio is encoded.
    */
   fun transcriber(
@@ -107,11 +107,11 @@ object WhisperEngines {
     LoadedModel.closeNow()
   }
 
-  // Whether SandFly runs. A model kept until SandFly stops is closed instead when a transcription
+  // Whether Karsa runs. A model kept until Karsa stops is closed instead when a transcription
   // ends after it stopped.
   @Volatile private var serviceRunning = false
 
-  /** Call with true when SandFly starts and false when it stops. */
+  /** Call with true when Karsa starts and false when it stops. */
   fun setServiceRunning(running: Boolean) {
     serviceRunning = running
   }
@@ -174,7 +174,7 @@ object WhisperEngines {
           context.applicationContext.registerComponentCallbacks(
             object : ComponentCallbacks2 {
               override fun onTrimMemory(level: Int) {
-                // UI_HIDDEN only means that SandFly's screens were left, not that memory is low.
+                // UI_HIDDEN only means that Karsa's screens were left, not that memory is low.
                 if (
                   level >= ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW &&
                     level != ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN
@@ -208,8 +208,8 @@ object WhisperEngines {
 
   /**
    * Loads the model in [file], on the GPU if [gpu]. A crash in the GPU driver or the GPU build
-   * stops SandFly while it loads, so a marker is kept during the load. If it is still there,
-   * SandFly stopped during the last load, and this install, [build], loads on the CPU from then on.
+   * stops Karsa while it loads, so a marker is kept during the load. If it is still there,
+   * Karsa stopped during the last load, and this install, [build], loads on the CPU from then on.
    */
   private fun load(file: File, gpu: Boolean, build: String): WhisperModel {
     if (!gpu) return WhisperModel.load(file, gpu = false)
@@ -225,7 +225,7 @@ object WhisperEngines {
     val marker = File(file.parentFile, ".${file.name}.gpu-loading")
     if (runCatching { marker.readText() }.getOrNull() == build) {
       LogUtils.w(
-        TAG, "SandFly stopped while loading %s on the GPU, so it runs on the CPU", file.name)
+        TAG, "Karsa stopped while loading %s on the GPU, so it runs on the CPU", file.name)
       return WhisperModel.load(file, gpu = false)
     }
     try {

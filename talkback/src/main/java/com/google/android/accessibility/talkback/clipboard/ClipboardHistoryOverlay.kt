@@ -74,7 +74,7 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils
  *
  * Opened for an edit box, the window doesn't take input focus, so that the edit box's window keeps
  * it and its app can read the clipboard for Paste. Opened without one, the window takes input
- * focus, as SandFly can read the clipboard only then.
+ * focus, as Karsa can read the clipboard only then.
  *
  * Back closes the actions of a text or Select, then the window. Another app's screen, such as an incoming
  * call, an alarm or an app opened from a notification, closes the window, as does a call ringing
@@ -194,7 +194,7 @@ object ClipboardHistoryOverlay {
     open(context, (context as? AccessibilityService)?.let(::editBoxWithFocus))
 
   /**
-   * Opens the clipboard history from the service, for [editBox], found before a SandFly window
+   * Opens the clipboard history from the service, for [editBox], found before a Karsa window
    * took the focus. Opened again while open, it keeps the edit box it was opened for.
    */
   @JvmStatic
@@ -220,7 +220,7 @@ object ClipboardHistoryOverlay {
   }
 
   /**
-   * Removes the window, such as when the screen turns off or SandFly stops. The window doesn't show
+   * Removes the window, such as when the screen turns off or Karsa stops. The window doesn't show
    * again after [ClipboardHistoryActivity].
    */
   @JvmStatic
@@ -277,7 +277,7 @@ object ClipboardHistoryOverlay {
   }
 
   /**
-   * Called before SandFly performs the global [action]: Back goes back in the window, and actions
+   * Called before Karsa performs the global [action]: Back goes back in the window, and actions
    * that show another screen close it. Returns whether the action was used up.
    */
   @JvmStatic
@@ -290,7 +290,7 @@ object ClipboardHistoryOverlay {
 
   /**
    * Called when an app window of [packageName] is shown, or comes in front: the window closes when
-   * it is another app's than the one it was opened over. SandFly's own windows, the history's
+   * it is another app's than the one it was opened over. Karsa's own windows, the history's
    * included, leave it open.
    */
   @JvmStatic
@@ -310,7 +310,7 @@ object ClipboardHistoryOverlay {
 
   /**
    * Whether a window of [windowPackage] shown over the history opened over [openedOver] closes it.
-   * Windows of no known package, SandFly's own, of [ownPackage], and System UI's, such as the
+   * Windows of no known package, Karsa's own, of [ownPackage], and System UI's, such as the
    * clipboard preview that Copy shows, don't.
    */
   @JvmStatic
@@ -468,7 +468,7 @@ object ClipboardHistoryOverlay {
     }
   }
 
-  /** Adds the clipboard's text to the history, if SandFly may read it now. */
+  /** Adds the clipboard's text to the history, if Karsa may read it now. */
   private fun recordClipboard() {
     val service = service ?: return
     if (!ShizukuClipboard.isWatching()) ClipboardHistory.recordClipboard(service)
@@ -641,7 +641,7 @@ object ClipboardHistoryOverlay {
     list.setOnItemClickListener { _, _, position, _ -> actions.getOrNull(position)?.second?.invoke() }
     page.addView(list, fillHeight())
     button(page, android.R.string.cancel) { showList(focusText = text) }
-    // The first action, as in SandFly's other menus; the title only repeats the text.
+    // The first action, as in Karsa's other menus; the title only repeats the text.
     focusLater(PAGE_FOCUS_DELAY_MS) { list.getChildAt(0) ?: title }
   }
 

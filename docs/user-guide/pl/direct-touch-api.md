@@ -1,13 +1,13 @@
 # Obszary dotyku bezpośredniego
 
-Dotyk bezpośredni przekazuje dotknięcia aplikacji z pominięciem eksploracji SandFly. Może obejmować cały ekran albo wybrane obszary, na przykład planszę gry. Na reszcie ekranu nadal działa eksploracja. Zasady można ustawić w manifeście dla danej aktywności i stanu, a także zmienić podczas działania.
+Dotyk bezpośredni przekazuje dotknięcia aplikacji z pominięciem eksploracji Karsa. Może obejmować cały ekran albo wybrane obszary, na przykład planszę gry. Na reszcie ekranu nadal działa eksploracja. Zasady można ustawić w manifeście dla danej aktywności i stanu, a także zmienić podczas działania.
 
 ## Ustawienia użytkownika {#what-the-user-controls}
 
-- Jeśli aplikacja zadeklarowała obszary lub uprawnienie, SandFly włącza dotyk bezpośredni, gdy zobaczy ją po raz pierwszy. Użytkownik może go wyłączyć w **Dotyk** > **Dotyk bezpośredni**. Deklaracje i żądania aplikacji nie obowiązują wtedy.
-- SandFly przejmuje dotyk po otwarciu okna dialogowego, innej aplikacji, powiadomień lub szybkich ustawień, po przejściu do pola tekstowego i gdy ekran zgaśnie. Po zamknięciu takiego okna, opuszczeniu pola albo ponownym włączeniu ekranu dotyk bezpośredni wraca na obszary aplikacji.
-- Okna systemowe, takie jak pasek stanu, pozostają pod obsługą SandFly. Dotyczy to również klawiatury, chyba że użytkownik włączy pisanie bezpośrednie dla aplikacji. Pasek nawigacji przyjmuje dotknięcia bezpośrednio tylko wtedy, gdy użytkownik włączy **Aktywowanie przycisków paska nawigacji kliknięciem**.
-- Gdy obszary aplikacji zaczynają odbierać dotknięcia, SandFly mówi „Dotyk bezpośredni włączony”. Gdy przestają, mówi „Dotyk bezpośredni wyłączony”. Oba komunikaty można wyłączyć opcją **Odczytuj zmiany stanu dotyku bezpośredniego**.
+- Jeśli aplikacja zadeklarowała obszary lub uprawnienie, Karsa włącza dotyk bezpośredni, gdy zobaczy ją po raz pierwszy. Użytkownik może go wyłączyć w **Dotyk** > **Dotyk bezpośredni**. Deklaracje i żądania aplikacji nie obowiązują wtedy.
+- Karsa przejmuje dotyk po otwarciu okna dialogowego, innej aplikacji, powiadomień lub szybkich ustawień, po przejściu do pola tekstowego i gdy ekran zgaśnie. Po zamknięciu takiego okna, opuszczeniu pola albo ponownym włączeniu ekranu dotyk bezpośredni wraca na obszary aplikacji.
+- Okna systemowe, takie jak pasek stanu, pozostają pod obsługą Karsa. Dotyczy to również klawiatury, chyba że użytkownik włączy pisanie bezpośrednie dla aplikacji. Pasek nawigacji przyjmuje dotknięcia bezpośrednio tylko wtedy, gdy użytkownik włączy **Aktywowanie przycisków paska nawigacji kliknięciem**.
+- Gdy obszary aplikacji zaczynają odbierać dotknięcia, Karsa mówi „Dotyk bezpośredni włączony”. Gdy przestają, mówi „Dotyk bezpośredni wyłączony”. Oba komunikaty można wyłączyć opcją **Odczytuj zmiany stanu dotyku bezpośredniego**.
 
 ## Wybór obszarów {#which-areas-apply}
 
@@ -24,7 +24,7 @@ Wewnątrz `<application>` dodaj `<meta-data>` z zasobem XML:
 
 ```xml
 <meta-data
-    android:name="io.github.aaron_gh.sandfly.direct_touch"
+    android:name="io.github.starkrush123.karsa.direct_touch"
     android:resource="@xml/direct_touch" />
 ```
 
@@ -85,35 +85,35 @@ Wartość może być procentem lub ułamkiem rozmiaru okna (`30%`, `0.3`), rozmi
 
 Jeśli podasz obie krawędzie na danej osi, rozmiar na tej osi jest ignorowany. Liczy się okno aplikacji, które może zaczynać się pod paskiem stanu. Obszary są przycinane do jego granic. Jednostka dp uwzględnia gęstość ekranu, dlatego piksele sprawdzają się przy znanej wielkości.
 
-Jeśli pasuje reguła całego ekranu, obejmuje również poszczególne obszary. W innych przypadkach pasujące obszary się sumują. SandFly czyta do 64 reguł i pomija nieznane elementy. Puste `<direct-touch />` pozostawia obsługę SandFly aż do żądania aplikacji.
+Jeśli pasuje reguła całego ekranu, obejmuje również poszczególne obszary. W innych przypadkach pasujące obszary się sumują. Karsa czyta do 64 reguł i pomija nieznane elementy. Puste `<direct-touch />` pozostawia obsługę Karsa aż do żądania aplikacji.
 
-SandFly ustala bieżącą aktywność w chwili jej otwarcia. Jeśli jedna z aktywności aplikacji była już otwarta podczas uruchamiania SandFly, reguły wskazujące nazwę aktywności zaczną obowiązywać od chwili otwarcia następnej aktywności. Po aktualizacji aplikacji SandFly ponownie wczyta deklarację.
+Karsa ustala bieżącą aktywność w chwili jej otwarcia. Jeśli jedna z aktywności aplikacji była już otwarta podczas uruchamiania Karsa, reguły wskazujące nazwę aktywności zaczną obowiązywać od chwili otwarcia następnej aktywności. Po aktualizacji aplikacji Karsa ponownie wczyta deklarację.
 
 ## Żądania w trakcie działania {#asking-while-your-app-runs}
 
 Dodaj uprawnienie do manifestu:
 
 ```xml
-<uses-permission android:name="io.github.aaron_gh.sandfly.permission.DIRECT_TOUCH" />
+<uses-permission android:name="io.github.starkrush123.karsa.permission.DIRECT_TOUCH" />
 ```
 
 Od Androida 11 dodaj widoczność pakietu:
 
 ```xml
 <queries>
-    <package android:name="io.github.aaron_gh.sandfly" />
+    <package android:name="io.github.starkrush123.karsa" />
 </queries>
 ```
 
-Skopiuj `talkback/src/main/aidl/io/github/aaron_gh/sandfly/directtouch/IDirectTouch.aidl` i zachowaj pakiet `io.github.aaron_gh.sandfly.directtouch`. Połącz się z usługą:
+Skopiuj `talkback/src/main/aidl/io/github/starkrush123/karsa/directtouch/IDirectTouch.aidl` i zachowaj pakiet `io.github.starkrush123.karsa.directtouch`. Połącz się z usługą:
 
 ```kotlin
 val intent =
-  Intent("io.github.aaron_gh.sandfly.action.DIRECT_TOUCH").setPackage("io.github.aaron_gh.sandfly")
+  Intent("io.github.starkrush123.karsa.action.DIRECT_TOUCH").setPackage("io.github.starkrush123.karsa")
 context.bindService(intent, connection, Context.BIND_AUTO_CREATE)
 ```
 
-Każde wywołanie przyjmuje obiekt `Binder` klienta. Utwórz go raz i zachowaj przez czas życia procesu. Po jego zakończeniu SandFly usuwa żądanie i stan klienta.
+Każde wywołanie przyjmuje obiekt `Binder` klienta. Utwórz go raz i zachowaj przez czas życia procesu. Po jego zakończeniu Karsa usuwa żądanie i stan klienta.
 
 ```kotlin
 val client = Binder()
@@ -145,30 +145,30 @@ directTouch.setState(client, null)
 | `reset(client)` | Usuwa żądanie i przywraca deklarację manifestu. |
 | `setState(client, state)` | Ustawia stan do dopasowania reguł. `null` go usuwa. |
 
-Każde żądanie zastępuje poprzednie. Wywołania są jednokierunkowe i wracają od razu. Żądanie obowiązuje, tylko gdy aplikacja jest na pierwszym planie. Jeśli wyślesz je z tła, zacznie działać po przejściu aplikacji na pierwszy plan. Obszary są przycinane do okna aplikacji. Po zmianie układu wyślij ponownie prostokąty podane w pikselach ekranu. Możesz też użyć identyfikatorów widoków. SandFly przy zmianach zawartości ponownie ustali ich położenie.
+Każde żądanie zastępuje poprzednie. Wywołania są jednokierunkowe i wracają od razu. Żądanie obowiązuje, tylko gdy aplikacja jest na pierwszym planie. Jeśli wyślesz je z tła, zacznie działać po przejściu aplikacji na pierwszy plan. Obszary są przycinane do okna aplikacji. Po zmianie układu wyślij ponownie prostokąty podane w pikselach ekranu. Możesz też użyć identyfikatorów widoków. Karsa przy zmianach zawartości ponownie ustali ich położenie.
 
-Po ponownym uruchomieniu SandFly połączenie zgłasza `onServiceDisconnected`, a potem `onServiceConnected`. Wyślij żądanie i stan ponownie w `onServiceConnected`.
+Po ponownym uruchomieniu Karsa połączenie zgłasza `onServiceDisconnected`, a potem `onServiceConnected`. Wyślij żądanie i stan ponownie w `onServiceConnected`.
 
 ## Klawiatury w nakładce ułatwień dostępu {#keyboards-in-an-accessibility-overlay}
 
-Klawiatura z własną usługą ułatwień dostępu, która rysuje klawisze w nakładce ułatwień dostępu, sama ustawia dla tej nakładki obszar przepuszczania dotyku z pominięciem czytania dotykiem. Android przechowuje jeden taki obszar dla wszystkich usług ułatwień dostępu, więc każdy obszar ustawiony przez SandFly zastępowałby obszar klawiatury. Gdy taka klawiatura jest klawiaturą domyślną, jej usługa ułatwień dostępu jest włączona, a nakładka widoczna na ekranie, SandFly dodaje granice nakładki do każdego ustawianego obszaru przepuszczania, na przykład dla dotyku bezpośredniego lub paska nawigacji. Funkcja SandFly, która na chwilę przejmuje cały obszar przepuszczania, na przykład menu kołowe, nadal dostaje go w całości, a zablokowanie dotyku nadal go czyści.
+Klawiatura z własną usługą ułatwień dostępu, która rysuje klawisze w nakładce ułatwień dostępu, sama ustawia dla tej nakładki obszar przepuszczania dotyku z pominięciem czytania dotykiem. Android przechowuje jeden taki obszar dla wszystkich usług ułatwień dostępu, więc każdy obszar ustawiony przez Karsa zastępowałby obszar klawiatury. Gdy taka klawiatura jest klawiaturą domyślną, jej usługa ułatwień dostępu jest włączona, a nakładka widoczna na ekranie, Karsa dodaje granice nakładki do każdego ustawianego obszaru przepuszczania, na przykład dla dotyku bezpośredniego lub paska nawigacji. Funkcja Karsa, która na chwilę przejmuje cały obszar przepuszczania, na przykład menu kołowe, nadal dostaje go w całości, a zablokowanie dotyku nadal go czyści.
 
-Aby sprawdzić, czy zainstalowany SandFly tak działa, odczytaj metadane `io.github.aaron_gh.sandfly.keeps_keyboard_region` jego usługi dotyku bezpośredniego. Nie wymaga to uprawnień, tylko opisanego wyżej elementu `<queries>`:
+Aby sprawdzić, czy zainstalowany Karsa tak działa, odczytaj metadane `io.github.starkrush123.karsa.keeps_keyboard_region` jego usługi dotyku bezpośredniego. Nie wymaga to uprawnień, tylko opisanego wyżej elementu `<queries>`:
 
 ```kotlin
 val keepsKeyboardRegion =
   context.packageManager
     .queryIntentServices(
-      Intent("io.github.aaron_gh.sandfly.action.DIRECT_TOUCH").setPackage("io.github.aaron_gh.sandfly"),
+      Intent("io.github.starkrush123.karsa.action.DIRECT_TOUCH").setPackage("io.github.starkrush123.karsa"),
       PackageManager.GET_META_DATA,
     )
     .firstOrNull()
     ?.serviceInfo
     ?.metaData
-    ?.getBoolean("io.github.aaron_gh.sandfly.keeps_keyboard_region") == true
+    ?.getBoolean("io.github.starkrush123.karsa.keeps_keyboard_region") == true
 ```
 
-SandFly 0.7.0 i starsze nie mają tych metadanych i mogą zastąpić obszar klawiatury.
+Karsa 0.7.0 i starsze nie mają tych metadanych i mogą zastąpić obszar klawiatury.
 
 ## Przestarzałe nazwy {#deprecated-names}
 
@@ -176,18 +176,18 @@ Te nazwy są przestarzałe:
 
 | Przestarzała nazwa | Nowa nazwa |
 | --- | --- |
-| `fyi.quin.backtalk.direct_touch` | `io.github.aaron_gh.sandfly.direct_touch` |
-| `fyi.quin.backtalk.action.DIRECT_TOUCH` | `io.github.aaron_gh.sandfly.action.DIRECT_TOUCH` |
-| `fyi.quin.backtalk.directtouch.IDirectTouch` | `io.github.aaron_gh.sandfly.directtouch.IDirectTouch` |
+| `fyi.quin.backtalk.direct_touch` | `io.github.starkrush123.karsa.direct_touch` |
+| `fyi.quin.backtalk.action.DIRECT_TOUCH` | `io.github.starkrush123.karsa.action.DIRECT_TOUCH` |
+| `fyi.quin.backtalk.directtouch.IDirectTouch` | `io.github.starkrush123.karsa.directtouch.IDirectTouch` |
 
-Przestarzała akcja łączy się z przestarzałym interfejsem, więc zmień obie nazwy jednocześnie. Gdy manifest zawiera oba klucze metadanych, SandFly odczytuje nowy.
+Przestarzała akcja łączy się z przestarzałym interfejsem, więc zmień obie nazwy jednocześnie. Gdy manifest zawiera oba klucze metadanych, Karsa odczytuje nowy.
 
-SandFly 0.8.0 i nowsze nadal przyjmują te nazwy od aplikacji, które z nich korzystają. Gdy aplikacja użyje jednej z nich po raz pierwszy od uruchomienia SandFly, SandFly zapisuje w logu ostrzeżenie z tagiem `SandFlyApi`. Aby wyświetlić ostrzeżenia:
+Karsa 0.8.0 i nowsze nadal przyjmują te nazwy od aplikacji, które z nich korzystają. Gdy aplikacja użyje jednej z nich po raz pierwszy od uruchomienia Karsa, Karsa zapisuje w logu ostrzeżenie z tagiem `KarsaApi`. Aby wyświetlić ostrzeżenia:
 
 ```sh
-adb logcat -s SandFlyApi
+adb logcat -s KarsaApi
 ```
 
-Gdy aplikacja jest kompilacją z możliwością debugowania, SandFly wyświetla też powiadomienie z listą użytych przez nią przestarzałych nazw.
+Gdy aplikacja jest kompilacją z możliwością debugowania, Karsa wyświetla też powiadomienie z listą użytych przez nią przestarzałych nazw.
 
-Przestarzałe nazwy zostaną usunięte w jednej z kolejnych wersji. SandFly 0.7.0 i starsze przyjmują tylko przestarzałe nazwy. Aby obsługiwać także te wersje, połącz się z usługą najpierw przez nową akcję, a gdy `bindService` zwróci false, przez przestarzałą.
+Przestarzałe nazwy zostaną usunięte w jednej z kolejnych wersji. Karsa 0.7.0 i starsze przyjmują tylko przestarzałe nazwy. Aby obsługiwać także te wersje, połącz się z usługą najpierw przez nową akcję, a gdy `bindService` zwróci false, przez przestarzałą.

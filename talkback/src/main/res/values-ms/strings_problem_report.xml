@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">Langkah untuk menghasilkan semula</string>
     <string name="title_pref_problem_report_email">E-mel untuk balasan</string>
     <string name="title_pref_problem_report_device">Sertakan maklumat peranti</string>
-    <string name="title_pref_problem_report_log">Sertakan log SandFly</string>
+    <string name="title_pref_problem_report_log">Sertakan log Karsa</string>
     <string name="summary_pref_problem_report_log">Mungkin mengandungi teks daripada skrin</string>
     <string name="title_pref_problem_report_send">Hantar</string>
     <string name="summary_pref_problem_report_sending">Menghantar</string>

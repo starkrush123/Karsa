@@ -46,8 +46,8 @@ import java.text.DateFormat
 import java.util.Date
 
 /**
- * Records the steps of a macro as the user does them: presses on items, by touch or with SandFly,
- * scrolls, text typed, apps opened from the launcher and some SandFly commands, such as Back.
+ * Records the steps of a macro as the user does them: presses on items, by touch or with Karsa,
+ * scrolls, text typed, apps opened from the launcher and some Karsa commands, such as Back.
  * [MacroRecording] makes the steps, with the repeats and conditions they imply. A notification is
  * shown while recording; opening it, or running Stop macro, opens the macro, which ends the
  * recording and offers the steps.
@@ -84,8 +84,8 @@ object MacroRecorder {
     var frontPkg: String? = null
     var lastPressNode: AccessibilityNodeInfoCompat? = null
     var lastPressTime = Long.MIN_VALUE / 2
-    var lastSandFlyTime = Long.MIN_VALUE / 2
-    var lastSandFlyScroll = Long.MIN_VALUE / 2
+    var lastKarsaTime = Long.MIN_VALUE / 2
+    var lastKarsaScroll = Long.MIN_VALUE / 2
     /** When the last action other than a scroll was recorded. */
     var lastActionTime = Long.MIN_VALUE / 2
     var touching = false
@@ -97,7 +97,7 @@ object MacroRecorder {
     var scrollIndex = -1
     var scrollY = -1
     var typeNode: AccessibilityNodeInfo? = null
-    /** The item SandFly is about to press, and what finds it on the screen before the press. */
+    /** The item Karsa is about to press, and what finds it on the screen before the press. */
     var aboutToPress: Pair<AccessibilityNodeInfoCompat, Pair<String, Macros.Field?>?>? = null
     var skippedPasswords = false
     /** Presses whose aftermath is still to be checked, by index, with the switch they pressed. */
@@ -193,7 +193,7 @@ object MacroRecorder {
     return true
   }
 
-  /** Records the SandFly command [value] when it is one a macro step repeats. */
+  /** Records the Karsa command [value] when it is one a macro step repeats. */
   @JvmStatic
   fun onCommand(context: Context, value: String) {
     val current = session ?: return
@@ -224,7 +224,7 @@ object MacroRecorder {
       AccessibilityEvent.TYPE_VIEW_CLICKED, AccessibilityEvent.TYPE_VIEW_LONG_CLICKED -> {
         val source = event.source ?: return
         val long = event.eventType == AccessibilityEvent.TYPE_VIEW_LONG_CLICKED
-        onPress(current, AccessibilityNodeInfoCompat.wrap(source), long, fromSandFly = false, eventChecked = event.isChecked)
+        onPress(current, AccessibilityNodeInfoCompat.wrap(source), long, fromKarsa = false, eventChecked = event.isChecked)
       }
       AccessibilityEvent.TYPE_VIEW_SCROLLED -> onScrollEvent(current, event)
       AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED -> onText(current, event)
@@ -249,7 +249,7 @@ object MacroRecorder {
     }
   }
 
-  /** Starts with the app [pkg] in front: the app shown when SandFly's settings go to the back. */
+  /** Starts with the app [pkg] in front: the app shown when Karsa's settings go to the back. */
   private fun begin(current: Session, pkg: String) {
     current.started = true
     current.startPkg = pkg.takeIf { it != current.homePkg }
@@ -257,7 +257,7 @@ object MacroRecorder {
   }
 
   /**
-   * Works out what finds the item SandFly is about to press while the screen is as it was: once
+   * Works out what finds the item Karsa is about to press while the screen is as it was: once
    * pressed, the app can be changing it, as Settings does when a switch turns.
    */
   private fun beforeAction(node: AccessibilityNodeInfoCompat, action: Int) {
@@ -270,9 +270,9 @@ object MacroRecorder {
   private fun onAction(node: AccessibilityNodeInfoCompat, action: Int) {
     val current = session ?: return
     when (action) {
-      AccessibilityNodeInfo.ACTION_CLICK -> onPress(current, node, long = false, fromSandFly = true, eventChecked = null)
-      AccessibilityNodeInfo.ACTION_LONG_CLICK -> onPress(current, node, long = true, fromSandFly = true, eventChecked = null)
-      else -> scrollDirection(action)?.let { forward -> onScroll(current, node.unwrap(), forward, fromSandFly = true) }
+      AccessibilityNodeInfo.ACTION_CLICK -> onPress(current, node, long = false, fromKarsa = true, eventChecked = null)
+      AccessibilityNodeInfo.ACTION_LONG_CLICK -> onPress(current, node, long = true, fromKarsa = true, eventChecked = null)
+      else -> scrollDirection(action)?.let { forward -> onScroll(current, node.unwrap(), forward, fromKarsa = true) }
     }
   }
 
@@ -301,18 +301,18 @@ object MacroRecorder {
     current: Session,
     node: AccessibilityNodeInfoCompat,
     long: Boolean,
-    fromSandFly: Boolean,
+    fromKarsa: Boolean,
     eventChecked: Boolean?,
   ) {
     val now = SystemClock.uptimeMillis()
-    // The app reports a press SandFly made too, on the same item or one around it.
-    if (!fromSandFly && now - current.lastSandFlyTime < SAME_PRESS_MS) return
+    // The app reports a press Karsa made too, on the same item or one around it.
+    if (!fromKarsa && now - current.lastKarsaTime < SAME_PRESS_MS) return
     if (node == current.lastPressNode && now - current.lastPressTime < SAME_PRESS_MS) return
-    if (fromSandFly) current.lastSandFlyTime = now
+    if (fromKarsa) current.lastKarsaTime = now
     if (isIgnored(current, node.packageName, node.unwrap())) return
     val pkg = node.packageName.toString()
     if (!current.started) begin(current, pkg)
-    val checked = current.aboutToPress?.takeIf { fromSandFly && it.first == node }
+    val checked = current.aboutToPress?.takeIf { fromKarsa && it.first == node }
     current.aboutToPress = null
     val label = (if (checked != null) checked.second else TalkBackService.getInstance()?.let { labelFinding(it, node) }) ?: labelOf(node)
     val bounds = Rect().also { node.getBoundsInScreen(it) }
@@ -323,7 +323,7 @@ object MacroRecorder {
     val checkedBefore =
       when {
         checkable == null || long -> null
-        checkable == node && !fromSandFly -> eventChecked?.let { !it } ?: !node.isChecked
+        checkable == node && !fromKarsa -> eventChecked?.let { !it } ?: !node.isChecked
         else -> checkable.isChecked
       }
     val last = current.actions.lastOrNull()
@@ -338,9 +338,9 @@ object MacroRecorder {
         field = label?.second,
         regex = label != null,
         long = long,
-        // A long press by touch, or SandFly's double-tap and hold, which passes a held touch to
+        // A long press by touch, or Karsa's double-tap and hold, which passes a held touch to
         // the app, is kept as a held touch: some apps act only on that.
-        held = long && !fromSandFly,
+        held = long && !fromKarsa,
         x = bounds.centerX(),
         y = bounds.centerY(),
         inScrolled = inScrolled,
@@ -361,7 +361,7 @@ object MacroRecorder {
     // Only scrolls the user made, by touch or by moving through a list, not the app's own.
     val byTouch = current.touching || now - current.touchEnd < SCROLL_AFTER_TOUCH_MS
     if (!byTouch || current.touchStart < current.lastActionTime) return
-    if (now - current.lastSandFlyScroll < SAME_SCROLL_MS) return
+    if (now - current.lastKarsaScroll < SAME_SCROLL_MS) return
     var delta =
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) event.scrollDeltaY.takeIf { it != 0 } ?: event.scrollDeltaX else 0
     val sameList = source == current.scrollNode
@@ -373,18 +373,18 @@ object MacroRecorder {
       current.scrollNode = source
       return
     }
-    onScroll(current, source, delta > 0, fromSandFly = false)
+    onScroll(current, source, delta > 0, fromKarsa = false)
   }
 
-  private fun onScroll(current: Session, node: AccessibilityNodeInfo, forward: Boolean, fromSandFly: Boolean) {
+  private fun onScroll(current: Session, node: AccessibilityNodeInfo, forward: Boolean, fromKarsa: Boolean) {
     if (isIgnored(current, node.packageName, node)) return
     if (!current.started) begin(current, node.packageName.toString())
     val now = SystemClock.uptimeMillis()
-    if (fromSandFly) current.lastSandFlyScroll = now
+    if (fromKarsa) current.lastKarsaScroll = now
     val last = current.actions.lastOrNull()
     if (last is MacroRecording.Scroll && node == current.scrollNode && last.forward == forward) {
-      // One more scroll: each SandFly scroll, or each touch, as a fling sends many events.
-      if (fromSandFly || current.touchCount != current.scrollTouch) {
+      // One more scroll: each Karsa scroll, or each touch, as a fling sends many events.
+      if (fromKarsa || current.touchCount != current.scrollTouch) {
         current.actions[current.actions.size - 1] = last.copy(count = last.count + 1)
       }
       current.scrollTouch = current.touchCount

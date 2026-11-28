@@ -31,7 +31,7 @@ import java.text.Normalizer
 /**
  * The modifier of fast search, which in browse mode, pressed with a letter or digit, focuses the
  * next item whose text starts with it, and with Shift too, the previous one. Any modifier except
- * Shift and the keymap's SandFly key.
+ * Shift and the keymap's Karsa key.
  */
 enum class FastSearchKey(
   /** The saved value. */
@@ -122,9 +122,9 @@ enum class FastSearchKey(
     intArrayOf(KeyEvent.KEYCODE_FUNCTION),
   );
 
-  /** Whether this key is, or is part of, [sandFlyKey], so that it can't be fast search's. */
-  fun isPartOf(sandFlyKey: SandFlyKey?): Boolean =
-    sandFlyKey != null && keyCodes.any { sandFlyKey.hasKey(it) }
+  /** Whether this key is, or is part of, [karsaKey], so that it can't be fast search's. */
+  fun isPartOf(karsaKey: KarsaKey?): Boolean =
+    karsaKey != null && keyCodes.any { karsaKey.hasKey(it) }
 
   /**
    * Whether [metaState] has this key down, and no modifier other than Shift and the other key of
@@ -146,23 +146,23 @@ enum class FastSearchKey(
     /** The value saved while fast search is off. */
     const val OFF = "off"
 
-    /** The keys that can be fast search's where [sandFlyKey] is the SandFly key. */
+    /** The keys that can be fast search's where [karsaKey] is the Karsa key. */
     @JvmStatic
-    fun available(sandFlyKey: SandFlyKey?): List<FastSearchKey> =
-      entries.filter { !it.isPartOf(sandFlyKey) }
+    fun available(karsaKey: KarsaKey?): List<FastSearchKey> =
+      entries.filter { !it.isPartOf(karsaKey) }
 
-    /** The key saved as [value], or null for none or one that is part of [sandFlyKey]. */
+    /** The key saved as [value], or null for none or one that is part of [karsaKey]. */
     @JvmStatic
-    fun of(value: String?, sandFlyKey: SandFlyKey?): FastSearchKey? =
-      entries.firstOrNull { it.value == value }?.takeUnless { it.isPartOf(sandFlyKey) }
+    fun of(value: String?, karsaKey: KarsaKey?): FastSearchKey? =
+      entries.firstOrNull { it.value == value }?.takeUnless { it.isPartOf(karsaKey) }
 
     /** The fast search key chosen, or null while fast search is off or can't use the key chosen. */
     @JvmStatic
-    fun chosen(context: Context, sandFlyKey: SandFlyKey?): FastSearchKey? =
+    fun chosen(context: Context, karsaKey: KarsaKey?): FastSearchKey? =
       of(
         SharedPreferencesUtils.getSharedPreferences(context)
           .getString(context.getString(R.string.pref_fast_search_key), OFF),
-        sandFlyKey,
+        karsaKey,
       )
 
     /** Whether fast search wraps around from the last item to the first, and back. */
@@ -201,10 +201,10 @@ class FastSearch(
 
   /**
    * Takes [event] when it is a letter or digit pressed with the fast search key while [canSearch]
-   * says fast search works now, or a repeat or release of such a key. [sandFlyKey] is the keymap's
-   * SandFly key, which can't be fast search's.
+   * says fast search works now, or a repeat or release of such a key. [karsaKey] is the keymap's
+   * Karsa key, which can't be fast search's.
    */
-  fun onKeyEvent(event: KeyEvent, sandFlyKey: SandFlyKey?, canSearch: () -> Boolean): Boolean {
+  fun onKeyEvent(event: KeyEvent, karsaKey: KarsaKey?, canSearch: () -> Boolean): Boolean {
     val keyCode = event.keyCode
     return when (event.action) {
       KeyEvent.ACTION_UP -> keysTaken.remove(keyCode)
@@ -212,7 +212,7 @@ class FastSearch(
         if (event.repeatCount > 0) return keyCode in keysTaken
         keysTaken.remove(keyCode)
         if (KeyEvent.isModifierKey(keyCode)) return false
-        val key = FastSearchKey.chosen(context, sandFlyKey) ?: return false
+        val key = FastSearchKey.chosen(context, karsaKey) ?: return false
         if (!key.isDownAlone(event.metaState)) return false
         val codePoint = typedCodePoint(event) ?: return false
         if (!canSearch()) return false
@@ -227,7 +227,7 @@ class FastSearch(
     }
   }
 
-  /** Forgets the keys taken, such as when SandFly stops. */
+  /** Forgets the keys taken, such as when Karsa stops. */
   fun clear() {
     keysTaken.clear()
   }
@@ -267,7 +267,7 @@ class FastSearch(
 
     /**
      * The text an item is read with first: its own text, description or label, or else that of the
-     * first item inside it that SandFly focus doesn't go to, which the item is read with.
+     * first item inside it that Karsa focus doesn't go to, which the item is read with.
      */
     @JvmStatic
     fun itemText(
@@ -298,7 +298,7 @@ class FastSearch(
       return inside(node, 1)
     }
 
-    /** Accepts the visible items SandFly focus goes to whose text starts with [codePoint]. */
+    /** Accepts the visible items Karsa focus goes to whose text starts with [codePoint]. */
     @JvmStatic
     fun itemFilter(
       codePoint: Int,

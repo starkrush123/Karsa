@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Rishiko fundin e rreshtit</string>
     <string name="keycombo_menu_review_click">Kryej klikimin te kursori i rishikimit</string>
     <string name="keycombo_menu_review_long_click">Kryej një klikim të gjatë te kursori i rishikimit</string>
-    <string name="keycombo_menu_review_move_to_focus">Zhvendos kursorin e rishikimit te fokusi i SandFly</string>
-    <string name="keycombo_menu_focus_review_cursor">Zhvendos fokusin e SandFly te kursori i rishikimit</string>
+    <string name="keycombo_menu_review_move_to_focus">Zhvendos kursorin e rishikimit te fokusi i Karsa</string>
+    <string name="keycombo_menu_focus_review_cursor">Zhvendos fokusin e Karsa te kursori i rishikimit</string>
     <string name="keycombo_menu_review_cursor_on">Aktivizo kursorin e rishikimit</string>
     <string name="keycombo_menu_review_cursor_off">Çaktivizo kursorin e rishikimit</string>
     <string name="keycombo_menu_recognize_screen_text">Njih tekstin në ekran</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">Nuk ka objekt tjetër</string>
     <string name="object_navigation_no_previous">Nuk ka objekt të mëparshëm</string>
     <string name="no_focusable_item">Nuk ka artikull që mund të fokusohet</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">Kaloji këtij aplikacioni tastet pa tastin e SandFly</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Kaloji këtij aplikacioni tastet pa tastin e Karsa</string>
     <string name="pass_keys_to_app_on">Tastet kalojnë te %1$s</string>
     <string name="pass_keys_to_app_off">Tastet nuk kalojnë te %1$s</string>
     <plurals name="object_navigation_group">
         <item quantity="one">Grup, %d artikull</item>
         <item quantity="other">Grup, %d artikuj</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">Aktivizo ose çaktivizo hyrjen e tastierës në SandFly</string>
-    <string name="keyboard_input_off">Hyrja e tastierës në SandFly joaktive</string>
-    <string name="keyboard_input_on">Hyrja e tastierës në SandFly aktive</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Aktivizo ose çaktivizo hyrjen e tastierës në Karsa</string>
+    <string name="keyboard_input_off">Hyrja e tastierës në Karsa joaktive</string>
+    <string name="keyboard_input_on">Hyrja e tastierës në Karsa aktive</string>
 </resources>

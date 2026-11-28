@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> टॅप करा. बोटे एकत्र ठेवा आणि एकत्र उचला, पटकन, न सरकवता.</string>
     <string name="gesture_trainer_how_taps_quick">टॅप जलद आणि एकाच जागी करा: पुढचा टॅप मागच्या टॅपनंतर <xliff:g id="gap">%1$d</xliff:g> ms च्या आत आला पाहिजे.</string>
     <string name="gesture_trainer_how_hold"><xliff:g id="fingers">%1$s</xliff:g> स्क्रीनला एकत्र स्पर्श करा आणि न सरकवता किमान <xliff:g id="hold">%2$d</xliff:g> ms बोटे स्थिर ठेवा.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">इतर कोणतीही कमांड नियुक्त नसल्यास हे जेश्चर SandFly बंद करते. प्रशिक्षकात ते काहीही चालवत नाही.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">इतर कोणतीही कमांड नियुक्त नसल्यास हे जेश्चर Karsa बंद करते. प्रशिक्षकात ते काहीही चालवत नाही.</string>
     <string name="gesture_trainer_how_taps_hold"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> टॅप करा, आणि शेवटच्या टॅपवर बोटे स्क्रीनवर किमान <xliff:g id="hold">%3$d</xliff:g> ms स्थिर ठेवा.</string>
     <string name="gesture_trainer_how_three_finger_hand">अंगठा, तर्जनी आणि मधले बोट वापरा.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">तर्जनी आणि मधले बोट एकमेकांशेजारी ठेवा, आणि अंगठा व अनामिका दोन्ही बाजूंना काही सेंटिमीटर दूर ठेवा. नंतर चारही बोटांची टोके एका बिंदूवर एकत्र आणा.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">हलवणे हलके आहे. <xliff:g id="setting">%1$s</xliff:g> वाढवल्यास हलके हलवणे ओळखले जाते, आणि फोन सोबत नेणेही हलवणे म्हणून ओळखले जाऊ शकते.</string>
     <string name="gesture_trainer_advice_two_stroke_time">दुसरा स्वाइप उशिरा सुरू होतो. <xliff:g id="setting">%1$s</xliff:g> वाढवल्यास दुसरा स्वाइप उशिरा सुरू करता येतो, आणि एकच स्वाइप चालण्यापूर्वी जास्त वेळ थांबतो.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> सुरू आहे.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> बंद आहे: दोन बोटांचे स्वाइप ॲप स्क्रोल करतात, आणि घासणेही बहुतेक वेळा स्क्रोल करते. सेटिंग सुरू असल्यास, दोन बोटांचे स्वाइप स्क्रोल करण्याऐवजी SandFly कमांड चालवतात.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> बंद आहे: दोन बोटांचे स्वाइप ॲप स्क्रोल करतात, आणि घासणेही बहुतेक वेळा स्क्रोल करते. सेटिंग सुरू असल्यास, दोन बोटांचे स्वाइप स्क्रोल करण्याऐवजी Karsa कमांड चालवतात.</string>
     <string name="gesture_trainer_measure_first_stroke">पहिला स्वाइप <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">दुसरा स्वाइप <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">संपूर्ण जेश्चर <xliff:g id="ms">%1$d</xliff:g> ms</string>

@@ -53,7 +53,7 @@ internal sealed interface TutorialInput {
   data object WindowFocusReturned : TutorialInput
 }
 
-/** What a step check can ask about SandFly's state. */
+/** What a step check can ask about Karsa's state. */
 internal interface StepContext {
   /**
    * Whether [action] is the command in [key]: a command value such as R.string.shortcut_value_next,
@@ -193,7 +193,7 @@ internal object TutorialLessons {
     if (
       input is TutorialInput.TextChanged &&
         input.target == Targets.NAME &&
-        input.text.trim().equals(expected(c.string(R.string.sandfly_tutorial_typing_word)), true)
+        input.text.trim().equals(expected(c.string(R.string.karsa_tutorial_typing_word)), true)
     )
       ""
     else null
@@ -224,14 +224,14 @@ internal object TutorialLessons {
     listOf(
       TutorialLesson(
         id = "welcome",
-        chapter = R.string.sandfly_tutorial_chapter_basics,
-        title = R.string.sandfly_tutorial_welcome_title,
-        intro = R.string.sandfly_tutorial_welcome_intro,
+        chapter = R.string.karsa_tutorial_chapter_basics,
+        title = R.string.karsa_tutorial_welcome_title,
+        intro = R.string.karsa_tutorial_welcome_intro,
         practice = Practice.NONE,
         steps =
           listOf(
             TutorialStep(
-              R.string.sandfly_tutorial_welcome_start,
+              R.string.karsa_tutorial_welcome_start,
               actions = listOf(R.string.shortcut_value_action_setting_activate_current_action),
             ) { input, c ->
               command(R.string.shortcut_value_action_setting_activate_current_action)(input, c)
@@ -241,13 +241,13 @@ internal object TutorialLessons {
       ),
       TutorialLesson(
         id = "explore",
-        chapter = R.string.sandfly_tutorial_chapter_basics,
-        title = R.string.sandfly_tutorial_explore_title,
-        intro = R.string.sandfly_tutorial_explore_intro,
+        chapter = R.string.karsa_tutorial_chapter_basics,
+        title = R.string.karsa_tutorial_explore_title,
+        intro = R.string.karsa_tutorial_explore_intro,
         practice = Practice.TILES,
         steps =
           listOf(
-            TutorialStep(R.string.sandfly_tutorial_explore_find, count = 4, distinct = true) {
+            TutorialStep(R.string.karsa_tutorial_explore_find, count = 4, distinct = true) {
               input,
               c ->
               // Found by touch, not by swiping.
@@ -261,7 +261,7 @@ internal object TutorialLessons {
               else null
             },
             TutorialStep(
-              R.string.sandfly_tutorial_explore_activate,
+              R.string.karsa_tutorial_explore_activate,
               actions = listOf(R.string.shortcut_value_action_setting_activate_current_action),
               check = clicked(Targets.STAR),
             ),
@@ -269,43 +269,43 @@ internal object TutorialLessons {
       ),
       TutorialLesson(
         id = "move",
-        chapter = R.string.sandfly_tutorial_chapter_basics,
-        title = R.string.sandfly_tutorial_move_title,
-        intro = R.string.sandfly_tutorial_move_intro,
+        chapter = R.string.karsa_tutorial_chapter_basics,
+        title = R.string.karsa_tutorial_move_title,
+        intro = R.string.karsa_tutorial_move_intro,
         practice = Practice.SHOPPING_LIST,
         steps =
           listOf(
             TutorialStep(
-              R.string.sandfly_tutorial_move_next,
+              R.string.karsa_tutorial_move_next,
               actions = listOf(R.string.shortcut_value_next),
-              names = listOf(R.string.sandfly_tutorial_item_eggs),
+              names = listOf(R.string.karsa_tutorial_item_eggs),
               check = focusedBy(Targets.EGGS, R.string.shortcut_value_next),
             ),
             TutorialStep(
-              R.string.sandfly_tutorial_move_previous,
+              R.string.karsa_tutorial_move_previous,
               actions = listOf(R.string.shortcut_value_previous),
-              names = listOf(R.string.sandfly_tutorial_item_bread),
+              names = listOf(R.string.karsa_tutorial_item_bread),
               check = focusedBy(Targets.BREAD, R.string.shortcut_value_previous),
             ),
           ),
       ),
       TutorialLesson(
         id = "activate",
-        chapter = R.string.sandfly_tutorial_chapter_basics,
-        title = R.string.sandfly_tutorial_activate_title,
-        intro = R.string.sandfly_tutorial_activate_intro,
+        chapter = R.string.karsa_tutorial_chapter_basics,
+        title = R.string.karsa_tutorial_activate_title,
+        intro = R.string.karsa_tutorial_activate_intro,
         practice = Practice.CONTROLS,
         steps =
           listOf(
             TutorialStep(
-              R.string.sandfly_tutorial_activate_button,
+              R.string.karsa_tutorial_activate_button,
               actions = listOf(R.string.shortcut_value_action_setting_activate_current_action),
-              names = listOf(R.string.sandfly_tutorial_bell),
+              names = listOf(R.string.karsa_tutorial_bell),
               check = clicked(Targets.BELL),
             ),
             TutorialStep(
-              R.string.sandfly_tutorial_activate_check_box,
-              names = listOf(R.string.sandfly_tutorial_extra_cheese),
+              R.string.karsa_tutorial_activate_check_box,
+              names = listOf(R.string.karsa_tutorial_extra_cheese),
             ) { input, _ ->
               if (
                 input is TutorialInput.Checked &&
@@ -316,9 +316,9 @@ internal object TutorialLessons {
               else null
             },
             TutorialStep(
-              R.string.sandfly_tutorial_activate_hold,
+              R.string.karsa_tutorial_activate_hold,
               actions = listOf(R.string.shortcut_value_perform_long_click_action),
-              names = listOf(R.string.sandfly_tutorial_details),
+              names = listOf(R.string.karsa_tutorial_details),
             ) { input, _ ->
               if (input is TutorialInput.LongClicked && input.target == Targets.DETAILS) "" else null
             },
@@ -326,20 +326,20 @@ internal object TutorialLessons {
       ),
       TutorialLesson(
         id = "pause",
-        chapter = R.string.sandfly_tutorial_chapter_basics,
-        title = R.string.sandfly_tutorial_pause_title,
-        intro = R.string.sandfly_tutorial_pause_intro,
+        chapter = R.string.karsa_tutorial_chapter_basics,
+        title = R.string.karsa_tutorial_pause_title,
+        intro = R.string.karsa_tutorial_pause_intro,
         practice = Practice.STORY,
         steps =
           listOf(
             TutorialStep(
-              R.string.sandfly_tutorial_pause_pause,
+              R.string.karsa_tutorial_pause_pause,
               actions = listOf(R.string.shortcut_value_pause_or_resume_feedback),
               silent = true,
               check = command(R.string.shortcut_value_pause_or_resume_feedback),
             ),
             TutorialStep(
-              R.string.sandfly_tutorial_pause_resume,
+              R.string.karsa_tutorial_pause_resume,
               actions = listOf(R.string.shortcut_value_pause_or_resume_feedback),
               check = command(R.string.shortcut_value_pause_or_resume_feedback),
             ),
@@ -347,24 +347,24 @@ internal object TutorialLessons {
       ),
       TutorialLesson(
         id = "reading_controls",
-        chapter = R.string.sandfly_tutorial_chapter_reading,
-        title = R.string.sandfly_tutorial_reading_controls_title,
-        intro = R.string.sandfly_tutorial_reading_controls_intro,
+        chapter = R.string.karsa_tutorial_chapter_reading,
+        title = R.string.karsa_tutorial_reading_controls_title,
+        intro = R.string.karsa_tutorial_reading_controls_intro,
         practice = Practice.SENTENCE,
         steps =
           listOf(
             TutorialStep(
-              R.string.sandfly_tutorial_reading_controls_move,
+              R.string.karsa_tutorial_reading_controls_move,
               check = focused(Targets.SENTENCE),
             ),
             TutorialStep(
-              R.string.sandfly_tutorial_choose_reading_control,
+              R.string.karsa_tutorial_choose_reading_control,
               actions = readingControlActions,
               names = listOf(R.string.granularity_word),
               check = readingControl(Setting.GRANULARITY_WORDS, *readingControlActions.toIntArray()),
             ),
             TutorialStep(
-              R.string.sandfly_tutorial_reading_controls_next_word,
+              R.string.karsa_tutorial_reading_controls_next_word,
               actions = listOf(R.string.shortcut_value_selected_setting_next_action),
               count = 3,
               check =
@@ -374,7 +374,7 @@ internal object TutorialLessons {
                 ),
             ),
             TutorialStep(
-              R.string.sandfly_tutorial_reading_controls_characters,
+              R.string.karsa_tutorial_reading_controls_characters,
               actions = listOf(R.string.shortcut_value_selected_setting_next_action),
               names = listOf(R.string.granularity_character),
               check =
@@ -387,23 +387,23 @@ internal object TutorialLessons {
       ),
       TutorialLesson(
         id = "headings",
-        chapter = R.string.sandfly_tutorial_chapter_reading,
-        title = R.string.sandfly_tutorial_headings_title,
-        intro = R.string.sandfly_tutorial_headings_intro,
+        chapter = R.string.karsa_tutorial_chapter_reading,
+        title = R.string.karsa_tutorial_headings_title,
+        intro = R.string.karsa_tutorial_headings_intro,
         practice = Practice.FORECAST,
         steps =
           listOf(
             TutorialStep(
-              R.string.sandfly_tutorial_choose_reading_control,
+              R.string.karsa_tutorial_choose_reading_control,
               actions = readingControlActions,
               names = listOf(R.string.granularity_native_heading),
               check =
                 readingControl(Setting.GRANULARITY_HEADINGS, *readingControlActions.toIntArray()),
             ),
             TutorialStep(
-              R.string.sandfly_tutorial_headings_jump,
+              R.string.karsa_tutorial_headings_jump,
               actions = listOf(R.string.shortcut_value_selected_setting_next_action),
-              names = listOf(R.string.sandfly_tutorial_forecast_weekend),
+              names = listOf(R.string.karsa_tutorial_forecast_weekend),
             ) { input, c ->
               if (
                 input is TutorialInput.Focused &&
@@ -417,21 +417,21 @@ internal object TutorialLessons {
       ),
       TutorialLesson(
         id = "continuous_reading",
-        chapter = R.string.sandfly_tutorial_chapter_reading,
-        title = R.string.sandfly_tutorial_continuous_title,
-        intro = R.string.sandfly_tutorial_continuous_intro,
+        chapter = R.string.karsa_tutorial_chapter_reading,
+        title = R.string.karsa_tutorial_continuous_title,
+        intro = R.string.karsa_tutorial_continuous_intro,
         practice = Practice.RECIPE,
         steps =
           listOf(
             TutorialStep(
-              R.string.sandfly_tutorial_continuous_move,
+              R.string.karsa_tutorial_continuous_move,
               check = focused(Targets.RECIPE_FIRST),
             ),
             TutorialStep(
-              R.string.sandfly_tutorial_continuous_read,
+              R.string.karsa_tutorial_continuous_read,
               actions = listOf(R.string.shortcut_value_read_from_current),
               names = listOf(R.string.shortcut_read_from_current),
-              altText = R.string.sandfly_tutorial_continuous_read_from_menu,
+              altText = R.string.karsa_tutorial_continuous_read_from_menu,
               altActions = listOf(R.string.shortcut_value_talkback_breakout),
             ) { input, _ ->
               if (input == TutorialInput.ReadingStarted) "" else null
@@ -440,20 +440,20 @@ internal object TutorialLessons {
       ),
       TutorialLesson(
         id = "scrolling",
-        chapter = R.string.sandfly_tutorial_chapter_controls,
-        title = R.string.sandfly_tutorial_scrolling_title,
-        intro = R.string.sandfly_tutorial_scrolling_intro,
+        chapter = R.string.karsa_tutorial_chapter_controls,
+        title = R.string.karsa_tutorial_scrolling_title,
+        intro = R.string.karsa_tutorial_scrolling_intro,
         practice = Practice.LONG_LIST,
         steps =
           listOf(
             TutorialStep(
-              R.string.sandfly_tutorial_scrolling_swipe,
+              R.string.karsa_tutorial_scrolling_swipe,
               actions = listOf(R.string.shortcut_value_next),
               listItem = SCROLL_TARGET,
               check = focused(Targets.listItem(SCROLL_TARGET)),
             ),
             TutorialStep(
-              R.string.sandfly_tutorial_scrolling_page,
+              R.string.karsa_tutorial_scrolling_page,
               actions = listOf(R.string.shortcut_value_scroll_forward),
               check = command(R.string.shortcut_value_scroll_forward),
             ),
@@ -461,24 +461,24 @@ internal object TutorialLessons {
       ),
       TutorialLesson(
         id = "sliders",
-        chapter = R.string.sandfly_tutorial_chapter_controls,
-        title = R.string.sandfly_tutorial_sliders_title,
-        intro = R.string.sandfly_tutorial_sliders_intro,
+        chapter = R.string.karsa_tutorial_chapter_controls,
+        title = R.string.karsa_tutorial_sliders_title,
+        intro = R.string.karsa_tutorial_sliders_intro,
         practice = Practice.SLIDER,
         steps =
           listOf(
             TutorialStep(
-              R.string.sandfly_tutorial_sliders_change,
+              R.string.karsa_tutorial_sliders_change,
               actions = adjustActions,
-              names = listOf(R.string.sandfly_tutorial_brightness),
+              names = listOf(R.string.karsa_tutorial_brightness),
             ) {
               input,
               _ ->
               if (input is TutorialInput.ValueChanged && input.target == Targets.SLIDER) "" else null
             },
             TutorialStep(
-              R.string.sandfly_tutorial_sliders_highest,
-              names = listOf(R.string.sandfly_tutorial_brightness),
+              R.string.karsa_tutorial_sliders_highest,
+              names = listOf(R.string.karsa_tutorial_brightness),
             ) {
               input,
               _ ->
@@ -494,21 +494,21 @@ internal object TutorialLessons {
       ),
       TutorialLesson(
         id = "actions",
-        chapter = R.string.sandfly_tutorial_chapter_controls,
-        title = R.string.sandfly_tutorial_actions_title,
-        intro = R.string.sandfly_tutorial_actions_intro,
+        chapter = R.string.karsa_tutorial_chapter_controls,
+        title = R.string.karsa_tutorial_actions_title,
+        intro = R.string.karsa_tutorial_actions_intro,
         practice = Practice.MESSAGE,
         steps =
           listOf(
             TutorialStep(
-              R.string.sandfly_tutorial_actions_archive,
+              R.string.karsa_tutorial_actions_archive,
               actions = adjustActions + R.string.shortcut_value_action_setting_activate_current_action,
-              names = listOf(R.string.sandfly_tutorial_message_archive),
+              names = listOf(R.string.karsa_tutorial_message_archive),
             ) { input, _ ->
               if (
                 input is TutorialInput.CustomAction &&
                   input.target == Targets.MESSAGE &&
-                  input.label == R.string.sandfly_tutorial_message_archive
+                  input.label == R.string.karsa_tutorial_message_archive
               )
                 ""
               else null
@@ -517,40 +517,40 @@ internal object TutorialLessons {
       ),
       TutorialLesson(
         id = "typing",
-        chapter = R.string.sandfly_tutorial_chapter_controls,
-        title = R.string.sandfly_tutorial_typing_title,
-        intro = R.string.sandfly_tutorial_typing_intro,
+        chapter = R.string.karsa_tutorial_chapter_controls,
+        title = R.string.karsa_tutorial_typing_title,
+        intro = R.string.karsa_tutorial_typing_intro,
         practice = Practice.TEXT_FIELD,
         steps =
           listOf(
             TutorialStep(
-              R.string.sandfly_tutorial_typing_open,
+              R.string.karsa_tutorial_typing_open,
               actions = listOf(R.string.shortcut_value_action_setting_activate_current_action),
-              names = listOf(R.string.sandfly_tutorial_name),
+              names = listOf(R.string.karsa_tutorial_name),
               check = clicked(Targets.NAME),
             ),
             TutorialStep(
-              R.string.sandfly_tutorial_typing_type,
-              names = listOf(R.string.sandfly_tutorial_typing_word),
+              R.string.karsa_tutorial_typing_type,
+              names = listOf(R.string.karsa_tutorial_typing_word),
             ) { input, c ->
               if (
                 input is TutorialInput.TextChanged &&
                   input.target == Targets.NAME &&
                   input.text
                     .trim()
-                    .equals(c.string(R.string.sandfly_tutorial_typing_word), ignoreCase = true)
+                    .equals(c.string(R.string.karsa_tutorial_typing_word), ignoreCase = true)
               )
                 ""
               else null
             },
-            TutorialStep(R.string.sandfly_tutorial_typing_delete) { input, c ->
+            TutorialStep(R.string.karsa_tutorial_typing_delete) { input, c ->
               if (
                 input is TutorialInput.TextChanged &&
                   input.target == Targets.NAME &&
                   input.text
                     .trim()
                     .equals(
-                      c.string(R.string.sandfly_tutorial_typing_word).dropLast(1),
+                      c.string(R.string.karsa_tutorial_typing_word).dropLast(1),
                       ignoreCase = true,
                     )
               )
@@ -561,32 +561,32 @@ internal object TutorialLessons {
       ),
       TutorialLesson(
         id = "system",
-        chapter = R.string.sandfly_tutorial_chapter_getting_around,
-        title = R.string.sandfly_tutorial_system_title,
-        intro = R.string.sandfly_tutorial_system_intro,
+        chapter = R.string.karsa_tutorial_chapter_getting_around,
+        title = R.string.karsa_tutorial_system_title,
+        intro = R.string.karsa_tutorial_system_intro,
         practice = Practice.NONE,
         steps =
           listOf(
             TutorialStep(
-              R.string.sandfly_tutorial_system_back,
+              R.string.karsa_tutorial_system_back,
               actions = listOf(R.string.shortcut_value_back),
               taken = listOf(R.string.shortcut_value_back),
               check = command(R.string.shortcut_value_back),
             ),
             TutorialStep(
-              R.string.sandfly_tutorial_system_home,
+              R.string.karsa_tutorial_system_home,
               actions = listOf(R.string.shortcut_value_home),
               taken = listOf(R.string.shortcut_value_home),
               check = command(R.string.shortcut_value_home),
             ),
             TutorialStep(
-              R.string.sandfly_tutorial_system_overview,
+              R.string.karsa_tutorial_system_overview,
               actions = listOf(R.string.shortcut_value_overview),
               taken = listOf(R.string.shortcut_value_overview),
               check = command(R.string.shortcut_value_overview),
             ),
             TutorialStep(
-              R.string.sandfly_tutorial_system_notifications,
+              R.string.karsa_tutorial_system_notifications,
               actions = listOf(R.string.shortcut_value_notifications),
               taken = listOf(R.string.shortcut_value_notifications),
               check = command(R.string.shortcut_value_notifications),
@@ -595,21 +595,21 @@ internal object TutorialLessons {
       ),
       TutorialLesson(
         id = "menu",
-        chapter = R.string.sandfly_tutorial_chapter_getting_around,
-        title = R.string.sandfly_tutorial_menu_title,
-        intro = R.string.sandfly_tutorial_menu_intro,
+        chapter = R.string.karsa_tutorial_chapter_getting_around,
+        title = R.string.karsa_tutorial_menu_title,
+        intro = R.string.karsa_tutorial_menu_intro,
         practice = Practice.NONE,
         steps =
           listOf(
             TutorialStep(
-              R.string.sandfly_tutorial_menu_open,
+              R.string.karsa_tutorial_menu_open,
               actions =
                 listOf(R.string.shortcut_value_talkback_breakout, R.string.shortcut_value_back),
               silent = true,
               check = command(R.string.shortcut_value_talkback_breakout),
             ),
             TutorialStep(
-              R.string.sandfly_tutorial_menu_close,
+              R.string.karsa_tutorial_menu_close,
               actions = listOf(R.string.shortcut_value_back),
             ) { input, c ->
               if (input == TutorialInput.WindowFocusReturned) ""
@@ -619,30 +619,30 @@ internal object TutorialLessons {
       ),
       TutorialLesson(
         id = "commands",
-        chapter = R.string.sandfly_tutorial_chapter_getting_around,
-        title = R.string.sandfly_tutorial_commands_title,
-        intro = R.string.sandfly_tutorial_commands_intro,
+        chapter = R.string.karsa_tutorial_chapter_getting_around,
+        title = R.string.karsa_tutorial_commands_title,
+        intro = R.string.karsa_tutorial_commands_intro,
         practice = Practice.NONE,
         steps =
           listOf(
             TutorialStep(
-              R.string.sandfly_tutorial_commands_status,
+              R.string.karsa_tutorial_commands_status,
               actions = listOf(R.string.shortcut_value_announce_status),
               check = command(R.string.shortcut_value_announce_status),
             ),
             TutorialStep(
-              R.string.sandfly_tutorial_commands_copy,
+              R.string.karsa_tutorial_commands_copy,
               actions = listOf(R.string.shortcut_value_copy_last_spoken_phrase),
               check = command(R.string.shortcut_value_copy_last_spoken_phrase),
             ),
             TutorialStep(
-              R.string.sandfly_tutorial_commands_search,
+              R.string.karsa_tutorial_commands_search,
               actions = listOf(R.string.shortcut_value_screen_search),
               taken = listOf(R.string.shortcut_value_screen_search),
               check = command(R.string.shortcut_value_screen_search),
             ),
             TutorialStep(
-              R.string.sandfly_tutorial_commands_speech_off,
+              R.string.karsa_tutorial_commands_speech_off,
               actions = listOf(R.string.shortcut_value_toggle_voice_feedback),
               taken = listOf(R.string.shortcut_value_toggle_voice_feedback),
               check = command(R.string.shortcut_value_toggle_voice_feedback),
@@ -651,15 +651,15 @@ internal object TutorialLessons {
       ),
       TutorialLesson(
         id = "practice",
-        chapter = R.string.sandfly_tutorial_chapter_practice,
-        title = R.string.sandfly_tutorial_practice_title,
-        intro = R.string.sandfly_tutorial_practice_intro,
+        chapter = R.string.karsa_tutorial_chapter_practice,
+        title = R.string.karsa_tutorial_practice_title,
+        intro = R.string.karsa_tutorial_practice_intro,
         practice = Practice.END_PRACTICE,
         steps =
           listOf(
             TutorialStep(
-              R.string.sandfly_tutorial_practice_step,
-              names = listOf(R.string.sandfly_tutorial_end_practice),
+              R.string.karsa_tutorial_practice_step,
+              names = listOf(R.string.karsa_tutorial_end_practice),
               check = clicked(Targets.END_PRACTICE),
             )
           ),
@@ -684,15 +684,15 @@ internal object TutorialLessons {
     listOf(
       TutorialLesson(
         id = "welcome",
-        chapter = R.string.sandfly_tutorial_chapter_basics,
-        title = R.string.sandfly_tutorial_welcome_title,
-        intro = R.string.sandfly_keyboard_tutorial_welcome_intro,
+        chapter = R.string.karsa_tutorial_chapter_basics,
+        title = R.string.karsa_tutorial_welcome_title,
+        intro = R.string.karsa_keyboard_tutorial_welcome_intro,
         practice = Practice.NONE,
         introNamesKey = true,
         steps =
           listOf(
             TutorialStep(
-              R.string.sandfly_keyboard_tutorial_welcome_start,
+              R.string.karsa_keyboard_tutorial_welcome_start,
               actions = listOf(click),
             ) { input, c ->
               command(click)(input, c) ?: clicked(Targets.INSTRUCTION)(input, c)
@@ -701,44 +701,44 @@ internal object TutorialLessons {
       ),
       TutorialLesson(
         id = "move",
-        chapter = R.string.sandfly_tutorial_chapter_basics,
-        title = R.string.sandfly_tutorial_move_title,
-        intro = R.string.sandfly_keyboard_tutorial_move_intro,
+        chapter = R.string.karsa_tutorial_chapter_basics,
+        title = R.string.karsa_tutorial_move_title,
+        intro = R.string.karsa_keyboard_tutorial_move_intro,
         practice = Practice.SHOPPING_LIST,
         steps =
           listOf(
             TutorialStep(
-              R.string.sandfly_keyboard_tutorial_move_next,
+              R.string.karsa_keyboard_tutorial_move_next,
               actions = listOf(R.string.shortcut_value_next),
-              names = listOf(R.string.sandfly_tutorial_item_eggs),
+              names = listOf(R.string.karsa_tutorial_item_eggs),
               check = focusedBy(Targets.EGGS, R.string.shortcut_value_next),
             ),
             TutorialStep(
-              R.string.sandfly_keyboard_tutorial_move_previous,
+              R.string.karsa_keyboard_tutorial_move_previous,
               actions = listOf(R.string.shortcut_value_previous),
-              names = listOf(R.string.sandfly_tutorial_item_bread),
+              names = listOf(R.string.karsa_tutorial_item_bread),
               check = focusedBy(Targets.BREAD, R.string.shortcut_value_previous),
             ),
           ),
       ),
       TutorialLesson(
         id = "activate",
-        chapter = R.string.sandfly_tutorial_chapter_basics,
-        title = R.string.sandfly_tutorial_activate_title,
-        intro = R.string.sandfly_keyboard_tutorial_activate_intro,
+        chapter = R.string.karsa_tutorial_chapter_basics,
+        title = R.string.karsa_tutorial_activate_title,
+        intro = R.string.karsa_keyboard_tutorial_activate_intro,
         practice = Practice.CONTROLS,
         steps =
           listOf(
             TutorialStep(
-              R.string.sandfly_keyboard_tutorial_activate_button,
+              R.string.karsa_keyboard_tutorial_activate_button,
               actions = listOf(click),
-              names = listOf(R.string.sandfly_tutorial_bell),
+              names = listOf(R.string.karsa_tutorial_bell),
               check = clicked(Targets.BELL),
             ),
             TutorialStep(
-              R.string.sandfly_keyboard_tutorial_activate_check_box,
+              R.string.karsa_keyboard_tutorial_activate_check_box,
               actions = listOf(click),
-              names = listOf(R.string.sandfly_tutorial_extra_cheese),
+              names = listOf(R.string.karsa_tutorial_extra_cheese),
             ) { input, _ ->
               if (
                 input is TutorialInput.Checked &&
@@ -749,9 +749,9 @@ internal object TutorialLessons {
               else null
             },
             TutorialStep(
-              R.string.sandfly_keyboard_tutorial_activate_hold,
+              R.string.karsa_keyboard_tutorial_activate_hold,
               actions = listOf(R.string.shortcut_value_perform_long_click_action),
-              names = listOf(R.string.sandfly_tutorial_details),
+              names = listOf(R.string.karsa_tutorial_details),
             ) { input, _ ->
               if (input is TutorialInput.LongClicked && input.target == Targets.DETAILS) "" else null
             },
@@ -759,30 +759,30 @@ internal object TutorialLessons {
       ),
       TutorialLesson(
         id = "reading_controls",
-        chapter = R.string.sandfly_tutorial_chapter_reading,
-        title = R.string.sandfly_tutorial_reading_controls_title,
-        intro = R.string.sandfly_keyboard_tutorial_reading_controls_intro,
+        chapter = R.string.karsa_tutorial_chapter_reading,
+        title = R.string.karsa_tutorial_reading_controls_title,
+        intro = R.string.karsa_keyboard_tutorial_reading_controls_intro,
         practice = Practice.SENTENCE,
         steps =
           listOf(
             TutorialStep(
-              R.string.sandfly_tutorial_reading_controls_move,
+              R.string.karsa_tutorial_reading_controls_move,
               check = focused(Targets.SENTENCE),
             ),
             TutorialStep(
-              R.string.sandfly_keyboard_tutorial_choose_reading_control,
+              R.string.karsa_keyboard_tutorial_choose_reading_control,
               actions = readingControlActions,
               names = listOf(R.string.granularity_word),
               check = readingControl(Setting.GRANULARITY_WORDS, *readingControlActions.toIntArray()),
             ),
             TutorialStep(
-              R.string.sandfly_keyboard_tutorial_next_word,
+              R.string.karsa_keyboard_tutorial_next_word,
               actions = listOf(moveDown),
               count = 3,
               check = readingControl(Setting.GRANULARITY_WORDS, moveDown),
             ),
             TutorialStep(
-              R.string.sandfly_keyboard_tutorial_characters,
+              R.string.karsa_keyboard_tutorial_characters,
               actions = listOf(moveDown),
               names = listOf(R.string.granularity_character),
               check = readingControl(Setting.GRANULARITY_CHARACTERS, moveDown),
@@ -791,23 +791,23 @@ internal object TutorialLessons {
       ),
       TutorialLesson(
         id = "headings",
-        chapter = R.string.sandfly_tutorial_chapter_reading,
-        title = R.string.sandfly_tutorial_headings_title,
-        intro = R.string.sandfly_tutorial_headings_intro,
+        chapter = R.string.karsa_tutorial_chapter_reading,
+        title = R.string.karsa_tutorial_headings_title,
+        intro = R.string.karsa_tutorial_headings_intro,
         practice = Practice.FORECAST,
         steps =
           listOf(
             TutorialStep(
-              R.string.sandfly_keyboard_tutorial_choose_reading_control,
+              R.string.karsa_keyboard_tutorial_choose_reading_control,
               actions = readingControlActions,
               names = listOf(R.string.granularity_native_heading),
               check =
                 readingControl(Setting.GRANULARITY_HEADINGS, *readingControlActions.toIntArray()),
             ),
             TutorialStep(
-              R.string.sandfly_keyboard_tutorial_headings_jump,
+              R.string.karsa_keyboard_tutorial_headings_jump,
               actions = listOf(moveDown),
-              names = listOf(R.string.sandfly_tutorial_forecast_weekend),
+              names = listOf(R.string.karsa_tutorial_forecast_weekend),
             ) { input, c ->
               if (
                 input is TutorialInput.Focused &&
@@ -821,18 +821,18 @@ internal object TutorialLessons {
       ),
       TutorialLesson(
         id = "continuous_reading",
-        chapter = R.string.sandfly_tutorial_chapter_reading,
-        title = R.string.sandfly_tutorial_continuous_title,
-        intro = R.string.sandfly_keyboard_tutorial_continuous_intro,
+        chapter = R.string.karsa_tutorial_chapter_reading,
+        title = R.string.karsa_tutorial_continuous_title,
+        intro = R.string.karsa_keyboard_tutorial_continuous_intro,
         practice = Practice.RECIPE,
         steps =
           listOf(
             TutorialStep(
-              R.string.sandfly_tutorial_continuous_move,
+              R.string.karsa_tutorial_continuous_move,
               check = focused(Targets.RECIPE_FIRST),
             ),
             TutorialStep(
-              R.string.sandfly_keyboard_tutorial_continuous_read,
+              R.string.karsa_keyboard_tutorial_continuous_read,
               actions = listOf(R.string.shortcut_value_read_from_current),
             ) { input, _ ->
               if (input == TutorialInput.ReadingStarted) "" else null
@@ -841,14 +841,14 @@ internal object TutorialLessons {
       ),
       TutorialLesson(
         id = "scrolling",
-        chapter = R.string.sandfly_tutorial_chapter_controls,
-        title = R.string.sandfly_tutorial_scrolling_title,
-        intro = R.string.sandfly_keyboard_tutorial_scrolling_intro,
+        chapter = R.string.karsa_tutorial_chapter_controls,
+        title = R.string.karsa_tutorial_scrolling_title,
+        intro = R.string.karsa_keyboard_tutorial_scrolling_intro,
         practice = Practice.LONG_LIST,
         steps =
           listOf(
             TutorialStep(
-              R.string.sandfly_keyboard_tutorial_scrolling_next,
+              R.string.karsa_keyboard_tutorial_scrolling_next,
               actions = listOf(R.string.shortcut_value_next),
               listItem = SCROLL_TARGET,
               check = focused(Targets.listItem(SCROLL_TARGET)),
@@ -857,21 +857,21 @@ internal object TutorialLessons {
       ),
       TutorialLesson(
         id = "actions",
-        chapter = R.string.sandfly_tutorial_chapter_controls,
-        title = R.string.sandfly_tutorial_actions_title,
-        intro = R.string.sandfly_keyboard_tutorial_actions_intro,
+        chapter = R.string.karsa_tutorial_chapter_controls,
+        title = R.string.karsa_tutorial_actions_title,
+        intro = R.string.karsa_keyboard_tutorial_actions_intro,
         practice = Practice.MESSAGE,
         steps =
           listOf(
             TutorialStep(
-              R.string.sandfly_keyboard_tutorial_actions_archive,
+              R.string.karsa_keyboard_tutorial_actions_archive,
               actions = listOf(R.string.shortcut_value_show_custom_actions),
-              names = listOf(R.string.sandfly_tutorial_message_archive),
+              names = listOf(R.string.karsa_tutorial_message_archive),
             ) { input, _ ->
               if (
                 input is TutorialInput.CustomAction &&
                   input.target == Targets.MESSAGE &&
-                  input.label == R.string.sandfly_tutorial_message_archive
+                  input.label == R.string.karsa_tutorial_message_archive
               )
                 ""
               else null
@@ -880,98 +880,98 @@ internal object TutorialLessons {
       ),
       TutorialLesson(
         id = "typing",
-        chapter = R.string.sandfly_tutorial_chapter_controls,
-        title = R.string.sandfly_tutorial_typing_title,
-        intro = R.string.sandfly_keyboard_tutorial_typing_intro,
+        chapter = R.string.karsa_tutorial_chapter_controls,
+        title = R.string.karsa_tutorial_typing_title,
+        intro = R.string.karsa_keyboard_tutorial_typing_intro,
         practice = Practice.TEXT_FIELD,
         steps =
           listOf(
             TutorialStep(
-              R.string.sandfly_keyboard_tutorial_typing_open,
+              R.string.karsa_keyboard_tutorial_typing_open,
               actions = listOf(click),
-              names = listOf(R.string.sandfly_tutorial_name),
+              names = listOf(R.string.karsa_tutorial_name),
               check = clicked(Targets.NAME),
             ),
             TutorialStep(
-              R.string.sandfly_tutorial_typing_type,
-              names = listOf(R.string.sandfly_tutorial_typing_word),
+              R.string.karsa_tutorial_typing_type,
+              names = listOf(R.string.karsa_tutorial_typing_word),
               check = typed { it },
             ),
             TutorialStep(
-              R.string.sandfly_keyboard_tutorial_typing_delete,
+              R.string.karsa_keyboard_tutorial_typing_delete,
               check = typed { it.dropLast(1) },
             ),
           ),
       ),
       TutorialLesson(
         id = "system",
-        chapter = R.string.sandfly_tutorial_chapter_getting_around,
-        title = R.string.sandfly_tutorial_system_title,
-        intro = R.string.sandfly_keyboard_tutorial_system_intro,
+        chapter = R.string.karsa_tutorial_chapter_getting_around,
+        title = R.string.karsa_tutorial_system_title,
+        intro = R.string.karsa_keyboard_tutorial_system_intro,
         practice = Practice.NONE,
         steps =
           listOf(
-            systemKeyStep(R.string.sandfly_keyboard_tutorial_system_back, KeyEvent.KEYCODE_ESCAPE),
-            systemKeyStep(R.string.sandfly_keyboard_tutorial_system_home, KeyEvent.KEYCODE_H),
-            systemKeyStep(R.string.sandfly_keyboard_tutorial_system_overview, KeyEvent.KEYCODE_TAB),
+            systemKeyStep(R.string.karsa_keyboard_tutorial_system_back, KeyEvent.KEYCODE_ESCAPE),
+            systemKeyStep(R.string.karsa_keyboard_tutorial_system_home, KeyEvent.KEYCODE_H),
+            systemKeyStep(R.string.karsa_keyboard_tutorial_system_overview, KeyEvent.KEYCODE_TAB),
             systemKeyStep(
-              R.string.sandfly_keyboard_tutorial_system_notifications,
+              R.string.karsa_keyboard_tutorial_system_notifications,
               KeyEvent.KEYCODE_N,
             ),
           ),
       ),
       TutorialLesson(
         id = "menu",
-        chapter = R.string.sandfly_tutorial_chapter_getting_around,
-        title = R.string.sandfly_tutorial_menu_title,
-        intro = R.string.sandfly_tutorial_menu_intro,
+        chapter = R.string.karsa_tutorial_chapter_getting_around,
+        title = R.string.karsa_tutorial_menu_title,
+        intro = R.string.karsa_tutorial_menu_intro,
         practice = Practice.NONE,
         steps =
           listOf(
             TutorialStep(
-              R.string.sandfly_keyboard_tutorial_menu_open,
+              R.string.karsa_keyboard_tutorial_menu_open,
               actions = listOf(R.string.shortcut_value_talkback_breakout),
               silent = true,
               check = command(R.string.shortcut_value_talkback_breakout),
             ),
-            TutorialStep(R.string.sandfly_keyboard_tutorial_menu_close, check = windowClosed()),
+            TutorialStep(R.string.karsa_keyboard_tutorial_menu_close, check = windowClosed()),
           ),
       ),
       TutorialLesson(
         id = "shortcut_list",
-        chapter = R.string.sandfly_tutorial_chapter_getting_around,
-        title = R.string.sandfly_keyboard_tutorial_shortcut_list_title,
-        intro = R.string.sandfly_keyboard_tutorial_shortcut_list_intro,
+        chapter = R.string.karsa_tutorial_chapter_getting_around,
+        title = R.string.karsa_keyboard_tutorial_shortcut_list_title,
+        intro = R.string.karsa_keyboard_tutorial_shortcut_list_intro,
         practice = Practice.NONE,
         steps =
           listOf(
             TutorialStep(
-              R.string.sandfly_keyboard_tutorial_shortcut_list_open,
+              R.string.karsa_keyboard_tutorial_shortcut_list_open,
               actions = listOf(R.string.keycombo_shortcut_other_show_keyboard_shortcuts_dialog),
               silent = true,
               check = command(R.string.keycombo_shortcut_other_show_keyboard_shortcuts_dialog),
             ),
             TutorialStep(
-              R.string.sandfly_keyboard_tutorial_shortcut_list_close,
+              R.string.karsa_keyboard_tutorial_shortcut_list_close,
               check = windowClosed(),
             ),
           ),
       ),
       TutorialLesson(
         id = "commands",
-        chapter = R.string.sandfly_tutorial_chapter_getting_around,
-        title = R.string.sandfly_tutorial_commands_title,
-        intro = R.string.sandfly_tutorial_commands_intro,
+        chapter = R.string.karsa_tutorial_chapter_getting_around,
+        title = R.string.karsa_tutorial_commands_title,
+        intro = R.string.karsa_tutorial_commands_intro,
         practice = Practice.NONE,
         steps =
           listOf(
             TutorialStep(
-              R.string.sandfly_keyboard_tutorial_commands_copy,
+              R.string.karsa_keyboard_tutorial_commands_copy,
               actions = listOf(R.string.shortcut_value_copy_last_spoken_phrase),
               check = command(R.string.shortcut_value_copy_last_spoken_phrase),
             ),
             TutorialStep(
-              R.string.sandfly_keyboard_tutorial_commands_search,
+              R.string.karsa_keyboard_tutorial_commands_search,
               actions = listOf(R.string.shortcut_value_screen_search),
               taken = listOf(R.string.shortcut_value_screen_search),
               check = command(R.string.shortcut_value_screen_search),
@@ -980,26 +980,26 @@ internal object TutorialLessons {
       ),
       TutorialLesson(
         id = "browse_mode",
-        chapter = R.string.sandfly_keyboard_tutorial_chapter_web,
-        title = R.string.sandfly_keyboard_tutorial_browse_mode_title,
-        intro = R.string.sandfly_keyboard_tutorial_browse_mode_intro,
+        chapter = R.string.karsa_keyboard_tutorial_chapter_web,
+        title = R.string.karsa_keyboard_tutorial_browse_mode_title,
+        intro = R.string.karsa_keyboard_tutorial_browse_mode_intro,
         practice = Practice.FORECAST,
         steps =
           listOf(
             TutorialStep(
-              R.string.sandfly_keyboard_tutorial_browse_mode_on,
+              R.string.karsa_keyboard_tutorial_browse_mode_on,
               actions = listOf(R.string.shortcut_value_toggle_browse_mode),
             ) { input, _ ->
               if (input == TutorialInput.BrowseMode(enabled = true)) "" else null
             },
             TutorialStep(
-              R.string.sandfly_keyboard_tutorial_browse_mode_heading,
+              R.string.karsa_keyboard_tutorial_browse_mode_heading,
               actions = listOf(R.string.keycombo_shortcut_navigate_next_heading),
-              names = listOf(R.string.sandfly_tutorial_forecast_weekend),
+              names = listOf(R.string.karsa_tutorial_forecast_weekend),
               check = focusedBy(Targets.WEEKEND, R.string.keycombo_shortcut_navigate_next_heading),
             ),
             TutorialStep(
-              R.string.sandfly_keyboard_tutorial_browse_mode_off,
+              R.string.karsa_keyboard_tutorial_browse_mode_off,
               actions = listOf(R.string.shortcut_value_toggle_browse_mode),
             ) { input, _ ->
               if (input == TutorialInput.BrowseMode(enabled = false)) "" else null
@@ -1008,15 +1008,15 @@ internal object TutorialLessons {
       ),
       TutorialLesson(
         id = PRACTICE_LESSON,
-        chapter = R.string.sandfly_tutorial_chapter_practice,
-        title = R.string.sandfly_keyboard_tutorial_practice_title,
-        intro = R.string.sandfly_keyboard_tutorial_practice_intro,
+        chapter = R.string.karsa_tutorial_chapter_practice,
+        title = R.string.karsa_keyboard_tutorial_practice_title,
+        intro = R.string.karsa_keyboard_tutorial_practice_intro,
         practice = Practice.END_PRACTICE,
         steps =
           listOf(
             TutorialStep(
-              R.string.sandfly_keyboard_tutorial_practice_step,
-              names = listOf(R.string.sandfly_tutorial_end_practice),
+              R.string.karsa_keyboard_tutorial_practice_step,
+              names = listOf(R.string.karsa_tutorial_end_practice),
               check = clicked(Targets.END_PRACTICE),
             )
           ),
@@ -1069,7 +1069,7 @@ internal object TutorialLessons {
       R.string.keycombo_shortcut_other_report_issue,
     )
 
-  /** Actions that a lesson takes in the same way, as they turn speech or SandFly off. */
+  /** Actions that a lesson takes in the same way, as they turn speech or Karsa off. */
   val SILENCING_ACTIONS =
     listOf(R.string.shortcut_value_toggle_voice_feedback, R.string.shortcut_value_pause_backtalk)
 

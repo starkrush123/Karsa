@@ -16,14 +16,31 @@
 
 package com.google.android.accessibility.talkback.compositor
 
+import android.view.View
 import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityNodeInfo
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import java.util.Optional
+import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
 
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 class PreparedFocusSpeechTest {
   private val window = 7
   private val otherWindow = 8
+
+  @After
+  fun clearPrepared() = PreparedFocusSpeech.clear()
 
   @Test
   fun anyContentChangeInTheWindowCounts_evenTextOrStateAlone() {
@@ -91,4 +108,32 @@ class PreparedFocusSpeechTest {
     assertTrue(PreparedFocusSpeech.isOldEnough(prepared, prepared + PreparedFocusSpeech.MIN_AGE_MS))
     assertTrue(PreparedFocusSpeech.isOldEnough(prepared, prepared + 2_000L))
   }
+
+  @Test
+  fun cacheBackedPreparedSpeech_isReadyImmediatelyAndRetainsChainedNextStep() {
+    val context = RuntimeEnvironment.getApplication()
+    val pivot = testNode(context)
+    val next1 = testNode(context)
+    val next2 = testNode(context)
+    val prev1 = testNode(context)
+    val fb1 = EventFeedback.builder().setTtsOutput(Optional.of("Item 1")).build()
+    val fb2 = EventFeedback.builder().setTtsOutput(Optional.of("Item 2")).build()
+    val fbPrev = EventFeedback.builder().setTtsOutput(Optional.of("Prev")).build()
+
+    PreparedFocusSpeech.put(next1, fb1, "c1", expectedFrom = pivot, fromCurrentCache = true)
+    PreparedFocusSpeech.put(next2, fb2, "c2", expectedFrom = next1, fromCurrentCache = true)
+    PreparedFocusSpeech.put(prev1, fbPrev, "cp", expectedFrom = pivot, fromCurrentCache = true)
+
+    val taken1 = PreparedFocusSpeech.take(next1)
+    assertNotNull(taken1)
+    assertEquals(fb1, taken1!!.feedback)
+    // Opposite direction prepared from old pivot is discarded; chained next2 from next1 stays.
+    assertNull(PreparedFocusSpeech.peek(prev1))
+    val taken2 = PreparedFocusSpeech.take(next2)
+    assertNotNull(taken2)
+    assertEquals(fb2, taken2!!.feedback)
+  }
+
+  private fun testNode(context: android.content.Context): AccessibilityNodeInfoCompat =
+    AccessibilityNodeInfoCompat.wrap(AccessibilityNodeInfo.obtain(View(context)))
 }

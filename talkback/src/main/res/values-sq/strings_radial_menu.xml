@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_radial_menu">Menyja rrethore</string>
-    <string name="summary_pref_radial_menu">Shfaq menynë e SandFly si rreth në mes të ekranit. Rrëshqitni te një artikull dhe ngrini gishtin për ta zgjedhur.</string>
+    <string name="summary_pref_radial_menu">Shfaq menynë e Karsa si rreth në mes të ekranit. Rrëshqitni te një artikull dhe ngrini gishtin për ta zgjedhur.</string>
     <string name="template_radial_menu_submenu">Menyja <xliff:g id="title" example="Navigation">%1$s</xliff:g></string>
     <string name="radial_menu_cancel">Anulo</string>
     <string name="radial_menu_closed">Menyja u mbyll</string>

@@ -6,17 +6,17 @@
     <string name="item_file_keymaps">Прив’язки клавіш</string>
     <string name="item_file_exported">Експортовано</string>
     <string name="item_file_export_failed">Не вдалося експортувати</string>
-    <string name="item_file_not_read">Цей файл не є файлом елементів SandFly або його не вдалося прочитати</string>
+    <string name="item_file_not_read">Цей файл не є файлом елементів Karsa або його не вдалося прочитати</string>
     <string name="item_file_settings_file">Це файл налаштувань. Імпортуйте його через «Резервне копіювання й відновлення» &gt; «Імпорт налаштувань»</string>
-    <string name="item_file_newer">Цей файл створено в новішій версії SandFly</string>
+    <string name="item_file_newer">Цей файл створено в новішій версії Karsa</string>
     <string name="item_file_nothing_imported">Нічого не імпортовано</string>
     <string name="item_file_imported">Імпортовано: <xliff:g id="items" example="2 macros, 1 gesture profile">%1$s</xliff:g></string>
     <string name="item_file_left_out">Пропущено:</string>
     <string name="item_file_problem_not_read"><xliff:g id="kind" example="Macros">%1$s</xliff:g>, елемент <xliff:g id="number" example="3">%2$d</xliff:g>: не прочитано</string>
     <string name="item_file_problem_command"><xliff:g id="item" example="Open mail">%1$s</xliff:g>: невідома команда <xliff:g id="command" example="READ_ALL">%2$s</xliff:g></string>
     <string name="item_file_problem_gesture"><xliff:g id="item" example="Reading">%1$s</xliff:g>: невідомий жест <xliff:g id="gesture" example="pref_shortcut_spin">%2$s</xliff:g></string>
-    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: клавіші не розпізнано: <xliff:g id="keys" example="SandFly+Foo">%2$s</xliff:g></string>
-    <string name="item_file_problem_keys_taken"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: клавіші вже використовуються: <xliff:g id="keys" example="SandFly+H">%2$s</xliff:g></string>
+    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: клавіші не розпізнано: <xliff:g id="keys" example="Karsa+Foo">%2$s</xliff:g></string>
+    <string name="item_file_problem_keys_taken"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: клавіші вже використовуються: <xliff:g id="keys" example="Karsa+H">%2$s</xliff:g></string>
     <string name="item_file_problem_setting"><xliff:g id="item" example="Reading">%1$s</xliff:g>: налаштування <xliff:g id="key" example="pref_vibration">%2$s</xliff:g> невідоме, не може бути в профілі або має значення неправильного типу</string>
     <string name="item_file_problem_regex"><xliff:g id="dictionary" example="Speech dictionary">%1$s</xliff:g>: регулярний вираз відхилено: <xliff:g id="expression" example="(a+)+">%2$s</xliff:g></string>
     <string name="item_file_problem_limit"><xliff:g id="kind" example="Symbol dictionary">%1$s</xliff:g>: щонайбільше <xliff:g id="number" example="500">%2$d</xliff:g> елементів</string>

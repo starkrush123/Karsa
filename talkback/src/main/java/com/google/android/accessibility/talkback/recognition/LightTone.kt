@@ -184,7 +184,7 @@ internal class ToneSynth(private val sampleRate: Int) {
 
 /**
  * Plays the Light level tone: a quiet continuous sine whose pitch follows [setLevel], with the
- * attributes of SandFly's sounds. Plays on a thread of its own that ends when [stop] is called.
+ * attributes of Karsa's sounds. Plays on a thread of its own that ends when [stop] is called.
  * [start] and [stop] on the main thread; [setLevel] on any thread.
  */
 internal class LightTonePlayer {

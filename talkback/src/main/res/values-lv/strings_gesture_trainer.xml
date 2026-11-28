@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Pieskarieties <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g>. Novietojiet pirkstus vienlaikus un paceliet tos vienlaikus, ātri, nevelkot.</string>
     <string name="gesture_trainer_how_taps_quick">Pieskārieniem jābūt ātriem un vienā vietā: nākamajam pieskārienam jānotiek <xliff:g id="gap">%1$d</xliff:g> ms laikā pēc iepriekšējā.</string>
     <string name="gesture_trainer_how_hold">Vienlaikus pieskarieties ekrānam <xliff:g id="fingers">%1$s</xliff:g> un turiet pirkstus nekustīgi, nevelkot, vismaz <xliff:g id="hold">%2$d</xliff:g> ms.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Ja nav piešķirta cita komanda, šis žests izslēdz SandFly. Trenažierī tas neko nepalaiž.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Ja nav piešķirta cita komanda, šis žests izslēdz Karsa. Trenažierī tas neko nepalaiž.</string>
     <string name="gesture_trainer_how_taps_hold">Pieskarieties <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g> un pēdējā pieskārienā atstājiet pirkstus uz ekrāna nekustīgi vismaz <xliff:g id="hold">%3$d</xliff:g> ms.</string>
     <string name="gesture_trainer_how_three_finger_hand">Izmantojiet īkšķi, rādītājpirkstu un vidējo pirkstu.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Novietojiet rādītājpirkstu un vidējo pirkstu blakus, bet īkšķi un zeltnesi dažus centimetrus atstatus katrā pusē. Tad savelciet visus četrus pirkstu galus vienā punktā.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Kratīšana ir viegla. Augstāka iestatījuma <xliff:g id="setting">%1$s</xliff:g> vērtība nosaka vieglāku kratīšanu un var uztvert tālruņa nešanu kā kratīšanu.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Otrais vilkums sākas vēlu. Garāka iestatījuma <xliff:g id="setting">%1$s</xliff:g> vērtība ļauj vēlāku otro vilkumu, un vienkāršs vilkums tad ilgāk gaida, pirms tiek izpildīts.</string>
     <string name="gesture_trainer_scrub_two_finger_on">Iestatījums <xliff:g id="setting">%1$s</xliff:g> ir ieslēgts.</string>
-    <string name="gesture_trainer_scrub_two_finger_off">Iestatījums <xliff:g id="setting">%1$s</xliff:g> ir izslēgts: vilkšana ar 2 pirkstiem ritina lietotni, un ātra vilkšana šurpu turpu parasti arī ritina. Kad iestatījums ir ieslēgts, vilkšana ar 2 pirkstiem ritināšanas vietā palaiž SandFly komandas.</string>
+    <string name="gesture_trainer_scrub_two_finger_off">Iestatījums <xliff:g id="setting">%1$s</xliff:g> ir izslēgts: vilkšana ar 2 pirkstiem ritina lietotni, un ātra vilkšana šurpu turpu parasti arī ritina. Kad iestatījums ir ieslēgts, vilkšana ar 2 pirkstiem ritināšanas vietā palaiž Karsa komandas.</string>
     <string name="gesture_trainer_measure_first_stroke">pirmais vilkums <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">otrais vilkums <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">viss žests <xliff:g id="ms">%1$d</xliff:g> ms</string>

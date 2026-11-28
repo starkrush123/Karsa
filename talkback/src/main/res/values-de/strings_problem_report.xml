@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">Schritte zum Nachvollziehen</string>
     <string name="title_pref_problem_report_email">E-Mail für Antworten</string>
     <string name="title_pref_problem_report_device">Geräteinformationen einschließen</string>
-    <string name="title_pref_problem_report_log">SandFly-Protokoll anhängen</string>
+    <string name="title_pref_problem_report_log">Karsa-Protokoll anhängen</string>
     <string name="summary_pref_problem_report_log">Kann Text vom Bildschirm enthalten</string>
     <string name="title_pref_problem_report_send">Senden</string>
     <string name="summary_pref_problem_report_sending">Wird gesendet</string>

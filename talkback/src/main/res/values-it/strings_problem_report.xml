@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">Passaggi per riprodurre</string>
     <string name="title_pref_problem_report_email">E-mail per risposte</string>
     <string name="title_pref_problem_report_device">Includi informazioni sul dispositivo</string>
-    <string name="title_pref_problem_report_log">Includi registro SandFly</string>
+    <string name="title_pref_problem_report_log">Includi registro Karsa</string>
     <string name="summary_pref_problem_report_log">Può contenere testo dallo schermo</string>
     <string name="title_pref_problem_report_send">Invia</string>
     <string name="summary_pref_problem_report_sending">Invio</string>

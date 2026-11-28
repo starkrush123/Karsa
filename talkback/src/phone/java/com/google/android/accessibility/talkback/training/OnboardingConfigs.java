@@ -38,11 +38,11 @@ import static com.google.android.accessibility.talkback.trainingcommon.PageConfi
 import static com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId.PAGE_ID_SHORTCUT_FOR_DICTATION;
 import static com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId.PAGE_ID_SHORTCUT_FOR_DICTATION_WITHOUT_GOOGLE_PLAY;
 import static com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId.PAGE_ID_SPLIT_TAP_EVERYWHERE;
-import static com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId.PAGE_ID_SANDFLY_GESTURES;
-import static com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId.PAGE_ID_SANDFLY_SPEECH;
-import static com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId.PAGE_ID_SANDFLY_COMMANDS;
-import static com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId.PAGE_ID_SANDFLY_AI;
-import static com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId.PAGE_ID_SANDFLY_OTHER;
+import static com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId.PAGE_ID_KARSA_GESTURES;
+import static com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId.PAGE_ID_KARSA_SPEECH;
+import static com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId.PAGE_ID_KARSA_COMMANDS;
+import static com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId.PAGE_ID_KARSA_AI;
+import static com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId.PAGE_ID_KARSA_OTHER;
 import static com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId.PAGE_ID_UPDATE_WELCOME;
 
 import android.accessibilityservice.AccessibilityService;
@@ -105,8 +105,8 @@ final class OnboardingConfigs {
   // Release onboarding pages: a page for each area, with a heading for each feature. Each release
   // replaces these pages and raises NEW_FEATURE_SHOWN_KEY in OnboardingInitiator, so that they show
   // once after the update.
-  static final PageConfig.Builder sandflyGestures =
-      PageConfig.builder(PAGE_ID_SANDFLY_GESTURES, R.string.new_features_0_8_0_gestures_title)
+  static final PageConfig.Builder karsaGestures =
+      PageConfig.builder(PAGE_ID_KARSA_GESTURES, R.string.new_features_0_8_0_gestures_title)
           .addHeading(R.string.new_features_0_8_0_gesture_trainer_heading)
           .addText(R.string.new_features_0_8_0_gesture_trainer)
           .addHeading(R.string.new_features_0_8_0_taps_heading)
@@ -116,8 +116,8 @@ final class OnboardingConfigs {
           .addHeading(R.string.new_features_0_8_0_blackberry_heading)
           .addText(R.string.new_features_0_8_0_blackberry);
 
-  static final PageConfig.Builder sandflyKeyboards =
-      PageConfig.builder(PAGE_ID_SANDFLY_COMMANDS, R.string.new_features_0_8_0_keyboards_title)
+  static final PageConfig.Builder karsaKeyboards =
+      PageConfig.builder(PAGE_ID_KARSA_COMMANDS, R.string.new_features_0_8_0_keyboards_title)
           .addHeading(R.string.new_features_0_8_0_keyboard_practice_heading)
           .addText(R.string.new_features_0_8_0_keyboard_practice)
           .addHeading(R.string.new_features_0_8_0_suggestions_heading)
@@ -131,8 +131,8 @@ final class OnboardingConfigs {
           .addHeading(R.string.new_features_0_8_0_braille_heading)
           .addText(R.string.new_features_0_8_0_braille);
 
-  static final PageConfig.Builder sandflyVoice =
-      PageConfig.builder(PAGE_ID_SANDFLY_OTHER, R.string.new_features_0_8_0_voice_title)
+  static final PageConfig.Builder karsaVoice =
+      PageConfig.builder(PAGE_ID_KARSA_OTHER, R.string.new_features_0_8_0_voice_title)
           .addHeading(R.string.new_features_0_8_0_voice_editing_heading)
           .addText(R.string.new_features_0_8_0_voice_editing)
           .addHeading(R.string.new_features_0_8_0_voice_text_heading)
@@ -144,8 +144,8 @@ final class OnboardingConfigs {
           .addHeading(R.string.new_features_0_8_0_calls_heading)
           .addText(R.string.new_features_0_8_0_calls);
 
-  static final PageConfig.Builder sandflyCommands =
-      PageConfig.builder(PAGE_ID_SANDFLY_AI, R.string.new_features_0_8_0_commands_title)
+  static final PageConfig.Builder karsaCommands =
+      PageConfig.builder(PAGE_ID_KARSA_AI, R.string.new_features_0_8_0_commands_title)
           .addHeading(R.string.new_features_0_8_0_tiles_heading)
           .addText(R.string.new_features_0_8_0_tiles)
           .addHeading(R.string.new_features_0_8_0_search_commands_heading)
@@ -157,8 +157,8 @@ final class OnboardingConfigs {
           .addHeading(R.string.new_features_0_8_0_ai_service_heading)
           .addText(R.string.new_features_0_8_0_ai_service);
 
-  static final PageConfig.Builder sandflySpeech =
-      PageConfig.builder(PAGE_ID_SANDFLY_SPEECH, R.string.new_features_0_8_0_speech_title)
+  static final PageConfig.Builder karsaSpeech =
+      PageConfig.builder(PAGE_ID_KARSA_SPEECH, R.string.new_features_0_8_0_speech_title)
           .addHeading(R.string.new_features_0_8_0_actions_sound_heading)
           .addText(R.string.new_features_0_8_0_actions_sound)
           .addHeading(R.string.new_features_0_8_0_sound_themes_heading)
@@ -265,8 +265,8 @@ final class OnboardingConfigs {
   private static TrainingConfig.Builder constructOnBoardingConfigBuilder() {
     return TrainingConfig.builder(R.string.new_feature_in_talkback_title)
         .setPages(
-            ImmutableList.of(sandflyGestures, sandflyKeyboards, sandflyVoice, sandflyCommands))
-        .addPageEndOfSection(sandflySpeech)
+            ImmutableList.of(karsaGestures, karsaKeyboards, karsaVoice, karsaCommands))
+        .addPageEndOfSection(karsaSpeech)
         .setButtons(DEFAULT_BUTTONS);
   }
 }

@@ -63,7 +63,7 @@ object ImageSharer {
   /** The files kept, so that an app that still reads an earlier one can finish. */
   @VisibleForTesting const val KEPT_FILES = 3
 
-  private const val FILE_PREFIX = "SandFly-"
+  private const val FILE_PREFIX = "Karsa-"
   private const val FILE_SUFFIX = ".png"
   private const val AUTHORITY = BuildConfig.APPLICATION_ID + ".providers.FileProvider"
 

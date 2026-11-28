@@ -61,7 +61,7 @@ object KeyboardPhones {
   private fun isUnihertz(manufacturer: String?): Boolean =
     manufacturer.orEmpty().lowercase(Locale.ROOT).contains("unihertz")
 
-  /** The Unihertz Titan 2 Elite, whose Fn key sends no press SandFly can follow, even as Ctrl. */
+  /** The Unihertz Titan 2 Elite, whose Fn key sends no press Karsa can follow, even as Ctrl. */
   private fun isTitanElite(manufacturer: String?, model: String?): Boolean =
     isUnihertz(manufacturer) && model.orEmpty().uppercase(Locale.ROOT).contains("ELITE")
 
@@ -79,14 +79,14 @@ object KeyboardPhones {
     }
 
   /**
-   * The SandFly key for this phone's keyboard, a key typing doesn't need where it has one, so that
+   * The Karsa key for this phone's keyboard, a key typing doesn't need where it has one, so that
    * Sym stays the keyboard's: Ctrl where the Unihertz Fn key is set to Ctrl, Right Shift on the
    * Unihertz Titan 2 Elite, the Zinwa Q25 and BlackBerry phones with a right Shift, otherwise Sym,
    * or Alt on a keyboard without Sym, as on the first Unihertz Titan.
    */
   @JvmStatic
-  fun sandFlyKey(context: Context): SandFlyKey =
-    sandFlyKey(
+  fun karsaKey(context: Context): KarsaKey =
+    karsaKey(
       Build.MANUFACTURER,
       Build.MODEL,
       hasSym = KeyCharacterMap.deviceHasKey(KeyEvent.KEYCODE_SYM),
@@ -94,21 +94,21 @@ object KeyboardPhones {
       fnIsCtrl = isUnihertz(Build.MANUFACTURER) && isFnSetToCtrl(context),
     )
 
-  internal fun sandFlyKey(
+  internal fun karsaKey(
     manufacturer: String?,
     model: String?,
     hasSym: Boolean,
     hasRightShift: Boolean = false,
     fnIsCtrl: Boolean = false,
-  ): SandFlyKey {
+  ): KarsaKey {
     val maker = manufacturer.orEmpty().lowercase(Locale.ROOT)
     return when {
-      fnIsCtrl && !isTitanElite(manufacturer, model) -> SandFlyKey.CTRL
-      isTitanElite(manufacturer, model) || isZinwaQ25(manufacturer, model) -> SandFlyKey.RIGHT_SHIFT
+      fnIsCtrl && !isTitanElite(manufacturer, model) -> KarsaKey.CTRL
+      isTitanElite(manufacturer, model) || isZinwaQ25(manufacturer, model) -> KarsaKey.RIGHT_SHIFT
       (maker.contains("blackberry") || maker.contains("tcl")) && hasRightShift ->
-        SandFlyKey.RIGHT_SHIFT
-      hasSym -> SandFlyKey.SYM
-      else -> SandFlyKey.ALT
+        KarsaKey.RIGHT_SHIFT
+      hasSym -> KarsaKey.SYM
+      else -> KarsaKey.ALT
     }
   }
 

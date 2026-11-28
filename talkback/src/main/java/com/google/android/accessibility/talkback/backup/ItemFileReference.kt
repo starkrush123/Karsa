@@ -39,7 +39,7 @@ object ItemFileReference {
     val text = StringBuilder()
     text.append(context.assets.open(ASSET).use { it.readBytes().decodeToString() }.trimEnd())
     text.append("\n\n# This phone\n\n")
-    text.append("SandFly ").append(BuildConfig.SANDFLY_VERSION).append(". The lists below are of this phone.\n")
+    text.append("Karsa ").append(BuildConfig.KARSA_VERSION).append(". The lists below are of this phone.\n")
 
     text.append("\n## Gestures\n\n| Key | Gesture |\n| --- | --- |\n")
     for ((key, name) in ItemFiles.gestures(context)) {
@@ -55,9 +55,9 @@ object ItemFileReference {
       }
     }
 
-    text.append("\n## Keys\n\nModifiers: ").append(KeyText.SANDFLY).append(", Shift, Ctrl, Alt, Meta, Sym, Fn.\n\n")
+    text.append("\n## Keys\n\nModifiers: ").append(KeyText.KARSA).append(", Shift, Ctrl, Alt, Meta, Sym, Fn.\n\n")
     text.append("Named keys: ").append(KeyText.namedKeys().joinToString(", ")).append(".\n\n")
-    text.append("SandFly keys of keymaps: ").append(ItemFiles.sandFlyKeyNames().joinToString(", ")).append(".\n")
+    text.append("Karsa keys of keymaps: ").append(ItemFiles.karsaKeyNames().joinToString(", ")).append(".\n")
 
     text.append("\n## Keyboards\n\n| Input method ID | Keyboard |\n| --- | --- |\n")
     val inputMethods = context.getSystemService(InputMethodManager::class.java)?.enabledInputMethodList.orEmpty()

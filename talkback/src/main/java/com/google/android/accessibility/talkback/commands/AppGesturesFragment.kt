@@ -244,7 +244,7 @@ class AppGestureFragment : NotificationCodeFragment(R.string.title_pref_app_gest
 
     /**
      * Opens the screen of [packageName], the app in front, for Gestures for this app. Returns false
-     * when there is no app in front, SandFly is, the device is locked or setup isn't complete.
+     * when there is no app in front, Karsa is, the device is locked or setup isn't complete.
      */
     @JvmStatic
     fun open(context: Context, packageName: String): Boolean {

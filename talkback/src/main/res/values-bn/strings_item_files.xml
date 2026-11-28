@@ -6,17 +6,17 @@
     <string name="item_file_keymaps">কীম্যাপ</string>
     <string name="item_file_exported">এক্সপোর্ট হয়েছে</string>
     <string name="item_file_export_failed">এক্সপোর্ট করা যায়নি</string>
-    <string name="item_file_not_read">এটি SandFly আইটেম ফাইল নয়, অথবা পড়া যায়নি</string>
+    <string name="item_file_not_read">এটি Karsa আইটেম ফাইল নয়, অথবা পড়া যায়নি</string>
     <string name="item_file_settings_file">এটি একটি সেটিংস ফাইল। ব্যাক আপ ও রিস্টোর &gt; সেটিংস ইমপোর্ট করুন-এর মাধ্যমে ইমপোর্ট করুন</string>
-    <string name="item_file_newer">এই ফাইলটি SandFly-এর নতুন ভার্সনের</string>
+    <string name="item_file_newer">এই ফাইলটি Karsa-এর নতুন ভার্সনের</string>
     <string name="item_file_nothing_imported">কিছু ইমপোর্ট হয়নি</string>
     <string name="item_file_imported"><xliff:g id="items" example="2 macros, 1 gesture profile">%1$s</xliff:g> ইমপোর্ট হয়েছে</string>
     <string name="item_file_left_out">বাদ দেওয়া হয়েছে:</string>
     <string name="item_file_problem_not_read"><xliff:g id="kind" example="Macros">%1$s</xliff:g>, আইটেম <xliff:g id="number" example="3">%2$d</xliff:g>: পড়া যায়নি</string>
     <string name="item_file_problem_command"><xliff:g id="item" example="Open mail">%1$s</xliff:g>: অজানা কমান্ড <xliff:g id="command" example="READ_ALL">%2$s</xliff:g></string>
     <string name="item_file_problem_gesture"><xliff:g id="item" example="Reading">%1$s</xliff:g>: অজানা জেসচার <xliff:g id="gesture" example="pref_shortcut_spin">%2$s</xliff:g></string>
-    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: কী বোঝা যায়নি: <xliff:g id="keys" example="SandFly+Foo">%2$s</xliff:g></string>
-    <string name="item_file_problem_keys_taken"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: কী আগে থেকেই ব্যবহার করা হয়েছে: <xliff:g id="keys" example="SandFly+H">%2$s</xliff:g></string>
+    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: কী বোঝা যায়নি: <xliff:g id="keys" example="Karsa+Foo">%2$s</xliff:g></string>
+    <string name="item_file_problem_keys_taken"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: কী আগে থেকেই ব্যবহার করা হয়েছে: <xliff:g id="keys" example="Karsa+H">%2$s</xliff:g></string>
     <string name="item_file_problem_setting"><xliff:g id="item" example="Reading">%1$s</xliff:g>: সেটিং <xliff:g id="key" example="pref_vibration">%2$s</xliff:g> অজানা, প্রোফাইলে থাকতে পারে না, বা এর মানের ধরন ভুল</string>
     <string name="item_file_problem_regex"><xliff:g id="dictionary" example="Speech dictionary">%1$s</xliff:g>: রেগুলার এক্সপ্রেশন প্রত্যাখ্যাত: <xliff:g id="expression" example="(a+)+">%2$s</xliff:g></string>
     <string name="item_file_problem_limit"><xliff:g id="kind" example="Symbol dictionary">%1$s</xliff:g>: সর্বাধিক <xliff:g id="number" example="500">%2$d</xliff:g> টি আইটেম</string>

@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Qator oxirini tekshirish</string>
     <string name="keycombo_menu_review_click">Tekshirish kursori joyida bosish</string>
     <string name="keycombo_menu_review_long_click">Tekshirish kursori joyida bosib turish</string>
-    <string name="keycombo_menu_review_move_to_focus">Tekshirish kursorini SandFly fokusiga oʻtkazish</string>
-    <string name="keycombo_menu_focus_review_cursor">SandFly fokusini tekshirish kursoriga oʻtkazish</string>
+    <string name="keycombo_menu_review_move_to_focus">Tekshirish kursorini Karsa fokusiga oʻtkazish</string>
+    <string name="keycombo_menu_focus_review_cursor">Karsa fokusini tekshirish kursoriga oʻtkazish</string>
     <string name="keycombo_menu_review_cursor_on">Tekshirish kursorini yoqish</string>
     <string name="keycombo_menu_review_cursor_off">Tekshirish kursorini oʻchirish</string>
     <string name="keycombo_menu_recognize_screen_text">Ekrandagi matnni aniqlash</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">Keyingi obyekt yoʻq</string>
     <string name="object_navigation_no_previous">Avvalgi obyekt yoʻq</string>
     <string name="no_focusable_item">Fokuslanadigan element yoʻq</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">SandFly tugmasisiz bosilgan tugmalarni shu ilovaga uzatish</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Karsa tugmasisiz bosilgan tugmalarni shu ilovaga uzatish</string>
     <string name="pass_keys_to_app_on">Tugmalar %1$s ilovasiga uzatilmoqda</string>
     <string name="pass_keys_to_app_off">Tugmalar %1$s ilovasiga uzatilmayapti</string>
     <plurals name="object_navigation_group">
         <item quantity="one">Guruh, %d ta element</item>
         <item quantity="other">Guruh, %d ta element</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">SandFly klaviatura kiritishini yoqish yoki oʻchirish</string>
-    <string name="keyboard_input_off">SandFly klaviatura kiritishi oʻchiq</string>
-    <string name="keyboard_input_on">SandFly klaviatura kiritishi yoniq</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Karsa klaviatura kiritishini yoqish yoki oʻchirish</string>
+    <string name="keyboard_input_off">Karsa klaviatura kiritishi oʻchiq</string>
+    <string name="keyboard_input_on">Karsa klaviatura kiritishi yoniq</string>
 </resources>

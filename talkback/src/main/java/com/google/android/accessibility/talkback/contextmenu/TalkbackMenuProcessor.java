@@ -302,8 +302,8 @@ public class TalkbackMenuProcessor {
     setSkipRefocusAndWindowAnnounce(menu, R.id.pause_backtalk, true);
 
     // The confirmation shows once the menu has closed.
-    setMenuItemShowsDialog(menu, R.id.turn_off_sandfly, true);
-    setMenuItemDeferredType(menu, R.id.turn_off_sandfly, DeferredType.WINDOWS_STABLE);
+    setMenuItemShowsDialog(menu, R.id.turn_off_karsa, true);
+    setMenuItemDeferredType(menu, R.id.turn_off_karsa, DeferredType.WINDOWS_STABLE);
 
     setMenuItemShowsDialog(
         menu,
@@ -677,7 +677,7 @@ public class TalkbackMenuProcessor {
   }
 
   /**
-   * Adds Gestures for this app, which opens the gestures of the app in front, unless SandFly or no
+   * Adds Gestures for this app, which opens the gestures of the app in front, unless Karsa or no
    * app is in front.
    */
   private void addAppGesturesMenuIfValid(ContextMenu menu) {
@@ -687,7 +687,7 @@ public class TalkbackMenuProcessor {
         || !SettingsUtils.allowLinksOutOfSettings(service)) {
       return;
     }
-    // The app in front before the menu opens, as the open menu is SandFly's own window.
+    // The app in front before the menu opens, as the open menu is Karsa's own window.
     String packageName = AppGestures.appShown();
     if (!AppGestureFragment.canOpen(service, packageName)) {
       return;
@@ -845,13 +845,13 @@ public class TalkbackMenuProcessor {
   }
 
   private void addTurnOff(ContextMenu menu) {
-    menu.removeItem(R.id.turn_off_sandfly);
+    menu.removeItem(R.id.turn_off_karsa);
     if (!showMenuItem(R.string.pref_show_context_menu_turn_off_setting_key)) {
       return;
     }
-    // Shares Pause SandFly's order, and is added after it.
+    // Shares Pause Karsa's order, and is added after it.
     menu.add(
-        /* groupId= */ 0, R.id.turn_off_sandfly, ORDER_PAUSE_BACKTALK, R.string.turn_off_talkback);
+        /* groupId= */ 0, R.id.turn_off_karsa, ORDER_PAUSE_BACKTALK, R.string.turn_off_talkback);
   }
 
   private void addTellingTimeActionMenu(ContextMenu menu, SharedPreferences prefs) {

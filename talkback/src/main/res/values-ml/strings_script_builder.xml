@@ -162,7 +162,7 @@
     <string name="script_builder_speech_find">മാറ്റിസ്ഥാപിക്കേണ്ട ടെക്‌സ്റ്റ്</string>
     <string name="script_builder_speech_replace_with">ഇതുപയോഗിച്ച് മാറ്റിസ്ഥാപിക്കുക</string>
     <string name="script_builder_speech_text">ടെക്‌സ്റ്റ്</string>
-    <string name="script_builder_speech_text_help">SandFly പറയുമായിരുന്നത് {text} ആണ്.</string>
+    <string name="script_builder_speech_text_help">Karsa പറയുമായിരുന്നത് {text} ആണ്.</string>
     <string name="script_builder_when_app_leave">ആപ്പ് അടയ്ക്കുമ്പോൾ</string>
     <string name="script_builder_when_text_change">ടെക്‌സ്റ്റ് മാറുമ്പോൾ</string>
     <string name="script_builder_when_content_change">സ്ക്രീൻ മാറുമ്പോൾ</string>
@@ -182,7 +182,7 @@
     <string name="script_builder_time">സമയം</string>
     <string name="script_builder_time_error">08:30 പോലെ ഒരു സമയം നൽകുക</string>
     <string name="script_builder_command_defaults">പങ്കിടുമ്പോഴുള്ള ഡിഫോൾട്ടുകൾ</string>
-    <string name="script_builder_command_menu">SandFly മെനുവിൽ</string>
+    <string name="script_builder_command_menu">Karsa മെനുവിൽ</string>
     <string name="script_builder_command_control">വായനാ നിയന്ത്രണമായി</string>
     <string name="script_builder_command_gesture">ജെസ്‌ച്ചർ</string>
     <string name="script_builder_command_keys">കീകൾ</string>
@@ -219,7 +219,7 @@
         <item quantity="other">%1$d ലെവലുകൾ വരെ</item>
     </plurals>
     <string name="script_builder_change_speech">സംഭാഷണം മാറ്റുക</string>
-    <string name="script_builder_change_speech_summary">ഇനത്തിനായി SandFly പറയുന്നത് നീക്കം ചെയ്യുക, മാറ്റിസ്ഥാപിക്കുക അല്ലെങ്കിൽ പുനഃക്രമീകരിക്കുക</string>
+    <string name="script_builder_change_speech_summary">ഇനത്തിനായി Karsa പറയുന്നത് നീക്കം ചെയ്യുക, മാറ്റിസ്ഥാപിക്കുക അല്ലെങ്കിൽ പുനഃക്രമീകരിക്കുക</string>
     <string name="script_builder_edits">എഡിറ്റുകൾ</string>
     <string name="script_builder_add_edit">എഡിറ്റ് ചേർക്കുക</string>
     <string name="script_builder_edit_remove">ടെക്‌സ്റ്റ് നീക്കം ചെയ്യുക</string>
@@ -272,9 +272,9 @@
     <string name="script_builder_read_place">അതിലെ ഇനം %1$s</string>
     <string name="script_builder_read_text_before">അതിന് മുമ്പുള്ള ടെക്‌സ്റ്റ്</string>
     <string name="script_builder_read_above">ശൂന്യമാണെങ്കിൽ, മുകളിലുള്ള ഇനം ഉപയോഗിക്കുക</string>
-    <string name="script_ai_build">SandFly Pro ഉപയോഗിച്ച് സ്ക്രിപ്റ്റ് നിർമ്മിക്കുക</string>
-    <string name="script_ai_change">SandFly Pro ഉപയോഗിച്ച് മാറ്റുക</string>
-    <string name="script_ai_review">SandFly Pro എഴുതിയത്</string>
+    <string name="script_ai_build">Karsa Pro ഉപയോഗിച്ച് സ്ക്രിപ്റ്റ് നിർമ്മിക്കുക</string>
+    <string name="script_ai_change">Karsa Pro ഉപയോഗിച്ച് മാറ്റുക</string>
+    <string name="script_ai_review">Karsa Pro എഴുതിയത്</string>
     <string name="script_ai_held">അംഗീകരിക്കുന്നതുവരെ അനുവദിക്കില്ല: %1$s</string>
     <string name="script_ai_accept">അംഗീകരിക്കുക</string>
     <string name="script_ai_ask_changes">മാറ്റങ്ങൾ ആവശ്യപ്പെടുക</string>

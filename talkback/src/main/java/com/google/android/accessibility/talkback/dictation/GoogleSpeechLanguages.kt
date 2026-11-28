@@ -106,7 +106,7 @@ object GoogleSpeechLanguages {
 
   /**
    * Opens Speech Recognition & Synthesis's screen that downloads the phone's language. Android
-   * blocks that screen when the app opens it itself, from the background, so SandFly opens it.
+   * blocks that screen when the app opens it itself, from the background, so Karsa opens it.
    */
   fun download(context: Context) {
     val screen =

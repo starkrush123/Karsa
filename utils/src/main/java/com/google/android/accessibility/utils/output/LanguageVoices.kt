@@ -24,7 +24,7 @@ import java.util.Locale
 import java.util.MissingResourceException
 
 /**
- * The languages the user reads, each spoken with SandFly default's voice for it or with a voice
+ * The languages the user reads, each spoken with Karsa default's voice for it or with a voice
  * profile, and the language that text in a script shared by several of them is in unless its
  * letters tell. [LanguageDetector] finds them in text.
  */
@@ -43,11 +43,11 @@ object LanguageVoices {
   const val PREF_IDENTIFY_FROM_WORDS = "pref_identify_languages_from_words"
 
   /** Speech parameter: the ID of the voice profile to say a fragment with. */
-  const val SPEECH_PARAM_PROFILE = "sandfly_language_profile"
+  const val SPEECH_PARAM_PROFILE = "karsa_language_profile"
 
   /** Speech parameters: the fragment's rate and pitch, as factors of the profile's. */
-  const val SPEECH_PARAM_RATE = "sandfly_language_rate"
-  const val SPEECH_PARAM_PITCH = "sandfly_language_pitch"
+  const val SPEECH_PARAM_RATE = "karsa_language_rate"
+  const val SPEECH_PARAM_PITCH = "karsa_language_pitch"
 
   /** What was read from the settings. Languages are by language code. */
   class State(
@@ -109,7 +109,7 @@ object LanguageVoices {
     }
   }
 
-  /** The ID of the voice profile of language [tag], or empty for SandFly default. */
+  /** The ID of the voice profile of language [tag], or empty for Karsa default. */
   @JvmStatic
   fun profileId(prefs: SharedPreferences, tag: String): String =
     prefs.getString(voiceKey(tag), null) ?: ""
@@ -144,7 +144,7 @@ object LanguageVoices {
   }
 
   /**
-   * The voice profile to say text in [locale] with, or null for SandFly's speech voice. A language's
+   * The voice profile to say text in [locale] with, or null for Karsa's speech voice. A language's
    * profile isn't used while it is the voice profile in use.
    */
   @JvmStatic

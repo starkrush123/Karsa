@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">행 끝 검토</string>
     <string name="keycombo_menu_review_click">검토 커서 위치 클릭</string>
     <string name="keycombo_menu_review_long_click">검토 커서 위치 길게 클릭</string>
-    <string name="keycombo_menu_review_move_to_focus">검토 커서를 SandFly 포커스로 이동</string>
-    <string name="keycombo_menu_focus_review_cursor">SandFly 포커스를 검토 커서로 이동</string>
+    <string name="keycombo_menu_review_move_to_focus">검토 커서를 Karsa 포커스로 이동</string>
+    <string name="keycombo_menu_focus_review_cursor">Karsa 포커스를 검토 커서로 이동</string>
     <string name="keycombo_menu_review_cursor_on">검토 커서 켜기</string>
     <string name="keycombo_menu_review_cursor_off">검토 커서 끄기</string>
     <string name="keycombo_menu_recognize_screen_text">화면의 텍스트 인식</string>
@@ -46,13 +46,13 @@
     <string name="object_navigation_no_next">다음 객체 없음</string>
     <string name="object_navigation_no_previous">이전 객체 없음</string>
     <string name="no_focusable_item">포커스 가능한 항목 없음</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">SandFly 키 없이 누른 키를 이 앱에 전달</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Karsa 키 없이 누른 키를 이 앱에 전달</string>
     <string name="pass_keys_to_app_on">%1$s에 키 전달 중</string>
     <string name="pass_keys_to_app_off">%1$s에 키 전달 안함</string>
     <plurals name="object_navigation_group">
         <item quantity="other">그룹, 항목 %d개</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">SandFly 키보드 입력 사용 설정 또는 중지</string>
-    <string name="keyboard_input_off">SandFly 키보드 입력 사용 안함</string>
-    <string name="keyboard_input_on">SandFly 키보드 입력 사용 중</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Karsa 키보드 입력 사용 설정 또는 중지</string>
+    <string name="keyboard_input_off">Karsa 키보드 입력 사용 안함</string>
+    <string name="keyboard_input_on">Karsa 키보드 입력 사용 중</string>
 </resources>

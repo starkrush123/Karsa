@@ -24,7 +24,7 @@ import com.google.android.accessibility.utils.DeprecatedApiNames
 /**
  * What an app's manifest says about direct touch.
  *
- * @property asksForDirectTouch whether direct touch is turned on for the app the first time SandFly
+ * @property asksForDirectTouch whether direct touch is turned on for the app the first time Karsa
  *   sees it: it sets [DirectTouchSettings.CAPABILITY_KEY], declares where it wants direct touch, or
  *   holds the direct touch permission.
  * @property declaration where the app wants direct touch, or null when it doesn't say

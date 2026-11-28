@@ -43,7 +43,7 @@ import java.util.TimeZone
 
 /**
  * Speech at set times: the time, every so often, and a summary of the notifications once a day.
- * The alarms are allowed while the device is idle (Doze), exact when SandFly has Alarms and
+ * The alarms are allowed while the device is idle (Doze), exact when Karsa has Alarms and
  * reminders, and set again after each one and when the settings, time or time zone change.
  */
 class SpokenSchedules(
@@ -185,7 +185,7 @@ class SpokenSchedules(
 
   companion object {
     private const val TAG = "SpokenSchedules"
-    private const val WAKE_LOCK_TAG = "SandFly:SpokenSchedules"
+    private const val WAKE_LOCK_TAG = "Karsa:SpokenSchedules"
     private const val ACTION_CLOCK_SUFFIX = ".SPOKEN_SCHEDULE_CLOCK"
     private const val ACTION_SUMMARY_SUFFIX = ".SPOKEN_SCHEDULE_SUMMARY"
     private const val CLOCK_WAKE_MS = 15_000L

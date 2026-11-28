@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Napauta <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g>. Laske sormet alas yhdessä ja nosta ne yhdessä, nopeasti ja liu\'uttamatta.</string>
     <string name="gesture_trainer_how_taps_quick">Pidä napautukset nopeina ja samassa kohdassa: seuraavan napautuksen on tultava <xliff:g id="gap">%1$d</xliff:g> ms:n kuluessa edellisestä.</string>
     <string name="gesture_trainer_how_hold">Kosketa näyttöä <xliff:g id="fingers">%1$s</xliff:g> yhtä aikaa ja pidä sormet paikallaan liu\'uttamatta vähintään <xliff:g id="hold">%2$d</xliff:g> ms.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Jos muuta komentoa ei ole määritetty, tämä ele poistaa SandFlyn käytöstä. Harjoittelijassa se ei suorita mitään.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Jos muuta komentoa ei ole määritetty, tämä ele poistaa Karsan käytöstä. Harjoittelijassa se ei suorita mitään.</string>
     <string name="gesture_trainer_how_taps_hold">Napauta <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g>, ja jätä viimeisellä napautuksella sormet näytölle paikalleen vähintään <xliff:g id="hold">%3$d</xliff:g> ms.</string>
     <string name="gesture_trainer_how_three_finger_hand">Käytä peukaloa, etusormea ja keskisormea.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Aseta etu- ja keskisormi vierekkäin sekä peukalo ja nimetön muutaman senttimetrin päähän kummallekin puolelle. Tuo sitten kaikki neljä sormenpäätä yhteen pisteeseen.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Ravistukset ovat kevyitä. Suurempi <xliff:g id="setting">%1$s</xliff:g> havaitsee kevyemmät ravistukset ja voi havaita puhelimen kantamisen ravistuksena.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Toinen pyyhkäisy alkaa myöhään. Pidempi <xliff:g id="setting">%1$s</xliff:g> sallii myöhemmän toisen pyyhkäisyn, ja yksittäinen pyyhkäisy odottaa silloin pidempään ennen suorittamista.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> on päällä.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> on pois päältä: kahden sormen pyyhkäisyt vierittävät sovellusta, ja myös edestakainen pyyhkäisy useimmiten vierittää. Kun asetus on päällä, kahden sormen pyyhkäisyt suorittavat SandFlyn komentoja vierittämisen sijaan.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> on pois päältä: kahden sormen pyyhkäisyt vierittävät sovellusta, ja myös edestakainen pyyhkäisy useimmiten vierittää. Kun asetus on päällä, kahden sormen pyyhkäisyt suorittavat Karsan komentoja vierittämisen sijaan.</string>
     <string name="gesture_trainer_measure_first_stroke">ensimmäinen pyyhkäisy <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">toinen pyyhkäisy <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">koko ele <xliff:g id="ms">%1$d</xliff:g> ms</string>

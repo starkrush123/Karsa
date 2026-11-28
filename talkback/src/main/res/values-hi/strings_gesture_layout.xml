@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_gesture_layout">जेस्चर लेआउट</string>
-    <string name="gesture_layout_sandfly">SandFly जेस्चर</string>
+    <string name="gesture_layout_karsa">Karsa जेस्चर</string>
     <string name="gesture_layout_voiceover">VoiceOver जेस्चर</string>
     <string name="gesture_layout_dialog_title">जेस्चर चुनें</string>
-    <string name="title_pref_handle_two_finger_swipes">दो उंगलियों वाले स्वाइप SandFly में हैंडल करें</string>
+    <string name="title_pref_handle_two_finger_swipes">दो उंगलियों वाले स्वाइप Karsa में हैंडल करें</string>
     <string name="title_pref_shortcut_4finger_1tap_top">ऊपर के आधे भाग पर चार उंगलियों से टैप करें</string>
     <string name="title_pref_shortcut_4finger_1tap_bottom">नीचे के आधे भाग पर चार उंगलियों से टैप करें</string>
     <string name="shortcut_speak_position">स्थिति बोलें</string>

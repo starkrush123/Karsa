@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <!-- Title of the gesture trainer, in Tutorial and help, which teaches how to make gestures so that SandFly recognizes them. [CHAR_LIMIT=40] -->
+  <!-- Title of the gesture trainer, in Tutorial and help, which teaches how to make gestures so that Karsa recognizes them. [CHAR_LIMIT=40] -->
   <string name="gesture_trainer_title">Gesture trainer</string>
   <!-- Opening text of the gesture trainer. %1$d is the number of tries for each gesture. -->
   <string name="gesture_trainer_intro">Choose a group of gestures. Each exercise describes a gesture. Make the gesture <xliff:g id="tries">%1$d</xliff:g> times; the result of each try is spoken. After the last try, the screen lists the measurements of each try, what to change and related settings.</string>
@@ -44,7 +44,7 @@
   <string name="gesture_trainer_how_taps">Tap <xliff:g id="taps">%1$s</xliff:g> with <xliff:g id="fingers">%2$s</xliff:g>. Put the fingers down together and lift them together, quickly, without sliding.</string>
   <string name="gesture_trainer_how_taps_quick">Keep the taps quick and in the same spot: the next tap must come within <xliff:g id="gap">%1$d</xliff:g> ms of the last.</string>
   <string name="gesture_trainer_how_hold">Put <xliff:g id="fingers">%1$s</xliff:g> on the screen together and keep them still, without sliding, for at least <xliff:g id="hold">%2$d</xliff:g> ms.</string>
-  <string name="gesture_trainer_how_long_hold_turns_off">With no other command assigned, this gesture turns off SandFly. In the trainer, it runs nothing.</string>
+  <string name="gesture_trainer_how_long_hold_turns_off">With no other command assigned, this gesture turns off Karsa. In the trainer, it runs nothing.</string>
   <string name="gesture_trainer_how_taps_hold">Tap <xliff:g id="taps">%1$s</xliff:g> with <xliff:g id="fingers">%2$s</xliff:g>, and on the last tap leave the fingers on the screen, still, for at least <xliff:g id="hold">%3$d</xliff:g> ms.</string>
   <string name="gesture_trainer_how_three_finger_hand">Use the thumb, index finger and middle finger.</string>
   <string name="gesture_trainer_how_four_finger_pinch_hand">Put the index and middle finger next to each other, and the thumb and ring finger a few centimetres away on either side. Then bring all four fingertips together to one point.</string>
@@ -110,7 +110,7 @@
   <string name="gesture_trainer_measure_corner"><xliff:g id="mm">%1$.0f</xliff:g> mm from the corner\'s edges</string>
   <string name="gesture_trainer_measure_edge">started <xliff:g id="mm">%1$.0f</xliff:g> mm from the edge</string>
 
-  <!-- What the fingers did, said after a try. Values are measured, limits are what SandFly allows. -->
+  <!-- What the fingers did, said after a try. Values are measured, limits are what Karsa allows. -->
   <string name="gesture_trainer_finding_wrong_finger_count">Fingers on the screen: <xliff:g id="fingers">%1$d</xliff:g> instead of <xliff:g id="wanted">%2$d</xliff:g>.</string>
   <string name="gesture_trainer_finding_fingers_landed_apart">The fingers landed <xliff:g id="ms">%1$d</xliff:g> ms apart, and at most <xliff:g id="limit">%2$d</xliff:g> ms is allowed.</string>
   <string name="gesture_trainer_finding_finger_lifted_early">A finger lifted before all fingers were down.</string>
@@ -315,7 +315,7 @@
   <string name="gesture_trainer_advice_shake_sensitivity">Shakes are light. A higher <xliff:g id="setting">%1$s</xliff:g> detects lighter shakes, and may detect carrying the phone as a shake.</string>
   <string name="gesture_trainer_advice_two_stroke_time">The second swipe starts late. A longer <xliff:g id="setting">%1$s</xliff:g> allows a later second swipe, and a single swipe then waits longer before it runs.</string>
   <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> is on.</string>
-  <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> is off: two-finger swipes scroll the app, and a scrub mostly scrolls too. With the setting on, two-finger swipes run SandFly commands instead of scrolling.</string>
+  <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> is off: two-finger swipes scroll the app, and a scrub mostly scrolls too. With the setting on, two-finger swipes run Karsa commands instead of scrolling.</string>
   <string name="gesture_trainer_measure_first_stroke">first swipe <xliff:g id="ms">%1$d</xliff:g> ms</string>
   <string name="gesture_trainer_measure_second_stroke">second swipe <xliff:g id="ms">%1$d</xliff:g> ms</string>
   <string name="gesture_trainer_measure_whole_gesture">whole gesture <xliff:g id="ms">%1$d</xliff:g> ms</string>

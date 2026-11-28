@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_gesture_layout">Набор жестов</string>
-    <string name="gesture_layout_sandfly">Жесты SandFly</string>
+    <string name="gesture_layout_karsa">Жесты Karsa</string>
     <string name="gesture_layout_voiceover">Жесты VoiceOver</string>
     <string name="gesture_layout_dialog_title">Выберите жесты</string>
-    <string name="title_pref_handle_two_finger_swipes">Обрабатывать свайпы двумя пальцами в SandFly</string>
+    <string name="title_pref_handle_two_finger_swipes">Обрабатывать свайпы двумя пальцами в Karsa</string>
     <string name="title_pref_shortcut_4finger_1tap_top">Нажатие четырьмя пальцами в верхней половине</string>
     <string name="title_pref_shortcut_4finger_1tap_bottom">Нажатие четырьмя пальцами в нижней половине</string>
     <string name="shortcut_speak_position">Озвучить позицию</string>

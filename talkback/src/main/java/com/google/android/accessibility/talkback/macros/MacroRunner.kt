@@ -93,7 +93,7 @@ object MacroRunner {
 
   /**
    * Runs the command [value]: the macro whose command it is, or [Macros.STOP_COMMAND]. Returns
-   * false when there is no such macro or SandFly isn't running.
+   * false when there is no such macro or Karsa isn't running.
    */
   @JvmStatic
   fun runCommand(value: String): Boolean {
@@ -126,7 +126,7 @@ object MacroRunner {
   /**
    * Runs [steps] as a macro that isn't saved, as a voice command does, stopping the macro running.
    * With [quiet], a step that fails says nothing. [onDone] gets whether every step ran, unless the
-   * run is stopped. Returns false when SandFly isn't running.
+   * run is stopped. Returns false when Karsa isn't running.
    */
   @JvmStatic
   fun runSteps(steps: List<Macros.Step>, quiet: Boolean, onDone: (Boolean) -> Unit): Boolean {
@@ -137,7 +137,7 @@ object MacroRunner {
 
   /**
    * Runs [macro], which isn't one of the user's own, such as one a script gives, when its
-   * condition is met, stopping the macro running. Returns false when SandFly isn't running.
+   * condition is met, stopping the macro running. Returns false when Karsa isn't running.
    */
   @JvmStatic
   @JvmOverloads
@@ -154,7 +154,7 @@ object MacroRunner {
   /** The kinds of address an Open link step opens. */
   private val LINK_SCHEMES = setOf("http", "https", "mailto", "tel", "sms", "smsto", "geo", "market")
 
-  /** SandFly's sounds a Play sound step plays, by [Macros.SOUNDS] names. */
+  /** Karsa's sounds a Play sound step plays, by [Macros.SOUNDS] names. */
   private val SOUNDS: Map<String, Int> =
     mapOf(
       "focus" to R.raw.focus,
@@ -390,7 +390,7 @@ object MacroRunner {
       mainHandler.postAtTime({ ifActive(block) }, this, SystemClock.uptimeMillis() + delayMs)
     }
 
-    /** Runs [block] while the run is active, or else ends it, as when SandFly has been turned off. */
+    /** Runs [block] while the run is active, or else ends it, as when Karsa has been turned off. */
     private fun ifActive(block: () -> Unit) {
       if (active) block() else done()
     }
@@ -829,7 +829,7 @@ object MacroRunner {
     }
 
     /**
-     * Speaks the name of the item [item] found for [step], as SandFly speaks it, without moving
+     * Speaks the name of the item [item] found for [step], as Karsa speaks it, without moving
      * accessibility focus, and goes on.
      */
     private fun speakItem(index: Int, step: Macros.Step, item: ItemToSpeak) {
@@ -849,7 +849,7 @@ object MacroRunner {
     }
 
     /**
-     * The name SandFly speaks for [node]: its label from a script, screen recognition or a custom
+     * The name Karsa speaks for [node]: its label from a script, screen recognition or a custom
      * label, its description or text, or its hint. Null when it has none.
      */
     private fun itemName(node: AccessibilityNodeInfoCompat): CharSequence? {
@@ -975,7 +975,7 @@ object MacroRunner {
   /**
    * The item whose text or description is [label], ignoring case, or else the first one whose text
    * or description contains it or, for a regular expression, matches it, in the active window
-   * first, then from the top window down. SandFly's own overlays are left out.
+   * first, then from the top window down. Karsa's own overlays are left out.
    */
   private fun findItem(
     service: TalkBackService,
@@ -1221,7 +1221,7 @@ object MacroRunner {
 
   /**
    * The largest visible item that can do [action], a scroll, in the active window, or else in the
-   * top window that has one. SandFly's own overlays and the keyboard are left out.
+   * top window that has one. Karsa's own overlays and the keyboard are left out.
    */
   private fun largestList(service: TalkBackService, action: Int): AccessibilityNodeInfo? {
     val roots =
@@ -1295,7 +1295,7 @@ object MacroRunner {
   private val NO_POSITION = Any()
 
   /**
-   * [node], or the nearest item above it that SandFly moves accessibility focus to, or [node] when
+   * [node], or the nearest item above it that Karsa moves accessibility focus to, or [node] when
    * there is none. Called on the search thread.
    */
   private fun focusTarget(node: AccessibilityNodeInfo): AccessibilityNodeInfoCompat {

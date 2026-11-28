@@ -2,11 +2,11 @@ plugins {
     id 'com.android.application'
 }
 
-// The SandFly add-on: published outside Google Play, with the features that SandFly's Google Play
-// build leaves out. It runs Shizuku's shell service for SandFly. It must be signed with SandFly's
-// key, since only apps signed with that key may bind to it, and SandFly checks the add-on's key.
+// The Karsa add-on: published outside Google Play, with the features that Karsa's Google Play
+// build leaves out. It runs Shizuku's shell service for Karsa. It must be signed with Karsa's
+// key, since only apps signed with that key may bind to it, and Karsa checks the add-on's key.
 android {
-    namespace = "io.github.aaron_gh.sandfly.addon"
+    namespace = "io.github.starkrush123.karsa.addon"
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
@@ -24,7 +24,7 @@ android {
         applicationId = "io.github.starkrush123.karsa.addon"
         // Numbered as Karsa is, so that Shizuku starts the new shell service after an update.
         versionCode = 100000000 + rootProject.gitCommitCount
-        versionName = rootProject.sandflyVersionName
+        versionName = rootProject.karsaVersionName
         minSdk = 26
         targetSdk = 36
     }

@@ -6,7 +6,7 @@
     <string name="new_features_0_8_0_commands_title">Komandat dhe cilësimet</string>
     <string name="new_features_0_8_0_speech_title">Tingulli, ligjërimi dhe njohja</string>
     <string name="new_features_0_8_0_gesture_trainer_heading">Trajneri i gjesteve</string>
-    <string name="new_features_0_8_0_gesture_trainer">Trajneri i gjesteve mat gjestet e tua në krahasim me kufijtë që përdor SandFly dhe tregon cilësimet që duhen ndryshuar. Shko te Cilësimet, Ndihma dhe komentet, Trajneri i gjesteve, zgjidh një grup dhe bëj çdo gjest 3 herë. Kërkon Android 13 ose më të ri.</string>
+    <string name="new_features_0_8_0_gesture_trainer">Trajneri i gjesteve mat gjestet e tua në krahasim me kufijtë që përdor Karsa dhe tregon cilësimet që duhen ndryshuar. Shko te Cilësimet, Ndihma dhe komentet, Trajneri i gjesteve, zgjidh një grup dhe bëj çdo gjest 3 herë. Kërkon Android 13 ose më të ri.</string>
     <string name="new_features_0_8_0_taps_heading">Trokit tri herë dhe Trokit katër herë</string>
     <string name="new_features_0_8_0_taps">Trokitje me një gisht kudo në ekran. Shko te Cilësimet, Gjestet, 1 gisht. Si parazgjedhje nuk kanë komandë dhe kërkojnë Android 13 ose më të ri.</string>
     <string name="new_features_0_8_0_hold_touch_heading">Mbaj një prekje te artikulli në fokus</string>
@@ -14,15 +14,15 @@
     <string name="new_features_0_8_0_blackberry_heading">Modaliteti BlackBerry</string>
     <string name="new_features_0_8_0_blackberry">Gjeste, taste dhe tinguj të ngjashëm me ato të BlackBerry 10 Screen Reader. Shko te Cilësimet, Profilet e cilësimeve, Modaliteti BlackBerry, ose përdor komandën “Aktivizo ose çaktivizo modalitetin BlackBerry”.</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">Praktika e tastierës</string>
-    <string name="new_features_0_8_0_keyboard_practice">SandFly thotë çdo tast që shtyp dhe komandën që ai ekzekuton, pa e ekzekutuar. Shko te Cilësimet, Ndihma dhe komentet, Praktika e tastierës, ose shtyp Tasti i SandFly + K në Harta e tasteve e VoiceOver. Shtyp përsëri tastet, Prapa ose Escape për të ndaluar.</string>
+    <string name="new_features_0_8_0_keyboard_practice">Karsa thotë çdo tast që shtyp dhe komandën që ai ekzekuton, pa e ekzekutuar. Shko te Cilësimet, Ndihma dhe komentet, Praktika e tastierës, ose shtyp Tasti i Karsa + K në Harta e tasteve e VoiceOver. Shtyp përsëri tastet, Prapa ose Escape për të ndaluar.</string>
     <string name="new_features_0_8_0_suggestions_heading">Korrigjim automatik dhe Sugjerime fjalësh</string>
-    <string name="new_features_0_8_0_suggestions">Tastiera SandFly mund të korrigjojë fjalët e shkruara gabim dhe të listojë sugjerime për fjalën që shkruan. Shigjeta lart dhe Shigjeta poshtë lëvizin nëpër sugjerime, dhe Enter shkruan njërin prej tyre. Shko te Cilësimet, Të shkruarit, Tastiera fizike. Të dyja janë të çaktivizuara si parazgjedhje.</string>
+    <string name="new_features_0_8_0_suggestions">Tastiera Karsa mund të korrigjojë fjalët e shkruara gabim dhe të listojë sugjerime për fjalën që shkruan. Shigjeta lart dhe Shigjeta poshtë lëvizin nëpër sugjerime, dhe Enter shkruan njërin prej tyre. Shko te Cilësimet, Të shkruarit, Tastiera fizike. Të dyja janë të çaktivizuara si parazgjedhje.</string>
     <string name="new_features_0_8_0_password_heading">Thuaj karakteret e fjalëkalimit</string>
-    <string name="new_features_0_8_0_password">Me tastierën SandFly, SandFly thotë karakteret e shkruara në një fushë fjalëkalimi. Shko te Cilësimet, Të shkruarit, Tastiera fizike, Thuaj karakteret e fjalëkalimit. Gërmëzo fushën e fjalëkalimit, te Cilësimet, Komandat, Redaktimi i tekstit, e gërmëzon fushën.</string>
+    <string name="new_features_0_8_0_password">Me tastierën Karsa, Karsa thotë karakteret e shkruara në një fushë fjalëkalimi. Shko te Cilësimet, Të shkruarit, Tastiera fizike, Thuaj karakteret e fjalëkalimit. Gërmëzo fushën e fjalëkalimit, te Cilësimet, Komandat, Redaktimi i tekstit, e gërmëzon fushën.</string>
     <string name="new_features_0_8_0_send_key_heading">Tasti Dërgo</string>
     <string name="new_features_0_8_0_send_key">Në një telefon me tastierë, tasti Dërgo shtyp butonin Dërgo në aplikacionet e mesazheve.</string>
     <string name="new_features_0_8_0_browse_mode_heading">Kërkim i shpejtë dhe modaliteti i shfletimit</string>
-    <string name="new_features_0_8_0_browse_mode">Në modalitetin e shfletimit, tasti i kërkimit të shpejtë me një shkronjë kalon te artikulli tjetër që fillon me atë shkronjë. Shko te Cilësimet, Shkurtoret e tastierës, Kërkim i shpejtë. Harta me taste të vetme për telefon me tastierë ka modalitetin e shfletimit: shtyp dy herë tastin e SandFly.</string>
+    <string name="new_features_0_8_0_browse_mode">Në modalitetin e shfletimit, tasti i kërkimit të shpejtë me një shkronjë kalon te artikulli tjetër që fillon me atë shkronjë. Shko te Cilësimet, Shkurtoret e tastierës, Kërkim i shpejtë. Harta me taste të vetme për telefon me tastierë ka modalitetin e shfletimit: shtyp dy herë tastin e Karsa.</string>
     <string name="new_features_0_8_0_braille_heading">Braja</string>
     <string name="new_features_0_8_0_braille">Tabela të reja breil: Indonezisht dhe Breil Unicode. Shko te Cilësimet, Braja, Tastiera breil, Gjuhët, Shto një gjuhë. Mbaje tastierën të hapur pas dërgimit dhe Kthehu te tastiera e mëparshme ndodhen te Cilësimet, Braja, Tastiera breil.</string>
     <string name="new_features_0_8_0_voice_editing_heading">Nis redaktimin me zë</string>
@@ -38,7 +38,7 @@
     <string name="new_features_0_8_0_tiles_heading">Pllakat e aplikacioneve dhe Pllakat e sistemit</string>
     <string name="new_features_0_8_0_tiles">Kategori komandash që aktivizojnë pllakat e cilësimeve të shpejta. Shko te Cilësimet, Komandat.</string>
     <string name="new_features_0_8_0_search_commands_heading">Kërko komanda</string>
-    <string name="new_features_0_8_0_search_commands">Fusha e kërkimit në krye të Cilësimet, Komandat liston komandat që përputhen me fjalët që shkruan. Ekrani i çdo komande ka Kryej gjestin, Ekzekuto komandën dhe Shto te menyja e SandFly.</string>
+    <string name="new_features_0_8_0_search_commands">Fusha e kërkimit në krye të Cilësimet, Komandat liston komandat që përputhen me fjalët që shkruan. Ekrani i çdo komande ka Kryej gjestin, Ekzekuto komandën dhe Shto te menyja e Karsa.</string>
     <string name="new_features_0_8_0_help_heading">Ndihma</string>
     <string name="new_features_0_8_0_help">Ndihma, në shiritin e aplikacionit të ekraneve të cilësimeve, hap seksionin e udhëzuesit të përdoruesit për atë ekran.</string>
     <string name="new_features_0_8_0_script_code_heading">Kodi i skriptit</string>

@@ -39,7 +39,7 @@ import com.google.android.accessibility.utils.output.FailoverTextToSpeech
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 
 /**
- * Leaves unsaid what apps and keyboards that speak by themselves cause SandFly to say:
+ * Leaves unsaid what apps and keyboards that speak by themselves cause Karsa to say:
  * - Speak only focus moved by the user: in all apps or in the chosen apps, focus that the app moved,
  *   announcements, live regions and window titles are not spoken. Focus that the user moved by
  *   touch, gestures, keys, a braille display or commands is.
@@ -76,7 +76,7 @@ object AppSpeechFilter {
   enum class Source {
     /** Focus the user moved: touch exploration, gestures, keys, braille display, commands. */
     USER_FOCUS,
-    /** Focus an app moved, or that SandFly moved after a window or input focus change. */
+    /** Focus an app moved, or that Karsa moved after a window or input focus change. */
     APP_FOCUS,
     /** An announcement, a live region change, a window title or a window change. */
     APP_SPEECH,
@@ -96,7 +96,7 @@ object AppSpeechFilter {
     val assistantShown: Boolean = false,
     /** The package of the keyboard with its own speech that is shown, or null. */
     val keyboardPackage: String? = null,
-    /** SandFly's own package, whose screens and overlays are always spoken. */
+    /** Karsa's own package, whose screens and overlays are always spoken. */
     val ownPackage: String? = null,
   ) {
     /** Whether anything can be left unsaid. */
@@ -118,7 +118,7 @@ object AppSpeechFilter {
   // assistant or call plays audio is on.
   @Volatile private var watchesAssistant = false
   // Voice interaction windows on screen by ID, and whether each counts as an assistant's: false
-  // for System UI's and SandFly's own. Main thread only.
+  // for System UI's and Karsa's own. Main thread only.
   private val assistantWindows = HashMap<Int, Boolean>()
 
   /** Whether any speech can be left unsaid now; false while the settings are at their defaults. */
@@ -168,7 +168,7 @@ object AppSpeechFilter {
 
   /**
    * Whether focus set by an action of [sourceAction], one of [FocusActionInfo]'s source actions,
-   * was moved by the user. Focus SandFly moves after a window change, a scroll or input focus is
+   * was moved by the user. Focus Karsa moves after a window change, a scroll or input focus is
    * counted as moved by the app, as the app may have caused it.
    */
   @JvmStatic
@@ -200,7 +200,7 @@ object AppSpeechFilter {
 
   /**
    * Whether a voice interaction window with [packageName] at its root counts as an assistant's: not
-   * System UI's or SandFly's own. A window without content yet, such as a voice interaction
+   * System UI's or Karsa's own. A window without content yet, such as a voice interaction
    * starting window, counts.
    */
   @VisibleForTesting
@@ -334,7 +334,7 @@ object AppSpeechFilter {
 
   /**
    * Whether another app plays assistant or call audio, from the [usages] of the audio playing,
-   * SandFly's own speech usage [ownUsage] and the audio [mode]. SandFly's speech never has the
+   * Karsa's own speech usage [ownUsage] and the audio [mode]. Karsa's speech never has the
    * assistant usage. When it has the voice communication usage, its players can't be told apart
    * from an app's, and the audio mode of an app call counts instead.
    */
@@ -405,7 +405,7 @@ object AppSpeechFilter {
     }
   }
 
-  /** Stops watching, as SandFly stops. */
+  /** Stops watching, as Karsa stops. */
   @JvmStatic
   @MainThread
   fun stop() {

@@ -162,7 +162,7 @@
     <string name="script_builder_speech_find">Texti sem á að skipta út</string>
     <string name="script_builder_speech_replace_with">Skipta út fyrir</string>
     <string name="script_builder_speech_text">Texti</string>
-    <string name="script_builder_speech_text_help">{text} er það sem SandFly myndi segja.</string>
+    <string name="script_builder_speech_text_help">{text} er það sem Karsa myndi segja.</string>
     <string name="script_builder_when_app_leave">Þegar forritinu er lokað</string>
     <string name="script_builder_when_text_change">Þegar texti breytist</string>
     <string name="script_builder_when_content_change">Þegar skjárinn breytist</string>
@@ -182,7 +182,7 @@
     <string name="script_builder_time">Tími</string>
     <string name="script_builder_time_error">Sláðu inn tíma, t.d. 08:30</string>
     <string name="script_builder_command_defaults">Sjálfgefið þegar deilt er</string>
-    <string name="script_builder_command_menu">Í SandFly-valmynd</string>
+    <string name="script_builder_command_menu">Í Karsa-valmynd</string>
     <string name="script_builder_command_control">Sem lesstýring</string>
     <string name="script_builder_command_gesture">Bending</string>
     <string name="script_builder_command_keys">Lyklar</string>
@@ -219,7 +219,7 @@
         <item quantity="other">Allt að %1$d stigum</item>
     </plurals>
     <string name="script_builder_change_speech">Breyta tali</string>
-    <string name="script_builder_change_speech_summary">Fjarlægja, skipta út eða endurraða því sem SandFly segir fyrir atriðið</string>
+    <string name="script_builder_change_speech_summary">Fjarlægja, skipta út eða endurraða því sem Karsa segir fyrir atriðið</string>
     <string name="script_builder_edits">Breytingar</string>
     <string name="script_builder_add_edit">Bæta við breytingu</string>
     <string name="script_builder_edit_remove">Fjarlægja texta</string>
@@ -272,9 +272,9 @@
     <string name="script_builder_read_place">Atriði %1$s inni í því</string>
     <string name="script_builder_read_text_before">Texti á undan</string>
     <string name="script_builder_read_above">Ef autt, nota atriðið fyrir ofan</string>
-    <string name="script_ai_build">Smíða skriftu með SandFly Pro</string>
-    <string name="script_ai_change">Breyta með SandFly Pro</string>
-    <string name="script_ai_review">Skrifað af SandFly Pro</string>
+    <string name="script_ai_build">Smíða skriftu með Karsa Pro</string>
+    <string name="script_ai_change">Breyta með Karsa Pro</string>
+    <string name="script_ai_review">Skrifað af Karsa Pro</string>
     <string name="script_ai_held">Ekki leyft fyrr en samþykkt: %1$s</string>
     <string name="script_ai_accept">Samþykkja</string>
     <string name="script_ai_ask_changes">Biðja um breytingar</string>

@@ -21,14 +21,14 @@
     <string name="command_replace_gesture"><xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g> spouští příkaz <xliff:g id="old_command" example="Read from top">%2$s</xliff:g>. Použít ho místo toho pro příkaz <xliff:g id="new_command" example="Describe image">%3$s</xliff:g>?</string>
     <string name="commands_category_activation">Aktivace</string>
     <string name="commands_category_media">Média a hlasitost</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">Posouvání</string>
     <string name="commands_category_speech">Řeč</string>
     <string name="commands_category_tables">Tabulky</string>
     <string name="commands_category_web">Web</string>
     <string name="item_list_current">Aktuální</string>
     <string name="item_list_not_in_reading_controls">Mimo ovládání čtení</string>
-    <string name="item_list_not_in_sandfly_menu">Mimo nabídku SandFly</string>
+    <string name="item_list_not_in_karsa_menu">Mimo nabídku Karsa</string>
     <string name="item_list_options">Možnosti</string>
     <string name="sounds_category_sounds">Zvuky</string>
     <string name="sounds_category_vibration">Vibrace</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm">Smazat <xliff:g id="name" example="AI">%1$s</xliff:g> a vše v ní?</string>
     <string name="menu_moved">Přesunuto do: <xliff:g id="place" example="AI">%1$s</xliff:g></string>
     <string name="menu_reset">Obnovit výchozí</string>
-    <string name="menu_reset_confirm">Obnovit výchozí položky a pořadí nabídky SandFly?</string>
+    <string name="menu_reset_confirm">Obnovit výchozí položky a pořadí nabídky Karsa?</string>
     <string name="menu_assign">Gesta a klávesová zkratka</string>
     <string name="shortcut_app_gestures_for_app">Gesta pro tuto aplikaci</string>
     <string name="title_pref_shizuku_root_screen">Shizuku a root</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">Proveďte gesto.</string>
     <string name="command_gesture_not_assignable"><xliff:g id="gesture" example="Pinch">%1$s</xliff:g> nelze přiřadit</string>
     <string name="command_run">Spustit příkaz</string>
-    <string name="command_add_to_sandfly_menu">Přidat do nabídky SandFly</string>
-    <string name="command_remove_from_sandfly_menu">Odebrat z nabídky SandFly</string>
-    <string name="command_added_to_sandfly_menu">Přidáno do nabídky SandFly: <xliff:g id="command" example="Describe image">%1$s</xliff:g></string>
-    <string name="command_removed_from_sandfly_menu">Odebráno z nabídky SandFly: <xliff:g id="command" example="Describe image">%1$s</xliff:g></string>
+    <string name="command_add_to_karsa_menu">Přidat do nabídky Karsa</string>
+    <string name="command_remove_from_karsa_menu">Odebrat z nabídky Karsa</string>
+    <string name="command_added_to_karsa_menu">Přidáno do nabídky Karsa: <xliff:g id="command" example="Describe image">%1$s</xliff:g></string>
+    <string name="command_removed_from_karsa_menu">Odebráno z nabídky Karsa: <xliff:g id="command" example="Describe image">%1$s</xliff:g></string>
     <string name="commands_search_hint">Hledat příkazy</string>
     <plurals name="commands_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> příkaz</item>

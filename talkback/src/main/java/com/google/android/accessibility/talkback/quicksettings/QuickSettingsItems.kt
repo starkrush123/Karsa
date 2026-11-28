@@ -24,7 +24,7 @@ import androidx.core.content.edit
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 
-/** A control of SandFly's own, which the quick settings panel can show. */
+/** A control of Karsa's own, which the quick settings panel can show. */
 enum class QuickControl(@StringRes val title: Int, val kind: Kind) {
   WIFI(R.string.quick_settings_wifi, Kind.SWITCH),
   BLUETOOTH(R.string.quick_settings_bluetooth, Kind.SWITCH),
@@ -78,7 +78,7 @@ enum class QuickControl(@StringRes val title: Int, val kind: Kind) {
   }
 }
 
-/** Something in the quick settings panel: one of SandFly's controls, or an app's tile. */
+/** Something in the quick settings panel: one of Karsa's controls, or an app's tile. */
 sealed class QuickItem {
   abstract val id: String
 
@@ -167,7 +167,7 @@ object QuickSettingsItems {
   }
 
   /**
-   * SandFly's control for a tile of the system's own, by the tile's spec on Pixels and Galaxy
+   * Karsa's control for a tile of the system's own, by the tile's spec on Pixels and Galaxy
    * phones, so that the system tile is added as the control, which works without the system's
    * quick settings.
    */

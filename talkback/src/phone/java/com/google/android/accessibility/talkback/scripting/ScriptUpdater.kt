@@ -30,8 +30,8 @@ import org.json.JSONException
 /**
  * Keeps installed scripts up to date from the sources they came from. A newer version is
  * installed on its own only when nothing the user agreed to changes: the same author, no new
- * permissions, made for this SandFly, and from the script's own source. Scripts installed before
- * SandFly kept their source are updated that way only from SandFly's own scripts. Any other newer
+ * permissions, made for this Karsa, and from the script's own source. Scripts installed before
+ * Karsa kept their source are updated that way only from Karsa's own scripts. Any other newer
  * version is listed in Scripts, to be installed after the usual question.
  */
 object ScriptUpdater {
@@ -173,7 +173,7 @@ object ScriptUpdater {
             unchecked += script.id
             continue
           } catch (e: IllegalArgumentException) {
-            // Not a script SandFly can read, such as one with a broken manifest.
+            // Not a script Karsa can read, such as one with a broken manifest.
             continue
           }
         val manifest = pkg.manifest
@@ -181,7 +181,7 @@ object ScriptUpdater {
         if (compareVersions(manifest.version, script.manifest.version) <= 0) break
         val origin = originOf(source, file.file)
         val ownSource = script.origin == origin || (script.origin.isEmpty() && source.address == official)
-        // SandFly's own scripts update on their own only when SandFly signed the new version, so
+        // Karsa's own scripts update on their own only when Karsa signed the new version, so
         // that someone who can change that repository can't change the installed scripts.
         val safe =
           ownSource &&

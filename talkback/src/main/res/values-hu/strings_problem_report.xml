@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">Reprodukálás lépései</string>
     <string name="title_pref_problem_report_email">E-mail-cím a válaszokhoz</string>
     <string name="title_pref_problem_report_device">Eszközadatok csatolása</string>
-    <string name="title_pref_problem_report_log">SandFly-napló csatolása</string>
+    <string name="title_pref_problem_report_log">Karsa-napló csatolása</string>
     <string name="summary_pref_problem_report_log">Tartalmazhat szöveget a képernyőről</string>
     <string name="title_pref_problem_report_send">Küldés</string>
     <string name="summary_pref_problem_report_sending">Küldés</string>

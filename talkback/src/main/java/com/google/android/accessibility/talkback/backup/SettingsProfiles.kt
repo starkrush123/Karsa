@@ -42,14 +42,14 @@ import java.util.function.Consumer
  * Settings profiles: named sets of settings that replace the settings while a profile is used. A
  * profile is used when it is chosen to be used everywhere, or in its apps and contexts: web content,
  * continuous reading, text editing and while one of its keyboards is shown. When profiles in use
- * set the same setting, the chosen one wins, then the one higher in the list. Profiles with triggers aren't used in SandFly's own app,
+ * set the same setting, the chosen one wins, then the one higher in the list. Profiles with triggers aren't used in Karsa's own app,
  * so that its settings show the settings without them.
  *
  * A setting changed while a profile sets it is saved to that profile. Other settings changed are
  * the settings without profiles, except while a profile's settings are being changed
  * ([startEditing]), when every setting changed goes to that profile.
  *
- * API keys, the SandFly Pro licence and the state of this phone are not in profiles; see
+ * API keys, the Karsa Pro licence and the state of this phone are not in profiles; see
  * [SettingsBackup.profileValues].
  */
 object SettingsProfiles {
@@ -231,7 +231,7 @@ object SettingsProfiles {
   }
 
   /**
-   * Notes the app whose window is shown. An accessibility [overlay], such as the SandFly menu, is
+   * Notes the app whose window is shown. An accessibility [overlay], such as the Karsa menu, is
    * shown over the app, whose profiles and web and editing state stay.
    */
   @JvmStatic
@@ -244,7 +244,7 @@ object SettingsProfiles {
     inWeb = false
     inEditing = false
     val context = appContext ?: return
-    // Leaving SandFly's settings ends changing a profile's settings.
+    // Leaving Karsa's settings ends changing a profile's settings.
     if (editingId != null && shown != context.packageName) {
       executor.execute { finishEditingNow(context) }
     }
@@ -305,7 +305,7 @@ object SettingsProfiles {
     if (watchesReading) appContext?.let { scheduleApply(it) }
   }
 
-  /** Forgets where the user was, once SandFly stops, so that only the chosen profile applies. */
+  /** Forgets where the user was, once Karsa stops, so that only the chosen profile applies. */
   @JvmStatic
   fun onServiceStopped(context: Context) {
     app = ""
@@ -605,7 +605,7 @@ object SettingsProfiles {
    */
   @JvmStatic
   fun finishEditing(context: Context, onDone: Consumer<String?>) {
-    // Also when SandFly's process stopped while the settings were being changed.
+    // Also when Karsa's process stopped while the settings were being changed.
     inBackground(context, { finishEditingNow(it) }, onDone)
   }
 

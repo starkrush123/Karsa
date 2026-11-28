@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Ýttu <xliff:g id="taps">%1$s</xliff:g> með <xliff:g id="fingers">%2$s</xliff:g>. Settu fingurna niður saman og lyftu þeim saman, hratt, án þess að renna.</string>
     <string name="gesture_trainer_how_taps_quick">Hafðu bönkin hröð og á sama stað: næsta bank verður að koma innan <xliff:g id="gap">%1$d</xliff:g> ms frá því síðasta.</string>
     <string name="gesture_trainer_how_hold">Snertu skjáinn samtímis með <xliff:g id="fingers">%1$s</xliff:g> og haltu snertingunni kyrri, án þess að renna, í að minnsta kosti <xliff:g id="hold">%2$d</xliff:g> ms.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Ef engin önnur skipun er úthlutuð slekkur þessi bending á SandFly. Í þjálfanum keyrir hún ekkert.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Ef engin önnur skipun er úthlutuð slekkur þessi bending á Karsa. Í þjálfanum keyrir hún ekkert.</string>
     <string name="gesture_trainer_how_taps_hold">Ýttu <xliff:g id="taps">%1$s</xliff:g> með <xliff:g id="fingers">%2$s</xliff:g> og í síðasta bankinu skaltu láta fingurna liggja kyrra á skjánum í að minnsta kosti <xliff:g id="hold">%3$d</xliff:g> ms.</string>
     <string name="gesture_trainer_how_three_finger_hand">Notaðu þumalfingur, vísifingur og löngutöng.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Settu vísifingur og löngutöng hlið við hlið, og þumalfingur og baugfingur nokkra sentimetra frá, sitt hvorum megin. Færðu síðan alla fjóra fingurgómana saman í einn punkt.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Hristingar eru léttir. Hærra gildi í <xliff:g id="setting">%1$s</xliff:g> greinir léttari hristinga, og getur greint það að bera símann sem hristing.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Seinna strokið byrjar seint. Hærra gildi í <xliff:g id="setting">%1$s</xliff:g> leyfir seinna strok sem byrjar síðar, og stakt strok bíður þá lengur áður en það keyrir.</string>
     <string name="gesture_trainer_scrub_two_finger_on">Kveikt er á <xliff:g id="setting">%1$s</xliff:g>.</string>
-    <string name="gesture_trainer_scrub_two_finger_off">Slökkt er á <xliff:g id="setting">%1$s</xliff:g>: strok með tveimur fingrum fletta í forritinu, og hraðstrok flettir oftast líka. Þegar kveikt er á stillingunni keyra strok með tveimur fingrum SandFly-skipanir í stað þess að fletta.</string>
+    <string name="gesture_trainer_scrub_two_finger_off">Slökkt er á <xliff:g id="setting">%1$s</xliff:g>: strok með tveimur fingrum fletta í forritinu, og hraðstrok flettir oftast líka. Þegar kveikt er á stillingunni keyra strok með tveimur fingrum Karsa-skipanir í stað þess að fletta.</string>
     <string name="gesture_trainer_measure_first_stroke">fyrra strok <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">seinna strok <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">öll bendingin <xliff:g id="ms">%1$d</xliff:g> ms</string>

@@ -37,7 +37,7 @@
     <string name="notification_private_format_message">Казва се вместо съдържанието на лично известие. Заместители: {app}, {category} и {time}.</string>
     <string name="notification_category_voice">Глас</string>
     <string name="notification_voice_title">Глас</string>
-    <string name="notification_voice_sandfly">Гласът на SandFly</string>
+    <string name="notification_voice_karsa">Гласът на Karsa</string>
     <string name="notification_detect_language_title">Откриване на език</string>
     <string name="notification_detect_language_summary">Всяко известие се чете на езика, на който е написано. Изисква „Автоматично превключване на езика“ в „Говор“.</string>
     <string name="notification_sound_before_title">Звук преди известия</string>
@@ -117,7 +117,7 @@
     <string name="notification_summary_newest_first_title">Първо най-новите</string>
     <string name="notification_summary_name_title">Вашето име</string>
     <string name="notification_summary_gap_title">Пауза между известията</string>
-    <string name="notification_summary_needs_sandfly">Включете SandFly, за да четете известия</string>
+    <string name="notification_summary_needs_karsa">Включете Karsa, за да четете известия</string>
     <string name="notification_summary_no_access">Достъпът до известията е изключен</string>
     <string name="notification_summary_morning">Добро утро.</string>
     <string name="notification_summary_afternoon">Добър ден.</string>
@@ -199,7 +199,7 @@
     <string name="notification_outcome_busy">Не е прочетено: прочетено е друго известие</string>
     <string name="notification_outcome_call">Обявено като входящо телефонно обаждане</string>
     <string name="notification_outcome_waiting">Чака да бъде прочетено</string>
-    <string name="notification_outcome_sandfly_voice">Прочетено с гласа на SandFly: гласовият профил не сработи</string>
+    <string name="notification_outcome_karsa_voice">Прочетено с гласа на Karsa: гласовият профил не сработи</string>
     <string name="notification_outcome_silenced">Не е прочетено: говорът е заглушен</string>
     <string name="notification_outcome_cancelled">Не е прочетено: спряно преди началото</string>
     <string name="notification_outcome_too_many">Не е прочетено: твърде много известия чакат</string>
@@ -251,7 +251,7 @@
     <string name="notification_time_end">До</string>
     <string name="notification_time_days">Дни</string>
     <string name="notification_time_range"><xliff:g id="start" example="22:00">%1$s</xliff:g> до <xliff:g id="end" example="07:00">%2$s</xliff:g></string>
-    <string name="notification_permission_needed">SandFly се нуждае от това разрешение за това условие</string>
+    <string name="notification_permission_needed">Karsa се нуждае от това разрешение за това условие</string>
     <string name="notification_cond_bluetooth"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g> е свързан</string>
     <string name="notification_cond_bluetooth_not"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g> не е свързан</string>
     <string name="notification_cond_bluetooth_any">Свързано е аудио устройство Bluetooth</string>
@@ -296,13 +296,13 @@
     <string name="notification_action_always_read">четене дори в тихите часове и в другите периоди, когато известията не се четат</string>
     <string name="notification_action_voice">четене с гласов профил</string>
     <string name="notification_action_voice_value">четене с <xliff:g id="profile" example="DECtalk">%1$s</xliff:g></string>
-    <string name="notification_action_voice_sandfly">четене с гласа на SandFly</string>
+    <string name="notification_action_voice_karsa">четене с гласа на Karsa</string>
     <string name="notification_voice_removed">Премахнат гласов профил</string>
     <string name="notification_action_format_value">използване на формата за говор <xliff:g id="format" example="{app}: {title}">%1$s</xliff:g></string>
     <string name="notification_action_max_words_value">четене до <xliff:g id="words" example="10 words">%1$s</xliff:g></string>
     <string name="notification_off">Изкл.</string>
     <string name="notification_on">Вкл.</string>
-    <string name="notification_never_again">До рестартиране на SandFly</string>
+    <string name="notification_never_again">До рестартиране на Karsa</string>
     <string name="notification_percent"><xliff:g id="percent" example="100">%1$d</xliff:g>%%</string>
     <string name="notification_speech_tile_label">Четене на известия на глас</string>
     <string name="notification_speech_now_on">Четенето на известия на глас е активирано</string>
@@ -313,8 +313,8 @@
     <string name="shortcut_read_last_notification">Повторно прочитане на последното известие</string>
     <string name="shortcut_stop_notification">Спиране на четенето на известието</string>
     <string name="notification_test_posting">След 5 секунди ще се появи тестово известие</string>
-    <string name="notification_test_not_allowed">Първо разрешете на SandFly да показва известия</string>
-    <string name="notification_test_content_title">Тест на SandFly</string>
+    <string name="notification_test_not_allowed">Първо разрешете на Karsa да показва известия</string>
+    <string name="notification_test_content_title">Тест на Karsa</string>
     <string name="notification_test_content_text">Това е тестово известие, прочетено според настройките ви за известия. 123456</string>
     <string name="notification_automation_on">Включване на четенето на известия</string>
     <string name="notification_automation_off">Изключване на четенето на известия</string>
@@ -398,5 +398,5 @@
         <item quantity="one"><xliff:g id="percent" example="1">%d</xliff:g> процент</item>
         <item quantity="other"><xliff:g id="percent" example="1">%d</xliff:g> процента</item>
     </plurals>
-    <string name="notification_over_other_voice_title">Четене едновременно с говора на SandFly с различен глас</string>
+    <string name="notification_over_other_voice_title">Четене едновременно с говора на Karsa с различен глас</string>
 </resources>

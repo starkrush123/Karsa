@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Допрете <xliff:g id="taps">%1$s</xliff:g> со <xliff:g id="fingers">%2$s</xliff:g>. Спуштете ги прстите заедно и подигнете ги заедно, брзо, без лизгање.</string>
     <string name="gesture_trainer_how_taps_quick">Допирите нека бидат брзи и на исто место: следниот допир мора да дојде во рок од <xliff:g id="gap">%1$d</xliff:g> мс од претходниот.</string>
     <string name="gesture_trainer_how_hold">Ставете <xliff:g id="fingers">%1$s</xliff:g> на екранот заедно и држете ги мирно, без лизгање, најмалку <xliff:g id="hold">%2$d</xliff:g> мс.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Без друга доделена команда, ова движење го исклучува SandFly. Во тренерот не извршува ништо.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Без друга доделена команда, ова движење го исклучува Karsa. Во тренерот не извршува ништо.</string>
     <string name="gesture_trainer_how_taps_hold">Допрете <xliff:g id="taps">%1$s</xliff:g> со <xliff:g id="fingers">%2$s</xliff:g>, а при последниот допир оставете ги прстите на екранот, мирно, најмалку <xliff:g id="hold">%3$d</xliff:g> мс.</string>
     <string name="gesture_trainer_how_three_finger_hand">Користете го палецот, показалецот и средниот прст.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Ставете ги показалецот и средниот прст еден до друг, а палецот и домалиот прст неколку сантиметри подалеку од двете страни. Потоа соберете ги сите четири врвови на прстите во една точка.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Тресењата се слаби. Повисоко <xliff:g id="setting">%1$s</xliff:g> открива послаби тресења и може да го открие носењето на телефонот како тресење.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Второто повлекување почнува доцна. Подолго <xliff:g id="setting">%1$s</xliff:g> дозволува подоцнежно второ повлекување, а едно повлекување тогаш чека подолго пред да се изврши.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> е вклучено.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> е исклучено: повлекувањата со два прста ја лизгаат апликацијата, а и брзото движење напред-назад главно лизга. Кога поставката е вклучена, повлекувањата со два прста извршуваат команди на SandFly наместо да лизгаат.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> е исклучено: повлекувањата со два прста ја лизгаат апликацијата, а и брзото движење напред-назад главно лизга. Кога поставката е вклучена, повлекувањата со два прста извршуваат команди на Karsa наместо да лизгаат.</string>
     <string name="gesture_trainer_measure_first_stroke">прво повлекување <xliff:g id="ms">%1$d</xliff:g> мс</string>
     <string name="gesture_trainer_measure_second_stroke">второ повлекување <xliff:g id="ms">%1$d</xliff:g> мс</string>
     <string name="gesture_trainer_measure_whole_gesture">цело движење <xliff:g id="ms">%1$d</xliff:g> мс</string>

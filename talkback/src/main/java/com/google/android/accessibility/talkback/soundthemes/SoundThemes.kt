@@ -156,7 +156,7 @@ object SoundThemes {
     )
 
   /**
-   * The tone of a volume step, which plays only with Volume change feedback set to a tone. SandFly's
+   * The tone of a volume step, which plays only with Volume change feedback set to a tone. Karsa's
    * own tone is generated, and res/raw/volume_change.wav, the same tone, is only for previews.
    */
   const val VOLUME_CHANGE = "volume_change"
@@ -613,7 +613,7 @@ object SoundThemes {
         }
         if (layout.manifest == null && sounds.isEmpty()) {
           throw NotAThemeException(
-            "it has no theme.json and no sounds named after SandFly's, such as focus.wav"
+            "it has no theme.json and no sounds named after Karsa's, such as focus.wav"
           )
         }
         File(staging, SoundThemeManifest.FILE_NAME).writeText(manifest.toJson())

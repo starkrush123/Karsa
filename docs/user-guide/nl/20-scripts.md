@@ -1,16 +1,16 @@
 ## Scripts en aangepaste labels {#scripts}
 
-Een script verandert hoe SandFly werkt in één app of in elke app, of voegt opdrachten toe aan SandFly. Een script kan items herlabelen of verbergen, wijzigen wat SandFly zegt, acties, gebaren en sneltoetsen toevoegen, en stappen uitvoeren als er iets op het scherm gebeurt. Je kunt scripts installeren die andere mensen schrijven, of je eigen scripts maken in de scriptbouwer zonder code te schrijven.
+Een script verandert hoe Karsa werkt in één app of in elke app, of voegt opdrachten toe aan Karsa. Een script kan items herlabelen of verbergen, wijzigen wat Karsa zegt, acties, gebaren en sneltoetsen toevoegen, en stappen uitvoeren als er iets op het scherm gebeurt. Je kunt scripts installeren die andere mensen schrijven, of je eigen scripts maken in de scriptbouwer zonder code te schrijven.
 
 Een aangepast label is een naam die je geeft aan een item dat geen naam heeft, of een verkeerde, zoals een ongelabelde knop.
 
-Scripts werken alleen op telefoons en tablets. Op horloges en tv's zegt SandFly "Scripts zijn niet beschikbaar op dit apparaat".
+Scripts werken alleen op telefoons en tablets. Op horloges en tv's zegt Karsa "Scripts zijn niet beschikbaar op dit apparaat".
 
 Om scripts in Lua te schrijven, zie [](#api-scripting).
 
 ### Scripts {#scripts-overview}
 
-**Scripts** in de instellingen van SandFly toont de geïnstalleerde scripts in twee groepen:
+**Scripts** in de instellingen van Karsa toont de geïnstalleerde scripts in twee groepen:
 
 - **App-scripts**: scripts die werken in de apps die ze noemen.
 - **Globale plug-ins**: scripts die in elke app werken.
@@ -22,13 +22,13 @@ Het scherm **Scripts** heeft ook:
 - **Alle scripts uitschakelen**: stopt alle scripts. Scripts blijven geïnstalleerd en houden hun eigen schakelaars.
 - **Nieuw script**: maakt een script in de scriptbouwer. Zie [](#scripts-builder).
 - **Nieuw script uit code**: installeert een script dat je als code invoert. Zie [](#scripts-code).
-- **Script bouwen met SandFly Pro**: SandFly Pro schrijft een script op basis van je beschrijving. Zie [](#scripts-builder-pro).
+- **Script bouwen met Karsa Pro**: Karsa Pro schrijft een script op basis van je beschrijving. Zie [](#scripts-builder-pro).
 - **Script importeren**: installeert een scriptbestand. Zie [](#scripts-install).
 - **Scriptbronnen**: toont de plekken om scripts te vinden. Zie [](#scripts-sources).
 - **Scripts automatisch bijwerken** en **Controleren op updates**. Zie [](#scripts-updates).
 - **Voeg het voorbeeldscript toe**: installeert een script dat de naam zegt van elke app waarnaar je overschakelt, als een script om mee te beginnen. Dit wordt getoond totdat je het installeert.
 
-Scripts veranderen de schermen van SandFly niet, zoals de instellingen van SandFly. Scripts stoppen terwijl het scherm uit staat, behalve scripts die je toestaat te blijven werken, en terwijl SandFly is onderbroken.
+Scripts veranderen de schermen van Karsa niet, zoals de instellingen van Karsa. Scripts stoppen terwijl het scherm uit staat, behalve scripts die je toestaat te blijven werken, en terwijl Karsa is onderbroken.
 
 ### Installeer een script {#scripts-install}
 
@@ -40,11 +40,11 @@ Om een scriptbestand te installeren:
 2. Kies het `.lua`- of `.zip`-bestand.
 3. Bekijk het installatiedialoogvenster, en selecteer dan **Installeren**. Zie [](#scripts-install-dialog).
 
-Je kunt ook een scriptbestand openen of delen, of een `https`-link daarnaar, met **SandFly-script installeren**, bijvoorbeeld vanuit een berichten-app, een bestandsbeheerder of de downloads van een browser. Voor een link die een andere app stuurt, toont SandFly het adres en downloadt het script alleen nadat je **Downloaden** selecteert. Een link naar een hele repository werkt niet: open het script in de repository, en deel dan de link ervan.
+Je kunt ook een scriptbestand openen of delen, of een `https`-link daarnaar, met **Karsa-script installeren**, bijvoorbeeld vanuit een berichten-app, een bestandsbeheerder of de downloads van een browser. Voor een link die een andere app stuurt, toont Karsa het adres en downloadt het script alleen nadat je **Downloaden** selecteert. Een link naar een hele repository werkt niet: open het script in de repository, en deel dan de link ervan.
 
 #### Vind scripts in scriptbronnen {#scripts-sources}
 
-Een scriptbron is een openbare repository van scripts op GitHub, GitLab, Codeberg, Gitea of Bitbucket. **Scripts** > **Scriptbronnen** toont de bronnen. De scriptrepository van SandFly staat standaard in de lijst.
+Een scriptbron is een openbare repository van scripts op GitHub, GitLab, Codeberg, Gitea of Bitbucket. **Scripts** > **Scriptbronnen** toont de bronnen. De scriptrepository van Karsa staat standaard in de lijst.
 
 Om een bron toe te voegen:
 
@@ -56,22 +56,22 @@ Selecteer een bron om zijn scripts te tonen. Selecteer een script om het te down
 
 #### Bekijk een script voor het installeren {#scripts-install-dialog}
 
-Voordat SandFly een script installeert, toont het installatiedialoogvenster:
+Voordat Karsa een script installeert, toont het installatiedialoogvenster:
 
-- Waar het script vandaan komt: een bestand, een link, een scriptbron, of **Meegeleverd met SandFly.**
-- Of SandFly het script heeft ondertekend. SandFly ondertekent de scripts in zijn eigen repository. Een ondertekend script toont **Ondertekend door SandFly.**, waar het ook vandaan komt. Andere scripts tonen **Niet ondertekend door SandFly.** Een ondertekend script dat na het ondertekenen is gewijzigd, toont dat de handtekening niet overeenkomt. De auteur die in een script wordt genoemd, is wat de schrijver ervan daar heeft neergezet; alleen de handtekening toont dat een script van SandFly komt.
-- **Het kan:** de machtigingen die het script nodig heeft. Machtigingen gemarkeerd "Alleen toestaan voor vertrouwde scripts" geven het script toegang tot gevoelige gegevens of tot heel SandFly. Zie [](#scripts-permissions).
-- **Het voegt toe:** de opdrachten die het script toevoegt, met hun gebaren, toetsen, SandFly-menu-items en leesinstellingen.
+- Waar het script vandaan komt: een bestand, een link, een scriptbron, of **Meegeleverd met Karsa.**
+- Of Karsa het script heeft ondertekend. Karsa ondertekent de scripts in zijn eigen repository. Een ondertekend script toont **Ondertekend door Karsa.**, waar het ook vandaan komt. Andere scripts tonen **Niet ondertekend door Karsa.** Een ondertekend script dat na het ondertekenen is gewijzigd, toont dat de handtekening niet overeenkomt. De auteur die in een script wordt genoemd, is wat de schrijver ervan daar heeft neergezet; alleen de handtekening toont dat een script van Karsa komt.
+- **Het kan:** de machtigingen die het script nodig heeft. Machtigingen gemarkeerd "Alleen toestaan voor vertrouwde scripts" geven het script toegang tot gevoelige gegevens of tot heel Karsa. Zie [](#scripts-permissions).
+- **Het voegt toe:** de opdrachten die het script toevoegt, met hun gebaren, toetsen, Karsa-menu-items en leesinstellingen.
 
-Als het script is gemaakt voor een andere versie van SandFly, zegt het dialoogvenster dat delen mogelijk niet werken, en is de knop **Toch installeren**.
+Als het script is gemaakt voor een andere versie van Karsa, zegt het dialoogvenster dat delen mogelijk niet werken, en is de knop **Toch installeren**.
 
 Het importeren van een script dat al is geïnstalleerd, werkt het bij en behoudt zijn gegevens en instellingen. Het dialoogvenster zegt welke versie het vervangt, toont nieuwe machtigingen, en waarschuwt als de nieuwe versie een andere auteur heeft.
 
 ### Werk scripts bij {#scripts-updates}
 
-SandFly controleert de geïnstalleerde scripts dagelijks op nieuwere versies in hun bronnen. Om nu te controleren, ga naar **Scripts** > **Controleren op updates**.
+Karsa controleert de geïnstalleerde scripts dagelijks op nieuwere versies in hun bronnen. Om nu te controleren, ga naar **Scripts** > **Controleren op updates**.
 
-Met **Scripts automatisch bijwerken** aan, installeert SandFly een nieuwere versie zonder te vragen als die dezelfde auteur heeft, geen nieuwe machtigingen nodig heeft, is gemaakt voor deze versie van SandFly, en van de bron van het script komt. Een nieuwere versie uit de repository van SandFly wordt alleen zonder te vragen geïnstalleerd als SandFly die heeft ondertekend. **Scripts automatisch bijwerken** staat standaard aan.
+Met **Scripts automatisch bijwerken** aan, installeert Karsa een nieuwere versie zonder te vragen als die dezelfde auteur heeft, geen nieuwe machtigingen nodig heeft, is gemaakt voor deze versie van Karsa, en van de bron van het script komt. Een nieuwere versie uit de repository van Karsa wordt alleen zonder te vragen geïnstalleerd als Karsa die heeft ondertekend. **Scripts automatisch bijwerken** staat standaard aan.
 
 Andere nieuwere versies staan onder **Updates** op het scherm **Scripts**. Selecteer er een om het installatiedialoogvenster te openen.
 
@@ -85,14 +85,14 @@ Ga naar **Scripts** en selecteer het script. Zijn pagina heeft:
 - **Code bekijken**: toont het bestand `main.lua` van het script, met het manifest. Zie [](#scripts-code).
 - **Code bewerken**: wijzigt de code van het script. Dit wordt niet getoond voor scripts die in de scriptbouwer zijn gemaakt. Zie [](#scripts-code).
 - **Bewerken in scriptbouwer**, voor een script gemaakt in de scriptbouwer, of **Kopiëren naar scriptbouwer** voor andere scripts. Zie [](#scripts-builder-manage).
-- **Wijzigen met SandFly Pro**: getoond voor een script gemaakt in de scriptbouwer, met SandFly Pro. Zie [](#scripts-builder-pro).
-- **Compatibiliteit**: getoond als het script is gemaakt voor een andere versie van SandFly.
+- **Wijzigen met Karsa Pro**: getoond voor een script gemaakt in de scriptbouwer, met Karsa Pro. Zie [](#scripts-builder-pro).
+- **Compatibiliteit**: getoond als het script is gemaakt voor een andere versie van Karsa.
 - **Startpagina openen**: opent de webpagina van het script, nadat je het adres bevestigt.
 - **Instellingen**: de instellingen van het script, als het die heeft.
 - **Machtigingen**: een schakelaar voor elke machtiging die het script nodig heeft. Zie [](#scripts-permissions).
 - **Commando's**: de commando's van het script en hun gebaren en toetsen. Zie [](#scripts-commands).
 - **Eerder uitvoeren** en **Later uitvoeren**: de volgorde van scripts die dezelfde spraak wijzigen. App-scripts werken eerst.
-- **Logboek**: de uitvoer en fouten van het script sinds SandFly is gestart. Zie [](#scripts-log).
+- **Logboek**: de uitvoer en fouten van het script sinds Karsa is gestart. Zie [](#scripts-log).
 - **Opgeslagen gegevens wissen**: verwijdert de gegevens die het script heeft opgeslagen.
 - **Verwijderen**: verwijdert het script, met zijn code, gegevens en instellingen, nadat je bevestigt.
 
@@ -102,7 +102,7 @@ Ga naar **Scripts** en selecteer het script. Zijn pagina heeft:
 
 **Code bewerken**, op de pagina van een script dat niet in de scriptbouwer is gemaakt, opent hetzelfde bestand in een tekstveld. **Opslaan** controleert de code zoals **Script importeren** een scriptbestand controleert, en vervangt de code van het geïnstalleerde script. Het script behoudt de schakelaar, machtigingen, gebaren, toetsen, instellingen en opgeslagen gegevens, en wordt opnieuw uitgevoerd met de nieuwe code. De `id` in het manifest moet gelijk blijven. Als de code machtigingen aanvraagt die het script niet had, toont het installatiedialoogvenster die eerst. Zie [](#scripts-install-dialog). De andere bestanden van een script uit een `.zip`-bestand blijven zoals ze zijn.
 
-**Nieuw script uit code**, op het scherm **Scripts**, opent een leeg tekstveld. Voer een volledig bestand `main.lua` in, met `local manifest = { ... }` voor de code, en selecteer **Opslaan**. SandFly controleert de code zoals een scriptbestand en toont het installatiedialoogvenster. Een manifest met de `id` van een geïnstalleerd script werkt dat script bij.
+**Nieuw script uit code**, op het scherm **Scripts**, opent een leeg tekstveld. Voer een volledig bestand `main.lua` in, met `local manifest = { ... }` voor de code, en selecteer **Opslaan**. Karsa controleert de code zoals een scriptbestand en toont het installatiedialoogvenster. Een manifest met de `id` van een geïnstalleerd script werkt dat script bij.
 
 Als de code niet kan worden geïnstalleerd, toont **Script niet opgeslagen** de reden, en blijft de code open om te wijzigen. Als je teruggaat met wijzigingen die niet zijn opgeslagen, opent **Wijzigingen verwijderen?**: kies **Verwijderen** of **Verder bewerken**.
 
@@ -118,47 +118,47 @@ De machtigingen zijn:
 
 - **Het scherm lezen**
 - **Klikken, scrollen, typen en de focus verplaatsen**
-- **De spraak van SandFly ontvangen en wijzigen**
+- **De spraak van Karsa ontvangen en wijzigen**
 - **Wachtwoordvelden lezen**
-- **Gebaren, toetsen, menu-items en leesinstellingen toevoegen en SandFly-commando's uitvoeren**
+- **Gebaren, toetsen, menu-items en leesinstellingen toevoegen en Karsa-commando's uitvoeren**
 - **Internet gebruiken**
 - **Het klembord lezen en wijzigen**
 - **Teruggaan of naar het startscherm gaan, meldingen openen, een lijst met apps tonen, apps, instellingen en links openen, intents naar apps sturen, het volume, de belmodus en apparaatinstellingen zoals Wi-Fi en de zaklamp wijzigen, media bedienen, timers en wekkers instellen, en gesprekken en berichten starten**
 - **Gesproken meldingen lezen en wijzigen**
 - **Alle activiteit in elke app zien, inclusief typen**
 - **Dialoogvensters boven elke app tonen**
-- **Java-code uitvoeren met alle toegang van SandFly, in elke app**: geen andere machtiging beperkt een script met deze machtiging.
+- **Java-code uitvoeren met alle toegang van Karsa, in elke app**: geen andere machtiging beperkt een script met deze machtiging.
 
 Sta de machtigingen voor internet, het klembord, wachtwoorden, systeemacties, meldingen, alle activiteit, dialoogvensters en Java-code alleen toe voor scripts van mensen die je vertrouwt.
 
 #### Scriptcommando's {#scripts-commands}
 
-Een script kan commando's toevoegen, die je kunt uitvoeren met een gebaar, sneltoets, het SandFly-menu of leesinstellingen. De commando's van geïnstalleerde scripts staan ook in de groep **Scripts** van **Commando's**, genoemd "Scriptnaam: commando", waar je ze kunt toewijzen zoals andere commando's. Zie [](#commands).
+Een script kan commando's toevoegen, die je kunt uitvoeren met een gebaar, sneltoets, het Karsa-menu of leesinstellingen. De commando's van geïnstalleerde scripts staan ook in de groep **Scripts** van **Commando's**, genoemd "Scriptnaam: commando", waar je ze kunt toewijzen zoals andere commando's. Zie [](#commands).
 
 Om de gebaren en toetsen van een scriptcommando te wijzigen:
 
 1. Ga naar **Scripts**, selecteer het script, en selecteer dan het commando onder **Commando's**.
 2. Kies een van deze:
-   - Een gebaar of toets in de lijst: **Uitzetten** behoudt het SandFly-commando van dat gebaar of die toets. **Verwijderen** verwijdert het uit het commando.
-   - **Voer een gebaar uit of druk op toetsen**: wijst het volgende gebaar toe dat je maakt, of de toetsen die je indrukt met de SandFly-modificatietoets.
+   - Een gebaar of toets in de lijst: **Uitzetten** behoudt het Karsa-commando van dat gebaar of die toets. **Verwijderen** verwijdert het uit het commando.
+   - **Voer een gebaar uit of druk op toetsen**: wijst het volgende gebaar toe dat je maakt, of de toetsen die je indrukt met de Karsa-modificatietoets.
    - **Kies gebaar**: toont de gebaren.
    - **Toetsen typen**: voer toetsen in, zoals `sf+shift+n`, `sf+t`, `s` of `shift+n`.
    - **Standaardwaarden herstellen**: brengt de gebaren en toetsen van het script terug. Getoond nadat je ze hebt gewijzigd.
 
-Terwijl een script werkt, gaan zijn gebaren en toetsen voor die van SandFly. Sommige scripts laden alleen om een commando uit te voeren; hun commando's staan alleen in **Commando's**. Als je een commando van een script uitvoert dat niet werkt op het huidige scherm, zegt SandFly "Script wordt niet uitgevoerd op dit scherm".
+Terwijl een script werkt, gaan zijn gebaren en toetsen voor die van Karsa. Sommige scripts laden alleen om een commando uit te voeren; hun commando's staan alleen in **Commando's**. Als je een commando van een script uitvoert dat niet werkt op het huidige scherm, zegt Karsa "Script wordt niet uitgevoerd op dit scherm".
 
 #### Scriptlogboek en fouten {#scripts-log}
 
-**Logboek**, op de pagina van een script, toont de uitvoer en fouten van het script sinds SandFly is gestart, met de tijd van elke regel. **Logboek kopiëren** kopieert het, bijvoorbeeld om het naar de auteur van het script te sturen. **Logboek wissen** maakt het leeg.
+**Logboek**, op de pagina van een script, toont de uitvoer en fouten van het script sinds Karsa is gestart, met de tijd van elke regel. **Logboek kopiëren** kopieert het, bijvoorbeeld om het naar de auteur van het script te sturen. **Logboek wissen** maakt het leeg.
 
-Een script dat herhaaldelijk fouten geeft, wordt uitgezet, en SandFly zegt "<naam> is uitgezet na herhaalde fouten. Bekijk het logboek in Scripts."
+Een script dat herhaaldelijk fouten geeft, wordt uitgezet, en Karsa zegt "<naam> is uitgezet na herhaalde fouten. Bekijk het logboek in Scripts."
 
 ### Zet scripts uit {#scripts-turn-off}
 
 - Om één script uit te zetten, zet **Aanzetten** op zijn pagina uit.
 - Om alle scripts uit te zetten, zet **Scripts** > **Alle scripts uitschakelen** aan. Elk script houdt zijn eigen schakelaar voor als je scripts weer aanzet.
 
-De opdracht **Alle scripts in- of uitschakelen**, in de groep **SandFly** van commando's, doet hetzelfde als **Alle scripts uitschakelen**, en zegt "Scripts uitgeschakeld" of "Scripts aan". Gebruik dit als een script je verhindert een app te gebruiken. Zie [](#commands).
+De opdracht **Alle scripts in- of uitschakelen**, in de groep **Karsa** van commando's, doet hetzelfde als **Alle scripts uitschakelen**, en zegt "Scripts uitgeschakeld" of "Scripts aan". Gebruik dit als een script je verhindert een app te gebruiken. Zie [](#commands).
 
 ### Bouw een script {#scripts-builder}
 
@@ -173,9 +173,9 @@ De scriptbouwer opent. Elke wijziging wordt opgeslagen en direct toegepast. De o
 - **Apps**: de apps waarin het script werkt. Zonder app werkt het in **Alle apps**. **App toevoegen** voegt een app toe; elke app kan worden beperkt met **Alleen in activiteit** of **Alleen in venster**.
 - **Regels**: wijzigen items. Zie [](#scripts-builder-rules).
 - **Leesinstellingen**: leesinstellingen die tussen items van een soort bewegen. **Leesinstelling toevoegen** voegt er een toe, met het item waarnaartoe die beweegt.
-- **Commando's**: stappen die worden uitgevoerd via een gebaar, toetsen, het SandFly-menu of een leesinstelling. Zie [](#scripts-builder-commands).
+- **Commando's**: stappen die worden uitgevoerd via een gebaar, toetsen, het Karsa-menu of een leesinstelling. Zie [](#scripts-builder-commands).
 - **Triggers**: stappen die zichzelf uitvoeren. Zie [](#scripts-builder-triggers).
-- **Spraakwijzigingen**: wijzigen wat SandFly zegt. Zie [](#scripts-builder-speech).
+- **Spraakwijzigingen**: wijzigen wat Karsa zegt. Zie [](#scripts-builder-speech).
 - **Instellingen**, **Over** en **Code**. Zie [](#scripts-builder-settings).
 - **Script**: **Script exporteren** en **Script dupliceren**. Zie [](#scripts-builder-manage).
 
@@ -191,23 +191,23 @@ Een regel noemt een item en wijzigt het. Selecteer **Regel toevoegen** om er een
 
 - **Label**, **In plaats daarvan uitspreken**, **Gebruikstip**, **Status**, **Rol** en **Kop**.
 - **Verbergen**: **Het item verbergen**, of **Het item en de items erin verbergen**.
-- **Wijzigingen dempen**: stopt SandFly met het voorlezen van wijzigingen van het item, of ook van de items daarbinnen.
+- **Wijzigingen dempen**: stopt Karsa met het voorlezen van wijzigingen van het item, of ook van de items daarbinnen.
 - **Lezen als één item**: leest het item en de items daarbinnen als één item voor.
 - **Leesvolgorde**: **Lezen vóór een item** of **Lezen na een item**.
 - **Dubbeltikken activeert** een ander item, **Optillen om te activeren**, **Lang indrukken na (ms)** en **Op scherm tikken om te activeren**.
-- **Spraak wijzigen**: verwijdert, vervangt of herschikt wat SandFly voor het item zegt. Zie [](#scripts-builder-speech).
-- **Indelen wat wordt gelezen**: kiest de delen die SandFly voor het item leest, in volgorde. **Een deel toevoegen** voegt een tekst van het item toe, zijn eigen tekst, of een item daarbinnen.
+- **Spraak wijzigen**: verwijdert, vervangt of herschikt wat Karsa voor het item zegt. Zie [](#scripts-builder-speech).
+- **Indelen wat wordt gelezen**: kiest de delen die Karsa voor het item leest, in volgorde. **Een deel toevoegen** voegt een tekst van het item toe, zijn eigen tekst, of een item daarbinnen.
 
 **Acties** voegt items toe aan het menu Acties van het item. **Actie toevoegen** kiest **Wat de actie doet**: **Op een item klikken**, **Lang op een item klikken**, **Focus naar een item verplaatsen**, **Een item vooruit scrollen**, **Een item terug scrollen**, **Tekst uitspreken** of **Tekst van een item uitspreken**, en of de actie voor of na de acties van de app komt. **Knoppen erin als acties** maakt de knoppen binnen het item zijn acties, met **Knoppen om weg te laten**.
 
 Om een actie op te nemen:
 
 1. Selecteer onder **Acties** **Een actie opnemen**. De app van het script opent.
-2. Druk of druk lang op de items, met SandFly of door aanraking.
+2. Druk of druk lang op de items, met Karsa of door aanraking.
 3. Open de melding **Actie wordt opgenomen**.
 4. Selecteer **Opslaan**, of **Opnieuw opnemen**.
 
-Als de regel het item noemt dat je hebt geïnspecteerd, heeft de groep **Geïnspecteerd item** **Lezen als één item, met de knoppen als acties** en **Kiezen wat wordt gelezen**, die de delen toont die SandFly voor het item leest: niet-aangevinkte delen worden verwijderd bij elk item zoals dit. **Regel voor** kiest of de regel **Elke rij zoals die waarin het staat** of **Elk item zoals het geïnspecteerde item** noemt.
+Als de regel het item noemt dat je hebt geïnspecteerd, heeft de groep **Geïnspecteerd item** **Lezen als één item, met de knoppen als acties** en **Kiezen wat wordt gelezen**, die de delen toont die Karsa voor het item leest: niet-aangevinkte delen worden verwijderd bij elk item zoals dit. **Regel voor** kiest of de regel **Elke rij zoals die waarin het staat** of **Elk item zoals het geïnspecteerde item** noemt.
 
 **Regel dupliceren** kopieert de regel binnen hetzelfde script, **Regel naar script kopiëren** kopieert hem naar een ander gebouwd script, en **Regel verwijderen** verwijdert hem.
 
@@ -217,7 +217,7 @@ Als de regel het item noemt dat je hebt geïnspecteerd, heeft de groep **Geïnsp
 
 - **Stappen**: de stappen die het commando uitvoert, gemaakt in dezelfde editor als de stappen van een macro. Zie [](#macros).
 - **Gebaren en sneltoets**: wijst het commando toe op deze telefoon. Zie [](#scripts-commands).
-- **Standaardwaarden bij delen**: het gebaar, de toetsen, **In het SandFly-menu** en **Als leesinstelling** die het commando heeft waar het script is geïnstalleerd.
+- **Standaardwaarden bij delen**: het gebaar, de toetsen, **In het Karsa-menu** en **Als leesinstelling** die het commando heeft waar het script is geïnstalleerd.
 - **Naam wijzigen** en **Verwijderen**.
 
 #### Triggers {#scripts-builder-triggers}
@@ -236,15 +236,15 @@ Getimede triggers werken alleen terwijl het script actief is.
 
 #### Spraakwijzigingen {#scripts-builder-speech}
 
-**Spraakwijziging toevoegen** wijzigt wat SandFly zegt. **Spraak die wordt gewijzigd** kiest **Spraak voor een item**, **Meldingen**, optioneel van één **App**, **Aankondigingen** of **Alle spraak**, met **Bevat tekst (leeg: alles)**.
+**Spraakwijziging toevoegen** wijzigt wat Karsa zegt. **Spraak die wordt gewijzigd** kiest **Spraak voor een item**, **Meldingen**, optioneel van één **App**, **Aankondigingen** of **Alle spraak**, met **Bevat tekst (leeg: alles)**.
 
-**Bewerkingen** past deze wijzigingen toe in volgorde: **Tekst verwijderen**, **Tekst vervangen**, **Herhaalde delen verwijderen**, **Delen met een tekst verwijderen**, **Eerste delen behouden**, **In plaats daarvan zeggen**, **Ervoor zeggen**, **Erna zeggen** en **Niets zeggen**. Delen zijn de stukken tussen komma's. Bij **In plaats daarvan zeggen**, **Ervoor zeggen** en **Erna zeggen** is `{text}` wat SandFly zou zeggen. **Voorbeeld voor het geïnspecteerde item** toont het resultaat voor het item dat je het laatst hebt geïnspecteerd.
+**Bewerkingen** past deze wijzigingen toe in volgorde: **Tekst verwijderen**, **Tekst vervangen**, **Herhaalde delen verwijderen**, **Delen met een tekst verwijderen**, **Eerste delen behouden**, **In plaats daarvan zeggen**, **Ervoor zeggen**, **Erna zeggen** en **Niets zeggen**. Delen zijn de stukken tussen komma's. Bij **In plaats daarvan zeggen**, **Ervoor zeggen** en **Erna zeggen** is `{text}` wat Karsa zou zeggen. **Voorbeeld voor het geïnspecteerde item** toont het resultaat voor het item dat je het laatst hebt geïnspecteerd.
 
 #### Instellingen, Over en Code {#scripts-builder-settings}
 
 - **Instellingen** > **Instelling toevoegen**: voegt een **Schakelaar**, **Lijst**, **Tekst**, **Getal** of **Knop** toe aan de pagina van het script. Stappen gebruiken de waarde van een instelling, en een knop voert een trigger uit.
 - **Over**: **Beschrijving**, **Versie**, **Startpagina**, **Alleen laden om een commando uit te voeren** en **Blijven uitvoeren met scherm uit**.
-- **Code**: **Lua-code** toegevoegd aan het einde van het script, die SandFly op fouten controleert voordat het dit opslaat, en **Extra machtigingen** die de code nodig heeft.
+- **Code**: **Lua-code** toegevoegd aan het einde van het script, die Karsa op fouten controleert voordat het dit opslaat, en **Extra machtigingen** die de code nodig heeft.
 
 #### Exporteer, dupliceer en kopieer scripts {#scripts-builder-manage}
 
@@ -253,25 +253,25 @@ Getimede triggers werken alleen terwijl het script actief is.
 - **Kopiëren naar scriptbouwer**, op de pagina van een script dat niet in de scriptbouwer is gemaakt, maakt een kopie die je kunt wijzigen in de scriptbouwer.
 - **Bewerken in scriptbouwer**, op de pagina van een gebouwd script, opent het in de scriptbouwer.
 
-#### Bouw een script met SandFly Pro {#scripts-builder-pro}
+#### Bouw een script met Karsa Pro {#scripts-builder-pro}
 
-Met SandFly Pro schrijft **Script bouwen met SandFly Pro**, op het scherm **Scripts**, een script op basis van je beschrijving van wat het moet doen. **Wijzigen met SandFly Pro**, op de pagina van een gebouwd script en in de scriptbouwer, wijzigt een script. SandFly Pro leest het scherm op de voorgrond en test het script. In zijn melding toont SandFly Pro verzoeken om andere schermen te openen of delen van het script te proberen; selecteer daar **Klaar** of **Beantwoorden** als je dat hebt gedaan.
+Met Karsa Pro schrijft **Script bouwen met Karsa Pro**, op het scherm **Scripts**, een script op basis van je beschrijving van wat het moet doen. **Wijzigen met Karsa Pro**, op de pagina van een gebouwd script en in de scriptbouwer, wijzigt een script. Karsa Pro leest het scherm op de voorgrond en test het script. In zijn melding toont Karsa Pro verzoeken om andere schermen te openen of delen van het script te proberen; selecteer daar **Klaar** of **Beantwoorden** als je dat hebt gedaan.
 
-Het script opent dan in de scriptbouwer onder **Geschreven door SandFly Pro**, met een samenvatting, **Accepteren**, **Wijzigingen vragen** en **Verwijderen**. Tot je het accepteert, werkt het script zonder internet en Java-codemachtigingen. Het bouwen van een script gebruikt veel meer van de maandelijkse gebruikslimiet van SandFly Pro dan andere taken. Zie [](#pro-scripts).
+Het script opent dan in de scriptbouwer onder **Geschreven door Karsa Pro**, met een samenvatting, **Accepteren**, **Wijzigingen vragen** en **Verwijderen**. Tot je het accepteert, werkt het script zonder internet en Java-codemachtigingen.
 
 ### Inspecteer items {#scripts-inspect}
 
-Deze opdrachten tonen de details die scripts en macro's gebruiken om items te benoemen. Ze staan in de groep **Ontwikkelaarsinstellingen** van commando's, standaard niet toegewezen, en kunnen worden toegevoegd aan het SandFly-menu. Zie [](#commands).
+Deze opdrachten tonen de details die scripts en macro's gebruiken om items te benoemen. Ze staan in de groep **Ontwikkelaarsinstellingen** van commando's, standaard niet toegewezen, en kunnen worden toegevoegd aan het Karsa-menu. Zie [](#commands).
 
 - **Gefocust item inspecteren**: opent het venster **Itemdetails** voor het item met focus, met **Teksten**, **Itemtypen**, **Items erin**, **Scriptdetails** en **App**. Dubbeltik op een regel om de waarde ervan te kopiëren. **Alles kopiëren** kopieert alle details. **Regel voor dit item toevoegen** voegt een regel voor het item toe aan een gebouwd script, of aan een nieuw script voor zijn app, en opent het.
 - **Itemdetails kopiëren**: kopieert dezelfde details als tekst, en zegt "Itemdetails gekopieerd".
 - **Schermboom kopiëren**: kopieert alle items op het scherm als tekst, één regel per item, en zegt hoeveel items het heeft gekopieerd.
 
-SandFly zegt "Geen enkel item heeft focus" als er geen item is om te inspecteren.
+Karsa zegt "Geen enkel item heeft focus" als er geen item is om te inspecteren.
 
 ### Aangepaste labels {#scripts-labels}
 
-Een aangepast label vervangt de naam van een item, zoals een ongelabelde knop in een app. SandFly leest het label elke keer dat het het item voorleest. Je kunt items labelen die een resource-ID in de app hebben.
+Een aangepast label vervangt de naam van een item, zoals een ongelabelde knop in een app. Karsa leest het label elke keer dat het het item voorleest. Je kunt items labelen die een resource-ID in de app hebben.
 
 #### Voeg een label toe of bewerk het {#scripts-labels-add}
 
@@ -279,18 +279,18 @@ Een aangepast label vervangt de naam van een item, zoals een ongelabelde knop in
 2. Voer de opdracht **Labels toevoegen of bewerken** uit, in de groep **Activeren** van commando's. Zie [](#commands).
 3. Voer in het dialoogvenster **Label toevoegen** of **Label bewerken** het label in, en selecteer dan **OK**.
 
-Om een label te verwijderen, voer **Labels toevoegen of bewerken** uit op het item, en selecteer dan **Label verwijderen**. SandFly zegt "Kan dit niet labelen" als het item niet gelabeld kan worden.
+Om een label te verwijderen, voer **Labels toevoegen of bewerken** uit op het item, en selecteer dan **Label verwijderen**. Karsa zegt "Kan dit niet labelen" als het item niet gelabeld kan worden.
 
-Om items te labelen vanuit het SandFly-menu, zet **Labels toevoegen of bewerken** aan bij **SandFly-menu**. Dit staat standaard uit. Het SandFly-menu heeft dan **Labels** voor items die gelabeld kunnen worden. Als de focus op een ongelabeld item staat, zegt SandFly dat labels beschikbaar zijn.
+Om items te labelen vanuit het Karsa-menu, zet **Labels toevoegen of bewerken** aan bij **Karsa-menu**. Dit staat standaard uit. Het Karsa-menu heeft dan **Labels** voor items die gelabeld kunnen worden. Als de focus op een ongelabeld item staat, zegt Karsa dat labels beschikbaar zijn.
 
 #### Beheer aangepaste labels {#scripts-labels-manage}
 
-**Aangepaste labels**, in de instellingen van SandFly, toont de apps die aangepaste labels hebben. Selecteer een app om zijn labels te tonen, met de tijd waarop elk voor het laatst is gewijzigd. Selecteer een label om het te bewerken of te verwijderen.
+**Aangepaste labels**, in de instellingen van Karsa, toont de apps die aangepaste labels hebben. Selecteer een app om zijn labels te tonen, met de tijd waarop elk voor het laatst is gewijzigd. Selecteer een label om het te bewerken of te verwijderen.
 
 #### Exporteer en importeer aangepaste labels {#scripts-labels-export}
 
 **Back-up en herstel** > **Instellingen exporteren** neemt aangepaste labels mee. Zie [](#profiles-export). Om alleen de labels te delen, exporteer ze naar een bestand.
 
-- **Aangepaste labels exporteren**: slaat alle aangepaste labels op in een bestand en opent het Android-deelscherm, waar je kiest waar je het naar toe stuurt of opslaat. SandFly zegt "Niets om te exporteren. Je hebt geen labels toegevoegd." als er geen zijn.
-- **Aangepaste labels importeren**: leest een labelbestand. Kies in het dialoogvenster **Aangepaste labels importeren in SandFly** **Overschrijven** om je labels te vervangen door die in het bestand als beide hetzelfde item labelen, of **Overslaan** om die van jou te behouden.
+- **Aangepaste labels exporteren**: slaat alle aangepaste labels op in een bestand en opent het Android-deelscherm, waar je kiest waar je het naar toe stuurt of opslaat. Karsa zegt "Niets om te exporteren. Je hebt geen labels toegevoegd." als er geen zijn.
+- **Aangepaste labels importeren**: leest een labelbestand. Kies in het dialoogvenster **Aangepaste labels importeren in Karsa** **Overschrijven** om je labels te vervangen door die in het bestand als beide hetzelfde item labelen, of **Overslaan** om die van jou te behouden.
 - **Geïmporteerde labels terugzetten**: verwijdert de geïmporteerde labels en brengt de labels terug die het importeren verving. Dit wordt getoond na een import.

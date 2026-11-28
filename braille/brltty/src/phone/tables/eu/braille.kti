@@ -30,15 +30,15 @@ map Dot7 DOT7
 map Dot8 DOT8
 
 map Space SPACE
-#SandFly: Backspace deletes, as Dot7 does, but can be assigned in Braille display commands apart
-#from Dot7. Backspace with dots reaches SandFly as a Backspace chord, which runs nothing until
+#Karsa: Backspace deletes, as Dot7 does, but can be assigned in Braille display commands apart
+#from Dot7. Backspace with dots reaches Karsa as a Backspace chord, which runs nothing until
 #assigned.
 map Backspace BACKSPACE
 bind Backspace KEY_FUNCTION+226
 bind Backspace+Space KEY_ENTER
 
-#SandFly drops these PC keys and SHIFT, so these chords did nothing and couldn't be given
-#commands. Without the bindings, they reach SandFly as Space with dots.
+#Karsa drops these PC keys and SHIFT, so these chords did nothing and couldn't be given
+#commands. Without the bindings, they reach Karsa as Space with dots.
 #bind Space+Dot7 SHIFT
 bind Space+Dot8 META
 bind Space+Dot7+Dot8 CONTROL
@@ -46,7 +46,7 @@ bind Space+Dot7+Dot8 CONTROL
 #bind Space+Dot2+Dot5+Dot6 KEY_TAB
 #bind Space+Dot2+Dot3+Dot6 KEY_TAB+shift
 
-#Overridden by SandFly, which handles these chords itself.
+#Overridden by Karsa, which handles these chords itself.
 #bind Space+Dot4 KEY_CURSOR_UP
 #bind Space+Dot6 KEY_CURSOR_DOWN
 #bind Space+Dot2 KEY_CURSOR_LEFT
@@ -70,8 +70,8 @@ bind Space+Dot1+Dot2+Dot4+Dot5 KEY_ESCAPE
 #bind Space+Dot1+Dot2+Dot3+Dot4+Dot7 PREFLOAD
 #bind Space+Dot1+Dot2+Dot3+Dot4+Dot8 PREFSAVE
 
-#SandFly drops F1 to F12, so these chords did nothing and couldn't be given commands. Without the
-#bindings, they reach SandFly as Backspace with dots.
+#Karsa drops F1 to F12, so these chords did nothing and couldn't be given commands. Without the
+#bindings, they reach Karsa as Backspace with dots.
 #bind Backspace+Dot1 KEY_FUNCTION+0
 #bind Backspace+Dot1+Dot2 KEY_FUNCTION+1
 #bind Backspace+Dot1+Dot4 KEY_FUNCTION+2
@@ -89,7 +89,7 @@ bind Space+Dot1+Dot2+Dot4+Dot5 KEY_ESCAPE
 # BrailleBack Bindings #
 ########################
 
-#SandFly: the left joystick has the character and word commands, so Space with dot 2, 3, 5 and 6
+#Karsa: the left joystick has the character and word commands, so Space with dot 2, 3, 5 and 6
 #stay unbound and can be assigned separately in Braille display commands.
 assign noCharacterWordChords yes
 include ../android-chords.kti

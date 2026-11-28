@@ -28,7 +28,7 @@ import java.io.File
 import java.io.IOException
 
 /**
- * Copies the settings and custom labels of Backtalk Aaron on SandFly's first start.
+ * Copies the settings and custom labels of Backtalk Aaron on Karsa's first start.
  *
  * It runs from the Application, before anything loads the preferences or the labels database, so
  * no stale copy of them is cached. The files come from [SettingsExportProvider] in Backtalk

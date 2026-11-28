@@ -64,7 +64,7 @@ public class StateChangeEventInterpreter implements AccessibilityEventListener {
     if ((timeDiff < 0L) || (timeDiff > ACTION_TIMEOUT_MS)) {
       return;
     }
-    // Already said as soon as SandFly's click was carried out.
+    // Already said as soon as Karsa's click was carried out.
     if (ClickFeedback.isSaid(
         event.getEventTime(),
         AccessibilityNodeInfoUtils.getState(AccessibilityNodeInfoUtils.toCompat(node)))) {

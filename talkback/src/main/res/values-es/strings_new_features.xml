@@ -6,7 +6,7 @@
     <string name="new_features_0_8_0_commands_title">Comandos y ajustes</string>
     <string name="new_features_0_8_0_speech_title">Sonido, voz y reconocimiento</string>
     <string name="new_features_0_8_0_gesture_trainer_heading">Entrenador de gestos</string>
-    <string name="new_features_0_8_0_gesture_trainer">El entrenador de gestos mide tus gestos según los límites que usa SandFly e indica los ajustes que debes cambiar. Ve a Ajustes, Ayuda y comentarios, Entrenador de gestos, elige un grupo y haz cada gesto 3 veces. Necesita Android 13 o posterior.</string>
+    <string name="new_features_0_8_0_gesture_trainer">El entrenador de gestos mide tus gestos según los límites que usa Karsa e indica los ajustes que debes cambiar. Ve a Ajustes, Ayuda y comentarios, Entrenador de gestos, elige un grupo y haz cada gesto 3 veces. Necesita Android 13 o posterior.</string>
     <string name="new_features_0_8_0_taps_heading">Triple toque y Cuádruple toque</string>
     <string name="new_features_0_8_0_taps">Toques con un dedo en cualquier parte de la pantalla. Ve a Ajustes, Gestos, 1 dedo. No tienen ningún comando de forma predeterminada y necesitan Android 13 o posterior.</string>
     <string name="new_features_0_8_0_hold_touch_heading">Mantener un toque en el elemento enfocado</string>
@@ -14,15 +14,15 @@
     <string name="new_features_0_8_0_blackberry_heading">Modo BlackBerry</string>
     <string name="new_features_0_8_0_blackberry">Gestos, teclas y sonidos similares a los del lector de pantalla de BlackBerry 10. Ve a Ajustes, Perfiles de ajustes, Modo BlackBerry, o usa el comando Activar o desactivar el modo BlackBerry.</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">Práctica de teclado</string>
-    <string name="new_features_0_8_0_keyboard_practice">SandFly enuncia cada tecla que pulsas y el comando que ejecuta, sin ejecutarlo. Ve a Ajustes, Ayuda y comentarios, Práctica de teclado, o pulsa Tecla de SandFly + K en el Mapa de teclas de VoiceOver. Pulsa de nuevo las teclas, Atrás o Escape para detenerla.</string>
+    <string name="new_features_0_8_0_keyboard_practice">Karsa enuncia cada tecla que pulsas y el comando que ejecuta, sin ejecutarlo. Ve a Ajustes, Ayuda y comentarios, Práctica de teclado, o pulsa Tecla de Karsa + K en el Mapa de teclas de VoiceOver. Pulsa de nuevo las teclas, Atrás o Escape para detenerla.</string>
     <string name="new_features_0_8_0_suggestions_heading">Autocorrección y Sugerencias de palabras</string>
-    <string name="new_features_0_8_0_suggestions">El teclado SandFly puede corregir palabras mal escritas y mostrar sugerencias para la palabra que escribes. Flecha hacia arriba y Flecha hacia abajo recorren las sugerencias, e Intro escribe una. Ve a Ajustes, Escritura, Teclado físico. Ambas opciones están desactivadas de forma predeterminada.</string>
+    <string name="new_features_0_8_0_suggestions">El teclado Karsa puede corregir palabras mal escritas y mostrar sugerencias para la palabra que escribes. Flecha hacia arriba y Flecha hacia abajo recorren las sugerencias, e Intro escribe una. Ve a Ajustes, Escritura, Teclado físico. Ambas opciones están desactivadas de forma predeterminada.</string>
     <string name="new_features_0_8_0_password_heading">Enunciar caracteres de contraseñas</string>
-    <string name="new_features_0_8_0_password">Con el teclado SandFly, SandFly enuncia los caracteres escritos en un campo de contraseña. Ve a Ajustes, Escritura, Teclado físico, Enunciar caracteres de contraseñas. Deletrear el campo de contraseña, en Ajustes, Comandos, Edición de texto, deletrea el campo.</string>
+    <string name="new_features_0_8_0_password">Con el teclado Karsa, Karsa enuncia los caracteres escritos en un campo de contraseña. Ve a Ajustes, Escritura, Teclado físico, Enunciar caracteres de contraseñas. Deletrear el campo de contraseña, en Ajustes, Comandos, Edición de texto, deletrea el campo.</string>
     <string name="new_features_0_8_0_send_key_heading">Tecla Enviar</string>
     <string name="new_features_0_8_0_send_key">En un teléfono con teclado, la tecla Enviar pulsa el botón Enviar en las aplicaciones de mensajería.</string>
     <string name="new_features_0_8_0_browse_mode_heading">Búsqueda rápida y modo de navegación</string>
-    <string name="new_features_0_8_0_browse_mode">En el modo de navegación, la tecla de búsqueda rápida con una letra va al siguiente elemento que empieza por esa letra. Ve a Ajustes, Combinaciones de teclas, Búsqueda rápida. El Mapa de teclas individuales de teléfono con teclado tiene modo de navegación: pulsa dos veces la tecla de SandFly.</string>
+    <string name="new_features_0_8_0_browse_mode">En el modo de navegación, la tecla de búsqueda rápida con una letra va al siguiente elemento que empieza por esa letra. Ve a Ajustes, Combinaciones de teclas, Búsqueda rápida. El Mapa de teclas individuales de teléfono con teclado tiene modo de navegación: pulsa dos veces la tecla de Karsa.</string>
     <string name="new_features_0_8_0_braille_heading">Braille</string>
     <string name="new_features_0_8_0_braille">Nuevas tablas braille: indonesio y Braille Unicode. Ve a Ajustes, Braille, Teclado braille, Idiomas, Añadir un idioma. Mantener el teclado abierto después de enviar y Volver al teclado anterior están en Ajustes, Braille, Teclado braille.</string>
     <string name="new_features_0_8_0_voice_editing_heading">Iniciar edición por voz</string>
@@ -38,7 +38,7 @@
     <string name="new_features_0_8_0_tiles_heading">Mosaicos de aplicaciones y Mosaicos del sistema</string>
     <string name="new_features_0_8_0_tiles">Categorías de comandos que activan mosaicos de ajustes rápidos. Ve a Ajustes, Comandos.</string>
     <string name="new_features_0_8_0_search_commands_heading">Buscar comandos</string>
-    <string name="new_features_0_8_0_search_commands">El campo de búsqueda de la parte superior de Ajustes, Comandos muestra los comandos que coinciden con las palabras que escribes. La pantalla de cada comando tiene Hacer el gesto, Ejecutar comando y Añadir al menú de SandFly.</string>
+    <string name="new_features_0_8_0_search_commands">El campo de búsqueda de la parte superior de Ajustes, Comandos muestra los comandos que coinciden con las palabras que escribes. La pantalla de cada comando tiene Hacer el gesto, Ejecutar comando y Añadir al menú de Karsa.</string>
     <string name="new_features_0_8_0_help_heading">Ayuda</string>
     <string name="new_features_0_8_0_help">Ayuda, en la barra de aplicaciones de las pantallas de ajustes, abre la sección de la guía del usuario sobre esa pantalla.</string>
     <string name="new_features_0_8_0_script_code_heading">Código de scripts</string>

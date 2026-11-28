@@ -6,7 +6,7 @@
     <string name="new_features_0_8_0_commands_title">פקודות והגדרות</string>
     <string name="new_features_0_8_0_speech_title">צלילים, דיבור וזיהוי</string>
     <string name="new_features_0_8_0_gesture_trainer_heading">מאמן התנועות</string>
-    <string name="new_features_0_8_0_gesture_trainer">מאמן התנועות מודד את התנועות שלך ביחס למגבלות ש-SandFly משתמש בהן, ומציין אילו הגדרות לשנות. עוברים אל הגדרות, עזרה ומשוב, מאמן התנועות, בוחרים קבוצה ומבצעים כל תנועה 3 פעמים. נדרשת גרסת Android 13 ומעלה.</string>
+    <string name="new_features_0_8_0_gesture_trainer">מאמן התנועות מודד את התנועות שלך ביחס למגבלות ש-Karsa משתמש בהן, ומציין אילו הגדרות לשנות. עוברים אל הגדרות, עזרה ומשוב, מאמן התנועות, בוחרים קבוצה ומבצעים כל תנועה 3 פעמים. נדרשת גרסת Android 13 ומעלה.</string>
     <string name="new_features_0_8_0_taps_heading">הקשה שלוש פעמים והקשה ארבע פעמים</string>
     <string name="new_features_0_8_0_taps">הקשות באצבע אחת בכל מקום במסך. עוברים אל הגדרות, תנועות, אצבע אחת. כברירת מחדל לא מוקצית להן פקודה, והן דורשות Android 13 ומעלה.</string>
     <string name="new_features_0_8_0_hold_touch_heading">החזקת מגע על הפריט שבמיקוד</string>
@@ -14,15 +14,15 @@
     <string name="new_features_0_8_0_blackberry_heading">מצב BlackBerry</string>
     <string name="new_features_0_8_0_blackberry">תנועות, מקשים וצלילים בדומה לאלה של BlackBerry 10 Screen Reader. עוברים אל הגדרות, פרופילי הגדרות, מצב BlackBerry, או משתמשים בפקודה הפעלה או השבתה של מצב BlackBerry.</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">תרגול מקלדת</string>
-    <string name="new_features_0_8_0_keyboard_practice">SandFly מקריא כל מקש שנלחץ ואת הפקודה שהוא מפעיל, בלי להפעיל אותה. עוברים אל הגדרות, עזרה ומשוב, תרגול מקלדת, או לוחצים על מקש SandFly + K במפת המקשים של VoiceOver. כדי להפסיק, לוחצים שוב על אותם מקשים, על חזרה או על Escape.</string>
+    <string name="new_features_0_8_0_keyboard_practice">Karsa מקריא כל מקש שנלחץ ואת הפקודה שהוא מפעיל, בלי להפעיל אותה. עוברים אל הגדרות, עזרה ומשוב, תרגול מקלדת, או לוחצים על מקש Karsa + K במפת המקשים של VoiceOver. כדי להפסיק, לוחצים שוב על אותם מקשים, על חזרה או על Escape.</string>
     <string name="new_features_0_8_0_suggestions_heading">תיקון אוטומטי והצעות למילים</string>
-    <string name="new_features_0_8_0_suggestions">מקלדת SandFly יכולה לתקן מילים עם שגיאות כתיב ולהציג הצעות למילה שמקלידים. חץ למעלה וחץ למטה עוברים בין ההצעות, ו-Enter מקליד אחת מהן. עוברים אל הגדרות, הקלדה, מקלדת פיזית. שתי האפשרויות מושבתות כברירת מחדל.</string>
+    <string name="new_features_0_8_0_suggestions">מקלדת Karsa יכולה לתקן מילים עם שגיאות כתיב ולהציג הצעות למילה שמקלידים. חץ למעלה וחץ למטה עוברים בין ההצעות, ו-Enter מקליד אחת מהן. עוברים אל הגדרות, הקלדה, מקלדת פיזית. שתי האפשרויות מושבתות כברירת מחדל.</string>
     <string name="new_features_0_8_0_password_heading">הקראת תווי הסיסמה</string>
-    <string name="new_features_0_8_0_password">עם מקלדת SandFly, ‏SandFly מקריא את התווים שמוקלדים בשדה סיסמה. עוברים אל הגדרות, הקלדה, מקלדת פיזית, הקראת תווי הסיסמה. הפקודה איות שדה הסיסמה, בהגדרות, פקודות, עריכת טקסט, מאייתת את השדה.</string>
+    <string name="new_features_0_8_0_password">עם מקלדת Karsa, ‏Karsa מקריא את התווים שמוקלדים בשדה סיסמה. עוברים אל הגדרות, הקלדה, מקלדת פיזית, הקראת תווי הסיסמה. הפקודה איות שדה הסיסמה, בהגדרות, פקודות, עריכת טקסט, מאייתת את השדה.</string>
     <string name="new_features_0_8_0_send_key_heading">מקש השליחה</string>
     <string name="new_features_0_8_0_send_key">בטלפון עם מקלדת, מקש השליחה לוחץ על לחצן השליחה באפליקציות להעברת הודעות.</string>
     <string name="new_features_0_8_0_browse_mode_heading">חיפוש מהיר ומצב סמן</string>
-    <string name="new_features_0_8_0_browse_mode">במצב סמן, מקש חיפוש מהיר יחד עם אות עובר לפריט הבא שמתחיל באות הזו. עוברים אל הגדרות, מקשי קיצור, חיפוש מהיר. ב״מפת מקשים בודדים לטלפון עם מקלדת״ יש מצב סמן: לוחצים פעמיים על מקש SandFly.</string>
+    <string name="new_features_0_8_0_browse_mode">במצב סמן, מקש חיפוש מהיר יחד עם אות עובר לפריט הבא שמתחיל באות הזו. עוברים אל הגדרות, מקשי קיצור, חיפוש מהיר. ב״מפת מקשים בודדים לטלפון עם מקלדת״ יש מצב סמן: לוחצים פעמיים על מקש Karsa.</string>
     <string name="new_features_0_8_0_braille_heading">ברייל</string>
     <string name="new_features_0_8_0_braille">טבלאות ברייל חדשות: אינדונזית וברייל ב-Unicode. עוברים אל הגדרות, ברייל, מקלדת ברייל, שפות, הוספת שפה. השארת המקלדת פתוחה אחרי השליחה וחזרה למקלדת הקודמת נמצאות בהגדרות, ברייל, מקלדת ברייל.</string>
     <string name="new_features_0_8_0_voice_editing_heading">התחלת עריכה קולית</string>
@@ -38,7 +38,7 @@
     <string name="new_features_0_8_0_tiles_heading">משבצות אפליקציות ומשבצות מערכת</string>
     <string name="new_features_0_8_0_tiles">קטגוריות של פקודות שמפעילות משבצות בהגדרות המהירות. עוברים אל הגדרות, פקודות.</string>
     <string name="new_features_0_8_0_search_commands_heading">חיפוש פקודות</string>
-    <string name="new_features_0_8_0_search_commands">שדה החיפוש בראש המסך הגדרות, פקודות מציג את הפקודות שתואמות למילים שמקלידים. במסך של כל פקודה יש ביצוע תנועה, הפעלת הפקודה והוספה לתפריט SandFly.</string>
+    <string name="new_features_0_8_0_search_commands">שדה החיפוש בראש המסך הגדרות, פקודות מציג את הפקודות שתואמות למילים שמקלידים. במסך של כל פקודה יש ביצוע תנועה, הפעלת הפקודה והוספה לתפריט Karsa.</string>
     <string name="new_features_0_8_0_help_heading">עזרה</string>
     <string name="new_features_0_8_0_help">עזרה, בסרגל האפליקציה של מסכי ההגדרות, פותחת את הקטע במדריך למשתמש שעוסק במסך.</string>
     <string name="new_features_0_8_0_script_code_heading">קוד הסקריפט</string>

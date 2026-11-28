@@ -27,7 +27,7 @@ import org.junit.runners.JUnit4
 
 @RunWith(JUnit4::class)
 class CallNoticesTest {
-  private val own = "io.github.aaron_gh.sandfly"
+  private val own = "io.github.starkrush123.karsa"
 
   private fun incomingCallStyle(key: String = "wa", time: Long = 100) =
     CallNotice(
@@ -167,7 +167,7 @@ class CallNoticesTest {
   }
 
   @Test
-  fun sandFlysOwnNotifications_areLeftOut() {
+  fun karsasOwnNotifications_areLeftOut() {
     val notice = incomingCallStyle().copy(packageName = own)
     assertNull(CallNotices.answerTarget(listOf(notice), own))
     assertNull(CallNotices.endTarget(listOf(notice), own))

@@ -39,7 +39,7 @@ class BrailleCellAssigner(private val fragment: Fragment, private val onChanged:
   private val prefs
     get() = SharedPreferencesUtils.getSharedPreferences(context)
 
-  /** Whether cells can be recorded: SandFly shows the braille surface they are typed on. */
+  /** Whether cells can be recorded: Karsa shows the braille surface they are typed on. */
   val canRecord: Boolean
     get() = TalkBackService.isServiceActive()
 

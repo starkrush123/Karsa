@@ -51,7 +51,7 @@ class ResumableDownloadTest {
   @Before
   fun setUp() {
     dir = Files.createTempDirectory("update").toFile()
-    part = File(dir, "sandfly.apk.part")
+    part = File(dir, "karsa.apk.part")
     server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
     server.createContext("/apk") { ex -> serve(ex) }
     server.start()
@@ -116,7 +116,7 @@ class ResumableDownloadTest {
   fun downloadsTheWholeFile() {
     val download = download()
     download.attempt(url, isApi = false)
-    val target = File(dir, "sandfly.apk")
+    val target = File(dir, "karsa.apk")
     download.finish(target)
     assertArrayEquals(data, target.readBytes())
     assertFalse(part.exists())

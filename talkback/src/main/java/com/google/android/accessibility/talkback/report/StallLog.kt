@@ -37,7 +37,7 @@ import java.util.Locale
  *
  * While the screen is on, a thread of its own posts to the main thread every few seconds. If the
  * post has not run after [StallDetector.STAGES_MS], it saves the stack of the main thread and of
- * the threads running SandFly's code, and the end of the log.
+ * the threads running Karsa's code, and the end of the log.
  */
 object StallLog {
   private const val TAG = "StallLog"

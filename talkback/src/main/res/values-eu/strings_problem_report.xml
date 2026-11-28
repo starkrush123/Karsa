@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">Erreproduzitzeko urratsak</string>
     <string name="title_pref_problem_report_email">E-posta erantzuteko</string>
     <string name="title_pref_problem_report_device">Sartu gailuaren informazioa</string>
-    <string name="title_pref_problem_report_log">Sartu SandFly erregistroa</string>
+    <string name="title_pref_problem_report_log">Sartu Karsa erregistroa</string>
     <string name="summary_pref_problem_report_log">Pantailako testua eduki dezake</string>
     <string name="title_pref_problem_report_send">Bidali</string>
     <string name="summary_pref_problem_report_sending">Bidaltzen</string>

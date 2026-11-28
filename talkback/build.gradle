@@ -7,7 +7,7 @@ apply from: "../shared.gradle"
 // Declared before the dependencies, which use the flavors' configurations.
 android {
     // full: published on GitHub; it updates itself and uses Shizuku itself. play: published on
-    // Google Play; it uses Shizuku through the SandFly add-on. See distribution/Distribution.kt.
+    // Google Play; it uses Shizuku through the Karsa add-on. See distribution/Distribution.kt.
     flavorDimensions = ["target", "distribution"]
     productFlavors {
         full {
@@ -53,10 +53,10 @@ dependencies {
     phoneImplementation project(':whisper')
     // Whisper on Adreno GPUs, loaded only when used there.
     phoneRuntimeOnly project(':whisperopencl')
-    // The shell service's interface and commands, which scripts and SandFly AI use too.
+    // The shell service's interface and commands, which scripts and Karsa AI use too.
     api project(':shizukuapi')
     // Grants the permissions that settings need through Shizuku, when it is installed and running.
-    // The Google Play build uses Shizuku through the SandFly add-on instead.
+    // The Google Play build uses Shizuku through the Karsa add-on instead.
     fullImplementation libs.shizuku.api
     fullImplementation libs.shizuku.provider
     fullImplementation project(':shizukuservice')
@@ -83,7 +83,7 @@ android {
         // Used by the updater to compare this build with the latest development build.
         buildConfigField("String", "COMMIT_HASH", '"' + rootProject.gitCommitHash + '"')
         buildConfigField("int", "COMMIT_COUNT", String.valueOf(rootProject.gitCommitCount))
-        buildConfigField("String", "SANDFLY_VERSION", '"' + rootProject.sandflyVersionName + '"')
+        buildConfigField("String", "KARSA_VERSION", '"' + rootProject.karsaVersionName + '"')
     }
     // Robolectric tests read the module's strings.
     testOptions.unitTests.includeAndroidResources = true

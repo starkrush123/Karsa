@@ -48,7 +48,7 @@ object Flashlight {
     return on
   }
 
-  /** Records a change SandFly made, before Android's callback arrives. */
+  /** Records a change Karsa made, before Android's callback arrives. */
   fun saw(enabled: Boolean) {
     on = enabled
   }

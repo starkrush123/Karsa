@@ -6,17 +6,17 @@
     <string name="item_file_keymaps">Раскладки клавиш</string>
     <string name="item_file_exported">Экспортировано</string>
     <string name="item_file_export_failed">Не удалось экспортировать</string>
-    <string name="item_file_not_read">Этот файл не является файлом объектов SandFly или не удалось его прочитать</string>
+    <string name="item_file_not_read">Этот файл не является файлом объектов Karsa или не удалось его прочитать</string>
     <string name="item_file_settings_file">Это файл настроек. Импортируйте его через «Резервное копирование и восстановление > Импортировать настройки»</string>
-    <string name="item_file_newer">Этот файл создан в более новой версии SandFly</string>
+    <string name="item_file_newer">Этот файл создан в более новой версии Karsa</string>
     <string name="item_file_nothing_imported">Ничего не импортировано</string>
     <string name="item_file_imported">Импортировано: <xliff:g id="items" example="2 macros, 1 gesture profile">%1$s</xliff:g></string>
     <string name="item_file_left_out">Пропущено:</string>
     <string name="item_file_problem_not_read"><xliff:g id="kind" example="Macros">%1$s</xliff:g>, объект <xliff:g id="number" example="3">%2$d</xliff:g>: не прочитан</string>
     <string name="item_file_problem_command"><xliff:g id="item" example="Open mail">%1$s</xliff:g>: неизвестная команда <xliff:g id="command" example="READ_ALL">%2$s</xliff:g></string>
     <string name="item_file_problem_gesture"><xliff:g id="item" example="Reading">%1$s</xliff:g>: неизвестный жест <xliff:g id="gesture" example="pref_shortcut_spin">%2$s</xliff:g></string>
-    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: клавиши не распознаны: <xliff:g id="keys" example="SandFly+Foo">%2$s</xliff:g></string>
-    <string name="item_file_problem_keys_taken"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: клавиши уже используются: <xliff:g id="keys" example="SandFly+H">%2$s</xliff:g></string>
+    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: клавиши не распознаны: <xliff:g id="keys" example="Karsa+Foo">%2$s</xliff:g></string>
+    <string name="item_file_problem_keys_taken"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: клавиши уже используются: <xliff:g id="keys" example="Karsa+H">%2$s</xliff:g></string>
     <string name="item_file_problem_setting"><xliff:g id="item" example="Reading">%1$s</xliff:g>: настройка <xliff:g id="key" example="pref_vibration">%2$s</xliff:g> неизвестна, не может быть в профиле или имеет значение неверного типа</string>
     <string name="item_file_problem_regex"><xliff:g id="dictionary" example="Speech dictionary">%1$s</xliff:g>: регулярное выражение отклонено: <xliff:g id="expression" example="(a+)+">%2$s</xliff:g></string>
     <string name="item_file_problem_limit"><xliff:g id="kind" example="Symbol dictionary">%1$s</xliff:g>: не более <xliff:g id="number" example="500">%2$d</xliff:g> объектов</string>

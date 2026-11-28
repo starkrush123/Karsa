@@ -475,12 +475,12 @@ public class Compositor {
     handleEvent(eventType, eventId, options);
   }
 
-  /** The feedback for clicks that SandFly sends itself. */
+  /** The feedback for clicks that Karsa sends itself. */
   public ClickFeedback clickFeedback() {
     return clickFeedback;
   }
 
-  /** Gives the sound and vibration of a click that SandFly is sending. */
+  /** Gives the sound and vibration of a click that Karsa is sending. */
   void giveClickCues(@Nullable EventId eventId) {
     HandleEventOptions options = new HandleEventOptions();
     options.preparedFeedback =
@@ -492,7 +492,7 @@ public class Compositor {
   }
 
   /**
-   * Says {@code state}, the new state of {@code node} after a click that SandFly sent, cutting off
+   * Says {@code state}, the new state of {@code node} after a click that Karsa sent, cutting off
    * what was being said about the item.
    */
   void sayClickState(
@@ -785,7 +785,7 @@ public class Compositor {
             (options.eventInterpretation == null)
                 ? null
                 : options.eventInterpretation.getAccessibilityFocusInterpretation();
-        // Focus SandFly didn't move has no interpretation of its own: the app moved it.
+        // Focus Karsa didn't move has no interpretation of its own: the app moved it.
         return (focus != null && focus.getIsMovedByUser())
             ? AppSpeechFilter.Source.USER_FOCUS
             : AppSpeechFilter.Source.APP_FOCUS;
@@ -819,7 +819,7 @@ public class Compositor {
           EVENT_TYPE_INPUT_SELECTION_MOVE_CURSOR_NO_SELECTION,
           EVENT_TYPE_INPUT_SELECTION_MOVE_CURSOR_WITH_SELECTION,
           EVENT_TYPE_INPUT_SELECTION_MOVE_CURSOR_SELECTION_CLEARED -> {
-        // Moving through text with SandFly's own commands is a text traversal, still spoken.
+        // Moving through text with Karsa's own commands is a text traversal, still spoken.
         return AppSpeechFilter.Source.TEXT_EDIT;
       }
       default -> {

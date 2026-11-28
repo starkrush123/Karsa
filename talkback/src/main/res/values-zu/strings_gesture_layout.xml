@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_gesture_layout">Isakhiwo sokunyakaza</string>
-    <string name="gesture_layout_sandfly">Ukunyakaza kwe-SandFly</string>
+    <string name="gesture_layout_karsa">Ukunyakaza kwe-Karsa</string>
     <string name="gesture_layout_voiceover">Ukunyakaza kwe-VoiceOver</string>
     <string name="gesture_layout_dialog_title">Khetha ukunyakaza</string>
-    <string name="title_pref_handle_two_finger_swipes">Phatha ukuswayipha ngeminwe emibili ku-SandFly</string>
+    <string name="title_pref_handle_two_finger_swipes">Phatha ukuswayipha ngeminwe emibili ku-Karsa</string>
     <string name="title_pref_shortcut_4finger_1tap_top">Thepha ngeminwe emi-4 kuhhafu ophezulu</string>
     <string name="title_pref_shortcut_4finger_1tap_bottom">Thepha ngeminwe emi-4 kuhhafu ongezansi</string>
     <string name="shortcut_speak_position">Isho isikhundla</string>

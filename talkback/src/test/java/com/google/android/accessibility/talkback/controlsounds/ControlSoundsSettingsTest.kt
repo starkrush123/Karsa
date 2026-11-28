@@ -32,7 +32,7 @@ class ControlSoundsSettingsTest {
   private fun turnOn() = prefs.edit().putBoolean(ControlSoundsSettings.PREF_ON, true).apply()
 
   @Test
-  fun theKindOfControlIsSaidByDefaultOnlyWithSandFlysTheme() {
+  fun theKindOfControlIsSaidByDefaultOnlyWithKarsasTheme() {
     assertTrue(ControlSoundsSettings.speakRoles(prefs))
     prefs.edit().putString(SoundThemes.PREF_ACTIVE, "unspoken").apply()
     assertFalse(ControlSoundsSettings.speakRoles(prefs))

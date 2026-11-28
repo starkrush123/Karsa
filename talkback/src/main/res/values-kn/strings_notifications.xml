@@ -37,7 +37,7 @@
     <string name="notification_private_format_message">ಖಾಸಗಿ ಅಧಿಸೂಚನೆಯ ವಿಷಯದ ಬದಲಿಗೆ ಹೇಳಲಾಗುತ್ತದೆ. ಪ್ಲೇಸ್‌ಹೋಲ್ಡರ್‌ಗಳು: {app}, {category} ಮತ್ತು {time}.</string>
     <string name="notification_category_voice">ಧ್ವನಿ</string>
     <string name="notification_voice_title">ಧ್ವನಿ</string>
-    <string name="notification_voice_sandfly">SandFly ಧ್ವನಿ</string>
+    <string name="notification_voice_karsa">Karsa ಧ್ವನಿ</string>
     <string name="notification_detect_language_title">ಭಾಷೆಯನ್ನು ಪತ್ತೆ ಮಾಡಿ</string>
     <string name="notification_detect_language_summary">ಪ್ರತಿ ಅಧಿಸೂಚನೆಯನ್ನು ಅದು ಬರೆದ ಭಾಷೆಯಲ್ಲಿ ಹೇಳುತ್ತದೆ. ಟೆಕ್ಸ್ಟ್‌-ಟು-ಸ್ಪೀಚ್‌ ನಲ್ಲಿ “ಭಾಷೆಯನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಬದಲಾಯಿಸಿ” ಅಗತ್ಯವಿದೆ.</string>
     <string name="notification_sound_before_title">ಅಧಿಸೂಚನೆಗಳ ಮೊದಲು ಧ್ವನಿ</string>
@@ -117,7 +117,7 @@
     <string name="notification_summary_newest_first_title">ಮೊದಲು ಹೊಸತು</string>
     <string name="notification_summary_name_title">ನಿಮ್ಮ ಹೆಸರು</string>
     <string name="notification_summary_gap_title">ಅಧಿಸೂಚನೆಗಳ ನಡುವೆ ವಿರಾಮ</string>
-    <string name="notification_summary_needs_sandfly">ಅಧಿಸೂಚನೆಗಳನ್ನು ಓದಲು SandFly ಆನ್ ಮಾಡಿ</string>
+    <string name="notification_summary_needs_karsa">ಅಧಿಸೂಚನೆಗಳನ್ನು ಓದಲು Karsa ಆನ್ ಮಾಡಿ</string>
     <string name="notification_summary_no_access">ಅಧಿಸೂಚನೆ ಪ್ರವೇಶ ಆಫ್ ಆಗಿದೆ</string>
     <string name="notification_summary_morning">ಶುಭೋದಯ.</string>
     <string name="notification_summary_afternoon">ಶುಭ ಮಧ್ಯಾಹ್ನ.</string>
@@ -199,7 +199,7 @@
     <string name="notification_outcome_busy">ಓದಿಲ್ಲ: ಇನ್ನೊಂದು ಅಧಿಸೂಚನೆಯನ್ನು ಓದಲಾಗಿದೆ</string>
     <string name="notification_outcome_call">ಒಳಬರುವ ಫೋನ್ ಕರೆ ಎಂದು ಘೋಷಿಸಲಾಗಿದೆ</string>
     <string name="notification_outcome_waiting">ಓದಲು ಕಾಯುತ್ತಿದೆ</string>
-    <string name="notification_outcome_sandfly_voice">SandFly ಧ್ವನಿಯಲ್ಲಿ ಓದಲಾಗಿದೆ: ಧ್ವನಿ ಪ್ರೊಫೈಲ್ ವಿಫಲವಾಗಿದೆ</string>
+    <string name="notification_outcome_karsa_voice">Karsa ಧ್ವನಿಯಲ್ಲಿ ಓದಲಾಗಿದೆ: ಧ್ವನಿ ಪ್ರೊಫೈಲ್ ವಿಫಲವಾಗಿದೆ</string>
     <string name="notification_outcome_silenced">ಓದಿಲ್ಲ: ಮಾತು ಮ್ಯೂಟ್ ಆಗಿದೆ</string>
     <string name="notification_outcome_cancelled">ಓದಿಲ್ಲ: ಆರಂಭವಾಗುವ ಮೊದಲೇ ನಿಲ್ಲಿಸಲಾಗಿದೆ</string>
     <string name="notification_outcome_too_many">ಓದಿಲ್ಲ: ತುಂಬಾ ಅಧಿಸೂಚನೆಗಳು ಕಾಯುತ್ತಿವೆ</string>
@@ -251,7 +251,7 @@
     <string name="notification_time_end">ತನಕ</string>
     <string name="notification_time_days">ದಿನಗಳು</string>
     <string name="notification_time_range"><xliff:g id="start" example="22:00">%1$s</xliff:g> ರಿಂದ <xliff:g id="end" example="07:00">%2$s</xliff:g></string>
-    <string name="notification_permission_needed">ಈ ಷರತ್ತಿಗೆ SandFly ಗೆ ಆ ಅನುಮತಿ ಅಗತ್ಯವಿದೆ</string>
+    <string name="notification_permission_needed">ಈ ಷರತ್ತಿಗೆ Karsa ಗೆ ಆ ಅನುಮತಿ ಅಗತ್ಯವಿದೆ</string>
     <string name="notification_cond_bluetooth"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g> ಸಂಪರ್ಕಗೊಂಡಿದೆ</string>
     <string name="notification_cond_bluetooth_not"><xliff:g id="device" example="Pixel Buds">%1$s</xliff:g> ಸಂಪರ್ಕಗೊಂಡಿಲ್ಲ</string>
     <string name="notification_cond_bluetooth_any">Bluetooth ಆಡಿಯೋ ಸಾಧನವನ್ನು ಸಂಪರ್ಕಿಸಲಾಗಿದೆ</string>
@@ -296,13 +296,13 @@
     <string name="notification_action_always_read">ಶಾಂತ ಸಮಯ ಮತ್ತು ಅಧಿಸೂಚನೆಗಳನ್ನು ಓದದ ಇತರ ಸಮಯಗಳಲ್ಲೂ ಓದಿ</string>
     <string name="notification_action_voice">ಧ್ವನಿ ಪ್ರೊಫೈಲ್‌ನೊಂದಿಗೆ ಓದಿ</string>
     <string name="notification_action_voice_value"><xliff:g id="profile" example="DECtalk">%1$s</xliff:g> ಮೂಲಕ ಓದಿ</string>
-    <string name="notification_action_voice_sandfly">SandFly ಧ್ವನಿಯಲ್ಲಿ ಓದಿ</string>
+    <string name="notification_action_voice_karsa">Karsa ಧ್ವನಿಯಲ್ಲಿ ಓದಿ</string>
     <string name="notification_voice_removed">ತೆಗೆದುಹಾಕಲಾದ ಧ್ವನಿ ಪ್ರೊಫೈಲ್</string>
     <string name="notification_action_format_value">ಸ್ಪೀಚ್ ಫಾರ್ಮ್ಯಾಟ್ <xliff:g id="format" example="{app}: {title}">%1$s</xliff:g> ಬಳಸಿ</string>
     <string name="notification_action_max_words_value"><xliff:g id="words" example="10 words">%1$s</xliff:g> ವರೆಗೆ ಓದಿ</string>
     <string name="notification_off">ಆಫ್</string>
     <string name="notification_on">ಆನ್</string>
-    <string name="notification_never_again">SandFly ಮರುಪ್ರಾರಂಭಿಸುವವರೆಗೆ</string>
+    <string name="notification_never_again">Karsa ಮರುಪ್ರಾರಂಭಿಸುವವರೆಗೆ</string>
     <string name="notification_percent"><xliff:g id="percent" example="100">%1$d</xliff:g>%%</string>
     <string name="notification_speech_tile_label">ಅಧಿಸೂಚನೆಗಳನ್ನು ಗಟ್ಟಿಯಾಗಿ ಓದುವುದು</string>
     <string name="notification_speech_now_on">ಅಧಿಸೂಚನೆಗಳನ್ನು ಜೋರಾಗಿ ಓದುವುದನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ</string>
@@ -313,8 +313,8 @@
     <string name="shortcut_read_last_notification">ಕೊನೆಯ ಅಧಿಸೂಚನೆಯನ್ನು ಮತ್ತೊಮ್ಮೆ ಓದಿ</string>
     <string name="shortcut_stop_notification">ಅಧಿಸೂಚನೆಯನ್ನು ಓದುವುದನ್ನು ನಿಲ್ಲಿಸಿ</string>
     <string name="notification_test_posting">5 ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಪರೀಕ್ಷಾ ಅಧಿಸೂಚನೆ ಬರುತ್ತದೆ</string>
-    <string name="notification_test_not_allowed">ಮೊದಲು ಅಧಿಸೂಚನೆಗಳನ್ನು ತೋರಿಸಲು SandFly ಗೆ ಅನುಮತಿಸಿ</string>
-    <string name="notification_test_content_title">SandFly ಪರೀಕ್ಷೆ</string>
+    <string name="notification_test_not_allowed">ಮೊದಲು ಅಧಿಸೂಚನೆಗಳನ್ನು ತೋರಿಸಲು Karsa ಗೆ ಅನುಮತಿಸಿ</string>
+    <string name="notification_test_content_title">Karsa ಪರೀಕ್ಷೆ</string>
     <string name="notification_test_content_text">ಇದು ನಿಮ್ಮ ಅಧಿಸೂಚನೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳ ಪ್ರಕಾರ ಓದಲಾಗುವ ಪರೀಕ್ಷಾ ಅಧಿಸೂಚನೆ. 123456</string>
     <string name="notification_automation_on">ಅಧಿಸೂಚನೆಗಳನ್ನು ಓದುವುದನ್ನು ಆನ್ ಮಾಡಿ</string>
     <string name="notification_automation_off">ಅಧಿಸೂಚನೆಗಳನ್ನು ಓದುವುದನ್ನು ಆಫ್ ಮಾಡಿ</string>
@@ -398,5 +398,5 @@
         <item quantity="one"><xliff:g id="percent" example="1">%d</xliff:g> ಪ್ರತಿಶತ</item>
         <item quantity="other"><xliff:g id="percent" example="76">%d</xliff:g> ಪ್ರತಿಶತ</item>
     </plurals>
-    <string name="notification_over_other_voice_title">SandFly ನ ಮಾತಿನ ಮೇಲೆ ಬೇರೆ ಧ್ವನಿಯಲ್ಲಿ ಓದಿ</string>
+    <string name="notification_over_other_voice_title">Karsa ನ ಮಾತಿನ ಮೇಲೆ ಬೇರೆ ಧ್ವನಿಯಲ್ಲಿ ಓದಿ</string>
 </resources>

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_gesture_layout">Žestu izkārtojums</string>
-    <string name="gesture_layout_sandfly">SandFly žesti</string>
+    <string name="gesture_layout_karsa">Karsa žesti</string>
     <string name="gesture_layout_voiceover">VoiceOver žesti</string>
     <string name="gesture_layout_dialog_title">Izvēlieties žestus</string>
-    <string name="title_pref_handle_two_finger_swipes">Apstrādāt vilkšanu ar 2 pirkstiem lietotnē SandFly</string>
+    <string name="title_pref_handle_two_finger_swipes">Apstrādāt vilkšanu ar 2 pirkstiem lietotnē Karsa</string>
     <string name="title_pref_shortcut_4finger_1tap_top">Pieskarties ar 4 pirkstiem augšējā pusē</string>
     <string name="title_pref_shortcut_4finger_1tap_bottom">Pieskarties ar 4 pirkstiem apakšējā pusē</string>
     <string name="shortcut_speak_position">Izrunāt pozīciju</string>

@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">I-review ang dulo ng linya</string>
     <string name="keycombo_menu_review_click">Mag-click sa review cursor</string>
     <string name="keycombo_menu_review_long_click">I-click nang matagal sa review cursor</string>
-    <string name="keycombo_menu_review_move_to_focus">Ilipat ang review cursor sa focus ng SandFly</string>
-    <string name="keycombo_menu_focus_review_cursor">Ilipat ang focus ng SandFly sa review cursor</string>
+    <string name="keycombo_menu_review_move_to_focus">Ilipat ang review cursor sa focus ng Karsa</string>
+    <string name="keycombo_menu_focus_review_cursor">Ilipat ang focus ng Karsa sa review cursor</string>
     <string name="keycombo_menu_review_cursor_on">I-on ang review cursor</string>
     <string name="keycombo_menu_review_cursor_off">I-off ang review cursor</string>
     <string name="keycombo_menu_recognize_screen_text">Kilalanin ang text sa screen</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">Walang susunod na object</string>
     <string name="object_navigation_no_previous">Walang nakaraang object</string>
     <string name="no_focusable_item">Walang nafo-focus na item</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">Ipasa sa app na ito ang mga key na walang SandFly key</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Ipasa sa app na ito ang mga key na walang Karsa key</string>
     <string name="pass_keys_to_app_on">Ipinapasa ang mga key sa %1$s</string>
     <string name="pass_keys_to_app_off">Hindi ipinapasa ang mga key sa %1$s</string>
     <plurals name="object_navigation_group">
         <item quantity="one">Grupo, %d item</item>
         <item quantity="other">Grupo, %d na item</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">I-on o i-off ang keyboard input ng SandFly</string>
-    <string name="keyboard_input_off">Naka-off ang keyboard input ng SandFly</string>
-    <string name="keyboard_input_on">Naka-on ang keyboard input ng SandFly</string>
+    <string name="keycombo_menu_toggle_keyboard_input">I-on o i-off ang keyboard input ng Karsa</string>
+    <string name="keyboard_input_off">Naka-off ang keyboard input ng Karsa</string>
+    <string name="keyboard_input_on">Naka-on ang keyboard input ng Karsa</string>
 </resources>

@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">Чекори за повторување</string>
     <string name="title_pref_problem_report_email">Е-пошта за одговори</string>
     <string name="title_pref_problem_report_device">Вклучи информации за уредот</string>
-    <string name="title_pref_problem_report_log">Вклучи дневник на SandFly</string>
+    <string name="title_pref_problem_report_log">Вклучи дневник на Karsa</string>
     <string name="summary_pref_problem_report_log">Може да содржи текст од екранот</string>
     <string name="title_pref_problem_report_send">Испрати</string>
     <string name="summary_pref_problem_report_sending">Испраќање</string>

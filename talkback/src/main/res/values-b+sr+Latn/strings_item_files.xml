@@ -6,17 +6,17 @@
     <string name="item_file_keymaps">Rasporedi tastera</string>
     <string name="item_file_exported">Izvezeno</string>
     <string name="item_file_export_failed">Izvoz nije uspeo</string>
-    <string name="item_file_not_read">Ova datoteka nije SandFly datoteka sa stavkama ili ne može da se pročita</string>
+    <string name="item_file_not_read">Ova datoteka nije Karsa datoteka sa stavkama ili ne može da se pročita</string>
     <string name="item_file_settings_file">Ovo je datoteka sa podešavanjima. Uvezite je pomoću opcije „Rezervna kopija i vraćanje“ &gt; „Uvezi podešavanja“</string>
-    <string name="item_file_newer">Ova datoteka je iz novije verzije SandFly-a</string>
+    <string name="item_file_newer">Ova datoteka je iz novije verzije Karsa-a</string>
     <string name="item_file_nothing_imported">Ništa nije uvezeno</string>
     <string name="item_file_imported">Uvezeno: <xliff:g id="items" example="2 macros, 1 gesture profile">%1$s</xliff:g></string>
     <string name="item_file_left_out">Izostavljeno:</string>
     <string name="item_file_problem_not_read"><xliff:g id="kind" example="Macros">%1$s</xliff:g>, stavka <xliff:g id="number" example="3">%2$d</xliff:g>: nije pročitana</string>
     <string name="item_file_problem_command"><xliff:g id="item" example="Open mail">%1$s</xliff:g>: nepoznata komanda <xliff:g id="command" example="READ_ALL">%2$s</xliff:g></string>
     <string name="item_file_problem_gesture"><xliff:g id="item" example="Reading">%1$s</xliff:g>: nepoznat pokret <xliff:g id="gesture" example="pref_shortcut_spin">%2$s</xliff:g></string>
-    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: tasteri nisu razumljivi: <xliff:g id="keys" example="SandFly+Foo">%2$s</xliff:g></string>
-    <string name="item_file_problem_keys_taken"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: tasteri su već u upotrebi: <xliff:g id="keys" example="SandFly+H">%2$s</xliff:g></string>
+    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: tasteri nisu razumljivi: <xliff:g id="keys" example="Karsa+Foo">%2$s</xliff:g></string>
+    <string name="item_file_problem_keys_taken"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: tasteri su već u upotrebi: <xliff:g id="keys" example="Karsa+H">%2$s</xliff:g></string>
     <string name="item_file_problem_setting"><xliff:g id="item" example="Reading">%1$s</xliff:g>: podešavanje <xliff:g id="key" example="pref_vibration">%2$s</xliff:g> je nepoznato, ne može biti u profilu ili ima vrednost pogrešnog tipa</string>
     <string name="item_file_problem_regex"><xliff:g id="dictionary" example="Speech dictionary">%1$s</xliff:g>: regularni izraz je odbijen: <xliff:g id="expression" example="(a+)+">%2$s</xliff:g></string>
     <string name="item_file_problem_limit"><xliff:g id="kind" example="Symbol dictionary">%1$s</xliff:g>: najviše <xliff:g id="number" example="500">%2$d</xliff:g> stavki</string>

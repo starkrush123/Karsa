@@ -21,14 +21,14 @@
     <string name="command_replace_gesture"><xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g> ekzekuton <xliff:g id="old_command" example="Read from top">%2$s</xliff:g>. Të përdoret për <xliff:g id="new_command" example="Describe image">%3$s</xliff:g> në vend të saj?</string>
     <string name="commands_category_activation">Aktivizimi</string>
     <string name="commands_category_media">Media dhe volumi</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">Lëvizja</string>
     <string name="commands_category_speech">Ligjërimi</string>
     <string name="commands_category_tables">Tabelat</string>
     <string name="commands_category_web">Uebi</string>
     <string name="item_list_current">Aktualet</string>
     <string name="item_list_not_in_reading_controls">Jo në kontrollet e leximit</string>
-    <string name="item_list_not_in_sandfly_menu">Jo në menynë e SandFly</string>
+    <string name="item_list_not_in_karsa_menu">Jo në menynë e Karsa</string>
     <string name="item_list_options">Opsionet</string>
     <string name="sounds_category_sounds">Tingujt</string>
     <string name="sounds_category_vibration">Dridhjet</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm">Të fshihet <xliff:g id="name" example="AI">%1$s</xliff:g> dhe gjithçka brenda tij?</string>
     <string name="menu_moved">U zhvendos te <xliff:g id="place" example="AI">%1$s</xliff:g></string>
     <string name="menu_reset">Rivendos parazgjedhjen</string>
-    <string name="menu_reset_confirm">Të rivendosen artikujt dhe renditja e parazgjedhur e menysë së SandFly?</string>
+    <string name="menu_reset_confirm">Të rivendosen artikujt dhe renditja e parazgjedhur e menysë së Karsa?</string>
     <string name="menu_assign">Gjestet dhe shkurtorja e tastierës</string>
     <string name="shortcut_app_gestures_for_app">Gjestet për këtë aplikacion</string>
     <string name="title_pref_shizuku_root_screen">Shizuku dhe root</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">Bëj gjestin.</string>
     <string name="command_gesture_not_assignable">Nuk mund të caktohet <xliff:g id="gesture" example="Pinch">%1$s</xliff:g></string>
     <string name="command_run">Ekzekuto komandën</string>
-    <string name="command_add_to_sandfly_menu">Shto te menyja e SandFly</string>
-    <string name="command_remove_from_sandfly_menu">Hiq nga menyja e SandFly</string>
-    <string name="command_added_to_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> u shtua te menyja e SandFly</string>
-    <string name="command_removed_from_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> u hoq nga menyja e SandFly</string>
+    <string name="command_add_to_karsa_menu">Shto te menyja e Karsa</string>
+    <string name="command_remove_from_karsa_menu">Hiq nga menyja e Karsa</string>
+    <string name="command_added_to_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> u shtua te menyja e Karsa</string>
+    <string name="command_removed_from_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> u hoq nga menyja e Karsa</string>
     <string name="commands_search_hint">Kërko komanda</string>
     <plurals name="commands_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> komandë</item>

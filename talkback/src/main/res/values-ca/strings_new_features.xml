@@ -6,7 +6,7 @@
     <string name="new_features_0_8_0_commands_title">Ordres i configuració</string>
     <string name="new_features_0_8_0_speech_title">So, veu i reconeixement</string>
     <string name="new_features_0_8_0_gesture_trainer_heading">Entrenador de gestos</string>
-    <string name="new_features_0_8_0_gesture_trainer">L\'entrenador de gestos mesura els teus gestos respecte als límits que fa servir SandFly i indica la configuració que cal canviar. Ves a Configuració, Ajuda i suggeriments, Entrenador de gestos, tria un grup i fes cada gest 3 vegades. Requereix Android 13 o posterior.</string>
+    <string name="new_features_0_8_0_gesture_trainer">L\'entrenador de gestos mesura els teus gestos respecte als límits que fa servir Karsa i indica la configuració que cal canviar. Ves a Configuració, Ajuda i suggeriments, Entrenador de gestos, tria un grup i fes cada gest 3 vegades. Requereix Android 13 o posterior.</string>
     <string name="new_features_0_8_0_taps_heading">Fes triple toc i Fes quàdruple toc</string>
     <string name="new_features_0_8_0_taps">Tocs amb un dit a qualsevol lloc de la pantalla. Ves a Configuració, Gestos, 1 dit. No tenen cap ordre per defecte i requereixen Android 13 o posterior.</string>
     <string name="new_features_0_8_0_hold_touch_heading">Mantén un toc a l\'element enfocat</string>
@@ -14,15 +14,15 @@
     <string name="new_features_0_8_0_blackberry_heading">Mode BlackBerry</string>
     <string name="new_features_0_8_0_blackberry">Gestos, tecles i sons semblants als del lector de pantalla de BlackBerry 10. Ves a Configuració, Perfils de configuració, Mode BlackBerry, o fes servir l\'ordre Activa o desactiva el mode BlackBerry.</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">Pràctica de teclat</string>
-    <string name="new_features_0_8_0_keyboard_practice">SandFly enuncia cada tecla que prems i l\'ordre que executa, sense executar-la. Ves a Configuració, Ajuda i suggeriments, Pràctica de teclat, o prem Tecla de SandFly + K al Mapa de teclat de VoiceOver. Torna a prémer les tecles, Enrere o Esc per aturar-la.</string>
+    <string name="new_features_0_8_0_keyboard_practice">Karsa enuncia cada tecla que prems i l\'ordre que executa, sense executar-la. Ves a Configuració, Ajuda i suggeriments, Pràctica de teclat, o prem Tecla de Karsa + K al Mapa de teclat de VoiceOver. Torna a prémer les tecles, Enrere o Esc per aturar-la.</string>
     <string name="new_features_0_8_0_suggestions_heading">Correcció automàtica i Suggeriments de paraules</string>
-    <string name="new_features_0_8_0_suggestions">El teclat SandFly pot corregir les paraules mal escrites i mostrar suggeriments per a la paraula que escrius. Fletxa amunt i Fletxa avall es mouen pels suggeriments, i Retorn n\'escriu un. Ves a Configuració, Escriptura, Teclat físic. Totes dues opcions estan desactivades per defecte.</string>
+    <string name="new_features_0_8_0_suggestions">El teclat Karsa pot corregir les paraules mal escrites i mostrar suggeriments per a la paraula que escrius. Fletxa amunt i Fletxa avall es mouen pels suggeriments, i Retorn n\'escriu un. Ves a Configuració, Escriptura, Teclat físic. Totes dues opcions estan desactivades per defecte.</string>
     <string name="new_features_0_8_0_password_heading">Enuncia els caràcters de les contrasenyes</string>
-    <string name="new_features_0_8_0_password">Amb el teclat SandFly, SandFly enuncia els caràcters que s\'escriuen en un camp de contrasenya. Ves a Configuració, Escriptura, Teclat físic, Enuncia els caràcters de les contrasenyes. Lletreja el camp de contrasenya, a Configuració, Ordres, Edició de text, lletreja el camp.</string>
+    <string name="new_features_0_8_0_password">Amb el teclat Karsa, Karsa enuncia els caràcters que s\'escriuen en un camp de contrasenya. Ves a Configuració, Escriptura, Teclat físic, Enuncia els caràcters de les contrasenyes. Lletreja el camp de contrasenya, a Configuració, Ordres, Edició de text, lletreja el camp.</string>
     <string name="new_features_0_8_0_send_key_heading">Tecla d\'enviar</string>
     <string name="new_features_0_8_0_send_key">En un telèfon amb teclat, la tecla d\'enviar prem el botó Envia a les aplicacions de missatgeria.</string>
     <string name="new_features_0_8_0_browse_mode_heading">Cerca ràpida i mode de navegació</string>
-    <string name="new_features_0_8_0_browse_mode">En el mode de navegació, la tecla de cerca ràpida amb una lletra es mou a l\'element següent que comença amb aquesta lletra. Ves a Configuració, Tecles de drecera, Cerca ràpida. El Mapa de tecles úniques per a telèfons amb teclat té mode de navegació: prem la tecla de SandFly dues vegades.</string>
+    <string name="new_features_0_8_0_browse_mode">En el mode de navegació, la tecla de cerca ràpida amb una lletra es mou a l\'element següent que comença amb aquesta lletra. Ves a Configuració, Tecles de drecera, Cerca ràpida. El Mapa de tecles úniques per a telèfons amb teclat té mode de navegació: prem la tecla de Karsa dues vegades.</string>
     <string name="new_features_0_8_0_braille_heading">Braille</string>
     <string name="new_features_0_8_0_braille">Taules braille noves: indonesi i Braille Unicode. Ves a Configuració, Braille, Teclat braille, Idiomes, Afegeix un idioma. Mantén el teclat obert després d\'enviar i Torna al teclat anterior són a Configuració, Braille, Teclat braille.</string>
     <string name="new_features_0_8_0_voice_editing_heading">Inicia l\'edició per veu</string>
@@ -38,7 +38,7 @@
     <string name="new_features_0_8_0_tiles_heading">Mosaics de les aplicacions i Mosaics del sistema</string>
     <string name="new_features_0_8_0_tiles">Categories d\'ordres que activen mosaics de configuració ràpida. Ves a Configuració, Ordres.</string>
     <string name="new_features_0_8_0_search_commands_heading">Cerca ordres</string>
-    <string name="new_features_0_8_0_search_commands">El camp de cerca de la part superior de Configuració, Ordres mostra les ordres que coincideixen amb les paraules que escrius. La pantalla de cada ordre té Fes el gest, Executa l\'ordre i Afegeix al menú de SandFly.</string>
+    <string name="new_features_0_8_0_search_commands">El camp de cerca de la part superior de Configuració, Ordres mostra les ordres que coincideixen amb les paraules que escrius. La pantalla de cada ordre té Fes el gest, Executa l\'ordre i Afegeix al menú de Karsa.</string>
     <string name="new_features_0_8_0_help_heading">Ajuda</string>
     <string name="new_features_0_8_0_help">Ajuda, a la barra d\'aplicació de les pantalles de configuració, obre la secció de la Guia de l\'usuari sobre la pantalla.</string>
     <string name="new_features_0_8_0_script_code_heading">Codi dels scripts</string>

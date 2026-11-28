@@ -21,14 +21,14 @@
     <string name="command_replace_gesture"><xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g> ले <xliff:g id="old_command" example="Read from top">%2$s</xliff:g> चलाउँछ। यसको सट्टा <xliff:g id="new_command" example="Describe image">%3$s</xliff:g> का लागि प्रयोग गर्ने हो?</string>
     <string name="commands_category_activation">सक्रिय पार्ने</string>
     <string name="commands_category_media">मिडिया र भोल्युम</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">स्क्रोल</string>
     <string name="commands_category_speech">स्पिच</string>
     <string name="commands_category_tables">तालिकाहरू</string>
     <string name="commands_category_web">वेब</string>
     <string name="item_list_current">हालका</string>
     <string name="item_list_not_in_reading_controls">रिडिङ कन्ट्रोलहरूमा नभएका</string>
-    <string name="item_list_not_in_sandfly_menu">SandFly मेनुमा नभएका</string>
+    <string name="item_list_not_in_karsa_menu">Karsa मेनुमा नभएका</string>
     <string name="item_list_options">विकल्पहरू</string>
     <string name="sounds_category_sounds">ध्वनिहरू</string>
     <string name="sounds_category_vibration">कम्पन</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm"><xliff:g id="name" example="AI">%1$s</xliff:g> र त्यसभित्रका सबै कुरा मेटाउने हो?</string>
     <string name="menu_moved"><xliff:g id="place" example="AI">%1$s</xliff:g> मा सारियो</string>
     <string name="menu_reset">पूर्वनिर्धारितमा रिसेट गर्नुहोस्</string>
-    <string name="menu_reset_confirm">SandFly मेनुलाई यसका पूर्वनिर्धारित वस्तु र क्रममा रिसेट गर्ने हो?</string>
+    <string name="menu_reset_confirm">Karsa मेनुलाई यसका पूर्वनिर्धारित वस्तु र क्रममा रिसेट गर्ने हो?</string>
     <string name="menu_assign">जेस्चरहरू र किबोर्ड सर्टकट</string>
     <string name="shortcut_app_gestures_for_app">यो एपका लागि जेस्चरहरू</string>
     <string name="title_pref_shizuku_root_screen">Shizuku र root</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">अब जेस्चर गर्नुहोस्।</string>
     <string name="command_gesture_not_assignable"><xliff:g id="gesture" example="Pinch">%1$s</xliff:g> असाइन गर्न सकिँदैन</string>
     <string name="command_run">आदेश चलाउनुहोस्</string>
-    <string name="command_add_to_sandfly_menu">SandFly मेनुमा थप्नुहोस्</string>
-    <string name="command_remove_from_sandfly_menu">SandFly मेनुबाट हटाउनुहोस्</string>
-    <string name="command_added_to_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> SandFly मेनुमा थपियो</string>
-    <string name="command_removed_from_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> SandFly मेनुबाट हटाइयो</string>
+    <string name="command_add_to_karsa_menu">Karsa मेनुमा थप्नुहोस्</string>
+    <string name="command_remove_from_karsa_menu">Karsa मेनुबाट हटाउनुहोस्</string>
+    <string name="command_added_to_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> Karsa मेनुमा थपियो</string>
+    <string name="command_removed_from_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> Karsa मेनुबाट हटाइयो</string>
     <string name="commands_search_hint">आदेशहरू खोज्नुहोस्</string>
     <plurals name="commands_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> आदेश</item>

@@ -6,7 +6,7 @@
     <string name="new_features_0_8_0_commands_title">Befehle und Einstellungen</string>
     <string name="new_features_0_8_0_speech_title">Töne, Sprachausgabe und Erkennung</string>
     <string name="new_features_0_8_0_gesture_trainer_heading">Gestentrainer</string>
-    <string name="new_features_0_8_0_gesture_trainer">Der Gestentrainer misst deine Gesten an den Grenzwerten, die SandFly verwendet, und nennt die Einstellungen, die du ändern musst. Öffne Einstellungen, Hilfe &amp; Feedback, Gestentrainer, wähle eine Gruppe aus und führe jede Geste dreimal aus. Erfordert Android 13 oder höher.</string>
+    <string name="new_features_0_8_0_gesture_trainer">Der Gestentrainer misst deine Gesten an den Grenzwerten, die Karsa verwendet, und nennt die Einstellungen, die du ändern musst. Öffne Einstellungen, Hilfe &amp; Feedback, Gestentrainer, wähle eine Gruppe aus und führe jede Geste dreimal aus. Erfordert Android 13 oder höher.</string>
     <string name="new_features_0_8_0_taps_heading">Dreimal tippen und Viermal tippen</string>
     <string name="new_features_0_8_0_taps">Tippen mit einem Finger an einer beliebigen Stelle des Bildschirms. Öffne Einstellungen, Touch-Gesten, 1 Finger. Standardmäßig ist ihnen kein Befehl zugewiesen, und sie erfordern Android 13 oder höher.</string>
     <string name="new_features_0_8_0_hold_touch_heading">Berührung auf dem Element im Fokus halten</string>
@@ -14,15 +14,15 @@
     <string name="new_features_0_8_0_blackberry_heading">BlackBerry-Modus</string>
     <string name="new_features_0_8_0_blackberry">Gesten, Tasten und Töne ähnlich denen des BlackBerry 10 Screen Readers. Öffne Einstellungen, Einstellungsprofile, BlackBerry-Modus, oder verwende den Befehl „BlackBerry-Modus ein- oder ausschalten“.</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">Tastaturübung</string>
-    <string name="new_features_0_8_0_keyboard_practice">SandFly sagt jede gedrückte Taste und den zugehörigen Befehl an, ohne ihn auszuführen. Öffne Einstellungen, Hilfe &amp; Feedback, Tastaturübung, oder drücke in der VoiceOver-Tastaturbelegung SandFly-Taste + K. Zum Beenden drücke die Tasten erneut, Zurück oder Esc.</string>
+    <string name="new_features_0_8_0_keyboard_practice">Karsa sagt jede gedrückte Taste und den zugehörigen Befehl an, ohne ihn auszuführen. Öffne Einstellungen, Hilfe &amp; Feedback, Tastaturübung, oder drücke in der VoiceOver-Tastaturbelegung Karsa-Taste + K. Zum Beenden drücke die Tasten erneut, Zurück oder Esc.</string>
     <string name="new_features_0_8_0_suggestions_heading">Autokorrektur und Wortvorschläge</string>
-    <string name="new_features_0_8_0_suggestions">Die SandFly-Tastatur kann falsch geschriebene Wörter korrigieren und Vorschläge für das Wort auflisten, das du tippst. Mit Pfeil nach oben und Abwärtspfeil wechselst du zwischen den Vorschlägen, mit der Eingabetaste gibst du einen ein. Öffne Einstellungen, Tippen, Physische Tastatur. Beide Optionen sind standardmäßig deaktiviert.</string>
+    <string name="new_features_0_8_0_suggestions">Die Karsa-Tastatur kann falsch geschriebene Wörter korrigieren und Vorschläge für das Wort auflisten, das du tippst. Mit Pfeil nach oben und Abwärtspfeil wechselst du zwischen den Vorschlägen, mit der Eingabetaste gibst du einen ein. Öffne Einstellungen, Tippen, Physische Tastatur. Beide Optionen sind standardmäßig deaktiviert.</string>
     <string name="new_features_0_8_0_password_heading">Passwortzeichen ansagen</string>
-    <string name="new_features_0_8_0_password">Mit der SandFly-Tastatur sagt SandFly die Zeichen an, die in ein Passwortfeld eingegeben werden. Öffne Einstellungen, Tippen, Physische Tastatur, Passwortzeichen ansagen. „Passwortfeld buchstabieren“ unter Einstellungen, Befehle, Textbearbeitung buchstabiert das Feld.</string>
+    <string name="new_features_0_8_0_password">Mit der Karsa-Tastatur sagt Karsa die Zeichen an, die in ein Passwortfeld eingegeben werden. Öffne Einstellungen, Tippen, Physische Tastatur, Passwortzeichen ansagen. „Passwortfeld buchstabieren“ unter Einstellungen, Befehle, Textbearbeitung buchstabiert das Feld.</string>
     <string name="new_features_0_8_0_send_key_heading">Senden-Taste</string>
     <string name="new_features_0_8_0_send_key">Auf einem Tastaturhandy drückt die Senden-Taste in Messaging-Apps den Senden-Button.</string>
     <string name="new_features_0_8_0_browse_mode_heading">Schnellsuche und Browsemodus</string>
-    <string name="new_features_0_8_0_browse_mode">Im Browsemodus wechselt die Schnellsuche-Taste zusammen mit einem Buchstaben zum nächsten Element, das mit diesem Buchstaben beginnt. Öffne Einstellungen, Tastenkombinationen, Schnellsuche. Die Einzeltasten-Belegung für Tastaturhandys hat einen Browsemodus: Drücke zweimal die SandFly-Taste.</string>
+    <string name="new_features_0_8_0_browse_mode">Im Browsemodus wechselt die Schnellsuche-Taste zusammen mit einem Buchstaben zum nächsten Element, das mit diesem Buchstaben beginnt. Öffne Einstellungen, Tastenkombinationen, Schnellsuche. Die Einzeltasten-Belegung für Tastaturhandys hat einen Browsemodus: Drücke zweimal die Karsa-Taste.</string>
     <string name="new_features_0_8_0_braille_heading">Braille</string>
     <string name="new_features_0_8_0_braille">Neue Brailletabellen: Indonesisch und Unicode-Braille. Öffne Einstellungen, Braille, Brailletastatur, Sprachen, Sprache hinzufügen. „Tastatur nach dem Senden geöffnet lassen“ und „Zur vorherigen Tastatur zurückkehren“ befinden sich unter Einstellungen, Braille, Brailletastatur.</string>
     <string name="new_features_0_8_0_voice_editing_heading">Sprachbearbeitung starten</string>
@@ -38,7 +38,7 @@
     <string name="new_features_0_8_0_tiles_heading">App-Kacheln und Systemkacheln</string>
     <string name="new_features_0_8_0_tiles">Befehlskategorien, die Kacheln der Schnelleinstellungen aktivieren. Öffne Einstellungen, Befehle.</string>
     <string name="new_features_0_8_0_search_commands_heading">Befehle suchen</string>
-    <string name="new_features_0_8_0_search_commands">Das Suchfeld oben in Einstellungen, Befehle listet die Befehle auf, die zu den eingegebenen Wörtern passen. Die Seite jedes Befehls enthält „Geste ausführen“, „Befehl ausführen“ und „Zum SandFly-Menü hinzufügen“.</string>
+    <string name="new_features_0_8_0_search_commands">Das Suchfeld oben in Einstellungen, Befehle listet die Befehle auf, die zu den eingegebenen Wörtern passen. Die Seite jedes Befehls enthält „Geste ausführen“, „Befehl ausführen“ und „Zum Karsa-Menü hinzufügen“.</string>
     <string name="new_features_0_8_0_help_heading">Hilfe</string>
     <string name="new_features_0_8_0_help">„Hilfe“ in der App-Leiste der Einstellungsseiten öffnet den Abschnitt des Benutzerhandbuchs zur jeweiligen Seite.</string>
     <string name="new_features_0_8_0_script_code_heading">Skriptcode</string>

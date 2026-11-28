@@ -2,7 +2,7 @@ local manifest = {
   id = 'wikipedia-search',
   name = 'Wikipedia',
   version = '2',
-  author = 'SandFly',
+  author = 'Karsa',
   description = 'Searches English Wikipedia and opens the chosen article. Assign Search Wikipedia in Commands.',
   onDemand = true,
   minApiVersion = 6,
@@ -30,7 +30,7 @@ sf.onCommand('search', function()
   local fetched, response = pcall(
     sf.fetch,
     'https://en.wikipedia.org/w/api.php?action=opensearch&limit=20&format=json&search=' .. encode(query),
-    { headers = { ['User-Agent'] = 'SandFly-script/1.0' } }
+    { headers = { ['User-Agent'] = 'Karsa-script/1.0' } }
   )
   if not fetched or not response.ok then
     sf.speak('Search failed')

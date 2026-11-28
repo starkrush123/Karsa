@@ -391,7 +391,7 @@ class ManifestParser(private val strict: Boolean) {
   private fun commands(array: JSONArray?, permissions: Set<ScriptPermission>): List<ScriptCommand> {
     val list = array.objects("command", MAX_COMMANDS)
     // A command the user assigns in Commands needs nothing; one that brings its own gesture, keys,
-    // menu item or reading control adds to SandFly's input.
+    // menu item or reading control adds to Karsa's input.
     val bindsItself = list.any { command -> BINDING_KEYS.any { command.has(it) && !command.isNull(it) && command.opt(it) != false } }
     manifestCheck(!bindsItself || ScriptPermission.INPUT in permissions) {
       "Commands with a gesture, keys, menu or control need the input permission"

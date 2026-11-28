@@ -250,7 +250,7 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
   }
 
   /**
-   * Handles {@code touchedNode}, found under the finger by SandFly itself, as the source of a hover
+   * Handles {@code touchedNode}, found under the finger by Karsa itself, as the source of a hover
    * enter event. See {@link
    * com.google.android.accessibility.talkback.gesture.KeyboardExploration}.
    */
@@ -263,7 +263,7 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
 
   /**
    * Forgets the node touched last, so that touching it again is reported, as when the finger moves
-   * back to it from SandFly's strip at the bottom of the screen, which reports no nodes.
+   * back to it from Karsa's strip at the bottom of the screen, which reports no nodes.
    */
   public void forgetTouchedNode() {
     setLastTouchedNode(/* touchedNode= */ null);

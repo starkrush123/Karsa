@@ -20,17 +20,17 @@ import android.util.Log
 import java.util.Collections
 
 /**
- * Warnings about the deprecated names of SandFly's APIs for other apps. The APIs are named under
- * io.github.aaron_gh.sandfly. The speech, braille display and direct touch APIs also keep their
- * earlier names under fyi.quin.backtalk, from Backtalk, for apps built against them, and SandFly logs
+ * Warnings about the deprecated names of Karsa's APIs for other apps. The APIs are named under
+ * io.github.starkrush123.karsa. The speech, braille display and direct touch APIs also keep their
+ * earlier names under fyi.quin.backtalk, from Backtalk, for apps built against them, and Karsa logs
  * a warning with the tag [TAG] when an app uses one. New APIs and names get no fyi.quin.backtalk
  * name.
  */
 object DeprecatedApiNames {
-  /** The log tag of the warnings, documented for app developers: `adb logcat -s SandFlyApi`. */
-  const val TAG = "SandFlyApi"
+  /** The log tag of the warnings, documented for app developers: `adb logcat -s KarsaApi`. */
+  const val TAG = "KarsaApi"
 
-  /** At most this many warnings while SandFly runs, whatever apps send. */
+  /** At most this many warnings while Karsa runs, whatever apps send. */
   private const val MAX_WARNINGS = 256
 
   private val warned = Collections.synchronizedSet(HashSet<String>())
@@ -40,12 +40,12 @@ object DeprecatedApiNames {
     fun onDeprecatedName(app: String, legacyName: String, name: String)
   }
 
-  /** Set once when SandFly starts. */
+  /** Set once when Karsa starts. */
   @JvmStatic @Volatile var listener: Listener? = null
 
   /**
-   * Logs once per app and name, while SandFly runs, that [app] used [legacyName] in place of
-   * [name]. [app] is null when SandFly can't tell which app it was.
+   * Logs once per app and name, while Karsa runs, that [app] used [legacyName] in place of
+   * [name]. [app] is null when Karsa can't tell which app it was.
    */
   @JvmStatic
   fun warn(app: String?, legacyName: String, name: String) {

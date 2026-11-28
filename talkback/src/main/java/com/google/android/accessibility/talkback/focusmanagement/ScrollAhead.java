@@ -30,7 +30,7 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils;
 /**
  * Scrolls the list of the focused item ahead, while the item is read, when the item ends the list
  * on screen, so that the next item is on screen before the next swipe. A part of the focused item
- * always stays on screen, and focus stays where it is. The scrolls are SandFly's own and make no
+ * always stays on screen, and focus stays where it is. The scrolls are Karsa's own and make no
  * sound. Any touch, key, window change or new focus stops it.
  */
 public final class ScrollAhead {

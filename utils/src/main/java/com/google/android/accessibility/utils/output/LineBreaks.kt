@@ -19,7 +19,7 @@ package com.google.android.accessibility.utils.output
 import android.text.SpannableStringBuilder
 import android.text.Spanned
 
-/** SandFly: Read line breaks as spaces, which speaks text without the pauses at its line breaks. */
+/** Karsa: Read line breaks as spaces, which speaks text without the pauses at its line breaks. */
 object LineBreaks {
 
   @JvmStatic

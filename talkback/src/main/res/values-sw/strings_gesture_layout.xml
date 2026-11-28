@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_gesture_layout">Mpangilio wa ishara</string>
-    <string name="gesture_layout_sandfly">Ishara za SandFly</string>
+    <string name="gesture_layout_karsa">Ishara za Karsa</string>
     <string name="gesture_layout_voiceover">Ishara za VoiceOver</string>
     <string name="gesture_layout_dialog_title">Chagua ishara</string>
-    <string name="title_pref_handle_two_finger_swipes">Shughulikia kutelezesha kwa vidole viwili katika SandFly</string>
+    <string name="title_pref_handle_two_finger_swipes">Shughulikia kutelezesha kwa vidole viwili katika Karsa</string>
     <string name="title_pref_shortcut_4finger_1tap_top">Gusa kwa vidole vinne kwenye nusu ya juu</string>
     <string name="title_pref_shortcut_4finger_1tap_bottom">Gusa kwa vidole vinne kwenye nusu ya chini</string>
     <string name="shortcut_speak_position">Tamka nafasi</string>

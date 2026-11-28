@@ -38,7 +38,7 @@ enum class SourceKind(val prefs: String, private val extensions: List<String>) {
   SCRIPTS("script_sources", listOf(".lua", ".zip")),
   SOUND_THEMES("sound_theme_sources", listOf(".zip"));
 
-  /** The source that SandFly's developer publishes, which the list of sources starts with. */
+  /** The source that Karsa's developer publishes, which the list of sources starts with. */
   val official: String
     get() =
       when (this) {
@@ -60,10 +60,10 @@ enum class SourceKind(val prefs: String, private val extensions: List<String>) {
 object ScriptSources {
   private const val KEY_SOURCES = "sources"
   private const val KEY_OFFICIAL_ADDED = "official_added"
-  /** The scripts that SandFly's developer publishes. */
-  const val OFFICIAL_SCRIPTS = "https://github.com/aaron-gh/sandfly-scripts"
-  /** The sound themes that SandFly's developer publishes. */
-  const val OFFICIAL_SOUND_THEMES = "https://github.com/aaron-gh/sandfly-themes"
+  /** The scripts that Karsa's developer publishes. */
+  const val OFFICIAL_SCRIPTS = "https://github.com/starkrush123/karsa-scripts"
+  /** The sound themes that Karsa's developer publishes. */
+  const val OFFICIAL_SOUND_THEMES = "https://github.com/starkrush123/karsa-themes"
   private const val CONNECT_TIMEOUT_MS = 15_000
   private const val READ_TIMEOUT_MS = 30_000
   private const val MAX_REDIRECTS = 5
@@ -82,7 +82,7 @@ object ScriptSources {
       } catch (e: JSONException) {
         emptyList()
       }
-    // SandFly's own source is listed first once, also for those who added sources before. Once
+    // Karsa's own source is listed first once, also for those who added sources before. Once
     // removed, the source stays removed.
     if (prefs.getBoolean(KEY_OFFICIAL_ADDED, false)) return sources
     val official = ScriptSource.parse(kind.official) ?: return sources
@@ -273,7 +273,7 @@ object ScriptSources {
         connection.readTimeout = READ_TIMEOUT_MS
         connection.instanceFollowRedirects = false
         connection.setRequestProperty("Accept", accept)
-        connection.setRequestProperty("User-Agent", "SandFly")
+        connection.setRequestProperty("User-Agent", "Karsa")
         val code = connection.responseCode
         if (code in 300..399) {
           val location = connection.getHeaderField("Location") ?: throw IOException("HTTP $code")

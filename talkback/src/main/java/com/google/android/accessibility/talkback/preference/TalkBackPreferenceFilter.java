@@ -156,10 +156,10 @@ public class TalkBackPreferenceFilter {
         HIDDEN_ON_TV | HIDDEN_SETUP | HIDDEN_ON_XR),
     // Scripts run on phones only; the watch build has no Scripts screen to open.
     SCRIPTS(R.string.pref_scripts_key, HIDDEN_ON_WATCH),
-    // Only phones and tablets have SandFly's wallpaper.
-    SANDFLY_WALLPAPER(R.string.pref_sandfly_wallpaper_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
-    SANDFLY_WALLPAPER_IMAGE(
-        R.string.pref_sandfly_wallpaper_image_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
+    // Only phones and tablets have Karsa's wallpaper.
+    KARSA_WALLPAPER(R.string.pref_karsa_wallpaper_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
+    KARSA_WALLPAPER_IMAGE(
+        R.string.pref_karsa_wallpaper_image_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
     SINGLE_TAP_ACTIVATION(
         R.string.pref_single_tap_key, HIDDEN_ON_TV | HIDDEN_ON_XR),
     REDUCE_WINDOW_DELAY(
@@ -185,17 +185,20 @@ public class TalkBackPreferenceFilter {
     SWIPE_START_TIME(
         R.string.pref_swipe_start_time_key,
         HIDDEN_ON_TV | HIDDEN_ON_WATCH | SHOW_IF_SERVICE_GESTURE_DETECTION),
+    SWIPE_DISTANCE(
+        R.string.pref_swipe_distance_key,
+        HIDDEN_ON_TV | HIDDEN_ON_WATCH | SHOW_IF_SERVICE_GESTURE_DETECTION),
     SWIPES_BEFORE_LIFT(
         R.string.pref_swipes_before_lift_key,
         HIDDEN_ON_TV | HIDDEN_ON_WATCH | SHOW_IF_SERVICE_GESTURE_DETECTION),
-    // One-finger taps beyond the double tap, which only SandFly's own gesture detection recognizes.
+    // One-finger taps beyond the double tap, which only Karsa's own gesture detection recognizes.
     CUSTOMIZE_GESTURE_1FINGER_3TAP(
         R.string.pref_shortcut_1finger_3tap_key,
         SHOW_IF_SERVICE_GESTURE_DETECTION | HIDDEN_ON_WATCH),
     CUSTOMIZE_GESTURE_1FINGER_4TAP(
         R.string.pref_shortcut_1finger_4tap_key,
         SHOW_IF_SERVICE_GESTURE_DETECTION | HIDDEN_ON_WATCH),
-    // Swipes that end with a rest, which only SandFly's own gesture detection recognizes.
+    // Swipes that end with a rest, which only Karsa's own gesture detection recognizes.
     CUSTOMIZE_GESTURE_UP_AND_HOLD(
         R.string.pref_shortcut_up_and_hold_key,
         SHOW_IF_SERVICE_GESTURE_DETECTION | HIDDEN_ON_WATCH),
@@ -294,37 +297,37 @@ public class TalkBackPreferenceFilter {
         R.string.pref_handwriting_keyboard_key, HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
     HANDWRITING_WAIT(
         R.string.pref_handwriting_wait_key, HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
-    // The SandFly keyboard is in the phone build only.
-    SANDFLY_KEYBOARD(
-        R.string.pref_sandfly_keyboard_key, HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
-    SANDFLY_KEYBOARD_HELD_KEYS(
-        R.string.pref_sandfly_keyboard_held_keys_key,
+    // The Karsa keyboard is in the phone build only.
+    KARSA_KEYBOARD(
+        R.string.pref_karsa_keyboard_key, HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
+    KARSA_KEYBOARD_HELD_KEYS(
+        R.string.pref_karsa_keyboard_held_keys_key,
         HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
-    SANDFLY_KEYBOARD_DOUBLE_PRESS(
-        R.string.pref_sandfly_keyboard_double_press_key,
+    KARSA_KEYBOARD_DOUBLE_PRESS(
+        R.string.pref_karsa_keyboard_double_press_key,
         HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
-    SANDFLY_KEYBOARD_DOUBLE_SPACE_PERIOD(
-        R.string.pref_sandfly_keyboard_double_space_period_key,
+    KARSA_KEYBOARD_DOUBLE_SPACE_PERIOD(
+        R.string.pref_karsa_keyboard_double_space_period_key,
         HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
     SPEAK_PASSWORD_CHARACTERS(
         R.string.pref_speak_password_characters_key, HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
-    SANDFLY_KEYBOARD_AUTOCORRECT(
-        R.string.pref_sandfly_keyboard_autocorrect_key,
+    KARSA_KEYBOARD_AUTOCORRECT(
+        R.string.pref_karsa_keyboard_autocorrect_key,
         HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
-    SANDFLY_KEYBOARD_SUGGESTIONS(
-        R.string.pref_sandfly_keyboard_suggestions_key,
+    KARSA_KEYBOARD_SUGGESTIONS(
+        R.string.pref_karsa_keyboard_suggestions_key,
         HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
-    SANDFLY_KEYBOARD_SUGGESTION_PAUSE(
-        R.string.pref_sandfly_keyboard_suggestion_pause_key,
+    KARSA_KEYBOARD_SUGGESTION_PAUSE(
+        R.string.pref_karsa_keyboard_suggestion_pause_key,
         HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
-    SANDFLY_KEYBOARD_ENTER_TYPES_SUGGESTION(
-        R.string.pref_sandfly_keyboard_enter_types_suggestion_key,
+    KARSA_KEYBOARD_ENTER_TYPES_SUGGESTION(
+        R.string.pref_karsa_keyboard_enter_types_suggestion_key,
         HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
-    SANDFLY_KEYBOARD_WORD_LANGUAGE(
-        R.string.pref_sandfly_keyboard_word_language_key,
+    KARSA_KEYBOARD_WORD_LANGUAGE(
+        R.string.pref_karsa_keyboard_word_language_key,
         HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
-    SANDFLY_KEYBOARD_DELETE_LEARNED_WORDS(
-        R.string.pref_sandfly_keyboard_delete_learned_words_key,
+    KARSA_KEYBOARD_DELETE_LEARNED_WORDS(
+        R.string.pref_karsa_keyboard_delete_learned_words_key,
         HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
     BRAILLE_DISPLAY(
         R.string.pref_brailledisplay_key,
@@ -408,7 +411,7 @@ public class TalkBackPreferenceFilter {
         R.string.pref_gesture_set_key, HIDDEN_ON_TV | HIDE_MULTIPLE_GESTURE_SET),
     CUSTOMIZE_GESTURE_GROUP_2FINGER(
         R.string.pref_category_2finger_shortcuts_key, SHOW_IF_MULTI_FINGER),
-    // Only SandFly's gesture detection recognizes two-finger angle gestures, and watches pass
+    // Only Karsa's gesture detection recognizes two-finger angle gestures, and watches pass
     // two-finger swipes to the app.
     CUSTOMIZE_GESTURE_GROUP_2FINGER_ANGLE(
         R.string.pref_category_2finger_angle_shortcuts_key,
@@ -432,7 +435,7 @@ public class TalkBackPreferenceFilter {
     CUSTOMIZE_GESTURE_3FINGER_QUADRUPLE_TAP(
         R.string.pref_shortcut_3finger_4tap_key,
         SHOW_IF_SERVICE_GESTURE_DETECTION | HIDDEN_ON_WATCH),
-    // Only SandFly's gesture detection reports where the fingers were.
+    // Only Karsa's gesture detection reports where the fingers were.
     CUSTOMIZE_GESTURE_2FINGER_2TAP_TOP_BOTTOM(
         R.string.pref_shortcut_2finger_2tap_top_bottom_key,
         SHOW_IF_SERVICE_GESTURE_DETECTION | HIDDEN_ON_WATCH),
@@ -478,11 +481,11 @@ public class TalkBackPreferenceFilter {
     CUSTOMIZE_GESTURE_GROUP_CORNERS(
         R.string.pref_category_corner_shortcuts_key,
         SHOW_IF_SERVICE_GESTURE_DETECTION | HIDDEN_ON_WATCH),
-    // Swipes in three directions, which only SandFly's own gesture detection recognizes.
+    // Swipes in three directions, which only Karsa's own gesture detection recognizes.
     CUSTOMIZE_GESTURE_GROUP_THREE_PART_SWIPES(
         R.string.pref_category_1finger_three_part_shortcuts_key,
         SHOW_IF_SERVICE_GESTURE_DETECTION | HIDDEN_ON_WATCH),
-    // Two swipes with the finger lifted between them, which SandFly's own gesture detection pairs.
+    // Two swipes with the finger lifted between them, which Karsa's own gesture detection pairs.
     CUSTOMIZE_GESTURE_GROUP_TWO_STROKE_SWIPES(
         R.string.pref_category_1finger_two_stroke_shortcuts_key,
         SHOW_IF_SERVICE_GESTURE_DETECTION | HIDDEN_ON_WATCH),
@@ -557,7 +560,7 @@ public class TalkBackPreferenceFilter {
     EDGE_MENU_RIGHT(
         R.string.pref_screen_edge_menu_right_key,
         SHOW_IF_SERVICE_GESTURE_DETECTION | HIDDEN_ON_WATCH),
-    // SandFly's own double-tap handling moves the cursor.
+    // Karsa's own double-tap handling moves the cursor.
     DOUBLE_TAP_MOVES_CURSOR(
         R.string.pref_double_tap_moves_cursor_key, SHOW_IF_SERVICE_GESTURE_DETECTION),
     CUSTOMIZE_FOCUS_INDICATOR(

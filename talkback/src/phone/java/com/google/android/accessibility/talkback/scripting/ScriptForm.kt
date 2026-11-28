@@ -88,7 +88,7 @@ class ScriptForm(
     controls.remove(id)?.let { column.removeView(it.view) }
   }
 
-  /** Moves SandFly's focus to the item, or to its first row. */
+  /** Moves Karsa's focus to the item, or to its first row. */
   fun focus(id: String) {
     val target = controls[id]?.focusTarget() ?: return
     target.post {
@@ -274,7 +274,7 @@ class ScriptForm(
 
   /**
    * Rows to activate, such as the notes of a notepad. Double-tapping a row sends its value, and
-   * the row's actions are in SandFly's Actions menu.
+   * the row's actions are in Karsa's Actions menu.
    */
   private inner class Rows(id: String) : Control(id) {
     private val label = TextView(context).apply { isVisible = false }

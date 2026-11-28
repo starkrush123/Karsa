@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> түртіңіз. Саусақтарды бірге қойып, бірге, жылдам, сырғытпай көтеріңіз.</string>
     <string name="gesture_trainer_how_taps_quick">Түртулерді жылдам және бір жерде жасаңыз: келесі түрту алдыңғысынан кейін <xliff:g id="gap">%1$d</xliff:g> мс ішінде болуы керек.</string>
     <string name="gesture_trainer_how_hold">Экранға <xliff:g id="fingers">%1$s</xliff:g> бірге тиіп, оларды сырғытпай кемінде <xliff:g id="hold">%2$d</xliff:g> мс қозғалыссыз ұстаңыз.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Басқа пәрмен тағайындалмаса, бұл қимыл SandFly-ды өшіреді. Жаттықтырғышта ол ештеңе орындамайды.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Басқа пәрмен тағайындалмаса, бұл қимыл Karsa-ды өшіреді. Жаттықтырғышта ол ештеңе орындамайды.</string>
     <string name="gesture_trainer_how_taps_hold"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> түртіп, соңғы түртуде саусақтарды экранда кемінде <xliff:g id="hold">%3$d</xliff:g> мс қозғалыссыз қалдырыңыз.</string>
     <string name="gesture_trainer_how_three_finger_hand">Бас бармақты, сұқ саусақты және ортан теректі пайдаланыңыз.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Сұқ саусақ пен ортан теректі қатар, ал бас бармақ пен аты жоқ саусақты екі жағынан бірнеше сантиметр қашықтыққа қойыңыз. Содан кейін төрт саусақ ұшын бір нүктеге жинаңыз.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Сілкулер әлсіз. Жоғарырақ <xliff:g id="setting">%1$s</xliff:g> әлсізірек сілкулерді анықтайды және телефонды алып жүруді де сілку ретінде анықтауы мүмкін.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Екінші сырғыту кеш басталады. Ұзағырақ <xliff:g id="setting">%1$s</xliff:g> екінші сырғытуды кешірек бастауға мүмкіндік береді, бірақ сонда жалғыз сырғыту орындалар алдында ұзағырақ күтеді.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> қосулы.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> өшірулі: екі саусақпен сырғытулар қолданбаны айналдырады, және сүрту де көбінесе айналдырады. Параметр қосулы болса, екі саусақпен сырғытулар айналдырудың орнына SandFly пәрмендерін орындайды.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> өшірулі: екі саусақпен сырғытулар қолданбаны айналдырады, және сүрту де көбінесе айналдырады. Параметр қосулы болса, екі саусақпен сырғытулар айналдырудың орнына Karsa пәрмендерін орындайды.</string>
     <string name="gesture_trainer_measure_first_stroke">бірінші сырғыту <xliff:g id="ms">%1$d</xliff:g> мс</string>
     <string name="gesture_trainer_measure_second_stroke">екінші сырғыту <xliff:g id="ms">%1$d</xliff:g> мс</string>
     <string name="gesture_trainer_measure_whole_gesture">бүкіл қимыл <xliff:g id="ms">%1$d</xliff:g> мс</string>

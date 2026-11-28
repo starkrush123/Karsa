@@ -31,13 +31,13 @@ import com.google.android.accessibility.talkback.shizuku.ShizukuShell
 /**
  * Commands that activate a quick settings tile: an app's tile, or one of the system's own that
  * [SystemTiles.find] found. Their values are [PREFIX] and the tile's [QuickItem.id]. A system tile
- * that SandFly has a control for is that control, named as SandFly's quick settings panel names
+ * that Karsa has a control for is that control, named as Karsa's quick settings panel names
  * it.
  *
- * An app's tile is clicked as [AppTileClicker] clicks it. A system tile that SandFly has a control
+ * An app's tile is clicked as [AppTileClicker] clicks it. A system tile that Karsa has a control
  * for, such as Wi-Fi or the sound mode, changes that control through Android or Shizuku. Without
  * Shizuku, the command for a control that needs it announces "Shizuku not running". Only a system
- * tile that nothing else can change is clicked in the system's quick settings, which SandFly opens
+ * tile that nothing else can change is clicked in the system's quick settings, which Karsa opens
  * and closes.
  */
 object TileCommands {
@@ -70,14 +70,14 @@ object TileCommands {
       is QuickItem.Tile -> tileLabel(context, item.component)
     }
 
-  /** A system tile's name as SandFly found it last, by its spec, if it has one. */
+  /** A system tile's name as Karsa found it last, by its spec, if it has one. */
   private fun currentLabel(context: Context, item: QuickItem.SystemTile): String? =
     item.spec.takeIf { it.isNotEmpty() }?.let { spec ->
       SystemTiles.lastFound(context).firstOrNull { it.spec == spec }?.label
     }
 
   /**
-   * An app's tile's name as the system's quick settings showed it when SandFly last read them,
+   * An app's tile's name as the system's quick settings showed it when Karsa last read them,
    * which some tiles change, such as to a device's name, and otherwise the name the app gives it.
    */
   private fun tileLabel(context: Context, component: ComponentName): String {
@@ -108,7 +108,7 @@ object TileCommands {
     }
   }
 
-  /** The system's own tiles that [SystemTiles.find] found last, each as SandFly's control for it. */
+  /** The system's own tiles that [SystemTiles.find] found last, each as Karsa's control for it. */
   fun systemTiles(context: Context): List<Tile> {
     val controls = QuickControls(context)
     return SystemTiles.lastFound(context)
@@ -173,7 +173,7 @@ object TileCommands {
 
   /**
    * Reads the system's tiles from SystemUI's dump, by spec, and gives [onDone] them, or null when
-   * SandFly can't read them, on the main thread.
+   * Karsa can't read them, on the main thread.
    */
   private fun readTiles(context: Context, onDone: (Map<String, TileState>?) -> Unit) {
     if (!SystemTiles.canRead(context)) {
@@ -260,7 +260,7 @@ object TileCommands {
   }
 
   /**
-   * Moves [control], such as the sound mode, to its next value, as its tile and SandFly's quick
+   * Moves [control], such as the sound mode, to its next value, as its tile and Karsa's quick
    * settings panel do, and gives [onDone] that value. [failed] runs when it can't.
    */
   private fun next(
@@ -333,7 +333,7 @@ object TileCommands {
 
   /**
    * Why a command through Shizuku, or root, didn't run: Shizuku isn't running or doesn't allow
-   * SandFly, or the command failed.
+   * Karsa, or the command failed.
    */
   private fun shellFailure(context: Context, name: String): String =
     when {

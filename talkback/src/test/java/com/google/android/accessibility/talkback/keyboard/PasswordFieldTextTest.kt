@@ -32,7 +32,7 @@ import org.robolectric.annotation.Config
 
 /**
  * What Android's own text fields give of a password, with the Android 14 framework: accessibility
- * gets bullets, while the input connection, which the SandFly keyboard reads, gets the text.
+ * gets bullets, while the input connection, which the Karsa keyboard reads, gets the text.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])

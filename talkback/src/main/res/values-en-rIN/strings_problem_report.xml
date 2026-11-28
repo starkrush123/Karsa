@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">Steps to reproduce</string>
     <string name="title_pref_problem_report_email">Email for replies</string>
     <string name="title_pref_problem_report_device">Include device information</string>
-    <string name="title_pref_problem_report_log">Include SandFly log</string>
+    <string name="title_pref_problem_report_log">Include Karsa log</string>
     <string name="summary_pref_problem_report_log">May contain text from the screen</string>
     <string name="title_pref_problem_report_send">Send</string>
     <string name="summary_pref_problem_report_sending">Sending</string>

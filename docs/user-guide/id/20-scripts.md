@@ -1,16 +1,16 @@
 ## Skrip dan label khusus {#scripts}
 
-Skrip mengubah cara kerja SandFly di satu aplikasi atau di semua aplikasi, atau menambahkan perintah ke SandFly. Skrip dapat mengganti label atau menyembunyikan item, mengubah ucapan SandFly, menambahkan tindakan, gerakan, dan pintasan keyboard, serta menjalankan langkah-langkah saat sesuatu terjadi di layar. Anda dapat menginstal skrip buatan orang lain, atau membuatnya sendiri di pembuat skrip tanpa menulis kode.
+Skrip mengubah cara kerja Karsa di satu aplikasi atau di semua aplikasi, atau menambahkan perintah ke Karsa. Skrip dapat mengganti label atau menyembunyikan item, mengubah ucapan Karsa, menambahkan tindakan, gerakan, dan pintasan keyboard, serta menjalankan langkah-langkah saat sesuatu terjadi di layar. Anda dapat menginstal skrip buatan orang lain, atau membuatnya sendiri di pembuat skrip tanpa menulis kode.
 
 Label khusus adalah nama yang Anda berikan pada item yang belum memiliki nama atau memiliki nama yang salah, seperti tombol tanpa label.
 
-Skrip hanya berjalan di ponsel dan tablet. Di jam tangan dan TV, SandFly mengucapkan "Skrip tidak tersedia di perangkat ini".
+Skrip hanya berjalan di ponsel dan tablet. Di jam tangan dan TV, Karsa mengucapkan "Skrip tidak tersedia di perangkat ini".
 
 Untuk menulis skrip dalam bahasa Lua, lihat [](#api-scripting).
 
 ### Skrip {#scripts-overview}
 
-**Skrip** di setelan SandFly menampilkan daftar skrip terinstal dalam dua kelompok:
+**Skrip** di setelan Karsa menampilkan daftar skrip terinstal dalam dua kelompok:
 
 - **Skrip aplikasi**: skrip yang berjalan di aplikasi yang ditentukannya.
 - **Plugin global**: skrip yang berjalan di semua aplikasi.
@@ -22,13 +22,13 @@ Layar **Skrip** juga memiliki:
 - **Nonaktifkan semua skrip**: menghentikan semua skrip. Skrip tetap terinstal dan mempertahankan sakelar masing-masing.
 - **Skrip baru**: membuat skrip di pembuat skrip. Lihat [](#scripts-builder).
 - **Skrip baru dari kode**: menginstal skrip yang Anda masukkan sebagai kode. Lihat [](#scripts-code).
-- **Buat skrip dengan SandFly Pro**: SandFly Pro menulis skrip berdasarkan deskripsi Anda. Lihat [](#scripts-builder-pro).
+- **Buat skrip dengan Karsa Pro**: Karsa Pro menulis skrip berdasarkan deskripsi Anda. Lihat [](#scripts-builder-pro).
 - **Impor skrip**: menginstal file skrip. Lihat [](#scripts-install).
 - **Sumber skrip**: menampilkan daftar tempat untuk menemukan skrip. Lihat [](#scripts-sources).
 - **Perbarui skrip secara otomatis** dan **Periksa pembaruan**. Lihat [](#scripts-updates).
 - **Tambahkan contoh skrip**: menginstal skrip yang mengucapkan nama setiap aplikasi yang Anda buka, sebagai skrip awal untuk dipelajari. Opsi ini ditampilkan hingga Anda menginstalnya.
 
-Skrip tidak mengubah layar milik SandFly, seperti setelan SandFly. Skrip berhenti saat layar mati, kecuali skrip yang Anda izinkan untuk tetap berjalan. Skrip juga berhenti saat SandFly dijeda.
+Skrip tidak mengubah layar milik Karsa, seperti setelan Karsa. Skrip berhenti saat layar mati, kecuali skrip yang Anda izinkan untuk tetap berjalan. Skrip juga berhenti saat Karsa dijeda.
 
 ### Menginstal skrip {#scripts-install}
 
@@ -40,11 +40,11 @@ Untuk menginstal file skrip:
 2. Pilih file `.lua` atau `.zip`.
 3. Tinjau dialog instalasi, lalu pilih **Instal**. Lihat [](#scripts-install-dialog).
 
-Anda juga dapat membuka atau membagikan file skrip, atau tautan `https` ke file skrip, dengan **Instal skrip SandFly**, misalnya dari aplikasi perpesanan, pengelola file, atau daftar unduhan browser. Untuk tautan yang dikirim aplikasi lain, SandFly menampilkan alamatnya dan baru mengunduh skrip setelah Anda memilih **Unduh**. Tautan ke seluruh repositori tidak dapat digunakan: buka skrip yang diinginkan di repositori, lalu bagikan tautannya.
+Anda juga dapat membuka atau membagikan file skrip, atau tautan `https` ke file skrip, dengan **Instal skrip Karsa**, misalnya dari aplikasi perpesanan, pengelola file, atau daftar unduhan browser. Untuk tautan yang dikirim aplikasi lain, Karsa menampilkan alamatnya dan baru mengunduh skrip setelah Anda memilih **Unduh**. Tautan ke seluruh repositori tidak dapat digunakan: buka skrip yang diinginkan di repositori, lalu bagikan tautannya.
 
 #### Menemukan skrip di sumber skrip {#scripts-sources}
 
-Sumber skrip adalah repositori skrip publik di GitHub, GitLab, Codeberg, Gitea, atau Bitbucket. **Skrip** > **Sumber skrip** menampilkan daftar sumber tersebut. Repositori skrip SandFly sudah tersedia dalam daftar secara default.
+Sumber skrip adalah repositori skrip publik di GitHub, GitLab, Codeberg, Gitea, atau Bitbucket. **Skrip** > **Sumber skrip** menampilkan daftar sumber tersebut. Repositori skrip Karsa sudah tersedia dalam daftar secara default.
 
 Untuk menambahkan sumber:
 
@@ -56,22 +56,22 @@ Pilih sebuah sumber untuk melihat daftar skripnya. Pilih skrip untuk mengunduhny
 
 #### Meninjau skrip sebelum menginstal {#scripts-install-dialog}
 
-Sebelum SandFly menginstal skrip, dialog instalasi menampilkan:
+Sebelum Karsa menginstal skrip, dialog instalasi menampilkan:
 
-- Asal skrip: dari file, tautan, sumber skrip, atau **Disertakan dengan SandFly.**
-- Apakah SandFly menandatangani skrip tersebut. SandFly menandatangani skrip di repositorinya sendiri. Skrip yang ditandatangani menampilkan **Ditandatangani oleh SandFly.** dari mana pun asalnya. Skrip lain menampilkan **Tidak ditandatangani oleh SandFly.** Skrip bertanda tangan yang diubah setelah ditandatangani menampilkan peringatan bahwa tanda tangannya tidak cocok. Nama penulis di dalam skrip adalah apa pun yang ditulis pembuatnya. Hanya tanda tangan yang membuktikan bahwa skrip berasal dari SandFly.
-- **Skrip ini dapat:** izin yang dibutuhkan skrip. Izin bertanda "Izinkan hanya untuk skrip tepercaya" memberi skrip akses ke data sensitif atau ke seluruh SandFly. Lihat [](#scripts-permissions).
-- **Skrip ini menambahkan:** perintah yang ditambahkan skrip, beserta gerakan, tombol, item Menu SandFly, dan kontrol pembacaannya.
+- Asal skrip: dari file, tautan, sumber skrip, atau **Disertakan dengan Karsa.**
+- Apakah Karsa menandatangani skrip tersebut. Karsa menandatangani skrip di repositorinya sendiri. Skrip yang ditandatangani menampilkan **Ditandatangani oleh Karsa.** dari mana pun asalnya. Skrip lain menampilkan **Tidak ditandatangani oleh Karsa.** Skrip bertanda tangan yang diubah setelah ditandatangani menampilkan peringatan bahwa tanda tangannya tidak cocok. Nama penulis di dalam skrip adalah apa pun yang ditulis pembuatnya. Hanya tanda tangan yang membuktikan bahwa skrip berasal dari Karsa.
+- **Skrip ini dapat:** izin yang dibutuhkan skrip. Izin bertanda "Izinkan hanya untuk skrip tepercaya" memberi skrip akses ke data sensitif atau ke seluruh Karsa. Lihat [](#scripts-permissions).
+- **Skrip ini menambahkan:** perintah yang ditambahkan skrip, beserta gerakan, tombol, item Menu Karsa, dan kontrol pembacaannya.
 
-Jika skrip dibuat untuk versi SandFly yang berbeda, dialog memberi tahu bahwa sebagian fitur mungkin tidak berfungsi, dan tombolnya menjadi **Tetap instal**.
+Jika skrip dibuat untuk versi Karsa yang berbeda, dialog memberi tahu bahwa sebagian fitur mungkin tidak berfungsi, dan tombolnya menjadi **Tetap instal**.
 
 Mengimpor skrip yang sudah terinstal akan memperbaruinya, sambil mempertahankan data dan setelannya. Dialog menampilkan versi yang digantikan, mencantumkan izin baru, dan memberi peringatan jika versi baru memiliki penulis yang berbeda.
 
 ### Memperbarui skrip {#scripts-updates}
 
-Sekali sehari, SandFly memeriksa apakah sumber setiap skrip yang terinstal memiliki versi yang lebih baru. Untuk memeriksa sekarang, buka **Skrip** > **Periksa pembaruan**.
+Sekali sehari, Karsa memeriksa apakah sumber setiap skrip yang terinstal memiliki versi yang lebih baru. Untuk memeriksa sekarang, buka **Skrip** > **Periksa pembaruan**.
 
-Saat **Perbarui skrip secara otomatis** aktif, SandFly menginstal versi lebih baru tanpa bertanya jika penulisnya sama, tidak memerlukan izin baru, dibuat untuk versi SandFly ini, dan berasal dari sumber skrip tersebut. Versi lebih baru dari repositori SandFly hanya diinstal otomatis jika ditandatangani oleh SandFly. **Perbarui skrip secara otomatis** aktif secara default.
+Saat **Perbarui skrip secara otomatis** aktif, Karsa menginstal versi lebih baru tanpa bertanya jika penulisnya sama, tidak memerlukan izin baru, dibuat untuk versi Karsa ini, dan berasal dari sumber skrip tersebut. Versi lebih baru dari repositori Karsa hanya diinstal otomatis jika ditandatangani oleh Karsa. **Perbarui skrip secara otomatis** aktif secara default.
 
 Versi lebih baru lainnya dicantumkan di bawah **Pembaruan** pada layar **Skrip**. Pilih salah satunya untuk membuka dialog instalasi.
 
@@ -85,14 +85,14 @@ Buka **Skrip** lalu pilih skripnya. Halamannya berisi:
 - **Lihat kode**: menampilkan file `main.lua` skrip, beserta manifesnya. Lihat [](#scripts-code).
 - **Edit kode**: mengubah kode skrip. Tidak ditampilkan untuk skrip yang dibuat di pembuat skrip. Lihat [](#scripts-code).
 - **Edit di pembuat skrip**, untuk skrip yang dibuat di pembuat skrip, atau **Salin ke pembuat skrip** untuk skrip lain. Lihat [](#scripts-builder-manage).
-- **Ubah dengan SandFly Pro**: ditampilkan untuk skrip yang dibuat di pembuat skrip, dengan SandFly Pro. Lihat [](#scripts-builder-pro).
-- **Kompatibilitas**: ditampilkan jika skrip dibuat untuk versi SandFly yang berbeda.
+- **Ubah dengan Karsa Pro**: ditampilkan untuk skrip yang dibuat di pembuat skrip, dengan Karsa Pro. Lihat [](#scripts-builder-pro).
+- **Kompatibilitas**: ditampilkan jika skrip dibuat untuk versi Karsa yang berbeda.
 - **Buka halaman beranda**: membuka halaman web skrip setelah Anda mengonfirmasi alamatnya.
 - **Setelan**: setelan milik skrip, jika ada.
 - **Izin**: sakelar untuk setiap izin yang dibutuhkan skrip. Lihat [](#scripts-permissions).
 - **Perintah**: perintah milik skrip beserta gerakan dan tombolnya. Lihat [](#scripts-commands).
 - **Jalankan lebih awal** dan **Jalankan lebih akhir**: urutan skrip yang mengubah ucapan yang sama. Skrip aplikasi selalu dijalankan lebih dulu.
-- **Log**: output dan error skrip sejak SandFly mulai berjalan. Lihat [](#scripts-log).
+- **Log**: output dan error skrip sejak Karsa mulai berjalan. Lihat [](#scripts-log).
 - **Hapus data tersimpan**: menghapus data yang disimpan oleh skrip.
 - **Hapus**: menghapus skrip beserta kode, data, dan setelannya setelah Anda mengonfirmasi.
 
@@ -102,7 +102,7 @@ Buka **Skrip** lalu pilih skripnya. Halamannya berisi:
 
 **Edit kode**, di halaman skrip yang tidak dibuat di pembuat skrip, membuka file yang sama di kolom teks. **Simpan** memeriksa kode seperti **Impor skrip** memeriksa file skrip, lalu mengganti kode skrip yang terinstal. Skrip tetap mempertahankan sakelar, izin, gerakan, tombol, setelan, dan data tersimpannya, lalu berjalan lagi dengan kode baru. `id` di manifes harus tetap sama. Jika kode meminta izin yang sebelumnya tidak diminta skrip, dialog instalasi mencantumkannya terlebih dahulu. Lihat [](#scripts-install-dialog). File lain dari skrip yang berasal dari file `.zip` tetap seperti semula.
 
-**Skrip baru dari kode**, di layar **Skrip**, membuka kolom teks kosong. Masukkan seluruh file `main.lua`, dengan `local manifest = { ... }` sebelum kodenya, lalu pilih **Simpan**. SandFly memeriksa kode seperti saat memeriksa file skrip dan menampilkan dialog instalasi. Manifes dengan `id` skrip yang sudah terinstal akan memperbarui skrip tersebut.
+**Skrip baru dari kode**, di layar **Skrip**, membuka kolom teks kosong. Masukkan seluruh file `main.lua`, dengan `local manifest = { ... }` sebelum kodenya, lalu pilih **Simpan**. Karsa memeriksa kode seperti saat memeriksa file skrip dan menampilkan dialog instalasi. Manifes dengan `id` skrip yang sudah terinstal akan memperbarui skrip tersebut.
 
 Jika kode tidak dapat diinstal, **Skrip tidak disimpan** menampilkan alasannya, dan kode tetap terbuka untuk diubah. Jika Anda kembali saat ada perubahan yang belum disimpan, **Buang perubahan?** terbuka: pilih **Buang** atau **Lanjut mengedit**.
 
@@ -118,47 +118,47 @@ Izin yang ada meliputi:
 
 - **Membaca layar**
 - **Mengklik, menggulir, mengetik, dan memindahkan fokus**
-- **Menerima dan mengubah ucapan SandFly**
+- **Menerima dan mengubah ucapan Karsa**
 - **Membaca kolom sandi**
-- **Menambahkan gerakan, tombol, item menu, dan kontrol pembacaan, serta menjalankan perintah SandFly**
+- **Menambahkan gerakan, tombol, item menu, dan kontrol pembacaan, serta menjalankan perintah Karsa**
 - **Menggunakan internet**
 - **Membaca dan mengubah papan klip**
 - **Kembali atau ke layar utama, membuka notifikasi, menampilkan daftar aplikasi, membuka aplikasi, setelan, dan tautan, mengirim intent ke aplikasi, mengubah volume, mode pendering, dan setelan perangkat seperti Wi-Fi dan senter, mengontrol media, menyetel pengatur waktu dan alarm, serta memulai panggilan dan pesan**
 - **Membaca dan mengubah notifikasi yang diucapkan**
 - **Melihat semua aktivitas di setiap aplikasi, termasuk pengetikan**
 - **Menampilkan dialog di atas aplikasi apa pun**
-- **Menjalankan kode Java dengan semua akses SandFly, di setiap aplikasi**: tidak ada izin lain yang membatasi skrip yang memiliki izin ini.
+- **Menjalankan kode Java dengan semua akses Karsa, di setiap aplikasi**: tidak ada izin lain yang membatasi skrip yang memiliki izin ini.
 
 Izinkan akses internet, papan klip, sandi, tindakan sistem, notifikasi, semua aktivitas, dialog, dan kode Java hanya untuk skrip dari orang yang Anda percaya.
 
 #### Perintah skrip {#scripts-commands}
 
-Skrip dapat menambahkan perintah yang bisa Anda jalankan dengan gerakan, pintasan keyboard, Menu SandFly, atau kontrol pembacaan. Perintah dari skrip terinstal juga terdapat dalam kelompok **Skrip** di **Perintah**, dengan nama "Nama skrip: perintah", tempat Anda dapat menetapkannya seperti perintah lainnya. Lihat [](#commands).
+Skrip dapat menambahkan perintah yang bisa Anda jalankan dengan gerakan, pintasan keyboard, Menu Karsa, atau kontrol pembacaan. Perintah dari skrip terinstal juga terdapat dalam kelompok **Skrip** di **Perintah**, dengan nama "Nama skrip: perintah", tempat Anda dapat menetapkannya seperti perintah lainnya. Lihat [](#commands).
 
 Untuk mengubah gerakan dan tombol dari perintah skrip:
 
 1. Buka **Skrip**, pilih skripnya, lalu pilih perintah di bawah **Perintah**.
 2. Pilih salah satu opsi berikut:
-   - Gerakan atau tombol dalam daftar: **Nonaktifkan** mempertahankan perintah SandFly pada gerakan atau tombol tersebut. **Hapus** menghapusnya dari perintah.
-   - **Lakukan gerakan atau tekan tombol**: menetapkan gerakan berikutnya yang Anda lakukan, atau tombol yang Anda tekan bersama tombol pengubah SandFly.
+   - Gerakan atau tombol dalam daftar: **Nonaktifkan** mempertahankan perintah Karsa pada gerakan atau tombol tersebut. **Hapus** menghapusnya dari perintah.
+   - **Lakukan gerakan atau tekan tombol**: menetapkan gerakan berikutnya yang Anda lakukan, atau tombol yang Anda tekan bersama tombol pengubah Karsa.
    - **Pilih gerakan**: menampilkan daftar gerakan.
    - **Ketik tombol**: masukkan tombol seperti `sf+shift+n`, `sf+t`, `s`, atau `shift+n`.
    - **Pulihkan default**: mengembalikan gerakan dan tombol default skrip. Ditampilkan setelah Anda mengubahnya.
 
-Saat skrip berjalan, gerakan dan tombolnya didahulukan dari milik SandFly. Beberapa skrip hanya dimuat untuk menjalankan perintah. Perintah skrip seperti itu hanya ada di **Perintah**. Jika Anda menjalankan perintah dari skrip yang tidak sedang berjalan di layar saat ini, SandFly mengucapkan "Skrip tidak berjalan di layar ini".
+Saat skrip berjalan, gerakan dan tombolnya didahulukan dari milik Karsa. Beberapa skrip hanya dimuat untuk menjalankan perintah. Perintah skrip seperti itu hanya ada di **Perintah**. Jika Anda menjalankan perintah dari skrip yang tidak sedang berjalan di layar saat ini, Karsa mengucapkan "Skrip tidak berjalan di layar ini".
 
 #### Log dan error skrip {#scripts-log}
 
-**Log**, di halaman skrip, mencantumkan output dan error skrip sejak SandFly mulai berjalan, lengkap dengan waktu setiap entri. **Salin log** menyalinnya, misalnya untuk dikirim ke penulis skrip. **Hapus log** mengosongkannya.
+**Log**, di halaman skrip, mencantumkan output dan error skrip sejak Karsa mulai berjalan, lengkap dengan waktu setiap entri. **Salin log** menyalinnya, misalnya untuk dikirim ke penulis skrip. **Hapus log** mengosongkannya.
 
-Skrip yang mengalami error berulang akan dinonaktifkan secara otomatis, dan SandFly mengucapkan "<nama> dinonaktifkan setelah error berulang. Lihat log-nya di Skrip."
+Skrip yang mengalami error berulang akan dinonaktifkan secara otomatis, dan Karsa mengucapkan "<nama> dinonaktifkan setelah error berulang. Lihat log-nya di Skrip."
 
 ### Menonaktifkan skrip {#scripts-turn-off}
 
 - Untuk menonaktifkan satu skrip, matikan **Aktifkan** di halamannya.
 - Untuk menonaktifkan semua skrip, aktifkan **Skrip** > **Nonaktifkan semua skrip**. Setiap skrip mempertahankan sakelarnya masing-masing untuk saat Anda mengaktifkan kembali skrip.
 
-Perintah **Aktifkan atau nonaktifkan semua skrip**, di kelompok perintah **SandFly**, berfungsi sama dengan **Nonaktifkan semua skrip**, dan mengucapkan "Skrip nonaktif" atau "Skrip aktif". Gunakan perintah ini jika ada skrip yang membuat Anda tidak bisa menggunakan aplikasi. Lihat [](#commands).
+Perintah **Aktifkan atau nonaktifkan semua skrip**, di kelompok perintah **Karsa**, berfungsi sama dengan **Nonaktifkan semua skrip**, dan mengucapkan "Skrip nonaktif" atau "Skrip aktif". Gunakan perintah ini jika ada skrip yang membuat Anda tidak bisa menggunakan aplikasi. Lihat [](#commands).
 
 ### Membuat skrip {#scripts-builder}
 
@@ -173,9 +173,9 @@ Pembuat skrip akan terbuka. Setiap perubahan langsung disimpan dan berlaku. Bagi
 - **Aplikasi**: aplikasi tempat skrip berjalan. Jika kosong, skrip berjalan di **Semua aplikasi**. **Tambahkan aplikasi** menambahkan aplikasi. Setiap aplikasi dapat dibatasi dengan **Hanya di aktivitas** atau **Hanya di jendela**.
 - **Aturan**: mengubah item. Lihat [](#scripts-builder-rules).
 - **Kontrol pembacaan**: kontrol pembacaan yang berpindah antar-item sejenis. **Tambahkan kontrol pembacaan** menambahkannya beserta item tujuannya.
-- **Perintah**: langkah-langkah yang dijalankan melalui gerakan, tombol, Menu SandFly, atau kontrol pembacaan. Lihat [](#scripts-builder-commands).
+- **Perintah**: langkah-langkah yang dijalankan melalui gerakan, tombol, Menu Karsa, atau kontrol pembacaan. Lihat [](#scripts-builder-commands).
 - **Pemicu**: langkah-langkah yang berjalan otomatis. Lihat [](#scripts-builder-triggers).
-- **Perubahan ucapan**: mengubah ucapan SandFly. Lihat [](#scripts-builder-speech).
+- **Perubahan ucapan**: mengubah ucapan Karsa. Lihat [](#scripts-builder-speech).
 - **Setelan**, **Tentang**, dan **Kode**. Lihat [](#scripts-builder-settings).
 - **Skrip**: **Ekspor skrip** dan **Gandakan skrip**. Lihat [](#scripts-builder-manage).
 
@@ -191,23 +191,23 @@ Aturan menentukan suatu item dan mengubahnya. Pilih **Tambahkan aturan** untuk m
 
 - **Label**, **Ucapkan sebagai gantinya**, **Petunjuk penggunaan**, **Status**, **Peran**, dan **Judul**.
 - **Sembunyikan**: **Sembunyikan item**, atau **Sembunyikan item dan item di dalamnya**.
-- **Bisukan perubahan**: menghentikan SandFly membacakan perubahan pada item tersebut, atau termasuk item di dalamnya juga.
+- **Bisukan perubahan**: menghentikan Karsa membacakan perubahan pada item tersebut, atau termasuk item di dalamnya juga.
 - **Baca sebagai satu item**: membacakan item beserta item di dalamnya sebagai satu kesatuan.
 - **Urutan pembacaan**: **Baca sebelum item** atau **Baca setelah item**.
 - **Ketuk dua kali mengaktifkan** item lain, **Angkat untuk mengaktifkan**, **Sentuh lama setelah (ms)**, dan **Ketuk di layar untuk mengaktifkan**.
-- **Ubah ucapan**: menghapus, mengganti, atau mengubah urutan ucapan SandFly untuk item tersebut. Lihat [](#scripts-builder-speech).
-- **Atur yang dibaca**: memilih bagian yang dibacakan SandFly untuk item, sesuai urutan. **Tambahkan bagian** menambahkan teks item, teksnya sendiri, atau item di dalamnya.
+- **Ubah ucapan**: menghapus, mengganti, atau mengubah urutan ucapan Karsa untuk item tersebut. Lihat [](#scripts-builder-speech).
+- **Atur yang dibaca**: memilih bagian yang dibacakan Karsa untuk item, sesuai urutan. **Tambahkan bagian** menambahkan teks item, teksnya sendiri, atau item di dalamnya.
 
 **Tindakan** menambahkan entri ke menu Tindakan milik item. **Tambahkan tindakan** memilih **Fungsi**: **Klik item**, **Klik lama item**, **Pindahkan fokus ke item**, **Gulir maju item**, **Gulir mundur item**, **Ucapkan teks**, atau **Ucapkan teks item**, serta apakah tampil sebelum atau sesudah tindakan aplikasi. **Tombol di dalam sebagai tindakan** menjadikan tombol di dalam item sebagai tindakannya, dengan opsi **Tombol yang dikecualikan**.
 
 Untuk merekam tindakan:
 
 1. Di bawah **Tindakan**, pilih **Rekam tindakan**. Aplikasi tujuan skrip akan terbuka.
-2. Tekan atau sentuh lama item yang diinginkan, dengan SandFly atau dengan sentuhan.
+2. Tekan atau sentuh lama item yang diinginkan, dengan Karsa atau dengan sentuhan.
 3. Buka notifikasi **Merekam tindakan**.
 4. Pilih **Simpan**, atau **Rekam lagi**.
 
-Jika aturan merujuk pada item yang baru Anda periksa, kelompok **Item yang diperiksa** menyediakan **Baca sebagai satu item, dengan tombolnya sebagai tindakan** dan **Pilih yang dibaca**, yang mencantumkan bagian-bagian yang dibacakan SandFly untuk item tersebut: bagian yang tidak dicentang akan dihapus dari setiap item serupa. **Aturan untuk** menentukan apakah aturan berlaku bagi **Setiap baris seperti baris tempatnya berada** atau **Setiap item seperti item yang diperiksa**.
+Jika aturan merujuk pada item yang baru Anda periksa, kelompok **Item yang diperiksa** menyediakan **Baca sebagai satu item, dengan tombolnya sebagai tindakan** dan **Pilih yang dibaca**, yang mencantumkan bagian-bagian yang dibacakan Karsa untuk item tersebut: bagian yang tidak dicentang akan dihapus dari setiap item serupa. **Aturan untuk** menentukan apakah aturan berlaku bagi **Setiap baris seperti baris tempatnya berada** atau **Setiap item seperti item yang diperiksa**.
 
 **Gandakan aturan** menyalin aturan di skrip yang sama, **Salin aturan ke skrip** menyalinnya ke skrip buatan lain, dan **Hapus aturan** menghapusnya.
 
@@ -217,7 +217,7 @@ Jika aturan merujuk pada item yang baru Anda periksa, kelompok **Item yang diper
 
 - **Langkah**: langkah-langkah yang dijalankan perintah, dibuat di editor yang sama dengan langkah makro. Lihat [](#macros).
 - **Gerakan dan pintasan keyboard**: menetapkan perintah di ponsel ini. Lihat [](#scripts-commands).
-- **Default saat dibagikan**: gerakan, tombol, **Di menu SandFly**, dan **Sebagai kontrol pembacaan** yang dimiliki perintah saat skrip diinstal di perangkat lain.
+- **Default saat dibagikan**: gerakan, tombol, **Di menu Karsa**, dan **Sebagai kontrol pembacaan** yang dimiliki perintah saat skrip diinstal di perangkat lain.
 - **Ganti nama** dan **Hapus**.
 
 #### Pemicu {#scripts-builder-triggers}
@@ -236,15 +236,15 @@ Pemicu berwaktu hanya berjalan saat skrip sedang berjalan.
 
 #### Perubahan ucapan {#scripts-builder-speech}
 
-**Tambahkan perubahan ucapan** mengubah apa yang diucapkan SandFly. **Ucapan yang diubah** memilih **Ucapan untuk item**, **Notifikasi** (secara opsional dari satu **Aplikasi**), **Pengumuman**, atau **Semua ucapan**, dengan **Berisi teks (kosong: apa pun)**.
+**Tambahkan perubahan ucapan** mengubah apa yang diucapkan Karsa. **Ucapan yang diubah** memilih **Ucapan untuk item**, **Notifikasi** (secara opsional dari satu **Aplikasi**), **Pengumuman**, atau **Semua ucapan**, dengan **Berisi teks (kosong: apa pun)**.
 
-**Edit** menerapkan perubahan berikut secara berurutan: **Hapus teks**, **Ganti teks**, **Hapus bagian yang berulang**, **Hapus bagian yang berisi teks**, **Pertahankan bagian pertama**, **Ucapkan sebagai gantinya**, **Ucapkan di awal**, **Ucapkan di akhir**, dan **Jangan ucapkan apa pun**. Bagian adalah potongan teks di antara tanda koma. Di **Ucapkan sebagai gantinya**, **Ucapkan di awal**, dan **Ucapkan di akhir**, `{text}` mewakili apa yang seharusnya diucapkan SandFly. **Pratinjau pada item yang diperiksa** menampilkan hasilnya untuk item yang terakhir Anda periksa.
+**Edit** menerapkan perubahan berikut secara berurutan: **Hapus teks**, **Ganti teks**, **Hapus bagian yang berulang**, **Hapus bagian yang berisi teks**, **Pertahankan bagian pertama**, **Ucapkan sebagai gantinya**, **Ucapkan di awal**, **Ucapkan di akhir**, dan **Jangan ucapkan apa pun**. Bagian adalah potongan teks di antara tanda koma. Di **Ucapkan sebagai gantinya**, **Ucapkan di awal**, dan **Ucapkan di akhir**, `{text}` mewakili apa yang seharusnya diucapkan Karsa. **Pratinjau pada item yang diperiksa** menampilkan hasilnya untuk item yang terakhir Anda periksa.
 
 #### Setelan, Tentang, dan Kode {#scripts-builder-settings}
 
 - **Setelan** > **Tambahkan setelan**: menambahkan **Sakelar**, **Daftar**, **Teks**, **Angka**, atau **Tombol** ke halaman skrip. Langkah-langkah dapat membaca nilai setelan, dan tombol menjalankan pemicu.
 - **Tentang**: **Deskripsi**, **Versi**, **Halaman beranda**, **Muat hanya untuk menjalankan perintah**, dan **Tetap berjalan saat layar mati**.
-- **Kode**: **Kode Lua** yang ditambahkan di akhir skrip, serta **Izin tambahan** yang dibutuhkan kode tersebut. SandFly memeriksa error pada kode Lua sebelum menyimpannya.
+- **Kode**: **Kode Lua** yang ditambahkan di akhir skrip, serta **Izin tambahan** yang dibutuhkan kode tersebut. Karsa memeriksa error pada kode Lua sebelum menyimpannya.
 
 #### Mengekspor, menduplikat, dan menyalin skrip {#scripts-builder-manage}
 
@@ -253,25 +253,25 @@ Pemicu berwaktu hanya berjalan saat skrip sedang berjalan.
 - **Salin ke pembuat skrip**, di halaman skrip yang tidak dibuat di pembuat skrip, membuat salinan yang dapat Anda ubah di pembuat skrip.
 - **Edit di pembuat skrip**, di halaman skrip buatan pembuat skrip, membukanya kembali di pembuat skrip.
 
-#### Membuat skrip dengan SandFly Pro {#scripts-builder-pro}
+#### Membuat skrip dengan Karsa Pro {#scripts-builder-pro}
 
-Dengan SandFly Pro, **Buat skrip dengan SandFly Pro** di layar **Skrip** menulis skrip berdasarkan deskripsi Anda mengenai apa yang harus dilakukannya. **Ubah dengan SandFly Pro**, di halaman skrip buatan dan di pembuat skrip, mengubah skrip yang sudah ada. SandFly Pro membaca layar yang sedang tampil dan menguji skrip tersebut. Di notifikasinya, SandFly Pro menampilkan permintaan untuk membuka layar lain atau mencoba bagian skrip. Setelah Anda melakukannya, pilih **Selesai** atau **Balas** di notifikasi itu.
+Dengan Karsa Pro, **Buat skrip dengan Karsa Pro** di layar **Skrip** menulis skrip berdasarkan deskripsi Anda mengenai apa yang harus dilakukannya. **Ubah dengan Karsa Pro**, di halaman skrip buatan dan di pembuat skrip, mengubah skrip yang sudah ada. Karsa Pro membaca layar yang sedang tampil dan menguji skrip tersebut. Di notifikasinya, Karsa Pro menampilkan permintaan untuk membuka layar lain atau mencoba bagian skrip. Setelah Anda melakukannya, pilih **Selesai** atau **Balas** di notifikasi itu.
 
-Skrip kemudian terbuka di pembuat skrip di bawah **Ditulis oleh SandFly Pro**, beserta ringkasan, **Terima**, **Minta perubahan**, dan **Buang**. Sebelum Anda menerimanya, skrip berjalan tanpa izin internet dan izin kode Java. Membuat skrip memakai batas penggunaan bulanan SandFly Pro jauh lebih banyak dibandingkan tugas lainnya. Lihat [](#pro-scripts).
+Skrip kemudian terbuka di pembuat skrip di bawah **Ditulis oleh Karsa Pro**, beserta ringkasan, **Terima**, **Minta perubahan**, dan **Buang**. Sebelum Anda menerimanya, skrip berjalan tanpa izin internet dan izin kode Java. Membuat skrip memakai batas penggunaan bulanan Karsa Pro jauh lebih banyak dibandingkan tugas lainnya.
 
 ### Memeriksa item {#scripts-inspect}
 
-Perintah berikut menampilkan detail yang digunakan skrip dan makro untuk mengenali item. Perintah ini ada di kelompok perintah **Setelan developer**. Secara default, perintah ini belum ditetapkan, dan dapat ditambahkan ke Menu SandFly. Lihat [](#commands).
+Perintah berikut menampilkan detail yang digunakan skrip dan makro untuk mengenali item. Perintah ini ada di kelompok perintah **Setelan developer**. Secara default, perintah ini belum ditetapkan, dan dapat ditambahkan ke Menu Karsa. Lihat [](#commands).
 
 - **Periksa item yang difokuskan**: membuka jendela **Detail item** untuk item yang sedang difokuskan, berisi **Teks**, **Jenis item**, **Item di dalamnya**, **Detail skrip**, dan **Aplikasi**. Ketuk dua kali sebuah baris untuk menyalin nilainya. **Salin semua** menyalin semua detail. **Tambahkan aturan untuk item ini** menambahkan aturan untuk item tersebut ke skrip buatan yang ada atau ke skrip baru untuk aplikasinya, lalu membukanya.
 - **Salin detail item**: menyalin detail yang sama sebagai teks, lalu mengucapkan "Detail item disalin".
 - **Salin hierarki layar**: menyalin semua item di layar sebagai teks, satu baris untuk setiap item, lalu menyebutkan jumlah item yang disalin.
 
-SandFly mengucapkan "Tidak ada item yang difokuskan" jika tidak ada item yang dapat diperiksa.
+Karsa mengucapkan "Tidak ada item yang difokuskan" jika tidak ada item yang dapat diperiksa.
 
 ### Label khusus {#scripts-labels}
 
-Label khusus menggantikan nama suatu item, seperti tombol tanpa label di sebuah aplikasi. SandFly membacakan label tersebut setiap kali membacakan itemnya. Anda dapat memberi label pada item yang memiliki ID sumber daya di dalam aplikasi.
+Label khusus menggantikan nama suatu item, seperti tombol tanpa label di sebuah aplikasi. Karsa membacakan label tersebut setiap kali membacakan itemnya. Anda dapat memberi label pada item yang memiliki ID sumber daya di dalam aplikasi.
 
 #### Menambahkan atau mengedit label {#scripts-labels-add}
 
@@ -279,18 +279,18 @@ Label khusus menggantikan nama suatu item, seperti tombol tanpa label di sebuah 
 2. Jalankan perintah **Tambahkan atau edit label**, di kelompok perintah **Aktivasi**. Lihat [](#commands).
 3. Di dialog **Tambahkan label** atau **Edit label**, masukkan label, lalu pilih **Oke**.
 
-Untuk menghapus label, jalankan **Tambahkan atau edit label** pada item tersebut, lalu pilih **Hapus label**. SandFly mengucapkan "Tidak dapat memberi label" jika item tidak dapat diberi label.
+Untuk menghapus label, jalankan **Tambahkan atau edit label** pada item tersebut, lalu pilih **Hapus label**. Karsa mengucapkan "Tidak dapat memberi label" jika item tidak dapat diberi label.
 
-Untuk memberi label item dari Menu SandFly, aktifkan **Tambahkan atau edit label** di **Menu SandFly**. Opsi ini nonaktif secara default. Menu SandFly kemudian menampilkan **Label** untuk item yang dapat diberi label. Saat fokus berada di item tanpa label, SandFly memberi tahu bahwa label tersedia.
+Untuk memberi label item dari Menu Karsa, aktifkan **Tambahkan atau edit label** di **Menu Karsa**. Opsi ini nonaktif secara default. Menu Karsa kemudian menampilkan **Label** untuk item yang dapat diberi label. Saat fokus berada di item tanpa label, Karsa memberi tahu bahwa label tersedia.
 
 #### Mengelola label khusus {#scripts-labels-manage}
 
-**Label khusus**, di setelan SandFly, mencantumkan aplikasi yang memiliki label khusus. Pilih aplikasi untuk melihat daftar labelnya beserta waktu terakhir diubah. Pilih label untuk mengedit atau menghapusnya.
+**Label khusus**, di setelan Karsa, mencantumkan aplikasi yang memiliki label khusus. Pilih aplikasi untuk melihat daftar labelnya beserta waktu terakhir diubah. Pilih label untuk mengedit atau menghapusnya.
 
 #### Mengekspor dan mengimpor label khusus {#scripts-labels-export}
 
 **Cadangkan dan pulihkan** > **Ekspor setelan** menyertakan label khusus. Lihat [](#profiles-export). Untuk membagikan label saja, ekspor ke sebuah file.
 
-- **Ekspor label khusus**: menyimpan semua label khusus ke sebuah file dan membuka lembar berbagi Android, tempat Anda memilih tujuan pengiriman atau penyimpanannya. SandFly mengucapkan "Tidak ada yang diekspor. Anda belum menambahkan label apa pun" jika belum ada label.
-- **Impor label khusus**: membaca file label. Di dialog **Impor label khusus ke SandFly**, pilih **Ganti** untuk mengganti label Anda dengan label dari file jika keduanya memberi label pada item yang sama, atau **Lewati** untuk mempertahankan label Anda.
+- **Ekspor label khusus**: menyimpan semua label khusus ke sebuah file dan membuka lembar berbagi Android, tempat Anda memilih tujuan pengiriman atau penyimpanannya. Karsa mengucapkan "Tidak ada yang diekspor. Anda belum menambahkan label apa pun" jika belum ada label.
+- **Impor label khusus**: membaca file label. Di dialog **Impor label khusus ke Karsa**, pilih **Ganti** untuk mengganti label Anda dengan label dari file jika keduanya memberi label pada item yang sama, atau **Lewati** untuk mempertahankan label Anda.
 - **Kembalikan label yang diimpor**: menghapus label yang baru diimpor dan mengembalikan label yang tergantikan oleh impor tersebut. Ditampilkan setelah proses impor.

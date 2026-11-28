@@ -6,7 +6,7 @@
     <string name="new_features_0_8_0_commands_title">Commando\'s en instellingen</string>
     <string name="new_features_0_8_0_speech_title">Geluid, spraak en herkenning</string>
     <string name="new_features_0_8_0_gesture_trainer_heading">Gebarentrainer</string>
-    <string name="new_features_0_8_0_gesture_trainer">De gebarentrainer meet je gebaren af aan de limieten die SandFly gebruikt en noemt de instellingen die je moet wijzigen. Ga naar Instellingen, Hulp en feedback, Gebarentrainer, kies een groep en maak elk gebaar 3 keer. Hiervoor is Android 13 of hoger nodig.</string>
+    <string name="new_features_0_8_0_gesture_trainer">De gebarentrainer meet je gebaren af aan de limieten die Karsa gebruikt en noemt de instellingen die je moet wijzigen. Ga naar Instellingen, Hulp en feedback, Gebarentrainer, kies een groep en maak elk gebaar 3 keer. Hiervoor is Android 13 of hoger nodig.</string>
     <string name="new_features_0_8_0_taps_heading">3 keer tikken en Viervoudig tikken</string>
     <string name="new_features_0_8_0_taps">Tikken met één vinger waar dan ook op het scherm. Ga naar Instellingen, Gebaren, 1 vinger. Ze hebben standaard geen commando en hebben Android 13 of hoger nodig.</string>
     <string name="new_features_0_8_0_hold_touch_heading">Aanraking op het gefocuste item vasthouden</string>
@@ -14,15 +14,15 @@
     <string name="new_features_0_8_0_blackberry_heading">BlackBerry-modus</string>
     <string name="new_features_0_8_0_blackberry">Gebaren, toetsen en geluiden die lijken op die van de BlackBerry 10 Screen Reader. Ga naar Instellingen, Instellingenprofielen, BlackBerry-modus, of gebruik het commando BlackBerry-modus aan- of uitzetten.</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">Toetsenbordoefening</string>
-    <string name="new_features_0_8_0_keyboard_practice">SandFly zegt elke toets die je indrukt en het commando dat die toets uitvoert, zonder het uit te voeren. Ga naar Instellingen, Hulp en feedback, Toetsenbordoefening, of druk op SandFly-toets + K in de VoiceOver-keymap. Druk opnieuw op de toetsen, op Terug of op Escape om te stoppen.</string>
+    <string name="new_features_0_8_0_keyboard_practice">Karsa zegt elke toets die je indrukt en het commando dat die toets uitvoert, zonder het uit te voeren. Ga naar Instellingen, Hulp en feedback, Toetsenbordoefening, of druk op Karsa-toets + K in de VoiceOver-keymap. Druk opnieuw op de toetsen, op Terug of op Escape om te stoppen.</string>
     <string name="new_features_0_8_0_suggestions_heading">Autocorrectie en Woordsuggesties</string>
-    <string name="new_features_0_8_0_suggestions">Het SandFly-toetsenbord kan verkeerd gespelde woorden corrigeren en suggesties tonen voor het woord dat je typt. Met Pijl-omhoog en Pijl-omlaag ga je door de suggesties en Enter typt er een. Ga naar Instellingen, Typen, Fysiek toetsenbord. Beide staan standaard uit.</string>
+    <string name="new_features_0_8_0_suggestions">Het Karsa-toetsenbord kan verkeerd gespelde woorden corrigeren en suggesties tonen voor het woord dat je typt. Met Pijl-omhoog en Pijl-omlaag ga je door de suggesties en Enter typt er een. Ga naar Instellingen, Typen, Fysiek toetsenbord. Beide staan standaard uit.</string>
     <string name="new_features_0_8_0_password_heading">Wachtwoordtekens uitspreken</string>
-    <string name="new_features_0_8_0_password">Met het SandFly-toetsenbord zegt SandFly de tekens die in een wachtwoordveld worden getypt. Ga naar Instellingen, Typen, Fysiek toetsenbord, Wachtwoordtekens uitspreken. Wachtwoordveld spellen, in Instellingen, Commando\'s, Tekstverwerking, spelt het veld.</string>
+    <string name="new_features_0_8_0_password">Met het Karsa-toetsenbord zegt Karsa de tekens die in een wachtwoordveld worden getypt. Ga naar Instellingen, Typen, Fysiek toetsenbord, Wachtwoordtekens uitspreken. Wachtwoordveld spellen, in Instellingen, Commando\'s, Tekstverwerking, spelt het veld.</string>
     <string name="new_features_0_8_0_send_key_heading">Verzendtoets</string>
     <string name="new_features_0_8_0_send_key">Op een toetsenbordtelefoon drukt de verzendtoets op de knop Verzenden in berichten-apps.</string>
     <string name="new_features_0_8_0_browse_mode_heading">Snel zoeken en browsemodus</string>
-    <string name="new_features_0_8_0_browse_mode">In de browsemodus ga je met de toets voor snel zoeken en een letter naar het volgende item dat met die letter begint. Ga naar Instellingen, Sneltoetsen, Snel zoeken. De Enkeltoets-keymap voor toetsenbordtelefoons heeft een browsemodus: druk twee keer op de SandFly-toets.</string>
+    <string name="new_features_0_8_0_browse_mode">In de browsemodus ga je met de toets voor snel zoeken en een letter naar het volgende item dat met die letter begint. Ga naar Instellingen, Sneltoetsen, Snel zoeken. De Enkeltoets-keymap voor toetsenbordtelefoons heeft een browsemodus: druk twee keer op de Karsa-toets.</string>
     <string name="new_features_0_8_0_braille_heading">Braille</string>
     <string name="new_features_0_8_0_braille">Nieuwe brailletabellen: Indonesisch en Unicode-braille. Ga naar Instellingen, Braille, Brailletoetsenbord, Talen, Taal toevoegen. Toetsenbord open laten na verzenden en Terug naar het vorige toetsenbord staan in Instellingen, Braille, Brailletoetsenbord.</string>
     <string name="new_features_0_8_0_voice_editing_heading">Spraakbewerking starten</string>
@@ -38,7 +38,7 @@
     <string name="new_features_0_8_0_tiles_heading">App-tegels en Systeemtegels</string>
     <string name="new_features_0_8_0_tiles">Commandocategorieën die tegels van snelle instellingen activeren. Ga naar Instellingen, Commando\'s.</string>
     <string name="new_features_0_8_0_search_commands_heading">Commando\'s zoeken</string>
-    <string name="new_features_0_8_0_search_commands">Het zoekveld bovenaan Instellingen, Commando\'s toont de commando\'s die overeenkomen met de woorden die je typt. Het scherm van elk commando heeft Gebaar uitvoeren, Commando uitvoeren en Toevoegen aan SandFly-menu.</string>
+    <string name="new_features_0_8_0_search_commands">Het zoekveld bovenaan Instellingen, Commando\'s toont de commando\'s die overeenkomen met de woorden die je typt. Het scherm van elk commando heeft Gebaar uitvoeren, Commando uitvoeren en Toevoegen aan Karsa-menu.</string>
     <string name="new_features_0_8_0_help_heading">Hulp</string>
     <string name="new_features_0_8_0_help">Hulp, in de app-balk van instellingenschermen, opent het gedeelte van de gebruikershandleiding over het scherm.</string>
     <string name="new_features_0_8_0_script_code_heading">Scriptcode</string>

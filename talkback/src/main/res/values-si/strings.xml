@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="talkback_service_description">SandFly සක්‍රීය කර ඇති විට, ඔබේ උපාංගයේ තිරය බලන්නේ නැතිව එය භාවිත කිරීමට කථන ප්‍රතිපෝෂණය ලබා දේ. මෙය අන්ධ හෝ අඩු පෙනුම ඇති පුද්ගලයින්ට උපකාරී විය හැකි ය.\n\nSandFly භාවිත කර සංචාලන කිරීමට:\n• අයිතම අතර යාමට වමට හෝ දකුණට ස්වයිප් කරන්න\n• අයිතමයක් සක්‍රීය කිරීමට දෙපාරක් තට්ටු කරන්න\n• අනුචලන කිරීමට ඇඟිලි දෙකක් අඳින්න\n\nSandFly අක්‍රිය කරන්න:\n• ස්විචයට තට්ටු කරන්න. කොළ පාට මායිමක් ඔබට දැක ගන්න පුළුවනි. ස්විචයට දෙපාරක් තට්ටු කරන්න.\n• තහවුරු කිරීමේ පණිවුඩය මත, හරි තට්ටු කරන්න. ඉන් පසු දෙපාරක් හරි තට්ටු කරන්න.</string>
-  <string name="talkback_service_html_description"><![CDATA[SandFly ක්‍රියාත්මක විට, ඔබට තිරය දෙස බැලීමෙන් තොරව ඔබේ උපාංගය භාවිත කිරීමට හැකි වන ලෙස ඔබට කථන ප්‍රතිපෝෂණයක් ලබා දෙයි. තිරය බැලීමට දුෂ්කරතාවක් ඇති අවස්ථා හෝ පුද්ගලයින් සඳහා SandFly මගින් අදහස් කරනු ලැබේ.<br><br><b>SandFly භාවිත කරන ආකාරය</b><br>• අයිතම අතර යාමට දකුණට හෝ වමට ස්වයිප් කරන්න<br>• අයිතමයක් සක්‍රිය කිරීමට දෙවරක් තට්ටු කරන්න<br>• අනුචලනය කිරීමට ඇඟිලි 2කින් අදින්න<br><b>SandFly ක්‍රියා විරහිත කරන ආකාරය</b><br>1. සැකසීම් තුළ, <b>SandFly භාවිතා කරන්න</b> තට්ටු කරන්න. දළ සටහනක් තිබෙනු ඇත. එය දෙවරක් තට්ටු කරන්න.<br>2. තහවුරු කිරීමේ පණිවිඩය මත, <b>නවත්වන්න</b> මත තට්ටු කරන්න. දළ සටහනක් තිබෙනු ඇත. එය දෙවරක් තට්ටු කරන්න.]]></string>
+  <string name="talkback_service_description">Karsa සක්‍රීය කර ඇති විට, ඔබේ උපාංගයේ තිරය බලන්නේ නැතිව එය භාවිත කිරීමට කථන ප්‍රතිපෝෂණය ලබා දේ. මෙය අන්ධ හෝ අඩු පෙනුම ඇති පුද්ගලයින්ට උපකාරී විය හැකි ය.\n\nKarsa භාවිත කර සංචාලන කිරීමට:\n• අයිතම අතර යාමට වමට හෝ දකුණට ස්වයිප් කරන්න\n• අයිතමයක් සක්‍රීය කිරීමට දෙපාරක් තට්ටු කරන්න\n• අනුචලන කිරීමට ඇඟිලි දෙකක් අඳින්න\n\nKarsa අක්‍රිය කරන්න:\n• ස්විචයට තට්ටු කරන්න. කොළ පාට මායිමක් ඔබට දැක ගන්න පුළුවනි. ස්විචයට දෙපාරක් තට්ටු කරන්න.\n• තහවුරු කිරීමේ පණිවුඩය මත, හරි තට්ටු කරන්න. ඉන් පසු දෙපාරක් හරි තට්ටු කරන්න.</string>
+  <string name="talkback_service_html_description"><![CDATA[Karsa ක්‍රියාත්මක විට, ඔබට තිරය දෙස බැලීමෙන් තොරව ඔබේ උපාංගය භාවිත කිරීමට හැකි වන ලෙස ඔබට කථන ප්‍රතිපෝෂණයක් ලබා දෙයි. තිරය බැලීමට දුෂ්කරතාවක් ඇති අවස්ථා හෝ පුද්ගලයින් සඳහා Karsa මගින් අදහස් කරනු ලැබේ.<br><br><b>Karsa භාවිත කරන ආකාරය</b><br>• අයිතම අතර යාමට දකුණට හෝ වමට ස්වයිප් කරන්න<br>• අයිතමයක් සක්‍රිය කිරීමට දෙවරක් තට්ටු කරන්න<br>• අනුචලනය කිරීමට ඇඟිලි 2කින් අදින්න<br><b>Karsa ක්‍රියා විරහිත කරන ආකාරය</b><br>1. සැකසීම් තුළ, <b>Karsa භාවිතා කරන්න</b> තට්ටු කරන්න. දළ සටහනක් තිබෙනු ඇත. එය දෙවරක් තට්ටු කරන්න.<br>2. තහවුරු කිරීමේ පණිවිඩය මත, <b>නවත්වන්න</b> මත තට්ටු කරන්න. දළ සටහනක් තිබෙනු ඇත. එය දෙවරක් තට්ටු කරන්න.]]></string>
   <string name="talkback_service_summary">ශබ්ද නඟා කථා කරන අයිතම ඇසීමට තිර කියවනයක් භාවිතා කරන්න</string>
-  <string name="talkback_preferences_title">SandFly සැකසීම්</string>
+  <string name="talkback_preferences_title">Karsa සැකසීම්</string>
   <string name="tts_preferences_title">පෙළ-සිට-කථනය</string>
   <string name="language_options">භාෂා</string>
   <string name="spoken_language">කථන භාෂාව</string>
@@ -13,7 +13,7 @@
   <string name="label_manager_summary_title">අභිරුචි ලේබල් කළමනාකරණය කරන්න</string>
   <string name="label_manager_package_title">%1$s සඳහා ලේබල් කළමනාකරණය කරන්න</string>
   <string name="manage_label">ලේබලය කළමනාකරණය කරන්න</string>
-  <string name="label_manager_no_packages_message">දැනට අභිරුචි ලේබල නැත\n\n<b>අභිරුචි ලේබලයක් තනන ආකාරය</b>\nලේබල් නොකළ රූපයකට සංචාලනය කර SandFly මෙනුවෙන් ලේබලයක් එක් කරන්න</string>
+  <string name="label_manager_no_packages_message">දැනට අභිරුචි ලේබල නැත\n\n<b>අභිරුචි ලේබලයක් තනන ආකාරය</b>\nලේබල් නොකළ රූපයකට සංචාලනය කර Karsa මෙනුවෙන් ලේබලයක් එක් කරන්න</string>
   <string name="label_manager_timestamp_text">අවසාන වෙනස් කිරීම %1$s</string>
   <string name="search_mode_cancel">සෙවීම අවලංගු කරන ලදි.</string>
   <string name="notification_type_status_started">ආරම්භ කෙරිණි</string>
@@ -69,7 +69,7 @@
   <string name="summary_pref_allow_frequent_content_change_announcement">බාගන්නා, රිය පැදවීමේ උපදෙස් අනුගමනය කරන, සහ තවත් දේ අතරේ යාවත්කාලීන ඇතුළත් වේ. ක්‍රියාවිරහිත කළ විට, ඔබට තවමත් නිතර අඩුවෙන් යාවත්කාලීන ලැබෙනු ඇත.</string>
   <string name="title_pref_explore_by_touch">ස්පර්ශය මගින් ගවේෂණය කරන්න</string>
   <string name="title_pref_category_controls">පාලන</string>
-  <string name="title_pref_category_reduce_latency_summary">මෙම සැකසීම් ඔබ තිරය ස්පර්ශ කිරීමෙන් පසු SandFly ප්‍රතිචාර දැක්වීම වේගවත් කරයි</string>
+  <string name="title_pref_category_reduce_latency_summary">මෙම සැකසීම් ඔබ තිරය ස්පර්ශ කිරීමෙන් පසු Karsa ප්‍රතිචාර දැක්වීම වේගවත් කරයි</string>
   <string name="reset_latency_settings_title">සියලු ප්‍රමාද සැකසීම් යළි සකසන්න</string>
   <string name="title_pref_single_tap">සක්‍රිය කිරීමට එක් වරක් තට්ටු කරන්න</string>
   <string name="summary_pref_single_tap">සක්‍රිය කිරීමට නාභිගත අයිතමයක් මත එක් වරක් තට්ටු කරන්න. දෙවරක් තට්ටු කිරීමට වඩා වේගවත් සංචාලනය.</string>
@@ -78,7 +78,7 @@
   <string name="title_pref_category_manage_focus_indicator">නාභිගත දර්ශකය</string>
   <string name="title_pref_category_manage_gestures">ඉංගිත</string>
   <string name="title_pref_manage_labels">අභිරුචි ලේබල</string>
-  <string name="title_pref_category_context_menu">SandFly මෙනුව</string>
+  <string name="title_pref_category_context_menu">Karsa මෙනුව</string>
   <string name="title_pref_category_selector_menu">කියවීම් පාලන</string>
   <string name="title_pref_category_navigation_menu">සංචාලන විකල්ප සංස්කරණය කරන්න</string>
   <string name="title_pref_manage_keyboard_shortcuts">යතුරු පුවරු කෙටිමං</string>
@@ -88,13 +88,13 @@
   <string name="title_pref_show_tos">සේවා නියම</string>
   <string name="title_pref_show_privacy_policy">රහස්‍යතා ප්‍රතිපත්තිය</string>
   <string name="title_pref_category_fingerprint_touch_shortcuts">ඇඟිලි සලකුණු ඉංගිත</string>
-  <string name="title_pref_category_tutorial">SandFly නිබන්ධනය</string>
+  <string name="title_pref_category_tutorial">Karsa නිබන්ධනය</string>
   <string name="title_pref_category_help_no_tutorial">උදවු</string>
   <string name="title_pref_advanced_settings">උසස් සැකසීම්</string>
-  <string name="title_pref_show_exit_watermark">SandFly ක්‍රියාවිරහිත කිරීම සඳහා උපදෙස් පෙන්වන්න</string>
-  <string name="summary_pref_show_exit_watermark">SandFly ක්‍රියාත්මක වන විට, එය අක්‍රිය කරන ආකාරය පෙන්වයි</string>
-  <string name="talkback_exit_watermark_text">SandFly ක්‍රියාත්මකයි. ක්‍රියාවිරහිත කිරීමට ඇඟිලි 2ක් තිරය මත තත්පර 5ක් අල්ලාගෙන සිටින්න. මෙම පණිවිඩය පෙන්වීම නැවැත්වීමට, SandFly මෙනුව විවෘත කිරීමට ඇඟිලි 3කින් තට්ටු කරන්න.</string>
-  <string name="talkback_exit_watermark_hint_text">SandFly ක්‍රියාත්මක බව දැක්වෙන බැනරය පෙන්වමින්. SandFly ක්‍රියා විරහිත කිරීමට, තිරය මත ඇඟිලි 2ක් තත්පර 5ක් ඔබාගෙන සිටින්න. මෙම බැනරය ඉවත් කිරීමට, SandFly සැකසීම් වෙත යන්න.</string>
+  <string name="title_pref_show_exit_watermark">Karsa ක්‍රියාවිරහිත කිරීම සඳහා උපදෙස් පෙන්වන්න</string>
+  <string name="summary_pref_show_exit_watermark">Karsa ක්‍රියාත්මක වන විට, එය අක්‍රිය කරන ආකාරය පෙන්වයි</string>
+  <string name="talkback_exit_watermark_text">Karsa ක්‍රියාත්මකයි. ක්‍රියාවිරහිත කිරීමට ඇඟිලි 2ක් තිරය මත තත්පර 5ක් අල්ලාගෙන සිටින්න. මෙම පණිවිඩය පෙන්වීම නැවැත්වීමට, Karsa මෙනුව විවෘත කිරීමට ඇඟිලි 3කින් තට්ටු කරන්න.</string>
+  <string name="talkback_exit_watermark_hint_text">Karsa ක්‍රියාත්මක බව දැක්වෙන බැනරය පෙන්වමින්. Karsa ක්‍රියා විරහිත කිරීමට, තිරය මත ඇඟිලි 2ක් තත්පර 5ක් ඔබාගෙන සිටින්න. මෙම බැනරය ඉවත් කිරීමට, Karsa සැකසීම් වෙත යන්න.</string>
   <string name="reset_gesture_settings_title">ඉංගිත සැකසීම් යළි සකසන්න</string>
   <string name="one_finger_gestures_title">ඇඟිලි 1</string>
   <string name="one_finger_back_forth_gestures_title">ඉදිරියට සහ පසුපසට ඇඟිලි 1</string>
@@ -110,7 +110,7 @@
   <string name="pref_verbosity_preset_change"><xliff:g id="preset_name" example="High">%1$s</xliff:g> වාචිකතාව දැන් ක්‍රියාකාරීය.</string>
   <string name="pref_gesture_set_entry_0">0</string>
   <string name="pref_gesture_set_entry_1">1</string>
-  <string name="keycombo_keymap_changes_instruction_title">ඔබේ SandFly යතුරු සිතියම යාවත්කාලීන කරන්න</string>
+  <string name="keycombo_keymap_changes_instruction_title">ඔබේ Karsa යතුරු සිතියම යාවත්කාලීන කරන්න</string>
   <string name="keycombo_keymap_changes_activity_content">යතුරුපුවරු කෙටිමං දිගටම භාවිතය සඳහා, සැකසීම් වෙත ගොස් සම්භාව්‍ය යතුරු සිතියමේ සිට පෙරනිමි යතුරු සිතියම වෙත මාරු වන්න.
       &lt;br&gt;&lt;br&gt;&lt;b&gt;පෙරනිමි යතුරු සිතියම පිළිබඳව ඇති වෙනස කුමක් ද?&lt;/b&gt;
       &lt;br&gt;&lt;br&gt;&lt;ul&gt;&lt;li&gt;තවත් සංචාලන සහ වෙබ් සංචාලන ක්‍රියා ඇත.&lt;/li&gt;
@@ -122,12 +122,12 @@
   <string name="keycombo_menu_select_keymap">යතුරු සිතියමක් තෝරන්න</string>
   <string name="keycombo_menu_reset_keymap">මෙම යතුරු සිතියම නැවත සකසන්න</string>
   <string name="keycombo_menu_view_system_keyboard_shortcuts">පද්ධති යතුරුපුවරු කෙටිමං බලන්න</string>
-  <string name="keycombo_menu_choose_trigger_modifier">SandFly යතුර තෝරා ගන්න</string>
-  <string name="keycombo_menu_announce_new_trigger_modifier">SandFly යතුර %1$s ලෙස වෙනස් කර ඇත.</string>
+  <string name="keycombo_menu_choose_trigger_modifier">Karsa යතුර තෝරා ගන්න</string>
+  <string name="keycombo_menu_announce_new_trigger_modifier">Karsa යතුර %1$s ලෙස වෙනස් කර ඇත.</string>
   <string name="keycombo_menu_announce_active_keymap">%1$s දැන් ක්‍රියාකාරීය.</string>
   <string name="keycombo_menu_announce_reset_keymap">මෙම යතුරු සිතියම නැවත සකස් කර ඇත.</string>
   <string name="keycombo_announce_shortcut_not_supported">කෙටි මග සහාය නොදක්වයි</string>
-  <string name="value_new_keymap">SandFly යතුරු සිතියම</string>
+  <string name="value_new_keymap">Karsa යතුරු සිතියම</string>
   <string name="keycombo_menu_category_navigation">සංචාලන ක්‍රියා</string>
   <string name="keycombo_menu_navigate_up">පෙර ප්‍රවර්ගයට සංචාලනය කරන්න (කියවීම් පාලන මත පදනම්ව)</string>
   <string name="keycombo_menu_navigate_down">මීළඟ ප්‍රවර්ගයට සංචාලනය කරන්න (කියවීම් පාලන මත පදනම්ව)</string>
@@ -174,12 +174,12 @@
   <string name="keycombo_menu_other_show_link_list">සබැඳි ලැයිස්තුව පෙන්වන්න</string>
   <string name="keycombo_menu_other_show_control_list">පාලන ලැයිස්තුව පෙන්වන්න</string>
   <string name="keycombo_menu_other_show_table_list">වගු ලැයිස්තුව පෙන්වන්න</string>
-  <string name="keycombo_menu_other_talkback_context_menu">SandFly මෙනුව පෙන්වන්න</string>
+  <string name="keycombo_menu_other_talkback_context_menu">Karsa මෙනුව පෙන්වන්න</string>
   <string name="keycombo_menu_other_custom_actions">ක්‍රියා පෙන්වන්න</string>
   <string name="keycombo_menu_other_language_options">ස්ථාපනය කළ භාෂා පෙන්වන්න</string>
   <string name="keycombo_menu_other_copy_last_spoken_phrase">අවසන් වරට කථනය කළ වැකිකඩ පිටපත් කරන්න</string>
   <string name="keycombo_menu_other_open_tts_settings">පෙළ-සිට-කථනයට සැකසීම් විවෘත කරන්න</string>
-  <string name="keycombo_menu_other_open_talkback_settings">SandFly සැකසීම් විවෘත කරන්න</string>
+  <string name="keycombo_menu_other_open_talkback_settings">Karsa සැකසීම් විවෘත කරන්න</string>
   <string name="keycombo_menu_other_report_issue">ප්‍රතිපෝෂණය යවන්න</string>
   <string name="keycombo_menu_other_cycle_typing_echo">චක්‍ර ටයිප් කිරීමේ දෝංකාරය</string>
   <string name="keycombo_menu_other_show_keyboard_shortcuts_dialog">යතුරුපුවරු කෙටිමං ලැයිස්තුව පෙන්වන්න</string>
@@ -252,7 +252,7 @@
   <string name="message_in_reset_keymap_confirm_dialog">ඔබ මෙම යතුරු සිතියම සඳහා ඔබේ කෙටි මං යතුරු යළි සැකසීමට කැමති බව විශ්වාසද? මෙම ක්‍රියාව පසුගමනය කළ නොහැකි බව කරුණාකර සටහන් කර ගන්න.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">යළි පිහිටුවන්න</string>
   <string name="template_keycombo_menu_browse_mode_command">බ්‍රවුස් කිරීමේ ප්‍රකාරය තුළ %1$s</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">නව කෙටිමඟක් සැකසීමට %1$s SandFly යතුර සමග යතුරු සංයෝජනය ඔබන්න.</string>
+  <string name="keycombo_assign_dialog_default_keymap_instruction">නව කෙටිමඟක් සැකසීමට %1$s Karsa යතුර සමග යතුරු සංයෝජනය ඔබන්න.</string>
   <string name="keycombo_unassigned">නොපවරන ලද</string>
   <string name="save_button_in_keycombo_assign_dialog">සුරකින්න</string>
   <string name="clear_button_in_keycombo_assign_dialog">පැහැදිලි</string>
@@ -278,7 +278,7 @@
   <string name="pref_node_desc_order_title">අයිතමයේ විස්තර අනුපිළිවෙල</string>
   <string name="pref_time_feedback_format_title">වේලා ආකෘතිය</string>
   <string name="title_pref_latency_reduction">ප්‍රමාදය අඩු කරන්න</string>
-  <string name="talkback_latency_reduction_summary">ඔබ තිරය ස්පර්ශ කළ පසු SandFly ප්‍රතිචාර දැක්වීම වේගවත් කරන්න</string>
+  <string name="talkback_latency_reduction_summary">ඔබ තිරය ස්පර්ශ කළ පසු Karsa ප්‍රතිචාර දැක්වීම වේගවත් කරන්න</string>
   <string name="summary_pref_intonation">මකන ලද අකුරු ඉහළ තාරතාවක කටහඬකින් කියන්න</string>
   <string name="title_pref_brailledisplay">බ්‍රේල් සංදර්ශකය</string>
   <string name="title_pref_brailleime">බ්‍රේල් යතුරු පුවරුව</string>
@@ -304,14 +304,14 @@
   <string name="title_pref_typing_confirmation">ටයිප් කිරීමේ ක්‍රමය</string>
   <string name="title_pref_typing_long_tap_duration">ටයිප් කිරීමේදී ස්පර්ශ කර අල්ලාගෙන සිටීමේ ප්‍රමාදය</string>
   <string name="title_pref_touch_explore_timeout">ටයිප් කිරීම නාභිගත කිරීමේ ප්‍රමාදය</string>
-  <string name="message_pref_touch_explore_latency">ප්‍රමාදය කෙටි නම්, ඔබ යතුරු පුවරුව ස්පර්ශ කළ පසු SandFly ඉක්මනින් කථා කරයි.\n\nප්‍රමාදයක් තෝරන්න</string>
+  <string name="message_pref_touch_explore_latency">ප්‍රමාදය කෙටි නම්, ඔබ යතුරු පුවරුව ස්පර්ශ කළ පසු Karsa ඉක්මනින් කථා කරයි.\n\nප්‍රමාදයක් තෝරන්න</string>
   <string name="title_pref_touch_focus_timeout">නාභිගත කිරීමේ ප්‍රමාදය</string>
-  <string name="title_pref_talkback_gesture_detection">SandFly හි ඉංගිත හසුරුවන්න</string>
-  <string name="toast_pref_talkback_gesture_detection">සැකසීම සක්‍රිය කිරීමට SandFly ක්‍රියාවිරහිත කර නැවත ක්‍රියාත්මක කරන්න.</string>
+  <string name="title_pref_talkback_gesture_detection">Karsa හි ඉංගිත හසුරුවන්න</string>
+  <string name="toast_pref_talkback_gesture_detection">සැකසීම සක්‍රිය කිරීමට Karsa ක්‍රියාවිරහිත කර නැවත ක්‍රියාත්මක කරන්න.</string>
   <string name="title_pref_auto_image_captioning">ස්වයංක්‍රීය විස්තර</string>
   <string name="title_pref_gemini_settings">Gemini සැකසීම්</string>
   <string name="title_pref_gemini_enabled">Gemini හඬ විධාන</string>
-  <string name="title_pref_category_automatic_description_summary">ඔබ SandFly මෙනුවෙන් \“රූපය විස්තර කරන්න\” තේරූ විට සවිස්තරාත්මක AI රූප විස්තර ලබා ගන්න.\n\nඔබ රූපයක් හෝ නිරූපකයක් වෙත අවධානය යොමු කරන විට ඔබට ස්වයංක්‍රීය විස්තර ලබා ගත හැක. ස්වයංක්‍රීය විස්තර අන්තර්ජාල සම්බන්ධතාවයකින් තොරව ක්‍රියා කරයි.</string>
+  <string name="title_pref_category_automatic_description_summary">ඔබ Karsa මෙනුවෙන් \“රූපය විස්තර කරන්න\” තේරූ විට සවිස්තරාත්මක AI රූප විස්තර ලබා ගන්න.\n\nඔබ රූපයක් හෝ නිරූපකයක් වෙත අවධානය යොමු කරන විට ඔබට ස්වයංක්‍රීය විස්තර ලබා ගත හැක. ස්වයංක්‍රීය විස්තර අන්තර්ජාල සම්බන්ධතාවයකින් තොරව ක්‍රියා කරයි.</string>
   <string name="title_pref_icon_detection">ස්වයංක්‍රීය නිරූපක විස්තර</string>
   <string name="title_pref_image_description">ස්වයංක්‍රීය රූප විස්තර</string>
   <string name="title_pref_text_recognition">රූපවල පෙළ සඳහා ස්වයංක්‍රීය විස්තර</string>
@@ -343,8 +343,8 @@
   <string name="summary_pref_gemini_support_disabled">Gemini අබල කර ඇත</string>
   <string name="screen_dimmed">තිරය සඟවා ඇත</string>
   <string name="screen_brightness_restored">තිරය පෙන්වමින්</string>
-  <string name="screen_dimming_exit_instruction_line1">SandFly ප්‍රවේශ්‍යතා සේවාව තිරය සඟවා ඇත</string>
-  <string name="screen_dimming_exit_instruction_line2">මෙය වෙනස් කිරීම සඳහා, SandFly මෙනුව විවෘත කිරීමට <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g>, \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" තෝරා, ඉන්පසු දෙවරක් තට්ටු කරන්න.</string>
+  <string name="screen_dimming_exit_instruction_line1">Karsa ප්‍රවේශ්‍යතා සේවාව තිරය සඟවා ඇත</string>
+  <string name="screen_dimming_exit_instruction_line2">මෙය වෙනස් කිරීම සඳහා, Karsa මෙනුව විවෘත කිරීමට <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g>, \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" තෝරා, ඉන්පසු දෙවරක් තට්ටු කරන්න.</string>
   <string name="shortcut_title_basic_navigation">මූලික සංචාලනය</string>
   <string name="shortcut_title_system_actions">පද්ධති ක්‍රියා</string>
   <string name="shortcut_title_reading_control">කියවීම</string>
@@ -372,7 +372,7 @@
   <string name="shortcut_notifications">දැනුම්දීම්</string>
   <string name="shortcut_quick_settings">ඉක්මන් සැකසීම්</string>
   <string name="shortcut_show_custom_actions">අභිරුචි ක්‍රියා පෙන්වන්න</string>
-  <string name="shortcut_talkback_breakout">SandFly මෙනුව විවෘත කරන්න</string>
+  <string name="shortcut_talkback_breakout">Karsa මෙනුව විවෘත කරන්න</string>
   <string name="shortcut_pause_or_resume_feedback">කථනය විරාම කරන්න හෝ නැවත පටන් ගන්න</string>
   <string name="shortcut_toggle_voice_feedback">කථනය ක්‍රියාත්මක හෝ ක්‍රියාවිරහිත කරන්න</string>
   <string name="shortcut_read_from_top">මුදුනෙහි සිට කියවන්න</string>
@@ -387,10 +387,10 @@
   <string name="shortcut_perform_click_action">ක්‍රියාත්මක කරන්න</string>
   <string name="shortcut_perform_double_click_action">දෙවරක් ක්ලික් කරන්න</string>
   <string name="shortcut_perform_long_click_action">ස්පර්ශ කර අල්ලාගෙන සිටින්න</string>
-  <string name="talkback_menu_title">SandFly මෙනුව</string>
+  <string name="talkback_menu_title">Karsa මෙනුව</string>
   <string name="talkback_menu_close_button_text">@string/close_string</string>
   <string name="talkback_menu_more_options_text">ඔබ පිහිටුවීම අවසන් කළ පසු හෝ ඔබේ උපාංගය අගුළු හැරීමෙන් පසු තවත් මෙනු විකල්ප තිබේ</string>
-  <string name="talkback_menu_title_content_description">SandFly මෙනුව. SandFly මෙනුවේ විකල්ප ගවේෂණ කිරීමට දකුණට ස්වයිප් කරන්න.\n\nනිබන්ධනය වෙත ආපසු යාමට, ඔබේ තිරයේ කෙළවරේ සිට වමට හෝ දකුණට ස්වයිප් කිරීමට ඇඟිලි 2 ක් භාවිත කරන්න.</string>
+  <string name="talkback_menu_title_content_description">Karsa මෙනුව. Karsa මෙනුවේ විකල්ප ගවේෂණ කිරීමට දකුණට ස්වයිප් කරන්න.\n\nනිබන්ධනය වෙත ආපසු යාමට, ඔබේ තිරයේ කෙළවරේ සිට වමට හෝ දකුණට ස්වයිප් කිරීමට ඇඟිලි 2 ක් භාවිත කරන්න.</string>
   <string name="shortcut_show_language_options">කථන භාෂාව වෙනස් කරන්න</string>
   <string name="shortcut_select_next_setting">ඊළඟ කියවීම් පාලනය</string>
   <string name="shortcut_select_previous_setting">පෙර කියවීම් පාලනය</string>
@@ -468,7 +468,7 @@
   <string name="title_show_screen_search">තිර සෙවීම</string>
   <string name="title_show_voice_commands">හඬ විධාන</string>
   <string name="title_show_keyboard_shortcuts">යතුරු පුවරු කෙටිමං</string>
-  <string name="talkback_show_talkback_settings">SandFly සැකසීම්</string>
+  <string name="talkback_show_talkback_settings">Karsa සැකසීම්</string>
   <string name="title_show_braille_display_settings">බ්‍රේල් සංදර්ශක සැකසීම්</string>
   <string name="title_granularity_default">පෙරනිමි සංචාලනය</string>
   <string name="title_action_dismiss">ඉවත ලන්න</string>
@@ -487,15 +487,15 @@
   <string name="summary_granularity">අනුලකුණ, වචනය, රේඛා සහ තවත් දේ අනුව කියවන්න</string>
   <string name="summary_read_from_top">ඉහළ සිට ආරම්භ කර, තිරයේ ඇති සියලු අයිතම කියවන්න</string>
   <string name="summary_read_from_current">අවධානය යොමු කළ අයිතමයෙහි සිට ආරම්භ කර, තිරයේ ඇති සියලු අයිතම කියවන්න</string>
-  <string name="summary_copy_last_spoken_phrase">SandFly පසුරු පුවරුවට පැවසූ අවසාන වැකිකඩ පිටපත් කරන්න, එවිට ඔබට පෙළ පිටපත් කළ හැකිය</string>
-  <string name="summary_spell_last_spoken_phrase">SandFly පැවසූ අවසන් වැකිකඩෙහි එක් එක් අකුරෙහි අක්ෂර වින්‍යාසය කියන්න</string>
-  <string name="summary_repeat_last_spoken_phrase">SandFly අවසානයට පැවසූ වැකිකඩ නැවත අසන්න</string>
+  <string name="summary_copy_last_spoken_phrase">Karsa පසුරු පුවරුවට පැවසූ අවසාන වැකිකඩ පිටපත් කරන්න, එවිට ඔබට පෙළ පිටපත් කළ හැකිය</string>
+  <string name="summary_spell_last_spoken_phrase">Karsa පැවසූ අවසන් වැකිකඩෙහි එක් එක් අකුරෙහි අක්ෂර වින්‍යාසය කියන්න</string>
+  <string name="summary_repeat_last_spoken_phrase">Karsa අවසානයට පැවසූ වැකිකඩ නැවත අසන්න</string>
   <string name="summary_perform_screen_search">තිරයෙහි එම පෙළ සොයා ගැනීමට සෙවීම් පදයක් ඇතුළු කරන්න</string>
-  <string name="summary_voice_commands">ඔබේ කටහඬ සමග SandFly පාලනය කරන්න</string>
+  <string name="summary_voice_commands">ඔබේ කටහඬ සමග Karsa පාලනය කරන්න</string>
   <string name="summary_show_hide_screen">පොදු ස්ථානවල සිටින විට ඔබේ තිරය වෙනත් අයට දෘශ්‍යමාන නොවීමට සඟවන්න. ඔබගේ තිරය සැඟවීමෙන් පසු සාමාන්‍ය තත්ත්වයට ආපසු යන්න.</string>
   <string name="summary_control_speak_time">ඔබ තිරය ක්‍රියාත්මක කරන විට වේලාව ශබ්ද නඟා කථා කරන්නේ ද යන්න වෙනස් කරන්න</string>
   <string name="summary_show_keyboard_shortcuts_preferences">යතුරුපුවරු කෙටිමං ලැයිස්තුව විවෘත කරන්න</string>
-  <string name="summary_talkback_preferences">SandFly සැකසීම් විවෘත කරන්න</string>
+  <string name="summary_talkback_preferences">Karsa සැකසීම් විවෘත කරන්න</string>
   <string name="summary_braile_display_preferences">බ්‍රේල් සංදර්ශක සැකසීම් විවෘත කරන්න</string>
   <string name="summary_system_actions">සියලු යෙදුම් සහ ඉක්මන් සැකසීම් වෙත යන්න</string>
   <string name="summary_tts_settings">පෙළ-සිට-කථනයට සැකසීම් විවෘත කරන්න</string>
@@ -536,14 +536,14 @@
   <string name="summary_row">වගුවක පේළි අතර පනින්න</string>
   <string name="summary_column">වගුවක තීරු අතර පනින්න</string>
   <string name="summary_granularity_default">වරකට එක් අයිතමයක් කියවන්න</string>
-  <string name="summary_speech_rate">SandFly කථා කරන වේගය වෙනස් කරන්න</string>
+  <string name="summary_speech_rate">Karsa කථා කරන වේගය වෙනස් කරන්න</string>
   <string name="summary_selector_menu_verbosity">යතුරු, භාවිත ඉඟි සහ තවත් දේ ශබ්ද නඟා කියවනවා ද යන්න වෙනස් කරන්න</string>
   <string name="summary_selector_menu_punctuation">විරාම ලකුණු සහ සංකේත හඬ නගා කියවන්නේද යන්න වෙනස් කරන්න</string>
   <string name="summary_language">පවතින පෙළ-කට-කථන භාෂාවලින් කථන භාෂාව වෙනස් කරන්න</string>
   <string name="summary_sound_feedback">ක්‍රියාවක් තහවුරු කිරීම සඳහා බීප් වැනි ඔබ සංචාලනය කරන විට ශබ්ද ප්‍රයෝගවලට සවන් දෙන්න</string>
   <string name="summary_vibration_feedback">අයිතමයක් තෝරා ගැනීම වැනි ක්‍රියා සඳහා කම්පනවල හැඟීම ලබා ගන්න. යෙදුම්වලින් හෝ පද්ධතියෙන් එන කම්පනවලට බලපාන්නේ නැත.</string>
   <string name="summary_hide_screen">ඔබේ තිරය අන් අයට නොපෙනෙන ලෙස සංදර්ශකය සඟවන්න</string>
-  <string name="summary_audio_ducking">SandFly කථා කරන විට වාදනය වන වෙනත් ඕඩියෝවල හඬ පරිමාව අඩු කරන්න</string>
+  <string name="summary_audio_ducking">Karsa කථා කරන විට වාදනය වන වෙනත් ඕඩියෝවල හඬ පරිමාව අඩු කරන්න</string>
   <string name="summary_support_scroll_seq">ඉදිරියට හෝ ආපස්සට අනුචලනය කරන්න</string>
   <string name="summary_support_change_a11y_volume">ප්‍රවේශ්‍යතා හඬ පරිමාව වැඩි හෝ අඩු කරන්න</string>
   <string name="summary_support_change_touch_explore_latency">ටයිප් කිරීමේ අවධානය යොමු කිරීමේ ප්‍රමාදය වැඩි කිරීම හෝ අඩු කිරීම</string>
@@ -552,7 +552,7 @@
   <string name="summary_screen_overview_no_actions">අන්තර්ගතයෙහි සාරාංශයක් තිරය මත අසන්න</string>
   <string name="summary_image_caption">තෝරාගත් රූපයක් තුළ පෙළ සහ නිරූපක කථනය</string>
   <string name="summary_typo_suggestions">කර්සරය මුද්‍රණ දෝෂයක ඇති විට පෙන්වයි</string>
-  <string name="summary_cache_keyboard_keys">ඔබ ටයිප් කරන විට ප්‍රමාදය අඩු කිරීම සඳහා SandFly නිවේදන පූර්ව-පූරණය කරයි</string>
+  <string name="summary_cache_keyboard_keys">ඔබ ටයිප් කරන විට ප්‍රමාදය අඩු කිරීම සඳහා Karsa නිවේදන පූර්ව-පූරණය කරයි</string>
   <string name="summary_cache_keyboard_keys_disabled">මෙම විශේෂාංගය භාවිත කිරීමට Google පෙළ-සිට-කථනය භාවිත කරන්න</string>
   <string name="title_pref_shortcut_up">ඉහළට ස්වයිප් කරන්න</string>
   <string name="title_pref_shortcut_up_xr">ද්විතියික අත්ලෙන් අල්ලාගෙන, පින්ච් කර ඉහළට ස්වයිප් කරන්න</string>
@@ -640,26 +640,26 @@
   <string name="title_pref_system_physical_keyboard">Android හි භෞතික යතුරු පුවරු සැකසුම්</string>
   <string name="title_pref_keypad_letter_keys">අකුරු යතුරු මගින් යතුරු පෑඩයේ බොත්තම් ඔබයි</string>
   <string name="title_pref_enter_sends_messages">Enter පණිවුඩ යවයි</string>
-  <string name="sandfly_keyboard_name">SandFly යතුරු පුවරුව</string>
-  <string name="title_pref_sandfly_keyboard_held_keys">අල්ලාගත් යතුරු ටයිප් කරන දේ</string>
-  <string-array name="pref_sandfly_keyboard_held_keys_entries">
+  <string name="karsa_keyboard_name">Karsa යතුරු පුවරුව</string>
+  <string name="title_pref_karsa_keyboard_held_keys">අල්ලාගත් යතුරු ටයිප් කරන දේ</string>
+  <string-array name="pref_karsa_keyboard_held_keys_entries">
     <item>Alt අනුලකුණ</item>
     <item>කැපිටල් අකුර</item>
     <item>පුනරාවර්තන අනුලකුණ</item>
   </string-array>
   <string name="shortcut_search_emoji">ඉමොජි සොයන්න</string>
   <string name="shortcut_choose_symbol">සංකේතයක් තෝරන්න</string>
-  <string name="sandfly_keyboard_emoji_search">ඉමොජි සෙවීම</string>
-  <string name="sandfly_keyboard_symbols">සංකේත</string>
-  <string name="sandfly_keyboard_chooser_item">%1$s, %3$d න් %2$d</string>
-  <string name="sandfly_keyboard_no_matches">ගැළපීම් නැත</string>
-  <string name="sandfly_keyboard_chooser_closed">වසා ඇත</string>
-  <string name="sandfly_keyboard_needed">පෙළ ක්ෂේත්‍රයක SandFly යතුරු පුවරුව අවශ්‍යයි</string>
+  <string name="karsa_keyboard_emoji_search">ඉමොජි සෙවීම</string>
+  <string name="karsa_keyboard_symbols">සංකේත</string>
+  <string name="karsa_keyboard_chooser_item">%1$s, %3$d න් %2$d</string>
+  <string name="karsa_keyboard_no_matches">ගැළපීම් නැත</string>
+  <string name="karsa_keyboard_chooser_closed">වසා ඇත</string>
+  <string name="karsa_keyboard_needed">පෙළ ක්ෂේත්‍රයක Karsa යතුරු පුවරුව අවශ්‍යයි</string>
   <string name="shortcut_toggle_editing_mode">සංස්කරණ ප්‍රකාරය සක්‍රිය හෝ අක්‍රිය කරන්න</string>
-  <string name="sandfly_keyboard_editing_mode_on">සංස්කරණ ප්‍රකාරය සක්‍රියයි</string>
-  <string name="sandfly_keyboard_editing_mode_off">සංස්කරණ ප්‍රකාරය අක්‍රියයි</string>
-  <string name="sandfly_keyboard_selecting_on">තේරීම සක්‍රියයි</string>
-  <string name="sandfly_keyboard_selecting_off">තේරීම අක්‍රියයි</string>
+  <string name="karsa_keyboard_editing_mode_on">සංස්කරණ ප්‍රකාරය සක්‍රියයි</string>
+  <string name="karsa_keyboard_editing_mode_off">සංස්කරණ ප්‍රකාරය අක්‍රියයි</string>
+  <string name="karsa_keyboard_selecting_on">තේරීම සක්‍රියයි</string>
+  <string name="karsa_keyboard_selecting_off">තේරීම අක්‍රියයි</string>
   <string name="keycombo_only_while_editing">සංස්කරණය කරන විට පමණි</string>
   <string name="keycombo_keys_while_editing">සංස්කරණය කරන විට <xliff:g id="keys" example="Alt+Space">%1$s</xliff:g></string>
   <string name="value_keyboard_echo_none">කිසිවක් නැත</string>
@@ -680,7 +680,7 @@
   <string name="label_dialog_text">මෙම මූලාංගය සඳහා ලේබලයක් ලෙස භාවිත කිරීමට පෙළ ඇතුළු කරන්න\nඅභ්‍යන්තර දසුන් නම: %1$s</string>
   <string name="label_dialog_edit_hint">පෙළ ලේබලය</string>
   <string name="label_import">අභිරුචි ලේබල ආයාත කරන්න</string>
-  <string name="label_import_dialog_title">SandFly වෙත අභිරුචි ලේබල ආයාත කරන්න</string>
+  <string name="label_import_dialog_title">Karsa වෙත අභිරුචි ලේබල ආයාත කරන්න</string>
   <string name="label_import_dialog_message">ගැටුමකදී ඔබට පවතින ලේබල ඉක්මවා යාමට හෝ මග හැර යාමට අවශ්‍යද යන්න තෝරන්න</string>
   <string name="label_import_dialog_skip">මඟ හරින්න</string>
   <string name="label_import_dialog_override">ඉක්මවා යන්න</string>
@@ -693,7 +693,7 @@
   <string name="label_choose_app_to_import">ලේබල ආයාත කිරීමට යෙදුම තෝරන්න:</string>
   <string name="label_choose_app_to_export">ලේබල නිර්යාත කිරීමට යෙදුම තෝරන්න:</string>
   <string name="dialog_title_dim_screen">තිරය සඟවන්නද?</string>
-  <string name="dialog_message_dim_screen">මෙය පෞද්ගලිකත්වය වැඩි දියුණු කිරීමට සංදර්ශකය ක්‍රියාවිරහිත කරයි. සංදර්ශකය ආපසු ක්‍රියාත්මක කිරීම සඳහා පණිවිඩ, හෝ SandFly වැනි ප්‍රවේශ්‍යතා විශේෂාංග සඳහා මෙනු වැනි, සමහර අන්තර්ගතයන් තවමත් පෙන්විය හැක.</string>
+  <string name="dialog_message_dim_screen">මෙය පෞද්ගලිකත්වය වැඩි දියුණු කිරීමට සංදර්ශකය ක්‍රියාවිරහිත කරයි. සංදර්ශකය ආපසු ක්‍රියාත්මක කිරීම සඳහා පණිවිඩ, හෝ Karsa වැනි ප්‍රවේශ්‍යතා විශේෂාංග සඳහා මෙනු වැනි, සමහර අන්තර්ගතයන් තවමත් පෙන්විය හැක.</string>
   <string name="button_disable_all_events">සියල්ල අබල කරන්න</string>
   <string name="button_enable_all_events">සියල්ල සබල කරන්න</string>
   <string name="dialog_title_disable_exploration">ස්පර්ශය මගින් ගවේෂණය අබල කරන්නද?</string>
@@ -710,7 +710,7 @@
   <string name="dialog_title_diagnosis_mode">දෝෂ නිර්ණ ප්‍රකාරය සබල කරන්නද?</string>
   <string name="dialog_message_diagnosis_mode">දෝෂ නිර්ණ ප්‍රකාරය නිදොස් කිරීමට උදවු කරයි.  පද්ධති ලොග වෙත තිර අන්තර්ගතය ග්‍රහණය කිරීමට, දෝෂ නිර්ණ ප්‍රකාරය ඇඟිලි 4කින් ඉංගිතය තට්ටු කිරීම අභිබවා යයි.  තිර අන්තර්ගතයට පුද්ගලික තොරතුරු ඇතුළත් විය හැකිය. \n\n ඔබට දෝෂ නිර්ණ ප්‍රකාරය සබල කිරීමට අවශ්‍යද?</string>
   <string name="title_request_phone_permission">දුරකථන ප්‍රවේශය ඉඩ දෙන්නද?</string>
-  <string name="message_request_phone_permission">ඔබ ඇමතුමක සිටින විට නිවේදන අඩු කිරීමට මෙය SandFly හට උදවු වේ</string>
+  <string name="message_request_phone_permission">ඔබ ඇමතුමක සිටින විට නිවේදන අඩු කිරීමට මෙය Karsa හට උදවු වේ</string>
   <string name="continue_button">ඉදිරියට යන්න</string>
   <string name="links">සබැඳි</string>
   <string name="start_of_page">පෙර %1$s නැත</string>
@@ -766,7 +766,7 @@
   <string name="title_pref_a11y_volume">ප්‍රවේශ්‍යතා හඬ පරිමාව</string>
   <string name="title_pref_touch_explore_latency">ටයිප් කිරීම නාභිගත කිරීමේ ප්‍රමාදය</string>
   <string name="title_pref_touch_focus_latency">නාභිගත කිරීමේ ප්‍රමාදය</string>
-  <string name="message_pref_touch_focus_latency">ප්‍රමාදය කෙටි නම්, ඔබ තිරය ස්පර්ශ කළ පසු SandFly ඉක්මනින් කථා කරයි</string>
+  <string name="message_pref_touch_focus_latency">ප්‍රමාදය කෙටි නම්, ඔබ තිරය ස්පර්ශ කළ පසු Karsa ඉක්මනින් කථා කරයි</string>
   <string name="message_pref_typing_method_prefix">ටයිප් කිරීමේ දී අවම ප්‍රමාදය සඳහා, \"ඕනෑම යතුරක් තේරීමට ඇඟිල්ල අල්ලාගෙන, පසුව ඔසවන්න\" තෝරා ගන්න</string>
   <string name="message_pref_typing_method_postfix">ඔබට ඕනෑම වේලාවක ටයිප් කිරීමට තට්ටු කිරීම-බෙදීම භාවිතා කළ හැක. මෙය සිදු කිරීම සඳහා, ඕනෑම යතුරක් තේරීමට එක් ඇඟිල්ලක් අල්ලාගෙන, තිරය මත තට්ටු කිරීමට තවත් ඇඟිල්ලක් භාවිතා කරන්න.</string>
   <string name="title_pref_talkback_speech_rate">කථන ශීඝ්‍රතාව</string>
@@ -796,13 +796,13 @@
   <string name="msg_matches_found">{matches,plural, =0{මෙම තිරය මත ගැළපීම් නැත}=1{# ගැළපීමක්}one{ගැළපීම් #ක්}other{ගැළපීම් #ක්}}</string>
   <string name="msg_no_matches">මෙම තිරය මත ගැළපීම් නැත</string>
   <string name="dialog_title_continuous_reading_mode">අඛණ්ඩ කියවීම ක්‍රියා කරන ආකාරය</string>
-  <string name="dialog_message_continuous_reading_mode">\"මුදුනෙහි සිට කියවන්න\" හෝ \"අවධානය යොමු කළ අයිතමයෙන් කියවන්න\" තේරීමෙන් පසුව, පෙළ කියවන අතරේ ඔබට පෙර හෝ මීළඟ අයිතමය වෙත සංචාලනය කළ හැක. මෙය ඔබට පහසුවෙන් ආපසු යාමට හෝ ඉදිරියට යාමට ඉඩ දෙයි.\n\nSandFly කථා කරන අතරේ ශබ්දය සීරුමාරු කිරීම සඳහා, හඬ පරිමාව වැඩි හෝ හඬ පරිමාව අඩු යතුර ඔබන්න.</string>
+  <string name="dialog_message_continuous_reading_mode">\"මුදුනෙහි සිට කියවන්න\" හෝ \"අවධානය යොමු කළ අයිතමයෙන් කියවන්න\" තේරීමෙන් පසුව, පෙළ කියවන අතරේ ඔබට පෙර හෝ මීළඟ අයිතමය වෙත සංචාලනය කළ හැක. මෙය ඔබට පහසුවෙන් ආපසු යාමට හෝ ඉදිරියට යාමට ඉඩ දෙයි.\n\nKarsa කථා කරන අතරේ ශබ්දය සීරුමාරු කිරීම සඳහා, හඬ පරිමාව වැඩි හෝ හඬ පරිමාව අඩු යතුර ඔබන්න.</string>
   <string name="always_show_this_message_label">සැම විටම මෙම පණිවිඩය පෙන්වන්න</string>
-  <string name="dialog_title_voice_commands">SandFly පාලනය කිරීමට හඬ විධාන භාවිත කරන්න</string>
-  <string name="dialog_message_voice_commands">මේ ඔබට කිව හැකි දේවල් සමහරකි:\n\n• පිටපත් කරන්න\n• අවධානය යොමු කළ අයිතමයේ සිට කියවන්න\n• සොයන්න [සුරකින්න]\n• කථනය කරන්න [වේගයෙන්]\n• SandFly සැකසීම්\n\nහඬ විධාන ලැයිස්තුවක් සඳහා \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" යැයි කියන්න</string>
+  <string name="dialog_title_voice_commands">Karsa පාලනය කිරීමට හඬ විධාන භාවිත කරන්න</string>
+  <string name="dialog_message_voice_commands">මේ ඔබට කිව හැකි දේවල් සමහරකි:\n\n• පිටපත් කරන්න\n• අවධානය යොමු කළ අයිතමයේ සිට කියවන්න\n• සොයන්න [සුරකින්න]\n• කථනය කරන්න [වේගයෙන්]\n• Karsa සැකසීම්\n\nහඬ විධාන ලැයිස්තුවක් සඳහා \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" යැයි කියන්න</string>
   <string name="start_voice_command">හඬ විධාන භාවිත කරන්න</string>
-  <string name="dialog_title_pass_through_mode">පද්ධති ඉංගිත භාවිත කිරීමට SandFly ඉංගිත මග හරින්න</string>
-  <string name="dialog_message_pass_through_mode">ඔබට නාදයක් ඇසෙන විට, ඔබට SandFly මගින් සහාය නොදක්වන පද්ධති ඉංගිතයක් භාවිත කළ හැකිය. මෙය හරහා යාමේ ඉංගිතයක් ලෙස හැඳින්වේ.</string>
+  <string name="dialog_title_pass_through_mode">පද්ධති ඉංගිත භාවිත කිරීමට Karsa ඉංගිත මග හරින්න</string>
+  <string name="dialog_message_pass_through_mode">ඔබට නාදයක් ඇසෙන විට, ඔබට Karsa මගින් සහාය නොදක්වන පද්ධති ඉංගිතයක් භාවිත කළ හැකිය. මෙය හරහා යාමේ ඉංගිතයක් ලෙස හැඳින්වේ.</string>
   <string name="hint_pass_through_mode_on_for_keyboard_shortcuts">මීළඟ යතුරු එබීම නොසලකා හරිමින්</string>
   <string name="screen_search_hint_type_search_screen">සෙවීම් තිරය</string>
   <string name="screen_search_hint_type_search_headings">ශීර්ෂ සොයන්න</string>
@@ -811,7 +811,7 @@
   <string name="screen_search_hint_type_search_controls">පාලන සොයන්න</string>
   <string name="screen_search_hint_type_search_tables">වගු සොයන්න</string>
   <string name="talkback_notification_channel_name">@string/talkback_label</string>
-  <string name="talkback_notification_channel_description">SandFly හි දැනුම්දීමේ නාලිකාව</string>
+  <string name="talkback_notification_channel_description">Karsa හි දැනුම්දීමේ නාලිකාව</string>
   <string name="speech_pitch_maximum">ඉහළම කථන තාරතාව</string>
   <string name="speech_pitch_minimum">අඩුම කථන තාරතාව</string>
   <string name="reset_speech_rate_and_pitch">කථන වේගය සහ අන්තරාලය නැවත සකසන්න</string>
@@ -825,13 +825,13 @@
   <string name="adjust_granularity_hint">%2$s විසින් කියවීමට %1$s</string>
   <string name="adjust_typo_hint">යෝජනා සඳහා %1$s.</string>
   <string name="use_action_hint">ක්‍රියාව සිදු කිරීමට දෙවරක් තට්ටු කරන්න</string>
-  <string name="no_adjust_setting_gesture">මෙය භාවිත කිරීමට, SandFly සැකසීම් වෙත ගොස් \'<xliff:g example="selected setting next action">%1$s</xliff:g>\' සඳහා ඉංගිතයක් එක් කරන්න</string>
-  <string name="no_navigate_typo_gesture">මෙය භාවිතා කිරීම සඳහා, SandFly සැකසීම් වෙත ගොස් අක්ෂර වින්‍යාස පරීක්ෂාව සඳහා ඉංගිතයක් එක් කරන්න</string>
+  <string name="no_adjust_setting_gesture">මෙය භාවිත කිරීමට, Karsa සැකසීම් වෙත ගොස් \'<xliff:g example="selected setting next action">%1$s</xliff:g>\' සඳහා ඉංගිතයක් එක් කරන්න</string>
+  <string name="no_navigate_typo_gesture">මෙය භාවිතා කිරීම සඳහා, Karsa සැකසීම් වෙත ගොස් අක්ෂර වින්‍යාස පරීක්ෂාව සඳහා ඉංගිතයක් එක් කරන්න</string>
   <string name="use_spelling_suggestion_hint">පෙළ ප්‍රතිස්ථාපනය කිරීමට දෙවරක් තට්ටු කරන්න</string>
   <string name="screen_search_keyword_hint">මූලික පදය වන්නේ %1$s</string>
-  <string name="screen_search_no_keyword_hint">තවමත් මූලික පදයක් නැත. නව සෙවීමක් ආරම්භ කිරීමට, ඇඟිලි 3කින් තට්ටු කර සිටින්න හෝ SandFly මෙනුවෙන් තිර සෙවීම විවෘත කරන්න.</string>
-  <string name="screen_search_no_keyword_hint_pre_r">තවමත් මූලික පදයක් නැත. නව සෙවීමක් ආරම්භ කිරීමට, වමට ස්වයිප් කර පසුව පහළට ස්වයිප් කරන්න හෝ SandFly මෙනුවෙන් තිර සෙවීම විවෘත කරන්න.</string>
-  <string name="switch_to_braille_keyboard_failure_msg">බ්‍රේල් යතුරුපුවරුව සක්‍රිය කර නැත. SandFly සැකසීම් වෙත ගොස්, බ්‍රේල් යතුරු පුවරුව සකසා යළි උත්සාහ කර.</string>
+  <string name="screen_search_no_keyword_hint">තවමත් මූලික පදයක් නැත. නව සෙවීමක් ආරම්භ කිරීමට, ඇඟිලි 3කින් තට්ටු කර සිටින්න හෝ Karsa මෙනුවෙන් තිර සෙවීම විවෘත කරන්න.</string>
+  <string name="screen_search_no_keyword_hint_pre_r">තවමත් මූලික පදයක් නැත. නව සෙවීමක් ආරම්භ කිරීමට, වමට ස්වයිප් කර පසුව පහළට ස්වයිප් කරන්න හෝ Karsa මෙනුවෙන් තිර සෙවීම විවෘත කරන්න.</string>
+  <string name="switch_to_braille_keyboard_failure_msg">බ්‍රේල් යතුරුපුවරුව සක්‍රිය කර නැත. Karsa සැකසීම් වෙත ගොස්, බ්‍රේල් යතුරු පුවරුව සකසා යළි උත්සාහ කර.</string>
   <string name="suggestions_window_available">යෝජනා ලබා ගත හැකිය</string>
   <string name="suggestions_window_available_with_gesture">යෝජනා ලබා ගත හැකිය. ප්‍රවේශ වීමට, %1$s</string>
   <string name="heads_up_window_available">දැනුම්දීම ලබා ගත හැක</string>
@@ -845,25 +845,25 @@
   <string name="training_finish_button">අවසන් කරන්න</string>
   <string name="training_navigate_up">ඉහළට සංචාලනය කරන්න</string>
   <string name="training_tip">ඉඟිය</string>
-  <string name="tv_training_overview_step_title">SandFly ක්‍රියා කරන ආකාරය</string>
-  <string name="tv_training_overview_step_summary">SandFly යනු Google හි TalkBack මත පදනම් වූ තිර කියවනයකි. එය තිරයේ ඇති පෙළ ශබ්ද නඟා කියවන අතර කථන ප්‍රතිපෝෂණ ලබා දෙයි, එවිට ඔබට තිරය නොබලා උපාංගය භාවිත කළ හැක.\n\nSandFly ක්‍රියාත්මක විට, තිරයේ තෝරාගත් අයිතමය ශබ්ද නඟා කියවේ, සමහර විට අමතර තොරතුරු හෝ සන්දර්භය සමඟ.\n\nඉදිරියට යාමට තෝරන්න ඔබන්න. තෝරන්න බොත්තම දිශා පෑඩයේ මැද ඇත; එය ඔබේ දුරස්ථ පාලකයේ ඉහළ කොටසේ ඇති විශාල, රවුම් බොත්තමයි.</string>
+  <string name="tv_training_overview_step_title">Karsa ක්‍රියා කරන ආකාරය</string>
+  <string name="tv_training_overview_step_summary">Karsa යනු Google හි TalkBack මත පදනම් වූ තිර කියවනයකි. එය තිරයේ ඇති පෙළ ශබ්ද නඟා කියවන අතර කථන ප්‍රතිපෝෂණ ලබා දෙයි, එවිට ඔබට තිරය නොබලා උපාංගය භාවිත කළ හැක.\n\nKarsa ක්‍රියාත්මක විට, තිරයේ තෝරාගත් අයිතමය ශබ්ද නඟා කියවේ, සමහර විට අමතර තොරතුරු හෝ සන්දර්භය සමඟ.\n\nඉදිරියට යාමට තෝරන්න ඔබන්න. තෝරන්න බොත්තම දිශා පෑඩයේ මැද ඇත; එය ඔබේ දුරස්ථ පාලකයේ ඉහළ කොටසේ ඇති විශාල, රවුම් බොත්තමයි.</string>
   <string name="tv_training_remote_step_title">ඔබේ දුරස්ථ පාලකය භාවිත කිරීම</string>
   <string name="tv_training_remote_step_summary">ඔබේ දුරස්ථ පාලකයෙහි ඉහළින් ඇති කව හැඩැති දිශානුගත බොත්තම භාවිතා කර තිරය වටා යන්න. තේරීම සඳහා, ඔබේ දුරස්ථ පාලකයෙහි ඉහළින් ඇති දිශානුගත බොත්තමේ මැද ඔබන්න.\n\nවමට ඇති දෙවෙනි පේළිය තුළ, ඔබට ආපසු බොත්තම තිබේ. දකුණට ඔබට සහයක බොත්තම තිබේ.\n\nවමට ඇති තෙවෙනි පේළිය තුළ, ඔබට මුල් පිටු බොත්තම තිබේ. දකුණට නිහඬ බොත්තම තිබේ.\n\nවමට ඇති සිවුවෙනි පේළිය තුළ, ඔබට YouTube කෙටිමඟ තිබේ. දකුණට Netflix කෙටිමඟ තිබේ.\n\nපහළ පේළිය තුළ, කුඩා බොත්තම් දෙකක් තිබේ. වම් බොත්තම බල බොත්තම වෙයි. දකුණට ඇති එක ඔබේ රූපවාහිනියේ ආදාන මෙනුව විවෘත කරයි.\n\nහඬ පරිමා බොත්තම් දුරස්ථ පාලකයේ දකුණු පැත්තේ පිහිටා ඇත.\n\nඉදිරියට යාමට තෝරන්න ඔබන්න.</string>
-  <string name="tv_training_shortcut_step_title">SandFly කෙටිමඟ</string>
-  <string name="tv_training_shortcut_step_summary">SandFly කෙටිමඟට ප්‍රවේශ වීමට, තත්පර 3කට පහළ සහ ආපසු බොත්තම් එක වර ඔබා ගෙන සිටින්න. මෙය SandFly ක්‍රියාත්මක හෝ ක්‍රියාවිරහිත කරයි.\n\nඔබට ඔබේ රූපවාහිනී සැකසීම් තුළ ද මෙම කෙටිමඟට ප්‍රවේශ විය හැක.\n\nඉදිරියට යාමට තෝරන්න ඔබන්න.</string>
-  <string name="new_feature_in_talkback_title">SandFly හි නව විශේෂාංග</string>
+  <string name="tv_training_shortcut_step_title">Karsa කෙටිමඟ</string>
+  <string name="tv_training_shortcut_step_summary">Karsa කෙටිමඟට ප්‍රවේශ වීමට, තත්පර 3කට පහළ සහ ආපසු බොත්තම් එක වර ඔබා ගෙන සිටින්න. මෙය Karsa ක්‍රියාත්මක හෝ ක්‍රියාවිරහිත කරයි.\n\nඔබට ඔබේ රූපවාහිනී සැකසීම් තුළ ද මෙම කෙටිමඟට ප්‍රවේශ විය හැක.\n\nඉදිරියට යාමට තෝරන්න ඔබන්න.</string>
+  <string name="new_feature_in_talkback_title">Karsa හි නව විශේෂාංග</string>
   <string name="exit_tutorial_title">සමාලෝචනය අවසන් කළා ද?</string>
-  <string name="exit_tutorial_content">ඔබට SandFly සැකසීම් තුළ ඕනෑම වේලාවක නිබන්ධනය වෙත ආපසු පැමිණිය හැක.</string>
-  <string name="exit_onboarding_content">ඔබට SandFly සැකසීම් තුළ ඕනෑම වේලාවක නව විශේෂාංග සමාලෝචනය කිරීමට ආපසු පැමිණිය හැක.</string>
+  <string name="exit_tutorial_content">ඔබට Karsa සැකසීම් තුළ ඕනෑම වේලාවක නිබන්ධනය වෙත ආපසු පැමිණිය හැක.</string>
+  <string name="exit_onboarding_content">ඔබට Karsa සැකසීම් තුළ ඕනෑම වේලාවක නව විශේෂාංග සමාලෝචනය කිරීමට ආපසු පැමිණිය හැක.</string>
   <string name="keep_reviewing_tutorial_button">දිගටම සමාලෝචනය කරන්න</string>
-  <string name="welcome_to_updated_talkback_title">යාවත්කාලීන කළ SandFly වෙත සාදරයෙන් පිළිගනිමු</string>
+  <string name="welcome_to_updated_talkback_title">යාවත්කාලීන කළ Karsa වෙත සාදරයෙන් පිළිගනිමු</string>
   <string name="navigation_heading">සංචාලනය</string>
   <string name="setting_selector_heading">කියවීම් පාලන</string>
   <string name="new_shortcut_gesture_pause_or_play_media_text">වීඩියෝ හෝ සංගීත යෙදුමක මාධ්‍ය විරාම කිරීමට හෝ වාදනය කිරීමට, ඇඟිලි 2කින් දෙවරක් තට්ටු කරන්න. දැන් එය උත්සාහ කරන්න.</string>
   <string name="new_shortcut_gesture_pause_or_play_media_subtext">දුරකථන ඇමතුමකට පිළිතුරු දීම හෝ අවසන් කිරීම වැනි දේ සඳහා වෙනත් යෙදුම් මෙම ඉංගිතය භාවිත කළ හැකිය. මෙම ඉංගිතය සියලුම යෙදුම්වලට සහාය නොදැක්විය හැකිය.</string>
   <string name="new_shortcut_gesture_pause_media_announcement">මාධ්‍ය විරාම කර හෝ වාදනය වෙමින් ඇත. සාමාන්‍යයෙන්, මෙය වර්තමාන වීඩියෝව හෝ සංගීතය විරාම හෝ වාදනය කරනු ඇත. දිගටම කර ගෙන යාමට දකුණට ස්වයිප් කරන්න.</string>
-  <string name="new_shortcut_gesture_stop_speech_text">SandFly කථා කිරීම තාවකාලිකව නැවැත්වීමට, ඇඟිලි 2කින් තට්ටු කරන්න.</string>
-  <string name="new_shortcut_gesture_stop_speech_announcement">SandFly කථනය නවත්වන ලදි. සාමාන්‍යයෙන්, මෙය SandFly කියමින් සිටින වත්මන් වැකිකඩ නවත්වනු ඇත. දිගටම කර ගෙන යාමට දකුණට ස්වයිප් කරන්න.</string>
+  <string name="new_shortcut_gesture_stop_speech_text">Karsa කථා කිරීම තාවකාලිකව නැවැත්වීමට, ඇඟිලි 2කින් තට්ටු කරන්න.</string>
+  <string name="new_shortcut_gesture_stop_speech_announcement">Karsa කථනය නවත්වන ලදි. සාමාන්‍යයෙන්, මෙය Karsa කියමින් සිටින වත්මන් වැකිකඩ නවත්වනු ඇත. දිගටම කර ගෙන යාමට දකුණට ස්වයිප් කරන්න.</string>
   <string name="new_shortcut_gesture_copy_text_text">පෙළ පිටපත් කිරීමට, ඇඟිලි 3කින් දෙවරක් තට්ටු කරන්න.</string>
   <string name="new_shortcut_gesture_copy_text_announcement">පෙළ පිටපත් කරන ලදි. සාමාන්‍යයෙන්, මෙය ඔබ තෝරා ඇති පෙළ පිටපත් කරනු ඇත. දිගටම කර ගෙන යාමට දකුණට ස්වයිප් කරන්න.</string>
   <string name="new_shortcut_gesture_paste_text_text">පෙළ ඇලවීමට, ඇඟිලි 3කින් තුන්වරක් තට්ටු කරන්න.</string>
@@ -873,27 +873,27 @@
   <string name="new_shortcut_gesture_selection_mode_text">පෙළ තේරීම් ප්‍රකාරය ආරම්භ කිරීමට හෝ අවසන් කිරීමට, ඇඟිලි 2කින් දෙවරක් තට්ටු කර අල්ලා ගෙන සිටින්න.</string>
   <string name="new_shortcut_gesture_selection_mode_on_announcement">තේරීම් ප්‍රකාරය ක්‍රියාත්මක හෝ ක්‍රියාවිරහිතයි. සාමාන්‍යයෙන්, ඔබ ආදාන ක්ෂේත්‍රයක් තුළ සිටින විට මෙය තේරීම් ප්‍රකාරය ආරම්භ හෝ නවත්වනු ඇත. දිගටම කර ගෙන යාමට දකුණට ස්වයිප් කරන්න.</string>
   <string name="new_shortcut_gesture_reading_menu_text">කියවීම් පාලන භාවිත කිරීමට, ඇඟිලි 3කින් වමට හෝ දකුණට ස්වයිප් කරන්න. ඔබට ඇඟිලි 3කින් ඉහළට හෝ පහළට ස්වයිප් කිරීමටද හැකිය.</string>
-  <string name="new_shortcut_gesture_note">සටහන: ඔබ ඔබගේ ඉංගිත සමහරක් අභිරුචිකරණය කර ඇති බැවින් මෙම තොරතුරු නිවැරදි නොවිය හැකිය. ඔබගේ ඉංගිත බැලීමට, SandFly සැකසීම් වෙත යන්න.</string>
-  <string name="welcome_to_android11_text">SandFly භාවිතය වඩා වේගවත් සහ පහසු කිරීම සඳහා නව ඉංගිත එක් කර ඇත.\n\nමෙම තිරය මත, ඔබට නව ඉංගිත උත්සාහ කළ හැකිය. ඔබට ඕනෑම වේලාවක මෙම තොරතුරු SandFly සැකසීම් තුළ සමාලෝචනය කළ හැකිය.</string>
-  <string name="new_gesture_notification_title">SandFly තුළ නව ඉංගිත</string>
-  <string name="new_gesture_notification_content">නව ඉංගිත සමඟ SandFly වඩා වේගයෙන් භාවිතා කරන්නේ කෙසේදැයි දැන ගැනීමට තට්ටු කරන්න.</string>
+  <string name="new_shortcut_gesture_note">සටහන: ඔබ ඔබගේ ඉංගිත සමහරක් අභිරුචිකරණය කර ඇති බැවින් මෙම තොරතුරු නිවැරදි නොවිය හැකිය. ඔබගේ ඉංගිත බැලීමට, Karsa සැකසීම් වෙත යන්න.</string>
+  <string name="welcome_to_android11_text">Karsa භාවිතය වඩා වේගවත් සහ පහසු කිරීම සඳහා නව ඉංගිත එක් කර ඇත.\n\nමෙම තිරය මත, ඔබට නව ඉංගිත උත්සාහ කළ හැකිය. ඔබට ඕනෑම වේලාවක මෙම තොරතුරු Karsa සැකසීම් තුළ සමාලෝචනය කළ හැකිය.</string>
+  <string name="new_gesture_notification_title">Karsa තුළ නව ඉංගිත</string>
+  <string name="new_gesture_notification_content">නව ඉංගිත සමඟ Karsa වඩා වේගයෙන් භාවිතා කරන්නේ කෙසේදැයි දැන ගැනීමට තට්ටු කරන්න.</string>
   <string name="dump_node_tree_description">නෝඩ රුක ලොග සඳහා මුද්‍රණය කර ඇත.</string>
   <string name="report_gesture_description">මේ මෑතකදී සිදු කරන ලද ඉංගිත වේ, කරුණාකර කුමන ඉංගිතය වැරදිද යන්න සහ අපේක්ෂා කරන්නේ කුමක්ද යන්න වාර්තා කරන්න.</string>
-  <string name="update_welcome_talkback_16.1">මෙම SandFly යාවත්කාලීනය මඟින් තවත් භාෂාවලින් \"තිරය විස්තර කරන්න\" සඳහා සහය සහ SandFly භාවිතය පහසු කරන අනෙකුත් ගුණාත්මක වැඩි දියුණු කිරීම් හඳුන්වා දෙයි.\n\nඔබට මෙම වෙනස්කම් පිළිබඳව ඉදිරි තිර කිහිපය තුළ වැඩිදුර දැන ගත හැක.\n\nඔබට මෙම තොරතුරු පසුව SandFly සැකසීම් &gt; SandFly හි නව විශේෂාංග තුළ සමාලෝචනය කළ හැක.</string>
-  <string name="update_welcome_talkback_16.1_tts">මෙම SandFly යාවත්කාලීනය මඟින් තවත් භාෂාවලින් \"තිරය විස්තර කරන්න\" සඳහා සහය සහ SandFly භාවිතය පහසු කරන අනෙකුත් ගුණාත්මක වැඩි දියුණු කිරීම් හඳුන්වා දෙයි.\n\nඔබට මෙම වෙනස්කම් පිළිබඳව ඉදිරි තිර කිහිපය තුළ වැඩිදුර දැන ගත හැක.\n\nඔබට මෙම තොරතුරු පසුව SandFly සැකසීම්, ඉන්පසු SandFly හි නව විශේෂාංග තුළ සමාලෝචනය කළ හැක.</string>
+  <string name="update_welcome_talkback_16.1">මෙම Karsa යාවත්කාලීනය මඟින් තවත් භාෂාවලින් \"තිරය විස්තර කරන්න\" සඳහා සහය සහ Karsa භාවිතය පහසු කරන අනෙකුත් ගුණාත්මක වැඩි දියුණු කිරීම් හඳුන්වා දෙයි.\n\nඔබට මෙම වෙනස්කම් පිළිබඳව ඉදිරි තිර කිහිපය තුළ වැඩිදුර දැන ගත හැක.\n\nඔබට මෙම තොරතුරු පසුව Karsa සැකසීම් &gt; Karsa හි නව විශේෂාංග තුළ සමාලෝචනය කළ හැක.</string>
+  <string name="update_welcome_talkback_16.1_tts">මෙම Karsa යාවත්කාලීනය මඟින් තවත් භාෂාවලින් \"තිරය විස්තර කරන්න\" සඳහා සහය සහ Karsa භාවිතය පහසු කරන අනෙකුත් ගුණාත්මක වැඩි දියුණු කිරීම් හඳුන්වා දෙයි.\n\nඔබට මෙම වෙනස්කම් පිළිබඳව ඉදිරි තිර කිහිපය තුළ වැඩිදුර දැන ගත හැක.\n\nඔබට මෙම තොරතුරු පසුව Karsa සැකසීම්, ඉන්පසු Karsa හි නව විශේෂාංග තුළ සමාලෝචනය කළ හැක.</string>
   <string name="shortcut_for_dictation_title">හඬ ටයිප් කිරීම සඳහා කෙටිමඟ</string>
   <string name="shortcut_for_dictation_content">Gboard භාවිත කරන අතරතුර, ඔබට දැන් හඬ ටයිප් කිරීම ආරම්භ කිරීමට හෝ නැවැත්වීමට ඇඟිලි දෙකකින් දෙවරක්-තට්ටු කළ හැක.
 &lt;br&gt;
 &lt;br&gt;&lt;a href=\"https://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin\"&gt;Google Play වෙතින් Gboard&lt;/a&gt; හි නවතම අනුවාදය ඔබ සතුව ඇති බවට වග බලා ගන්න.</string>
   <string name="shortcut_for_dictation_content_without_google_play">Gboard තිරය මත ඇති විට, ඔබට දැන් හඬ අනුලේඛනය ආරම්භ කිරීමට ඇඟිලි දෙකකින් දෙවරක් තට්ටු කළ හැකි අතර, පසුව නතර කිරීමට ඇඟිලි දෙකකින් දෙවරක් තට්ටු කළ හැක.</string>
   <string name="announcing_text_formatting_title">නිවේදනය කරන පෙළ හැඩතල ගැන්වීම</string>
-  <string name="announcing_text_formatting_header">SandFly හට දැන් තද අකුරු, ඇල අකුරු සහ පෙළ වර්ණය වැනි පෙළ ෆෝමැට් කිරීමේ වෙනස්කම් නිවේදනය කළ හැක. පටන් ගැනීම සඳහා:</string>
-  <string name="announcing_text_formatting_option1">හැඩතල ගැන්වීම සමග අයිතමය කෙරෙහි අවධානය යොමු කරන්න, SandFly මෙනුව විවෘත කරන්න, සහ \"පෙළ හැඩතල ගැන්වීම විස්තර කරන්න\" තෝරන්න, නැතහොත්</string>
+  <string name="announcing_text_formatting_header">Karsa හට දැන් තද අකුරු, ඇල අකුරු සහ පෙළ වර්ණය වැනි පෙළ ෆෝමැට් කිරීමේ වෙනස්කම් නිවේදනය කළ හැක. පටන් ගැනීම සඳහා:</string>
+  <string name="announcing_text_formatting_option1">හැඩතල ගැන්වීම සමග අයිතමය කෙරෙහි අවධානය යොමු කරන්න, Karsa මෙනුව විවෘත කරන්න, සහ \"පෙළ හැඩතල ගැන්වීම විස්තර කරන්න\" තෝරන්න, නැතහොත්</string>
   <string name="announcing_text_formatting_option2">හැඩතල ගැන්වීමේ වෙනස්කම් නිවේදනය ක්‍රියාත්මක හෝ ක්‍රියාවිරහිත කරන පෙළ හැඩතල ගැන්වීම සඳහා කියවීම් පාලනයක් එක් කරන්න.</string>
   <string name="announcing_text_formatting_middle">ඔබ එය උත්සාහ කිරීමට සූදානම් වූ විට, මෙන්න හැඩතල ගැන්වීමේ පෙළක උදාහරණයක්:</string>
   <string name="announcing_text_formatting_tail">ඔබ හැඩතල ගැන්වූ පෙළ නිවේදනය කරන ආකාරය වෙනස් කිරීමට කැමති නම්, ඔබට %1$s වෙත යා හැක.</string>
-  <string name="text_formatting_options_settings_path">SandFly සැකසීම් &gt; වාචිකතාව &gt; පෙළ ෆෝමැට් කිරීමේ විකල්ප</string>
-  <string name="text_formatting_options_settings_path_tts">SandFly සැකසීම්, ඉන්පසු වාචිකතාව, ඉන්පසු පෙළ ෆෝමැට් කිරීමේ විකල්ප</string>
+  <string name="text_formatting_options_settings_path">Karsa සැකසීම් &gt; වාචිකතාව &gt; පෙළ ෆෝමැට් කිරීමේ විකල්ප</string>
+  <string name="text_formatting_options_settings_path_tts">Karsa සැකසීම්, ඉන්පසු වාචිකතාව, ඉන්පසු පෙළ ෆෝමැට් කිරීමේ විකල්ප</string>
   <string name="announcing_text_formatiing_sample">මෙම &lt;b&gt;තද අකුරු&lt;/b&gt; පෙළ, නිශ්චිත ය,
 &lt;br&gt;මෙහි &lt;u&gt;යටින් ඉරි ඇඳ ඇත්තේ&lt;/u&gt;, රහසක්, සැකයක් නැති බවට ය.&lt;br&gt;
 &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;රෝස මල් රතු පාටයි&lt;/span&gt;, සම්භාව්‍යයක්, එය ඇත්ත,
@@ -904,30 +904,30 @@
 &lt;br&gt;
 &lt;br&gt;වර්ණ විසිරී යා හැක, විචිත්‍රවත් සංදර්ශකයක්,
 &lt;br&gt;&lt;font color=\"#db372d\"&gt;දැවෙන රතු පැහැයේ&lt;/font&gt; සිට &lt;font color=\"#128937\"&gt;සෘජු කොළ පැහැයේ&lt;/font&gt; මෘදු ආන්ද්‍යෝලනය දක්වා.</string>
-  <string name="update_welcome_talkback_16.2">මෙම SandFly යාවත්කාලීනය භෞතික යතුරුපුවරු සඳහා නව \"වැඩි දියුණු කළ යතුරු සිතියමක්\", පෙළ ආකෘතිකරණ නිවේදන සඳහා සහය සහ SandFly භාවිතය පහසු කිරීම සඳහා වෙනත් වැඩි දියුණු කිරීම් සමග නැවත සැලසුම් කළ සැකසීම් පිරිසැලසුමක් හඳුන්වා දෙයි.\n\nඔබ ඉදිරි තිර කිහිපය තුළ මෙම වෙනස්කම් ගැන වැඩිදුර ඉගෙන ගනු ඇත.\n\nඔබට මෙම තොරතුරු පසුව SandFly සැකසීම් &gt; SandFly හි නව විශේෂාංග තුළ සමාලෝචනය කළ හැක.</string>
-  <string name="update_welcome_talkback_16.2_tts">මෙම SandFly යාවත්කාලීනය භෞතික යතුරුපුවරු සඳහා නව \"වැඩි දියුණු කළ යතුරු සිතියමක්\", පෙළ ආකෘතිකරණ නිවේදන සඳහා සහය සහ SandFly භාවිතය පහසු කිරීම සඳහා වෙනත් වැඩි දියුණු කිරීම් සමග නැවත සැලසුම් කළ සැකසීම් පිරිසැලසුමක් හඳුන්වා දෙයි.\n\nඔබ ඉදිරි තිර කිහිපය තුළ මෙම වෙනස්කම් ගැන වැඩිදුර ඉගෙන ගනු ඇත.\n\nඔබට මෙම තොරතුරු පසුව SandFly සැකසීම්, ඉන්පසු SandFly හි නව විශේෂාංග තුළ සමාලෝචනය කළ හැක.</string>
+  <string name="update_welcome_talkback_16.2">මෙම Karsa යාවත්කාලීනය භෞතික යතුරුපුවරු සඳහා නව \"වැඩි දියුණු කළ යතුරු සිතියමක්\", පෙළ ආකෘතිකරණ නිවේදන සඳහා සහය සහ Karsa භාවිතය පහසු කිරීම සඳහා වෙනත් වැඩි දියුණු කිරීම් සමග නැවත සැලසුම් කළ සැකසීම් පිරිසැලසුමක් හඳුන්වා දෙයි.\n\nඔබ ඉදිරි තිර කිහිපය තුළ මෙම වෙනස්කම් ගැන වැඩිදුර ඉගෙන ගනු ඇත.\n\nඔබට මෙම තොරතුරු පසුව Karsa සැකසීම් &gt; Karsa හි නව විශේෂාංග තුළ සමාලෝචනය කළ හැක.</string>
+  <string name="update_welcome_talkback_16.2_tts">මෙම Karsa යාවත්කාලීනය භෞතික යතුරුපුවරු සඳහා නව \"වැඩි දියුණු කළ යතුරු සිතියමක්\", පෙළ ආකෘතිකරණ නිවේදන සඳහා සහය සහ Karsa භාවිතය පහසු කිරීම සඳහා වෙනත් වැඩි දියුණු කිරීම් සමග නැවත සැලසුම් කළ සැකසීම් පිරිසැලසුමක් හඳුන්වා දෙයි.\n\nඔබ ඉදිරි තිර කිහිපය තුළ මෙම වෙනස්කම් ගැන වැඩිදුර ඉගෙන ගනු ඇත.\n\nඔබට මෙම තොරතුරු පසුව Karsa සැකසීම්, ඉන්පසු Karsa හි නව විශේෂාංග තුළ සමාලෝචනය කළ හැක.</string>
   <string name="new_settings_layout_title">නව සැකසීම් පිරිසැලසුම</string>
   <string name="new_settings_layout_text">විශේෂාංග සොයා ගැනීම පහසු කිරීමට සැකසීම් සමූහ යාවත්කාලීන කර ඇත. යතුරු පුවරු සැකසීම් වැනි නව සැකසීම් ප්‍රවර්ග ද තිබේ.</string>
   <string name="split_tap_everywhere_title">සෑම තැනකම බෙදීම්-තට්ටු කරන්න</string>
   <string name="split_tap_everywhere_text">යතුරු පුවරුවෙන් පිටත පවා, අයිතම සක්‍රිය කිරීමට ඔබට දැන් සෑම තැනකම බෙදීම්-තට්ටු කිරීම භාවිතා කළ හැක. එය භාවිතා කිරීමට, එක් ඇඟිල්ලකින් තිරය ගවේෂණය කරන්න, ඉන්පසු පළමු ඇඟිල්ල ඔසවන්නේ නැතිව, දැනට අවධානය යොමු කර ඇති අයිතමය සක්‍රිය කිරීමට තවත් ඇඟිල්ලකින් තිරය මත තට්ටු කරන්න.</string>
   <string name="keyboard_enhanced_keymap_title">යතුරු පුවරුව: වැඩි දියුණු කළ යතුරු සිතියම</string>
-  <string name="keyboard_enhanced_keymap_text">SandFly දැන් භෞතික යතුරුපුවරු සඳහා \"වැඩිදියුණු කළ යතුරු සිතියමක්\" ඇත, විවිධ නව විධාන සහ කෙටිමං ඇතුළත් වේ. භෞතික යතුරුපුවරු මත යැපෙන SandFly පරිශීලකයින් සඳහා වඩාත් කාර්යක්ෂම වෙබ් සංචාලනය, සංචාලනය විධිමත් කිරීම සහ අන්තර්ක්‍රියා සඳහා \"බ්‍රවුස් මාදිලියක්\" මෙම වැඩිදියුණු කිරීමෙහි ඇතුළත් වේ. ඔබට <xliff:g id="settings_path">%1$s</xliff:g> හි \"වැඩිදියුණු කළ යතුරු සිතියම\" වෙත මාරු විය හැක.\n\nඔබ බ්‍රේල් සංදර්ශකයක් භාවිතා කරන්නේ නම්, ඔබට ඔබේ බ්‍රේල් සංදර්ශකයෙන් සෘජුවම අන්තර්ගතය හරහා ගමන් කිරීමට නව බ්‍රවුස් මාදිලි කෙටිමං භාවිතා කළ හැක. මෙම වෙනසට අනුගත වීමට සමහර බ්‍රේල් සංදර්ශක කෙටිමං වෙනස් කරන ලදී. ඔබට <xliff:g id="braille_display_settings_path">%2$s</xliff:g> හි සියලුම බ්‍රේල් සංදර්ශක කෙටිමං ලැයිස්තුවක් දැකිය හැක.</string>
-  <string name="keyboard_shortcuts_link">SandFly සැකසීම් &gt; යතුරු පුවරු කෙටිමං</string>
-  <string name="keyboard_shortcuts_link_tts">SandFly සැකසීම්, ඉන්පසු යතුරු පුවරු කෙටිමං</string>
+  <string name="keyboard_enhanced_keymap_text">Karsa දැන් භෞතික යතුරුපුවරු සඳහා \"වැඩිදියුණු කළ යතුරු සිතියමක්\" ඇත, විවිධ නව විධාන සහ කෙටිමං ඇතුළත් වේ. භෞතික යතුරුපුවරු මත යැපෙන Karsa පරිශීලකයින් සඳහා වඩාත් කාර්යක්ෂම වෙබ් සංචාලනය, සංචාලනය විධිමත් කිරීම සහ අන්තර්ක්‍රියා සඳහා \"බ්‍රවුස් මාදිලියක්\" මෙම වැඩිදියුණු කිරීමෙහි ඇතුළත් වේ. ඔබට <xliff:g id="settings_path">%1$s</xliff:g> හි \"වැඩිදියුණු කළ යතුරු සිතියම\" වෙත මාරු විය හැක.\n\nඔබ බ්‍රේල් සංදර්ශකයක් භාවිතා කරන්නේ නම්, ඔබට ඔබේ බ්‍රේල් සංදර්ශකයෙන් සෘජුවම අන්තර්ගතය හරහා ගමන් කිරීමට නව බ්‍රවුස් මාදිලි කෙටිමං භාවිතා කළ හැක. මෙම වෙනසට අනුගත වීමට සමහර බ්‍රේල් සංදර්ශක කෙටිමං වෙනස් කරන ලදී. ඔබට <xliff:g id="braille_display_settings_path">%2$s</xliff:g> හි සියලුම බ්‍රේල් සංදර්ශක කෙටිමං ලැයිස්තුවක් දැකිය හැක.</string>
+  <string name="keyboard_shortcuts_link">Karsa සැකසීම් &gt; යතුරු පුවරු කෙටිමං</string>
+  <string name="keyboard_shortcuts_link_tts">Karsa සැකසීම්, ඉන්පසු යතුරු පුවරු කෙටිමං</string>
   <string name="braille_display_settings_link">බ්‍රේල් සංදර්ශක සැකසීම්</string>
   <string name="keyboard_smart_browse_mode_title">යතුරු පුවරුව: ස්මාර්ට් බ්‍රවුස් මාදිලිය</string>
-  <string name="keyboard_smart_browse_mode_text">SandFly ස්මාර්ට් බ්‍රවුස් මාදිලිය ඔබ වෙබය බ්‍රවුස් කරන විට භෞතික යතුරු පුවරුවක් සමග ටයිප් කිරීමට ඔබට උදවු කිරීමට සංස්කරණ ක්ෂේත්‍රයක බ්‍රවුස් මාදිලිය ක්‍රියා විරහිත කරයි. එවිට ඔබ වෙබයේ සංස්කරණය නොවන ක්ෂේත්‍රයකට පැනීමෙන් පසු එය නැවත ක්‍රියාත්මක වන අතර එමඟින් ඔබට කාර්යක්ෂමව බ්‍රවුස් කිරීම දිගටම කරගෙන යාමට හැකි වේ. ඔබට <xliff:g id="settings_path">%1$s</xliff:g> තුළ \"ස්මාර්ට් බ්‍රවුස් මාදිලිය\" ක්‍රියාත්මක හෝ ක්‍රියා විරහිත කළ හැක.</string>
+  <string name="keyboard_smart_browse_mode_text">Karsa ස්මාර්ට් බ්‍රවුස් මාදිලිය ඔබ වෙබය බ්‍රවුස් කරන විට භෞතික යතුරු පුවරුවක් සමග ටයිප් කිරීමට ඔබට උදවු කිරීමට සංස්කරණ ක්ෂේත්‍රයක බ්‍රවුස් මාදිලිය ක්‍රියා විරහිත කරයි. එවිට ඔබ වෙබයේ සංස්කරණය නොවන ක්ෂේත්‍රයකට පැනීමෙන් පසු එය නැවත ක්‍රියාත්මක වන අතර එමඟින් ඔබට කාර්යක්ෂමව බ්‍රවුස් කිරීම දිගටම කරගෙන යාමට හැකි වේ. ඔබට <xliff:g id="settings_path">%1$s</xliff:g> තුළ \"ස්මාර්ට් බ්‍රවුස් මාදිලිය\" ක්‍රියාත්මක හෝ ක්‍රියා විරහිත කළ හැක.</string>
   <string name="keyboard_tutorial_title">යතුරු පුවරු නිබන්ධනය</string>
-  <string name="keyboard_tutorial_text">භෞතික යතුරුපුවරුවක් භාවිතා කරන විට වැඩි දියුණු කළ යතුරු සිතියම සඳහා යතුරුපුවරු කෙටිමං සහ විධාන ඉගෙන ගැනීමට ඔබට උදවු කිරීමට සැලසුම් කර ඇති යතුරුපුවරු නිබන්ධනයක් SandFly හි දැන් ඇතුළත් වේ. නිබන්ධනයට ප්‍රවේශ වීමට, සංචාලනය කරන්න: <xliff:g id="settings_path">%1$s</xliff:g>.</string>
+  <string name="keyboard_tutorial_text">භෞතික යතුරුපුවරුවක් භාවිතා කරන විට වැඩි දියුණු කළ යතුරු සිතියම සඳහා යතුරුපුවරු කෙටිමං සහ විධාන ඉගෙන ගැනීමට ඔබට උදවු කිරීමට සැලසුම් කර ඇති යතුරුපුවරු නිබන්ධනයක් Karsa හි දැන් ඇතුළත් වේ. නිබන්ධනයට ප්‍රවේශ වීමට, සංචාලනය කරන්න: <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">නිබන්ධනය</string>
-  <string name="welcome_to_talkback_title">SandFly වෙත සාදරයෙන් පිළිගනිමු</string>
-  <string name="talkback_is_on">SandFly ක්‍රියාත්මකයි</string>
-  <string name="talkback_turn_off_description">SandFly ඔබේ තිරයේ අන්තර්ගතය ශබ්ද නඟා කියවන අතර ඔබේ උපාංගයෙහි සංචාලනය ක්‍රියා කරන ආකාරය වෙනස් කරයි. එය ක්‍රියාවිරහිත කිරීම සඳහා, “SandFly ක්‍රියාවිරහිත කරන්න” 2 වරක් තට්ටු කරන්න.</string>
-  <string name="turn_off_talkback">SandFly ක්‍රියාවිරහිත කරන්න</string>
+  <string name="welcome_to_talkback_title">Karsa වෙත සාදරයෙන් පිළිගනිමු</string>
+  <string name="talkback_is_on">Karsa ක්‍රියාත්මකයි</string>
+  <string name="talkback_turn_off_description">Karsa ඔබේ තිරයේ අන්තර්ගතය ශබ්ද නඟා කියවන අතර ඔබේ උපාංගයෙහි සංචාලනය ක්‍රියා කරන ආකාරය වෙනස් කරයි. එය ක්‍රියාවිරහිත කිරීම සඳහා, “Karsa ක්‍රියාවිරහිත කරන්න” 2 වරක් තට්ටු කරන්න.</string>
+  <string name="turn_off_talkback">Karsa ක්‍රියාවිරහිත කරන්න</string>
   <string name="tap_again_to_turn_off">ක්‍රියා විරහිත කිරීමට නැවත තට්ටු කරන්න</string>
-  <string name="talkback_turn_off_description_pointer_and_touch">SandFly ඔබේ තිරයේ අන්තර්ගතය ශබ්ද නඟා කියවන අතර ඔබේ උපාංගයෙහි සංචාලනය ක්‍රියා කරන ආකාරය වෙනස් කරයි. එය ක්‍රියාවිරහිත කිරීමට, \"SandFly ක්‍රියාවිරහිත කරන්න\" තෝරන්න හෝ එය 2 වරක් තට්ටු කරන්න.</string>
-  <string name="welcome_to_talkback_text">SandFly ඔබට තිරය දෙස බැලීමෙන් තොරව ඔබේ උපාංගය භාවිත කිරීමට හැකි වන ලෙස කථන ප්‍රතිපෝෂණය ලබා දෙයි. SandFly තිරය බැලීමට දුෂ්කර පුද්ගලයන් සඳහා ප්‍රයෝජනවත් විය හැක. \n\nඔබට ඉක්මනින් ඔබේ හඬ පරිමා යතුරු භාවිතයෙන් SandFly ක්‍රියාත්මක හෝ ක්‍රියා විරහිත කිරීමට අවශ්‍ය නම්, ඔබට SandFly සැකසීම් &gt; SandFly කෙටිමඟ තුළ කෙටිමඟක් පිහිටුවිය හැක.\n\nSandFly ක්‍රියාත්මක විට, තිරයෙහි නාභිගත කළ අයිතමය ශබ්ද නගා කථනය කරයි.\n\nදකුණට ස්වයිප් කිරීම මීළඟ අයිතමයට ද, වමට ස්වයිප් කිරීම පෙර අයිතමයට ද ගමන් කරනු ඇත.\n\nමීළඟ බොත්තම සොයා ගැනීමට දැන් දකුණට ස්වයිප් කරන්න.</string>
-  <string name="welcome_to_talkback_text_tts">SandFly ඔබට තිරය දෙස බැලීමෙන් තොරව ඔබේ උපාංගය භාවිත කිරීමට හැකි වන ලෙස කථන ප්‍රතිපෝෂණය ලබා දෙයි. SandFly තිරය බැලීමට දුෂ්කර පුද්ගලයන් සඳහා ප්‍රයෝජනවත් විය හැක. \n\nඔබට ඉක්මනින් ඔබේ හඬ පරිමා යතුරු භාවිතයෙන් SandFly ක්‍රියාත්මක හෝ ක්‍රියා විරහිත කිරීමට අවශ්‍ය නම්, ඔබට SandFly සැකසීම් ඉන්පසු SandFly කෙටිමඟ තුළ කෙටිමඟක් පිහිටුවිය හැක.\n\nSandFly ක්‍රියාත්මක විට, තිරයෙහි නාභිගත කළ අයිතමය ශබ්ද නගා කථනය කරයි.\n\nදකුණට ස්වයිප් කිරීම මීළඟ අයිතමයට ද, වමට ස්වයිප් කිරීම පෙර අයිතමයට ද ගමන් කරනු ඇත.\n\nමීළඟ බොත්තම සොයා ගැනීමට දැන් දකුණට ස්වයිප් කරන්න.</string>
+  <string name="talkback_turn_off_description_pointer_and_touch">Karsa ඔබේ තිරයේ අන්තර්ගතය ශබ්ද නඟා කියවන අතර ඔබේ උපාංගයෙහි සංචාලනය ක්‍රියා කරන ආකාරය වෙනස් කරයි. එය ක්‍රියාවිරහිත කිරීමට, \"Karsa ක්‍රියාවිරහිත කරන්න\" තෝරන්න හෝ එය 2 වරක් තට්ටු කරන්න.</string>
+  <string name="welcome_to_talkback_text">Karsa ඔබට තිරය දෙස බැලීමෙන් තොරව ඔබේ උපාංගය භාවිත කිරීමට හැකි වන ලෙස කථන ප්‍රතිපෝෂණය ලබා දෙයි. Karsa තිරය බැලීමට දුෂ්කර පුද්ගලයන් සඳහා ප්‍රයෝජනවත් විය හැක. \n\nඔබට ඉක්මනින් ඔබේ හඬ පරිමා යතුරු භාවිතයෙන් Karsa ක්‍රියාත්මක හෝ ක්‍රියා විරහිත කිරීමට අවශ්‍ය නම්, ඔබට Karsa සැකසීම් &gt; Karsa කෙටිමඟ තුළ කෙටිමඟක් පිහිටුවිය හැක.\n\nKarsa ක්‍රියාත්මක විට, තිරයෙහි නාභිගත කළ අයිතමය ශබ්ද නගා කථනය කරයි.\n\nදකුණට ස්වයිප් කිරීම මීළඟ අයිතමයට ද, වමට ස්වයිප් කිරීම පෙර අයිතමයට ද ගමන් කරනු ඇත.\n\nමීළඟ බොත්තම සොයා ගැනීමට දැන් දකුණට ස්වයිප් කරන්න.</string>
+  <string name="welcome_to_talkback_text_tts">Karsa ඔබට තිරය දෙස බැලීමෙන් තොරව ඔබේ උපාංගය භාවිත කිරීමට හැකි වන ලෙස කථන ප්‍රතිපෝෂණය ලබා දෙයි. Karsa තිරය බැලීමට දුෂ්කර පුද්ගලයන් සඳහා ප්‍රයෝජනවත් විය හැක. \n\nඔබට ඉක්මනින් ඔබේ හඬ පරිමා යතුරු භාවිතයෙන් Karsa ක්‍රියාත්මක හෝ ක්‍රියා විරහිත කිරීමට අවශ්‍ය නම්, ඔබට Karsa සැකසීම් ඉන්පසු Karsa කෙටිමඟ තුළ කෙටිමඟක් පිහිටුවිය හැක.\n\nKarsa ක්‍රියාත්මක විට, තිරයෙහි නාභිගත කළ අයිතමය ශබ්ද නගා කථනය කරයි.\n\nදකුණට ස්වයිප් කිරීම මීළඟ අයිතමයට ද, වමට ස්වයිප් කිරීම පෙර අයිතමයට ද ගමන් කරනු ඇත.\n\nමීළඟ බොත්තම සොයා ගැනීමට දැන් දකුණට ස්වයිප් කරන්න.</string>
   <string name="welcome_to_talkback_page_idle_announcement">මීළඟ බොත්තම සොයා ගැනීමට දැන් දකුණට ස්වයිප් කරන්න</string>
   <string name="explore_by_touch_title">ගවේෂණය කිරීමට ඔබේ ඇඟිල්ල අදින්න</string>
   <string name="explore_by_touch_text">ඔබේ ඇඟිල්ල තිරය හරහා ඇදගෙන යාමෙන් ඔබට අයිතමයක් කෙරෙහි අවධානය යොමු කළ හැක.\n\nඔබ මීළඟ බොත්තම සොයා ගන්නා තෙක් තිරය ස්පර්ශ කර පහළ වම් කෙළවරට ඇදගෙන යාමෙන් මෙය දැන් උත්සාහ කරන්න.</string>
@@ -936,7 +936,7 @@
   <string name="scrolling_item_text">ඇඟිලි 2කින් ඉහළට හෝ පහළට ස්වයිප් කිරීමෙන් අනුචලනය කිරීමට උත්සාහ කරන්න</string>
   <string name="scrolling_text_completed">අනර්ඝ වැඩක්! ඔබ තිරයෙහි පහළට අනුචලනය කර ඇත.\n\nමීළඟ බොත්තම සොයා ගැනීමට දකුණට ස්වයිප් කරන්න.</string>
   <string name="system_gestures_title">පද්ධති ඉංගිත වෙත 1 ඇඟිල්ලක් එක් කරන්න</string>
-  <string name="system_gestures_text">මෙයින් අදහස් කරන්නේ SandFly භාවිතා කරන විට, ඔබට 1ක් වෙනුවට පහළ සිට ඇඟිලි 2කින් ඉහළට ස්වයිප් කිරීමෙන් මුල් තිරයට යා හැකි බවයි.\n\nදැන් මෙම ඉංගිත උත්සාහ කිරීමෙන් නිබන්ධනය වැසෙනු ඇත. ඔබ නිබන්ධනය අවසන් කරන තෙක් සිටීමට ඔබට අවශ්‍ය විය හැක.</string>
+  <string name="system_gestures_text">මෙයින් අදහස් කරන්නේ Karsa භාවිතා කරන විට, ඔබට 1ක් වෙනුවට පහළ සිට ඇඟිලි 2කින් ඉහළට ස්වයිප් කිරීමෙන් මුල් තිරයට යා හැකි බවයි.\n\nදැන් මෙම ඉංගිත උත්සාහ කිරීමෙන් නිබන්ධනය වැසෙනු ඇත. ඔබ නිබන්ධනය අවසන් කරන තෙක් සිටීමට ඔබට අවශ්‍ය විය හැක.</string>
   <string name="system_gestures_home_text">ඔබේ මුල් තිරයට යාමට, ඇඟිලි 2කින් ඔබේ තිරයේ පහළ සිට ඉහළට ස්වයිප් කරන්න.</string>
   <string name="system_gestures_overview_screen_text">ඔබගේ මෑත යෙදුම් වෙත යාමට, ඇඟිලි 2කින් ඔබගේ තිරයේ පහළ සිට ඉහළට ස්වයිප් කර අල්ලාගෙන සිටින්න. අනතුරුව මුදා හරින්න. මෙය ඔබව දළ විශ්ලේෂණ තිරයට ගෙන යයි.</string>
   <string name="system_gestures_back_text">ආපසු යාමට, වම් හෝ දකුණු දාරයෙන් ආරම්භ කර ඇඟිලි 2කින් ඔබගේ තිරයේ මැදට ස්වයිප් කරන්න.</string>
@@ -944,18 +944,18 @@
   <string name="system_gestures_open_notifications_text_for_3_button_navigation">දැනුම්දීම් විවෘත කිරීම සඳහා, ඇඟිලි 2කින් තිරයේ ඉහළ සිට පහළට ස්වයිප් කරන්න. එවිට ඔබට ඇඟිලි 2කින් ආපසු ඉහළට ස්වයිප් කිරීමෙන් දැනුම්දීම් වැසිය හැකිය.\n\nදැන් එය උත්සාහ කරන්න.</string>
   <string name="system_gestures_accessibility_shortcut_text">ඔබගේ ප්‍රවේශ්‍යතා කෙටිමඟ විවෘත කිරීමට, ඇඟිලි 3කින් තිරයේ පහළ සිට ඉහළට ස්වයිප් කරන්න.</string>
   <string name="adjusting_volume_title">හඬ පරිමාව ගැළපුම් කරන්න</string>
-  <string name="adjusting_volume_head">SandFly කථාව සඳහා වන හඬ පරිමාව ප්‍රවේශ්‍යතා හඬ පරිමාව ලෙස හැඳින්වේ. එය මාධ්‍ය හඬ පරිමාවෙන් වෙන වෙනම සීරුමාරු කර ඇත.\n\nප්‍රවේශ්‍යතා හඬ පරිමාව ගැළපුම් කිරීම සඳහා:</string>
+  <string name="adjusting_volume_head">Karsa කථාව සඳහා වන හඬ පරිමාව ප්‍රවේශ්‍යතා හඬ පරිමාව ලෙස හැඳින්වේ. එය මාධ්‍ය හඬ පරිමාවෙන් වෙන වෙනම සීරුමාරු කර ඇත.\n\nප්‍රවේශ්‍යතා හඬ පරිමාව ගැළපුම් කිරීම සඳහා:</string>
   <string name="adjusting_volume_first_instruction">තිරය මත 1 ඇඟිල්ලක් ඔබාගෙන සිටින්න</string>
   <string name="adjusting_volume_second_instruction">ඔබාගෙන සිටින අතරේ, ඔබේ උපාංගයෙහි පැත්තේ ඇති හඬ පරිමාව අඩු හෝ හඬ පරිමාව වැඩි යතුර ඔබන්න</string>
   <string name="adjusting_volume_tail">තත්පර කිහිපයකට පසු ඔබට නව ප්‍රවේශ්‍යතා හඬ පරිමාව ඇසෙනු ඇත.\n\nදැන් ප්‍රවේශ්‍යතා හඬ පරිමාව ගැළපුම් කිරීමට උත්සාහ කරන්න.</string>
   <string name="menus_title">මෙනු සහ පාලන භාවිතා කරන්න</string>
-  <string name="menus_talkback_menu_text">SandFly මෙනුවේ ඔබට නිතරම අවශ්‍ය විය හැකි සැකසීම් සහ පාලනයන් ඇතුළත් වේ.\n\nඇඟිලි 3කින් තිරය තට්ටු කිරීමෙන් දැන් SandFly මෙනුව විවෘත කරන්න.</string>
-  <string name="menus_talkback_menu_text_pre_r">SandFly මෙනුවේ ඔබට නිතරම අවශ්‍ය විය හැකි සැකසීම් සහ පාලනයන් ඇතුළත් වේ.\n\nපහළට අනතුරුව දකුණට ස්වයිප් කිරීමෙන් දැන් SandFly මෙනුව විවෘත කරන්න.</string>
-  <string name="menus_selector_text">මෙම කෙටි මං ඔබගේ සංචාලනය අනුලකුණුවලින් වචනවලට මාරු කිරීම හෝ SandFly හි කථන වේගය වෙනස් කිරීම වැනි සැකසීම් ඉක්මනින් වෙනස් කිරීමට ඔබට උපකාරී වේ.\n\nඔබේ කියවීම් පාලන ඉක්මනින් වෙනස් කිරීමට, ඇඟිලි 3කින් වමට ස්වයිප් කරන්න හෝ ඇඟිලි 3කින් දකුණට ස්වයිප් කරන්න.\n\nඔබට SandFly මෙනුව සහ ඔබේ කියවීම් පාලන පසුව SandFly සැකසීම් තුළ අභිරුචිකරණය කළ හැකිය.</string>
-  <string name="menus_selector_text_pre_r">මෙම කෙටි මං ඔබගේ සංචාලනය අනුලකුණුවලින් වචනවලට මාරු කිරීම හෝ SandFly හි කථන වේගය වෙනස් කිරීම වැනි සැකසීම් ඉක්මනින් වෙනස් කිරීමට ඔබට උපකාරී වේ.\n\nඔබේ කියවීම් පාලන ඉක්මනින් වෙනස් කිරීමට, පහළට සහ අනතුරුව ආපසු ඉහළට ස්වයිප් කරන්න.\n\nඔබට SandFly මෙනුව සහ ඔබේ කියවීම් පාලන පසුව SandFly සැකසීම් තුළ අභිරුචිකරණය කළ හැකිය.</string>
+  <string name="menus_talkback_menu_text">Karsa මෙනුවේ ඔබට නිතරම අවශ්‍ය විය හැකි සැකසීම් සහ පාලනයන් ඇතුළත් වේ.\n\nඇඟිලි 3කින් තිරය තට්ටු කිරීමෙන් දැන් Karsa මෙනුව විවෘත කරන්න.</string>
+  <string name="menus_talkback_menu_text_pre_r">Karsa මෙනුවේ ඔබට නිතරම අවශ්‍ය විය හැකි සැකසීම් සහ පාලනයන් ඇතුළත් වේ.\n\nපහළට අනතුරුව දකුණට ස්වයිප් කිරීමෙන් දැන් Karsa මෙනුව විවෘත කරන්න.</string>
+  <string name="menus_selector_text">මෙම කෙටි මං ඔබගේ සංචාලනය අනුලකුණුවලින් වචනවලට මාරු කිරීම හෝ Karsa හි කථන වේගය වෙනස් කිරීම වැනි සැකසීම් ඉක්මනින් වෙනස් කිරීමට ඔබට උපකාරී වේ.\n\nඔබේ කියවීම් පාලන ඉක්මනින් වෙනස් කිරීමට, ඇඟිලි 3කින් වමට ස්වයිප් කරන්න හෝ ඇඟිලි 3කින් දකුණට ස්වයිප් කරන්න.\n\nඔබට Karsa මෙනුව සහ ඔබේ කියවීම් පාලන පසුව Karsa සැකසීම් තුළ අභිරුචිකරණය කළ හැකිය.</string>
+  <string name="menus_selector_text_pre_r">මෙම කෙටි මං ඔබගේ සංචාලනය අනුලකුණුවලින් වචනවලට මාරු කිරීම හෝ Karsa හි කථන වේගය වෙනස් කිරීම වැනි සැකසීම් ඉක්මනින් වෙනස් කිරීමට ඔබට උපකාරී වේ.\n\nඔබේ කියවීම් පාලන ඉක්මනින් වෙනස් කිරීමට, පහළට සහ අනතුරුව ආපසු ඉහළට ස්වයිප් කරන්න.\n\nඔබට Karsa මෙනුව සහ ඔබේ කියවීම් පාලන පසුව Karsa සැකසීම් තුළ අභිරුචිකරණය කළ හැකිය.</string>
   <string name="all_set_title">සියල්ල සූදානම්!</string>
-  <string name="all_set_text">ඔබ SandFly භාවිත කිරීමට සූදානම්ය.\n\nදැන් වෙනත් මාතෘකා ගැන ඉගෙන ගැනීම දිගටම කර ගෙන යන්න, නැතහොත් ඕනෑම වේලාවක මෙම තොරතුරු SandFly සැකසීම් තුළ සමාලෝචනය කරන්න.</string>
-  <string name="talkback_tutorial_text">මාතෘකාවක් තේරීමට දකුණට ස්වයිප් කරන්න. හොඳම අත්දැකීම සඳහා, ආරම්භ කිරීමට පෙර SandFly ක්‍රියාත්මක කරන්න.</string>
+  <string name="all_set_text">ඔබ Karsa භාවිත කිරීමට සූදානම්ය.\n\nදැන් වෙනත් මාතෘකා ගැන ඉගෙන ගැනීම දිගටම කර ගෙන යන්න, නැතහොත් ඕනෑම වේලාවක මෙම තොරතුරු Karsa සැකසීම් තුළ සමාලෝචනය කරන්න.</string>
+  <string name="talkback_tutorial_text">මාතෘකාවක් තේරීමට දකුණට ස්වයිප් කරන්න. හොඳම අත්දැකීම සඳහා, ආරම්භ කිරීමට පෙර Karsa ක්‍රියාත්මක කරන්න.</string>
   <string name="basic_navigation_link_text">මූලික සංචාලනය</string>
   <string name="basic_navigation_link_subtext">අයිතම අතර යන්න, අනුචලනය කරන්න, මෙනු භාවිත කරන්න සහ තවත් දේවල්</string>
   <string name="text_editing_link_text">පෙළ සංස්කරණය</string>
@@ -965,14 +965,14 @@
   <string name="image_description_link_text">රූප විස්තර</string>
   <string name="image_description_link_subtext">රූපවල විස්තර ලබා ගැනීමට උත්සාහ කරන්න</string>
   <string name="voice_commands_link_text">හඬ විධාන</string>
-  <string name="voice_commands_link_subtext">ඔබගේ කටහඬ සමග SandFly පාලනය කරන්න</string>
+  <string name="voice_commands_link_subtext">ඔබගේ කටහඬ සමග Karsa පාලනය කරන්න</string>
   <string name="screen_search_link_text">තිරය ​​මත සොයා ගන්න</string>
   <string name="screen_search_link_subtext">තිරය ​​මත විශේෂිත අයිතම සොයන්න</string>
   <string name="additional_tips_link_text">එදිනෙදා කාර්ය</string>
   <string name="additional_tips_link_subtext">ඇමතුම් ගන්නා, පණිවුඩ යවන ආකාර සහ තවත් දේ දැන ගන්න</string>
   <string name="practice_gestures_link_text">ඉංගිත පුහුණු වන්න</string>
   <string name="practice_gestures_link_subtext">ඔවුන් සිදු කරන දේවල් ඉගෙන ගැනීමට විවිධ ඉංගිත උත්සාහ කරන්න</string>
-  <string name="choose_tutorial_title">ඔබ SandFly සමග අන්තර් ක්‍රියා කිරීමට කැමති ආකාරය තෝරන්න</string>
+  <string name="choose_tutorial_title">ඔබ Karsa සමග අන්තර් ක්‍රියා කිරීමට කැමති ආකාරය තෝරන්න</string>
   <string name="touch_tutorial_button">ස්පර්ශ නිබන්ධනය</string>
   <string name="keyboard_tutorial_button">යතුරු පුවරු නිබන්ධනය</string>
   <string name="using_text_boxes_title">පෙළ කොටු භාවිත කිරීම</string>
@@ -982,23 +982,23 @@
   <string name="typing_text_title">පෙළ ටයිප් කිරීම</string>
   <string name="basic_typing_text_text">ඔබ පෙළ කොටුවක සිටින විට, ඔබේ තිරයේ පහළින් යතුරු පුවරුවක් විවෘත වේ.</string>
   <string name="typing_text_text">යතුරු පුවරුව හරහා ඔබගේ ඇඟිල්ල ගෙන යන්න ඔබට ටයිප් කිරීමට අවශ්‍ය අකුර ඇසෙන විට ඔබගේ ඇඟිල්ල ඔසවන්න.\n\nපහත පෙළ කොටුව සක්‍රිය කිරීමට උත්සාහ කර ඔබගේ නම ටයිප් කරන්න.</string>
-  <string name="typing_text_with_braille_keyboard_text">ඔබට බ්‍රේල් යතුරු පුවරුව සමඟද ටයිප් කළ හැකිය. SandFly සැකසීම් තුළ එය සොයා ගන්න</string>
+  <string name="typing_text_with_braille_keyboard_text">ඔබට බ්‍රේල් යතුරු පුවරුව සමඟද ටයිප් කළ හැකිය. Karsa සැකසීම් තුළ එය සොයා ගන්න</string>
   <string name="other_ways_to_type_title">ටයිප් කිරීමට වෙනත් ක්‍රම</string>
-  <string name="other_ways_to_type_text">SandFly ටයිප් කිරීමට වෙනත් ක්‍රම තිබේ. උදාහරණයක් ලෙස, ඔබට අකුරක් ඇතුළත් කිරීමට දෙවරක් තට්ටු කළ හැක.</string>
-  <string name="basic_other_ways_to_type_text">SandFly තුළ ටයිප් කිරීමට වෙනත් ක්‍රම ද ඇත. උදාහරණයක් ලෙස, අකුරක් ඇතුළු කිරීමට ඔබට දෙවරක් තට්ටු කළ හැක. ඔබට මෙය පසුව SandFly සැකසීම් &gt; තිරය-මත යතුරු පුවරුව &gt; ටයිප් කිරීමේ ක්‍රමය තුළ වෙනස් කළ හැක.</string>
-  <string name="basic_other_ways_to_type_text_tts">SandFly තුළ ටයිප් කිරීමට වෙනත් ක්‍රම ද ඇත. උදාහරණයක් ලෙස, අකුරක් ඇතුළු කිරීමට ඔබට දෙවරක් තට්ටු කළ හැක. ඔබට මෙය පසුව SandFly සැකසීම්, ඉන්පසු තිරය-මත යතුරු පුවරුව, ඉන්පසු ටයිප් කිරීමේ ක්‍රමය තුළ වෙනස් කළ හැක.</string>
+  <string name="other_ways_to_type_text">Karsa ටයිප් කිරීමට වෙනත් ක්‍රම තිබේ. උදාහරණයක් ලෙස, ඔබට අකුරක් ඇතුළත් කිරීමට දෙවරක් තට්ටු කළ හැක.</string>
+  <string name="basic_other_ways_to_type_text">Karsa තුළ ටයිප් කිරීමට වෙනත් ක්‍රම ද ඇත. උදාහරණයක් ලෙස, අකුරක් ඇතුළු කිරීමට ඔබට දෙවරක් තට්ටු කළ හැක. ඔබට මෙය පසුව Karsa සැකසීම් &gt; තිරය-මත යතුරු පුවරුව &gt; ටයිප් කිරීමේ ක්‍රමය තුළ වෙනස් කළ හැක.</string>
+  <string name="basic_other_ways_to_type_text_tts">Karsa තුළ ටයිප් කිරීමට වෙනත් ක්‍රම ද ඇත. උදාහරණයක් ලෙස, අකුරක් ඇතුළු කිරීමට ඔබට දෙවරක් තට්ටු කළ හැක. ඔබට මෙය පසුව Karsa සැකසීම්, ඉන්පසු තිරය-මත යතුරු පුවරුව, ඉන්පසු ටයිප් කිරීමේ ක්‍රමය තුළ වෙනස් කළ හැක.</string>
   <string name="change_typing_preference_text">ටයිප් කිරීමේ මනාපය වෙනස් කරන්න</string>
   <string name="moving_cursor_title">කර්සරය ගෙන යාම</string>
   <string name="moving_cursor_text">ඔබ පෙළ කොටුවක් සක්‍රිය කර ඇති විට, ඔබට ඉහළට හෝ පහළට ස්වයිප් කිරීමෙන් අකුරු අතර කර්සරය ගෙන යා හැකිය.\n\nපහත පෙළ කොටුව තුළ එය උත්සාහ කරන්න.</string>
-  <string name="edit_box_text">SandFly වෙත සාදරයෙන් පිළිගනිමු</string>
+  <string name="edit_box_text">Karsa වෙත සාදරයෙන් පිළිගනිමු</string>
   <string name="selecting_text_title">පෙළ තේරීම</string>
   <string name="selecting_text_text">පෙළ කොටුවක, ඔබට තෝරා ගැනීමට අවශ්‍ය පෙළෙහි ආරම්භයට කර්සරය ගෙන යන්න.\n\nතේරීම් ප්‍රකාරය ආරම්භ කිරීම සඳහා ඇඟිලි 2කින් දෙවරක් තට්ටු කර අල්ලාගෙන සිටින්න. ඉන්පසු කර්සරය පෙළෙහි අවසානයට ගෙන යන්න. තේරීම් ප්‍රකාරය අවසන් කිරීම සඳහා නැවත වරක් ඇඟිලි 2කින් තට්ටු කර අල්ලාගෙන සිටින්න.\n\nපහත පෙළ කොටුව තුළ \"සාදරයෙන් පිළිගනිමු\" යන වචනය තෝරා ගැනීමට උත්සාහ කරන්න.</string>
-  <string name="selecting_text_text_pre_r">පෙළ කොටුවක, කර්සරය ඔබට තේරීමට අවශ්‍ය පෙළෙහි ආරම්භයට ගෙන යන්න.\n\nSandFly මෙනුව විවෘත කිරීමට පහළට අනතුරුව දකුණට ස්වයිප් කරන්න. ක්‍රියා දෙවරක් තට්ටු කර අනතුරුව තේරීම් ප්‍රකාරය ආරම්භ කරන්න. කර්සරය පෙළෙහි අවසානයට ගෙන යන්න.\n\nSandFly මෙනුව නැවත විවෘත කරන්න, ඉන්පසු තේරීම් ප්‍රකාරය අවසන් කිරීමට ක්‍රියා දෙවරක් තට්ටු කරන්න.\n\nපහත පෙළ කොටුව තුළ \"සාදරයෙන් පිළිගනිමු\" යන වචනය තෝරා ගැනීමට උත්සාහ කරන්න.</string>
+  <string name="selecting_text_text_pre_r">පෙළ කොටුවක, කර්සරය ඔබට තේරීමට අවශ්‍ය පෙළෙහි ආරම්භයට ගෙන යන්න.\n\nKarsa මෙනුව විවෘත කිරීමට පහළට අනතුරුව දකුණට ස්වයිප් කරන්න. ක්‍රියා දෙවරක් තට්ටු කර අනතුරුව තේරීම් ප්‍රකාරය ආරම්භ කරන්න. කර්සරය පෙළෙහි අවසානයට ගෙන යන්න.\n\nKarsa මෙනුව නැවත විවෘත කරන්න, ඉන්පසු තේරීම් ප්‍රකාරය අවසන් කිරීමට ක්‍රියා දෙවරක් තට්ටු කරන්න.\n\nපහත පෙළ කොටුව තුළ \"සාදරයෙන් පිළිගනිමු\" යන වචනය තෝරා ගැනීමට උත්සාහ කරන්න.</string>
   <string name="copy_cut_paste_title">පිටපත් කරන්න, කපන්න සහ අලවන්න</string>
   <string name="copy_text">පෙළ තේරීමෙන් පසු, ඇඟිලි 3කින් දෙවරක් තට්ටු කිරීමෙන් එය පිටපත් කරන්න.\n\nපහත පෙළ කොටුවේ වචනයක් පිටපත් කිරීමට උත්සාහ කරන්න.</string>
   <string name="cut_paste_text">පෙළ කැපීමට, ඇඟිලි 3කින් දෙවරක් තට්ටු කර අල්ලාගෙන සිටින්න.\n\nපෙළ ඇලවීම සඳහා, ඇඟිලි 3කින් තුන් වරක් තට්ටු කරන්න.\n\nපහත පෙළ කොටුව තුළ වචනයක් ඇලවීමට උත්සාහ කරන්න.</string>
-  <string name="copy_text_pre_r">පෙළ තේරීමෙන් පසු, ඔබට එය SandFly මෙනුවේ පිටපත් කළ හැකිය. SandFly මෙනුව විවෘත කිරීමට පහළට අනතුරුව දකුණට ස්වයිප් කරන්න. ක්‍රියා දෙවරක් තට්ටු කර අනතුරුව පිටපත් කරන්න.\n\nපහත පෙළ කොටුවේ වචනයක් පිටපත් කිරීමට උත්සාහ කරන්න.</string>
-  <string name="cut_paste_text_pre_r">පෙළ කැපීමට හෝ ඇලවීමට, SandFly මෙනුව විවෘත කර ක්‍රියා දෙවරක් තට්ටු කරන්න.\n\nපහත පෙළ කොටුව තුළ වචනයක් ඇලවීමට උත්සාහ කරන්න.</string>
+  <string name="copy_text_pre_r">පෙළ තේරීමෙන් පසු, ඔබට එය Karsa මෙනුවේ පිටපත් කළ හැකිය. Karsa මෙනුව විවෘත කිරීමට පහළට අනතුරුව දකුණට ස්වයිප් කරන්න. ක්‍රියා දෙවරක් තට්ටු කර අනතුරුව පිටපත් කරන්න.\n\nපහත පෙළ කොටුවේ වචනයක් පිටපත් කිරීමට උත්සාහ කරන්න.</string>
+  <string name="cut_paste_text_pre_r">පෙළ කැපීමට හෝ ඇලවීමට, Karsa මෙනුව විවෘත කර ක්‍රියා දෙවරක් තට්ටු කරන්න.\n\nපහත පෙළ කොටුව තුළ වචනයක් ඇලවීමට උත්සාහ කරන්න.</string>
   <string name="edit_box_hint_paste_text">මෙහි පෙළ අලවන්න</string>
   <string name="typo_correction_title">සෝදුපත් කියවීම</string>
   <string name="typo_correction_text">පෙළ කොටුවක් තුළ අක්ෂර වින්‍යාසය හෝ ව්‍යාකරණ පරීක්ෂා කිරීමට ඔබට සෝදුපත් කියවීම භාවිතා කළ හැක.\n\nඑය උත්සාහ කිරීමට, අක්ෂර වින්‍යාස දෝෂ සහිත පහත පෙළ කොටුව වෙත අවධානය යොමු කරන්න. ඉන්පසුව, ඔබ \"සෝදුපත් බැලීම\" සොයා ගන්නා තෙක් ඇඟිලි 3කින් දකුණට ස්වයිප් කරන්න.</string>
@@ -1041,9 +1041,9 @@
   <string name="container_item_subtext_pre_r">මීළඟ බහාලුම වෙත යාමට, පහළට ස්වයිප් කරන්න</string>
   <string name="container_item_exit_subtext_pre_r">මෙම බහාලුමෙන් පිටවීමට, පහළට ස්වයිප් කරන්න</string>
   <string name="voice_commands_title">හඬ විධාන</string>
-  <string name="voice_commands_text">SandFly ඉක්මනින් පාලනය කිරීමට ඔබට ඔබගේ කටහඬ භාවිත කළ හැකිය.\n\nඋදාහරණයක් ලෙස, සංචාලනය වෙනස් කිරීමට, ඊළඟ ශීර්ෂයට පැනීමට, පෙළ පිටපත් කිරීමට සහ තවත් දේ සඳහා විධානයක් කියන්න.\n\nදැන් එය උත්සාහ කිරීමට, දකුණට අනතුරුව ඉහළට ස්වයිප් කරන්න.</string>
+  <string name="voice_commands_text">Karsa ඉක්මනින් පාලනය කිරීමට ඔබට ඔබගේ කටහඬ භාවිත කළ හැකිය.\n\nඋදාහරණයක් ලෙස, සංචාලනය වෙනස් කිරීමට, ඊළඟ ශීර්ෂයට පැනීමට, පෙළ පිටපත් කිරීමට සහ තවත් දේ සඳහා විධානයක් කියන්න.\n\nදැන් එය උත්සාහ කිරීමට, දකුණට අනතුරුව ඉහළට ස්වයිප් කරන්න.</string>
   <string name="using_screen_search_title">තිර සෙවීම භාවිතා කිරීම</string>
-  <string name="using_screen_search_text">තිරය මත සෙවීම් විශේෂාංගය ඔබට තිරය මත නිශ්චිත අන්තර්ගතයන් සෙවීමට ඉඩ දෙයි.\n\nඑය උත්සාහ කිරීමට, ඇඟිලි 3කින් තට්ටු කිරීමෙන් SandFly මෙනුව විවෘත කර, මෙනුවේ “තිර සෙවීම” සොයා ගන්න. තිරය ​​මත එම පෙළ සහිත අයිතම සොයා ගැනීමට, “මීළඟ” වැනි මූලික පදයක් ටයිප් කරන්න.\n\nමීළඟ බොත්තම සොයා ගැනීමට දැන් \"“මීළඟ” සඳහා සෙවීමට උත්සාහ කරන්න.</string>
+  <string name="using_screen_search_text">තිරය මත සෙවීම් විශේෂාංගය ඔබට තිරය මත නිශ්චිත අන්තර්ගතයන් සෙවීමට ඉඩ දෙයි.\n\nඑය උත්සාහ කිරීමට, ඇඟිලි 3කින් තට්ටු කිරීමෙන් Karsa මෙනුව විවෘත කර, මෙනුවේ “තිර සෙවීම” සොයා ගන්න. තිරය ​​මත එම පෙළ සහිත අයිතම සොයා ගැනීමට, “මීළඟ” වැනි මූලික පදයක් ටයිප් කරන්න.\n\nමීළඟ බොත්තම සොයා ගැනීමට දැන් \"“මීළඟ” සඳහා සෙවීමට උත්සාහ කරන්න.</string>
   <string name="screen_search_navigation_title">තිර සෙවීම මගින් සංචාලනය කරන්න</string>
   <string name="screen_search_navigation_text">ඔබ ප්‍රතිඵලයක් තෝරා ගත් පසු ඔබට තිර සෙවීමෙන් විවිධ සෙවීම් ප්‍රතිඵල අතර ඉක්මනින් ගමන් කළ හැක.\n\nමෙය සිදු කිරීම සඳහා, ඇඟිලි 3කින් වමට හෝ දකුණට ස්වයිප් කිරීමෙන් කියවීම් පාලන භාවිත කර, තිර සෙවීම නම් අයිතමය සොයා ගන්න.\n\nඅපි දැන් එය උත්සාහ කරමු. පහත දැක්වෙන්නේ බොත්තම් 3ක ලැයිස්තුවකි, ඒවා සියල්ලේම “ක්‍රියාව” යන පෙළ අඩංගු වේ. තිර සෙවීම භාවිතයෙන් “ක්‍රියාව” සඳහා සොයන්න, ඉන්පසු ඒවා අතර ගමන් කිරීමට තිර සෙවීම මගින් සංචාලනය කරන්න.</string>
   <string name="screen_search_action_button_1_text">ක්‍රියාව 1</string>
@@ -1064,40 +1064,40 @@
   <string name="lookout_text">Lookout ඔබ වටා ඇති වස්තු, රූප සහ පෙළ පිළිබඳ තොරතුරු දැන ගැනීමට ඔබේ කැමරාව භාවිත කරයි.  ඔබට එය සංඥා කියවීමට, තැපෑල අනුපිළිවෙලට සැකසීමට සහ තවත් දේ සඳහා භාවිත කළ හැකිය.</string>
   <string name="lookout_tips">Lookout හට ඔබ උත්සාහ කරන කාර්යය මත පදනම්ව, ප්‍රකාර කිහිපයක් ඇත. උදාහරණයක් ලෙස, පෙළ ඇති පිටුවක් ස්කෑන් කිරීමට, ඔබට ලේඛන ප්‍රකාරය තේරිය හැක.</string>
   <string name="checking_notifications_title">දැනුම්දීම් පරීක්ෂා කෙරේ</string>
-  <string name="checking_notifications_text_head">ඔබට නව දැනුම්දීමක් ලැබෙන විට SandFly නිවේදන කරයි.</string>
+  <string name="checking_notifications_text_head">ඔබට නව දැනුම්දීමක් ලැබෙන විට Karsa නිවේදන කරයි.</string>
   <string name="checking_notifications_step_one">පළමුව, දැනුම්දීමට ප්‍රවේශ වීමට ඇඟිලි 4 ක් සමග ස්වයිප් කරන්න.</string>
   <string name="checking_notifications_step_two">පසුව, දැනුම්දීම ඇතුළත සංචාලන කිරීමට වමට හෝ දකුණට ස්වයිප් කරන්න.</string>
   <string name="checking_notifications_text_tail">ඔබට සැකසීම් &gt; දැනුම්දීම් තුළින් දැනුම්දීම් සක්‍රීය කර ඇති යෙදුම් මොනවාද පරීක්‍ෂා කළ හැක.</string>
   <string name="checking_notifications_text_tail_tts">ඔබට සැකසීම්, පසුව දැනුම්දීම් තුළින් දැනුම්දීම් සක්‍රීය කර ඇති යෙදුම් මොනවාද පරීක්‍ෂා කළ හැක.</string>
   <string name="checking_notifications_tips">ඔබේ දැනුම්දීම් ඉතිහාසය පරීක්ෂා කිරිමට, ඔබේ තිරයේ මුදුනෙන් ඇඟිලි 2කින් පහළට ස්වයිප් කරන්න</string>
   <string name="image_description_playground_title">රූප විස්තර ලබා ගැනීමට උත්සාහ කරන්න</string>
-  <string name="image_description_playground_content_one">ඔබ රූපයක් වෙත අවධානය යොමු කළ විට, SandFly මෙනුව විවෘත කර “රූපය විස්තර කරන්න” තෝරන්න.\n\nපහත එක් ඡායාරූපයක් ඇත. ඒ සඳහා විස්තරයක් ලබා ගැනීමට උත්සාහ කරන්න.</string>
-  <string name="image_description_playground_content_two">ඔබට ඕනෑම වේලාවක SandFly සැකසීම් &gt; රූප සහ තිර විස්තර තුළ රූප විස්තර සැකසීම් වෙනස් කළ හැක.</string>
-  <string name="image_description_playground_content_two_tts">ඔබට ඕනෑම වේලාවක SandFly සැකසීම්, ඉන්පසු රූප සහ තිර විස්තර තුළ රූප විස්තර සැකසීම් වෙනස් කළ හැක.</string>
-  <string name="image_description_sample_image_content_description">සාම්පල රූපය; SandFly මෙනුව විවෘත කිරීමට ඇඟිලි 3කින් තට්ටු කර විස්තරයක් ඇසීමට \"රූපය විස්තර කරන්න\" තෝරන්න.</string>
+  <string name="image_description_playground_content_one">ඔබ රූපයක් වෙත අවධානය යොමු කළ විට, Karsa මෙනුව විවෘත කර “රූපය විස්තර කරන්න” තෝරන්න.\n\nපහත එක් ඡායාරූපයක් ඇත. ඒ සඳහා විස්තරයක් ලබා ගැනීමට උත්සාහ කරන්න.</string>
+  <string name="image_description_playground_content_two">ඔබට ඕනෑම වේලාවක Karsa සැකසීම් &gt; රූප සහ තිර විස්තර තුළ රූප විස්තර සැකසීම් වෙනස් කළ හැක.</string>
+  <string name="image_description_playground_content_two_tts">ඔබට ඕනෑම වේලාවක Karsa සැකසීම්, ඉන්පසු රූප සහ තිර විස්තර තුළ රූප විස්තර සැකසීම් වෙනස් කළ හැක.</string>
+  <string name="image_description_sample_image_content_description">සාම්පල රූපය; Karsa මෙනුව විවෘත කිරීමට ඇඟිලි 3කින් තට්ටු කර විස්තරයක් ඇසීමට \"රූපය විස්තර කරන්න\" තෝරන්න.</string>
   <string name="practice_gestures_title">ඉංගිත පුහුණු වන්න</string>
   <string name="practice_keyboard_gestures_title">යතුරුපුවරු කෙටිමං පුහුණු වන්න</string>
   <string name="pref_gesture_set_key_title">ඉංගිත කට්ටලය</string>
-  <string name="practice_gestures_text">එම ඉංගිතය කරන්නේ කුමක්දැයි ඇසීමට මෙම තිරයේ ඇති ඕනෑම SandFly ඉංගිතයක් උත්සාහ කරන්න.\n\nඇඟිලි 2කින් තිරය තට්ටු කරන්න. ඇඟිලි 2කින්, 3කින්, හෝ 4කින් එක් වරක්, දෙවරක් හෝ තුන්වරක් තට්ටු කිරීමෙන් පුහුණුවීම් දිගටම කරගෙන යන්න.\n\nඔබට දෙවරක් තට්ටු කර ඇඟිලි 2කින්, 3කින්, හෝ 4කින් අල්ලාගෙන සිටීමටද හැකිය.</string>
-  <string name="practice_gestures_text_pre_r">එම ඉංගිතය කරන්නේ කුමක්දැයි ඇසීමට මෙම තිරයේ ඇති ඕනෑම SandFly ඉංගිතයක් උත්සාහ කරන්න.\n\nස්වයිප් කිරීම් දෙකක් නිවැරදි කෝණයක් සාදන ඕනෑම ඉංගිතයක් උත්සාහ කරන්න. උදාහරණයක් ලෙස, ඔබගේ ඇඟිල්ල එසවීමකින් තොරව පහළට අනතුරුව දකුණට ස්වයිප් කරන්න.</string>
-  <string name="practice_keyboard_gestures_text">එය කරන දේ ඇසීමට භෞතික යතුරුපුවරු යතුරක් හෝ යතුරු සංයෝජනයක් ඔබන්න. පිටවීමට Ctrl + W ඔබන්න, නැතහොත් Escape ඔබන්න.\n\nඔබට මෙහි දී SandFly ඉංගිත පුහුණු වීමට ද හැක.</string>
+  <string name="practice_gestures_text">එම ඉංගිතය කරන්නේ කුමක්දැයි ඇසීමට මෙම තිරයේ ඇති ඕනෑම Karsa ඉංගිතයක් උත්සාහ කරන්න.\n\nඇඟිලි 2කින් තිරය තට්ටු කරන්න. ඇඟිලි 2කින්, 3කින්, හෝ 4කින් එක් වරක්, දෙවරක් හෝ තුන්වරක් තට්ටු කිරීමෙන් පුහුණුවීම් දිගටම කරගෙන යන්න.\n\nඔබට දෙවරක් තට්ටු කර ඇඟිලි 2කින්, 3කින්, හෝ 4කින් අල්ලාගෙන සිටීමටද හැකිය.</string>
+  <string name="practice_gestures_text_pre_r">එම ඉංගිතය කරන්නේ කුමක්දැයි ඇසීමට මෙම තිරයේ ඇති ඕනෑම Karsa ඉංගිතයක් උත්සාහ කරන්න.\n\nස්වයිප් කිරීම් දෙකක් නිවැරදි කෝණයක් සාදන ඕනෑම ඉංගිතයක් උත්සාහ කරන්න. උදාහරණයක් ලෙස, ඔබගේ ඇඟිල්ල එසවීමකින් තොරව පහළට අනතුරුව දකුණට ස්වයිප් කරන්න.</string>
+  <string name="practice_keyboard_gestures_text">එය කරන දේ ඇසීමට භෞතික යතුරුපුවරු යතුරක් හෝ යතුරු සංයෝජනයක් ඔබන්න. පිටවීමට Ctrl + W ඔබන්න, නැතහොත් Escape ඔබන්න.\n\nඔබට මෙහි දී Karsa ඉංගිත පුහුණු වීමට ද හැක.</string>
   <string name="button_1">බොත්තම 1</string>
   <string name="button_2">බොත්තම 2</string>
   <string name="button_3">බොත්තම 3</string>
   <string name="button_4">බොත්තම 4</string>
   <string name="activated_view">%1$s සක්‍රිය කරන ලදි</string>
-  <string name="talkback_inactive_title">SandFly ක්‍රියාවිරහිතයි</string>
-  <string name="talkback_inactive_warning_message">මෙම නිබන්ධනය SandFly ක්‍රියාත්මක වීමත් සමග වඩාත් හොඳින් ක්‍රියා කරයි. ඔබට මෙම වෙනස සැකසීම් තුළ සිදු කළ හැක.\n\nඔබ SandFly ක්‍රියාවිරහිතව දිගටම කරගෙන ගියහොත්, සමහර නිබන්ධන බලාපොරොත්තු වූ පරිදි ක්‍රියා නොකරනු ඇත.</string>
+  <string name="talkback_inactive_title">Karsa ක්‍රියාවිරහිතයි</string>
+  <string name="talkback_inactive_warning_message">මෙම නිබන්ධනය Karsa ක්‍රියාත්මක වීමත් සමග වඩාත් හොඳින් ක්‍රියා කරයි. ඔබට මෙම වෙනස සැකසීම් තුළ සිදු කළ හැක.\n\nඔබ Karsa ක්‍රියාවිරහිතව දිගටම කරගෙන ගියහොත්, සමහර නිබන්ධන බලාපොරොත්තු වූ පරිදි ක්‍රියා නොකරනු ඇත.</string>
   <string name="do_not_show_again_check_box">නැවත මෙය නොපෙන්වන්න</string>
   <string name="talkback_inactive_warning_positive_button">කෙසේ වෙතත් දිගටම කරගෙන යන්න</string>
   <string name="talkback_inactive_go_to_settings_button">සැකසීම් වෙත යන්න</string>
   <string name="talkback_inactive_stay_in_tutorial_button">නිබන්ධනය තුළ සිටින්න</string>
   <string name="talkback_inactive_exit_tutorial_button">නිබන්ධනයෙන් පිටවන්න</string>
   <string name="talkback_inactive_not_now_button">දැන් නොවේ</string>
-  <string name="talkback_inactive_message_practice_gestures">ඉංගිත පුහුණු කිරීමට, පළමුව SandFly ක්‍රියාත්මක කරන්න</string>
-  <string name="talkback_inactive_message_image_description">රූප විස්තර ලබා ගැනීමට උත්සාහ කිරීමට, පළමුව SandFly ක්‍රියාත්මක කරන්න</string>
+  <string name="talkback_inactive_message_practice_gestures">ඉංගිත පුහුණු කිරීමට, පළමුව Karsa ක්‍රියාත්මක කරන්න</string>
+  <string name="talkback_inactive_message_image_description">රූප විස්තර ලබා ගැනීමට උත්සාහ කිරීමට, පළමුව Karsa ක්‍රියාත්මක කරන්න</string>
   <string name="talkback_inactive_close_tutorial_button">නිබන්ධනය වසන්න</string>
-  <string name="wear_training_welcome_paragraph">SandFly සක්‍රීය වූ විට, තිරය මත නාභිගත කළ අයිතමය ශබ්ද නඟා කථා කරනු ලැබේ.\n\nදකුණට ස්වයිප් කිරීමෙන් මීළඟ අයිතමයට යයි. වමට ස්වයිප් කිරීමෙන් පෙර අයිතමයට යයි.\n\nමීළඟ බොත්තම හමු වන තෙක් දැන් දකුණට ස්වයිප් කරන්න.</string>
+  <string name="wear_training_welcome_paragraph">Karsa සක්‍රීය වූ විට, තිරය මත නාභිගත කළ අයිතමය ශබ්ද නඟා කථා කරනු ලැබේ.\n\nදකුණට ස්වයිප් කිරීමෙන් මීළඟ අයිතමයට යයි. වමට ස්වයිප් කිරීමෙන් පෙර අයිතමයට යයි.\n\nමීළඟ බොත්තම හමු වන තෙක් දැන් දකුණට ස්වයිප් කරන්න.</string>
   <string name="wear_training_scroll_text" tools:ignore="PluralsCandidate">ඇඟිලි %1$dකින් ඉහළට හෝ පහළට ස්වයිප් කරන්න.</string>
   <string name="wear_training_go_back_title">ආපසු යන්න</string>
   <string name="wear_training_go_back_text" tools:ignore="PluralsCandidate">ඔබට ආපසු යාමට අවශ්‍ය වූ විට, තිරයේ කෙළවරේ සිට දකුණට ස්වයිප් කිරීමට ඇඟිලි %1$dක් භාවිතා කරන්න.</string>
@@ -1107,7 +1107,7 @@
   <string name="wear_training_volume_up_text">දකුණට සහ පසුව ඉහළට ස්වයිප් කරන්න</string>
   <string name="wear_training_volume_down_title">ශබ්දය අඩු කරන්න</string>
   <string name="wear_training_volume_down_text">දකුණට සහ පසුව පහළට ස්වයිප් කරන්න</string>
-  <string name="wear_training_open_talkback_menu_title">SandFly මෙනුව විවෘත කරන්න</string>
+  <string name="wear_training_open_talkback_menu_title">Karsa මෙනුව විවෘත කරන්න</string>
   <string name="wear_training_open_talkback_menu_text">ඔබට නිතර අවශ්‍ය විය හැකි සැකසීම් සහ පාලන විවෘත කිරීමට, පහළට සහ පසුව දකුණට ස්වයිප් කරන්න</string>
   <string name="wear_training_typing_title">ටයිප් කරමින්</string>
   <string name="wear_training_typing_text1">යතුරු පුවරුව භාවිතයෙන් ටයිප් කිරීමට, යතුරු පුවරුව හරහා ඔබේ ඇඟිල්ල ගෙන යන්න. ඔබට ටයිප් කිරීමට අවශ්‍ය අකුර ඇසෙන විට, ඔබේ ඇඟිල්ල ඔසවන්න.</string>
@@ -1116,8 +1116,8 @@
   <string name="wear_training_typing_text4">යතුරු පුවරුව වසා ටයිප් කිරීම අවලංගු කිරීමට, ඇඟිලි 2කින් ඔබේ තිරයේ වම් කෙළවරේ සිට දකුණට ස්වයිප් කරන්න.</string>
   <string name="wear_training_typing_text5">පහතින් එය උත්සාහ කරන්න.</string>
   <string name="wear_training_typing_practice_button_content_description">යතුරු පුවරුව භාවිතයෙන් ටයිප් කිරීම</string>
-  <string name="wear_training_end_tutorial_title">ඔබ SandFly භාවිතා කිරීම ආරම්භ කිරීමට සූදානම් වේ</string>
-  <string name="wear_new_feature_page_title">යාවත්කාලීන කළ SandFly වෙත සාදරයෙන් පිළිගනිමු</string>
+  <string name="wear_training_end_tutorial_title">ඔබ Karsa භාවිතා කිරීම ආරම්භ කිරීමට සූදානම් වේ</string>
+  <string name="wear_new_feature_page_title">යාවත්කාලීන කළ Karsa වෙත සාදරයෙන් පිළිගනිමු</string>
   <string name="wear_new_feature_page_content">ඔබ සමහර දෝෂ නිවැරදි කිරීම් සහ අවධානය එහා මෙහා වීම වෙනස් කිරීම් දකියි</string>
   <string name="wear_new_feature_page_button_content_description">අවසානය</string>
   <string name="watch_remote_intent_success_confirmation_text">ඔබේ දුරකථනයෙහි විවෘත කරන ලදි</string>
@@ -1202,7 +1202,7 @@
   <string name="confirm_download_all_image_captioning_message">ඔබ සහාය දක්වන යෙදුම්වල රූපයක් හෝ නිරූපකයක් වෙත අවධානය යොමු කරන විට ඔබට කෙටි විස්තරයක් ඇසෙනු ඇත</string>
   <string name="confirm_download_checkbox_text">නැවත මෙය නොපෙන්වන්න</string>
   <string name="confirm_download_positive_button_text">බාගන්න</string>
-  <string name="confirm_download_negative_button_hint">SandFly හට තවම රූපවල පෙළ විස්තර කළ හැක</string>
+  <string name="confirm_download_negative_button_hint">Karsa හට තවම රූපවල පෙළ විස්තර කළ හැක</string>
   <string name="downloading_icon_detection_hint">ස්වයංක්‍රීය නිරූපක විස්තර බාගත කිරීම</string>
   <string name="download_icon_detection_successful_hint">නිරූපක විස්තර බාගැණින</string>
   <string name="download_icon_detection_failed_hint">ස්වයංක්‍රීය නිරූපක විස්තර බාගත නොහැක</string>
@@ -1224,14 +1224,14 @@
   <string name="delete_icon_detection_dialog_title">ස්වයංක්‍රීය නිරූපක විස්තර මකන්න ද?</string>
   <string name="delete_image_description_dialog_title">ස්වයංක්‍රීය රූප විස්තර මකන්න ද?</string>
   <string name="delete_all_image_captioning_dialog_title">ස්වයංක්‍රීය රූප සහ නිරූපක විස්තර මකන්න ද?</string>
-  <string name="delete_dialog_message">පසුව විස්තර නැවත ලබා ගැනීම සඳහා, ඔබට මෙම විශේෂාංගය SandFly සැකසීම් වෙතින් බාගත හැක</string>
-  <string name="delete_all_dialog_message">මෙය අයිකන සහ නිරූපක යන දෙකටම ස්වයංක්‍රීය විස්තර මකා දමයි.\n\nපසුව විස්තර නැවත ලබා ගැනීමට, ඔබට මෙම විශේෂාංග SandFly සැකසීම් වෙතින් බාගත හැක.</string>
+  <string name="delete_dialog_message">පසුව විස්තර නැවත ලබා ගැනීම සඳහා, ඔබට මෙම විශේෂාංගය Karsa සැකසීම් වෙතින් බාගත හැක</string>
+  <string name="delete_all_dialog_message">මෙය අයිකන සහ නිරූපක යන දෙකටම ස්වයංක්‍රීය විස්තර මකා දමයි.\n\nපසුව විස්තර නැවත ලබා ගැනීමට, ඔබට මෙම විශේෂාංග Karsa සැකසීම් වෙතින් බාගත හැක.</string>
   <string name="delete_dialog_positive_button_text">මකන්න</string>
   <string name="delete_dialog_negative_button_text">අවලංගු කරන්න</string>
   <string name="delete_icon_description_hint">ස්වයංක්‍රීය නිරූපක විස්තර මකා ඇත</string>
   <string name="delete_image_description_hint">ස්වයංක්‍රීය රූප විස්තර මකා ඇත</string>
   <string name="delete_all_image_captioning_hint">ස්වයංක්‍රීය රූප සහ නිරූපක විස්තර මකා ඇත</string>
-  <string name="gemini_enable_dialog_title">SandFly තුළ Gemini භාවිතා කරන්න</string>
+  <string name="gemini_enable_dialog_title">Karsa තුළ Gemini භාවිතා කරන්න</string>
   <string name="gemini_disable_dialog_message">Gemini සමගින් තිරය වටහා ගැනීම</string>
   <string name="disable_gemini_dialog_subtext">Gemini සමගින් තිරය වටහා ගැනීම සබල කරන්නට සක්‍රිය කරන්න</string>
   <string name="gemini_error_message">යමක් වැරදී ඇත. නැවත උත්සාහ කරන්න.</string>
@@ -1291,14 +1291,14 @@
   <string name="browse_mode_off_hint">බ්‍රවුස් කිරීමේ ප්‍රකාරය ක්‍රියාවිරහිතයි</string>
   <string name="browse_mode_double_trigger_modifier">%1$s %1$s</string>
   <string name="title_smart_browse_mode">ස්මාර්ට් බ්‍රවුස් මාදිලිය</string>
-  <string name="summary_smart_browse_mode">ඔබ සිටින අයිතමය මත පදනම්ව බ්‍රව්සරය මාදිලිය ස්වයංක්‍රීයව ක්‍රියාත්මක හෝ ක්‍රියාවිරහිත කරයි. මෙය ආදාන නාභිගත කිරීම SandFly නාභිගත කිරීම සමග සමමුහුර්ත කරයි.</string>
+  <string name="summary_smart_browse_mode">ඔබ සිටින අයිතමය මත පදනම්ව බ්‍රව්සරය මාදිලිය ස්වයංක්‍රීයව ක්‍රියාත්මක හෝ ක්‍රියාවිරහිත කරයි. මෙය ආදාන නාභිගත කිරීම Karsa නාභිගත කිරීම සමග සමමුහුර්ත කරයි.</string>
   <string name="typing_echo_change_visual_feedback">භෞතික යතුරුපුවරු දෝංකාරය: %1$s</string>
-  <string name="talkback_turn_off_title">SandFly ක්‍රියාවිරහිත කරන්න ද?</string>
+  <string name="talkback_turn_off_title">Karsa ක්‍රියාවිරහිත කරන්න ද?</string>
   <string name="talkback_turn_off_button">ක්‍රියාවිරහිත කරන්න</string>
   <string name="talkback_keep_on_button">ක්‍රියාත්මක කර තබන්න</string>
   <string name="talkback_speech_bubble_label">@string/talkback_label</string>
   <string name="close_string">වසන්න</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="talkback_label">Karsa</string>
     <string name="title_pref_tts_engine">පෙළ සිට කථන එන්ජිම</string>
     <string name="title_pref_system_tts_settings">පද්ධති පෙළ සිට කථන සිටුවම්</string>
     <string name="title_selector_vertical_navigation">සිරස් සංචාලනය</string>
@@ -1307,7 +1307,7 @@
     <string name="summary_selector_switch_tts_engine">ස්ථාපිත කථන එන්ජින් අතර මාරු වන්න</string>
     <string name="title_selector_voice_profile">හඬ පැතිකඩ</string>
     <string name="title_pref_voice_profiles">හඬ පැතිකඩ</string>
-    <string name="voice_profile_default">SandFly පෙරනිමිය</string>
+    <string name="voice_profile_default">Karsa පෙරනිමිය</string>
     <string name="voice_profile_in_use">භාවිතයේ ඇත: <xliff:g id="name" example="Reading">%1$s</xliff:g></string>
     <string name="spoken_language_unavailable_with_profile">හඬ පැතිකඩක් භාවිතා කරන අතරතුර කථන භාෂාව ලබා ගත නොහැක</string>
     <string name="speech_engine_unavailable_with_profile">හඬ පැතිකඩක් භාවිතා කරන අතරතුර කථන එන්ජිම ලබා ගත නොහැක</string>
@@ -1352,10 +1352,10 @@
     </string-array>
     <string name="title_pref_speak_in_phrases">දිගු පෙළ වරකට එක් වාක්‍යයක් ලෙස යවන්න</string>
     <string name="summary_pref_speak_in_phrases">Gryphon වැනි නැවතීමට ප්‍රමාද වන කථන එන්ජින් සඳහා, ස්වයිප් කළ විට දිගු පෙළ වහාම නතර වීමට. බොහෝ එන්ජින් වෙන වෙනම යවන වාක්‍ය අතර දිගු විරාම තබන බැවින්, ඔබේ එන්ජිම ඉක්මනින් නතර වේ නම් මෙය අක්‍රියව තබන්න.</string>
-    <string name="battery_optimization_notification_title">බැටරි ප්‍රශස්තකරණය SandFly නැවැත්විය හැක</string>
-    <string name="battery_optimization_notification_text">මෙම දුරකථනයේ, තිරය ක්‍රියා විරහිත වූ පසු බැටරි සුරැකුමට SandFly නැවැත්විය හැක, එබැවින් එය නැවත ආරම්භ වන තෙක් එය නිශ්ශබ්ද වේ. බැටරි ප්‍රශස්තිකරණය විවෘත කිරීමට තට්ටු කරන්න, සියලුම යෙදුම් තෝරන්න, SandFly සොයාගෙන ප්‍රශස්ත නොකරන්න තෝරන්න.</string>
+    <string name="battery_optimization_notification_title">බැටරි ප්‍රශස්තකරණය Karsa නැවැත්විය හැක</string>
+    <string name="battery_optimization_notification_text">මෙම දුරකථනයේ, තිරය ක්‍රියා විරහිත වූ පසු බැටරි සුරැකුමට Karsa නැවැත්විය හැක, එබැවින් එය නැවත ආරම්භ වන තෙක් එය නිශ්ශබ්ද වේ. බැටරි ප්‍රශස්තිකරණය විවෘත කිරීමට තට්ටු කරන්න, සියලුම යෙදුම් තෝරන්න, Karsa සොයාගෙන ප්‍රශස්ත නොකරන්න තෝරන්න.</string>
     <string name="title_pref_mute_speech_while_recording">පටිගත කිරීමේදී නිහඬයි</string>
-    <string name="summary_pref_mute_speech_while_recording">යෙදුමක් හෙඩ්ෆෝන් සම්බන්ධ නොවී පටිගත කරන අතර, SandFly ඔබේ ඉංගිත, යතුරු සහ ටයිප් කිරීම සඳහා පිළිතුරු පමණක් කථා කරයි, සහ ඒවා පටිගත නොවන පරිදි දැනුම්දීම් වැනි දේවල් සඳහා නිහඬව සිටියි.</string>
+    <string name="summary_pref_mute_speech_while_recording">යෙදුමක් හෙඩ්ෆෝන් සම්බන්ධ නොවී පටිගත කරන අතර, Karsa ඔබේ ඉංගිත, යතුරු සහ ටයිප් කිරීම සඳහා පිළිතුරු පමණක් කථා කරයි, සහ ඒවා පටිගත නොවන පරිදි දැනුම්දීම් වැනි දේවල් සඳහා නිහඬව සිටියි.</string>
     <string name="title_pref_switch_languages">භාෂාව ස්වයංක්‍රීයව මාරු කරන්න</string>
     <string name="title_pref_switch_dialects">උපභාෂාව ස්වයංක්‍රීයව මාරු කරන්න</string>
     <string name="category_collapsed">හකුළන ලද කොටස</string>
@@ -1366,7 +1366,7 @@
     <string name="template_battery_level_unknown">බැටරි මට්ටම නොදනී</string>
     <string name="value_charger_connected">චාජරය සම්බන්ධ කර ඇත</string>
     <string name="title_pref_screen_announcements">තිරය ක්‍රියාත්මක සහ අක්‍රිය වීම</string>
-    <string name="summary_pref_screen_announcements">තිරය ක්‍රියාවිරහිත වූ විට හෝ ක්‍රියාත්මක වන විට සහ දුරකථනය අගුලු හැර ඇති විට SandFly පවසන දේ තෝරන්න</string>
+    <string name="summary_pref_screen_announcements">තිරය ක්‍රියාවිරහිත වූ විට හෝ ක්‍රියාත්මක වන විට සහ දුරකථනය අගුලු හැර ඇති විට Karsa පවසන දේ තෝරන්න</string>
     <string name="title_pref_screen_announcements_over_media">මාධ්‍ය වාදනය කරන අතරතුර කියවන්න</string>
     <string name="title_screen_announcements_screen_off">තිරය නිවා දැමූ විට</string>
     <string name="title_screen_announcements_screen_on">තිරය ක්‍රියාත්මක වන විට</string>
@@ -1383,24 +1383,24 @@
     <string name="title_pref_navigation">සංචාලනය</string>
     <string name="title_pref_category_more">තවත්</string>
     <string name="title_pref_reserve_vibration_watch_gestures">Vibration Watch සඳහා ඉංගිත වෙන් කරන්න</string>
-    <string name="summary_pref_reserve_vibration_watch_gestures">SandFly ඇඟිලි දෙකේ තනි සහ ද්විත්ව තට්ටු හැසිරවීම නවත්වයි, එවිට Samsung Vibration Watch හට ඒවා භාවිත කළ හැක. ඔබේ ඔරලෝසුවේ ප්‍රවේශ්‍යතා සැකසීම් තුළ Vibration Watch සබල කරන්න.</string>
+    <string name="summary_pref_reserve_vibration_watch_gestures">Karsa ඇඟිලි දෙකේ තනි සහ ද්විත්ව තට්ටු හැසිරවීම නවත්වයි, එවිට Samsung Vibration Watch හට ඒවා භාවිත කළ හැක. ඔබේ ඔරලෝසුවේ ප්‍රවේශ්‍යතා සැකසීම් තුළ Vibration Watch සබල කරන්න.</string>
     <string name="title_pref_speakerphone_away_from_ear">ඔබේ කනෙන් ඈත් වූ විට ස්පීකරය</string>
     <string name="summary_pref_speakerphone_away_from_ear">ඇමතුමක් අතරතුර, ඔබ දුරකථනය ඔබේ කනෙන් ඉවතට ගත් විට ස්පීකරයට මාරු වන අතර ඔබ එය නැවත ඔසවන විට ආපසු ඉයර්පීස් වෙත මාරු වේ.</string>
     <string name="summary_pref_speakerphone_needs_permission">Android තිර කියවනවලට ලබා නොදෙන අවසරයක් අවශ්‍යයි. එය ලබා දීමට adb හෝ Shizuku සමඟ මෙම විධානය ධාවනය කර, ඉන්පසු මෙම තිරයට ආපසු එන්න: %1$s</string>
     <string name="action_copy_command">විධානය පිටපත් කරන්න</string>
     <string name="command_copied">විධානය පිටපත් කර ඇත</string>
     <string name="title_pref_speech_control">වෙනත් යෙදුම්වලට කතා කිරීමට ඉඩ දෙන්න</string>
-    <string name="summary_pref_speech_control">ඔබ ඉඩ දෙන යෙදුම්වලට ඔබේ SandFly හඬින් පෙළ කිව හැක. උපාංගය අගුළු දමා ඇති විට, අගුළු දමා ඇති විටද ඔබ ඉඩ දුන් යෙදුම්වලට පමණක් කතා කළ හැක.</string>
+    <string name="summary_pref_speech_control">ඔබ ඉඩ දෙන යෙදුම්වලට ඔබේ Karsa හඬින් පෙළ කිව හැක. උපාංගය අගුළු දමා ඇති විට, අගුළු දමා ඇති විටද ඔබ ඉඩ දුන් යෙදුම්වලට පමණක් කතා කළ හැක.</string>
     <string name="title_pref_speech_control_sound">වෙනත් යෙදුම් කතා කිරීමට පෙර ශබ්දයක් වාදනය කරන්න</string>
     <string name="speech_control_apps_category">යෙදුම්</string>
     <string name="speech_control_no_apps">තවම කිසිදු යෙදුමක් සම්බන්ධ වී නැත.</string>
-    <string name="speech_control_ask_title"><xliff:g id="app" example="Tasker">%1$s</xliff:g> හට SandFly හරහා කතා කිරීමට ඉඩ දෙන්නද?</string>
+    <string name="speech_control_ask_title"><xliff:g id="app" example="Tasker">%1$s</xliff:g> හට Karsa හරහා කතා කිරීමට ඉඩ දෙන්නද?</string>
     <string name="speech_control_allow">ඉඩ දෙන්න</string>
     <string name="speech_control_deny">ඉඩ දෙන්න එපා</string>
-    <string name="permission_speak_label">SandFly හරහා කතා කිරීම</string>
-    <string name="permission_speak_description">ඔබේ SandFly කටහඬින් පෙළ කීමට ඉල්ලීමට යෙදුමට ඉඩ දෙයි. යෙදුමට කථා කිරීමට පෙර SandFly ඔබෙන් අසයි.</string>
-    <string name="permission_braille_display_label">SandFly සඳහා බ්‍රේල් සංදර්ශකයක් වීමට අසන්න</string>
-    <string name="permission_braille_display_description">SandFly සඳහා බ්‍රේල් සංදර්ශකයක් වීමට ඉල්ලීමට යෙදුමට ඉඩ දෙයි. ඔබ SandFly තුළ ඉඩ දුන්නොත්, එයට තිරයේ ඇති සියල්ල කියවීමට සහ ඔබේ උපාංගය පාලනය කිරීමට හැක. SandFly පළමුව ඔබෙන් අසයි.</string>
+    <string name="permission_speak_label">Karsa හරහා කතා කිරීම</string>
+    <string name="permission_speak_description">ඔබේ Karsa කටහඬින් පෙළ කීමට ඉල්ලීමට යෙදුමට ඉඩ දෙයි. යෙදුමට කථා කිරීමට පෙර Karsa ඔබෙන් අසයි.</string>
+    <string name="permission_braille_display_label">Karsa සඳහා බ්‍රේල් සංදර්ශකයක් වීමට අසන්න</string>
+    <string name="permission_braille_display_description">Karsa සඳහා බ්‍රේල් සංදර්ශකයක් වීමට ඉල්ලීමට යෙදුමට ඉඩ දෙයි. ඔබ Karsa තුළ ඉඩ දුන්නොත්, එයට තිරයේ ඇති සියල්ල කියවීමට සහ ඔබේ උපාංගය පාලනය කිරීමට හැක. Karsa පළමුව ඔබෙන් අසයි.</string>
     <string name="title_pref_phonetic_letters_mode">අක්ෂර උච්චාරණ ලෙස කතා කරන්න</string>
     <string name="phonetic_letters_mode_off">ක්‍රියාවිරහිතයි</string>
     <string name="phonetic_letters_mode_after_letter_delay">අකුරට පසුව, විරාමයක් සමඟ, උදා. “හ, හාවා”</string>
@@ -1408,10 +1408,10 @@
     <string name="phonetic_letters_mode_instead_of_letter">අකුර වෙනුවට, උදා. “හාවා”</string>
     <string name="title_pref_emoji_speech">ඉමොජි</string>
     <string name="emoji_speech_engine">කථන එන්ජිම කියවයි</string>
-    <string name="emoji_speech_names">SandFly විසින් කියවයි</string>
+    <string name="emoji_speech_names">Karsa විසින් කියවයි</string>
     <string name="emoji_speech_none">කිසිවක් නැත</string>
     <string name="summary_selector_menu_emoji">ඉමොජි කියවන ආකාරය වෙනස් කරන්න</string>
-    <string name="emoji_speech_state">ඉමොජි: <xliff:g example="Read by SandFly" id="state">%1$s</xliff:g></string>
+    <string name="emoji_speech_state">ඉමොජි: <xliff:g example="Read by Karsa" id="state">%1$s</xliff:g></string>
     <string name="title_pref_emoji_repeat_count">නැවත නැවතත් ඉමොජි ගණන් කරන්න</string>
     <string name="emoji_repeat_count_off">ක්‍රියාවිරහිතයි</string>
     <string name="emoji_repeat_count_2">2 හෝ ඊට වැඩි</string>
@@ -1428,11 +1428,11 @@
     <string name="pref_table_speak_row_column_numbers_summary">වගු කොටු සඳහා පේළි සහ තීරු අංක කියයි</string>
     <string name="title_pref_speak_notifications">දැනුම්දීම් කියවන්න</string>
     <string name="summary_pref_speak_notifications">නව දැනුම්දීම් පැමිණි විට ශබ්ද නඟා කියවයි. එන ඇමතුම් සැමවිටම කියවේ.</string>
-    <string name="title_pref_notification_list">SandFly හි දැනුම්දීම් ලැයිස්තුව භාවිතා කරන්න</string>
+    <string name="title_pref_notification_list">Karsa හි දැනුම්දීම් ලැයිස්තුව භාවිතා කරන්න</string>
     <string name="title_pref_notification_parts">දැනුම්දීම් විස්තර</string>
     <string name="title_pref_play_installer">Google Play වෙතින් ස්ථාපනය කර ඇති බව පෙනේ</string>
-    <string name="summary_pref_play_installer">SandFly Google Play වෙතින් ස්ථාපනය කළ බව වෙනත් යෙදුම්වලට දන්වයි. සමහර බැංකු යෙදුම් වැනි සමහර යෙදුම්, වෙනත් ඕනෑම මූලාශ්‍රයකින් ස්ථාපනය කළ ප්‍රවේශ්‍යතා සේවා ක්‍රියාවිරහිත කරයි. Shizuku අවශ්‍ය වන අතර, SandFly පැමිණියේ කොහෙන්දැයි යෙදුම්වලට පවසන දේ පමණක් වෙනස් කරයි.</string>
-    <string name="summary_pref_play_installer_pending">ක්‍රියාත්මකයි, නමුත් Google Play තවමත් ස්ථාපකය ලෙස සටහන් කර නොමැත. Shizuku තිබෙන විට SandFly එය සකසයි.</string>
+    <string name="summary_pref_play_installer">Karsa Google Play වෙතින් ස්ථාපනය කළ බව වෙනත් යෙදුම්වලට දන්වයි. සමහර බැංකු යෙදුම් වැනි සමහර යෙදුම්, වෙනත් ඕනෑම මූලාශ්‍රයකින් ස්ථාපනය කළ ප්‍රවේශ්‍යතා සේවා ක්‍රියාවිරහිත කරයි. Shizuku අවශ්‍ය වන අතර, Karsa පැමිණියේ කොහෙන්දැයි යෙදුම්වලට පවසන දේ පමණක් වෙනස් කරයි.</string>
+    <string name="summary_pref_play_installer_pending">ක්‍රියාත්මකයි, නමුත් Google Play තවමත් ස්ථාපකය ලෙස සටහන් කර නොමැත. Shizuku තිබෙන විට Karsa එය සකසයි.</string>
     <string name="notification_part_title">මාතෘකාව</string>
     <string name="notification_part_text">පෙළ</string>
     <string name="notification_part_app">යෙදුමේ නම</string>
@@ -1458,7 +1458,7 @@
         <item quantity="one">%d දැනුම්දීම</item>
         <item quantity="other">%d දැනුම්දීම්</item>
     </plurals>
-    <string name="title_pref_quick_settings">SandFly හි ඉක්මන් සැකසුම් භාවිතා කරන්න</string>
+    <string name="title_pref_quick_settings">Karsa හි ඉක්මන් සැකසුම් භාවිතා කරන්න</string>
     <string name="title_pref_quick_settings_items">ඉක්මන් සැකසුම් පැනලය</string>
     <string name="quick_settings_title">ඉක්මන් සැකසුම්</string>
     <string name="quick_settings_wifi">Wi-Fi</string>
@@ -1544,7 +1544,7 @@
     <string name="edge_gestures_title">දාර</string>
     <string name="title_pref_vibration_strength">කම්පන ශක්තිය</string>
     <string name="title_pref_audio_output_device">ශ්‍රව්‍ය ප්‍රතිදාන උපාංගය</string>
-    <string name="dialog_title_audio_output_device">SandFly ශබ්දය වාදනය කළ යුතු ස්ථානය තෝරන්න</string>
+    <string name="dialog_title_audio_output_device">Karsa ශබ්දය වාදනය කළ යුතු ස්ථානය තෝරන්න</string>
     <string name="value_audio_output_device_default">පද්ධති පෙරනිමිය</string>
     <string name="value_audio_output_device_speaker">දුරකථන ස්පීකරය</string>
     <string name="value_audio_output_device_bluetooth_or_wired">සම්බන්ධිත Bluetooth හෝ රැහැන්ගත උපාංගය</string>
@@ -1557,9 +1557,9 @@
     <string name="title_pref_speaker_devices">මෙම උපාංග සමඟ දුරකථන ස්පීකරය</string>
     <string name="summary_pref_speaker_devices_none">කිසිවක් නැත</string>
     <string name="summary_pref_speaker_devices_no_devices">Bluetooth හෝ රැහැන්ගත උපාංග තවමත් සම්බන්ධ වී නොමැත</string>
-    <string name="pref_reduce_window_delay_summary">සජීවිකරණ අක්‍රිය වූ විට SandFly නව තිර වේගයෙන් කියවයි. මෙය මුළු දුරකථනය සඳහාම සජීවිකරණ අක්‍රිය කරයි.</string>
+    <string name="pref_reduce_window_delay_summary">සජීවිකරණ අක්‍රිය වූ විට Karsa නව තිර වේගයෙන් කියවයි. මෙය මුළු දුරකථනය සඳහාම සජීවිකරණ අක්‍රිය කරයි.</string>
     <string name="dialog_message_detailed_ai_description">තෝරාගත් රූප විස්තර කිරීම සඳහා Google හි Gemini API වෙත යවනු ලැබේ. උපාංගයේ AI ක්‍රියාත්මක විට, ඒ වෙනුවට ඒවා මෙම දුරකථනයේම විස්තර කරන අතර ඒවා නොයවයි.\n\nනොමිලේ API යතුරක් සමඟ, Google හට ලැබෙන දේ තබා ගැනීමට, තම නිෂ්පාදන වැඩිදියුණු කිරීමට එය භාවිත කිරීමට සහ මිනිසුන් ලවා එය සමාලෝචනය කරවීමට හැකිය. උත්පාදක AI පර්යේෂණාත්මක බැවින් එය වැරදි කරයි. <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> අදාළ වේ.</string>
-    <string name="dialog_message_detailed_ai_promotion">සවිස්තරාත්මක රූප විස්තර උත්පාදක AI මගින් සාදනු ලැබේ. තෝරාගත් රූප විස්තර කිරීම සඳහා Google හි Gemini API වෙත යවනු ලැබේ. උපාංගයේ AI ක්‍රියාත්මක විට, ඒ වෙනුවට ඒවා මෙම දුරකථනයේම විස්තර කරන අතර ඒවා නොයවයි.\n\nනොමිලේ API යතුරක් සමඟ, Google හට ලැබෙන දේ තබා ගැනීමට, තම නිෂ්පාදන වැඩිදියුණු කිරීමට එය භාවිත කිරීමට සහ මිනිසුන් ලවා එය සමාලෝචනය කරවීමට හැකිය. උත්පාදක AI පර්යේෂණාත්මක බැවින් එය වැරදි කරයි. ඔබට ඕනෑම වේලාවක SandFly සැකසීම් තුළ සවිස්තරාත්මක රූප විස්තර ක්‍රියාවිරහිත කළ හැක.\n\n<xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> අදාළ වේ.</string>
+    <string name="dialog_message_detailed_ai_promotion">සවිස්තරාත්මක රූප විස්තර උත්පාදක AI මගින් සාදනු ලැබේ. තෝරාගත් රූප විස්තර කිරීම සඳහා Google හි Gemini API වෙත යවනු ලැබේ. උපාංගයේ AI ක්‍රියාත්මක විට, ඒ වෙනුවට ඒවා මෙම දුරකථනයේම විස්තර කරන අතර ඒවා නොයවයි.\n\nනොමිලේ API යතුරක් සමඟ, Google හට ලැබෙන දේ තබා ගැනීමට, තම නිෂ්පාදන වැඩිදියුණු කිරීමට එය භාවිත කිරීමට සහ මිනිසුන් ලවා එය සමාලෝචනය කරවීමට හැකිය. උත්පාදක AI පර්යේෂණාත්මක බැවින් එය වැරදි කරයි. ඔබට ඕනෑම වේලාවක Karsa සැකසීම් තුළ සවිස්තරාත්මක රූප විස්තර ක්‍රියාවිරහිත කළ හැක.\n\n<xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> අදාළ වේ.</string>
     <string name="dialog_message_screen_overview_promotion">තිරය විස්තර කිරීම සඳහා එහි තිර රුවක් Google හි Gemini API වෙත යවනු ලබන අතර, එයට තත්පර කිහිපයක් ගත වේ. උපාංගයේ AI ක්‍රියාත්මක විට, ඒ වෙනුවට එය මෙම දුරකථනයේම විස්තර කරන අතර එය නොයවයි.\n\nනොමිලේ API යතුරක් සමඟ, Google හට ලැබෙන දේ තබා ගැනීමට, තම නිෂ්පාදන වැඩිදියුණු කිරීමට එය භාවිත කිරීමට සහ මිනිසුන් ලවා එය සමාලෝචනය කරවීමට හැකිය. උත්පාදක AI පර්යේෂණාත්මක බැවින් එය වැරදි කරයි. <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> අදාළ වේ.</string>
     <string name="shortcut_title_open_app">යෙදුම විවෘත කරන්න</string>
     <string name="shortcut_open_app"><xliff:g id="app_name" example="Gmail">%1$s</xliff:g> විවෘත කරන්න</string>
@@ -1582,7 +1582,7 @@
     <string name="handwriting_download_failed">අත් අකුරු හඳුනාගැනීම බාගැනීමට නොහැකි විය. අන්තර්ජාල සම්බන්ධතාවය පරීක්ෂා කරන්න.</string>
     <string name="handwriting_unsupported_language">මෙම භාෂාවෙන් අත් අකුරු හඳුනාගැනීම ලබා ගත නොහැක</string>
     <string name="title_pref_handwriting_keyboard">අත් අකුරු යතුරු පුවරුව</string>
-    <string name="summary_pref_handwriting_keyboard">Android හි යතුරුපුවරු සැකසුම් තුළ SandFly අත් අකුරු ක්‍රියාත්මක කරන්න</string>
+    <string name="summary_pref_handwriting_keyboard">Android හි යතුරුපුවරු සැකසුම් තුළ Karsa අත් අකුරු ක්‍රියාත්මක කරන්න</string>
     <string name="title_pref_handwriting_wait">ලිවීමෙන් පසු රැඳී සිටීම</string>
     <string name="value_handwriting_wait_200">තත්පර 0.2</string>
     <string name="value_handwriting_wait_300">තත්පර 0.3</string>
@@ -1591,7 +1591,7 @@
     <string name="value_handwriting_wait_600">තත්පර 0.6</string>
     <string name="value_handwriting_wait_800">තත්පර 0.8</string>
     <string name="value_handwriting_wait_1000">තත්පර 1</string>
-    <string name="handwriting_keyboard_name">SandFly අත් අකුරු</string>
+    <string name="handwriting_keyboard_name">Karsa අත් අකුරු</string>
     <string name="handwriting_space">හිස්තැන</string>
     <string name="handwriting_new_line">නව පේළිය</string>
     <string name="handwriting_tutorial_intro">අත් අකුරු යතුරුපුවරු නිබන්ධනය. තිරයේ ඕනෑම තැනක එක් ඇඟිල්ලකින් ලියන්න. ඔබ ලියන දේ ඔබ මොහොතකට නතර වූ විට ටයිප් වේ. නිබන්ධනය අවසන් කිරීමට, ඇඟිලි තුනකින් පහළට ස්වයිප් කරන්න.</string>
@@ -1669,7 +1669,7 @@
     <string name="value_rotor_step_45">අංශක 45</string>
     <string name="value_rotor_step_60">අංශක 60</string>
     <string name="title_pref_low_latency_audio">අඩු ප්‍රමාද ශ්‍රව්‍ය</string>
-    <string name="summary_pref_low_latency_audio">SandFly හි ශබ්ද සහ කථනය දුරකථනයේ වේගවත්ම ශ්‍රව්‍ය මාර්ගය හරහා වාදනය කරයි, එවිට ඔබට ඒවා ඉක්මනින් ඇසේ. කථනය හෝ ශබ්ද කැඩෙන්නේ නම් හෝ වැරදි ලෙස ඇසෙන්නේ නම් එය ක්‍රියාවිරහිත කරන්න.</string>
+    <string name="summary_pref_low_latency_audio">Karsa හි ශබ්ද සහ කථනය දුරකථනයේ වේගවත්ම ශ්‍රව්‍ය මාර්ගය හරහා වාදනය කරයි, එවිට ඔබට ඒවා ඉක්මනින් ඇසේ. කථනය හෝ ශබ්ද කැඩෙන්නේ නම් හෝ වැරදි ලෙස ඇසෙන්නේ නම් එය ක්‍රියාවිරහිත කරන්න.</string>
     <string name="value_focus_delay_150ms_default">තත්පර 0.15 (පෙරනිමිය)</string>
     <string name="value_focus_delay_300ms">තත්පර 0.3</string>
     <string name="title_pref_lift_to_activate">සක්‍රිය කිරීමට ඔසවන්න</string>
@@ -1681,12 +1681,12 @@
     <string name="title_pref_wrap_around">ආරම්භයට ආපසු යන්න</string>
     <string name="summary_pref_wrap_around">අවසාන අයිතමය පසුකර ස්වයිප් කිරීම පළමුවැන්නට යන අතර පළමුවැන්න පසුකර අන්තිමයට යයි. අක්‍රිය වූ විට, ඒ වෙනුවට ශබ්දයක් අවසානයේ වාදනය වේ.</string>
     <string name="title_pref_fix_stuck_touch_exploration">සිරවී ඇති ස්පර්ශ ගවේෂණය නිවැරදි කරන්න</string>
-    <string name="summary_pref_fix_stuck_touch_exploration_no_dump">DUMP අවසරයකින් තොරව, SandFly හට පැවසිය හැක්කේ ස්පර්ශ ගවේෂණය ඇණහිටිය හැකි බව පමණි. එය නිවැරදි කිරීමට ඉඩ දීමට, ධාවනය කරන්න: adb shell pm grant <xliff:g id="package" example="fyi.quin.backtalk">%1$s</xliff:g> android.permission.DUMP</string>
+    <string name="summary_pref_fix_stuck_touch_exploration_no_dump">DUMP අවසරයකින් තොරව, Karsa හට පැවසිය හැක්කේ ස්පර්ශ ගවේෂණය ඇණහිටිය හැකි බව පමණි. එය නිවැරදි කිරීමට ඉඩ දීමට, ධාවනය කරන්න: adb shell pm grant <xliff:g id="package" example="fyi.quin.backtalk">%1$s</xliff:g> android.permission.DUMP</string>
     <string name="stuck_touch_exploration_fixing">ස්පර්ශ ගවේෂණය නිවැරදි කරමින්</string>
     <string name="stuck_touch_exploration_fixed">ස්පර්ශ ගවේෂණය නිවැරදි කළා</string>
     <string name="stuck_touch_exploration_not_fixed">ස්පර්ශ ගවේෂණය තවමත් හිර වී ඇත. එය නිවැරදි කිරීමට දුරකථනය නැවත ආරම්භ කරන්න.</string>
     <string name="stuck_touch_exploration_restart">ස්පර්ශ ගවේෂණය ඇණහිටිය හැක. එය නිවැරදි කිරීමට දුරකථනය නැවත ආරම්භ කරන්න.</string>
-    <string name="stuck_touch_exploration_grant_dump">ස්පර්ශය මගින් ගවේෂණය හිර වී තිබිය හැක. එය නිවැරදි කිරීමට දුරකථනය නැවත අරඹන්න, නැතහොත් SandFly හට එය නිවැරදි කළ හැකි වන පරිදි ADB මගින් SandFly වෙත DUMP අවසරය දෙන්න.</string>
+    <string name="stuck_touch_exploration_grant_dump">ස්පර්ශය මගින් ගවේෂණය හිර වී තිබිය හැක. එය නිවැරදි කිරීමට දුරකථනය නැවත අරඹන්න, නැතහොත් Karsa හට එය නිවැරදි කළ හැකි වන පරිදි ADB මගින් Karsa වෙත DUMP අවසරය දෙන්න.</string>
     <string name="title_pref_window_names">කවුළු නම්</string>
     <string name="window_names_always">සෑම විටම</string>
     <string name="window_names_until_first_item">සැමවිටම, පළමු අයිතමයෙන් නවතී</string>
@@ -1735,7 +1735,7 @@
     <string name="template_list_position"><xliff:g id="count" example="3">%2$d</xliff:g> න් <xliff:g id="position" example="2">%1$d</xliff:g> වන ස්ථානය</string>
     <string name="template_item_details_order_picked_up"><xliff:g id="detail" example="Name">%1$s</xliff:g> ඔසවන ලදී. <xliff:g id="position" example="Position 1 of 3">%2$s</xliff:g></string>
     <string name="template_item_details_order_dropped"><xliff:g id="detail" example="Name">%1$s</xliff:g> අතහැරියා. <xliff:g id="position" example="Position 2 of 3">%2$s</xliff:g></string>
-    <string name="item_details_order_footer">SandFly අයිතමයක විස්තර මෙම අනුපිළිවෙළින් පවසයි. එය වෙනස් කිරීමට, විස්තරයක් ස්පර්ශ කර අල්ලාගෙන, පසුව ඉහළට හෝ පහළට අදින්න. SandFly සක්‍රීය විට, දෙවරක් තට්ටු කර අල්ලාගෙන, පසුව අදින්න. ඔබට ඉහළට ගෙන යන්න සහ පහළට ගෙන යන්න ක්‍රියා ද භාවිතා කළ හැක.</string>
+    <string name="item_details_order_footer">Karsa අයිතමයක විස්තර මෙම අනුපිළිවෙළින් පවසයි. එය වෙනස් කිරීමට, විස්තරයක් ස්පර්ශ කර අල්ලාගෙන, පසුව ඉහළට හෝ පහළට අදින්න. Karsa සක්‍රීය විට, දෙවරක් තට්ටු කර අල්ලාගෙන, පසුව අදින්න. ඔබට ඉහළට ගෙන යන්න සහ පහළට ගෙන යන්න ක්‍රියා ද භාවිතා කළ හැක.</string>
     <string name="title_pref_speak_items_before_scroll">අයිතම අනුචලනය වී පෙනීමට පෙර ඒවා කියන්න</string>
     <string name="gemini_error_api_key">Gemini API යතුර පිළිගත්තේ නැත. AI සේවා සැකසුම් තුළ යතුර පරීක්ෂා කරන්න.</string>
     <string name="gemini_error_quota">ඔබගේ Gemini API යතුර සඳහා භාවිත සීමාව ළඟා වී ඇත. පසුව නැවත උත්සාහ කරන්න.</string>
@@ -1775,7 +1775,7 @@
     <string name="settings_export_done">සැකසීම් නිර්යාත කරන ලදී. API යතුරු ඇතුළත් නොවේ</string>
     <string name="settings_export_failed">සැකසීම් නිර්යාත කළ නොහැකි විය</string>
     <string name="settings_import_done">සැකසීම් ආනයනය කරන ලදී</string>
-    <string name="settings_import_failed">මෙම ගොනුව SandFly හෝ Backtalk සිටුවම් ගොනුවක් නොවේ, නැතහොත් කියවිය නොහැක</string>
+    <string name="settings_import_failed">මෙම ගොනුව Karsa හෝ Backtalk සිටුවම් ගොනුවක් නොවේ, නැතහොත් කියවිය නොහැක</string>
     <string name="arrow_key_nav_assign_instruction">විකරණ යතුරු සමඟ හෝ නැතිව, එක් යතුරක් හෝ යතුරු දෙකක් එකවර ඔබන්න. හිස් කිරීමට Backspace, පෙරනිමියට යළි සැකසීමට Ctrl + Backspace, සුරැකීමට Enter හෝ අවලංගු කිරීමට Escape ඔබන්න.</string>
     <string name="arrow_key_nav_off">ඊතල යතුරු සංචාලනය අක්‍රියයි</string>
     <string name="arrow_key_nav_on">ඊතල යතුරු සංචාලනය සක්‍රියයි</string>
@@ -1801,13 +1801,13 @@
     <string name="sound_mode_needs_access">“නිහඬ කරන්න” සක්‍රිය හෝ අක්‍රිය කිරීමට “බාධා නොකරන්න” ප්‍රවේශයට ඉඩ දෙන්න.</string>
     <string name="title_pref_dictation_auto_stop">නිශ්ශබ්දතාවෙන් පසු ස්වයංක්‍රීයව නවත්වන්න</string>
     <string name="dictation_ai_same">\"AI සේවා\" හි මෙන්ම</string>
-    <string name="navigation_settings_link">SandFly සැකසීම් > සංචාලනය</string>
-    <string name="navigation_settings_link_tts">SandFly සැකසීම්, ඉන්පසු සංචාලනය</string>
+    <string name="navigation_settings_link">Karsa සැකසීම් > සංචාලනය</string>
+    <string name="navigation_settings_link_tts">Karsa සැකසීම්, ඉන්පසු සංචාලනය</string>
     <string name="shortcut_reserved_for_vibration_watch">“ඉංගිත” යටතේ Vibration Watch සඳහා වෙන් කර ඇත</string>
-    <string name="speech_control_ask_text">එයට ඔබේ SandFly හඬින් පෙළ කිව හැක. ඔබට මෙය “සැකසීම්” > “කථනය” > “වෙනත් යෙදුම්වලට කතා කිරීමට ඉඩ දෙන්න” යටතේ වෙනස් කළ හැක.</string>
-    <string name="talkback_exit_watermark_text_no_menu_gesture">SandFly ක්‍රියාත්මකයි. ක්‍රියාවිරහිත කිරීමට ඇඟිලි 2ක් තිරය මත තත්පර 5ක් අල්ලාගෙන සිටින්න. මෙම පණිවිඩය පෙන්වීම නැවැත්වීමට, SandFly සැකසීම් &gt; විරාම කිරීම සහ අක්‍රිය කිරීම &gt; SandFly ක්‍රියාවිරහිත කිරීම සඳහා උපදෙස් පෙන්වන්න ක්‍රියාවිරහිත කරන්න.</string>
-    <string name="tutorial_link">SandFly සැකසීම් > උදවු සහ ප්‍රතිපෝෂණ > SandFly නිබන්ධනය</string>
-    <string name="tutorial_link_tts">SandFly සැකසීම්, ඉන්පසු උදවු සහ ප්‍රතිපෝෂණ, ඉන්පසු SandFly නිබන්ධනය</string>
+    <string name="speech_control_ask_text">එයට ඔබේ Karsa හඬින් පෙළ කිව හැක. ඔබට මෙය “සැකසීම්” > “කථනය” > “වෙනත් යෙදුම්වලට කතා කිරීමට ඉඩ දෙන්න” යටතේ වෙනස් කළ හැක.</string>
+    <string name="talkback_exit_watermark_text_no_menu_gesture">Karsa ක්‍රියාත්මකයි. ක්‍රියාවිරහිත කිරීමට ඇඟිලි 2ක් තිරය මත තත්පර 5ක් අල්ලාගෙන සිටින්න. මෙම පණිවිඩය පෙන්වීම නැවැත්වීමට, Karsa සැකසීම් &gt; විරාම කිරීම සහ අක්‍රිය කිරීම &gt; Karsa ක්‍රියාවිරහිත කිරීම සඳහා උපදෙස් පෙන්වන්න ක්‍රියාවිරහිත කරන්න.</string>
+    <string name="tutorial_link">Karsa සැකසීම් > උදවු සහ ප්‍රතිපෝෂණ > Karsa නිබන්ධනය</string>
+    <string name="tutorial_link_tts">Karsa සැකසීම්, ඉන්පසු උදවු සහ ප්‍රතිපෝෂණ, ඉන්පසු Karsa නිබන්ධනය</string>
   <string name="shortcut_add_to_clipboard">පසුරු පුවරුවට එක් කරන්න</string>
   <string name="title_clipboard_history">පසුරු පුවරු ඉතිහාසය</string>
   <string name="clipboard_history_empty">කිසිවක් පිටපත් කර නැත</string>
@@ -1834,10 +1834,10 @@
   <string name="keycombo_delete_keymap_title"><xliff:g id="keymap_name" example="Custom">%1$s</xliff:g> මකන්නද?</string>
   <string name="keycombo_delete_keymap_button">මකන්න</string>
   <string name="keycombo_assign_dialog_custom_keymap_instruction">නව කෙටිමඟෙහි යතුරු ඔබන්න.</string>
-    <string name="title_pref_sandfly_wallpaper">SandFly බිතුපත ලෙස භාවිත කරන්න</string>
-    <string name="summary_pref_sandfly_wallpaper_set">SandFly බිතුපත ලෙස සකසා ඇත</string>
+    <string name="title_pref_karsa_wallpaper">Karsa බිතුපත ලෙස භාවිත කරන්න</string>
+    <string name="summary_pref_karsa_wallpaper_set">Karsa බිතුපත ලෙස සකසා ඇත</string>
     <string name="title_pref_wallpaper_image">බිතුපත් රූපය</string>
-    <string name="sandfly_wallpaper_description">බැටරි සුරැකුම පසුබිම් යෙදුම් නවත්වන දුරකථනවල SandFly ධාවනය කරමින් තබයි.</string>
+    <string name="karsa_wallpaper_description">බැටරි සුරැකුම පසුබිම් යෙදුම් නවත්වන දුරකථනවල Karsa ධාවනය කරමින් තබයි.</string>
     <string name="wallpaper_image_set">බිතුපත් රූපය සකසන ලදී</string>
     <string name="wallpaper_image_failed">මෙම රූපය භාවිත කළ නොහැක</string>
     <string name="title_pref_swipe_hold_time">ස්වයිප් කිරීමෙන් පසු අල්ලාගෙන සිටින කාලය</string>
@@ -1944,10 +1944,10 @@
     <string name="title_pref_announce_full_charge">සම්පූර්ණ ආරෝපණය නිවේදනය කරන්න</string>
     <string name="battery_fully_charged">බැටරිය සම්පූර්ණයෙන් ආරෝපණය විය</string>
     <string name="speech_control_locked_app">උපාංගය අගුළු දමා ඇති විට <xliff:g id="app" example="Tasker">%1$s</xliff:g></string>
-    <string name="speech_control_ask_locked_title">උපාංගය අගුළු දමා ඇති විට <xliff:g id="app" example="Tasker">%1$s</xliff:g> හට SandFly හරහා කතා කිරීමට ඉඩ දෙන්නද?</string>
-    <string name="speech_control_ask_locked_text">උපාංගය අගුළු දමා ඇති විට එයට ඔබේ SandFly හඬින් පෙළ කිව හැක. “ඉඩ දෙන්න” සඳහා උපාංගය අගුළු හැර තිබිය යුතුය. ඔබට මෙය “සැකසීම්” > “කථනය” > “වෙනත් යෙදුම්වලට කතා කිරීමට ඉඩ දෙන්න” යටතේ වෙනස් කළ හැක.</string>
-    <string name="permission_speak_when_locked_label">උපාංගය අගුළු දමා ඇති විට SandFly හරහා කතා කිරීම</string>
-    <string name="permission_speak_when_locked_description">උපාංගය අගුළු දමා ඇති විට ඔබේ SandFly කටහඬින් පෙළ කීමට ඉල්ලීමට යෙදුමට ඉඩ දෙයි. එයට පෙර SandFly ඔබෙන් වෙනම අසයි.</string>
+    <string name="speech_control_ask_locked_title">උපාංගය අගුළු දමා ඇති විට <xliff:g id="app" example="Tasker">%1$s</xliff:g> හට Karsa හරහා කතා කිරීමට ඉඩ දෙන්නද?</string>
+    <string name="speech_control_ask_locked_text">උපාංගය අගුළු දමා ඇති විට එයට ඔබේ Karsa හඬින් පෙළ කිව හැක. “ඉඩ දෙන්න” සඳහා උපාංගය අගුළු හැර තිබිය යුතුය. ඔබට මෙය “සැකසීම්” > “කථනය” > “වෙනත් යෙදුම්වලට කතා කිරීමට ඉඩ දෙන්න” යටතේ වෙනස් කළ හැක.</string>
+    <string name="permission_speak_when_locked_label">උපාංගය අගුළු දමා ඇති විට Karsa හරහා කතා කිරීම</string>
+    <string name="permission_speak_when_locked_description">උපාංගය අගුළු දමා ඇති විට ඔබේ Karsa කටහඬින් පෙළ කීමට ඉල්ලීමට යෙදුමට ඉඩ දෙයි. එයට පෙර Karsa ඔබෙන් වෙනම අසයි.</string>
     <string name="title_pref_category_back_tap">පිටුපස තට්ටු කිරීම</string>
     <string name="title_pref_keep_speech_off_casts">විකාශය කරන අතරතුර කථනය දුරකථනයේම තබන්න</string>
     <string name="title_pref_app_shortcuts">යෙදුම් කෙටිමං</string>
@@ -2011,7 +2011,7 @@
     <string name="pref_speak_grid_positions_title">දැල සහ වගු තොරතුරු කියන්න</string>
     <string name="pref_speak_role_without_pause_title">විරාමයකින් තොරව අයිතමයේ වර්ගය කියන්න</string>
     <string name="title_pref_speak_actions_available">ක්‍රියා ලබා ගත හැකි බව කියවන්න</string>
-    <string name="title_pref_overview">SandFly හි දළ විශ්ලේෂණය භාවිත කරන්න</string>
+    <string name="title_pref_overview">Karsa හි දළ විශ්ලේෂණය භාවිත කරන්න</string>
     <string name="title_pref_overview_newest_last">නවතම යෙදුම පතුලේ</string>
     <string name="title_pref_overview_columns">තීරු</string>
     <string name="overview_title">දළ විශ්ලේෂණය</string>
@@ -2082,7 +2082,7 @@
     <string name="title_pref_phonetic_letters_review">සමාලෝචනය කරන විට අකුරු ශබ්දානුසාරයෙන් කියන්න</string>
     <string name="title_pref_phonetic_letters_typing">ටයිප් කරන විට අකුරු ශබ්දානුසාරයෙන් කියන්න</string>
     <string name="overview_shizuku_not_running">Shizuku ක්‍රියාත්මක නොවේ</string>
-    <string name="overview_shizuku_not_allowed">Shizuku විසින් SandFly වෙත ඉඩ නොදේ</string>
+    <string name="overview_shizuku_not_allowed">Shizuku විසින් Karsa වෙත ඉඩ නොදේ</string>
     <string name="overview_no_older_app">පරණ යෙදුමක් නැත</string>
     <string name="overview_no_newer_app">අලුත් යෙදුමක් නැත</string>
     <string name="stream_volume_needs_access">මෙම හඬ පරිමාව වෙනස් කිරීමට බාධා නොකරන්න ප්‍රවේශයට ඉඩ දෙන්න.</string>
@@ -2122,6 +2122,11 @@
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">පහළ දකුණු කොන ද්විත්ව-තට්ටු කර අල්ලාගෙන සිටින්න</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">පහළ දකුණු කොන ත්‍රිත්ව-තට්ටු කර අල්ලාගෙන සිටින්න</string>
     <string name="title_pref_swipe_start_time">ඉංගිත ආරම්භ කාලය</string>
+    <string name="title_pref_swipe_distance">ස්වයිප් දුර</string>
+    <string name="value_swipe_distance_very_short">ඉතා කෙටි (0.5 සෙ.මී.)</string>
+    <string name="value_swipe_distance_short_default">කෙටි (0.7 සෙ.මී., පෙරනිමි)</string>
+    <string name="value_swipe_distance_standard">සම්මත (1.0 සෙ.මී.)</string>
+    <string name="value_swipe_distance_long">දිගු (1.3 සෙ.මී.)</string>
     <string name="title_pref_swipes_before_lift">ඇඟිල්ල ඔසවන්නට පෙර ස්වයිප් හඳුනාගන්න</string>
     <string name="summary_pref_swipes_before_lift">ඉදිරියට පසුපසට සහ කෝණික ඉංගිත අක්‍රිය කරයි.</string>
     <string name="title_pref_corner_size_mm">කොනේ ප්‍රමාණය</string>
@@ -2148,7 +2153,7 @@
     <item>@string/text_entity_phone</item>
     <item>@string/text_entity_code</item>
   </string-array>
-    <string name="value_keep_models_until_stopped">SandFly නවතින තුරු</string>
+    <string name="value_keep_models_until_stopped">Karsa නවතින තුරු</string>
     <string name="title_pref_model_download_server">ආකෘති බාගැනීමේ සේවාදායකය</string>
     <string name="title_pref_settings_profiles">සැකසුම් පැතිකඩ</string>
     <string name="title_pref_new_settings_profile">නව සැකසුම් පැතිකඩ</string>
@@ -2228,8 +2233,8 @@
     <string name="screen_on_low_battery_20" formatted="false">20%ට අඩු</string>
     <string name="screen_on_low_battery_30" formatted="false">30%ට අඩු</string>
     <string name="screen_on_low_battery_50" formatted="false">50%ට අඩු</string>
-    <string name="permission_direct_touch_label">SandFly යෙදුමට සෘජු ස්පර්ශය ලබා දෙන තැන් තෝරන්න</string>
-    <string name="permission_direct_touch_description">යෙදුම ඉදිරියෙන් ඇති අතරතුර, එහි තිරයේ කොටස් සඳහා SandFly සෘජු ස්පර්ශය ක්‍රියාත්මක හෝ අක්‍රිය කිරීමට යෙදුමට ඉඩ දෙයි. ඔබට SandFly සැකසීම් තුළ යෙදුම සඳහා සෘජු ස්පර්ශය අක්‍රිය කළ හැක.</string>
+    <string name="permission_direct_touch_label">Karsa යෙදුමට සෘජු ස්පර්ශය ලබා දෙන තැන් තෝරන්න</string>
+    <string name="permission_direct_touch_description">යෙදුම ඉදිරියෙන් ඇති අතරතුර, එහි තිරයේ කොටස් සඳහා Karsa සෘජු ස්පර්ශය ක්‍රියාත්මක හෝ අක්‍රිය කිරීමට යෙදුමට ඉඩ දෙයි. ඔබට Karsa සැකසීම් තුළ යෙදුම සඳහා සෘජු ස්පර්ශය අක්‍රිය කළ හැක.</string>
     <string name="punctuation_none">කිසිවක් නැත</string>
     <string name="title_pref_punctuation_none_keep_meaning">අර්ථය වෙනස් කරන සංකේත කියන්න</string>
     <string name="title_pref_version_history">අනුවාද ඉතිහාසය</string>
@@ -2714,13 +2719,13 @@
     <string name="title_pref_wrap_around_reading_controls">කියවීම් පාලනවල ආරම්භයට ආපසු යන්න</string>
     <string name="title_pref_leave_system_bars">තත්ත්ව තීරුවෙන් සහ සංචාලන තීරුවෙන් වෙනත් කවුළුවලට යන්න</string>
     <string name="title_pref_volume_change_silent_while_speaking">කතා කරන අතරතුර කථන ශබ්ද තීව්‍රතාවය නිහඬව වෙනස් කරන්න</string>
-    <string name="title_pref_volume_keys_take_all">SandFly සෑම හඬ පරිමා යතුරු එබීමක්ම හසුරුවයි</string>
+    <string name="title_pref_volume_keys_take_all">Karsa සෑම හඬ පරිමා යතුරු එබීමක්ම හසුරුවයි</string>
     <string name="title_pref_volume_keys_hide_panel">හඬ පරිමා පැනලය සඟවන්න</string>
     <string name="title_pref_volume_keys_screen_off">තිරය ක්‍රියාවිරහිත විට හඬ පරිමා යතුරු කෙටිමං</string>
     <string name="title_pref_volume_up_press">හඬ පරිමාව වැඩි කිරීමේ යතුර එබීම</string>
     <string name="title_pref_volume_down_press">හඬ පරිමාව අඩු කිරීමේ යතුර එබීම</string>
-    <string name="title_pref_sandfly_keyboard_double_press">දෙවරක් එබීමේ අනුලකුණු</string>
-    <string name="title_pref_sandfly_keyboard_double_space_period">ඉඩ යතුර දෙවරක් එබීම තිතක් ටයිප් කරයි</string>
+    <string name="title_pref_karsa_keyboard_double_press">දෙවරක් එබීමේ අනුලකුණු</string>
+    <string name="title_pref_karsa_keyboard_double_space_period">ඉඩ යතුර දෙවරක් එබීම තිතක් ටයිප් කරයි</string>
     <string name="double_press_add">යතුරක් එක් කරන්න</string>
     <string name="double_press_item"><xliff:g id="key" example="g">%1$s</xliff:g>: <xliff:g id="characters" example="ğ">%2$s</xliff:g></string>
     <string name="double_press_key">යතුර</string>
@@ -2776,7 +2781,7 @@
     <string name="keycombo_menu_toggle_key_practice">යතුරු පුවරු පුහුණුව ක්‍රියාත්මක හෝ ක්‍රියාවිරහිත කරන්න</string>
     <string name="key_practice_on">යතුරු පුවරු පුහුණුව ක්‍රියාත්මකයි</string>
     <string name="key_practice_off">යතුරු පුවරු පුහුණුව ක්‍රියාවිරහිතයි</string>
-    <string name="key_practice_sandfly_key">SandFly යතුර</string>
+    <string name="key_practice_karsa_key">Karsa යතුර</string>
     <string name="key_practice_title">යතුරු පුවරු පුහුණුව</string>
     <string name="key_practice_summary">ඔබන ලද සෑම යතුරක්ම සහ එහි විධානය, එය ක්‍රියාත්මක කරනවා වෙනුවට කියයි. ආපසු හෝ Escape එබීමෙන් එය ක්‍රියාවිරහිත වේ.</string>
     <string name="keycombo_menu_touch_hold_focus">ෆෝකස් කළ අයිතමය මත ස්පර්ශය අල්ලා සිටින්න</string>
@@ -2785,12 +2790,12 @@
     <string name="touch_hold_unavailable">නොමැත</string>
     <string name="touch_hold_no_focus">කිසිදු අයිතමයක් නාභිගත කර නැත</string>
     <string name="title_pref_speak_password_characters">මුරපද අනුලකුණු කියන්න</string>
-    <string name="summary_pref_speak_password_characters">SandFly යතුරු පුවරුව සමඟ, මුරපද ක්ෂේත්‍රවල ටයිප් කළ, මැකූ සහ කර්සරය පසු කළ අනුලකුණු කියයි</string>
+    <string name="summary_pref_speak_password_characters">Karsa යතුරු පුවරුව සමඟ, මුරපද ක්ෂේත්‍රවල ටයිප් කළ, මැකූ සහ කර්සරය පසු කළ අනුලකුණු කියයි</string>
     <string name="shortcut_spell_password_field">මුරපද ක්ෂේත්‍රය අකුරින් අකුර කියන්න</string>
-    <string name="sandfly_keyboard_password_character"><xliff:g id="position" example="2">%1$d</xliff:g> <xliff:g id="character" example="capital B">%2$s</xliff:g></string>
-    <string name="sandfly_keyboard_not_password_field">මුරපද ක්ෂේත්‍රයක් නොවේ</string>
-    <string name="sandfly_keyboard_password_not_available">මුරපද ක්ෂේත්‍රයේ පෙළ නොමැත</string>
-    <string name="sandfly_keyboard_password_not_read">මුරපද ක්ෂේත්‍රවල කියවනු නොලැබේ</string>
+    <string name="karsa_keyboard_password_character"><xliff:g id="position" example="2">%1$d</xliff:g> <xliff:g id="character" example="capital B">%2$s</xliff:g></string>
+    <string name="karsa_keyboard_not_password_field">මුරපද ක්ෂේත්‍රයක් නොවේ</string>
+    <string name="karsa_keyboard_password_not_available">මුරපද ක්ෂේත්‍රයේ පෙළ නොමැත</string>
+    <string name="karsa_keyboard_password_not_read">මුරපද ක්ෂේත්‍රවල කියවනු නොලැබේ</string>
     <string name="title_pref_voice_profile_play_sample">නියැදිය වාදනය කරන්න</string>
     <string name="voice_profile_sample_text">මෙය මෙම හඬ පැතිකඩේ නියැදියකි.</string>
     <string name="voice_profile_sample_failed">නියැදිය වාදනය නොවීය</string>
@@ -2820,8 +2825,8 @@
     <string name="shortcut_title_app_tiles">යෙදුම් ටයිල්</string>
     <string name="shortcut_title_system_tiles">පද්ධති ටයිල්</string>
     <string name="app_shortcut_needs_shizuku">යෙදුම් කෙටිමඟට adb හෝ නොරැහැන් නිදොස්කරණය හරහා ආරම්භ කළ Shizuku අවශ්‍යයි</string>
-    <string name="deprecated_api_title"><xliff:g id="app" example="Example Game">%1$s</xliff:g> අත්හිටවූ SandFly API නම් භාවිත කරයි</string>
-    <string name="deprecated_api_replace"><xliff:g id="deprecated_name" example="fyi.quin.backtalk.action.SPEAK">%1$s</xliff:g> වෙනුවට <xliff:g id="name" example="io.github.aaron_gh.sandfly.action.SPEAK">%2$s</xliff:g> භාවිත කරන්න.</string>
+    <string name="deprecated_api_title"><xliff:g id="app" example="Example Game">%1$s</xliff:g> අත්හිටවූ Karsa API නම් භාවිත කරයි</string>
+    <string name="deprecated_api_replace"><xliff:g id="deprecated_name" example="fyi.quin.backtalk.action.SPEAK">%1$s</xliff:g> වෙනුවට <xliff:g id="name" example="io.github.starkrush123.karsa.action.SPEAK">%2$s</xliff:g> භාවිත කරන්න.</string>
   <string name="value_focus_delay_500ms">තත්පර 0.5</string>
   <string name="value_focus_delay_750ms">තත්පර 0.75</string>
   <string name="value_focus_delay_1000ms">තත්පර 1</string>
@@ -2837,25 +2842,25 @@
     <string name="speak_position_text_paragraph">අක්ෂර <xliff:g id="length" example="800">%2$d</xliff:g> න් <xliff:g id="character" example="120">%1$d</xliff:g>, ඡේද <xliff:g id="paragraphs" example="5">%4$d</xliff:g> න් <xliff:g id="paragraph" example="2">%3$d</xliff:g>, <xliff:g id="percent" example="15">%5$d</xliff:g>%%</string>
     <string name="speak_position_scroll">අනුචලන ස්ථානය <xliff:g id="percent" example="40">%1$d</xliff:g>%%</string>
     <string name="shortcut_new_line">නව පේළිය</string>
-    <string name="title_pref_sandfly_keyboard_autocorrect">ස්වයංක්‍රීය නිවැරදි කිරීම</string>
-    <string name="title_pref_sandfly_keyboard_suggestions">වචන යෝජනා</string>
-    <string name="title_pref_sandfly_keyboard_suggestion_pause">යෝජනාව කියන්න</string>
-    <string name="value_sandfly_keyboard_suggestion_pause_off">ක්‍රියාවිරහිතයි</string>
-    <string name="value_sandfly_keyboard_suggestion_pause_immediately">වහාම</string>
-    <string name="title_pref_sandfly_keyboard_enter_types_suggestion">Enter මගින් කියූ යෝජනාව ටයිප් කරයි</string>
-    <string name="sandfly_keyboard_pending_correction"><xliff:g id="word" example="receive">%1$s</xliff:g>, නිවැරදි කිරීම</string>
-    <string name="title_pref_sandfly_keyboard_word_language">වචන ලැයිස්තු භාෂාව</string>
+    <string name="title_pref_karsa_keyboard_autocorrect">ස්වයංක්‍රීය නිවැරදි කිරීම</string>
+    <string name="title_pref_karsa_keyboard_suggestions">වචන යෝජනා</string>
+    <string name="title_pref_karsa_keyboard_suggestion_pause">යෝජනාව කියන්න</string>
+    <string name="value_karsa_keyboard_suggestion_pause_off">ක්‍රියාවිරහිතයි</string>
+    <string name="value_karsa_keyboard_suggestion_pause_immediately">වහාම</string>
+    <string name="title_pref_karsa_keyboard_enter_types_suggestion">Enter මගින් කියූ යෝජනාව ටයිප් කරයි</string>
+    <string name="karsa_keyboard_pending_correction"><xliff:g id="word" example="receive">%1$s</xliff:g>, නිවැරදි කිරීම</string>
+    <string name="title_pref_karsa_keyboard_word_language">වචන ලැයිස්තු භාෂාව</string>
     <string name="value_word_language_system">පද්ධති භාෂාව</string>
-    <string name="title_pref_sandfly_keyboard_delete_learned_words">ඉගෙන ගත් වචන මකන්න</string>
-    <string name="sandfly_keyboard_learned_words_deleted">ඉගෙන ගත් වචන මකා දමන ලදී</string>
+    <string name="title_pref_karsa_keyboard_delete_learned_words">ඉගෙන ගත් වචන මකන්න</string>
+    <string name="karsa_keyboard_learned_words_deleted">ඉගෙන ගත් වචන මකා දමන ලදී</string>
     <string name="shortcut_next_word_suggestion">ඊළඟ වචන යෝජනාව</string>
     <string name="shortcut_previous_word_suggestion">පෙර වචන යෝජනාව</string>
     <string name="shortcut_type_word_suggestion">වචන යෝජනාව ටයිප් කරන්න</string>
-    <string name="sandfly_keyboard_no_suggestions">යෝජනා නැත</string>
-    <string name="sandfly_keyboard_suggestions_off">වචන යෝජනා ක්‍රියාවිරහිතයි</string>
-    <string name="sandfly_keyboard_no_word_list">මෙම භාෂාව සඳහා වචන ලැයිස්තුවක් නැත</string>
-    <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, නිවැරදි කළා</string>
-    <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, නිවැරදි කිරීම අහෝසි කළා</string>
+    <string name="karsa_keyboard_no_suggestions">යෝජනා නැත</string>
+    <string name="karsa_keyboard_suggestions_off">වචන යෝජනා ක්‍රියාවිරහිතයි</string>
+    <string name="karsa_keyboard_no_word_list">මෙම භාෂාව සඳහා වචන ලැයිස්තුවක් නැත</string>
+    <string name="karsa_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, නිවැරදි කළා</string>
+    <string name="karsa_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, නිවැරදි කිරීම අහෝසි කළා</string>
     <string name="word_suggestions_hint">තේරීමට ඉහළට හෝ පහළට ස්වයිප් කර, ටයිප් කිරීමට දෙවරක් තට්ටු කරන්න</string>
     <string name="title_pref_cyrillic_text_recognition">සිරිලික් පෙළ හඳුනාගැනීම</string>
     <string name="cyrillic_text_model_missing"><xliff:g id="language" example="Russian">%1$s</xliff:g> සඳහා පෙළ හඳුනාගැනීමේ මාදිලියක් නැත. රූප සහ තිර විස්තර, සිරිලික් පෙළ හඳුනාගැනීම යටතේ එය බාගන්න.</string>

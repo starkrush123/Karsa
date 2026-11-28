@@ -160,7 +160,7 @@
     <string name="script_builder_speech_find">바꿀 텍스트</string>
     <string name="script_builder_speech_replace_with">바꿀 내용</string>
     <string name="script_builder_speech_text">텍스트</string>
-    <string name="script_builder_speech_text_help">{text}는 SandFly가 읽을 내용입니다.</string>
+    <string name="script_builder_speech_text_help">{text}는 Karsa가 읽을 내용입니다.</string>
     <string name="script_builder_when_app_leave">앱이 닫힐 때</string>
     <string name="script_builder_when_text_change">텍스트가 바뀔 때</string>
     <string name="script_builder_when_content_change">화면이 바뀔 때</string>
@@ -180,7 +180,7 @@
     <string name="script_builder_time">시간</string>
     <string name="script_builder_time_error">08:30 형식으로 시간을 입력하세요</string>
     <string name="script_builder_command_defaults">공유 시 기본값</string>
-    <string name="script_builder_command_menu">SandFly 메뉴에 표시</string>
+    <string name="script_builder_command_menu">Karsa 메뉴에 표시</string>
     <string name="script_builder_command_control">읽기 제어 설정으로 사용</string>
     <string name="script_builder_command_gesture">동작</string>
     <string name="script_builder_command_keys">키</string>
@@ -215,7 +215,7 @@
         <item quantity="other">최대 %1$d단계</item>
     </plurals>
     <string name="script_builder_change_speech">읽는 내용 변경</string>
-    <string name="script_builder_change_speech_summary">SandFly가 항목에 대해 읽는 내용 제거, 바꾸기 또는 순서 변경</string>
+    <string name="script_builder_change_speech_summary">Karsa가 항목에 대해 읽는 내용 제거, 바꾸기 또는 순서 변경</string>
     <string name="script_builder_edits">편집 내용</string>
     <string name="script_builder_add_edit">편집 추가</string>
     <string name="script_builder_edit_remove">텍스트 제거</string>
@@ -265,9 +265,9 @@
     <string name="script_builder_read_place">내부 항목 %1$s</string>
     <string name="script_builder_read_text_before">앞에 붙일 텍스트</string>
     <string name="script_builder_read_above">비어 있으면 위 항목 사용</string>
-    <string name="script_ai_build">SandFly Pro로 스크립트 만들기</string>
-    <string name="script_ai_change">SandFly Pro로 변경</string>
-    <string name="script_ai_review">SandFly Pro가 작성함</string>
+    <string name="script_ai_build">Karsa Pro로 스크립트 만들기</string>
+    <string name="script_ai_change">Karsa Pro로 변경</string>
+    <string name="script_ai_review">Karsa Pro가 작성함</string>
     <string name="script_ai_held">수락하기 전까지 허용되지 않음: %1$s</string>
     <string name="script_ai_accept">수락</string>
     <string name="script_ai_ask_changes">변경 요청</string>

@@ -166,7 +166,7 @@
     <string name="script_builder_speech_find">Besedilo za zamenjavo</string>
     <string name="script_builder_speech_replace_with">Zamenjaj z</string>
     <string name="script_builder_speech_text">Besedilo</string>
-    <string name="script_builder_speech_text_help">{text} je to, kar bi izgovoril SandFly.</string>
+    <string name="script_builder_speech_text_help">{text} je to, kar bi izgovoril Karsa.</string>
     <string name="script_builder_when_app_leave">Ko se aplikacija zapre</string>
     <string name="script_builder_when_text_change">Ko se besedilo spremeni</string>
     <string name="script_builder_when_content_change">Ko se zaslon spremeni</string>
@@ -186,7 +186,7 @@
     <string name="script_builder_time">Čas</string>
     <string name="script_builder_time_error">Vnesite čas, na primer 08:30</string>
     <string name="script_builder_command_defaults">Privzeto ob deljenju</string>
-    <string name="script_builder_command_menu">V meniju SandFly</string>
+    <string name="script_builder_command_menu">V meniju Karsa</string>
     <string name="script_builder_command_control">Kot kontrolnik za branje</string>
     <string name="script_builder_command_gesture">Poteza</string>
     <string name="script_builder_command_keys">Tipke</string>
@@ -227,7 +227,7 @@
         <item quantity="other">Do %1$d ravni</item>
     </plurals>
     <string name="script_builder_change_speech">Spremeni govor</string>
-    <string name="script_builder_change_speech_summary">Odstrani, zamenjaj ali prerazporedi, kar SandFly izgovori za element</string>
+    <string name="script_builder_change_speech_summary">Odstrani, zamenjaj ali prerazporedi, kar Karsa izgovori za element</string>
     <string name="script_builder_edits">Urejanja</string>
     <string name="script_builder_add_edit">Dodaj urejanje</string>
     <string name="script_builder_edit_remove">Odstrani besedilo</string>
@@ -286,9 +286,9 @@
     <string name="script_builder_read_place">Element %1$s v njem</string>
     <string name="script_builder_read_text_before">Besedilo pred njim</string>
     <string name="script_builder_read_above">Če je prazen, uporabi element zgoraj</string>
-    <string name="script_ai_build">Zgradi skript s SandFly Pro</string>
-    <string name="script_ai_change">Spremeni s SandFly Pro</string>
-    <string name="script_ai_review">Napisal SandFly Pro</string>
+    <string name="script_ai_build">Zgradi skript s Karsa Pro</string>
+    <string name="script_ai_change">Spremeni s Karsa Pro</string>
+    <string name="script_ai_review">Napisal Karsa Pro</string>
     <string name="script_ai_held">Ni dovoljeno do sprejetja: %1$s</string>
     <string name="script_ai_accept">Sprejmi</string>
     <string name="script_ai_ask_changes">Zahtevaj spremembe</string>

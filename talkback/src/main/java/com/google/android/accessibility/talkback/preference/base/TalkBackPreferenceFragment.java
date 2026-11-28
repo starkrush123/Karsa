@@ -131,10 +131,10 @@ public class TalkBackPreferenceFragment extends TalkbackBaseFragment {
     }
 
     if (FormFactorUtils.isAndroidWear()) {
-      // A watch keeps the switches of the SandFly menu.
-      Preference sandflyMenu = findPreference(getString(R.string.pref_category_manage_context_menu_key));
-      if (sandflyMenu != null) {
-        sandflyMenu.setFragment(ContextMenuFragment.class.getName());
+      // A watch keeps the switches of the Karsa menu.
+      Preference karsaMenu = findPreference(getString(R.string.pref_category_manage_context_menu_key));
+      if (karsaMenu != null) {
+        karsaMenu.setFragment(ContextMenuFragment.class.getName());
       }
     }
     SettingsSearch.addSearchItem(getPreferenceScreen(), () -> SettingsSearch.searchSettings(this));

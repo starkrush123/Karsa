@@ -36,7 +36,7 @@ import kotlin.system.exitProcess
  * Arguments: the app's package name, its user ID and the broadcast's action.
  */
 object RootShellMain {
-  private const val TAG = "SandFlyRootShell"
+  private const val TAG = "KarsaRootShell"
 
   @JvmStatic
   fun main(args: Array<String>) {

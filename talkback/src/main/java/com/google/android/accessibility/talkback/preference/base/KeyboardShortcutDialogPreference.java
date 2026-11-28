@@ -43,7 +43,7 @@ import com.google.android.accessibility.talkback.keyboard.KeyComboManager;
 import com.google.android.accessibility.talkback.keyboard.KeyComboModel;
 import com.google.android.accessibility.talkback.keyboard.KeyPresses;
 import com.google.android.accessibility.talkback.keyboard.NewKeyComboModel;
-import com.google.android.accessibility.talkback.keyboard.SandFlyKey;
+import com.google.android.accessibility.talkback.keyboard.KarsaKey;
 import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils;
 import com.google.android.accessibility.utils.Performance.EventId;
 import com.google.android.accessibility.utils.ServiceKeyEventListener;
@@ -60,8 +60,8 @@ import java.util.function.Consumer;
  */
 public class KeyboardShortcutDialogPreference extends Preference
     implements DialogInterface.OnKeyListener, ServiceKeyEventListener {
-  /** The longest time between the SandFly key's two presses that records it pressed twice. */
-  private static final long SANDFLY_KEY_TWICE_MS = 500;
+  /** The longest time between the Karsa key's two presses that records it pressed twice. */
+  private static final long KARSA_KEY_TWICE_MS = 500;
   // No Enter press that saved is waiting for its key up.
   private static final long NO_SAVING_ENTER = -1;
 
@@ -92,8 +92,8 @@ public class KeyboardShortcutDialogPreference extends Preference
   // The down time of the Enter press that saved, so only that press's key up is consumed too. The
   // key up may go elsewhere once the dialog closes or the "Key already in use" dialog opens.
   private long savingEnterDownTime = NO_SAVING_ENTER;
-  // When the SandFly key alone was last pressed in the dialog, to record it pressed twice.
-  private long sandFlyKeyDownTime;
+  // When the Karsa key alone was last pressed in the dialog, to record it pressed twice.
+  private long karsaKeyDownTime;
   private String summary;
 
   /** Defines the state of the sequence key mode. */
@@ -293,7 +293,7 @@ public class KeyboardShortcutDialogPreference extends Preference
     // won't be used and must not be used in this function.
     KeyCombo keyCombo = new KeyCombo(keyComboCode, /* triggerModifierUsed= */ false);
     int triggerModifier = getTriggerModifier();
-    // The SandFly key is used only when all of it is pressed: Ctrl alone isn't Ctrl + Alt.
+    // The Karsa key is used only when all of it is pressed: Ctrl alone isn't Ctrl + Alt.
     boolean triggerModifierUsed =
         triggerModifier != KeyComboModel.NO_MODIFIER
             && (keyCombo.getModifiers() & triggerModifier) == triggerModifier;
@@ -336,21 +336,21 @@ public class KeyboardShortcutDialogPreference extends Preference
     return keyComboManager.getKeyComboModel().getTriggerModifier();
   }
 
-  /** Returns whether [event] has no modifiers, a held SandFly key such as Insert among them. */
+  /** Returns whether [event] has no modifiers, a held Karsa key such as Insert among them. */
   private boolean hasNoModifiers(KeyEvent event) {
     return keyComboManager.modifiersOf(event) == KeyComboModel.NO_MODIFIER;
   }
 
-  /** Returns whether [event] releases the SandFly key, or a key of it. */
-  private boolean isSandFlyKeyRelease(KeyEvent event) {
+  /** Returns whether [event] releases the Karsa key, or a key of it. */
+  private boolean isKarsaKeyRelease(KeyEvent event) {
     if (event.getAction() != KeyEvent.ACTION_UP) {
       return false;
     }
-    @Nullable SandFlyKey sandFlyKey = keyComboManager.getSandFlyKey();
-    if (sandFlyKey == null) {
+    @Nullable KarsaKey karsaKey = keyComboManager.getKarsaKey();
+    if (karsaKey == null) {
       return false;
     }
-    return sandFlyKey.hasKey(event.getKeyCode());
+    return karsaKey.hasKey(event.getKeyCode());
   }
 
   private void setKeyEventSource(int keyEventSource) {
@@ -432,30 +432,30 @@ public class KeyboardShortcutDialogPreference extends Preference
       return consume;
     }
 
-    // The SandFly key pressed twice, alone, turns browse mode on and off.
-    @Nullable SandFlyKey sandFlyKey = keyComboManager.getSandFlyKey();
+    // The Karsa key pressed twice, alone, turns browse mode on and off.
+    @Nullable KarsaKey karsaKey = keyComboManager.getKarsaKey();
     // Key downs only: the release of the first press isn't a second press. Meta and Alt count too,
     // which are modifiers rather than held keys.
-    if (canTakeSandFlyKeyPressedTwice()
-        && sandFlyKey != null
-        && sandFlyKey.getCanBePressedTwice()
+    if (canTakeKarsaKeyPressedTwice()
+        && karsaKey != null
+        && karsaKey.getCanBePressedTwice()
         && event.getAction() == KeyEvent.ACTION_DOWN
-        && (sandFlyKey.isHeldKey()
-            ? sandFlyKey.isKey(event)
-            : sandFlyKey.hasKey(event.getKeyCode()))
+        && (karsaKey.isHeldKey()
+            ? karsaKey.isKey(event)
+            : karsaKey.hasKey(event.getKeyCode()))
         && event.getRepeatCount() == 0) {
-      if (event.getEventTime() - sandFlyKeyDownTime < SANDFLY_KEY_TWICE_MS) {
-        sandFlyKeyDownTime = 0;
-        this.tempKeyCombo = KeyCombo.sandFlyKeyPressedTwice();
+      if (event.getEventTime() - karsaKeyDownTime < KARSA_KEY_TWICE_MS) {
+        karsaKeyDownTime = 0;
+        this.tempKeyCombo = KeyCombo.karsaKeyPressedTwice();
         if (supportedSequenceKeyInfra) {
           currentSequenceKeyState = STATE_PREFIX_KEY_NOT_PRESSED;
         }
         updateKeyAssignmentText();
         return true;
       }
-      sandFlyKeyDownTime = event.getEventTime();
+      karsaKeyDownTime = event.getEventTime();
     } else if (event.getAction() == KeyEvent.ACTION_DOWN) {
-      sandFlyKeyDownTime = 0;
+      karsaKeyDownTime = 0;
     }
 
     if (event.getKeyCode() == KeyEvent.KEYCODE_DEL && hasNoModifiers(event)) {
@@ -503,7 +503,7 @@ public class KeyboardShortcutDialogPreference extends Preference
           currentSequenceKeyState = STATE_PREFIX_KEY_PRESSED;
           triggerModifierUp = false;
         } else {
-          setTemporaryKeyCombo(keyComboManager.getKeyComboCodeWithSandFlyKey(event));
+          setTemporaryKeyCombo(keyComboManager.getKeyComboCodeWithKarsaKey(event));
         }
         updateKeyAssignmentText();
         return true;
@@ -558,13 +558,13 @@ public class KeyboardShortcutDialogPreference extends Preference
         } else {
           // Scenario 4: Abort the sequence key assignment and treat the keyevent as a normal key
           // combo.
-          setTemporaryKeyCombo(keyComboManager.getKeyComboCodeWithSandFlyKey(event));
+          setTemporaryKeyCombo(keyComboManager.getKeyComboCodeWithKarsaKey(event));
           currentSequenceKeyState = STATE_PREFIX_KEY_NOT_PRESSED;
         }
         updateKeyAssignmentText();
       }
     } else {
-      setTemporaryKeyCombo(keyComboManager.getKeyComboCodeWithSandFlyKey(event));
+      setTemporaryKeyCombo(keyComboManager.getKeyComboCodeWithKarsaKey(event));
       updateKeyAssignmentText();
     }
 
@@ -581,7 +581,7 @@ public class KeyboardShortcutDialogPreference extends Preference
     }
 
     // Check if a key up event is trigger modifier.
-    if (isSandFlyKeyRelease(event)) {
+    if (isKarsaKeyRelease(event)) {
       triggerModifierUp = true;
     }
 
@@ -594,7 +594,7 @@ public class KeyboardShortcutDialogPreference extends Preference
     }
 
     // Let the system handle the shift + tab key event and the tab key event when sequence key infra
-    // is supported, unless a held SandFly key such as Insert makes it a shortcut.
+    // is supported, unless a held Karsa key such as Insert makes it a shortcut.
     if (supportedSequenceKeyInfra
         && (keyComboManager.modifiersOf(event) & KeyComboModel.HELD_KEY_MODIFIER) == 0) {
       if (event.getKeyCode() == KeyEvent.KEYCODE_TAB
@@ -653,7 +653,7 @@ public class KeyboardShortcutDialogPreference extends Preference
 
   /**
    * Whether the keymap takes presses as Key Mapper does, as the keyboard phone keymap does: keys
-   * without the SandFly key, modifier keys pressed on their own, either pressed twice, and modifier
+   * without the Karsa key, modifier keys pressed on their own, either pressed twice, and modifier
    * keys held down.
    */
   private boolean recordsPresses() {
@@ -718,7 +718,7 @@ public class KeyboardShortcutDialogPreference extends Preference
       }
       return true;
     }
-    @Nullable SandFlyKey sandFlyKey = keyComboManager.getSandFlyKey();
+    @Nullable KarsaKey karsaKey = keyComboManager.getKarsaKey();
     int trigger = getTriggerModifier();
     if (down) {
       if (pressKeysDown.isEmpty()) {
@@ -727,7 +727,7 @@ public class KeyboardShortcutDialogPreference extends Preference
         pressHeld = false;
       }
       pressKeysDown.add(keyCode);
-      int bit = KeyPresses.modifierBitOf(event, sandFlyKey);
+      int bit = KeyPresses.modifierBitOf(event, karsaKey);
       if (bit != 0) {
         if (pressOnlyModifiers) {
           pressModifiers |= bit;
@@ -739,10 +739,10 @@ public class KeyboardShortcutDialogPreference extends Preference
       pressOnlyModifiers = false;
       pressHandler.removeCallbacks(pressHoldCheck);
       boolean heldDown =
-          sandFlyKey != null
-              && sandFlyKey.isHeldKey()
-              && pressKeysDown.contains(sandFlyKey.getKeyCode());
-      KeyCombo combo = KeyPresses.keyComboOf(event, sandFlyKey, heldDown, trigger);
+          karsaKey != null
+              && karsaKey.isHeldKey()
+              && pressKeysDown.contains(karsaKey.getKeyCode());
+      KeyCombo combo = KeyPresses.keyComboOf(event, karsaKey, heldDown, trigger);
       record(combo, /* allowTwice= */ true, event.getEventTime());
       // Held down, it is the key held.
       pressHandler.removeCallbacks(pressKeyHoldCheck);
@@ -799,7 +799,7 @@ public class KeyboardShortcutDialogPreference extends Preference
   /**
    * Takes key presses again for the shortcut being recorded, only while its dialog shows. Key
    * already in use closes after the shortcut dialog when it saves; taking keys for a closed dialog
-   * would keep every key from SandFly and the apps until SandFly restarts.
+   * would keep every key from Karsa and the apps until Karsa restarts.
    */
   private void takeKeysWhileDialogShows() {
     if (setUpKeyComboDialog != null && setUpKeyComboDialog.isShowing()) {
@@ -1192,14 +1192,14 @@ public class KeyboardShortcutDialogPreference extends Preference
    */
   private boolean isValidKeyCombo(KeyCombo keyCombo) {
     String key = getKey();
-    if (keyCombo.isSandFlyKeyPressedTwice()) {
-      return canTakeSandFlyKeyPressedTwice();
+    if (keyCombo.isKarsaKeyPressedTwice()) {
+      return canTakeKarsaKeyPressedTwice();
     }
     boolean eligible = keyComboManager.getKeyComboModel().isEligibleKeyCombo(keyCombo);
     if (!eligible) {
-      // A command's default keys are eligible even without the SandFly key, such as browse mode's
+      // A command's default keys are eligible even without the Karsa key, such as browse mode's
       // letters and the arrow keys of the NVDA keymap. `isEligibleKeyCombo()` returns false only
-      // when a key combo is assigned but the SandFly key is not used.
+      // when a key combo is assigned but the Karsa key is not used.
       eligible = keyCombo.equals(keyComboManager.getKeyComboModel().getDefaultKeyCombo(key));
     }
 
@@ -1215,11 +1215,11 @@ public class KeyboardShortcutDialogPreference extends Preference
     return validNonSequenceKeyCombo;
   }
 
-  /** Returns whether this is browse mode's shortcut and its SandFly key can be pressed twice. */
-  private boolean canTakeSandFlyKeyPressedTwice() {
-    @Nullable SandFlyKey sandFlyKey = keyComboManager.getSandFlyKey();
-    return sandFlyKey != null
-        && sandFlyKey.getCanBePressedTwice()
+  /** Returns whether this is browse mode's shortcut and its Karsa key can be pressed twice. */
+  private boolean canTakeKarsaKeyPressedTwice() {
+    @Nullable KarsaKey karsaKey = keyComboManager.getKarsaKey();
+    return karsaKey != null
+        && karsaKey.getCanBePressedTwice()
         && getContext()
             .getString(R.string.keycombo_shortcut_other_toggle_browse_mode_extra)
             .equals(getKey());

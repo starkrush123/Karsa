@@ -162,7 +162,7 @@
     <string name="script_builder_speech_find">Κείμενο προς αντικατάσταση</string>
     <string name="script_builder_speech_replace_with">Αντικατάσταση με</string>
     <string name="script_builder_speech_text">Κείμενο</string>
-    <string name="script_builder_speech_text_help">Το {text} είναι αυτό που θα εκφωνούσε το SandFly.</string>
+    <string name="script_builder_speech_text_help">Το {text} είναι αυτό που θα εκφωνούσε το Karsa.</string>
     <string name="script_builder_when_app_leave">Όταν κλείνει η εφαρμογή</string>
     <string name="script_builder_when_text_change">Όταν αλλάζει το κείμενο</string>
     <string name="script_builder_when_content_change">Όταν αλλάζει η οθόνη</string>
@@ -182,7 +182,7 @@
     <string name="script_builder_time">Ώρα</string>
     <string name="script_builder_time_error">Εισαγάγετε ώρα, π.χ. 08:30</string>
     <string name="script_builder_command_defaults">Προεπιλογές κατά την κοινοποίηση</string>
-    <string name="script_builder_command_menu">Στο μενού SandFly</string>
+    <string name="script_builder_command_menu">Στο μενού Karsa</string>
     <string name="script_builder_command_control">Ως στοιχείο ελέγχου ανάγνωσης</string>
     <string name="script_builder_command_gesture">Κίνηση</string>
     <string name="script_builder_command_keys">Πλήκτρα</string>
@@ -219,7 +219,7 @@
         <item quantity="other">Έως %1$d επίπεδα</item>
     </plurals>
     <string name="script_builder_change_speech">Αλλαγή της ομιλίας</string>
-    <string name="script_builder_change_speech_summary">Κατάργηση, αντικατάσταση ή αναδιάταξη όσων εκφωνεί το SandFly για το στοιχείο</string>
+    <string name="script_builder_change_speech_summary">Κατάργηση, αντικατάσταση ή αναδιάταξη όσων εκφωνεί το Karsa για το στοιχείο</string>
     <string name="script_builder_edits">Επεξεργασίες</string>
     <string name="script_builder_add_edit">Προσθήκη επεξεργασίας</string>
     <string name="script_builder_edit_remove">Κατάργηση κειμένου</string>
@@ -272,9 +272,9 @@
     <string name="script_builder_read_place">Στοιχείο %1$s μέσα σε αυτό</string>
     <string name="script_builder_read_text_before">Κείμενο πριν από αυτό</string>
     <string name="script_builder_read_above">Αν είναι κενό, χρήση του στοιχείου από πάνω</string>
-    <string name="script_ai_build">Δημιουργία σεναρίου με το SandFly Pro</string>
-    <string name="script_ai_change">Αλλαγή με το SandFly Pro</string>
-    <string name="script_ai_review">Γράφτηκε από το SandFly Pro</string>
+    <string name="script_ai_build">Δημιουργία σεναρίου με το Karsa Pro</string>
+    <string name="script_ai_change">Αλλαγή με το Karsa Pro</string>
+    <string name="script_ai_review">Γράφτηκε από το Karsa Pro</string>
     <string name="script_ai_held">Δεν επιτρέπεται μέχρι την αποδοχή: %1$s</string>
     <string name="script_ai_accept">Αποδοχή</string>
     <string name="script_ai_ask_changes">Αίτημα αλλαγών</string>

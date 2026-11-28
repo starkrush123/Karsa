@@ -1,6 +1,6 @@
 ## Słownik poleceń głosowych {#appendix-voice-commands}
 
-Poniżej znajdziesz zwroty rozpoznawane przez polską wersję SandFly. Słowa pisane wielkimi literami zastąp nazwą, liczbą lub własną treścią. Na przykład „otwórz APLIKACJĘ” możesz powiedzieć jako „otwórz Chrome”. Słowa w nawiasach możesz pominąć. Ukośnik rozdziela możliwe warianty. Na przykład „opisz (ten) obraz” oznacza „opisz obraz” albo „opisz ten obraz”. W zapisie „pokaż/rozjaśnij ekran” wybierz „pokaż ekran” albo „rozjaśnij ekran”. Wielkość liter i interpunkcja dodana przez rozpoznawanie mowy nie mają znaczenia. Uruchamianie i łączenie poleceń oraz dodawanie własnych zwrotów opisano w [](#voice-commands).
+Poniżej znajdziesz zwroty rozpoznawane przez polską wersję Karsa. Słowa pisane wielkimi literami zastąp nazwą, liczbą lub własną treścią. Na przykład „otwórz APLIKACJĘ” możesz powiedzieć jako „otwórz Chrome”. Słowa w nawiasach możesz pominąć. Ukośnik rozdziela możliwe warianty. Na przykład „opisz (ten) obraz” oznacza „opisz obraz” albo „opisz ten obraz”. W zapisie „pokaż/rozjaśnij ekran” wybierz „pokaż ekran” albo „rozjaśnij ekran”. Wielkość liter i interpunkcja dodana przez rozpoznawanie mowy nie mają znaczenia. Uruchamianie i łączenie poleceń oraz dodawanie własnych zwrotów opisano w [](#voice-commands).
 
 Możesz też powiedzieć nazwę widoczną na ekranie **Polecenia**, na przykład **Czytaj od góry**, **Następny element** lub **Opisz obraz**. Dotyczy to również nazw makr, własnych menu i poleceń skryptów. Nazwa aplikacji otwiera aplikację, chyba że polecenie ma taką nazwę. Własne zwroty mają pierwszeństwo przed przykładami z tego dodatku. Zobacz [](#voice-commands-phrases).
 
@@ -8,7 +8,7 @@ Przy niektórych poleceniach wystarczy, że wypowiedź zawiera określone słowo
 
 ### Nawigacja {#appendix-voice-commands-navigation}
 
-| Powiedz | Co zrobi SandFly |
+| Powiedz | Co zrobi Karsa |
 | --- | --- |
 | „Następny nagłówek” | Przejdzie do następnego nagłówka. |
 | „Następna kontrolka” | Przejdzie do następnej kontrolki. |
@@ -39,7 +39,7 @@ Powiedz „nawigacja typu”, „nawigacja po elemencie”, „szczegółowość
 
 ### Czytanie {#appendix-voice-commands-reading}
 
-| Powiedz | Co zrobi SandFly |
+| Powiedz | Co zrobi Karsa |
 | --- | --- |
 | „Czytaj od góry” | Rozpocznie czytanie od początku ekranu. |
 | „Czytaj od zaznaczonego elementu” lub „czytaj od kursora” | Rozpocznie czytanie od elementu, na którym jest fokus. |
@@ -49,7 +49,7 @@ Powiedz „nawigacja typu”, „nawigacja po elemencie”, „szczegółowość
 
 Te zwroty działają w polu edycji, na którym jest fokus.
 
-| Powiedz | Co zrobi SandFly |
+| Powiedz | Co zrobi Karsa |
 | --- | --- |
 | „Wpisz TEKST”, „napisz TEKST”, „wprowadź TEKST”, „pisz TEKST”, „wprowadź tekst TEKST”, „dyktuj TEKST” lub „przeliteruj TEKST” | Wpisze podany tekst. |
 | „Nowy wiersz”, „nowy akapit” lub „naciśnij enter” | Wstawi nowy wiersz w polu tekstowym z wieloma wierszami albo wykona czynność pola z jednym wierszem. |
@@ -63,9 +63,9 @@ Te zwroty działają w polu edycji, na którym jest fokus.
 
 ### Tekst w polu tekstowym {#appendix-voice-commands-text}
 
-Te zwroty działają na tekście pola tekstowego, które ma fokus wprowadzania. JEDNOSTKI to liczba oraz „znaki”, „słowa”, „zdania”, „wiersze” lub „akapity”, np. „3 słowa” lub „pięć słów”, albo jedna z tych nazw bez liczby, np. „słowo”. Liczba to od 1 do 20 słownie lub cyframi. Działają też „litera” i „litery” oraz „linia” i „linie”. JEDNOSTKA to „słowa”, „zdania”, „wiersza”, „akapitu” lub „tekstu”. „Pola”, „pola tekstowego” i „dokumentu” też oznaczają cały tekst. Sposób liczenia i komunikaty SandFly opisuje [](#voice-commands-text).
+Te zwroty działają na tekście pola tekstowego, które ma fokus wprowadzania. JEDNOSTKI to liczba oraz „znaki”, „słowa”, „zdania”, „wiersze” lub „akapity”, np. „3 słowa” lub „pięć słów”, albo jedna z tych nazw bez liczby, np. „słowo”. Liczba to od 1 do 20 słownie lub cyframi. Działają też „litera” i „litery” oraz „linia” i „linie”. JEDNOSTKA to „słowa”, „zdania”, „wiersza”, „akapitu” lub „tekstu”. „Pola”, „pola tekstowego” i „dokumentu” też oznaczają cały tekst. Sposób liczenia i komunikaty Karsa opisuje [](#voice-commands-text).
 
-| Powiedz | Co zrobi SandFly |
+| Powiedz | Co zrobi Karsa |
 | --- | --- |
 | „Następne JEDNOSTKI”, „następny JEDNOSTKI”, „następną JEDNOSTKI”, „kolejne JEDNOSTKI”, „kolejny JEDNOSTKI”, „kolejną JEDNOSTKI”, „w prawo JEDNOSTKI” lub „do przodu JEDNOSTKI” | Przesunie kursor do przodu o podane jednostki. |
 | „Poprzednie JEDNOSTKI”, „poprzedni JEDNOSTKI”, „poprzednią JEDNOSTKI”, „ostatnie JEDNOSTKI”, „ostatni JEDNOSTKI”, „ostatnią JEDNOSTKI”, „w lewo JEDNOSTKI”, „wstecz JEDNOSTKI” lub „do tyłu JEDNOSTKI” | Przesunie kursor wstecz o podane jednostki. |
@@ -85,7 +85,7 @@ Te zwroty działają na tekście pola tekstowego, które ma fokus wprowadzania. 
 
 ### Mowa {#appendix-voice-commands-speech}
 
-| Powiedz | Co zrobi SandFly |
+| Powiedz | Co zrobi Karsa |
 | --- | --- |
 | Zwrot z „szybciej”, na przykład „mów szybciej”, lub „zwiększ szybkość mowy” | Zwiększy szybkość mowy. |
 | Zwrot z „wolniej”, na przykład „mów wolniej”, lub „zmniejsz szybkość mowy” | Zmniejszy szybkość mowy. |
@@ -93,7 +93,7 @@ Te zwroty działają na tekście pola tekstowego, które ma fokus wprowadzania. 
 
 ### System {#appendix-voice-commands-system}
 
-| Powiedz | Co zrobi SandFly |
+| Powiedz | Co zrobi Karsa |
 | --- | --- |
 | Zwrot z „ekran główny” lub „pulpit” | Przejdzie na ekran główny. |
 | „Wstecz” lub „wróć” | Wykona polecenie **Wstecz**. |
@@ -103,11 +103,11 @@ Te zwroty działają na tekście pola tekstowego, które ma fokus wprowadzania. 
 | „Ostatnie aplikacje” lub zwrot z „przegląd”, „ostatni” albo „ostatnie” | Otworzy listę ostatnich aplikacji. |
 | Zwrot z „asystent” | Otworzy asystenta głosowego urządzenia. |
 
-### SandFly {#appendix-voice-commands-sandfly}
+### Karsa {#appendix-voice-commands-karsa}
 
-| Powiedz | Co zrobi SandFly |
+| Powiedz | Co zrobi Karsa |
 | --- | --- |
-| „Ustawienia SandFly” lub „ustawienie SandFly” | Otworzy ustawienia SandFly. |
+| „Ustawienia Karsa” lub „ustawienie Karsa” | Otworzy ustawienia Karsa. |
 | „Ukrywanie ekranu” albo zwrot z „przyciemnij” lub „ustaw ciemniejszy” | Ukryje ekran. |
 | „Pokaż ekran”, „rozjaśnij ekran” lub „anuluj ukrycie ekranu” | Odsłoni ekran. |
 | „Oznacz etykietą TEKST” | Nada własną etykietę elementowi, na którym jest fokus. Usłyszysz „Etykieta została zapisana”. |
@@ -116,7 +116,7 @@ Te zwroty działają na tekście pola tekstowego, które ma fokus wprowadzania. 
 
 ### Aplikacje, elementy i polecenia {#appendix-voice-commands-apps}
 
-| Powiedz | Co zrobi SandFly |
+| Powiedz | Co zrobi Karsa |
 | --- | --- |
 | „Otwórz APLIKACJĘ”, „uruchom APLIKACJĘ”, „włącz APLIKACJĘ”, „przełącz na APLIKACJĘ” lub „przejdź do APLIKACJI” | Otworzy aplikację. |
 | „Dotknij dwukrotnie ELEMENT”, „kliknij (w) ELEMENT”, „stuknij (w) ELEMENT”, „naciśnij ELEMENT”, „aktywuj ELEMENT” lub „wybierz ELEMENT” | Aktywuje element ekranu z podanym tekstem. |
@@ -127,9 +127,9 @@ Te zwroty działają na tekście pola tekstowego, które ma fokus wprowadzania. 
 
 ### Połączenia i wiadomości {#appendix-voice-commands-calls}
 
-KONTAKT oznacza nazwę zapisaną w kontaktach lub numer telefonu. APLIKACJA to nazwa komunikatora, na przykład WhatsApp. Jeśli nie podasz aplikacji albo powiesz „SMS”, „wiadomość tekstowa” czy „wiadomości”, SandFly użyje domyślnej aplikacji SMS. W domyślnej aplikacji SMS i w WhatsApp SandFly wpisuje tekst w rozmowie z odbiorcą. Przed wysłaniem usłyszysz prośbę o potwierdzenie. Pozostałe aplikacje dostają sam tekst. Rozmowę wybierasz w aplikacji.
+KONTAKT oznacza nazwę zapisaną w kontaktach lub numer telefonu. APLIKACJA to nazwa komunikatora, na przykład WhatsApp. Jeśli nie podasz aplikacji albo powiesz „SMS”, „wiadomość tekstowa” czy „wiadomości”, Karsa użyje domyślnej aplikacji SMS. W domyślnej aplikacji SMS i w WhatsApp Karsa wpisuje tekst w rozmowie z odbiorcą. Przed wysłaniem usłyszysz prośbę o potwierdzenie. Pozostałe aplikacje dostają sam tekst. Rozmowę wybierasz w aplikacji.
 
-| Powiedz | Co zrobi SandFly |
+| Powiedz | Co zrobi Karsa |
 | --- | --- |
 | „Zadzwoń do KONTAKTU”, „zadzwoń na NUMER”, „dzwoń do KONTAKTU”, „wykonaj połączenie do KONTAKTU” lub „połącz z KONTAKTEM” | Zadzwoni do kontaktu lub pod wskazany numer. |
 | „Wyślij wiadomość do KONTAKTU o treści TEKST” lub „wyślij SMS do KONTAKTU o treści TEKST” | Przygotuje wiadomość z podaną treścią. |
@@ -142,18 +142,18 @@ Przed wysłaniem usłyszysz „Wysłać do KONTAKTU?” z treścią wiadomości 
 
 ### Opisy {#appendix-voice-commands-descriptions}
 
-| Powiedz | Co zrobi SandFly |
+| Powiedz | Co zrobi Karsa |
 | --- | --- |
 | „Opisz ekran”, „opisz, co jest na ekranie” lub „co jest na (moim) ekranie” | Odczyta opis ekranu. |
 | „Opisz (ten) obraz”, „opisz (to) zdjęcie”, „co jest na (tym) obrazie” lub „co jest na (tym) zdjęciu” | Odczyta opis obrazu, na którym jest fokus. |
-| „Skopiuj to”, „skopiuj opis”, „skopiuj ostatnią wypowiedź”, „skopiuj ostatnią frazę”, „skopiuj ostatnio wypowiedzianą frazę” lub „skopiuj to, co (przed chwilą) powiedziałeś” | Skopiuje poprzedni opis, a jeśli go nie ma, ostatnią wypowiedź SandFly. |
-| „Wyślij to do KONTAKTU”, „wyślij opis do KONTAKTU”, „udostępnij to KONTAKTOWI”, „wyślij to do KONTAKTU w APLIKACJI” lub „wyślij to do KONTAKTU przez APLIKACJĘ” | Przygotuje wiadomość z poprzednim opisem lub ostatnią wypowiedzią SandFly. |
+| „Skopiuj to”, „skopiuj opis”, „skopiuj ostatnią wypowiedź”, „skopiuj ostatnią frazę”, „skopiuj ostatnio wypowiedzianą frazę” lub „skopiuj to, co (przed chwilą) powiedziałeś” | Skopiuje poprzedni opis, a jeśli go nie ma, ostatnią wypowiedź Karsa. |
+| „Wyślij to do KONTAKTU”, „wyślij opis do KONTAKTU”, „udostępnij to KONTAKTOWI”, „wyślij to do KONTAKTU w APLIKACJI” lub „wyślij to do KONTAKTU przez APLIKACJĘ” | Przygotuje wiadomość z poprzednim opisem lub ostatnią wypowiedzią Karsa. |
 | „Wyślij opis (tego) obrazu do KONTAKTU” lub „wyślij opis (tego) zdjęcia do KONTAKTU” | Opisze obraz, na którym jest fokus, i przygotuje wiadomość z opisem. |
 | „Wyślij opis (tego) ekranu do KONTAKTU” | Opisze ekran i przygotuje wiadomość z opisem. |
 
 ### Łączenie poleceń {#appendix-voice-commands-chains}
 
-| Powiedz | Co zrobi SandFly |
+| Powiedz | Co zrobi Karsa |
 | --- | --- |
 | „Potem”, „a potem”, „następnie”, „a następnie” lub „po tym” między poleceniami | Wykona polecenia po kolei. Możesz na przykład powiedzieć „otwórz Wiadomości, a potem zadzwoń do Alex”. |
 | „I” między poleceniami | Wykona je po kolei, jeśli obie części są poleceniami. Na przykład „ekran główny i otwórz Chrome”. |

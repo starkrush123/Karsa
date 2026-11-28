@@ -24,7 +24,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.dictation.SandflyDictation
+import com.google.android.accessibility.talkback.dictation.KarsaDictation
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
 import com.google.android.accessibility.utils.KeyboardUtils
 import com.google.android.accessibility.utils.Role
@@ -68,7 +68,7 @@ class MuteKey(
         val released = press
         press = Press.NONE
         if (released == Press.DICTATING) {
-          SandflyDictation.stopFieldRecording()
+          KarsaDictation.stopFieldRecording()
         }
         released != Press.NONE
       }
@@ -77,11 +77,11 @@ class MuteKey(
   }
 
   /**
-   * Forgets a press, as when SandFly is suspended, so that its release isn't taken; a dictation it
+   * Forgets a press, as when Karsa is suspended, so that its release isn't taken; a dictation it
    * started stops recording.
    */
   fun reset() {
-    if (press == Press.DICTATING) SandflyDictation.stopFieldRecording()
+    if (press == Press.DICTATING) KarsaDictation.stopFieldRecording()
     press = Press.NONE
   }
 
@@ -89,13 +89,13 @@ class MuteKey(
     if (dictatesInTextFields(service) && !inCall()) {
       val field = editingTextField()
       if (field != null) {
-        if (SandflyDictation.isActive && !SandflyDictation.isListening) {
+        if (KarsaDictation.isActive && !KarsaDictation.isListening) {
           // A dictation into a field stops, as Dictate pressed again does.
-          SandflyDictation.dictate(null)
+          KarsaDictation.dictate(null)
           return Press.TAKEN
         }
-        if (!SandflyDictation.isActive) {
-          return if (SandflyDictation.dictate(field)) Press.DICTATING else Press.TAKEN
+        if (!KarsaDictation.isActive) {
+          return if (KarsaDictation.dictate(field)) Press.DICTATING else Press.TAKEN
         }
       }
     }

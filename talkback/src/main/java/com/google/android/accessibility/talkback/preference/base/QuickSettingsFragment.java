@@ -18,7 +18,7 @@ package com.google.android.accessibility.talkback.preference.base;
 
 import com.google.android.accessibility.talkback.R;
 
-/** Quick settings: SandFly's quick settings panel. */
+/** Quick settings: Karsa's quick settings panel. */
 public class QuickSettingsFragment extends AdvancedSettingFragment {
   public QuickSettingsFragment() {
     super(R.xml.quick_settings_preferences, R.string.title_pref_quick_settings_screen);

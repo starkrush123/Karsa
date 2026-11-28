@@ -51,7 +51,7 @@ import com.google.android.accessibility.talkback.keyboard.KeyComboManager;
 import com.google.android.accessibility.talkback.keyboard.KeyComboModel;
 import com.google.android.accessibility.talkback.keyboard.Keymap;
 import com.google.android.accessibility.talkback.keyboard.NewKeyComboModel;
-import com.google.android.accessibility.talkback.keyboard.SandFlyKey;
+import com.google.android.accessibility.talkback.keyboard.KarsaKey;
 import com.google.android.accessibility.talkback.keyboard.TalkBackPhysicalKeyboardShortcut;
 import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils;
 import com.google.android.accessibility.talkback.preference.TalkBackPreferenceFilter;
@@ -111,7 +111,7 @@ public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFrag
         if (TextUtils.equals(key, getString(R.string.pref_select_keymap_key))
             || TextUtils.equals(
                 key, getKeyComboManager().getKeyComboModel().getPreferenceKeyForTriggerModifier())) {
-          // Refreshes key combo model after keymap or SandFly key changes.
+          // Refreshes key combo model after keymap or Karsa key changes.
           KeyComboManager keyComboManager = getKeyComboManager();
           keyComboManager.refreshKeyComboModel();
           keymap = getKeymap();
@@ -156,14 +156,14 @@ public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFrag
             return true;
           };
 
-  /** Turns keyboard practice on, in SandFly, which keeps it on outside settings too. */
+  /** Turns keyboard practice on, in Karsa, which keeps it on outside settings too. */
   private final Preference.OnPreferenceClickListener keyPracticePreferenceClickListener =
       (preference) -> {
         startKeyPractice();
         return true;
       };
 
-  /** Turns keyboard practice on while SandFly is active, if it isn't on already. */
+  /** Turns keyboard practice on while Karsa is active, if it isn't on already. */
   static void startKeyPractice() {
     TalkBackService service = TalkBackService.getInstance();
     if (service != null && TalkBackService.isServiceActive()) {
@@ -308,9 +308,9 @@ public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFrag
     talkBackPreferenceFilter.filterPreferences(getPreferenceScreen());
 
     updateSelectKeymapPreferenceWithAvailableKeymaps();
-    // The keymap's actions come after its other settings, which the SandFly key goes between.
+    // The keymap's actions come after its other settings, which the Karsa key goes between.
     addCustomKeymapActions();
-    addSandFlyKeyPreference();
+    addKarsaKeyPreference();
 
     resetKeymapPreference = findPreference(getString(R.string.pref_reset_keymap_key));
     resetKeymapPreference.setOnPreferenceClickListener(resetKeymapPreferenceClickListener);
@@ -360,7 +360,7 @@ public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFrag
       return;
     }
     ArrowKeyNav.migrate(context);
-    // Keymaps whose arrow keys move SandFly focus, such as NVDA's, don't have it.
+    // Keymaps whose arrow keys move Karsa focus, such as NVDA's, don't have it.
     if (!ArrowKeyNav.isAvailable(context)) {
       return;
     }
@@ -390,7 +390,7 @@ public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFrag
 
   /**
    * Adds fast search: the key that, with a letter or digit in browse mode, focuses the next item
-   * starting with it, from the modifiers that aren't the keymap's SandFly key, and Wrap around.
+   * starting with it, from the modifiers that aren't the keymap's Karsa key, and Wrap around.
    */
   private void addFastSearch() {
     Context context = getContext();
@@ -398,9 +398,9 @@ public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFrag
     if (context == null || !keyComboManager.isBrowseModeSupported()) {
       return;
     }
-    @Nullable SandFlyKey sandFlyKey =
+    @Nullable KarsaKey karsaKey =
         keyComboManager.getKeyComboModel() instanceof NewKeyComboModel model
-            ? model.getSandFlyKey()
+            ? model.getKarsaKey()
             : null;
     PreferenceCategory category = new PreferenceCategory(context);
     category.setKey("pref_fast_search_category");
@@ -411,7 +411,7 @@ public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFrag
     List<CharSequence> entryValues = new ArrayList<>();
     entries.add(getString(R.string.fast_search_key_off));
     entryValues.add(FastSearchKey.OFF);
-    for (FastSearchKey key : FastSearchKey.available(sandFlyKey)) {
+    for (FastSearchKey key : FastSearchKey.available(karsaKey)) {
       entries.add(getString(key.getNameRes()));
       entryValues.add(key.getValue());
     }
@@ -425,7 +425,7 @@ public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFrag
     key.setSummary("%s");
     key.setIconSpaceReserved(false);
     category.addPreference(key);
-    // A key saved for a keymap whose SandFly key it isn't part of shows Off here, and stays saved.
+    // A key saved for a keymap whose Karsa key it isn't part of shows Off here, and stays saved.
     if (key.findIndexOfValue(key.getValue()) < 0) {
       key.setPersistent(false);
       key.setValue(FastSearchKey.OFF);
@@ -528,10 +528,10 @@ public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFrag
   }
 
   /**
-   * Adds Choose SandFly key for the keymap in use, after Choose a keymap: each keymap has its own,
+   * Adds Choose Karsa key for the keymap in use, after Choose a keymap: each keymap has its own,
    * offering the keys that keep all of its shortcuts, and a custom keymap any key.
    */
-  private void addSandFlyKeyPreference() {
+  private void addKarsaKeyPreference() {
     PreferenceCategory category = findPreference(getString(R.string.pref_keymap_category_key));
     Context context = getContext();
     if (category == null || context == null) {
@@ -539,14 +539,14 @@ public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFrag
     }
     @Nullable CustomKeymap custom = CustomKeymaps.of(context, keymap);
     Keymap builtIn = Keymap.of(context, keymap);
-    List<SandFlyKey> sandFlyKeys =
-        custom != null ? Arrays.asList(SandFlyKey.values()) : builtIn.getSandFlyKeys();
-    SandFlyKey used = custom != null ? custom.sandFlyKey(context) : builtIn.sandFlyKey(context);
+    List<KarsaKey> karsaKeys =
+        custom != null ? Arrays.asList(KarsaKey.values()) : builtIn.getKarsaKeys();
+    KarsaKey used = custom != null ? custom.karsaKey(context) : builtIn.karsaKey(context);
     List<CharSequence> entries = new ArrayList<>();
     List<CharSequence> entryValues = new ArrayList<>();
-    for (SandFlyKey sandFlyKey : sandFlyKeys) {
-      entries.add(getString(sandFlyKey.getNameRes()));
-      entryValues.add(getString(sandFlyKey.getValueRes()));
+    for (KarsaKey karsaKey : karsaKeys) {
+      entries.add(getString(karsaKey.getNameRes()));
+      entryValues.add(getString(karsaKey.getValueRes()));
     }
     // Choose a keymap first, then this, then the rest in their order.
     for (int i = 0; i < category.getPreferenceCount(); i++) {
@@ -651,7 +651,7 @@ public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFrag
           }
           String name = getKeymapName(keymap);
           // Read now, while the keymap is the one shown.
-          String text = ItemFiles.INSTANCE.exportKeymap(context, model, name, manager.getSandFlyKey());
+          String text = ItemFiles.INSTANCE.exportKeymap(context, model, name, manager.getKarsaKey());
           files.export(name, unused -> text);
           return true;
         });
@@ -703,14 +703,14 @@ public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFrag
     KeyComboModel model = getKeyComboManager().getKeyComboModel();
     boolean usesSequences =
         model instanceof NewKeyComboModel sequenceModel && sequenceModel.usesSequences();
-    // The copy keeps the keymap's SandFly key, which its shortcuts are pressed with.
-    @Nullable SandFlyKey sandFlyKey = getKeyComboManager().getSandFlyKey();
+    // The copy keeps the keymap's Karsa key, which its shortcuts are pressed with.
+    @Nullable KarsaKey karsaKey = getKeyComboManager().getKarsaKey();
     CustomKeymap custom =
         CustomKeymaps.create(
             getContext(),
             name,
             usesSequences,
-            sandFlyKey != null ? sandFlyKey : SandFlyKey.META,
+            karsaKey != null ? karsaKey : KarsaKey.META,
             model.getKeyComboMap(),
             model instanceof NewKeyComboModel newModel && newModel.arrowsNavigate(),
             model instanceof NewKeyComboModel plainModel && plainModel.plainKeys());

@@ -17,8 +17,8 @@
 package fyi.quin.backtalk.speech;
 
 /**
- * Deprecated: use io.github.aaron_gh.sandfly.speech.ISpeechControl, which is the same.
- * SandFly still takes this one from apps built against it.
+ * Deprecated: use io.github.starkrush123.karsa.speech.ISpeechControl, which is the same.
+ * Karsa still takes this one from apps built against it.
  *
  * Lets an app the user allowed speak through Backtalk. See docs/speech-api.md.
  */
@@ -34,7 +34,7 @@ oneway interface ISpeechControl {
     void stop();
 
     /**
-     * From the current keyboard only: whether it says what is typed with it, so that SandFly
+     * From the current keyboard only: whether it says what is typed with it, so that Karsa
      * doesn't echo that typing too. Forgotten when the user switches keyboards.
      */
     void setTypingSpoken(boolean spoken);

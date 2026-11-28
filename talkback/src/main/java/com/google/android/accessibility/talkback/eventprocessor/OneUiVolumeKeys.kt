@@ -82,7 +82,7 @@ class OneUiVolumeKeys(
 
   /**
    * Handles a volume key event and returns whether it is kept from Android. [canUse] says whether
-   * SandFly may take the press now.
+   * Karsa may take the press now.
    */
   fun onKeyEvent(event: KeyEvent, canUse: () -> Boolean): Boolean {
     if (!started || !VolumeKeyPresses.isVolumeKey(event.keyCode)) return false

@@ -29,10 +29,10 @@ import com.google.android.accessibility.talkback.distribution.Distribution
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 
 /**
- * Ends SandFly's process once its screen reader is turned off and nothing else of SandFly is in
- * use: no SandFly screen or keyboard showing, no download running, no report being sent. A process
+ * Ends Karsa's process once its screen reader is turned off and nothing else of Karsa is in
+ * use: no Karsa screen or keyboard showing, no download running, no report being sent. A process
  * left running after the turn-off kept another screen reader turned on after it silent on some
- * phones, until SandFly was force stopped.
+ * phones, until Karsa was force stopped.
  */
 object ExitAfterTurnOff {
   private const val TAG = "ExitAfterTurnOff"
@@ -94,8 +94,8 @@ object ExitAfterTurnOff {
       later()
       return
     }
-    // A SandFly screen, the SandFly keyboard while it shows, or a download in the foreground. Checked
-    // again when a SandFly screen closes.
+    // A Karsa screen, the Karsa keyboard while it shows, or a download in the foreground. Checked
+    // again when a Karsa screen closes.
     val state = ActivityManager.RunningAppProcessInfo()
     ActivityManager.getMyMemoryState(state)
     if (state.importance <= ActivityManager.RunningAppProcessInfo.IMPORTANCE_PERCEPTIBLE) return
@@ -103,7 +103,7 @@ object ExitAfterTurnOff {
       runCatching { Settings.Secure.getString(app.contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD) }
         .getOrNull()
     if (keyboard != null && keyboard.startsWith(app.packageName + "/")) return
-    LogUtils.w(TAG, "SandFly is off and not in use, ending its process")
+    LogUtils.w(TAG, "Karsa is off and not in use, ending its process")
     Process.killProcess(Process.myPid())
   }
 }

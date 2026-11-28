@@ -43,7 +43,7 @@ import org.robolectric.shadows.ShadowLooper
 import java.util.concurrent.TimeUnit
 
 /**
- * The SandFly keyboard's auto-correct and word suggestions in a text field, with the app's typing
+ * The Karsa keyboard's auto-correct and word suggestions in a text field, with the app's typing
  * done as Android's text fields do it: keys the keyboard leaves type into the field, and each
  * change of the cursor comes back as a selection update.
  */
@@ -71,10 +71,10 @@ class WordInputTest {
     context = RuntimeEnvironment.getApplication()
     prefs = SharedPreferencesUtils.getSharedPreferences(context)
     prefs.edit {
-      putBoolean(context.getString(R.string.pref_sandfly_keyboard_autocorrect_key), true)
-      putBoolean(context.getString(R.string.pref_sandfly_keyboard_suggestions_key), true)
+      putBoolean(context.getString(R.string.pref_karsa_keyboard_autocorrect_key), true)
+      putBoolean(context.getString(R.string.pref_karsa_keyboard_suggestions_key), true)
       putString(
-        context.getString(R.string.pref_sandfly_keyboard_word_language_key),
+        context.getString(R.string.pref_karsa_keyboard_word_language_key),
         WordLanguage.EN_US.code,
       )
     }
@@ -273,7 +273,7 @@ class WordInputTest {
   fun immediatelyAfterEachKey() {
     prefs.edit {
       putString(
-        context.getString(R.string.pref_sandfly_keyboard_suggestion_pause_key),
+        context.getString(R.string.pref_karsa_keyboard_suggestion_pause_key),
         "immediately",
       )
     }
@@ -292,7 +292,7 @@ class WordInputTest {
 
   private fun enterTypesSuggestion(on: Boolean) {
     prefs.edit {
-      putBoolean(context.getString(R.string.pref_sandfly_keyboard_enter_types_suggestion_key), on)
+      putBoolean(context.getString(R.string.pref_karsa_keyboard_enter_types_suggestion_key), on)
     }
   }
 
@@ -390,7 +390,7 @@ class WordInputTest {
   @Test
   fun pauseOff() {
     prefs.edit {
-      putString(context.getString(R.string.pref_sandfly_keyboard_suggestion_pause_key), "0")
+      putString(context.getString(R.string.pref_karsa_keyboard_suggestion_pause_key), "0")
     }
     type("recieve")
     ShadowLooper.idleMainLooper(2_000, TimeUnit.MILLISECONDS)
@@ -400,8 +400,8 @@ class WordInputTest {
   @Test
   fun offByDefault() {
     prefs.edit {
-      remove(context.getString(R.string.pref_sandfly_keyboard_autocorrect_key))
-      remove(context.getString(R.string.pref_sandfly_keyboard_suggestions_key))
+      remove(context.getString(R.string.pref_karsa_keyboard_autocorrect_key))
+      remove(context.getString(R.string.pref_karsa_keyboard_suggestions_key))
     }
     type("teh keyb")
     assertFalse(input.takesKey(KeyEvent.KEYCODE_DPAD_DOWN))

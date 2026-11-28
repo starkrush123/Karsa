@@ -162,7 +162,7 @@
     <string name="script_builder_speech_find">Umbhalo ozoshintshwa</string>
     <string name="script_builder_speech_replace_with">Faka esikhundleni</string>
     <string name="script_builder_speech_text">Umbhalo</string>
-    <string name="script_builder_speech_text_help">{text} yilokho i-SandFly ebizokusho.</string>
+    <string name="script_builder_speech_text_help">{text} yilokho i-Karsa ebizokusho.</string>
     <string name="script_builder_when_app_leave">Uma i-app ivaleka</string>
     <string name="script_builder_when_text_change">Uma umbhalo ushintsha</string>
     <string name="script_builder_when_content_change">Uma isikrini sishintsha</string>
@@ -182,7 +182,7 @@
     <string name="script_builder_time">Isikhathi</string>
     <string name="script_builder_time_error">Faka isikhathi esifana no-08:30</string>
     <string name="script_builder_command_defaults">Okuzenzakalelayo uma kwabelwana</string>
-    <string name="script_builder_command_menu">Kumenyu ye-SandFly</string>
+    <string name="script_builder_command_menu">Kumenyu ye-Karsa</string>
     <string name="script_builder_command_control">Njengesilawuli sokufunda</string>
     <string name="script_builder_command_gesture">Ukunyakaza</string>
     <string name="script_builder_command_keys">Okhiye</string>
@@ -219,7 +219,7 @@
         <item quantity="other">Kufika emazingeni angu-%1$d</item>
     </plurals>
     <string name="script_builder_change_speech">Shintsha inkulumo</string>
-    <string name="script_builder_change_speech_summary">Susa, shintsha noma hlela kabusha lokho okushiwo yi-SandFly ngento</string>
+    <string name="script_builder_change_speech_summary">Susa, shintsha noma hlela kabusha lokho okushiwo yi-Karsa ngento</string>
     <string name="script_builder_edits">Ukuhlela</string>
     <string name="script_builder_add_edit">Engeza ukuhlela</string>
     <string name="script_builder_edit_remove">Susa umbhalo</string>
@@ -272,9 +272,9 @@
     <string name="script_builder_read_place">Into %1$s engaphakathi kwayo</string>
     <string name="script_builder_read_text_before">Umbhalo ongaphambi kwayo</string>
     <string name="script_builder_read_above">Uma ingenalutho, sebenzisa into engenhla</string>
-    <string name="script_ai_build">Yakha iskripthi nge-SandFly Pro</string>
-    <string name="script_ai_change">Shintsha nge-SandFly Pro</string>
-    <string name="script_ai_review">Kubhalwe yi-SandFly Pro</string>
+    <string name="script_ai_build">Yakha iskripthi nge-Karsa Pro</string>
+    <string name="script_ai_change">Shintsha nge-Karsa Pro</string>
+    <string name="script_ai_review">Kubhalwe yi-Karsa Pro</string>
     <string name="script_ai_held">Akuvunyelwe kuze kwamukelwe: %1$s</string>
     <string name="script_ai_accept">Yamukela</string>
     <string name="script_ai_ask_changes">Cela izinguquko</string>

@@ -65,7 +65,7 @@ class VoiceTargets(private val context: Context, private val locale: Locale) : V
 
   companion object {
     /**
-     * Commands by their normalized names. SandFly's own commands come first, so a command wins over
+     * Commands by their normalized names. Karsa's own commands come first, so a command wins over
      * an app of the same name. Apps go by their bare names, as in "Gmail" or "run Gmail", and not by
      * their command list labels ("Open Gmail"), which the open phrase reads as an app.
      */

@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> መታ ያድርጉ። ጣቶቹን በአንድ ላይ ያስቀምጡ እና በአንድ ላይ በፍጥነት ያንሱ፣ ሳያንሸራትቱ።</string>
     <string name="gesture_trainer_how_taps_quick">መታ ማድረጎቹን ፈጣን እና በአንድ ቦታ ያድርጉ፦ ቀጣዩ መታ ማድረግ ካለፈው በ<xliff:g id="gap">%1$d</xliff:g> ms ውስጥ መምጣት አለበት።</string>
     <string name="gesture_trainer_how_hold">ማያ ገጹን <xliff:g id="fingers">%1$s</xliff:g> በአንድ ላይ ይንኩ እና ሳያንሸራትቱ ቢያንስ ለ<xliff:g id="hold">%2$d</xliff:g> ms ሳይንቀሳቀሱ ይያዙ።</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">ሌላ ትዕዛዝ ካልተመደበ ይህ የእጅ ምልክት SandFlyን ያጠፋል። በአሰልጣኙ ውስጥ ምንም አያሄድም።</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">ሌላ ትዕዛዝ ካልተመደበ ይህ የእጅ ምልክት Karsaን ያጠፋል። በአሰልጣኙ ውስጥ ምንም አያሄድም።</string>
     <string name="gesture_trainer_how_taps_hold"><xliff:g id="fingers">%2$s</xliff:g> <xliff:g id="taps">%1$s</xliff:g> መታ ያድርጉ፣ እና በመጨረሻው መታ ማድረግ ላይ ጣቶቹን ቢያንስ ለ<xliff:g id="hold">%3$d</xliff:g> ms ሳይንቀሳቀሱ በማያ ገጹ ላይ ይተዉ።</string>
     <string name="gesture_trainer_how_three_finger_hand">አውራ ጣትን፣ ሌባ ጣትን እና መካከለኛ ጣትን ይጠቀሙ።</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">ሌባ ጣትን እና መካከለኛ ጣትን ጎን ለጎን ያስቀምጡ፣ አውራ ጣትን እና የቀለበት ጣትን ደግሞ በሁለቱም በኩል ጥቂት ሴንቲሜትሮች ርቀው ያስቀምጡ። ከዚያ አራቱንም የጣት ጫፎች ወደ አንድ ነጥብ ያሰባስቡ።</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">መነቅነቆቹ ቀላል ናቸው። ከፍ ያለ የ<xliff:g id="setting">%1$s</xliff:g> ዋጋ ቀለል ያሉ መነቅነቆችን ያገኛል፣ እና ስልኩን መያዝን እንደ መነቅነቅ ሊያገኝ ይችላል።</string>
     <string name="gesture_trainer_advice_two_stroke_time">ሁለተኛው ማንሸራተት ዘግይቶ ይጀምራል። ረዘም ያለ የ<xliff:g id="setting">%1$s</xliff:g> ዋጋ ዘግይቶ የሚመጣ ሁለተኛ ማንሸራተትን ይፈቅዳል፣ እና ነጠላ ማንሸራተት ከመሄዱ በፊት ረዘም ላለ ጊዜ ይጠብቃል።</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> በርቷል።</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> ጠፍቷል፦ የሁለት ጣት ማንሸራተቶች መተግበሪያውን ያሸብልላሉ፣ እና ማሻሸትም በአብዛኛው ያሸብልላል። ቅንብሩ ሲበራ የሁለት ጣት ማንሸራተቶች ከማሸብለል ይልቅ የSandFly ትዕዛዞችን ያሄዳሉ።</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> ጠፍቷል፦ የሁለት ጣት ማንሸራተቶች መተግበሪያውን ያሸብልላሉ፣ እና ማሻሸትም በአብዛኛው ያሸብልላል። ቅንብሩ ሲበራ የሁለት ጣት ማንሸራተቶች ከማሸብለል ይልቅ የKarsa ትዕዛዞችን ያሄዳሉ።</string>
     <string name="gesture_trainer_measure_first_stroke">የመጀመሪያው ማንሸራተት <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">ሁለተኛው ማንሸራተት <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">ሙሉው የእጅ ምልክት <xliff:g id="ms">%1$d</xliff:g> ms</string>

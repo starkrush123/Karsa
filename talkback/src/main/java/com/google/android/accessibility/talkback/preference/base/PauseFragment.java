@@ -18,7 +18,7 @@ package com.google.android.accessibility.talkback.preference.base;
 
 import com.google.android.accessibility.talkback.R;
 
-/** Pause and turn off: when SandFly resumes and how to turn it off. */
+/** Pause and turn off: when Karsa resumes and how to turn it off. */
 public class PauseFragment extends AdvancedSettingFragment {
   public PauseFragment() {
     super(R.xml.pause_preferences, R.string.title_pref_pause);

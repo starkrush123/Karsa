@@ -62,9 +62,9 @@ class SettingsArchiveTest {
     val theme = byteArrayOf(9, 8, 7)
     val contents =
       SettingsArchive.Contents(
-        settings = "{\"format\":\"sandfly-settings\"}",
+        settings = "{\"format\":\"karsa-settings\"}",
         labels = "{\"labels_array\":[]}",
-        profiles = "{\"format\":\"sandfly-items\"}",
+        profiles = "{\"format\":\"karsa-items\"}",
         wallpaper = wallpaper,
         scripts = mapOf("my-script" to mapOf("main.lua" to "-- main".toByteArray(), "lib/util.lua" to byteArrayOf(1))),
         themes = mapOf("rain" to { out -> out.write(theme) }, "backtalk" to { out -> out.write(byteArrayOf(5)) }),

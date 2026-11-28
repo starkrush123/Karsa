@@ -170,7 +170,7 @@
     <string name="script_builder_speech_find">النص المطلوب استبداله</string>
     <string name="script_builder_speech_replace_with">الاستبدال بـ</string>
     <string name="script_builder_speech_text">النص</string>
-    <string name="script_builder_speech_text_help">‏{text} هو ما كان SandFly سيقوله.</string>
+    <string name="script_builder_speech_text_help">‏{text} هو ما كان Karsa سيقوله.</string>
     <string name="script_builder_when_app_leave">عند إغلاق التطبيق</string>
     <string name="script_builder_when_text_change">عند تغيُّر النص</string>
     <string name="script_builder_when_content_change">عند تغيُّر الشاشة</string>
@@ -190,7 +190,7 @@
     <string name="script_builder_time">الوقت</string>
     <string name="script_builder_time_error">أدخل وقتًا مثل 08:30</string>
     <string name="script_builder_command_defaults">الإعدادات التلقائية عند المشاركة</string>
-    <string name="script_builder_command_menu">في قائمة SandFly</string>
+    <string name="script_builder_command_menu">في قائمة Karsa</string>
     <string name="script_builder_command_control">كعنصر تحكّم في القراءة</string>
     <string name="script_builder_command_gesture">الإيماءة</string>
     <string name="script_builder_command_keys">المفاتيح</string>
@@ -235,7 +235,7 @@
         <item quantity="other">حتى %1$d مستوى</item>
     </plurals>
     <string name="script_builder_change_speech">تغيير الكلام</string>
-    <string name="script_builder_change_speech_summary">إزالة ما يقوله SandFly للعنصر أو استبداله أو إعادة ترتيبه</string>
+    <string name="script_builder_change_speech_summary">إزالة ما يقوله Karsa للعنصر أو استبداله أو إعادة ترتيبه</string>
     <string name="script_builder_edits">التعديلات</string>
     <string name="script_builder_add_edit">إضافة تعديل</string>
     <string name="script_builder_edit_remove">إزالة نص</string>
@@ -300,9 +300,9 @@
     <string name="script_builder_read_place">العنصر %1$s بداخله</string>
     <string name="script_builder_read_text_before">نص قبله</string>
     <string name="script_builder_read_above">إذا كان فارغًا، استخدام العنصر الذي فوقه</string>
-    <string name="script_ai_build">إنشاء نص برمجي باستخدام SandFly Pro</string>
-    <string name="script_ai_change">التغيير باستخدام SandFly Pro</string>
-    <string name="script_ai_review">من كتابة SandFly Pro</string>
+    <string name="script_ai_build">إنشاء نص برمجي باستخدام Karsa Pro</string>
+    <string name="script_ai_change">التغيير باستخدام Karsa Pro</string>
+    <string name="script_ai_review">من كتابة Karsa Pro</string>
     <string name="script_ai_held">غير مسموح به حتى القبول: %1$s</string>
     <string name="script_ai_accept">قبول</string>
     <string name="script_ai_ask_changes">طلب تغييرات</string>

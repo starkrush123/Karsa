@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_scripts">Scripts</string>
-    <string name="summary_pref_scripts">Wijzigen hoe SandFly werkt in apps</string>
+    <string name="summary_pref_scripts">Wijzigen hoe Karsa werkt in apps</string>
     <string name="script_import">Script importeren</string>
-    <string name="script_install_label">SandFly-script installeren</string>
+    <string name="script_install_label">Karsa-script installeren</string>
     <string name="script_import_nothing">Er is geen scriptbestand om te installeren.</string>
     <string name="script_import_cannot_open">Het bestand kon niet worden geopend.</string>
     <string name="script_import_repository">Deze link verwijst naar een hele repository. Open het gewenste script en deel de link ervan.</string>
@@ -27,13 +27,13 @@
     <string name="script_author">Door <xliff:g id="author">%1$s</xliff:g></string>
     <string name="script_install_title"><xliff:g id="name">%1$s</xliff:g> installeren?</string>
     <string name="script_install_can">Het kan:</string>
-    <string name="script_signed">Ondertekend door SandFly.</string>
-    <string name="script_signature_changed">De SandFly-handtekening klopt niet: gewijzigd na ondertekening, of niet ondertekend door SandFly.</string>
-    <string name="script_unsigned">Niet ondertekend door SandFly.</string>
+    <string name="script_signed">Ondertekend door Karsa.</string>
+    <string name="script_signature_changed">De Karsa-handtekening klopt niet: gewijzigd na ondertekening, of niet ondertekend door Karsa.</string>
+    <string name="script_unsigned">Niet ondertekend door Karsa.</string>
     <string name="script_from_file">Uit een bestand.</string>
     <string name="script_from_link">Van <xliff:g id="link">%1$s</xliff:g>.</string>
     <string name="script_from_source">Uit de scriptbron <xliff:g id="source">%1$s</xliff:g>.</string>
-    <string name="script_from_sandfly">Meegeleverd met SandFly.</string>
+    <string name="script_from_karsa">Meegeleverd met Karsa.</string>
     <string name="script_install_no_permissions">Geen machtigingen nodig.</string>
     <string name="script_install_button">Installeren</string>
     <string name="script_update_title"><xliff:g id="name">%1$s</xliff:g> bijwerken naar <xliff:g id="version">%2$s</xliff:g>?</string>
@@ -47,15 +47,15 @@
     <string name="script_permission_sensitive"><xliff:g id="permission">%1$s</xliff:g>. Alleen toestaan voor vertrouwde scripts.</string>
     <string name="script_permission_screen">Het scherm lezen</string>
     <string name="script_permission_actions">Klikken, scrollen, typen en de focus verplaatsen</string>
-    <string name="script_permission_speech">De spraak van SandFly ontvangen en wijzigen</string>
+    <string name="script_permission_speech">De spraak van Karsa ontvangen en wijzigen</string>
     <string name="script_permission_passwords">Wachtwoordvelden lezen</string>
-    <string name="script_permission_input">Gebaren, toetsen, menu-items en leesinstellingen toevoegen en SandFly-commando\'s uitvoeren</string>
+    <string name="script_permission_input">Gebaren, toetsen, menu-items en leesinstellingen toevoegen en Karsa-commando\'s uitvoeren</string>
     <string name="script_permission_network">Internet gebruiken</string>
     <string name="script_permission_clipboard">Het klembord lezen en wijzigen</string>
     <string name="script_permission_notifications">Gesproken meldingen lezen en wijzigen</string>
     <string name="script_permission_events">Alle activiteit in elke app zien, inclusief typen</string>
     <string name="script_permission_dialogs">Dialoogvensters boven elke app tonen</string>
-    <string name="script_permission_java">Java-code uitvoeren met alle toegang van SandFly, in elke app</string>
+    <string name="script_permission_java">Java-code uitvoeren met alle toegang van Karsa, in elke app</string>
     <string name="script_dialog_title"><xliff:g id="script">%1$s</xliff:g>: <xliff:g id="title">%2$s</xliff:g></string>
     <string name="script_enabled">Aanzetten</string>
     <string name="script_permissions_title">Machtigingen</string>
@@ -70,7 +70,7 @@
     <string name="script_move_down">Later uitvoeren</string>
     <string name="script_order_summary">Volgorde voor scripts die dezelfde spraak wijzigen. App-scripts worden eerst uitgevoerd.</string>
     <string name="script_log">Logboek</string>
-    <string name="script_log_summary">Uitvoer en fouten sinds het starten van SandFly</string>
+    <string name="script_log_summary">Uitvoer en fouten sinds het starten van Karsa</string>
     <string name="script_clear_storage">Opgeslagen gegevens wissen</string>
     <string name="script_storage_cleared">Opgeslagen gegevens gewist</string>
     <string name="script_remove">Verwijderen</string>
@@ -82,9 +82,9 @@
     <string name="script_log_copy">Logboek kopiëren</string>
     <string name="script_log_copied">Logboek gekopieerd</string>
     <string name="script_log_entry"><xliff:g id="time">%1$s</xliff:g>, <xliff:g id="level">%2$s</xliff:g></string>
-    <string name="script_api_too_old">Vereist script-API <xliff:g id="needed">%1$d</xliff:g> of hoger. Deze SandFly heeft <xliff:g id="current">%2$d</xliff:g>, dus sommige onderdelen werken mogelijk niet.</string>
-    <string name="script_api_untested">Getest tot script-API <xliff:g id="tested">%1$d</xliff:g>. Deze SandFly heeft <xliff:g id="current">%2$d</xliff:g>, dus het script werkt mogelijk niet zoals verwacht.</string>
-    <string name="script_state_incompatible">Werkt mogelijk niet met deze SandFly</string>
+    <string name="script_api_too_old">Vereist script-API <xliff:g id="needed">%1$d</xliff:g> of hoger. Deze Karsa heeft <xliff:g id="current">%2$d</xliff:g>, dus sommige onderdelen werken mogelijk niet.</string>
+    <string name="script_api_untested">Getest tot script-API <xliff:g id="tested">%1$d</xliff:g>. Deze Karsa heeft <xliff:g id="current">%2$d</xliff:g>, dus het script werkt mogelijk niet zoals verwacht.</string>
+    <string name="script_state_incompatible">Werkt mogelijk niet met deze Karsa</string>
     <string name="script_api_range">Script-API <xliff:g id="min">%1$d</xliff:g> tot <xliff:g id="tested">%2$d</xliff:g></string>
     <string name="script_compatibility_title">Compatibiliteit</string>
     <string name="script_install_anyway">Toch installeren</string>
@@ -103,13 +103,13 @@
     <string name="summary_copy_screen_tree_menu">Alle items op het scherm kopiëren als tekst, om scripts te schrijven</string>
     <string name="script_inspect_clip_label">Itemdetails</string>
     <string name="summary_inspect_item_menu">Details van het laatst gefocuste item weergeven, om scripts en macro\'s te schrijven</string>
-    <string name="script_keys_backtalk_modifier">SandFly-modificatietoets</string>
+    <string name="script_keys_backtalk_modifier">Karsa-modificatietoets</string>
     <string name="script_keys_then"><xliff:g id="first">%1$s</xliff:g>, dan <xliff:g id="second">%2$s</xliff:g></string>
     <string name="script_commands_category">Commando\'s</string>
-    <string name="script_commands_summary">Gebaren en toetsen van een actief script gaan voor die van SandFly. Zet die van het script uit om die van SandFly te houden.</string>
+    <string name="script_commands_summary">Gebaren en toetsen van een actief script gaan voor die van Karsa. Zet die van het script uit om die van Karsa te houden.</string>
     <string name="script_binding_gesture">Gebaar: <xliff:g id="gesture">%1$s</xliff:g></string>
     <string name="script_binding_keys">Toetsen: <xliff:g id="keys">%1$s</xliff:g></string>
-    <string name="script_binding_menu">SandFly-menu</string>
+    <string name="script_binding_menu">Karsa-menu</string>
     <string name="script_binding_control">Leesinstellingen</string>
     <string name="script_binding_none">Geen</string>
     <string name="script_binding_turn_on">Aanzetten</string>
@@ -117,7 +117,7 @@
     <string name="script_binding_restore">Standaardwaarden herstellen</string>
     <string name="script_binding_restored">Standaardwaarden hersteld</string>
     <string name="script_binding_perform">Voer een gebaar uit of druk op toetsen</string>
-    <string name="script_binding_perform_summary">Het volgende gebaar toewijzen, of toetsen die met de SandFly-modificatietoets worden ingedrukt</string>
+    <string name="script_binding_perform_summary">Het volgende gebaar toewijzen, of toetsen die met de Karsa-modificatietoets worden ingedrukt</string>
     <string name="script_binding_perform_message">Maak het gebaar of druk op de toetsen.</string>
     <string name="script_binding_assign_title"><xliff:g id="binding">%1$s</xliff:g> toewijzen aan <xliff:g id="command">%2$s</xliff:g>?</string>
     <string name="script_binding_assign">Toewijzen</string>
@@ -168,7 +168,7 @@
     <string name="item_details_script">Scriptdetails</string>
     <string name="item_details_app">App</string>
     <string name="script_permission_system">Teruggaan of naar het startscherm gaan, meldingen openen, een lijst met apps tonen, apps, instellingen en links openen, intents naar apps sturen, het volume, de belmodus en apparaatinstellingen zoals Wi-Fi en de zaklamp wijzigen, media bedienen, timers en wekkers instellen, en gesprekken en berichten starten</string>
-    <string name="script_from_code">Ingevoerd in SandFly.</string>
+    <string name="script_from_code">Ingevoerd in Karsa.</string>
     <string name="script_code_view">Code bekijken</string>
     <string name="script_code_edit">Code bewerken</string>
     <string name="script_code_new">Nieuw script uit code</string>

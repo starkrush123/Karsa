@@ -49,8 +49,8 @@
   <string name="voice_commands_dictate">Диктирање</string>
   <string name="voice_commands_write">Пиши</string>
   <string name="voice_commands_Spell">Напиши</string>
-  <string name="voice_commands_sandfly_settings">Подешавања SandFly-а</string>
-  <string name="voice_commands_sandfly_setting">Подешавање SandFly-а</string>
+  <string name="voice_commands_karsa_settings">Подешавања Karsa-а</string>
+  <string name="voice_commands_karsa_setting">Подешавање Karsa-а</string>
   <string name="voice_commands_talkback_settings">Подешавања TalkBack-а</string>
   <string name="voice_commands_talkback_setting">Подешавање TalkBack-а</string>
   <string name="voice_commands_screen_search">Претрага екрана</string>
@@ -99,7 +99,7 @@
   <string name="voice_commands_help_title">Преглед гласовних команди</string>
   <string name="voice_commands_help_description">Да бисте користили гласовне команде, превуците удесно, па нагоре. Реците %1$s или „Шта могу да кажем?“ у било ком тренутку да бисте видели ову листу команди.</string>
   <string name="voice_commands_help_hint">За најбоље резултате тачно изговорите речи приказане на следећим екранима.</string>
-  <string name="voice_command_screen_locked_hint">Гласовне команде нису доступне док је екран закључан. Да бисте користили SandFly мени, <xliff:g id="gesture" example="Swipe right then up">%1$s</xliff:g>.</string>
+  <string name="voice_command_screen_locked_hint">Гласовне команде нису доступне док је екран закључан. Да бисте користили Karsa мени, <xliff:g id="gesture" example="Swipe right then up">%1$s</xliff:g>.</string>
   <string name="voice_commands_during_setup_hint">Гласовне команде нису доступне током подешавања.</string>
   <string name="voice_commands_help_reading_controls_title">@string/shortcut_title_reading_control</string>
   <string name="voice_commands_help_reading_controls_description">Промените начин на који читате садржај на тренутном екрану</string>
@@ -130,7 +130,7 @@
   <string name="voice_commands_help_overview_description">Погледајте недавне апликације</string>
   <string name="voice_commands_help_assistant_description">Отворите Google помоћник</string>
   <string name="voice_commands_help_other_commands_title">Друге команде</string>
-  <string name="voice_commands_help_other_commands_description">Отварање подешавања SandFly-а, сакривање екрана, преглед радњи, додавање прилагођених ознака и друго</string>
+  <string name="voice_commands_help_other_commands_description">Отварање подешавања Karsa-а, сакривање екрана, преглед радњи, додавање прилагођених ознака и друго</string>
   <string name="voice_commands_help_label">Ознака [пошаљи]</string>
   <string name="voice_commands_help_hide_screen_description">Сакрива екран да други људи не би могли да га виде на јавним местима</string>
   <string name="voice_commands_help_show_screen_description">После скривања екрана враћа га у нормално стање</string>

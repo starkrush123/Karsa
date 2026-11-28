@@ -272,7 +272,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
         R.string.pref_shortcut_left_and_up_key,
         R.string.pref_shortcut_left_and_up_default),
     // One-finger swipes that end with the finger resting before it lifts. Only recognized when
-    // SandFly detects gestures itself.
+    // Karsa detects gestures itself.
     SWIPE_UP_AND_HOLD(
         GESTURE_SWIPE_UP_AND_HOLD,
         SINGLE_FINGER,
@@ -392,7 +392,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
         MULTI_FINGER,
         R.string.pref_shortcut_1finger_2tap_hold_key,
         R.string.pref_shortcut_1finger_2tap_hold_default),
-    // Only recognized when SandFly detects gestures itself.
+    // Only recognized when Karsa detects gestures itself.
     ONE_FINGER_TRIPLE_TAP(
         GestureManifold.GESTURE_TRIPLE_TAP,
         SINGLE_FINGER,
@@ -419,7 +419,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
         MULTI_FINGER,
         R.string.pref_shortcut_2finger_2tap_key,
         R.string.pref_shortcut_2finger_2tap_default),
-    // Only recognized when SandFly detects gestures itself.
+    // Only recognized when Karsa detects gestures itself.
     TWO_FINGER_DOUBLE_TAP_TOP_AND_BOTTOM(
         GestureManifold.GESTURE_2_FINGER_DOUBLE_TAP_TOP_AND_BOTTOM,
         MULTI_FINGER,
@@ -461,7 +461,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
         MULTI_FINGER,
         R.string.pref_shortcut_4finger_1tap_key,
         R.string.pref_shortcut_4finger_1tap_default),
-    // Only recognized when SandFly detects gestures itself.
+    // Only recognized when Karsa detects gestures itself.
     FOUR_FINGER_SINGLE_TAP_TOP(
         GESTURE_4_FINGER_SINGLE_TAP_TOP,
         MULTI_FINGER,
@@ -578,7 +578,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
         MULTI_FINGER,
         R.string.pref_shortcut_2finger_rotate_counterclockwise_key,
         R.string.pref_shortcut_2finger_rotate_counterclockwise_default),
-    // Two-finger angle gestures. Only recognized when SandFly detects gestures itself and handles
+    // Two-finger angle gestures. Only recognized when Karsa detects gestures itself and handles
     // two-finger swipes.
     TWO_FINGER_SWIPE_UP_AND_LEFT(
         GestureManifold.GESTURE_2_FINGER_SWIPE_UP_AND_LEFT,
@@ -767,7 +767,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
         SINGLE_FINGER,
         R.string.pref_shortcut_edge_along_bottom_right_key,
         R.string.pref_shortcut_edge_along_bottom_right_default),
-    // Only recognized when SandFly detects gestures itself.
+    // Only recognized when Karsa detects gestures itself.
     CORNER_TOP_LEFT_TAP(
         GESTURE_CORNER_TOP_LEFT_TAP,
         SINGLE_FINGER,
@@ -868,7 +868,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
         SINGLE_FINGER,
         R.string.pref_shortcut_corner_bottom_right_triple_tap_hold_key,
         R.string.pref_shortcut_corner_bottom_right_triple_tap_hold_default),
-    // Taps, then a swipe. Only recognized when SandFly detects gestures itself.
+    // Taps, then a swipe. Only recognized when Karsa detects gestures itself.
     TWO_FINGER_SINGLE_TAP_SWIPE_UP(
         GestureManifold.GESTURE_2_FINGER_SINGLE_TAP_SWIPE_UP,
         MULTI_FINGER,
@@ -2742,7 +2742,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
         R.string.shortcut_value_show_language_options, R.string.shortcut_show_language_options),
     VOICE_PROFILES(R.string.shortcut_value_voice_profiles, R.string.shortcut_voice_profiles),
     GESTURE_PROFILES(R.string.shortcut_value_gesture_profiles, R.string.shortcut_gesture_profiles),
-    TURN_OFF_SANDFLY(R.string.shortcut_value_turn_off_sandfly, R.string.turn_off_talkback),
+    TURN_OFF_KARSA(R.string.shortcut_value_turn_off_karsa, R.string.turn_off_talkback),
     PREVIOUS_GESTURE_PROFILE(
         R.string.shortcut_value_previous_gesture_profile,
         R.string.shortcut_previous_gesture_profile),

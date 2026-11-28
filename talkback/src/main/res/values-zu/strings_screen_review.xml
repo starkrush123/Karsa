@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Buyekeza ukuphela komugqa</string>
     <string name="keycombo_menu_review_click">Chofoza ekhesa yokubuyekeza</string>
     <string name="keycombo_menu_review_long_click">Chofoza isikhathi eside ekhesa yokubuyekeza</string>
-    <string name="keycombo_menu_review_move_to_focus">Hambisa ikhesa yokubuyekeza ekugxileni kwe-SandFly</string>
-    <string name="keycombo_menu_focus_review_cursor">Hambisa ukugxila kwe-SandFly ekhesa yokubuyekeza</string>
+    <string name="keycombo_menu_review_move_to_focus">Hambisa ikhesa yokubuyekeza ekugxileni kwe-Karsa</string>
+    <string name="keycombo_menu_focus_review_cursor">Hambisa ukugxila kwe-Karsa ekhesa yokubuyekeza</string>
     <string name="keycombo_menu_review_cursor_on">Vula ikhesa yokubuyekeza</string>
     <string name="keycombo_menu_review_cursor_off">Vala ikhesa yokubuyekeza</string>
     <string name="keycombo_menu_recognize_screen_text">Qaphela umbhalo esikrinini</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">Ayikho into elandelayo</string>
     <string name="object_navigation_no_previous">Ayikho into yangaphambilini</string>
     <string name="no_focusable_item">Ayikho into egxilayo</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">Dlulisela okhiye ngaphandle kokhiye we-SandFly kule app</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Dlulisela okhiye ngaphandle kokhiye we-Karsa kule app</string>
     <string name="pass_keys_to_app_on">Idlulisela okhiye ku-%1$s</string>
     <string name="pass_keys_to_app_off">Ayidluliseli okhiye ku-%1$s</string>
     <plurals name="object_navigation_group">
         <item quantity="one">Iqembu, into engu-%d</item>
         <item quantity="other">Iqembu, izinto ezingu-%d</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">Vula noma vala okokufaka kwekhibhodi ye-SandFly</string>
-    <string name="keyboard_input_off">Okokufaka kwekhibhodi ye-SandFly kuvaliwe</string>
-    <string name="keyboard_input_on">Okokufaka kwekhibhodi ye-SandFly kuvuliwe</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Vula noma vala okokufaka kwekhibhodi ye-Karsa</string>
+    <string name="keyboard_input_off">Okokufaka kwekhibhodi ye-Karsa kuvaliwe</string>
+    <string name="keyboard_input_on">Okokufaka kwekhibhodi ye-Karsa kuvuliwe</string>
 </resources>

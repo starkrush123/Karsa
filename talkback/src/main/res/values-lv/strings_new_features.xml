@@ -6,7 +6,7 @@
     <string name="new_features_0_8_0_commands_title">Komandas un iestatījumi</string>
     <string name="new_features_0_8_0_speech_title">Skaņa, runa un atpazīšana</string>
     <string name="new_features_0_8_0_gesture_trainer_heading">Žestu trenažieris</string>
-    <string name="new_features_0_8_0_gesture_trainer">Žestu trenažieris mēra jūsu žestus attiecībā pret robežām, ko izmanto SandFly, un nosauc iestatījumus, kas jāmaina. Atveriet Iestatījumi, Palīdzība un atsauksmes, Žestu trenažieris, izvēlieties grupu un veiciet katru žestu 3 reizes. Nepieciešama Android 13 vai jaunāka versija.</string>
+    <string name="new_features_0_8_0_gesture_trainer">Žestu trenažieris mēra jūsu žestus attiecībā pret robežām, ko izmanto Karsa, un nosauc iestatījumus, kas jāmaina. Atveriet Iestatījumi, Palīdzība un atsauksmes, Žestu trenažieris, izvēlieties grupu un veiciet katru žestu 3 reizes. Nepieciešama Android 13 vai jaunāka versija.</string>
     <string name="new_features_0_8_0_taps_heading">Trīsreiz pieskarties un Četrreiz pieskarties</string>
     <string name="new_features_0_8_0_taps">Pieskārieni ar vienu pirkstu jebkurā ekrāna vietā. Atveriet Iestatījumi, Žesti, Žesti ar 1 pirkstu. Pēc noklusējuma tiem nav komandas, un tiem nepieciešama Android 13 vai jaunāka versija.</string>
     <string name="new_features_0_8_0_hold_touch_heading">Turēt pieskārienu uz fokusētā vienuma</string>
@@ -14,15 +14,15 @@
     <string name="new_features_0_8_0_blackberry_heading">BlackBerry režīms</string>
     <string name="new_features_0_8_0_blackberry">Žesti, taustiņi un skaņas, kas līdzīgi BlackBerry 10 Screen Reader. Atveriet Iestatījumi, Iestatījumu profili, BlackBerry režīms vai izmantojiet komandu Ieslēgt vai izslēgt BlackBerry režīmu.</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">Tastatūras prakse</string>
-    <string name="new_features_0_8_0_keyboard_practice">SandFly izrunā katru nospiesto taustiņu un komandu, ko tas izpilda, to neizpildot. Atveriet Iestatījumi, Palīdzība un atsauksmes, Tastatūras prakse vai VoiceOver taustiņu piesaistē nospiediet SandFly taustiņš + K. Lai apturētu, vēlreiz nospiediet šos taustiņus, Atpakaļ vai Esc.</string>
+    <string name="new_features_0_8_0_keyboard_practice">Karsa izrunā katru nospiesto taustiņu un komandu, ko tas izpilda, to neizpildot. Atveriet Iestatījumi, Palīdzība un atsauksmes, Tastatūras prakse vai VoiceOver taustiņu piesaistē nospiediet Karsa taustiņš + K. Lai apturētu, vēlreiz nospiediet šos taustiņus, Atpakaļ vai Esc.</string>
     <string name="new_features_0_8_0_suggestions_heading">Automātiskā labošana un Vārdu ieteikumi</string>
-    <string name="new_features_0_8_0_suggestions">SandFly tastatūra var labot kļūdaini uzrakstītus vārdus un parādīt ieteikumus vārdam, ko rakstāt. Augšupvērstais bulttaustiņš un Lejupvērstais bulttaustiņš pārvietojas pa ieteikumiem, un Enter ievada vienu no tiem. Atveriet Iestatījumi, Rakstīšana, Fiziskā tastatūra. Abi pēc noklusējuma ir izslēgti.</string>
+    <string name="new_features_0_8_0_suggestions">Karsa tastatūra var labot kļūdaini uzrakstītus vārdus un parādīt ieteikumus vārdam, ko rakstāt. Augšupvērstais bulttaustiņš un Lejupvērstais bulttaustiņš pārvietojas pa ieteikumiem, un Enter ievada vienu no tiem. Atveriet Iestatījumi, Rakstīšana, Fiziskā tastatūra. Abi pēc noklusējuma ir izslēgti.</string>
     <string name="new_features_0_8_0_password_heading">Izrunāt paroles rakstzīmes</string>
-    <string name="new_features_0_8_0_password">Ar SandFly tastatūru SandFly izrunā paroles laukā ievadītās rakstzīmes. Atveriet Iestatījumi, Rakstīšana, Fiziskā tastatūra, Izrunāt paroles rakstzīmes. Komanda Nosaukt paroles lauku pa burtiem sadaļā Iestatījumi, Komandas, Teksta rediģēšana nosauc lauku pa burtiem.</string>
+    <string name="new_features_0_8_0_password">Ar Karsa tastatūru Karsa izrunā paroles laukā ievadītās rakstzīmes. Atveriet Iestatījumi, Rakstīšana, Fiziskā tastatūra, Izrunāt paroles rakstzīmes. Komanda Nosaukt paroles lauku pa burtiem sadaļā Iestatījumi, Komandas, Teksta rediģēšana nosauc lauku pa burtiem.</string>
     <string name="new_features_0_8_0_send_key_heading">Sūtīšanas taustiņš</string>
     <string name="new_features_0_8_0_send_key">Tālrunī ar tastatūru sūtīšanas taustiņš nospiež pogu Sūtīt ziņapmaiņas lietotnēs.</string>
     <string name="new_features_0_8_0_browse_mode_heading">Ātrā meklēšana un pārlūkošanas režīms</string>
-    <string name="new_features_0_8_0_browse_mode">Pārlūkošanas režīmā ātrās meklēšanas taustiņš kopā ar burtu pāriet uz nākamo vienumu, kas sākas ar šo burtu. Atveriet Iestatījumi, Īsinājumtaustiņi, Ātrā meklēšana. Tastatūras tālruņa viena taustiņa piesaistei ir pārlūkošanas režīms: divreiz nospiediet SandFly taustiņu.</string>
+    <string name="new_features_0_8_0_browse_mode">Pārlūkošanas režīmā ātrās meklēšanas taustiņš kopā ar burtu pāriet uz nākamo vienumu, kas sākas ar šo burtu. Atveriet Iestatījumi, Īsinājumtaustiņi, Ātrā meklēšana. Tastatūras tālruņa viena taustiņa piesaistei ir pārlūkošanas režīms: divreiz nospiediet Karsa taustiņu.</string>
     <string name="new_features_0_8_0_braille_heading">Braila raksts</string>
     <string name="new_features_0_8_0_braille">Jaunas Braila tabulas: indonēziešu un Unicode Braila raksts. Atveriet Iestatījumi, Braila raksts, Braila tastatūra, Valodas, Pievienot valodu. Atstāt tastatūru atvērtu pēc nosūtīšanas un Atgriezties pie iepriekšējās tastatūras ir sadaļā Iestatījumi, Braila raksts, Braila tastatūra.</string>
     <string name="new_features_0_8_0_voice_editing_heading">Sākt balss rediģēšanu</string>
@@ -38,7 +38,7 @@
     <string name="new_features_0_8_0_tiles_heading">Lietotņu elementi un Sistēmas elementi</string>
     <string name="new_features_0_8_0_tiles">Komandu kategorijas, kas aktivizē ātro iestatījumu elementus. Atveriet Iestatījumi, Komandas.</string>
     <string name="new_features_0_8_0_search_commands_heading">Komandu meklēšana</string>
-    <string name="new_features_0_8_0_search_commands">Meklēšanas lauks ekrāna Iestatījumi, Komandas augšdaļā parāda komandas, kas atbilst ievadītajiem vārdiem. Katras komandas ekrānā ir Veikt žestu, Izpildīt komandu un Pievienot SandFly izvēlnei.</string>
+    <string name="new_features_0_8_0_search_commands">Meklēšanas lauks ekrāna Iestatījumi, Komandas augšdaļā parāda komandas, kas atbilst ievadītajiem vārdiem. Katras komandas ekrānā ir Veikt žestu, Izpildīt komandu un Pievienot Karsa izvēlnei.</string>
     <string name="new_features_0_8_0_help_heading">Palīdzība</string>
     <string name="new_features_0_8_0_help">Palīdzība iestatījumu ekrānu lietotnes joslā atver lietotāja rokasgrāmatas sadaļu par šo ekrānu.</string>
     <string name="new_features_0_8_0_script_code_heading">Skripta kods</string>

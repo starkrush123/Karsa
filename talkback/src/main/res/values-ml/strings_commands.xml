@@ -21,14 +21,14 @@
     <string name="command_replace_gesture"><xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g> ഇപ്പോൾ <xliff:g id="old_command" example="Read from top">%2$s</xliff:g> പ്രവർത്തിപ്പിക്കുന്നു. പകരം ഇത് <xliff:g id="new_command" example="Describe image">%3$s</xliff:g> എന്നതിന് ഉപയോഗിക്കണോ?</string>
     <string name="commands_category_activation">സജീവമാക്കൽ</string>
     <string name="commands_category_media">മീഡിയയും വോളിയവും</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">സ്ക്രോളിംഗ്</string>
     <string name="commands_category_speech">സംഭാഷണം</string>
     <string name="commands_category_tables">പട്ടികകൾ</string>
     <string name="commands_category_web">വെബ്</string>
     <string name="item_list_current">നിലവിലുള്ളവ</string>
     <string name="item_list_not_in_reading_controls">വായനാ നിയന്ത്രണങ്ങളിൽ ഇല്ലാത്തവ</string>
-    <string name="item_list_not_in_sandfly_menu">SandFly മെനുവിൽ ഇല്ലാത്തവ</string>
+    <string name="item_list_not_in_karsa_menu">Karsa മെനുവിൽ ഇല്ലാത്തവ</string>
     <string name="item_list_options">ഓപ്‌ഷനുകൾ</string>
     <string name="sounds_category_sounds">ശബ്‌ദങ്ങൾ</string>
     <string name="sounds_category_vibration">വൈബ്രേഷൻ</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm"><xliff:g id="name" example="AI">%1$s</xliff:g>-ഉം അതിലുള്ള എല്ലാം ഇല്ലാതാക്കണോ?</string>
     <string name="menu_moved"><xliff:g id="place" example="AI">%1$s</xliff:g>-ലേക്ക് നീക്കി</string>
     <string name="menu_reset">ഡിഫോൾട്ടിലേക്ക് പുനഃസജ്ജമാക്കുക</string>
-    <string name="menu_reset_confirm">SandFly മെനു അതിന്റെ ഡിഫോൾട്ട് ഇനങ്ങളിലേക്കും ക്രമത്തിലേക്കും പുനഃസജ്ജമാക്കണോ?</string>
+    <string name="menu_reset_confirm">Karsa മെനു അതിന്റെ ഡിഫോൾട്ട് ഇനങ്ങളിലേക്കും ക്രമത്തിലേക്കും പുനഃസജ്ജമാക്കണോ?</string>
     <string name="menu_assign">ജെസ്‌ച്ചറുകളും കീബോർഡ് കുറുക്കുവഴിയും</string>
     <string name="shortcut_app_gestures_for_app">ഈ ആപ്പിനുള്ള ജെസ്‌ചറുകൾ</string>
     <string name="title_pref_shizuku_root_screen">Shizuku, റൂട്ട്</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">ജെസ്‌ച്ചർ ചെയ്യുക.</string>
     <string name="command_gesture_not_assignable"><xliff:g id="gesture" example="Pinch">%1$s</xliff:g> അസൈൻ ചെയ്യാനാകില്ല</string>
     <string name="command_run">കമാൻഡ് റൺ ചെയ്യുക</string>
-    <string name="command_add_to_sandfly_menu">SandFly മെനുവിലേക്ക് ചേർക്കുക</string>
-    <string name="command_remove_from_sandfly_menu">SandFly മെനുവിൽ നിന്ന് നീക്കം ചെയ്യുക</string>
-    <string name="command_added_to_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> SandFly മെനുവിലേക്ക് ചേർത്തു</string>
-    <string name="command_removed_from_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> SandFly മെനുവിൽ നിന്ന് നീക്കം ചെയ്തു</string>
+    <string name="command_add_to_karsa_menu">Karsa മെനുവിലേക്ക് ചേർക്കുക</string>
+    <string name="command_remove_from_karsa_menu">Karsa മെനുവിൽ നിന്ന് നീക്കം ചെയ്യുക</string>
+    <string name="command_added_to_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> Karsa മെനുവിലേക്ക് ചേർത്തു</string>
+    <string name="command_removed_from_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> Karsa മെനുവിൽ നിന്ന് നീക്കം ചെയ്തു</string>
     <string name="commands_search_hint">കമാൻഡുകൾ തിരയുക</string>
     <plurals name="commands_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> കമാൻഡ്</item>

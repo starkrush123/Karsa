@@ -22,7 +22,7 @@ import org.json.JSONObject
 /**
  * What the inspected item and the items like it have in common, from the sample Inspect focused
  * item saves (ItemInspector.sample): a query that names them all, the buttons in them, and the
- * parts SandFly reads for them, with edits that remove a part from every one of them. Texts that
+ * parts Karsa reads for them, with edits that remove a part from every one of them. Texts that
  * differ from item to item, such as a person's name, are left out of what is matched.
  */
 object ItemPattern {
@@ -165,7 +165,7 @@ object ItemPattern {
   fun readChoices(item: JSONObject): List<Pair<List<Int>, String>> =
     inners(item).mapNotNull { inner -> label(inner.json)?.let { inner.path.map { it + 1 } to it } }
 
-  /** What a rule's read [parts] make of [item], as SandFly would say them, or null. */
+  /** What a rule's read [parts] make of [item], as Karsa would say them, or null. */
   fun readText(item: JSONObject, parts: JSONArray?): String? {
     val texts =
       parts.objectList().mapNotNull { part ->
@@ -299,7 +299,7 @@ object ItemPattern {
   }
 
   /**
-   * The parts SandFly reads for [item], in order, as pieces between commas: its own description or
+   * The parts Karsa reads for [item], in order, as pieces between commas: its own description or
    * text, or, when it has none, the texts of the items in it. Read as one item reads the same.
    */
   @Suppress("UNUSED_PARAMETER")
@@ -321,7 +321,7 @@ object ItemPattern {
     return texts.flatMap { it.split(',') }.map { it.trim() }.filter { it.isNotEmpty() }
   }
 
-  /** The parts of the inspected item, joined as SandFly reads them. */
+  /** The parts of the inspected item, joined as Karsa reads them. */
   fun text(sample: JSONObject?, grouped: Boolean): String? =
     item(sample)?.let { parts(it, grouped).joinToString(", ").ifEmpty { null } }
 

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_gesture_layout">சைகை அமைப்பு</string>
-    <string name="gesture_layout_sandfly">SandFly சைகைகள்</string>
+    <string name="gesture_layout_karsa">Karsa சைகைகள்</string>
     <string name="gesture_layout_voiceover">VoiceOver சைகைகள்</string>
     <string name="gesture_layout_dialog_title">சைகைகளைத் தேர்ந்தெடு</string>
-    <string name="title_pref_handle_two_finger_swipes">2 விரல் ஸ்வைப்களை SandFly-இல் கையாளுதல்</string>
+    <string name="title_pref_handle_two_finger_swipes">2 விரல் ஸ்வைப்களை Karsa-இல் கையாளுதல்</string>
     <string name="title_pref_shortcut_4finger_1tap_top">மேல் பாதியில் 4 விரல்களால் தட்டுதல்</string>
     <string name="title_pref_shortcut_4finger_1tap_bottom">கீழ் பாதியில் 4 விரல்களால் தட்டுதல்</string>
     <string name="shortcut_speak_position">நிலையைச் சொல்</string>

@@ -25,7 +25,7 @@ import com.google.android.accessibility.utils.output.SpeechCleanupUtils
 import com.google.android.accessibility.utils.output.SpeechControllerImpl
 
 /**
- * The characters of a password field, which the SandFly keyboard reads through its input
+ * The characters of a password field, which the Karsa keyboard reads through its input
  * connection; accessibility events and nodes give only bullets for them. They are spoken through
  * two paths only: with Speak password characters on, a character typed, deleted or moved over
  * ([Echo]), and the Spell the password field command ([spell]). They are spoken with no speech
@@ -92,7 +92,7 @@ object PasswordSpeech {
   private fun isOne(c: Char): Boolean = !c.isSurrogate()
 
   /**
-   * The name of [character] as SandFly says a character typed or moved over: symbols by their
+   * The name of [character] as Karsa says a character typed or moved over: symbols by their
    * names, such as "at", and capitals as "capital P" when [sayCapital], the Capital letters
    * setting's Say "capital". Otherwise a capital is the letter, for the speech to raise its pitch
    * or play its sound.
@@ -106,7 +106,7 @@ object PasswordSpeech {
     }
 
   /**
-   * What SandFly says for [change], with the texts of typing: the character, "a deleted" at a
+   * What Karsa says for [change], with the texts of typing: the character, "a deleted" at a
    * higher pitch, or "b replaced a".
    */
   @JvmStatic
@@ -151,7 +151,7 @@ object PasswordSpeech {
       // A comma after every character, an emoji too, so that each place is a phrase of its own.
       if (builder.isNotEmpty()) builder.append(StringBuilderUtils.DEFAULT_BREAKING_SEPARATOR)
       builder.append(
-        context.getString(R.string.sandfly_keyboard_password_character, place, character)
+        context.getString(R.string.karsa_keyboard_password_character, place, character)
       )
       place++
       i = end

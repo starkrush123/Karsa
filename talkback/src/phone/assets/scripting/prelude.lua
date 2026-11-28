@@ -67,7 +67,7 @@ end
 sethook(hook, '', HOOK_COUNT)
 
 ---------------------------------------------------------------------------------------------------
--- JSON. Only text crosses to SandFly.
+-- JSON. Only text crosses to Karsa.
 
 local json = {}
 
@@ -297,7 +297,7 @@ end
 json.null = setmetatable({}, { __tostring = function() return 'null' end, __metatable = false })
 
 ---------------------------------------------------------------------------------------------------
--- Calls to SandFly.
+-- Calls to Karsa.
 
 local function call(method, args)
   local ok, result = host_call(method, args ~= nil and json.encode(args) or nil)
@@ -340,7 +340,7 @@ local function log(level, ...)
 end
 
 ---------------------------------------------------------------------------------------------------
--- Tasks. Calls that wait for SandFly, such as sf.ui.confirm, yield the task's coroutine with WAIT
+-- Tasks. Calls that wait for Karsa, such as sf.ui.confirm, yield the task's coroutine with WAIT
 -- and a key, and the task goes on when the answer comes.
 
 local WAIT = setmetatable({}, { __metatable = false })
@@ -576,7 +576,7 @@ end
 
 -- Every proxy is guarded, so that a call after the script has unloaded does nothing. In an onDemand
 -- script, each proxy also keeps the script loaded until it has been called once, or for a time,
--- since SandFly can't tell whether a Java object still holds it. A proxy from a table or a function
+-- since Karsa can't tell whether a Java object still holds it. A proxy from a table or a function
 -- passed straight to a Java method is neither guarded nor counted.
 local function safe_java(watch)
   local watched = {}
@@ -1797,7 +1797,7 @@ end
 env.sf = sf
 
 ---------------------------------------------------------------------------------------------------
--- Entry points that SandFly calls. They are in the prelude's globals, which the script can't see.
+-- Entry points that Karsa calls. They are in the prelude's globals, which the script can't see.
 
 local function with_info(name)
   return function(data)

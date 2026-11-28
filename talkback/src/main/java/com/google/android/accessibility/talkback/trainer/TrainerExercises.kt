@@ -149,9 +149,9 @@ enum class TrainerGroup(val title: Int) {
 class ExerciseList(val exercises: List<Exercise>, val leftOut: List<String>)
 
 object TrainerExercises {
-  /** The exercises of [group] that SandFly recognizes with the settings in use. */
+  /** The exercises of [group] that Karsa recognizes with the settings in use. */
   fun of(context: Context, group: TrainerGroup): ExerciseList {
-    // SandFly recognizes gestures itself from Android 13.
+    // Karsa recognizes gestures itself from Android 13.
     if (!BuildVersionUtils.isAtLeastT()) return ExerciseList(emptyList(), emptyList())
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
     val twoDirectionSwipes = !SwipesBeforeLift.isOn(context)

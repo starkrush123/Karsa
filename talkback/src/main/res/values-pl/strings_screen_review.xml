@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">Przegląd: koniec wiersza</string>
     <string name="keycombo_menu_review_click">Wykonaj kliknięcie w miejscu kursora przeglądu</string>
     <string name="keycombo_menu_review_long_click">Wykonaj długie kliknięcie w miejscu kursora przeglądu</string>
-    <string name="keycombo_menu_review_move_to_focus">Przenieś kursor przeglądu do fokusu SandFly</string>
-    <string name="keycombo_menu_focus_review_cursor">Przenieś fokus SandFly do kursora przeglądu</string>
+    <string name="keycombo_menu_review_move_to_focus">Przenieś kursor przeglądu do fokusu Karsa</string>
+    <string name="keycombo_menu_focus_review_cursor">Przenieś fokus Karsa do kursora przeglądu</string>
     <string name="keycombo_menu_review_cursor_on">Włącz kursor przeglądu</string>
     <string name="keycombo_menu_review_cursor_off">Wyłącz kursor przeglądu</string>
     <string name="keycombo_menu_recognize_screen_text">Rozpoznaj tekst na ekranie</string>
@@ -46,7 +46,7 @@
     <string name="object_navigation_no_next">Brak następnego obiektu</string>
     <string name="object_navigation_no_previous">Brak poprzedniego obiektu</string>
     <string name="no_focusable_item">Brak elementu, na którym można ustawić fokus</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">Przekazuj tej aplikacji klawisze bez klawisza SandFly</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Przekazuj tej aplikacji klawisze bez klawisza Karsa</string>
     <string name="pass_keys_to_app_on">Klawisze są przekazywane do %1$s</string>
     <string name="pass_keys_to_app_off">Klawisze nie są przekazywane do %1$s</string>
     <plurals name="object_navigation_group">
@@ -55,7 +55,7 @@
         <item quantity="many">Grupa, %d elementów</item>
         <item quantity="other">Grupa, %d elementu</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">Włącz lub wyłącz obsługę klawiatury przez SandFly</string>
-    <string name="keyboard_input_off">Obsługa klawiatury przez SandFly wyłączona</string>
-    <string name="keyboard_input_on">Obsługa klawiatury przez SandFly włączona</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Włącz lub wyłącz obsługę klawiatury przez Karsa</string>
+    <string name="keyboard_input_off">Obsługa klawiatury przez Karsa wyłączona</string>
+    <string name="keyboard_input_on">Obsługa klawiatury przez Karsa włączona</string>
 </resources>

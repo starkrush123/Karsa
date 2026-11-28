@@ -33,7 +33,7 @@ class ImageSharerTest {
   fun fileName_namesTheTimeToTheMillisecond() {
     // 2026-11-23 14:05:09.042 UTC.
     assertEquals(
-      "SandFly-20261123-140509-042.png",
+      "Karsa-20261123-140509-042.png",
       ImageSharer.fileName(1795442709042L, utc),
     )
   }
@@ -70,11 +70,11 @@ class ImageSharerTest {
       folder.newFile(ImageSharer.fileName(1795442709042L + i * 1000L, utc))
     }
     folder.newFile("other.png")
-    folder.newFile("SandFly-notes.txt")
-    folder.newFolder("SandFly-20000101-000000-000.png")
+    folder.newFile("Karsa-notes.txt")
+    folder.newFolder("Karsa-20000101-000000-000.png")
     val old = ImageSharer.oldFiles(folder.root.listFiles()).map { it.name }
     assertEquals(2, old.size)
-    assertTrue(old.all { it.startsWith("SandFly-2026") && it.endsWith(".png") })
+    assertTrue(old.all { it.startsWith("Karsa-2026") && it.endsWith(".png") })
   }
 
   @Test

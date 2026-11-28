@@ -648,7 +648,7 @@ public class ImageCaptionResultBottomSheet {
     }
 
     /**
-     * Shows the listening page and starts listening, only here: SandFly's dictation stops
+     * Shows the listening page and starts listening, only here: Karsa's dictation stops
      * recording when listening is asked for again, so a second start would end the question.
      */
     void startVoiceInput() {

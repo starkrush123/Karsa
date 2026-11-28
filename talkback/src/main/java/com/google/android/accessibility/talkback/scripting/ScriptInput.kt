@@ -29,8 +29,8 @@ import com.google.android.accessibility.utils.gestures.TwoStrokeSwipeIds
 @SuppressLint("InlinedApi")
 object ScriptInput {
   /**
-   * Keys that run a command. [plain] keys are pressed without the SandFly modifier. Only the first
-   * keys of two after each other can be plain; the second never includes the SandFly modifier.
+   * Keys that run a command. [plain] keys are pressed without the Karsa modifier. Only the first
+   * keys of two after each other can be plain; the second never includes the Karsa modifier.
    */
   data class Keys(
     val modifiers: Int,
@@ -98,7 +98,7 @@ object ScriptInput {
       "fourFingerSwipeDown" to AccessibilityService.GESTURE_4_FINGER_SWIPE_DOWN,
       "fourFingerSwipeLeft" to AccessibilityService.GESTURE_4_FINGER_SWIPE_LEFT,
       "fourFingerSwipeRight" to AccessibilityService.GESTURE_4_FINGER_SWIPE_RIGHT,
-      // SandFly's own gestures, which it recognizes only while a command or a script uses them.
+      // Karsa's own gestures, which it recognizes only while a command or a script uses them.
       "tripleTap" to GestureManifold.GESTURE_TRIPLE_TAP,
       "quadrupleTap" to GestureManifold.GESTURE_QUADRUPLE_TAP,
       "edgeSwipeUpFromBottom" to GestureManifold.GESTURE_EDGE_SWIPE_UP_FROM_BOTTOM,

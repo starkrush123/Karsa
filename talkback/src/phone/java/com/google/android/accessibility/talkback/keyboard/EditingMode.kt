@@ -23,10 +23,10 @@ import android.view.inputmethod.InputConnection
 import com.google.android.accessibility.talkback.R
 
 /**
- * Editing mode of the SandFly keyboard: in the text field being edited, single keys move the cursor
+ * Editing mode of the Karsa keyboard: in the text field being edited, single keys move the cursor
  * and select, copy, cut and paste, instead of typing, so that a keyboard without arrow keys or Ctrl
  * edits as one with them does. The keyboard sends the app the arrow, Home and End keys with Shift
- * and Ctrl, so the app moves the cursor as it does for those keys, and SandFly speaks the moves as
+ * and Ctrl, so the app moves the cursor as it does for those keys, and Karsa speaks the moves as
  * it does for them.
  *
  * Keys: J and L, or Left and Right, move by character; I and K, or Up and Down, by line; U and O by
@@ -47,7 +47,7 @@ class EditingMode(private val context: Context, private val isPassword: () -> Bo
   fun turnOn() {
     isOn = true
     selecting = false
-    SandFlyKeyboardHost.speak(context.getString(R.string.sandfly_keyboard_editing_mode_on))
+    KarsaKeyboardHost.speak(context.getString(R.string.karsa_keyboard_editing_mode_on))
   }
 
   fun turnOff(announce: Boolean) {
@@ -55,7 +55,7 @@ class EditingMode(private val context: Context, private val isPassword: () -> Bo
     isOn = false
     selecting = false
     if (announce) {
-      SandFlyKeyboardHost.speak(context.getString(R.string.sandfly_keyboard_editing_mode_off))
+      KarsaKeyboardHost.speak(context.getString(R.string.karsa_keyboard_editing_mode_off))
     }
   }
 
@@ -98,10 +98,10 @@ class EditingMode(private val context: Context, private val isPassword: () -> Bo
       KeyEvent.KEYCODE_MOVE_END -> send(connection, keyCode, extend, ctrl = event.isCtrlPressed)
       KeyEvent.KEYCODE_S -> {
         selecting = !selecting
-        SandFlyKeyboardHost.speak(
+        KarsaKeyboardHost.speak(
           context.getString(
-            if (selecting) R.string.sandfly_keyboard_selecting_on
-            else R.string.sandfly_keyboard_selecting_off
+            if (selecting) R.string.karsa_keyboard_selecting_on
+            else R.string.karsa_keyboard_selecting_off
           )
         )
       }
@@ -109,17 +109,17 @@ class EditingMode(private val context: Context, private val isPassword: () -> Bo
       KeyEvent.KEYCODE_C -> {
         val selected = selection(connection)
         if (selected == null) {
-          SandFlyKeyboardHost.speak(context.getString(R.string.template_no_text_selected))
+          KarsaKeyboardHost.speak(context.getString(R.string.template_no_text_selected))
         } else {
           connection.performContextMenuAction(android.R.id.copy)
           if (!isPassword()) {
-            SandFlyKeyboardHost.speak(context.getString(R.string.template_text_copied, selected))
+            KarsaKeyboardHost.speak(context.getString(R.string.template_text_copied, selected))
           }
         }
       }
       KeyEvent.KEYCODE_X ->
         if (selection(connection) == null) {
-          SandFlyKeyboardHost.speak(context.getString(R.string.template_no_text_selected))
+          KarsaKeyboardHost.speak(context.getString(R.string.template_no_text_selected))
         } else {
           connection.performContextMenuAction(android.R.id.cut)
         }
@@ -127,10 +127,10 @@ class EditingMode(private val context: Context, private val isPassword: () -> Bo
       KeyEvent.KEYCODE_Z -> send(connection, KeyEvent.KEYCODE_Z, event.isShiftPressed, ctrl = true)
       KeyEvent.KEYCODE_R ->
         if (isPassword()) {
-          SandFlyKeyboardHost.speak(context.getString(R.string.sandfly_keyboard_password_not_read))
+          KarsaKeyboardHost.speak(context.getString(R.string.karsa_keyboard_password_not_read))
         } else {
           val text = selection(connection) ?: line(connection)
-          if (text.isNotBlank()) SandFlyKeyboardHost.speak(text)
+          if (text.isNotBlank()) KarsaKeyboardHost.speak(text)
         }
       KeyEvent.KEYCODE_ENTER,
       KeyEvent.KEYCODE_NUMPAD_ENTER,

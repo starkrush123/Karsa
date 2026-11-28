@@ -21,7 +21,7 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class GeminiLiveProtocolTest {
-  @Test fun setupRequestsAudioTranscriptionForSandFlySpeech() {
+  @Test fun setupRequestsAudioTranscriptionForKarsaSpeech() {
     val setup = JSONObject(GeminiLiveProtocol.setup("models/test-live", "fr-FR")).getJSONObject("setup")
     assertEquals("models/test-live", setup.getString("model"))
     assertEquals("AUDIO", setup.getJSONObject("generationConfig").getJSONArray("responseModalities").getString(0))

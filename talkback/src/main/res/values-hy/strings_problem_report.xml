@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">Վերարտադրման քայլեր</string>
     <string name="title_pref_problem_report_email">Էլ. փոստ պատասխանների համար</string>
     <string name="title_pref_problem_report_device">Ներառել սարքի տեղեկությունները</string>
-    <string name="title_pref_problem_report_log">Ներառել SandFly-ի մատյանը</string>
+    <string name="title_pref_problem_report_log">Ներառել Karsa-ի մատյանը</string>
     <string name="summary_pref_problem_report_log">Կարող է պարունակել տեքստ էկրանից</string>
     <string name="title_pref_problem_report_send">Ուղարկել</string>
     <string name="summary_pref_problem_report_sending">Ուղարկում</string>

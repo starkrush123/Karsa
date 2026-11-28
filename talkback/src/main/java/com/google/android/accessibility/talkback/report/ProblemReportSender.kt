@@ -59,7 +59,7 @@ object ProblemReportSender {
 
   private const val TAG = "ProblemReportSender"
   // The Worker in tools/report-worker.
-  private const val SERVER = "https://sandfly-reports.aaron-graham-hewitt.workers.dev"
+  private const val SERVER = "https://karsa-reports.invalid"
   private const val REPORT_URL = "$SERVER/report"
   private const val THREADS_URL = "$SERVER/threads"
   private const val REPLY_URL = "$SERVER/reply"
@@ -70,7 +70,7 @@ object ProblemReportSender {
   private const val HTTP_TOO_MANY_REQUESTS = 429
   private const val LOG_LINES = 10_000
 
-  /** The most lines and characters of the log of each of SandFly's other processes. */
+  /** The most lines and characters of the log of each of Karsa's other processes. */
   private const val OTHER_LOG_LINES = 3_000
   private const val MAX_OTHER_LOG = 100_000
 
@@ -85,13 +85,13 @@ object ProblemReportSender {
 
   /**
    * The lowest priority of this process's log lines that a report holds: debug. Verbose lines come
-   * many a second while SandFly reads, and would leave room for only the last second or two.
+   * many a second while Karsa reads, and would leave room for only the last second or two.
    */
   internal const val MAIN_LOG_PRIORITY = "*:D"
   private const val HTTP_BAD_REQUEST = 400
   private const val HTTP_TOO_LARGE = 413
 
-  /** The folder of the IDs of SandFly's other processes, by process name. */
+  /** The folder of the IDs of Karsa's other processes, by process name. */
   private const val PROCESS_IDS_DIR = "process-ids"
   private const val LOG_TIMEOUT_SECONDS = 5L
 
@@ -156,7 +156,7 @@ object ProblemReportSender {
   }
 
   /**
-   * Call when Include SandFly log changes. Turning it off drops the snapshot, and no later form of
+   * Call when Include Karsa log changes. Turning it off drops the snapshot, and no later form of
    * the visit reads one.
    */
   @MainThread
@@ -171,7 +171,7 @@ object ProblemReportSender {
   }
 
   /**
-   * Sends the [report], with SandFly's log if [withLog], and calls [done] on the main thread with
+   * Sends the [report], with Karsa's log if [withLog], and calls [done] on the main thread with
    * the result and, once sent, the token the server knows the report by. The logcat text is the
    * snapshot read when the report screens opened, or the log at the time of sending if there is
    * none or [inMultiWindow], where the reporter can reproduce a problem in the other pane. The
@@ -379,11 +379,11 @@ object ProblemReportSender {
   private const val MAX_ANSWER_BYTES = 4 * 1024 * 1024
 
   /**
-   * The log, after SandFly's last crash, last turn-off and main thread stalls if there were any,
+   * The log, after Karsa's last crash, last turn-off and main thread stalls if there were any,
    * which the log doesn't reach back to, how its last processes ended, the accessibility services
    * turned on, the last volume key and Enter key events, focus returns after Back, macro Actions
    * condition checks, speech that apps caused by themselves, audio changes and typing from
-   * Gboard's popup, then the last gesture lines, and then the ends of the logs of SandFly's other
+   * Gboard's popup, then the last gesture lines, and then the ends of the logs of Karsa's other
    * processes, such as the one that runs on-device AI.
    */
   @WorkerThread
@@ -465,7 +465,7 @@ object ProblemReportSender {
 
   /**
    * Remembers this process's ID under its name, so that a report includes its log even after it
-   * has ended. Call it when one of SandFly's processes starts: the screen reader's, and others such
+   * has ended. Call it when one of Karsa's processes starts: the screen reader's, and others such
    * as on-device AI's.
    */
   @JvmStatic
@@ -478,7 +478,7 @@ object ProblemReportSender {
     }
   }
 
-  /** The ends of the logs of SandFly's processes other than this one, each under its name. */
+  /** The ends of the logs of Karsa's processes other than this one, each under its name. */
   @WorkerThread
   private fun otherProcessLogs(context: Context): String {
     val pids = LinkedHashMap<Int, String>()
@@ -498,7 +498,7 @@ object ProblemReportSender {
         if (it.processName.startsWith(context.packageName)) pids[it.pid] = it.processName
       }
     } catch (e: RuntimeException) {
-      LogUtils.w(TAG, "Cannot list SandFly's processes: %s", e)
+      LogUtils.w(TAG, "Cannot list Karsa's processes: %s", e)
     }
     pids.remove(Process.myPid())
     val logs = StringBuilder()
@@ -646,7 +646,7 @@ object ProblemReportSender {
 
   private const val CONNECTION_TIMEOUT_MS = 30_000
 
-  /** Opens a connection to [url] with SandFly's timeouts and user agent. */
+  /** Opens a connection to [url] with Karsa's timeouts and user agent. */
   private fun openConnection(context: Context, url: String): HttpURLConnection {
     val connection = URL(url).openConnection() as HttpURLConnection
     connection.connectTimeout = CONNECTION_TIMEOUT_MS
@@ -657,7 +657,7 @@ object ProblemReportSender {
       } catch (e: Exception) {
         ""
       }
-    connection.setRequestProperty("User-Agent", "SandFly/$version")
+    connection.setRequestProperty("User-Agent", "Karsa/$version")
     return connection
   }
 }

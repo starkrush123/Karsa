@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Gusa <xliff:g id="taps">%1$s</xliff:g> kwa <xliff:g id="fingers">%2$s</xliff:g>. Weka vidole chini pamoja na uviinue pamoja, haraka, bila kutelezesha.</string>
     <string name="gesture_trainer_how_taps_quick">Fanya miguso iwe ya haraka na mahali pamoja: mguso unaofuata lazima uje ndani ya ms <xliff:g id="gap">%1$d</xliff:g> baada ya ule uliotangulia.</string>
     <string name="gesture_trainer_how_hold">Weka <xliff:g id="fingers">%1$s</xliff:g> kwenye skrini pamoja na uvitulize, bila kutelezesha, kwa angalau ms <xliff:g id="hold">%2$d</xliff:g>.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Bila amri nyingine iliyowekwa, ishara hii huzima SandFly. Katika mkufunzi, haitekelezi chochote.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Bila amri nyingine iliyowekwa, ishara hii huzima Karsa. Katika mkufunzi, haitekelezi chochote.</string>
     <string name="gesture_trainer_how_taps_hold">Gusa <xliff:g id="taps">%1$s</xliff:g> kwa <xliff:g id="fingers">%2$s</xliff:g>, na kwenye mguso wa mwisho acha vidole kwenye skrini, vikiwa vimetulia, kwa angalau ms <xliff:g id="hold">%3$d</xliff:g>.</string>
     <string name="gesture_trainer_how_three_finger_hand">Tumia kidole gumba, kidole cha shahada na kidole cha kati.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Weka kidole cha shahada na kidole cha kati kando kwa kando, na kidole gumba na kidole cha pete sentimita chache mbali kila upande. Kisha leta ncha za vidole vyote vinne pamoja kwenye sehemu moja.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Mitikiso ni myepesi. Thamani ya juu zaidi ya <xliff:g id="setting">%1$s</xliff:g> hutambua mitikiso myepesi zaidi, na inaweza kutambua kubeba simu kama mtikiso.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Kutelezesha kwa pili kunaanza kwa kuchelewa. Thamani ndefu zaidi ya <xliff:g id="setting">%1$s</xliff:g> inaruhusu kutelezesha kwa pili kwa kuchelewa zaidi, na kutelezesha kumoja husubiri muda mrefu zaidi kabla ya kutekelezwa.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> imewashwa.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> imezimwa: kutelezesha kwa vidole viwili husogeza programu, na kusugua pia mara nyingi husogeza. Mpangilio ukiwashwa, kutelezesha kwa vidole viwili hutekeleza amri za SandFly badala ya kusogeza.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> imezimwa: kutelezesha kwa vidole viwili husogeza programu, na kusugua pia mara nyingi husogeza. Mpangilio ukiwashwa, kutelezesha kwa vidole viwili hutekeleza amri za Karsa badala ya kusogeza.</string>
     <string name="gesture_trainer_measure_first_stroke">kutelezesha kwa kwanza ms <xliff:g id="ms">%1$d</xliff:g></string>
     <string name="gesture_trainer_measure_second_stroke">kutelezesha kwa pili ms <xliff:g id="ms">%1$d</xliff:g></string>
     <string name="gesture_trainer_measure_whole_gesture">ishara nzima ms <xliff:g id="ms">%1$d</xliff:g></string>

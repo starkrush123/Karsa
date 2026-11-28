@@ -435,22 +435,22 @@ object SettingsIndex {
     val physicalKeyboard = InputDeviceMonitor(context).hasPhysicalKeyboard()
     hideIf(!physicalKeyboard, R.string.pref_physical_keyboard_key)
     hideIf(!physicalKeyboard, R.string.pref_enter_sends_messages_key)
-    hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_key)
-    hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_held_keys_key)
-    hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_double_press_key)
-    hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_double_space_period_key)
+    hideIf(!physicalKeyboard || wear || tv, R.string.pref_karsa_keyboard_key)
+    hideIf(!physicalKeyboard || wear || tv, R.string.pref_karsa_keyboard_held_keys_key)
+    hideIf(!physicalKeyboard || wear || tv, R.string.pref_karsa_keyboard_double_press_key)
+    hideIf(!physicalKeyboard || wear || tv, R.string.pref_karsa_keyboard_double_space_period_key)
     hideIf(!physicalKeyboard || wear || tv, R.string.pref_speak_password_characters_key)
-    hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_autocorrect_key)
-    hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_suggestions_key)
-    hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_suggestion_pause_key)
+    hideIf(!physicalKeyboard || wear || tv, R.string.pref_karsa_keyboard_autocorrect_key)
+    hideIf(!physicalKeyboard || wear || tv, R.string.pref_karsa_keyboard_suggestions_key)
+    hideIf(!physicalKeyboard || wear || tv, R.string.pref_karsa_keyboard_suggestion_pause_key)
     hideIf(
       !physicalKeyboard || wear || tv,
-      R.string.pref_sandfly_keyboard_enter_types_suggestion_key,
+      R.string.pref_karsa_keyboard_enter_types_suggestion_key,
     )
-    hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_word_language_key)
+    hideIf(!physicalKeyboard || wear || tv, R.string.pref_karsa_keyboard_word_language_key)
     hideIf(
       !physicalKeyboard || wear || tv,
-      R.string.pref_sandfly_keyboard_delete_learned_words_key,
+      R.string.pref_karsa_keyboard_delete_learned_words_key,
     )
     hideIf(!physicalKeyboard || !KeypadKeys.isAvailable(), R.string.pref_keypad_letter_keys_key)
 

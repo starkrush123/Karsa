@@ -41,7 +41,7 @@ import com.google.android.accessibility.talkback.scripting.ScriptHostFactory
 import com.google.android.accessibility.talkback.soundthemes.SoundThemes
 import com.google.android.accessibility.talkback.soundthemes.StagedTheme
 import com.google.android.accessibility.talkback.utils.FileReplace
-import com.google.android.accessibility.talkback.wallpaper.SandFlyWallpaperService
+import com.google.android.accessibility.talkback.wallpaper.KarsaWallpaperService
 import com.google.android.accessibility.utils.FormFactorUtils
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import java.io.BufferedInputStream
@@ -58,10 +58,10 @@ import org.json.JSONException
 import org.json.JSONObject
 
 /**
- * Exports SandFly's settings to a file and imports them from one, so that a phone can be set up
+ * Exports Karsa's settings to a file and imports them from one, so that a phone can be set up
  * like another. The settings JSON holds every preference file, in device-protected and in
  * credential-protected storage, except the updater's state, the state of the move from Backtalk
- * Aaron, the SandFly Pro licence and API keys.
+ * Aaron, the Karsa Pro licence and API keys.
  *
  * Export settings writes a .zip file, [SettingsArchive], with the settings JSON and the user
  * content kept in files of their own: custom labels, settings profiles, installed scripts, sound
@@ -76,10 +76,10 @@ import org.json.JSONObject
  * without them.
  */
 object SettingsBackup {
-  private const val FORMAT = "sandfly-settings"
+  internal const val FORMAT = "karsa-settings"
   private const val VERSION = 1
-  private const val FILE_NAME = "sandfly-settings.zip"
-  private const val REFERENCE_FILE_NAME = "sandfly-file-format.md"
+  private const val FILE_NAME = "karsa-settings.zip"
+  private const val REFERENCE_FILE_NAME = "karsa-file-format.md"
   private const val MAX_BYTES = 5 * 1024 * 1024
   private const val PREFS_SUFFIX = ".xml"
 
@@ -95,13 +95,19 @@ object SettingsBackup {
   private fun isSecret(key: String): Boolean = key.contains("api_key")
 
   /**
-   * The SandFly Pro module's file: the installation's device ID and its licence. Another phone
+   * The Karsa Pro module's file: the installation's device ID and its licence. Another phone
    * activates the code as a device of its own.
    */
-  @VisibleForTesting const val PRO_PREFS = "sandfly_ai"
+  @VisibleForTesting const val PRO_PREFS = "karsa_ai"
 
   private val SKIPPED_FILES =
-    setOf(MigrationFiles.STATE_PREFS, PRO_PREFS, AppShortcutActions.LISTED_PREFS, NotUnderstoodPhrases.PREFS)
+    setOf(
+      MigrationFiles.STATE_PREFS,
+      PRO_PREFS,
+      LegacySettingsCompat.LEGACY_PRO_PREFS,
+      AppShortcutActions.LISTED_PREFS,
+      NotUnderstoodPhrases.PREFS,
+    )
 
   /** Files of libraries, such as Google Play services and WebView, which hold their own state. */
   private val LIBRARY_PREFIXES = listOf("com.google.", "androidx.", "WebView", "Firebase")
@@ -313,7 +319,7 @@ object SettingsBackup {
       settings = export(context),
       labels = LabelBackup.export(context),
       profiles = profiles,
-      wallpaper = SandFlyWallpaperService.imageFile(context).takeIf { it.isFile },
+      wallpaper = KarsaWallpaperService.imageFile(context).takeIf { it.isFile },
       scripts = ScriptHostFactory.scriptFiles(context),
       themes = themes,
     )
@@ -398,21 +404,21 @@ object SettingsBackup {
 
   private fun isItemFile(json: String): Boolean =
     try {
-      JSONObject(json).optString("format") == ItemFiles.FORMAT
+      LegacySettingsCompat.isItemsFormat(JSONObject(json).optString("format"))
     } catch (e: JSONException) {
       false
     }
 
   @Throws(IOException::class)
   private fun restoreWallpaper(context: Context, image: File) {
-    val target = SandFlyWallpaperService.imageFile(context)
+    val target = KarsaWallpaperService.imageFile(context)
     val temporary = File(target.parentFile, target.name + ".new")
     image.copyTo(temporary, overwrite = true)
     if (!FileReplace.replace(temporary, target)) {
       temporary.delete()
       throw IOException("Cannot replace the wallpaper image")
     }
-    Handler(Looper.getMainLooper()).post { SandFlyWallpaperService.redraw() }
+    Handler(Looper.getMainLooper()).post { KarsaWallpaperService.redraw() }
   }
 
   /** Returns every exported setting as JSON, with the settings that profiles replace as without them. */
@@ -487,7 +493,7 @@ object SettingsBackup {
   fun profileValuesOf(context: Context, json: String): Map<String, Any>? =
     try {
       val root = JSONObject(json)
-      if (root.optString("format") != FORMAT) null
+      if (!LegacySettingsCompat.isSettingsFormat(root.optString("format"))) null
       else {
         val device = root.getJSONObject("files").optJSONObject(DEVICE) ?: JSONObject()
         val values = mutableMapOf<String, Any>()
@@ -495,9 +501,12 @@ object SettingsBackup {
           val name = importedName(context, file) ?: continue
           if (!isProfileFile(context, name)) continue
           val settings = device.optJSONObject(file) ?: continue
-          for (key in settings.keys()) {
+          for (rawKey in settings.keys()) {
+            val key = LegacySettingsCompat.normalizePrefKey(rawKey)
             if (isLeftOut(context, name, key, forProfile = true)) continue
-            decode(settings.optJSONObject(key))?.let { values[profileKey(file, key)] = it }
+            decode(settings.optJSONObject(rawKey))?.let {
+              values[profileKey(file, key)] = LegacySettingsCompat.normalizePrefValue(key, it)
+            }
           }
         }
         values
@@ -535,7 +544,7 @@ object SettingsBackup {
 
   /**
    * Whether [value] can be set as [profileKey]: a profile can hold the setting, and the value is of
-   * the type SandFly reads it as. Null, for a setting that isn't set, always can.
+   * the type Karsa reads it as. Null, for a setting that isn't set, always can.
    */
   fun canSetProfileValue(context: Context, profileKey: String, value: Any?): Boolean {
     val (prefs, key) = profilePrefs(context, profileKey) ?: return false
@@ -625,7 +634,7 @@ object SettingsBackup {
   /**
    * Replaces the settings in each preference file of [json] with the file's. Files that [json]
    * doesn't hold, API keys and the updater's state are kept. Returns false if [json] is not a
-   * SandFly settings file, and then changes nothing.
+   * Karsa settings file, and then changes nothing.
    */
   fun import(context: Context, json: String): Boolean =
     // The imported settings are the settings without profiles, which are then applied to them.
@@ -638,7 +647,7 @@ object SettingsBackup {
         if (isBacktalkFile(root)) {
           return importBacktalk(backtalkStores(context), root, context)
         }
-        if (root.optString("format") != FORMAT || root.optInt("version") > VERSION) return false
+        if (!LegacySettingsCompat.isSettingsFormat(root.optString("format")) || root.optInt("version") > VERSION) return false
         root.getJSONObject("files")
       } catch (e: JSONException) {
         return false
@@ -651,9 +660,11 @@ object SettingsBackup {
         val values = storageFiles.optJSONObject(file) ?: return false
         val prefs = storageContext.getSharedPreferences(name, Context.MODE_PRIVATE)
         val decoded = mutableMapOf<String, Any>()
-        for (key in values.keys()) {
+        for (rawKey in values.keys()) {
+          val key = LegacySettingsCompat.normalizePrefKey(rawKey)
           if (isLeftOut(context, name, key, forProfile = false)) continue
-          val value = decode(values.optJSONObject(key)) ?: return false
+          val rawValue = decode(values.optJSONObject(rawKey)) ?: return false
+          val value = LegacySettingsCompat.normalizePrefValue(key, rawValue)
           // A value that doesn't fit keeps the phone's own.
           decoded[key] = if (fits(context, prefs, key, value)) value else prefs.all[key] ?: continue
         }
@@ -717,7 +728,7 @@ object SettingsBackup {
   private fun isBacktalkFile(root: JSONObject) =
     root.opt("format") is Int && root.optJSONObject("stores") != null
 
-  /** SandFly's preference files for the stores in Backtalk's file, by their names there. */
+  /** Karsa's preference files for the stores in Backtalk's file, by their names there. */
   private fun backtalkStores(context: Context): Map<String, SharedPreferences> =
     mapOf(
       "main" to SharedPreferencesUtils.getSharedPreferences(context),
@@ -727,7 +738,7 @@ object SettingsBackup {
 
   /**
    * Sets the settings in a file exported from Backtalk, [root], in [stores]. Settings that the file
-   * doesn't hold, such as SandFly's own, are kept. Returns false if the file can't be read, and then
+   * doesn't hold, such as Karsa's own, are kept. Returns false if the file can't be read, and then
    * changes nothing.
    */
   @VisibleForTesting
@@ -764,7 +775,7 @@ object SettingsBackup {
       }
       editor.commit()
     }
-    // Backtalk's file can hold bindings of commands that SandFly replaced.
+    // Backtalk's file can hold bindings of commands that Karsa replaced.
     stores["main"]?.let { RemovedCommands.migrate(it, force = true) }
     // And its screen-on battery switch, which replaces the list's value.
     val main = stores["main"]
@@ -805,7 +816,7 @@ object SettingsBackup {
   }
 
   /**
-   * Whether [value] can be stored under [key] in [prefs]. SandFly reads each setting as one type, so
+   * Whether [value] can be stored under [key] in [prefs]. Karsa reads each setting as one type, so
    * a value of another type, or text where a number is stored as text, would throw when read. The
    * type comes from the setting's current value, or else from its default resource.
    */
@@ -857,7 +868,7 @@ object SettingsBackup {
       .sorted()
   }
 
-  /** Whether [name] is a file that isn't exported: the move's state, SandFly Pro's, or a library's. */
+  /** Whether [name] is a file that isn't exported: the move's state, Karsa Pro's, or a library's. */
   private fun isOtherFile(name: String) =
     name in SKIPPED_FILES || LIBRARY_PREFIXES.any { name.startsWith(it) }
 

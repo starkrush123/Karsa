@@ -1,12 +1,12 @@
 ## Polecenia i menu {#commands}
 
-SandFly wykonuje polecenia, gdy chcesz np. przenieść fokus, przeczytać treść od góry, opisać obraz, otworzyć menu SandFly lub uruchomić makro. Polecenie możesz uruchomić gestem, skrótem klawiszowym, strzałką, znakiem brajlowskim, pozycją menu, elementem sterowania czytaniem lub głosem. W tym rozdziale znajdziesz wykaz poleceń oraz opis menu SandFly, własnych menu i sterowania czytaniem.
+Karsa wykonuje polecenia, gdy chcesz np. przenieść fokus, przeczytać treść od góry, opisać obraz, otworzyć menu Karsa lub uruchomić makro. Polecenie możesz uruchomić gestem, skrótem klawiszowym, strzałką, znakiem brajlowskim, pozycją menu, elementem sterowania czytaniem lub głosem. W tym rozdziale znajdziesz wykaz poleceń oraz opis menu Karsa, własnych menu i sterowania czytaniem.
 
 Gesty i profile gestów opisuje [](#gestures). Skróty klawiszowe i mapy klawiszy znajdziesz w [](#keyboards). O korzystaniu ze sterowania czytaniem przeczytasz w [](#reading), a o obsłudze głosem i makrach w [](#voice-commands) i [](#macros).
 
 ### Polecenia {#commands-list}
 
-Na ekranie **Polecenia** w ustawieniach SandFly wszystkie polecenia są pogrupowane według zastosowania. Otwórz grupę, aby zobaczyć jej polecenia. Pod nazwą każdego polecenia SandFly pokazuje przypisane do niego gesty i skrót klawiszowy.
+Na ekranie **Polecenia** w ustawieniach Karsa wszystkie polecenia są pogrupowane według zastosowania. Otwórz grupę, aby zobaczyć jej polecenia. Pod nazwą każdego polecenia Karsa pokazuje przypisane do niego gesty i skrót klawiszowy.
 
 Na liście są tylko polecenia obsługiwane na danym urządzeniu. Jeśli urządzenie ma starszą wersję Androida, nie ma wibracji albo nie obsługuje monitora brajlowskiego, odpowiednie polecenia są ukryte.
 
@@ -15,7 +15,7 @@ Na liście są tylko polecenia obsługiwane na danym urządzeniu. Jeśli urządz
 - **Nawigacja** obejmuje przejście do następnego lub poprzedniego elementu, elementu wyżej, niżej, po lewej lub po prawej oraz pierwszego i ostatniego elementu ekranu. Znajdziesz tu też polecenia do przechodzenia po kontenerach i oknach oraz **Zaznaczaj osobno tekst wewnątrz elementów**.
 - **Ustawienie nawigacji** obejmuje menu **Nawigacja**, polecenie **Nawigacja po stronach** oraz przechodzenie do następnego i poprzedniego ustawienia nawigacji.
 - **Nawigacja obiektowa** i **Przegląd ekranu** służą do nawigacji po obiektach i obsługi kursora przeglądu, podobnie jak na komputerze, głównie przy użyciu klawiatury. Zobacz [](#keyboards).
-- **Aktywacja** zawiera **Aktywuj**, **Naciśnij i przytrzymaj**, **Aktywuj dotknięciem**, **Aktywuj przycisk potwierdzenia**, **Aktywuj przycisk anulowania**, **Pokaż czynności niestandardowe**, **Adresy i numery**, **Dodawanie i edytowanie etykiet**, **Otwórz menu SandFly**, **Gest systemowy przepuszczenia**, **Włącz lub wyłącz dotyk bezpośredni dla tej aplikacji** i **Dwukrotne kliknięcie stuka w ekran w tej aplikacji**.
+- **Aktywacja** zawiera **Aktywuj**, **Naciśnij i przytrzymaj**, **Aktywuj dotknięciem**, **Aktywuj przycisk potwierdzenia**, **Aktywuj przycisk anulowania**, **Pokaż czynności niestandardowe**, **Adresy i numery**, **Dodawanie i edytowanie etykiet**, **Otwórz menu Karsa**, **Gest systemowy przepuszczenia**, **Włącz lub wyłącz dotyk bezpośredni dla tej aplikacji** i **Dwukrotne kliknięcie stuka w ekran w tej aplikacji**.
 - **Przewijanie** obejmuje przewijanie do przodu, wstecz, w górę, w dół, w lewo i w prawo, do początku i do końca oraz polecenie **Odśwież**.
 - **Nawigacja według tekstu** i **Nawigacja według elementu** służą do przechodzenia do następnego lub poprzedniego znaku, słowa, wiersza, akapitu, nagłówka, linku, kontrolki, przycisku, listy, tabeli, punktu orientacyjnego i innych rodzajów elementów.
 - **Tabele** pozwalają przechodzić do następnego lub poprzedniego wiersza lub kolumny, do początku lub końca wiersza, kolumny lub tabeli oraz odczytywać nagłówki wierszy i kolumn.
@@ -27,10 +27,10 @@ Na liście są tylko polecenia obsługiwane na danym urządzeniu. Jeśli urządz
 - **Czynności systemowe** obejmują **Ekran główny**, **Wstecz**, **Przegląd**, przejście do poprzedniej, starszej lub nowszej aplikacji, **Zrób zrzut ekranu**, **Odbierz połączenie**, **Podziel ekran**, otwieranie powiadomień i szybkich ustawień, **Zablokuj ekran urządzenia**, **Menu zasilania** oraz **Wszystkie aplikacje**. Do tej grupy należą również skrót ułatwień dostępu, powiększenie, odwrócenie kolorów, **Napisz nazwę aplikacji, aby ją otworzyć**, **Wpisz nazwę aplikacji w brajlu, aby ją otworzyć** i **Użyj polecenia głosowego**.
 - **Multimedia i głośność** obejmują odtwarzanie, pauzę, przechodzenie do następnego i poprzedniego utworu, przewijanie wstecz i w przód oraz regulację głośności.
 - **Powiadomienia** obejmują odczytywanie powiadomień, powtarzanie ostatniego powiadomienia, zatrzymywanie odczytu oraz przełączanie mowy dla powiadomień i podawania czasu. Zobacz [](#notifications).
-- **Opisy obrazów i ekranu** zawierają **Zrób zdjęcie i opisz**, **Opisz obraz**, **Opisz ekran**, ich warianty odczytu i zadawania pytań oraz **Udostępnij obraz zaznaczonego elementu**, **Udostępnij zrzut ekranu** i **Zgłoś odpowiedź AI**. SandFly Pro udostępnia tu również polecenia rozpoznawania ekranu. Zobacz [](#descriptions).
+- **Opisy obrazów i ekranu** zawierają **Zrób zdjęcie i opisz**, **Opisz obraz**, **Opisz ekran**, ich warianty odczytu i zadawania pytań oraz **Udostępnij obraz zaznaczonego elementu**, **Udostępnij zrzut ekranu** i **Zgłoś odpowiedź AI**. Karsa Pro udostępnia tu również polecenia rozpoznawania ekranu. Zobacz [](#descriptions).
 - **Rozpoznawanie na żywo** zawiera osobne polecenie dla każdego trybu oraz **Zatrzymaj rozpoznawanie na żywo**.
 - **Brajl** zawiera **Włącz klawiaturę brajlowską**, **Polecenia brajlowskie**, **Znajdź tekst**, profile poleceń brajlowskich i polecenia monitora brajlowskiego. Zobacz [](#braille).
-- **SandFly** zawiera **Wstrzymaj SandFly**, **Ukryj lub pokaż ekran**, **Pokazuj wskaźnik zaznaczenia**, **Wyszukiwanie zawartości ekranu**, profile gestów i ustawień, **Gesty dla tej aplikacji**, **Szybkie zadania**, **Włącz lub wyłącz tryb BlackBerry**, **Włącz lub wyłącz nawigację strzałkami**, **Zablokuj lub odblokuj dotyk**, **Włącz lub wyłącz wszystkie skrypty**, **Polecenia skryptów**, **Szczegółowość**, **Wyłącz SandFly**, **Otwórz samouczek** i **Ćwiczenie gestów**. SandFly Pro udostępnia także polecenie uruchamiania i zatrzymywania zadania agenta AI.
+- **Karsa** zawiera **Wstrzymaj Karsa**, **Ukryj lub pokaż ekran**, **Pokazuj wskaźnik zaznaczenia**, **Wyszukiwanie zawartości ekranu**, profile gestów i ustawień, **Gesty dla tej aplikacji**, **Szybkie zadania**, **Włącz lub wyłącz tryb BlackBerry**, **Włącz lub wyłącz nawigację strzałkami**, **Zablokuj lub odblokuj dotyk**, **Włącz lub wyłącz wszystkie skrypty**, **Polecenia skryptów**, **Szczegółowość**, **Wyłącz Karsa**, **Otwórz samouczek** i **Ćwiczenie gestów**. Karsa Pro udostępnia także polecenie uruchamiania i zatrzymywania zadania agenta AI.
 - **Ustawienia programisty** zawierają **Sprawdź element z fokusem**, **Kopiuj szczegóły elementu** i **Kopiuj drzewo ekranu**. Zobacz [](#macros-inspect).
 - **Wartości ustawień** obejmują przechodzenie do następnej i poprzedniej wartości każdego elementu sterowania czytaniem zmieniającego ustawienie, np. znaków przestankowych. Obejmują też polecenia przełączające ustawienia, np. **Zawijanie**.
 
@@ -43,8 +43,8 @@ Poniższe grupy pojawiają się, gdy zawierają polecenia.
 - **Listy sterowania czytaniem** zawierają polecenia przechodzenia do następnego i poprzedniego elementu w każdej liście. Zobacz [](#commands-reading-control-lists).
 - **Otwórz aplikację** zawiera po jednym poleceniu dla każdej zainstalowanej aplikacji. Nazwa polecenia to **Otwórz** i nazwa aplikacji, na przykład **Otwórz Gmail**.
 - **Skróty aplikacji** i **Skróty ułatwień dostępu** zawierają skróty aplikacji i innych funkcji ułatwień dostępu. Zobacz [](#gestures-app-shortcuts).
-- **Kafelki aplikacji** zawierają kafelki szybkich ustawień zainstalowanych aplikacji. SandFly klika kafelek w szybkich ustawieniach systemu, które sam otwiera i zamyka. Gdy Shizuku działa, SandFly najpierw dodaje kafelek do szybkich ustawień systemu, jeśli go tam nie ma, a gdy go tam nie znajdzie, klika go przez Shizuku. Kafelek ma nazwę, jaką pokazywały szybkie ustawienia systemu przy ostatnim odczycie przez SandFly, na przykład nazwę urządzenia, z którym łączy kafelek Bluetooth.
-- **Kafelki systemowe** zawierają kafelki szybkich ustawień systemu znalezione ostatnio przez **Dodaj kafelek systemowy** w ustawieniach panelu szybkich ustawień. Gdy Shizuku działa, **Dodaj kafelek systemowy** przyznaje SandFly uprawnienie DUMP i dostęp do danych o użyciu, a potem odczytuje kafelki z systemu. W przeciwnym razie przegląda szybkie ustawienia systemu. Dopóki SandFly ma uprawnienie DUMP i dostęp do danych o użyciu, odczytuje kafelki ponownie przy każdym uruchomieniu. Kafelek systemowy, dla którego SandFly ma własny element, na przykład Wi-Fi, Hotspot lub tryb dźwięku, działa jak ten element i ma nazwę z panelu szybkich ustawień SandFly. Kafelek Internet działa jak Wi-Fi. Gdy element wymaga Shizuku, a Shizuku nie działa, SandFly odczytuje „Shizuku nie działa”. Pozostałe kafelki systemowe, na przykład nagrywanie ekranu, mają nazwy nadane przez system. SandFly aktywuje je w szybkich ustawieniach systemu, które sam otwiera i zamyka, a potem odczytuje nowy stan. Zobacz [](#display-quick-settings-edit).
+- **Kafelki aplikacji** zawierają kafelki szybkich ustawień zainstalowanych aplikacji. Karsa klika kafelek w szybkich ustawieniach systemu, które sam otwiera i zamyka. Gdy Shizuku działa, Karsa najpierw dodaje kafelek do szybkich ustawień systemu, jeśli go tam nie ma, a gdy go tam nie znajdzie, klika go przez Shizuku. Kafelek ma nazwę, jaką pokazywały szybkie ustawienia systemu przy ostatnim odczycie przez Karsa, na przykład nazwę urządzenia, z którym łączy kafelek Bluetooth.
+- **Kafelki systemowe** zawierają kafelki szybkich ustawień systemu znalezione ostatnio przez **Dodaj kafelek systemowy** w ustawieniach panelu szybkich ustawień. Gdy Shizuku działa, **Dodaj kafelek systemowy** przyznaje Karsa uprawnienie DUMP i dostęp do danych o użyciu, a potem odczytuje kafelki z systemu. W przeciwnym razie przegląda szybkie ustawienia systemu. Dopóki Karsa ma uprawnienie DUMP i dostęp do danych o użyciu, odczytuje kafelki ponownie przy każdym uruchomieniu. Kafelek systemowy, dla którego Karsa ma własny element, na przykład Wi-Fi, Hotspot lub tryb dźwięku, działa jak ten element i ma nazwę z panelu szybkich ustawień Karsa. Kafelek Internet działa jak Wi-Fi. Gdy element wymaga Shizuku, a Shizuku nie działa, Karsa odczytuje „Shizuku nie działa”. Pozostałe kafelki systemowe, na przykład nagrywanie ekranu, mają nazwy nadane przez system. Karsa aktywuje je w szybkich ustawieniach systemu, które sam otwiera i zamyka, a potem odczytuje nowy stan. Zobacz [](#display-quick-settings-edit).
 
 #### Odczytaj stan urządzenia {#commands-status}
 
@@ -58,13 +58,13 @@ Polecenie **Odczytaj pozycję** z grupy **Czytanie** podaje położenie elementu
 - W tekście: znak za kursorem, długość tekstu, akapit, jeśli jest ich więcej niż jeden, oraz procent tekstu przed kursorem, na przykład „Znak 120 z 800, akapit 2 z 5, 15%”. W polu tekstowym z kursorem jest to kursor pola. W innym tekście jest to miejsce, do którego doszedłeś opcjami **Znaki**, **Słowa**, **Wiersze**, **Zdania** lub **Akapity** od przeniesienia fokusu na element. Akapity są rozdzielone podziałami wiersza.
 - Na liście, stronie lub w innym przewijanym widoku: stopień przewinięcia, na przykład „Pozycja przewinięcia 40%”. Na początku jest to 0%, a na końcu 100%. W środku procent pochodzi z ostatniego przewinięcia widoku od otwarcia okna. Zanim widok zostanie przewinięty, ta informacja jest pomijana.
 
-Gdy żaden z tych przypadków nie zachodzi, SandFly odczytuje „Brak pozycji”. W układzie **Gesty VoiceOver** polecenie uruchamia stuknięcie trzema palcami.
+Gdy żaden z tych przypadków nie zachodzi, Karsa odczytuje „Brak pozycji”. W układzie **Gesty VoiceOver** polecenie uruchamia stuknięcie trzema palcami.
 
 #### Aktywuj przycisk potwierdzenia lub anulowania {#commands-button-commands}
 
 Polecenia **Aktywuj przycisk potwierdzenia** i **Aktywuj przycisk anulowania** z grupy **Aktywacja** naciskają przycisk o pasującej etykiecie bez zmieniania fokusu. Domyślnie nie mają przypisań. **Aktywuj przycisk potwierdzenia** szuka nazw takich jak **OK**, **Tak**, **Wyślij**, **Ukończono**, **Dalej**, **Zapisz** lub **Zezwól**. **Aktywuj przycisk anulowania** szuka nazw takich jak **Anuluj**, **Nie**, **Zamknij**, **Wstecz**, **Nie teraz** lub **Pomiń**. Liczy się całe słowo. Wielkość liter i znaki przestankowe na końcu etykiety są pomijane.
 
-SandFly najpierw sprawdza aktywne okno, np. okno dialogowe, a następnie pozostałe okna od góry. Jeśli pasuje kilka przycisków, wybiera ten najbliżej elementu, na którym jest fokus. Przy braku fokusu wybiera przycisk położony najniżej. Jeśli żadna etykieta nie pasuje, SandFly odczytuje komunikat o braku przycisku potwierdzenia lub anulowania.
+Karsa najpierw sprawdza aktywne okno, np. okno dialogowe, a następnie pozostałe okna od góry. Jeśli pasuje kilka przycisków, wybiera ten najbliżej elementu, na którym jest fokus. Przy braku fokusu wybiera przycisk położony najniżej. Jeśli żadna etykieta nie pasuje, Karsa odczytuje komunikat o braku przycisku potwierdzenia lub anulowania.
 
 Aby zmienić etykiety, wybierz polecenie na ekranie **Polecenia**, a potem **Etykiety przycisków**. Wpisz po jednej etykiecie w wierszu. Twoja lista zastępuje wbudowaną. Aby przywrócić wbudowaną listę, usuń wszystkie wpisane etykiety.
 
@@ -72,14 +72,14 @@ Aby zmienić etykiety, wybierz polecenie na ekranie **Polecenia**, a potem **Ety
 
 Polecenia **Odbierz połączenie** i **Zakończ połączenie** z grupy **Czynności systemowe** obsługują połączenia telefoniczne i połączenia w aplikacjach takich jak WhatsApp. Domyślnie nie mają przypisań.
 
-- **Odbierz połączenie** odbiera dzwoniące połączenie. Jeśli nikt nie dzwoni, SandFly odczytuje „Brak połączenia przychodzącego”.
-- **Zakończ połączenie** odrzuca dzwoniące połączenie, a w przeciwnym razie kończy trwające połączenie. Jeśli nie ma połączenia, SandFly odczytuje „Brak połączenia”.
+- **Odbierz połączenie** odbiera dzwoniące połączenie. Jeśli nikt nie dzwoni, Karsa odczytuje „Brak połączenia przychodzącego”.
+- **Zakończ połączenie** odrzuca dzwoniące połączenie, a w przeciwnym razie kończy trwające połączenie. Jeśli nie ma połączenia, Karsa odczytuje „Brak połączenia”.
 
-Połączenia telefoniczne są odbierane i kończone przez Androida. Przy pierwszym użyciu SandFly wyświetla prośbę o uprawnienie do odbierania połączeń. Połączenia w aplikacjach są odbierane, odrzucane i kończone przyciskami z powiadomienia o połączeniu. Zakończenie trwającego połączenia wymaga dostępu SandFly do powiadomień. Zobacz [](#notifications-access).
+Połączenia telefoniczne są odbierane i kończone przez Androida. Przy pierwszym użyciu Karsa wyświetla prośbę o uprawnienie do odbierania połączeń. Połączenia w aplikacjach są odbierane, odrzucane i kończone przyciskami z powiadomienia o połączeniu. Zakończenie trwającego połączenia wymaga dostępu Karsa do powiadomień. Zobacz [](#notifications-access).
 
 ### Przypisz gest lub skrót do polecenia {#commands-assign}
 
-1. W ustawieniach SandFly wybierz **Polecenia**.
+1. W ustawieniach Karsa wybierz **Polecenia**.
 2. Wybierz grupę, a w niej polecenie.
 3. W sekcji **Gesty** wybierz **Dodaj gest**, a potem gest. Jeśli gest wykonuje już inne polecenie, nazwa tego polecenia pojawi się obok nazwy gestu.
 4. Jeśli gest ma inne przypisanie, pojawi się okno potwierdzenia. Wybierz **Zastąp**, aby używać go z nowym poleceniem.
@@ -89,16 +89,16 @@ Na ekranie polecenia znajdziesz te grupy.
 - **Etykiety przycisków** są dostępne dla poleceń **Aktywuj przycisk potwierdzenia** i **Aktywuj przycisk anulowania**. Zawierają etykiety, których polecenie ma szukać. Zobacz [](#commands-button-commands).
 - **Gesty** pokazują gesty wykonujące polecenie. Aby usunąć przypisanie, wybierz gest, a potem **Usuń gest**.
 - **Nawigacja strzałkami** pokazuje strzałki przypisane do polecenia. Przypisania zmienisz przez **Dodaj klawisze strzałek** lub **Usuń klawisze strzałek**. Grupa jest widoczna tylko przy mapie klawiszy zawierającej nawigację strzałkami. Zobacz [](#keyboards).
-- **Komórki brajlowskie** pokazują znaki uruchamiające polecenie w profilu **Domyślny**. Wybierz **Dodaj komórkę brajlowską** i wpisz znak na powierzchni brajlowskiej SandFly. Aby usunąć przypisanie, wybierz znak, a następnie **Usuń komórkę brajlowską**. Zobacz [](#braille).
-- **Skrót klawiszowy** pokazuje przypisany skrót. Wybierz tę pozycję i naciśnij nowe klawisze. Nagrywanie skrótu działa, gdy SandFly jest włączony.
+- **Komórki brajlowskie** pokazują znaki uruchamiające polecenie w profilu **Domyślny**. Wybierz **Dodaj komórkę brajlowską** i wpisz znak na powierzchni brajlowskiej Karsa. Aby usunąć przypisanie, wybierz znak, a następnie **Usuń komórkę brajlowską**. Zobacz [](#braille).
+- **Skrót klawiszowy** pokazuje przypisany skrót. Wybierz tę pozycję i naciśnij nowe klawisze. Nagrywanie skrótu działa, gdy Karsa jest włączony.
 
 Jeden gest lub jedna strzałka uruchamia jedno polecenie. Do jednego polecenia możesz przypisać kilka gestów. Wszystkie gesty znajdziesz na ekranie **Gesty**. Zobacz [](#gestures).
 
 Do tego samego ekranu przypisania prowadzi pozycja **Gesty i skrót klawiszowy** na ekranach własnych menu, makr i poleceń głosowych.
 
-### Menu SandFly {#commands-sandfly-menu}
+### Menu Karsa {#commands-karsa-menu}
 
-W menu znajdziesz polecenia i ustawienia SandFly oraz czynności dostępne dla elementu, na którym jest fokus. Użyj polecenia **Otwórz menu SandFly**. W układzie gestów SandFly przesuń palec w górę, a potem w prawo, w dół, a potem w prawo, lub stuknij trzema palcami. Zobacz [](#appendix-gestures).
+W menu znajdziesz polecenia i ustawienia Karsa oraz czynności dostępne dla elementu, na którym jest fokus. Użyj polecenia **Otwórz menu Karsa**. W układzie gestów Karsa przesuń palec w górę, a potem w prawo, w dół, a potem w prawo, lub stuknij trzema palcami. Zobacz [](#appendix-gestures).
 
 Menu otwiera się jako lista. Przesuwaj palec w prawo lub w lewo, żeby przechodzić po pozycjach. Stuknij dwukrotnie, aby wybrać pozycję. Pozycja z dodatkowymi elementami otworzy podmenu. Aby zamknąć menu bez wyboru, użyj **Wstecz**.
 
@@ -114,17 +114,17 @@ Niektóre pozycje pojawiają się zależnie od bieżącego elementu lub ekranu.
 
 #### Menu kołowe {#commands-circle-menu}
 
-Opcja **Menu SandFly** > **Menu kołowe** układa pozycje w kole na środku ekranu. Każda z nich zajmuje osobny wycinek. Przesuń palec do pozycji i unieś go, aby ją wybrać. Unieś palec w środku koła, aby zamknąć menu. Jeśli pozycja otwiera podmenu, jego opcje pojawią się w nowym kole. Domyślnie ustawienie jest wyłączone.
+Opcja **Menu Karsa** > **Menu kołowe** układa pozycje w kole na środku ekranu. Każda z nich zajmuje osobny wycinek. Przesuń palec do pozycji i unieś go, aby ją wybrać. Unieś palec w środku koła, aby zamknąć menu. Jeśli pozycja otwiera podmenu, jego opcje pojawią się w nowym kole. Domyślnie ustawienie jest wyłączone.
 
 Jeśli otworzysz menu gestem, po którym palce zostają na ekranie, np. dwukrotnym stuknięciem z przytrzymaniem, przesuń je do wybranej pozycji i unieś. Środek koła jest tam, gdzie palce znajdowały się przy otwarciu menu.
 
-### Zmień zawartość menu SandFly {#commands-edit-menu}
+### Zmień zawartość menu Karsa {#commands-edit-menu}
 
-Menu SandFly to lista poleceń i podmenu. Możesz do niego dodać dowolne polecenie.
+Menu Karsa to lista poleceń i podmenu. Możesz do niego dodać dowolne polecenie.
 
-1. W ustawieniach wybierz **Menu SandFly**.
+1. W ustawieniach wybierz **Menu Karsa**.
 2. Wybierz **Dodaj polecenie**. Polecenia są podzielone na zwinięte grupy. Stuknij dwukrotnie grupę, aby ją rozwinąć.
-3. Stuknij dwukrotnie polecenie. SandFly doda je na końcu menu i odczyta potwierdzenie. Polecenie zniknie z listy dodawania, a fokus pozostanie w grupie.
+3. Stuknij dwukrotnie polecenie. Karsa doda je na końcu menu i odczyta potwierdzenie. Polecenie zniknie z listy dodawania, a fokus pozostanie w grupie.
 
 Aby dodać podmenu, wybierz **Dodaj podmenu** i wpisz nazwę. Wybierz podmenu na liście, a następnie **Otwórz**. Na jego ekranie użyj **Dodaj polecenie** lub **Dodaj podmenu**. Możesz zagnieżdżać podmenu do dwunastu poziomów.
 
@@ -132,7 +132,7 @@ Sekcja **Bieżące** pokazuje pozycje w kolejności menu. Wybierz pozycję, aby 
 
 - **Otwórz** otwiera podmenu.
 - **Przenieś w górę** i **Przenieś w dół** przesuwają pozycję o jedno miejsce.
-- **Przenieś do** przenosi element na koniec innego menu lub podmenu. Cel poznasz po ścieżce, np. **Menu SandFly** > **Czytanie**. Polecenie, które jest już w menu docelowym, nie zostanie dodane drugi raz.
+- **Przenieś do** przenosi element na koniec innego menu lub podmenu. Cel poznasz po ścieżce, np. **Menu Karsa** > **Czytanie**. Polecenie, które jest już w menu docelowym, nie zostanie dodane drugi raz.
 - **Zmień nazwę** umożliwia zmianę nazwy podmenu. **Usuń** usuwa je wraz z całą zawartością.
 - **Usuń** na poleceniu usuwa to polecenie z menu.
 
@@ -143,30 +143,30 @@ Dodatkowe opcje niektórych pozycji pojawiają się tuż za nimi w sekcji **Bie�
 
 Pod listą znajdziesz ustawienie **Menu kołowe**. Zobacz [](#commands-circle-menu).
 
-Opcja **Przywróć domyślne** po potwierdzeniu odtwarza domyślną zawartość i kolejność menu SandFly.
+Opcja **Przywróć domyślne** po potwierdzeniu odtwarza domyślną zawartość i kolejność menu Karsa.
 
 #### Domyślna zawartość menu {#commands-menu-defaults}
 
-W menu SandFly domyślnie znajdziesz **Podpowiedzi ortograficzne/gramatyczne**, pozycje skryptów, **Opisz obraz**, **Opisz ekran**, **Czytaj od zaznaczonego elementu**, **Profil gestów**, **Gesty dla tej aplikacji**, **Ukryj lub pokaż ekran**, **Wstrzymaj SandFly**, **Wyłącz SandFly**, **Ustawienia SandFly**, **Prześlij opinię**, **Zamiana tekstu na mowę** i **Podziel ekran**. SandFly Pro dodaje do menu pozycje rozpoznawania ekranu. Aby dodać pozostałe pozycje, użyj **Dodaj polecenie**. Dotyczy to np. **Czynności**, **Wyszukiwanie zawartości ekranu**, **Nawigacja**, **Czytaj od góry**, **Skopiuj ostatnią wypowiedź**, **Polecenia głosowe**, **Szczegółowość**, **Język wypowiedzi**, **Sprawdź element z fokusem** i **Kopiuj szczegóły elementu**.
+W menu Karsa domyślnie znajdziesz **Podpowiedzi ortograficzne/gramatyczne**, pozycje skryptów, **Opisz obraz**, **Opisz ekran**, **Czytaj od zaznaczonego elementu**, **Profil gestów**, **Gesty dla tej aplikacji**, **Ukryj lub pokaż ekran**, **Wstrzymaj Karsa**, **Wyłącz Karsa**, **Ustawienia Karsa**, **Prześlij opinię**, **Zamiana tekstu na mowę** i **Podziel ekran**. Karsa Pro dodaje do menu pozycje rozpoznawania ekranu. Aby dodać pozostałe pozycje, użyj **Dodaj polecenie**. Dotyczy to np. **Czynności**, **Wyszukiwanie zawartości ekranu**, **Nawigacja**, **Czytaj od góry**, **Skopiuj ostatnią wypowiedź**, **Polecenia głosowe**, **Szczegółowość**, **Język wypowiedzi**, **Sprawdź element z fokusem** i **Kopiuj szczegóły elementu**.
 
-Na zegarku ustawienia menu SandFly mają postać listy przełączników w stałej kolejności. Zobacz [](#devices).
+Na zegarku ustawienia menu Karsa mają postać listy przełączników w stałej kolejności. Zobacz [](#devices).
 
 ### Własne menu {#commands-custom-menus}
 
-Możesz tworzyć własne menu z poleceniami i podmenu, niezależnie od menu SandFly. Każde własne menu ma polecenie w grupie **Własne menu**, więc możesz otworzyć je gestem, skrótem klawiszowym, strzałką lub pozycją menu.
+Możesz tworzyć własne menu z poleceniami i podmenu, niezależnie od menu Karsa. Każde własne menu ma polecenie w grupie **Własne menu**, więc możesz otworzyć je gestem, skrótem klawiszowym, strzałką lub pozycją menu.
 
-1. W ustawieniach SandFly wybierz **Własne menu**.
+1. W ustawieniach Karsa wybierz **Własne menu**.
 2. Wybierz **Dodaj menu** i wpisz nazwę.
-3. Otwórz nowe menu. Wybierz **Dodaj polecenie** lub **Dodaj podmenu**. Ekran działa tak samo jak przy edycji menu SandFly. Zobacz [](#commands-edit-menu).
+3. Otwórz nowe menu. Wybierz **Dodaj polecenie** lub **Dodaj podmenu**. Ekran działa tak samo jak przy edycji menu Karsa. Zobacz [](#commands-edit-menu).
 4. Jeśli chcesz otwierać menu gestem lub skrótem klawiszowym, wybierz **Gesty i skrót klawiszowy**. Zobacz [](#commands-assign).
 
 Na ekranie menu znajdziesz także przyciski **Zmień nazwę** i **Usuń**. Usunięcie menu usuwa całą jego zawartość.
 
-Własne menu dodane do innego menu albo do menu SandFly pojawia się w nim jako podmenu ze swoją bieżącą zawartością. Jeśli dodasz menu do niego samego, SandFly pominie tę pozycję.
+Własne menu dodane do innego menu albo do menu Karsa pojawia się w nim jako podmenu ze swoją bieżącą zawartością. Jeśli dodasz menu do niego samego, Karsa pominie tę pozycję.
 
 ### Ustawienia sterowania czytaniem {#commands-reading-controls}
 
-Sterowanie czytaniem decyduje o tym, co robią przesunięcia w górę i w dół. Mogą np. przechodzić po słowach lub nagłówkach albo zmieniać szybkość mowy. Na ekranie **Sterowanie czytaniem** w ustawieniach SandFly wybierzesz, które pozycje mają być dostępne i w jakiej kolejności. Sposób używania opisuje [](#reading).
+Sterowanie czytaniem decyduje o tym, co robią przesunięcia w górę i w dół. Mogą np. przechodzić po słowach lub nagłówkach albo zmieniać szybkość mowy. Na ekranie **Sterowanie czytaniem** w ustawieniach Karsa wybierzesz, które pozycje mają być dostępne i w jakiej kolejności. Sposób używania opisuje [](#reading).
 
 Ekran ma trzy grupy.
 
@@ -174,11 +174,11 @@ Ekran ma trzy grupy.
 - **Opcje** zawierają ustawienia tego ekranu. Zobacz [](#commands-reading-control-options).
 - **Niedodane do sterowania czytaniem** zawierają pogrupowane pozycje spoza listy. Stuknij dwukrotnie grupę, aby ją rozwinąć. Stuknij dwukrotnie pozycję, aby dodać ją na końcu sekcji **Bieżące**.
 
-Gdy zmieniasz gestem pozycję sterowania czytaniem albo jej wartość, SandFly na około trzy sekundy pokazuje zmianę również na ekranie.
+Gdy zmieniasz gestem pozycję sterowania czytaniem albo jej wartość, Karsa na około trzy sekundy pokazuje zmianę również na ekranie.
 
 #### Dostępne pozycje sterowania czytaniem {#commands-reading-control-groups}
 
-- **Czynności dla bieżącego elementu** obejmują **Czynności**, **Adresy i numery**, **Historia schowka**, **Podpowiedzi słów** i **Korekta**. **Podpowiedzi słów** przechodzą przez podpowiedzi dla słowa wpisywanego klawiaturą SandFly. **Korekta** przechodzi między podpowiedziami ortograficznymi i gramatycznymi. Zobacz [](#keyboards-word-suggestions).
+- **Czynności dla bieżącego elementu** obejmują **Czynności**, **Adresy i numery**, **Historia schowka**, **Podpowiedzi słów** i **Korekta**. **Podpowiedzi słów** przechodzą przez podpowiedzi dla słowa wpisywanego klawiaturą Karsa. **Korekta** przechodzi między podpowiedziami ortograficznymi i gramatycznymi. Zobacz [](#keyboards-word-suggestions).
 - **Nawigacja podstawowa** obejmuje **Domyślna nawigacja**, **Okna**, **Kontenery**, **Wyszukiwanie zawartości ekranu**, **Nawigacja pionowa**, **Przewijanie** i **Zawijanie**.
 - **Nawigacja według tekstu** obejmuje **Znaki**, **Słowa**, **Wiersze**, **Zdania** i **Akapity**.
 - **Nawigacja po elementach** zawiera **Nagłówki**, **Linki**, **Kontrolki**, **Punkty orientacyjne**, **Przyciski**, **Pola wyboru**, **Opcje**, **Pola edycji**, **Pola wyboru** odpowiadające polom kombi, **Elementy możliwe do zaznaczenia**, **Obrazy i filmy**, **Listy**, **Pozycje na liście**, **Tabele**, **Kliknięte linki** i **Nieotwarte linki**.
@@ -205,14 +205,14 @@ Jeśli pozycja ma dodatkowe opcje, znajdziesz je tuż za nią w sekcji **Bieżą
 
 #### Opcje {#commands-reading-control-options}
 
-- **Automatycznie zmieniaj opcję sterowania czytaniem** wybiera pozycję odpowiednią do elementu, na który przechodzi fokus, np. **Czynności** na elemencie z dostępnymi czynnościami. Po przejściu dalej SandFly przywraca poprzednią pozycję. Opcja jest domyślnie włączona. Po jej wyłączeniu SandFly zmienia pozycję tylko na Twoje polecenie.
+- **Automatycznie zmieniaj opcję sterowania czytaniem** wybiera pozycję odpowiednią do elementu, na który przechodzi fokus, np. **Czynności** na elemencie z dostępnymi czynnościami. Po przejściu dalej Karsa przywraca poprzednią pozycję. Opcja jest domyślnie włączona. Po jej wyłączeniu Karsa zmienia pozycję tylko na Twoje polecenie.
 - **Odręczne litery alfabetu** określają litery przypisane do poszczególnych pozycji. Zobacz [](#commands-handwriting-letters).
 - **Własne sterowanie czytaniem** otwiera ustawienia własnych pozycji. Zobacz [](#commands-custom-reading-controls).
 - **Listy sterowania czytaniem** otwierają ustawienia list. Zobacz [](#commands-reading-control-lists).
 
 #### Odręczne litery alfabetu {#commands-handwriting-letters}
 
-Polecenie **Napisz literę opcji sterowania czytaniem** otwiera obszar do pisania na całym ekranie. Napisz literę jednym palcem. SandFly wybierze następną pozycję przypisaną do tej litery. Jeśli litera nie jest przypisana, wybierze następną pozycję, której nazwa od niej się zaczyna. Stuknięcie zamyka obszar pisania. Do rozpoznawania pisma SandFly potrzebuje modelu. Przy pierwszym użyciu możesz potwierdzić jego pobranie.
+Polecenie **Napisz literę opcji sterowania czytaniem** otwiera obszar do pisania na całym ekranie. Napisz literę jednym palcem. Karsa wybierze następną pozycję przypisaną do tej litery. Jeśli litera nie jest przypisana, wybierze następną pozycję, której nazwa od niej się zaczyna. Stuknięcie zamyka obszar pisania. Do rozpoznawania pisma Karsa potrzebuje modelu. Przy pierwszym użyciu możesz potwierdzić jego pobranie.
 
 Ścieżka **Sterowanie czytaniem** > **Odręczne litery alfabetu** pokazuje listę pozycji z przypisanymi literami. Wybierz pozycję, aby ustawić literę od A do Z lub **Brak**. Kilka pozycji może mieć tę samą literę. Jeśli napiszesz ją ponownie, przejdziesz do następnej. Domyślne przypisania to m.in. H dla **Nagłówki**, K dla **Linki**, L dla **Wiersze**, A dla **Punkty orientacyjne**, W dla **Słowa**, C dla **Znaki**, P dla **Akapity**, O dla **Kontrolki**, B dla **Przyciski**, E dla **Pola edycji**, T dla **Tabele** i S dla **Szybkość mowy**.
 
@@ -224,7 +224,7 @@ Własna pozycja sterowania czytaniem składa się z wybranych poleceń. Po przej
 2. Wybierz **Dodaj sterowanie czytaniem** i wpisz nazwę.
 3. Otwórz nową pozycję i wybierz **Dodaj polecenie**. Stukaj dwukrotnie polecenia, które chcesz dodać.
 
-Na ekranie własnej pozycji sekcja **Bieżące** pokazuje polecenia z tymi samymi czynnościami co w menu SandFly. Na tym ekranie znajdziesz również **Gesty i skrót klawiszowy**, **Zmień nazwę** i **Usuń**. Własna pozycja zawiera polecenia bez podmenu. Po utworzeniu trafia na koniec listy, gdzie możesz ją przenieść albo usunąć tak samo jak inne pozycje. Pusta pozycja nie pojawia się na liście.
+Na ekranie własnej pozycji sekcja **Bieżące** pokazuje polecenia z tymi samymi czynnościami co w menu Karsa. Na tym ekranie znajdziesz również **Gesty i skrót klawiszowy**, **Zmień nazwę** i **Usuń**. Własna pozycja zawiera polecenia bez podmenu. Po utworzeniu trafia na koniec listy, gdzie możesz ją przenieść albo usunąć tak samo jak inne pozycje. Pusta pozycja nie pojawia się na liście.
 
 #### Listy sterowania czytaniem {#commands-reading-control-lists}
 
@@ -240,6 +240,6 @@ Każda lista dodaje do grupy **Listy sterowania czytaniem** dwa polecenia. **Nas
 
 #### Czynności AI {#commands-ai-actions}
 
-Pozycja **Czynności AI** zawiera polecenia **Opisz ekran**, **Odczytaj opis ekranu**, **Zapytaj o ekran**, **Opisz obraz**, **Odczytaj opis obrazu**, **Zapytaj o obraz**, **Udostępnij obraz zaznaczonego elementu** i **Udostępnij zrzut ekranu**. W SandFly Pro dochodzą polecenia rozpoczęcia lub zatrzymania zadania agenta AI oraz wpisania zadania agenta AI. Przesuń palec w górę lub w dół, aby wybrać polecenie, a potem stuknij dwukrotnie, aby je uruchomić. Lista pokazuje tylko polecenia obsługiwane przez urządzenie i dostępne przy wybranych usługach AI. Jeśli żadne polecenie nie jest dostępne, pozycja się nie pojawi.
+Pozycja **Czynności AI** zawiera polecenia **Opisz ekran**, **Odczytaj opis ekranu**, **Zapytaj o ekran**, **Opisz obraz**, **Odczytaj opis obrazu**, **Zapytaj o obraz**, **Udostępnij obraz zaznaczonego elementu** i **Udostępnij zrzut ekranu**. W Karsa Pro dochodzą polecenia rozpoczęcia lub zatrzymania zadania agenta AI oraz wpisania zadania agenta AI. Przesuń palec w górę lub w dół, aby wybrać polecenie, a potem stuknij dwukrotnie, aby je uruchomić. Lista pokazuje tylko polecenia obsługiwane przez urządzenie i dostępne przy wybranych usługach AI. Jeśli żadne polecenie nie jest dostępne, pozycja się nie pojawi.
 
-Za pozycją **Czynności AI** w sekcji **Bieżące** znajdziesz **Uwzględniane czynności AI**. Wybierzesz tam, które polecenia mają się pojawiać. Domyślnie uwzględniane są wszystkie. Opis poleceń znajdziesz w [](#descriptions) i [](#pro).
+Za pozycją **Czynności AI** w sekcji **Bieżące** znajdziesz **Uwzględniane czynności AI**. Wybierzesz tam, które polecenia mają się pojawiać. Domyślnie uwzględniane są wszystkie. Opis poleceń znajdziesz w [](#descriptions).

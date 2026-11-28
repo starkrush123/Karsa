@@ -335,7 +335,7 @@ public class BrailleIme extends InputMethodService {
     Utils.setComponentEnabled(context, Constants.BRAILLE_KEYBOARD, true);
   }
 
-  /** SandFly's sound and vibration feedback, or null before SandFly starts the keyboard. */
+  /** Karsa's sound and vibration feedback, or null before Karsa starts the keyboard. */
   static @Nullable FeedbackController feedbackController() {
     return talkBackForBrailleCommon == null
         ? null
@@ -422,7 +422,7 @@ public class BrailleIme extends InputMethodService {
   @Override
   public boolean onShowInputRequested(int flags, boolean configChange) {
     if (OwnKeyboards.held) {
-      BrailleImeLog.d(TAG, "Held closed while the SandFly Pro agent acts.");
+      BrailleImeLog.d(TAG, "Held closed while the Karsa Pro agent acts.");
       return false;
     }
     if (talkBackForBrailleIme != null) {
@@ -1793,7 +1793,7 @@ public class BrailleIme extends InputMethodService {
 
   /**
    * Turns on the first voice profile in the language of {@code next}, or, when there is none and
-   * the profile in use is in the language of {@code previous}, SandFly's default voice. A table of
+   * the profile in use is in the language of {@code previous}, Karsa's default voice. A table of
    * no language, such as Unicode braille, keeps the voice in use.
    */
   private void useVoiceProfileFor(Code previous, Code next) {

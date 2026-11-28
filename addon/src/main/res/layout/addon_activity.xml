@@ -30,7 +30,7 @@
             android:text="@string/addon_description" />
 
         <TextView
-            android:id="@+id/sandfly"
+            android:id="@+id/karsa"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingTop="16dp" />

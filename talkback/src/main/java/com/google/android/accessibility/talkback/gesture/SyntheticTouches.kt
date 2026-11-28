@@ -24,28 +24,28 @@ import android.os.SystemClock
 import com.google.android.accessibility.utils.FeatureSupport
 
 /**
- * Touches that SandFly makes itself, such as the swipe of pull to refresh, sent to the app as they
+ * Touches that Karsa makes itself, such as the swipe of pull to refresh, sent to the app as they
  * are. Android passes them through touch exploration like the user's own, which would take a swipe
- * as a SandFly gesture; so the touch they start is handed straight to the app, which gets the
+ * as a Karsa gesture; so the touch they start is handed straight to the app, which gets the
  * swipe. Android cancels the user's own touches while they run, so no real touch passes with them.
  */
 object SyntheticTouches {
-  /** Until when, in uptime, the next touch to go down is SandFly's own. */
+  /** Until when, in uptime, the next touch to go down is Karsa's own. */
   @Volatile private var expectedUntil = 0L
 
-  /** Whether SandFly's own gesture detection is registered, which hands the touches on. */
+  /** Whether Karsa's own gesture detection is registered, which hands the touches on. */
   @Volatile private var detectionRegistered = false
 
   private val handler = Handler(Looper.getMainLooper())
 
   /**
-   * Returns whether SandFly can send touches that reach the app as they are: only where it
+   * Returns whether Karsa can send touches that reach the app as they are: only where it
    * recognizes gestures itself, and so sees the touches and can hand them on.
    */
   @JvmStatic
   fun isAvailable(): Boolean = FeatureSupport.supportGestureDetection() && detectionRegistered
 
-  /** Sets whether SandFly's own gesture detection is registered on any display. */
+  /** Sets whether Karsa's own gesture detection is registered on any display. */
   @JvmStatic
   fun setDetectionRegistered(registered: Boolean) {
     detectionRegistered = registered
@@ -83,11 +83,11 @@ object SyntheticTouches {
     return true
   }
 
-  /** Until when, in uptime, every touch that goes down is a gesture SandFly sends itself. */
+  /** Until when, in uptime, every touch that goes down is a gesture Karsa sends itself. */
   @Volatile private var allExpectedUntil = 0L
 
   /**
-   * Expects the touches of a gesture SandFly sends itself in another way, lasting [durationMs],
+   * Expects the touches of a gesture Karsa sends itself in another way, lasting [durationMs],
    * such as a script's while touch is locked, so that each of its strokes goes to the app as it is.
    */
   @JvmStatic
@@ -102,7 +102,7 @@ object SyntheticTouches {
   }
 
   /**
-   * Returns whether the touch going down now is one SandFly sent, which is then no longer
+   * Returns whether the touch going down now is one Karsa sent, which is then no longer
    * expected. Called by touch handling for each touch that starts.
    */
   @JvmStatic

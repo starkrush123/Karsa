@@ -82,7 +82,7 @@ class FocusActorHelperTest {
 
   @Test
   fun keyboardNavigationGivesATextFieldInputFocusWithoutArrowKeyNavigation() {
-    useKeymap(Keymap.SANDFLY)
+    useKeymap(Keymap.KARSA)
     assertTrue(syncs(textField))
     useKeymap(Keymap.NVDA)
     assertTrue(syncs(textField))
@@ -90,7 +90,7 @@ class FocusActorHelperTest {
 
   @Test
   fun keyboardNavigationLeavesInputFocusWhileArrowKeyNavigationIsOn() {
-    useKeymap(Keymap.SANDFLY)
+    useKeymap(Keymap.KARSA)
     ArrowKeyNav.setOn(context, true)
     assertFalse(syncs(textField))
   }

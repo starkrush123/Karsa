@@ -39,7 +39,7 @@ import java.util.Locale
 
 /**
  * The Translate last spoken phrase gesture action: translates the text of the focused text field,
- * or otherwise what SandFly said last, as Translation settings say, and speaks the translation.
+ * or otherwise what Karsa said last, as Translation settings say, and speaks the translation.
  * Done again right after, it translates the same text again rather than the translation, so that a
  * change of language in between takes effect.
  */

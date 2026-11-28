@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">പ്രശ്നം വീണ്ടും ഉണ്ടാക്കാനുള്ള ഘട്ടങ്ങൾ</string>
     <string name="title_pref_problem_report_email">മറുപടികൾക്കുള്ള ഇമെയിൽ</string>
     <string name="title_pref_problem_report_device">ഉപകരണ വിവരം ഉൾപ്പെടുത്തുക</string>
-    <string name="title_pref_problem_report_log">SandFly ലോഗ് ഉൾപ്പെടുത്തുക</string>
+    <string name="title_pref_problem_report_log">Karsa ലോഗ് ഉൾപ്പെടുത്തുക</string>
     <string name="summary_pref_problem_report_log">സ്ക്രീനിൽ നിന്നുള്ള വാചകം അടങ്ങിയിരിക്കാം</string>
     <string name="title_pref_problem_report_send">അയക്കുക</string>
     <string name="summary_pref_problem_report_sending">അയയ്ക്കുന്നു</string>

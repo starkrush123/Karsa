@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">Торкніться <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g>. Кладіть пальці разом і піднімайте їх разом, швидко, без ковзання.</string>
     <string name="gesture_trainer_how_taps_quick">Торкайтеся швидко й в одне місце: наступний дотик має бути не пізніше ніж через <xliff:g id="gap">%1$d</xliff:g> мс після попереднього.</string>
     <string name="gesture_trainer_how_hold">Торкніться екрана <xliff:g id="fingers">%1$s</xliff:g> одночасно й тримайте їх нерухомо, без ковзання, щонайменше <xliff:g id="hold">%2$d</xliff:g> мс.</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">Якщо іншу команду не призначено, цей жест вимикає SandFly. У тренажері він нічого не виконує.</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">Якщо іншу команду не призначено, цей жест вимикає Karsa. У тренажері він нічого не виконує.</string>
     <string name="gesture_trainer_how_taps_hold">Торкніться <xliff:g id="taps">%1$s</xliff:g> <xliff:g id="fingers">%2$s</xliff:g>, а під час останнього дотику залиште пальці на екрані нерухомо щонайменше <xliff:g id="hold">%3$d</xliff:g> мс.</string>
     <string name="gesture_trainer_how_three_finger_hand">Використовуйте великий, вказівний і середній пальці.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Покладіть вказівний і середній пальці поруч, а великий і безіменний — на кілька сантиметрів з обох боків. Потім зведіть усі чотири кінчики пальців в одну точку.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">Струси слабкі. Вище значення параметра «<xliff:g id="setting">%1$s</xliff:g>» розпізнає слабші струси, але може сприймати перенесення телефона як струс.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Друге проведення починається пізно. Довше значення параметра «<xliff:g id="setting">%1$s</xliff:g>» дозволяє пізніше друге проведення, але тоді одинарне проведення довше чекає перед виконанням.</string>
     <string name="gesture_trainer_scrub_two_finger_on">Параметр «<xliff:g id="setting">%1$s</xliff:g>» увімкнено.</string>
-    <string name="gesture_trainer_scrub_two_finger_off">Параметр «<xliff:g id="setting">%1$s</xliff:g>» вимкнено: проведення двома пальцями прокручують додаток, і потирання здебільшого теж прокручує. Якщо параметр увімкнено, проведення двома пальцями виконують команди SandFly замість прокручування.</string>
+    <string name="gesture_trainer_scrub_two_finger_off">Параметр «<xliff:g id="setting">%1$s</xliff:g>» вимкнено: проведення двома пальцями прокручують додаток, і потирання здебільшого теж прокручує. Якщо параметр увімкнено, проведення двома пальцями виконують команди Karsa замість прокручування.</string>
     <string name="gesture_trainer_measure_first_stroke">перше проведення <xliff:g id="ms">%1$d</xliff:g> мс</string>
     <string name="gesture_trainer_measure_second_stroke">друге проведення <xliff:g id="ms">%1$d</xliff:g> мс</string>
     <string name="gesture_trainer_measure_whole_gesture">увесь жест <xliff:g id="ms">%1$d</xliff:g> мс</string>

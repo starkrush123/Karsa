@@ -24,7 +24,7 @@ object LuaMemory {
   /** Whether the native library is there; unit tests on a computer run without it. */
   val isAvailable: Boolean =
     try {
-      System.loadLibrary("sandfly_lua_memory")
+      System.loadLibrary("karsa_lua_memory")
       true
     } catch (e: UnsatisfiedLinkError) {
       false

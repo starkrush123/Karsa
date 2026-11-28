@@ -1,8 +1,8 @@
-# Contributing to SandFly
+# Contributing to Karsa
 
 ## Scope
 
-SandFly accepts features that are within the scope of a screen reader. Features outside that scope are not accepted.
+Karsa accepts features that are within the scope of a screen reader. Features outside that scope are not accepted.
 
 ## Features need an agreed issue
 
@@ -26,16 +26,16 @@ A pull request that adds one of these without agreement in the issue is rejected
 
 ## Security vulnerabilities
 
-Do not report a security vulnerability in a public issue. Use **Help & feedback** > **Send feedback** in SandFly; reports go to a private repository.
+Do not report a security vulnerability in a public issue. Use **Help & feedback** > **Send feedback** in Karsa; reports go to a private repository.
 
 ## Security and privacy
 
-SandFly is an accessibility service. It reads every screen, acts in every app, and holds permissions for calls, contacts, the microphone, the camera, location and secure settings. With Shizuku or root it gets adb permissions. A change must not give any of this to another app, a script, a file or a server without the user's choice.
+Karsa is an accessibility service. It reads every screen, acts in every app, and holds permissions for calls, contacts, the microphone, the camera, location and secure settings. With Shizuku or root it gets adb permissions. A change must not give any of this to another app, a script, a file or a server without the user's choice.
 
 ### Other apps
 
 *   Every exported component is protected by a permission, or does nothing an app could not do itself.
-*   An app gets nothing from SandFly until the user allows that app in SandFly. Follow the existing APIs: speech, braille displays and direct touch. Each lists the app in SandFly settings, where the user can allow or block it at any time.
+*   An app gets nothing from Karsa until the user allows that app in Karsa. Follow the existing APIs: speech, braille displays and direct touch. Each lists the app in Karsa settings, where the user can allow or block it at any time.
 *   Allowing an app needs the device unlocked. An app does not act or receive screen content while the device is locked unless the user allowed that separately.
 
 ### Scripts
@@ -43,7 +43,7 @@ SandFly is an accessibility service. It reads every screen, acts in every app, a
 *   Every new script call that reads screen content, acts in an app, or reaches the network, clipboard, notifications or system belongs to a script permission. Add it to an existing permission where one fits; a new permission is listed in the install dialog.
 *   Password field text stays `nil` without the `passwords` permission.
 
-### Files and input from outside SandFly
+### Files and input from outside Karsa
 
 Scripts, themes, item files, sounds, speech engine audio, intents and server responses are untrusted. Check sizes, formats and values before allocating or dividing, reuse the existing checks, and fail with an error the user can read instead of a crash.
 
@@ -55,7 +55,7 @@ Scripts, themes, item files, sounds, speech engine audio, intents and server res
 
 ### Logs
 
-The SandFly log is sent with problem reports. Never log password text, typed text from password fields, API keys, codes or account details.
+The Karsa log is sent with problem reports. Never log password text, typed text from password fields, API keys, codes or account details.
 
 ### Shizuku and root
 
@@ -89,7 +89,7 @@ AI-assisted contributions are permitted. The contributor is responsible for ever
 
 ## Licence
 
-SandFly is under the Apache License 2.0. Contributions are under the same licence. Do not copy code from sources with an incompatible licence, and credit the source of any code that is copied.
+Karsa is under the Apache License 2.0. Contributions are under the same licence. Do not copy code from sources with an incompatible licence, and credit the source of any code that is copied.
 
 ## Testing
 

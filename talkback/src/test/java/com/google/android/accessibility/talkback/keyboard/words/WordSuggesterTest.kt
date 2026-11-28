@@ -75,7 +75,7 @@ class WordSuggesterTest {
         "form", "from", "its", "it's", "were", "well", "hell", "the", "then", "than", "though",
         "through", "quiet", "quite", "lose", "loose", "affect", "effect", "trail", "trial",
         "angel", "angle", "dessert", "desert", "casual", "causal", "united", "keyboard", "lets", "wed",
-        "Zinwa", "sandfly", "talkback",
+        "Zinwa", "Karsa", "talkback",
       )
     val changed =
       words.mapNotNull { word ->

@@ -162,7 +162,7 @@
     <string name="script_builder_speech_find">Korvattava teksti</string>
     <string name="script_builder_speech_replace_with">Korvaa tekstillä</string>
     <string name="script_builder_speech_text">Teksti</string>
-    <string name="script_builder_speech_text_help">{text} on se, mitä SandFly sanoisi.</string>
+    <string name="script_builder_speech_text_help">{text} on se, mitä Karsa sanoisi.</string>
     <string name="script_builder_when_app_leave">Kun sovellus sulkeutuu</string>
     <string name="script_builder_when_text_change">Kun teksti muuttuu</string>
     <string name="script_builder_when_content_change">Kun näyttö muuttuu</string>
@@ -182,7 +182,7 @@
     <string name="script_builder_time">Aika</string>
     <string name="script_builder_time_error">Anna aika, esim. 08:30</string>
     <string name="script_builder_command_defaults">Oletukset jaettaessa</string>
-    <string name="script_builder_command_menu">SandFly-valikossa</string>
+    <string name="script_builder_command_menu">Karsa-valikossa</string>
     <string name="script_builder_command_control">Lukuasetuksena</string>
     <string name="script_builder_command_gesture">Ele</string>
     <string name="script_builder_command_keys">Näppäimet</string>
@@ -219,7 +219,7 @@
         <item quantity="other">Enintään %1$d tasoa</item>
     </plurals>
     <string name="script_builder_change_speech">Muuta puhetta</string>
-    <string name="script_builder_change_speech_summary">Poista, korvaa tai järjestä uudelleen, mitä SandFly sanoo kohteesta</string>
+    <string name="script_builder_change_speech_summary">Poista, korvaa tai järjestä uudelleen, mitä Karsa sanoo kohteesta</string>
     <string name="script_builder_edits">Muokkaukset</string>
     <string name="script_builder_add_edit">Lisää muokkaus</string>
     <string name="script_builder_edit_remove">Poista teksti</string>
@@ -272,9 +272,9 @@
     <string name="script_builder_read_place">Kohde %1$s sen sisällä</string>
     <string name="script_builder_read_text_before">Teksti ennen sitä</string>
     <string name="script_builder_read_above">Jos tyhjä, käytä yllä olevaa kohdetta</string>
-    <string name="script_ai_build">Rakenna skripti SandFly Prolla</string>
-    <string name="script_ai_change">Muuta SandFly Prolla</string>
-    <string name="script_ai_review">SandFly Pron kirjoittama</string>
+    <string name="script_ai_build">Rakenna skripti Karsa Prolla</string>
+    <string name="script_ai_change">Muuta Karsa Prolla</string>
+    <string name="script_ai_review">Karsa Pron kirjoittama</string>
     <string name="script_ai_held">Ei sallittu ennen hyväksymistä: %1$s</string>
     <string name="script_ai_accept">Hyväksy</string>
     <string name="script_ai_ask_changes">Pyydä muutoksia</string>

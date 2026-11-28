@@ -21,14 +21,14 @@
     <string name="command_replace_gesture"><xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g> izpilda komandu <xliff:g id="old_command" example="Read from top">%2$s</xliff:g>. Vai to izmantot komandai <xliff:g id="new_command" example="Describe image">%3$s</xliff:g>?</string>
     <string name="commands_category_activation">Aktivizēšana</string>
     <string name="commands_category_media">Multivide un skaļums</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">Ritināšana</string>
     <string name="commands_category_speech">Runa</string>
     <string name="commands_category_tables">Tabulas</string>
     <string name="commands_category_web">Tīmeklis</string>
     <string name="item_list_current">Pašreizējie</string>
     <string name="item_list_not_in_reading_controls">Nav lasīšanas vadīklās</string>
-    <string name="item_list_not_in_sandfly_menu">Nav SandFly izvēlnē</string>
+    <string name="item_list_not_in_karsa_menu">Nav Karsa izvēlnē</string>
     <string name="item_list_options">Opcijas</string>
     <string name="sounds_category_sounds">Skaņas</string>
     <string name="sounds_category_vibration">Vibrācija</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm">Vai dzēst <xliff:g id="name" example="AI">%1$s</xliff:g> un visu, kas tajā ir?</string>
     <string name="menu_moved">Pārvietots uz <xliff:g id="place" example="AI">%1$s</xliff:g></string>
     <string name="menu_reset">Atiestatīt uz noklusējumu</string>
-    <string name="menu_reset_confirm">Vai atiestatīt SandFly izvēlni uz noklusējuma vienumiem un secību?</string>
+    <string name="menu_reset_confirm">Vai atiestatīt Karsa izvēlni uz noklusējuma vienumiem un secību?</string>
     <string name="menu_assign">Žesti un īsinājumtaustiņi</string>
     <string name="shortcut_app_gestures_for_app">Žesti šai lietotnei</string>
     <string name="title_pref_shizuku_root_screen">Shizuku un root</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">Veiciet žestu.</string>
     <string name="command_gesture_not_assignable">Nevar piešķirt: <xliff:g id="gesture" example="Pinch">%1$s</xliff:g></string>
     <string name="command_run">Izpildīt komandu</string>
-    <string name="command_add_to_sandfly_menu">Pievienot SandFly izvēlnei</string>
-    <string name="command_remove_from_sandfly_menu">Noņemt no SandFly izvēlnes</string>
-    <string name="command_added_to_sandfly_menu">Pievienots SandFly izvēlnei: <xliff:g id="command" example="Describe image">%1$s</xliff:g></string>
-    <string name="command_removed_from_sandfly_menu">Noņemts no SandFly izvēlnes: <xliff:g id="command" example="Describe image">%1$s</xliff:g></string>
+    <string name="command_add_to_karsa_menu">Pievienot Karsa izvēlnei</string>
+    <string name="command_remove_from_karsa_menu">Noņemt no Karsa izvēlnes</string>
+    <string name="command_added_to_karsa_menu">Pievienots Karsa izvēlnei: <xliff:g id="command" example="Describe image">%1$s</xliff:g></string>
+    <string name="command_removed_from_karsa_menu">Noņemts no Karsa izvēlnes: <xliff:g id="command" example="Describe image">%1$s</xliff:g></string>
     <string name="commands_search_hint">Meklēt komandas</string>
     <plurals name="commands_search_results">
         <item quantity="zero"><xliff:g id="count" example="10">%d</xliff:g> komandu</item>

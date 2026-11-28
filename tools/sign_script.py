@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Signs SandFly scripts (.lua or .zip) with SandFly's script signing key.
+"""Signs Karsa scripts (.lua or .zip) with Karsa's script signing key.
 
 The signature is a comment on the last line of main.lua, which ScriptSignature.kt checks. It covers
-every file of the script as SandFly reads it, so a signed script that is changed afterwards shows
+every file of the script as Karsa reads it, so a signed script that is changed afterwards shows
 as changed in the install dialog. Signing again replaces the old signature.
 
-    tools/sign_script.py ~/Code/sandfly-scripts/*.lua
-    tools/sign_script.py --check ~/Code/sandfly-scripts/*.lua
+    tools/sign_script.py ~/Code/karsa-scripts/*.lua
+    tools/sign_script.py --check ~/Code/karsa-scripts/*.lua
 
-The key is ~/.android/sandfly-scripts-signing.pem (or $SANDFLY_SCRIPT_KEY), its password in the
-macOS Keychain item "SandFly script signing key" (or $SANDFLY_SCRIPT_KEY_PASSWORD).
+The key is ~/.android/karsa-scripts-signing.pem (or $KARSA_SCRIPT_KEY), its password in the
+macOS Keychain item "Karsa script signing key" (or $KARSA_SCRIPT_KEY_PASSWORD).
 """
 
 import argparse
@@ -22,11 +22,11 @@ import sys
 import tempfile
 import zipfile
 
-PREFIX = b"-- SandFly signature: "
-HEADER = b"SandFly script signature 1\n"
+PREFIX = b"-- Karsa signature: "
+HEADER = b"Karsa script signature 1\n"
 MAIN = "main.lua"
-KEY = os.environ.get("SANDFLY_SCRIPT_KEY", os.path.expanduser("~/.android/sandfly-scripts-signing.pem"))
-KEYCHAIN_ITEM = "SandFly script signing key"
+KEY = os.environ.get("KARSA_SCRIPT_KEY", os.path.expanduser("~/.android/karsa-scripts-signing.pem"))
+KEYCHAIN_ITEM = "Karsa script signing key"
 # The key ScriptSignature.kt checks against, so that --check needs no password.
 PUBLIC_KEY = (
     "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEX/hmvPKIkIBBtQvSevroddRdNGt5gr9hkcmjZubISke34ICwp6GkWzuZ"
@@ -42,8 +42,8 @@ def openssl():
 
 
 def password():
-    if "SANDFLY_SCRIPT_KEY_PASSWORD" in os.environ:
-        return os.environ["SANDFLY_SCRIPT_KEY_PASSWORD"]
+    if "KARSA_SCRIPT_KEY_PASSWORD" in os.environ:
+        return os.environ["KARSA_SCRIPT_KEY_PASSWORD"]
     result = subprocess.run(
         ["security", "find-generic-password", "-s", KEYCHAIN_ITEM, "-w"], capture_output=True, text=True
     )
@@ -70,7 +70,7 @@ def signed_bytes(files):
 
 
 def zip_files(data):
-    """The files of a zip as SandFly reads them, by name, and each one's name in the zip."""
+    """The files of a zip as Karsa reads them, by name, and each one's name in the zip."""
     entries = {}
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         for info in z.infolist():

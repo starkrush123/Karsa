@@ -79,7 +79,7 @@ class TextFieldActivationTest {
   fun focusPutBackOnTheFieldBeingEditedIsNotAMove() {
     val activation = TextFieldActivation()
     activation.onAccessibilityFocused(field, moving = false)
-    // A SandFly command, then SandFly focus put back on the same field.
+    // A Karsa command, then Karsa focus put back on the same field.
     activation.onInput()
     activation.onAccessibilityFocused(field, moving = true)
     assertFalse(activation.isMovedTo(field))

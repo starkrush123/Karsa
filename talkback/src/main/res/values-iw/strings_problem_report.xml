@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">שלבים לשחזור</string>
     <string name="title_pref_problem_report_email">דוא\"ל לתשובות</string>
     <string name="title_pref_problem_report_device">הכללת פרטי המכשיר</string>
-    <string name="title_pref_problem_report_log">כלול יומן SandFly</string>
+    <string name="title_pref_problem_report_log">כלול יומן Karsa</string>
     <string name="summary_pref_problem_report_log">עשוי להכיל טקסט מהמסך</string>
     <string name="title_pref_problem_report_send">שליחה</string>
     <string name="summary_pref_problem_report_sending">שולח</string>

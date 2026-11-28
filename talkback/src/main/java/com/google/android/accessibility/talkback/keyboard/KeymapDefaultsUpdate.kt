@@ -33,37 +33,37 @@ object KeymapDefaultsUpdate {
   private const val SHIFT = KeyEvent.META_SHIFT_ON
   private const val CTRL = KeyEvent.META_CTRL_ON
 
-  private fun old(modifiers: Int, keyCode: Int, sandFly: Boolean) =
-    KeyCombo(modifiers, KeyComboModel.NO_PREFIX_KEY_CODE, keyCode, sandFly)
+  private fun old(modifiers: Int, keyCode: Int, karsa: Boolean) =
+    KeyCombo(modifiers, KeyComboModel.NO_PREFIX_KEY_CODE, keyCode, karsa)
 
   /**
    * The version 1 defaults of the commands whose defaults changed in version 2, when arrow keys
-   * started to move SandFly focus and object navigation and the review cursor came.
+   * started to move Karsa focus and object navigation and the review cursor came.
    */
   private val VERSION_1: Map<Keymap, Map<Int, KeyCombo>> by lazy {
     mapOf(
       Keymap.NVDA to
         mapOf(
           R.string.keycombo_shortcut_focus_review_cursor to KeyCombo(),
-          R.string.keycombo_shortcut_global_adjust_reading_setting_next to old(CTRL, KeyEvent.KEYCODE_DPAD_DOWN, sandFly = true),
-          R.string.keycombo_shortcut_global_adjust_reading_settings_previous to old(CTRL, KeyEvent.KEYCODE_DPAD_UP, sandFly = true),
-          R.string.keycombo_shortcut_global_describe_image to old(NONE, KeyEvent.KEYCODE_R, sandFly = true),
-          R.string.keycombo_shortcut_global_notifications to old(NONE, KeyEvent.KEYCODE_MOVE_END, sandFly = true),
-          R.string.keycombo_shortcut_global_scroll_backward_reading_menu to old(CTRL, KeyEvent.KEYCODE_DPAD_LEFT, sandFly = true),
-          R.string.keycombo_shortcut_global_scroll_forward_reading_menu to old(CTRL, KeyEvent.KEYCODE_DPAD_RIGHT, sandFly = true),
+          R.string.keycombo_shortcut_global_adjust_reading_setting_next to old(CTRL, KeyEvent.KEYCODE_DPAD_DOWN, karsa = true),
+          R.string.keycombo_shortcut_global_adjust_reading_settings_previous to old(CTRL, KeyEvent.KEYCODE_DPAD_UP, karsa = true),
+          R.string.keycombo_shortcut_global_describe_image to old(NONE, KeyEvent.KEYCODE_R, karsa = true),
+          R.string.keycombo_shortcut_global_notifications to old(NONE, KeyEvent.KEYCODE_MOVE_END, karsa = true),
+          R.string.keycombo_shortcut_global_scroll_backward_reading_menu to old(CTRL, KeyEvent.KEYCODE_DPAD_LEFT, karsa = true),
+          R.string.keycombo_shortcut_global_scroll_forward_reading_menu to old(CTRL, KeyEvent.KEYCODE_DPAD_RIGHT, karsa = true),
           R.string.keycombo_shortcut_navigate_first to KeyCombo(),
           R.string.keycombo_shortcut_navigate_last to KeyCombo(),
-          R.string.keycombo_shortcut_navigate_next_default to old(SHIFT, KeyEvent.KEYCODE_DPAD_RIGHT, sandFly = true),
+          R.string.keycombo_shortcut_navigate_next_default to old(SHIFT, KeyEvent.KEYCODE_DPAD_RIGHT, karsa = true),
           R.string.keycombo_shortcut_navigate_next_focusable to KeyCombo(),
-          R.string.keycombo_shortcut_navigate_next_line to old(NONE, KeyEvent.KEYCODE_DPAD_DOWN, sandFly = false),
-          R.string.keycombo_shortcut_navigate_previous_default to old(SHIFT, KeyEvent.KEYCODE_DPAD_LEFT, sandFly = true),
+          R.string.keycombo_shortcut_navigate_next_line to old(NONE, KeyEvent.KEYCODE_DPAD_DOWN, karsa = false),
+          R.string.keycombo_shortcut_navigate_previous_default to old(SHIFT, KeyEvent.KEYCODE_DPAD_LEFT, karsa = true),
           R.string.keycombo_shortcut_navigate_previous_focusable to KeyCombo(),
-          R.string.keycombo_shortcut_navigate_previous_line to old(NONE, KeyEvent.KEYCODE_DPAD_UP, sandFly = false),
+          R.string.keycombo_shortcut_navigate_previous_line to old(NONE, KeyEvent.KEYCODE_DPAD_UP, karsa = false),
           R.string.keycombo_shortcut_object_first_child to KeyCombo(),
           R.string.keycombo_shortcut_object_next to KeyCombo(),
           R.string.keycombo_shortcut_object_parent to KeyCombo(),
           R.string.keycombo_shortcut_object_previous to KeyCombo(),
-          R.string.keycombo_shortcut_other_read_from_cursor_item to old(NONE, KeyEvent.KEYCODE_DPAD_DOWN, sandFly = true),
+          R.string.keycombo_shortcut_other_read_from_cursor_item to old(NONE, KeyEvent.KEYCODE_DPAD_DOWN, karsa = true),
           R.string.keycombo_shortcut_recognize_screen_text to KeyCombo(),
           R.string.keycombo_shortcut_review_bottom to KeyCombo(),
           R.string.keycombo_shortcut_review_click to KeyCombo(),
@@ -85,17 +85,17 @@ object KeymapDefaultsUpdate {
       Keymap.JAWS to
         mapOf(
           R.string.keycombo_shortcut_focus_review_cursor to KeyCombo(),
-          R.string.keycombo_shortcut_global_refocus_current_node to old(NONE, KeyEvent.KEYCODE_TAB, sandFly = true),
+          R.string.keycombo_shortcut_global_refocus_current_node to old(NONE, KeyEvent.KEYCODE_TAB, karsa = true),
           R.string.keycombo_shortcut_navigate_first to KeyCombo(),
           R.string.keycombo_shortcut_navigate_last to KeyCombo(),
-          R.string.keycombo_shortcut_navigate_next_default to old(NONE, KeyEvent.KEYCODE_DPAD_RIGHT, sandFly = true),
+          R.string.keycombo_shortcut_navigate_next_default to old(NONE, KeyEvent.KEYCODE_DPAD_RIGHT, karsa = true),
           R.string.keycombo_shortcut_navigate_next_focusable to KeyCombo(),
-          R.string.keycombo_shortcut_navigate_next_line to old(NONE, KeyEvent.KEYCODE_DPAD_DOWN, sandFly = false),
-          R.string.keycombo_shortcut_navigate_next_link to old(NONE, KeyEvent.KEYCODE_TAB, sandFly = false),
-          R.string.keycombo_shortcut_navigate_previous_default to old(NONE, KeyEvent.KEYCODE_DPAD_LEFT, sandFly = true),
+          R.string.keycombo_shortcut_navigate_next_line to old(NONE, KeyEvent.KEYCODE_DPAD_DOWN, karsa = false),
+          R.string.keycombo_shortcut_navigate_next_link to old(NONE, KeyEvent.KEYCODE_TAB, karsa = false),
+          R.string.keycombo_shortcut_navigate_previous_default to old(NONE, KeyEvent.KEYCODE_DPAD_LEFT, karsa = true),
           R.string.keycombo_shortcut_navigate_previous_focusable to KeyCombo(),
-          R.string.keycombo_shortcut_navigate_previous_line to old(NONE, KeyEvent.KEYCODE_DPAD_UP, sandFly = false),
-          R.string.keycombo_shortcut_navigate_previous_link to old(SHIFT, KeyEvent.KEYCODE_TAB, sandFly = false),
+          R.string.keycombo_shortcut_navigate_previous_line to old(NONE, KeyEvent.KEYCODE_DPAD_UP, karsa = false),
+          R.string.keycombo_shortcut_navigate_previous_link to old(SHIFT, KeyEvent.KEYCODE_TAB, karsa = false),
           R.string.keycombo_shortcut_recognize_screen_text to KeyCombo(),
           R.string.keycombo_shortcut_review_cursor_off to KeyCombo(),
           R.string.keycombo_shortcut_review_cursor_on to KeyCombo(),
@@ -105,16 +105,16 @@ object KeymapDefaultsUpdate {
         mapOf(
           R.string.keycombo_shortcut_navigate_first to KeyCombo(),
           R.string.keycombo_shortcut_navigate_last to KeyCombo(),
-          R.string.keycombo_shortcut_navigate_next_default to old(NONE, KeyEvent.KEYCODE_O, sandFly = true),
+          R.string.keycombo_shortcut_navigate_next_default to old(NONE, KeyEvent.KEYCODE_O, karsa = true),
           R.string.keycombo_shortcut_navigate_next_focusable to KeyCombo(),
-          R.string.keycombo_shortcut_navigate_next_line to old(NONE, KeyEvent.KEYCODE_DPAD_DOWN, sandFly = false),
-          R.string.keycombo_shortcut_navigate_next_paragraph to old(NONE, KeyEvent.KEYCODE_P, sandFly = false),
-          R.string.keycombo_shortcut_navigate_previous_default to old(NONE, KeyEvent.KEYCODE_U, sandFly = true),
+          R.string.keycombo_shortcut_navigate_next_line to old(NONE, KeyEvent.KEYCODE_DPAD_DOWN, karsa = false),
+          R.string.keycombo_shortcut_navigate_next_paragraph to old(NONE, KeyEvent.KEYCODE_P, karsa = false),
+          R.string.keycombo_shortcut_navigate_previous_default to old(NONE, KeyEvent.KEYCODE_U, karsa = true),
           R.string.keycombo_shortcut_navigate_previous_focusable to KeyCombo(),
-          R.string.keycombo_shortcut_navigate_previous_line to old(NONE, KeyEvent.KEYCODE_DPAD_UP, sandFly = false),
-          R.string.keycombo_shortcut_navigate_previous_paragraph to old(SHIFT, KeyEvent.KEYCODE_P, sandFly = false),
-          R.string.keycombo_shortcut_perform_click to old(NONE, KeyEvent.KEYCODE_7, sandFly = true),
-          R.string.keycombo_shortcut_perform_long_click to old(NONE, KeyEvent.KEYCODE_8, sandFly = true),
+          R.string.keycombo_shortcut_navigate_previous_line to old(NONE, KeyEvent.KEYCODE_DPAD_UP, karsa = false),
+          R.string.keycombo_shortcut_navigate_previous_paragraph to old(SHIFT, KeyEvent.KEYCODE_P, karsa = false),
+          R.string.keycombo_shortcut_perform_click to old(NONE, KeyEvent.KEYCODE_7, karsa = true),
+          R.string.keycombo_shortcut_perform_long_click to old(NONE, KeyEvent.KEYCODE_8, karsa = true),
           R.string.keycombo_shortcut_review_bottom to KeyCombo(),
           R.string.keycombo_shortcut_review_click to KeyCombo(),
           R.string.keycombo_shortcut_review_current_character to KeyCombo(),
@@ -133,7 +133,7 @@ object KeymapDefaultsUpdate {
   }
 
   /**
-   * Forgets the shortcuts saved under [persisterPrefix] for [keymap] pressed with [sandFlyKey] that
+   * Forgets the shortcuts saved under [persisterPrefix] for [keymap] pressed with [karsaKey] that
    * are still an earlier version's defaults, so that this version's defaults take their place.
    */
   /**
@@ -175,11 +175,11 @@ object KeymapDefaultsUpdate {
 
   /**
    * The version 5 defaults of the commands whose defaults changed in version 6: the keyboard phone
-   * keymap's first single keys, which became presses and SandFly key shortcuts. The keyboard phone
+   * keymap's first single keys, which became presses and Karsa key shortcuts. The keyboard phone
    * single-key keymap has them as its own.
    */
   private val VERSION_5: Map<Keymap, Map<Int, KeyCombo>> by lazy {
-    fun plain(modifiers: Int, keyCode: Int) = old(modifiers, keyCode, sandFly = false)
+    fun plain(modifiers: Int, keyCode: Int) = old(modifiers, keyCode, karsa = false)
     val firstKeys = mutableMapOf<Int, KeyCombo>()
     fun pair(next: Int, previous: Int, keyCode: Int) {
       firstKeys[next] = plain(NONE, keyCode)
@@ -251,7 +251,7 @@ object KeymapDefaultsUpdate {
 
   /**
    * The version 6 defaults of the commands whose defaults changed in version 7, when the keyboard
-   * phone single-key keymap got browse mode, with the SandFly keymap's letters: none.
+   * phone single-key keymap got browse mode, with the Karsa keymap's letters: none.
    */
   private val VERSION_6: Map<Keymap, Map<Int, KeyCombo>> by lazy {
     val browseModeKeys =
@@ -302,7 +302,7 @@ object KeymapDefaultsUpdate {
   private val VERSION_7: Map<Keymap, Map<Int, KeyCombo>> by lazy {
     fun helpKey(keyCode: Int) =
       mapOf(
-        R.string.keycombo_shortcut_global_show_learn_mode_page to old(NONE, keyCode, sandFly = true),
+        R.string.keycombo_shortcut_global_show_learn_mode_page to old(NONE, keyCode, karsa = true),
         R.string.keycombo_shortcut_toggle_key_practice to KeyCombo(),
       )
     mapOf(
@@ -329,7 +329,7 @@ object KeymapDefaultsUpdate {
   }
 
   @JvmStatic
-  fun update(context: Context, keymap: Keymap, sandFlyKey: SandFlyKey, persisterPrefix: String) {
+  fun update(context: Context, keymap: Keymap, karsaKey: KarsaKey, persisterPrefix: String) {
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
     val versionKey = persisterPrefix + "_defaults_version"
     val saved = prefs.getInt(versionKey, 1)
@@ -343,7 +343,7 @@ object KeymapDefaultsUpdate {
         val keyCombo = persister.getKeyCombo(key)
         // A default unassigned because another took its keys is forgotten too.
         if (
-          keyCombo == SandFlyKey.adapt(oldDefault, keymap.nativeKey, sandFlyKey) ||
+          keyCombo == KarsaKey.adapt(oldDefault, keymap.nativeKey, karsaKey) ||
             keyCombo.keyComboCode == KeyComboModel.KEY_COMBO_CODE_UNASSIGNED.toLong()
         ) {
           persister.remove(key)

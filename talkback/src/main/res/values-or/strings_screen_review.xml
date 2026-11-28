@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">ଲାଇନର ଶେଷ ରିଭ୍ୟୁ କରନ୍ତୁ</string>
     <string name="keycombo_menu_review_click">ରିଭ୍ୟୁ କର୍ସରରେ କ୍ଲିକ କରନ୍ତୁ</string>
     <string name="keycombo_menu_review_long_click">ରିଭ୍ୟୁ କର୍ସରରେ ଦୀର୍ଘ କ୍ଲିକ କରନ୍ତୁ</string>
-    <string name="keycombo_menu_review_move_to_focus">ରିଭ୍ୟୁ କର୍ସରକୁ SandFly ଫୋକସକୁ ନିଅନ୍ତୁ</string>
-    <string name="keycombo_menu_focus_review_cursor">SandFly ଫୋକସକୁ ରିଭ୍ୟୁ କର୍ସରକୁ ନିଅନ୍ତୁ</string>
+    <string name="keycombo_menu_review_move_to_focus">ରିଭ୍ୟୁ କର୍ସରକୁ Karsa ଫୋକସକୁ ନିଅନ୍ତୁ</string>
+    <string name="keycombo_menu_focus_review_cursor">Karsa ଫୋକସକୁ ରିଭ୍ୟୁ କର୍ସରକୁ ନିଅନ୍ତୁ</string>
     <string name="keycombo_menu_review_cursor_on">ରିଭ୍ୟୁ କର୍ସର ଚାଲୁ କରନ୍ତୁ</string>
     <string name="keycombo_menu_review_cursor_off">ରିଭ୍ୟୁ କର୍ସର ବନ୍ଦ କରନ୍ତୁ</string>
     <string name="keycombo_menu_recognize_screen_text">ସ୍କ୍ରିନରେ ଟେକ୍ସଟ ଚିହ୍ନଟ କରନ୍ତୁ</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">ପରବର୍ତ୍ତୀ ଅବଜେକ୍ଟ ନାହିଁ</string>
     <string name="object_navigation_no_previous">ପୂର୍ବ ଅବଜେକ୍ଟ ନାହିଁ</string>
     <string name="no_focusable_item">କୌଣସି ଫୋକସଯୋଗ୍ୟ ଆଇଟମ ନାହିଁ</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">SandFly କୀ ବିନା ଦବାଯାଇଥିବା କୀ ଏହି ଆପକୁ ପଠାନ୍ତୁ</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Karsa କୀ ବିନା ଦବାଯାଇଥିବା କୀ ଏହି ଆପକୁ ପଠାନ୍ତୁ</string>
     <string name="pass_keys_to_app_on">%1$sକୁ କୀ ପଠାଯାଉଛି</string>
     <string name="pass_keys_to_app_off">%1$sକୁ କୀ ପଠାଯାଉନାହିଁ</string>
     <plurals name="object_navigation_group">
         <item quantity="one">ଗ୍ରୁପ, %d ଆଇଟମ</item>
         <item quantity="other">ଗ୍ରୁପ, %d ଆଇଟମ</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">SandFly କୀବୋର୍ଡ ଇନପୁଟ ଚାଲୁ କିମ୍ବା ବନ୍ଦ କରନ୍ତୁ</string>
-    <string name="keyboard_input_off">SandFly କୀବୋର୍ଡ ଇନପୁଟ ବନ୍ଦ ଅଛି</string>
-    <string name="keyboard_input_on">SandFly କୀବୋର୍ଡ ଇନପୁଟ ଚାଲୁ ଅଛି</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Karsa କୀବୋର୍ଡ ଇନପୁଟ ଚାଲୁ କିମ୍ବା ବନ୍ଦ କରନ୍ତୁ</string>
+    <string name="keyboard_input_off">Karsa କୀବୋର୍ଡ ଇନପୁଟ ବନ୍ଦ ଅଛି</string>
+    <string name="keyboard_input_on">Karsa କୀବୋର୍ଡ ଇନପୁଟ ଚାଲୁ ଅଛି</string>
 </resources>

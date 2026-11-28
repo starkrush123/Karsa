@@ -77,11 +77,11 @@ object NotificationReader {
   private const val VOLUME_KEY_PAIR_MS = 400L
   /** The most notifications set aside for a delay; older ones are dropped in a burst. */
   private const val MAX_WAITING = 20
-  /** How often, and for how long at most, another voice waits for SandFly to stop speaking. */
+  /** How often, and for how long at most, another voice waits for Karsa to stop speaking. */
   private const val QUIET_CHECK_MS = 200L
   private const val QUIET_WAIT_MS = 10_000L
   /**
-   * The longest a notification in another voice waits for SandFly to stop speaking, kept below
+   * The longest a notification in another voice waits for Karsa to stop speaking, kept below
    * [START_WAIT_MS].
    */
   private const val NOTIFICATION_QUIET_WAIT_MS = 45_000L
@@ -89,9 +89,9 @@ object NotificationReader {
   private const val MAX_VOICES = 8
   /** How long after both volume keys go down their ups are taken. */
   private const val VOLUME_UP_WAIT_MS = 2_000L
-  /** Marks the callbacks of readouts that wait for SandFly to be quiet, to drop them on stop. */
+  /** Marks the callbacks of readouts that wait for Karsa to be quiet, to drop them on stop. */
   private val QUIET_TOKEN = Any()
-  /** Marks the callbacks of summary lines that wait for SandFly to be quiet. */
+  /** Marks the callbacks of summary lines that wait for Karsa to be quiet. */
   private val SUMMARY_TOKEN = Any()
   /** The longest the stop settings stay on for a summary whose end isn't reported. */
   private const val SUMMARY_MAX_MS = 15 * 60_000L
@@ -113,12 +113,12 @@ object NotificationReader {
   private const val TOUCH_WAIT_MS = 10_000L
   /** How often notifications handed to speech are checked for having been lost by it. */
   private const val SPEECH_CHECK_MS = 2_000L
-  /** How long SandFly's speech can be quiet while reading a notification before it is ended. */
+  /** How long Karsa's speech can be quiet while reading a notification before it is ended. */
   private const val SPEECH_QUIET_MS = 6_000L
   /**
    * How long a notification handed to speech has to start while no other is read, which covers
-   * waiting for SandFly to be quiet and a voice profile's engine starting and failing over to
-   * SandFly's voice, before it is given up.
+   * waiting for Karsa to be quiet and a voice profile's engine starting and failing over to
+   * Karsa's voice, before it is given up.
    */
   private const val START_WAIT_MS = 60_000L
 
@@ -126,7 +126,7 @@ object NotificationReader {
   private var context: Context? = null
   private var feedback: Pipeline.FeedbackReturner? = null
   private var stopSpeech: Runnable? = null
-  /** Stops one notification in SandFly's speech, by its completed action. */
+  /** Stops one notification in Karsa's speech, by its completed action. */
   private var stopSpeechItem: ((SpeechController.UtteranceCompleteRunnable) -> Unit)? = null
   private var stateReader: DeviceStateReader? = null
   private var sensors: StopSensors? = null
@@ -140,11 +140,11 @@ object NotificationReader {
    * The stop settings apply meanwhile, as while a notification is read.
    */
   private var summaryReading = false
-  /** The voice profile the summary is read with, empty for SandFly's own voice. */
+  /** The voice profile the summary is read with, empty for Karsa's own voice. */
   private var summaryVoiceKey = ""
   /** Counts summaries, so the end of one stopped earlier doesn't end the next. */
   private var summaryNumber = 0
-  private var isSandFlySpeaking: () -> Boolean = { false }
+  private var isKarsaSpeaking: () -> Boolean = { false }
   private var isSilenced: (Boolean, Boolean) -> Boolean = { _, _ -> false }
   private var isTouching: () -> Boolean = { false }
   private var cachedSettings: NotificationSettings? = null
@@ -185,19 +185,19 @@ object NotificationReader {
     var done = false
     /** Whether speech was silenced when it was to be said. */
     var silenced = false
-    /** Whether it is said in SandFly's voice after its voice profile's engine failed. */
+    /** Whether it is said in Karsa's voice after its voice profile's engine failed. */
     var fellBack = false
-    /** The ID of the voice profile it is read with, or empty for SandFly's voice. */
+    /** The ID of the voice profile it is read with, or empty for Karsa's voice. */
     var voiceKey = ""
     /** When it was handed to speech. */
     var handedAt = 0L
-    /** Since when SandFly's speech has been quiet while reading it, or 0. */
+    /** Since when Karsa's speech has been quiet while reading it, or 0. */
     var quietSince = 0L
-    /** Whether its text went to translation, so SandFly's speech doesn't translate it again. */
+    /** Whether its text went to translation, so Karsa's speech doesn't translate it again. */
     var translationChecked = false
     /** Whether its text is a translation. */
     var translated = false
-    /** Its completed action in SandFly's speech, which identifies it there. */
+    /** Its completed action in Karsa's speech, which identifies it there. */
     var speechAction: SpeechController.UtteranceCompleteRunnable? = null
     /** Its listener in its voice profile's engine, which identifies it there. */
     var voiceListener: NotificationVoice.Listener? = null
@@ -254,13 +254,13 @@ object NotificationReader {
       // Turned back on, by any of its switches: the listener may have been released while it was
       // off.
       if (key == NotificationSettings.Companion.Keys.ENABLED && prefs.getBoolean(key, true)) {
-        context?.let { NotificationListService.onSandFlyStarted(it) }
+        context?.let { NotificationListService.onKarsaStarted(it) }
       }
     }
 
   /**
-   * Called when SandFly starts, with how to speak and how to stop notification speech, whether
-   * SandFly is speaking, and whether its speech is silenced now, such as during a call. The
+   * Called when Karsa starts, with how to speak and how to stop notification speech, whether
+   * Karsa is speaking, and whether its speech is silenced now, such as during a call. The
    * silence check counts audio playback only when its first value is false, and calls only
    * when its second value is false.
    */
@@ -271,7 +271,7 @@ object NotificationReader {
     feedback: Pipeline.FeedbackReturner,
     stopSpeech: Runnable,
     stopSpeechItem: (SpeechController.UtteranceCompleteRunnable) -> Unit,
-    isSandFlySpeaking: () -> Boolean,
+    isKarsaSpeaking: () -> Boolean,
     isSilenced: (overMedia: Boolean, duringCalls: Boolean) -> Boolean,
     isTouching: () -> Boolean,
   ) {
@@ -281,7 +281,7 @@ object NotificationReader {
     this.feedback = feedback
     this.stopSpeech = stopSpeech
     this.stopSpeechItem = stopSpeechItem
-    this.isSandFlySpeaking = isSandFlySpeaking
+    this.isKarsaSpeaking = isKarsaSpeaking
     this.isSilenced = isSilenced
     this.isTouching = isTouching
     cachedSettings = null
@@ -309,7 +309,7 @@ object NotificationReader {
     updateVoices(SharedPreferencesUtils.getSharedPreferences(app))
   }
 
-  /** Called when SandFly stops. */
+  /** Called when Karsa stops. */
   @JvmStatic
   @MainThread
   fun detach() {
@@ -321,7 +321,7 @@ object NotificationReader {
     batteryLevels = null
     voices.values.forEach { it.shutdown() }
     voices.clear()
-    isSandFlySpeaking = { false }
+    isKarsaSpeaking = { false }
     isSilenced = { _, _ -> false }
     isTouching = { false }
     cachedSettings = null
@@ -352,7 +352,7 @@ object NotificationReader {
   /**
    * Reads [notification], posted by [event]'s app, as the settings say, including what happens
    * while the screen is [touching] and while Do Not Disturb, [dnd], is on. Returns
-   * false when it is left to the screen reader's usual speech: for calls, and when SandFly isn't
+   * false when it is left to the screen reader's usual speech: for calls, and when Karsa isn't
    * running.
    */
   @JvmStatic
@@ -478,7 +478,7 @@ object NotificationReader {
   }
 
   /**
-   * Plays the SandFly notification sound for [notification], from [event], when SandFly posted it on
+   * Plays the Karsa notification sound for [notification], from [event], when Karsa posted it on
    * a channel that has no sound, since its main channel is silent and some phones, such as
    * Samsung's, don't let the user pick a sound for it. Nothing plays during Do Not Disturb unless
    * it lets the notification through.
@@ -498,11 +498,11 @@ object NotificationReader {
     ) {
       return
     }
-    feedback.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(R.raw.sandfly_notification))
+    feedback.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(R.raw.karsa_notification))
   }
 
   /**
-   * Whether a notification of SandFly's own gets the SandFly notification sound: one that alerts,
+   * Whether a notification of Karsa's own gets the Karsa notification sound: one that alerts,
    * on a channel of at least default [importance] without a sound of its own, and that isn't
    * ongoing or a progress bar.
    */
@@ -655,7 +655,7 @@ object NotificationReader {
   }
 
   /**
-   * Records in the history a notification that SandFly left unread before the settings were
+   * Records in the history a notification that Karsa left unread before the settings were
    * applied, such as one that arrived while Do Not Disturb was on.
    */
   @JvmStatic
@@ -688,7 +688,7 @@ object NotificationReader {
     )
   }
 
-  /** Reads every notification in the shade. Returns false when SandFly isn't running. */
+  /** Reads every notification in the shade. Returns false when Karsa isn't running. */
   @JvmStatic
   @MainThread
   fun readSummary(): Boolean {
@@ -717,11 +717,11 @@ object NotificationReader {
     val number = summaryNumber
     val end = { if (summaryNumber == number) endSummary() }
     if (voice != null && !isSilenced(overMedia, duringCalls)) {
-      whenSandFlyIsQuiet(SystemClock.uptimeMillis(), SUMMARY_TOKEN) {
-        if (!summaryReading) return@whenSandFlyIsQuiet
+      whenKarsaIsQuiet(SystemClock.uptimeMillis(), SUMMARY_TOKEN) {
+        if (!summaryReading) return@whenKarsaIsQuiet
         if (isSilenced(overMedia, duringCalls)) {
           if (last) endSummary()
-          return@whenSandFlyIsQuiet
+          return@whenKarsaIsQuiet
         }
         voice.speak(text, interrupt, null, if (last) summaryEndListener(end) else null)
       }
@@ -746,7 +746,7 @@ object NotificationReader {
     LogUtils.d(TAG, "Stopping the summary")
     SpokenSchedules.cancelSummary()
     handler.removeCallbacksAndMessages(SUMMARY_TOKEN)
-    // SandFly's own voice is stopped by the speech that follows the user's action.
+    // Karsa's own voice is stopped by the speech that follows the user's action.
     if (summaryVoiceKey.isNotEmpty()) voices[summaryVoiceKey]?.stop()
     endSummary()
   }
@@ -822,7 +822,7 @@ object NotificationReader {
   /**
    * Called when voice input, such as dictation, starts while speech plays from the speaker, so the
    * microphone doesn't pick up notifications: the one being read stops, and those handed to speech
-   * or held behind them end unread, as speech is silenced. SandFly's speech is stopped by the
+   * or held behind them end unread, as speech is silenced. Karsa's speech is stopped by the
    * caller; the voice profiles' engines are stopped here.
    */
   @JvmStatic
@@ -879,7 +879,7 @@ object NotificationReader {
 
   /**
    * Called when the user makes a gesture or presses a shortcut. The notifications handed to voice
-   * profiles' engines stop, as those in SandFly's voice are cut off by the speech that follows.
+   * profiles' engines stop, as those in Karsa's voice are cut off by the speech that follows.
    */
   @JvmStatic
   @MainThread
@@ -959,7 +959,7 @@ object NotificationReader {
     if (readout.cancelled) return
     val feedback = feedback ?: return
     val settings = readout.settings
-    // A notification in the voice profile SandFly speaks with goes to SandFly's speech, after what
+    // A notification in the voice profile Karsa speaks with goes to Karsa's speech, after what
     // it is saying.
     val voice =
       voiceFor(readout.decision.voiceProfile ?: settings.voiceProfile)
@@ -997,7 +997,7 @@ object NotificationReader {
         if (key.isEmpty()) stopSpeech?.run() else voices[key]?.stop()
       }
     }
-    // SandFly's speech is silenced while audio plays, unless it is told otherwise.
+    // Karsa's speech is silenced while audio plays, unless it is told otherwise.
     val overMedia = settings.media != MediaBehavior.SKIP
     if (overMedia) flags = flags or FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE
     val duringCalls = settings.duringCalls
@@ -1009,14 +1009,14 @@ object NotificationReader {
     watchSpeech()
     if (voice != null && !isSilenced(overMedia, duringCalls)) {
       val overSpeech = settings.overOtherVoice && !limitsSpeech()
-      whenSandFlyIsQuiet(
+      whenKarsaIsQuiet(
         SystemClock.uptimeMillis(),
         maxWait = if (overSpeech) 0L else NOTIFICATION_QUIET_WAIT_MS,
       ) {
         if (readout.cancelled || isSilenced(overMedia, duringCalls)) {
           if (!readout.cancelled) readout.silenced = true
           onDone(readout, SpeechController.STATUS_INTERRUPTED)
-          return@whenSandFlyIsQuiet
+          return@whenKarsaIsQuiet
         }
         if (settings.soundBefore) feedback.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(R.raw.chime_down))
         // A translation is read in the voice profile's own voice, not one for its language.
@@ -1040,27 +1040,27 @@ object NotificationReader {
                   onDone(readout, SpeechController.STATUS_INTERRUPTED)
                   return
                 }
-                LogUtils.e(TAG, "Reading a notification of %s in SandFly's voice", readout.info.packageName)
+                LogUtils.e(TAG, "Reading a notification of %s in Karsa's voice", readout.info.packageName)
                 readout.fellBack = true
-                // SandFly's voice reads it now, so notifications for it aren't held behind it.
+                // Karsa's voice reads it now, so notifications for it aren't held behind it.
                 readout.voiceKey = ""
                 readout.handedAt = SystemClock.uptimeMillis()
-                speakInSandFlyVoice(readout, flags, sound = false)
+                speakInKarsaVoice(readout, flags, sound = false)
               }
             },
         )
       }
       return
     }
-    speakInSandFlyVoice(readout, flags, sound = settings.soundBefore)
+    speakInKarsaVoice(readout, flags, sound = settings.soundBefore)
   }
 
   /**
-   * Hands [readout], queued, to SandFly's speech with [flags], after a chime if [sound]. While
-   * speech is silenced, such as during a call, it ends unread: SandFly's speech would drop it
+   * Hands [readout], queued, to Karsa's speech with [flags], after a chime if [sound]. While
+   * speech is silenced, such as during a call, it ends unread: Karsa's speech would drop it
    * without saying it ended, and it would hold back the notifications for other voices.
    */
-  private fun speakInSandFlyVoice(readout: Readout, flags: Int, sound: Boolean) {
+  private fun speakInKarsaVoice(readout: Readout, flags: Int, sound: Boolean) {
     val feedback = feedback ?: return
     val settings = readout.settings
     if (isSilenced(settings.media != MediaBehavior.SKIP, settings.duringCalls)) {
@@ -1082,9 +1082,9 @@ object NotificationReader {
     if (readout.translationChecked) options.setSpeechParams(AutomaticTranslation.untranslated())
     val speech = Feedback.speech(readout.text, options)
     if (sound) speech.sound(R.raw.chime_down)
-    // Nothing is said while SandFly is paused.
+    // Nothing is said while Karsa is paused.
     if (!feedback.returnFeedback(EVENT_ID_UNTRACKED, speech)) {
-      LogUtils.d(TAG, "Not reading a notification of %s: SandFly's speech didn't take it", readout.info.packageName)
+      LogUtils.d(TAG, "Not reading a notification of %s: Karsa's speech didn't take it", readout.info.packageName)
       readout.silenced = true
       onDone(readout, SpeechController.STATUS_INTERRUPTED)
     }
@@ -1094,7 +1094,7 @@ object NotificationReader {
     // A start reported after the end would leave it read forever, holding back other voices.
     if (readout.done) return
     if (readout.cancelled) {
-      // Dismissed after it was handed to speech. SandFly's speech is starting it, so it's stopped
+      // Dismissed after it was handed to speech. Karsa's speech is starting it, so it's stopped
       // once that is done.
       if (readout.voiceKey.isEmpty()) handler.post { stopOne(readout) } else stopOne(readout)
       return
@@ -1104,7 +1104,7 @@ object NotificationReader {
     reading = readout
     readout.started = true
     watchSpeech()
-    record(readout, if (readout.fellBack) Outcome.READ_IN_SANDFLY_VOICE else Outcome.READ)
+    record(readout, if (readout.fellBack) Outcome.READ_IN_KARSA_VOICE else Outcome.READ)
     decider.markSpoken(readout.info.packageName, readout.decision, System.currentTimeMillis())
     val settings = readout.settings
     sensors?.start(settings)
@@ -1117,7 +1117,7 @@ object NotificationReader {
 
   private fun onDone(readout: Readout, status: Int) {
     if (!readout.done && !readout.started) {
-      // Speech that ends as spoken without having started was silenced by SandFly's speech.
+      // Speech that ends as spoken without having started was silenced by Karsa's speech.
       val silenced = readout.silenced || status == SpeechController.STATUS_SPOKEN
       record(readout, if (silenced) Outcome.SILENCED else Outcome.CANCELLED)
     }
@@ -1150,19 +1150,19 @@ object NotificationReader {
   /**
    * Ends the notifications that speech lost, as nothing else would end them and they would hold
    * back the notifications for other voices for good, which would show as waiting to be read:
-   * one SandFly's speech stopped saying without reporting it, and ones that didn't start while no
-   * other was read, such as text that SandFly's speech dropped. A voice profile's engine that
+   * one Karsa's speech stopped saying without reporting it, and ones that didn't start while no
+   * other was read, such as text that Karsa's speech dropped. A voice profile's engine that
    * stops saying a notification ends it itself.
    */
   private fun checkSpeech() {
     val now = SystemClock.uptimeMillis()
     reading?.takeIf { it.voiceKey.isEmpty() }?.let { readout ->
-      if (isSandFlySpeaking()) {
+      if (isKarsaSpeaking()) {
         readout.quietSince = 0L
       } else if (readout.quietSince == 0L) {
         readout.quietSince = now
       } else if (now - readout.quietSince >= SPEECH_QUIET_MS) {
-        LogUtils.e(TAG, "SandFly's speech stopped reading a notification of %s without ending it", readout.info.packageName)
+        LogUtils.e(TAG, "Karsa's speech stopped reading a notification of %s without ending it", readout.info.packageName)
         onDone(readout, SpeechController.STATUS_INTERRUPTED)
       }
     }
@@ -1178,7 +1178,7 @@ object NotificationReader {
   }
 
   /**
-   * Says [text] in the notification voice, or SandFly's when there is none: summaries and time
+   * Says [text] in the notification voice, or Karsa's when there is none: summaries and time
    * announcements.
    */
   private fun announce(
@@ -1193,8 +1193,8 @@ object NotificationReader {
     val duringCalls = settings.duringCalls
     val voice = voiceFor(profile ?: settings.voiceProfile)
     if (voice != null && !isSilenced(overMedia, duringCalls)) {
-      whenSandFlyIsQuiet(SystemClock.uptimeMillis()) {
-        if (isSilenced(overMedia, duringCalls)) return@whenSandFlyIsQuiet
+      whenKarsaIsQuiet(SystemClock.uptimeMillis()) {
+        if (isSilenced(overMedia, duringCalls)) return@whenKarsaIsQuiet
         voice.speak(text, interrupt, null, null)
       }
       return
@@ -1216,7 +1216,7 @@ object NotificationReader {
     feedback.returnFeedback(EVENT_ID_UNTRACKED, Feedback.speech(text, options))
   }
 
-  /** The voice profile the time is said with, empty for SandFly's own voice. */
+  /** The voice profile the time is said with, empty for Karsa's own voice. */
   private fun clockVoice(settings: NotificationSettings): String =
     if (settings.clockVoiceProfile == NotificationSettings.CLOCK_VOICE_NOTIFICATIONS) {
       settings.voiceProfile
@@ -1224,7 +1224,7 @@ object NotificationReader {
       settings.clockVoiceProfile
     }
 
-  /** The voice profile the battery level is said with, empty for SandFly's own voice. */
+  /** The voice profile the battery level is said with, empty for Karsa's own voice. */
   private fun batteryVoice(context: Context, settings: NotificationSettings): String {
     val value =
       SharedPreferencesUtils.getSharedPreferences(context)
@@ -1234,7 +1234,7 @@ object NotificationReader {
   }
 
   /**
-   * The voice of the voice profile [id], or null for SandFly's: when [id] is empty or the profile is
+   * The voice of the voice profile [id], or null for Karsa's: when [id] is empty or the profile is
    * gone.
    */
   private fun voiceFor(id: String): NotificationVoice? {
@@ -1279,27 +1279,27 @@ object NotificationReader {
   /**
    * Whether speech other than of focus the user moved is left out now, by Speak only focus moved
    * by the user in the app in front or while an assistant or call plays audio, so a notification
-   * in another voice doesn't talk over SandFly's speech.
+   * in another voice doesn't talk over Karsa's speech.
    */
   private fun limitsSpeech(): Boolean =
     AppSpeechFilter.mutes(AppSpeechFilter.Source.APP_SPEECH, stateReader?.foregroundApp)
 
   /**
-   * Runs [then] once SandFly isn't speaking, so another voice doesn't talk over it, or after
+   * Runs [then] once Karsa isn't speaking, so another voice doesn't talk over it, or after
    * [maxWait] at most.
    */
-  private fun whenSandFlyIsQuiet(
+  private fun whenKarsaIsQuiet(
     since: Long,
     token: Any = QUIET_TOKEN,
     maxWait: Long = QUIET_WAIT_MS,
     then: () -> Unit,
   ) {
-    if (!isSandFlySpeaking() || SystemClock.uptimeMillis() - since >= maxWait) {
+    if (!isKarsaSpeaking() || SystemClock.uptimeMillis() - since >= maxWait) {
       then()
       return
     }
     handler.postAtTime(
-      { whenSandFlyIsQuiet(since, token, maxWait, then) },
+      { whenKarsaIsQuiet(since, token, maxWait, then) },
       token,
       SystemClock.uptimeMillis() + QUIET_CHECK_MS,
     )

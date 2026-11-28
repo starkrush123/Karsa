@@ -53,7 +53,7 @@ internal class ScreenOffVolumeKeyCapture(
   private val death = IBinder.DeathRecipient { stop(byClient = true) }
   private val worker = Thread({ capture() }, TAG)
   @Volatile private var stopped = false
-  /** Whether SandFly asked to stop or died, so that it isn't told the keys went back. */
+  /** Whether Karsa asked to stop or died, so that it isn't told the keys went back. */
   @Volatile private var stoppedByClient = false
   /** Keeps the CPU awake while presses are counted, which a display that is off doesn't. */
   private var wakeLock: PowerManager.WakeLock? =
@@ -98,7 +98,7 @@ internal class ScreenOffVolumeKeyCapture(
 
   private fun capture() {
     val devices = mutableListOf<ParcelFileDescriptor>()
-    // What went wrong, for SandFly; null when the display turned on.
+    // What went wrong, for Karsa; null when the display turned on.
     var reason: String? = null
     val displayThread = HandlerThread(TAG).apply { start() }
     val displayListener =
@@ -182,7 +182,7 @@ internal class ScreenOffVolumeKeyCapture(
         try {
           listener.stopped(reason)
         } catch (_: RemoteException) {
-          // SandFly stopped.
+          // Karsa stopped.
         }
       }
     }
@@ -375,10 +375,10 @@ internal class ScreenOffVolumeKeyCapture(
 
   companion object {
     private const val TAG = "ScreenOffVolumeKeys"
-    private const val OUTPUT_NAME = "SandFly Volume Keys"
+    private const val OUTPUT_NAME = "Karsa Volume Keys"
     private const val OUTPUT_START_TIMEOUT_MS = 750L
-    private const val WAKE_LOCK_TAG = "SandFly:ScreenOffVolumeKeys"
-    /** How long the CPU stays awake after a key edge or a command, for SandFly to respond. */
+    private const val WAKE_LOCK_TAG = "Karsa:ScreenOffVolumeKeys"
+    /** How long the CPU stays awake after a key edge or a command, for Karsa to respond. */
     private const val AWAKE_AFTER_EDGE_MS = 1000L
     /** Release in case the capture thread stops responding; renewed while presses continue. */
     private const val WAKE_LOCK_LIMIT_MS = 10_000L
@@ -391,7 +391,7 @@ internal class ScreenOffVolumeKeyCapture(
 
 private object VolumeKeyDevice {
   init {
-    System.loadLibrary("sandfly_volume_keys")
+    System.loadLibrary("karsa_volume_keys")
   }
 
   external fun supportedKeys(fd: Int): Int

@@ -20,13 +20,13 @@ import androidx.core.content.edit
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 
 /**
- * The apps that get the keys pressed without the SandFly key, such as the arrow keys, instead of
- * SandFly, for apps that use them themselves.
+ * The apps that get the keys pressed without the Karsa key, such as the arrow keys, instead of
+ * Karsa, for apps that use them themselves.
  */
 object PassKeysApps {
   private const val PREF_APPS = "pref_pass_keys_apps"
 
-  /** Whether [app] gets the keys pressed without the SandFly key. */
+  /** Whether [app] gets the keys pressed without the Karsa key. */
   @JvmStatic
   fun isOn(context: Context, app: String?): Boolean =
     app != null &&

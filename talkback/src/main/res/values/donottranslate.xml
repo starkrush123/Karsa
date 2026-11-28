@@ -26,7 +26,7 @@
     <string name="pref_dev_builds_key" translatable="false">pref_dev_builds</string>
     <string name="pref_problem_report_key" translatable="false">pref_problem_report</string>
     <string name="pref_privacy_policy_key" translatable="false">pref_privacy_policy</string>
-    <string name="privacy_policy_url" translatable="false">https://sandfly.dev/privacy</string>
+    <string name="privacy_policy_url" translatable="false">https://github.com/starkrush123/Karsa</string>
     <string name="pref_version_history_key" translatable="false">pref_version_history</string>
     <string name="version_history_url" translatable="false">https://github.com/starkrush123/Karsa/releases</string>
     <string name="pref_export_settings_key" translatable="false">pref_export_settings</string>
@@ -105,7 +105,7 @@
     <string name="pref_overview_newest_last_key">pref_overview_newest_last</string>
     <string name="pref_overview_columns_key">pref_overview_columns</string>
     <string name="pref_overview_columns_default">1</string>
-    <!-- Column counts for SandFly's overview: the entries are the numbers themselves. -->
+    <!-- Column counts for Karsa's overview: the entries are the numbers themselves. -->
     <string-array name="pref_overview_columns_values" translatable="false">
         <item>1</item>
         <item>2</item>
@@ -173,7 +173,7 @@
     <string name="pref_echo_braille_keyboard_key" translatable="false">pref_echo_braille_keyboard</string>
     <string name="pref_echo_braille_display_key" translatable="false">pref_echo_braille_display</string>
     <string name="pref_echo_handwriting_keyboard_key" translatable="false">pref_echo_handwriting_keyboard</string>
-    <!-- Reading controls and SandFly menu items for each keyboard echo setting, off by default. -->
+    <!-- Reading controls and Karsa menu items for each keyboard echo setting, off by default. -->
     <string name="pref_selector_keyboard_echo_on_screen_key" translatable="false">pref_selector_keyboard_echo_on_screen_key</string>
     <string name="pref_selector_keyboard_echo_physical_key" translatable="false">pref_selector_keyboard_echo_physical_key</string>
     <string name="pref_selector_keyboard_echo_braille_keyboard_key" translatable="false">pref_selector_keyboard_echo_braille_keyboard_key</string>
@@ -205,8 +205,8 @@
     <string name="pref_time_seconds_screen_on_key">pref_time_seconds_screen_on_key</string>
     <string name="pref_speak_element_ids_key">pref_element_ids_key</string>
     <string name="pref_speak_notifications_key">pref_speak_notifications</string>
-    <string name="pref_sandfly_wallpaper_key" translatable="false">pref_sandfly_wallpaper</string>
-    <string name="pref_sandfly_wallpaper_image_key" translatable="false">pref_sandfly_wallpaper_image</string>
+    <string name="pref_karsa_wallpaper_key" translatable="false">pref_karsa_wallpaper</string>
+    <string name="pref_karsa_wallpaper_image_key" translatable="false">pref_karsa_wallpaper_image</string>
     <string name="pref_diagnosis_mode_key">pref_diagnosis_mode</string>
     <string name="pref_tts_overlay_key">pref_tts_overlay</string>
     <string name="pref_multiple_gesture_set_key">pref_multiple_gesture_set_key</string>
@@ -231,24 +231,24 @@
     <string name="pref_typing_swipes_through_keys_key" translatable="false">pref_typing_swipes_through_keys</string>
     <string name="pref_keypad_letter_keys_key" translatable="false">pref_keypad_letter_keys</string>
     <string name="pref_enter_sends_messages_key" translatable="false">pref_enter_sends_messages</string>
-    <string name="pref_sandfly_keyboard_key" translatable="false">pref_sandfly_keyboard</string>
-    <string name="pref_sandfly_keyboard_held_keys_key" translatable="false">pref_sandfly_keyboard_held_keys</string>
-    <string name="pref_sandfly_keyboard_held_keys_default" translatable="false">alt</string>
-    <string name="pref_sandfly_keyboard_double_press_key" translatable="false">pref_sandfly_keyboard_double_press_screen</string>
-    <string name="pref_sandfly_keyboard_double_space_period_key" translatable="false">pref_sandfly_keyboard_double_space_period</string>
-    <bool name="pref_sandfly_keyboard_double_space_period_default">false</bool>
+    <string name="pref_karsa_keyboard_key" translatable="false">pref_karsa_keyboard</string>
+    <string name="pref_karsa_keyboard_held_keys_key" translatable="false">pref_karsa_keyboard_held_keys</string>
+    <string name="pref_karsa_keyboard_held_keys_default" translatable="false">alt</string>
+    <string name="pref_karsa_keyboard_double_press_key" translatable="false">pref_karsa_keyboard_double_press_screen</string>
+    <string name="pref_karsa_keyboard_double_space_period_key" translatable="false">pref_karsa_keyboard_double_space_period</string>
+    <bool name="pref_karsa_keyboard_double_space_period_default">false</bool>
     <string name="pref_speak_password_characters_key" translatable="false">pref_speak_password_characters</string>
     <bool name="pref_speak_password_characters_default">false</bool>
-    <string name="pref_sandfly_keyboard_autocorrect_key" translatable="false">pref_sandfly_keyboard_autocorrect</string>
-    <bool name="pref_sandfly_keyboard_autocorrect_default">false</bool>
-    <string name="pref_sandfly_keyboard_suggestions_key" translatable="false">pref_sandfly_keyboard_suggestions</string>
-    <bool name="pref_sandfly_keyboard_suggestions_default">false</bool>
-    <string name="pref_sandfly_keyboard_word_language_key" translatable="false">pref_sandfly_keyboard_word_language</string>
-    <string name="pref_sandfly_keyboard_word_language_default" translatable="false">system</string>
-    <string name="pref_sandfly_keyboard_suggestion_pause_key" translatable="false">pref_sandfly_keyboard_suggestion_pause</string>
-    <string name="pref_sandfly_keyboard_suggestion_pause_default" translatable="false">1000</string>
+    <string name="pref_karsa_keyboard_autocorrect_key" translatable="false">pref_karsa_keyboard_autocorrect</string>
+    <bool name="pref_karsa_keyboard_autocorrect_default">false</bool>
+    <string name="pref_karsa_keyboard_suggestions_key" translatable="false">pref_karsa_keyboard_suggestions</string>
+    <bool name="pref_karsa_keyboard_suggestions_default">false</bool>
+    <string name="pref_karsa_keyboard_word_language_key" translatable="false">pref_karsa_keyboard_word_language</string>
+    <string name="pref_karsa_keyboard_word_language_default" translatable="false">system</string>
+    <string name="pref_karsa_keyboard_suggestion_pause_key" translatable="false">pref_karsa_keyboard_suggestion_pause</string>
+    <string name="pref_karsa_keyboard_suggestion_pause_default" translatable="false">1000</string>
     <!-- "immediately" must match WordInput.SPEAK_IMMEDIATELY; the others are milliseconds. -->
-    <string-array name="pref_sandfly_keyboard_suggestion_pause_values" translatable="false">
+    <string-array name="pref_karsa_keyboard_suggestion_pause_values" translatable="false">
         <item>0</item>
         <item>immediately</item>
         <item>250</item>
@@ -259,9 +259,9 @@
         <item>2000</item>
         <item>3000</item>
     </string-array>
-    <string-array name="pref_sandfly_keyboard_suggestion_pause_entries" translatable="false">
-        <item>@string/value_sandfly_keyboard_suggestion_pause_off</item>
-        <item>@string/value_sandfly_keyboard_suggestion_pause_immediately</item>
+    <string-array name="pref_karsa_keyboard_suggestion_pause_entries" translatable="false">
+        <item>@string/value_karsa_keyboard_suggestion_pause_off</item>
+        <item>@string/value_karsa_keyboard_suggestion_pause_immediately</item>
         <item>@string/value_touch_explore_time_out_250ms</item>
         <item>@string/value_handwriting_wait_500</item>
         <item>@string/value_multi_tap_timeout_750ms</item>
@@ -270,11 +270,11 @@
         <item>@string/value_typing_long_press_2000ms</item>
         <item>@string/value_hold_to_cancel_3000</item>
     </string-array>
-    <string name="pref_sandfly_keyboard_enter_types_suggestion_key" translatable="false">pref_sandfly_keyboard_enter_types_suggestion</string>
-    <bool name="pref_sandfly_keyboard_enter_types_suggestion_default">false</bool>
-    <string name="pref_sandfly_keyboard_delete_learned_words_key" translatable="false">pref_sandfly_keyboard_delete_learned_words</string>
+    <string name="pref_karsa_keyboard_enter_types_suggestion_key" translatable="false">pref_karsa_keyboard_enter_types_suggestion</string>
+    <bool name="pref_karsa_keyboard_enter_types_suggestion_default">false</bool>
+    <string name="pref_karsa_keyboard_delete_learned_words_key" translatable="false">pref_karsa_keyboard_delete_learned_words</string>
     <!-- Must match WordLanguage's codes; "system" is the system language. -->
-    <string-array name="pref_sandfly_keyboard_word_language_values" translatable="false">
+    <string-array name="pref_karsa_keyboard_word_language_values" translatable="false">
         <item>system</item>
         <item>en_us</item>
         <item>en_gb</item>
@@ -302,7 +302,7 @@
     <string name="word_language_ru" translatable="false">Русский</string>
     <string name="word_language_uk" translatable="false">Українська</string>
     <string name="word_language_ar" translatable="false">العربية</string>
-    <string-array name="pref_sandfly_keyboard_word_language_entries" translatable="false">
+    <string-array name="pref_karsa_keyboard_word_language_entries" translatable="false">
         <item>@string/value_word_language_system</item>
         <item>@string/word_language_en_us</item>
         <item>@string/word_language_en_gb</item>
@@ -317,7 +317,7 @@
         <item>@string/word_language_uk</item>
         <item>@string/word_language_ar</item>
     </string-array>
-    <string-array name="pref_sandfly_keyboard_held_keys_values" translatable="false">
+    <string-array name="pref_karsa_keyboard_held_keys_values" translatable="false">
         <item>alt</item>
         <item>capital</item>
         <item>repeat</item>
@@ -325,6 +325,7 @@
     <string name="pref_multi_tap_timeout_key" translatable="false">pref_multi_tap_timeout</string>
     <string name="pref_swipe_hold_time_key" translatable="false">pref_swipe_hold_time</string>
     <string name="pref_swipe_start_time_key" translatable="false">pref_swipe_start_time</string>
+    <string name="pref_swipe_distance_key" translatable="false">pref_swipe_distance</string>
     <string name="pref_swipes_before_lift_key" translatable="false">pref_swipes_before_lift</string>
     <string name="pref_two_stroke_swipe_time_key" translatable="false">pref_two_stroke_swipe_time</string>
     <string name="pref_typing_focus_time_out_key" translatable="false">pref_typing_focus_time_out_key</string>
@@ -1326,7 +1327,7 @@
   <!-- Keyboard preferences -->
   <string name="pref_select_keymap_key">pref_select_keymap</string>
 
-  <!-- The SandFly keymap keeps the value of the enhanced keymap it was. -->
+  <!-- The Karsa keymap keeps the value of the enhanced keymap it was. -->
   <string name="new_keymap_entry_value">new_keymap</string>
   <string name="voiceover_keymap_entry_value">voiceover_keymap</string>
   <string name="nvda_keymap_entry_value">nvda_keymap</string>
@@ -2018,14 +2019,14 @@
       <item>@string/pref_shortcut_shake_key</item>
     </string-array>
 
-    <!-- Gestures > Gesture layout: the values match GestureLayout.SANDFLY, VOICEOVER and BLACKBERRY. -->
+    <!-- Gestures > Gesture layout: the values match GestureLayout.KARSA, VOICEOVER and BLACKBERRY. -->
     <string-array name="pref_gesture_layout_entries" translatable="false">
-      <item>@string/gesture_layout_sandfly</item>
+      <item>@string/gesture_layout_karsa</item>
       <item>@string/gesture_layout_voiceover</item>
       <item>@string/gesture_layout_blackberry</item>
     </string-array>
     <string-array name="pref_gesture_layout_values" translatable="false">
-      <item>sandfly</item>
+      <item>karsa</item>
       <item>voiceover</item>
       <item>blackberry</item>
     </string-array>
@@ -2353,6 +2354,22 @@
     </string-array>
 
     <string name="pref_swipe_start_time_default" translatable="false">150</string>
+
+    <string-array name="pref_swipe_distance_entries">
+      <item>@string/value_swipe_distance_very_short</item>
+      <item>@string/value_swipe_distance_short_default</item>
+      <item>@string/value_swipe_distance_standard</item>
+      <item>@string/value_swipe_distance_long</item>
+    </string-array>
+
+    <string-array name="pref_swipe_distance_values">
+      <item>0.5</item>
+      <item>0.7</item>
+      <item>1.0</item>
+      <item>1.3</item>
+    </string-array>
+
+    <string name="pref_swipe_distance_default" translatable="false">0.7</string>
 
   <!-- Time between two-stroke swipes entries: how long after the first swipe the second may start. -->
     <string-array name="pref_two_stroke_swipe_time_entries">
@@ -4242,13 +4259,13 @@
     <string name="pref_update_welcome_16_0_shown_key" translatable="false">pref_update_welcome_16_0_shown_key</string>
     <string name="pref_update_welcome_16_1_shown_key" translatable="false">pref_update_welcome_16_1_shown_key</string>
     <string name="pref_update_welcome_16_2_shown_key" translatable="false">pref_update_welcome_16_2_shown_key</string>
-    <string name="pref_update_welcome_sandfly_0_2_0_shown_key" translatable="false">pref_update_welcome_sandfly_0_2_0_shown_key</string>
-    <string name="pref_update_welcome_sandfly_0_3_0_shown_key" translatable="false">pref_update_welcome_sandfly_0_3_0_shown_key</string>
-    <string name="pref_update_welcome_sandfly_0_4_0_shown_key" translatable="false">pref_update_welcome_sandfly_0_4_0_shown_key</string>
-    <string name="pref_update_welcome_sandfly_0_5_0_shown_key" translatable="false">pref_update_welcome_sandfly_0_5_0_shown_key</string>
-    <string name="pref_update_welcome_sandfly_0_6_0_shown_key" translatable="false">pref_update_welcome_sandfly_0_6_0_shown_key</string>
-    <string name="pref_update_welcome_sandfly_0_7_0_shown_key" translatable="false">pref_update_welcome_sandfly_0_7_0_shown_key</string>
-    <string name="pref_update_welcome_sandfly_0_8_0_shown_key" translatable="false">pref_update_welcome_sandfly_0_8_0_shown_key</string>
+    <string name="pref_update_welcome_karsa_0_2_0_shown_key" translatable="false">pref_update_welcome_karsa_0_2_0_shown_key</string>
+    <string name="pref_update_welcome_karsa_0_3_0_shown_key" translatable="false">pref_update_welcome_karsa_0_3_0_shown_key</string>
+    <string name="pref_update_welcome_karsa_0_4_0_shown_key" translatable="false">pref_update_welcome_karsa_0_4_0_shown_key</string>
+    <string name="pref_update_welcome_karsa_0_5_0_shown_key" translatable="false">pref_update_welcome_karsa_0_5_0_shown_key</string>
+    <string name="pref_update_welcome_karsa_0_6_0_shown_key" translatable="false">pref_update_welcome_karsa_0_6_0_shown_key</string>
+    <string name="pref_update_welcome_karsa_0_7_0_shown_key" translatable="false">pref_update_welcome_karsa_0_7_0_shown_key</string>
+    <string name="pref_update_welcome_karsa_0_8_0_shown_key" translatable="false">pref_update_welcome_karsa_0_8_0_shown_key</string>
     <string-array name="pref_dictation_auto_stop_values" translatable="false">
         <item>0</item>
         <item>1000</item>
@@ -4300,16 +4317,16 @@
     <bool name="pref_has_performed_restore_default">false</bool>
 
 
-  <!-- Pause SandFly. -->
+  <!-- Pause Karsa. -->
   <string name="keycombo_shortcut_global_pause_backtalk">keycombo_shortcut_global_pause_backtalk</string>
   <string name="shortcut_value_pause_backtalk" translatable="false">PAUSE_BACKTALK</string>
   <string name="pref_show_pause_confirmation_dialog">pref_show_pause_confirmation_dialog</string>
   <string name="pref_show_context_menu_pause_backtalk_setting_key" translatable="false">pref_pause_backtalk_menu_setting_key</string>
   <bool name="pref_show_context_menu_pause_backtalk_default">true</bool>
-  <string name="shortcut_value_turn_off_sandfly" translatable="false">TURN_OFF_SANDFLY</string>
+  <string name="shortcut_value_turn_off_karsa" translatable="false">TURN_OFF_KARSA</string>
   <string name="pref_show_context_menu_turn_off_setting_key" translatable="false">pref_turn_off_menu_setting_key</string>
   <bool name="pref_show_context_menu_turn_off_default">true</bool>
-  <item type="id" name="turn_off_sandfly" />
+  <item type="id" name="turn_off_karsa" />
   <string name="pref_resume_backtalk_key" translatable="false">pref_resume_talkback</string>
   <string name="resume_screen_keyguard" translatable="false">KEYGUARD</string>
   <string name="resume_screen_on" translatable="false">SCREEN_ON</string>

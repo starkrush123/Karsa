@@ -67,7 +67,7 @@ class ScriptActionRecorderTest {
     assertEquals("Add to queue", steps[1].getJSONObject("click").getString("text"))
     assertEquals("screen", steps[1].getString("where"))
 
-    // The steps make an action SandFly takes.
+    // The steps make an action Karsa takes.
     val rule =
       ManifestParser(strict = true).rule(
         JSONObject()

@@ -1,75 +1,75 @@
-## Menjeda dan menonaktifkan SandFly {#pause}
+## Menjeda dan menonaktifkan Karsa {#pause}
 
-Anda dapat menghentikan SandFly sementara dengan tiga cara:
+Anda dapat menghentikan Karsa sementara dengan tiga cara:
 
-- Menghentikan ucapan saja. SandFly tetap menangani gerakan. Lihat [](#pause-speech).
-- Menjeda SandFly. Perangkat bekerja seolah tidak ada pembaca layar yang aktif, dan SandFly dapat dilanjutkan seketika. Lihat [](#pause-pause).
-- Menonaktifkan SandFly. Lihat [](#pause-turn-off).
+- Menghentikan ucapan saja. Karsa tetap menangani gerakan. Lihat [](#pause-speech).
+- Menjeda Karsa. Perangkat bekerja seolah tidak ada pembaca layar yang aktif, dan Karsa dapat dilanjutkan seketika. Lihat [](#pause-pause).
+- Menonaktifkan Karsa. Lihat [](#pause-turn-off).
 
 Setelan untuk menjeda dan menonaktifkan ada di **Jeda dan nonaktifkan**.
 
-### Menghentikan ucapan tanpa menjeda SandFly {#pause-speech}
+### Menghentikan ucapan tanpa menjeda Karsa {#pause-speech}
 
 - **Jeda atau lanjutkan ucapan**, secara default ketuk satu kali dengan dua jari, menghentikan ucapan dan melanjutkannya dari tempat berhenti.
-- **Aktifkan atau nonaktifkan ucapan**, secara default ketuk dua kali dengan tiga jari, mematikan ucapan sampai Anda menggunakan perintah itu lagi. SandFly tetap memutar suara dan getaran serta menangani gerakan.
+- **Aktifkan atau nonaktifkan ucapan**, secara default ketuk dua kali dengan tiga jari, mematikan ucapan sampai Anda menggunakan perintah itu lagi. Karsa tetap memutar suara dan getaran serta menangani gerakan.
 
 Lihat [](#speech).
 
-### Menjeda SandFly {#pause-pause}
+### Menjeda Karsa {#pause-pause}
 
-Saat SandFly dijeda, SandFly tidak berbicara, memutar suara, atau bergetar, dan tidak menangani gerakan atau eksplorasi sentuhan. Sentuhan diteruskan ke aplikasi seolah tidak ada pembaca layar yang aktif. SandFly tetap menyala, sehingga dapat dilanjutkan seketika.
+Saat Karsa dijeda, Karsa tidak berbicara, memutar suara, atau bergetar, dan tidak menangani gerakan atau eksplorasi sentuhan. Sentuhan diteruskan ke aplikasi seolah tidak ada pembaca layar yang aktif. Karsa tetap menyala, sehingga dapat dilanjutkan seketika.
 
-Untuk menjeda SandFly, lakukan salah satu langkah berikut:
+Untuk menjeda Karsa, lakukan salah satu langkah berikut:
 
-- Pilih **Jeda SandFly** di menu SandFly. Opsi ini ada di menu secara default.
-- Tetapkan gerakan ke perintah **Jeda SandFly**, atau kombinasi tombol ke pintasan keyboard **Jeda atau lanjutkan SandFly**, lalu gunakan. Lihat [](#commands) dan [](#keyboards).
+- Pilih **Jeda Karsa** di menu Karsa. Opsi ini ada di menu secara default.
+- Tetapkan gerakan ke perintah **Jeda Karsa**, atau kombinasi tombol ke pintasan keyboard **Jeda atau lanjutkan Karsa**, lalu gunakan. Lihat [](#commands) dan [](#keyboards).
 
-Dialog **Jeda SandFly?** terbuka dan menjelaskan cara melanjutkan SandFly. Pilih **Jeda**. Untuk menjeda tanpa dialog di lain waktu, hapus centang **Selalu tampilkan peringatan ini** sebelum memilih **Jeda**.
+Dialog **Jeda Karsa?** terbuka dan menjelaskan cara melanjutkan Karsa. Pilih **Jeda**. Untuk menjeda tanpa dialog di lain waktu, hapus centang **Selalu tampilkan peringatan ini** sebelum memilih **Jeda**.
 
-SandFly akan mengucapkan "SandFly dijeda", menghilangkan sorotan fokus dari layar, dan menampilkan notifikasi **SandFly dijeda**. Pengenalan langsung juga berhenti.
+Karsa akan mengucapkan "Karsa dijeda", menghilangkan sorotan fokus dari layar, dan menampilkan notifikasi **Karsa dijeda**. Pengenalan langsung juga berhenti.
 
-Saat SandFly dijeda:
+Saat Karsa dijeda:
 
 - Tombol volume mengubah volume.
 - Tombol keyboard fisik diteruskan ke aplikasi.
-- Jika SandFly dimulai ulang, misalnya setelah perangkat dimulai ulang, SandFly akan aktif dalam keadaan tidak dijeda.
+- Jika Karsa dimulai ulang, misalnya setelah perangkat dimulai ulang, Karsa akan aktif dalam keadaan tidak dijeda.
 
-Fitur menjeda SandFly tidak tersedia di jam tangan dan TV.
+Fitur menjeda Karsa tidak tersedia di jam tangan dan TV.
 
-### Melanjutkan SandFly {#pause-resume}
+### Melanjutkan Karsa {#pause-resume}
 
-Untuk melanjutkan SandFly, lakukan salah satu langkah berikut:
+Untuk melanjutkan Karsa, lakukan salah satu langkah berikut:
 
-- Ketuk notifikasi **SandFly dijeda**. Notifikasi ini berada di bagian senyap pada panel notifikasi.
+- Ketuk notifikasi **Karsa dijeda**. Notifikasi ini berada di bagian senyap pada panel notifikasi.
 - Tekan tombol volume turun tiga kali dengan cepat.
-- Tekan pintasan keyboard **Jeda atau lanjutkan SandFly**, jika sudah ditetapkan.
-- Kunci lalu bangunkan ponsel, atau matikan lalu nyalakan layar, bergantung pada setelan **Lanjutkan SandFly**.
+- Tekan pintasan keyboard **Jeda atau lanjutkan Karsa**, jika sudah ditetapkan.
+- Kunci lalu bangunkan ponsel, atau matikan lalu nyalakan layar, bergantung pada setelan **Lanjutkan Karsa**.
 
-SandFly akan mengucapkan "SandFly dilanjutkan".
+Karsa akan mengucapkan "Karsa dilanjutkan".
 
-**Jeda dan nonaktifkan** > **Lanjutkan SandFly** menentukan kapan SandFly juga dilanjutkan secara otomatis:
+**Jeda dan nonaktifkan** > **Lanjutkan Karsa** menentukan kapan Karsa juga dilanjutkan secara otomatis:
 
-- **Saat layar kunci ditampilkan**: SandFly dilanjutkan saat layar menyala dan layar kunci ditampilkan. Ini adalah setelan default.
-- **Saat layar menyala**: SandFly dilanjutkan setiap kali layar menyala, meskipun tanpa layar kunci.
-- **Hanya dari notifikasi atau pintasan**: SandFly hanya dilanjutkan dari notifikasi, menekan tombol volume turun tiga kali, atau pintasan keyboard.
+- **Saat layar kunci ditampilkan**: Karsa dilanjutkan saat layar menyala dan layar kunci ditampilkan. Ini adalah setelan default.
+- **Saat layar menyala**: Karsa dilanjutkan setiap kali layar menyala, meskipun tanpa layar kunci.
+- **Hanya dari notifikasi atau pintasan**: Karsa hanya dilanjutkan dari notifikasi, menekan tombol volume turun tiga kali, atau pintasan keyboard.
 
-Dialog **Jeda SandFly?** menyebutkan cara melanjutkan yang diizinkan oleh setelan ini. **Lanjutkan SandFly** tidak ditampilkan di jam tangan dan TV.
+Dialog **Jeda Karsa?** menyebutkan cara melanjutkan yang diizinkan oleh setelan ini. **Lanjutkan Karsa** tidak ditampilkan di jam tangan dan TV.
 
-### Menonaktifkan SandFly {#pause-turn-off}
+### Menonaktifkan Karsa {#pause-turn-off}
 
-Untuk menonaktifkan SandFly dari dalam SandFly:
+Untuk menonaktifkan Karsa dari dalam Karsa:
 
-1. Pilih **Nonaktifkan SandFly** di menu SandFly, atau gunakan perintah **Nonaktifkan SandFly** dengan gerakan. Item menu ini tersedia secara default.
-2. Di dialog **Nonaktifkan SandFly?**, pilih **Nonaktifkan**. **Biarkan aktif** akan menutup dialog.
+1. Pilih **Nonaktifkan Karsa** di menu Karsa, atau gunakan perintah **Nonaktifkan Karsa** dengan gerakan. Item menu ini tersedia secara default.
+2. Di dialog **Nonaktifkan Karsa?**, pilih **Nonaktifkan**. **Biarkan aktif** akan menutup dialog.
 
-Anda juga dapat menonaktifkan SandFly dengan pintasan aksesibilitas, ubin Setelan Cepat, atau sakelar di setelan aksesibilitas Android. Lihat [](#getting-started-shortcut).
+Anda juga dapat menonaktifkan Karsa dengan pintasan aksesibilitas, ubin Setelan Cepat, atau sakelar di setelan aksesibilitas Android. Lihat [](#getting-started-shortcut).
 
-Saat SandFly dinonaktifkan dengan salah satu cara tersebut, SandFly mengembalikan penanganan sentuhan ke Android, sehingga pembaca layar berikutnya yang Anda aktifkan dapat menerima sentuhan dan gerakan. Setelah SandFly nonaktif, prosesnya berhenti dalam beberapa detik, kecuali jika layar SandFly sedang terbuka, keyboard SandFly sedang digunakan, atau unduhan pembaruan maupun pengiriman laporan masukan sedang berlangsung.
+Saat Karsa dinonaktifkan dengan salah satu cara tersebut, Karsa mengembalikan penanganan sentuhan ke Android, sehingga pembaca layar berikutnya yang Anda aktifkan dapat menerima sentuhan dan gerakan. Setelah Karsa nonaktif, prosesnya berhenti dalam beberapa detik, kecuali jika layar Karsa sedang terbuka, keyboard Karsa sedang digunakan, atau unduhan pembaruan maupun pengiriman laporan masukan sedang berlangsung.
 
-Di jam tangan, item menu SandFly bernama **Nonaktifkan**.
+Di jam tangan, item menu Karsa bernama **Nonaktifkan**.
 
-### Petunjuk untuk menonaktifkan SandFly {#pause-exit-banner}
+### Petunjuk untuk menonaktifkan Karsa {#pause-exit-banner}
 
-Dalam beberapa kasus setelah SandFly diaktifkan, misalnya ketika halaman tentang fitur baru ditutup sebelum halaman terakhir, SandFly menampilkan spanduk di bagian atas layar: "SandFly aktif. Tahan 2 jari di layar selama 5 detik untuk menonaktifkan." Saat spanduk ditampilkan, sentuh lama layar dengan dua jari selama 5 detik untuk menonaktifkan SandFly.
+Dalam beberapa kasus setelah Karsa diaktifkan, misalnya ketika halaman tentang fitur baru ditutup sebelum halaman terakhir, Karsa menampilkan spanduk di bagian atas layar: "Karsa aktif. Tahan 2 jari di layar selama 5 detik untuk menonaktifkan." Saat spanduk ditampilkan, sentuh lama layar dengan dua jari selama 5 detik untuk menonaktifkan Karsa.
 
-Spanduk akan hilang saat Anda membuka setelan SandFly atau membuka menu SandFly, dan setelah itu SandFly tidak menampilkannya lagi. Untuk menghentikannya sendiri, nonaktifkan **Jeda dan nonaktifkan** > **Tampilkan petunjuk untuk menonaktifkan SandFly**. Setelan ini aktif secara default. Opsi ini tidak ditampilkan di jam tangan dan TV, yang tidak menampilkan spanduk tersebut.
+Spanduk akan hilang saat Anda membuka setelan Karsa atau membuka menu Karsa, dan setelah itu Karsa tidak menampilkannya lagi. Untuk menghentikannya sendiri, nonaktifkan **Jeda dan nonaktifkan** > **Tampilkan petunjuk untuk menonaktifkan Karsa**. Setelan ini aktif secara default. Opsi ini tidak ditampilkan di jam tangan dan TV, yang tidak menampilkan spanduk tersebut.

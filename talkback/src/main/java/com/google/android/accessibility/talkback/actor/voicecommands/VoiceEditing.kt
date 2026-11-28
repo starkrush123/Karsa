@@ -29,7 +29,7 @@ import com.google.android.accessibility.talkback.Feedback
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.talkback.commands.Commands
-import com.google.android.accessibility.talkback.dictation.SandflyDictation
+import com.google.android.accessibility.talkback.dictation.KarsaDictation
 import com.google.android.accessibility.talkback.macros.Macros
 import com.google.android.accessibility.talkback.permission.PermissionUtils
 import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
@@ -42,11 +42,11 @@ import java.util.Locale
 
 /**
  * Start voice editing: records voice commands for the focused text field one after another, with
- * SandFly's dictation, until the command runs again, a stop phrase is said, the Voice editing time
+ * Karsa's dictation, until the command runs again, a stop phrase is said, the Voice editing time
  * limit passes or focus leaves the field. Only text editing and Navigate by text commands, custom
  * voice commands for them or for macros, typing, the text editing phrases, such as "delete next 3
  * words", and the text editing voice commands of TalkBack run. Speech is silenced while recording, as for voice commands; after a command, recording
- * starts again once SandFly's speech ends. Main thread.
+ * starts again once Karsa's speech ends. Main thread.
  */
 class VoiceEditing(private val service: TalkBackService, private val processor: VoiceCommandProcessor) {
   private val handler = Handler(Looper.getMainLooper())
@@ -102,7 +102,7 @@ class VoiceEditing(private val service: TalkBackService, private val processor: 
       say(service.getString(R.string.not_editable))
       return false
     }
-    if (!SandflyDictation.isAvailable) {
+    if (!KarsaDictation.isAvailable) {
       say(service.getString(R.string.dictation_unavailable))
       return false
     }
@@ -162,7 +162,7 @@ class VoiceEditing(private val service: TalkBackService, private val processor: 
     handler.removeCallbacksAndMessages(null)
     if (listening) {
       listening = false
-      SandflyDictation.cancelListen()
+      KarsaDictation.cancelListen()
     }
     if (running) {
       running = false
@@ -174,7 +174,7 @@ class VoiceEditing(private val service: TalkBackService, private val processor: 
     if (announce) say(service.getString(R.string.voice_editing_off))
   }
 
-  /** Ends voice editing without speech and lets go of the service, as when SandFly turns off. */
+  /** Ends voice editing without speech and lets go of the service, as when Karsa turns off. */
   fun release() {
     stop(announce = false)
     if (instance === this) instance = null
@@ -234,7 +234,7 @@ class VoiceEditing(private val service: TalkBackService, private val processor: 
     listening = true
     recordingStartedAt = SystemClock.elapsedRealtime()
     val started =
-      SandflyDictation.listen(/* correct= */ false, /* session= */ true, playChime) { text ->
+      KarsaDictation.listen(/* correct= */ false, /* session= */ true, playChime) { text ->
         if (id == generation) listening = false
         // Never at once: a failed start answers before listen returns.
         handler.post { heard(id, text) }
@@ -249,7 +249,7 @@ class VoiceEditing(private val service: TalkBackService, private val processor: 
   private fun heard(id: Int, text: String?) {
     if (id != generation || !active) return
     if (text.isNullOrBlank()) {
-      val error = SandflyDictation.lastListenError
+      val error = KarsaDictation.lastListenError
       val recordedMs = SystemClock.elapsedRealtime() - recordingStartedAt
       when (VoiceEditingRules.afterNoText(error, failures, recordedMs)) {
         VoiceEditingRules.AfterNoText.LISTEN -> {
@@ -299,7 +299,7 @@ class VoiceEditing(private val service: TalkBackService, private val processor: 
     }
   }
 
-  /** Runs [steps], then records again once SandFly's speech ends. */
+  /** Runs [steps], then records again once Karsa's speech ends. */
   private fun runSteps(id: Int, steps: List<VoiceStep>) {
     running = true
     VoicePlanRunner.run(
@@ -318,7 +318,7 @@ class VoiceEditing(private val service: TalkBackService, private val processor: 
   }
 
   /**
-   * Runs [then] once SandFly isn't speaking, waiting up to [graceMs] for the speech of a command to
+   * Runs [then] once Karsa isn't speaking, waiting up to [graceMs] for the speech of a command to
    * start, so that recording doesn't pick up speech or silence it.
    */
   private fun afterSpeech(id: Int, graceMs: Long, then: () -> Unit) {
@@ -396,7 +396,7 @@ class VoiceEditing(private val service: TalkBackService, private val processor: 
       instance?.stop(announce = false)
     }
 
-    /** Ends voice editing and lets go of the service, as when SandFly turns off. */
+    /** Ends voice editing and lets go of the service, as when Karsa turns off. */
     @JvmStatic
     fun shutdown() {
       instance?.release()

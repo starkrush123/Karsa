@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_gesture_layout">手勢配置</string>
-    <string name="gesture_layout_sandfly">SandFly 手勢</string>
+    <string name="gesture_layout_karsa">Karsa 手勢</string>
     <string name="gesture_layout_voiceover">VoiceOver 手勢</string>
     <string name="gesture_layout_dialog_title">選擇手勢</string>
-    <string name="title_pref_handle_two_finger_swipes">由 SandFly 處理雙指滑動</string>
+    <string name="title_pref_handle_two_finger_swipes">由 Karsa 處理雙指滑動</string>
     <string name="title_pref_shortcut_4finger_1tap_top">在上半部使用 4 指輕觸</string>
     <string name="title_pref_shortcut_4finger_1tap_bottom">在下半部使用 4 指輕觸</string>
     <string name="shortcut_speak_position">朗讀位置</string>

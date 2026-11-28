@@ -124,7 +124,7 @@ class AiDictation(
     private set
 
   init {
-    SandflyDictation.instance = this
+    KarsaDictation.instance = this
   }
   private var recognition = Recognition.ANDROID
   /**
@@ -461,7 +461,7 @@ class AiDictation(
         if (result == null) {
           finish()
           speak(service.getString(R.string.dictation_transcription_failed))
-          if (onText != null) lastListenError = SandflyDictation.LISTEN_TRANSCRIPTION_FAILED
+          if (onText != null) lastListenError = KarsaDictation.LISTEN_TRANSCRIPTION_FAILED
           deliver(null)
         } else {
           recognized(result.first, cleaned = result.second)
@@ -514,7 +514,7 @@ class AiDictation(
     }
   }
 
-  /** When this install of SandFly was installed or updated, which tells it from others. */
+  /** When this install of Karsa was installed or updated, which tells it from others. */
   private fun installKey(): String =
     try {
       service.packageManager.getPackageInfo(service.packageName, 0).lastUpdateTime.toString()
@@ -689,7 +689,7 @@ class AiDictation(
     tones.stop()
   }
 
-  /** Stops recording and drops what was recorded, as when SandFly turns off. */
+  /** Stops recording and drops what was recorded, as when Karsa turns off. */
   fun shutdown() {
     generation++
     giveUp?.let { handler.removeCallbacks(it) }
@@ -701,14 +701,14 @@ class AiDictation(
     live = null
     transcriber?.cancel()
     if (phase == Phase.RECORDING) pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.speech(UNSILENCE))
-    // Not finish()'s chime and unsilencing, as SandFly is turning off.
+    // Not finish()'s chime and unsilencing, as Karsa is turning off.
     phase = Phase.IDLE
     field = null
     deliver(null)
     finish()
     worker.shutdown()
     correctors.shutdown()
-    if (SandflyDictation.instance === this) SandflyDictation.instance = null
+    if (KarsaDictation.instance === this) KarsaDictation.instance = null
   }
 
   /** Gives [text] to the [listen] callback, if one waits. */

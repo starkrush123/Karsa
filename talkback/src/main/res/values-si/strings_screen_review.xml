@@ -21,8 +21,8 @@
     <string name="keycombo_menu_review_line_end">පේළියේ අවසානය සමාලෝචනය කරන්න</string>
     <string name="keycombo_menu_review_click">සමාලෝචන කර්සරයේ ක්ලික් කරන්න</string>
     <string name="keycombo_menu_review_long_click">සමාලෝචන කර්සරයේ දිගු ක්ලික් කරන්න</string>
-    <string name="keycombo_menu_review_move_to_focus">සමාලෝචන කර්සරය SandFly නාභිගතය වෙත ගෙන යන්න</string>
-    <string name="keycombo_menu_focus_review_cursor">SandFly නාභිගතය සමාලෝචන කර්සරය වෙත ගෙන යන්න</string>
+    <string name="keycombo_menu_review_move_to_focus">සමාලෝචන කර්සරය Karsa නාභිගතය වෙත ගෙන යන්න</string>
+    <string name="keycombo_menu_focus_review_cursor">Karsa නාභිගතය සමාලෝචන කර්සරය වෙත ගෙන යන්න</string>
     <string name="keycombo_menu_review_cursor_on">සමාලෝචන කර්සරය ක්‍රියාත්මක කරන්න</string>
     <string name="keycombo_menu_review_cursor_off">සමාලෝචන කර්සරය ක්‍රියාවිරහිත කරන්න</string>
     <string name="keycombo_menu_recognize_screen_text">තිරයේ පෙළ හඳුනා ගන්න</string>
@@ -46,14 +46,14 @@
     <string name="object_navigation_no_next">ඊළඟ වස්තුවක් නැත</string>
     <string name="object_navigation_no_previous">පෙර වස්තුවක් නැත</string>
     <string name="no_focusable_item">නාභිගත කළ හැකි අයිතමයක් නැත</string>
-    <string name="keycombo_menu_toggle_pass_keys_to_app">SandFly යතුර නොමැතිව එබූ යතුරු මෙම යෙදුමට යවන්න</string>
+    <string name="keycombo_menu_toggle_pass_keys_to_app">Karsa යතුර නොමැතිව එබූ යතුරු මෙම යෙදුමට යවන්න</string>
     <string name="pass_keys_to_app_on">යතුරු %1$s වෙත යවමින්</string>
     <string name="pass_keys_to_app_off">යතුරු %1$s වෙත නොයවයි</string>
     <plurals name="object_navigation_group">
         <item quantity="one">සමූහය, අයිතම %d</item>
         <item quantity="other">සමූහය, අයිතම %d</item>
     </plurals>
-    <string name="keycombo_menu_toggle_keyboard_input">SandFly යතුරු පුවරු ආදානය ක්‍රියාත්මක හෝ ක්‍රියාවිරහිත කරන්න</string>
-    <string name="keyboard_input_off">SandFly යතුරු පුවරු ආදානය ක්‍රියාවිරහිතයි</string>
-    <string name="keyboard_input_on">SandFly යතුරු පුවරු ආදානය ක්‍රියාත්මකයි</string>
+    <string name="keycombo_menu_toggle_keyboard_input">Karsa යතුරු පුවරු ආදානය ක්‍රියාත්මක හෝ ක්‍රියාවිරහිත කරන්න</string>
+    <string name="keyboard_input_off">Karsa යතුරු පුවරු ආදානය ක්‍රියාවිරහිතයි</string>
+    <string name="keyboard_input_on">Karsa යතුරු පුවරු ආදානය ක්‍රියාත්මකයි</string>
 </resources>

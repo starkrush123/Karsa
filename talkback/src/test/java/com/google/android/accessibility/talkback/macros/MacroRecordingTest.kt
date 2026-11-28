@@ -150,7 +150,7 @@ class MacroRecordingTest {
         listOf(
           press(100, "Compose"),
           Command(200, app, "NOTIFICATIONS"),
-          Press(300, MacroRecording.SYSTEM_UI, "SandFly"),
+          Press(300, MacroRecording.SYSTEM_UI, "Karsa"),
         ),
         startTime = 0,
         startPkg = app,

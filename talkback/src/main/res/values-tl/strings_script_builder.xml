@@ -162,7 +162,7 @@
     <string name="script_builder_speech_find">Text na papalitan</string>
     <string name="script_builder_speech_replace_with">Palitan ng</string>
     <string name="script_builder_speech_text">Text</string>
-    <string name="script_builder_speech_text_help">Ang {text} ay ang sasabihin ng SandFly.</string>
+    <string name="script_builder_speech_text_help">Ang {text} ay ang sasabihin ng Karsa.</string>
     <string name="script_builder_when_app_leave">Kapag nagsara ang app</string>
     <string name="script_builder_when_text_change">Kapag nagbago ang text</string>
     <string name="script_builder_when_content_change">Kapag nagbago ang screen</string>
@@ -182,7 +182,7 @@
     <string name="script_builder_time">Oras</string>
     <string name="script_builder_time_error">Maglagay ng oras gaya ng 08:30</string>
     <string name="script_builder_command_defaults">Mga default kapag ibinahagi</string>
-    <string name="script_builder_command_menu">Sa menu ng SandFly</string>
+    <string name="script_builder_command_menu">Sa menu ng Karsa</string>
     <string name="script_builder_command_control">Bilang kontrol sa pagbabasa</string>
     <string name="script_builder_command_gesture">Galaw</string>
     <string name="script_builder_command_keys">Mga key</string>
@@ -219,7 +219,7 @@
         <item quantity="other">Hanggang %1$d antas</item>
     </plurals>
     <string name="script_builder_change_speech">Baguhin ang pagsasalita</string>
-    <string name="script_builder_change_speech_summary">Alisin, palitan, o ayusin muli ang sinasabi ng SandFly para sa item</string>
+    <string name="script_builder_change_speech_summary">Alisin, palitan, o ayusin muli ang sinasabi ng Karsa para sa item</string>
     <string name="script_builder_edits">Mga edit</string>
     <string name="script_builder_add_edit">Magdagdag ng edit</string>
     <string name="script_builder_edit_remove">Alisin ang text</string>
@@ -272,9 +272,9 @@
     <string name="script_builder_read_place">Item %1$s sa loob nito</string>
     <string name="script_builder_read_text_before">Text bago nito</string>
     <string name="script_builder_read_above">Kung walang laman, gamitin ang item sa itaas</string>
-    <string name="script_ai_build">Bumuo ng script gamit ang SandFly Pro</string>
-    <string name="script_ai_change">Baguhin gamit ang SandFly Pro</string>
-    <string name="script_ai_review">Isinulat ng SandFly Pro</string>
+    <string name="script_ai_build">Bumuo ng script gamit ang Karsa Pro</string>
+    <string name="script_ai_change">Baguhin gamit ang Karsa Pro</string>
+    <string name="script_ai_review">Isinulat ng Karsa Pro</string>
     <string name="script_ai_held">Hindi pinapayagan hangga\'t hindi tinatanggap: %1$s</string>
     <string name="script_ai_accept">Tanggapin</string>
     <string name="script_ai_ask_changes">Humiling ng mga pagbabago</string>

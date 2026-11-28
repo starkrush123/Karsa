@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_scripts">Szkriptek</string>
-    <string name="summary_pref_scripts">A SandFly működésének módosítása az alkalmazásokban</string>
+    <string name="summary_pref_scripts">A Karsa működésének módosítása az alkalmazásokban</string>
     <string name="script_import">Szkript importálása</string>
-    <string name="script_install_label">SandFly-szkript telepítése</string>
+    <string name="script_install_label">Karsa-szkript telepítése</string>
     <string name="script_import_nothing">Nincs telepíthető szkriptfájl.</string>
     <string name="script_import_cannot_open">A fájlt nem sikerült megnyitni.</string>
     <string name="script_import_repository">Ez a link egy teljes tárolóra mutat. Nyissa meg a kívánt szkriptet, majd ossza meg annak linkjét.</string>
@@ -27,13 +27,13 @@
     <string name="script_author">Szerző: <xliff:g id="author">%1$s</xliff:g></string>
     <string name="script_install_title">Telepíti a következőt: <xliff:g id="name">%1$s</xliff:g>?</string>
     <string name="script_install_can">Lehetőségei:</string>
-    <string name="script_signed">SandFly által aláírva.</string>
-    <string name="script_signature_changed">A SandFly-aláírás nem egyezik: az aláírás után módosították, vagy nem a SandFly írta alá.</string>
-    <string name="script_unsigned">Nincs SandFly-aláírása.</string>
+    <string name="script_signed">Karsa által aláírva.</string>
+    <string name="script_signature_changed">A Karsa-aláírás nem egyezik: az aláírás után módosították, vagy nem a Karsa írta alá.</string>
+    <string name="script_unsigned">Nincs Karsa-aláírása.</string>
     <string name="script_from_file">Fájlból.</string>
     <string name="script_from_link">Innen: <xliff:g id="link">%1$s</xliff:g>.</string>
     <string name="script_from_source">A(z) <xliff:g id="source">%1$s</xliff:g> szkriptforrásból.</string>
-    <string name="script_from_sandfly">A SandFly része.</string>
+    <string name="script_from_karsa">A Karsa része.</string>
     <string name="script_install_no_permissions">Nincs szükség engedélyekre.</string>
     <string name="script_install_button">Telepítés</string>
     <string name="script_update_title">Frissíti a következőt: <xliff:g id="name">%1$s</xliff:g>, erre a verzióra: <xliff:g id="version">%2$s</xliff:g>?</string>
@@ -47,15 +47,15 @@
     <string name="script_permission_sensitive"><xliff:g id="permission">%1$s</xliff:g>. Csak megbízható szkripteknek engedélyezze.</string>
     <string name="script_permission_screen">A képernyő olvasása</string>
     <string name="script_permission_actions">Kattintás, görgetés, gépelés és a fókusz mozgatása</string>
-    <string name="script_permission_speech">A SandFly beszédének olvasása és módosítása</string>
+    <string name="script_permission_speech">A Karsa beszédének olvasása és módosítása</string>
     <string name="script_permission_passwords">Jelszómezők olvasása</string>
-    <string name="script_permission_input">Kézmozdulatok, billentyűk, menüelemek és felolvasásvezérlők hozzáadása, valamint a SandFly parancsainak futtatása</string>
+    <string name="script_permission_input">Kézmozdulatok, billentyűk, menüelemek és felolvasásvezérlők hozzáadása, valamint a Karsa parancsainak futtatása</string>
     <string name="script_permission_network">Az internet használata</string>
     <string name="script_permission_clipboard">A vágólap olvasása és módosítása</string>
     <string name="script_permission_notifications">A felolvasott értesítések olvasása és módosítása</string>
     <string name="script_permission_events">Hozzáférés minden alkalmazás összes tevékenységéhez, a gépelést is beleértve</string>
     <string name="script_permission_dialogs">Párbeszédpanelek megjelenítése bármely alkalmazás felett</string>
-    <string name="script_permission_java">Java-kód futtatása a SandFly összes hozzáférésével, minden alkalmazásban</string>
+    <string name="script_permission_java">Java-kód futtatása a Karsa összes hozzáférésével, minden alkalmazásban</string>
     <string name="script_dialog_title"><xliff:g id="script">%1$s</xliff:g>: <xliff:g id="title">%2$s</xliff:g></string>
     <string name="script_enabled">Bekapcsolás</string>
     <string name="script_permissions_title">Engedélyek</string>
@@ -70,7 +70,7 @@
     <string name="script_move_down">Futtatás később</string>
     <string name="script_order_summary">Sorrend az ugyanazt a beszédet módosító szkriptekhez. Az alkalmazásszkriptek futnak először.</string>
     <string name="script_log">Napló</string>
-    <string name="script_log_summary">Kimenet és hibák a SandFly indítása óta</string>
+    <string name="script_log_summary">Kimenet és hibák a Karsa indítása óta</string>
     <string name="script_clear_storage">Tárolt adatok törlése</string>
     <string name="script_storage_cleared">Tárolt adatok törölve</string>
     <string name="script_remove">Eltávolítás</string>
@@ -82,9 +82,9 @@
     <string name="script_log_copy">Napló másolása</string>
     <string name="script_log_copied">Napló másolva</string>
     <string name="script_log_entry"><xliff:g id="time">%1$s</xliff:g>, <xliff:g id="level">%2$s</xliff:g></string>
-    <string name="script_api_too_old">Szükséges szkript-API: <xliff:g id="needed">%1$d</xliff:g> vagy újabb. Ez a SandFly a(z) <xliff:g id="current">%2$d</xliff:g> verziót támogatja, ezért előfordulhat, hogy egyes részek nem működnek.</string>
-    <string name="script_api_untested">Tesztelve a(z) <xliff:g id="tested">%1$d</xliff:g> szkript-API-ig. Ez a SandFly a(z) <xliff:g id="current">%2$d</xliff:g> verziót támogatja, ezért előfordulhat, hogy nem a várt módon működik.</string>
-    <string name="script_state_incompatible">Lehet, hogy nem működik ezzel a SandFly-jal</string>
+    <string name="script_api_too_old">Szükséges szkript-API: <xliff:g id="needed">%1$d</xliff:g> vagy újabb. Ez a Karsa a(z) <xliff:g id="current">%2$d</xliff:g> verziót támogatja, ezért előfordulhat, hogy egyes részek nem működnek.</string>
+    <string name="script_api_untested">Tesztelve a(z) <xliff:g id="tested">%1$d</xliff:g> szkript-API-ig. Ez a Karsa a(z) <xliff:g id="current">%2$d</xliff:g> verziót támogatja, ezért előfordulhat, hogy nem a várt módon működik.</string>
+    <string name="script_state_incompatible">Lehet, hogy nem működik ezzel a Karsa-jal</string>
     <string name="script_api_range">Szkript-API: <xliff:g id="min">%1$d</xliff:g>–<xliff:g id="tested">%2$d</xliff:g></string>
     <string name="script_compatibility_title">Kompatibilitás</string>
     <string name="script_install_anyway">Telepítés mégis</string>
@@ -103,13 +103,13 @@
     <string name="summary_copy_screen_tree_menu">A képernyő összes elemének másolása szövegként, szkriptek írásához</string>
     <string name="script_inspect_clip_label">Elem részletei</string>
     <string name="summary_inspect_item_menu">Az utoljára fókuszált elem részleteinek megjelenítése szkriptek és makrók írásához</string>
-    <string name="script_keys_backtalk_modifier">SandFly-módosítóbillentyű</string>
+    <string name="script_keys_backtalk_modifier">Karsa-módosítóbillentyű</string>
     <string name="script_keys_then"><xliff:g id="first">%1$s</xliff:g>, majd <xliff:g id="second">%2$s</xliff:g></string>
     <string name="script_commands_category">Parancsok</string>
-    <string name="script_commands_summary">A futó szkriptek kézmozdulatai és billentyűi elsőbbséget élveznek a SandFly-éival szemben. Kapcsolja ki valamelyiket a SandFly-é megtartásához.</string>
+    <string name="script_commands_summary">A futó szkriptek kézmozdulatai és billentyűi elsőbbséget élveznek a Karsa-éival szemben. Kapcsolja ki valamelyiket a Karsa-é megtartásához.</string>
     <string name="script_binding_gesture">Kézmozdulat: <xliff:g id="gesture">%1$s</xliff:g></string>
     <string name="script_binding_keys">Billentyűk: <xliff:g id="keys">%1$s</xliff:g></string>
-    <string name="script_binding_menu">SandFly-menü</string>
+    <string name="script_binding_menu">Karsa-menü</string>
     <string name="script_binding_control">Felolvasásvezérlés</string>
     <string name="script_binding_none">Nincs</string>
     <string name="script_binding_turn_on">Bekapcsolás</string>
@@ -117,7 +117,7 @@
     <string name="script_binding_restore">Alapértelmezések visszaállítása</string>
     <string name="script_binding_restored">Alapértelmezések visszaállítva</string>
     <string name="script_binding_perform">Hajtson végre egy kézmozdulatot, vagy nyomja meg a billentyűket</string>
-    <string name="script_binding_perform_summary">A következő kézmozdulat vagy a SandFly-módosítóbillentyűvel lenyomott billentyűk hozzárendelése</string>
+    <string name="script_binding_perform_summary">A következő kézmozdulat vagy a Karsa-módosítóbillentyűvel lenyomott billentyűk hozzárendelése</string>
     <string name="script_binding_perform_message">Hajtsa végre a kézmozdulatot, vagy nyomja le a billentyűket.</string>
     <string name="script_binding_assign_title">Hozzárendeli a(z) <xliff:g id="binding">%1$s</xliff:g> elemet a(z) <xliff:g id="command">%2$s</xliff:g> parancshoz?</string>
     <string name="script_binding_assign">Hozzárendelés</string>
@@ -168,7 +168,7 @@
     <string name="item_details_script">Részletek szkriptekhez</string>
     <string name="item_details_app">Alkalmazás</string>
     <string name="script_permission_system">Vissza vagy a kezdőképernyőre lépés, értesítések megnyitása, alkalmazások listázása és megnyitása, beállítások és linkek megnyitása, intentek küldése alkalmazásoknak, a hangerő, a csengési mód és az eszközbeállítások (például a Wi-Fi és a zseblámpa) módosítása, médiavezérlés, időzítők és ébresztések beállítása, valamint hívások és üzenetek indítása</string>
-    <string name="script_from_code">A SandFlyban megadva.</string>
+    <string name="script_from_code">A Karsaban megadva.</string>
     <string name="script_code_view">Kód megtekintése</string>
     <string name="script_code_edit">Kód szerkesztése</string>
     <string name="script_code_new">Új szkript kódból</string>

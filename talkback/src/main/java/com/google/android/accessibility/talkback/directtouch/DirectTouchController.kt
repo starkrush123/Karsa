@@ -290,7 +290,7 @@ constructor(
    * Turns direct touch on or off for the app in front, for the Turn direct touch on or off for this
    * app command, and applies it at once. Turning it on also turns on the Direct touch switch.
    * Returns whether direct touch is now on for the app, or null when no app is in front, such as
-   * when SandFly or System UI is.
+   * when Karsa or System UI is.
    */
   fun toggleForAppInFront(): Boolean? {
     if (!FeatureSupport.supportPassthrough()) {
@@ -316,13 +316,13 @@ constructor(
 
   /**
    * The package of the app in front, for commands that change a setting for it. Null when no app
-   * is in front, such as when SandFly or System UI is.
+   * is in front, such as when Karsa or System UI is.
    */
   fun appInFront(): String? = appInFront(service.windows.orEmpty())
 
   /**
    * The package of the app in front: the main window's, or else the active application window's.
-   * Null for SandFly, System UI and the other packages direct touch never works in.
+   * Null for Karsa, System UI and the other packages direct touch never works in.
    */
   private fun appInFront(windows: List<AccessibilityWindowInfo>): String? {
     val window =
@@ -404,7 +404,7 @@ constructor(
     // The overlays go with every region sent, so they also come back after any region replaced
     // the one the keyboard's service set.
     sendKeyboardOverlay(ownKeyboard?.overlay ?: Region())
-    // A keyboard in an input method window alone, whose region SandFly doesn't know.
+    // A keyboard in an input method window alone, whose region Karsa doesn't know.
     val keepsKeyboardRegion = ownKeyboard != null && ownKeyboard.overlay.isEmpty
     val region =
       when (target) {
@@ -736,7 +736,7 @@ constructor(
     )
 
   /**
-   * The app's areas within its window, without the windows that stay with SandFly, or null when
+   * The app's areas within its window, without the windows that stay with Karsa, or null when
    * none of them is on screen. The navigation bar and keyboards that take touches directly are
    * added, as they are for the whole screen.
    */

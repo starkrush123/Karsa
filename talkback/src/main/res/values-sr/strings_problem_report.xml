@@ -10,7 +10,7 @@
     <string name="title_pref_problem_report_steps">Кораци за репродукцију</string>
     <string name="title_pref_problem_report_email">Имејл за одговоре</string>
     <string name="title_pref_problem_report_device">Укључи информације о уређају</string>
-    <string name="title_pref_problem_report_log">Укључи дневник SandFly</string>
+    <string name="title_pref_problem_report_log">Укључи дневник Karsa</string>
     <string name="summary_pref_problem_report_log">Може да садржи текст са екрана</string>
     <string name="title_pref_problem_report_send">Пошаљи</string>
     <string name="summary_pref_problem_report_sending">Слање</string>

@@ -294,7 +294,7 @@ class AttemptAnalyzerTest {
 
   @Test
   fun recognizedGesture_isRatedOnlyByLimitsItKept() {
-    // The trainer's estimate says too short, but SandFly recognized the spread.
+    // The trainer's estimate says too short, but Karsa recognized the spread.
     val exercise = Exercise(GestureManifold.GESTURE_2_FINGER_SPREAD, Shape.Pinch(2, spread = true))
     val a = line(0, 480f, 1000f, 470f, 1000f, durationMs = 200, pointerId = 0)
     val b = line(0, 520f, 1000f, 530f, 1000f, durationMs = 200, pointerId = 1)

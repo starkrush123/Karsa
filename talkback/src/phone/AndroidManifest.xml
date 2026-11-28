@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Parts of SandFly that only phones and tablets have. -->
+<!-- Parts of Karsa that only phones and tablets have. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application>
         <!-- Types what is written on the screen with one finger. -->
@@ -18,8 +18,8 @@
         <!-- The input method for physical keyboards: no keys on the screen; held keys, emoji
              search and the symbol chooser, and whether a text field is being edited. -->
         <service
-            android:name="com.google.android.accessibility.talkback.keyboard.SandFlyKeyboard"
-            android:label="@string/sandfly_keyboard_name"
+            android:name="com.google.android.accessibility.talkback.keyboard.KarsaKeyboard"
+            android:label="@string/karsa_keyboard_name"
             android:exported="true"
             android:permission="android.permission.BIND_INPUT_METHOD">
             <intent-filter>
@@ -27,9 +27,9 @@
             </intent-filter>
             <meta-data
                 android:name="android.view.im"
-                android:resource="@xml/sandfly_keyboard_ime" />
+                android:resource="@xml/karsa_keyboard_ime" />
         </service>
-        <!-- Installs scripts that are opened with or shared to SandFly, through Scripts. -->
+        <!-- Installs scripts that are opened with or shared to Karsa, through Scripts. -->
         <activity
             android:name="com.google.android.accessibility.talkback.scripting.ScriptImportActivity"
             android:excludeFromRecents="true"
@@ -67,10 +67,10 @@
             android:label="@string/script_code_view"
             android:theme="@style/NotificationListTheme"
             android:windowSoftInputMode="adjustResize" />
-        <!-- SandFly's live wallpaper. Android keeps the current wallpaper's process running, so
-             battery savers that stop background apps leave SandFly running. -->
+        <!-- Karsa's live wallpaper. Android keeps the current wallpaper's process running, so
+             battery savers that stop background apps leave Karsa running. -->
         <service
-            android:name="com.google.android.accessibility.talkback.wallpaper.SandFlyWallpaperService"
+            android:name="com.google.android.accessibility.talkback.wallpaper.KarsaWallpaperService"
             android:label="@string/talkback_title"
             android:exported="true"
             android:permission="android.permission.BIND_WALLPAPER">
@@ -79,7 +79,7 @@
             </intent-filter>
             <meta-data
                 android:name="android.service.wallpaper"
-                android:resource="@xml/sandfly_wallpaper" />
+                android:resource="@xml/karsa_wallpaper" />
         </service>
         <!-- Chooses the wallpaper's image. Exported for the wallpaper picker's settings button. -->
         <activity

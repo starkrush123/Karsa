@@ -19,10 +19,10 @@ import android.view.KeyEvent
 import com.google.android.accessibility.talkback.R
 
 /**
- * The default shortcuts of the Orca keymap: Orca's laptop layout with the SandFly key as the Orca
- * modifier (Insert), which needs no number pad. The arrow keys move SandFly focus as on a computer,
+ * The default shortcuts of the Orca keymap: Orca's laptop layout with the Karsa key as the Orca
+ * modifier (Insert), which needs no number pad. The arrow keys move Karsa focus as on a computer,
  * and Tab moves between items that take input focus. Flat review is the review cursor, which reads
- * the screen as it is laid out and starts where SandFly focus is. In browse mode, single keys move
+ * the screen as it is laid out and starts where Karsa focus is. In browse mode, single keys move
  * as Orca's structural navigation does.
  */
 object OrcaKeymap : KeymapDefaults() {
@@ -31,52 +31,52 @@ object OrcaKeymap : KeymapDefaults() {
       putDesktopKeys()
       // Ctrl + Alt + D shows the desktop in GNOME.
       putSystemKeys(CTRL or ALT)
-      put(R.string.keycombo_shortcut_other_custom_actions, sandFly(NONE, KeyEvent.KEYCODE_MENU))
-      put(R.string.keycombo_shortcut_global_refocus_current_node, sandFly(NONE, KeyEvent.KEYCODE_ENTER))
+      put(R.string.keycombo_shortcut_other_custom_actions, karsa(NONE, KeyEvent.KEYCODE_MENU))
+      put(R.string.keycombo_shortcut_global_refocus_current_node, karsa(NONE, KeyEvent.KEYCODE_ENTER))
 
       // Flat review.
-      put(R.string.keycombo_shortcut_review_previous_line, sandFly(NONE, KeyEvent.KEYCODE_U))
-      put(R.string.keycombo_shortcut_review_current_line, sandFly(NONE, KeyEvent.KEYCODE_I))
-      put(R.string.keycombo_shortcut_review_next_line, sandFly(NONE, KeyEvent.KEYCODE_O))
-      put(R.string.keycombo_shortcut_review_previous_word, sandFly(NONE, KeyEvent.KEYCODE_J))
-      put(R.string.keycombo_shortcut_review_current_word, sandFly(NONE, KeyEvent.KEYCODE_K))
-      put(R.string.keycombo_shortcut_review_next_word, sandFly(NONE, KeyEvent.KEYCODE_L))
-      put(R.string.keycombo_shortcut_review_previous_character, sandFly(NONE, KeyEvent.KEYCODE_M))
-      put(R.string.keycombo_shortcut_review_current_character, sandFly(NONE, KeyEvent.KEYCODE_COMMA))
-      put(R.string.keycombo_shortcut_review_next_character, sandFly(NONE, KeyEvent.KEYCODE_PERIOD))
-      put(R.string.keycombo_shortcut_review_top, sandFly(CTRL, KeyEvent.KEYCODE_U))
-      put(R.string.keycombo_shortcut_review_bottom, sandFly(CTRL, KeyEvent.KEYCODE_O))
-      put(R.string.keycombo_shortcut_review_click, sandFly(NONE, KeyEvent.KEYCODE_7))
-      put(R.string.keycombo_shortcut_review_long_click, sandFly(NONE, KeyEvent.KEYCODE_8))
+      put(R.string.keycombo_shortcut_review_previous_line, karsa(NONE, KeyEvent.KEYCODE_U))
+      put(R.string.keycombo_shortcut_review_current_line, karsa(NONE, KeyEvent.KEYCODE_I))
+      put(R.string.keycombo_shortcut_review_next_line, karsa(NONE, KeyEvent.KEYCODE_O))
+      put(R.string.keycombo_shortcut_review_previous_word, karsa(NONE, KeyEvent.KEYCODE_J))
+      put(R.string.keycombo_shortcut_review_current_word, karsa(NONE, KeyEvent.KEYCODE_K))
+      put(R.string.keycombo_shortcut_review_next_word, karsa(NONE, KeyEvent.KEYCODE_L))
+      put(R.string.keycombo_shortcut_review_previous_character, karsa(NONE, KeyEvent.KEYCODE_M))
+      put(R.string.keycombo_shortcut_review_current_character, karsa(NONE, KeyEvent.KEYCODE_COMMA))
+      put(R.string.keycombo_shortcut_review_next_character, karsa(NONE, KeyEvent.KEYCODE_PERIOD))
+      put(R.string.keycombo_shortcut_review_top, karsa(CTRL, KeyEvent.KEYCODE_U))
+      put(R.string.keycombo_shortcut_review_bottom, karsa(CTRL, KeyEvent.KEYCODE_O))
+      put(R.string.keycombo_shortcut_review_click, karsa(NONE, KeyEvent.KEYCODE_7))
+      put(R.string.keycombo_shortcut_review_long_click, karsa(NONE, KeyEvent.KEYCODE_8))
 
-      put(R.string.keycombo_shortcut_other_read_from_cursor_item, sandFly(NONE, KeyEvent.KEYCODE_SEMICOLON))
+      put(R.string.keycombo_shortcut_other_read_from_cursor_item, karsa(NONE, KeyEvent.KEYCODE_SEMICOLON))
       put(
         R.string.keycombo_shortcut_global_announce_current_time_and_date,
-        sandFly(NONE, KeyEvent.KEYCODE_T),
+        karsa(NONE, KeyEvent.KEYCODE_T),
       )
 
       // Orca's learn mode.
-      put(R.string.keycombo_shortcut_toggle_key_practice, sandFly(NONE, KeyEvent.KEYCODE_H))
-      put(R.string.keycombo_shortcut_global_toggle_voice_feedback, sandFly(NONE, KeyEvent.KEYCODE_S))
-      put(R.string.keycombo_shortcut_other_open_talkback_settings, sandFly(NONE, KeyEvent.KEYCODE_SPACE))
-      put(R.string.keycombo_shortcut_other_talkback_context_menu, sandFly(CTRL, KeyEvent.KEYCODE_SPACE))
+      put(R.string.keycombo_shortcut_toggle_key_practice, karsa(NONE, KeyEvent.KEYCODE_H))
+      put(R.string.keycombo_shortcut_global_toggle_voice_feedback, karsa(NONE, KeyEvent.KEYCODE_S))
+      put(R.string.keycombo_shortcut_other_open_talkback_settings, karsa(NONE, KeyEvent.KEYCODE_SPACE))
+      put(R.string.keycombo_shortcut_other_talkback_context_menu, karsa(CTRL, KeyEvent.KEYCODE_SPACE))
       putReadingControlKeys()
       putSpeechKeys()
       put(
         R.string.keycombo_shortcut_other_show_keyboard_shortcuts_dialog,
-        sandFly(SHIFT, KeyEvent.KEYCODE_SLASH),
+        karsa(SHIFT, KeyEvent.KEYCODE_SLASH),
       )
 
-      // Keys for the app: Orca's bypass mode for the next key, and every key without the SandFly key.
+      // Keys for the app: Orca's bypass mode for the next key, and every key without the Karsa key.
       put(
         R.string.keycombo_shortcut_global_toggle_key_combo_pass_through_once,
-        sandFly(NONE, KeyEvent.KEYCODE_DEL),
+        karsa(NONE, KeyEvent.KEYCODE_DEL),
       )
-      put(R.string.keycombo_shortcut_toggle_pass_keys_to_app, sandFly(SHIFT, KeyEvent.KEYCODE_A))
-      // Every key to Android, or to SandFly again. Alt + Shift + K is the link list.
-      put(R.string.keycombo_shortcut_toggle_keyboard_input, sandFly(SHIFT, KeyEvent.KEYCODE_SEMICOLON))
+      put(R.string.keycombo_shortcut_toggle_pass_keys_to_app, karsa(SHIFT, KeyEvent.KEYCODE_A))
+      // Every key to Android, or to Karsa again. Alt + Shift + K is the link list.
+      put(R.string.keycombo_shortcut_toggle_keyboard_input, karsa(SHIFT, KeyEvent.KEYCODE_SEMICOLON))
 
-      put(R.string.keycombo_shortcut_other_toggle_browse_mode_extra, sandFly(NONE, KeyEvent.KEYCODE_A))
+      put(R.string.keycombo_shortcut_other_toggle_browse_mode_extra, karsa(NONE, KeyEvent.KEYCODE_A))
       put(R.string.keycombo_shortcut_other_show_heading_list, browse(ALT or SHIFT, KeyEvent.KEYCODE_H))
       put(R.string.keycombo_shortcut_other_show_link_list, browse(ALT or SHIFT, KeyEvent.KEYCODE_K))
       put(R.string.keycombo_shortcut_other_show_control_list, browse(ALT or SHIFT, KeyEvent.KEYCODE_F))

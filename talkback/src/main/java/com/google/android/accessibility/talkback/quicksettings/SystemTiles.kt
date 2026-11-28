@@ -47,7 +47,7 @@ data class TileState(
 
 /**
  * The tiles of the system's quick settings. Android lets only SystemUI bind to apps' tiles, so
- * SandFly reads their state from SystemUI's dump, which needs the DUMP permission and usage access,
+ * Karsa reads their state from SystemUI's dump, which needs the DUMP permission and usage access,
  * and clicks them through Shizuku with `cmd statusbar click-tile`. Both work only for tiles that are
  * in the system's quick settings.
  */
@@ -84,7 +84,7 @@ object SystemTiles {
 
   /**
    * Finds the system's own tiles, such as Hotspot, for Add system tile: from SystemUI's dump,
-   * giving SandFly what reading it needs through Shizuku first, and otherwise, or when the dump has
+   * giving Karsa what reading it needs through Shizuku first, and otherwise, or when the dump has
    * no tiles, by looking through the system's quick settings, which takes a few seconds. [onDone]
    * gets them, or null, on the main thread. The tiles found, and the names the dump gives apps'
    * tiles, are kept for the tile commands.
@@ -99,7 +99,7 @@ object SystemTiles {
   }
 
   /**
-   * Reads the tiles from SystemUI's dump again and keeps them, when SandFly can read it. Grants
+   * Reads the tiles from SystemUI's dump again and keeps them, when Karsa can read it. Grants
    * nothing.
    */
   @JvmStatic
@@ -173,7 +173,7 @@ object SystemTiles {
     remembered(context).filterNot { isAppTile(it.spec) }
 
   /**
-   * The names that the system's quick settings gave apps' tiles when SandFly last read them, by
+   * The names that the system's quick settings gave apps' tiles when Karsa last read them, by
    * spec, such as a device's name that a tile shows in place of its own.
    */
   fun appTileNames(context: Context): Map<String, String> =
@@ -284,7 +284,7 @@ object Dumpsys {
 
 /**
  * Whether the microphone and camera are blocked by their switches in the system's quick settings.
- * Android tells only system apps, so SandFly reads `dumpsys sensor_privacy`, which needs DUMP.
+ * Android tells only system apps, so Karsa reads `dumpsys sensor_privacy`, which needs DUMP.
  */
 object SensorPrivacy {
   const val MICROPHONE = 1

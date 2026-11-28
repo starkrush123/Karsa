@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_gesture_layout">چیدمان اشاره‌ها</string>
-    <string name="gesture_layout_sandfly">اشاره‌های SandFly</string>
+    <string name="gesture_layout_karsa">اشاره‌های Karsa</string>
     <string name="gesture_layout_voiceover">اشاره‌های VoiceOver</string>
     <string name="gesture_layout_dialog_title">انتخاب اشاره‌ها</string>
-    <string name="title_pref_handle_two_finger_swipes">مدیریت تند کشیدن با ۲ انگشت در SandFly</string>
+    <string name="title_pref_handle_two_finger_swipes">مدیریت تند کشیدن با ۲ انگشت در Karsa</string>
     <string name="title_pref_shortcut_4finger_1tap_top">ضربه زدن با ۴ انگشت روی نیمه بالایی</string>
     <string name="title_pref_shortcut_4finger_1tap_bottom">ضربه زدن با ۴ انگشت روی نیمه پایینی</string>
     <string name="shortcut_speak_position">گفتن موقعیت</string>

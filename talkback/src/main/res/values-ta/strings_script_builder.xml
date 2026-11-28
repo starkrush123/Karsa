@@ -162,7 +162,7 @@
     <string name="script_builder_speech_find">மாற்ற வேண்டிய உரை</string>
     <string name="script_builder_speech_replace_with">இதனால் மாற்று</string>
     <string name="script_builder_speech_text">உரை</string>
-    <string name="script_builder_speech_text_help">{text} என்பது SandFly சொல்லக்கூடியது.</string>
+    <string name="script_builder_speech_text_help">{text} என்பது Karsa சொல்லக்கூடியது.</string>
     <string name="script_builder_when_app_leave">ஆப்ஸ் மூடும்போது</string>
     <string name="script_builder_when_text_change">உரை மாறும்போது</string>
     <string name="script_builder_when_content_change">திரை மாறும்போது</string>
@@ -182,7 +182,7 @@
     <string name="script_builder_time">நேரம்</string>
     <string name="script_builder_time_error">08:30 போன்ற நேரத்தை உள்ளிடவும்</string>
     <string name="script_builder_command_defaults">பகிரும்போது இயல்புநிலைகள்</string>
-    <string name="script_builder_command_menu">SandFly மெனுவில்</string>
+    <string name="script_builder_command_menu">Karsa மெனுவில்</string>
     <string name="script_builder_command_control">வாசிப்புக் கட்டுப்பாடாக</string>
     <string name="script_builder_command_gesture">சைகை</string>
     <string name="script_builder_command_keys">விசைகள்</string>
@@ -219,7 +219,7 @@
         <item quantity="other">%1$d நிலைகள் வரை</item>
     </plurals>
     <string name="script_builder_change_speech">பேச்சை மாற்று</string>
-    <string name="script_builder_change_speech_summary">உருப்படிக்கு SandFly சொல்வதை அகற்று, மாற்று அல்லது மறுவரிசைப்படுத்து</string>
+    <string name="script_builder_change_speech_summary">உருப்படிக்கு Karsa சொல்வதை அகற்று, மாற்று அல்லது மறுவரிசைப்படுத்து</string>
     <string name="script_builder_edits">திருத்தங்கள்</string>
     <string name="script_builder_add_edit">திருத்தத்தைச் சேர்</string>
     <string name="script_builder_edit_remove">உரையை அகற்று</string>
@@ -272,9 +272,9 @@
     <string name="script_builder_read_place">அதிலுள்ள உருப்படி %1$s</string>
     <string name="script_builder_read_text_before">அதற்கு முன் உரை</string>
     <string name="script_builder_read_above">காலியாக இருந்தால், மேலுள்ள உருப்படியைப் பயன்படுத்து</string>
-    <string name="script_ai_build">SandFly Pro மூலம் ஸ்கிரிப்டை உருவாக்கு</string>
-    <string name="script_ai_change">SandFly Pro மூலம் மாற்று</string>
-    <string name="script_ai_review">SandFly Pro எழுதியது</string>
+    <string name="script_ai_build">Karsa Pro மூலம் ஸ்கிரிப்டை உருவாக்கு</string>
+    <string name="script_ai_change">Karsa Pro மூலம் மாற்று</string>
+    <string name="script_ai_review">Karsa Pro எழுதியது</string>
     <string name="script_ai_held">ஏற்கும் வரை அனுமதி இல்லை: %1$s</string>
     <string name="script_ai_accept">ஏற்றுக்கொள்</string>
     <string name="script_ai_ask_changes">மாற்றங்களைக் கேள்</string>

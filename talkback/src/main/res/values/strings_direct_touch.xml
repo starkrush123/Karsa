@@ -6,7 +6,7 @@
     <string name="direct_touch_off">Direct touch off</string>
     <!-- Label of the command that turns direct touch on or off for the app on screen, which can be assigned to a gesture or a volume key press. [CHAR LIMIT=60] -->
     <string name="shortcut_toggle_direct_touch_app">Turn direct touch on or off for this app</string>
-    <!-- Spoken when the command that turns direct touch on or off for the app on screen runs while no app is on screen, such as when SandFly or the notification shade is in front. [CHAR LIMIT=40] -->
+    <!-- Spoken when the command that turns direct touch on or off for the app on screen runs while no app is on screen, such as when Karsa or the notification shade is in front. [CHAR LIMIT=40] -->
     <string name="direct_touch_no_app">No app for direct touch</string>
 
     <!-- Label of the quick settings tile that pauses and resumes direct touch. [CHAR LIMIT=20] -->
@@ -17,8 +17,8 @@
     <!-- Direct touch settings: master switch title. [CHAR LIMIT=40] -->
     <string name="pref_direct_touch_master">Direct touch</string>
     <!-- Direct touch settings: master switch summary. [CHAR LIMIT=NONE] -->
-    <string name="pref_direct_touch_master_summary">Pass touches straight to the apps you choose below, and give them back to SandFly for dialogs, text fields, the keyboard and system screens.</string>
-    <!-- Direct touch settings: switch that makes SandFly speak when direct touch changes. [CHAR LIMIT=60] -->
+    <string name="pref_direct_touch_master_summary">Pass touches straight to the apps you choose below, and give them back to Karsa for dialogs, text fields, the keyboard and system screens.</string>
+    <!-- Direct touch settings: switch that makes Karsa speak when direct touch changes. [CHAR LIMIT=60] -->
     <string name="pref_direct_touch_speech">Speak when direct touch changes</string>
     <!-- Direct touch settings: switch that makes the phone vibrate when direct touch changes. [CHAR LIMIT=60] -->
     <string name="pref_direct_touch_haptics">Vibrate when direct touch changes</string>

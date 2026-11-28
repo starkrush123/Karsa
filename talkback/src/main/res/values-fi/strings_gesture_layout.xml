@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_gesture_layout">Eleasettelu</string>
-    <string name="gesture_layout_sandfly">SandFly-eleet</string>
+    <string name="gesture_layout_karsa">Karsa-eleet</string>
     <string name="gesture_layout_voiceover">VoiceOver-eleet</string>
     <string name="gesture_layout_dialog_title">Valitse eleet</string>
-    <string name="title_pref_handle_two_finger_swipes">Käsittele kahden sormen pyyhkäisyt SandFlyssa</string>
+    <string name="title_pref_handle_two_finger_swipes">Käsittele kahden sormen pyyhkäisyt Karsassa</string>
     <string name="title_pref_shortcut_4finger_1tap_top">Napauta neljällä sormella yläpuoliskoa</string>
     <string name="title_pref_shortcut_4finger_1tap_bottom">Napauta neljällä sormella alapuoliskoa</string>
     <string name="shortcut_speak_position">Sano sijainti</string>

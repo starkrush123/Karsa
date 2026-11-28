@@ -18,7 +18,7 @@ package com.google.android.accessibility.talkback.preference.base;
 
 import com.google.android.accessibility.talkback.R;
 
-/** Overview: SandFly's overview of recent apps. */
+/** Overview: Karsa's overview of recent apps. */
 public class OverviewFragment extends AdvancedSettingFragment {
   public OverviewFragment() {
     super(R.xml.overview_preferences, R.string.title_pref_overview_screen);

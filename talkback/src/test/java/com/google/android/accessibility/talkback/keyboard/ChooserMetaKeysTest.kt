@@ -41,7 +41,7 @@ class ChooserMetaKeysTest {
   @Test
   fun altOfAltSpaceIsClearedWhenTheChooserCloses() {
     val keys = ChooserMetaKeys()
-    // Alt goes down and reaches the keyboard; SandFly takes Space and opens the chooser.
+    // Alt goes down and reaches the keyboard; Karsa takes Space and opens the chooser.
     keys.onKeyEvent(alt, choosing = false)
     keys.onOpen()
     // Alt is released, a name is typed and Enter chooses.
@@ -123,7 +123,7 @@ class ChooserMetaKeysTest {
 
   /**
    * The platform side: a text field's key listener keeps Alt pressed in its text after Alt goes
-   * down, and clearMetaKeyStates of the input connection, as the SandFly keyboard calls it when the
+   * down, and clearMetaKeyStates of the input connection, as the Karsa keyboard calls it when the
    * chooser closes, removes it.
    */
   @Test

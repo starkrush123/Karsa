@@ -21,14 +21,14 @@
     <string name="command_replace_gesture">ჟესტი „<xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g>“ ასრულებს ბრძანებას „<xliff:g id="old_command" example="Read from top">%2$s</xliff:g>“. გამოვიყენოთ ის ბრძანებისთვის „<xliff:g id="new_command" example="Describe image">%3$s</xliff:g>“?</string>
     <string name="commands_category_activation">გააქტიურება</string>
     <string name="commands_category_media">მედია და ხმის დონე</string>
-    <string name="commands_category_sandfly">SandFly</string>
+    <string name="commands_category_karsa">Karsa</string>
     <string name="commands_category_scrolling">გადახვევა</string>
     <string name="commands_category_speech">მეტყველება</string>
     <string name="commands_category_tables">ცხრილები</string>
     <string name="commands_category_web">ვები</string>
     <string name="item_list_current">მიმდინარე</string>
     <string name="item_list_not_in_reading_controls">არ არის კითხვის მართვაში</string>
-    <string name="item_list_not_in_sandfly_menu">არ არის SandFly-ის მენიუში</string>
+    <string name="item_list_not_in_karsa_menu">არ არის Karsa-ის მენიუში</string>
     <string name="item_list_options">ვარიანტები</string>
     <string name="sounds_category_sounds">ხმები</string>
     <string name="sounds_category_vibration">ვიბრაცია</string>
@@ -77,7 +77,7 @@
     <string name="menu_delete_confirm">წაიშალოს „<xliff:g id="name" example="AI">%1$s</xliff:g>“ და ყველაფერი, რაც მასშია?</string>
     <string name="menu_moved">გადატანილია: <xliff:g id="place" example="AI">%1$s</xliff:g></string>
     <string name="menu_reset">ნაგულისხმევზე დაბრუნება</string>
-    <string name="menu_reset_confirm">დაბრუნდეს SandFly-ის მენიუ ნაგულისხმევ ელემენტებსა და თანმიმდევრობაზე?</string>
+    <string name="menu_reset_confirm">დაბრუნდეს Karsa-ის მენიუ ნაგულისხმევ ელემენტებსა და თანმიმდევრობაზე?</string>
     <string name="menu_assign">ჟესტები და კლავიატურის მალსახმობი</string>
     <string name="shortcut_app_gestures_for_app">ჟესტები ამ აპისთვის</string>
     <string name="title_pref_shizuku_root_screen">Shizuku და root</string>
@@ -86,10 +86,10 @@
     <string name="command_perform_gesture_message">გააკეთეთ ჟესტი.</string>
     <string name="command_gesture_not_assignable"><xliff:g id="gesture" example="Pinch">%1$s</xliff:g> ვერ მიენიჭება</string>
     <string name="command_run">ბრძანების გაშვება</string>
-    <string name="command_add_to_sandfly_menu">SandFly-ის მენიუში დამატება</string>
-    <string name="command_remove_from_sandfly_menu">SandFly-ის მენიუდან ამოღება</string>
-    <string name="command_added_to_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> დაემატა SandFly-ის მენიუს</string>
-    <string name="command_removed_from_sandfly_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> ამოღებულია SandFly-ის მენიუდან</string>
+    <string name="command_add_to_karsa_menu">Karsa-ის მენიუში დამატება</string>
+    <string name="command_remove_from_karsa_menu">Karsa-ის მენიუდან ამოღება</string>
+    <string name="command_added_to_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> დაემატა Karsa-ის მენიუს</string>
+    <string name="command_removed_from_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> ამოღებულია Karsa-ის მენიუდან</string>
     <string name="commands_search_hint">ბრძანებების ძიება</string>
     <plurals name="commands_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ბრძანება</item>

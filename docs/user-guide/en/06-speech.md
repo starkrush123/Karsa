@@ -1,25 +1,25 @@
 ## Speech {#speech}
 
-The **Speech** screen in SandFly settings sets the speech engine, voice, rate, pitch and volume, voice profiles, languages, pronunciation, and what stops speech. It has the groups **Voice**, **Languages**, **Pronunciation**, **Stopping speech** and **Other apps**.
+The **Speech** screen in Karsa settings sets the speech engine, voice, rate, pitch and volume, voice profiles, languages, pronunciation, and what stops speech. It has the groups **Voice**, **Languages**, **Pronunciation**, **Stopping speech** and **Other apps**.
 
-Where speech plays, the volume it plays at, audio ducking and **Low-latency audio** are on the **Audio output** screen. See [](#sound). What SandFly says about each item, such as usage hints, punctuation and emoji, is on the **Verbosity** screen. See [](#verbosity).
+Where speech plays, the volume it plays at, audio ducking and **Low-latency audio** are on the **Audio output** screen. See [](#sound). What Karsa says about each item, such as usage hints, punctuation and emoji, is on the **Verbosity** screen. See [](#verbosity).
 
 ### Choose a speech engine {#speech-engine}
 
-SandFly uses its own speech engine setting, separate from the Android default engine.
+Karsa uses its own speech engine setting, separate from the Android default engine.
 
 1. Go to **Speech** > **Text-to-speech engine**.
 2. Choose an installed engine, or **System default** to use the engine set in Android.
 
 **Speech** > **System text-to-speech settings** opens the Android text-to-speech settings, where you can install voices and set the system default engine. It isn't shown on TVs.
 
-The **Speech engine** reading control switches between the installed engines when you swipe up or down. It changes the engine of **SandFly default**, so it isn't available while a voice profile is in use. It isn't in the reading controls by default. To add it, go to **Reading controls**. See [](#commands).
+The **Speech engine** reading control switches between the installed engines when you swipe up or down. It changes the engine of **Karsa default**, so it isn't available while a voice profile is in use. It isn't in the reading controls by default. To add it, go to **Reading controls**. See [](#commands).
 
-Some engines play their audio themselves, such as engines that pass text on to other engines. SandFly detects them and plays their speech the usual way instead of through **Low-latency audio**.
+Some engines play their audio themselves, such as engines that pass text on to other engines. Karsa detects them and plays their speech the usual way instead of through **Low-latency audio**.
 
 ### Change the speech rate, pitch and volume {#speech-rate}
 
-The sliders in the **Voice** group set the speech of **SandFly default**. They're available only while SandFly is on.
+The sliders in the **Voice** group set the speech of **Karsa default**. They're available only while Karsa is on.
 
 - **Speech rate**: from 10% to 600%. The default is 100%.
 - **Speech pitch**: from 20% to 200%. The default is 100%.
@@ -47,9 +47,9 @@ To use the command, assign it to a gesture or keyboard shortcut, or add it to a 
 
 ### Voice profiles {#speech-voice-profiles}
 
-A voice profile is a set of speech settings that you can switch to at once: a speech engine, language, voice, volume, rate, pitch, voice effects, and **Send long text a sentence at a time**. For example, one profile can use another engine for reading long text while **SandFly default** stays fast.
+A voice profile is a set of speech settings that you can switch to at once: a speech engine, language, voice, volume, rate, pitch, voice effects, and **Send long text a sentence at a time**. For example, one profile can use another engine for reading long text while **Karsa default** stays fast.
 
-**SandFly default** is always in the list. It uses the settings on the **Speech** screen. While a profile is in use, all speech uses the engine and voice of the profile, so SandFly doesn't switch language or dialect, except for languages that have a voice of their own in **Voices by language**. See [](#speech-voices-by-language).
+**Karsa default** is always in the list. It uses the settings on the **Speech** screen. While a profile is in use, all speech uses the engine and voice of the profile, so Karsa doesn't switch language or dialect, except for languages that have a voice of their own in **Voices by language**. See [](#speech-voices-by-language).
 
 Voice profiles are also used for emoji and for languages: see [](#speech-emoji) and [](#speech-voices-by-language).
 
@@ -59,7 +59,7 @@ Voice profiles are also used for emoji and for languages: see [](#speech-emoji) 
 2. Choose **Add voice profile**.
 3. Enter a name, or leave the field empty to use the suggested name, such as "Voice profile 1". Choose **OK**.
 
-SandFly opens the settings of the new profile. A new profile starts with the speech volume, rate, pitch, voice effects and **Send long text a sentence at a time** of **SandFly default**.
+Karsa opens the settings of the new profile. A new profile starts with the speech volume, rate, pitch, voice effects and **Send long text a sentence at a time** of **Karsa default**.
 
 #### Voice profile settings {#speech-voice-profile-settings}
 
@@ -70,7 +70,7 @@ To change a profile, go to **Speech** > **Voice profiles** and choose the profil
 - **Language**: **Default**, or one of the languages of the engine.
 - **Voice**: **Default**, or one of the voices of the engine in the chosen language.
 - **Speech volume**, **Speech rate** and **Speech pitch**: as on the **Speech** screen, for this profile.
-- **Play sample**: speaks a sample sentence with the engine, voice, volume, rate, pitch and voice effects set here, in the language of the profile where SandFly has the sentence in it. "Sample not played" means that the engine didn't start or returned an error.
+- **Play sample**: speaks a sample sentence with the engine, voice, volume, rate, pitch and voice effects set here, in the language of the profile where Karsa has the sentence in it. "Sample not played" means that the engine didn't start or returned an error.
 - **Voice effects**: the voice effects of this profile. See [](#voice-effects). Not on watches.
 - **Send long text a sentence at a time**: as on the **Speech** screen, for this profile. See [](#speech-pronunciation).
 - **Keep the engine started**: keeps the engine of this profile running while another engine is in use and the screen is on, so that switching to the profile doesn't wait for the engine to start. Each engine kept started runs as a process of its own. Off by default.
@@ -79,18 +79,18 @@ To change a profile, go to **Speech** > **Voice profiles** and choose the profil
 
 #### Switch voice profiles {#speech-switch-voice-profile}
 
-- **Speech** > **Voice profiles** > **Voice profile in use**: choose **SandFly default** or a profile.
-- The **Voice profile** reading control: swipe up or down to go through **SandFly default** and the profiles, in the order of the **Voice profiles** screen. It isn't in the reading controls by default. To add it, go to **Reading controls**.
+- **Speech** > **Voice profiles** > **Voice profile in use**: choose **Karsa default** or a profile.
+- The **Voice profile** reading control: swipe up or down to go through **Karsa default** and the profiles, in the order of the **Voice profiles** screen. It isn't in the reading controls by default. To add it, go to **Reading controls**.
 - The **Choose voice profile**, **Next voice profile** and **Previous voice profile** commands, in the **Speech** group of commands.
-- Once you have a profile, the **Voice profiles** group of commands has a **Use voice profile** command for **SandFly default** and for each profile, for gestures, keyboard shortcuts and menus.
+- Once you have a profile, the **Voice profiles** group of commands has a **Use voice profile** command for **Karsa default** and for each profile, for gestures, keyboard shortcuts and menus.
 
-You can also add a **Voice profile** item to the SandFly menu. See [](#commands).
+You can also add a **Voice profile** item to the Karsa menu. See [](#commands).
 
 #### Order, rename and delete voice profiles {#speech-manage-voice-profiles}
 
 On the **Voice profiles** screen:
 
-- To move a profile, touch and hold it and drag it up or down, or use its **Move up** and **Move down** actions. SandFly announces which profile it moved above or below.
+- To move a profile, touch and hold it and drag it up or down, or use its **Move up** and **Move down** actions. Karsa announces which profile it moved above or below.
 - To rename or delete a profile, use its **Rename** and **Delete** actions, or touch and hold the profile to open a menu with them.
 
 **Keep the engine of the previous voice profile started**, on the **Voice profiles** screen, keeps the engine of the profile used before the current one running while the screen is on, so that switching back doesn't wait for the engine to start. It's off by default.
@@ -102,51 +102,51 @@ Two settings in the **Voice** group change how emoji sound:
 - **Emoji voice**: **Same as speech**, the default, or a voice profile to speak emoji with.
 - **Emoji speech rate**: the rate of emoji as a percentage of the speech rate, from 50% to 300%. The default is 100%.
 
-They apply whether the speech engine reads the emoji or SandFly replaces them with their names. Whether emoji are read, and how, is set in **Verbosity** > **Emoji**. See [](#verbosity-emoji).
+They apply whether the speech engine reads the emoji or Karsa replaces them with their names. Whether emoji are read, and how, is set in **Verbosity** > **Emoji**. See [](#verbosity-emoji).
 
 ### Voice effects {#voice-effects}
 
-**Speech** > **Voice effects** sets an 11-band equalizer and compression effects for **SandFly default**. **Voice effects** on the screen of a voice profile sets them for that profile. A new profile starts with the voice effects of **SandFly default**. Voice effects aren't available on watches.
+**Speech** > **Voice effects** sets an 11-band equalizer and compression effects for **Karsa default**. **Voice effects** on the screen of a voice profile sets them for that profile. A new profile starts with the voice effects of **Karsa default**. Voice effects aren't available on watches.
 
 The **Voice effects** screen has:
 
 - **Use voice effects**: turns the equalizer and effects on or off without changing them. On by default.
 - **Preset**: **Flat**, **Clarity**, **Bass boost**, **Bass cut**, **Treble boost**, **Treble cut**, **Warm**, **Reduce harshness**, **Reduce sibilance**, **Small speaker** or **Deep bass**, then your saved presets. A preset sets the bands and the effects. The bands start flat and the effects off. Changing a band or an effect sets **Preset** to **Custom**.
-- **Save as preset**: saves the bands and effects as a preset with a name. Saved presets are listed for **SandFly default** and for every voice profile. You can save up to 50 presets.
+- **Save as preset**: saves the bands and effects as a preset with a name. Saved presets are listed for **Karsa default** and for every voice profile. You can save up to 50 presets.
 - **Saved presets**: renames or deletes a saved preset. Deleting a preset doesn't change voice effects set to it.
 - **Bass compression**, **Voice compression** and **Treble compression**: **Off**, **Low**, **Medium** or **High**. Each compresses speech in its range, below 200 Hz, 200 Hz to 4 kHz, or above 4 kHz, and raises its level, so that quiet parts of the range are louder. **Deep bass** uses **Bass compression** at **Medium**.
 - **Equalizer**: a slider for each band: 64 Hz, 125 Hz, 250 Hz, 500 Hz, 1 kHz, 2 kHz, 3 kHz, 4 kHz, 6 kHz, 8 kHz and 16 kHz, each from -12 dB to +12 dB.
 
 When a band boosts or an effect is on, a limiter keeps speech from clipping.
 
-Voice effects apply to speech that SandFly plays through **Audio output** > **Low-latency audio**. With **Low-latency audio** off, they apply as an audio effect on Android 9 and later where the device supports it. Otherwise the **Voice effects** item reads "Needs Audio output > Low-latency audio". Engines that pass text on to other engines apply the effect only if they pass the audio session on as well. See [](#sound).
+Voice effects apply to speech that Karsa plays through **Audio output** > **Low-latency audio**. With **Low-latency audio** off, they apply as an audio effect on Android 9 and later where the device supports it. Otherwise the **Voice effects** item reads "Needs Audio output > Low-latency audio". Engines that pass text on to other engines apply the effect only if they pass the audio session on as well. See [](#sound).
 
 Reading controls: **Voice effects** turns the voice effects of the voice in use on or off, and each equalizer band has a reading control, such as **Equalizer 1 kHz**. Swipe up or down to change the band by 1 dB. They aren't in the reading controls by default. To add them, go to **Reading controls**. The **Use voice effects** command, in the **Speech** group of commands, turns voice effects on or off.
 
 ### Languages {#speech-languages}
 
-When an app marks text as another language, SandFly switches the voice to that language. The **Languages** group sets how:
+When an app marks text as another language, Karsa switches the voice to that language. The **Languages** group sets how:
 
 - **Switch language automatically**: switches to the voice of another language for text in that language. On by default.
 - **Switch dialect automatically**: switches to another regional form of the language of the voice, such as British English for text marked as British English while the voice speaks US English. On by default.
 - **Voices by language**: the languages you read, each with a voice. See [](#speech-voices-by-language).
 - **Identify languages from words**: tells apart languages that are written in the same script by their words, for text that apps don't mark. Off by default.
 
-With a change turned off, SandFly reads the text in the voice in use, without pauses around it.
+With a change turned off, Karsa reads the text in the voice in use, without pauses around it.
 
-With **Switch language automatically** on, SandFly also finds the language of text that apps don't mark from its script, such as Arabic or Greek letters in English text, and from letters that only one of your languages uses. **Identify languages from words** uses on-device language identification from Google Play services, for pieces of text of at least 12 letters.
+With **Switch language automatically** on, Karsa also finds the language of text that apps don't mark from its script, such as Arabic or Greek letters in English text, and from letters that only one of your languages uses. **Identify languages from words** uses on-device language identification from Google Play services, for pieces of text of at least 12 letters.
 
 The **Switch language automatically** and **Identify languages from words** commands, in the **Speech** group of commands, turn these settings on or off.
 
 #### Voices by language {#speech-voices-by-language}
 
-**Speech** > **Voices by language** lists the languages you add. Each language is spoken with **SandFly default**, using the voice of the engine for that language, or with a voice profile. Use a profile when the default engine has a voice for the language that you don't want to use.
+**Speech** > **Voices by language** lists the languages you add. Each language is spoken with **Karsa default**, using the voice of the engine for that language, or with a voice profile. Use a profile when the default engine has a voice for the language that you don't want to use.
 
 To add a language:
 
 1. Go to **Speech** > **Voices by language**.
-2. Choose **Add language**. SandFly lists the languages of all installed engines.
-3. Choose the language. SandFly adds it with **SandFly default**.
+2. Choose **Add language**. Karsa lists the languages of all installed engines.
+3. Choose the language. Karsa adds it with **Karsa default**.
 4. To use a voice profile, choose the language in the list, then choose the profile.
 
 To remove a language, choose it and choose **Remove language**.
@@ -155,7 +155,7 @@ When two or more of the listed languages, or a listed language and the language 
 
 #### Change the spoken language {#speech-spoken-language}
 
-The **Spoken language** reading control and the **Change spoken language** command change the language of SandFly default speech. While a voice profile is in use, the profile sets the language, and the reading control has no value. The reading control isn't in the reading controls by default.
+The **Spoken language** reading control and the **Change spoken language** command change the language of Karsa default speech. While a voice profile is in use, the profile sets the language, and the reading control has no value. The reading control isn't in the reading controls by default.
 
 ### Pronunciation {#speech-pronunciation}
 
@@ -177,7 +177,7 @@ The two phonetic letter settings each have four choices:
 
 ### Speech dictionary {#speech-dictionary}
 
-**Speech** > **Speech dictionary** changes how text is spoken in all speech, such as a word said as another word, or a symbol said as a space. Entries apply in order, each to the text that the one before it left. SandFly settings screens are read as written.
+**Speech** > **Speech dictionary** changes how text is spoken in all speech, such as a word said as another word, or a symbol said as a space. Entries apply in order, each to the text that the one before it left. Karsa settings screens are read as written.
 
 To add an entry:
 
@@ -207,11 +207,11 @@ The **Pause or resume speech** command pauses speech and resumes it. By default,
 
 When speech resumes:
 
-- With **Audio output** > **Low-latency audio** on, speech stops mid-word and resumes from the same place. SandFly keeps up to 10 seconds of paused speech.
+- With **Audio output** > **Low-latency audio** on, speech stops mid-word and resumes from the same place. Karsa keeps up to 10 seconds of paused speech.
 - Otherwise, with engines that report word positions, speech resumes from the word where it stopped.
-- With engines that don't report word positions, such as RHVoice and Gryphon, SandFly estimates how far the engine got from how fast it spoke earlier items, and resumes from the start of that sentence or phrase. It can repeat a few words, but doesn't skip any.
+- With engines that don't report word positions, such as RHVoice and Gryphon, Karsa estimates how far the engine got from how fast it spoke earlier items, and resumes from the start of that sentence or phrase. It can repeat a few words, but doesn't skip any.
 
-SandFly doesn't play the sound and vibration of the item again when speech resumes.
+Karsa doesn't play the sound and vibration of the item again when speech resumes.
 
 The **Turn speech on or off** command turns all speech off and on.
 
@@ -225,34 +225,34 @@ The **Stopping speech** group sets what stops speech:
 - **Interrupt speech when typing**: when a character typed on a physical keyboard stops speech. **Always**, the default, **In edit fields**, or **On keyboard echo**, only when the keyboard echo speaks the character or the word it ends. Not on watches.
 - **Interrupt speech on Enter**: Enter on a physical keyboard stops speech. On by default. Not on watches.
 - **Cover proximity sensor to stop speech**: covering the proximity sensor stops speech. Off by default. Not shown on TVs or on devices without a proximity sensor.
-- **Quiet while recording**: while an app records without headphones connected, SandFly speaks only within 2 seconds of a touch, gesture, key or braille input, and is quiet for other speech, such as notifications, so that it isn't recorded. Off by default.
+- **Quiet while recording**: while an app records without headphones connected, Karsa speaks only within 2 seconds of a touch, gesture, key or braille input, and is quiet for other speech, such as notifications, so that it isn't recorded. Off by default.
 
 On a physical keyboard, every key except modifier keys, lock keys and the volume keys stops speech, and so do all shortcuts with Ctrl, Alt or Meta. Typed characters and Enter follow the settings above. Space outside an edit field always stops speech.
 
-While another app records from the microphone and during calls, SandFly still speaks what you ask for with a gesture or key, such as the time, the battery level or the window title.
+While another app records from the microphone and during calls, Karsa still speaks what you ask for with a gesture or key, such as the time, the battery level or the window title.
 
 ### Speech history {#speech-history}
 
-The **Speech history** command, in the **Reading** group of commands, opens a list of the last 100 texts SandFly spoke, newest first.
+The **Speech history** command, in the **Reading** group of commands, opens a list of the last 100 texts Karsa spoke, newest first.
 
 - Choose a text for **Copy**, and for **Show all** when the list shortens the text.
 - **Clear history**, at the end of the list, removes every text.
 
-The history is kept in memory only, is never saved or logged, and is cleared when SandFly turns off. It doesn't include speech while a password field has focus, or speech while the list is open. Each text is kept to 2,000 characters.
+The history is kept in memory only, is never saved or logged, and is cleared when Karsa turns off. It doesn't include speech while a password field has focus, or speech while the list is open. Each text is kept to 2,000 characters.
 
 To use the command, assign it to a gesture or keyboard shortcut, or add it to a menu. See [](#commands).
 
 ### Let other apps speak {#speech-other-apps}
 
-Apps and scripts can send text to SandFly to speak in your SandFly voice and settings. **Speech** > **Let other apps speak** sets which apps can:
+Apps and scripts can send text to Karsa to speak in your Karsa voice and settings. **Speech** > **Let other apps speak** sets which apps can:
 
 - **Let other apps speak**: turns speech from other apps on or off. Off by default.
-- **Play a sound before other apps speak**: plays a sound before each text from another app, so that it can't be mistaken for SandFly speech. Off by default.
+- **Play a sound before other apps speak**: plays a sound before each text from another app, so that it can't be mistaken for Karsa speech. Off by default.
 - **Apps**: each app that has connected, with a check box to allow it. An app that can speak while the device is locked also has a check box with its name and "while the device is locked". "No app has connected yet." means the list is empty.
 
-The first time an app tries to speak, SandFly shows a notification, "Allow" and the name of the app "to speak through SandFly?", with **Allow** and **Don't allow**. Nothing from the app is spoken until you allow it. Nothing from other apps is spoken while SandFly is off or paused, and apps can't stop or replace SandFly speech.
+The first time an app tries to speak, Karsa shows a notification, "Allow" and the name of the app "to speak through Karsa?", with **Allow** and **Don't allow**. Nothing from the app is spoken until you allow it. Nothing from other apps is spoken while Karsa is off or paused, and apps can't stop or replace Karsa speech.
 
-The keyboard in use can speak without being in the list, and can turn off the SandFly keyboard echo of its own typing.
+The keyboard in use can speak without being in the list, and can turn off the Karsa keyboard echo of its own typing.
 
 For developers, see [](#api-speech).
 

@@ -21,7 +21,7 @@ import android.os.Looper
 import android.os.SystemClock
 
 /**
- * Keeps the screen on while SandFly speaks an item or reads continuously, through a window with
+ * Keeps the screen on while Karsa speaks an item or reads continuously, through a window with
  * FLAG_KEEP_SCREEN_ON that the service shows. Screen wake locks don't keep the screen on on some
  * Samsung phones.
  *
@@ -87,7 +87,7 @@ object KeepScreenOn {
     keeper?.setScreenOn(on)
   }
 
-  /** Takes whether SandFly is paused. Called on the main thread. */
+  /** Takes whether Karsa is paused. Called on the main thread. */
   @JvmStatic
   fun setPaused(paused: Boolean) {
     keeper?.setPaused(paused)

@@ -36,7 +36,7 @@
     <string name="gesture_trainer_how_taps">用<xliff:g id="fingers">%2$s</xliff:g>輕按<xliff:g id="taps">%1$s</xliff:g>。同時放下手指並同時提起，動作要快，不要滑動。</string>
     <string name="gesture_trainer_how_taps_quick">輕按要快並在同一位置：下一下必須在上一下之後 <xliff:g id="gap">%1$d</xliff:g> 毫秒內。</string>
     <string name="gesture_trainer_how_hold">將<xliff:g id="fingers">%1$s</xliff:g>同時放在螢幕上，保持不動，不要滑動，至少 <xliff:g id="hold">%2$d</xliff:g> 毫秒。</string>
-    <string name="gesture_trainer_how_long_hold_turns_off">如沒有指派其他命令，此手勢會關閉 SandFly。在訓練中，此手勢不會執行任何操作。</string>
+    <string name="gesture_trainer_how_long_hold_turns_off">如沒有指派其他命令，此手勢會關閉 Karsa。在訓練中，此手勢不會執行任何操作。</string>
     <string name="gesture_trainer_how_taps_hold">用<xliff:g id="fingers">%2$s</xliff:g>輕按<xliff:g id="taps">%1$s</xliff:g>，最後一下時將手指留在螢幕上保持不動，至少 <xliff:g id="hold">%3$d</xliff:g> 毫秒。</string>
     <string name="gesture_trainer_how_three_finger_hand">使用拇指、食指和中指。</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">將食指和中指並排放置，拇指和無名指分別放在兩側幾公分外。然後將四隻指尖合攏到同一點。</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">搖動太輕。較高的<xliff:g id="setting">%1$s</xliff:g>可偵測較輕的搖動，但可能會將攜帶手機偵測為搖動。</string>
     <string name="gesture_trainer_advice_two_stroke_time">第二下滑動開始得遲。較長的<xliff:g id="setting">%1$s</xliff:g>容許較遲的第二下滑動，而單次滑動在執行前亦會等待較長時間。</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g>已開啟。</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g>已關閉：雙指滑動會捲動應用程式，而來回滑動大多亦會捲動。開啟此設定後，雙指滑動會執行 SandFly 命令，而不會捲動。</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g>已關閉：雙指滑動會捲動應用程式，而來回滑動大多亦會捲動。開啟此設定後，雙指滑動會執行 Karsa 命令，而不會捲動。</string>
     <string name="gesture_trainer_measure_first_stroke">第一下滑動 <xliff:g id="ms">%1$d</xliff:g> 毫秒</string>
     <string name="gesture_trainer_measure_second_stroke">第二下滑動 <xliff:g id="ms">%1$d</xliff:g> 毫秒</string>
     <string name="gesture_trainer_measure_whole_gesture">整個手勢 <xliff:g id="ms">%1$d</xliff:g> 毫秒</string>

@@ -286,7 +286,7 @@ public class ScrollEventInterpreter implements AccessibilityEventListener {
      */
     public final boolean isFromNavigation;
 
-    /** Whether the event comes from SandFly scrolling a list ahead of the focused item. */
+    /** Whether the event comes from Karsa scrolling a list ahead of the focused item. */
     public final boolean isFromScrollAhead;
 
     /** Whether a completed explicit scroll command is still moving the same view. */
@@ -820,7 +820,7 @@ public class ScrollEventInterpreter implements AccessibilityEventListener {
   }
 
   /**
-   * Whether {@code record} is of SandFly scrolling a list ahead of the focused item, or through a
+   * Whether {@code record} is of Karsa scrolling a list ahead of the focused item, or through a
    * list to collect its text; neither scroll says anything.
    */
   private static boolean isScrollAhead(@Nullable ScrollActionRecord record) {

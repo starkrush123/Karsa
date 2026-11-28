@@ -142,7 +142,7 @@ object ItemInspector {
     }
 
   /**
-   * The texts of [node] as SandFly joins them: its description or text, or else the texts of the
+   * The texts of [node] as Karsa joins them: its description or text, or else the texts of the
    * items in it, separated by commas. For trying speech edits on.
    */
   private fun spokenText(node: AccessibilityNodeInfoCompat): String? {
@@ -276,7 +276,7 @@ object ItemInspector {
       }
     }
 
-  /** The text of the item last inspected, as SandFly joins its texts, or null. */
+  /** The text of the item last inspected, as Karsa joins its texts, or null. */
   @JvmStatic
   fun lastText(context: Context): String? =
     SharedPreferencesUtils.getSharedPreferences(context).getString(PREF_LAST_TEXT, null)
