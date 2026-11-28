@@ -27,7 +27,7 @@ jobs:
           - name: phone-full
             tasks: ":assemblePhoneFullDebug"
             apks: true
-          # The Google Play build uses the SandFly add-on.
+          # The Google Play build uses the Karsa add-on.
           - name: phone-play
             tasks: ":assemblePhonePlayDebug :addon:assembleDebug"
             apks: true
