@@ -940,7 +940,7 @@
     <!-- Switch: "Actions available" is spoken for an item with actions of its app, such as Reply on a chat message. Keep "Actions available" as in value_actions_available. [CHAR_LIMIT=NONE] -->
     <string name="title_pref_speak_actions_available">Speak Actions available</string>
     <!-- Switch: "Actions available" is spoken inline with the item instead of after a pause. Keep "Actions available" as in value_actions_available. [CHAR_LIMIT=NONE] -->
-    <string name="title_pref_speak_actions_available_without_pause">Speak Actions available without a pause</string>
+    <string name="title_pref_speak_actions_available_without_pause" tools:ignore="MissingTranslation">Speak Actions available without a pause</string>
     <!--
       Source: Summary subtext for preference to speak roles of elements.
       Description: Explains that TalkBack will speak the element type of a focused item. [CHAR LIMIT=NONE]
