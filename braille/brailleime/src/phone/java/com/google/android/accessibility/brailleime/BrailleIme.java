@@ -1580,7 +1580,7 @@ public class BrailleIme extends InputMethodService {
       emojiSearch.addSpace();
     } else if (touchCount == 1 && direction == Swipe.Direction.LEFT) {
       if (emojiSearch.deleteCell()) {
-        vibrator.vibrate(VibrationType.SPACE_DELETE_OR_MOVE_CURSOR_OR_GRANULARITY);
+        vibrator.vibrate(VibrationType.DELETE);
         BrailleImeTypingSounds.play(this, BrailleImeTypingSounds.Key.DELETE);
       } else {
         vibrator.vibrate(VibrationType.NOTHING_TO_DELETE);

@@ -6686,11 +6686,17 @@
   <!-- Spoken confirmation after resetting Karsa quick settings items to default. [CHAR LIMIT=NONE] -->
   <string name="karsa_quick_settings_reset_done" tools:ignore="MissingTranslation">Karsa quick settings reset to default</string>
   <!-- Intro text at the top of the Karsa quick settings customization screen. [CHAR LIMIT=NONE] -->
-  <string name="karsa_quick_settings_intro" tools:ignore="MissingTranslation">Choose which settings appear in Karsa quick settings. Drag the handle or use Move up and Move down actions to reorder them.</string>
+  <string name="karsa_quick_settings_intro" tools:ignore="MissingTranslation">Select settings to show in Karsa quick settings. Drag the handle or use Move up and Move down actions to change their order.</string>
+  <!-- Section heading showing how many settings are included in Karsa quick settings. [CHAR LIMIT=NONE] -->
+  <string name="karsa_quick_settings_included_count" tools:ignore="MissingTranslation">Included settings (%1$d of %2$d)</string>
   <!-- State description for an item included in Karsa quick settings. [CHAR LIMIT=NONE] -->
   <string name="karsa_quick_settings_selected" tools:ignore="MissingTranslation">Selected</string>
   <!-- State description for an item not included in Karsa quick settings. [CHAR LIMIT=NONE] -->
   <string name="karsa_quick_settings_not_selected" tools:ignore="MissingTranslation">Not selected</string>
+  <!-- Click action label to include an item in Karsa quick settings. [CHAR LIMIT=NONE] -->
+  <string name="karsa_quick_settings_action_include" tools:ignore="MissingTranslation">include</string>
+  <!-- Click action label to remove an item from Karsa quick settings. [CHAR LIMIT=NONE] -->
+  <string name="karsa_quick_settings_action_remove" tools:ignore="MissingTranslation">remove</string>
   <!-- Title of the confirmation dialog before resetting Karsa quick settings. [CHAR LIMIT=NONE] -->
   <string name="karsa_quick_settings_reset_confirm_title" tools:ignore="MissingTranslation">Reset Karsa quick settings?</string>
   <!-- Message of the confirmation dialog before resetting Karsa quick settings. [CHAR LIMIT=NONE] -->

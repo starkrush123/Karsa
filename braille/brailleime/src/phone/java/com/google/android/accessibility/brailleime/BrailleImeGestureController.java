@@ -110,10 +110,11 @@ public class BrailleImeGestureController {
           EMOJI_SEARCH,
           NEXT_BRAILLE_MODE ->
           BrailleImeVibrator.getInstance(context).vibrate(VibrationType.OTHER_GESTURES);
+      case DELETE_CHARACTER_OR_PREVIOUS_ITEM ->
+          BrailleImeVibrator.getInstance(context).vibrate(VibrationType.DELETE);
       case NEXT_GRANULARITY,
           PREVIOUS_GRANULARITY,
           ADD_SPACE_OR_NEXT_ITEM,
-          DELETE_CHARACTER_OR_PREVIOUS_ITEM,
           MOVE_CURSOR_FORWARD,
           MOVE_CURSOR_BACKWARD ->
           BrailleImeVibrator.getInstance(context)

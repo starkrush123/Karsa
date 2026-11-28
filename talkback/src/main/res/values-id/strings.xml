@@ -2876,10 +2876,13 @@
     <string name="karsa_quick_settings_increase">Tambah</string>
     <string name="karsa_quick_settings_reset">Kembalikan ke default</string>
     <string name="karsa_quick_settings_reset_done">Setelan cepat Karsa dikembalikan ke default</string>
-    <string name="karsa_quick_settings_intro">Pilih setelan yang tampil di Setelan cepat Karsa. Seret pegangan atau gunakan tindakan Pindah ke atas dan Pindah ke bawah untuk mengubah urutannya.</string>
+    <string name="karsa_quick_settings_intro">Pilih setelan yang ingin ditampilkan di Setelan cepat Karsa. Seret pegangan atau gunakan tindakan Pindah ke atas dan Pindah ke bawah untuk mengubah urutannya.</string>
+    <string name="karsa_quick_settings_included_count">Setelan disertakan (%1$d dari %2$d)</string>
     <string name="karsa_quick_settings_selected">Dipilih</string>
     <string name="karsa_quick_settings_not_selected">Tidak dipilih</string>
+    <string name="karsa_quick_settings_action_include">sertakan</string>
+    <string name="karsa_quick_settings_action_remove">hapus</string>
     <string name="karsa_quick_settings_reset_confirm_title">Kembalikan Setelan cepat Karsa ke default?</string>
-    <string name="karsa_quick_settings_reset_confirm_message">Tindakan ini mengembalikan daftar item dan urutan ke bawaan.</string>
+    <string name="karsa_quick_settings_reset_confirm_message">Tindakan ini mengembalikan daftar item dan urutannya ke bawaan.</string>
     <string name="karsa_quick_settings_reset_confirm_button">Kembalikan</string>
 </resources>

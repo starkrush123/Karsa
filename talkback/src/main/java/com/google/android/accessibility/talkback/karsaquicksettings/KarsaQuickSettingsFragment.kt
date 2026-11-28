@@ -19,14 +19,24 @@ package com.google.android.accessibility.talkback.karsaquicksettings
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.SharedPreferences
+import android.content.res.ColorStateList
+import android.content.res.Configuration
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.RippleDrawable
+import android.os.Build
 import android.os.Bundle
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.HapticFeedbackConstants
+import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
-import android.view.accessibility.AccessibilityEvent
+import android.widget.Button
+import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -35,10 +45,12 @@ import androidx.appcompat.app.AlertDialog
 import androidx.core.view.AccessibilityDelegateCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import androidx.core.view.children
 import androidx.preference.PreferenceScreen
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.RecyclerViewAccessibilityDelegate
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.talkback.notificationlist.NotificationReplyActivity.Companion.keepButtonCase
@@ -49,8 +61,7 @@ import com.google.android.accessibility.talkback.preference.base.setMoveActions
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 
 /**
- * Customizes which screen reader settings appear in Karsa quick settings and in what order,
- * following iOS Settings > Accessibility > VoiceOver > Quick Settings.
+ * Customizes which screen reader settings appear in Karsa quick settings and in what order.
  */
 class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
   private lateinit var prefs: SharedPreferences
@@ -69,6 +80,18 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
     loadVisibleItems(KarsaQuickSettingsItems.loadConfig(context, prefs))
     preferenceScreen = preferenceManager.createPreferenceScreen(context)
   }
+
+  override fun onCreateRecyclerView(
+    inflater: LayoutInflater,
+    parent: ViewGroup,
+    savedInstanceState: Bundle?,
+  ): RecyclerView =
+    super.onCreateRecyclerView(inflater, parent, savedInstanceState).apply {
+      // PreferenceFragmentCompat attaches PreferenceRecyclerViewAccessibilityDelegate, whose
+      // item delegate is not an ItemDelegate and discards per-item delegates on bind.
+      setAccessibilityDelegateCompat(RecyclerViewAccessibilityDelegate(this))
+      addItemDecoration(RowDividerDecoration(context))
+    }
 
   override fun onCreateAdapter(preferenceScreen: PreferenceScreen): RecyclerView.Adapter<*> =
     adapter
@@ -98,6 +121,8 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
   }
 
   private fun itemIndexFor(adapterPosition: Int): Int = adapterPosition - HEADER_COUNT
+
+  private fun selectedCount(): Int = items.count { it.enabled }
 
   private fun move(fromIndex: Int, toIndex: Int): Boolean {
     if (fromIndex !in items.indices || toIndex !in items.indices || fromIndex == toIndex) {
@@ -144,9 +169,15 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
     listView?.let { announce(it, getString(R.string.karsa_quick_settings_reset_done)) }
   }
 
+  private fun stateLabel(context: Context, selected: Boolean): String =
+    context.getString(
+      if (selected) R.string.karsa_quick_settings_selected
+      else R.string.karsa_quick_settings_not_selected
+    )
+
   private inner class ItemViewHolder(
     root: LinearLayout,
-    private val checkIcon: ImageView,
+    private val checkIndicator: ImageView,
     private val titleView: TextView,
     dragHandle: View,
   ) : RecyclerView.ViewHolder(root) {
@@ -161,13 +192,6 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
           false
         }
       }
-    }
-
-    fun bind(entry: KarsaQuickSettingConfig) {
-      val context = itemView.context
-      val title = KarsaQuickSettingsItems.title(context, entry.id)
-      titleView.text = title
-      updateSelectionState(entry.enabled)
 
       itemView.setOnClickListener {
         val index = itemIndexFor(bindingAdapterPosition)
@@ -176,9 +200,16 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
         items[index] = updated
         save()
         updateSelectionState(updated.enabled)
-        itemView.sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_CLICKED)
+        adapter.notifyItemChanged(0)
+        // API 30+ dispatches CONTENT_CHANGE_TYPE_STATE_DESCRIPTION automatically when
+        // ViewCompat.setStateDescription updates; older APIs need an explicit announcement.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+          announce(itemView, stateLabel(itemView.context, updated.enabled))
+        }
       }
 
+      // Attached once at creation so RecyclerViewAccessibilityDelegate.ItemDelegate saves and
+      // forwards to this delegate across rebinds and recycling.
       ViewCompat.setAccessibilityDelegate(
         itemView,
         object : AccessibilityDelegateCompat() {
@@ -188,29 +219,42 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
           ) {
             super.onInitializeAccessibilityNodeInfo(host, info)
             val index = itemIndexFor(bindingAdapterPosition)
-            val selected = if (index in items.indices) items[index].enabled else entry.enabled
-            info.isSelected = selected
+            if (index !in items.indices) return
+            val entry = items[index]
+            val context = host.context
+            val title = KarsaQuickSettingsItems.title(context, entry.id)
+            info.isCheckable = true
+            info.isChecked = entry.enabled
             info.contentDescription = title
-            info.stateDescription =
+            info.stateDescription = stateLabel(context, entry.enabled)
+            val actionLabel =
               context.getString(
-                if (selected) R.string.karsa_quick_settings_selected
-                else R.string.karsa_quick_settings_not_selected
+                if (entry.enabled) R.string.karsa_quick_settings_action_remove
+                else R.string.karsa_quick_settings_action_include
               )
+            info.addAction(
+              AccessibilityActionCompat(AccessibilityNodeInfoCompat.ACTION_CLICK, actionLabel)
+            )
           }
         },
       )
+    }
+
+    fun bind(entry: KarsaQuickSettingConfig) {
+      val context = itemView.context
+      val title = KarsaQuickSettingsItems.title(context, entry.id)
+      titleView.text = title
+      // Native View.contentDescription ensures the setting name is always exposed to TalkBack.
+      itemView.contentDescription = title
+      updateSelectionState(entry.enabled)
       bindMoveActions()
     }
 
     private fun updateSelectionState(selected: Boolean) {
-      checkIcon.visibility = if (selected) View.VISIBLE else View.INVISIBLE
-      ViewCompat.setStateDescription(
-        itemView,
-        itemView.context.getString(
-          if (selected) R.string.karsa_quick_settings_selected
-          else R.string.karsa_quick_settings_not_selected
-        ),
-      )
+      val context = itemView.context
+      applyCheckIndicator(checkIndicator, selected)
+      titleView.typeface = if (selected) MEDIUM_TYPEFACE else Typeface.DEFAULT
+      ViewCompat.setStateDescription(itemView, stateLabel(context, selected))
     }
 
     fun bindMoveActions() {
@@ -228,11 +272,22 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
     }
   }
 
-  private inner class HeaderViewHolder(root: View) : RecyclerView.ViewHolder(root)
+  private inner class HeaderViewHolder(root: View, private val countView: TextView) :
+    RecyclerView.ViewHolder(root) {
+    fun bindCount() {
+      countView.text =
+        itemView.context.getString(
+          R.string.karsa_quick_settings_included_count,
+          selectedCount(),
+          items.size,
+        )
+    }
+  }
 
-  private inner class ResetViewHolder(root: View) : RecyclerView.ViewHolder(root) {
+  private inner class ResetViewHolder(root: View, resetButton: View) :
+    RecyclerView.ViewHolder(root) {
     init {
-      root.setOnClickListener { confirmReset() }
+      resetButton.setOnClickListener { confirmReset() }
     }
   }
 
@@ -249,42 +304,90 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
       val context = parent.context
       val padH = dp(context, 16)
-      val padV = dp(context, 12)
       if (viewType == VIEW_TYPE_HEADER) {
+        val header =
+          LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(padH, dp(context, 16), padH, dp(context, 8))
+            layoutParams =
+              RecyclerView.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+              )
+          }
         val introView =
           TextView(context).apply {
             text = context.getString(R.string.karsa_quick_settings_intro)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
-            setTextColor(themeColor(context, android.R.attr.textColorSecondary))
-            setPadding(padH, padV, padH, padV)
+            setLineSpacing(0f, 1.3f)
+            setTextColor(secondaryColor(context))
             isFocusable = true
             layoutParams =
-              RecyclerView.LayoutParams(
+              LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT,
               )
           }
-        return HeaderViewHolder(introView)
+        val countView =
+          TextView(context).apply {
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+            typeface = MEDIUM_TYPEFACE
+            setTextColor(context.getColor(R.color.colorAccent))
+            setPadding(0, dp(context, 16), 0, dp(context, 4))
+            isFocusable = true
+            ViewCompat.setAccessibilityHeading(this, true)
+            layoutParams =
+              LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+              )
+          }
+        header.addView(introView)
+        header.addView(countView)
+        return HeaderViewHolder(header, countView)
       }
       if (viewType == VIEW_TYPE_RESET) {
-        val resetView =
-          TextView(context).apply {
-            text = context.getString(R.string.karsa_quick_settings_reset)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
-            setTextColor(themeColor(context, android.R.attr.textColorPrimary))
-            gravity = Gravity.CENTER_VERTICAL
-            minimumHeight = dp(context, 56)
-            setPadding(padH, padV, padH, padV)
-            isFocusable = true
-            isClickable = true
-            background = selectableBackground(context)
+        val footer =
+          FrameLayout(context).apply {
+            setPadding(padH, dp(context, 20), padH, dp(context, 24))
             layoutParams =
               RecyclerView.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT,
               )
           }
-        return ResetViewHolder(resetView)
+        val resetButton =
+          TextView(context).apply {
+            text = context.getString(R.string.karsa_quick_settings_reset)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+            typeface = MEDIUM_TYPEFACE
+            setTextColor(context.getColor(R.color.colorAccent))
+            gravity = Gravity.CENTER
+            minimumHeight = dp(context, 48)
+            setPadding(dp(context, 20), dp(context, 12), dp(context, 20), dp(context, 12))
+            isFocusable = true
+            isClickable = true
+            background = outlinedButtonBackground(context)
+            layoutParams =
+              FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+              )
+          }
+        ViewCompat.setAccessibilityDelegate(
+          resetButton,
+          object : AccessibilityDelegateCompat() {
+            override fun onInitializeAccessibilityNodeInfo(
+              host: View,
+              info: AccessibilityNodeInfoCompat,
+            ) {
+              super.onInitializeAccessibilityNodeInfo(host, info)
+              info.className = Button::class.java.name
+            }
+          },
+        )
+        footer.addView(resetButton)
+        return ResetViewHolder(footer, resetButton)
       }
 
       val row =
@@ -295,6 +398,7 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
           setPadding(padH, 0, dp(context, 4), 0)
           isFocusable = true
           isClickable = true
+          ViewCompat.setScreenReaderFocusable(this, true)
           background = selectableBackground(context)
           layoutParams =
             RecyclerView.LayoutParams(
@@ -302,18 +406,20 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
               ViewGroup.LayoutParams.WRAP_CONTENT,
             )
         }
-      val checkIcon =
+      val checkSize = dp(context, 24)
+      val checkPad = dp(context, 4)
+      val checkIndicator =
         ImageView(context).apply {
-          setImageResource(R.drawable.ic_karsa_quick_settings_check)
+          setPadding(checkPad, checkPad, checkPad, checkPad)
+          scaleType = ImageView.ScaleType.FIT_CENTER
           importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-          val size = dp(context, 24)
-          layoutParams = LinearLayout.LayoutParams(size, size)
+          layoutParams = LinearLayout.LayoutParams(checkSize, checkSize)
         }
       val titleView =
         TextView(context).apply {
           setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
           setTextColor(themeColor(context, android.R.attr.textColorPrimary))
-          setPadding(dp(context, 16), padV, dp(context, 12), padV)
+          setPadding(dp(context, 16), dp(context, 14), dp(context, 8), dp(context, 14))
           importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
           layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         }
@@ -322,20 +428,26 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
       val dragHandle =
         ImageView(context).apply {
           setImageResource(R.drawable.ic_drag_handle)
+          imageTintList = ColorStateList.valueOf(secondaryColor(context))
           setPadding(handlePad, handlePad, handlePad, handlePad)
           importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
           layoutParams = LinearLayout.LayoutParams(handleSize, handleSize)
         }
-      row.addView(checkIcon)
+      row.addView(checkIndicator)
       row.addView(titleView)
       row.addView(dragHandle)
-      return ItemViewHolder(row, checkIcon, titleView, dragHandle)
+      return ItemViewHolder(row, checkIndicator, titleView, dragHandle)
     }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-      val index = itemIndexFor(position)
-      if (holder is ItemViewHolder && index in items.indices) {
-        holder.bind(items[index])
+      when (holder) {
+        is HeaderViewHolder -> holder.bindCount()
+        is ItemViewHolder -> {
+          val index = itemIndexFor(position)
+          if (index in items.indices) {
+            holder.bind(items[index])
+          }
+        }
       }
     }
   }
@@ -368,6 +480,7 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
     override fun onSelectedChanged(viewHolder: RecyclerView.ViewHolder?, actionState: Int) {
       super.onSelectedChanged(viewHolder, actionState)
       if (viewHolder != null && actionState == ItemTouchHelper.ACTION_STATE_DRAG) {
+        viewHolder.itemView.elevation = dp(viewHolder.itemView.context, 4).toFloat()
         viewHolder.itemView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
         announcePosition(viewHolder, R.string.template_item_details_order_picked_up)
       }
@@ -375,10 +488,89 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
 
     override fun clearView(recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder) {
       super.clearView(recyclerView, viewHolder)
+      viewHolder.itemView.elevation = 0f
       save()
       announcePosition(viewHolder, R.string.template_item_details_order_dropped)
     }
   }
+
+  private inner class RowDividerDecoration(context: Context) : RecyclerView.ItemDecoration() {
+    private val insetStart = dp(context, 56).toFloat()
+    private val insetEnd = dp(context, 16).toFloat()
+    private val paint =
+      Paint().apply {
+        color = dividerColor(context)
+        strokeWidth = dp(context, 1).coerceAtLeast(1).toFloat()
+      }
+
+    override fun onDrawOver(canvas: Canvas, parent: RecyclerView, state: RecyclerView.State) {
+      val isRtl = parent.layoutDirection == View.LAYOUT_DIRECTION_RTL
+      val left = if (isRtl) insetEnd else insetStart
+      val right = parent.width - if (isRtl) insetStart else insetEnd
+      for (i in 0 until parent.childCount) {
+        val child = parent.getChildAt(i)
+        val holder = parent.getChildViewHolder(child)
+        if (holder !is ItemViewHolder) continue
+        val index = itemIndexFor(holder.bindingAdapterPosition)
+        if (index < 0 || index >= items.size - 1) continue
+        val y = child.bottom + child.translationY
+        canvas.drawLine(left, y, right, y, paint)
+      }
+    }
+  }
+
+  private fun applyCheckIndicator(view: ImageView, selected: Boolean) {
+    val context = view.context
+    val circle =
+      GradientDrawable().apply {
+        shape = GradientDrawable.OVAL
+        if (selected) {
+          setColor(context.getColor(R.color.colorAccent))
+        } else {
+          setColor(android.graphics.Color.TRANSPARENT)
+          setStroke(dp(context, 2), secondaryColor(context))
+        }
+      }
+    view.background = circle
+    if (selected) {
+      view.setImageResource(R.drawable.ic_karsa_quick_settings_check)
+      val checkTint =
+        context.getColor(
+          if (isNightMode(context)) R.color.google_grey900 else R.color.google_white
+        )
+      view.imageTintList = ColorStateList.valueOf(checkTint)
+    } else {
+      view.setImageDrawable(null)
+    }
+  }
+
+  private fun outlinedButtonBackground(context: Context): RippleDrawable {
+    val outline =
+      GradientDrawable().apply {
+        shape = GradientDrawable.RECTANGLE
+        cornerRadius = dp(context, 12).toFloat()
+        setColor(android.graphics.Color.TRANSPARENT)
+        setStroke(dp(context, 1).coerceAtLeast(1), secondaryColor(context))
+      }
+    val mask =
+      GradientDrawable().apply {
+        shape = GradientDrawable.RECTANGLE
+        cornerRadius = dp(context, 12).toFloat()
+        setColor(android.graphics.Color.WHITE)
+      }
+    val rippleColor = themeColor(context, android.R.attr.colorControlHighlight)
+    return RippleDrawable(ColorStateList.valueOf(rippleColor), outline, mask)
+  }
+
+  private fun isNightMode(context: Context): Boolean =
+    (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+      Configuration.UI_MODE_NIGHT_YES
+
+  private fun secondaryColor(context: Context): Int =
+    context.getColor(if (isNightMode(context)) R.color.google_grey500 else R.color.google_grey700)
+
+  private fun dividerColor(context: Context): Int =
+    context.getColor(if (isNightMode(context)) R.color.google_grey800 else R.color.google_grey300)
 
   private fun dp(context: Context, value: Int): Int =
     TypedValue.applyDimension(
@@ -407,6 +599,7 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
     }
 
   private companion object {
+    val MEDIUM_TYPEFACE: Typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
     const val HEADER_COUNT = 1
     const val FOOTER_COUNT = 1
     const val VIEW_TYPE_HEADER = 0

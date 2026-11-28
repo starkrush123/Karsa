@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Title of the screen with a switch for each sound and each vibration. [CHAR LIMIT=50] -->
     <string name="title_pref_individual_feedback">Individual sounds and vibrations</string>
     <!-- Summary of the entry that opens the individual sounds and vibrations screen. [CHAR LIMIT=NONE] -->
@@ -124,8 +124,10 @@
     <string name="individual_vibration_edge_gesture_back">Edge gesture slide back</string>
     <!-- Vibration when a character is typed on the braille keyboard. [CHAR LIMIT=60] -->
     <string name="individual_vibration_braille_character">Braille keyboard: typing a character</string>
-    <!-- Vibration for space, delete, moving the cursor or changing the reading unit on the braille keyboard. [CHAR LIMIT=60] -->
-    <string name="individual_vibration_braille_space">Braille keyboard: space or delete</string>
+    <!-- Vibration for space, moving the cursor or changing the reading unit on the braille keyboard. [CHAR LIMIT=60] -->
+    <string name="individual_vibration_braille_space">Braille keyboard: space or navigation</string>
+    <!-- Vibration when deleting a character on the braille keyboard. [CHAR LIMIT=60] -->
+    <string name="individual_vibration_braille_delete" tools:ignore="MissingTranslation">Braille keyboard: delete</string>
     <!-- Vibration for a new line or deleting a word on the braille keyboard. [CHAR LIMIT=60] -->
     <string name="individual_vibration_braille_new_line">Braille keyboard: new line or deleting a word</string>
     <!-- Vibration when fingers are held down on the braille keyboard. [CHAR LIMIT=60] -->

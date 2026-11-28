@@ -136,6 +136,7 @@ object IndividualFeedbackSettings {
     listOf(
       FeedbackItem("braille_keyboard_character", R.string.individual_vibration_braille_character),
       FeedbackItem("braille_keyboard_space", R.string.individual_vibration_braille_space),
+      FeedbackItem("braille_keyboard_delete", R.string.individual_vibration_braille_delete),
       FeedbackItem("braille_keyboard_new_line", R.string.individual_vibration_braille_new_line),
       FeedbackItem("braille_keyboard_hold", R.string.individual_vibration_braille_hold),
       FeedbackItem("braille_keyboard_gesture", R.string.individual_vibration_braille_gesture),
