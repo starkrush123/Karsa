@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <!--
     Notification spoken to the user to tell them that TalkBack has been turned on.
     [CHAR_LIMIT=10000]
@@ -203,10 +203,18 @@
   <string name="value_seek_bar">Slider</string>
   <!-- Spoken description of a switch. -->
   <string name="value_switch">Switch</string>
-  <!-- Spoken description of an edit box. -->
-  <string name="value_edit_box">Edit box</string>
-  <!-- Spoken description of the state of an edit box that is currently editing. -->
-  <string name="value_edit_box_editing">Editing</string>
+  <!-- Spoken description of a text field. -->
+  <string name="value_edit_box">Text field</string>
+  <!-- Spoken description of the state of a text field that is currently editing. -->
+  <string name="value_edit_box_editing">Is editing</string>
+  <!-- Spoken description when the cursor is at the start of a text field. -->
+  <string name="value_insertion_point_at_start" tools:ignore="MissingTranslation">Insertion point at start</string>
+  <!-- Spoken description when the cursor is at the end of a text field. -->
+  <string name="value_insertion_point_at_end" tools:ignore="MissingTranslation">Insertion point at end</string>
+  <!-- Spoken description when the cursor is before a word or character in a text field. -->
+  <string name="template_insertion_point_before" tools:ignore="MissingTranslation">Insertion point before <xliff:g id="text" example="world">%1$s</xliff:g></string>
+  <!-- Spoken description of cursor position in a password field without revealing characters. -->
+  <string name="template_insertion_point_at_character" tools:ignore="MissingTranslation">Insertion point at character <xliff:g id="position" example="3">%1$d</xliff:g> of <xliff:g id="length" example="8">%2$d</xliff:g></string>
   <!-- Spoken description of a image. -->
   <string name="value_image">Image</string>
   <!-- Spoken description of the state of an item that has no text label. -->

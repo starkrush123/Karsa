@@ -339,7 +339,7 @@
     <!-- Kind of trigger. [CHAR LIMIT=60] -->
     <string name="script_builder_when_long_click">When an item is long-clicked</string>
     <!-- Kind of trigger. [CHAR LIMIT=60] -->
-    <string name="script_builder_when_input_focus">When an edit field gets input focus</string>
+    <string name="script_builder_when_input_focus">When a text field gets input focus</string>
     <!-- Kind of trigger: runs again and again, while the script runs. [CHAR LIMIT=60] -->
     <string name="script_builder_when_every">Every number of minutes</string>
     <!-- Kind of trigger: runs once a day at a time, while the script runs. [CHAR LIMIT=60] -->

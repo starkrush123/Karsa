@@ -35,7 +35,7 @@
     <!-- Individual sounds and vibrations: control sound for radio buttons. [CHAR LIMIT=60] -->
     <string name="individual_sound_control_radio_button">Control sound: radio button</string>
     <!-- Individual sounds and vibrations: control sound for edit fields. [CHAR LIMIT=60] -->
-    <string name="individual_sound_control_edit_text">Control sound: edit field</string>
+    <string name="individual_sound_control_edit_text">Control sound: text field</string>
     <!-- Individual sounds and vibrations: control sound for drop-down lists. [CHAR LIMIT=60] -->
     <string name="individual_sound_control_combo_box">Control sound: drop-down list</string>
     <!-- Individual sounds and vibrations: control sound for sliders and number pickers. [CHAR LIMIT=60] -->

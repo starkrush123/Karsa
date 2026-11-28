@@ -170,7 +170,7 @@
     <string name="script_builder_when_selection">When the cursor moves</string>
     <string name="script_builder_when_click">When an item is clicked</string>
     <string name="script_builder_when_long_click">When an item is long-clicked</string>
-    <string name="script_builder_when_input_focus">When an edit field gets input focus</string>
+    <string name="script_builder_when_input_focus">When a text field gets input focus</string>
     <string name="script_builder_when_every">Every number of minutes</string>
     <string name="script_builder_when_daily">Every day at a time</string>
     <string name="script_builder_when_button">When a button setting is pressed</string>

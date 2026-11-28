@@ -192,7 +192,7 @@ When you change the reading control or its value with a gesture, Karsa also show
 - **Actions for current item**: **Actions**, **Addresses and numbers**, **Clipboard history**, **Word suggestions**, which moves through the suggestions for the word typed with the Karsa keyboard, and **Proofread**, which moves between spelling and grammar suggestions. See [](#keyboards-word-suggestions). With **Actions** selected, swipe up or down to choose a command for the focused item, then double-tap to run it. Apps can offer commands such as **Reply** or **Archive**.
 - **Basic navigation**: **Default navigation**, **Windows**, **Containers**, **Screen search**, **Vertical navigation**, **Scroll** and **Wrap around**.
 - **Navigate by text**: **Characters**, **Words**, **Lines**, **Sentences** and **Paragraphs**.
-- **Element navigation**: **Headings**, **Links**, **Controls**, **Landmarks**, **Buttons**, **Checkboxes**, **Radio buttons**, **Edit fields**, **Combo boxes**, **Focusable items**, **Images and videos**, **Lists**, **List items**, **Tables**, **Visited links** and **Unvisited links**.
+- **Element navigation**: **Headings**, **Links**, **Controls**, **Landmarks**, **Buttons**, **Checkboxes**, **Radio buttons**, **Text fields**, **Combo boxes**, **Focusable items**, **Images and videos**, **Lists**, **List items**, **Tables**, **Visited links** and **Unvisited links**.
 - **Heading levels**: **Heading 1** to **Heading 6**.
 - **Tables**: **Rows and columns**, **Row** and **Column**.
 - **Speech**: **Speech rate**, **Speak punctuation and symbols**, **Emoji**, **Speak text formatting**, **Spoken language**, **Speech engine**, **Speech volume**, **Audio output device**, **Voice profile**, **Automatic translation** and **Speak only focus moved by the user**.
@@ -225,7 +225,7 @@ Some controls have options, which follow the control in **Current** and are hidd
 
 The **Write the letter of a reading control** command opens a surface on the whole screen. Write a letter on it with one finger, and Karsa selects the next reading control that has that letter, or else the next one whose name starts with it. A tap closes the surface. Handwriting recognition uses a model that Karsa downloads the first time, after you confirm.
 
-**Reading controls** > **Handwriting letters** lists the reading controls with their letters. Choose a control to give it a letter from A to Z, or **None**. Several controls can share a letter; writing it again moves to the next one. Default letters include H for **Headings**, K for **Links**, L for **Lines**, A for **Landmarks**, W for **Words**, C for **Characters**, P for **Paragraphs**, O for **Controls**, B for **Buttons**, E for **Edit fields**, T for **Tables** and S for **Speech rate**.
+**Reading controls** > **Handwriting letters** lists the reading controls with their letters. Choose a control to give it a letter from A to Z, or **None**. Several controls can share a letter; writing it again moves to the next one. Default letters include H for **Headings**, K for **Links**, L for **Lines**, A for **Landmarks**, W for **Words**, C for **Characters**, P for **Paragraphs**, O for **Controls**, B for **Buttons**, E for **Text fields**, T for **Tables** and S for **Speech rate**.
 
 #### Custom reading controls {#commands-custom-reading-controls}
 

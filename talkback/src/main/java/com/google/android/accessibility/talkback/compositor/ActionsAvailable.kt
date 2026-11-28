@@ -18,6 +18,7 @@ package com.google.android.accessibility.talkback.compositor
 
 import android.content.SharedPreferences
 import android.text.TextUtils
+import androidx.core.content.edit
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
@@ -34,8 +35,11 @@ object ActionsAvailable {
   const val TIMING_FOCUS = "focus"
   const val TIMING_AFTER_SPEECH = "after_speech"
 
-  /** Whether "Actions available" is spoken after the item. Off by default. */
+  /** Whether "Actions available" is spoken after the item. On by default. */
   const val PREF_SPEAK = "pref_speak_actions_available"
+
+  /** Set once [migrateSpeakDefault] has run. */
+  const val PREF_SPEAK_DEFAULT_ON = "pref_speak_actions_available_default_on"
 
   /**
    * Whether "Actions available" is spoken inline with the item instead of after the hint delay.
@@ -52,7 +56,22 @@ object ActionsAvailable {
   fun isSoundAfterSpeech(prefs: SharedPreferences): Boolean =
     prefs.getString(PREF_SOUND_TIMING, TIMING_FOCUS) == TIMING_AFTER_SPEECH
 
-  @JvmStatic fun isSpoken(prefs: SharedPreferences): Boolean = prefs.getBoolean(PREF_SPEAK, false)
+  @JvmStatic fun isSpoken(prefs: SharedPreferences): Boolean = prefs.getBoolean(PREF_SPEAK, true)
+
+  /**
+   * Speak Actions available became on by default. Drops a previously saved off value once so the
+   * new default applies for existing users, while preserving future changes.
+   */
+  @JvmStatic
+  fun migrateSpeakDefault(prefs: SharedPreferences) {
+    if (prefs.getBoolean(PREF_SPEAK_DEFAULT_ON, false)) return
+    prefs.edit {
+      if (prefs.contains(PREF_SPEAK) && !prefs.getBoolean(PREF_SPEAK, true)) {
+        remove(PREF_SPEAK)
+      }
+      putBoolean(PREF_SPEAK_DEFAULT_ON, true)
+    }
+  }
 
   @JvmStatic
   fun isSpokenWithoutPause(prefs: SharedPreferences): Boolean =

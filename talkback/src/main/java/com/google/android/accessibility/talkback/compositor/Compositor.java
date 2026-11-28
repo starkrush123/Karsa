@@ -496,12 +496,16 @@ public class Compositor {
    * what was being said about the item.
    */
   void sayClickState(
-      AccessibilityNodeInfoCompat node, CharSequence state, @Nullable EventId eventId) {
+      AccessibilityNodeInfoCompat node,
+      CharSequence state,
+      @Nullable EventId eventId,
+      boolean skipDuplicate) {
     HandleEventOptions options = new HandleEventOptions().source(node);
     options.preparedFeedback =
         EventTypeViewClickedFeedbackRule.clickFeedback()
             .setTtsOutput(Optional.of(state))
             .setQueueMode(QUEUE_MODE_INTERRUPT)
+            .setTtsSkipDuplicate(skipDuplicate)
             .build();
     handleEvent(EVENT_TYPE_VIEW_CLICKED, eventId, options);
   }

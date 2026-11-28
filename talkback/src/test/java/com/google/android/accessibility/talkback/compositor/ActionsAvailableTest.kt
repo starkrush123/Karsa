@@ -116,18 +116,31 @@ class ActionsAvailableTest {
   @Test
   fun bothSettingsKeepTheDefaultBehaviour() {
     val prefs = FakeSharedPreferences()
-    assertFalse(ActionsAvailable.isSpoken(prefs))
+    assertTrue(ActionsAvailable.isSpoken(prefs))
     assertFalse(ActionsAvailable.isSpokenWithoutPause(prefs))
     assertFalse(ActionsAvailable.isSoundAfterSpeech(prefs))
     prefs
       .edit()
       .putString(ActionsAvailable.PREF_SOUND_TIMING, ActionsAvailable.TIMING_AFTER_SPEECH)
-      .putBoolean(ActionsAvailable.PREF_SPEAK, true)
+      .putBoolean(ActionsAvailable.PREF_SPEAK, false)
       .putBoolean(ActionsAvailable.PREF_SPEAK_WITHOUT_PAUSE, true)
       .apply()
     assertTrue(ActionsAvailable.isSoundAfterSpeech(prefs))
-    assertTrue(ActionsAvailable.isSpoken(prefs))
+    assertFalse(ActionsAvailable.isSpoken(prefs))
     assertTrue(ActionsAvailable.isSpokenWithoutPause(prefs))
+  }
+
+  @Test
+  fun migrateSpeakDefaultRunsOnceAndPreservesLaterOffChoice() {
+    val prefs = FakeSharedPreferences()
+    prefs.edit().putBoolean(ActionsAvailable.PREF_SPEAK, false).apply()
+
+    ActionsAvailable.migrateSpeakDefault(prefs)
+    assertTrue(ActionsAvailable.isSpoken(prefs))
+
+    prefs.edit().putBoolean(ActionsAvailable.PREF_SPEAK, false).apply()
+    ActionsAvailable.migrateSpeakDefault(prefs)
+    assertFalse(ActionsAvailable.isSpoken(prefs))
   }
 
   @Test

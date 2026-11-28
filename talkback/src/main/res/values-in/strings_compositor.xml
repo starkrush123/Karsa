@@ -46,8 +46,12 @@
   <string name="value_button">Tombol</string>
   <string name="value_seek_bar">Penggeser</string>
   <string name="value_switch">Sakelar</string>
-  <string name="value_edit_box">Kolom teks</string>
-  <string name="value_edit_box_editing">Mengedit</string>
+  <string name="value_edit_box">Bidang teks</string>
+  <string name="value_edit_box_editing">Sedang mengedit</string>
+  <string name="value_insertion_point_at_start">Titik sisip di awal</string>
+  <string name="value_insertion_point_at_end">Titik sisip di akhir</string>
+  <string name="template_insertion_point_before">Titik sisip sebelum <xliff:g id="text" example="dunia">%1$s</xliff:g></string>
+  <string name="template_insertion_point_at_character">Titik sisip di karakter <xliff:g id="position" example="3">%1$d</xliff:g> dari <xliff:g id="length" example="8">%2$d</xliff:g></string>
   <string name="value_image">Gambar</string>
   <string name="value_unlabelled">Tak berlabel</string>
   <string name="value_pager">Tampilan multihalaman</string>

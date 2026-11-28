@@ -53,9 +53,9 @@
     <!-- Gesture action: move to the next radio button on a web page. [CHAR LIMIT=40] -->
     <string name="shortcut_next_radio">Next radio button</string>
     <!-- Gesture action: move to the previous edit field on a web page. [CHAR LIMIT=40] -->
-    <string name="shortcut_previous_edit_field">Previous edit field</string>
+    <string name="shortcut_previous_edit_field">Previous text field</string>
     <!-- Gesture action: move to the next edit field on a web page. [CHAR LIMIT=40] -->
-    <string name="shortcut_next_edit_field">Next edit field</string>
+    <string name="shortcut_next_edit_field">Next text field</string>
     <!-- Gesture action: move to the previous combo box on a web page. [CHAR LIMIT=40] -->
     <string name="shortcut_previous_combobox">Previous combo box</string>
     <!-- Gesture action: move to the next combo box on a web page. [CHAR LIMIT=40] -->

@@ -25,8 +25,8 @@
   <string name="shortcut_next_checkbox">Next tick box</string>
   <string name="shortcut_previous_radio">Previous radio button</string>
   <string name="shortcut_next_radio">Next radio button</string>
-  <string name="shortcut_previous_edit_field">Previous edit field</string>
-  <string name="shortcut_next_edit_field">Next edit field</string>
+  <string name="shortcut_previous_edit_field">Previous text field</string>
+  <string name="shortcut_next_edit_field">Next text field</string>
   <string name="shortcut_previous_combobox">Previous combo box</string>
   <string name="shortcut_next_combobox">Next combo box</string>
   <string name="shortcut_previous_focusable_item">Previous focusable item</string>

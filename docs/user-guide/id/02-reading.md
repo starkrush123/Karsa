@@ -109,7 +109,7 @@ Kontrol pembacaan berikut berpindah ke item berikutnya atau sebelumnya dari satu
 - **Penelusuran layar**: hasil dari penelusuran layar terakhir. Lihat [](#reading-search).
 - **Gulir**: menggulir daftar maju saat Anda menggeser ke bawah dan mundur saat Anda menggeser ke atas. Jika daftar tidak merespons pengguliran, Karsa mengirim geseran ke daftar tersebut. Tidak ada dalam daftar secara default.
 
-Kontrol pembacaan di bawah **Navigasi elemen** dan **Tingkat judul** pada layar **Kontrol pembacaan**, seperti **Penunjuk**, **Tombol**, **Kolom teks**, **Daftar**, dan **Tabel**, berpindah berdasarkan elemen halaman web, dan juga berfungsi di aplikasi. Lihat [](#web).
+Kontrol pembacaan di bawah **Navigasi elemen** dan **Tingkat judul** pada layar **Kontrol pembacaan**, seperti **Penunjuk**, **Tombol**, **Bidang teks**, **Daftar**, dan **Tabel**, berpindah berdasarkan elemen halaman web, dan juga berfungsi di aplikasi. Lihat [](#web).
 
 **Kontrol pembacaan** > **Tautan dan Kontrol hanya di konten web**, yang nonaktif secara default, menyembunyikan **Tautan** dan **Kontrol** dari daftar saat berada di luar konten web. Gerakan dan pintasan keyboard untuk tautan atau kontrol berikutnya maupun sebelumnya tetap berfungsi di mana saja.
 

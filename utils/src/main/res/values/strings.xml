@@ -71,7 +71,7 @@
     <!-- Announced when the user changes reading mode in web content to read a single checkbox at a time. [CHAR_LIMIT=NONE] -->
     <string name="granularity_web_checkbox">Checkboxes</string>
     <!-- Announced when the user changes reading mode in web content to read a single edit field at a time. [CHAR_LIMIT=NONE] -->
-    <string name="granularity_web_editfield">Edit fields</string>
+    <string name="granularity_web_editfield">Text fields</string>
     <!-- Announced when the user changes reading mode in web content to read a single focusable item at a time. [CHAR_LIMIT=NONE] -->
     <string name="granularity_web_focusable">Focusable items</string>
     <!-- Announced when the user changes reading mode in web content to read a single section heading 1 at a time. [CHAR_LIMIT=NONE] -->

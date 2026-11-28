@@ -21,6 +21,7 @@ import android.os.SystemClock
 import android.text.TextUtils
 import android.view.accessibility.AccessibilityEvent
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import com.google.android.accessibility.talkback.compositor.roledescription.InsertionPoint
 import com.google.android.accessibility.talkback.compositor.rule.EventTypeViewClickedFeedbackRule
 import com.google.android.accessibility.talkback.scripting.Scripts
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
@@ -62,11 +63,11 @@ class ClickFeedback(
       return true
     }
     val after = stateOf(items) ?: return true
-    if (TextUtils.equals(after.text, before?.text) || Scripts.isSilenced(after.node)) {
+    if ((!after.repeat && TextUtils.equals(after.text, before?.text)) || Scripts.isSilenced(after.node)) {
       return true
     }
     sent.said = after.text.toString()
-    compositor.sayClickState(after.node, after.text, eventId)
+    compositor.sayClickState(after.node, after.text, eventId, !after.repeat)
     return true
   }
 
@@ -126,13 +127,23 @@ class ClickFeedback(
     return if (any) items else null
   }
 
-  private class State(val node: AccessibilityNodeInfoCompat, val text: CharSequence)
+  private class State(
+    val node: AccessibilityNodeInfoCompat,
+    val text: CharSequence,
+    val repeat: Boolean = false,
+  )
 
   /**
-   * What a click says of [items], the target first: a checked state, as the app's click event says
-   * it, or else a state description, as the app's state change event says it.
+   * What a click says of [items], the target first: an editing text field's insertion point, a
+   * checked state, as the app's click event says it, or else a state description, as the app's
+   * state change event says it.
    */
   private fun stateOf(items: List<AccessibilityNodeInfoCompat>): State? {
+    val target = items[0]
+    // Clicking an already-focused text field still announces its editing state and cursor position.
+    if (AccessibilityNodeInfoUtils.isEditField(target) && target.isFocused) {
+      return State(target, InsertionPoint.editingState(context, target), repeat = true)
+    }
     for (node in items) {
       val checked =
         EventTypeViewClickedFeedbackRule.getNodeCheckedStateText(node, context, globalVariables)
@@ -158,7 +169,8 @@ class ClickFeedback(
       .toString()
 
   private fun hasState(node: AccessibilityNodeInfoCompat): Boolean =
-    node.isCheckable ||
+    AccessibilityNodeInfoUtils.isEditField(node) ||
+      node.isCheckable ||
       AccessibilityNodeInfoUtils.isExpandable(node) ||
       AccessibilityNodeInfoUtils.isCollapsible(node) ||
       !TextUtils.isEmpty(AccessibilityNodeInfoUtils.getState(node))

@@ -124,8 +124,11 @@ public final class EditTextDescription implements RoleDescription {
       arrayList.add(stateDescription);
     }
     if (node.isFocused() && globalVariables.isKeyBoardActive()) {
-      // Editing,  isCurrentlyEditing
       arrayList.add(context.getString(R.string.value_edit_box_editing));
+      CharSequence insertionPoint = InsertionPoint.describe(context, node);
+      if (!TextUtils.isEmpty(insertionPoint)) {
+        arrayList.add(insertionPoint);
+      }
     }
     if (globalVariables.getSelectionModeActive()) {
       // Selection mode on

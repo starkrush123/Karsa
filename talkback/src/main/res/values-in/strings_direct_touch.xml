@@ -5,7 +5,7 @@
     <string name="direct_touch_tile_label">Sentuhan langsung</string>
     <string name="title_pref_direct_touch">Sentuhan langsung</string>
     <string name="pref_direct_touch_master">Sentuhan langsung</string>
-    <string name="pref_direct_touch_master_summary">Meneruskan sentuhan langsung ke aplikasi yang Anda pilih di bawah, dan mengembalikannya ke Karsa untuk dialog, kolom teks, keyboard, dan layar sistem.</string>
+    <string name="pref_direct_touch_master_summary">Meneruskan sentuhan langsung ke aplikasi yang Anda pilih di bawah, dan mengembalikannya ke Karsa untuk dialog, bidang teks, keyboard, dan layar sistem.</string>
     <string name="pref_direct_touch_speech">Ucapkan saat sentuhan langsung berubah</string>
     <string name="pref_direct_touch_haptics">Bergetar saat sentuhan langsung berubah</string>
     <string name="pref_direct_touch_backup">Cadangkan setelan</string>

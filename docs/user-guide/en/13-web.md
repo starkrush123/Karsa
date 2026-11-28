@@ -38,7 +38,7 @@ You can add these reading controls on the **Reading controls** screen, under **E
 - **Buttons**
 - **Checkboxes**
 - **Radio buttons**
-- **Edit fields**
+- **Text fields**
 - **Combo boxes**: combo boxes, such as drop-down menus.
 - **Focusable items**: items that can take input focus.
 - **Images and videos**
@@ -68,7 +68,7 @@ Every element reading control, gesture and keyboard shortcut also works in apps,
 | Buttons | Buttons, image buttons and floating action buttons. |
 | Checkboxes | Check boxes, switches and toggle buttons. |
 | Radio buttons | Radio buttons. |
-| Edit fields | Text fields. |
+| Text fields | Fields where you enter text. |
 | Combo boxes | Drop-down lists. |
 | Focusable items | Items that can take input focus. |
 | Images and videos | Images, including images that you can activate. |

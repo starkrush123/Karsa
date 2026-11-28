@@ -9,7 +9,7 @@
     <string name="individual_sound_control_button">Control sound: button</string>
     <string name="individual_sound_control_checkbox">Control sound: tick box</string>
     <string name="individual_sound_control_radio_button">Control sound: radio button</string>
-    <string name="individual_sound_control_edit_text">Control sound: edit field</string>
+    <string name="individual_sound_control_edit_text">Control sound: text field</string>
     <string name="individual_sound_control_combo_box">Control sound: drop-down list</string>
     <string name="individual_sound_control_slider">Control sound: slider</string>
     <string name="individual_sound_control_link">Control sound: link</string>

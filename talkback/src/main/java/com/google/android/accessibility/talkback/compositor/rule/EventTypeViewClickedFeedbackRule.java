@@ -28,6 +28,7 @@ import com.google.android.accessibility.talkback.compositor.Compositor.HandleEve
 import com.google.android.accessibility.talkback.compositor.EventFeedback;
 import com.google.android.accessibility.talkback.compositor.GlobalVariables;
 import com.google.android.accessibility.talkback.compositor.TalkBackFeedbackProvider;
+import com.google.android.accessibility.talkback.compositor.roledescription.InsertionPoint;
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
 import com.google.android.accessibility.utils.Role;
 import com.google.android.accessibility.utils.StringBuilderUtils;
@@ -65,8 +66,13 @@ public final class EventTypeViewClickedFeedbackRule {
           boolean tappedKey =
               AccessibilityNodeInfoUtils.isKeyboard(eventOptions.sourceNode)
                   && globalVariables.takeTapToTypeClick(SystemClock.uptimeMillis());
+          boolean focusedEditField =
+              eventOptions.sourceNode != null
+                  && AccessibilityNodeInfoUtils.isEditField(eventOptions.sourceNode)
+                  && eventOptions.sourceNode.isFocused();
           return clickFeedback()
               .setTtsOutput(computeTtsOutput(eventOptions.sourceNode, context, globalVariables))
+              .setTtsSkipDuplicate(!focusedEditField)
               .setEarcon(tappedKey ? -1 : CLICK_EARCON)
               .setHaptic(tappedKey ? -1 : CLICK_HAPTIC)
               .build();
@@ -95,6 +101,8 @@ public final class EventTypeViewClickedFeedbackRule {
     if (node == null) {
       LogUtils.v(TAG, "source node is null");
       return Optional.empty();
+    } else if (AccessibilityNodeInfoUtils.isEditField(node) && node.isFocused()) {
+      return Optional.of(InsertionPoint.editingState(context, node));
     } else {
       // TtsOutput fallbacks [checkedState, selectedState, collapsedOrExpandedState]
       CharSequence checkedState = getViewCheckStateText(node, context, globalvariables);

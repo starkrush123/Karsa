@@ -25,8 +25,8 @@
   <string name="shortcut_next_checkbox">Kotak centang berikutnya</string>
   <string name="shortcut_previous_radio">Tombol pilihan sebelumnya</string>
   <string name="shortcut_next_radio">Tombol pilihan berikutnya</string>
-  <string name="shortcut_previous_edit_field">Kolom teks sebelumnya</string>
-  <string name="shortcut_next_edit_field">Kolom teks berikutnya</string>
+  <string name="shortcut_previous_edit_field">Bidang teks sebelumnya</string>
+  <string name="shortcut_next_edit_field">Bidang teks berikutnya</string>
   <string name="shortcut_previous_combobox">Kotak kombinasi sebelumnya</string>
   <string name="shortcut_next_combobox">Kotak kombinasi berikutnya</string>
   <string name="shortcut_previous_focusable_item">Item yang dapat difokuskan sebelumnya</string>

@@ -191,7 +191,7 @@ Saat Anda mengubah kontrol pembacaan atau nilainya dengan gerakan, Karsa juga me
 - **Tindakan untuk item saat ini**: **Tindakan**, **Alamat dan nomor**, **Histori papan klip**, **Saran kata**, yang berpindah di antara saran untuk kata yang diketik dengan Keyboard Karsa, dan **Periksa tata bahasa**, yang berpindah di antara saran ejaan dan tata bahasa. Lihat [](#keyboards-word-suggestions).
 - **Navigasi dasar**: **Navigasi default**, **Jendela**, **Penampung**, **Penelusuran layar**, **Navigasi vertikal**, **Gulir**, dan **Lanjutkan dari ujung lain**.
 - **Navigasi menurut teks**: **Karakter**, **Kata**, **Baris**, **Kalimat**, dan **Paragraf**.
-- **Navigasi elemen**: **Judul**, **Tautan**, **Kontrol**, **Penunjuk**, **Tombol**, **Kotak centang**, **Tombol pilihan**, **Kolom teks**, **Kotak kombinasi**, **Item yang dapat difokuskan**, **Gambar dan video**, **Daftar**, **Item daftar**, **Tabel**, **Tautan yang telah dikunjungi**, dan **Tautan yang belum dikunjungi**.
+- **Navigasi elemen**: **Judul**, **Tautan**, **Kontrol**, **Penunjuk**, **Tombol**, **Kotak centang**, **Tombol pilihan**, **Bidang teks**, **Kotak kombinasi**, **Item yang dapat difokuskan**, **Gambar dan video**, **Daftar**, **Item daftar**, **Tabel**, **Tautan yang telah dikunjungi**, dan **Tautan yang belum dikunjungi**.
 - **Tingkat judul**: **Judul 1** hingga **Judul 6**.
 - **Tabel**: **Baris dan kolom**, **Baris**, dan **Kolom**.
 - **Ucapan**: **Kecepatan bicara**, **Ucapkan tanda baca dan simbol**, **Emoji**, **Ucapkan pemformatan teks**, **Bahasa lisan**, **Mesin ucapan**, **Volume ucapan**, **Perangkat output audio**, **Profil suara**, **Terjemahan otomatis**, dan **Ucapkan hanya fokus yang dipindahkan pengguna**.
@@ -224,7 +224,7 @@ Beberapa kontrol memiliki opsi, yang muncul setelah kontrol tersebut di **Saat i
 
 Perintah **Tulis huruf kontrol pembacaan** membuka permukaan di seluruh layar. Tulis sebuah huruf di permukaannya dengan satu jari, dan Karsa akan memilih kontrol pembacaan berikutnya yang menggunakan huruf tersebut, atau kontrol berikutnya yang namanya diawali huruf itu. Satu ketukan menutup permukaan tersebut. Pengenalan tulisan tangan menggunakan model yang diunduh Karsa saat pertama kali digunakan setelah Anda mengonfirmasi.
 
-**Kontrol pembacaan** > **Huruf tulisan tangan** mencantumkan kontrol pembacaan beserta hurufnya. Pilih sebuah kontrol untuk memberinya huruf dari A hingga Z, atau **Tidak ada**. Beberapa kontrol dapat berbagi huruf yang sama. Menulis huruf itu lagi akan berpindah ke kontrol berikutnya. Huruf default mencakup H untuk **Judul**, K untuk **Tautan**, L untuk **Baris**, A untuk **Penunjuk**, W untuk **Kata**, C untuk **Karakter**, P untuk **Paragraf**, O untuk **Kontrol**, B untuk **Tombol**, E untuk **Kolom teks**, T untuk **Tabel**, dan S untuk **Kecepatan bicara**.
+**Kontrol pembacaan** > **Huruf tulisan tangan** mencantumkan kontrol pembacaan beserta hurufnya. Pilih sebuah kontrol untuk memberinya huruf dari A hingga Z, atau **Tidak ada**. Beberapa kontrol dapat berbagi huruf yang sama. Menulis huruf itu lagi akan berpindah ke kontrol berikutnya. Huruf default mencakup H untuk **Judul**, K untuk **Tautan**, L untuk **Baris**, A untuk **Penunjuk**, W untuk **Kata**, C untuk **Karakter**, P untuk **Paragraf**, O untuk **Kontrol**, B untuk **Tombol**, E untuk **Bidang teks**, T untuk **Tabel**, dan S untuk **Kecepatan bicara**.
 
 #### Kontrol pembacaan kustom {#commands-custom-reading-controls}
 

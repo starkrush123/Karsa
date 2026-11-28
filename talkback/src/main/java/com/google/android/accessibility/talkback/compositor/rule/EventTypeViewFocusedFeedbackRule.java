@@ -92,6 +92,12 @@ public final class EventTypeViewFocusedFeedbackRule {
     if (willTakeAccessibilityFocus(eventOptions.sourceNode)) {
       return "";
     }
+    // Clicking an already-focused text field announces editing and insertion point on click.
+    if (eventOptions.sourceNode != null
+        && AccessibilityNodeInfoUtils.isEditField(eventOptions.sourceNode)
+        && eventOptions.sourceNode.isAccessibilityFocused()) {
+      return "";
+    }
     return AccessibilityEventFeedbackUtils.getEventContentDescriptionOrEventAggregateText(
         eventOptions.eventObject, globalVariables.getUserPreferredLocale());
   }

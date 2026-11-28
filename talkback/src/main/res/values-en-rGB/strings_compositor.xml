@@ -46,8 +46,8 @@
   <string name="value_button">Button</string>
   <string name="value_seek_bar">Slider</string>
   <string name="value_switch">Switch</string>
-  <string name="value_edit_box">Edit box</string>
-  <string name="value_edit_box_editing">Editing</string>
+  <string name="value_edit_box">Text field</string>
+  <string name="value_edit_box_editing">Is editing</string>
   <string name="value_image">Image</string>
   <string name="value_unlabelled">Unlabelled</string>
   <string name="value_pager">Multi-page view</string>

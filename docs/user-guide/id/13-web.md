@@ -38,7 +38,7 @@ Anda dapat menambahkan kontrol pembacaan berikut di layar **Kontrol pembacaan**,
 - **Tombol**
 - **Kotak centang**
 - **Tombol pilihan**
-- **Kolom teks**
+- **Bidang teks**
 - **Kotak kombinasi**: kotak kombinasi, seperti menu drop-down.
 - **Item yang dapat difokuskan**: item yang dapat menerima fokus input.
 - **Gambar dan video**
@@ -68,7 +68,7 @@ Setiap kontrol pembacaan elemen, gerakan, dan pintasan keyboard juga berfungsi d
 | Tombol | Tombol, tombol gambar, dan tombol tindakan mengambang. |
 | Kotak centang | Kotak centang, sakelar, dan tombol alih. |
 | Tombol pilihan | Tombol pilihan. |
-| Kolom teks | Kolom teks. |
+| Bidang teks | Bidang tempat Anda memasukkan teks. |
 | Kotak kombinasi | Daftar drop-down. |
 | Item yang dapat difokuskan | Item yang dapat menerima fokus input. |
 | Gambar dan video | Gambar, termasuk gambar yang dapat Anda aktifkan. |

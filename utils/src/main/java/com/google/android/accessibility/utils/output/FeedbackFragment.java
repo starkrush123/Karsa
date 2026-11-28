@@ -79,6 +79,9 @@ public class FeedbackFragment {
    */
   private int startIndexInFeedbackItem = 0;
 
+  /** Silence in milliseconds inserted before this fragment starts speaking. */
+  private int pauseBeforeMs = 0;
+
   /**
    * The start index that {@link #mText} is going to be spoken from.
    *
@@ -130,6 +133,7 @@ public class FeedbackFragment {
         fragment.getHaptics(),
         fragment.getSpeechParams(),
         fragment.getNonSpeechParams());
+    this.pauseBeforeMs = fragment.pauseBeforeMs;
   }
 
   /** @return The text of this fragment */
@@ -228,6 +232,16 @@ public class FeedbackFragment {
     return startIndexInFeedbackItem;
   }
 
+  /** Returns silence in milliseconds to insert before speaking this fragment. */
+  public int getPauseBeforeMs() {
+    return pauseBeforeMs;
+  }
+
+  /** Sets silence in milliseconds to insert before speaking this fragment. */
+  public void setPauseBeforeMs(int pauseBeforeMs) {
+    this.pauseBeforeMs = Math.max(0, pauseBeforeMs);
+  }
+
   /** @param utteranceStartIndex the index of utterance that TextToSpeech is going to read from. */
   void recordFragmentStartIndex(int utteranceStartIndex) {
     this.fragmentStartIndex = utteranceStartIndex;
@@ -261,6 +275,8 @@ public class FeedbackFragment {
         + mNonSpeechParams
         + "fragmentStartIndex:"
         + fragmentStartIndex
+        + ", pauseBeforeMs:"
+        + pauseBeforeMs
         + "}";
   }
 
@@ -272,6 +288,7 @@ public class FeedbackFragment {
     hashCode = 31 * hashCode + (mHaptics == null ? 0 : mHaptics.hashCode());
     hashCode = 31 * hashCode + getBundleHashCode(mSpeechParams);
     hashCode = 31 * hashCode + getBundleHashCode(mNonSpeechParams);
+    hashCode = 31 * hashCode + pauseBeforeMs;
     return hashCode;
   }
 
@@ -307,6 +324,10 @@ public class FeedbackFragment {
     //noinspection SimplifiableIfStatement
     if (objectsNotEqual(mEarcons, fragment.mEarcons)
         || objectsNotEqual(mHaptics, fragment.mHaptics)) {
+      return false;
+    }
+
+    if (pauseBeforeMs != fragment.pauseBeforeMs) {
       return false;
     }
 

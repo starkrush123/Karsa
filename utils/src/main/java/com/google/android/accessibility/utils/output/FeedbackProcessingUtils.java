@@ -120,6 +120,44 @@ public class FeedbackProcessingUtils {
       @Nullable Bundle speechParams,
       @Nullable Bundle nonSpeechParams,
       @Nullable EventId eventId) {
+    return generateFeedbackItemFromInput(
+        context,
+        text,
+        usePunctuation,
+        inlineFormattingHistory,
+        formattingOptions,
+        formattingFeedbackMode,
+        removeUnnecessarySpans,
+        earcons,
+        haptics,
+        flags,
+        utteranceGroup,
+        speechParams,
+        nonSpeechParams,
+        eventId,
+        /* separatorPauseMs= */ 0);
+  }
+
+  /**
+   * Produces a populated {@link FeedbackItem}, optionally splitting compositor item parts
+   * separated by {@link SpannableUtils.IdentifierSpan} with {@code separatorPauseMs} of silence.
+   */
+  public static FeedbackItem generateFeedbackItemFromInput(
+      Context context,
+      CharSequence text,
+      boolean usePunctuation,
+      InlineFormattingHistory inlineFormattingHistory,
+      int formattingOptions,
+      int formattingFeedbackMode,
+      boolean removeUnnecessarySpans,
+      @Nullable Set<Integer> earcons,
+      @Nullable Set<Integer> haptics,
+      int flags,
+      int utteranceGroup,
+      @Nullable Bundle speechParams,
+      @Nullable Bundle nonSpeechParams,
+      @Nullable EventId eventId,
+      int separatorPauseMs) {
     final FeedbackItem feedbackItem = new FeedbackItem(eventId);
     final FeedbackFragment initialFragment =
         new FeedbackFragment(text, earcons, haptics, speechParams, nonSpeechParams);
@@ -142,7 +180,11 @@ public class FeedbackProcessingUtils {
         inlineFormattingHistory,
         formattingOptions,
         formattingFeedbackMode,
-        removeUnnecessarySpans);
+        removeUnnecessarySpans,
+        separatorPauseMs);
+    if (separatorPauseMs > 0) {
+      splitIdentifierSeparators(feedbackItem, separatorPauseMs);
+    }
     if (usePunctuation) {
       aggressiveChunking(feedbackItem, aggressiveChunking);
     }
@@ -419,6 +461,26 @@ public class FeedbackProcessingUtils {
       int formattingOptions,
       int formattingFeedbackMode,
       boolean removeUnnecessarySpans) {
+    addFormattingCharacteristics(
+        context,
+        item,
+        usePunctuation,
+        inlineFormattingHistory,
+        formattingOptions,
+        formattingFeedbackMode,
+        removeUnnecessarySpans,
+        /* separatorPauseMs= */ 0);
+  }
+
+  private static void addFormattingCharacteristics(
+      Context context,
+      FeedbackItem item,
+      boolean usePunctuation,
+      InlineFormattingHistory inlineFormattingHistory,
+      int formattingOptions,
+      int formattingFeedbackMode,
+      boolean removeUnnecessarySpans,
+      int separatorPauseMs) {
     TextFormattingInfo previousTextFormattingInfo =
         new TextFormattingInfo(context, inlineFormattingHistory, formattingOptions);
     Map<Integer, TextFormattingInfo> formattingInfos = new LinkedHashMap<>();
@@ -453,6 +515,7 @@ public class FeedbackProcessingUtils {
       int len = spannable.length();
       int next;
       boolean isFirstFragment = true;
+      boolean pendingSeparatorPause = false;
       for (int begin = 0; begin < len; begin = next) {
         next =
             nextSpanTransition(
@@ -515,6 +578,9 @@ public class FeedbackProcessingUtils {
                 /* shouldTrim= */ false);
 
         if (isIdentifier) {
+          if (separatorPauseMs > 0 && !isFirstFragment) {
+            pendingSeparatorPause = true;
+          }
           if (subString.length() == 1) {
             continue;
           } else {
@@ -522,6 +588,9 @@ public class FeedbackProcessingUtils {
             // such leading space in such case.
             subString =
                 subString.subSequence((subString.charAt(1) == ' ') ? 2 : 1, subString.length());
+            if (subString.length() == 0) {
+              continue;
+            }
           }
         }
         if (isFirstFragment) {
@@ -533,6 +602,10 @@ public class FeedbackProcessingUtils {
         } else {
           // Otherwise, add after the last fragment processed/added.
           newFragment = new FeedbackFragment(subString, /* speechParams= */ null);
+          if (pendingSeparatorPause) {
+            newFragment.setPauseBeforeMs(separatorPauseMs);
+            pendingSeparatorPause = false;
+          }
           ++i;
           newFragment.setStartIndexInFeedbackItem(begin);
           item.addFragmentAtPosition(newFragment, i);
@@ -688,9 +761,125 @@ public class FeedbackProcessingUtils {
     fragment.addEarcon(R.raw.hyperlink);
   }
 
+  /**
+   * Splits fragments at compositor {@link SpannableUtils.IdentifierSpan} separators so each part
+   * plays as its own TTS fragment with {@code separatorPauseMs} of silence before it.
+   */
+  @VisibleForTesting
+  static void splitIdentifierSeparators(FeedbackItem item, int separatorPauseMs) {
+    if (separatorPauseMs <= 0) {
+      return;
+    }
+    for (int i = 0; i < item.getFragments().size(); i++) {
+      FeedbackFragment fragment = item.getFragments().get(i);
+      CharSequence text = fragment.getText();
+      if (!(text instanceof Spanned spanned) || text.length() == 0) {
+        continue;
+      }
+      SpannableUtils.IdentifierSpan[] idSpans =
+          spanned.getSpans(0, spanned.length(), SpannableUtils.IdentifierSpan.class);
+      if (idSpans.length == 0) {
+        continue;
+      }
+      Arrays.sort(
+          idSpans, (a, b) -> Integer.compare(spanned.getSpanStart(a), spanned.getSpanStart(b)));
+
+      List<SpanAndRange> preservedSpans = new ArrayList<>();
+      for (SpanAndRange range : formInRangeSpans(text, text.length())) {
+        if (!(range.span instanceof SpannableUtils.IdentifierSpan)) {
+          preservedSpans.add(range);
+        }
+      }
+
+      List<int[]> pieces = new ArrayList<>();
+      int segStart = 0;
+      boolean afterSeparator = false;
+      for (SpannableUtils.IdentifierSpan span : idSpans) {
+        int spanStart = spanned.getSpanStart(span);
+        int spanEnd = spanned.getSpanEnd(span);
+        if (spanStart < segStart) {
+          segStart = Math.max(segStart, spanEnd);
+          continue;
+        }
+        int trimStart = segStart;
+        int trimEnd = spanStart;
+        while (trimStart < trimEnd && Character.isWhitespace(text.charAt(trimStart))) {
+          trimStart++;
+        }
+        while (trimEnd > trimStart && Character.isWhitespace(text.charAt(trimEnd - 1))) {
+          trimEnd--;
+        }
+        if (trimStart < trimEnd) {
+          int pause =
+              pieces.isEmpty()
+                  ? (afterSeparator && fragment.getPauseBeforeMs() == 0
+                      ? separatorPauseMs
+                      : fragment.getPauseBeforeMs())
+                  : separatorPauseMs;
+          pieces.add(new int[] {trimStart, trimEnd, pause});
+        }
+        afterSeparator = true;
+        segStart = spanEnd;
+      }
+      int tailStart = segStart;
+      int tailEnd = text.length();
+      while (tailStart < tailEnd && Character.isWhitespace(text.charAt(tailStart))) {
+        tailStart++;
+      }
+      while (tailEnd > tailStart && Character.isWhitespace(text.charAt(tailEnd - 1))) {
+        tailEnd--;
+      }
+      if (tailStart < tailEnd) {
+        int pause =
+            pieces.isEmpty()
+                ? (afterSeparator && fragment.getPauseBeforeMs() == 0
+                    ? separatorPauseMs
+                    : fragment.getPauseBeforeMs())
+                : separatorPauseMs;
+        pieces.add(new int[] {tailStart, tailEnd, pause});
+      }
+
+      if (pieces.isEmpty()) {
+        if (i + 1 < item.getFragments().size()) {
+          FeedbackFragment next = item.getFragments().get(i + 1);
+          if (next.getPauseBeforeMs() == 0) {
+            next.setPauseBeforeMs(separatorPauseMs);
+          }
+        }
+        if (fragment.getEarcons().isEmpty() && fragment.getHaptics().isEmpty()) {
+          item.removeFragment(fragment);
+          i--;
+        } else {
+          fragment.setText("");
+        }
+        continue;
+      }
+
+      int baseStart = fragment.getStartIndexInFeedbackItem();
+      for (int p = 0; p < pieces.size(); p++) {
+        int[] piece = pieces.get(p);
+        SpannableString sub = new SpannableString(text.subSequence(piece[0], piece[1]));
+        splitSpans(sub, preservedSpans, piece[0], piece[1]);
+        if (p == 0) {
+          fragment.setText(sub);
+          fragment.setPauseBeforeMs(piece[2]);
+          fragment.setStartIndexInFeedbackItem(baseStart + piece[0]);
+        } else {
+          FeedbackFragment added = new FeedbackFragment(sub, fragment.getSpeechParams());
+          added.setLocale(fragment.getLocale());
+          added.setPauseBeforeMs(piece[2]);
+          added.setStartIndexInFeedbackItem(baseStart + piece[0]);
+          i++;
+          item.addFragmentAtPosition(added, i);
+        }
+      }
+    }
+  }
+
   private static void copyFragmentMetadata(FeedbackFragment from, FeedbackFragment to) {
     to.setSpeechParams(from.getSpeechParams());
     to.setNonSpeechParams(from.getNonSpeechParams());
+    to.setPauseBeforeMs(from.getPauseBeforeMs());
     for (int id : from.getEarcons()) {
       to.addEarcon(id);
     }

@@ -107,6 +107,8 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
   private var held = false
   // Whether this hold has filled up already, so it is reported once.
   private var holdFull = false
+  // When the previous speech stream finished playing, to measure inter-fragment pauses accurately.
+  private var lastStreamEndedAt = 0L
   // The media output the track is sent to while Android puts accessibility audio on the earpiece
   // outside a call, or null to play where Android routes it.
   @Volatile private var detour: AudioDeviceInfo? = null
@@ -253,6 +255,7 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
     private val equalizer: SpeechEqualizer.Values?,
     private val expectsSound: Boolean,
     private val listener: StreamListener,
+    private val pauseBeforeMs: Int = 0,
   ) {
     private var resampler: SincResampler? = null
     private var filter: SpeechEqualizer.Filter? = null
@@ -289,6 +292,8 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
     private var lateSound = false
     // When onEngineQuiet was last reported, or 0 before.
     private var reportedQuietAt = 0L
+    private var pauseInitialized = false
+    private var pauseFramesLeft = 0L
 
     /** The engine started making this speech. */
     fun engineStarted() {
@@ -450,16 +455,28 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
 
     /** Mixes this stream's next frames into [out], and returns whether it has more to play. */
     internal fun mixInto(out: FloatArray, frames: Int): Boolean {
+      if (pauseBeforeMs > 0 && !pauseInitialized && pending.isNotEmpty()) {
+        pauseInitialized = true
+        pauseFramesLeft =
+          computePauseFrames(pauseBeforeMs, lastStreamEndedAt, SystemClock.uptimeMillis(), sampleRate)
+      }
+      var silenceWritten = 0
+      if (pauseFramesLeft > 0L) {
+        val skip = minOf(pauseFramesLeft, frames.toLong()).toInt()
+        pauseFramesLeft -= skip
+        silenceWritten = skip
+      }
       var written = 0
-      while (written < frames && pending.isNotEmpty()) {
+      while (silenceWritten + written < frames && pending.isNotEmpty()) {
         val head = pending.peekFirst()!!
         val available = head.size / 2 - headOffset
-        val count = minOf(available, frames - written)
+        val count = minOf(available, frames - silenceWritten - written)
         val left = volume * minOf(1f, 1 - pan)
         val right = volume * minOf(1f, 1 + pan)
+        val dst = silenceWritten + written
         for (i in 0 until count) {
-          out[(written + i) * 2] += head[(headOffset + i) * 2] * left
-          out[(written + i) * 2 + 1] += head[(headOffset + i) * 2 + 1] * right
+          out[(dst + i) * 2] += head[(headOffset + i) * 2] * left
+          out[(dst + i) * 2 + 1] += head[(headOffset + i) * 2 + 1] * right
         }
         written += count
         headOffset += count
@@ -468,7 +485,7 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
           headOffset = 0
         }
       }
-      if (started && !ended && written < frames && !ranDry) {
+      if (started && !ended && silenceWritten + written < frames && !ranDry) {
         // The engine has not kept up, so the speech has a gap.
         ranDry = true
         LogUtils.d(TAG, "Speech %s ran dry after %d frames", id, framesPlayed + written)
@@ -530,6 +547,9 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
       if (finished) return
       finished = true
       pending.clear()
+      if (completed && framesWritten > 0L) {
+        lastStreamEndedAt = SystemClock.uptimeMillis()
+      }
       val noAudio = completed && framesWritten == 0L
       val playedByEngine =
         completed &&
@@ -584,6 +604,7 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
    * finished. [expectsSound] tells whether the speech has letters or digits, and so should have
    * sound.
    */
+  @JvmOverloads
   fun openStream(
     id: String,
     volume: Float,
@@ -591,6 +612,7 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
     equalizer: SpeechEqualizer.Values?,
     expectsSound: Boolean,
     listener: StreamListener,
+    pauseBeforeMs: Int = 0,
   ): SpeechStream {
     synchronized(lock) {
       val stream =
@@ -601,6 +623,7 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
           equalizer,
           expectsSound,
           listener,
+          pauseBeforeMs.coerceAtLeast(0),
         )
       if (released || broken) {
         // Shut down or given up on since it was got: said the usual way instead.
@@ -617,6 +640,10 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
   fun stopStreams() {
     synchronized(lock) {
       held = false
+      // Preserve lastStreamEndedAt when streams are already empty so the next fragment keeps its timing.
+      if (streams.isNotEmpty()) {
+        lastStreamEndedAt = 0L
+      }
       while (streams.isNotEmpty()) streams.removeFirst().finish(completed = false)
     }
   }
@@ -1401,6 +1428,23 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
     /** [volume] from 0 to 1, or 0 when it is NaN or infinite. */
     internal fun finiteVolume(volume: Float): Float =
       if (volume.isFinite()) volume.coerceIn(0f, 1f) else 0f
+
+    /**
+     * Silence frames to hold before a stream starts so the perceived gap matches [pauseBeforeMs]
+     * after subtracting any engine latency since [lastEndedAt].
+     */
+    @VisibleForTesting
+    internal fun computePauseFrames(
+      pauseBeforeMs: Int,
+      lastEndedAt: Long,
+      now: Long,
+      sampleRate: Int,
+    ): Long {
+      if (pauseBeforeMs <= 0 || sampleRate <= 0) return 0L
+      val elapsedMs = if (lastEndedAt > 0L && now >= lastEndedAt) now - lastEndedAt else 0L
+      val remainingMs = (pauseBeforeMs - elapsedMs).coerceAtLeast(0L)
+      return sampleRate.toLong() * remainingMs / 1000L
+    }
 
     /** Turns interleaved audio with [channels] channels into stereo frames. */
     @JvmStatic

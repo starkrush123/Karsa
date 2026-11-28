@@ -228,7 +228,7 @@ When the rule names the item you inspected, the **Inspected item** group has **R
 - **When the app opens** and **When the app closes**
 - **When a window changes**
 - **When an announcement has a text** and **When a notification has a text**
-- **When text changes**, **When the screen changes**, **When a list scrolls**, **When the cursor moves**, **When an item is clicked**, **When an item is long-clicked** and **When an edit field gets input focus**, for any item or one item
+- **When text changes**, **When the screen changes**, **When a list scrolls**, **When the cursor moves**, **When an item is clicked**, **When an item is long-clicked** and **When a text field gets input focus**, for any item or one item
 - **Every number of minutes** and **Every day at a time**
 - **When a button setting is pressed**
 

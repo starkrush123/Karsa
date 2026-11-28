@@ -109,7 +109,7 @@ These reading controls move to the next or previous item of one kind. Swipe down
 - **Screen search**: the results of the last screen search. See [](#reading-search).
 - **Scroll**: scrolls the list forward when you swipe down and back when you swipe up. When a list doesn't respond to scrolling, Karsa sends a swipe to the list instead. Not in the list by default.
 
-The reading controls under **Element navigation** and **Heading levels** on the **Reading controls** screen, such as **Landmarks**, **Buttons**, **Edit fields**, **Lists** and **Tables**, move by the elements of web pages, and also work in apps. See [](#web).
+The reading controls under **Element navigation** and **Heading levels** on the **Reading controls** screen, such as **Landmarks**, **Buttons**, **Text fields**, **Lists** and **Tables**, move by the elements of web pages, and also work in apps. See [](#web).
 
 **Reading controls** > **Links and Controls only in web content**, off by default, leaves **Links** and **Controls** out of the list outside web content. Gestures and keyboard shortcuts for the next or previous link or control still work everywhere.
 

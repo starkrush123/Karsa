@@ -228,7 +228,7 @@ Jika aturan merujuk pada item yang baru Anda periksa, kelompok **Item yang diper
 - **Saat aplikasi dibuka** dan **Saat aplikasi ditutup**
 - **Saat jendela berubah**
 - **Saat pengumuman berisi teks** dan **Saat notifikasi berisi teks**
-- **Saat teks berubah**, **Saat layar berubah**, **Saat daftar digulir**, **Saat kursor berpindah**, **Saat item diklik**, **Saat item diklik lama**, dan **Saat kolom teks mendapat fokus input**, untuk item apa pun atau satu item tertentu
+- **Saat teks berubah**, **Saat layar berubah**, **Saat daftar digulir**, **Saat kursor berpindah**, **Saat item diklik**, **Saat item diklik lama**, dan **Saat bidang teks mendapat fokus input**, untuk item apa pun atau satu item tertentu
 - **Setiap sejumlah menit** dan **Setiap hari pada waktu tertentu**
 - **Saat setelan tombol ditekan**
 

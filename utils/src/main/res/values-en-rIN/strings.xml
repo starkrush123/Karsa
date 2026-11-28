@@ -23,7 +23,7 @@
   <string name="granularity_web_button">Buttons</string>
   <string name="granularity_web_radio">Radio buttons</string>
   <string name="granularity_web_checkbox">Tick boxes</string>
-  <string name="granularity_web_editfield">Edit fields</string>
+  <string name="granularity_web_editfield">Text fields</string>
   <string name="granularity_web_focusable">Focusable items</string>
   <string name="granularity_web_h1">Heading 1</string>
   <string name="granularity_web_h2">Heading 2</string>

@@ -257,6 +257,7 @@
         <item>teks</item>
         <item>kolom</item>
         <item>kolom teks</item>
+        <item>bidang teks</item>
         <item>dokumen</item>
     </string-array>
     <string-array name="voice_commands_text_numbers">

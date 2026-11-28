@@ -196,8 +196,8 @@
   <string name="keycombo_menu_web_navigate_to_previous_checkbox">Navigate to previous tick box</string>
   <string name="keycombo_menu_web_navigate_to_next_aria_landmark">Navigate to next ARIA landmark</string>
   <string name="keycombo_menu_web_navigate_to_previous_aria_landmark">Navigate to previous ARIA landmark</string>
-  <string name="keycombo_menu_web_navigate_to_next_edit_field">Navigate to next edit field</string>
-  <string name="keycombo_menu_web_navigate_to_previous_edit_field">Navigate to previous edit field</string>
+  <string name="keycombo_menu_web_navigate_to_next_edit_field">Navigate to next text field</string>
+  <string name="keycombo_menu_web_navigate_to_previous_edit_field">Navigate to previous text field</string>
   <string name="keycombo_menu_web_navigate_to_next_focusable_item">Navigate to next focusable item</string>
   <string name="keycombo_menu_web_navigate_to_previous_focusable_item">Navigate to previous focusable item</string>
   <string name="keycombo_menu_web_navigate_to_next_graphic">Navigate to next graphic</string>
@@ -515,7 +515,7 @@
   <string name="summary_landmarks">Jump between landmarks, like \"main\" or \"navigation\"</string>
   <string name="summary_buttons">Jump between buttons</string>
     <string name="summary_checkboxes">Jump between tick boxes</string>
-  <string name="summary_editfields">Jump between edit fields</string>
+  <string name="summary_editfields">Jump between text fields</string>
   <string name="summary_focusables">Jump between focusable items</string>
   <string name="summary_h1">Jump between heading 1</string>
   <string name="summary_h2">Jump between heading 2</string>
@@ -725,7 +725,7 @@
   <string name="display_name_button">button</string>
   <string name="display_name_combobox">Combo box</string>
   <string name="display_name_aria_landmark">ARIA landmark</string>
-  <string name="display_name_edit_field">edit field</string>
+  <string name="display_name_edit_field">text field</string>
   <string name="display_name_focusable_item">Focusable item</string>
   <string name="display_name_heading_1">heading 1</string>
   <string name="display_name_heading_2">heading 2</string>
@@ -1532,7 +1532,7 @@
     <string name="template_keyboard_echo_state"><xliff:g example="Physical keyboard echo" id="setting">%1$s</xliff:g>: <xliff:g example="Words" id="value">%2$s</xliff:g></string>
     <string name="title_pref_interrupt_typing">Interrupt speech when typing</string>
     <string name="pref_interrupt_typing_entry_always">Always</string>
-    <string name="pref_interrupt_typing_entry_edit_fields">In edit fields</string>
+    <string name="pref_interrupt_typing_entry_edit_fields">In text fields</string>
     <string name="pref_interrupt_typing_entry_keyboard_echo">On keyboard echo</string>
     <string name="title_pref_interrupt_enter">Interrupt speech on Enter</string>
     <string name="pref_node_desc_order_entry_name_state_role_pos">Name, state, type</string>

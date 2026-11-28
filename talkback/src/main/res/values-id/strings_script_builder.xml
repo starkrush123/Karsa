@@ -168,7 +168,7 @@
     <string name="script_builder_when_selection">Saat kursor berpindah</string>
     <string name="script_builder_when_click">Saat item diklik</string>
     <string name="script_builder_when_long_click">Saat item diklik lama</string>
-    <string name="script_builder_when_input_focus">Saat kolom teks mendapat fokus input</string>
+    <string name="script_builder_when_input_focus">Saat bidang teks mendapat fokus input</string>
     <string name="script_builder_when_every">Setiap sejumlah menit</string>
     <string name="script_builder_when_daily">Setiap hari pada waktu tertentu</string>
     <string name="script_builder_when_button">Saat setelan tombol ditekan</string>

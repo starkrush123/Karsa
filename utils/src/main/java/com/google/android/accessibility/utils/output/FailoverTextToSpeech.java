@@ -201,8 +201,18 @@ public class FailoverTextToSpeech {
     public static final String FALLBACK_LOCALE =
         "com.google.android.tts:EnableEnUsVoiceSelectionFallback";
 
+    /** Silence in milliseconds inserted before speaking this fragment. */
+    public static final String PAUSE_BEFORE_MS = "pause_before_ms";
+
     private SpeechParam() {}
   }
+
+  public static final String PREF_ITEM_PAUSE_MS_KEY = "pref_item_pause_ms";
+  public static final int ITEM_PAUSE_MS_DEFAULT = 50;
+  public static final int ITEM_PAUSE_MS_MIN = 0;
+  public static final int ITEM_PAUSE_MS_MAX = 500;
+  public static final int ITEM_PAUSE_MS_STEP = 25;
+  private static final String SILENCE_UTTERANCE_ID_PREFIX = "silence:";
 
   /**
    * Constant to flush speech globally. The constant corresponds to the non-public API {@link
@@ -2281,7 +2291,11 @@ public class FailoverTextToSpeech {
       String chunkId = utteranceId + CHUNK_ID_SEPARATOR + i;
       speechChunks.put(chunkId, new SpeechChunk(utteranceId, start, i == 0, last));
       int result =
-          ttsSpeak(text.subSequence(start, end), i == 0 ? queueMode : QUEUE_ADD, bundle, chunkId);
+          ttsSpeak(
+              text.subSequence(start, end),
+              i == 0 ? queueMode : QUEUE_ADD,
+              i == 0 ? bundle : withoutPauseParam(bundle),
+              chunkId);
       if (result != TextToSpeech.SUCCESS) {
         speechChunks.remove(chunkId);
         if (i == 0) {
@@ -2308,9 +2322,16 @@ public class FailoverTextToSpeech {
    */
   private int ttsSpeak(
       CharSequence text, int queueMode, Bundle bundle, @Nullable String utteranceId) {
+    int pauseBeforeMs = clampPauseMs(intParam(bundle, SpeechParam.PAUSE_BEFORE_MS, 0));
+    Bundle engineBundle = withoutPauseParam(bundle);
     @Nullable LowLatencyAudio player = lowLatencyPlayer();
     if (player == null || utteranceId == null || TextUtils.isEmpty(text)) {
-      return tts.speak(text, queueMode, bundle, utteranceId);
+      if (pauseBeforeMs > 0 && utteranceId != null && !TextUtils.isEmpty(text)) {
+        tts.playSilentUtterance(
+            pauseBeforeMs, queueMode, SILENCE_UTTERANCE_ID_PREFIX + utteranceId);
+        return tts.speak(text, QUEUE_ADD, engineBundle, utteranceId);
+      }
+      return tts.speak(text, queueMode, engineBundle, utteranceId);
     }
     watchForEngineHang(queueMode, utteranceId);
     if (queueMode != QUEUE_ADD) {
@@ -2321,13 +2342,14 @@ public class FailoverTextToSpeech {
     LowLatencyAudio.SpeechStream stream =
         player.openStream(
             utteranceId,
-            floatParam(bundle, SpeechParam.VOLUME, 1f),
-            floatParam(bundle, Engine.KEY_PARAM_PAN, 0f),
+            floatParam(engineBundle, SpeechParam.VOLUME, 1f),
+            floatParam(engineBundle, Engine.KEY_PARAM_PAN, 0f),
             equalizerValues,
             hasLetterOrDigit(text),
-            lowLatencyListener);
+            lowLatencyListener,
+            pauseBeforeMs);
     lowLatencyStreams.put(utteranceId, stream);
-    lowLatencyRequests.put(utteranceId, Pair.create(text, bundle));
+    lowLatencyRequests.put(utteranceId, Pair.create(text, engineBundle));
     // A flush makes the engine drop queued pieces without a callback, so their finished streams
     // would stay. They are kept for a while, so that late callbacks are still ignored.
     if (lowLatencyStreams.size() > MAX_LOW_LATENCY_STREAMS) {
@@ -2345,7 +2367,7 @@ public class FailoverTextToSpeech {
       // The engine only makes the speech, and Backtalk plays the copy of its audio that Android
       // gives it, so that the audio is played once rather than twice. Volume and pan are Backtalk's
       // to apply.
-      Bundle unplayed = new Bundle(bundle);
+      Bundle unplayed = new Bundle(engineBundle);
       unplayed.putFloat(SpeechParam.VOLUME, 1f);
       unplayed.putFloat(Engine.KEY_PARAM_PAN, 0f);
       if (queueMode != QUEUE_ADD) {
@@ -2363,7 +2385,7 @@ public class FailoverTextToSpeech {
       }
     } else {
       // The engine speaks as usual but at no volume, and Backtalk plays the copy of its audio.
-      Bundle silent = new Bundle(bundle);
+      Bundle silent = new Bundle(engineBundle);
       silent.putFloat(SpeechParam.VOLUME, 0f);
       result = tts.speak(text, queueMode, silent, utteranceId);
     }
@@ -2371,9 +2393,42 @@ public class FailoverTextToSpeech {
       stream.discard();
       lowLatencyStreams.remove(utteranceId);
       lowLatencyRequests.remove(utteranceId);
-      return tts.speak(text, queueMode, bundle, utteranceId);
+      if (pauseBeforeMs > 0) {
+        tts.playSilentUtterance(
+            pauseBeforeMs, queueMode, SILENCE_UTTERANCE_ID_PREFIX + utteranceId);
+        return tts.speak(text, QUEUE_ADD, engineBundle, utteranceId);
+      }
+      return tts.speak(text, queueMode, engineBundle, utteranceId);
     }
     return result;
+  }
+
+  private static Bundle withoutPauseParam(Bundle bundle) {
+    if (!bundle.containsKey(SpeechParam.PAUSE_BEFORE_MS)) {
+      return bundle;
+    }
+    Bundle copy = new Bundle(bundle);
+    copy.remove(SpeechParam.PAUSE_BEFORE_MS);
+    return copy;
+  }
+
+  private static int intParam(Bundle bundle, String key, int defaultValue) {
+    Object value = bundle.get(key);
+    if (value instanceof Number number) {
+      return number.intValue();
+    }
+    if (value instanceof String string) {
+      try {
+        return Integer.parseInt(string);
+      } catch (NumberFormatException e) {
+        return defaultValue;
+      }
+    }
+    return defaultValue;
+  }
+
+  public static int clampPauseMs(int pauseMs) {
+    return Math.max(ITEM_PAUSE_MS_MIN, Math.min(ITEM_PAUSE_MS_MAX, pauseMs));
   }
 
   /** Whether {@code text} has a letter or a digit. */
@@ -4291,6 +4346,9 @@ public class FailoverTextToSpeech {
 
     @Override
     public void onStart(String utteranceId) {
+      if (utteranceId != null && utteranceId.startsWith(SILENCE_UTTERANCE_ID_PREFIX)) {
+        return;
+      }
       progressEstimator.onStarted(utteranceId, SystemClock.uptimeMillis());
       if (utteranceId.startsWith(CACHE_UTTERANCE_ID_PREFIX)) {
         return;
@@ -4363,6 +4421,9 @@ public class FailoverTextToSpeech {
 
     @Override
     public void onStop(String utteranceId, boolean interrupted) {
+      if (utteranceId != null && utteranceId.startsWith(SILENCE_UTTERANCE_ID_PREFIX)) {
+        return;
+      }
       progressEstimator.onFinished(utteranceId, SystemClock.uptimeMillis(), /* completed= */ false);
       SpeechChunk chunk = toOriginal(utteranceId);
       if (chunk != null) {
@@ -4380,6 +4441,9 @@ public class FailoverTextToSpeech {
 
     @Override
     public void onError(String utteranceId) {
+      if (utteranceId != null && utteranceId.startsWith(SILENCE_UTTERANCE_ID_PREFIX)) {
+        return;
+      }
       progressEstimator.onFinished(utteranceId, SystemClock.uptimeMillis(), /* completed= */ false);
       SpeechChunk chunk = toOriginal(utteranceId);
       if (chunk != null) {
@@ -4397,6 +4461,9 @@ public class FailoverTextToSpeech {
 
     @Override
     public void onDone(String utteranceId) {
+      if (utteranceId != null && utteranceId.startsWith(SILENCE_UTTERANCE_ID_PREFIX)) {
+        return;
+      }
       progressEstimator.onFinished(utteranceId, SystemClock.uptimeMillis(), /* completed= */ true);
       SpeechChunk chunk = toOriginal(utteranceId);
       if (chunk != null) {

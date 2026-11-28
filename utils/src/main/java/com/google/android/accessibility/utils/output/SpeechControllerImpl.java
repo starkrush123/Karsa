@@ -137,6 +137,13 @@ public class SpeechControllerImpl implements SpeechController {
     lineBreaksAsSpaces = asSpaces;
   }
 
+  // Karsa: Pause between item parts, in milliseconds.
+  private static volatile int separatorPauseMs = FailoverTextToSpeech.ITEM_PAUSE_MS_DEFAULT;
+
+  public static void setSeparatorPauseMs(int pauseMs) {
+    separatorPauseMs = FailoverTextToSpeech.clampPauseMs(pauseMs);
+  }
+
   /**
    * Karsa: takes speech to change it before it is spoken, such as Automatic translation, which
    * translates it. Called on the main thread for each utterance, in order.
@@ -1348,7 +1355,8 @@ public class SpeechControllerImpl implements SpeechController {
             utteranceGroup,
             speechParams,
             nonSpeechParams,
-            eventId);
+            eventId,
+            separatorPauseMs);
     updateInlineFormattingHistory(text, flags);
     makeSpeakablePunctuation(pendingItem);
     speak(pendingItem, queueMode, startAction, rangeStartCallback, completedAction);
@@ -2298,6 +2306,9 @@ public class SpeechControllerImpl implements SpeechController {
     params.put(Engine.KEY_PARAM_UTTERANCE_ID, feedbackItem.getUtteranceId());
     params.put(Engine.KEY_PARAM_STREAM, String.valueOf(stream));
     params.put(Engine.KEY_PARAM_VOLUME, String.valueOf(volume));
+    if (fragment.getPauseBeforeMs() > 0 && !iterator.nextIsContinuation()) {
+      params.put(SpeechParam.PAUSE_BEFORE_MS, String.valueOf(fragment.getPauseBeforeMs()));
+    }
     HashMap<String, Integer> customFlags = new HashMap<>();
 
     if (feedbackItem.hasFlag(FeedbackItem.FLAG_CHUNKING_APPLIED)) {
@@ -2403,14 +2414,33 @@ public class SpeechControllerImpl implements SpeechController {
         eventId);
 
     if (ttsOverlay != null) {
-      if (eventId != null) {
-        ttsOverlay.displayText(text, eventId.getEventSubtype());
-      } else {
-        ttsOverlay.displayText(text);
+      CharSequence overlayText = text;
+      if (text != null && hasSeparatorPause(feedbackItem)) {
+        List<FeedbackFragment> fragments = feedbackItem.getFragments();
+        overlayText =
+            (!fragments.isEmpty() && fragments.get(0) == fragment)
+                ? feedbackItem.getAggregateText()
+                : null;
+      }
+      if (overlayText != null || text == null) {
+        if (eventId != null) {
+          ttsOverlay.displayText(overlayText, eventId.getEventSubtype());
+        } else {
+          ttsOverlay.displayText(overlayText);
+        }
       }
     }
 
     return true;
+  }
+
+  private static boolean hasSeparatorPause(FeedbackItem item) {
+    for (FeedbackFragment f : item.getFragments()) {
+      if (f.getPauseBeforeMs() > 0) {
+        return true;
+      }
+    }
+    return false;
   }
 
   private void playEarconsAndHaptics(

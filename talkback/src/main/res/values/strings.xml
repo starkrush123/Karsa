@@ -937,6 +937,14 @@
     <string name="pref_speak_roles_title">Speak item type</string>
     <!-- Switch: the item's name and type, such as Back button, are spoken without a comma between them. [CHAR_LIMIT=NONE] -->
     <string name="pref_speak_role_without_pause_title">Speak item type without a pause</string>
+    <!-- Slider: silence in milliseconds inserted between parts of an item, or off to use commas. [CHAR_LIMIT=NONE] -->
+    <string name="title_pref_item_pause_ms" tools:ignore="MissingTranslation">Pause between item parts</string>
+    <!-- Summary for Pause between item parts. [CHAR_LIMIT=NONE] -->
+    <string name="summary_pref_item_pause_ms" tools:ignore="MissingTranslation">Silence between parts of an item, or off to use commas</string>
+    <!-- Value spoken when Pause between item parts is set to 0. [CHAR_LIMIT=NONE] -->
+    <string name="value_item_pause_off" tools:ignore="MissingTranslation">Off</string>
+    <!-- Value spoken for a millisecond duration slider. [CHAR_LIMIT=NONE] -->
+    <string name="template_milliseconds" tools:ignore="MissingTranslation"><xliff:g id="milliseconds" example="50">%1$d</xliff:g> milliseconds</string>
     <!-- Switch: "Actions available" is spoken for an item with actions of its app, such as Reply on a chat message. Keep "Actions available" as in value_actions_available. [CHAR_LIMIT=NONE] -->
     <string name="title_pref_speak_actions_available">Speak Actions available</string>
     <!-- Switch: "Actions available" is spoken inline with the item instead of after a pause. Keep "Actions available" as in value_actions_available. [CHAR_LIMIT=NONE] -->
@@ -1693,9 +1701,9 @@
     <!-- Keyboard key combination assignment for navigating to previous aria landmark [CHAR LIMIT=40] -->
     <string name="keycombo_menu_web_navigate_to_previous_aria_landmark">Navigate to previous ARIA landmark</string>
     <!-- Keyboard key combination assignment for navigating to next edit field [CHAR LIMIT=40] -->
-    <string name="keycombo_menu_web_navigate_to_next_edit_field">Navigate to next edit field</string>
+    <string name="keycombo_menu_web_navigate_to_next_edit_field">Navigate to next text field</string>
     <!-- Keyboard key combination assignment for navigating to previous edit field [CHAR LIMIT=40] -->
-    <string name="keycombo_menu_web_navigate_to_previous_edit_field">Navigate to previous edit field</string>
+    <string name="keycombo_menu_web_navigate_to_previous_edit_field">Navigate to previous text field</string>
     <!-- Keyboard key combination assignment for navigating to next focusable item [CHAR LIMIT=40] -->
     <string name="keycombo_menu_web_navigate_to_next_focusable_item">Navigate to next focusable item</string>
     <!-- Keyboard key combination assignment for navigating to previous focusable item [CHAR LIMIT=40] -->
@@ -3163,7 +3171,7 @@
     <!-- Summary for the navigation options menu or quick menu containing checkboxes. [CHAR_LIMIT=NONE] -->
     <string name="summary_checkboxes">Jump between checkboxes</string>
     <!-- Summary for the navigation options menu or quick menu containing edit fields. [CHAR_LIMIT=NONE] -->
-    <string name="summary_editfields">Jump between edit fields</string>
+    <string name="summary_editfields">Jump between text fields</string>
     <!-- Summary for the navigation options menu or quick menu containing focusable items. [CHAR_LIMIT=NONE] -->
     <string name="summary_focusables">Jump between focusable items</string>
     <!-- Summary for the navigation options menu or quick menu containing heading 1. [CHAR_LIMIT=NONE] -->
@@ -4693,7 +4701,7 @@
     <!-- Option of "Interrupt speech when typing": every typed character stops speech. [CHAR_LIMIT=NONE] -->
     <string name="pref_interrupt_typing_entry_always">Always</string>
     <!-- Option of "Interrupt speech when typing": only characters typed in an edit field stop speech. [CHAR_LIMIT=NONE] -->
-    <string name="pref_interrupt_typing_entry_edit_fields">In edit fields</string>
+    <string name="pref_interrupt_typing_entry_edit_fields">In text fields</string>
     <!-- Option of "Interrupt speech when typing": typed characters stop speech only when keyboard echo speaks them. [CHAR_LIMIT=NONE] -->
     <string name="pref_interrupt_typing_entry_keyboard_echo">On keyboard echo</string>
     <!-- Title of the setting for whether Enter on a physical keyboard stops speech. [CHAR_LIMIT=NONE] -->
@@ -4869,7 +4877,7 @@
     <!--Spoken description of an aria landmark -->
     <string name="display_name_aria_landmark">ARIA landmark</string>
     <!--Spoken description of an edit field -->
-    <string name="display_name_edit_field">edit field</string>
+    <string name="display_name_edit_field">text field</string>
     <!--Spoken description of a focusable item -->
     <string name="display_name_focusable_item">focusable item</string>
     <!--Spoken description of a heading 1 -->

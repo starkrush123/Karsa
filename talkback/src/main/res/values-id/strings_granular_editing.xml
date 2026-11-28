@@ -43,7 +43,7 @@
     <string name="granular_editing_copy_changes">Salin teks yang diubah?</string>
     <string name="granular_editing_discard">Buang</string>
     <string name="granular_editing_keep_editing">Lanjutkan mengedit</string>
-    <string name="granular_editing_not_saved">Tidak disimpan: kolom teks hilang. Teks disalin.</string>
+    <string name="granular_editing_not_saved">Tidak disimpan: bidang teks hilang. Teks disalin.</string>
     <string name="granular_editing_no_text">Tidak ada teks untuk diedit</string>
     <string name="granular_editing_password">Tidak tersedia di kolom sandi</string>
     <plurals name="granular_editing_spaces">

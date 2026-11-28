@@ -4320,6 +4320,8 @@ public class TalkBackService extends AccessibilityServiceCompat
     ScreenAnnouncementSettings.migrateBattery(prefs);
     // Speak dictated text became on by default.
     DictationSettings.migrateSpeakTextDefault(prefs);
+    // Speak Actions available became on by default.
+    ActionsAvailable.migrateSpeakDefault(prefs);
     // Verbosity's switch for notifications with the screen off became the Notifications one.
     NotificationSettings.migrateScreenOff(
         prefs,
@@ -4871,6 +4873,10 @@ public class TalkBackService extends AccessibilityServiceCompat
     SpeechControllerImpl.setLineBreaksAsSpaces(
         getBooleanPref(
             R.string.pref_line_breaks_as_spaces_key, R.bool.pref_line_breaks_as_spaces_default));
+    SpeechControllerImpl.setSeparatorPauseMs(
+        prefs.getInt(
+            FailoverTextToSpeech.PREF_ITEM_PAUSE_MS_KEY,
+            FailoverTextToSpeech.ITEM_PAUSE_MS_DEFAULT));
     BrailleDictionary.load(this, prefs);
     AppGestures.load(prefs);
     GestureProfiles.load(prefs);

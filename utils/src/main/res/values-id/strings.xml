@@ -23,7 +23,7 @@
   <string name="granularity_web_button">Tombol</string>
   <string name="granularity_web_radio">Tombol pilihan</string>
   <string name="granularity_web_checkbox">Kotak centang</string>
-  <string name="granularity_web_editfield">Kolom teks</string>
+  <string name="granularity_web_editfield">Bidang teks</string>
   <string name="granularity_web_focusable">Item yang dapat difokuskan</string>
   <string name="granularity_web_h1">Judul 1</string>
   <string name="granularity_web_h2">Judul 2</string>
