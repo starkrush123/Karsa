@@ -250,4 +250,11 @@
     <string name="title_pref_dot_tracking">Perbarui posisi titik saat mengetik</string>
     <string name="title_pref_return_to_previous_keyboard">Kembali ke keyboard sebelumnya</string>
     <string name="title_pref_keep_open_after_sending">Biarkan keyboard tetap terbuka setelah mengirim</string>
+    <string name="title_pref_charging_port_position">Posisi port pengisian daya</string>
+    <string name="charging_port_auto_label">Deteksi otomatis</string>
+    <string name="charging_port_auto_description">Deteksi otomatis. Sesuaikan tata letak braille mengikuti cara Anda memegang ponsel.</string>
+    <string name="charging_port_left_label">Kunci di sebelah kiri</string>
+    <string name="charging_port_left_description">Kunci di sebelah kiri. Tetapkan port pengisian daya di sisi kiri Anda agar tata letak tidak berbalik.</string>
+    <string name="charging_port_right_label">Kunci di sebelah kanan</string>
+    <string name="charging_port_right_description">Kunci di sebelah kanan. Tetapkan port pengisian daya di sisi kanan Anda agar tata letak tidak berbalik.</string>
 </resources>

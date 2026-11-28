@@ -105,5 +105,7 @@ public class SpeechRatePreference extends AccessibilitySeekBarPreference {
     arg.putFloat(
         AccessibilityNodeInfoCompat.ACTION_ARGUMENT_PROGRESS_VALUE, newValue - getMin());
     seekBar.performAccessibilityAction(android.R.id.accessibilityActionSetProgress, arg);
+    ViewCompat.setStateDescription(
+        seekBar, getContext().getString(R.string.tb_template_percent, String.valueOf(getValue())));
   }
 }

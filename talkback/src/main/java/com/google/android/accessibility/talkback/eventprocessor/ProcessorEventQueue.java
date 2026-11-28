@@ -37,6 +37,7 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils;
 import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.Map;
+import java.util.function.BooleanSupplier;
 import java.util.function.Predicate;
 import java.util.function.Function;
 import java.util.List;
@@ -94,6 +95,12 @@ public class ProcessorEventQueue implements AccessibilityEventListener {
   private record PreparedRegions(AccessibilityEvent focus, long generation,
       List<AccessibilityEvent> changes, ConcurrentNodeQueries.LiveRegionRead read) {}
   private PreparedRegions preparedRegions;
+  private BooleanSupplier fingerDown = () -> false;
+
+  /** Sets how the queue checks whether a finger is currently touching the screen. */
+  public void setFingerDownSupplier(BooleanSupplier supplier) {
+    this.fingerDown = supplier != null ? supplier : () -> false;
+  }
 
 
   /** Speaks an event through the {@link Compositor} and interprets its text changes. */
@@ -184,7 +191,11 @@ public class ProcessorEventQueue implements AccessibilityEventListener {
 
     synchronized (eventQueue) {
       eventQueue.enqueue(event);
-      handler.postSpeak();
+      if (event.getEventType() == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED) {
+        handler.postSpeak();
+      } else {
+        handler.postSpeakImmediate();
+      }
     }
   }
 
@@ -273,6 +284,7 @@ public class ProcessorEventQueue implements AccessibilityEventListener {
 
   public void clearQueue() {
     handler.removeMessages(WHAT_SPEAK);
+    handler.resetDefer();
     assertiveClassifications.clear();
     contentGeneration++;
     cancelPreparedRegions();
@@ -296,9 +308,12 @@ public class ProcessorEventQueue implements AccessibilityEventListener {
 
   private static final int WHAT_SPEAK = 1;
   private static final long TIME_SLICE_MS = 16;
+  @VisibleForTesting static final long TOUCH_DEFER_STEP_MS = 32;
+  @VisibleForTesting static final long MAX_DEFER_WHILE_TOUCHING_MS = 250;
 
   private static class ProcessorEventHandler extends WeakReferenceHandler<ProcessorEventQueue> {
     /** Speak action. */
+    private long deferStartUptime;
 
     public ProcessorEventHandler(ProcessorEventQueue parent) {
       super(parent);
@@ -325,9 +340,14 @@ public class ProcessorEventQueue implements AccessibilityEventListener {
 
         synchronized (parent.eventQueue) {
           if (parent.eventQueue.isEmpty()) {
+            deferStartUptime = 0;
             return;
           }
-
+          if (shouldDeferContentChange(parent)) {
+            postSpeakDelayed();
+            return;
+          }
+          deferStartUptime = 0;
           event = parent.eventQueue.dequeue();
         }
 
@@ -348,6 +368,24 @@ public class ProcessorEventQueue implements AccessibilityEventListener {
       }
     }
 
+    // While a finger is swiping, defer pure content-change bursts so gesture recognition and focus
+    // moves do not compete with background animation IPCs on the main thread.
+    private boolean shouldDeferContentChange(ProcessorEventQueue parent) {
+      if (!parent.fingerDown.getAsBoolean() || !parent.eventQueue.hasOnlyContentChanges()) {
+        return false;
+      }
+      long now = SystemClock.uptimeMillis();
+      if (deferStartUptime == 0) {
+        deferStartUptime = now;
+        return true;
+      }
+      return now - deferStartUptime < MAX_DEFER_WHILE_TOUCHING_MS;
+    }
+
+    void resetDefer() {
+      deferStartUptime = 0;
+    }
+
     /**
      * Sends {@link #WHAT_SPEAK} to the speech handler. This method cancels the old message (if such
      * exists) since it is no longer relevant.
@@ -355,6 +393,23 @@ public class ProcessorEventQueue implements AccessibilityEventListener {
     public void postSpeak() {
       if (!hasMessages(WHAT_SPEAK)) {
         sendEmptyMessage(WHAT_SPEAK);
+      }
+    }
+
+    /** Wakes the handler immediately when a non-content-change event arrives during touch defer. */
+    public void postSpeakImmediate() {
+      if (deferStartUptime != 0) {
+        deferStartUptime = 0;
+        removeMessages(WHAT_SPEAK);
+      }
+      if (!hasMessages(WHAT_SPEAK)) {
+        sendEmptyMessage(WHAT_SPEAK);
+      }
+    }
+
+    private void postSpeakDelayed() {
+      if (!hasMessages(WHAT_SPEAK)) {
+        sendEmptyMessageDelayed(WHAT_SPEAK, TOUCH_DEFER_STEP_MS);
       }
     }
   }

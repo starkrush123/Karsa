@@ -111,7 +111,7 @@ Karsa records how you last held the device up, the whole time the screen is on, 
 
 Karsa announces where the charging port is when the mode changes and after each turn, such as "Tabletop mode, charging port on the left".
 
-To keep the dots facing the way they are, hold dots 4, 5 and 6 and swipe up. Karsa announces "Orientation locked". Do the same again to unlock. There is a lock for each screen size and mode, so you can lock a foldable one way when it's folded and another way when it's unfolded.
+To keep the dots facing the way they are, hold dots 4, 5 and 6 and swipe up. Karsa announces "Orientation locked". Do the same again to unlock. On a phone, you can also pick **Auto-detect**, **Locked on left** or **Locked on right** in **Braille** > **Braille keyboard** > **Charging port position**. Locking the charging port applies to both screen-away and tabletop modes and stays in sync with the lock gesture, while **Layout** still controls switching between screen-away and tabletop modes. On a tablet or an unfolded foldable, the lock gesture stores a separate lock for each mode.
 
 When you lay a phone flat after holding it up, Karsa assumes that it faced you, unless you typed on it in screen-away mode. A tablet or an unfolded foldable held in portrait is assumed to face you, and one held sideways is assumed to face away, as when typing screen away. If you hold or stand a tablet facing you, turn off **Braille** > **Braille keyboard** > **Tablet held up faces away**. A tablet held up any way round then uses the tabletop layout facing you, with your thumbs on the bottom edge. The setting is on by default, and is also a reading control, in the **Display** group of **Reading controls**.
 

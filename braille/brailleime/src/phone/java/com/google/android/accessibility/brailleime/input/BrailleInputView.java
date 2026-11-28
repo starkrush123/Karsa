@@ -647,13 +647,14 @@ public class BrailleInputView extends View
    */
   @Nullable
   public PortPosition getTabletopPortPosition() {
-    int lock =
-        BrailleUserPreferences.readOrientationLock(getContext(), !isPhone(), /* tabletop= */ true);
     if (isPhone()) {
+      int lock = BrailleUserPreferences.readPhoneOrientationLock(getContext());
       return lock != DotsOrientation.UNLOCKED
           ? DotsOrientation.phonePortPosition(DotsOrientation.phoneLockPortOnRight(lock))
           : phoneTabletop.getPort();
     }
+    int lock =
+        BrailleUserPreferences.readOrientationLock(getContext(), /* tablet= */ true, /* tabletop= */ true);
     return tabletPortPosition(
         lock != DotsOrientation.UNLOCKED ? lock : tabletopRotation, /* tabletop= */ true);
   }
@@ -671,8 +672,8 @@ public class BrailleInputView extends View
 
   /**
    * Locks the dots facing the way they are now in the current mode, or unlocks them to follow how
-   * the device is held again. Each screen size has its own locks, so a foldable can be locked one
-   * way folded and another way unfolded. Returns whether it is now locked.
+   * the device is held again. On a phone, the lock applies to both tabletop and screen-away modes
+   * so it stays synced with the Charging port position setting. Returns whether it is now locked.
    */
   public boolean toggleOrientationLock() {
     boolean locked = isOrientationLocked();
@@ -686,10 +687,20 @@ public class BrailleInputView extends View
     } else {
       value = DotsOrientation.phoneLock(layoutExpectsPortOnRight() != turnedAround);
     }
-    BrailleUserPreferences.writeOrientationLock(getContext(), !isPhone(), tabletopMode, value);
+    if (isPhone()) {
+      BrailleUserPreferences.writePhoneOrientationLock(getContext(), value);
+    } else {
+      BrailleUserPreferences.writeOrientationLock(getContext(), /* tablet= */ true, tabletopMode, value);
+    }
     updateTurnedAround();
     invalidate();
     return !locked;
+  }
+
+  /** Re-applies the stored orientation lock after a settings change. */
+  public void refreshOrientationLock() {
+    updateTurnedAround();
+    invalidate();
   }
 
   /** Whether the dots are locked facing one way in the current mode. */
@@ -719,7 +730,10 @@ public class BrailleInputView extends View
    * screen rotation that faces the user.
    */
   private int readOrientationLock() {
-    return BrailleUserPreferences.readOrientationLock(getContext(), !isPhone(), tabletopMode);
+    if (isPhone()) {
+      return BrailleUserPreferences.readPhoneOrientationLock(getContext());
+    }
+    return BrailleUserPreferences.readOrientationLock(getContext(), /* tablet= */ true, tabletopMode);
   }
 
   private boolean isPhone() {

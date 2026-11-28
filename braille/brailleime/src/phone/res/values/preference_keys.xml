@@ -15,6 +15,7 @@
 
   <!-- Opens Custom braille characters. -->
   <string name="pref_brailleime_custom_characters" translatable="false">pref_brailleime_custom_characters</string>
+  <string name="pref_brailleime_charging_port_position" translatable="false">pref_brailleime_charging_port_position</string>
 
   <!-- Category key -->
   <string name="pref_brailleime_preferences_category" translatable="false">pref_brailleime_preferences_category</string>

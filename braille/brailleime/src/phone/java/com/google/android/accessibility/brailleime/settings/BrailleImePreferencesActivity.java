@@ -43,6 +43,7 @@ import androidx.preference.SwitchPreferenceCompat;
 import com.google.android.accessibility.braille.common.BrailleCommonUtils;
 import com.google.android.accessibility.braille.common.BraillePreferenceUtils;
 import com.google.android.accessibility.braille.common.BrailleUserPreferences;
+import com.google.android.accessibility.braille.common.BrailleUtils;
 import com.google.android.accessibility.braille.common.TouchDots;
 import com.google.android.accessibility.braille.common.settings.BrailleLanguagesActivity;
 import com.google.android.accessibility.braille.interfaces.TalkBackForBrailleIme;
@@ -50,6 +51,7 @@ import com.google.android.accessibility.braille.interfaces.TalkBackForBrailleIme
 import com.google.android.accessibility.brailleime.FeatureFlagReader;
 import com.google.android.accessibility.brailleime.R;
 import com.google.android.accessibility.brailleime.Utils;
+import com.google.android.accessibility.brailleime.input.DotsOrientation;
 import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils.Constants;
 import com.google.android.accessibility.utils.FeatureSupport;
 import com.google.android.accessibility.utils.PackageManagerUtils;
@@ -392,8 +394,61 @@ public class BrailleImePreferencesActivity extends PreferencesActivity {
         }
       }
 
+      {
+        // Charging port position lock preference (phone only).
+        ListPreference chargingPortPref =
+            findPreference(getString(R.string.pref_brailleime_charging_port_position));
+        if (chargingPortPref != null) {
+          boolean phone = BrailleUtils.isPhoneSizedDevice(getResources());
+          chargingPortPref.setVisible(phone);
+          if (phone) {
+            chargingPortPref.setEntryValues(
+                new CharSequence[] {
+                  String.valueOf(DotsOrientation.UNLOCKED),
+                  String.valueOf(DotsOrientation.LOCKED_PORT_ON_LEFT),
+                  String.valueOf(DotsOrientation.LOCKED_PORT_ON_RIGHT),
+                });
+            chargingPortPref.setEntries(
+                new CharSequence[] {
+                  getString(R.string.charging_port_auto_description),
+                  getString(R.string.charging_port_left_description),
+                  getString(R.string.charging_port_right_description),
+                });
+            chargingPortPref.setSummaryProvider(
+                preference -> chargingPortSummary(BrailleUserPreferences.readPhoneOrientationLock(getContext())));
+            updateChargingPortPreference(chargingPortPref);
+            chargingPortPref.setOnPreferenceChangeListener(
+                (preference, newValue) -> {
+                  int lockValue = Integer.parseInt(newValue.toString());
+                  BrailleUserPreferences.writePhoneOrientationLock(getContext(), lockValue);
+                  ((ListPreference) preference).setValue(String.valueOf(lockValue));
+                  return false;
+                });
+          }
+        }
+      }
+
       // Preferred braille grade
       updateBrailleGradeSummary();
+    }
+
+    private CharSequence chargingPortSummary(int lockValue) {
+      if (lockValue == DotsOrientation.LOCKED_PORT_ON_LEFT) {
+        return getString(R.string.charging_port_left_label);
+      }
+      if (lockValue == DotsOrientation.LOCKED_PORT_ON_RIGHT) {
+        return getString(R.string.charging_port_right_label);
+      }
+      return getString(R.string.charging_port_auto_label);
+    }
+
+    private void updateChargingPortPreference(ListPreference chargingPortPref) {
+      int lock = BrailleUserPreferences.readPhoneOrientationLock(getContext());
+      int normalized =
+          (lock == DotsOrientation.LOCKED_PORT_ON_LEFT || lock == DotsOrientation.LOCKED_PORT_ON_RIGHT)
+              ? lock
+              : DotsOrientation.UNLOCKED;
+      chargingPortPref.setValue(String.valueOf(normalized));
     }
 
     private void showSwitchInputCodeGestureTipDialog() {
@@ -419,8 +474,17 @@ public class BrailleImePreferencesActivity extends PreferencesActivity {
         new OnSharedPreferenceChangeListener() {
           @Override
           public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String key) {
+            if (getContext() == null) {
+              return;
+            }
             if (key.equals(getString(R.string.pref_braille_contracted_mode))) {
               updateBrailleGradeSummary();
+            } else if (BrailleUserPreferences.isPhoneOrientationLockKey(getContext(), key)) {
+              ListPreference chargingPortPref =
+                  findPreference(getString(R.string.pref_brailleime_charging_port_position));
+              if (chargingPortPref != null && chargingPortPref.isVisible()) {
+                updateChargingPortPreference(chargingPortPref);
+              }
             }
           }
         };

@@ -37,6 +37,12 @@
         android:title="@string/context_menu_layout_selection"
         android:summary="%s" />
 
+    <ListPreference
+        android:key="@string/pref_brailleime_charging_port_position"
+        android:persistent="false"
+        android:title="@string/title_pref_charging_port_position"
+        android:summary="%s" />
+
     <SwitchPreferenceCompat
         android:key="@string/pref_brailleime_accumulate_mode"
         android:summary="@string/summary_pref_accumulate_presses"

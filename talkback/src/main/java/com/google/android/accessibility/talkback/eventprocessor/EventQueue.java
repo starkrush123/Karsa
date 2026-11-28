@@ -38,6 +38,12 @@ class EventQueue {
   private static final int MAXIMUM_QUALIFYING_EVENTS = 2;
 
   /**
+   * Maximum queued window content changes kept at once so animation storms stay bounded while
+   * preserving normal page-load bursts and recent state updates.
+   */
+  static final int MAX_WINDOW_CONTENT_CHANGED_EVENTS = 64;
+
+  /**
    * The types of events that should be pruned if there are more than {@code
    * MAXIMUM_QUALIFYING_EVENTS} of these events in the queue.
    */
@@ -55,6 +61,8 @@ class EventQueue {
    */
   private final SparseIntArray qualifyingEvents = new SparseIntArray();
 
+  private int windowContentChangedCount;
+
   /**
    * Adds an {@link AccessibilityEvent} to the queue for processing. If this addition causes the
    * queue to exceed the maximum allowable events for an event's type, earlier events of this type
@@ -69,6 +77,9 @@ class EventQueue {
     if (AccessibilityEventUtils.eventMatchesAnyType(clone, MASK_LIMITED_EVENT_TYPES)) {
       final int eventCountOfType = qualifyingEvents.get(eventType, 0);
       qualifyingEvents.put(eventType, (eventCountOfType + 1));
+    }
+    if (eventType == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED) {
+      windowContentChangedCount++;
     }
 
     eventQueue.add(clone);
@@ -93,7 +104,20 @@ class EventQueue {
       final int eventCountOfType = qualifyingEvents.get(eventType, 0);
       qualifyingEvents.put(eventType, (eventCountOfType - 1));
     }
+    if (event != null && event.getEventType() == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED) {
+      windowContentChangedCount--;
+    }
     return event;
+  }
+
+  /** Returns the event at the front of the queue without removing it, or null if empty. */
+  public AccessibilityEvent peek() {
+    return eventQueue.isEmpty() ? null : eventQueue.get(0);
+  }
+
+  /** Whether every queued event is a window content change. */
+  public boolean hasOnlyContentChanges() {
+    return !eventQueue.isEmpty() && windowContentChangedCount == eventQueue.size();
   }
 
   /**
@@ -126,6 +150,9 @@ class EventQueue {
         final int eventType = next.getEventType();
         qualifyingEvents.put(eventType, qualifyingEvents.get(eventType, 0) - 1);
       }
+      if (next.getEventType() == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED) {
+        windowContentChangedCount--;
+      }
     }
     return removed;
   }
@@ -134,6 +161,7 @@ class EventQueue {
   public void clear() {
     eventQueue.clear();
     qualifyingEvents.clear();
+    windowContentChangedCount = 0;
   }
 
   /**
@@ -179,6 +207,34 @@ class EventQueue {
           eventTypesToPrune &= ~eventType;
         }
       }
+    }
+
+    // Drop the oldest non-state-description content changes first when an animated app floods.
+    while (windowContentChangedCount > MAX_WINDOW_CONTENT_CHANGED_EVENTS) {
+      int removeIndex = -1;
+      int fallbackIndex = -1;
+      for (int i = 0; i < eventQueue.size(); i++) {
+        AccessibilityEvent queued = eventQueue.get(i);
+        if (queued.getEventType() != AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED) {
+          continue;
+        }
+        if (fallbackIndex < 0) {
+          fallbackIndex = i;
+        }
+        if ((queued.getContentChangeTypes()
+                & AccessibilityEvent.CONTENT_CHANGE_TYPE_STATE_DESCRIPTION)
+            == 0) {
+          removeIndex = i;
+          break;
+        }
+      }
+      int target = removeIndex >= 0 ? removeIndex : fallbackIndex;
+      if (target < 0) {
+        windowContentChangedCount = 0;
+        break;
+      }
+      eventQueue.remove(target);
+      windowContentChangedCount--;
     }
   }
 }

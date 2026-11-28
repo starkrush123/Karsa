@@ -2323,6 +2323,10 @@ public class BrailleIme extends InputMethodService {
           } else if (key.equals(getString(R.string.pref_brailleime_tablet_held_up_faces_away))) {
             tabletHeldUpFacesAway =
                 BrailleUserPreferences.readTabletHeldUpFacesAway(BrailleIme.this);
+          } else if (BrailleUserPreferences.isPhoneOrientationLockKey(BrailleIme.this, key)) {
+            if (keyboardView != null && keyboardView.isInputViewCreated()) {
+              keyboardView.refreshOrientationLock();
+            }
           } else if (key.equals(getString(R.string.pref_braille_contracted_mode))) {
             boolean contractedMode = BrailleUserPreferences.readContractedMode(BrailleIme.this);
             if (BrailleUserPreferences.readCurrentActiveInputCodeAndCorrect(BrailleIme.this)

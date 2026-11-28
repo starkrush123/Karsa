@@ -16,10 +16,12 @@
 
 package com.google.android.accessibility.talkback.focusmanagement
 
+import android.annotation.SuppressLint
 import android.graphics.Rect
 import android.os.SystemClock
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
+import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
 import com.google.android.accessibility.utils.traversal.OrderedTraversalStrategy
@@ -55,19 +57,44 @@ object TraversalTreeCache {
       AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED
 
   /**
-   * Content changes that leave the nodes and their order as they are, such as a progress bar or a
-   * clock that ticks. An app that shows one sends these events all the time, which would otherwise
-   * throw the order away before every swipe.
+   * Property-only content changes that leave the node tree and traversal order intact, such as
+   * ticking clocks, animated labels, or state toggles.
    */
+  @SuppressLint("InlinedApi")
   private const val NON_STRUCTURAL_CHANGES =
     AccessibilityEvent.CONTENT_CHANGE_TYPE_TEXT or
-      AccessibilityEvent.CONTENT_CHANGE_TYPE_STATE_DESCRIPTION
+      AccessibilityEvent.CONTENT_CHANGE_TYPE_STATE_DESCRIPTION or
+      AccessibilityEvent.CONTENT_CHANGE_TYPE_CONTENT_DESCRIPTION or
+      AccessibilityEvent.CONTENT_CHANGE_TYPE_CONTENT_INVALID or
+      AccessibilityEvent.CONTENT_CHANGE_TYPE_ERROR or
+      AccessibilityEvent.CONTENT_CHANGE_TYPE_ENABLED or
+      AccessibilityEvent.CONTENT_CHANGE_TYPE_CHECKED or
+      AccessibilityEvent.CONTENT_CHANGE_TYPE_EXPANDED or
+      AccessibilityEvent.CONTENT_CHANGE_TYPE_SUPPLEMENTAL_DESCRIPTION
+
+  /** Pane changes always signal dialogs or overlays appearing or leaving. */
+  private const val PANE_STRUCTURAL_CHANGES =
+    AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_APPEARED or
+      AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_DISAPPEARED
 
   /**
-   * How long the order is kept after one of those changes. A text change can, rarely, make a node
-   * speak that did not before, so the order is not trusted for long after one.
+   * How long the order is kept after non-structural or animation-storm changes. Because
+   * [holdsCurrent] returns false during this window, speech refreshes the focused node while
+   * swiping avoids rebuilding the full tree on every frame.
    */
-  private const val MAX_AGE_AFTER_TEXT_CHANGE_MS = 1500L
+  @VisibleForTesting internal const val MAX_AGE_AFTER_TEXT_CHANGE_MS = 1500L
+
+  /** Repeated content changes within [STORM_DETECTION_WINDOW_MS] indicate continuous animations. */
+  @VisibleForTesting internal const val STORM_EVENT_THRESHOLD = 4
+  @VisibleForTesting internal const val STORM_DETECTION_WINDOW_MS = 800L
+  @VisibleForTesting internal const val STORM_RETAIN_DURATION_MS = 2_000L
+
+  @VisibleForTesting internal var clock: () -> Long = SystemClock::uptimeMillis
+
+  private var stormWindowId = NO_WINDOW_ID
+  private var stormWindowStartMs = 0L
+  private var stormEventCount = 0
+  private var stormActiveUntilMs = 0L
 
   /** Node actions that only move focus, and so do not change the nodes or their order. */
   internal val FOCUS_ACTIONS =
@@ -143,9 +170,9 @@ object TraversalTreeCache {
     rememberPivot(pivot)
     if (
       firstIgnoredChangeTime != 0L &&
-        SystemClock.uptimeMillis() - firstIgnoredChangeTime > MAX_AGE_AFTER_TEXT_CHANGE_MS
+        clock() - firstIgnoredChangeTime > MAX_AGE_AFTER_TEXT_CHANGE_MS
     ) {
-      clear("text changes")
+      clearOrderOnly("text changes")
     }
     val saved = strategy
     val result = saved?.takeIf { root == this.root && it.containsNode(pivot) }
@@ -515,9 +542,14 @@ object TraversalTreeCache {
     return true
   }
 
-  /** Throws away the saved order. */
+  /** Throws away the saved order and resets animation-storm tracking. */
   @JvmStatic
   fun clear(reason: String) {
+    resetStorm()
+    clearOrderOnly(reason)
+  }
+
+  private fun clearOrderOnly(reason: String) {
     rereadWindowId = NO_WINDOW_ID
     localTree = null
     if (strategy == null) {
@@ -527,6 +559,13 @@ object TraversalTreeCache {
     strategy = null
     firstIgnoredChangeTime = 0L
     lastClearReason = reason
+  }
+
+  private fun resetStorm() {
+    stormWindowId = NO_WINDOW_ID
+    stormWindowStartMs = 0L
+    stormEventCount = 0
+    stormActiveUntilMs = 0L
   }
 
   /**
@@ -552,10 +591,12 @@ object TraversalTreeCache {
     if (type and IGNORED_EVENT_TYPES != 0) {
       return
     }
+    val nonStructural = isNonStructural(event)
+    val softContentChange = isSoftAnimationContentChange(event)
     if (
       rereadWindowId != NO_WINDOW_ID &&
         affectsWindow(event, rereadWindowId) &&
-        !isNonStructural(event)
+        !nonStructural
     ) {
       rereadWindowId = NO_WINDOW_ID
     }
@@ -567,8 +608,27 @@ object TraversalTreeCache {
         localRoot = null
       }
     }
+
+    val now = clock()
+    val inAnimationStorm =
+      if (nonStructural) {
+        false
+      } else if (softContentChange) {
+        noteSoftContentChange(event.windowId, now)
+      } else {
+        if (
+          type == AccessibilityEvent.TYPE_WINDOWS_CHANGED ||
+            type == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED ||
+            type == AccessibilityEvent.TYPE_VIEW_SCROLLED ||
+            (event.windowId != NO_WINDOW_ID && event.windowId == stormWindowId)
+        ) {
+          resetStorm()
+        }
+        false
+      }
+
     if (localTree != null && affectsWindow(event, localTreeWindowId)) {
-      if (isNonStructural(event)) {
+      if (nonStructural || inAnimationStorm) {
         localTreeChanged = true
       } else {
         localTree = null
@@ -576,13 +636,13 @@ object TraversalTreeCache {
     }
     val savedRoot = root ?: return
     if (affectsWindow(event, savedRoot.windowId)) {
-      if (isNonStructural(event)) {
+      if (nonStructural || inAnimationStorm) {
         if (firstIgnoredChangeTime == 0L) {
-          firstIgnoredChangeTime = SystemClock.uptimeMillis()
+          firstIgnoredChangeTime = now
         }
         return
       }
-      clear(
+      clearOrderOnly(
         if (LogUtils.shouldLog(Log.DEBUG)) {
           AccessibilityEvent.eventTypeToString(type) +
             " 0x" +
@@ -592,6 +652,32 @@ object TraversalTreeCache {
         }
       )
     }
+  }
+
+  private fun noteSoftContentChange(windowId: Int, now: Long): Boolean {
+    if (windowId == NO_WINDOW_ID) {
+      resetStorm()
+      return false
+    }
+    if (windowId != stormWindowId || now - stormWindowStartMs > STORM_DETECTION_WINDOW_MS) {
+      stormWindowId = windowId
+      stormWindowStartMs = now
+      stormEventCount = 1
+    } else {
+      stormEventCount++
+      if (stormEventCount >= STORM_EVENT_THRESHOLD) {
+        stormActiveUntilMs = now + STORM_RETAIN_DURATION_MS
+      }
+    }
+    return windowId == stormWindowId && now <= stormActiveUntilMs
+  }
+
+  private fun isSoftAnimationContentChange(event: AccessibilityEvent): Boolean {
+    if (event.eventType != AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED) {
+      return false
+    }
+    val changes = event.contentChangeTypes
+    return (changes and PANE_STRUCTURAL_CHANGES) == 0 && !isNonStructural(event)
   }
 
   private fun affectsWindow(event: AccessibilityEvent, windowId: Int): Boolean {

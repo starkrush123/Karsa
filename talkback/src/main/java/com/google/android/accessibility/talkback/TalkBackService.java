@@ -3781,6 +3781,11 @@ public class TalkBackService extends AccessibilityServiceCompat
     textEventInterpreter.addListener(hintEventInterpreter);
     hintEventInterpreter.setTypoHintOn(globalVariables::isTypoHintOn);
     processorEventQueue = new ProcessorEventQueue(eventFilter, textEventInterpreter);
+    processorEventQueue.setFingerDownSupplier(
+        () ->
+            FeatureSupport.supportGestureDetection()
+                ? TouchInteractionMonitor.isFingerDown()
+                : touchMonitor.isUserTouchingScreen());
 
     addEventListener(processorEventQueue);
     addEventListener(processorPhoneticLetters);

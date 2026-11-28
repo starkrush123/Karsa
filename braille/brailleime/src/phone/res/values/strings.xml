@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:tools="http://schemas.android.com/tools">
   <!-- User-facing name of the Soft Braille IME. [CHAR_LIMIT=50] -->
   <string name="braille_ime_service_name">Karsa braille keyboard</string>
   <!-- User-facing name of the Soft Braille IME when connecting to a braille display. [CHAR_LIMIT=60] -->
@@ -554,4 +554,18 @@
   <string name="custom_gesture_no_match">Gestures didn\'t match</string>
   <!-- Announced to perform the gesture again. [CHAR_LIMIT=100] -->
   <string name="custom_gesture_perform_again">Perform the gesture you want to use again. <xliff:g id="cancel">%s</xliff:g></string>
+  <!-- Title for the charging port position preference in braille keyboard settings. [CHAR_LIMIT=60] -->
+  <string name="title_pref_charging_port_position" tools:ignore="MissingTranslation">Charging port position</string>
+  <!-- Summary label when charging port detection is automatic. [CHAR_LIMIT=40] -->
+  <string name="charging_port_auto_label" tools:ignore="MissingTranslation">Auto-detect</string>
+  <!-- Dialog option description for automatic charging port detection. [CHAR_LIMIT=160] -->
+  <string name="charging_port_auto_description" tools:ignore="MissingTranslation">Auto-detect. Adjust the braille layout based on how you hold the phone.</string>
+  <!-- Summary label when the charging port is locked on the left. [CHAR_LIMIT=40] -->
+  <string name="charging_port_left_label" tools:ignore="MissingTranslation">Locked on left</string>
+  <!-- Dialog option description for locking the charging port on the left. [CHAR_LIMIT=160] -->
+  <string name="charging_port_left_description" tools:ignore="MissingTranslation">Locked on left. Keep the charging port on your left and stop the layout from flipping.</string>
+  <!-- Summary label when the charging port is locked on the right. [CHAR_LIMIT=40] -->
+  <string name="charging_port_right_label" tools:ignore="MissingTranslation">Locked on right</string>
+  <!-- Dialog option description for locking the charging port on the right. [CHAR_LIMIT=160] -->
+  <string name="charging_port_right_description" tools:ignore="MissingTranslation">Locked on right. Keep the charging port on your right and stop the layout from flipping.</string>
 </resources>

@@ -338,6 +338,13 @@ public abstract class KeyboardView {
     return brailleInputView != null && brailleInputView.toggleOrientationLock();
   }
 
+  /** Re-applies the stored orientation lock to the input view. */
+  public void refreshOrientationLock() {
+    if (brailleInputView != null) {
+      brailleInputView.refreshOrientationLock();
+    }
+  }
+
   /** Whether the dots are locked facing one way in the current mode. */
   public boolean isOrientationLocked() {
     return brailleInputView != null && brailleInputView.isOrientationLocked();

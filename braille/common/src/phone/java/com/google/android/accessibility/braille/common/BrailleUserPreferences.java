@@ -551,6 +551,33 @@ public class BrailleUserPreferences {
         .apply();
   }
 
+  /**
+   * Reads the phone charging port lock shared by screen-away and tabletop modes, or -1 when
+   * unlocked. Falls back to the tabletop lock if only that mode was previously locked.
+   */
+  public static int readPhoneOrientationLock(Context context) {
+    int screenAway = readOrientationLock(context, /* tablet= */ false, /* tabletop= */ false);
+    if (screenAway != -1) {
+      return screenAway;
+    }
+    return readOrientationLock(context, /* tablet= */ false, /* tabletop= */ true);
+  }
+
+  /** Writes the phone charging port lock to both tabletop and screen-away modes. */
+  public static void writePhoneOrientationLock(Context context, int value) {
+    getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .edit()
+        .putInt(orientationLockKey(context, /* tablet= */ false, /* tabletop= */ false), value)
+        .putInt(orientationLockKey(context, /* tablet= */ false, /* tabletop= */ true), value)
+        .apply();
+  }
+
+  /** Whether {@code key} is one of the phone orientation lock preference keys. */
+  public static boolean isPhoneOrientationLockKey(Context context, String key) {
+    return orientationLockKey(context, /* tablet= */ false, /* tabletop= */ false).equals(key)
+        || orientationLockKey(context, /* tablet= */ false, /* tabletop= */ true).equals(key);
+  }
+
   private static String orientationLockKey(Context context, boolean tablet, boolean tabletop) {
     return context.getString(R.string.pref_brailleime_orientation_lock)
         + (tablet ? "_tablet" : "_phone")
