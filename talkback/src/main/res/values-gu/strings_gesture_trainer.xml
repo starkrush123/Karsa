@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">આંગળી બરાબર ખૂણામાં, બંને ધારને સ્પર્શે તેમ મૂકો.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">ખૂણાને સ્પર્શ કર્યા પછી વધુ ઝડપથી ઉઠાવો.</string>
     <string name="gesture_trainer_close_to_limit">મર્યાદાની નજીક: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">સ્વાઇપ ધીમે શરૂ થાય છે. <xliff:g id="setting">%1$s</xliff:g> વધારવાથી ધીમી શરૂઆત માન્ય થાય છે.</string>
     <string name="gesture_trainer_advice_tap_time">ટૅપ ધીમા છે. <xliff:g id="setting">%1$s</xliff:g> વધારવાથી ધીમા ટૅપ માન્ય થાય છે.</string>
     <string name="gesture_trainer_advice_edge_width">સ્વાઇપ ધારથી બહુ દૂરથી શરૂ થાય છે. <xliff:g id="setting">%1$s</xliff:g> વધારવાથી ધારની નજીકથી શરૂ થતા સ્વાઇપ પણ ધાર પરના સ્વાઇપ બની જાય છે.</string>
     <string name="gesture_trainer_advice_corner_size">ટૅપ ખૂણાની બહાર પડે છે. <xliff:g id="setting">%1$s</xliff:g> વધારવાથી ખૂણા મોટા થાય છે.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">ટૅપ કરતા પહેલાં ફોનને એક ક્ષણ સ્થિર પકડો, અને તેને ઢીલો પકડો જેથી તમારો હાથ તેને ખસેડે નહીં.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">પાછળ ટૅપ કરતી વખતે આંગળીઓ સ્ક્રીનથી દૂર રાખો: ફોનને તેની બાજુઓથી પકડો.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">વધુ ઝડપથી ટૅપ કરો, એક ટૅપ પછી તરત બીજો.</string>
-    <string name="gesture_trainer_advice_swipe_hold">સ્વાઇપ પછી આંગળી બહુ વહેલી ઉઠે છે. <xliff:g id="setting">%1$s</xliff:g> ઘટાડવાથી ઓછો સમય પકડી રાખવું માન્ય થાય છે.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">પાછળના ટૅપ હળવા છે. <xliff:g id="setting">%1$s</xliff:g> વધારવાથી હળવા ટૅપ ઓળખાય છે, અને ધક્કા પણ ટૅપ તરીકે ઓળખાઈ શકે છે.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">આંગળીઓ <xliff:g id="degrees">%1$.0f</xliff:g> ડિગ્રી ફરી, અને <xliff:g id="limit">%2$.0f</xliff:g> ડિગ્રીથી હલનચલન ફેરવવાનો સંકેત ગણાય છે.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">આંગળીઓને એકબીજાની આસપાસ ચાપમાં નહીં, પણ સીધી લીટીમાં એકબીજા તરફ કે એકબીજાથી દૂર ખસેડો.</string>

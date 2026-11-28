@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Posa el dit just a la cantonada, tocant totes dues vores.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Aixeca més de pressa després de tocar la cantonada.</string>
     <string name="gesture_trainer_close_to_limit">A prop del límit: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Els lliscaments comencen lentament. Un valor més llarg de <xliff:g id="setting">%1$s</xliff:g> permet un inici més lent.</string>
     <string name="gesture_trainer_advice_tap_time">Els tocs són lents. Un valor més llarg de <xliff:g id="setting">%1$s</xliff:g> permet tocs més lents.</string>
     <string name="gesture_trainer_advice_edge_width">Els lliscaments comencen massa lluny de la vora. Un valor més gran de <xliff:g id="setting">%1$s</xliff:g> també converteix en lliscaments de vora els lliscaments que comencen a prop d\'una vora.</string>
     <string name="gesture_trainer_advice_corner_size">Els tocs cauen fora de la cantonada. Un valor més gran de <xliff:g id="setting">%1$s</xliff:g> fa les cantonades més grans.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Mantén el telèfon quiet un moment abans de tocar, i agafa\'l sense estrènyer perquè la mà no el mogui.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">No toquis la pantalla mentre toques la part posterior: agafa el telèfon pels costats.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Toca més de pressa, un toc just després de l\'altre.</string>
-    <string name="gesture_trainer_advice_swipe_hold">El dit s\'aixeca massa aviat després del lliscament. Un valor més curt de <xliff:g id="setting">%1$s</xliff:g> permet mantenir premut menys estona.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Els tocs a la part posterior són suaus. Un valor més alt de <xliff:g id="setting">%1$s</xliff:g> detecta tocs més suaus, i pot detectar cops com a tocs.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Els dits han girat <xliff:g id="degrees">%1$.0f</xliff:g> graus, i a partir de <xliff:g id="limit">%2$.0f</xliff:g> graus el moviment és una rotació.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Mou els dits en línia recta apropant-los o allunyant-los, no en arc l\'un al voltant de l\'altre.</string>

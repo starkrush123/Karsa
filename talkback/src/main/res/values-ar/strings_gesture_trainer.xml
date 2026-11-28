@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">ضع الإصبع داخل الزاوية تمامًا، بحيث يلمس الحافتين.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">ارفع الإصبع أسرع بعد لمس الزاوية.</string>
     <string name="gesture_trainer_close_to_limit">قريب من الحد: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">تبدأ التمريرات ببطء. تسمح قيمة أطول لـ«<xliff:g id="setting">%1$s</xliff:g>» ببداية أبطأ.</string>
     <string name="gesture_trainer_advice_tap_time">النقرات بطيئة. تسمح قيمة أطول لـ«<xliff:g id="setting">%1$s</xliff:g>» بنقرات أبطأ.</string>
     <string name="gesture_trainer_advice_edge_width">تبدأ التمريرات بعيدًا جدًا عن الحافة. تؤدي قيمة أكبر لـ«<xliff:g id="setting">%1$s</xliff:g>» أيضًا إلى تحويل التمريرات التي تبدأ قرب الحافة إلى تمريرات من الحافة.</string>
     <string name="gesture_trainer_advice_corner_size">تقع النقرات خارج الزاوية. تؤدي قيمة أكبر لـ«<xliff:g id="setting">%1$s</xliff:g>» إلى تكبير الزوايا.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">أبقِ الهاتف ثابتًا لحظة قبل النقر، وأمسكه برفق حتى لا تحرّكه يدك.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">أبعِد أصابعك عن الشاشة أثناء النقر على ظهر الجهاز: أمسك الهاتف من جانبيه.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">انقر أسرع، نقرة تلو الأخرى مباشرةً.</string>
-    <string name="gesture_trainer_advice_swipe_hold">يُرفع الإصبع بسرعة كبيرة بعد التمرير. تسمح قيمة أقصر لـ«<xliff:g id="setting">%1$s</xliff:g>» بضغط أقصر.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">النقرات على ظهر الجهاز خفيفة. ترصد قيمة أعلى لـ«<xliff:g id="setting">%1$s</xliff:g>» النقرات الأخف، وقد ترصد الصدمات كنقرات.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">دارت الأصابع <xliff:g id="degrees">%1$.0f</xliff:g> درجة، وبدءًا من <xliff:g id="limit">%2$.0f</xliff:g> درجة تُعدّ الحركة تدويرًا.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">حرّك الأصابع في خط مستقيم نحو بعضها أو بعيدًا عن بعضها، وليس في قوس حول بعضها.</string>

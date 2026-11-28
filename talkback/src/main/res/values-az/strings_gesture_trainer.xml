@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Barmağı hər iki kənara toxunacaq şəkildə düz küncə qoyun.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Küncə toxunduqdan sonra daha tez qaldırın.</string>
     <string name="gesture_trainer_close_to_limit">Həddə yaxın: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Sürüşdürmələr yavaş başlayır. Daha uzun <xliff:g id="setting">%1$s</xliff:g> daha yavaş başlanğıca imkan verir.</string>
     <string name="gesture_trainer_advice_tap_time">Toxunuşlar yavaşdır. Daha uzun <xliff:g id="setting">%1$s</xliff:g> daha yavaş toxunuşlara imkan verir.</string>
     <string name="gesture_trainer_advice_edge_width">Sürüşdürmələr kənardan çox uzaqda başlayır. Daha böyük <xliff:g id="setting">%1$s</xliff:g> kənara yaxın başlayan sürüşdürmələri də kənar sürüşdürmələrinə çevirir.</string>
     <string name="gesture_trainer_advice_corner_size">Toxunuşlar küncdən kənara düşür. Daha böyük <xliff:g id="setting">%1$s</xliff:g> küncləri böyüdür.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Toxunmazdan əvvəl telefonu bir anlıq hərəkətsiz saxlayın və əliniz onu tərpətməsin deyə onu boş tutun.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Arxaya toxunarkən barmaqlarınızı ekrandan uzaq saxlayın: telefonu yanlarından tutun.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Daha tez, bir toxunuşu digərinin dərhal ardınca toxunun.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Barmaq sürüşdürmədən sonra çox tez qalxır. Daha qısa <xliff:g id="setting">%1$s</xliff:g> daha qısa saxlamaya imkan verir.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Arxaya toxunuşlar yüngüldür. Daha yüksək <xliff:g id="setting">%1$s</xliff:g> daha yüngül toxunuşları aşkarlayır və zərbələri də toxunuş kimi aşkarlaya bilər.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Barmaqlar <xliff:g id="degrees">%1$.0f</xliff:g> dərəcə fırlandı, <xliff:g id="limit">%2$.0f</xliff:g> dərəcədən başlayaraq hərəkət fırlatma sayılır.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Barmaqları bir-birinin ətrafında qövs üzrə yox, düz xətt üzrə bir-birinə yaxınlaşdırın və ya uzaqlaşdırın.</string>

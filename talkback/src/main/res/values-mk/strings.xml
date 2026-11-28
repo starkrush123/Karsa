@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">Го одржува Karsa активен на телефоните чие штедење батерија ги запира апликациите во заднина.</string>
     <string name="wallpaper_image_set">Сликата за позадината е поставена</string>
     <string name="wallpaper_image_failed">Оваа слика не може да се користи</string>
-    <string name="title_pref_swipe_hold_time">Време на задржување по повлекување</string>
     <string name="shortcut_touch_click_action">Активирај со допир</string>
     <string name="title_pref_shortcut_up_and_hold">Повлекување нагоре и задржување</string>
     <string name="title_pref_shortcut_down_and_hold">Повлекување надолу и задржување</string>
@@ -2121,7 +2120,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Троен допир на долниот десен агол</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Двоен допир и задржување на долниот десен агол</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Троен допир и задржување на долниот десен агол</string>
-    <string name="title_pref_swipe_start_time">Време на почеток на движењето</string>
     <string name="title_pref_swipe_distance">Растојание на лизгање</string>
     <string name="value_swipe_distance_very_short">Многу кратко (0,5 см)</string>
     <string name="value_swipe_distance_short_default">Кратко (0,7 см, стандардно)</string>

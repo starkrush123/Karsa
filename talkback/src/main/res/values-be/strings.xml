@@ -1846,7 +1846,6 @@
     <string name="karsa_wallpaper_description">Падтрымлівае працу Karsa на тэлефонах, дзе рэжым эканоміі зараду спыняе фонавыя праграмы.</string>
     <string name="wallpaper_image_set">Відарыс шпалер усталяваны</string>
     <string name="wallpaper_image_failed">Немагчыма выкарыстаць гэты відарыс</string>
-    <string name="title_pref_swipe_hold_time">Час утрымання пасля правядзення пальцам</string>
     <string name="shortcut_touch_click_action">Актываваць націсканнем</string>
     <string name="title_pref_shortcut_up_and_hold">Правядзенне пальцам уверх з утрыманнем</string>
     <string name="title_pref_shortcut_down_and_hold">Правядзенне пальцам уніз з утрыманнем</string>
@@ -2129,7 +2128,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Трайны дотык: правы ніжні кут</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Двайны дотык і ўтрыманне: правы ніжні кут</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Трайны дотык і ўтрыманне: правы ніжні кут</string>
-    <string name="title_pref_swipe_start_time">Час пачатку жэсту</string>
     <string name="title_pref_swipe_distance">Дыстанцыя правядзення</string>
     <string name="value_swipe_distance_very_short">Вельмі кароткая (0,5 см)</string>
     <string name="value_swipe_distance_short_default">Кароткая (0,7 см, па змаўчанні)</string>

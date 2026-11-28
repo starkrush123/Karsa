@@ -1837,7 +1837,6 @@
     <string name="karsa_wallpaper_description">バッテリー セーバーがバックグラウンド アプリを停止するスマートフォンで、Karsa の実行を維持します。</string>
     <string name="wallpaper_image_set">壁紙の画像を設定しました</string>
     <string name="wallpaper_image_failed">この画像は使用できません</string>
-    <string name="title_pref_swipe_hold_time">スワイプ後に押し続ける時間</string>
     <string name="shortcut_touch_click_action">タップして有効化</string>
     <string name="title_pref_shortcut_up_and_hold">上にスワイプして長押し</string>
     <string name="title_pref_shortcut_down_and_hold">下にスワイプして長押し</string>
@@ -2129,7 +2128,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">右下隅をトリプルタップ</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">右下隅をダブルタップして長押し</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">右下隅をトリプルタップして長押し</string>
-    <string name="title_pref_swipe_start_time">ジェスチャーの開始時間</string>
     <string name="title_pref_swipe_distance">スワイプ距離</string>
     <string name="value_swipe_distance_very_short">とても短い (0.5 cm)</string>
     <string name="value_swipe_distance_short_default">短い (0.7 cm、デフォルト)</string>

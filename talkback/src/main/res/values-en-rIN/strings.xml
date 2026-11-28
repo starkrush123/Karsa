@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">Keeps Karsa running on phones whose battery savers stop background apps.</string>
     <string name="wallpaper_image_set">Wallpaper image set</string>
     <string name="wallpaper_image_failed">Can\'t use this image</string>
-    <string name="title_pref_swipe_hold_time">Hold time after a swipe</string>
     <string name="shortcut_touch_click_action">Activate with a tap</string>
     <string name="title_pref_shortcut_up_and_hold">Swipe up and hold</string>
     <string name="title_pref_shortcut_down_and_hold">Swipe down and hold</string>
@@ -2129,7 +2128,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Triple-tap bottom right corner</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Double-tap and hold bottom right corner</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Triple-tap and hold bottom right corner</string>
-    <string name="title_pref_swipe_start_time">Gesture start time</string>
     <string name="title_pref_swipe_distance">Swipe distance</string>
     <string name="value_swipe_distance_very_short">Very short (0.5 cm)</string>
     <string name="value_swipe_distance_short_default">Short (0.7 cm, default)</string>

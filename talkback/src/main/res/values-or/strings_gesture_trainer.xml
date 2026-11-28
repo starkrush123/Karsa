@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">ଆଙ୍ଗୁଠିକୁ ଠିକ୍ କୋଣ ଭିତରେ ରଖନ୍ତୁ, ଉଭୟ ଧାର ଛୁଇଁ।</string>
     <string name="gesture_trainer_tip_corner_tap_slow">କୋଣ ଛୁଇଁବା ପରେ ଶୀଘ୍ର ଉଠାନ୍ତୁ।</string>
     <string name="gesture_trainer_close_to_limit">ସୀମା ପାଖରେ: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">ସ୍ୱାଇପ୍ ଧୀରେ ଆରମ୍ଭ ହୁଏ। ଅଧିକ ଲମ୍ବା <xliff:g id="setting">%1$s</xliff:g> ଧୀର ଆରମ୍ଭକୁ ଅନୁମତି ଦିଏ।</string>
     <string name="gesture_trainer_advice_tap_time">ଟାପ୍ ଧୀର। ଅଧିକ ଲମ୍ବା <xliff:g id="setting">%1$s</xliff:g> ଧୀର ଟାପ୍‌କୁ ଅନୁମତି ଦିଏ।</string>
     <string name="gesture_trainer_advice_edge_width">ସ୍ୱାଇପ୍ ଧାରରୁ ବହୁତ ଦୂରରେ ଆରମ୍ଭ ହୁଏ। ଅଧିକ ବଡ଼ <xliff:g id="setting">%1$s</xliff:g> ଧାର ପାଖରେ ଆରମ୍ଭ ହେଉଥିବା ସ୍ୱାଇପ୍‌କୁ ମଧ୍ୟ ଧାର ସ୍ୱାଇପ୍‌ରେ ପରିଣତ କରେ।</string>
     <string name="gesture_trainer_advice_corner_size">ଟାପ୍ କୋଣ ବାହାରେ ପଡ଼େ। ଅଧିକ ବଡ଼ <xliff:g id="setting">%1$s</xliff:g> କୋଣଗୁଡ଼ିକୁ ବଡ଼ କରେ।</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">ଟାପ୍ କରିବା ପୂର୍ବରୁ ଫୋନ୍‌କୁ କିଛି ସମୟ ସ୍ଥିର ଧରନ୍ତୁ, ଏବଂ ଢିଲା ଧରନ୍ତୁ ଯେପରି ଆପଣଙ୍କ ହାତ ଏହାକୁ ଘୁଞ୍ଚାଏ ନାହିଁ।</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">ପଛପଟରେ ଟାପ୍ କରିବା ସମୟରେ ଆଙ୍ଗୁଠି ସ୍କ୍ରିନରୁ ଦୂରରେ ରଖନ୍ତୁ: ଫୋନ୍‌କୁ ଏହାର ପାର୍ଶ୍ୱରେ ଧରନ୍ତୁ।</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">ଶୀଘ୍ର ଟାପ୍ କରନ୍ତୁ, ଗୋଟିଏ ଟାପ୍ ପରେ ତୁରନ୍ତ ଆଉ ଗୋଟିଏ।</string>
-    <string name="gesture_trainer_advice_swipe_hold">ସ୍ୱାଇପ୍ ପରେ ଆଙ୍ଗୁଠି ବହୁତ ଶୀଘ୍ର ଉଠେ। ଅଧିକ ଛୋଟ <xliff:g id="setting">%1$s</xliff:g> ଛୋଟ ଧରି ରଖିବାକୁ ଅନୁମତି ଦିଏ।</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">ପଛପଟ ଟାପ୍ ହାଲୁକା। ଅଧିକ ଉଚ୍ଚ <xliff:g id="setting">%1$s</xliff:g> ହାଲୁକା ଟାପ୍ ଚିହ୍ନଟ କରେ, ଏବଂ ଧକ୍କାକୁ ଟାପ୍ ଭାବେ ଚିହ୍ନଟ କରିପାରେ।</string>
     <string name="gesture_trainer_finding_turned_in_pinch">ଆଙ୍ଗୁଠିଗୁଡ଼ିକ <xliff:g id="degrees">%1$.0f</xliff:g> ଡିଗ୍ରୀ ଘୁରିଲା, ଏବଂ <xliff:g id="limit">%2$.0f</xliff:g> ଡିଗ୍ରୀରୁ ଗତିଟି ଘୁରାଇବା ହୋଇଯାଏ।</string>
     <string name="gesture_trainer_tip_turned_in_pinch">ଆଙ୍ଗୁଠିଗୁଡ଼ିକୁ ସିଧା ରେଖାରେ ପରସ୍ପର ପାଖକୁ କିମ୍ବା ଦୂରକୁ ଘୁଞ୍ଚାନ୍ତୁ, ପରସ୍ପର ଚାରିପଟେ ଚାପ ଆକାରରେ ନୁହେଁ।</string>

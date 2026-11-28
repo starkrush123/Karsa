@@ -1837,7 +1837,6 @@
     <string name="karsa_wallpaper_description">বেটাৰী সঞ্চয়কাৰীয়ে নেপথ্যৰ এপ্ বন্ধ কৰা ফ’নত Karsa চলি থকাকৈ ৰাখে।</string>
     <string name="wallpaper_image_set">ৱালপেপাৰৰ প্ৰতিচ্ছবি ছেট কৰা হ’ল</string>
     <string name="wallpaper_image_failed">এই প্ৰতিচ্ছবিটো ব্যৱহাৰ কৰিব নোৱাৰি</string>
-    <string name="title_pref_swipe_hold_time">ছোৱাইপৰ পাছত ধৰি ৰখাৰ সময়</string>
     <string name="shortcut_touch_click_action">টিপি সক্ৰিয় কৰক</string>
     <string name="title_pref_shortcut_up_and_hold">ওপৰলৈ ছোৱাইপ কৰক আৰু ধৰি ৰাখক</string>
     <string name="title_pref_shortcut_down_and_hold">তললৈ ছোৱাইপ কৰক আৰু ধৰি ৰাখক</string>
@@ -2118,7 +2117,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">তলৰ সোঁফালৰ চুক তিনিবাৰ টিপক</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">তলৰ সোঁফালৰ চুক দুবাৰ টিপি ধৰি ৰাখক</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">তলৰ সোঁফালৰ চুক তিনিবাৰ টিপি ধৰি ৰাখক</string>
-    <string name="title_pref_swipe_start_time">আঙুলিৰ স্পৰ্শৰে নিৰ্দেশ আৰম্ভ হোৱাৰ সময়</string>
     <string name="title_pref_swipe_distance">ছোৱাইপৰ দূৰত্ব</string>
     <string name="value_swipe_distance_very_short">অতি চুটি (0.5 ছে.মি.)</string>
     <string name="value_swipe_distance_short_default">চুটি (0.7 ছে.মি., ডিফ\'ল্ট)</string>

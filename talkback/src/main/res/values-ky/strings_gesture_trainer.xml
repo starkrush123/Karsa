@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Манжаны эки четке тең тийгизип, так бурчка коюңуз.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Бурчка тийгенден кийин тезирээк көтөрүңүз.</string>
     <string name="gesture_trainer_close_to_limit">Чекке жакын: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Сүрүүлөр жай башталат. <xliff:g id="setting">%1$s</xliff:g> узунураак болсо, жайыраак баштоого уруксат берет.</string>
     <string name="gesture_trainer_advice_tap_time">Таптоолор жай. <xliff:g id="setting">%1$s</xliff:g> узунураак болсо, жайыраак таптоолорго уруксат берет.</string>
     <string name="gesture_trainer_advice_edge_width">Сүрүүлөр четтен өтө алыс башталат. <xliff:g id="setting">%1$s</xliff:g> чоңураак болсо, четке жакын башталган сүрүүлөр да чет сүрүүлөрүнө айланат.</string>
     <string name="gesture_trainer_advice_corner_size">Таптоолор бурчтан тышкары тийет. <xliff:g id="setting">%1$s</xliff:g> чоңураак болсо, бурчтар чоңоёт.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Таптоодон мурун телефонду бир азга кыймылсыз кармаңыз жана колуңуз аны жылдырбашы үчүн бош кармаңыз.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Аркасын таптап жатканда манжаларыңызды экрандан алыс кармаңыз: телефонду капталдарынан кармаңыз.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Тезирээк, бир таптоодон кийин дароо экинчисин таптаңыз.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Сүрүүдөн кийин манжа өтө эрте көтөрүлөт. <xliff:g id="setting">%1$s</xliff:g> кыскараак болсо, кыскараак кармоого уруксат берет.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Аркасын таптоолор жеңил. <xliff:g id="setting">%1$s</xliff:g> жогорураак болсо, жеңилирээк таптоолорду аныктайт жана урунууларды таптоо катары аныкташы мүмкүн.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Манжалар <xliff:g id="degrees">%1$.0f</xliff:g> градус бурулду, ал эми <xliff:g id="limit">%2$.0f</xliff:g> градустан баштап кыймыл айлантуу болуп саналат.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Манжаларды бири-бирине же бири-биринен түз сызык боюнча жылдырыңыз, бири-биринин айланасында жаа сыяктуу эмес.</string>

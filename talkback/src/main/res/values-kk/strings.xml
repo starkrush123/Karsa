@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">Батареяны үнемдеу режимі фондық қолданбаларды тоқтататын телефондарда Karsa жұмысын жалғастырады.</string>
     <string name="wallpaper_image_set">Тұсқағаз суреті орнатылды</string>
     <string name="wallpaper_image_failed">Бұл суретті пайдалану мүмкін емес</string>
-    <string name="title_pref_swipe_hold_time">Сырғытудан кейін ұстап тұру уақыты</string>
     <string name="shortcut_touch_click_action">Түрту арқылы іске қосу</string>
     <string name="title_pref_shortcut_up_and_hold">Жоғары сырғыту және ұстап тұру</string>
     <string name="title_pref_shortcut_down_and_hold">Төмен сырғыту және ұстап тұру</string>
@@ -2121,7 +2120,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Төменгі оң жақ бұрышты үш рет түрту</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Төменгі оң жақ бұрышты екі рет түртіп ұстап тұру</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Төменгі оң жақ бұрышты үш рет түртіп ұстап тұру</string>
-    <string name="title_pref_swipe_start_time">Қимылды бастау уақыты</string>
     <string name="title_pref_swipe_distance">Сырғыту қашықтығы</string>
     <string name="value_swipe_distance_very_short">Өте қысқа (0,5 см)</string>
     <string name="value_swipe_distance_short_default">Қысқа (0,7 см, әдепкі)</string>

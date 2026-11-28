@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Саусақты екі жиекке де тиетіндей дәл бұрышқа қойыңыз.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Бұрышқа тигеннен кейін жылдамырақ көтеріңіз.</string>
     <string name="gesture_trainer_close_to_limit">Шекке жақын: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Сырғытулар баяу басталады. Ұзағырақ <xliff:g id="setting">%1$s</xliff:g> баяуырақ бастауға мүмкіндік береді.</string>
     <string name="gesture_trainer_advice_tap_time">Түртулер баяу. Ұзағырақ <xliff:g id="setting">%1$s</xliff:g> баяуырақ түртулерге мүмкіндік береді.</string>
     <string name="gesture_trainer_advice_edge_width">Сырғытулар жиектен тым алыс басталады. Үлкенірек <xliff:g id="setting">%1$s</xliff:g> жиекке жақын басталатын сырғытуларды да жиектен сырғытуға айналдырады.</string>
     <string name="gesture_trainer_advice_corner_size">Түртулер бұрыштан тыс түседі. Үлкенірек <xliff:g id="setting">%1$s</xliff:g> бұрыштарды үлкейтеді.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Түртпес бұрын телефонды бір сәт қозғалыссыз ұстаңыз және қолыңыз оны қозғамайтындай еркін ұстаңыз.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Артқы жағын түрткенде саусақтарыңызды экраннан алыс ұстаңыз: телефонды бүйірлерінен ұстаңыз.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Жылдамырақ, бір түртуден кейін бірден екіншісін жасаңыз.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Саусақ сырғытудан кейін тым ерте көтеріледі. Қысқарақ <xliff:g id="setting">%1$s</xliff:g> қысқарақ ұстауға мүмкіндік береді.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Артқы жағын түртулер әлсіз. Жоғарырақ <xliff:g id="setting">%1$s</xliff:g> әлсізірек түртулерді анықтайды және соққыларды да түрту ретінде анықтауы мүмкін.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Саусақтар <xliff:g id="degrees">%1$.0f</xliff:g> градус бұрылды, ал <xliff:g id="limit">%2$.0f</xliff:g> градустан бастап қозғалыс бұру болып саналады.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Саусақтарды бір-бірін айнала доға бойымен емес, түзу сызық бойымен бір-біріне жақындатыңыз немесе алшақтатыңыз.</string>

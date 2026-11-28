@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Стаўце палец у самы кут, так каб ён дакранаўся да абодвух краёў.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Адпускайце палец хутчэй пасля дотыку ў куце.</string>
     <string name="gesture_trainer_close_to_limit">Блізка да мяжы: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Правядзенні пачынаюцца павольна. Большае значэнне налады «<xliff:g id="setting">%1$s</xliff:g>» дазваляе больш павольны пачатак.</string>
     <string name="gesture_trainer_advice_tap_time">Дотыкі павольныя. Большае значэнне налады «<xliff:g id="setting">%1$s</xliff:g>» дазваляе больш павольныя дотыкі.</string>
     <string name="gesture_trainer_advice_edge_width">Правядзенні пачынаюцца занадта далёка ад краю. Большае значэнне налады «<xliff:g id="setting">%1$s</xliff:g>» таксама ператварае правядзенні, якія пачынаюцца каля краю, у правядзенні ад краю.</string>
     <string name="gesture_trainer_advice_corner_size">Дотыкі трапляюць за межы кута. Большае значэнне налады «<xliff:g id="setting">%1$s</xliff:g>» павялічвае куты.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Перад дотыкам на момант утрымайце тэлефон нерухома і трымайце яго свабодна, каб рука яго не зрушвала.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Не дакранайцеся пальцамі да экрана, пакуль стукаеце па задняй панэлі: трымайце тэлефон за бакі.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Стукайце хутчэй, адзін дотык адразу за іншым.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Палец адрываецца занадта рана пасля правядзення. Меншае значэнне налады «<xliff:g id="setting">%1$s</xliff:g>» дазваляе карацейшае ўтрыманне.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Націсканні на заднюю панэль слабыя. Большае значэнне налады «<xliff:g id="setting">%1$s</xliff:g>» выяўляе больш лёгкія дотыкі і можа ўспрымаць удары як дотыкі.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Пальцы павярнуліся на <xliff:g id="degrees">%1$.0f</xliff:g> град., а пачынаючы з <xliff:g id="limit">%2$.0f</xliff:g> град. рух лічыцца паваротам.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Рухайце пальцы па прамой лініі адзін да аднаго або адзін ад аднаго, а не па дузе вакол адзін аднаго.</string>

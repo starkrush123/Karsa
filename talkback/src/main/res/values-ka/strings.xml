@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">Karsa-ს მუშაობის რეჟიმში ტოვებს ტელეფონებზე, რომელთა ბატარეის დამზოგი ფონურ აპებს აჩერებს.</string>
     <string name="wallpaper_image_set">ფონის სურათი დაყენებულია</string>
     <string name="wallpaper_image_failed">ამ სურათის გამოყენება შეუძლებელია</string>
-    <string name="title_pref_swipe_hold_time">დაყოვნების დრო გადაფურცვლის შემდეგ</string>
     <string name="shortcut_touch_click_action">გააქტიურება შეხებით</string>
     <string name="title_pref_shortcut_up_and_hold">ზემოთ გადაფურცვლა და დაყოვნება</string>
     <string name="title_pref_shortcut_down_and_hold">ქვემოთ გადაფურცვლა და დაყოვნება</string>
@@ -2121,7 +2120,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">ქვედა მარჯვენა კუთხე: სამმაგი შეხება</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">ქვედა მარჯვენა კუთხე: ორმაგი შეხება და დაყოვნება</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">ქვედა მარჯვენა კუთხე: სამმაგი შეხება და დაყოვნება</string>
-    <string name="title_pref_swipe_start_time">ჟესტის დაწყების დრო</string>
     <string name="title_pref_swipe_distance">გადაფურცვლის მანძილი</string>
     <string name="value_swipe_distance_very_short">ძალიან მოკლე (0,5 სმ)</string>
     <string name="value_swipe_distance_short_default">მოკლე (0,7 სმ, ნაგულისხმევი)</string>

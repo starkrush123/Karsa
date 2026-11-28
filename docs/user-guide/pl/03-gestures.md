@@ -68,7 +68,7 @@ Przesuń palec i zatrzymaj go na ekranie. Gdy przytrzymasz go wystarczająco dł
 
 Przytrzymaniem możesz zakończyć prosty ruch, gest tam i z powrotem albo gest po linii łamanej. Na liście znajdziesz na przykład **Przesuń w prawo i przytrzymaj** oraz **Przesuń w lewo, a potem w górę i przytrzymaj**. Dłuższa pauza przed zmianą kierunku może już uruchomić polecenie przypisane do pierwszego ruchu z przytrzymaniem. Krótką pauzę Karsa potraktuje jako część całego gestu.
 
-Tych 16 gestów znajdziesz na końcu kategorii **1 palec**, **1 palec, tam i z powrotem** oraz **1 palec, linia łamana**. Każdy z nich zacznie działać po przypisaniu polecenia. W opcji **Czas przytrzymania po przesunięciu** ustawisz, jak długo trzeba trzymać palec w miejscu. Zobacz [](#gestures-timing). Na zegarku przesunięcia z przytrzymaniem są niedostępne.
+Tych 16 gestów znajdziesz na końcu kategorii **1 palec**, **1 palec, tam i z powrotem** oraz **1 palec, linia łamana**. Każdy z nich zacznie działać po przypisaniu polecenia. Czas przytrzymania wynosi 0,25 sekundy. Na zegarku przesunięcia z przytrzymaniem są niedostępne.
 
 #### Przesunięcia dwuetapowe {#gestures-two-stroke}
 
@@ -275,13 +275,11 @@ Każdy z tych gestów wydłuża czas o kolejne 3 sekundy. Inny gest kończy szyb
 
 Gdy wyłączysz **Obsługuj przesunięcia dwoma palcami w Karsa**, przesunięcia trafiają do aplikacji i służą do przewijania. Przy każdym z czterech kierunków na ekranie **Gesty** usłyszysz wtedy „nie można dostosować”.
 
-Po włączeniu opcji przesunięcia uruchamiają przypisane polecenia Karsa. Na ekranie **Gesty** pojawia się wtedy także kategoria **2 palce, linia łamana**. Ta opcja wymaga Androida 11 lub nowszego.
+Po włączeniu opcji przesunięcia uruchamiają przypisane polecenia Karsa. Na ekranie **Gesty** pojawia się wtedy także kategoria **2 palce, linia łamana**. Na ekranie blokady i ekranie głównym gest przypisany do polecenia **Przewiń w górę** wysyła zwykłe przesunięcie w górę, co odblokowuje telefon albo pokazuje pole kodu PIN, wzoru lub hasła, bądź otwiera listę aplikacji. Na ekranie głównym również przesunięcie trzema palcami w górę przypisane do **Przewiń do przodu** lub **Przewiń w górę** otwiera listę aplikacji, chyba że fokus znajduje się w widżecie przewijanym w pionie. Ta opcja wymaga Androida 11 lub nowszego.
 
 #### Ustawienia czasu rozpoznawania gestów {#gestures-timing}
 
 - **Maksymalny odstęp między kliknięciami jednym palcem** daje od 0,1 do 2 sekund na kolejne stuknięcie. Domyślna wartość to 0,25 sekundy. Skróć odstęp, jeśli chcesz, żeby Karsa szybciej reagował na dwukrotne stuknięcie. Jeśli stukniesz za wolno, Karsa rozpozna dwa osobne dotknięcia. Wydłuż odstęp, jeśli potrzebujesz więcej czasu na drugie stuknięcie. Karsa poczeka wtedy dłużej także po stuknięciu w róg lub pojedynczym stuknięciu kilkoma palcami. Przy odstępie dłuższym niż 0,3 sekundy pojedyncze stuknięcie przenosi fokus na element pod palcem 0,25 sekundy po uniesieniu palca, a drugie stuknięcie w tym czasie nadal aktywuje ten element. W gestach wykonywanych kilkoma palcami masz zawsze co najmniej 0,25 sekundy na kolejne stuknięcie.
-- W opcji **Czas przytrzymania po przesunięciu** ustawiasz, jak długo trzeba trzymać palec w miejscu, by wykonać [gest z przytrzymaniem](#gestures-swipe-and-hold). Do wyboru masz od 0,1 do 0,5 sekundy. Domyślnie jest to 0,25 sekundy.
-- **Czas rozpoczęcia gestu** wyznacza, ile czasu masz na przebycie pierwszego centymetra jednym palcem. Możesz ustawić od 0,15 do 2 sekund. Domyślna wartość to 0,15 sekundy. Jeśli palec w tym czasie nie przebył centymetra, Karsa zacznie odczytywać elementy pod nim. Wydłuż czas, jeśli zdarza się to przy celowo wolniejszych przesunięciach.
 - **Odstęp między przesunięciami dwuetapowymi** daje 0,25, 0,5, 1, 1,5 lub 2 sekundy na rozpoczęcie drugiego ruchu. Czas biegnie od uniesienia palca po pierwszym ruchu. Przy domyślnej wartości **Wyłączone** Karsa nie rozpoznaje [gestów dwuetapowych](#gestures-two-stroke) i ukrywa ich kategorie.
 
 Ustawienia czasu działają przy włączonej opcji **Używaj gestów w Karsa**. Zobacz [](#gestures-recognition). Na zegarku możesz zmienić tylko odstęp między stuknięciami.

@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">వేలు రెండు అంచులను తాకేలా సరిగ్గా మూలలో ఉంచండి.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">మూలను తాకిన తర్వాత వేగంగా ఎత్తండి.</string>
     <string name="gesture_trainer_close_to_limit">పరిమితికి దగ్గరగా: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">స్వైప్‌లు నెమ్మదిగా ప్రారంభమవుతున్నాయి. ఎక్కువ <xliff:g id="setting">%1$s</xliff:g> నెమ్మదైన ప్రారంభాన్ని అనుమతిస్తుంది.</string>
     <string name="gesture_trainer_advice_tap_time">ట్యాప్‌లు నెమ్మదిగా ఉన్నాయి. ఎక్కువ <xliff:g id="setting">%1$s</xliff:g> నెమ్మదైన ట్యాప్‌లను అనుమతిస్తుంది.</string>
     <string name="gesture_trainer_advice_edge_width">స్వైప్‌లు అంచు నుండి చాలా దూరంలో ప్రారంభమవుతున్నాయి. పెద్ద <xliff:g id="setting">%1$s</xliff:g> అంచు దగ్గర ప్రారంభమయ్యే స్వైప్‌లను కూడా అంచు స్వైప్‌లుగా మారుస్తుంది.</string>
     <string name="gesture_trainer_advice_corner_size">ట్యాప్‌లు మూల బయట పడుతున్నాయి. పెద్ద <xliff:g id="setting">%1$s</xliff:g> మూలలను పెద్దవిగా చేస్తుంది.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">ట్యాప్ చేయడానికి ముందు ఫోన్‌ను ఒక క్షణం కదలకుండా పట్టుకోండి, మీ చేయి దాన్ని కదిలించకుండా వదులుగా పట్టుకోండి.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">వెనుక భాగంపై ట్యాప్ చేస్తున్నప్పుడు మీ వేళ్లను స్క్రీన్‌కు దూరంగా ఉంచండి: ఫోన్‌ను దాని పక్కల వద్ద పట్టుకోండి.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">వేగంగా, ఒక ట్యాప్ తర్వాత వెంటనే మరొకటి ట్యాప్ చేయండి.</string>
-    <string name="gesture_trainer_advice_swipe_hold">స్వైప్ తర్వాత వేలు చాలా త్వరగా ఎత్తబడుతోంది. తక్కువ <xliff:g id="setting">%1$s</xliff:g> తక్కువ హోల్డ్‌ను అనుమతిస్తుంది.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">బ్యాక్ ట్యాప్‌లు తేలికగా ఉన్నాయి. ఎక్కువ <xliff:g id="setting">%1$s</xliff:g> తేలికైన ట్యాప్‌లను గుర్తిస్తుంది, తగిలే దెబ్బలను కూడా ట్యాప్‌లుగా గుర్తించవచ్చు.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">వేళ్లు <xliff:g id="degrees">%1$.0f</xliff:g> డిగ్రీలు తిరిగాయి, <xliff:g id="limit">%2$.0f</xliff:g> డిగ్రీల నుండి కదలిక తిప్పడంగా పరిగణించబడుతుంది.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">వేళ్లను ఒకదాని చుట్టూ ఒకటి వంపులో కాకుండా, సరళ రేఖలో ఒకదానికొకటి దగ్గరగా లేదా దూరంగా కదిలించండి.</string>

@@ -1839,7 +1839,6 @@
     <string name="karsa_wallpaper_description">ବ୍ୟାଟେରୀ ସେଭର ପୃଷ୍ଠପଟ ଆପ୍ସକୁ ବନ୍ଦ କରୁଥିବା ଫୋନଗୁଡ଼ିକରେ Karsaକୁ ଚାଲୁ ରଖେ।</string>
     <string name="wallpaper_image_set">ୱାଲପେପର ଇମେଜ ସେଟ କରାଗଲା</string>
     <string name="wallpaper_image_failed">ଏହି ଇମେଜକୁ ବ୍ୟବହାର କରାଯାଇପାରିବ ନାହିଁ</string>
-    <string name="title_pref_swipe_hold_time">ସ୍ୱାଇପ ପରେ ଦାବି ଧରିବା ସମୟ</string>
     <string name="shortcut_touch_click_action">ଟ୍ୟାପ କରି ସକ୍ରିୟ କରନ୍ତୁ</string>
     <string name="title_pref_shortcut_up_and_hold">ଉପରକୁ ସ୍ୱାଇପ କରନ୍ତୁ ଏବଂ ଦାବି ଧରନ୍ତୁ</string>
     <string name="title_pref_shortcut_down_and_hold">ତଳକୁ ସ୍ୱାଇପ୍‌ କରନ୍ତୁ ଏବଂ ଦାବି ଧରନ୍ତୁ</string>
@@ -2120,7 +2119,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">ତଳ ଡାହାଣ କୋଣକୁ ତିନିଥର ଟାପ୍ କରନ୍ତୁ</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">ତଳ ଡାହାଣ କୋଣକୁ ଡବଲ୍‌-ଟାପ୍ କରି ଧରି ରଖନ୍ତୁ</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">ତଳ ଡାହାଣ କୋଣକୁ ତିନିଥର ଟାପ୍ କରି ଧରି ରଖନ୍ତୁ</string>
-    <string name="title_pref_swipe_start_time">ଜେଶ୍ଚର ଆରମ୍ଭ ସମୟ</string>
     <string name="title_pref_swipe_distance">ସ୍ୱାଇପ୍ ଦୂରତା</string>
     <string name="value_swipe_distance_very_short">ଅତି କମ୍ (0.5 ସେ.ମି.)</string>
     <string name="value_swipe_distance_short_default">କମ୍ (0.7 ସେ.ମି., ଡିଫଲ୍ଟ)</string>

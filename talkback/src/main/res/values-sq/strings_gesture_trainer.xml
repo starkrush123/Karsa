@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Vendose gishtin pikërisht në cep, duke prekur të dyja buzët.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Ngri më shpejt pasi prek cepin.</string>
     <string name="gesture_trainer_close_to_limit">Afër kufirit: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Rrëshqitjet fillojnë ngadalë. Një vlerë më e gjatë për <xliff:g id="setting">%1$s</xliff:g> lejon një fillim më të ngadaltë.</string>
     <string name="gesture_trainer_advice_tap_time">Trokitjet janë të ngadalta. Një vlerë më e gjatë për <xliff:g id="setting">%1$s</xliff:g> lejon trokitje më të ngadalta.</string>
     <string name="gesture_trainer_advice_edge_width">Rrëshqitjet fillojnë shumë larg nga buza. Një vlerë më e madhe për <xliff:g id="setting">%1$s</xliff:g> i bën gjithashtu rrëshqitjet që fillojnë pranë një buze rrëshqitje nga buza.</string>
     <string name="gesture_trainer_advice_corner_size">Trokitjet bien jashtë cepit. Një vlerë më e madhe për <xliff:g id="setting">%1$s</xliff:g> i bën cepat më të mëdhenj.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Mbaje telefonin të palëvizur për një moment para se të trokasësh, dhe mbaje lirshëm që dora të mos e lëvizë.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Mbaji gishtat larg ekranit ndërsa troket në pjesën e pasme: mbaje telefonin nga anët.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Trokit më shpejt, një trokitje menjëherë pas tjetrës.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Gishti ngrihet shumë shpejt pas rrëshqitjes. Një vlerë më e shkurtër për <xliff:g id="setting">%1$s</xliff:g> lejon një mbajtje më të shkurtër.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Trokitjet në pjesën e pasme janë të lehta. Një vlerë më e lartë për <xliff:g id="setting">%1$s</xliff:g> zbulon trokitje më të lehta, dhe mund të zbulojë goditje të rastësishme si trokitje.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Gishtat u rrotulluan <xliff:g id="degrees">%1$.0f</xliff:g> gradë, dhe nga <xliff:g id="limit">%2$.0f</xliff:g> gradë lëvizja është rrotullim.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Lëvizi gishtat në vijë të drejtë drejt ose larg njëri-tjetrit, jo në hark rreth njëri-tjetrit.</string>

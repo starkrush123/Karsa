@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Stavite prst tačno u ugao, tako da dodiruje oba ruba.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Podignite brže nakon dodira ugla.</string>
     <string name="gesture_trainer_close_to_limit">Blizu granice: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Prevlačenja počinju sporo. Duža vrijednost postavke <xliff:g id="setting">%1$s</xliff:g> dozvoljava sporiji početak.</string>
     <string name="gesture_trainer_advice_tap_time">Dodiri su spori. Duža vrijednost postavke <xliff:g id="setting">%1$s</xliff:g> dozvoljava sporije dodire.</string>
     <string name="gesture_trainer_advice_edge_width">Prevlačenja počinju predaleko od ruba. Veća vrijednost postavke <xliff:g id="setting">%1$s</xliff:g> također pretvara prevlačenja koja počinju blizu ruba u prevlačenja s ruba.</string>
     <string name="gesture_trainer_advice_corner_size">Dodiri padaju izvan ugla. Veća vrijednost postavke <xliff:g id="setting">%1$s</xliff:g> povećava uglove.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Držite telefon mirno trenutak prije dodira i držite ga labavo, tako da ga ruka ne pomjera.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Ne dodirujte ekran dok dodirujete poleđinu: držite telefon za bočne strane.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Dodirujte brže, jedan dodir odmah za drugim.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Prst se podiže prerano nakon prevlačenja. Kraća vrijednost postavke <xliff:g id="setting">%1$s</xliff:g> dozvoljava kraće zadržavanje.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Dodiri na poleđini su slabi. Veća vrijednost postavke <xliff:g id="setting">%1$s</xliff:g> otkriva slabije dodire, a može i udarce otkriti kao dodire.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Prsti su se okrenuli <xliff:g id="degrees">%1$.0f</xliff:g> stepeni, a od <xliff:g id="limit">%2$.0f</xliff:g> stepeni pokret je okretanje.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Pomjerajte prste u ravnoj liniji jedan prema drugom ili jedan od drugog, ne u luku jedan oko drugog.</string>

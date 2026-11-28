@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">Hoiab Karsai töös telefonides, mille akusäästja peatab taustarakendused.</string>
     <string name="wallpaper_image_set">Taustapildi pilt on määratud</string>
     <string name="wallpaper_image_failed">Seda pilti ei saa kasutada</string>
-    <string name="title_pref_swipe_hold_time">Hoidmisaeg pärast pühkimist</string>
     <string name="shortcut_touch_click_action">Aktiveeri puudutusega</string>
     <string name="title_pref_shortcut_up_and_hold">Üles pühkimine ja hoidmine</string>
     <string name="title_pref_shortcut_down_and_hold">Alla pühkimine ja hoidmine</string>
@@ -2121,7 +2120,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Alumise parema nurga kolmikpuudutamine</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Alumise parema nurga topeltpuudutamine ja all hoidmine</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Alumise parema nurga kolmikpuudutamine ja all hoidmine</string>
-    <string name="title_pref_swipe_start_time">Liigutuse algusaeg</string>
     <string name="title_pref_swipe_distance">Pühkimiskaugus</string>
     <string name="value_swipe_distance_very_short">Väga lühike (0,5 cm)</string>
     <string name="value_swipe_distance_short_default">Lühike (0,7 cm, vaikimisi)</string>

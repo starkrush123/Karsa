@@ -1848,7 +1848,6 @@
     <string name="karsa_wallpaper_description">Palaiko „Karsa“ veikimą telefonuose, kuriuose akumuliatoriaus tausojimo priemonė sustabdo fonines programas.</string>
     <string name="wallpaper_image_set">Ekrano fono vaizdas nustatytas</string>
     <string name="wallpaper_image_failed">Negalima naudoti šio vaizdo</string>
-    <string name="title_pref_swipe_hold_time">Palaikymo laikas po perbraukimo</string>
     <string name="shortcut_touch_click_action">Suaktyvinti palietus</string>
     <string name="title_pref_shortcut_up_and_hold">Perbraukti aukštyn ir palaikyti</string>
     <string name="title_pref_shortcut_down_and_hold">Perbraukti žemyn ir palaikyti</string>
@@ -2131,7 +2130,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Triskart palieskite apatinį dešinįjį kampą</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Dukart palieskite ir palaikykite apatinį dešinįjį kampą</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Triskart palieskite ir palaikykite apatinį dešinįjį kampą</string>
-    <string name="title_pref_swipe_start_time">Gesto pradžios laikas</string>
     <string name="title_pref_swipe_distance">Perbraukimo atstumas</string>
     <string name="value_swipe_distance_very_short">Labai trumpas (0,5 cm)</string>
     <string name="value_swipe_distance_short_default">Trumpas (0,7 cm, numatytasis)</string>

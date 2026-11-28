@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Položte prst přímo do rohu, aby se dotýkal obou okrajů.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Po dotyku rohu zvedněte prst rychleji.</string>
     <string name="gesture_trainer_close_to_limit">Blízko limitu: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Přejetí začínají pomalu. Delší hodnota nastavení <xliff:g id="setting">%1$s</xliff:g> umožní pomalejší začátek.</string>
     <string name="gesture_trainer_advice_tap_time">Klepnutí jsou pomalá. Delší hodnota nastavení <xliff:g id="setting">%1$s</xliff:g> umožní pomalejší klepnutí.</string>
     <string name="gesture_trainer_advice_edge_width">Přejetí začínají příliš daleko od okraje. Větší hodnota nastavení <xliff:g id="setting">%1$s</xliff:g> také změní přejetí začínající blízko okraje na přejetí od okraje.</string>
     <string name="gesture_trainer_advice_corner_size">Klepnutí dopadají mimo roh. Větší hodnota nastavení <xliff:g id="setting">%1$s</xliff:g> zvětší rohy.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Před klepnutím chvíli držte telefon v klidu a držte ho volně, aby jím ruka nepohnula.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Při klepání na zadní stranu se prsty nedotýkejte obrazovky: držte telefon za boky.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Klepejte rychleji, jedno klepnutí hned za druhým.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Prst se po přejetí zvedá příliš brzy. Kratší hodnota nastavení <xliff:g id="setting">%1$s</xliff:g> umožní kratší podržení.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Klepnutí na zadní stranu jsou slabá. Vyšší hodnota nastavení <xliff:g id="setting">%1$s</xliff:g> rozpozná slabší klepnutí a může rozpoznat nárazy jako klepnutí.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Prsty se otočily o <xliff:g id="degrees">%1$.0f</xliff:g>° a od <xliff:g id="limit">%2$.0f</xliff:g>° je pohyb otočením.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Pohybujte prsty v přímé linii k sobě nebo od sebe, ne v oblouku kolem sebe.</string>

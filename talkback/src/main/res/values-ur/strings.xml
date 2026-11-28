@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">ان فونز پر Karsa کو چلتا رکھتا ہے جن کے بیٹری سیور پس منظر کی ایپس بند کر دیتے ہیں۔</string>
     <string name="wallpaper_image_set">وال پیپر کی تصویر سیٹ ہو گئی</string>
     <string name="wallpaper_image_failed">یہ تصویر استعمال نہیں ہو سکتی</string>
-    <string name="title_pref_swipe_hold_time">سوائپ کے بعد دبائے رکھنے کا وقت</string>
     <string name="shortcut_touch_click_action">ٹیپ کر کے فعال کریں</string>
     <string name="title_pref_shortcut_up_and_hold">اوپر سوائپ کریں اور دبائے رکھیں</string>
     <string name="title_pref_shortcut_down_and_hold">نیچے سوائپ کریں اور دبائے رکھیں</string>
@@ -2121,7 +2120,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">نیچے دائیں کونے پر تین بار تھپتھپائیں</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">نیچے دائیں کونے پر دو بار تھپتھپائیں اور دبائے رکھیں</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">نیچے دائیں کونے پر تین بار تھپتھپائیں اور دبائے رکھیں</string>
-    <string name="title_pref_swipe_start_time">اشارے کے آغاز کا وقت</string>
     <string name="title_pref_swipe_distance">سوائپ کا فاصلہ</string>
     <string name="value_swipe_distance_very_short">بہت مختصر (0.5 سینٹی میٹر)</string>
     <string name="value_swipe_distance_short_default">مختصر (0.7 سینٹی میٹر، ڈیفالٹ)</string>

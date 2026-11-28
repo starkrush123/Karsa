@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">Батареяны үнөмдөгүч фондогу колдонмолорду токтоткон телефондордо Karsa иштей берет.</string>
     <string name="wallpaper_image_set">Тушкагаздын сүрөтү коюлду</string>
     <string name="wallpaper_image_failed">Бул сүрөттү колдонууга болбойт</string>
-    <string name="title_pref_swipe_hold_time">Сүрүүдөн кийин кармап туруу убактысы</string>
     <string name="shortcut_touch_click_action">Таптап иштетүү</string>
     <string name="title_pref_shortcut_up_and_hold">Өйдө сүрүп кармап туруу</string>
     <string name="title_pref_shortcut_down_and_hold">Ылдый сүрүп кармап туруу</string>
@@ -2121,7 +2120,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Ылдыйкы оң бурчту үч жолу таптоо</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Ылдыйкы оң бурчту эки жолу таптап кармап туруу</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Ылдыйкы оң бурчту үч жолу таптап кармап туруу</string>
-    <string name="title_pref_swipe_start_time">Жаңсоону баштоо убактысы</string>
     <string name="title_pref_swipe_distance">Сүрүү аралыгы</string>
     <string name="value_swipe_distance_very_short">Өтө кыска (0,5 см)</string>
     <string name="value_swipe_distance_short_default">Кыска (0,7 см, демейки)</string>

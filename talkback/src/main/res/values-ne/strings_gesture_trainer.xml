@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">औँला दुवै किनारा छुने गरी ठीक कुनामा राख्नुहोस्।</string>
     <string name="gesture_trainer_tip_corner_tap_slow">कुना छोएपछि छिटो उठाउनुहोस्।</string>
     <string name="gesture_trainer_close_to_limit">सीमाको नजिक: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">स्वाइपहरू बिस्तारै सुरु हुन्छन्। लामो <xliff:g id="setting">%1$s</xliff:g> ले ढिलो सुरुवात अनुमति दिन्छ।</string>
     <string name="gesture_trainer_advice_tap_time">ट्यापहरू ढिलो छन्। लामो <xliff:g id="setting">%1$s</xliff:g> ले ढिलो ट्यापहरू अनुमति दिन्छ।</string>
     <string name="gesture_trainer_advice_edge_width">स्वाइपहरू किनाराबाट धेरै टाढा सुरु हुन्छन्। ठूलो <xliff:g id="setting">%1$s</xliff:g> ले किनाराको नजिक सुरु हुने स्वाइपहरूलाई पनि किनारा स्वाइपमा बदल्छ।</string>
     <string name="gesture_trainer_advice_corner_size">ट्यापहरू कुनाबाहिर पर्छन्। ठूलो <xliff:g id="setting">%1$s</xliff:g> ले कुनाहरू ठूला बनाउँछ।</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">ट्याप गर्नुअघि फोनलाई एक क्षण स्थिर समात्नुहोस्, र तपाईंको हातले नहल्लाओस् भनेर खुकुलो समात्नुहोस्।</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">पछाडि ट्याप गर्दा औँलाहरू स्क्रिनबाट टाढा राख्नुहोस्: फोनलाई यसका छेउहरूबाट समात्नुहोस्।</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">छिटो ट्याप गर्नुहोस्, एउटा ट्यापपछि लगत्तै अर्को।</string>
-    <string name="gesture_trainer_advice_swipe_hold">स्वाइपपछि औँला धेरै चाँडो उठ्छ। छोटो <xliff:g id="setting">%1$s</xliff:g> ले छोटो थिचाइ अनुमति दिन्छ।</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">पछाडि ट्यापहरू हल्का छन्। उच्च <xliff:g id="setting">%1$s</xliff:g> ले हल्का ट्यापहरू पत्ता लगाउँछ, र धक्कालाई पनि ट्यापको रूपमा पत्ता लगाउन सक्छ।</string>
     <string name="gesture_trainer_finding_turned_in_pinch">औँलाहरू <xliff:g id="degrees">%1$.0f</xliff:g> डिग्री घुमे, र <xliff:g id="limit">%2$.0f</xliff:g> डिग्रीदेखि चाललाई घुमाइ मानिन्छ।</string>
     <string name="gesture_trainer_tip_turned_in_pinch">औँलाहरू एकअर्काको वरिपरि चापमा होइन, सीधा रेखामा एकअर्कातिर वा एकअर्काबाट टाढा सार्नुहोस्।</string>

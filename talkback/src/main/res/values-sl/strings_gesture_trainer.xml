@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Prst položite točno v kot, tako da se dotika obeh robov.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Po dotiku kota dvignite hitreje.</string>
     <string name="gesture_trainer_close_to_limit">Blizu meje: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Vlečenja se začnejo počasi. Daljša vrednost nastavitve <xliff:g id="setting">%1$s</xliff:g> dovoli počasnejši začetek.</string>
     <string name="gesture_trainer_advice_tap_time">Dotiki so počasni. Daljša vrednost nastavitve <xliff:g id="setting">%1$s</xliff:g> dovoli počasnejše dotike.</string>
     <string name="gesture_trainer_advice_edge_width">Vlečenja se začnejo predaleč od roba. Večja vrednost nastavitve <xliff:g id="setting">%1$s</xliff:g> spremeni v vlečenja z roba tudi vlečenja, ki se začnejo blizu roba.</string>
     <string name="gesture_trainer_advice_corner_size">Dotiki so zunaj kota. Večja vrednost nastavitve <xliff:g id="setting">%1$s</xliff:g> poveča kote.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Pred dotikom za trenutek držite telefon pri miru in ga držite rahlo, da ga roka ne premika.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Med dotikanjem hrbtne strani se s prsti ne dotikajte zaslona: telefon držite ob straneh.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Dotikajte se hitreje, en dotik takoj za drugim.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Prst se po vlečenju dvigne prezgodaj. Krajša vrednost nastavitve <xliff:g id="setting">%1$s</xliff:g> dovoli krajše pridržanje.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Dotiki hrbtne strani so šibki. Višja vrednost nastavitve <xliff:g id="setting">%1$s</xliff:g> zazna šibkejše dotike, lahko pa tudi udarce zazna kot dotike.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Prsti so se zavrteli za <xliff:g id="degrees">%1$.0f</xliff:g>°, od <xliff:g id="limit">%2$.0f</xliff:g>° naprej pa je gib vrtenje.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Prste premikajte v ravni črti drug proti drugemu ali narazen, ne v loku drug okoli drugega.</string>

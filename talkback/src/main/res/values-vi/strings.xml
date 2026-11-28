@@ -1836,7 +1836,6 @@
     <string name="karsa_wallpaper_description">Giúp Karsa tiếp tục chạy trên những điện thoại có trình tiết kiệm pin dừng các ứng dụng chạy ở chế độ nền.</string>
     <string name="wallpaper_image_set">Đã đặt ảnh hình nền</string>
     <string name="wallpaper_image_failed">Không thể dùng hình ảnh này</string>
-    <string name="title_pref_swipe_hold_time">Thời gian giữ sau khi vuốt</string>
     <string name="shortcut_touch_click_action">Kích hoạt bằng cách nhấn</string>
     <string name="title_pref_shortcut_up_and_hold">Vuốt lên và giữ</string>
     <string name="title_pref_shortcut_down_and_hold">Vuốt xuống và giữ</string>
@@ -2116,7 +2115,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Nhấn ba lần góc dưới bên phải</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Nhấn đúp và giữ góc dưới bên phải</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Nhấn ba lần và giữ góc dưới bên phải</string>
-    <string name="title_pref_swipe_start_time">Thời gian bắt đầu cử chỉ</string>
     <string name="title_pref_swipe_distance">Khoảng cách vuốt</string>
     <string name="value_swipe_distance_very_short">Rất ngắn (0,5 cm)</string>
     <string name="value_swipe_distance_short_default">Ngắn (0,7 cm, mặc định)</string>

@@ -179,12 +179,6 @@ public class TalkBackPreferenceFilter {
     // Taps are timed by Backtalk's own gesture detection, so without it this does nothing.
     MULTI_TAP_TIMEOUT(
         R.string.pref_multi_tap_timeout_key, HIDDEN_ON_TV | SHOW_IF_SERVICE_GESTURE_DETECTION),
-    SWIPE_HOLD_TIME(
-        R.string.pref_swipe_hold_time_key,
-        HIDDEN_ON_TV | HIDDEN_ON_WATCH | SHOW_IF_SERVICE_GESTURE_DETECTION),
-    SWIPE_START_TIME(
-        R.string.pref_swipe_start_time_key,
-        HIDDEN_ON_TV | HIDDEN_ON_WATCH | SHOW_IF_SERVICE_GESTURE_DETECTION),
     SWIPE_DISTANCE(
         R.string.pref_swipe_distance_key,
         HIDDEN_ON_TV | HIDDEN_ON_WATCH | SHOW_IF_SERVICE_GESTURE_DETECTION),

@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Sit die vinger reg in die hoek, sodat dit albei rande raak.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Lig vinniger op nadat jy die hoek aangeraak het.</string>
     <string name="gesture_trainer_close_to_limit">Naby die grens: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Swiepe begin stadig. ’n Langer <xliff:g id="setting">%1$s</xliff:g> laat ’n stadiger begin toe.</string>
     <string name="gesture_trainer_advice_tap_time">Tikke is stadig. ’n Langer <xliff:g id="setting">%1$s</xliff:g> laat stadiger tikke toe.</string>
     <string name="gesture_trainer_advice_edge_width">Swiepe begin te ver van die rand af. ’n Groter <xliff:g id="setting">%1$s</xliff:g> maak ook swiepe wat naby ’n rand begin, randswiepe.</string>
     <string name="gesture_trainer_advice_corner_size">Tikke land buite die hoek. ’n Groter <xliff:g id="setting">%1$s</xliff:g> maak die hoeke groter.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Hou die foon ’n oomblik stil voordat jy tik, en hou dit losweg vas sodat jou hand dit nie beweeg nie.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Hou jou vingers van die skerm af terwyl jy op die agterkant tik: hou die foon aan sy kante vas.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Tik vinniger, een tik reg ná die ander.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Die vinger lig te gou ná die swiep op. ’n Korter <xliff:g id="setting">%1$s</xliff:g> laat ’n korter hou toe.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Tikke op die agterkant is lig. ’n Hoër <xliff:g id="setting">%1$s</xliff:g> bespeur ligter tikke, en kan stampe as tikke bespeur.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Die vingers het <xliff:g id="degrees">%1$.0f</xliff:g> grade gedraai, en vanaf <xliff:g id="limit">%2$.0f</xliff:g> grade is die beweging ’n draai.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Beweeg die vingers in ’n reguit lyn na mekaar toe of van mekaar af, nie in ’n boog om mekaar nie.</string>

@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Položte prst priamo do rohu tak, aby sa dotýkal oboch okrajov.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Po dotyku rohu zdvihnite prst rýchlejšie.</string>
     <string name="gesture_trainer_close_to_limit">Blízko limitu: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Potiahnutia začínajú pomaly. Dlhšia hodnota <xliff:g id="setting">%1$s</xliff:g> umožní pomalší začiatok.</string>
     <string name="gesture_trainer_advice_tap_time">Klepnutia sú pomalé. Dlhšia hodnota <xliff:g id="setting">%1$s</xliff:g> umožní pomalšie klepnutia.</string>
     <string name="gesture_trainer_advice_edge_width">Potiahnutia začínajú príliš ďaleko od okraja. Väčšia hodnota <xliff:g id="setting">%1$s</xliff:g> zároveň zmení potiahnutia, ktoré začínajú blízko okraja, na potiahnutia od okraja.</string>
     <string name="gesture_trainer_advice_corner_size">Klepnutia dopadajú mimo rohu. Väčšia hodnota <xliff:g id="setting">%1$s</xliff:g> zväčší rohy.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Pred klepnutím chvíľu držte telefón v pokoji a držte ho voľne, aby ním vaša ruka nepohla.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Pri klepaní na zadnú stranu nedávajte prsty na obrazovku: držte telefón za boky.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Klepte rýchlejšie, jedno klepnutie hneď za druhým.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Prst sa po potiahnutí zdvíha príliš skoro. Kratšia hodnota <xliff:g id="setting">%1$s</xliff:g> umožní kratšie pridržanie.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Klepnutia na zadnú stranu sú slabé. Vyššia hodnota <xliff:g id="setting">%1$s</xliff:g> rozpozná slabšie klepnutia a môže rozpoznať aj nárazy ako klepnutia.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Prsty sa otočili o <xliff:g id="degrees">%1$.0f</xliff:g> stupňov a od <xliff:g id="limit">%2$.0f</xliff:g> stupňov je pohyb otočením.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Pohybujte prstami v priamej línii k sebe alebo od seba, nie v oblúku okolo seba.</string>

@@ -1844,7 +1844,6 @@
     <string name="karsa_wallpaper_description">Mantém o Karsa em execução nos telemóveis cuja poupança de bateria para as apps em segundo plano.</string>
     <string name="wallpaper_image_set">Imagem de fundo definida</string>
     <string name="wallpaper_image_failed">Não é possível usar esta imagem</string>
-    <string name="title_pref_swipe_hold_time">Tempo de pausa após deslizar</string>
     <string name="shortcut_touch_click_action">Ativar com um toque</string>
     <string name="title_pref_shortcut_up_and_hold">Deslizar para cima e manter</string>
     <string name="title_pref_shortcut_down_and_hold">Deslizar para baixo e manter</string>
@@ -2137,7 +2136,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Tocar três vezes no canto inferior direito</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Tocar duas vezes sem soltar no canto inferior direito</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Tocar três vezes sem soltar no canto inferior direito</string>
-    <string name="title_pref_swipe_start_time">Hora de início do gesto</string>
     <string name="title_pref_swipe_distance">Distância de deslize</string>
     <string name="value_swipe_distance_very_short">Muito curta (0,5 cm)</string>
     <string name="value_swipe_distance_short_default">Curta (0,7 cm, predefinição)</string>

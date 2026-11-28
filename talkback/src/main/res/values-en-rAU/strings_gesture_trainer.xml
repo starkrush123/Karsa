@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Put the finger right into the corner, touching both edges.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Lift faster after touching the corner.</string>
     <string name="gesture_trainer_close_to_limit">Close to the limit: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Swipes start slowly. A longer <xliff:g id="setting">%1$s</xliff:g> allows a slower start.</string>
     <string name="gesture_trainer_advice_tap_time">Taps are slow. A longer <xliff:g id="setting">%1$s</xliff:g> allows slower taps.</string>
     <string name="gesture_trainer_advice_edge_width">Swipes start too far from the edge. A larger <xliff:g id="setting">%1$s</xliff:g> also turns swipes that start near an edge into edge swipes.</string>
     <string name="gesture_trainer_advice_corner_size">Taps land outside the corner. A larger <xliff:g id="setting">%1$s</xliff:g> makes the corners bigger.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Hold the phone still for a moment before tapping, and hold it loosely so that your hand doesn\'t move it.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Keep your fingers off the screen while you tap the back: hold the phone by its sides.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Tap faster, one tap right after another.</string>
-    <string name="gesture_trainer_advice_swipe_hold">The finger lifts too soon after the swipe. A shorter <xliff:g id="setting">%1$s</xliff:g> allows a shorter hold.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Back taps are light. A higher <xliff:g id="setting">%1$s</xliff:g> detects lighter taps, and may detect bumps as taps.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">The fingers turned <xliff:g id="degrees">%1$.0f</xliff:g> degrees, and from <xliff:g id="limit">%2$.0f</xliff:g> degrees the movement is a rotation.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Move the fingers in a straight line towards or away from each other, not in an arc around each other.</string>

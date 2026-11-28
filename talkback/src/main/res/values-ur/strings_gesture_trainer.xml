@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">انگلی بالکل کونے میں رکھیں، دونوں کناروں کو چھوتے ہوئے۔</string>
     <string name="gesture_trainer_tip_corner_tap_slow">کونے کو چھونے کے بعد تیزی سے اٹھائیں۔</string>
     <string name="gesture_trainer_close_to_limit">حد کے قریب: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">سوائپس آہستہ شروع ہوتے ہیں۔ لمبا <xliff:g id="setting">%1$s</xliff:g> آہستہ آغاز کی اجازت دیتا ہے۔</string>
     <string name="gesture_trainer_advice_tap_time">تھپتھپاہٹیں آہستہ ہیں۔ لمبا <xliff:g id="setting">%1$s</xliff:g> آہستہ تھپتھپاہٹوں کی اجازت دیتا ہے۔</string>
     <string name="gesture_trainer_advice_edge_width">سوائپس کنارے سے بہت دور شروع ہوتے ہیں۔ بڑا <xliff:g id="setting">%1$s</xliff:g> کنارے کے قریب شروع ہونے والے سوائپس کو بھی کنارے کے سوائپس بنا دیتا ہے۔</string>
     <string name="gesture_trainer_advice_corner_size">تھپتھپاہٹیں کونے سے باہر لگتی ہیں۔ بڑا <xliff:g id="setting">%1$s</xliff:g> کونوں کو بڑا کر دیتا ہے۔</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">تھپتھپانے سے پہلے ایک لمحے کے لیے فون کو ساکن رکھیں، اور اسے ڈھیلا پکڑیں تاکہ آپ کا ہاتھ اسے حرکت نہ دے۔</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">پشت پر تھپتھپاتے وقت انگلیاں اسکرین سے دور رکھیں: فون کو اس کے اطراف سے پکڑیں۔</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">تیزی سے تھپتھپائیں، ایک کے فوراً بعد دوسری۔</string>
-    <string name="gesture_trainer_advice_swipe_hold">سوائپ کے بعد انگلی بہت جلد اٹھ جاتی ہے۔ چھوٹا <xliff:g id="setting">%1$s</xliff:g> کم ہولڈ کی اجازت دیتا ہے۔</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">پشت پر تھپتھپاہٹیں ہلکی ہیں۔ زیادہ <xliff:g id="setting">%1$s</xliff:g> ہلکی تھپتھپاہٹیں پہچانتا ہے، اور جھٹکوں کو تھپتھپاہٹ سمجھ سکتا ہے۔</string>
     <string name="gesture_trainer_finding_turned_in_pinch">انگلیاں <xliff:g id="degrees">%1$.0f</xliff:g> ڈگری گھومیں، اور <xliff:g id="limit">%2$.0f</xliff:g> ڈگری سے حرکت گھمانا شمار ہوتی ہے۔</string>
     <string name="gesture_trainer_tip_turned_in_pinch">انگلیوں کو سیدھی لکیر میں ایک دوسرے کی طرف یا دور حرکت دیں، ایک دوسرے کے گرد قوس میں نہیں۔</string>

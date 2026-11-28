@@ -1844,7 +1844,6 @@
     <string name="karsa_wallpaper_description">Mantiene Karsa in esecuzione sui telefoni il cui risparmio energetico interrompe le app in background.</string>
     <string name="wallpaper_image_set">Immagine dello sfondo impostata</string>
     <string name="wallpaper_image_failed">Impossibile usare questa immagine</string>
-    <string name="title_pref_swipe_hold_time">Tempo di pausa dopo lo scorrimento</string>
     <string name="shortcut_touch_click_action">Attiva con un tocco</string>
     <string name="title_pref_shortcut_up_and_hold">Scorri verso l\'alto e tieni premuto</string>
     <string name="title_pref_shortcut_down_and_hold">Scorri verso il basso e tieni premuto</string>
@@ -2137,7 +2136,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Tocca tre volte l\'angolo in basso a destra</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Tocca due volte e tieni premuto l\'angolo in basso a destra</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Tocca tre volte e tieni premuto l\'angolo in basso a destra</string>
-    <string name="title_pref_swipe_start_time">Tempo di avvio del gesto</string>
     <string name="title_pref_swipe_distance">Distanza di scorrimento</string>
     <string name="value_swipe_distance_very_short">Molto breve (0,5 cm)</string>
     <string name="value_swipe_distance_short_default">Breve (0,7 cm, predefinita)</string>

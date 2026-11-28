@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Pon el dedo justo en la esquina, tocando ambos bordes.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Levanta más rápido después de tocar la esquina.</string>
     <string name="gesture_trainer_close_to_limit">Cerca del límite: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Los deslizamientos empiezan despacio. Un valor más largo de <xliff:g id="setting">%1$s</xliff:g> permite un inicio más lento.</string>
     <string name="gesture_trainer_advice_tap_time">Los toques son lentos. Un valor más largo de <xliff:g id="setting">%1$s</xliff:g> permite toques más lentos.</string>
     <string name="gesture_trainer_advice_edge_width">Los deslizamientos empiezan demasiado lejos del borde. Un valor mayor de <xliff:g id="setting">%1$s</xliff:g> también convierte en deslizamientos desde el borde los deslizamientos que empiezan cerca de un borde.</string>
     <string name="gesture_trainer_advice_corner_size">Los toques caen fuera de la esquina. Un valor mayor de <xliff:g id="setting">%1$s</xliff:g> agranda las esquinas.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Mantén el teléfono quieto un momento antes de tocar, y sostenlo sin apretar para que la mano no lo mueva.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">No pongas los dedos en la pantalla mientras tocas la parte trasera: sostén el teléfono por los lados.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Toca más rápido, un toque justo después de otro.</string>
-    <string name="gesture_trainer_advice_swipe_hold">El dedo se levanta demasiado pronto después del deslizamiento. Un valor más corto de <xliff:g id="setting">%1$s</xliff:g> permite mantener menos tiempo.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Los toques en la parte trasera son suaves. Un valor más alto de <xliff:g id="setting">%1$s</xliff:g> detecta toques más suaves, y puede detectar golpes como toques.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Los dedos giraron <xliff:g id="degrees">%1$.0f</xliff:g> grados, y a partir de <xliff:g id="limit">%2$.0f</xliff:g> grados el movimiento es un giro.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Mueve los dedos en línea recta, acercándolos o separándolos, no en arco uno alrededor del otro.</string>

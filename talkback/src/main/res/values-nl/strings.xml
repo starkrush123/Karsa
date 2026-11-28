@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">Houdt Karsa actief op telefoons waarvan de batterijbesparing apps op de achtergrond stopt.</string>
     <string name="wallpaper_image_set">Achtergrondafbeelding ingesteld</string>
     <string name="wallpaper_image_failed">Kan deze afbeelding niet gebruiken</string>
-    <string name="title_pref_swipe_hold_time">Vasthoudtijd na een swipe</string>
     <string name="shortcut_touch_click_action">Activeren met een tik</string>
     <string name="title_pref_shortcut_up_and_hold">Omhoog swipen en vasthouden</string>
     <string name="title_pref_shortcut_down_and_hold">Omlaag swipen en vasthouden</string>
@@ -2113,7 +2112,6 @@
   <string name="title_pref_shortcut_corner_bottom_right_triple_tap">3 keer tikken in de hoek rechtsonder</string>
   <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Dubbeltikken en vasthouden in de hoek rechtsonder</string>
   <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">3 keer tikken en vasthouden in de hoek rechtsonder</string>
-  <string name="title_pref_swipe_start_time">Starttijd van gebaar</string>
     <string name="title_pref_swipe_distance">Veegafstand</string>
     <string name="value_swipe_distance_very_short">Zeer kort (0,5 cm)</string>
     <string name="value_swipe_distance_short_default">Kort (0,7 cm, standaard)</string>

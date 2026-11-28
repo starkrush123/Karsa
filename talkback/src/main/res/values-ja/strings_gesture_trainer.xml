@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">両方の端に触れるように、指を隅にぴったり置いてください。</string>
     <string name="gesture_trainer_tip_corner_tap_slow">隅に触れたらもっと速く離してください。</string>
     <string name="gesture_trainer_close_to_limit">制限に近い: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">スワイプの開始が遅くなっています。<xliff:g id="setting">%1$s</xliff:g>を長くすると、開始が遅くても認識されます。</string>
     <string name="gesture_trainer_advice_tap_time">タップが遅くなっています。<xliff:g id="setting">%1$s</xliff:g>を長くすると、遅いタップも認識されます。</string>
     <string name="gesture_trainer_advice_edge_width">スワイプの開始位置が端から離れすぎています。<xliff:g id="setting">%1$s</xliff:g>を大きくすると、端の近くから始まるスワイプもエッジのスワイプになります。</string>
     <string name="gesture_trainer_advice_corner_size">タップが隅の外に当たっています。<xliff:g id="setting">%1$s</xliff:g>を大きくすると、隅が大きくなります。</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">タップする前にスマートフォンを少しの間動かさずに持ち、手で動かさないように軽く持ってください。</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">背面をタップする間は画面に指を触れないでください。スマートフォンは側面を持ちます。</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">続けてすばやくタップしてください。</string>
-    <string name="gesture_trainer_advice_swipe_hold">スワイプの後、指を離すのが早すぎます。<xliff:g id="setting">%1$s</xliff:g>を短くすると、短い静止でも認識されます。</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">背面タップが弱くなっています。<xliff:g id="setting">%1$s</xliff:g>を高くすると弱いタップも検出されますが、衝撃をタップとして検出することがあります。</string>
     <string name="gesture_trainer_finding_turned_in_pinch">指が <xliff:g id="degrees">%1$.0f</xliff:g> 度回転しました。<xliff:g id="limit">%2$.0f</xliff:g> 度以上の動きは回転になります。</string>
     <string name="gesture_trainer_tip_turned_in_pinch">互いの周りを弧を描くのではなく、指同士をまっすぐ近づけるか離してください。</string>

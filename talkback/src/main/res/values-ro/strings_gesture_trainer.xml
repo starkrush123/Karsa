@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Pune degetul chiar în colț, atingând ambele margini.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Ridică mai repede după ce atingi colțul.</string>
     <string name="gesture_trainer_close_to_limit">Aproape de limită: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Glisările încep încet. O valoare mai mare pentru „<xliff:g id="setting">%1$s</xliff:g>” permite un început mai lent.</string>
     <string name="gesture_trainer_advice_tap_time">Atingerile sunt lente. O valoare mai mare pentru „<xliff:g id="setting">%1$s</xliff:g>” permite atingeri mai lente.</string>
     <string name="gesture_trainer_advice_edge_width">Glisările încep prea departe de margine. O valoare mai mare pentru „<xliff:g id="setting">%1$s</xliff:g>” transformă și glisările care încep lângă o margine în glisări de la margine.</string>
     <string name="gesture_trainer_advice_corner_size">Atingerile cad în afara colțului. O valoare mai mare pentru „<xliff:g id="setting">%1$s</xliff:g>” mărește colțurile.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Ține telefonul nemișcat o clipă înainte să atingi și ține-l lejer, ca mâna să nu-l miște.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Nu atinge ecranul cu degetele când atingi spatele: ține telefonul de margini.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Atinge mai repede, o atingere imediat după alta.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Degetul se ridică prea devreme după glisare. O valoare mai mică pentru „<xliff:g id="setting">%1$s</xliff:g>” permite o menținere mai scurtă.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Atingerile pe spate sunt ușoare. O valoare mai mare pentru „<xliff:g id="setting">%1$s</xliff:g>” detectează atingeri mai ușoare și poate detecta lovituri ca atingeri.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Degetele s-au rotit <xliff:g id="degrees">%1$.0f</xliff:g> grade, iar de la <xliff:g id="limit">%2$.0f</xliff:g> grade mișcarea este o rotire.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Mișcă degetele în linie dreaptă unul spre altul sau unul de altul, nu în arc unul în jurul celuilalt.</string>

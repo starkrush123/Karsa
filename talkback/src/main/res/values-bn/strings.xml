@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">যেসব ফোনের ব্যাটারি সেভার ব্যাকগ্রাউন্ড অ্যাপ বন্ধ করে দেয়, সেগুলিতে Karsa চালু রাখে।</string>
     <string name="wallpaper_image_set">ওয়ালপেপারের ছবি সেট করা হয়েছে</string>
     <string name="wallpaper_image_failed">এই ছবিটি ব্যবহার করা যাবে না</string>
-    <string name="title_pref_swipe_hold_time">সোয়াইপের পরে ধরে রাখার সময়</string>
     <string name="shortcut_touch_click_action">ট্যাপ করে চালু করুন</string>
     <string name="title_pref_shortcut_up_and_hold">উপরের দিকে সোয়াইপ করুন এবং ধরে রাখুন</string>
     <string name="title_pref_shortcut_down_and_hold">নিচের দিকে সোয়াইপ করুন এবং ধরে রাখুন</string>
@@ -2121,7 +2120,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">নিচের ডান কোণে তিনবার আলতো চাপুন</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">নিচের ডান কোণে দুবার আলতো চেপে ধরে রাখুন</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">নিচের ডান কোণে তিনবার আলতো চেপে ধরে রাখুন</string>
-    <string name="title_pref_swipe_start_time">জেসচার শুরুর সময়</string>
     <string name="title_pref_swipe_distance">সোয়াইপের দূরত্ব</string>
     <string name="value_swipe_distance_very_short">খুব ছোট (০.৫ সেমি)</string>
     <string name="value_swipe_distance_short_default">ছোট (০.৭ সেমি, ডিফল্ট)</string>

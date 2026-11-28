@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">Поддържа работата на Karsa на телефони, чийто режим за икономия на батерията спира приложенията на заден план.</string>
     <string name="wallpaper_image_set">Изображението за тапета е зададено</string>
     <string name="wallpaper_image_failed">Това изображение не може да се използва</string>
-    <string name="title_pref_swipe_hold_time">Време за задържане след плъзване</string>
     <string name="shortcut_touch_click_action">Активиране с докосване</string>
     <string name="title_pref_shortcut_up_and_hold">Плъзване с пръст нагоре и задържане</string>
     <string name="title_pref_shortcut_down_and_hold">Прекарване на пръст надолу и задържане</string>
@@ -2121,7 +2120,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Трикратно докосване на долния десен ъгъл</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Двукратно докосване и задържане на долния десен ъгъл</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Трикратно докосване и задържане на долния десен ъгъл</string>
-    <string name="title_pref_swipe_start_time">Време за начало на жест</string>
     <string name="title_pref_swipe_distance">Разстояние на плъзгане</string>
     <string name="value_swipe_distance_very_short">Много късо (0,5 см)</string>
     <string name="value_swipe_distance_short_default">Късо (0,7 см, по подразбиране)</string>

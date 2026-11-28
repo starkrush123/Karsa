@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Ставьте палец точно в угол, касаясь обоих краёв.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Отрывайте палец быстрее после касания угла.</string>
     <string name="gesture_trainer_close_to_limit">Близко к пределу: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Свайпы начинаются медленно. Большее значение параметра «<xliff:g id="setting">%1$s</xliff:g>» допускает более медленное начало.</string>
     <string name="gesture_trainer_advice_tap_time">Касания медленные. Большее значение параметра «<xliff:g id="setting">%1$s</xliff:g>» допускает более медленные касания.</string>
     <string name="gesture_trainer_advice_edge_width">Свайпы начинаются слишком далеко от края. Большее значение параметра «<xliff:g id="setting">%1$s</xliff:g>» также превращает свайпы, начатые рядом с краем, в свайпы от края.</string>
     <string name="gesture_trainer_advice_corner_size">Касания попадают за пределы угла. Большее значение параметра «<xliff:g id="setting">%1$s</xliff:g>» увеличивает углы.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Перед касанием немного подержите телефон неподвижно и держите его свободно, чтобы рука его не двигала.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Касаясь задней панели, не трогайте экран: держите телефон за боковые грани.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Касайтесь быстрее, одно касание сразу за другим.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Палец отрывается слишком рано после свайпа. Меньшее значение параметра «<xliff:g id="setting">%1$s</xliff:g>» допускает более короткое удержание.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Касания задней панели слабые. Большее значение параметра «<xliff:g id="setting">%1$s</xliff:g>» распознаёт более слабые касания, но может принимать толчки за касания.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Пальцы повернулись на <xliff:g id="degrees">%1$.0f</xliff:g>°, а начиная с <xliff:g id="limit">%2$.0f</xliff:g>° движение считается вращением.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Двигайте пальцы по прямой друг к другу или друг от друга, а не по дуге друг вокруг друга.</string>

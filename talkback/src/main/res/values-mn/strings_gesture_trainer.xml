@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Хуруугаа хоёр ирмэгт хүрэхээр яг буланд тавина уу.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Буланд хүрсний дараа илүү хурдан өргөнө үү.</string>
     <string name="gesture_trainer_close_to_limit">Хязгаарт ойр: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Шудралт удаан эхэлж байна. <xliff:g id="setting">%1$s</xliff:g>-г уртасгавал илүү удаан эхлэхийг зөвшөөрнө.</string>
     <string name="gesture_trainer_advice_tap_time">Товшилт удаан байна. <xliff:g id="setting">%1$s</xliff:g>-г уртасгавал илүү удаан товшилтыг зөвшөөрнө.</string>
     <string name="gesture_trainer_advice_edge_width">Шудралт ирмэгээс хэт хол эхэлж байна. <xliff:g id="setting">%1$s</xliff:g>-г томруулбал ирмэгийн ойролцоо эхэлсэн шудралтыг мөн ирмэгийн шудралт болгоно.</string>
     <string name="gesture_trainer_advice_corner_size">Товшилт булангаас гадна бууж байна. <xliff:g id="setting">%1$s</xliff:g>-г томруулбал булангууд томорно.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Товшихоосоо өмнө утсаа хэсэг хөдөлгөөнгүй барьж, гар тань хөдөлгөхгүйн тулд сул барина уу.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Ар талыг товших үедээ хуруугаа дэлгэцээс холдуулна уу: утсаа хажуу талаас нь барина уу.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Илүү хурдан, нэг товшилтын араас нөгөөг шууд товшино уу.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Шударсны дараа хуруу хэт эрт өргөгдөж байна. <xliff:g id="setting">%1$s</xliff:g>-г богиносговол илүү богино барилтыг зөвшөөрнө.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Ар талын товшилт сул байна. <xliff:g id="setting">%1$s</xliff:g>-г өндөрсгөвөл илүү сул товшилтыг илрүүлэх бөгөөд цохилтыг товшилт гэж илрүүлж болзошгүй.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Хуруунууд <xliff:g id="degrees">%1$.0f</xliff:g> градус эргэсэн, харин <xliff:g id="limit">%2$.0f</xliff:g> градусаас эхлэн хөдөлгөөн эргүүлэлт болно.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Хуруунуудаа бие биенийхээ эргэн тойронд нум хэлбэрээр биш, шулуун шугамаар ойртуулах эсвэл холдуулна уу.</string>

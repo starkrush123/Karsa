@@ -49,7 +49,7 @@ Each one-finger swipe, back-and-forth swipe and angle swipe has a version that e
 
 A pause shorter than the hold time where an angle or back-and-forth swipe turns stays part of that swipe. A longer pause is the swipe and hold of the first direction, when that has a command.
 
-These 16 gestures are at the end of the **1 finger**, **1 finger back-and-forth** and **1 finger angle** categories and do nothing by default. A swipe and hold without a command isn't recognized, so swipes work as before until you assign one. **Hold time after a swipe** sets the rest; see [](#gestures-timing). Not on watches.
+These 16 gestures are at the end of the **1 finger**, **1 finger back-and-forth** and **1 finger angle** categories and do nothing by default. A swipe and hold without a command isn't recognized, so swipes work as before until you assign one. The hold time is 0.25 seconds. Not on watches.
 
 #### Two-stroke swipes {#gestures-two-stroke}
 
@@ -210,16 +210,16 @@ Each of these gestures gives another 3 seconds. Any other gesture ends Quick Tas
 
 #### Handle two-finger swipes in Karsa {#gestures-two-finger-swipes}
 
-With **Handle two-finger swipes in Karsa** off, two-finger swipes go to the app, which scrolls with them, and the four two-finger swipes on the **Gestures** screen show "not customizable". With it on, two-finger swipes run the commands assigned to them, and the **2 finger angle** gestures are available. On the lock screen and the home screen, the gesture for **Scroll up** sends a swipe up instead, which unlocks the phone or shows the PIN, pattern or password, or opens the apps list. This setting needs Android 11 or later.
+With **Handle two-finger swipes in Karsa** off, two-finger swipes go to the app, which scrolls with them, and the four two-finger swipes on the **Gestures** screen show "not customizable". With it on, two-finger swipes run the commands assigned to them, and the **2 finger angle** gestures are available. On the lock screen and the home screen workspace, the gesture for **Scroll up** sends a swipe up instead, which unlocks the phone or shows the PIN, pattern or password, or opens the apps list. This setting needs Android 11 or later.
+
+On the home screen workspace, a three-finger swipe up assigned **Scroll forward** or **Scroll up** also opens the apps list unless focus is inside a vertically scrollable widget, whether **Handle two-finger swipes in Karsa** is on or off.
 
 #### Timing settings {#gestures-timing}
 
 - **Time between one-finger taps**: how long Karsa waits for a further tap before it decides that a one-finger tap gesture is finished, from 0.1 to 2 seconds. The default is 0.25 seconds. A shorter time makes one-finger double-taps respond faster, but a slow double-tap can then count as two taps. With a longer time, two taps on an item within that time activate it, and corner taps and multi-finger single taps wait longer. With a time longer than 0.3 seconds, a single tap focuses the item under the finger 0.25 seconds after the finger lifts, and a second tap within the time still activates that item. Taps with two or more fingers always allow at least 0.25 seconds between taps.
-- **Hold time after a swipe**: how long the finger rests after a swipe for a swipe and hold gesture, from 0.1 to 0.5 seconds. The default is 0.25 seconds. See [](#gestures-swipe-and-hold).
-- **Gesture start time**: how long a one-finger swipe can take to move its first centimeter before the touch becomes touch exploration, from 0.15 to 2 seconds. The default is 0.15 seconds. Choose a longer time if slow swipes start touch exploration.
 - **Time between two-stroke swipes**: how long after a swipe the second swipe of a two-stroke swipe can start: **Off**, 0.25, 0.5, 1, 1.5 or 2 seconds. The default is **Off**, which turns two-stroke swipes off and hides their categories. See [](#gestures-two-stroke).
 
-These settings need gesture recognition by Karsa; see [](#gestures-recognition). **Hold time after a swipe**, **Gesture start time** and **Time between two-stroke swipes** aren't on watches.
+These settings need gesture recognition by Karsa; see [](#gestures-recognition). **Time between two-stroke swipes** isn't on watches.
 
 #### Recognize swipes before lifting {#gestures-swipes-before-lift}
 

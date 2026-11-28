@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Metti il dito proprio nell\'angolo, toccando entrambi i bordi.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Solleva più velocemente dopo aver toccato l\'angolo.</string>
     <string name="gesture_trainer_close_to_limit">Vicino al limite: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Gli scorrimenti iniziano lentamente. Un valore più lungo di <xliff:g id="setting">%1$s</xliff:g> consente un inizio più lento.</string>
     <string name="gesture_trainer_advice_tap_time">I tocchi sono lenti. Un valore più lungo di <xliff:g id="setting">%1$s</xliff:g> consente tocchi più lenti.</string>
     <string name="gesture_trainer_advice_edge_width">Gli scorrimenti iniziano troppo lontano dal bordo. Un valore più grande di <xliff:g id="setting">%1$s</xliff:g> trasforma anche in scorrimenti dal bordo gli scorrimenti che iniziano vicino a un bordo.</string>
     <string name="gesture_trainer_advice_corner_size">I tocchi arrivano fuori dall\'angolo. Un valore più grande di <xliff:g id="setting">%1$s</xliff:g> ingrandisce gli angoli.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Tieni il telefono fermo per un momento prima di toccare, e tienilo senza stringere in modo che la mano non lo muova.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Tieni le dita lontane dallo schermo mentre tocchi il retro: tieni il telefono per i lati.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Tocca più velocemente, un tocco subito dopo l\'altro.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Il dito si solleva troppo presto dopo lo scorrimento. Un valore più breve di <xliff:g id="setting">%1$s</xliff:g> consente una pressione più breve.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">I tocchi sul retro sono leggeri. Un valore più alto di <xliff:g id="setting">%1$s</xliff:g> rileva tocchi più leggeri, e può rilevare urti come tocchi.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Le dita hanno ruotato di <xliff:g id="degrees">%1$.0f</xliff:g> gradi, e da <xliff:g id="limit">%2$.0f</xliff:g> gradi il movimento è una rotazione.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Muovi le dita in linea retta avvicinandole o allontanandole, non ad arco l\'una attorno all\'altra.</string>

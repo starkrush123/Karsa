@@ -191,10 +191,6 @@ TalkBack always waits 0.25 seconds for another tap before it ends a tap gesture.
 
 The setting needs gesture recognition by Karsa. See [Gestures recognized by Karsa](#gestures-recognized-by-karsa).
 
-### Gesture start time
-
-In TalkBack, a one-finger swipe has to move 1 cm within 0.15 seconds; a slower start becomes touch exploration. **Gestures** > **Gesture start time** sets this time from 0.15 to 2 seconds, 0.15 seconds by default. It needs gesture recognition by Karsa, and isn't on watches.
-
 ## Gestures
 
 For every gesture and its settings, see the user guide chapter [Gestures](docs/user-guide/en/03-gestures.md).
@@ -314,7 +310,7 @@ Either swipe can also be a back-and-forth or angle swipe, such as **Swipe up the
 
 Each one-finger swipe, back-and-forth swipe and angle swipe has a version that ends with the finger resting on the screen, such as **Swipe right and hold** or **Swipe left then up and hold**. Swipe, then keep the finger still: the command runs when the hold time ends, before you lift the finger. Lifting sooner makes the ordinary swipe. A pause shorter than the hold time where an angle or back-and-forth swipe turns stays part of that swipe; a longer pause is the swipe and hold of the first direction, when that has a command.
 
-The 16 gestures are at the end of the **1 finger**, **1 finger back-and-forth** and **1 finger angle** categories, and do nothing by default. A swipe and hold without a command isn't recognized, so that swipes work as before until you assign one. **Gestures** > **Hold time after a swipe** sets the rest, from 0.1 to 0.5 seconds, 0.25 seconds by default. Not on watches.
+The 16 gestures are at the end of the **1 finger**, **1 finger back-and-forth** and **1 finger angle** categories, and do nothing by default. A swipe and hold without a command isn't recognized, so that swipes work as before until you assign one. The hold time is 0.25 seconds. Not on watches.
 
 ### Pinch and spread
 
@@ -633,7 +629,7 @@ Karsa adds these commands, which you can assign to gestures, keyboard shortcuts 
 - **Type an app's name in braille to open it**, in **System actions**: see [Braille commands](#braille-commands).
 - **Increase media volume** and **Decrease media volume**, in **Media and volume**, change the media volume a step and speak the new volume.
 - **Scroll to top** and **Scroll to bottom**, in **Scrolling**, scroll the list that focus is in to its start or end a page at a time, then focus its first or last item. In a list that doesn't scroll, such as a short settings screen, they focus its first or last item. Outside a list, they use the first list on screen, or the first or last item on screen when there is none. A touch, gesture or key stops the scroll. Not on watches.
-- **Refresh**, in **Scrolling**, scrolls the list that focus is in to its top and pulls it down, which refreshes it in most apps. **Scroll back** and **Scroll down** pull a list down too when it is already at its top, as scrolling with two fingers does. Karsa sends the pull as a swipe that goes to the app as it is, while your own touches are still explored, so it needs Android 13 or later. The same kind of swipe is sent for Home on the lock screen in the VoiceOver gesture layout, a two-finger swipe up that unlocks the phone or shows the PIN, pattern or password, as Home does on an iPhone, and, while Karsa handles two-finger swipes, for the gesture for **Scroll up**, a two-finger swipe up by default: on the lock screen it sends a two-finger swipe up, and on the home screen a one-finger swipe up, which opens the apps list. A two-finger swipe up assigned another command runs that command there.
+- **Refresh**, in **Scrolling**, scrolls the list that focus is in to its top and pulls it down, which refreshes it in most apps. **Scroll back** and **Scroll down** pull a list down too when it is already at its top, as scrolling with two fingers does. Karsa sends the pull as a swipe that goes to the app as it is, while your own touches are still explored, so it needs Android 13 or later. The same kind of swipe is sent for Home on the lock screen in the VoiceOver gesture layout, a two-finger swipe up that unlocks the phone or shows the PIN, pattern or password, as Home does on an iPhone. It is also sent for **Scroll up** while Karsa handles two-finger swipes (on the lock screen it sends a two-finger swipe up, and on the home screen a one-finger swipe up to open the apps list), and for a three-finger swipe up assigned **Scroll forward** or **Scroll up** on the home screen workspace when focus is not inside a vertically scrollable widget. A two-finger swipe up assigned another command runs that command there.
 - **System quick settings**, **System notification shade** and **System overview**, in **System actions**, open the quick settings, notification shade and overview of the system while **Use Karsa's quick settings**, **Use Karsa's notification list** or **Use Karsa's overview** is on.
 - **Read from focused item by reading control**, in **Reading**, reads from the focused item, and then only the items of the selected reading control, such as each heading or each link.
 - **Speak position** and **Speak coordinates**, in **Reading**. **Speak position** says the position in a list or table, the cursor in text, such as "Character 120 of 800, paragraph 2 of 5, 15%", and how far the view around the focused item is scrolled, such as "Scroll position 40%".

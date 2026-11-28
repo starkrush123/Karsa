@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">Ապահովում է Karsa-ի անընդհատ աշխատանքը այն հեռախոսներում, որոնց մարտկոցի տնտեսման ռեժիմը կանգնեցնում է ֆոնային հավելվածները։</string>
     <string name="wallpaper_image_set">Պաստառի պատկերը սահմանվեց</string>
     <string name="wallpaper_image_failed">Հնարավոր չէ օգտագործել այս պատկերը</string>
-    <string name="title_pref_swipe_hold_time">Պահելու ժամանակը սահեցումից հետո</string>
     <string name="shortcut_touch_click_action">Ակտիվացնել հպումով</string>
     <string name="title_pref_shortcut_up_and_hold">Սահեցնել վերև և պահել</string>
     <string name="title_pref_shortcut_down_and_hold">Սահեցնել ներքև և պահել</string>
@@ -2121,7 +2120,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Եռակի հպել ներքևի աջ անկյունին</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Կրկնակի հպել և պահել ներքևի աջ անկյունը</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Եռակի հպել և պահել ներքևի աջ անկյունը</string>
-    <string name="title_pref_swipe_start_time">Ժեստի սկսման ժամանակը</string>
     <string name="title_pref_swipe_distance">Սահեցման հեռավորություն</string>
     <string name="value_swipe_distance_very_short">Շատ կարճ (0,5 սմ)</string>
     <string name="value_swipe_distance_short_default">Կարճ (0,7 սմ, լռելյայն)</string>

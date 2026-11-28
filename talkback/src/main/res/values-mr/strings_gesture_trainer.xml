@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">बोट अगदी कोपऱ्यात, दोन्ही काठांना स्पर्श करून ठेवा.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">कोपऱ्याला स्पर्श केल्यानंतर जलद उचला.</string>
     <string name="gesture_trainer_close_to_limit">मर्यादेच्या जवळ: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">स्वाइप हळू सुरू होतात. <xliff:g id="setting">%1$s</xliff:g> वाढवल्यास हळू सुरुवात स्वीकारली जाते.</string>
     <string name="gesture_trainer_advice_tap_time">टॅप हळू आहेत. <xliff:g id="setting">%1$s</xliff:g> वाढवल्यास हळू टॅप स्वीकारले जातात.</string>
     <string name="gesture_trainer_advice_edge_width">स्वाइप काठापासून खूप दूर सुरू होतात. <xliff:g id="setting">%1$s</xliff:g> वाढवल्यास काठाजवळ सुरू होणारे स्वाइपही काठावरील स्वाइप होतात.</string>
     <string name="gesture_trainer_advice_corner_size">टॅप कोपऱ्याबाहेर पडतात. <xliff:g id="setting">%1$s</xliff:g> वाढवल्यास कोपरे मोठे होतात.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">टॅप करण्यापूर्वी क्षणभर फोन स्थिर धरा, आणि तो सैलपणे धरा जेणेकरून तुमचा हात तो हलवणार नाही.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">मागच्या बाजूवर टॅप करताना बोटे स्क्रीनपासून दूर ठेवा: फोन त्याच्या बाजूंनी धरा.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">जलद टॅप करा, एकामागून एक लगेच.</string>
-    <string name="gesture_trainer_advice_swipe_hold">स्वाइपनंतर बोट खूप लवकर उचलले जाते. <xliff:g id="setting">%1$s</xliff:g> कमी केल्यास कमी वेळ धरणे स्वीकारले जाते.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">मागे टॅप हलके आहेत. <xliff:g id="setting">%1$s</xliff:g> वाढवल्यास हलके टॅप ओळखले जातात, आणि धक्केही टॅप म्हणून ओळखले जाऊ शकतात.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">बोटे <xliff:g id="degrees">%1$.0f</xliff:g> अंश फिरली, आणि <xliff:g id="limit">%2$.0f</xliff:g> अंशांपासून हालचाल फिरवणे मानली जाते.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">बोटे सरळ रेषेत एकमेकांकडे किंवा एकमेकांपासून दूर हलवा, एकमेकांभोवती कमानीसारखी नाही.</string>

@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Ilagay ang daliri mismo sa sulok, nakadikit sa parehong gilid.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Iangat nang mas mabilis pagkatapos pindutin ang sulok.</string>
     <string name="gesture_trainer_close_to_limit">Malapit sa limitasyon: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Mabagal magsimula ang mga swipe. Pinapayagan ng mas mahabang <xliff:g id="setting">%1$s</xliff:g> ang mas mabagal na simula.</string>
     <string name="gesture_trainer_advice_tap_time">Mabagal ang mga tap. Pinapayagan ng mas mahabang <xliff:g id="setting">%1$s</xliff:g> ang mas mabagal na mga tap.</string>
     <string name="gesture_trainer_advice_edge_width">Masyadong malayo sa gilid nagsisimula ang mga swipe. Ginagawa rin ng mas malaking <xliff:g id="setting">%1$s</xliff:g> na swipe mula sa gilid ang mga swipe na nagsisimula malapit sa gilid.</string>
     <string name="gesture_trainer_advice_corner_size">Lumalapat ang mga tap sa labas ng sulok. Pinalalaki ng mas malaking <xliff:g id="setting">%1$s</xliff:g> ang mga sulok.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Panatilihing hindi gumagalaw ang telepono sandali bago mag-tap, at hawakan ito nang maluwag para hindi ito magalaw ng iyong kamay.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Huwag idikit ang mga daliri sa screen habang nagta-tap sa likod: hawakan ang telepono sa mga gilid nito.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Mag-tap nang mas mabilis, sunod-sunod.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Masyadong maagang naiaangat ang daliri pagkatapos ng swipe. Pinapayagan ng mas maikling <xliff:g id="setting">%1$s</xliff:g> ang mas maikling pagpindot.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Mahina ang mga tap sa likod. Natutukoy ng mas mataas na <xliff:g id="setting">%1$s</xliff:g> ang mas mahihinang tap, at maaaring matukoy ang mga bunggo bilang tap.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Umikot ang mga daliri nang <xliff:g id="degrees">%1$.0f</xliff:g> degree, at mula <xliff:g id="limit">%2$.0f</xliff:g> degree ay pag-ikot na ang galaw.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Igalaw ang mga daliri nang tuwid palapit o palayo sa isa\'t isa, hindi paarko sa paligid ng isa\'t isa.</string>

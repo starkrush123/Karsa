@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Đặt ngón tay sát vào góc, chạm cả hai cạnh.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Nhấc lên nhanh hơn sau khi chạm vào góc.</string>
     <string name="gesture_trainer_close_to_limit">Gần giới hạn: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Thao tác vuốt bắt đầu chậm. <xliff:g id="setting">%1$s</xliff:g> dài hơn cho phép bắt đầu chậm hơn.</string>
     <string name="gesture_trainer_advice_tap_time">Thao tác nhấn chậm. <xliff:g id="setting">%1$s</xliff:g> dài hơn cho phép nhấn chậm hơn.</string>
     <string name="gesture_trainer_advice_edge_width">Thao tác vuốt bắt đầu quá xa cạnh. <xliff:g id="setting">%1$s</xliff:g> lớn hơn cũng biến các thao tác vuốt bắt đầu gần cạnh thành vuốt từ cạnh.</string>
     <string name="gesture_trainer_advice_corner_size">Lần nhấn rơi ra ngoài góc. <xliff:g id="setting">%1$s</xliff:g> lớn hơn làm cho các góc lớn hơn.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Giữ yên điện thoại một lát trước khi nhấn, và cầm lỏng tay để tay không làm điện thoại di chuyển.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Không để ngón tay chạm vào màn hình khi nhấn vào mặt sau: cầm điện thoại ở hai bên cạnh.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Nhấn nhanh hơn, lần này ngay sau lần kia.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Ngón tay nhấc lên quá sớm sau khi vuốt. <xliff:g id="setting">%1$s</xliff:g> ngắn hơn cho phép giữ ngắn hơn.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Thao tác nhấn vào mặt sau nhẹ. <xliff:g id="setting">%1$s</xliff:g> cao hơn phát hiện lần nhấn nhẹ hơn, và có thể nhận va chạm thành lần nhấn.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Các ngón tay xoay <xliff:g id="degrees">%1$.0f</xliff:g> độ, và từ <xliff:g id="limit">%2$.0f</xliff:g> độ trở lên, chuyển động được xem là xoay.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Di chuyển các ngón tay theo đường thẳng lại gần hoặc ra xa nhau, không theo vòng cung quanh nhau.</string>

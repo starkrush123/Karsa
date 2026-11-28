@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">Huifanya Karsa iendelee kufanya kazi kwenye simu ambazo kiokoa betri husimamisha programu zinazotumika chinichini.</string>
     <string name="wallpaper_image_set">Picha ya mandhari imewekwa</string>
     <string name="wallpaper_image_failed">Picha hii haiwezi kutumika</string>
-    <string name="title_pref_swipe_hold_time">Muda wa kushikilia baada ya kutelezesha kidole</string>
     <string name="shortcut_touch_click_action">Washa kwa kugusa</string>
     <string name="title_pref_shortcut_up_and_hold">Telezesha kidole juu na ushikilie</string>
     <string name="title_pref_shortcut_down_and_hold">Telezesha kidole chini na ushikilie</string>
@@ -2121,7 +2120,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Gusa mara tatu pembe ya chini kulia</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Gusa mara mbili na ushikilie pembe ya chini kulia</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Gusa mara tatu na ushikilie pembe ya chini kulia</string>
-    <string name="title_pref_swipe_start_time">Muda wa kuanza ishara</string>
     <string name="title_pref_swipe_distance">Umbali wa kutelezesha</string>
     <string name="value_swipe_distance_very_short">Mfupi sana (sm 0.5)</string>
     <string name="value_swipe_distance_short_default">Mfupi (sm 0.7, chaguomsingi)</string>

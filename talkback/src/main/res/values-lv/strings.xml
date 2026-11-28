@@ -1845,7 +1845,6 @@
     <string name="karsa_wallpaper_description">Uztur Karsa darbību tālruņos, kuru akumulatora jaudas taupītāji aptur fona lietotnes.</string>
     <string name="wallpaper_image_set">Fona tapetes attēls iestatīts</string>
     <string name="wallpaper_image_failed">Šo attēlu nevar izmantot</string>
-    <string name="title_pref_swipe_hold_time">Turēšanas laiks pēc vilkšanas</string>
     <string name="shortcut_touch_click_action">Aktivizēt ar pieskārienu</string>
     <string name="title_pref_shortcut_up_and_hold">Vilkt augšup un turēt</string>
     <string name="title_pref_shortcut_down_and_hold">Vilkt lejup un turēt</string>
@@ -2123,7 +2122,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Veikt trīskāršu skārienu apakšējo labo stūri</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Veikt dubultskārienu un turēt apakšējo labo stūri</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Veikt trīskāršu skārienu un turēt apakšējo labo stūri</string>
-    <string name="title_pref_swipe_start_time">Žesta sākuma laiks</string>
     <string name="title_pref_swipe_distance">Vilkšanas attālums</string>
     <string name="value_swipe_distance_very_short">Ļoti īss (0,5 cm)</string>
     <string name="value_swipe_distance_short_default">Īss (0,7 cm, noklusējums)</string>

@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">ബാറ്ററി സേവർ പശ്ചാത്തല ആപ്പുകൾ നിർത്തുന്ന ഫോണുകളിൽ Karsa പ്രവർത്തിപ്പിച്ചുകൊണ്ടിരിക്കുന്നു.</string>
     <string name="wallpaper_image_set">വാൾപേപ്പർ ചിത്രം സജ്ജീകരിച്ചു</string>
     <string name="wallpaper_image_failed">ഈ ചിത്രം ഉപയോഗിക്കാനാകില്ല</string>
-    <string name="title_pref_swipe_hold_time">സ്വൈപ്പിന് ശേഷം അമർത്തിപ്പിടിക്കുന്ന സമയം</string>
     <string name="shortcut_touch_click_action">ടാപ്പ് ചെയ്‌ത് സജീവമാക്കുക</string>
     <string name="title_pref_shortcut_up_and_hold">മുകളിലേക്ക് സ്വൈപ്പ് ചെയ്യുക, തുടർന്ന് അമർത്തിപ്പിടിക്കുക</string>
     <string name="title_pref_shortcut_down_and_hold">താഴോട്ട് സ്വൈപ്പുചെയ്യുക, തുടർന്ന് അമർത്തിപ്പിടിക്കുക</string>
@@ -2121,7 +2120,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">താഴെ വലത് മൂല ട്രിപ്പിൾ ടാപ്പ് ചെയ്യുക</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">താഴെ വലത് മൂല ഡബിൾ ടാപ്പ് ചെയ്ത് അമർത്തിപ്പിടിക്കുക</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">താഴെ വലത് മൂല ട്രിപ്പിൾ ടാപ്പ് ചെയ്ത് അമർത്തിപ്പിടിക്കുക</string>
-    <string name="title_pref_swipe_start_time">ജെസ്‌ച്ചർ ആരംഭ സമയം</string>
     <string name="title_pref_swipe_distance">സ്വൈപ്പ് ദൂരം</string>
     <string name="value_swipe_distance_very_short">വളരെ ചെറുത് (0.5 സെ.മീ)</string>
     <string name="value_swipe_distance_short_default">ചെറുത് (0.7 സെ.മീ, ഡിഫോൾട്ട്)</string>

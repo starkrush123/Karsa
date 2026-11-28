@@ -1841,7 +1841,6 @@
     <string name="karsa_wallpaper_description">ब्याट्री सेभरले ब्याकग्राउन्डका एपहरू रोक्ने फोनहरूमा Karsa चलिरहन दिन्छ।</string>
     <string name="wallpaper_image_set">वालपेपर छवि सेट गरियो</string>
     <string name="wallpaper_image_failed">यो छवि प्रयोग गर्न सकिँदैन</string>
-    <string name="title_pref_swipe_hold_time">स्वाइपपछि होल्ड गर्ने समय</string>
     <string name="shortcut_touch_click_action">ट्याप गरेर एक्टिभेट गर्नुहोस्</string>
     <string name="title_pref_shortcut_up_and_hold">माथितिर स्वाइप गरेर होल्ड गर्नुहोस्</string>
     <string name="title_pref_shortcut_down_and_hold">तलतिर स्वाइप गरेर होल्ड गर्नुहोस्</string>
@@ -2122,7 +2121,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">तल्लो दायाँ कुना ट्रिपल ट्याप गर्नुहोस्</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">तल्लो दायाँ कुना डबल ट्याप गरी होल्ड गर्नुहोस्</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">तल्लो दायाँ कुना ट्रिपल ट्याप गरी होल्ड गर्नुहोस्</string>
-    <string name="title_pref_swipe_start_time">जेस्चर सुरु हुने समय</string>
     <string name="title_pref_swipe_distance">स्वाइप दूरी</string>
     <string name="value_swipe_distance_very_short">धेरै छोटो (०.५ से.मी.)</string>
     <string name="value_swipe_distance_short_default">छोटो (०.७ से.मी., पूर्वनिर्धारित)</string>

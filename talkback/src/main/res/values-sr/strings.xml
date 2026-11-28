@@ -1844,7 +1844,6 @@
     <string name="karsa_wallpaper_description">Одржава Karsa покренутим на телефонима чија уштеда батерије зауставља апликације у позадини.</string>
     <string name="wallpaper_image_set">Слика позадине је подешена</string>
     <string name="wallpaper_image_failed">Ова слика не може да се користи</string>
-    <string name="title_pref_swipe_hold_time">Време задржавања после превлачења</string>
     <string name="shortcut_touch_click_action">Активирање додиром</string>
     <string name="title_pref_shortcut_up_and_hold">Превлачење нагоре и задржавање</string>
     <string name="title_pref_shortcut_down_and_hold">Превлачење надоле и задржавање</string>
@@ -2126,7 +2125,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Троструки додир: доњи десни угао</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Двоструки додир и задржавање: доњи десни угао</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Троструки додир и задржавање: доњи десни угао</string>
-    <string name="title_pref_swipe_start_time">Време почетка покрета</string>
     <string name="title_pref_swipe_distance">Раздаљина превлачења</string>
     <string name="value_swipe_distance_very_short">Веома кратка (0,5 цм)</string>
     <string name="value_swipe_distance_short_default">Кратка (0,7 цм, подразумевано)</string>

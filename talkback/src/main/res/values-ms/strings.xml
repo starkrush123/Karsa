@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">Memastikan Karsa terus berjalan pada telefon yang penjimat baterinya menghentikan apl latar belakang.</string>
     <string name="wallpaper_image_set">Imej kertas dinding ditetapkan</string>
     <string name="wallpaper_image_failed">Tidak dapat menggunakan imej ini</string>
-    <string name="title_pref_swipe_hold_time">Masa tahan selepas leretan</string>
     <string name="shortcut_touch_click_action">Aktifkan dengan ketukan</string>
     <string name="title_pref_shortcut_up_and_hold">Leret ke atas dan tahan</string>
     <string name="title_pref_shortcut_down_and_hold">Leret ke bawah dan tahan</string>
@@ -2120,7 +2119,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Ketik tiga kali penjuru kanan bawah</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Ketik dua kali dan tahan penjuru kanan bawah</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Ketik tiga kali dan tahan penjuru kanan bawah</string>
-    <string name="title_pref_swipe_start_time">Masa mula gerak isyarat</string>
     <string name="title_pref_swipe_distance">Jarak leret</string>
     <string name="value_swipe_distance_very_short">Sangat pendek (0.5 cm)</string>
     <string name="value_swipe_distance_short_default">Pendek (0.7 cm, lalai)</string>

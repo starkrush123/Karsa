@@ -70,58 +70,8 @@ public final class GestureConfiguration {
     multiTapTimeoutMs = timeoutMs;
   }
 
-  /** The default time the finger rests at the end of a swipe for a swipe and hold. */
-  public static final int DEFAULT_SWIPE_HOLD_TIME_MS = 250;
-
-  private static volatile int swipeHoldTimeMs = DEFAULT_SWIPE_HOLD_TIME_MS;
-
-  /** Returns how long the finger rests at the end of a swipe before lifting for a swipe and hold. */
-  public static int getSwipeHoldTimeMs() {
-    return swipeHoldTimeMs;
-  }
-
-  /** The shortest and longest hold times the setting offers. */
-  private static final int MIN_SWIPE_HOLD_TIME_MS = 100;
-
-  private static final int MAX_SWIPE_HOLD_TIME_MS = 500;
-
-  /**
-   * Sets the hold time. A value outside the setting's choices, such as 0 from a restored settings
-   * file, would make every swipe a swipe and hold, so it falls back to the default.
-   */
-  public static void setSwipeHoldTimeMs(int timeMs) {
-    swipeHoldTimeMs =
-        timeMs >= MIN_SWIPE_HOLD_TIME_MS && timeMs <= MAX_SWIPE_HOLD_TIME_MS
-            ? timeMs
-            : DEFAULT_SWIPE_HOLD_TIME_MS;
-  }
-
-  /**
-   * The default time a one-finger swipe has to move the gesture confirm distance before touch
-   * exploration starts: config_max_time_to_start_swipe_ms_per_cm times
-   * config_gesture_confirm_distance_cm on a phone.
-   */
-  public static final int DEFAULT_SWIPE_START_TIME_MS = 150;
-
-  private static final int MAX_SWIPE_START_TIME_MS = 2000;
-
-  private static volatile int swipeStartTimeMs = DEFAULT_SWIPE_START_TIME_MS;
-
-  /** Returns the user-set gesture start time. */
-  public static int getSwipeStartTimeMs() {
-    return swipeStartTimeMs;
-  }
-
-  /**
-   * Sets the gesture start time. A value outside the setting's choices, such as 0 from a restored
-   * settings file, falls back to the default.
-   */
-  public static void setSwipeStartTimeMs(int timeMs) {
-    swipeStartTimeMs =
-        timeMs >= DEFAULT_SWIPE_START_TIME_MS && timeMs <= MAX_SWIPE_START_TIME_MS
-            ? timeMs
-            : DEFAULT_SWIPE_START_TIME_MS;
-  }
+  /** How long the finger rests at the end of a swipe before lifting for a swipe and hold. */
+  public static final int SWIPE_HOLD_TIME_MS = 250;
 
   /** The default distance a one-finger swipe moves before it is confirmed, in centimeters. */
   public static final float DEFAULT_SWIPE_DISTANCE_CM = 0.7f;
@@ -330,17 +280,5 @@ public final class GestureConfiguration {
       }
     }
     return true;
-  }
-
-  /**
-   * Scales a swipe start threshold computed from the resources to the user-set gesture start time.
-   * With the default time the threshold is returned unchanged.
-   */
-  public static int scaleSwipeStartThresholdMs(int thresholdMs) {
-    int timeMs = swipeStartTimeMs;
-    if (timeMs == DEFAULT_SWIPE_START_TIME_MS) {
-      return thresholdMs;
-    }
-    return (int) ((long) thresholdMs * timeMs / DEFAULT_SWIPE_START_TIME_MS);
   }
 }

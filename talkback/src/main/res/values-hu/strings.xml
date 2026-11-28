@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">Futásban tartja a Karsat azokon a telefonokon, amelyeken az akkumulátorkímélő leállítja a háttérben futó alkalmazásokat.</string>
     <string name="wallpaper_image_set">Háttérkép képe beállítva</string>
     <string name="wallpaper_image_failed">Ez a kép nem használható</string>
-    <string name="title_pref_swipe_hold_time">A csúsztatás utáni nyomva tartás ideje</string>
     <string name="shortcut_touch_click_action">Aktiválás koppintással</string>
     <string name="title_pref_shortcut_up_and_hold">Csúsztatás felfelé és nyomva tartás</string>
     <string name="title_pref_shortcut_down_and_hold">Csúsztatás lefelé és nyomva tartás</string>
@@ -2121,7 +2120,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Tripla koppintás a jobb alsó sarokra</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Dupla koppintás és tartás a jobb alsó sarkon</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Tripla koppintás és tartás a jobb alsó sarkon</string>
-    <string name="title_pref_swipe_start_time">Kézmozdulat indítási ideje</string>
     <string name="title_pref_swipe_distance">Csúsztatási távolság</string>
     <string name="value_swipe_distance_very_short">Nagyon rövid (0,5 cm)</string>
     <string name="value_swipe_distance_short_default">Rövid (0,7 cm, alapértelmezett)</string>

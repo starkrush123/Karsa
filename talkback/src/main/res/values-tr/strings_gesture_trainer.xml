@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Parmağı her iki kenara da değecek şekilde tam köşeye koyun.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Köşeye dokunduktan sonra daha hızlı kaldırın.</string>
     <string name="gesture_trainer_close_to_limit">Sınıra yakın: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Kaydırmalar yavaş başlıyor. Daha uzun bir <xliff:g id="setting">%1$s</xliff:g> değeri daha yavaş bir başlangıca izin verir.</string>
     <string name="gesture_trainer_advice_tap_time">Dokunuşlar yavaş. Daha uzun bir <xliff:g id="setting">%1$s</xliff:g> değeri daha yavaş dokunuşlara izin verir.</string>
     <string name="gesture_trainer_advice_edge_width">Kaydırmalar kenardan çok uzakta başlıyor. Daha büyük bir <xliff:g id="setting">%1$s</xliff:g> değeri, kenara yakın başlayan kaydırmaları da kenar kaydırmalarına dönüştürür.</string>
     <string name="gesture_trainer_advice_corner_size">Dokunuşlar köşenin dışına düşüyor. Daha büyük bir <xliff:g id="setting">%1$s</xliff:g> değeri köşeleri büyütür.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Dokunmadan önce telefonu bir an hareketsiz tutun ve eliniz onu hareket ettirmesin diye gevşek tutun.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Arkaya dokunurken parmaklarınızı ekrandan uzak tutun: telefonu yanlarından tutun.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Daha hızlı dokunun, dokunuşları art arda yapın.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Parmak kaydırmadan sonra çok erken kalkıyor. Daha kısa bir <xliff:g id="setting">%1$s</xliff:g> değeri daha kısa basılı tutmaya izin verir.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Arkaya dokunmalar hafif. Daha yüksek bir <xliff:g id="setting">%1$s</xliff:g> değeri daha hafif dokunuşları algılar ve çarpmaları da dokunuş olarak algılayabilir.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Parmaklar <xliff:g id="degrees">%1$.0f</xliff:g> derece döndü; <xliff:g id="limit">%2$.0f</xliff:g> dereceden itibaren hareket bir döndürmedir.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Parmakları birbirinin etrafında yay çizerek değil, düz bir çizgide birbirine yaklaştırın veya uzaklaştırın.</string>

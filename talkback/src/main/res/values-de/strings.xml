@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">Hält Karsa auf Smartphones aktiv, deren Energiesparfunktionen Apps im Hintergrund beenden.</string>
     <string name="wallpaper_image_set">Hintergrundbild festgelegt</string>
     <string name="wallpaper_image_failed">Dieses Bild kann nicht verwendet werden</string>
-    <string name="title_pref_swipe_hold_time">Haltezeit nach dem Wischen</string>
     <string name="shortcut_touch_click_action">Durch Tippen aktivieren</string>
     <string name="title_pref_shortcut_up_and_hold">Nach oben wischen und halten</string>
     <string name="title_pref_shortcut_down_and_hold">Nach unten wischen und halten</string>
@@ -2133,7 +2132,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Untere rechte Ecke dreifach tippen</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Untere rechte Ecke doppeltippen und halten</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Untere rechte Ecke dreifach tippen und halten</string>
-    <string name="title_pref_swipe_start_time">Startzeit der Geste</string>
     <string name="title_pref_swipe_distance">Wischdistanz</string>
     <string name="value_swipe_distance_very_short">Sehr kurz (0,5 cm)</string>
     <string name="value_swipe_distance_short_default">Kurz (0,7 cm, Standard)</string>

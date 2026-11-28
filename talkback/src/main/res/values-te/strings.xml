@@ -1831,7 +1831,6 @@
     <string name="karsa_wallpaper_description">బ్యాటరీ సేవర్ బ్యాక్‌గ్రౌండ్ యాప్‌లను ఆపివేసే ఫోన్‌లలో Karsaని రన్ అవుతూ ఉంచుతుంది.</string>
     <string name="wallpaper_image_set">వాల్‌పేపర్ ఇమేజ్ సెట్ చేయబడింది</string>
     <string name="wallpaper_image_failed">ఈ ఇమేజ్‌ను ఉపయోగించడం సాధ్యం కాదు</string>
-    <string name="title_pref_swipe_hold_time">స్వైప్ తర్వాత పట్టుకునే సమయం</string>
     <string name="shortcut_touch_click_action">నొక్కడం ద్వారా యాక్టివేట్ చేయండి</string>
     <string name="title_pref_shortcut_up_and_hold">పైకి స్వైప్ చేసి పట్టుకోండి</string>
     <string name="title_pref_shortcut_down_and_hold">కిందికి స్వైప్ చేసి పట్టుకోండి</string>
@@ -2112,7 +2111,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">దిగువ కుడి మూలను మూడుసార్లు నొక్కండి</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">దిగువ కుడి మూలను రెండుసార్లు నొక్కి పట్టుకోండి</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">దిగువ కుడి మూలను మూడుసార్లు నొక్కి పట్టుకోండి</string>
-    <string name="title_pref_swipe_start_time">సంజ్ఞ ప్రారంభ సమయం</string>
     <string name="title_pref_swipe_distance">స్వైప్ దూరం</string>
     <string name="value_swipe_distance_very_short">చాలా తక్కువ (0.5 సెం.మీ)</string>
     <string name="value_swipe_distance_short_default">తక్కువ (0.7 సెం.మీ, డిఫాల్ట్)</string>

@@ -1844,7 +1844,6 @@
     <string name="karsa_wallpaper_description">Maintient Karsa en fonction sur les téléphones dont l\'économiseur de pile arrête les applications en arrière-plan.</string>
     <string name="wallpaper_image_set">Image du fond d\'écran définie</string>
     <string name="wallpaper_image_failed">Impossible d\'utiliser cette image</string>
-    <string name="title_pref_swipe_hold_time">Délai de maintien après un balayage</string>
     <string name="shortcut_touch_click_action">Activer par un toucher</string>
     <string name="title_pref_shortcut_up_and_hold">Balayer l\'écran vers le haut et maintenir</string>
     <string name="title_pref_shortcut_down_and_hold">Balayer l\'écran vers le bas et maintenir</string>
@@ -2137,7 +2136,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Toucher trois fois dans le coin inférieur droit</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Toucher deux fois et maintenir dans le coin inférieur droit</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Toucher trois fois et maintenir dans le coin inférieur droit</string>
-    <string name="title_pref_swipe_start_time">Délai de démarrage du geste</string>
     <string name="title_pref_swipe_distance">Distance de balayage</string>
     <string name="value_swipe_distance_very_short">Très courte (0,5 cm)</string>
     <string name="value_swipe_distance_short_default">Courte (0,7 cm, par défaut)</string>

@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">انگشت را درست در گوشه بگذارید، طوری که هر دو لبه را لمس کند.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">پس از لمس گوشه سریع‌تر بلند کنید.</string>
     <string name="gesture_trainer_close_to_limit">نزدیک به حد: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">تند کشیدن‌ها آهسته شروع می‌شوند. <xliff:g id="setting">%1$s</xliff:g> طولانی‌تر شروع آهسته‌تری را مجاز می‌کند.</string>
     <string name="gesture_trainer_advice_tap_time">تک‌ضرب‌ها آهسته‌اند. <xliff:g id="setting">%1$s</xliff:g> طولانی‌تر تک‌ضرب‌های آهسته‌تری را مجاز می‌کند.</string>
     <string name="gesture_trainer_advice_edge_width">تند کشیدن‌ها بیش از حد دور از لبه شروع می‌شوند. <xliff:g id="setting">%1$s</xliff:g> بزرگ‌تر همچنین تند کشیدن‌هایی را که نزدیک لبه شروع می‌شوند به تند کشیدن‌های لبه تبدیل می‌کند.</string>
     <string name="gesture_trainer_advice_corner_size">تک‌ضرب‌ها بیرون از گوشه فرود می‌آیند. <xliff:g id="setting">%1$s</xliff:g> بزرگ‌تر گوشه‌ها را بزرگ‌تر می‌کند.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">تلفن را پیش از ضربه زدن لحظه‌ای ثابت نگه دارید و آن را شل نگه دارید تا دستتان آن را حرکت ندهد.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">هنگام ضربه زدن به پشت، انگشتانتان را از صفحه دور نگه دارید: تلفن را از دو طرف بگیرید.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">سریع‌تر ضربه بزنید، یک ضربه درست پس از دیگری.</string>
-    <string name="gesture_trainer_advice_swipe_hold">انگشت پس از تند کشیدن خیلی زود بلند می‌شود. <xliff:g id="setting">%1$s</xliff:g> کوتاه‌تر نگه داشتن کوتاه‌تری را مجاز می‌کند.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">ضربه‌های پشت دستگاه آرام‌اند. <xliff:g id="setting">%1$s</xliff:g> بالاتر ضربه‌های آرام‌تر را تشخیص می‌دهد و ممکن است تکان‌های اتفاقی را ضربه تشخیص دهد.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">انگشتان <xliff:g id="degrees">%1$.0f</xliff:g> درجه چرخیدند و از <xliff:g id="limit">%2$.0f</xliff:g> درجه به بعد، حرکت یک چرخش است.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">انگشتان را در یک خط مستقیم به سوی هم یا دور از هم حرکت دهید، نه در یک کمان به دور یکدیگر.</string>

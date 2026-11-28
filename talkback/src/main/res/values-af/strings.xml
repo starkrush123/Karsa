@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">Hou Karsa aan die gang op fone waarop batterybesparing agtergrondprogramme stop.</string>
     <string name="wallpaper_image_set">Muurpapierprent gestel</string>
     <string name="wallpaper_image_failed">Kan nie hierdie prent gebruik nie</string>
-    <string name="title_pref_swipe_hold_time">Houtyd ná ’n swiep</string>
     <string name="shortcut_touch_click_action">Aktiveer met ’n tik</string>
     <string name="title_pref_shortcut_up_and_hold">Swiep op en hou</string>
     <string name="title_pref_shortcut_down_and_hold">Swiep af en hou</string>
@@ -2121,7 +2120,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Tripeltik regteronderhoek</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Dubbeltik en hou regteronderhoek</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Tripeltik en hou regteronderhoek</string>
-    <string name="title_pref_swipe_start_time">Gebaar-begintyd</string>
     <string name="title_pref_swipe_distance">Swiepafstand</string>
     <string name="value_swipe_distance_very_short">Baie kort (0,5 cm)</string>
     <string name="value_swipe_distance_short_default">Kort (0,7 cm, verstek)</string>

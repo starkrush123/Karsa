@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">उंगली को ठीक कोने में रखें, दोनों किनारों को छूते हुए.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">कोने को छूने के बाद जल्दी उठाएं.</string>
     <string name="gesture_trainer_close_to_limit">सीमा के करीब: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">स्वाइप धीरे शुरू होते हैं. <xliff:g id="setting">%1$s</xliff:g> ज़्यादा लंबा होने पर धीमी शुरुआत की अनुमति मिलती है.</string>
     <string name="gesture_trainer_advice_tap_time">टैप धीमे हैं. <xliff:g id="setting">%1$s</xliff:g> ज़्यादा लंबा होने पर धीमे टैप की अनुमति मिलती है.</string>
     <string name="gesture_trainer_advice_edge_width">स्वाइप किनारे से बहुत दूर शुरू होते हैं. <xliff:g id="setting">%1$s</xliff:g> ज़्यादा होने पर, किनारे के पास शुरू होने वाले स्वाइप भी किनारे वाले स्वाइप बन जाते हैं.</string>
     <string name="gesture_trainer_advice_corner_size">टैप कोने के बाहर होते हैं. <xliff:g id="setting">%1$s</xliff:g> ज़्यादा होने पर कोने बड़े हो जाते हैं.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">टैप करने से पहले फ़ोन को एक पल स्थिर रखें, और उसे ढीला पकड़ें ताकि आपका हाथ उसे न हिलाए.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">डिवाइस के पीछे टैप करते समय उंगलियों को स्क्रीन से दूर रखें: फ़ोन को उसके किनारों से पकड़ें.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">तेज़ी से टैप करें, एक के ठीक बाद दूसरा.</string>
-    <string name="gesture_trainer_advice_swipe_hold">स्वाइप के बाद उंगली बहुत जल्दी उठ जाती है. <xliff:g id="setting">%1$s</xliff:g> कम होने पर कम समय तक दबाकर रखने की अनुमति मिलती है.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">डिवाइस के पीछे टैप हल्के हैं. <xliff:g id="setting">%1$s</xliff:g> ज़्यादा होने पर हल्के टैप पहचाने जाते हैं, और झटके भी टैप के रूप में पहचाने जा सकते हैं.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">उंगलियां <xliff:g id="degrees">%1$.0f</xliff:g> डिग्री घूमीं, और <xliff:g id="limit">%2$.0f</xliff:g> डिग्री से मूवमेंट घुमाना माना जाता है.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">उंगलियों को सीधी लाइन में एक-दूसरे की ओर या दूर ले जाएं, एक-दूसरे के चारों ओर गोलाई में नहीं.</string>

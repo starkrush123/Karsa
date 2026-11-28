@@ -1856,7 +1856,6 @@
     <string name="karsa_wallpaper_description">يحافظ على تشغيل Karsa في الهواتف التي توقف فيها ميزة توفير شحن البطارية التطبيقات التي تعمل في الخلفية.</string>
     <string name="wallpaper_image_set">تم ضبط صورة الخلفية</string>
     <string name="wallpaper_image_failed">لا يمكن استخدام هذه الصورة</string>
-    <string name="title_pref_swipe_hold_time">مدة الاستمرار في الضغط بعد التمرير</string>
     <string name="shortcut_touch_click_action">تفعيل بنقرة</string>
     <string name="title_pref_shortcut_up_and_hold">التمرير للأعلى مع الاستمرار</string>
     <string name="title_pref_shortcut_down_and_hold">التمرير للأسفل مع الاستمرار</string>
@@ -2153,7 +2152,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">النقر ثلاث مرات على الزاوية السفلية اليمنى</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">النقر مرتين مع الاستمرار على الزاوية السفلية اليمنى</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">النقر ثلاث مرات مع الاستمرار على الزاوية السفلية اليمنى</string>
-    <string name="title_pref_swipe_start_time">وقت بدء الإيماءة</string>
     <string name="title_pref_swipe_distance">مسافة التمرير</string>
     <string name="value_swipe_distance_very_short">قصيرة جدًا (0.5 سم)</string>
     <string name="value_swipe_distance_short_default">قصيرة (0.7 سم، تلقائي)</string>

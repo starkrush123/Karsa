@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">பேட்டரி சேமிப்பான்கள் பின்னணி ஆப்ஸை நிறுத்தும் மொபைல்களில் Karsaயை இயக்கத்தில் வைத்திருக்கும்.</string>
     <string name="wallpaper_image_set">வால்பேப்பர் படம் அமைக்கப்பட்டது</string>
     <string name="wallpaper_image_failed">இந்தப் படத்தைப் பயன்படுத்த முடியாது</string>
-    <string name="title_pref_swipe_hold_time">ஸ்வைப் செய்த பிறகு பிடித்திருக்கும் நேரம்</string>
     <string name="shortcut_touch_click_action">தட்டி இயக்குதல்</string>
     <string name="title_pref_shortcut_up_and_hold">மேலே ஸ்வைப் செய்து பிடித்திருத்தல்</string>
     <string name="title_pref_shortcut_down_and_hold">கீழே ஸ்வைப் செய்து பிடித்திருத்தல்</string>
@@ -2121,7 +2120,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">கீழ் வலது மூலையை மும்முறை தட்டுதல்</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">கீழ் வலது மூலையை இருமுறை தட்டிப் பிடித்தல்</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">கீழ் வலது மூலையை மும்முறை தட்டிப் பிடித்தல்</string>
-    <string name="title_pref_swipe_start_time">சைகை தொடங்கும் நேரம்</string>
     <string name="title_pref_swipe_distance">ஸ்வைப் தூரம்</string>
     <string name="value_swipe_distance_very_short">மிகக் குறைவு (0.5 செ.மீ)</string>
     <string name="value_swipe_distance_short_default">குறைவு (0.7 செ.மீ, இயல்புநிலை)</string>

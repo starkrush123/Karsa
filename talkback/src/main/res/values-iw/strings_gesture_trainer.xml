@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">הנח את האצבע ממש בתוך הפינה, כך שתיגע בשני הקצוות.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">הרם מהר יותר אחרי הנגיעה בפינה.</string>
     <string name="gesture_trainer_close_to_limit">קרוב לגבול: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">ההחלקות מתחילות לאט. ערך ארוך יותר בהגדרה <xliff:g id="setting">%1$s</xliff:g> מאפשר התחלה איטית יותר.</string>
     <string name="gesture_trainer_advice_tap_time">הלחיצות איטיות. ערך ארוך יותר בהגדרה <xliff:g id="setting">%1$s</xliff:g> מאפשר לחיצות איטיות יותר.</string>
     <string name="gesture_trainer_advice_edge_width">ההחלקות מתחילות רחוק מדי מהקצה. ערך גדול יותר בהגדרה <xliff:g id="setting">%1$s</xliff:g> גם הופך החלקות שמתחילות ליד קצה להחלקות מהקצה.</string>
     <string name="gesture_trainer_advice_corner_size">הלחיצות נוחתות מחוץ לפינה. ערך גדול יותר בהגדרה <xliff:g id="setting">%1$s</xliff:g> מגדיל את הפינות.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">החזק את הטלפון ללא תנועה לרגע לפני הלחיצה, והחזק אותו ברפיון כדי שהיד לא תזיז אותו.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">הרחק את האצבעות מהמסך בזמן הלחיצה על הגב: החזק את הטלפון בצדדים שלו.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">לחץ מהר יותר, לחיצה אחת מיד אחרי השנייה.</string>
-    <string name="gesture_trainer_advice_swipe_hold">האצבע מורמת מוקדם מדי אחרי ההחלקה. ערך קצר יותר בהגדרה <xliff:g id="setting">%1$s</xliff:g> מאפשר החזקה קצרה יותר.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">הלחיצות על גב המכשיר קלות. ערך גבוה יותר בהגדרה <xliff:g id="setting">%1$s</xliff:g> מזהה לחיצות קלות יותר, ועלול לזהות חבטות כלחיצות.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">האצבעות הסתובבו <xliff:g id="degrees">%1$.0f</xliff:g> מעלות, ומ-<xliff:g id="limit">%2$.0f</xliff:g> מעלות התנועה היא סיבוב.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">הזז את האצבעות בקו ישר זו לעבר זו או זו מזו, לא בקשת זו סביב זו.</string>

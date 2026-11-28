@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">Mantén Karsa en funcionamento nos teléfonos cuxo aforro de batería detén as aplicacións en segundo plano.</string>
     <string name="wallpaper_image_set">Estableceuse a imaxe de fondo</string>
     <string name="wallpaper_image_failed">Non se pode usar esta imaxe</string>
-    <string name="title_pref_swipe_hold_time">Tempo de pausa tras pasar o dedo</string>
     <string name="shortcut_touch_click_action">Activar cun toque</string>
     <string name="title_pref_shortcut_up_and_hold">Pasar dedo cara arriba e manter</string>
     <string name="title_pref_shortcut_down_and_hold">Pasar dedo cara abaixo e manter</string>
@@ -2121,7 +2120,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Tocar tres veces a esquina inferior dereita</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Tocar dúas veces e manter premido na esquina inferior dereita</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Tocar tres veces e manter premido na esquina inferior dereita</string>
-    <string name="title_pref_swipe_start_time">Tempo de inicio do xesto</string>
     <string name="title_pref_swipe_distance">Distancia de deslizamento</string>
     <string name="value_swipe_distance_very_short">Moi curta (0,5 cm)</string>
     <string name="value_swipe_distance_short_default">Curta (0,7 cm, predeterminada)</string>

@@ -102,7 +102,7 @@ class TapUpToTouchExplore extends GestureMatcher {
       return;
     }
     final long timeDelta = event.getEventTime() - firstDownTime;
-    if (timeDelta > GestureConfiguration.scaleSwipeStartThresholdMs(maxStartThreshold)) {
+    if (timeDelta > maxStartThreshold) {
       debugMotionEvent(TAG, "onMove/timeDelta is over. Gesture:%d", getGestureId());
       completeGesture(eventId, event);
       return;

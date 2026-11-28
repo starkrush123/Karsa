@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">Διατηρεί το Karsa σε λειτουργία σε τηλέφωνα των οποίων η εξοικονόμηση μπαταρίας διακόπτει τις εφαρμογές παρασκηνίου.</string>
     <string name="wallpaper_image_set">Ορίστηκε η εικόνα ταπετσαρίας</string>
     <string name="wallpaper_image_failed">Δεν είναι δυνατή η χρήση αυτής της εικόνας</string>
-    <string name="title_pref_swipe_hold_time">Χρόνος κράτησης μετά από σύρσιμο</string>
     <string name="shortcut_touch_click_action">Ενεργοποίηση με πάτημα</string>
     <string name="title_pref_shortcut_up_and_hold">Σύρετε προς τα επάνω και κρατήστε</string>
     <string name="title_pref_shortcut_down_and_hold">Σύρετε προς τα κάτω και κρατήστε</string>
@@ -2121,7 +2120,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Τριπλό πάτημα κάτω δεξιάς γωνίας</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Διπλό πάτημα και κράτημα κάτω δεξιάς γωνίας</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Τριπλό πάτημα και κράτημα κάτω δεξιάς γωνίας</string>
-    <string name="title_pref_swipe_start_time">Χρόνος έναρξης κίνησης</string>
     <string name="title_pref_swipe_distance">Απόσταση σάρωσης</string>
     <string name="value_swipe_distance_very_short">Πολύ μικρή (0,5 εκ.)</string>
     <string name="value_swipe_distance_short_default">Μικρή (0,7 εκ., προεπιλογή)</string>

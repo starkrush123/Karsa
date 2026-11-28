@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">Karsa exekutatzen mantentzen du bateria-aurrezleak atzeko planoko aplikazioak gelditzen dituen telefonoetan.</string>
     <string name="wallpaper_image_set">Ezarri da horma-paperaren irudia</string>
     <string name="wallpaper_image_failed">Ezin da erabili irudi hau</string>
-    <string name="title_pref_swipe_hold_time">Hatza pasatu ondoren eusteko denbora</string>
     <string name="shortcut_touch_click_action">Aktibatu sakatuz</string>
     <string name="title_pref_shortcut_up_and_hold">Pasatu hatza gora eta eduki sakatuta</string>
     <string name="title_pref_shortcut_down_and_hold">Pasatu hatza behera eta eduki sakatuta</string>
@@ -2121,7 +2120,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Sakatu hirutan beheko eskuineko izkina</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Sakatu birritan eta eduki sakatuta beheko eskuineko izkina</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Sakatu hirutan eta eduki sakatuta beheko eskuineko izkina</string>
-    <string name="title_pref_swipe_start_time">Keinuaren hasiera-denbora</string>
     <string name="title_pref_swipe_distance">Pasatzeko distantzia</string>
     <string name="value_swipe_distance_very_short">Oso laburra (0,5 cm)</string>
     <string name="value_swipe_distance_short_default">Laburra (0,7 cm, lehenetsia)</string>

@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Settu fingurinn alveg út í hornið, þannig að hann snerti báðar brúnir.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Lyftu hraðar eftir að þú snertir hornið.</string>
     <string name="gesture_trainer_close_to_limit">Nálægt mörkunum: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Strok byrja hægt. Hærra gildi í <xliff:g id="setting">%1$s</xliff:g> leyfir hægari byrjun.</string>
     <string name="gesture_trainer_advice_tap_time">Bönk eru hæg. Hærra gildi í <xliff:g id="setting">%1$s</xliff:g> leyfir hægari bönk.</string>
     <string name="gesture_trainer_advice_edge_width">Strok byrja of langt frá brúninni. Hærra gildi í <xliff:g id="setting">%1$s</xliff:g> gerir einnig strok sem byrja nálægt brún að brúnarstrokum.</string>
     <string name="gesture_trainer_advice_corner_size">Bönk lenda utan hornsins. Hærra gildi í <xliff:g id="setting">%1$s</xliff:g> stækkar hornin.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Haltu símanum kyrrum andartak áður en þú bankar, og haltu laust á honum svo höndin hreyfi hann ekki.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Haltu fingrunum frá skjánum meðan þú bankar á bakhliðina: haltu á símanum um hliðarnar.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Bankaðu hraðar, eitt bank strax á eftir öðru.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Fingrinum er lyft of fljótt eftir strokið. Lægra gildi í <xliff:g id="setting">%1$s</xliff:g> leyfir styttra hald.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Bönk á bakhlið eru létt. Hærra gildi í <xliff:g id="setting">%1$s</xliff:g> greinir léttari bönk, og getur greint högg sem bönk.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Fingurnir snerust <xliff:g id="degrees">%1$.0f</xliff:g> gráður, og frá <xliff:g id="limit">%2$.0f</xliff:g> gráðum er hreyfingin snúningur.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Færðu fingurna í beinni línu hvern að öðrum eða hvern frá öðrum, ekki í boga hvern um annan.</string>

@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">Batareya qənaətçisi arxa fon tətbiqlərini dayandıran telefonlarda Karsa\'ı işlək saxlayır.</string>
     <string name="wallpaper_image_set">Divar kağızı şəkli təyin edildi</string>
     <string name="wallpaper_image_failed">Bu şəkli istifadə etmək mümkün deyil</string>
-    <string name="title_pref_swipe_hold_time">Sürüşdürmədən sonra saxlama vaxtı</string>
     <string name="shortcut_touch_click_action">Toxunuşla aktiv edin</string>
     <string name="title_pref_shortcut_up_and_hold">Yuxarı sürüşdürün və saxlayın</string>
     <string name="title_pref_shortcut_down_and_hold">Aşağı sürüşdürün və saxlayın</string>
@@ -2133,7 +2132,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Aşağı sağ küncə üç dəfə toxunun</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Aşağı sağ küncə iki dəfə toxunub saxlayın</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Aşağı sağ küncə üç dəfə toxunub saxlayın</string>
-    <string name="title_pref_swipe_start_time">Jestin başlama vaxtı</string>
     <string name="title_pref_swipe_distance">Sürüşdürmə məsafəsi</string>
     <string name="value_swipe_distance_very_short">Çox qısa (0,5 sm)</string>
     <string name="value_swipe_distance_short_default">Qısa (0,7 sm, standart)</string>

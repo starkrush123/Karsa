@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Sett fingeren helt inn i hjørnet, slik at den berører begge kantene.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Løft raskere etter at du berører hjørnet.</string>
     <string name="gesture_trainer_close_to_limit">Nær grensen: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Sveip starter sakte. En lengre <xliff:g id="setting">%1$s</xliff:g> tillater en saktere start.</string>
     <string name="gesture_trainer_advice_tap_time">Trykk er sakte. En lengre <xliff:g id="setting">%1$s</xliff:g> tillater saktere trykk.</string>
     <string name="gesture_trainer_advice_edge_width">Sveip starter for langt fra kanten. En større <xliff:g id="setting">%1$s</xliff:g> gjør også sveip som starter nær en kant, til kantsveip.</string>
     <string name="gesture_trainer_advice_corner_size">Trykk lander utenfor hjørnet. En større <xliff:g id="setting">%1$s</xliff:g> gjør hjørnene større.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Hold telefonen i ro et øyeblikk før du trykker, og hold den løst så hånden ikke beveger den.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Hold fingrene unna skjermen mens du trykker på baksiden: hold telefonen etter sidene.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Trykk raskere, det ene trykket rett etter det andre.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Fingeren løftes for tidlig etter sveipet. En kortere <xliff:g id="setting">%1$s</xliff:g> tillater et kortere hold.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Trykkene på baksiden er lette. En høyere <xliff:g id="setting">%1$s</xliff:g> registrerer lettere trykk, og kan registrere støt som trykk.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Fingrene dreide <xliff:g id="degrees">%1$.0f</xliff:g> grader, og fra <xliff:g id="limit">%2$.0f</xliff:g> grader er bevegelsen en rotasjon.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Beveg fingrene i en rett linje mot eller fra hverandre, ikke i en bue rundt hverandre.</string>

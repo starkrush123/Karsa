@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Padėkite pirštą pačiame kampe, liesdami abu kraštus.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Palietę kampą, pakelkite pirštą greičiau.</string>
     <string name="gesture_trainer_close_to_limit">Arti ribos: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Perbraukimai prasideda lėtai. Ilgesnė „<xliff:g id="setting">%1$s</xliff:g>“ vertė leidžia lėtesnę pradžią.</string>
     <string name="gesture_trainer_advice_tap_time">Palietimai lėti. Ilgesnė „<xliff:g id="setting">%1$s</xliff:g>“ vertė leidžia lėtesnius palietimus.</string>
     <string name="gesture_trainer_advice_edge_width">Perbraukimai prasideda per toli nuo krašto. Didesnė „<xliff:g id="setting">%1$s</xliff:g>“ vertė taip pat paverčia perbraukimus, prasidedančius šalia krašto, krašto perbraukimais.</string>
     <string name="gesture_trainer_advice_corner_size">Palietimai patenka už kampo ribų. Didesnė „<xliff:g id="setting">%1$s</xliff:g>“ vertė padidina kampus.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Prieš bakstelėdami akimirkai palaikykite telefoną nejudantį ir laikykite jį laisvai, kad ranka jo nepajudintų.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Bakstelėdami į galinę pusę nelieskite ekrano: laikykite telefoną už šonų.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Bakstelėkite greičiau, vieną bakstelėjimą iškart po kito.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Po perbraukimo pirštas pakeliamas per anksti. Trumpesnė „<xliff:g id="setting">%1$s</xliff:g>“ vertė leidžia trumpiau laikyti.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Bakstelėjimai į galinę pusę silpni. Didesnė „<xliff:g id="setting">%1$s</xliff:g>“ vertė aptinka silpnesnius bakstelėjimus ir gali palaikyti smūgius bakstelėjimais.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Pirštai pasisuko <xliff:g id="degrees">%1$.0f</xliff:g> laipsn., o nuo <xliff:g id="limit">%2$.0f</xliff:g> laipsn. judesys laikomas pasukimu.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Judinkite pirštus tiesia linija vienas link kito arba nuo kito, ne lanku vienas aplink kitą.</string>

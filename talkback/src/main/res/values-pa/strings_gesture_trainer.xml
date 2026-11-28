@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">ਉਂਗਲ ਨੂੰ ਬਿਲਕੁਲ ਕੋਨੇ ਵਿੱਚ ਰੱਖੋ, ਦੋਵਾਂ ਕਿਨਾਰਿਆਂ ਨੂੰ ਛੂਹਦੇ ਹੋਏ।</string>
     <string name="gesture_trainer_tip_corner_tap_slow">ਕੋਨੇ ਨੂੰ ਛੂਹਣ ਤੋਂ ਬਾਅਦ ਤੇਜ਼ੀ ਨਾਲ ਚੁੱਕੋ।</string>
     <string name="gesture_trainer_close_to_limit">ਸੀਮਾ ਦੇ ਨੇੜੇ: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">ਸਵਾਈਪ ਹੌਲੀ ਸ਼ੁਰੂ ਹੁੰਦੇ ਹਨ। <xliff:g id="setting">%1$s</xliff:g> ਵਧਾਉਣ ਨਾਲ ਹੌਲੀ ਸ਼ੁਰੂਆਤ ਦੀ ਇਜਾਜ਼ਤ ਮਿਲਦੀ ਹੈ।</string>
     <string name="gesture_trainer_advice_tap_time">ਟੈਪ ਹੌਲੀ ਹਨ। <xliff:g id="setting">%1$s</xliff:g> ਵਧਾਉਣ ਨਾਲ ਹੌਲੀ ਟੈਪਾਂ ਦੀ ਇਜਾਜ਼ਤ ਮਿਲਦੀ ਹੈ।</string>
     <string name="gesture_trainer_advice_edge_width">ਸਵਾਈਪ ਕਿਨਾਰੇ ਤੋਂ ਬਹੁਤ ਦੂਰ ਸ਼ੁਰੂ ਹੁੰਦੇ ਹਨ। <xliff:g id="setting">%1$s</xliff:g> ਵਧਾਉਣ ਨਾਲ ਕਿਨਾਰੇ ਦੇ ਨੇੜੇ ਸ਼ੁਰੂ ਹੋਣ ਵਾਲੇ ਸਵਾਈਪ ਵੀ ਕਿਨਾਰੇ ਵਾਲੇ ਸਵਾਈਪ ਬਣ ਜਾਂਦੇ ਹਨ।</string>
     <string name="gesture_trainer_advice_corner_size">ਟੈਪ ਕੋਨੇ ਤੋਂ ਬਾਹਰ ਪੈਂਦੇ ਹਨ। <xliff:g id="setting">%1$s</xliff:g> ਵਧਾਉਣ ਨਾਲ ਕੋਨੇ ਵੱਡੇ ਹੋ ਜਾਂਦੇ ਹਨ।</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">ਟੈਪ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਫ਼ੋਨ ਨੂੰ ਇੱਕ ਪਲ ਲਈ ਸਥਿਰ ਫੜੋ, ਅਤੇ ਇਸਨੂੰ ਢਿੱਲਾ ਫੜੋ ਤਾਂ ਜੋ ਤੁਹਾਡਾ ਹੱਥ ਇਸਨੂੰ ਨਾ ਹਿਲਾਵੇ।</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">ਪਿੱਛੇ ਟੈਪ ਕਰਦੇ ਸਮੇਂ ਉਂਗਲਾਂ ਸਕ੍ਰੀਨ ਤੋਂ ਦੂਰ ਰੱਖੋ: ਫ਼ੋਨ ਨੂੰ ਇਸਦੇ ਪਾਸਿਆਂ ਤੋਂ ਫੜੋ।</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">ਤੇਜ਼ੀ ਨਾਲ ਟੈਪ ਕਰੋ, ਇੱਕ ਤੋਂ ਤੁਰੰਤ ਬਾਅਦ ਦੂਜਾ।</string>
-    <string name="gesture_trainer_advice_swipe_hold">ਸਵਾਈਪ ਤੋਂ ਬਾਅਦ ਉਂਗਲ ਬਹੁਤ ਜਲਦੀ ਚੁੱਕੀ ਜਾਂਦੀ ਹੈ। <xliff:g id="setting">%1$s</xliff:g> ਘਟਾਉਣ ਨਾਲ ਘੱਟ ਸਮੇਂ ਲਈ ਦਬਾ ਕੇ ਰੱਖਣ ਦੀ ਇਜਾਜ਼ਤ ਮਿਲਦੀ ਹੈ।</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">ਪਿੱਛੇ ਟੈਪ ਹਲਕੇ ਹਨ। <xliff:g id="setting">%1$s</xliff:g> ਵਧਾਉਣ ਨਾਲ ਹਲਕੇ ਟੈਪ ਖੋਜੇ ਜਾਂਦੇ ਹਨ, ਅਤੇ ਝਟਕੇ ਵੀ ਟੈਪ ਵਜੋਂ ਖੋਜੇ ਜਾ ਸਕਦੇ ਹਨ।</string>
     <string name="gesture_trainer_finding_turned_in_pinch">ਉਂਗਲਾਂ <xliff:g id="degrees">%1$.0f</xliff:g> ਡਿਗਰੀ ਘੁੰਮੀਆਂ, ਅਤੇ <xliff:g id="limit">%2$.0f</xliff:g> ਡਿਗਰੀ ਤੋਂ ਹਰਕਤ ਘੁਮਾਉਣਾ ਮੰਨੀ ਜਾਂਦੀ ਹੈ।</string>
     <string name="gesture_trainer_tip_turned_in_pinch">ਉਂਗਲਾਂ ਨੂੰ ਸਿੱਧੀ ਲਾਈਨ ਵਿੱਚ ਇੱਕ-ਦੂਜੇ ਵੱਲ ਜਾਂ ਦੂਰ ਹਿਲਾਓ, ਇੱਕ-ਦੂਜੇ ਦੁਆਲੇ ਚਾਪ ਵਿੱਚ ਨਹੀਂ।</string>

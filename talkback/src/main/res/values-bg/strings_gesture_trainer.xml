@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Поставете пръста точно в ъгъла, така че да докосва и двата ръба.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Вдигнете по-бързо след докосването на ъгъла.</string>
     <string name="gesture_trainer_close_to_limit">Близо до границата: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Прекарванията започват бавно. По-голяма стойност за „<xliff:g id="setting">%1$s</xliff:g>“ позволява по-бавно начало.</string>
     <string name="gesture_trainer_advice_tap_time">Докосванията са бавни. По-голяма стойност за „<xliff:g id="setting">%1$s</xliff:g>“ позволява по-бавни докосвания.</string>
     <string name="gesture_trainer_advice_edge_width">Прекарванията започват твърде далеч от ръба. По-голяма стойност за „<xliff:g id="setting">%1$s</xliff:g>“ превръща в прекарвания от ръба и прекарванията, които започват близо до ръб.</string>
     <string name="gesture_trainer_advice_corner_size">Докосванията попадат извън ъгъла. По-голяма стойност за „<xliff:g id="setting">%1$s</xliff:g>“ прави ъглите по-големи.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Задръжте телефона неподвижен за момент преди докосването и го дръжте свободно, така че ръката ви да не го движи.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Не докосвайте екрана, докато докосвате гърба: дръжте телефона за страните.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Докосвайте по-бързо, едно докосване веднага след друго.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Пръстът се вдига твърде скоро след прекарването. По-малка стойност за „<xliff:g id="setting">%1$s</xliff:g>“ позволява по-кратко задържане.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Докосванията на гърба са слаби. По-висока стойност за „<xliff:g id="setting">%1$s</xliff:g>“ разпознава по-слаби докосвания, но може да разпознае удари като докосвания.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Пръстите се завъртяха на <xliff:g id="degrees">%1$.0f</xliff:g> градуса, а от <xliff:g id="limit">%2$.0f</xliff:g> градуса движението е завъртане.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Движете пръстите по права линия един към друг или един от друг, а не по дъга един около друг.</string>

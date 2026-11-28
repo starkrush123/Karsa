@@ -1841,7 +1841,6 @@
     <string name="karsa_wallpaper_description">ಬ್ಯಾಟರಿ ಸೇವರ್ ಹಿನ್ನೆಲೆ ಆ್ಯಪ್‌ಗಳನ್ನು ನಿಲ್ಲಿಸುವ ಫೋನ್‌ಗಳಲ್ಲಿ Karsa ಅನ್ನು ಚಾಲನೆಯಲ್ಲಿರಿಸುತ್ತದೆ.</string>
     <string name="wallpaper_image_set">ವಾಲ್‌ಪೇಪರ್ ಚಿತ್ರವನ್ನು ಹೊಂದಿಸಲಾಗಿದೆ</string>
     <string name="wallpaper_image_failed">ಈ ಚಿತ್ರವನ್ನು ಬಳಸಲು ಸಾಧ್ಯವಿಲ್ಲ</string>
-    <string name="title_pref_swipe_hold_time">ಸ್ವೈಪ್ ಮಾಡಿದ ನಂತರ ಹಿಡಿಯುವ ಸಮಯ</string>
     <string name="shortcut_touch_click_action">ಟ್ಯಾಪ್ ಮೂಲಕ ಸಕ್ರಿಯಗೊಳಿಸಿ</string>
     <string name="title_pref_shortcut_up_and_hold">ಮೇಲಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ ಮತ್ತು ಹಿಡಿಯಿರಿ</string>
     <string name="title_pref_shortcut_down_and_hold">ಕೆಳಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ ಮತ್ತು ಹಿಡಿಯಿರಿ</string>
@@ -2122,7 +2121,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">ಕೆಳಗಿನ ಬಲ ಮೂಲೆ ಮೂರು ಬಾರಿ ಟ್ಯಾಪ್ ಮಾಡಿ</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">ಕೆಳಗಿನ ಬಲ ಮೂಲೆ ಎರಡು ಬಾರಿ ಟ್ಯಾಪ್ ಮಾಡಿ ಹಿಡಿದಿಡಿ</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">ಕೆಳಗಿನ ಬಲ ಮೂಲೆ ಮೂರು ಬಾರಿ ಟ್ಯಾಪ್ ಮಾಡಿ ಹಿಡಿದಿಡಿ</string>
-    <string name="title_pref_swipe_start_time">ಜೆಸ್ಚರ್ ಪ್ರಾರಂಭ ಸಮಯ</string>
     <string name="title_pref_swipe_distance">ಸ್ವೈಪ್ ದೂರ</string>
     <string name="value_swipe_distance_very_short">ಅತಿ ಚಿಕ್ಕದು (0.5 ಸೆಂ.ಮೀ)</string>
     <string name="value_swipe_distance_short_default">ಚಿಕ್ಕದು (0.7 ಸೆಂ.ಮೀ, ಡೀಫಾಲ್ಟ್)</string>

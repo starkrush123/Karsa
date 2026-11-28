@@ -319,8 +319,7 @@ class Swipe extends GestureMatcher {
         processGesture(eventId, event);
       }
     }
-    if (getState() == STATE_CLEAR
-        && timeDelta > GestureConfiguration.scaleSwipeStartThresholdMs(maxStartThreshold)) {
+    if (getState() == STATE_CLEAR && timeDelta > maxStartThreshold) {
       cancelGesture(event);
       return;
     }
@@ -401,7 +400,7 @@ class Swipe extends GestureMatcher {
   private boolean restedBeforeLift(MotionEvent up) {
     return holdAssigned
         && Math.hypot(up.getX() - restX, up.getY() - restY) < touchSlop
-        && up.getEventTime() - restStartTime >= GestureConfiguration.getSwipeHoldTimeMs();
+        && up.getEventTime() - restStartTime >= GestureConfiguration.SWIPE_HOLD_TIME_MS;
   }
 
   /**
@@ -423,7 +422,7 @@ class Swipe extends GestureMatcher {
     holdRestStartTime = restStartTime;
     holdDeadline =
         SystemClock.uptimeMillis()
-            + Math.max(0, restStartTime + GestureConfiguration.getSwipeHoldTimeMs() - holdEventTime);
+            + Math.max(0, restStartTime + GestureConfiguration.SWIPE_HOLD_TIME_MS - holdEventTime);
     if (!holdPending) {
       holdPending = true;
       handler.postAtTime(holdTimeout, holdDeadline);

@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">Батарей хэмнэгч нь арын аппуудыг зогсоодог утсан дээр Karsa-г ажиллаж байлгана.</string>
     <string name="wallpaper_image_set">Ханын цаасны зургийг тохируулсан</string>
     <string name="wallpaper_image_failed">Энэ зургийг ашиглах боломжгүй</string>
-    <string name="title_pref_swipe_hold_time">Шудрасны дараах барих хугацаа</string>
     <string name="shortcut_touch_click_action">Товшиж идэвхжүүлэх</string>
     <string name="title_pref_shortcut_up_and_hold">Дээш шудраад барих</string>
     <string name="title_pref_shortcut_down_and_hold">Доош шудраад барих</string>
@@ -2121,7 +2120,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Баруун доод буланд гурав товших</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Баруун доод буланд хоёр товшоод удаан дарах</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Баруун доод буланд гурав товшоод удаан дарах</string>
-    <string name="title_pref_swipe_start_time">Зангааны эхлэх хугацаа</string>
     <string name="title_pref_swipe_distance">Шудрах зай</string>
     <string name="value_swipe_distance_very_short">Маш богино (0.5 см)</string>
     <string name="value_swipe_distance_short_default">Богино (0.7 см, өгөгдмөл)</string>

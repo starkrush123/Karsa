@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Beka umunwe ngqo ekhoneni, uthinta yomibili imiphetho.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Phakamisa ngokushesha ngemva kokuthinta ikhona.</string>
     <string name="gesture_trainer_close_to_limit">Kuseduze komkhawulo: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Ukuswayipha kuqala kancane. I-<xliff:g id="setting">%1$s</xliff:g> ende ivumela ukuqala kancane.</string>
     <string name="gesture_trainer_advice_tap_time">Ukuthepha kuhamba kancane. I-<xliff:g id="setting">%1$s</xliff:g> ende ivumela ukuthepha kancane.</string>
     <string name="gesture_trainer_advice_edge_width">Ukuswayipha kuqala kude kakhulu nonqenqema. I-<xliff:g id="setting">%1$s</xliff:g> enkulu iphinde yenze ukuswayipha okuqala eduze konqenqema kube ukuswayipha konqenqema.</string>
     <string name="gesture_trainer_advice_corner_size">Ukuthepha kufika ngaphandle kwekhona. I-<xliff:g id="setting">%1$s</xliff:g> enkulu yenza amakhona abe makhulu.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Bamba ifoni ithule isikhashana ngaphambi kokuthepha, futhi uyibambe kalula ukuze isandla sakho singayinyakazisi.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Gcina iminwe yakho ingasithinti isikrini ngesikhathi uthepha ingemuva: bamba ifoni ezinhlangothini zayo.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Thepha ngokushesha, ukuthepha okukodwa ngokushesha ngemva kokunye.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Umunwe uphakanyiswa ngokushesha kakhulu ngemva kokuswayipha. I-<xliff:g id="setting">%1$s</xliff:g> emfushane ivumela ukubamba okufushane.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Ukuthepha ngemuva kulula. I-<xliff:g id="setting">%1$s</xliff:g> ephezulu ithola ukuthepha okulula, futhi ingathola ukushayisa njengokuthepha.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Iminwe izungeze amadigri angu-<xliff:g id="degrees">%1$.0f</xliff:g>, futhi kusukela kumadigri angu-<xliff:g id="limit">%2$.0f</xliff:g> ukunyakaza kuwukuzungezisa.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Hambisa iminwe ngomugqa oqondile isondelane noma ihlukane, hhayi ngejika izungezana.</string>

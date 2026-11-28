@@ -25,7 +25,6 @@ import android.view.MotionEvent
 import com.google.android.accessibility.utils.gestures.GestureManifold.GestureConfigProvider
 import com.google.common.collect.ImmutableList
 import java.util.concurrent.TimeUnit
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -73,10 +72,7 @@ class SwipeAndHoldTest {
   private val downTime = SystemClock.uptimeMillis()
   private var x = 5 * pixelsPerCm
   private var y = 10 * pixelsPerCm
-  private val hold = GestureConfiguration.DEFAULT_SWIPE_HOLD_TIME_MS.toLong()
-
-  @After
-  fun resetHoldTime() = GestureConfiguration.setSwipeHoldTimeMs(hold.toInt())
+  private val hold = GestureConfiguration.SWIPE_HOLD_TIME_MS.toLong()
 
   private fun send(action: Int) {
     val event = MotionEvent.obtain(downTime, SystemClock.uptimeMillis(), action, x, y, 0)
@@ -229,16 +225,6 @@ class SwipeAndHoldTest {
   }
 
   @Test
-  fun leftThenUpThenALongerHoldTime_isTheAngleHold() {
-    GestureConfiguration.setSwipeHoldTimeMs(500)
-    send(MotionEvent.ACTION_DOWN)
-    move(-2f, 0f)
-    move(0f, -2f)
-    rest(500)
-    assertEquals(listOf(HOLD_LEFT_UP), completed)
-  }
-
-  @Test
   fun unassignedHold_leavesTheSwipeAsBefore() {
     assigned = false
     send(MotionEvent.ACTION_DOWN)
@@ -256,15 +242,6 @@ class SwipeAndHoldTest {
     rest(1_000L)
     send(MotionEvent.ACTION_UP)
     assertTrue(completed.isEmpty())
-  }
-
-  @Test
-  fun aShorterHoldTime_completesSooner() {
-    GestureConfiguration.setSwipeHoldTimeMs(100)
-    send(MotionEvent.ACTION_DOWN)
-    move(2f, 0f)
-    rest(100)
-    assertEquals(listOf(HOLD_RIGHT), completed)
   }
 
   private companion object {

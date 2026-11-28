@@ -1773,7 +1773,7 @@ public class GestureController {
         gestureId,
         GestureShortcutMapping.getGestureString(service, gestureId),
         action);
-    if (swipeUpForScrollUp(action)) {
+    if (swipeUpForScrollUp(gestureId, action)) {
       return;
     }
     GestureSpeechTiming.onGesture(action);
@@ -1795,29 +1795,49 @@ public class GestureController {
   }
 
   /**
-   * While Karsa takes two-finger swipes, the lock screen and the launcher never see one, so the
-   * gesture for Scroll up, Two-finger swipe up by default, sends Karsa's own swipe up there
-   * instead of scrolling: two fingers on the lock screen to unlock it or show the PIN, pattern or
-   * password, one finger on the launcher to open its apps list. A gesture with another command,
-   * Two-finger swipe up included, runs that command. Returns whether the swipe was sent.
+   * Sends Karsa's own swipe up on the lock screen (two-finger Scroll up) or on the home screen
+   * workspace (Scroll up when two-finger swipes are handled, or three-finger swipe up mapped to
+   * Scroll forward or Scroll up) so the launcher opens its apps list.
    */
-  private boolean swipeUpForScrollUp(@Nullable String action) {
-    if (action == null
-        || !action.equals(service.getString(R.string.shortcut_value_scroll_up))
-        || !GestureLayout.handlesTwoFingerSwipes(
-            SharedPreferencesUtils.getSharedPreferences(service))) {
+  private boolean swipeUpForScrollUp(int gestureId, @Nullable String action) {
+    String scrollUpAction = service.getString(R.string.shortcut_value_scroll_up);
+    String scrollForwardAction = service.getString(R.string.shortcut_value_scroll_forward);
+    boolean handlesTwoFingerSwipes =
+        GestureLayout.handlesTwoFingerSwipes(
+            SharedPreferencesUtils.getSharedPreferences(service));
+    if (!shouldSwipeUpForScroll(
+        gestureId, action, scrollUpAction, scrollForwardAction, handlesTwoFingerSwipes)) {
       return false;
     }
+    boolean twoFingerScrollUp = handlesTwoFingerSwipes && scrollUpAction.equals(action);
     boolean sent;
-    if (swipeUp.isLockScreenShown()) {
+    if (twoFingerScrollUp && swipeUp.isLockScreenShown()) {
       sent = swipeUp.swipeUp(/* fingers= */ 2);
     } else {
-      sent = swipeUp.isHomeScreenShown() && swipeUp.swipeUp(/* fingers= */ 1);
+      @Nullable AccessibilityNodeInfoCompat focus =
+          accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
+      sent = swipeUp.isHomeScreenShown(focus) && swipeUp.swipeUp(/* fingers= */ 1);
     }
     if (sent) {
       LogUtils.i(LOG_TAG, "Scroll up sent a swipe up to the lock screen or the launcher");
     }
     return sent;
+  }
+
+  static boolean shouldSwipeUpForScroll(
+      int gestureId,
+      @Nullable String action,
+      String scrollUpAction,
+      String scrollForwardAction,
+      boolean handlesTwoFingerSwipes) {
+    if (action == null) {
+      return false;
+    }
+    boolean scrollUp = action.equals(scrollUpAction);
+    boolean scrollForward = action.equals(scrollForwardAction);
+    return (scrollUp && handlesTwoFingerSwipes)
+        || (gestureId == AccessibilityService.GESTURE_3_FINGER_SWIPE_UP
+            && (scrollForward || scrollUp));
   }
 
   /** Opens the Add label or Edit label dialog for the focused item. */

@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">Membuat Karsa tetap berjalan di ponsel yang penghemat baterainya menghentikan aplikasi latar belakang.</string>
     <string name="wallpaper_image_set">Gambar wallpaper disetel</string>
     <string name="wallpaper_image_failed">Tidak dapat menggunakan gambar ini</string>
-    <string name="title_pref_swipe_hold_time">Waktu tahan setelah geser</string>
     <string name="shortcut_touch_click_action">Aktifkan dengan ketukan</string>
     <string name="title_pref_shortcut_up_and_hold">Geser ke atas dan tahan</string>
     <string name="title_pref_shortcut_down_and_hold">Geser ke bawah dan tahan</string>
@@ -2120,7 +2119,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Ketuk tiga kali sudut kanan bawah</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Ketuk dua kali lalu tahan sudut kanan bawah</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Ketuk tiga kali lalu tahan sudut kanan bawah</string>
-    <string name="title_pref_swipe_start_time">Waktu mulai gerakan</string>
     <string name="title_pref_swipe_distance">Jarak geser</string>
     <string name="value_swipe_distance_very_short">Sangat pendek (0,5 cm)</string>
     <string name="value_swipe_distance_short_default">Pendek (0,7 cm, default)</string>

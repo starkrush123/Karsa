@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Placez le doigt tout au fond du coin, en touchant les deux bords.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Relâchez plus vite après avoir touché le coin.</string>
     <string name="gesture_trainer_close_to_limit">Proche de la limite : <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Les balayages commencent lentement. Une valeur plus longue pour <xliff:g id="setting">%1$s</xliff:g> permet un départ plus lent.</string>
     <string name="gesture_trainer_advice_tap_time">Les touchers sont lents. Une valeur plus longue pour <xliff:g id="setting">%1$s</xliff:g> permet des touchers plus lents.</string>
     <string name="gesture_trainer_advice_edge_width">Les balayages commencent trop loin du bord. Une valeur plus grande pour <xliff:g id="setting">%1$s</xliff:g> transforme aussi en balayages à partir du bord les balayages qui commencent près d\'un bord.</string>
     <string name="gesture_trainer_advice_corner_size">Les touchers tombent hors du coin. Une valeur plus grande pour <xliff:g id="setting">%1$s</xliff:g> agrandit les coins.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Tenez le téléphone immobile un instant avant de toucher, et tenez-le sans serrer pour que votre main ne le fasse pas bouger.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Gardez vos doigts loin de l\'écran pendant que vous touchez le dos : tenez le téléphone par les côtés.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Touchez plus vite, un toucher juste après l\'autre.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Le doigt se relève trop tôt après le balayage. Une valeur plus courte pour <xliff:g id="setting">%1$s</xliff:g> permet un maintien plus court.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Les touchers au dos sont légers. Une valeur plus élevée pour <xliff:g id="setting">%1$s</xliff:g> détecte des touchers plus légers, et peut détecter des chocs comme des touchers.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Les doigts ont tourné de <xliff:g id="degrees">%1$.0f</xliff:g> degrés, et à partir de <xliff:g id="limit">%2$.0f</xliff:g> degrés le mouvement est une rotation.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Rapprochez ou écartez les doigts en ligne droite, pas en arc l\'un autour de l\'autre.</string>

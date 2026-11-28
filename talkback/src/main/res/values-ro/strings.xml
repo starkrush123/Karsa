@@ -1844,7 +1844,6 @@
     <string name="karsa_wallpaper_description">Menține Karsa în funcțiune pe telefoanele pe care economisirea bateriei oprește aplicațiile din fundal.</string>
     <string name="wallpaper_image_set">Imaginea fundalului a fost setată</string>
     <string name="wallpaper_image_failed">Imaginea nu poate fi folosită</string>
-    <string name="title_pref_swipe_hold_time">Timp de menținere după glisare</string>
     <string name="shortcut_touch_click_action">Activează cu o atingere</string>
     <string name="title_pref_shortcut_up_and_hold">Glisează în sus și menține</string>
     <string name="title_pref_shortcut_down_and_hold">Glisează în jos și menține</string>
@@ -2126,7 +2125,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Atinge de trei ori colțul din dreapta jos</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Atinge de două ori și ține apăsat colțul din dreapta jos</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Atinge de trei ori și ține apăsat colțul din dreapta jos</string>
-    <string name="title_pref_swipe_start_time">Momentul de început al gestului</string>
     <string name="title_pref_swipe_distance">Distanța de glisare</string>
     <string name="value_swipe_distance_very_short">Foarte scurtă (0,5 cm)</string>
     <string name="value_swipe_distance_short_default">Scurtă (0,7 cm, implicit)</string>

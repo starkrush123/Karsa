@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Покладіть палець у самий кут, щоб він торкався обох країв.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Після дотику до кута піднімайте палець швидше.</string>
     <string name="gesture_trainer_close_to_limit">Близько до межі: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Проведення починаються повільно. Довше значення параметра «<xliff:g id="setting">%1$s</xliff:g>» дозволяє повільніший початок.</string>
     <string name="gesture_trainer_advice_tap_time">Дотики повільні. Довше значення параметра «<xliff:g id="setting">%1$s</xliff:g>» дозволяє повільніші дотики.</string>
     <string name="gesture_trainer_advice_edge_width">Проведення починаються надто далеко від краю. Більше значення параметра «<xliff:g id="setting">%1$s</xliff:g>» також перетворює проведення, що починаються біля краю, на проведення від краю.</string>
     <string name="gesture_trainer_advice_corner_size">Дотики потрапляють поза кут. Більше значення параметра «<xliff:g id="setting">%1$s</xliff:g>» збільшує кути.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Перед дотиком потримайте телефон мить нерухомо й тримайте його вільно, щоб рука його не рухала.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Не торкайтеся екрана, коли торкаєтеся задньої панелі: тримайте телефон за боки.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Торкайтеся швидше, один дотик одразу за іншим.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Палець піднімається надто рано після проведення. Коротше значення параметра «<xliff:g id="setting">%1$s</xliff:g>» дозволяє коротше утримання.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Дотики до задньої панелі слабкі. Вище значення параметра «<xliff:g id="setting">%1$s</xliff:g>» розпізнає слабші дотики, але може сприймати поштовхи як дотики.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Пальці повернулися на <xliff:g id="degrees">%1$.0f</xliff:g>°, а від <xliff:g id="limit">%2$.0f</xliff:g>° рух вважається поворотом.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Рухайте пальці по прямій один до одного або один від одного, а не по дузі один навколо одного.</string>

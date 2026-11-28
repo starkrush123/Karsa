@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">Heldur Karsa gangandi í símum þar sem rafhlöðusparnaður stöðvar forrit í bakgrunni.</string>
     <string name="wallpaper_image_set">Mynd veggfóðurs valin</string>
     <string name="wallpaper_image_failed">Ekki er hægt að nota þessa mynd</string>
-    <string name="title_pref_swipe_hold_time">Haldtími eftir strok</string>
     <string name="shortcut_touch_click_action">Virkja með því að ýta</string>
     <string name="title_pref_shortcut_up_and_hold">Strjúka upp og halda inni</string>
     <string name="title_pref_shortcut_down_and_hold">Strjúka niður og halda inni</string>
@@ -2121,7 +2120,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Ýttu þrisvar á neðra hægra horn</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Ýttu tvisvar og haltu inni á neðra hægra horn</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Ýttu þrisvar og haltu inni á neðra hægra horn</string>
-    <string name="title_pref_swipe_start_time">Upphafstími bendingar</string>
     <string name="title_pref_swipe_distance">Straukvegalengd</string>
     <string name="value_swipe_distance_very_short">Mjög stutt (0,5 cm)</string>
     <string name="value_swipe_distance_short_default">Stutt (0,7 cm, sjálfgefið)</string>

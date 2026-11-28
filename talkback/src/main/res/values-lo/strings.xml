@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">ເຮັດໃຫ້ Karsa ເຮັດວຽກຕໍ່ໄປໃນໂທລະສັບທີ່ຕົວປະຢັດແບັດເຕີຣີຢຸດແອັບໃນພື້ນຫຼັງ.</string>
     <string name="wallpaper_image_set">ຕັ້ງຮູບພາບພື້ນຫຼັງແລ້ວ</string>
     <string name="wallpaper_image_failed">ບໍ່ສາມາດໃຊ້ຮູບນີ້ໄດ້</string>
-    <string name="title_pref_swipe_hold_time">ເວລາຄ້າງໄວ້ຫຼັງຈາກການປັດ</string>
     <string name="shortcut_touch_click_action">ເປີດໃຊ້ດ້ວຍການແຕະ</string>
     <string name="title_pref_shortcut_up_and_hold">ປັດ​ຂຶ້ນ ແລະ ຄ້າງໄວ້</string>
     <string name="title_pref_shortcut_down_and_hold">ປັດ​ລົງ ແລະ ຄ້າງໄວ້</string>
@@ -2120,7 +2119,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">ແຕະສາມເທື່ອມຸມລຸ່ມຂວາ</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">ແຕະສອງເທື່ອຄ້າງໄວ້ມຸມລຸ່ມຂວາ</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">ແຕະສາມເທື່ອຄ້າງໄວ້ມຸມລຸ່ມຂວາ</string>
-    <string name="title_pref_swipe_start_time">ເວລາເລີ່ມທ່າທາງ</string>
     <string name="title_pref_swipe_distance">ໄລຍະການປັດ</string>
     <string name="value_swipe_distance_very_short">ສັ້ນຫຼາຍ (0.5 ຊມ)</string>
     <string name="value_swipe_distance_short_default">ສັ້ນ (0.7 ຊມ, ຄ່າເລີ່ມຕົ້ນ)</string>

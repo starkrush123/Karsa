@@ -2400,7 +2400,6 @@
     <string name="karsa_wallpaper_description">在省电功能会停止后台应用的手机上保持 Karsa 运行。</string>
     <string name="wallpaper_image_set">已设置壁纸图片</string>
     <string name="wallpaper_image_failed">无法使用此图片</string>
-    <string name="title_pref_swipe_hold_time">滑动后长按时间</string>
     <string name="shortcut_touch_click_action">点击激活</string>
     <string name="title_pref_shortcut_up_and_hold">上滑并长按</string>
     <string name="title_pref_shortcut_down_and_hold">下滑并长按</string>
@@ -2692,7 +2691,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">三击右下角</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">双击并长按右下角</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">三击并长按右下角</string>
-    <string name="title_pref_swipe_start_time">手势开始时间</string>
     <string name="title_pref_swipe_distance">滑动距离</string>
     <string name="value_swipe_distance_very_short">很短（0.5 厘米）</string>
     <string name="value_swipe_distance_short_default">短（0.7 厘米，默认）</string>

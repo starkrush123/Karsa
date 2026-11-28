@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">ວາງນິ້ວເຂົ້າໄປໃນມຸມພໍດີ, ໃຫ້ແຕະທັງສອງຂອບ.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">ຍົກຂຶ້ນໃຫ້ໄວຂຶ້ນຫຼັງຈາກແຕະມຸມ.</string>
     <string name="gesture_trainer_close_to_limit">ໃກ້ຂີດຈຳກັດ: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">ການປັດເລີ່ມຊ້າ. <xliff:g id="setting">%1$s</xliff:g> ທີ່ຍາວຂຶ້ນຈະອະນຸຍາດໃຫ້ເລີ່ມຊ້າລົງໄດ້.</string>
     <string name="gesture_trainer_advice_tap_time">ການແຕະຊ້າ. <xliff:g id="setting">%1$s</xliff:g> ທີ່ຍາວຂຶ້ນຈະອະນຸຍາດໃຫ້ແຕະຊ້າລົງໄດ້.</string>
     <string name="gesture_trainer_advice_edge_width">ການປັດເລີ່ມໄກຈາກຂອບເກີນໄປ. <xliff:g id="setting">%1$s</xliff:g> ທີ່ໃຫຍ່ຂຶ້ນຍັງເຮັດໃຫ້ການປັດທີ່ເລີ່ມໃກ້ຂອບກາຍເປັນການປັດຈາກຂອບ.</string>
     <string name="gesture_trainer_advice_corner_size">ການແຕະຕົກນອກມຸມ. <xliff:g id="setting">%1$s</xliff:g> ທີ່ໃຫຍ່ຂຶ້ນຈະເຮັດໃຫ້ມຸມໃຫຍ່ຂຶ້ນ.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">ຖືໂທລະສັບໃຫ້ນິ່ງຈັກໜ້ອຍກ່ອນແຕະ, ແລະ ຖືຫຼວມໆເພື່ອບໍ່ໃຫ້ມືຂອງທ່ານເຮັດໃຫ້ມັນເຄື່ອນ.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">ຢ່າໃຫ້ນິ້ວແຕະໜ້າຈໍໃນຂະນະທີ່ແຕະດ້ານຫຼັງ: ຖືໂທລະສັບຢູ່ດ້ານຂ້າງ.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">ແຕະໃຫ້ໄວຂຶ້ນ, ແຕະຕໍ່ກັນທັນທີ.</string>
-    <string name="gesture_trainer_advice_swipe_hold">ນິ້ວຍົກຂຶ້ນໄວເກີນໄປຫຼັງຈາກປັດ. <xliff:g id="setting">%1$s</xliff:g> ທີ່ສັ້ນລົງຈະອະນຸຍາດໃຫ້ຄ້າງໄວ້ສັ້ນລົງໄດ້.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">ການແຕະດ້ານຫຼັງເບົາ. <xliff:g id="setting">%1$s</xliff:g> ທີ່ສູງຂຶ້ນຈະກວດຈັບການແຕະທີ່ເບົາກວ່າ, ແລະ ອາດກວດຈັບການກະທົບເປັນການແຕະ.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">ນິ້ວໝຸນ <xliff:g id="degrees">%1$.0f</xliff:g> ອົງສາ, ແລະ ຕັ້ງແຕ່ <xliff:g id="limit">%2$.0f</xliff:g> ອົງສາຂຶ້ນໄປ ການເຄື່ອນໄຫວຈະເປັນການໝຸນ.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">ເຄື່ອນນິ້ວເປັນເສັ້ນຊື່ເຂົ້າຫາ ຫຼື ອອກຈາກກັນ, ບໍ່ແມ່ນເປັນເສັ້ນໂຄ້ງອ້ອມກັນ.</string>

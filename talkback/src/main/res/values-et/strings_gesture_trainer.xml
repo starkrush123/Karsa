@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Asetage sõrm täpselt nurka, nii et see puudutab mõlemat serva.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Tõstke sõrm pärast nurga puudutamist kiiremini.</string>
     <string name="gesture_trainer_close_to_limit">Piiri lähedal: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Pühkimised algavad aeglaselt. Seade <xliff:g id="setting">%1$s</xliff:g> pikem väärtus lubab aeglasemat algust.</string>
     <string name="gesture_trainer_advice_tap_time">Puudutused on aeglased. Seade <xliff:g id="setting">%1$s</xliff:g> pikem väärtus lubab aeglasemaid puudutusi.</string>
     <string name="gesture_trainer_advice_edge_width">Pühkimised algavad servast liiga kaugel. Seade <xliff:g id="setting">%1$s</xliff:g> suurem väärtus muudab ka serva lähedalt algavad pühkimised servapühkimisteks.</string>
     <string name="gesture_trainer_advice_corner_size">Puudutused jäävad nurgast välja. Seade <xliff:g id="setting">%1$s</xliff:g> suurem väärtus muudab nurgad suuremaks.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Hoidke telefoni enne koputamist hetk paigal ja hoidke seda lõdvalt, et käsi seda ei liigutaks.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Hoidke sõrmed tagakülje koputamise ajal ekraanist eemal: hoidke telefoni külgedest.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Koputage kiiremini, üks puudutus kohe teise järel.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Sõrm tõstetakse pärast pühkimist liiga vara. Seade <xliff:g id="setting">%1$s</xliff:g> lühem väärtus lubab lühemat hoidmist.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Tagakülje puudutused on kerged. Seade <xliff:g id="setting">%1$s</xliff:g> suurem väärtus tuvastab kergemaid puudutusi ja võib tuvastada põrutusi puudutustena.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Sõrmed pöörasid <xliff:g id="degrees">%1$.0f</xliff:g> kraadi ja alates <xliff:g id="limit">%2$.0f</xliff:g> kraadist on liigutus pööramine.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Liigutage sõrmi sirgjooneliselt üksteise poole või üksteisest eemale, mitte kaarena üksteise ümber.</string>

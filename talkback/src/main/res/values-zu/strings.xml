@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">Igcina i-Karsa isebenza kumafoni lapho izilondolozi zebhethri zimisa ama-app angemuva.</string>
     <string name="wallpaper_image_set">Isithombe sangemuva sisethiwe</string>
     <string name="wallpaper_image_failed">Ayikwazi ukusebenzisa lesi sithombe</string>
-    <string name="title_pref_swipe_hold_time">Isikhathi sokubamba ngemuva kokuswayipha</string>
     <string name="shortcut_touch_click_action">Yenza kusebenze ngokuthepha</string>
     <string name="title_pref_shortcut_up_and_hold">Swayiphela phezulu futhi ubambe</string>
     <string name="title_pref_shortcut_down_and_hold">Swayiphela phansi futhi ubambe</string>
@@ -2121,7 +2120,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Thepha kathathu ikhona eliphansi kwesokudla</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Thepha kabili futhi ubambe ikhona eliphansi kwesokudla</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Thepha kathathu futhi ubambe ikhona eliphansi kwesokudla</string>
-    <string name="title_pref_swipe_start_time">Isikhathi sokuqala kokunyakaza</string>
     <string name="title_pref_swipe_distance">Ibanga lokuswayipha</string>
     <string name="value_swipe_distance_very_short">Elifushane kakhulu (0.5 cm)</string>
     <string name="value_swipe_distance_short_default">Elifushane (0.7 cm, okuzenzakalelayo)</string>

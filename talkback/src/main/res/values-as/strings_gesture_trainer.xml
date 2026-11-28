@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">দুয়োটা কাষ স্পৰ্শ কৰাকৈ আঙুলিটো ঠিক চুকত ৰাখক।</string>
     <string name="gesture_trainer_tip_corner_tap_slow">চুক স্পৰ্শ কৰাৰ পাছত দ্ৰুতভাৱে উঠাওক।</string>
     <string name="gesture_trainer_close_to_limit">সীমাৰ ওচৰত: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">ছোৱাইপবোৰ লাহে আৰম্ভ হয়। দীঘল <xliff:g id="setting">%1$s</xliff:g>এ লাহে আৰম্ভ কৰাৰ অনুমতি দিয়ে।</string>
     <string name="gesture_trainer_advice_tap_time">টিপাবোৰ লাহে। দীঘল <xliff:g id="setting">%1$s</xliff:g>এ লাহে টিপাৰ অনুমতি দিয়ে।</string>
     <string name="gesture_trainer_advice_edge_width">ছোৱাইপবোৰ কাষৰ পৰা বহুত দূৰত আৰম্ভ হয়। ডাঙৰ <xliff:g id="setting">%1$s</xliff:g>এ কাষৰ ওচৰত আৰম্ভ হোৱা ছোৱাইপকো কাষৰ ছোৱাইপলৈ সলনি কৰে।</string>
     <string name="gesture_trainer_advice_corner_size">টিপাবোৰ চুকৰ বাহিৰত পৰে। ডাঙৰ <xliff:g id="setting">%1$s</xliff:g>এ চুকবোৰ ডাঙৰ কৰে।</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">টিপাৰ আগতে ফোনটো এক মুহূৰ্ত স্থিৰকৈ ধৰক, আৰু আপোনাৰ হাতে নলৰোৱাকৈ ঢিলাকৈ ধৰক।</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">পিছফালে টিপোঁতে আঙুলিবোৰ স্ক্ৰীনৰ পৰা আঁতৰাই ৰাখক: ফোনটো ইয়াৰ দুয়োকাষে ধৰক।</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">দ্ৰুতভাৱে টিপক, এটা টিপাৰ পাছত লগে লগে আনটো।</string>
-    <string name="gesture_trainer_advice_swipe_hold">ছোৱাইপৰ পাছত আঙুলিটো বহুত সোনকালে উঠে। চুটি <xliff:g id="setting">%1$s</xliff:g>এ চুটি ধৰি ৰখাৰ অনুমতি দিয়ে।</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">পিছফালৰ টিপাবোৰ পাতল। উচ্চ <xliff:g id="setting">%1$s</xliff:g>এ পাতল টিপা চিনাক্ত কৰে, আৰু খুন্দাকো টিপা হিচাপে চিনাক্ত কৰিব পাৰে।</string>
     <string name="gesture_trainer_finding_turned_in_pinch">আঙুলিবোৰ <xliff:g id="degrees">%1$.0f</xliff:g> ডিগ্ৰী ঘূৰিল, আৰু <xliff:g id="limit">%2$.0f</xliff:g> ডিগ্ৰীৰ পৰা গতিটো ঘূৰোৱা হিচাপে গণ্য হয়।</string>
     <string name="gesture_trainer_tip_turned_in_pinch">আঙুলিবোৰ ইটোৱে সিটোৰ চাৰিওফালে বেঁকাকৈ নহয়, পোন ৰেখাত ইটোৱে সিটোৰ ফালে বা আঁতৰলৈ চলাওক।</string>

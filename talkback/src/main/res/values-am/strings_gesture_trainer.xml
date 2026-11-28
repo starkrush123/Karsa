@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">ጣቱን ሁለቱንም ጠርዞች እየነካ በትክክል ጥጉ ውስጥ ያስቀምጡ።</string>
     <string name="gesture_trainer_tip_corner_tap_slow">ጥጉን ከነኩ በኋላ በፍጥነት ያንሱ።</string>
     <string name="gesture_trainer_close_to_limit">ለገደቡ ቅርብ፦ <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">ማንሸራተቶች በዝግታ ይጀምራሉ። ረዘም ያለ የ<xliff:g id="setting">%1$s</xliff:g> ዋጋ ቀርፋፋ ጅምርን ይፈቅዳል።</string>
     <string name="gesture_trainer_advice_tap_time">መታ ማድረጎች ቀርፋፋ ናቸው። ረዘም ያለ የ<xliff:g id="setting">%1$s</xliff:g> ዋጋ ቀርፋፋ መታ ማድረጎችን ይፈቅዳል።</string>
     <string name="gesture_trainer_advice_edge_width">ማንሸራተቶች ከጠርዙ በጣም ርቀው ይጀምራሉ። ትልቅ የ<xliff:g id="setting">%1$s</xliff:g> ዋጋ ከጠርዝ አቅራቢያ የሚጀምሩ ማንሸራተቶችንም ወደ የጠርዝ ማንሸራተቶች ይቀይራል።</string>
     <string name="gesture_trainer_advice_corner_size">መታ ማድረጎች ከጥጉ ውጭ ያርፋሉ። ትልቅ የ<xliff:g id="setting">%1$s</xliff:g> ዋጋ ጥጎቹን ያሰፋል።</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">መታ ከማድረግዎ በፊት ስልኩን ለአፍታ ሳይንቀሳቀስ ይያዙ፣ እና እጅዎ እንዳያንቀሳቅሰው ላላ አድርገው ይያዙት።</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">ጀርባውን መታ በሚያደርጉበት ጊዜ ጣቶችዎን ከማያ ገጹ ያርቁ፦ ስልኩን ከጎኖቹ ይያዙ።</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">በፍጥነት መታ ያድርጉ፣ አንዱን መታ ማድረግ ከሌላው በኋላ ወዲያውኑ።</string>
-    <string name="gesture_trainer_advice_swipe_hold">ጣቱ ከማንሸራተቱ በኋላ በጣም ቀድሞ ይነሳል። አጠር ያለ የ<xliff:g id="setting">%1$s</xliff:g> ዋጋ አጠር ያለ መያዝን ይፈቅዳል።</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">የጀርባ መታ ማድረጎች ቀላል ናቸው። ከፍ ያለ የ<xliff:g id="setting">%1$s</xliff:g> ዋጋ ቀለል ያሉ መታ ማድረጎችን ያገኛል፣ እና ግጭቶችን እንደ መታ ማድረግ ሊያገኝ ይችላል።</string>
     <string name="gesture_trainer_finding_turned_in_pinch">ጣቶቹ <xliff:g id="degrees">%1$.0f</xliff:g> ዲግሪ ዞረዋል፣ እና ከ<xliff:g id="limit">%2$.0f</xliff:g> ዲግሪ ጀምሮ እንቅስቃሴው ማሽከርከር ነው።</string>
     <string name="gesture_trainer_tip_turned_in_pinch">ጣቶቹን በቀጥታ መስመር ያቀራርቡ ወይም ያራርቁ፣ እርስ በርስ ዙሪያ በቅስት አይደለም።</string>

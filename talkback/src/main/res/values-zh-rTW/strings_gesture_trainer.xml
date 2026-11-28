@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">將手指放到角落正中，同時碰到兩側邊緣。</string>
     <string name="gesture_trainer_tip_corner_tap_slow">碰到角落後更快抬起。</string>
     <string name="gesture_trainer_close_to_limit">接近限制值：<xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">滑動開始得慢。將「<xliff:g id="setting">%1$s</xliff:g>」設長一點可以允許較慢的開始。</string>
     <string name="gesture_trainer_advice_tap_time">輕觸較慢。將「<xliff:g id="setting">%1$s</xliff:g>」設長一點可以允許較慢的輕觸。</string>
     <string name="gesture_trainer_advice_edge_width">滑動開始的位置離邊緣太遠。將「<xliff:g id="setting">%1$s</xliff:g>」設大一點，也會讓從邊緣附近開始的滑動變成邊緣滑動。</string>
     <string name="gesture_trainer_advice_corner_size">輕觸落在角落之外。將「<xliff:g id="setting">%1$s</xliff:g>」設大一點可以放大角落。</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">輕觸前先讓手機靜止片刻，並輕輕握住，避免手讓手機移動。</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">輕觸背面時手指不要碰到螢幕：握住手機兩側。</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">輕觸快一點，一下緊接著一下。</string>
-    <string name="gesture_trainer_advice_swipe_hold">滑動後手指太早放開。將「<xliff:g id="setting">%1$s</xliff:g>」設短一點可以允許較短的按住時間。</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">背面輕觸較輕。將「<xliff:g id="setting">%1$s</xliff:g>」設高一點可以偵測較輕的輕觸，但可能會將碰撞偵測為輕觸。</string>
     <string name="gesture_trainer_finding_turned_in_pinch">手指旋轉了 <xliff:g id="degrees">%1$.0f</xliff:g> 度，達到 <xliff:g id="limit">%2$.0f</xliff:g> 度時動作就會被視為旋轉。</string>
     <string name="gesture_trainer_tip_turned_in_pinch">讓手指以直線互相靠近或分開，不要繞著彼此畫弧線。</string>

@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Novietojiet pirkstu tieši stūrī, lai tas pieskaras abām malām.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Pēc pieskāriena stūrim paceliet pirkstu ātrāk.</string>
     <string name="gesture_trainer_close_to_limit">Tuvu robežai: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Vilkšana sākas lēni. Garāka iestatījuma <xliff:g id="setting">%1$s</xliff:g> vērtība ļauj lēnāku sākumu.</string>
     <string name="gesture_trainer_advice_tap_time">Pieskārieni ir lēni. Garāka iestatījuma <xliff:g id="setting">%1$s</xliff:g> vērtība ļauj lēnākus pieskārienus.</string>
     <string name="gesture_trainer_advice_edge_width">Vilkšana sākas pārāk tālu no malas. Lielāka iestatījuma <xliff:g id="setting">%1$s</xliff:g> vērtība arī pārvērš vilkšanu, kas sākas malas tuvumā, par vilkšanu no malas.</string>
     <string name="gesture_trainer_advice_corner_size">Pieskārieni trāpa ārpus stūra. Lielāka iestatījuma <xliff:g id="setting">%1$s</xliff:g> vērtība padara stūrus lielākus.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Pirms pieskāriena brīdi turiet tālruni nekustīgi un turiet to brīvi, lai roka to nekustinātu.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Pieskaroties aizmugurei, neturiet pirkstus uz ekrāna: turiet tālruni aiz sāniem.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Pieskarieties ātrāk, vienu pieskārienu tūlīt pēc otra.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Pirksts pēc vilkšanas tiek pacelts par agru. Īsāka iestatījuma <xliff:g id="setting">%1$s</xliff:g> vērtība ļauj īsāku turēšanu.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Pieskārieni aizmugurei ir viegli. Augstāka iestatījuma <xliff:g id="setting">%1$s</xliff:g> vērtība nosaka vieglākus pieskārienus un var uztvert triecienus kā pieskārienus.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Pirksti pagriezās par <xliff:g id="degrees">%1$.0f</xliff:g>°, un no <xliff:g id="limit">%2$.0f</xliff:g>° kustība ir pagriešana.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Virziet pirkstus taisnā līnijā vienu pret otru vai vienu no otra, nevis pa loku vienu ap otru.</string>

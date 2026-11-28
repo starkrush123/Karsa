@@ -1841,7 +1841,6 @@
     <string name="karsa_wallpaper_description">ทำให้ Karsa ทำงานต่อไปในโทรศัพท์ที่โหมดประหยัดแบตเตอรี่หยุดแอปที่ทำงานอยู่เบื้องหลัง</string>
     <string name="wallpaper_image_set">ตั้งค่ารูปภาพวอลเปเปอร์แล้ว</string>
     <string name="wallpaper_image_failed">ใช้รูปภาพนี้ไม่ได้</string>
-    <string name="title_pref_swipe_hold_time">เวลาค้างไว้หลังจากการปัด</string>
     <string name="shortcut_touch_click_action">เปิดใช้งานด้วยการแตะ</string>
     <string name="title_pref_shortcut_up_and_hold">ปัดขึ้น แล้วค้างไว้</string>
     <string name="title_pref_shortcut_down_and_hold">ปัดลง แล้วค้างไว้</string>
@@ -2121,7 +2120,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">แตะสามครั้งที่มุมขวาล่าง</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">แตะสองครั้งค้างไว้ที่มุมขวาล่าง</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">แตะสามครั้งค้างไว้ที่มุมขวาล่าง</string>
-    <string name="title_pref_swipe_start_time">เวลาเริ่มท่าทางสัมผัส</string>
     <string name="title_pref_swipe_distance">ระยะการปัด</string>
     <string name="value_swipe_distance_very_short">สั้นมาก (0.5 ซม.)</string>
     <string name="value_swipe_distance_short_default">สั้น (0.7 ซม., ค่าเริ่มต้น)</string>

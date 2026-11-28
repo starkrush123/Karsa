@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Barmoqni aynan burchakka, ikkala chetga tegadigan qilib qoʻying.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Burchakka tekkandan keyin tezroq koʻtaring.</string>
     <string name="gesture_trainer_close_to_limit">Chegaraga yaqin: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Surishlar sekin boshlanadi. <xliff:g id="setting">%1$s</xliff:g> uzunroq boʻlsa, sekinroq boshlashga ruxsat beriladi.</string>
     <string name="gesture_trainer_advice_tap_time">Teginishlar sekin. <xliff:g id="setting">%1$s</xliff:g> uzunroq boʻlsa, sekinroq teginishlarga ruxsat beriladi.</string>
     <string name="gesture_trainer_advice_edge_width">Surishlar chetdan juda uzoqda boshlanadi. <xliff:g id="setting">%1$s</xliff:g> kattaroq boʻlsa, chet yaqinida boshlanadigan surishlar ham chetdan surishga aylanadi.</string>
     <string name="gesture_trainer_advice_corner_size">Teginishlar burchakdan tashqariga tushadi. <xliff:g id="setting">%1$s</xliff:g> kattaroq boʻlsa, burchaklar kattalashadi.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Teginishdan oldin telefonni bir lahza qimirlatmay ushlang va qoʻlingiz uni siljitmasligi uchun erkin ushlang.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Orqa tomonga teginayotganda barmoqlaringizni ekrandan uzoq tuting: telefonni yon tomonlaridan ushlang.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Tezroq, bir teginishdan keyin darhol boshqasini bajaring.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Surishdan keyin barmoq juda erta koʻtariladi. <xliff:g id="setting">%1$s</xliff:g> qisqaroq boʻlsa, qisqaroq ushlab turishga ruxsat beriladi.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Orqa tomonga teginishlar yengil. <xliff:g id="setting">%1$s</xliff:g> yuqoriroq boʻlsa, yengilroq teginishlar aniqlanadi, lekin turtkilar ham teginish sifatida aniqlanishi mumkin.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Barmoqlar <xliff:g id="degrees">%1$.0f</xliff:g> daraja burildi, <xliff:g id="limit">%2$.0f</xliff:g> darajadan boshlab harakat aylantirish hisoblanadi.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Barmoqlarni bir-biri atrofida yoy boʻylab emas, bir-biriga qarab yoki bir-biridan toʻgʻri chiziq boʻylab harakatlantiring.</string>

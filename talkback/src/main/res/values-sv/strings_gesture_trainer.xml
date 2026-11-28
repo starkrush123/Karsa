@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Placera fingret precis i hörnet, så att det rör vid båda kanterna.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Lyft snabbare efter att du rört vid hörnet.</string>
     <string name="gesture_trainer_close_to_limit">Nära gränsen: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Svepen börjar långsamt. En längre <xliff:g id="setting">%1$s</xliff:g> tillåter en långsammare start.</string>
     <string name="gesture_trainer_advice_tap_time">Trycken är långsamma. En längre <xliff:g id="setting">%1$s</xliff:g> tillåter långsammare tryck.</string>
     <string name="gesture_trainer_advice_edge_width">Svepen börjar för långt från kanten. En större <xliff:g id="setting">%1$s</xliff:g> gör också att svep som börjar nära en kant blir kantsvep.</string>
     <string name="gesture_trainer_advice_corner_size">Trycken landar utanför hörnet. En större <xliff:g id="setting">%1$s</xliff:g> gör hörnen större.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Håll telefonen stilla en stund innan du trycker, och håll den löst så att handen inte rör den.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Håll fingrarna borta från skärmen medan du trycker på baksidan: håll telefonen i sidorna.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Tryck snabbare, det ena trycket direkt efter det andra.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Fingret lyfts för tidigt efter svepet. En kortare <xliff:g id="setting">%1$s</xliff:g> tillåter en kortare hållning.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Trycken på baksidan är lätta. En högre <xliff:g id="setting">%1$s</xliff:g> upptäcker lättare tryck, och kan uppfatta stötar som tryck.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Fingrarna vreds <xliff:g id="degrees">%1$.0f</xliff:g> grader, och från <xliff:g id="limit">%2$.0f</xliff:g> grader är rörelsen en vridning.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">För fingrarna i en rak linje mot eller från varandra, inte i en båge runt varandra.</string>

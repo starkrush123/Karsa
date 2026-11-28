@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Tegye az ujját pontosan a sarokba, mindkét szélt érintve.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">A sarok megérintése után gyorsabban emelje fel az ujját.</string>
     <string name="gesture_trainer_close_to_limit">Közel a határértékhez: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">A csúsztatások lassan indulnak. A(z) <xliff:g id="setting">%1$s</xliff:g> hosszabb értéke lassabb indulást tesz lehetővé.</string>
     <string name="gesture_trainer_advice_tap_time">A koppintások lassúak. A(z) <xliff:g id="setting">%1$s</xliff:g> hosszabb értéke lassabb koppintásokat tesz lehetővé.</string>
     <string name="gesture_trainer_advice_edge_width">A csúsztatások túl messze indulnak a széltől. A(z) <xliff:g id="setting">%1$s</xliff:g> nagyobb értéke a szél közelében induló csúsztatásokat is szélcsúsztatássá teszi.</string>
     <string name="gesture_trainer_advice_corner_size">A koppintások a sarkon kívül érnek le. A(z) <xliff:g id="setting">%1$s</xliff:g> nagyobb értéke megnöveli a sarkokat.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Koppintás előtt tartsa a telefont egy pillanatig mozdulatlanul, és lazán fogja, hogy a keze ne mozdítsa meg.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Amíg a hátlapra koppint, tartsa az ujjait távol a képernyőtől: a telefont az oldalainál fogja.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Koppintson gyorsabban, egyik koppintást a másik után.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Az ujj túl korán emelkedik fel a csúsztatás után. A(z) <xliff:g id="setting">%1$s</xliff:g> rövidebb értéke rövidebb nyomva tartást tesz lehetővé.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">A hátlapra koppintások gyengék. A(z) <xliff:g id="setting">%1$s</xliff:g> magasabb értéke gyengébb koppintásokat is érzékel, és az ütődéseket is koppintásnak érzékelheti.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Az ujjak <xliff:g id="degrees">%1$.0f</xliff:g> fokot fordultak, és <xliff:g id="limit">%2$.0f</xliff:g> foktól a mozdulat forgatásnak számít.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Az ujjakat egyenes vonalban mozgassa egymás felé vagy egymástól távolodva, ne ívben egymás körül.</string>

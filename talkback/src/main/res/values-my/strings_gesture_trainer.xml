@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">လက်ချောင်းကို အစွန်းနှစ်ဖက်လုံး ထိအောင် ထောင့်ထဲ တိတိကျကျ ထားပါ။</string>
     <string name="gesture_trainer_tip_corner_tap_slow">ထောင့်ကို ထိပြီးနောက် ပိုမြန်မြန် ကြွပါ။</string>
     <string name="gesture_trainer_close_to_limit">ကန့်သတ်ချက်နှင့် နီးသည်- <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">ပွတ်ဆွဲမှုများ နှေးနှေး စသည်။ <xliff:g id="setting">%1$s</xliff:g> ကို ပိုရှည်စွာ သတ်မှတ်လျှင် ပိုနှေးသော အစကို ခွင့်ပြုသည်။</string>
     <string name="gesture_trainer_advice_tap_time">တို့ချက်များ နှေးသည်။ <xliff:g id="setting">%1$s</xliff:g> ကို ပိုရှည်စွာ သတ်မှတ်လျှင် ပိုနှေးသော တို့ချက်များကို ခွင့်ပြုသည်။</string>
     <string name="gesture_trainer_advice_edge_width">ပွတ်ဆွဲမှုများ အစွန်းမှ အလွန်ဝေးသည့်နေရာတွင် စသည်။ <xliff:g id="setting">%1$s</xliff:g> ကို ပိုကြီးစွာ သတ်မှတ်လျှင် အစွန်းအနီးမှ စသော ပွတ်ဆွဲမှုများကိုလည်း အစွန်းပွတ်ဆွဲမှုများ ဖြစ်စေသည်။</string>
     <string name="gesture_trainer_advice_corner_size">တို့ချက်များ ထောင့်အပြင်ဘက်တွင် ကျသည်။ <xliff:g id="setting">%1$s</xliff:g> ကို ပိုကြီးစွာ သတ်မှတ်လျှင် ထောင့်များ ပိုကြီးလာသည်။</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">မတို့မီ ဖုန်းကို ခဏ ငြိမ်ငြိမ် ကိုင်ထားပြီး သင့်လက်က မရွှေ့မိစေရန် ချောင်ချောင် ကိုင်ပါ။</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">နောက်ကျောကို တို့နေစဉ် လက်ချောင်းများကို မျက်နှာပြင်မှ ခွာထားပါ- ဖုန်းကို ဘေးနှစ်ဖက်မှ ကိုင်ပါ။</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">ပိုမြန်မြန် တို့ပါ၊ တို့ချက်တစ်ခုပြီး ချက်ချင်း နောက်တစ်ခု။</string>
-    <string name="gesture_trainer_advice_swipe_hold">ပွတ်ဆွဲပြီးနောက် လက်ချောင်း စောစွာ ကြွသည်။ <xliff:g id="setting">%1$s</xliff:g> ကို ပိုတိုစွာ သတ်မှတ်လျှင် ပိုတိုသော ဖိထားမှုကို ခွင့်ပြုသည်။</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">နောက်ကျောတို့ချက်များ ပေါ့သည်။ <xliff:g id="setting">%1$s</xliff:g> ကို ပိုမြင့်စွာ သတ်မှတ်လျှင် ပိုပေါ့သော တို့ချက်များကို သိရှိပြီး ဝင်တိုက်မှုများကိုလည်း တို့ချက်အဖြစ် သိရှိနိုင်သည်။</string>
     <string name="gesture_trainer_finding_turned_in_pinch">လက်ချောင်းများသည် <xliff:g id="degrees">%1$.0f</xliff:g> ဒီဂရီ လှည့်ခဲ့ပြီး <xliff:g id="limit">%2$.0f</xliff:g> ဒီဂရီမှစ၍ လှုပ်ရှားမှုသည် လှည့်ခြင်း ဖြစ်သည်။</string>
     <string name="gesture_trainer_tip_turned_in_pinch">လက်ချောင်းများကို အချင်းချင်း ပတ်လည် အကွေးပုံစံ မဟုတ်ဘဲ မျဉ်းဖြောင့်အတိုင်း ကပ်အောင် သို့မဟုတ် ခွာအောင် ရွှေ့ပါ။</string>

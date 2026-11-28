@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Ставите прст тачно у угао, тако да додирује обе ивице.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Брже подигните прст после додира угла.</string>
     <string name="gesture_trainer_close_to_limit">Близу ограничења: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Превлачења почињу споро. Већа вредност за „<xliff:g id="setting">%1$s</xliff:g>“ дозвољава спорији почетак.</string>
     <string name="gesture_trainer_advice_tap_time">Додири су спори. Већа вредност за „<xliff:g id="setting">%1$s</xliff:g>“ дозвољава спорије додире.</string>
     <string name="gesture_trainer_advice_edge_width">Превлачења почињу предалеко од ивице. Већа вредност за „<xliff:g id="setting">%1$s</xliff:g>“ такође претвара превлачења која почињу близу ивице у превлачења од ивице.</string>
     <string name="gesture_trainer_advice_corner_size">Додири падају ван угла. Већа вредност за „<xliff:g id="setting">%1$s</xliff:g>“ повећава углове.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Држите телефон мирно тренутак пре додира и држите га лабаво да га шака не помера.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Не држите прсте на екрану док додирујете полеђину: држите телефон за ивице.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Додирујте брже, један додир одмах после другог.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Прст се подиже прерано после превлачења. Мања вредност за „<xliff:g id="setting">%1$s</xliff:g>“ дозвољава краће задржавање.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Додири на полеђини су слаби. Већа вредност за „<xliff:g id="setting">%1$s</xliff:g>“ открива слабије додире, а може да открије и ударце као додире.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Прсти су се окренули за <xliff:g id="degrees">%1$.0f</xliff:g> степени, а од <xliff:g id="limit">%2$.0f</xliff:g> степени покрет је ротирање.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Померајте прсте у правој линији ка или од један другог, не у луку један око другог.</string>

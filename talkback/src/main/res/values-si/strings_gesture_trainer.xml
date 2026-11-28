@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">දාර දෙකම ස්පර්ශ වන සේ ඇඟිල්ල හරියටම කොනට තබන්න.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">කොන ස්පර්ශ කළ පසු වේගයෙන් ඔසවන්න.</string>
     <string name="gesture_trainer_close_to_limit">සීමාවට ආසන්නයි: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">ස්වයිප් සෙමින් ආරම්භ වේ. දිගු <xliff:g id="setting">%1$s</xliff:g> සෙමින් ආරම්භ කිරීමට ඉඩ දෙයි.</string>
     <string name="gesture_trainer_advice_tap_time">තට්ටු සෙමින් සිදු වේ. දිගු <xliff:g id="setting">%1$s</xliff:g> සෙමින් තට්ටු කිරීමට ඉඩ දෙයි.</string>
     <string name="gesture_trainer_advice_edge_width">ස්වයිප් දාරයේ සිට ඕනෑවට වඩා ඈතින් ආරම්භ වේ. විශාල <xliff:g id="setting">%1$s</xliff:g> දාරයක් අසලින් ආරම්භ වන ස්වයිප් ද දාර ස්වයිප් බවට පත් කරයි.</string>
     <string name="gesture_trainer_advice_corner_size">තට්ටු කොනෙන් පිටත පතිත වේ. විශාල <xliff:g id="setting">%1$s</xliff:g> කොන් විශාල කරයි.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">තට්ටු කිරීමට පෙර මොහොතක් දුරකථනය නිශ්චලව තබා, ඔබේ අතින් එය චලනය නොවන සේ ලිහිල්ව අල්ලා ගන්න.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">පිටුපස තට්ටු කරන අතරතුර ඇඟිලි තිරයෙන් ඈත් කර තබන්න: දුරකථනය එහි පැති වලින් අල්ලා ගන්න.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">එක් තට්ටුවකට පසු තවත් තට්ටුවක් වහාම, වේගයෙන් තට්ටු කරන්න.</string>
-    <string name="gesture_trainer_advice_swipe_hold">ස්වයිප් එකෙන් පසු ඇඟිල්ල ඉතා ඉක්මනින් ඔසවයි. කෙටි <xliff:g id="setting">%1$s</xliff:g> කෙටි අල්ලා සිටීමකට ඉඩ දෙයි.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">පිටුපස තට්ටු සැහැල්ලුයි. ඉහළ <xliff:g id="setting">%1$s</xliff:g> සැහැල්ලු තට්ටු අනාවරණය කරයි, ගැටීම් ද තට්ටු ලෙස අනාවරණය කළ හැක.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">ඇඟිලි අංශක <xliff:g id="degrees">%1$.0f</xliff:g> ක් කරකැවිණි, අංශක <xliff:g id="limit">%2$.0f</xliff:g> සිට චලනය කරකැවීමකි.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">ඇඟිලි එකිනෙක වටා චාපයකින් නොව, සරල රේඛාවක එකිනෙක දෙසට හෝ එකිනෙකින් ඈතට චලනය කරන්න.</string>

@@ -761,8 +761,7 @@ class TrainerLimits(
         longPressMs = ViewConfiguration.getLongPressTimeout().toLong(),
         multiTapGapMs = GestureConfiguration.getMultiTapTimeoutMs().toLong(),
         multiFingerTapGapMs = GestureConfiguration.getMultiFingerTapTimeoutMs().toLong(),
-        swipeStartMs =
-          GestureConfiguration.scaleSwipeStartThresholdMs(SWIPE_START_MS_PER_CM).toLong(),
+        swipeStartMs = SWIPE_START_MS_PER_CM.toLong(),
         swipeContinueMs = continueMs.toLong(),
         edgeZonePx = pxPerCm * maxOf(edgeZoneMm, 1) / 10f,
         edgeFirstStagePx = pxPerCm * firstClickMm / 10f,
@@ -772,7 +771,7 @@ class TrainerLimits(
         cornerTapMs = if (cornerTapMs > 0) cornerTapMs.toLong() else ViewConfiguration.getTapTimeout().toLong(),
         screenWidth = screenWidth,
         screenHeight = screenHeight,
-        swipeHoldMs = GestureConfiguration.getSwipeHoldTimeMs().toLong(),
+        swipeHoldMs = GestureConfiguration.SWIPE_HOLD_TIME_MS.toLong(),
         twoStrokeMs = TrainerExercises.twoStrokeSwipeTimeMs(context).toLong(),
         rotation = rotation,
       )

@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">බැටරි සුරැකුම පසුබිම් යෙදුම් නවත්වන දුරකථනවල Karsa ධාවනය කරමින් තබයි.</string>
     <string name="wallpaper_image_set">බිතුපත් රූපය සකසන ලදී</string>
     <string name="wallpaper_image_failed">මෙම රූපය භාවිත කළ නොහැක</string>
-    <string name="title_pref_swipe_hold_time">ස්වයිප් කිරීමෙන් පසු අල්ලාගෙන සිටින කාලය</string>
     <string name="shortcut_touch_click_action">තට්ටු කිරීමකින් ක්‍රියාත්මක කරන්න</string>
     <string name="title_pref_shortcut_up_and_hold">ඉහළට ස්වයිප් කර අල්ලාගෙන සිටින්න</string>
     <string name="title_pref_shortcut_down_and_hold">පහළට ස්වයිප් කර අල්ලාගෙන සිටින්න</string>
@@ -2121,7 +2120,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">පහළ දකුණු කොන ත්‍රිත්ව-තට්ටු කරන්න</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">පහළ දකුණු කොන ද්විත්ව-තට්ටු කර අල්ලාගෙන සිටින්න</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">පහළ දකුණු කොන ත්‍රිත්ව-තට්ටු කර අල්ලාගෙන සිටින්න</string>
-    <string name="title_pref_swipe_start_time">ඉංගිත ආරම්භ කාලය</string>
     <string name="title_pref_swipe_distance">ස්වයිප් දුර</string>
     <string name="value_swipe_distance_very_short">ඉතා කෙටි (0.5 සෙ.මී.)</string>
     <string name="value_swipe_distance_short_default">කෙටි (0.7 සෙ.මී., පෙරනිමි)</string>

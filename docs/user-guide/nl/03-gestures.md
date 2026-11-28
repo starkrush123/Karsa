@@ -49,7 +49,7 @@ Elke swipe met 1 vinger, heen-en-weerswipe en hoekswipe heeft een versie die ein
 
 Een pauze die korter is dan de vasthoudtijd op het punt waar een hoek- of heen-en-weerswipe afbuigt, blijft deel van die swipe. Een langere pauze is de swipe en vasthouden van de eerste richting, wanneer die een opdracht heeft.
 
-Deze 16 gebaren staan aan het einde van de categorieën **1 vinger**, **Heen en weer met 1 vinger** en **Hoekgebaar met 1 vinger** en doen standaard niets. Een swipe en vasthouden zonder opdracht wordt niet herkend, zodat swipes werken zoals voorheen tot je er een toewijst. **Vasthoudtijd na een swipe** stelt de rest in; zie [](#gestures-timing). Niet op horloges.
+Deze 16 gebaren staan aan het einde van de categorieën **1 vinger**, **Heen en weer met 1 vinger** en **Hoekgebaar met 1 vinger** en doen standaard niets. Een swipe en vasthouden zonder opdracht wordt niet herkend, zodat swipes werken zoals voorheen tot je er een toewijst. De vasthoudtijd is 0,25 seconden. Niet op horloges.
 
 #### Swipes in twee halen {#gestures-two-stroke}
 
@@ -208,16 +208,14 @@ Elk van deze gebaren geeft 3 seconden extra. Elk ander gebaar beëindigt Snelle 
 
 #### Swipes met twee vingers in Karsa verwerken {#gestures-two-finger-swipes}
 
-Met **Swipes met twee vingers in Karsa verwerken** uit, gaan swipes met twee vingers naar de app, die er mee scrolt, en tonen de vier swipes met twee vingers op het scherm **Gebaren** "niet aan te passen". Met dit aan voeren swipes met twee vingers de opdrachten uit die erop zijn toegewezen, en zijn de gebaren **Hoekgebaar met 2 vingers** beschikbaar. Op het vergrendelscherm en het startscherm stuurt het gebaar voor **Omhoog scrollen** in plaats daarvan een swipe omhoog, wat de telefoon ontgrendelt of de pincode, het patroon of het wachtwoord toont, of de lijst met apps opent. Deze instelling heeft Android 11 of hoger nodig.
+Met **Swipes met twee vingers in Karsa verwerken** uit, gaan swipes met twee vingers naar de app, die er mee scrolt, en tonen de vier swipes met twee vingers op het scherm **Gebaren** "niet aan te passen". Met dit aan voeren swipes met twee vingers de opdrachten uit die erop zijn toegewezen, en zijn de gebaren **Hoekgebaar met 2 vingers** beschikbaar. Op het vergrendelscherm en het startscherm stuurt het gebaar voor **Omhoog scrollen** in plaats daarvan een swipe omhoog, wat de telefoon ontgrendelt of de pincode, het patroon of het wachtwoord toont, of de lijst met apps opent. Op het startscherm opent een swipe omhoog met drie vingers die aan **Vooruit scrollen** of **Omhoog scrollen** is toegewezen ook de lijst met apps, behalve wanneer de focus in een verticaal scrolbare widget staat. Deze instelling heeft Android 11 of hoger nodig.
 
 #### Tijdsinstellingen {#gestures-timing}
 
 - **Tijd tussen tikken met één vinger**: hoe lang Karsa wacht op een verdere tik voordat het besluit dat een gebaar met tikken met 1 vinger klaar is, van 0,1 tot 2 seconden. De standaardwaarde is 0,25 seconden. Een kortere tijd maakt dubbeltikken met 1 vinger sneller, maar een trage dubbeltik kan dan als twee tikken tellen. Met een langere tijd activeren twee tikken op een item binnen die tijd het item, en wachten hoektikken en tikken met meerdere vingers langer. Met een tijd langer dan 0,3 seconden focust een enkele tik het item onder de vinger 0,25 seconden nadat de vinger is opgetild, en een tweede tik binnen de tijd activeert dat item nog steeds. Tikken met twee of meer vingers laten altijd minstens 0,25 seconden tussen tikken toe.
-- **Vasthoudtijd na een swipe**: hoe lang de vinger rust na een swipe voor een swipe en vasthouden-gebaar, van 0,1 tot 0,5 seconden. De standaardwaarde is 0,25 seconden. Zie [](#gestures-swipe-and-hold).
-- **Starttijd van gebaar**: hoe lang een swipe met 1 vinger kan duren om de eerste centimeter te bewegen voordat de aanraking verkennen via aanraking wordt, van 0,15 tot 2 seconden. De standaardwaarde is 0,15 seconden. Kies een langere tijd als trage swipes verkennen via aanraking starten.
 - **Tijd tussen swipes in twee halen**: hoe lang na een swipe de tweede swipe van een swipe in twee halen kan beginnen: **Uit**, 0,25, 0,5, 1, 1,5 of 2 seconden. De standaardwaarde is **Uit**, wat swipes in twee halen uitzet en de categorieën ervan verbergt. Zie [](#gestures-two-stroke).
 
-Deze instellingen hebben gebaarherkenning door Karsa nodig; zie [](#gestures-recognition). **Vasthoudtijd na een swipe**, **Starttijd van gebaar** en **Tijd tussen swipes in twee halen** staan niet op horloges.
+Deze instellingen hebben gebaarherkenning door Karsa nodig; zie [](#gestures-recognition). **Tijd tussen swipes in twee halen** staat niet op horloges.
 
 #### Veegbewegingen herkennen voor het loslaten {#gestures-swipes-before-lift}
 

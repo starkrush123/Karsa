@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Letakkan jari betul-betul di penjuru, menyentuh kedua-dua tepi.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Angkat lebih pantas selepas menyentuh penjuru.</string>
     <string name="gesture_trainer_close_to_limit">Hampir dengan had: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Leretan bermula perlahan. <xliff:g id="setting">%1$s</xliff:g> yang lebih lama membenarkan permulaan yang lebih perlahan.</string>
     <string name="gesture_trainer_advice_tap_time">Ketikan perlahan. <xliff:g id="setting">%1$s</xliff:g> yang lebih lama membenarkan ketikan yang lebih perlahan.</string>
     <string name="gesture_trainer_advice_edge_width">Leretan bermula terlalu jauh dari tepi. <xliff:g id="setting">%1$s</xliff:g> yang lebih besar juga menukar leretan yang bermula berhampiran tepi menjadi leretan tepi.</string>
     <string name="gesture_trainer_advice_corner_size">Ketikan mendarat di luar penjuru. <xliff:g id="setting">%1$s</xliff:g> yang lebih besar membesarkan penjuru.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Pegang telefon tanpa bergerak seketika sebelum mengetik, dan pegang dengan longgar supaya tangan anda tidak menggerakkannya.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Jauhkan jari anda dari skrin semasa mengetik belakang: pegang telefon pada sisinya.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Ketik lebih pantas, satu ketikan sejurus selepas yang lain.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Jari diangkat terlalu awal selepas leretan. <xliff:g id="setting">%1$s</xliff:g> yang lebih pendek membenarkan tahanan yang lebih pendek.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Ketik belakang lemah. <xliff:g id="setting">%1$s</xliff:g> yang lebih tinggi mengesan ketikan yang lebih lemah, dan mungkin mengesan hentakan sebagai ketikan.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Jari berputar <xliff:g id="degrees">%1$.0f</xliff:g> darjah, dan mulai <xliff:g id="limit">%2$.0f</xliff:g> darjah gerakan itu ialah putaran.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Gerakkan jari dalam garis lurus mendekati atau menjauhi satu sama lain, bukan dalam lengkok mengelilingi satu sama lain.</string>

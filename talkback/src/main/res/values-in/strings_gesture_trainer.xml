@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Letakkan jari tepat di sudut, menyentuh kedua tepi.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Angkat lebih cepat setelah menyentuh sudut.</string>
     <string name="gesture_trainer_close_to_limit">Mendekati batas: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Geseran dimulai lambat. <xliff:g id="setting">%1$s</xliff:g> yang lebih lama memungkinkan awal yang lebih lambat.</string>
     <string name="gesture_trainer_advice_tap_time">Ketukan lambat. <xliff:g id="setting">%1$s</xliff:g> yang lebih lama memungkinkan ketukan yang lebih lambat.</string>
     <string name="gesture_trainer_advice_edge_width">Geseran dimulai terlalu jauh dari tepi. <xliff:g id="setting">%1$s</xliff:g> yang lebih besar juga mengubah geseran yang dimulai di dekat tepi menjadi geseran tepi.</string>
     <string name="gesture_trainer_advice_corner_size">Ketukan mendarat di luar sudut. <xliff:g id="setting">%1$s</xliff:g> yang lebih besar membuat sudut lebih besar.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Diamkan ponsel sejenak sebelum mengetuk, dan pegang dengan longgar agar tangan Anda tidak menggerakkannya.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Jauhkan jari dari layar saat mengetuk bagian belakang: pegang ponsel pada sisi-sisinya.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Ketuk lebih cepat, satu ketukan segera setelah yang lain.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Jari terangkat terlalu cepat setelah geseran. <xliff:g id="setting">%1$s</xliff:g> yang lebih pendek memungkinkan waktu tahan yang lebih singkat.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Ketukan belakang lemah. <xliff:g id="setting">%1$s</xliff:g> yang lebih tinggi mendeteksi ketukan yang lebih lemah, dan dapat mendeteksi benturan sebagai ketukan.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Jari berputar <xliff:g id="degrees">%1$.0f</xliff:g> derajat, sedangkan mulai <xliff:g id="limit">%2$.0f</xliff:g> derajat, gerakan dianggap putaran.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Gerakkan jari dalam garis lurus saling mendekat atau menjauh, bukan melengkung mengelilingi satu sama lain.</string>

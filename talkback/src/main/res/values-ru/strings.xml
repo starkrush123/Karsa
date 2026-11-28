@@ -1849,7 +1849,6 @@
     <string name="karsa_wallpaper_description">Поддерживает работу Karsa на телефонах, где режим энергосбережения останавливает фоновые приложения.</string>
     <string name="wallpaper_image_set">Изображение обоев установлено</string>
     <string name="wallpaper_image_failed">Не удается использовать это изображение</string>
-    <string name="title_pref_swipe_hold_time">Время удержания после свайпа</string>
     <string name="shortcut_touch_click_action">Активировать нажатием</string>
     <string name="title_pref_shortcut_up_and_hold">Вверх с удержанием</string>
     <string name="title_pref_shortcut_down_and_hold">Вниз с удержанием</string>
@@ -2144,7 +2143,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Тройное нажатие в правом нижнем углу</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Двойное нажатие и удерживание в правом нижнем углу</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Тройное нажатие и удерживание в правом нижнем углу</string>
-    <string name="title_pref_swipe_start_time">Время начала жеста</string>
     <string name="title_pref_swipe_distance">Дистанция смахивания</string>
     <string name="value_swipe_distance_very_short">Очень короткая (0,5 см)</string>
     <string name="value_swipe_distance_short_default">Короткая (0,7 см, по умолчанию)</string>

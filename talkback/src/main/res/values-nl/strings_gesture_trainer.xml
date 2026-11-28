@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Zet de vinger precies in de hoek, zodat hij beide randen raakt.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Til sneller op nadat je de hoek hebt aangeraakt.</string>
     <string name="gesture_trainer_close_to_limit">Dicht bij de grens: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Swipes beginnen langzaam. Een langere <xliff:g id="setting">%1$s</xliff:g> staat een langzamere start toe.</string>
     <string name="gesture_trainer_advice_tap_time">Tikken zijn langzaam. Een langere <xliff:g id="setting">%1$s</xliff:g> staat langzamere tikken toe.</string>
     <string name="gesture_trainer_advice_edge_width">Swipes beginnen te ver van de rand. Een grotere <xliff:g id="setting">%1$s</xliff:g> maakt ook van swipes die bij een rand beginnen randswipes.</string>
     <string name="gesture_trainer_advice_corner_size">Tikken komen buiten de hoek neer. Een grotere <xliff:g id="setting">%1$s</xliff:g> maakt de hoeken groter.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Houd de telefoon even stil voordat je tikt, en houd hem losjes vast zodat je hand hem niet beweegt.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Houd je vingers van het scherm terwijl je op de achterkant tikt: houd de telefoon aan de zijkanten vast.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Tik sneller, de ene tik direct na de andere.</string>
-    <string name="gesture_trainer_advice_swipe_hold">De vinger wordt te snel na de swipe opgetild. Een kortere <xliff:g id="setting">%1$s</xliff:g> staat korter vasthouden toe.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Tikken op de achterkant zijn licht. Een hogere <xliff:g id="setting">%1$s</xliff:g> detecteert lichtere tikken, en kan stoten als tikken detecteren.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">De vingers draaiden <xliff:g id="degrees">%1$.0f</xliff:g> graden, en vanaf <xliff:g id="limit">%2$.0f</xliff:g> graden is de beweging een draaiing.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Beweeg de vingers in een rechte lijn naar elkaar toe of van elkaar af, niet in een boog om elkaar heen.</string>

@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Jarri hatza izkinan bertan, bi ertzak ukituz.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Altxatu azkarrago izkina ukitu ondoren.</string>
     <string name="gesture_trainer_close_to_limit">Mugatik gertu: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Pasatzeak motel hasten dira. «<xliff:g id="setting">%1$s</xliff:g>» ezarpenaren balio luzeago batek hasiera motelagoa onartzen du.</string>
     <string name="gesture_trainer_advice_tap_time">Sakatzeak motelak dira. «<xliff:g id="setting">%1$s</xliff:g>» ezarpenaren balio luzeago batek sakatze motelagoak onartzen ditu.</string>
     <string name="gesture_trainer_advice_edge_width">Pasatzeak ertzetik urrunegi hasten dira. «<xliff:g id="setting">%1$s</xliff:g>» ezarpenaren balio handiago batek ertz batetik gertu hasten diren pasatzeak ere ertzeko pasatze bihurtzen ditu.</string>
     <string name="gesture_trainer_advice_corner_size">Sakatzeak izkinatik kanpo egiten dira. «<xliff:g id="setting">%1$s</xliff:g>» ezarpenaren balio handiago batek izkinak handitzen ditu.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Eutsi telefonoari geldirik une batez sakatu aurretik, eta eutsi lasai, eskuak mugi ez dezan.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Ez ukitu pantaila atzeko aldea sakatzen duzun bitartean: eutsi telefonoari alboetatik.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Sakatu azkarrago, sakatze bat bestearen atzetik berehala.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Hatza goizegi altxatzen da pasatzearen ondoren. «<xliff:g id="setting">%1$s</xliff:g>» ezarpenaren balio laburrago batek eusteko denbora laburragoa onartzen du.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Atzeko aldeko sakatzeak arinak dira. «<xliff:g id="setting">%1$s</xliff:g>» ezarpenaren balio handiago batek sakatze arinagoak hautematen ditu, eta baliteke kolpeak sakatze gisa hautematea.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Hatzak <xliff:g id="degrees">%1$.0f</xliff:g> gradu biratu dira, eta <xliff:g id="limit">%2$.0f</xliff:g> gradutik aurrera mugimendua biraketa da.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Mugitu hatzak lerro zuzenean elkarrengana edo elkarrengandik, ez elkarren inguruko arku batean.</string>

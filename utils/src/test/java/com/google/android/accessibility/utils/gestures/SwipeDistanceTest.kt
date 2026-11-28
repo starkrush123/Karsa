@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 SandFly contributors
+ * Copyright 2026 Karsa contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not
  * use this file except in compliance with the License. You may obtain a copy of
@@ -36,7 +36,7 @@ import org.robolectric.shadows.ShadowLooper
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
-class GestureStartTimeTest {
+class SwipeDistanceTest {
   private val context: Context = RuntimeEnvironment.getApplication()
   private val pixelsPerCm = context.resources.displayMetrics.xdpi / 2.54f
   private val completed = mutableListOf<Int>()
@@ -63,8 +63,7 @@ class GestureStartTimeTest {
   private var y = 10 * pixelsPerCm
 
   @After
-  fun resetStartTime() {
-    GestureConfiguration.setSwipeStartTimeMs(GestureConfiguration.DEFAULT_SWIPE_START_TIME_MS)
+  fun resetSwipeDistance() {
     GestureConfiguration.setSwipeDistanceCm(GestureConfiguration.DEFAULT_SWIPE_DISTANCE_CM)
   }
 
@@ -80,52 +79,6 @@ class GestureStartTimeTest {
       x += dxCm * pixelsPerCm / steps
       send(MotionEvent.ACTION_MOVE)
     }
-  }
-
-  // Moves 0.9 cm in 0.225 seconds, then 1.5 cm quickly: a slow start, then a swipe.
-  private fun slowStartSwipeRight() {
-    send(MotionEvent.ACTION_DOWN)
-    move(0.9f, 9, 25)
-    move(1.5f, 3, 10)
-    send(MotionEvent.ACTION_UP)
-  }
-
-  @Test
-  fun defaultTime_isUnchanged() {
-    assertEquals(150, GestureConfiguration.scaleSwipeStartThresholdMs(150))
-    assertEquals(170, GestureConfiguration.scaleSwipeStartThresholdMs(170))
-  }
-
-  @Test
-  fun longerTime_scalesTheThreshold() {
-    GestureConfiguration.setSwipeStartTimeMs(300)
-    assertEquals(300, GestureConfiguration.scaleSwipeStartThresholdMs(150))
-    assertEquals(340, GestureConfiguration.scaleSwipeStartThresholdMs(170))
-  }
-
-  @Test
-  fun valuesOutsideTheChoices_fallBackToTheDefault() {
-    GestureConfiguration.setSwipeStartTimeMs(0)
-    assertEquals(150, GestureConfiguration.getSwipeStartTimeMs())
-    GestureConfiguration.setSwipeStartTimeMs(100)
-    assertEquals(150, GestureConfiguration.getSwipeStartTimeMs())
-    GestureConfiguration.setSwipeStartTimeMs(3_000)
-    assertEquals(150, GestureConfiguration.getSwipeStartTimeMs())
-    GestureConfiguration.setSwipeStartTimeMs(250)
-    assertEquals(250, GestureConfiguration.getSwipeStartTimeMs())
-  }
-
-  @Test
-  fun slowStart_withTheDefaultTime_isNoSwipe() {
-    slowStartSwipeRight()
-    assertTrue(completed.isEmpty())
-  }
-
-  @Test
-  fun slowStart_withALongerTime_isASwipe() {
-    GestureConfiguration.setSwipeStartTimeMs(250)
-    slowStartSwipeRight()
-    assertEquals(listOf(GESTURE_SWIPE_RIGHT), completed)
   }
 
   @Test

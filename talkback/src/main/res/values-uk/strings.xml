@@ -1848,7 +1848,6 @@
     <string name="karsa_wallpaper_description">Підтримує роботу Karsa на телефонах, де режим енергозбереження зупиняє фонові додатки.</string>
     <string name="wallpaper_image_set">Зображення для шпалер установлено</string>
     <string name="wallpaper_image_failed">Не вдається використати це зображення</string>
-    <string name="title_pref_swipe_hold_time">Час утримання після проведення пальцем</string>
     <string name="shortcut_touch_click_action">Активувати натисканням</string>
     <string name="title_pref_shortcut_up_and_hold">Провести пальцем угору та утримувати</string>
     <string name="title_pref_shortcut_down_and_hold">Провести пальцем униз та утримувати</string>
@@ -2126,7 +2125,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Тричі торкнутися: нижній правий кут</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Двічі торкнутися й утримувати: нижній правий кут</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Тричі торкнутися й утримувати: нижній правий кут</string>
-    <string name="title_pref_swipe_start_time">Час початку жесту</string>
     <string name="title_pref_swipe_distance">Дистанція проведення</string>
     <string name="value_swipe_distance_very_short">Дуже коротка (0,5 см)</string>
     <string name="value_swipe_distance_short_default">Коротка (0,7 см, за замовчуванням)</string>

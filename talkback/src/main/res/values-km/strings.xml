@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">រក្សាឱ្យ Karsa ដំណើរការនៅលើទូរសព្ទដែលមុខងារសន្សំថ្មបញ្ឈប់កម្មវិធីនៅផ្ទៃខាងក្រោយ។</string>
     <string name="wallpaper_image_set">បានកំណត់រូបភាពសម្រាប់ផ្ទាំងរូបភាព</string>
     <string name="wallpaper_image_failed">មិនអាចប្រើរូបភាពនេះបានទេ</string>
-    <string name="title_pref_swipe_hold_time">ពេលវេលាចុចឱ្យជាប់បន្ទាប់ពីអូស</string>
     <string name="shortcut_touch_click_action">បើកដំណើរការដោយការប៉ះ</string>
     <string name="title_pref_shortcut_up_and_hold">អូសឡើងលើ ហើយចុចឱ្យជាប់</string>
     <string name="title_pref_shortcut_down_and_hold">អូសចុះក្រោម ហើយចុចឱ្យជាប់</string>
@@ -2120,7 +2119,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">ចុចបីដងជ្រុងខាងក្រោមស្តាំ</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">ចុចពីរដងឱ្យជាប់ជ្រុងខាងក្រោមស្តាំ</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">ចុចបីដងឱ្យជាប់ជ្រុងខាងក្រោមស្តាំ</string>
-    <string name="title_pref_swipe_start_time">ពេលចាប់ផ្តើមចលនា</string>
     <string name="title_pref_swipe_distance">ចម្ងាយអូស</string>
     <string name="value_swipe_distance_very_short">ខ្លីណាស់ (0.5 ស.ម.)</string>
     <string name="value_swipe_distance_short_default">ខ្លី (0.7 ស.ម., លំនាំដើម)</string>

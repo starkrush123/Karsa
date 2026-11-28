@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Τοποθετήστε το δάχτυλο ακριβώς μέσα στη γωνία, ώστε να αγγίζει και τις δύο άκρες.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Σηκώστε γρηγορότερα αφού αγγίξετε τη γωνία.</string>
     <string name="gesture_trainer_close_to_limit">Κοντά στο όριο: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Τα συρσίματα ξεκινούν αργά. Μεγαλύτερη τιμή στη ρύθμιση <xliff:g id="setting">%1$s</xliff:g> επιτρέπει πιο αργή έναρξη.</string>
     <string name="gesture_trainer_advice_tap_time">Τα πατήματα είναι αργά. Μεγαλύτερη τιμή στη ρύθμιση <xliff:g id="setting">%1$s</xliff:g> επιτρέπει πιο αργά πατήματα.</string>
     <string name="gesture_trainer_advice_edge_width">Τα συρσίματα ξεκινούν πολύ μακριά από την άκρη. Μεγαλύτερη τιμή στη ρύθμιση <xliff:g id="setting">%1$s</xliff:g> μετατρέπει επίσης συρσίματα που ξεκινούν κοντά σε άκρη σε συρσίματα άκρης.</string>
     <string name="gesture_trainer_advice_corner_size">Τα πατήματα γίνονται έξω από τη γωνία. Μεγαλύτερη τιμή στη ρύθμιση <xliff:g id="setting">%1$s</xliff:g> κάνει τις γωνίες μεγαλύτερες.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Κρατήστε το τηλέφωνο ακίνητο για μια στιγμή πριν πατήσετε και κρατήστε το χαλαρά ώστε να μην το κινεί το χέρι σας.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Κρατήστε τα δάχτυλά σας μακριά από την οθόνη ενώ πατάτε στο πίσω μέρος: κρατήστε το τηλέφωνο από τα πλάγια.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Πατήστε γρηγορότερα, το ένα πάτημα αμέσως μετά το άλλο.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Το δάχτυλο σηκώνεται πολύ νωρίς μετά τη σάρωση. Μικρότερη τιμή στη ρύθμιση <xliff:g id="setting">%1$s</xliff:g> επιτρέπει μικρότερο κράτημα.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Τα πατήματα στο πίσω μέρος είναι ελαφριά. Μεγαλύτερη τιμή στη ρύθμιση <xliff:g id="setting">%1$s</xliff:g> εντοπίζει ελαφρύτερα πατήματα και ίσως εντοπίσει χτυπήματα ως πατήματα.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Τα δάχτυλα περιστράφηκαν <xliff:g id="degrees">%1$.0f</xliff:g> μοίρες και από τις <xliff:g id="limit">%2$.0f</xliff:g> μοίρες η κίνηση είναι περιστροφή.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Κινήστε τα δάχτυλα σε ευθεία γραμμή το ένα προς το άλλο ή μακριά το ένα από το άλλο, όχι σε τόξο γύρω το ένα από το άλλο.</string>

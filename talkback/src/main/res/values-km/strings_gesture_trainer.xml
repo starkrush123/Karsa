@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">ដាក់ម្រាមដៃចំជ្រុង ដោយប៉ះគែមទាំងពីរ។</string>
     <string name="gesture_trainer_tip_corner_tap_slow">លើកឱ្យលឿនជាងមុន បន្ទាប់ពីប៉ះជ្រុង។</string>
     <string name="gesture_trainer_close_to_limit">ជិតដល់ដែនកំណត់៖ <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">ការអូសចាប់ផ្ដើមយឺត។ <xliff:g id="setting">%1$s</xliff:g> ដែលវែងជាងអនុញ្ញាតឱ្យចាប់ផ្ដើមយឺតជាង។</string>
     <string name="gesture_trainer_advice_tap_time">ការចុចយឺត។ <xliff:g id="setting">%1$s</xliff:g> ដែលវែងជាងអនុញ្ញាតឱ្យចុចយឺតជាង។</string>
     <string name="gesture_trainer_advice_edge_width">ការអូសចាប់ផ្ដើមឆ្ងាយពេកពីគែម។ <xliff:g id="setting">%1$s</xliff:g> ដែលធំជាងក៏ធ្វើឱ្យការអូសដែលចាប់ផ្ដើមនៅជិតគែម ក្លាយជាការអូសពីគែមដែរ។</string>
     <string name="gesture_trainer_advice_corner_size">ការចុចប៉ះចុះនៅក្រៅជ្រុង។ <xliff:g id="setting">%1$s</xliff:g> ដែលធំជាងធ្វើឱ្យជ្រុងធំជាងមុន។</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">កាន់ទូរសព្ទឱ្យនៅស្ងៀមមួយភ្លែតមុនពេលចុច ហើយកាន់វាឱ្យធូរ ដើម្បីកុំឱ្យដៃរបស់អ្នកធ្វើឱ្យវាផ្លាស់ទី។</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">កុំឱ្យម្រាមដៃប៉ះអេក្រង់ពេលអ្នកចុចខ្នង៖ កាន់ទូរសព្ទត្រង់ចំហៀងរបស់វា។</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">ចុចឱ្យលឿនជាងមុន ការចុចមួយភ្លាមបន្ទាប់ពីមួយទៀត។</string>
-    <string name="gesture_trainer_advice_swipe_hold">ម្រាមដៃលើកលឿនពេកបន្ទាប់ពីអូស។ <xliff:g id="setting">%1$s</xliff:g> ដែលខ្លីជាងអនុញ្ញាតឱ្យសង្កត់ខ្លីជាង។</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">ការចុចលើខ្នងស្រាល។ <xliff:g id="setting">%1$s</xliff:g> ដែលខ្ពស់ជាងរកឃើញការចុចស្រាលជាង ហើយអាចរកឃើញការបុកថាជាការចុច។</string>
     <string name="gesture_trainer_finding_turned_in_pinch">ម្រាមដៃបានបង្វិល <xliff:g id="degrees">%1$.0f</xliff:g> ដឺក្រេ ហើយចាប់ពី <xliff:g id="limit">%2$.0f</xliff:g> ដឺក្រេ ចលនានោះគឺជាការបង្វិល។</string>
     <string name="gesture_trainer_tip_turned_in_pinch">ផ្លាស់ទីម្រាមដៃជាបន្ទាត់ត្រង់ចូលជិត ឬឃ្លាតពីគ្នា មិនមែនជាខ្សែកោងជុំវិញគ្នាទេ។</string>

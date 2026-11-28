@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">დადეთ თითი ზუსტად კუთხეში, ისე, რომ ორივე კიდეს ეხებოდეს.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">კუთხეზე შეხების შემდეგ უფრო სწრაფად აწიეთ.</string>
     <string name="gesture_trainer_close_to_limit">ზღვართან ახლოს: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">გადაფურცვლები ნელა იწყება. უფრო გრძელი „<xliff:g id="setting">%1$s</xliff:g>“ უფრო ნელ დაწყებას უშვებს.</string>
     <string name="gesture_trainer_advice_tap_time">შეხებები ნელია. უფრო გრძელი „<xliff:g id="setting">%1$s</xliff:g>“ უფრო ნელ შეხებებს უშვებს.</string>
     <string name="gesture_trainer_advice_edge_width">გადაფურცვლები კიდიდან ზედმეტად შორს იწყება. უფრო დიდი „<xliff:g id="setting">%1$s</xliff:g>“ ასევე კიდესთან ახლოს დაწყებულ გადაფურცვლებს კიდიდან გადაფურცვლებად აქცევს.</string>
     <string name="gesture_trainer_advice_corner_size">შეხებები კუთხის გარეთ ხვდება. უფრო დიდი „<xliff:g id="setting">%1$s</xliff:g>“ კუთხეებს ადიდებს.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">შეხებამდე ერთი წამით უძრავად დაიჭირეთ ტელეფონი და დაიჭირეთ ის თავისუფლად, რომ ხელმა არ გაამოძრაოს.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">უკანა მხარეზე შეხებისას თითები ეკრანს არ შეახოთ: დაიჭირეთ ტელეფონი გვერდებით.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">შეეხეთ უფრო სწრაფად, ერთი შეხება მეორის მიყოლებით.</string>
-    <string name="gesture_trainer_advice_swipe_hold">გადაფურცვლის შემდეგ თითი ზედმეტად ადრე აიწევა. უფრო მოკლე „<xliff:g id="setting">%1$s</xliff:g>“ უფრო მოკლე დაჭერას უშვებს.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">უკანა მხარეზე შეხებები სუსტია. უფრო მაღალი „<xliff:g id="setting">%1$s</xliff:g>“ უფრო სუსტ შეხებებს ამოიცნობს და შეიძლება დარტყმებიც შეხებად ამოიცნოს.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">თითები <xliff:g id="degrees">%1$.0f</xliff:g> გრადუსით დატრიალდა, ხოლო <xliff:g id="limit">%2$.0f</xliff:g> გრადუსიდან მოძრაობა დატრიალებად ითვლება.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">ამოძრავეთ თითები სწორ ხაზზე ერთმანეთისკენ ან ერთმანეთისგან, არა რკალად ერთმანეთის გარშემო.</string>

@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">Pitää Karsan käynnissä puhelimissa, joiden virransäästö pysäyttää taustalla toimivat sovellukset.</string>
     <string name="wallpaper_image_set">Taustakuvan kuva asetettu</string>
     <string name="wallpaper_image_failed">Tätä kuvaa ei voi käyttää</string>
-    <string name="title_pref_swipe_hold_time">Pitoaika pyyhkäisyn jälkeen</string>
     <string name="shortcut_touch_click_action">Aktivoi napautuksella</string>
     <string name="title_pref_shortcut_up_and_hold">Pyyhkäise ylös ja pidä</string>
     <string name="title_pref_shortcut_down_and_hold">Pyyhkäise alas ja pidä</string>
@@ -2121,7 +2120,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Kolmoisnapauta oikeaa alakulmaa</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Kaksoisnapauta ja pidä oikeaa alakulmaa</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Kolmoisnapauta ja pidä oikeaa alakulmaa</string>
-    <string name="title_pref_swipe_start_time">Eleen aloitusaika</string>
     <string name="title_pref_swipe_distance">Pyyhkäisyetäisyys</string>
     <string name="value_swipe_distance_very_short">Hyvin lyhyt (0,5 cm)</string>
     <string name="value_swipe_distance_short_default">Lyhyt (0,7 cm, oletus)</string>

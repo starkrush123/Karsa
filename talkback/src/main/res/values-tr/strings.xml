@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">Pil tasarrufu arka plan uygulamalarını durduran telefonlarda Karsa\'ın çalışmaya devam etmesini sağlar.</string>
     <string name="wallpaper_image_set">Duvar kağıdı resmi ayarlandı</string>
     <string name="wallpaper_image_failed">Bu resim kullanılamıyor</string>
-    <string name="title_pref_swipe_hold_time">Kaydırmadan sonra basılı tutma süresi</string>
     <string name="shortcut_touch_click_action">Dokunarak etkinleştir</string>
     <string name="title_pref_shortcut_up_and_hold">Yukarı hızlıca kaydırıp basılı tutma</string>
     <string name="title_pref_shortcut_down_and_hold">Aşağı hızlıca kaydırıp basılı tutma</string>
@@ -2133,7 +2132,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Sağ alt köşeye üç kez dokunma</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Sağ alt köşeye iki kez dokunup basılı tutma</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Sağ alt köşeye üç kez dokunup basılı tutma</string>
-    <string name="title_pref_swipe_start_time">Hareket başlangıç süresi</string>
     <string name="title_pref_swipe_distance">Kaydırma mesafesi</string>
     <string name="value_swipe_distance_very_short">Çok kısa (0,5 cm)</string>
     <string name="value_swipe_distance_short_default">Kısa (0,7 cm, varsayılan)</string>

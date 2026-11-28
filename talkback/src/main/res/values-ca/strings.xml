@@ -1844,7 +1844,6 @@
     <string name="karsa_wallpaper_description">Manté Karsa en execució als telèfons en què l\'estalvi de bateria atura les aplicacions en segon pla.</string>
     <string name="wallpaper_image_set">S\'ha definit la imatge de fons</string>
     <string name="wallpaper_image_failed">No es pot utilitzar aquesta imatge</string>
-    <string name="title_pref_swipe_hold_time">Temps de manteniment després de lliscar</string>
     <string name="shortcut_touch_click_action">Activa amb un toc</string>
     <string name="title_pref_shortcut_up_and_hold">Llisca cap amunt i mantén premut</string>
     <string name="title_pref_shortcut_down_and_hold">Llisca cap avall i mantén premut</string>
@@ -2125,7 +2124,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Triple toc a la cantonada inferior dreta</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Doble toc i mantén premut a la cantonada inferior dreta</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Triple toc i mantén premut a la cantonada inferior dreta</string>
-    <string name="title_pref_swipe_start_time">Temps d\'inici del gest</string>
     <string name="title_pref_swipe_distance">Distància de lliscament</string>
     <string name="value_swipe_distance_very_short">Molt curta (0,5 cm)</string>
     <string name="value_swipe_distance_short_default">Curta (0,7 cm, predeterminada)</string>

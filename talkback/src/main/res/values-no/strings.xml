@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">Holder Karsa i gang på telefoner der batterisparing stopper apper i bakgrunnen.</string>
     <string name="wallpaper_image_set">Bakgrunnsbildet er angitt</string>
     <string name="wallpaper_image_failed">Kan ikke bruke dette bildet</string>
-    <string name="title_pref_swipe_hold_time">Holdetid etter sveip</string>
     <string name="shortcut_touch_click_action">Aktivér med et trykk</string>
     <string name="title_pref_shortcut_up_and_hold">Sveip opp og hold</string>
     <string name="title_pref_shortcut_down_and_hold">Sveip ned og hold</string>
@@ -2121,7 +2120,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Trippeltrykk på nedre høyre hjørne</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Dobbelttrykk og hold på nedre høyre hjørne</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Trippeltrykk og hold på nedre høyre hjørne</string>
-    <string name="title_pref_swipe_start_time">Starttid for bevegelse</string>
     <string name="title_pref_swipe_distance">Sveipeavstand</string>
     <string name="value_swipe_distance_very_short">Veldig kort (0,5 cm)</string>
     <string name="value_swipe_distance_short_default">Kort (0,7 cm, standard)</string>

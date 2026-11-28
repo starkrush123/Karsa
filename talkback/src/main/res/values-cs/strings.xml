@@ -1664,7 +1664,6 @@
     <string name="karsa_wallpaper_description">Udržuje Karsa spuštěný v telefonech, jejichž spořiče baterie zastavují aplikace na pozadí.</string>
     <string name="wallpaper_image_set">Obrázek tapety nastaven</string>
     <string name="wallpaper_image_failed">Tento obrázek nelze použít</string>
-    <string name="title_pref_swipe_hold_time">Čas podržení po přejetí</string>
     <string name="shortcut_touch_click_action">Aktivovat klepnutím</string>
     <string name="title_pref_shortcut_up_and_hold">Přejetí nahoru s podržením</string>
     <string name="title_pref_shortcut_down_and_hold">Přejetí dolů s podržením</string>
@@ -1947,7 +1946,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Trojité klepnutí na pravý dolní roh</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Dvojité klepnutí a podržení pravého dolního rohu</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Trojité klepnutí a podržení pravého dolního rohu</string>
-    <string name="title_pref_swipe_start_time">Čas zahájení gesta</string>
     <string name="title_pref_swipe_distance">Vzdálenost přejetí</string>
     <string name="value_swipe_distance_very_short">Velmi krátká (0,5 cm)</string>
     <string name="value_swipe_distance_short_default">Krátká (0,7 cm, výchozí)</string>

@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Setze den Finger direkt in die Ecke, sodass er beide Ränder berührt.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Hebe den Finger nach dem Berühren der Ecke schneller an.</string>
     <string name="gesture_trainer_close_to_limit">Nahe am Grenzwert: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Wischgesten beginnen langsam. Ein längerer Wert für <xliff:g id="setting">%1$s</xliff:g> erlaubt einen langsameren Beginn.</string>
     <string name="gesture_trainer_advice_tap_time">Das Tippen ist langsam. Ein längerer Wert für <xliff:g id="setting">%1$s</xliff:g> erlaubt langsameres Tippen.</string>
     <string name="gesture_trainer_advice_edge_width">Wischgesten beginnen zu weit vom Rand entfernt. Ein größerer Wert für <xliff:g id="setting">%1$s</xliff:g> macht auch Wischgesten, die nahe an einem Rand beginnen, zu Randgesten.</string>
     <string name="gesture_trainer_advice_corner_size">Das Tippen landet außerhalb der Ecke. Ein größerer Wert für <xliff:g id="setting">%1$s</xliff:g> macht die Ecken größer.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Halte das Telefon vor dem Tippen kurz still und halte es locker, damit deine Hand es nicht bewegt.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Halte die Finger vom Bildschirm fern, während du auf die Rückseite tippst: Halte das Telefon an den Seiten.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Tippe schneller, ein Tippen direkt nach dem anderen.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Der Finger wird nach dem Wischen zu früh angehoben. Ein kürzerer Wert für <xliff:g id="setting">%1$s</xliff:g> erlaubt ein kürzeres Halten.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Das Tippen auf die Rückseite ist leicht. Ein höherer Wert für <xliff:g id="setting">%1$s</xliff:g> erkennt leichteres Tippen und kann Stöße als Tippen erkennen.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Die Finger drehten sich um <xliff:g id="degrees">%1$.0f</xliff:g> Grad, und ab <xliff:g id="limit">%2$.0f</xliff:g> Grad ist die Bewegung eine Drehung.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Bewege die Finger in einer geraden Linie aufeinander zu oder voneinander weg, nicht im Bogen umeinander.</string>

@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">ಎರಡೂ ಅಂಚುಗಳನ್ನು ಸ್ಪರ್ಶಿಸುವಂತೆ ಬೆರಳನ್ನು ಸರಿಯಾಗಿ ಮೂಲೆಯೊಳಗೆ ಇರಿಸಿ.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">ಮೂಲೆಯನ್ನು ಸ್ಪರ್ಶಿಸಿದ ನಂತರ ವೇಗವಾಗಿ ಎತ್ತಿ.</string>
     <string name="gesture_trainer_close_to_limit">ಮಿತಿಯ ಹತ್ತಿರ: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">ಸ್ವೈಪ್‌ಗಳು ನಿಧಾನವಾಗಿ ಪ್ರಾರಂಭವಾಗುತ್ತವೆ. <xliff:g id="setting">%1$s</xliff:g> ಅನ್ನು ಹೆಚ್ಚಿಸಿದರೆ ನಿಧಾನವಾದ ಆರಂಭಕ್ಕೆ ಅನುಮತಿ ಸಿಗುತ್ತದೆ.</string>
     <string name="gesture_trainer_advice_tap_time">ಟ್ಯಾಪ್‌ಗಳು ನಿಧಾನವಾಗಿವೆ. <xliff:g id="setting">%1$s</xliff:g> ಅನ್ನು ಹೆಚ್ಚಿಸಿದರೆ ನಿಧಾನವಾದ ಟ್ಯಾಪ್‌ಗಳಿಗೆ ಅನುಮತಿ ಸಿಗುತ್ತದೆ.</string>
     <string name="gesture_trainer_advice_edge_width">ಸ್ವೈಪ್‌ಗಳು ಅಂಚಿನಿಂದ ತುಂಬಾ ದೂರದಲ್ಲಿ ಪ್ರಾರಂಭವಾಗುತ್ತವೆ. <xliff:g id="setting">%1$s</xliff:g> ಅನ್ನು ಹೆಚ್ಚಿಸಿದರೆ, ಅಂಚಿನ ಹತ್ತಿರ ಪ್ರಾರಂಭವಾಗುವ ಸ್ವೈಪ್‌ಗಳು ಕೂಡ ಅಂಚಿನ ಸ್ವೈಪ್‌ಗಳಾಗುತ್ತವೆ.</string>
     <string name="gesture_trainer_advice_corner_size">ಟ್ಯಾಪ್‌ಗಳು ಮೂಲೆಯ ಹೊರಗೆ ಬೀಳುತ್ತವೆ. <xliff:g id="setting">%1$s</xliff:g> ಅನ್ನು ಹೆಚ್ಚಿಸಿದರೆ ಮೂಲೆಗಳು ದೊಡ್ಡದಾಗುತ್ತವೆ.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">ಟ್ಯಾಪ್ ಮಾಡುವ ಮೊದಲು ಫೋನ್ ಅನ್ನು ಒಂದು ಕ್ಷಣ ಸ್ಥಿರವಾಗಿ ಹಿಡಿದುಕೊಳ್ಳಿ, ಮತ್ತು ನಿಮ್ಮ ಕೈ ಅದನ್ನು ಚಲಿಸದಂತೆ ಸಡಿಲವಾಗಿ ಹಿಡಿದುಕೊಳ್ಳಿ.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">ಹಿಂಭಾಗವನ್ನು ಟ್ಯಾಪ್ ಮಾಡುವಾಗ ಬೆರಳುಗಳನ್ನು ಸ್ಕ್ರೀನ್‌ನಿಂದ ದೂರವಿಡಿ: ಫೋನ್ ಅನ್ನು ಅದರ ಬದಿಗಳಿಂದ ಹಿಡಿದುಕೊಳ್ಳಿ.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">ವೇಗವಾಗಿ ಟ್ಯಾಪ್ ಮಾಡಿ, ಒಂದರ ನಂತರ ಒಂದರಂತೆ ತಕ್ಷಣ.</string>
-    <string name="gesture_trainer_advice_swipe_hold">ಸ್ವೈಪ್ ನಂತರ ಬೆರಳು ತುಂಬಾ ಬೇಗ ಎತ್ತಲ್ಪಡುತ್ತದೆ. <xliff:g id="setting">%1$s</xliff:g> ಅನ್ನು ಕಡಿಮೆ ಮಾಡಿದರೆ ಕಡಿಮೆ ಹಿಡಿದಿಡುವಿಕೆಗೆ ಅನುಮತಿ ಸಿಗುತ್ತದೆ.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">ಹಿಂಭಾಗದ ಟ್ಯಾಪ್‌ಗಳು ಹಗುರವಾಗಿವೆ. <xliff:g id="setting">%1$s</xliff:g> ಅನ್ನು ಹೆಚ್ಚಿಸಿದರೆ ಹಗುರವಾದ ಟ್ಯಾಪ್‌ಗಳು ಪತ್ತೆಯಾಗುತ್ತವೆ, ಮತ್ತು ಸಣ್ಣ ಢಿಕ್ಕಿಗಳೂ ಟ್ಯಾಪ್‌ಗಳಾಗಿ ಪತ್ತೆಯಾಗಬಹುದು.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">ಬೆರಳುಗಳು <xliff:g id="degrees">%1$.0f</xliff:g> ಡಿಗ್ರಿ ತಿರುಗಿದವು, ಮತ್ತು <xliff:g id="limit">%2$.0f</xliff:g> ಡಿಗ್ರಿಯಿಂದ ಚಲನೆಯು ತಿರುಗಿಸುವಿಕೆಯಾಗುತ್ತದೆ.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">ಬೆರಳುಗಳನ್ನು ಪರಸ್ಪರ ಸುತ್ತ ಕಮಾನಿನಂತೆ ಅಲ್ಲ, ನೇರ ರೇಖೆಯಲ್ಲಿ ಹತ್ತಿರ ಅಥವಾ ದೂರ ಚಲಿಸಿ.</string>

@@ -1848,7 +1848,6 @@
     <string name="karsa_wallpaper_description">Udržiava aplikáciu Karsa spustenú v telefónoch, ktorých šetrič batérie zastavuje aplikácie na pozadí.</string>
     <string name="wallpaper_image_set">Obrázok tapety bol nastavený</string>
     <string name="wallpaper_image_failed">Tento obrázok nie je možné použiť</string>
-    <string name="title_pref_swipe_hold_time">Čas pridržania po potiahnutí</string>
     <string name="shortcut_touch_click_action">Aktivovať klepnutím</string>
     <string name="title_pref_shortcut_up_and_hold">Potiahnutie nahor a pridržanie</string>
     <string name="title_pref_shortcut_down_and_hold">Potiahnutie nadol a pridržanie</string>
@@ -2131,7 +2130,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Trojité klepnutie na pravý dolný roh</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Dvojité klepnutie a pridržanie pravého dolného rohu</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Trojité klepnutie a pridržanie pravého dolného rohu</string>
-    <string name="title_pref_swipe_start_time">Čas začiatku gesta</string>
     <string name="title_pref_swipe_distance">Vzdialenosť potiahnutia</string>
     <string name="value_swipe_distance_very_short">Veľmi krátka (0,5 cm)</string>
     <string name="value_swipe_distance_short_default">Krátka (0,7 cm, predvolená)</string>

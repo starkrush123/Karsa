@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Ставете го прстот точно во аголот, допирајќи ги двата раба.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Подигнете побрзо откако ќе го допрете аголот.</string>
     <string name="gesture_trainer_close_to_limit">Близу до границата: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Повлекувањата почнуваат бавно. Подолго <xliff:g id="setting">%1$s</xliff:g> дозволува побавен почеток.</string>
     <string name="gesture_trainer_advice_tap_time">Допирите се бавни. Подолго <xliff:g id="setting">%1$s</xliff:g> дозволува побавни допири.</string>
     <string name="gesture_trainer_advice_edge_width">Повлекувањата почнуваат предалеку од работ. Поголемо <xliff:g id="setting">%1$s</xliff:g> ги претвора и повлекувањата што почнуваат близу раб во повлекувања од работ.</string>
     <string name="gesture_trainer_advice_corner_size">Допирите паѓаат надвор од аголот. Поголемо <xliff:g id="setting">%1$s</xliff:g> ги прави аглите поголеми.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Држете го телефонот мирно за момент пред да допрете и држете го лабаво за раката да не го помести.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Држете ги прстите подалеку од екранот додека ја допирате задната страна: држете го телефонот за страните.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Допирајте побрзо, допир веднаш по допир.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Прстот се подига прерано по повлекувањето. Пократко <xliff:g id="setting">%1$s</xliff:g> дозволува пократко задржување.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Допирите на задната страна се слаби. Повисоко <xliff:g id="setting">%1$s</xliff:g> открива послаби допири и може да открие удари како допири.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Прстите се свртеа <xliff:g id="degrees">%1$.0f</xliff:g> степени, а од <xliff:g id="limit">%2$.0f</xliff:g> степени движењето е ротирање.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Движете ги прстите во права линија еден кон друг или еден од друг, а не во лак еден околу друг.</string>

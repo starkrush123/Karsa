@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Coloque o dedo bem no canto, tocando as duas bordas.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Levante mais rápido após tocar no canto.</string>
     <string name="gesture_trainer_close_to_limit">Perto do limite: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Os deslizes começam devagar. Um valor maior em <xliff:g id="setting">%1$s</xliff:g> permite um início mais lento.</string>
     <string name="gesture_trainer_advice_tap_time">Os toques estão lentos. Um valor maior em <xliff:g id="setting">%1$s</xliff:g> permite toques mais lentos.</string>
     <string name="gesture_trainer_advice_edge_width">Os deslizes começam longe demais da borda. Um valor maior em <xliff:g id="setting">%1$s</xliff:g> também transforma deslizes que começam perto de uma borda em deslizes de borda.</string>
     <string name="gesture_trainer_advice_corner_size">Os toques caem fora do canto. Um valor maior em <xliff:g id="setting">%1$s</xliff:g> aumenta os cantos.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Segure o telefone parado por um momento antes de tocar, e segure-o com leveza para que sua mão não o mova.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Mantenha os dedos fora da tela enquanto toca na parte de trás: segure o telefone pelas laterais.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Toque mais rápido, um toque logo após o outro.</string>
-    <string name="gesture_trainer_advice_swipe_hold">O dedo é levantado cedo demais após o deslize. Um valor menor em <xliff:g id="setting">%1$s</xliff:g> permite manter por menos tempo.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Os toques na parte de trás estão fracos. Um valor maior em <xliff:g id="setting">%1$s</xliff:g> detecta toques mais leves e pode detectar batidas como toques.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Os dedos giraram <xliff:g id="degrees">%1$.0f</xliff:g> graus, e a partir de <xliff:g id="limit">%2$.0f</xliff:g> graus o movimento é uma rotação.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Mova os dedos em linha reta, aproximando-os ou afastando-os, não em arco um ao redor do outro.</string>

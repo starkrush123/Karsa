@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">Batareya tejagichi fondagi ilovalarni toʻxtatadigan telefonlarda Karsa ishlashini davom ettiradi.</string>
     <string name="wallpaper_image_set">Fon uchun rasm oʻrnatildi</string>
     <string name="wallpaper_image_failed">Bu rasmdan foydalanib boʻlmaydi</string>
-    <string name="title_pref_swipe_hold_time">Surishdan keyin ushlab turish vaqti</string>
     <string name="shortcut_touch_click_action">Bosish orqali faollashtirish</string>
     <string name="title_pref_shortcut_up_and_hold">Tepaga surish va ushlab turish</string>
     <string name="title_pref_shortcut_down_and_hold">Pastga surish va ushlab turish</string>
@@ -2121,7 +2120,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Pastki oʻng burchakka uch marta teginish</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Pastki oʻng burchakka ikki marta teginib ushlab turish</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Pastki oʻng burchakka uch marta teginib ushlab turish</string>
-    <string name="title_pref_swipe_start_time">Imo-ishorani boshlash vaqti</string>
     <string name="title_pref_swipe_distance">Surish masofasi</string>
     <string name="value_swipe_distance_very_short">Juda qisqa (0,5 sm)</string>
     <string name="value_swipe_distance_short_default">Qisqa (0,7 sm, standart)</string>

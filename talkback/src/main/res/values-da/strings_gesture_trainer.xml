@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Sæt fingeren helt ind i hjørnet, så den rører begge kanter.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Løft hurtigere efter at have rørt hjørnet.</string>
     <string name="gesture_trainer_close_to_limit">Tæt på grænsen: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Strygninger starter langsomt. En længere <xliff:g id="setting">%1$s</xliff:g> tillader en langsommere start.</string>
     <string name="gesture_trainer_advice_tap_time">Tryk er langsomme. En længere <xliff:g id="setting">%1$s</xliff:g> tillader langsommere tryk.</string>
     <string name="gesture_trainer_advice_edge_width">Strygninger starter for langt fra kanten. En større <xliff:g id="setting">%1$s</xliff:g> gør også strygninger, der starter nær en kant, til kantstrygninger.</string>
     <string name="gesture_trainer_advice_corner_size">Tryk lander uden for hjørnet. En større <xliff:g id="setting">%1$s</xliff:g> gør hjørnerne større.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Hold telefonen stille et øjeblik, før du trykker, og hold den løst, så din hånd ikke bevæger den.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Hold fingrene væk fra skærmen, mens du trykker på bagsiden: hold telefonen i siderne.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Tryk hurtigere, det ene tryk lige efter det andet.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Fingeren løftes for tidligt efter strygningen. En kortere <xliff:g id="setting">%1$s</xliff:g> tillader et kortere hold.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Tryk på bagsiden er lette. En højere <xliff:g id="setting">%1$s</xliff:g> registrerer lettere tryk og kan registrere stød som tryk.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Fingrene drejede <xliff:g id="degrees">%1$.0f</xliff:g> grader, og fra <xliff:g id="limit">%2$.0f</xliff:g> grader er bevægelsen en drejning.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Bevæg fingrene i en lige linje mod eller fra hinanden, ikke i en bue om hinanden.</string>

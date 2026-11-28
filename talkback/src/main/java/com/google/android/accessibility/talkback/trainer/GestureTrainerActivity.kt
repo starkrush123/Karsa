@@ -741,14 +741,9 @@ class GestureTrainerActivity : AppCompatActivity() {
     fun add(kind: FindingKind, text: Int, setting: Int) {
       if (kind in kinds && (text to setting) !in advice) advice += text to setting
     }
-    if (exercise.shape is Shape.Swipe && exercise.shape.fingers == 1) {
-      add(FindingKind.SLOW_START, R.string.gesture_trainer_advice_start_time, R.string.pref_swipe_start_time_key)
-      add(FindingKind.BECAME_EXPLORATION, R.string.gesture_trainer_advice_start_time, R.string.pref_swipe_start_time_key)
-    }
     if (exercise.shape is Shape.Taps && exercise.shape.fingers == 1) {
       add(FindingKind.TAPS_TOO_SLOW, R.string.gesture_trainer_advice_tap_time, R.string.pref_multi_tap_timeout_key)
     }
-    add(FindingKind.SWIPE_HOLD_TOO_SHORT, R.string.gesture_trainer_advice_swipe_hold, R.string.pref_swipe_hold_time_key)
     add(
       FindingKind.BACK_TAP_TOO_LIGHT,
       R.string.gesture_trainer_advice_back_tap_sensitivity,
@@ -782,13 +777,11 @@ class GestureTrainerActivity : AppCompatActivity() {
   private fun settingTitle(key: Int): String =
     getString(
       when (key) {
-        R.string.pref_swipe_start_time_key -> R.string.title_pref_swipe_start_time
         R.string.pref_multi_tap_timeout_key -> R.string.title_pref_multi_tap_timeout
         R.string.pref_edge_zone_mm_key -> R.string.title_pref_edge_zone_mm
         R.string.pref_corner_size_mm_key -> R.string.title_pref_corner_size_mm
         R.string.pref_screen_edge_menu_left_key -> R.string.title_pref_edge_menu_left
         R.string.pref_screen_edge_menu_right_key -> R.string.title_pref_edge_menu_right
-        R.string.pref_swipe_hold_time_key -> R.string.title_pref_swipe_hold_time
         R.string.pref_back_tap_sensitivity_key -> R.string.title_pref_back_tap_sensitivity
         R.string.pref_shake_sensitivity_key -> R.string.title_pref_shake_sensitivity
         R.string.pref_two_stroke_swipe_time_key -> R.string.title_pref_two_stroke_swipe_time

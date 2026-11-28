@@ -263,7 +263,6 @@
     <string name="gesture_trainer_tip_edge_start_too_far">Zacznij na samej krawędzi, z opuszkiem częściowo poza ekranem.</string>
     <string name="gesture_trainer_tip_corner_missed">Połóż palec w samym rogu, tak by dotykał obu krawędzi.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Po dotknięciu rogu podnieś palec szybciej.</string>
-    <string name="gesture_trainer_advice_start_time">Przesunięcia zaczynają się powoli. Dłuższa wartość opcji <xliff:g id="setting">%1$s</xliff:g> pozwala na wolniejszy początek.</string>
     <string name="gesture_trainer_advice_tap_time">Stuknięcia są wolne. Dłuższa wartość opcji <xliff:g id="setting">%1$s</xliff:g> pozwala na wolniejsze stuknięcia.</string>
     <string name="gesture_trainer_advice_edge_width">Przesunięcia zaczynają się za daleko od krawędzi. Większa wartość opcji <xliff:g id="setting">%1$s</xliff:g> zmienia też przesunięcia zaczynające się blisko krawędzi w przesunięcia od krawędzi.</string>
     <string name="gesture_trainer_advice_corner_size">Stuknięcia trafiają poza róg. Większa wartość opcji <xliff:g id="setting">%1$s</xliff:g> powiększa rogi.</string>
@@ -280,7 +279,6 @@
     <string name="gesture_trainer_no_accelerometer">To ćwiczenie wymaga akcelerometru. Żaden nie jest dostępny.</string>
     <string name="gesture_trainer_tip_swipe_hold_too_short">Po przesunięciu trzymaj palec nieruchomo na ekranie przez cały czas przytrzymania. Potem podnieś.</string>
     <string name="gesture_trainer_tip_back_tap_too_light">Stukaj mocniej, opuszkiem lub paznokciem, blisko środka tyłu telefonu.</string>
-    <string name="gesture_trainer_advice_swipe_hold">Palec podnosi się za wcześnie po przesunięciu. Krótsza wartość opcji <xliff:g id="setting">%1$s</xliff:g> pozwala na krótsze przytrzymanie.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Stuknięcia w tył są słabe. Wyższa wartość opcji <xliff:g id="setting">%1$s</xliff:g> wykrywa słabsze stuknięcia i może wykrywać wstrząsy jako stuknięcia.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Palce obróciły się o <xliff:g id="degrees">%1$.0f</xliff:g> stopni, a od <xliff:g id="limit">%2$.0f</xliff:g> stopni ruch jest obrotem.</string>
     <string name="gesture_trainer_finding_other_gesture">Ruch pasował zamiast tego do tamtego gestu.</string>

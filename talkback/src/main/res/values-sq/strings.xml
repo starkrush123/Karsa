@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">Mban Karsa në punë në telefonat ku kursyesi i baterisë ndalon aplikacionet në sfond.</string>
     <string name="wallpaper_image_set">Imazhi i sfondit u caktua</string>
     <string name="wallpaper_image_failed">Ky imazh nuk mund të përdoret</string>
-    <string name="title_pref_swipe_hold_time">Koha e mbajtjes pas rrëshqitjes</string>
     <string name="shortcut_touch_click_action">Aktivizo me prekje</string>
     <string name="title_pref_shortcut_up_and_hold">Rrëshqit lart dhe mbaj shtypur</string>
     <string name="title_pref_shortcut_down_and_hold">Rrëshqit poshtë dhe mbaj shtypur</string>
@@ -2121,7 +2120,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">Trokit tri herë në cepin e poshtëm djathtas</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Trokit dy herë dhe mbaj cepin e poshtëm djathtas</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Trokit tri herë dhe mbaj cepin e poshtëm djathtas</string>
-    <string name="title_pref_swipe_start_time">Koha e fillimit të gjestit</string>
     <string name="title_pref_swipe_distance">Distanca e rrëshqitjes</string>
     <string name="value_swipe_distance_very_short">Shumë e shkurtër (0,5 cm)</string>
     <string name="value_swipe_distance_short_default">E shkurtër (0,7 cm, parazgjedhja)</string>

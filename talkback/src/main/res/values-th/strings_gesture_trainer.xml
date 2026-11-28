@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">วางนิ้วตรงมุมพอดี ให้สัมผัสขอบทั้งสอง</string>
     <string name="gesture_trainer_tip_corner_tap_slow">ยกนิ้วให้เร็วขึ้นหลังสัมผัสมุม</string>
     <string name="gesture_trainer_close_to_limit">ใกล้ขีดจำกัด: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">การปัดเริ่มช้า <xliff:g id="setting">%1$s</xliff:g> ที่ยาวขึ้นจะยอมให้เริ่มช้าลงได้</string>
     <string name="gesture_trainer_advice_tap_time">การแตะช้า <xliff:g id="setting">%1$s</xliff:g> ที่ยาวขึ้นจะยอมให้แตะช้าลงได้</string>
     <string name="gesture_trainer_advice_edge_width">การปัดเริ่มไกลจากขอบเกินไป <xliff:g id="setting">%1$s</xliff:g> ที่มากขึ้นจะทำให้การปัดที่เริ่มใกล้ขอบกลายเป็นการปัดจากขอบด้วย</string>
     <string name="gesture_trainer_advice_corner_size">การแตะอยู่นอกมุม <xliff:g id="setting">%1$s</xliff:g> ที่มากขึ้นจะทำให้มุมใหญ่ขึ้น</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">ถือโทรศัพท์ให้นิ่งสักครู่ก่อนแตะ และถือหลวมๆ เพื่อไม่ให้มือทำให้โทรศัพท์ขยับ</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">อย่าให้นิ้วสัมผัสหน้าจอขณะแตะด้านหลัง ให้จับโทรศัพท์ที่ด้านข้าง</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">แตะให้เร็วขึ้น แตะต่อเนื่องกันทันที</string>
-    <string name="gesture_trainer_advice_swipe_hold">นิ้วยกขึ้นเร็วเกินไปหลังการปัด <xliff:g id="setting">%1$s</xliff:g> ที่สั้นลงจะยอมให้ค้างสั้นลงได้</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">การแตะด้านหลังเบา <xliff:g id="setting">%1$s</xliff:g> ที่สูงขึ้นจะตรวจจับการแตะที่เบากว่าได้ และอาจตรวจจับการกระแทกเป็นการแตะ</string>
     <string name="gesture_trainer_finding_turned_in_pinch">นิ้วหมุน <xliff:g id="degrees">%1$.0f</xliff:g> องศา และตั้งแต่ <xliff:g id="limit">%2$.0f</xliff:g> องศา การเคลื่อนไหวจะนับเป็นการหมุน</string>
     <string name="gesture_trainer_tip_turned_in_pinch">เคลื่อนนิ้วเป็นเส้นตรงเข้าหาหรือออกจากกัน ไม่ใช่เป็นวงโค้งรอบกัน</string>

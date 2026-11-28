@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">আঙুলটি ঠিক কোণে রাখুন, দুই প্রান্ত স্পর্শ করে।</string>
     <string name="gesture_trainer_tip_corner_tap_slow">কোণ স্পর্শ করার পরে দ্রুত তুলুন।</string>
     <string name="gesture_trainer_close_to_limit">সীমার কাছাকাছি: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">সোয়াইপ ধীরে শুরু হয়। <xliff:g id="setting">%1$s</xliff:g> বাড়ালে ধীর শুরু অনুমোদিত হয়।</string>
     <string name="gesture_trainer_advice_tap_time">ট্যাপ ধীর। <xliff:g id="setting">%1$s</xliff:g> বাড়ালে ধীর ট্যাপ অনুমোদিত হয়।</string>
     <string name="gesture_trainer_advice_edge_width">সোয়াইপ প্রান্ত থেকে খুব দূরে শুরু হয়। <xliff:g id="setting">%1$s</xliff:g> বাড়ালে প্রান্তের কাছে শুরু হওয়া সোয়াইপও প্রান্তের সোয়াইপ হয়ে যায়।</string>
     <string name="gesture_trainer_advice_corner_size">ট্যাপ কোণের বাইরে পড়ে। <xliff:g id="setting">%1$s</xliff:g> বাড়ালে কোণ বড় হয়।</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">ট্যাপ করার আগে এক মুহূর্ত ফোনটি স্থির রাখুন, এবং আলগা করে ধরুন যাতে আপনার হাত এটি না নাড়ায়।</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">পিছনে ট্যাপ করার সময় আঙুল স্ক্রিন থেকে দূরে রাখুন: ফোনটি দুই পাশ ধরে রাখুন।</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">দ্রুত ট্যাপ করুন, একটির ঠিক পরে আরেকটি।</string>
-    <string name="gesture_trainer_advice_swipe_hold">সোয়াইপের পরে আঙুল খুব তাড়াতাড়ি ওঠে। <xliff:g id="setting">%1$s</xliff:g> কমালে কম সময় ধরে রাখা অনুমোদিত হয়।</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">পিছনে ট্যাপ হালকা। <xliff:g id="setting">%1$s</xliff:g> বাড়ালে হালকা ট্যাপও শনাক্ত হয়, এবং ধাক্কাকেও ট্যাপ হিসেবে শনাক্ত করতে পারে।</string>
     <string name="gesture_trainer_finding_turned_in_pinch">আঙুলগুলি <xliff:g id="degrees">%1$.0f</xliff:g> ডিগ্রি ঘুরেছে, আর <xliff:g id="limit">%2$.0f</xliff:g> ডিগ্রি থেকে নড়াচড়াটি ঘোরানো হিসেবে গণ্য হয়।</string>
     <string name="gesture_trainer_tip_turned_in_pinch">আঙুলগুলি সোজা লাইনে একে অপরের দিকে বা দূরে সরান, একে অপরের চারপাশে বৃত্তচাপে নয়।</string>

@@ -49,7 +49,7 @@ Setiap geseran satu jari, geseran bolak-balik, dan geseran sudut memiliki versi 
 
 Jeda yang lebih singkat daripada waktu tahan saat gerakan sudut atau bolak-balik berbelok tetap menjadi bagian dari geseran tersebut. Jeda yang lebih lama menjadi geser dan tahan pada arah pertama, jika arah tersebut memiliki perintah.
 
-Ke-16 gerakan ini berada di bagian akhir kategori **1 jari**, **1 jari bolak-balik**, dan **Gerakan berbentuk sudut dengan 1 jari**, dan secara default tidak melakukan apa pun. Geser dan tahan tanpa perintah tidak dikenali, sehingga geseran bekerja seperti biasa hingga Anda menetapkan perintah padanya. **Waktu tahan setelah geser** mengatur lama jari diam. Lihat [](#gestures-timing). Tidak tersedia di jam tangan.
+Ke-16 gerakan ini berada di bagian akhir kategori **1 jari**, **1 jari bolak-balik**, dan **Gerakan berbentuk sudut dengan 1 jari**, dan secara default tidak melakukan apa pun. Geser dan tahan tanpa perintah tidak dikenali, sehingga geseran bekerja seperti biasa hingga Anda menetapkan perintah padanya. Waktu tahannya adalah 0,25 detik. Tidak tersedia di jam tangan.
 
 #### Geseran dua tarikan {#gestures-two-stroke}
 
@@ -210,14 +210,14 @@ Setiap gerakan ini memberi tambahan 3 detik. Gerakan lain mengakhiri Tugas cepat
 
 Saat **Karsa menangani geser dua jari** nonaktif, geseran dua jari diteruskan ke aplikasi, yang menggunakannya untuk menggulir, dan keempat geseran dua jari di layar **Gerakan** menampilkan "tidak dapat disesuaikan". Saat aktif, geseran dua jari menjalankan perintah yang ditetapkan padanya, dan gerakan **Gerakan berbentuk sudut dengan 2 jari** tersedia. Di layar kunci dan layar utama, gerakan untuk **Gulir ke atas** mengirim geseran ke atas sebagai gantinya, yang membuka kunci ponsel atau menampilkan PIN, pola, atau sandi, atau membuka daftar aplikasi. Setelan ini memerlukan Android 11 atau yang lebih baru.
 
+Di layar utama, geseran tiga jari ke atas yang ditetapkan ke **Gulir maju** atau **Gulir ke atas** juga membuka daftar aplikasi kecuali fokus berada di dalam widget yang dapat digulir vertikal, baik saat **Karsa menangani geser dua jari** aktif maupun nonaktif.
+
 #### Setelan waktu {#gestures-timing}
 
 - **Waktu antara ketukan satu jari**: berapa lama Karsa menunggu ketukan lanjutan sebelum memutuskan bahwa gerakan ketukan satu jari selesai, dari 0,1 hingga 2 detik. Default-nya adalah 0,25 detik. Waktu lebih singkat membuat ketukan dua kali satu jari merespons lebih cepat, tetapi ketukan dua kali yang lambat dapat terhitung sebagai dua ketukan terpisah. Dengan waktu lebih lama, dua ketukan pada item dalam rentang itu akan mengaktifkannya, dan ketukan sudut serta ketukan tunggal multijari menunggu lebih lama. Dengan waktu lebih dari 0,3 detik, ketukan tunggal memfokuskan item di bawah jari 0,25 detik setelah jari diangkat, dan ketukan kedua dalam rentang waktu itu tetap mengaktifkan item tersebut. Ketukan dengan dua jari atau lebih selalu memberi waktu setidaknya 0,25 detik antar-ketukan.
-- **Waktu tahan setelah geser**: berapa lama jari diam setelah geseran untuk gerakan geser dan tahan, dari 0,1 hingga 0,5 detik. Default-nya adalah 0,25 detik. Lihat [](#gestures-swipe-and-hold).
-- **Waktu mulai gerakan**: berapa lama geseran satu jari boleh bergerak pada sentimeter pertamanya sebelum sentuhan berubah menjadi eksplorasi sentuhan, dari 0,15 hingga 2 detik. Default-nya adalah 0,15 detik. Pilih waktu lebih lama jika geseran yang lambat sering memicu eksplorasi sentuhan.
 - **Waktu antara geseran dua tarikan**: berapa lama setelah satu geseran, geseran kedua dari geseran dua tarikan dapat dimulai: **Nonaktif**, 0,25, 0,5, 1, 1,5, atau 2 detik. Default-nya adalah **Nonaktif**, yang menonaktifkan geseran dua tarikan dan menyembunyikan kategorinya. Lihat [](#gestures-two-stroke).
 
-Setelan ini memerlukan pengenalan gerakan oleh Karsa. Lihat [](#gestures-recognition). **Waktu tahan setelah geser**, **Waktu mulai gerakan**, dan **Waktu antara geseran dua tarikan** tidak tersedia di jam tangan.
+Setelan ini memerlukan pengenalan gerakan oleh Karsa. Lihat [](#gestures-recognition). **Waktu antara geseran dua tarikan** tidak tersedia di jam tangan.
 
 #### Kenali geseran sebelum jari diangkat {#gestures-swipes-before-lift}
 

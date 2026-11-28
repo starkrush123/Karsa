@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">இரு விளிம்புகளையும் தொடுமாறு விரலைச் சரியாக மூலையில் வையுங்கள்.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">மூலையைத் தொட்ட பிறகு வேகமாக விரலை எடுங்கள்.</string>
     <string name="gesture_trainer_close_to_limit">வரம்புக்கு அருகில்: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">ஸ்வைப்கள் மெதுவாகத் தொடங்குகின்றன. நீண்ட <xliff:g id="setting">%1$s</xliff:g> மெதுவான தொடக்கத்தை அனுமதிக்கும்.</string>
     <string name="gesture_trainer_advice_tap_time">தட்டல்கள் மெதுவாக உள்ளன. நீண்ட <xliff:g id="setting">%1$s</xliff:g> மெதுவான தட்டல்களை அனுமதிக்கும்.</string>
     <string name="gesture_trainer_advice_edge_width">ஸ்வைப்கள் விளிம்பிலிருந்து மிகத் தொலைவில் தொடங்குகின்றன. பெரிய <xliff:g id="setting">%1$s</xliff:g> விளிம்புக்கு அருகில் தொடங்கும் ஸ்வைப்களையும் விளிம்பு ஸ்வைப்களாக மாற்றும்.</string>
     <string name="gesture_trainer_advice_corner_size">தட்டல்கள் மூலைக்கு வெளியே பதிகின்றன. பெரிய <xliff:g id="setting">%1$s</xliff:g> மூலைகளைப் பெரிதாக்கும்.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">தட்டுவதற்கு முன் ஃபோனைச் சிறிது நேரம் அசையாமல் பிடியுங்கள், உங்கள் கை அதை நகர்த்தாதவாறு தளர்வாகப் பிடியுங்கள்.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">பின்புறத்தில் தட்டும்போது விரல்களைத் திரையிலிருந்து விலக்கி வைத்திருங்கள்: ஃபோனை அதன் பக்கங்களில் பிடியுங்கள்.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">வேகமாகத் தட்டுங்கள், ஒரு தட்டலுக்குப் பின் உடனே அடுத்தது.</string>
-    <string name="gesture_trainer_advice_swipe_hold">ஸ்வைப்புக்குப் பிறகு விரல் மிக விரைவில் எடுக்கப்படுகிறது. குறுகிய <xliff:g id="setting">%1$s</xliff:g> குறுகிய பிடிப்பை அனுமதிக்கும்.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">பின்புறத் தட்டல்கள் இலேசாக உள்ளன. அதிக <xliff:g id="setting">%1$s</xliff:g> இலேசான தட்டல்களைக் கண்டறியும், மேலும் மோதல்களையும் தட்டல்களாகக் கண்டறியக்கூடும்.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">விரல்கள் <xliff:g id="degrees">%1$.0f</xliff:g> டிகிரி சுழன்றன, <xliff:g id="limit">%2$.0f</xliff:g> டிகிரியிலிருந்து அசைவு சுழற்சியாகும்.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">விரல்களை ஒன்றையொன்று சுற்றி வளைவாக அல்லாமல், நேர்கோட்டில் ஒன்றையொன்று நோக்கி அல்லது விலகி நகர்த்துங்கள்.</string>

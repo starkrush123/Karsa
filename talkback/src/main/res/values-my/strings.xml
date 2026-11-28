@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">ဘက်ထရီချွေတာစနစ်က နောက်ခံအက်ပ်များကို ရပ်တန့်သည့် ဖုန်းများတွင် Karsa ကို ဆက်လက်အလုပ်လုပ်စေသည်။</string>
     <string name="wallpaper_image_set">နောက်ခံပုံ ရုပ်ပုံကို သတ်မှတ်လိုက်ပြီ</string>
     <string name="wallpaper_image_failed">ဤပုံကို သုံး၍မရပါ</string>
-    <string name="title_pref_swipe_hold_time">ပွတ်ဆွဲပြီးနောက် ဖိထားချိန်</string>
     <string name="shortcut_touch_click_action">တို့၍ စသုံးရန်</string>
     <string name="title_pref_shortcut_up_and_hold">အပေါ်သို့ ပွတ်ဆွဲ၍ ဖိထားရန်</string>
     <string name="title_pref_shortcut_down_and_hold">အောက်သို့ ပွတ်ဆွဲ၍ ဖိထားရန်</string>
@@ -2120,7 +2119,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">ညာဘက်အောက်ထောင့်ကို သုံးချက်တို့ရန်</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">ညာဘက်အောက်ထောင့်ကို နှစ်ချက်တို့ပြီး ဖိထားရန်</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">ညာဘက်အောက်ထောင့်ကို သုံးချက်တို့ပြီး ဖိထားရန်</string>
-    <string name="title_pref_swipe_start_time">လက်ဟန် စတင်ချိန်</string>
     <string name="title_pref_swipe_distance">ပွတ်ဆွဲအကွာအဝေး</string>
     <string name="value_swipe_distance_very_short">အလွန်တို (0.5 စင်တီမီတာ)</string>
     <string name="value_swipe_distance_short_default">တို (0.7 စင်တီမီတာ၊ မူရင်း)</string>

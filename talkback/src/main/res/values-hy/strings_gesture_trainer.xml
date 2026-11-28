@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">Մատը դրեք հենց անկյունում՝ դիպչելով երկու եզրերին։</string>
     <string name="gesture_trainer_tip_corner_tap_slow">Անկյանը դիպչելուց հետո մատն ավելի արագ բարձրացրեք։</string>
     <string name="gesture_trainer_close_to_limit">Սահմանին մոտ՝ <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">Սահեցումները սկսվում են դանդաղ։ «<xliff:g id="setting">%1$s</xliff:g>»-ի ավելի երկար արժեքը թույլ է տալիս ավելի դանդաղ սկիզբ։</string>
     <string name="gesture_trainer_advice_tap_time">Հպումները դանդաղ են։ «<xliff:g id="setting">%1$s</xliff:g>»-ի ավելի երկար արժեքը թույլ է տալիս ավելի դանդաղ հպումներ։</string>
     <string name="gesture_trainer_advice_edge_width">Սահեցումները սկսվում են եզրից չափազանց հեռու։ «<xliff:g id="setting">%1$s</xliff:g>»-ի ավելի մեծ արժեքը նաև եզրի մոտից սկսվող սահեցումները դարձնում է եզրային սահեցումներ։</string>
     <string name="gesture_trainer_advice_corner_size">Հպումներն ընկնում են անկյունից դուրս։ «<xliff:g id="setting">%1$s</xliff:g>»-ի ավելի մեծ արժեքը մեծացնում է անկյունները։</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">Հպելուց առաջ մի պահ անշարժ պահեք հեռախոսը և պահեք այն թույլ, որպեսզի ձեր ձեռքը չշարժի այն։</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">Հետևի մասին հպելիս մատները հեռու պահեք էկրանից․ հեռախոսը բռնեք կողքերից։</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">Հպեք ավելի արագ՝ մեկ հպումը մյուսից անմիջապես հետո։</string>
-    <string name="gesture_trainer_advice_swipe_hold">Սահեցումից հետո մատը չափազանց շուտ է բարձրանում։ «<xliff:g id="setting">%1$s</xliff:g>»-ի ավելի կարճ արժեքը թույլ է տալիս ավելի կարճ պահում։</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">Հետևի մասին հպումները թույլ են։ «<xliff:g id="setting">%1$s</xliff:g>»-ի ավելի բարձր արժեքը ճանաչում է ավելի թույլ հպումներ և կարող է հարվածները ճանաչել որպես հպումներ։</string>
     <string name="gesture_trainer_finding_turned_in_pinch">Մատները պտտվեցին <xliff:g id="degrees">%1$.0f</xliff:g> աստիճան, իսկ <xliff:g id="limit">%2$.0f</xliff:g> աստիճանից սկսած շարժումը պտույտ է։</string>
     <string name="gesture_trainer_tip_turned_in_pinch">Մատները շարժեք ուղիղ գծով՝ իրար մոտ կամ իրարից հեռու, ոչ թե աղեղով՝ միմյանց շուրջ։</string>

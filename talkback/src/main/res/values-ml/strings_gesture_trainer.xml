@@ -169,7 +169,6 @@
     <string name="gesture_trainer_tip_corner_missed">രണ്ട് അരികുകളിലും സ്‌പർശിക്കുന്ന വിധം വിരൽ കൃത്യമായി മൂലയിൽ വയ്ക്കുക.</string>
     <string name="gesture_trainer_tip_corner_tap_slow">മൂലയിൽ സ്‌പർശിച്ച ശേഷം കൂടുതൽ വേഗത്തിൽ ഉയർത്തുക.</string>
     <string name="gesture_trainer_close_to_limit">പരിധിക്ക് അടുത്ത്: <xliff:g id="finding">%1$s</xliff:g></string>
-    <string name="gesture_trainer_advice_start_time">സ്വൈപ്പുകൾ പതുക്കെയാണ് തുടങ്ങുന്നത്. “<xliff:g id="setting">%1$s</xliff:g>” കൂട്ടിയാൽ കൂടുതൽ പതുക്കെയുള്ള തുടക്കം അനുവദിക്കും.</string>
     <string name="gesture_trainer_advice_tap_time">ടാപ്പുകൾ പതുക്കെയാണ്. “<xliff:g id="setting">%1$s</xliff:g>” കൂട്ടിയാൽ കൂടുതൽ പതുക്കെയുള്ള ടാപ്പുകൾ അനുവദിക്കും.</string>
     <string name="gesture_trainer_advice_edge_width">സ്വൈപ്പുകൾ അരികിൽ നിന്ന് വളരെ അകലെയാണ് തുടങ്ങുന്നത്. “<xliff:g id="setting">%1$s</xliff:g>” കൂട്ടിയാൽ, അരികിന് സമീപം തുടങ്ങുന്ന സ്വൈപ്പുകളും അരിക് സ്വൈപ്പുകളായി മാറും.</string>
     <string name="gesture_trainer_advice_corner_size">ടാപ്പുകൾ മൂലയ്ക്ക് പുറത്താണ് പതിക്കുന്നത്. “<xliff:g id="setting">%1$s</xliff:g>” കൂട്ടിയാൽ മൂലകൾ വലുതാകും.</string>
@@ -238,7 +237,6 @@
     <string name="gesture_trainer_tip_back_tap_moving">ടാപ്പ് ചെയ്യുന്നതിന് മുമ്പ് ഒരു നിമിഷം ഫോൺ അനങ്ങാതെ പിടിക്കുക, നിങ്ങളുടെ കൈ അതിനെ ചലിപ്പിക്കാതിരിക്കാൻ അയച്ച് പിടിക്കുക.</string>
     <string name="gesture_trainer_tip_back_tap_screen_touched">പിൻഭാഗത്ത് ടാപ്പ് ചെയ്യുമ്പോൾ വിരലുകൾ സ്ക്രീനിൽ നിന്ന് മാറ്റി വയ്ക്കുക: ഫോൺ വശങ്ങളിൽ പിടിക്കുക.</string>
     <string name="gesture_trainer_tip_back_taps_too_slow">കൂടുതൽ വേഗത്തിൽ, ഒന്നിനുപുറകെ ഒന്നായി ടാപ്പ് ചെയ്യുക.</string>
-    <string name="gesture_trainer_advice_swipe_hold">സ്വൈപ്പിന് ശേഷം വിരൽ വളരെ നേരത്തെ ഉയരുന്നു. “<xliff:g id="setting">%1$s</xliff:g>” കുറച്ചാൽ കുറഞ്ഞ സമയത്തെ പിടുത്തം അനുവദിക്കും.</string>
     <string name="gesture_trainer_advice_back_tap_sensitivity">പിൻഭാഗത്തെ ടാപ്പുകൾ നേരിയതാണ്. “<xliff:g id="setting">%1$s</xliff:g>” കൂട്ടിയാൽ കൂടുതൽ നേരിയ ടാപ്പുകൾ കണ്ടെത്തും, തട്ടലുകളെ ടാപ്പുകളായി കണ്ടെത്തിയേക്കാം.</string>
     <string name="gesture_trainer_finding_turned_in_pinch">വിരലുകൾ <xliff:g id="degrees">%1$.0f</xliff:g> ഡിഗ്രി തിരിഞ്ഞു, <xliff:g id="limit">%2$.0f</xliff:g> ഡിഗ്രി മുതൽ ചലനം ഒരു തിരിക്കലാണ്.</string>
     <string name="gesture_trainer_tip_turned_in_pinch">വിരലുകൾ നേർരേഖയിൽ പരസ്പരം അടുപ്പിക്കുകയോ അകറ്റുകയോ ചെയ്യുക, പരസ്പരം ചുറ്റി വളഞ്ഞല്ല.</string>

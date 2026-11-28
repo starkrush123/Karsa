@@ -1840,7 +1840,6 @@
     <string name="karsa_wallpaper_description">ਉਹਨਾਂ ਫ਼ੋਨਾਂ \'ਤੇ Karsa ਨੂੰ ਚਾਲੂ ਰੱਖਦਾ ਹੈ ਜਿਨ੍ਹਾਂ ਦੇ ਬੈਟਰੀ ਸੇਵਰ ਬੈਕਗ੍ਰਾਊਂਡ ਐਪਾਂ ਨੂੰ ਬੰਦ ਕਰ ਦਿੰਦੇ ਹਨ।</string>
     <string name="wallpaper_image_set">ਵਾਲਪੇਪਰ ਚਿੱਤਰ ਸੈੱਟ ਕੀਤਾ ਗਿਆ</string>
     <string name="wallpaper_image_failed">ਇਹ ਚਿੱਤਰ ਵਰਤਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ</string>
-    <string name="title_pref_swipe_hold_time">ਸਵਾਈਪ ਤੋਂ ਬਾਅਦ ਦਬਾ ਕੇ ਰੱਖਣ ਦਾ ਸਮਾਂ</string>
     <string name="shortcut_touch_click_action">ਟੈਪ ਨਾਲ ਕਿਰਿਆਸ਼ੀਲ ਕਰੋ</string>
     <string name="title_pref_shortcut_up_and_hold">ਉੱਪਰ ਵੱਲ ਸਵਾਈਪ ਕਰੋ ਅਤੇ ਦਬਾ ਕੇ ਰੱਖੋ</string>
     <string name="title_pref_shortcut_down_and_hold">ਹੇਠਾਂ ਸਵਾਈਪ ਕਰੋ ਅਤੇ ਦਬਾ ਕੇ ਰੱਖੋ</string>
@@ -2121,7 +2120,6 @@
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap">ਹੇਠਲੇ ਸੱਜੇ ਕੋਨੇ ਤੇ ਤਿੰਨ ਵਾਰ ਟੈਪ ਕਰੋ</string>
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">ਹੇਠਲੇ ਸੱਜੇ ਕੋਨੇ ਤੇ ਡਬਲ ਟੈਪ ਕਰਕੇ ਦਬਾਈ ਰੱਖੋ</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">ਹੇਠਲੇ ਸੱਜੇ ਕੋਨੇ ਤੇ ਤਿੰਨ ਵਾਰ ਟੈਪ ਕਰਕੇ ਦਬਾਈ ਰੱਖੋ</string>
-    <string name="title_pref_swipe_start_time">ਇਸ਼ਾਰਾ ਸ਼ੁਰੂ ਹੋਣ ਦਾ ਸਮਾਂ</string>
     <string name="title_pref_swipe_distance">ਸਵਾਈਪ ਦੂਰੀ</string>
     <string name="value_swipe_distance_very_short">ਬਹੁਤ ਛੋਟੀ (0.5 ਸੈਂ.ਮੀ.)</string>
     <string name="value_swipe_distance_short_default">ਛੋਟੀ (0.7 ਸੈਂ.ਮੀ., ਡਿਫੌਲਟ)</string>
