@@ -1298,7 +1298,7 @@
   <string name="talkback_keep_on_button">Biarkan aktif</string>
   <string name="talkback_speech_bubble_label">@string/talkback_label</string>
   <string name="close_string">Tutup</string>
-  <string name="talkback_label">SandFly</string>
+  <string name="talkback_label">Karsa</string>
     <string name="title_pref_tts_engine">Mesin text-to-speech</string>
     <string name="title_pref_system_tts_settings">Setelan text-to-speech sistem</string>
     <string name="title_selector_vertical_navigation">Navigasi vertikal</string>

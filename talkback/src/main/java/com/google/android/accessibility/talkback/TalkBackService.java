@@ -301,7 +301,6 @@ import com.google.android.accessibility.talkback.scripting.ScriptServices;
 import com.google.android.accessibility.talkback.scripting.Scripts;
 import com.google.android.accessibility.talkback.selector.SelectorController;
 import com.google.android.accessibility.talkback.selector.SelectorController.SelectorEventNotifier;
-import com.google.android.accessibility.talkback.sandflyai.SandflyAi;
 import com.google.android.accessibility.talkback.screenelements.ScreenElements;
 import com.google.android.accessibility.talkback.distribution.Distribution;
 import com.google.android.accessibility.talkback.shizuku.ShizukuClipboard;
@@ -1243,9 +1242,6 @@ public class TalkBackService extends AccessibilityServiceCompat
     passwordFocusHandler.removeCallbacks(readPasswordFocus);
     SpeechHistory.stop();
     ClipboardHistoryOverlay.close();
-    if (SandflyAi.getFeatures() != null) {
-      SandflyAi.getFeatures().onServiceDestroyed(this);
-    }
     HandwritingKeyboardHost.setFeedback(null);
     SandFlyKeyboardHost.setFeedback(null);
     SandFlyKeyboardHost.setSuggestionStopper(null);
@@ -2811,9 +2807,6 @@ public class TalkBackService extends AccessibilityServiceCompat
     ShizukuGrants.onServiceConnected(this);
     ScreenElements.attach(this, () -> pipeline == null ? null : pipeline.getFeedbackReturner());
     SpeechHistory.start();
-    if (SandflyAi.getFeatures() != null) {
-      SandflyAi.getFeatures().onServiceConnected(this);
-    }
     // Turns Backtalk under its old app ID off, before this one says it is on.
     AppIdHandOver.onServiceConnected(this, this::refreshGestureDetection);
 

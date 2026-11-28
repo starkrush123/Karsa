@@ -164,7 +164,6 @@ import com.google.android.accessibility.talkback.applauncher.BrailleScreenInputH
 import com.google.android.accessibility.talkback.braillecommands.BrailleCommands;
 import com.google.android.accessibility.talkback.handwriting.HandwritingAppLauncher;
 import com.google.android.accessibility.talkback.handwriting.HandwritingCommand;
-import com.google.android.accessibility.talkback.sandflyai.SandflyAi;
 import com.google.android.accessibility.talkback.speech.LanguageSwitchCommands;
 import com.google.android.accessibility.talkback.selector.ReadingControlLists;
 import com.google.android.accessibility.talkback.translation.TranslateCommand;
@@ -1694,13 +1693,6 @@ public class GestureController {
               on
                   ? R.string.identify_languages_from_words_now_on
                   : R.string.identify_languages_from_words_now_off));
-    } else if (SandflyAi.getFeatures() != null
-        && action.equals(service.getString(R.string.shortcut_value_ai_agent))) {
-      SandflyAi.getFeatures().startAgent(service);
-      result = true;
-    } else if (SandflyAi.getFeatures() != null
-        && SandflyAi.getFeatures().runCommand(service, action)) {
-      result = true;
     } else if (FeatureFlagReader.enableSpeechPitchKeyboard(service)
         && action.equals(service.getString(R.string.shortcut_value_speech_pitch_decrease))) {
       result = speechRateAndPitchActor.changeSpeechPitch(false);

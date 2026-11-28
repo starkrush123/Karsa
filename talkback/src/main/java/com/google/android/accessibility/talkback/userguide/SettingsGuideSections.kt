@@ -23,7 +23,6 @@ import android.os.Bundle
 import androidx.fragment.app.Fragment
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.commands.AppGesturesFragment
-import com.google.android.accessibility.talkback.sandflyai.SandflyAi
 import com.google.android.accessibility.utils.preference.SettingsHelp
 
 /**
@@ -35,9 +34,6 @@ object SettingsGuideSections : SettingsHelp.Provider {
   private const val TALKBACK = "com.google.android.accessibility.talkback"
   private const val BRAILLE = "com.google.android.accessibility.braille"
   private const val BRAILLE_IME = "com.google.android.accessibility.brailleime"
-
-  /** The SandFly Pro settings screen, whose class is in the SandFly AI module. */
-  const val PRO_SETTINGS = "pro-settings"
 
   /** The app keyboard shortcuts screen, which is the app gestures screen opened from Keyboard shortcuts. */
   const val APP_KEYBOARD_SHORTCUTS = "keyboards-app-shortcuts"
@@ -219,8 +215,7 @@ object SettingsGuideSections : SettingsHelp.Provider {
       arguments?.getString(AppGesturesFragment.ARG_SHOWN_FROM) == AppGesturesFragment.FROM_KEYBOARD_SHORTCUTS) {
       return APP_KEYBOARD_SHORTCUTS
     }
-    SECTIONS[className]?.let { return it }
-    return if (className == SandflyAi.features?.settingsFragment) PRO_SETTINGS else null
+    return SECTIONS[className]
   }
 
   override fun helpIntent(activity: Activity, screen: Fragment?): Intent? {

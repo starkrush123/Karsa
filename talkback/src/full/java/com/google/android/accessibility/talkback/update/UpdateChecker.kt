@@ -66,7 +66,7 @@ data class UpdateInfo(
  */
 object UpdateChecker {
   private const val TAG = "UpdateChecker"
-  private const val RELEASES_URL = "https://api.github.com/repos/aaron-gh/SandFly/releases/"
+  private const val RELEASES_URL = "https://api.github.com/repos/starkrush123/Karsa/releases/"
 
   /** The latest stable release. */
   private const val STABLE_RELEASE_URL = RELEASES_URL + "latest"
@@ -74,13 +74,13 @@ object UpdateChecker {
   /** The rolling pre-release of development builds. */
   private const val DEV_RELEASE_URL = RELEASES_URL + "tags/dev"
 
-  /** SandFly's latest stable release, which Backtalk Aaron moves to. */
+  /** Latest stable release for app-ID migration checks. */
   private const val MOVE_RELEASE_URL = STABLE_RELEASE_URL
 
   /** The phone build. */
-  @VisibleForTesting const val PHONE_APK_NAME = "sandfly.apk"
+  @VisibleForTesting const val PHONE_APK_NAME = "karsa.apk"
   /** The watch build, so that a watch never installs the phone app. */
-  @VisibleForTesting const val WATCH_APK_NAME = "sandfly-wear.apk"
+  @VisibleForTesting const val WATCH_APK_NAME = "karsa-wear.apk"
   /** SandFly's phone and watch builds, for the move from Backtalk Aaron. */
   @VisibleForTesting const val MOVE_PHONE_APK_NAME = PHONE_APK_NAME
   @VisibleForTesting const val MOVE_WATCH_APK_NAME = WATCH_APK_NAME

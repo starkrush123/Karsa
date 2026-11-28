@@ -26,7 +26,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class UpdateCheckerTest {
-  private fun release(build: Int, vararg commits: String, apk: String = "sandfly.apk"): String =
+  private fun release(build: Int, vararg commits: String, apk: String = "karsa.apk"): String =
     JSONObject()
       .put("body", (listOf("build: $build", "") + commits.map { "- $it" }).joinToString("\n"))
       .put(
@@ -47,7 +47,7 @@ class UpdateCheckerTest {
       .put("url", "https://api.github.com/repos/a/b/releases/assets/1")
     val update = UpdateChecker.parseRelease(json.toString(), 10, "")
     assertEquals("https://api.github.com/repos/a/b/releases/assets/1", update!!.apiDownloadUrl)
-    assertEquals("https://example.com/sandfly.apk", update.downloadUrl)
+    assertEquals("https://example.com/karsa.apk", update.downloadUrl)
   }
 
   @Test
@@ -101,11 +101,11 @@ class UpdateCheckerTest {
 
   @Test
   fun moveIsOfferedWhateverTheBuild() {
-    val json = release(5, "bbbbbbb SandFly", "aaaaaaa Old", apk = "sandfly.apk")
+    val json = release(5, "bbbbbbb SandFly", "aaaaaaa Old", apk = "karsa.apk")
     val move = UpdateChecker.parseMove(json, "aaaaaaa0")
     assertTrue(move!!.move)
     assertEquals(5, move.build)
-    assertEquals("https://example.com/sandfly.apk", move.downloadUrl)
+    assertEquals("https://example.com/karsa.apk", move.downloadUrl)
     assertEquals(listOf("SandFly"), move.changes)
   }
 
@@ -134,8 +134,8 @@ class UpdateCheckerTest {
       .getJSONArray("assets")
       .put(
         JSONObject()
-          .put("name", "sandfly-wear.apk")
-          .put("browser_download_url", "https://example.com/sandfly-wear.apk")
+          .put("name", "karsa-wear.apk")
+          .put("browser_download_url", "https://example.com/karsa-wear.apk")
       )
     return release.toString()
   }
@@ -144,11 +144,11 @@ class UpdateCheckerTest {
   fun eachDeviceGetsItsOwnBuild() {
     val json = releaseWithBothBuilds(11)
     assertEquals(
-      "https://example.com/sandfly.apk",
+      "https://example.com/karsa.apk",
       UpdateChecker.parseRelease(json, 10, "", UpdateChecker.PHONE_APK_NAME)!!.downloadUrl,
     )
     assertEquals(
-      "https://example.com/sandfly-wear.apk",
+      "https://example.com/karsa-wear.apk",
       UpdateChecker.parseRelease(json, 10, "", UpdateChecker.WATCH_APK_NAME)!!.downloadUrl,
     )
   }

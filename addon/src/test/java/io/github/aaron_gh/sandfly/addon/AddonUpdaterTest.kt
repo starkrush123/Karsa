@@ -11,22 +11,22 @@ class AddonUpdaterTest {
 
   @Test
   fun aNewerBuildWithTheAddOnIsAnUpdate() {
-    val result = AddonUpdater.parse(release(1300, "sandfly.apk", "sandfly-addon.apk"), 1250)
+    val result = AddonUpdater.parse(release(1300, "karsa.apk", "karsa-addon.apk"), 1250)
     assertEquals(
-      AddonUpdater.Result.Available(AddonUpdater.Update("0.4.0", 1300, "https://github.com/x/sandfly-addon.apk", 700000)),
+      AddonUpdater.Result.Available(AddonUpdater.Update("0.4.0", 1300, "https://github.com/x/karsa-addon.apk", 700000)),
       result,
     )
   }
 
   @Test
   fun theSameOrOlderBuildIsCurrent() {
-    assertEquals(AddonUpdater.Result.Current, AddonUpdater.parse(release(1250, "sandfly-addon.apk"), 1250))
-    assertEquals(AddonUpdater.Result.Current, AddonUpdater.parse(release(1200, "sandfly-addon.apk"), 1250))
+    assertEquals(AddonUpdater.Result.Current, AddonUpdater.parse(release(1250, "karsa-addon.apk"), 1250))
+    assertEquals(AddonUpdater.Result.Current, AddonUpdater.parse(release(1200, "karsa-addon.apk"), 1250))
   }
 
   @Test
   fun aReleaseWithoutTheAddOnIsCurrent() {
-    assertEquals(AddonUpdater.Result.Current, AddonUpdater.parse(release(1300, "sandfly.apk"), 1250))
+    assertEquals(AddonUpdater.Result.Current, AddonUpdater.parse(release(1300, "karsa.apk"), 1250))
   }
 
   @Test

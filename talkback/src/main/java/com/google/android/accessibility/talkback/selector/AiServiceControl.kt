@@ -34,9 +34,7 @@ internal object AiServiceControl {
    */
   @JvmStatic
   fun services(prefs: SharedPreferences): List<AiProvider> =
-    AiProvider.choices(prefs).filter {
-      it != AiProvider.NONE && (it != AiProvider.SANDFLY_PRO || it.apiKey(prefs).isNotEmpty())
-    }
+    AiProvider.choices(prefs).filter { it != AiProvider.NONE }
 
   /**
    * The service after, or before, [current] in [services], as [ValueSteps] goes, or null with

@@ -1,17 +1,18 @@
-# SandFly
+# Karsa
+
+Karsa is a personal fork of [SandFly](https://github.com/aaron-gh/SandFly) under the Apache License 2.0. It installs as a separate Android screen reader, `io.github.starkrush123.karsa`, with its own signing key, settings, and GitHub releases, so it runs next to SandFly or any other screen reader. Karsa is not affiliated with SandFly, Backtalk, or Google.
 
 SandFly is a screen reader for Android. It reads the screen with text-to-speech, plays sounds and vibrations, and changes how touch gestures work, so that you can use an Android device without seeing the screen. It also works with braille displays, an on-screen braille keyboard and physical keyboards.
 
-SandFly runs on phones and tablets with Android 8 or later, on Wear OS watches, and on Android TV and Google TV. It installs as a separate app, `io.github.aaron_gh.sandfly`, with its own settings, next to any other screen reader.
+Karsa runs on phones and tablets with Android 8 or later, on Wear OS watches, and on Android TV and Google TV.
 
-SandFly started as a fork of [Backtalk](https://github.com/trypsynth/backtalk), which is a fork of [Google TalkBack](https://github.com/google/talkback). It is not affiliated with Google or with Backtalk. For what SandFly does differently from TalkBack, see [Differences from TalkBack](differences.md).
+SandFly started as a fork of [Backtalk](https://github.com/trypsynth/backtalk), which is a fork of [Google TalkBack](https://github.com/google/talkback). For what SandFly does differently from TalkBack, see [Differences from TalkBack](differences.md).
 
 - [Features](#features)
 - [Install SandFly](#install-sandfly)
 - [Turn on SandFly](#turn-on-sandfly)
 - [Learn SandFly](#learn-sandfly)
 - [Updates](#updates)
-- [SandFly Pro](#sandfly-pro)
 - [Image descriptions with your own AI service](#image-descriptions-with-your-own-ai-service)
 - [Permissions through Shizuku, root or adb](#permissions-through-shizuku-root-or-adb)
 - [Report a problem](#report-a-problem)
@@ -35,7 +36,7 @@ Each item links to the chapter of the user guide that describes it.
 - **Braille.** An on-screen braille keyboard with dots that follow how you hold the device, braille commands and an app launcher, and braille displays over Bluetooth, USB and HID, or from another app. See [Braille](docs/user-guide/en/10-braille.md).
 - **Physical keyboards.** SandFly, VoiceOver, NVDA, JAWS and Orca keymaps, custom keymaps, browse mode with fast search, object navigation and a review cursor, keyboard practice, keymaps for keyboard phones, and the SandFly keyboard input method with auto-correct and word suggestions. See [Physical keyboards](docs/user-guide/en/11-keyboards.md).
 - **Notifications.** Rules for which notifications are read and how, by app, kind, time and words; repeats; schedules; and the SandFly notification list. See [Notifications](docs/user-guide/en/14-notifications.md).
-- **Image and screen descriptions.** Describe images, the screen and the camera view, and ask questions about them, with SandFly Pro, an AI service with your own key, or a model on the phone. See [Image and screen descriptions](docs/user-guide/en/17-descriptions.md).
+- **Image and screen descriptions.** Describe images, the screen and the camera view, and ask questions about them, with an AI service with your own key, or a model on the phone. See [Image and screen descriptions](docs/user-guide/en/17-descriptions.md).
 - **Translation.** Translate the last phrase, or translate speech and notifications automatically. See [Translation](docs/user-guide/en/19-translation.md).
 - **Scripts.** Lua scripts and a script builder change how SandFly reads and works in one app or in every app. See [Scripts and custom labels](docs/user-guide/en/20-scripts.md).
 - **Settings profiles and backups.** Sets of changed settings that apply in chosen apps, on web pages, while reading or while editing; BlackBerry mode, which works similarly to the BlackBerry 10 Screen Reader; and backups of all settings with custom labels, profiles, scripts and sound themes in one file. See [Settings profiles and backups](docs/user-guide/en/22-profiles-and-backup.md).
@@ -109,20 +110,9 @@ The update settings are in **Updates and installation**:
 
 `sandfly.apk` and `sandfly-wear.apk` each update to builds of their own kind. On a watch, updates download over Wi-Fi when it is available. See [Updates, Shizuku and root](docs/user-guide/en/24-updates.md).
 
-## SandFly Pro
-
-SandFly Pro is a paid add-on with AI features:
-
-- The AI agent carries out a task that you say or type in the app in front.
-- Screen recognition finds buttons and other elements that an app draws without making them accessible, and adds them as items that you can read and activate.
-- The script agent writes a SandFly script from a description, for you to review in the script builder.
-- Image and screen descriptions, questions, Live recognition and translation work without an API key of your own.
-
-To buy SandFly Pro or enter a code, go to **SandFly Pro** in SandFly settings. Each code has a monthly usage limit. Automatic renewal is opt-in. See [SandFly Pro](docs/user-guide/en/18-sandfly-pro.md).
-
 ## Image descriptions with your own AI service
 
-Without SandFly Pro, **Describe image**, **Describe screen** and Live recognition can use an AI service with your own API key, or a model that runs on the phone. Without either, **Describe image** reads only the text in images.
+**Describe image**, **Describe screen** and Live recognition can use an AI service with your own API key, or a model that runs on the phone. Without either, **Describe image** reads only the text in images.
 
 To use an AI service:
 
@@ -196,8 +186,6 @@ Otherwise, set the shortcut again for SandFly.
 ## Build SandFly
 
 You need JDK 17 or later, the Android SDK with platform 37, and NDK 27.3.13750724. The Gradle wrapper downloads the right version of Gradle.
-
-SandFly Pro is in a private repository, `sandfly-ai`, which a build includes only when it is checked out into `sandfly-ai/`. Builds without it have no SandFly Pro features.
 
 ### Linux or macOS
 

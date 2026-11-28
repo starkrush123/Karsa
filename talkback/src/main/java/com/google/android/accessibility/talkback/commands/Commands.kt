@@ -36,7 +36,6 @@ import com.google.android.accessibility.talkback.macros.Macros
 import com.google.android.accessibility.talkback.quicksettings.TileCommands
 import com.google.android.accessibility.talkback.recognition.LiveRecognition
 import com.google.android.accessibility.talkback.recognition.RecognitionMode
-import com.google.android.accessibility.talkback.sandflyai.SandflyAi
 import com.google.android.accessibility.talkback.scripting.ScriptCommands
 import com.google.android.accessibility.talkback.scripting.ScriptHostFactory
 import com.google.android.accessibility.talkback.selector.ReadingControlCommands
@@ -1153,12 +1152,6 @@ object Commands {
         )
         // Every AI response can be reported, whichever feature gave it.
         gesture(R.string.shortcut_value_report_ai_response, R.string.shortcut_report_ai_response)
-        // SandFly Pro's screen recognition commands, named by the module.
-        SandflyAi.features?.let {
-          for ((value, label) in it.commands(context)) {
-            commands.add(Command(value, label, null))
-          }
-        }
       }
 
     private fun liveRecognition() =
@@ -1258,11 +1251,6 @@ object Commands {
           Key.SEARCH_SCREEN_FOR_ITEM,
           available = !wear,
         )
-        // SandFly AI names its own command, so its label is only in builds that include it.
-        SandflyAi.features?.let {
-          val value = context.getString(R.string.shortcut_value_ai_agent)
-          commands.add(Command(value, it.agentCommandLabel(context), null))
-        }
         gesture(R.string.shortcut_value_gesture_profiles, R.string.shortcut_gesture_profiles)
         gesture(
           R.string.shortcut_value_next_gesture_profile,

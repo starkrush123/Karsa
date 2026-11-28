@@ -10,30 +10,30 @@ android {
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
-    if (rootProject.signWithSandflyKey) {
+    if (rootProject.signWithKarsaKey) {
         signingConfigs {
-            sandfly {
-                storeFile = rootProject.sandflyKeystore
-                storePassword = rootProject.sandflyKeyPassword
-                keyAlias = "sandfly"
-                keyPassword = rootProject.sandflyKeyPassword
+            karsa {
+                storeFile = rootProject.karsaKeystore
+                storePassword = rootProject.karsaKeyPassword
+                keyAlias = "karsa"
+                keyPassword = rootProject.karsaKeyPassword
             }
         }
     }
     defaultConfig {
-        applicationId = "io.github.aaron_gh.sandfly.addon"
-        // Numbered as SandFly is, so that Shizuku starts the new shell service after an update.
+        applicationId = "io.github.starkrush123.karsa.addon"
+        // Numbered as Karsa is, so that Shizuku starts the new shell service after an update.
         versionCode = 100000000 + rootProject.gitCommitCount
         versionName = rootProject.sandflyVersionName
         minSdk = 26
         targetSdk = 36
     }
     buildTypes {
-        // Published as a debug build, as SandFly is.
+        // Published as a debug build, as Karsa is.
         debug {
             debuggable = false
-            if (rootProject.signWithSandflyKey) {
-                signingConfig = signingConfigs.sandfly
+            if (rootProject.signWithKarsaKey) {
+                signingConfig = signingConfigs.karsa
             }
         }
     }

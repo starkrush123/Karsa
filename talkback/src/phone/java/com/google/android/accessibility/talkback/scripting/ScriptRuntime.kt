@@ -271,8 +271,7 @@ class ScriptRuntime(
         "Unknown command $value. sf.commands.list() gives the commands."
       }
       // Commands that do what other calls need a permission for need that permission too.
-      (if (value.startsWith(SANDFLY_PRO_COMMAND_PREFIX)) SYSTEM else COMMAND_PERMISSIONS[value])
-        ?.let(::requirePermission)
+      COMMAND_PERMISSIONS[value]?.let(::requirePermission)
       promise { settle -> manager.feedback.runCommand(value) { settle(true, it) } }
     }
     // The permissions a macro needs are those of its steps, checked below.
@@ -925,8 +924,7 @@ class ScriptRuntime(
         when (step) {
           is Macros.RunCommand -> {
             needed += INPUT
-            (if (step.value.startsWith(SANDFLY_PRO_COMMAND_PREFIX)) SYSTEM else COMMAND_PERMISSIONS[step.value])
-              ?.let(needed::add)
+            COMMAND_PERMISSIONS[step.value]?.let(needed::add)
           }
           is Macros.Tap, is Macros.TouchHold, is Macros.FocusItem, is Macros.ActOnItem -> needed += setOf(SCREEN, ACTIONS)
           is Macros.TapPosition, is Macros.TypeText -> needed += ACTIONS
@@ -953,9 +951,6 @@ class ScriptRuntime(
       }
       return needed
     }
-
-    /** SandFly Pro's commands, which use the person's monthly allowance. */
-    private const val SANDFLY_PRO_COMMAND_PREFIX = "SFPRO_"
 
     /**
      * Commands that pause or silence SandFly, act on the system or the microphone, or use the

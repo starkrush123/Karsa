@@ -136,6 +136,6 @@ class AddonActivity : Activity() {
   }
 
   private companion object {
-    const val SANDFLY = "io.github.aaron_gh.sandfly"
+    const val SANDFLY = "io.github.starkrush123.karsa"
   }
 }

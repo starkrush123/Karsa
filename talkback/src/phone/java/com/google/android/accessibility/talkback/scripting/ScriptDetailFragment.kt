@@ -51,9 +51,6 @@ class ScriptDetailFragment : ScriptScreenFragment() {
     // scripts have Edit code.
     if (ScriptBuilder.isBuilt(store, scriptId)) {
       screen.link(getString(R.string.script_builder_edit), null, ScriptBuilderFragment::class.java, scriptId)
-      com.google.android.accessibility.talkback.sandflyai.SandflyAi.features?.let { pro ->
-        screen.action(getString(R.string.script_ai_change)) { pro.buildScript(context, scriptId) }
-      }
     } else {
       screen.action(getString(R.string.script_code_edit)) {
         startActivity(ScriptCodeActivity.intent(context, scriptId, edit = true))

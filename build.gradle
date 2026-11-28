@@ -12,41 +12,27 @@ apply from: 'version.gradle'
 
 dependencies {
     implementation project(':talkback')
-    // SandFly AI, when sandfly-ai/ is checked out (see settings.gradle). SandFly finds it by name.
-    if (findProject(':sandflyai') != null) {
-        phoneImplementation project(':sandflyai')
-    }
 }
 
-// SandFly's signing key: SANDFLY_KEYSTORE, or ~/.android/sandfly-release.jks, with its password in
-// SANDFLY_KEY_PASSWORD, or on a Mac in the Keychain item "SandFly Android signing key". Without
-// them, builds are signed with the debug key, and cannot update or be updated by SandFly's builds.
-def sandflyKeystore = file(System.getenv("SANDFLY_KEYSTORE") ?: "${System.getProperty("user.home")}/.android/sandfly-release.jks")
-def sandflyKeyPassword = System.getenv("SANDFLY_KEY_PASSWORD") ?: ""
-if (sandflyKeyPassword.isEmpty() && sandflyKeystore.isFile() && new File("/usr/bin/security").canExecute()) {
-    try {
-        sandflyKeyPassword = providers.exec {
-            commandLine("/usr/bin/security", "find-generic-password", "-a", "sandfly", "-s", "SandFly Android signing key", "-w")
-            ignoreExitValue = true
-        }.standardOutput.asText.get().trim()
-    } catch (Exception ignored) {
-    }
-}
-def signWithSandflyKey = sandflyKeystore.isFile() && !sandflyKeyPassword.isEmpty()
-// The SandFly add-on is signed the same way.
-ext.sandflyKeystore = sandflyKeystore
-ext.sandflyKeyPassword = sandflyKeyPassword
-ext.signWithSandflyKey = signWithSandflyKey
+// Karsa's signing key: KARSA_KEYSTORE, or ~/.android/karsa-release.jks, with its password in
+// KARSA_KEY_PASSWORD. Without them, builds use the local debug key.
+def karsaKeystore = file(System.getenv("KARSA_KEYSTORE") ?: "${System.getProperty("user.home")}/.android/karsa-release.jks")
+def karsaKeyPassword = System.getenv("KARSA_KEY_PASSWORD") ?: ""
+def signWithKarsaKey = karsaKeystore.isFile() && !karsaKeyPassword.isEmpty()
+// The Karsa add-on is signed the same way.
+ext.karsaKeystore = karsaKeystore
+ext.karsaKeyPassword = karsaKeyPassword
+ext.signWithKarsaKey = signWithKarsaKey
 
 android {
     namespace = "com.android.talkback"
-    if (signWithSandflyKey) {
+    if (signWithKarsaKey) {
         signingConfigs {
-            sandfly {
-                storeFile = sandflyKeystore
-                storePassword = sandflyKeyPassword
-                keyAlias = "sandfly"
-                keyPassword = sandflyKeyPassword
+            karsa {
+                storeFile = karsaKeystore
+                storePassword = karsaKeyPassword
+                keyAlias = "karsa"
+                keyPassword = karsaKeyPassword
             }
         }
     }
@@ -63,13 +49,12 @@ android {
         multiDexEnabled = true
     }
     buildTypes {
-        // The published builds are debug builds, signed with SandFly's key. Android runs a
-        // debuggable app without compiling it, which makes navigation several times slower on
-        // a watch, so they are not debuggable. Debug logging in the libraries stays on.
+        // Published builds are non-debuggable debug builds signed with Karsa's key so runtime
+        // performance matches release builds while library debug logging stays available.
         debug {
             debuggable = false
-            if (signWithSandflyKey) {
-                signingConfig = signingConfigs.sandfly
+            if (signWithKarsaKey) {
+                signingConfig = signingConfigs.karsa
             }
         }
     }

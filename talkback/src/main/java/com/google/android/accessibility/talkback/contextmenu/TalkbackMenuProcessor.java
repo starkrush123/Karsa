@@ -45,8 +45,6 @@ import com.google.android.accessibility.talkback.keyboardecho.KeyboardEchoSettin
 import com.google.android.accessibility.talkback.menurules.NodeMenuRuleProcessor;
 import com.google.android.accessibility.talkback.scripting.ItemInspector;
 import com.google.android.accessibility.talkback.scripting.ScriptMenuItem;
-import com.google.android.accessibility.talkback.sandflyai.SandflyAi;
-import com.google.android.accessibility.talkback.sandflyai.SandflyAiFeatures;
 import com.google.android.accessibility.talkback.scripting.Scripts;
 import com.google.android.accessibility.utils.FeatureSupport;
 import com.google.android.accessibility.utils.FormFactorUtils;
@@ -262,7 +260,6 @@ public class TalkbackMenuProcessor {
     if (wantedItemIds.contains(R.id.script_command)) {
       addScriptCommands(menu);
     }
-    addSandflyProItems(menu);
     addScriptTool(
         menu,
         R.id.inspect_item,
@@ -907,32 +904,6 @@ public class TalkbackMenuProcessor {
             /* title= */ service.getString(R.string.system_actions));
     if (!WindowNavigationMenuProcessor.prepareWindowSubMenu(service, subMenu, pipeline)) {
       menu.removeItem(R.id.window_menu);
-    }
-  }
-
-  private void addSandflyProItems(ContextMenu menu) {
-    addSandflyProItem(
-        menu,
-        R.id.recognize_screen_menu,
-        R.string.pref_show_context_menu_recognize_screen_setting_key,
-        SandflyAi.COMMAND_RECOGNIZE_SCREEN);
-    addSandflyProItem(
-        menu,
-        R.id.screen_recognition_app_menu,
-        R.string.pref_show_context_menu_screen_recognition_app_setting_key,
-        SandflyAi.COMMAND_SCREEN_RECOGNITION_IN_APP);
-  }
-
-  private void addSandflyProItem(
-      ContextMenu menu, int itemId, @StringRes int showKey, String command) {
-    SandflyAiFeatures features = SandflyAi.getFeatures();
-    if (features == null || !showMenuItem(showKey)) {
-      return;
-    }
-    @Nullable Pair<CharSequence, Runnable> item = features.menuItem(service, command);
-    if (item != null) {
-      addAfterMenuCloses(
-          menu, itemId, ORDER_IMAGE_CAPTION, item.getFirst(), node -> item.getSecond().run());
     }
   }
 

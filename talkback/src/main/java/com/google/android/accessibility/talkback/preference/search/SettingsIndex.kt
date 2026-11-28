@@ -61,7 +61,6 @@ import com.google.android.accessibility.talkback.preference.base.ItemListFragmen
 import com.google.android.accessibility.talkback.preference.base.TalkBackPreferenceFragment
 import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
 import com.google.android.accessibility.talkback.recognition.LiveRecognition
-import com.google.android.accessibility.talkback.sandflyai.SandflyAi
 import com.google.android.accessibility.talkback.selector.AiActions
 import com.google.android.accessibility.talkback.shizuku.ShizukuShell
 import com.google.android.accessibility.talkback.translation.TranslationFragment
@@ -276,9 +275,6 @@ object SettingsIndex {
         }
       }
       add(preferences, screen.path)
-      if (screen.name == root) {
-        addSandflyAi(context, root, entries, visited, queue)
-      }
     }
     return entries
   }
@@ -322,23 +318,6 @@ object SettingsIndex {
         val args = Bundle().apply { putString(CommandFragment.ARG_COMMAND, command.value) }
         entries += Entry(command.label, null, categoryPath, CommandFragment::class.java.name, args, null)
       }
-    }
-  }
-
-  /** Adds SandFly AI's entry and screen, which the main screen adds in builds that include it. */
-  private fun addSandflyAi(
-    context: Context,
-    root: String,
-    entries: MutableList<Entry>,
-    visited: MutableSet<String>,
-    queue: ArrayDeque<Screen>,
-  ) {
-    val features = SandflyAi.features ?: return
-    val title = features.settingsTitle(context)
-    entries += Entry(title, null, emptyList(), root, Bundle(), "pref_sandfly_ai_screen")
-    val fragment = features.settingsFragment
-    if (visited.add(fragment)) {
-      xmlOf(fragment)?.let { queue += Screen(fragment, it, listOf(title), Bundle()) }
     }
   }
 
@@ -529,15 +508,6 @@ object SettingsIndex {
     hideIf(
       !FeatureFlagReader.enableShowKeyboardShortcutsDialog(context),
       R.string.pref_show_context_menu_show_keyboard_shortcuts_setting_key,
-    )
-    val proCommands = SandflyAi.features?.commands(context).orEmpty()
-    hideIf(
-      SandflyAi.COMMAND_RECOGNIZE_SCREEN !in proCommands,
-      R.string.pref_show_context_menu_recognize_screen_setting_key,
-    )
-    hideIf(
-      SandflyAi.COMMAND_SCREEN_RECOGNITION_IN_APP !in proCommands,
-      R.string.pref_show_context_menu_screen_recognition_app_setting_key,
     )
 
     // DeveloperPrefFragment. The version is shown there, or as the screen's subtitle.

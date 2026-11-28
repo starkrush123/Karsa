@@ -255,7 +255,6 @@ class GuideMarkdownTest {
     val root = File("../docs").takeIf { it.isDirectory } ?: File("docs")
     val sections =
       SettingsGuideSections.SECTIONS.values.toSet() +
-        SettingsGuideSections.PRO_SETTINGS +
         SettingsGuideSections.APP_KEYBOARD_SHORTCUTS
     for (language in listOf("en", "id", "nl", "pl")) {
       val ids =

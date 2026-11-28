@@ -80,7 +80,7 @@ object Updater {
   private val CONFIRM_NOTIFICATION_TIMEOUT_MS = TimeUnit.MINUTES.toMillis(10)
   internal const val PREF_LAST_CHECK_TIME = "update_last_check_time"
   internal const val PREF_LAST_NOTIFIED_BUILD = "update_last_notified_build"
-  private const val APK_FILE_NAME = "sandfly.apk"
+  private const val APK_FILE_NAME = "karsa.apk"
   private const val PART_SUFFIX = ".part"
   private const val PROGRESS_INTERVAL_MS = 1_000L
   private const val DOWNLOAD_DIRECTORY = "update"

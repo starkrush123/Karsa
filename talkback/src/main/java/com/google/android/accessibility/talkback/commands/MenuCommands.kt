@@ -22,7 +22,6 @@ import androidx.annotation.IdRes
 import androidx.annotation.StringRes
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.keyboard.TalkBackPhysicalKeyboardShortcut as Key
-import com.google.android.accessibility.talkback.sandflyai.SandflyAi
 
 /**
  * The commands that have their own item in a menu, built by TalkbackMenuProcessor, in the default
@@ -140,20 +139,6 @@ object MenuCommands {
       R.bool.pref_show_context_menu_summarize_view_default,
       R.string.shortcut_value_screen_overview,
       R.id.summarize_view_menu,
-    )
-    add(
-      R.string.pref_show_context_menu_recognize_screen_setting_key,
-      R.bool.pref_show_context_menu_recognize_screen_default,
-      SandflyAi.COMMAND_RECOGNIZE_SCREEN,
-      false,
-      R.id.recognize_screen_menu,
-    )
-    add(
-      R.string.pref_show_context_menu_screen_recognition_app_setting_key,
-      R.bool.pref_show_context_menu_screen_recognition_app_default,
-      SandflyAi.COMMAND_SCREEN_RECOGNITION_IN_APP,
-      false,
-      R.id.screen_recognition_app_menu,
     )
     menuOnly(
       R.string.pref_show_context_menu_granularity_setting_key,

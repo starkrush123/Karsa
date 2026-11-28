@@ -3,7 +3,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:tools="http://schemas.android.com/tools">
 
     <!--The human-readable name of this service. Do not translate. -->
-    <string name="talkback_title" translatable="false">SandFly</string>
+    <string name="talkback_title" translatable="false">Karsa</string>
     <!-- Title of the setting that opens Android's screen for setting SandFly as the live wallpaper, which keeps SandFly running on phones whose battery savers stop background apps. [CHAR_LIMIT=60] -->
     <string name="title_pref_sandfly_wallpaper">Use SandFly as the wallpaper</string>
     <!-- Shown under the setting while SandFly is the wallpaper. [CHAR_LIMIT=60] -->
@@ -6461,7 +6461,7 @@
   <!-- Label for close. [CHAR_LIMIT=NONE] -->
   <string name="close_string">Close</string>
   <!-- TalkBack label. [CHAR_LIMIT=NONE]-->
-  <string name="talkback_label">SandFly</string>
+  <string name="talkback_label">Karsa</string>
 
 
     <!-- Settings entry that saves all of SandFly's settings to a file. [CHAR_LIMIT=NONE] -->

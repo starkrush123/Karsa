@@ -89,12 +89,6 @@ class AiServiceControlTest {
   }
 
   @Test
-  fun services_leaveOutSandflyProWithoutALicence() {
-    setUp(AiProvider.CLAUDE)
-    assertFalse(AiProvider.SANDFLY_PRO in AiServiceControl.services(prefs))
-  }
-
-  @Test
   fun change_usesTheNextServiceAndSaysItsName() {
     setUp(AiProvider.CLAUDE)
     setUp(AiProvider.DEEPSEEK)

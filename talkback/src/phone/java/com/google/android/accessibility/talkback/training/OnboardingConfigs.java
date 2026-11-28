@@ -102,10 +102,9 @@ final class OnboardingConfigs {
           .captureGesture(
               AccessibilityService.GESTURE_2_FINGER_DOUBLE_TAP_AND_HOLD,
               R.string.new_shortcut_gesture_selection_mode_on_announcement);
-  // SandFly 0.8.0: a page for each area, with a heading for each feature. Each release replaces
-  // these pages and raises NEW_FEATURE_SHOWN_KEY in OnboardingInitiator, so that they show once
-  // after the update. SandFly Pro features go on the first page, shown only with
-  // SandflyAi.isAvailable().
+  // Release onboarding pages: a page for each area, with a heading for each feature. Each release
+  // replaces these pages and raises NEW_FEATURE_SHOWN_KEY in OnboardingInitiator, so that they show
+  // once after the update.
   static final PageConfig.Builder sandflyGestures =
       PageConfig.builder(PAGE_ID_SANDFLY_GESTURES, R.string.new_features_0_8_0_gestures_title)
           .addHeading(R.string.new_features_0_8_0_gesture_trainer_heading)

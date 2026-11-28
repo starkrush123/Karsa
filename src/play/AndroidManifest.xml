@@ -2,6 +2,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
   <!-- The SandFly add-on, which the Google Play build binds to. -->
   <queries>
-    <package android:name="io.github.aaron_gh.sandfly.addon" />
+    <package android:name="io.github.starkrush123.karsa.addon" />
   </queries>
 </manifest>

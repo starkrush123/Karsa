@@ -35,7 +35,6 @@ import androidx.annotation.DrawableRes;
 import androidx.annotation.IntDef;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
-import com.google.android.accessibility.talkback.sandflyai.SandflyAi;
 import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity;
 import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
 import com.google.android.accessibility.talkback.preference.base.NavigationPrefFragment;
@@ -144,7 +143,6 @@ public abstract class PageConfig {
         (data) -> TalkbackFeatureSupport.supportTalkBackExitBanner(data.getContext())),
     SUPPORT_GOOGLE_PLAY((data) -> PackageManagerUtils.hasGmsCorePackage(data.getContext())),
     SUPPORT_SPLIT_TAP_EVERYWHERE((data) -> FeatureSupport.supportSplitTapEverywhere()),
-    SANDFLY_PRO((data) -> SandflyAi.isAvailable()),
     SUPPORT_KEYBOARD_ENHANCED_KEYMAP(
         (data) -> FeatureFlagReader.enableNewKeymap(data.getContext())),
     SUPPORT_KEYBOARD_TUTORIAL(

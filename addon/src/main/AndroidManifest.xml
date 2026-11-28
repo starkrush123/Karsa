@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Shows whether SandFly is installed and signed with the same key. -->
+    <!-- Shows whether Karsa is installed and signed with the same key. -->
     <queries>
-        <package android:name="io.github.aaron_gh.sandfly" />
+        <package android:name="io.github.starkrush123.karsa" />
     </queries>
 
-    <!-- Binding to AddonService. SandFly defines it too, so that it exists whichever app is
-         installed first. Only apps signed with SandFly's key get it. -->
+    <!-- Binding to AddonService. Karsa defines it too, so that it exists whichever app is
+         installed first. Only apps signed with Karsa's key get it. -->
     <permission
-        android:name="io.github.aaron_gh.sandfly.permission.ADDON"
+        android:name="io.github.starkrush123.karsa.permission.ADDON"
         android:protectionLevel="signature" />
 
     <!-- Update checks, and installing the add-on's updates from SandFly's GitHub releases. -->
@@ -37,9 +37,9 @@
         <service
             android:name=".AddonService"
             android:exported="true"
-            android:permission="io.github.aaron_gh.sandfly.permission.ADDON">
+            android:permission="io.github.starkrush123.karsa.permission.ADDON">
             <intent-filter>
-                <action android:name="io.github.aaron_gh.sandfly.addon.BIND" />
+                <action android:name="io.github.starkrush123.karsa.addon.BIND" />
             </intent-filter>
         </service>
 

@@ -45,8 +45,6 @@ import com.google.android.accessibility.talkback.actor.ImageCaptioner;
 import com.google.android.accessibility.talkback.preference.base.PreferenceActionHelper.WebPage;
 import com.google.android.accessibility.talkback.preference.search.SettingsSearch;
 import com.google.android.accessibility.talkback.recognition.LiveRecognition;
-import com.google.android.accessibility.talkback.sandflyai.SandflyAi;
-import com.google.android.accessibility.talkback.sandflyai.SandflyAiFeatures;
 import com.google.android.accessibility.talkback.training.OnboardingInitiator;
 import com.google.android.accessibility.talkback.training.TutorialInitiator;
 import com.google.android.accessibility.talkback.trainingcommon.tv.TvTutorialInitiator;
@@ -140,32 +138,7 @@ public class TalkBackPreferenceFragment extends TalkbackBaseFragment {
         sandflyMenu.setFragment(ContextMenuFragment.class.getName());
       }
     }
-    addSandflyAi();
     SettingsSearch.addSearchItem(getPreferenceScreen(), () -> SettingsSearch.searchSettings(this));
-  }
-
-  /** Adds SandFly AI's screen after AI services, in builds that include it. */
-  private void addSandflyAi() {
-    SandflyAiFeatures features = SandflyAi.getFeatures();
-    if (features == null) {
-      return;
-    }
-    PreferenceScreen screen = getPreferenceScreen();
-    Preference aiServices = findPreference(getString(R.string.pref_ai_services_screen_key));
-    int order = aiServices != null ? aiServices.getOrder() + 1 : Preference.DEFAULT_ORDER;
-    for (int i = 0; i < screen.getPreferenceCount(); i++) {
-      Preference preference = screen.getPreference(i);
-      if (order != Preference.DEFAULT_ORDER && preference.getOrder() >= order) {
-        preference.setOrder(preference.getOrder() + 1);
-      }
-    }
-    AccessibilitySuitePreference ai = new AccessibilitySuitePreference(context);
-    ai.setKey("pref_sandfly_ai_screen");
-    ai.setPersistent(false);
-    ai.setTitle(features.settingsTitle(context));
-    ai.setFragment(features.getSettingsFragment());
-    ai.setOrder(order);
-    screen.addPreference(ai);
   }
 
   @Override

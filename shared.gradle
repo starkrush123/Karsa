@@ -4,7 +4,7 @@
 apply plugin: 'org.jetbrains.kotlin.plugin.compose'
 
 ext {
-    talkbackApplicationId = "io.github.aaron_gh.sandfly"
+    talkbackApplicationId = "io.github.starkrush123.karsa"
 }
 
 // ccache, when installed, for the CMake and ndk-build native libraries. Gradle's build cache does

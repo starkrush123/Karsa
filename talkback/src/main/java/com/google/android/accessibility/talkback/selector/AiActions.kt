@@ -22,7 +22,6 @@ import android.os.Build
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.actor.ImageCaptioner
 import com.google.android.accessibility.talkback.actor.gemini.GeminiConfiguration
-import com.google.android.accessibility.talkback.sandflyai.SandflyAi
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.utils.ValueSteps
 
@@ -63,14 +62,6 @@ object AiActions {
     if (actions.isNotEmpty() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
       add(R.string.shortcut_value_share_focused_image, R.string.title_share_focused_image)
       add(R.string.shortcut_value_share_screenshot, R.string.title_share_screenshot)
-    }
-    SandflyAi.features?.let {
-      actions.add(
-        Action(context.getString(R.string.shortcut_value_ai_agent), it.agentCommandLabel(context))
-      )
-      it.commands(context)[SandflyAi.COMMAND_TYPE_AGENT_TASK]?.let { label ->
-        actions.add(Action(SandflyAi.COMMAND_TYPE_AGENT_TASK, label))
-      }
     }
     return actions
   }
