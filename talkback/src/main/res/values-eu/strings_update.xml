@@ -4,7 +4,6 @@
     <string name="summary_pref_check_for_updates_version"><xliff:g id="version" example="0.1.0">%1$s</xliff:g> bertsioa, <xliff:g id="build" example="96">%2$d</xliff:g>. konpilazioa</string>
     <string name="title_pref_auto_update_check">Bilatu eguneratzeak automatikoki</string>
     <string name="summary_pref_auto_update_check">Bilatu egunean behin eta erakutsi jakinarazpen bat konpilazio berri bat dagoenean</string>
-    <string name="title_pref_dev_builds">Garapen-konpilazioak</string>
     <string name="update_notification_title">Karsa-en eguneratze bat dago</string>
     <string name="update_notification_text"><xliff:g id="build" example="97">%1$d</xliff:g>. konpilazioa. Sakatu instalatzeko.</string>
     <string name="update_dialog_title">Karsa-en <xliff:g id="build" example="97">%1$d</xliff:g>. konpilazioa erabilgarri dago</string>

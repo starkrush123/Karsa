@@ -81,6 +81,8 @@ class OpenAppActionsTest {
       ),
       OpenAppActions.apps(context),
     )
+    val withSelf = OpenAppActions.apps(context, includeSelf = true)
+    assertTrue(withSelf.any { OpenAppActions.packageName(it.value) == context.packageName })
   }
 
   @Test

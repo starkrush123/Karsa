@@ -22,7 +22,17 @@ import org.junit.Test
 
 class AppNameSearchTest {
   private val apps =
-    listOf("Calculator", "Camera", "Google Maps", "Música", "WhatsApp", "WhatsApp Business", "Wallet")
+    listOf(
+        "Calculator",
+        "Camera",
+        "Google Maps",
+        "Karsa",
+        "Música",
+        "WhatsApp",
+        "WhatsApp Business",
+        "Wallet",
+        "YouTube",
+      )
       .map { OpenAppActions.App(it, "OPEN_APP:$it") }
 
   private fun matching(letters: String) = AppNameSearch.matching(apps, letters).map { it.label }
@@ -31,12 +41,17 @@ class AppNameSearchTest {
   fun matchesTheStartOfTheName_ignoringCase() {
     assertEquals(listOf("WhatsApp", "WhatsApp Business"), matching("wha"))
     assertEquals(listOf("WhatsApp", "WhatsApp Business"), matching("WHA"))
+    assertEquals(listOf("Karsa"), matching("kar"))
+    assertEquals(listOf("Karsa"), matching("karsa"))
+    assertEquals(listOf("Camera"), matching("cam"))
   }
 
   @Test
   fun namesThatStartWithTheLetters_comeBeforeLaterWords() {
     assertEquals(listOf("Google Maps"), matching("ma"))
     assertEquals(listOf("Calculator", "Camera"), matching("ca"))
+    assertEquals(listOf("YouTube"), matching("tube"))
+    assertEquals(listOf("WhatsApp", "WhatsApp Business"), matching("app"))
   }
 
   @Test
@@ -49,5 +64,6 @@ class AppNameSearchTest {
   fun noLetters_matchNothing() {
     assertEquals(emptyList<String>(), matching(""))
     assertEquals(emptyList<String>(), matching("xyz"))
+    assertEquals(emptyList<String>(), matching("mps"))
   }
 }

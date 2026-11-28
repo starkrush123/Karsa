@@ -4,7 +4,6 @@
     <string name="summary_pref_check_for_updates_version">版本 <xliff:g id="version" example="0.1.0">%1$s</xliff:g>，組建 <xliff:g id="build" example="96">%2$d</xliff:g></string>
     <string name="title_pref_auto_update_check">自動檢查更新</string>
     <string name="summary_pref_auto_update_check">每日檢查一次，並在有新版本時顯示通知</string>
-    <string name="title_pref_dev_builds">開發建置</string>
     <string name="update_notification_title">有可用的 Karsa 更新</string>
     <string name="update_notification_text">組建 <xliff:g id="build" example="97">%1$d</xliff:g>。輕觸即可安裝。</string>
     <string name="update_dialog_title">Karsa 組建 <xliff:g id="build" example="97">%1$d</xliff:g> 已推出</string>

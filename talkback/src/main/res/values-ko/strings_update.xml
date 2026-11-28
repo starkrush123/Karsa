@@ -4,7 +4,6 @@
     <string name="summary_pref_check_for_updates_version">버전 <xliff:g id="version" example="0.1.0">%1$s</xliff:g>, 빌드 <xliff:g id="build" example="96">%2$d</xliff:g></string>
     <string name="title_pref_auto_update_check">자동으로 업데이트 확인</string>
     <string name="summary_pref_auto_update_check">하루에 한 번 확인하고 새 빌드가 있으면 알림을 표시합니다</string>
-    <string name="title_pref_dev_builds">개발 빌드</string>
     <string name="update_notification_title">Karsa 업데이트 가능</string>
     <string name="update_notification_text">빌드 <xliff:g id="build" example="97">%1$d</xliff:g>. 탭하여 설치하세요.</string>
     <string name="update_dialog_title">Karsa 빌드 <xliff:g id="build" example="97">%1$d</xliff:g> 사용 가능</string>

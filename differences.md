@@ -1926,7 +1926,7 @@ Karsa installs as `io.github.starkrush123.karsa`, next to Google TalkBack, with 
 
 ### Built-in updates
 
-Karsa checks the Karsa releases on GitHub 30 seconds after it starts and then once a day, and shows the **Karsa update available** notification with the changes; tap it to download and install the update. **Updates and installation** > **Check for updates** checks now and shows the version and build number. With **Updates and installation** > **Development builds** on, Karsa also offers development builds, whichever build is newer, and checks about once an hour. When the connection drops, Karsa continues the download where it stopped, and the download notification shows the time left. Karsa installs only builds signed with the Karsa key. See [Updates](README.md#updates).
+Karsa checks GitHub for stable releases and development builds 30 seconds after it starts and then about once an hour, offering whichever build is newer, and shows the **Karsa update available** notification with the changes; tap it to download and install the update. **Updates and installation** > **Check for updates** checks now and shows the version and build number. When the connection drops, Karsa continues the download where it stopped, and the download notification shows the time left. Karsa installs only builds signed with the Karsa key. See [Updates](README.md#updates).
 
 ### Appear installed from Google Play
 

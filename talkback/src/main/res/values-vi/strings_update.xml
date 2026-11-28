@@ -4,7 +4,6 @@
     <string name="summary_pref_check_for_updates_version">Phiên bản <xliff:g id="version" example="0.1.0">%1$s</xliff:g>, bản dựng <xliff:g id="build" example="96">%2$d</xliff:g></string>
     <string name="title_pref_auto_update_check">Tự động kiểm tra bản cập nhật</string>
     <string name="summary_pref_auto_update_check">Kiểm tra mỗi ngày một lần và hiện thông báo khi có bản dựng mới</string>
-    <string name="title_pref_dev_builds">Bản dựng phát triển</string>
     <string name="update_notification_title">Đã có bản cập nhật Karsa</string>
     <string name="update_notification_text">Bản dựng <xliff:g id="build" example="97">%1$d</xliff:g>. Nhấn để cài đặt.</string>
     <string name="update_dialog_title">Đã có bản dựng Karsa <xliff:g id="build" example="97">%1$d</xliff:g></string>

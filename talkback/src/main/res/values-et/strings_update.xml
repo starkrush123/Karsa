@@ -4,7 +4,6 @@
     <string name="summary_pref_check_for_updates_version">Versioon <xliff:g id="version" example="0.1.0">%1$s</xliff:g>, järk <xliff:g id="build" example="96">%2$d</xliff:g></string>
     <string name="title_pref_auto_update_check">Otsi värskendusi automaatselt</string>
     <string name="summary_pref_auto_update_check">Kontrollitakse kord päevas ja uue järgu saadaolekul kuvatakse märguanne</string>
-    <string name="title_pref_dev_builds">Arendusjärgud</string>
     <string name="update_notification_title">Karsai värskendus on saadaval</string>
     <string name="update_notification_text">Järk <xliff:g id="build" example="97">%1$d</xliff:g>. Puudutage installimiseks.</string>
     <string name="update_dialog_title">Karsai järk <xliff:g id="build" example="97">%1$d</xliff:g> on saadaval</string>

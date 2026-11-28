@@ -60,16 +60,19 @@ object OpenAppActions {
       null
     }
 
-  /** Returns the apps with an icon on the home screen, by name. */
+  /**
+   * Returns the apps with an icon on the home screen, by name. Karsa's own launcher icon opens its
+   * settings, so it is left out unless [includeSelf] is true.
+   */
   @JvmStatic
-  fun apps(context: Context): List<App> {
+  @JvmOverloads
+  fun apps(context: Context, includeSelf: Boolean = false): List<App> {
     val packageManager = context.packageManager
     val locale = context.resources.configuration.locales.toLanguageTags()
     val found =
       packageManager
         .queryIntentActivities(homeScreenIntent(), /* flags= */ 0)
-        // Karsa has a launcher icon of its own, which opens its settings; leave it out of the list.
-        .filterNot { it.activityInfo.packageName == context.packageName }
+        .filter { includeSelf || it.activityInfo.packageName != context.packageName }
     return synchronized(labels) {
         val apps =
           found.map {

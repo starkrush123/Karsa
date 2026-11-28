@@ -155,7 +155,7 @@ Karsa replaces Backtalk Aaron, which gets no more updates. The last build of Bac
 3. Turn on Karsa. Karsa copies the settings and custom labels of Backtalk Aaron, and Backtalk Aaron turns itself off.
 4. Tap the notification **Settings copied from Backtalk Aaron** to uninstall Backtalk Aaron.
 
-Karsa gets both stable releases and development builds by default. To get only stable releases, turn off **Updates and installation** > **Development builds**. See [](#updates-channels).
+Karsa gets both stable releases and development builds, whichever is newer. See [](#updates-channels).
 
 On-device AI models aren't copied. Download them again in Karsa. See [](#descriptions). If you used the braille keyboard, turn it on again for Karsa. See [](#braille).
 

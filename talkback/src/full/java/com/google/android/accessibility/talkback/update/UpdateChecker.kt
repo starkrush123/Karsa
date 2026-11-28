@@ -26,10 +26,15 @@ import com.google.android.accessibility.talkback.network.NetworkForeground
 import com.google.android.accessibility.utils.FormFactorUtils
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 import java.io.IOException
+import java.io.StringReader
 import java.net.HttpURLConnection
 import java.net.URL
+import javax.xml.parsers.DocumentBuilderFactory
+import javax.xml.parsers.ParserConfigurationException
 import org.json.JSONException
 import org.json.JSONObject
+import org.w3c.dom.Element
+import org.xml.sax.InputSource
 
 /** A stable release or development build that is newer than the running one. */
 data class UpdateInfo(
@@ -51,31 +56,31 @@ data class UpdateInfo(
 )
 
 /**
- * Checks GitHub for a newer stable release, and with [Updater.isDevBuildsEnabled] also for a newer
- * development build.
+ * Checks GitHub for a newer stable release or development build, offering whichever has the higher
+ * build number.
  *
- * Stable releases are the latest release, and development builds the rolling "dev" pre-release.
- * Whichever has the higher build number is offered, so a development build is offered the next
- * stable release. Backtalk Aaron first checks Karsa's latest release, and offers it as a move
- * whenever there is one.
- *
- * CI writes the release notes as a line "build: <build number>". A development build's notes go on
- * with one line per commit as "- <7-character hash> <subject>", newest first, and a stable
- * release's with its written notes: "## " headings and "* " items. A release is newer only when
- * its build number is higher, so a local build of a newer commit is never offered an older build.
+ * Uses the GitHub REST API first and falls back to the public Atom feed and expanded assets pages
+ * when the API is rate-limited or fails, so checks keep working past the anonymous API limit.
  */
 object UpdateChecker {
   private const val TAG = "UpdateChecker"
+  private const val REPO_WEB_PATH = "/starkrush123/Karsa"
+  private const val WEB_BASE_URL = "https://github.com"
   private const val RELEASES_URL = "https://api.github.com/repos/starkrush123/Karsa/releases/"
 
   /** The latest stable release. */
-  private const val STABLE_RELEASE_URL = RELEASES_URL + "latest"
+  @VisibleForTesting internal const val STABLE_RELEASE_URL = RELEASES_URL + "latest"
 
   /** The rolling pre-release of development builds. */
-  private const val DEV_RELEASE_URL = RELEASES_URL + "tags/dev"
+  @VisibleForTesting internal const val DEV_RELEASE_URL = RELEASES_URL + "tags/dev"
 
   /** Latest stable release for app-ID migration checks. */
   private const val MOVE_RELEASE_URL = STABLE_RELEASE_URL
+
+  private const val WEB_RELEASES_ATOM_URL = "$WEB_BASE_URL$REPO_WEB_PATH/releases.atom"
+  private const val WEB_EXPANDED_ASSETS_URL = "$WEB_BASE_URL$REPO_WEB_PATH/releases/expanded_assets/"
+  private const val WEB_LATEST_RELEASE_URL = "$WEB_BASE_URL$REPO_WEB_PATH/releases/latest"
+  private const val HTTP_TOO_MANY_REQUESTS = 429
 
   /** The phone build. */
   @VisibleForTesting const val PHONE_APK_NAME = "karsa.apk"
@@ -89,6 +94,28 @@ object UpdateChecker {
   private const val TIMEOUT_MS = 30_000
 
   private val BUILD_LINE = Regex("""build:\s*(\d+)""")
+  private val ATOM_COMMIT_ITEM =
+    Regex("""<li[^>]*>\s*<a[^>]*>\s*<(?:tt|code)>([0-9a-f]{7,40})</(?:tt|code)>\s*</a>\s*""", RegexOption.IGNORE_CASE)
+  private val HEADING_TAG = Regex("""<h[1-6][^>]*>(.*?)</h[1-6]>""", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
+  private val LIST_ITEM_TAG = Regex("""<li[^>]*>""", RegexOption.IGNORE_CASE)
+  private val LINE_BREAK_TAG = Regex("""<br\s*/?>|</(?:p|div|li|ul|ol|blockquote|pre)>|<(?:p|ul|ol|div)[^>]*>""", RegexOption.IGNORE_CASE)
+  private val HTML_TAG = Regex("""<[^>]+>""")
+  private val NUMERIC_ENTITY = Regex("""&#(x?)([0-9a-fA-F]+);""")
+  private val ASSET_HREF =
+    Regex("""href=["'](?:https://github\.com)?($REPO_WEB_PATH/releases/download/([^/"']+)/([^"'/?#]+))["']""")
+
+  internal data class ApiFetchResult(
+    val releases: List<String>,
+    val error: IOException? = null,
+    val incomplete: Boolean = false,
+  )
+
+  internal data class AtomRelease(val tag: String, val lines: List<String>)
+
+  private class HttpStatusException(val code: Int) : IOException("GitHub returned HTTP $code")
+
+  @VisibleForTesting
+  internal fun checkedReleaseUrls(): List<String> = listOf(STABLE_RELEASE_URL, DEV_RELEASE_URL)
 
   /**
    * Returns the newer build, or null if this build is current. This blocks on the network.
@@ -103,19 +130,20 @@ object UpdateChecker {
         return it
       }
     }
-    val urls = listOfNotNull(STABLE_RELEASE_URL, DEV_RELEASE_URL.takeIf { Updater.isDevBuildsEnabled(context) })
     var attempt = 0
     while (true) {
-      val releases = urls.mapNotNull { fetchRelease(context, it) }
-      if (releases.isEmpty()) {
-        // Stable releases return HTTP 404 before the first stable tag is published.
-        if (!Updater.isDevBuildsEnabled(context)) {
-          return null
-        }
-        throw IOException("GitHub has no Karsa release")
-      }
       try {
-        return newest(releases, BuildConfig.COMMIT_COUNT, BuildConfig.COMMIT_HASH, apkName())
+        return checkReleases(
+          fetchApiReleases = { fetchApiReleases(context) },
+          fetchAtomFeed = { fetchUrl(context, WEB_RELEASES_ATOM_URL, "application/atom+xml, application/xml") },
+          fetchAssetsHtml = { tag ->
+            fetchUrl(context, WEB_EXPANDED_ASSETS_URL + tag, "text/html")
+          },
+          fetchLatestWebTag = { fetchLatestWebTag(context) },
+          currentBuild = BuildConfig.COMMIT_COUNT,
+          currentHash = BuildConfig.COMMIT_HASH,
+          apkName = apkName(),
+        )
       } catch (e: ApkMissingException) {
         // CI replaces a development build's APK by deleting it and uploading the new one, which
         // takes a while; a check in between finds the release without it.
@@ -130,6 +158,103 @@ object UpdateChecker {
 
   private const val PUBLISHING_RETRIES = 3
   private const val PUBLISHING_WAIT_MS = 20_000L
+
+  @VisibleForTesting
+  internal fun checkReleases(
+    fetchApiReleases: () -> ApiFetchResult,
+    fetchAtomFeed: () -> String?,
+    fetchAssetsHtml: (tag: String) -> String?,
+    fetchLatestWebTag: () -> String?,
+    currentBuild: Int,
+    currentHash: String,
+    apkName: String = PHONE_APK_NAME,
+  ): UpdateInfo? {
+    val api = fetchApiReleases()
+    if (!api.incomplete && api.error == null && api.releases.isNotEmpty()) {
+      return newest(api.releases, currentBuild, currentHash, apkName)
+    }
+    val apiUpdates =
+      api.releases.mapNotNull { parseRelease(it, currentBuild, currentHash, apkName) }
+    val webUpdates =
+      try {
+        fetchWebUpdates(
+          fetchAtomFeed,
+          fetchAssetsHtml,
+          fetchLatestWebTag,
+          currentBuild,
+          currentHash,
+          apkName,
+        )
+      } catch (e: ApkMissingException) {
+        if (apiUpdates.isNotEmpty()) return apiUpdates.maxByOrNull { it.build }
+        throw e
+      } catch (e: Exception) {
+        if (api.releases.isNotEmpty()) return apiUpdates.maxByOrNull { it.build }
+        throw (api.error ?: e)
+      }
+    return (apiUpdates + webUpdates).maxByOrNull { it.build }
+  }
+
+  private fun fetchApiReleases(context: Context): ApiFetchResult {
+    val releases = mutableListOf<String>()
+    var firstError: IOException? = null
+    var incomplete = false
+    for (url in checkedReleaseUrls()) {
+      try {
+        fetchRelease(context, url)?.let { releases.add(it) }
+      } catch (e: HttpStatusException) {
+        if (firstError == null) firstError = e
+        incomplete = true
+        // Rate-limited IPs are rejected by every API endpoint in the same quota window.
+        if (e.code == HttpURLConnection.HTTP_FORBIDDEN || e.code == HTTP_TOO_MANY_REQUESTS) {
+          break
+        }
+      } catch (e: IOException) {
+        if (firstError == null) firstError = e
+        incomplete = true
+      }
+    }
+    return ApiFetchResult(releases, firstError, incomplete)
+  }
+
+  private fun fetchWebUpdates(
+    fetchAtomFeed: () -> String?,
+    fetchAssetsHtml: (tag: String) -> String?,
+    fetchLatestWebTag: () -> String?,
+    currentBuild: Int,
+    currentHash: String,
+    apkName: String,
+  ): List<UpdateInfo> {
+    val atom = fetchAtomFeed() ?: throw IOException("GitHub has no Karsa release")
+    val entries = parseAtomEntries(atom)
+    val buildEntries =
+      entries.mapNotNull { entry ->
+        val build = extractBuild(entry.lines) ?: return@mapNotNull null
+        entry to build
+      }
+    if (buildEntries.isEmpty()) {
+      throw IOException("GitHub has no Karsa release")
+    }
+    val newer = buildEntries.filter { (_, build) -> build > currentBuild }
+    if (newer.isEmpty()) return emptyList()
+    val hasNamedRelease = newer.any { (entry, _) -> entry.tag != "dev" }
+    val latestTag = if (hasNamedRelease) fetchLatestWebTag() else null
+    return newer.map { (entry, build) ->
+      val assetsHtml = fetchAssetsHtml(entry.tag) ?: throw ApkMissingException("The release has no $apkName")
+      val downloadUrl =
+        parseExpandedAssetUrl(assetsHtml, entry.tag, apkName)
+          ?: throw ApkMissingException("The release has no $apkName")
+      val prerelease = entry.tag == "dev" || (latestTag != null && entry.tag != latestTag)
+      buildUpdateInfo(
+        build = build,
+        lines = entry.lines,
+        currentBuild = currentBuild,
+        currentHash = currentHash,
+        prerelease = prerelease,
+        downloadUrl = downloadUrl,
+      )
+    }
+  }
 
   /** Returns the newest of the [releases] that is newer than the running build, or null. */
   @VisibleForTesting
@@ -162,25 +287,48 @@ object UpdateChecker {
   /** Returns the release at [url] as JSON, or null if GitHub has no such release. */
   @WorkerThread
   private fun fetchRelease(context: Context, url: String): String? =
-    NetworkForeground.run { fetchReleaseNow(context, url) }
+    fetchUrl(context, url, "application/vnd.github+json")
 
   @WorkerThread
-  private fun fetchReleaseNow(context: Context, url: String): String? {
+  private fun fetchUrl(context: Context, url: String, accept: String): String? =
+    NetworkForeground.run { fetchTextNow(context, url, accept) }
+
+  @WorkerThread
+  private fun fetchTextNow(context: Context, url: String, accept: String): String? {
     val connection = openConnection(context, url)
     try {
-      connection.setRequestProperty("Accept", "application/vnd.github+json")
+      connection.useCaches = false
+      connection.setRequestProperty("Accept", accept)
       val code = connection.responseCode
       if (code == HttpURLConnection.HTTP_NOT_FOUND) {
         return null
       }
       if (code != HttpURLConnection.HTTP_OK) {
-        throw IOException("GitHub returned HTTP $code")
+        throw HttpStatusException(code)
       }
       return connection.inputStream.bufferedReader().use { it.readText() }
     } finally {
       connection.disconnect()
     }
   }
+
+  @WorkerThread
+  private fun fetchLatestWebTag(context: Context): String? =
+    NetworkForeground.run {
+      val connection = openConnection(context, WEB_LATEST_RELEASE_URL)
+      try {
+        connection.useCaches = false
+        connection.instanceFollowRedirects = false
+        val code = connection.responseCode
+        if (code in 300..399) {
+          tagFromReleaseUrl(connection.getHeaderField("Location"))
+        } else {
+          null
+        }
+      } finally {
+        connection.disconnect()
+      }
+    }
 
   /** Parses a Karsa release as a move, which is offered whatever its build. */
   @VisibleForTesting
@@ -218,9 +366,7 @@ object UpdateChecker {
   ): UpdateInfo? {
     val release = JSONObject(json)
     val lines = release.optString("body").lines().map { it.trim() }
-    val build =
-      lines.firstNotNullOfOrNull { BUILD_LINE.matchEntire(it)?.groupValues?.get(1)?.toIntOrNull() }
-        ?: throw JSONException("The release has no build number")
+    val build = extractBuild(lines) ?: throw JSONException("The release has no build number")
     if (build <= currentBuild) {
       return null
     }
@@ -234,7 +380,108 @@ object UpdateChecker {
     val downloadUrl = asset.getString("browser_download_url")
     val apiDownloadUrl = asset.optString("url").takeIf { it.isNotEmpty() }
     val size = asset.optLong("size", -1L).takeIf { it > 0 } ?: -1L
+    return buildUpdateInfo(
+      build = build,
+      lines = lines,
+      currentBuild = currentBuild,
+      currentHash = currentHash,
+      prerelease = release.optBoolean("prerelease"),
+      downloadUrl = downloadUrl,
+      apiDownloadUrl = apiDownloadUrl,
+      size = size,
+    )
+  }
 
+  @VisibleForTesting
+  internal fun parseAtomEntries(xml: String): List<AtomRelease> {
+    val factory =
+      DocumentBuilderFactory.newInstance().apply {
+        isNamespaceAware = true
+        try {
+          setFeature("http://apache.org/xml/features/disallow-doctype-decl", true)
+        } catch (_: ParserConfigurationException) {}
+      }
+    val document = factory.newDocumentBuilder().parse(InputSource(StringReader(xml)))
+    val nodes = document.getElementsByTagName("entry")
+    val entries = mutableListOf<AtomRelease>()
+    for (i in 0 until nodes.length) {
+      val entry = nodes.item(i) as? Element ?: continue
+      val tag = firstTagFromLinks(entry) ?: continue
+      val content = firstChildText(entry, "content").orEmpty()
+      entries.add(AtomRelease(tag, atomContentLines(content)))
+    }
+    return entries
+  }
+
+  @VisibleForTesting
+  internal fun parseExpandedAssetUrl(html: String, tag: String, apkName: String): String? =
+    ASSET_HREF.findAll(html)
+      .firstOrNull { match ->
+        match.groupValues[2] == tag && match.groupValues[3] == apkName
+      }
+      ?.let { WEB_BASE_URL + it.groupValues[1] }
+
+  private fun firstTagFromLinks(entry: Element): String? {
+    val links = entry.getElementsByTagName("link")
+    for (i in 0 until links.length) {
+      val href = (links.item(i) as? Element)?.getAttribute("href")
+      val tag = tagFromReleaseUrl(href)
+      if (tag != null) return tag
+    }
+    return null
+  }
+
+  private fun firstChildText(entry: Element, tagName: String): String? =
+    (entry.getElementsByTagName(tagName).item(0) as? Element)?.textContent
+
+  private fun tagFromReleaseUrl(url: String?): String? {
+    if (url.isNullOrEmpty() || !url.contains("/releases/tag/")) return null
+    return url.substringAfter("/releases/tag/").substringBefore('?').substringBefore('#').ifEmpty {
+      null
+    }
+  }
+
+  private fun atomContentLines(html: String): List<String> {
+    val structured =
+      html
+        .replace(HEADING_TAG) { "\n## ${it.groupValues[1]}\n" }
+        .replace(ATOM_COMMIT_ITEM) { "\n- ${it.groupValues[1]} " }
+        .replace(LIST_ITEM_TAG, "\n* ")
+        .replace(LINE_BREAK_TAG, "\n")
+        .replace(HTML_TAG, "")
+    return unescapeHtml(structured).lines().map { it.trim() }.filter { it.isNotEmpty() }
+  }
+
+  private fun unescapeHtml(text: String): String =
+    NUMERIC_ENTITY.replace(
+        text
+          .replace("&lt;", "<")
+          .replace("&gt;", ">")
+          .replace("&quot;", "\"")
+          .replace("&#39;", "'")
+          .replace("&apos;", "'")
+          .replace("&nbsp;", " ")
+      ) { match ->
+        val radix = if (match.groupValues[1].isEmpty()) 10 else 16
+        val code = match.groupValues[2].toIntOrNull(radix)
+        if (code != null && Character.isValidCodePoint(code)) String(Character.toChars(code))
+        else match.value
+      }
+      .replace("&amp;", "&")
+
+  private fun extractBuild(lines: List<String>): Int? =
+    lines.firstNotNullOfOrNull { BUILD_LINE.matchEntire(it)?.groupValues?.get(1)?.toIntOrNull() }
+
+  private fun buildUpdateInfo(
+    build: Int,
+    lines: List<String>,
+    currentBuild: Int,
+    currentHash: String,
+    prerelease: Boolean,
+    downloadUrl: String,
+    apiDownloadUrl: String? = null,
+    size: Long = -1L,
+  ): UpdateInfo {
     val commits = lines.filter { it.startsWith("- ") }.map { it.removePrefix("- ") }
     val shortHash = currentHash.take(SHORT_HASH_LENGTH)
     val currentIndex =
@@ -249,7 +496,7 @@ object UpdateChecker {
       } else {
         commits.take((build - currentBuild).coerceAtMost(MAX_CHANGES))
       }
-    val notes = if (release.optBoolean("prerelease")) emptyList() else writtenNotes(lines)
+    val notes = if (prerelease) emptyList() else writtenNotes(lines)
     return UpdateInfo(
       build,
       downloadUrl,

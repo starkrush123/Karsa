@@ -4,7 +4,6 @@
     <string name="summary_pref_check_for_updates_version">‏نسخه <xliff:g id="version" example="0.1.0">%1$s</xliff:g>، ساخت <xliff:g id="build" example="96">%2$d</xliff:g></string>
     <string name="title_pref_auto_update_check">بررسی خودکار به‌روزرسانی‌ها</string>
     <string name="summary_pref_auto_update_check">روزی یک بار بررسی می‌شود و وقتی ساخت جدیدی دردسترس باشد، اعلانی نشان داده می‌شود</string>
-    <string name="title_pref_dev_builds">ساخت‌های توسعه</string>
     <string name="update_notification_title">‏به‌روزرسانی Karsa دردسترس است</string>
     <string name="update_notification_text">‏ساخت <xliff:g id="build" example="97">%1$d</xliff:g>. برای نصب تک‌ضرب بزنید.</string>
     <string name="update_dialog_title">‏ساخت <xliff:g id="build" example="97">%1$d</xliff:g> ‏Karsa دردسترس است</string>

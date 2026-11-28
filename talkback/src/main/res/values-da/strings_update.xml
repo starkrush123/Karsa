@@ -4,7 +4,6 @@
     <string name="summary_pref_check_for_updates_version">Version <xliff:g id="version" example="0.1.0">%1$s</xliff:g>, build <xliff:g id="build" example="96">%2$d</xliff:g></string>
     <string name="title_pref_auto_update_check">Søg automatisk efter opdateringer</string>
     <string name="summary_pref_auto_update_check">Søg én gang om dagen, og vis en notifikation, når en ny build er tilgængelig</string>
-    <string name="title_pref_dev_builds">Udviklerbuilds</string>
     <string name="update_notification_title">Karsa-opdatering er tilgængelig</string>
     <string name="update_notification_text">Build <xliff:g id="build" example="97">%1$d</xliff:g>. Tryk for at installere.</string>
     <string name="update_dialog_title">Karsa build <xliff:g id="build" example="97">%1$d</xliff:g> er tilgængelig</string>

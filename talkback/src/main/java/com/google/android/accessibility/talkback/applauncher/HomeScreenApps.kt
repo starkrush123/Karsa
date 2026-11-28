@@ -46,7 +46,7 @@ object HomeScreenApps {
     Thread(
         {
           try {
-            byName = index(OpenAppActions.apps(appContext))
+            byName = index(OpenAppActions.apps(appContext, includeSelf = true))
             readAt = SystemClock.uptimeMillis()
           } catch (e: Throwable) {
             LogUtils.e(TAG, "Could not list the apps: %s", e)

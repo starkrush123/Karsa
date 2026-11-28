@@ -18,9 +18,11 @@ package com.google.android.accessibility.talkback.update
 
 import android.Manifest
 import android.content.pm.PackageManager
+import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.migration.AppIdMove
 import com.google.android.accessibility.talkback.migration.AppIdMove.InstallKind
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -32,9 +34,21 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34])
 class UpdaterDefaultsTest {
   @Test
-  fun devBuilds_isEnabledByDefault() {
+  fun devBuilds_areAlwaysCheckedWithoutAToggle() {
     val context = RuntimeEnvironment.getApplication()
-    assertTrue(Updater.isDevBuildsEnabled(context))
+    assertTrue(UpdateChecker.checkedReleaseUrls().contains(UpdateChecker.DEV_RELEASE_URL))
+    assertTrue(UpdateChecker.checkedReleaseUrls().contains(UpdateChecker.STABLE_RELEASE_URL))
+    val parser = context.resources.getXml(R.xml.updates_preferences)
+    val keys = mutableListOf<String>()
+    while (parser.next() != org.xmlpull.v1.XmlPullParser.END_DOCUMENT) {
+      if (parser.eventType == org.xmlpull.v1.XmlPullParser.START_TAG) {
+        val keyResId =
+          parser.getAttributeResourceValue("http://schemas.android.com/apk/res/android", "key", 0)
+        if (keyResId != 0) keys.add(context.getString(keyResId))
+      }
+    }
+    assertFalse(keys.contains("pref_dev_builds"))
+    assertEquals(listOf("pref_check_for_updates", "pref_auto_update_check", "pref_play_installer"), keys)
   }
 
   @Test

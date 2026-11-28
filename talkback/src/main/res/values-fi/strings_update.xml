@@ -4,7 +4,6 @@
     <string name="summary_pref_check_for_updates_version">Versio <xliff:g id="version" example="0.1.0">%1$s</xliff:g>, koontiversio <xliff:g id="build" example="96">%2$d</xliff:g></string>
     <string name="title_pref_auto_update_check">Tarkista päivitykset automaattisesti</string>
     <string name="summary_pref_auto_update_check">Tarkista kerran päivässä ja näytä ilmoitus, kun uusi koontiversio on saatavilla</string>
-    <string name="title_pref_dev_builds">Kehitysversiot</string>
     <string name="update_notification_title">Karsa-päivitys saatavilla</string>
     <string name="update_notification_text">Koontiversio <xliff:g id="build" example="97">%1$d</xliff:g>. Asenna napauttamalla.</string>
     <string name="update_dialog_title">Karsan koontiversio <xliff:g id="build" example="97">%1$d</xliff:g> on saatavilla</string>

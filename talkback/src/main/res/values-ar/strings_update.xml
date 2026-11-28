@@ -4,7 +4,6 @@
     <string name="summary_pref_check_for_updates_version">الإصدار <xliff:g id="version" example="0.1.0">%1$s</xliff:g>، رقم البنية <xliff:g id="build" example="96">%2$d</xliff:g></string>
     <string name="title_pref_auto_update_check">البحث عن تحديثات تلقائيًا</string>
     <string name="summary_pref_auto_update_check">البحث مرة واحدة يوميًا وعرض إشعار عند توفّر إصدار جديد</string>
-    <string name="title_pref_dev_builds">بنيات التطوير</string>
     <string name="update_notification_title">يتوفّر تحديث لـ Karsa</string>
     <string name="update_notification_text">رقم البنية <xliff:g id="build" example="97">%1$d</xliff:g>. انقر للتثبيت.</string>
     <string name="update_dialog_title">يتوفّر Karsa برقم البنية <xliff:g id="build" example="97">%1$d</xliff:g></string>

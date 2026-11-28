@@ -84,7 +84,7 @@ class AppNameSearch(
     loader.execute {
       val list =
         try {
-          OpenAppActions.apps(service)
+          OpenAppActions.apps(service, includeSelf = true)
         } catch (e: Throwable) {
           LogUtils.e(TAG, "Could not list the apps: %s", e)
           emptyList()
@@ -237,7 +237,7 @@ class AppNameSearch(
 
     /**
      * The apps whose name starts with [letters], and then those with a later word that does, such as
-     * Google Maps for "ma". Case, spaces and accents don't count.
+     * Google Maps for "ma" or YouTube for "tube". Case, spaces and accents don't count.
      */
     fun matching(apps: List<OpenAppActions.App>, letters: String): List<OpenAppActions.App> {
       val key = normalize(letters)
@@ -245,9 +245,40 @@ class AppNameSearch(
       val (starts, others) = apps.partition { normalize(it.label).startsWith(key) }
       val words =
         others.filter { app ->
-          app.label.split(' ', '-', '_', '.').drop(1).any { normalize(it).startsWith(key) }
+          laterWordStarts(app.label).any { normalize(it).startsWith(key) }
         }
       return starts + words
+    }
+
+    /** Words after the first in [label], split on punctuation separators and camel-case boundaries. */
+    private fun laterWordStarts(label: String): List<String> {
+      val words = mutableListOf<String>()
+      var start = -1
+      for (i in label.indices) {
+        val ch = label[i]
+        if (ch == ' ' || ch == '-' || ch == '_' || ch == '.') {
+          if (start >= 0) {
+            words.add(label.substring(start, i))
+            start = -1
+          }
+          continue
+        }
+        if (start < 0) {
+          start = i
+          continue
+        }
+        val prev = label[i - 1]
+        val nextIsLower = i + 1 < label.length && label[i + 1].isLowerCase()
+        val camelBoundary =
+          ch.isUpperCase() &&
+            (prev.isLowerCase() || prev.isDigit() || (prev.isUpperCase() && nextIsLower))
+        if (camelBoundary) {
+          words.add(label.substring(start, i))
+          start = i
+        }
+      }
+      if (start >= 0) words.add(label.substring(start))
+      return words.drop(1)
     }
 
     /** [text] without case, accents, spaces or punctuation, as names are compared. */

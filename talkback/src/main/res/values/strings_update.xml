@@ -7,9 +7,7 @@
     <!-- Title of the switch that turns automatic update checks on or off. [CHAR LIMIT=40] -->
     <string name="title_pref_auto_update_check">Automatically check for updates</string>
     <!-- Summary of the automatic update check switch. [CHAR LIMIT=NONE] -->
-    <string name="summary_pref_auto_update_check">Check once a day and show a notification when a new build is available</string>
-    <!-- Title of the switch that offers development builds as well as stable releases. [CHAR LIMIT=40] -->
-    <string name="title_pref_dev_builds">Development builds</string>
+    <string name="summary_pref_auto_update_check">Check about once an hour and show a notification when a new build is available</string>
 
     <!-- Title of the notification that says a new build is available. [CHAR LIMIT=NONE] -->
     <string name="update_notification_title">Karsa update available</string>

@@ -63,11 +63,10 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * Checks for new stable releases, and optionally development builds, shows a notification when one
- * is available, and installs it.
+ * Checks for new stable releases and development builds, shows a notification when one is available,
+ * and installs it.
  *
- * Automatic checks run when the service starts, and then about once a day while it runs, or once an
- * hour with development builds, which are tried as soon as they are pushed.
+ * Automatic checks run when the service starts, and then about once an hour while it runs.
  *
  * Backtalk Aaron installs Karsa next to itself. The accessibility settings for Karsa then
  * open, so the user can turn it on.
@@ -87,8 +86,7 @@ object Updater {
   private const val DOWNLOAD_DIRECTORY = "update"
   /** How long to wait for the shell install before falling back; Karsa usually restarts first. */
   private const val INSTALL_TIMEOUT_SECONDS = 150L
-  private val CHECK_INTERVAL_MS = TimeUnit.DAYS.toMillis(1)
-  private val DEV_CHECK_INTERVAL_MS = TimeUnit.HOURS.toMillis(1)
+  private val CHECK_INTERVAL_MS = TimeUnit.HOURS.toMillis(1)
   private val POLL_INTERVAL_MS = TimeUnit.MINUTES.toMillis(15)
   // Gives the network time to come up when the service starts at boot.
   private val STARTUP_DELAY_MS = TimeUnit.SECONDS.toMillis(30)
@@ -172,16 +170,6 @@ object Updater {
       R.bool.pref_auto_update_check_default,
     )
 
-  /** Returns true if development builds are offered as well as stable releases. */
-  @JvmStatic
-  fun isDevBuildsEnabled(context: Context): Boolean =
-    SharedPreferencesUtils.getBooleanPref(
-      SharedPreferencesUtils.getSharedPreferences(context),
-      context.resources,
-      R.string.pref_dev_builds_key,
-      R.bool.pref_dev_builds_default,
-    )
-
   private fun checkAutomatically(context: Context, ignoreInterval: Boolean) {
     if (!isAutomaticCheckEnabled(context)) {
       return
@@ -190,8 +178,7 @@ object Updater {
     val now = System.currentTimeMillis()
     val lastCheck = prefs.getLong(PREF_LAST_CHECK_TIME, 0)
     // A clock that moved back also makes a check due.
-    val interval = if (isDevBuildsEnabled(context)) DEV_CHECK_INTERVAL_MS else CHECK_INTERVAL_MS
-    if (!ignoreInterval && now >= lastCheck && now - lastCheck < interval) {
+    if (!ignoreInterval && now >= lastCheck && now - lastCheck < CHECK_INTERVAL_MS) {
       return
     }
     executor.execute {

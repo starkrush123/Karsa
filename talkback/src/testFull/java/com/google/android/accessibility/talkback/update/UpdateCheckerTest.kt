@@ -16,6 +16,7 @@
 
 package com.google.android.accessibility.talkback.update
 
+import java.io.IOException
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -26,6 +27,23 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class UpdateCheckerTest {
+  private fun atomFeed(tag: String, htmlContent: String): String =
+    """
+    <feed xmlns="http://www.w3.org/2005/Atom">
+      <entry>
+        <id>tag:github.com,2008:Repository/1475274052/$tag</id>
+        <link rel="alternate" type="text/html" href="https://github.com/starkrush123/Karsa/releases/tag/$tag"/>
+        <content type="html"><![CDATA[$htmlContent]]></content>
+      </entry>
+    </feed>
+    """
+      .trimIndent()
+
+  private fun expandedAssetsHtml(tag: String, vararg assets: String): String =
+    assets.joinToString("\n") {
+      """<a href="/starkrush123/Karsa/releases/download/$tag/$it">$it</a>"""
+    }
+
   private fun release(build: Int, vararg commits: String, apk: String = "karsa.apk"): String =
     JSONObject()
       .put("body", (listOf("build: $build", "") + commits.map { "- $it" }).joinToString("\n"))
@@ -170,5 +188,110 @@ class UpdateCheckerTest {
         e
       }
     assertTrue(thrown != null)
+  }
+
+  @Test
+  fun rateLimitedApi_fallsBackToAtomAndExpandedAssets() {
+    val atom =
+      atomFeed(
+        "dev",
+        """
+        <p>build: 3225</p>
+        <ul>
+          <li><a class="commit-link" href="https://github.com/starkrush123/Karsa/commit/bbbbbbb1"><tt>bbbbbbb</tt></a> Fix search &amp; updater</li>
+          <li><a class="commit-link" href="https://github.com/starkrush123/Karsa/commit/aaaaaaa0"><tt>aaaaaaa</tt></a> Earlier</li>
+        </ul>
+        """
+          .trimIndent(),
+      )
+    val update =
+      UpdateChecker.checkReleases(
+        fetchApiReleases = {
+          UpdateChecker.ApiFetchResult(
+            releases = emptyList(),
+            error = IOException("GitHub returned HTTP 403"),
+            incomplete = true,
+          )
+        },
+        fetchAtomFeed = { atom },
+        fetchAssetsHtml = { tag ->
+          assertEquals("dev", tag)
+          expandedAssetsHtml("dev", "karsa-wear.apk", "karsa.apk")
+        },
+        fetchLatestWebTag = { null },
+        currentBuild = 3220,
+        currentHash = "aaaaaaa0",
+        apkName = UpdateChecker.PHONE_APK_NAME,
+      )
+    assertEquals(3225, update!!.build)
+    assertEquals("https://github.com/starkrush123/Karsa/releases/download/dev/karsa.apk", update.downloadUrl)
+    assertEquals(listOf("Fix search & updater"), update.changes)
+    assertNull(update.apiDownloadUrl)
+    assertEquals(-1L, update.size)
+  }
+
+  @Test
+  fun rateLimitedApi_upToDateDevBuildReturnsNullWithoutFetchingAssets() {
+    var assetsFetched = false
+    val update =
+      UpdateChecker.checkReleases(
+        fetchApiReleases = {
+          UpdateChecker.ApiFetchResult(
+            releases = emptyList(),
+            error = IOException("GitHub returned HTTP 403"),
+            incomplete = true,
+          )
+        },
+        fetchAtomFeed = { atomFeed("dev", "<p>build: 3220</p>") },
+        fetchAssetsHtml = {
+          assetsFetched = true
+          ""
+        },
+        fetchLatestWebTag = { null },
+        currentBuild = 3220,
+        currentHash = "aaaaaaa0",
+      )
+    assertNull(update)
+    assertFalse(assetsFetched)
+  }
+
+  @Test
+  fun partialApiFailure_keepsAvailableApiReleaseWhenWebFails() {
+    val devJson = release(3221, "bbbbbbb Dev fix")
+    val update =
+      UpdateChecker.checkReleases(
+        fetchApiReleases = {
+          UpdateChecker.ApiFetchResult(
+            releases = listOf(devJson),
+            error = IOException("GitHub returned HTTP 403"),
+            incomplete = true,
+          )
+        },
+        fetchAtomFeed = { throw IOException("Web unavailable") },
+        fetchAssetsHtml = { null },
+        fetchLatestWebTag = { null },
+        currentBuild = 3220,
+        currentHash = "",
+      )
+    assertEquals(3221, update!!.build)
+    assertEquals("https://example.com/karsa.apk", update.downloadUrl)
+  }
+
+  @Test(expected = IOException::class)
+  fun offlineApiAndWeb_throws() {
+    UpdateChecker.checkReleases(
+      fetchApiReleases = {
+        UpdateChecker.ApiFetchResult(
+          releases = emptyList(),
+          error = IOException("Network offline"),
+          incomplete = true,
+        )
+      },
+      fetchAtomFeed = { throw IOException("Network offline") },
+      fetchAssetsHtml = { null },
+      fetchLatestWebTag = { null },
+      currentBuild = 3220,
+      currentHash = "",
+    )
   }
 }

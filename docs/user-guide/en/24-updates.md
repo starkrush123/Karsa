@@ -13,7 +13,7 @@ Karsa is published in two kinds of builds:
 
 Each build has a build number, which goes up with each change. **Updates and installation** > **Check for updates** shows the version and build number of the installed Karsa, such as "Version 0.6.1, build 1234".
 
-**Updates and installation** > **Development builds** is on by default. Karsa offers whichever build is newer, a development build or a stable release, and checks for updates about once an hour. Turn off **Development builds** to get only stable releases, checked about once a day.
+Karsa offers whichever build is newer, a development build or a stable release, and checks for updates about once an hour.
 
 ### Check for updates {#updates-check}
 
@@ -30,7 +30,7 @@ While a new development build is being published, the check waits for it and tri
 
 ### Automatic update checks {#updates-automatic}
 
-**Updates and installation** > **Automatically check for updates** is on by default. While Karsa is on, it checks for a new build 30 seconds after it starts and then about once an hour, or once a day if **Development builds** is off. When a new build is available, Karsa shows the notification **Karsa update available**, with the changes. Each build is announced once.
+**Updates and installation** > **Automatically check for updates** is on by default. While Karsa is on, it checks for a new build 30 seconds after it starts and then about once an hour. When a new build is available, Karsa shows the notification **Karsa update available**, with the changes. Each build is announced once.
 
 The notification needs permission for Karsa to show notifications. If notifications are off for Karsa, the build is announced when they are turned on.
 

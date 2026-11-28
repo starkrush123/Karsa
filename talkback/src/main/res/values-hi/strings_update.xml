@@ -4,7 +4,6 @@
     <string name="summary_pref_check_for_updates_version">वर्शन <xliff:g id="version" example="0.1.0">%1$s</xliff:g>, बिल्ड <xliff:g id="build" example="96">%2$d</xliff:g></string>
     <string name="title_pref_auto_update_check">अपडेट अपने-आप देखें</string>
     <string name="summary_pref_auto_update_check">दिन में एक बार देखें और नया बिल्ड उपलब्ध होने पर सूचना दिखाएं</string>
-    <string name="title_pref_dev_builds">डेवलपमेंट बिल्ड</string>
     <string name="update_notification_title">Karsa का अपडेट उपलब्ध है</string>
     <string name="update_notification_text">बिल्ड <xliff:g id="build" example="97">%1$d</xliff:g>. इंस्टॉल करने के लिए टैप करें.</string>
     <string name="update_dialog_title">Karsa का बिल्ड <xliff:g id="build" example="97">%1$d</xliff:g> उपलब्ध है</string>

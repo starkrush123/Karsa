@@ -13,7 +13,7 @@ Karsa diterbitkan dalam dua jenis build:
 
 Setiap build memiliki nomor build yang meningkat di setiap perubahan. **Update dan penginstalan** > **Periksa pembaruan** menampilkan versi dan nomor build Karsa yang terinstal, seperti "Versi 0.6.1, build 1234".
 
-**Update dan penginstalan** > **Build pengembangan** aktif secara default. Karsa menawarkan build mana pun yang lebih baru, baik build pengembangan maupun rilis stabil, dan memeriksa pembaruan sekitar sekali setiap jam. Nonaktifkan **Build pengembangan** untuk hanya menerima rilis stabil, yang diperiksa sekitar sekali sehari.
+Karsa menawarkan build mana pun yang lebih baru, baik build pengembangan maupun rilis stabil, dan memeriksa pembaruan sekitar setiap jam.
 
 ### Memeriksa pembaruan {#updates-check}
 
@@ -30,7 +30,7 @@ Saat build pengembangan baru sedang dipublikasikan, pemeriksaan menunggunya dan 
 
 ### Pemeriksaan pembaruan otomatis {#updates-automatic}
 
-**Update dan penginstalan** > **Periksa pembaruan secara otomatis** aktif secara default. Saat Karsa menyala, Karsa memeriksa build baru 30 detik setelah dimulai, lalu sekitar sekali setiap jam, atau sekali sehari jika **Build pengembangan** nonaktif. Jika build baru tersedia, Karsa menampilkan notifikasi **Pembaruan Karsa tersedia** beserta daftar perubahannya. Setiap build diumumkan satu kali.
+**Update dan penginstalan** > **Periksa pembaruan secara otomatis** aktif secara default. Saat Karsa menyala, Karsa memeriksa build baru 30 detik setelah dimulai, lalu sekitar setiap jam. Jika build baru tersedia, Karsa menampilkan notifikasi **Pembaruan Karsa tersedia** beserta daftar perubahannya. Setiap build diumumkan satu kali.
 
 Notifikasi ini memerlukan izin agar Karsa dapat menampilkan notifikasi. Jika notifikasi dimatikan untuk Karsa, build akan diumumkan saat notifikasi diaktifkan kembali.
 

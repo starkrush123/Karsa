@@ -4,7 +4,6 @@
     <string name="summary_pref_check_for_updates_version">Versión <xliff:g id="version" example="0.1.0">%1$s</xliff:g>, compilación <xliff:g id="build" example="96">%2$d</xliff:g></string>
     <string name="title_pref_auto_update_check">Buscar actualizaciones automáticamente</string>
     <string name="summary_pref_auto_update_check">Busca una vez al día y muestra una notificación cuando hay una compilación nueva disponible</string>
-    <string name="title_pref_dev_builds">Compilaciones de desarrollo</string>
     <string name="update_notification_title">Actualización de Karsa disponible</string>
     <string name="update_notification_text">Compilación <xliff:g id="build" example="97">%1$d</xliff:g>. Toca para instalar.</string>
     <string name="update_dialog_title">La compilación <xliff:g id="build" example="97">%1$d</xliff:g> de Karsa está disponible</string>

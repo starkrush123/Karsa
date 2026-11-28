@@ -4,7 +4,6 @@
     <string name="summary_pref_check_for_updates_version">Нұсқа <xliff:g id="version" example="0.1.0">%1$s</xliff:g>, құрастыру <xliff:g id="build" example="96">%2$d</xliff:g></string>
     <string name="title_pref_auto_update_check">Жаңартуларды автоматты түрде тексеру</string>
     <string name="summary_pref_auto_update_check">Күніне бір рет тексеріп, жаңа нұсқа шыққанда хабарландыру көрсетеді</string>
-    <string name="title_pref_dev_builds">Әзірлеу нұсқалары</string>
     <string name="update_notification_title">Karsa жаңартуы қолжетімді</string>
     <string name="update_notification_text">Құрастыру <xliff:g id="build" example="97">%1$d</xliff:g>. Орнату үшін түртіңіз.</string>
     <string name="update_dialog_title">Karsa-дың <xliff:g id="build" example="97">%1$d</xliff:g> құрастыруы қолжетімді</string>

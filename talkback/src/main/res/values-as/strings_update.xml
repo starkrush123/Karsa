@@ -4,7 +4,6 @@
     <string name="summary_pref_check_for_updates_version">সংস্কৰণ <xliff:g id="version" example="0.1.0">%1$s</xliff:g>, বিল্ড <xliff:g id="build" example="96">%2$d</xliff:g></string>
     <string name="title_pref_auto_update_check">স্বয়ংক্ৰিয়ভাৱে আপডে’ট চাওক</string>
     <string name="summary_pref_auto_update_check">দিনত এবাৰ চাওক আৰু নতুন বিল্ড উপলব্ধ হ’লে এটা জাননী দেখুৱাওক</string>
-    <string name="title_pref_dev_builds">ডেভেলপমেণ্ট বিল্ড</string>
     <string name="update_notification_title">Karsaৰ আপডে’ট উপলব্ধ</string>
     <string name="update_notification_text">বিল্ড <xliff:g id="build" example="97">%1$d</xliff:g>। ইনষ্টল কৰিবলৈ টিপক।</string>
     <string name="update_dialog_title">Karsa বিল্ড <xliff:g id="build" example="97">%1$d</xliff:g> উপলব্ধ</string>
