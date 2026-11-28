@@ -91,7 +91,7 @@ Only slides that have a command click. A slide without a command at the first cl
 
 Sliding back from the second click to the first plays one short tap, and sliding back to the edge plays two; lifting at the edge cancels the gesture. Touching the edge, the first click and the second click each play a sound that rises with each stage. The sounds and vibrations can be turned off in **Individual sounds and vibrations**; see [](#sound).
 
-A slide that starts away from the edge, or that takes longer than about half a second to reach the first click, is an ordinary swipe or touch exploration. A finger that rests at the edge for 0.2 seconds starts touch exploration.
+From the top and bottom edges, you can touch and hold the edge as long as you want before sliding in, and Karsa holds touch exploration until you slide in, slide sideways, or lift your finger. Lifting at the edge without sliding focuses the item under your finger, and touches that start on an on-screen keyboard explore the keyboard as usual. From the left and right edges, a slide that takes longer than about half a second to reach the first click, or a finger that rests at the edge for 0.2 seconds, starts touch exploration. A slide that starts away from any edge is an ordinary swipe or touch exploration.
 
 In a corner, the direction of the slide chooses the gesture. A slide that fits two gestures uses the top or bottom edge, and a slide in comes before a slide along an edge.
 

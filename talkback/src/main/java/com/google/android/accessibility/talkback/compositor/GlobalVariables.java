@@ -190,6 +190,7 @@ public class GlobalVariables extends TimedFlags implements ParseTree.VariableDel
   // Defaults to true to speak usage hint.
   private boolean usageHintEnabled = true;
   private boolean speakActionsAvailable = false;
+  private boolean speakActionsAvailableWithoutPause = false;
   private boolean actionsSoundAfterSpeech = false;
   private boolean actionsSoundOn = true;
   // It's enabled when [Say capital] is configured.
@@ -514,6 +515,15 @@ public class GlobalVariables extends TimedFlags implements ParseTree.VariableDel
 
   public void setSpeakActionsAvailable(boolean speak) {
     speakActionsAvailable = speak;
+  }
+
+  /** Returns whether "Actions available" is spoken inline with the item rather than after a pause. */
+  public boolean getSpeakActionsAvailableWithoutPause() {
+    return speakActionsAvailableWithoutPause;
+  }
+
+  public void setSpeakActionsAvailableWithoutPause(boolean withoutPause) {
+    speakActionsAvailableWithoutPause = withoutPause;
   }
 
   /**
@@ -1301,6 +1311,10 @@ public class GlobalVariables extends TimedFlags implements ParseTree.VariableDel
             .append(String.format("speakNotifications=%s, ", getSpeakNotifications()))
             .append(String.format("usageHintEnabled=%s, ", getUsageHintEnabled()))
             .append(String.format("speakActionsAvailable=%s, ", getSpeakActionsAvailable()))
+            .append(
+                String.format(
+                    "speakActionsAvailableWithoutPause=%s, ",
+                    getSpeakActionsAvailableWithoutPause()))
             .append(String.format("actionsSoundOn=%s, ", isActionsSoundOn()))
             .append(String.format("actionsSoundAfterSpeech=%s, ", isActionsSoundAfterSpeech()))
             .append(

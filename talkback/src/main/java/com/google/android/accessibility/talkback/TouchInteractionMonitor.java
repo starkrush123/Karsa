@@ -2067,10 +2067,23 @@ public class TouchInteractionMonitor
     if (event.getActionMasked() == ACTION_DOWN) {
       display.getRealSize(screenSize);
     }
+    boolean wasHeld = touchExplorationHeldForEdgeSwipe;
     boolean owned = edgeSwipeTracker.onMotionEvent(event, screenSize.x, screenSize.y);
     int action = event.getActionMasked();
     if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
       stopHoldingTouchExplorationForEdgeSwipe();
+      if (action == MotionEvent.ACTION_UP
+          && wasHeld
+          && !owned
+          && !cornerTapTracker.isActive()
+          && state == STATE_TOUCH_INTERACTING
+          && !gestureStarted) {
+        keepMonitorTouchExplore = false;
+        requestTouchExplorationDelayed.cancel();
+        gestureDetector.clear();
+        requestTouchExploration("edgeSwipeUnreachedOnLift");
+        return true;
+      }
     } else {
       releaseTouchExplorationIfEdgeSwipeRejected();
     }
@@ -2092,7 +2105,10 @@ public class TouchInteractionMonitor
 
   private void scheduleEdgeSwipeStallCheck() {
     mainHandler.removeCallbacks(edgeSwipeStallCheck);
-    mainHandler.postAtTime(edgeSwipeStallCheck, edgeSwipeTracker.stallTime() + 1);
+    long stallTime = edgeSwipeTracker.stallTime();
+    if (stallTime != EdgeSwipeTracker.NO_STALL_TIME) {
+      mainHandler.postAtTime(edgeSwipeStallCheck, stallTime + 1);
+    }
   }
 
   private void checkEdgeSwipeStall() {
@@ -2105,11 +2121,24 @@ public class TouchInteractionMonitor
   }
 
   private void releaseTouchExplorationIfEdgeSwipeRejected() {
-    if (!touchExplorationHeldForEdgeSwipe || edgeSwipeTracker.isPossible()) {
+    if (!touchExplorationHeldForEdgeSwipe) {
+      return;
+    }
+    if (edgeSwipeTracker.isPossible()) {
+      if (!mainHandler.hasCallbacks(edgeSwipeStallCheck)) {
+        scheduleEdgeSwipeStallCheck();
+      }
       return;
     }
     stopHoldingTouchExplorationForEdgeSwipe();
-    if (!edgeSwipeTracker.isActive() && state == STATE_TOUCH_INTERACTING && !gestureStarted) {
+    if (!edgeSwipeTracker.isActive()
+        && !cornerTapTracker.isActive()
+        && state == STATE_TOUCH_INTERACTING
+        && !gestureStarted) {
+      keepMonitorTouchExplore = false;
+      requestTouchExplorationDelayed.cancel();
+      gestureDetector.clear();
+      clearGestureDetectorOnNextDown = true;
       requestTouchExploration("edgeSwipeRejected");
     }
   }
@@ -2125,7 +2154,9 @@ public class TouchInteractionMonitor
    */
   private List<Integer> edgeStages(Edge edge) {
     List<Integer> stages = new ArrayList<>(2);
-    if (edgeGesturesOff) {
+    if (edgeGesturesOff
+        || (edge.getHoldsIndefinitely()
+            && (gboardRoot != null || isOnKeyboard(lastFingerX, lastFingerY)))) {
       return stages;
     }
     int lastStage = edge.getAlong() ? 1 : 2;

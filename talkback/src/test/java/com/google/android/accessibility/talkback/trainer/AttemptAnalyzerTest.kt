@@ -544,6 +544,59 @@ class AttemptAnalyzerTest {
   }
 
   @Test
+  fun bottomAndTopEdgeSlidesAfterHolding_doNotFailTooSlow() {
+    val bottomEdge =
+      Exercise(
+        GestureManifold.GESTURE_EDGE_SWIPE_UP_FROM_BOTTOM,
+        Shape.EdgeSlide(Edge.BOTTOM, long = false),
+      )
+    val bottomPath = FingerPath(0).apply {
+      points += TouchPoint(0L, 500f, 1980f)
+      points += TouchPoint(2000L, 500f, 1980f)
+      points += TouchPoint(2400L, 500f, 1840f)
+      upMs = 2420L
+    }
+    val unrecognizedBottom = analyzer.analyze(bottomEdge, listOf(touch(bottomPath)), emptyList())
+    assertFalse(unrecognizedBottom.problems.any { it.kind == FindingKind.EDGE_TOO_SLOW })
+    val recognizedBottom =
+      analyzer.analyze(
+        bottomEdge,
+        listOf(touch(bottomPath)),
+        listOf(GestureManifold.GESTURE_EDGE_SWIPE_UP_FROM_BOTTOM),
+      )
+    assertTrue(recognizedBottom.problems.toString(), recognizedBottom.success)
+    assertFalse(recognizedBottom.problems.any { it.kind == FindingKind.EDGE_TOO_SLOW })
+
+    val topEdge =
+      Exercise(
+        GestureManifold.GESTURE_EDGE_SWIPE_DOWN_FROM_TOP_LEFT,
+        Shape.EdgeSlide(Edge.TOP_LEFT, long = false),
+      )
+    val topPath = FingerPath(0).apply {
+      points += TouchPoint(0L, 250f, 20f)
+      points += TouchPoint(2000L, 250f, 20f)
+      points += TouchPoint(2400L, 250f, 160f)
+      upMs = 2420L
+    }
+    val topReport = analyzer.analyze(topEdge, listOf(touch(topPath)), emptyList())
+    assertFalse(topReport.problems.any { it.kind == FindingKind.EDGE_TOO_SLOW })
+
+    val leftEdge =
+      Exercise(
+        GestureManifold.GESTURE_EDGE_SWIPE_RIGHT_FROM_LEFT_TOP,
+        Shape.EdgeSlide(Edge.LEFT_TOP, long = false),
+      )
+    val leftPath = FingerPath(0).apply {
+      points += TouchPoint(0L, 20f, 400f)
+      points += TouchPoint(2000L, 20f, 400f)
+      points += TouchPoint(2400L, 160f, 400f)
+      upMs = 2420L
+    }
+    val leftReport = analyzer.analyze(leftEdge, listOf(touch(leftPath)), emptyList())
+    assertTrue(leftReport.problems.any { it.kind == FindingKind.EDGE_TOO_SLOW })
+  }
+
+  @Test
   fun lightShake_isTooLight() {
     val shake = Exercise(TrainerExercises.SHAKE_ID, Shape.Shake)
     val report = analyzer.analyzeShake(shake, strongest = 6f, needed = 12f, mostSwings = 2, shaken = false)

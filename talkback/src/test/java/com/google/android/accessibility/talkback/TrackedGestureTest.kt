@@ -120,6 +120,7 @@ class TrackedGestureTest {
     val commands = mutableListOf<String>()
     var mapping: GestureShortcutMapping? = null
     var displayWindows = listOf<AccessibilityWindowInfo>()
+    var tapExplorations = 0
 
     override fun performCommand(value: String): Boolean {
       commands.add(value)
@@ -127,6 +128,10 @@ class TrackedGestureTest {
     }
 
     override fun getWindowsOnDisplay(displayId: Int): List<AccessibilityWindowInfo> = displayWindows
+
+    override fun onTapExploration() {
+      tapExplorations++
+    }
 
     override fun onGesture(accessibilityGestureEvent: AccessibilityGestureEvent): Boolean {
       gestures.add(accessibilityGestureEvent.gestureId)
@@ -138,8 +143,19 @@ class TrackedGestureTest {
     override fun getGestureShortcutMapping(): GestureShortcutMapping? = mapping
   }
 
+  private class RecordingReporter :
+    TouchExplorationModeFailureReporter(object : TalkBackAnalytics {}) {
+    var explorationRequests = 0
+
+    override fun onRequestTouchExploration() {
+      explorationRequests++
+      super.onRequestTouchExploration()
+    }
+  }
+
   private val main = Handler(Looper.getMainLooper())
   private val mainLooper: ShadowLooper = shadowOf(Looper.getMainLooper())
+  private val reporter = RecordingReporter()
   private lateinit var service: RecordingService
   private lateinit var controller: TouchInteractionController
   private lateinit var monitor: TouchInteractionMonitor
@@ -171,7 +187,7 @@ class TrackedGestureTest {
         controller,
         service,
         PrimesController(),
-        TouchExplorationModeFailureReporter(object : TalkBackAnalytics {}),
+        reporter,
         {},
         {},
       )
@@ -341,9 +357,65 @@ class TrackedGestureTest {
   }
 
   @Test
-  fun restingAtTheEdgeBeforeSlidingIsNotAnEdgeGesture() {
-    slide(160f, 465f, 380f, restMs = 250)
-    assertEquals(false, service.gestures.contains(GESTURE_EDGE_SWIPE_UP_FROM_BOTTOM))
+  fun restingAtTheBottomOrTopEdgeBeforeSlidingIsStillAnEdgeGesture() {
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 0, 160f, 465f)
+    runUntil(3000)
+    assertEquals(0, reporter.explorationRequests)
+    for (step in 1..8) {
+      touchAt(ACTION_MOVE, 3000L + step * 50L, 160f, 465f - step * 11f)
+    }
+    touchAt(ACTION_UP, 3420, 160f, 377f)
+    runUntil(3920)
+    assertEquals(0, reporter.explorationRequests)
+    assertEquals(listOf(GESTURE_EDGE_SWIPE_UP_FROM_BOTTOM), service.gestures)
+  }
+
+  @Test
+  fun restingAtASideEdgeBeforeSlidingIsNotAnEdgeGesture() {
+    assign(R.string.shortcut_value_home, R.string.pref_shortcut_edge_left_top_right_key)
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 0, 5f, 100f)
+    runUntil(600)
+    assertEquals(1, reporter.explorationRequests)
+  }
+
+  @Test
+  fun holdingAtBottomEdgeAndLiftingWithoutSlidingFocusesItem() {
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 0, 160f, 465f)
+    runUntil(3000)
+    assertEquals(0, reporter.explorationRequests)
+    touchAt(ACTION_UP, 3000, 160f, 465f)
+    runUntil(3500)
+    assertEquals(1, reporter.explorationRequests)
+    assertEquals(1, service.tapExplorations)
+    assertEquals(listOf<Int>(), service.gestures)
+  }
+
+  @Test
+  fun slidingSidewaysAtBottomEdgeAfterHoldingStartsTouchExploration() {
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 0, 160f, 465f)
+    runUntil(2000)
+    assertEquals(0, reporter.explorationRequests)
+    touchAt(ACTION_MOVE, 2000, 220f, 465f)
+    runUntil(2100)
+    assertEquals(1, reporter.explorationRequests)
+    assertEquals(listOf<Int>(), service.gestures)
+  }
+
+  @Test
+  fun bottomEdgeOverKeyboardAllowsKeyboardExplorationInsteadOfHolding() {
+    service.displayWindows =
+      listOf(
+        window(AccessibilityWindowInfo.TYPE_INPUT_METHOD, Rect(0, 250, 320, 470)),
+        window(AccessibilityWindowInfo.TYPE_APPLICATION, Rect(0, 0, 320, 470)),
+      )
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 0, 160f, 465f)
+    runUntil(400)
+    assertEquals(1, reporter.explorationRequests)
   }
 
   @Test

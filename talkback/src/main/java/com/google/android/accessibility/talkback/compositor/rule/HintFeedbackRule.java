@@ -30,7 +30,9 @@ import static com.google.android.accessibility.utils.output.SpeechController.QUE
 import android.content.Context;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import com.google.android.accessibility.talkback.R;
+import com.google.android.accessibility.talkback.compositor.ActionsAvailable;
 import com.google.android.accessibility.talkback.compositor.Compositor.HandleEventOptions;
+import com.google.android.accessibility.talkback.compositor.CompositorUtils;
 import com.google.android.accessibility.talkback.compositor.EventFeedback;
 import com.google.android.accessibility.talkback.compositor.EventInterpretation;
 import com.google.android.accessibility.talkback.compositor.GlobalVariables;
@@ -41,6 +43,7 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
+import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
  * Event feedback rules for {@link EVENT_SPEAK_HINT} event. These rules will provide the event
@@ -116,7 +119,8 @@ public final class HintFeedbackRule {
     int hintType = hintEventInterpretation.getHintType();
     CharSequence hint =
         switch (hintType) {
-          case HINT_TYPE_ACCESSIBILITY_FOCUS -> accessibilityFocusHint.getHint(node);
+          case HINT_TYPE_ACCESSIBILITY_FOCUS ->
+              getAccessibilityFocusHint(node, context, accessibilityFocusHint, globalVariables);
           case HINT_TYPE_INPUT_FOCUS -> getInputFocusHint();
           case HINT_TYPE_SCREEN, HINT_TYPE_SELECTOR ->
               getHintInterpretationText(hintEventInterpretation, globalVariables);
@@ -142,6 +146,22 @@ public final class HintFeedbackRule {
             .toString());
 
     return hint;
+  }
+
+  private static CharSequence getAccessibilityFocusHint(
+      @Nullable AccessibilityNodeInfoCompat node,
+      Context context,
+      AccessibilityFocusHint accessibilityFocusHint,
+      GlobalVariables globalVariables) {
+    CharSequence usageHint = node == null ? "" : accessibilityFocusHint.getHint(node);
+    if (node != null
+        && globalVariables.getSpeakActionsAvailable()
+        && !globalVariables.getSpeakActionsAvailableWithoutPause()
+        && ActionsAvailable.has(node)) {
+      return CompositorUtils.joinCharSequences(
+          usageHint, context.getString(R.string.value_actions_available));
+    }
+    return usageHint;
   }
 
   private static CharSequence getInputFocusHint() {

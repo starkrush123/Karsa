@@ -31,6 +31,7 @@ import static com.google.android.accessibility.utils.output.FeedbackItem.FLAG_FO
 import static com.google.android.accessibility.utils.output.FeedbackItem.FLAG_NO_HISTORY;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.text.TextUtils;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
@@ -38,11 +39,13 @@ import com.google.android.accessibility.talkback.Feedback;
 import com.google.android.accessibility.talkback.Feedback.Speech;
 import com.google.android.accessibility.talkback.Mappers;
 import com.google.android.accessibility.talkback.R;
+import com.google.android.accessibility.talkback.compositor.ActionsAvailable;
 import com.google.android.accessibility.talkback.compositor.Compositor;
 import com.google.android.accessibility.talkback.compositor.Compositor.TextComposer;
 import com.google.android.accessibility.talkback.compositor.EventInterpretation;
 import com.google.android.accessibility.talkback.compositor.HintEventInterpretation;
 import com.google.android.accessibility.utils.LogDepth;
+import com.google.android.accessibility.utils.SharedPreferencesUtils;
 import com.google.android.accessibility.utils.output.SpeechController;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -266,12 +269,19 @@ public class ProcessorAccessibilityHints {
         hintFlags |= FLAG_FORCE_FEEDBACK_EVEN_IF_MICROPHONE_ACTIVE;
       }
 
+      SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(context);
+      boolean speakHintWithoutUsageHints =
+          hintType == HintEventInterpretation.HINT_TYPE_ACCESSIBILITY_FOCUS
+              && ActionsAvailable.isSpoken(prefs)
+              && !ActionsAvailable.isSpokenWithoutPause(prefs)
+              && ActionsAvailable.has(hintInfo.getPendingHintSource());
       feedback.setSpeech(
           Speech.builder()
               .setAction(Speech.Action.SPEAK)
               .setHintSpeakOptions(SpeechController.SpeakOptions.create().setFlags(hintFlags))
               .setHint(hintTTSOutput)
               .setHintInterruptLevel((isFocusHint ? 2 : 1))
+              .setSpeakHintWithoutUsageHints(speakHintWithoutUsageHints)
               .build());
       if (hintType == HINT_TYPE_TEXT_SUGGESTION || hintType == HINT_TYPE_TYPO) {
         return feedback.sound(R.raw.typo).vibration(R.array.typo_pattern);

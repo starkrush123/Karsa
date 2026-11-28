@@ -425,6 +425,43 @@ class EdgeSwipeTrackerTest {
   }
 
   @Test
+  fun bottomAndTopEdgesHoldIndefinitelyWhileWaiting() {
+    touch(MotionEvent.ACTION_DOWN, 995f)
+    assertEquals(EdgeSwipeTracker.NO_STALL_TIME, tracker.stallTime())
+    time = 10_000L
+    tracker.rejectIfStalled(time)
+    assertEquals(true, tracker.isPossible)
+    touch(MotionEvent.ACTION_MOVE, 950f)
+    time = 12_000L
+    tracker.rejectIfStalled(time)
+    assertEquals(true, tracker.isPossible)
+    touch(MotionEvent.ACTION_MOVE, 880f)
+    touch(MotionEvent.ACTION_UP, 880f)
+
+    touch(MotionEvent.ACTION_DOWN, 5f, 50f)
+    assertEquals(EdgeSwipeTracker.NO_STALL_TIME, tracker.stallTime())
+    time += 10_000L
+    tracker.rejectIfStalled(time)
+    assertEquals(true, tracker.isPossible)
+    touch(MotionEvent.ACTION_MOVE, 120f, 50f)
+    touch(MotionEvent.ACTION_UP, 120f, 50f)
+    assertEquals(listOf(Edge.BOTTOM to 1, Edge.TOP_LEFT to 1), ended)
+  }
+
+  @Test
+  fun movingSidewaysFromBottomEdgeDropsHoldAndStallsRemainingAlongSlide() {
+    edgesInUse = setOf(Edge.BOTTOM, Edge.ALONG_BOTTOM_RIGHT)
+    touch(MotionEvent.ACTION_DOWN, 995f, 100f)
+    assertEquals(EdgeSwipeTracker.NO_STALL_TIME, tracker.stallTime())
+    time = 5_000L
+    tracker.rejectIfStalled(time)
+    assertEquals(true, tracker.isPossible)
+    // Moving sideways past 3x slop rejects BOTTOM, leaving ALONG_BOTTOM_RIGHT past its start limit.
+    touch(MotionEvent.ACTION_MOVE, 995f, 160f)
+    assertEquals(false, tracker.isPossible)
+  }
+
+  @Test
   fun stoppingShortOfTheFirstStageIsLeftToTouchExploration() {
     // A finger that lands near the right edge and settles a little way in, as on a key there.
     touch(MotionEvent.ACTION_DOWN, 800f, 290f)

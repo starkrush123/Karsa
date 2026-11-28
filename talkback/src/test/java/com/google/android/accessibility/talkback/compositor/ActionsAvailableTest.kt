@@ -16,15 +16,34 @@
 
 package com.google.android.accessibility.talkback.compositor
 
+import android.content.Context
+import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
+import com.google.android.accessibility.talkback.Interpretation
+import com.google.android.accessibility.talkback.Mappers
+import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.talkback.TalkBackService
+import com.google.android.accessibility.talkback.compositor.Compositor.HandleEventOptions
+import com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor
 import com.google.android.accessibility.talkback.directtouch.FakeSharedPreferences
+import com.google.android.accessibility.talkback.eventprocessor.ProcessorAccessibilityHints
+import com.google.android.accessibility.talkback.eventprocessor.ProcessorPhoneticLetters
+import com.google.android.accessibility.utils.FormFactorUtils
+import com.google.android.accessibility.utils.SharedPreferencesUtils
+import com.google.android.accessibility.utils.monitor.CollectionState
+import com.google.android.accessibility.utils.monitor.InputModeTracker
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
@@ -98,14 +117,17 @@ class ActionsAvailableTest {
   fun bothSettingsKeepTheDefaultBehaviour() {
     val prefs = FakeSharedPreferences()
     assertFalse(ActionsAvailable.isSpoken(prefs))
+    assertFalse(ActionsAvailable.isSpokenWithoutPause(prefs))
     assertFalse(ActionsAvailable.isSoundAfterSpeech(prefs))
     prefs
       .edit()
       .putString(ActionsAvailable.PREF_SOUND_TIMING, ActionsAvailable.TIMING_AFTER_SPEECH)
       .putBoolean(ActionsAvailable.PREF_SPEAK, true)
+      .putBoolean(ActionsAvailable.PREF_SPEAK_WITHOUT_PAUSE, true)
       .apply()
     assertTrue(ActionsAvailable.isSoundAfterSpeech(prefs))
     assertTrue(ActionsAvailable.isSpoken(prefs))
+    assertTrue(ActionsAvailable.isSpokenWithoutPause(prefs))
   }
 
   @Test
@@ -115,5 +137,158 @@ class ActionsAvailableTest {
     prefs.edit().putString(ActionsAvailable.PREF_SOUND_TIMING, ActionsAvailable.TIMING_OFF).apply()
     assertFalse(ActionsAvailable.isSoundOn(prefs))
     assertFalse(ActionsAvailable.isSoundAfterSpeech(prefs))
+  }
+
+  private fun feedbackProvider(
+    speakActions: Boolean,
+    withoutPause: Boolean,
+    usageHints: Boolean,
+    flavor: Int = Compositor.FLAVOR_NONE,
+  ): Triple<Context, GlobalVariables, TalkBackFeedbackProvider> {
+    val service = Robolectric.buildService(TalkBackService::class.java).get()
+    FormFactorUtils.initialize(service)
+    val globalVariables = GlobalVariables(service, InputModeTracker(), CollectionState(), null)
+    globalVariables.setSpeakActionsAvailable(speakActions)
+    globalVariables.setSpeakActionsAvailableWithoutPause(withoutPause)
+    globalVariables.setUsageHintEnabled(usageHints)
+    val provider =
+      TalkBackFeedbackProvider(
+        flavor,
+        service,
+        null,
+        globalVariables,
+        RoleDescriptionExtractor(service, null, globalVariables),
+        ProcessorPhoneticLetters(service, globalVariables),
+      )
+    return Triple(service, globalVariables, provider)
+  }
+
+  private fun focusEvent(node: AccessibilityNodeInfoCompat): AccessibilityEvent =
+    AccessibilityEvent.obtain(AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED).apply {
+      shadowOf(this).setSourceNode(node.unwrap())
+    }
+
+  private fun hintOptions(node: AccessibilityNodeInfoCompat): HandleEventOptions {
+    val eventInterp = EventInterpretation(Compositor.EVENT_SPEAK_HINT)
+    eventInterp.setHint(HintEventInterpretation(HintEventInterpretation.HINT_TYPE_ACCESSIBILITY_FOCUS))
+    return HandleEventOptions().source(node).interpretation(eventInterp)
+  }
+
+  private fun focusOptions(
+    node: AccessibilityNodeInfoCompat,
+    event: AccessibilityEvent,
+  ): HandleEventOptions {
+    val interp = EventInterpretation(Compositor.EVENT_TYPE_VIEW_ACCESSIBILITY_FOCUSED)
+    interp.setAccessibilityFocusInterpretation(
+      AccessibilityFocusEventInterpretation(Compositor.EVENT_TYPE_VIEW_ACCESSIBILITY_FOCUSED)
+    )
+    return HandleEventOptions().source(node).`object`(event).interpretation(interp)
+  }
+
+  @Test
+  fun delayedByDefault_speaksActionsAvailableAtEndOfHintEvenWithoutUsageHints() {
+    val message = node {
+      contentDescription = "Hello"
+      isClickable = true
+      isEnabled = true
+      isAccessibilityFocused = true
+      addAction(AccessibilityActionCompat.ACTION_CLICK)
+      addAction(AccessibilityActionCompat(replyId, "Reply"))
+    }
+    val event = focusEvent(message)
+
+    val (_, _, withHints) =
+      feedbackProvider(speakActions = true, withoutPause = false, usageHints = true)
+    val focusSpeech =
+      withHints.buildEventFeedback(Compositor.EVENT_TYPE_VIEW_ACCESSIBILITY_FOCUSED, focusOptions(message, event))
+        .ttsOutput()
+        .get()
+        .toString()
+    assertFalse(focusSpeech.contains("Actions available"))
+    val hintWithHints =
+      withHints.buildEventFeedback(Compositor.EVENT_SPEAK_HINT, hintOptions(message))
+        .ttsOutput()
+        .get()
+        .toString()
+    assertTrue(hintWithHints.startsWith("Double-tap to activate"))
+    assertTrue(hintWithHints.endsWith(", Actions available"))
+
+    val (_, _, withoutHints) =
+      feedbackProvider(speakActions = true, withoutPause = false, usageHints = false)
+    val hintWithoutHints =
+      withoutHints.buildEventFeedback(Compositor.EVENT_SPEAK_HINT, hintOptions(message))
+        .ttsOutput()
+        .get()
+        .toString()
+    assertEquals("Actions available", hintWithoutHints)
+  }
+
+  @Test
+  fun withoutPause_speaksActionsAvailableInlineAndNotInHint() {
+    val message = node {
+      contentDescription = "Hello"
+      isClickable = true
+      isEnabled = true
+      isAccessibilityFocused = true
+      addAction(AccessibilityActionCompat.ACTION_CLICK)
+      addAction(AccessibilityActionCompat(replyId, "Reply"))
+    }
+    val event = focusEvent(message)
+
+    val (_, _, provider) =
+      feedbackProvider(speakActions = true, withoutPause = true, usageHints = true)
+    val focusSpeech =
+      provider.buildEventFeedback(Compositor.EVENT_TYPE_VIEW_ACCESSIBILITY_FOCUSED, focusOptions(message, event))
+        .ttsOutput()
+        .get()
+        .toString()
+    assertTrue(focusSpeech.contains("Actions available"))
+    val hint =
+      provider.buildEventFeedback(Compositor.EVENT_SPEAK_HINT, hintOptions(message))
+        .ttsOutput()
+        .get()
+        .toString()
+    assertFalse(hint.contains("Actions available"))
+    assertTrue(hint.contains("Double-tap to activate"))
+  }
+
+  @Test
+  fun processorHintsAllowsDelayedActionsAvailableWhenUsageHintsAreOff() {
+    val message = node {
+      contentDescription = "Hello"
+      isEnabled = true
+      isAccessibilityFocused = true
+      addAction(AccessibilityActionCompat(replyId, "Reply"))
+    }
+    val event = focusEvent(message)
+    val (context, globalVariables, provider) =
+      feedbackProvider(speakActions = true, withoutPause = false, usageHints = false)
+    val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+    prefs
+      .edit()
+      .putBoolean(context.getString(R.string.pref_a11y_hints_key), false)
+      .putBoolean(ActionsAvailable.PREF_SPEAK, true)
+      .putBoolean(ActionsAvailable.PREF_SPEAK_WITHOUT_PAUSE, false)
+      .commit()
+
+    val variables =
+      Mappers.Variables(context, event, Interpretation.HintableEvent(true, false), null)
+    val composer =
+      Compositor.TextComposer { source, e, interp ->
+        provider.buildEventFeedback(e, HandleEventOptions().source(source).interpretation(interp))
+          .ttsOutput()
+          .orElse(null)
+      }
+
+    val part = ProcessorAccessibilityHints.toFeedback(variables, 0, context, composer)?.build()
+    assertNotNull(part)
+    assertEquals("Actions available", part!!.speech()?.hint()?.toString())
+    assertTrue(part.speech()!!.speakHintWithoutUsageHints())
+
+    prefs.edit().putBoolean(ActionsAvailable.PREF_SPEAK_WITHOUT_PAUSE, true).commit()
+    globalVariables.setSpeakActionsAvailableWithoutPause(true)
+    val inlinePart = ProcessorAccessibilityHints.toFeedback(variables, 0, context, composer)?.build()
+    assertNotNull(inlinePart)
+    assertNull(inlinePart!!.speech())
   }
 }

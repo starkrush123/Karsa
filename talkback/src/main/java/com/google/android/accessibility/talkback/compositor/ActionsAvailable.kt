@@ -37,6 +37,12 @@ object ActionsAvailable {
   /** Whether "Actions available" is spoken after the item. Off by default. */
   const val PREF_SPEAK = "pref_speak_actions_available"
 
+  /**
+   * Whether "Actions available" is spoken inline with the item instead of after the hint delay.
+   * Off by default.
+   */
+  const val PREF_SPEAK_WITHOUT_PAUSE = "pref_speak_actions_available_without_pause"
+
   /** Whether the Actions available sound plays at all. */
   @JvmStatic
   fun isSoundOn(prefs: SharedPreferences): Boolean =
@@ -47,6 +53,10 @@ object ActionsAvailable {
     prefs.getString(PREF_SOUND_TIMING, TIMING_FOCUS) == TIMING_AFTER_SPEECH
 
   @JvmStatic fun isSpoken(prefs: SharedPreferences): Boolean = prefs.getBoolean(PREF_SPEAK, false)
+
+  @JvmStatic
+  fun isSpokenWithoutPause(prefs: SharedPreferences): Boolean =
+    prefs.getBoolean(PREF_SPEAK_WITHOUT_PAUSE, false)
 
   /**
    * Whether [node] has actions of its app: custom actions, whose IDs are not Android's, with a

@@ -373,9 +373,10 @@ public final class EventTypeViewAccessibilityFocusedFeedbackRule {
       }
     }
 
-    // Say that the item has actions of its app, after the item and before where it is. The Actions
-    // usage hint then leaves it out.
-    if (globalVariables.getSpeakActionsAvailable() && ActionsAvailable.has(node)) {
+    // Speak "Actions available" inline only when the without-pause preference is on.
+    if (globalVariables.getSpeakActionsAvailable()
+        && globalVariables.getSpeakActionsAvailableWithoutPause()
+        && ActionsAvailable.has(node)) {
       outputJoinList.add(context.getString(R.string.value_actions_available));
       logString.append("\n    actionsAvailable");
     }

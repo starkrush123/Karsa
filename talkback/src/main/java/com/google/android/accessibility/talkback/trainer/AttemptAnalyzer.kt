@@ -673,8 +673,10 @@ class AttemptAnalyzer(private val limits: TrainerLimits) {
     }
     val reached = finger.points.firstOrNull { forward(it) >= stage }
     if (reached != null) {
-      val maxMs = if (shape.long) EDGE_LONG_START_MS else EDGE_START_MS
-      check.atMost(FindingKind.EDGE_TOO_SLOW, (reached.timeMs - finger.downMs).toFloat(), maxMs)
+      if (!shape.edge.holdsIndefinitely) {
+        val maxMs = if (shape.long) EDGE_LONG_START_MS else EDGE_START_MS
+        check.atMost(FindingKind.EDGE_TOO_SLOW, (reached.timeMs - finger.downMs).toFloat(), maxMs)
+      }
       val angle =
         Math.toDegrees(atan2(sideways(reached).toDouble(), forward(reached).toDouble())).toFloat()
       if (shape.edge.along) {

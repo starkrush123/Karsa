@@ -937,8 +937,10 @@
     <string name="pref_speak_roles_title">Speak item type</string>
     <!-- Switch: the item's name and type, such as Back button, are spoken without a comma between them. [CHAR_LIMIT=NONE] -->
     <string name="pref_speak_role_without_pause_title">Speak item type without a pause</string>
-    <!-- Switch: "Actions available" is spoken after an item with actions of its app, such as Reply on a chat message. Keep "Actions available" as in value_actions_available. [CHAR_LIMIT=NONE] -->
+    <!-- Switch: "Actions available" is spoken for an item with actions of its app, such as Reply on a chat message. Keep "Actions available" as in value_actions_available. [CHAR_LIMIT=NONE] -->
     <string name="title_pref_speak_actions_available">Speak Actions available</string>
+    <!-- Switch: "Actions available" is spoken inline with the item instead of after a pause. Keep "Actions available" as in value_actions_available. [CHAR_LIMIT=NONE] -->
+    <string name="title_pref_speak_actions_available_without_pause">Speak Actions available without a pause</string>
     <!--
       Source: Summary subtext for preference to speak roles of elements.
       Description: Explains that TalkBack will speak the element type of a focused item. [CHAR LIMIT=NONE]

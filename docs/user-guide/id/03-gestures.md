@@ -91,7 +91,7 @@ Hanya geseran yang memiliki perintah yang mengeluarkan bunyi klik. Geseran tanpa
 
 Menggeser kembali dari klik kedua ke klik pertama memutar satu bunyi ketukan pendek, dan menggeser kembali ke tepi memutar dua bunyi ketukan. Mengangkat jari di tepi membatalkan gerakan. Menyentuh tepi, klik pertama, dan klik kedua masing-masing memutar suara yang nadanya naik di setiap tahap. Suara dan getarannya dapat dinonaktifkan di **Suara dan getaran satu per satu**. Lihat [](#sound).
 
-Geseran yang dimulai jauh dari tepi, atau memerlukan waktu lebih dari sekitar setengah detik untuk mencapai klik pertama, menjadi geseran biasa atau eksplorasi sentuhan. Jari yang diam di tepi selama 0,2 detik memulai eksplorasi sentuhan.
+Dari tepi atas dan bawah, Anda dapat menyentuh dan menahan tepi selama yang Anda inginkan sebelum menggeser masuk. Karsa menahan eksplorasi sentuhan sampai Anda menggeser masuk, menggeser ke samping, atau mengangkat jari. Mengangkat jari di tepi tanpa menggeser akan memfokuskan item di bawah jari, dan sentuhan yang dimulai di atas keyboard layar tetap menjelajahi keyboard seperti biasa. Dari tepi kiri dan kanan, geseran yang memerlukan waktu lebih dari sekitar setengah detik untuk mencapai klik pertama, atau jari yang diam di tepi selama 0,2 detik, memulai eksplorasi sentuhan. Geseran yang dimulai jauh dari tepi mana pun menjadi geseran biasa atau eksplorasi sentuhan.
 
 Di sudut layar, arah geseran menentukan gerakannya. Geseran yang cocok dengan dua gerakan menggunakan tepi atas atau bawah, dan geseran masuk diprioritaskan sebelum geseran menyusuri tepi.
 

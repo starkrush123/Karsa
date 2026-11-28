@@ -36,11 +36,13 @@ import kotlin.math.abs
  * slide's first stage, and lifting cancels it.
  *
  * A touch at an edge may become any of the slides from there that have stages; each is dropped once
- * the finger goes the wrong way for it. A touch whose slides are all dropped, or that takes too
- * long to reach a first stage, is left to the other gestures and touch exploration, and so is a
- * touch at an edge whose slides have no stages, and one that has not gone on toward a first stage
- * for [STILL_MILLIS]. Touch exploration waits while a slide may still start ([isPossible]), and
- * [rejectIfStalled] ends that wait when no further motion event comes.
+ * the finger goes the wrong way for it. A touch whose slides are all dropped, or a side-edge or
+ * along-edge touch that takes too long to reach a first stage or has not gone on toward one for
+ * [STILL_MILLIS], is left to the other gestures and touch exploration, and so is a touch at an edge
+ * whose slides have no stages. Slides in from the top and bottom edges hold touch exploration as
+ * long as the finger stays put or moves toward the first stage. Touch exploration waits while a
+ * slide may still start ([isPossible]), and [rejectIfStalled] ends that wait when no further motion
+ * event comes.
  *
  * A slide along an edge for which [edgeScrolls] is true scrolls the app instead: once it has moved a
  * slop along the edge, the listener passes the rest of the touch to the app. Slides up and down the
@@ -95,12 +97,13 @@ class EdgeSwipeTracker(
 
   /**
    * The slides: in from an edge, or, when [along] is true, along an edge in the direction the name
-   * ends with.
+   * ends with. Top and bottom slides in ([holdsIndefinitely]) wait without timing out to touch
+   * exploration while the user holds before swiping.
    */
-  enum class Edge(val along: Boolean = false) {
-    BOTTOM,
-    TOP_LEFT,
-    TOP_RIGHT,
+  enum class Edge(val along: Boolean = false, val holdsIndefinitely: Boolean = false) {
+    BOTTOM(holdsIndefinitely = true),
+    TOP_LEFT(holdsIndefinitely = true),
+    TOP_RIGHT(holdsIndefinitely = true),
     LEFT_TOP,
     LEFT_BOTTOM,
     RIGHT_TOP,
@@ -387,9 +390,18 @@ class EdgeSwipeTracker(
 
   /**
    * The time, in [MotionEvent.getEventTime] terms, at which [rejectIfStalled] rejects the touch if
-   * it is still possible and has not moved on.
+   * it is still possible and has not moved on, or [NO_STALL_TIME] while a top or bottom slide in
+   * can still hold indefinitely.
    */
-  fun stallTime(): Long = minOf(progressTime + STILL_MILLIS, startTime + maxStartMillis())
+  fun stallTime(): Long =
+    if (canHoldIndefinitely()) {
+      NO_STALL_TIME
+    } else {
+      minOf(progressTime + STILL_MILLIS, startTime + maxStartMillis())
+    }
+
+  /** Whether a candidate that holds touch exploration indefinitely is still possible. */
+  private fun canHoldIndefinitely(): Boolean = candidates.any { it.edge.holdsIndefinitely }
 
   /** The time from the touch by which the slide must reach its first stage. */
   private fun maxStartMillis(): Long =
@@ -397,10 +409,10 @@ class EdgeSwipeTracker(
 
   /**
    * Rejects a possible slide that has not gone on toward a first stage for [STILL_MILLIS], or not
-   * reached the edge's first stage in time, at [now].
+   * reached the edge's first stage in time, at [now]. Top and bottom slides in do not time out.
    */
   fun rejectIfStalled(now: Long) {
-    if (state != State.POSSIBLE) {
+    if (state != State.POSSIBLE || canHoldIndefinitely()) {
       return
     }
     if (now - startTime > maxStartMillis()) {
@@ -614,6 +626,9 @@ class EdgeSwipeTracker(
 
   companion object {
     private const val INVALID_ID = -1
+
+    /** Returned by [stallTime] while a top or bottom slide in can hold indefinitely. */
+    const val NO_STALL_TIME = Long.MAX_VALUE
 
     /** No menu item: the finger is away from the edge. */
     const val NO_ITEM = -1

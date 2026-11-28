@@ -1314,11 +1314,14 @@ public abstract class Feedback {
     @InterruptLevel
     public abstract int hintInterruptLevel();
 
+    public abstract boolean speakHintWithoutUsageHints();
+
     public static Builder builder() {
       // Set default hint-priority & group.
       return new AutoValue_Feedback_Speech.Builder()
           .setHintInterruptGroup(HINT)
-          .setHintInterruptLevel(1);
+          .setHintInterruptLevel(1)
+          .setSpeakHintWithoutUsageHints(false);
     }
 
     /** Builder for Speech feedback data */
@@ -1338,6 +1341,8 @@ public abstract class Feedback {
       public abstract Builder setHintInterruptGroup(@InterruptGroup int hintInterruptGroup);
 
       public abstract Builder setHintInterruptLevel(@InterruptLevel int hintInterruptLevel);
+
+      public abstract Builder setSpeakHintWithoutUsageHints(boolean speakHintWithoutUsageHints);
 
       public abstract Builder setSynthesizeStatusNotifier(
           @Nullable LoadSpeechResultNotifier statusNotifier);

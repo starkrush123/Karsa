@@ -377,7 +377,7 @@ public class Pipeline implements AccessibilityEventListener, AccessibilityEventI
       if ((part.speech() != null)
           && (part.speech().hintSpeakOptions() != null)
           && (part.speech().hint() != null)
-          && speakUsageHints(context)) {
+          && (speakUsageHints(context) || part.speech().speakHintWithoutUsageHints())) {
         final int cancelsAtStart = focusHintCancels;
         final CharSequence hintTTSOutput = part.speech().hint();
         final int hintFlags = part.speech().hintSpeakOptions().mFlags;

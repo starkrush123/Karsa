@@ -2010,6 +2010,7 @@
     <string name="pref_speak_grid_positions_title">Ucapkan informasi kisi dan tabel</string>
     <string name="pref_speak_role_without_pause_title">Ucapkan jenis item tanpa jeda</string>
     <string name="title_pref_speak_actions_available">Ucapkan Tindakan tersedia</string>
+    <string name="title_pref_speak_actions_available_without_pause">Ucapkan Tindakan tersedia tanpa jeda</string>
     <string name="title_pref_overview">Gunakan ringkasan Karsa</string>
     <string name="title_pref_overview_newest_last">Aplikasi terbaru di bagian bawah</string>
     <string name="title_pref_overview_columns">Kolom</string>
