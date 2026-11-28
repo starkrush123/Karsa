@@ -41,6 +41,7 @@ import android.view.MotionEvent.ACTION_POINTER_UP
 import android.view.MotionEvent.ACTION_UP
 import android.view.accessibility.AccessibilityWindowInfo
 import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics
+import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_2_FINGER_QUADRUPLE_TAP
 import com.google.android.accessibility.talkback.gesture.EdgeMenus
 import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker.MenuEdge
 import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping
@@ -972,6 +973,13 @@ class TrackedGestureTest {
   }
 
   @Test
+  fun twoFingerQuadrupleTapRunsAtItsLastTap() {
+    val upMs = multiFingerTaps(fingers = 2, taps = 4)
+    runUntil(upMs + 20)
+    assertEquals(listOf(GESTURE_2_FINGER_QUADRUPLE_TAP), service.gestures)
+  }
+
+  @Test
   fun threeFingerQuadrupleTapRunsAtItsLastTap() {
     val upMs = multiFingerTaps(fingers = 3, taps = 4)
     runUntil(upMs + 20)
@@ -993,6 +1001,7 @@ class TrackedGestureTest {
       R.string.shortcut_value_unassigned,
       R.string.pref_shortcut_2finger_3tap_key,
       R.string.pref_shortcut_2finger_3tap_hold_key,
+      R.string.pref_shortcut_2finger_4tap_key,
     )
     val upMs = multiFingerTaps(fingers = 2, taps = 2)
     runUntil(upMs + 20)

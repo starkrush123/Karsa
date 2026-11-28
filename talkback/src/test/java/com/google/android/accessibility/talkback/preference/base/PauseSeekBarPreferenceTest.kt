@@ -28,6 +28,7 @@ import com.google.android.accessibility.talkback.R
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -69,13 +70,12 @@ class PauseSeekBarPreferenceTest {
   )
 
   @Test
-  fun onBindViewHolder_mergesRowIntoSingleSliderNode() {
+  fun onBindViewHolder_mergesRowIntoSingleSliderNodeWithoutSummary() {
     val context = RuntimeEnvironment.getApplication()
     val pref =
       PauseSeekBarPreference(context).apply {
         key = "pref_item_pause_ms"
         title = context.getString(R.string.title_pref_item_pause_ms)
-        summary = context.getString(R.string.summary_pref_item_pause_ms)
         value = 20
       }
 
@@ -94,7 +94,7 @@ class PauseSeekBarPreferenceTest {
 
     assertEquals(SeekBar::class.java.name, info.className)
     assertEquals(pref.title, info.contentDescription)
-    assertEquals(pref.summary, info.supplementalDescription)
+    assertNull(info.supplementalDescription)
     assertEquals(context.getString(R.string.template_milliseconds, 20), info.stateDescription)
     assertNotNull(info.rangeInfo)
     assertEquals(20f, info.rangeInfo!!.current, 0.01f)
@@ -107,7 +107,6 @@ class PauseSeekBarPreferenceTest {
       PauseSeekBarPreference(context).apply {
         key = "pref_item_pause_ms"
         title = context.getString(R.string.title_pref_item_pause_ms)
-        summary = context.getString(R.string.summary_pref_item_pause_ms)
         value = 10
       }
 

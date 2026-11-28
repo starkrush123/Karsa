@@ -498,6 +498,9 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
   private void handleScreenOff(EventId eventId) {
     menuManager.dismissAll();
     ClipboardHistoryOverlay.close();
+    if (service != null && service.getActiveKarsaQuickSettingsOverlay() != null) {
+      service.getActiveKarsaQuickSettingsOverlay().close();
+    }
 
     // Iterate over a copy because dialog dismiss handlers might try to unregister dialogs.
     List<DialogInterface> openDialogsCopy = new ArrayList<>(openDialogs);

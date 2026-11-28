@@ -939,8 +939,6 @@
     <string name="pref_speak_role_without_pause_title">Speak item type without a pause</string>
     <!-- Slider: silence in milliseconds inserted between parts of an item, or off to use commas. [CHAR_LIMIT=NONE] -->
     <string name="title_pref_item_pause_ms" tools:ignore="MissingTranslation">Pause between item parts</string>
-    <!-- Summary for Pause between item parts. [CHAR_LIMIT=NONE] -->
-    <string name="summary_pref_item_pause_ms" tools:ignore="MissingTranslation">Silence between parts of an item, or off to use commas</string>
     <!-- Value spoken when Pause between item parts is set to 0. [CHAR_LIMIT=NONE] -->
     <string name="value_item_pause_off" tools:ignore="MissingTranslation">Off</string>
     <!-- Value spoken for a millisecond duration slider. [CHAR_LIMIT=NONE] -->
@@ -6658,4 +6656,33 @@
   <string name="title_pref_voice_phrases_not_understood">Save phrases not understood</string>
   <!-- Spoken after the message that a voice command isn't recognized, when it is the 3rd time and the phrase is now listed under Phrases not understood in the Voice commands settings. "Phrases not understood" is the heading of that list. [CHAR LIMIT=NONE] -->
   <string name="voice_phrases_not_understood_listed">Added to Phrases not understood.</string>
+
+  <!-- Gesture name: four taps with two fingers. [CHAR LIMIT=NONE] -->
+  <string name="title_pref_shortcut_2finger_4tap" tools:ignore="MissingTranslation">Quadruple-tap with 2 fingers</string>
+  <!-- Command name: opens Karsa's screen reader quick settings overlay. [CHAR LIMIT=NONE] -->
+  <string name="shortcut_karsa_quick_settings" tools:ignore="MissingTranslation">Karsa quick settings</string>
+  <!-- Settings entry title for customizing Karsa's screen reader quick settings overlay. [CHAR LIMIT=NONE] -->
+  <string name="title_pref_karsa_quick_settings" tools:ignore="MissingTranslation">Karsa quick settings</string>
+  <!-- Heading announced and shown at the top of the Karsa quick settings overlay. [CHAR LIMIT=NONE] -->
+  <string name="title_karsa_quick_settings_panel" tools:ignore="MissingTranslation">Karsa settings</string>
+  <!-- Button in the top-right corner of Karsa quick settings to close the panel. [CHAR LIMIT=NONE] -->
+  <string name="karsa_quick_settings_done" tools:ignore="MissingTranslation">Done</string>
+  <!-- Button in the top-left corner of a Karsa quick settings sub-page to return to the main list. [CHAR LIMIT=NONE] -->
+  <string name="karsa_quick_settings_back" tools:ignore="MissingTranslation">Back</string>
+  <!-- Hint in the search field at the top of Karsa quick settings. [CHAR LIMIT=NONE] -->
+  <string name="karsa_quick_settings_filter_hint" tools:ignore="MissingTranslation">Filter</string>
+  <!-- Button to clear the filter text in Karsa quick settings. [CHAR LIMIT=NONE] -->
+  <string name="karsa_quick_settings_clear_filter" tools:ignore="MissingTranslation">Clear</string>
+  <!-- Shown in Karsa quick settings when no settings are enabled in preferences. [CHAR LIMIT=NONE] -->
+  <string name="karsa_quick_settings_empty_list" tools:ignore="MissingTranslation">No settings are selected. Choose items in Karsa settings.</string>
+  <!-- Shown in Karsa quick settings when the filter text matches no settings. [CHAR LIMIT=NONE] -->
+  <string name="karsa_quick_settings_no_matches" tools:ignore="MissingTranslation">No matching settings</string>
+  <!-- Button on a slider detail page in Karsa quick settings to step the value down. [CHAR LIMIT=NONE] -->
+  <string name="karsa_quick_settings_decrease" tools:ignore="MissingTranslation">Decrease</string>
+  <!-- Button on a slider detail page in Karsa quick settings to step the value up. [CHAR LIMIT=NONE] -->
+  <string name="karsa_quick_settings_increase" tools:ignore="MissingTranslation">Increase</string>
+  <!-- Row at the end of the Karsa quick settings customization screen to restore default items and order. [CHAR LIMIT=NONE] -->
+  <string name="karsa_quick_settings_reset" tools:ignore="MissingTranslation">Reset to default</string>
+  <!-- Spoken confirmation after resetting Karsa quick settings items to default. [CHAR LIMIT=NONE] -->
+  <string name="karsa_quick_settings_reset_done" tools:ignore="MissingTranslation">Karsa quick settings reset to default</string>
 </resources>

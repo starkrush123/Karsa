@@ -169,6 +169,7 @@ import com.google.android.accessibility.talkback.braille.TalkBackForBrailleImeIm
 import com.google.android.accessibility.talkback.commands.RemovedCommands;
 import com.google.android.accessibility.talkback.calls.CallerAnnouncer;
 import com.google.android.accessibility.talkback.clipboard.ClipboardHistoryOverlay;
+import com.google.android.accessibility.talkback.karsaquicksettings.KarsaQuickSettingsOverlay;
 import com.google.android.accessibility.talkback.compositor.ActionsAvailable;
 import com.google.android.accessibility.talkback.compositor.ClickFeedback;
 import com.google.android.accessibility.talkback.compositor.Compositor;
@@ -1242,6 +1243,9 @@ public class TalkBackService extends AccessibilityServiceCompat
     passwordFocusHandler.removeCallbacks(readPasswordFocus);
     SpeechHistory.stop();
     ClipboardHistoryOverlay.close();
+    if (karsaQuickSettingsOverlay != null) {
+      karsaQuickSettingsOverlay.close();
+    }
     HandwritingKeyboardHost.setFeedback(null);
     KarsaKeyboardHost.setFeedback(null);
     KarsaKeyboardHost.setSuggestionStopper(null);
@@ -1291,6 +1295,9 @@ public class TalkBackService extends AccessibilityServiceCompat
     }
 
     ClipboardHistoryOverlay.onConfigurationChanged(newConfig);
+    if (karsaQuickSettingsOverlay != null) {
+      karsaQuickSettingsOverlay.onConfigurationChanged(newConfig);
+    }
 
     if (pipeline != null) {
       updateSpeechOverlayOnConfigChange(newConfig);
@@ -1516,6 +1523,9 @@ public class TalkBackService extends AccessibilityServiceCompat
                 || (windowType == AccessibilityWindowInfoUtils.WINDOW_TYPE_NONE
                     && TextUtils.equals(lastWindowPackage, getPackageName())));
         ClipboardHistoryOverlay.onAppWindowShown(lastWindowPackage);
+        if (karsaQuickSettingsOverlay != null) {
+          karsaQuickSettingsOverlay.onAppWindowShown(lastWindowPackage);
+        }
         appWindowId = event.getWindowId();
         appWindowSeen = false;
         appWindowSetAtMs = SystemClock.uptimeMillis();
@@ -1946,6 +1956,9 @@ public class TalkBackService extends AccessibilityServiceCompat
     // Back and Escape close the clipboard history, which doesn't take input focus when it is
     // opened for an edit box: the keys would otherwise go to the screen under it.
     if (ClipboardHistoryOverlay.onKeyEvent(keyEvent)) {
+      return true;
+    }
+    if (karsaQuickSettingsOverlay != null && karsaQuickSettingsOverlay.onKeyEvent(keyEvent)) {
       return true;
     }
 
@@ -2533,6 +2546,35 @@ public class TalkBackService extends AccessibilityServiceCompat
     return pipeline.getActorState();
   }
 
+  /** Returns the feedback returner when the pipeline is initialized. */
+  public Pipeline.@Nullable FeedbackReturner getPipelineFeedbackReturner() {
+    return pipeline == null ? null : pipeline.getFeedbackReturner();
+  }
+
+  private @Nullable KarsaQuickSettingsOverlay karsaQuickSettingsOverlay;
+
+  /** Returns Karsa's VoiceOver-style Quick Settings overlay, creating it on first use. */
+  public @NonNull KarsaQuickSettingsOverlay getKarsaQuickSettingsOverlay() {
+    if (karsaQuickSettingsOverlay == null) {
+      karsaQuickSettingsOverlay = new KarsaQuickSettingsOverlay(this);
+    }
+    return karsaQuickSettingsOverlay;
+  }
+
+  /** Returns the Quick Settings overlay if it has been created, or null. */
+  public @Nullable KarsaQuickSettingsOverlay getActiveKarsaQuickSettingsOverlay() {
+    return karsaQuickSettingsOverlay;
+  }
+
+  /** Returns whether {@code window} is the active Karsa Quick Settings overlay window. */
+  public static boolean isKarsaQuickSettingsWindow(
+      Context context, AccessibilityWindowInfo window) {
+    TalkBackService service = instance;
+    return service != null
+        && service.karsaQuickSettingsOverlay != null
+        && service.karsaQuickSettingsOverlay.isOwnWindow(context, window);
+  }
+
   public TalkBackLabelManager getLabelManager() {
     if (labelManager == null) {
       throw new IllegalStateException("mLabelManager has not been initialized");
@@ -3113,6 +3155,9 @@ public class TalkBackService extends AccessibilityServiceCompat
           if (newState == TelephonyManager.CALL_STATE_RINGING
               || newState == TelephonyManager.CALL_STATE_OFFHOOK) {
             ClipboardHistoryOverlay.onCallStarted();
+            if (karsaQuickSettingsOverlay != null) {
+              karsaQuickSettingsOverlay.onCallStarted();
+            }
           }
         });
     inputMethodMonitor = new InputMethodMonitor(this);
@@ -3633,6 +3678,9 @@ public class TalkBackService extends AccessibilityServiceCompat
                   menuManager.dismissAll();
                 }
                 ClipboardHistoryOverlay.close();
+                if (karsaQuickSettingsOverlay != null) {
+                  karsaQuickSettingsOverlay.close();
+                }
                 interruptFullScreenReadActor();
                 cancelContinuousCopy();
                 clearQueues();
@@ -4406,6 +4454,9 @@ public class TalkBackService extends AccessibilityServiceCompat
 
     setServiceState(ServiceStateListener.SERVICE_STATE_SHUTTING_DOWN);
     ClipboardHistoryOverlay.close();
+    if (karsaQuickSettingsOverlay != null) {
+      karsaQuickSettingsOverlay.close();
+    }
     cancelContinuousCopy();
     if (liftCancelStrip != null) {
       liftCancelStrip.setShown(false);
@@ -6741,6 +6792,9 @@ public class TalkBackService extends AccessibilityServiceCompat
       AppGestures.onWindowShown(frontApp);
       SettingsProfiles.onAppShown(frontApp, frontAppIsOverlay);
       ClipboardHistoryOverlay.onAppWindowShown(frontApp);
+      if (karsaQuickSettingsOverlay != null) {
+        karsaQuickSettingsOverlay.onAppWindowShown(frontApp);
+      }
       if (!TextUtils.equals(previousApp, frontApp)
           && HomeScreenPages.isLauncherPackage(this, frontApp)) {
         HomeScreenApps.refresh(this);

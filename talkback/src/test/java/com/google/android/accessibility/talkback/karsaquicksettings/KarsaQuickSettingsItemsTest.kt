@@ -1,0 +1,226 @@
+/*
+ * Copyright 2026 Karsa contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
+ */
+
+package com.google.android.accessibility.talkback.karsaquicksettings
+
+import android.content.Context
+import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.utils.output.FailoverTextToSpeech
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+class KarsaQuickSettingsItemsTest {
+
+  private val context = RuntimeEnvironment.getApplication()
+  private val prefs = context.getSharedPreferences("karsa_quick_settings_test", Context.MODE_PRIVATE)
+
+  @After
+  fun tearDown() {
+    prefs.edit().clear().commit()
+  }
+
+  @Test
+  fun defaultConfig_containsAllCatalogItemsWithCoreEnabled() {
+    val config = KarsaQuickSettingsItems.defaultConfig()
+    assertEquals(KarsaQuickSettingId.entries.size, config.size)
+    assertEquals(12, config.count { it.enabled })
+    assertTrue(config.first { it.id == KarsaQuickSettingId.SPEECH_RATE }.enabled)
+    assertFalse(config.first { it.id == KarsaQuickSettingId.CAPITAL_LETTERS }.enabled)
+  }
+
+  @Test
+  fun saveAndLoadConfig_preservesOrderEnabledFlagsAndAppendsMissingItems() {
+    val custom =
+      listOf(
+        KarsaQuickSettingConfig(KarsaQuickSettingId.PUNCTUATION, true),
+        KarsaQuickSettingConfig(KarsaQuickSettingId.SPEECH_RATE, false),
+        KarsaQuickSettingConfig(KarsaQuickSettingId.ITEM_PAUSE, true),
+      )
+    KarsaQuickSettingsItems.saveConfig(prefs, custom)
+
+    val loaded = KarsaQuickSettingsItems.loadConfig(prefs)
+    assertEquals(KarsaQuickSettingId.entries.size, loaded.size)
+    assertEquals(KarsaQuickSettingId.PUNCTUATION, loaded[0].id)
+    assertTrue(loaded[0].enabled)
+    assertEquals(KarsaQuickSettingId.SPEECH_RATE, loaded[1].id)
+    assertFalse(loaded[1].enabled)
+    assertEquals(KarsaQuickSettingId.ITEM_PAUSE, loaded[2].id)
+    assertTrue(loaded[2].enabled)
+
+    KarsaQuickSettingsItems.resetConfig(prefs)
+    assertEquals(KarsaQuickSettingsItems.defaultConfig(), KarsaQuickSettingsItems.loadConfig(prefs))
+  }
+
+  @Test
+  fun parseConfig_ignoresUnknownAndDuplicateEntries() {
+    val parsed =
+      KarsaQuickSettingsItems.parseConfig("UNKNOWN_ITEM:1,AUDIO_DUCKING:0,AUDIO_DUCKING:1")
+    assertEquals(KarsaQuickSettingId.entries.size, parsed.size)
+    assertEquals(KarsaQuickSettingId.AUDIO_DUCKING, parsed[0].id)
+    assertFalse(parsed[0].enabled)
+  }
+
+  @Test
+  fun toggleSettings_stepAndToggleFlipState() {
+    val initial =
+      KarsaQuickSettingsItems.readToggle(context, prefs, null, KarsaQuickSettingId.AUDIO_DUCKING)
+    assertTrue(
+      KarsaQuickSettingsItems.step(
+        context,
+        prefs,
+        null,
+        KarsaQuickSettingId.AUDIO_DUCKING,
+        forward = true,
+      )
+    )
+    assertEquals(
+      !initial,
+      KarsaQuickSettingsItems.readToggle(context, prefs, null, KarsaQuickSettingId.AUDIO_DUCKING),
+    )
+    assertTrue(
+      KarsaQuickSettingsItems.toggle(context, prefs, null, KarsaQuickSettingId.AUDIO_DUCKING)
+    )
+    assertEquals(
+      initial,
+      KarsaQuickSettingsItems.readToggle(context, prefs, null, KarsaQuickSettingId.AUDIO_DUCKING),
+    )
+  }
+
+  @Test
+  fun sliderSettings_stepClampAndFormatValues() {
+    assertTrue(
+      KarsaQuickSettingsItems.setSliderValue(context, prefs, KarsaQuickSettingId.ITEM_PAUSE, 40)
+    )
+    assertEquals(
+      context.getString(R.string.template_milliseconds, 40),
+      KarsaQuickSettingsItems.valueLabel(context, prefs, null, KarsaQuickSettingId.ITEM_PAUSE),
+    )
+    assertTrue(
+      KarsaQuickSettingsItems.step(
+        context,
+        prefs,
+        null,
+        KarsaQuickSettingId.ITEM_PAUSE,
+        forward = true,
+      )
+    )
+    assertEquals(50, prefs.getInt(FailoverTextToSpeech.PREF_ITEM_PAUSE_MS_KEY, -1))
+    assertTrue(
+      KarsaQuickSettingsItems.setSliderValue(context, prefs, KarsaQuickSettingId.ITEM_PAUSE, 0)
+    )
+    assertEquals(
+      context.getString(R.string.value_item_pause_off),
+      KarsaQuickSettingsItems.valueLabel(context, prefs, null, KarsaQuickSettingId.ITEM_PAUSE),
+    )
+    // Clamped at lower bound.
+    assertFalse(
+      KarsaQuickSettingsItems.step(
+        context,
+        prefs,
+        null,
+        KarsaQuickSettingId.ITEM_PAUSE,
+        forward = false,
+      )
+    )
+  }
+
+  @Test
+  fun choiceSettings_stepAndSelectChoiceUpdatePreference() {
+    val choices =
+      KarsaQuickSettingsItems.choices(context, prefs, null, KarsaQuickSettingId.PUNCTUATION)
+    assertTrue(choices.size >= 3)
+    val before =
+      KarsaQuickSettingsItems.valueLabel(context, prefs, null, KarsaQuickSettingId.PUNCTUATION)
+    assertTrue(
+      KarsaQuickSettingsItems.step(
+        context,
+        prefs,
+        null,
+        KarsaQuickSettingId.PUNCTUATION,
+        forward = true,
+      )
+    )
+    val after =
+      KarsaQuickSettingsItems.valueLabel(context, prefs, null, KarsaQuickSettingId.PUNCTUATION)
+    assertNotEquals(before, after)
+
+    assertTrue(
+      KarsaQuickSettingsItems.selectChoice(
+        context,
+        prefs,
+        null,
+        KarsaQuickSettingId.PUNCTUATION,
+        0,
+      )
+    )
+    assertEquals(
+      choices[0].label,
+      KarsaQuickSettingsItems.valueLabel(context, prefs, null, KarsaQuickSettingId.PUNCTUATION),
+    )
+  }
+
+  @Test
+  fun filterItems_matchesTitleAndValueCaseInsensitively() {
+    val items =
+      listOf(
+        KarsaQuickSettingId.SPEECH_RATE,
+        KarsaQuickSettingId.AUDIO_DUCKING,
+        KarsaQuickSettingId.PUNCTUATION,
+      )
+    val byTitle =
+      KarsaQuickSettingsItems.filterItems(context, prefs, null, items, "punct")
+    assertEquals(listOf(KarsaQuickSettingId.PUNCTUATION), byTitle)
+
+    val noMatch =
+      KarsaQuickSettingsItems.filterItems(context, prefs, null, items, "zzzz_no_match")
+    assertTrue(noMatch.isEmpty())
+  }
+
+  @Test
+  fun overlayClosesForOtherAppsOnly() {
+    assertFalse(KarsaQuickSettingsOverlay.closesFor(null, "com.app.a", "io.github.starkrush123.karsa"))
+    assertFalse(
+      KarsaQuickSettingsOverlay.closesFor(
+        "io.github.starkrush123.karsa",
+        "com.app.a",
+        "io.github.starkrush123.karsa",
+      )
+    )
+    assertFalse(
+      KarsaQuickSettingsOverlay.closesFor(
+        "com.android.systemui",
+        "com.app.a",
+        "io.github.starkrush123.karsa",
+      )
+    )
+    assertFalse(
+      KarsaQuickSettingsOverlay.closesFor("com.app.a", "com.app.a", "io.github.starkrush123.karsa")
+    )
+    assertTrue(
+      KarsaQuickSettingsOverlay.closesFor("com.app.b", "com.app.a", "io.github.starkrush123.karsa")
+    )
+  }
+}

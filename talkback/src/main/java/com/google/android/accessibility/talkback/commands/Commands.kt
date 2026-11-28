@@ -561,6 +561,10 @@ object Commands {
           Key.SHOW_GLOBAL_CONTEXT_MENU,
         )
         gesture(
+          R.string.shortcut_value_karsa_quick_settings,
+          R.string.shortcut_karsa_quick_settings,
+        )
+        gesture(
           R.string.shortcut_value_pass_through_next_gesture,
           R.string.shortcut_pass_through_next,
           available = FeatureSupport.supportPassthrough(),

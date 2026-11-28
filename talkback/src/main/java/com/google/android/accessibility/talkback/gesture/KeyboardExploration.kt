@@ -27,6 +27,7 @@ import android.text.TextUtils
 import android.view.accessibility.AccessibilityWindowInfo
 import androidx.annotation.RequiresApi
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.talkback.clipboard.ClipboardHistoryOverlay
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
 import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils.Constants.GBOARD_PACKAGE_NAME
@@ -145,7 +146,8 @@ object KeyboardExploration {
       // The clipboard history covers the keyboard.
       if (
         window.type == AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY &&
-          !ClipboardHistoryOverlay.isOwnWindow(service, window)
+          !ClipboardHistoryOverlay.isOwnWindow(service, window) &&
+          !TalkBackService.isKarsaQuickSettingsWindow(service, window)
       ) {
         continue
       }

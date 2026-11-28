@@ -1152,6 +1152,7 @@
     <string name="pref_shortcut_2finger_2tap_key">pref_shortcut_two_finger_double_tap</string>
     <string name="pref_shortcut_2finger_2tap_top_bottom_key" translatable="false">pref_shortcut_two_finger_double_tap_top_bottom</string>
     <string name="pref_shortcut_2finger_3tap_key">pref_shortcut_two_finger_triple_tap</string>
+    <string name="pref_shortcut_2finger_4tap_key" translatable="false">pref_shortcut_two_finger_quadruple_tap</string>
     <string name="pref_shortcut_3finger_1tap_key">pref_shortcut_three_finger_single_tap</string>
     <string name="pref_shortcut_3finger_2tap_key">pref_shortcut_three_finger_double_tap</string>
     <string name="pref_shortcut_3finger_3tap_key">pref_shortcut_three_finger_triple_tap</string>
@@ -1862,6 +1863,7 @@
       <item>@string/pref_shortcut_2finger_2tap_key</item>
       <item>@string/pref_shortcut_2finger_2tap_top_bottom_key</item>
       <item>@string/pref_shortcut_2finger_3tap_key</item>
+      <item>@string/pref_shortcut_2finger_4tap_key</item>
       <item>@string/pref_shortcut_3finger_1tap_key</item>
       <item>@string/pref_shortcut_3finger_2tap_key</item>
       <item>@string/pref_shortcut_3finger_3tap_key</item>
@@ -2617,6 +2619,7 @@
     <!-- Shortcut preference of menu control -->
     <string-array name="shortcut_menu_control">
         <item>@string/shortcut_talkback_breakout</item>
+        <item>@string/shortcut_karsa_quick_settings</item>
         <item>@string/shortcut_select_previous_setting</item>
         <item>@string/shortcut_select_next_setting</item>
         <item>@string/shortcut_write_reading_control</item>
@@ -2629,6 +2632,7 @@
     <!-- Shortcut preference value of menu control -->
     <string-array name="shortcut_value_menu_control">
         <item>@string/shortcut_value_talkback_breakout</item>
+        <item>@string/shortcut_value_karsa_quick_settings</item>
         <item>@string/shortcut_value_select_previous_setting</item>
         <item>@string/shortcut_value_select_next_setting</item>
         <item>@string/shortcut_value_write_reading_control</item>
@@ -2846,6 +2850,7 @@
   <string name="shortcut_value_copy" translatable="false">COPY</string>
   <string name="shortcut_value_add_to_clipboard" translatable="false">ADD_TO_CLIPBOARD</string>
   <string name="shortcut_value_clipboard_history" translatable="false">CLIPBOARD_HISTORY</string>
+  <string name="shortcut_value_karsa_quick_settings" translatable="false">KARSA_QUICK_SETTINGS</string>
   <string name="shortcut_value_editing_menu" translatable="false">EDITING_MENU</string>
   <string name="shortcut_value_cut" translatable="false">CUT</string>
   <string name="shortcut_value_paste" translatable="false">PASTE</string>
@@ -3142,6 +3147,7 @@
       <item>MAPPER_GESTURE_2_FINGER_DOUBLE_TAP_AND_HOLD</item>
       <item>MAPPER_GESTURE_2_FINGER_TRIPLE_TAP</item>
       <item>MAPPER_GESTURE_2_FINGER_TRIPLE_TAP_AND_HOLD</item>
+      <item>MAPPER_GESTURE_2_FINGER_QUADRUPLE_TAP</item>
       <!-- Three-finger taps. -->
       <item>MAPPER_GESTURE_3_FINGER_SINGLE_TAP</item>
       <item>MAPPER_GESTURE_3_FINGER_DOUBLE_TAP</item>
@@ -3537,6 +3543,7 @@
     <string name="pref_shortcut_2finger_2tap_default">@string/shortcut_value_dictate_or_media_control</string>
     <string name="pref_shortcut_2finger_2tap_top_bottom_default">@string/shortcut_value_braille_keyboard</string>
     <string name="pref_shortcut_2finger_3tap_default">@string/shortcut_value_announce_status</string>
+    <string name="pref_shortcut_2finger_4tap_default">@string/shortcut_value_karsa_quick_settings</string>
     <string name="pref_shortcut_3finger_1tap_default">@string/shortcut_value_talkback_breakout</string>
     <string name="pref_shortcut_3finger_2tap_default">@string/shortcut_value_toggle_voice_feedback</string>
     <string name="pref_shortcut_3finger_4tap_default">@string/shortcut_value_show_hide_screen</string>

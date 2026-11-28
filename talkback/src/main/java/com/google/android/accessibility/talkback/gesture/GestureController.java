@@ -1309,6 +1309,8 @@ public class GestureController {
       result = pipeline.returnFeedback(eventId, Feedback.edit(node, APPEND_COPY));
     } else if (action.equals(service.getString(R.string.shortcut_value_clipboard_history))) {
       result = ClipboardHistoryOverlay.open(service);
+    } else if (action.equals(service.getString(R.string.shortcut_value_karsa_quick_settings))) {
+      result = service.getKarsaQuickSettingsOverlay().toggle();
     } else if (action.equals(service.getString(R.string.shortcut_value_cut))) {
       AccessibilityNodeInfoCompat node = getEditTextFocus();
       if (node == null) {

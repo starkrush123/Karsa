@@ -271,6 +271,9 @@ public class GestureManifold implements GestureMatcher.StateChangeListener {
   // so Karsa's own detection adds these. Recognized only while they have an action.
   public static final int GESTURE_TRIPLE_TAP = -195;
   public static final int GESTURE_QUADRUPLE_TAP = -196;
+  // Four taps with two fingers. Android has no multi-finger gestures beyond triple tap, so Karsa's
+  // own detection adds this one alongside GESTURE_3_FINGER_QUADRUPLE_TAP.
+  public static final int GESTURE_2_FINGER_QUADRUPLE_TAP = -197;
 
   // Two-stroke swipes with a back-and-forth or angle swipe as either stroke, numbered down from
   // -1000, sixteen for each first stroke; see TwoStrokeSwipeIds.

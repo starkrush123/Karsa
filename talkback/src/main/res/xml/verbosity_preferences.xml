@@ -23,7 +23,6 @@
         android:defaultValue="20"
         android:key="pref_item_pause_ms"
         android:max="100"
-        android:summary="@string/summary_pref_item_pause_ms"
         android:title="@string/title_pref_item_pause_ms" />
     <!-- Keys match ActionsAvailable. -->
     <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference

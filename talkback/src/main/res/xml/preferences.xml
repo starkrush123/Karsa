@@ -47,6 +47,10 @@
       android:key="@string/pref_category_manage_selector_menu_key"
       android:title="@string/title_pref_category_selector_menu" />
   <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:fragment="com.google.android.accessibility.talkback.karsaquicksettings.KarsaQuickSettingsFragment"
+      android:key="pref_karsa_quick_settings_screen"
+      android:title="@string/title_pref_karsa_quick_settings" />
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
       android:fragment="com.google.android.accessibility.talkback.commands.CommandMenuFragment"
       android:key="@string/pref_category_manage_context_menu_key"
       android:title="@string/title_pref_category_context_menu" />

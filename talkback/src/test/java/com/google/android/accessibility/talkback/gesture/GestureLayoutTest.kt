@@ -82,6 +82,16 @@ class GestureLayoutTest {
       context.getString(R.string.shortcut_value_show_hide_screen),
       GestureLayout.read(context, prefs, tripleTap, "COPY"),
     )
+    val twoFingerQuadTap = context.getString(R.string.pref_shortcut_2finger_4tap_key)
+    val karsaQuickSettings = context.getString(R.string.shortcut_value_karsa_quick_settings)
+    assertEquals(
+      karsaQuickSettings,
+      GestureLayout.read(context, prefs, twoFingerQuadTap, unassigned),
+    )
+    assertEquals(
+      karsaQuickSettings,
+      context.getString(R.string.pref_shortcut_2finger_4tap_default),
+    )
     val topBottomDoubleTap = context.getString(R.string.pref_shortcut_2finger_2tap_top_bottom_key)
     val brailleKeyboard = context.getString(R.string.shortcut_value_braille_keyboard)
     assertEquals(brailleKeyboard, GestureLayout.read(context, prefs, topBottomDoubleTap, unassigned))

@@ -88,6 +88,11 @@ public final class SystemActionPerformer {
     if (ClipboardHistoryOverlay.onGlobalAction(id)) {
       return true;
     }
+    if (service instanceof TalkBackService tbService
+        && tbService.getActiveKarsaQuickSettingsOverlay() != null
+        && tbService.getActiveKarsaQuickSettingsOverlay().onGlobalAction(id)) {
+      return true;
+    }
     if (id == AccessibilityService.GLOBAL_ACTION_BACK && service instanceof TalkBackService) {
       SplitScreen splitScreen = ((TalkBackService) service).getSplitScreen();
       if (splitScreen != null

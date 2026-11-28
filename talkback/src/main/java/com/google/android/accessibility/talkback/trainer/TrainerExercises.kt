@@ -181,6 +181,7 @@ object TrainerExercises {
         exercises += taps(2, AccessibilityService.GESTURE_2_FINGER_SINGLE_TAP, 1, hold = false)
         exercises += taps(2, AccessibilityService.GESTURE_2_FINGER_DOUBLE_TAP, 2, hold = false)
         exercises += taps(2, AccessibilityService.GESTURE_2_FINGER_TRIPLE_TAP, 3, hold = false)
+        exercises += taps(2, GestureManifold.GESTURE_2_FINGER_QUADRUPLE_TAP, 4, hold = false)
         exercises += taps(2, GestureManifold.GESTURE_2_FINGER_SINGLE_TAP_AND_HOLD, 1, hold = true)
         exercises +=
           taps(2, AccessibilityService.GESTURE_2_FINGER_DOUBLE_TAP_AND_HOLD, 2, hold = true)

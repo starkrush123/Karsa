@@ -17,6 +17,7 @@
 package com.google.android.accessibility.talkback.gesture;
 
 import static com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_2_FINGER_PINCH;
+import static com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_2_FINGER_QUADRUPLE_TAP;
 import static com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_2_FINGER_ROTATE_CLOCKWISE;
 import static com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_2_FINGER_ROTATE_COUNTERCLOCKWISE;
 import static com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_2_FINGER_SCRUB;
@@ -430,6 +431,12 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
         MULTI_FINGER,
         R.string.pref_shortcut_2finger_3tap_key,
         R.string.pref_shortcut_2finger_3tap_default),
+    // Only recognized when Karsa detects gestures itself.
+    TWO_FINGER_QUADRUPLE_TAP(
+        GESTURE_2_FINGER_QUADRUPLE_TAP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_2finger_4tap_key,
+        R.string.pref_shortcut_2finger_4tap_default),
     THREE_FINGER_SINGLE_TAP(
         AccessibilityService.GESTURE_3_FINGER_SINGLE_TAP,
         MULTI_FINGER,
@@ -2791,6 +2798,8 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     COPY(R.string.shortcut_value_copy, android.R.string.copy),
     ADD_TO_CLIPBOARD(R.string.shortcut_value_add_to_clipboard, R.string.shortcut_add_to_clipboard),
     CLIPBOARD_HISTORY(R.string.shortcut_value_clipboard_history, R.string.title_clipboard_history),
+    KARSA_QUICK_SETTINGS(
+        R.string.shortcut_value_karsa_quick_settings, R.string.shortcut_karsa_quick_settings),
     EDITING_MENU(R.string.shortcut_value_editing_menu, R.string.title_editing_menu),
     CUT(R.string.shortcut_value_cut, android.R.string.cut),
     GRANULAR_EDITING(R.string.shortcut_value_granular_editing, R.string.granular_editing_title),
@@ -3628,6 +3637,8 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
           context.getString(R.string.title_pref_shortcut_2finger_2tap_top_bottom);
       case AccessibilityService.GESTURE_2_FINGER_TRIPLE_TAP ->
           context.getString(R.string.title_pref_shortcut_2finger_3tap);
+      case GESTURE_2_FINGER_QUADRUPLE_TAP ->
+          context.getString(R.string.title_pref_shortcut_2finger_4tap);
       case AccessibilityService.GESTURE_3_FINGER_SWIPE_UP ->
           context.getString(R.string.title_pref_shortcut_3finger_swipe_up);
       case AccessibilityService.GESTURE_3_FINGER_SWIPE_DOWN ->

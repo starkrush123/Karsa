@@ -170,6 +170,8 @@ object VoiceOverGestures {
       R.string.pref_shortcut_2finger_2tap_top_bottom_key to R.string.shortcut_value_braille_keyboard,
       // Item Chooser.
       R.string.pref_shortcut_2finger_3tap_key to R.string.shortcut_value_screen_search,
+      // VoiceOver Quick Settings.
+      R.string.pref_shortcut_2finger_4tap_key to R.string.shortcut_value_karsa_quick_settings,
       R.string.pref_shortcut_2finger_swipe_up_key to R.string.shortcut_value_read_from_top,
       R.string.pref_shortcut_2finger_swipe_down_key to R.string.shortcut_value_read_from_current,
       R.string.pref_shortcut_2finger_scrub_key to R.string.shortcut_value_back,

@@ -2012,7 +2012,6 @@
     <string name="pref_speak_grid_positions_title">Ucapkan informasi kisi dan tabel</string>
     <string name="pref_speak_role_without_pause_title">Ucapkan jenis item tanpa jeda</string>
     <string name="title_pref_item_pause_ms">Jeda antarbagian item</string>
-    <string name="summary_pref_item_pause_ms">Hening antarbagian item, atau nonaktif untuk memakai koma</string>
     <string name="value_item_pause_off">Nonaktif</string>
     <string name="template_milliseconds"><xliff:g id="milliseconds" example="50">%1$d</xliff:g> milidetik</string>
     <string name="title_pref_speak_actions_available">Ucapkan Tindakan tersedia</string>
@@ -2863,4 +2862,18 @@
     <string name="title_pref_cyrillic_text_recognition">Pengenalan teks Sirilik</string>
     <string name="cyrillic_text_model_missing">Tidak ada model pengenalan teks untuk <xliff:g id="language" example="Russian">%1$s</xliff:g>. Unduh di Deskripsi gambar dan layar, Pengenalan teks Sirilik.</string>
     <string name="cyrillic_text_model_error_http">Server unduhan tidak menerima permintaan. Coba lagi nanti.</string>
+    <string name="title_pref_shortcut_2finger_4tap">Ketuk 4 kali dengan 2 jari</string>
+    <string name="shortcut_karsa_quick_settings">Setelan cepat Karsa</string>
+    <string name="title_pref_karsa_quick_settings">Setelan cepat Karsa</string>
+    <string name="title_karsa_quick_settings_panel">Setelan Karsa</string>
+    <string name="karsa_quick_settings_done">Selesai</string>
+    <string name="karsa_quick_settings_back">Kembali</string>
+    <string name="karsa_quick_settings_filter_hint">Filter</string>
+    <string name="karsa_quick_settings_clear_filter">Hapus</string>
+    <string name="karsa_quick_settings_empty_list">Tidak ada setelan yang dipilih. Pilih item di setelan Karsa.</string>
+    <string name="karsa_quick_settings_no_matches">Tidak ada setelan yang cocok</string>
+    <string name="karsa_quick_settings_decrease">Kurangi</string>
+    <string name="karsa_quick_settings_increase">Tambah</string>
+    <string name="karsa_quick_settings_reset">Kembalikan ke default</string>
+    <string name="karsa_quick_settings_reset_done">Setelan cepat Karsa dikembalikan ke default</string>
 </resources>
