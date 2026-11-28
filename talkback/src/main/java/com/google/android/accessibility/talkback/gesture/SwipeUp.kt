@@ -26,6 +26,7 @@ import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import com.google.android.accessibility.talkback.focusmanagement.HomeScreenPages
+import com.google.android.accessibility.talkback.overview.SystemOverviewRedirect
 import com.google.android.accessibility.talkback.selector.VerticalNavigation
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
 import com.google.android.accessibility.utils.Role
@@ -55,9 +56,13 @@ class SwipeUp(private val service: AccessibilityService) {
    */
   @JvmOverloads
   fun isHomeScreenShown(focus: AccessibilityNodeInfoCompat? = null): Boolean {
-    if (!HomeScreenPages.isLauncherPackage(service, AppGestures.appShown())) return false
+    val frontApp = AppGestures.appForGestures()
+    if (frontApp.isNotEmpty() && !HomeScreenPages.isLauncherPackage(service, frontApp)) {
+      return false
+    }
     val rootNode = service.rootInActiveWindow ?: return false
     if (!HomeScreenPages.isLauncherPackage(service, rootNode.packageName)) return false
+    if (SystemOverviewRedirect.isShowingSystemOverview(service)) return false
     return isHomeScreen(AccessibilityNodeInfoCompat.wrap(rootNode), focus)
   }
 
@@ -145,7 +150,7 @@ class SwipeUp(private val service: AccessibilityService) {
       focus: AccessibilityNodeInfoCompat?,
     ): Boolean {
       if (root == null) return false
-      if (focus != null) {
+      if (focus != null && focus.windowId == root.windowId) {
         if (Role.getRole(focus) == Role.ROLE_EDIT_TEXT) return false
         if (isInsideVerticalScrollerOrDrawer(focus)) return false
       }

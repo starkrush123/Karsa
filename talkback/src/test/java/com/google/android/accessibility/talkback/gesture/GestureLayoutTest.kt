@@ -82,6 +82,11 @@ class GestureLayoutTest {
       context.getString(R.string.shortcut_value_show_hide_screen),
       GestureLayout.read(context, prefs, tripleTap, "COPY"),
     )
+    val topBottomDoubleTap = context.getString(R.string.pref_shortcut_2finger_2tap_top_bottom_key)
+    val brailleKeyboard = context.getString(R.string.shortcut_value_braille_keyboard)
+    assertEquals(brailleKeyboard, GestureLayout.read(context, prefs, topBottomDoubleTap, unassigned))
+    GestureLayout.select(prefs, GestureLayout.BLACKBERRY)
+    assertEquals(brailleKeyboard, GestureLayout.read(context, prefs, topBottomDoubleTap, unassigned))
   }
 
   @Test

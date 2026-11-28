@@ -236,7 +236,7 @@ The gestures that TalkBack doesn't have need gesture recognition by Karsa. You c
 **Gestures** > **Gesture layout** chooses the gestures that the **Gestures** screen starts from:
 
 - **Karsa gestures**, the default, with the gestures in [Default gestures](#default-gestures).
-- **VoiceOver gestures**, the gestures of VoiceOver on iPhone, such as a two-finger tap to pause speech, three-finger swipes to scroll and a three-finger tap for **Speak position**. Gestures that VoiceOver doesn't have are **Unassigned**.
+- **VoiceOver gestures**, the gestures of VoiceOver on iPhone, such as a two-finger tap to pause speech, three-finger swipes to scroll and a three-finger tap for **Speak position**. **Double-tap with 2 fingers, top and bottom** keeps **Switch to braille keyboard**; other gestures that VoiceOver doesn't have are **Unassigned**.
 - **BlackBerry gestures**, similar to the gestures of the BlackBerry 10 Screen Reader. Choosing them opens **Use BlackBerry gestures?** first. See [Settings profiles](#settings-profiles) for BlackBerry mode.
 
 The first time Karsa starts, the **Choose gestures** dialog offers **Karsa gestures** and **VoiceOver gestures**. Each layout keeps its own changes. Gestures in apps and gesture profiles apply to every layout.

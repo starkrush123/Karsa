@@ -92,6 +92,14 @@ class AppGesturesTest {
   }
 
   @Test
+  fun appForGesturesRefreshesFrontAppWithoutPerAppShortcuts() {
+    AppGestures.load(prefs)
+    AppGestures.onWindowShown("com.example.oldapp")
+    AppGestures.setFrontAppRefresh { AppGestures.onWindowShown("com.example.launcher") }
+    assertEquals("com.example.launcher", AppGestures.appForGestures())
+  }
+
+  @Test
   fun gestureRunsTheAppsCommandOnlyInThatApp() {
     AppGestures.write(
       prefs,

@@ -1518,6 +1518,7 @@ public class TalkBackService extends AccessibilityServiceCompat
         ClipboardHistoryOverlay.onAppWindowShown(lastWindowPackage);
         appWindowId = event.getWindowId();
         appWindowSeen = false;
+        appWindowSetAtMs = SystemClock.uptimeMillis();
       }
     } else if (eventType == AccessibilityEvent.TYPE_WINDOWS_CHANGED && changesFrontWindow(event)) {
       // Some launchers, such as Xiaomi's, send no window state change when the home screen is shown
@@ -6697,6 +6698,9 @@ public class TalkBackService extends AccessibilityServiceCompat
   // Whether appWindowId has been in the window list. A window state change can come before its
   // window is listed.
   private boolean appWindowSeen;
+  // When appWindowId was noted, so an unlisted closed window stops blocking returning windows.
+  private long appWindowSetAtMs;
+  private static final long APP_WINDOW_LIST_WAIT_MS = 250L;
   // Whether the window frontAppPackage last found in front is one of Karsa's own overlays.
   private boolean frontAppIsOverlay;
 
@@ -6719,12 +6723,20 @@ public class TalkBackService extends AccessibilityServiceCompat
 
   /** Takes the app in front from the window list, when it changed. */
   private void updateFrontApp() {
+    String previousApp = AppGestures.appShown();
     @Nullable CharSequence frontApp = frontAppPackage();
     if (frontApp != null) {
       SpeechDictionary.onWindowShown(frontApp);
       AppGestures.onWindowShown(frontApp);
       SettingsProfiles.onAppShown(frontApp, frontAppIsOverlay);
       ClipboardHistoryOverlay.onAppWindowShown(frontApp);
+      if (!TextUtils.equals(previousApp, frontApp)
+          && HomeScreenPages.isLauncherPackage(this, frontApp)) {
+        HomeScreenApps.refresh(this);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+          clearCache();
+        }
+      }
     }
   }
 
@@ -6785,10 +6797,12 @@ public class TalkBackService extends AccessibilityServiceCompat
     }
     // A window state change from another window, such as the Karsa menu's, decides until that
     // window is gone. Closing it sends no window state change for the app under it.
+    boolean waitingForAppWindow =
+        !appWindowSeen && SystemClock.uptimeMillis() - appWindowSetAtMs < APP_WINDOW_LIST_WAIT_MS;
     if (frontId == appWindowId
         || (frontId == lastFrontWindowId
             && appWindowId != -1
-            && (appWindowShown || !appWindowSeen))) {
+            && (appWindowShown || waitingForAppWindow))) {
       return null;
     }
     @Nullable AccessibilityNodeInfo root = frontRoot != null ? frontRoot : front.getRoot();

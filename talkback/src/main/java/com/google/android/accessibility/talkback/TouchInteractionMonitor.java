@@ -1744,8 +1744,8 @@ public class TouchInteractionMonitor
     // dragging or delegating.
     if (state == STATE_DRAGGING
         || state == STATE_DELEGATING
-        || (state == STATE_CLEAR && (previousState == STATE_DRAGGING)
-            || (previousState == STATE_DELEGATING))) {
+        || (state == STATE_CLEAR
+            && (previousState == STATE_DRAGGING || previousState == STATE_DELEGATING))) {
       // Gestures are expected when controller's state is either interacting or touch exploring.
       LogUtils.w(
           LOG_TAG,
@@ -2085,7 +2085,7 @@ public class TouchInteractionMonitor
         return true;
       }
     } else {
-      releaseTouchExplorationIfEdgeSwipeRejected();
+      releaseTouchExplorationIfEdgeSwipeRejected(event);
     }
     return owned;
   }
@@ -2116,11 +2116,11 @@ public class TouchInteractionMonitor
     if (edgeSwipeTracker.isPossible()) {
       scheduleEdgeSwipeStallCheck();
     } else {
-      releaseTouchExplorationIfEdgeSwipeRejected();
+      releaseTouchExplorationIfEdgeSwipeRejected(/* event= */ null);
     }
   }
 
-  private void releaseTouchExplorationIfEdgeSwipeRejected() {
+  private void releaseTouchExplorationIfEdgeSwipeRejected(@Nullable MotionEvent event) {
     if (!touchExplorationHeldForEdgeSwipe) {
       return;
     }
@@ -2131,6 +2131,10 @@ public class TouchInteractionMonitor
       return;
     }
     stopHoldingTouchExplorationForEdgeSwipe();
+    // A second finger landing rejects an edge swipe cleanly so multi-finger taps are preserved.
+    if (event != null && event.getPointerCount() > 1) {
+      return;
+    }
     if (!edgeSwipeTracker.isActive()
         && !cornerTapTracker.isActive()
         && state == STATE_TOUCH_INTERACTING

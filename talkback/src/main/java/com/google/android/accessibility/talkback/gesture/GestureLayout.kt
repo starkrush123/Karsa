@@ -167,6 +167,7 @@ object VoiceOverGestures {
       R.string.pref_shortcut_2finger_1tap_key to R.string.shortcut_value_pause_or_resume_feedback,
       // Magic Tap.
       R.string.pref_shortcut_2finger_2tap_key to R.string.shortcut_value_dictate_or_media_control,
+      R.string.pref_shortcut_2finger_2tap_top_bottom_key to R.string.shortcut_value_braille_keyboard,
       // Item Chooser.
       R.string.pref_shortcut_2finger_3tap_key to R.string.shortcut_value_screen_search,
       R.string.pref_shortcut_2finger_swipe_up_key to R.string.shortcut_value_read_from_top,

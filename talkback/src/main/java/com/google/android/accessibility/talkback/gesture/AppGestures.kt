@@ -158,9 +158,11 @@ object AppGestures {
    */
   @JvmStatic
   fun appForGestures(): String {
+    if (Looper.myLooper() == Looper.getMainLooper()) {
+      refreshFrontApp()
+    }
     val apps = apps
     if (apps.isEmpty()) return app
-    refreshFrontApp()
     return appInUse(apps)
   }
 

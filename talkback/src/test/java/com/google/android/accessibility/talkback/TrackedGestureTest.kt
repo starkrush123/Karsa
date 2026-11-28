@@ -52,6 +52,7 @@ import com.google.android.accessibility.utils.gestures.GestureConfiguration
 import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_2_FINGER_DOUBLE_TAP_SWIPE_UP
 import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_2_FINGER_DOUBLE_TAP_TOP_AND_BOTTOM
 import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_2_FINGER_SINGLE_TAP_1_FINGER_SWIPE_UP
+import com.google.android.accessibility.talkback.gesture.GestureLayout
 import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_2_FINGER_PINCH
 import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_2_FINGER_ROTATE_CLOCKWISE
 import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_2_FINGER_ROTATE_COUNTERCLOCKWISE
@@ -904,6 +905,40 @@ class TrackedGestureTest {
     )
     twoFingerDoubleTapAt(80f, 400f)
     assertEquals(listOf(AccessibilityService.GESTURE_2_FINGER_DOUBLE_TAP), service.gestures)
+  }
+
+  @Test
+  fun voiceOverLayoutUsesTwoFingerDoubleTapAtTopAndBottom() {
+    val prefs = SharedPreferencesUtils.getSharedPreferences(service)
+    GestureLayout.select(prefs, GestureLayout.VOICEOVER)
+    service.mapping = GestureShortcutMapping(service)
+    monitor.setTwoFingerPassthroughEnabled(false)
+
+    twoFingerDoubleTapAt(80f, 400f)
+    assertEquals(listOf(GESTURE_2_FINGER_DOUBLE_TAP_TOP_AND_BOTTOM), service.gestures)
+  }
+
+  @Test
+  fun twoFingerDoubleTapFromTopEdgeSurvivesEdgeHoldTimeoutWhenSecondFingerLands() {
+    val prefs = SharedPreferencesUtils.getSharedPreferences(service)
+    GestureLayout.select(prefs, GestureLayout.VOICEOVER)
+    service.mapping = GestureShortcutMapping(service)
+    monitor.setTwoFingerPassthroughEnabled(false)
+
+    // First finger starts in the top edge zone and waits past the 100 ms touch-focus delay
+    // so edge swipe holding engages before the second finger lands at the bottom.
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 0, 100f, 10f)
+    touchAt(ACTION_POINTER_DOWN, 110, 100f, 10f, 200f, 460f, actionIndex = 1)
+    touchAt(ACTION_POINTER_UP, 160, 100f, 10f, 200f, 460f, actionIndex = 1)
+    touchAt(ACTION_UP, 175, 100f, 10f)
+    touchAt(ACTION_DOWN, 250, 100f, 10f)
+    touchAt(ACTION_POINTER_DOWN, 255, 100f, 10f, 200f, 460f, actionIndex = 1)
+    touchAt(ACTION_POINTER_UP, 305, 100f, 10f, 200f, 460f, actionIndex = 1)
+    touchAt(ACTION_UP, 320, 100f, 10f)
+    runUntil(1300)
+
+    assertEquals(listOf(GESTURE_2_FINGER_DOUBLE_TAP_TOP_AND_BOTTOM), service.gestures)
   }
 
   /**

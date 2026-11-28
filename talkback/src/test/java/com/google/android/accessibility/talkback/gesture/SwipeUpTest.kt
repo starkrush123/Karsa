@@ -17,18 +17,28 @@
 package com.google.android.accessibility.talkback.gesture
 
 import android.accessibilityservice.AccessibilityService
+import android.content.Context
+import android.content.Intent
+import android.content.pm.ActivityInfo
+import android.content.pm.ResolveInfo
 import android.graphics.Rect
+import android.os.Looper
+import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.accessibility.talkback.R
+import java.time.Duration
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows
 import org.robolectric.annotation.Config
 import org.robolectric.util.ReflectionHelpers
 
@@ -37,6 +47,13 @@ import org.robolectric.util.ReflectionHelpers
 class SwipeUpTest {
   private val context = RuntimeEnvironment.getApplication()
   private var nextId = 1L
+
+  @After
+  fun clearAppGestures() {
+    AppGestures.load(context.getSharedPreferences("swipe_up_test", Context.MODE_PRIVATE))
+    AppGestures.onWindowShown(null)
+    AppGestures.setFrontAppRefresh(null)
+  }
 
   private inner class Node(
     className: String,
@@ -236,6 +253,69 @@ class SwipeUpTest {
     val root = Node("android.widget.FrameLayout").add(workspace, folderContent)
 
     assertFalse(SwipeUp.isHomeScreen(root, appInFolder))
+  }
+
+  @Test
+  fun staleFocusFromAnotherWindow_doesNotBlockHomeScreen() {
+    val workspace =
+      Node("android.widget.ScrollView", "com.google.android.apps.nexuslauncher:id/workspace")
+    val root = Node("android.widget.FrameLayout").add(workspace)
+    val staleScroller =
+      AccessibilityNodeInfoCompat.wrap(
+        AccessibilityNodeInfo.obtain().apply {
+          className = "androidx.recyclerview.widget.RecyclerView"
+          isVisibleToUser = true
+          isScrollable = true
+          addAction(AccessibilityAction.ACTION_SCROLL_DOWN)
+          ReflectionHelpers.setField(this, "mWindowId", 42)
+        }
+      )
+
+    assertTrue(SwipeUp.isHomeScreen(root, staleScroller))
+  }
+
+  @Test
+  fun isHomeScreenShown_refreshesFrontAppAfterReturningDirectlyFromApp() {
+    val launcher = "com.google.android.apps.nexuslauncher"
+    val homeIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+    val resolveInfo =
+      ResolveInfo().apply {
+        activityInfo =
+          ActivityInfo().apply {
+            packageName = launcher
+            name = "$launcher.NexusLauncherActivity"
+          }
+        priority = 0
+      }
+    Shadows.shadowOf(context.packageManager).addResolveInfoForIntent(homeIntent, resolveInfo)
+    Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(65))
+
+    val workspaceNode =
+      AccessibilityNodeInfo.obtain().apply {
+        className = "android.widget.FrameLayout"
+        packageName = launcher
+        viewIdResourceName = "$launcher:id/workspace"
+        isVisibleToUser = true
+      }
+    val service = Robolectric.setupService(FakeHomeService::class.java)
+    service.activeRoot = workspaceNode
+
+    // Simulate returning directly from an app before any per-app gesture rules exist.
+    AppGestures.load(context.getSharedPreferences("swipe_up_test", Context.MODE_PRIVATE))
+    AppGestures.onWindowShown("com.example.previousapp")
+    AppGestures.setFrontAppRefresh { AppGestures.onWindowShown(launcher) }
+
+    assertTrue(SwipeUp(service).isHomeScreenShown())
+  }
+
+  private class FakeHomeService : AccessibilityService() {
+    var activeRoot: AccessibilityNodeInfo? = null
+
+    override fun getRootInActiveWindow(): AccessibilityNodeInfo? = activeRoot
+
+    override fun onAccessibilityEvent(event: AccessibilityEvent?) {}
+
+    override fun onInterrupt() {}
   }
 
   @Test
