@@ -117,6 +117,9 @@ class EarlyFocusSpeech(clock: () -> Long = SystemClock::uptimeMillis) {
    */
   fun consume(event: AccessibilityEvent): EarlyFocusMatch = match(event, consume = true)
 
+  /** Returns what was already done for [event] without removing the node it matched. */
+  fun match(event: AccessibilityEvent): EarlyFocusMatch = match(event, consume = false)
+
   private fun match(event: AccessibilityEvent, consume: Boolean): EarlyFocusMatch {
     if (event.eventType != AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED) {
       return EarlyFocusMatch.NONE

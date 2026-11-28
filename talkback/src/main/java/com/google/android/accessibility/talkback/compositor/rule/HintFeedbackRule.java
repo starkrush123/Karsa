@@ -120,7 +120,12 @@ public final class HintFeedbackRule {
     CharSequence hint =
         switch (hintType) {
           case HINT_TYPE_ACCESSIBILITY_FOCUS ->
-              getAccessibilityFocusHint(node, context, accessibilityFocusHint, globalVariables);
+              getAccessibilityFocusHint(
+                  node,
+                  context,
+                  accessibilityFocusHint,
+                  globalVariables,
+                  hintEventInterpretation.getAssumeAccessibilityFocused());
           case HINT_TYPE_INPUT_FOCUS -> getInputFocusHint();
           case HINT_TYPE_SCREEN, HINT_TYPE_SELECTOR ->
               getHintInterpretationText(hintEventInterpretation, globalVariables);
@@ -152,8 +157,10 @@ public final class HintFeedbackRule {
       @Nullable AccessibilityNodeInfoCompat node,
       Context context,
       AccessibilityFocusHint accessibilityFocusHint,
-      GlobalVariables globalVariables) {
-    CharSequence usageHint = node == null ? "" : accessibilityFocusHint.getHint(node);
+      GlobalVariables globalVariables,
+      boolean assumeAccessibilityFocused) {
+    CharSequence usageHint =
+        node == null ? "" : accessibilityFocusHint.getHint(node, assumeAccessibilityFocused);
     if (node != null
         && globalVariables.getSpeakActionsAvailable()
         && !globalVariables.getSpeakActionsAvailableWithoutPause()

@@ -13,7 +13,7 @@ Karsa diterbitkan dalam dua jenis build:
 
 Setiap build memiliki nomor build yang meningkat di setiap perubahan. **Update dan penginstalan** > **Periksa pembaruan** menampilkan versi dan nomor build Karsa yang terinstal, seperti "Versi 0.6.1, build 1234".
 
-Secara default, Karsa hanya menawarkan rilis stabil. Untuk mendapatkan build pengembangan juga, aktifkan **Update dan penginstalan** > **Build pengembangan**. Karsa kemudian akan menawarkan build mana pun yang lebih baru, baik build pengembangan maupun rilis stabil, dan memeriksa pembaruan sekitar sekali setiap jam alih-alih sekali sehari.
+**Update dan penginstalan** > **Build pengembangan** aktif secara default. Karsa menawarkan build mana pun yang lebih baru, baik build pengembangan maupun rilis stabil, dan memeriksa pembaruan sekitar sekali setiap jam. Nonaktifkan **Build pengembangan** untuk hanya menerima rilis stabil, yang diperiksa sekitar sekali sehari.
 
 ### Memeriksa pembaruan {#updates-check}
 
@@ -30,7 +30,7 @@ Saat build pengembangan baru sedang dipublikasikan, pemeriksaan menunggunya dan 
 
 ### Pemeriksaan pembaruan otomatis {#updates-automatic}
 
-**Update dan penginstalan** > **Periksa pembaruan secara otomatis** aktif secara default. Saat Karsa menyala, Karsa memeriksa build baru 30 detik setelah dimulai, lalu sekali sehari, atau sekali setiap jam jika **Build pengembangan** aktif. Jika build baru tersedia, Karsa menampilkan notifikasi **Pembaruan Karsa tersedia** beserta daftar perubahannya. Setiap build diumumkan satu kali.
+**Update dan penginstalan** > **Periksa pembaruan secara otomatis** aktif secara default. Saat Karsa menyala, Karsa memeriksa build baru 30 detik setelah dimulai, lalu sekitar sekali setiap jam, atau sekali sehari jika **Build pengembangan** nonaktif. Jika build baru tersedia, Karsa menampilkan notifikasi **Pembaruan Karsa tersedia** beserta daftar perubahannya. Setiap build diumumkan satu kali.
 
 Notifikasi ini memerlukan izin agar Karsa dapat menampilkan notifikasi. Jika notifikasi dimatikan untuk Karsa, build akan diumumkan saat notifikasi diaktifkan kembali.
 
@@ -41,7 +41,7 @@ Nonaktifkan **Periksa pembaruan secara otomatis** untuk hanya memeriksa dengan *
 1. Ketuk notifikasi **Pembaruan Karsa tersedia**, atau pilih **Instal** pada dialog **Periksa pembaruan**.
 2. Pada kali pertama, Android membuka setelan yang mengizinkan Karsa menginstal aplikasi, dan Karsa menampilkan "Izinkan Karsa menginstal aplikasi, lalu coba perbarui lagi". Aktifkan setelan tersebut, kembali, dan ulangi langkah 1.
 3. Karsa menampilkan "Mengunduh pembaruan" dan progres unduhan di notifikasi: persentase, serta sisa waktu setelah beberapa detik, seperti "40%, 1 menit 20 detik tersisa".
-4. Setelah unduhan selesai, dialog penginstalan Android terbuka. Pilih **Perbarui** atau **Instal**.
+4. Setelah unduhan selesai pada Android 12 ke atas, Karsa menginstal pembaruan tanpa membuka dialog penginstalan saat sistem mengizinkan pembaruan senyap. Pada Android versi lebih lama, atau saat sistem meminta konfirmasi Anda, dialog penginstalan Android terbuka dan Anda memilih **Perbarui** atau **Instal**.
 
 Karsa akan dimulai ulang dengan build baru dan setelan yang sama. Jika dialog penginstalan tidak terbuka, misalnya karena layar mati saat mengunduh, ketuk notifikasi **Pembaruan Karsa telah diunduh**. Notifikasi ini hilang setelah 10 menit.
 

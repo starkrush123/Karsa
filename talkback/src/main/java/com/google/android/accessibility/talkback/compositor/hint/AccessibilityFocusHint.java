@@ -69,11 +69,21 @@ public class AccessibilityFocusHint {
    * </ul>
    */
   public CharSequence getHint(AccessibilityNodeInfoCompat node) {
+    return getHint(node, /* assumeAccessibilityFocused= */ false);
+  }
+
+  /**
+   * Returns accessibility focused hints for feedback. When [assumeAccessibilityFocused] is true,
+   * hints are generated even before the node reports accessibility focus (used for early focus
+   * speech).
+   */
+  public CharSequence getHint(
+      AccessibilityNodeInfoCompat node, boolean assumeAccessibilityFocused) {
     StringBuilder logString = new StringBuilder();
     List<CharSequence> joinList = new ArrayList<>();
     boolean enableUsageHint = globalVariables.getUsageHintEnabled();
     boolean isEnabled = node.isEnabled();
-    boolean isAccessibilityFocused = node.isAccessibilityFocused();
+    boolean isAccessibilityFocused = assumeAccessibilityFocused || node.isAccessibilityFocused();
     logString
         .append(String.format("enableUsageHint=%s", enableUsageHint))
         .append(String.format(", isEnabled=%s", isEnabled))

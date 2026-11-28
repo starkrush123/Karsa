@@ -30,9 +30,13 @@ import com.google.android.accessibility.talkback.ActorState;
 import com.google.android.accessibility.talkback.Interpretation;
 import com.google.android.accessibility.talkback.Interpretation.ID.Value;
 import com.google.android.accessibility.talkback.Pipeline;
+import com.google.android.accessibility.talkback.compositor.EarlyFocusMatch;
+import com.google.android.accessibility.talkback.compositor.EarlyFocusSpeech;
+import com.google.android.accessibility.talkback.compositor.EventFilter;
 import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionInfo;
 import com.google.android.accessibility.talkback.utils.TalkbackFeatureSupport;
 import com.google.android.accessibility.utils.AccessibilityEventListener;
+import com.google.android.accessibility.utils.AccessibilityEventUtils;
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
 import com.google.android.accessibility.utils.FormFactorUtils;
 import com.google.android.accessibility.utils.Performance.EventId;
@@ -48,7 +52,10 @@ import com.google.common.collect.ImmutableList;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Filters events that cause hints. */
-public class HintEventInterpreter implements AccessibilityEventListener, InterpretationConsumer {
+public class HintEventInterpreter
+    implements AccessibilityEventListener,
+        InterpretationConsumer,
+        EventFilter.EarlyFocusHintListener {
 
   ///////////////////////////////////////////////////////////////////////////////////////
   // Constants
@@ -66,6 +73,7 @@ public class HintEventInterpreter implements AccessibilityEventListener, Interpr
   private final Context context;
   private ActorState actorState;
   private Pipeline.InterpretationReceiver pipelineInterpretationReceiver;
+  private @Nullable EarlyFocusSpeech earlyFocusSpeech;
   // The misspelled word the last spelling hint was for, while the cursor stays on it.
   private @Nullable String lastHintedTypo;
   // Whether Proofread is in the reading controls in use; spelling hints are off without it.
@@ -91,12 +99,58 @@ public class HintEventInterpreter implements AccessibilityEventListener, Interpr
     this.typoHintOn = typoHintOn;
   }
 
+  public void setEarlyFocusSpeech(EarlyFocusSpeech earlyFocusSpeech) {
+    this.earlyFocusSpeech = earlyFocusSpeech;
+  }
+
   ///////////////////////////////////////////////////////////////////////////////////////
   // Methods
 
   @Override
   public int getEventTypes() {
     return MASK_EVENTS_HANDLED_BY_PROCESSOR_A11Y_HINTS;
+  }
+
+  /**
+   * Schedules a focus hint right before early focus speech starts, because the app's later focus
+   * event will be suppressed for speech and would otherwise register hints on the wrong utterance.
+   */
+  @Override
+  public void onEarlyFocusSpoken(
+      AccessibilityNodeInfoCompat node, FocusActionInfo info, @Nullable EventId eventId) {
+    focusHintGeneration++;
+    if (shouldSkipNodeHint(info)) {
+      return;
+    }
+    pipelineInterpretationReceiver.input(
+        eventId,
+        /* event= */ null,
+        new Interpretation.HintableEvent(
+            info.forceFeedbackEvenIfAudioPlaybackActive(),
+            info.forceFeedbackEvenIfMicrophoneActive(),
+            node,
+            /* assumeAccessibilityFocused= */ true));
+  }
+
+  /** Cancels a pending early-focus hint when early speech or focusing fails. */
+  @Override
+  public void onEarlyFocusCancelled(@Nullable EventId eventId) {
+    focusHintGeneration++;
+    pipelineInterpretationReceiver.input(
+        eventId, /* event= */ null, Interpretation.HintableEvent.cancelFocusHint());
+  }
+
+  private static boolean shouldSkipNodeHint(@Nullable FocusActionInfo focusActionInfo) {
+    if (focusActionInfo == null) {
+      return false;
+    }
+    if (focusActionInfo.forceMuteFeedback) {
+      return true;
+    }
+    // We don't announce node hints when navigating with micro granularity.
+    return (focusActionInfo.navigationAction != null)
+        && (focusActionInfo.navigationAction.originalNavigationGranularity != null)
+        && focusActionInfo.navigationAction.originalNavigationGranularity.isMicroGranularity();
   }
 
   /** Filters out events that are not hintable, merging actor-state data with event. */
@@ -128,21 +182,33 @@ public class HintEventInterpreter implements AccessibilityEventListener, Interpr
     boolean needsAsyncTypoHint = false;
     // Schedule delayed hint for accessibility-focus event.
     if (eventType == AccessibilityEventCompat.TYPE_VIEW_ACCESSIBILITY_FOCUSED) {
-      generation = ++focusHintGeneration;
+      EarlyFocusMatch earlyMatch =
+          earlyFocusSpeech == null ? EarlyFocusMatch.NONE : earlyFocusSpeech.match(event);
+      if (earlyMatch == EarlyFocusMatch.STALE) {
+        return;
+      }
       FocusActionInfo focusActionInfo =
           actorState.getFocusHistory().getFocusActionInfoFromEvent(event);
+      if (earlyMatch == EarlyFocusMatch.SPOKEN) {
+        if (shouldSkipNodeHint(focusActionInfo)) {
+          return;
+        }
+        AccessibilityNodeInfoCompat source = AccessibilityEventUtils.sourceCompat(event);
+        if (source != null && needsAsyncFocusTypoHint(source)) {
+          scheduleFocusTypoHint(
+              eventId,
+              source,
+              focusHintGeneration,
+              (focusActionInfo != null)
+                  && focusActionInfo.forceFeedbackEvenIfAudioPlaybackActive(),
+              (focusActionInfo != null) && focusActionInfo.forceFeedbackEvenIfMicrophoneActive());
+        }
+        return;
+      }
 
-      if (focusActionInfo != null) {
-        if (focusActionInfo.forceMuteFeedback) {
-          return;
-        }
-        // We don't announce node hints when navigating with micro granularity.
-        if ((focusActionInfo.navigationAction != null)
-            && (focusActionInfo.navigationAction.originalNavigationGranularity != null)
-            && focusActionInfo.navigationAction.originalNavigationGranularity
-                .isMicroGranularity()) {
-          return;
-        }
+      generation = ++focusHintGeneration;
+      if (shouldSkipNodeHint(focusActionInfo)) {
+        return;
       }
 
       AccessibilityNodeInfoCompat source = AccessibilityNodeInfoUtils.toCompat(event.getSource());

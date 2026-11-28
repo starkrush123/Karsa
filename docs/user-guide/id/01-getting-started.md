@@ -155,7 +155,7 @@ Karsa menggantikan Backtalk Aaron, yang tidak lagi menerima pembaruan. Build ter
 3. Aktifkan Karsa. Karsa menyalin setelan dan label khusus dari Backtalk Aaron, lalu Backtalk Aaron menonaktifkan dirinya sendiri.
 4. Ketuk notifikasi **Setelan disalin dari Backtalk Aaron** untuk menghapus instalan Backtalk Aaron.
 
-Karsa menerima rilis stabil. Untuk mendapatkan build pengembangan juga, aktifkan **Update dan penginstalan** > **Build pengembangan**. Lihat [](#updates-channels).
+Karsa menerima rilis stabil maupun build pengembangan secara default. Untuk hanya menerima rilis stabil, nonaktifkan **Update dan penginstalan** > **Build pengembangan**. Lihat [](#updates-channels).
 
 Model AI di perangkat tidak ikut disalin. Unduh kembali model tersebut di Karsa. Lihat [](#descriptions). Jika Anda menggunakan keyboard braille, aktifkan kembali untuk Karsa. Lihat [](#braille).
 

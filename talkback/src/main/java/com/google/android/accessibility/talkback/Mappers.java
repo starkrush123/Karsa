@@ -708,6 +708,31 @@ public final class Mappers {
       return result;
     }
 
+    public @Nullable AccessibilityNodeInfoCompat hintNode(int depth) {
+      @Nullable AccessibilityNodeInfoCompat node =
+          (interpretation instanceof Interpretation.HintableEvent)
+              ? ((Interpretation.HintableEvent) interpretation).node
+              : null;
+      LogDepth.logVar(LOG_TAG, ++depth, "hintNode", node);
+      return node;
+    }
+
+    public boolean assumeAccessibilityFocused(int depth) {
+      boolean result =
+          (interpretation instanceof Interpretation.HintableEvent)
+              && ((Interpretation.HintableEvent) interpretation).assumeAccessibilityFocused;
+      LogDepth.logVar(LOG_TAG, ++depth, "assumeAccessibilityFocused", result);
+      return result;
+    }
+
+    public boolean cancelFocusHint(int depth) {
+      boolean result =
+          (interpretation instanceof Interpretation.HintableEvent)
+              && ((Interpretation.HintableEvent) interpretation).cancel;
+      LogDepth.logVar(LOG_TAG, ++depth, "cancelFocusHint", result);
+      return result;
+    }
+
     @Override
     public String toString() {
       return "interpretation=" + interpretation + " event=" + event;

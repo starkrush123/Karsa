@@ -13,7 +13,7 @@ Karsa is published in two kinds of builds:
 
 Each build has a build number, which goes up with each change. **Updates and installation** > **Check for updates** shows the version and build number of the installed Karsa, such as "Version 0.6.1, build 1234".
 
-By default, Karsa offers only stable releases. To get development builds too, turn on **Updates and installation** > **Development builds**. Karsa then offers whichever build is newer, a development build or a stable release, and checks for updates about once an hour instead of once a day.
+**Updates and installation** > **Development builds** is on by default. Karsa offers whichever build is newer, a development build or a stable release, and checks for updates about once an hour. Turn off **Development builds** to get only stable releases, checked about once a day.
 
 ### Check for updates {#updates-check}
 
@@ -30,7 +30,7 @@ While a new development build is being published, the check waits for it and tri
 
 ### Automatic update checks {#updates-automatic}
 
-**Updates and installation** > **Automatically check for updates** is on by default. While Karsa is on, it checks for a new build 30 seconds after it starts and then once a day, or once an hour with **Development builds** on. When a new build is available, Karsa shows the notification **Karsa update available**, with the changes. Each build is announced once.
+**Updates and installation** > **Automatically check for updates** is on by default. While Karsa is on, it checks for a new build 30 seconds after it starts and then about once an hour, or once a day if **Development builds** is off. When a new build is available, Karsa shows the notification **Karsa update available**, with the changes. Each build is announced once.
 
 The notification needs permission for Karsa to show notifications. If notifications are off for Karsa, the build is announced when they are turned on.
 
@@ -41,7 +41,7 @@ Turn off **Automatically check for updates** to check only with **Check for upda
 1. Tap the **Karsa update available** notification, or choose **Install** in the dialog of **Check for updates**.
 2. The first time, Android opens the setting that allows Karsa to install apps, and Karsa shows "Allow Karsa to install apps, then try the update again". Turn on the setting, go back, and repeat step 1.
 3. Karsa shows "Downloading update" and the progress of the download in a notification: the percentage, and after a few seconds the time left, such as "40%, 1 minute, 20 seconds left".
-4. When the download is complete, the Android install prompt opens. Choose **Update** or **Install**.
+4. When the download is complete on Android 12 and later, Karsa installs the update without opening the install prompt when the system allows silent updates. On earlier Android versions, or when the system asks you to confirm, the Android install prompt opens and you choose **Update** or **Install**.
 
 Karsa restarts with the new build, with the same settings. If the install prompt doesn't open, such as when the screen turned off during the download, tap the notification **Karsa update downloaded**. The notification goes away after 10 minutes.
 

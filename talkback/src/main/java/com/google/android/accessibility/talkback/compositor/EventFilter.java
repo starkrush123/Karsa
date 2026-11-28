@@ -72,6 +72,7 @@ public class EventFilter {
   private final Compositor compositor;
   private VoiceActionDelegate voiceActionDelegate;
   private @Nullable CallerAnnouncer callerAnnouncer;
+  private @Nullable EarlyFocusHintListener earlyFocusHintListener;
 
   private AccessibilityFocusEventInterpreter accessibilityFocusEventInterpreter;
   private final GlobalVariables globalVariables;
@@ -84,6 +85,14 @@ public class EventFilter {
   public interface TargetPredictor {
     @Nullable AccessibilityNodeInfoCompat predictTarget(
         AccessibilityNodeInfoCompat pivot, @SearchDirection int searchDirection);
+  }
+
+  /** Notifies the hint interpreter when focus is spoken early or cancelled before completing. */
+  public interface EarlyFocusHintListener {
+    void onEarlyFocusSpoken(
+        AccessibilityNodeInfoCompat node, FocusActionInfo info, @Nullable EventId eventId);
+
+    void onEarlyFocusCancelled(@Nullable EventId eventId);
   }
 
   private @Nullable TargetPredictor targetPredictor;
@@ -166,6 +175,24 @@ public class EventFilter {
   /** Sets what keeps the caller of incoming calls for Announce caller and Say caller. */
   public void setCallerAnnouncer(@Nullable CallerAnnouncer announcer) {
     callerAnnouncer = announcer;
+  }
+
+  /** Sets the listener notified when focus is spoken early, so focus hints still schedule. */
+  public void setEarlyFocusHintListener(@Nullable EarlyFocusHintListener listener) {
+    earlyFocusHintListener = listener;
+  }
+
+  private void notifyEarlyFocusSpoken(
+      AccessibilityNodeInfoCompat node, FocusActionInfo info, @Nullable EventId eventId) {
+    if (earlyFocusHintListener != null) {
+      earlyFocusHintListener.onEarlyFocusSpoken(node, info, eventId);
+    }
+  }
+
+  private void notifyEarlyFocusCancelled(@Nullable EventId eventId) {
+    if (earlyFocusHintListener != null) {
+      earlyFocusHintListener.onEarlyFocusCancelled(eventId);
+    }
   }
 
   public void setVoiceActionDelegate(VoiceActionDelegate delegate) {
@@ -487,6 +514,7 @@ public class EventFilter {
     // The speech history must know whether the node is a password before the speech starts; the
     // action, and the app's focus event, come after.
     SpeechHistory.onAccessibilityFocusSet(node.isPassword(), SystemClock.uptimeMillis());
+    notifyEarlyFocusSpoken(node, info, eventId);
     boolean spoken = true;
     try {
       compositor.handleEvent(event, node, eventId, eventInterpreted, feedback);
@@ -494,6 +522,7 @@ public class EventFilter {
       // As after the action: the state was updated, so the app's event is spoken without updating
       // it again.
       LogUtils.e(TAG, "Cannot speak focus before setting it: %s", e);
+      notifyEarlyFocusCancelled(eventId);
       spoken = false;
     }
     spokenFirst = new SpokenFirst(focusedNode, node, saved, spoken);
@@ -508,6 +537,7 @@ public class EventFilter {
     @Nullable SpokenFirst first = spokenFirst;
     spokenFirst = null;
     if (first != null && first.focusedNode.equals(focusedNode)) {
+      notifyEarlyFocusCancelled(/* eventId= */ null);
       PreparedFocusSpeech.clear();
       // The focus stays where it was, which may be a password field.
       SpeechHistory.onFocusUnknown();
@@ -597,11 +627,13 @@ public class EventFilter {
         onFocusMoved(node);
         return true;
       }
+      notifyEarlyFocusSpoken(node, info, eventId);
       compositor.handleEvent(event, node, eventId, eventInterpreted, feedback);
     } catch (RuntimeException e) {
       // Something on the way to speech needed more than a Backtalk-made event has. Leave the
       // focus to be spoken from the app's event rather than stop Backtalk.
       LogUtils.e(TAG, "Cannot speak focus early: %s", e);
+      notifyEarlyFocusCancelled(eventId);
       earlyFocusSpeech.addStateUpdated(node, actionTime);
       onFocusMoved(node);
       return true;

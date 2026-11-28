@@ -46,11 +46,12 @@ public class AccessibilityFocusHintForTV extends AccessibilityFocusHint {
    * </ul>
    */
   @Override
-  public CharSequence getHint(AccessibilityNodeInfoCompat node) {
+  public CharSequence getHint(
+      AccessibilityNodeInfoCompat node, boolean assumeAccessibilityFocused) {
     StringBuilder logString = new StringBuilder();
     boolean enableUsageHint = globalVariables.getUsageHintEnabled();
     boolean isEnabled = node.isEnabled();
-    boolean isAccessibilityFocused = node.isAccessibilityFocused();
+    boolean isAccessibilityFocused = assumeAccessibilityFocused || node.isAccessibilityFocused();
     logString
         .append(String.format("enableUsageHint=%s", enableUsageHint))
         .append(String.format(", isEnabled=%s", isEnabled))

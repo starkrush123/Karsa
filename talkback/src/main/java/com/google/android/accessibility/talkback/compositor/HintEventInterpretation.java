@@ -60,6 +60,7 @@ public class HintEventInterpretation extends ReadOnly {
   @HintType private final int mHintType;
   private boolean forceFeedbackEvenIfAudioPlaybackActive = false;
   private boolean forceFeedbackEvenIfMicrophoneActive = false;
+  private boolean assumeAccessibilityFocused = false;
   @Nullable private CharSequence mText;
   private int typoCount = 0;
 
@@ -94,6 +95,15 @@ public class HintEventInterpretation extends ReadOnly {
 
   public boolean getForceFeedbackEvenIfMicrophoneActive() {
     return forceFeedbackEvenIfMicrophoneActive;
+  }
+
+  public void setAssumeAccessibilityFocused(boolean assume) {
+    checkIsWritable();
+    assumeAccessibilityFocused = assume;
+  }
+
+  public boolean getAssumeAccessibilityFocused() {
+    return assumeAccessibilityFocused;
   }
 
   public void setText(CharSequence text) {

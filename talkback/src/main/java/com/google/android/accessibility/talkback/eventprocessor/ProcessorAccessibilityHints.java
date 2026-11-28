@@ -83,6 +83,8 @@ public class ProcessorAccessibilityHints {
 
     private boolean nodeHintForceFeedbackEvenIfMicrophoneActive = false;
 
+    private boolean assumeAccessibilityFocused = false;
+
     /** The event type for the hint source node. */
     private int pendingHintEventType;
 
@@ -127,6 +129,14 @@ public class ProcessorAccessibilityHints {
 
     public boolean getNodeHintForceFeedbackEvenIfMicrophoneActive() {
       return nodeHintForceFeedbackEvenIfMicrophoneActive;
+    }
+
+    public void setAssumeAccessibilityFocused(boolean assume) {
+      assumeAccessibilityFocused = assume;
+    }
+
+    public boolean getAssumeAccessibilityFocused() {
+      return assumeAccessibilityFocused;
     }
 
     /**
@@ -230,6 +240,7 @@ public class ProcessorAccessibilityHints {
         hintInfo.getNodeHintForceFeedbackEvenIfAudioPlaybackActive());
     hintInterp.setForceFeedbackEvenIfMicrophoneActive(
         hintInfo.getNodeHintForceFeedbackEvenIfMicrophoneActive());
+    hintInterp.setAssumeAccessibilityFocused(hintInfo.getAssumeAccessibilityFocused());
     eventInterp.setHint(hintInterp);
     return eventInterp;
   }
@@ -297,6 +308,22 @@ public class ProcessorAccessibilityHints {
       @NonNull TextComposer compositor) {
 
     LogDepth.logFunc(LOG_TAG, ++depth, "toFeedback()");
+
+    if (variables.cancelFocusHint(depth)) {
+      return Feedback.interrupt(HINT, /* level= */ 2);
+    }
+
+    @Nullable AccessibilityNodeInfoCompat hintNode = variables.hintNode(depth);
+    if (hintNode != null) {
+      return nodeEventToHint(
+          TYPE_VIEW_ACCESSIBILITY_FOCUSED,
+          hintNode,
+          variables.forceFeedbackEvenIfAudioPlaybackActive(depth),
+          variables.forceFeedbackEvenIfMicrophoneActive(depth),
+          variables.assumeAccessibilityFocused(depth),
+          context,
+          compositor);
+    }
 
     @Nullable AccessibilityNodeInfoCompat source = null;
 
@@ -387,6 +414,24 @@ public class ProcessorAccessibilityHints {
       boolean forceFeedbackEvenIfMicrophoneActive,
       @NonNull Context context,
       @NonNull TextComposer compositor) {
+    return nodeEventToHint(
+        eventType,
+        node,
+        forceFeedbackEvenIfAudioPlaybackActive,
+        forceFeedbackEvenIfMicrophoneActive,
+        /* assumeAccessibilityFocused= */ false,
+        context,
+        compositor);
+  }
+
+  private static Feedback.Part.@NonNull Builder nodeEventToHint(
+      int eventType,
+      AccessibilityNodeInfoCompat node,
+      boolean forceFeedbackEvenIfAudioPlaybackActive,
+      boolean forceFeedbackEvenIfMicrophoneActive,
+      boolean assumeAccessibilityFocused,
+      @NonNull Context context,
+      @NonNull TextComposer compositor) {
 
     // Store info about event that caused pending hint.
     @NonNull HintInfo hintInfo = new HintInfo();
@@ -398,6 +443,7 @@ public class ProcessorAccessibilityHints {
     hintInfo.setNodeHintForceFeedbackEvenIfAudioPlaybackActive(
         forceFeedbackEvenIfAudioPlaybackActive);
     hintInfo.setNodeHintForceFeedbackEvenIfMicrophoneActive(forceFeedbackEvenIfMicrophoneActive);
+    hintInfo.setAssumeAccessibilityFocused(assumeAccessibilityFocused);
 
     return hintInfoToFeedback(hintInfo, context, compositor);
   }

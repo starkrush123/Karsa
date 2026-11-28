@@ -108,6 +108,10 @@ object UpdateChecker {
     while (true) {
       val releases = urls.mapNotNull { fetchRelease(context, it) }
       if (releases.isEmpty()) {
+        // Stable releases return HTTP 404 before the first stable tag is published.
+        if (!Updater.isDevBuildsEnabled(context)) {
+          return null
+        }
         throw IOException("GitHub has no Karsa release")
       }
       try {

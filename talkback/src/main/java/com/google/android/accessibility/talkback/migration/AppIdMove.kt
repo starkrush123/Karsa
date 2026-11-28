@@ -41,7 +41,7 @@ object AppIdMove {
   const val OLD_CERT_SHA256 = "dab34c182d6f17df819cebf20854dcf38189b3414d363465dd6ce0fefc43616c"
 
   /** SHA-256 of the certificate that Karsa is signed with. */
-  const val NEW_CERT_SHA256 = "bd5fd3c56cabfb69fdbc851aae7ba1e955c9e971caab1a8115c61243d46f576a"
+  const val NEW_CERT_SHA256 = "095b391cae2da1c3ab5f05c14e7777fb090c47355c311e8062e7a64545e5406f"
 
   /** Sent by the new app to the old one when the new screen reader is on. */
   const val ACTION_HAND_OVER = "io.github.starkrush123.karsa.action.HAND_OVER"

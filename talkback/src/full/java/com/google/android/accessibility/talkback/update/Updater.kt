@@ -34,6 +34,7 @@ import android.os.SystemClock
 import android.provider.Settings
 import android.widget.Toast
 import androidx.annotation.StringRes
+import androidx.annotation.VisibleForTesting
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.IntentCompat
@@ -347,6 +348,9 @@ object Updater {
       toast(appContext, R.string.update_already_downloading)
       return
     }
+    if (context is Activity && !NotificationUtils.hasPostNotificationPermission(appContext)) {
+      NotificationUtils.requestPostNotificationPermissionIfNeeded(context)
+    }
     toast(appContext, R.string.update_downloading)
     downloadExecutor.execute {
       try {
@@ -468,16 +472,24 @@ object Updater {
     context.getSystemService(NotificationManager::class.java)?.cancel(PROGRESS_NOTIFICATION_ID)
   }
 
+  private fun cancelConfirm(context: Context) {
+    context.getSystemService(NotificationManager::class.java)?.cancel(CONFIRM_NOTIFICATION_ID)
+  }
+
   /**
    * Shows the install prompt in a notification too, since Android doesn't open it from the
    * background on some devices, such as a watch whose screen went off during the download.
    */
-  private fun showConfirmNotification(context: Context, confirmIntent: Intent) {
+  private fun showConfirmNotification(
+    context: Context,
+    confirmIntent: Intent,
+    sessionId: Int = 0,
+  ) {
     if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
     val pendingIntent =
       PendingIntent.getActivity(
         context,
-        0,
+        sessionId,
         Intent(confirmIntent).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
       )
@@ -502,6 +514,35 @@ object Updater {
     constructor(cause: Throwable) : super(cause)
 
     constructor(message: String) : super(message)
+  }
+
+  @VisibleForTesting
+  internal fun createInstallSessionParams(
+    apkPackage: String,
+    kind: AppIdMove.InstallKind,
+  ): PackageInstaller.SessionParams =
+    PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
+      setAppPackageName(apkPackage)
+      if (
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && kind == AppIdMove.InstallKind.UPDATE
+      ) {
+        setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
+      }
+    }
+
+  @VisibleForTesting
+  internal fun abandonStaleSessions(installer: PackageInstaller) {
+    val sessions =
+      try {
+        installer.mySessions
+      } catch (e: Exception) {
+        return
+      }
+    for (session in sessions) {
+      try {
+        installer.abandonSession(session.sessionId)
+      } catch (_: Exception) {}
+    }
   }
 
   private fun installApk(context: Context, apk: File) {
@@ -548,12 +589,10 @@ object Updater {
       LogUtils.w(TAG, "Installing the update through Shizuku failed; installing normally")
     }
     val installer = context.packageManager.packageInstaller
+    abandonStaleSessions(installer)
     // The session names the APK's app ID: this app's for an update, and the new one for a move,
     // which installs as a new app next to this one.
-    val params =
-      PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
-        setAppPackageName(apkPackage)
-      }
+    val params = createInstallSessionParams(apkPackage, kind)
     val sessionId = installer.createSession(params)
     try {
       installer.openSession(sessionId).use { session ->
@@ -564,6 +603,7 @@ object Updater {
         val intent =
           Intent(context, UpdateReceiver::class.java)
             .setAction(UpdateReceiver.ACTION_INSTALL_STATUS)
+            .addFlags(Intent.FLAG_RECEIVER_FOREGROUND)
             .putExtra(UpdateReceiver.EXTRA_INSTALLED_PACKAGE, apkPackage)
             .putExtra(
               UpdateReceiver.EXTRA_INSTALLED_VERSION,
@@ -642,23 +682,28 @@ object Updater {
           toast(appContext, R.string.update_install_failed)
           return
         }
-        showConfirmNotification(appContext, confirmIntent)
+        val sessionId = intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, 0)
+        showConfirmNotification(appContext, confirmIntent, sessionId)
         try {
           appContext.startActivity(confirmIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        } catch (e: ActivityNotFoundException) {
+        } catch (e: RuntimeException) {
           LogUtils.e(TAG, "Cannot open the install prompt: %s", e)
-          toast(appContext, R.string.update_install_failed)
+          if (!NotificationManagerCompat.from(appContext).areNotificationsEnabled()) {
+            toast(appContext, R.string.update_install_failed)
+          }
         }
       }
       // For an update, the system stops Backtalk to replace it, and restarts the service if it
       // was on. A move installs a new app, and this one keeps running until that one is on.
       PackageInstaller.STATUS_SUCCESS -> {
+        cancelConfirm(appContext)
         val installed = intent.getStringExtra(UpdateReceiver.EXTRA_INSTALLED_PACKAGE)
         if (installed != null && installed != appContext.packageName) {
           onMoved(appContext, installed)
         }
       }
       PackageInstaller.STATUS_FAILURE_ABORTED -> {
+        cancelConfirm(appContext)
         // Some installers report an abort after the install finished. Stay quiet if the
         // installed version is already the one this session was installing.
         if (!isInstalled(appContext, intent)) {
@@ -666,6 +711,7 @@ object Updater {
         }
       }
       else -> {
+        cancelConfirm(appContext)
         LogUtils.e(
           TAG,
           "Install failed with status %d: %s",

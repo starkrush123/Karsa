@@ -1218,7 +1218,8 @@ public class FocusManagerInternal {
             eventId,
             Feedback.nodeAction(node, AccessibilityNodeInfoCompat.ACTION_ACCESSIBILITY_FOCUS));
     if (!result && spokenFirst) {
-      pipeline.returnFeedback(eventId, Feedback.part().setInterruptAllFeedback(true));
+      pipeline.returnFeedback(
+          eventId, Feedback.interrupt(Feedback.HINT, /* level= */ 2).setInterruptAllFeedback(true));
       focusSetListener.onAccessibilityFocusNotSet(node);
     }
     if (result) {

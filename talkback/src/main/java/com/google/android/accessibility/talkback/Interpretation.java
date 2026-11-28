@@ -324,12 +324,50 @@ public abstract class Interpretation {
   public static class HintableEvent extends Interpretation {
     public final boolean forceFeedbackEvenIfAudioPlaybackActive;
     public final boolean forceFeedbackEvenIfMicrophoneActive;
+    public final @Nullable AccessibilityNodeInfoCompat node;
+    public final boolean assumeAccessibilityFocused;
+    public final boolean cancel;
 
     public HintableEvent(
         boolean forceFeedbackEvenIfAudioPlaybackActive,
         boolean forceFeedbackEvenIfMicrophoneActive) {
+      this(
+          forceFeedbackEvenIfAudioPlaybackActive,
+          forceFeedbackEvenIfMicrophoneActive,
+          /* node= */ null,
+          /* assumeAccessibilityFocused= */ false,
+          /* cancel= */ false);
+    }
+
+    public HintableEvent(
+        boolean forceFeedbackEvenIfAudioPlaybackActive,
+        boolean forceFeedbackEvenIfMicrophoneActive,
+        @Nullable AccessibilityNodeInfoCompat node,
+        boolean assumeAccessibilityFocused) {
+      this(
+          forceFeedbackEvenIfAudioPlaybackActive,
+          forceFeedbackEvenIfMicrophoneActive,
+          node,
+          assumeAccessibilityFocused,
+          /* cancel= */ false);
+    }
+
+    private HintableEvent(
+        boolean forceFeedbackEvenIfAudioPlaybackActive,
+        boolean forceFeedbackEvenIfMicrophoneActive,
+        @Nullable AccessibilityNodeInfoCompat node,
+        boolean assumeAccessibilityFocused,
+        boolean cancel) {
       this.forceFeedbackEvenIfAudioPlaybackActive = forceFeedbackEvenIfAudioPlaybackActive;
       this.forceFeedbackEvenIfMicrophoneActive = forceFeedbackEvenIfMicrophoneActive;
+      this.node = node;
+      this.assumeAccessibilityFocused = assumeAccessibilityFocused;
+      this.cancel = cancel;
+    }
+
+    /** Creates a hint interpretation that cancels any pending focus hint. */
+    public static HintableEvent cancelFocusHint() {
+      return new HintableEvent(false, false, null, false, true);
     }
 
     @Override
@@ -339,13 +377,20 @@ public abstract class Interpretation {
           && (this.forceFeedbackEvenIfAudioPlaybackActive
               == other.forceFeedbackEvenIfAudioPlaybackActive)
           && (this.forceFeedbackEvenIfMicrophoneActive
-              == other.forceFeedbackEvenIfMicrophoneActive);
+              == other.forceFeedbackEvenIfMicrophoneActive)
+          && Objects.equals(this.node, other.node)
+          && (this.assumeAccessibilityFocused == other.assumeAccessibilityFocused)
+          && (this.cancel == other.cancel);
     }
 
     @Override
     public int hashCode() {
       return Objects.hash(
-          forceFeedbackEvenIfAudioPlaybackActive, forceFeedbackEvenIfMicrophoneActive);
+          forceFeedbackEvenIfAudioPlaybackActive,
+          forceFeedbackEvenIfMicrophoneActive,
+          node,
+          assumeAccessibilityFocused,
+          cancel);
     }
 
     @Override
@@ -356,6 +401,9 @@ public abstract class Interpretation {
               "forceFeedbackEvenIfAudioPlaybackActive", forceFeedbackEvenIfAudioPlaybackActive),
           StringBuilderUtils.optionalTag(
               "forceFeedbackEvenIfMicrophoneActive", forceFeedbackEvenIfMicrophoneActive),
+          StringBuilderUtils.optionalField("node", node),
+          StringBuilderUtils.optionalTag("assumeAccessibilityFocused", assumeAccessibilityFocused),
+          StringBuilderUtils.optionalTag("cancel", cancel),
           "}");
     }
   }
