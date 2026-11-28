@@ -52,6 +52,35 @@ class KarsaQuickSettingsItemsTest {
   }
 
   @Test
+  fun defaultConfigWithContext_keepsCoreFirstAndSortsOptionalByTitle() {
+    val config = KarsaQuickSettingsItems.defaultConfig(context)
+    assertEquals(KarsaQuickSettingId.entries.size, config.size)
+    val core = config.take(12)
+    assertTrue(core.all { it.enabled })
+    val optionalTitles =
+      config.drop(12).map { KarsaQuickSettingsItems.title(context, it.id) }
+    assertEquals(optionalTitles.sortedWith(java.text.Collator.getInstance()), optionalTitles)
+  }
+
+  @Test
+  fun isCustomizable_keepsServiceItemsWhenServiceIsNullAndHidesEmptyProfiles() {
+    assertTrue(
+      KarsaQuickSettingsItems.isCustomizable(context, prefs, null, KarsaQuickSettingId.HIDE_SCREEN)
+    )
+    assertTrue(
+      KarsaQuickSettingsItems.isCustomizable(context, prefs, null, KarsaQuickSettingId.LANGUAGE)
+    )
+    assertFalse(
+      KarsaQuickSettingsItems.isCustomizable(
+        context,
+        prefs,
+        null,
+        KarsaQuickSettingId.VOICE_PROFILE,
+      )
+    )
+  }
+
+  @Test
   fun saveAndLoadConfig_preservesOrderEnabledFlagsAndAppendsMissingItems() {
     val custom =
       listOf(

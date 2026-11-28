@@ -40,6 +40,7 @@ import com.google.android.accessibility.utils.input.TextEventFilter.TypingInput
 import com.google.android.accessibility.utils.output.FailoverTextToSpeech
 import com.google.android.accessibility.utils.output.SpeechEqualizer
 import com.google.android.accessibility.utils.output.VoiceProfiles
+import java.text.Collator
 import java.util.Locale
 import kotlin.math.roundToInt
 
@@ -110,15 +111,35 @@ object KarsaQuickSettingsItems {
   private const val PITCH_STEP_PERCENT = 10
   private const val VIBRATION_MAX_PERCENT = 200
 
-  /** Returns the default ordered configuration for all items in the catalog. */
   @JvmStatic
   fun defaultConfig(): List<KarsaQuickSettingConfig> =
     KarsaQuickSettingId.entries.map { KarsaQuickSettingConfig(it, it.enabledByDefault) }
 
-  /** Loads the user's saved item order and enabled flags, appending any newly added catalog items. */
+  /** Default items with enabled core settings first and optional settings sorted by localized title. */
+  @JvmStatic
+  fun defaultConfig(context: Context): List<KarsaQuickSettingConfig> {
+    val collator = Collator.getInstance(Locale.getDefault())
+    val defaults = KarsaQuickSettingId.entries.filter { it.enabledByDefault }
+    val optional =
+      KarsaQuickSettingId.entries
+        .filterNot { it.enabledByDefault }
+        .sortedWith { a, b -> collator.compare(title(context, a), title(context, b)) }
+    return (defaults + optional).map { KarsaQuickSettingConfig(it, it.enabledByDefault) }
+  }
+
   @JvmStatic
   fun loadConfig(prefs: SharedPreferences): List<KarsaQuickSettingConfig> =
     parseConfig(prefs.getString(PREF_CONFIG_KEY, null))
+
+  /** Loads saved order and enabled flags, falling back to [defaultConfig] sorted for the locale. */
+  @JvmStatic
+  fun loadConfig(context: Context, prefs: SharedPreferences): List<KarsaQuickSettingConfig> {
+    val raw = prefs.getString(PREF_CONFIG_KEY, null)
+    if (raw.isNullOrBlank()) {
+      return defaultConfig(context)
+    }
+    return parseConfig(raw)
+  }
 
   /** Persists the user's ordered configuration. */
   @JvmStatic
@@ -198,6 +219,27 @@ object KarsaQuickSettingsItems {
   /** Returns the user-visible title for [id]. */
   @JvmStatic
   fun title(context: Context, id: KarsaQuickSettingId): String = context.getString(id.titleRes)
+
+  /**
+   * Returns whether [id] should appear on the customization screen. Service-dependent settings
+   * remain customizable when Karsa is currently off so users can configure them beforehand.
+   */
+  @JvmStatic
+  fun isCustomizable(
+    context: Context,
+    prefs: SharedPreferences,
+    service: TalkBackService?,
+    id: KarsaQuickSettingId,
+  ): Boolean {
+    if (service != null) {
+      return isAvailable(context, prefs, service, id)
+    }
+    return when (id) {
+      KarsaQuickSettingId.HIDE_SCREEN,
+      KarsaQuickSettingId.LANGUAGE -> true
+      else -> isAvailable(context, prefs, null, id)
+    }
+  }
 
   /** Returns whether [id] is supported and meaningful in the current device/service state. */
   @JvmStatic
