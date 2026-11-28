@@ -23,7 +23,7 @@ The braille keyboard is an input method, **Karsa braille keyboard**, that covers
 
 Once the keyboard is turned on, the first item is **How to use braille keyboard**, which shows step 3.
 
-The **Switch to braille keyboard** command, in the **Braille** group of **Commands**, changes to the braille keyboard from any keyboard. By default, a two-finger double-tap and hold runs it. It requires Android 11 or later. See [](#commands).
+The **Switch to braille keyboard** command, in the **Braille** group of **Commands**, runs by default with a two-finger double-tap and hold or **Double-tap with 2 fingers, top and bottom**. When another keyboard is open, Karsa turns on **Karsa braille keyboard** on Android 13 and later if it is off, then switches to it until you choose another keyboard. When you are on the home screen with no keyboard open, the command opens launcher mode to search for an app in braille. Outside the home screen when no keyboard is open, Karsa announces "No keyboard is open". It requires Android 11 or later. See [](#commands).
 
 The first time the keyboard opens, a tutorial starts. To open the keyboard without it, choose **Skip tutorial** on the first page.
 
@@ -207,14 +207,14 @@ The default cells are:
 
 #### Search for an app {#braille-commands-apps}
 
-In app search, type the name of an app in uncontracted braille of the braille keyboard language. Karsa announces the first app whose name, or a word of it, starts with the letters, such as "Calendar, 1 of 3". A cell that matches no app is dropped, and Karsa announces "No apps".
+In app search (launcher mode), type the name of an app in uncontracted braille of the braille keyboard language. Karsa announces the first app whose name, or a word of it, starts with the letters, such as "Calendar, 1 of 3". A cell that matches no app is dropped, and Karsa announces "No apps".
 
 - Swipe down or up for the next or previous app.
 - Swipe left to delete the last cell, and swipe left with two fingers to clear.
-- Swipe up with two fingers to open the app, or swipe up with three fingers to open it in split screen. When you entered app search from braille commands, braille commands show again over the app.
+- Use the gesture for **Add new line** on the braille keyboard (two-finger swipe right by default) to open the app, or swipe up with three fingers to open it in split screen. When you entered app search from braille commands, braille commands show again over the app.
 - Swipe down with two fingers to close.
 
-App search closes after 15 seconds without a touch. To open app search directly, run **Type an app's name in braille to open it**, in the **System actions** group of **Commands**.
+App search closes after 15 seconds without a touch. On the home screen, **Double-tap with 2 fingers, top and bottom** opens launcher mode directly when no keyboard is open, and Karsa announces "Launcher mode, type an app's name in braille". You can also open app search from anywhere with **Type an app's name in braille to open it**, in the **System actions** group of **Commands**.
 
 #### Find text on the screen {#braille-commands-find}
 

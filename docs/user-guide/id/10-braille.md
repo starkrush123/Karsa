@@ -23,7 +23,7 @@ Keyboard braille adalah metode input bernama **Keyboard braille Karsa**. Keyboar
 
 Setelah keyboard diaktifkan, item pertama berubah menjadi **Cara menggunakan keyboard braille**. Item ini menjelaskan langkah 3.
 
-Perintah **Ganti ke keyboard braille**, di grup **Braille** pada **Perintah**, beralih ke keyboard braille dari keyboard mana pun. Secara default, perintah ini dijalankan dengan ketuk dua kali lalu tahan menggunakan dua jari. Perintah ini memerlukan Android 11 atau yang lebih baru. Lihat [](#commands).
+Perintah **Ganti ke keyboard braille**, di grup **Braille** pada **Perintah**, dijalankan secara default dengan ketuk dua kali lalu tahan menggunakan dua jari atau **Ketuk dua kali dengan 2 jari, atas dan bawah**. Saat keyboard lain terbuka, Karsa mengaktifkan **Keyboard braille Karsa** di Android 13 dan yang lebih baru jika belum aktif, lalu beralih ke keyboard braille sampai Anda memilih keyboard lain. Saat Anda berada di layar utama tanpa keyboard yang terbuka, perintah ini membuka mode peluncur untuk mencari aplikasi dengan braille. Di luar layar utama saat tidak ada keyboard yang terbuka, Karsa mengumumkan "Tidak ada keyboard yang terbuka". Perintah ini memerlukan Android 11 atau yang lebih baru. Lihat [](#commands).
 
 Saat keyboard pertama kali dibuka, sebuah tutorial akan dimulai. Untuk membuka keyboard tanpa tutorial, pilih **Lewati tutorial** di halaman pertama.
 
@@ -207,14 +207,14 @@ Sel defaultnya adalah:
 
 #### Mencari aplikasi {#braille-commands-apps}
 
-Di pencarian aplikasi, ketik nama aplikasi dalam braille tidak singkat sesuai bahasa keyboard braille. Karsa mengumumkan aplikasi pertama yang namanya, atau salah satu kata dalam namanya, diawali huruf tersebut, seperti "Kalender, 1 dari 3". Sel yang tidak cocok dengan aplikasi mana pun akan dibuang, dan Karsa mengumumkan "Tidak ada aplikasi".
+Di pencarian aplikasi (mode peluncur), ketik nama aplikasi dalam braille tidak singkat sesuai bahasa keyboard braille. Karsa mengumumkan aplikasi pertama yang namanya, atau salah satu kata dalam namanya, diawali huruf tersebut, seperti "Kalender, 1 dari 3". Sel yang tidak cocok dengan aplikasi mana pun akan dibuang, dan Karsa mengumumkan "Tidak ada aplikasi".
 
 - Geser ke bawah atau ke atas untuk aplikasi berikutnya atau sebelumnya.
 - Geser ke kiri untuk menghapus sel terakhir, dan geser ke kiri dengan dua jari untuk mengosongkan.
-- Geser ke atas dengan dua jari untuk membuka aplikasi, atau geser ke atas dengan tiga jari untuk membukanya dalam layar terpisah. Jika Anda membuka pencarian aplikasi dari perintah braille, perintah braille tampil lagi di atas aplikasi.
+- Gunakan gerakan untuk **Tambahkan baris baru** di keyboard braille (defaultnya geser ke kanan dengan dua jari) untuk membuka aplikasi, atau geser ke atas dengan tiga jari untuk membukanya dalam layar terpisah. Jika Anda membuka pencarian aplikasi dari perintah braille, perintah braille tampil lagi di atas aplikasi.
 - Geser ke bawah dengan dua jari untuk menutup.
 
-Pencarian aplikasi menutup setelah 15 detik tanpa sentuhan. Untuk membuka pencarian aplikasi secara langsung, jalankan **Ketik nama aplikasi dalam braille untuk membukanya**, di grup **Tindakan sistem** pada **Perintah**.
+Pencarian aplikasi menutup setelah 15 detik tanpa sentuhan. Di layar utama saat tidak ada keyboard yang terbuka, **Ketuk dua kali dengan 2 jari, atas dan bawah** membuka mode peluncur secara langsung, dan Karsa mengumumkan "Mode peluncur, ketik nama aplikasi dalam braille". Anda juga dapat membuka pencarian aplikasi dari mana saja dengan **Ketik nama aplikasi dalam braille untuk membukanya**, di grup **Tindakan sistem** pada **Perintah**.
 
 #### Menemukan teks di layar {#braille-commands-find}
 

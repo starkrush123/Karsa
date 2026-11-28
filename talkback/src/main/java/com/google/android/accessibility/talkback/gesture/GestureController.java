@@ -159,6 +159,7 @@ import com.google.android.accessibility.talkback.speechhistory.SpeechHistoryFrag
 import com.google.android.accessibility.talkback.granularediting.CharacterCount;
 import com.google.android.accessibility.talkback.granularediting.TextFieldContents;
 import com.google.android.accessibility.talkback.granularediting.GranularEditing;
+import com.google.android.accessibility.talkback.applauncher.BrailleKeyboardLauncher;
 import com.google.android.accessibility.talkback.applauncher.BrailleScreenInput;
 import com.google.android.accessibility.talkback.applauncher.BrailleScreenInputHost;
 import com.google.android.accessibility.talkback.braillecommands.BrailleCommands;
@@ -1390,22 +1391,14 @@ public class GestureController {
     } else if (continuousCopyAction) {
       ContinuousCopy continuousCopy = service.getContinuousCopy();
       result = continuousCopy != null && continuousCopy.start(eventId);
-    } else if (action.equals(service.getString(R.string.shortcut_value_braille_keyboard))
-        && brailleScreenInput.isShowing()) {
-      result = brailleScreenInput.switchToBrailleKeyboard();
     } else if (action.equals(service.getString(R.string.shortcut_value_braille_keyboard))) {
-      String inputMethodInfoId =
-          KeyboardUtils.getImeId(
-              service, AccessibilityServiceCompatUtils.Constants.BRAILLE_KEYBOARD, /* enabledOnly= */ true);
-      if (!TextUtils.isEmpty(inputMethodInfoId)) {
-        result = service.getSoftKeyboardController().switchToInputMethod(inputMethodInfoId);
-      } else {
-        result =
-            pipeline.returnFeedback(
-                eventId,
-                Feedback.speech(
-                    service.getString(R.string.switch_to_braille_keyboard_failure_msg)));
-      }
+      result =
+          BrailleKeyboardLauncher.run(
+              service,
+              brailleScreenInput,
+              service.isBrailleKeyboardShown(),
+              message ->
+                  pipeline.returnFeedback(eventId, Feedback.speech(message)));
     } else if (action.equals(service.getString(R.string.shortcut_value_braille_display_settings))) {
       pipeline.returnFeedback(
           eventId, Feedback.triggerIntent(Action.TRIGGER_BRAILLE_DISPLAY_SETTINGS));
@@ -2230,18 +2223,7 @@ public class GestureController {
 
     @Override
     public boolean switchToBrailleKeyboard() {
-      String id =
-          KeyboardUtils.getImeId(
-              service,
-              AccessibilityServiceCompatUtils.Constants.BRAILLE_KEYBOARD,
-              /* enabledOnly= */ true);
-      if (TextUtils.isEmpty(id)
-          || Build.VERSION.SDK_INT < Build.VERSION_CODES.R
-          || !service.getSoftKeyboardController().switchToInputMethod(id)) {
-        speak(service.getString(R.string.switch_to_braille_keyboard_failure_msg));
-        return false;
-      }
-      return true;
+      return BrailleKeyboardLauncher.switchToBrailleKeyboard(service, GestureController.this::speak);
     }
 
     @Override

@@ -10,6 +10,7 @@
     <string name="pref_shortcut_right_and_up_default">@string/shortcut_value_increase_volume</string>
     <string name="pref_shortcut_right_and_down_default">@string/shortcut_value_decrease_volume</string>
 
+    <string name="pref_shortcut_2finger_2tap_top_bottom_default">@string/shortcut_value_unassigned</string>
     <string name="pref_shortcut_2finger_2tap_hold_default">@string/shortcut_value_talkback_breakout</string>
     <string name="pref_shortcut_2finger_3tap_hold_default">@string/shortcut_value_toggle_voice_feedback</string>
     <string name="pref_shortcut_3finger_1tap_default">@string/shortcut_value_unsupported</string>

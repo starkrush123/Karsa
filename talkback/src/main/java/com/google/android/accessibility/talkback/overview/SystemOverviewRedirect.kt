@@ -309,6 +309,13 @@ object SystemOverviewRedirect {
       }
   }
 
+  /** Whether the system's overview is currently shown on screen. */
+  @JvmStatic
+  fun isShowingSystemOverview(service: AccessibilityService): Boolean {
+    val recents = recents(service) ?: return false
+    return isOverviewShown(service, recents) || looksLikeOverview(service, recents)
+  }
+
   /** Whether the overview is on screen now. Its own activity's title may be unknown. */
   private fun isOverviewShown(service: AccessibilityService, recents: ComponentName): Boolean =
     isOverview(service, null, recents) ||

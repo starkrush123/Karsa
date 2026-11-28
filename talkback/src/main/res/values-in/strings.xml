@@ -832,6 +832,7 @@
   <string name="screen_search_no_keyword_hint">Belum ada kata kunci. Untuk memulai penelusuran baru, sentuh lama dengan 3 jari atau pilih Telusuri layar di menu Karsa.</string>
   <string name="screen_search_no_keyword_hint_pre_r">Belum ada kata kunci. Untuk memulai penelusuran baru, geser ke kiri lalu ke bawah atau pilih Telusuri layar di menu Karsa.</string>
   <string name="switch_to_braille_keyboard_failure_msg">Keyboard Braille tidak diaktifkan. Buka setelan Karsa, siapkan keyboard Braille, lalu coba lagi.</string>
+  <string name="braille_keyboard_no_keyboard_open">Tidak ada keyboard yang terbuka</string>
   <string name="suggestions_window_available">Saran tersedia</string>
   <string name="suggestions_window_available_with_gesture">Saran tersedia. Untuk mengaksesnya, %1$s</string>
   <string name="heads_up_window_available">Notifikasi tersedia</string>
@@ -1880,6 +1881,7 @@
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Memerlukan Shizuku. Tanpa Shizuku, jalankan perintah ini dengan adb saat ucapan diputar di speaker telinga setelah panggilan: %1$s</string>
     <string name="arrow_key_nav_unavailable">Tidak ada navigasi tombol panah di peta tombol ini</string>
     <string name="shortcut_braille_app_name">Ketik nama aplikasi dalam braille untuk membukanya</string>
+    <string name="braille_launcher_prompt">Mode peluncur, ketik nama aplikasi dalam braille</string>
     <string name="braille_app_prompt">Ketik nama aplikasi dalam braille</string>
     <string name="braille_app_closed">Penelusuran aplikasi braille ditutup</string>
     <string name="braille_app_not_available">Mengetik nama aplikasi dalam braille tidak tersedia</string>

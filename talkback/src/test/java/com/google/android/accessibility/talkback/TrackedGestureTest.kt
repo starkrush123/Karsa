@@ -851,6 +851,16 @@ class TrackedGestureTest {
   }
 
   @Test
+  fun twoFingerDoubleTapAtTopAndBottomIsAssignedByDefault() {
+    // The screen is 470 pixels high: the top third ends at 156 and the bottom third starts at 313.
+    twoFingerDoubleTapAt(80f, 400f)
+    assertEquals(
+      listOf(GESTURE_2_FINGER_DOUBLE_TAP_TOP_AND_BOTTOM),
+      service.gestures,
+    )
+  }
+
+  @Test
   fun twoFingerDoubleTapAtTopAndBottomIsItsOwnGestureWhenAssigned() {
     assign(
       R.string.shortcut_value_braille_keyboard,
@@ -875,7 +885,23 @@ class TrackedGestureTest {
   }
 
   @Test
+  fun twoFingerDoubleTapInTopThirdStaysTheDoubleTap() {
+    twoFingerDoubleTapAt(60f, 120f)
+    assertEquals(listOf(AccessibilityService.GESTURE_2_FINGER_DOUBLE_TAP), service.gestures)
+  }
+
+  @Test
+  fun twoFingerDoubleTapInBottomThirdStaysTheDoubleTap() {
+    twoFingerDoubleTapAt(340f, 410f)
+    assertEquals(listOf(AccessibilityService.GESTURE_2_FINGER_DOUBLE_TAP), service.gestures)
+  }
+
+  @Test
   fun twoFingerDoubleTapAtTopAndBottomStaysTheDoubleTapWhileUnassigned() {
+    assign(
+      R.string.shortcut_value_unassigned,
+      R.string.pref_shortcut_2finger_2tap_top_bottom_key,
+    )
     twoFingerDoubleTapAt(80f, 400f)
     assertEquals(listOf(AccessibilityService.GESTURE_2_FINGER_DOUBLE_TAP), service.gestures)
   }

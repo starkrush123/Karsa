@@ -217,6 +217,7 @@ Karsa changes these default gestures:
 | Triple-tap and hold with 3 fingers | Paste | Unassigned |
 | Quadruple-tap with 3 fingers | Hide or show screen | Not available |
 | Double-tap with 2 fingers | Dictate, play or pause media | Play or pause media, start or end voice input |
+| Double-tap with 2 fingers, top and bottom | Switch to braille keyboard | Not available |
 | Double-tap and hold with 2 fingers | Switch to braille keyboard | Start or end selection mode |
 | Triple-tap with 2 fingers | Speak status | Read from focused item |
 | Triple-tap and hold with 2 fingers | Unassigned | Turn speech on or off |
@@ -322,7 +323,7 @@ The 16 gestures are at the end of the **1 finger**, **1 finger back-and-forth** 
 
 ### Two-finger double-tap at the top and bottom
 
-**Double-tap with 2 fingers, top and bottom**, in **Gestures** > **2 fingers**, is a separate gesture. While it has a command, a two-finger double-tap with one finger in the top third of the screen and the other in the bottom third, measured between the ends of the device held upright, runs it instead of **Double-tap with 2 fingers**. It is unassigned by default, requires Android 13 or later and **Handle gestures in Karsa** turned on, and isn't on watches.
+**Double-tap with 2 fingers, top and bottom**, in **Gestures** > **2 fingers**, is a separate gesture. While it has a command, a two-finger double-tap with one finger in the top third of the screen and the other in the bottom third, measured between the ends of the device held upright, runs it instead of **Double-tap with 2 fingers**. By default it runs **Switch to braille keyboard**, which opens braille launcher mode on the home screen when no keyboard is open, and turns on and switches persistently to the braille keyboard when another keyboard is open. It requires Android 13 or later and **Handle gestures in Karsa** turned on, and isn't on watches.
 
 ### One-finger triple-tap and quadruple-tap
 
@@ -1427,7 +1428,7 @@ Hold dots 4, 5 and 6 and swipe left to switch from braille commands to app searc
 
 **Braille** > **Braille commands** lists each cell with its command, adds and changes cells, and has **Braille commands in apps** and **Braille command profiles**. A cell runs the command of the braille command profile in use, otherwise the command that the app in front gives it, otherwise the default command. You can also give a command a cell from its screen in **Commands**.
 
-**Type an app's name in braille to open it**, in **System actions**, opens app search directly, on phones and tablets with Android 11 or later. Type the start of the name of an app in uncontracted braille of the current language of the braille keyboard; Karsa speaks each character and the first app whose name, or a later word of it, starts with what you typed, and how many apps do. Case, spaces, punctuation and accents don't count. A capital or number sign is kept and spoken; a cell that leaves no app is dropped, and Karsa announces "No apps". An app opens only when you open it, also when it is the only match. Swipe up and down with one finger for the previous and next app, left with one finger to delete the last character, left with two fingers to delete everything, up with two fingers to open the app, up with three fingers to open it in split screen, and down with two fingers to close. 15 seconds without input also close it. App names in scripts that braille writes in another script, such as Chinese characters, don't match. Not on watches.
+**Type an app's name in braille to open it**, in **System actions**, opens app search directly, on phones and tablets with Android 11 or later. **Switch to braille keyboard** (assigned by default to **Double-tap with 2 fingers, top and bottom** and **Double-tap and hold with 2 fingers**) opens it as launcher mode when used on the home screen with no keyboard open, and switches persistently to the braille keyboard when another keyboard is open (enabling Karsa braille keyboard automatically on Android 13 and later if needed). Type the start of the name of an app in uncontracted braille of the current language of the braille keyboard; Karsa speaks each character and the first app whose name, or a later word of it, starts with what you typed, and how many apps do. Case, spaces, punctuation and accents don't count. A capital or number sign is kept and spoken; a cell that leaves no app is dropped, and Karsa announces "No apps". An app opens only when you open it, also when it is the only match. Swipe up and down with one finger for the previous and next app, left with one finger to delete the last character, left with two fingers to delete everything, use the braille keyboard's **Add new line** gesture (two-finger swipe right by default) to open the app, swipe up with three fingers to open it in split screen, and swipe down with two fingers to close. 15 seconds without input also close it. App names in scripts that braille writes in another script, such as Chinese characters, don't match. Not on watches.
 
 ## Braille displays
 

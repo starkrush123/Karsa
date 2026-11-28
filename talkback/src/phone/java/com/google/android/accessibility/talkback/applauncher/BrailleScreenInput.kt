@@ -408,7 +408,7 @@ class BrailleScreenInput(
     when (newMode) {
       Mode.APPS -> {
         search.start()
-        speak(service.getString(R.string.braille_app_prompt))
+        speak(service.getString(R.string.braille_launcher_prompt))
         restartIdleTimer()
       }
       Mode.COMMANDS -> {
@@ -559,6 +559,10 @@ class BrailleScreenInput(
   private fun isNextModeGesture(gesture: Gesture): Boolean =
     BrailleImeGestureAction.getAction(service, gesture).contains(BrailleImeAction.NEXT_BRAILLE_MODE)
 
+  /** Whether [gesture] is the braille keyboard's Add new line gesture, used to launch an app. */
+  private fun isNewLineGesture(gesture: Gesture): Boolean =
+    isNewLineGesture(service, gesture)
+
   private val inputCallback =
     object : BrailleInputView.Callback {
       override fun wasHeldUprightInScreenAway(): Boolean =
@@ -600,14 +604,14 @@ class BrailleScreenInput(
         if (mode != Mode.APPS) return false
         restartIdleTimer()
         val action: () -> Unit =
-          when (swipe.touchCount to swipe.direction) {
-            1 to Swipe.Direction.UP -> { -> search.nextApp(forward = false) }
-            1 to Swipe.Direction.DOWN -> { -> search.nextApp() }
-            1 to Swipe.Direction.LEFT -> ::deleteCell
-            2 to Swipe.Direction.UP -> search::open
-            3 to Swipe.Direction.UP -> search::openInSplit
-            2 to Swipe.Direction.LEFT -> ::clear
-            else -> return false
+          when (appsActionForGesture(swipe, isNewLine = isNewLineGesture(swipe))) {
+            AppsAction.LAUNCH -> search::open
+            AppsAction.PREVIOUS_APP -> { -> search.nextApp(forward = false) }
+            AppsAction.NEXT_APP -> { -> search.nextApp() }
+            AppsAction.DELETE_CELL -> ::deleteCell
+            AppsAction.LAUNCH_SPLIT -> search::openInSplit
+            AppsAction.CLEAR -> ::clear
+            null -> return false
           }
         // Cells typed before the apps loaded go first.
         search.whenLoaded(action)
@@ -615,8 +619,14 @@ class BrailleScreenInput(
       }
 
       override fun onDotHoldAndDotSwipe(dotHoldSwipe: DotHoldSwipe): Boolean {
+        if (mode == Mode.RECORD) return false
+        if (mode == Mode.APPS && isNewLineGesture(dotHoldSwipe)) {
+          restartIdleTimer()
+          search.whenLoaded(search::open)
+          return true
+        }
         // Find goes back to braille commands, as Next braille mode goes on from them.
-        if (mode == Mode.RECORD || !isNextModeGesture(dotHoldSwipe)) return false
+        if (!isNextModeGesture(dotHoldSwipe)) return false
         nextMode()
         return true
       }
@@ -870,14 +880,39 @@ class BrailleScreenInput(
     )
   }
 
-  private companion object {
-    const val TAG = "BrailleScreenInput"
+  internal enum class AppsAction {
+    LAUNCH,
+    PREVIOUS_APP,
+    NEXT_APP,
+    DELETE_CELL,
+    LAUNCH_SPLIT,
+    CLEAR,
+  }
+
+  companion object {
+    private const val TAG = "BrailleScreenInput"
     /** App search and recording close after this long without a touch. */
-    const val IDLE_CLOSE_MS = 15_000L
+    private const val IDLE_CLOSE_MS = 15_000L
     /** How long braille commands wait to show after the braille keyboard closes. */
-    const val RETURN_AFTER_KEYBOARD_MS = 300L
+    private const val RETURN_AFTER_KEYBOARD_MS = 300L
     /** How long after a command the surface looks for a window the command showed over it. */
-    const val COVERED_CHECK_MS = 700L
-    const val MAX_CELLS = 100
+    private const val COVERED_CHECK_MS = 700L
+    private const val MAX_CELLS = 100
+
+    internal fun isNewLineGesture(context: Context, gesture: Gesture): Boolean =
+      BrailleImeGestureAction.getAction(context, gesture).contains(BrailleImeAction.ADD_NEWLINE)
+
+    internal fun appsActionForGesture(gesture: Gesture, isNewLine: Boolean): AppsAction? {
+      if (isNewLine) return AppsAction.LAUNCH
+      val swipe = gesture as? Swipe ?: return null
+      return when (swipe.touchCount to swipe.direction) {
+        1 to Swipe.Direction.UP -> AppsAction.PREVIOUS_APP
+        1 to Swipe.Direction.DOWN -> AppsAction.NEXT_APP
+        1 to Swipe.Direction.LEFT -> AppsAction.DELETE_CELL
+        3 to Swipe.Direction.UP -> AppsAction.LAUNCH_SPLIT
+        2 to Swipe.Direction.LEFT -> AppsAction.CLEAR
+        else -> null
+      }
+    }
   }
 }

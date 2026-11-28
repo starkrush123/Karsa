@@ -2487,6 +2487,8 @@
     <string name="handwriting_app_not_opened"><xliff:g id="app" example="WhatsApp">%1$s</xliff:g> could not be opened</string>
     <!-- Gesture action: the user types the start of an app's name in braille on the screen, as on the braille keyboard, and the app opens. [CHAR LIMIT=NONE] -->
     <string name="shortcut_braille_app_name">Type an app\'s name in braille to open it</string>
+    <!-- Spoken when launcher mode opens for typing an app's name in braille. [CHAR_LIMIT=NONE] -->
+    <string name="braille_launcher_prompt" tools:ignore="MissingTranslation">Launcher mode, type an app\'s name in braille</string>
     <!-- Spoken when the screen is ready for braille typing that opens an app. [CHAR LIMIT=NONE] -->
     <string name="braille_app_prompt">Type an app\'s name in braille</string>
     <!-- Spoken when the braille surface for opening an app closes without opening one. [CHAR LIMIT=NONE] -->
@@ -5245,6 +5247,8 @@
 
   <!-- Announced when can't switching to braille keyboard . [CHAR_LIMIT=150] -->
   <string name="switch_to_braille_keyboard_failure_msg">Braille keyboard isn\'t turned on. Go to Karsa settings, set up Braille keyboard, and try again.</string>
+  <!-- Announced when switching to braille keyboard cannot run because no keyboard is open on screen. [CHAR_LIMIT=NONE] -->
+  <string name="braille_keyboard_no_keyboard_open" tools:ignore="MissingTranslation">No keyboard is open</string>
   <!-- Announced when the popup window is shown. [CHAR_LIMIT=50]-->
   <string name="suggestions_window_available">Suggestions available</string>
   <!-- Announced when the popup window is shown. The user can performs a quick gesture to navigate to the suggestions window. [CHAR_LIMIT=150]-->

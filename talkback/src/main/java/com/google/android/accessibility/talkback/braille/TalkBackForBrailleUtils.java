@@ -3,7 +3,7 @@ package com.google.android.accessibility.talkback.braille;
 import android.accessibilityservice.AccessibilityService;
 import android.accessibilityservice.AccessibilityService.SoftKeyboardController;
 import android.annotation.SuppressLint;
-import com.google.android.accessibility.talkback.TalkBackService;
+import android.text.TextUtils;
 import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils;
 import com.google.android.accessibility.utils.FeatureSupport;
 import com.google.android.accessibility.utils.KeyboardUtils;
@@ -16,15 +16,16 @@ public class TalkBackForBrailleUtils {
   @CanIgnoreReturnValue
   @SuppressLint("NewApi")
   public static boolean setBrailleKeyboardEnabled(AccessibilityService service) {
-    if (FeatureSupport.supportEnableDisableIme()) {
-      return service
-              .getSoftKeyboardController()
-              .setInputMethodEnabled(
-                  KeyboardUtils.getImeId(
-                      TalkBackService.getInstance(),
-                      AccessibilityServiceCompatUtils.Constants.BRAILLE_KEYBOARD,
-                      /* enabledOnly= */ false),
-                  /* enabled= */ true)
+    if (service != null && FeatureSupport.supportEnableDisableIme()) {
+      String imeId =
+          KeyboardUtils.getImeId(
+              service,
+              AccessibilityServiceCompatUtils.Constants.BRAILLE_KEYBOARD,
+              /* enabledOnly= */ false);
+      if (TextUtils.isEmpty(imeId)) {
+        return false;
+      }
+      return service.getSoftKeyboardController().setInputMethodEnabled(imeId, /* enabled= */ true)
           == SoftKeyboardController.ENABLE_IME_SUCCESS;
     }
     return false;
