@@ -12,11 +12,11 @@
     <string name="dialog_button_pause_backtalk">Jeda</string>
     <string name="dialog_message_pause_backtalk">Saat Karsa dijeda, tidak ada ucapan, gerakan tidak diproses, dan layar berfungsi seperti tanpa pembaca layar.</string>
     <string name="message_resume_keyguard">Untuk melanjutkan, ketuk notifikasi “Karsa dijeda”, tekan tombol turunkan volume 3 kali dengan cepat, atau kunci ponsel lalu nyalakan layarnya hingga layar kunci muncul.</string>
-    <string name="message_resume_screen_on">Untuk melanjutkan, ketuk notifikasi “Karsa dijeda”, tekan tombol turunkan volume 3 kali dengan cepat, atau matikan lalu nyalakan lagi layar.</string>
-    <string name="message_resume_manual">Untuk melanjutkan, ketuk notifikasi “Karsa dijeda” atau tekan tombol turunkan volume 3 kali dengan cepat.</string>
+    <string name="message_resume_screen_on">Untuk melanjutkan, buka panel notifikasi, tekan tombol turunkan volume 3 kali dengan cepat, atau matikan lalu nyalakan lagi layar.</string>
+    <string name="message_resume_manual">Untuk melanjutkan, buka panel notifikasi atau tekan tombol turunkan volume 3 kali dengan cepat.</string>
     <string name="message_resume_key_combo">Anda juga dapat menekan <xliff:g id="key_combo" example="Alt + P">%1$s</xliff:g>.</string>
     <string name="title_pref_resume_backtalk">Lanjutkan Karsa</string>
     <string name="value_resume_keyguard">Saat layar kunci ditampilkan</string>
     <string name="value_resume_screen_on">Saat layar menyala</string>
-    <string name="value_resume_manual">Hanya dari notifikasi atau pintasan</string>
+    <string name="value_resume_manual">Hanya dari panel notifikasi atau pintasan</string>
 </resources>

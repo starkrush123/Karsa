@@ -1426,11 +1426,18 @@ public class TalkBackService extends AccessibilityServiceCompat
 
   private void onAccessibilityEventInternal(AccessibilityEvent event) {
     updatePasswordFocus(event);
-    // Paused Backtalk drops events, except the end of a touch that started before the pause, so
-    // that nothing still thinks a finger is down after resuming. Its feedback is dropped too.
-    if (PauseController.isPaused()
-        && event.getEventType() != AccessibilityEvent.TYPE_TOUCH_INTERACTION_END) {
-      return;
+    // Paused Backtalk drops events, except the end of a touch that started before the pause and
+    // the notification panel, which resumes it. Its feedback is dropped too.
+    if (PauseController.isPaused()) {
+      int eventType = event.getEventType();
+      boolean shadeEvent =
+          eventType == AccessibilityEvent.TYPE_WINDOWS_CHANGED
+              || (eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
+                  && TextUtils.equals("com.android.systemui", event.getPackageName()));
+      if (!(shadeEvent && pauseController != null && pauseController.resumeForShade())
+          && eventType != AccessibilityEvent.TYPE_TOUCH_INTERACTION_END) {
+        return;
+      }
     }
     if (talkBackForBrailleIme != null && talkBackForBrailleIme.isTouchOfOverlayKeyboard(event)) {
       return;

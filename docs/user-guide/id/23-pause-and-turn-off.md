@@ -40,7 +40,8 @@ Fitur menjeda Karsa tidak tersedia di jam tangan dan TV.
 
 Untuk melanjutkan Karsa, lakukan salah satu langkah berikut:
 
-- Ketuk notifikasi **Karsa dijeda**. Notifikasi ini berada di bagian senyap pada panel notifikasi.
+- Buka panel notifikasi. Saat ponsel tidak terkunci, Karsa dilanjutkan begitu panel terbuka, jadi Anda tidak perlu mencari notifikasinya.
+- Ketuk notifikasi **Karsa dijeda**. Notifikasi ini berada di bagian senyap pada panel notifikasi dan juga berfungsi di layar kunci.
 - Tekan tombol volume turun tiga kali dengan cepat.
 - Tekan pintasan keyboard **Jeda atau lanjutkan Karsa**, jika sudah ditetapkan.
 - Kunci lalu bangunkan ponsel, atau matikan lalu nyalakan layar, bergantung pada setelan **Lanjutkan Karsa**.
@@ -51,7 +52,7 @@ Karsa akan mengucapkan "Karsa dilanjutkan".
 
 - **Saat layar kunci ditampilkan**: Karsa dilanjutkan saat layar menyala dan layar kunci ditampilkan. Ini adalah setelan default.
 - **Saat layar menyala**: Karsa dilanjutkan setiap kali layar menyala, meskipun tanpa layar kunci.
-- **Hanya dari notifikasi atau pintasan**: Karsa hanya dilanjutkan dari notifikasi, menekan tombol volume turun tiga kali, atau pintasan keyboard.
+- **Hanya dari panel notifikasi atau pintasan**: Karsa hanya dilanjutkan saat Anda membuka panel notifikasi, menekan tombol volume turun tiga kali, atau menggunakan pintasan keyboard.
 
 Dialog **Jeda Karsa?** menyebutkan cara melanjutkan yang diizinkan oleh setelan ini. **Lanjutkan Karsa** tidak ditampilkan di jam tangan dan TV.
 

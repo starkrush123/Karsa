@@ -25,8 +25,12 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.graphics.Rect
+import android.os.Handler
+import android.os.Looper
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityNodeInfo
+import android.view.accessibility.AccessibilityWindowInfo
 import androidx.annotation.RawRes
 import androidx.annotation.StringRes
 import androidx.core.app.NotificationCompat
@@ -35,11 +39,14 @@ import com.google.android.accessibility.talkback.Feedback
 import com.google.android.accessibility.talkback.Pipeline
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
+import com.google.android.accessibility.talkback.directtouch.DirectTouchPolicy
 import com.google.android.accessibility.talkback.focusmanagement.TraversalTreeCache
 import com.google.android.accessibility.talkback.keyboard.KeyCombo
 import com.google.android.accessibility.talkback.keyboard.KeyComboManager
 import com.google.android.accessibility.talkback.keyboard.KeyComboModel
 import com.google.android.accessibility.talkback.recognition.LiveRecognition
+import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils
+import com.google.android.accessibility.utils.AccessibilityWindowInfoUtils
 import com.google.android.accessibility.utils.Performance
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.utils.output.FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE
@@ -54,8 +61,12 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils
  * so the screen works as if no screen reader is on, and Backtalk drops accessibility events,
  * gestures and all its feedback. The service stays bound, so resuming is instant.
  *
- * Backtalk resumes from the ongoing notification, the pause keyboard shortcut, three quick presses
- * of volume down, or, depending on a setting, when the screen turns on or the lock screen shows.
+ * Karsa resumes from the ongoing notification, the pause keyboard shortcut, three quick presses of
+ * volume down, the notification panel, or, depending on a setting, when the screen turns on or the
+ * lock screen shows.
+ *
+ * Opening the notification panel resumes, unless the lock screen is showing, so that the paused
+ * notification does not have to be found first.
  *
  * The pause lives only in memory. If the service restarts while paused, Backtalk starts unpaused,
  * because a screen reader stuck paused after a crash would leave the user with no way back.
@@ -87,6 +98,8 @@ class PauseController(
   private val volumeDownPresses = TriplePressDetector()
   private var dialog: PauseDialog? = null
   private var receiverRegistered = false
+  private val handler = Handler(Looper.getMainLooper())
+  private val shadeCheck = Runnable { if (pausedNow && shadeIsOpen()) resume() }
 
   // A key-up goes where its key-down went, even when the pause changes in between. Keys held when
   // Backtalk paused get their key-ups sent to the key combo manager, which saw their key-downs.
@@ -158,6 +171,7 @@ class PauseController(
     if (!pausedNow) {
       return
     }
+    handler.removeCallbacks(shadeCheck)
     LogUtils.i(TAG, "Resuming Backtalk")
     pausedNow = false
     keyUpsForKeyCombos.clear()
@@ -173,9 +187,35 @@ class PauseController(
     host.onResumeAnnounced()
   }
 
+  /**
+   * Resumes when the user opens the notification panel, so its notifications are read without
+   * first finding the paused notification. Returns whether it resumed at once.
+   */
+  fun resumeForShade(): Boolean {
+    if (!pausedNow) {
+      return false
+    }
+    if (shadeIsOpen()) {
+      resume()
+      return true
+    }
+    // The panel's bounds can settle a moment after its window change.
+    handler.removeCallbacks(shadeCheck)
+    handler.postDelayed(shadeCheck, SHADE_SETTLE_MS)
+    return false
+  }
+
+  private fun shadeIsOpen(): Boolean =
+    isNotificationShadeOpen(
+      AccessibilityServiceCompatUtils.getWindows(service),
+      keyguardManager?.isKeyguardLocked == true,
+      service.resources.displayMetrics.heightPixels,
+    )
+
   /** Ends the pause without feedback when the service shuts down. */
   fun shutdown() {
     dialog?.dismissDialog()
+    handler.removeCallbacks(shadeCheck)
     pausedNow = false
     unregisterReceiver()
     notificationManager?.cancel(R.id.notification_backtalk_paused)
@@ -384,10 +424,37 @@ class PauseController(
     private const val TAG = "PauseController"
     private const val ACTION_RESUME = "com.google.android.accessibility.talkback.RESUME_BACKTALK"
     private const val NOTIFICATION_CHANNEL = "backtalk_paused"
+    private const val SHADE_SETTLE_MS = 150L
 
     @Volatile private var pausedNow = false
 
     /** Whether Backtalk is paused. Backtalk drops events, gestures and feedback while it is. */
     @JvmStatic fun isPaused(): Boolean = pausedNow
+  }
+}
+
+private const val SYSTEM_UI = "com.android.systemui"
+
+/**
+ * Whether System UI's notification panel is the active window. The lock screen uses the same
+ * System UI window, so it is left out and the resume setting stays in charge there.
+ */
+internal fun isNotificationShadeOpen(
+  windows: List<AccessibilityWindowInfo?>,
+  keyguardLocked: Boolean,
+  displayHeight: Int,
+): Boolean {
+  if (keyguardLocked) {
+    return false
+  }
+  val bounds = Rect()
+  return windows.any { window ->
+    if (window == null) {
+      return@any false
+    }
+    window.getBoundsInScreen(bounds)
+    DirectTouchPolicy.coversHalfScreen(window.isActive, bounds.height(), displayHeight) &&
+      AccessibilityWindowInfoUtils.getRootWithoutPrefetch(window)?.packageName?.toString() ==
+        SYSTEM_UI
   }
 }

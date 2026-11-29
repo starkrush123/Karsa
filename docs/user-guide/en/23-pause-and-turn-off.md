@@ -40,7 +40,8 @@ Pause Karsa isn't available on watches and TVs.
 
 To resume Karsa, do one of the following:
 
-- Tap the notification **Karsa is paused**. It is in the silent section of the notification shade.
+- Open the notification panel. When the phone is unlocked, Karsa resumes as soon as the panel opens, so you don't have to find the notification.
+- Tap the notification **Karsa is paused**. It is in the silent section of the notification shade, and it also works on the lock screen.
 - Press volume down three times quickly.
 - Press the **Pause or resume Karsa** keyboard shortcut, if one is assigned.
 - Lock and wake the phone, or turn the screen off and on, depending on the **Resume Karsa** setting.
@@ -51,7 +52,7 @@ Karsa says "Karsa resumed".
 
 - **When the lock screen shows**: Karsa resumes when the screen turns on and the lock screen shows. This is the default.
 - **When the screen turns on**: Karsa resumes each time the screen turns on, also without the lock screen.
-- **Only from the notification or a shortcut**: Karsa resumes only from the notification, three presses of volume down, or the keyboard shortcut.
+- **Only from the notification panel or a shortcut**: Karsa resumes only when you open the notification panel, press volume down three times, or use the keyboard shortcut.
 
 The **Pause Karsa?** dialog names the ways to resume that this setting allows. **Resume Karsa** isn't shown on watches and TVs.
 
