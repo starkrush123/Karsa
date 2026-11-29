@@ -407,7 +407,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
       if (keepAliveTrack == null || keepAliveTrack?.playState != AudioTrack.PLAYSTATE_PLAYING) {
         startKeepAlive(targetDevice)
       }
-      val currentComm = am.communicationDevice
+      val currentComm = runCatching { am.communicationDevice }.getOrNull()
       if (force ||
           currentComm == null ||
           currentComm.id != targetDevice.id ||
@@ -716,8 +716,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
       val success =
         try {
           am.setCommunicationDevice(device)
-        } catch (e: IllegalArgumentException) {
-          // Not a valid communication device (for example a plain A2DP sink).
+        } catch (e: RuntimeException) {
           Log.w(TAG, "setCommunicationDevice rejected ${device.productName} (type ${device.type})", e)
           false
         }
@@ -762,7 +761,11 @@ class AudioDeviceRouter @JvmOverloads constructor(
     isRoutingActive = false
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
       if (communicationDeviceSetByUs) {
-        am.clearCommunicationDevice()
+        try {
+          am.clearCommunicationDevice()
+        } catch (e: RuntimeException) {
+          Log.w(TAG, "clearCommunicationDevice() failed", e)
+        }
         communicationDeviceSetByUs = false
         Log.i(TAG, "clearCommunicationDevice() executed")
       }
@@ -780,7 +783,10 @@ class AudioDeviceRouter @JvmOverloads constructor(
   @VisibleForTesting
   fun findSpeakerDevice(am: AudioManager): AudioDeviceInfo? {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-      val speaker = am.availableCommunicationDevices.find { it.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER }
+      val speaker =
+        runCatching { am.availableCommunicationDevices }
+          .getOrDefault(emptyList())
+          .find { it.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER }
       if (speaker != null) return speaker
     }
     return am.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
@@ -830,7 +836,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
   @VisibleForTesting
   fun findExternalDevice(am: AudioManager): AudioDeviceInfo? {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-      val commDevices = am.availableCommunicationDevices
+      val commDevices = runCatching { am.availableCommunicationDevices }.getOrDefault(emptyList())
       val ext = commDevices.find { isExternalDevice(it) }
       if (ext != null) return ext
     }
@@ -841,7 +847,10 @@ class AudioDeviceRouter @JvmOverloads constructor(
   @VisibleForTesting
   fun findSpecificDevice(am: AudioManager, target: AudioTarget.SpecificDevice): AudioDeviceInfo? {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-      val commDevices = am.availableCommunicationDevices.filter { isExternalDevice(it) }
+      val commDevices =
+        runCatching { am.availableCommunicationDevices }
+          .getOrDefault(emptyList())
+          .filter { isExternalDevice(it) }
       val commMatch = commDevices.find { dev ->
         (target.type == 0 || dev.type == target.type) &&
           getDeviceDisplayName(dev, context).equals(target.name, ignoreCase = true)

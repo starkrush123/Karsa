@@ -28,6 +28,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity
 import com.google.android.accessibility.talkback.utils.NotificationUtils
+import com.google.android.accessibility.utils.AccessibilityEventUtils
 import com.google.android.accessibility.utils.PerformActionUtils
 import com.google.android.accessibility.utils.preference.BasePreferencesActivity
 import org.json.JSONObject
@@ -83,8 +84,8 @@ object ScriptActionRecorder {
         AccessibilityEvent.TYPE_VIEW_LONG_CLICKED -> AccessibilityNodeInfo.ACTION_LONG_CLICK
         else -> return
       }
-    val source = event.source ?: return
-    record(AccessibilityNodeInfoCompat.wrap(source), action, fromKarsa = false)
+    val source = AccessibilityEventUtils.sourceCompat(event) ?: return
+    record(source, action, fromKarsa = false)
   }
 
   private fun record(node: AccessibilityNodeInfoCompat, action: Int, fromKarsa: Boolean) {

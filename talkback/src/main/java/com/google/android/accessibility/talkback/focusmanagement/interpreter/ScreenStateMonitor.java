@@ -77,7 +77,7 @@ public class ScreenStateMonitor implements WindowEventHandler {
     public @Nullable CharSequence getActiveWindowTitle() {
       if (areMainWindowsStable()) {
         ScreenState stableScreenState = getStableScreenState();
-        if (stableScreenState != null) {
+        if (stableScreenState != null && stableScreenState.getActiveWindow() != null) {
           return stableScreenState.getWindowTitle(stableScreenState.getActiveWindow().getId());
         }
       }

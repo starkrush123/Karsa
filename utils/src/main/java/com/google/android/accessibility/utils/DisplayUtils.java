@@ -100,8 +100,9 @@ public final class DisplayUtils {
     if (displayId == Display.DEFAULT_DISPLAY) {
       return context;
     } else {
-      Display display = context.getSystemService(DisplayManager.class).getDisplay(displayId);
-      return display.isValid() ? context.createDisplayContext(display) : context;
+      DisplayManager displayManager = context.getSystemService(DisplayManager.class);
+      Display display = displayManager == null ? null : displayManager.getDisplay(displayId);
+      return (display != null && display.isValid()) ? context.createDisplayContext(display) : context;
     }
   }
 }

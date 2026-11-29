@@ -49,9 +49,10 @@ public final class FocusActorHelper {
    * @return {@code true} if the focused node should be muted.
    */
   public static boolean shouldMuteFeedbackForFocusedNode(
-      AccessibilityNodeInfoCompat nodeToFocus, ScreenState screenState) {
+      AccessibilityNodeInfoCompat nodeToFocus, @Nullable ScreenState screenState) {
     // We mute the feedback of focused node only when it wakes up on the Home Screen and not on CB.
     return FormFactorUtils.isAndroidWear()
+        && screenState != null
         && screenState.isInterpretFirstTimeWhenWakeUp()
         && isHomeScreenShowing(screenState.getActiveWindow());
   }
@@ -106,7 +107,8 @@ public final class FocusActorHelper {
       }
     }
 
-    final AccessibilityNodeInfo root = windowInfo.getRoot();
+    final AccessibilityNodeInfo root =
+        AccessibilityWindowInfoUtils.getRootWithoutPrefetch(windowInfo);
     if (root != null) {
       final CharSequence packageName = root.getPackageName();
       if (packageName != null) {

@@ -40,6 +40,8 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.accessibility.talkback.Feedback
 import com.google.android.accessibility.talkback.Feedback.PassThroughMode.Action.LOCK_PASS_THROUGH
 import com.google.android.accessibility.talkback.Pipeline
+import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils
+import com.google.android.accessibility.utils.AccessibilityWindowInfoUtils
 import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 
@@ -246,8 +248,10 @@ object ScreenElements {
     val service = windows?.service ?: return null
     if (!elementWindowIds.containsKey(index)) findWindows()
     val id = elementWindowIds[index] ?: return null
-    val window = service.windows.firstOrNull { it.id == id } ?: return null
-    return window.root?.let { AccessibilityNodeInfoCompat.wrap(it) }
+    val window =
+      AccessibilityServiceCompatUtils.getWindows(service).firstOrNull { it != null && it.id == id }
+        ?: return null
+    return AccessibilityWindowInfoUtils.getRootCompat(window)
   }
 
   /** Matches each element window to its element by its bounds. */
@@ -255,8 +259,10 @@ object ScreenElements {
     val current = windows ?: return
     val elements = current.elements
     val bounds = Rect()
-    for (window in current.service.windows) {
-      if (window.type != AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY) continue
+    for (window in AccessibilityServiceCompatUtils.getWindows(current.service)) {
+      if (window == null || window.type != AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY) {
+        continue
+      }
       if (window.title?.toString() != ScreenElementWindows.WINDOW_TITLE) continue
       window.getBoundsInScreen(bounds)
       val index = elements.indices.firstOrNull { i ->
@@ -282,7 +288,10 @@ object ScreenElements {
   /** Whether the window [windowId] is on screen over one of the elements. */
   private fun coversElements(windowId: Int): Boolean {
     val current = windows ?: return false
-    val window = current.service.windows.firstOrNull { it.id == windowId } ?: return false
+    val window =
+      AccessibilityServiceCompatUtils.getWindows(current.service).firstOrNull {
+        it != null && it.id == windowId
+      } ?: return false
     val bounds = Rect().also(window::getBoundsInScreen)
     return current.elements.any { Rect.intersects(bounds, it.bounds) }
   }
@@ -290,7 +299,10 @@ object ScreenElements {
   /** Whether the window with the elements is still the app window in front. */
   private fun hostInFront(): Boolean {
     val service = windows?.service ?: return true
-    val apps = service.windows.filter { it.type == AccessibilityWindowInfo.TYPE_APPLICATION }
+    val apps =
+      AccessibilityServiceCompatUtils.getWindows(service).filter {
+        it != null && it.type == AccessibilityWindowInfo.TYPE_APPLICATION
+      }
     val front = apps.firstOrNull { it.isActive } ?: apps.maxByOrNull { it.layer } ?: return true
     return front.id == hostWindowId
   }
@@ -531,9 +543,12 @@ object ScreenElements {
   /** The package of the app window in front, or null. */
   private fun frontAppPackage(): String? {
     val service = windows?.service ?: return null
-    val apps = service.windows.filter { it.type == AccessibilityWindowInfo.TYPE_APPLICATION }
+    val apps =
+      AccessibilityServiceCompatUtils.getWindows(service).filter {
+        it != null && it.type == AccessibilityWindowInfo.TYPE_APPLICATION
+      }
     val front = apps.firstOrNull { it.isActive } ?: apps.maxByOrNull { it.layer } ?: return null
-    return front.root?.packageName?.toString()
+    return AccessibilityWindowInfoUtils.getRootWithoutPrefetch(front)?.packageName?.toString()
   }
 
   private fun scheduleChange(pkg: String?, change: Change) {
@@ -605,7 +620,7 @@ class ScreenElementWindows(
     for ((view, _) in shown) {
       try {
         windowManager.removeViewImmediate(view)
-      } catch (e: IllegalArgumentException) {
+      } catch (e: RuntimeException) {
         LogUtils.w(TAG, "Element window was not attached: %s", e)
       }
     }

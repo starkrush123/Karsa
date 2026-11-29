@@ -25,6 +25,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import com.google.android.accessibility.talkback.focusmanagement.FocusProcessorForLogicalNavigation.ScrollAheadPlan;
+import com.google.android.accessibility.utils.AccessibilityEventUtils;
 import com.google.android.libraries.accessibility.utils.log.LogUtils;
 
 /**
@@ -133,13 +134,12 @@ public final class ScrollAhead {
           scrollAhead.onFocused(null);
           break;
         }
-        android.view.accessibility.AccessibilityNodeInfo raw = event.getSource();
-        scrollAhead.onFocused(raw == null ? null : AccessibilityNodeInfoCompat.wrap(raw));
+        scrollAhead.onFocused(AccessibilityEventUtils.sourceCompat(event));
       }
       case AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUS_CLEARED -> {
-        android.view.accessibility.AccessibilityNodeInfo cleared = event.getSource();
-        scrollAhead.onFocusCleared(
-            cleared == null ? null : AccessibilityNodeInfoCompat.wrap(cleared));
+        if (scrollAhead.focused != null && scrollAhead.pages > 0) {
+          scrollAhead.onFocusCleared(AccessibilityEventUtils.sourceCompat(event));
+        }
         scrollAhead.cancel(AccessibilityEvent.eventTypeToString(event.getEventType()));
       }
       case AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED,

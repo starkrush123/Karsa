@@ -33,6 +33,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -149,6 +150,9 @@ public class WindowUtils {
 
     Context displayContext = DisplayUtils.getDisplayContextByWindow(context, window);
     WindowManager windowManager = displayContext.getSystemService(WindowManager.class);
+    if (windowManager == null) {
+      return isNavigationBar(context, window) || isStatusBar(context, window);
+    }
 
     WindowMetrics windowMetrics = windowManager.getCurrentWindowMetrics();
     Rect windowBoundsExcludedSystemBars = new Rect(windowMetrics.getBounds());
@@ -207,8 +211,15 @@ public class WindowUtils {
   /** Gets the list of all displays. */
   @NonNull
   public static List<Display> getAllDisplays(Context context) {
-    List<Display> displays =
-        Arrays.asList(context.getSystemService(DisplayManager.class).getDisplays());
+    DisplayManager displayManager = context.getSystemService(DisplayManager.class);
+    if (displayManager == null) {
+      return Collections.emptyList();
+    }
+    Display[] rawDisplays = displayManager.getDisplays();
+    if (rawDisplays == null) {
+      return Collections.emptyList();
+    }
+    List<Display> displays = new ArrayList<>(Arrays.asList(rawDisplays));
     displays.removeAll(Collections.singletonList(null));
     return displays;
   }
@@ -220,7 +231,7 @@ public class WindowUtils {
       return false;
     }
 
-    AccessibilityNodeInfo root = window.getRoot();
+    AccessibilityNodeInfo root = AccessibilityWindowInfoUtils.getRoot(window);
     if (root == null) {
       return false;
     }

@@ -443,6 +443,21 @@ public class WindowEventInterpreterTest {
   }
 
   @Test
+  public void windowWithoutRootBacksOffDuringLongSplashScreen() {
+    openSettings();
+
+    setWindows(statusBar(), navigationBar(), app(NOTES, null).active().build());
+    interpret(windowsChanged(NOTES, WINDOWS_CHANGE_ADDED));
+    interpret(windowsChanged(SETTINGS, WINDOWS_CHANGE_REMOVED));
+    waitMs(600);
+
+    // Without backoff, the 10 ms checks would query getRoot() more than 55 times.
+    assertTrue(
+        "Expected backoff to limit root requests, got " + RootsShadow.rootRequests,
+        RootsShadow.rootRequests <= 4);
+  }
+
+  @Test
   public void rootPackageIsKeptForOthersToo() {
     AccessibilityWindowInfo notes = app(NOTES, null).rootPackage(NOTES_PACKAGE).active().build();
     setWindows(statusBar(), navigationBar(), notes);

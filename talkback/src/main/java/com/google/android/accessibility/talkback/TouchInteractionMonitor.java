@@ -746,6 +746,7 @@ public class TouchInteractionMonitor
     clearCornerTaps();
     mainHandler.removeCallbacks(edgeSwipeStallCheck);
     edgeSpeechStage++;
+    edgeSpeechExecutor.shutdownNow();
     context.unregisterComponentCallbacks(this);
     if (typingFocusTimeout || touchFocusTimeout) {
       sharedPreferences.unregisterOnSharedPreferenceChangeListener(sharedPreferenceChangeListener);
@@ -2575,6 +2576,9 @@ public class TouchInteractionMonitor
     String action = mapping.getActionKeyFromGestureId(edgeGestureId(edge, stage));
     if (TextUtils.isEmpty(action)
         || TextUtils.equals(action, context.getString(R.string.shortcut_value_unassigned))) {
+      return;
+    }
+    if (edgeSpeechExecutor.isShutdown()) {
       return;
     }
     edgeSpeechExecutor.execute(

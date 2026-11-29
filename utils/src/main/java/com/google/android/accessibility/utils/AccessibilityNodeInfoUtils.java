@@ -926,7 +926,7 @@ public class AccessibilityNodeInfoUtils {
       return WINDOW_TYPE_NONE;
     }
 
-    if (isPictureInPicture(nodeCompat)) {
+    if (AccessibilityWindowInfoUtils.isPictureInPicture(windowInfoCompat.unwrap())) {
       return WINDOW_TYPE_PICTURE_IN_PICTURE;
     }
 
@@ -945,8 +945,8 @@ public class AccessibilityNodeInfoUtils {
 
     try {
       return node.getWindow();
-    } catch (SecurityException e) {
-      LogUtils.e(TAG, "SecurityException in AccessibilityWindowInfoCompat.getWindow()");
+    } catch (SecurityException | IllegalStateException e) {
+      LogUtils.e(TAG, "Exception in AccessibilityWindowInfoCompat.getWindow(): %s", e);
       return null;
     }
   }
@@ -958,8 +958,8 @@ public class AccessibilityNodeInfoUtils {
 
     try {
       return node.getWindow();
-    } catch (SecurityException e) {
-      LogUtils.e(TAG, "SecurityException in AccessibilityWindowInfo.getWindow()");
+    } catch (SecurityException | IllegalStateException e) {
+      LogUtils.e(TAG, "Exception in AccessibilityWindowInfo.getWindow(): %s", e);
       return null;
     }
   }
@@ -2691,11 +2691,12 @@ public class AccessibilityNodeInfoUtils {
     // available.
     String key = AccessibilityNodeInfo.EXTRA_DATA_TEXT_CHARACTER_LOCATION_KEY;
     boolean isBoundsInWindow = false;
+    List<String> extraData = info.getAvailableExtraData();
     if (useWindowBound
         && BuildVersionUtils.isAtLeastBaklava()
-        && info.getAvailableExtraData()
-            .contains(
-                AccessibilityNodeInfoCompat.EXTRA_DATA_TEXT_CHARACTER_LOCATION_IN_WINDOW_KEY)) {
+        && extraData != null
+        && extraData.contains(
+            AccessibilityNodeInfoCompat.EXTRA_DATA_TEXT_CHARACTER_LOCATION_IN_WINDOW_KEY)) {
       key = AccessibilityNodeInfoCompat.EXTRA_DATA_TEXT_CHARACTER_LOCATION_IN_WINDOW_KEY;
       isBoundsInWindow = true;
     }
@@ -2717,7 +2718,10 @@ public class AccessibilityNodeInfoUtils {
 
     Rect windowBounds = new Rect();
     if (isBoundsInWindow) {
-      AccessibilityWindowInfo windowInfo = info.getWindow();
+      AccessibilityWindowInfo windowInfo = getWindow(info);
+      if (windowInfo == null) {
+        return null;
+      }
       windowInfo.getBoundsInScreen(windowBounds);
     }
     List<Rect> result = new ArrayList<>(data.length);
@@ -3297,7 +3301,7 @@ public class AccessibilityNodeInfoUtils {
     if (windowId != WINDOW_ID_NONE && windowId != windowInfoCompat.getId()) {
       return false;
     }
-    return hasDescendant(windowInfoCompat.getRoot(), checkingNode);
+    return hasDescendant(AccessibilityWindowInfoUtils.getRoot(windowInfoCompat), checkingNode);
   }
 
   /** Checks whether the given node is still in the window. */
@@ -3310,7 +3314,7 @@ public class AccessibilityNodeInfoUtils {
     if (windowId != WINDOW_ID_NONE && windowId != windowInfo.getId()) {
       return false;
     }
-    return hasDescendant(toCompat(windowInfo.getRoot()), checkingNode);
+    return hasDescendant(AccessibilityWindowInfoUtils.getRootCompat(windowInfo), checkingNode);
   }
 
   /**
@@ -3743,7 +3747,7 @@ public class AccessibilityNodeInfoUtils {
     if (node == null || !FeatureSupport.supportAccessibilityAppLocale()) {
       return null;
     }
-    AccessibilityWindowInfoCompat windowInfoCompat = node.getWindow();
+    AccessibilityWindowInfoCompat windowInfoCompat = getWindow(node);
     if (windowInfoCompat == null) {
       return null;
     }

@@ -77,7 +77,7 @@ public class AccessibilityEventUtils {
     }
     try {
       return event.getSource();
-    } catch (IllegalStateException e) {
+    } catch (IllegalStateException | SecurityException e) {
       return null;
     }
   }
@@ -87,13 +87,11 @@ public class AccessibilityEventUtils {
     if (event == null) {
       return WINDOW_ID_NONE;
     }
-    // Try to get window id from event.
     int windowId = event.getWindowId();
     if (windowId != WINDOW_ID_NONE) {
       return windowId;
     }
-    // Try to get window id from event source.
-    AccessibilityNodeInfo source = event.getSource();
+    AccessibilityNodeInfo source = getSource(event);
     return (source == null) ? WINDOW_ID_NONE : source.getWindowId();
   }
 
@@ -102,7 +100,7 @@ public class AccessibilityEventUtils {
     if (!FeatureSupport.supportMultiDisplay()) {
       return Display.DEFAULT_DISPLAY;
     }
-    AccessibilityNodeInfo source = event.getSource();
+    AccessibilityNodeInfo source = getSource(event);
     AccessibilityWindowInfo window = AccessibilityNodeInfoUtils.getWindow(source);
     return (window == null)
         ? Display.DEFAULT_DISPLAY
@@ -188,8 +186,7 @@ public class AccessibilityEventUtils {
     if (event == null) {
       return WINDOW_TYPE_NONE;
     }
-    // The event should have its view source or the event source window must be unavailable.
-    AccessibilityNodeInfoCompat nodeInfo = AccessibilityNodeInfoUtils.toCompat(event.getSource());
+    AccessibilityNodeInfoCompat nodeInfo = AccessibilityNodeInfoUtils.toCompat(getSource(event));
     return AccessibilityNodeInfoUtils.getWindowType(nodeInfo);
   }
 
@@ -336,11 +333,7 @@ public class AccessibilityEventUtils {
   }
 
   public static boolean hasSourceNode(AccessibilityEvent event) {
-    if (event == null) {
-      return false;
-    }
-    AccessibilityNodeInfo source = event.getSource();
-    return source != null;
+    return getSource(event) != null;
   }
 
   /**
@@ -508,7 +501,15 @@ public class AccessibilityEventUtils {
         StringBuilderUtils.optionalInt("MaxScrollY", event.getMaxScrollY(), -1),
         StringBuilderUtils.optionalInt("AddedCount", event.getAddedCount(), -1),
         StringBuilderUtils.optionalInt("RemovedCount", event.getRemovedCount(), -1),
-        StringBuilderUtils.optionalSubObj("ParcelableData", event.getParcelableData()));
+        StringBuilderUtils.optionalSubObj("ParcelableData", safeParcelableData(event)));
+  }
+
+  private static @Nullable Object safeParcelableData(AccessibilityEvent event) {
+    try {
+      return event.getParcelableData();
+    } catch (RuntimeException e) {
+      return "(unreadable)";
+    }
   }
 
   public static String contentChangeTypesToString(int flags) {

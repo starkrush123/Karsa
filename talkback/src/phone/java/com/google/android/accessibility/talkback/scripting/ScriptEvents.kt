@@ -241,13 +241,15 @@ fun AccessibilityEvent.scriptText(): String? =
   text.filterNotNull().joinToString(" ").ifEmpty { null }
 
 fun AccessibilityEvent.notificationJson(): JSONObject {
-  val notification = parcelableData as? Notification
+  val notification = runCatching { parcelableData as? Notification }.getOrNull()
   val extras = notification?.extras
+  val title = runCatching { extras?.getCharSequence(Notification.EXTRA_TITLE)?.toString() }.getOrNull()
+  val text = runCatching { extras?.getCharSequence(Notification.EXTRA_TEXT)?.toString() }.getOrNull()
   return jsonObject(
     "package" to packageName?.toString(),
     "toast" to (notification == null),
-    "title" to extras?.getCharSequence(Notification.EXTRA_TITLE)?.toString(),
-    "text" to (extras?.getCharSequence(Notification.EXTRA_TEXT)?.toString() ?: scriptText()),
+    "title" to title,
+    "text" to (text ?: scriptText()),
     "category" to notification?.category,
   )
 }

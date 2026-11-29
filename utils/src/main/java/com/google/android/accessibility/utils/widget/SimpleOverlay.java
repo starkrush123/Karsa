@@ -25,7 +25,6 @@ import android.view.View.OnKeyListener;
 import android.view.View.OnTouchListener;
 import android.view.ViewGroup;
 import android.view.WindowManager;
-import android.view.WindowManager.BadTokenException;
 import android.view.WindowManager.LayoutParams;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
@@ -203,17 +202,18 @@ public class SimpleOverlay {
       return;
     }
 
-    // The parent is ViewRootImpl which is available after adding view to the window.
-    // If we have ViewRootImpl and isVisible is false, it means we adding the view failed.
-    // And we try to remove the view from WindowManagerGlobal.
     if (rootView.getParent() != null) {
-      windowManager.removeViewImmediate(rootView);
+      try {
+        windowManager.removeViewImmediate(rootView);
+      } catch (RuntimeException e) {
+        LogUtils.w(LOG_TAG, "Cannot remove stale overlay view in %s: %s", getClass().getName(), e);
+      }
     }
 
     try {
       windowManager.addView(rootView, params);
-    } catch (BadTokenException e) {
-      LogUtils.e(LOG_TAG, e, "BadTokenException is detected in %s.", getClass().getName());
+    } catch (RuntimeException e) {
+      LogUtils.e(LOG_TAG, e, "Cannot show overlay in %s.", getClass().getName());
       return;
     }
     isVisible = true;
@@ -234,7 +234,11 @@ public class SimpleOverlay {
       return;
     }
 
-    windowManager.removeViewImmediate(rootView);
+    try {
+      windowManager.removeViewImmediate(rootView);
+    } catch (RuntimeException e) {
+      LogUtils.w(LOG_TAG, "Cannot hide overlay in %s: %s", getClass().getName(), e);
+    }
     isVisible = false;
 
     if (listener != null) {

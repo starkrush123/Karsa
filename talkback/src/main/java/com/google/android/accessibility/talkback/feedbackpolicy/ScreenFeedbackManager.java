@@ -38,6 +38,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
+import androidx.core.view.accessibility.AccessibilityWindowInfoCompat;
 import com.google.android.accessibility.talkback.Pipeline;
 import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.compositor.Compositor;
@@ -614,7 +615,7 @@ public class ScreenFeedbackManager
           // and set the LocaleSpan back to the whole string, so TTS can speak the whole string
           // without chunking by the specified language.
           CharSequence title = interpretation.getInputMethod().getTitleForFeedback();
-          SpannableString titleSpannable = new SpannableString(title);
+          SpannableString titleSpannable = new SpannableString(title == null ? "" : title);
           LocaleSpan[] localeSpans =
               titleSpannable.getSpans(0, titleSpannable.length(), LocaleSpan.class);
           if (localeSpans.length > 0) {
@@ -739,7 +740,7 @@ public class ScreenFeedbackManager
 
     private @Nullable FeedbackPart getFeedbackPartUnreadNotificationOnWakeUpIfNecessary() {
       for (AccessibilityWindowInfo window : AccessibilityServiceCompatUtils.getWindows(service)) {
-        AccessibilityNodeInfoCompat root = AccessibilityNodeInfoUtils.toCompat(window.getRoot());
+        AccessibilityNodeInfoCompat root = AccessibilityWindowInfoUtils.getRootCompat(window);
         AccessibilityNodeInfoCompat unreadNode =
             AccessibilityNodeInfoUtils.getSelfOrMatchingDescendant(
                 root,
@@ -793,12 +794,15 @@ public class ScreenFeedbackManager
           return feedback;
         }
         final String gesture;
+        @Nullable AccessibilityWindowInfoCompat focusWindow =
+            AccessibilityNodeInfoUtils.getWindow(focus);
         if ((Role.getRole(focus) == Role.ROLE_EDIT_TEXT
             && AccessibilityWindowInfoUtils.getAnchoredWindow(focus) != null)) {
           gesture =
               gestureShortcutMapping.getGestureFromActionKey(
                   context.getString(R.string.shortcut_value_next));
-        } else if (focus.getWindow().getType() == AccessibilityWindowInfo.TYPE_INPUT_METHOD) {
+        } else if (focusWindow != null
+            && focusWindow.getType() == AccessibilityWindowInfo.TYPE_INPUT_METHOD) {
           gesture =
               gestureShortcutMapping.getGestureFromActionKey(
                   context.getString(R.string.shortcut_value_previous_window));

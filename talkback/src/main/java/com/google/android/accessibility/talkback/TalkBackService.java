@@ -844,10 +844,10 @@ public class TalkBackService extends AccessibilityServiceCompat
   private boolean gestureDetectionFeatureFlag = true;
 
   /** Whether the current root node is dirty or not. */
-  private boolean isRootNodeDirty = true;
+  private volatile boolean isRootNodeDirty = true;
 
   /** Keep Track of current root node. */
-  private AccessibilityNodeInfo rootNode;
+  private volatile AccessibilityNodeInfo rootNode;
 
   private AccessibilityEventProcessor accessibilityEventProcessor;
 
@@ -1413,6 +1413,18 @@ public class TalkBackService extends AccessibilityServiceCompat
 
   @Override
   public void onAccessibilityEvent(AccessibilityEvent event) {
+    if (event == null) {
+      return;
+    }
+    // One malformed or restricted event must never stop the screen reader.
+    try {
+      onAccessibilityEventInternal(event);
+    } catch (RuntimeException e) {
+      LogUtils.e(TAG, "Error handling accessibility event: %s", e);
+    }
+  }
+
+  private void onAccessibilityEventInternal(AccessibilityEvent event) {
     updatePasswordFocus(event);
     // Paused Backtalk drops events, except the end of a touch that started before the pause, so
     // that nothing still thinks a finger is down after resuming. Its feedback is dropped too.
@@ -1435,21 +1447,26 @@ public class TalkBackService extends AccessibilityServiceCompat
     if (ShizukuClipboard.isReadToast(event)) {
       return;
     }
+    int eventType = event.getEventType();
+    int windowStateChangeType = AccessibilityWindowInfoUtils.WINDOW_TYPE_NONE;
+    boolean hasWindowStateChangeType = false;
     // Karsa's overview takes the place of the system's, which isn't announced.
-    if (SystemOverviewRedirect.onAccessibilityEvent(
-        this,
-        event,
-        event.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
-            && isAppWindowEvent(event))) {
+    boolean isAppWindow = false;
+    if (eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
+      windowStateChangeType = AccessibilityEventUtils.getWindowType(event);
+      hasWindowStateChangeType = true;
+      isAppWindow = isAppWindowType(windowStateChangeType, event.getPackageName());
+    }
+    if (SystemOverviewRedirect.onAccessibilityEvent(this, event, isAppWindow)) {
       return;
     }
-    if (event.getEventType() == AccessibilityEvent.TYPE_VIEW_SCROLLED) {
+    if (eventType == AccessibilityEvent.TYPE_VIEW_SCROLLED) {
       FocusProcessorForLogicalNavigation.onScrollEventReceived(event);
     }
     HiddenFieldEcho.onAccessibilityEvent(event);
     GboardPopupNotes.onEventReceived(event);
     ScrollAhead.onAccessibilityEvent(event);
-    if (event.getEventType() == AccessibilityEvent.TYPE_TOUCH_INTERACTION_START) {
+    if (eventType == AccessibilityEvent.TYPE_TOUCH_INTERACTION_START) {
       ScrollEventInterpreter.onTouchInteractionStart();
     }
     MacroRecorder.onAccessibilityEvent(this, event);
@@ -1462,7 +1479,6 @@ public class TalkBackService extends AccessibilityServiceCompat
     }
     Performance perf = Performance.getInstance();
     EventId eventId = perf.onEventReceived(event);
-    int eventType = event.getEventType();
     if (eventType == AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED
         && SettingsProfiles.watchesFocus()) {
       SettingsProfiles.onFocused(AccessibilityEventUtils.sourceCompat(event));
@@ -1472,12 +1488,19 @@ public class TalkBackService extends AccessibilityServiceCompat
           || event.getAction() == AccessibilityNodeInfo.ACTION_PREVIOUS_HTML_ELEMENT;
       // Other focus events retain Android's default prefetch. For browser navigation, finish
       // only its ancestor reads before the later collection and hint listeners need them.
-      AccessibilityNodeInfo source = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && htmlNavigation
-          ? event.getSource(AccessibilityNodeInfo.FLAG_PREFETCH_ANCESTORS
-              | AccessibilityNodeInfo.FLAG_PREFETCH_UNINTERRUPTIBLE)
-          : event.getSource();
+      AccessibilityNodeInfo source = null;
+      try {
+        source = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && htmlNavigation
+            ? event.getSource(AccessibilityNodeInfo.FLAG_PREFETCH_ANCESTORS
+                | AccessibilityNodeInfo.FLAG_PREFETCH_UNINTERRUPTIBLE)
+            : AccessibilityEventUtils.getSource(event);
+      } catch (IllegalStateException | SecurityException e) {
+        LogUtils.w(TAG, "Cannot read focused event source: %s", e);
+      }
       FocusActionRecord record = pipeline.getActorState().getFocusHistory().getLastFocusActionRecord();
-      if (source != null && record != null
+      if (source != null
+          && record != null
+          && record.getFocusedNode() != null
           && source.getWindowId() == record.getFocusedNode().getWindowId()
           && WebInterfaceUtils.supportsWebActions(AccessibilityNodeInfoCompat.wrap(source))) {
         // Resolve queued alerts alongside focus metadata, before the later speech listener
@@ -1497,7 +1520,10 @@ public class TalkBackService extends AccessibilityServiceCompat
       // The app in front decides which app's gestures, keys and dictionary entries apply. The
       // keyboard, the volume panel and the notification shade send this event too, and closing
       // them sends none for the app under them.
-      int windowType = AccessibilityEventUtils.getWindowType(event);
+      int windowType =
+          hasWindowStateChangeType
+              ? windowStateChangeType
+              : AccessibilityEventUtils.getWindowType(event);
       if (isAppWindowType(windowType, lastWindowPackage) && showsWindow(event)) {
         SpeechDictionary.onWindowShown(lastWindowPackage);
         AppGestures.onWindowShown(lastWindowPackage);
@@ -1581,14 +1607,16 @@ public class TalkBackService extends AccessibilityServiceCompat
       if (globalVariables != null) {
         globalVariables.setTapToType(false);
       }
-      pipeline
-          .getFeedbackReturner()
-          .returnFeedback(EVENT_ID_UNTRACKED, Feedback.focus(RENEW_ENSURE_FOCUS));
-      pipeline
-          .getFeedbackReturner()
-          .returnFeedback(
-              Performance.EVENT_ID_UNTRACKED,
-              Feedback.speech(INVALIDATE_FREQUENT_CONTENT_CHANGE_CACHE));
+      if (pipeline != null) {
+        pipeline
+            .getFeedbackReturner()
+            .returnFeedback(EVENT_ID_UNTRACKED, Feedback.focus(RENEW_ENSURE_FOCUS));
+        pipeline
+            .getFeedbackReturner()
+            .returnFeedback(
+                Performance.EVENT_ID_UNTRACKED,
+                Feedback.speech(INVALIDATE_FREQUENT_CONTENT_CHANGE_CACHE));
+      }
     } else if (eventType == AccessibilityEvent.TYPE_TOUCH_INTERACTION_END) {
       isTouchInteracting = false;
       NotificationReader.onTouchEnded();
@@ -1596,15 +1624,15 @@ public class TalkBackService extends AccessibilityServiceCompat
         && FeatureSupport.supportGestureDetection()
         && shouldUseTalkbackGestureDetection()
         && displayIdToTouchInteractionMonitors.get(event.getDisplayId()) != null) {
-      // Android sends this only while it detects gestures itself. Whether a service detects
-      // gestures is one value per display, and another screen reader that turns off after Karsa
-      // set up its own detection, as in a quick switch, clears it: edge gestures, rotation, swipe
-      // and hold and taps on the focus then stop working. The current touch stays with Android.
-      LogUtils.w(
-          TAG,
-          "Android detects gestures on display %d; setting up gesture detection again",
-          event.getDisplayId());
-      refreshGestureDetection();
+      long now = SystemClock.uptimeMillis();
+      if (now - lastGestureDetectionRefreshMs >= GESTURE_DETECTION_REFRESH_COOLDOWN_MS) {
+        lastGestureDetectionRefreshMs = now;
+        LogUtils.w(
+            TAG,
+            "Android detects gestures on display %d; setting up gesture detection again",
+            event.getDisplayId());
+        refreshGestureDetection();
+      }
     } else if (eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
         && (event.getContentChangeTypes() & AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_APPEARED)
             != 0
@@ -1628,7 +1656,9 @@ public class TalkBackService extends AccessibilityServiceCompat
       }
     }
 
-    accessibilityEventProcessor.onAccessibilityEvent(event, eventId);
+    if (accessibilityEventProcessor != null) {
+      accessibilityEventProcessor.onAccessibilityEvent(event, eventId);
+    }
     perf.onHandlerDone(eventId);
 
     if (brailleDisplay != null) {
@@ -1650,11 +1680,27 @@ public class TalkBackService extends AccessibilityServiceCompat
 
   @Override
   public @Nullable AccessibilityNodeInfo getRootInActiveWindow() {
-    if (isRootNodeDirty || rootNode == null) {
-      rootNode = super.getRootInActiveWindow();
+    AccessibilityNodeInfo current = rootNode;
+    if (isRootNodeDirty || current == null) {
+      try {
+        current = super.getRootInActiveWindow();
+      } catch (SecurityException | IllegalStateException e) {
+        LogUtils.e(TAG, "Cannot read root in active window: %s", e);
+        current = null;
+      }
+      rootNode = current;
       isRootNodeDirty = false;
     }
-    return rootNode == null ? null : AccessibilityNodeInfo.obtain(rootNode);
+    if (current == null) {
+      return null;
+    }
+    try {
+      return AccessibilityNodeInfo.obtain(current);
+    } catch (IllegalStateException e) {
+      rootNode = null;
+      isRootNodeDirty = true;
+      return null;
+    }
   }
 
   public void setRootDirty(boolean rootIsDirty) {
@@ -5506,7 +5552,8 @@ public class TalkBackService extends AccessibilityServiceCompat
   }
 
   private void enforceDiagnosisModeLogging() {
-    if ((LogUtils.getLogLevel() != Log.VERBOSE)
+    if (prefs != null
+        && (LogUtils.getLogLevel() != Log.VERBOSE)
         && PreferencesActivityUtils.isDiagnosisModeOn(prefs, getResources())) {
       LogUtils.setLogLevel(Log.VERBOSE);
       MainThreadStallLogger.setEnabled(true);
@@ -6294,12 +6341,14 @@ public class TalkBackService extends AccessibilityServiceCompat
     touchInteractionMonitor.setTwoFingerPassthroughEnabled(
         !GestureLayout.handlesTwoFingerSwipes(prefs));
     touchInteractionMonitor.setServiceHandlesDoubleTap(true);
-    // The controller calls the monitor on the main thread as each event comes in, in order with
-    // the timeouts that gesture detection counts there. The executor runs it there at once. It
-    // must not be null: Android's unregisterCallback reports a callback with a null executor as
-    // not registered and then leaves the touch screen's gesture detection flag set, so the next
-    // screen reader gets no touches.
-    touchInteractionController.registerCallback(Runnable::run, touchInteractionMonitor);
+    // Non-null executor is required so unregisterCallback clears the system gesture-detection flag.
+    try {
+      touchInteractionController.registerCallback(Runnable::run, touchInteractionMonitor);
+    } catch (IllegalStateException | SecurityException e) {
+      touchInteractionMonitor.stop();
+      LogUtils.e(TAG, "Cannot register gesture detection on display %d: %s", displayId, e);
+      return false;
+    }
     displayIdToTouchInteractionMonitors.put(displayId, touchInteractionMonitor);
     userInterface.registerListener(touchInteractionMonitor);
     LogUtils.i(TAG, "Enabling service gesture detection on display %d", displayId);
@@ -6319,7 +6368,11 @@ public class TalkBackService extends AccessibilityServiceCompat
     @Nullable TouchInteractionController touchInteractionController =
         getTouchInteractionController(displayId);
     if (touchInteractionController != null) {
-      touchInteractionController.unregisterCallback(touchInteractionMonitor);
+      try {
+        touchInteractionController.unregisterCallback(touchInteractionMonitor);
+      } catch (IllegalStateException | SecurityException e) {
+        LogUtils.w(TAG, "Cannot unregister gesture detection on display %d: %s", displayId, e);
+      }
     }
     displayIdToTouchInteractionMonitors.remove(displayId);
     LogUtils.i(TAG, "Disabling service gesture detection on display %d", displayId);
@@ -6389,6 +6442,9 @@ public class TalkBackService extends AccessibilityServiceCompat
       SyntheticTouches.setDetectionRegistered(true);
     }
   }
+
+  private static final long GESTURE_DETECTION_REFRESH_COOLDOWN_MS = 1_000L;
+  private long lastGestureDetectionRefreshMs = -GESTURE_DETECTION_REFRESH_COOLDOWN_MS;
 
   /**
    * Sets up gesture detection again, after Android set up touch handling again and dropped it, as
@@ -6691,15 +6747,6 @@ public class TalkBackService extends AccessibilityServiceCompat
     dumpLogger.log("");
   }
 
-  /**
-   * Whether [event] comes from an app's window, or from Karsa's own overlays, rather than from
-   * the keyboard or a system window. When its window can't be told, only the system UI's events
-   * count as not an app's.
-   */
-  private static boolean isAppWindowEvent(AccessibilityEvent event) {
-    return isAppWindowType(AccessibilityEventUtils.getWindowType(event), event.getPackageName());
-  }
-
   /** Whether a window of [windowType] from [packageName] counts as an app's window. */
   private static boolean isAppWindowType(int windowType, @Nullable CharSequence packageName) {
     switch (windowType) {
@@ -6750,6 +6797,10 @@ public class TalkBackService extends AccessibilityServiceCompat
   // When appWindowId was noted, so an unlisted closed window stops blocking returning windows.
   private long appWindowSetAtMs;
   private static final long APP_WINDOW_LIST_WAIT_MS = 250L;
+  // Back off when a front window has no root yet, such as a splash screen, to avoid IPC storms.
+  private int failedFrontRootWindowId = -1;
+  private long failedFrontRootUntilMs;
+  private static final long FRONT_ROOT_RETRY_COOLDOWN_MS = 500L;
   // Whether the window frontAppPackage last found in front is one of Karsa's own overlays.
   private boolean frontAppIsOverlay;
 
@@ -6760,10 +6811,11 @@ public class TalkBackService extends AccessibilityServiceCompat
    */
   private boolean isSystemUiActive() {
     for (AccessibilityWindowInfo window : AccessibilityServiceCompatUtils.getWindows(this)) {
-      if (!window.isActive()) {
+      if (window == null || !window.isActive()) {
         continue;
       }
-      @Nullable AccessibilityNodeInfo root = window.getRoot();
+      @Nullable AccessibilityNodeInfo root =
+          AccessibilityWindowInfoUtils.getRootWithoutPrefetch(window);
       return root != null
           && AppGestures.SYSTEM_UI.contentEquals(String.valueOf(root.getPackageName()));
     }
@@ -6808,12 +6860,15 @@ public class TalkBackService extends AccessibilityServiceCompat
     List<AccessibilityWindowInfo> windows = AccessibilityServiceCompatUtils.getWindows(this);
     boolean appWindowShown = false;
     for (AccessibilityWindowInfo window : windows) {
-      if (window.getId() == appWindowId) {
+      if (window != null && window.getId() == appWindowId) {
         appWindowShown = true;
         break;
       }
     }
     for (AccessibilityWindowInfo window : windows) {
+      if (window == null) {
+        continue;
+      }
       int type = window.getType();
       if (type != AccessibilityWindowInfo.TYPE_APPLICATION
           && type != AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY) {
@@ -6828,7 +6883,7 @@ public class TalkBackService extends AccessibilityServiceCompat
         if (ScreenElements.isElementWindow(window.getId())) {
           continue;
         }
-        overlayRoot = window.getRoot();
+        overlayRoot = AccessibilityWindowInfoUtils.getRootWithoutPrefetch(window);
         if (overlayRoot == null
             || !TextUtils.equals(overlayRoot.getPackageName(), getPackageName())) {
           continue;
@@ -6849,20 +6904,30 @@ public class TalkBackService extends AccessibilityServiceCompat
     }
     // A window state change from another window, such as the Karsa menu's, decides until that
     // window is gone. Closing it sends no window state change for the app under it.
+    long now = SystemClock.uptimeMillis();
     boolean waitingForAppWindow =
-        !appWindowSeen && SystemClock.uptimeMillis() - appWindowSetAtMs < APP_WINDOW_LIST_WAIT_MS;
+        !appWindowSeen && now - appWindowSetAtMs < APP_WINDOW_LIST_WAIT_MS;
     if (frontId == appWindowId
         || (frontId == lastFrontWindowId
             && appWindowId != -1
             && (appWindowShown || waitingForAppWindow))) {
       return null;
     }
-    @Nullable AccessibilityNodeInfo root = frontRoot != null ? frontRoot : front.getRoot();
+    if (frontRoot == null
+        && frontId == failedFrontRootWindowId
+        && now < failedFrontRootUntilMs) {
+      return null;
+    }
+    @Nullable AccessibilityNodeInfo root =
+        frontRoot != null ? frontRoot : AccessibilityWindowInfoUtils.getRootWithoutPrefetch(front);
     @Nullable CharSequence packageName = root == null ? null : root.getPackageName();
     // A window just added can have no content yet; the next windows change asks again.
     if (packageName == null) {
+      failedFrontRootWindowId = frontId;
+      failedFrontRootUntilMs = now + FRONT_ROOT_RETRY_COOLDOWN_MS;
       return null;
     }
+    failedFrontRootWindowId = -1;
     lastFrontWindowId = frontId;
     appWindowId = frontId;
     appWindowSeen = true;

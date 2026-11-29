@@ -458,7 +458,7 @@ object ClipboardHistoryOverlay {
     selection.clear()
     try {
       service?.getSystemService(WindowManager::class.java)?.removeViewImmediate(view)
-    } catch (e: IllegalArgumentException) {
+    } catch (e: RuntimeException) {
       LogUtils.w(TAG, "Clipboard history window was not attached: %s", e)
     }
     if (restoreFocus) {

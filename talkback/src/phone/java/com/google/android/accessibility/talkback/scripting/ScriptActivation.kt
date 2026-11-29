@@ -21,6 +21,8 @@ import android.content.ComponentName
 import android.content.pm.PackageManager
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityWindowInfo
+import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils
+import com.google.android.accessibility.utils.AccessibilityWindowInfoUtils
 import java.util.concurrent.ConcurrentHashMap
 import org.json.JSONObject
 
@@ -140,12 +142,15 @@ class ScriptActivation(private val service: AccessibilityService) {
         })
 
   private fun readActiveWindow() {
-    val windows = runCatching { service.windows.orEmpty() }.getOrDefault(emptyList())
+    val windows = AccessibilityServiceCompatUtils.getWindows(service)
     val active =
       windows.firstOrNull {
-        it.isActive && it.type != AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY
-      } ?: windows.firstOrNull { it.type == AccessibilityWindowInfo.TYPE_APPLICATION } ?: return
-    activePackage = active.root?.packageName?.toString() ?: return
+        it != null && it.isActive && it.type != AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY
+      }
+        ?: windows.firstOrNull { it != null && it.type == AccessibilityWindowInfo.TYPE_APPLICATION }
+        ?: return
+    activePackage =
+      AccessibilityWindowInfoUtils.getRootWithoutPrefetch(active)?.packageName?.toString() ?: return
     inBacktalk = activePackage == ownPackage
     windowTitle = active.title?.toString()
   }

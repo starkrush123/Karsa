@@ -181,21 +181,29 @@ public class SpeechCacheController
 
   @WorkerThread
   private void onAccessibilityEventInternal(SimpleAccessibilityEvent event, EventId eventId) {
-    LogUtils.d(TAG, "onAccessibilityEventInternal:" + event);
-    AccessibilityWindowInfo actionWindow = accessibilityEventHelper.getActionWindow(event, eventId);
-    if (actionWindow != null && AccessibilityWindowInfoUtils.isImeWindow(actionWindow)) {
-      handleImeWindowChangedIfNeeded(actionWindow, eventId);
-    }
+    try {
+      LogUtils.d(TAG, "onAccessibilityEventInternal:" + event);
+      AccessibilityWindowInfo actionWindow = accessibilityEventHelper.getActionWindow(event, eventId);
+      if (actionWindow != null && AccessibilityWindowInfoUtils.isImeWindow(actionWindow)) {
+        handleImeWindowChangedIfNeeded(actionWindow, eventId);
+      }
 
-    if (isTTsEngineWindow(actionWindow) && ttsWindowId == UNDEFINED_WINDOW_ID) {
-      ttsWindowId = actionWindow.getId();
-      LogUtils.d(TAG, "onA11yEventInternal users open the window relevant to current TTS");
-    }
+      if (ttsWindowId == UNDEFINED_WINDOW_ID
+          && ttsPackageName != null
+          && actionWindow != null
+          && actionWindow.getType() == AccessibilityWindowInfo.TYPE_APPLICATION
+          && isTTsEngineWindow(actionWindow)) {
+        ttsWindowId = actionWindow.getId();
+        LogUtils.d(TAG, "onA11yEventInternal users open the window relevant to current TTS");
+      }
 
-    if (ttsWindowId != UNDEFINED_WINDOW_ID
-        && accessibilityEventHelper.isTtsWindowRemoved(event, ttsWindowId)) {
-      ttsWindowId = UNDEFINED_WINDOW_ID;
-      refillCacheWithDelay();
+      if (ttsWindowId != UNDEFINED_WINDOW_ID
+          && accessibilityEventHelper.isTtsWindowRemoved(event, ttsWindowId)) {
+        ttsWindowId = UNDEFINED_WINDOW_ID;
+        refillCacheWithDelay();
+      }
+    } catch (RuntimeException e) {
+      LogUtils.e(TAG, "Error processing speech cache event: %s", e);
     }
   }
 
@@ -268,7 +276,7 @@ public class SpeechCacheController
     if (window == null) {
       return false;
     }
-    AccessibilityNodeInfo root = window.getRoot();
+    AccessibilityNodeInfo root = AccessibilityWindowInfoUtils.getRootWithoutPrefetch(window);
     return root != null && TextUtils.equals(ttsPackageName, root.getPackageName());
   }
 
@@ -327,10 +335,17 @@ public class SpeechCacheController
 
   private void reset() {
     speechController.cleanCache();
-    this.successCache.invalidateAll();
-    this.synthesisFailureMap.clear();
-    this.ttsWindowId = UNDEFINED_WINDOW_ID;
     workerHandler.removeCallbacksAndMessages(/* token= */ null);
+    Runnable clearState =
+        () -> {
+          successCache.invalidateAll();
+          synthesisFailureMap.clear();
+          ttsWindowId = UNDEFINED_WINDOW_ID;
+        };
+    if (workerHandler.getLooper().getThread() == Thread.currentThread()
+        || !workerHandler.post(clearState)) {
+      clearState.run();
+    }
   }
 
   private boolean isActivated() {
@@ -349,7 +364,7 @@ public class SpeechCacheController
   private void handleImeWindowChangedIfNeeded(AccessibilityWindowInfo imeWindow, EventId eventId) {
     WindowKey windowKey = buildWindowKey(imeWindow);
     LogUtils.d(TAG, "build ime windowKey:,%s ", windowKey);
-    AccessibilityNodeInfo rootNode = imeWindow.getRoot();
+    AccessibilityNodeInfo rootNode = AccessibilityWindowInfoUtils.getRoot(imeWindow);
     if (rootNode == null) {
       LogUtils.d(TAG, "root node is null");
       return;
@@ -396,17 +411,13 @@ public class SpeechCacheController
     synthesizeFailureSpeech.clear();
     if (speechInfoCaches != null) {
       LogUtils.d(TAG, "Nodes are traversed:" + windowKey);
+      SynthesisCallback callback =
+          new SynthesisCallback(speechInfoCaches, synthesizeFailureSpeech, workerHandler);
       synthesizeFailureSpeechCopy.forEach(
           speechInfo ->
               speechController.addSpeech(
                   speechInfo.charsequence,
-                  (speechInfo1, success) -> {
-                    if (success) {
-                      speechInfoCaches.add(speechInfo1);
-                    } else {
-                      synthesizeFailureSpeech.add(speechInfo1);
-                    }
-                  },
+                  callback,
                   /* speechParams= */ null,
                   /* eventId= */ null));
     } else {
@@ -465,7 +476,7 @@ public class SpeechCacheController
   }
 
   private String createIdentifierOfFirstTextEntryKey(AccessibilityWindowInfo window) {
-    AccessibilityNodeInfo rootNode = window.getRoot();
+    AccessibilityNodeInfo rootNode = AccessibilityWindowInfoUtils.getRoot(window);
     if (rootNode == null) {
       return "";
     }

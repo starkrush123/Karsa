@@ -47,6 +47,8 @@ import com.google.android.accessibility.talkback.Feedback.PassThroughMode.Action
 import com.google.android.accessibility.talkback.Pipeline
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.monitor.RingerModeAndScreenMonitor
+import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils
+import com.google.android.accessibility.utils.AccessibilityWindowInfoUtils
 import com.google.android.accessibility.utils.AccessibilityWindowInfoUtils.WINDOW_ID_NONE
 import com.google.android.accessibility.utils.FeatureSupport
 import com.google.android.accessibility.utils.Performance
@@ -230,7 +232,7 @@ constructor(
     when (event.eventType) {
       AccessibilityEvent.TYPE_VIEW_FOCUSED,
       AccessibilityEvent.TYPE_VIEW_TEXT_SELECTION_CHANGED -> {
-        val focused = service.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)?.isEditable == true
+        val focused = isInputFocusEditable()
         if (focused != textFieldFocused) {
           textFieldFocused = focused
           scheduleEvaluate()
@@ -296,7 +298,7 @@ constructor(
     if (!FeatureSupport.supportPassthrough()) {
       return null
     }
-    val pkg = appInFront(service.windows.orEmpty()) ?: return null
+    val pkg = appInFront(AccessibilityServiceCompatUtils.getWindows(service)) ?: return null
     // Marks the app seen without turning it on, so that its manifest can't undo the user's choice.
     DirectTouchSettings.onFirstSight(prefs, pkg, declaresCapability = false)
     val on =
@@ -318,7 +320,7 @@ constructor(
    * The package of the app in front, for commands that change a setting for it. Null when no app
    * is in front, such as when Karsa or System UI is.
    */
-  fun appInFront(): String? = appInFront(service.windows.orEmpty())
+  fun appInFront(): String? = appInFront(AccessibilityServiceCompatUtils.getWindows(service))
 
   /**
    * The package of the app in front: the main window's, or else the active application window's.
@@ -387,11 +389,12 @@ constructor(
     }
     // Leaving a text field doesn't always send a focus event, such as when the keyboard closes.
     if (textFieldFocused) {
-      textFieldFocused = service.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)?.isEditable == true
+      textFieldFocused = isInputFocusEditable()
     }
-    val windows = service.windows.orEmpty()
-    val mainWindow = windows.firstOrNull { it.id == mainWindowId }
-    val mainPackage = mainWindow?.let { rootPackage(it) }
+    val windows = AccessibilityServiceCompatUtils.getWindows(service)
+    val mainWindow = windows.firstOrNull { it != null && it.id == mainWindowId }
+    val masterEnabled = DirectTouchSettings.isMasterEnabled(prefs)
+    val mainPackage = if (masterEnabled) mainWindow?.let { rootPackage(it) } else null
     val directTyping = mainPackage != null && DirectTouchSettings.isDirectTyping(prefs, mainPackage)
     val target =
       if (mainWindow != null && mainPackage != null) target(windows, mainPackage)
@@ -455,7 +458,10 @@ constructor(
       event.contentDescription?.takeIf { it.isNotEmpty() }
         ?: event.text.joinToString(" ").takeIf { it.isNotEmpty() }
         ?: return
-    val window = service.windows.orEmpty().firstOrNull { it.id == event.windowId } ?: return
+    val window =
+      AccessibilityServiceCompatUtils.getWindows(service).firstOrNull {
+        it != null && it.id == event.windowId
+      } ?: return
     if (window.type != AccessibilityWindowInfo.TYPE_SYSTEM) {
       return
     }
@@ -775,7 +781,7 @@ constructor(
     if (viewIds.isEmpty()) {
       return emptyList()
     }
-    val root = window.root ?: return emptyList()
+    val root = AccessibilityWindowInfoUtils.getRoot(window) ?: return emptyList()
     return viewIds.flatMap { id ->
       root.findAccessibilityNodeInfosByViewId(id).orEmpty().mapNotNull { node ->
         Rect().takeIf { node.isVisibleToUser }?.also(node::getBoundsInScreen)
@@ -837,8 +843,23 @@ constructor(
     )
   }
 
-  private fun displayBounds(): Rect =
-    Rect(service.getSystemService(WindowManager::class.java).currentWindowMetrics.bounds)
+  private fun isInputFocusEditable(): Boolean =
+    try {
+      service.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)?.isEditable == true
+    } catch (_: SecurityException) {
+      false
+    } catch (_: IllegalStateException) {
+      false
+    }
+
+  private fun displayBounds(): Rect {
+    val wm = service.getSystemService(WindowManager::class.java)
+    if (wm != null) {
+      return Rect(wm.currentWindowMetrics.bounds)
+    }
+    val metrics = service.resources.displayMetrics
+    return Rect(0, 0, metrics.widthPixels, metrics.heightPixels)
+  }
 
   private fun announce(on: Boolean) {
     if (speakChanges && DirectTouchSettings.isSpeechEnabled(prefs)) {

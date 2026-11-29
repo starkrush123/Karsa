@@ -23,6 +23,7 @@ import android.content.SharedPreferences
 import android.media.AudioAttributes
 import android.media.AudioManager
 import android.media.AudioPlaybackConfiguration
+import android.os.SystemClock
 import android.view.accessibility.AccessibilityWindowInfo
 import androidx.annotation.MainThread
 import androidx.annotation.VisibleForTesting
@@ -120,6 +121,10 @@ object AppSpeechFilter {
   // Voice interaction windows on screen by ID, and whether each counts as an assistant's: false
   // for System UI's and Karsa's own. Main thread only.
   private val assistantWindows = HashMap<Int, Boolean>()
+  // Back off on voice-interaction windows with no root yet to avoid repeated IPCs on splash transitions.
+  private val failedVoiceWindowUntilMs = HashMap<Int, Long>()
+  private const val FAILED_VOICE_WINDOW_COOLDOWN_MS = 500L
+  private const val MAX_FAILED_VOICE_WINDOWS = 32
 
   /** Whether any speech can be left unsaid now; false while the settings are at their defaults. */
   @JvmStatic fun isActive(): Boolean = active
@@ -220,23 +225,37 @@ object AppSpeechFilter {
     if (!watchesAssistant) return false
     var shownId = -1
     val seen = HashSet<Int>()
+    val now = SystemClock.uptimeMillis()
     for (window in AccessibilityServiceCompatUtils.getWindows(service)) {
-      if (!isVoiceInteractionType(window.type)) continue
+      if (window == null || !isVoiceInteractionType(window.type)) continue
       val id = window.id
       seen += id
       val counts =
         assistantWindows[id]
           ?: run {
-            val pkg = window.root?.packageName
-            val result = isAssistantWindowPackage(pkg, service.packageName)
-            LogUtils.i(TAG, "Voice interaction window %d of %s: assistant %b", id, pkg, result)
-            // A window without content yet is asked again at the next change.
-            if (pkg != null) assistantWindows[id] = result
-            result
+            val retryUntil = failedVoiceWindowUntilMs[id]
+            if (retryUntil != null && now < retryUntil) {
+              true
+            } else {
+              val pkg = AccessibilityWindowInfoUtils.getRootWithoutPrefetch(window)?.packageName
+              val result = isAssistantWindowPackage(pkg, service.packageName)
+              LogUtils.i(TAG, "Voice interaction window %d of %s: assistant %b", id, pkg, result)
+              if (pkg != null) {
+                failedVoiceWindowUntilMs.remove(id)
+                assistantWindows[id] = result
+              } else {
+                if (failedVoiceWindowUntilMs.size >= MAX_FAILED_VOICE_WINDOWS) {
+                  failedVoiceWindowUntilMs.clear()
+                }
+                failedVoiceWindowUntilMs[id] = now + FAILED_VOICE_WINDOW_COOLDOWN_MS
+              }
+              result
+            }
           }
       if (counts && shownId == -1) shownId = id
     }
     assistantWindows.keys.retainAll(seen)
+    failedVoiceWindowUntilMs.keys.retainAll(seen)
     val shown = shownId != -1
     if (shown == state.assistantShown) return false
     if (shown) {

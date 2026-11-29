@@ -259,7 +259,13 @@ public class TalkBackExitController implements AccessibilityEventListener, Scree
       return;
     }
     WindowManager wm = (WindowManager) service.getSystemService(Context.WINDOW_SERVICE);
-    wm.removeView(talkbackExitWatermark);
+    if (wm != null) {
+      try {
+        wm.removeView(talkbackExitWatermark);
+      } catch (RuntimeException e) {
+        LogUtils.w(TAG, "Cannot remove exit watermark: %s", e);
+      }
+    }
     talkbackExitWatermark = null;
   }
 
@@ -279,12 +285,12 @@ public class TalkBackExitController implements AccessibilityEventListener, Scree
 
   private void turnOffTalkBackIfTutorialActive(int recoveryType) {
     boolean trainingRecentActive = trainingState.isTrainingRecentActive();
-    PageId currentPageId = trainingState.getCurrentPageId();
+    @Nullable PageId currentPageId = trainingState.getCurrentPageId();
     LogUtils.w(
         TAG,
         "turnOffTalkBackIfTutorialActive:  trainingActive=%b, current pageId=%d",
         trainingRecentActive,
-        currentPageId.ordinal());
+        currentPageId == null ? -1 : currentPageId.ordinal());
     if (!service.hasTrainingFinishedByUser()
         && trainingRecentActive
         && currentPageId == PAGE_ID_WELCOME_TO_TALKBACK) {

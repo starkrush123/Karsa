@@ -30,6 +30,7 @@ import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.talkback.focusmanagement.HomeScreenPages
 import com.google.android.accessibility.talkback.shizuku.ShizukuShell
+import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils
 import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
 import com.google.android.accessibility.utils.output.FeedbackItem
 import com.google.android.accessibility.utils.output.SpeechController
@@ -254,7 +255,7 @@ object SystemOverviewRedirect {
   @JvmStatic
   fun sayShizukuMissing(service: AccessibilityService) {
     if (!RecentTasks.isEnabled(service) || RecentTasks.isAvailable(service)) return
-    if (service.getSystemService(KeyguardManager::class.java).isKeyguardLocked) return
+    if (service.getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == true) return
     val now = SystemClock.uptimeMillis()
     if (now - shizukuMessageAt < SHIZUKU_MESSAGE_GAP_MS) return
     shizukuMessageAt = now
@@ -284,25 +285,29 @@ object SystemOverviewRedirect {
 
   private fun canOpen(service: AccessibilityService): Boolean =
     RecentTasks.isAvailable(service) &&
-      !service.getSystemService(KeyguardManager::class.java).isKeyguardLocked
+      service.getSystemService(KeyguardManager::class.java)?.isKeyguardLocked != true
 
   private fun isOverview(
     service: AccessibilityService,
     event: AccessibilityEvent?,
     recents: ComponentName,
   ): Boolean {
-    if (service.rootInActiveWindow?.packageName?.toString() != recents.packageName) {
+    if (AccessibilityServiceCompatUtils.getRootInActiveWindow(service)?.packageName?.toString() != recents.packageName) {
       return false
     }
     if (event?.className?.toString() == recents.className) {
       return true
     }
-    val title = service.windows.firstOrNull { it.isActive }?.title?.toString() ?: return false
+    val title =
+      AccessibilityServiceCompatUtils.getWindows(service)
+        .firstOrNull { it != null && it.isActive }
+        ?.title
+        ?.toString() ?: return false
     return title in overviewTitles(service, recents.packageName)
   }
 
   private fun looksLikeOverview(service: AccessibilityService, recents: ComponentName): Boolean {
-    val root = service.rootInActiveWindow ?: return false
+    val root = AccessibilityServiceCompatUtils.getRootInActiveWindow(service) ?: return false
     return root.packageName?.toString() == recents.packageName &&
       OVERVIEW_VIEW_IDS.any {
         root.findAccessibilityNodeInfosByViewId("${recents.packageName}:id/$it").isNotEmpty()
@@ -320,7 +325,7 @@ object SystemOverviewRedirect {
   private fun isOverviewShown(service: AccessibilityService, recents: ComponentName): Boolean =
     isOverview(service, null, recents) ||
       (!HomeScreenPages.isHomePackage(service, recents.packageName) &&
-        service.rootInActiveWindow?.packageName?.toString() == recents.packageName)
+        AccessibilityServiceCompatUtils.getRootInActiveWindow(service)?.packageName?.toString() == recents.packageName)
 
   /** The titles the launcher [packageName] gives the overview, in the current language. */
   private fun overviewTitles(service: AccessibilityService, packageName: String): Set<String> {

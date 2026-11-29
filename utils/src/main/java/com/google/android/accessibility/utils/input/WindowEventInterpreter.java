@@ -35,6 +35,7 @@ import android.os.Message;
 import android.os.SystemClock;
 import android.text.TextUtils;
 import android.util.SparseArray;
+import android.util.SparseLongArray;
 import android.view.Display;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
@@ -308,9 +309,13 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
   // fetched, which are current, so a window missing from them doesn't make them be fetched again.
   private boolean interpreting;
   // The package of each listed window's root, by window id, since fetching a root waits for the
-  // window's app. A window keeps its id until it closes, and no other window gets it. A root that
-  // couldn't be fetched isn't kept.
+  // window's app. A window keeps its id until it closes, and no other window gets it.
   private final SparseArray<CharSequence> rootPackageNames = new SparseArray<>();
+  // Cooldown timestamps for windows whose root could not be fetched, to avoid blocking on every tick.
+  private final SparseLongArray failedRootPackageUntilMs = new SparseLongArray();
+  private static final long ROOT_PACKAGE_RETRY_COOLDOWN_MS = 250L;
+  private static final long MAX_ROOT_PACKAGE_RETRY_COOLDOWN_MS = 2_000L;
+  private static final int MAX_FAILED_ROOT_PACKAGES = 64;
   private final boolean isSplitScreenModeAvailable;
   private final HashMap<Integer, Window> windowIdToData = new HashMap<>();
   // Caches the window roles from last window transition for comparison.
@@ -372,6 +377,7 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
   public void onSuspendInfrastructure() {
     displayMonitor.removeDisplayStateChangedListener(this);
     rootPackageNames.clear();
+    failedRootPackageUntilMs.clear();
   }
 
   private void clearScreenState() {
@@ -450,8 +456,12 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
   private static @Nullable AccessibilityWindowInfo findWindow(
       SparseArray<List<AccessibilityWindowInfo>> windowsOnAllDisplays, int windowId) {
     for (int i = 0; i < windowsOnAllDisplays.size(); i++) {
-      for (AccessibilityWindowInfo window : windowsOnAllDisplays.valueAt(i)) {
-        if (window.getId() == windowId) {
+      List<AccessibilityWindowInfo> windows = windowsOnAllDisplays.valueAt(i);
+      if (windows == null) {
+        continue;
+      }
+      for (AccessibilityWindowInfo window : windows) {
+        if (window != null && window.getId() == windowId) {
           return window;
         }
       }
@@ -638,7 +648,7 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
     interpretation.setWindowsStable(delayMs == 0);
     interpretation.setMaxDelay(delayMs);
     interpretation.setAllowAnnounce(allowEvent);
-    interpretation.setSourceNode(event.getSource());
+    interpretation.setSourceNode(AccessibilityEventUtils.getSource(event));
     LogDepth.log(TAG, depth, "interpret() delayMs=%s, interpretation=%s", delayMs, interpretation);
     interpretation.setEventStartTime(screenTransitionStartTime);
 
@@ -689,7 +699,8 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
     interpretation.setDisplayId(displayId);
 
     // Sets the bounds of the source node when the source node of the event is available
-    AccessibilityNode sourceNode = AccessibilityNode.takeOwnership(event.getSource());
+    AccessibilityNode sourceNode =
+        AccessibilityNode.takeOwnership(AccessibilityEventUtils.getSource(event));
     if (sourceNode != null) {
       Rect rect = new Rect();
       sourceNode.getBoundsInScreen(rect);
@@ -834,7 +845,11 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
         @SuppressWarnings("unchecked")
         EventIdAnd<EventInterpretation> eventIdAndInterpretation =
             (EventIdAnd<EventInterpretation>) message.obj;
-        parent.delayedInterpret(eventIdAndInterpretation.object, eventIdAndInterpretation.eventId);
+        try {
+          parent.delayedInterpret(eventIdAndInterpretation.object, eventIdAndInterpretation.eventId);
+        } catch (RuntimeException e) {
+          LogUtils.e(TAG, "Error handling delayed window interpretation: %s", e);
+        }
       } else if (message.what == MSG_WAIT_ANNOUNCEMENT) {
         parent.recentKeyboardWindowChange = false;
         LogUtils.v(TAG, "IME transition finished & start to support Announcement from IME.");
@@ -1008,7 +1023,8 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
   private void updateAnchorNodeRole(AccessibilityEvent event, EventInterpretation interpretation) {
     // incompatible argument for parameter node of getWindow.
     @SuppressWarnings("nullness:argument")
-    AccessibilityWindowInfo sourceWindow = AccessibilityNodeInfoUtils.getWindow(event.getSource());
+    AccessibilityWindowInfo sourceWindow =
+        AccessibilityNodeInfoUtils.getWindow(AccessibilityEventUtils.getSource(event));
     if (sourceWindow == null) {
       return;
     }
@@ -1110,6 +1126,9 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
             return;
           }
           for (AccessibilityWindowInfo window : windows) {
+            if (window == null) {
+              continue;
+            }
             int windowId = window.getId();
             CharSequence title = AccessibilityWindowInfoUtils.getTitle(window);
             if (!TextUtils.isEmpty(title)) {
@@ -1158,7 +1177,7 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
     }
     CharSequence accessibilityPaneTitle = null;
     AccessibilityNodeInfoCompat accessibilityNodeInfoCompat =
-        AccessibilityNodeInfoUtils.toCompat(event.getSource());
+        AccessibilityEventUtils.sourceCompat(event);
     if (accessibilityNodeInfoCompat != null) {
       accessibilityPaneTitle = accessibilityNodeInfoCompat.getPaneTitle();
     }
@@ -1284,6 +1303,9 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
 
     for (int i = 0; i < windows.size(); i++) {
       AccessibilityWindowInfo window = windows.get(i);
+      if (window == null) {
+        continue;
+      }
       if (AccessibilityWindowInfoUtils.isPictureInPicture(window)) {
         picInPicWindows.add(window);
         continue;
@@ -1525,15 +1547,35 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
    * Returns the package of the root of a window that is on screen. The window's app is asked the
    * first time, which waits for its main thread, and the answer is kept until the window closes.
    */
-  public @Nullable CharSequence getRootPackageName(AccessibilityWindowInfo window) {
+  public @Nullable CharSequence getRootPackageName(@Nullable AccessibilityWindowInfo window) {
+    if (window == null) {
+      return null;
+    }
     int windowId = window.getId();
     @Nullable CharSequence packageName = rootPackageNames.get(windowId);
-    if (packageName == null) {
-      AccessibilityNodeInfo rootNode = AccessibilityWindowInfoUtils.getRoot(window);
-      packageName = (rootNode == null) ? null : rootNode.getPackageName();
-      if (packageName != null) {
-        rootPackageNames.put(windowId, packageName);
+    if (packageName != null) {
+      return packageName;
+    }
+    long now = SystemClock.uptimeMillis();
+    if (failedRootPackageUntilMs.get(windowId, 0L) > now) {
+      return null;
+    }
+    AccessibilityNodeInfo rootNode = AccessibilityWindowInfoUtils.getRootWithoutPrefetch(window);
+    packageName = (rootNode == null) ? null : rootNode.getPackageName();
+    if (packageName != null) {
+      failedRootPackageUntilMs.delete(windowId);
+      rootPackageNames.put(windowId, packageName);
+    } else {
+      if (failedRootPackageUntilMs.size() >= MAX_FAILED_ROOT_PACKAGES) {
+        failedRootPackageUntilMs.clear();
       }
+      long after = SystemClock.uptimeMillis();
+      long cooldownMs =
+          Math.min(
+              MAX_ROOT_PACKAGE_RETRY_COOLDOWN_MS,
+              Math.max(ROOT_PACKAGE_RETRY_COOLDOWN_MS, (after - now) * 2));
+      // Back off on windows without a root, such as splash screens, so delayed ticks do not stall.
+      failedRootPackageUntilMs.put(windowId, after + cooldownMs);
     }
     return packageName;
   }
@@ -1543,6 +1585,11 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
     for (int i = rootPackageNames.size() - 1; i >= 0; i--) {
       if (findWindow(windows, rootPackageNames.keyAt(i)) == null) {
         rootPackageNames.removeAt(i);
+      }
+    }
+    for (int i = failedRootPackageUntilMs.size() - 1; i >= 0; i--) {
+      if (findWindow(windows, failedRootPackageUntilMs.keyAt(i)) == null) {
+        failedRootPackageUntilMs.removeAt(i);
       }
     }
   }

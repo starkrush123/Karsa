@@ -34,12 +34,13 @@ public final class AccessibilityServiceCompatUtils {
 
   /** Returns the windows on the screen of the default display. */
   public static List<AccessibilityWindowInfo> getWindows(AccessibilityService service) {
+    if (service == null) {
+      return Collections.emptyList();
+    }
     try {
-      // Use try/catch to fix b/126910678
-      return service.getWindows();
-    } catch (SecurityException | ClassCastException | NullPointerException e) {
-      // If build version is not isAtLeastN(), there is a chance of ClassCastException or
-      // NullPointerException.
+      List<AccessibilityWindowInfo> windows = service.getWindows();
+      return windows == null ? Collections.emptyList() : windows;
+    } catch (SecurityException | IllegalStateException | ClassCastException | NullPointerException e) {
       LogUtils.e(TAG, e, "Exception occurred at AccessibilityService#getWindows");
       return Collections.emptyList();
     }
@@ -52,7 +53,13 @@ public final class AccessibilityServiceCompatUtils {
       return null;
     }
 
-    AccessibilityNodeInfo root = service.getRootInActiveWindow();
+    AccessibilityNodeInfo root;
+    try {
+      root = service.getRootInActiveWindow();
+    } catch (SecurityException | IllegalStateException e) {
+      LogUtils.e(TAG, e, "Exception occurred at AccessibilityService#getRootInActiveWindow");
+      return null;
+    }
     if (root == null) {
       return null;
     }
