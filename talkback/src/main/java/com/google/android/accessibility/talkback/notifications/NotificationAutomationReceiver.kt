@@ -20,6 +20,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import com.google.android.accessibility.utils.SharedPreferencesUtils
+import com.google.android.libraries.accessibility.utils.log.LogUtils
 
 /**
  * Lets automation apps, such as Tasker or MacroDroid, turn notification speech on or off, stop a
@@ -31,16 +32,22 @@ class NotificationAutomationReceiver : BroadcastReceiver() {
   override fun onReceive(context: Context, intent: Intent) {
     val action = intent.action ?: return
     if (!SharedPreferencesUtils.getSharedPreferences(context).getBoolean(KEY_ALLOWED, false)) return
-    when (action.removePrefix(context.packageName)) {
-      ON -> NotificationReader.setSpeechOn(context, true, announce = true)
-      OFF -> NotificationReader.setSpeechOn(context, false, announce = true)
-      TOGGLE -> NotificationReader.setSpeechOn(context, null, announce = true)
-      STOP -> NotificationReader.stop()
-      READ_ALL -> NotificationReader.readSummary()
+    // Any app can send these, and a bad one must not take the screen reader down with it.
+    try {
+      when (action.removePrefix(context.packageName)) {
+        ON -> NotificationReader.setSpeechOn(context, true, announce = true)
+        OFF -> NotificationReader.setSpeechOn(context, false, announce = true)
+        TOGGLE -> NotificationReader.setSpeechOn(context, null, announce = true)
+        STOP -> NotificationReader.stop()
+        READ_ALL -> NotificationReader.readSummary()
+      }
+    } catch (e: RuntimeException) {
+      LogUtils.w(TAG, "Cannot run the notification command %s: %s", action, e)
     }
   }
 
   companion object {
+    const val TAG = "NotificationAutomationReceiver"
     const val KEY_ALLOWED = "pref_notification_automation_allowed"
     const val ON = ".action.NOTIFICATION_SPEECH_ON"
     const val OFF = ".action.NOTIFICATION_SPEECH_OFF"

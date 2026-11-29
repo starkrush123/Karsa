@@ -41,7 +41,6 @@ import static com.google.android.accessibility.talkback.ipc.IpcService.EXTRA_IS_
 import static com.google.android.accessibility.talkback.ipc.IpcService.EXTRA_IS_ICON_DETECTION_UNAVAILABLE;
 import static com.google.android.accessibility.talkback.ipc.IpcService.EXTRA_IS_IMAGE_DESCRIPTION_UNAVAILABLE;
 import static com.google.android.accessibility.talkback.logging.EventLatencyLogger.EVENTS_TO_LOG_ATTRIBUTES;
-import static com.google.android.accessibility.talkback.permission.PermissionRequestActivity.PERMISSIONS;
 import static com.google.android.accessibility.talkback.speech.SpeechCacheController.DEFAULT_CACHE_SUPPORT_TTS_ENGINE;
 import static com.google.android.accessibility.talkback.speech.SpeechCacheController.DEFAULT_MAX_CACHED_WINDOWS_SIZE;
 import static com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId.PAGE_ID_FINISHED;
@@ -54,10 +53,8 @@ import static com.google.android.accessibility.utils.gestures.GestureAnalyticsEv
 import static com.google.android.accessibility.utils.gestures.GestureAnalyticsEvent.EVENT_TAP_TO_TOUCH_EXPLORE;
 import static com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_FAKED_SPLIT_TYPING;
 import static com.google.android.accessibility.utils.output.SpeechControllerImpl.CAPITAL_LETTERS_TYPE_SPEAK_CAP;
-import static java.util.Arrays.stream;
 import static java.util.stream.Collectors.toCollection;
 
-import android.Manifest.permission;
 import android.accessibilityservice.AccessibilityGestureEvent;
 import android.accessibilityservice.AccessibilityServiceInfo;
 import android.accessibilityservice.FingerprintGestureController;
@@ -578,37 +575,26 @@ public class TalkBackService extends AccessibilityServiceCompat
 
     @Override
     public void onTrainingFinish() {
-      hasTrainingFinished = true;
-      talkBackService.setTrainingFinished(hasTrainingFinished);
-      @Nullable GestureController gestureController = talkBackService.gestureController;
-      if (gestureController != null) {
-        gestureController.onTrainingOpen(/* open= */ false);
-      }
-      setCaptureTrainingCombos(false);
+      // Closing the tutorial must never stop the screen reader.
+      try {
+        hasTrainingFinished = true;
+        talkBackService.setTrainingFinished(hasTrainingFinished);
+        @Nullable GestureController gestureController = talkBackService.gestureController;
+        if (gestureController != null) {
+          gestureController.onTrainingOpen(/* open= */ false);
+        }
+        setCaptureTrainingCombos(false);
 
-      // Request permissions after TalkBack tutorial is finished.
-      if (!NotificationUtils.hasPostNotificationPermission(talkBackService)) {
-        // Post notification permission.
-        NotificationUtils.requestPostNotificationPermissionIfNeeded(
-            talkBackService,
-            new BroadcastReceiver() {
-              @Override
-              public void onReceive(Context context, Intent intent) {
-                String[] permissions = intent.getStringArrayExtra(PERMISSIONS);
-                boolean requestPostNotificationPermission =
-                    stream(permissions)
-                        .anyMatch(p -> TextUtils.equals(p, permission.POST_NOTIFICATIONS));
-                if (requestPostNotificationPermission) {
-                  context.unregisterReceiver(this);
-                }
-              }
-            });
-      }
-      // Phone permission.
-      @Nullable CallStateMonitor callStateMonitor = talkBackService.callStateMonitor;
-      @Nullable SharedPreferences prefs = talkBackService.prefs;
-      if (callStateMonitor != null && prefs != null) {
-        callStateMonitor.requestPhonePermissionIfNeeded(prefs);
+        if (!NotificationUtils.hasPostNotificationPermission(talkBackService)) {
+          NotificationUtils.requestPostNotificationPermissionIfNeeded(talkBackService);
+        }
+        @Nullable CallStateMonitor callStateMonitor = talkBackService.callStateMonitor;
+        @Nullable SharedPreferences prefs = talkBackService.prefs;
+        if (callStateMonitor != null && prefs != null) {
+          callStateMonitor.requestPhonePermissionIfNeeded(prefs);
+        }
+      } catch (RuntimeException e) {
+        LogUtils.e(TAG, "Cannot finish the tutorial cleanly: %s", e);
       }
     }
 
@@ -5732,9 +5718,10 @@ public class TalkBackService extends AccessibilityServiceCompat
 
   /** The Karsa tutorial was closed, so it doesn't open again when Karsa starts. */
   public void onTutorialClosed() {
-    if (ipcClientCallback != null && !hasTrainingFinishedByUser()) {
-      ipcClientCallback.onTrainingFinish();
+    if (prefs == null || ipcClientCallback == null || hasTrainingFinishedByUser()) {
+      return;
     }
+    ipcClientCallback.onTrainingFinish();
   }
 
   public void showTutorial() {

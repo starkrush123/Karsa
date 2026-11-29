@@ -65,21 +65,51 @@ public class CallStateMonitor extends SameThreadBroadcastReceiver {
         public void onReceive(Context context, Intent intent) {
           String[] permissions = intent.getStringArrayExtra(PERMISSIONS);
           int[] grantResults = intent.getIntArrayExtra(GRANT_RESULTS);
-          if (permissions == null || grantResults == null) {
+          if (permissions == null || !askedForPhonePermission(permissions)) {
             return;
           }
-          // If the phone permission request is accepted by the user, start monitoring call state.
-          for (int i = 0; i < permissions.length; i++) {
-            if (TextUtils.equals(permissions[i], permission.READ_PHONE_STATE)) {
-              context.unregisterReceiver(permissionRequestReceiver);
-
-              if (grantResults[i] == PackageManager.PERMISSION_GRANTED) {
-                startMonitoring();
-              }
-            }
+          unregisterPermissionRequestReceiver(context);
+          // An interrupted request answers with no results, which counts as a refusal.
+          if (isGranted(permissions, grantResults, permission.READ_PHONE_STATE)) {
+            startMonitoring();
           }
         }
       };
+
+  private static boolean askedForPhonePermission(String[] permissions) {
+    for (String name : permissions) {
+      if (TextUtils.equals(name, permission.READ_PHONE_STATE)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /**
+   * Whether {@code permission} was granted in an answer. An interrupted request answers with empty
+   * arrays, or with no results at all on some phones, which counts as a refusal.
+   */
+  @VisibleForTesting
+  static boolean isGranted(String[] permissions, int[] grantResults, String permission) {
+    if (permissions == null || grantResults == null || permissions.length != grantResults.length) {
+      return false;
+    }
+    for (int i = 0; i < permissions.length; i++) {
+      if (TextUtils.equals(permissions[i], permission)) {
+        return grantResults[i] == PackageManager.PERMISSION_GRANTED;
+      }
+    }
+    return false;
+  }
+
+  /** Unregisters the receiver, also when an earlier answer already did. */
+  private void unregisterPermissionRequestReceiver(Context context) {
+    try {
+      context.unregisterReceiver(permissionRequestReceiver);
+    } catch (IllegalArgumentException e) {
+      LogUtils.w(TAG, "The phone permission receiver was already unregistered.");
+    }
+  }
 
   private final TalkBackService service;
   private final TelephonyManager telephonyManager;

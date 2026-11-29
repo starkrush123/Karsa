@@ -38,21 +38,31 @@ public class PermissionRequestActivity extends FragmentActivity {
   /** Action key of permission rejected. */
   public static final String ACTION_REJECTED = "rejected";
 
+  /** Whether this screen already asked, so that coming back to it doesn't ask again. */
+  private boolean asked;
+
+  /** Whether the system dialog is about to show, so that the rationale's dismiss keeps it. */
+  private boolean asking;
+
   /** Create the activity screen to ask for the requesting permissions */
   @Override
   public void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
   }
 
-  /** Everytime this is activated, ask for the requesting permission. */
   @Override
   public void onResume() {
     super.onResume();
 
     String[] permissions = getIntent().getStringArrayExtra(PERMISSIONS);
     if (permissions == null || permissions.length == 0) {
+      finish();
       return;
     }
+    if (asked) {
+      return;
+    }
+    asked = true;
 
     if (TextUtils.equals(permissions[0], permission.READ_PHONE_STATE)
         && permissions.length == 1
@@ -63,9 +73,18 @@ public class PermissionRequestActivity extends FragmentActivity {
               .setMessage(R.string.message_request_phone_permission)
               .setPositiveButton(
                   R.string.continue_button,
-                  (dialog, buttonClicked) -> requestPermission(permission.READ_PHONE_STATE))
+                  (dialog, buttonClicked) -> {
+                    asking = true;
+                    requestPermission(permission.READ_PHONE_STATE);
+                  })
               .setNegativeButton(android.R.string.cancel, (dialog, buttonClicked) -> finish())
-              .setOnDismissListener(dialog -> finish())
+              .setOnDismissListener(
+                  dialog -> {
+                    // The positive button asks on; only leaving without a choice closes this.
+                    if (!asking) {
+                      finish();
+                    }
+                  })
               .create();
       alertDialog.setCanceledOnTouchOutside(true);
       alertDialog.show();
@@ -78,14 +97,17 @@ public class PermissionRequestActivity extends FragmentActivity {
   @Override
   public void onRequestPermissionsResult(
       int requestCode, String[] permissions, int[] grantResults) {
-    super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+    // A cancelled request answers with empty arrays, and an unparceled answer with null ones.
+    String[] names = permissions == null ? new String[0] : permissions;
+    int[] results = grantResults == null ? new int[0] : grantResults;
+    super.onRequestPermissionsResult(requestCode, names, results);
     Intent broadcastIntent = new Intent();
     // finish this activity
     finish();
     // send the broadcast
     broadcastIntent.setAction(ACTION_DONE);
-    broadcastIntent.putExtra(PERMISSIONS, permissions);
-    broadcastIntent.putExtra(GRANT_RESULTS, grantResults);
+    broadcastIntent.putExtra(PERMISSIONS, names);
+    broadcastIntent.putExtra(GRANT_RESULTS, results);
     sendBroadcast(broadcastIntent);
   }
 

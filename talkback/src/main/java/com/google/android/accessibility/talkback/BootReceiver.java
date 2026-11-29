@@ -32,12 +32,16 @@ public class BootReceiver extends BroadcastReceiver {
     if (service == null) {
       return;
     }
+    String action = intent.getAction();
+    if (action == null) {
+      return;
+    }
 
     EventId eventId = EVENT_ID_UNTRACKED; // Not a user-initiated event.
 
     // We need to ensure that onLockedBootCompleted() and onUnlockedBootCompleted() are called
     // *in that order* to properly set up TalkBack.
-    switch (intent.getAction()) {
+    switch (action) {
       case Intent.ACTION_LOCKED_BOOT_COMPLETED ->
           // Only N+ devices will get this intent (even if they don't have FBE enabled).
           service.onLockedBootCompleted(eventId);
