@@ -645,6 +645,10 @@ public class Pipeline implements AccessibilityEventListener, AccessibilityEventI
     actors.setUseAudioFocus(use);
   }
 
+  public void setSpeakOverMediaAndRecording(boolean speak) {
+    actors.setSpeakOverMediaAndRecording(speak);
+  }
+
   public void setSpeechVolume(float volume) {
     actors.setSpeechVolume(volume);
   }

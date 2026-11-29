@@ -1194,6 +1194,10 @@ class Actors {
     speaker.setUseAudioFocus(use);
   }
 
+  public void setSpeakOverMediaAndRecording(boolean speak) {
+    speaker.setSpeakOverMediaAndRecording(speak);
+  }
+
   public void setSpeechVolume(float volume) {
     speaker.setSpeechVolume(volume);
   }

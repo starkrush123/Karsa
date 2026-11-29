@@ -1357,6 +1357,8 @@
     <string name="battery_optimization_notification_text">Di ponsel ini, penghemat baterai dapat menghentikan Karsa setelah layar mati, sehingga tidak ada ucapan hingga Karsa dimulai ulang. Ketuk untuk membuka pengoptimalan baterai, pilih Semua aplikasi, cari Karsa, lalu pilih Jangan optimalkan.</string>
     <string name="title_pref_mute_speech_while_recording">Senyap saat merekam</string>
     <string name="summary_pref_mute_speech_while_recording">Saat aplikasi merekam tanpa headphone yang terhubung, Karsa hanya mengucapkan respons terhadap gerakan, tombol, dan pengetikan Anda, dan tidak mengucapkan hal lain seperti notifikasi, agar tidak ikut terekam.</string>
+    <string name="title_pref_speak_over_media_and_recording">Ucapkan saat media dan rekaman</string>
+    <string name="summary_pref_speak_over_media_and_recording">Tetap mengucapkan pengumuman dan petunjuk saat aplikasi lain memutar media atau merekam dari mikrofon, meski Senyap saat merekam aktif. Dikte dan panggilan tetap senyap.</string>
     <string name="title_pref_switch_languages">Ganti bahasa secara otomatis</string>
     <string name="title_pref_switch_dialects">Ganti dialek secara otomatis</string>
     <string name="category_collapsed">Diciutkan</string>

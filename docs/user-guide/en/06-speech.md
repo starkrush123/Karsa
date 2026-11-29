@@ -226,6 +226,7 @@ The **Stopping speech** group sets what stops speech:
 - **Interrupt speech on Enter**: Enter on a physical keyboard stops speech. On by default. Not on watches.
 - **Cover proximity sensor to stop speech**: covering the proximity sensor stops speech. Off by default. Not shown on TVs or on devices without a proximity sensor.
 - **Quiet while recording**: while an app records without headphones connected, Karsa speaks only within 2 seconds of a touch, gesture, key or braille input, and is quiet for other speech, such as notifications, so that it isn't recorded. Off by default.
+- **Speak over media and recording**: keeps announcements and hints speaking while an app plays media or records from the microphone, even with **Quiet while recording** on. Dictation and calls stay quiet. Off by default.
 
 On a physical keyboard, every key except modifier keys, lock keys and the volume keys stops speech, and so do all shortcuts with Ctrl, Alt or Meta. Typed characters and Enter follow the settings above. Space outside an edit field always stops speech.
 

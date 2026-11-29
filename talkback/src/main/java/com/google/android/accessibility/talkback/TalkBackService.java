@@ -5260,6 +5260,11 @@ public class TalkBackService extends AccessibilityServiceCompat
         getBooleanPref(R.string.pref_use_audio_focus_key, R.bool.pref_use_audio_focus_default);
     pipeline.setUseAudioFocus(useAudioFocus);
 
+    pipeline.setSpeakOverMediaAndRecording(
+        getBooleanPref(
+            R.string.pref_speak_over_media_and_recording_key,
+            R.bool.pref_speak_over_media_and_recording_default));
+
     pipeline.setSpeechVolume(userSpeechVolume());
 
     // Reload feedback preferences.

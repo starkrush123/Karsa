@@ -270,6 +270,9 @@ public class SpeechControllerImpl implements SpeechController {
   /** Whether we should request audio focus during speech. */
   private boolean useAudioFocus = false;
 
+  /** Whether speech plays over media playback and microphone recording. */
+  private boolean speakOverMediaAndRecording = false;
+
   /** The text-to-speech screen overlay. */
   private TextToSpeechOverlay ttsOverlay;
 
@@ -551,6 +554,10 @@ public class SpeechControllerImpl implements SpeechController {
         audioManager.abandonAudioFocus(mAudioFocusListener);
       }
     }
+  }
+
+  public void setSpeakOverMediaAndRecording(boolean speak) {
+    this.speakOverMediaAndRecording = speak;
   }
 
   public void setUseIntonation(boolean useIntonation) {
@@ -2159,14 +2166,16 @@ public class SpeechControllerImpl implements SpeechController {
   /** Returns {@code true} if speech should be silenced if audio is playing. */
   @SuppressWarnings("deprecation")
   private boolean shouldSilenceSpeechWhenAudioPlaybackActive(FeedbackItem item) {
-    return !item.hasFlag(FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE)
+    return !speakOverMediaAndRecording
+        && !item.hasFlag(FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE)
         && mDelegate.isAudioPlaybackActive();
   }
 
   /** Returns {@code true} if speech should be silenced if microphone is recording. */
   @SuppressWarnings("deprecation")
   private boolean shouldSilenceSpeechWhenMicrophoneActive(FeedbackItem item) {
-    return !item.hasFlag(FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_MICROPHONE_ACTIVE)
+    return !speakOverMediaAndRecording
+        && !item.hasFlag(FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_MICROPHONE_ACTIVE)
         && mDelegate.isMicrophoneActiveAndHeadphoneOff();
   }
 

@@ -8,6 +8,8 @@
     <issue id="MissingTranslation">
         <ignore regexp="title_pref_mute_speech_while_recording" />
         <ignore regexp="summary_pref_mute_speech_while_recording" />
+        <ignore regexp="title_pref_speak_over_media_and_recording" />
+        <ignore regexp="summary_pref_speak_over_media_and_recording" />
         <ignore regexp="title_pref_category_feedback" />
         <ignore regexp="title_pref_category_typing_and_braille" />
         <ignore regexp="title_pref_category_more" />

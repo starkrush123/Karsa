@@ -226,6 +226,7 @@ Grup **Menghentikan ucapan** mengatur hal yang menghentikan ucapan:
 - **Hentikan ucapan saat menekan Enter**: menekan Enter pada keyboard fisik menghentikan ucapan. Aktif secara default. Tidak tersedia di jam tangan.
 - **Tutupi sensor kedekatan untuk menghentikan ucapan**: menutupi sensor kedekatan akan menghentikan ucapan. Nonaktif secara default. Tidak ditampilkan di TV atau perangkat tanpa sensor kedekatan.
 - **Senyap saat merekam**: saat sebuah aplikasi merekam tanpa headphone terhubung, Karsa hanya berbicara dalam 2 detik setelah sentuhan, gerakan, penekanan tombol, atau input braille, dan diam untuk ucapan lain seperti notifikasi agar tidak ikut terekam. Nonaktif secara default.
+- **Ucapkan saat media dan rekaman**: tetap mengucapkan pengumuman dan petunjuk saat aplikasi memutar media atau merekam dari mikrofon, meski **Senyap saat merekam** aktif. Dikte dan panggilan tetap senyap. Nonaktif secara default.
 
 Pada keyboard fisik, setiap tombol kecuali tombol pengubah, tombol pengunci (lock), dan tombol volume akan menghentikan ucapan, demikian juga semua pintasan dengan Ctrl, Alt, atau Meta. Karakter yang diketik dan tombol Enter mengikuti setelan di atas. Spasi di luar kolom teks selalu menghentikan ucapan.
 

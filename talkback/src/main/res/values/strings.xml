@@ -400,6 +400,10 @@
     <string name="title_pref_mute_speech_while_recording">Quiet while recording</string>
     <!-- Summary of the setting that keeps speech the user did not ask for quiet while another app records with the microphone. [CHAR LIMIT=NONE] -->
     <string name="summary_pref_mute_speech_while_recording">While an app records without headphones connected, Karsa only speaks in answer to your gestures, keys and typing, and stays quiet for things such as notifications, so that they are not recorded.</string>
+    <!-- Title of the setting that keeps announcements and hints speaking while another app plays media or records from the microphone. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_speak_over_media_and_recording">Speak over media and recording</string>
+    <!-- Summary of the setting that keeps announcements and hints speaking while another app plays media or records from the microphone. [CHAR LIMIT=NONE] -->
+    <string name="summary_pref_speak_over_media_and_recording">Keeps announcements and hints speaking while another app plays media or records from the microphone, even with Quiet while recording on. Dictation and calls stay quiet.</string>
     <!--
       Source: Title for the "switch languages" toggle.
       Description: When on, text that an app marks as another language is spoken in that language. [CHAR LIMIT=NONE]
