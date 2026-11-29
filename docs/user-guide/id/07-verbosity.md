@@ -121,6 +121,8 @@ Grup **Pengumuman** menentukan apa yang diucapkan Karsa saat terjadi perubahan:
 
 **Ucapkan saat media diputar**, di atas grup-grup tersebut, mengucapkan pengumuman layar mati dan buka kunci saat media sedang diputar. Nonaktif secara default. Pengumuman layar menyala selalu diucapkan saat media diputar.
 
+Item dalam pengumuman ini dipisahkan oleh **Jeda antarbagian item**. Saat opsi itu nonaktif, item digabungkan dengan koma.
+
 #### Pembacaan status {#verbosity-status-readout}
 
 **Panjang respons** > **Pembacaan status** mencantumkan item yang diucapkan perintah **Ucapkan status**, secara berurutan: **Waktu**, **Baterai**, **Wi-Fi**, **Jaringan seluler**, **Dering dan Jangan Ganggu**, **Mode pesawat**, dan **Layar tersembunyi**. Semuanya aktif secara default. Item dalam keadaan normal, seperti pendering saat berdering, dilewati.

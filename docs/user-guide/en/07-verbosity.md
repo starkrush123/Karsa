@@ -122,6 +122,8 @@ The **Announcements** group sets what Karsa says when something changes:
 
 **Speak during media playback**, above the groups, speaks the screen-off and unlock announcements while media plays. Off by default. The screen-on announcement is always spoken during media playback.
 
+Items in these announcements are separated by **Pause between item parts**. When that is off, they are joined with commas.
+
 #### Status readout {#verbosity-status-readout}
 
 **Verbosity** > **Status readout** lists the items that the **Speak status** command says, in order: **Time**, **Battery**, **Wi-Fi**, **Mobile network**, **Ringer and Do Not Disturb**, **Airplane mode** and **Hidden screen**. All are on by default. Items in their usual state, such as the ringer when it rings, are left out.

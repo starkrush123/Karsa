@@ -612,16 +612,19 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
 
   /**
    * Appends {@code items}, which are in the order {@link ScreenAnnouncementSettings#readoutItems}
-   * gives, with the same wording at the screen turning off or on and the phone being unlocked.
+   * gives, with the same wording at the screen turning off or on and the phone being unlocked. Each
+   * item is a separate part, so Pause between item parts separates them.
    */
   private void appendReadout(SpannableStringBuilder builder, List<ScreenReadoutItem> items) {
     List<StatusItem> status = new ArrayList<>();
     for (ScreenReadoutItem item : items) {
       if (item == ScreenReadoutItem.TIME) {
-        StringBuilderUtils.appendWithSeparator(
-            builder, DateTimeUtils.getScreenOnTime(service, timeFormat));
+        appendReadoutPart(builder, DateTimeUtils.getScreenOnTime(service, timeFormat));
       } else if (item == ScreenReadoutItem.NOTIFICATION_COUNT) {
-        appendNotificationCount(builder);
+        CharSequence count = notificationCountText();
+        if (count != null) {
+          appendReadoutPart(builder, count);
+        }
       } else if (item.getStatus() != null) {
         status.add(item.getStatus());
       }
@@ -629,45 +632,38 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
     appendStatusAnnouncement(builder, status);
   }
 
+  /** Appends one readout part, which the item pause setting separates from the earlier parts. */
+  private static void appendReadoutPart(SpannableStringBuilder builder, CharSequence part) {
+    StringBuilderUtils.appendWithSeparator(
+        builder, /* wrapSeparatorWithIdentifierSpan= */ true, part);
+  }
+
   /**
-   * Appends how many notifications there are, if there are any and Karsa's notification listener
-   * is connected, which needs notification access.
+   * How many notifications there are, if there are any and Karsa's notification listener is
+   * connected, which needs notification access.
    */
-  private void appendNotificationCount(SpannableStringBuilder builder) {
+  private @Nullable CharSequence notificationCountText() {
     Integer count = NotificationListService.countedNotifications(service);
     if (count == null || count <= 0) {
-      return;
+      return null;
     }
-    // A full stop after the time, so that they do not run together.
-    if (builder.length() > 0 && builder.charAt(builder.length() - 1) != '.') {
-      builder.append('.');
-    }
-    StringBuilderUtils.appendWithSeparator(
-        builder,
-        service
-                .getResources()
-                .getQuantityString(R.plurals.template_screen_on_notification_count, count, count)
-            + ".");
+    return service
+        .getResources()
+        .getQuantityString(R.plurals.template_screen_on_notification_count, count, count);
   }
 
   /**
    * Appends the status {@code items}. They are spoken with the time, in one announcement that the
-   * lock screen taking focus cannot interrupt.
+   * lock screen taking focus cannot interrupt. Each item is a separate part.
    */
   private void appendStatusAnnouncement(SpannableStringBuilder builder, List<StatusItem> items) {
     if (statusReader == null || items.isEmpty()) {
       return;
     }
     // The screen turning off or on and unlocking are not requests, so do not ask for permission.
-    String status = statusReader.describe(items, /* askForLocation= */ false);
-    if (status.isEmpty()) {
-      return;
+    for (String status : statusReader.describeItems(items, /* askForLocation= */ false)) {
+      appendReadoutPart(builder, status);
     }
-    // A full stop after the time, and after the status, so that they do not run together.
-    if (builder.length() > 0 && builder.charAt(builder.length() - 1) != '.') {
-      builder.append('.');
-    }
-    StringBuilderUtils.appendWithSeparator(builder, status.endsWith(".") ? status : status + ".");
   }
 
   /**
@@ -711,7 +707,7 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
       }
     }
 
-    StringBuilderUtils.appendWithSeparator(builder, announcement);
+    appendReadoutPart(builder, announcement);
   }
 
   /**

@@ -18,20 +18,26 @@ package com.google.android.accessibility.talkback.monitor;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
 import static org.robolectric.Shadows.shadowOf;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.os.Looper;
 import android.os.PowerManager;
 import android.provider.Settings;
+import android.text.Spanned;
 import com.google.android.accessibility.talkback.ActorState;
 import com.google.android.accessibility.talkback.Feedback;
 import com.google.android.accessibility.talkback.Pipeline.FeedbackReturner;
 import com.google.android.accessibility.talkback.TalkBackService;
 import com.google.android.accessibility.talkback.contextmenu.ListMenuManager;
+import com.google.android.accessibility.talkback.status.StatusReader;
 import com.google.android.accessibility.utils.FormFactorUtils;
 import com.google.android.accessibility.utils.ServiceStateListener;
+import com.google.android.accessibility.utils.SharedPreferencesUtils;
+import com.google.android.accessibility.utils.SpannableUtils;
 import com.google.android.accessibility.utils.monitor.DisplayMonitor;
 import com.google.android.accessibility.utils.monitor.RecentUserInput;
 import com.google.android.accessibility.utils.output.SpeechController;
@@ -84,7 +90,12 @@ public final class WakeRecoveryScreenStateTest {
         new ListMenuManager(service, pipeline, new ActorState(null), null, null, null);
     monitor =
         new RingerModeAndScreenMonitor(
-            menus, pipeline, new CallStateMonitor(service), new DisplayMonitor(service), null, service);
+            menus,
+            pipeline,
+            new CallStateMonitor(service),
+            new DisplayMonitor(service),
+            new StatusReader(service, new BatteryMonitor(service)),
+            service);
     // Monitoring is already running at the captured wake; do not deliver a broadcast in setUp.
     ReflectionHelpers.setField(monitor, "monitoring", true);
   }
@@ -117,6 +128,24 @@ public final class WakeRecoveryScreenStateTest {
     monitor.onSystemInterrupt(() -> completed.run(SpeechController.STATUS_ERROR));
     shadowOf(Looper.getMainLooper()).idle();
     assertEquals(2, announcements.size());
+  }
+
+  @Test
+  public void screenOnReadoutSeparatesItemsWithIdentifierSpans() {
+    SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(service);
+    String wifiKey =
+        ScreenAnnouncementSettings.statusKey(ScreenEvent.SCREEN_ON, ScreenReadoutItem.WIFI);
+    assertNotNull(wifiKey);
+    assertTrue(prefs.edit().putBoolean(wifiKey, true).commit());
+
+    monitor.onDisplayStateChanged(true);
+
+    assertEquals(1, announcements.size());
+    CharSequence text = announcements.get(0).failovers().get(0).speech().text();
+    assertTrue(text instanceof Spanned);
+    assertEquals(
+        1,
+        ((Spanned) text).getSpans(0, text.length(), SpannableUtils.IdentifierSpan.class).length);
   }
 
   @Test

@@ -161,8 +161,11 @@ class StatusReader(private val context: Context, private val batteryMonitor: Bat
     items: List<StatusItem> =
       StatusSettings.enabledItems(SharedPreferencesUtils.getSharedPreferences(context)),
     askForLocation: Boolean = true,
-  ): String =
-    items.mapNotNull { describe(it, askForLocation) }.filter { it.isNotBlank() }.joinToString(", ")
+  ): String = describeItems(items, askForLocation).joinToString(", ")
+
+  /** The description of each of [items] that has something to say, in their order. */
+  fun describeItems(items: List<StatusItem>, askForLocation: Boolean): List<String> =
+    items.mapNotNull { describe(it, askForLocation) }.filter { it.isNotBlank() }
 
   private fun describe(item: StatusItem, askForLocation: Boolean): String? =
     when (item) {

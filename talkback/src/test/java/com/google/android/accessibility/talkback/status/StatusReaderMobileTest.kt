@@ -16,6 +16,7 @@
 
 package com.google.android.accessibility.talkback.status
 
+import android.provider.Settings
 import android.telephony.SubscriptionInfo
 import android.telephony.SubscriptionManager
 import android.telephony.TelephonyManager
@@ -51,6 +52,17 @@ class StatusReaderMobileTest {
   fun oneSimIsReadAsBefore() {
     shadowOf(subscriptions).setActiveSubscriptionInfos(sim(1, 0, "SIM 1"))
     assertEquals("Vodafone, LTE", reader.describe(listOf(StatusItem.MOBILE)))
+  }
+
+  @Test
+  fun describeItemsKeepsEachItemSeparate() {
+    Settings.Global.putInt(context.contentResolver, Settings.Global.AIRPLANE_MODE_ON, 1)
+    val items = listOf(StatusItem.WIFI, StatusItem.AIRPLANE_MODE)
+    assertEquals(
+      listOf("Wi-Fi not connected", "Airplane mode"),
+      reader.describeItems(items, askForLocation = false),
+    )
+    assertEquals("Wi-Fi not connected, Airplane mode", reader.describe(items, askForLocation = false))
   }
 
   @Test
