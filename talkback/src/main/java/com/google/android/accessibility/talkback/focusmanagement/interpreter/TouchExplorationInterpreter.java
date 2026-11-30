@@ -85,6 +85,9 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
    */
   private @Nullable AccessibilityNodeInfoCompat emptyTouchedNode;
 
+  /** Whether the finger last explored a part of the screen with nothing to focus. */
+  private boolean touchingEmptyArea;
+
   /**
    * How late a hover must be to be set aside rather than handled. Normal exploring keeps up, so it
    * is unchanged.
@@ -125,6 +128,11 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
       throw new IllegalArgumentException("Listener must not be null.");
     }
     listeners.add(listener);
+  }
+
+  /** Returns whether touch exploration last found nothing to focus under the finger. */
+  public boolean isTouchingEmptyArea() {
+    return touchingEmptyArea;
   }
 
   @Override
@@ -212,6 +220,7 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
     postDelayHandler.executePendingTouchEndAction();
     setLastTouchedNode(/*touchedNode= */ null);
     postDelayHandler.cancelPendingEmptyTouchAction(/* dispatchPendingActionImmediately= */ false);
+    touchingEmptyArea = false;
     LogUtils.v(
         TAG,
         "handleTouchInteractionStartEvent: TOUCH_INTERACTION_START,"
@@ -229,6 +238,7 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
     setLastTouchedNode(/*touchedNode= */ null);
     // Dispatch pending empty touch action immediately.
     postDelayHandler.cancelPendingEmptyTouchAction(/* dispatchPendingActionImmediately= */ true);
+    touchingEmptyArea = false;
     LogUtils.v(
         TAG,
         "handleTouchInteractionEndEvent: TOUCH_INTERACTION_END," + " touchedFocusableNode=null");
@@ -277,6 +287,7 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
     }
 
     setLastTouchedNode(touchedNode);
+    touchingEmptyArea = false;
 
     final AccessibilityNodeInfoCompat touchedFocusableNode =
         AccessibilityNodeInfoUtils.findFocusFromHover(touchedNode);
@@ -324,6 +335,7 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
     emptyTouchedNode = null;
     @Nullable AccessibilityNodeInfoCompat item =
         touched == null ? null : HoverlessWindows.itemUnderFinger(touched);
+    touchingEmptyArea = item == null;
     LogUtils.v(TAG, "dispatchEmptyTouchAction: HOVER_ENTER, touchedFocusableNode=%s", item);
     if (dispatchTouchExplorationAction(
             new TouchExplorationAction(TouchExplorationAction.HOVER_ENTER, item), eventId)

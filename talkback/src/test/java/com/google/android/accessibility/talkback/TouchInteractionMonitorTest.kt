@@ -50,6 +50,7 @@ import com.google.android.accessibility.utils.gestures.GestureConfiguration
 import com.google.android.accessibility.utils.gestures.GestureManifold
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -110,6 +111,24 @@ class TouchInteractionMonitorTest {
 
     override fun onGestureDetectionStarted() {
       threads.add(Thread.currentThread())
+    }
+
+    var touchingEmptyArea = false
+    override fun isTouchingEmptyArea(): Boolean = touchingEmptyArea
+
+    var feedbackSink: Pipeline.FeedbackReturner? = null
+    override fun getFeedbackReturner(): Pipeline.FeedbackReturner? = feedbackSink
+  }
+
+  /** Records the empty area sound the monitor repeats while the finger moves. */
+  class RecordingFeedbackReturner : Pipeline.FeedbackReturner {
+    val sounds = mutableListOf<Pair<Int, Long>>()
+
+    override fun returnFeedback(feedback: Feedback): Boolean {
+      feedback.failovers().forEach { part ->
+        part.sound()?.let { sounds.add(it.resourceId() to SystemClock.uptimeMillis()) }
+      }
+      return true
     }
   }
 
@@ -847,5 +866,61 @@ class TouchInteractionMonitorTest {
     runUntil(600)
 
     assertEquals(0, service.tapsToType)
+  }
+
+  @Test
+  fun emptyAreaSoundRepeatsAtMostEvery100MsWhileTheFingerMoves() {
+    val feedback = RecordingFeedbackReturner()
+    service.feedbackSink = feedback
+    service.touchingEmptyArea = true
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 300f, 1800f, 1)
+    stateChangeAt(STATE_TOUCH_EXPLORING, 10)
+    for (i in 0..40) {
+      touchAt(ACTION_MOVE, 300f + i * 10f, 1800f, 100L + i * 10L)
+    }
+    touchAt(ACTION_UP, 700f, 1800f, 520)
+    runUntil(600)
+
+    assertEquals(R.raw.view_entered, feedback.sounds.first().first)
+    assertTrue("no repeat", feedback.sounds.size >= 4)
+    feedback.sounds.zipWithNext().forEach { (before, after) ->
+      val gap = after.second - before.second
+      assertTrue("repeated after $gap ms", gap >= 100)
+    }
+  }
+
+  @Test
+  fun emptyAreaSoundIsQuietWhileTheFingerRests() {
+    val feedback = RecordingFeedbackReturner()
+    service.feedbackSink = feedback
+    service.touchingEmptyArea = true
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 300f, 1800f, 1)
+    stateChangeAt(STATE_TOUCH_EXPLORING, 10)
+    for (i in 0..20) {
+      touchAt(ACTION_MOVE, 300f, 1800f, 100L + i * 20L)
+    }
+    touchAt(ACTION_UP, 300f, 1800f, 520)
+    runUntil(600)
+
+    assertEquals(0, feedback.sounds.size)
+  }
+
+  @Test
+  fun emptyAreaSoundIsQuietWhileAnItemIsUnderTheFinger() {
+    val feedback = RecordingFeedbackReturner()
+    service.feedbackSink = feedback
+    service.touchingEmptyArea = false
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 300f, 1800f, 1)
+    stateChangeAt(STATE_TOUCH_EXPLORING, 10)
+    for (i in 0..40) {
+      touchAt(ACTION_MOVE, 300f + i * 10f, 1800f, 100L + i * 10L)
+    }
+    touchAt(ACTION_UP, 700f, 1800f, 520)
+    runUntil(600)
+
+    assertEquals(0, feedback.sounds.size)
   }
 }

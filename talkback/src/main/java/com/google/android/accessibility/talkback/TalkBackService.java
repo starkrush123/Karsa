@@ -6479,6 +6479,12 @@ public class TalkBackService extends AccessibilityServiceCompat
     SyntheticTouches.setDetectionRegistered(false);
   }
 
+  /** Returns whether touch exploration last found nothing to focus under the finger. */
+  public boolean isTouchingEmptyArea() {
+    return touchExplorationInterpreter != null
+        && touchExplorationInterpreter.isTouchingEmptyArea();
+  }
+
   /** Public for the Karsa AI module, which runs outside this package. */
   public Pipeline.@Nullable FeedbackReturner getFeedbackReturner() {
     if (pipeline != null) {

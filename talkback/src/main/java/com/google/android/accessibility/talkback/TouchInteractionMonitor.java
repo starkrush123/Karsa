@@ -192,6 +192,10 @@ public class TouchInteractionMonitor
         UserInterface.UserInputEventListener {
   /** How far, in pixels, a finger exploring Gboard moves before the node under it is found again. */
   private static final int KEYBOARD_EXPLORE_STEP_PX = 6;
+
+  // The empty area sound repeats at most every 100 ms; the 2 dp step keeps a resting finger quiet.
+  private static final long EMPTY_AREA_SOUND_INTERVAL_MS = 100;
+  private static final float EMPTY_AREA_SOUND_STEP_DP = 2f;
   // How often the characters of Gboard's popup are fetched while it has none, since they can come
   // after the event of the popup opening.
   private static final int MAX_GBOARD_POPUP_FETCHES = 5;
@@ -421,6 +425,11 @@ public class TouchInteractionMonitor
   private int gboardPopupFetches;
   private float lastFingerX;
   private float lastFingerY;
+  // When and where the empty area sound last played, and whether the finger is over empty space.
+  private long lastEmptyAreaSoundMs;
+  private float lastEmptyAreaSoundX;
+  private float lastEmptyAreaSoundY;
+  private boolean onEmptyArea;
   // Whether the finger was last within LIFT_CANCEL_ZONE_CM of an edge of the screen.
   private boolean fingerAtScreenEdge;
   private float lastExploredX;
@@ -947,6 +956,14 @@ public class TouchInteractionMonitor
   @Override
   public void onMotionEvent(MotionEvent event) {
     int action = event == null ? -1 : event.getActionMasked();
+    if (action == ACTION_DOWN) {
+      // A new touch starts the repeat measurement from where the finger landed.
+      onEmptyArea = false;
+      lastEmptyAreaSoundX = event.getX();
+      lastEmptyAreaSoundY = event.getY();
+    } else if (action == ACTION_MOVE) {
+      repeatEmptyAreaSound(event);
+    }
     if (action == ACTION_DOWN || action == ACTION_POINTER_DOWN) {
       fingerDownWhileInteracting = true;
     }
@@ -1081,6 +1098,53 @@ public class TouchInteractionMonitor
       return;
     }
     handleAfterCornerTaps(event);
+  }
+
+  /**
+   * Plays the empty area sound again as the finger crosses empty space. Touch exploration reports a
+   * new hover only when the item under the finger changes, so this needs the raw motion events.
+   */
+  private void repeatEmptyAreaSound(MotionEvent event) {
+    if (state != STATE_TOUCH_EXPLORING
+        || !fingerDown
+        || event.getPointerCount() != 1
+        || exploringKeyboard
+        || followingHeldTouch
+        || passingSyntheticTouch
+        || ignoringLockedTouch) {
+      onEmptyArea = false;
+      return;
+    }
+    if (!service.isTouchingEmptyArea()) {
+      onEmptyArea = false;
+      return;
+    }
+    long now = SystemClock.uptimeMillis();
+    if (!onEmptyArea) {
+      // Entering empty space already played the sound; wait a full interval before repeating it.
+      onEmptyArea = true;
+      lastEmptyAreaSoundMs = now;
+      lastEmptyAreaSoundX = event.getX();
+      lastEmptyAreaSoundY = event.getY();
+      return;
+    }
+    if (now - lastEmptyAreaSoundMs < EMPTY_AREA_SOUND_INTERVAL_MS) {
+      return;
+    }
+    float step = EMPTY_AREA_SOUND_STEP_DP * context.getResources().getDisplayMetrics().density;
+    float dx = event.getX() - lastEmptyAreaSoundX;
+    float dy = event.getY() - lastEmptyAreaSoundY;
+    if (dx * dx + dy * dy < step * step) {
+      return;
+    }
+    Pipeline.@Nullable FeedbackReturner feedback = service.getFeedbackReturner();
+    if (feedback == null) {
+      return;
+    }
+    lastEmptyAreaSoundMs = now;
+    lastEmptyAreaSoundX = event.getX();
+    lastEmptyAreaSoundY = event.getY();
+    feedback.returnFeedback(Performance.EVENT_ID_UNTRACKED, Feedback.sound(R.raw.view_entered));
   }
 
   /** Handles an event that neither an edge swipe nor corner taps keep. */
