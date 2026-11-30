@@ -115,15 +115,19 @@ public class FocusActionRecord {
       @Nullable Supplier<NodePathDescription> pathReader) {
     this.focusedNode = focusedNode;
     if (executor != null) {
+      boolean deferSiblings = pathReader != null || WebInterfaceUtils.supportsWebActions(focusedNode);
       AccessibilityNodeInfoCompat copy = AccessibilityNodeInfoCompat.obtain(focusedNode);
-      deferredWebPath = new DeferredWebPath(
-          executor, pathReader != null ? pathReader
-              : () -> NodePathDescription.obtainWithoutSiblingContext(copy));
+      Supplier<NodePathDescription> reader =
+          pathReader != null
+              ? pathReader
+              : deferSiblings
+                  ? () -> NodePathDescription.obtainWithoutSiblingContext(copy)
+                  : () -> NodePathDescription.obtain(copy);
+      deferredWebPath = new DeferredWebPath(executor, reader, deferSiblings);
       nodePathDescription = null;
       siblingContext = null;
     } else if (WebInterfaceUtils.supportsWebActions(focusedNode)) {
-      // Web content is where the path is deepest, and where swipes are answered by the page itself,
-      // without a reading order that would make the app's nodes ready for the path.
+      // Defer ancestor sibling reads because deep web trees block the next swipe.
       nodePathDescription = NodePathDescription.obtainWithoutSiblingContext(focusedNode);
       siblingContext = new PathWithSiblingContext(nodePathDescription);
       deferredWebPath = null;
@@ -178,7 +182,12 @@ public class FocusActionRecord {
 
   private @NonNull NodePathDescription getNodePathDescription(
       Deadline deadline, NodePathDescription.Recovery recovery) {
-    if (deferredWebPath != null) return deferredWebPath.get(deadline).withSiblings.get(deadline, recovery);
+    if (deferredWebPath != null) {
+      RecordedWebPath recorded = deferredWebPath.get(deadline);
+      return recorded.withSiblings == null
+          ? recorded.base
+          : recorded.withSiblings.get(deadline, recovery);
+    }
     return siblingContext == null ? Objects.requireNonNull(nodePathDescription)
         : siblingContext.get(deadline, recovery);
   }
@@ -518,12 +527,13 @@ public class FocusActionRecord {
   private static boolean canReadPathInBackground(AccessibilityNodeInfoCompat node) {
     return Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
         && node.getWindowId() >= 0
-        && WebInterfaceUtils.supportsWebActions(node)
-        && !PackageManagerUtils.isTalkBackPackage(node.getPackageName());
+        && !PackageManagerUtils.isTalkBackPackage(node.getPackageName())
+        && (WebInterfaceUtils.supportsWebActions(node)
+            || node.getClass() == AccessibilityNodeInfoCompat.class);
   }
 
-  // Path reads may themselves use the independent query workers, so they have a separate pool.
-  private static final NodeQueryExecutor PATH_EXECUTOR = new NodeQueryExecutor("WebFocusPath", 4, 16);
+  // Path reads may use independent query workers, so they keep a separate pool.
+  private static final NodeQueryExecutor PATH_EXECUTOR = new NodeQueryExecutor("FocusPath", 4, 16);
 
   public static void startNodeQueries() { PATH_EXECUTOR.start(); }
 
@@ -534,22 +544,23 @@ public class FocusActionRecord {
 
   private static final class RecordedWebPath {
     final NodePathDescription base;
-    final PathWithSiblingContext withSiblings;
-    RecordedWebPath(NodePathDescription base) {
+    final @Nullable PathWithSiblingContext withSiblings;
+    RecordedWebPath(NodePathDescription base, boolean deferSiblings) {
       this.base = base;
-      withSiblings = new PathWithSiblingContext(base);
+      withSiblings = deferSiblings ? new PathWithSiblingContext(base) : null;
     }
   }
 
-  /** Copies share one completed snapshot and its original deferred sibling context. */
+  /** Copies share one completed snapshot and its optional deferred sibling context. */
   private static final class DeferredWebPath {
     final FutureTask<RecordedWebPath> task;
     final Executor executor;
-    DeferredWebPath(Executor executor, Supplier<NodePathDescription> reader) {
+    DeferredWebPath(
+        Executor executor, Supplier<NodePathDescription> reader, boolean deferSiblings) {
       this.executor = executor;
       task = new FutureTask<>(() -> {
-        Trace.beginSection("WebFocusPath.capture");
-        try { return new RecordedWebPath(reader.get()); }
+        Trace.beginSection("FocusPath.capture");
+        try { return new RecordedWebPath(reader.get(), deferSiblings); }
         finally { Trace.endSection(); }
       });
       try { executor.execute(task); }
@@ -574,14 +585,13 @@ public class FocusActionRecord {
             deadline.remainingMs()), TimeUnit.MILLISECONDS);
       } catch (InterruptedException | TimeoutException e) {
         if (e instanceof InterruptedException) Thread.currentThread().interrupt();
-        // The capture keeps running for a later caller with a longer budget, such as a
-        // restoration started right after a swipe. Only this caller goes without a path.
-        LogUtils.w(TAG, "Web focus path was not available within its budget: %s", e);
-        return new RecordedWebPath(NodePathDescription.empty());
+        // Keep the capture running for later callers with a longer budget.
+        LogUtils.w(TAG, "Focus path was not available within its budget: %s", e);
+        return new RecordedWebPath(NodePathDescription.empty(), false);
       } catch (ExecutionException | CancellationException e) {
-        LogUtils.w(TAG, "Web focus path could not be captured: %s", e);
-        // Pin the fallback for copies and future callers: the capture cannot complete.
-        result = new RecordedWebPath(NodePathDescription.empty());
+        LogUtils.w(TAG, "Focus path could not be captured: %s", e);
+        // Pin the fallback so copies and equality stay consistent.
+        result = new RecordedWebPath(NodePathDescription.empty(), false);
       }
       resolved.compareAndSet(null, result);
       return resolved.get();

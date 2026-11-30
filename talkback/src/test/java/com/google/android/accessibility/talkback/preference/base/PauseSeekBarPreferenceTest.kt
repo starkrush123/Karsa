@@ -17,14 +17,22 @@
 package com.google.android.accessibility.talkback.preference.base
 
 import android.content.Context
+import android.os.Looper
 import android.view.View
+import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.SeekBar
 import android.widget.TextView
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import androidx.preference.PreferenceRecyclerViewAccessibilityDelegate
 import androidx.preference.PreferenceViewHolder
+import androidx.preference.SeekBarPreference
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.accessibility.material.preference.AccessibilitySeekBarPreference
 import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.utils.preference.BasePreferencesFragment
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -34,6 +42,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
@@ -144,5 +153,105 @@ class PauseSeekBarPreferenceTest {
       context.getString(R.string.value_item_pause_off),
       ViewCompat.getStateDescription(row.root),
     )
+  }
+
+  @Test
+  fun recyclerViewWithBasePreferencesDelegate_preservesSliderNodeAndActions() {
+    val context = RuntimeEnvironment.getApplication()
+    val pref =
+      AccessibilitySeekBarPreference(context).apply {
+        key = "pref_speech_volume"
+        title = "Speech volume"
+        min = 25
+        max = 100
+        value = 75
+      }
+    val row = bindInsideRecyclerView(context, pref, useLegacyPreferenceDelegate = false)
+
+    val info = AccessibilityNodeInfoCompat.obtain()
+    ViewCompat.onInitializeAccessibilityNodeInfo(row, info)
+    assertEquals(SeekBar::class.java.name, info.className)
+    assertEquals("Speech volume", info.contentDescription)
+    assertNotNull(info.rangeInfo)
+    assertTrue(
+      ViewCompat.performAccessibilityAction(
+        row,
+        AccessibilityNodeInfoCompat.ACTION_SCROLL_FORWARD,
+        null,
+      )
+    )
+    assertTrue(pref.value > 75)
+  }
+
+  @Suppress("DEPRECATION")
+  @Test
+  fun recyclerViewWithLegacyPreferenceDelegate_reattachesSliderDelegateAfterBind() {
+    val context = RuntimeEnvironment.getApplication()
+    val pref =
+      PauseSeekBarPreference(context).apply {
+        key = "pref_item_pause_ms"
+        title = context.getString(R.string.title_pref_item_pause_ms)
+        value = 20
+      }
+    val row = bindInsideRecyclerView(context, pref, useLegacyPreferenceDelegate = true)
+    shadowOf(Looper.getMainLooper()).idle()
+
+    val info = AccessibilityNodeInfoCompat.obtain()
+    ViewCompat.onInitializeAccessibilityNodeInfo(row, info)
+    assertEquals(SeekBar::class.java.name, info.className)
+    assertEquals(pref.title, info.contentDescription)
+    assertEquals(context.getString(R.string.template_milliseconds, 20), info.stateDescription)
+    assertTrue(
+      ViewCompat.performAccessibilityAction(
+        row,
+        AccessibilityNodeInfoCompat.ACTION_SCROLL_FORWARD,
+        null,
+      )
+    )
+    assertEquals(30, pref.value)
+  }
+
+  @Suppress("DEPRECATION")
+  private fun bindInsideRecyclerView(
+    context: Context,
+    pref: SeekBarPreference,
+    useLegacyPreferenceDelegate: Boolean,
+  ): View {
+    val recyclerView =
+      RecyclerView(context).apply {
+        layoutManager = LinearLayoutManager(context)
+        setAccessibilityDelegateCompat(
+          if (useLegacyPreferenceDelegate) {
+            PreferenceRecyclerViewAccessibilityDelegate(this)
+          } else {
+            BasePreferencesFragment.PreferenceItemAccessibilityDelegate(this)
+          }
+        )
+        adapter =
+          object : RecyclerView.Adapter<PreferenceViewHolder>() {
+            override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PreferenceViewHolder {
+              val root = LinearLayout(context)
+              root.addView(TextView(context).apply { id = android.R.id.title })
+              root.addView(TextView(context).apply { id = android.R.id.summary })
+              root.addView(SeekBar(context).apply { id = androidx.preference.R.id.seekbar })
+              root.addView(TextView(context).apply { id = androidx.preference.R.id.seekbar_value })
+              val ctor = PreferenceViewHolder::class.java.getDeclaredConstructor(View::class.java)
+              ctor.isAccessible = true
+              return ctor.newInstance(root)
+            }
+
+            override fun onBindViewHolder(holder: PreferenceViewHolder, position: Int) {
+              pref.onBindViewHolder(holder)
+            }
+
+            override fun getItemCount(): Int = 1
+          }
+      }
+    recyclerView.measure(
+      View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY),
+      View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.EXACTLY),
+    )
+    recyclerView.layout(0, 0, 1080, 1920)
+    return recyclerView.getChildAt(0)
   }
 }

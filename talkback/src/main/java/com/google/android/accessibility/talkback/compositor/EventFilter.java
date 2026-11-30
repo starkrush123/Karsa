@@ -66,8 +66,6 @@ public class EventFilter {
 
   private static final String TAG = "EventFilter";
 
-  ///////////////////////////////////////////////////////////////////////////////////
-  // Member variables
   private final Context context;
   private final Compositor compositor;
   private VoiceActionDelegate voiceActionDelegate;
@@ -103,8 +101,14 @@ public class EventFilter {
   private BooleanSupplier fingerDown = () -> false;
   // The node that accessibility focus last moved to, as far as this filter knows.
   private @Nullable AccessibilityNodeInfoCompat lastFocusedNode;
+  private @Nullable AccessibilityNodeInfoCompat pendingSecondaryPivot;
+  private @Nullable AccessibilityNodeInfoCompat pendingSecondaryNext1;
+  private @SearchDirection int pendingSecondaryDirection = TraversalStrategy.SEARCH_FOCUS_FORWARD;
   private final Handler handler = new Handler(Looper.getMainLooper());
-  private final Runnable prepareSwipeTargets = this::prepareSwipeTargets;
+  private final Runnable preparePrimaryTarget = this::preparePrimaryTarget;
+  private final Runnable prepareSecondaryTargets = this::prepareSecondaryTargets;
+  private int cachedImeWindowId = AccessibilityWindowInfoUtils.WINDOW_ID_NONE;
+  private boolean cachedWindowIsIme;
 
   // Post immediately after focus moves so rapid consecutive swipes still hit prepared speech.
   private static final long PREPARE_DELAY_MS = 0;
@@ -153,9 +157,6 @@ public class EventFilter {
   private @Nullable AccessibilityNodeInfoCompat failedFocusNode;
   private long failedFocusTime;
 
-  // /////////////////////////////////////////////////////////////////////////////////
-  // Construction
-
   public EventFilter(
       Context context,
       Compositor compositor,
@@ -168,9 +169,6 @@ public class EventFilter {
     this.globalVariables = globalVariables;
     this.earlyFocusSpeech = earlyFocusSpeech;
   }
-
-  ///////////////////////////////////////////////////////////////////////////////////
-  // Methods
 
   /** Sets what keeps the caller of incoming calls for Announce caller and Say caller. */
   public void setCallerAnnouncer(@Nullable CallerAnnouncer announcer) {
@@ -204,10 +202,17 @@ public class EventFilter {
    * brought the next item on screen.
    */
   public void prepareSwipeTargetsNow() {
-    handler.removeCallbacks(prepareSwipeTargets);
+    cancelTargetPreparation();
     if (targetPredictor != null && lastFocusedNode != null) {
-      handler.post(prepareSwipeTargets);
+      handler.post(preparePrimaryTarget);
     }
+  }
+
+  private void cancelTargetPreparation() {
+    handler.removeCallbacks(preparePrimaryTarget);
+    handler.removeCallbacks(prepareSecondaryTargets);
+    pendingSecondaryPivot = null;
+    pendingSecondaryNext1 = null;
   }
 
   public void setTargetPredictor(@Nullable TargetPredictor predictor) {
@@ -253,7 +258,12 @@ public class EventFilter {
       return;
     }
 
-    if (event.getEventType() == AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED) {
+    int incomingType = event.getEventType();
+    if (incomingType == AccessibilityEvent.TYPE_WINDOWS_CHANGED
+        || incomingType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
+      cachedImeWindowId = AccessibilityWindowInfoUtils.WINDOW_ID_NONE;
+    }
+    if (incomingType == AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED) {
       // The focus moved without being spoken early, so the prepared announcements are of no use.
       PreparedFocusSpeech.clear();
       @Nullable AccessibilityNodeInfoCompat focused = AccessibilityEventUtils.sourceCompat(event);
@@ -469,20 +479,25 @@ public class EventFilter {
     AccessibilityNodeInfoCompat node;
     if (prepared != null) {
       node = prepared.getNode();
+      if (node.getWindowId() != globalVariables.getCurrentWindowId()) {
+        return false;
+      }
     } else if (TraversalTreeCache.holdsCurrent(focusedNode)) {
       node = focusedNode;
+      if (!shouldSpeakFocusBeforeAction(node)) {
+        return false;
+      }
     } else {
-      // Read the node again from the app, as after the action. Before the action, the app has no
-      // new focus to draw first.
-      @SuppressWarnings("deprecation") // obtain(): copy, so that the saved node is left as it was.
+      // Refresh from the app before the focus action because the app has not redrawn focus yet.
+      @SuppressWarnings("deprecation") // Copy so the cached node stays unchanged.
       AccessibilityNodeInfoCompat copy = AccessibilityNodeInfoCompat.obtain(focusedNode);
       if (!copy.refresh()) {
         return false;
       }
       node = copy;
-    }
-    if (!shouldSpeakFocusBeforeAction(node)) {
-      return false;
+      if (!shouldSpeakFocusBeforeAction(node)) {
+        return false;
+      }
     }
     AccessibilityEvent event = focusEventFor(node);
     EventInterpretation eventInterpreted = focusInterpretation(info);
@@ -733,15 +748,26 @@ public class EventFilter {
     if (!WebInterfaceUtils.supportsWebActions(node) && isNamedOnlyByFocusEvent(node)) {
       return false;
     }
-    AccessibilityWindowInfo window = AccessibilityNodeInfoUtils.getWindow(node.unwrap());
-    if (AccessibilityWindowInfoUtils.getType(window)
-        == AccessibilityWindowInfo.TYPE_INPUT_METHOD) {
+    if (isImeWindow(node)) {
       return false;
     }
-    // An item only partly on screen, which the swipe is about to scroll into view, can have all
-    // its text in children still off screen, which descriptions leave out unless they are spoken
-    // as they will be after the scroll. Otherwise the app's event, after the scroll, says it.
+    // Wait for the app's post-scroll event when a partly visible item has off-screen children.
     return speakItemsBeforeScroll || !hasChildOffScreen(node);
+  }
+
+  private boolean isImeWindow(AccessibilityNodeInfoCompat node) {
+    int windowId = node.getWindowId();
+    if (windowId != AccessibilityWindowInfoUtils.WINDOW_ID_NONE && windowId == cachedImeWindowId) {
+      return cachedWindowIsIme;
+    }
+    AccessibilityWindowInfo window = AccessibilityNodeInfoUtils.getWindow(node.unwrap());
+    boolean isIme =
+        AccessibilityWindowInfoUtils.getType(window) == AccessibilityWindowInfo.TYPE_INPUT_METHOD;
+    if (windowId != AccessibilityWindowInfoUtils.WINDOW_ID_NONE && window != null) {
+      cachedImeWindowId = windowId;
+      cachedWindowIsIme = isIme;
+    }
+    return isIme;
   }
 
   /**
@@ -772,17 +798,17 @@ public class EventFilter {
   /** Prepares the announcement of the node after {@code node}, which focus just moved to. */
   private void onFocusMoved(AccessibilityNodeInfoCompat node) {
     lastFocusedNode = node;
-    handler.removeCallbacks(prepareSwipeTargets);
+    cancelTargetPreparation();
     if (targetPredictor != null) {
-      handler.postDelayed(prepareSwipeTargets, PREPARE_DELAY_MS);
+      handler.postDelayed(preparePrimaryTarget, PREPARE_DELAY_MS);
     }
   }
 
   /**
-   * Precomputes announcements in the last swipe direction (two steps ahead) and the opposite
-   * direction (one step) so both rapid swiping and sudden reversals speak without recomputing.
+   * Precomputes the immediate next target first so rapid swipes are not stalled behind secondary
+   * lookahead, then posts step-2 and opposite-direction preparation in a separate message.
    */
-  private void prepareSwipeTargets() {
+  private void preparePrimaryTarget() {
     @Nullable AccessibilityNodeInfoCompat pivot = lastFocusedNode;
     if (pivot == null || targetPredictor == null) {
       return;
@@ -793,14 +819,35 @@ public class EventFilter {
       return;
     }
     int primaryDirection = lastDirection.getAsInt();
+    @Nullable AccessibilityNodeInfoCompat next1 = predictTargetSafe(pivot, primaryDirection);
+    if (next1 != null && !PreparedFocusSpeech.has(next1)) {
+      prepareSingleTarget(pivot, next1);
+    }
+    pendingSecondaryPivot = pivot;
+    pendingSecondaryNext1 = next1;
+    pendingSecondaryDirection = primaryDirection;
+    handler.post(prepareSecondaryTargets);
+  }
+
+  private void prepareSecondaryTargets() {
+    @Nullable AccessibilityNodeInfoCompat pivot = pendingSecondaryPivot;
+    @Nullable AccessibilityNodeInfoCompat next1 = pendingSecondaryNext1;
+    int primaryDirection = pendingSecondaryDirection;
+    pendingSecondaryPivot = null;
+    pendingSecondaryNext1 = null;
+    if (pivot == null || !pivot.equals(lastFocusedNode) || targetPredictor == null) {
+      return;
+    }
+    if (fingerDown.getAsBoolean() && !TraversalTreeCache.holdsCurrent(pivot)) {
+      return;
+    }
+    if (next1 != null) {
+      prepareChainedSecondTarget(pivot, next1, primaryDirection);
+    }
     int oppositeDirection =
         primaryDirection == TraversalStrategy.SEARCH_FOCUS_BACKWARD
             ? TraversalStrategy.SEARCH_FOCUS_FORWARD
             : TraversalStrategy.SEARCH_FOCUS_BACKWARD;
-    @Nullable AccessibilityNodeInfoCompat next1 = predictTargetSafe(pivot, primaryDirection);
-    if (next1 != null) {
-      prepareChainedTargets(pivot, next1, primaryDirection);
-    }
     @Nullable AccessibilityNodeInfoCompat opposite = predictTargetSafe(pivot, oppositeDirection);
     if (opposite != null && !opposite.equals(next1) && !PreparedFocusSpeech.has(opposite)) {
       prepareSingleTarget(pivot, opposite);
@@ -821,40 +868,41 @@ public class EventFilter {
   }
 
   /**
-   * Prepares [next1] from [pivot] and chains [next2] from [next1] while keeping collection and
-   * container state transitions accurate, then restores [globalVariables].
+   * Advances state through [next1] to precompute [next2] with accurate collection and container
+   * transitions, then restores [globalVariables].
    */
-  private void prepareChainedTargets(
+  private void prepareChainedSecondTarget(
       AccessibilityNodeInfoCompat pivot,
       AccessibilityNodeInfoCompat next1,
       @SearchDirection int direction) {
     if (globalVariables.hasSkipFocusProcessing()) {
       return;
     }
-    AccessibilityNodeInfoCompat node1 = resolveNodeForPrepare(next1);
-    if (node1 == null || !shouldSpeakFocusEarly(node1)) {
+    boolean fromCache1 = TraversalTreeCache.holdsCurrent(next1);
+    if (fingerDown.getAsBoolean() && !fromCache1) {
       return;
     }
-    boolean fromCache1 = TraversalTreeCache.holdsCurrent(next1);
+    @Nullable AccessibilityNodeInfoCompat next2 = predictTargetSafe(next1, direction);
+    if (next2 == null
+        || next2.equals(pivot)
+        || next2.equals(next1)
+        || PreparedFocusSpeech.has(next2)) {
+      return;
+    }
+    AccessibilityNodeInfoCompat node1 = resolveNodeForPrepare(next1);
+    AccessibilityNodeInfoCompat node2 = resolveNodeForPrepare(next2);
+    if (node1 == null
+        || node2 == null
+        || !shouldSpeakFocusEarly(node1)
+        || !shouldSpeakFocusEarly(node2)) {
+      return;
+    }
     GlobalVariables.SavedFocusState saved = globalVariables.saveFocusState();
     try {
-      if (!PreparedFocusSpeech.has(next1)) {
-        computeAndStorePrepared(node1, pivot, fromCache1);
-      } else {
-        // Advance focus state to node1 so step 2 sees the same collection and container state.
-        AccessibilityEvent event1 = focusEventFor(node1);
-        globalVariables.updateStateFromFocusedNode(node1);
-        globalVariables.updateCollectionStateFromFocusedNode(node1, event1);
-      }
-      if (!fingerDown.getAsBoolean() || fromCache1) {
-        @Nullable AccessibilityNodeInfoCompat next2 = predictTargetSafe(next1, direction);
-        if (next2 != null && !next2.equals(pivot) && !next2.equals(next1) && !PreparedFocusSpeech.has(next2)) {
-          AccessibilityNodeInfoCompat node2 = resolveNodeForPrepare(next2);
-          if (node2 != null && shouldSpeakFocusEarly(node2)) {
-            computeAndStorePrepared(node2, next1, TraversalTreeCache.holdsCurrent(next2));
-          }
-        }
-      }
+      AccessibilityEvent event1 = focusEventFor(node1);
+      globalVariables.updateStateFromFocusedNode(node1);
+      globalVariables.updateCollectionStateFromFocusedNode(node1, event1);
+      computeAndStorePrepared(node2, next1, TraversalTreeCache.holdsCurrent(next2));
     } catch (RuntimeException e) {
       LogUtils.e(TAG, "Cannot prepare focus speech: %s", e);
     } finally {

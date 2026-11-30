@@ -38,6 +38,19 @@ class NotificationShadeTest {
       isNotificationShadeOpen(
         listOf(window(Rect(0, 0, 1080, 2280), SYSTEM_UI, active = true)),
         keyguardLocked = false,
+        displayWidth = DISPLAY_WIDTH,
+        displayHeight = DISPLAY_HEIGHT,
+      )
+    )
+  }
+
+  @Test
+  fun inactiveFullShadeWindowIsStillThePanel() {
+    assertTrue(
+      isNotificationShadeOpen(
+        listOf(window(Rect(0, 0, 1080, 2280), SYSTEM_UI, active = false)),
+        keyguardLocked = false,
+        displayWidth = DISPLAY_WIDTH,
         displayHeight = DISPLAY_HEIGHT,
       )
     )
@@ -49,17 +62,38 @@ class NotificationShadeTest {
       isNotificationShadeOpen(
         listOf(window(Rect(0, 0, 1080, 80), SYSTEM_UI, active = true)),
         keyguardLocked = false,
+        displayWidth = DISPLAY_WIDTH,
         displayHeight = DISPLAY_HEIGHT,
       )
     )
   }
 
   @Test
-  fun inactivePanelIsNotThePanel() {
+  fun landscapeNavigationBarIsNotThePanel() {
     assertFalse(
       isNotificationShadeOpen(
-        listOf(window(Rect(0, 0, 1080, 2280), SYSTEM_UI, active = false)),
+        listOf(window(Rect(2200, 0, 2340, 1080), SYSTEM_UI, active = true)),
         keyguardLocked = false,
+        displayWidth = DISPLAY_HEIGHT,
+        displayHeight = DISPLAY_WIDTH,
+      )
+    )
+  }
+
+  @Test
+  fun nonSystemWindowIsNotThePanel() {
+    assertFalse(
+      isNotificationShadeOpen(
+        listOf(
+          window(
+            Rect(0, 0, 1080, 2280),
+            SYSTEM_UI,
+            active = true,
+            type = AccessibilityWindowInfo.TYPE_APPLICATION,
+          )
+        ),
+        keyguardLocked = false,
+        displayWidth = DISPLAY_WIDTH,
         displayHeight = DISPLAY_HEIGHT,
       )
     )
@@ -71,6 +105,7 @@ class NotificationShadeTest {
       isNotificationShadeOpen(
         listOf(window(Rect(0, 0, 1080, 2280), "com.example", active = true)),
         keyguardLocked = false,
+        displayWidth = DISPLAY_WIDTH,
         displayHeight = DISPLAY_HEIGHT,
       )
     )
@@ -82,6 +117,7 @@ class NotificationShadeTest {
       isNotificationShadeOpen(
         listOf(window(Rect(0, 0, 1080, 2280), SYSTEM_UI, active = true)),
         keyguardLocked = true,
+        displayWidth = DISPLAY_WIDTH,
         displayHeight = DISPLAY_HEIGHT,
       )
     )
@@ -91,10 +127,11 @@ class NotificationShadeTest {
     bounds: Rect,
     rootPackage: String,
     active: Boolean,
+    type: Int = AccessibilityWindowInfo.TYPE_SYSTEM,
   ): AccessibilityWindowInfo {
     val window = AccessibilityWindowInfo()
     val shadow = shadowOf(window)
-    shadow.setType(AccessibilityWindowInfo.TYPE_SYSTEM)
+    shadow.setType(type)
     shadow.setBoundsInScreen(bounds)
     shadow.setActive(active)
     shadow.setDisplayId(Display.DEFAULT_DISPLAY)
@@ -103,6 +140,7 @@ class NotificationShadeTest {
   }
 
   companion object {
+    private const val DISPLAY_WIDTH = 1080
     private const val DISPLAY_HEIGHT = 2340
     private const val SYSTEM_UI = "com.android.systemui"
   }

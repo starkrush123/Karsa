@@ -28,18 +28,20 @@ import android.content.IntentFilter
 import android.graphics.Rect
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.view.KeyEvent
+import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import androidx.annotation.RawRes
 import androidx.annotation.StringRes
+import androidx.annotation.VisibleForTesting
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import com.google.android.accessibility.talkback.Feedback
 import com.google.android.accessibility.talkback.Pipeline
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.directtouch.DirectTouchPolicy
 import com.google.android.accessibility.talkback.focusmanagement.TraversalTreeCache
 import com.google.android.accessibility.talkback.keyboard.KeyCombo
 import com.google.android.accessibility.talkback.keyboard.KeyComboManager
@@ -99,11 +101,23 @@ class PauseController(
   private var dialog: PauseDialog? = null
   private var receiverRegistered = false
   private val handler = Handler(Looper.getMainLooper())
-  private val shadeCheck = Runnable { if (pausedNow && shadeIsOpen()) resume() }
+  @VisibleForTesting internal var clock: () -> Long = SystemClock::uptimeMillis
+  private var waitForShadeClose = false
+  private var lastShadeContentCheckUptime = 0L
+  private val shadeCheck = Runnable {
+    if (!pausedNow) {
+      return@Runnable
+    }
+    if (shadeIsOpen()) {
+      if (!waitForShadeClose) {
+        resume()
+      }
+    } else {
+      waitForShadeClose = false
+    }
+  }
 
-  // A key-up goes where its key-down went, even when the pause changes in between. Keys held when
-  // Backtalk paused get their key-ups sent to the key combo manager, which saw their key-downs.
-  // Keys held when Backtalk resumed pass to the app, which saw theirs.
+  // Route each key-up to the handler that saw its key-down, even across pause changes.
   private val heldKeys = mutableSetOf<Int>()
   private val keyUpsForKeyCombos = mutableSetOf<Int>()
   private val keyUpsToPass = mutableSetOf<Int>()
@@ -158,6 +172,8 @@ class PauseController(
     // engine finishes.
     announce(R.raw.chime_down, R.string.backtalk_paused)
     pausedNow = true
+    waitForShadeClose = shadeIsOpen()
+    lastShadeContentCheckUptime = 0L
     keyUpsForKeyCombos.clear()
     keyUpsForKeyCombos.addAll(heldKeys)
     keyUpsToPass.clear()
@@ -172,6 +188,8 @@ class PauseController(
       return
     }
     handler.removeCallbacks(shadeCheck)
+    waitForShadeClose = false
+    lastShadeContentCheckUptime = 0L
     LogUtils.i(TAG, "Resuming Backtalk")
     pausedNow = false
     keyUpsForKeyCombos.clear()
@@ -188,34 +206,59 @@ class PauseController(
   }
 
   /**
-   * Resumes when the user opens the notification panel, so its notifications are read without
-   * first finding the paused notification. Returns whether it resumed at once.
+   * Resumes when the user opens the notification panel or quick settings, so notifications are read
+   * without finding the paused notification first. Returns whether it resumed immediately.
    */
-  fun resumeForShade(): Boolean {
+  @JvmOverloads
+  fun resumeForShade(eventType: Int = AccessibilityEvent.TYPE_WINDOWS_CHANGED): Boolean {
     if (!pausedNow) {
       return false
     }
+    val isContentEvent =
+      eventType == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED ||
+        eventType == AccessibilityEvent.TYPE_VIEW_SCROLLED
+    if (isContentEvent) {
+      val now = clock()
+      if (now - lastShadeContentCheckUptime < SHADE_CONTENT_THROTTLE_MS) {
+        scheduleShadeSettleCheck()
+        return false
+      }
+      lastShadeContentCheckUptime = now
+    }
     if (shadeIsOpen()) {
+      if (waitForShadeClose) {
+        return false
+      }
       resume()
       return true
     }
-    // The panel's bounds can settle a moment after its window change.
-    handler.removeCallbacks(shadeCheck)
-    handler.postDelayed(shadeCheck, SHADE_SETTLE_MS)
+    waitForShadeClose = false
+    // Panel bounds can finish expanding after the initial window or content event.
+    scheduleShadeSettleCheck()
     return false
   }
 
-  private fun shadeIsOpen(): Boolean =
-    isNotificationShadeOpen(
+  private fun scheduleShadeSettleCheck() {
+    handler.removeCallbacks(shadeCheck)
+    handler.postDelayed(shadeCheck, SHADE_SETTLE_MS)
+  }
+
+  private fun shadeIsOpen(): Boolean {
+    val metrics = service.resources.displayMetrics
+    return isNotificationShadeOpen(
       AccessibilityServiceCompatUtils.getWindows(service),
       keyguardManager?.isKeyguardLocked == true,
-      service.resources.displayMetrics.heightPixels,
+      metrics.widthPixels,
+      metrics.heightPixels,
     )
+  }
 
   /** Ends the pause without feedback when the service shuts down. */
   fun shutdown() {
     dialog?.dismissDialog()
     handler.removeCallbacks(shadeCheck)
+    waitForShadeClose = false
+    lastShadeContentCheckUptime = 0L
     pausedNow = false
     unregisterReceiver()
     notificationManager?.cancel(R.id.notification_backtalk_paused)
@@ -390,9 +433,8 @@ class PauseController(
         intent,
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
       )
-    // A channel of its own, of low importance, puts it in the Silent section, apart from Backtalk's
-    // other notifications. Android groups notifications from one app in a section, and a tap on
-    // this one in a collapsed group does nothing, while paused Backtalk can't help find the group.
+    // Separate low-importance channel prevents grouping with other Karsa notifications,
+    // because tapping a collapsed group while paused does not trigger resume.
     notificationManager?.createNotificationChannel(
       NotificationChannel(
         NOTIFICATION_CHANNEL,
@@ -424,7 +466,8 @@ class PauseController(
     private const val TAG = "PauseController"
     private const val ACTION_RESUME = "com.google.android.accessibility.talkback.RESUME_BACKTALK"
     private const val NOTIFICATION_CHANNEL = "backtalk_paused"
-    private const val SHADE_SETTLE_MS = 150L
+    private const val SHADE_SETTLE_MS = 200L
+    private const val SHADE_CONTENT_THROTTLE_MS = 80L
 
     @Volatile private var pausedNow = false
 
@@ -436,12 +479,14 @@ class PauseController(
 private const val SYSTEM_UI = "com.android.systemui"
 
 /**
- * Whether System UI's notification panel is the active window. The lock screen uses the same
- * System UI window, so it is left out and the resume setting stays in charge there.
+ * Whether System UI's notification panel or quick settings covers the screen. Both width and height
+ * must exceed half the display to exclude status bars, landscape navigation bars, and volume panels
+ * without relying on window.isActive, which can stay false while dragging with explore by touch off.
  */
 internal fun isNotificationShadeOpen(
   windows: List<AccessibilityWindowInfo?>,
   keyguardLocked: Boolean,
+  displayWidth: Int,
   displayHeight: Int,
 ): Boolean {
   if (keyguardLocked) {
@@ -449,11 +494,12 @@ internal fun isNotificationShadeOpen(
   }
   val bounds = Rect()
   return windows.any { window ->
-    if (window == null) {
+    if (window == null || window.type != AccessibilityWindowInfo.TYPE_SYSTEM) {
       return@any false
     }
     window.getBoundsInScreen(bounds)
-    DirectTouchPolicy.coversHalfScreen(window.isActive, bounds.height(), displayHeight) &&
+    bounds.width() > displayWidth / 2 &&
+      bounds.height() > displayHeight / 2 &&
       AccessibilityWindowInfoUtils.getRootWithoutPrefetch(window)?.packageName?.toString() ==
         SYSTEM_UI
   }

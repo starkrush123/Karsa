@@ -161,4 +161,19 @@ class DeferredWebFocusPathTest {
     assertEquals(0, reads)
     assertEquals(0, copy.ancestorIdentityPath.size())
   }
+
+  @Test fun nativeNodeWithWindowIdCapturesPathInBackground() {
+    val nativeNode = AccessibilityNodeInfoCompat(
+      AccessibilityNodeInfo.obtain(View(RuntimeEnvironment.getApplication()))
+    ).apply {
+      text = "Settings item"
+      packageName = "com.example.app"
+      className = "android.widget.TextView"
+      ReflectionHelpers.setField(unwrap(), "mWindowId", 7)
+      ReflectionHelpers.setField(unwrap(), "mSealed", true)
+    }
+    val record = FocusActionRecord(nativeNode, FocusActionInfo.builder().build(), 1000)
+    assertEquals(NodePathDescription.obtain(nativeNode), record.nodePathDescription)
+    assertEquals(record.ancestorIdentityPath, record.nodePathDescription)
+  }
 }

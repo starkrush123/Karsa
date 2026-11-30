@@ -1426,15 +1426,16 @@ public class TalkBackService extends AccessibilityServiceCompat
 
   private void onAccessibilityEventInternal(AccessibilityEvent event) {
     updatePasswordFocus(event);
-    // Paused Backtalk drops events, except the end of a touch that started before the pause and
-    // the notification panel, which resumes it. Its feedback is dropped too.
+    // Paused Karsa drops events except touch-end and notification panel events that resume it.
     if (PauseController.isPaused()) {
       int eventType = event.getEventType();
       boolean shadeEvent =
           eventType == AccessibilityEvent.TYPE_WINDOWS_CHANGED
-              || (eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
+              || eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
+              || ((eventType == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED
+                      || eventType == AccessibilityEvent.TYPE_VIEW_SCROLLED)
                   && TextUtils.equals("com.android.systemui", event.getPackageName()));
-      if (!(shadeEvent && pauseController != null && pauseController.resumeForShade())
+      if (!(shadeEvent && pauseController != null && pauseController.resumeForShade(eventType))
           && eventType != AccessibilityEvent.TYPE_TOUCH_INTERACTION_END) {
         return;
       }

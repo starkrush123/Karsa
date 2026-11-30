@@ -32,6 +32,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.Accessibilit
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.RangeInfoCompat;
 import androidx.preference.PreferenceViewHolder;
 import androidx.preference.SeekBarPreference;
+import androidx.recyclerview.widget.RecyclerViewAccessibilityDelegate;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Customized SeekBarPreference that exposes the whole row as a single slider node. */
@@ -78,76 +79,139 @@ public class AccessibilitySeekBarPreference extends SeekBarPreference {
     itemView.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
     ViewCompat.setStateDescription(itemView, null);
 
-    ViewCompat.setAccessibilityDelegate(
-        itemView,
-        new AccessibilityDelegateCompat() {
-          @Override
-          public void onInitializeAccessibilityNodeInfo(
-              @NonNull View host, @NonNull AccessibilityNodeInfoCompat info) {
-            super.onInitializeAccessibilityNodeInfo(host, info);
-            info.setClassName(SeekBar.class.getName());
-            info.setEnabled(isEnabled());
-            info.setClickable(false);
-            info.removeAction(AccessibilityActionCompat.ACTION_CLICK);
+    SliderRowDelegate delegate = new SliderRowDelegate(seekbar, /* inner= */ null);
+    ViewCompat.setAccessibilityDelegate(itemView, delegate);
+    itemView.setTag(androidx.preference.R.id.seekbar, this);
 
-            CharSequence title = getTitle();
-            CharSequence summary = getSummary();
-            if (!TextUtils.isEmpty(title)) {
-              info.setContentDescription(title);
-              if (!TextUtils.isEmpty(summary)) {
-                info.setSupplementalDescription(summary);
-              }
-            } else if (!TextUtils.isEmpty(summary)) {
-              info.setContentDescription(summary);
-            }
-
-            int minProgress = seekbar.getMin();
-            int maxProgress = seekbar.getMax();
-            int currentProgress = seekbar.getProgress();
-            info.setRangeInfo(
-                RangeInfoCompat.obtain(
-                    RangeInfoCompat.RANGE_TYPE_INT, minProgress, maxProgress, currentProgress));
-
-            CharSequence stateDescription = ViewCompat.getStateDescription(seekbar);
-            if (!TextUtils.isEmpty(stateDescription)) {
-              info.setStateDescription(stateDescription);
-            }
-
-            if (isEnabled()) {
-              info.addAction(AccessibilityActionCompat.ACTION_SET_PROGRESS);
-              if (currentProgress < maxProgress) {
-                info.addAction(AccessibilityActionCompat.ACTION_SCROLL_FORWARD);
-              }
-              if (currentProgress > minProgress) {
-                info.addAction(AccessibilityActionCompat.ACTION_SCROLL_BACKWARD);
-              }
-            }
+    // Fallback when hosted in a PreferenceFragmentCompat that overwrites item delegates on bind.
+    itemView.post(
+        () -> {
+          if (itemView.getTag(androidx.preference.R.id.seekbar) != this) {
+            return;
           }
-
-          @Override
-          public boolean performAccessibilityAction(
-              @NonNull View host, int action, @Nullable Bundle args) {
-            if (action == AccessibilityNodeInfoCompat.ACTION_SCROLL_FORWARD
-                || action == AccessibilityNodeInfoCompat.ACTION_SCROLL_BACKWARD
-                || action == android.R.id.accessibilityActionSetProgress) {
-              if (!isEnabled()) {
-                return false;
-              }
-              int beforeProgress = seekbar.getProgress();
-              boolean handled = seekbar.performAccessibilityAction(action, args);
-              if (handled) {
-                announceProgressChange(host, seekbar, beforeProgress);
-              }
-              return handled;
-            }
-            return super.performAccessibilityAction(host, action, args);
+          AccessibilityDelegateCompat current = ViewCompat.getAccessibilityDelegate(itemView);
+          if (current == delegate
+              || current instanceof RecyclerViewAccessibilityDelegate.ItemDelegate) {
+            return;
           }
+          AccessibilityDelegateCompat base =
+              current instanceof SliderRowDelegate existing ? existing.inner : current;
+          ViewCompat.setAccessibilityDelegate(itemView, new SliderRowDelegate(seekbar, base));
         });
+  }
+
+  private final class SliderRowDelegate extends AccessibilityDelegateCompat {
+    private final SeekBar seekbar;
+    private final @Nullable AccessibilityDelegateCompat inner;
+
+    SliderRowDelegate(@NonNull SeekBar seekbar, @Nullable AccessibilityDelegateCompat inner) {
+      this.seekbar = seekbar;
+      this.inner = inner;
+    }
+
+    @Override
+    public void onInitializeAccessibilityNodeInfo(
+        @NonNull View host, @NonNull AccessibilityNodeInfoCompat info) {
+      if (inner != null) {
+        inner.onInitializeAccessibilityNodeInfo(host, info);
+      } else {
+        super.onInitializeAccessibilityNodeInfo(host, info);
+      }
+      info.setClassName(SeekBar.class.getName());
+      info.setEnabled(isEnabled());
+      info.setClickable(false);
+      info.removeAction(AccessibilityActionCompat.ACTION_CLICK);
+
+      CharSequence title = getTitle();
+      CharSequence summary = getSummary();
+      if (!TextUtils.isEmpty(title)) {
+        info.setContentDescription(title);
+        if (!TextUtils.isEmpty(summary)) {
+          info.setSupplementalDescription(summary);
+        }
+      } else if (!TextUtils.isEmpty(summary)) {
+        info.setContentDescription(summary);
+      }
+
+      int minProgress = seekbar.getMin();
+      int maxProgress = seekbar.getMax();
+      int currentProgress = seekbar.getProgress();
+      RangeInfoCompat rangeInfo = null;
+      CharSequence stateDescription = ViewCompat.getStateDescription(seekbar);
+      AccessibilityNodeInfoCompat seekbarInfo = AccessibilityNodeInfoCompat.obtain();
+      try {
+        ViewCompat.onInitializeAccessibilityNodeInfo(seekbar, seekbarInfo);
+        rangeInfo = seekbarInfo.getRangeInfo();
+        if (TextUtils.isEmpty(stateDescription)) {
+          stateDescription = seekbarInfo.getStateDescription();
+        }
+      } finally {
+        seekbarInfo.recycle();
+      }
+      info.setRangeInfo(
+          rangeInfo != null
+              ? RangeInfoCompat.obtain(
+                  rangeInfo.getType(),
+                  rangeInfo.getMin(),
+                  rangeInfo.getMax(),
+                  rangeInfo.getCurrent())
+              : RangeInfoCompat.obtain(
+                  RangeInfoCompat.RANGE_TYPE_INT, minProgress, maxProgress, currentProgress));
+
+      if (!TextUtils.isEmpty(stateDescription)) {
+        info.setStateDescription(stateDescription);
+      }
+
+      if (isEnabled()) {
+        info.addAction(AccessibilityActionCompat.ACTION_SET_PROGRESS);
+        if (currentProgress < maxProgress) {
+          info.addAction(AccessibilityActionCompat.ACTION_SCROLL_FORWARD);
+        }
+        if (currentProgress > minProgress) {
+          info.addAction(AccessibilityActionCompat.ACTION_SCROLL_BACKWARD);
+        }
+      }
+    }
+
+    @Override
+    public boolean performAccessibilityAction(
+        @NonNull View host, int action, @Nullable Bundle args) {
+      if (action == AccessibilityNodeInfoCompat.ACTION_SCROLL_FORWARD
+          || action == AccessibilityNodeInfoCompat.ACTION_SCROLL_BACKWARD
+          || action == android.R.id.accessibilityActionSetProgress) {
+        if (!isEnabled()) {
+          return false;
+        }
+        int beforeProgress = seekbar.getProgress();
+        boolean handled = seekbar.performAccessibilityAction(action, args);
+        if (handled) {
+          announceProgressChange(host, seekbar, beforeProgress);
+        }
+        return handled;
+      }
+      return inner != null
+          ? inner.performAccessibilityAction(host, action, args)
+          : super.performAccessibilityAction(host, action, args);
+    }
+  }
+
+  private static @Nullable CharSequence resolveStateDescription(@NonNull SeekBar seekbar) {
+    CharSequence state = ViewCompat.getStateDescription(seekbar);
+    if (!TextUtils.isEmpty(state)) {
+      return state;
+    }
+    AccessibilityNodeInfoCompat seekbarInfo = AccessibilityNodeInfoCompat.obtain();
+    try {
+      ViewCompat.onInitializeAccessibilityNodeInfo(seekbar, seekbarInfo);
+      return seekbarInfo.getStateDescription();
+    } finally {
+      seekbarInfo.recycle();
+    }
   }
 
   private static void announceProgressChange(
       @NonNull View host, @NonNull SeekBar seekbar, int beforeProgress) {
-    CharSequence state = ViewCompat.getStateDescription(seekbar);
+    CharSequence state = resolveStateDescription(seekbar);
     if (!TextUtils.isEmpty(state)) {
       CharSequence previous = ViewCompat.getStateDescription(host);
       ViewCompat.setStateDescription(host, state);
