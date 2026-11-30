@@ -34,6 +34,7 @@ import android.media.AudioTrack
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import android.os.SystemClock
 import android.telephony.TelephonyManager
 import android.util.Log
@@ -151,9 +152,17 @@ class AudioDeviceRouter @JvmOverloads constructor(
   // Another app is listening the way a call or a voice assistant does, such as Gemini. It needs the
   // communication device, so holding it on the speaker left Gemini unable to hear the user.
   @Volatile private var isVoiceInputActive: Boolean = false
+  @Volatile private var isScreenInteractive: Boolean =
+    context.getSystemService(PowerManager::class.java)?.isInteractive ?: true
   private val stepsAside: Boolean
     get() = isPhoneCallActive || isVoiceInputActive
   private var keepAliveTrack: AudioTrack? = null
+  private val screenOffStopRunnable = Runnable {
+    if (!isScreenInteractive) {
+      stopKeepAlive()
+      audioManager?.let { clearDeviceRouting(it) }
+    }
+  }
 
   private var speakerphoneSetByUs = false
   // Outputs that move Backtalk's audio to the phone speaker while connected, and whether one is.
@@ -177,6 +186,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
           } ?: 0
         if (count == otherPlaybackCount) return
         otherPlaybackCount = count
+        if (!isScreenInteractive && keepAliveTrack == null) return
         Log.i(TAG, "Other playback changed (count=$count), re-asserting routing")
         isRoutingActive = false
         scheduleReassertion()
@@ -326,9 +336,16 @@ class AudioDeviceRouter @JvmOverloads constructor(
   fun applyRouting() {
     val am = audioManager ?: return
     if (stepsAside) {
+      mainHandler.removeCallbacks(screenOffStopRunnable)
       stopKeepAlive()
       clearDeviceRouting(am)
       return
+    }
+    if (!isScreenInteractive && currentTarget != AudioTarget.SystemDefault) {
+      mainHandler.removeCallbacks(reassertionRunnable)
+      if (keepAliveTrack == null) {
+        return
+      }
     }
 
     Log.i(TAG, "Applying audio routing for target: $currentTarget")
@@ -380,10 +397,13 @@ class AudioDeviceRouter @JvmOverloads constructor(
   fun ensureRouting() {
     if (currentTarget == AudioTarget.SystemDefault) return
     if (stepsAside) return
+    if (!isScreenInteractive) {
+      mainHandler.removeCallbacks(screenOffStopRunnable)
+      mainHandler.postDelayed(screenOffStopRunnable, SCREEN_OFF_SPEECH_GRACE_MS)
+    }
     val now = SystemClock.uptimeMillis()
-    // At most twice a second, as this runs for every accessibility event and every feedback. While
-    // the chosen output is missing, the device callback applies the routing when it comes back.
-    if (now - lastEnsureRoutingTimeMs < 500) return
+    // Re-arm immediately when keepAliveTrack was stopped during screen off.
+    if (keepAliveTrack != null && now - lastEnsureRoutingTimeMs < 500) return
     lastEnsureRoutingTimeMs = now
     ensureRoutingInternal(force = false)
   }
@@ -643,8 +663,28 @@ class AudioDeviceRouter @JvmOverloads constructor(
             }
           }
 
+          if (action == Intent.ACTION_SCREEN_OFF) {
+            isScreenInteractive = false
+            mainHandler.removeCallbacks(reassertionRunnable)
+            mainHandler.removeCallbacks(screenOffStopRunnable)
+            if (currentTarget != AudioTarget.SystemDefault) {
+              // Keep routing briefly so any screen-off readout finishes before audio sleeps.
+              mainHandler.postDelayed(screenOffStopRunnable, SCREEN_OFF_KEEP_ALIVE_GRACE_MS)
+            }
+            return
+          }
+          if (action == Intent.ACTION_SCREEN_ON || action == Intent.ACTION_USER_PRESENT) {
+            isScreenInteractive = true
+            mainHandler.removeCallbacks(screenOffStopRunnable)
+            applyRouting()
+            scheduleReassertion()
+            return
+          }
+
           applyRouting()
-          scheduleReassertion()
+          if (isScreenInteractive) {
+            scheduleReassertion()
+          }
         }
       }
     eventReceiver = receiver
@@ -877,6 +917,8 @@ class AudioDeviceRouter @JvmOverloads constructor(
 
   companion object {
     private const val TAG = "AudioDeviceRouter"
+    private const val SCREEN_OFF_KEEP_ALIVE_GRACE_MS = 4_000L
+    private const val SCREEN_OFF_SPEECH_GRACE_MS = 8_000L
     // Gaps between re-assertion passes, covering slow Bluetooth profile switches.
     private val REASSERTION_DELAYS_MS = longArrayOf(150L, 300L, 500L, 800L, 1200L, 2000L)
 

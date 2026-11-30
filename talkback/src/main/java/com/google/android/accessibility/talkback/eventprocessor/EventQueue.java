@@ -16,6 +16,7 @@
 
 package com.google.android.accessibility.talkback.eventprocessor;
 
+import android.text.TextUtils;
 import android.util.SparseIntArray;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.core.view.accessibility.AccessibilityEventCompat;
@@ -23,6 +24,7 @@ import com.google.android.accessibility.utils.AccessibilityEventUtils;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Predicate;
 
 /**
@@ -41,7 +43,15 @@ class EventQueue {
    * Maximum queued window content changes kept at once so animation storms stay bounded while
    * preserving normal page-load bursts and recent state updates.
    */
-  static final int MAX_WINDOW_CONTENT_CHANGED_EVENTS = 64;
+  static final int MAX_WINDOW_CONTENT_CHANGED_EVENTS = 24;
+
+  private static final int MAX_COALESCE_LOOKBACK = 8;
+
+  private static final int NON_COALESCIBLE_CONTENT_CHANGE_MASK =
+      AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_APPEARED
+          | AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_DISAPPEARED
+          | AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_TITLE
+          | AccessibilityEvent.CONTENT_CHANGE_TYPE_STATE_DESCRIPTION;
 
   /**
    * The types of events that should be pruned if there are more than {@code
@@ -79,11 +89,36 @@ class EventQueue {
       qualifyingEvents.put(eventType, (eventCountOfType + 1));
     }
     if (eventType == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED) {
+      coalesceDuplicateContentChange(clone);
       windowContentChangedCount++;
     }
 
     eventQueue.add(clone);
     enforceEventLimits();
+  }
+
+  private void coalesceDuplicateContentChange(AccessibilityEvent incoming) {
+    if (incoming.getWindowId() < 0
+        || (incoming.getContentChangeTypes() & NON_COALESCIBLE_CONTENT_CHANGE_MASK) != 0) {
+      return;
+    }
+    int floor = Math.max(0, eventQueue.size() - MAX_COALESCE_LOOKBACK);
+    for (int i = eventQueue.size() - 1; i >= floor; i--) {
+      AccessibilityEvent existing = eventQueue.get(i);
+      if (existing.getEventType() != AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED) {
+        continue;
+      }
+      if (existing.getWindowId() == incoming.getWindowId()
+          && existing.getContentChangeTypes() == incoming.getContentChangeTypes()
+          && TextUtils.equals(existing.getPackageName(), incoming.getPackageName())
+          && TextUtils.equals(existing.getClassName(), incoming.getClassName())
+          && TextUtils.equals(existing.getContentDescription(), incoming.getContentDescription())
+          && Objects.equals(existing.getText(), incoming.getText())) {
+        eventQueue.remove(i);
+        windowContentChangedCount--;
+        return;
+      }
+    }
   }
 
   /**

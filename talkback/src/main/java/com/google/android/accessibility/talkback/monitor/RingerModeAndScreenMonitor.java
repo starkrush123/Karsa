@@ -287,11 +287,6 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
         otherDisplayReadoutSpoken = false;
         screenOnReadItems = new ArrayList<>();
         screenOnRecorder.onScreenOff();
-        AudioDeviceRouter router = AudioDeviceRouter.getInstance();
-        if (router != null) {
-          router.ensureRouting();
-          router.scheduleReassertion();
-        }
         handleScreenOff(eventId);
       }
       case Intent.ACTION_USER_PRESENT -> {

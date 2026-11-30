@@ -44,6 +44,7 @@ import androidx.core.content.ContextCompat
 import com.google.android.accessibility.talkback.Feedback
 import com.google.android.accessibility.talkback.Pipeline
 import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.talkback.audio.AudioDeviceRouter
 import com.google.android.accessibility.talkback.compositor.rule.EventTypeNotificationStateChangedFeedbackRule
 import com.google.android.accessibility.talkback.feedbackpolicy.AppSpeechFilter
 import com.google.android.accessibility.talkback.monitor.BatteryLevelAnnouncements
@@ -723,6 +724,7 @@ object NotificationReader {
           if (last) endSummary()
           return@whenKarsaIsQuiet
         }
+        AudioDeviceRouter.instance?.ensureRouting()
         voice.speak(text, interrupt, null, if (last) summaryEndListener(end) else null)
       }
       return
@@ -1020,6 +1022,7 @@ object NotificationReader {
         }
         if (settings.soundBefore) feedback.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(R.raw.chime_down))
         // A translation is read in the voice profile's own voice, not one for its language.
+        AudioDeviceRouter.instance?.ensureRouting()
         voice.speak(
           if (readout.translated) readout.text.toString() else readout.text,
           flush = interrupt,
@@ -1195,6 +1198,7 @@ object NotificationReader {
     if (voice != null && !isSilenced(overMedia, duringCalls)) {
       whenKarsaIsQuiet(SystemClock.uptimeMillis()) {
         if (isSilenced(overMedia, duringCalls)) return@whenKarsaIsQuiet
+        AudioDeviceRouter.instance?.ensureRouting()
         voice.speak(text, interrupt, null, null)
       }
       return

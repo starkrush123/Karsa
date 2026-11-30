@@ -211,6 +211,7 @@ import com.google.android.accessibility.talkback.focusmanagement.HomeScreenPages
 import com.google.android.accessibility.talkback.focusmanagement.LiftCancelStrip;
 import com.google.android.accessibility.talkback.focusmanagement.LiftToActivateMode;
 import com.google.android.accessibility.talkback.focusmanagement.TraversalTreeCache;
+import com.google.android.accessibility.talkback.focusmanagement.WindowNodePrefetcher;
 import com.google.android.accessibility.talkback.focusmanagement.interpreter.ScreenStateMonitor;
 import com.google.android.accessibility.talkback.focusmanagement.interpreter.TouchExplorationInterpreter;
 import com.google.android.accessibility.talkback.focusmanagement.record.AccessibilityFocusActionHistory;
@@ -928,6 +929,12 @@ public class TalkBackService extends AccessibilityServiceCompat
   private @Nullable SpeechCacheController speechCacheController;
   private @Nullable Boolean useServiceGestureDetection;
   private LanguageActor languageActor;
+  private @Nullable MainThreadPerformance mainThreadPerformance;
+  private @Nullable Boolean lastServiceCacheEnabled;
+  private boolean pendingPowerSubscriptionUpdate = false;
+  private boolean diagnosisModeOn = false;
+  private final DisplayMonitor.DisplayStateChangedListener powerDisplayListener =
+      displayOn -> updatePowerState();
   // In general, volume key should work as pass through mode, unless the touch interaction is
   // ongoing or in continuous reading mode. isTouchInteracting denotes the occurrence of key
   // event is in the time window between TYPE_TOUCH_INTERACTION_START and
@@ -1215,6 +1222,10 @@ public class TalkBackService extends AccessibilityServiceCompat
     if (speechCacheController != null) {
       speechCacheController.destroy();
     }
+    if (mainThreadPerformance != null) {
+      mainThreadPerformance.close();
+      mainThreadPerformance = null;
+    }
 
     super.onDestroy();
 
@@ -1461,11 +1472,16 @@ public class TalkBackService extends AccessibilityServiceCompat
     if (event == null) {
       return;
     }
+    long workStartNanos = mainThreadPerformance != null ? System.nanoTime() : 0L;
     // One malformed or restricted event must never stop the screen reader.
     try {
       onAccessibilityEventInternal(event);
     } catch (RuntimeException e) {
       LogUtils.e(TAG, "Error handling accessibility event: %s", e);
+    } finally {
+      if (mainThreadPerformance != null && workStartNanos != 0L) {
+        mainThreadPerformance.recordWorkDuration(workStartNanos);
+      }
     }
   }
 
@@ -1501,6 +1517,14 @@ public class TalkBackService extends AccessibilityServiceCompat
       return;
     }
     int eventType = event.getEventType();
+    if (!isScreenInteractiveForEvents()
+        && ServicePowerPolicy.shouldDropScreenOffEventEarly(
+            eventType,
+            event.getClassName(),
+            accessibilityEventProcessor != null && accessibilityEventProcessor.getSpeakWhenScreenOff(),
+            isPhoneRingingNow())) {
+      return;
+    }
     int windowStateChangeType = AccessibilityWindowInfoUtils.WINDOW_TYPE_NONE;
     boolean hasWindowStateChangeType = false;
     // Karsa's overview takes the place of the system's, which isn't announced.
@@ -1527,7 +1551,7 @@ public class TalkBackService extends AccessibilityServiceCompat
       scriptHost.onAccessibilityEvent(event);
     }
     ScreenElements.onAccessibilityEvent(event);
-    if (audioDeviceRouter != null) {
+    if (audioDeviceRouter != null && ServicePowerPolicy.shouldEnsureAudioRoutingOnEvent(eventType)) {
       audioDeviceRouter.ensureRouting();
     }
     Performance perf = Performance.getInstance();
@@ -1673,6 +1697,9 @@ public class TalkBackService extends AccessibilityServiceCompat
     } else if (eventType == AccessibilityEvent.TYPE_TOUCH_INTERACTION_END) {
       isTouchInteracting = false;
       NotificationReader.onTouchEnded();
+      if (pendingPowerSubscriptionUpdate) {
+        updatePowerState();
+      }
     } else if (eventType == AccessibilityEvent.TYPE_GESTURE_DETECTION_START
         && FeatureSupport.supportGestureDetection()
         && shouldUseTalkbackGestureDetection()
@@ -1718,9 +1745,9 @@ public class TalkBackService extends AccessibilityServiceCompat
       brailleDisplay.onAccessibilityEvent(event);
     }
 
-    // Re-apply diagnosis-mode logging, in case other accessibility-services changed the shared
-    // log-level preference.
-    enforceDiagnosisModeLogging();
+    if (diagnosisModeOn) {
+      enforceDiagnosisModeLogging();
+    }
 
     if (diagnosticOverlayController != null) {
       diagnosticOverlayController.displayEvent(event);
@@ -3136,6 +3163,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     LanguageTextRecognizer.setMissingModelListener(this::speakMissingTextModel);
     FocusActionRecord.startNodeQueries();
     ScrollEventInterpreter.resetNavigation();
+    mainThreadPerformance = new MainThreadPerformance(this);
     // TODO: we still need it keep true for TV until TouchExplore and Accessibility focus is
     // not unpaired
     // supportsTouchScreen = packageManager.hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN);
@@ -3232,8 +3260,10 @@ public class TalkBackService extends AccessibilityServiceCompat
 
     // Construct system-monitors.
     batteryMonitor = new BatteryMonitor(this);
+    batteryMonitor.setPowerSaveChangedListener(this::updatePowerState);
     statusReader = new StatusReader(this, batteryMonitor);
     callStateMonitor = new CallStateMonitor(this);
+    callStateMonitor.addCallStateChangedListener((oldState, newState) -> updatePowerState());
     // The call's screen comes up under the clipboard history, which would hide it.
     callStateMonitor.addCallStateChangedListener(
         (oldState, newState) -> {
@@ -3689,6 +3719,8 @@ public class TalkBackService extends AccessibilityServiceCompat
             cancelContinuousCopy();
           }
           KeepScreenOn.setScreenOn(isInteractive);
+          StallLog.onScreenChanged(isInteractive);
+          updatePowerState();
         });
     PowerManager powerManager = getSystemService(PowerManager.class);
     KeepScreenOn.attach(
@@ -4388,6 +4420,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     }
 
     if (displayMonitor != null) {
+      displayMonitor.addDisplayStateChangedListener(powerDisplayListener);
       displayMonitor.startMonitoring();
     }
 
@@ -4484,6 +4517,8 @@ public class TalkBackService extends AccessibilityServiceCompat
         getString(R.string.selector_switch_tts_engine),
         getString(R.string.selector_voice_profile));
     reloadPreferences();
+    updatePowerState();
+    StallLog.onScreenChanged(isScreenInteractiveForEvents());
     if (accelerometerGestures != null) {
       accelerometerGestures.setAllowed(!PauseController.isPaused());
     }
@@ -4556,7 +4591,12 @@ public class TalkBackService extends AccessibilityServiceCompat
     }
 
     if (displayMonitor != null) {
+      displayMonitor.removeDisplayStateChangedListener(powerDisplayListener);
       displayMonitor.stopMonitoring();
+    }
+    if (mainThreadPerformance != null) {
+      mainThreadPerformance.updateMode(
+          /* interactive= */ false, /* paused= */ true, isPowerSaveActive());
     }
 
     if (accessibilityEventProcessor != null) {
@@ -5085,7 +5125,9 @@ public class TalkBackService extends AccessibilityServiceCompat
             prefs, res, R.string.pref_log_overlay_key, R.bool.pref_log_overlay_default);
     diagnosticOverlayController.setLogOverlayEnabled(logOverlayEnabled);
 
+    diagnosisModeOn = PreferencesActivityUtils.isDiagnosisModeOn(prefs, res);
     accessibilityEventProcessor.setSpeakWhenScreenOff(NotificationSettings.readsWhenScreenOff(prefs));
+    updatePowerState();
 
     accessibilityEventProcessor.setDumpEventMask(
         prefs.getInt(res.getString(R.string.pref_dump_event_mask_key), 0));
@@ -5758,6 +5800,67 @@ public class TalkBackService extends AccessibilityServiceCompat
         brailleIme.onTalkBackResumed();
       }
     }
+    updatePowerState();
+  }
+
+  private boolean isScreenInteractiveForEvents() {
+    return ringerModeAndScreenMonitor == null
+        || ringerModeAndScreenMonitor.isInteractive()
+        || (BuildVersionUtils.isAtLeastR() && ringerModeAndScreenMonitor.isDefaultDisplayOn());
+  }
+
+  private boolean isPhoneRingingNow() {
+    return voiceActionMonitor != null
+        && voiceActionMonitor.getCurrentCallState() == TelephonyManager.CALL_STATE_RINGING;
+  }
+
+  private boolean isPowerSaveActive() {
+    return batteryMonitor != null && batteryMonitor.isPowerSaveMode();
+  }
+
+  private void updatePowerState() {
+    if (!isServiceActive()) {
+      return;
+    }
+    boolean interactive = isScreenInteractiveForEvents();
+    boolean paused = PauseController.isPaused();
+    boolean powerSave = isPowerSaveActive();
+    boolean phoneRinging = isPhoneRingingNow();
+    boolean speakWhenScreenOff =
+        accessibilityEventProcessor != null && accessibilityEventProcessor.getSpeakWhenScreenOff();
+
+    WindowNodePrefetcher.setPowerSaveMode(powerSave);
+    if (mainThreadPerformance != null) {
+      mainThreadPerformance.updateMode(interactive, paused, powerSave);
+    }
+
+    if (isTouchInteracting) {
+      pendingPowerSubscriptionUpdate = true;
+      return;
+    }
+    pendingPowerSubscriptionUpdate = false;
+
+    int desiredEventTypes =
+        ServicePowerPolicy.desiredEventTypes(
+            paused, interactive, speakWhenScreenOff, phoneRinging);
+    AccessibilityServiceInfo info = getServiceInfo();
+    if (info != null && info.eventTypes != desiredEventTypes) {
+      info.eventTypes = desiredEventTypes;
+      setServiceInfo(info);
+    }
+
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+      boolean desiredCache =
+          ServicePowerPolicy.desiredCacheEnabled(paused, interactive, phoneRinging);
+      if (lastServiceCacheEnabled == null || lastServiceCacheEnabled != desiredCache) {
+        try {
+          setCacheEnabled(desiredCache);
+          lastServiceCacheEnabled = desiredCache;
+        } catch (RuntimeException e) {
+          LogUtils.w(TAG, "Cannot update accessibility cache state: %s", e);
+        }
+      }
+    }
   }
 
   /**
@@ -6042,6 +6145,8 @@ public class TalkBackService extends AccessibilityServiceCompat
     }
     PreparedFocusSpeech.clear();
     reloadPreferences();
+    updatePowerState();
+    StallLog.onScreenChanged(isScreenInteractiveForEvents());
     if (keyboard && keyComboManager != null) {
       keyComboManager.refreshKeyComboModel();
     }

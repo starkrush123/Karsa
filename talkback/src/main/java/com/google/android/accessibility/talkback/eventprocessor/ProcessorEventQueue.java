@@ -308,6 +308,7 @@ public class ProcessorEventQueue implements AccessibilityEventListener {
 
   private static final int WHAT_SPEAK = 1;
   private static final long TIME_SLICE_MS = 16;
+  private static final long SLOW_IPC_YIELD_MS = 8;
   @VisibleForTesting static final long TOUCH_DEFER_STEP_MS = 32;
   @VisibleForTesting static final long MAX_DEFER_WHILE_TOUCHING_MS = 250;
 
@@ -354,10 +355,12 @@ public class ProcessorEventQueue implements AccessibilityEventListener {
         // Re-generate event id -- slower than passing event id, but avoids modifying
         // the EventQueue to hold event ids.
         EventId eventId = Performance.getInstance().toEventId(event);
+        long eventStart = SystemClock.uptimeMillis();
 
         parent.processEvent(event, eventId);
 
-        if (SystemClock.uptimeMillis() >= sliceEnd) {
+        long now = SystemClock.uptimeMillis();
+        if (now >= sliceEnd || (now - eventStart) >= SLOW_IPC_YIELD_MS) {
           synchronized (parent.eventQueue) {
             if (!parent.eventQueue.isEmpty()) {
               postSpeak();

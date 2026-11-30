@@ -240,6 +240,10 @@ public class AccessibilityEventProcessor implements DisplayStateChangedListener 
     speakWhenScreenOff = speak;
   }
 
+  public boolean getSpeakWhenScreenOff() {
+    return speakWhenScreenOff;
+  }
+
   /* Used to cache instance of VoiceActionMonitor. */
   public void setVoiceActionMonitor(VoiceActionMonitor voiceActionMonitor) {
     this.voiceActionMonitor = voiceActionMonitor;

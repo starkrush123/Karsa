@@ -55,6 +55,7 @@ object StallLog {
 
   private var thread: HandlerThread? = null
   private var watcher: Handler? = null
+  private var checkRunnable: Runnable? = null
   private val main = Handler(Looper.getMainLooper())
 
   // Used only on the watcher thread.
@@ -79,7 +80,7 @@ object StallLog {
     thread = started
     watcher = handler
     val power = app.getSystemService(PowerManager::class.java)
-    handler.post(
+    val ticker =
       object : Runnable {
         override fun run() {
           try {
@@ -87,10 +88,26 @@ object StallLog {
           } catch (t: Throwable) {
             LogUtils.w(TAG, "Cannot check the main thread: %s", t)
           }
-          handler.postDelayed(this, CHECK_MS)
+          if (power?.isInteractive != false || detector.isPending()) {
+            handler.postDelayed(this, CHECK_MS)
+          }
         }
       }
-    )
+    checkRunnable = ticker
+    if (power?.isInteractive != false) {
+      handler.post(ticker)
+    }
+  }
+
+  /** Resumes the periodic check when the screen turns on so screen-off time causes zero wakeups. */
+  @JvmStatic
+  @Synchronized
+  fun onScreenChanged(isInteractive: Boolean) {
+    if (!isInteractive) return
+    val handler = watcher ?: return
+    val ticker = checkRunnable ?: return
+    handler.removeCallbacks(ticker)
+    handler.post(ticker)
   }
 
   /** Stops watching, when the screen reader is turned off. */
@@ -98,6 +115,7 @@ object StallLog {
   @Synchronized
   fun stop() {
     main.removeCallbacks(ping)
+    checkRunnable = null
     thread?.quit()
     thread = null
     watcher = null
@@ -225,6 +243,8 @@ internal class StallDetector {
     }
     return NOTHING
   }
+
+  fun isPending(): Boolean = pingedAt != null
 
   /** The main thread ran the post. Returns how long it took if that was recorded, or null. */
   fun answered(now: Long): Long? {

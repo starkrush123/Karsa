@@ -17,6 +17,7 @@
 package com.google.android.accessibility.talkback.eventprocessor
 
 import android.os.Looper
+import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
 import com.google.android.accessibility.utils.Performance
 import java.time.Duration
@@ -27,6 +28,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowSystemClock
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
@@ -103,5 +105,63 @@ class ProcessorEventQueueTouchPriorityTest {
       ),
       processed,
     )
+  }
+
+  @Test
+  fun eventQueue_coalescesIdenticalContentChangesAndPreservesDistinctOnes() {
+    val queue = EventQueue()
+    fun windowContent(windowId: Int, types: Int, desc: String?): AccessibilityEvent =
+      AccessibilityEvent(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED).apply {
+        shadowOf(this).setWindowId(windowId)
+        packageName = "com.example.heavy"
+        className = "android.widget.FrameLayout"
+        contentChangeTypes = types
+        contentDescription = desc
+      }
+
+    for (i in 1..6) {
+      queue.enqueue(windowContent(42, AccessibilityEvent.CONTENT_CHANGE_TYPE_SUBTREE, null))
+    }
+    queue.enqueue(windowContent(42, AccessibilityEvent.CONTENT_CHANGE_TYPE_STATE_DESCRIPTION, null))
+    queue.enqueue(windowContent(42, AccessibilityEvent.CONTENT_CHANGE_TYPE_STATE_DESCRIPTION, null))
+    queue.enqueue(windowContent(42, AccessibilityEvent.CONTENT_CHANGE_TYPE_SUBTREE, "item-a"))
+    queue.enqueue(windowContent(42, AccessibilityEvent.CONTENT_CHANGE_TYPE_SUBTREE, "item-b"))
+
+    val drained = mutableListOf<AccessibilityEvent>()
+    while (!queue.isEmpty()) {
+      drained += queue.dequeue()
+    }
+
+    assertEquals(5, drained.size)
+    assertEquals(
+      listOf(null, null, null, "item-a", "item-b"),
+      drained.map { it.contentDescription?.toString() },
+    )
+  }
+
+  @Test
+  fun slowIpcEvent_yieldsBackToLooperBeforeDrainingRemainingQueue() {
+    val processed = mutableListOf<String>()
+    val queue = ProcessorEventQueue { event, _ ->
+      processed += event.contentDescription?.toString().orEmpty()
+      if (processed.size == 1) {
+        ShadowSystemClock.advanceBy(Duration.ofMillis(10))
+      }
+    }
+
+    queue.onAccessibilityEvent(
+      contentChange(AccessibilityEvent.CONTENT_CHANGE_TYPE_SUBTREE, "first"),
+      Performance.EVENT_ID_UNTRACKED,
+    )
+    queue.onAccessibilityEvent(
+      contentChange(AccessibilityEvent.CONTENT_CHANGE_TYPE_TEXT, "second"),
+      Performance.EVENT_ID_UNTRACKED,
+    )
+
+    shadowOf(Looper.getMainLooper()).runOneTask()
+    assertEquals(listOf("first"), processed)
+
+    shadowOf(Looper.getMainLooper()).idle()
+    assertEquals(listOf("first", "second"), processed)
   }
 }

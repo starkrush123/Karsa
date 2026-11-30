@@ -48,6 +48,7 @@ public class BatteryMonitor extends SameThreadBroadcastReceiver {
   private boolean batteryStateKnown;
   // Whether the last battery change had the charger connected or the battery charging.
   private boolean charging;
+  private @org.checkerframework.checker.nullness.qual.Nullable Runnable powerSaveChangedListener;
 
   public BatteryMonitor(Context context) {
     this.context = context;
@@ -106,7 +107,12 @@ public class BatteryMonitor extends SameThreadBroadcastReceiver {
             new Interpretation.Power(
                 /* connected= */ powerConnected, batteryLevel, /* powerSaveMode= */ powerSaveMode));
       }
-      case PowerManager.ACTION_POWER_SAVE_MODE_CHANGED -> powerSaveMode = getPowerSaveModeState();
+      case PowerManager.ACTION_POWER_SAVE_MODE_CHANGED -> {
+        powerSaveMode = getPowerSaveModeState();
+        if (powerSaveChangedListener != null) {
+          powerSaveChangedListener.run();
+        }
+      }
       default -> {
         // Do nothing.
       }
@@ -181,6 +187,15 @@ public class BatteryMonitor extends SameThreadBroadcastReceiver {
       description.append(", ").append(context.getString(R.string.notification_battery_saver_mode));
     }
     return description.toString();
+  }
+
+  public void setPowerSaveChangedListener(
+      @org.checkerframework.checker.nullness.qual.Nullable Runnable listener) {
+    this.powerSaveChangedListener = listener;
+  }
+
+  public boolean isPowerSaveMode() {
+    return powerSaveMode;
   }
 
   private boolean getPowerSaveModeState() {
