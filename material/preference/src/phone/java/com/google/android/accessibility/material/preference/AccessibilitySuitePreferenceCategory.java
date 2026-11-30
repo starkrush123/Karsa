@@ -30,6 +30,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.Accessibilit
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceViewHolder;
+import androidx.recyclerview.widget.RecyclerViewAccessibilityDelegate;
 import java.util.ArrayList;
 import java.util.List;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -42,6 +43,9 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  */
 public class AccessibilitySuitePreferenceCategory extends PreferenceCategory {
   private static final String STATE_FILE = "collapsible_categories";
+  private static final int CATEGORY_TAG_KEY = androidx.preference.R.id.icon_frame;
+  private static final int DELEGATE_TAG_KEY = androidx.preference.R.id.recycler_view;
+  private static final CategoryDelegate CATEGORY_DELEGATE = new CategoryDelegate(/* inner= */ null);
 
   private boolean collapsible;
   private boolean collapsed;
@@ -86,6 +90,7 @@ public class AccessibilitySuitePreferenceCategory extends PreferenceCategory {
     if (collapsed) {
       applyCollapsed();
     } else {
+      hiddenByCollapse.removeIf(preference -> preference.getParent() != this);
       for (Preference preference : hiddenByCollapse) {
         preference.setVisible(true);
       }
@@ -119,6 +124,7 @@ public class AccessibilitySuitePreferenceCategory extends PreferenceCategory {
 
   /** Whether the category has anything to expand or collapse. */
   private boolean isToggleable() {
+    hiddenByCollapse.removeIf(preference -> preference.getParent() != this);
     return collapsible && (!hiddenByCollapse.isEmpty() || hasVisibleChildren());
   }
 
@@ -148,7 +154,12 @@ public class AccessibilitySuitePreferenceCategory extends PreferenceCategory {
   public void onBindViewHolder(PreferenceViewHolder holder) {
     super.onBindViewHolder(holder);
     View view = holder.itemView;
+    View summaryView = holder.findViewById(android.R.id.summary);
+    view.setTag(CATEGORY_TAG_KEY, collapsible ? this : null);
     if (!collapsible) {
+      if (summaryView != null) {
+        summaryView.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
+      }
       return;
     }
     if (collapsed) {
@@ -156,18 +167,28 @@ public class AccessibilitySuitePreferenceCategory extends PreferenceCategory {
       applyCollapsed();
     }
     // The state is spoken as the state description, not as the summary text.
-    View summaryView = holder.findViewById(android.R.id.summary);
     if (summaryView != null) {
       summaryView.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
     }
-    // The list installs its own delegate after binding, so wrap that one once it is in place.
+    // Install before RecyclerView attaches so ItemDelegate wraps this delegate without recursion.
+    AccessibilityDelegateCompat current = ViewCompat.getAccessibilityDelegate(view);
+    if (!(current instanceof RecyclerViewAccessibilityDelegate.ItemDelegate)
+        || !Boolean.TRUE.equals(view.getTag(DELEGATE_TAG_KEY))) {
+      ViewCompat.setAccessibilityDelegate(view, CATEGORY_DELEGATE);
+      view.setTag(DELEGATE_TAG_KEY, Boolean.TRUE);
+    }
+    // Fallback for hosts that replace item delegates after bind with a non-ItemDelegate wrapper.
     view.post(
         () -> {
-          AccessibilityDelegateCompat current = ViewCompat.getAccessibilityDelegate(view);
-          if (current instanceof CategoryDelegate) {
-            current = ((CategoryDelegate) current).inner;
+          if (view.getTag(CATEGORY_TAG_KEY) != this) {
+            return;
           }
-          ViewCompat.setAccessibilityDelegate(view, new CategoryDelegate(current));
+          AccessibilityDelegateCompat posted = ViewCompat.getAccessibilityDelegate(view);
+          if (posted instanceof CategoryDelegate
+              || posted instanceof RecyclerViewAccessibilityDelegate.ItemDelegate) {
+            return;
+          }
+          ViewCompat.setAccessibilityDelegate(view, new CategoryDelegate(posted));
         });
   }
 
@@ -175,11 +196,19 @@ public class AccessibilitySuitePreferenceCategory extends PreferenceCategory {
    * Exposes the button role, the expanded state and the expand and collapse actions, when there is
    * something to expand or collapse.
    */
-  private class CategoryDelegate extends AccessibilityDelegateCompat {
+  private static final class CategoryDelegate extends AccessibilityDelegateCompat {
     private final @Nullable AccessibilityDelegateCompat inner;
 
     CategoryDelegate(@Nullable AccessibilityDelegateCompat inner) {
-      this.inner = inner;
+      // Never wrap RecyclerView's ItemDelegate, which already delegates back to saved item delegates.
+      this.inner = inner instanceof RecyclerViewAccessibilityDelegate.ItemDelegate ? null : inner;
+    }
+
+    private static @Nullable AccessibilitySuitePreferenceCategory categoryOf(View host) {
+      Object tag = host.getTag(CATEGORY_TAG_KEY);
+      return tag instanceof AccessibilitySuitePreferenceCategory
+          ? (AccessibilitySuitePreferenceCategory) tag
+          : null;
     }
 
     @Override
@@ -189,18 +218,19 @@ public class AccessibilitySuitePreferenceCategory extends PreferenceCategory {
       } else {
         super.onInitializeAccessibilityNodeInfo(host, info);
       }
-      if (!isToggleable()) {
+      @Nullable AccessibilitySuitePreferenceCategory category = categoryOf(host);
+      if (category == null || !category.isToggleable()) {
         return;
       }
       info.setClassName(Button.class.getName());
       info.addAction(
-          collapsed
+          category.collapsed
               ? AccessibilityActionCompat.ACTION_EXPAND
               : AccessibilityActionCompat.ACTION_COLLAPSE);
       if (Build.VERSION.SDK_INT >= 36) {
         info.unwrap()
             .setExpandedState(
-                collapsed
+                category.collapsed
                     ? AccessibilityNodeInfo.EXPANDED_STATE_COLLAPSED
                     : AccessibilityNodeInfo.EXPANDED_STATE_FULL);
       }
@@ -208,10 +238,12 @@ public class AccessibilitySuitePreferenceCategory extends PreferenceCategory {
 
     @Override
     public boolean performAccessibilityAction(View host, int action, @Nullable Bundle args) {
-      if (isToggleable()
+      @Nullable AccessibilitySuitePreferenceCategory category = categoryOf(host);
+      if (category != null
+          && category.isToggleable()
           && (action == AccessibilityNodeInfoCompat.ACTION_EXPAND
               || action == AccessibilityNodeInfoCompat.ACTION_COLLAPSE)) {
-        setCollapsed(action == AccessibilityNodeInfoCompat.ACTION_COLLAPSE);
+        category.setCollapsed(action == AccessibilityNodeInfoCompat.ACTION_COLLAPSE);
         return true;
       }
       return inner != null

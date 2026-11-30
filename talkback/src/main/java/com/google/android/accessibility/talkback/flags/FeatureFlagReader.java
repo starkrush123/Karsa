@@ -218,7 +218,7 @@ public final class FeatureFlagReader {
   }
 
   public static float gestureDoubleTapSlopMultiplier(Context context) {
-    return (float) 1.0;
+    return 1.25f;
   }
 
   public static Object getGarconLibraryManifestConfig(Context context) {

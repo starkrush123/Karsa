@@ -436,6 +436,8 @@ public class TouchInteractionMonitor
   private float lastExploredY;
   // When the finger of the touch went down, for the Debug log of keys explored on Gboard.
   private long touchDownTimeMs;
+  // Event timestamp of the latest ACTION_UP so quick-tap exploration beats Android's STATE_CLEAR.
+  private long lastActionUpTimeMs;
   private @Nullable AccessibilityNodeInfoCompat lastExploredNode;
   // The bounds of lastExploredNode, within which the finger moves without lookups, if it has no
   // children and the keyboard hasn't changed since it was found.
@@ -1001,6 +1003,9 @@ public class TouchInteractionMonitor
     }
     if (event.getActionMasked() == ACTION_DOWN) {
       touchDownTimeMs = event.getDownTime();
+      lastActionUpTimeMs = 0;
+    } else if (event.getActionMasked() == MotionEvent.ACTION_UP) {
+      lastActionUpTimeMs = event.getEventTime();
     }
     if (event.getActionMasked() == ACTION_DOWN || event.getActionMasked() == ACTION_MOVE) {
       lastFingerX = event.getX(0);
@@ -1047,7 +1052,7 @@ public class TouchInteractionMonitor
       keepMonitorTouchExplore = false;
     }
     if (stateChangeRequested) {
-      queuedMotionEvents.add(event);
+      queuedMotionEvents.add(MotionEvent.obtain(event));
       return;
     }
     receivedPointerTracker.onMotionEvent(event);
@@ -1435,6 +1440,7 @@ public class TouchInteractionMonitor
     this.state = state;
     requestTouchExplorationDelayed.cancel();
     stateChangeRequested = false;
+    lastActionUpTimeMs = 0;
     if (shouldReceiveQueuedMotionEvents()) {
       while (!stateChangeRequested && !queuedMotionEvents.isEmpty()) {
         // When the onMotionEvent involve the request of gesture controller's state change, we stop
@@ -1529,6 +1535,7 @@ public class TouchInteractionMonitor
     lastExploredNode = null;
     skipLookupsInLastExploredBounds = false;
     stateChangeRequested = false;
+    lastActionUpTimeMs = 0;
     if (keepWaitingTaps) {
       gestureDetector.clearExceptWaitingTaps();
     } else {
@@ -2835,21 +2842,14 @@ public class TouchInteractionMonitor
     // When the touch exploration timer is pending, extend the timer to the original value to
     // accommodate the double-tap gesture detection; excluding the keyboard keys with lift-to-type.
     if (requestTouchExplorationDelayed.isPending() && !isLiftToType && !downOnKeyboard) {
-      int remaining = requestTouchExplorationDelayed.remainingTime();
-      requestTouchExplorationDelayed.cancel();
-      requestTouchExplorationDelayed.post(remaining);
-      // The first tap has ended. The second may come as late as the time between taps after it, as
-      // the double tap allows, so touch exploration waits until then rather than counting from the
-      // first tap's start, which made a double tap with a longer first tap or gap impossible.
-      int completionMs = GestureConfiguration.getMultiTapCompletionTimeoutMs();
-      if (completionMs > ViewConfiguration.getDoubleTapTimeout()) {
-        // Android ends the touch interaction the system double-tap timeout after the finger lifts,
-        // and touch exploration of the tap can't start after that. With a longer time between
-        // taps, the tap is explored before then; a second tap within the time still makes a
-        // double tap.
-        completionMs = GestureConfiguration.DOUBLE_TAP_TIMEOUT_MS;
-      }
-      requestTouchExplorationDelayed.extendTo(completionMs);
+      // Android ends the interaction 300 ms after ACTION_UP; anchor to the lift timestamp with a
+      // 50 ms margin so main-thread stalls do not push touch exploration past STATE_CLEAR.
+      int completionMs =
+          Math.min(
+              GestureConfiguration.getMultiTapCompletionTimeoutMs(),
+              GestureConfiguration.DOUBLE_TAP_TIMEOUT_MS);
+      long liftTimeMs = lastActionUpTimeMs > 0 ? lastActionUpTimeMs : SystemClock.uptimeMillis();
+      requestTouchExplorationDelayed.scheduleAt(liftTimeMs + completionMs);
     }
   }
 
@@ -2934,11 +2934,11 @@ public class TouchInteractionMonitor
         HoverlessWindows.onTouchExplorationRequested(lastFingerX, lastFingerY);
         touchExplorationModeFailureReporter.onRequestTouchExploration();
         controller.requestTouchExploration();
+        stateChangeRequested = true;
       }
     } catch (IllegalStateException e) {
       throw packExceptionWithCallerInfo(e);
     }
-    stateChangeRequested = true;
   }
 
   /**
@@ -3242,13 +3242,13 @@ public class TouchInteractionMonitor
       if (isStateTransitionAllowed()) {
         trackStateChangeRequest(STATE_DRAGGING, caller);
         controller.requestDragging(pointerId);
+        stateChangeRequested = true;
       }
       gestureDetector.clear();
 
     } catch (IllegalStateException e) {
       throw packExceptionWithCallerInfo(e);
     }
-    stateChangeRequested = true;
   }
 
   protected void requestDelegating(String caller) {
@@ -3257,12 +3257,12 @@ public class TouchInteractionMonitor
       if (isStateTransitionAllowed()) {
         trackStateChangeRequest(STATE_DELEGATING, caller);
         controller.requestDelegating();
+        stateChangeRequested = true;
       }
       gestureDetector.clear();
     } catch (IllegalStateException e) {
       throw packExceptionWithCallerInfo(e);
     }
-    stateChangeRequested = true;
   }
 
   private boolean shouldPerformGestureDetection() {
@@ -3372,6 +3372,16 @@ public class TouchInteractionMonitor
       mainHandler.removeCallbacks(this);
       actualDelay = totalMs;
       mainHandler.postDelayed(this, Math.max(0, totalMs - elapsed));
+    }
+
+    /** Fires at {@code targetTimeMs} uptime, or immediately if already due. */
+    public void scheduleAt(long targetTimeMs) {
+      long now = SystemClock.uptimeMillis();
+      int delay = (int) Math.max(0, targetTimeMs - now);
+      mainHandler.removeCallbacks(this);
+      postTime = now;
+      actualDelay = delay;
+      mainHandler.postDelayed(this, delay);
     }
 
     public int remainingTime() {

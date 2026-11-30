@@ -22,7 +22,9 @@ import android.content.Context
 import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.MotionEvent.ACTION_DOWN
+import android.view.MotionEvent.ACTION_MOVE
 import android.view.MotionEvent.ACTION_UP
+import android.view.ViewConfiguration
 import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_QUADRUPLE_TAP
 import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_TRIPLE_TAP
 import com.google.android.accessibility.utils.gestures.GestureManifold.GestureConfigProvider
@@ -81,12 +83,12 @@ class OneFingerTapsTest {
 
   private fun idle(ms: Long) = ShadowLooper.idleMainLooper(ms, TimeUnit.MILLISECONDS)
 
-  private fun send(action: Int) {
+  private fun send(action: Int, x: Float = 160f, y: Float = 240f) {
     val now = SystemClock.uptimeMillis()
     if (action == ACTION_DOWN) {
       downTime = now
     }
-    val event = MotionEvent.obtain(downTime, now, action, 160f, 240f, 0)
+    val event = MotionEvent.obtain(downTime, now, action, x, y, 0)
     manifold.onMotionEvent(null, event)
     event.recycle()
   }
@@ -179,6 +181,48 @@ class OneFingerTapsTest {
     idle(800)
     manifold.clearExceptWaitingTaps()
     taps(2)
+    assertEquals(listOf(GESTURE_DOUBLE_TAP), completed)
+  }
+
+  @Test
+  fun doubleTapSucceedsWithTapGapUpToSystemDoubleTapTimeout() {
+    send(ACTION_DOWN)
+    idle(50)
+    send(ACTION_UP)
+    idle(280)
+    send(ACTION_DOWN)
+    idle(50)
+    send(ACTION_UP)
+    assertEquals(listOf(GESTURE_DOUBLE_TAP), completed)
+  }
+
+  @Test
+  fun doubleTapSucceedsWhenSecondTapIsHeldPastTapTimeoutBeforeLongPress() {
+    send(ACTION_DOWN)
+    idle(50)
+    send(ACTION_UP)
+    idle(100)
+    send(ACTION_DOWN)
+    idle(220)
+    send(ACTION_UP)
+    assertEquals(listOf(GESTURE_DOUBLE_TAP), completed)
+  }
+
+  @Test
+  fun doubleTapSucceedsWithSlightFingerDriftWithinTap() {
+    val baseSlop = ViewConfiguration.get(context).scaledTouchSlop.toFloat()
+    val drift = baseSlop * 1.25f
+    send(ACTION_DOWN, 160f, 240f)
+    idle(25)
+    send(ACTION_MOVE, 160f + drift, 240f)
+    idle(25)
+    send(ACTION_UP, 160f + drift, 240f)
+    idle(100)
+    send(ACTION_DOWN, 160f, 240f)
+    idle(25)
+    send(ACTION_MOVE, 160f, 240f + drift)
+    idle(25)
+    send(ACTION_UP, 160f, 240f + drift)
     assertEquals(listOf(GESTURE_DOUBLE_TAP), completed)
   }
 }

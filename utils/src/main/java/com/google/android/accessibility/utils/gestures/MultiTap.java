@@ -39,6 +39,10 @@ import com.google.errorprone.annotations.CanIgnoreReturnValue;
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 public class MultiTap extends GestureMatcher {
   private static final String TAG = "MultiTap";
+  // Floor above system tap timeout (100 ms) so slightly firmer taps do not cancel double-taps.
+  private static final int MIN_TAP_TIMEOUT_MS = 150;
+  // Slightly wider than 1x touch slop to absorb thumb roll during taps while staying far under swipe distance.
+  private static final float TAP_SLOP_MULTIPLIER = 1.5f;
   final int targetTaps;
   private final GestureConfigProvider configProvider;
   // The acceptable distance between two taps
@@ -83,9 +87,9 @@ public class MultiTap extends GestureMatcher {
             (ViewConfiguration.get(context).getScaledDoubleTapSlop()
                 * configProvider.getDoubleTapSlopMultiplier());
     LogUtils.v(TAG, "Double-Tap slop is: %d", doubleTapSlop);
-    touchSlop = ViewConfiguration.get(context).getScaledTouchSlop();
+    touchSlop = Math.round(ViewConfiguration.get(context).getScaledTouchSlop() * TAP_SLOP_MULTIPLIER);
     int deltaTapTimeout = context.getResources().getInteger(R.integer.config_tap_timeout_delta);
-    tapTimeout = ViewConfiguration.getTapTimeout() + deltaTapTimeout;
+    tapTimeout = Math.max(ViewConfiguration.getTapTimeout() + deltaTapTimeout, MIN_TAP_TIMEOUT_MS);
   }
 
   @Override
@@ -141,7 +145,7 @@ public class MultiTap extends GestureMatcher {
     if (keptForNextInteraction) {
       keptForNextInteraction = false;
       if (currentTaps < targetTaps
-          && (event.getEventTime() - lastUpTime > GestureConfiguration.getMultiTapTimeoutMs()
+          && (event.getEventTime() - lastUpTime > getDoubleTapCompletionTimeoutMs()
               || !isInsideSlop(event, doubleTapSlop, /* isTouchSlop= */ true))) {
         // The first touch of the new interaction is too late or too far away to be the next tap,
         // but may be the first tap of this gesture.
@@ -156,7 +160,7 @@ public class MultiTap extends GestureMatcher {
     }
     long time = event.getEventTime();
     long timeDelta = time - lastUpTime;
-    if (timeDelta > GestureConfiguration.getMultiTapTimeoutMs()) {
+    if (timeDelta > getDoubleTapCompletionTimeoutMs()) {
       debugMotionEvent(TAG, "onDown/doubleTapTimeout's over. Gesture:%d", getGestureId());
       cancelGesture(event);
       return;
@@ -294,7 +298,12 @@ public class MultiTap extends GestureMatcher {
   protected boolean isValidUpEvent(MotionEvent upEvent) {
     long time = upEvent.getEventTime();
     long timeDelta = time - lastDownTime;
-    if (timeDelta > tapTimeout) {
+    // On the final tap of a plain multi-tap, accept lifts right up to long-press so there is no dead zone.
+    int maxTapDurationMs =
+        getClass() == MultiTap.class && currentTaps + 1 == targetTaps
+            ? Math.max(tapTimeout, ViewConfiguration.getLongPressTimeout() - 1)
+            : tapTimeout;
+    if (timeDelta > maxTapDurationMs) {
       debugMotionEvent(TAG, "isValidUpEvent/tapTimeout's over. Gesture:%d", getGestureId());
       return false;
     }

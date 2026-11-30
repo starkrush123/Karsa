@@ -657,6 +657,29 @@ class TouchInteractionMonitorTest {
   }
 
   @Test
+  fun tapIsExploredBeforeAndroidEndsTheTouchInteractionWithDefaultTimeout() {
+    tapExploredBeforeTheInteractionEnds(GestureConfiguration.DOUBLE_TAP_TIMEOUT_MS)
+
+    assertEquals(listOf(mainThread), reporter.requests)
+    assertEquals(1, service.tapExplorations)
+  }
+
+  @Test
+  fun tapIsExploredBeforeInteractionEndsAfterMainThreadStall() {
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    touchAt(ACTION_UP, 160f, 200f, 40)
+    // Simulate a 150 ms main-thread stall (e.g. interrupting long TTS speech) during the tap.
+    mainThreadBusyUntil(150)
+    // Android ends the touch interaction 300 ms after ACTION_UP (at 340 ms).
+    stateChangeAt(STATE_CLEAR, 340)
+    runUntil(350)
+
+    assertEquals(listOf(mainThread), reporter.requests)
+    assertEquals(1, service.tapExplorations)
+  }
+
+  @Test
   fun secondTapAfterAndroidEndsTheTouchInteractionMakesADoubleTapWithinALongTimeBetweenTaps() {
     try {
       tapExploredBeforeTheInteractionEnds(2000)

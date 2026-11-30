@@ -18,9 +18,14 @@ package com.google.android.accessibility.talkback.preference.base
 
 import android.content.Intent
 import android.os.Looper
+import android.view.View
 import androidx.appcompat.app.AlertDialog
+import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.preference.ItemOrder
 import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity
@@ -29,6 +34,7 @@ import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.utils.preference.BasePreferencesActivity
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -117,5 +123,59 @@ class ItemListFragmentTest {
     find("${ItemOrder.KARSA_MENU_KEY}_available_$navigation")!!.performClick()
     shadowOf(Looper.getMainLooper()).idle()
     assertTrue(find(navigationOptions)!!.isEnabled)
+  }
+
+  @Test
+  fun collapsibleCategoryExpandCollapseAndItemMutationDoNotRecurseDelegate() {
+    val list = fragment.listView
+    layoutList(list)
+    shadowOf(Looper.getMainLooper()).idle()
+
+    val currentCategory = find("${order}_current") as AccessibilitySuitePreferenceCategory
+    val initiallyCollapsed = currentCategory.isCollapsed
+    val categoryRow = findRowForPreference(list, currentCategory)
+    val infoBefore = AccessibilityNodeInfoCompat.obtain()
+    ViewCompat.onInitializeAccessibilityNodeInfo(categoryRow, infoBefore)
+    val toggleAction =
+      if (initiallyCollapsed) {
+        AccessibilityNodeInfoCompat.ACTION_EXPAND
+      } else {
+        AccessibilityNodeInfoCompat.ACTION_COLLAPSE
+      }
+    assertTrue(ViewCompat.performAccessibilityAction(categoryRow, toggleAction, null))
+    assertEquals(!initiallyCollapsed, currentCategory.isCollapsed)
+
+    shadowOf(Looper.getMainLooper()).idle()
+    layoutList(list)
+    shadowOf(Looper.getMainLooper()).idle()
+
+    // Re-query after layout/rebind; previously this triggered StackOverflowError via ItemDelegate.
+    val reboundRow = findRowForPreference(list, currentCategory)
+    val infoAfter = AccessibilityNodeInfoCompat.obtain()
+    ViewCompat.onInitializeAccessibilityNodeInfo(reboundRow, infoAfter)
+
+    find("${order}_available_$textEntities")!!.performClick()
+    shadowOf(Looper.getMainLooper()).idle()
+    layoutList(list)
+    shadowOf(Looper.getMainLooper()).idle()
+
+    val afterAddRow = findRowForPreference(list, currentCategory)
+    val infoAfterAdd = AccessibilityNodeInfoCompat.obtain()
+    ViewCompat.onInitializeAccessibilityNodeInfo(afterAddRow, infoAfterAdd)
+    assertFalse(currentCategory.preferenceCount == 0)
+  }
+
+  private fun layoutList(list: RecyclerView) {
+    list.measure(
+      View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY),
+      View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.EXACTLY),
+    )
+    list.layout(0, 0, 1080, 1920)
+  }
+
+  private fun findRowForPreference(list: RecyclerView, preference: Preference): View {
+    val callback = list.adapter as PreferenceGroup.PreferencePositionCallback
+    val position = callback.getPreferenceAdapterPosition(preference)
+    return list.findViewHolderForAdapterPosition(position)!!.itemView
   }
 }

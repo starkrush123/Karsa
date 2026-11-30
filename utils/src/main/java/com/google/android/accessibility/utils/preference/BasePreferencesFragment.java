@@ -82,16 +82,19 @@ public abstract class BasePreferencesFragment extends PreferenceFragmentCompat {
   public static final class PreferenceItemAccessibilityDelegate
       extends RecyclerViewAccessibilityDelegate {
     private final RecyclerView recyclerView;
-    private final ItemDelegate itemDelegate;
+    private @Nullable ItemDelegate itemDelegate;
 
     public PreferenceItemAccessibilityDelegate(@NonNull RecyclerView recyclerView) {
       super(recyclerView);
       this.recyclerView = recyclerView;
-      this.itemDelegate = new PreferenceItemDelegate(this);
     }
 
     @Override
     public @NonNull AccessibilityDelegateCompat getItemDelegate() {
+      // Superclass constructor invokes getItemDelegate() before subclass fields initialize.
+      if (itemDelegate == null) {
+        itemDelegate = new PreferenceItemDelegate(this);
+      }
       return itemDelegate;
     }
 
@@ -106,6 +109,9 @@ public abstract class BasePreferencesFragment extends PreferenceFragmentCompat {
       public void onInitializeAccessibilityNodeInfo(
           @NonNull View host, @NonNull AccessibilityNodeInfoCompat info) {
         super.onInitializeAccessibilityNodeInfo(host, info);
+        if (recyclerView == null) {
+          return;
+        }
         int position = recyclerView.getChildAdapterPosition(host);
         RecyclerView.Adapter<?> adapter = recyclerView.getAdapter();
         if (!(adapter instanceof PreferenceGroupAdapter preferenceAdapter)
