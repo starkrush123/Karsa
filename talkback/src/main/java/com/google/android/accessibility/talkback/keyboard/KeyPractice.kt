@@ -47,6 +47,9 @@ class KeyPractice(
   var isOn = false
     private set
 
+  /** Called when gesture help drives key practice and an exit key or command is pressed. */
+  var onGestureHelpExit: ((keys: String?, command: String?) -> Unit)? = null
+
   /** Keys pressed while keyboard practice was on, whose repeats and release are taken too. */
   private val taken = mutableSetOf<Int>()
 
@@ -84,14 +87,24 @@ class KeyPractice(
 
   /** Turns keyboard practice on or off, and says which. */
   fun setOn(on: Boolean) {
+    onGestureHelpExit = null
     isOn = on
     resetPresses()
     labels.clear()
     speaker(context.getString(if (on) R.string.key_practice_on else R.string.key_practice_off))
   }
 
+  /** Turns keyboard practice on or off without its own announcement, for inline gesture help. */
+  fun setOnForGestureHelp(on: Boolean, onExit: ((keys: String?, command: String?) -> Unit)?) {
+    onGestureHelpExit = if (on) onExit else null
+    isOn = on
+    resetPresses()
+    labels.clear()
+  }
+
   /** Turns keyboard practice off without a word and forgets the keys down, as Karsa stops. */
   fun reset() {
+    onGestureHelpExit = null
     isOn = false
     taken.clear()
     down.clear()
@@ -189,7 +202,7 @@ class KeyPractice(
     sessionPress = combo
     val found = find(combo)
     if (found?.turnsOff == true) {
-      setOn(false)
+      finishPractice(keys, found.name)
       return
     }
     speak(keys, karsaName, found?.name)
@@ -203,7 +216,16 @@ class KeyPractice(
       (rawKeyCode == KeyEvent.KEYCODE_BACK || rawKeyCode == KeyEvent.KEYCODE_ESCAPE) &&
         modifiers == KeyComboModel.NO_MODIFIER
     ) {
-      setOn(false)
+      val keyName =
+        keysText(
+          KeyCombo(
+            KeyComboModel.NO_MODIFIER,
+            KeyComboModel.NO_PREFIX_KEY_CODE,
+            rawKeyCode,
+            /* triggerModifierUsed= */ false,
+          )
+        )
+      finishPractice(keyName, commandName = null)
       return
     }
     sessionKeyCount++
@@ -365,10 +387,18 @@ class KeyPractice(
     return null
   }
 
-  /** Whether the command saved as [value] is Turn keyboard practice on or off. */
-  private fun turnsOff(value: String): Boolean =
-    Commands.keyboardActionOf(context, value) ==
-      TalkBackPhysicalKeyboardShortcut.TOGGLE_KEY_PRACTICE
+  /** Whether the command saved as [value] turns off practice. */
+  private fun turnsOff(value: String): Boolean {
+    if (
+      Commands.keyboardActionOf(context, value) ==
+        TalkBackPhysicalKeyboardShortcut.TOGGLE_KEY_PRACTICE
+    ) {
+      return true
+    }
+    if (onGestureHelpExit == null) return false
+    return value == context.getString(R.string.shortcut_value_practice_gestures) ||
+      value == context.getString(R.string.shortcut_value_back)
+  }
 
   private fun label(value: String): String? =
     labels.getOrPut(value) { Commands.label(context, value) }
@@ -376,13 +406,23 @@ class KeyPractice(
   private fun plainKeys(): Boolean =
     (manager.keyComboModel as? NewKeyComboModel)?.plainKeys() == true
 
-  /** Says [keys] and what they run, or turns keyboard practice off where they turn it off. */
+  /** Says [keys] and what they run, or turns practice off where they turn it off. */
   private fun announce(keys: String, found: Found?) {
     if (found?.turnsOff == true) {
-      setOn(false)
+      finishPractice(keys, found.name)
       return
     }
     speak(keys, null, found?.name)
+  }
+
+  private fun finishPractice(keys: String?, commandName: String?) {
+    val exit = onGestureHelpExit
+    if (exit != null) {
+      setOnForGestureHelp(on = false, onExit = null)
+      exit(keys, commandName)
+    } else {
+      setOn(false)
+    }
   }
 
   private fun speak(keys: String, what: String?, command: String?) {

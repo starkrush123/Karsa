@@ -43,7 +43,7 @@ Berikut daftar suara sesuai nama yang ditampilkan di **Suara dan getaran satu pe
 | **Fokus pada item** | Fokus berpindah ke suatu item. |
 | **Fokus pada item yang dapat diaktifkan** | Fokus berpindah ke item yang dapat diaktifkan. |
 | **Tindakan tersedia** | Fokus berpindah ke item yang memiliki tindakan dari aplikasinya, seperti Balas pada pesan chat. Lihat [](#sound-actions-available). |
-| **Menyentuh area kosong** | Jari Anda menyentuh atau bergerak di bagian layar yang tidak memiliki item. |
+| **Menyentuh area kosong** | Jari Anda berada di bagian layar yang tidak memiliki item; berulang dengan getaran ringan selama jari tetap di area kosong. |
 | **Klik** | Suatu item diaktifkan. |
 | **Sentuh lama** | Suatu item disentuh lama. |
 | **Gulir** | Daftar digulir. |

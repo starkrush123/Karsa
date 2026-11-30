@@ -117,6 +117,7 @@ import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker.Edge;
 import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker.MenuEdge;
 import com.google.android.accessibility.talkback.gesture.AppGestures;
 import com.google.android.accessibility.talkback.gesture.GestureController;
+import com.google.android.accessibility.talkback.gesture.GestureHelpMode;
 import com.google.android.accessibility.talkback.gesture.GestureLog;
 import com.google.android.accessibility.talkback.gesture.GestureProfiles;
 import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping;
@@ -192,10 +193,6 @@ public class TouchInteractionMonitor
         UserInterface.UserInputEventListener {
   /** How far, in pixels, a finger exploring Gboard moves before the node under it is found again. */
   private static final int KEYBOARD_EXPLORE_STEP_PX = 6;
-
-  // The empty area sound repeats at most every 100 ms; the 2 dp step keeps a resting finger quiet.
-  private static final long EMPTY_AREA_SOUND_INTERVAL_MS = 100;
-  private static final float EMPTY_AREA_SOUND_STEP_DP = 2f;
   // How often the characters of Gboard's popup are fetched while it has none, since they can come
   // after the event of the popup opening.
   private static final int MAX_GBOARD_POPUP_FETCHES = 5;
@@ -425,11 +422,10 @@ public class TouchInteractionMonitor
   private int gboardPopupFetches;
   private float lastFingerX;
   private float lastFingerY;
-  // When and where the empty area sound last played, and whether the finger is over empty space.
-  private long lastEmptyAreaSoundMs;
-  private float lastEmptyAreaSoundX;
-  private float lastEmptyAreaSoundY;
-  private boolean onEmptyArea;
+  private float singleFingerDownX;
+  private float singleFingerDownY;
+  private boolean singleFingerDragged;
+  private final float singleTapSlop;
   // Whether the finger was last within LIFT_CANCEL_ZONE_CM of an edge of the screen.
   private boolean fingerAtScreenEdge;
   private float lastExploredX;
@@ -604,7 +600,8 @@ public class TouchInteractionMonitor
                 // Practice gestures says the back-and-forth or angle gesture performed.
                 return swipesBeforeLiftSupported
                     && !GestureController.trainingTakesTwoDirectionSwipes()
-                    && !GestureTrainerHooks.isWaitingForAttempts();
+                    && !GestureTrainerHooks.isWaitingForAttempts()
+                    && !GestureHelpMode.isActive();
               }
 
               @Override
@@ -613,13 +610,15 @@ public class TouchInteractionMonitor
                 // performed, assigned or not.
                 return !GestureController.trainingTakesGestures()
                     && !TutorialHooks.takesAllGestures()
-                    && !GestureTrainerHooks.isWaitingForAttempts();
+                    && !GestureTrainerHooks.isWaitingForAttempts()
+                    && !GestureHelpMode.isActive();
               }
             },
             logger,
             displayId,
             ImmutableList.copyOf(
                 context.getResources().getStringArray(R.array.service_detected_gesture_list)));
+    singleTapSlop = ViewConfiguration.get(context).getScaledTouchSlop();
     int touchSlop =
         ViewConfiguration.get(context).getScaledTouchSlop()
             * context.getResources().getInteger(R.integer.config_slop_default_multiplier);
@@ -665,7 +664,7 @@ public class TouchInteractionMonitor
     scrubTracker =
         new TwoFingerScrubTracker(
             pixelsPerCm * SCRUB_STROKE_CM,
-            () -> !gestureDetector.isTwoFingerPassthroughEnabled(),
+            () -> !gestureDetector.isTwoFingerPassthroughEnabled() || GestureHelpMode.isActive(),
             this::onScrub);
     pinchTracker =
         new PinchTracker(pixelsPerCm * PINCH_CHANGE_CM, this::isPinchCountInUse, this::onPinch);
@@ -958,13 +957,8 @@ public class TouchInteractionMonitor
   @Override
   public void onMotionEvent(MotionEvent event) {
     int action = event == null ? -1 : event.getActionMasked();
-    if (action == ACTION_DOWN) {
-      // A new touch starts the repeat measurement from where the finger landed.
-      onEmptyArea = false;
-      lastEmptyAreaSoundX = event.getX();
-      lastEmptyAreaSoundY = event.getY();
-    } else if (action == ACTION_MOVE) {
-      repeatEmptyAreaSound(event);
+    if (action == ACTION_POINTER_DOWN) {
+      service.onTouchExplorationEnded();
     }
     if (action == ACTION_DOWN || action == ACTION_POINTER_DOWN) {
       fingerDownWhileInteracting = true;
@@ -1010,6 +1004,16 @@ public class TouchInteractionMonitor
     if (event.getActionMasked() == ACTION_DOWN || event.getActionMasked() == ACTION_MOVE) {
       lastFingerX = event.getX(0);
       lastFingerY = event.getY(0);
+      if (event.getActionMasked() == ACTION_DOWN) {
+        singleFingerDownX = lastFingerX;
+        singleFingerDownY = lastFingerY;
+        singleFingerDragged = false;
+      } else if (event.getPointerCount() == 1 && !singleFingerDragged) {
+        if (Math.hypot(lastFingerX - singleFingerDownX, lastFingerY - singleFingerDownY)
+            > singleTapSlop) {
+          singleFingerDragged = true;
+        }
+      }
     }
     if (event.getActionMasked() == ACTION_DOWN && SyntheticTouches.takeIfExpected()) {
       // Karsa's own touch, such as the swipe of pull to refresh: the app gets it as it is.
@@ -1105,53 +1109,6 @@ public class TouchInteractionMonitor
     handleAfterCornerTaps(event);
   }
 
-  /**
-   * Plays the empty area sound again as the finger crosses empty space. Touch exploration reports a
-   * new hover only when the item under the finger changes, so this needs the raw motion events.
-   */
-  private void repeatEmptyAreaSound(MotionEvent event) {
-    if (state != STATE_TOUCH_EXPLORING
-        || !fingerDown
-        || event.getPointerCount() != 1
-        || exploringKeyboard
-        || followingHeldTouch
-        || passingSyntheticTouch
-        || ignoringLockedTouch) {
-      onEmptyArea = false;
-      return;
-    }
-    if (!service.isTouchingEmptyArea()) {
-      onEmptyArea = false;
-      return;
-    }
-    long now = SystemClock.uptimeMillis();
-    if (!onEmptyArea) {
-      // Entering empty space already played the sound; wait a full interval before repeating it.
-      onEmptyArea = true;
-      lastEmptyAreaSoundMs = now;
-      lastEmptyAreaSoundX = event.getX();
-      lastEmptyAreaSoundY = event.getY();
-      return;
-    }
-    if (now - lastEmptyAreaSoundMs < EMPTY_AREA_SOUND_INTERVAL_MS) {
-      return;
-    }
-    float step = EMPTY_AREA_SOUND_STEP_DP * context.getResources().getDisplayMetrics().density;
-    float dx = event.getX() - lastEmptyAreaSoundX;
-    float dy = event.getY() - lastEmptyAreaSoundY;
-    if (dx * dx + dy * dy < step * step) {
-      return;
-    }
-    Pipeline.@Nullable FeedbackReturner feedback = service.getFeedbackReturner();
-    if (feedback == null) {
-      return;
-    }
-    lastEmptyAreaSoundMs = now;
-    lastEmptyAreaSoundX = event.getX();
-    lastEmptyAreaSoundY = event.getY();
-    feedback.returnFeedback(Performance.EVENT_ID_UNTRACKED, Feedback.sound(R.raw.view_entered));
-  }
-
   /** Handles an event that neither an edge swipe nor corner taps keep. */
   private void handleAfterCornerTaps(MotionEvent event) {
     if (handleScrub(event)) {
@@ -1219,6 +1176,9 @@ public class TouchInteractionMonitor
             // Do nothing. Touch exploration will fire on a delay.
             break;
           case 2:
+            if (GestureHelpMode.isActive()) {
+              return;
+            }
             if (!gestureDetector.isTwoFingerPassthroughEnabled()) {
               // Karsa handles two-finger swipes, so a two-finger touch never goes to the app.
               logTwoFingerWait("two-finger swipes handled");
@@ -1298,6 +1258,9 @@ public class TouchInteractionMonitor
             }
             break;
           case 3:
+            if (GestureHelpMode.isActive()) {
+              return;
+            }
             if (allPointersDownOnBottomEdge(event)) {
               requestDelegating("handleMotionEventStateTouchInteracting-3-points");
             }
@@ -1369,7 +1332,11 @@ public class TouchInteractionMonitor
    */
   @MainThread
   public boolean holdFocusedItemDown() {
-    if (!fingerDown || state != STATE_TOUCH_EXPLORING || gboardRoot != null || exploringKeyboard) {
+    if (GestureHelpMode.isActive()
+        || !fingerDown
+        || state != STATE_TOUCH_EXPLORING
+        || gboardRoot != null
+        || exploringKeyboard) {
       return false;
     }
     LogUtils.d(LOG_TAG, "holdFocusedItemDown");
@@ -1395,6 +1362,10 @@ public class TouchInteractionMonitor
         TouchInteractionController.stateToString(state));
     touchExplorationModeFailureReporter.onTouchStateChanged(state);
     checkTouchExplorerKeepsFingers(state);
+    if ((this.state == STATE_TOUCH_EXPLORING && state != STATE_TOUCH_EXPLORING)
+        || state == STATE_CLEAR) {
+      service.onTouchExplorationEnded();
+    }
     if (state == STATE_CLEAR && this.state != STATE_CLEAR) {
       // The interaction has ended, so taps in a corner waiting for the next tap end now, in the
       // state they were made in, rather than at their timeout in CLEAR.
@@ -1441,6 +1412,7 @@ public class TouchInteractionMonitor
     requestTouchExplorationDelayed.cancel();
     stateChangeRequested = false;
     lastActionUpTimeMs = 0;
+    singleFingerDragged = false;
     if (shouldReceiveQueuedMotionEvents()) {
       while (!stateChangeRequested && !queuedMotionEvents.isEmpty()) {
         // When the onMotionEvent involve the request of gesture controller's state change, we stop
@@ -1536,6 +1508,7 @@ public class TouchInteractionMonitor
     skipLookupsInLastExploredBounds = false;
     stateChangeRequested = false;
     lastActionUpTimeMs = 0;
+    singleFingerDragged = false;
     if (keepWaitingTaps) {
       gestureDetector.clearExceptWaitingTaps();
     } else {
@@ -1842,10 +1815,10 @@ public class TouchInteractionMonitor
     // Log isDefaultDisplay/gestureId/onGestureDetectedTime. The targetGestureTimeout is the current
     // time minus lastMotionEventTransmissionLatency
     Performance.getInstance().onGestureRecognized(eventId, gestureId);
-    if (GestureTrainerHooks.isWaitingForAttempts()
+    if ((GestureTrainerHooks.isWaitingForAttempts() || GestureHelpMode.isActive())
         && (gestureId == AccessibilityService.GESTURE_DOUBLE_TAP
             || gestureId == AccessibilityService.GESTURE_DOUBLE_TAP_AND_HOLD)) {
-      // The gesture trainer takes them, instead of a click or a long click on the focus.
+      // The gesture trainer and inline help take them instead of a click or long click on focus.
       dispatchGestureToMainThreadAndClear(gestureEvent);
     } else if (gestureId == AccessibilityService.GESTURE_DOUBLE_TAP) {
       if (serviceHandlesDoubleTap) {
@@ -2020,7 +1993,8 @@ public class TouchInteractionMonitor
    * after it types another key instead of making a double-tap.
    */
   private boolean handleTapToType(MotionEvent event) {
-    if (typingMethod != FocusProcessorForTapAndTouchExploration.TAP_TO_TYPE) {
+    if (GestureHelpMode.isActive()
+        || typingMethod != FocusProcessorForTapAndTouchExploration.TAP_TO_TYPE) {
       tapToTypeTracker.clear();
       return false;
     }
@@ -2048,6 +2022,10 @@ public class TouchInteractionMonitor
    * another tap instead of a double tap.
    */
   private boolean handleTapToActivate(MotionEvent event) {
+    if (GestureHelpMode.isActive()) {
+      tapToActivateTracker.clear();
+      return false;
+    }
     if (!tapToActivateTracker.onMotionEvent(event, (x, y) -> true)
         || state != STATE_TOUCH_INTERACTING
         || gestureStarted
@@ -2095,8 +2073,9 @@ public class TouchInteractionMonitor
         && (state != STATE_TOUCH_INTERACTING
             || nonSwipeGestureStarted
             || !gestureDetector.isMultiFingerGesturesEnabled()
-            || !(isGestureAssigned(GESTURE_2_FINGER_ROTATE_CLOCKWISE)
-                || isGestureAssigned(GESTURE_2_FINGER_ROTATE_COUNTERCLOCKWISE)))) {
+            || (!GestureHelpMode.isActive()
+                && !(isGestureAssigned(GESTURE_2_FINGER_ROTATE_CLOCKWISE)
+                    || isGestureAssigned(GESTURE_2_FINGER_ROTATE_COUNTERCLOCKWISE))))) {
       if (GestureLog.getEnabled() && event.getActionMasked() == ACTION_POINTER_DOWN) {
         Log.d(
             DEBUG_GESTURE_TAG,
@@ -2472,6 +2451,9 @@ public class TouchInteractionMonitor
    * as the taps of multi-finger gestures ask for many gestures at each lift.
    */
   private boolean isGestureAssignedForMatching(int gestureId) {
+    if (GestureHelpMode.isActive()) {
+      return true;
+    }
     int index = assignedThisInteraction.indexOfKey(gestureId);
     if (index >= 0) {
       return assignedThisInteraction.valueAt(index);
@@ -2543,6 +2525,12 @@ public class TouchInteractionMonitor
 
         @Override
         public void onEdgeScroll(Edge edge) {
+          if (GestureHelpMode.isActive()) {
+            stopHoldingTouchExplorationForEdgeSwipe();
+            keepMonitorTouchExplore = false;
+            requestTouchExplorationDelayed.cancel();
+            return;
+          }
           if (GestureLog.getEnabled()) {
             Log.d(DEBUG_GESTURE_TAG, "Edge scroll " + edge.name() + ": passing the touch to the app");
           }
@@ -2600,6 +2588,10 @@ public class TouchInteractionMonitor
           touchEdgeMenu = EdgeMenus.Menu.NONE;
           if (GestureTrainerHooks.isWaitingForAttempts()) {
             mainHandler.post(() -> GestureTrainerHooks.onEdgeMenuChoice(edge, item));
+            return;
+          }
+          if (GestureHelpMode.isActive()) {
+            mainHandler.post(() -> GestureHelpMode.onEdgeMenuCommand(command));
             return;
           }
           if (command == null) {
@@ -2697,6 +2689,7 @@ public class TouchInteractionMonitor
         && ((state != STATE_TOUCH_INTERACTING && state != STATE_DRAGGING)
             || !gestureDetector.isMultiFingerGesturesEnabled()
             || (event.getActionMasked() == ACTION_POINTER_DOWN
+                && !GestureHelpMode.isActive()
                 && !isGestureAssigned(GESTURE_2_FINGER_SCRUB)))) {
       scrubTracker.clear();
       return false;
@@ -2911,6 +2904,16 @@ public class TouchInteractionMonitor
   void requestTouchExploration(String caller) {
     // Touch exploration is no second swipe.
     twoStrokeSwipes.flush();
+    if (GestureHelpMode.isActive()) {
+      requestTouchExplorationDelayed.cancel();
+      keepMonitorTouchExplore = false;
+      if (!fingerDown && state == STATE_TOUCH_INTERACTING && !singleFingerDragged) {
+        GestureHelpMode.onSingleTap();
+        clear();
+        clearGestureDetectorOnNextDown = true;
+      }
+      return;
+    }
     if (cornerTapTracker.isActive()) {
       // Corner taps keep the touch until they end.
       return;
@@ -2927,6 +2930,8 @@ public class TouchInteractionMonitor
         if (!fingerDown && state == STATE_TOUCH_INTERACTING) {
           // The finger lifted before touch exploration: the touch is a tap.
           service.onTapExploration();
+        } else if (fingerDown) {
+          service.onTouchExplorationStarted();
         }
         trackStateChangeRequest(STATE_TOUCH_EXPLORING, caller);
         // Motion events stop once touch exploration starts: where the finger is now finds the item
@@ -3237,6 +3242,9 @@ public class TouchInteractionMonitor
   }
 
   protected void requestDragging(int pointerId, String caller) {
+    if (GestureHelpMode.isActive()) {
+      return;
+    }
     LogUtils.v(LOG_TAG, "requestDragging");
     try {
       if (isStateTransitionAllowed()) {
@@ -3252,6 +3260,9 @@ public class TouchInteractionMonitor
   }
 
   protected void requestDelegating(String caller) {
+    if (GestureHelpMode.isActive() && !passingSyntheticTouch) {
+      return;
+    }
     LogUtils.v(LOG_TAG, "requestDelegating");
     try {
       if (isStateTransitionAllowed()) {

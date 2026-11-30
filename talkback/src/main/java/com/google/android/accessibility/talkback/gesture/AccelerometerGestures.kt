@@ -166,8 +166,12 @@ class AccelerometerGestures(
             val key = tapKeys.getOrNull(count - 2) ?: return
             mainHandler.post {
               // Taps reported just before the readings stopped run nothing, and the gesture
-              // trainer takes back taps while it waits for tries.
-              if (sensorListener != null && !GestureTrainerHooks.isWaitingForAttempts()) {
+              // trainer or inline help blocks them.
+              if (
+                sensorListener != null &&
+                  !GestureTrainerHooks.isWaitingForAttempts() &&
+                  !GestureHelpMode.isActive()
+              ) {
                 perform(key)
               }
             }
@@ -184,8 +188,13 @@ class AccelerometerGestures(
         detector.dropTaps(timeNs)
         LogUtils.d(TAG, "Shake")
         mainHandler.post {
-          // The gesture trainer takes shakes while it waits for tries.
-          if (sensorListener != null && shakeUsed && !GestureTrainerHooks.isWaitingForAttempts()) {
+          // The gesture trainer and inline help block shake commands.
+          if (
+            sensorListener != null &&
+              shakeUsed &&
+              !GestureTrainerHooks.isWaitingForAttempts() &&
+              !GestureHelpMode.isActive()
+          ) {
             perform(shakeKey)
           }
         }

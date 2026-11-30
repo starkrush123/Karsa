@@ -221,6 +221,7 @@ import com.google.android.accessibility.talkback.gesture.GestureController;
 import com.google.android.accessibility.talkback.gesture.GestureLayout;
 import com.google.android.accessibility.talkback.gesture.GestureLayoutActivity;
 import com.google.android.accessibility.talkback.gesture.GestureHistory;
+import com.google.android.accessibility.talkback.gesture.GestureHelpMode;
 import com.google.android.accessibility.talkback.gesture.GestureProfiles;
 import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping;
 import com.google.android.accessibility.talkback.gesture.KeyboardHover;
@@ -1301,7 +1302,13 @@ public class TalkBackService extends AccessibilityServiceCompat
    */
   private void startTouchLock() {
     ringerModeAndScreenMonitor.addScreenChangedListener(
-        (isInteractive, eventId) -> TouchLock.onScreenChanged(isInteractive));
+        (isInteractive, eventId) -> {
+          TouchLock.onScreenChanged(isInteractive);
+          GestureHelpMode.onScreenChanged(isInteractive);
+          if (!isInteractive) {
+            onTouchExplorationEnded();
+          }
+        });
     ringerModeAndScreenMonitor.addDeviceUnlockedListener(TouchLock::onDeviceUnlocked);
     TouchLock.start(
         this,
@@ -1346,6 +1353,44 @@ public class TalkBackService extends AccessibilityServiceCompat
           public void onVolumeKeysTaken() {
             if (volumeKeyCommands != null) {
               volumeKeyCommands.cancel();
+            }
+          }
+        });
+    GestureHelpMode.start(
+        new GestureHelpMode.Host() {
+          @Override
+          public Context context() {
+            return TalkBackService.this;
+          }
+
+          @Override
+          public void speak(CharSequence text) {
+            if (pipeline == null) {
+              return;
+            }
+            pipeline
+                .getFeedbackReturner()
+                .returnFeedback(
+                    EVENT_ID_UNTRACKED,
+                    Feedback.speech(
+                        text,
+                        SpeechController.SpeakOptions.create()
+                            .setQueueMode(SpeechController.QUEUE_MODE_INTERRUPT)
+                            .setFlags(
+                                FeedbackItem.FLAG_NO_HISTORY
+                                    | FeedbackItem.FLAG_FORCE_FEEDBACK_ALL)));
+          }
+
+          @Override
+          public @Nullable GestureShortcutMapping gestureMapping() {
+            return gestureShortcutMapping;
+          }
+
+          @Override
+          public void setKeyPracticeActive(boolean active) {
+            if (keyComboManager != null) {
+              keyComboManager.setKeyPracticeForGestureHelp(
+                  active, GestureHelpMode::onKeyPracticeExit);
             }
           }
         });
@@ -4661,6 +4706,8 @@ public class TalkBackService extends AccessibilityServiceCompat
     if (proximitySensorMonitor != null) {
       proximitySensorMonitor.shutdown();
     }
+    onTouchExplorationEnded();
+    GestureHelpMode.stop();
     TouchLock.stop();
     if (accelerometerGestures != null) {
       accelerometerGestures.shutdown();
@@ -4813,8 +4860,25 @@ public class TalkBackService extends AccessibilityServiceCompat
 
   /** Called when touch exploration starts after the finger of the touch lifted: a tap. */
   public void onTapExploration() {
+    if (touchExplorationInterpreter != null) {
+      touchExplorationInterpreter.onTouchExplorationEnded();
+    }
     if (accessibilityFocusInterpreter != null) {
       accessibilityFocusInterpreter.onTapExploration();
+    }
+  }
+
+  /** Marks touch exploration active while the finger stays down. */
+  public void onTouchExplorationStarted() {
+    if (touchExplorationInterpreter != null) {
+      touchExplorationInterpreter.onTouchExplorationStarted();
+    }
+  }
+
+  /** Stops repeating empty-area feedback when touch exploration ends. */
+  public void onTouchExplorationEnded() {
+    if (touchExplorationInterpreter != null) {
+      touchExplorationInterpreter.onTouchExplorationEnded();
     }
   }
 
@@ -6480,12 +6544,6 @@ public class TalkBackService extends AccessibilityServiceCompat
       unregisterGestureDetectionOnDisplay(displayIdToTouchInteractionMonitors.keyAt(0));
     }
     SyntheticTouches.setDetectionRegistered(false);
-  }
-
-  /** Returns whether touch exploration last found nothing to focus under the finger. */
-  public boolean isTouchingEmptyArea() {
-    return touchExplorationInterpreter != null
-        && touchExplorationInterpreter.isTouchingEmptyArea();
   }
 
   /** Public for the Karsa AI module, which runs outside this package. */

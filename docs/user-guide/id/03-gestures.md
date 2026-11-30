@@ -295,7 +295,9 @@ Pintasan ditambahkan ke daftar, tempat Anda dapat mengganti nama atau menghapusn
 
 ### Berlatih gerakan {#gestures-practice}
 
-**Gerakan** > **Berlatih gerakan** membuka halaman tempat Anda dapat mencoba gerakan apa pun. Karsa menyebutkan fungsi gerakan tersebut tanpa menjalankannya. Perintah **Berlatih gerakan** membuka halaman yang sama.
+**Gerakan** > **Berlatih gerakan** membuka pelajaran tutorial tempat Anda dapat mencoba berbagai gerakan dan mendengar fungsinya.
+
+Perintah **Berlatih gerakan** mengaktifkan bantuan gerakan langsung di layar yang sedang dibuka tanpa membuka jendela baru. Selama mode ini aktif, Karsa menahan sentuhan, gerakan layar, gerakan sidik jari, dan pintasan keyboard fisik agar tidak mengenai aplikasi di belakangnya, lalu menyebutkan fungsi setiap input sesuai tata letak dan profil gerakan yang aktif. Untuk berhenti, lakukan gerakan **Berlatih gerakan**, lakukan gerakan **Kembali**, gosok dengan dua jari, atau tekan Escape.
 
 ### Uji ketepatan gerakan {#gestures-trainer}
 

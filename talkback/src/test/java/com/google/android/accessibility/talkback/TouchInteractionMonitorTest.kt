@@ -113,22 +113,15 @@ class TouchInteractionMonitorTest {
       threads.add(Thread.currentThread())
     }
 
-    var touchingEmptyArea = false
-    override fun isTouchingEmptyArea(): Boolean = touchingEmptyArea
+    var explorationStarted = 0
+    var explorationEnded = 0
 
-    var feedbackSink: Pipeline.FeedbackReturner? = null
-    override fun getFeedbackReturner(): Pipeline.FeedbackReturner? = feedbackSink
-  }
+    override fun onTouchExplorationStarted() {
+      explorationStarted++
+    }
 
-  /** Records the empty area sound the monitor repeats while the finger moves. */
-  class RecordingFeedbackReturner : Pipeline.FeedbackReturner {
-    val sounds = mutableListOf<Pair<Int, Long>>()
-
-    override fun returnFeedback(feedback: Feedback): Boolean {
-      feedback.failovers().forEach { part ->
-        part.sound()?.let { sounds.add(it.resourceId() to SystemClock.uptimeMillis()) }
-      }
-      return true
+    override fun onTouchExplorationEnded() {
+      explorationEnded++
     }
   }
 
@@ -202,6 +195,7 @@ class TouchInteractionMonitorTest {
 
   @After
   fun tearDown() {
+    com.google.android.accessibility.talkback.gesture.GestureHelpMode.stop()
     monitor.stop()
     controller.unregisterCallback(monitor)
   }
@@ -892,58 +886,78 @@ class TouchInteractionMonitorTest {
   }
 
   @Test
-  fun emptyAreaSoundRepeatsAtMostEvery100MsWhileTheFingerMoves() {
-    val feedback = RecordingFeedbackReturner()
-    service.feedbackSink = feedback
-    service.touchingEmptyArea = true
+  fun leavingTouchExplorationNotifiesServiceToStopEmptyAreaRepeat() {
     stateChangeAt(STATE_TOUCH_INTERACTING, 0)
     touchAt(ACTION_DOWN, 300f, 1800f, 1)
-    stateChangeAt(STATE_TOUCH_EXPLORING, 10)
-    for (i in 0..40) {
-      touchAt(ACTION_MOVE, 300f + i * 10f, 1800f, 100L + i * 10L)
-    }
-    touchAt(ACTION_UP, 700f, 1800f, 520)
-    runUntil(600)
+    runUntil(300)
+    stateChangeAt(STATE_TOUCH_EXPLORING, 310)
+    stateChangeAt(STATE_TOUCH_INTERACTING, 600)
+    runUntil(650)
 
-    assertEquals(R.raw.view_entered, feedback.sounds.first().first)
-    assertTrue("no repeat", feedback.sounds.size >= 4)
-    feedback.sounds.zipWithNext().forEach { (before, after) ->
-      val gap = after.second - before.second
-      assertTrue("repeated after $gap ms", gap >= 100)
-    }
+    assertTrue("touch exploration start not reported", service.explorationStarted >= 1)
+    assertTrue("touch exploration end not reported", service.explorationEnded >= 1)
   }
 
   @Test
-  fun emptyAreaSoundIsQuietWhileTheFingerRests() {
-    val feedback = RecordingFeedbackReturner()
-    service.feedbackSink = feedback
-    service.touchingEmptyArea = true
-    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
-    touchAt(ACTION_DOWN, 300f, 1800f, 1)
-    stateChangeAt(STATE_TOUCH_EXPLORING, 10)
-    for (i in 0..20) {
-      touchAt(ACTION_MOVE, 300f, 1800f, 100L + i * 20L)
-    }
-    touchAt(ACTION_UP, 300f, 1800f, 520)
+  fun gestureHelpBlocksTouchExplorationAndAnnouncesSingleTap() {
+    val spoken = mutableListOf<String>()
+    com.google.android.accessibility.talkback.gesture.GestureHelpMode.start(
+      object : com.google.android.accessibility.talkback.gesture.GestureHelpMode.Host {
+        override fun context() = service
+
+        override fun speak(text: CharSequence) {
+          spoken.add(text.toString())
+        }
+
+        override fun gestureMapping() = null
+
+        override fun setKeyPracticeActive(active: Boolean) {}
+      }
+    )
+    com.google.android.accessibility.talkback.gesture.GestureHelpMode.enter()
+    spoken.clear()
+
+    tapAt(300f, 1000f, 0)
     runUntil(600)
 
-    assertEquals(0, feedback.sounds.size)
+    assertEquals(emptyList<Thread>(), reporter.requests)
+    assertEquals(
+      listOf(
+        service.getString(
+          R.string.karsa_tutorial_practice_gesture,
+          service.getString(R.string.gesture_help_single_tap),
+          service.getString(R.string.gesture_help_select_item),
+        )
+      ),
+      spoken,
+    )
   }
 
   @Test
-  fun emptyAreaSoundIsQuietWhileAnItemIsUnderTheFinger() {
-    val feedback = RecordingFeedbackReturner()
-    service.feedbackSink = feedback
-    service.touchingEmptyArea = false
-    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
-    touchAt(ACTION_DOWN, 300f, 1800f, 1)
-    stateChangeAt(STATE_TOUCH_EXPLORING, 10)
-    for (i in 0..40) {
-      touchAt(ACTION_MOVE, 300f + i * 10f, 1800f, 100L + i * 10L)
-    }
-    touchAt(ACTION_UP, 700f, 1800f, 520)
-    runUntil(600)
+  fun gestureHelpBlocksTouchExplorationWhileDraggingWithoutAnnouncingTap() {
+    val spoken = mutableListOf<String>()
+    com.google.android.accessibility.talkback.gesture.GestureHelpMode.start(
+      object : com.google.android.accessibility.talkback.gesture.GestureHelpMode.Host {
+        override fun context() = service
 
-    assertEquals(0, feedback.sounds.size)
+        override fun speak(text: CharSequence) {
+          spoken.add(text.toString())
+        }
+
+        override fun gestureMapping() = null
+
+        override fun setKeyPracticeActive(active: Boolean) {}
+      }
+    )
+    com.google.android.accessibility.talkback.gesture.GestureHelpMode.enter()
+    spoken.clear()
+
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 300f, 1000f, 1)
+    touchAt(ACTION_MOVE, 300f, 1150f, 100)
+    runUntil(500)
+
+    assertEquals(emptyList<Thread>(), reporter.requests)
+    assertEquals(emptyList<String>(), spoken)
   }
 }

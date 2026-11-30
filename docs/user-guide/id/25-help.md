@@ -19,7 +19,7 @@ Setelan untuk developer dan untuk mencari masalah ada di **Setelan developer**. 
 
 **Bantuan & masukan** > **Berlatih gerakan** membuka **Latihan gerakan**. Di sana, Karsa menyebutkan nama setiap gerakan yang Anda lakukan dan perintah yang ditetapkan padanya, tanpa menjalankan perintah tersebut. Untuk keluar, pindah ke **Akhiri latihan** lalu aktifkan.
 
-Perintah **Buka tutorial** dan **Berlatih gerakan** membuka pelajaran yang sama. **Berlatih gerakan** tidak ditampilkan di jam tangan dan TV, yang memiliki tutorial tersendiri. Di TV yang tidak memiliki tutorial, **Tutorial Karsa** bernama **Bantuan**. Lihat [](#devices).
+Perintah **Buka tutorial** membuka tutorial. Perintah **Berlatih gerakan** mengaktifkan bantuan gerakan langsung di layar saat ini tanpa membuka jendela baru; lihat [](#gestures-practice). **Berlatih gerakan** tidak ditampilkan di jam tangan dan TV, yang memiliki tutorial tersendiri. Di TV yang tidak memiliki tutorial, **Tutorial Karsa** bernama **Bantuan**. Lihat [](#devices).
 
 ### Kirim masukan {#help-feedback}
 

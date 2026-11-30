@@ -71,6 +71,7 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
   private static final int EVENT_MASK =
       AccessibilityEvent.TYPE_TOUCH_INTERACTION_START
           | AccessibilityEvent.TYPE_TOUCH_INTERACTION_END
+          | AccessibilityEvent.TYPE_TOUCH_EXPLORATION_GESTURE_END
           | AccessibilityEvent.TYPE_VIEW_HOVER_ENTER;
 
   private final InputModeTracker inputModeTracker;
@@ -85,8 +86,8 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
    */
   private @Nullable AccessibilityNodeInfoCompat emptyTouchedNode;
 
-  /** Whether the finger last explored a part of the screen with nothing to focus. */
   private boolean touchingEmptyArea;
+  private boolean explorationEnded;
 
   /**
    * How late a hover must be to be set aside rather than handled. Normal exploring keeps up, so it
@@ -130,9 +131,20 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
     listeners.add(listener);
   }
 
-  /** Returns whether touch exploration last found nothing to focus under the finger. */
-  public boolean isTouchingEmptyArea() {
-    return touchingEmptyArea;
+  /** Marks touch exploration active so empty-area feedback can repeat while the finger stays down. */
+  public void onTouchExplorationStarted() {
+    explorationEnded = false;
+  }
+
+  /** Stops repeating empty-area feedback when the finger lifts, a second finger lands, or the screen turns off. */
+  public void onTouchExplorationEnded() {
+    explorationEnded = true;
+    stopEmptyAreaRepeat();
+  }
+
+  private void stopEmptyAreaRepeat() {
+    touchingEmptyArea = false;
+    postDelayHandler.cancelEmptyTouchRepeat();
   }
 
   @Override
@@ -159,6 +171,10 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
         } else {
           result = handleTouchInteractionEndEvent(eventId);
         }
+      }
+      case AccessibilityEvent.TYPE_TOUCH_EXPLORATION_GESTURE_END -> {
+        onTouchExplorationEnded();
+        result = false;
       }
       default -> {
         if (SystemClock.uptimeMillis() - event.getEventTime() > LATE_HOVER_MS) {
@@ -216,11 +232,12 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
   private boolean handleTouchInteractionStartEvent(EventId eventId) {
     // Android sends a touch's end before the next touch starts, so a passed-over end can't be due.
     touchEndedEarly = false;
+    explorationEnded = false;
     pendingHover = null;
     postDelayHandler.executePendingTouchEndAction();
     setLastTouchedNode(/*touchedNode= */ null);
     postDelayHandler.cancelPendingEmptyTouchAction(/* dispatchPendingActionImmediately= */ false);
-    touchingEmptyArea = false;
+    stopEmptyAreaRepeat();
     LogUtils.v(
         TAG,
         "handleTouchInteractionStartEvent: TOUCH_INTERACTION_START,"
@@ -236,9 +253,9 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
     // The node under the finger as it lifted is handled before the touch ends.
     handlePendingHover();
     setLastTouchedNode(/*touchedNode= */ null);
+    onTouchExplorationEnded();
     // Dispatch pending empty touch action immediately.
     postDelayHandler.cancelPendingEmptyTouchAction(/* dispatchPendingActionImmediately= */ true);
-    touchingEmptyArea = false;
     LogUtils.v(
         TAG,
         "handleTouchInteractionEndEvent: TOUCH_INTERACTION_END," + " touchedFocusableNode=null");
@@ -287,7 +304,7 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
     }
 
     setLastTouchedNode(touchedNode);
-    touchingEmptyArea = false;
+    stopEmptyAreaRepeat();
 
     final AccessibilityNodeInfoCompat touchedFocusableNode =
         AccessibilityNodeInfoUtils.findFocusFromHover(touchedNode);
@@ -330,17 +347,35 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
    * reported it for an empty container as large as its window, the item under the finger is
    * focused instead; see {@link HoverlessWindows}.
    */
-  private void dispatchEmptyTouchAction(@Nullable EventId eventId) {
+  private void dispatchEmptyTouchAction(@Nullable EventId eventId, boolean allowRepeat) {
     @Nullable AccessibilityNodeInfoCompat touched = emptyTouchedNode;
     emptyTouchedNode = null;
     @Nullable AccessibilityNodeInfoCompat item =
         touched == null ? null : HoverlessWindows.itemUnderFinger(touched);
-    touchingEmptyArea = item == null;
+    touchingEmptyArea = allowRepeat && !explorationEnded && item == null;
     LogUtils.v(TAG, "dispatchEmptyTouchAction: HOVER_ENTER, touchedFocusableNode=%s", item);
     if (dispatchTouchExplorationAction(
             new TouchExplorationAction(TouchExplorationAction.HOVER_ENTER, item), eventId)
         && item != null) {
       setInputTouchMode();
+    }
+    if (touchingEmptyArea) {
+      postDelayHandler.postDelayEmptyTouchRepeat();
+    } else {
+      postDelayHandler.cancelEmptyTouchRepeat();
+    }
+  }
+
+  private void repeatEmptyTouchAction() {
+    if (!touchingEmptyArea || explorationEnded) {
+      stopEmptyAreaRepeat();
+      return;
+    }
+    dispatchTouchExplorationAction(
+        new TouchExplorationAction(TouchExplorationAction.HOVER_ENTER, /* touchedFocusableNode= */ null),
+        /* eventId= */ null);
+    if (touchingEmptyArea && !explorationEnded) {
+      postDelayHandler.postDelayEmptyTouchRepeat();
     }
   }
 
@@ -373,10 +408,14 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
     // after its containers' on a fast phone, with room for slower phones, and short enough that
     // empty space answers almost as fast as an item.
     private static final int EMPTY_TOUCH_AREA_DELAY_MS = 40;
+    // Android stops delivering motion events during STATE_TOUCH_EXPLORING, so repeat on a timer
+    // while the finger stays on empty space.
+    private static final int EMPTY_TOUCH_REPEAT_INTERVAL_MS = 150;
     private static final int TOUCH_END_DELAY_MS = 70;
 
     private static final int MSG_EMPTY_TOUCH_ACTION = 0;
     private static final int MSG_TOUCH_END_ACTION = 1;
+    private static final int MSG_EMPTY_TOUCH_REPEAT = 2;
     /**
      * A temp variable to save {@link EventId} of pending {@link
      * TouchExplorationAction#TOUCH_INTERACTION_END}
@@ -391,14 +430,25 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
     protected void handleMessage(Message msg, TouchExplorationInterpreter parent) {
       if (msg.what == MSG_EMPTY_TOUCH_ACTION) {
         LogUtils.v(TAG, "handleMessage: MSG_EMPTY_TOUCH_ACTION");
-        parent.dispatchEmptyTouchAction((EventId) msg.obj);
+        parent.dispatchEmptyTouchAction((EventId) msg.obj, /* allowRepeat= */ true);
       } else if (msg.what == MSG_TOUCH_END_ACTION) {
         handleTouchEndAction();
+      } else if (msg.what == MSG_EMPTY_TOUCH_REPEAT) {
+        parent.repeatEmptyTouchAction();
       }
     }
 
     void postDelayEmptyTouchAction(EventId eventId) {
       sendMessageDelayed(obtainMessage(MSG_EMPTY_TOUCH_ACTION, eventId), EMPTY_TOUCH_AREA_DELAY_MS);
+    }
+
+    void postDelayEmptyTouchRepeat() {
+      removeMessages(MSG_EMPTY_TOUCH_REPEAT);
+      sendEmptyMessageDelayed(MSG_EMPTY_TOUCH_REPEAT, EMPTY_TOUCH_REPEAT_INTERVAL_MS);
+    }
+
+    void cancelEmptyTouchRepeat() {
+      removeMessages(MSG_EMPTY_TOUCH_REPEAT);
     }
 
     void cancelPendingEmptyTouchAction(boolean dispatchPendingActionImmediately) {
@@ -411,7 +461,7 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
       }
       if (shouldDispatchEmptyTouchAction) {
         LogUtils.v(TAG, "cancelPendingEmptyTouchAction: shouldDispatchEmptyTouchAction");
-        parent.dispatchEmptyTouchAction(/* eventId= */ null);
+        parent.dispatchEmptyTouchAction(/* eventId= */ null, /* allowRepeat= */ false);
       } else {
         parent.emptyTouchedNode = null;
       }

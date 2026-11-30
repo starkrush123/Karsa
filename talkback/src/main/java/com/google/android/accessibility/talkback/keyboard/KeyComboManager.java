@@ -93,6 +93,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -1244,6 +1245,29 @@ public class KeyComboManager
   /** Returns whether keyboard practice is on. */
   public boolean isKeyPracticeOn() {
     return keyPractice.isOn();
+  }
+
+  /**
+   * Turns keyboard practice on or off on behalf of inline gesture help without affecting standalone
+   * keyboard practice if it was already enabled by the user.
+   */
+  public void setKeyPracticeForGestureHelp(
+      boolean active, @Nullable BiConsumer<String, String> onExit) {
+    if (active) {
+      if (!keyPractice.isOn()) {
+        keyPractice.setOnForGestureHelp(
+            true,
+            (keys, command) -> {
+              if (onExit != null) {
+                onExit.accept(keys, command);
+              }
+              return kotlin.Unit.INSTANCE;
+            });
+      }
+    } else if (keyPractice.getOnGestureHelpExit() != null) {
+      keyPractice.setOnForGestureHelp(false, null);
+      keyPresses.clear();
+    }
   }
 
   /**

@@ -297,7 +297,9 @@ The shortcut is added to the list, where you can rename or delete it. See [](#co
 
 ### Practice gestures {#gestures-practice}
 
-**Gestures** > **Practice gestures** opens a page where you can try any gesture. Karsa says what the gesture does instead of running it. The **Practice gestures** command opens the same page.
+**Gestures** > **Practice gestures** opens the tutorial lesson where you can try gestures and hear what they do.
+
+The **Practice gestures** command turns on inline gesture help without opening a window. While it is on, Karsa blocks touches, gestures, fingerprint gestures and physical keyboard shortcuts from reaching the screen behind, and speaks what each input does in your active gesture layout and profile. To stop gesture help, perform your **Practice gestures** gesture, perform your **Back** gesture, scrub with two fingers, or press Escape.
 
 ### Gesture trainer {#gestures-trainer}
 

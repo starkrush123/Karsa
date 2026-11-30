@@ -2783,6 +2783,14 @@
     <string name="key_practice_karsa_key">Tombol Karsa</string>
     <string name="key_practice_title">Latihan keyboard</string>
     <string name="key_practice_summary">Mengucapkan setiap tombol yang ditekan dan perintahnya tanpa menjalankannya. Tombol Kembali atau Escape menonaktifkannya.</string>
+    <string name="gesture_help_started">Bantuan gerakan dimulai. Lakukan gerakan apa saja untuk mendengar fungsinya. Untuk berhenti, gunakan <xliff:g id="exit_gestures" example="Ketuk 2 kali dengan 4 jari atau gosok dengan 2 jari">%1$s</xliff:g>, atau tekan Escape.</string>
+    <string name="gesture_help_started_no_gesture">Bantuan gerakan dimulai. Lakukan gerakan apa saja untuk mendengar fungsinya. Untuk berhenti, gosok dengan 2 jari atau tekan Escape.</string>
+    <string name="gesture_help_stopped">Bantuan gerakan dihentikan.</string>
+    <string name="gesture_help_stopped_with_input"><xliff:g id="input" example="Ketuk 2 kali dengan 4 jari: Berlatih gerakan">%1$s</xliff:g>. Bantuan gerakan dihentikan.</string>
+    <string name="gesture_help_single_tap">Ketuk</string>
+    <string name="gesture_help_select_item">Pilih item</string>
+    <string name="gesture_help_or_pair"><xliff:g id="first" example="Ketuk 2 kali dengan 4 jari">%1$s</xliff:g> atau <xliff:g id="second" example="Gosok dengan 2 jari">%2$s</xliff:g></string>
+    <string name="gesture_help_or_list"><xliff:g id="leading" example="Ketuk 2 kali dengan 4 jari, geser ke bawah lalu ke kiri">%1$s</xliff:g>, atau <xliff:g id="last" example="Gosok dengan 2 jari">%2$s</xliff:g></string>
     <string name="keycombo_menu_touch_hold_focus">Tahan sentuhan pada item yang difokuskan</string>
     <string name="touch_hold_held">Sentuhan ditahan</string>
     <string name="touch_hold_lifted">Sentuhan dilepas</string>

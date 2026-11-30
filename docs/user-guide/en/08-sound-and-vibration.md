@@ -43,7 +43,7 @@ The sounds, by the names shown in **Individual sounds and vibrations** and in th
 | **Focus on an item** | Focus moves to an item. |
 | **Focus on an actionable item** | Focus moves to an item that you can activate. |
 | **Actions available** | Focus moves to an item with actions of its app, such as Reply on a chat message. See [](#sound-actions-available). |
-| **Touching an empty area** | Your finger touches or moves over a part of the screen with no item. |
+| **Touching an empty area** | Your finger stays on a part of the screen with no item; repeats with light vibration while your finger remains over empty space. |
 | **Click** | An item is activated. |
 | **Long press** | An item is touched and held. |
 | **Scroll** | A list scrolls. |

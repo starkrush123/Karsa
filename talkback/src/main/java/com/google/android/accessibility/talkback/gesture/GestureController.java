@@ -1407,7 +1407,7 @@ public class GestureController {
     } else if (action.equals(service.getString(R.string.shortcut_value_tutorial))) {
       pipeline.returnFeedback(eventId, Feedback.triggerIntent(Action.TRIGGER_TUTORIAL));
     } else if (action.equals(service.getString(R.string.shortcut_value_practice_gestures))) {
-      pipeline.returnFeedback(eventId, Feedback.triggerIntent(Action.TRIGGER_PRACTICE_GESTURE));
+      GestureHelpMode.toggle();
     } else if (action.equals(service.getString(R.string.shortcut_value_report_gesture))) {
       result = pipeline.returnFeedback(eventId, Feedback.reportGesture());
     } else if (action.equals(service.getString(R.string.shortcut_value_toggle_braille_display))) {
@@ -1729,6 +1729,12 @@ public class GestureController {
     }
     if (gestureHandledByTraining(gestureId, /* isFingerprintGesture= */ false)) {
       return;
+    }
+    if (GestureHelpMode.isActive()) {
+      String helpAction = gestureShortcutMapping.getActionKeyFromGestureId(gestureId);
+      if (GestureHelpMode.onGesture(gestureId, helpAction)) {
+        return;
+      }
     }
     if (disabledGestures.contains(gestureId)) {
       return;
@@ -2065,6 +2071,12 @@ public class GestureController {
   public void onFingerprintGesture(int fingerprintGestureId, EventId eventId) {
     if (gestureHandledByTraining(fingerprintGestureId, /* isFingerprintGesture= */ true)) {
       return;
+    }
+    if (GestureHelpMode.isActive()) {
+      String helpAction = actionFromFingerprintGesture(fingerprintGestureId);
+      if (GestureHelpMode.onFingerprintGesture(fingerprintGestureId, helpAction)) {
+        return;
+      }
     }
     pipeline.returnFeedback(eventId, Feedback.part().setInterruptGentle(true));
     String action = actionFromFingerprintGesture(fingerprintGestureId);

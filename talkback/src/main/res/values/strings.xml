@@ -1676,6 +1676,22 @@
     <string name="key_practice_title">Keyboard practice</string>
     <!-- Summary of the item in Keyboard shortcuts settings that turns keyboard practice on. [CHAR LIMIT=NONE] -->
     <string name="key_practice_summary">Speaks each key pressed and its command instead of running it. Back or Escape turns it off.</string>
+    <!-- Spoken when inline gesture help starts without opening a window. [CHAR LIMIT=NONE] -->
+    <string name="gesture_help_started" tools:ignore="MissingTranslation">Gesture help started. Perform any gesture to hear what it does. To stop, use <xliff:g id="exit_gestures" example="4-finger double tap or 2-finger scrub">%1$s</xliff:g>, or press Escape.</string>
+    <!-- Fallback spoken when inline gesture help starts and no gesture mapping is loaded. [CHAR LIMIT=NONE] -->
+    <string name="gesture_help_started_no_gesture" tools:ignore="MissingTranslation">Gesture help started. Perform any gesture to hear what it does. To stop, scrub with 2 fingers or press Escape.</string>
+    <!-- Spoken when inline gesture help stops without naming an exit gesture. [CHAR LIMIT=NONE] -->
+    <string name="gesture_help_stopped" tools:ignore="MissingTranslation">Gesture help stopped.</string>
+    <!-- Spoken when an exit gesture or key stops inline gesture help. [CHAR LIMIT=NONE] -->
+    <string name="gesture_help_stopped_with_input" tools:ignore="MissingTranslation"><xliff:g id="input" example="4-finger double tap: Practice gestures">%1$s</xliff:g>. Gesture help stopped.</string>
+    <!-- Name of a single one-finger tap spoken during inline gesture help. [CHAR LIMIT=40] -->
+    <string name="gesture_help_single_tap" tools:ignore="MissingTranslation">Tap</string>
+    <!-- Description of a single one-finger tap spoken during inline gesture help. [CHAR LIMIT=60] -->
+    <string name="gesture_help_select_item" tools:ignore="MissingTranslation">Select item</string>
+    <!-- Joins two exit gestures in the inline gesture help start announcement. [CHAR LIMIT=NONE] -->
+    <string name="gesture_help_or_pair" tools:ignore="MissingTranslation"><xliff:g id="first" example="4-finger double tap">%1$s</xliff:g> or <xliff:g id="second" example="2-finger scrub">%2$s</xliff:g></string>
+    <!-- Joins three or more exit gestures in the inline gesture help start announcement. [CHAR LIMIT=NONE] -->
+    <string name="gesture_help_or_list" tools:ignore="MissingTranslation"><xliff:g id="leading" example="4-finger double tap, swipe down then left">%1$s</xliff:g>, or <xliff:g id="last" example="2-finger scrub">%2$s</xliff:g></string>
     <!-- Name of a command that holds a touch down on the item with Karsa focus while its keys are held, or until it runs again after a short press, as for recording a voice message. [CHAR LIMIT=60] -->
     <string name="keycombo_menu_touch_hold_focus">Hold a touch on the focused item</string>
     <!-- Spoken when the touch on the focused item stays down after its keys are released, until the command runs again or Back or Escape is pressed. [CHAR LIMIT=NONE] -->

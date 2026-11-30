@@ -19,7 +19,7 @@ The settings for developers and for finding problems are in **Developer settings
 
 **Help & feedback** > **Practice gestures** opens **Gesture practice**, where each gesture says its name and the command assigned to it without running the command. To leave it, move to **End practice** and activate it.
 
-The **Open tutorial** and **Practice gestures** commands open the same lessons. **Practice gestures** isn't shown on watches and TVs, which have tutorials of their own. On a TV without a tutorial, **Karsa tutorial** is named **Help**. See [](#devices).
+The **Open tutorial** command opens the tutorial. The **Practice gestures** command starts inline gesture help on the current screen without opening a window; see [](#gestures-practice). **Practice gestures** isn't shown on watches and TVs, which have tutorials of their own. On a TV without a tutorial, **Karsa tutorial** is named **Help**. See [](#devices).
 
 ### Send feedback {#help-feedback}
 
