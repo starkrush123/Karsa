@@ -43,7 +43,7 @@ class EventQueue {
    * Maximum queued window content changes kept at once so animation storms stay bounded while
    * preserving normal page-load bursts and recent state updates.
    */
-  static final int MAX_WINDOW_CONTENT_CHANGED_EVENTS = 24;
+  static final int MAX_WINDOW_CONTENT_CHANGED_EVENTS = 64;
 
   private static final int MAX_COALESCE_LOOKBACK = 8;
 

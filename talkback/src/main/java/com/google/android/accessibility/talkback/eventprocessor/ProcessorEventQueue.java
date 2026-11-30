@@ -360,7 +360,10 @@ public class ProcessorEventQueue implements AccessibilityEventListener {
         parent.processEvent(event, eventId);
 
         long now = SystemClock.uptimeMillis();
-        if (now >= sliceEnd || (now - eventStart) >= SLOW_IPC_YIELD_MS) {
+        boolean slowContentChange =
+            event.getEventType() == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED
+                && (now - eventStart) >= SLOW_IPC_YIELD_MS;
+        if (now >= sliceEnd || slowContentChange) {
           synchronized (parent.eventQueue) {
             if (!parent.eventQueue.isEmpty()) {
               postSpeak();
