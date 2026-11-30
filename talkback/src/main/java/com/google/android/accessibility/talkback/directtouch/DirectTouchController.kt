@@ -720,13 +720,19 @@ constructor(
   }
 
   private fun systemUiCoversHalf(windows: List<AccessibilityWindowInfo>): Boolean {
-    val displayHeight = displayBounds().height()
+    val display = displayBounds()
+    val displayWidth = display.width()
+    val displayHeight = display.height()
     val bounds = Rect()
     return windows.any { window ->
       window.getBoundsInScreen(bounds)
-      // Telling System UI apart asks the window's app for its root, so the shape comes first.
-      DirectTouchPolicy.coversHalfScreen(window.isActive, bounds.height(), displayHeight) &&
-        isSystemUiWindow(window)
+      val coversShade =
+        DirectTouchPolicy.coversHalfScreen(window.isActive, bounds.height(), displayHeight) ||
+          (window.type == AccessibilityWindowInfo.TYPE_SYSTEM &&
+            bounds.width() > displayWidth / 2 &&
+            bounds.height() > displayHeight / 2)
+      // Check window shape before fetching the root node from System UI.
+      coversShade && isSystemUiWindow(window)
     }
   }
 

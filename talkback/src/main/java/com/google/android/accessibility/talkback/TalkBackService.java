@@ -5664,6 +5664,10 @@ public class TalkBackService extends AccessibilityServiceCompat
         volumeKeyCommands.cancel();
       }
       if (supportsTouchScreen) {
+        if (shouldUseTalkbackGestureDetection()) {
+          // Clear TouchInteractionController callbacks before disabling touch exploration.
+          unregisterGestureDetection();
+        }
         requestTouchExploration(false);
       }
     } else {
@@ -6305,13 +6309,11 @@ public class TalkBackService extends AccessibilityServiceCompat
   private void registerGestureDetection() {
     AccessibilityServiceInfo info = getServiceInfo();
     if (info != null) {
-      // When gesture detection's enabled in the service side, FLAG_SERVICE_HANDLES_DOUBLE_TAP
-      // will be set. And it won't be changed during the life time of service. Otherwise the touch
-      // interaction controller will be affected.
+      // Only call setServiceInfo when the flag changes so Android does not rebuild TouchExplorer twice.
       boolean changed = (info.flags & FLAG_SERVICE_HANDLES_DOUBLE_TAP) == 0;
-      info.flags |= FLAG_SERVICE_HANDLES_DOUBLE_TAP;
-      setServiceInfo(info);
       if (changed) {
+        info.flags |= FLAG_SERVICE_HANDLES_DOUBLE_TAP;
+        setServiceInfo(info);
         forgetTouchInteraction("touch exploration set up again");
       }
     }

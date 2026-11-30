@@ -102,19 +102,36 @@ class PauseController(
   private var receiverRegistered = false
   private val handler = Handler(Looper.getMainLooper())
   @VisibleForTesting internal var clock: () -> Long = SystemClock::uptimeMillis
+  @VisibleForTesting
+  internal var windowsProvider: () -> List<AccessibilityWindowInfo?> = {
+    AccessibilityServiceCompatUtils.getWindows(service)
+  }
   private var waitForShadeClose = false
   private var lastShadeContentCheckUptime = 0L
+  private var lastShadeBounds: Rect? = null
+  private var shadeCheckPending = false
   private val shadeCheck = Runnable {
+    shadeCheckPending = false
     if (!pausedNow) {
       return@Runnable
     }
-    if (shadeIsOpen()) {
-      if (!waitForShadeClose) {
-        resume()
-      }
-    } else {
+    val bounds = openShadeBounds()
+    if (bounds == null) {
       waitForShadeClose = false
+      lastShadeBounds = null
+      return@Runnable
     }
+    if (waitForShadeClose) {
+      return@Runnable
+    }
+    if (lastShadeBounds != null && bounds != lastShadeBounds) {
+      // Wait for the shade drag to finish so touch exploration does not re-enable mid-touch.
+      lastShadeBounds = bounds
+      scheduleShadeSettleCheck(reset = true)
+      return@Runnable
+    }
+    lastShadeBounds = bounds
+    resume()
   }
 
   // Route each key-up to the handler that saw its key-down, even across pause changes.
@@ -172,8 +189,10 @@ class PauseController(
     // engine finishes.
     announce(R.raw.chime_down, R.string.backtalk_paused)
     pausedNow = true
-    waitForShadeClose = shadeIsOpen()
+    waitForShadeClose = openShadeBounds() != null
     lastShadeContentCheckUptime = 0L
+    lastShadeBounds = null
+    shadeCheckPending = false
     keyUpsForKeyCombos.clear()
     keyUpsForKeyCombos.addAll(heldKeys)
     keyUpsToPass.clear()
@@ -187,9 +206,10 @@ class PauseController(
     if (!pausedNow) {
       return
     }
-    handler.removeCallbacks(shadeCheck)
+    cancelShadeSettleCheck()
     waitForShadeClose = false
     lastShadeContentCheckUptime = 0L
+    lastShadeBounds = null
     LogUtils.i(TAG, "Resuming Backtalk")
     pausedNow = false
     keyUpsForKeyCombos.clear()
@@ -206,47 +226,62 @@ class PauseController(
   }
 
   /**
-   * Resumes when the user opens the notification panel or quick settings, so notifications are read
-   * without finding the paused notification first. Returns whether it resumed immediately.
+   * Schedules resume once the notification panel or quick settings finishes opening. Waiting for
+   * the drag to settle prevents enabling touch exploration while a finger is still down.
    */
   @JvmOverloads
   fun resumeForShade(eventType: Int = AccessibilityEvent.TYPE_WINDOWS_CHANGED): Boolean {
     if (!pausedNow) {
       return false
     }
-    val isContentEvent =
-      eventType == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED ||
-        eventType == AccessibilityEvent.TYPE_VIEW_SCROLLED
-    if (isContentEvent) {
+    if (eventType == AccessibilityEvent.TYPE_VIEW_SCROLLED) {
+      lastShadeBounds = null
+      scheduleShadeSettleCheck(reset = true)
+      return false
+    }
+    if (eventType == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED) {
       val now = clock()
       if (now - lastShadeContentCheckUptime < SHADE_CONTENT_THROTTLE_MS) {
-        scheduleShadeSettleCheck()
+        scheduleShadeSettleCheck(reset = false)
         return false
       }
       lastShadeContentCheckUptime = now
     }
-    if (shadeIsOpen()) {
-      if (waitForShadeClose) {
-        return false
-      }
-      resume()
-      return true
+    val bounds = openShadeBounds()
+    if (bounds == null) {
+      waitForShadeClose = false
+      lastShadeBounds = null
+      scheduleShadeSettleCheck(reset = true)
+      return false
     }
-    waitForShadeClose = false
-    // Panel bounds can finish expanding after the initial window or content event.
-    scheduleShadeSettleCheck()
+    if (waitForShadeClose) {
+      return false
+    }
+    val boundsChanged = bounds != lastShadeBounds
+    lastShadeBounds = bounds
+    // Reset while resizing, but let steady bounds settle even if notifications animate.
+    scheduleShadeSettleCheck(reset = boundsChanged)
     return false
   }
 
-  private fun scheduleShadeSettleCheck() {
+  private fun scheduleShadeSettleCheck(reset: Boolean) {
+    if (!reset && shadeCheckPending) {
+      return
+    }
     handler.removeCallbacks(shadeCheck)
+    shadeCheckPending = true
     handler.postDelayed(shadeCheck, SHADE_SETTLE_MS)
   }
 
-  private fun shadeIsOpen(): Boolean {
+  private fun cancelShadeSettleCheck() {
+    handler.removeCallbacks(shadeCheck)
+    shadeCheckPending = false
+  }
+
+  private fun openShadeBounds(): Rect? {
     val metrics = service.resources.displayMetrics
-    return isNotificationShadeOpen(
-      AccessibilityServiceCompatUtils.getWindows(service),
+    return notificationShadeBounds(
+      windowsProvider(),
       keyguardManager?.isKeyguardLocked == true,
       metrics.widthPixels,
       metrics.heightPixels,
@@ -256,9 +291,10 @@ class PauseController(
   /** Ends the pause without feedback when the service shuts down. */
   fun shutdown() {
     dialog?.dismissDialog()
-    handler.removeCallbacks(shadeCheck)
+    cancelShadeSettleCheck()
     waitForShadeClose = false
     lastShadeContentCheckUptime = 0L
+    lastShadeBounds = null
     pausedNow = false
     unregisterReceiver()
     notificationManager?.cancel(R.id.notification_backtalk_paused)
@@ -466,7 +502,7 @@ class PauseController(
     private const val TAG = "PauseController"
     private const val ACTION_RESUME = "com.google.android.accessibility.talkback.RESUME_BACKTALK"
     private const val NOTIFICATION_CHANNEL = "backtalk_paused"
-    private const val SHADE_SETTLE_MS = 200L
+    @VisibleForTesting internal const val SHADE_SETTLE_MS = 260L
     private const val SHADE_CONTENT_THROTTLE_MS = 80L
 
     @Volatile private var pausedNow = false
@@ -488,19 +524,31 @@ internal fun isNotificationShadeOpen(
   keyguardLocked: Boolean,
   displayWidth: Int,
   displayHeight: Int,
-): Boolean {
+): Boolean = notificationShadeBounds(windows, keyguardLocked, displayWidth, displayHeight) != null
+
+internal fun notificationShadeBounds(
+  windows: List<AccessibilityWindowInfo?>,
+  keyguardLocked: Boolean,
+  displayWidth: Int,
+  displayHeight: Int,
+): Rect? {
   if (keyguardLocked) {
-    return false
+    return null
   }
   val bounds = Rect()
-  return windows.any { window ->
+  for (window in windows) {
     if (window == null || window.type != AccessibilityWindowInfo.TYPE_SYSTEM) {
-      return@any false
+      continue
     }
     window.getBoundsInScreen(bounds)
-    bounds.width() > displayWidth / 2 &&
-      bounds.height() > displayHeight / 2 &&
-      AccessibilityWindowInfoUtils.getRootWithoutPrefetch(window)?.packageName?.toString() ==
-        SYSTEM_UI
+    if (
+      bounds.width() > displayWidth / 2 &&
+        bounds.height() > displayHeight / 2 &&
+        AccessibilityWindowInfoUtils.getRootWithoutPrefetch(window)?.packageName?.toString() ==
+          SYSTEM_UI
+    ) {
+      return Rect(bounds)
+    }
   }
+  return null
 }
