@@ -44,7 +44,7 @@ Untuk menetapkan gerakan atau pintasan keyboard ke suatu perintah, lihat [](#com
 Dengan **Navigasi** > **Lanjutkan dari ujung lain** aktif (setelan default), geseran melewati item terakhir akan pindah ke item pertama, dan geseran melewati item pertama akan pindah ke item terakhir.
 
 - **Navigasi** > **Berhenti di item terakhir sebelum kembali ke awal**: Geseran pertama melewati item terakhir atau pertama berhenti di sana dengan suara ujung, dan baru geseran berikutnya yang kembali ke awal atau akhir. Aktif secara default. Setelan ini tidak berpengaruh saat **Lanjutkan dari ujung lain** nonaktif.
-- Saat **Lanjutkan dari ujung lain** nonaktif, setiap geseran atau penekanan tombol melewati item pertama atau terakhir membacakan ulang item tersebut disertai suara ujung. Berpindah menurut judul, tautan, atau kontrol di aplikasi juga berhenti di ujung. Halaman web mungkin masih kembali ke awal dengan sendirinya.
+- Saat **Lanjutkan dari ujung lain** nonaktif, setiap geseran atau penekanan tombol melewati item pertama atau terakhir membacakan ulang item tersebut disertai suara ujung. Membaca menurut karakter, kata, baris, kalimat, atau paragraf berhenti di awal atau akhir item yang difokuskan dengan suara ujung tanpa berpindah ke item lain. Berpindah menurut judul, tautan, atau kontrol di aplikasi juga berhenti di ujung. Halaman web mungkin masih kembali ke awal dengan sendirinya.
 
 **Lanjutkan dari ujung lain** juga merupakan kontrol pembacaan yang dapat Anda tambahkan di layar **Kontrol pembacaan** untuk mengaktifkan atau menonaktifkan kembali ke awal dengan geseran ke atas atau ke bawah. Lihat [](#reading-controls).
 
@@ -85,7 +85,7 @@ Secara default, daftar memuat kontrol pembacaan navigasi berikut: **Karakter**, 
 
 #### Membaca teks per bagian {#reading-text}
 
-Kontrol pembacaan berikut berpindah menyusuri teks pada item yang difokuskan, lalu berlanjut ke item berikutnya atau sebelumnya:
+Kontrol pembacaan berikut berpindah menyusuri teks pada item yang difokuskan, lalu berlanjut ke item berikutnya atau sebelumnya saat **Navigasi** > **Lanjutkan dari ujung lain** aktif (saat nonaktif, pembacaan berhenti di awal atau akhir item yang difokuskan dengan suara ujung):
 
 - **Karakter**: per karakter.
 - **Kata**: per kata.

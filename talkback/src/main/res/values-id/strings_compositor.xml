@@ -70,7 +70,7 @@
   <string name="value_not_checked">tidak dicentang</string>
   <string name="value_on">aktif</string>
   <string name="value_off">nonaktif</string>
-  <string name="value_disabled">dinonaktifkan</string>
+  <string name="value_disabled">diredupkan</string>
   <string name="value_enabled">diaktifkan</string>
   <string name="value_read_only">hanya baca</string>
   <string name="value_expanded">diluaskan</string>

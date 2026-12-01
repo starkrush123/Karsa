@@ -44,7 +44,7 @@ class StreamVolumeControlTest {
   @Test
   fun raise_changesTheStreamOneStepAndSaysThePercentage() {
     assertEquals(
-      setText(R.string.value_stream_alarm, 50),
+      StreamVolumeControl.Change(percentText(50), atLimit = false, needsAccess = false),
       StreamVolumeControl.change(context, AudioManager.STREAM_ALARM, /* lower= */ false),
     )
     assertEquals(5, audio.getStreamVolume(AudioManager.STREAM_ALARM))
@@ -53,27 +53,27 @@ class StreamVolumeControlTest {
   @Test
   fun lower_changesTheStreamOneStep() {
     assertEquals(
-      setText(R.string.value_stream_music, 30),
+      StreamVolumeControl.Change(percentText(30), atLimit = false, needsAccess = false),
       StreamVolumeControl.change(context, AudioManager.STREAM_MUSIC, /* lower= */ true),
     )
     assertEquals(3, audio.getStreamVolume(AudioManager.STREAM_MUSIC))
   }
 
   @Test
-  fun atTheLowest_saysMinimumAndTheVolume() {
+  fun atTheLowest_reportsLimitWithTheVolume() {
     audio.setStreamVolume(AudioManager.STREAM_ALARM, 0, 0)
     assertEquals(
-      limitText(R.string.template_volume_change_minimum, 0),
+      StreamVolumeControl.Change(percentText(0), atLimit = true, needsAccess = false),
       StreamVolumeControl.change(context, AudioManager.STREAM_ALARM, /* lower= */ true),
     )
     assertEquals(0, audio.getStreamVolume(AudioManager.STREAM_ALARM))
   }
 
   @Test
-  fun atTheHighest_saysMaximumAndTheVolume() {
+  fun atTheHighest_reportsLimitWithTheVolume() {
     audio.setStreamVolume(AudioManager.STREAM_ALARM, 10, 0)
     assertEquals(
-      limitText(R.string.template_volume_change_maximum, 100),
+      StreamVolumeControl.Change(percentText(100), atLimit = true, needsAccess = false),
       StreamVolumeControl.change(context, AudioManager.STREAM_ALARM, /* lower= */ false),
     )
     assertEquals(10, audio.getStreamVolume(AudioManager.STREAM_ALARM))
@@ -82,18 +82,11 @@ class StreamVolumeControlTest {
   @Test
   fun percentText_isTheVolumeAsAPercentageOfItsRange() {
     assertEquals(
-      context.getString(R.string.tb_template_percent, "40"),
+      percentText(40),
       StreamVolumeControl.percentText(context, AudioManager.STREAM_ALARM),
     )
   }
 
-  private fun setText(streamName: Int, percent: Int) =
-    context.getString(R.string.template_stream_volume_set, context.getString(streamName), percent)
-
-  private fun limitText(limit: Int, percent: Int) =
-    context.getString(
-      R.string.template_setting_limit,
-      context.getString(limit),
-      context.getString(R.string.tb_template_percent, percent.toString()),
-    )
+  private fun percentText(percent: Int) =
+    context.getString(R.string.tb_template_percent, percent.toString())
 }

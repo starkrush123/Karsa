@@ -30,6 +30,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.Accessibilit
 import com.google.android.accessibility.talkback.compositor.GlobalVariables;
 import com.google.android.accessibility.talkback.eventprocessor.ProcessorPhoneticLetters;
 import com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor;
+import com.google.android.accessibility.talkback.focusmanagement.FocusProcessorForLogicalNavigation;
 import com.google.android.accessibility.talkback.gesture.TextCursor;
 import com.google.android.accessibility.talkback.scripting.Scripts;
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
@@ -567,9 +568,13 @@ public class CursorGranularityManager {
         && isSelectionModeActive()
         && copySelection.isActive()
         && WebInterfaceUtils.isWebContainer(lockedNode)) {
-      return selectWebParagraph(action);
+      int webResult = selectWebParagraph(action);
+      return webResult == NOT_SUPPORTED && !FocusProcessorForLogicalNavigation.isWrapAround()
+          ? HIT_EDGE
+          : webResult;
     }
 
+    final boolean stopAtNodeEdge = isEditing || !FocusProcessorForLogicalNavigation.isWrapAround();
     final Bundle arguments = new Bundle();
     final int count = navigableNodes.size();
     final int increment;
@@ -594,14 +599,12 @@ public class CursorGranularityManager {
       }
     }
 
-    // increase coverage to check edge and play earcon.
     while ((currentNodeIndex >= -1) && (currentNodeIndex <= count)) {
       if (currentNodeIndex == -1 || currentNodeIndex == count) {
-        if (isEditing) {
-          // REFERTO: For editbox, to reach this point, it could be the
-          // granularity movement which is not supported by the framework. We need to restore the
-          // node index here, so that when user change granularity, it can operate properly.
-          currentNodeIndex -= increment;
+        if (stopAtNodeEdge) {
+          if (count > 0) {
+            currentNodeIndex -= increment;
+          }
           return HIT_EDGE;
         } else {
           currentNodeIndex += increment;
@@ -657,9 +660,13 @@ public class CursorGranularityManager {
       currentNodeIndex += increment;
     }
 
-    // Microgranularity traversal can't navigate out of a focused editable node. For non-editable
-    // nodes, allow traversal out of the focused node.
-    return isEditing ? HIT_EDGE : NOT_SUPPORTED;
+    if (stopAtNodeEdge) {
+      if (count > 0) {
+        currentNodeIndex = Math.max(0, Math.min(count - 1, currentNodeIndex));
+      }
+      return HIT_EDGE;
+    }
+    return NOT_SUPPORTED;
   }
 
   /**

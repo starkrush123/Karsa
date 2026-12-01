@@ -24,6 +24,7 @@ import android.os.Build;
 import android.text.TextUtils;
 import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.audio.AudioDeviceRouter;
+import com.google.android.accessibility.talkback.compositor.CompositorUtils;
 import com.google.android.accessibility.talkback.feedbackpolicy.AppSpeechFilter;
 import com.google.android.accessibility.talkback.focusmanagement.LiftToActivateMode;
 import com.google.android.accessibility.talkback.gesture.GestureProfiles;
@@ -51,9 +52,9 @@ final class ReadingControlValues {
 
   private ReadingControlValues() {}
 
-  /** {@code name} followed by {@code value}, or {@code name} alone without a value. */
-  static String withValue(String name, @Nullable String value) {
-    return TextUtils.isEmpty(value) ? name : name + ", " + value;
+  /** {@code name} followed by {@code value} using the element separator, or {@code name} alone. */
+  static CharSequence withValue(CharSequence name, @Nullable CharSequence value) {
+    return TextUtils.isEmpty(value) ? name : CompositorUtils.joinCharSequences(name, value);
   }
 
   /**

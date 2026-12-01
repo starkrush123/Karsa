@@ -637,6 +637,10 @@ public class FocusProcessorForLogicalNavigation {
     wrapAround = wrap;
   }
 
+  public static boolean isWrapAround() {
+    return wrapAround;
+  }
+
   public static void setStopBeforeWrap(boolean stop) {
     stopBeforeWrap = stop;
   }
@@ -865,7 +869,9 @@ public class FocusProcessorForLogicalNavigation {
     if (!stoppedAtEdge
         || wrapAround
         || !navigationAction.shouldWrap
-        || !isMoveToNextOrPreviousItem(navigationAction)) {
+        || !isMoveToNextOrPreviousItem(navigationAction)
+        || (navigationAction.originalNavigationGranularity != null
+            && navigationAction.originalNavigationGranularity.isMicroGranularity())) {
       return false;
     }
     stoppedAtEdge = false;

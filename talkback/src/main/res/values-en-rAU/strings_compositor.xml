@@ -66,7 +66,7 @@
   <string name="value_not_checked">not ticked</string>
   <string name="value_on">on</string>
   <string name="value_off">off</string>
-  <string name="value_disabled">disabled</string>
+  <string name="value_disabled">dimmed</string>
   <string name="value_enabled">enabled</string>
   <string name="value_read_only">read only</string>
   <string name="value_expanded">expanded</string>

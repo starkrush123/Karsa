@@ -44,7 +44,7 @@ To assign a gesture or keyboard shortcut to a command, see [](#commands).
 With **Navigation** > **Wrap around** on, which is the default, a swipe past the last item goes to the first item, and a swipe past the first item goes to the last.
 
 - **Navigation** > **Stop at the last item before wrapping**: The first swipe past the last or first item stops there with the end sound, and only the next swipe wraps. On by default. It has no effect while **Wrap around** is off.
-- With **Wrap around** off, each swipe or key press past the first or last item reads the item again with the end sound. Moving by heading, link or control in apps stops at the ends too. Web pages can still wrap by themselves.
+- With **Wrap around** off, each swipe or key press past the first or last item reads the item again with the end sound. Moving by character, word, line, sentence, or paragraph stops at the start or end of the focused item with the end sound instead of moving to another item. Moving by heading, link, or control in apps stops at the ends too. Web pages can still wrap by themselves.
 
 **Wrap around** is also a reading control, which you can add on the **Reading controls** screen to turn wrapping on or off with a swipe up or down. See [](#reading-controls).
 
@@ -85,7 +85,7 @@ By default, the list has these navigation reading controls: **Characters**, **Wo
 
 #### Read text in pieces {#reading-text}
 
-These reading controls move through the text of the focused item, and then on to the next or previous item:
+These reading controls move through the text of the focused item, and on to the next or previous item when **Navigation** > **Wrap around** is on (when it is off, they stop at the start or end of the focused item with the end sound):
 
 - **Characters**: one character at a time.
 - **Words**: one word at a time.

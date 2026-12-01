@@ -390,6 +390,13 @@ public class DirectionNavigationActor implements UserInputEventListener {
           return false;
         }
       }
+    } else if (granularity.isMicroGranularity()
+        && !FocusProcessorForLogicalNavigation.isWrapAround()
+        && accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ true)
+            != null) {
+      // Stay on the current element when Wrap around is off and the element has no text to step
+      // through.
+      return false;
     }
 
     // Update input mode in sendNavigationAction() when it returns true.

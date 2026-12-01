@@ -283,7 +283,7 @@
     Source: A value for announcing the disabled state of a control.
     Description: This is spoken to the user. [CHAR LIMIT=NONE]
   -->
-  <string name="value_disabled">disabled</string>
+  <string name="value_disabled">dimmed</string>
   <!--
     Source: A value for announcing the enabled state of a control.
     Description: This is spoken to the user. [CHAR LIMIT=NONE]

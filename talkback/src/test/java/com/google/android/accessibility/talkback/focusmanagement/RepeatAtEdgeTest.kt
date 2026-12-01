@@ -27,6 +27,7 @@ import com.google.android.accessibility.talkback.focusmanagement.action.Navigati
 import com.google.android.accessibility.utils.Filter
 import com.google.android.accessibility.utils.FormFactorUtils
 import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
+import com.google.android.accessibility.utils.input.CursorGranularity
 import com.google.android.accessibility.utils.traversal.TraversalStrategy.SEARCH_FOCUS_BACKWARD
 import com.google.android.accessibility.utils.traversal.TraversalStrategy.SEARCH_FOCUS_FORWARD
 import org.junit.After
@@ -158,6 +159,21 @@ class RepeatAtEdgeTest {
   @Test
   fun aFailureAwayFromTheEdge_isNotRepeated() {
     assertFalse(processor.repeatAtEdge(action(), EVENT_ID_UNTRACKED))
+    assertTrue(feedback.isEmpty())
+  }
+
+  @Test
+  fun microGranularity_isNotRepeated() {
+    stopAtEdge()
+    val microAction =
+      NavigationAction.Builder()
+        .setAction(NavigationAction.DIRECTIONAL_NAVIGATION)
+        .setDirection(SEARCH_FOCUS_FORWARD)
+        .setTarget(NavigationTarget.TARGET_DEFAULT)
+        .setOriginalNavigationGranularity(CursorGranularity.CHARACTER)
+        .setShouldWrap(true)
+        .build()
+    assertFalse(processor.repeatAtEdge(microAction, EVENT_ID_UNTRACKED))
     assertTrue(feedback.isEmpty())
   }
 }

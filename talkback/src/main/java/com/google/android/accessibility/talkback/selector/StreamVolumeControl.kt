@@ -19,7 +19,6 @@ package com.google.android.accessibility.talkback.selector
 import android.content.Context
 import android.media.AudioManager
 import android.os.Build
-import androidx.annotation.StringRes
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.libraries.accessibility.utils.log.LogUtils
@@ -29,14 +28,8 @@ import kotlin.math.roundToInt
 internal object StreamVolumeControl {
   private const val TAG = "StreamVolumeControl"
 
-  private val STREAM_NAMES =
-    mapOf(
-      AudioManager.STREAM_MUSIC to R.string.value_stream_music,
-      AudioManager.STREAM_VOICE_CALL to R.string.value_stream_voice_call,
-      AudioManager.STREAM_RING to R.string.value_stream_ring,
-      AudioManager.STREAM_NOTIFICATION to R.string.value_stream_notification,
-      AudioManager.STREAM_ALARM to R.string.value_stream_alarm,
-    )
+  /** Outcome of a one-step volume change. */
+  data class Change(val text: String, val atLimit: Boolean, val needsAccess: Boolean)
 
   /** The volume of [stream] as a percentage of its range. */
   @JvmStatic
@@ -51,22 +44,17 @@ internal object StreamVolumeControl {
     context.getString(R.string.tb_template_percent, percent(context, stream).toString())
 
   /**
-   * Raises or lowers [stream] one step and returns the text to speak: the new volume, the limit
-   * with the volume when it is at its lowest or highest, or that Do Not Disturb access is needed
-   * when Android doesn't let the ring or notification volume change the ringer mode.
+   * Raises or lowers [stream] one step and returns the new percentage, whether it was already at
+   * its lowest or highest level, or a notice when Do Not Disturb access is needed.
    */
   @JvmStatic
-  fun change(context: Context, stream: Int, lower: Boolean): String {
-    val audio = context.getSystemService(AudioManager::class.java) ?: return ""
+  fun change(context: Context, stream: Int, lower: Boolean): Change {
+    val audio = context.getSystemService(AudioManager::class.java) ?: return Change("", false, false)
     val min = minVolume(audio, stream)
     val max = audio.getStreamMaxVolume(stream)
     val volume = audio.getStreamVolume(stream)
     if (max <= min || (lower && volume <= min) || (!lower && volume >= max)) {
-      return atLimit(
-        context,
-        if (lower) R.string.template_volume_change_minimum else R.string.template_volume_change_maximum,
-        stream,
-      )
+      return Change(percentText(context, stream), atLimit = true, needsAccess = false)
     }
     try {
       // The reading control says the new volume, so the volume change isn't announced again.
@@ -79,21 +67,14 @@ internal object StreamVolumeControl {
     } catch (e: SecurityException) {
       // Changing the ring or notification volume to or from silent changes Do Not Disturb.
       LogUtils.w(TAG, "Cannot change the volume of stream %d: %s", stream, e)
-      return context.getString(R.string.stream_volume_needs_access)
+      return Change(
+        context.getString(R.string.stream_volume_needs_access),
+        atLimit = false,
+        needsAccess = true,
+      )
     }
-    return context.getString(
-      R.string.template_stream_volume_set,
-      context.getString(STREAM_NAMES[stream] ?: R.string.value_stream_music),
-      percent(audio, stream),
-    )
+    return Change(percentText(context, stream), atLimit = false, needsAccess = false)
   }
-
-  private fun atLimit(context: Context, @StringRes limit: Int, stream: Int): String =
-    context.getString(
-      R.string.template_setting_limit,
-      context.getString(limit),
-      percentText(context, stream),
-    )
 
   private fun percent(audio: AudioManager, stream: Int): Int {
     val min = minVolume(audio, stream)

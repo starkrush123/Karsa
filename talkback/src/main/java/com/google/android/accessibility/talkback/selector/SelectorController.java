@@ -868,6 +868,9 @@ public class SelectorController implements UserInputEventListener {
   // Whether a command, not a gesture on the selected reading control, is changing a value.
   private boolean adjustingByCommand;
 
+  // True while adjusting the selected reading control, so only the new value is spoken.
+  private boolean announceValueOnly;
+
   // Whether the swipe adjusting the selected reading control increases a value, or null when no
   // swipe sets the direction. See SwipeValueDirection.
   private @Nullable Boolean swipeIncreases;
@@ -1315,16 +1318,11 @@ public class SelectorController implements UserInputEventListener {
         hint = getAdjustSelectedSettingGestures();
       }
       case LIVE_RECOGNITION -> {
-        actionDescription = context.getString(R.string.live_recognition_title) + ", "
-            + LiveRecognition.selection(context);
+        actionDescription = context.getString(R.string.live_recognition_title);
         hint = context.getString(R.string.live_recognition_hint);
       }
       case AI_ACTIONS -> {
-        AiActions.Action action = AiActions.current(context);
         actionDescription = context.getString(R.string.title_selector_ai_actions);
-        if (action != null) {
-          actionDescription += ", " + action.getLabel();
-        }
         hint = context.getString(R.string.ai_actions_hint);
       }
       case TEXT_ENTITIES -> {
@@ -1451,15 +1449,35 @@ public class SelectorController implements UserInputEventListener {
             SpeechEqualizer.read(prefs, VoiceProfiles.activeId(prefs))[
                 EQUALIZER_BANDS.indexOf(setting)]);
       }
+      case LIVE_RECOGNITION -> {
+        return LiveRecognition.selection(context);
+      }
+      case AI_ACTIONS -> {
+        AiActions.Action action = AiActions.current(context);
+        return action != null ? action.getLabel() : null;
+      }
       default -> {
         return ReadingControlValues.of(context, prefs, setting);
       }
     }
   }
 
-  /** {@code name} followed by {@code value}, or {@code name} alone without a value. */
-  private static String withValue(String name, @Nullable String value) {
+  /** {@code name} followed by {@code value} using the element separator, or {@code name} alone. */
+  private static CharSequence withValue(CharSequence name, @Nullable CharSequence value) {
     return ReadingControlValues.withValue(name, value);
+  }
+
+  /**
+   * Returns {@code value} alone when adjusting the selected reading control, or the setting's name
+   * and {@code value} joined with the element separator when changed directly by a command.
+   */
+  private CharSequence adjustedAnnouncement(
+      Setting setting, CharSequence value, boolean valueOnly) {
+    if (valueOnly) {
+      return value;
+    }
+    String name = getSettingActionDescriptionAndHint(setting, EVENT_ID_UNTRACKED).description;
+    return TextUtils.isEmpty(name) ? value : withValue(name, value);
   }
 
   /**
@@ -1500,7 +1518,7 @@ public class SelectorController implements UserInputEventListener {
     }
 
     if (announceType != AnnounceType.SILENCE || showOverlay) {
-      String description = withValue(descriptionAndHint.description, settingValue(newSetting));
+      CharSequence description = withValue(descriptionAndHint.description, settingValue(newSetting));
       if (announceType == AnnounceType.DESCRIPTION) {
         announceSetting(eventId, description, null);
       } else if (announceType == AnnounceType.DESCRIPTION_AND_HINT) {
@@ -2588,7 +2606,7 @@ public class SelectorController implements UserInputEventListener {
    */
   public void changeReadingControlList(EventId eventId, boolean isNext) {
     applyPendingSwitch();
-    String displayText;
+    CharSequence displayText;
     if (ReadingControlLists.read(prefs).isEmpty()) {
       displayText = context.getString(R.string.no_reading_control_lists);
     } else {
@@ -2620,8 +2638,7 @@ public class SelectorController implements UserInputEventListener {
           controlName = control.getTitle();
         }
         if (!TextUtils.isEmpty(controlName)) {
-          displayText =
-              context.getString(R.string.reading_control_list_changed, displayText, controlName);
+          displayText = withValue(displayText, controlName);
         }
       }
       pipeline.returnFeedback(
@@ -2901,7 +2918,12 @@ public class SelectorController implements UserInputEventListener {
       analytics.onSelectorActionEvent(currentSetting);
     }
 
-    adjustSetting(eventId, currentSetting, isNext);
+    announceValueOnly = true;
+    try {
+      adjustSetting(eventId, currentSetting, isNext);
+    } finally {
+      announceValueOnly = false;
+    }
   }
 
   /** Changes the value of {@code setting}, which need not be the selected reading control. */
@@ -2998,7 +3020,7 @@ public class SelectorController implements UserInputEventListener {
           KEYBOARD_ECHO_BRAILLE_KEYBOARD,
           KEYBOARD_ECHO_BRAILLE_DISPLAY,
           KEYBOARD_ECHO_HANDWRITING_KEYBOARD -> {
-        cycleKeyboardEcho(eventId, keyboardEchoInput(currentSetting), isNext);
+        cycleKeyboardEcho(eventId, currentSetting, isNext);
         return;
       }
       case FORMATTING -> {
@@ -3022,18 +3044,29 @@ public class SelectorController implements UserInputEventListener {
         return;
       }
       case MEDIA_VOLUME, CALL_VOLUME, RING_VOLUME, NOTIFICATION_VOLUME, ALARM_VOLUME -> {
-        String displayText =
+        StreamVolumeControl.Change change =
             StreamVolumeControl.change(
                 context,
                 STREAM_VOLUMES.get(currentSetting).stream,
                 /* lower= */ !increases(isNext));
-        announceSetting(eventId, displayText, getAdjustSelectedSettingGestures());
-        showQuickMenuActionOverlay(eventId, displayText);
+        if (change.getAtLimit()) {
+          pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete));
+        }
+        CharSequence announcement =
+            change.getNeedsAccess()
+                ? change.getText()
+                : adjustedAnnouncement(currentSetting, change.getText(), announceValueOnly);
+        announceSetting(eventId, announcement, getAdjustSelectedSettingGestures());
+        showQuickMenuActionOverlay(eventId, change.getText());
         return;
       }
       case SOUND_MODE -> {
         String displayText = SoundModeControl.change(context, isNext);
-        announceSetting(eventId, displayText, getAdjustSelectedSettingGestures());
+        CharSequence announcement =
+            displayText.equals(context.getString(R.string.sound_mode_needs_access))
+                ? displayText
+                : adjustedAnnouncement(Setting.SOUND_MODE, displayText, announceValueOnly);
+        announceSetting(eventId, announcement, getAdjustSelectedSettingGestures());
         showQuickMenuActionOverlay(eventId, displayText);
         return;
       }
@@ -3087,7 +3120,14 @@ public class SelectorController implements UserInputEventListener {
       }
       case AI_SERVICE -> {
         String displayText = AiServiceControl.change(context, prefs, isNext);
-        announceSetting(eventId, displayText, getAdjustSelectedSettingGestures());
+        boolean unavailable =
+            displayText.equals(context.getString(R.string.ai_service_control_none))
+                || displayText.equals(context.getString(R.string.ai_service_control_one));
+        CharSequence announcement =
+            unavailable
+                ? displayText
+                : adjustedAnnouncement(Setting.AI_SERVICE, displayText, announceValueOnly);
+        announceSetting(eventId, announcement, getAdjustSelectedSettingGestures());
         showQuickMenuActionOverlay(eventId, displayText);
         return;
       }
@@ -3453,14 +3493,19 @@ public class SelectorController implements UserInputEventListener {
   }
 
   public void changeSpeechRate(EventId eventId, boolean isIncrease) {
+    int before = actorState.getSpeechRateState().getSpeechRatePercentage();
     pipeline.returnFeedback(
         eventId, Feedback.speechRate(isIncrease ? Action.INCREASE_RATE : Action.DECREASE_RATE));
-    String displayText =
-        context.getString(
-            R.string.template_speech_rate_change,
-            actorState.getSpeechRateState().getSpeechRatePercentage());
-    announceSetting(eventId, displayText, getAdjustSelectedSettingGestures());
-    showQuickMenuActionOverlay(eventId, displayText);
+    int after = actorState.getSpeechRateState().getSpeechRatePercentage();
+    if (after == before) {
+      pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete));
+    }
+    String percentText = context.getString(R.string.tb_template_percent, String.valueOf(after));
+    announceSetting(
+        eventId,
+        adjustedAnnouncement(Setting.SPEECH_RATE, percentText, announceValueOnly),
+        getAdjustSelectedSettingGestures());
+    showQuickMenuActionOverlay(eventId, percentText);
   }
 
   /**
@@ -3543,12 +3588,12 @@ public class SelectorController implements UserInputEventListener {
     String id = VoiceProfiles.activeId(prefs);
     boolean on = !SpeechEqualizer.isOn(prefs, id);
     SpeechEqualizer.setOn(prefs, id, on);
-    String displayText =
-        context.getString(
-            on ? R.string.speech_equalizer_turned_on : R.string.speech_equalizer_turned_off);
-    announceSetting(eventId, withLowLatencyNeeded(displayText), hint);
-    showQuickMenuActionOverlay(
-        eventId, context.getString(on ? R.string.value_on : R.string.value_off));
+    String state = ReadingControlValues.onOff(context, on);
+    announceSetting(
+        eventId,
+        withLowLatencyNeeded(adjustedAnnouncement(Setting.EQUALIZER, state, announceValueOnly)),
+        hint);
+    showQuickMenuActionOverlay(eventId, state);
   }
 
   /**
@@ -3557,12 +3602,19 @@ public class SelectorController implements UserInputEventListener {
    */
   private void changeEqualizerGain(EventId eventId, int band, boolean increase) {
     String id = VoiceProfiles.activeId(prefs);
+    int before = SpeechEqualizer.read(prefs, id)[band];
     int gain = SpeechEqualizer.changeGain(prefs, id, band, increase ? 1 : -1);
+    if (gain == before) {
+      pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete));
+    }
     String displayText = equalizerGainText(gain);
-    String announcement =
+    CharSequence base =
+        adjustedAnnouncement(EQUALIZER_BANDS.get(band), displayText, announceValueOnly);
+    CharSequence announcement =
         SpeechEqualizer.isOn(prefs, id)
-            ? displayText
-            : displayText + ", " + context.getString(R.string.speech_equalizer_turned_off);
+            ? base
+            : CompositorUtils.joinCharSequences(
+                base, context.getString(R.string.speech_equalizer_turned_off));
     announceSetting(
         eventId, withLowLatencyNeeded(announcement), getAdjustSelectedSettingGestures());
     showQuickMenuActionOverlay(eventId, displayText);
@@ -3572,14 +3624,15 @@ public class SelectorController implements UserInputEventListener {
    * {@code text}, and that the equalizer needs low-latency audio while that is off, where Android
    * has no effect for speech the engine plays.
    */
-  private String withLowLatencyNeeded(String text) {
+  private CharSequence withLowLatencyNeeded(CharSequence text) {
     boolean lowLatency =
         prefs.getBoolean(
             FailoverTextToSpeech.PREF_LOW_LATENCY_AUDIO_KEY,
             FailoverTextToSpeech.lowLatencyAudioDefault(context));
     return lowLatency || SessionEqualizer.isAvailable()
         ? text
-        : text + ", " + context.getString(R.string.summary_speech_equalizer_needs_low_latency);
+        : CompositorUtils.joinCharSequences(
+            text, context.getString(R.string.summary_speech_equalizer_needs_low_latency));
   }
 
   private void changeSpeechStream(EventId eventId, boolean isNext) {
@@ -3589,7 +3642,10 @@ public class SelectorController implements UserInputEventListener {
     prefs.edit().putString(FailoverTextToSpeech.PREF_SPEECH_STREAM_KEY, stream).apply();
     String[] names = context.getResources().getStringArray(R.array.pref_speech_stream_entries);
     String displayText = names[streams.indexOf(stream)];
-    announceSetting(eventId, displayText, getSelectSettingGestures());
+    announceSetting(
+        eventId,
+        adjustedAnnouncement(Setting.SPEECH_STREAM, displayText, announceValueOnly),
+        getSelectSettingGestures());
     showQuickMenuActionOverlay(eventId, displayText);
   }
 
@@ -3618,7 +3674,10 @@ public class SelectorController implements UserInputEventListener {
         .putString(context.getString(R.string.pref_audio_output_device_key), values.get(index))
         .apply();
     String displayText = choices.get(index).getSecond();
-    announceSetting(eventId, displayText, getSelectSettingGestures());
+    announceSetting(
+        eventId,
+        adjustedAnnouncement(Setting.AUDIO_OUTPUT, displayText, announceValueOnly),
+        getSelectSettingGestures());
     showQuickMenuActionOverlay(eventId, displayText);
   }
 
@@ -3650,7 +3709,10 @@ public class SelectorController implements UserInputEventListener {
     prefs.edit().putString(context.getString(R.string.pref_tts_engine_key), nextEngine).apply();
 
     String displayText = FailoverTextToSpeech.getEngineDisplayName(context, nextEngine);
-    announceSetting(eventId, displayText, getSelectSettingGestures());
+    announceSetting(
+        eventId,
+        adjustedAnnouncement(Setting.SWITCH_TTS_ENGINE, displayText, announceValueOnly),
+        getSelectSettingGestures());
     showQuickMenuActionOverlay(eventId, displayText);
   }
 
@@ -3677,7 +3739,8 @@ public class SelectorController implements UserInputEventListener {
     prefs.edit().putString(VoiceProfiles.PREF_ACTIVE, nextId).apply();
 
     String displayText = VoiceProfileNames.nameOf(context, prefs, nextId);
-    announceSetting(eventId, displayText, hint);
+    announceSetting(
+        eventId, adjustedAnnouncement(Setting.SWITCH_VOICE_PROFILE, displayText, announceValueOnly), hint);
     showQuickMenuActionOverlay(eventId, displayText);
   }
 
@@ -3706,16 +3769,23 @@ public class SelectorController implements UserInputEventListener {
    * there are none to change to.
    */
   private void changeGestureProfile(EventId eventId, boolean isNext, @Nullable String hint) {
-    String displayText;
     if (GestureProfiles.read(prefs).isEmpty()) {
-      displayText = context.getString(R.string.no_gesture_profiles);
-    } else {
-      String name =
-          GestureProfiles.select(context, prefs, GestureProfiles.adjacentId(prefs, isNext));
-      displayText = name != null ? name : context.getString(R.string.no_gesture_profiles);
+      String displayText = context.getString(R.string.no_gesture_profiles);
+      announceSetting(eventId, displayText, hint);
+      showQuickMenuActionOverlay(eventId, displayText);
+      return;
     }
-    announceSetting(eventId, displayText, hint);
-    showQuickMenuActionOverlay(eventId, displayText);
+    String name =
+        GestureProfiles.select(context, prefs, GestureProfiles.adjacentId(prefs, isNext));
+    if (name == null) {
+      String displayText = context.getString(R.string.no_gesture_profiles);
+      announceSetting(eventId, displayText, hint);
+      showQuickMenuActionOverlay(eventId, displayText);
+      return;
+    }
+    announceSetting(
+        eventId, adjustedAnnouncement(Setting.GESTURE_PROFILE, name, announceValueOnly), hint);
+    showQuickMenuActionOverlay(eventId, name);
   }
 
   /**
@@ -3743,11 +3813,12 @@ public class SelectorController implements UserInputEventListener {
       return;
     }
     pipeline.returnFeedback(eventId, Feedback.language(isNext ? NEXT_LANGUAGE : PREVIOUS_LANGUAGE));
+    String language = actorState.getLanguageState().getCurrentLanguageString();
     announceSetting(
         eventId,
-        actorState.getLanguageState().getCurrentLanguageString(),
+        adjustedAnnouncement(Setting.LANGUAGE, language, announceValueOnly),
         getAdjustSelectedSettingGestures());
-    showQuickMenuActionOverlay(eventId, actorState.getLanguageState().getCurrentLanguageString());
+    showQuickMenuActionOverlay(eventId, language);
   }
 
   /** Moves how emoji are read to the next or previous choice of the Emoji setting. */
@@ -3766,7 +3837,7 @@ public class SelectorController implements UserInputEventListener {
         prefs, context.getResources(), R.string.pref_emoji_speech_key, values[index]);
     announceSetting(
         eventId,
-        context.getString(R.string.emoji_speech_state, entries[index]),
+        adjustedAnnouncement(Setting.EMOJI, entries[index], announceValueOnly),
         getAdjustSelectedSettingGestures());
     showQuickMenuActionOverlay(eventId, entries[index]);
   }
@@ -3782,13 +3853,16 @@ public class SelectorController implements UserInputEventListener {
     };
   }
 
-  /** Moves the keyboard echo for {@code input} to the next or previous choice. */
-  private void cycleKeyboardEcho(EventId eventId, TypingInput input, boolean isNext) {
+  /** Moves the keyboard echo for {@code setting} to the next or previous choice. */
+  private void cycleKeyboardEcho(EventId eventId, Setting setting, boolean isNext) {
     Resources res = context.getResources();
-    int echo = KeyboardEchoSettings.cycle(prefs, res, input, isNext);
+    int echo = KeyboardEchoSettings.cycle(prefs, res, keyboardEchoInput(setting), isNext);
+    String choiceName = KeyboardEchoSettings.choiceName(res, echo);
     announceSetting(
-        eventId, KeyboardEchoSettings.state(res, input, echo), getAdjustSelectedSettingGestures());
-    showQuickMenuActionOverlay(eventId, KeyboardEchoSettings.choiceName(res, echo));
+        eventId,
+        adjustedAnnouncement(setting, choiceName, announceValueOnly),
+        getAdjustSelectedSettingGestures());
+    showQuickMenuActionOverlay(eventId, choiceName);
   }
 
   /** Cycle the punctuation verbosity to the next value */
@@ -3815,11 +3889,12 @@ public class SelectorController implements UserInputEventListener {
         context.getResources().getStringArray(R.array.pref_punctuation_entries);
     SharedPreferencesUtils.putStringPref(
         prefs, res, R.string.pref_punctuation_verbosity, punctuationValues[punctuationLevel]);
+    String entry = punctuationEntries[punctuationLevel];
     announceSetting(
         eventId,
-        context.getString(R.string.punctuation_state, punctuationEntries[punctuationLevel]),
+        adjustedAnnouncement(Setting.PUNCTUATION, entry, announceValueOnly),
         getAdjustSelectedSettingGestures());
-    showQuickMenuActionOverlay(eventId, punctuationEntries[punctuationLevel]);
+    showQuickMenuActionOverlay(eventId, entry);
   }
 
   private void toggleTextFormatting(EventId eventId) {
@@ -3832,16 +3907,12 @@ public class SelectorController implements UserInputEventListener {
         res.getString(R.string.pref_formatting_inline_key), TalkBackAnalytics.TYPE_SELECTOR);
     SharedPreferencesUtils.putBooleanPref(
         prefs, res, R.string.pref_formatting_inline_key, toggleTextFormatting);
+    String state = ReadingControlValues.onOff(context, toggleTextFormatting);
     announceSetting(
         eventId,
-        context.getString(
-            R.string.text_formatting_state,
-            toggleTextFormatting
-                ? context.getString(R.string.value_on)
-                : context.getString(R.string.value_off)),
+        adjustedAnnouncement(FORMATTING, state, announceValueOnly),
         getAdjustSelectedSettingGestures());
-    showQuickMenuActionOverlay(
-        eventId, context.getString(toggleTextFormatting ? R.string.value_on : R.string.value_off));
+    showQuickMenuActionOverlay(eventId, state);
   }
 
   /** Shows (brightens) or hides (dims) the screen. */
@@ -3849,11 +3920,12 @@ public class SelectorController implements UserInputEventListener {
     if (actorState.getDimScreen().isDimmingEnabled()) {
       // Brightens the screen.
       pipeline.returnFeedback(eventId, Feedback.dimScreen(BRIGHTEN));
+      String state = ReadingControlValues.onOff(context, false);
       announceSetting(
           eventId,
-          context.getString(R.string.screen_brightness_restored),
+          adjustedAnnouncement(Setting.HIDE_SCREEN, state, announceValueOnly),
           getAdjustSelectedSettingGestures());
-      showQuickMenuActionOverlay(eventId, context.getString(R.string.shortcut_disable_dimming));
+      showQuickMenuActionOverlay(eventId, state);
     } else {
       // Dims the screen.
       pipeline.returnFeedback(eventId, Feedback.dimScreen(DIM));
@@ -3872,16 +3944,12 @@ public class SelectorController implements UserInputEventListener {
         res.getString(R.string.pref_use_audio_focus_key), TalkBackAnalytics.TYPE_SELECTOR);
     SharedPreferencesUtils.putBooleanPref(
         prefs, res, R.string.pref_use_audio_focus_key, !audioFocusOn);
+    String state = ReadingControlValues.onOff(context, !audioFocusOn);
     announceSetting(
         eventId,
-        context.getString(
-            R.string.audio_focus_state,
-            !audioFocusOn
-                ? context.getString(R.string.value_on)
-                : context.getString(R.string.value_off)),
+        adjustedAnnouncement(Setting.AUDIO_FOCUS, state, announceValueOnly),
         getAdjustSelectedSettingGestures());
-    showQuickMenuActionOverlay(
-        eventId, context.getString(!audioFocusOn ? R.string.value_on : R.string.value_off));
+    showQuickMenuActionOverlay(eventId, state);
   }
 
   /**
@@ -3898,7 +3966,7 @@ public class SelectorController implements UserInputEventListener {
     String modeName = AppSpeechFilter.modeName(context, updated);
     announceSetting(
         eventId,
-        context.getString(R.string.template_speak_user_focus_changed, modeName),
+        adjustedAnnouncement(Setting.SPEAK_USER_FOCUS, modeName, announceValueOnly),
         getAdjustSelectedSettingGestures());
     showQuickMenuActionOverlay(eventId, modeName);
   }
@@ -3907,10 +3975,10 @@ public class SelectorController implements UserInputEventListener {
   public void switchOnOrOffAutoTranslation(EventId eventId, @Nullable String hint) {
     boolean on = !TranslationSettings.INSTANCE.auto(prefs);
     TranslationSettings.INSTANCE.setAuto(prefs, on);
-    String state = context.getString(on ? R.string.value_on : R.string.value_off);
+    String state = ReadingControlValues.onOff(context, on);
     announceSetting(
         eventId,
-        context.getString(R.string.translation_auto_state, state),
+        adjustedAnnouncement(Setting.AUTO_TRANSLATION, state, announceValueOnly),
         hint);
     showQuickMenuActionOverlay(eventId, state);
   }
@@ -3935,6 +4003,9 @@ public class SelectorController implements UserInputEventListener {
   }
 
   private EventId lastChangeAccessibilityEventId;
+  // Captured when the volume change starts so the async callback keeps the right speech format.
+  private boolean lastChangeAccessibilityValueOnly;
+  private @Nullable String lastChangeAccessibilityHint;
   private final Handler handler = new Handler(Looper.getMainLooper());
   private final VolumeChangedListener a11yVolumeChangedListener =
       new VolumeChangedListener() {
@@ -3945,18 +4016,18 @@ public class SelectorController implements UserInputEventListener {
             return;
           }
 
-          String displayText =
-              context.getString(
-                  value < prevValue
-                      ? R.string.template_accessibility_volume_change_decrease
-                      : R.string.template_accessibility_volume_change_increase,
-                  percent);
-          announceSetting(lastChangeAccessibilityEventId, displayText, getAdjustSelectedSettingGestures());
+          String percentText =
+              context.getString(R.string.tb_template_percent, String.valueOf(percent));
+          announceSetting(
+              lastChangeAccessibilityEventId,
+              adjustedAnnouncement(
+                  Setting.CHANGE_ACCESSIBILITY_VOLUME, percentText, lastChangeAccessibilityValueOnly),
+              lastChangeAccessibilityHint);
           TalkBackUI.Item item =
               value < prevValue
                   ? Item.ITEM_ACCESSIBILITY_VOLUME_DECREASE
                   : Item.ITEM_ACCESSIBILITY_VOLUME_INCREASE;
-          showQuickMenuActionOverlay(lastChangeAccessibilityEventId, displayText, item);
+          showQuickMenuActionOverlay(lastChangeAccessibilityEventId, percentText, item);
 
           handler.post(() -> volumeMonitor.removeVolumeChangedListener(a11yVolumeChangedListener));
         }
@@ -3972,44 +4043,47 @@ public class SelectorController implements UserInputEventListener {
     if (result) {
       refreshVolumeChangedListener(eventId);
     } else {
-      String displayText =
-          atLimit(
-              decreaseVolume
-                  ? R.string.template_volume_change_minimum
-                  : R.string.template_volume_change_maximum,
-              context.getString(
-                  R.string.tb_template_percent, String.valueOf(accessibilityVolumePercent())));
-      announceSetting(eventId, displayText, getAdjustSelectedSettingGestures());
+      pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete));
+      String percentText =
+          context.getString(
+              R.string.tb_template_percent, String.valueOf(accessibilityVolumePercent()));
+      announceSetting(
+          eventId,
+          adjustedAnnouncement(Setting.CHANGE_ACCESSIBILITY_VOLUME, percentText, announceValueOnly),
+          getAdjustSelectedSettingGestures());
       TalkBackUI.Item item =
           decreaseVolume
               ? Item.ITEM_ACCESSIBILITY_VOLUME_MINIMUM
               : Item.ITEM_ACCESSIBILITY_VOLUME_MAXIMUM;
-      showQuickMenuActionOverlay(eventId, displayText, item);
+      showQuickMenuActionOverlay(eventId, percentText, item);
     }
   }
 
   private void changeBrightness(EventId eventId, boolean increase) {
-    String displayText;
     if (!ScreenBrightness.canWrite(context)) {
-      displayText = context.getString(R.string.brightness_needs_permission);
+      String displayText = context.getString(R.string.brightness_needs_permission);
       ScreenBrightness.requestWritePermission(context);
-    } else if (ScreenBrightness.isAdaptive(context)) {
-      displayText = context.getString(R.string.brightness_adaptive_on);
-    } else if (ScreenBrightness.adjust(context, increase)) {
-      displayText =
-          context.getString(
-              R.string.template_brightness_changed, ScreenBrightness.getPercent(context));
-    } else {
-      displayText =
-          atLimit(
-              increase
-                  ? R.string.template_volume_change_maximum
-                  : R.string.template_volume_change_minimum,
-              context.getString(
-                  R.string.template_brightness_changed, ScreenBrightness.getPercent(context)));
+      announceSetting(eventId, displayText, getAdjustSelectedSettingGestures());
+      showQuickMenuActionOverlay(eventId, displayText);
+      return;
     }
-    announceSetting(eventId, displayText, getAdjustSelectedSettingGestures());
-    showQuickMenuActionOverlay(eventId, displayText);
+    if (ScreenBrightness.isAdaptive(context)) {
+      String displayText = context.getString(R.string.brightness_adaptive_on);
+      announceSetting(eventId, displayText, getAdjustSelectedSettingGestures());
+      showQuickMenuActionOverlay(eventId, displayText);
+      return;
+    }
+    if (!ScreenBrightness.adjust(context, increase)) {
+      pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete));
+    }
+    String percentText =
+        context.getString(
+            R.string.tb_template_percent, String.valueOf(ScreenBrightness.getPercent(context)));
+    announceSetting(
+        eventId,
+        adjustedAnnouncement(Setting.CHANGE_BRIGHTNESS, percentText, announceValueOnly),
+        getAdjustSelectedSettingGestures());
+    showQuickMenuActionOverlay(eventId, percentText);
   }
 
   private void changeTouchFocusLatency(EventId eventId, boolean decreaseLatency) {
@@ -4022,14 +4096,13 @@ public class SelectorController implements UserInputEventListener {
     if (result) {
       updateFocusDelayPreference(eventId);
     } else {
-      String displayText =
-          atLimit(
-              decreaseLatency
-                  ? R.string.template_touch_latency_reach_minimum
-                  : R.string.template_touch_latency_reach_maximum,
-              focusDelayText());
-      announceSetting(eventId, displayText, getAdjustSelectedSettingGestures());
-      showQuickMenuActionOverlay(eventId, displayText);
+      pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete));
+      String delayText = focusDelayText();
+      announceSetting(
+          eventId,
+          adjustedAnnouncement(CHANGE_TOUCH_FOCUS_LATENCY, delayText, announceValueOnly),
+          getAdjustSelectedSettingGestures());
+      showQuickMenuActionOverlay(eventId, delayText);
     }
   }
 
@@ -4043,14 +4116,13 @@ public class SelectorController implements UserInputEventListener {
     if (result) {
       updateTypingFocusDelayPreference(eventId);
     } else {
-      String displayText =
-          atLimit(
-              decreaseLatency
-                  ? R.string.template_touch_latency_reach_minimum
-                  : R.string.template_touch_latency_reach_maximum,
-              typingFocusDelayText());
-      announceSetting(eventId, displayText, getAdjustSelectedSettingGestures());
-      showQuickMenuActionOverlay(eventId, displayText);
+      pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete));
+      String delayText = typingFocusDelayText();
+      announceSetting(
+          eventId,
+          adjustedAnnouncement(CHANGE_TYPING_FOCUS_LATENCY, delayText, announceValueOnly),
+          getAdjustSelectedSettingGestures());
+      showQuickMenuActionOverlay(eventId, delayText);
     }
   }
 
@@ -4067,17 +4139,11 @@ public class SelectorController implements UserInputEventListener {
     String modeName =
         context.getResources().getStringArray(R.array.pref_lift_to_activate_entries)[
             updated.ordinal()];
-    String displayText = context.getString(R.string.template_lift_to_activate_changed, modeName);
-    announceSetting(eventId, displayText, getAdjustSelectedSettingGestures());
-    showQuickMenuActionOverlay(eventId, displayText);
-  }
-
-  /**
-   * Says that a setting is at its lowest or highest, as {@code limitResId} does, followed by its
-   * value, so that each swipe past the end still says what the setting is.
-   */
-  private String atLimit(@StringRes int limitResId, CharSequence value) {
-    return context.getString(R.string.template_setting_limit, context.getString(limitResId), value);
+    announceSetting(
+        eventId,
+        adjustedAnnouncement(Setting.CHANGE_LIFT_TO_ACTIVATE, modeName, announceValueOnly),
+        getAdjustSelectedSettingGestures());
+    showQuickMenuActionOverlay(eventId, modeName);
   }
 
   private int accessibilityVolumePercent() {
@@ -4103,8 +4169,12 @@ public class SelectorController implements UserInputEventListener {
     for (FocusDelayPrefFragment.FocusDelayPref source :
         FocusDelayPrefFragment.FocusDelayPref.values()) {
       if (timeout == source.getDelay()) {
-        announcement(source.getTitleId());
-        showQuickMenuActionOverlay(eventId, context.getString(source.getTitleId()));
+        String delayText = context.getString(source.getTitleId());
+        announceSetting(
+            eventId,
+            adjustedAnnouncement(CHANGE_TOUCH_FOCUS_LATENCY, delayText, announceValueOnly),
+            getAdjustSelectedSettingGestures());
+        showQuickMenuActionOverlay(eventId, delayText);
         break;
       }
     }
@@ -4120,31 +4190,21 @@ public class SelectorController implements UserInputEventListener {
     for (TypingFocusDelayPrefFragment.TypingFocusDelayPref source :
         TypingFocusDelayPrefFragment.TypingFocusDelayPref.values()) {
       if (timeout == source.getDelay()) {
-        announcement(source.getTitleId());
-        showQuickMenuActionOverlay(eventId, context.getString(source.getTitleId()));
+        String delayText = context.getString(source.getTitleId());
+        announceSetting(
+            eventId,
+            adjustedAnnouncement(CHANGE_TYPING_FOCUS_LATENCY, delayText, announceValueOnly),
+            getAdjustSelectedSettingGestures());
+        showQuickMenuActionOverlay(eventId, delayText);
         break;
       }
     }
   }
 
-  private void announcement(int resourceId) {
-    if (pipeline == null) {
-      return;
-    }
-    pipeline.returnFeedback(
-        EVENT_ID_UNTRACKED,
-        Feedback.speech(
-            context.getString(resourceId),
-            SpeakOptions.create()
-                .setQueueMode(SpeechController.QUEUE_MODE_INTERRUPT)
-                .setFlags(
-                    FeedbackItem.FLAG_NO_HISTORY
-                        | FeedbackItem.FLAG_FORCE_FEEDBACK_ALL
-                        | FeedbackItem.FLAG_SKIP_DUPLICATE)));
-  }
-
   private void refreshVolumeChangedListener(EventId eventId) {
     lastChangeAccessibilityEventId = eventId;
+    lastChangeAccessibilityValueOnly = announceValueOnly;
+    lastChangeAccessibilityHint = getAdjustSelectedSettingGestures();
     volumeMonitor.removeVolumeChangedListener(a11yVolumeChangedListener);
     volumeMonitor.addVolumeChangedListener(a11yVolumeChangedListener);
   }
@@ -4158,26 +4218,23 @@ public class SelectorController implements UserInputEventListener {
             R.bool.pref_wrap_around_default);
     SharedPreferencesUtils.putBooleanPref(
         prefs, context.getResources(), R.string.pref_wrap_around_key, switchedValue);
+    String state = ReadingControlValues.onOff(context, switchedValue);
     announceSetting(
         eventId,
-        context.getString(switchedValue ? R.string.wrap_around_on : R.string.wrap_around_off),
+        adjustedAnnouncement(Setting.WRAP_AROUND, state, announceValueOnly),
         getAdjustSelectedSettingGestures());
-    showQuickMenuActionOverlay(
-        eventId, context.getString(switchedValue ? R.string.value_on : R.string.value_off));
+    showQuickMenuActionOverlay(eventId, state);
   }
 
   /** Turns the braille keyboard's "Tablet held up faces away" setting on or off. */
   private void switchTabletHeldUpFacesAwayOnOrOff(EventId eventId) {
     boolean switchedValue = BrailleKeyboardSettings.toggleTabletHeldUpFacesAway(context);
+    String state = ReadingControlValues.onOff(context, switchedValue);
     announceSetting(
         eventId,
-        context.getString(
-            switchedValue
-                ? R.string.tablet_held_up_faces_away_on
-                : R.string.tablet_held_up_faces_away_off),
+        adjustedAnnouncement(TABLET_HELD_UP_FACES_AWAY, state, announceValueOnly),
         getAdjustSelectedSettingGestures());
-    showQuickMenuActionOverlay(
-        eventId, context.getString(switchedValue ? R.string.value_on : R.string.value_off));
+    showQuickMenuActionOverlay(eventId, state);
   }
 
   private void switchTellingTimeOnOrOff(EventId eventId) {
@@ -4192,15 +4249,12 @@ public class SelectorController implements UserInputEventListener {
             R.bool.pref_tell_time_default);
     SharedPreferencesUtils.putBooleanPref(
         prefs, context.getResources(), R.string.pref_speak_time_key, switchedValue);
-    String announcementText;
-    if (switchedValue) {
-      announcementText = context.getString(R.string.speak_time_on);
-    } else {
-      announcementText = context.getString(R.string.speak_time_off);
-    }
-    announceSetting(eventId, announcementText, getAdjustSelectedSettingGestures());
-    showQuickMenuActionOverlay(
-        eventId, context.getString(switchedValue ? R.string.value_on : R.string.value_off));
+    String state = ReadingControlValues.onOff(context, switchedValue);
+    announceSetting(
+        eventId,
+        adjustedAnnouncement(Setting.CONTROL_TELLING_TIME, state, announceValueOnly),
+        getAdjustSelectedSettingGestures());
+    showQuickMenuActionOverlay(eventId, state);
   }
 
   private void changeAction(EventId eventId, boolean isNext) {

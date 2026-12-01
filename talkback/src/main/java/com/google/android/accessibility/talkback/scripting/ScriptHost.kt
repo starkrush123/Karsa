@@ -19,6 +19,7 @@ package com.google.android.accessibility.talkback.scripting
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import com.google.android.accessibility.talkback.compositor.CompositorUtils
 import com.google.android.accessibility.utils.NodeOverrides
 import com.google.android.accessibility.utils.output.SpeechControllerImpl
 import com.google.android.accessibility.utils.output.SpeechControllerImpl.SpeechFilter
@@ -191,7 +192,8 @@ class ScriptReadingControl(
   fun activate(): Boolean = activator?.invoke() ?: false
 
   /** What is spoken when this control is selected: its title and what it has chosen, if any. */
-  fun announcement(): CharSequence = choice?.invoke()?.let { "$title, $it" } ?: title
+  fun announcement(): CharSequence =
+    choice?.invoke()?.let { CompositorUtils.joinCharSequences(title, it) } ?: title
 }
 
 object Scripts {

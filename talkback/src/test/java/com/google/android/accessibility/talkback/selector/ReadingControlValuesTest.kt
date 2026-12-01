@@ -17,10 +17,16 @@
 package com.google.android.accessibility.talkback.selector
 
 import android.media.AudioManager
+import android.text.Spanned
+import android.view.accessibility.AccessibilityNodeInfo
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.talkback.compositor.AccessibilityNodeFeedbackUtils
+import com.google.android.accessibility.talkback.scripting.ScriptReadingControl
 import com.google.android.accessibility.talkback.selector.SelectorController.Setting
 import com.google.android.accessibility.talkback.translation.TranslationSettings
 import com.google.android.accessibility.utils.SharedPreferencesUtils
+import com.google.android.accessibility.utils.SpannableUtils.IdentifierSpan
 import com.google.android.accessibility.utils.input.TextEventFilter.TypingInput
 import com.google.android.accessibility.utils.output.FailoverTextToSpeech
 import com.google.android.accessibility.talkback.keyboardecho.KeyboardEchoSettings
@@ -50,10 +56,34 @@ class ReadingControlValuesTest {
   }
 
   @Test
-  fun withValue_followsTheNameWithACommaOrLeavesTheNameAlone() {
-    assertEquals("Speech rate, 60 percent", ReadingControlValues.withValue("Speech rate", "60 percent"))
-    assertEquals("Words", ReadingControlValues.withValue("Words", null))
-    assertEquals("Words", ReadingControlValues.withValue("Words", ""))
+  fun withValue_usesElementSeparatorSpanOrLeavesTheNameAlone() {
+    val joined = ReadingControlValues.withValue("Speech rate", "60 percent")
+    assertEquals("Speech rate, 60 percent", joined.toString())
+    val spanned = joined as Spanned
+    val spans = spanned.getSpans(0, spanned.length, IdentifierSpan::class.java)
+    assertEquals(1, spans.size)
+    assertEquals(", ", spanned.subSequence(spanned.getSpanStart(spans[0]), spanned.getSpanEnd(spans[0])).toString())
+
+    assertEquals("Words", ReadingControlValues.withValue("Words", null).toString())
+    assertEquals("Words", ReadingControlValues.withValue("Words", "").toString())
+  }
+
+  @Test
+  fun scriptControlAnnouncement_usesElementSeparatorSpan() {
+    val control = ScriptReadingControl("custom", "My tools", choice = { "Copy" }) {}
+    val announced = control.announcement() as Spanned
+    assertEquals("My tools, Copy", announced.toString())
+    assertEquals(1, announced.getSpans(0, announced.length, IdentifierSpan::class.java).size)
+  }
+
+  @Test
+  fun disabledState_speaksDimmed() {
+    val node =
+      AccessibilityNodeInfoCompat.wrap(AccessibilityNodeInfo.obtain()).apply {
+        isEnabled = false
+        isHeading = false
+      }
+    assertEquals("dimmed", AccessibilityNodeFeedbackUtils.getDisabledStateText(node, context).toString())
   }
 
   @Test
