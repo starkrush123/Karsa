@@ -54,6 +54,27 @@ class IndividualFeedbackSettingsTest {
   }
 
   @Test
+  fun turningOffKeyboardOpenOrCloseAlsoMutesBrailleKeyboardOpenOrClose() {
+    val opened = IndividualFeedbackSettings.SOUNDS.first { it.key == "keyboard_opened" }
+    val closed = IndividualFeedbackSettings.SOUNDS.first { it.key == "keyboard_closed" }
+    IndividualFeedbackSettings.setSoundOn(prefs, opened, false)
+    assertEquals(
+      setOf("keyboard_opened", "braille_keyboard_opened"),
+      IndividualFeedbackSettings.mutedSoundResources(prefs),
+    )
+    IndividualFeedbackSettings.setSoundOn(prefs, closed, false)
+    assertEquals(
+      setOf(
+        "keyboard_opened",
+        "braille_keyboard_opened",
+        "keyboard_closed",
+        "braille_keyboard_closed",
+      ),
+      IndividualFeedbackSettings.mutedSoundResources(prefs),
+    )
+  }
+
+  @Test
   fun turningOffTheScreenHiddenSoundLeavesTheScreenShownSound() {
     val hidden = IndividualFeedbackSettings.SOUNDS.first { it.key == "screen_hidden" }
     IndividualFeedbackSettings.setSoundOn(prefs, hidden, false)

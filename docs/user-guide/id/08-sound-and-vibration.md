@@ -161,7 +161,7 @@ Anda dapat mengganti suara mana pun dari tema yang sedang digunakan dengan file 
 
 Ringkasan setiap suara menampilkan **Suara Karsa**, **Suara tema**, atau **Tanpa suara**. Tindakan yang sama tersedia di menu tindakan setiap suara, yaitu **Dengarkan**, **Setel ke tanpa suara**, **Gunakan suara Karsa**, dan **Pilih file suara**. **Gunakan suara Karsa untuk semua** menghapus semua suara tema dan memakai suara bawaan.
 
-Daftar suara ini juga memuat suara yang tidak ada di **Suara dan getaran satu per satu**: **Perubahan volume**, yang diputar pada setiap langkah perubahan volume saat **Umpan balik perubahan volume** disetel ke nada (lihat [](#buttons)), dan suara pengetikan keyboard braille, yang diputar saat **Suara pengetikan** aktif di setelan keyboard braille (lihat [](#braille)).
+Daftar suara ini juga memuat suara yang tidak ada di **Suara dan getaran satu per satu**: **Perubahan volume**, yang diputar pada setiap langkah perubahan volume saat **Umpan balik perubahan volume** disetel ke nada (lihat [](#buttons)), **Keyboard braille: dibuka** dan **Keyboard braille: ditutup**, yang diputar saat keyboard braille atau mode peluncur braille dibuka dan ditutup serta mengikuti **Keyboard dibuka** dan **Keyboard ditutup** jika belum diatur, dan suara pengetikan keyboard braille, yang diputar saat **Suara pengetikan** aktif di setelan keyboard braille (lihat [](#braille)).
 
 #### Memilih suara dari folder {#sound-themes-folder}
 

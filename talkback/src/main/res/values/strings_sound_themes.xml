@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- Title of the screen of sound themes: sets of sounds, vibrations and settings that replace Karsa's own. [CHAR LIMIT=50] -->
     <string name="title_pref_sound_themes">Sound themes</string>
     <!-- Summary of the entry that opens the sound themes screen. [CHAR LIMIT=NONE] -->
@@ -126,10 +126,16 @@
     <string name="theme_sounds_category">Sounds</string>
     <!-- Theme sounds: summary of a sound that plays Karsa's own sound. [CHAR LIMIT=60] -->
     <string name="theme_sound_summary_default">Karsa\'s sound</string>
+    <!-- Theme sounds: summary of a sound that follows another sound when unset in the theme. [CHAR LIMIT=60] -->
+    <string name="theme_sound_summary_follows" tools:ignore="MissingTranslation">Follows <xliff:g id="sound" example="Keyboard opened">%1$s</xliff:g></string>
     <!-- Theme sounds: summary of a sound the theme replaces. [CHAR LIMIT=60] -->
     <string name="theme_sound_summary_custom">Theme sound</string>
     <!-- Theme sounds: tone played on each volume step when Volume change feedback plays a tone. [CHAR LIMIT=60] -->
     <string name="theme_sound_volume_change">Volume change</string>
+    <!-- Theme sounds: sound played when the braille keyboard or braille launcher mode opens. [CHAR LIMIT=60] -->
+    <string name="theme_sound_braille_opened" tools:ignore="MissingTranslation">Braille keyboard: opened</string>
+    <!-- Theme sounds: sound played when the braille keyboard or braille launcher mode closes. [CHAR LIMIT=60] -->
+    <string name="theme_sound_braille_closed" tools:ignore="MissingTranslation">Braille keyboard: closed</string>
     <!-- Theme sounds: typing sound of the braille keyboard when a character is typed. [CHAR LIMIT=60] -->
     <string name="theme_sound_braille_character">Braille keyboard: typing a character</string>
     <!-- Theme sounds: typing sound of the braille keyboard when a space is typed. [CHAR LIMIT=60] -->
@@ -164,6 +170,8 @@
     <string name="theme_sound_action_set_none">Set to no sound</string>
     <!-- Theme sounds: choice that goes back to Karsa's own sound. [CHAR LIMIT=50] -->
     <string name="theme_sound_use_default">Use Karsa\'s sound</string>
+    <!-- Theme sounds: choice that removes a custom override and follows another sound again. [CHAR LIMIT=60] -->
+    <string name="theme_sound_use_follows" tools:ignore="MissingTranslation">Use <xliff:g id="sound" example="Keyboard opened">%1$s</xliff:g> sound</string>
     <!-- Theme sounds: message when the chosen file is too large. [CHAR LIMIT=NONE] -->
     <string name="theme_sound_too_large">That file is too large. A sound can be up to 5 MB.</string>
     <!-- Theme sounds: message when the chosen file cannot be played. [CHAR LIMIT=NONE] -->

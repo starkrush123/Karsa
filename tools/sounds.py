@@ -177,7 +177,8 @@ def sounds():
             start = i * 0.035
             parts.append(click(start, 0.02, 0.003, 0.35, cutoff_hz=2200, seed=20 + i))
             parts.append(note(pitch, start, 0.08, 0.02, partials=HOLLOW))
-        s[name] = ([TALKBACK, BRAILLE], parts, 0.2, -7)
+        s[name] = ([TALKBACK], parts, 0.2, -7)
+        s[f"braille_{name}"] = ([BRAILLE], parts, 0.2, -7)
     # Waiting, such as for an image description; repeats every 3 seconds.
     s["loading"] = ([TALKBACK], [note(A5, 0, 0.35, 0.12, partials=((1, 1.0), (2, 0.15))),
                                  note(E5, 0.25, 0.45, 0.16, partials=((1, 1.0), (2, 0.15)))], 0.7, -9)

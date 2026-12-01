@@ -86,6 +86,20 @@ class ThemeFeedbackTest {
   }
 
   @Test
+  fun brailleKeyboardOpenVibrationFollowsRegularKeyboardMuteSwitch() {
+    val themed =
+      ThemeFeedback(emptyMap(), mapOf("braille_keyboard_opened" to intArrayOf(0, 18)))
+    assertEquals(
+      0,
+      themed.vibrationsPlaying(setOf("keyboard_opened_pattern")).getValue("braille_keyboard_opened").size,
+    )
+    assertArrayEquals(
+      intArrayOf(0, 18),
+      themed.vibrationsPlaying(emptySet())["braille_keyboard_opened"],
+    )
+  }
+
+  @Test
   fun soundsSetToNoneAreSilenced() {
     val fb =
       ThemeFeedback(

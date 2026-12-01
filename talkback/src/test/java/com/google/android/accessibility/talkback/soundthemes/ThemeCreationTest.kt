@@ -168,4 +168,51 @@ class ThemeCreationTest {
     draft.directory.deleteRecursively()
     assertFalse(SoundThemes.touchDraft(context, draft.id))
   }
+
+  @Test fun brailleKeyboardOpenAndCloseFollowRegularKeyboardUnlessOverridden() {
+    val draft = SoundThemes.createDraft(context, SoundThemeManifest("BrailleFallback"))
+    val prefs = context.getSharedPreferences("braille-fallback", Context.MODE_PRIVATE)
+    prefs.edit().putString(SoundThemes.PREF_ACTIVE, draft.id).commit()
+    val keyboardOpened = SoundThemes.SOUNDS.single { it.key == "keyboard_opened" }
+    val keyboardClosed = SoundThemes.SOUNDS.single { it.key == "keyboard_closed" }
+    val brailleOpened = SoundThemes.SOUNDS.single { it.key == "braille_keyboard_opened" }
+    val brailleClosed = SoundThemes.SOUNDS.single { it.key == "braille_keyboard_closed" }
+
+    // Unset theme leaves both open/close keys to built-in sounds.
+    assertNull(SoundThemes.feedback(context, prefs).soundPaths["braille_keyboard_opened"])
+    assertFalse(SoundThemes.effectiveIsNone(SoundThemes.active(context, prefs), brailleOpened))
+    assertNull(SoundThemes.effectiveSoundFile(SoundThemes.active(context, prefs), brailleOpened))
+
+    // Custom regular keyboard sound is inherited by braille keyboard.
+    val regularOpenFile = java.io.File(draft.directory, SoundThemes.fileName("keyboard_opened", "wav", 1))
+    regularOpenFile.writeBytes(byteArrayOf(1, 2))
+    val regularCloseFile = java.io.File(draft.directory, SoundThemes.fileName("keyboard_closed", "wav", 1))
+    regularCloseFile.writeBytes(byteArrayOf(3, 4))
+    val inherited = SoundThemes.feedback(context, prefs).soundPaths
+    assertEquals(regularOpenFile.path, inherited["braille_keyboard_opened"])
+    assertEquals(regularCloseFile.path, inherited["braille_keyboard_closed"])
+    assertEquals(regularOpenFile, SoundThemes.effectiveSoundFile(SoundThemes.active(context, prefs), brailleOpened))
+
+    // Setting braille close to none silences only braille close, keeping regular close intact.
+    SoundThemes.setNone(context, prefs, brailleClosed)
+    val brailleSilenced = SoundThemes.feedback(context, prefs).soundPaths
+    assertEquals(SoundThemeManifest.NONE, brailleSilenced["braille_keyboard_closed"])
+    assertEquals(regularCloseFile.path, brailleSilenced["keyboard_closed"])
+    assertTrue(SoundThemes.effectiveIsNone(SoundThemes.active(context, prefs), brailleClosed))
+    assertFalse(SoundThemes.effectiveIsNone(SoundThemes.active(context, prefs), keyboardClosed))
+
+    // Silencing regular keyboard_opened also silences unset braille_keyboard_opened.
+    SoundThemes.setNone(context, prefs, keyboardOpened)
+    assertEquals(SoundThemeManifest.NONE, SoundThemes.feedback(context, prefs).soundPaths["braille_keyboard_opened"])
+    assertTrue(SoundThemes.effectiveIsNone(SoundThemes.active(context, prefs), brailleOpened))
+
+    // Explicit custom braille_keyboard_opened overrides silenced keyboard_opened.
+    val brailleOpenFile = java.io.File(draft.directory, SoundThemes.fileName("braille_keyboard_opened", "wav", 2))
+    brailleOpenFile.writeBytes(byteArrayOf(5, 6))
+    val overridden = SoundThemes.feedback(context, prefs).soundPaths
+    assertEquals(brailleOpenFile.path, overridden["braille_keyboard_opened"])
+    assertEquals(SoundThemeManifest.NONE, overridden["keyboard_opened"])
+    assertFalse(SoundThemes.effectiveIsNone(SoundThemes.active(context, prefs), brailleOpened))
+    assertEquals(brailleOpenFile, SoundThemes.effectiveSoundFile(SoundThemes.active(context, prefs), brailleOpened))
+  }
 }

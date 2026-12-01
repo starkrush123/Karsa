@@ -207,6 +207,8 @@ play is left out when the theme is installed, and Karsa says so.
 | `control_list_item` | Control sound: list item |
 | `control_tree_item` | Control sound: tree item on a web page |
 | `volume_change` | A volume step, with **Volume change feedback** set to **Tone** or **Tone and speech** |
+| `braille_keyboard_opened` | The braille keyboard or braille launcher mode opens (falls back to `keyboard_opened` when unset) |
+| `braille_keyboard_closed` | The braille keyboard or braille launcher mode closes (falls back to `keyboard_closed` when unset) |
 | `braille_keyboard_character` | Braille keyboard: typing a character |
 | `braille_keyboard_space` | Braille keyboard: space |
 | `braille_keyboard_delete` | Braille keyboard: deleting a character or a word |
@@ -223,8 +225,7 @@ A theme can also set any sound to `"none"` in `theme.json` to silence it:
 
 This is useful for themes modeled after other screen readers, such as iOS VoiceOver, which play fewer sounds. In Karsa under **Sounds**, you can also select **No sound** (or use the accessibility action **Set to no sound**) for any sound event.
 
-The braille keyboard sounds play only with **Typing sounds** on in the braille keyboard's
-settings.
+The braille keyboard typing sounds (`braille_keyboard_character`, `braille_keyboard_space`, `braille_keyboard_delete`, and `braille_keyboard_new_line`) play only with **Typing sounds** on in the braille keyboard settings. `braille_keyboard_opened` and `braille_keyboard_closed` inherit the sound, vibration, and individual mute switches of `keyboard_opened` and `keyboard_closed` unless the theme sets them directly.
 
 `volume_change` plays at the volume of the stream that changed, such as media or ring, and not at
 the **Sound feedback volume**. A step while it plays starts it again. Without it, Karsa plays a

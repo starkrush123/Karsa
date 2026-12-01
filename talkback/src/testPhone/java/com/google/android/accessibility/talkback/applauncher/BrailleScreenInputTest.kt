@@ -23,7 +23,9 @@ import com.google.android.accessibility.braille.interfaces.BrailleCharacter
 import com.google.android.accessibility.brailleime.input.DotHoldSwipe
 import com.google.android.accessibility.brailleime.input.Swipe
 import com.google.android.accessibility.brailleime.input.Swipe.Direction
+import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.applauncher.BrailleScreenInput.AppsAction
+import com.google.android.accessibility.talkback.applauncher.BrailleScreenInput.Mode
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -103,5 +105,21 @@ class BrailleScreenInputTest {
       AppsAction.LAUNCH_SPLIT,
       BrailleScreenInput.appsActionForGesture(Swipe(Direction.UP, 3), isNewLine = false),
     )
+  }
+
+  @Test
+  fun launcherModeUsesBrailleKeyboardOpenAndCloseSoundsWhileOtherModesUseChimes() {
+    assertEquals(
+      com.google.android.accessibility.braille.common.R.raw.braille_keyboard_opened,
+      BrailleScreenInput.openSoundFor(Mode.APPS),
+    )
+    assertEquals(
+      com.google.android.accessibility.braille.common.R.raw.braille_keyboard_closed,
+      BrailleScreenInput.closeSoundFor(Mode.APPS),
+    )
+    for (mode in listOf(Mode.COMMANDS, Mode.FIND, Mode.RECORD)) {
+      assertEquals(R.raw.chime_up, BrailleScreenInput.openSoundFor(mode))
+      assertEquals(R.raw.chime_down, BrailleScreenInput.closeSoundFor(mode))
+    }
   }
 }

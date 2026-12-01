@@ -214,7 +214,7 @@ In app search (launcher mode), type the name of an app in uncontracted braille o
 - Use the gesture for **Add new line** on the braille keyboard (two-finger swipe right by default) to open the app, or swipe up with three fingers to open it in split screen. When you entered app search from braille commands, braille commands show again over the app.
 - Swipe down with two fingers to close.
 
-App search closes after 15 seconds without a touch. On the home screen, **Double-tap with 2 fingers, top and bottom** opens launcher mode directly when no keyboard is open, and Karsa announces "Launcher mode, type an app's name in braille". You can also open app search from anywhere with **Type an app's name in braille to open it**, in the **System actions** group of **Commands**.
+App search closes after 15 seconds without a touch. Opening or closing launcher mode plays the **Braille keyboard: opened** and **Braille keyboard: closed** sounds (or **Keyboard opened** and **Keyboard closed** when unset in your sound theme). On the home screen, **Double-tap with 2 fingers, top and bottom** opens launcher mode directly when no keyboard is open, and Karsa announces "Launcher mode, type an app's name in braille". You can also open app search from anywhere with **Type an app's name in braille to open it**, in the **System actions** group of **Commands**.
 
 #### Find text on the screen {#braille-commands-find}
 

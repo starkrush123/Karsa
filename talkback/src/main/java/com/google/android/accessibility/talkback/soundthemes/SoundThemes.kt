@@ -146,9 +146,11 @@ object SoundThemes {
   /** Thrown when a file is not a sound theme, with a message for the person installing it. */
   class NotAThemeException(message: String) : Exception(message)
 
-  /** The braille keyboard's typing sounds, which play only with its typing sounds setting on. */
-  private val BRAILLE_TYPING_SOUNDS =
+  /** The braille keyboard's open, close, and typing sounds. */
+  private val BRAILLE_KEYBOARD_SOUNDS =
     listOf(
+      FeedbackItem("braille_keyboard_opened", R.string.theme_sound_braille_opened),
+      FeedbackItem("braille_keyboard_closed", R.string.theme_sound_braille_closed),
       FeedbackItem("braille_keyboard_character", R.string.theme_sound_braille_character),
       FeedbackItem("braille_keyboard_space", R.string.theme_sound_braille_space),
       FeedbackItem("braille_keyboard_delete", R.string.theme_sound_braille_delete),
@@ -166,7 +168,7 @@ object SoundThemes {
   /** Every sound a theme can replace, in the order the settings show them. */
   @JvmStatic
   val SOUNDS: List<FeedbackItem>
-    get() = IndividualFeedbackSettings.SOUNDS + VOLUME_CHANGE_SOUND + BRAILLE_TYPING_SOUNDS
+    get() = IndividualFeedbackSettings.SOUNDS + VOLUME_CHANGE_SOUND + BRAILLE_KEYBOARD_SOUNDS
 
   val SOUND_KEYS: Set<String>
     get() = SOUNDS.map { it.key }.toSet()
@@ -283,6 +285,32 @@ object SoundThemes {
   fun isNone(theme: SoundTheme, item: FeedbackItem): Boolean =
     theme.manifest.sounds[item.key] == SoundThemeManifest.NONE
 
+  /** The item whose sound [item] inherits when unset in a theme, or null if it has its own. */
+  @JvmStatic
+  fun fallbackItem(item: FeedbackItem): FeedbackItem? {
+    val fallbackKey = SoundVibrations.FALLBACK_SOUNDS[item.key] ?: return null
+    return SOUNDS.firstOrNull { it.key == fallbackKey }
+  }
+
+  /** Whether [item] effectively plays no sound in [theme], including via its fallback. */
+  @JvmStatic
+  fun effectiveIsNone(theme: SoundTheme, item: FeedbackItem): Boolean =
+    when {
+      isNone(theme, item) -> true
+      filesOf(theme, item).isNotEmpty() -> false
+      else -> fallbackItem(item)?.let { effectiveIsNone(theme, it) } ?: false
+    }
+
+  /** The custom sound file [item] plays in [theme], following its fallback when unset. */
+  @JvmStatic
+  fun effectiveSoundFile(theme: SoundTheme, item: FeedbackItem): File? =
+    when {
+      isNone(theme, item) -> null
+      else ->
+        filesOf(theme, item).firstOrNull()
+          ?: fallbackItem(item)?.let { effectiveSoundFile(theme, it) }
+    }
+
   /**
    * The sounds and vibrations of the theme in use. An item with several sounds, like the circle
    * menu, plays its theme sound and vibration for all of them.
@@ -300,6 +328,11 @@ object SoundThemes {
     for ((key, value) in theme.manifest.sounds) {
       if (value == SoundThemeManifest.NONE) {
         items[key]?.resourceNames?.forEach { paths[it] = SoundThemeManifest.NONE }
+      }
+    }
+    for ((key, fallback) in SoundVibrations.FALLBACK_SOUNDS) {
+      if (key !in paths) {
+        paths[fallback]?.let { paths[key] = it }
       }
     }
     val vibrations =

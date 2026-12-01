@@ -380,8 +380,11 @@ object IndividualFeedbackSettings {
     setOn(prefs, PREF_MUTED_VIBRATIONS, item, on)
 
   /** Resource names of the sounds that are turned off, for the feedback controller. */
-  fun mutedSoundResources(prefs: SharedPreferences): Set<String> =
-    mutedResources(prefs, PREF_MUTED_SOUNDS, SOUNDS)
+  fun mutedSoundResources(prefs: SharedPreferences): Set<String> {
+    val muted = mutedResources(prefs, PREF_MUTED_SOUNDS, SOUNDS)
+    val inherited = SoundVibrations.FALLBACK_SOUNDS.filterValues { it in muted }.keys
+    return if (inherited.isEmpty()) muted else muted + inherited
+  }
 
   /** Resource names of the vibration patterns that are turned off, for the feedback controller. */
   fun mutedVibrationResources(prefs: SharedPreferences): Set<String> =

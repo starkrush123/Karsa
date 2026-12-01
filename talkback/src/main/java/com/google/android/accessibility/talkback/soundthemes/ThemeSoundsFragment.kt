@@ -225,6 +225,7 @@ class ThemeSoundsFragment : TalkbackBaseFragment() {
         SoundRow(
           context,
           item,
+          resetLabel = resetLabelFor(context, item),
           preview = { preview(item) },
           setNone = {
             if (!closing && available()) {
@@ -241,7 +242,7 @@ class ThemeSoundsFragment : TalkbackBaseFragment() {
           chooseFile = { if (!closing && available()) launchChooser(item) },
           canPreview = {
             val theme = currentTheme()
-            theme != null && !SoundThemes.isNone(theme, item)
+            theme != null && !SoundThemes.effectiveIsNone(theme, item)
           },
           isNone = { currentTheme()?.let { SoundThemes.isNone(it, item) } ?: false },
           canReset = {
@@ -431,17 +432,30 @@ class ThemeSoundsFragment : TalkbackBaseFragment() {
         custom.keys.any { it in ControlSounds.SOUNDS }
     }
     for (row in rows) {
+      val fallback = SoundThemes.fallbackItem(row.item)
       row.summary =
-        context.getString(
-          when {
-            SoundThemes.isNone(theme, row.item) -> R.string.theme_sound_summary_no_sound
-            row.item.key in custom -> R.string.theme_sound_summary_custom
-            else -> R.string.theme_sound_summary_default
-          }
-        )
+        when {
+          SoundThemes.isNone(theme, row.item) ->
+            context.getString(R.string.theme_sound_summary_no_sound)
+          row.item.key in custom -> context.getString(R.string.theme_sound_summary_custom)
+          fallback != null ->
+            context.getString(R.string.theme_sound_summary_follows, context.getString(fallback.title))
+          else -> context.getString(R.string.theme_sound_summary_default)
+        }
+      // Re-bind actions when a fallback sound changes between playable and silenced.
+      if (fallback != null) row.refreshActions()
     }
     val hasCustomModifications = custom.isNotEmpty() || theme.manifest.sounds.isNotEmpty()
     resetPreference?.isEnabled = hasCustomModifications
+  }
+
+  private fun resetLabelFor(context: Context, item: FeedbackItem): String {
+    val fallback = SoundThemes.fallbackItem(item)
+    return if (fallback != null) {
+      context.getString(R.string.theme_sound_use_follows, context.getString(fallback.title))
+    } else {
+      context.getString(R.string.theme_sound_use_default)
+    }
   }
 
   private fun showChoices(item: FeedbackItem) {
@@ -449,24 +463,25 @@ class ThemeSoundsFragment : TalkbackBaseFragment() {
     if (closing || !available()) return
     val theme = resolveTheme() ?: return
     val isNone = SoundThemes.isNone(theme, item)
+    val canPreview = !SoundThemes.effectiveIsNone(theme, item)
     val hasCustom = SoundThemes.soundFiles(theme)[item.key] != null
-    val choices = ArrayList<Pair<Int, () -> Unit>>()
+    val choices = ArrayList<Pair<String, () -> Unit>>()
     choices +=
-      R.string.theme_sound_choose to
+      getString(R.string.theme_sound_choose) to
         {
           launchChooser(item)
         }
-    choices += R.string.theme_sound_choose_from_folder to { chooseFromFolder(item) }
+    choices += getString(R.string.theme_sound_choose_from_folder) to { chooseFromFolder(item) }
     val folder = SoundFolder.folder(settings())
     if (folder != null) {
-      choices += R.string.theme_sound_change_folder to { pickFolder(item, folder) }
+      choices += getString(R.string.theme_sound_change_folder) to { pickFolder(item, folder) }
     }
-    if (!isNone) {
-      choices += R.string.theme_sound_preview to { preview(item) }
+    if (canPreview) {
+      choices += getString(R.string.theme_sound_preview) to { preview(item) }
     }
     if (!isNone) {
       choices +=
-        R.string.theme_sound_none to
+        getString(R.string.theme_sound_none) to
           {
             if (!closing && available()) {
               SoundThemes.setNone(context, prefs, item)
@@ -476,7 +491,7 @@ class ThemeSoundsFragment : TalkbackBaseFragment() {
     }
     if (hasCustom || isNone) {
       choices +=
-        R.string.theme_sound_use_default to
+        resetLabelFor(context, item) to
           {
             if (!closing && available()) {
               SoundThemes.removeSound(context, prefs, item)
@@ -486,7 +501,7 @@ class ThemeSoundsFragment : TalkbackBaseFragment() {
     }
     AlertDialog.Builder(context)
       .setTitle(getString(R.string.theme_sound_dialog_title, getString(item.title), item.key))
-      .setItems(choices.map { getString(it.first) }.toTypedArray()) { _, which ->
+      .setItems(choices.map { it.first }.toTypedArray()) { _, which ->
         choices[which].second()
       }
       .setNegativeButton(android.R.string.cancel, null)
@@ -724,6 +739,7 @@ class ThemeSoundsFragment : TalkbackBaseFragment() {
   private class SoundRow(
     context: Context,
     val item: FeedbackItem,
+    private val resetLabel: String,
     private val preview: () -> Unit,
     private val setNone: () -> Unit,
     private val resetDefault: () -> Unit,
@@ -737,6 +753,10 @@ class ThemeSoundsFragment : TalkbackBaseFragment() {
       isPersistent = false
       isIconSpaceReserved = false
       setTitle(item.title)
+    }
+
+    fun refreshActions() {
+      notifyChanged()
     }
 
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
@@ -773,7 +793,6 @@ class ThemeSoundsFragment : TalkbackBaseFragment() {
       }
 
       if (canReset()) {
-        val resetLabel = context.getString(R.string.theme_sound_use_default)
         ViewCompat.replaceAccessibilityAction(
           holder.itemView,
           AccessibilityActionCompat(ACTION_RESET, resetLabel),

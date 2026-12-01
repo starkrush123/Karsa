@@ -30,7 +30,8 @@ class SoundPreview {
 
   fun play(context: Context, prefs: SharedPreferences, item: FeedbackItem) {
     stop()
-    if (SoundThemes.isNone(context, prefs, item)) {
+    val theme = SoundThemes.active(context, prefs)
+    if (SoundThemes.effectiveIsNone(theme, item)) {
       return
     }
     val attributes =
@@ -38,7 +39,7 @@ class SoundPreview {
         .setUsage(FailoverTextToSpeech.speechUsage(context))
         .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
         .build()
-    val custom = SoundThemes.soundFile(context, prefs, item)
+    val custom = SoundThemes.effectiveSoundFile(theme, item)
     player =
       if (custom != null) {
         val created = MediaPlayer()
@@ -56,7 +57,13 @@ class SoundPreview {
       } else {
         // By name, because the braille sounds are in a module whose R class talkback cannot see.
         val resId =
-          context.resources.getIdentifier(item.resourceNames.first(), "raw", context.packageName)
+          context.resources
+            .getIdentifier(item.resourceNames.first(), "raw", context.packageName)
+            .takeIf { it != 0 }
+            ?: SoundThemes.fallbackItem(item)?.let {
+              context.resources.getIdentifier(it.resourceNames.first(), "raw", context.packageName)
+            }
+            ?: 0
         if (resId == 0) null else MediaPlayer.create(context, resId, attributes, 0)
       }
     player?.apply {

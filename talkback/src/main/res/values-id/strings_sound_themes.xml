@@ -65,7 +65,10 @@
     <string name="theme_sounds_reset_button">Hapus</string>
     <string name="theme_sounds_category">Suara</string>
     <string name="theme_sound_summary_default">Suara Karsa</string>
+    <string name="theme_sound_summary_follows">Mengikuti <xliff:g id="sound" example="Keyboard dibuka">%1$s</xliff:g></string>
     <string name="theme_sound_summary_custom">Suara tema</string>
+    <string name="theme_sound_braille_opened">Keyboard braille: dibuka</string>
+    <string name="theme_sound_braille_closed">Keyboard braille: ditutup</string>
     <string name="theme_sound_braille_character">Keyboard braille: mengetik karakter</string>
     <string name="theme_sound_braille_space">Keyboard braille: spasi</string>
     <string name="theme_sound_braille_delete">Keyboard braille: hapus</string>
@@ -77,6 +80,7 @@
     <string name="theme_sound_summary_no_sound">Tanpa suara</string>
     <string name="theme_sound_action_set_none">Setel ke tanpa suara</string>
     <string name="theme_sound_use_default">Gunakan suara Karsa</string>
+    <string name="theme_sound_use_follows">Gunakan suara <xliff:g id="sound" example="Keyboard dibuka">%1$s</xliff:g></string>
     <string name="theme_sound_too_large">File terlalu besar. Ukuran suara maksimal 5 MB.</string>
     <string name="theme_sound_not_audio">Karsa tidak dapat memutar file tersebut. Pilih suara WAV, OGG, MP3, atau FLAC.</string>
     <string name="theme_sound_failed">Karsa tidak dapat membaca file tersebut.</string>

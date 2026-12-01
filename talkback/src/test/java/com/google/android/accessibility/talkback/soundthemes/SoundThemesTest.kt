@@ -68,6 +68,17 @@ class SoundThemesTest {
   }
 
   @Test
+  fun brailleKeyboardOpenAndCloseSoundsFallBackToRegularKeyboardSounds() {
+    val opened = SoundThemes.SOUNDS.single { it.key == "braille_keyboard_opened" }
+    val closed = SoundThemes.SOUNDS.single { it.key == "braille_keyboard_closed" }
+    assertEquals("keyboard_opened", SoundThemes.fallbackItem(opened)?.key)
+    assertEquals("keyboard_closed", SoundThemes.fallbackItem(closed)?.key)
+    assertNull(SoundThemes.fallbackItem(SoundThemes.SOUNDS.single { it.key == "keyboard_opened" }))
+    assertTrue(SoundThemes.VIBRATION_NAMES.containsAll(listOf(opened.key, closed.key)))
+    assertTrue(IndividualFeedbackSettings.SOUNDS.none { it.key == opened.key || it.key == closed.key })
+  }
+
+  @Test
   fun theVolumeChangeToneCanBeReplaced() {
     assertTrue(SoundThemes.SOUND_KEYS.contains(SoundThemes.VOLUME_CHANGE))
     // Volume change feedback turns it on and off, so it has no switch or vibration of its own.

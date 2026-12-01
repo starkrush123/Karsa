@@ -87,7 +87,7 @@ class BrailleScreenInput(
   actorState: ActorState,
   private val host: BrailleScreenInputHost,
 ) {
-  private enum class Mode {
+  internal enum class Mode {
     COMMANDS,
     APPS,
     FIND,
@@ -391,7 +391,7 @@ class BrailleScreenInput(
       ContextCompat.RECEIVER_NOT_EXPORTED,
     )
     screenOffRegistered = true
-    pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(R.raw.chime_up))
+    pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(openSoundFor(newMode)))
     enter(newMode)
     return true
   }
@@ -450,8 +450,12 @@ class BrailleScreenInput(
   private fun closeForApp() {
     if (appsFromCommands && isShowing) {
       enter(Mode.COMMANDS, quiet = true)
-    } else {
+    } else if (isShowing) {
+      val closed = mode
       dismiss()
+      if (closed == Mode.APPS) {
+        pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(closeSoundFor(closed)))
+      }
     }
   }
 
@@ -468,7 +472,7 @@ class BrailleScreenInput(
         Mode.RECORD -> null
       }
     if (text != null) speak(text)
-    pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(R.raw.chime_down))
+    pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(closeSoundFor(closed)))
   }
 
   /**
@@ -898,6 +902,20 @@ class BrailleScreenInput(
     /** How long after a command the surface looks for a window the command showed over it. */
     private const val COVERED_CHECK_MS = 700L
     private const val MAX_CELLS = 100
+
+    internal fun openSoundFor(mode: Mode): Int =
+      if (mode == Mode.APPS) {
+        com.google.android.accessibility.braille.common.R.raw.braille_keyboard_opened
+      } else {
+        R.raw.chime_up
+      }
+
+    internal fun closeSoundFor(mode: Mode): Int =
+      if (mode == Mode.APPS) {
+        com.google.android.accessibility.braille.common.R.raw.braille_keyboard_closed
+      } else {
+        R.raw.chime_down
+      }
 
     internal fun isNewLineGesture(context: Context, gesture: Gesture): Boolean =
       BrailleImeGestureAction.getAction(context, gesture).contains(BrailleImeAction.ADD_NEWLINE)

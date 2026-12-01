@@ -161,7 +161,7 @@ You can replace any sound of the theme in use with a sound file. To replace soun
 
 The summary of each sound shows **Karsa's sound**, **Theme sound** or **No sound**. The same actions are in the actions menu of each sound, as **Preview**, **Set to no sound**, **Use Karsa's sound** and **Choose a sound file**. **Use Karsa's sounds for all** removes every sound of the theme and uses the built-in sounds.
 
-The sound list also has sounds that **Individual sounds and vibrations** doesn't: **Volume change**, which plays for each volume step when **Volume change feedback** is set to a tone (see [](#buttons)), and the braille keyboard typing sounds, which play with **Typing sounds** on in the braille keyboard settings (see [](#braille)).
+The sound list also has sounds that **Individual sounds and vibrations** doesn't: **Volume change**, which plays for each volume step when **Volume change feedback** is set to a tone (see [](#buttons)), **Braille keyboard: opened** and **Braille keyboard: closed**, which play when the braille keyboard or braille launcher mode opens and closes and follow **Keyboard opened** and **Keyboard closed** when unset, and the braille keyboard typing sounds, which play with **Typing sounds** on in the braille keyboard settings (see [](#braille)).
 
 #### Choose sounds from a folder {#sound-themes-folder}
 

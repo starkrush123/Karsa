@@ -214,7 +214,7 @@ Di pencarian aplikasi (mode peluncur), ketik nama aplikasi dalam braille tidak s
 - Gunakan gerakan untuk **Tambahkan baris baru** di keyboard braille (defaultnya geser ke kanan dengan dua jari) untuk membuka aplikasi, atau geser ke atas dengan tiga jari untuk membukanya dalam layar terpisah. Jika Anda membuka pencarian aplikasi dari perintah braille, perintah braille tampil lagi di atas aplikasi.
 - Geser ke bawah dengan dua jari untuk menutup.
 
-Pencarian aplikasi menutup setelah 15 detik tanpa sentuhan. Di layar utama saat tidak ada keyboard yang terbuka, **Ketuk dua kali dengan 2 jari, atas dan bawah** membuka mode peluncur secara langsung, dan Karsa mengumumkan "Mode peluncur, ketik nama aplikasi dalam braille". Anda juga dapat membuka pencarian aplikasi dari mana saja dengan **Ketik nama aplikasi dalam braille untuk membukanya**, di grup **Tindakan sistem** pada **Perintah**.
+Pencarian aplikasi menutup setelah 15 detik tanpa sentuhan. Saat membuka atau menutup mode peluncur, Karsa memutar suara **Keyboard braille: dibuka** dan **Keyboard braille: ditutup** (atau mengikuti **Keyboard dibuka** dan **Keyboard ditutup** jika belum diatur di tema suara Anda). Di layar utama saat tidak ada keyboard yang terbuka, **Ketuk dua kali dengan 2 jari, atas dan bawah** membuka mode peluncur secara langsung, dan Karsa mengumumkan "Mode peluncur, ketik nama aplikasi dalam braille". Anda juga dapat membuka pencarian aplikasi dari mana saja dengan **Ketik nama aplikasi dalam braille untuk membukanya**, di grup **Tindakan sistem** pada **Perintah**.
 
 #### Menemukan teks di layar {#braille-commands-find}
 

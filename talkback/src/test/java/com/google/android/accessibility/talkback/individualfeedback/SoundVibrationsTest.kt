@@ -188,6 +188,22 @@ class SoundVibrationsTest {
   }
 
   @Test
+  fun brailleKeyboardOpenAndCloseVibrationsInheritAndOverrideRegularKeyboard() {
+    val regularOpen = intArrayOf(0, 15)
+    val brailleClose = intArrayOf(0, 25)
+    val played =
+      SoundVibrations.playedAs(
+        mapOf("keyboard_opened" to regularOpen, "braille_keyboard_closed" to brailleClose),
+        IndividualFeedbackSettings.SOUNDS.associate { it.key to it.resourceNames },
+      )
+    assertTrue(played["braille_keyboard_opened"] === regularOpen)
+    assertTrue(played["braille_keyboard_closed"] === brailleClose)
+    assertTrue("keyboard_closed" !in played)
+    assertEquals("keyboard_opened_pattern", SoundVibrations.switchOfPlayed("braille_keyboard_opened"))
+    assertEquals("keyboard_closed_pattern", SoundVibrations.switchOfPlayed("braille_keyboard_closed"))
+  }
+
+  @Test
   fun everyControlVibrationHasItsOwnSwitchButLinks() {
     for (control in ControlSounds.SOUNDS.keys) {
       val switch = SoundVibrations.switchOf(control)

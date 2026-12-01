@@ -27,7 +27,16 @@ import com.google.android.accessibility.talkback.controlsounds.ControlSounds
 object SoundVibrations {
   /** The name of the switch that turns off the vibration of a sound, by its resource name. */
   @JvmStatic
-  fun switchOf(soundName: String): String? = PATTERNS[soundName]
+  fun switchOf(soundName: String): String? =
+    PATTERNS[soundName] ?: FALLBACK_SOUNDS[soundName]?.let(PATTERNS::get)
+
+  /** Theme sounds that inherit another sound's audio, vibration, and mute switches when unset. */
+  @JvmField
+  val FALLBACK_SOUNDS: Map<String, String> =
+    mapOf(
+      "braille_keyboard_opened" to "keyboard_opened",
+      "braille_keyboard_closed" to "keyboard_closed",
+    )
 
   /**
    * Sounds that play another sound's vibration, under that vibration's switch: a link control
@@ -86,7 +95,8 @@ object SoundVibrations {
 
   /** The names of every vibration a sound theme can replace, as theme.json names them. */
   @JvmStatic
-  fun themeNames(soundKeys: Collection<String>): Set<String> = soundKeys.toSet() + VIBRATION_ONLY.keys
+  fun themeNames(soundKeys: Collection<String>): Set<String> =
+    soundKeys.toSet() + VIBRATION_ONLY.keys + FALLBACK_SOUNDS.keys
 
   /**
    * Turns a theme's vibrations, by their theme.json names, into the names they play under: the
@@ -102,11 +112,15 @@ object SoundVibrations {
     val played = HashMap<String, IntArray>()
     for ((name, pattern) in themeVibrations) {
       VIBRATION_ONLY[name]?.let { played[it] = pattern }
+      if (name in FALLBACK_SOUNDS) played[name] = pattern
       soundResources[name]?.forEach { sound ->
         played[sound] = pattern
         if (sound !in SHARED_PATTERNS) PATTERNS[sound]?.let { played[it] = pattern }
       }
       ALSO_PLAYED_AS[name]?.forEach { played[it] = pattern }
+    }
+    for ((sound, fallback) in FALLBACK_SOUNDS) {
+      if (sound !in played) played[fallback]?.let { played[sound] = it }
     }
     return played
   }
@@ -181,9 +195,14 @@ object SoundVibrations {
    * because the braille sounds are in a module whose R class talkback cannot see.
    */
   @JvmStatic
-  fun patternIds(context: Context): Map<String, Int> =
-    PATTERNS.mapValues { (_, pattern) ->
-        context.resources.getIdentifier(pattern, "array", context.packageName)
-      }
-      .filterValues { it != 0 }
+  fun patternIds(context: Context): Map<String, Int> {
+    val ids =
+      PATTERNS.mapValues { (_, pattern) ->
+          context.resources.getIdentifier(pattern, "array", context.packageName)
+        }
+        .filterValues { it != 0 }
+    val fallbacks =
+      FALLBACK_SOUNDS.mapNotNull { (sound, fallback) -> ids[fallback]?.let { sound to it } }.toMap()
+    return if (fallbacks.isEmpty()) ids else ids + fallbacks
+  }
 }
