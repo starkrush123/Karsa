@@ -25,6 +25,9 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
 import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
 import androidx.fragment.app.Fragment;
 import android.text.TextUtils;
 import androidx.annotation.Nullable;
@@ -33,6 +36,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceDialogFragmentCompat;
 import androidx.preference.PreferenceGroup;
+import androidx.preference.PreferenceScreen;
 import androidx.preference.TwoStatePreference;
 import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity.TalkBackSubSettings;
 import com.google.android.accessibility.talkback.R;
@@ -62,6 +66,8 @@ public class TalkBackGestureShortcutPreferenceFragment extends TalkbackBaseFragm
   /** Preferences managed by this activity. */
   private SharedPreferences prefs;
 
+  private PreferenceScreen rootScreen;
+  private SettingsSearch.RowsSearchController searchController;
   private boolean shouldUpdatePreferenceOnResume = false;
 
   public TalkBackGestureShortcutPreferenceFragment() {
@@ -164,14 +170,53 @@ public class TalkBackGestureShortcutPreferenceFragment extends TalkbackBaseFragm
     }
     getCustomizationMap().forEach(this::runPreferencesCustomization);
     collapseCategories();
-    // Finds a gesture by its name or the command it runs, and opens its list of commands.
-    SettingsSearch.addSearchItem(
-        getPreferenceScreen(),
-        () ->
-            SettingsSearch.searchRows(
-                this,
-                preference -> preference instanceof GestureListPreference,
-                this::onDisplayPreferenceDialog));
+    rootScreen = getPreferenceScreen();
+    searchController =
+        new SettingsSearch.RowsSearchController(
+            this,
+            rootScreen,
+            R.string.gestures_search_hint,
+            R.plurals.gestures_search_results,
+            preference -> preference instanceof GestureListPreference,
+            this::onDisplayPreferenceDialog);
+    searchController.restoreQuery(savedInstanceState);
+  }
+
+  @Override
+  public View onCreateView(
+      LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+    View list = super.onCreateView(inflater, container, savedInstanceState);
+    if (searchController != null) {
+      return searchController.wrapView(list);
+    }
+    return list;
+  }
+
+  @Override
+  public void onSaveInstanceState(Bundle outState) {
+    super.onSaveInstanceState(outState);
+    if (searchController != null) {
+      searchController.saveQuery(outState);
+    }
+  }
+
+  @Override
+  public void onDestroyView() {
+    if (searchController != null) {
+      searchController.destroyView();
+    }
+    super.onDestroyView();
+  }
+
+  @Override
+  public <T extends Preference> T findPreference(CharSequence key) {
+    if (rootScreen != null) {
+      T found = rootScreen.findPreference(key);
+      if (found != null) {
+        return found;
+      }
+    }
+    return super.findPreference(key);
   }
 
   private HashMap<List<Integer>, Consumer<Preference>> getCustomizationMap() {
@@ -289,6 +334,9 @@ public class TalkBackGestureShortcutPreferenceFragment extends TalkbackBaseFragm
         } else if (TextUtils.equals(key, getString(R.string.pref_swipes_before_lift_key))
             || TextUtils.equals(key, getString(R.string.pref_two_stroke_swipe_time_key))) {
           updateTwoDirectionCategories();
+        }
+        if (searchController != null) {
+          searchController.refreshIfActive();
         }
       };
 

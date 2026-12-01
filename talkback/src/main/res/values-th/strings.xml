@@ -248,7 +248,6 @@
   <string name="cannot_copy_feedback">ไม่มีข้อความให้คัดลอก โปรดเลือกข้อความก่อน</string>
   <string name="cannot_paste_feedback">ไม่มีข้อความให้วาง โปรดคัดลอกข้อความก่อน</string>
   <string name="cannot_cut_feedback">ไม่มีข้อความให้ตัด โปรดเลือกข้อความก่อน</string>
-  <string name="cannot_delete_feedback">ไม่มีข้อความให้ลบ โปรดเลือกข้อความก่อน</string>
   <string name="message_in_reset_keymap_confirm_dialog">คุณแน่ใจไหมว่าต้องการรีเซ็ตแป้นพิมพ์ลัดสำหรับคีย์แมปนี้เป็นค่าเริ่มต้น โปรดทราบว่าการดำเนินการนี้ไม่สามารถเลิกทำได้</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">รีเซ็ต</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s ในโหมดอ่าน</string>
@@ -1118,9 +1117,6 @@
   <string name="wear_training_typing_text5">ลองใช้ด้านล่าง</string>
   <string name="wear_training_typing_practice_button_content_description">การพิมพ์ด้วยแป้นพิมพ์</string>
   <string name="wear_training_end_tutorial_title">คุณพร้อมที่จะเริ่มใช้ Karsa แล้ว</string>
-  <string name="wear_new_feature_page_title">ยินดีต้อนรับสู่ Karsa ที่อัปเดตแล้ว</string>
-  <string name="wear_new_feature_page_content">คุณจะเห็นการแก้ไขข้อบกพร่องและการเปลี่ยนแปลงกับลักษณะการย้ายโฟกัส</string>
-  <string name="wear_new_feature_page_button_content_description">เสร็จสิ้น</string>
   <string name="watch_remote_intent_success_confirmation_text">เปิดในโทรศัพท์ของคุณแล้ว</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">ตรวจสอบการเชื่อมต่อ</string>
   <string name="watch_remote_intent_error_confirmation_text">โปรดตรวจสอบว่าโทรศัพท์เชื่อมต่ออยู่หรือไม่</string>

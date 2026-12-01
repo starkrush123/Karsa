@@ -24,6 +24,9 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.InputType;
 import android.text.TextUtils;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.EditText;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference.OnPreferenceChangeListener;
@@ -80,6 +83,8 @@ public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFrag
   private String keymap;
   private SharedPreferences prefs;
   private PreferenceScreen resetKeymapPreference;
+  private PreferenceScreen rootScreen;
+  private SettingsSearch.RowsSearchController searchController;
 
   private final ItemFileLauncher files =
       new ItemFileLauncher(
@@ -116,6 +121,8 @@ public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFrag
           keyComboManager.refreshKeyComboModel();
           keymap = getKeymap();
           updateFragment();
+        } else if (searchController != null) {
+          searchController.refreshIfActive();
         }
       };
 
@@ -182,6 +189,9 @@ public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFrag
             && newValue instanceof KeyCombo customizedKeyCombo) {
           keyboardPreference.setKeyCombo(customizedKeyCombo);
           keyboardPreference.notifyChanged();
+          if (searchController != null) {
+            searchController.refreshIfActive();
+          }
         } else if (preference.getKey() != null
             && preference.getKey().equals(getString(R.string.pref_select_keymap_key))
             && newValue instanceof String chosenKeymap) {
@@ -282,6 +292,9 @@ public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFrag
     prefs.registerOnSharedPreferenceChangeListener(sharedPreferenceChangeListener);
 
     updatePreference();
+    if (searchController != null) {
+      searchController.restoreQuery(savedInstanceState);
+    }
     // Shizuku's app shortcuts can change the App shortcuts category.
     AppShortcutActions.refresh(
         requireContext(),
@@ -290,6 +303,43 @@ public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFrag
             updateFragment();
           }
         });
+  }
+
+  @Override
+  public View onCreateView(
+      LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+    View list = super.onCreateView(inflater, container, savedInstanceState);
+    if (searchController != null) {
+      return searchController.wrapView(list);
+    }
+    return list;
+  }
+
+  @Override
+  public void onSaveInstanceState(Bundle outState) {
+    super.onSaveInstanceState(outState);
+    if (searchController != null) {
+      searchController.saveQuery(outState);
+    }
+  }
+
+  @Override
+  public void onDestroyView() {
+    if (searchController != null) {
+      searchController.destroyView();
+    }
+    super.onDestroyView();
+  }
+
+  @Override
+  public <T extends Preference> T findPreference(CharSequence key) {
+    if (rootScreen != null) {
+      T found = rootScreen.findPreference(key);
+      if (found != null) {
+        return found;
+      }
+    }
+    return super.findPreference(key);
   }
 
   /** Updates Fragment when KeyComboModel changes or resets keymap. */
@@ -332,22 +382,28 @@ public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFrag
     addFastSearch();
     addCommandCategories();
     updateDialogAndResetKeymapPreference();
-    // Finds a command or arrow key by its name or keys, and opens its keyboard shortcut.
-    SettingsSearch.addSearchItem(
-        getPreferenceScreen(),
-        () ->
-            SettingsSearch.searchRows(
-                this,
-                preference ->
-                    preference instanceof KeyboardShortcutDialogPreference
-                        || preference instanceof GestureListPreference,
-                preference -> {
-                  if (preference instanceof KeyboardShortcutDialogPreference shortcut) {
-                    shortcut.showSetUpKeyComboDialog();
-                  } else {
-                    onDisplayPreferenceDialog(preference);
-                  }
-                }));
+    rootScreen = getPreferenceScreen();
+    if (searchController == null) {
+      searchController =
+          new SettingsSearch.RowsSearchController(
+              this,
+              rootScreen,
+              R.string.keyboard_shortcuts_search_hint,
+              R.plurals.keyboard_shortcuts_search_results,
+              preference ->
+                  preference instanceof KeyboardShortcutDialogPreference
+                      || preference instanceof GestureListPreference,
+              preference -> {
+                if (preference instanceof KeyboardShortcutDialogPreference shortcut) {
+                  shortcut.showSetUpKeyComboDialog();
+                } else {
+                  onDisplayPreferenceDialog(preference);
+                }
+              });
+    } else {
+      searchController.setRootScreen(rootScreen);
+      searchController.refreshIfActive();
+    }
   }
 
   /**
@@ -789,7 +845,10 @@ public class TalkBackKeyboardShortcutPreferenceFragment extends TalkbackBaseFrag
   }
 
   private void setUpDialogPreference(Consumer<KeyboardShortcutDialogPreference> consumer) {
-    forEachDialogPreference(getPreferenceScreen(), consumer);
+    PreferenceScreen screen = rootScreen != null ? rootScreen : getPreferenceScreen();
+    if (screen != null) {
+      forEachDialogPreference(screen, consumer);
+    }
   }
 
   private static void forEachDialogPreference(

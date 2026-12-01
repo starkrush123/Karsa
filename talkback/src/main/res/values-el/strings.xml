@@ -248,7 +248,6 @@
   <string name="cannot_copy_feedback">Δεν υπάρχει κείμενο για αντιγραφή. Αρχικά, επιλέξτε ορισμένα κείμενα.</string>
   <string name="cannot_paste_feedback">Δεν υπάρχει κείμενο για αντιγραφή. Αρχικά, αντιγράψτε ορισμένα κείμενα.</string>
   <string name="cannot_cut_feedback">Δεν υπάρχει κείμενο για αποκοπή. Επιλέξτε πρώτα κάποιο κείμενο.</string>
-  <string name="cannot_delete_feedback">Δεν υπάρχει κείμενο για διαγραφή. Επιλέξτε πρώτα κάποιο κείμενο.</string>
   <string name="message_in_reset_keymap_confirm_dialog">Είστε βέβαιοι ότι θέλετε να επαναφέρετε τα πλήκτρα των συντομεύσεών σας γι\' αυτήν τη διάταξη πληκτρολογίου στις προεπιλεγμένες τιμές τους; Λάβετε υπόψη ότι δεν είναι δυνατή η αναίρεση αυτής της ενέργειας.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Επαναφορά</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s σε λειτουργία περιήγησης</string>
@@ -1117,9 +1116,6 @@
   <string name="wear_training_typing_text5">Δοκιμάστε το παρακάτω.</string>
   <string name="wear_training_typing_practice_button_content_description">Πληκτρολόγηση με πληκτρολόγιο</string>
   <string name="wear_training_end_tutorial_title">Είστε έτοιμοι να ξεκινήσετε τη χρήση του Karsa</string>
-  <string name="wear_new_feature_page_title">Καλώς ορίσατε στο ενημερωμένο Karsa</string>
-  <string name="wear_new_feature_page_content">Θα παρατηρήσετε ορισμένες διορθώσεις σφαλμάτων και αλλαγές στον τρόπο με τον οποίο μετακινείται η εστίαση</string>
-  <string name="wear_new_feature_page_button_content_description">Τέλος</string>
   <string name="watch_remote_intent_success_confirmation_text">Άνοιξε στο τηλέφωνό σας</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">Έλεγχος σύνδεσης</string>
   <string name="watch_remote_intent_error_confirmation_text">Ελέγξτε εάν το τηλέφωνο είναι συνδεδεμένο.</string>

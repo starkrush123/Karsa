@@ -248,7 +248,6 @@
   <string name="cannot_copy_feedback">نوشتاری برای کپی کردن وجود ندارد، ابتدا نوشتاری را انتخاب کنید.</string>
   <string name="cannot_paste_feedback">نوشتاری برای جای‌گذاری وجود ندارد، ابتدا نوشتاری را کپی کنید.</string>
   <string name="cannot_cut_feedback">نوشتاری برای بریدن وجود ندارد، ابتدا نوشتاری را انتخاب کنید.</string>
-  <string name="cannot_delete_feedback">نوشتاری برای حذف کردن وجود ندارد، ابتدا نوشتاری را انتخاب کنید.</string>
   <string name="message_in_reset_keymap_confirm_dialog">مطمئنید می‌خواهید کلیدهای میان‌بر این نقشه‌کلید را به مقادیر پیش‌فرضشان بازنشانی کنید؟ لطفاً توجه داشته باشید، این اقدام واگردشدنی نیست.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">بازنشانی</string>
   <string name="template_keycombo_menu_browse_mode_command">‫%1$s در «حالت مرور»</string>
@@ -1118,9 +1117,6 @@
   <string name="wear_training_typing_text5">در زیر آن را امتحان کنید</string>
   <string name="wear_training_typing_practice_button_content_description">تایپ کردن با صفحه کلید</string>
   <string name="wear_training_end_tutorial_title">‏حالا می‌توانید از Karsa استفاده کنید</string>
-  <string name="wear_new_feature_page_title">‏به نسخه به‌روزشده Karsa خوش آمدید</string>
-  <string name="wear_new_feature_page_content">چند رفع اشکال و تغییراتی در نحوه حرکت کردن تمرکز خواهید دید</string>
-  <string name="wear_new_feature_page_button_content_description">پایان</string>
   <string name="watch_remote_intent_success_confirmation_text">در تلفنتان باز شد</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">بررسی اتصال</string>
   <string name="watch_remote_intent_error_confirmation_text">لطفاً بررسی کنید تلفن متصل باشد.</string>

@@ -15,15 +15,12 @@
  */
 package com.google.android.accessibility.talkback.preference.base;
 
-import static com.google.android.accessibility.talkback.trainingcommon.TrainingUtils.GUP_SUPPORT_PORTAL_URL;
-
 import android.content.Context;
-import android.content.Intent;
 import android.content.SharedPreferences;
-import android.content.pm.PackageManager;
-import android.net.Uri;
 import android.os.Bundle;
-import android.provider.Settings;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
@@ -31,31 +28,18 @@ import androidx.preference.Preference.OnPreferenceChangeListener;
 import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceScreen;
 import androidx.preference.TwoStatePreference;
-import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils;
-import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity.HatsRequesterViewModel;
 import com.google.android.accessibility.talkback.HatsSurveyRequester;
-import com.google.android.accessibility.talkback.HelpAndFeedbackUtils;
-import com.google.android.accessibility.talkback.NotificationActivity;
 import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.distribution.Distribution;
-import com.google.android.accessibility.talkback.backup.SettingsBackup;
 import com.google.android.accessibility.talkback.TalkBackExitController;
 import com.google.android.accessibility.talkback.TalkBackService;
 import com.google.android.accessibility.talkback.actor.ImageCaptioner;
-import com.google.android.accessibility.talkback.preference.base.PreferenceActionHelper.WebPage;
+import com.google.android.accessibility.talkback.distribution.Distribution;
+import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity.HatsRequesterViewModel;
 import com.google.android.accessibility.talkback.preference.search.SettingsSearch;
-import com.google.android.accessibility.talkback.recognition.LiveRecognition;
-import com.google.android.accessibility.talkback.training.OnboardingInitiator;
-import com.google.android.accessibility.talkback.training.TutorialInitiator;
-import com.google.android.accessibility.talkback.trainingcommon.tv.TvTutorialInitiator;
-import com.google.android.accessibility.talkback.trainingcommon.tv.VendorConfigReader;
-import com.google.android.accessibility.utils.FeatureSupport;
 import com.google.android.accessibility.utils.FormFactorUtils;
-import com.google.android.accessibility.utils.NetworkUtils;
 import com.google.android.accessibility.utils.PreferenceSettingsUtils;
 import com.google.android.accessibility.utils.SettingsUtils;
 import com.google.android.accessibility.utils.SharedPreferencesUtils;
-import com.google.android.accessibility.utils.monitor.InputDeviceMonitor;
 import java.util.Optional;
 
 /** Fragment that holds the preference of Talkback settings. */
@@ -63,6 +47,8 @@ public class TalkBackPreferenceFragment extends TalkbackBaseFragment {
   private Context context;
   private SharedPreferences prefs;
   private SettingsMetricStore settingsMetricStore;
+  private PreferenceScreen rootScreen;
+  private SettingsSearch.GlobalSearchController searchController;
 
   private Optional<HatsSurveyRequester> hatsSurveyRequester;
 
@@ -98,8 +84,6 @@ public class TalkBackPreferenceFragment extends TalkbackBaseFragment {
     hatsSurveyRequester = Optional.ofNullable(viewModel.getHatsSurveyRequester());
     hatsSurveyRequester.ifPresent(
         listener -> listener.setOnSurveyAvailableListener(() -> updateSurveyOption()));
-
-    assignNewFeaturesIntent();
 
     if (!BrailleFragment.isSupported(context)) {
       Preference braille = findPreference("pref_braille_screen");
@@ -137,7 +121,38 @@ public class TalkBackPreferenceFragment extends TalkbackBaseFragment {
         karsaMenu.setFragment(ContextMenuFragment.class.getName());
       }
     }
-    SettingsSearch.addSearchItem(getPreferenceScreen(), () -> SettingsSearch.searchSettings(this));
+    rootScreen = getPreferenceScreen();
+    searchController = new SettingsSearch.GlobalSearchController(this, rootScreen);
+    searchController.restoreQuery(savedInstanceState);
+  }
+
+  @Override
+  public View onCreateView(
+      LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+    View list = super.onCreateView(inflater, container, savedInstanceState);
+    if (searchController != null) {
+      return searchController.wrapView(list);
+    }
+    return list;
+  }
+
+  @Override
+  public void onSaveInstanceState(Bundle outState) {
+    super.onSaveInstanceState(outState);
+    if (searchController != null) {
+      searchController.saveQuery(outState);
+    }
+  }
+
+  @Override
+  public <T extends Preference> T findPreference(CharSequence key) {
+    if (rootScreen != null) {
+      T found = rootScreen.findPreference(key);
+      if (found != null) {
+        return found;
+      }
+    }
+    return super.findPreference(key);
   }
 
   @Override
@@ -152,40 +167,15 @@ public class TalkBackPreferenceFragment extends TalkbackBaseFragment {
 
   @Override
   public void onDestroyView() {
+    if (searchController != null) {
+      searchController.destroyView();
+    }
     super.onDestroyView();
     hatsSurveyRequester.ifPresent(requester -> requester.setOnSurveyAvailableListener(null));
   }
 
   private void hidePreference(int preferenceKeyId) {
     PreferenceSettingsUtils.hidePreference(context, getPreferenceScreen(), preferenceKeyId);
-  }
-
-  private void assignNewFeaturesIntent() {
-    final Preference prefNewFeatures =
-        findPreferenceByResId(R.string.pref_new_feature_in_talkback_entry_point_key);
-
-    if (prefNewFeatures == null) {
-      return;
-    }
-
-    if (FormFactorUtils.isAndroidTv() || FormFactorUtils.isAndroidXr()) {
-      return;
-    }
-
-    Intent newFeatureIntent;
-    if (FormFactorUtils.isAndroidWear()) {
-      newFeatureIntent =
-          NotificationActivity.createStartIntent(
-              context,
-              R.string.wear_new_feature_page_title,
-              R.string.wear_new_feature_page_content,
-              Integer.MIN_VALUE,
-              R.string.wear_new_feature_page_button_content_description,
-              /* url= */ null);
-    } else {
-      newFeatureIntent = OnboardingInitiator.createOnboardingIntentForSettings(context);
-    }
-    prefNewFeatures.setIntent(newFeatureIntent);
   }
 
   private void updateSurveyOption() {

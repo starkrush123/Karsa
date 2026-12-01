@@ -89,7 +89,7 @@ Fitur ini tidak tersedia di jam tangan. Untuk format filenya, lihat [](#api-item
 
 **Pintasan keyboard** di setelan Karsa berisi:
 
-- **Telusuri**: menemukan perintah atau tombol panah berdasarkan nama atau tombolnya, lalu membuka pintasannya.
+- **Cari pintasan keyboard**: menyaring perintah dan tombol panah secara langsung menurut nama, kategori, atau tombolnya, lalu membuka pintasan yang Anda pilih.
 - **Peta tombol**: **Pilih peta tombol**, **Pilih tombol Karsa**, **Reset peta tombol**, **Lihat pintasan keyboard sistem**, **Peta tombol baru**, **Ekspor ke file**, **Impor dari file**, serta untuk peta tombol buatan Anda, **Ganti nama peta tombol** dan **Hapus peta tombol**. **Lihat pintasan keyboard sistem** membuka daftar pintasan keyboard Android dan aplikasi yang sedang digunakan.
 - **Pintasan keyboard di aplikasi**: pintasan yang menjalankan perintah lain di satu aplikasi. Lihat [](#keyboards-app-shortcuts).
 - **Latihan keyboard**: mengaktifkan latihan keyboard. Lihat [](#keyboards-practice).
@@ -486,7 +486,7 @@ Untuk teks di kolom sandi, Android hanya memberikan butir kepada pembaca layar, 
 **Mengetik** > **Keyboard fisik** > **Ucapkan karakter sandi**, nonaktif secara default: di kolom sandi yang sedang diedit dengan Keyboard Karsa, Karsa mengucapkan:
 
 - Setiap karakter yang diketik, seperti "huruf kapital P", "di", atau "1". Karakter dinamai seperti di kolom teks lain, dan huruf kapital mengikuti **Panjang respons** > **Huruf kapital**.
-- Setiap karakter yang dihapus dengan Backspace atau Delete, seperti "a dihapus".
+- Setiap karakter yang dihapus dengan Backspace atau Delete, diucapkan dengan nada suara lebih rendah saat **Gunakan perubahan tinggi nada** aktif, atau seperti "a dihapus" saat dimatikan.
 - Karakter yang dilewati kursor dengan Panah Kiri atau Panah Kanan, trackpad, atau mode pengeditan.
 - Untuk tombol yang ditahan agar mengetik karakter Alt-nya, karakter tersebut dan karakter yang digantikannya, seperti "di menggantikan a".
 

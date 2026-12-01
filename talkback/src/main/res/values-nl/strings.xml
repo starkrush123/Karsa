@@ -248,7 +248,6 @@
   <string name="cannot_copy_feedback">Geen tekst om te kopiëren. Selecteer eerst tekst.</string>
   <string name="cannot_paste_feedback">Geen tekst om te plakken. Kopieer eerst tekst.</string>
   <string name="cannot_cut_feedback">Geen tekst om te knippen. Selecteer eerst tekst.</string>
-  <string name="cannot_delete_feedback">Geen tekst om te kopiëren. Selecteer eerst tekst.</string>
   <string name="message_in_reset_keymap_confirm_dialog">Weet je zeker dat je de standaardinstellingen voor de sneltoetsen van deze toetsenbordindeling wilt resetten? Deze actie kan niet ongedaan worden gemaakt.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Resetten</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s in de browsemodus</string>
@@ -1117,9 +1116,6 @@
   <string name="wear_training_typing_text5">Probeer het hieronder.</string>
   <string name="wear_training_typing_practice_button_content_description">Typen met toetsenbord</string>
   <string name="wear_training_end_tutorial_title">Je bent klaar om Karsa te gebruiken</string>
-  <string name="wear_new_feature_page_title">Welkom bij het geüpdatete Karsa</string>
-  <string name="wear_new_feature_page_content">Er zijn enkele bugfixes en wijzigingen in hoe de focus wordt verplaatst</string>
-  <string name="wear_new_feature_page_button_content_description">Afronden</string>
   <string name="watch_remote_intent_success_confirmation_text">Geopend op je telefoon</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">Verbinding checken</string>
   <string name="watch_remote_intent_error_confirmation_text">Check of de telefoon is verbonden.</string>

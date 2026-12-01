@@ -41,6 +41,7 @@ import com.google.android.accessibility.talkback.Pipeline.FeedbackReturner;
 import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.actor.DirectionNavigationActor.StateReader;
 import com.google.android.accessibility.talkback.compositor.CompositorUtils;
+import com.google.android.accessibility.talkback.compositor.DeleteFeedback;
 import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
 import com.google.android.accessibility.utils.ClipboardHistory;
@@ -698,9 +699,7 @@ public class TextEditActor {
     @Nullable CharSequence nodeText = AccessibilityNodeInfoUtils.getNodeText(node);
     @Nullable CharSequence selectedText = AccessibilityNodeInfoUtils.getSelectedNodeText(node);
     if (TextUtils.isEmpty(nodeText) || TextUtils.isEmpty(selectedText)) {
-      pipeline.returnFeedback(
-          eventId,
-          Feedback.speech(service.getString(R.string.cannot_delete_feedback), SPEAK_OPTIONS));
+      pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete));
       return false;
     }
 
@@ -730,10 +729,10 @@ public class TextEditActor {
     }
 
     CharSequence deletedText = CompositorUtils.refineInputText(service, selectedText);
-    CharSequence textToSpeak =
-        SpannableUtils.getSpannedFormattedString(
-            service.getString(R.string.template_text_removed), deletedText);
-    pipeline.returnFeedback(eventId, Feedback.speech(textToSpeak, SPEAK_OPTIONS));
+    pipeline.returnFeedback(
+        eventId,
+        DeleteFeedback.speechFeedback(
+            service, deletedText, FLAG_NO_HISTORY | FLAG_FORCE_FEEDBACK_ALL));
     return moved;
   }
 
@@ -851,11 +850,10 @@ public class TextEditActor {
     }
     pipeline.returnFeedback(
         eventId,
-        Feedback.speech(
-            SpannableUtils.getSpannedFormattedString(
-                service.getString(R.string.template_text_removed),
-                CompositorUtils.refineInputText(service, range)),
-            SPEAK_OPTIONS));
+        DeleteFeedback.speechFeedback(
+            service,
+            CompositorUtils.refineInputText(service, range),
+            FLAG_NO_HISTORY | FLAG_FORCE_FEEDBACK_ALL));
     return true;
   }
 

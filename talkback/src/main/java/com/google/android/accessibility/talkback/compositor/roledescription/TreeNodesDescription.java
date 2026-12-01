@@ -111,11 +111,17 @@ public class TreeNodesDescription {
       return "";
     }
     int descriptionOrder = globalVariables.getDescriptionOrder();
-    CharSequence treeDescription = treeDescriptionWithLabel(node, event, shouldIterateChildren);
     CharSequence disabledState = AccessibilityNodeFeedbackUtils.getDisabledStateText(node, context);
     CharSequence readOnlyState = AccessibilityNodeFeedbackUtils.getReadOnlyStateText(node, context);
-    CharSequence disabledStateOrReadOnlyState =
-        !TextUtils.isEmpty(disabledState) ? disabledState : readOnlyState;
+    boolean[] disabledConsumed = new boolean[] {false};
+    CharSequence treeDescription =
+        treeDescriptionWithLabel(
+            node, event, shouldIterateChildren, disabledState, disabledConsumed);
+    // Append disabled only as a fallback if the node description could not place it before role.
+    CharSequence trailingState =
+        !TextUtils.isEmpty(disabledState)
+            ? (disabledConsumed[0] ? "" : disabledState)
+            : readOnlyState;
     CharSequence selectedState =
         AccessibilityNodeFeedbackUtils.getSelectedStateText(node, context, globalVariables);
 
@@ -124,26 +130,33 @@ public class TreeNodesDescription {
         "aggregateNodeTreeDescription: %s",
         String.format(" (%s)", node.hashCode())
             + String.format(", treeDescriptionWithLabel={%s}", treeDescription)
-            + String.format(", disabledStateOrReadOnlyState=%s", disabledStateOrReadOnlyState)
+            + String.format(", trailingState=%s", trailingState)
             + String.format(", selectedState=%s", selectedState)
             + String.format(", descriptionOrder=%s", descriptionOrder));
 
-    // Disabled and read only state announcement should always be a postfix.
     return isStateBeforeName(descriptionOrder)
-        ? CompositorUtils.joinCharSequences(
-            selectedState, treeDescription, disabledStateOrReadOnlyState)
-        : CompositorUtils.joinCharSequences(
-            treeDescription, selectedState, disabledStateOrReadOnlyState);
+        ? CompositorUtils.joinCharSequences(selectedState, treeDescription, trailingState)
+        : CompositorUtils.joinCharSequences(treeDescription, selectedState, trailingState);
   }
 
   /**
    * Returns the node tree description appended label information if it has the label information.
    */
   private CharSequence treeDescriptionWithLabel(
-      AccessibilityNodeInfoCompat node, AccessibilityEvent event, boolean shouldIterateChildren) {
+      AccessibilityNodeInfoCompat node,
+      AccessibilityEvent event,
+      boolean shouldIterateChildren,
+      CharSequence disabledState,
+      boolean[] disabledConsumed) {
     boolean shouldAppendChildNode = shouldAppendChildNode(context, event, shouldIterateChildren);
     CharSequence appendedTreeDescription =
-        getAppendedTreeDescription(node, event, shouldIterateChildren, shouldAppendChildNode);
+        getAppendedTreeDescription(
+            node,
+            event,
+            shouldIterateChildren,
+            shouldAppendChildNode,
+            disabledState,
+            disabledConsumed);
     CharSequence labelDescription =
         AccessibilityNodeFeedbackUtils.getDescriptionFromLabelNode(
             node, context, imageContents, globalVariables);
@@ -197,15 +210,38 @@ public class TreeNodesDescription {
       AccessibilityEvent event,
       boolean shouldIterateChildren,
       boolean shouldAppendChildNode) {
+    return getAppendedTreeDescription(
+        node, event, shouldIterateChildren, shouldAppendChildNode, "", null);
+  }
+
+  private CharSequence getAppendedTreeDescription(
+      AccessibilityNodeInfoCompat node,
+      AccessibilityEvent event,
+      boolean shouldIterateChildren,
+      boolean shouldAppendChildNode,
+      CharSequence disabledState,
+      boolean[] disabledConsumed) {
     int descriptionOrder = globalVariables.getDescriptionOrder();
     CharSequence treeDescription =
         isStateBeforeName(descriptionOrder)
             ? CompositorUtils.conditionalPrepend(
                 nodeStatusDescription(node),
-                treeNodesDescription(node, event, shouldIterateChildren, shouldAppendChildNode),
+                treeNodesDescription(
+                    node,
+                    event,
+                    shouldIterateChildren,
+                    shouldAppendChildNode,
+                    disabledState,
+                    disabledConsumed),
                 CompositorUtils.getSeparator())
             : CompositorUtils.conditionalAppend(
-                treeNodesDescription(node, event, shouldIterateChildren, shouldAppendChildNode),
+                treeNodesDescription(
+                    node,
+                    event,
+                    shouldIterateChildren,
+                    shouldAppendChildNode,
+                    disabledState,
+                    disabledConsumed),
                 nodeStatusDescription(node),
                 CompositorUtils.getSeparator());
 
@@ -285,15 +321,27 @@ public class TreeNodesDescription {
       AccessibilityNodeInfoCompat node,
       AccessibilityEvent event,
       boolean shouldIterateChildren,
-      boolean shouldAppendChildNode) {
+      boolean shouldAppendChildNode,
+      CharSequence disabledState,
+      boolean[] disabledConsumed) {
     List<AccessibilityNodeInfoCompat> groupItems = Scripts.groupItems(node);
     if (groupItems != null) {
       return groupDescription(node, event, groupItems);
     }
     int role = Role.getRole(node);
     List<CharSequence> joinList = new ArrayList<>();
-    // Join the role description text.
-    joinList.add(roleDescriptionExtractor.nodeRoleDescriptionText(node, event));
+    // Defer disabledState when children may supply the name or a nameless control.
+    boolean namedByChildren = isNamedByChildren(node);
+    CharSequence directDisabled = namedByChildren ? "" : disabledState;
+    CharSequence roleText =
+        roleDescriptionExtractor.nodeRoleDescriptionText(
+            node, event, globalVariables.getDescriptionOrder(), directDisabled);
+    if (!TextUtils.isEmpty(directDisabled)
+        && !TextUtils.isEmpty(roleText)
+        && disabledConsumed != null) {
+      disabledConsumed[0] = true;
+    }
+    joinList.add(roleText);
     // A Telegram message reads the message it replies to at its end.
     TelegramReplyQuote.Quote quote = TelegramReplyQuote.quoteOf(node);
     if (quote != null) {
@@ -438,25 +486,52 @@ public class TreeNodesDescription {
         && role != Role.ROLE_GRID
         && role != Role.ROLE_LIST
         && role != Role.ROLE_PAGER
-        && isNamedByChildren(node)) {
+        && namedByChildren) {
       RoleDescription roleDescription = roleDescriptionExtractor.getRoleDescription(node);
       CharSequence childrenText =
           CompositorUtils.joinCharSequences(
               joinList.subList(1, joinList.size()), CompositorUtils.getSeparator(), PRUNE_EMPTY);
+      if (!TextUtils.isEmpty(disabledState) && disabledConsumed != null) {
+        disabledConsumed[0] = true;
+      }
       CharSequence description =
           RoleDescriptionExtractor.joinInOrder(
               globalVariables.getDescriptionOrder(),
               childrenText,
               roleDescription.nodeRole(node, context, globalVariables),
-              roleDescription.nodeState(event, node, context, globalVariables));
+              roleDescription.nodeState(event, node, context, globalVariables),
+              disabledState);
       return description;
+    }
+
+    if (namelessControl == null
+        && namedByChildren
+        && !TextUtils.isEmpty(disabledState)
+        && disabledConsumed != null
+        && !disabledConsumed[0]) {
+      // Nameless node with no child text (e.g. an empty disabled button): place dimmed before role.
+      CharSequence roleWithDisabled =
+          roleDescriptionExtractor.nodeRoleDescriptionText(
+              node, event, globalVariables.getDescriptionOrder(), disabledState);
+      if (!TextUtils.isEmpty(roleWithDisabled)) {
+        joinList.set(0, roleWithDisabled);
+        disabledConsumed[0] = true;
+      }
     }
 
     CharSequence description =
         CompositorUtils.joinCharSequences(joinList, CompositorUtils.getSeparator(), PRUNE_EMPTY);
-    return namelessControl == null
-        ? description
-        : describeWithNamelessControl(description, namelessControl, event);
+    if (namelessControl == null) {
+      return description;
+    }
+    CharSequence controlDisabled =
+        !TextUtils.isEmpty(disabledState)
+            ? disabledState
+            : AccessibilityNodeFeedbackUtils.getDisabledStateText(namelessControl, context);
+    if (!TextUtils.isEmpty(disabledState) && disabledConsumed != null) {
+      disabledConsumed[0] = true;
+    }
+    return describeWithNamelessControl(description, namelessControl, event, controlDisabled);
   }
 
   /**
@@ -519,7 +594,10 @@ public class TreeNodesDescription {
    * {@code text}, the rest of its parent's description, in the description order.
    */
   private CharSequence describeWithNamelessControl(
-      CharSequence text, AccessibilityNodeInfoCompat control, AccessibilityEvent event) {
+      CharSequence text,
+      AccessibilityNodeInfoCompat control,
+      AccessibilityEvent event,
+      CharSequence disabledState) {
     RoleDescription roleDescription = roleDescriptionExtractor.getRoleDescription(control);
     CharSequence role = roleDescription.nodeRole(control, context, globalVariables);
     CharSequence state =
@@ -527,7 +605,7 @@ public class TreeNodesDescription {
             roleDescription.nodeState(event, control, context, globalVariables),
             nodeStatusDescription(control));
     return RoleDescriptionExtractor.joinInOrder(
-        globalVariables.getDescriptionOrder(), text, role, state);
+        globalVariables.getDescriptionOrder(), text, role, state, disabledState);
   }
 
   /**

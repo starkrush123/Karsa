@@ -248,7 +248,6 @@
   <string name="cannot_copy_feedback">Нечего копировать. Сначала выделите текст.</string>
   <string name="cannot_paste_feedback">Нечего вставлять. Сначала скопируйте текст.</string>
   <string name="cannot_cut_feedback">Нечего вырезать. Сначала выделите текст.</string>
-  <string name="cannot_delete_feedback">Нечего удалять. Сначала выделите текст.</string>
   <string name="message_in_reset_keymap_confirm_dialog">Вернуть исходные быстрые клавиши для данной раскладки? Это действие нельзя отменить.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Сбросить</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s в режиме обзора</string>
@@ -1117,9 +1116,6 @@
   <string name="wear_training_typing_text5">Попробуйте ниже.</string>
   <string name="wear_training_typing_practice_button_content_description">Ввод текста с помощью клавиатуры</string>
   <string name="wear_training_end_tutorial_title">Вы готовы начать пользоваться Karsa</string>
-  <string name="wear_new_feature_page_title">Функция Karsa обновлена</string>
-  <string name="wear_new_feature_page_content">Мы исправили некоторые ошибки и изменили то, как перемещается фокус.</string>
-  <string name="wear_new_feature_page_button_content_description">Готово</string>
   <string name="watch_remote_intent_success_confirmation_text">Открыто на телефоне</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">Проверить подключение</string>
   <string name="watch_remote_intent_error_confirmation_text">Убедитесь, что телефон подключён.</string>

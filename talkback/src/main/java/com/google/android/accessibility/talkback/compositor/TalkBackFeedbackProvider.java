@@ -165,7 +165,7 @@ public class TalkBackFeedbackProvider implements EventFeedbackProvider {
     // Input text event
     InputTextFeedbackRules.addFeedbackRules(
         feedbackRules, context, globalVariables, processorPhoneticLetters);
-    InputTextPasswordFeedbackRules.addFeedbackRules(feedbackRules, context);
+    InputTextPasswordFeedbackRules.addFeedbackRules(feedbackRules, context, globalVariables);
     InputTextSelectionFeedbackRules.addFeedbackRules(
         feedbackRules, context, globalVariables, processorPhoneticLetters);
     InputDescribeNodeFeedbackRule.addFeedbackRule(feedbackRules, roleDescriptionExtractor);

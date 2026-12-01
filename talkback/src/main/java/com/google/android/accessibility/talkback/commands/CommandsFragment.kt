@@ -18,16 +18,9 @@ package com.google.android.accessibility.talkback.commands
 
 import android.content.Context
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
-import android.text.InputType
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.inputmethod.EditorInfo
-import android.view.inputmethod.InputMethodManager
-import android.widget.LinearLayout
-import androidx.core.widget.doAfterTextChanged
 import androidx.preference.Preference
 import androidx.preference.PreferenceScreen
 import com.google.android.accessibility.material.preference.AccessibilitySuitePreference
@@ -38,7 +31,6 @@ import com.google.android.accessibility.talkback.preference.PreferencesActivityU
 import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
 import com.google.android.accessibility.talkback.preference.search.SettingsSearch
 import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.widget.KeyboardSafeEditText
 
 /**
  * Commands: a search field, which stays at the top, then one entry per category of commands, or
@@ -49,15 +41,9 @@ class CommandsFragment : TalkbackBaseFragment() {
   override fun getTitle(): CharSequence = getString(R.string.title_pref_commands)
 
   private var categories: List<Commands.Category> = emptyList()
-
-  /** The text of the search field. */
   private var query = ""
-
-  /** The query whose rows are shown, or null before any are. */
   private var shownQuery: String? = null
-
-  private val handler = Handler(Looper.getMainLooper())
-  private val update = Runnable { show(announce = true) }
+  private var searchBar: SettingsSearch.SearchBar? = null
 
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
     preferenceManager.setStorageDeviceProtected()
@@ -84,49 +70,19 @@ class CommandsFragment : TalkbackBaseFragment() {
     savedInstanceState: Bundle?,
   ): View {
     val list = super.onCreateView(inflater, container, savedInstanceState)
-    val context = requireContext()
-    val padding = (16 * resources.displayMetrics.density).toInt()
-    val field =
-      KeyboardSafeEditText(context).apply {
-        hint = getString(R.string.commands_search_hint)
-        inputType = InputType.TYPE_CLASS_TEXT
-        imeOptions = EditorInfo.IME_ACTION_SEARCH
-        isSingleLine = true
-        // The fragment keeps the query, and shows its rows.
-        isSaveEnabled = false
-        setText(query)
-        doAfterTextChanged { text ->
-          query = text?.toString().orEmpty()
-          handler.removeCallbacks(update)
-          handler.postDelayed(update, UPDATE_DELAY_MS)
-        }
-        setOnEditorActionListener { view, actionId, event ->
-          when (SettingsSearch.editorAction(actionId, event?.action, event?.repeatCount ?: 0)) {
-            SettingsSearch.EditorAction.SEARCH -> {
-              handler.removeCallbacks(update)
-              show(announce = true)
-              (context.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager)
-                ?.hideSoftInputFromWindow(view.windowToken, 0)
-              true
-            }
-            SettingsSearch.EditorAction.CONSUME -> true
-            SettingsSearch.EditorAction.IGNORE -> false
-          }
-        }
-      }
-    // Outside the list, so that it stays at the top while the list scrolls.
-    return LinearLayout(context).apply {
-      orientation = LinearLayout.VERTICAL
-      addView(
-        field,
-        LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT,
-          )
-          .apply { setMargins(padding, padding / 2, padding, 0) },
+    val bar =
+      SettingsSearch.wrapWithSearchBar(
+        context = requireContext(),
+        listView = list,
+        hintRes = R.string.commands_search_hint,
+        initialQuery = query,
+        listener = { newQuery, announce ->
+          query = newQuery
+          show(announce)
+        },
       )
-      addView(list, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
-    }
+    searchBar = bar
+    return bar.container
   }
 
   override fun onSaveInstanceState(outState: Bundle) {
@@ -135,7 +91,8 @@ class CommandsFragment : TalkbackBaseFragment() {
   }
 
   override fun onDestroyView() {
-    handler.removeCallbacks(update)
+    searchBar?.destroy()
+    searchBar = null
     super.onDestroyView()
   }
 
@@ -197,9 +154,6 @@ class CommandsFragment : TalkbackBaseFragment() {
 
   private companion object {
     const val STATE_QUERY = "commands_search_query"
-
-    /** How long after the last change to the search field its results are shown. */
-    const val UPDATE_DELAY_MS = 400L
   }
 }
 

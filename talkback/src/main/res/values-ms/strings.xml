@@ -248,7 +248,6 @@
   <string name="cannot_copy_feedback">Tiada teks untuk disalin, pilih beberapa teks terlebih dahulu.</string>
   <string name="cannot_paste_feedback">Tiada teks untuk ditampal, salin beberapa teks terlebih dahulu.</string>
   <string name="cannot_cut_feedback">Tiada teks untuk dipotong, pilih beberapa teks terlebih dahulu.</string>
-  <string name="cannot_delete_feedback">Tiada teks untuk dipadamkan, pilih beberapa teks terlebih dahulu.</string>
   <string name="message_in_reset_keymap_confirm_dialog">Adakah anda pasti ingin menetapkan semula kekunci pintasan untuk peta kekunci ini kepada nilai asalnya? Sila ambil perhatian bahawa tindakan ini tidak boleh dibuat asal.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Tetapkan semula</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s dalam mod semak imbas</string>
@@ -1117,9 +1116,6 @@
   <string name="wear_training_typing_text5">Cuba di bawah.</string>
   <string name="wear_training_typing_practice_button_content_description">Menaip menggunakan papan kekunci</string>
   <string name="wear_training_end_tutorial_title">Anda sudah bersedia untuk mula menggunakan Karsa</string>
-  <string name="wear_new_feature_page_title">Selamat datang ke Karsa yang telah dikemaskinikan</string>
-  <string name="wear_new_feature_page_content">Anda akan menemukan beberapa pembetulan pepijat dan perubahan terhadap cara fokus beralih</string>
-  <string name="wear_new_feature_page_button_content_description">Selesai</string>
   <string name="watch_remote_intent_success_confirmation_text">Dibuka pada telefon anda</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">Semak sambungan</string>
   <string name="watch_remote_intent_error_confirmation_text">Sila semak sama ada telefon bersambung atau tidak.</string>

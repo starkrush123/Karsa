@@ -248,7 +248,6 @@
   <string name="cannot_copy_feedback">Tidak ada teks untuk disalin, pilih sebagian teks terlebih dahulu.</string>
   <string name="cannot_paste_feedback">Tidak ada teks untuk ditempel, salin sebagian teks terlebih dahulu.</string>
   <string name="cannot_cut_feedback">Tidak ada teks untuk dipotong, pilih sebagian teks terlebih dahulu.</string>
-  <string name="cannot_delete_feedback">Tidak ada teks untuk dihapus, pilih sebagian teks terlebih dahulu.</string>
   <string name="message_in_reset_keymap_confirm_dialog">Yakin ingin menyetel ulang tombol pintasan untuk peta tombol ini menjadi nilai defaultnya? Perlu diperhatikan, tindakan ini tidak dapat diurungkan.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Setel ulang</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s dalam mode penjelajahan</string>
@@ -279,7 +278,7 @@
   <string name="pref_time_feedback_format_title">Format waktu</string>
   <string name="title_pref_latency_reduction">Kurangi penundaan</string>
   <string name="talkback_latency_reduction_summary">Jadikan Karsa merespons lebih cepat setelah Anda menyentuh layar</string>
-  <string name="summary_pref_intonation">Ucapkan huruf yang dihapus dengan suara bernada lebih tinggi</string>
+  <string name="summary_pref_intonation">Ucapkan teks yang dihapus dengan nada suara lebih rendah</string>
   <string name="title_pref_brailledisplay">Penampil braille</string>
   <string name="title_pref_brailleime">Keyboard braille</string>
   <string name="summary_pref_brailleime_disabled">Perangkat Anda tidak mendukung keyboard braille</string>
@@ -1118,9 +1117,6 @@
   <string name="wear_training_typing_text5">Coba di bawah.</string>
   <string name="wear_training_typing_practice_button_content_description">Mengetik dengan keyboard</string>
   <string name="wear_training_end_tutorial_title">Anda siap untuk mulai menggunakan Karsa</string>
-  <string name="wear_new_feature_page_title">Selamat datang di Karsa yang telah diperbarui</string>
-  <string name="wear_new_feature_page_content">Anda akan melihat beberapa perbaikan bug dan perubahan pada pergerakan fokus</string>
-  <string name="wear_new_feature_page_button_content_description">Selesai</string>
   <string name="watch_remote_intent_success_confirmation_text">Dibuka pada ponsel</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">Periksa koneksi</string>
   <string name="watch_remote_intent_error_confirmation_text">Periksa apakah ponsel telah terhubung.</string>

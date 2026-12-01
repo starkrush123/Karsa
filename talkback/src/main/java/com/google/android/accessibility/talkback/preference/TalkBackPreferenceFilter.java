@@ -251,7 +251,6 @@ public class TalkBackPreferenceFilter {
     // Tutorial is sometimes hidden on TV, see method hide() below.
     TUTORIAL(R.string.pref_tutorial_entry_point_key, 0),
     // Basic settings.
-    NEW_FEATURE(R.string.pref_new_feature_in_talkback_entry_point_key, HIDDEN_ON_TV | HIDDEN_ON_XR),
     PROXIMITY(R.string.pref_proximity_key, HIDDEN_ON_TV | HIDE_NO_PROXIMITY_SENSOR | HIDDEN_ON_XR),
     // A watch is not held to the ear for calls.
     SPEAKERPHONE_AWAY_FROM_EAR(

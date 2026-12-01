@@ -2205,6 +2205,23 @@ public class TalkBackService extends AccessibilityServiceCompat
 
     if (keyAction == KeyEvent.ACTION_DOWN) {
       textEventInterpreter.setLastKeyDown(keyCode, keyEvent.getModifiers());
+      if (isServiceActive()
+          && pipeline != null
+          && (keyCode == KeyEvent.KEYCODE_DEL || keyCode == KeyEvent.KEYCODE_FORWARD_DEL)) {
+        AccessibilityNodeInfoCompat inputFocus =
+            AccessibilityNodeInfoUtils.toCompat(findFocus(AccessibilityNodeInfo.FOCUS_INPUT));
+        boolean hitDeleteBoundary =
+            keyCode == KeyEvent.KEYCODE_DEL
+                ? com.google.android.accessibility.talkback.compositor.DeleteFeedback
+                    .isAtDeleteStartBoundary(inputFocus)
+                : com.google.android.accessibility.talkback.compositor.DeleteFeedback
+                    .isAtForwardDeleteEndBoundary(inputFocus);
+        if (hitDeleteBoundary) {
+          pipeline
+              .getFeedbackReturner()
+              .returnFeedback(eventId, Feedback.sound(R.raw.complete));
+        }
+      }
     }
 
     return keepCtrlFromApps(keyEvent);
@@ -5203,12 +5220,14 @@ public class TalkBackService extends AccessibilityServiceCompat
         PreferencesActivityUtils.getDiagnosticPref(
             this, R.string.pref_tts_overlay_key, R.bool.pref_tts_overlay_default));
 
-    pipeline.setUseIntonation(
+    boolean useIntonation =
         VerbosityPreferences.getPreferenceValueBool(
             prefs,
             res,
             res.getString(R.string.pref_intonation_key),
-            res.getBoolean(R.bool.pref_intonation_default)));
+            res.getBoolean(R.bool.pref_intonation_default));
+    pipeline.setUseIntonation(useIntonation);
+    globalVariables.setUseIntonation(useIntonation);
     pipeline.setUsePunctuation(
         getBooleanPref(R.string.pref_punctuation_key, R.bool.pref_punctuation_default));
     pipeline.setPunctuationVerbosity(

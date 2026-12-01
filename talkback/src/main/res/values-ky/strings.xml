@@ -248,7 +248,6 @@
   <string name="cannot_copy_feedback">Адегенде көчүрүлө турган текстти тандаңыз.</string>
   <string name="cannot_paste_feedback">Адегенде чаптала турган текстти тандаңыз.</string>
   <string name="cannot_cut_feedback">Адегенде кесиле турган текстти тандаңыз.</string>
-  <string name="cannot_delete_feedback">Адегенде өчүрүлө турган текстти тандаңыз.</string>
   <string name="message_in_reset_keymap_confirm_dialog">Бул баскычтар картасынын ыкчам баскычтарын калыбына келтиресизби? Бул аракет артка кайтарылбайт.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Баштапкы абалга келтирүү</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s кароо режиминде</string>
@@ -1117,9 +1116,6 @@
   <string name="wear_training_typing_text5">Азыр жасап көрүңүз.</string>
   <string name="wear_training_typing_practice_button_content_description">Баскычтоп менен терүү</string>
   <string name="wear_training_end_tutorial_title">Karsa функциясын колдоно берсеңиз болот</string>
-  <string name="wear_new_feature_page_title">Жаңырган Karsa\'ке кош келиңиз</string>
-  <string name="wear_new_feature_page_content">Кээ бир мүчүлүштүктөрдү оңдоолорду жана фокуска киргизилген өзгөртүүлөрдү байкайсыз</string>
-  <string name="wear_new_feature_page_button_content_description">Бүттү</string>
   <string name="watch_remote_intent_success_confirmation_text">Саатыңызда ачылды</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">Туташууну текшерүү</string>
   <string name="watch_remote_intent_error_confirmation_text">Телефон туташып турганын текшериңиз.</string>

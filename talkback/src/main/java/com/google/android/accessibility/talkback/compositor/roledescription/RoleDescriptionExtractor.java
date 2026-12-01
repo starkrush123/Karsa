@@ -68,7 +68,26 @@ public class RoleDescriptionExtractor {
       CharSequence name,
       CharSequence role,
       CharSequence state) {
-    if (CompositorUtils.isRoleWithoutPause()
+    return joinInOrder(descriptionOrder, name, role, state, "");
+  }
+
+  /**
+   * Joins the name, role, state, and optional disabled state ("dimmed") of a node in {@code
+   * descriptionOrder}. Places {@code disabledState} immediately before {@code role} so disabled
+   * controls announce as "OK, dimmed, button".
+   */
+  public static CharSequence joinInOrder(
+      @DescriptionOrder int descriptionOrder,
+      CharSequence name,
+      CharSequence role,
+      CharSequence state,
+      CharSequence disabledState) {
+    CharSequence effectiveRole =
+        TextUtils.isEmpty(disabledState)
+            ? role
+            : CompositorUtils.dedupJoin(disabledState, role, "");
+    if (TextUtils.isEmpty(disabledState)
+        && CompositorUtils.isRoleWithoutPause()
         && !TextUtils.isEmpty(name)
         && !TextUtils.isEmpty(role)
         && !TextUtils.equals(name, role)) {
@@ -91,12 +110,18 @@ public class RoleDescriptionExtractor {
       }
     }
     return switch (descriptionOrder) {
-      case DESC_ORDER_NAME_ROLE_STATE_POSITION -> CompositorUtils.dedupJoin(name, role, state);
-      case DESC_ORDER_ROLE_NAME_STATE_POSITION -> CompositorUtils.dedupJoin(role, name, state);
-      case DESC_ORDER_STATE_NAME_ROLE_POSITION -> CompositorUtils.dedupJoin(state, name, role);
-      case DESC_ORDER_NAME_STATE_ROLE_POSITION -> CompositorUtils.dedupJoin(name, state, role);
-      case DESC_ORDER_ROLE_STATE_NAME_POSITION -> CompositorUtils.dedupJoin(role, state, name);
-      case DESC_ORDER_STATE_ROLE_NAME_POSITION -> CompositorUtils.dedupJoin(state, role, name);
+      case DESC_ORDER_NAME_ROLE_STATE_POSITION ->
+          CompositorUtils.dedupJoin(name, effectiveRole, state);
+      case DESC_ORDER_ROLE_NAME_STATE_POSITION ->
+          CompositorUtils.dedupJoin(effectiveRole, name, state);
+      case DESC_ORDER_STATE_NAME_ROLE_POSITION ->
+          CompositorUtils.dedupJoin(state, name, effectiveRole);
+      case DESC_ORDER_NAME_STATE_ROLE_POSITION ->
+          CompositorUtils.dedupJoin(name, state, effectiveRole);
+      case DESC_ORDER_ROLE_STATE_NAME_POSITION ->
+          CompositorUtils.dedupJoin(effectiveRole, state, name);
+      case DESC_ORDER_STATE_ROLE_NAME_POSITION ->
+          CompositorUtils.dedupJoin(state, effectiveRole, name);
       default -> "";
     };
   }
@@ -149,11 +174,25 @@ public class RoleDescriptionExtractor {
       AccessibilityNodeInfoCompat node,
       AccessibilityEvent event,
       @DescriptionOrder int descriptionOrder) {
+    return nodeRoleDescriptionText(node, event, descriptionOrder, "");
+  }
+
+  /**
+   * Returns the node role description text in {@code descriptionOrder}, placing {@code
+   * disabledState} immediately before the node's role when provided.
+   */
+  public CharSequence nodeRoleDescriptionText(
+      AccessibilityNodeInfoCompat node,
+      AccessibilityEvent event,
+      @DescriptionOrder int descriptionOrder,
+      CharSequence disabledState) {
     CharSequence nodeUnlabelledState =
         AccessibilityNodeFeedbackUtils.getUnlabelledNodeDescription(
             Role.getRole(node), node, context, imageContents, globalVariables);
     if (!TextUtils.isEmpty(nodeUnlabelledState)) {
-      return nodeUnlabelledState;
+      return TextUtils.isEmpty(disabledState)
+          ? nodeUnlabelledState
+          : CompositorUtils.dedupJoin(nodeUnlabelledState, disabledState, "");
     }
 
     RoleDescription roleDescription = getRoleDescription(node);
@@ -164,7 +203,8 @@ public class RoleDescriptionExtractor {
         descriptionOrder,
         roleDescription.nodeName(node, context, globalVariables),
         roleDescription.nodeRole(node, context, globalVariables),
-        roleDescription.nodeState(event, node, context, globalVariables));
+        roleDescription.nodeState(event, node, context, globalVariables),
+        disabledState);
   }
 
   /** Returns seek bar state description text. */

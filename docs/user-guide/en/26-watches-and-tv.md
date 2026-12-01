@@ -46,7 +46,6 @@ On watches:
 
 - The reading controls include **Scroll** and **Accessibility volume** by default. See [](#reading).
 - The Karsa menu scrolls, so that every item can be reached. **Describe screen** isn't in the menu by default. The item that turns off Karsa is named **Turn off**. See [](#commands).
-- **New features in Karsa** is named **What's new**.
 - Pause Karsa isn't available, and **Resume Karsa** isn't shown. See [](#pause).
 - **Practice gestures** isn't in **Help & feedback**. Use **Practice gestures** at the top of **Gestures**, which opens the gesture practice of the watch tutorial.
 - **Gesture trainer** and **Keyboard practice** aren't in **Help & feedback**.

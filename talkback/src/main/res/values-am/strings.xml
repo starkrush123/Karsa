@@ -248,7 +248,6 @@
   <string name="cannot_copy_feedback">ምንም የሚቀዳ ጽሁፍ የለም፣ በመጀመሪያ የተወሰነ ጽሁፍን ይምረጡ።</string>
   <string name="cannot_paste_feedback">ምንም የሚለጠፍ ጽሁፍ የለም፣ በመጀመሪያ የተወሰኑ ጽሑፎችን ይቅዱ።</string>
   <string name="cannot_cut_feedback">ምንም የሚቆረጥ ጽሁፍ የለም፣ በመጀመሪያ የተወሰነ ጽሁፍን ይምረጡ።</string>
-  <string name="cannot_delete_feedback">ምንም የሚሰረዝ ጽሁፍ የለም፣ በመጀመሪያ የተወሰነ ጽሁፍን ይምረጡ።</string>
   <string name="message_in_reset_keymap_confirm_dialog">እርግጠኛ ነዎት የዚህ የቁልፍ ካርታ አቋራጭ ቁልፎችዎን ወደ ነባሪ እሴቶቻቸው ዳግም ማስጀመር ይፈልጋሉ?ይህ እርምጃ ሊቀለበስ የማይችል መሆኑን እባክዎ ልብ ይበሉ።</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">ዳግም አስጀምር</string>
   <string name="template_keycombo_menu_browse_mode_command">የአሰሳ ሁነታ ውስጥ ያለ %1$s</string>
@@ -1117,9 +1116,6 @@
   <string name="wear_training_typing_text5">ከታች ይሞክሩት።</string>
   <string name="wear_training_typing_practice_button_content_description">በቁልፍ ሰሌዳ መተየብ</string>
   <string name="wear_training_end_tutorial_title">Karsaን መጠቀም ለመጀምር ዝግጁ ነዎት</string>
-  <string name="wear_new_feature_page_title">እንኳን ወደ የተሻሻለው Karsa በደህና መጡ</string>
-  <string name="wear_new_feature_page_content">አንዳንድ የሳንካ ጥገናዎችን እና ትኩረቱ እንዴት እንደሚንቀሳቀስ ላይ ለውጦችን ያስተውላሉ</string>
-  <string name="wear_new_feature_page_button_content_description">ጨርስ</string>
   <string name="watch_remote_intent_success_confirmation_text">በስልክዎ ላይ ተከፍቷል</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">ግንኙነትን ይፈትሹ</string>
   <string name="watch_remote_intent_error_confirmation_text">እባክህ ስልኩ መገናኘቱን ያረጋግጡ።</string>

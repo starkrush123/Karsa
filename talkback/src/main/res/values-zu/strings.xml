@@ -248,7 +248,6 @@
   <string name="cannot_copy_feedback">Akunambhalo wokukopishwa, khetha umbhalo othile kuqala.</string>
   <string name="cannot_paste_feedback">Akunambhalo wokunamathiselwa, khetha umbhalo othile kuqala.</string>
   <string name="cannot_cut_feedback">Akunambhalo ozosikwa, khetha umbhalo othile kuqala.</string>
-  <string name="cannot_delete_feedback">Akunambhalo ozosulwa, khetha umbhalo othile kuqala.</string>
   <string name="message_in_reset_keymap_confirm_dialog">Ingabe uqinisekile ukuthi ungathanda ukusetha kabusha okhiye bakho besinqamuleli balo khiye wemephu ubabuyisele kumanani abo okuzenzakalela? Sicela wazi, lesi senzo asikwazi ukuhlehliswa.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Setha kabusha</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s kumodi yokubhrawuza</string>
@@ -1117,9 +1116,6 @@
   <string name="wear_training_typing_text5">Kuzame ngezansi.</string>
   <string name="wear_training_typing_practice_button_content_description">Ukuthayipha ngekhibhodi</string>
   <string name="wear_training_end_tutorial_title">Usukulungele ukuqala ukusebenzisa i-Karsa</string>
-  <string name="wear_new_feature_page_title">Siyakwamukela ku-Karsa ebuyekeziwe</string>
-  <string name="wear_new_feature_page_content">Uzoqaphela okunye ukulungiswa kweziphazamisi kanye nezinguquko endleleni okugxilwe ngayo</string>
-  <string name="wear_new_feature_page_button_content_description">Qeda</string>
   <string name="watch_remote_intent_success_confirmation_text">Ivulwe kufoni yakho</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">Hlola ukuxhumana</string>
   <string name="watch_remote_intent_error_confirmation_text">Sicela uhlole uma ifoni yakho ixhunyiwe.</string>

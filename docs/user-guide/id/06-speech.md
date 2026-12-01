@@ -161,7 +161,7 @@ Kontrol pembacaan **Bahasa lisan** dan perintah **Ubah bahasa lisan** mengubah b
 
 Grup **Pengucapan** berisi:
 
-- **Gunakan perubahan tinggi nada**: mengucapkan huruf yang dihapus dengan nada suara lebih tinggi. Aktif secara default.
+- **Gunakan perubahan tinggi nada**: mengucapkan teks yang dihapus dengan nada suara lebih rendah tanpa kata "dihapus". Saat dimatikan, Karsa mengucapkan teks yang dihapus bersama kata "dihapus" pada nada normal. Saat menghapus di awal kolom teks atau pada kolom kosong, Karsa memutar bunyi batas. Aktif secara default.
 - **Ucapkan huruf secara fonetik saat meninjau**: untuk huruf yang Anda telusuri per karakter dan teks yang dieja.
 - **Ucapkan huruf secara fonetik saat mengetik**: untuk tombol keyboard dan huruf yang Anda ketik atau hapus.
 - **Kirim teks panjang per kalimat**: untuk mesin ucapan yang lambat berhenti, seperti Gryphon, agar geseran langsung menghentikan pembacaan teks panjang. Banyak mesin memberi jeda lebih lama di antara kalimat yang dikirim terpisah, jadi biarkan nonaktif jika mesin Anda berhenti dengan cepat. Nonaktif secara default.

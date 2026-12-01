@@ -248,7 +248,6 @@
   <string name="cannot_copy_feedback">Ez dago kopiatzeko testurik. Hautatu testu bat kopiatzen hasi aurretik.</string>
   <string name="cannot_paste_feedback">Ez dago itsasteko testurik. Kopiatu testu bat itsasten hasi aurretik.</string>
   <string name="cannot_cut_feedback">Ez dago ebakitzeko testurik. Hautatu testu bat ebakitzen hasi aurretik.</string>
-  <string name="cannot_delete_feedback">Ez dago ezabatzeko testurik. Hautatu testu bat ezabatzen hasi aurretik.</string>
   <string name="message_in_reset_keymap_confirm_dialog">Ziur teklen mapa honetako lasterbideen balio lehenetsiak berrezarri nahi dituzula? Kontuan izan ekintza hori ezin dela desegin.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Berrezarri</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s arakatze moduan</string>
@@ -1117,9 +1116,6 @@
   <string name="wear_training_typing_text5">Probatu behean.</string>
   <string name="wear_training_typing_practice_button_content_description">Teklatuarekin idaztea</string>
   <string name="wear_training_end_tutorial_title">Karsa erabiltzen hasteko prest zaude</string>
-  <string name="wear_new_feature_page_title">Ongi etorri Karsa-en bertsio eguneratura</string>
-  <string name="wear_new_feature_page_content">Akats batzuk konpondu ditugu, eta fokua mugitzeko modua aldatu</string>
-  <string name="wear_new_feature_page_button_content_description">Amaitu</string>
   <string name="watch_remote_intent_success_confirmation_text">Ireki da telefonoan</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">Egiaztatu konexioa</string>
   <string name="watch_remote_intent_error_confirmation_text">Egiaztatu telefonoa konektatuta dagoela.</string>

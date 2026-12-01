@@ -248,7 +248,6 @@
   <string name="cannot_copy_feedback">Nem található másolható szöveg. Előbb jelölje ki a kívánt szövegrészt.</string>
   <string name="cannot_paste_feedback">Nem található beilleszthető szöveg. Előbb másolja vágólapra a kívánt szövegrészt.</string>
   <string name="cannot_cut_feedback">Nem található kivágandó szöveg. Előbb jelölje ki a kívánt szövegrészt.</string>
-  <string name="cannot_delete_feedback">Nem található törlendő szöveg. Előbb jelölje ki a kívánt szövegrészt.</string>
   <string name="message_in_reset_keymap_confirm_dialog">Biztosan visszaállítja a billentyűzetkiosztás billentyűkódjait az alapértelmezett értékekre? Felhívjuk figyelmét, hogy ezt a műveletet nem lehet visszavonni.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Visszaállítás</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s böngészés módban</string>
@@ -1117,9 +1116,6 @@
   <string name="wear_training_typing_text5">Próbálja ki alább.</string>
   <string name="wear_training_typing_practice_button_content_description">Gépelés billentyűzettel</string>
   <string name="wear_training_end_tutorial_title">Készen áll a Karsa használatára</string>
-  <string name="wear_new_feature_page_title">Üdvözli a frissített Karsa!</string>
-  <string name="wear_new_feature_page_content">Néhány programhiba-javítást, valamint a fókusz mozgásával kapcsolatos módosításokat tapasztalhat majd</string>
-  <string name="wear_new_feature_page_button_content_description">Befejezés</string>
   <string name="watch_remote_intent_success_confirmation_text">Megnyitva a telefonján</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">Kapcsolat ellenőrzése</string>
   <string name="watch_remote_intent_error_confirmation_text">Ellenőrizze, hogy csatlakoztatva van-e a telefon.</string>

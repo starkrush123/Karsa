@@ -171,7 +171,7 @@ On phones whose fingerprint sensor reports swipes, the **Fingerprint gestures** 
 
 **Gestures** in Karsa settings has, from the top:
 
-- **Search**: finds a gesture by its name or by the command it runs, and opens its list of commands.
+- **Search gestures**: filters gestures in place by name, category, or the command they run, and opens the list of commands for the gesture you choose.
 - **Practice gestures**: opens a page where Karsa says what each gesture you make does. See [](#gestures-practice).
 - **Reset gesture settings**: see [](#gestures-reset).
 - **Gesture layout** and **Handle two-finger swipes in Karsa**: see [](#gestures-layout) and [](#gestures-two-finger-swipes).

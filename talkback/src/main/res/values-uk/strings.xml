@@ -248,7 +248,6 @@
   <string name="cannot_copy_feedback">Виберіть текст, який потрібно скопіювати.</string>
   <string name="cannot_paste_feedback">Виберіть текст, який потрібно вставити.</string>
   <string name="cannot_cut_feedback">Виділіть текст, який потрібно вирізати.</string>
-  <string name="cannot_delete_feedback">Виділіть текст, який потрібно видалити.</string>
   <string name="message_in_reset_keymap_confirm_dialog">Відновити стандартні клавіші швидкого доступу для цієї прив’язки клавіш? Цю дію не можна відмінити.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Скинути</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s у режимі перегляду</string>
@@ -1117,9 +1116,6 @@
   <string name="wear_training_typing_text5">Спробуйте нижче.</string>
   <string name="wear_training_typing_practice_button_content_description">Введення тексту за допомогою клавіатури</string>
   <string name="wear_training_end_tutorial_title">Тепер ви можете використовувати Karsa</string>
-  <string name="wear_new_feature_page_title">Вітаємо в новій версії Karsa</string>
-  <string name="wear_new_feature_page_content">Виправлено деякі помилки й змінено спосіб виділення об’єктів на екрані</string>
-  <string name="wear_new_feature_page_button_content_description">Завершити</string>
   <string name="watch_remote_intent_success_confirmation_text">Відкрито на вашому телефоні</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">Перевірте з’єднання</string>
   <string name="watch_remote_intent_error_confirmation_text">Перевірте, чи телефон підключено.</string>

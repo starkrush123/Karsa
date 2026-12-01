@@ -82,6 +82,11 @@ public class AccessibilitySuitePreferenceCategory extends PreferenceCategory {
     return collapsed;
   }
 
+  /** Returns whether {@code preference} is hidden only because this category is collapsed. */
+  public boolean isHiddenByCollapse(Preference preference) {
+    return collapsed && hiddenByCollapse.contains(preference);
+  }
+
   public void setCollapsed(boolean collapsed) {
     if (!collapsible || collapsed == this.collapsed) {
       return;

@@ -248,7 +248,6 @@
   <string name="cannot_copy_feedback">நகலெடுக்க உரை எதுவும் இல்லை, உரையை முதலில் தேர்ந்தெடுக்கவும்.</string>
   <string name="cannot_paste_feedback">ஒட்டுவதற்கு உரை எதுவும் இல்லை, உரையை முதலில் நகலெடுக்கவும்.</string>
   <string name="cannot_cut_feedback">வெட்டுவதற்கு உரை எதுவுமில்லை, உரையை முதலில் தேர்ந்தெடுக்கவும்.</string>
-  <string name="cannot_delete_feedback">நீக்குவதற்கு உரை எதுவுமில்லை, உரையை முதலில் தேர்ந்தெடுக்கவும்.</string>
   <string name="message_in_reset_keymap_confirm_dialog">இந்த விசைவரைபடத்திற்கான ஷார்ட்கட் விசைகளை அவற்றின் இயல்பு மதிப்புகளுக்கு மீட்டமைக்கவா? இந்தச் செயலை செயல்தவிர்க்க முடியாது.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">மீட்டமை</string>
   <string name="template_keycombo_menu_browse_mode_command">பிரவுசிங் பயன்முறையில் %1$s</string>
@@ -1117,9 +1116,6 @@
   <string name="wear_training_typing_text5">கீழே முயன்று பாருங்கள்.</string>
   <string name="wear_training_typing_practice_button_content_description">கீபோர்டு மூலம் டைப் செய்யலாம்</string>
   <string name="wear_training_end_tutorial_title">Karsaகைப் பயன்படுத்தத் தயாராகிவிட்டீர்கள்</string>
-  <string name="wear_new_feature_page_title">புதுப்பிக்கப்பட்ட Karsa அம்சத்திற்கு வரவேற்கிறோம்</string>
-  <string name="wear_new_feature_page_content">ஃபோகஸ் மாறும் முறையில் செய்யப்பட்டுள்ள சில பிழைதிருத்தங்களையும் மாற்றங்களையும் பார்ப்பீர்கள்</string>
-  <string name="wear_new_feature_page_button_content_description">நிறைவுசெய்யும்</string>
   <string name="watch_remote_intent_success_confirmation_text">உங்கள் மொபைலில் திறக்கப்பட்டது</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">இணைப்பைச் சரிபார்க்கவும்</string>
   <string name="watch_remote_intent_error_confirmation_text">மொபைல் இணைக்கப்பட்டுள்ளதா எனச் சரிபார்க்கவும்.</string>

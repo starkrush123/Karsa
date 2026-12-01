@@ -97,7 +97,7 @@ Jam tangan dan TV memiliki tutorialnya sendiri. Lihat [](#devices).
 
 #### Halaman fitur baru {#getting-started-new-features}
 
-Setelah pembaruan yang menambahkan fitur, Karsa membuka halaman yang menjelaskan fitur-fitur tersebut pada saat berikutnya Karsa dimulai. Untuk membacanya lagi, pilih **Fitur-fitur baru di Karsa** di bagian atas layar utama setelan Karsa.
+Setelah pembaruan yang menambahkan fitur, Karsa membuka halaman yang menjelaskan fitur-fitur tersebut saat Karsa dimulai berikutnya.
 
 ### Gerakan dasar {#getting-started-basics}
 
@@ -126,19 +126,19 @@ Untuk membuka setelan Karsa, lakukan salah satu langkah berikut:
 - Pilih **Setelan Karsa** di menu Karsa.
 - Di setelan Android, buka **Aksesibilitas** > **Karsa** > **Setelan**.
 
-Layar setelan utama mencantumkan layar setelan berikut: Ucapan, Panjang respons, Suara dan getaran, Output audio, Sentuhan, Gerakan, Pintasan keyboard, Tombol volume, Perintah, Kontrol pembacaan, Menu Karsa, Menu kustom, Makro, Perintah suara, Navigasi, Mengetik, Braille, Tampilan, Notifikasi, Terjemahan, Deskripsi gambar dan layar, Layanan AI, Karsa Pro, Skrip, Label khusus, Setelan cepat, Ringkasan, Jeda dan nonaktifkan, Profil setelan, Cadangkan dan pulihkan, Update dan penginstalan, Shizuku dan root, Bantuan & masukan, dan Setelan developer. Beberapa layar tidak ditampilkan di jam tangan dan TV, atau di perangkat yang tidak memiliki perangkat keras yang diperlukan fitur tersebut.
+Layar setelan utama mencantumkan layar setelan berikut: Ucapan, Panjang respons, Suara dan getaran, Output audio, Sentuhan, Gerakan, Pintasan keyboard, Tombol volume, Perintah, Kontrol pembacaan, Menu Karsa, Menu kustom, Makro, Perintah suara, Navigasi, Mengetik, Braille, Tampilan, Notifikasi, Terjemahan, Deskripsi gambar dan layar, Layanan AI, Skrip, Label khusus, Setelan cepat, Ringkasan, Jeda dan nonaktifkan, Profil setelan, Cadangkan dan pulihkan, Update dan penginstalan, Shizuku dan root, Bantuan & masukan, dan Setelan developer. Beberapa layar tidak ditampilkan di jam tangan dan TV, atau di perangkat yang tidak memiliki perangkat keras yang diperlukan fitur tersebut.
 
-#### Menelusuri setelan {#getting-started-search}
+#### Mencari setelan {#getting-started-search}
 
-**Telusuri**, di bagian atas layar setelan utama, mencari setelan dan perintah di setiap layar setelan.
+**Cari pengaturan**, di bagian atas layar setelan utama, tetap berada di tempatnya saat daftar digulir dan mencari setelan serta perintah di seluruh layar setelan.
 
-1. Pilih **Telusuri**.
-2. Ketik satu kata atau lebih, lalu cari.
+1. Aktifkan **Cari pengaturan** lalu ketik satu kata atau lebih.
+2. Tunggu sebentar atau tekan Cari di keyboard. Daftar di bawah langsung menampilkan hasil yang cocok dan Karsa mengumumkan jumlah hasilnya.
 3. Pilih salah satu hasil.
 
-Setiap hasil memuat semua kata yang Anda ketik di judul atau deskripsinya, termasuk di dalam sebuah kata. Huruf besar/kecil dan aksen diabaikan. Setiap hasil menampilkan judulnya serta layar dan kategori yang mengarah ke sana, seperti **Ucapan** > **Menghentikan ucapan**. Memilih suatu setelan akan membuka layarnya dengan setelan tersebut difokuskan. Memilih suatu perintah akan membukanya di **Perintah**.
+Pencarian mencocokkan judul setelan, deskripsi, jalur menu, pilihan daftar, dan perintah pada bahasa yang aktif. Huruf besar/kecil dan aksen diabaikan, hasil yang persis cocok atau diawali kata pencarian tampil lebih dulu, dan salah ketik ringan tetap dapat dikenali. Setiap hasil menampilkan judul serta layar dan kategori yang mengarah ke sana, seperti **Ucapan** > **Menghentikan ucapan**. Memilih suatu setelan akan membuka layarnya dengan setelan tersebut difokuskan. Memilih suatu perintah akan membukanya di **Perintah**. Aktifkan **Hapus pencarian** untuk kembali ke daftar setelan lengkap.
 
-Layar **Gerakan** dan **Pintasan keyboard** memiliki **Telusuri** sendiri, yang mencari gerakan atau pintasan berdasarkan namanya atau perintah yang ditetapkan padanya.
+Layar **Gerakan** dan **Pintasan keyboard** masing-masing memiliki bilah pencarian sendiri di bagian atas yang menyaring gerakan atau pintasan secara langsung menurut nama, kategori, atau perintah yang ditetapkan.
 
 ### Panduan pengguna {#getting-started-user-guide}
 

@@ -248,7 +248,6 @@
   <string name="cannot_copy_feedback">Aucun texte à copier. Sélectionnez d\'abord une section de texte.</string>
   <string name="cannot_paste_feedback">Aucun texte à coller. Copiez d\'abord une section de texte.</string>
   <string name="cannot_cut_feedback">Aucun texte à couper. Sélectionnez d\'abord une section de texte.</string>
-  <string name="cannot_delete_feedback">Aucun texte à supprimer. Sélectionnez d\'abord une section de texte.</string>
   <string name="message_in_reset_keymap_confirm_dialog">Voulez-vous vraiment réinitialiser vos touches de raccourci et adopter les valeurs par défaut de ce mappage de clavier? Cette action est irréversible.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Réinitialiser</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s en mode Parcourir</string>
@@ -1117,9 +1116,6 @@
   <string name="wear_training_typing_text5">Essayez-le ci-dessous.</string>
   <string name="wear_training_typing_practice_button_content_description">Taper avec le clavier</string>
   <string name="wear_training_end_tutorial_title">Vous êtes prêt à utiliser Karsa</string>
-  <string name="wear_new_feature_page_title">Bienvenue dans la version mise à jour de Karsa</string>
-  <string name="wear_new_feature_page_content">Vous remarquerez quelques corrections de bogues et des modifications dans la façon dont la mise en évidence se déplace</string>
-  <string name="wear_new_feature_page_button_content_description">Terminer</string>
   <string name="watch_remote_intent_success_confirmation_text">Ouverte sur votre téléphone</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">Vérifiez la connexion</string>
   <string name="watch_remote_intent_error_confirmation_text">Veuillez vérifier si le téléphone est connecté.</string>

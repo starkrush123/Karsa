@@ -248,7 +248,6 @@
   <string name="cannot_copy_feedback">No hi ha cap text per copiar; primer selecciona\'n algun.</string>
   <string name="cannot_paste_feedback">No hi ha cap text per enganxar; primer copia\'n algun.</string>
   <string name="cannot_cut_feedback">No hi ha cap text per retallar; primer selecciona\'n algun.</string>
-  <string name="cannot_delete_feedback">No hi ha cap text per suprimir; primer selecciona\'n algun.</string>
   <string name="message_in_reset_keymap_confirm_dialog">Confirmes que vols restablir la configuració predeterminada de les tecles de drecera d\'aquest mapa de teclat? Tingues present que aquesta acció no es pot desfer.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Restableix</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s en mode de navegació</string>
@@ -1117,9 +1116,6 @@
   <string name="wear_training_typing_text5">Prova-ho a continuació.</string>
   <string name="wear_training_typing_practice_button_content_description">Escriure amb el teclat</string>
   <string name="wear_training_end_tutorial_title">Ja pots començar a utilitzar Karsa</string>
-  <string name="wear_new_feature_page_title">Et donem la benvinguda a la versió actualitzada de Karsa</string>
-  <string name="wear_new_feature_page_content">Veuràs algunes correccions d\'errors i canvis en la manera com es mou el focus</string>
-  <string name="wear_new_feature_page_button_content_description">Finalitza</string>
   <string name="watch_remote_intent_success_confirmation_text">S\'ha obert al telèfon</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">Comprova la connexió</string>
   <string name="watch_remote_intent_error_confirmation_text">Comprova que el telèfon estigui connectat.</string>

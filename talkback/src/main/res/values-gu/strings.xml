@@ -248,7 +248,6 @@
   <string name="cannot_copy_feedback">કૉપિ કરવા માટે કોઈ ટેક્સ્ટ નથી, પહેલા કેટલીક ટેક્સ્ટ પસંદ કરો.</string>
   <string name="cannot_paste_feedback">પેસ્ટ કરવા માટે કોઈ ટેક્સ્ટ નથી, પહેલા કેટલીક ટેક્સ્ટ કૉપિ કરો.</string>
   <string name="cannot_cut_feedback">કટ કરવા માટે કોઈ ટેક્સ્ટ નથી, પહેલા કેટલીક ટેક્સ્ટ પસંદ કરો.</string>
-  <string name="cannot_delete_feedback">ડિલીટ કરવા માટે કોઈ ટેક્સ્ટ નથી, પહેલા કેટલીક ટેક્સ્ટ પસંદ કરો.</string>
   <string name="message_in_reset_keymap_confirm_dialog">શું તમે ખરેખર આ કીમૅપ માટે તમારી શૉર્ટકટ કીને તેમના ડિફૉલ્ટ મૂલ્યો પર રીસેટ કરવા માગો છો? કૃપા કરીને નોંધો, આ ક્રિયામાં કરેલો ફેરફાર રદ કરી શકાતો નથી.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">ફરીથી સેટ કરો</string>
   <string name="template_keycombo_menu_browse_mode_command">બ્રાઉઝ મોડમાં %1$s</string>
@@ -1117,9 +1116,6 @@
   <string name="wear_training_typing_text5">તેને નીચે અજમાવી જુઓ.</string>
   <string name="wear_training_typing_practice_button_content_description">કીબોર્ડ વડે ટાઇપિંગ</string>
   <string name="wear_training_end_tutorial_title">તમે તમારી Karsa સુવિધાનો ઉપયોગ કરવા માટે તૈયાર છો</string>
-  <string name="wear_new_feature_page_title">અપડેટ થયેલા Karsaમાં આપનું સ્વાગત છે</string>
-  <string name="wear_new_feature_page_content">તમને કેટલાક ખામીના સુધારા અને ફોકસની હિલચાલમાં ફેરફાર જોવા મળશે</string>
-  <string name="wear_new_feature_page_button_content_description">સમાપ્ત કરો</string>
   <string name="watch_remote_intent_success_confirmation_text">તમારા ફોન પર ખોલી</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">કનેક્શન ચેક કરો</string>
   <string name="watch_remote_intent_error_confirmation_text">કૃપા કરીને ચેક કરો કે ફોન કનેક્ટ કરેલો છે કે નહીં.</string>

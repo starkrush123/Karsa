@@ -90,9 +90,26 @@
     <string name="command_remove_from_karsa_menu">Hapus dari menu Karsa</string>
     <string name="command_added_to_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> ditambahkan ke menu Karsa</string>
     <string name="command_removed_from_karsa_menu"><xliff:g id="command" example="Describe image">%1$s</xliff:g> dihapus dari menu Karsa</string>
-    <string name="commands_search_hint">Telusuri perintah</string>
+    <string name="commands_search_hint">Cari perintah</string>
     <plurals name="commands_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> perintah</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> perintah</item>
+    </plurals>
+    <string name="settings_search_hint">Cari pengaturan</string>
+    <string name="settings_search_loading">Mencari pengaturan…</string>
+    <string name="settings_search_clear">Hapus pencarian</string>
+    <plurals name="settings_search_results">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> pengaturan</item>
+        <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> pengaturan</item>
+    </plurals>
+    <string name="gestures_search_hint">Cari gestur</string>
+    <plurals name="gestures_search_results">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> gestur</item>
+        <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> gestur</item>
+    </plurals>
+    <string name="keyboard_shortcuts_search_hint">Cari pintasan keyboard</string>
+    <plurals name="keyboard_shortcuts_search_results">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> pintasan</item>
+        <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> pintasan</item>
     </plurals>
 </resources>

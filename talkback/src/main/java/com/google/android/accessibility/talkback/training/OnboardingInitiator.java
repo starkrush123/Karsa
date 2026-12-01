@@ -157,12 +157,6 @@ public class OnboardingInitiator {
         .apply();
   }
 
-  /** Returns an intent to start onboarding for settings. */
-  public static Intent createOnboardingIntentForSettings(Context context) {
-    return TrainingActivity.createTrainingIntent(
-        context, TRAINING_ID_ON_BOARDING_TALKBACK, /* showExitBanner= */ false);
-  }
-
   /** Returns an intent to start onboarding. */
   public static Intent createOnboardingIntent(Context context, boolean showExitBanner) {
     return TrainingActivity.createTrainingIntent(

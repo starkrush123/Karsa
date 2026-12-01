@@ -246,7 +246,6 @@
   <string name="cannot_copy_feedback">Адсутнічае тэкст для капіравання. Спачатку вылучыце які-небудзь тэкст.</string>
   <string name="cannot_paste_feedback">Адсутнічае тэкст для ўстаўкі. Спачатку скапіруйце які-небудзь тэкст.</string>
   <string name="cannot_cut_feedback">Адсутнічае тэкст для выразання. Спачатку вылучыце які-небудзь тэкст.</string>
-  <string name="cannot_delete_feedback">Адсутнічае тэкст для выдалення. Спачатку вылучыце які-небудзь тэкст.</string>
   <string name="message_in_reset_keymap_confirm_dialog">Вы ўпэўненыя, што хочаце скінуць свае спалучэнні клавіш для гэтай раскладкі клавіятуры да стандартных значэнняў? Звярніце ўвагу на тое, што гэта дзеянне нельга будзе адрабіць.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Скінуць</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s – у рэжыме прагляду</string>
@@ -1115,9 +1114,6 @@
   <string name="wear_training_typing_text5">Паспрабуйце ніжэй.</string>
   <string name="wear_training_typing_practice_button_content_description">Увод тэксту з дапамогай клавіятуры</string>
   <string name="wear_training_end_tutorial_title">Цяпер вы можаце выкарыстоўваць Karsa</string>
-  <string name="wear_new_feature_page_title">Прадстаўляем абноўленую функцыю Karsa</string>
-  <string name="wear_new_feature_page_content">Мы выправілі некаторыя памылкі і ўнеслі змяненні ў тое, як перамяшчаецца фокус</string>
-  <string name="wear_new_feature_page_button_content_description">Завяршыць</string>
   <string name="watch_remote_intent_success_confirmation_text">Адкрыта на тэлефоне</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">Праверце падключэнне</string>
   <string name="watch_remote_intent_error_confirmation_text">Праверце, ці падключаны тэлефон.</string>

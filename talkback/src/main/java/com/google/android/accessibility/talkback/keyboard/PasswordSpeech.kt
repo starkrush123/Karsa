@@ -19,6 +19,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.text.SpannableStringBuilder
 import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.talkback.compositor.DeleteFeedback
 import com.google.android.accessibility.talkback.utils.VerbosityPreferences
 import com.google.android.accessibility.utils.StringBuilderUtils
 import com.google.android.accessibility.utils.output.SpeechCleanupUtils
@@ -106,22 +107,27 @@ object PasswordSpeech {
     }
 
   /**
-   * What Karsa says for [change], with the texts of typing: the character, "a deleted" at a
-   * higher pitch, or "b replaced a".
+   * What Karsa says for [change]: the character, deleted text at a lower pitch (or with "deleted"
+   * when pitch changes are off), or "b replaced a".
    */
   @JvmStatic
-  fun describe(context: Context, change: Change, sayCapital: Boolean): Said =
+  @JvmOverloads
+  fun describe(
+    context: Context,
+    change: Change,
+    sayCapital: Boolean,
+    useIntonation: Boolean = DeleteFeedback.usesPitchChanges(context),
+  ): Said =
     when (change) {
       is Change.Typed -> Said(name(context, change.character, sayCapital), 1f)
       is Change.Passed -> Said(name(context, change.character, sayCapital), 1f)
-      is Change.Deleted ->
+      is Change.Deleted -> {
+        val letter = name(context, change.character, sayCapital)
         Said(
-          context.getString(
-            R.string.template_text_removed,
-            name(context, change.character, sayCapital),
-          ),
-          CHANGED_PITCH,
+          DeleteFeedback.formatDeletedText(context, letter, useIntonation),
+          DeleteFeedback.deletedPitch(useIntonation).toFloat(),
         )
+      }
       is Change.Replaced ->
         Said(
           context.getString(

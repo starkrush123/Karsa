@@ -37,5 +37,9 @@ public class AccessibilitySuitePreferenceCategory extends ComposePreferenceCateg
     return false;
   }
 
+  public boolean isHiddenByCollapse(androidx.preference.Preference preference) {
+    return false;
+  }
+
   public void setCollapsed(boolean collapsed) {}
 }

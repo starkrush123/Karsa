@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- Title of the settings entry and screen that list every screen reader command; each command shows its gestures and keyboard shortcuts. [CHAR LIMIT=40] -->
     <string name="title_pref_commands">Commands</string>
     <!-- Group of commands that activate the focused item or open menus for it. [CHAR LIMIT=40] -->
@@ -76,6 +76,31 @@
     <plurals name="commands_search_results">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> command</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> commands</item>
+    </plurals>
+    <!-- Hint of the search field at the top of the main Karsa settings screen. [CHAR LIMIT=40] -->
+    <string name="settings_search_hint" tools:ignore="MissingTranslation">Search settings</string>
+    <!-- Shown while the settings search index is still loading. [CHAR LIMIT=60] -->
+    <string name="settings_search_loading" tools:ignore="MissingTranslation">Searching settings…</string>
+    <!-- Content description for the button that clears the settings search field. [CHAR LIMIT=40] -->
+    <string name="settings_search_clear" tools:ignore="MissingTranslation">Clear search</string>
+    <!-- Spoken after settings search results are listed on the main settings screen. [CHAR LIMIT=NONE] -->
+    <plurals name="settings_search_results" tools:ignore="MissingTranslation">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> setting</item>
+        <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> settings</item>
+    </plurals>
+    <!-- Hint of the search field at the top of the Gestures screen. [CHAR LIMIT=40] -->
+    <string name="gestures_search_hint" tools:ignore="MissingTranslation">Search gestures</string>
+    <!-- Spoken after gesture search results are listed. [CHAR LIMIT=NONE] -->
+    <plurals name="gestures_search_results" tools:ignore="MissingTranslation">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> gesture</item>
+        <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> gestures</item>
+    </plurals>
+    <!-- Hint of the search field at the top of the Keyboard shortcuts screen. [CHAR LIMIT=40] -->
+    <string name="keyboard_shortcuts_search_hint" tools:ignore="MissingTranslation">Search keyboard shortcuts</string>
+    <!-- Spoken after keyboard shortcut search results are listed. [CHAR LIMIT=NONE] -->
+    <plurals name="keyboard_shortcuts_search_results" tools:ignore="MissingTranslation">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> shortcut</item>
+        <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> shortcuts</item>
     </plurals>
     <!-- Title of the settings entry and screen with braille display and braille keyboard settings. [CHAR LIMIT=40] -->
     <string name="title_pref_braille">Braille</string>

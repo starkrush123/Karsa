@@ -122,4 +122,52 @@ class SettingsSearchTest {
   fun emptyQueryFindsNothing() {
     assertEquals(emptyList<Int>(), SettingsSearch.find(listOf(Candidate("Speech")), SettingsSearch.words("  ")))
   }
+
+  @Test
+  fun exactAndPrefixMatchesOutrankSubstringMatches() {
+    val candidates =
+      listOf(
+        Candidate("Repitch mode"),
+        Candidate("Speech pitch"),
+        Candidate("Pitch"),
+        Candidate("Pitch step"),
+      )
+    assertEquals(listOf(2, 3, 1, 0), SettingsSearch.find(candidates, SettingsSearch.words("pitch")))
+  }
+
+  @Test
+  fun matchesAcrossTitlePathSummaryAndChoices() {
+    val candidates =
+      listOf(
+        Candidate(
+          name = "Use pitch changes",
+          details = listOf("Speak deleted text in a lower-pitched voice"),
+          path = "Speech > Voice",
+        ),
+        Candidate(
+          name = "Capital letters",
+          path = "Verbosity > Text and symbols",
+          keywords = listOf("Do nothing", "Say capital", "Change pitch", "Play sound"),
+        ),
+      )
+    assertEquals(listOf(0), SettingsSearch.find(candidates, SettingsSearch.words("speech pitch")))
+    assertEquals(listOf(1), SettingsSearch.find(candidates, SettingsSearch.words("play sound")))
+    assertEquals(
+      "Play sound\nVerbosity > Text and symbols",
+      SettingsSearch.resultSummary(candidates[1], SettingsSearch.words("play sound")),
+    )
+  }
+
+  @Test
+  fun toleratesSingleTypoAndTransposition() {
+    val candidates =
+      listOf(
+        Candidate("Verbosity"),
+        Candidate("Speech rate"),
+        Candidate("Sound and vibration"),
+      )
+    assertEquals(listOf(0), SettingsSearch.find(candidates, SettingsSearch.words("verbosty")))
+    assertEquals(listOf(2), SettingsSearch.find(candidates, SettingsSearch.words("vibrtaion")))
+    assertEquals(emptyList<Int>(), SettingsSearch.find(candidates, SettingsSearch.words("xyz")))
+  }
 }

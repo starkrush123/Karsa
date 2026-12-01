@@ -248,7 +248,6 @@
   <string name="cannot_copy_feedback">Der er ingen tekst, der kan kopieres. Du skal først markere noget tekst.</string>
   <string name="cannot_paste_feedback">Der er ingen tekst, der kan indsættes. Du skal først kopiere noget tekst.</string>
   <string name="cannot_cut_feedback">Der er ingen tekst, der kan klippes ud. Du skal først markere noget tekst.</string>
-  <string name="cannot_delete_feedback">Der er ingen tekst, der kan slettes. Du skal først markere noget tekst.</string>
   <string name="message_in_reset_keymap_confirm_dialog">Er du sikker på, at du vil nulstille dine genvejstaster for denne tastaturoversigt til deres standardværdier? Denne handling kan ikke fortrydes.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Nulstil</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s i browsertilstand</string>
@@ -1117,9 +1116,6 @@
   <string name="wear_training_typing_text5">Prøv det nedenfor.</string>
   <string name="wear_training_typing_practice_button_content_description">Indtastning med tastatur</string>
   <string name="wear_training_end_tutorial_title">Du er klar til at bruge Karsa</string>
-  <string name="wear_new_feature_page_title">Velkommen til det opdaterede Karsa</string>
-  <string name="wear_new_feature_page_content">Du vil bemærke nogle fejlrettelser og ændringer af, hvordan ting, der fokuseres på, bevæger sig</string>
-  <string name="wear_new_feature_page_button_content_description">Udfør</string>
   <string name="watch_remote_intent_success_confirmation_text">Åbnet på din telefon</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">Tjek forbindelse</string>
   <string name="watch_remote_intent_error_confirmation_text">Tjek, om telefonen har forbindelse.</string>

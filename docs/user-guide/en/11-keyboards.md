@@ -89,7 +89,7 @@ These aren't available on watches. For the file format, see [](#api-item-files).
 
 **Keyboard shortcuts** in Karsa settings has:
 
-- **Search**: finds a command or an arrow key by its name or its keys, and opens its shortcut.
+- **Search keyboard shortcuts**: filters commands and arrow keys in place by name, category, or keys, and opens the shortcut you choose.
 - **Keymap**: **Choose a keymap**, **Choose Karsa key**, **Reset the keymap**, **View system keyboard shortcuts**, **New keymap**, **Export to file**, **Import from file**, and for keymaps that you made, **Rename keymap** and **Delete keymap**. **View system keyboard shortcuts** opens the list of the keyboard shortcuts of Android and the app in use.
 - **Keyboard shortcuts in apps**: shortcuts that run other commands in one app. See [](#keyboards-app-shortcuts).
 - **Keyboard practice**: turns keyboard practice on. See [](#keyboards-practice).
@@ -486,7 +486,7 @@ Android gives screen readers only bullets for the text of a password field, so K
 **Typing** > **Physical keyboard** > **Speak password characters**, off by default: in a password field being edited with the Karsa keyboard, Karsa says:
 
 - Each character typed, such as "capital P", "at" or "1". Characters are named as in other text fields, and capital letters follow **Verbosity** > **Capital letters**.
-- Each character deleted with Backspace or Delete, such as "a deleted".
+- Each character deleted with Backspace or Delete, spoken in a lower-pitched voice when **Use pitch changes** is on, or as "a deleted" when it is off.
 - The character the cursor passes over with Left Arrow or Right Arrow, the trackpad or editing mode.
 - For a key held down for its Alt character, the character and the one it replaced, such as "at replaced a".
 

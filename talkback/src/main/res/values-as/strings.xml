@@ -245,7 +245,6 @@
   <string name="cannot_copy_feedback">প্ৰতিলিপি কৰিবলৈ কোনো পাঠ নাই, প্ৰথমে কিছুমান পাঠ বাছনি কৰক।</string>
   <string name="cannot_paste_feedback">পে’ষ্ট কৰিবলৈ কোনো পাঠ নাই, প্ৰথমে কিছুমান পাঠৰ প্ৰতিলিপি কৰক।</string>
   <string name="cannot_cut_feedback">কাট কৰিবলৈ কোনো পাঠ নাই, প্ৰথমে কিছুমান পাঠ বাছনি কৰক।</string>
-  <string name="cannot_delete_feedback">মচিবলৈ কোনো পাঠ নাই, প্ৰথমে কিছুমান পাঠ বাছনি কৰক।</string>
   <string name="message_in_reset_keymap_confirm_dialog">এই কীমেপৰ শ্বৰ্টকাট কীবোৰ পূৰ্বনিৰ্দ্ধাৰিত ধৰণ অনুসৰি ৰিছেট কৰিব খোজে বুলি আপুনি নিশ্চিতনে? মন কৰিব, এই কাৰ্য শুধৰাব পৰা নাযাব।</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">ৰিছেট কৰক</string>
   <string name="template_keycombo_menu_browse_mode_command">ব্ৰাউজ ম’ডত %1$s</string>
@@ -1114,9 +1113,6 @@
   <string name="wear_training_typing_text5">এইটো তলত কৰি চাওক।</string>
   <string name="wear_training_typing_practice_button_content_description">কীব’ৰ্ডৰ জৰিয়তে টাইপ কৰা</string>
   <string name="wear_training_end_tutorial_title">আপুনি Karsa ব্যৱহাৰ কৰা আৰম্ভ কৰিবলৈ সাজু</string>
-  <string name="wear_new_feature_page_title">আপডে’ট কৰা Karsaলৈ স্বাগতম</string>
-  <string name="wear_new_feature_page_content">আপুনি কিছুমান বাগ সমাধান আৰু ফ’কাছ কেনেকৈ গতি কৰে সেই বিষয়ে সালসলনি দেখা পাব</string>
-  <string name="wear_new_feature_page_button_content_description">সমাপ্ত কৰক</string>
   <string name="watch_remote_intent_success_confirmation_text">আপোনাৰ ফ’নত খোলা হৈছে</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">সংযোগ পৰীক্ষা কৰক</string>
   <string name="watch_remote_intent_error_confirmation_text">অনুগ্ৰহ কৰি, ফ’নটো সংযোগ কৰি থোৱা আছেনে নাই সেয়া পৰীক্ষা কৰক।</string>

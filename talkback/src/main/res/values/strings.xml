@@ -1823,7 +1823,6 @@
     <!-- Edit action failure message, when user tries to cut with no text selected [CHAR_LIMIT=100] -->
     <string name="cannot_cut_feedback">No text to cut, select some text first.</string>
     <!-- Edit action failure message, when user tries to delete with no text selected [CHAR_LIMIT=100] -->
-    <string name="cannot_delete_feedback">No text to delete, select some text first.</string>
     <!-- Message in confirm dialog to reset keymap -->
     <string name="message_in_reset_keymap_confirm_dialog">Are you sure you would like to reset your shortcut keys for this keymap to their default values? Please note, this action cannot be undone.</string>
     <!-- Reset button in confirm dialog to reset keymap -->
@@ -1941,7 +1940,7 @@
       Source: Summary subtext for the "Use pitch changes" setting.
       Description: Explains that feedback from the keyboard, e.g. when a user deletes an "A" and the phone speaks "A deleted", will be spoken in a higer pitched voice. [CHAR LIMIT=NONE]
     -->
-    <string name="summary_pref_intonation">Speak deleted letters in a higher-pitched voice</string>
+    <string name="summary_pref_intonation">Speak deleted text in a lower-pitched voice</string>
     <!--
       Source: Preference category for braille display feature.
       Description: Contains preferences of braille display related settings. [CHAR LIMIT=35]
@@ -5935,13 +5934,6 @@
   <string name="wear_training_typing_practice_button_content_description">Typing with keyboard</string>
   <!-- The title of End of tutorial page for Wear. [CHAR_LIMIT=180] -->
   <string name="wear_training_end_tutorial_title">You\'re ready to start using Karsa</string>
-
-  <!-- The title for the What's new page. [CHAR_LIMIT=150] -->
-  <string name="wear_new_feature_page_title">Welcome to the updated Karsa</string>
-  <!-- The content for the What's new page. [CHAR_LIMIT=NONE] -->
-  <string name="wear_new_feature_page_content">You\'ll notice some bug fixes and changes to how the focus moves</string>
-  <!-- The content description for the action button in the What's new page. [CHAR_LIMIT=NONE] -->
-  <string name="wear_new_feature_page_button_content_description">Finish</string>
 
   <!-- Message for successful state of confirmation overlay. [CHAR_LIMIT=120] -->
   <string name="watch_remote_intent_success_confirmation_text">Opened on your phone</string>

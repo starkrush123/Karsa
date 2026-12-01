@@ -248,7 +248,6 @@
   <string name="cannot_copy_feedback">Nuk ka tekst për të kopjuar. Zgjidh një tekst në fillim.</string>
   <string name="cannot_paste_feedback">Nuk ka tekst për të ngjitur, kopjo disa tekste në fillim.</string>
   <string name="cannot_cut_feedback">Nuk ka tekst për të prerë. Zgjidh një tekst në fillim.</string>
-  <string name="cannot_delete_feedback">Nuk ka tekst për të fshirë. Zgjidh një tekst në fillim.</string>
   <string name="message_in_reset_keymap_confirm_dialog">Je i sigurt që dëshiron të rivendosësh tastet e shkurtoreve për këtë hartë tastesh te vlerat e tyre të parazgjedhura? Ki parasysh se ky veprim nuk mund të zhbëhet.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Rivendos</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s në modalitetin e shfletimit</string>
@@ -1117,9 +1116,6 @@
   <string name="wear_training_typing_text5">Provoje më poshtë.</string>
   <string name="wear_training_typing_practice_button_content_description">Të shkruarit me tastierë</string>
   <string name="wear_training_end_tutorial_title">Je gati të fillosh përdorimin e Karsa</string>
-  <string name="wear_new_feature_page_title">Mirë se vjen në versionin e përditësuar të Karsa</string>
-  <string name="wear_new_feature_page_content">Do të vëresh disa rregullime defektesh në kod dhe ndryshime në mënyrën se si lëviz fokusi</string>
-  <string name="wear_new_feature_page_button_content_description">Përfundo</string>
   <string name="watch_remote_intent_success_confirmation_text">U hap në telefonin tënd</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">Kontrollo lidhjen</string>
   <string name="watch_remote_intent_error_confirmation_text">Kontrollo nëse telefoni është i lidhur.</string>

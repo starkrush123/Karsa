@@ -208,6 +208,7 @@ public class GlobalVariables extends TimedFlags implements ParseTree.VariableDel
   private boolean speakRoles = true;
   private boolean speakCollectionInfo = true;
   private boolean speakGridInfo = true;
+  private boolean useIntonation = true;
 
   public static final String TABLE_HEADERS_BEFORE = "before";
   public static final String TABLE_HEADERS_AFTER = "after";
@@ -915,6 +916,25 @@ public class GlobalVariables extends TimedFlags implements ParseTree.VariableDel
   /** Returns if either soft or hard keyboard is active. */
   public boolean isKeyBoardActive() {
     return KeyboardUtils.isKeyboardActive(mService);
+  }
+
+  /** Returns whether pitch changes for deleted text are enabled. */
+  public boolean getUseIntonation() {
+    return useIntonation;
+  }
+
+  /** Sets whether pitch changes for deleted text are enabled. */
+  public void setUseIntonation(boolean value) {
+    useIntonation = value;
+  }
+
+  /** Returns the node that currently has input focus, or null if unavailable. */
+  public @Nullable AccessibilityNodeInfoCompat getInputFocusedNode() {
+    if (mService == null) {
+      return null;
+    }
+    return AccessibilityNodeInfoUtils.toCompat(
+        mService.findFocus(android.view.accessibility.AccessibilityNodeInfo.FOCUS_INPUT));
   }
 
   /** Returns if the current focus is in scrollable node. */

@@ -16,70 +16,82 @@
 
 package com.google.android.accessibility.talkback.preference.search
 
+import android.content.Context
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.text.InputType
+import android.util.TypedValue
+import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.inputmethod.EditorInfo
-import android.widget.FrameLayout
-import androidx.appcompat.app.AlertDialog
-import androidx.fragment.app.Fragment
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
+import android.view.inputmethod.InputMethodManager
+import android.widget.ImageButton
+import android.widget.LinearLayout
+import androidx.annotation.PluralsRes
+import androidx.annotation.StringRes
+import androidx.core.widget.ImageViewCompat
+import androidx.core.widget.doAfterTextChanged
 import androidx.preference.Preference
+import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceGroup
+import androidx.preference.PreferenceScreen
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.accessibility.material.preference.AccessibilitySuitePreference
 import com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory
 import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils
 import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity.TalkBackSubSettings
 import com.google.android.accessibility.utils.preference.BasePreferencesActivity.FRAGMENT_ARGS
 import com.google.android.accessibility.utils.preference.BasePreferencesActivity.FRAGMENT_NAME
 import com.google.android.accessibility.utils.widget.KeyboardSafeEditText
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.text.Normalizer
 import java.util.Locale
 import java.util.function.Consumer
 import java.util.function.Predicate
+import kotlin.math.abs
+import kotlin.math.min
 
 /**
- * Search in settings: Search on the main settings screen finds settings and commands on every
- * screen, and Search on a long screen finds its rows. Search asks for a text in a dialog, and lists
- * what has every word of it in another, to choose from.
+ * Inline search for Karsa settings: searches across every settings screen and command from the
+ * main settings screen, and filters long screens such as Gestures and Keyboard shortcuts in place.
  */
 object SettingsSearch {
 
   /** Argument of a settings screen: the key of the preference to scroll to and focus. */
   const val ARG_FOUND_KEY = "settings_search_found_key"
 
-  /** Key of the Search item, which search doesn't list. */
-  const val SEARCH_KEY = "pref_settings_search"
-
   private const val PATH_SEPARATOR = " > "
   private const val DETAILS_LENGTH = 120
-
-  /** How many times showing a found preference looks up its row before it gives up. */
   private const val SHOW_TRIES = 3
+  private const val UPDATE_DELAY_MS = 250L
+  private const val MAX_INLINE_RESULTS = 100
+  private const val MIN_TOUCH_TARGET_DP = 48
 
   private val MARKS = Regex("\\p{Mn}+")
   private val SPACES = Regex("\\s+")
+  private val WORD_SPLIT = Regex("[^\\p{L}\\p{N}]+")
 
   /** Something search can find. */
   class Candidate
   @JvmOverloads
   constructor(
-    /** Matched first: candidates that have every word in their name are listed first. */
+    /** Primary title; exact and prefix matches here rank highest. */
     val name: CharSequence,
-    /** Also matched, and listed when the name alone doesn't match, or [alwaysShowDetails]. */
+    /** Secondary details such as preference summary or assigned command. */
     val details: List<CharSequence?> = emptyList(),
-    /** Where it is, listed on its own line. */
+    /** Screen and category path shown under the title. */
     val path: CharSequence? = null,
     val alwaysShowDetails: Boolean = false,
+    /** Additional searchable labels such as list preference choices. */
+    val keywords: List<CharSequence?> = emptyList(),
   )
 
   /** A settings screen that shows the preferences of its XML as rows with other keys. */
@@ -88,9 +100,36 @@ object SettingsSearch {
     fun foundKey(key: String): String
   }
 
-  /** Receives the index of the chosen candidate. */
-  fun interface OnChoose {
-    fun choose(index: Int)
+  /** Receives query changes from an inline search bar. */
+  fun interface QueryListener {
+    fun onQueryChanged(query: String, announce: Boolean)
+  }
+
+  /** Controls an inline search bar attached above a preference list. */
+  class SearchBar internal constructor(
+    val container: View,
+    private val field: KeyboardSafeEditText,
+    private val clearButton: ImageButton,
+    private val handler: Handler,
+    private val pendingUpdate: Runnable,
+  ) {
+    fun setQuery(query: String) {
+      if (field.text?.toString() != query) {
+        field.setText(query)
+        field.setSelection(query.length)
+      }
+      clearButton.visibility = if (query.isEmpty()) View.GONE else View.VISIBLE
+    }
+
+    fun clear() {
+      handler.removeCallbacks(pendingUpdate)
+      setQuery("")
+      field.requestFocus()
+    }
+
+    fun destroy() {
+      handler.removeCallbacks(pendingUpdate)
+    }
   }
 
   /** Returns [text] in lower case, without accents, with single spaces, for matching. */
@@ -119,28 +158,217 @@ object SettingsSearch {
   }
 
   /**
-   * Returns the indexes of the [candidates] that have every one of [words], those with all of them
-   * in their names first, each group in the order of [candidates].
+   * Returns the indexes of the [candidates] that match every word in [words], ranked by match
+   * accuracy: exact title, title prefix, title word match, title substring, cross-field match
+   * (title, choices, path, summary), and typo-tolerant match last. Ties preserve input order.
    */
   @JvmStatic
   fun find(candidates: List<Candidate>, words: List<String>): List<Int> {
-    val inName = mutableListOf<Int>()
-    val elsewhere = mutableListOf<Int>()
+    if (words.isEmpty()) {
+      return emptyList()
+    }
+    val phrase = words.joinToString(" ")
+    val scored = ArrayList<ScoredCandidate>()
     candidates.forEachIndexed { index, candidate ->
-      when {
-        matches(words, listOf(candidate.name)) -> inName += index
-        matches(words, listOf(candidate.name) + candidate.details) -> elsewhere += index
+      val score = scoreCandidate(candidate, words, phrase, index)
+      if (score != null) {
+        scored += score
       }
     }
-    return inName + elsewhere
+    scored.sort()
+    return scored.map { it.index }
+  }
+
+  private class ScoredCandidate(
+    val index: Int,
+    val tier: Int,
+    val fieldScore: Int,
+    val nameHits: Int,
+  ) : Comparable<ScoredCandidate> {
+    override fun compareTo(other: ScoredCandidate): Int {
+      if (tier != other.tier) return other.tier.compareTo(tier)
+      if (fieldScore != other.fieldScore) return other.fieldScore.compareTo(fieldScore)
+      if (nameHits != other.nameHits) return other.nameHits.compareTo(nameHits)
+      return index.compareTo(other.index)
+    }
+  }
+
+  private class FieldText(val normalized: String, val tokens: List<String>)
+
+  private fun fieldText(text: CharSequence?): FieldText {
+    val norm = normalize(text)
+    if (norm.isEmpty()) return FieldText("", emptyList())
+    return FieldText(norm, WORD_SPLIT.split(norm).filter { it.isNotEmpty() })
+  }
+
+  private fun fieldText(texts: List<CharSequence?>): FieldText {
+    if (texts.isEmpty()) return FieldText("", emptyList())
+    val norm = texts.map { normalize(it) }.filter { it.isNotEmpty() }.joinToString(" ")
+    if (norm.isEmpty()) return FieldText("", emptyList())
+    return FieldText(norm, WORD_SPLIT.split(norm).filter { it.isNotEmpty() })
+  }
+
+  private const val MATCH_NONE = 0
+  private const val MATCH_TYPO = 1
+  private const val MATCH_SUBSTRING = 2
+  private const val MATCH_PREFIX = 3
+  private const val MATCH_EXACT = 4
+
+  private fun matchWord(word: String, field: FieldText): Int {
+    if (field.normalized.isEmpty()) return MATCH_NONE
+    var best = MATCH_NONE
+    for (token in field.tokens) {
+      if (token == word) return MATCH_EXACT
+      if (token.startsWith(word) && best < MATCH_PREFIX) {
+        best = MATCH_PREFIX
+      }
+    }
+    if (best >= MATCH_PREFIX) return best
+    if (field.normalized.contains(word)) return MATCH_SUBSTRING
+    if (word.length >= 4 && matchesWithTypo(word, field.tokens)) {
+      return MATCH_TYPO
+    }
+    return MATCH_NONE
+  }
+
+  private fun matchesWithTypo(word: String, tokens: List<String>): Boolean {
+    val maxEdits = if (word.length >= 7) 2 else 1
+    for (token in tokens) {
+      if (token.length < 3 || abs(token.length - word.length) > maxEdits) continue
+      val distance = damerauLevenshtein(word, token, maxEdits)
+      if (distance <= maxEdits) {
+        // Require the first letter to match when allowing two edits so unrelated long words stay out.
+        if (distance <= 1 || token[0] == word[0]) {
+          return true
+        }
+      }
+    }
+    return false
+  }
+
+  /** Restricted Damerau-Levenshtein distance, returning a value above [limit] early when exceeded. */
+  internal fun damerauLevenshtein(a: String, b: String, limit: Int): Int {
+    val lenA = a.length
+    val lenB = b.length
+    if (abs(lenA - lenB) > limit) return limit + 1
+    val d = Array(lenA + 1) { IntArray(lenB + 1) }
+    for (i in 0..lenA) d[i][0] = i
+    for (j in 0..lenB) d[0][j] = j
+    for (i in 1..lenA) {
+      var rowMin = limit + 1
+      for (j in 1..lenB) {
+        val cost = if (a[i - 1] == b[j - 1]) 0 else 1
+        var value = min(min(d[i - 1][j] + 1, d[i][j - 1] + 1), d[i - 1][j - 1] + cost)
+        if (i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]) {
+          value = min(value, d[i - 2][j - 2] + 1)
+        }
+        d[i][j] = value
+        if (value < rowMin) rowMin = value
+      }
+      if (rowMin > limit) return limit + 1
+    }
+    return d[lenA][lenB]
+  }
+
+  private fun scoreCandidate(
+    candidate: Candidate,
+    words: List<String>,
+    phrase: String,
+    index: Int,
+  ): ScoredCandidate? {
+    val nameField = fieldText(candidate.name)
+    val keywordField = fieldText(candidate.keywords)
+    val pathField = fieldText(candidate.path)
+    val detailField = fieldText(candidate.details)
+
+    var allInName = true
+    var allInNameWordBoundary = true
+    var anyTypo = false
+    var nameHits = 0
+    var fieldScore = 0
+
+    for (word in words) {
+      val inName = matchWord(word, nameField)
+      val inKeywords = matchWord(word, keywordField)
+      val inPath = matchWord(word, pathField)
+      val inDetails = matchWord(word, detailField)
+
+      if (inName >= MATCH_SUBSTRING) {
+        nameHits++
+        if (inName < MATCH_PREFIX) {
+          allInNameWordBoundary = false
+        }
+      } else {
+        allInName = false
+        allInNameWordBoundary = false
+      }
+
+      // Pick the strongest direct match across fields; only fall back to typo if no field matched directly.
+      val directScore =
+        maxOf(
+          if (inName >= MATCH_SUBSTRING) inName * 16 else 0,
+          if (inKeywords >= MATCH_SUBSTRING) inKeywords * 10 else 0,
+          if (inPath >= MATCH_SUBSTRING) inPath * 8 else 0,
+          if (inDetails >= MATCH_SUBSTRING) inDetails * 6 else 0,
+        )
+      if (directScore > 0) {
+        fieldScore += directScore
+      } else {
+        val typoScore =
+          maxOf(
+            if (inName == MATCH_TYPO) 4 else 0,
+            if (inKeywords == MATCH_TYPO) 3 else 0,
+            if (inPath == MATCH_TYPO) 2 else 0,
+            if (inDetails == MATCH_TYPO) 1 else 0,
+          )
+        if (typoScore == 0) {
+          return null
+        }
+        anyTypo = true
+        fieldScore += typoScore
+      }
+    }
+
+    val tier =
+      when {
+        !anyTypo && nameField.normalized == phrase -> 6
+        !anyTypo && nameField.normalized.startsWith(phrase) -> 5
+        !anyTypo && allInName && allInNameWordBoundary -> 4
+        !anyTypo && allInName -> 3
+        !anyTypo -> 2
+        else -> 1
+      }
+    return ScoredCandidate(index, tier, fieldScore, nameHits)
   }
 
   /** Returns the text that lists [candidate] among the results for [words]. */
   @JvmStatic
   fun label(candidate: Candidate, words: List<String>): CharSequence {
     val lines = mutableListOf(candidate.name.toString())
-    if (candidate.alwaysShowDetails || !matches(words, listOf(candidate.name))) {
-      val details = candidate.details.filterNot { it.isNullOrBlank() }.joinToString(", ")
+    val summary = resultSummary(candidate, words)
+    if (!summary.isNullOrEmpty()) {
+      lines += summary.toString()
+    }
+    return lines.joinToString("\n")
+  }
+
+  /** Returns the summary shown beneath [candidate]'s title in an inline search result row. */
+  @JvmStatic
+  fun resultSummary(candidate: Candidate, words: List<String>): CharSequence? {
+    val lines = mutableListOf<String>()
+    val nameMatchesDirectly = matches(words, listOf(candidate.name))
+    if (candidate.alwaysShowDetails || !nameMatchesDirectly) {
+      val matchedChoice =
+        candidate.keywords.firstOrNull { keyword ->
+          val field = fieldText(keyword)
+          words.any { matchWord(it, field) >= MATCH_TYPO }
+        }
+      val details =
+        (candidate.details + listOfNotNull(matchedChoice))
+          .filterNot { it.isNullOrBlank() }
+          .map { it.toString().trim() }
+          .distinct()
+          .joinToString(", ")
       if (details.isNotEmpty()) {
         lines +=
           if (details.length > DETAILS_LENGTH) details.take(DETAILS_LENGTH).trimEnd() + "…"
@@ -148,22 +376,19 @@ object SettingsSearch {
       }
     }
     candidate.path?.takeIf { it.isNotEmpty() }?.let { lines += it.toString() }
-    return lines.joinToString("\n")
+    return lines.takeIf { it.isNotEmpty() }?.joinToString("\n")
   }
 
   /** What the search field does with an editor action. */
   internal enum class EditorAction {
     SEARCH,
-    /** Takes the action without searching. */
     CONSUME,
-    /** Leaves the action to the field. */
     IGNORE,
   }
 
   /**
-   * Returns what the search field does with the editor action [actionId], which comes with a key
-   * event of [keyAction] and [repeatCount] for Enter on a physical keyboard: such an Enter
-   * searches when pressed, and is consumed when released, so that it doesn't move focus.
+   * Returns what the search field does with [actionId], which comes with [keyAction] and
+   * [repeatCount] for Enter on a physical keyboard.
    */
   internal fun editorAction(actionId: Int, keyAction: Int?, repeatCount: Int): EditorAction =
     when (actionId) {
@@ -183,198 +408,460 @@ object SettingsSearch {
   /** Returns [titles] as a path of screens and categories. */
   @JvmStatic fun path(titles: List<CharSequence>): String = titles.joinToString(PATH_SEPARATOR)
 
-  /** Adds Search at the top of [screen], which runs [onClick]. */
-  @JvmStatic
-  fun addSearchItem(screen: PreferenceGroup, onClick: Runnable) {
-    val item = AccessibilitySuitePreference(screen.context)
-    item.key = SEARCH_KEY
-    item.isPersistent = false
-    item.order = -1
-    item.setTitle(android.R.string.search_go)
-    item.setOnPreferenceClickListener {
-      onClick.run()
-      true
-    }
-    screen.addPreference(item)
-  }
-
   /**
-   * Asks for a text, and lists the [candidates] that have its words, or says there are no results
-   * and keeps asking. [candidates] is read once, when the dialog opens.
+   * Wraps [listView] with an inline search bar pinned at the top, including a Clear button that
+   * appears while the field has text.
    */
   @JvmStatic
-  fun search(fragment: Fragment, candidates: () -> List<Candidate>, onChoose: OnChoose) =
-    searchLoaded(
-      fragment,
-      { deliver ->
-        deliver(candidates())
-        null
-      },
-      onChoose,
-    )
+  @JvmOverloads
+  fun wrapWithSearchBar(
+    context: Context,
+    listView: View,
+    @StringRes hintRes: Int,
+    initialQuery: String,
+    listener: QueryListener,
+    onFocusSearch: Runnable? = null,
+  ): SearchBar {
+    val density = context.resources.displayMetrics.density
+    val padding = (16 * density).toInt()
+    val minTarget = (MIN_TOUCH_TARGET_DP * density).toInt()
+    val handler = Handler(Looper.getMainLooper())
+    var currentQuery = initialQuery
+    val pendingUpdate = Runnable { listener.onQueryChanged(currentQuery, true) }
 
-  /**
-   * Like [search], with candidates that [load] starts finding when the dialog opens, and passes to
-   * its argument on the main thread. [load] returns what stops it when the dialog closes first, or
-   * null. A search made before the candidates arrive runs when they do.
-   */
-  private fun searchLoaded(
-    fragment: Fragment,
-    load: (deliver: (List<Candidate>) -> Unit) -> Runnable?,
-    onChoose: OnChoose,
-  ) {
-    val activity = fragment.requireActivity()
-    val title = activity.getString(android.R.string.search_go)
-    val padding = (20 * activity.resources.displayMetrics.density).toInt()
-    val edit =
-      KeyboardSafeEditText(activity).apply {
-        hint = title
+    val clearButton =
+      ImageButton(context).apply {
+        setImageResource(android.R.drawable.ic_menu_close_clear_cancel)
+        contentDescription = context.getString(R.string.settings_search_clear)
+        val selectableBg = TypedValue()
+        if (
+          context.theme.resolveAttribute(
+            android.R.attr.selectableItemBackgroundBorderless,
+            selectableBg,
+            true,
+          )
+        ) {
+          setBackgroundResource(selectableBg.resourceId)
+        } else {
+          background = null
+        }
+        val tint = TypedValue()
+        if (context.theme.resolveAttribute(android.R.attr.textColorSecondary, tint, true)) {
+          val color =
+            if (tint.resourceId != 0) context.getColor(tint.resourceId) else tint.data
+          ImageViewCompat.setImageTintList(this, ColorStateList.valueOf(color))
+        }
+        minimumWidth = minTarget
+        minimumHeight = minTarget
+        visibility = if (initialQuery.isEmpty()) View.GONE else View.VISIBLE
+      }
+
+    val field =
+      KeyboardSafeEditText(context).apply {
+        hint = context.getString(hintRes)
         inputType = InputType.TYPE_CLASS_TEXT
         imeOptions = EditorInfo.IME_ACTION_SEARCH
         isSingleLine = true
-      }
-    val layout =
-      FrameLayout(activity).apply {
-        setPadding(padding, padding / 2, padding, 0)
-        addView(edit, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-      }
-    val dialog =
-      MaterialAlertDialogBuilder(activity)
-        .setTitle(title)
-        .setView(layout)
-        .setPositiveButton(android.R.string.ok, null)
-        .setNegativeButton(android.R.string.cancel, null)
-        .create()
-    var all: List<Candidate>? = null
-    var pending = false
-    val run = search@{
-      val query = edit.text?.toString()?.trim().orEmpty()
-      val words = words(query)
-      val loaded = all
-      if (words.isNotEmpty() && loaded == null) {
-        pending = true
-        return@search
-      }
-      val candidates = loaded.orEmpty()
-      // Nothing is found without words, which also says so.
-      val found = find(candidates, words)
-      if (found.isEmpty()) {
-        edit.error = activity.getString(R.string.keyboard_shortcuts_no_results)
-      } else {
-        dialog.dismiss()
-        val labels = found.map { label(candidates[it], words) }.toTypedArray()
-        MaterialAlertDialogBuilder(activity)
-          .setTitle(query)
-          .setItems(labels) { _, which -> onChoose.choose(found[which]) }
-          .setNegativeButton(android.R.string.cancel, null)
-          .show()
-      }
-    }
-    dialog.setOnShowListener {
-      dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener { run() }
-    }
-    edit.setOnEditorActionListener { _, actionId, event ->
-      when (editorAction(actionId, event?.action, event?.repeatCount ?: 0)) {
-        EditorAction.SEARCH -> {
-          run()
-          true
+        isSaveEnabled = false
+        minHeight = minTarget
+        setText(initialQuery)
+        setSelection(initialQuery.length)
+        setOnFocusChangeListener { _, hasFocus ->
+          if (hasFocus) {
+            onFocusSearch?.run()
+          }
         }
-        EditorAction.CONSUME -> true
-        EditorAction.IGNORE -> false
-      }
-    }
-    var stop: Runnable? = null
-    val closeWithScreen = LifecycleEventObserver { _, event ->
-      if (event == Lifecycle.Event.ON_DESTROY) {
-        dialog.dismiss()
-      }
-    }
-    dialog.setOnDismissListener {
-      stop?.run()
-      stop = null
-      fragment.lifecycle.removeObserver(closeWithScreen)
-    }
-    fragment.lifecycle.addObserver(closeWithScreen)
-    dialog.show()
-    edit.requestFocus()
-    stop =
-      load { candidates ->
-        if (dialog.isShowing && fragment.isAdded) {
-          all = candidates
-          if (pending) {
-            pending = false
-            run()
+        doAfterTextChanged { text ->
+          currentQuery = text?.toString().orEmpty()
+          clearButton.visibility = if (currentQuery.isEmpty()) View.GONE else View.VISIBLE
+          handler.removeCallbacks(pendingUpdate)
+          if (currentQuery.trim().isEmpty()) {
+            listener.onQueryChanged(currentQuery, false)
+          } else {
+            handler.postDelayed(pendingUpdate, UPDATE_DELAY_MS)
+          }
+        }
+        setOnEditorActionListener { view, actionId, event ->
+          when (editorAction(actionId, event?.action, event?.repeatCount ?: 0)) {
+            EditorAction.SEARCH -> {
+              handler.removeCallbacks(pendingUpdate)
+              listener.onQueryChanged(currentQuery, true)
+              (context.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager)
+                ?.hideSoftInputFromWindow(view.windowToken, 0)
+              true
+            }
+            EditorAction.CONSUME -> true
+            EditorAction.IGNORE -> false
           }
         }
       }
+
+    val bar = SearchBar(LinearLayout(context), field, clearButton, handler, pendingUpdate)
+    clearButton.setOnClickListener { bar.clear() }
+
+    val row =
+      LinearLayout(context).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        setPadding(padding, padding / 2, padding / 2, 0)
+        addView(field, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        addView(clearButton, LinearLayout.LayoutParams(minTarget, minTarget))
+      }
+
+    val container = bar.container as LinearLayout
+    container.orientation = LinearLayout.VERTICAL
+    container.addView(
+      row,
+      LinearLayout.LayoutParams(
+        ViewGroup.LayoutParams.MATCH_PARENT,
+        ViewGroup.LayoutParams.WRAP_CONTENT,
+      ),
+    )
+    container.addView(listView, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+    return bar
   }
 
   /**
-   * Searches the rows of [fragment]'s screen that [include] accepts, by title and summary, and
-   * calls [open] with the row chosen.
+   * Inline global search controller for the main settings screen: indexes every settings screen and
+   * command in the background and replaces the preference list with ranked matches while a query is
+   * typed.
    */
-  @JvmStatic
-  fun searchRows(
-    fragment: PreferenceFragmentCompat,
-    include: Predicate<Preference>,
-    open: Consumer<Preference>,
+  class GlobalSearchController(
+    private val fragment: PreferenceFragmentCompat,
+    private val rootScreen: PreferenceScreen,
   ) {
-    val rows = mutableListOf<Preference>()
-    collectRows(fragment.preferenceScreen ?: return, include, rows)
-    search(
-      fragment,
-      {
+    private var query = ""
+    private var shownQuery: String? = null
+    private var entries: List<SettingsIndex.Entry>? = null
+    private var candidates: List<Candidate> = emptyList()
+    private var stopLoading: Runnable? = null
+    private var searchBar: SearchBar? = null
+
+    fun restoreQuery(savedInstanceState: Bundle?) {
+      query = savedInstanceState?.getString(STATE_QUERY).orEmpty()
+    }
+
+    fun saveQuery(outState: Bundle) {
+      outState.putString(STATE_QUERY, query)
+    }
+
+    fun wrapView(listView: View): View {
+      val context = fragment.requireContext()
+      val bar =
+        wrapWithSearchBar(
+          context = context,
+          listView = listView,
+          hintRes = R.string.settings_search_hint,
+          initialQuery = query,
+          listener = { newQuery, announce ->
+            query = newQuery
+            update(announce)
+          },
+          onFocusSearch = { ensureIndexStarted() },
+        )
+      searchBar = bar
+      if (words(query).isNotEmpty()) {
+        ensureIndexStarted()
+        update(announce = false)
+      }
+      return bar.container
+    }
+
+    fun destroyView() {
+      stopLoading?.run()
+      stopLoading = null
+      searchBar?.destroy()
+      searchBar = null
+      shownQuery = null
+    }
+
+    private fun ensureIndexStarted() {
+      if (entries != null || stopLoading != null || !fragment.isAdded) {
+        return
+      }
+      val context = fragment.context ?: return
+      stopLoading =
+        SettingsIndex.buildInBackground(context) { built ->
+          stopLoading = null
+          if (!fragment.isAdded) return@buildInBackground
+          entries = built
+          candidates =
+            built.map { entry ->
+              Candidate(
+                name = entry.title,
+                details = listOfNotNull(entry.summary),
+                path = path(entry.path),
+                keywords = entry.choices?.map { it.second }.orEmpty(),
+              )
+            }
+          if (words(query).isNotEmpty()) {
+            shownQuery = null
+            update(announce = true)
+          }
+        }
+    }
+
+    private fun update(announce: Boolean) {
+      val context = fragment.context ?: return
+      val trimmed = query.trim()
+      val queryWords = words(trimmed)
+      if (queryWords.isEmpty()) {
+        shownQuery = null
+        if (fragment.preferenceScreen !== rootScreen) {
+          fragment.preferenceScreen = rootScreen
+        }
+        return
+      }
+      ensureIndexStarted()
+      val loaded = entries
+      if (loaded == null) {
+        val loadingScreen = fragment.preferenceManager.createPreferenceScreen(context)
+        loadingScreen.addPreference(
+          AccessibilitySuitePreference(context).apply {
+            key = "pref_settings_search_loading"
+            isPersistent = false
+            isSelectable = false
+            isIconSpaceReserved = false
+            title = context.getString(R.string.settings_search_loading)
+          }
+        )
+        fragment.preferenceScreen = loadingScreen
+        return
+      }
+      if (trimmed == shownQuery) {
+        return
+      }
+      shownQuery = trimmed
+      val found = find(candidates, queryWords)
+      val resultsScreen = fragment.preferenceManager.createPreferenceScreen(context)
+      if (found.isEmpty()) {
+        resultsScreen.addPreference(
+          AccessibilitySuitePreference(context).apply {
+            key = "pref_settings_search_empty"
+            isPersistent = false
+            isSelectable = false
+            isIconSpaceReserved = false
+            title = context.getString(R.string.keyboard_shortcuts_no_results)
+          }
+        )
+      } else {
+        for (idx in found.take(MAX_INLINE_RESULTS)) {
+          val entry = loaded[idx]
+          val candidate = candidates[idx]
+          resultsScreen.addPreference(
+            AccessibilitySuitePreference(context).apply {
+              key = "pref_settings_search_result_$idx"
+              isPersistent = false
+              isIconSpaceReserved = false
+              title = entry.title
+              summary = resultSummary(candidate, queryWords)
+              setOnPreferenceClickListener {
+                openFromMain(entry)
+                true
+              }
+            }
+          )
+        }
+      }
+      fragment.preferenceScreen = resultsScreen
+      fragment.listView?.scrollToPosition(0)
+      if (announce) {
+        announceCount(context, R.plurals.settings_search_results, found.size)
+      }
+    }
+
+    private fun openFromMain(entry: SettingsIndex.Entry) {
+      if (!fragment.isAdded) return
+      if (entry.screen == fragment.javaClass.name && entry.args.isEmpty && entry.key != null) {
+        val target = rootScreen.findPreference<Preference>(entry.key)
+        val destination = target?.fragment
+        if (!destination.isNullOrEmpty()) {
+          fragment.startActivity(
+            Intent(fragment.requireContext(), TalkBackSubSettings::class.java)
+              .putExtra(FRAGMENT_NAME, destination)
+              .putExtra(FRAGMENT_ARGS, Bundle(target.extras))
+          )
+          return
+        }
+        val intent = target?.intent
+        if (intent != null) {
+          fragment.startActivity(intent)
+          return
+        }
+        query = ""
+        shownQuery = null
+        searchBar?.setQuery("")
+        fragment.preferenceScreen = rootScreen
+        show(fragment, entry.key)
+        return
+      }
+      open(fragment, entry)
+    }
+  }
+
+  /**
+   * Inline row filter controller for long preference screens such as Gestures and Keyboard
+   * shortcuts.
+   */
+  class RowsSearchController(
+    private val fragment: PreferenceFragmentCompat,
+    private var rootScreen: PreferenceScreen,
+    @StringRes private val hintRes: Int,
+    @PluralsRes private val resultsPluralRes: Int,
+    private val include: Predicate<Preference>,
+    private val openRow: Consumer<Preference>,
+  ) {
+    private var query = ""
+    private var shownQuery: String? = null
+    private var searchBar: SearchBar? = null
+
+    fun setRootScreen(screen: PreferenceScreen) {
+      rootScreen = screen
+    }
+
+    fun restoreQuery(savedInstanceState: Bundle?) {
+      query = savedInstanceState?.getString(STATE_QUERY).orEmpty()
+    }
+
+    fun saveQuery(outState: Bundle) {
+      outState.putString(STATE_QUERY, query)
+    }
+
+    fun wrapView(listView: View): View {
+      val context = fragment.requireContext()
+      val bar =
+        wrapWithSearchBar(
+          context = context,
+          listView = listView,
+          hintRes = hintRes,
+          initialQuery = query,
+          listener = { newQuery, announce ->
+            query = newQuery
+            update(announce, force = false)
+          },
+        )
+      searchBar = bar
+      if (words(query).isNotEmpty()) {
+        update(announce = false, force = true)
+      }
+      return bar.container
+    }
+
+    /** Refreshes displayed summaries after a preference value changes while filtering. */
+    fun refreshIfActive() {
+      if (words(query).isNotEmpty()) {
+        update(announce = false, force = true)
+      }
+    }
+
+    fun destroyView() {
+      searchBar?.destroy()
+      searchBar = null
+      shownQuery = null
+    }
+
+    private fun update(announce: Boolean, force: Boolean) {
+      val context = fragment.context ?: return
+      val trimmed = query.trim()
+      val queryWords = words(trimmed)
+      if (queryWords.isEmpty()) {
+        shownQuery = null
+        if (fragment.preferenceScreen !== rootScreen) {
+          fragment.preferenceScreen = rootScreen
+        }
+        return
+      }
+      if (!force && trimmed == shownQuery) {
+        return
+      }
+      shownQuery = trimmed
+      val rows = mutableListOf<IndexedRow>()
+      collectRows(rootScreen, emptyList(), include, rows)
+      val candidates =
         rows.map { row ->
           Candidate(
-            row.title ?: "",
-            listOf(row.summary),
+            name = row.preference.title ?: "",
+            details = listOf(row.preference.summary),
+            path = row.path.takeIf { it.isNotEmpty() }?.let { path(it) },
             alwaysShowDetails = true,
           )
         }
-      },
-    ) { index ->
-      if (fragment.isAdded) {
-        open.accept(rows[index])
+      val found = find(candidates, queryWords)
+      val resultsScreen = fragment.preferenceManager.createPreferenceScreen(context)
+      if (found.isEmpty()) {
+        resultsScreen.addPreference(
+          AccessibilitySuitePreference(context).apply {
+            key = "pref_rows_search_empty"
+            isPersistent = false
+            isSelectable = false
+            isIconSpaceReserved = false
+            title = context.getString(R.string.keyboard_shortcuts_no_results)
+          }
+        )
+      } else {
+        for (idx in found.take(MAX_INLINE_RESULTS)) {
+          val row = rows[idx]
+          val candidate = candidates[idx]
+          resultsScreen.addPreference(
+            AccessibilitySuitePreference(context).apply {
+              key = "pref_rows_search_result_$idx"
+              isPersistent = false
+              isIconSpaceReserved = false
+              title = row.preference.title
+              summary = resultSummary(candidate, queryWords)
+              setOnPreferenceClickListener {
+                if (this@RowsSearchController.fragment.isAdded) {
+                  openRow.accept(row.preference)
+                }
+                true
+              }
+            }
+          )
+        }
+      }
+      fragment.preferenceScreen = resultsScreen
+      fragment.listView?.scrollToPosition(0)
+      if (announce) {
+        announceCount(context, resultsPluralRes, found.size)
       }
     }
   }
+
+  private class IndexedRow(val preference: Preference, val path: List<CharSequence>)
 
   private fun collectRows(
     group: PreferenceGroup,
+    path: List<CharSequence>,
     include: Predicate<Preference>,
-    rows: MutableList<Preference>,
+    rows: MutableList<IndexedRow>,
   ) {
+    val category = group as? AccessibilitySuitePreferenceCategory
     for (i in 0 until group.preferenceCount) {
       val preference = group.getPreference(i)
-      if (!preference.isVisible) {
+      val hiddenByCollapse = category != null && category.isHiddenByCollapse(preference)
+      if (!preference.isVisible && !hiddenByCollapse) {
         continue
       }
-      if (preference is PreferenceGroup) {
-        collectRows(preference, include, rows)
-      } else if (preference.isEnabled && !preference.title.isNullOrEmpty() && include.test(preference)) {
-        rows += preference
+      if (preference is PreferenceCategory) {
+        val nextPath = preference.title?.takeIf { it.isNotEmpty() }?.let { path + it } ?: path
+        collectRows(preference, nextPath, include, rows)
+      } else if (preference is PreferenceGroup) {
+        val nextPath = preference.title?.takeIf { it.isNotEmpty() }?.let { path + it } ?: path
+        collectRows(preference, nextPath, include, rows)
+      } else if (
+        preference.isEnabled && !preference.title.isNullOrEmpty() && include.test(preference)
+      ) {
+        rows += IndexedRow(preference, path)
       }
     }
   }
 
-  /** Searches every settings screen and command from [fragment], the main settings screen. */
-  @JvmStatic
-  fun searchSettings(fragment: PreferenceFragmentCompat) {
-    val context = fragment.requireContext()
-    var entries: List<SettingsIndex.Entry> = emptyList()
-    searchLoaded(
-      fragment,
-      { deliver ->
-        SettingsIndex.buildInBackground(context) { built ->
-          entries = built
-          deliver(built.map { Candidate(it.title, listOfNotNull(it.summary), path(it.path)) })
-        }
-      },
-    ) { index ->
-      if (fragment.isAdded) {
-        open(fragment, entries[index])
-      }
-    }
+  private fun announceCount(context: Context, @PluralsRes pluralRes: Int, count: Int) {
+    PreferencesActivityUtils.announceText(
+      if (count == 0) context.getString(R.string.keyboard_shortcuts_no_results)
+      else context.resources.getQuantityString(pluralRes, count, count),
+      context,
+    )
   }
 
   /** Opens the screen of [entry], with its preference focused. */
@@ -416,20 +903,18 @@ object SettingsSearch {
       parent = parent.parent
     }
     val list = fragment.listView ?: return
-    // After the list shows the rows that expanding the categories showed.
+    // Wait until expanding categories updates adapter positions.
     list.post { scrollToAndFocus(list, preference, SHOW_TRIES) }
   }
 
   /**
-   * Scrolls [list] to the row of [preference] and focuses the row once a layout shows it. The rows
-   * can still change while the screen opens, which moves the row or keeps it out of the layout, so
-   * its position is looked up again and the scroll repeated, at most [triesLeft] times in all.
+   * Scrolls [list] to the row of [preference] and focuses it once layout places it. Retries at most
+   * [triesLeft] times while dynamic rows settle.
    */
   private fun scrollToAndFocus(list: RecyclerView, preference: Preference, triesLeft: Int) {
     val adapter = list.adapter as? PreferenceGroup.PreferencePositionCallback ?: return
     val position = adapter.getPreferenceAdapterPosition(preference)
     if (position < 0) {
-      // The rows of the expanded categories are not in the list yet.
       if (triesLeft > 1) list.post { scrollToAndFocus(list, preference, triesLeft - 1) }
       return
     }
@@ -467,4 +952,6 @@ object SettingsSearch {
     }
     list.requestLayout()
   }
+
+  private const val STATE_QUERY = "settings_search_query"
 }

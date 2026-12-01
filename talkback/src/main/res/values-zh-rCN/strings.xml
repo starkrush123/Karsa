@@ -248,7 +248,6 @@
   <string name="cannot_copy_feedback">没有可供复制的文字，请先选择一些文字。</string>
   <string name="cannot_paste_feedback">没有可供粘贴的文字，请先复制一些文字。</string>
   <string name="cannot_cut_feedback">没有可供剪切的文字，请先选择一些文字。</string>
-  <string name="cannot_delete_feedback">没有可供删除的文字，请先选择一些文字。</string>
   <string name="message_in_reset_keymap_confirm_dialog">确定要将此按键映射对应的快捷键重置为默认值吗？请注意，此操作无法撤消。</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">重置</string>
   <string name="template_keycombo_menu_browse_mode_command">浏览模式下的“%1$s”</string>
@@ -1115,9 +1114,6 @@
   <string name="wear_training_typing_text5">请在下方尝试。</string>
   <string name="wear_training_typing_practice_button_content_description">使用键盘输入内容</string>
   <string name="wear_training_end_tutorial_title">您已准备好开始使用 Karsa</string>
-  <string name="wear_new_feature_page_title">欢迎使用新版 Karsa</string>
-  <string name="wear_new_feature_page_content">如您所见，部分问题已修复，焦点移动方式也已更改</string>
-  <string name="wear_new_feature_page_button_content_description">完成</string>
   <string name="watch_remote_intent_success_confirmation_text">已在手机上打开</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">检查连接状态</string>
   <string name="watch_remote_intent_error_confirmation_text">请检查手机是否已连接。</string>

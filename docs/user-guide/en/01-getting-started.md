@@ -97,7 +97,7 @@ Watches and TVs have tutorials of their own. See [](#devices).
 
 #### New features pages {#getting-started-new-features}
 
-After an update that adds features, Karsa opens pages that describe them the next time it starts. To read them again, choose **New features in Karsa** at the top of the main Karsa settings screen.
+After an update that adds features, Karsa opens pages that describe them the next time it starts.
 
 ### Basic gestures {#getting-started-basics}
 
@@ -126,19 +126,19 @@ To open the Karsa settings, do one of the following:
 - Choose **Karsa settings** in the Karsa menu.
 - In the Android settings, go to **Accessibility** > **Karsa** > **Settings**.
 
-The main settings screen lists the settings screens: Speech, Verbosity, Sound and vibration, Audio output, Touch, Gestures, Keyboard shortcuts, Volume keys, Commands, Reading controls, Karsa menu, Custom menus, Macros, Voice commands, Navigation, Typing, Braille, Display, Notifications, Translation, Image and screen descriptions, AI services, Karsa Pro, Scripts, Custom labels, Quick settings, Overview, Pause and turn off, Settings profiles, Back up and restore, Updates and installation, Shizuku and root, Help & feedback and Developer settings. Some screens are not shown on watches and TVs, or on devices that lack the hardware a feature needs.
+The main settings screen lists the settings screens: Speech, Verbosity, Sound and vibration, Audio output, Touch, Gestures, Keyboard shortcuts, Volume keys, Commands, Reading controls, Karsa menu, Custom menus, Macros, Voice commands, Navigation, Typing, Braille, Display, Notifications, Translation, Image and screen descriptions, AI services, Scripts, Custom labels, Quick settings, Overview, Pause and turn off, Settings profiles, Back up and restore, Updates and installation, Shizuku and root, Help & feedback and Developer settings. Some screens are not shown on watches and TVs, or on devices that lack the hardware a feature needs.
 
 #### Search the settings {#getting-started-search}
 
-**Search**, at the top of the main settings screen, finds settings and commands on every settings screen.
+**Search settings**, at the top of the main settings screen, stays in place while the list scrolls and finds settings and commands across every settings screen.
 
-1. Choose **Search**.
-2. Type one or more words, then search.
+1. Activate **Search settings** and type one or more words.
+2. Wait a moment or press Search on the keyboard. The list below updates with matching results and Karsa announces how many settings match.
 3. Choose a result.
 
-A result has every word you typed in its title or description, also inside a word. Case and accents are ignored. Each result shows its title and the screens and categories that lead to it, such as **Speech** > **Stopping speech**. Choosing a setting opens its screen with the setting focused. Choosing a command opens it in **Commands**.
+Search matches setting titles, descriptions, menu paths, list choices, and commands in the active language. It ignores case and accents, ranks exact and prefix matches first, and tolerates minor typos. Each result shows its title and the screens and categories that lead to it, such as **Speech** > **Stopping speech**. Choosing a setting opens its screen with the setting focused. Choosing a command opens it in **Commands**. Activate **Clear search** to return to the full settings list.
 
-The **Gestures** and **Keyboard shortcuts** screens have a **Search** of their own, which finds a gesture or shortcut by its name or by the command assigned to it.
+The **Gestures** and **Keyboard shortcuts** screens each have their own search bar at the top, which filters gestures or shortcuts in place by name, category, or assigned command.
 
 ### The user guide {#getting-started-user-guide}
 

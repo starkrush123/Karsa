@@ -248,7 +248,6 @@
   <string name="cannot_copy_feedback">Нема текст за копирање. Прво изберете текст.</string>
   <string name="cannot_paste_feedback">Нема текст за лепење. Прво копирајте текст.</string>
   <string name="cannot_cut_feedback">Нема текст за сечење. Прво изберете текст.</string>
-  <string name="cannot_delete_feedback">Нема текст за бришење. Прво изберете текст.</string>
   <string name="message_in_reset_keymap_confirm_dialog">Дали сте сигурни дека сакате да ги ресетирате копчињата за кратенки за овој распоред на копчиња на нивните стандардни вредности? Имајте предвид дека ова дејство не може да се врати.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Ресетирај</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s во „Режим на прелистување“</string>
@@ -1117,9 +1116,6 @@
   <string name="wear_training_typing_text5">Испробајте подолу.</string>
   <string name="wear_training_typing_practice_button_content_description">Пишување со тастатура</string>
   <string name="wear_training_end_tutorial_title">Подготвени сте да почнете да користите Karsa</string>
-  <string name="wear_new_feature_page_title">Добре дојдовте во ажурираната Karsa</string>
-  <string name="wear_new_feature_page_content">Ќе забележите некои поправени грешки и промени во начинот на движење на фокусот</string>
-  <string name="wear_new_feature_page_button_content_description">Заврши</string>
   <string name="watch_remote_intent_success_confirmation_text">Отворено на телефонот</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">Проверете ја врската</string>
   <string name="watch_remote_intent_error_confirmation_text">Проверете дали телефонот е поврзан.</string>

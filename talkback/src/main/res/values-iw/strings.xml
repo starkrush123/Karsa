@@ -248,7 +248,6 @@
   <string name="cannot_copy_feedback">אין טקסט להעתקה. קודם צריך לבחור טקסט.</string>
   <string name="cannot_paste_feedback">אין טקסט להדבקה. קודם צריך להעתיק טקסט.</string>
   <string name="cannot_cut_feedback">אין טקסט לגזירה. קודם צריך לבחור טקסט.</string>
-  <string name="cannot_delete_feedback">אין טקסט למחיקה. קודם צריך לבחור טקסט.</string>
   <string name="message_in_reset_keymap_confirm_dialog">האם לאפס את מקשי הקיצור למיפוי המקשים הזה לערכי ברירת המחדל שלהם? פעולה זו אינה הפיכה.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">איפוס</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s במצב הסמן</string>
@@ -1117,9 +1116,6 @@
   <string name="wear_training_typing_text5">אפשר לנסות כאן למטה.</string>
   <string name="wear_training_typing_practice_button_content_description">הקלדה באמצעות המקלדת</string>
   <string name="wear_training_end_tutorial_title">‏הכול מוכן, אפשר להתחיל להשתמש ב-Karsa</string>
-  <string name="wear_new_feature_page_title">‏ברוך בואך אל Karsa המעודכן</string>
-  <string name="wear_new_feature_page_content">בוצעו כמה תיקוני באגים ושינויים באופן שבו הפוקוס זז</string>
-  <string name="wear_new_feature_page_button_content_description">סיום</string>
   <string name="watch_remote_intent_success_confirmation_text">נפתח בטלפון שלך</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">צריך לבדוק את החיבור</string>
   <string name="watch_remote_intent_error_confirmation_text">צריך לוודא שהטלפון מחובר.</string>

@@ -169,7 +169,7 @@ Di ponsel yang sensor sidik jarinya melaporkan geseran, kategori **Gerakan sidik
 
 **Gerakan** di setelan Karsa berisi, dari atas:
 
-- **Telusuri**: mencari gerakan berdasarkan namanya atau perintah yang dijalankannya, lalu membuka daftar perintahnya.
+- **Cari gestur**: menyaring gerakan secara langsung menurut nama, kategori, atau perintah yang dijalankan, lalu membuka daftar perintahnya.
 - **Berlatih gerakan**: membuka halaman tempat Karsa menyebutkan fungsi setiap gerakan yang Anda buat. Lihat [](#gestures-practice).
 - **Reset setelan gerakan**: lihat [](#gestures-reset).
 - **Tata letak gerakan** dan **Karsa menangani geser dua jari**: lihat [](#gestures-layout) dan [](#gestures-two-finger-swipes).

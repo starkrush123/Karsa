@@ -248,7 +248,6 @@
   <string name="cannot_copy_feedback">Kopeeritavat teksti pole, valige esmalt tekst.</string>
   <string name="cannot_paste_feedback">Kleebitavat teksti pole, kopeerige esmalt tekst.</string>
   <string name="cannot_cut_feedback">Lõigatavat teksti pole, valige esmalt tekst.</string>
-  <string name="cannot_delete_feedback">Kustutatavat teksti pole, valige esmalt tekst.</string>
   <string name="message_in_reset_keymap_confirm_dialog">Kas soovite kindlasti selle klahvitabeli otseteeklahvid lähtestada vaikeväärtustele? Pange tähele, et seda toimingut ei saa tagasi võtta.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Lähtesta</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s sirvimisrežiimis</string>
@@ -1117,9 +1116,6 @@
   <string name="wear_training_typing_text5">Proovige seda allpool.</string>
   <string name="wear_training_typing_practice_button_content_description">Klaviatuuril sisestamine</string>
   <string name="wear_training_end_tutorial_title">Olete valmis Karsai kasutama</string>
-  <string name="wear_new_feature_page_title">Tere tulemast värskendatud Karsai!</string>
-  <string name="wear_new_feature_page_content">Märkate mõningaid veaparandusi ja muudatusi teie fookuse liikumises</string>
-  <string name="wear_new_feature_page_button_content_description">Lõpeta</string>
   <string name="watch_remote_intent_success_confirmation_text">Avatud teie telefonis</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">Kontrollige ühendust</string>
   <string name="watch_remote_intent_error_confirmation_text">Kontrollige, kas telefon on ühendatud.</string>

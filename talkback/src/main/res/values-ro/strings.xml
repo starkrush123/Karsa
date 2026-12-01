@@ -248,7 +248,6 @@
   <string name="cannot_copy_feedback">Niciun text de copiat. Mai întâi selectează text.</string>
   <string name="cannot_paste_feedback">Niciun text de inserat. Mai întâi copiază câteva texte.</string>
   <string name="cannot_cut_feedback">Niciun text de decupat. Mai întâi selectează text.</string>
-  <string name="cannot_delete_feedback">Niciun text de șters. Mai întâi selectează text.</string>
   <string name="message_in_reset_keymap_confirm_dialog">Sigur dorești să resetezi tastele de comenzi rapide pentru această aranjare a tastelor la valorile prestabilite? Reține că acțiunea este ireversibilă.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Resetează</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s în modul de navigare</string>
@@ -1117,9 +1116,6 @@
   <string name="wear_training_typing_text5">Încearcă mai jos.</string>
   <string name="wear_training_typing_practice_button_content_description">Introducerea textului de la tastatură</string>
   <string name="wear_training_end_tutorial_title">Ești gata să folosești Karsa</string>
-  <string name="wear_new_feature_page_title">Bun venit la versiunea Karsa actualizată</string>
-  <string name="wear_new_feature_page_content">Vei observa remedieri de erori și schimbări privind mișcarea focalizării</string>
-  <string name="wear_new_feature_page_button_content_description">Finalizează</string>
   <string name="watch_remote_intent_success_confirmation_text">S-a deschis pe telefon</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">Verifică-ți conexiunea</string>
   <string name="watch_remote_intent_error_confirmation_text">Verifică dacă telefonul este conectat.</string>

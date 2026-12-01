@@ -25,6 +25,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.compositor.AccessibilityNodeFeedbackUtils;
 import com.google.android.accessibility.talkback.compositor.Compositor.HandleEventOptions;
+import com.google.android.accessibility.talkback.compositor.DeleteFeedback;
 import com.google.android.accessibility.talkback.compositor.EventFeedback;
 import com.google.android.accessibility.talkback.compositor.GlobalVariables;
 import com.google.android.accessibility.talkback.compositor.TalkBackFeedbackProvider;
@@ -62,21 +63,50 @@ public final class EventTypeViewClickedFeedbackRule {
     eventFeedbackRules.put(
         EVENT_TYPE_VIEW_CLICKED,
         (eventOptions) -> {
-          // A key typed with a tap is only echoed, as typing works without a screen reader.
+          AccessibilityNodeInfoCompat sourceNode = eventOptions.sourceNode;
+          boolean isKeyboardNode = AccessibilityNodeInfoUtils.isKeyboard(sourceNode);
+          // Consume any pending tap-to-type timestamp even when key click cues are already silent.
           boolean tappedKey =
-              AccessibilityNodeInfoUtils.isKeyboard(eventOptions.sourceNode)
-                  && globalVariables.takeTapToTypeClick(SystemClock.uptimeMillis());
+              isKeyboardNode && globalVariables.takeTapToTypeClick(SystemClock.uptimeMillis());
+          boolean silentKey = tappedKey || isSilentKeyboardKey(sourceNode, isKeyboardNode, globalVariables);
+          long clickEventTime =
+              eventOptions.eventObject != null
+                  ? eventOptions.eventObject.getEventTime()
+                  : SystemClock.uptimeMillis();
+          boolean deleteBoundary =
+              isKeyboardNode
+                  && DeleteFeedback.isSoftDeleteKey(context, sourceNode)
+                  && !DeleteFeedback.wasTextRemovedNear(clickEventTime)
+                  && DeleteFeedback.isAtDeleteStartBoundary(globalVariables.getInputFocusedNode());
           boolean focusedEditField =
-              eventOptions.sourceNode != null
-                  && AccessibilityNodeInfoUtils.isEditField(eventOptions.sourceNode)
-                  && eventOptions.sourceNode.isFocused();
+              sourceNode != null
+                  && AccessibilityNodeInfoUtils.isEditField(sourceNode)
+                  && sourceNode.isFocused();
+          int earcon = deleteBoundary ? R.raw.complete : (silentKey ? -1 : CLICK_EARCON);
+          int haptic = (silentKey || deleteBoundary) ? -1 : CLICK_HAPTIC;
           return clickFeedback()
-              .setTtsOutput(computeTtsOutput(eventOptions.sourceNode, context, globalVariables))
+              .setTtsOutput(computeTtsOutput(sourceNode, context, globalVariables))
               .setTtsSkipDuplicate(!focusedEditField)
-              .setEarcon(tappedKey ? -1 : CLICK_EARCON)
-              .setHaptic(tappedKey ? -1 : CLICK_HAPTIC)
+              .setEarcon(earcon)
+              .setHaptic(haptic)
               .build();
         });
+  }
+
+  /**
+   * Returns whether activating {@code node} on an on-screen keyboard should skip Karsa's click
+   * earcon and vibration so typing stays immediate.
+   */
+  public static boolean isSilentKeyboardKey(
+      AccessibilityNodeInfoCompat node, boolean isKeyboardNode, GlobalVariables globalVariables) {
+    if (node == null) {
+      return false;
+    }
+    int role = Role.getRole(node);
+    if (role == Role.ROLE_TEXT_ENTRY_KEY || role == Role.ROLE_KEYBOARD_KEY) {
+      return true;
+    }
+    return isKeyboardNode && globalVariables != null && globalVariables.liftsToType(node);
   }
 
   /** The sound of a click. */

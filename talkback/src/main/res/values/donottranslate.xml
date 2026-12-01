@@ -377,7 +377,6 @@
     <!-- Whether double-tapping a text field that is being edited moves the cursor to the start or end of its text. -->
     <string name="pref_double_tap_moves_cursor_key" translatable="false">pref_double_tap_moves_cursor</string>
     <string name="pref_survey_setting_entry_point_key" translatable="false">pref_survey_setting_entry_point_key</string>
-    <string name="pref_new_feature_in_talkback_entry_point_key" translatable="false">pref_new_feature_in_talkback_entry_point_key</string>
     <string name="pref_tutorial_and_help_key" translatable="false">pref_tutorial_and_help_key</string>
     <string name="pref_category_typing_key" translatable="false">pref_category_typing_key</string>
     <string name="pref_category_advanced_key" translatable="false">pref_category_advanced_key</string>

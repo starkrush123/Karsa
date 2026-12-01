@@ -39,6 +39,7 @@ import com.google.android.accessibility.talkback.compositor.AccessibilityNodeFee
 import com.google.android.accessibility.talkback.compositor.AccessibilityNodeFeedbackUtils.ErrorInfo;
 import com.google.android.accessibility.talkback.compositor.Compositor.HandleEventOptions;
 import com.google.android.accessibility.talkback.compositor.CompositorUtils;
+import com.google.android.accessibility.talkback.compositor.DeleteFeedback;
 import com.google.android.accessibility.talkback.compositor.EventFeedback;
 import com.google.android.accessibility.talkback.compositor.GlobalVariables;
 import com.google.android.accessibility.talkback.eventprocessor.ProcessorPhoneticLetters;
@@ -119,6 +120,9 @@ public final class InputTextFeedbackRules {
   private static EventFeedback inputTextClear(
       HandleEventOptions eventOptions, Context context, GlobalVariables globalVariables) {
     AccessibilityEvent event = eventOptions.eventObject;
+    if (event != null) {
+      DeleteFeedback.recordTextRemoved(event.getEventTime());
+    }
     boolean isCutAction =
         AccessibilityInterpretationFeedbackUtils.safeTextInterpretation(
                 eventOptions.eventInterpretation)
@@ -181,6 +185,9 @@ public final class InputTextFeedbackRules {
             globalVariables.getCountRepeatedSymbols());
     // The user can choose to hear the phonetic word with or in place of a letter they delete.
     AccessibilityEvent event = eventOptions.eventObject;
+    if (event != null) {
+      DeleteFeedback.recordTextRemoved(event.getEventTime());
+    }
     Optional<CharSequence> phoneticInPlaceOfLetter =
         isCutAction
             ? Optional.empty()
@@ -188,15 +195,15 @@ public final class InputTextFeedbackRules {
                 event != null && PackageManagerUtils.isTalkBackPackage(event.getPackageName()),
                 textEventInterpretation.getRemovedText(),
                 /* typing= */ true);
+    boolean useIntonation = globalVariables.getUseIntonation();
     CharSequence changedText =
         isCutAction
             ? FeatureFlagReader.reduceDuplicateTextCutFeedback(context)
                 ? ""
                 : SpannableUtils.getSpannedFormattedString(
                     context.getString(R.string.template_text_cut), removedText)
-            : SpannableUtils.getSpannedFormattedString(
-                context.getString(R.string.template_text_removed),
-                phoneticInPlaceOfLetter.orElse(removedText));
+            : DeleteFeedback.formatDeletedText(
+                context, phoneticInPlaceOfLetter.orElse(removedText), useIntonation);
     CharSequence notifyErrorState =
         updateAndGetErrorStateText(eventOptions, context, lastAnnouncedErrorInfo);
     CharSequence ttsOutput = joinCharSequences(changedText, notifyErrorState);
@@ -227,7 +234,7 @@ public final class InputTextFeedbackRules {
         .setForceFeedbackEvenIfAudioPlaybackActive(true)
         .setForceFeedbackEvenIfMicrophoneActive(true)
         .setForceFeedbackEvenIfSsbActive(true)
-        .setTtsPitch(1.2d)
+        .setTtsPitch(isCutAction ? 1.2d : DeleteFeedback.deletedPitch(useIntonation))
         .build();
   }
 

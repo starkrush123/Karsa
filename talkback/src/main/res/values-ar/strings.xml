@@ -341,7 +341,6 @@
   <string name="cannot_copy_feedback">ما مِن نص لنسخه، يجب تحديد نص أولاً.</string>
   <string name="cannot_paste_feedback">ما مِن نص للصقه، يجب نسخ بعض النصوص أولاً.</string>
   <string name="cannot_cut_feedback">ما مِن نص لقصه، يجب تحديد نص أولاً.</string>
-  <string name="cannot_delete_feedback">ما مِن نص لحذفه، يجب تحديد نص أولاً.</string>
   <string name="message_in_reset_keymap_confirm_dialog">هل فعلاً تريد إعادة ضبط مفاتيح الاختصار لخريطة المفاتيح هذه والرجوع إلى قيمها التلقائية؟ تجدر الإشارة إلى أنه لا يمكن التراجع عن هذا الإجراء.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">إعادة الضبط</string>
   <string name="template_keycombo_menu_browse_mode_command">‫\"%1$s\" في \"وضع التصفّح\"</string>
@@ -1279,9 +1278,6 @@
   <string name="wear_training_typing_text5">يمكن تجربة الميزة أدناه.</string>
   <string name="wear_training_typing_practice_button_content_description">الكتابة باستخدام لوحة المفاتيح</string>
   <string name="wear_training_end_tutorial_title">‏يمكنك الآن البدء باستخدام ميزة Karsa</string>
-  <string name="wear_new_feature_page_title">‏مرحبًا بك في الإصدار المحدَّث من Karsa</string>
-  <string name="wear_new_feature_page_content">ستلاحظ بعض إصلاحات الأخطاء والتغييرات في كيفية نقل التركيز.</string>
-  <string name="wear_new_feature_page_button_content_description">إنهاء</string>
   <string name="watch_remote_intent_success_confirmation_text">تم الفتح على هاتفك.</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">تأكَّد من اتصالك بالإنترنت</string>
   <string name="watch_remote_intent_error_confirmation_text">يُرجى التحقق ممّا إذا كان هاتفك متصلاً.</string>

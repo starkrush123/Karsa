@@ -30,7 +30,9 @@ import androidx.recyclerview.widget.RecyclerView.LayoutManager;
 import androidx.recyclerview.widget.RecyclerView.Recycler;
 import androidx.recyclerview.widget.RecyclerView.State;
 import android.text.TextUtils;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.CollectionInfoCompat;
 import androidx.preference.Preference;
@@ -84,6 +86,8 @@ public class GesturePreferenceFragmentCompat extends TalkbackBaseFragment {
   @Nullable private String resultTag;
   private String[] choiceLabels = new String[0];
   private String[] choiceValues = new String[0];
+  private PreferenceScreen rootScreen;
+  private SettingsSearch.RowsSearchController searchController;
 
   private final OnPreferenceClickListener onPreferenceClickListener =
       new OnPreferenceClickListener() {
@@ -119,31 +123,6 @@ public class GesturePreferenceFragmentCompat extends TalkbackBaseFragment {
     GestureListPreference.save(getContext(), preferenceKey, item.value);
     popBackStack();
     return true;
-  }
-
-  /** Finds commands by name or category, and assigns the one chosen. */
-  private void searchCommands() {
-    List<ActionItem> actions = new ArrayList<>();
-    List<SettingsSearch.Candidate> candidates = new ArrayList<>();
-    @Nullable String category = null;
-    for (Parcelable parcelable : items) {
-      ActionItem item = (ActionItem) parcelable;
-      if (item.viewType == TYPE_TITLE) {
-        category = item.text;
-      } else if (item.viewType == TYPE_ACTION_ITEM) {
-        actions.add(item);
-        candidates.add(
-            new SettingsSearch.Candidate(item.text, Collections.singletonList(category)));
-      }
-    }
-    SettingsSearch.search(
-        this,
-        () -> candidates,
-        index -> {
-          if (isAdded()) {
-            choose(actions.get(index));
-          }
-        });
   }
 
   private int selectedPosition;
@@ -246,6 +225,9 @@ public class GesturePreferenceFragmentCompat extends TalkbackBaseFragment {
     }
     String defaultRowText = bundle.getString(GESTURE_DEFAULT_ROW_TEXT);
     showCommands(defaultRowText);
+    if (searchController != null) {
+      searchController.restoreQuery(savedInstanceState);
+    }
     // Shizuku's app shortcuts can change the App shortcuts category.
     AppShortcutActions.refresh(
         requireContext(),
@@ -256,6 +238,35 @@ public class GesturePreferenceFragmentCompat extends TalkbackBaseFragment {
         });
   }
 
+  @NonNull
+  @Override
+  public View onCreateView(
+      @NonNull LayoutInflater inflater,
+      @Nullable ViewGroup container,
+      @Nullable Bundle savedInstanceState) {
+    View list = super.onCreateView(inflater, container, savedInstanceState);
+    if (searchController != null) {
+      return searchController.wrapView(list);
+    }
+    return list;
+  }
+
+  @Override
+  public void onSaveInstanceState(@NonNull Bundle outState) {
+    super.onSaveInstanceState(outState);
+    if (searchController != null) {
+      searchController.saveQuery(outState);
+    }
+  }
+
+  @Override
+  public void onDestroyView() {
+    if (searchController != null) {
+      searchController.destroyView();
+    }
+    super.onDestroyView();
+  }
+
   private void showCommands(@Nullable String defaultRowText) {
     Context context = requireContext();
     items =
@@ -264,13 +275,31 @@ public class GesturePreferenceFragmentCompat extends TalkbackBaseFragment {
                     context, choiceLabels, choiceValues, ScriptRuntime.runnableCommands(context))
                 : GestureListPreference.buildActionItems(context, defaultRowText))
             .toArray(new ActionItem[0]);
-    PreferenceSettingsUtils.setPreferenceScreen(this, createPreferenceScreen());
+    rootScreen = createPreferenceScreen();
+    PreferenceSettingsUtils.setPreferenceScreen(this, rootScreen);
+    if (searchController == null) {
+      searchController =
+          new SettingsSearch.RowsSearchController(
+              this,
+              rootScreen,
+              R.string.commands_search_hint,
+              R.plurals.commands_search_results,
+              preference -> preference instanceof AccessibilitySuiteRadioButtonPreference,
+              preference -> {
+                int order = preference.getOrder();
+                if (order >= 0 && order < items.length) {
+                  choose((ActionItem) items[order]);
+                }
+              });
+    } else {
+      searchController.setRootScreen(rootScreen);
+      searchController.refreshIfActive();
+    }
   }
 
   private PreferenceScreen createPreferenceScreen() {
     PreferenceScreen preferenceScreen = getPreferenceManager().createPreferenceScreen(getContext());
     Context context = getContext();
-    SettingsSearch.addSearchItem(preferenceScreen, this::searchCommands);
 
     AccessibilitySuitePreferenceCategory category = null;
     @Nullable AccessibilitySuitePreferenceCategory selectedCategory = null;

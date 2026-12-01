@@ -46,7 +46,6 @@ Di jam tangan:
 
 - Kontrol pembacaan menyertakan **Gulir** dan **Volume aksesibilitas** secara default. Lihat [](#reading).
 - Menu Karsa dapat digulir agar setiap item dapat dijangkau. **Deskripsikan layar** tidak ada di menu secara default. Item untuk menonaktifkan Karsa bernama **Nonaktifkan**. Lihat [](#commands).
-- **Fitur-fitur baru di Karsa** bernama **Yang baru**.
 - Fitur menjeda Karsa tidak tersedia, dan **Lanjutkan Karsa** tidak ditampilkan. Lihat [](#pause).
 - **Berlatih gerakan** tidak ada di **Bantuan & masukan**. Gunakan **Berlatih gerakan** di bagian atas **Gerakan**, yang membuka latihan gerakan dari tutorial jam tangan.
 - **Uji ketepatan gerakan** dan **Latihan keyboard** tidak ada di **Bantuan & masukan**.

@@ -248,7 +248,6 @@
   <string name="cannot_copy_feedback">Nema teksta za kopiranje, prvo izaberite deo teksta.</string>
   <string name="cannot_paste_feedback">Nema teksta za nalepljivanje, prvo kopirajte deo teksta.</string>
   <string name="cannot_cut_feedback">Nema teksta za sečenje, prvo izaberite deo teksta.</string>
-  <string name="cannot_delete_feedback">Nema teksta za brisanje, prvo izaberite deo teksta.</string>
   <string name="message_in_reset_keymap_confirm_dialog">Želite li stvarno da resetujete tasterske prečice za ovaj raspored tastera na podrazumevane vrednosti? Imajte na umu da ova radnja ne može da se opozove.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Resetuj</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s u režimu pregledanja</string>
@@ -1117,9 +1116,6 @@
   <string name="wear_training_typing_text5">Isprobajte ispod.</string>
   <string name="wear_training_typing_practice_button_content_description">Unos teksta pomoću tastature</string>
   <string name="wear_training_end_tutorial_title">Spremni ste da počnete da koristite Karsa</string>
-  <string name="wear_new_feature_page_title">Dobro došli u ažurirani Karsa</string>
-  <string name="wear_new_feature_page_content">Videćete ispravke grešaka i promene načina na koji se fokus premešta</string>
-  <string name="wear_new_feature_page_button_content_description">Završi</string>
   <string name="watch_remote_intent_success_confirmation_text">Otvoreno je na telefonu</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">Proverite vezu</string>
   <string name="watch_remote_intent_error_confirmation_text">Proverite da li je telefon povezan.</string>

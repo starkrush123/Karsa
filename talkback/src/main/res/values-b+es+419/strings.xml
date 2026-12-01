@@ -248,7 +248,6 @@
   <string name="cannot_copy_feedback">No hay texto para copiar. Primero selecciona contenido.</string>
   <string name="cannot_paste_feedback">No hay texto para pegar; copia algo primero.</string>
   <string name="cannot_cut_feedback">No hay texto para cortar; selecciona algo primero.</string>
-  <string name="cannot_delete_feedback">No hay texto para borrar; selecciona algo primero.</string>
   <string name="message_in_reset_keymap_confirm_dialog">¿Estás seguro de que deseas restablecer las combinaciones de teclas de este mapa de teclas a los valores predeterminados? Ten en cuenta que esta acción no se puede deshacer.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Restablecer</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s en el modo de navegación</string>
@@ -1117,9 +1116,6 @@
   <string name="wear_training_typing_text5">Pruébalo a continuación.</string>
   <string name="wear_training_typing_practice_button_content_description">Escribir con el teclado</string>
   <string name="wear_training_end_tutorial_title">Ya tienes todo listo para comenzar a usar Karsa</string>
-  <string name="wear_new_feature_page_title">Te damos la bienvenida a la nueva versión de Karsa</string>
-  <string name="wear_new_feature_page_content">Observarás algunas correcciones de errores y cambios en la forma en la que se mueve el enfoque</string>
-  <string name="wear_new_feature_page_button_content_description">Finalizar</string>
   <string name="watch_remote_intent_success_confirmation_text">Se abrió en el teléfono</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">Verificar conexión</string>
   <string name="watch_remote_intent_error_confirmation_text">Verifica que el teléfono esté conectado.</string>

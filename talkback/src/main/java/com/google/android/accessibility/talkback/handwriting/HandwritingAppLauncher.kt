@@ -333,7 +333,15 @@ class HandwritingAppLauncher(
       return
     }
     search.shorten(letters.dropLast(1))
-    speak(service.getString(R.string.template_text_removed, letters.last().toString().uppercase()))
+    pipeline.returnFeedback(
+      EVENT_ID_UNTRACKED,
+      com.google.android.accessibility.talkback.compositor.DeleteFeedback.speechFeedback(
+        service,
+        letters.last().toString().uppercase(),
+        com.google.android.accessibility.utils.output.FeedbackItem.FLAG_NO_HISTORY or
+          com.google.android.accessibility.utils.output.FeedbackItem.FLAG_FORCE_FEEDBACK_ALL,
+      ),
+    )
   }
 
   /**

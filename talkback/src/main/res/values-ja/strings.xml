@@ -247,7 +247,6 @@
   <string name="cannot_copy_feedback">コピーするテキストがありません。まずテキストを選択してください。</string>
   <string name="cannot_paste_feedback">貼り付けるテキストがありません。まずテキストをコピーしてください。</string>
   <string name="cannot_cut_feedback">切り取るテキストがありません。まずテキストを選択してください。</string>
-  <string name="cannot_delete_feedback">削除するテキストがありません。まずテキストを選択してください。</string>
   <string name="message_in_reset_keymap_confirm_dialog">このキーマップのショートカット キーを既定値にリセットしてもよろしいですか？この操作は元に戻せないのでご注意ください。</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">リセット</string>
   <string name="template_keycombo_menu_browse_mode_command">ブラウズモードで%1$s</string>
@@ -1116,9 +1115,6 @@
   <string name="wear_training_typing_text5">以下でお試しください。</string>
   <string name="wear_training_typing_practice_button_content_description">キーボードで入力する</string>
   <string name="wear_training_end_tutorial_title">Karsa を使用できるようになりました</string>
-  <string name="wear_new_feature_page_title">新しくなった Karsa へようこそ</string>
-  <string name="wear_new_feature_page_content">バグの修正が行われ、フォーカスの移動方法が変わりました</string>
-  <string name="wear_new_feature_page_button_content_description">終了</string>
   <string name="watch_remote_intent_success_confirmation_text">スマートフォンで開きました</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">接続を確認してください</string>
   <string name="watch_remote_intent_error_confirmation_text">スマートフォンが接続されているかご確認ください。</string>

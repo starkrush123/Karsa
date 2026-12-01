@@ -248,7 +248,6 @@
   <string name="cannot_copy_feedback">Det finns ingen text att kopiera. Markera text först.</string>
   <string name="cannot_paste_feedback">Det finns ingen text att klistra in. Kopiera text först.</string>
   <string name="cannot_cut_feedback">Det finns ingen text att kopiera. Markera text först.</string>
-  <string name="cannot_delete_feedback">Det finns ingen text att kopiera. Markera text först.</string>
   <string name="message_in_reset_keymap_confirm_dialog">Vill du återställa kortkommandona för den här tangentbordslayouten till standardvärdena? Åtgärden kan inte ändras.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Återställ</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s i läsläge</string>
@@ -1117,9 +1116,6 @@
   <string name="wear_training_typing_text5">Testa nedan.</string>
   <string name="wear_training_typing_practice_button_content_description">Skriva med tangentbordet</string>
   <string name="wear_training_end_tutorial_title">Du kan börja använda Karsa</string>
-  <string name="wear_new_feature_page_title">Välkommen till den nya versionen av Karsa</string>
-  <string name="wear_new_feature_page_content">Vi har gjort några felkorrigeringar och ändringar av hur fokus flyttas</string>
-  <string name="wear_new_feature_page_button_content_description">Slutför</string>
   <string name="watch_remote_intent_success_confirmation_text">Öppnades på telefonen</string>
   <string name="watch_remote_intent_error_confirmation_curved_text">Kontrollera anslutningen</string>
   <string name="watch_remote_intent_error_confirmation_text">Kontrollera att telefonen är ansluten.</string>

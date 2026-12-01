@@ -27,7 +27,9 @@ import com.google.android.accessibility.talkback.compositor.AccessibilityNodeFee
 import com.google.android.accessibility.talkback.compositor.AccessibilityNodeFeedbackUtils.ErrorInfo;
 import com.google.android.accessibility.talkback.compositor.Compositor.HandleEventOptions;
 import com.google.android.accessibility.talkback.compositor.CompositorUtils;
+import com.google.android.accessibility.talkback.compositor.DeleteFeedback;
 import com.google.android.accessibility.talkback.compositor.EventFeedback;
+import com.google.android.accessibility.talkback.compositor.GlobalVariables;
 import com.google.android.accessibility.utils.StringBuilderUtils;
 import com.google.android.accessibility.utils.output.SpeechController;
 import com.google.android.libraries.accessibility.utils.log.LogUtils;
@@ -65,13 +67,14 @@ public final class InputTextPasswordFeedbackRules {
    */
   public static void addFeedbackRules(
       Map<Integer, Function<HandleEventOptions, EventFeedback>> eventFeedbackRules,
-      Context context) {
+      Context context,
+      GlobalVariables globalVariables) {
     eventFeedbackRules.put(
         EVENT_TYPE_INPUT_TEXT_PASSWORD_ADD,
         (eventOptions) -> inputTextPasswordAdd(eventOptions, context));
     eventFeedbackRules.put(
         EVENT_TYPE_INPUT_TEXT_PASSWORD_REMOVE,
-        (eventOptions) -> inputTextPasswordRemove(eventOptions, context));
+        (eventOptions) -> inputTextPasswordRemove(eventOptions, context, globalVariables));
     eventFeedbackRules.put(
         EVENT_TYPE_INPUT_TEXT_PASSWORD_REPLACE,
         (eventOptions) -> inputTextPasswordReplace(eventOptions, context));
@@ -112,10 +115,14 @@ public final class InputTextPasswordFeedbackRules {
   }
 
   private static EventFeedback inputTextPasswordRemove(
-      HandleEventOptions eventOptions, Context context) {
-    String textRemovedState =
-        context.getString(
-            R.string.template_text_removed, context.getString(R.string.symbol_bullet));
+      HandleEventOptions eventOptions, Context context, GlobalVariables globalVariables) {
+    if (eventOptions.eventObject != null) {
+      DeleteFeedback.recordTextRemoved(eventOptions.eventObject.getEventTime());
+    }
+    boolean useIntonation = globalVariables.getUseIntonation();
+    CharSequence textRemovedState =
+        DeleteFeedback.formatDeletedText(
+            context, context.getString(R.string.symbol_bullet), useIntonation);
     CharSequence notifyErrorState =
         updateAndGetErrorStateText(eventOptions, context, lastAnnouncedErrorInfo);
     CharSequence ttsOutput = CompositorUtils.joinCharSequences(textRemovedState, notifyErrorState);
@@ -136,7 +143,7 @@ public final class InputTextPasswordFeedbackRules {
         .setForceFeedbackEvenIfAudioPlaybackActive(true)
         .setForceFeedbackEvenIfMicrophoneActive(true)
         .setForceFeedbackEvenIfSsbActive(true)
-        .setTtsPitch(1.2d)
+        .setTtsPitch(DeleteFeedback.deletedPitch(useIntonation))
         .build();
   }
 
