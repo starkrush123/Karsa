@@ -2068,6 +2068,8 @@
     <string name="summary_pref_speaker_devices_none">None</string>
     <!-- Summary of the phone speaker devices setting before any Bluetooth, wired or USB output has been connected, so there is nothing to choose. [CHAR LIMIT=NONE] -->
     <string name="summary_pref_speaker_devices_no_devices">No Bluetooth or wired devices connected yet</string>
+    <!-- Summary of audio output routing settings on Android 11 when Low-latency audio is turned off. [CHAR LIMIT=NONE] -->
+    <string name="summary_pref_audio_output_needs_low_latency">Turn on Low-latency audio to choose an audio output on Android 11.</string>
 
     <!--
       Source: Preference category title.

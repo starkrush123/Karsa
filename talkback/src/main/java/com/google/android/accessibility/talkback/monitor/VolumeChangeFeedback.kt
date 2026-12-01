@@ -31,6 +31,7 @@ import com.google.android.accessibility.talkback.eventprocessor.VolumeKeyPresses
 import com.google.android.accessibility.talkback.pause.PauseController
 import com.google.android.accessibility.talkback.soundthemes.SoundThemeManifest
 import com.google.android.accessibility.utils.FeatureSupport
+import com.google.android.accessibility.utils.output.AudioOutputRoute
 import com.google.android.accessibility.utils.output.FailoverTextToSpeech
 import com.google.android.accessibility.utils.output.FeedbackController
 import com.google.android.libraries.accessibility.utils.log.LogUtils
@@ -246,6 +247,7 @@ class VolumeChangeFeedback(private val context: Context) {
     val current = player
     if (current != null && playerSound == path && playerUsage == usage) {
       try {
+        AudioOutputRoute.applyTo(current)
         current.seekTo(0)
         current.start()
         return current
@@ -261,6 +263,7 @@ class VolumeChangeFeedback(private val context: Context) {
       created.setAudioAttributes(FeedbackController.feedbackAttributes(usage))
       created.setDataSource(path)
       created.prepare()
+      AudioOutputRoute.applyTo(created)
       created.start()
     } catch (e: Exception) {
       // A file the player can't read, which is gone, or no audio resources left.
@@ -326,6 +329,7 @@ class VolumeChangeFeedback(private val context: Context) {
         newTrack.release()
         return null
       }
+      AudioOutputRoute.applyTo(newTrack)
       newTrack.play()
       return newTrack
     } catch (e: RuntimeException) {

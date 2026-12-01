@@ -44,6 +44,7 @@ import com.google.android.accessibility.utils.FeatureSupport;
 import com.google.android.accessibility.utils.PreferenceSettingsUtils;
 import com.google.android.accessibility.utils.SharedPreferencesUtils;
 import com.google.android.accessibility.utils.output.CapturePolicy;
+import com.google.android.accessibility.utils.output.FailoverTextToSpeech;
 import com.google.android.accessibility.utils.output.HapticPatternParser;
 import java.util.ArrayList;
 import java.util.List;
@@ -95,6 +96,9 @@ public class SoundAndVibrationFragment extends TalkbackBaseFragment {
         } else if (TextUtils.equals(key, getString(R.string.pref_audio_output_device_key))) {
           updateAudioOutputPreference();
         } else if (TextUtils.equals(key, getString(R.string.pref_speaker_devices_key))) {
+          updateSpeakerDevicesPreference();
+        } else if (TextUtils.equals(key, FailoverTextToSpeech.PREF_LOW_LATENCY_AUDIO_KEY)) {
+          updateAudioOutputPreference();
           updateSpeakerDevicesPreference();
         }
       };
@@ -201,9 +205,23 @@ public class SoundAndVibrationFragment extends TalkbackBaseFragment {
     }
   }
 
+  private boolean isAudioOutputEnabledOnDevice(Context context) {
+    if (!AudioDeviceRouter.needsLowLatencyAudio()) {
+      return true;
+    }
+    return prefs.getBoolean(
+        FailoverTextToSpeech.PREF_LOW_LATENCY_AUDIO_KEY,
+        FailoverTextToSpeech.lowLatencyAudioDefault(context));
+  }
+
   private void updateAudioOutputPreference() {
     FragmentActivity activity = getActivity();
     if (activity == null) {
+      return;
+    }
+    if (!AudioDeviceRouter.isSupported()) {
+      PreferenceSettingsUtils.hidePreference(
+          activity, getPreferenceScreen(), R.string.pref_audio_output_device_key);
       return;
     }
     Preference preference =
@@ -221,6 +239,11 @@ public class SoundAndVibrationFragment extends TalkbackBaseFragment {
         listPref.setValue(saved);
       }
       AudioDeviceRouter.updatePreference(listPref, activity);
+      boolean enabled = isAudioOutputEnabledOnDevice(activity);
+      listPref.setEnabled(enabled);
+      if (!enabled) {
+        listPref.setSummary(R.string.summary_pref_audio_output_needs_low_latency);
+      }
     }
   }
 
@@ -228,6 +251,11 @@ public class SoundAndVibrationFragment extends TalkbackBaseFragment {
   private void updateSpeakerDevicesPreference() {
     FragmentActivity activity = getActivity();
     if (activity == null) {
+      return;
+    }
+    if (!AudioDeviceRouter.isSupported()) {
+      PreferenceSettingsUtils.hidePreference(
+          activity, getPreferenceScreen(), R.string.pref_speaker_devices_key);
       return;
     }
     Preference preference = findPreference(getString(R.string.pref_speaker_devices_key));
@@ -250,8 +278,11 @@ public class SoundAndVibrationFragment extends TalkbackBaseFragment {
     CharSequence[] names = choices.toArray(new CharSequence[0]);
     devicesPref.setEntries(names);
     devicesPref.setEntryValues(names);
-    devicesPref.setEnabled(!choices.isEmpty());
-    if (choices.isEmpty()) {
+    boolean routingEnabled = isAudioOutputEnabledOnDevice(activity);
+    devicesPref.setEnabled(routingEnabled && !choices.isEmpty());
+    if (!routingEnabled) {
+      devicesPref.setSummary(R.string.summary_pref_audio_output_needs_low_latency);
+    } else if (choices.isEmpty()) {
       devicesPref.setSummary(R.string.summary_pref_speaker_devices_no_devices);
     } else if (chosen.isEmpty()) {
       devicesPref.setSummary(R.string.summary_pref_speaker_devices_none);
@@ -281,6 +312,13 @@ public class SoundAndVibrationFragment extends TalkbackBaseFragment {
     if (findPreference(getString(R.string.pref_vibration_strength_key))
         instanceof SeekBarPreference strength) {
       strength.setMax(Math.round(HapticPatternParser.MAX_STRENGTH * 100));
+    }
+    // Audio output routing requires Android 11+ (direct track routing) or Android 12+ (fallback).
+    if (!AudioDeviceRouter.isSupported()) {
+      PreferenceSettingsUtils.hidePreference(
+          getContext(), getPreferenceScreen(), R.string.pref_audio_output_device_key);
+      PreferenceSettingsUtils.hidePreference(
+          getContext(), getPreferenceScreen(), R.string.pref_speaker_devices_key);
     }
     // Apps can set an audio capture policy only from Android 10.
     Preference keepOffCasts = findPreference(CapturePolicy.PREF_KEEP_OFF_CASTS);

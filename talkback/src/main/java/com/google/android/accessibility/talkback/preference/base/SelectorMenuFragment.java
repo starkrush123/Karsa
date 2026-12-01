@@ -22,6 +22,7 @@ import androidx.preference.MultiSelectListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 import com.google.android.accessibility.talkback.R;
+import com.google.android.accessibility.talkback.audio.AudioDeviceRouter;
 import com.google.android.accessibility.talkback.commands.CommandMenus;
 import com.google.android.accessibility.talkback.preference.ItemOrder;
 import com.google.android.accessibility.talkback.recognition.LiveRecognition;
@@ -84,6 +85,13 @@ public class SelectorMenuFragment extends ItemListFragment {
 
   @Override
   protected void hideUnavailable(PreferenceScreen screen) {
+    if (!AudioDeviceRouter.isSupported()) {
+      Preference audioOutput =
+          screen.findPreference(getString(R.string.pref_selector_audio_output_key));
+      if (audioOutput != null) {
+        audioOutput.setVisible(false);
+      }
+    }
     if (!LiveRecognition.isSupported(requireContext())
         || !FeatureSupport.doesServiceHandleDoubleTap()) {
       Preference liveRecognition =

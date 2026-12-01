@@ -29,8 +29,8 @@ import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioPlaybackConfiguration
 import android.media.AudioRecordingConfiguration
-import android.media.MediaRecorder
 import android.media.AudioTrack
+import android.media.MediaRecorder
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
@@ -45,21 +45,20 @@ import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.report.AudioNotes
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.utils.ValueSteps
+import com.google.android.accessibility.utils.output.AudioOutputRoute
 import com.google.android.accessibility.utils.output.FailoverTextToSpeech
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 
 /**
- * Manages audio output routing for TalkBack.
+ * Manages audio output routing for Karsa on Android 11+.
  *
- * Allows users to choose where TalkBack audio (sound feedback and speech) routes:
- * 1. System default (follows Android system routing policy)
- * 2. Phone speaker (forces output to the phone's built-in speaker, even when Bluetooth is connected)
- * 3. Specific connected external devices (e.g. "Storm wireless audio", "Bolt wired headphones").
- *    Bluetooth outputs are left to Android's routing; see [isBluetooth].
+ * Primary routing uses [AudioOutputRoute] so Karsa's own audio players call
+ * [AudioTrack.setPreferredDevice] directly. That bypasses system Bluetooth A2DP and LE Audio
+ * defaults without entering call-mode speakerphone tuning or keeping a silent track alive.
  *
- * Employs a zero-volume keep-alive audio track, communication device change listeners,
- * and broadcast monitors to maintain active audio playback state in Android's AudioDeviceBroker,
- * preventing Android's 6-second idle timeout from dropping the communication route back to Bluetooth.
+ * On Android 12+, [AudioManager.setCommunicationDevice] and a silent keep-alive track activate
+ * automatically as a fallback only when playback runs outside Karsa's tracks (such as Low-latency
+ * audio turned off or an engine that cannot synthesize to file) or when direct routing mismatches.
  */
 class AudioDeviceRouter @JvmOverloads constructor(
   private val context: Context,
@@ -74,18 +73,15 @@ class AudioDeviceRouter @JvmOverloads constructor(
     data class SpecificDevice(val type: Int, val name: String) : AudioTarget()
 
     companion object {
-      /** The saved values of the Audio output device choices. */
       const val VALUE_DEFAULT = "default"
       const val VALUE_SPEAKER = "speaker"
       const val DEVICE_PREFIX = "device:"
 
-      /** The saved value of the choice of a connected output. */
       @JvmStatic fun deviceValue(type: Int, name: String): String = "$DEVICE_PREFIX$type:$name"
 
       /**
-       * The index in [values], the Audio output device choices, of the saved value [current]: the
-       * same value, or the connected output of the same name, or for any external output the first
-       * connected one. -1 if none is, such as for an output no longer connected.
+       * Returns the index in [values] of [current]: exact match, connected output with the same
+       * name, or first connected output for [AnyExternal]; -1 if not present.
        */
       @JvmStatic
       fun indexOfChoice(values: List<String>, current: String?): Int {
@@ -104,9 +100,8 @@ class AudioDeviceRouter @JvmOverloads constructor(
       }
 
       /**
-       * The index in [values] of the choice after, or before, the saved value [current], as
-       * [ValueSteps] goes. From a value that isn't among them, the first choice, or the last going
-       * back. -1 if there are no choices.
+       * Returns the index in [values] after or before [current], wrapping via [ValueSteps], or -1
+       * when [values] is empty.
        */
       @JvmStatic
       fun adjacentChoice(values: List<String>, current: String?, isNext: Boolean): Int {
@@ -117,10 +112,10 @@ class AudioDeviceRouter @JvmOverloads constructor(
       }
 
       fun parse(value: String?): AudioTarget {
-        if (value.isNullOrEmpty() || value == "default") return SystemDefault
-        if (value == "speaker") return PhoneSpeaker
+        if (value.isNullOrEmpty() || value == VALUE_DEFAULT) return SystemDefault
+        if (value == VALUE_SPEAKER) return PhoneSpeaker
         if (value == "bluetooth_or_wired") return AnyExternal
-        if (value.startsWith("device:")) {
+        if (value.startsWith(DEVICE_PREFIX)) {
           val parts = value.split(":", limit = 3)
           if (parts.size >= 3) {
             val type = parts[1].toIntOrNull() ?: 0
@@ -135,10 +130,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
     }
   }
 
-  // The target the user chose as Audio output device.
   private var chosenTarget: AudioTarget = AudioTarget.SystemDefault
-  // The target routing follows: the phone speaker while an output chosen for it is connected, such
-  // as a Bluetooth speaker, otherwise the chosen target.
   private val currentTarget: AudioTarget
     get() = if (speakerDeviceConnected) AudioTarget.PhoneSpeaker else chosenTarget
   private var isMonitoring: Boolean = false
@@ -149,8 +141,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
   private var lastEnsureRoutingTimeMs: Long = 0L
   @Volatile private var isRoutingActive: Boolean = false
   @Volatile private var isPhoneCallActive: Boolean = false
-  // Another app is listening the way a call or a voice assistant does, such as Gemini. It needs the
-  // communication device, so holding it on the speaker left Gemini unable to hear the user.
+  // Voice assistants (such as Gemini) need the communication device to hear the user.
   @Volatile private var isVoiceInputActive: Boolean = false
   @Volatile private var isScreenInteractive: Boolean =
     context.getSystemService(PowerManager::class.java)?.isInteractive ?: true
@@ -164,30 +155,35 @@ class AudioDeviceRouter @JvmOverloads constructor(
     }
   }
 
-  private var speakerphoneSetByUs = false
-  // Outputs that move Backtalk's audio to the phone speaker while connected, and whether one is.
   @Volatile private var speakerDevices: Set<String> = emptySet()
   @Volatile private var speakerDeviceConnected = false
-  // Whether this router asked for a communication device. Clearing one it never set still makes
-  // Android pick the communication route again, which during a call could move the call to a
-  // watch whose phone calls setting is off.
+  // Clearing a communication device we never set still forces Android to re-pick call routing.
   private var communicationDeviceSetByUs = false
   private var otherPlaybackCount = 0
+  private val fallbackStateListener =
+    AudioOutputRoute.FallbackStateListener {
+      mainHandler.post {
+        applyRouting()
+        if (isScreenInteractive && shouldUseCommunicationFallback(audioManager)) {
+          scheduleReassertion()
+        }
+      }
+    }
+
   private val playbackCallback =
     object : AudioManager.AudioPlaybackCallback() {
       override fun onPlaybackConfigChanged(configs: MutableList<AudioPlaybackConfiguration>?) {
-        audioManager?.let { AudioNotes.note(it, playing = configs.orEmpty()) }
-        // Another app (a media player, say) starting or stopping makes Android re-pick routes,
-        // which can silently drop ours. Re-assert when the set of other players changes; our own
-        // accessibility-usage tracks are ignored so we do not react to ourselves.
+        val am = audioManager ?: return
+        AudioNotes.note(am, playing = configs.orEmpty())
         val count =
           configs?.count {
             it.audioAttributes.usage != AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY
           } ?: 0
         if (count == otherPlaybackCount) return
         otherPlaybackCount = count
+        if (!shouldUseCommunicationFallback(am)) return
         if (!isScreenInteractive && keepAliveTrack == null) return
-        Log.i(TAG, "Other playback changed (count=$count), re-asserting routing")
+        Log.i(TAG, "Other playback changed (count=$count), re-asserting fallback routing")
         isRoutingActive = false
         scheduleReassertion()
       }
@@ -202,7 +198,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
         isVoiceInputActive = active
         Log.i(TAG, "Voice input ${if (active) "started" else "stopped"} in another app")
         applyRouting()
-        if (!active) scheduleReassertion()
+        if (!active && shouldUseCommunicationFallback(audioManager)) scheduleReassertion()
       }
     }
 
@@ -210,7 +206,8 @@ class AudioDeviceRouter @JvmOverloads constructor(
   private val reassertionRunnable =
     object : Runnable {
       override fun run() {
-        if (currentTarget == AudioTarget.SystemDefault) return
+        val am = audioManager ?: return
+        if (!shouldUseCommunicationFallback(am)) return
         ensureRoutingInternal(force = false)
         if (reassertionStep < REASSERTION_DELAYS_MS.size) {
           mainHandler.postDelayed(this, REASSERTION_DELAYS_MS[reassertionStep++])
@@ -220,21 +217,28 @@ class AudioDeviceRouter @JvmOverloads constructor(
 
   private val prefChangeListener =
     SharedPreferences.OnSharedPreferenceChangeListener { prefs, key ->
-      if (key == context.getString(R.string.pref_audio_output_device_key)) {
-        val newPref =
-          SharedPreferencesUtils.getStringPref(
-            prefs,
-            context.resources,
-            R.string.pref_audio_output_device_key,
-            R.string.pref_audio_output_device_default,
-          )
-        Log.i(TAG, "SharedPreference changed for audio output device: $newPref")
-        setPreferredDevice(newPref)
-      } else if (key == context.getString(R.string.pref_speaker_devices_key)) {
-        speakerDevices = SpeakerDevices.chosen(prefs, context)
-        if (updateSpeakerDeviceConnected()) {
+      when (key) {
+        context.getString(R.string.pref_audio_output_device_key) -> {
+          val newPref =
+            SharedPreferencesUtils.getStringPref(
+              prefs,
+              context.resources,
+              R.string.pref_audio_output_device_key,
+              R.string.pref_audio_output_device_default,
+            )
+          Log.i(TAG, "SharedPreference changed for audio output device: $newPref")
+          setPreferredDevice(newPref)
+        }
+        context.getString(R.string.pref_speaker_devices_key) -> {
+          speakerDevices = SpeakerDevices.chosen(prefs, context)
+          if (updateSpeakerDeviceConnected()) {
+            applyRouting()
+            if (shouldUseCommunicationFallback(audioManager)) scheduleReassertion()
+          }
+        }
+        FailoverTextToSpeech.PREF_LOW_LATENCY_AUDIO_KEY -> {
           applyRouting()
-          scheduleReassertion()
+          if (shouldUseCommunicationFallback(audioManager)) scheduleReassertion()
         }
       }
     }
@@ -253,7 +257,6 @@ class AudioDeviceRouter @JvmOverloads constructor(
       chosenTarget = AudioTarget.parse(savedPref)
       speakerDevices = SpeakerDevices.chosen(prefs, context)
       updateSpeakerDeviceConnected()
-      // Nothing is routed yet, whatever a previous run left behind.
       setRouteForced(false)
       Log.i(TAG, "AudioDeviceRouter initialized with target: $currentTarget (raw pref: '$savedPref')")
       prefs.registerOnSharedPreferenceChangeListener(prefChangeListener)
@@ -269,14 +272,16 @@ class AudioDeviceRouter @JvmOverloads constructor(
       Log.i(TAG, "Audio output target changed from $chosenTarget to $target")
       LogUtils.d(TAG, "Audio output target changed from %s to %s", chosenTarget, target)
       chosenTarget = target
-      applyRouting()
-      scheduleReassertion()
+      if (isSupported()) {
+        applyRouting()
+        if (shouldUseCommunicationFallback(audioManager)) scheduleReassertion()
+      }
     }
   }
 
   /** Starts listening for audio device connectivity changes and applies initial routing. */
   fun startMonitoring() {
-    if (isMonitoring) return
+    if (isMonitoring || !isSupported()) return
     val am = audioManager ?: return
 
     val callback =
@@ -285,17 +290,15 @@ class AudioDeviceRouter @JvmOverloads constructor(
           rememberOutputs(addedDevices?.toList().orEmpty())
           updateSpeakerDeviceConnected()
           Log.i(TAG, "Audio devices added, updating routing for target: $currentTarget")
-          LogUtils.d(TAG, "Audio devices added, updating routing for target: %s", currentTarget)
           applyRouting()
-          scheduleReassertion()
+          if (shouldUseCommunicationFallback(am)) scheduleReassertion()
         }
 
         override fun onAudioDevicesRemoved(removedDevices: Array<out AudioDeviceInfo>?) {
           updateSpeakerDeviceConnected()
           Log.i(TAG, "Audio devices removed, updating routing for target: $currentTarget")
-          LogUtils.d(TAG, "Audio devices removed, updating routing for target: %s", currentTarget)
           applyRouting()
-          scheduleReassertion()
+          if (shouldUseCommunicationFallback(am)) scheduleReassertion()
         }
       }
     audioDeviceCallback = callback
@@ -304,85 +307,112 @@ class AudioDeviceRouter @JvmOverloads constructor(
     registerCommunicationDeviceListener(am)
     registerBroadcastReceiver()
     am.registerAudioPlaybackCallback(playbackCallback, mainHandler)
-    // The phone state broadcast only tells changes, so a call already on, such as when the service
-    // restarts during one, is read now, before routing changes the call's audio.
+    // Read active call state now so restarting during a call never overrides its route.
     isPhoneCallActive = phoneCallNow(am)
     isVoiceInputActive = isVoiceInput(am.activeRecordingConfigurations)
     am.registerAudioRecordingCallback(recordingCallback, mainHandler)
+    AudioOutputRoute.setFallbackStateListener(fallbackStateListener)
     AudioNotes.note(am)
 
     isMonitoring = true
     rememberOutputs(am.getDevices(AudioManager.GET_DEVICES_OUTPUTS).toList())
     updateSpeakerDeviceConnected()
     applyRouting()
-    scheduleReassertion()
+    if (shouldUseCommunicationFallback(am)) scheduleReassertion()
   }
 
-  /**
-   * Whether a phone call is ringing or on now. Without the phone permission, from the audio mode.
-   */
   private fun phoneCallNow(am: AudioManager): Boolean {
     val state =
       try {
         @Suppress("DEPRECATION") context.getSystemService(TelephonyManager::class.java)?.callState
-      } catch (e: SecurityException) {
+      } catch (_: SecurityException) {
         null
       }
     if (state != null) return state != TelephonyManager.CALL_STATE_IDLE
     return am.mode == AudioManager.MODE_IN_CALL || am.mode == AudioManager.MODE_RINGTONE
   }
 
-  /** Re-evaluates and applies audio routing according to the selected target. */
+  /** Re-evaluates direct routing and engages the Android 12+ fallback only when needed. */
   fun applyRouting() {
+    if (!isSupported()) return
     val am = audioManager ?: return
     if (stepsAside) {
+      mainHandler.removeCallbacks(screenOffStopRunnable)
+      AudioOutputRoute.setPreferredDevice(null)
+      stopKeepAlive()
+      clearDeviceRouting(am)
+      return
+    }
+
+    val directTarget = directTargetDevice(am)
+    AudioOutputRoute.setPreferredDevice(directTarget)
+
+    val fallbackDevice = fallbackCommunicationDevice(am)
+    if (fallbackDevice == null) {
+      mainHandler.removeCallbacks(reassertionRunnable)
       mainHandler.removeCallbacks(screenOffStopRunnable)
       stopKeepAlive()
       clearDeviceRouting(am)
       return
     }
-    if (!isScreenInteractive && currentTarget != AudioTarget.SystemDefault) {
+    if (!isScreenInteractive && keepAliveTrack == null) {
       mainHandler.removeCallbacks(reassertionRunnable)
-      if (keepAliveTrack == null) {
-        return
-      }
+      return
     }
 
-    Log.i(TAG, "Applying audio routing for target: $currentTarget")
-    LogUtils.d(TAG, "Applying audio routing for target: %s", currentTarget)
+    Log.i(TAG, "Applying fallback communication routing for target: $currentTarget")
+    startKeepAlive(fallbackDevice)
+    setDeviceRouting(am, fallbackDevice)
+  }
+
+  /**
+   * Resolves the output sink for direct [AudioTrack.setPreferredDevice] routing, or null to let
+   * Android route by default. Supports phone speaker as well as wired, USB, and Bluetooth media
+   * outputs without entering call mode.
+   */
+  private fun directTargetDevice(am: AudioManager): AudioDeviceInfo? =
     when (val target = currentTarget) {
-      is AudioTarget.SystemDefault -> {
-        stopKeepAlive()
-        clearDeviceRouting(am)
-      }
-      is AudioTarget.PhoneSpeaker -> {
-        val speaker = speakerToForce(am)
-        if (speaker != null) {
-          startKeepAlive(speaker)
-          setDeviceRouting(am, speaker, forceSpeakerOn = true)
-        } else {
-          stopKeepAlive()
-          clearDeviceRouting(am)
-        }
-      }
-      is AudioTarget.AnyExternal,
-      is AudioTarget.SpecificDevice -> {
-        val external = externalDevice(am, target)
-        if (external != null && !isBluetooth(external.type)) {
-          startKeepAlive(external)
-          setDeviceRouting(am, external, forceSpeakerOn = false)
-        } else {
-          if (external != null) {
-            Log.i(TAG, "${external.productName} is Bluetooth, leaving the route to Android")
-          }
-          stopKeepAlive()
-          clearDeviceRouting(am)
-        }
-      }
+      is AudioTarget.SystemDefault -> null
+      is AudioTarget.PhoneSpeaker ->
+        if (findExternalDevice(am) != null) findOutputSpeakerDevice(am) else null
+      is AudioTarget.AnyExternal -> findExternalOutputDevice(am)
+      is AudioTarget.SpecificDevice ->
+        findSpecificOutputDevice(am, target) ?: findExternalOutputDevice(am)
+    }
+
+  /**
+   * Returns the communication device for the Android 12+ fallback when direct track routing cannot
+   * cover playback (e.g. Low-latency audio off, cross-process TTS, or HAL mismatch), or null when
+   * fallback is unnecessary or unsupported. Never selects Bluetooth to avoid triggering HFP/SCO.
+   */
+  private fun fallbackCommunicationDevice(am: AudioManager): AudioDeviceInfo? {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return null
+    val commTarget = getTargetAudioDevice()
+    val useFallback =
+      shouldUseCommunicationFallback(
+        sdkInt = Build.VERSION.SDK_INT,
+        hasTarget = commTarget != null,
+        lowLatencyEnabled = isLowLatencyAudioEnabled(),
+        fallbackNeeded = AudioOutputRoute.isFallbackNeeded(),
+      )
+    return if (useFallback) commTarget else null
+  }
+
+  private fun shouldUseCommunicationFallback(am: AudioManager?): Boolean =
+    am != null && !stepsAside && fallbackCommunicationDevice(am) != null
+
+  private fun isLowLatencyAudioEnabled(): Boolean {
+    return try {
+      val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+      prefs.getBoolean(
+        FailoverTextToSpeech.PREF_LOW_LATENCY_AUDIO_KEY,
+        FailoverTextToSpeech.lowLatencyAudioDefault(context),
+      )
+    } catch (_: RuntimeException) {
+      true
     }
   }
 
-  /** The connected external output for [target], or null. */
   private fun externalDevice(am: AudioManager, target: AudioTarget): AudioDeviceInfo? =
     when (target) {
       is AudioTarget.AnyExternal -> findExternalDevice(am)
@@ -391,66 +421,72 @@ class AudioDeviceRouter @JvmOverloads constructor(
     }
 
   /**
-   * Fast check invoked before speech or auditory feedback to ensure routing is
-   * active and has not been cleared by Android or Bluetooth connection handshakes.
+   * Fast check invoked before speech or auditory feedback so direct routing stays synchronized and
+   * any active Android 12+ fallback is restored if Android dropped it.
    */
   fun ensureRouting() {
-    if (currentTarget == AudioTarget.SystemDefault) return
-    if (stepsAside) return
+    if (!isSupported()) return
+    if (currentTarget == AudioTarget.SystemDefault || stepsAside) return
+    val am = audioManager ?: return
+    val now = SystemClock.uptimeMillis()
+    if (now - lastEnsureRoutingTimeMs < 500 &&
+      (keepAliveTrack != null || !shouldUseCommunicationFallback(am))) {
+      return
+    }
+    lastEnsureRoutingTimeMs = now
+
+    AudioOutputRoute.setPreferredDevice(directTargetDevice(am))
+
+    if (!shouldUseCommunicationFallback(am)) {
+      if (keepAliveTrack != null || communicationDeviceSetByUs) {
+        stopKeepAlive()
+        clearDeviceRouting(am)
+      }
+      return
+    }
     if (!isScreenInteractive) {
       mainHandler.removeCallbacks(screenOffStopRunnable)
       mainHandler.postDelayed(screenOffStopRunnable, SCREEN_OFF_SPEECH_GRACE_MS)
     }
-    val now = SystemClock.uptimeMillis()
-    // Re-arm immediately when keepAliveTrack was stopped during screen off.
-    if (keepAliveTrack != null && now - lastEnsureRoutingTimeMs < 500) return
-    lastEnsureRoutingTimeMs = now
     ensureRoutingInternal(force = false)
   }
 
   private fun ensureRoutingInternal(force: Boolean) {
-    if (currentTarget == AudioTarget.SystemDefault) return
-    if (stepsAside) return
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+    if (currentTarget == AudioTarget.SystemDefault || stepsAside) return
     val am = audioManager ?: return
 
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-      val targetDevice = getTargetAudioDevice()
-      if (targetDevice == null) {
-        // The chosen device is not available (yet). Drop our request instead of leaving a stale
-        // route behind; the device callback re-applies it when the device shows up.
-        if (isRoutingActive) {
-          stopKeepAlive()
-          clearDeviceRouting(am)
-        }
-        return
+    val targetDevice = fallbackCommunicationDevice(am)
+    if (targetDevice == null) {
+      if (isRoutingActive || keepAliveTrack != null || communicationDeviceSetByUs) {
+        stopKeepAlive()
+        clearDeviceRouting(am)
       }
-      if (keepAliveTrack == null || keepAliveTrack?.playState != AudioTrack.PLAYSTATE_PLAYING) {
-        startKeepAlive(targetDevice)
-      }
-      val currentComm = runCatching { am.communicationDevice }.getOrNull()
-      if (force ||
-          currentComm == null ||
-          currentComm.id != targetDevice.id ||
-          !accessibilityAudioGoesToTarget(am, targetDevice)) {
-        Log.i(
-          TAG,
-          "ensureRoutingInternal: resetting communication device to ${targetDevice.productName} (was: ${currentComm?.productName})",
-        )
-        setDeviceRouting(am, targetDevice, currentTarget is AudioTarget.PhoneSpeaker)
-      } else {
-        isRoutingActive = true
-      }
+      return
+    }
+    if (keepAliveTrack == null || keepAliveTrack?.playState != AudioTrack.PLAYSTATE_PLAYING) {
+      startKeepAlive(targetDevice)
+    }
+    val currentComm = runCatching { am.communicationDevice }.getOrNull()
+    if (
+      force ||
+        currentComm == null ||
+        currentComm.id != targetDevice.id ||
+        !accessibilityAudioGoesToTarget(am, targetDevice)
+    ) {
+      Log.i(
+        TAG,
+        "ensureRoutingInternal: resetting communication device to ${targetDevice.productName} (was: ${currentComm?.productName})",
+      )
+      setDeviceRouting(am, targetDevice)
     } else {
-      if (currentTarget is AudioTarget.PhoneSpeaker) {
-        setLegacySpeakerphone(am, true)
-      }
+      isRoutingActive = true
     }
   }
 
   /**
-   * On Android 13+, asks the system where audio with TalkBack's own attributes would really play,
-   * so a route that looks right on paper but still ends up on the wrong output is caught. Returns
-   * true when the answer cannot be determined.
+   * On Android 13+, verifies where Android routes accessibility audio so silent fallback drops are
+   * caught. Returns true when the answer cannot be determined.
    */
   private fun accessibilityAudioGoesToTarget(am: AudioManager, targetDevice: AudioDeviceInfo): Boolean {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return true
@@ -471,17 +507,9 @@ class AudioDeviceRouter @JvmOverloads constructor(
   }
 
   /**
-   * Starts a silent looping audio track in TalkBack's process.
-   * This maintains mPlaybackActive=true for TalkBack in Android's AudioDeviceBroker,
-   * completely preventing Android's 6-second CHECK_MODE_FOR_UID_PERIOD_MS timeout
-   * from resetting the communication route while typing or searching.
-   *
-   * IMPORTANT: We write pure PCM silence (all zeros 0x00) into the buffer, but we
-   * DO NOT call track.setVolume(0.0f). Calling setVolume(0.0f) causes Android's
-   * PlaybackActivityMonitor to register the track as muted ("event:muted source:clientVolume"),
-   * which makes apc.isActive() return false, causing AudioDeviceBroker's 6-second inactivity check
-   * to believe playback is inactive! By keeping volume at default (1.0f) with a buffer of 0x00 PCM samples,
-   * the output is 100% physically silent, but the system correctly considers playback ACTIVE.
+   * Keeps playback marked active in AudioDeviceBroker during the Android 12+ fallback so the
+   * 6-second idle check does not drop the communication route. Uses zero-filled PCM at default
+   * volume because setVolume(0f) marks the track muted and inactive in PlaybackActivityMonitor.
    */
   private fun startKeepAlive(device: AudioDeviceInfo? = null) {
     if (keepAliveTrack != null) {
@@ -500,7 +528,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
       val audioFormat = AudioFormat.ENCODING_PCM_16BIT
       val minBufferSize =
         AudioTrack.getMinBufferSize(sampleRate, channelConfig, audioFormat).coerceAtLeast(1024)
-      val silentBuffer = ByteArray(minBufferSize) // All zeros = silence
+      val silentBuffer = ByteArray(minBufferSize)
 
       val audioAttributes =
         AudioAttributes.Builder()
@@ -526,20 +554,15 @@ class AudioDeviceRouter @JvmOverloads constructor(
       val written = track.write(silentBuffer, 0, silentBuffer.size)
       if (written > 0) {
         val frameCount = silentBuffer.size / 2
-        val loopResult = track.setLoopPoints(0, frameCount, -1) // Loop forever
-        Log.i(TAG, "track.setLoopPoints(0, $frameCount, -1) returned $loopResult")
+        track.setLoopPoints(0, frameCount, -1)
       }
       if (device != null) {
         track.preferredDevice = device
       }
-      // Do NOT call track.setVolume(0.0f)! The PCM buffer is already 100% zeros (silence).
       track.play()
       keepAliveTrack = track
       setRouteForced(true)
-      Log.i(
-        TAG,
-        "Keep-alive audio track started (playState=${track.playState}, maintaining active playback state in AudioDeviceBroker)",
-      )
+      Log.i(TAG, "Fallback keep-alive audio track started (playState=${track.playState})")
     } catch (e: Exception) {
       Log.e(TAG, "Failed to start keep-alive audio track", e)
     }
@@ -554,16 +577,15 @@ class AudioDeviceRouter @JvmOverloads constructor(
         track.stop()
       }
       track.release()
-      Log.i(TAG, "Keep-alive audio track stopped")
+      Log.i(TAG, "Fallback keep-alive audio track stopped")
     } catch (e: Exception) {
       Log.e(TAG, "Error stopping keep-alive audio track", e)
     }
   }
 
   /**
-   * Tells speech and sounds whether Backtalk routes them, while the keep-alive track plays. Only
-   * accessibility audio follows the route, so they use the accessibility stream then, and the
-   * user's choice of stream otherwise.
+   * Forces the accessibility audio stream only while the Android 12+ communication fallback runs,
+   * because AudioDeviceBroker only aligns STRATEGY_ACCESSIBILITY with the communication device.
    */
   private fun setRouteForced(forced: Boolean) {
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
@@ -572,12 +594,9 @@ class AudioDeviceRouter @JvmOverloads constructor(
     }
   }
 
-  /**
-   * Schedules repeated re-assertion passes to ensure routing is kept across Bluetooth
-   * profile negotiations (which can take 1-2 seconds) or screen on/off transitions.
-   */
+  /** Schedules staggered re-assertion passes while Bluetooth profile handshakes settle. */
   fun scheduleReassertion() {
-    if (currentTarget == AudioTarget.SystemDefault) return
+    if (!shouldUseCommunicationFallback(audioManager)) return
     mainHandler.removeCallbacks(reassertionRunnable)
     mainHandler.post(reassertionRunnable.also { reassertionStep = 0 })
   }
@@ -595,7 +614,6 @@ class AudioDeviceRouter @JvmOverloads constructor(
       communicationDeviceListener = listener
       val executor = ContextCompat.getMainExecutor(context)
       am.addOnCommunicationDeviceChangedListener(executor, listener)
-      Log.i(TAG, "Registered OnCommunicationDeviceChangedListener")
     }
   }
 
@@ -609,18 +627,15 @@ class AudioDeviceRouter @JvmOverloads constructor(
   }
 
   private fun handleCommunicationDeviceChanged(device: AudioDeviceInfo?) {
-    if (currentTarget == AudioTarget.SystemDefault) return
-    if (stepsAside) return
     val am = audioManager ?: return
-    val targetDevice = getTargetAudioDevice()
-    if (targetDevice == null) return
+    val targetDevice = fallbackCommunicationDevice(am) ?: return
     if (device == null || device.id != targetDevice.id) {
       Log.i(
         TAG,
-        "System altered communication device to ${device?.productName}, immediately re-asserting ${targetDevice.productName}",
+        "System altered communication device to ${device?.productName}, re-asserting ${targetDevice.productName}",
       )
       isRoutingActive = false
-      setDeviceRouting(am, targetDevice, currentTarget is AudioTarget.PhoneSpeaker)
+      setDeviceRouting(am, targetDevice)
       scheduleReassertion()
     } else {
       isRoutingActive = true
@@ -636,8 +651,9 @@ class AudioDeviceRouter @JvmOverloads constructor(
         addAction(Intent.ACTION_USER_PRESENT)
         addAction(BluetoothDevice.ACTION_ACL_CONNECTED)
         addAction(BluetoothDevice.ACTION_ACL_DISCONNECTED)
-        addAction("android.bluetooth.a2dp.profile.action.CONNECTION_STATE_CHANGED")
-        addAction("android.bluetooth.headset.profile.action.CONNECTION_STATE_CHANGED")
+        addAction(ACTION_A2DP_CONNECTION_STATE_CHANGED)
+        addAction(ACTION_HEADSET_CONNECTION_STATE_CHANGED)
+        addAction(ACTION_LE_AUDIO_CONNECTION_STATE_CHANGED)
         addAction(AudioManager.ACTION_AUDIO_BECOMING_NOISY)
         addAction(TelephonyManager.ACTION_PHONE_STATE_CHANGED)
       }
@@ -652,23 +668,21 @@ class AudioDeviceRouter @JvmOverloads constructor(
             isPhoneCallActive =
               (state == TelephonyManager.EXTRA_STATE_RINGING ||
                 state == TelephonyManager.EXTRA_STATE_OFFHOOK)
-            Log.i(TAG, "Phone call state changed: $state (isPhoneCallActive: $isPhoneCallActive)")
             if (isPhoneCallActive) {
+              AudioOutputRoute.setPreferredDevice(null)
               stopKeepAlive()
               audioManager?.let { clearDeviceRouting(it) }
-              return
             } else {
               applyRouting()
-              return
             }
+            return
           }
 
           if (action == Intent.ACTION_SCREEN_OFF) {
             isScreenInteractive = false
             mainHandler.removeCallbacks(reassertionRunnable)
             mainHandler.removeCallbacks(screenOffStopRunnable)
-            if (currentTarget != AudioTarget.SystemDefault) {
-              // Keep routing briefly so any screen-off readout finishes before audio sleeps.
+            if (keepAliveTrack != null || communicationDeviceSetByUs) {
               mainHandler.postDelayed(screenOffStopRunnable, SCREEN_OFF_KEEP_ALIVE_GRACE_MS)
             }
             return
@@ -677,19 +691,22 @@ class AudioDeviceRouter @JvmOverloads constructor(
             isScreenInteractive = true
             mainHandler.removeCallbacks(screenOffStopRunnable)
             applyRouting()
-            scheduleReassertion()
+            if (shouldUseCommunicationFallback(audioManager)) {
+              scheduleReassertion()
+            }
             return
           }
 
+          updateSpeakerDeviceConnected()
           applyRouting()
-          if (isScreenInteractive) {
+          if (isScreenInteractive && shouldUseCommunicationFallback(audioManager)) {
             scheduleReassertion()
           }
         }
       }
     eventReceiver = receiver
     try {
-      context.registerReceiver(receiver, filter)
+      ContextCompat.registerReceiver(context, receiver, filter, ContextCompat.RECEIVER_EXPORTED)
       Log.i(TAG, "Registered screen, Bluetooth, and telephony broadcast receiver")
     } catch (e: Exception) {
       Log.e(TAG, "Failed to register broadcast receiver", e)
@@ -709,6 +726,8 @@ class AudioDeviceRouter @JvmOverloads constructor(
 
   /** Shuts down the router, clearing device overrides and unregistering callbacks. */
   fun shutdown() {
+    AudioOutputRoute.setFallbackStateListener(null)
+    AudioOutputRoute.setPreferredDevice(null)
     stopKeepAlive()
     val am = audioManager
     if (am != null) {
@@ -735,7 +754,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
   }
 
   /**
-   * The output set as the communication device, or null if Android routes the audio, as for System
+   * The output eligible for [AudioManager.setCommunicationDevice] fallback, or null for System
    * default and Bluetooth outputs.
    */
   fun getTargetAudioDevice(): AudioDeviceInfo? {
@@ -748,77 +767,43 @@ class AudioDeviceRouter @JvmOverloads constructor(
     }
   }
 
-  private fun setDeviceRouting(am: AudioManager, device: AudioDeviceInfo, forceSpeakerOn: Boolean) {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-      // Do not touch isSpeakerphoneOn here. On Android 12+ setSpeakerphoneOn(false) removes this
-      // app's communication-device request, which undoes the call below and lets the sound fall
-      // back to the speaker.
-      val success =
-        try {
-          am.setCommunicationDevice(device)
-        } catch (e: RuntimeException) {
-          Log.w(TAG, "setCommunicationDevice rejected ${device.productName} (type ${device.type})", e)
-          false
-        }
-      isRoutingActive = success
-      if (success) communicationDeviceSetByUs = true
-      Log.i(TAG, "setCommunicationDevice(${device.productName} - type ${device.type}): $success")
-      LogUtils.d(
-        TAG,
-        "setCommunicationDevice(%s - type %d): %b",
-        device.productName,
-        device.type,
-        success,
-      )
-    } else {
-      setLegacySpeakerphone(am, forceSpeakerOn)
-      isRoutingActive = forceSpeakerOn
-    }
-  }
-
-  /**
-   * Android 11 and older only: speakerphone is a global switch shared with the dialer. Only turn it
-   * off again if this router turned it on, and never touch it during a call, so a speaker the user
-   * chose in the call screen is left alone.
-   */
-  @Suppress("DEPRECATION")
-  private fun setLegacySpeakerphone(am: AudioManager, on: Boolean) {
-    if (isPhoneCallActive) return
-    if (on) {
-      if (!am.isSpeakerphoneOn) {
-        am.isSpeakerphoneOn = true
-        speakerphoneSetByUs = true
-        Log.i(TAG, "isSpeakerphoneOn set to true")
+  private fun setDeviceRouting(am: AudioManager, device: AudioDeviceInfo) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+    val success =
+      try {
+        am.setCommunicationDevice(device)
+      } catch (e: RuntimeException) {
+        Log.w(TAG, "setCommunicationDevice rejected ${device.productName} (type ${device.type})", e)
+        false
       }
-    } else if (speakerphoneSetByUs) {
-      am.isSpeakerphoneOn = false
-      speakerphoneSetByUs = false
-      Log.i(TAG, "isSpeakerphoneOn set to false")
-    }
+    isRoutingActive = success
+    if (success) communicationDeviceSetByUs = true
+    Log.i(TAG, "setCommunicationDevice(${device.productName} - type ${device.type}): $success")
   }
 
   private fun clearDeviceRouting(am: AudioManager) {
     isRoutingActive = false
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-      if (communicationDeviceSetByUs) {
-        try {
-          am.clearCommunicationDevice()
-        } catch (e: RuntimeException) {
-          Log.w(TAG, "clearCommunicationDevice() failed", e)
-        }
-        communicationDeviceSetByUs = false
-        Log.i(TAG, "clearCommunicationDevice() executed")
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && communicationDeviceSetByUs) {
+      try {
+        am.clearCommunicationDevice()
+      } catch (e: RuntimeException) {
+        Log.w(TAG, "clearCommunicationDevice() failed", e)
       }
-    } else {
-      setLegacySpeakerphone(am, false)
-      // If a call is active the user owns the speaker setting now; forget that it was ours.
-      speakerphoneSetByUs = false
+      communicationDeviceSetByUs = false
+      Log.i(TAG, "clearCommunicationDevice() executed")
     }
   }
 
   /**
-   * The phone speaker. Never the earpiece: while Android doesn't offer the speaker for a moment, such
-   * as when a call ends, routing to the earpiece kept speech there.
+   * The built-in speaker sink for direct [AudioTrack.setPreferredDevice] routing.
+   */
+  private fun findOutputSpeakerDevice(am: AudioManager): AudioDeviceInfo? =
+    am.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
+      .find { it.isSink && it.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER }
+
+  /**
+   * The phone speaker for communication fallback. Never returns the earpiece so audio cannot stick
+   * there when the speaker is momentarily absent.
    */
   @VisibleForTesting
   fun findSpeakerDevice(am: AudioManager): AudioDeviceInfo? {
@@ -829,23 +814,12 @@ class AudioDeviceRouter @JvmOverloads constructor(
           .find { it.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER }
       if (speaker != null) return speaker
     }
-    return am.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
-      .find { it.isSink && it.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER }
+    return findOutputSpeakerDevice(am)
   }
 
-  /**
-   * The speaker to route to, only while headphones or another external output would take the sound
-   * otherwise. Routing goes through the communication route, which plays on the speaker with the
-   * speakerphone's tuning, noticeably quieter than the speaker as the system default. With nothing
-   * external connected, the system default is already the speaker.
-   */
   private fun speakerToForce(am: AudioManager): AudioDeviceInfo? =
     if (findExternalDevice(am) != null) findSpeakerDevice(am) else null
 
-  /**
-   * Notes whether an output chosen to move Backtalk's audio to the phone speaker is connected.
-   * Returns true when that changed.
-   */
   private fun updateSpeakerDeviceConnected(): Boolean {
     val am = audioManager ?: return false
     val connected =
@@ -862,7 +836,6 @@ class AudioDeviceRouter @JvmOverloads constructor(
     return true
   }
 
-  /** Remembers the external outputs among [devices], to offer them for the phone speaker. */
   private fun rememberOutputs(devices: List<AudioDeviceInfo>) {
     val names = devices.filter { isExternalDevice(it) }.map { getDeviceDisplayName(it, context) }
     if (names.isEmpty()) return
@@ -873,6 +846,35 @@ class AudioDeviceRouter @JvmOverloads constructor(
     }
   }
 
+  /** External sink for direct track routing, preferring media profiles (A2DP/LE Audio) over SCO. */
+  private fun findExternalOutputDevice(am: AudioManager): AudioDeviceInfo? =
+    am.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
+      .filter { isExternalDevice(it) }
+      .minByOrNull { deviceOutputPriority(it.type) }
+
+  /** Specific external sink for direct track routing, preferring media profiles over SCO. */
+  private fun findSpecificOutputDevice(
+    am: AudioManager,
+    target: AudioTarget.SpecificDevice,
+  ): AudioDeviceInfo? {
+    val outputs =
+      am.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
+        .filter { isExternalDevice(it) }
+        .sortedBy { deviceOutputPriority(it.type) }
+    return outputs.find { dev ->
+      target.type != 0 &&
+        target.type != AudioDeviceInfo.TYPE_BLUETOOTH_SCO &&
+        dev.type == target.type &&
+        getDeviceDisplayName(dev, context).equals(target.name, ignoreCase = true)
+    }
+      ?: outputs.find { dev ->
+        getDeviceDisplayName(dev, context).equals(target.name, ignoreCase = true)
+      }
+      ?: outputs.find { dev ->
+        dev.productName?.toString()?.equals(target.name, ignoreCase = true) == true
+      }
+  }
+
   @VisibleForTesting
   fun findExternalDevice(am: AudioManager): AudioDeviceInfo? {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -880,8 +882,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
       val ext = commDevices.find { isExternalDevice(it) }
       if (ext != null) return ext
     }
-    val allDevices = am.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
-    return allDevices.find { isExternalDevice(it) }
+    return findExternalOutputDevice(am)
   }
 
   @VisibleForTesting
@@ -891,46 +892,97 @@ class AudioDeviceRouter @JvmOverloads constructor(
         runCatching { am.availableCommunicationDevices }
           .getOrDefault(emptyList())
           .filter { isExternalDevice(it) }
-      val commMatch = commDevices.find { dev ->
-        (target.type == 0 || dev.type == target.type) &&
-          getDeviceDisplayName(dev, context).equals(target.name, ignoreCase = true)
-      } ?: commDevices.find { dev ->
-        getDeviceDisplayName(dev, context).equals(target.name, ignoreCase = true)
-      } ?: commDevices.find { dev ->
-        dev.productName?.toString()?.equals(target.name, ignoreCase = true) == true
-      }
-      if (commMatch != null) {
-        return commMatch
-      }
+      val commMatch =
+        commDevices.find { dev ->
+          (target.type == 0 || dev.type == target.type) &&
+            getDeviceDisplayName(dev, context).equals(target.name, ignoreCase = true)
+        }
+          ?: commDevices.find { dev ->
+            getDeviceDisplayName(dev, context).equals(target.name, ignoreCase = true)
+          }
+          ?: commDevices.find { dev ->
+            dev.productName?.toString()?.equals(target.name, ignoreCase = true) == true
+          }
+      if (commMatch != null) return commMatch
     }
 
     val allDevices = am.getDevices(AudioManager.GET_DEVICES_OUTPUTS).filter { isExternalDevice(it) }
     return allDevices.find { dev ->
       (target.type == 0 || dev.type == target.type) &&
         getDeviceDisplayName(dev, context).equals(target.name, ignoreCase = true)
-    } ?: allDevices.find { dev ->
-      getDeviceDisplayName(dev, context).equals(target.name, ignoreCase = true)
-    } ?: allDevices.find { dev ->
-      dev.productName?.toString()?.equals(target.name, ignoreCase = true) == true
     }
+      ?: allDevices.find { dev ->
+        getDeviceDisplayName(dev, context).equals(target.name, ignoreCase = true)
+      }
+      ?: allDevices.find { dev ->
+        dev.productName?.toString()?.equals(target.name, ignoreCase = true) == true
+      }
   }
 
   companion object {
     private const val TAG = "AudioDeviceRouter"
+    /** Minimum Android API level where Karsa can route speech to a chosen audio output. */
+    const val MIN_SDK = Build.VERSION_CODES.R
     private const val SCREEN_OFF_KEEP_ALIVE_GRACE_MS = 4_000L
     private const val SCREEN_OFF_SPEECH_GRACE_MS = 8_000L
-    // Gaps between re-assertion passes, covering slow Bluetooth profile switches.
     private val REASSERTION_DELAYS_MS = longArrayOf(150L, 300L, 500L, 800L, 1200L, 2000L)
+    private const val ACTION_A2DP_CONNECTION_STATE_CHANGED =
+      "android.bluetooth.a2dp.profile.action.CONNECTION_STATE_CHANGED"
+    private const val ACTION_HEADSET_CONNECTION_STATE_CHANGED =
+      "android.bluetooth.headset.profile.action.CONNECTION_STATE_CHANGED"
+    private const val ACTION_LE_AUDIO_CONNECTION_STATE_CHANGED =
+      "android.bluetooth.action.LE_AUDIO_CONNECTION_STATE_CHANGED"
 
     @Volatile
     @JvmStatic
     var instance: AudioDeviceRouter? = null
       private set
 
+    /** Whether this Android version supports choosing a custom audio output for speech. */
+    @JvmStatic fun isSupported(): Boolean = isSupported(Build.VERSION.SDK_INT)
+
+    @VisibleForTesting @JvmStatic fun isSupported(sdkInt: Int): Boolean = sdkInt >= MIN_SDK
+
     /**
-     * Whether an app is listening as a call or a voice assistant does. A voice recorder, which uses
-     * the plain microphone, worked all along, so it doesn't count.
+     * Whether output routing depends on Low-latency audio because Android's communication-device
+     * fallback API is not available on this OS version (Android 11 only).
      */
+    @JvmStatic fun needsLowLatencyAudio(): Boolean = needsLowLatencyAudio(Build.VERSION.SDK_INT)
+
+    @VisibleForTesting
+    @JvmStatic
+    fun needsLowLatencyAudio(sdkInt: Int): Boolean = sdkInt == Build.VERSION_CODES.R
+
+    /**
+     * Whether the Android 12+ [AudioManager.setCommunicationDevice] fallback should engage.
+     */
+    @VisibleForTesting
+    @JvmStatic
+    fun shouldUseCommunicationFallback(
+      sdkInt: Int,
+      hasTarget: Boolean,
+      lowLatencyEnabled: Boolean,
+      fallbackNeeded: Boolean,
+    ): Boolean = sdkInt >= Build.VERSION_CODES.S && hasTarget && (!lowLatencyEnabled || fallbackNeeded)
+
+    /** Lower rank is preferred when a Bluetooth headset exposes both A2DP/LE Audio and SCO. */
+    @VisibleForTesting
+    @JvmStatic
+    fun deviceOutputPriority(type: Int): Int =
+      when (type) {
+        AudioDeviceInfo.TYPE_WIRED_HEADPHONES,
+        AudioDeviceInfo.TYPE_WIRED_HEADSET,
+        AudioDeviceInfo.TYPE_USB_HEADSET,
+        AudioDeviceInfo.TYPE_USB_DEVICE,
+        AudioDeviceInfo.TYPE_HEARING_AID -> 0
+        AudioDeviceInfo.TYPE_BLUETOOTH_A2DP,
+        AudioDeviceInfo.TYPE_BLE_HEADSET,
+        AudioDeviceInfo.TYPE_BLE_SPEAKER,
+        AudioDeviceInfo.TYPE_BLE_BROADCAST -> 1
+        AudioDeviceInfo.TYPE_BLUETOOTH_SCO -> 3
+        else -> 2
+      }
+
     @VisibleForTesting
     @JvmStatic
     fun isVoiceInput(configs: List<AudioRecordingConfiguration>?): Boolean =
@@ -940,10 +992,9 @@ class AudioDeviceRouter @JvmOverloads constructor(
       }
 
     /**
-     * Whether an output of [type] is Bluetooth. As a communication device, Android uses a Bluetooth
-     * headset's call profile (HFP, or LE Audio's conversational mode), which switches the headset
-     * to call mode. Bluetooth outputs therefore never become the communication device, and audio
-     * reaches them through Android's own routing, as with System default.
+     * Whether [type] is a Bluetooth output. Bluetooth devices are routed via
+     * [AudioTrack.setPreferredDevice] instead of [AudioManager.setCommunicationDevice] so they stay
+     * out of HFP/SCO call mode.
      */
     @VisibleForTesting
     @JvmStatic
@@ -957,7 +1008,6 @@ class AudioDeviceRouter @JvmOverloads constructor(
         else -> false
       }
 
-    /** Checks whether an [AudioDeviceInfo] represents an external device. */
     fun isExternalDevice(device: AudioDeviceInfo): Boolean {
       if (!device.isSink) return false
       return when (device.type) {
@@ -975,12 +1025,13 @@ class AudioDeviceRouter @JvmOverloads constructor(
       }
     }
 
-    /** Returns human-readable display name for an [AudioDeviceInfo]. */
     fun getDeviceDisplayName(device: AudioDeviceInfo, context: Context): String {
       val productName = device.productName?.toString()?.trim()
-      if (!productName.isNullOrEmpty() &&
+      if (
+        !productName.isNullOrEmpty() &&
           !productName.equals("null", ignoreCase = true) &&
-          !productName.equals("unknown", ignoreCase = true)) {
+          !productName.equals("unknown", ignoreCase = true)
+      ) {
         return productName
       }
       return when (device.type) {
@@ -998,15 +1049,10 @@ class AudioDeviceRouter @JvmOverloads constructor(
           context.getString(R.string.value_audio_output_device_usb_headset)
         AudioDeviceInfo.TYPE_USB_DEVICE ->
           context.getString(R.string.value_audio_output_device_usb_device)
-        else ->
-          context.getString(R.string.value_audio_output_device_bluetooth_or_wired)
+        else -> context.getString(R.string.value_audio_output_device_bluetooth_or_wired)
       }
     }
 
-    /**
-     * The Audio output device choices, as saved value and name: System default, Phone speaker, and
-     * each connected external output, once by name.
-     */
     @JvmStatic
     fun outputChoices(context: Context): List<Pair<String, String>> {
       val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
@@ -1026,7 +1072,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
         AudioTarget.VALUE_SPEAKER to context.getString(R.string.value_audio_output_device_speaker)
       )
       val seenNames = mutableSetOf<String>()
-      for (dev in externalDevices) {
+      for (dev in externalDevices.sortedBy { deviceOutputPriority(it.type) }) {
         val displayName = getDeviceDisplayName(dev, context)
         if (seenNames.add(displayName)) {
           choices.add(AudioTarget.deviceValue(dev.type, displayName) to displayName)
@@ -1035,15 +1081,11 @@ class AudioDeviceRouter @JvmOverloads constructor(
       return choices
     }
 
-    /**
-     * Dynamically populates entries and entry values for the audio output device [ListPreference].
-     */
     @JvmStatic
     fun updatePreference(preference: ListPreference, context: Context) {
       val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
       val connectedDevices =
         audioManager?.getDevices(AudioManager.GET_DEVICES_OUTPUTS) ?: emptyArray()
-
       val externalDevices = connectedDevices.filter { isExternalDevice(it) }
 
       val choices = outputChoices(context, externalDevices)
@@ -1055,29 +1097,31 @@ class AudioDeviceRouter @JvmOverloads constructor(
 
       val currentValue = preference.value
       val currentTarget = AudioTarget.parse(currentValue)
-      val summaryText = when (currentTarget) {
-        is AudioTarget.SystemDefault ->
-          context.getString(R.string.value_audio_output_device_default)
-        is AudioTarget.PhoneSpeaker ->
-          context.getString(R.string.value_audio_output_device_speaker)
-        is AudioTarget.SpecificDevice -> {
-          val matchIndex = entryValues.indexOfFirst {
-            it == currentValue || it.endsWith(":${currentTarget.name}")
-          }
-          if (matchIndex >= 0) {
-            entries[matchIndex]
-          } else {
-            "${currentTarget.name} (${context.getString(R.string.value_audio_output_device_disconnected)})"
-          }
-        }
-        is AudioTarget.AnyExternal -> {
-          if (externalDevices.isNotEmpty()) {
-            getDeviceDisplayName(externalDevices.first(), context)
-          } else {
+      val summaryText =
+        when (currentTarget) {
+          is AudioTarget.SystemDefault ->
             context.getString(R.string.value_audio_output_device_default)
+          is AudioTarget.PhoneSpeaker ->
+            context.getString(R.string.value_audio_output_device_speaker)
+          is AudioTarget.SpecificDevice -> {
+            val matchIndex =
+              entryValues.indexOfFirst {
+                it == currentValue || it.endsWith(":${currentTarget.name}")
+              }
+            if (matchIndex >= 0) {
+              entries[matchIndex]
+            } else {
+              "${currentTarget.name} (${context.getString(R.string.value_audio_output_device_disconnected)})"
+            }
+          }
+          is AudioTarget.AnyExternal -> {
+            if (externalDevices.isNotEmpty()) {
+              getDeviceDisplayName(externalDevices.first(), context)
+            } else {
+              context.getString(R.string.value_audio_output_device_default)
+            }
           }
         }
-      }
       preference.summary = summaryText
     }
   }

@@ -986,6 +986,9 @@ public class SelectorController implements UserInputEventListener {
       hiddenSettingsBuilder.add(Setting.CLIPBOARD_HISTORY);
       hiddenSettingsBuilder.add(Setting.WORD_SUGGESTIONS);
     }
+    if (!AudioDeviceRouter.isSupported()) {
+      hiddenSettingsBuilder.add(Setting.AUDIO_OUTPUT);
+    }
     // Hide SEARCH in selector.
     if (!FeatureFlagReader.enableScreenSearchNavigation(context)
         || FormFactorUtils.isAndroidWear()) {

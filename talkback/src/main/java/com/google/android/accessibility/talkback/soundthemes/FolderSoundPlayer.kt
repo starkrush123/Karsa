@@ -20,6 +20,7 @@ import android.content.Context
 import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.net.Uri
+import com.google.android.accessibility.utils.output.AudioOutputRoute
 import com.google.android.accessibility.utils.output.FailoverTextToSpeech
 import java.io.IOException
 import java.util.concurrent.ExecutorService
@@ -77,6 +78,7 @@ class FolderSoundPlayer(context: Context) {
       created.setOnCompletionListener { finished -> onThread { if (player === finished) releasePlayer() } }
       player = created
       try {
+        AudioOutputRoute.applyTo(created)
         created.start()
       } catch (e: IllegalStateException) {
         releasePlayer()

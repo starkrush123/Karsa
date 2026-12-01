@@ -609,9 +609,11 @@ public class FailoverTextToSpeech {
                   key, lowLatencyAudioDefault(FailoverTextToSpeech.this.context));
           if (wasOn && !lowLatencyAudio) {
             turnOffLowLatencyAudio();
+            AudioOutputRoute.setCrossProcessSpeechFallback(true);
           } else if (!wasOn && lowLatencyAudio) {
             // Turned on again: engines that failed it before get another chance.
             enginesWithoutFileAudio.clear();
+            AudioOutputRoute.setCrossProcessSpeechFallback(false);
           }
         } else if (PREF_SWITCH_LANGUAGES_KEY.equals(key)
             || PREF_SWITCH_DIALECTS_KEY.equals(key)) {
@@ -2326,6 +2328,12 @@ public class FailoverTextToSpeech {
     Bundle engineBundle = withoutPauseParam(bundle);
     @Nullable LowLatencyAudio player = lowLatencyPlayer();
     if (player == null || utteranceId == null || TextUtils.isEmpty(text)) {
+      if (player == null
+          && !inCall()
+          && !LowLatencyAudio.isMicrophoneInUse()
+          && !audioModeSettling()) {
+        AudioOutputRoute.setCrossProcessSpeechFallback(true);
+      }
       if (pauseBeforeMs > 0 && utteranceId != null && !TextUtils.isEmpty(text)) {
         tts.playSilentUtterance(
             pauseBeforeMs, queueMode, SILENCE_UTTERANCE_ID_PREFIX + utteranceId);
@@ -2393,6 +2401,7 @@ public class FailoverTextToSpeech {
       stream.discard();
       lowLatencyStreams.remove(utteranceId);
       lowLatencyRequests.remove(utteranceId);
+      AudioOutputRoute.setCrossProcessSpeechFallback(true);
       if (pauseBeforeMs > 0) {
         tts.playSilentUtterance(
             pauseBeforeMs, queueMode, SILENCE_UTTERANCE_ID_PREFIX + utteranceId);
@@ -2400,6 +2409,7 @@ public class FailoverTextToSpeech {
       }
       return tts.speak(text, queueMode, engineBundle, utteranceId);
     }
+    AudioOutputRoute.setCrossProcessSpeechFallback(false);
     return result;
   }
 
@@ -2959,6 +2969,7 @@ public class FailoverTextToSpeech {
     if (ttsEngine != null) {
       enginesWithoutFileAudio.add(ttsEngine);
     }
+    AudioOutputRoute.setCrossProcessSpeechFallback(true);
     // Logged at error level, so that it shows at the default log level: speech slows down from
     // here on, and the reason is needed to tell why.
     LogUtils.e(TAG, "Low-latency playback off for %s: %s", ttsEngine, reason);

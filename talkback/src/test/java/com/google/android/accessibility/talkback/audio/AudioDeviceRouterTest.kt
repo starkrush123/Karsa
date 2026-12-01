@@ -129,4 +129,75 @@ class AudioDeviceRouterTest {
     assertFalse(AudioDeviceRouter.isBluetooth(AudioDeviceInfo.TYPE_HEARING_AID))
     assertFalse(AudioDeviceRouter.isBluetooth(AudioDeviceInfo.TYPE_BUILTIN_SPEAKER))
   }
+
+  @Test
+  fun versionSupport_requiresAndroid11AndFlagsLowLatencyRequirement() {
+    assertFalse(AudioDeviceRouter.isSupported(26))
+    assertFalse(AudioDeviceRouter.isSupported(29))
+    assertTrue(AudioDeviceRouter.isSupported(30))
+    assertTrue(AudioDeviceRouter.isSupported(31))
+    assertTrue(AudioDeviceRouter.isSupported(36))
+
+    assertFalse(AudioDeviceRouter.needsLowLatencyAudio(29))
+    assertTrue(AudioDeviceRouter.needsLowLatencyAudio(30))
+    assertFalse(AudioDeviceRouter.needsLowLatencyAudio(31))
+  }
+
+  @Test
+  fun communicationFallback_onlyEngagesOnAndroid12PlusWhenNeeded() {
+    // Android 11 cannot use setCommunicationDevice.
+    assertFalse(
+      AudioDeviceRouter.shouldUseCommunicationFallback(
+        sdkInt = 30,
+        hasTarget = true,
+        lowLatencyEnabled = false,
+        fallbackNeeded = true,
+      )
+    )
+    // Android 12+ with Low-latency audio active and no mismatch stays on direct routing.
+    assertFalse(
+      AudioDeviceRouter.shouldUseCommunicationFallback(
+        sdkInt = 36,
+        hasTarget = true,
+        lowLatencyEnabled = true,
+        fallbackNeeded = false,
+      )
+    )
+    // Engages when Low-latency audio is off.
+    assertTrue(
+      AudioDeviceRouter.shouldUseCommunicationFallback(
+        sdkInt = 31,
+        hasTarget = true,
+        lowLatencyEnabled = false,
+        fallbackNeeded = false,
+      )
+    )
+    // Engages when Low-latency audio is on but direct routing reports a mismatch or engine fallback.
+    assertTrue(
+      AudioDeviceRouter.shouldUseCommunicationFallback(
+        sdkInt = 36,
+        hasTarget = true,
+        lowLatencyEnabled = true,
+        fallbackNeeded = true,
+      )
+    )
+    // Never engages without an eligible non-Bluetooth target.
+    assertFalse(
+      AudioDeviceRouter.shouldUseCommunicationFallback(
+        sdkInt = 36,
+        hasTarget = false,
+        lowLatencyEnabled = false,
+        fallbackNeeded = true,
+      )
+    )
+  }
+
+  @Test
+  fun deviceOutputPriority_prefersMediaProfilesOverBluetoothSco() {
+    val a2dp = AudioDeviceRouter.deviceOutputPriority(AudioDeviceInfo.TYPE_BLUETOOTH_A2DP)
+    val ble = AudioDeviceRouter.deviceOutputPriority(AudioDeviceInfo.TYPE_BLE_HEADSET)
+    val sco = AudioDeviceRouter.deviceOutputPriority(AudioDeviceInfo.TYPE_BLUETOOTH_SCO)
+    assertTrue(a2dp < sco)
+    assertTrue(ble < sco)
+  }
 }

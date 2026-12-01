@@ -248,7 +248,7 @@ Control sounds play from the position of the control on the screen: from the lef
 - **Phone speaker**: the phone speaker, also while Bluetooth or wired headphones are connected.
 - A connected device by name, such as a Bluetooth, wired, USB or hearing aid device. The list shows the devices connected now.
 
-A Bluetooth device that you choose receives audio through Android routing, as with **System default**, so the device doesn't switch to call mode. If Android routes audio to another device while the chosen Bluetooth device is connected, the audio stays on the other device. Wired, USB and hearing aid devices receive audio directly.
+Karsa routes speech and sounds directly to the chosen phone speaker, wired, USB, hearing aid or Bluetooth device through **Low-latency audio** without switching Bluetooth devices into call mode. This setting is available on Android 11 and later. On Android 11, **Low-latency audio** must be on; on Android 12 and later, Karsa falls back to Android communication routing for non-Bluetooth outputs when **Low-latency audio** is off or the speech engine plays audio itself.
 
 The choice stays when devices connect or disconnect and when other apps start playing. While the chosen device isn't connected, the setting shows its name with "(disconnected)", and audio follows Android routing until the device connects again. During phone calls, and while another app uses the microphone for a call or a voice assistant, Android chooses the output.
 
@@ -269,7 +269,7 @@ Devices are listed by name, so two devices with the same name are one choice. Un
 - **Ring volume**: speech plays as a ringtone. It stays on the phone while media is cast to another device, can play on the phone speaker while headphones are connected, and is silent while the ringer is silent.
 - **Call volume, earpiece**: speech plays as a call, on the earpiece when no headset is connected.
 
-While **Audio output device** sends audio to the phone speaker or to a wired, USB or hearing aid device, speech uses the accessibility volume.
+When **Audio output device** falls back to Android communication routing on Android 12 and later (for example while **Low-latency audio** is off), speech uses the accessibility volume. With **Low-latency audio** on, speech keeps the volume you chose here.
 
 While speech doesn't use the accessibility volume, Android plays the accessibility sounds of other apps, such as the tones of voice typing, at the media volume.
 
