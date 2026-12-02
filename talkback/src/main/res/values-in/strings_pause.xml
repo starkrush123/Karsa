@@ -19,4 +19,10 @@
     <string name="value_resume_keyguard">Saat layar kunci ditampilkan</string>
     <string name="value_resume_screen_on">Saat layar menyala</string>
     <string name="value_resume_manual">Hanya dari panel notifikasi atau pintasan</string>
+    <string name="dialog_title_other_screen_reader">Pembaca layar lain sedang aktif</string>
+    <string name="dialog_message_other_screen_reader_named">Karsa dijeda karena <xliff:g id="screen_reader" example="TalkBack">%1$s</xliff:g> sedang menggunakan Jelajahi dengan sentuhan. Nonaktifkan atau jeda <xliff:g id="screen_reader" example="TalkBack">%1$s</xliff:g> untuk mulai menggunakan Karsa.</string>
+    <string name="dialog_message_other_screen_reader_generic">Karsa dijeda karena pembaca layar lain sedang menggunakan Jelajahi dengan sentuhan. Nonaktifkan atau jeda pembaca layar lain untuk mulai menggunakan Karsa.</string>
+    <string name="notification_title_other_screen_reader">Karsa sedang menunggu</string>
+    <string name="notification_message_other_screen_reader_named">Nonaktifkan atau jeda <xliff:g id="screen_reader" example="TalkBack">%1$s</xliff:g> untuk mulai menggunakan Karsa</string>
+    <string name="notification_message_other_screen_reader_generic">Nonaktifkan atau jeda pembaca layar lain untuk mulai menggunakan Karsa</string>
 </resources>

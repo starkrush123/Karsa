@@ -30,14 +30,14 @@ Note: On Android 13 and later, Android can block accessibility services that wer
 
 ### Turn on Karsa {#getting-started-turn-on}
 
-Turn off any other screen reader before you turn on Karsa. Two screen readers that are on at the same time both read the screen and both handle gestures.
+Turn off any other screen reader before you turn on Karsa. If another screen reader is still using explore by touch when Karsa starts or while Karsa is running, Karsa pauses and shows a dialog. Once you turn off or pause the other screen reader, Karsa waits briefly for touch exploration to clear and then starts on its own.
 
 1. Open the Android **Settings** app.
 2. Go to **Accessibility**. On some phones, Karsa is in a subsection such as **Installed apps** or **Downloaded apps**.
 3. Choose **Karsa**.
 4. Turn on the switch, then confirm.
 
-Karsa says "Karsa on". The first time, Karsa opens the gesture layout dialog and the tutorial. See [](#getting-started-first-start).
+Karsa says "Karsa on". The first time, Karsa opens the gesture layout dialog and then asks whether you want to open the tutorial. See [](#getting-started-first-start).
 
 #### Turn Karsa on and off with the accessibility shortcut {#getting-started-shortcut}
 
@@ -45,10 +45,10 @@ Android can turn Karsa on and off with an accessibility shortcut, such as holdin
 
 ### What happens the first time {#getting-started-first-start}
 
-The first time Karsa is turned on, it opens these screens in order:
+The first time Karsa is turned on, it opens these dialogs in order:
 
 1. The **Choose gestures** dialog, on a device with a touch screen. See [](#getting-started-gesture-layout).
-2. The Karsa tutorial. See [](#getting-started-tutorial).
+2. The **Welcome to Karsa** dialog, with **Start tutorial** and **Skip**. See [](#getting-started-tutorial).
 
 If you used an earlier version of Karsa, Karsa opens the pages about the new features of the update instead of the tutorial. See [](#getting-started-new-features).
 
@@ -61,13 +61,13 @@ The **Choose gestures** dialog has two buttons:
 - **Karsa gestures**: the default Karsa gestures. Two-finger swipes go to the app, where they scroll.
 - **VoiceOver gestures**: gestures that match VoiceOver on iPhone. Two-finger swipes run Karsa commands, such as reading from the top of the screen.
 
-Closing the dialog without a choice selects Karsa gestures. If you leave the dialog with Home, it opens again the next time Karsa starts. The tutorial opens after the choice and teaches the gestures of the layout you chose.
+Closing the dialog without a choice selects Karsa gestures. If you leave the dialog with Home, it opens again the next time Karsa starts. After you choose a layout, Karsa asks whether you want to open the tutorial, which teaches the gestures of the layout you chose.
 
 To change the layout later, go to **Gestures** > **Gesture layout**. See [](#gestures).
 
 #### The Karsa tutorial {#getting-started-tutorial}
 
-The Karsa tutorial teaches the basic gestures with lessons that you practice on the screen. It opens the first time Karsa is turned on. To open it later, go to **Help & feedback** > **Karsa tutorial**, or use the **Open tutorial** command.
+The Karsa tutorial teaches the basic gestures with lessons that you practice on the screen. The first time Karsa is turned on, choose **Start tutorial** to open it, or **Skip** to start using Karsa right away. Closing the dialog without choosing a button skips the tutorial. To open it later, go to **Help & feedback** > **Karsa tutorial**, or use the **Open tutorial** command.
 
 The tutorial has 16 lessons in five chapters:
 

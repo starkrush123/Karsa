@@ -42,4 +42,17 @@
     <string name="value_resume_screen_on">When the screen turns on</string>
     <!-- Setting value: Karsa resumes only from the notification panel or a shortcut. [CHAR LIMIT=NONE] -->
     <string name="value_resume_manual">Only from the notification panel or a shortcut</string>
+
+    <!-- Title of the dialog shown when Karsa pauses because another screen reader holds touch exploration. [CHAR LIMIT=60] -->
+    <string name="dialog_title_other_screen_reader">Another screen reader is active</string>
+    <!-- Message of the dialog when the name of the conflicting screen reader is known. [CHAR LIMIT=NONE] -->
+    <string name="dialog_message_other_screen_reader_named">Karsa is paused because <xliff:g id="screen_reader" example="TalkBack">%1$s</xliff:g> is using explore by touch. Turn off or pause <xliff:g id="screen_reader" example="TalkBack">%1$s</xliff:g> to start Karsa.</string>
+    <!-- Message of the dialog when the name of the conflicting screen reader is not available. [CHAR LIMIT=NONE] -->
+    <string name="dialog_message_other_screen_reader_generic">Karsa is paused because another screen reader is using explore by touch. Turn off or pause the other screen reader to start Karsa.</string>
+    <!-- Title of the status notification shown while Karsa waits for another screen reader to release touch exploration. [CHAR LIMIT=NONE] -->
+    <string name="notification_title_other_screen_reader">Karsa is waiting</string>
+    <!-- Text of the status notification when the name of the conflicting screen reader is known. [CHAR LIMIT=NONE] -->
+    <string name="notification_message_other_screen_reader_named">Turn off or pause <xliff:g id="screen_reader" example="TalkBack">%1$s</xliff:g> to start Karsa</string>
+    <!-- Text of the status notification when the name of the conflicting screen reader is not available. [CHAR LIMIT=NONE] -->
+    <string name="notification_message_other_screen_reader_generic">Turn off or pause the other screen reader to start Karsa</string>
 </resources>

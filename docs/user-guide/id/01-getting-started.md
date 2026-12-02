@@ -30,14 +30,14 @@ Catatan: Di Android 13 dan yang lebih baru, Android dapat memblokir layanan akse
 
 ### Mengaktifkan Karsa {#getting-started-turn-on}
 
-Nonaktifkan pembaca layar lain sebelum Anda mengaktifkan Karsa. Dua pembaca layar yang aktif bersamaan akan sama-sama membacakan layar dan sama-sama menangani gerakan.
+Nonaktifkan pembaca layar lain sebelum Anda mengaktifkan Karsa. Jika pembaca layar lain masih menggunakan Jelajahi dengan sentuhan saat Karsa mulai atau saat Karsa sedang aktif, Karsa akan dijeda dan menampilkan dialog. Setelah Anda menonaktifkan atau menjeda pembaca layar lain, Karsa menunggu sejenak agar Jelajahi dengan sentuhan selesai dilepas lalu mulai secara otomatis.
 
 1. Buka aplikasi **Setelan** Android.
 2. Buka **Aksesibilitas**. Di beberapa ponsel, Karsa berada di subbagian seperti **Aplikasi terinstal** atau **Aplikasi yang didownload**.
 3. Pilih **Karsa**.
 4. Aktifkan tombol pengalihnya, lalu konfirmasi.
 
-Karsa mengucapkan "Karsa aktif". Pada saat pertama kali, Karsa membuka dialog tata letak gerakan dan tutorial. Lihat [](#getting-started-first-start).
+Karsa mengucapkan "Karsa aktif". Pada saat pertama kali, Karsa membuka dialog tata letak gerakan lalu menanyakan apakah Anda ingin membuka tutorial. Lihat [](#getting-started-first-start).
 
 #### Mengaktifkan dan menonaktifkan Karsa dengan pintasan aksesibilitas {#getting-started-shortcut}
 
@@ -45,10 +45,10 @@ Android dapat mengaktifkan dan menonaktifkan Karsa dengan pintasan aksesibilitas
 
 ### Yang terjadi pada saat pertama kali {#getting-started-first-start}
 
-Saat pertama kali Karsa diaktifkan, layar berikut terbuka secara berurutan:
+Saat pertama kali Karsa diaktifkan, dialog berikut terbuka secara berurutan:
 
 1. Dialog **Pilih gerakan**, di perangkat dengan layar sentuh. Lihat [](#getting-started-gesture-layout).
-2. Tutorial Karsa. Lihat [](#getting-started-tutorial).
+2. Dialog **Selamat datang di Karsa**, dengan pilihan **Mulai tutorial** dan **Lewati**. Lihat [](#getting-started-tutorial).
 
 Jika Anda sebelumnya menggunakan versi Karsa yang lebih lama, Karsa akan membuka halaman tentang fitur baru dari pembaruan tersebut, bukan tutorial. Lihat [](#getting-started-new-features).
 
@@ -61,13 +61,13 @@ Dialog **Pilih gerakan** memiliki dua tombol:
 - **Gerakan Karsa**: gerakan default Karsa. Geseran dua jari diteruskan ke aplikasi, yang menggunakannya untuk menggulir.
 - **Gerakan VoiceOver**: gerakan yang menyerupai VoiceOver di iPhone. Geseran dua jari menjalankan perintah Karsa, seperti membaca dari bagian atas layar.
 
-Menutup dialog tanpa memilih akan memilih gerakan Karsa. Jika Anda keluar dari dialog dengan Layar utama, dialog terbuka lagi saat Karsa dimulai berikutnya. Setelah Anda memilih, tutorial terbuka dan mengajarkan gerakan dari tata letak pilihan Anda.
+Menutup dialog tanpa memilih akan memilih gerakan Karsa. Jika Anda keluar dari dialog dengan Layar utama, dialog terbuka lagi saat Karsa dimulai berikutnya. Setelah Anda memilih tata letak, Karsa menanyakan apakah Anda ingin membuka tutorial, yang mengajarkan gerakan dari tata letak pilihan Anda.
 
 Untuk mengubah tata letak nanti, buka **Gerakan** > **Tata letak gerakan**. Lihat [](#gestures).
 
 #### Tutorial Karsa {#getting-started-tutorial}
 
-Tutorial Karsa mengajarkan gerakan dasar melalui pelajaran yang Anda praktikkan langsung di layar. Tutorial ini terbuka saat pertama kali Karsa diaktifkan. Untuk membukanya lagi nanti, buka **Bantuan & masukan** > **Tutorial Karsa**, atau gunakan perintah **Buka tutorial**.
+Tutorial Karsa mengajarkan gerakan dasar melalui pelajaran yang Anda praktikkan langsung di layar. Saat pertama kali Karsa diaktifkan, pilih **Mulai tutorial** untuk membukanya, atau **Lewati** untuk langsung menggunakan Karsa. Menutup dialog tanpa memilih tombol juga melewati tutorial. Untuk membukanya lagi nanti, buka **Bantuan & masukan** > **Tutorial Karsa**, atau gunakan perintah **Buka tutorial**.
 
 Tutorial ini memiliki 16 pelajaran dalam lima bab:
 

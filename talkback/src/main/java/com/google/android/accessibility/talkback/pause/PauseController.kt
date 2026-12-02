@@ -153,12 +153,13 @@ class PauseController(
   init {
     // A notification left over from a service that ended while paused.
     pausedNow = false
+    pausedForOtherScreenReaderNow = false
     notificationManager?.cancel(R.id.notification_backtalk_paused)
   }
 
   /** Pauses, after asking first if the user has not turned the question off. */
   fun requestPause() {
-    if (pausedNow) {
+    if (pausedNow || pausedForOtherScreenReaderNow) {
       return
     }
     val pauseDialog = dialog ?: PauseDialog(service) { pause() }.also { dialog = it }
@@ -171,11 +172,14 @@ class PauseController(
 
   /** Resumes when paused, otherwise asks to pause. For the keyboard shortcut. */
   fun toggle() {
+    if (pausedForOtherScreenReaderNow) {
+      return
+    }
     if (pausedNow) resume() else requestPause()
   }
 
   fun pause() {
-    if (pausedNow || !TalkBackService.isServiceActive()) {
+    if (pausedNow || pausedForOtherScreenReaderNow || !TalkBackService.isServiceActive()) {
       return
     }
     LogUtils.i(TAG, "Pausing Backtalk")
@@ -202,15 +206,77 @@ class PauseController(
     showNotification()
   }
 
-  fun resume() {
-    if (!pausedNow) {
+  /**
+   * Silently pauses Karsa while another screen reader holds touch exploration. Manual resume
+   * triggers stay blocked until [resumeFromOtherScreenReader] runs.
+   */
+  fun pauseForOtherScreenReader(otherScreenReaderNames: List<String>, stopActiveService: Boolean) {
+    LogUtils.i(TAG, "Pausing Karsa while another screen reader holds touch exploration")
+    dialog?.dismissDialog()
+    cancelShadeSettleCheck()
+    unregisterReceiver()
+    val wasPaused = pausedNow
+    pausedForOtherScreenReaderNow = true
+    pausedNow = true
+    waitForShadeClose = false
+    lastShadeContentCheckUptime = 0L
+    lastShadeBounds = null
+    volumeDownPresses.reset()
+    if (!wasPaused) {
+      if (stopActiveService) {
+        LiveRecognition.stop()
+        host.stopForPause()
+        service
+          .findFocus(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY)
+          ?.performAction(AccessibilityNodeInfo.ACTION_CLEAR_ACCESSIBILITY_FOCUS)
+      }
+      keyUpsForKeyCombos.clear()
+      keyUpsForKeyCombos.addAll(heldKeys)
+      keyUpsToPass.clear()
+    }
+    if (stopActiveService || wasPaused) {
+      host.onPausedChanged(true)
+    }
+    showWaitingNotification(otherScreenReaderNames)
+  }
+
+  /** Updates the waiting status notification if the conflicting screen reader list changes. */
+  fun updateOtherScreenReaderNotification(otherScreenReaderNames: List<String>) {
+    if (pausedForOtherScreenReaderNow) {
+      showWaitingNotification(otherScreenReaderNames)
+    }
+  }
+
+  /** Exits conflict-paused mode after the other screen reader releases touch exploration. */
+  fun resumeFromOtherScreenReader(announceResume: Boolean) {
+    if (!pausedForOtherScreenReaderNow) {
       return
     }
+    pausedForOtherScreenReaderNow = false
+    if (announceResume) {
+      resume()
+      return
+    }
+    clearPauseState()
+    host.onPausedChanged(false)
+  }
+
+  fun resume() {
+    if (!pausedNow || pausedForOtherScreenReaderNow) {
+      return
+    }
+    LogUtils.i(TAG, "Resuming Backtalk")
+    clearPauseState()
+    host.onPausedChanged(false)
+    announce(R.raw.chime_up, R.string.backtalk_resumed)
+    host.onResumeAnnounced()
+  }
+
+  private fun clearPauseState() {
     cancelShadeSettleCheck()
     waitForShadeClose = false
     lastShadeContentCheckUptime = 0L
     lastShadeBounds = null
-    LogUtils.i(TAG, "Resuming Backtalk")
     pausedNow = false
     keyUpsForKeyCombos.clear()
     keyUpsToPass.clear()
@@ -220,9 +286,6 @@ class PauseController(
     notificationManager?.cancel(R.id.notification_backtalk_paused)
     // The screen changed without Backtalk seeing it.
     TraversalTreeCache.clear("resume")
-    host.onPausedChanged(false)
-    announce(R.raw.chime_up, R.string.backtalk_resumed)
-    host.onResumeAnnounced()
   }
 
   /**
@@ -231,7 +294,7 @@ class PauseController(
    */
   @JvmOverloads
   fun resumeForShade(eventType: Int = AccessibilityEvent.TYPE_WINDOWS_CHANGED): Boolean {
-    if (!pausedNow) {
+    if (!pausedNow || pausedForOtherScreenReaderNow) {
       return false
     }
     if (eventType == AccessibilityEvent.TYPE_VIEW_SCROLLED) {
@@ -296,6 +359,7 @@ class PauseController(
     lastShadeContentCheckUptime = 0L
     lastShadeBounds = null
     pausedNow = false
+    pausedForOtherScreenReaderNow = false
     unregisterReceiver()
     notificationManager?.cancel(R.id.notification_backtalk_paused)
   }
@@ -337,6 +401,9 @@ class PauseController(
     }
     if (!pausedNow) {
       return null
+    }
+    if (pausedForOtherScreenReaderNow) {
+      return false
     }
     if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
       if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN && volumeDownPresses.onPress(event.eventTime)) {
@@ -469,6 +536,29 @@ class PauseController(
         intent,
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
       )
+    postPausedNotification(
+      title = service.getString(R.string.notification_title_backtalk_paused),
+      text = service.getString(R.string.notification_message_backtalk_paused),
+      contentIntent = pendingIntent,
+    )
+  }
+
+  private fun showWaitingNotification(otherScreenReaderNames: List<String>) {
+    val formatted = OtherScreenReaderMonitor.formatScreenReaderNames(otherScreenReaderNames)
+    val text =
+      if (formatted != null) {
+        service.getString(R.string.notification_message_other_screen_reader_named, formatted)
+      } else {
+        service.getString(R.string.notification_message_other_screen_reader_generic)
+      }
+    postPausedNotification(
+      title = service.getString(R.string.notification_title_other_screen_reader),
+      text = text,
+      contentIntent = null,
+    )
+  }
+
+  private fun postPausedNotification(title: String, text: String, contentIntent: PendingIntent?) {
     // Separate low-importance channel prevents grouping with other Karsa notifications,
     // because tapping a collapsed group while paused does not trigger resume.
     notificationManager?.createNotificationChannel(
@@ -478,20 +568,21 @@ class PauseController(
         NotificationManager.IMPORTANCE_LOW,
       )
     )
-    val notification =
+    val builder =
       NotificationCompat.Builder(service, NOTIFICATION_CHANNEL)
         .setSmallIcon(R.drawable.quantum_gm_ic_accessibility_new_vd_theme_24)
-        .setContentTitle(service.getString(R.string.notification_title_backtalk_paused))
-        .setContentText(service.getString(R.string.notification_message_backtalk_paused))
-        .setContentIntent(pendingIntent)
+        .setContentTitle(title)
+        .setContentText(text)
         .setOngoing(true)
         .setSilent(true)
         .setShowWhen(false)
         .setCategory(NotificationCompat.CATEGORY_STATUS)
         .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-        .build()
+    if (contentIntent != null) {
+      builder.setContentIntent(contentIntent)
+    }
     try {
-      notificationManager?.notify(R.id.notification_backtalk_paused, notification)
+      notificationManager?.notify(R.id.notification_backtalk_paused, builder.build())
     } catch (e: SecurityException) {
       // Without permission to post notifications, the other ways to resume still work.
       LogUtils.w(TAG, "Cannot show the paused notification: %s", e)
@@ -506,9 +597,13 @@ class PauseController(
     private const val SHADE_CONTENT_THROTTLE_MS = 80L
 
     @Volatile private var pausedNow = false
+    @Volatile private var pausedForOtherScreenReaderNow = false
 
     /** Whether Backtalk is paused. Backtalk drops events, gestures and feedback while it is. */
     @JvmStatic fun isPaused(): Boolean = pausedNow
+
+    /** Whether Karsa is paused waiting for another screen reader to release touch exploration. */
+    @JvmStatic fun isPausedForOtherScreenReader(): Boolean = pausedForOtherScreenReaderNow
   }
 }
 

@@ -142,6 +142,27 @@ class ServicePowerPolicyTest {
   }
 
   @Test
+  fun pausedWaitingForOtherScreenReader_subscribesNoEventsAndDisablesCache() {
+    assertEquals(
+      0,
+      ServicePowerPolicy.desiredEventTypes(
+        paused = true,
+        screenInteractiveOrDisplayOn = true,
+        speakWhenScreenOff = true,
+        phoneRinging = true,
+        waitingForOtherScreenReader = true,
+      ),
+    )
+    assertFalse(
+      ServicePowerPolicy.desiredCacheEnabled(
+        paused = true,
+        screenInteractiveOrDisplayOn = true,
+        phoneRinging = true,
+      )
+    )
+  }
+
+  @Test
   fun earlyScreenOffDrop_allowsDialerSpeechStateAndEnabledNotifications() {
     assertTrue(
       ServicePowerPolicy.shouldDropScreenOffEventEarly(

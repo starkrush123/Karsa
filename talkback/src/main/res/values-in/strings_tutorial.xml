@@ -129,4 +129,8 @@
     <string name="karsa_tutorial_welcome_intro">Tutorial ini mengajarkan gerakan Karsa. Setiap pelajaran memberikan instruksi, menunggu hingga Anda melakukannya dengan gerakan Anda sendiri, lalu memberikan instruksi berikutnya. Instruksi adalah item pertama setelah nama pelajaran. Daftar isi mencantumkan setiap pelajaran, dan tutorial dibuka kembali di pelajaran terakhir Anda.</string>
     <string name="karsa_tutorial_welcome_start"><xliff:g id="gesture" example="Double-tap">%1$s</xliff:g> di mana saja di layar untuk memulai.</string>
     <string name="karsa_tutorial_welcome_title">Selamat datang</string>
+    <string name="tutorial_offer_dialog_message">Sepertinya Anda baru pertama kali menggunakan Karsa. Ingin membuka tutorial sekarang? Anda juga dapat membukanya nanti di Setelan Karsa.</string>
+    <string name="tutorial_offer_dialog_skip">Lewati</string>
+    <string name="tutorial_offer_dialog_start">Mulai tutorial</string>
+    <string name="tutorial_offer_dialog_title">Selamat datang di Karsa</string>
 </resources>

@@ -23,13 +23,12 @@ import android.os.Bundle
 import android.view.View
 import androidx.core.content.IntentCompat
 import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 
 /**
- * The dialog shown the first time Karsa starts, which chooses the gesture layout: Karsa's
- * gestures or VoiceOver's. BlackBerry's are only in Gestures > Gesture layout, as few people know
- * them. Closing it chooses Karsa's. Then it opens the next screen, the
- * tutorial, which teaches the gestures chosen.
+ * First-run dialog that chooses between Karsa and VoiceOver gestures. Closing it selects Karsa
+ * gestures and then opens either the tutorial offer dialog or [EXTRA_NEXT].
  */
 class GestureLayoutActivity : Activity() {
 
@@ -61,16 +60,21 @@ class GestureLayoutActivity : Activity() {
     }
     chosen = true
     GestureLayout.select(SharedPreferencesUtils.getSharedPreferences(this), layout)
-    IntentCompat.getParcelableExtra(intent, EXTRA_NEXT, Intent::class.java)?.let {
-      startActivity(it)
-    }
+    val offerTutorial = intent.getBooleanExtra(EXTRA_OFFER_TUTORIAL, false)
+    val nextIntent = IntentCompat.getParcelableExtra(intent, EXTRA_NEXT, Intent::class.java)
     if (!isFinishing) {
       finish()
+    }
+    if (offerTutorial) {
+      TalkBackService.getInstance()?.showTutorialOfferDialog()
+    } else if (nextIntent != null) {
+      startActivity(nextIntent)
     }
   }
 
   companion object {
     private const val EXTRA_NEXT = "next"
+    private const val EXTRA_OFFER_TUTORIAL = "offer_tutorial"
 
     /** Returns the intent of the dialog, which opens [next] once a layout is chosen. */
     @JvmStatic
@@ -78,5 +82,12 @@ class GestureLayoutActivity : Activity() {
       Intent(context, GestureLayoutActivity::class.java)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         .apply { if (next != null) putExtra(EXTRA_NEXT, next) }
+
+    /** Returns the intent of the dialog, which offers the tutorial once a layout is chosen. */
+    @JvmStatic
+    fun intentForTutorialOffer(context: Context): Intent =
+      Intent(context, GestureLayoutActivity::class.java)
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        .putExtra(EXTRA_OFFER_TUTORIAL, true)
   }
 }

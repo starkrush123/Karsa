@@ -47,13 +47,18 @@ object ServicePowerPolicy {
       AccessibilityEvent.TYPE_VIEW_CLICKED
 
   @JvmStatic
+  @JvmOverloads
   fun desiredEventTypes(
     paused: Boolean,
     screenInteractiveOrDisplayOn: Boolean,
     speakWhenScreenOff: Boolean,
     phoneRinging: Boolean,
+    waitingForOtherScreenReader: Boolean = false,
   ): Int {
     if (paused) {
+      if (waitingForOtherScreenReader) {
+        return 0
+      }
       return if (screenInteractiveOrDisplayOn) PAUSED_SCREEN_ON_EVENTS else PAUSED_SCREEN_OFF_EVENTS
     }
     if (screenInteractiveOrDisplayOn || phoneRinging) {

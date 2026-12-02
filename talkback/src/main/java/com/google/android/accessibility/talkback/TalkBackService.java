@@ -291,6 +291,7 @@ import com.google.android.accessibility.talkback.speechdictionary.BrailleDiction
 import com.google.android.accessibility.talkback.speechdictionary.SpeechDictionary;
 import com.google.android.accessibility.talkback.speechdictionary.SymbolDictionary;
 import com.google.android.accessibility.talkback.gesture.AppGestures;
+import com.google.android.accessibility.talkback.pause.OtherScreenReaderMonitor;
 import com.google.android.accessibility.talkback.pause.PauseController;
 import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils;
 import com.google.android.accessibility.talkback.quicksettings.SystemPanelClicker;
@@ -318,6 +319,7 @@ import com.google.android.accessibility.talkback.stucktouch.StuckTouchController
 import com.google.android.accessibility.talkback.stucktouch.TouchExplorerReset;
 import com.google.android.accessibility.talkback.training.OnboardingInitiator;
 import com.google.android.accessibility.talkback.training.TutorialInitiator;
+import com.google.android.accessibility.talkback.training.TutorialOfferDialog;
 import com.google.android.accessibility.talkback.trainingcommon.PageConfig;
 import com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId;
 import com.google.android.accessibility.talkback.trainingcommon.TutorialShortcuts;
@@ -906,6 +908,9 @@ public class TalkBackService extends AccessibilityServiceCompat
   private StuckTouchController stuckTouchController;
   private @Nullable TouchExplorerReset touchExplorerReset;
   private PauseController pauseController;
+  private @Nullable OtherScreenReaderMonitor otherScreenReaderMonitor;
+  private @Nullable TutorialOfferDialog tutorialOfferDialog;
+  private boolean startupDeferredForOtherScreenReader;
   private AudioDeviceRouter audioDeviceRouter;
   private @Nullable AccessibilityAudioWatcher accessibilityAudioWatcher;
   private @Nullable OneUiVolumeKeys oneUiVolumeKeys;
@@ -1136,6 +1141,17 @@ public class TalkBackService extends AccessibilityServiceCompat
     if (bootReceiver != null) {
       unregisterReceiver(bootReceiver);
       bootReceiver = null;
+    }
+
+    if (otherScreenReaderMonitor != null) {
+      otherScreenReaderMonitor.stop();
+      otherScreenReaderMonitor = null;
+    }
+    startupDeferredForOtherScreenReader = false;
+
+    if (tutorialOfferDialog != null) {
+      tutorialOfferDialog.dismissForShutdown();
+      tutorialOfferDialog = null;
     }
 
     if (pauseController != null) {
@@ -1489,6 +1505,9 @@ public class TalkBackService extends AccessibilityServiceCompat
     updatePasswordFocus(event);
     // Paused Karsa drops events except touch-end and notification panel events that resume it.
     if (PauseController.isPaused()) {
+      if (PauseController.isPausedForOtherScreenReader()) {
+        return;
+      }
       int eventType = event.getEventType();
       boolean shadeEvent =
           eventType == AccessibilityEvent.TYPE_WINDOWS_CHANGED
@@ -2970,6 +2989,17 @@ public class TalkBackService extends AccessibilityServiceCompat
     // cannot initialize fingerprint gesture detection in onCreate().
     initializeFingerprintGestureCallback();
 
+    List<String> conflictingScreenReaders =
+        otherScreenReaderMonitor != null
+            ? otherScreenReaderMonitor.start()
+            : java.util.Collections.emptyList();
+    boolean deferStartup = !conflictingScreenReaders.isEmpty();
+    startupDeferredForOtherScreenReader = deferStartup;
+    if (deferStartup && pauseController != null) {
+      pauseController.pauseForOtherScreenReader(
+          conflictingScreenReaders, /* stopActiveService= */ false);
+    }
+
     resumeInfrastructure();
 
     // Handle any update actions.
@@ -2982,6 +3012,20 @@ public class TalkBackService extends AccessibilityServiceCompat
     // Turns Backtalk under its old app ID off, before this one says it is on.
     AppIdHandOver.onServiceConnected(this, this::refreshGestureDetection);
 
+    if (deferStartup) {
+      // Wait silently until the other screen reader releases touch exploration.
+      if (otherScreenReaderMonitor != null) {
+        otherScreenReaderMonitor.showDialog(conflictingScreenReaders);
+      }
+      primesController.stopTimer(TimerAction.START_UP);
+      return;
+    }
+
+    completeStartupAfterActive(talkbackOnEventId);
+    primesController.stopTimer(TimerAction.START_UP);
+  }
+
+  private void completeStartupAfterActive(EventId talkbackOnEventId) {
     compositor.handleEvent(Compositor.EVENT_SPOKEN_FEEDBACK_ON, talkbackOnEventId);
 
     // Hides the screen after announcing that TalkBack is on, so "Screen hidden" is spoken second.
@@ -3018,13 +3062,11 @@ public class TalkBackService extends AccessibilityServiceCompat
         // finished, is dependent on hasOnboardingForNewFeaturesBeenShown, so we move it at the rear
         // of markAllOnboardingAsShown.
         if (shouldAskGestureLayout()) {
-          // The tutorial teaches the gestures chosen, so it opens after the choice.
+          // Offer the tutorial after the gesture layout choice finishes.
           GestureLayout.markAskPending(prefs);
-          startActivity(
-              GestureLayoutActivity.intent(
-                  this, TutorialInitiator.createFirstRunTutorialIntent(getApplicationContext())));
+          startActivity(GestureLayoutActivity.intentForTutorialOffer(this));
         } else {
-          showTutorial();
+          showTutorialOfferDialog();
         }
       }
     } else {
@@ -3049,15 +3091,15 @@ public class TalkBackService extends AccessibilityServiceCompat
 
     // Service gesture detection.
     if (shouldUseTalkbackGestureDetection()) {
-      registerGestureDetection();
+      if (displayIdToTouchInteractionMonitors.size() == 0) {
+        registerGestureDetection();
+      }
       setSupportClickableLinks(true);
     }
 
     Intent intent = new Intent(INTENT_TALKBACK_ENABLED);
     intent.setPackage(getPackageName());
     sendBroadcast(intent);
-
-    primesController.stopTimer(TimerAction.START_UP);
   }
 
   protected void setSupportClickableLinks(boolean supportClickableLinks) {
@@ -3832,6 +3874,46 @@ public class TalkBackService extends AccessibilityServiceCompat
               }
             });
 
+    otherScreenReaderMonitor =
+        new OtherScreenReaderMonitor(
+            this,
+            new OtherScreenReaderMonitor.Host() {
+              @Override
+              public void onConflictDetected(List<String> names) {
+                if (pauseController != null) {
+                  pauseController.pauseForOtherScreenReader(names, /* stopActiveService= */ true);
+                }
+              }
+
+              @Override
+              public void onConflictUpdated(List<String> names) {
+                if (pauseController != null) {
+                  pauseController.updateOtherScreenReaderNotification(names);
+                }
+              }
+
+              @Override
+              public void onConflictCleared() {
+                if (!isServiceActive() || pauseController == null) {
+                  return;
+                }
+                if (startupDeferredForOtherScreenReader) {
+                  startupDeferredForOtherScreenReader = false;
+                  pauseController.resumeFromOtherScreenReader(/* announceResume= */ false);
+                  if (!shouldShowTutorial()) {
+                    if (callStateMonitor != null) {
+                      callStateMonitor.requestPhonePermissionIfNeeded(prefs);
+                    }
+                    NotificationUtils.requestPostNotificationPermissionIfNeeded(
+                        TalkBackService.this);
+                  }
+                  completeStartupAfterActive(EVENT_ID_UNTRACKED);
+                } else {
+                  pauseController.resumeFromOtherScreenReader(/* announceResume= */ true);
+                }
+              }
+            });
+
     startScripts();
 
     audioPlaybackMonitor = new AudioPlaybackMonitor(this);
@@ -4387,6 +4469,7 @@ public class TalkBackService extends AccessibilityServiceCompat
 
       // Ensure the initial touch exploration request mode is correct.
       if (supportsTouchScreen
+          && !PauseController.isPaused()
           && getBooleanPref(
               R.string.pref_explore_by_touch_key, R.bool.pref_explore_by_touch_default)) {
         info.flags |= AccessibilityServiceInfo.FLAG_REQUEST_TOUCH_EXPLORATION_MODE;
@@ -4413,14 +4496,14 @@ public class TalkBackService extends AccessibilityServiceCompat
 
     if (callStateMonitor != null) {
       // If we need to show the tutorial, we will ask permission after completing it.
-      if (!shouldShowTutorial()) {
+      if (!shouldShowTutorial() && !PauseController.isPausedForOtherScreenReader()) {
         callStateMonitor.requestPhonePermissionIfNeeded(prefs);
       }
       callStateMonitor.startMonitoring();
     }
 
     // If we need to show the tutorial, we will ask permission after completing it.
-    if (!shouldShowTutorial()) {
+    if (!shouldShowTutorial() && !PauseController.isPausedForOtherScreenReader()) {
       NotificationUtils.requestPostNotificationPermissionIfNeeded(this);
     }
 
@@ -4539,13 +4622,26 @@ public class TalkBackService extends AccessibilityServiceCompat
     if (accelerometerGestures != null) {
       accelerometerGestures.setAllowed(!PauseController.isPaused());
     }
+    if (PauseController.isPaused()) {
+      if (directTouchController != null) {
+        directTouchController.setPaused(true);
+      }
+      KeepScreenOn.setPaused(true);
+      if (scriptHost != null) {
+        scriptHost.onPausedChanged(true);
+      }
+    }
 
     inputFocusInterpreter.initLastEditableFocusForGlobalVariables();
 
     gestureDetectionFeatureFlag = FeatureFlagReader.useTalkbackGestureDetection(this);
 
     if (getBrailleImeForTalkBack() != null) {
-      getBrailleImeForTalkBack().onTalkBackResumed();
+      if (PauseController.isPaused()) {
+        getBrailleImeForTalkBack().onTalkBackSuspended();
+      } else {
+        getBrailleImeForTalkBack().onTalkBackResumed();
+      }
     }
     brailleDisplay.start();
 
@@ -5861,7 +5957,11 @@ public class TalkBackService extends AccessibilityServiceCompat
 
     int desiredEventTypes =
         ServicePowerPolicy.desiredEventTypes(
-            paused, interactive, speakWhenScreenOff, phoneRinging);
+            paused,
+            interactive,
+            speakWhenScreenOff,
+            phoneRinging,
+            PauseController.isPausedForOtherScreenReader());
     AccessibilityServiceInfo info = getServiceInfo();
     if (info != null && info.eventTypes != desiredEventTypes) {
       info.eventTypes = desiredEventTypes;
@@ -5976,6 +6076,35 @@ public class TalkBackService extends AccessibilityServiceCompat
 
   public void showTutorial() {
     startActivity(TutorialInitiator.createFirstRunTutorialIntent(getApplicationContext()));
+  }
+
+  /** Shows the first-run dialog offering to start or skip the Karsa tutorial. */
+  public void showTutorialOfferDialog() {
+    unlockedBootHandler.post(
+        () -> {
+          if (!isServiceActive() || PauseController.isPaused()) {
+            return;
+          }
+          if (tutorialOfferDialog != null) {
+            tutorialOfferDialog.dismissForShutdown();
+          }
+          tutorialOfferDialog =
+              new TutorialOfferDialog(
+                  this,
+                  () -> {
+                    tutorialOfferDialog = null;
+                    showTutorial();
+                    return kotlin.Unit.INSTANCE;
+                  },
+                  () -> {
+                    tutorialOfferDialog = null;
+                    if (ipcClientCallback != null) {
+                      ipcClientCallback.onTrainingFinish();
+                    }
+                    return kotlin.Unit.INSTANCE;
+                  });
+          tutorialOfferDialog.showDialog();
+        });
   }
 
   /**
@@ -6654,7 +6783,7 @@ public class TalkBackService extends AccessibilityServiceCompat
    * when another accessibility service is turned off.
    */
   private void refreshGestureDetection() {
-    if (isServiceActive() && shouldUseTalkbackGestureDetection()) {
+    if (isServiceActive() && !PauseController.isPaused() && shouldUseTalkbackGestureDetection()) {
       unregisterGestureDetection();
       registerGestureDetection();
     }

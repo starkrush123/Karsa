@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Title of the first-run dialog asking whether to open the tutorial. [CHAR LIMIT=40] -->
+    <string name="tutorial_offer_dialog_title">Welcome to Karsa</string>
+    <!-- Message of the first-run dialog asking whether to open the tutorial. [CHAR LIMIT=NONE] -->
+    <string name="tutorial_offer_dialog_message">It looks like this is your first time using Karsa. Do you want to open the tutorial? You can also open it later in Karsa settings.</string>
+    <!-- Positive button in the first-run tutorial offer dialog. [CHAR LIMIT=25] -->
+    <string name="tutorial_offer_dialog_start">Start tutorial</string>
+    <!-- Negative button in the first-run tutorial offer dialog. [CHAR LIMIT=20] -->
+    <string name="tutorial_offer_dialog_skip">Skip</string>
+
     <!-- Name of Karsa's interactive tutorial, and the heading of its list of lessons. [CHAR LIMIT=40] -->
     <string name="karsa_tutorial_title">Karsa tutorial</string>
     <!-- Heading of a tutorial lesson, such as "Moving between items, lesson 3 of 17". [CHAR LIMIT=NONE] -->
