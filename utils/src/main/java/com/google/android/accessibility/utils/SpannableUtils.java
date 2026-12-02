@@ -163,7 +163,7 @@ public final class SpannableUtils {
       } else {
         copyableText.append(DEFAULT_SEPARATOR);
       }
-      copyableText.append(textSegment);
+      copyableText.append(StringBuilderUtils.sanitizeForAppend(textSegment));
       textSegment = queuedCopyableTextSegments.poll();
     }
 

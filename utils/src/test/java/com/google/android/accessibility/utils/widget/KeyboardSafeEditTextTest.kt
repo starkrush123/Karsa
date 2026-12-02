@@ -18,9 +18,16 @@ package com.google.android.accessibility.utils.widget
 
 import android.content.Context
 import android.provider.Settings
+import android.text.Editable
+import android.text.SpannableStringBuilder
+import android.text.TextWatcher
 import android.view.View
+import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityNodeInfo
 import android.view.inputmethod.EditorInfo
+import android.widget.EditText
 import androidx.appcompat.R
+import com.google.android.accessibility.utils.StringBuilderUtils
 import java.lang.reflect.Proxy
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -71,5 +78,61 @@ class KeyboardSafeEditTextTest {
     useKeyboard(context.packageName)
     assertTrue(KeyboardSafeEditText.isOwnKeyboard(context))
     assertFalse(connectionIsWrapped())
+  }
+
+  @Test
+  fun accessibilityNodeAndEventTextDoNotLeakTextWatchers() {
+    context.setTheme(R.style.Theme_AppCompat)
+    val field = KeyboardSafeEditText(context)
+    field.setText("speech")
+    val seen = mutableListOf<String>()
+    field.addTextChangedListener(
+      object : TextWatcher {
+        override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+
+        override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+
+        override fun afterTextChanged(s: Editable?) {
+          seen += s?.toString().orEmpty()
+        }
+      }
+    )
+
+    val info = AccessibilityNodeInfo.obtain()
+    field.onInitializeAccessibilityNodeInfo(info)
+    SpannableStringBuilder().append(info.text).append(", edit box")
+
+    val event = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED)
+    field.onPopulateAccessibilityEvent(event)
+    val eventBuilder = SpannableStringBuilder()
+    for (item in event.text) {
+      eventBuilder.append(item)
+    }
+    eventBuilder.append(", edit box")
+
+    assertEquals(emptyList<String>(), seen)
+  }
+
+  @Test
+  fun stringBuilderUtilsDoesNotFirePlainEditTextWatchers() {
+    context.setTheme(R.style.Theme_AppCompat)
+    val field = EditText(context)
+    field.setText("speech")
+    val seen = mutableListOf<String>()
+    field.addTextChangedListener(
+      object : TextWatcher {
+        override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+
+        override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+
+        override fun afterTextChanged(s: Editable?) {
+          seen += s?.toString().orEmpty()
+        }
+      }
+    )
+
+    val joined = StringBuilderUtils.appendWithSeparator(null, field.editableText, "edit box")
+    assertEquals("speech, edit box", joined.toString())
+    assertEquals(emptyList<String>(), seen)
   }
 }

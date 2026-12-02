@@ -476,7 +476,11 @@ object SettingsSearch {
           }
         }
         doAfterTextChanged { text ->
-          val updated = text?.toString().orEmpty()
+          // Ignore callbacks fired from external Editable copies (such as in-process speech builders).
+          if (text !== this.editableText) {
+            return@doAfterTextChanged
+          }
+          val updated = this.text?.toString().orEmpty()
           // Ignore span-only changes triggered when the IME detaches or focus returns to the field.
           if (updated == currentQuery) {
             return@doAfterTextChanged

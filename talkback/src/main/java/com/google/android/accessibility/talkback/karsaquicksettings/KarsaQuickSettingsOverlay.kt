@@ -371,7 +371,14 @@ class KarsaQuickSettingsOverlay(private val service: TalkBackService) {
         override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
 
         override fun afterTextChanged(s: Editable?) {
-          filterQuery = s?.toString().orEmpty()
+          if (s !== filterInput.editableText) {
+            return
+          }
+          val updated = filterInput.text?.toString().orEmpty()
+          if (updated == filterQuery) {
+            return
+          }
+          filterQuery = updated
           clearButton.visibility = if (filterQuery.isNotEmpty()) View.VISIBLE else View.GONE
           populateMainList()
         }

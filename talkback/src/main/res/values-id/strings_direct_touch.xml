@@ -11,6 +11,12 @@
     <string name="pref_direct_touch_backup">Cadangkan setelan</string>
     <string name="pref_direct_touch_restore">Pulihkan setelan</string>
     <string name="direct_touch_apps_category">Aplikasi</string>
+    <string name="direct_touch_search_hint">Cari aplikasi</string>
+    <string name="direct_touch_search_loading">Memuat aplikasi…</string>
+    <plurals name="direct_touch_search_results">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> aplikasi</item>
+        <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> aplikasi</item>
+    </plurals>
     <string name="direct_touch_action_typing_on">Aktifkan pengetikan langsung</string>
     <string name="direct_touch_action_typing_off">Nonaktifkan pengetikan langsung</string>
     <string name="direct_touch_typing_summary_on">Pengetikan langsung aktif</string>

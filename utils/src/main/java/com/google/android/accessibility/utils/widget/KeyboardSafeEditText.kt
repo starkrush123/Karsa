@@ -22,11 +22,14 @@ import android.os.Build
 import android.provider.Settings
 import android.util.AttributeSet
 import android.view.View
+import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityNodeInfo
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
 import android.view.inputmethod.InputMethodManager
 import androidx.annotation.VisibleForTesting
 import androidx.appcompat.widget.AppCompatEditText
+import com.google.android.accessibility.utils.StringBuilderUtils
 import com.google.android.accessibility.utils.input.KeyboardCalls
 
 /**
@@ -57,6 +60,30 @@ constructor(
   override fun onCreateInputConnection(outAttrs: EditorInfo): InputConnection? {
     val connection = super.onCreateInputConnection(outAttrs)
     return if (isOwnKeyboard(context)) connection else KeyboardCalls.wrap(connection)
+  }
+
+  override fun onInitializeAccessibilityNodeInfo(info: AccessibilityNodeInfo) {
+    super.onInitializeAccessibilityNodeInfo(info)
+    // Strip NoCopySpan watchers so in-process speech builders do not fire this field's TextWatchers.
+    val nodeText = info.text
+    if (nodeText != null) {
+      val sanitized = StringBuilderUtils.sanitizeForAppend(nodeText)
+      if (sanitized !== nodeText) {
+        info.text = sanitized
+      }
+    }
+  }
+
+  override fun onPopulateAccessibilityEvent(event: AccessibilityEvent) {
+    super.onPopulateAccessibilityEvent(event)
+    val texts = event.text
+    for (i in texts.indices) {
+      val item = texts[i] ?: continue
+      val sanitized = StringBuilderUtils.sanitizeForAppend(item)
+      if (sanitized !== item) {
+        texts[i] = sanitized
+      }
+    }
   }
 
   companion object {

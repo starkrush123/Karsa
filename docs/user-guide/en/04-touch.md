@@ -79,7 +79,7 @@ Some apps, such as audio games, need touches as they are made, but explore by to
 #### Turn on direct touch for an app {#touch-direct-touch-apps}
 
 1. Go to **Touch** > **Direct touch**.
-2. Under **Apps**, turn on each app that gets direct touch.
+2. Under **Apps**, turn on each app that gets direct touch. To filter the list, type in the **Search apps** field at the top of the screen.
 
 When an app you chose comes to the front, Karsa says "Direct touch on", and when touch returns to Karsa, "Direct touch off".
 

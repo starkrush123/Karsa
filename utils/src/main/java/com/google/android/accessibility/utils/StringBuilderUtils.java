@@ -18,7 +18,10 @@ package com.google.android.accessibility.utils;
 
 import static java.lang.Math.max;
 
+import android.text.NoCopySpan;
+import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
+import android.text.Spanned;
 import android.text.TextUtils;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.Arrays;
@@ -138,6 +141,39 @@ public class StringBuilderUtils {
   }
 
   /**
+   * Strips {@link NoCopySpan} watchers from {@link Spanned} text so appending in-process field text
+   * into a {@link SpannableStringBuilder} never fires the field's {@link android.text.TextWatcher}.
+   */
+  public static CharSequence sanitizeForAppend(CharSequence text) {
+    if (!(text instanceof Spanned spanned)) {
+      return text;
+    }
+    Object[] spans = spanned.getSpans(0, spanned.length(), Object.class);
+    boolean hasNoCopySpan = false;
+    for (Object span : spans) {
+      if (span instanceof NoCopySpan) {
+        hasNoCopySpan = true;
+        break;
+      }
+    }
+    if (!hasNoCopySpan) {
+      return text;
+    }
+    SpannableString copy = new SpannableString(spanned.toString());
+    for (Object span : spans) {
+      if (span instanceof NoCopySpan) {
+        continue;
+      }
+      int start = spanned.getSpanStart(span);
+      int end = spanned.getSpanEnd(span);
+      if (start >= 0 && end >= start && end <= copy.length()) {
+        copy.setSpan(span, start, end, spanned.getSpanFlags(span));
+      }
+    }
+    return copy;
+  }
+
+  /**
    * Appends CharSequence representations of the specified arguments to a {@link
    * SpannableStringBuilder}, creating one if the supplied builder is {@code null}. A separator will
    * be inserted between each of the arguments.
@@ -197,7 +233,7 @@ public class StringBuilderUtils {
         }
       }
 
-      builder.append(arg);
+      builder.append(sanitizeForAppend(arg));
     }
 
     return builder;
@@ -237,7 +273,7 @@ public class StringBuilderUtils {
         }
       }
 
-      builder.append(arg);
+      builder.append(sanitizeForAppend(arg));
       didAppend = true;
     }
 

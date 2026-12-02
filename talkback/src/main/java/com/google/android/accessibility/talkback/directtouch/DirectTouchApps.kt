@@ -16,6 +16,8 @@
 
 package com.google.android.accessibility.talkback.directtouch
 
+import com.google.android.accessibility.talkback.preference.search.SettingsSearch
+
 data class AppEntry(val packageName: String, val label: String, val enabled: Boolean)
 
 object DirectTouchApps {
@@ -26,4 +28,17 @@ object DirectTouchApps {
         .thenBy(String.CASE_INSENSITIVE_ORDER) { it.label }
         .thenBy { it.packageName }
     )
+
+  /** Filters [apps] by name or package using settings search matching, keeping input order on ties. */
+  fun filter(apps: List<AppEntry>, query: String): List<AppEntry> {
+    val queryWords = SettingsSearch.words(query)
+    if (queryWords.isEmpty()) {
+      return apps
+    }
+    val candidates =
+      apps.map { app ->
+        SettingsSearch.Candidate(name = app.label, details = listOf(app.packageName))
+      }
+    return SettingsSearch.find(candidates, queryWords).map { apps[it] }
+  }
 }

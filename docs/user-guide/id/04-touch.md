@@ -79,7 +79,7 @@ Beberapa aplikasi, seperti gim audio, perlu menerima sentuhan persis seperti yan
 #### Mengaktifkan sentuhan langsung untuk aplikasi {#touch-direct-touch-apps}
 
 1. Buka **Sentuhan** > **Sentuhan langsung**.
-2. Di bawah **Aplikasi**, aktifkan setiap aplikasi yang akan menerima sentuhan langsung.
+2. Di bawah **Aplikasi**, aktifkan setiap aplikasi yang akan menerima sentuhan langsung. Untuk menyaring daftar, ketik nama aplikasi di bidang **Cari aplikasi** di bagian atas layar.
 
 Saat aplikasi yang Anda pilih berada di depan, Karsa mengucapkan "Sentuhan langsung aktif", dan saat sentuhan kembali ke Karsa, "Sentuhan langsung nonaktif".
 

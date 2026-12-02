@@ -30,6 +30,7 @@ import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
 import com.google.android.accessibility.utils.EmojiUtils;
 import com.google.android.accessibility.utils.SpannableUtils;
 import com.google.android.accessibility.utils.SpannableUtils.SourceTextSpan;
+import com.google.android.accessibility.utils.StringBuilderUtils;
 import com.google.android.accessibility.utils.output.EmojiSpeech;
 import com.google.android.accessibility.utils.output.SpeechCleanupUtils;
 import com.google.android.accessibility.utils.output.TextFormattingUtils;
@@ -93,7 +94,7 @@ public final class CompositorUtils {
             builder.append(SpannableUtils.wrapWithIdentifierSpan(separator));
           }
         }
-        builder.append(value);
+        builder.append(StringBuilderUtils.sanitizeForAppend(value));
       }
     }
     return builder;
@@ -123,7 +124,7 @@ public final class CompositorUtils {
         // separator, and the text will not be announced.
         builder.append(SpannableUtils.wrapWithIdentifierSpan(separator));
       }
-      builder.append(value);
+      builder.append(StringBuilderUtils.sanitizeForAppend(value));
     }
     return builder;
   }
@@ -138,9 +139,9 @@ public final class CompositorUtils {
     }
     SpannableStringBuilder result = new SpannableStringBuilder();
     result
-        .append(prependText)
+        .append(StringBuilderUtils.sanitizeForAppend(prependText))
         .append(SpannableUtils.wrapWithIdentifierSpan(separator))
-        .append(conditionalText);
+        .append(StringBuilderUtils.sanitizeForAppend(conditionalText));
     return result;
   }
 
@@ -154,9 +155,9 @@ public final class CompositorUtils {
     }
     SpannableStringBuilder result = new SpannableStringBuilder();
     result
-        .append(conditionalText)
+        .append(StringBuilderUtils.sanitizeForAppend(conditionalText))
         .append(SpannableUtils.wrapWithIdentifierSpan(separator))
-        .append(appendText);
+        .append(StringBuilderUtils.sanitizeForAppend(appendText));
     return result;
   }
 

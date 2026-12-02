@@ -23,7 +23,9 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -35,7 +37,9 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceViewHolder
 import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils
 import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
+import com.google.android.accessibility.talkback.preference.search.SettingsSearch
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import java.io.InputStream
 import java.util.concurrent.Executors
@@ -48,6 +52,12 @@ import java.util.concurrent.Executors
 class DirectTouchFragment : TalkbackBaseFragment() {
   private lateinit var prefs: SharedPreferences
   private var appsCategory: PreferenceCategory? = null
+  private var controlPreferences: List<Preference> = emptyList()
+  private var allApps: List<AppEntry> = emptyList()
+  private var appsLoaded = false
+  private var query = ""
+  private var shownQuery: String? = null
+  private var searchBar: SettingsSearch.SearchBar? = null
 
   private val createBackup =
     registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
@@ -67,49 +77,77 @@ class DirectTouchFragment : TalkbackBaseFragment() {
 
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
     prefs = SharedPreferencesUtils.getSharedPreferences(requireContext())
+    query = savedInstanceState?.getString(STATE_QUERY).orEmpty()
     buildScreen()
+  }
+
+  override fun onCreateView(
+    inflater: LayoutInflater,
+    container: ViewGroup?,
+    savedInstanceState: Bundle?,
+  ): View {
+    val list = super.onCreateView(inflater, container, savedInstanceState)
+    val bar =
+      SettingsSearch.wrapWithSearchBar(
+        context = requireContext(),
+        listView = list,
+        hintRes = R.string.direct_touch_search_hint,
+        initialQuery = query,
+        listener = { newQuery, announce ->
+          query = newQuery
+          updateAppsList(announce)
+        },
+      )
+    searchBar = bar
+    return bar.container
+  }
+
+  override fun onSaveInstanceState(outState: Bundle) {
+    super.onSaveInstanceState(outState)
+    outState.putString(STATE_QUERY, query)
+  }
+
+  override fun onDestroyView() {
+    searchBar?.destroy()
+    searchBar = null
+    super.onDestroyView()
   }
 
   private fun buildScreen() {
     val context = requireContext()
     val screen = preferenceManager.createPreferenceScreen(context)
-    screen.addPreference(
-      switchPreference(
-        context,
-        DirectTouchSettings.PREF_MASTER,
-        R.string.pref_direct_touch_master,
-        R.string.pref_direct_touch_master_summary,
-        DirectTouchSettings.isMasterEnabled(prefs),
+    val controls =
+      listOf(
+        switchPreference(
+          context,
+          DirectTouchSettings.PREF_MASTER,
+          R.string.pref_direct_touch_master,
+          R.string.pref_direct_touch_master_summary,
+          DirectTouchSettings.isMasterEnabled(prefs),
+        ),
+        switchPreference(
+          context,
+          DirectTouchSettings.PREF_SPEECH,
+          R.string.pref_direct_touch_speech,
+          null,
+          DirectTouchSettings.isSpeechEnabled(prefs),
+        ),
+        switchPreference(
+          context,
+          DirectTouchSettings.PREF_HAPTICS,
+          R.string.pref_direct_touch_haptics,
+          null,
+          DirectTouchSettings.isHapticsEnabled(prefs),
+        ),
+        actionPreference(context, R.string.pref_direct_touch_backup) {
+          createBackup.launch(BACKUP_FILE_NAME)
+        },
+        actionPreference(context, R.string.pref_direct_touch_restore) {
+          openBackup.launch(arrayOf("application/json", "text/plain"))
+        },
       )
-    )
-    screen.addPreference(
-      switchPreference(
-        context,
-        DirectTouchSettings.PREF_SPEECH,
-        R.string.pref_direct_touch_speech,
-        null,
-        DirectTouchSettings.isSpeechEnabled(prefs),
-      )
-    )
-    screen.addPreference(
-      switchPreference(
-        context,
-        DirectTouchSettings.PREF_HAPTICS,
-        R.string.pref_direct_touch_haptics,
-        null,
-        DirectTouchSettings.isHapticsEnabled(prefs),
-      )
-    )
-    screen.addPreference(
-      actionPreference(context, R.string.pref_direct_touch_backup) {
-        createBackup.launch(BACKUP_FILE_NAME)
-      }
-    )
-    screen.addPreference(
-      actionPreference(context, R.string.pref_direct_touch_restore) {
-        openBackup.launch(arrayOf("application/json", "text/plain"))
-      }
-    )
+    controls.forEach { screen.addPreference(it) }
+    controlPreferences = controls
     val category =
       PreferenceCategory(context).apply {
         setTitle(R.string.direct_touch_apps_category)
@@ -117,7 +155,10 @@ class DirectTouchFragment : TalkbackBaseFragment() {
       }
     screen.addPreference(category)
     appsCategory = category
+    appsLoaded = false
+    shownQuery = null
     preferenceScreen = screen
+    updateAppsList(announce = false)
     loadApps(context)
   }
 
@@ -169,16 +210,74 @@ class DirectTouchFragment : TalkbackBaseFragment() {
           .filter { (pkg, _) -> pkg != appContext.packageName }
           .map { (pkg, label) -> AppEntry(pkg, label, DirectTouchSettings.isAppEnabled(prefs, pkg)) }
       val sorted = DirectTouchApps.sort(entries)
-      view?.post {
-        val category = appsCategory ?: return@post
+      main.post {
         if (!isAdded) {
           return@post
         }
-        category.removeAll()
-        sorted.forEachIndexed { index, entry ->
-          category.addPreference(AppPreference(requireContext(), entry).apply { order = index })
-        }
+        allApps = sorted
+        appsLoaded = true
+        shownQuery = null
+        updateAppsList(announce = SettingsSearch.words(query).isNotEmpty())
       }
+    }
+  }
+
+  private fun updateAppsList(announce: Boolean) {
+    val context = context ?: return
+    val category = appsCategory ?: return
+    val trimmed = query.trim()
+    val queryWords = SettingsSearch.words(trimmed)
+    val filtering = queryWords.isNotEmpty()
+    controlPreferences.forEach { it.isVisible = !filtering }
+    if (!appsLoaded) {
+      if (filtering) {
+        shownQuery = null
+        category.removeAll()
+        category.addPreference(
+          Preference(context).apply {
+            key = "pref_direct_touch_apps_loading"
+            isPersistent = false
+            isSelectable = false
+            layoutResource = R.layout.listitem_2texts
+            title = context.getString(R.string.direct_touch_search_loading)
+          }
+        )
+      }
+      return
+    }
+    if (trimmed == shownQuery) {
+      return
+    }
+    shownQuery = trimmed
+    val visibleApps = if (filtering) DirectTouchApps.filter(allApps, trimmed) else allApps
+    category.removeAll()
+    if (filtering && visibleApps.isEmpty()) {
+      category.addPreference(
+        Preference(context).apply {
+          key = "pref_direct_touch_apps_empty"
+          isPersistent = false
+          isSelectable = false
+          layoutResource = R.layout.listitem_2texts
+          title = context.getString(R.string.keyboard_shortcuts_no_results)
+        }
+      )
+    } else {
+      visibleApps.forEachIndexed { index, entry ->
+        category.addPreference(AppPreference(context, entry).apply { order = index })
+      }
+    }
+    listView?.scrollToPosition(0)
+    if (announce && filtering) {
+      PreferencesActivityUtils.announceText(
+        if (visibleApps.isEmpty()) context.getString(R.string.keyboard_shortcuts_no_results)
+        else
+          resources.getQuantityString(
+            R.plurals.direct_touch_search_results,
+            visibleApps.size,
+            visibleApps.size,
+          ),
+        context,
+      )
     }
   }
 
@@ -249,7 +348,14 @@ class DirectTouchFragment : TalkbackBaseFragment() {
       isChecked = entry.enabled
       updateSummary()
       setOnPreferenceChangeListener { _, newValue ->
-        DirectTouchSettings.setAppEnabled(prefs, entry.packageName, newValue as Boolean)
+        val enabled = newValue as Boolean
+        DirectTouchSettings.setAppEnabled(prefs, entry.packageName, enabled)
+        allApps =
+          DirectTouchApps.sort(
+            allApps.map {
+              if (it.packageName == entry.packageName) it.copy(enabled = enabled) else it
+            }
+          )
         true
       }
     }
@@ -291,6 +397,7 @@ class DirectTouchFragment : TalkbackBaseFragment() {
 
   private companion object {
     const val BACKUP_FILE_NAME = "backtalk-direct-touch.json"
+    const val STATE_QUERY = "direct_touch_search_query"
     val ACTION_TYPING = R.id.accessibility_custom_action_0
     val executor = Executors.newSingleThreadExecutor()
     val main = Handler(Looper.getMainLooper())

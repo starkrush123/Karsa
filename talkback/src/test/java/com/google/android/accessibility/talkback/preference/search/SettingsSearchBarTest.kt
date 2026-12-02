@@ -18,12 +18,14 @@ package com.google.android.accessibility.talkback.preference.search
 
 import android.os.Looper
 import android.text.InputType
+import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.style.UnderlineSpan
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
 import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.talkback.compositor.CompositorUtils
 import java.time.Duration
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -66,6 +68,15 @@ class SettingsSearchBarTest {
     field.text.removeSpan(span)
     shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(300))
     assertEquals(listOf("speech"), calls)
+
+    // Appending the live Editable into a speech builder must not feed speech text back into search.
+    val rawBuilder = SpannableStringBuilder()
+    rawBuilder.append(field.editableText)
+    rawBuilder.append(", edit box")
+    CompositorUtils.joinCharSequences("Editing.", field.editableText, "edit box")
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(300))
+    assertEquals(listOf("speech"), calls)
+    assertEquals("speech", field.text.toString())
 
     bar.destroy()
   }

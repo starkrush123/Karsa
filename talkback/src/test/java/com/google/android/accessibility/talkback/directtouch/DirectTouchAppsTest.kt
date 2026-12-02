@@ -40,4 +40,31 @@ class DirectTouchAppsTest {
     val sorted = DirectTouchApps.sort(listOf(app("b.app", "Game"), app("a.app", "Game")))
     assertEquals(listOf("a.app", "b.app"), sorted.map { it.packageName })
   }
+
+  @Test
+  fun filterMatchesLabelAndPackageAndKeepsBlankList() {
+    val apps =
+      DirectTouchApps.sort(
+        listOf(
+          app("com.example.chess", "Audio Chess", enabled = true),
+          app("com.example.notes", "Quick Notes"),
+          app("org.demo.audio", "Sound Studio"),
+        )
+      )
+
+    assertEquals(apps, DirectTouchApps.filter(apps, "   "))
+    assertEquals(
+      listOf("com.example.chess", "org.demo.audio"),
+      DirectTouchApps.filter(apps, "audio").map { it.packageName },
+    )
+    assertEquals(
+      listOf("com.example.notes"),
+      DirectTouchApps.filter(apps, "notes").map { it.packageName },
+    )
+    assertEquals(
+      listOf("com.example.notes"),
+      DirectTouchApps.filter(apps, "com.example.notes").map { it.packageName },
+    )
+    assertEquals(emptyList<AppEntry>(), DirectTouchApps.filter(apps, "zzzz"))
+  }
 }

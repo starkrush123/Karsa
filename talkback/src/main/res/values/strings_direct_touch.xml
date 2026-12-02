@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- Spoken when direct touch turns on: touches now go straight to the app in front. [CHAR LIMIT=40] -->
     <string name="direct_touch_on">Direct touch on</string>
     <!-- Spoken when direct touch turns off: touches go back to the screen reader. [CHAR LIMIT=40] -->
@@ -28,6 +28,15 @@
     <string name="pref_direct_touch_restore">Restore settings</string>
     <!-- Direct touch settings: heading of the list of apps. [CHAR LIMIT=30] -->
     <string name="direct_touch_apps_category">Apps</string>
+    <!-- Direct touch settings: hint of the search field at the top of the screen that filters the app list. [CHAR LIMIT=40] -->
+    <string name="direct_touch_search_hint" tools:ignore="MissingTranslation">Search apps</string>
+    <!-- Direct touch settings: shown while the list of installed apps is still loading. [CHAR LIMIT=40] -->
+    <string name="direct_touch_search_loading" tools:ignore="MissingTranslation">Loading apps…</string>
+    <!-- Direct touch settings: spoken after matching apps are listed for a search query. [CHAR LIMIT=NONE] -->
+    <plurals name="direct_touch_search_results" tools:ignore="MissingTranslation">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> app</item>
+        <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> apps</item>
+    </plurals>
     <!-- Direct touch settings: accessibility action that turns direct typing on for an app. [CHAR LIMIT=40] -->
     <string name="direct_touch_action_typing_on">Turn on direct typing</string>
     <!-- Direct touch settings: accessibility action that turns direct typing off for an app. [CHAR LIMIT=40] -->
