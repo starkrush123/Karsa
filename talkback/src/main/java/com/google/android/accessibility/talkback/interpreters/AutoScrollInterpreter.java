@@ -30,6 +30,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.accessibility.talkback.ActorState;
 import com.google.android.accessibility.talkback.Interpretation;
+import com.google.android.accessibility.talkback.PerformanceProfile;
 import com.google.android.accessibility.talkback.Pipeline;
 import com.google.android.accessibility.talkback.actor.DirectionNavigationActor;
 import com.google.android.accessibility.talkback.actor.search.SearchScreenOverlay;
@@ -118,7 +119,7 @@ public class AutoScrollInterpreter implements ScrollEventHandler {
         autoScrollHandler.handleAutoScrollSuccess(eventId, deltaX, deltaY);
       } else {
         autoScrollHandler.delayHandleAutoScrollSuccess(
-            eventId, deltaX, deltaY, TIMEOUT_MS_HANDLE_SCROLL_BY_GESTURE);
+            eventId, deltaX, deltaY, PerformanceProfile.autoScrollSettleMs());
       }
     }
   }

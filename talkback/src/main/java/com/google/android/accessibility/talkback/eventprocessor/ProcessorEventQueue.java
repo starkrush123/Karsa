@@ -23,6 +23,7 @@ import android.os.Build;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
+import com.google.android.accessibility.talkback.PerformanceProfile;
 import com.google.android.accessibility.talkback.compositor.Compositor;
 import com.google.android.accessibility.talkback.compositor.EventFilter;
 import com.google.android.accessibility.utils.AccessibilityEventListener;
@@ -145,10 +146,11 @@ public class ProcessorEventQueue implements AccessibilityEventListener {
   public void prepareWebFocus(AccessibilityEvent event) {
     cancelPreparedRegions();
     if (liveRegionPreparer == null || !isWebFocus(event)) return;
+    int maxChecked = PerformanceProfile.isUserLightweightMode() ? 3 : MAX_CONTENT_CHANGES_CHECKED;
     List<AccessibilityEvent> changes;
     synchronized (eventQueue) {
       changes = eventQueue.latestOfType(
-          AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED, MAX_CONTENT_CHANGES_CHECKED);
+          AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED, maxChecked);
     }
     changes.removeIf(assertiveClassifications::containsKey);
     if (!changes.isEmpty()) {
@@ -220,11 +222,12 @@ public class ProcessorEventQueue implements AccessibilityEventListener {
    * slices after the focus.
    */
   private void processWebFocus(AccessibilityEvent event, EventId eventId) {
+    int maxChecked = PerformanceProfile.isUserLightweightMode() ? 3 : MAX_CONTENT_CHANGES_CHECKED;
     List<AccessibilityEvent> latestContentChanges;
     synchronized (eventQueue) {
       latestContentChanges =
           eventQueue.latestOfType(
-              AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED, MAX_CONTENT_CHANGES_CHECKED);
+              AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED, maxChecked);
     }
     Set<AccessibilityEvent> assertiveChanges = Collections.newSetFromMap(new IdentityHashMap<>());
     // A polite change can remain queued across many focus events. Read it once while it is
@@ -335,7 +338,9 @@ public class ProcessorEventQueue implements AccessibilityEventListener {
      * The rest of the queue is handled in a later message, after the ones already waiting.
      */
     private void processAllEvents(ProcessorEventQueue parent) {
-      long sliceEnd = SystemClock.uptimeMillis() + TIME_SLICE_MS;
+      long sliceMs = PerformanceProfile.eventSliceMs();
+      long slowIpcYieldMs = PerformanceProfile.slowIpcYieldMs();
+      long sliceEnd = SystemClock.uptimeMillis() + sliceMs;
       while (true) {
         final AccessibilityEvent event;
 
@@ -349,7 +354,10 @@ public class ProcessorEventQueue implements AccessibilityEventListener {
             return;
           }
           deferStartUptime = 0;
-          event = parent.eventQueue.dequeue();
+          event =
+              PerformanceProfile.prioritizeInteractiveEvents()
+                  ? parent.eventQueue.dequeuePrioritized()
+                  : parent.eventQueue.dequeue();
         }
 
         // Re-generate event id -- slower than passing event id, but avoids modifying
@@ -362,7 +370,7 @@ public class ProcessorEventQueue implements AccessibilityEventListener {
         long now = SystemClock.uptimeMillis();
         boolean slowContentChange =
             event.getEventType() == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED
-                && (now - eventStart) >= SLOW_IPC_YIELD_MS;
+                && (now - eventStart) >= slowIpcYieldMs;
         if (now >= sliceEnd || slowContentChange) {
           synchronized (parent.eventQueue) {
             if (!parent.eventQueue.isEmpty()) {

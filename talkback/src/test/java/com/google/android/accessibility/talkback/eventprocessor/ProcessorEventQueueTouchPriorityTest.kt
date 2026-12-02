@@ -19,6 +19,7 @@ package com.google.android.accessibility.talkback.eventprocessor
 import android.os.Looper
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
+import com.google.android.accessibility.talkback.PerformanceProfile
 import com.google.android.accessibility.utils.Performance
 import java.time.Duration
 import org.junit.Assert.assertEquals
@@ -163,5 +164,36 @@ class ProcessorEventQueueTouchPriorityTest {
 
     shadowOf(Looper.getMainLooper()).idle()
     assertEquals(listOf("first", "second"), processed)
+  }
+
+  @Test
+  fun lightweightMode_prioritizesInteractiveEventsAheadOfContentChangeBacklog() {
+    PerformanceProfile.setUserLightweightMode(true)
+    try {
+      val processed = mutableListOf<Int>()
+      val queue = ProcessorEventQueue { event, _ -> processed += event.eventType }
+
+      for (i in 1..4) {
+        queue.onAccessibilityEvent(
+          contentChange(AccessibilityEvent.CONTENT_CHANGE_TYPE_SUBTREE, "anim-$i"),
+          Performance.EVENT_ID_UNTRACKED,
+        )
+      }
+      queue.onAccessibilityEvent(
+        AccessibilityEvent(AccessibilityEvent.TYPE_VIEW_SCROLLED),
+        Performance.EVENT_ID_UNTRACKED,
+      )
+      queue.onAccessibilityEvent(
+        AccessibilityEvent(AccessibilityEvent.TYPE_VIEW_HOVER_ENTER),
+        Performance.EVENT_ID_UNTRACKED,
+      )
+
+      shadowOf(Looper.getMainLooper()).idle()
+
+      assertEquals(AccessibilityEvent.TYPE_VIEW_SCROLLED, processed[0])
+      assertEquals(AccessibilityEvent.TYPE_VIEW_HOVER_ENTER, processed[1])
+    } finally {
+      PerformanceProfile.resetForTesting()
+    }
   }
 }

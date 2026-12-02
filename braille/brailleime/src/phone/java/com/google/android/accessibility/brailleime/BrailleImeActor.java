@@ -48,6 +48,7 @@ import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
 import com.google.android.accessibility.braille.interfaces.ScreenReaderActionPerformer.ScreenReaderAction;
 import com.google.android.accessibility.braille.interfaces.TalkBackForBrailleIme;
 import com.google.android.accessibility.utils.FocusFinder;
+import com.google.android.accessibility.utils.input.CursorGranularity;
 import com.google.common.annotations.VisibleForTesting;
 
 /**
@@ -88,6 +89,17 @@ public class BrailleImeActor {
     ImeConnection getImeConnection();
 
     EditBuffer getEditBuffer();
+
+    /** Returns the active buffered typing session, or null when typing directly into the field. */
+    default @Nullable BufferedBrailleSession getBufferedSession() {
+      return null;
+    }
+
+    /** Flushes any locally buffered braille edits to the real text field. */
+    default void flushBufferedSession() {}
+
+    /** Resyncs the local buffer after an external field edit such as paste or cut. */
+    default void resyncBufferedSessionLater() {}
   }
 
   public BrailleImeActor(
@@ -134,6 +146,13 @@ public class BrailleImeActor {
     if (talkBackForBrailleIme.isCurrentGranularityTypoCorrection()) {
       talkBackForBrailleIme.resetGranularity();
     }
+    BufferedBrailleSession buffered = callback.getBufferedSession();
+    if (buffered != null && buffered.isActive()) {
+      buffered.beginOperation();
+      String result = callback.getEditBuffer().appendBraille(callback.getImeConnection(), brailleChar);
+      speakBufferedTypingDiff(buffered.consumeOperationDiff(), /* includeWordEcho= */ false);
+      return result;
+    }
     return callback.getEditBuffer().appendBraille(callback.getImeConnection(), brailleChar);
   }
 
@@ -146,8 +165,13 @@ public class BrailleImeActor {
       return false;
     }
     talkBackForBrailleIme.interruptSpeak();
-    // Before the granularity checks below, which also depend on the focused node.
-    talkBackForBrailleIme.focusInputField();
+    BufferedBrailleSession buffered = callback.getBufferedSession();
+    boolean bufferedActive = buffered != null && buffered.isActive();
+    // Skip accessibility focus round-trip while editing purely inside the local buffer.
+    if (!bufferedActive) {
+      // Before the granularity checks below, which also depend on the focused node.
+      talkBackForBrailleIme.focusInputField();
+    }
     ImeConnection imeConnection = callback.getImeConnection();
     boolean result = true;
     switch (action) {
@@ -162,8 +186,14 @@ public class BrailleImeActor {
           performTextAction(imeConnection, ScreenReaderAction.NEXT_READING_CONTROL);
       case PREVIOUS_GRANULARITY ->
           performTextAction(imeConnection, ScreenReaderAction.PREVIOUS_READING_CONTROL);
-      case PASTE -> performTextAction(imeConnection, ScreenReaderAction.PASTE);
-      case CUT -> performTextAction(imeConnection, ScreenReaderAction.CUT);
+      case PASTE -> {
+        performTextAction(imeConnection, ScreenReaderAction.PASTE);
+        if (bufferedActive) callback.resyncBufferedSessionLater();
+      }
+      case CUT -> {
+        performTextAction(imeConnection, ScreenReaderAction.CUT);
+        if (bufferedActive) callback.resyncBufferedSessionLater();
+      }
       case COPY -> performTextAction(imeConnection, ScreenReaderAction.COPY);
       case SUBMIT_TEXT -> performTextAction(imeConnection, callback::submitText);
       case ADD_SPACE_OR_NEXT_ITEM -> {
@@ -176,6 +206,10 @@ public class BrailleImeActor {
                             ? R.string.no_grammar_suggestion_available_announcement
                             : R.string.no_spelling_suggestion_available_announcement));
           }
+        } else if (bufferedActive) {
+          buffered.beginOperation();
+          callback.getEditBuffer().appendSpace(imeConnection);
+          speakBufferedTypingDiff(buffered.consumeOperationDiff(), /* includeWordEcho= */ true);
         } else {
           callback.getEditBuffer().appendSpace(imeConnection);
         }
@@ -186,6 +220,10 @@ public class BrailleImeActor {
           if (!result) {
             feedbackManager.emitFeedback(FeedbackManager.Type.NAVIGATE_OUT_OF_BOUNDS);
           }
+        } else if (bufferedActive) {
+          buffered.beginOperation();
+          callback.getEditBuffer().appendNewline(imeConnection);
+          speakBufferedTypingDiff(buffered.consumeOperationDiff(), /* includeWordEcho= */ true);
         } else {
           callback.getEditBuffer().appendNewline(imeConnection);
         }
@@ -200,6 +238,10 @@ public class BrailleImeActor {
                             ? R.string.no_grammar_suggestion_available_announcement
                             : R.string.no_spelling_suggestion_available_announcement));
           }
+        } else if (bufferedActive) {
+          buffered.beginOperation();
+          callback.getEditBuffer().deleteCharacterBackward(imeConnection);
+          speakBufferedDeleteDiff(buffered.consumeOperationDiff());
         } else {
           callback.getEditBuffer().deleteCharacterBackward(imeConnection);
         }
@@ -210,11 +252,25 @@ public class BrailleImeActor {
           if (!result) {
             feedbackManager.emitFeedback(FeedbackManager.Type.NAVIGATE_OUT_OF_BOUNDS);
           }
+        } else if (bufferedActive) {
+          buffered.beginOperation();
+          callback.getEditBuffer().deleteWord(imeConnection);
+          speakBufferedDeleteDiff(buffered.consumeOperationDiff());
         } else {
           callback.getEditBuffer().deleteWord(imeConnection);
         }
       }
       case MOVE_CURSOR_FORWARD -> {
+        if (bufferedActive) {
+          CursorGranularity granularity = talkBackForBrailleIme.getCurrentTextGranularity();
+          BufferedBrailleSession.MoveUnit unit = toBufferedMoveUnit(granularity);
+          if (unit != null) {
+            if (!callback.getEditBuffer().moveCursorForward(imeConnection)) {
+              moveBufferedCursor(buffered, imeConnection, unit, /* forward= */ true);
+            }
+            break;
+          }
+        }
         if (talkBackForBrailleIme.shouldUseCharacterGranularity()) {
           if (!callback.getEditBuffer().moveCursorForward(imeConnection)) {
             performTextAction(imeConnection, ScreenReaderAction.FOCUS_NEXT_CHARACTER);
@@ -232,6 +288,16 @@ public class BrailleImeActor {
         }
       }
       case MOVE_CURSOR_BACKWARD -> {
+        if (bufferedActive) {
+          CursorGranularity granularity = talkBackForBrailleIme.getCurrentTextGranularity();
+          BufferedBrailleSession.MoveUnit unit = toBufferedMoveUnit(granularity);
+          if (unit != null) {
+            if (!callback.getEditBuffer().moveCursorBackward(imeConnection)) {
+              moveBufferedCursor(buffered, imeConnection, unit, /* forward= */ false);
+            }
+            break;
+          }
+        }
         if (talkBackForBrailleIme.shouldUseCharacterGranularity()) {
           if (!callback.getEditBuffer().moveCursorBackward(imeConnection)) {
             performTextAction(imeConnection, ScreenReaderAction.FOCUS_PREVIOUS_CHARACTER);
@@ -251,32 +317,72 @@ public class BrailleImeActor {
       }
       case NEXT_CHARACTER -> {
         if (!callback.getEditBuffer().moveCursorForward(imeConnection)) {
-          performTextAction(imeConnection, ScreenReaderAction.FOCUS_NEXT_CHARACTER);
+          if (bufferedActive) {
+            moveBufferedCursor(
+                buffered, imeConnection, BufferedBrailleSession.MoveUnit.CHARACTER, true);
+          } else {
+            performTextAction(imeConnection, ScreenReaderAction.FOCUS_NEXT_CHARACTER);
+          }
         }
       }
       case PREVIOUS_CHARACTER -> {
         if (!callback.getEditBuffer().moveCursorBackward(imeConnection)) {
-          performTextAction(imeConnection, ScreenReaderAction.FOCUS_PREVIOUS_CHARACTER);
+          if (bufferedActive) {
+            moveBufferedCursor(
+                buffered, imeConnection, BufferedBrailleSession.MoveUnit.CHARACTER, false);
+          } else {
+            performTextAction(imeConnection, ScreenReaderAction.FOCUS_PREVIOUS_CHARACTER);
+          }
         }
       }
-      case NEXT_WORD -> performTextAction(imeConnection, ScreenReaderAction.FOCUS_NEXT_WORD);
-      case PREVIOUS_WORD ->
+      case NEXT_WORD -> {
+        if (bufferedActive) {
+          moveBufferedCursor(buffered, imeConnection, BufferedBrailleSession.MoveUnit.WORD, true);
+        } else {
+          performTextAction(imeConnection, ScreenReaderAction.FOCUS_NEXT_WORD);
+        }
+      }
+      case PREVIOUS_WORD -> {
+        if (bufferedActive) {
+          moveBufferedCursor(buffered, imeConnection, BufferedBrailleSession.MoveUnit.WORD, false);
+        } else {
           performTextAction(imeConnection, ScreenReaderAction.FOCUS_PREVIOUS_WORD);
+        }
+      }
       case NEXT_LINE -> {
         if (!EditBufferUtils.isMultiLineField(imeConnection.editorInfo.inputType)) {
           return false;
         }
-        performTextAction(imeConnection, ScreenReaderAction.FOCUS_NEXT_LINE);
+        if (bufferedActive) {
+          moveBufferedCursor(buffered, imeConnection, BufferedBrailleSession.MoveUnit.LINE, true);
+        } else {
+          performTextAction(imeConnection, ScreenReaderAction.FOCUS_NEXT_LINE);
+        }
       }
       case PREVIOUS_LINE -> {
         if (!EditBufferUtils.isMultiLineField(imeConnection.editorInfo.inputType)) {
           return false;
         }
-        performTextAction(imeConnection, ScreenReaderAction.FOCUS_PREVIOUS_LINE);
+        if (bufferedActive) {
+          moveBufferedCursor(buffered, imeConnection, BufferedBrailleSession.MoveUnit.LINE, false);
+        } else {
+          performTextAction(imeConnection, ScreenReaderAction.FOCUS_PREVIOUS_LINE);
+        }
       }
-      case BEGINNING_OF_PAGE ->
+      case BEGINNING_OF_PAGE -> {
+        if (bufferedActive) {
+          moveBufferedCursor(buffered, imeConnection, BufferedBrailleSession.MoveUnit.START, false);
+        } else {
           performTextAction(imeConnection, ScreenReaderAction.CURSOR_TO_BEGINNING);
-      case END_OF_PAGE -> performTextAction(imeConnection, ScreenReaderAction.CURSOR_TO_END);
+        }
+      }
+      case END_OF_PAGE -> {
+        if (bufferedActive) {
+          moveBufferedCursor(buffered, imeConnection, BufferedBrailleSession.MoveUnit.END, true);
+        } else {
+          performTextAction(imeConnection, ScreenReaderAction.CURSOR_TO_END);
+        }
+      }
       case SELECT_NEXT_CHARACTER ->
           performTextAction(imeConnection, ScreenReaderAction.SELECT_NEXT_CHARACTER);
       case SELECT_PREVIOUS_CHARACTER ->
@@ -326,6 +432,10 @@ public class BrailleImeActor {
         && editBuffer.getHoldingsInfo(imeConnection).holdings().array().length != 0) {
       return false;
     }
+    BufferedBrailleSession buffered = callback.getBufferedSession();
+    if (buffered != null && buffered.isActive()) {
+      return buffered.isNothingToDelete();
+    }
     InputConnection inputConnection = imeConnection.inputConnection;
     return TextUtils.isEmpty(inputConnection.getSelectedText(0))
         && TextUtils.isEmpty(inputConnection.getTextBeforeCursor(1, 0));
@@ -333,19 +443,100 @@ public class BrailleImeActor {
 
   private void performTextAction(
       ImeConnection imeConnection, ScreenReaderAction screenReaderAction) {
-    performTextAction(imeConnection, () -> talkBackForBrailleIme.performAction(screenReaderAction));
+    performTextAction(
+        imeConnection,
+        () -> {
+          talkBackForBrailleIme.focusInputField();
+          talkBackForBrailleIme.performAction(screenReaderAction);
+        });
   }
 
   private void performTextAction(ImeConnection imeConnection, Runnable runnable) {
     EditBuffer editBuffer = callback.getEditBuffer();
+    BufferedBrailleSession buffered = callback.getBufferedSession();
+    boolean flushedBuffer = false;
+    if (buffered != null && buffered.isActive() && buffered.isDirty()) {
+      callback.flushBufferedSession();
+      flushedBuffer = true;
+    }
     // Also a word whose text is shown as composing text, which is otherwise left where it is and
     // replaced there by the next cells, wherever the cursor is moved.
     if (editBuffer != null && editBuffer.hasHoldings(imeConnection)) {
       editBuffer.commit(imeConnection);
+      if (buffered != null && buffered.isActive()) {
+        callback.flushBufferedSession();
+      }
+      handler.post(runnable);
+    } else if (flushedBuffer) {
       handler.post(runnable);
     } else {
       runnable.run();
     }
+  }
+
+  private static @Nullable BufferedBrailleSession.MoveUnit toBufferedMoveUnit(
+      @Nullable CursorGranularity granularity) {
+    if (granularity == null) {
+      return null;
+    }
+    return switch (granularity) {
+      case CHARACTER -> BufferedBrailleSession.MoveUnit.CHARACTER;
+      case WORD -> BufferedBrailleSession.MoveUnit.WORD;
+      case LINE -> BufferedBrailleSession.MoveUnit.LINE;
+      case PARAGRAPH -> BufferedBrailleSession.MoveUnit.PARAGRAPH;
+      default -> null;
+    };
+  }
+
+  private void moveBufferedCursor(
+      BufferedBrailleSession buffered,
+      ImeConnection imeConnection,
+      BufferedBrailleSession.MoveUnit unit,
+      boolean forward) {
+    EditBuffer editBuffer = callback.getEditBuffer();
+    if (editBuffer != null && editBuffer.hasHoldings(imeConnection)) {
+      editBuffer.commit(imeConnection);
+    }
+    BufferedBrailleSession.CursorMoveResult move = buffered.moveCursor(unit, forward);
+    if (!move.getMoved()) {
+      feedbackManager.emitFeedback(FeedbackManager.Type.NAVIGATE_OUT_OF_BOUNDS);
+      return;
+    }
+    String spoken = move.getSpokenText();
+    if (!TextUtils.isEmpty(spoken)) {
+      EditBufferUtils.speak(context, BrailleCommonTalkBackSpeaker.getInstance(), spoken);
+    }
+  }
+
+  private void speakBufferedTypingDiff(
+      BufferedBrailleSession.OperationDiff diff, boolean includeWordEcho) {
+    boolean echoChars = talkBackForBrailleIme.shouldEchoBrailleCharacters(/* fromBrailleDisplay= */ false);
+    boolean echoWords =
+        includeWordEcho
+            && talkBackForBrailleIme.shouldEchoBrailleWords(/* fromBrailleDisplay= */ false);
+    if (diff.getPasswordMode()) {
+      if (echoChars && !TextUtils.isEmpty(diff.getInserted())) {
+        EditBufferUtils.speak(context, BrailleCommonTalkBackSpeaker.getInstance(), "\u2022");
+      }
+      return;
+    }
+    if (echoWords && !TextUtils.isEmpty(diff.getCompletedWord())) {
+      EditBufferUtils.speak(
+          context, BrailleCommonTalkBackSpeaker.getInstance(), diff.getCompletedWord());
+      return;
+    }
+    if (echoChars && !TextUtils.isEmpty(diff.getInserted())) {
+      EditBufferUtils.speak(
+          context, BrailleCommonTalkBackSpeaker.getInstance(), diff.getInserted());
+    }
+  }
+
+  private void speakBufferedDeleteDiff(BufferedBrailleSession.OperationDiff diff) {
+    if (TextUtils.isEmpty(diff.getDeleted())) {
+      return;
+    }
+    String spoken = diff.getPasswordMode() ? "\u2022" : diff.getDeleted();
+    EditBufferUtils.speakDelete(context, BrailleCommonTalkBackSpeaker.getInstance(), spoken);
   }
 
   @VisibleForTesting

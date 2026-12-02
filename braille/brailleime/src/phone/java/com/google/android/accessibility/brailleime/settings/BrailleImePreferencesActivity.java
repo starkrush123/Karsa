@@ -342,6 +342,18 @@ public class BrailleImePreferencesActivity extends PreferencesActivity {
       }
 
       {
+        SwitchPreferenceCompat bufferedTypingPref =
+            findPreference(getString(R.string.pref_brailleime_buffered_typing));
+        bufferedTypingPref.setChecked(BrailleUserPreferences.readBufferedTyping(getContext()));
+        bufferedTypingPref.setOnPreferenceClickListener(
+            preference -> {
+              BrailleUserPreferences.writeBufferedTyping(
+                  getContext(), ((SwitchPreferenceCompat) preference).isChecked());
+              return true;
+            });
+      }
+
+      {
         // Swap top and bottom dots preference.
         SwitchPreferenceCompat flipDotsVerticallyPref =
             findPreference(getString(R.string.pref_brailleime_flip_dots_vertically));

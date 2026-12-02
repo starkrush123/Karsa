@@ -44,6 +44,7 @@ import com.google.android.accessibility.utils.FocusFinder;
 import com.google.android.accessibility.utils.Performance;
 import com.google.android.accessibility.utils.Role;
 import com.google.android.accessibility.utils.SharedPreferencesUtils;
+import com.google.android.accessibility.utils.input.CursorGranularity;
 import com.google.android.accessibility.utils.input.TextEventFilter.TypingInput;
 import java.util.Arrays;
 import java.util.List;
@@ -344,6 +345,50 @@ public class TalkBackForBrailleImeImpl implements TalkBackForBrailleIme {
             prefs,
             service.getResources(),
             fromBrailleDisplay ? TypingInput.BRAILLE_DISPLAY : TypingInput.BRAILLE_KEYBOARD));
+  }
+
+  @Override
+  public boolean shouldEchoBrailleWords(boolean fromBrailleDisplay) {
+    return KeyboardEchoSettings.echoesWords(
+        KeyboardEchoSettings.read(
+            prefs,
+            service.getResources(),
+            fromBrailleDisplay ? TypingInput.BRAILLE_DISPLAY : TypingInput.BRAILLE_KEYBOARD));
+  }
+
+  @Override
+  public @Nullable CursorGranularity getCurrentTextGranularity() {
+    if (!isSwitchGranularityValid()) {
+      return CursorGranularity.CHARACTER;
+    }
+    Setting setting = SelectorController.getCurrentSetting(service);
+    if (setting == GRANULARITY_CHARACTERS) {
+      return CursorGranularity.CHARACTER;
+    } else if (setting == GRANULARITY_WORDS) {
+      return CursorGranularity.WORD;
+    } else if (setting == GRANULARITY_LINES) {
+      return CursorGranularity.LINE;
+    } else if (setting == GRANULARITY_PARAGRAPHS) {
+      return CursorGranularity.PARAGRAPH;
+    }
+    return null;
+  }
+
+  @Override
+  public int @Nullable [] getFocusedEditSelection() {
+    AccessibilityNodeInfoCompat node = createFocusFinder().findFocusCompat(FOCUS_INPUT);
+    if (node == null || !node.isEditable()) {
+      node = createFocusFinder().findFocusCompat(FOCUS_ACCESSIBILITY);
+    }
+    if (node == null || !node.isEditable()) {
+      return null;
+    }
+    int start = node.getTextSelectionStart();
+    int end = node.getTextSelectionEnd();
+    if (start < 0 || end < 0) {
+      return null;
+    }
+    return new int[] {start, end};
   }
 
   @Override

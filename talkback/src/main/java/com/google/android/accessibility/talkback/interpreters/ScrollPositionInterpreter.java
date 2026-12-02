@@ -18,8 +18,10 @@ package com.google.android.accessibility.talkback.interpreters;
 
 import static com.google.android.accessibility.talkback.compositor.Compositor.EVENT_SCROLL_POSITION;
 
+import android.os.SystemClock;
 import android.view.accessibility.AccessibilityEvent;
 import com.google.android.accessibility.talkback.Interpretation;
+import com.google.android.accessibility.talkback.PerformanceProfile;
 import com.google.android.accessibility.talkback.Pipeline;
 import com.google.android.accessibility.utils.AccessibilityNode;
 import com.google.android.accessibility.utils.DelayHandler;
@@ -32,11 +34,8 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 /** Filters scroll-events, waiting for the last scroll-event within some wait-time. */
 public class ScrollPositionInterpreter implements ScrollEventHandler {
 
-  /** Delay before sending a scroll position notification for non-viewpager node. */
-  private static final long DELAY_SCROLL_FEEDBACK = 1000;
-
-  /** Delay before sending a scroll position notification for viewpager. */
-  private static final long DELAY_PAGE_FEEDBACK = 500;
+  /** Minimum spacing between live scroll-position announcements during a continuous fling. */
+  private static final long INSTANT_FLING_INTERVAL_MS = 220L;
 
   ////////////////////////////////////////////////////////////////////////////////////////////////
   // Member variables
@@ -52,6 +51,7 @@ public class ScrollPositionInterpreter implements ScrollEventHandler {
   private @Nullable AccessibilityEvent eventDeduplicated;
   private @Nullable EventId eventId;
   private Pipeline.InterpretationReceiver pipeline;
+  private long lastAnnouncedUptimeMs;
 
   /**
    * Verbosity of scroll announcement.
@@ -107,22 +107,26 @@ public class ScrollPositionInterpreter implements ScrollEventHandler {
       }
     }
 
-    // Rate-limit scroll-events.
+    // Rate-limit scroll-events while allowing immediate leading-edge feedback in lightweight mode.
     clearEventDeduplicated();
     eventDeduplicated = AccessibilityEvent.obtain(event);
     this.eventId = eventId;
     delayHandler.removeMessages();
-    delayHandler.delay(
-        (Role.getSourceRole(event) == Role.ROLE_PAGER)
-            ? DELAY_PAGE_FEEDBACK
-            : DELAY_SCROLL_FEEDBACK,
-        null);
+    boolean isPager = Role.getSourceRole(event) == Role.ROLE_PAGER;
+    long now = SystemClock.uptimeMillis();
+    if (PerformanceProfile.isUserLightweightMode()
+        && now - lastAnnouncedUptimeMs >= INSTANT_FLING_INTERVAL_MS) {
+      sendInterpretation();
+      return;
+    }
+    delayHandler.delay(PerformanceProfile.scrollPositionDelayMs(isPager), null);
   }
 
   private void sendInterpretation() {
     if (eventDeduplicated == null) {
       return;
     }
+    lastAnnouncedUptimeMs = SystemClock.uptimeMillis();
     pipeline.input(
         eventId, eventDeduplicated, new Interpretation.CompositorID(EVENT_SCROLL_POSITION));
     clearEventDeduplicated();

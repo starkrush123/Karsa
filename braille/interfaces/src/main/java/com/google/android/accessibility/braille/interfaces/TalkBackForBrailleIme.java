@@ -20,8 +20,10 @@ import android.graphics.Region;
 import android.view.WindowManager;
 import com.google.android.accessibility.braille.interfaces.ScreenReaderActionPerformer.ScreenReaderAction;
 import com.google.android.accessibility.utils.FocusFinder;
+import com.google.android.accessibility.utils.input.CursorGranularity;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.List;
+import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Exposes some TalkBack behavior to BrailleIme. */
 public interface TalkBackForBrailleIme {
@@ -103,6 +105,26 @@ public interface TalkBackForBrailleIme {
    * on a braille display.
    */
   boolean shouldEchoBrailleCharacters(boolean fromBrailleDisplay);
+
+  /** Returns whether keyboard echo speaks each completed word typed on braille input. */
+  default boolean shouldEchoBrailleWords(boolean fromBrailleDisplay) {
+    return false;
+  }
+
+  /**
+   * Returns the current text-navigation granularity, or null when a non-text control is selected.
+   */
+  default @Nullable CursorGranularity getCurrentTextGranularity() {
+    return shouldUseCharacterGranularity() ? CursorGranularity.CHARACTER : null;
+  }
+
+  /**
+   * Returns the active editable node's selection [start, end] from Karsa focus, or null if
+   * unavailable.
+   */
+  default int @Nullable [] getFocusedEditSelection() {
+    return null;
+  }
 
   /** Whether use character granularity to be the moving granularity. */
   boolean shouldUseCharacterGranularity();

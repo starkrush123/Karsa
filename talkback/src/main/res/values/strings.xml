@@ -5107,6 +5107,8 @@
   <string name="title_pref_speak_items_before_scroll">Speak items before they scroll into view</string>
   <!-- Switch on the Navigation screen: when on, while the focused item is the last one of a list on screen, Karsa scrolls the list forward so that the next item is on screen before the next swipe, keeping part of the focused item on screen. [CHAR_LIMIT=NONE] -->
   <string name="title_pref_scroll_ahead">Scroll ahead to the next item</string>
+  <string name="title_pref_lightweight_mode" tools:ignore="MissingTranslation">Lightweight mode</string>
+  <string name="summary_pref_lightweight_mode" tools:ignore="MissingTranslation">Skips background prefetch and predictive speech, trims content-change queues, and reads scrolled items immediately.</string>
   <!-- Switch on the Navigation screen: when on, a swipe that has to scroll a list focuses and speaks the next item as soon as it comes on screen, while the list still scrolls. [CHAR_LIMIT=NONE] -->
   <string name="title_pref_speak_while_scrolling">Speak the next item while scrolling</string>
   <!-- Switch on the Navigation screen: when on, swiping and touch exploration focus each text and state inside an item, such as a list row or a button, as a separate item instead of the whole item at once. Activating one of them activates the item. [CHAR_LIMIT=NONE] -->

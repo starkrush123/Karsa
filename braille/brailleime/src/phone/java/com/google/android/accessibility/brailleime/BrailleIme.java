@@ -234,6 +234,7 @@ public class BrailleIme extends InputMethodService {
   private final AtomicInteger instructionSpeechId = new AtomicInteger();
   private State tutorialState;
   private EditBuffer editBuffer;
+  private final BufferedBrailleSession bufferedSession = new BufferedBrailleSession();
   private Thread.UncaughtExceptionHandler originalDefaultUncaughtExceptionHandler;
   private OrientationMonitor.Callback orientationCallbackDelegate;
 
@@ -457,6 +458,11 @@ public class BrailleIme extends InputMethodService {
         } else {
           createViewContainerAndAddView();
         }
+      } else if (shown && restarting) {
+        if (bufferedSession.isActive() && bufferedSession.isDirty()) {
+          flushBufferedSession();
+        }
+        syncBufferedSessionIfEnabled();
       }
     } else {
       hideSelf();
@@ -503,6 +509,8 @@ public class BrailleIme extends InputMethodService {
 
   @Override
   public void onFinishInput() {
+    flushBufferedSession();
+    bufferedSession.clear();
     EditorInfo finishedInfo = getCurrentInputEditorInfo();
     super.onFinishInput();
     if (!returnToPreviousKeyboardOnFinishInput) {
@@ -555,6 +563,8 @@ public class BrailleIme extends InputMethodService {
     if (isConnectionValid() && editBuffer != null) {
       editBuffer.commit(getImeConnection());
     }
+    flushBufferedSession();
+    bufferedSession.clear();
     // The system knows which keyboard was used before; without one, the next keyboard is used, as
     // with the gesture that switches keyboards.
     if (!switchToPreviousInputMethod()) {
@@ -568,6 +578,8 @@ public class BrailleIme extends InputMethodService {
 
   @Override
   public void onFinishInputView(boolean finishingInput) {
+    flushBufferedSession();
+    bufferedSession.clear();
     super.onFinishInputView(finishingInput);
     // Of the teardown methods, this is the most reliable, so we use it to deactivate.
     BrailleImeLog.d(TAG, "onFinishInputView");
@@ -593,6 +605,10 @@ public class BrailleIme extends InputMethodService {
         oldSelStart, oldSelEnd, newSelStart, newSelEnd, candidatesStart, candidatesEnd);
     // Cursor movements that don't go through this keyboard's commands, such as screen reader
     // gestures, leave the word being typed as composing text where it is.
+    if (bufferedSession.isActive()) {
+      bufferedSession.onExternalSelectionUpdated(newSelStart, newSelEnd);
+      return;
+    }
     if (editBuffer != null && isConnectionValid()) {
       editBuffer.onSelectionUpdated(
           getImeConnection(), newSelStart, newSelEnd, candidatesStart, candidatesEnd);
@@ -640,6 +656,7 @@ public class BrailleIme extends InputMethodService {
       escapeReminder.startTimer();
     }
     activateBrailleIme();
+    syncBufferedSessionIfEnabled();
     createEditBuffer();
     OrientationMonitor.getInstance().enable();
     OrientationMonitor.getInstance().registerCallback(orientationMonitorCallback);
@@ -903,6 +920,8 @@ public class BrailleIme extends InputMethodService {
     if (editBuffer != null && isConnectionValid()) {
       editBuffer.commit(getImeConnection());
     }
+    flushBufferedSession();
+    bufferedSession.clear();
     deactivateBrailleIme();
     calibrationAnnouncementHandler.removeCallbacksAndMessages(null);
     OrientationMonitor.getInstance().unregisterCallback();
@@ -1079,6 +1098,8 @@ public class BrailleIme extends InputMethodService {
       // Commit holdings here, otherwise InputConnect will become invalid after switch keyboard.
       editBuffer.commit(getImeConnection());
     }
+    flushBufferedSession();
+    bufferedSession.clear();
     if (!KeyboardUtils.areMultipleImesEnabled(this)) {
       // Show a toast and bring up Ime settings to user.
       Toast.makeText(this, getString(R.string.bring_ime_settings_page), Toast.LENGTH_SHORT).show();
@@ -1513,12 +1534,14 @@ public class BrailleIme extends InputMethodService {
 
         @Override
         public void performEditorAction() {
+          flushBufferedSession();
           BrailleIme.this.performEditorAction(
-              getImeConnection().inputConnection, /* hideUnlessSent= */ false);
+              getCurrentInputConnection(), /* hideUnlessSent= */ false);
         }
 
         @Override
         public void submitText() {
+          flushBufferedSession();
           EditorInfo editorInfo = getCurrentInputEditorInfo();
           // With Keep the keyboard open after sending on, the keyboard stays open only when the send
           // button next to the field sends the text, as in chat apps, where the field stays for the
@@ -1531,7 +1554,11 @@ public class BrailleIme extends InputMethodService {
             hideAfterSubmit();
           }
           BrailleIme.this.performEditorAction(
-              getImeConnection().inputConnection, /* hideUnlessSent= */ keepOpen);
+              getCurrentInputConnection(), /* hideUnlessSent= */ keepOpen);
+          if (keepOpen) {
+            bufferedSession.clear();
+            mainHandler.post(BrailleIme.this::syncBufferedSessionIfEnabled);
+          }
         }
 
         @Override
@@ -1548,6 +1575,24 @@ public class BrailleIme extends InputMethodService {
         public EditBuffer getEditBuffer() {
           return editBuffer;
         }
+
+        @Override
+        public @Nullable BufferedBrailleSession getBufferedSession() {
+          return bufferedSession.isActive() ? bufferedSession : null;
+        }
+
+        @Override
+        public void flushBufferedSession() {
+          BrailleIme.this.flushBufferedSession();
+        }
+
+        @Override
+        public void resyncBufferedSessionLater() {
+          if (isBufferedTypingEnabled()) {
+            bufferedSession.clear();
+            mainHandler.post(BrailleIme.this::syncBufferedSessionIfEnabled);
+          }
+        }
       };
 
   /** Commits the text being typed, then inserts {@code emoji} at the cursor. */
@@ -1555,11 +1600,20 @@ public class BrailleIme extends InputMethodService {
     if (!isConnectionValid()) {
       return false;
     }
+    flushBufferedSession();
     ImeConnection imeConnection = getImeConnection();
     if (editBuffer != null) {
       editBuffer.commit(imeConnection);
     }
-    return imeConnection.inputConnection.commitText(emoji, 1);
+    InputConnection targetIc = getCurrentInputConnection();
+    if (targetIc == null) {
+      return false;
+    }
+    boolean inserted = targetIc.commitText(emoji, 1);
+    if (isBufferedTypingEnabled()) {
+      syncBufferedSessionIfEnabled();
+    }
+    return inserted;
   }
 
   /**
@@ -2290,6 +2344,33 @@ public class BrailleIme extends InputMethodService {
             && layoutOptional.get() == TouchDots.TABLETOP);
   }
 
+  private boolean isBufferedTypingEnabled() {
+    return BrailleUserPreferences.readBufferedTyping(this)
+        && !brailleDisplayConnectedAndNotSuspended
+        && tutorialState == NONE;
+  }
+
+  private void syncBufferedSessionIfEnabled() {
+    if (!isBufferedTypingEnabled() || !isConnectionValid()) {
+      bufferedSession.clear();
+      return;
+    }
+    int[] talkBackSel =
+        talkBackForBrailleIme == null ? null : talkBackForBrailleIme.getFocusedEditSelection();
+    bufferedSession.syncFromField(
+        getCurrentInputConnection(), getCurrentInputEditorInfo(), talkBackSel);
+  }
+
+  private void flushBufferedSession() {
+    if (!bufferedSession.isActive() || !isConnectionValid()) {
+      return;
+    }
+    if (editBuffer != null) {
+      editBuffer.commit(getImeConnection());
+    }
+    bufferedSession.flushTo(getCurrentInputConnection());
+  }
+
   private ImeConnection getImeConnection() {
     AnnounceType announceType = SILENCE;
     if (talkBackForBrailleIme != null
@@ -2297,8 +2378,11 @@ public class BrailleIme extends InputMethodService {
             brailleDisplayForBrailleIme.isBrailleDisplayConnectedAndNotSuspended())) {
       announceType = NORMAL;
     }
-    return new ImeConnection(
-        getCurrentInputConnection(), getCurrentInputEditorInfo(), announceType);
+    InputConnection inputConnection =
+        bufferedSession.isActive()
+            ? bufferedSession.getInputConnection()
+            : getCurrentInputConnection();
+    return new ImeConnection(inputConnection, getCurrentInputEditorInfo(), announceType);
   }
 
   private final OnSharedPreferenceChangeListener onSharedPreferenceChangeListener =
@@ -2346,6 +2430,26 @@ public class BrailleIme extends InputMethodService {
                       TalkBackSpeaker.AnnounceType.INTERRUPT);
             }
             refreshEditBufferAndBrailleDisplay();
+          } else if (key.equals(getString(R.string.pref_brailleime_buffered_typing))) {
+            boolean enabled = BrailleUserPreferences.readBufferedTyping(BrailleIme.this);
+            if (enabled) {
+              if (editBuffer != null && isConnectionValid()) {
+                editBuffer.commit(getImeConnection());
+              }
+              syncBufferedSessionIfEnabled();
+            } else {
+              flushBufferedSession();
+              bufferedSession.clear();
+            }
+            if (!brailleDisplayConnectedAndNotSuspended) {
+              BrailleCommonTalkBackSpeaker.getInstance()
+                  .speak(
+                      getString(
+                          enabled
+                              ? R.string.buffered_typing_enabled_announcement
+                              : R.string.buffered_typing_disabled_announcement),
+                      TalkBackSpeaker.AnnounceType.INTERRUPT);
+            }
           }
         }
 
@@ -2364,6 +2468,7 @@ public class BrailleIme extends InputMethodService {
         @Override
         public void onDialogHidden() {
           activateBrailleIme();
+          syncBufferedSessionIfEnabled();
           startAnalyticsPossibly();
           layoutOrientator.startIfNeeded();
           escapeReminder.startTimer();

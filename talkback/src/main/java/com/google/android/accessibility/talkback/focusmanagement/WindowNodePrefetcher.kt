@@ -23,8 +23,10 @@ import android.util.Log
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.annotation.RequiresApi
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import com.google.android.accessibility.talkback.PerformanceProfile
 import com.google.android.accessibility.utils.WebInterfaceUtils
 import com.google.android.libraries.accessibility.utils.log.LogUtils
+import java.util.LinkedHashMap
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
 import java.util.concurrent.RejectedExecutionException
@@ -51,17 +53,11 @@ import kotlin.concurrent.withLock
 object WindowNodePrefetcher {
   private const val TAG = "BacktalkPrefetch"
 
-  private const val THREADS = 8
-
-  /** How long the main thread waits for the nodes before it reads the rest itself. */
-  private const val MAX_WAIT_MS = 300L
-  private const val POWER_SAVE_WAIT_MS = 150L
+  private const val MAX_THREADS = 6
   private const val SLOW_BACKOFF_MS = 6_000L
-  private const val MAX_SLOW_BACKOFF_MS = 12_000L
+  private const val MAX_SLOW_BACKOFF_MS = 18_000L
   private const val SLOW_NODE_THRESHOLD = 100
-
-  /** Stops a window with a very large or looped tree. */
-  private const val MAX_NODES = 5000
+  private const val MAX_SLOW_WINDOWS = 16
 
   /**
    * How long after reading a window its order is built again without reading it first. Its nodes
@@ -70,28 +66,34 @@ object WindowNodePrefetcher {
    */
   private const val WINDOW_AGAIN_MS = 2_000L
 
+  private data class SlowWindowState(val backoffUntilMs: Long, val streak: Int)
+
   // The window read last for its order, and when, on the main thread.
   private var lastWindowId = -1
   private var lastWindowReadMs = 0L
-  private var slowWindowId = -1
-  private var slowBackoffUntilMs = 0L
-  private var slowStreak = 0
-  @Volatile private var powerSaveMode = false
+  private val slowWindows =
+    object : LinkedHashMap<Int, SlowWindowState>(MAX_SLOW_WINDOWS, 0.75f, true) {
+      override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Int, SlowWindowState>?): Boolean =
+        size > MAX_SLOW_WINDOWS
+    }
 
   @JvmStatic
   fun setPowerSaveMode(enabled: Boolean) {
-    powerSaveMode = enabled
+    PerformanceProfile.setPowerSaveMode(enabled)
   }
 
-  private const val FLAGS =
+  private const val BASE_FLAGS =
     AccessibilityNodeInfo.FLAG_PREFETCH_SIBLINGS or
-      AccessibilityNodeInfo.FLAG_PREFETCH_DESCENDANTS_HYBRID or
-      AccessibilityNodeInfo.FLAG_PREFETCH_UNINTERRUPTIBLE
+      AccessibilityNodeInfo.FLAG_PREFETCH_DESCENDANTS_HYBRID
+
+  private const val UNINTERRUPTIBLE_FLAGS =
+    BASE_FLAGS or AccessibilityNodeInfo.FLAG_PREFETCH_UNINTERRUPTIBLE
 
   /** Android keeps a request client for every thread that asks for nodes, so the threads stay. */
   private val executor by lazy {
     val number = AtomicInteger()
-    Executors.newFixedThreadPool(THREADS) { runnable ->
+    val poolSize = Runtime.getRuntime().availableProcessors().coerceIn(2, MAX_THREADS)
+    Executors.newFixedThreadPool(poolSize) { runnable ->
       Thread(runnable, "$TAG-${number.incrementAndGet()}").apply { isDaemon = true }
     }
   }
@@ -100,20 +102,18 @@ object WindowNodePrefetcher {
   private val running = AtomicInteger()
 
   /**
-   * Reads the nodes below [root] into Android's node cache, waiting at most [MAX_WAIT_MS]. Does
-   * nothing for a window of [ownPackage]: its requests are answered on the main thread, which is
-   * waiting here. Does nothing either while every thread is still waiting for an earlier window,
-   * since none of them could start on this one.
-   */
-  /**
    * Reads the nodes of the window of [root] before its traversal order is built, as [prefetch]
    * does, unless that window was read within [WINDOW_AGAIN_MS]. Called on the main thread.
    */
   @JvmStatic
   fun prefetchWindow(root: AccessibilityNodeInfoCompat, ownPackage: String) {
+    if (PerformanceProfile.prefetchDisabled()) {
+      return
+    }
     val now = SystemClock.uptimeMillis()
     val windowId = root.windowId
-    if (windowId == slowWindowId && now < slowBackoffUntilMs) {
+    val slowState = slowWindows[windowId]
+    if (slowState != null && now < slowState.backoffUntilMs) {
       return
     }
     if (windowId == lastWindowId && now - lastWindowReadMs < WINDOW_AGAIN_MS) {
@@ -126,28 +126,36 @@ object WindowNodePrefetcher {
 
   @JvmStatic
   fun prefetch(root: AccessibilityNodeInfoCompat, ownPackage: String) {
+    if (PerformanceProfile.prefetchDisabled()) {
+      return
+    }
+    val maxConcurrency = PerformanceProfile.prefetchConcurrency()
     if (
       Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
         TextUtils.equals(root.packageName, ownPackage) ||
-        running.get() >= THREADS
+        running.get() >= maxConcurrency
     ) {
       return
     }
+    val waitMs = PerformanceProfile.prefetchWaitMs()
+    if (waitMs <= 0L) {
+      return
+    }
+    val maxNodes = PerformanceProfile.prefetchMaxNodes()
+    val flags = if (PerformanceProfile.useUninterruptiblePrefetch()) UNINTERRUPTIBLE_FLAGS else BASE_FLAGS
     val start = SystemClock.uptimeMillis()
-    val waitMs = if (powerSaveMode) POWER_SAVE_WAIT_MS else MAX_WAIT_MS
-    val walk = Walk(start + waitMs)
+    val walk = Walk(start + waitMs, maxNodes, flags, maxConcurrency)
     walk.submit(root.unwrap())
     walk.await()
     val windowId = root.windowId
     if (walk.timedOut && walk.nodes.get() < SLOW_NODE_THRESHOLD) {
-      slowStreak = if (slowWindowId == windowId) (slowStreak + 1).coerceAtMost(2) else 1
-      slowWindowId = windowId
-      slowBackoffUntilMs =
-        SystemClock.uptimeMillis() + (SLOW_BACKOFF_MS * slowStreak).coerceAtMost(MAX_SLOW_BACKOFF_MS)
-    } else if (windowId == slowWindowId) {
-      slowWindowId = -1
-      slowStreak = 0
-      slowBackoffUntilMs = 0L
+      val prevStreak = slowWindows[windowId]?.streak ?: 0
+      val streak = (prevStreak + 1).coerceAtMost(3)
+      val backoffUntil =
+        SystemClock.uptimeMillis() + (SLOW_BACKOFF_MS * streak).coerceAtMost(MAX_SLOW_BACKOFF_MS)
+      slowWindows[windowId] = SlowWindowState(backoffUntil, streak)
+    } else {
+      slowWindows.remove(windowId)
     }
     if (LogUtils.shouldLog(Log.DEBUG)) {
       Log.d(TAG, "Read ${walk.nodes.get()} nodes in ${SystemClock.uptimeMillis() - start} ms")
@@ -155,7 +163,12 @@ object WindowNodePrefetcher {
   }
 
   @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-  private class Walk(private val deadline: Long) {
+  private class Walk(
+    private val deadline: Long,
+    private val maxNodes: Int,
+    private val flags: Int,
+    private val maxConcurrency: Int,
+  ) {
     private val lock = ReentrantLock()
     private val finished = lock.newCondition()
     private var pending = 0
@@ -167,6 +180,9 @@ object WindowNodePrefetcher {
     val nodes = AtomicInteger()
 
     fun submit(node: AccessibilityNodeInfo) {
+      if (stopped || running.get() >= maxConcurrency) {
+        return
+      }
       lock.withLock { pending++ }
       try {
         executor.execute {
@@ -199,8 +215,8 @@ object WindowNodePrefetcher {
         if (stopped || SystemClock.uptimeMillis() >= deadline) {
           return
         }
-        val child = node.getChild(i, FLAGS) ?: continue
-        if (nodes.incrementAndGet() >= MAX_NODES) {
+        val child = node.getChild(i, flags) ?: continue
+        if (nodes.incrementAndGet() >= maxNodes) {
           stopped = true
           return
         }

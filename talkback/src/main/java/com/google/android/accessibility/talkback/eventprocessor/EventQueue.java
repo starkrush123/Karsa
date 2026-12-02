@@ -20,6 +20,7 @@ import android.text.TextUtils;
 import android.util.SparseIntArray;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.core.view.accessibility.AccessibilityEventCompat;
+import com.google.android.accessibility.talkback.PerformanceProfile;
 import com.google.android.accessibility.utils.AccessibilityEventUtils;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -62,6 +63,15 @@ class EventQueue {
           | AccessibilityEventCompat.TYPE_VIEW_ACCESSIBILITY_FOCUSED
           | AccessibilityEventCompat.TYPE_VIEW_SCROLLED;
 
+  private static final int MASK_INTERACTIVE_PRIORITY_EVENTS =
+      AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED
+          | AccessibilityEvent.TYPE_VIEW_HOVER_ENTER
+          | AccessibilityEvent.TYPE_VIEW_CLICKED
+          | AccessibilityEvent.TYPE_VIEW_SELECTED
+          | AccessibilityEvent.TYPE_VIEW_SCROLLED
+          | AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
+          | AccessibilityEvent.TYPE_ANNOUNCEMENT;
+
   /** The list responsible for maintaining events in the event queue. */
   private final ArrayList<AccessibilityEvent> eventQueue = new ArrayList<>();
 
@@ -102,18 +112,33 @@ class EventQueue {
         || (incoming.getContentChangeTypes() & NON_COALESCIBLE_CONTENT_CHANGE_MASK) != 0) {
       return;
     }
+    boolean aggressiveCoalesce =
+        PerformanceProfile.isConstrained()
+            && (incoming.getContentChangeTypes()
+                    & (AccessibilityEvent.CONTENT_CHANGE_TYPE_SUBTREE
+                        | AccessibilityEvent.CONTENT_CHANGE_TYPE_TEXT
+                        | AccessibilityEvent.CONTENT_CHANGE_TYPE_CONTENT_DESCRIPTION))
+                != 0;
     int floor = Math.max(0, eventQueue.size() - MAX_COALESCE_LOOKBACK);
     for (int i = eventQueue.size() - 1; i >= floor; i--) {
       AccessibilityEvent existing = eventQueue.get(i);
       if (existing.getEventType() != AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED) {
         continue;
       }
-      if (existing.getWindowId() == incoming.getWindowId()
-          && existing.getContentChangeTypes() == incoming.getContentChangeTypes()
-          && TextUtils.equals(existing.getPackageName(), incoming.getPackageName())
-          && TextUtils.equals(existing.getClassName(), incoming.getClassName())
-          && TextUtils.equals(existing.getContentDescription(), incoming.getContentDescription())
-          && Objects.equals(existing.getText(), incoming.getText())) {
+      if ((existing.getContentChangeTypes() & NON_COALESCIBLE_CONTENT_CHANGE_MASK) != 0) {
+        continue;
+      }
+      boolean sameSourceBucket =
+          existing.getWindowId() == incoming.getWindowId()
+              && existing.getContentChangeTypes() == incoming.getContentChangeTypes()
+              && TextUtils.equals(existing.getPackageName(), incoming.getPackageName())
+              && TextUtils.equals(existing.getClassName(), incoming.getClassName());
+      if (!sameSourceBucket) {
+        continue;
+      }
+      if (aggressiveCoalesce
+          || (TextUtils.equals(existing.getContentDescription(), incoming.getContentDescription())
+              && Objects.equals(existing.getText(), incoming.getText()))) {
         eventQueue.remove(i);
         windowContentChangedCount--;
         return;
@@ -127,11 +152,35 @@ class EventQueue {
    * @return The event at the front of the queue.
    */
   public AccessibilityEvent dequeue() {
+    return dequeueAt(0);
+  }
+
+  /**
+   * Dequeues the earliest interactive event ahead of queued content changes when under load so
+   * focus, scroll, and touch feedback never stall behind animation bursts.
+   */
+  public AccessibilityEvent dequeuePrioritized() {
     if (eventQueue.isEmpty()) {
       return null;
     }
+    if (eventQueue.get(0).getEventType() == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED
+        && windowContentChangedCount < eventQueue.size()) {
+      for (int i = 1; i < eventQueue.size(); i++) {
+        if (AccessibilityEventUtils.eventMatchesAnyType(
+            eventQueue.get(i), MASK_INTERACTIVE_PRIORITY_EVENTS)) {
+          return dequeueAt(i);
+        }
+      }
+    }
+    return dequeueAt(0);
+  }
 
-    final AccessibilityEvent event = eventQueue.remove(0);
+  private AccessibilityEvent dequeueAt(int index) {
+    if (eventQueue.isEmpty() || index < 0 || index >= eventQueue.size()) {
+      return null;
+    }
+
+    final AccessibilityEvent event = eventQueue.remove(index);
 
     if (event != null
         && AccessibilityEventUtils.eventMatchesAnyType(event, MASK_LIMITED_EVENT_TYPES)) {
@@ -245,7 +294,8 @@ class EventQueue {
     }
 
     // Drop the oldest non-state-description content changes first when an animated app floods.
-    while (windowContentChangedCount > MAX_WINDOW_CONTENT_CHANGED_EVENTS) {
+    int maxContentChanges = PerformanceProfile.maxWindowContentChangedEvents();
+    while (windowContentChangedCount > maxContentChanges) {
       int removeIndex = -1;
       int fallbackIndex = -1;
       for (int i = 0; i < eventQueue.size(); i++) {

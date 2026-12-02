@@ -92,6 +92,11 @@
         android:key="@string/pref_brailleime_capitalize_sentences"
         android:title="@string/title_pref_capitalize_sentences" />
 
+    <SwitchPreferenceCompat
+        android:key="@string/pref_brailleime_buffered_typing"
+        android:summary="@string/summary_pref_buffered_typing"
+        android:title="@string/title_pref_buffered_typing" />
+
   </PreferenceCategory>
 
 </PreferenceScreen>

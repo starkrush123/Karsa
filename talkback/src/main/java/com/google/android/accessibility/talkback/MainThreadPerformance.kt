@@ -65,12 +65,13 @@ internal class MainThreadPerformance(context: Context) {
   }
 
   fun recordWorkDuration(startNanoTime: Long) {
+    val nowNanos = System.nanoTime()
+    val elapsedNanos = nowNanos - startNanoTime
+    PerformanceProfile.recordMainThreadWorkMs(elapsedNanos / 1_000_000L)
     if (!activeForLatency || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
       return
     }
     val bridge = (hintBridge as? HintSessionBridge) ?: return
-    val nowNanos = System.nanoTime()
-    val elapsedNanos = nowNanos - startNanoTime
     if (elapsedNanos < MIN_WORK_REPORT_NANOS || nowNanos - lastHintReportNanos < HINT_COOLDOWN_NANOS) {
       return
     }

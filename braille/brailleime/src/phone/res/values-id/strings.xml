@@ -257,4 +257,11 @@
     <string name="charging_port_left_description">Kunci di sebelah kiri. Tetapkan port pengisian daya di sisi kiri Anda agar tata letak tidak berbalik.</string>
     <string name="charging_port_right_label">Kunci di sebelah kanan</string>
     <string name="charging_port_right_description">Kunci di sebelah kanan. Tetapkan port pengisian daya di sisi kanan Anda agar tata letak tidak berbalik.</string>
+    <string name="title_pref_buffered_typing">Tampung teks sebelum dimasukkan</string>
+    <string name="summary_pref_buffered_typing">Menampung ketikan braille di memori dan memasukkannya tepat di posisi kursor saat keyboard ditutup atau mengirim teks.</string>
+    <string name="context_menu_buffered_typing_selection">Penampungan teks</string>
+    <string name="context_menu_buffered_typing_on">Matikan penampungan teks</string>
+    <string name="context_menu_buffered_typing_off">Aktifkan penampungan teks</string>
+    <string name="buffered_typing_enabled_announcement">Penampungan teks aktif</string>
+    <string name="buffered_typing_disabled_announcement">Penampungan teks nonaktif</string>
 </resources>

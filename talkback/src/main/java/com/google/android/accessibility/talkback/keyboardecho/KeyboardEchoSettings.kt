@@ -120,6 +120,12 @@ object KeyboardEchoSettings {
     echo == TextEventFilter.PREF_ECHO_CHARACTERS ||
       echo == TextEventFilter.PREF_ECHO_CHARACTERS_AND_WORDS
 
+  /** Returns whether [echo], a [TextEventFilter.KeyboardEchoType], speaks each completed word. */
+  @JvmStatic
+  fun echoesWords(@TextEventFilter.KeyboardEchoType echo: Int): Boolean =
+    echo == TextEventFilter.PREF_ECHO_WORDS ||
+      echo == TextEventFilter.PREF_ECHO_CHARACTERS_AND_WORDS
+
   /**
    * Gives each echo setting that has no value the echo the user had before: the on-screen and
    * physical keyboard echo were verbosity preset settings, the braille keyboard had its own, which

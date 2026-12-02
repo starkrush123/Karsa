@@ -83,6 +83,7 @@ enum class KarsaQuickSettingId(
   SPEAK_NOTIFICATIONS(R.string.notification_category_title, Kind.TOGGLE, false),
   AUTO_TRANSLATION(R.string.title_pref_translation_auto, Kind.TOGGLE, false),
   WRAP_AROUND(R.string.title_pref_wrap_around, Kind.TOGGLE, false),
+  LIGHTWEIGHT_MODE(R.string.title_pref_lightweight_mode, Kind.TOGGLE, false),
   SPEAK_USER_FOCUS(R.string.title_pref_speak_user_focus, Kind.CHOICE, false),
   GESTURE_PROFILE(R.string.title_gesture_profile, Kind.CHOICE, false),
   SETTINGS_PROFILE(R.string.title_pref_settings_profiles, Kind.CHOICE, false);
@@ -374,6 +375,13 @@ object KarsaQuickSettingsItems {
           R.string.pref_wrap_around_key,
           R.bool.pref_wrap_around_default,
         )
+      KarsaQuickSettingId.LIGHTWEIGHT_MODE ->
+        SharedPreferencesUtils.getBooleanPref(
+          prefs,
+          res,
+          R.string.pref_lightweight_mode_key,
+          R.bool.pref_lightweight_mode_default,
+        )
       else -> false
     }
   }
@@ -423,6 +431,8 @@ object KarsaQuickSettingsItems {
         true
       }
       KarsaQuickSettingId.WRAP_AROUND -> putBoolean(prefs, context, R.string.pref_wrap_around_key, next)
+      KarsaQuickSettingId.LIGHTWEIGHT_MODE ->
+        putBoolean(prefs, context, R.string.pref_lightweight_mode_key, next)
       else -> false
     }
   }

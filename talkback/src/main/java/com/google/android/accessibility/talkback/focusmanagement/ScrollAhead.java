@@ -24,6 +24,7 @@ import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
+import com.google.android.accessibility.talkback.PerformanceProfile;
 import com.google.android.accessibility.talkback.focusmanagement.FocusProcessorForLogicalNavigation.ScrollAheadPlan;
 import com.google.android.accessibility.utils.AccessibilityEventUtils;
 import com.google.android.libraries.accessibility.utils.log.LogUtils;
@@ -108,8 +109,8 @@ public final class ScrollAhead {
 
   /** Sets whether lists are scrolled ahead of the focused item. */
   public static void setEnabled(boolean on) {
-    enabled = on;
-    if (!on) {
+    enabled = on && PerformanceProfile.allowScrollAhead();
+    if (!enabled) {
       cancelAll("turned off");
     }
   }
@@ -130,7 +131,7 @@ public final class ScrollAhead {
         // without asking the app for a node that onFocused/planScrollAhead would discard.
         boolean htmlNavigation = event.getAction() == AccessibilityNodeInfoCompat.ACTION_NEXT_HTML_ELEMENT
             || event.getAction() == AccessibilityNodeInfoCompat.ACTION_PREVIOUS_HTML_ELEMENT;
-        if (!enabled || htmlNavigation) {
+        if (!enabled || !PerformanceProfile.allowScrollAhead() || htmlNavigation) {
           scrollAhead.onFocused(null);
           break;
         }

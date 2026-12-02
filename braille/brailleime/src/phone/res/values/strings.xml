@@ -568,4 +568,18 @@
   <string name="charging_port_right_label" tools:ignore="MissingTranslation">Locked on right</string>
   <!-- Dialog option description for locking the charging port on the right. [CHAR_LIMIT=160] -->
   <string name="charging_port_right_description" tools:ignore="MissingTranslation">Locked on right. Keep the charging port on your right and stop the layout from flipping.</string>
+  <!-- Title for the buffered braille typing preference. [CHAR_LIMIT=60] -->
+  <string name="title_pref_buffered_typing" tools:ignore="MissingTranslation">Buffer text before inserting</string>
+  <!-- Summary for the buffered braille typing preference. [CHAR_LIMIT=180] -->
+  <string name="summary_pref_buffered_typing" tools:ignore="MissingTranslation">Holds braille typing in memory and inserts it at the cursor when the keyboard closes or submits text.</string>
+  <!-- Placeholder key label for buffered typing in the braille keyboard options menu. [CHAR_LIMIT=60] -->
+  <string name="context_menu_buffered_typing_selection" tools:ignore="MissingTranslation">Buffered typing</string>
+  <!-- Context menu option to disable buffered braille typing. [CHAR_LIMIT=60] -->
+  <string name="context_menu_buffered_typing_on" tools:ignore="MissingTranslation">Turn off buffered typing</string>
+  <!-- Context menu option to enable buffered braille typing. [CHAR_LIMIT=60] -->
+  <string name="context_menu_buffered_typing_off" tools:ignore="MissingTranslation">Turn on buffered typing</string>
+  <!-- Spoken confirmation when buffered braille typing is turned on. [CHAR_LIMIT=60] -->
+  <string name="buffered_typing_enabled_announcement" tools:ignore="MissingTranslation">Buffered typing on</string>
+  <!-- Spoken confirmation when buffered braille typing is turned off. [CHAR_LIMIT=60] -->
+  <string name="buffered_typing_disabled_announcement" tools:ignore="MissingTranslation">Buffered typing off</string>
 </resources>

@@ -27,6 +27,7 @@ import android.text.TextUtils;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityWindowInfo;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
+import com.google.android.accessibility.talkback.PerformanceProfile;
 import com.google.android.accessibility.talkback.calls.CallNotifications;
 import com.google.android.accessibility.talkback.calls.CallerAnnouncer;
 import com.google.android.accessibility.talkback.compositor.rule.EventTypeViewAccessibilityFocusedFeedbackRule;
@@ -203,6 +204,9 @@ public class EventFilter {
    */
   public void prepareSwipeTargetsNow() {
     cancelTargetPreparation();
+    if (!PerformanceProfile.allowSpeculativeTargetPrep()) {
+      return;
+    }
     if (targetPredictor != null && lastFocusedNode != null) {
       handler.post(preparePrimaryTarget);
     }
@@ -699,8 +703,11 @@ public class EventFilter {
 
   /** Whether focus set with {@code info} may be spoken early, before looking at its node. */
   private boolean shouldSpeakFocusEarly(FocusActionInfo info) {
-    return info.sourceAction == FocusActionInfo.LOGICAL_NAVIGATION
-        && info.navigationAction != null
+    boolean allowedAction =
+        (info.sourceAction == FocusActionInfo.LOGICAL_NAVIGATION && info.navigationAction != null)
+            || (info.sourceAction == FocusActionInfo.MANUAL_SCROLL
+                && PerformanceProfile.isConstrained());
+    return allowedAction
         && !info.forceMuteFeedback
         && !globalVariables.hasSkipFocusProcessing();
   }
@@ -752,7 +759,9 @@ public class EventFilter {
       return false;
     }
     // Wait for the app's post-scroll event when a partly visible item has off-screen children.
-    return speakItemsBeforeScroll || !hasChildOffScreen(node);
+    return speakItemsBeforeScroll
+        || PerformanceProfile.isUserLightweightMode()
+        || !hasChildOffScreen(node);
   }
 
   private boolean isImeWindow(AccessibilityNodeInfoCompat node) {
@@ -799,7 +808,7 @@ public class EventFilter {
   private void onFocusMoved(AccessibilityNodeInfoCompat node) {
     lastFocusedNode = node;
     cancelTargetPreparation();
-    if (targetPredictor != null) {
+    if (targetPredictor != null && PerformanceProfile.allowSpeculativeTargetPrep()) {
       handler.postDelayed(preparePrimaryTarget, PREPARE_DELAY_MS);
     }
   }
@@ -809,6 +818,9 @@ public class EventFilter {
    * lookahead, then posts step-2 and opposite-direction preparation in a separate message.
    */
   private void preparePrimaryTarget() {
+    if (!PerformanceProfile.allowSpeculativeTargetPrep()) {
+      return;
+    }
     @Nullable AccessibilityNodeInfoCompat pivot = lastFocusedNode;
     if (pivot == null || targetPredictor == null) {
       return;
@@ -822,6 +834,9 @@ public class EventFilter {
     @Nullable AccessibilityNodeInfoCompat next1 = predictTargetSafe(pivot, primaryDirection);
     if (next1 != null && !PreparedFocusSpeech.has(next1)) {
       prepareSingleTarget(pivot, next1);
+    }
+    if (!PerformanceProfile.allowSecondaryTargetPrep()) {
+      return;
     }
     pendingSecondaryPivot = pivot;
     pendingSecondaryNext1 = next1;

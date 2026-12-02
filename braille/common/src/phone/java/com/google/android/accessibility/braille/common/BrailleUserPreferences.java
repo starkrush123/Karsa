@@ -438,6 +438,23 @@ public class BrailleUserPreferences {
   }
 
   /**
+   * Reads whether braille keyboard typing is buffered locally and inserted into the field when the
+   * keyboard closes or submits text. Defaults to off.
+   */
+  public static boolean readBufferedTyping(Context context) {
+    return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .getBoolean(context.getString(R.string.pref_brailleime_buffered_typing), false);
+  }
+
+  /** Writes whether braille keyboard typing is buffered locally before inserting. */
+  public static void writeBufferedTyping(Context context, boolean enabled) {
+    getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .edit()
+        .putBoolean(context.getString(R.string.pref_brailleime_buffered_typing), enabled)
+        .apply();
+  }
+
+  /**
    * Reads whether holding the fingers of one hand and then adding the other hand's calibrates the
    * braille keyboard dots.
    */

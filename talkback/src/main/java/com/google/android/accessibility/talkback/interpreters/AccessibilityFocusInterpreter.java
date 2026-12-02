@@ -33,6 +33,7 @@ import android.view.accessibility.AccessibilityWindowInfo;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import com.google.android.accessibility.talkback.ActorState;
 import com.google.android.accessibility.talkback.Interpretation;
+import com.google.android.accessibility.talkback.PerformanceProfile;
 import com.google.android.accessibility.talkback.Interpretation.ManualScroll;
 import com.google.android.accessibility.talkback.Pipeline;
 import com.google.android.accessibility.talkback.actor.ImageCaptioner;
@@ -99,9 +100,8 @@ public class AccessibilityFocusInterpreter
         TargetViewChangeListener {
   public static final String TAG = "A11yFocusInterp";
 
-  // Scroll events arrive many times per second, and finding a new focus target queries the app's
-  // node tree over IPC on the main thread. Waiting for scrolling to settle keeps touch responsive.
-  private static final long MANUAL_SCROLL_SETTLE_MS = 150;
+  // Wait briefly after a touch ends so inertia has one frame before focusing the new item.
+  private static final long TOUCH_END_SCROLL_SETTLE_MS = 16;
   private static final long RECENT_NATIVE_SCROLL_MS = 2_500;
 
   ////////////////////////////////////////////////////////////////////////////////////////////////
@@ -153,7 +153,7 @@ public class AccessibilityFocusInterpreter
               && interpretation == webScroll
               && webScrollSource.userScrollIsSideways()
               && touchMonitor.isUserTouchingScreen()) {
-            handler.postDelayed(this, MANUAL_SCROLL_SETTLE_MS);
+            handler.postDelayed(this, PerformanceProfile.manualScrollSettleMs());
             return;
           }
           boolean stripScrolled = pageScrolledFocusStrip;
@@ -302,7 +302,16 @@ public class AccessibilityFocusInterpreter
   private void schedulePendingManualScroll() {
     cancelWebFocusRecovery();
     handler.removeCallbacks(handlePendingManualScroll);
-    handler.postDelayed(handlePendingManualScroll, MANUAL_SCROLL_SETTLE_MS);
+    handler.postDelayed(handlePendingManualScroll, PerformanceProfile.manualScrollSettleMs());
+  }
+
+  /** Settles a pending manual scroll right after fingers lift so newly scrolled items read fast. */
+  public void onTouchInteractionEnd() {
+    if (pendingManualScroll == null) {
+      return;
+    }
+    handler.removeCallbacks(handlePendingManualScroll);
+    handler.postDelayed(handlePendingManualScroll, TOUCH_END_SCROLL_SETTLE_MS);
   }
 
   /**

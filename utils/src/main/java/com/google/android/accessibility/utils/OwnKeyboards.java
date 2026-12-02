@@ -16,13 +16,30 @@
 
 package com.google.android.accessibility.utils;
 
+import android.os.SystemClock;
+
 /**
  * Karsa's own keyboards, the braille keyboard and handwriting, which take the screen for
  * themselves when they open. While {@link #held} is set, as while the Karsa Pro agent acts, they
  * stay closed when a field gets focus; the keyboard in use doesn't change.
  */
 public final class OwnKeyboards {
+  private static final long DEFAULT_BRAILLE_FLUSH_SUPPRESS_MS = 450L;
+
   private OwnKeyboards() {}
 
   public static volatile boolean held;
+  private static volatile long suppressBrailleFlushUntilUptimeMs;
+
+  /** Suppresses redundant text-change echo briefly while buffered braille text flushes to a field. */
+  public static void markBrailleBufferedFlush() {
+    suppressBrailleFlushUntilUptimeMs =
+        SystemClock.uptimeMillis() + DEFAULT_BRAILLE_FLUSH_SUPPRESS_MS;
+  }
+
+  /** Whether a text event at {@code eventTimeMs} comes from a buffered braille flush. */
+  public static boolean isBrailleBufferedFlush(long eventTimeMs) {
+    long until = suppressBrailleFlushUntilUptimeMs;
+    return until > 0L && eventTimeMs <= until && SystemClock.uptimeMillis() <= until + 200L;
+  }
 }

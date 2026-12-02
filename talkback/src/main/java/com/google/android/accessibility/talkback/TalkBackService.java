@@ -354,6 +354,7 @@ import com.google.android.accessibility.utils.FocusFinder;
 import com.google.android.accessibility.utils.FormFactorUtils;
 import com.google.android.accessibility.utils.KeepScreenOn;
 import com.google.android.accessibility.utils.KeyboardUtils;
+import com.google.android.accessibility.utils.OwnKeyboards;
 import com.google.android.accessibility.utils.Logger;
 import com.google.android.accessibility.utils.PackageManagerUtils;
 import com.google.android.accessibility.utils.Performance;
@@ -1621,6 +1622,7 @@ public class TalkBackService extends AccessibilityServiceCompat
               ? windowStateChangeType
               : AccessibilityEventUtils.getWindowType(event);
       if (isAppWindowType(windowType, lastWindowPackage) && showsWindow(event)) {
+        PerformanceProfile.onWindowChanged();
         SpeechDictionary.onWindowShown(lastWindowPackage);
         AppGestures.onWindowShown(lastWindowPackage);
         // An event from Karsa whose window can't be told may be one of its overlays; the window
@@ -1716,6 +1718,9 @@ public class TalkBackService extends AccessibilityServiceCompat
     } else if (eventType == AccessibilityEvent.TYPE_TOUCH_INTERACTION_END) {
       isTouchInteracting = false;
       NotificationReader.onTouchEnded();
+      if (accessibilityFocusInterpreter != null) {
+        accessibilityFocusInterpreter.onTouchInteractionEnd();
+      }
       if (pendingPowerSubscriptionUpdate) {
         updatePowerState();
       }
@@ -3229,6 +3234,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     LanguageTextRecognizer.setMissingModelListener(this::speakMissingTextModel);
     FocusActionRecord.startNodeQueries();
     ScrollEventInterpreter.resetNavigation();
+    PerformanceProfile.initialize(this);
     mainThreadPerformance = new MainThreadPerformance(this);
     // TODO: we still need it keep true for TV until TouchExplore and Accessibility focus is
     // not unpaired
@@ -4015,6 +4021,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     textEventFilter.setTextChangeSuppressor(
         eventTime ->
             KarsaDictation.typedSpokenText(eventTime)
+                || OwnKeyboards.isBrailleBufferedFlush(eventTime)
                 || editTextActionHistory.hasSpokenEditAtTime(eventTime));
     // The Karsa keyboard, which says the characters of a password field with Speak password
     // characters on.
@@ -5230,6 +5237,8 @@ public class TalkBackService extends AccessibilityServiceCompat
         getBooleanPref(
             R.string.pref_speak_items_before_scroll_key,
             R.bool.pref_speak_items_before_scroll_default));
+    PerformanceProfile.setUserLightweightMode(
+        getBooleanPref(R.string.pref_lightweight_mode_key, R.bool.pref_lightweight_mode_default));
     ScrollAhead.setEnabled(
         getBooleanPref(R.string.pref_scroll_ahead_key, R.bool.pref_scroll_ahead_default));
     FocusProcessorForLogicalNavigation.setSpeakWhileScrolling(

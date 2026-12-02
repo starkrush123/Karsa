@@ -16,10 +16,12 @@
 package com.google.android.accessibility.talkback.compositor.rule;
 
 import static com.google.android.accessibility.talkback.compositor.Compositor.EVENT_SCROLL_POSITION;
+import static com.google.android.accessibility.utils.output.SpeechController.QUEUE_MODE_INTERRUPT;
 import static com.google.android.accessibility.utils.output.SpeechController.QUEUE_MODE_QUEUE;
 
 import android.content.Context;
 import android.view.accessibility.AccessibilityEvent;
+import com.google.android.accessibility.talkback.PerformanceProfile;
 import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.compositor.AccessibilityEventFeedbackUtils;
 import com.google.android.accessibility.talkback.compositor.Compositor.HandleEventOptions;
@@ -60,9 +62,13 @@ public class ScrollPositionFeedbackRule {
           CharSequence ttsOutput =
               getScrollPositionText(eventOptions.eventObject, context, globalVariables);
           LogUtils.v(TAG, " ttsOutputRule= scrollPositionText ");
+          int queueMode =
+              PerformanceProfile.interruptSpeechOnScrollPosition()
+                  ? QUEUE_MODE_INTERRUPT
+                  : QUEUE_MODE_QUEUE;
           return EventFeedback.builder()
               .setTtsOutput(Optional.of(ttsOutput))
-              .setQueueMode(QUEUE_MODE_QUEUE)
+              .setQueueMode(queueMode)
               .setForceFeedbackEvenIfAudioPlaybackActive(false)
               .setForceFeedbackEvenIfMicrophoneActive(true)
               .setForceFeedbackEvenIfSsbActive(false)

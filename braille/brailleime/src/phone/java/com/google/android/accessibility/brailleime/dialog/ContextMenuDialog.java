@@ -72,6 +72,7 @@ public class ContextMenuDialog extends ViewAttachedDialog {
       ImmutableList.of(
           R.string.context_menu_input_language_selection,
           R.string.context_menu_switch_contracted_status_selection,
+          R.string.context_menu_buffered_typing_selection,
           R.string.context_menu_layout_calibration,
           R.string.context_menu_review_gestures_selection,
           R.string.context_menu_tutorial_selection,
@@ -143,6 +144,18 @@ public class ContextMenuDialog extends ViewAttachedDialog {
                 context.getString(strRes, context.getString(nextContractedStatusStrRes)),
                 /* closeWhenClick= */ false,
                 generateItemAction(strRes)));
+      } else if (strRes == R.string.context_menu_buffered_typing_selection) {
+        if (!tutorialMode) {
+          int labelRes =
+              BrailleUserPreferences.readBufferedTyping(context)
+                  ? R.string.context_menu_buffered_typing_on
+                  : R.string.context_menu_buffered_typing_off;
+          itemsAndActions.add(
+              new MenuItem(
+                  context.getString(labelRes),
+                  /* closeWhenClick= */ false,
+                  generateItemAction(strRes)));
+        }
       } else if (strRes == R.string.context_menu_tutorial_selection) {
         if (!tutorialMode) {
           itemsAndActions.add(
@@ -219,6 +232,10 @@ public class ContextMenuDialog extends ViewAttachedDialog {
       return () ->
           BrailleUserPreferences.writeContractedMode(
               context, !BrailleUserPreferences.readContractedMode(context));
+    } else if (strRes == R.string.context_menu_buffered_typing_selection) {
+      return () ->
+          BrailleUserPreferences.writeBufferedTyping(
+              context, !BrailleUserPreferences.readBufferedTyping(context));
     } else if (strRes == R.string.context_menu_review_gestures_selection) {
       return this::showBasicActionsDialog;
     } else if (strRes == R.string.context_menu_tutorial_selection) {
@@ -267,6 +284,9 @@ public class ContextMenuDialog extends ViewAttachedDialog {
         }
 
         private ContextMenuSelections convertContextMenuSelections(int optionPosition) {
+          if (optionPosition < 0 || optionPosition >= ContextMenuDialog.ITEM_STRING_IDS.size()) {
+            return ContextMenuSelections.UNSPECIFIED_OPTION;
+          }
           int stringRes = ContextMenuDialog.ITEM_STRING_IDS.get(optionPosition);
           if (stringRes == R.string.context_menu_input_language_selection) {
             return ContextMenuSelections.TYPING_LANGUAGE;

@@ -506,6 +506,7 @@
     <string name="pref_volume_key_long_press_duration_key" translatable="false">pref_volume_key_long_press_duration</string>
     <string name="pref_speak_items_before_scroll_key" translatable="false">pref_speak_items_before_scroll_key</string>
     <string name="pref_scroll_ahead_key" translatable="false">pref_scroll_ahead</string>
+    <string name="pref_lightweight_mode_key" translatable="false">pref_lightweight_mode</string>
     <string name="pref_speak_while_scrolling_key" translatable="false">pref_speak_while_scrolling</string>
     <string name="pref_focus_text_inside_items_key" translatable="false">pref_focus_text_inside_items</string>
     <string name="pref_first_item_interrupts_window_name_key" translatable="false">pref_first_item_interrupts_window_name_key</string>
@@ -3311,6 +3312,7 @@
     <bool name="pref_volume_keys_hide_panel_default">false</bool>
     <bool name="pref_speak_items_before_scroll_default">false</bool>
     <bool name="pref_scroll_ahead_default">true</bool>
+    <bool name="pref_lightweight_mode_default">false</bool>
     <bool name="pref_speak_while_scrolling_default">true</bool>
     <bool name="pref_focus_text_inside_items_default">false</bool>
     <bool name="pref_first_item_interrupts_window_name_default">false</bool>
