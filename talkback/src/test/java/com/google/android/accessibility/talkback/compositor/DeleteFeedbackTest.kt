@@ -88,8 +88,44 @@ class DeleteFeedbackTest {
   fun recentTextRemovalSuppressesFalseBoundaryForSameDeleteTap() {
     DeleteFeedback.recordTextRemoved(1000L)
     assertTrue(DeleteFeedback.wasTextRemovedNear(1020L))
-    assertTrue(DeleteFeedback.wasTextRemovedNear(1200L))
-    assertFalse(DeleteFeedback.wasTextRemovedNear(1300L))
+    assertTrue(DeleteFeedback.wasTextRemovedNear(1100L))
+    assertFalse(DeleteFeedback.wasTextRemovedNear(1200L))
+  }
+
+  @Test
+  fun boundaryDeduplicationSuppressesDuplicateEventForSameTap() {
+    DeleteFeedback.recordBoundaryPlayed(2000L)
+    assertTrue(DeleteFeedback.wasBoundaryPlayedNear(2050L))
+    assertTrue(DeleteFeedback.wasBoundaryPlayedNear(2150L))
+    assertFalse(DeleteFeedback.wasBoundaryPlayedNear(2250L))
+  }
+
+  @Test
+  fun physicalDeleteHoldPlaysOnceAtBoundaryAndAgainOnNextPress() {
+    val keyCode = android.view.KeyEvent.KEYCODE_DEL
+    // Holding Delete while text remains stays silent until the boundary is first reached.
+    assertFalse(DeleteFeedback.shouldPlayPhysicalDeleteBoundary(keyCode, 0, hitBoundary = false))
+    assertFalse(DeleteFeedback.shouldPlayPhysicalDeleteBoundary(keyCode, 1, hitBoundary = false))
+    assertTrue(DeleteFeedback.shouldPlayPhysicalDeleteBoundary(keyCode, 2, hitBoundary = true))
+    assertFalse(DeleteFeedback.shouldPlayPhysicalDeleteBoundary(keyCode, 3, hitBoundary = true))
+
+    DeleteFeedback.resetPhysicalDeleteHold(keyCode)
+    assertTrue(DeleteFeedback.shouldPlayPhysicalDeleteBoundary(keyCode, 0, hitBoundary = true))
+    assertFalse(DeleteFeedback.shouldPlayPhysicalDeleteBoundary(keyCode, 1, hitBoundary = true))
+    DeleteFeedback.resetPhysicalDeleteHold(keyCode)
+    assertTrue(DeleteFeedback.shouldPlayPhysicalDeleteBoundary(keyCode, 0, hitBoundary = true))
+  }
+
+  @Test
+  fun matchesSoftDeleteLabelsAcrossKeyboardsAndLanguages() {
+    assertTrue(DeleteFeedback.matchesDeleteLabel("Delete", "backspace"))
+    assertTrue(DeleteFeedback.matchesDeleteLabel("Backspace", "backspace"))
+    assertTrue(DeleteFeedback.matchesDeleteLabel("Hapus", "backspace"))
+    assertTrue(DeleteFeedback.matchesDeleteLabel("Hapus mundur", "backspace"))
+    assertTrue(DeleteFeedback.matchesDeleteLabel("Delete character", "backspace"))
+    assertTrue(DeleteFeedback.matchesDeleteLabel("⌫", "backspace"))
+    assertFalse(DeleteFeedback.matchesDeleteLabel("d", "backspace"))
+    assertFalse(DeleteFeedback.matchesDeleteLabel("Space", "backspace"))
   }
 
   @Test

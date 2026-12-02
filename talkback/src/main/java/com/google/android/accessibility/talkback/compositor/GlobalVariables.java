@@ -930,11 +930,7 @@ public class GlobalVariables extends TimedFlags implements ParseTree.VariableDel
 
   /** Returns the node that currently has input focus, or null if unavailable. */
   public @Nullable AccessibilityNodeInfoCompat getInputFocusedNode() {
-    if (mService == null) {
-      return null;
-    }
-    return AccessibilityNodeInfoUtils.toCompat(
-        mService.findFocus(android.view.accessibility.AccessibilityNodeInfo.FOCUS_INPUT));
+    return DeleteFeedback.resolveActiveEditField(mService);
   }
 
   /** Returns if the current focus is in scrollable node. */

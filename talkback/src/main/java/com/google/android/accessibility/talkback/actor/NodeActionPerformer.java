@@ -16,6 +16,7 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.function.BiConsumer;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Node action performer. */
@@ -25,14 +26,26 @@ public class NodeActionPerformer {
 
   private @Nullable NodeActionRecord actionRecord = null;
   private final @Nullable ClickFeedback clickFeedback;
+  private final @Nullable BiConsumer<AccessibilityNodeInfoCompat, Long> onKeyboardKeyActivated;
 
   public NodeActionPerformer() {
-    this(null);
+    this(null, null);
   }
 
   /** {@code clickFeedback} gives the feedback for the clicks sent, or null for the app's events. */
   public NodeActionPerformer(@Nullable ClickFeedback clickFeedback) {
+    this(clickFeedback, null);
+  }
+
+  /**
+   * {@code onKeyboardKeyActivated} runs before a soft-keyboard key click is forwarded so delete
+   * boundary feedback works even on IMEs that do not emit TYPE_VIEW_CLICKED.
+   */
+  public NodeActionPerformer(
+      @Nullable ClickFeedback clickFeedback,
+      @Nullable BiConsumer<AccessibilityNodeInfoCompat, Long> onKeyboardKeyActivated) {
     this.clickFeedback = clickFeedback;
+    this.onKeyboardKeyActivated = onKeyboardKeyActivated;
   }
 
   /**
@@ -94,6 +107,9 @@ public class NodeActionPerformer {
       long time = SystemClock.uptimeMillis();
       if (nodeAction.actionId() == AccessibilityNodeInfoCompat.ACTION_CLICK
           && AccessibilityNodeInfoUtils.isKeyboard(nodeActionTarget.getCompat())) {
+        if (onKeyboardKeyActivated != null) {
+          onKeyboardKeyActivated.accept(nodeActionTarget.getCompat(), time);
+        }
         setNodeActionRecord(new NodeActionRecord(nodeAction.actionId(), nodeActionTarget, time));
         keyClicks.execute(
             () -> {

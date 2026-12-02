@@ -56,6 +56,7 @@ class OtherScreenReaderMonitorTest {
   fun tearDown() {
     activeMonitor?.stop()
     activePauseController?.shutdown()
+    ReflectionHelpers.setStaticField(TalkBackService::class.java, "instance", null)
   }
 
   @Test

@@ -97,6 +97,7 @@ public class BrailleImeGestureController {
   private void performFeedback(BrailleImeAction action, boolean nothingToDelete) {
     playTypingSound(action, nothingToDelete);
     if (nothingToDelete) {
+      brailleImeActor.playNothingToDeleteSound();
       BrailleImeVibrator.getInstance(context).vibrate(VibrationType.NOTHING_TO_DELETE);
       return;
     }

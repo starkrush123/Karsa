@@ -31,6 +31,6 @@
   <FrameLayout
       android:id="@+id/preference_root"
       android:layout_width="match_parent"
-      android:layout_height="wrap_content"
+      android:layout_height="match_parent"
       android:layout_below="@+id/survey_prompt_parent_sheet"/>
 </RelativeLayout>

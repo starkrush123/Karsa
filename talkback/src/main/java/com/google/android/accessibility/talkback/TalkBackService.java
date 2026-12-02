@@ -2228,19 +2228,26 @@ public class TalkBackService extends AccessibilityServiceCompat
           && pipeline != null
           && (keyCode == KeyEvent.KEYCODE_DEL || keyCode == KeyEvent.KEYCODE_FORWARD_DEL)) {
         AccessibilityNodeInfoCompat inputFocus =
-            AccessibilityNodeInfoUtils.toCompat(findFocus(AccessibilityNodeInfo.FOCUS_INPUT));
+            com.google.android.accessibility.talkback.compositor.DeleteFeedback
+                .resolveActiveEditField(this);
         boolean hitDeleteBoundary =
             keyCode == KeyEvent.KEYCODE_DEL
                 ? com.google.android.accessibility.talkback.compositor.DeleteFeedback
                     .isAtDeleteStartBoundary(inputFocus)
                 : com.google.android.accessibility.talkback.compositor.DeleteFeedback
                     .isAtForwardDeleteEndBoundary(inputFocus);
-        if (hitDeleteBoundary) {
+        if (com.google.android.accessibility.talkback.compositor.DeleteFeedback
+            .shouldPlayPhysicalDeleteBoundary(
+                keyCode, keyEvent.getRepeatCount(), hitDeleteBoundary)) {
           pipeline
               .getFeedbackReturner()
               .returnFeedback(eventId, Feedback.sound(R.raw.complete));
         }
       }
+    } else if (keyAction == KeyEvent.ACTION_UP
+        && (keyCode == KeyEvent.KEYCODE_DEL || keyCode == KeyEvent.KEYCODE_FORWARD_DEL)) {
+      com.google.android.accessibility.talkback.compositor.DeleteFeedback.resetPhysicalDeleteHold(
+          keyCode);
     }
 
     return keepCtrlFromApps(keyEvent);
@@ -3540,7 +3547,17 @@ public class TalkBackService extends AccessibilityServiceCompat
                 directionNavigationActor,
                 editor,
                 labelManager,
-                new NodeActionPerformer(compositor.clickFeedback()),
+                new NodeActionPerformer(
+                    compositor.clickFeedback(),
+                    (keyNode, uptimeMs) ->
+                        com.google.android.accessibility.talkback.compositor.DeleteFeedback
+                            .maybePlaySoftDeleteBoundary(
+                                this,
+                                keyNode,
+                                () ->
+                                    feedbackController.playAuditory(
+                                        R.raw.complete, EVENT_ID_UNTRACKED),
+                                uptimeMs)),
                 new SystemActionPerformer(this),
                 languageActor,
                 passThroughModeActor,

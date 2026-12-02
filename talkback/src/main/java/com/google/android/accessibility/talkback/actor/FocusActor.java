@@ -29,6 +29,7 @@ import android.accessibilityservice.TouchInteractionController;
 import android.graphics.Path;
 import android.graphics.Rect;
 import android.os.Build;
+import android.os.SystemClock;
 import android.text.style.URLSpan;
 import android.view.Display;
 import android.view.ViewConfiguration;
@@ -46,6 +47,7 @@ import com.google.android.accessibility.talkback.TalkBackService.GestureDetectio
 import com.google.android.accessibility.talkback.UserInterface.UserInputEventListener;
 import com.google.android.accessibility.talkback.WebActor;
 import com.google.android.accessibility.talkback.actor.helper.FocusActorHelper;
+import com.google.android.accessibility.talkback.compositor.DeleteFeedback;
 import com.google.android.accessibility.talkback.compositor.GlobalVariables;
 import com.google.android.accessibility.talkback.contextmenu.ListMenuManager;
 import com.google.android.accessibility.talkback.doubletaptaps.DoubleTapTapsApps;
@@ -218,6 +220,11 @@ public class FocusActor implements UserInputEventListener {
         return false;
       }
       pipeline.returnFeedback(eventId, Feedback.interrupt(Feedback.HINT, /* level= */ 2));
+      DeleteFeedback.maybePlaySoftDeleteBoundary(
+          service,
+          focus,
+          () -> pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete)),
+          SystemClock.uptimeMillis());
       return PassThroughTouch.tap(talkBack, bounds);
     }
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
@@ -229,6 +236,11 @@ public class FocusActor implements UserInputEventListener {
       return false;
     }
     pipeline.returnFeedback(eventId, Feedback.interrupt(Feedback.HINT, /* level= */ 2));
+    DeleteFeedback.maybePlaySoftDeleteBoundary(
+        service,
+        focus,
+        () -> pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete)),
+        SystemClock.uptimeMillis());
     controller.performClick();
     return true;
   }
@@ -261,11 +273,21 @@ public class FocusActor implements UserInputEventListener {
           service.getTouchInteractionController(
               AccessibilityWindowInfoUtils.getDisplayId(node.getWindow()));
       if (controller != null) {
+        DeleteFeedback.maybePlaySoftDeleteBoundary(
+            service,
+            node,
+            () -> pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete)),
+            SystemClock.uptimeMillis());
         controller.performClick();
         return true;
       }
     }
     // When none of the preceding conditions are met, the last resort is simulating click event.
+    DeleteFeedback.maybePlaySoftDeleteBoundary(
+        service,
+        node,
+        () -> pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete)),
+        SystemClock.uptimeMillis());
     return simulateClickOnNode(service, node);
   }
 
@@ -292,8 +314,14 @@ public class FocusActor implements UserInputEventListener {
     }
     node = Scripts.actionTarget(node, true);
     AccessibilityNodeInfoCompat item = itemOfTextInside(node, ACTION_LONG_CLICK.getId());
+    AccessibilityNodeInfoCompat target = item != null ? item : node;
+    DeleteFeedback.maybePlaySoftDeleteBoundary(
+        service,
+        target,
+        () -> pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete)),
+        SystemClock.uptimeMillis());
     return pipeline.returnFeedback(
-        eventId, Feedback.nodeAction(item != null ? item : node, ACTION_LONG_CLICK.getId()));
+        eventId, Feedback.nodeAction(target, ACTION_LONG_CLICK.getId()));
   }
 
   /**

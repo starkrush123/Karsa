@@ -459,8 +459,12 @@ object SettingsSearch {
     val field =
       KeyboardSafeEditText(context).apply {
         hint = context.getString(hintRes)
-        inputType = InputType.TYPE_CLASS_TEXT
-        imeOptions = EditorInfo.IME_ACTION_SEARCH
+        // Disable IME suggestions so closing the keyboard or refocusing does not rewrite the query.
+        inputType =
+          InputType.TYPE_CLASS_TEXT or
+            InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS or
+            InputType.TYPE_TEXT_VARIATION_FILTER
+        imeOptions = EditorInfo.IME_ACTION_SEARCH or EditorInfo.IME_FLAG_NO_EXTRACT_UI
         isSingleLine = true
         isSaveEnabled = false
         minHeight = minTarget
@@ -472,7 +476,12 @@ object SettingsSearch {
           }
         }
         doAfterTextChanged { text ->
-          currentQuery = text?.toString().orEmpty()
+          val updated = text?.toString().orEmpty()
+          // Ignore span-only changes triggered when the IME detaches or focus returns to the field.
+          if (updated == currentQuery) {
+            return@doAfterTextChanged
+          }
+          currentQuery = updated
           clearButton.visibility = if (currentQuery.isEmpty()) View.GONE else View.VISIBLE
           handler.removeCallbacks(pendingUpdate)
           if (currentQuery.trim().isEmpty()) {
@@ -485,6 +494,7 @@ object SettingsSearch {
           when (editorAction(actionId, event?.action, event?.repeatCount ?: 0)) {
             EditorAction.SEARCH -> {
               handler.removeCallbacks(pendingUpdate)
+              currentQuery = this.text?.toString().orEmpty()
               listener.onQueryChanged(currentQuery, true)
               (context.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager)
                 ?.hideSoftInputFromWindow(view.windowToken, 0)
@@ -510,6 +520,11 @@ object SettingsSearch {
 
     val container = bar.container as LinearLayout
     container.orientation = LinearLayout.VERTICAL
+    container.layoutParams =
+      ViewGroup.LayoutParams(
+        ViewGroup.LayoutParams.MATCH_PARENT,
+        ViewGroup.LayoutParams.MATCH_PARENT,
+      )
     container.addView(
       row,
       LinearLayout.LayoutParams(
@@ -536,6 +551,7 @@ object SettingsSearch {
     private var candidates: List<Candidate> = emptyList()
     private var stopLoading: Runnable? = null
     private var searchBar: SearchBar? = null
+    private var resultsScreen: PreferenceScreen? = null
 
     fun restoreQuery(savedInstanceState: Bundle?) {
       query = savedInstanceState?.getString(STATE_QUERY).orEmpty()
@@ -572,6 +588,7 @@ object SettingsSearch {
       stopLoading = null
       searchBar?.destroy()
       searchBar = null
+      resultsScreen = null
       shownQuery = null
     }
 
@@ -584,6 +601,8 @@ object SettingsSearch {
         SettingsIndex.buildInBackground(context) { built ->
           stopLoading = null
           if (!fragment.isAdded) return@buildInBackground
+          // Leave entries null if a transient failure returned nothing so search can retry.
+          if (built.isEmpty()) return@buildInBackground
           entries = built
           candidates =
             built.map { entry ->
@@ -601,6 +620,14 @@ object SettingsSearch {
         }
     }
 
+    private fun getOrCreateResultsScreen(context: Context): PreferenceScreen {
+      val existing = resultsScreen
+      if (existing != null) {
+        return existing
+      }
+      return fragment.preferenceManager.createPreferenceScreen(context).also { resultsScreen = it }
+    }
+
     private fun update(announce: Boolean) {
       val context = fragment.context ?: return
       val trimmed = query.trim()
@@ -614,9 +641,11 @@ object SettingsSearch {
       }
       ensureIndexStarted()
       val loaded = entries
+      val screen = getOrCreateResultsScreen(context)
       if (loaded == null) {
-        val loadingScreen = fragment.preferenceManager.createPreferenceScreen(context)
-        loadingScreen.addPreference(
+        shownQuery = null
+        screen.removeAll()
+        screen.addPreference(
           AccessibilitySuitePreference(context).apply {
             key = "pref_settings_search_loading"
             isPersistent = false
@@ -625,17 +654,19 @@ object SettingsSearch {
             title = context.getString(R.string.settings_search_loading)
           }
         )
-        fragment.preferenceScreen = loadingScreen
+        if (fragment.preferenceScreen !== screen) {
+          fragment.preferenceScreen = screen
+        }
         return
       }
-      if (trimmed == shownQuery) {
+      if (trimmed == shownQuery && fragment.preferenceScreen === screen) {
         return
       }
       shownQuery = trimmed
       val found = find(candidates, queryWords)
-      val resultsScreen = fragment.preferenceManager.createPreferenceScreen(context)
+      screen.removeAll()
       if (found.isEmpty()) {
-        resultsScreen.addPreference(
+        screen.addPreference(
           AccessibilitySuitePreference(context).apply {
             key = "pref_settings_search_empty"
             isPersistent = false
@@ -648,7 +679,7 @@ object SettingsSearch {
         for (idx in found.take(MAX_INLINE_RESULTS)) {
           val entry = loaded[idx]
           val candidate = candidates[idx]
-          resultsScreen.addPreference(
+          screen.addPreference(
             AccessibilitySuitePreference(context).apply {
               key = "pref_settings_search_result_$idx"
               isPersistent = false
@@ -663,7 +694,9 @@ object SettingsSearch {
           )
         }
       }
-      fragment.preferenceScreen = resultsScreen
+      if (fragment.preferenceScreen !== screen) {
+        fragment.preferenceScreen = screen
+      }
       fragment.listView?.scrollToPosition(0)
       if (announce) {
         announceCount(context, R.plurals.settings_search_results, found.size)
@@ -714,6 +747,7 @@ object SettingsSearch {
     private var query = ""
     private var shownQuery: String? = null
     private var searchBar: SearchBar? = null
+    private var resultsScreen: PreferenceScreen? = null
 
     fun setRootScreen(screen: PreferenceScreen) {
       rootScreen = screen
@@ -757,7 +791,16 @@ object SettingsSearch {
     fun destroyView() {
       searchBar?.destroy()
       searchBar = null
+      resultsScreen = null
       shownQuery = null
+    }
+
+    private fun getOrCreateResultsScreen(context: Context): PreferenceScreen {
+      val existing = resultsScreen
+      if (existing != null) {
+        return existing
+      }
+      return fragment.preferenceManager.createPreferenceScreen(context).also { resultsScreen = it }
     }
 
     private fun update(announce: Boolean, force: Boolean) {
@@ -771,7 +814,8 @@ object SettingsSearch {
         }
         return
       }
-      if (!force && trimmed == shownQuery) {
+      val screen = getOrCreateResultsScreen(context)
+      if (!force && trimmed == shownQuery && fragment.preferenceScreen === screen) {
         return
       }
       shownQuery = trimmed
@@ -787,9 +831,9 @@ object SettingsSearch {
           )
         }
       val found = find(candidates, queryWords)
-      val resultsScreen = fragment.preferenceManager.createPreferenceScreen(context)
+      screen.removeAll()
       if (found.isEmpty()) {
-        resultsScreen.addPreference(
+        screen.addPreference(
           AccessibilitySuitePreference(context).apply {
             key = "pref_rows_search_empty"
             isPersistent = false
@@ -802,7 +846,7 @@ object SettingsSearch {
         for (idx in found.take(MAX_INLINE_RESULTS)) {
           val row = rows[idx]
           val candidate = candidates[idx]
-          resultsScreen.addPreference(
+          screen.addPreference(
             AccessibilitySuitePreference(context).apply {
               key = "pref_rows_search_result_$idx"
               isPersistent = false
@@ -819,7 +863,9 @@ object SettingsSearch {
           )
         }
       }
-      fragment.preferenceScreen = resultsScreen
+      if (fragment.preferenceScreen !== screen) {
+        fragment.preferenceScreen = screen
+      }
       fragment.listView?.scrollToPosition(0)
       if (announce) {
         announceCount(context, resultsPluralRes, found.size)

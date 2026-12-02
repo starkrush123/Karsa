@@ -319,7 +319,23 @@ public class FocusProcessorForTapAndTouchExploration {
       return false;
     }
     key.refresh();
-    return key.isAccessibilityFocused() && keyHolder.holdFocusedItemDown();
+    if (!key.isAccessibilityFocused()) {
+      return false;
+    }
+    com.google.android.accessibility.talkback.TalkBackService service =
+        com.google.android.accessibility.talkback.TalkBackService.getInstance();
+    if (service != null) {
+      com.google.android.accessibility.talkback.compositor.DeleteFeedback
+          .maybePlaySoftDeleteBoundary(
+              service,
+              key,
+              () ->
+                  service
+                      .getFeedbackController()
+                      .playAuditory(R.raw.complete, EVENT_ID_UNTRACKED),
+              SystemClock.uptimeMillis());
+    }
+    return keyHolder.holdFocusedItemDown();
   }
 
   public boolean getSingleTapEnabled() {

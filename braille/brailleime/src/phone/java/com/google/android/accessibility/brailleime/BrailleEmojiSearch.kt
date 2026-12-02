@@ -176,7 +176,12 @@ class BrailleEmojiSearch(private val context: Context, private val callback: Cal
         }
     }
     findMatches()
-    speak(context.getString(R.string.read_out_deleted, deleted))
+    BrailleCommonTalkBackSpeaker.getInstance()
+      .speakDeleted(
+        deleted,
+        context.getString(R.string.read_out_deleted, deleted),
+        AnnounceType.INTERRUPT,
+      )
     return true
   }
 

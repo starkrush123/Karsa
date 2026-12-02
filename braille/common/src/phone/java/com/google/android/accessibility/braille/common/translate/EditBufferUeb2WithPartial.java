@@ -249,7 +249,6 @@ public class EditBufferUeb2WithPartial implements EditBuffer {
   }
 
   private void speakDelete(String text) {
-    String speakText = SpeechCleanupUtils.cleanUp(context, text).toString();
-    talkBack.speak(context.getString(R.string.read_out_deleted, speakText), AnnounceType.INTERRUPT);
+    EditBufferUtils.speakDelete(context, talkBack, text);
   }
 }

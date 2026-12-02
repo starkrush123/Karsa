@@ -73,8 +73,11 @@ public final class EventTypeViewClickedFeedbackRule {
               eventOptions.eventObject != null
                   ? eventOptions.eventObject.getEventTime()
                   : SystemClock.uptimeMillis();
+          boolean boundaryAlreadyPlayed =
+              isKeyboardNode && DeleteFeedback.wasBoundaryPlayedNear(clickEventTime);
           boolean deleteBoundary =
               isKeyboardNode
+                  && !boundaryAlreadyPlayed
                   && DeleteFeedback.isSoftDeleteKey(context, sourceNode)
                   && !DeleteFeedback.wasTextRemovedNear(clickEventTime)
                   && DeleteFeedback.isAtDeleteStartBoundary(globalVariables.getInputFocusedNode());
@@ -82,8 +85,11 @@ public final class EventTypeViewClickedFeedbackRule {
               sourceNode != null
                   && AccessibilityNodeInfoUtils.isEditField(sourceNode)
                   && sourceNode.isFocused();
-          int earcon = deleteBoundary ? R.raw.complete : (silentKey ? -1 : CLICK_EARCON);
-          int haptic = (silentKey || deleteBoundary) ? -1 : CLICK_HAPTIC;
+          int earcon =
+              deleteBoundary
+                  ? R.raw.complete
+                  : ((silentKey || boundaryAlreadyPlayed) ? -1 : CLICK_EARCON);
+          int haptic = (silentKey || deleteBoundary || boundaryAlreadyPlayed) ? -1 : CLICK_HAPTIC;
           return clickFeedback()
               .setTtsOutput(computeTtsOutput(sourceNode, context, globalVariables))
               .setTtsSkipDuplicate(!focusedEditField)

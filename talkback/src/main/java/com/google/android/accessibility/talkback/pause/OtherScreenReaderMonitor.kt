@@ -46,24 +46,24 @@ class OtherScreenReaderMonitor
 constructor(
   private val service: AccessibilityService,
   private val host: Host,
-  @VisibleForTesting internal val handler: Handler = Handler(Looper.getMainLooper()),
-  @VisibleForTesting internal val settleDelayMs: Long = SETTLE_DELAY_MS,
-  @VisibleForTesting internal val sdkInt: Int = Build.VERSION.SDK_INT,
-  @VisibleForTesting
+  @get:VisibleForTesting internal val handler: Handler = Handler(Looper.getMainLooper()),
+  @get:VisibleForTesting internal val settleDelayMs: Long = SETTLE_DELAY_MS,
+  @get:VisibleForTesting internal val sdkInt: Int = Build.VERSION.SDK_INT,
+  @get:VisibleForTesting
   internal val enabledServicesSettingProvider: () -> String? = {
     Settings.Secure.getString(
       service.contentResolver,
       Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
     )
   },
-  @VisibleForTesting
+  @get:VisibleForTesting
   internal val enabledServiceInfosProvider: () -> List<AccessibilityServiceInfo> = {
     service
       .getSystemService(AccessibilityManager::class.java)
       ?.getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_ALL_MASK)
       .orEmpty()
   },
-  @VisibleForTesting
+  @get:VisibleForTesting
   internal val labelProvider: (AccessibilityServiceInfo) -> String? = { info ->
     info.resolveInfo?.loadLabel(service.packageManager)?.toString()?.trim()
   },

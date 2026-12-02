@@ -309,6 +309,11 @@ public class BrailleImeActor {
     return result;
   }
 
+  /** Plays the delete-boundary sound when nothing remains to delete. */
+  public void playNothingToDeleteSound() {
+    feedbackManager.emitFeedback(FeedbackManager.Type.NAVIGATE_OUT_OF_BOUNDS);
+  }
+
   /** Returns whether a backward delete would have no text to remove. */
   public boolean isNothingToDelete() {
     if (!callback.isConnectionValid()

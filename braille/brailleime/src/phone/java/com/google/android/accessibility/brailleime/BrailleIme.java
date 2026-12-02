@@ -1583,6 +1583,9 @@ public class BrailleIme extends InputMethodService {
         vibrator.vibrate(VibrationType.DELETE);
         BrailleImeTypingSounds.play(this, BrailleImeTypingSounds.Key.DELETE);
       } else {
+        if (brailleImeActor != null) {
+          brailleImeActor.playNothingToDeleteSound();
+        }
         vibrator.vibrate(VibrationType.NOTHING_TO_DELETE);
       }
     } else if (touchCount == 2 && direction == Swipe.Direction.RIGHT) {
@@ -2555,7 +2558,15 @@ public class BrailleIme extends InputMethodService {
 
         @Override
         public boolean performImeAction(ImeAction action) {
-          boolean result = brailleImeActor.performAction((BrailleImeAction) action);
+          BrailleImeAction imeAction = (BrailleImeAction) action;
+          boolean nothingToDelete =
+              (imeAction == BrailleImeAction.DELETE_CHARACTER_OR_PREVIOUS_ITEM
+                      || imeAction == BrailleImeAction.DELETE_WORD)
+                  && brailleImeActor.isNothingToDelete();
+          boolean result = brailleImeActor.performAction(imeAction);
+          if (nothingToDelete) {
+            brailleImeActor.playNothingToDeleteSound();
+          }
           if (result) {
             showOnBrailleDisplay();
           }
@@ -2569,8 +2580,12 @@ public class BrailleIme extends InputMethodService {
           if (brailleCharacter.isEmpty()) {
             result = brailleImeActor.performAction(BrailleImeAction.ADD_SPACE_OR_NEXT_ITEM);
           } else if (brailleCharacter.equals(BrailleCharacter.DOT7)) {
+            boolean nothingToDelete = brailleImeActor.isNothingToDelete();
             result =
                 brailleImeActor.performAction(BrailleImeAction.DELETE_CHARACTER_OR_PREVIOUS_ITEM);
+            if (nothingToDelete) {
+              brailleImeActor.playNothingToDeleteSound();
+            }
           } else if (brailleCharacter.equals(BrailleCharacter.DOT8)) {
             result = commitHoldingsAndPerformEnterKeyAction();
           } else {

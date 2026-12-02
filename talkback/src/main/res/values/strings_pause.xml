@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- Name of the action that pauses Karsa, in the Karsa menu, the gesture action list and the menu settings. [CHAR LIMIT=40] -->
     <string name="title_pause_backtalk">Pause Karsa</string>
     <!-- Summary of the Karsa menu setting that shows the Pause Karsa item. [CHAR LIMIT=NONE] -->
@@ -44,15 +44,15 @@
     <string name="value_resume_manual">Only from the notification panel or a shortcut</string>
 
     <!-- Title of the dialog shown when Karsa pauses because another screen reader holds touch exploration. [CHAR LIMIT=60] -->
-    <string name="dialog_title_other_screen_reader">Another screen reader is active</string>
+    <string name="dialog_title_other_screen_reader" tools:ignore="MissingTranslation">Another screen reader is active</string>
     <!-- Message of the dialog when the name of the conflicting screen reader is known. [CHAR LIMIT=NONE] -->
-    <string name="dialog_message_other_screen_reader_named">Karsa is paused because <xliff:g id="screen_reader" example="TalkBack">%1$s</xliff:g> is using explore by touch. Turn off or pause <xliff:g id="screen_reader" example="TalkBack">%1$s</xliff:g> to start Karsa.</string>
+    <string name="dialog_message_other_screen_reader_named" tools:ignore="MissingTranslation">Karsa is paused because <xliff:g id="screen_reader" example="TalkBack">%1$s</xliff:g> is using explore by touch. Turn off or pause <xliff:g id="screen_reader" example="TalkBack">%1$s</xliff:g> to start Karsa.</string>
     <!-- Message of the dialog when the name of the conflicting screen reader is not available. [CHAR LIMIT=NONE] -->
-    <string name="dialog_message_other_screen_reader_generic">Karsa is paused because another screen reader is using explore by touch. Turn off or pause the other screen reader to start Karsa.</string>
+    <string name="dialog_message_other_screen_reader_generic" tools:ignore="MissingTranslation">Karsa is paused because another screen reader is using explore by touch. Turn off or pause the other screen reader to start Karsa.</string>
     <!-- Title of the status notification shown while Karsa waits for another screen reader to release touch exploration. [CHAR LIMIT=NONE] -->
-    <string name="notification_title_other_screen_reader">Karsa is waiting</string>
+    <string name="notification_title_other_screen_reader" tools:ignore="MissingTranslation">Karsa is waiting</string>
     <!-- Text of the status notification when the name of the conflicting screen reader is known. [CHAR LIMIT=NONE] -->
-    <string name="notification_message_other_screen_reader_named">Turn off or pause <xliff:g id="screen_reader" example="TalkBack">%1$s</xliff:g> to start Karsa</string>
+    <string name="notification_message_other_screen_reader_named" tools:ignore="MissingTranslation">Turn off or pause <xliff:g id="screen_reader" example="TalkBack">%1$s</xliff:g> to start Karsa</string>
     <!-- Text of the status notification when the name of the conflicting screen reader is not available. [CHAR LIMIT=NONE] -->
-    <string name="notification_message_other_screen_reader_generic">Turn off or pause the other screen reader to start Karsa</string>
+    <string name="notification_message_other_screen_reader_generic" tools:ignore="MissingTranslation">Turn off or pause the other screen reader to start Karsa</string>
 </resources>

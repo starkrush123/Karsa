@@ -42,6 +42,12 @@ public interface TalkBackSpeaker {
 
   void speak(CharSequence text, int delayMs, SpeakOptions speakOptions);
 
+  /** Speaks deleted text with TalkBack's deletion pitch or {@code fallbackText} when unavailable. */
+  default void speakDeleted(
+      CharSequence deletedText, CharSequence fallbackText, AnnounceType announceType) {
+    speak(fallbackText, announceType);
+  }
+
   default void speak(CharSequence text) {
     speak(text, /* delayMs= */ 0, buildSpeakOptions(AnnounceType.ENQUEUE, null));
   }

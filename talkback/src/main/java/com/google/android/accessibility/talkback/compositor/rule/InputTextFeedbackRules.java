@@ -123,6 +123,7 @@ public final class InputTextFeedbackRules {
     if (event != null) {
       DeleteFeedback.recordTextRemoved(event.getEventTime());
     }
+    DeleteFeedback.recordEditedNode(eventOptions.sourceNode);
     boolean isCutAction =
         AccessibilityInterpretationFeedbackUtils.safeTextInterpretation(
                 eventOptions.eventInterpretation)
@@ -188,6 +189,7 @@ public final class InputTextFeedbackRules {
     if (event != null) {
       DeleteFeedback.recordTextRemoved(event.getEventTime());
     }
+    DeleteFeedback.recordEditedNode(eventOptions.sourceNode);
     Optional<CharSequence> phoneticInPlaceOfLetter =
         isCutAction
             ? Optional.empty()
@@ -243,6 +245,7 @@ public final class InputTextFeedbackRules {
       Context context,
       GlobalVariables globalVariables,
       ProcessorPhoneticLetters processorPhoneticLetters) {
+    DeleteFeedback.recordEditedNode(eventOptions.sourceNode);
     StringBuilder logString = new StringBuilder();
     TextEventInterpretation textEventInterpretation =
         AccessibilityInterpretationFeedbackUtils.safeTextInterpretation(

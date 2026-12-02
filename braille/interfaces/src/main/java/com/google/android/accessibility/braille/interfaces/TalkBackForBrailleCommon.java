@@ -24,6 +24,11 @@ public interface TalkBackForBrailleCommon {
   /** TalkBack provides the ability to speak an announcement. */
   void speak(CharSequence charSequence, int delayMs, SpeakOptions speakOptions);
 
+  /** Speaks deleted text using TalkBack's deletion pitch and phrasing preferences. */
+  default void speakDeleted(CharSequence deletedText, int delayMs, SpeakOptions speakOptions) {
+    speak(deletedText, delayMs, speakOptions);
+  }
+
   /** Gets TalkBack's feedback controller. */
   FeedbackController getFeedBackController();
 }

@@ -137,6 +137,18 @@ class BrailleImeVibrator private constructor(context: Context) {
   }
 
   /**
+   * Vibrates without toggling [enabled], so overlays such as braille launcher mode do not disturb
+   * the system braille keyboard's vibrator lifecycle.
+   */
+  fun vibrateDirect(vibrationType: VibrationType) {
+    val activeVibrator = vibrator ?: return
+    if (ThemeVibrations.play(activeVibrator, vibrationType.themeName)) {
+      return
+    }
+    playOwn(activeVibrator, vibrationType)
+  }
+
+  /**
    * Plays Karsa's own vibration named [themeName], even while the keyboard is closed, so that
    * Individual sounds and vibrations can preview it. Returns false if there is no such vibration.
    */

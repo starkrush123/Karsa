@@ -119,6 +119,7 @@ public final class InputTextPasswordFeedbackRules {
     if (eventOptions.eventObject != null) {
       DeleteFeedback.recordTextRemoved(eventOptions.eventObject.getEventTime());
     }
+    DeleteFeedback.recordEditedNode(eventOptions.sourceNode);
     boolean useIntonation = globalVariables.getUseIntonation();
     CharSequence textRemovedState =
         DeleteFeedback.formatDeletedText(

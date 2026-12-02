@@ -126,7 +126,8 @@ public class EditBufferKorean extends EditBufferUnContracted {
     holdings.remove(holdings.size() - 1);
     String speak = getSpeakableAnnouncement(deleted);
     if (!TextUtils.isEmpty(speak)) {
-      talkBack.speak(
+      talkBack.speakDeleted(
+          speak,
           context.getString(R.string.read_out_deleted, speak),
           TalkBackSpeaker.AnnounceType.INTERRUPT_AND_UNINTERRUPTIBLE_BY_NEW_SPEECH);
     }

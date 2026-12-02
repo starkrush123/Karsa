@@ -41,6 +41,8 @@ import com.google.android.accessibility.braille.interfaces.BrailleWord
 import com.google.android.accessibility.braille.translate.BrailleTranslator
 import com.google.android.accessibility.brailleime.BrailleImeGestureAction
 import com.google.android.accessibility.brailleime.BrailleImeTypingSounds
+import com.google.android.accessibility.brailleime.BrailleImeVibrator
+import com.google.android.accessibility.brailleime.BrailleImeVibrator.VibrationType
 import com.google.android.accessibility.brailleime.BrailleInputOptions
 import com.google.android.accessibility.brailleime.HeldOrientationTracker
 import com.google.android.accessibility.brailleime.LayoutOrientator
@@ -57,11 +59,13 @@ import com.google.android.accessibility.talkback.Pipeline
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.braillecommands.BrailleCommands
 import com.google.android.accessibility.talkback.commands.CommandAssignments
+import com.google.android.accessibility.talkback.compositor.DeleteFeedback
 import com.google.android.accessibility.talkback.gesture.AppGestures
 import com.google.android.accessibility.talkback.handwriting.HandwritingOverlay
 import com.google.android.accessibility.utils.FeatureSupport
 import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
 import com.google.android.accessibility.utils.SharedPreferencesUtils
+import com.google.android.accessibility.utils.output.FeedbackItem
 import com.google.android.accessibility.utils.output.SpeechController
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 
@@ -587,6 +591,7 @@ class BrailleScreenInput(
           Mode.RECORD -> {
             val record = onRecorded
             onRecorded = null
+            vibrate(VibrationType.BRAILLE_COMMISSION)
             BrailleImeTypingSounds.play(service, BrailleImeTypingSounds.Key.CHARACTER)
             dismiss()
             record?.invoke(brailleCharacter.toString())
@@ -598,10 +603,12 @@ class BrailleScreenInput(
       override fun onSwipeProduced(swipe: Swipe): Boolean {
         if (mode == Mode.FIND) return onFindSwipe(swipe)
         if (swipe.touchCount == 2 && swipe.direction == Swipe.Direction.DOWN) {
+          vibrate(VibrationType.OTHER_GESTURES)
           cancel()
           return true
         }
         if (mode != Mode.RECORD && isNextModeGesture(swipe)) {
+          vibrate(VibrationType.OTHER_GESTURES)
           nextMode()
           return true
         }
@@ -609,11 +616,24 @@ class BrailleScreenInput(
         restartIdleTimer()
         val action: () -> Unit =
           when (appsActionForGesture(swipe, isNewLine = isNewLineGesture(swipe))) {
-            AppsAction.LAUNCH -> search::open
-            AppsAction.PREVIOUS_APP -> { -> search.nextApp(forward = false) }
-            AppsAction.NEXT_APP -> { -> search.nextApp() }
+            AppsAction.LAUNCH -> { ->
+              BrailleImeTypingSounds.play(service, BrailleImeTypingSounds.Key.NEW_LINE)
+              vibrate(VibrationType.NEWLINE_OR_DELETE_WORD)
+              search.open()
+            }
+            AppsAction.PREVIOUS_APP -> { ->
+              vibrate(VibrationType.SPACE_DELETE_OR_MOVE_CURSOR_OR_GRANULARITY)
+              search.nextApp(forward = false)
+            }
+            AppsAction.NEXT_APP -> { ->
+              vibrate(VibrationType.SPACE_DELETE_OR_MOVE_CURSOR_OR_GRANULARITY)
+              search.nextApp()
+            }
             AppsAction.DELETE_CELL -> ::deleteCell
-            AppsAction.LAUNCH_SPLIT -> search::openInSplit
+            AppsAction.LAUNCH_SPLIT -> { ->
+              vibrate(VibrationType.OTHER_GESTURES)
+              search.openInSplit()
+            }
             AppsAction.CLEAR -> ::clear
             null -> return false
           }
@@ -626,29 +646,49 @@ class BrailleScreenInput(
         if (mode == Mode.RECORD) return false
         if (mode == Mode.APPS && isNewLineGesture(dotHoldSwipe)) {
           restartIdleTimer()
-          search.whenLoaded(search::open)
+          search.whenLoaded {
+            BrailleImeTypingSounds.play(service, BrailleImeTypingSounds.Key.NEW_LINE)
+            vibrate(VibrationType.NEWLINE_OR_DELETE_WORD)
+            search.open()
+          }
           return true
         }
         // Find goes back to braille commands, as Next braille mode goes on from them.
         if (!isNextModeGesture(dotHoldSwipe)) return false
+        vibrate(VibrationType.OTHER_GESTURES)
         nextMode()
         return true
       }
 
-      override fun onHoldProduced(pointersHeldCount: Int): Boolean = false
+      override fun onHoldProduced(pointersHeldCount: Int): Boolean {
+        if (pointersHeldCount in 1..3) {
+          vibrate(VibrationType.HOLD)
+          return true
+        }
+        return false
+      }
     }
 
   /** Types, deletes or finds the text to find, or leaves Find. */
   private fun onFindSwipe(swipe: Swipe): Boolean {
     restartIdleTimer()
     when (swipe.touchCount to swipe.direction) {
-      2 to Swipe.Direction.DOWN -> cancelFind()
+      2 to Swipe.Direction.DOWN -> {
+        vibrate(VibrationType.OTHER_GESTURES)
+        cancelFind()
+      }
       1 to Swipe.Direction.RIGHT -> addFindSpace()
       1 to Swipe.Direction.LEFT -> deleteFindCell()
       2 to Swipe.Direction.LEFT -> clearFind()
       2 to Swipe.Direction.UP,
       2 to Swipe.Direction.RIGHT -> confirmFind()
-      else -> return isNextModeGesture(swipe).also { if (it) cancelFind() }
+      else ->
+        return isNextModeGesture(swipe).also {
+          if (it) {
+            vibrate(VibrationType.OTHER_GESTURES)
+            cancelFind()
+          }
+        }
     }
     return true
   }
@@ -664,6 +704,7 @@ class BrailleScreenInput(
     val before = print(cells)
     cells.append(cell)
     val after = print(cells)
+    vibrate(VibrationType.BRAILLE_COMMISSION)
     BrailleImeTypingSounds.play(service, BrailleImeTypingSounds.Key.CHARACTER)
     val added = if (after.startsWith(before)) after.substring(before.length) else after
     speak(added.ifBlank { BrailleTranslateUtils.getDotsText(service.resources, cell) })
@@ -673,6 +714,7 @@ class BrailleScreenInput(
     if (cells.isEmpty || findCellCount() >= MAX_CELLS) return
     findWords.add(BrailleWord(cells))
     cells.clear()
+    vibrate(VibrationType.SPACE_DELETE_OR_MOVE_CURSOR_OR_GRANULARITY)
     BrailleImeTypingSounds.play(service, BrailleImeTypingSounds.Key.SPACE)
     speak(service.getString(R.string.handwriting_space))
   }
@@ -681,28 +723,25 @@ class BrailleScreenInput(
   private fun deleteFindCell() {
     if (cells.isEmpty) {
       if (findWords.isEmpty()) {
-        speak(service.getString(R.string.handwriting_empty))
+        playDeleteBoundary()
         return
       }
       cells.append(findWords.removeAt(findWords.size - 1))
+      vibrate(VibrationType.DELETE)
       BrailleImeTypingSounds.play(service, BrailleImeTypingSounds.Key.DELETE)
-      speak(
-        service.getString(
-          R.string.template_text_removed,
-          service.getString(R.string.handwriting_space),
-        )
-      )
+      speakDeleted(service.getString(R.string.handwriting_space))
       return
     }
     val before = print(cells)
     val cell = cells.remove(cells.size() - 1)
     val after = print(cells)
+    vibrate(VibrationType.DELETE)
     BrailleImeTypingSounds.play(service, BrailleImeTypingSounds.Key.DELETE)
     val deleted =
       (if (before.startsWith(after)) before.substring(after.length) else before).ifBlank {
         BrailleTranslateUtils.getDotsText(service.resources, cell)
       }
-    speak(service.getString(R.string.template_text_removed, deleted))
+    speakDeleted(deleted)
   }
 
   private fun clearFind() {
@@ -710,11 +749,12 @@ class BrailleScreenInput(
     findWords.clear()
     cells.clear()
     if (text.isBlank()) {
-      speak(service.getString(R.string.handwriting_empty))
+      playDeleteBoundary()
       return
     }
+    vibrate(VibrationType.NEWLINE_OR_DELETE_WORD)
     BrailleImeTypingSounds.play(service, BrailleImeTypingSounds.Key.DELETE)
-    speak(service.getString(R.string.template_text_removed, text))
+    speakDeleted(text)
   }
 
   /** Looks for the text typed, or asks for it again when none is typed. */
@@ -724,6 +764,8 @@ class BrailleScreenInput(
       speak(service.getString(R.string.braille_find_prompt))
       return
     }
+    vibrate(VibrationType.NEWLINE_OR_DELETE_WORD)
+    BrailleImeTypingSounds.play(service, BrailleImeTypingSounds.Key.NEW_LINE)
     val forward = findForward
     val wrap = findWrap
     leaveFind()
@@ -813,6 +855,7 @@ class BrailleScreenInput(
     val before = print(cells)
     cells.append(cell)
     val after = print(cells)
+    vibrate(VibrationType.BRAILLE_COMMISSION)
     BrailleImeTypingSounds.play(service, BrailleImeTypingSounds.Key.CHARACTER)
     val added = if (after.startsWith(before)) after.substring(before.length) else after
     val echo = added.ifBlank { BrailleTranslateUtils.getDotsText(service.resources, cell) }
@@ -825,33 +868,65 @@ class BrailleScreenInput(
 
   private fun deleteCell() {
     if (cells.isEmpty) {
-      speak(service.getString(R.string.handwriting_empty))
+      playDeleteBoundary()
       return
     }
     val before = print(cells)
     val cell = cells.remove(cells.size() - 1)
     val after = print(cells)
+    vibrate(VibrationType.DELETE)
     BrailleImeTypingSounds.play(service, BrailleImeTypingSounds.Key.DELETE)
     val deleted =
       (if (before.startsWith(after)) before.substring(after.length) else before).ifBlank {
         BrailleTranslateUtils.getDotsText(service.resources, cell)
       }
     search.shorten(after)
-    speak(service.getString(R.string.template_text_removed, deleted))
+    speakDeleted(deleted)
   }
 
   private fun clear() {
     if (cells.isEmpty) {
-      speak(service.getString(R.string.handwriting_empty))
+      playDeleteBoundary()
       return
     }
     val text = print(cells)
     cells.clear()
     search.shorten("")
+    if (text.isBlank()) {
+      playDeleteBoundary()
+      return
+    }
+    vibrate(VibrationType.NEWLINE_OR_DELETE_WORD)
     BrailleImeTypingSounds.play(service, BrailleImeTypingSounds.Key.DELETE)
-    speak(
-      if (text.isBlank()) service.getString(R.string.handwriting_empty)
-      else service.getString(R.string.template_text_removed, text)
+    speakDeleted(text)
+  }
+
+  private fun vibrate(type: VibrationType) {
+    val enabled =
+      SharedPreferencesUtils.getBooleanPref(
+        prefs,
+        service.resources,
+        R.string.pref_vibration_key,
+        R.bool.pref_vibration_default,
+      )
+    if (enabled) {
+      BrailleImeVibrator.getInstance(service).vibrateDirect(type)
+    }
+  }
+
+  private fun playDeleteBoundary() {
+    vibrate(VibrationType.NOTHING_TO_DELETE)
+    pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(R.raw.complete))
+  }
+
+  private fun speakDeleted(text: String) {
+    pipeline.returnFeedback(
+      EVENT_ID_UNTRACKED,
+      DeleteFeedback.speechFeedback(
+        service,
+        text,
+        FeedbackItem.FLAG_NO_HISTORY or FeedbackItem.FLAG_FORCE_FEEDBACK_ALL,
+      ),
     )
   }
 

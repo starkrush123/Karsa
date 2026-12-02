@@ -72,8 +72,8 @@ public class EditBufferUtils {
   /** Speaks cleaned up deleted text. */
   public static void speakDelete(Context context, TalkBackSpeaker talkBackSpeaker, String text) {
     String speakText = SpeechCleanupUtils.cleanUp(context, text).toString();
-    talkBackSpeaker.speak(
-        context.getString(R.string.read_out_deleted, speakText), AnnounceType.INTERRUPT);
+    talkBackSpeaker.speakDeleted(
+        speakText, context.getString(R.string.read_out_deleted, speakText), AnnounceType.INTERRUPT);
   }
 
   private EditBufferUtils() {}
