@@ -8,8 +8,9 @@ as changed in the install dialog. Signing again replaces the old signature.
     tools/sign_script.py ~/Code/karsa-scripts/*.lua
     tools/sign_script.py --check ~/Code/karsa-scripts/*.lua
 
-The key is ~/.android/karsa-scripts-signing.pem (or $KARSA_SCRIPT_KEY), its password in the
-macOS Keychain item "Karsa script signing key" (or $KARSA_SCRIPT_KEY_PASSWORD).
+The key defaults to keys/karsa-scripts-signing.pem in this repository (or $KARSA_SCRIPT_KEY).
+Its password comes from $KARSA_SCRIPT_KEY_PASSWORD, the sibling .pass file
+(or $KARSA_SCRIPT_KEY_PASSWORD_FILE), or the macOS Keychain item "Karsa script signing key".
 """
 
 import argparse
@@ -25,12 +26,14 @@ import zipfile
 PREFIX = b"-- Karsa signature: "
 HEADER = b"Karsa script signature 1\n"
 MAIN = "main.lua"
-KEY = os.environ.get("KARSA_SCRIPT_KEY", os.path.expanduser("~/.android/karsa-scripts-signing.pem"))
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+KEY = os.environ.get("KARSA_SCRIPT_KEY", os.path.join(REPO_ROOT, "keys", "karsa-scripts-signing.pem"))
+PASSWORD_FILE = os.environ.get("KARSA_SCRIPT_KEY_PASSWORD_FILE", os.path.splitext(KEY)[0] + ".pass")
 KEYCHAIN_ITEM = "Karsa script signing key"
-# The key ScriptSignature.kt checks against, so that --check needs no password.
+# Matches ScriptSignature.kt so --check needs no password.
 PUBLIC_KEY = (
-    "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEX/hmvPKIkIBBtQvSevroddRdNGt5gr9hkcmjZubISke34ICwp6GkWzuZ"
-    "DotkGseH3oKZ7NnShYMsRz1agg67AA=="
+    "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE1vuo+cqqYfFwjtOviNdFJmOzyi7OGSr+GSF9XNa0sWmifzq5Bxrkydg0"
+    "qJTPDcbwl7tXmHQSoxOmZvNwR2EGKQ=="
 )
 
 
@@ -44,12 +47,18 @@ def openssl():
 def password():
     if "KARSA_SCRIPT_KEY_PASSWORD" in os.environ:
         return os.environ["KARSA_SCRIPT_KEY_PASSWORD"]
-    result = subprocess.run(
-        ["security", "find-generic-password", "-s", KEYCHAIN_ITEM, "-w"], capture_output=True, text=True
-    )
-    if result.returncode != 0 or not result.stdout.strip():
+    if os.path.exists(PASSWORD_FILE):
+        value = open(PASSWORD_FILE, encoding="utf-8").read().strip()
+        if value:
+            return value
+    if sys.platform == "darwin":
+        result = subprocess.run(
+            ["security", "find-generic-password", "-s", KEYCHAIN_ITEM, "-w"], capture_output=True, text=True
+        )
+        if result.returncode == 0 and result.stdout.strip():
+            return result.stdout.strip()
         sys.exit(f'No password from the Keychain item "{KEYCHAIN_ITEM}": {result.stderr.strip()}')
-    return result.stdout.strip()
+    sys.exit(f"No password found in $KARSA_SCRIPT_KEY_PASSWORD or {PASSWORD_FILE}")
 
 
 def split(main):

@@ -4,6 +4,7 @@ braille/brltty/src/phone/res/raw/keytables.zip
 
 ## special build files
 /AGENTS.md
+/keys/
 /.kotlin/
 local.properties
 .gradle/

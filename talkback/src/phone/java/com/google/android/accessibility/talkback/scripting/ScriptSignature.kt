@@ -44,10 +44,10 @@ object ScriptSignature {
   /** The most a signature line can hold after [PREFIX]; a P-256 signature is under 100 characters. */
   private const val MAX_SIGNATURE_CHARS = 200
 
-  /** Karsa's script signing key (EC P-256, X.509), SHA-256 0278323030068b4a…25a8bb. */
+  /** Karsa's script signing key (EC P-256, X.509), SHA-256 1ee8b9fccf2a92d3…8f700c. */
   private const val PUBLIC_KEY =
-    "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEX/hmvPKIkIBBtQvSevroddRdNGt5gr9hkcmjZubISke34ICwp6GkWzuZ" +
-      "DotkGseH3oKZ7NnShYMsRz1agg67AA=="
+    "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE1vuo+cqqYfFwjtOviNdFJmOzyi7OGSr+GSF9XNa0sWmifzq5Bxrkydg0" +
+      "qJTPDcbwl7tXmHQSoxOmZvNwR2EGKQ=="
 
   private val key: PublicKey by lazy {
     KeyFactory.getInstance("EC")
