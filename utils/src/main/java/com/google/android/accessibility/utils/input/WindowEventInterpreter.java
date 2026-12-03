@@ -34,6 +34,7 @@ import android.os.Looper;
 import android.os.Message;
 import android.os.SystemClock;
 import android.text.TextUtils;
+import android.util.LruCache;
 import android.util.SparseArray;
 import android.util.SparseLongArray;
 import android.view.Display;
@@ -415,9 +416,15 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
 
   /**
    * Returns the keyboard window's title without the title of a pane in it, such as Gboard's
-   * "Available alternatives" popup, so that the popup isn't announced as another keyboard.
+   * "Available alternatives" popup, so that the popup isn't announced as another keyboard. No
+   * keyboard window has no title: the text of a window state change without a window, which a
+   * launcher or the system can send as an app opens, would otherwise change the title of the
+   * keyboard that isn't there, and "keyboard hidden" would be spoken without a keyboard.
    */
   private @Nullable CharSequence getKeyboardWindowTitle(int windowId) {
+    if (windowId == WINDOW_ID_NONE) {
+      return null;
+    }
     @Nullable Window window = windowIdToData.get(windowId);
     if (window == null || !window.hasAccessibilityPane()) {
       return getWindowTitleInternal(windowId);
@@ -1594,7 +1601,19 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
     }
   }
 
+  /**
+   * App labels by package and language: every screen change asks for the label of each window's
+   * app, which is an IPC call to the package manager and loads the label from the app's resources.
+   */
+  private final LruCache<String, CharSequence> applicationLabels = new LruCache<>(32);
+
   private @Nullable CharSequence getApplicationLabel(CharSequence packageName) {
+    String key =
+        packageName + "|" + service.getResources().getConfiguration().getLocales().get(0);
+    CharSequence cached = applicationLabels.get(key);
+    if (cached != null) {
+      return cached;
+    }
     PackageManager packageManager = service.getPackageManager();
     if (packageManager == null) {
       return null;
@@ -1607,7 +1626,11 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
       return null;
     }
 
-    return packageManager.getApplicationLabel(applicationInfo);
+    CharSequence label = packageManager.getApplicationLabel(applicationInfo);
+    if (label != null) {
+      applicationLabels.put(key, label);
+    }
+    return label;
   }
 
   // /////////////////////////////////////////////////////////////////////////////////////

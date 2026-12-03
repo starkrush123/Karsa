@@ -21,6 +21,7 @@ import android.content.SharedPreferences;
 import android.content.res.Resources;
 import android.preference.PreferenceManager;
 import androidx.core.content.ContextCompat;
+import java.lang.ref.WeakReference;
 
 /** Utility methods for interacting with {@link SharedPreferences} objects. */
 public class SharedPreferencesUtils {
@@ -203,13 +204,36 @@ public class SharedPreferencesUtils {
    * backed by a standard credential-protected storage context.
    */
   public static SharedPreferences getSharedPreferences(Context context) {
+    // Cache default prefs per application context to avoid repeated device-protected context lookups.
+    Context app = context.getApplicationContext();
+    DefaultPreferences cached = defaultPreferences;
+    if (app != null && cached != null && cached.app.get() == app) {
+      return cached.prefs;
+    }
+    SharedPreferences prefs;
     Context deContext = ContextCompat.createDeviceProtectedStorageContext(context);
     if (deContext != null) {
-      return PreferenceManager.getDefaultSharedPreferences(deContext);
+      prefs = PreferenceManager.getDefaultSharedPreferences(deContext);
     } else {
-      return PreferenceManager.getDefaultSharedPreferences(context);
+      prefs = PreferenceManager.getDefaultSharedPreferences(context);
+    }
+    if (app != null) {
+      defaultPreferences = new DefaultPreferences(app, prefs);
+    }
+    return prefs;
+  }
+
+  private static final class DefaultPreferences {
+    final WeakReference<Context> app;
+    final SharedPreferences prefs;
+
+    DefaultPreferences(Context app, SharedPreferences prefs) {
+      this.app = new WeakReference<>(app);
+      this.prefs = prefs;
     }
   }
+
+  private static volatile DefaultPreferences defaultPreferences;
 
   /**
    * Gets the appropriate SharedPreferences depending on the device capabilities by {@code name}. On
@@ -235,6 +259,8 @@ public class SharedPreferencesUtils {
       Context deContext = ContextCompat.createDeviceProtectedStorageContext(context);
       deContext.moveSharedPreferencesFrom(
           context, PreferenceManager.getDefaultSharedPreferencesName(context));
+      // Android drops its instance of a moved file, so the one kept here goes too.
+      defaultPreferences = null;
     }
   }
 

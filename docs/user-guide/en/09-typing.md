@@ -32,6 +32,8 @@ Touch the keyboard and slide your finger over the keys. Karsa reads each key und
 
 With any method, you can also use split-tap: hold one finger on a key, and tap the screen with another finger to type it.
 
+Keyboards built on Android's open-source keyboard, such as HeliBoard, OpenBoard, FUTO Keyboard and Simple Keyboard, type the key under your finger themselves when you lift it, whatever the typing method. With these keyboards, Karsa doesn't type the key again on lift.
+
 On Android 13 and later, choosing **Hold finger to select any key, then lift**, **Hold finger to select any key, then lift. Double-tap for Enter, Done, or Send.** or **Tap any key to type it, or hold finger to select any key, then lift** sets **Typing focus delay** to 0.15 seconds. See [](#typing-focus-delay).
 
 #### Touch and hold a key {#typing-touch-and-hold}
@@ -64,7 +66,7 @@ You can also change the delay while you type with the **Typing focus delay** rea
 
 #### Swipes and the keyboard {#typing-swipes-keyboard}
 
-Swipes from an app, the status bar or the navigation bar never move focus into the keyboard. With any typing method except **Hold finger to select any key, then double-tap**, a swipe while focus is on a key goes on in the app, from the text field that you are typing in. With the double-tap method, swipes move through the keys. With **Typing** > **Swipe from key to key with every typing method** on, swipes move through the keys with every typing method. It is off by default. Swipes from inside the keyboard can still leave it.
+Swipes from an app, the status bar or the navigation bar never move focus into the keyboard. With any typing method except **Hold finger to select any key, then double-tap**, a swipe while focus is on a key goes on in the app, from the text field that you are typing in. With the double-tap method, swipes move through the keys. With **Typing** > **Swipe from key to key with every typing method** on, swipes move through the keys with every typing method. It is off by default. Swipes from inside the keyboard can still leave it. A swipe from an item of a list in the keyboard, such as a word suggestion or an emoji, moves through the list with every typing method.
 
 ### Keyboard echo {#typing-keyboard-echo}
 

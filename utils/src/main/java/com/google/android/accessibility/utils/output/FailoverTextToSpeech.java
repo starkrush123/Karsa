@@ -62,6 +62,7 @@ import android.util.Pair;
 import androidx.annotation.VisibleForTesting;
 import androidx.annotation.WorkerThread;
 import androidx.core.content.ContextCompat;
+import com.google.android.accessibility.utils.AudioModes;
 import com.google.android.accessibility.utils.BuildVersionUtils;
 import com.google.android.accessibility.utils.KeepScreenOn;
 import com.google.android.accessibility.utils.Logger;
@@ -875,7 +876,7 @@ public class FailoverTextToSpeech {
     // connect to system services
     initWakeLock(context);
     audioManager = (AudioManager) this.context.getSystemService(Context.AUDIO_SERVICE);
-    lastAudioMode = audioManager.getMode();
+    lastAudioMode = AudioModes.current(audioManager);
     telephonyManager = (TelephonyManager) this.context.getSystemService(Context.TELEPHONY_SERVICE);
   }
 
@@ -1355,7 +1356,7 @@ public class FailoverTextToSpeech {
    * seen shortly before. A voice call in an app has a call mode with no phone call.
    */
   private boolean callAudioEnding() {
-    int mode = audioManager.getMode();
+    int mode = AudioModes.current(audioManager);
     if (mode != AudioManager.MODE_IN_CALL && mode != AudioManager.MODE_IN_COMMUNICATION) {
       callModeOutlasted = false;
       return false;
@@ -2152,17 +2153,7 @@ public class FailoverTextToSpeech {
             suspendQueue.clear();
             for (SpeakRequest speakRequest : suspendQueueCopy) {
               LogUtils.d(TAG, "consume suspend queue speakRequest= %s: ", speakRequest);
-              mHandler.post(
-                  () -> {
-                    if (isReady()) {
-                      attemptSetLanguage(speakRequest.locale);
-                      ttsSpeak(
-                          speakRequest.text,
-                          speakRequest.queueMode,
-                          speakRequest.bundle,
-                          utteranceId);
-                    }
-                  });
+              mHandler.post(() -> speakSuspended(speakRequest));
             }
             mHandler.onUtteranceCompleted(utteranceId, /* success= */ true);
           } else if (state == SpeechCachePlayer.STATE_STOPPED) {
@@ -2172,6 +2163,21 @@ public class FailoverTextToSpeech {
       };
 
   private final List<SpeakRequest> suspendQueue = Collections.synchronizedList(new ArrayList<>());
+
+  /**
+   * Speaks a request that waited for cached speech, under its own utterance ID, so that its own
+   * start and end are reported. One the engine can't take is reported interrupted.
+   */
+  private void speakSuspended(SpeakRequest request) {
+    if (isReady()) {
+      attemptSetLanguage(request.locale);
+      if (ttsSpeak(request.text, request.queueMode, request.bundle, request.utteranceId)
+          == TextToSpeech.SUCCESS) {
+        return;
+      }
+    }
+    utteranceProgressCallback.onStop(request.utteranceId, true);
+  }
 
   /**
    * Speaks the text with cache if possible, otherwiase fallback to {@link
@@ -2453,7 +2459,7 @@ public class FailoverTextToSpeech {
 
   /** Whether a phone or voice call has the audio mode. */
   private boolean inCall() {
-    int mode = audioManager.getMode();
+    int mode = AudioModes.current(audioManager);
     return mode == AudioManager.MODE_IN_CALL || mode == AudioManager.MODE_IN_COMMUNICATION;
   }
 
@@ -2462,7 +2468,7 @@ public class FailoverTextToSpeech {
    * Backtalk wasn't looking counts from now.
    */
   private void checkAudioMode() {
-    int mode = audioManager.getMode();
+    int mode = AudioModes.current(audioManager);
     if (mode != lastAudioMode) {
       boolean callEnded =
           (lastAudioMode == AudioManager.MODE_IN_CALL

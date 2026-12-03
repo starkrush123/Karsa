@@ -119,5 +119,7 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
     private const val MAX_AUDIO_ENTRIES = 100
     /** Typing from the popup of alternative characters of Gboard 18.8 and later. */
     @JvmField val gboardPopup = ReportNotes(MAX_ENTRIES)
+    /** Touch exploration passthrough changes and unspoken direct navigation bar taps. */
+    @JvmField val passthrough = ReportNotes(MAX_ENTRIES)
   }
 }
