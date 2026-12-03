@@ -23,7 +23,8 @@ Saat pertama kali Anda menjalankan **Deskripsikan layar**, Karsa menampilkan dia
 
 **Deskripsi gambar dan layar** memiliki setelan berikut:
 
-- **Deskripsi gambar mendetail** (nonaktif secara default): **Deskripsikan gambar** mengirim gambar yang difokuskan ke layanan AI yang sedang digunakan, atau ke model di perangkat, untuk mendapatkan deskripsi lengkap.
+- **Deskripsi gambar mendetail** (nonaktif secara default): **Deskripsikan gambar** mengirim gambar yang difokuskan ke layanan AI untuk deskripsi, atau ke model di perangkat, untuk mendapatkan deskripsi lengkap.
+- **Layanan AI untuk deskripsi**: layanan AI dan model yang mendeskripsikan gambar dan layar, menjawab pertanyaan tentang keduanya, serta mendeskripsikan tampilan kamera di Pengenalan langsung. Lihat [](#descriptions-service-per-use).
 - **Deskripsi otomatis untuk teks dalam gambar**: Karsa membacakan teks dalam gambar saat fokus berpindah ke gambar tersebut. Pilih **Semua gambar**, **Hanya gambar tidak berlabel** (default), atau **Jangan deskripsikan gambar**. Teks dikenali di ponsel.
 - **Pengenalan teks Sirilik**: mengunduh dan menghapus model pengenalan teks untuk bahasa yang ditulis dalam aksara Sirilik, seperti Rusia, Ukraina, dan Serbia. Lihat [](#descriptions-cyrillic-text). Tidak tersedia di jam tangan.
 - **Pengenalan langsung**: membuka layar Pengenalan langsung. Lihat [](#descriptions-live-recognition). Hanya tersedia di perangkat dengan kamera.
@@ -112,9 +113,21 @@ Selama fokus belum berpindah, ketuk dua kali menjalankan tindakan yang terakhir 
 
 Karsa meminta izin kamera pada penggunaan pertama.
 
+#### Panduan pembingkaian {#descriptions-take-picture-framing}
+
+Saat **Panduan pembingkaian** aktif di **Deskripsi gambar dan layar** > **Ambil foto dan deskripsikan**, Karsa mencari teks di tampilan kamera sebelum memotret dan memberi tahu arah gerakan ponsel:
+
+1. Jalankan **Ambil foto dan deskripsikan**. Karsa mengucapkan "Arahkan kamera ke teks".
+2. Ikuti arahan yang diucapkan: "Geser ke kiri", "Geser ke kanan", "Geser ke atas", "Geser ke bawah", "Dekatkan kamera", "Jauhkan kamera", atau "Tahan diam".
+3. Setelah teks masuk bingkai dan ponsel diam sekitar satu detik, Karsa memutar suara dan mengambil foto.
+
+Tombol **Ambil foto** mengambil foto kapan saja. Jika tidak ada teks dalam 5 detik, Karsa mengucapkan "Teks tidak ditemukan" satu kali. Kotak centang **Panduan pembingkaian** di bawah tombol mengaktifkan atau menonaktifkan panduan langsung dari layar pemotretan.
+
+**Nyalakan senter saat gelap** bekerja saat **Panduan pembingkaian** aktif: jika sensor cahaya membaca di bawah 10 lux, Karsa menyalakan senter, lalu mematikannya saat foto diambil atau layar ditinggalkan.
+
 ### Layanan AI {#descriptions-ai-services}
 
-**Layanan AI**, di setelan utama Karsa, menentukan layanan yang mendeskripsikan gambar dan layar serta menjawab pertanyaan tentang keduanya. Layanan yang sama digunakan oleh Pengenalan langsung, terjemahan dengan opsi **Layanan AI**, dan fitur lain yang menggunakan AI.
+**Layanan AI**, di setelan utama Karsa, menentukan layanan yang mendeskripsikan gambar dan layar serta menjawab pertanyaan tentang keduanya. Layanan yang sama digunakan oleh Pengenalan langsung, terjemahan dengan opsi **Layanan AI**, dan fitur lain yang menggunakan AI. Deskripsi dan terjemahan masing-masing dapat memakai layanan berbeda; lihat [](#descriptions-service-per-use).
 
 Layar ini memiliki item berikut:
 
@@ -130,9 +143,21 @@ Layar ini memiliki item berikut:
 3. Pilih item kunci API, seperti **Kunci API Claude**. Jika layanan menyediakannya, pilih **Dapatkan kunci** untuk membuka situs web layanan tersebut dan membuat kunci. Tempel kunci lalu pilih **Simpan**.
 4. Pilih item model, seperti **Model Claude**. Karsa mengambil daftar model untuk kunci Anda. Pilih salah satu model, atau pilih **Masukkan nama model** lalu ketik namanya. Jika daftar tidak dapat diambil, Karsa menjelaskan alasannya dan membuka kolom untuk nama model.
 
+Daftar hanya menampilkan model yang menjawab permintaan obrolan dan, jika layanan menandainya, model yang menerima gambar. Model yang sedang digunakan selalu ditampilkan. Untuk memakai model lain, pilih **Masukkan nama model**.
+
 Suatu layanan dianggap sudah diatur setelah memiliki alamat, kunci API, dan model. Jika belum ada layanan lain yang digunakan, Karsa langsung memakai layanan tersebut begitu selesai diatur. Untuk menghapus kunci, kosongkan kolom lalu pilih **Simpan**. Jika layanan yang sedang digunakan kehilangan kunci atau modelnya, Karsa beralih ke layanan berikutnya yang sudah diatur. Jika tidak ada, Karsa beralih ke **Tidak ada**.
 
 Kunci API hanya tersimpan di ponsel. Setelan yang diekspor tidak menyertakannya. Lihat [](#profiles).
+
+#### Layanan AI untuk deskripsi dan terjemahan {#descriptions-service-per-use}
+
+Secara default, deskripsi dan terjemahan menggunakan layanan yang dipilih di **Layanan AI**. Anda dapat memilih layanan dan model terpisah untuk keduanya:
+
+1. Buka **Deskripsi gambar dan layar** > **Layanan AI untuk deskripsi**, atau **Terjemahan** > **Layanan AI untuk terjemahan**.
+2. Pilih layanan yang sudah diatur, atau pilih **Sama dengan Layanan AI**.
+3. Untuk layanan tersebut, pilih modelnya: **Model di setelan** _layanan_, model dari daftar layanan, atau **Masukkan nama model**.
+
+Saat **Gunakan AI di perangkat** aktif, model di perangkat tetap menjawab keduanya. Jika layanan yang dipilih belum siap lagi, Karsa kembali ke layanan di **Layanan AI**.
 
 #### Memilih layanan AI {#descriptions-choose-service}
 
@@ -170,6 +195,8 @@ Saat **Gunakan AI di perangkat** aktif, **Deskripsikan gambar**, **Deskripsikan 
 4. Setelah unduhan selesai, aktifkan **Gunakan AI di perangkat**.
 
 **Gemma 4 E2B** adalah model yang disarankan, dan menjadi default di ponsel yang memorinya mencukupi. Di ponsel lain, default-nya adalah model terbesar yang muat. Model eksperimental mungkin tidak bekerja dengan baik.
+
+Beberapa model hanya mendukung sebagian bahasa. Jika bahasa ponsel tidak didukung oleh model dan bahasa tersebut sudah diunduh di **Terjemahan** > **Bahasa di perangkat**, Karsa menerjemahkan pertanyaan ke bahasa Inggris di ponsel dan menerjemahkan jawabannya kembali ke bahasa ponsel untuk **Deskripsikan gambar**, **Deskripsikan layar**, pertanyaan, dan Pengenalan langsung. Lihat [](#translation-on-device).
 
 Selama model diunduh, item tersebut menampilkan progres dan sisa waktu. Karsa mengumumkan setiap kali unduhan mencapai seperempat bagian, lalu mengucapkan "Model diunduh" di akhir. Sebuah notifikasi juga menampilkan progresnya. Ketuk item untuk menghentikan unduhan. Saat Anda memulainya lagi, unduhan dilanjutkan dari titik terakhir. Karsa memeriksa file yang diunduh dan menghapusnya jika tidak cocok dengan modelnya.
 
@@ -231,11 +258,29 @@ Saat layar terbuka:
 - Ketuk dengan dua jari: menghentikan ucapan dan membacakan hasil berikutnya.
 - Gosok dengan dua jari: menonaktifkan semua mode dan menutup layar.
 
-Hasil dibacakan dengan suara Karsa, termasuk saat audio lain sedang diputar. Mikrofon tidak digunakan. Meninggalkan layar, mengunci ponsel, menjeda Karsa, atau menonaktifkan semua mode akan mematikan kamera.
+Hasil dibacakan dengan suara Karsa, termasuk saat audio lain sedang diputar. Mikrofon hanya digunakan oleh **Diktekan pertanyaan**. Meninggalkan layar, mengunci ponsel, menjeda Karsa, atau menonaktifkan semua mode akan mematikan kamera.
+
+#### Senter {#descriptions-live-recognition-torch}
+
+Pada perangkat dengan senter kamera belakang, layar Pengenalan langsung menampilkan dua kotak centang:
+
+- **Senter**: menyalakan atau mematikan senter saat kamera aktif.
+- **Nyalakan senter saat gelap** (nonaktif secara default): saat kamera aktif, Karsa menyalakan senter ketika sensor cahaya membaca di bawah 10 lux, dan mematikannya saat mencapai 50 lux. Memilih **Senter** secara manual menghentikan mode otomatis sampai kamera mati. Senter tidak menyala otomatis saat **Tingkat cahaya** atau **Nada tingkat cahaya** aktif.
+
+Senter mati otomatis bersama kamera saat layar ditinggalkan, ponsel dikunci, Karsa dijeda atau berhenti, atau semua mode kamera dimatikan.
+
+#### Tanya {#descriptions-live-recognition-ask}
+
+Saat **Tanya** aktif, layar Pengenalan langsung menampilkan kolom **Pertanyaan** di bawahnya dengan dua tombol:
+
+- **Tetapkan pertanyaan**: menjadikan teks di kolom sebagai pertanyaan aktif. Tombol **Selesai** di keyboard melakukan hal yang sama.
+- **Diktekan pertanyaan**: merekam pertanyaan dengan dikte Karsa yang berhenti setelah jeda bicara, lalu menetapkannya. **Hentikan dikte** menghentikan perekaman. Karsa meminta izin mikrofon pada penggunaan pertama.
+
+Pertanyaan dikirim bersama setiap gambar kamera dan jawabannya dibacakan. Jawaban yang sama tidak dibacakan ulang selama 30 detik. Saat **Tanya** diaktifkan, Karsa mengucapkan pertanyaan aktif atau **Belum ada pertanyaan**.
 
 #### Apa yang mendeskripsikan tampilan kamera {#descriptions-live-recognition-ai}
 
-**Pemandangan**, **Tunjuk dan Baca**, **Deteksi orang**, dan **Deteksi pintu** menggunakan sumber yang sama dengan **Deskripsikan gambar**:
+**Pemandangan**, **Tunjuk dan Baca**, **Deteksi orang**, **Deteksi pintu**, dan **Tanya** menggunakan sumber yang sama dengan **Deskripsikan gambar**:
 
 - Jika **Gunakan AI di perangkat** aktif, Karsa memakai model di ponsel. Tidak ada data yang keluar dari ponsel.
 - Jika tidak, Karsa memakai layanan AI yang sedang digunakan, seperti Karsa Pro atau Claude. Layanan ini menerima gambar kamera setiap beberapa detik.

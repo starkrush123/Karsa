@@ -86,6 +86,7 @@ Buka **Skrip** lalu pilih skripnya. Halamannya berisi:
 - **Edit kode**: mengubah kode skrip. Tidak ditampilkan untuk skrip yang dibuat di pembuat skrip. Lihat [](#scripts-code).
 - **Edit di pembuat skrip**, untuk skrip yang dibuat di pembuat skrip, atau **Salin ke pembuat skrip** untuk skrip lain. Lihat [](#scripts-builder-manage).
 - **Ubah dengan Karsa Pro**: ditampilkan untuk skrip yang dibuat di pembuat skrip, dengan Karsa Pro. Lihat [](#scripts-builder-pro).
+- **Bagikan**: mengirim file skrip ke aplikasi lain melalui lembar berbagi Android, berupa file `.lua` atau `.zip` untuk skrip dengan beberapa file. File tersebut dapat diinstal melalui **Impor skrip**.
 - **Kompatibilitas**: ditampilkan jika skrip dibuat untuk versi Karsa yang berbeda.
 - **Buka halaman beranda**: membuka halaman web skrip setelah Anda mengonfirmasi alamatnya.
 - **Setelan**: setelan milik skrip, jika ada.
@@ -93,7 +94,7 @@ Buka **Skrip** lalu pilih skripnya. Halamannya berisi:
 - **Perintah**: perintah milik skrip beserta gerakan dan tombolnya. Lihat [](#scripts-commands).
 - **Jalankan lebih awal** dan **Jalankan lebih akhir**: urutan skrip yang mengubah ucapan yang sama. Skrip aplikasi selalu dijalankan lebih dulu.
 - **Log**: output dan error skrip sejak Karsa mulai berjalan. Lihat [](#scripts-log).
-- **Hapus data tersimpan**: menghapus data yang disimpan oleh skrip.
+- **Hapus data tersimpan**: menghapus data yang disimpan oleh skrip setelah Anda mengonfirmasi.
 - **Hapus**: menghapus skrip beserta kode, data, dan setelannya setelah Anda mengonfirmasi.
 
 #### Melihat dan mengedit kode skrip {#scripts-code}

@@ -2897,4 +2897,42 @@
     <string name="karsa_quick_settings_reset_confirm_title">Kembalikan Setelan cepat Karsa ke default?</string>
     <string name="karsa_quick_settings_reset_confirm_message">Tindakan ini mengembalikan daftar item dan urutannya ke bawaan.</string>
     <string name="karsa_quick_settings_reset_confirm_button">Kembalikan</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">Tambahkan frasa terakhir yang diucapkan ke papan klip</string>
+    <string name="shortcut_copy_to_start_of_document">Salin hingga awal dokumen</string>
+    <string name="shortcut_copy_to_end_of_document">Salin hingga akhir dokumen</string>
+    <string name="shortcut_delete_to_start_of_document">Hapus hingga awal dokumen</string>
+    <string name="shortcut_delete_to_end_of_document">Hapus hingga akhir dokumen</string>
+    <string name="document_edge_edit_no_cursor">Tidak ada kursor di kotak ini</string>
+    <string name="shortcut_previous_keyboard">Keyboard sebelumnya</string>
+    <string name="continuous_copy_started">Menyalin. Sentuh layar untuk berhenti.</string>
+    <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g> dari <xliff:g id="total" example="17">%2$d</xliff:g> dipilih</string>
+    <string name="continuous_copy_stopped_selected">Penyalinan dihentikan, <xliff:g id="selected" example="15">%1$d</xliff:g> dari <xliff:g id="total" example="17">%2$d</xliff:g> dipilih</string>
+    <plurals name="continuous_copy_save_characters">
+        <item quantity="other">Simpan, <xliff:g id="count" example="1,234">%1$s</xliff:g> karakter</item>
+    </plurals>
+    <string name="continuous_copy_check_scope">Kotak centang mengubah</string>
+    <string name="continuous_copy_check_item">Item ini</string>
+    <string name="continuous_copy_check_item_and_below">Item ini dan semua di bawahnya</string>
+    <string name="continuous_copy_check_same_type">Semua item bertipe sama</string>
+    <plurals name="confirm_delete_all">
+        <item quantity="other">Hapus semua <xliff:g id="count" example="12">%d</xliff:g> item?</item>
+    </plurals>
+    <plurals name="confirm_delete_checked">
+        <item quantity="other">Hapus <xliff:g id="count" example="3">%d</xliff:g> item?</item>
+    </plurals>
+    <string name="confirm_delete">Hapus</string>
+    <string name="clipboard_history_search_hint">Cari histori papan klip</string>
+    <string name="clipboard_history_settings">Setelan</string>
+    <string name="clipboard_history_max_entries">Jumlah maksimum teks, 1 hingga <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">Lama simpan (hari)</string>
+    <string name="clipboard_history_days_unlimited">Tanpa batas</string>
+    <plurals name="clipboard_history_search_results">
+        <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> teks</item>
+    </plurals>
+    <string name="karsa_keyboard_delete_learned_words_confirm">Hapus semua kata yang dipelajari?</string>
+    <string name="title_pref_ai_descriptions_service">Layanan AI untuk deskripsi</string>
+    <string name="title_pref_ai_translation_service">Layanan AI untuk terjemahan</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model">Model di setelan <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
+    <string name="live_recognition_torch">Senter</string>
 </resources>

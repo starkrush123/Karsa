@@ -27,6 +27,10 @@ Sentuh keyboard dan geser jari Anda di atas tombol-tombolnya. Karsa membacakan s
    - **Tahan jari untuk memilih tombol, lalu angkat**: mengangkat jari Anda mengetikkan tombol apa saja. Metode ini memiliki jeda paling rendah.
    - **Tahan jari untuk memilih tombol mana saja, lalu angkat. Ketuk dua kali untuk Enter, Selesai, atau Kirim.**: mengangkat jari Anda mengetikkan tombol apa saja kecuali tombol yang mengirim atau menyerahkan, seperti Enter, Selesai, Kirim, Cari, atau Buka, yang memerlukan ketuk dua kali. Karsa mengenali tombol ini di Gboard. Di keyboard lain, setiap tombol diketik saat Anda mengangkat jari.
    - **Ketuk tombol apa saja untuk mengetiknya, atau tahan jari untuk memilih tombol apa saja, lalu angkat**: ketukan cepat pada tombol langsung mengetiknya, sehingga huruf ganda yang diketik cepat langsung terketik dua kali. Menahan jari di keyboard menjelajahi tombol-tombol, dan mengangkatnya mengetikkan tombol di bawah jari. Metode ini tersedia di Android 13 dan yang lebih baru.
+   - **Ketuk atau angkat jari di tombol apa saja untuk mengetiknya, tanpa gestur di keyboard**: sentuhan yang dimulai di keyboard tidak pernah dianggap gestur, sehingga Karsa langsung membacakan tombol di bawah jari tanpa menunggu **Penundaan fokus pengetikan**. Mengangkat jari mengetik tombol, sehingga ketukan juga mengetiknya. Ketuk terpisah tetap berfungsi. Geseran dan ketuk dua kali yang dimulai di keyboard tidak melakukan apa pun. Metode ini tersedia di Android 13 dan yang lebih baru.
+   - **Ketuk atau angkat jari di tombol apa saja untuk mengetiknya, tanpa eksplorasi sentuhan di keyboard**: sentuhan diteruskan langsung ke keyboard seperti saat Karsa nonaktif. Mengetuk atau mengangkat jari di sebuah tombol langsung mengetiknya. Tombol di bawah jari tidak dibacakan; karakter yang diketik dibacakan sesuai setelan **Mengetik** > **Gema keyboard**. Gestur dan jelajah sentuh tetap bekerja di luar keyboard. Keyboard milik Karsa tetap menggunakan jelajah sentuh. Metode ini tersedia di Android 11 dan yang lebih baru.
+
+Keyboard berbasis keyboard sumber terbuka Android, seperti HeliBoard, OpenBoard, FUTO Keyboard, dan Simple Keyboard, mengetik tombol di bawah jari saat jari diangkat tanpa bergantung pada metode pengetikan. Pada keyboard ini, Karsa tidak mengetik tombol tersebut dua kali.
 
 Dengan metode mana pun, Anda juga dapat menggunakan ketuk terpisah (split-tap): tahan satu jari pada tombol, lalu ketuk layar dengan jari lain untuk mengetiknya.
 
@@ -137,27 +141,36 @@ Grup **Pengeditan teks** pada **Perintah** juga memiliki:
 - **Kirim teks**: menekan tombol yang mengirim atau menyerahkan teks di keyboard, seperti Kirim, Cari, atau Selesai.
 - **Baris baru**: melakukan hal yang sama seperti Enter. Di kolom teks dengan beberapa baris, perintah ini mengetikkan baris baru di posisi kursor, dan Karsa mengucapkan "Baris baru". Di kolom teks satu baris, perintah ini menjalankan tindakan kolom, seperti Cari atau Berikutnya, atau jika tidak ada, melakukan hal yang sama seperti **Kirim teks**. Melalui suara, juga "paragraf baru" atau "tekan enter".
 - **Hapus teks**: menghapus semua teks di kolom teks.
+- **Salin hingga awal dokumen** dan **Salin hingga akhir dokumen**: menyalin teks dari kursor (atau dari bagian yang dipilih) hingga awal atau akhir teks di kolom teks.
+- **Hapus hingga awal dokumen** dan **Hapus hingga akhir dokumen**: menghapus teks dari kursor hingga awal atau akhir teks di kolom teks, lalu Karsa membacakan teks yang dihapus. Keduanya hanya bekerja di kolom yang sedang diketik; jika tidak ada kursor, Karsa mengucapkan "Tidak ada kursor di kotak ini". Keempat perintah ini tidak bekerja di kolom sandi. Jika kursor sudah berada di awal atau akhir, Karsa mengucapkan "Awal kolom" atau "Akhir kolom".
 - **Jumlah karakter**: membacakan panjang teks, seperti "12 karakter, 3 kata". Di kolom sandi, hanya karakter yang dihitung.
 - **Baca kolom teks**: membacakan seluruh teks dalam kolom teks, atau "Kosong" beserta petunjuknya jika tidak ada teks.
 - **Saran ejaan/tata bahasa**: membuka saran untuk kesalahan ketik di posisi kursor. Kontrol pembacaan **Periksa tata bahasa** berpindah di antara kesalahan ketik.
 - **Dikte**: lihat [](#typing-dictate).
 - **Mulai pengeditan suara**: merekam perintah suara untuk kolom teks satu per satu. Lihat [](#voice-commands-editing).
 - **Ganti keyboard**: beralih ke keyboard berikutnya. Tersedia di Android 11 dan yang lebih baru.
+- **Keyboard sebelumnya**: beralih ke keyboard sebelum keyboard saat ini, berlawanan arah dengan **Ganti keyboard**. Tersedia di Android 11 dan yang lebih baru.
 - **Telusuri emoji**, **Pilih simbol**, **Aktifkan atau nonaktifkan mode pengeditan**, **Eja kolom sandi**, **Saran kata berikutnya**, **Saran kata sebelumnya**, dan **Ketik saran kata**: perintah dari Keyboard Karsa. Lihat [](#keyboards).
 
 Tidak satu pun perintah ini memiliki gerakan secara default. Untuk menetapkan gerakan, lihat [](#commands).
 
+#### Perintah saat fokus di luar kolom teks {#typing-editing-no-field}
+
+Saat fokus tidak berada di kolom teks, **Tempel**, **Potong**, **Hapus teks**, **Baris baru**, **Pindahkan kursor ke awal**, **Pindahkan kursor ke akhir**, **Salin hingga awal dokumen**, **Salin hingga akhir dokumen**, **Hapus hingga awal dokumen**, **Hapus hingga akhir dokumen**, **Jumlah karakter**, dan **Baca kolom teks** bekerja pada kolom teks yang memiliki fokus input, atau kolom teks pertama di jendela saat ini dalam urutan baca. Fokus tidak berpindah. Jika tidak ada kolom teks di layar, Karsa mengucapkan "Tidak dapat diedit".
+
 ### Histori papan klip {#typing-clipboard-history}
 
-Karsa menyimpan histori hingga 50 teks yang disalin, dari yang terbaru. Setiap teks disimpan hingga 200.000 karakter, dan histori secara keseluruhan hingga 1.000.000 karakter: teks lama yang melebihi batas itu dihapus. **Tambahkan ke papan klip** juga berhenti pada 200.000 karakter. Histori ini menyimpan teks yang disalin Karsa, dan teks yang disalin aplikasi lain saat jendela Karsa memiliki fokus. Android tidak mengizinkan aplikasi membaca papan klip di latar belakang, jadi dengan Shizuku atau root, tombol alih **Tambahkan salinan dari aplikasi lain** di bagian atas histori akan menambahkan setiap teks yang disalin oleh aplikasi lain. Histori disimpan terpisah dari setelan dan tidak disertakan dalam cadangan setelan.
+Karsa menyimpan histori teks yang disalin dari yang terbaru, maksimal 50 teks kecuali diubah di **Setelan** histori. Setiap teks disimpan hingga 200.000 karakter, dan histori secara keseluruhan hingga 1.000.000 karakter: teks lama yang melebihi batas itu dihapus. **Tambahkan ke papan klip** juga berhenti pada 200.000 karakter. Histori ini menyimpan teks yang disalin Karsa, dan teks yang disalin aplikasi lain saat jendela Karsa memiliki fokus. Android tidak mengizinkan aplikasi membaca papan klip di latar belakang, jadi dengan Shizuku atau root, tombol alih **Tambahkan salinan dari aplikasi lain** di dalam **Setelan** histori akan menambahkan setiap teks yang disalin oleh aplikasi lain. Histori disimpan terpisah dari setelan dan tidak disertakan dalam cadangan setelan.
 
 Untuk membuka histori, jalankan **Histori papan klip**, dari perintah **Pengeditan teks** atau **Menu pengeditan**. Histori terbuka di atas layar saat ini.
 
+- Kolom pencarian di bagian atas hanya menampilkan teks yang memuat kata yang Anda ketik, tanpa membedakan huruf besar atau kecil, lalu Karsa membacakan jumlah teks yang ditemukan. Kosongkan kolom untuk menampilkan semua teks lagi. Selama pencarian, **Pilih** dan **Ekspor ke file** memakai teks hasil pencarian, dan **Hapus histori** disembunyikan.
+- **Setelan** mengatur jumlah maksimum teks (1 hingga 5.000), lama simpan dalam hari (kosongkan untuk tanpa batas), dan tombol alih **Tambahkan salinan dari aplikasi lain** saat Shizuku atau root aktif.
 - Ketuk dua kali teks untuk menempelkannya ke kolom teks tempat histori dibuka. Jika histori dibuka tanpa kolom teks, ketuk dua kali akan membuka tindakan teks tersebut.
 - Ketuk dua kali lalu tahan teks untuk membuka tindakannya: **Tempel**, **Salin** lagi, **Tambahkan ke papan klip**, **Edit** teksnya, **Ekspor ke file**, atau **Hapus**. Tindakan ini juga ada di **Tindakan** setiap teks.
 - **Pilih** menampilkan teks sebagai kotak centang. Ketuk dua kali teks untuk mencentangnya, lalu pilih **Hapus** atau **Ekspor ke file** untuk teks yang dicentang.
 - **Ekspor ke file** menyimpan seluruh histori sebagai file teks. Beberapa teks dipisahkan oleh baris berisi tiga tanda hubung di antara baris kosong.
-- **Hapus histori** menghapus semua teks.
+- **Hapus histori** menghapus semua teks setelah Anda mengonfirmasi.
 
 Untuk menempel tanpa membuka histori, tambahkan kontrol pembacaan **Histori papan klip**, di grup **Tindakan untuk item saat ini** pada **Kontrol pembacaan**. Di kolom teks, geser ke atas atau ke bawah untuk menelusuri teks dalam histori, lalu ketuk dua kali untuk menempelkan teks yang terakhir dibacakan Karsa. Kontrol pembacaan ini nonaktif secara default. Lihat [](#commands).
 
@@ -166,9 +179,10 @@ Untuk menempel tanpa membuka histori, tambahkan kontrol pembacaan **Histori papa
 Perintah-perintah ini berada di grup **Pengeditan teks** pada **Perintah**:
 
 - **Salin frasa yang terakhir diucapkan**: menyalin teks terakhir yang dibacakan Karsa. Secara default, ketuk tiga kali dengan tiga jari menjalankannya.
+- **Tambahkan frasa terakhir yang diucapkan ke papan klip**: menambahkan teks terakhir yang dibacakan Karsa ke akhir teks di papan klip pada baris baru, sama seperti **Tambahkan ke papan klip**.
 - **Pilih frasa yang terakhir diucapkan kata demi kata**: membuka daftar kata dari frasa terakhir, agar Anda dapat mencentang kata yang ingin disalin.
 - **Salin teks dari layar**: membuka daftar teks di layar, dibagi menjadi alamat dan nomor, karakter, kata, atau paragraf, agar Anda dapat mencentang bagian yang ingin disalin. Lihat [](#reading-copy-text).
-- **Salin berkelanjutan**: memindahkan fokus dari item yang difokuskan melewati setiap item setelahnya, tanpa ucapan, menggulir daftar dan halaman di sepanjang jalan, dan mengumpulkan teks setiap item. Sentuh layar, tekan tombol, atau jalankan perintah lain untuk berhenti. Di akhir, setiap teks ditampilkan dengan kotak centang. Centang teks yang ingin disalin, lalu pilih **Simpan**. Salin berkelanjutan berhenti setelah 2.000 item atau 10 menit.
+- **Salin berkelanjutan**: memindahkan fokus dari item yang difokuskan melewati setiap item setelahnya, tanpa ucapan, menggulir daftar dan halaman di sepanjang jalan, dan mengumpulkan teks setiap item. Karsa mengucapkan "Menyalin" saat mulai dan memutar suara gulir setiap kali menggulir. Sentuh layar, tekan tombol, atau jalankan perintah lain untuk berhenti; judul jendela lalu diawali "Penyalinan dihentikan". Di akhir, setiap teks ditampilkan dengan kotak centang; centang teks yang ingin disalin lalu pilih **Simpan**. Judul menampilkan jumlah teks yang dipilih, dan tombol **Simpan** menampilkan jumlah karakternya. **Kotak centang mengubah** menentukan item mana yang berubah saat kotak dicentang: **Item ini**, **Item ini dan semua di bawahnya**, atau **Semua item bertipe sama**. **Pilih lagi** menutup jendela dan melanjutkan pengumpulan setelah teks terakhir. Salin berkelanjutan berhenti setelah 2.000 item atau 10 menit.
 
 Dalam daftar-daftar ini, tindakan **Mulai pemilihan** dan **Akhiri pemilihan** pada sebuah item mencentang setiap item di antara dua item. Ketuk dua kali lalu tahan pada sebuah item melakukan hal yang sama.
 

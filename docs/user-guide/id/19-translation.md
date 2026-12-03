@@ -25,7 +25,7 @@ Hasil terjemahan ditambahkan ke riwayat ucapan, sehingga perintah untuk mengulan
 Layanan yang tersedia adalah:
 
 - **Di perangkat**: menerjemahkan di ponsel menggunakan bahasa yang telah diunduh. Default di ponsel. Tidak tersedia di jam tangan. Lihat [](#translation-on-device).
-- **Layanan AI**: menggunakan model AI di perangkat jika **Gunakan AI di perangkat** aktif. Jika tidak, layanan ini menggunakan layanan AI yang sedang dipakai di **Layanan AI**, seperti Karsa Pro, Gemini, atau Claude. Default di jam tangan. Lihat [](#descriptions-ai-services).
+- **Layanan AI**: menggunakan model AI di perangkat jika **Gunakan AI di perangkat** aktif. Jika tidak, layanan ini menggunakan pilihan pada **Layanan AI untuk terjemahan** di bawah **Layanan terjemahan**: **Sama dengan Layanan AI** (default) memakai layanan AI yang aktif di **Layanan AI**, seperti Gemini atau Claude, atau pilih layanan lain yang sudah diatur beserta modelnya. Default di jam tangan. Lihat [](#descriptions-service-per-use).
 - **Google Cloud Translation**, **DeepL**, dan **Microsoft Translator**: memerlukan kunci API Anda sendiri dari masing-masing layanan.
 - **LibreTranslate**: memerlukan alamat server LibreTranslate, seperti `https://libretranslate.com` atau server Anda sendiri, serta kunci API jika server membutuhkannya.
 
