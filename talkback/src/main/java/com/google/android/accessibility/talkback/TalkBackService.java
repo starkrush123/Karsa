@@ -380,6 +380,7 @@ import com.google.android.accessibility.utils.input.HiddenFieldEcho;
 import com.google.android.accessibility.utils.input.NonmodalAlertEventInterpreter;
 import com.google.android.accessibility.utils.input.ScrollEventInterpreter;
 import com.google.android.accessibility.utils.input.SelectionEventInterpreter;
+import com.google.android.accessibility.utils.input.SpokenTyping;
 import com.google.android.accessibility.utils.input.TextCursorTracker;
 import com.google.android.accessibility.utils.input.TextEventFilter;
 import com.google.android.accessibility.utils.input.TextEventFilter.TypingInput;
@@ -920,6 +921,9 @@ public class TalkBackService extends AccessibilityServiceCompat
   private DisplayMonitor displayMonitor;
   private ProcessorEventQueue processorEventQueue;
   private ProcessorPhoneticLetters processorPhoneticLetters;
+
+  /** Characters the braille keyboard said as it typed them, so the app's report isn't echoed. */
+  private final SpokenTyping brailleKeyboardSpokenTyping = new SpokenTyping();
 
   private BrailleDisplay brailleDisplay;
   private BrailleImeForTalkBackProvider brailleImeForTalkBackProvider;
@@ -2782,6 +2786,11 @@ public class TalkBackService extends AccessibilityServiceCompat
     return globalVariables;
   }
 
+  /** Says phonetic letters, null before the service is set up. */
+  public @Nullable ProcessorPhoneticLetters getProcessorPhoneticLetters() {
+    return processorPhoneticLetters;
+  }
+
   /**
    * Returns the controller of the exit watermark, or null before the service is connected. Settings
    * screens can resume in that time, such as when they are opened as Backtalk restarts.
@@ -4017,6 +4026,8 @@ public class TalkBackService extends AccessibilityServiceCompat
     textEventFilter.setEchoSuppressor(eventTime -> HandwritingKeyboardHost.isTyping());
     // So does a keyboard that speaks through Karsa and says so.
     textEventFilter.setOnScreenKeyboardEchoSuppressor(() -> KeyboardSpeech.isTypingSpoken(this));
+    // The braille keyboard says the characters it types before the app reports them.
+    textEventFilter.setBrailleKeyboardSpokenTyping(brailleKeyboardSpokenTyping);
     // Dictation that speaks the text it types.
     // And edits that say what they changed, such as text typed by voice.
     textEventFilter.setTextChangeSuppressor(
@@ -4199,7 +4210,8 @@ public class TalkBackService extends AccessibilityServiceCompat
             focusFinder);
 
     TalkBackForBrailleCommon talkBackForBrailleCommon =
-        new TalkBackForBrailleCommonImpl(this, pipeline.getFeedbackReturner());
+        new TalkBackForBrailleCommonImpl(
+            this, pipeline.getFeedbackReturner(), brailleKeyboardSpokenTyping);
 
     brailleDisplay =
         new BrailleDisplay(

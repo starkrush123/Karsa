@@ -65,10 +65,14 @@ public class BrailleImeGestureController {
   }
 
   public String performTyping(BrailleCharacter brailleChar) {
-    String result = brailleImeActor.performTyping(brailleChar);
+    String result =
+        brailleImeActor.performTyping(
+            brailleChar,
+            () -> {
+              BrailleImeVibrator.getInstance(context).vibrate(VibrationType.BRAILLE_COMMISSION);
+              BrailleImeTypingSounds.play(context, BrailleImeTypingSounds.Key.CHARACTER);
+            });
     brailleImeAnalytics.logTotalBrailleCharCount(1);
-    BrailleImeVibrator.getInstance(context).vibrate(VibrationType.BRAILLE_COMMISSION);
-    BrailleImeTypingSounds.play(context, BrailleImeTypingSounds.Key.CHARACTER);
     return result;
   }
 

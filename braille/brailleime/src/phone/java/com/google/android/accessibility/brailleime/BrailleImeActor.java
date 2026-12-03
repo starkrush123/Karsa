@@ -43,6 +43,7 @@ import com.google.android.accessibility.braille.common.BrailleImeAction;
 import com.google.android.accessibility.braille.common.FeedbackManager;
 import com.google.android.accessibility.braille.common.ImeConnection;
 import com.google.android.accessibility.braille.common.translate.EditBuffer;
+import com.google.android.accessibility.braille.common.translate.EditBufferUnContracted;
 import com.google.android.accessibility.braille.common.translate.EditBufferUtils;
 import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
 import com.google.android.accessibility.braille.interfaces.ScreenReaderActionPerformer.ScreenReaderAction;
@@ -137,19 +138,33 @@ public class BrailleImeActor {
     this.handler = new Handler();
   }
 
+  /**
+   * Types [brailleChar]. [feedback], the typing sound and vibration, runs once earlier speech is
+   * stopped and before the cell is translated and sent to the field.
+   */
   @Nullable
-  public String performTyping(BrailleCharacter brailleChar) {
+  public String performTyping(BrailleCharacter brailleChar, Runnable feedback) {
     if (!callback.isConnectionValid()) {
       return null;
     }
     talkBackForBrailleIme.interruptSpeak();
+    feedback.run();
     if (talkBackForBrailleIme.isCurrentGranularityTypoCorrection()) {
       talkBackForBrailleIme.resetGranularity();
     }
     BufferedBrailleSession buffered = callback.getBufferedSession();
     if (buffered != null && buffered.isActive()) {
       buffered.beginOperation();
-      String result = callback.getEditBuffer().appendBraille(callback.getImeConnection(), brailleChar);
+      ImeConnection bufferedConnection = callback.getImeConnection();
+      // Buffered typing speaks its own diff below; silence EditBufferUnContracted early echo.
+      if (callback.getEditBuffer() instanceof EditBufferUnContracted) {
+        bufferedConnection =
+            new ImeConnection(
+                bufferedConnection.inputConnection,
+                bufferedConnection.editorInfo,
+                ImeConnection.AnnounceType.SILENCE);
+      }
+      String result = callback.getEditBuffer().appendBraille(bufferedConnection, brailleChar);
       speakBufferedTypingDiff(buffered.consumeOperationDiff(), /* includeWordEcho= */ false);
       return result;
     }

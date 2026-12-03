@@ -29,6 +29,9 @@ public interface TalkBackForBrailleCommon {
     speak(deletedText, delayMs, speakOptions);
   }
 
+  /** Speaks text typed by the braille keyboard and suppresses duplicate echo from the app event. */
+  void speakTyped(CharSequence text);
+
   /** Gets TalkBack's feedback controller. */
   FeedbackController getFeedBackController();
 }

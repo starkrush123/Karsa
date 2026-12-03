@@ -48,6 +48,11 @@ public interface TalkBackSpeaker {
     speak(fallbackText, announceType);
   }
 
+  /** Speaks text typed by the braille keyboard before the app reports the text change. */
+  default void speakTyped(CharSequence text) {
+    speak(text, AnnounceType.INTERRUPT);
+  }
+
   default void speak(CharSequence text) {
     speak(text, /* delayMs= */ 0, buildSpeakOptions(AnnounceType.ENQUEUE, null));
   }

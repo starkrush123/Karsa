@@ -2694,7 +2694,8 @@ public class BrailleIme extends InputMethodService {
           } else if (brailleCharacter.equals(BrailleCharacter.DOT8)) {
             result = commitHoldingsAndPerformEnterKeyAction();
           } else {
-            result = !TextUtils.isEmpty(brailleImeActor.performTyping(brailleCharacter));
+            result =
+                !TextUtils.isEmpty(brailleImeActor.performTyping(brailleCharacter, () -> {}));
           }
           if (result) {
             showOnBrailleDisplay();
