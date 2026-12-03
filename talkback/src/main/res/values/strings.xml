@@ -3081,6 +3081,18 @@
     <string name="clipboard_history_hint">Swipe up or down to choose, then double-tap to paste</string>
     <!-- Action at the end of the clipboard history that removes every text from it. [CHAR_LIMIT=40] -->
     <string name="clipboard_history_clear">Clear history</string>
+    <!-- Question before an action that deletes every item of a list, such as Clear history in the clipboard history, speech history or notification history. [CHAR_LIMIT=NONE] -->
+    <plurals name="confirm_delete_all" tools:ignore="MissingTranslation">
+        <item quantity="one">Delete <xliff:g id="count" example="1">%d</xliff:g> item?</item>
+        <item quantity="other">Delete all <xliff:g id="count" example="12">%d</xliff:g> items?</item>
+    </plurals>
+    <!-- Question before Remove deletes the texts checked in the clipboard history. [CHAR_LIMIT=NONE] -->
+    <plurals name="confirm_delete_checked" tools:ignore="MissingTranslation">
+        <item quantity="one">Delete <xliff:g id="count" example="1">%d</xliff:g> item?</item>
+        <item quantity="other">Delete <xliff:g id="count" example="3">%d</xliff:g> items?</item>
+    </plurals>
+    <!-- Button of the questions before deleting every item of a list. [CHAR_LIMIT=20] -->
+    <string name="confirm_delete" tools:ignore="MissingTranslation">Delete</string>
     <!-- Button in the clipboard history that shows the texts as check boxes, with Remove and Export to file for the checked texts. [CHAR_LIMIT=40] -->
     <string name="clipboard_history_select">Select</string>
     <!-- Hint of the search field at the top of the clipboard history, which lists only the texts that contain what is typed in it. [CHAR_LIMIT=NONE] -->
@@ -4677,6 +4689,8 @@
     <string name="value_word_language_system">System language</string>
     <!-- Typing > Physical keyboard: deletes the words that auto-correct and word suggestions learned from typing. -->
     <string name="title_pref_karsa_keyboard_delete_learned_words">Delete learned words</string>
+    <!-- Question before Delete learned words deletes them. -->
+    <string name="karsa_keyboard_delete_learned_words_confirm" tools:ignore="MissingTranslation">Delete all learned words?</string>
     <!-- Shown after Delete learned words. -->
     <string name="karsa_keyboard_learned_words_deleted">Learned words deleted</string>
     <!-- Summary of Speak password characters. -->
@@ -6525,6 +6539,14 @@
   <string name="title_pref_dictation_ai_service">AI service for dictation</string>
   <!-- AI service for dictation choice: the AI service chosen in the AI services settings. "AI services" is a setting name. [CHAR_LIMIT=NONE] -->
   <string name="dictation_ai_same">Same as AI services</string>
+  <!-- Image and screen descriptions setting: the AI service and model that describe images and screens and answer questions about them. [CHAR_LIMIT=NONE] -->
+  <string name="title_pref_ai_descriptions_service" tools:ignore="MissingTranslation">AI service for descriptions</string>
+  <!-- Translation setting: the AI service and model that the AI service translation option uses. [CHAR_LIMIT=NONE] -->
+  <string name="title_pref_ai_translation_service" tools:ignore="MissingTranslation">AI service for translation</string>
+  <!-- Summary of AI service for descriptions or translation: the chosen AI service and the model chosen for it. [CHAR_LIMIT=NONE] -->
+  <string name="ai_use_service_model" tools:ignore="MissingTranslation"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+  <!-- Model choice of AI service for descriptions or translation: the model chosen in the settings of the AI service. [CHAR_LIMIT=NONE] -->
+  <string name="ai_use_settings_model" tools:ignore="MissingTranslation">Model in <xliff:g id="service" example="Claude">%1$s</xliff:g> settings</string>
   <!-- Switch that keeps browse mode on or off in each app as the user last left it there. [CHAR_LIMIT=NONE] -->
   <string name="title_pref_browse_mode_per_app">Remember browse mode in each app</string>
   <!-- Switch on the Navigation screen, under Apps: when on, the quote of the message a Telegram message replies to is read with that message instead of being an item of its own. [CHAR_LIMIT=NONE] -->
@@ -6773,4 +6795,6 @@
   <string name="karsa_quick_settings_reset_confirm_message" tools:ignore="MissingTranslation">This restores the default items and order.</string>
   <!-- Positive button label in the reset Karsa quick settings confirmation dialog. [CHAR LIMIT=NONE] -->
   <string name="karsa_quick_settings_reset_confirm_button" tools:ignore="MissingTranslation">Reset</string>
+  <!-- Check box on the Live recognition screen, enabled while the camera runs: turns the torch (flashlight) of the rear camera on or off. Also spoken with its state, as "Torch, on". [CHAR LIMIT=NONE] -->
+  <string name="live_recognition_torch" tools:ignore="MissingTranslation">Torch</string>
 </resources>

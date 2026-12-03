@@ -33,9 +33,14 @@ import android.os.Looper
 import android.os.SystemClock
 import android.util.Base64
 import android.util.Size
+import android.text.InputFilter
+import android.text.InputType
 import android.view.View
 import android.view.WindowManager
+import android.view.inputmethod.EditorInfo
+import android.widget.Button
 import android.widget.CheckBox
+import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.RadioButton
 import android.widget.RadioGroup
@@ -46,6 +51,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.OptIn
 import androidx.camera.camera2.interop.Camera2Interop
 import androidx.camera.camera2.interop.ExperimentalCamera2Interop
+import androidx.camera.core.Camera
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.CameraState
 import androidx.camera.core.ImageAnalysis
@@ -62,12 +68,16 @@ import com.google.android.accessibility.talkback.BuildConfig
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.talkback.actor.gemini.AiService
+import com.google.android.accessibility.talkback.actor.gemini.AiUse
+import com.google.android.accessibility.talkback.actor.gemini.GeminiConfiguration
 import com.google.android.accessibility.talkback.actor.gemini.GeminiApiKey
 import com.google.android.accessibility.talkback.actor.gemini.local.LocalModelManager
 import com.google.android.accessibility.talkback.actor.gemini.local.ModelStage
+import com.google.android.accessibility.talkback.actor.gemini.local.ModelTranslation
 import com.google.android.accessibility.talkback.actor.gemini.local.OnDeviceAiSettings
 import com.google.android.accessibility.talkback.actor.gemini.progress.DefaultProgressToneProvider
 import com.google.android.accessibility.talkback.actor.gemini.progress.ProgressTonePlayer
+import com.google.android.accessibility.talkback.dictation.KarsaDictation
 import com.google.android.accessibility.talkback.pause.PauseController
 import com.google.android.accessibility.utils.Performance
 import com.google.android.accessibility.utils.SharedPreferencesUtils
@@ -102,9 +112,32 @@ class LiveRecognitionActivity : ComponentActivity() {
   private var cameraState: LiveData<CameraState>? = null
   private lateinit var previewView: PreviewView
   private lateinit var status: TextView
+  private lateinit var askPanel: LinearLayout
+  private lateinit var questionField: EditText
+  private lateinit var dictateButton: Button
+  /** The question of Ask, kept between visits. Empty when none is set. */
+  private var question = ""
+  /**
+   * The question as it goes to the model: in English when [bridge] translates, and empty until the
+   * translation is in. Read by the camera thread through [requestModes].
+   */
+  @Volatile private var modelQuestion = ""
+  /** Translates for an on-device model without the device language; see [ModelTranslation]. */
+  private var bridge: ModelTranslation.Bridge? = null
+  /** Whether it is known if [bridge] is needed, so that [modelQuestion] can be set. */
+  private var bridgeReady = false
+  /** The modes that frames are sent to AI for. Read by the camera thread. */
+  @Volatile private var requestModes = emptySet<RecognitionMode>()
+  /** Whether [dictateQuestion] is recording or recognizing the question. */
+  private var dictating = false
   private var resumed = false
   private var dialogOpen = false
   private var pendingPermission: RecognitionMode? = null
+  /** The modes that were on when the microphone permission was asked, which pauses the screen. */
+  private var pendingMicrophone: Set<RecognitionMode>? = null
+  /** Modes to turn back on in [onResume], and whether the question is then dictated. */
+  private var restoreModes: Set<RecognitionMode>? = null
+  private var dictateOnResume = false
   private var initialMode: RecognitionMode? = null
   private var pointAbove = true
   @Volatile private var generation = 0
@@ -112,6 +145,19 @@ class LiveRecognitionActivity : ComponentActivity() {
   private var lightListener: SensorEventListener? = null
   private val lightTone = LightTonePlayer()
   private val exposure = CameraExposure()
+  /** The torch check box, or null without a camera flash. */
+  private var torchBox: CheckBox? = null
+  /** The bound camera while it has a flash unit. */
+  private var torchCamera: Camera? = null
+  /** The torch state set by hand while the camera runs, or null to follow [LiveTorch.AUTO_PREF]. */
+  private var manualTorch: Boolean? = null
+  /** Whether the light sensor read dark, for [LiveTorch.AUTO_PREF]. */
+  private var dark = false
+  /** Whether the torch is on, or is turned on when the camera opens. */
+  private var torchLit = false
+  /** Whether Light level or Light level tone was on at the last [reconcile]. */
+  private var lightModes = false
+  private var torchListener: SensorEventListener? = null
   private var spokenLight: Int? = null
   private var pendingLight: Int? = null
   private val speakLight = Runnable {
@@ -127,6 +173,17 @@ class LiveRecognitionActivity : ComponentActivity() {
     if (granted && mode != null) {
       if (resumed) toggle(mode) else initialMode = mode
     } else report(R.string.live_recognition_camera_permission)
+  }
+  private val microphonePermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+    val modes = pendingMicrophone ?: return@registerForActivityResult
+    pendingMicrophone = null
+    if (resumed) {
+      restore(modes, granted)
+    } else {
+      restoreModes = modes
+      dictateOnResume = granted
+    }
+    if (!granted) report(R.string.live_recognition_microphone_permission)
   }
 
   /** While a mode is on: speaks a result that waited for speech or navigation to end. */
@@ -170,6 +227,7 @@ class LiveRecognitionActivity : ComponentActivity() {
       }
       switches[mode] = button
       column.addView(button)
+      if (mode == RecognitionMode.ASK) column.addView(createAskPanel())
     }
     val above = RadioButton(this).apply {
       id = View.generateViewId()
@@ -185,7 +243,69 @@ class LiveRecognitionActivity : ComponentActivity() {
       // Sent with each request, so recognition keeps running.
       setOnCheckedChangeListener { _, checked -> pointAbove = checked == above.id }
     })
+    if (packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH)) {
+      addTorchControls(column)
+    }
     setContentView(ScrollView(this).apply { addView(column); fitsSystemWindows = true })
+  }
+
+  /** The question field and its buttons, shown while Ask is on. */
+  private fun createAskPanel(): View {
+    question = prefs.getString(QUESTION_PREF, null).orEmpty()
+    questionField = EditText(this).apply {
+      setHint(R.string.ai_question_hint)
+      setText(question)
+      textSize = 20f
+      importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
+      inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+      imeOptions = EditorInfo.IME_ACTION_DONE
+      filters = arrayOf(InputFilter.LengthFilter(GeminiConfiguration.imageQnaTypingSizeLimit(context)))
+      setOnEditorActionListener { view, actionId, _ ->
+        if (actionId != EditorInfo.IME_ACTION_DONE) return@setOnEditorActionListener false
+        setQuestion(view.text.toString())
+        true
+      }
+    }
+    dictateButton = Button(this).apply {
+      setText(R.string.live_recognition_ask_dictate)
+      setOnClickListener { dictateQuestion() }
+    }
+    askPanel = LinearLayout(this).apply {
+      orientation = LinearLayout.VERTICAL
+      visibility = View.GONE
+      addView(questionField)
+      addView(Button(this@LiveRecognitionActivity).apply {
+        setText(R.string.live_recognition_ask_set)
+        setOnClickListener { setQuestion(questionField.text.toString()) }
+      })
+      addView(dictateButton)
+    }
+    return askPanel
+  }
+
+  /**
+   * The Torch check box, which works while the camera runs, and the Turn on the torch when dark
+   * setting.
+   */
+  private fun addTorchControls(column: LinearLayout) {
+    torchBox = CheckBox(this).apply {
+      setText(R.string.live_recognition_torch)
+      textSize = 20f
+      isEnabled = false
+      setOnClickListener { toggleTorch() }
+    }
+    column.addView(torchBox)
+    column.addView(CheckBox(this).apply {
+      setText(R.string.title_pref_picture_framing_torch)
+      textSize = 20f
+      isChecked = prefs.getBoolean(LiveTorch.AUTO_PREF, false)
+      setOnCheckedChangeListener { _, checked ->
+        prefs.edit { putBoolean(LiveTorch.AUTO_PREF, checked) }
+        if (!checked) dark = false
+        updateTorchSensor()
+        applyTorch()
+      }
+    })
   }
 
   override fun onNewIntent(intent: Intent) {
@@ -203,16 +323,34 @@ class LiveRecognitionActivity : ComponentActivity() {
     resumed = true
     LiveRecognition.attach(this)
     initialMode?.let { initialMode = null; toggle(it) }
+    restoreModes?.let {
+      restoreModes = null
+      restore(it, dictateOnResume)
+    }
+  }
+
+  /** Turns [modes] back on after the microphone permission was asked, and with [dictate], dictates. */
+  private fun restore(modes: Set<RecognitionMode>, dictate: Boolean) {
+    // Without a permission dialog, the screen wasn't paused and the modes are still on.
+    if (!enabled.containsAll(modes)) {
+      enabled.addAll(modes)
+      reconcile()
+    }
+    if (dictate && RecognitionMode.ASK in enabled) dictateQuestion()
   }
 
   override fun onPause() {
     resumed = false
+    if (dictating) KarsaDictation.cancelListen()
+    dictating = false
+    updateDictateButton()
     stopRecognition()
     LiveRecognition.detach(this)
     super.onPause()
   }
 
   override fun onDestroy() {
+    stopTorchSensor()
     lightTone.stop()
     describer?.close()
     if (recognizerUsed) recognizer.close()
@@ -220,7 +358,8 @@ class LiveRecognitionActivity : ComponentActivity() {
     super.onDestroy()
   }
 
-  internal fun canUseRotor(): Boolean = resumed && !dialogOpen && pendingPermission == null
+  internal fun canUseRotor(): Boolean =
+    resumed && !dialogOpen && pendingPermission == null && pendingMicrophone == null
   internal fun isEnabled(mode: RecognitionMode): Boolean = mode in enabled
 
   internal fun toggle(mode: RecognitionMode) {
@@ -250,6 +389,7 @@ class LiveRecognitionActivity : ComponentActivity() {
     enabled.add(mode)
     reconcile()
     speakMode(mode)
+    if (mode == RecognitionMode.ASK) speak(questionState(), false)
   }
 
   /**
@@ -268,7 +408,8 @@ class LiveRecognitionActivity : ComponentActivity() {
     }
     // Nothing leaves the phone with on-device AI.
     if (backend == AiBackend.ON_DEVICE) return true
-    val host = if (backend == AiBackend.SERVICE) AiService.host(prefs) else null
+    val host =
+      if (backend == AiBackend.SERVICE) AiService.host(prefs, AiUse.DESCRIPTIONS) else null
     val consent = if (host == null) CLOUD_CONSENT_PREF else SERVICE_CONSENT_PREF + host
     if (prefs.getBoolean(consent, false)) return true
     dialogOpen = true
@@ -286,7 +427,98 @@ class LiveRecognitionActivity : ComponentActivity() {
     return false
   }
 
-  private fun updateSwitches() { switches.forEach { (mode, view) -> view.isChecked = mode in enabled } }
+  private fun updateSwitches() {
+    switches.forEach { (mode, view) -> view.isChecked = mode in enabled }
+    askPanel.visibility = if (RecognitionMode.ASK in enabled) View.VISIBLE else View.GONE
+  }
+
+  /** What is spoken for the question of Ask: the question, or that none is set. */
+  private fun questionState(): String =
+    if (question.isEmpty()) getString(R.string.live_recognition_ask_none)
+    else getString(R.string.live_recognition_ask_question, question)
+
+  /**
+   * Sets the question of Ask, or clears it when [text] is blank. A new question applies at once:
+   * the answer to the old one is dropped, and the next frame goes as soon as it can.
+   */
+  private fun setQuestion(text: String) {
+    val value = text.trim()
+    if (questionField.text.toString() != value) questionField.setText(value)
+    val changed = value != question
+    question = value
+    prefs.edit { if (value.isEmpty()) remove(QUESTION_PREF) else putString(QUESTION_PREF, value) }
+    if (changed) {
+      announcements.forget(SOURCE_AI)
+      pendingResults.remove(SOURCE_AI)
+      TalkBackService.getInstance()?.speechController?.stopUtteranceGroup(SpeechController.UTTERANCE_GROUP_LIVE_RECOGNITION)
+      updateModelQuestion()
+    }
+    LogUtils.d(TAG, "Question, %d characters", value.length)
+    speak(questionState(), true)
+  }
+
+  /**
+   * Sets [modelQuestion] from [question], translated into English when [bridge] translates, and
+   * applies it at once.
+   */
+  private fun updateModelQuestion() {
+    val value = question
+    val translation = bridge
+    modelQuestion = if (bridgeReady && translation == null) value else ""
+    applyQuestion()
+    if (!bridgeReady || translation == null || value.isEmpty()) return
+    val token = generation
+    translation.toEnglish(value) { english ->
+      if (generation != token || question != value) return@toEnglish
+      modelQuestion = english
+      applyQuestion()
+    }
+  }
+
+  private fun applyQuestion() {
+    updateRequestModes()
+    if (RecognitionMode.ASK in enabled) describer?.restart()
+  }
+
+  private fun updateRequestModes() {
+    requestModes = if (describer == null) emptySet() else RecognitionMode.aiRequests(enabled, modelQuestion)
+  }
+
+  /**
+   * Records the question with SandFly's dictation, which stops after a pause in speech, as Ask
+   * about image does, or stops recording when it is on.
+   */
+  private fun dictateQuestion() {
+    if (dictating && KarsaDictation.isListening) {
+      KarsaDictation.stop()
+      return
+    }
+    if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+      if (!canUseRotor()) return
+      pendingMicrophone = enabled.toSet()
+      microphonePermission.launch(Manifest.permission.RECORD_AUDIO)
+      return
+    }
+    // Results that are being spoken would be recorded with the question.
+    TalkBackService.getInstance()?.speechController?.stopUtteranceGroup(SpeechController.UTTERANCE_GROUP_LIVE_RECOGNITION)
+    dictating = true
+    // The callback is called at once, with null, when recording can't start.
+    val started = KarsaDictation.listen { text ->
+      dictating = false
+      if (isDestroyed) return@listen
+      updateDictateButton()
+      // Dictation says when nothing was recognized.
+      val value = text?.trim().orEmpty()
+      if (value.isNotEmpty()) setQuestion(value)
+    }
+    if (!started) dictating = false
+    updateDictateButton()
+  }
+
+  private fun updateDictateButton() {
+    if (!::dictateButton.isInitialized) return
+    dictateButton.setText(if (dictating) R.string.live_recognition_ask_stop else R.string.live_recognition_ask_dictate)
+  }
   private fun speakMode(mode: RecognitionMode) = speak(getString(R.string.live_recognition_mode_state,
     getString(mode.label), getString(if (mode in enabled) R.string.value_on else R.string.value_off)), true)
 
@@ -307,10 +539,22 @@ class LiveRecognitionActivity : ComponentActivity() {
     val token = ++generation
     LogUtils.i(TAG, "Modes: %s", enabled)
     stopLight()
+    stopTorchSensor()
+    if (torchLit) torchCamera?.cameraControl?.enableTorch(false)
+    torchLit = false
+    torchCamera = null
+    // The torch would change what they measure.
+    val light = !LiveTorch.allowsAuto(enabled)
+    if (light && !lightModes) manualTorch = null
+    lightModes = light
     lightTone.stop()
     TalkBackService.getInstance()?.speechController?.stopUtteranceGroup(SpeechController.UTTERANCE_GROUP_LIVE_RECOGNITION)
     describer?.close()
     describer = null
+    bridge = null
+    bridgeReady = false
+    modelQuestion = ""
+    requestModes = emptySet()
     cameraState?.removeObservers(this)
     cameraState = null
     analysis?.clearAnalyzer()
@@ -323,6 +567,11 @@ class LiveRecognitionActivity : ComponentActivity() {
     updateSwitches()
     handler.removeCallbacks(runningCheck)
     window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+    if (!resumed || enabled.none { it.usesCamera }) {
+      manualTorch = null
+      dark = false
+    }
+    updateTorchBox()
     if (!resumed || enabled.isEmpty()) {
       status.setText(R.string.live_recognition_camera_off)
       return
@@ -336,7 +585,10 @@ class LiveRecognitionActivity : ComponentActivity() {
       return
     }
     status.setText(R.string.live_recognition_camera_on)
-    if (enabled.any { it.usesAi }) describer = createDescriber(token)
+    if (enabled.any { it.usesAi }) {
+      describer = createDescriber(token)
+      updateModelQuestion()
+    }
     startCamera(token)
   }
 
@@ -377,6 +629,77 @@ class LiveRecognitionActivity : ComponentActivity() {
     pendingLight = null
   }
 
+  /** Turns the torch on or off by hand, until the camera stops or a light mode is turned on. */
+  private fun toggleTorch() {
+    if (torchCamera == null) {
+      updateTorchBox()
+      return
+    }
+    manualTorch = !torchLit
+    updateTorchSensor()
+    applyTorch()
+    speakTorch(true)
+  }
+
+  /** Turns the torch on or off as [LiveTorch.isLit] says, while the camera runs with a flash. */
+  private fun applyTorch() {
+    val target = torchCamera ?: return
+    val auto = prefs.getBoolean(LiveTorch.AUTO_PREF, false) && LiveTorch.allowsAuto(enabled)
+    val lit = LiveTorch.isLit(manualTorch, auto, dark)
+    if (lit == torchLit) return
+    torchLit = lit
+    target.cameraControl.enableTorch(lit)
+    updateTorchBox()
+  }
+
+  private fun updateTorchBox() {
+    val box = torchBox ?: return
+    box.isEnabled = torchCamera != null
+    box.isChecked = torchLit
+  }
+
+  private fun speakTorch(interrupt: Boolean) = speak(getString(R.string.live_recognition_mode_state,
+    getString(R.string.live_recognition_torch),
+    getString(if (torchLit) R.string.value_on else R.string.value_off)), interrupt)
+
+  /**
+   * Reads the light sensor while the camera runs with a flash and the torch follows it: with
+   * [LiveTorch.AUTO_PREF] on, not set by hand, and without Light level or Light level tone.
+   */
+  private fun updateTorchSensor() {
+    val follows = torchCamera != null && manualTorch == null && LiveTorch.allowsAuto(enabled) &&
+      prefs.getBoolean(LiveTorch.AUTO_PREF, false)
+    if (!follows) {
+      stopTorchSensor()
+      return
+    }
+    if (torchListener != null) return
+    val manager = sensors ?: return
+    val sensor = manager.getDefaultSensor(Sensor.TYPE_LIGHT) ?: return
+    val listener =
+      object : SensorEventListener {
+        override fun onSensorChanged(event: SensorEvent) {
+          if (torchListener !== this || event.values.isEmpty()) return
+          val now = LiveTorch.isDark(event.values[0], dark)
+          if (now == dark) return
+          dark = now
+          val wasLit = torchLit
+          applyTorch()
+          if (torchLit != wasLit) speakTorch(false)
+        }
+
+        override fun onAccuracyChanged(sensor: Sensor, accuracy: Int) {}
+      }
+    if (manager.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_NORMAL, handler)) {
+      torchListener = listener
+    }
+  }
+
+  private fun stopTorchSensor() {
+    torchListener?.let { sensors?.unregisterListener(it) }
+    torchListener = null
+  }
+
   /** Describes frames with what Describe image uses: see [AiBackend]. */
   private fun createDescriber(token: Int): FrameDescriber? {
     val language = Locale.getDefault().toLanguageTag()
@@ -387,7 +710,10 @@ class LiveRecognitionActivity : ComponentActivity() {
       reconcile()
       if (message != null) report(message)
     }
-    return when (val backend = AiBackend.of(this, prefs)) {
+    val backend = AiBackend.of(this, prefs)
+    // Only an on-device model translates; see below.
+    bridgeReady = backend != AiBackend.ON_DEVICE
+    return when (backend) {
       AiBackend.GEMINI -> {
         status.setText(R.string.live_recognition_connecting)
         GeminiLiveSession(
@@ -405,17 +731,35 @@ class LiveRecognitionActivity : ComponentActivity() {
         val tones = recognitionTones(onDevice)
         val stageListener = Consumer<ModelStage> { tones.onStage(it) }
         questions.setStageListener(stageListener)
+        // An on-device model without the device language answers in English, translated back.
+        // The question of Ask goes in English: see updateModelQuestion.
+        if (onDevice) {
+          ModelTranslation.prepare(this) {
+            if (generation == token) {
+              bridge = it
+              bridgeReady = true
+              updateModelQuestion()
+            }
+          }
+        }
         val requests =
           RequestDescriber(
-            prompt = { modes, above ->
-              if (plain) GeminiLiveProtocol.plainPrompt(modes, above, language)
-              else GeminiLiveProtocol.imagePrompt(modes, above, language)
+            prompt = { modes, above, asked ->
+              val answerLanguage = if (bridge != null) ModelTranslation.ENGLISH else language
+              if (plain) GeminiLiveProtocol.plainPrompt(modes, above, answerLanguage, asked)
+              else GeminiLiveProtocol.imagePrompt(modes, above, answerLanguage, asked)
             },
             ask = { prompt, jpeg, done ->
+              // The prompt was just made with this bridge, or without one.
+              val translation = bridge
               tones.onRequest()
               questions.ask(prompt, jpeg) { answer, failure ->
                 tones.onRequestEnd(answer != null)
-                done(answer, failure)
+                if (answer == null || translation == null || RecognitionAnnouncements.isNone(answer)) {
+                  done(answer, failure)
+                } else {
+                  translation.fromEnglish(answer) { done(it, null) }
+                }
               }
             },
             cancel = questions::cancel,
@@ -500,7 +844,7 @@ class LiveRecognitionActivity : ComponentActivity() {
               measureColors(frame, colors, colorAnnouncer, token, now)
             }
             // Gemini takes a frame every few seconds at most, so most frames are only read for text.
-            val ai = describer?.canRequest() == true
+            val ai = requestModes.isNotEmpty() && describer?.canRequest() == true
             if (now - lastFrame < FRAME_INTERVAL_MS || !(text || ai) ||
                 !processing.compareAndSet(false, true)) {
               return@setAnalyzer
@@ -526,11 +870,21 @@ class LiveRecognitionActivity : ComponentActivity() {
         preview = newPreview
         analysis = newAnalysis
         val camera = provider.bindToLifecycle(this, CameraSelector.DEFAULT_BACK_CAMERA, newPreview, newAnalysis)
+        if (torchBox != null && camera.cameraInfo.hasFlashUnit()) {
+          torchCamera = camera
+          applyTorch()
+          updateTorchSensor()
+          updateTorchBox()
+        }
         cameraState = camera.cameraInfo.cameraState
         cameraState?.observe(this) { state ->
-          if (generation == token && state.error != null) {
+          if (generation != token) return@observe
+          if (state.error != null) {
             LogUtils.e(TAG, "Camera error %d", state.error!!.code)
             cameraFailed()
+          } else if (state.type == CameraState.Type.OPEN && torchLit) {
+            // The torch can't turn on before the camera is open, and turns off when it closes.
+            camera.cameraControl.enableTorch(true)
           }
         }
       } catch (e: Exception) {
@@ -578,7 +932,8 @@ class LiveRecognitionActivity : ComponentActivity() {
   private fun processFrame(bitmap: Bitmap, jpeg: String?, token: Int, capturedAt: Long) {
     fun release() { bitmap.recycle(); processing.set(false) }
     if (generation != token || !resumed) { release(); return }
-    if (jpeg != null) describer?.describe(jpeg, enabled.toSet(), pointAbove)
+    val modes = requestModes
+    if (jpeg != null && modes.isNotEmpty()) describer?.describe(jpeg, modes, pointAbove, modelQuestion)
     if (RecognitionMode.TEXT !in enabled) { release(); return }
     try {
       recognizerUsed = true
@@ -615,6 +970,8 @@ class LiveRecognitionActivity : ComponentActivity() {
 
   private fun speakPendingResult(ignoreRecentInput: Boolean = false) {
     if (!resumed || enabled.isEmpty() || PauseController.isPaused() || pendingResults.isEmpty()) return
+    // They would be recorded with the question.
+    if (dictating) return
     val speech = TalkBackService.getInstance()?.speechController ?: return
     // Keep at most the latest result per source while the user navigates. Never build a speech backlog.
     if (speech.isSpeaking || (!ignoreRecentInput && RecentUserInput.isRecent())) {
@@ -653,6 +1010,8 @@ class LiveRecognitionActivity : ComponentActivity() {
     private const val SOURCE_COLORS = "colors"
     /** The first part of the key that says the user agreed to images going to an AI service. */
     private const val SERVICE_CONSENT_PREF = "pref_live_recognition_consent_"
+    /** The question of Ask. */
+    private const val QUESTION_PREF = "pref_live_recognition_question"
     /** How old an answer from the on-device model or an AI service can be when it comes. */
     private const val REQUEST_MAX_RESULT_AGE_MS = 30_000L
     /** How long the progress tones play for a request to a service, as for Describe image. */

@@ -30,12 +30,23 @@ enum class RecognitionMode(
   POINT_AND_SPEAK(R.string.live_recognition_point, true),
   PEOPLE(R.string.live_recognition_people, true),
   DOORS(R.string.live_recognition_doors, true),
+  /** Answers the question the user set, about each frame. */
+  ASK(R.string.live_recognition_ask, true),
   COLORS(R.string.live_recognition_colors, false),
   LIGHT(R.string.live_recognition_light, false, usesCamera = false),
   LIGHT_TONE(R.string.live_recognition_light_tone, false);
 
   fun step(forward: Boolean): RecognitionMode =
     entries[ValueSteps.step(ordinal, entries.size, forward)]
+
+  companion object {
+    /**
+     * The modes of [enabled] that frames are sent to AI for. Ask counts only with a [question]: it
+     * says nothing until one is set.
+     */
+    fun aiRequests(enabled: Set<RecognitionMode>, question: String): Set<RecognitionMode> =
+      enabled.filterTo(mutableSetOf()) { it.usesAi && (it != ASK || question.isNotBlank()) }
+  }
 }
 
 /** Turns light sensor readings into the levels Live recognition speaks. */
@@ -69,7 +80,7 @@ internal class RecognitionAnnouncements {
 
   fun shouldSpeak(source: String, text: String, now: Long): Boolean {
     val normalized = text.trim().replace(Regex("\\s+"), " ").lowercase(java.util.Locale.ROOT)
-    if (normalized.isEmpty() || normalized.trimEnd('.', '!', '?') == "none") return false
+    if (normalized.isEmpty() || isNone(normalized)) return false
     val previous = last[source]
     if (previous != null && (now - previous.second < MIN_INTERVAL_MS ||
         (normalized == previous.first && now - previous.second < REPEAT_INTERVAL_MS))) return false
@@ -79,8 +90,15 @@ internal class RecognitionAnnouncements {
 
   fun clear() = last.clear()
 
-  private companion object {
-    const val MIN_INTERVAL_MS = 4_000L
-    const val REPEAT_INTERVAL_MS = 30_000L
+  /** Lets the next result of [source] be spoken at once, as after a new question. */
+  fun forget(source: String) {
+    last.remove(source)
+  }
+  companion object {
+    private const val MIN_INTERVAL_MS = 4_000L
+    private const val REPEAT_INTERVAL_MS = 30_000L
+
+    /** Whether [text] is the answer that the prompts ask for when nothing relevant is visible. */
+    fun isNone(text: String): Boolean = text.trim().trimEnd('.', '!', '?').equals("none", true)
   }
 }

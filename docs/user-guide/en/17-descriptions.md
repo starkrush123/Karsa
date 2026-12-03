@@ -23,10 +23,12 @@ The first time you run **Describe screen**, Karsa shows the **Screen description
 
 **Image and screen descriptions** has these settings:
 
-- **Detailed image descriptions** (off by default): **Describe image** sends the focused image to the AI service in use, or to the on-device model, for a full description.
+- **Detailed image descriptions** (off by default): **Describe image** sends the focused image to the AI service for descriptions, or to the on-device model, for a full description.
+- **AI service for descriptions**: the AI service and model that describe images and screens, answer questions about them and describe the camera view in Live recognition. See [](#descriptions-service-per-use).
 - **Automatic descriptions for text in images**: Karsa reads the text in an image when focus moves to it. Choose **All images**, **Unlabelled images only** (the default) or **Don't describe images**. Text is recognized on the phone.
 - **Cyrillic text recognition**: downloads and deletes the text recognition models for languages written in Cyrillic, such as Russian, Ukrainian and Serbian. See [](#descriptions-cyrillic-text). Not on watches.
 - **Live recognition**: opens the Live recognition screen. See [](#descriptions-live-recognition). Only on devices with a camera.
+- **Take picture and describe** > **Framing guidance** (off by default) and **Turn on the torch when dark** (off by default): see [](#descriptions-take-picture-framing). Only on devices with a camera.
 
 ### Cyrillic text recognition {#descriptions-cyrillic-text}
 
@@ -112,9 +114,25 @@ Double-tap runs the action that the reading control announced until focus moves.
 
 Karsa asks for the camera permission the first time.
 
+#### Framing guidance {#descriptions-take-picture-framing}
+
+With **Framing guidance** on, in **Image and screen descriptions** > **Take picture and describe**, Karsa finds the text in the camera view before it takes the picture and says how to move the phone:
+
+1. Run **Take picture and describe**. Karsa says "Point the camera at the text".
+2. Follow the instructions: "Move left", "Move right", "Move up", "Move down", "Move closer", "Move farther" or "Hold still". Up and down are towards the top and bottom of the screen. An instruction is spoken when it changes, at most every 1.5 seconds.
+3. When the text is framed and the phone has been still for about a second, Karsa plays a sound and takes the picture.
+
+**Take picture** takes the picture at any time. When no text is found within 5 seconds, Karsa says "No text found" once; the picture is then taken only with **Take picture**, or once text is found and framed.
+
+The **Framing guidance** check box, under the button on the Take picture and describe screen, turns the setting on or off. When it changes before the picture is taken, the camera starts again with or without guidance, and Karsa says "Point the camera at the text" or "Hold the phone steady".
+
+The guidance uses the text that text recognition finds on the phone, a few frames each second; nothing is sent until the picture is described. It can't see the edges of a page, or text that is entirely out of view. When text recognition isn't available, Karsa says "Hold the phone steady" and takes the picture as without guidance.
+
+**Turn on the torch when dark** works with **Framing guidance** on: when the light sensor reads less than 10 lux, Karsa turns on the torch. The torch turns off when the picture is taken or the screen is left.
+
 ### AI services {#descriptions-ai-services}
 
-**AI services**, in the main Karsa settings, chooses what describes images and screens and answers questions about them. The same service is used by Live recognition, by translation with the **AI service** option and by other features that use AI.
+**AI services**, in the main Karsa settings, chooses what describes images and screens and answers questions about them. The same service is used by Live recognition, by translation with the **AI service** option and by other features that use AI. Descriptions and translation can each use another service; see [](#descriptions-service-per-use).
 
 The screen has these items:
 
@@ -130,6 +148,8 @@ The screen has these items:
 3. Choose the API key item, such as **Claude API key**. Choose **Get a key** to open the website of the service and create a key, where the service offers one. Paste the key and choose **Save**.
 4. Choose the model item, such as **Claude model**. Karsa gets the list of models for your key. Choose a model, or choose **Enter a model name** and type it. When the list can't be fetched, Karsa shows why and opens a field for the model name.
 
+The list shows only models that answer chat requests and, where the service says which models take images, those that take images. Models for speech, transcription, image generation, embeddings and moderation aren't listed. The model in use is always listed. To use a model that isn't listed, choose **Enter a model name**.
+
 A service is set up once it has an address, an API key and a model. If no other service is in use, Karsa uses a service as soon as it is set up. To remove a key, clear the field and choose **Save**. When the service in use loses its key or model, Karsa uses the next service that is set up, or **None**.
 
 API keys stay on the phone: exported settings don't include them. See [](#profiles).
@@ -143,12 +163,22 @@ When no service is set up, Karsa says "No AI service is set up. Set one up in it
 
 The **AI service** reading control, off by default, changes the same setting. Swipe up or down to switch between the services that are set up; Karsa says the name of the service. **None** and Karsa Pro without a licence aren't in it. With fewer than two services set up, Karsa says "Only one AI service set up" or "No AI service set up" and the setting stays. Add it in **Reading controls**; see [](#commands). The **AI service: next value** and **AI service: previous value** commands, in **Setting values**, do the same without selecting the reading control.
 
+#### AI service for descriptions and translation {#descriptions-service-per-use}
+
+Descriptions and translation can each use a service other than the one in **AI services** > **AI service**, such as Gemini for descriptions and DeepSeek for translation:
+
+1. Go to **Image and screen descriptions** > **AI service for descriptions**, or **Translation** > **AI service for translation**. The translation setting is shown while **Translation service** is **AI service**.
+2. Choose **Same as AI services** (the default), or a service that is set up.
+3. For a service, choose its model: **Model in** _service_ **settings**, a model from the list of the service, or **Enter a model name**.
+
+When the chosen service is no longer set up, the setting shows "not set up", and the service in **AI services** is used. While **Use on-device AI** is on, the on-device model is used for both. Other features, such as voice commands with AI, use the service in **AI services**. The **AI service** reading control changes only the service in **AI services**.
+
 #### Gemini settings {#descriptions-gemini}
 
 **Gemini settings** has two items:
 
 - **Gemini API key**: the key from Google AI Studio. **Get a key** opens the page that creates one.
-- **Gemini model**: **Automatic** (the default) uses Gemini Flash, and Gemini Flash-Lite when Flash is busy. You can choose another model from the list Google gives for your key; Karsa asks Flash-Lite when that model is busy or takes too long.
+- **Gemini model**: **Automatic** (the default) uses Gemini Flash, and Gemini Flash-Lite when Flash is busy. You can choose another model from the list Google gives for your key; Karsa asks Flash-Lite when that model is busy or takes too long. The list shows only Gemini models that describe images, and the model in use.
 
 On the free tier of the Gemini API, Google can keep what it receives and use it to improve its products.
 
@@ -170,6 +200,8 @@ While **Use on-device AI** is on, **Describe image**, **Describe screen**, quest
 4. When the download finishes, turn on **Use on-device AI**.
 
 **Gemma 4 E2B** is the recommended model, and the default on phones with enough memory for it. On other phones the default is the largest model that fits. Experimental models may not work well.
+
+Some models support only some languages. For example, the **SmolVLM2** models support only English, and **LFM2.5-VL 450M** doesn't support Russian. When the phone language isn't supported by the model and the language is downloaded in **Translation** > **On-device languages**, Karsa translates questions into English on the phone and the answers back into the phone language, for **Describe image**, **Describe screen**, questions and Live recognition. Without the downloaded language, questions and answers go to the model untranslated. See [](#translation-on-device).
 
 While the model downloads, the item shows how far it is and the time left, and Karsa announces each quarter of the download and "Model downloaded" at the end. A notification shows the progress. Tap the item to stop; the download continues where it stopped when you start it again. Karsa checks the downloaded file and deletes it if it doesn't match the model.
 
@@ -212,11 +244,14 @@ Each mode turns on and off by itself, with a check box on the screen:
 - **Point and Speak**: reads the text at your fingertip in the camera view. Choose **Read above the fingertip** (the default) or **Read below the fingertip**.
 - **People detection**: describes people in the camera view.
 - **Door detection**: describes doors in the camera view.
+- **Ask**: answers a question or request about each new camera view, such as "Is the light on?" or "Tell me when you see a bus stop sign". See [](#descriptions-live-recognition-ask).
 - **Color detection**: names the colors in the centre of the camera view, such as "Dark blue", "Light gray" or "Red and white", or says "Mixed colors" when no color covers enough of it. A color is spoken when it changes and has held for about half a second. Light and dark depend on the light and on the automatic exposure of the camera. Colors are recognized on the phone.
 - **Light level**: reads the light level from the light sensor: **Dark**, **Dim light**, **Normal light**, **Bright light** or **Very bright light**. It doesn't use the camera.
 - **Light level tone**: plays a continuous tone whose pitch rises with the brightness of the rear camera view, from 200 Hz in the dark to 1600 Hz in sunlight. The tone plays at the volume of Karsa sounds, and stops when the mode is turned off or the screen is left.
 
 The status line says **Camera on** or **Camera off**. Karsa asks for the camera permission the first time a mode needs it.
+
+On devices with a camera flash, two check boxes follow the modes. See [](#descriptions-live-recognition-torch).
 
 Descriptions can be wrong. Don't rely on them to move around safely. People and doors are described from the image only, without distances.
 
@@ -231,11 +266,31 @@ While the screen is open:
 - Two-finger tap: stops speech and reads the next result.
 - Two-finger scrub: turns off every mode and closes the screen.
 
-Results are read with the Karsa voice, also while other audio plays. The microphone isn't used. Leaving the screen, locking the phone, pausing Karsa or turning off every mode turns off the camera.
+Results are read with the Karsa voice, also while other audio plays. The microphone is used only by **Dictate question**. Leaving the screen, locking the phone, pausing Karsa or turning off every mode turns off the camera.
+
+#### Torch {#descriptions-live-recognition-torch}
+
+The Live recognition screen has two check boxes for the torch of the rear camera. They are only on devices with a camera flash.
+
+- **Torch**: turns the torch on or off while the camera is on. It can't be checked while the camera is off. The torch stays as set until the camera turns off, or until **Light level** or **Light level tone** is turned on.
+- **Turn on the torch when dark** (off by default): while the camera is on, Karsa turns on the torch when the light sensor reads less than 10 lux, and turns it off when the reading reaches 50 lux. Karsa says "Torch, on" or "Torch, off" when it does. Choosing **Torch** by hand stops this until the camera turns off. The torch doesn't turn on by itself while **Light level** or **Light level tone** is on, as the light of the torch changes what they measure, and turning on one of them turns the torch off.
+
+The torch turns off with the camera: when the screen is left, the phone is locked, Karsa is paused or stops, or every mode that uses the camera is turned off.
+
+#### Ask {#descriptions-live-recognition-ask}
+
+While **Ask** is on, the Live recognition screen shows a **Question** field under it, with two buttons:
+
+- **Set question**: makes the text in the field the question. **Done** on the keyboard does the same.
+- **Dictate question**: records the question with Karsa dictation, which stops after a pause in speech, and sets it. **Stop dictation** stops recording. Karsa asks for the microphone permission the first time.
+
+The question is sent with each camera image, at the same rate as **Scenes**, and the answer is read. The same answer isn't read again for 30 seconds, and nothing is read when the view doesn't answer the question. Results aren't read while the question is recorded. A new question applies at once, and stays set until it is changed, also after the screen is closed. Clearing the field and choosing **Set question** removes the question.
+
+When **Ask** is turned on, Karsa says the question, or **No question set**. Without a question, **Ask** sends nothing.
 
 #### What describes the camera view {#descriptions-live-recognition-ai}
 
-**Scenes**, **Point and Speak**, **People detection** and **Door detection** use the same as **Describe image**:
+**Scenes**, **Point and Speak**, **People detection**, **Door detection** and **Ask** use the same as **Describe image**:
 
 - With **Use on-device AI** on, the model on the phone. Nothing leaves the phone.
 - Otherwise the AI service in use, such as Karsa Pro or Claude, which gets a camera image every few seconds.

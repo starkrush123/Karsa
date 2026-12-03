@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:tools="http://schemas.android.com/tools">
     <!-- Title of the settings screen that lists installed scripts. [CHAR LIMIT=40] -->
     <string name="title_pref_scripts">Scripts</string>
     <!-- Switch on a script's page that keeps the script loaded, with its timers, while the screen is off. Shown only for scripts that allow it. [CHAR LIMIT=60] -->
@@ -177,8 +177,14 @@
     <string name="script_log">Log</string>
     <!-- Summary of the log entry. [CHAR LIMIT=NONE] -->
     <string name="script_log_summary">Output and errors since Karsa started</string>
+    <!-- On a script's page: sends the script's .lua or .zip file through the Android share sheet. [CHAR LIMIT=40] -->
+    <string name="script_share" tools:ignore="MissingTranslation">Share</string>
+    <!-- Shown when the script's file could not be saved or sent. [CHAR LIMIT=NONE] -->
+    <string name="script_share_failed" tools:ignore="MissingTranslation">Could not share the script</string>
     <!-- Deletes the data a script stored. [CHAR LIMIT=40] -->
     <string name="script_clear_storage">Clear stored data</string>
+    <!-- Question before Clear stored data deletes the data a script stored. [CHAR LIMIT=NONE] -->
+    <string name="script_clear_storage_confirm" tools:ignore="MissingTranslation">Delete the data stored by <xliff:g id="name">%1$s</xliff:g>?</string>
     <!-- Shown after a script's data is deleted. [CHAR LIMIT=NONE] -->
     <string name="script_storage_cleared">Stored data cleared</string>
     <!-- Removes a script. [CHAR LIMIT=40] -->

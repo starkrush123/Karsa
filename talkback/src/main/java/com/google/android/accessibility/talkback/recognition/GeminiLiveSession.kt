@@ -52,6 +52,8 @@ internal class GeminiLiveSession(
   @Volatile private var pending = false
   /** Whether any of the answer to the frame in [pending] came. */
   private var answerStarted = false
+  /** Whether the answer to the frame in [pending] is dropped, as it was for an old question. */
+  private var dropAnswer = false
   @Volatile private var lastRequest = -REQUEST_INTERVAL_MS
   private val timeout = Runnable {
     LogUtils.w(TAG, "No answer in time (ready=%s)", ready)
@@ -78,8 +80,7 @@ internal class GeminiLiveSession(
       override fun onMessage(webSocket: WebSocket, bytes: ByteString) { receive(bytes.utf8()) }
       override fun onFailure(webSocket: WebSocket, t: Throwable, response: Response?) {
         LogUtils.w(TAG, "Connection failed: %s, HTTP %s", t.javaClass.simpleName, response?.code)
-        handler.post { fail(if (response?.code in listOf(401, 403))
-          R.string.gemini_error_api_key else R.string.live_recognition_connection_error) }
+        handler.post { fail(failureMessage(response?.code)) }
       }
       override fun onClosing(webSocket: WebSocket, code: Int, reason: String) {
         LogUtils.w(TAG, "Closed by Gemini: %d %s", code, reason)
@@ -96,20 +97,31 @@ internal class GeminiLiveSession(
   override fun canRequest(): Boolean = ready && !closed && !pending &&
     SystemClock.elapsedRealtime() - lastRequest >= REQUEST_INTERVAL_MS
 
-  override fun describe(jpeg: String, modes: Set<RecognitionMode>, pointAbove: Boolean) {
+  override fun describe(jpeg: String, modes: Set<RecognitionMode>, pointAbove: Boolean, question: String) {
     if (!canRequest() || modes.none { it.usesAi }) return
     pending = true
     answerStarted = false
+    dropAnswer = false
     response.clear()
     lastRequest = SystemClock.elapsedRealtime()
     handler.postDelayed(timeout, RESPONSE_TIMEOUT_MS)
     LogUtils.d(TAG, "Sending a frame, %d bytes, for %s", jpeg.length, modes)
     if (socket.queueSize() > MAX_QUEUED_BYTES ||
         !socket.send(GeminiLiveProtocol.video(jpeg)) ||
-        !socket.send(GeminiLiveProtocol.request(modes, pointAbove))) {
+        !socket.send(GeminiLiveProtocol.request(modes, pointAbove, question))) {
       LogUtils.w(TAG, "Frame not sent, %d bytes queued", socket.queueSize())
       fail(R.string.live_recognition_connection_error)
     }
+  }
+
+  /**
+   * The answer that is on its way is dropped, and the next frame goes as soon as it is complete:
+   * a frame sent before then would mix the two answers.
+   */
+  override fun restart() {
+    if (closed) return
+    if (pending) dropAnswer = true
+    lastRequest = -REQUEST_INTERVAL_MS
   }
 
   private fun receive(message: String) {
@@ -174,17 +186,29 @@ internal class GeminiLiveSession(
     val age = SystemClock.elapsedRealtime() - lastRequest
     LogUtils.d(TAG, "Answer, %d characters, %d ms after its frame", result.length, age)
     // A slow answer must not describe an old frame as the current surroundings.
-    if (age <= MAX_RESULT_AGE_MS) {
+    if (age <= MAX_RESULT_AGE_MS && !dropAnswer) {
       AiResponseReport.record(result)
       onResult(result)
     }
   }
 
-  /** The Live API closes the session with a reason that names a rejected key or the quota. */
+  /** The Live API closes the session with a reason that names a rejected key, quota, or busy server. */
   private fun closeMessage(code: Int, reason: String): Int = when {
     code == NORMAL_CLOSURE -> R.string.live_recognition_session_ended
     reason.contains("API key", ignoreCase = true) -> R.string.gemini_error_api_key
     reason.contains("quota", ignoreCase = true) -> R.string.gemini_error_quota
+    reason.contains("high demand", ignoreCase = true) ||
+      reason.contains("overloaded", ignoreCase = true) ||
+      reason.contains("unavailable", ignoreCase = true) ||
+      reason.contains("busy", ignoreCase = true) -> R.string.gemini_error_busy
+    else -> R.string.live_recognition_connection_error
+  }
+
+  private fun failureMessage(httpCode: Int?): Int = when (httpCode) {
+    401, 403 -> R.string.gemini_error_api_key
+    429 -> R.string.gemini_error_quota
+    504 -> R.string.gemini_error_timeout
+    in 500..599 -> R.string.gemini_error_busy
     else -> R.string.live_recognition_connection_error
   }
 

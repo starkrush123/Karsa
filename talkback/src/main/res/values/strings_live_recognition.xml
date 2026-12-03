@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:tools="http://schemas.android.com/tools">
     <!-- Title of the settings entry, screen and reading control that describe what the rear camera sees. [CHAR LIMIT=40] -->
     <string name="live_recognition_title">Live recognition</string>
     <!-- Hint spoken for the Live recognition reading control. [CHAR LIMIT=NONE] -->
@@ -14,6 +14,20 @@
     <string name="live_recognition_people">People detection</string>
     <!-- Live recognition mode that describes the doors the camera sees. [CHAR LIMIT=30] -->
     <string name="live_recognition_doors">Door detection</string>
+    <!-- Live recognition mode that answers a question the user typed or dictated, about each new camera view, until the question changes. [CHAR LIMIT=30] -->
+    <string name="live_recognition_ask" tools:ignore="MissingTranslation">Ask</string>
+    <!-- Button on the Live recognition screen, under the question field of Ask: makes the typed text the question of Ask. [CHAR LIMIT=40] -->
+    <string name="live_recognition_ask_set" tools:ignore="MissingTranslation">Set question</string>
+    <!-- Button on the Live recognition screen: records the question of Ask with dictation. [CHAR LIMIT=40] -->
+    <string name="live_recognition_ask_dictate" tools:ignore="MissingTranslation">Dictate question</string>
+    <!-- The Dictate question button on the Live recognition screen while the question is recorded: stops recording. [CHAR LIMIT=40] -->
+    <string name="live_recognition_ask_stop" tools:ignore="MissingTranslation">Stop dictation</string>
+    <!-- Spoken when Ask in Live recognition is turned on, or its question is cleared, while no question is set. [CHAR LIMIT=NONE] -->
+    <string name="live_recognition_ask_none" tools:ignore="MissingTranslation">No question set</string>
+    <!-- Spoken when the question of Ask in Live recognition is set, and when Ask is turned on with a question. [CHAR LIMIT=NONE] -->
+    <string name="live_recognition_ask_question" tools:ignore="MissingTranslation">Question: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <!-- Spoken when the microphone permission was not given for Dictate question in Live recognition. [CHAR LIMIT=NONE] -->
+    <string name="live_recognition_microphone_permission" tools:ignore="MissingTranslation">No microphone permission</string>
     <!-- Live recognition mode that names the main colors in the centre of what the rear camera sees. [CHAR LIMIT=30] -->
     <string name="live_recognition_colors">Color detection</string>
     <!-- Spoken by Color detection in Live recognition when no color covers most of the centre of the camera view. Lowercase unless the language capitalizes it; the first letter is capitalized when it is spoken. [CHAR LIMIT=NONE] -->
@@ -90,6 +104,30 @@
     <string name="picture_description_retake">Take another picture</string>
     <!-- Spoken before the camera takes the picture. [CHAR_LIMIT=NONE] -->
     <string name="picture_description_hold_steady">Hold the phone steady</string>
+    <!-- Button on the Take picture and describe screen while Framing guidance runs: takes the picture at once. [CHAR_LIMIT=NONE] -->
+    <string name="picture_description_take" tools:ignore="MissingTranslation">Take picture</string>
+    <!-- Title of the switch in Image and screen descriptions settings, under Take picture and describe, and of a check box on the Take picture and describe screen: before the picture is taken, says which way to move the phone until the text in the camera view is framed, then takes the picture once the phone is still. [CHAR_LIMIT=NONE] -->
+    <string name="title_pref_picture_framing_guidance" tools:ignore="MissingTranslation">Framing guidance</string>
+    <!-- Title of the switch under Take picture and describe in Image and screen descriptions settings, and of a check box on the Live recognition screen: turns on the camera torch (flashlight) while the camera runs and it is dark. [CHAR_LIMIT=NONE] -->
+    <string name="title_pref_picture_framing_torch" tools:ignore="MissingTranslation">Turn on the torch when dark</string>
+    <!-- Spoken when Take picture and describe opens with Framing guidance on, before any text is found. [CHAR_LIMIT=NONE] -->
+    <string name="picture_framing_point" tools:ignore="MissingTranslation">Point the camera at the text</string>
+    <!-- Framing guidance in Take picture and describe: text is cut off at the left edge of the camera view; move the phone to the left. [CHAR_LIMIT=NONE] -->
+    <string name="picture_framing_move_left" tools:ignore="MissingTranslation">Move left</string>
+    <!-- Framing guidance in Take picture and describe: text is cut off at the right edge of the camera view; move the phone to the right. [CHAR_LIMIT=NONE] -->
+    <string name="picture_framing_move_right" tools:ignore="MissingTranslation">Move right</string>
+    <!-- Framing guidance in Take picture and describe: text is cut off at the top edge of the camera view; move the phone towards the top of its screen. [CHAR_LIMIT=NONE] -->
+    <string name="picture_framing_move_up" tools:ignore="MissingTranslation">Move up</string>
+    <!-- Framing guidance in Take picture and describe: text is cut off at the bottom edge of the camera view; move the phone towards the bottom of its screen. [CHAR_LIMIT=NONE] -->
+    <string name="picture_framing_move_down" tools:ignore="MissingTranslation">Move down</string>
+    <!-- Framing guidance in Take picture and describe: the text fills only a small part of the camera view; move the phone closer to it. [CHAR_LIMIT=NONE] -->
+    <string name="picture_framing_move_closer" tools:ignore="MissingTranslation">Move closer</string>
+    <!-- Framing guidance in Take picture and describe: the text goes past several edges of the camera view; move the phone farther from it. [CHAR_LIMIT=NONE] -->
+    <string name="picture_framing_move_farther" tools:ignore="MissingTranslation">Move farther</string>
+    <!-- Framing guidance in Take picture and describe: the text is framed; keep the phone still until the picture is taken. [CHAR_LIMIT=NONE] -->
+    <string name="picture_framing_hold_still" tools:ignore="MissingTranslation">Hold still</string>
+    <!-- Spoken once by Framing guidance in Take picture and describe when no text is found in the camera view within a few seconds. The picture can still be taken with the Take picture button. [CHAR_LIMIT=NONE] -->
+    <string name="picture_framing_no_text" tools:ignore="MissingTranslation">No text found</string>
     <!-- Light level spoken by Live recognition. [CHAR_LIMIT=NONE] -->
     <string name="live_recognition_light_dark">Dark</string>
     <!-- Light level spoken by Live recognition. [CHAR_LIMIT=NONE] -->
@@ -115,11 +153,11 @@
     <!-- Title of the dialog shown before camera images are first sent to Gemini on a visit to the Live recognition screen. [CHAR LIMIT=NONE] -->
     <string name="live_recognition_cloud_title">Send camera images to Gemini?</string>
     <!-- Message of the dialog shown before camera images are first sent to Gemini. [CHAR LIMIT=NONE] -->
-    <string name="live_recognition_cloud_message">Scenes, Point and Speak, People detection and Door detection send an image from the camera to Google\'s Gemini API every few seconds. Text is recognized on this phone.\n\nWith a free API key, Google may keep what it receives, use it to improve its products, and have people review it. Generative AI is experimental, so it will make mistakes.</string>
+    <string name="live_recognition_cloud_message">Scenes, Point and Speak, People detection, Door detection and Ask send an image from the camera to Google\'s Gemini API every few seconds. Text is recognized on this phone.\n\nWith a free API key, Google may keep what it receives, use it to improve its products, and have people review it. Generative AI is experimental, so it will make mistakes.</string>
     <!-- Title of the dialog shown before camera images are first sent to the AI service the user set up, such as api.anthropic.com. [CHAR LIMIT=NONE] -->
     <string name="live_recognition_service_title">Send camera images to <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g>?</string>
     <!-- Message of the dialog shown before camera images are first sent to the AI service the user set up. [CHAR LIMIT=NONE] -->
-    <string name="live_recognition_service_message">Scenes, Point and Speak, People detection and Door detection send an image from the camera to <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> every few seconds. Text is recognized on this phone.\n\nThe service\'s own terms and privacy policy apply. Generative AI is experimental, so it will make mistakes.</string>
+    <string name="live_recognition_service_message">Scenes, Point and Speak, People detection, Door detection and Ask send an image from the camera to <xliff:g id="host" example="api.anthropic.com">%1$s</xliff:g> every few seconds. Text is recognized on this phone.\n\nThe service\'s own terms and privacy policy apply. Generative AI is experimental, so it will make mistakes.</string>
     <!-- Button of the dialog that sends camera images to Gemini or another AI service. [CHAR LIMIT=20] -->
     <string name="live_recognition_send">Send images</string>
     <!-- Spoken when the camera permission was not given. [CHAR LIMIT=NONE] -->

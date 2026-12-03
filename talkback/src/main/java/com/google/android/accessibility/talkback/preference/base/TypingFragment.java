@@ -26,6 +26,7 @@ import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.keyboard.KeypadKeys;
 import com.google.android.accessibility.talkback.keyboard.KarsaKeyboardHost;
 import com.google.android.accessibility.utils.PreferenceSettingsUtils;
+import com.google.android.accessibility.utils.material.A11yAlertDialogWrapper;
 import com.google.android.accessibility.utils.monitor.InputDeviceMonitor;
 
 /** Typing: the on-screen keyboard, keyboard echo, dictation and other ways to type. */
@@ -43,13 +44,7 @@ public class TypingFragment extends TalkBackLatencyReductionPreferenceFragment {
     if (deleteLearned != null) {
       deleteLearned.setOnPreferenceClickListener(
           preference -> {
-            Context context = getContext();
-            if (context != null) {
-              KarsaKeyboardHost.deleteLearnedWords(context);
-              Toast.makeText(
-                      context, R.string.karsa_keyboard_learned_words_deleted, Toast.LENGTH_SHORT)
-                  .show();
-            }
+            confirmDeleteLearnedWords();
             return true;
           });
     }
@@ -59,6 +54,27 @@ public class TypingFragment extends TalkBackLatencyReductionPreferenceFragment {
   public void onResume() {
     super.onResume();
     updatePhysicalKeyboardPreference();
+  }
+
+  /** Asks before deleting the learned words of every language. */
+  private void confirmDeleteLearnedWords() {
+    Context context = getContext();
+    if (context == null) {
+      return;
+    }
+    A11yAlertDialogWrapper.materialDialogBuilder(context, getChildFragmentManager())
+        .setTitle(R.string.karsa_keyboard_delete_learned_words_confirm)
+        .setPositiveButton(
+            R.string.confirm_delete,
+            (dialog, which) -> {
+              KarsaKeyboardHost.deleteLearnedWords(context);
+              Toast.makeText(
+                      context, R.string.karsa_keyboard_learned_words_deleted, Toast.LENGTH_SHORT)
+                  .show();
+            })
+        .setNegativeButton(android.R.string.cancel, null)
+        .create()
+        .show();
   }
 
   /**
