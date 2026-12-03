@@ -3605,6 +3605,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     continuousCopy =
         new ContinuousCopy(this, accessibilityFocusMonitor, focuser, fullScreenReadActor);
     continuousCopy.setPipeline(pipeline.getFeedbackReturner());
+    continuousCopy.setScrollState(pipeline.getActorState().getScrollerState());
 
     accessibilityEventProcessor.setActorState(pipeline.getActorState());
     accessibilityEventProcessor.setAccessibilityEventIdleListener(pipeline);

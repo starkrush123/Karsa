@@ -2806,12 +2806,25 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     DICTATE(R.string.shortcut_value_dictate, R.string.shortcut_dictate),
     VOICE_EDITING(R.string.shortcut_value_voice_editing, R.string.shortcut_voice_editing),
     SWITCH_KEYBOARD(R.string.shortcut_value_switch_keyboard, R.string.shortcut_switch_keyboard),
+    PREVIOUS_KEYBOARD(
+        R.string.shortcut_value_previous_keyboard, R.string.shortcut_previous_keyboard),
     PASTE(R.string.shortcut_value_paste, android.R.string.paste),
     SUBMIT_TEXT(R.string.shortcut_value_submit_text, R.string.shortcut_submit_text),
     CLEAR_TEXT(R.string.shortcut_value_clear_text, R.string.shortcut_clear_text),
+    COPY_TO_START_OF_DOCUMENT(
+        R.string.shortcut_value_copy_to_start_of_document, R.string.shortcut_copy_to_start_of_document),
+    COPY_TO_END_OF_DOCUMENT(
+        R.string.shortcut_value_copy_to_end_of_document, R.string.shortcut_copy_to_end_of_document),
+    DELETE_TO_START_OF_DOCUMENT(
+        R.string.shortcut_value_delete_to_start_of_document, R.string.shortcut_delete_to_start_of_document),
+    DELETE_TO_END_OF_DOCUMENT(
+        R.string.shortcut_value_delete_to_end_of_document, R.string.shortcut_delete_to_end_of_document),
     CHARACTER_COUNT(R.string.shortcut_value_character_count, R.string.shortcut_character_count),
     COPY_LAST_SPOKEN_UTTERANCE(
         R.string.shortcut_value_copy_last_spoken_phrase, R.string.title_copy_last_spoken_phrase),
+    ADD_LAST_SPOKEN_PHRASE_TO_CLIPBOARD(
+        R.string.shortcut_value_add_last_spoken_phrase_to_clipboard,
+        R.string.title_add_last_spoken_phrase_to_clipboard),
     SELECT_LAST_SPOKEN_PHRASE_WORD_BY_WORD(
         R.string.shortcut_value_select_last_spoken_phrase_word_by_word,
         R.string.title_select_last_spoken_phrase_word_by_word),

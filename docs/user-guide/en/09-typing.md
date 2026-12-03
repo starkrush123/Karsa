@@ -27,10 +27,12 @@ Touch the keyboard and slide your finger over the keys. Karsa reads each key und
    - **Hold finger to select any key, then lift**: lifting your finger types any key. This method has the lowest delay.
    - **Hold finger to select any key, then lift. Double-tap for Enter, Done, or Send.**: lifting your finger types any key except the key that sends or submits, such as Enter, Done, Send, Search or Go, which needs a double-tap. Karsa recognizes this key in Gboard. In other keyboards, every key types when you lift your finger.
    - **Tap any key to type it, or hold finger to select any key, then lift**: a quick tap on a key types it at once, so quick double letters type twice. Holding a finger on the keyboard explores the keys, and lifting types the key under the finger. This method is available on Android 13 and later.
+   - **Tap or lift on any key to type it, without gestures on the keyboard**: a touch that starts on the keyboard is never a gesture, so Karsa reads the key under your finger as soon as it touches the screen, without waiting for **Typing focus delay**. Lifting your finger types the key, so a tap types it too. Split-tap still types. Swipes and double-taps that start on the keyboard do nothing. This method is available on Android 13 and later.
+   - **Tap or lift on any key to type it, without touch exploration on the keyboard**: the keyboard gets touches directly, as with Karsa off. A tap on a key types it, and so does lifting your finger on a key after sliding to it. Keys under your finger aren't read; typed characters are spoken as set in **Typing** > **Keyboard echo**. Gestures and touch exploration work on the rest of the screen. Karsa's own keyboards keep touch exploration. This method is available on Android 11 and later.
 
 With any method, you can also use split-tap: hold one finger on a key, and tap the screen with another finger to type it.
 
-On Android 13 and later, choosing one of the last three methods sets **Typing focus delay** to 0.15 seconds. See [](#typing-focus-delay).
+On Android 13 and later, choosing **Hold finger to select any key, then lift**, **Hold finger to select any key, then lift. Double-tap for Enter, Done, or Send.** or **Tap any key to type it, or hold finger to select any key, then lift** sets **Typing focus delay** to 0.15 seconds. See [](#typing-focus-delay).
 
 #### Touch and hold a key {#typing-touch-and-hold}
 
@@ -137,27 +139,36 @@ The **Text editing** group of **Commands** also has:
 - **Submit text**: presses the key that sends or submits the text in the keyboard, such as Send, Search or Done.
 - **New line**: does what Enter does. In a text field of several lines, it types a new line at the cursor and Karsa says "New line". In a text field of one line, it performs the action of the field, such as Search or Next, or else does what **Submit text** does. By voice, also "new paragraph" or "press enter".
 - **Clear text**: deletes all the text in the text field.
+- **Copy to start of document** and **Copy to end of document**: copy the text from the cursor to the start or the end of the text in the text field, without the spaces and new lines at its ends. With text selected, from the start or the end of the selection.
+- **Delete to start of document** and **Delete to end of document**: delete the text from the cursor to the start or the end of the text in the text field, and Karsa says the text deleted. They work only in the field being typed in; in another field, or one without a cursor, Karsa says "No cursor in this field". These four commands don't work in password fields, and at the start or end already Karsa says "Beginning of field" or "End of field". The voice commands "copy to the start" and "delete to the end" do the same. See [](#voice-commands-editing).
 - **Character count**: reads the length of the text, such as "12 characters, 3 words". In a password field, only the characters are counted.
 - **Read text field**: reads the whole text of the text field, or "Empty" and the hint when it has no text.
 - **Spelling / grammar suggestions**: opens the suggestions for the typo at the cursor. The **Proofread** reading control moves between typos.
 - **Dictate**: see [](#typing-dictate).
 - **Start voice editing**: records voice commands for the text field one after another. See [](#voice-commands-editing).
-- **Switch keyboard**: changes to the next keyboard. Available on Android 11 and later.
+- **Switch keyboard**: changes to the next keyboard. Voice typing input methods, such as Google voice typing, are skipped. Available on Android 11 and later.
+- **Previous keyboard**: changes to the keyboard before the current one, the other way through the keyboards from **Switch keyboard**. Available on Android 11 and later.
 - **Search emoji**, **Choose a symbol**, **Turn editing mode on or off**, **Spell the password field**, **Next word suggestion**, **Previous word suggestion** and **Type word suggestion**: commands of the Karsa keyboard. See [](#keyboards).
 
 None of these commands has a gesture by default. To give one a gesture, see [](#commands).
 
+#### Commands with focus outside a text field {#typing-editing-no-field}
+
+When focus isn't on a text field, **Paste**, **Cut**, **Clear text**, **New line**, **Move cursor to beginning**, **Move cursor to end**, **Copy to start of document**, **Copy to end of document**, **Delete to start of document**, **Delete to end of document**, **Character count** and **Read text field** act on the text field with input focus, or else on the first text field of the current window in reading order. Focus doesn't move. With no text field on the screen, Karsa says "Not editable".
+
 ### Clipboard history {#typing-clipboard-history}
 
-Karsa keeps a history of up to 50 texts copied, newest first. Each text is kept up to 200,000 characters, and the history up to 1,000,000 characters in all: older texts past that are removed. **Add to clipboard** also stops at 200,000 characters. The history holds the texts that Karsa copies, and the texts that other apps copy while a window of Karsa has focus. Android doesn't let apps read the clipboard in the background, so with Shizuku or root, the switch **Add copies from other apps** at the top of the history adds every text that other apps copy. The history is kept apart from the settings and isn't included in a settings backup.
+Karsa keeps a history of the texts copied, newest first: up to 50 texts, unless **Settings** in the history is set otherwise. Each text is kept up to 200,000 characters, and the history up to 1,000,000 characters in all: older texts past that are removed. **Add to clipboard** also stops at 200,000 characters. The history holds the texts that Karsa copies, and the texts that other apps copy while a window of Karsa has focus. Android doesn't let apps read the clipboard in the background, so with Shizuku or root, the switch **Add copies from other apps** in **Settings** of the history adds every text that other apps copy. The history is kept apart from the settings and isn't included in a settings backup.
 
 To open the history, run **Clipboard history**, from the **Text editing** commands or the **Editing menu**. The history opens over the current screen.
 
+- The search field at the top lists only the texts that contain what is typed in it, ignoring case, and Karsa reads how many are found. Clear the field to list every text again. During a search, **Select** and **Export to file** use the texts found, and **Clear history** isn't shown.
 - Double-tap a text to paste it into the text field that the history was opened from. When the history was opened without a text field, double-tap opens the actions of the text.
 - Double-tap and hold a text to open its actions: **Paste**, **Copy** it again, **Add to clipboard**, **Edit** its text, **Export to file**, or **Remove** it. The actions are also in the **Actions** of each text.
 - **Select** shows the texts as check boxes. Double-tap texts to check them, then choose **Remove** or **Export to file** for the checked texts.
 - **Export to file** saves the whole history as a text file. Several texts are separated by a line of three hyphens between blank lines.
 - **Clear history** removes all the texts.
+- **Settings** sets **Maximum texts**, from 1 to 5000, and **Days kept**. Texts copied more than that many days ago are deleted, even when the history holds fewer texts than the maximum. Copying a text again starts its days again. Leave **Days kept** empty to keep texts until they are removed. With Shizuku or root, **Settings** also has **Add copies from other apps**. **Save** applies the changes.
 
 To paste without opening the history, add the **Clipboard history** reading control, in the **Actions for current item** group of **Reading controls**. In a text field, swipe up or down to go through the texts in the history, and double-tap to paste the text that Karsa read last. The reading control is off by default. See [](#commands).
 
@@ -166,9 +177,10 @@ To paste without opening the history, add the **Clipboard history** reading cont
 These commands are in the **Text editing** group of **Commands**:
 
 - **Copy last spoken phrase**: copies the last text that Karsa read. By default, a three-finger triple-tap runs it.
+- **Add last spoken phrase to clipboard**: adds the last text that Karsa read to the end of the text on the clipboard, on a new line, as **Add to clipboard** does.
 - **Select last spoken phrase word by word**: opens a list of the words of the last phrase, to check the words to copy.
 - **Copy text from screen**: opens a list of the text on the screen, split into addresses and numbers, characters, words or paragraphs, to check the parts to copy. See [](#reading-copy-text).
-- **Continuous copy**: moves focus from the focused item through every item after it, without speech, scrolling lists and pages on the way, and collects the text of each item. Touch the screen, press a key or run another command to stop. At the end, the texts are shown with a check box each; check the ones to copy and choose **Save**. Continuous copy stops after 2,000 items or 10 minutes.
+- **Continuous copy**: moves focus from the focused item through every item after it, without speech, scrolling lists and pages on the way, and collects the text of each item. Karsa says "Copying" at the start and plays the scroll sound for each scroll. Touch the screen, press a key or run another command to stop; the window title then starts with "Copy stopped". At the end, the texts are shown with a check box each; check the ones to copy and choose **Save**. The title shows how many texts are checked, and **Save** the number of characters it copies. **Check box changes** sets what a check box changes: **This item**, **This item and all below**, or **All items of this type**, the items of the same control type and view ID in the app, such as the messages of a chat. **Select more** closes the window and goes on collecting from the item after the last text, as the command does; the window then shows the texts of both, the earlier ones checked as they were. Continuous copy stops after 2,000 items or 10 minutes.
 
 In these lists, the actions **Start selection** and **End selection** of an item check every item between two items. Double-tapping and holding an item does the same.
 

@@ -929,12 +929,32 @@ object Commands {
         gesture(R.string.shortcut_value_submit_text, R.string.shortcut_submit_text)
         gesture(R.string.shortcut_value_new_line, R.string.shortcut_new_line)
         gesture(R.string.shortcut_value_clear_text, R.string.shortcut_clear_text)
+        gesture(
+          R.string.shortcut_value_copy_to_start_of_document,
+          R.string.shortcut_copy_to_start_of_document,
+        )
+        gesture(
+          R.string.shortcut_value_copy_to_end_of_document,
+          R.string.shortcut_copy_to_end_of_document,
+        )
+        gesture(
+          R.string.shortcut_value_delete_to_start_of_document,
+          R.string.shortcut_delete_to_start_of_document,
+        )
+        gesture(
+          R.string.shortcut_value_delete_to_end_of_document,
+          R.string.shortcut_delete_to_end_of_document,
+        )
         gesture(R.string.shortcut_value_character_count, R.string.shortcut_character_count)
         gesture(R.string.shortcut_value_read_text_field, R.string.shortcut_read_text_field)
         gesture(
           R.string.shortcut_value_copy_last_spoken_phrase,
           R.string.title_copy_last_spoken_phrase,
           Key.COPY_LAST_SPOKEN_PHRASE,
+        )
+        gesture(
+          R.string.shortcut_value_add_last_spoken_phrase_to_clipboard,
+          R.string.title_add_last_spoken_phrase_to_clipboard,
         )
         gesture(
           R.string.shortcut_value_select_last_spoken_phrase_word_by_word,
@@ -988,6 +1008,11 @@ object Commands {
         gesture(
           R.string.shortcut_value_switch_keyboard,
           R.string.shortcut_switch_keyboard,
+          available = FeatureSupport.supportSwitchToInputMethod(),
+        )
+        gesture(
+          R.string.shortcut_value_previous_keyboard,
+          R.string.shortcut_previous_keyboard,
           available = FeatureSupport.supportSwitchToInputMethod(),
         )
       }

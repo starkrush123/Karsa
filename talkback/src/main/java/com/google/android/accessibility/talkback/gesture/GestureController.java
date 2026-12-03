@@ -53,6 +53,7 @@ import static com.google.android.accessibility.talkback.Feedback.FocusDirection.
 import static com.google.android.accessibility.talkback.Feedback.FocusDirection.Action.SCROLL_RIGHT;
 import static com.google.android.accessibility.talkback.Feedback.FocusDirection.Action.SCROLL_UP;
 import static com.google.android.accessibility.talkback.Feedback.PassThroughMode.Action.PASSTHROUGH_CONFIRM_DIALOG;
+import static com.google.android.accessibility.talkback.Feedback.Speech.Action.APPEND_LAST;
 import static com.google.android.accessibility.talkback.Feedback.Speech.Action.COPY_LAST;
 import static com.google.android.accessibility.talkback.Feedback.Speech.Action.REPEAT_LAST;
 import static com.google.android.accessibility.talkback.Feedback.Speech.Action.REPEAT_LAST_SLOWER;
@@ -115,6 +116,7 @@ import com.google.android.accessibility.talkback.commands.ButtonCommands;
 import com.google.android.accessibility.talkback.commands.Commands;
 import com.google.android.accessibility.talkback.TalkBackService;
 import com.google.android.accessibility.talkback.actor.ContinuousCopy;
+import com.google.android.accessibility.talkback.actor.DocumentEdgeEdit;
 import com.google.android.accessibility.talkback.actor.ImageSharer;
 import com.google.android.accessibility.talkback.actor.SpeechRateAndPitchActor;
 import com.google.android.accessibility.talkback.actor.SystemActionPerformer;
@@ -127,6 +129,7 @@ import com.google.android.accessibility.talkback.dialog.WordSelectionDialog;
 import com.google.android.accessibility.talkback.eventprocessor.ProcessorPhoneticLetters;
 import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
 import com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor;
+import com.google.android.accessibility.talkback.focusmanagement.EditCommandField;
 import com.google.android.accessibility.talkback.focusmanagement.NavigationTarget;
 import com.google.android.accessibility.talkback.focusmanagement.interpreter.ScreenStateMonitor;
 import com.google.android.accessibility.talkback.blackberry.BlackBerryMode;
@@ -526,10 +529,15 @@ public class GestureController {
     R.string.shortcut_value_cut,
     R.string.shortcut_value_paste,
     R.string.shortcut_value_copy_last_spoken_phrase,
+    R.string.shortcut_value_add_last_spoken_phrase_to_clipboard,
     R.string.shortcut_value_continuous_copy,
     R.string.shortcut_value_submit_text,
     R.string.shortcut_value_new_line,
     R.string.shortcut_value_clear_text,
+    R.string.shortcut_value_copy_to_start_of_document,
+    R.string.shortcut_value_copy_to_end_of_document,
+    R.string.shortcut_value_delete_to_start_of_document,
+    R.string.shortcut_value_delete_to_end_of_document,
     R.string.shortcut_value_character_count,
     R.string.shortcut_value_read_text_field,
     R.string.shortcut_value_split_typing,
@@ -586,6 +594,13 @@ public class GestureController {
     R.string.shortcut_value_next_braille_command_profile,
   };
 
+  /** Copy or Delete to start or end of document. */
+  private boolean isDocumentEdgeEdit(String action) {
+    return action.equals(service.getString(R.string.shortcut_value_copy_to_start_of_document))
+        || action.equals(service.getString(R.string.shortcut_value_copy_to_end_of_document))
+        || action.equals(service.getString(R.string.shortcut_value_delete_to_start_of_document))
+        || action.equals(service.getString(R.string.shortcut_value_delete_to_end_of_document));
+  }
   /** Runs {@code action}, over an input overlay as well. */
   private void runAction(String action, EventId eventId) {
     RecentUserInput.mark();
@@ -1295,6 +1310,8 @@ public class GestureController {
       result = VoiceEditing.toggle(dictationTarget());
     } else if (action.equals(service.getString(R.string.shortcut_value_switch_keyboard))) {
       result = NextKeyboard.switchKeyboard(service, said -> speak(said.toString()));
+    } else if (action.equals(service.getString(R.string.shortcut_value_previous_keyboard))) {
+      result = NextKeyboard.previousKeyboard(service, said -> speak(said.toString()));
     } else if (action.equals(service.getString(R.string.shortcut_value_clear_selection))) {
       // The field the keyboard types into when focus is on the keyboard.
       AccessibilityNodeInfoCompat node = getSelectTextFocus(/* speakIfNone= */ false);
@@ -1326,6 +1343,24 @@ public class GestureController {
       } else {
         result = pipeline.returnFeedback(eventId, Feedback.edit(node, CLEAR_TEXT));
       }
+    } else if (isDocumentEdgeEdit(action)) {
+      boolean copyToStart =
+          action.equals(service.getString(R.string.shortcut_value_copy_to_start_of_document));
+      boolean copyToEnd =
+          action.equals(service.getString(R.string.shortcut_value_copy_to_end_of_document));
+      boolean deleteToEnd =
+          action.equals(service.getString(R.string.shortcut_value_delete_to_end_of_document));
+      AccessibilityNodeInfoCompat node = getEditTextFocus();
+      Feedback.EditText.Builder edit =
+          node == null
+              ? null
+              : DocumentEdgeEdit.feedback(
+                  service,
+                  node,
+                  /* copy= */ copyToStart || copyToEnd,
+                  /* end= */ copyToEnd || deleteToEnd,
+                  said -> speak(said.toString()));
+      result = edit != null && pipeline.returnFeedback(eventId, edit);
     } else if (action.equals(service.getString(R.string.shortcut_value_character_count))) {
       AccessibilityNodeInfoCompat node = getEditTextFocus();
       if (node == null) {
@@ -1338,6 +1373,12 @@ public class GestureController {
           TextFieldContents.field(
               accessibilityFocusMonitor.getInputFocus(),
               accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false));
+      if (field == null) {
+        field =
+            EditCommandField.find(
+                /* inputFocus= */ null,
+                () -> AccessibilityServiceCompatUtils.getRootInActiveWindow(service));
+      }
       if (field == null) {
         speak(service.getString(R.string.not_editable));
       } else {
@@ -1385,6 +1426,11 @@ public class GestureController {
     } else if (action.equals(service.getString(R.string.shortcut_value_copy_last_spoken_phrase))) {
       pipeline.returnFeedback(
           eventId, Feedback.part().setSpeech(Feedback.Speech.create(COPY_LAST)));
+    } else if (action.equals(
+        service.getString(R.string.shortcut_value_add_last_spoken_phrase_to_clipboard))) {
+      result =
+          pipeline.returnFeedback(
+              eventId, Feedback.part().setSpeech(Feedback.Speech.create(APPEND_LAST)));
     } else if (action.equals(
         service.getString(R.string.shortcut_value_select_last_spoken_phrase_word_by_word))) {
       WordSelectionDialog.showForLastUtterance(service, pipeline, /* fromMenu= */ false);
@@ -2154,11 +2200,12 @@ public class GestureController {
 
   /**
    * Returns the focused text field, or the text field that the keyboard in focus types into, or
-   * says that there is none and returns null.
+   * else the text field with input focus or the first one on screen, or says that there is none
+   * and returns null.
    */
   private @Nullable AccessibilityNodeInfoCompat getEditTextFocus() {
     @Nullable AccessibilityNodeInfoCompat node =
-        accessibilityFocusMonitor.getNodeForEditingActions(
+        accessibilityFocusMonitor.getTextFieldForEditingCommands(
             accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ true));
     if (node != null) {
       return node;

@@ -2218,6 +2218,8 @@
       <item>@string/value_type_confirmation_lift_to_type_for_any_key</item>
       <item>@string/value_type_confirmation_lift_to_type_except_action_key</item>
       <item>@string/value_type_confirmation_tap_to_type</item>
+      <item>@string/value_type_confirmation_keyboard_without_gestures</item>
+      <item>@string/value_type_confirmation_keyboard_direct_touch</item>
     </string-array>
 
     <string name="typing_type_lift_to_type" translatable="false">1</string>
@@ -2230,6 +2232,8 @@
       <item>2</item>
       <item>3</item>
       <item>4</item>
+      <item>5</item>
+      <item>6</item>
     </string-array>
 
   <!-- Typing method long press duration entries -->
@@ -2654,12 +2658,14 @@
         <item>@android:string/cut</item>
         <item>@android:string/paste</item>
         <item>@string/title_copy_last_spoken_phrase</item>
+        <item>@string/title_add_last_spoken_phrase_to_clipboard</item>
         <item>@string/title_select_last_spoken_phrase_word_by_word</item>
         <item>@string/title_copy_text_from_screen</item>
         <item>@string/title_continuous_copy</item>
         <item>@string/granular_editing_title</item>
         <item>@string/shortcut_dictate</item>
         <item>@string/shortcut_switch_keyboard</item>
+        <item>@string/shortcut_previous_keyboard</item>
         <item>@string/shortcut_character_count</item>
     </string-array>
 
@@ -2677,12 +2683,14 @@
         <item>@string/shortcut_value_cut</item>
         <item>@string/shortcut_value_paste</item>
         <item>@string/shortcut_value_copy_last_spoken_phrase</item>
+        <item>@string/shortcut_value_add_last_spoken_phrase_to_clipboard</item>
         <item>@string/shortcut_value_select_last_spoken_phrase_word_by_word</item>
         <item>@string/shortcut_value_copy_text_from_screen</item>
         <item>@string/shortcut_value_continuous_copy</item>
         <item>@string/shortcut_value_granular_editing</item>
         <item>@string/shortcut_value_dictate</item>
         <item>@string/shortcut_value_switch_keyboard</item>
+        <item>@string/shortcut_value_previous_keyboard</item>
         <item>@string/shortcut_value_character_count</item>
     </string-array>
 
@@ -2856,13 +2864,19 @@
   <string name="shortcut_value_cut" translatable="false">CUT</string>
   <string name="shortcut_value_paste" translatable="false">PASTE</string>
   <string name="shortcut_value_copy_last_spoken_phrase" translatable="false">COPY_LAST_SPOKEN_UTTERANCE</string>
+  <string name="shortcut_value_add_last_spoken_phrase_to_clipboard" translatable="false">ADD_LAST_SPOKEN_PHRASE_TO_CLIPBOARD</string>
   <string name="shortcut_value_select_last_spoken_phrase_word_by_word" translatable="false">SELECT_LAST_SPOKEN_PHRASE_WORD_BY_WORD</string>
   <string name="shortcut_value_copy_text_from_screen" translatable="false">COPY_TEXT_FROM_SCREEN</string>
   <string name="shortcut_value_continuous_copy" translatable="false">CONTINUOUS_COPY</string>
   <string name="shortcut_value_submit_text" translatable="false">SUBMIT_TEXT</string>
   <string name="shortcut_value_new_line" translatable="false">NEW_LINE</string>
   <string name="shortcut_value_clear_text" translatable="false">CLEAR_TEXT</string>
+  <string name="shortcut_value_copy_to_start_of_document" translatable="false">COPY_TO_START_OF_DOCUMENT</string>
+  <string name="shortcut_value_copy_to_end_of_document" translatable="false">COPY_TO_END_OF_DOCUMENT</string>
+  <string name="shortcut_value_delete_to_start_of_document" translatable="false">DELETE_TO_START_OF_DOCUMENT</string>
+  <string name="shortcut_value_delete_to_end_of_document" translatable="false">DELETE_TO_END_OF_DOCUMENT</string>
   <string name="shortcut_value_switch_keyboard" translatable="false">SWITCH_KEYBOARD</string>
+  <string name="shortcut_value_previous_keyboard" translatable="false">PREVIOUS_KEYBOARD</string>
   <string name="shortcut_value_character_count" translatable="false">CHARACTER_COUNT</string>
   <string name="shortcut_value_read_text_field" translatable="false">READ_TEXT_FIELD</string>
   <string name="shortcut_value_pause_or_resume_feedback">PAUSE_FEEDBACK</string>

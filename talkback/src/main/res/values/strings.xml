@@ -2996,12 +2996,24 @@
     <string name="title_read_from_top">Read from top</string>
     <!-- Label for the menu item that lets the user copies the last spoken phrase. [CHAR_LIMIT=130] -->
     <string name="title_copy_last_spoken_phrase">Copy last spoken phrase</string>
+    <!-- Label for the command that adds the last phrase Karsa spoke to the end of the text on the clipboard, on a new line, as Add to clipboard does with the focused item. [CHAR_LIMIT=130] -->
+    <string name="title_add_last_spoken_phrase_to_clipboard" tools:ignore="MissingTranslation">Add last spoken phrase to clipboard</string>
     <!-- Label for the command that sends the text in the focused edit box, with the app's send button or the keyboard's action. [CHAR_LIMIT=NONE] -->
     <string name="shortcut_submit_text">Submit text</string>
     <!-- Label for the command that types a new line in a text field of several lines, or performs the action of a field of one line, such as Search, as Enter does. Also spoken after the new line is typed. [CHAR LIMIT=NONE] -->
     <string name="shortcut_new_line">New line</string>
     <!-- Label for the command that removes all text from the focused edit box. [CHAR_LIMIT=NONE] -->
     <string name="shortcut_clear_text">Clear text</string>
+    <!-- Label for the command that copies the text from the cursor to the start of the text in the focused edit box. [CHAR_LIMIT=NONE] -->
+    <string name="shortcut_copy_to_start_of_document" tools:ignore="MissingTranslation">Copy to start of document</string>
+    <!-- Label for the command that copies the text from the cursor to the end of the text in the focused edit box. [CHAR_LIMIT=NONE] -->
+    <string name="shortcut_copy_to_end_of_document" tools:ignore="MissingTranslation">Copy to end of document</string>
+    <!-- Label for the command that deletes the text from the cursor to the start of the text in the focused edit box. [CHAR_LIMIT=NONE] -->
+    <string name="shortcut_delete_to_start_of_document" tools:ignore="MissingTranslation">Delete to start of document</string>
+    <!-- Label for the command that deletes the text from the cursor to the end of the text in the focused edit box. [CHAR_LIMIT=NONE] -->
+    <string name="shortcut_delete_to_end_of_document" tools:ignore="MissingTranslation">Delete to end of document</string>
+    <!-- Spoken when Delete to start of document or Delete to end of document isn't run because the edit box isn't being typed in or reports no cursor position. [CHAR_LIMIT=NONE] -->
+    <string name="document_edge_edit_no_cursor" tools:ignore="MissingTranslation">No cursor in this field</string>
     <!-- Label for the command that says how many characters and words the text in the focused edit box has. [CHAR LIMIT=NONE] -->
     <string name="shortcut_character_count">Character count</string>
     <!-- Spoken by the Character count command: the length of the text in the focused edit box. %1$s is the number of characters, such as "12 characters", %2$s the number of words, such as "3 words". [CHAR LIMIT=NONE] -->
@@ -3022,23 +3034,46 @@
     </plurals>
     <!-- Label for the command that switches to the next on-screen keyboard (input method) turned on in Android's keyboard settings. [CHAR LIMIT=NONE] -->
     <string name="shortcut_switch_keyboard">Switch keyboard</string>
-    <!-- Spoken when the Switch keyboard command finds no keyboard turned on other than the current one. [CHAR LIMIT=NONE] -->
+    <!-- Label for the command that switches to the on-screen keyboard (input method) before the current one in the list of keyboards turned on in Android's keyboard settings; the opposite direction of Switch keyboard. [CHAR LIMIT=NONE] -->
+    <string name="shortcut_previous_keyboard" tools:ignore="MissingTranslation">Previous keyboard</string>
+    <!-- Spoken when the Switch keyboard or Previous keyboard command finds no keyboard turned on other than the current one. [CHAR LIMIT=NONE] -->
     <string name="switch_keyboard_none">No other keyboard turned on</string>
-    <!-- Spoken when Android didn't switch to the next keyboard for the Switch keyboard command. [CHAR LIMIT=NONE] -->
+    <!-- Spoken when Android didn't switch to another keyboard for the Switch keyboard or Previous keyboard command. [CHAR LIMIT=NONE] -->
     <string name="switch_keyboard_failed">Keyboard not switched</string>
     <!-- Label for the command that moves through every item after the focused one without speaking, scrolling lists on the way, and collects their text; also the title of the window that lists the texts with a check box each. [CHAR LIMIT=NONE] -->
     <string name="title_continuous_copy">Continuous copy</string>
     <!-- Button in the Continuous copy window that puts the checked texts, one per line, on the clipboard and in the clipboard history. [CHAR LIMIT=20] -->
     <string name="continuous_copy_save">Save</string>
+    <!-- Button in the Continuous copy window that closes it, goes on collecting from the item after the last text collected, and shows the window again with the texts of both collections. [CHAR LIMIT=30] -->
+    <string name="continuous_copy_select_more" tools:ignore="MissingTranslation">Select more</string>
     <!-- Spoken when the Continuous copy command runs while no item has accessibility focus. [CHAR LIMIT=NONE] -->
     <string name="continuous_copy_no_focus">No item has focus</string>
+    <!-- Spoken when the Continuous copy command starts collecting the texts of the items after the focused one; a touch on the screen ends the collection. [CHAR LIMIT=NONE] -->
+    <string name="continuous_copy_started" tools:ignore="MissingTranslation">Copying. Touch the screen to stop.</string>
+    <!-- Title of the Continuous copy window, also spoken when a check box changed several items: how many of the collected texts are checked, of all of them. [CHAR LIMIT=NONE] -->
+    <string name="continuous_copy_selected" tools:ignore="MissingTranslation"><xliff:g id="selected" example="15">%1$d</xliff:g> of <xliff:g id="total" example="17">%2$d</xliff:g> selected</string>
+    <!-- Title of the Continuous copy window when the user ended the collection with a touch, a key or a command before the last item: how many of the collected texts are checked, of all of them. [CHAR LIMIT=NONE] -->
+    <string name="continuous_copy_stopped_selected" tools:ignore="MissingTranslation">Copy stopped, <xliff:g id="selected" example="15">%1$d</xliff:g> of <xliff:g id="total" example="17">%2$d</xliff:g> selected</string>
+    <!-- Save button of the Continuous copy window with the number of characters of the checked texts it saves, written with digit grouping. [CHAR LIMIT=NONE] -->
+    <plurals name="continuous_copy_save_characters" tools:ignore="MissingTranslation">
+        <item quantity="one">Save, <xliff:g id="count" example="1">%1$s</xliff:g> character</item>
+        <item quantity="other">Save, <xliff:g id="count" example="1,234">%1$s</xliff:g> characters</item>
+    </plurals>
+    <!-- Title of the options in the Continuous copy window that choose which items checking or unchecking an item changes. [CHAR LIMIT=NONE] -->
+    <string name="continuous_copy_check_scope" tools:ignore="MissingTranslation">Check box changes</string>
+    <!-- Option of Check box changes in the Continuous copy window: only the item. [CHAR LIMIT=NONE] -->
+    <string name="continuous_copy_check_item" tools:ignore="MissingTranslation">This item</string>
+    <!-- Option of Check box changes in the Continuous copy window: the item and every item after it in the list. [CHAR LIMIT=NONE] -->
+    <string name="continuous_copy_check_item_and_below" tools:ignore="MissingTranslation">This item and all below</string>
+    <!-- Option of Check box changes in the Continuous copy window: every item of the same kind of control in the app (same class and view ID), such as all messages of a chat. [CHAR LIMIT=NONE] -->
+    <string name="continuous_copy_check_same_type" tools:ignore="MissingTranslation">All items of this type</string>
     <!-- Label for the command that adds the text of the focused item, or the selected text, to the end of the text on the clipboard. [CHAR_LIMIT=40] -->
     <string name="shortcut_add_to_clipboard">Add to clipboard</string>
     <!-- Title of the window, command, Karsa menu item and reading control listing the texts copied, newest first. [CHAR_LIMIT=40] -->
     <string name="title_clipboard_history">Clipboard history</string>
     <!-- Title of the menu of text editing commands, and of the gesture command that opens it. [CHAR_LIMIT=NONE] -->
     <string name="title_editing_menu">Editing menu</string>
-    <!-- Switch in the clipboard history window: copies made in other apps go into the history while Shizuku allows Karsa. -->
+    <!-- Switch in the Settings dialog of the clipboard history: copies made in other apps go into the history while Shizuku allows Karsa. -->
     <string name="title_clipboard_history_other_apps">Add copies from other apps</string>
     <!-- Shown in the clipboard history when nothing has been copied. [CHAR_LIMIT=NONE] -->
     <string name="clipboard_history_empty">Nothing copied</string>
@@ -3048,6 +3083,21 @@
     <string name="clipboard_history_clear">Clear history</string>
     <!-- Button in the clipboard history that shows the texts as check boxes, with Remove and Export to file for the checked texts. [CHAR_LIMIT=40] -->
     <string name="clipboard_history_select">Select</string>
+    <!-- Hint of the search field at the top of the clipboard history, which lists only the texts that contain what is typed in it. [CHAR_LIMIT=NONE] -->
+    <string name="clipboard_history_search_hint" tools:ignore="MissingTranslation">Search clipboard history</string>
+    <!-- Button in the clipboard history, and title of its dialog, that sets how many texts the history keeps and for how many days, and whether copies made in other apps are added. [CHAR_LIMIT=40] -->
+    <string name="clipboard_history_settings" tools:ignore="MissingTranslation">Settings</string>
+    <!-- Label of the number field in the clipboard history's Settings dialog for the most texts the history keeps. %1$d is the highest number allowed, 5000. [CHAR_LIMIT=NONE] -->
+    <string name="clipboard_history_max_entries" tools:ignore="MissingTranslation">Maximum texts, 1 to <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <!-- Label of the number field in the clipboard history's Settings dialog for how many days after it is copied a text is deleted. [CHAR_LIMIT=NONE] -->
+    <string name="clipboard_history_days" tools:ignore="MissingTranslation">Days kept</string>
+    <!-- Hint of the empty Days kept field in the clipboard history's Settings dialog: texts are kept until removed. [CHAR_LIMIT=NONE] -->
+    <string name="clipboard_history_days_unlimited" tools:ignore="MissingTranslation">Unlimited</string>
+    <!-- Spoken after the search field of the clipboard history lists the texts found. [CHAR_LIMIT=NONE] -->
+    <plurals name="clipboard_history_search_results" tools:ignore="MissingTranslation">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> text</item>
+        <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> texts</item>
+    </plurals>
     <!-- Title of the screen and command listing the texts Karsa spoke lately, newest first. [CHAR_LIMIT=40] -->
     <string name="title_speech_history">Speech history</string>
     <!-- Shown in the speech history when it has no texts. [CHAR_LIMIT=NONE] -->
@@ -4293,6 +4343,10 @@
     <string name="value_type_confirmation_lift_to_type_except_action_key">Hold finger to select any key, then lift. Double-tap for Enter, Done, or Send.</string>
     <!-- Typing method where a tap on the keyboard types the key under the finger without speaking it first, and holding or dragging a finger explores the keys, which type when the finger lifts. [CHAR LIMIT=NONE] -->
     <string name="value_type_confirmation_tap_to_type">Tap any key to type it, or hold finger to select any key, then lift</string>
+    <!-- Typing method: a touch on the keyboard is never a gesture, so touch exploration starts at once and keys are read without delay. [CHAR LIMIT=NONE] -->
+    <string name="value_type_confirmation_keyboard_without_gestures" tools:ignore="MissingTranslation">Tap or lift on any key to type it, without gestures on the keyboard</string>
+    <!-- Typing method: the keyboard is in the touch exploration passthrough region, so keys type as with the screen reader off, and keys under the finger aren't spoken. [CHAR LIMIT=NONE] -->
+    <string name="value_type_confirmation_keyboard_direct_touch" tools:ignore="MissingTranslation">Tap or lift on any key to type it, without touch exploration on the keyboard</string>
 
     <!-- Label for type and hold duration. [CHAR LIMIT=NONE]-->
     <string name="value_typing_long_press_500ms">0.5 seconds</string>
