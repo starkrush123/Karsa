@@ -62,8 +62,14 @@ class SwipeUp(private val service: AccessibilityService) {
     }
     val rootNode = service.rootInActiveWindow ?: return false
     if (!HomeScreenPages.isLauncherPackage(service, rootNode.packageName)) return false
-    if (SystemOverviewRedirect.isShowingSystemOverview(service)) return false
-    return isHomeScreen(AccessibilityNodeInfoCompat.wrap(rootNode), focus)
+    val wrappedRoot = AccessibilityNodeInfoCompat.wrap(rootNode)
+    if (
+      SystemOverviewRedirect.isShowingSystemOverview(service) ||
+        RecentAppDismiss.isSystemRecentsWindow(service, wrappedRoot, rootNode.packageName?.toString())
+    ) {
+      return false
+    }
+    return isHomeScreen(wrappedRoot, focus)
   }
 
   /**

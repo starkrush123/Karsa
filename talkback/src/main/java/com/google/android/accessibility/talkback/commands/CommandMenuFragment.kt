@@ -18,10 +18,14 @@ package com.google.android.accessibility.talkback.commands
 
 import android.content.Context
 import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
+import androidx.preference.PreferenceScreen
 import androidx.preference.PreferenceViewHolder
 import com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory
 import com.google.android.accessibility.talkback.R
@@ -431,7 +435,7 @@ class CustomReadingControlsFragment :
   }
 }
 
-/** The commands that can be added to a menu, by category. A double tap adds one. */
+/** The commands that can be added to a menu, by category, with a pinned search bar. */
 class MenuAddCommandFragment : NotificationCodeFragment(R.string.edge_menu_add_command) {
 
   private val place: Place by lazy {
@@ -441,13 +445,75 @@ class MenuAddCommandFragment : NotificationCodeFragment(R.string.edge_menu_add_c
     )
   }
 
+  private val commandsByKey = HashMap<String, Commands.Command>()
+  private var rootScreen: PreferenceScreen? = null
+  private var searchController: SettingsSearch.RowsSearchController? = null
+
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
     super.onCreatePreferences(savedInstanceState, rootKey)
-    AppShortcutActions.refresh(requireContext()) { if (isAdded) rebuild() }
+    val root = preferenceScreen
+    rootScreen = root
+    searchController =
+      SettingsSearch.RowsSearchController(
+          this,
+          root,
+          R.string.commands_search_hint,
+          R.plurals.commands_search_results,
+          { preference -> preference !is PreferenceGroup },
+          { preference -> addFromSearch(preference) },
+        )
+        .also { it.restoreQuery(savedInstanceState) }
+    AppShortcutActions.refresh(requireContext()) {
+      if (isAdded) {
+        rebuildRoot()
+      }
+    }
+  }
+
+  override fun onCreateView(
+    inflater: LayoutInflater,
+    container: ViewGroup?,
+    savedInstanceState: Bundle?,
+  ): View {
+    val list = super.onCreateView(inflater, container, savedInstanceState)
+    return searchController?.wrapView(list) ?: list
+  }
+
+  override fun onResume() {
+    val root = rootScreen
+    if (root != null && preferenceScreen !== root) {
+      preferenceScreen = root
+      super.onResume()
+      searchController?.refreshIfActive()
+    } else {
+      super.onResume()
+    }
+  }
+
+  override fun onSaveInstanceState(outState: Bundle) {
+    super.onSaveInstanceState(outState)
+    searchController?.saveQuery(outState)
+  }
+
+  override fun onDestroyView() {
+    searchController?.destroyView()
+    super.onDestroyView()
+  }
+
+  private fun rebuildRoot() {
+    val root = rootScreen
+    if (root != null && preferenceScreen !== root) {
+      preferenceScreen = root
+      rebuild()
+      searchController?.refreshIfActive()
+    } else {
+      rebuild()
+    }
   }
 
   override fun build(screen: PreferenceGroup) {
     val context = requireContext()
+    commandsByKey.clear()
     val present = CommandMenus.children(context, prefs, place).toSet()
     val own = CommandMenus.commandOf(place.menuId)
     for (category in Commands.categories(context)) {
@@ -460,9 +526,11 @@ class MenuAddCommandFragment : NotificationCodeFragment(R.string.edge_menu_add_c
       screen.addPreference(group)
       for (command in category.commands) {
         if (command.value == own || CommandMenus.Command(command.value) in present) continue
+        val rowKey = "pref_menu_add_row_${command.value}"
+        commandsByKey[rowKey] = command
         group.addPreference(
           Preference(context).apply {
-            key = "pref_menu_add_row_${command.value}"
+            key = rowKey
             isPersistent = false
             isIconSpaceReserved = false
             title = command.label
@@ -487,9 +555,24 @@ class MenuAddCommandFragment : NotificationCodeFragment(R.string.edge_menu_add_c
     )
     val index = (0 until group.preferenceCount).indexOfFirst { group.getPreference(it) == row }
     group.removePreference(row)
+    commandsByKey.remove(row.key)
     val next = group.takeIf { it.preferenceCount > 0 }?.getPreference(minOf(index, group.preferenceCount - 1))
     listView?.let {
       focusAfterLayout(it, next ?: group, getString(R.string.quick_settings_added, command.label))
     }
+  }
+
+  private fun addFromSearch(row: Preference) {
+    val command = commandsByKey.remove(row.key) ?: return
+    val context = requireContext()
+    CommandMenus.setChildren(
+      context,
+      prefs,
+      place,
+      CommandMenus.children(context, prefs, place) + CommandMenus.Command(command.value),
+    )
+    row.parent?.removePreference(row)
+    PreferencesActivityUtils.announceText(getString(R.string.quick_settings_added, command.label), context)
+    searchController?.refreshIfActive()
   }
 }

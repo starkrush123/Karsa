@@ -204,19 +204,16 @@ class AppGestureFragment : NotificationCodeFragment(R.string.title_pref_app_gest
     dialog.showRecordDialog()
   }
 
-  /** Asks for a command, first its group, and gives its value to [then]. */
+  /** Asks for a command with a pinned search bar and gives its value to [then]. */
   private fun chooseCommand(then: (String) -> Unit) {
     val context = requireContext()
-    val categories = Commands.categories(context)
-    val groups = listOf(getString(R.string.keycombo_unassigned)) + categories.map { getString(it.titleRes) }
-    choose(getString(R.string.app_gestures_choose_command), groups) { group ->
-      if (group == 0) {
-        then(getString(R.string.shortcut_value_unassigned))
-        return@choose
-      }
-      val commands = categories[group - 1].commands
-      choose(groups[group], commands.map { it.label }) { then(commands[it].value) }
-    }
+    CommandPickerDialog.show(
+      context = context,
+      title = getString(R.string.app_gestures_choose_command),
+      categories = Commands.categories(context),
+      unassignedLabel = getString(R.string.keycombo_unassigned),
+      onChoose = then,
+    )
   }
 
   private fun assignGesture(slot: CommandBindings.GestureSlot, value: String) {

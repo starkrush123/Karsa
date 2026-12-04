@@ -20,6 +20,7 @@ import androidx.fragment.app.Fragment
 import androidx.preference.PreferenceGroup
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
+import com.google.android.accessibility.talkback.commands.CommandPickerDialog
 import com.google.android.accessibility.talkback.commands.Commands
 import com.google.android.accessibility.talkback.notifications.NotificationCodeFragment
 import com.google.android.accessibility.talkback.notifications.NotificationReader
@@ -156,24 +157,19 @@ abstract class BrailleCellsFragment(title: Int) : NotificationCodeFragment(title
   }
 
   /**
-   * Asks for a command, first its group, and gives its value to [then]. Sets other than Default
-   * offer Unassigned, which stops a cell running Default's command.
+   * Asks for a command with a pinned search bar and gives its value to [then]. Sets other than
+   * Default offer Unassigned, which stops a cell running Default's command.
    */
   private fun chooseCommand(then: (String) -> Unit) {
-    val categories = Commands.categories(requireContext())
-    val unassigned = set != BrailleCommands.DEFAULT_SET
-    val groups =
-      (if (unassigned) listOf(getString(R.string.keycombo_unassigned)) else emptyList()) +
-        categories.map { getString(it.titleRes) }
-    choose(getString(R.string.app_gestures_choose_command), groups) { group ->
-      val index = if (unassigned) group - 1 else group
-      if (index < 0) {
-        then(getString(R.string.shortcut_value_unassigned))
-        return@choose
-      }
-      val commands = categories[index].commands
-      choose(groups[group], commands.map { it.label }) { then(commands[it].value) }
-    }
+    val context = requireContext()
+    CommandPickerDialog.show(
+      context = context,
+      title = getString(R.string.app_gestures_choose_command),
+      categories = Commands.categories(context),
+      unassignedLabel =
+        if (set != BrailleCommands.DEFAULT_SET) getString(R.string.keycombo_unassigned) else null,
+      onChoose = then,
+    )
   }
 }
 

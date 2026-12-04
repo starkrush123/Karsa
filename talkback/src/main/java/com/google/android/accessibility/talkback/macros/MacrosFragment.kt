@@ -30,6 +30,7 @@ import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.talkback.backup.ItemFileLauncher
 import com.google.android.accessibility.talkback.backup.ItemFiles
 import com.google.android.accessibility.talkback.commands.CommandFragment
+import com.google.android.accessibility.talkback.commands.CommandPickerDialog
 import com.google.android.accessibility.talkback.commands.Commands
 import com.google.android.accessibility.talkback.gesture.OpenAppActions
 import com.google.android.accessibility.talkback.notifications.NotificationCodeFragment
@@ -777,16 +778,16 @@ class MacroFragment : MacroEditorFragment() {
     listView?.let { focusAfterLayout(it, findPreference(rowKey(position)), null) }
   }
 
-  /** Asks for a command, first its category, leaving out macros, and gives it to [then]. */
+  /** Asks for a command with a pinned search bar, leaving out macros, and gives it to [then]. */
   private fun chooseCommand(then: (Macros.Step) -> Unit) {
     val context = requireContext()
     val categories = Commands.categories(context).filter { it.titleRes != R.string.title_pref_macros }
-    choose(getString(R.string.app_gestures_choose_command), categories.map { getString(it.titleRes) }) { group ->
-      val commands = categories[group].commands
-      choose(getString(categories[group].titleRes), commands.map { it.label }) {
-        then(Macros.RunCommand(commands[it].value))
-      }
-    }
+    CommandPickerDialog.show(
+      context = context,
+      title = getString(R.string.app_gestures_choose_command),
+      categories = categories,
+      onChoose = { then(Macros.RunCommand(it)) },
+    )
   }
 
   private fun askWait(step: Macros.Wait?, then: (Macros.Step) -> Unit) {

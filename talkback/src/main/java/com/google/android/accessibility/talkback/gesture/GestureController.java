@@ -257,6 +257,7 @@ public class GestureController {
   private final ProcessorPhoneticLetters processorPhoneticLetters;
   private final ListEdgeScroller listEdgeScroller;
   private final PullToRefresh pullToRefresh;
+  private final RecentAppDismiss recentAppDismiss;
   private final SwipeUp swipeUp;
   private final HandwritingCommand handwritingCommand;
   private final TranslateCommand translateCommand;
@@ -328,6 +329,7 @@ public class GestureController {
     this.processorPhoneticLetters = processorPhoneticLetters;
     listEdgeScroller = new ListEdgeScroller(service, pipeline, accessibilityFocusMonitor);
     pullToRefresh = new PullToRefresh(service, pipeline, accessibilityFocusMonitor);
+    recentAppDismiss = new RecentAppDismiss(service, pipeline, accessibilityFocusMonitor);
     swipeUp = new SwipeUp(service);
     handwritingCommand = new HandwritingCommand(service, pipeline, actorState, selectorController);
     handwritingAppLauncher = new HandwritingAppLauncher(service, pipeline, actorState);
@@ -340,6 +342,7 @@ public class GestureController {
   public void shutdown() {
     listEdgeScroller.cancel();
     pullToRefresh.cancel();
+    recentAppDismiss.cancel();
     swipeUp.cancel();
     SidewaysSwipe.cancel();
     handwritingCommand.shutdown();
@@ -359,6 +362,7 @@ public class GestureController {
   public void onUserInputStarted() {
     listEdgeScroller.cancel();
     pullToRefresh.cancel();
+    recentAppDismiss.cancel();
     swipeUp.cancel();
     SidewaysSwipe.cancel();
     selectorController.cancelPageScroll();
@@ -760,10 +764,14 @@ public class GestureController {
           pullToRefresh.pullIfAtTop(eventId)
               || pipeline.returnFeedback(eventId, Feedback.focusDirection(PREVIOUS_PAGE));
     } else if (action.equals(service.getString(R.string.shortcut_value_scroll_forward))) {
-      result = pipeline.returnFeedback(eventId, Feedback.focusDirection(NEXT_PAGE));
+      result =
+          recentAppDismiss.dismissIfFocused(eventId)
+              || pipeline.returnFeedback(eventId, Feedback.focusDirection(NEXT_PAGE));
     } else if (action.equals(service.getString(R.string.shortcut_value_scroll_up))) {
       // Scroll up moves the content up, toward the end of the list.
-      result = pipeline.returnFeedback(eventId, Feedback.focusDirection(SCROLL_UP));
+      result =
+          recentAppDismiss.dismissIfFocused(eventId)
+              || pipeline.returnFeedback(eventId, Feedback.focusDirection(SCROLL_UP));
     } else if (action.equals(service.getString(R.string.shortcut_value_scroll_down))) {
       // Scroll down moves the content down, toward the top, where it pulls the list to refresh.
       result =

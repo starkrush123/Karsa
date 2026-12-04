@@ -21,6 +21,7 @@ import androidx.preference.PreferenceGroup
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.backup.ItemFileLauncher
 import com.google.android.accessibility.talkback.backup.ItemFiles
+import com.google.android.accessibility.talkback.commands.CommandPickerDialog
 import com.google.android.accessibility.talkback.commands.Commands
 import com.google.android.accessibility.talkback.notifications.NotificationCodeFragment
 
@@ -168,7 +169,7 @@ class VoiceCommandsFragment : NotificationCodeFragment(R.string.title_pref_voice
     }
   }
 
-  /** Asks for a command, first its category, and gives its value to [then]. */
+  /** Asks for a command with a pinned search bar and gives its value to [then]. */
   private fun chooseCommand(then: (String) -> Unit) {
     val context = requireContext()
     val own = getString(R.string.shortcut_value_voice_commands)
@@ -176,10 +177,12 @@ class VoiceCommandsFragment : NotificationCodeFragment(R.string.title_pref_voice
       Commands.categories(context)
         .map { category -> Commands.Category(category.titleRes, category.commands.filter { it.value != own }) }
         .filter { it.commands.isNotEmpty() }
-    choose(getString(R.string.app_gestures_choose_command), categories.map { getString(it.titleRes) }) { group ->
-      val commands = categories[group].commands
-      choose(getString(categories[group].titleRes), commands.map { it.label }) { then(commands[it].value) }
-    }
+    CommandPickerDialog.show(
+      context = context,
+      title = getString(R.string.app_gestures_choose_command),
+      categories = categories,
+      onChoose = then,
+    )
   }
 
   private fun replace(entry: CustomVoiceCommands.Entry) {

@@ -311,6 +311,7 @@
             android:launchMode="singleTop"
             android:taskAffinity="com.google.android.accessibility.talkback.SettingsAffinity"
             android:theme="@style/TalkBackSettings"
+            android:windowSoftInputMode="adjustResize"
             tools:ignore="ExportedActivity" >
             <intent-filter>
                 <category android:name="android.accessibilityservice.SERVICE_SETTINGS" />
@@ -370,7 +371,8 @@
             android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout"
             android:exported="false"
             android:label="@string/talkback_preferences_title"
-            android:theme="@style/TalkBackSettings">
+            android:theme="@style/TalkBackSettings"
+            android:windowSoftInputMode="adjustResize">
         </activity>
 
         <!-- TalkBack permission request activity proxy -->

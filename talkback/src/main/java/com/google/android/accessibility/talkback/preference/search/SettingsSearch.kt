@@ -421,6 +421,7 @@ object SettingsSearch {
     initialQuery: String,
     listener: QueryListener,
     onFocusSearch: Runnable? = null,
+    wrapContentList: Boolean = false,
   ): SearchBar {
     val density = context.resources.displayMetrics.density
     val padding = (16 * density).toInt()
@@ -527,7 +528,8 @@ object SettingsSearch {
     container.layoutParams =
       ViewGroup.LayoutParams(
         ViewGroup.LayoutParams.MATCH_PARENT,
-        ViewGroup.LayoutParams.MATCH_PARENT,
+        if (wrapContentList) ViewGroup.LayoutParams.WRAP_CONTENT
+        else ViewGroup.LayoutParams.MATCH_PARENT,
       )
     container.addView(
       row,
@@ -536,7 +538,9 @@ object SettingsSearch {
         ViewGroup.LayoutParams.WRAP_CONTENT,
       ),
     )
-    container.addView(listView, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+    // Dialogs measure with AT_MOST height, so WRAP_CONTENT with weight shrinks only the list.
+    val listHeight = if (wrapContentList) ViewGroup.LayoutParams.WRAP_CONTENT else 0
+    container.addView(listView, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, listHeight, 1f))
     return bar
   }
 
