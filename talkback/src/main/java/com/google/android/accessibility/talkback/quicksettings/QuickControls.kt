@@ -1080,12 +1080,16 @@ class QuickControls(private val context: Context) {
       try {
         // DATA_ENABLED_REASON_USER reads the user's toggle without thermal or policy overrides.
         return telephony.isDataEnabledForReason(TelephonyManager.DATA_ENABLED_REASON_USER)
+      } catch (e: SecurityException) {
+        // Fall through to isDataEnabled when the phone permission is rejected.
       } catch (e: RuntimeException) {
         // Fall through to isDataEnabled when OEMs reject the reason query.
       }
     }
     return try {
       telephony.isDataEnabled
+    } catch (e: SecurityException) {
+      null
     } catch (e: RuntimeException) {
       null
     }
