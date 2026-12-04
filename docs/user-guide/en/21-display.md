@@ -112,7 +112,7 @@ While split screen is shown, the Karsa menu has a **Split screen** item, with **
 
 ### The Karsa quick settings panel {#display-quick-settings}
 
-The Karsa quick settings panel is a grid of switches, sliders and buttons that you choose and arrange. It opens in place of the system quick settings when you turn on **Quick settings** > **Use Karsa's quick settings**. The setting is off by default.
+The Karsa quick settings panel is a grid of switches, sliders and buttons that you choose and arrange. It opens as an overlay over the current app without pausing video or audio playback, in place of the system quick settings when you turn on **Quick settings** > **Use Karsa's quick settings**. The setting is off by default.
 
 #### Use the quick settings panel {#display-quick-settings-use}
 

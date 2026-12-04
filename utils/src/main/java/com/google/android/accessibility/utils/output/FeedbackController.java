@@ -432,6 +432,15 @@ public class FeedbackController {
         resId, 1.0f, 1.0f, /* ignoreVolumeAdjustment= */ false, /* evenIfSoundsOff= */ true, eventId);
   }
 
+  /** Returns whether {@code resId} would currently play an auditory cue. */
+  public boolean willPlayAuditory(int resId) {
+    return mAuditoryEnabled
+        && !OutputMute.areSoundsMuted()
+        && resId != 0
+        && !isMuted(mMutedAuditoryNames, resId)
+        && hasSound(resId);
+  }
+
   private void playSound(
       int resId,
       final float rate,

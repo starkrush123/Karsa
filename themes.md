@@ -184,6 +184,7 @@ play is left out when the theme is installed, and Karsa says so.
 | `browse_mode_off_v4_2` | Browse mode off |
 | `keyboard_opened` | An on-screen keyboard opens |
 | `keyboard_closed` | An on-screen keyboard closes |
+| `password_typing` | Typing a character in a password field (falls back to speaking "bullet" when turned off or set to `"none"`) |
 | `karsa_notification` | Karsa posts a notification on a notification channel without a sound |
 | `full_charge` | The battery is fully charged, with Announce full charge on |
 | `radial_menu` | Circle menu (all eight notes play this one sound) |

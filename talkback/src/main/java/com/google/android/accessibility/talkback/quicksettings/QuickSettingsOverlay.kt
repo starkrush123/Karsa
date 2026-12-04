@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 SandFly contributors
+ * Copyright 2026 Karsa contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not
  * use this file except in compliance with the License. You may obtain a copy of
@@ -21,10 +21,12 @@ import android.app.KeyguardManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ActivityInfo
 import android.content.res.Configuration
-import android.net.Uri
 import android.graphics.Color
+import android.graphics.PixelFormat
 import android.graphics.drawable.GradientDrawable
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -34,23 +36,29 @@ import android.os.SystemClock
 import android.provider.Settings
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
+import android.text.TextUtils
 import android.util.TypedValue
+import android.view.ContextThemeWrapper
+import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction
+import android.view.accessibility.AccessibilityWindowInfo
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.SeekBar
 import android.widget.TextView
 import androidx.annotation.StringRes
-import androidx.appcompat.app.AppCompatActivity
+import androidx.core.os.HandlerCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
+import com.google.android.accessibility.talkback.actor.SystemActionPerformer
 import com.google.android.accessibility.talkback.notificationlist.NotificationListService
 import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity
 import com.google.android.accessibility.talkback.preference.base.announce
@@ -63,88 +71,190 @@ import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
 /**
- * Karsa's own quick settings panel, opened by the Quick settings action instead of the system's.
- * It shows the controls and app tiles the user chose, in their order, as a list of switches,
- * sliders and buttons. A long press opens the system's settings for a control or a tile.
+ * Accessibility overlay for Karsa's quick settings panel.
+ *
+ * Uses a non-focusable accessibility overlay instead of an Activity so foreground media apps such
+ * as video players stay active while the panel is open. Main thread only.
  */
-class QuickSettingsActivity : AppCompatActivity() {
-  private lateinit var column: LinearLayout
-  /** The grid of items: rows of cells, which the screen reader reads as a grid. */
-  private lateinit var grid: LinearLayout
+class QuickSettingsOverlay(private val service: TalkBackService) {
+  private val handler = Handler(Looper.getMainLooper())
+  private val focusToken = Any()
+
+  private var root: ScrollView? = null
+  private var themedContext: Context? = null
+  private var shownConfig: Configuration? = null
+  private var focusBefore: AccessibilityNodeInfo? = null
+  private var openedOver: CharSequence? = null
+  private var openedAtMs: Long = 0L
+  private var backKeyDown = false
+  private var sessionId = 0
+
+  private var column: LinearLayout? = null
+  private var grid: LinearLayout? = null
   private val gridRows = ArrayList<LinearLayout>()
   private val gridDelegate = GridDelegate()
   private var columns = 2
+  private var cellMarginPx = 0
 
-  /** The cells and buttons in the panel, in order, as shown last. */
   private var shown: List<View> = emptyList()
-  private lateinit var controls: QuickControls
-  private lateinit var edit: Button
-  private lateinit var systemQuickSettings: Button
+  private var controls: QuickControls? = null
+  private var edit: Button? = null
+  private var systemQuickSettings: Button? = null
 
-  private val handler = Handler(Looper.getMainLooper())
   private var background: ExecutorService? = null
 
-  /** A row per item, kept so that a focused row stays focused when the panel changes. */
   private val rows = HashMap<String, View>()
   private var items: List<QuickItem> = emptyList()
   private var appTiles: Map<ComponentName, AppTile> = emptyMap()
 
-  /** The system's tiles, by spec, as SystemUI's dump showed them last. */
   private var tileStates: Map<String, TileState> = emptyMap()
   private var readingTiles = false
   private var readTilesAgain = false
 
-  /**
-   * Switches the user has just turned on or off, by item, with what they were set to and until
-   * when. Until the change shows, or the time is up, the switch shows what it was set to, so that
-   * it doesn't say its old state while the radio turns on.
-   */
   private val pending = HashMap<String, Pair<Boolean, Long>>()
-
-  /**
-   * What tiles said their state was after Karsa clicked them in the system's quick settings, by
-   * item, kept while the panel is open, since SystemUI's dump isn't always there to say it.
-   */
   private val clickedStates = HashMap<String, Pair<CharSequence?, Boolean?>>()
 
-  /** The view in the panel that has accessibility focus, if one has. */
   private var focusedView: View? = null
-
-  /** Whether the panel has just opened, so focus goes to its first item. */
   private var opening = false
 
   private val refreshRunnable = Runnable { refresh() }
 
-  override fun onCreate(savedInstanceState: Bundle?) {
-    super.onCreate(savedInstanceState)
-    setTitle(R.string.quick_settings_title)
-    controls = QuickControls(this)
-    column =
-      LinearLayout(this).apply {
+  val isShowing: Boolean
+    get() = root != null
+
+  /** Opens the panel over the active app, or reopens it from the top when already open. */
+  fun open(): Boolean {
+    val before =
+      if (isShowing) focusBefore else service.findFocus(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY)
+    val over =
+      if (isShowing) {
+        openedOver
+      } else {
+        before?.packageName ?: service.rootInActiveWindow?.packageName
+      }
+    close(restoreFocus = false)
+    return show(before, over, focusItemId = null)
+  }
+
+  /** Closes the panel without restoring focus (used on screen off, calls, service stop). */
+  fun close() {
+    close(restoreFocus = false)
+  }
+
+  /** Closes the panel and restores accessibility focus to the item focused before opening. */
+  fun back(): Boolean {
+    if (!isShowing) return false
+    close(restoreFocus = true)
+    return true
+  }
+
+  /** Intercepts Back to close the panel, and closes it when leaving to another system screen. */
+  fun onGlobalAction(action: Int): Boolean {
+    if (!isShowing) return false
+    if (action == AccessibilityService.GLOBAL_ACTION_BACK) return back()
+    if (action in LEAVING_ACTIONS) close(restoreFocus = false)
+    return false
+  }
+
+  /** Closes the panel when another app moves in front of the app it was opened over. */
+  fun onAppWindowShown(packageName: CharSequence?) {
+    if (!isShowing || SystemPanelClicker.shouldDrop(packageName)) return
+    // When opened from NotificationListActivity, that activity finishes right after opening this
+    // overlay and reveals the underlying app, which becomes the app this panel sits over.
+    if (
+      TextUtils.equals(openedOver, service.packageName) &&
+        !packageName.isNullOrEmpty() &&
+        !TextUtils.equals(packageName, service.packageName) &&
+        !TextUtils.equals(packageName, SYSTEM_UI_PACKAGE) &&
+        SystemClock.uptimeMillis() - openedAtMs < OWN_ACTIVITY_HANDOFF_MS
+    ) {
+      openedOver = packageName
+      return
+    }
+    if (closesFor(packageName, openedOver, service.packageName)) {
+      LogUtils.d(TAG, "Closing Quick Settings overlay for window of %s", packageName)
+      close(restoreFocus = false)
+    }
+  }
+
+  /** Closes the panel when a phone call starts. */
+  fun onCallStarted() {
+    close(restoreFocus = false)
+  }
+
+  /** Handles Back and Escape hardware keys while the non-focusable overlay is open. */
+  fun onKeyEvent(event: KeyEvent): Boolean {
+    if (event.keyCode != KeyEvent.KEYCODE_BACK && event.keyCode != KeyEvent.KEYCODE_ESCAPE) {
+      return false
+    }
+    return when (event.action) {
+      KeyEvent.ACTION_DOWN -> {
+        backKeyDown = isShowing
+        backKeyDown
+      }
+      KeyEvent.ACTION_UP -> {
+        if (!backKeyDown) return false
+        backKeyDown = false
+        back()
+        true
+      }
+      else -> false
+    }
+  }
+
+  /** Rebuilds the panel when theme, language, font scale, or orientation changes. */
+  fun onConfigurationChanged(newConfig: Configuration) {
+    val shown = shownConfig ?: return
+    if (!isShowing || (shown.diff(newConfig) and REBUILD_CHANGES) == 0) return
+    val before = focusBefore
+    val over = openedOver
+    val focusedId = rows.entries.firstOrNull { it.value === focusedView }?.key
+    close(restoreFocus = false)
+    show(before, over, focusItemId = focusedId)
+  }
+
+  /** Returns whether [window] is this overlay's accessibility window. */
+  fun isOwnWindow(context: Context, window: AccessibilityWindowInfo): Boolean =
+    isShowing &&
+      window.type == AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY &&
+      TextUtils.equals(window.title, context.getString(R.string.quick_settings_title))
+
+  private fun show(
+    before: AccessibilityNodeInfo?,
+    over: CharSequence?,
+    focusItemId: String?,
+  ): Boolean {
+    val themed = ContextThemeWrapper(service, R.style.TalkBackSettings)
+    val panelControls = QuickControls(themed)
+    val panelColumn =
+      LinearLayout(themed).apply {
         orientation = LinearLayout.VERTICAL
         accessibilityDelegate = FocusTracker()
       }
-    grid =
-      LinearLayout(this).apply {
+    val panelGrid =
+      LinearLayout(themed).apply {
         orientation = LinearLayout.VERTICAL
         accessibilityDelegate = gridDelegate
       }
-    edit =
-      button(R.string.quick_settings_edit) {
-        startActivity(
-          Intent(this, TalkBackPreferencesActivity::class.java)
+    val editButton =
+      button(themed, R.string.quick_settings_edit) {
+        close(restoreFocus = false)
+        openActivity(
+          Intent(service, TalkBackPreferencesActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
             .putExtra(PreferencesActivity.FRAGMENT_NAME, QuickSettingsItemsFragment::class.java.name)
         )
-        finish()
       }
-    systemQuickSettings =
-      button(R.string.quick_settings_system) {
-        TalkBackService.getInstance()
-          ?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_QUICK_SETTINGS)
-        finish()
+    val systemButton =
+      button(themed, R.string.quick_settings_system) {
+        close(restoreFocus = false)
+        service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_QUICK_SETTINGS)
       }
-    val scroll = ScrollView(this).apply { addView(column) }
+    val scroll =
+      ScrollView(themed).apply {
+        setBackgroundColor(themeColor(themed, android.R.attr.colorBackground, defaultBackground(themed)))
+        addView(panelColumn)
+      }
     ViewCompat.setOnApplyWindowInsetsListener(scroll) { view, insets ->
       val bars =
         insets.getInsets(
@@ -153,56 +263,120 @@ class QuickSettingsActivity : AppCompatActivity() {
       view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
       insets
     }
-    setContentView(scroll)
-  }
 
-  override fun onStart() {
-    super.onStart()
+    val params =
+      WindowManager.LayoutParams().apply {
+        type = WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY
+        format = PixelFormat.TRANSLUCENT
+        // Non-focusable keeps the underlying app active so video playback does not pause.
+        flags = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+        width = WindowManager.LayoutParams.MATCH_PARENT
+        height = WindowManager.LayoutParams.MATCH_PARENT
+        title = service.getString(R.string.quick_settings_title)
+      }
+    try {
+      service.getSystemService(WindowManager::class.java).addView(scroll, params)
+    } catch (e: RuntimeException) {
+      LogUtils.e(TAG, e, "Couldn't open Quick Settings overlay")
+      return false
+    }
+
+    sessionId++
+    root = scroll
+    themedContext = themed
+    shownConfig = Configuration(service.resources.configuration)
+    focusBefore = before
+    openedOver = over
+    openedAtMs = SystemClock.uptimeMillis()
+    column = panelColumn
+    grid = panelGrid
+    controls = panelControls
+    edit = editButton
+    systemQuickSettings = systemButton
+    cellMarginPx = dp(themed, 4)
     opening = true
     background = Executors.newSingleThreadExecutor { Thread(it, TAG) }
-    controls.start { scheduleRefresh() }
-    ShizukuShell.hold(this)
-    appTiles = SystemTiles.appTiles(this).associateBy { it.component }
-    items = QuickSettingsItems.shown(this, controls, appTiles.keys)
-    columns = QuickSettingsItems.columns(SharedPreferencesUtils.getSharedPreferences(this))
-    rows.keys.retainAll(items.map { it.id }.toSet())
-    if (!SystemTiles.canRead(this) && ShizukuShell.isAllowed()) {
-      // Shizuku already allows Karsa, so this doesn't ask the user anything.
-      grantDumpAccess(SystemTiles.GRANTS)
+
+    panelControls.start { scheduleRefresh() }
+    ShizukuShell.hold(service)
+    appTiles = SystemTiles.appTiles(service).associateBy { it.component }
+    items = QuickSettingsItems.shown(service, panelControls, appTiles.keys)
+    columns = QuickSettingsItems.columns(SharedPreferencesUtils.getSharedPreferences(service))
+    rows.clear()
+    gridRows.clear()
+    pending.clear()
+    clickedStates.clear()
+    focusedView = null
+    shown = emptyList()
+
+    if (!SystemTiles.canRead(service) && ShizukuShell.isAllowed()) {
+      grantDumpAccess(SystemTiles.GRANTS, sessionId)
     }
-    refresh()
+    refresh(initialFocusId = focusItemId, initialWindowOpen = true)
     readTiles()
+    return true
   }
 
-  override fun onStop() {
-    controls.stop()
-    ShizukuShell.release()
+  private fun close(restoreFocus: Boolean) {
     handler.removeCallbacksAndMessages(null)
+    backKeyDown = false
+    val view = root ?: return
+    sessionId++
+    root = null
+    themedContext = null
+    shownConfig = null
+    column = null
+    grid = null
+    edit = null
+    systemQuickSettings = null
+    controls?.stop()
+    controls = null
+    ShizukuShell.release()
     background?.shutdownNow()
     background = null
     readingTiles = false
+    readTilesAgain = false
+    rows.clear()
+    gridRows.clear()
+    pending.clear()
     clickedStates.clear()
-    super.onStop()
-    // Like the system's quick settings, the panel closes when the user leaves it.
-    if (!isChangingConfigurations) {
-      finish()
+    shown = emptyList()
+    focusedView = null
+    opening = false
+    val before = focusBefore
+    focusBefore = null
+    openedOver = null
+    try {
+      service.getSystemService(WindowManager::class.java).removeViewImmediate(view)
+    } catch (e: RuntimeException) {
+      LogUtils.w(TAG, "Couldn't remove Quick Settings overlay: %s", e.message)
+    }
+    if (restoreFocus && before != null) {
+      HandlerCompat.postDelayed(
+        handler,
+        {
+          if (!isShowing && before.refresh()) {
+            before.performAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS)
+          }
+        },
+        focusToken,
+        PAGE_FOCUS_DELAY_MS,
+      )
     }
   }
 
-  override fun onConfigurationChanged(newConfig: Configuration) {
-    super.onConfigurationChanged(newConfig)
-    // Dark theme changes the configuration.
-    scheduleRefresh()
-  }
-
-  /** Refreshes soon, once for many changes that arrive together. */
   private fun scheduleRefresh() {
+    if (!isShowing) return
     handler.removeCallbacks(refreshRunnable)
     handler.postDelayed(refreshRunnable, REFRESH_DELAY_MS)
   }
 
-  private fun refresh() {
+  private fun refresh(initialFocusId: String? = null, initialWindowOpen: Boolean = false) {
     handler.removeCallbacks(refreshRunnable)
+    val panelColumn = column ?: return
+    val panelGrid = grid ?: return
+    val editButton = edit ?: return
+    val systemButton = systemQuickSettings ?: return
     val now = SystemClock.uptimeMillis()
     pending.values.removeAll { it.second <= now }
     val cells = ArrayList<View>()
@@ -215,14 +389,12 @@ class QuickSettingsActivity : AppCompatActivity() {
         }
       cell?.let { cells.add(it) }
     }
-    val views = cells + listOf(edit, systemQuickSettings)
+    val views = cells + listOf(editButton, systemButton)
     var focusAfter: View? = null
     if (opening) {
-      // Otherwise focus can start on whatever the screen reader focused last in this window.
       opening = false
-      focusAfter = views.first()
+      focusAfter = initialFocusId?.let { rows[it] } ?: views.firstOrNull()
     }
-    // The view being read was removed: focus moves to the one that takes its place.
     focusedView
       ?.takeIf { it !in views }
       ?.let { shown.indexOf(it) }
@@ -231,24 +403,24 @@ class QuickSettingsActivity : AppCompatActivity() {
         focusedView = null
         focusAfter = views[minOf(index, views.size - 1)]
       }
-    layOutGrid(cells)
-    setChildren(column, listOf(grid, edit, systemQuickSettings))
+    layOutGrid(cells, panelGrid)
+    setChildren(panelColumn, listOf(panelGrid, editButton, systemButton))
     shown = views
     focusAfter?.let { view ->
-      view.post { focusTarget(view).performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null) }
+      focusLater(
+        focusTarget(view),
+        if (initialWindowOpen) WINDOW_FOCUS_DELAY_MS else PAGE_FOCUS_DELAY_MS,
+      )
     }
     pending.values.minOfOrNull { it.second }?.let { handler.postAtTime(refreshRunnable, it + 1) }
   }
 
-  /**
-   * Puts [cells] in rows of [columns], in order. Each cell tells the screen reader its row and
-   * column, and a last row that isn't full keeps its cells the width of the others.
-   */
-  private fun layOutGrid(cells: List<View>) {
+  private fun layOutGrid(cells: List<View>, panelGrid: LinearLayout) {
+    val context = themedContext ?: return
     val rowCount = (cells.size + columns - 1) / columns
     while (gridRows.size < rowCount) {
       gridRows +=
-        LinearLayout(this).apply {
+        LinearLayout(context).apply {
           orientation = LinearLayout.HORIZONTAL
           importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
           accessibilityDelegate = FocusTracker()
@@ -262,48 +434,42 @@ class QuickSettingsActivity : AppCompatActivity() {
     val rowsShown = gridRows.subList(0, rowCount)
     rowsShown.forEachIndexed { row, rowView ->
       val inRow = cells.subList(row * columns, minOf(cells.size, (row + 1) * columns))
-      inRow.forEachIndexed { column, cell ->
+      inRow.forEachIndexed { columnIndex, cell ->
         cell.layoutParams =
           LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f).apply {
-            setMargins(cellMargin, cellMargin, cellMargin, cellMargin)
+            setMargins(cellMarginPx, cellMarginPx, cellMarginPx, cellMarginPx)
           }
-        if (cell.background == null) cell.background = cellBackground()
-        cell.setTag(R.id.quick_settings_cell, intArrayOf(row, column))
-        focusTarget(cell).setTag(R.id.quick_settings_cell, intArrayOf(row, column))
+        if (cell.background == null) cell.background = cellBackground(context)
+        cell.setTag(R.id.quick_settings_cell, intArrayOf(row, columnIndex))
+        focusTarget(cell).setTag(R.id.quick_settings_cell, intArrayOf(row, columnIndex))
       }
-      setChildren(rowView, inRow + spacers(rowView, columns - inRow.size))
+      setChildren(rowView, inRow + spacers(context, rowView, columns - inRow.size))
     }
     gridDelegate.size = rowCount to columns
-    setChildren(grid, rowsShown.toList())
+    setChildren(panelGrid, rowsShown.toList())
   }
 
-  private val cellMargin by lazy { dp(4) }
-
-  /** The outline of a cell, so that the grid shows as tiles. */
-  private fun cellBackground(): GradientDrawable =
+  private fun cellBackground(context: Context): GradientDrawable =
     GradientDrawable().apply {
-      cornerRadius = dp(12).toFloat()
-      setStroke(dp(1), CELL_OUTLINE)
+      cornerRadius = dp(context, 12).toFloat()
+      setStroke(dp(context, 1), CELL_OUTLINE)
     }
 
-  /** Empty space for the cells a row doesn't have, kept on the row to be reused. */
-  private fun spacers(row: LinearLayout, count: Int): List<View> {
+  private fun spacers(context: Context, row: LinearLayout, count: Int): List<View> {
     @Suppress("UNCHECKED_CAST")
     val kept =
       (row.getTag(R.id.quick_settings_spacers) as? MutableList<View>)
         ?: ArrayList<View>().also { row.setTag(R.id.quick_settings_spacers, it) }
     while (kept.size < count) {
       kept +=
-        View(this).apply {
+        View(context).apply {
           importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-          // As tall as the cells: a row with a spacer of no height gave its cells no height.
           layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f)
         }
     }
     return kept.take(count)
   }
 
-  /** Tells the screen reader that the items are a grid, and its size. */
   private class GridDelegate : View.AccessibilityDelegate() {
     var size = 0 to 0
 
@@ -316,35 +482,37 @@ class QuickSettingsActivity : AppCompatActivity() {
   }
 
   private fun bindControl(item: QuickItem.Control): View? {
+    val panelControls = controls ?: return null
     val control = item.control
-    val title = getString(control.title)
+    val title = service.getString(control.title)
     return when (control.kind) {
       QuickControl.Kind.SWITCH -> {
-        val actual = controls.isOn(control)
+        val actual = panelControls.isOn(control)
         val on = pending[item.id]?.first?.takeIf { actual != null } ?: actual
         if (pending[item.id]?.first == actual) {
           pending.remove(item.id)
         }
         val row = textRow(item.id)
-        bindText(row, title, controls.subtitle(control))
+        bindText(row, title, panelControls.subtitle(control))
         setState(row, ROLE_SWITCH, on, on?.let { onOffText(it) }) {
-          // A state Karsa can't read, such as the microphone's without DUMP, can't be switched.
           if (on == null) switchUnknown(item) else toggle(item, on)
         }
-        setLongClick(row, controls.settingsIntent(control))
+        setLongClick(row, panelControls.settingsIntent(control))
         row
       }
       QuickControl.Kind.CHOICE -> {
-        val choice = controls.choice(control) ?: return null
+        val choice = panelControls.choice(control) ?: return null
         val row = textRow(item.id)
         bindText(row, title, null)
         val change = { value: Int ->
-          if (controls.setChoice(control, value) { refresh() } == QuickControls.Change.DONE) {
+          val result = panelControls.setChoice(control, value) { refresh() }
+          if (result == QuickControls.Change.OPENED) {
+            close(restoreFocus = false)
+          } else if (result == QuickControls.Change.DONE) {
             refresh()
           }
         }
         setState(row, ROLE_BUTTON, null, choice.current.label) {
-          // The current value may be one Karsa doesn't offer, such as Mute without access.
           val index = choice.options.indexOfFirst { it.value == choice.current.value }
           change(choice.options[(index + 1) % choice.options.size].value)
         }
@@ -352,51 +520,55 @@ class QuickSettingsActivity : AppCompatActivity() {
           choice.options
             .filter { it.value != choice.current.value }
             .map { other -> RowAction(other.label) { change(other.value) } }
-        setLongClick(row, controls.settingsIntent(control))
+        setLongClick(row, panelControls.settingsIntent(control))
         row
       }
       QuickControl.Kind.SLIDER -> {
-        val state = controls.slider(control) ?: return null
+        val state = panelControls.slider(control) ?: return null
         bindSlider(item, control, title, state)
       }
       QuickControl.Kind.BUTTON -> {
         val row = textRow(item.id)
-        bindText(row, title, controls.buttonText(control))
+        bindText(row, title, panelControls.buttonText(control))
         setState(row, ROLE_BUTTON, null, null) {
-          if (controls.press(control) == QuickControls.Change.OPENED) finish()
+          if (panelControls.press(control) == QuickControls.Change.OPENED) {
+            close(restoreFocus = false)
+          }
         }
-        setLongClick(row, controls.settingsIntent(control).takeIf { control != QuickControl.BATTERY })
+        setLongClick(
+          row,
+          panelControls.settingsIntent(control).takeIf { control != QuickControl.BATTERY },
+        )
         row
       }
       QuickControl.Kind.MEDIA -> bindMedia(item, title)
     }
   }
 
-  /**
-   * The media row says what plays and from which app; a double tap plays or pauses it, and its
-   * actions skip. Without notification access, a double tap opens the setting for it.
-   */
   private fun bindMedia(item: QuickItem.Control, title: String): View {
+    val panelControls = controls ?: return textRow(item.id)
     val row = textRow(item.id)
-    if (!controls.hasNotificationAccess()) {
-      bindText(row, title, getString(R.string.notification_list_no_access))
-      setState(row, ROLE_BUTTON, null, null) { open(notificationAccessIntent()) }
+    if (!panelControls.hasNotificationAccess()) {
+      bindText(row, title, service.getString(R.string.notification_list_no_access))
+      setState(row, ROLE_BUTTON, null, null) { openActivityAndClose(notificationAccessIntent()) }
       setLongClick(row, null)
       return row
     }
-    val media = controls.media()
+    val media = panelControls.media()
     if (media == null) {
-      bindText(row, title, getString(R.string.quick_settings_no_media))
+      bindText(row, title, service.getString(R.string.quick_settings_no_media))
       setState(row, ROLE_BUTTON, null, null) {}
-      setLongClick(row, controls.settingsIntent(item.control))
+      setLongClick(row, panelControls.settingsIntent(item.control))
       return row
     }
     bindText(row, title, listOfNotNull(media.title, media.app).joinToString(", ").ifEmpty { null })
     val state =
-      getString(if (media.playing) R.string.notification_list_playing else R.string.notification_list_paused)
+      service.getString(
+        if (media.playing) R.string.notification_list_playing else R.string.notification_list_paused
+      )
     setState(row, ROLE_BUTTON, null, state) { media.playPause?.invoke() }
     delegate(row).actions = media.actions.map { (label, run) -> RowAction(label, run) }
-    setLongClick(row, controls.settingsIntent(item.control))
+    setLongClick(row, panelControls.settingsIntent(item.control))
     return row
   }
 
@@ -405,50 +577,61 @@ class QuickSettingsActivity : AppCompatActivity() {
       Intent(Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS)
         .putExtra(
           Settings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME,
-          ComponentName(this, NotificationListService::class.java).flattenToString(),
+          ComponentName(service, NotificationListService::class.java).flattenToString(),
         )
     } else {
       Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
     }
 
-  /**
-   * A switch whose state Karsa can't read. When Shizuku runs but hasn't allowed Karsa yet,
-   * which is why it can't, Karsa asks it to, reads the switch and then switches it. Otherwise it
-   * opens the system's settings for the switch.
-   */
   private fun switchUnknown(item: QuickItem.Control) {
+    val panelControls = controls ?: return
     val control = item.control
-    if (!controls.usesShizuku(control) || !ShizukuGrants.isReady() || ShizukuShell.isAllowed()) {
-      controls.openSettings(control)
+    if (!panelControls.usesShizuku(control) || !ShizukuGrants.isReady() || ShizukuShell.isAllowed()) {
+      if (panelControls.openSettings(control) == QuickControls.Change.OPENED) {
+        close(restoreFocus = false)
+      }
       return
     }
+    val currentSession = sessionId
     ShizukuGrants.withShizukuPermission { allowed ->
-      if (isFinishing || isDestroyed) return@withShizukuPermission
+      if (!isShowing || sessionId != currentSession) return@withShizukuPermission
+      val activeControls = controls ?: return@withShizukuPermission
       if (!allowed) {
-        controls.openSettings(control)
+        if (activeControls.openSettings(control) == QuickControls.Change.OPENED) {
+          close(restoreFocus = false)
+        }
         return@withShizukuPermission
       }
-      if (!SystemTiles.canRead(this)) {
-        grantDumpAccess(SystemTiles.GRANTS)
+      if (!SystemTiles.canRead(service)) {
+        grantDumpAccess(SystemTiles.GRANTS, currentSession)
       }
-      controls.readShellState {
-        val on = controls.isOn(control)
+      activeControls.readShellState {
+        if (!isShowing || sessionId != currentSession) return@readShellState
+        val on = activeControls.isOn(control)
         if (on != null) toggle(item, on) else refresh()
       }
     }
   }
 
   private fun toggle(item: QuickItem.Control, on: Boolean?) {
+    val panelControls = controls ?: return
     val target = !(on ?: return)
+    val currentSession = sessionId
     val change =
-      controls.setSwitch(item.control, target) {
+      panelControls.setSwitch(item.control, target) {
+        if (!isShowing || sessionId != currentSession) return@setSwitch
         pending.remove(item.id)
         refresh()
       }
-    if (change == QuickControls.Change.DONE || change == QuickControls.Change.STARTED) {
-      pending[item.id] = target to SystemClock.uptimeMillis() + PENDING_MS
-      refresh()
-      readTilesLater()
+    when (change) {
+      QuickControls.Change.DONE,
+      QuickControls.Change.STARTED -> {
+        pending[item.id] = target to SystemClock.uptimeMillis() + PENDING_MS
+        refresh()
+        readTilesLater()
+      }
+      QuickControls.Change.OPENED -> close(restoreFocus = false)
+      QuickControls.Change.FAILED -> {}
     }
   }
 
@@ -462,10 +645,6 @@ class QuickSettingsActivity : AppCompatActivity() {
     return row
   }
 
-  /**
-   * A tile of the system's own, such as Hotspot. Karsa can only use it the way the user would,
-   * in the system's quick settings, so a double tap opens them, clicks it and closes them.
-   */
   private fun bindSystemTile(item: QuickItem.SystemTile): View {
     val state = item.spec.takeIf { it.isNotEmpty() }?.let { tileStates[it] }
     val label = state?.label ?: item.label
@@ -475,21 +654,22 @@ class QuickSettingsActivity : AppCompatActivity() {
     return row
   }
 
-  /**
-   * Shows a tile's name, what it shows under its name and its state, as SystemUI's dump showed
-   * them, or what the system's quick settings said after Karsa clicked it there.
-   */
-  private fun bindTileState(row: TextView, id: String, label: String, state: TileState?, onClick: () -> Unit) {
+  private fun bindTileState(
+    row: TextView,
+    id: String,
+    label: String,
+    state: TileState?,
+    onClick: () -> Unit,
+  ) {
     val clicked = clickedStates[id]
     val stateText =
       clicked?.first?.toString()
         ?: when (state?.state) {
-          Tile.STATE_UNAVAILABLE -> getString(R.string.quick_settings_unavailable)
+          Tile.STATE_UNAVAILABLE -> service.getString(R.string.quick_settings_unavailable)
           Tile.STATE_INACTIVE -> onOffText(false)
           Tile.STATE_ACTIVE -> onOffText(true)
           else -> clicked?.second?.let { onOffText(it) }
         }
-    // Many tiles show their state under their name as well.
     val subtitle = state?.secondaryLabel?.takeUnless { it.equals(stateText, ignoreCase = true) }
     bindText(row, label, subtitle)
     val checked =
@@ -497,13 +677,10 @@ class QuickSettingsActivity : AppCompatActivity() {
     setState(row, if (checked != null) ROLE_SWITCH else ROLE_BUTTON, checked, stateText, onClick)
   }
 
-  /**
-   * Clicks a tile in the system's quick settings through Karsa's accessibility service, then
-   * focuses its row again and says its new state.
-   */
   private fun clickThroughSystem(id: String, label: String) {
+    val currentSession = sessionId
     SystemPanelClicker.click(label) { result ->
-      if (isFinishing || isDestroyed) return@click
+      if (!isShowing || sessionId != currentSession) return@click
       if (result is SystemPanelClicker.Result.Clicked) {
         onClicked(id, result.state, result.checked)
       } else {
@@ -520,49 +697,43 @@ class QuickSettingsActivity : AppCompatActivity() {
   }
 
   private fun onNotFound(id: String, label: String) {
-    announce(column, getString(R.string.quick_settings_tile_not_found, label))
+    column?.let { announce(it, service.getString(R.string.quick_settings_tile_not_found, label)) }
     refocus(id)
   }
 
-  /**
-   * Focuses [id]'s row again after its new state has gone out: a row that kept focus says only the
-   * new state, and one that lost it says everything once focused.
-   */
   private fun refocus(id: String) {
     rows[id]?.let { row ->
-      row.postDelayed(
-        { row.performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null) },
-        REFOCUS_DELAY_MS,
-      )
+      focusLater(row, REFOCUS_DELAY_MS)
     }
   }
 
-  /** Clicks an app's tile as [AppTileClicker] does. */
   private fun clickTile(component: ComponentName, label: String) {
     val id = QuickItem.Tile(component).id
     val inSystem = if (SystemTiles.spec(component) in tileStates) true else null
-    val isWanted = { !isFinishing && !isDestroyed }
-    AppTileClicker.click(this, component, label, inSystem, isWanted) { result ->
-      if (isFinishing || isDestroyed) return@click
+    val currentSession = sessionId
+    val isWanted = { isShowing && sessionId == currentSession }
+    AppTileClicker.click(service, component, label, inSystem, isWanted) { result ->
+      if (!isShowing || sessionId != currentSession) return@click
       when (result) {
         is AppTileClicker.Result.Clicked -> onClicked(id, result.state, result.checked)
         AppTileClicker.Result.ClickedByShell -> readTilesLater()
         AppTileClicker.Result.NotFound,
         AppTileClicker.Result.PanelFailed -> onNotFound(id, label)
         AppTileClicker.Result.AddFailed ->
-          announce(column, getString(R.string.quick_settings_tile_not_found, label))
+          column?.let {
+            announce(it, service.getString(R.string.quick_settings_tile_not_found, label))
+          }
         AppTileClicker.Result.ClickFailed -> {}
       }
     }
   }
 
-  /** The tile's own settings, or its app's details when it has none. */
   private fun tilePreferences(component: ComponentName): Intent {
     val preferences =
       Intent(TileService.ACTION_QS_TILE_PREFERENCES)
         .setPackage(component.packageName)
         .putExtra(Intent.EXTRA_COMPONENT_NAME, component)
-    if (packageManager.resolveActivity(preferences, 0) != null) {
+    if (service.packageManager.resolveActivity(preferences, 0) != null) {
       return preferences
     }
     return Intent(
@@ -571,28 +742,30 @@ class QuickSettingsActivity : AppCompatActivity() {
     )
   }
 
-  private fun hasDump(): Boolean = ShizukuGrants.Grant.DUMP.isGranted(this)
+  private fun hasDump(): Boolean = ShizukuGrants.Grant.DUMP.isGranted(service)
 
-  private fun grantDumpAccess(grants: List<ShizukuGrants.Grant>) {
-    ShizukuGrants.requestAll(this, grants) { if (!isDestroyed) readTiles() }
+  private fun grantDumpAccess(grants: List<ShizukuGrants.Grant>, currentSession: Int) {
+    ShizukuGrants.requestAll(service, grants) {
+      if (isShowing && sessionId == currentSession) readTiles()
+    }
   }
 
-  /** Reads the system's tiles, soon after a change and again a little later. */
   private fun readTilesLater() {
     TILE_READ_DELAYS_MS.forEach { handler.postDelayed({ readTiles() }, it) }
   }
 
   private fun readTiles() {
     val executor = background ?: return
-    if (!SystemTiles.canRead(this) && !hasDump()) return
+    if (!SystemTiles.canRead(service) && !hasDump()) return
     val readSensors =
       hasDump() &&
         items.any {
           it is QuickItem.Control &&
-            (it.control == QuickControl.MICROPHONE_ACCESS || it.control == QuickControl.CAMERA_ACCESS)
+            (it.control == QuickControl.MICROPHONE_ACCESS ||
+              it.control == QuickControl.CAMERA_ACCESS)
         }
     val userId = Process.myUserHandle().hashCode()
-    val readStates = SystemTiles.canRead(this)
+    val readStates = SystemTiles.canRead(service)
     if (readingTiles) {
       readTilesAgain = true
       return
@@ -618,12 +791,12 @@ class QuickSettingsActivity : AppCompatActivity() {
         readingTiles = false
         if (states != null && states != tileStates) {
           tileStates = states
-          // The dump says the state now, after Karsa clicked a tile in the system's panel.
           clickedStates.clear()
           refresh()
         }
-        if (sensors != null && sensors != controls.sensorPrivacy) {
-          controls.sensorPrivacy = sensors
+        val activeControls = controls
+        if (sensors != null && activeControls != null && sensors != activeControls.sensorPrivacy) {
+          activeControls.sensorPrivacy = sensors
           refresh()
         }
         if (readTilesAgain) {
@@ -634,22 +807,30 @@ class QuickSettingsActivity : AppCompatActivity() {
     }
   }
 
-  private fun bindSlider(item: QuickItem.Control, control: QuickControl, title: String, state: SliderState): View {
+  private fun bindSlider(
+    item: QuickItem.Control,
+    control: QuickControl,
+    title: String,
+    state: SliderState,
+  ): View {
+    val context = themedContext ?: service
+    val panelControls = controls ?: return textRow(item.id)
     val container =
       rows.getOrPut(item.id) {
-        LinearLayout(this).apply {
+        LinearLayout(context).apply {
           orientation = LinearLayout.VERTICAL
-          val padding = dp(16)
+          val padding = dp(context, 16)
           setPadding(padding, padding / 2, padding, padding / 2)
           addView(
             TextView(context).apply {
               setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
+              setTextColor(themeColor(context, android.R.attr.textColorPrimary, defaultTextColor(context)))
               importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             }
           )
           addView(
             SeekBar(context).apply {
-              minimumHeight = dp(48)
+              minimumHeight = dp(context, 48)
               setOnSeekBarChangeListener(
                 object : SeekBar.OnSeekBarChangeListener {
                   override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
@@ -670,34 +851,28 @@ class QuickSettingsActivity : AppCompatActivity() {
     val seekBar = container.getChildAt(1) as SeekBar
     seekBar.setTag(R.id.quick_settings_slider, SliderBinding(control, state))
     seekBar.contentDescription = title
-    // The user's finger decides while it is on the slider.
     if (!seekBar.isPressed) {
       seekBar.min = state.min
       seekBar.max = state.max
       seekBar.progress = state.value
     }
-    ViewCompat.setStateDescription(seekBar, controls.sliderText(state.copy(value = seekBar.progress)))
+    ViewCompat.setStateDescription(seekBar, panelControls.sliderText(state.copy(value = seekBar.progress)))
     return container
   }
 
   private fun changeSlider(seekBar: SeekBar, value: Int) {
+    val panelControls = controls ?: return
     val binding = seekBar.getTag(R.id.quick_settings_slider) as? SliderBinding ?: return
-    // A settings screen that opened to allow it takes over; the slider's later moves would open it
-    // again for each step.
-    val change = controls.setSlider(binding.control, value) { scheduleRefresh() }
+    val change = panelControls.setSlider(binding.control, value) { scheduleRefresh() }
     if (change == QuickControls.Change.OPENED) {
-      finish()
+      close(restoreFocus = false)
       return
     }
-    ViewCompat.setStateDescription(seekBar, controls.sliderText(binding.state.copy(value = value)))
+    ViewCompat.setStateDescription(seekBar, panelControls.sliderText(binding.state.copy(value = value)))
   }
 
   private class SliderBinding(val control: QuickControl, val state: SliderState)
 
-  /**
-   * Swipes up and down move a slider by its own step, such as one volume step. The slider also
-   * says its cell in the grid.
-   */
   private inner class SliderDelegate : View.AccessibilityDelegate() {
     override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfo) {
       super.onInitializeAccessibilityNodeInfo(host, info)
@@ -726,20 +901,22 @@ class QuickSettingsActivity : AppCompatActivity() {
     }
   }
 
-  private fun textRow(id: String): TextView =
-    rows.getOrPut(id) {
-      TextView(this).apply {
-        val padding = dp(16)
+  private fun textRow(id: String): TextView {
+    val context = themedContext ?: service
+    return rows.getOrPut(id) {
+      TextView(context).apply {
+        val padding = dp(context, 16)
         setPadding(padding, padding, padding, padding)
-        minHeight = dp(48)
+        minHeight = dp(context, 48)
         setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
+        setTextColor(themeColor(context, android.R.attr.textColorPrimary, defaultTextColor(context)))
         isFocusable = true
         val delegate = RowDelegate()
         accessibilityDelegate = delegate
-        // Reading the delegate back from the view needs Android 10.
         setTag(R.id.quick_settings_row_delegate, delegate)
       }
     } as TextView
+  }
 
   private fun delegate(row: View): RowDelegate =
     row.getTag(R.id.quick_settings_row_delegate) as RowDelegate
@@ -750,19 +927,21 @@ class QuickSettingsActivity : AppCompatActivity() {
     row.contentDescription = parts.joinToString(", ")
   }
 
-  /**
-   * Sets a row's role, checked state, spoken state and what a double tap does. The spoken state
-   * changes on its own when the setting changes, so the screen reader says the new state.
-   */
-  private fun setState(row: TextView, role: String, checked: Boolean?, state: String?, onClick: () -> Unit) {
+  private fun setState(
+    row: TextView,
+    role: String,
+    checked: Boolean?,
+    state: String?,
+    onClick: () -> Unit,
+  ) {
+    val context = themedContext ?: service
     val delegate = delegate(row)
     delegate.role = role
     delegate.checked = checked
     delegate.actions = emptyList()
     ViewCompat.setStateDescription(row, state)
     row.setOnClickListener { onClick() }
-    // A switch that is on is filled, as in the system's quick settings.
-    (row.background as? GradientDrawable ?: cellBackground().also { row.background = it })
+    (row.background as? GradientDrawable ?: cellBackground(context).also { row.background = it })
       .setColor(if (checked == true) CELL_ON else Color.TRANSPARENT)
   }
 
@@ -773,25 +952,28 @@ class QuickSettingsActivity : AppCompatActivity() {
       row.isLongClickable = false
     } else {
       row.setOnLongClickListener {
-        open(intent)
+        openActivityAndClose(intent)
         true
       }
     }
   }
 
-  private fun open(intent: Intent) {
+  private fun openActivityAndClose(intent: Intent) {
+    close(restoreFocus = false)
+    openActivity(intent)
+  }
+
+  private fun openActivity(intent: Intent) {
     try {
-      startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-      finish()
+      service.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     } catch (e: RuntimeException) {
       LogUtils.w(TAG, "Cannot open %s: %s", intent, e)
     }
   }
 
   private fun onOffText(on: Boolean): String =
-    getString(if (on) R.string.quick_settings_on else R.string.quick_settings_off)
+    service.getString(if (on) R.string.quick_settings_on else R.string.quick_settings_off)
 
-  /** The view that takes accessibility focus for a row: the slider of a slider's row. */
   private fun focusTarget(view: View): View =
     if (view is LinearLayout && view.childCount == 2 && view.getChildAt(1) is SeekBar) {
       view.getChildAt(1)
@@ -799,10 +981,22 @@ class QuickSettingsActivity : AppCompatActivity() {
       view
     }
 
-  /** An action of a cell, in the screen reader's actions menu. */
+  private fun focusLater(view: View, delayMs: Long) {
+    handler.removeCallbacksAndMessages(focusToken)
+    HandlerCompat.postDelayed(
+      handler,
+      {
+        if (isShowing && view.isAttachedToWindow) {
+          view.performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
+        }
+      },
+      focusToken,
+      delayMs,
+    )
+  }
+
   private class RowAction(val label: CharSequence, val run: () -> Unit)
 
-  /** Gives a row its role, checked state and actions. */
   private class RowDelegate : View.AccessibilityDelegate() {
     var role: String = ROLE_BUTTON
     var checked: Boolean? = null
@@ -842,10 +1036,6 @@ class QuickSettingsActivity : AppCompatActivity() {
     }
   }
 
-  /**
-   * Notes which cell or button in the panel has accessibility focus. It sits on the column and on
-   * each row of the grid, and so sees the rows themselves too, which it leaves out.
-   */
   private inner class FocusTracker : View.AccessibilityDelegate() {
     override fun onRequestSendAccessibilityEvent(
       host: ViewGroup,
@@ -866,10 +1056,6 @@ class QuickSettingsActivity : AppCompatActivity() {
     }
   }
 
-  /**
-   * Puts [views] in [parent] in order, moving only the views that are out of place. A view taken
-   * out of the window loses accessibility focus, so the others stay where they are.
-   */
   private fun setChildren(parent: ViewGroup, views: List<View>) {
     val wanted = views.toSet()
     for (i in parent.childCount - 1 downTo 0) {
@@ -885,37 +1071,82 @@ class QuickSettingsActivity : AppCompatActivity() {
     }
   }
 
-  private fun button(@StringRes text: Int, onClick: () -> Unit): Button =
-    Button(this).apply {
+  private fun button(context: Context, @StringRes text: Int, onClick: () -> Unit): Button =
+    Button(context).apply {
       setText(text)
       isAllCaps = false
       setOnClickListener { onClick() }
     }
 
-  private fun dp(value: Int): Int =
-    TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value.toFloat(), resources.displayMetrics)
+  private fun dp(context: Context, value: Int): Int =
+    TypedValue.applyDimension(
+        TypedValue.COMPLEX_UNIT_DIP,
+        value.toFloat(),
+        context.resources.displayMetrics,
+      )
       .toInt()
+
+  private fun themeColor(context: Context, attr: Int, fallback: Int): Int {
+    val typed = TypedValue()
+    return if (
+      context.theme.resolveAttribute(attr, typed, true) &&
+        typed.type in TypedValue.TYPE_FIRST_COLOR_INT..TypedValue.TYPE_LAST_COLOR_INT
+    ) {
+      typed.data
+    } else {
+      fallback
+    }
+  }
+
+  private fun isNightMode(context: Context): Boolean =
+    (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+      Configuration.UI_MODE_NIGHT_YES
+
+  private fun defaultBackground(context: Context): Int =
+    if (isNightMode(context)) 0xFF121212.toInt() else Color.WHITE
+
+  private fun defaultTextColor(context: Context): Int =
+    if (isNightMode(context)) Color.WHITE else Color.BLACK
 
   companion object {
     private const val TAG = "QuickSettings"
     private const val CELL_OUTLINE = 0x80808080.toInt()
     private const val CELL_ON = 0x4D2196F3
-
-    /** Tells the screen reader which row and column of the grid [host] is in. */
-    @Suppress("DEPRECATION") // CollectionItemInfo's constructor needs Android 13.
-    private fun setCell(host: View, info: AccessibilityNodeInfo) {
-      val cell = host.getTag(R.id.quick_settings_cell) as? IntArray ?: return
-      info.collectionItemInfo =
-        AccessibilityNodeInfo.CollectionItemInfo.obtain(cell[0], 1, cell[1], 1, false)
-    }
     private const val ROLE_SWITCH = "android.widget.Switch"
     private const val ROLE_BUTTON = "android.widget.Button"
+    private const val SYSTEM_UI_PACKAGE = "com.android.systemui"
     private const val REFRESH_DELAY_MS = 50L
-    /** Longer than Android waits before it sends a view's state change. */
+    private const val WINDOW_FOCUS_DELAY_MS = 300L
+    private const val PAGE_FOCUS_DELAY_MS = 100L
     private const val REFOCUS_DELAY_MS = 300L
-    /** How long a switch shows what it was set to before it shows its state again. */
     private const val PENDING_MS = 5_000L
+    private const val OWN_ACTIVITY_HANDOFF_MS = 1_000L
     private val TILE_READ_DELAYS_MS = listOf(300L, 1_500L)
+
+    private const val REBUILD_CHANGES =
+      ActivityInfo.CONFIG_UI_MODE or
+        ActivityInfo.CONFIG_LOCALE or
+        ActivityInfo.CONFIG_LAYOUT_DIRECTION or
+        ActivityInfo.CONFIG_FONT_SCALE or
+        ActivityInfo.CONFIG_DENSITY or
+        ActivityInfo.CONFIG_ORIENTATION or
+        ActivityInfo.CONFIG_SCREEN_SIZE or
+        ActivityInfo.CONFIG_SMALLEST_SCREEN_SIZE or
+        ActivityInfo.CONFIG_SCREEN_LAYOUT
+
+    // GLOBAL_ACTION_QUICK_SETTINGS is omitted so invoking it again reopens from the top.
+    private val LEAVING_ACTIONS =
+      setOf(
+        AccessibilityService.GLOBAL_ACTION_HOME,
+        AccessibilityService.GLOBAL_ACTION_RECENTS,
+        AccessibilityService.GLOBAL_ACTION_NOTIFICATIONS,
+        AccessibilityService.GLOBAL_ACTION_POWER_DIALOG,
+        AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN,
+        AccessibilityService.GLOBAL_ACTION_ACCESSIBILITY_ALL_APPS,
+        SystemActionPerformer.GLOBAL_ACTION_SYSTEM_NOTIFICATIONS,
+        SystemActionPerformer.GLOBAL_ACTION_SYSTEM_QUICK_SETTINGS,
+        SystemActionPerformer.GLOBAL_ACTION_SYSTEM_OVERVIEW,
+      )
 
     private val ACTION_IDS =
       intArrayOf(
@@ -924,10 +1155,28 @@ class QuickSettingsActivity : AppCompatActivity() {
         R.id.quick_settings_action_3,
       )
 
+    @Suppress("DEPRECATION") // CollectionItemInfo's constructor needs Android 13.
+    private fun setCell(host: View, info: AccessibilityNodeInfo) {
+      val cell = host.getTag(R.id.quick_settings_cell) as? IntArray ?: return
+      info.collectionItemInfo =
+        AccessibilityNodeInfo.CollectionItemInfo.obtain(cell[0], 1, cell[1], 1, false)
+    }
+
+    /** Returns whether a window of [windowPackage] moving in front should close the panel. */
+    @JvmStatic
+    fun closesFor(
+      windowPackage: CharSequence?,
+      openedOver: CharSequence?,
+      ownPackage: CharSequence,
+    ): Boolean =
+      !windowPackage.isNullOrEmpty() &&
+        !TextUtils.equals(windowPackage, ownPackage) &&
+        !TextUtils.equals(windowPackage, SYSTEM_UI_PACKAGE) &&
+        !TextUtils.equals(windowPackage, openedOver)
+
     /**
-     * Opens the panel in place of the system's quick settings, if the user has chosen it. The
-     * system's quick settings are kept on the lock screen, where they hide what the user chose to
-     * hide there.
+     * Opens the overlay in place of the system's quick settings when enabled. Keeps the system
+     * quick settings on the lock screen so lock-screen privacy rules still apply.
      */
     @JvmStatic
     fun openInsteadOfSystem(context: Context): Boolean {
@@ -937,11 +1186,8 @@ class QuickSettingsActivity : AppCompatActivity() {
       if (context.getSystemService(KeyguardManager::class.java).isKeyguardLocked) {
         return false
       }
-      context.startActivity(
-        Intent(context, QuickSettingsActivity::class.java)
-          .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-      )
-      return true
+      val service = TalkBackService.getInstance() ?: return false
+      return service.getQuickSettingsOverlay().open()
     }
   }
 }

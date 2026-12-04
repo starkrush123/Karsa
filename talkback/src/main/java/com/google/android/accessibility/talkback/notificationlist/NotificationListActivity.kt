@@ -52,7 +52,7 @@ import androidx.lifecycle.Lifecycle
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.notificationlist.NotificationReplyActivity.Companion.keepButtonCase
 import com.google.android.accessibility.talkback.TalkBackService
-import com.google.android.accessibility.talkback.quicksettings.QuickSettingsActivity
+import com.google.android.accessibility.talkback.quicksettings.QuickSettingsOverlay
 import com.google.android.accessibility.talkback.speechdictionary.SpeechDictionary
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 
@@ -136,7 +136,7 @@ class NotificationListActivity : AppCompatActivity(), NotificationList.Listener 
       }
     quickSettings =
       button(R.string.notification_list_quick_settings) {
-        if (!QuickSettingsActivity.openInsteadOfSystem(this)) {
+        if (!QuickSettingsOverlay.openInsteadOfSystem(this)) {
           TalkBackService.getInstance()
             ?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_QUICK_SETTINGS)
         }

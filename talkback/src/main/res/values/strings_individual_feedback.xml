@@ -87,6 +87,8 @@
     <string name="individual_sound_keyboard_opened">Keyboard opened</string>
     <!-- Sound played when an on-screen keyboard closes. [CHAR LIMIT=60] -->
     <string name="individual_sound_keyboard_closed">Keyboard closed</string>
+    <!-- Sound played when typing a character in a password field. [CHAR LIMIT=60] -->
+    <string name="individual_sound_password_typing" tools:ignore="MissingTranslation">Password typing</string>
     <!-- Sound played when Karsa posts a notification whose notification channel has no sound. [CHAR LIMIT=60] -->
     <string name="individual_sound_karsa_notification">Karsa notification</string>
     <!-- Sound played when the battery is fully charged, with Announce full charge on. [CHAR LIMIT=60] -->

@@ -29,6 +29,7 @@ import android.media.session.MediaController
 import android.media.session.MediaSessionManager
 import android.media.session.PlaybackState
 import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.os.Process
 import android.provider.AlarmClock
 import android.text.format.DateFormat
@@ -65,6 +66,7 @@ import android.os.Looper
 import android.os.PowerManager
 import android.os.Vibrator
 import android.provider.Settings
+import android.telephony.SubscriptionManager
 import android.telephony.TelephonyManager
 import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
@@ -266,6 +268,7 @@ class QuickControls(private val context: Context) {
         addAction(Intent.ACTION_BATTERY_CHANGED)
         addAction(NFC_STATE_CHANGED)
         addAction(ConnectivityManager.ACTION_RESTRICT_BACKGROUND_CHANGED)
+        addAction(ACTION_DEFAULT_DATA_SUBSCRIPTION_CHANGED)
         addAction(AlarmManager.ACTION_NEXT_ALARM_CLOCK_CHANGED)
         addAction(WIFI_AP_STATE_CHANGED)
       }
@@ -355,13 +358,7 @@ class QuickControls(private val context: Context) {
       when (control) {
         QuickControl.WIFI -> wifi?.isWifiEnabled
         QuickControl.BLUETOOTH -> bluetooth()?.isEnabled
-        QuickControl.MOBILE_DATA ->
-          try {
-            context.getSystemService(TelephonyManager::class.java)?.isDataEnabled
-          } catch (e: SecurityException) {
-            // Before Android 9, isDataEnabled needs the phone permission.
-            global(MOBILE_DATA) == 1
-          }
+        QuickControl.MOBILE_DATA -> isMobileDataEnabled()
         QuickControl.AIRPLANE_MODE -> global(Settings.Global.AIRPLANE_MODE_ON) == 1
         QuickControl.DO_NOT_DISTURB ->
           notifications.currentInterruptionFilter.let {
@@ -491,8 +488,7 @@ class QuickControls(private val context: Context) {
           }
         }
         QuickControl.MOBILE_DATA ->
-          context
-            .getSystemService(TelephonyManager::class.java)
+          dataTelephonyManager()
             ?.takeIf { isOn(control) == true && it.simState == TelephonyManager.SIM_STATE_READY }
             ?.networkOperatorName
             ?.trim()
@@ -1045,6 +1041,78 @@ class QuickControls(private val context: Context) {
   private fun global(name: String): Int? =
     runCatching { Settings.Global.getInt(context.contentResolver, name) }.getOrNull()
 
+  private fun isMobileDataEnabled(): Boolean? {
+    val telephony = context.getSystemService(TelephonyManager::class.java)
+    val defaultDataSubId = validSubId(SubscriptionManager.getDefaultDataSubscriptionId())
+    val activeDataSubId =
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        validSubId(SubscriptionManager.getActiveDataSubscriptionId())
+      } else {
+        null
+      }
+    val activeSubIds = activeSubscriptionIds()
+    return resolveMobileDataEnabled(
+      defaultDataSubId = defaultDataSubId,
+      activeDataSubId = activeDataSubId,
+      activeSubIds = activeSubIds,
+      readForSubId = { subId -> telephony?.let { readDataEnabled(it.createForSubscriptionId(subId)) } },
+      readDefault = { telephony?.let { readDataEnabled(it) } },
+      readGlobal = { key -> global(key) },
+      hasActiveCellularNetwork = { hasActiveCellularNetwork() },
+    )
+  }
+
+  private fun dataTelephonyManager(): TelephonyManager? {
+    val telephony = context.getSystemService(TelephonyManager::class.java) ?: return null
+    val subId =
+      validSubId(SubscriptionManager.getDefaultDataSubscriptionId())
+        ?: if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+          validSubId(SubscriptionManager.getActiveDataSubscriptionId())
+        } else {
+          null
+        }
+        ?: activeSubscriptionIds().firstOrNull()
+    return if (subId != null) telephony.createForSubscriptionId(subId) else telephony
+  }
+
+  private fun readDataEnabled(telephony: TelephonyManager): Boolean? {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+      try {
+        // DATA_ENABLED_REASON_USER reads the user's toggle without thermal or policy overrides.
+        return telephony.isDataEnabledForReason(TelephonyManager.DATA_ENABLED_REASON_USER)
+      } catch (e: RuntimeException) {
+        // Fall through to isDataEnabled when OEMs reject the reason query.
+      }
+    }
+    return try {
+      telephony.isDataEnabled
+    } catch (e: RuntimeException) {
+      null
+    }
+  }
+
+  private fun activeSubscriptionIds(): List<Int> =
+    try {
+      context
+        .getSystemService(SubscriptionManager::class.java)
+        ?.activeSubscriptionInfoList
+        ?.mapNotNull { validSubId(it.subscriptionId) }
+        .orEmpty()
+    } catch (e: SecurityException) {
+      emptyList()
+    }
+
+  private fun hasActiveCellularNetwork(): Boolean {
+    val connectivity = context.getSystemService(ConnectivityManager::class.java) ?: return false
+    val network = connectivity.activeNetwork ?: return false
+    val capabilities = connectivity.getNetworkCapabilities(network) ?: return false
+    return capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) &&
+      capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+  }
+
+  private fun validSubId(subId: Int): Int? =
+    subId.takeIf { it != SubscriptionManager.INVALID_SUBSCRIPTION_ID && it >= 0 }
+
   private fun system(name: String): Int? =
     runCatching { Settings.System.getInt(context.contentResolver, name) }.getOrNull()
 
@@ -1076,6 +1144,8 @@ class QuickControls(private val context: Context) {
     private val VOLUME_ACTIONS =
       listOf("android.media.VOLUME_CHANGED_ACTION", "android.media.STREAM_MUTE_CHANGED_ACTION")
     private const val NFC_STATE_CHANGED = "android.nfc.action.ADAPTER_STATE_CHANGED"
+    private const val ACTION_DEFAULT_DATA_SUBSCRIPTION_CHANGED =
+      "android.intent.action.ACTION_DEFAULT_DATA_SUBSCRIPTION_CHANGED"
     private const val MOBILE_DATA = "mobile_data"
     private const val ACTION_ZEN_MODE_SETTINGS = "android.settings.ZEN_MODE_SETTINGS"
     private const val ACTION_TETHER_SETTINGS = "android.settings.TETHER_SETTINGS"
@@ -1122,5 +1192,61 @@ class QuickControls(private val context: Context) {
         QuickControl.MICROPHONE_ACCESS to ShizukuCommand.MICROPHONE_BLOCKED,
         QuickControl.CAMERA_ACCESS to ShizukuCommand.CAMERA_BLOCKED,
       )
+
+    /**
+     * Resolves whether the user's mobile data toggle is on, following the default data SIM first,
+     * then active data and other active SIMs, Settings.Global keys, and active cellular network.
+     */
+    internal fun resolveMobileDataEnabled(
+      defaultDataSubId: Int?,
+      activeDataSubId: Int?,
+      activeSubIds: List<Int>,
+      readForSubId: (Int) -> Boolean?,
+      readDefault: () -> Boolean?,
+      readGlobal: (String) -> Int?,
+      hasActiveCellularNetwork: () -> Boolean,
+    ): Boolean? {
+      if (defaultDataSubId != null) {
+        val defaultState = readForSubId(defaultDataSubId)
+        if (defaultState == true) return true
+        if (activeDataSubId != null && activeDataSubId != defaultDataSubId) {
+          if (readForSubId(activeDataSubId) == true) return true
+        }
+        if (defaultState == false) {
+          // On some multi-SIM devices, TelephonyManager may lag or disagree with mobile_data<subId>.
+          return if (readGlobal("$MOBILE_DATA$defaultDataSubId") == 1) true else false
+        }
+      }
+
+      if (activeDataSubId != null && activeDataSubId != defaultDataSubId) {
+        readForSubId(activeDataSubId)?.let { return it }
+      }
+
+      val fallbackSubIds =
+        activeSubIds.filter { it != defaultDataSubId && it != activeDataSubId }
+      var anyActiveSubFalse = false
+      for (subId in fallbackSubIds) {
+        when (readForSubId(subId)) {
+          true -> return true
+          false -> anyActiveSubFalse = true
+          null -> {}
+        }
+      }
+      if (anyActiveSubFalse) return false
+
+      readDefault()?.let { return it }
+
+      val globalKeys = LinkedHashSet<String>()
+      defaultDataSubId?.let { globalKeys += "$MOBILE_DATA$it" }
+      activeDataSubId?.let { globalKeys += "$MOBILE_DATA$it" }
+      activeSubIds.forEach { globalKeys += "$MOBILE_DATA$it" }
+      globalKeys += MOBILE_DATA
+      for (key in globalKeys) {
+        val value = readGlobal(key)
+        if (value != null) return value == 1
+      }
+
+      return if (hasActiveCellularNetwork()) true else null
+    }
   }
 }

@@ -53,6 +53,11 @@ public interface TalkBackSpeaker {
     speak(text, AnnounceType.INTERRUPT);
   }
 
+  /** Plays the password typing sound when enabled; returns false to fall back to speech. */
+  default boolean playPasswordTypingSound() {
+    return false;
+  }
+
   default void speak(CharSequence text) {
     speak(text, /* delayMs= */ 0, buildSpeakOptions(AnnounceType.ENQUEUE, null));
   }

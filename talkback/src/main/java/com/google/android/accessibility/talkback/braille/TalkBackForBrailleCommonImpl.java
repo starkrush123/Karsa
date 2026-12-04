@@ -6,6 +6,7 @@ import android.text.TextUtils;
 import com.google.android.accessibility.braille.interfaces.TalkBackForBrailleCommon;
 import com.google.android.accessibility.talkback.Feedback;
 import com.google.android.accessibility.talkback.Pipeline;
+import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.TalkBackService;
 import com.google.android.accessibility.talkback.compositor.DeleteFeedback;
 import com.google.android.accessibility.talkback.compositor.GlobalVariables;
@@ -94,6 +95,16 @@ public class TalkBackForBrailleCommonImpl implements TalkBackForBrailleCommon {
                     | FeedbackItem.FLAG_CLEAR_QUEUED_UTTERANCES_WITH_SAME_UTTERANCE_GROUP
                     | FeedbackItem.FLAG_INTERRUPT_CURRENT_UTTERANCE_WITH_SAME_UTTERANCE_GROUP);
     feedbackReturner.returnFeedback(Performance.EVENT_ID_UNTRACKED, Feedback.speech(say, options));
+  }
+
+  @Override
+  public boolean playPasswordTypingSound() {
+    FeedbackController controller = service.getFeedbackController();
+    if (controller == null || !controller.willPlayAuditory(R.raw.password_typing)) {
+      return false;
+    }
+    controller.playAuditory(R.raw.password_typing, Performance.EVENT_ID_UNTRACKED);
+    return true;
   }
 
   @Override

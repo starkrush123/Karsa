@@ -40,6 +40,7 @@ import android.view.inputmethod.InputConnection;
 import androidx.annotation.Nullable;
 import com.google.android.accessibility.braille.common.BrailleCommonTalkBackSpeaker;
 import com.google.android.accessibility.braille.common.BrailleImeAction;
+import com.google.android.accessibility.braille.common.BrailleUserPreferences;
 import com.google.android.accessibility.braille.common.FeedbackManager;
 import com.google.android.accessibility.braille.common.ImeConnection;
 import com.google.android.accessibility.braille.common.translate.EditBuffer;
@@ -530,8 +531,17 @@ public class BrailleImeActor {
         includeWordEcho
             && talkBackForBrailleIme.shouldEchoBrailleWords(/* fromBrailleDisplay= */ false);
     if (diff.getPasswordMode()) {
-      if (echoChars && !TextUtils.isEmpty(diff.getInserted())) {
-        EditBufferUtils.speak(context, BrailleCommonTalkBackSpeaker.getInstance(), "\u2022");
+      if (!TextUtils.isEmpty(diff.getInserted())) {
+        // Avoid colliding with braille typing sounds; otherwise play password sound or fall back.
+        if (BrailleUserPreferences.readTypingSounds(context)) {
+          return;
+        }
+        if (BrailleCommonTalkBackSpeaker.getInstance().playPasswordTypingSound()) {
+          return;
+        }
+        if (echoChars) {
+          EditBufferUtils.speak(context, BrailleCommonTalkBackSpeaker.getInstance(), "\u2022");
+        }
       }
       return;
     }

@@ -112,7 +112,7 @@ Saat layar terpisah ditampilkan, Menu Karsa memiliki item **Layar terpisah**, be
 
 ### Panel setelan cepat Karsa {#display-quick-settings}
 
-Panel setelan cepat Karsa adalah kisi berisi sakelar, penggeser, dan tombol yang dapat Anda pilih dan atur susunannya. Panel ini terbuka menggantikan setelan cepat sistem saat Anda mengaktifkan **Setelan cepat** > **Gunakan setelan cepat Karsa**. Setelan ini nonaktif secara default.
+Panel setelan cepat Karsa adalah kisi berisi sakelar, penggeser, dan tombol yang dapat Anda pilih dan atur susunannya. Panel ini terbuka sebagai overlay di atas aplikasi yang sedang berjalan tanpa menjeda pemutaran video atau audio, menggantikan setelan cepat sistem saat Anda mengaktifkan **Setelan cepat** > **Gunakan setelan cepat Karsa**. Setelan ini nonaktif secara default.
 
 #### Menggunakan panel setelan cepat {#display-quick-settings-use}
 

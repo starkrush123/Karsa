@@ -549,17 +549,6 @@
             android:taskAffinity="com.google.android.accessibility.talkback.ItemDetailsAffinity"
             android:theme="@style/NotificationListTheme" />
 
-        <!-- Karsa's own quick settings panel, opened instead of the system's quick settings. -->
-        <activity
-            android:name="com.google.android.accessibility.talkback.quicksettings.QuickSettingsActivity"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|fontScale"
-            android:excludeFromRecents="true"
-            android:exported="false"
-            android:label="@string/quick_settings_title"
-            android:launchMode="singleTask"
-            android:taskAffinity="com.google.android.accessibility.talkback.QuickSettingsAffinity"
-            android:theme="@style/NotificationListTheme" />
-
         <!-- Karsa's own overview of recent apps, opened instead of the system's overview. -->
         <activity
             android:name="com.google.android.accessibility.talkback.overview.OverviewActivity"

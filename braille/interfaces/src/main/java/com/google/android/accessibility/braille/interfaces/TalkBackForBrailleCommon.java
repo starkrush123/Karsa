@@ -32,6 +32,11 @@ public interface TalkBackForBrailleCommon {
   /** Speaks text typed by the braille keyboard and suppresses duplicate echo from the app event. */
   void speakTyped(CharSequence text);
 
+  /** Plays the password typing sound when enabled; returns false to fall back to speech. */
+  default boolean playPasswordTypingSound() {
+    return false;
+  }
+
   /** Gets TalkBack's feedback controller. */
   FeedbackController getFeedBackController();
 }

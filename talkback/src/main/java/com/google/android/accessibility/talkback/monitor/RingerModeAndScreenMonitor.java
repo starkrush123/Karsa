@@ -496,6 +496,9 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
     if (service != null && service.getActiveKarsaQuickSettingsOverlay() != null) {
       service.getActiveKarsaQuickSettingsOverlay().close();
     }
+    if (service != null && service.getActiveQuickSettingsOverlay() != null) {
+      service.getActiveQuickSettingsOverlay().close();
+    }
 
     // Iterate over a copy because dialog dismiss handlers might try to unregister dialogs.
     List<DialogInterface> openDialogsCopy = new ArrayList<>(openDialogs);

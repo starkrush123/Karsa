@@ -23,6 +23,7 @@ import static com.google.common.base.Strings.nullToEmpty;
 
 import android.content.Context;
 import android.content.res.Resources;
+import android.os.SystemClock;
 import android.text.TextUtils;
 import android.view.KeyEvent;
 import android.view.inputmethod.ExtractedText;
@@ -36,6 +37,7 @@ import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
 import com.google.android.accessibility.braille.interfaces.BrailleDisplayForBrailleIme.ResultForDisplay.HoldingsInfo;
 import com.google.android.accessibility.braille.interfaces.BrailleWord;
 import com.google.android.accessibility.braille.translate.BrailleTranslator;
+import com.google.android.accessibility.utils.OwnKeyboards;
 import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableList;
 import java.nio.ByteBuffer;
@@ -87,7 +89,18 @@ public abstract class EditBufferContracted implements EditBuffer {
     if (EditBufferUtils.shouldEmitPerCharacterFeedback(imeConnection)) {
       result =
           hideTextForPasswordIfNecessary(imeConnection, result, /* brailleCharacterLength= */ 1);
-      EditBufferUtils.speak(context, talkBack, result);
+      boolean maskedPassword =
+          BrailleCommonUtils.isPasswordField(imeConnection.editorInfo)
+              && !BrailleCommonUtils.isVisiblePasswordField(imeConnection.editorInfo);
+      if (maskedPassword) {
+        // Prefer braille typing sound when active, then password typing sound, then bullet speech.
+        if (!OwnKeyboards.hadRecentBrailleTypingSound(SystemClock.uptimeMillis())
+            && !talkBack.playPasswordTypingSound()) {
+          EditBufferUtils.speak(context, talkBack, result);
+        }
+      } else {
+        EditBufferUtils.speak(context, talkBack, result);
+      }
     }
     return result;
   }

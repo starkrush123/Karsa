@@ -100,6 +100,7 @@ object IndividualFeedbackSettings {
       FeedbackItem("browse_mode_off_v4_2", R.string.individual_sound_browse_mode_off),
       FeedbackItem("keyboard_opened", R.string.individual_sound_keyboard_opened),
       FeedbackItem("keyboard_closed", R.string.individual_sound_keyboard_closed),
+      FeedbackItem("password_typing", R.string.individual_sound_password_typing),
       FeedbackItem("karsa_notification", R.string.individual_sound_karsa_notification),
       FeedbackItem("full_charge", R.string.individual_sound_full_charge),
       FeedbackItem(
@@ -217,6 +218,7 @@ object IndividualFeedbackSettings {
       FeedbackItem("browse_mode_off_pattern", R.string.individual_sound_browse_mode_off),
       FeedbackItem("keyboard_opened_pattern", R.string.individual_sound_keyboard_opened),
       FeedbackItem("keyboard_closed_pattern", R.string.individual_sound_keyboard_closed),
+      FeedbackItem("password_typing_pattern", R.string.individual_sound_password_typing),
       FeedbackItem(
         "karsa_notification_pattern",
         R.string.individual_sound_karsa_notification,

@@ -481,7 +481,7 @@ Tanpa tombol panah, gunakan perintah **Saran kata berikutnya**, **Saran kata seb
 
 #### Kolom sandi {#keyboards-passwords}
 
-Untuk teks di kolom sandi, Android hanya memberikan butir kepada pembaca layar, sehingga Karsa mengucapkan "butir" untuk setiap karakter. Keyboard Karsa dapat membaca teks dari kolom tempatnya mengetik, sehingga Karsa dapat mengucapkan karakternya dengan dua cara.
+Untuk teks di kolom sandi, Android hanya memberikan butir kepada pembaca layar. Saat Anda mengetik di kolom sandi, Karsa memutar bunyi **Mengetik sandi** alih-alih mengucapkan "butir" (atau menggunakan bunyi pengetikan keyboard braille saat setelan itu aktif agar keduanya tidak bertabrakan). Jika bunyi **Mengetik sandi** dimatikan, disetel ke **Tanpa suara** di tema suara, atau umpan balik suara sedang nonaktif, Karsa mengucapkan "butir" sebagai gantinya. Menelusuri karakter, menghapus, dan mengeja tetap diucapkan seperti biasa. Keyboard Karsa dapat membaca teks dari kolom tempatnya mengetik, sehingga Karsa dapat mengucapkan karakternya dengan dua cara.
 
 **Mengetik** > **Keyboard fisik** > **Ucapkan karakter sandi**, nonaktif secara default: di kolom sandi yang sedang diedit dengan Keyboard Karsa, Karsa mengucapkan:
 

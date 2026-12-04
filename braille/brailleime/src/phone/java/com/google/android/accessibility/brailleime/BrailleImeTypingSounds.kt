@@ -19,6 +19,7 @@ package com.google.android.accessibility.brailleime
 import android.content.Context
 import com.google.android.accessibility.braille.common.BrailleUserPreferences
 import com.google.android.accessibility.braille.common.R
+import com.google.android.accessibility.utils.OwnKeyboards
 import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
 
 /**
@@ -39,6 +40,9 @@ object BrailleImeTypingSounds {
   fun play(context: Context, key: Key) {
     if (!BrailleUserPreferences.readTypingSounds(context)) {
       return
+    }
+    if (key == Key.CHARACTER || key == Key.SPACE) {
+      OwnKeyboards.markBrailleTypingSound()
     }
     // The braille keyboard vibrates on its own. Typing sounds have their own switch, so they play
     // also while Karsa's sound feedback is off.

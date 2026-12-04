@@ -13,7 +13,7 @@ import com.google.android.accessibility.talkback.overview.OverviewActivity;
 import com.google.android.accessibility.talkback.overview.PreviousApp;
 import com.google.android.accessibility.talkback.overview.SplitScreen;
 import com.google.android.accessibility.talkback.overview.SystemOverviewRedirect;
-import com.google.android.accessibility.talkback.quicksettings.QuickSettingsActivity;
+import com.google.android.accessibility.talkback.quicksettings.QuickSettingsOverlay;
 import com.google.android.accessibility.utils.FeatureSupport;
 import com.google.common.collect.ImmutableList;
 import java.util.Arrays;
@@ -105,6 +105,11 @@ public final class SystemActionPerformer {
         && tbService.getActiveKarsaQuickSettingsOverlay().onGlobalAction(id)) {
       return true;
     }
+    if (service instanceof TalkBackService tbService
+        && tbService.getActiveQuickSettingsOverlay() != null
+        && tbService.getActiveQuickSettingsOverlay().onGlobalAction(id)) {
+      return true;
+    }
     if (id == AccessibilityService.GLOBAL_ACTION_BACK && service instanceof TalkBackService) {
       SplitScreen splitScreen = ((TalkBackService) service).getSplitScreen();
       if (splitScreen != null
@@ -134,7 +139,7 @@ public final class SystemActionPerformer {
       return service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_QUICK_SETTINGS);
     }
     if (id == AccessibilityService.GLOBAL_ACTION_QUICK_SETTINGS
-        && QuickSettingsActivity.openInsteadOfSystem(service)) {
+        && QuickSettingsOverlay.openInsteadOfSystem(service)) {
       return true;
     }
 

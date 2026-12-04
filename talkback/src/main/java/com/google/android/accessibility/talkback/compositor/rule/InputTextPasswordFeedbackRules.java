@@ -22,6 +22,8 @@ import static com.google.android.accessibility.talkback.compositor.Compositor.EV
 import static com.google.android.accessibility.talkback.compositor.Compositor.QUEUE_MODE_INTERRUPTIBLE_IF_LONG;
 
 import android.content.Context;
+import android.os.SystemClock;
+import android.text.TextUtils;
 import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.compositor.AccessibilityNodeFeedbackUtils;
 import com.google.android.accessibility.talkback.compositor.AccessibilityNodeFeedbackUtils.ErrorInfo;
@@ -30,6 +32,7 @@ import com.google.android.accessibility.talkback.compositor.CompositorUtils;
 import com.google.android.accessibility.talkback.compositor.DeleteFeedback;
 import com.google.android.accessibility.talkback.compositor.EventFeedback;
 import com.google.android.accessibility.talkback.compositor.GlobalVariables;
+import com.google.android.accessibility.utils.OwnKeyboards;
 import com.google.android.accessibility.utils.StringBuilderUtils;
 import com.google.android.accessibility.utils.output.SpeechController;
 import com.google.android.libraries.accessibility.utils.log.LogUtils;
@@ -71,7 +74,7 @@ public final class InputTextPasswordFeedbackRules {
       GlobalVariables globalVariables) {
     eventFeedbackRules.put(
         EVENT_TYPE_INPUT_TEXT_PASSWORD_ADD,
-        (eventOptions) -> inputTextPasswordAdd(eventOptions, context));
+        (eventOptions) -> inputTextPasswordAdd(eventOptions, context, globalVariables));
     eventFeedbackRules.put(
         EVENT_TYPE_INPUT_TEXT_PASSWORD_REMOVE,
         (eventOptions) -> inputTextPasswordRemove(eventOptions, context, globalVariables));
@@ -81,8 +84,19 @@ public final class InputTextPasswordFeedbackRules {
   }
 
   private static EventFeedback inputTextPasswordAdd(
-      HandleEventOptions eventOptions, Context context) {
-    String symbolBullet = context.getString(R.string.symbol_bullet);
+      HandleEventOptions eventOptions, Context context, GlobalVariables globalVariables) {
+    long eventTime =
+        eventOptions.eventObject != null
+            ? eventOptions.eventObject.getEventTime()
+            : SystemClock.uptimeMillis();
+    boolean handledByBrailleTypingSound = OwnKeyboards.hadRecentBrailleTypingSound(eventTime);
+    boolean playPasswordSound =
+        !handledByBrailleTypingSound && globalVariables.willPlayPasswordTypingSound();
+    // Play a sound instead of speaking "bullet", unless silenced or off (then fall back to bullet).
+    String symbolBullet =
+        (handledByBrailleTypingSound || playPasswordSound)
+            ? ""
+            : context.getString(R.string.symbol_bullet);
     CharSequence notifyMaxLengthReachedState =
         AccessibilityNodeFeedbackUtils.notifyMaxLengthReachedStateText(
             eventOptions.sourceNode, context);
@@ -102,16 +116,20 @@ public final class InputTextPasswordFeedbackRules {
                 "notifyMaxLengthReachedState", notifyMaxLengthReachedState),
             StringBuilderUtils.optionalText("notifyErrorState", notifyErrorState)));
 
-    return EventFeedback.builder()
-        .setTtsOutput(Optional.of(ttsOutput))
-        .setQueueMode(QUEUE_MODE_INTERRUPTIBLE_IF_LONG)
-        .setTtsAddToHistory(true)
-        .setTtsClearQueueGroup(SpeechController.UTTERANCE_GROUP_TEXT_SELECTION)
-        .setTtsInterruptSameGroup(true)
-        .setForceFeedbackEvenIfAudioPlaybackActive(true)
-        .setForceFeedbackEvenIfMicrophoneActive(true)
-        .setForceFeedbackEvenIfSsbActive(true)
-        .build();
+    EventFeedback.Builder builder =
+        EventFeedback.builder()
+            .setTtsOutput(TextUtils.isEmpty(ttsOutput) ? Optional.empty() : Optional.of(ttsOutput))
+            .setQueueMode(QUEUE_MODE_INTERRUPTIBLE_IF_LONG)
+            .setTtsAddToHistory(true)
+            .setTtsClearQueueGroup(SpeechController.UTTERANCE_GROUP_TEXT_SELECTION)
+            .setTtsInterruptSameGroup(true)
+            .setForceFeedbackEvenIfAudioPlaybackActive(true)
+            .setForceFeedbackEvenIfMicrophoneActive(true)
+            .setForceFeedbackEvenIfSsbActive(true);
+    if (playPasswordSound) {
+      builder.setEarcon(R.raw.password_typing);
+    }
+    return builder.build();
   }
 
   private static EventFeedback inputTextPasswordRemove(

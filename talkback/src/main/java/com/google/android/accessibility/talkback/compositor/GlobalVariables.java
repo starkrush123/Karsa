@@ -70,6 +70,7 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.BooleanSupplier;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Tracks the current global state for the parse tree. */
@@ -193,6 +194,7 @@ public class GlobalVariables extends TimedFlags implements ParseTree.VariableDel
   private boolean speakActionsAvailableWithoutPause = false;
   private boolean actionsSoundAfterSpeech = false;
   private boolean actionsSoundOn = true;
+  private BooleanSupplier passwordTypingSoundWillPlay = () -> false;
   // It's enabled when [Say capital] is configured.
   private boolean sayCapital = false;
   // How capital letters are told apart, one of SpeechControllerImpl's CAPITAL_LETTERS_TYPE values.
@@ -545,6 +547,16 @@ public class GlobalVariables extends TimedFlags implements ParseTree.VariableDel
 
   public void setActionsSoundAfterSpeech(boolean afterSpeech) {
     actionsSoundAfterSpeech = afterSpeech;
+  }
+
+  /** Sets the live check for whether the password typing sound will currently play. */
+  public void setPasswordTypingSoundWillPlay(BooleanSupplier willPlay) {
+    passwordTypingSoundWillPlay = willPlay != null ? willPlay : () -> false;
+  }
+
+  /** Returns whether the password typing sound is enabled, unmuted, and not silenced in the theme. */
+  public boolean willPlayPasswordTypingSound() {
+    return passwordTypingSoundWillPlay.getAsBoolean();
   }
 
   /**

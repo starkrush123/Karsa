@@ -69,4 +69,9 @@ public class BrailleCommonTalkBackSpeaker implements TalkBackSpeaker {
     }
     talkBackForBrailleCommon.speakTyped(text);
   }
+
+  @Override
+  public boolean playPasswordTypingSound() {
+    return talkBackForBrailleCommon != null && talkBackForBrailleCommon.playPasswordTypingSound();
+  }
 }

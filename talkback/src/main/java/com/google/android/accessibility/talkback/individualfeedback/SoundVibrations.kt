@@ -170,6 +170,7 @@ object SoundVibrations {
       "browse_mode_off_v4_2" to "browse_mode_off_pattern",
       "keyboard_opened" to "keyboard_opened_pattern",
       "keyboard_closed" to "keyboard_closed_pattern",
+      "password_typing" to "password_typing_pattern",
       "karsa_notification" to "karsa_notification_pattern",
       "full_charge" to "full_charge_pattern",
       "screen_on" to "screen_on_pattern",

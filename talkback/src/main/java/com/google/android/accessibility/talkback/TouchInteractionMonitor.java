@@ -2094,7 +2094,8 @@ public class TouchInteractionMonitor
       // The clipboard history covers the keyboard.
       if (window.getType() == AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY
           && !ClipboardHistoryOverlay.isOwnWindow(service, window)
-          && !TalkBackService.isKarsaQuickSettingsWindow(service, window)) {
+          && !TalkBackService.isKarsaQuickSettingsWindow(service, window)
+          && !TalkBackService.isQuickSettingsOverlayWindow(service, window)) {
         continue;
       }
       window.getRegionInScreen(region);
