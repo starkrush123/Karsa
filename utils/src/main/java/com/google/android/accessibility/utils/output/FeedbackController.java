@@ -434,7 +434,12 @@ public class FeedbackController {
 
   /** Returns whether {@code resId} would currently play an auditory cue. */
   public boolean willPlayAuditory(int resId) {
-    return mAuditoryEnabled
+    return willPlayAuditory(resId, /* evenIfSoundsOff= */ false);
+  }
+
+  /** Returns whether {@code resId} would play, optionally bypassing the main sound switch. */
+  public boolean willPlayAuditory(int resId, boolean evenIfSoundsOff) {
+    return (mAuditoryEnabled || evenIfSoundsOff)
         && !OutputMute.areSoundsMuted()
         && resId != 0
         && !isMuted(mMutedAuditoryNames, resId)
@@ -448,11 +453,7 @@ public class FeedbackController {
       boolean ignoreVolumeAdjustment,
       boolean evenIfSoundsOff,
       @Nullable EventId eventId) {
-    if ((!mAuditoryEnabled && !evenIfSoundsOff)
-        || OutputMute.areSoundsMuted()
-        || resId == 0
-        || isMuted(mMutedAuditoryNames, resId)
-        || !hasSound(resId)) {
+    if (!willPlayAuditory(resId, evenIfSoundsOff)) {
       return;
     }
     LogUtils.v(TAG, "playAuditory() resId=%d eventId=%s", resId, eventId);

@@ -481,7 +481,7 @@ Without arrow keys, use the commands **Next word suggestion**, **Previous word s
 
 #### Password fields {#keyboards-passwords}
 
-Android gives screen readers only bullets for the text of a password field. When you type into a password field, Karsa plays the **Password typing** sound instead of saying "bullet" (or uses the braille keyboard typing sound when that setting is on, so the two sounds don't overlap). If the **Password typing** sound is off, set to **No sound** in your sound theme, or sound feedback is off, Karsa says "bullet" instead. Moving through characters, deleting, and spelling still speak as usual. The Karsa keyboard reads the text of the field it types into, and Karsa can say the characters in two ways.
+Android gives screen readers only bullets for the text of a password field. When you type into a masked password field with a regular keyboard or the braille keyboard, Karsa plays the **Password typing** sound instead of saying "bullet" or playing the regular braille typing sound. If the **Password typing** sound is off, set to **No sound** in your sound theme, or sound feedback is off (and braille typing sounds are off for the braille keyboard), Karsa says "bullet" instead. Moving through characters, deleting, pasting, and revealed password characters still speak as usual. The Karsa keyboard reads the text of the field it types into, and Karsa can say the characters in two ways.
 
 **Typing** > **Physical keyboard** > **Speak password characters**, off by default: in a password field being edited with the Karsa keyboard, Karsa says:
 

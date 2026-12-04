@@ -132,7 +132,7 @@ class BufferedBrailleSession {
       return
     }
     val hintSel = resolveSelectionHint(editorInfo, talkBackSelection)
-    if (editorInfo != null && BrailleCommonUtils.isPasswordField(editorInfo)) {
+    if (BrailleCommonUtils.isMaskedPasswordField(editorInfo)) {
       mode = Mode.DELTA_PASSWORD
       initialCursorHint = hintSel?.first ?: -1
       return

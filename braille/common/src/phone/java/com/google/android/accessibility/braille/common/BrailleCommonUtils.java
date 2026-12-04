@@ -29,6 +29,7 @@ import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.ExtractedText;
 import android.view.inputmethod.ExtractedTextRequest;
 import android.view.inputmethod.InputConnection;
+import androidx.annotation.Nullable;
 import com.google.android.accessibility.braille.interfaces.SelectionRange;
 import com.google.android.accessibility.utils.KeyboardUtils;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
@@ -218,6 +219,11 @@ public class BrailleCommonUtils {
     final int variation = editorInfo.inputType & InputType.TYPE_MASK_VARIATION;
     return isPasswordField(editorInfo)
         && variation == InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD;
+  }
+
+  /** Returns {@code true} if {@code editorInfo} is a password field whose characters are masked. */
+  public static boolean isMaskedPasswordField(@Nullable EditorInfo editorInfo) {
+    return isPasswordField(editorInfo) && !isVisiblePasswordField(editorInfo);
   }
 
   /**

@@ -35,12 +35,13 @@ import static com.google.android.accessibility.braille.common.BrailleImeAction.S
 
 import android.content.Context;
 import android.os.Handler;
+import android.os.SystemClock;
 import android.text.TextUtils;
 import android.view.inputmethod.InputConnection;
 import androidx.annotation.Nullable;
 import com.google.android.accessibility.braille.common.BrailleCommonTalkBackSpeaker;
+import com.google.android.accessibility.braille.common.BrailleCommonUtils;
 import com.google.android.accessibility.braille.common.BrailleImeAction;
-import com.google.android.accessibility.braille.common.BrailleUserPreferences;
 import com.google.android.accessibility.braille.common.FeedbackManager;
 import com.google.android.accessibility.braille.common.ImeConnection;
 import com.google.android.accessibility.braille.common.translate.EditBuffer;
@@ -50,6 +51,7 @@ import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
 import com.google.android.accessibility.braille.interfaces.ScreenReaderActionPerformer.ScreenReaderAction;
 import com.google.android.accessibility.braille.interfaces.TalkBackForBrailleIme;
 import com.google.android.accessibility.utils.FocusFinder;
+import com.google.android.accessibility.utils.OwnKeyboards;
 import com.google.android.accessibility.utils.input.CursorGranularity;
 import com.google.common.annotations.VisibleForTesting;
 
@@ -172,7 +174,17 @@ public class BrailleImeActor {
     return callback.getEditBuffer().appendBraille(callback.getImeConnection(), brailleChar);
   }
 
+  /** Returns whether the active input field is a masked password field. */
+  public boolean isMaskedPasswordField() {
+    return callback.isConnectionValid()
+        && BrailleCommonUtils.isMaskedPasswordField(callback.getImeConnection().editorInfo);
+  }
+
   public boolean performAction(BrailleImeAction action) {
+    return performAction(action, /* typingSound= */ null);
+  }
+
+  public boolean performAction(BrailleImeAction action, @Nullable Runnable typingSound) {
     if (action == null || !callback.isConnectionValid()) {
       return false;
     }
@@ -181,6 +193,9 @@ public class BrailleImeActor {
       return false;
     }
     talkBackForBrailleIme.interruptSpeak();
+    if (typingSound != null) {
+      typingSound.run();
+    }
     BufferedBrailleSession buffered = callback.getBufferedSession();
     boolean bufferedActive = buffered != null && buffered.isActive();
     // Skip accessibility focus round-trip while editing purely inside the local buffer.
@@ -532,11 +547,12 @@ public class BrailleImeActor {
             && talkBackForBrailleIme.shouldEchoBrailleWords(/* fromBrailleDisplay= */ false);
     if (diff.getPasswordMode()) {
       if (!TextUtils.isEmpty(diff.getInserted())) {
-        // Avoid colliding with braille typing sounds; otherwise play password sound or fall back.
-        if (BrailleUserPreferences.readTypingSounds(context)) {
+        if (OwnKeyboards.hadRecentBraillePasswordSound(SystemClock.uptimeMillis())) {
           return;
         }
+        // Braille display has no typingSound callback, so play password sound here if enabled.
         if (BrailleCommonTalkBackSpeaker.getInstance().playPasswordTypingSound()) {
+          OwnKeyboards.markBraillePasswordSound();
           return;
         }
         if (echoChars) {

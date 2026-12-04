@@ -34,12 +34,14 @@ import com.google.android.accessibility.talkback.compositor.EventFeedback;
 import com.google.android.accessibility.talkback.compositor.GlobalVariables;
 import com.google.android.accessibility.utils.OwnKeyboards;
 import com.google.android.accessibility.utils.StringBuilderUtils;
+import com.google.android.accessibility.utils.input.TextEventInterpretation;
 import com.google.android.accessibility.utils.output.SpeechController;
 import com.google.android.libraries.accessibility.utils.log.LogUtils;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Function;
+import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
  * Event feedback rules for the input text password events, {@link TextEventInterpretation}.
@@ -83,18 +85,44 @@ public final class InputTextPasswordFeedbackRules {
         (eventOptions) -> inputTextPasswordReplace(eventOptions, context));
   }
 
-  private static EventFeedback inputTextPasswordAdd(
+  /**
+   * Returns whether a text-add event is a masked password character (bullet/dot) rather than
+   * revealed plain text.
+   */
+  public static boolean isMaskedPasswordAdd(
+      HandleEventOptions eventOptions, TextEventInterpretation textEventInterpretation) {
+    boolean isPassword =
+        textEventInterpretation.isPassword()
+            || (eventOptions.eventObject != null && eventOptions.eventObject.isPassword())
+            || (eventOptions.sourceNode != null && eventOptions.sourceNode.isPassword());
+    return isPassword && isPasswordMaskText(textEventInterpretation.getAddedText());
+  }
+
+  private static boolean isPasswordMaskText(@Nullable CharSequence text) {
+    if (TextUtils.isEmpty(text)) {
+      return false;
+    }
+    for (int i = 0; i < text.length(); i++) {
+      char ch = text.charAt(i);
+      if (ch != '\u2022' && ch != '\u25CF' && ch != '\u25E6' && ch != '\u2023') {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  public static EventFeedback inputTextPasswordAdd(
       HandleEventOptions eventOptions, Context context, GlobalVariables globalVariables) {
     long eventTime =
         eventOptions.eventObject != null
             ? eventOptions.eventObject.getEventTime()
             : SystemClock.uptimeMillis();
-    boolean handledByBrailleTypingSound = OwnKeyboards.hadRecentBrailleTypingSound(eventTime);
+    boolean handledByBraillePasswordSound = OwnKeyboards.hadRecentBraillePasswordSound(eventTime);
     boolean playPasswordSound =
-        !handledByBrailleTypingSound && globalVariables.willPlayPasswordTypingSound();
+        !handledByBraillePasswordSound && globalVariables.willPlayPasswordTypingSound();
     // Play a sound instead of speaking "bullet", unless silenced or off (then fall back to bullet).
     String symbolBullet =
-        (handledByBrailleTypingSound || playPasswordSound)
+        (handledByBraillePasswordSound || playPasswordSound)
             ? ""
             : context.getString(R.string.symbol_bullet);
     CharSequence notifyMaxLengthReachedState =

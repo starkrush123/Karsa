@@ -17,6 +17,7 @@
 package com.google.android.accessibility.brailleime
 
 import android.content.Context
+import com.google.android.accessibility.braille.common.BrailleCommonTalkBackSpeaker
 import com.google.android.accessibility.braille.common.BrailleUserPreferences
 import com.google.android.accessibility.braille.common.R
 import com.google.android.accessibility.utils.OwnKeyboards
@@ -38,14 +39,31 @@ object BrailleImeTypingSounds {
 
   @JvmStatic
   fun play(context: Context, key: Key) {
-    if (!BrailleUserPreferences.readTypingSounds(context)) {
-      return
+    play(context, key, maskedPassword = false)
+  }
+
+  /**
+   * Plays the typing sound for [key]. In masked password fields, character and space use the
+   * password typing sound instead of the regular braille sound.
+   */
+  @JvmStatic
+  fun play(context: Context, key: Key, maskedPassword: Boolean): Boolean {
+    val typingSoundsOn = BrailleUserPreferences.readTypingSounds(context)
+    if (maskedPassword && (key == Key.CHARACTER || key == Key.SPACE)) {
+      if (
+        BrailleCommonTalkBackSpeaker.getInstance()
+          .playPasswordTypingSound(/* evenIfSoundsOff= */ typingSoundsOn, /* withHaptic= */ false)
+      ) {
+        OwnKeyboards.markBraillePasswordSound()
+        return true
+      }
+      return false
     }
-    if (key == Key.CHARACTER || key == Key.SPACE) {
-      OwnKeyboards.markBrailleTypingSound()
+    if (!typingSoundsOn) {
+      return false
     }
-    // The braille keyboard vibrates on its own. Typing sounds have their own switch, so they play
-    // also while Karsa's sound feedback is off.
+    // Braille keyboard vibrates on its own; typing sounds ignore Karsa's main sound switch.
     BrailleIme.feedbackController()?.playOwnSwitchSound(key.resId, EVENT_ID_UNTRACKED)
+    return true
   }
 }

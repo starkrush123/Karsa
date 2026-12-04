@@ -71,7 +71,8 @@ public class BrailleCommonTalkBackSpeaker implements TalkBackSpeaker {
   }
 
   @Override
-  public boolean playPasswordTypingSound() {
-    return talkBackForBrailleCommon != null && talkBackForBrailleCommon.playPasswordTypingSound();
+  public boolean playPasswordTypingSound(boolean evenIfSoundsOff, boolean withHaptic) {
+    return talkBackForBrailleCommon != null
+        && talkBackForBrailleCommon.playPasswordTypingSound(evenIfSoundsOff, withHaptic);
   }
 }

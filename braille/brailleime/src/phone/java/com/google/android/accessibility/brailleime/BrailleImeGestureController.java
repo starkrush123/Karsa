@@ -65,12 +65,14 @@ public class BrailleImeGestureController {
   }
 
   public String performTyping(BrailleCharacter brailleChar) {
+    boolean maskedPassword = brailleImeActor.isMaskedPasswordField();
     String result =
         brailleImeActor.performTyping(
             brailleChar,
             () -> {
               BrailleImeVibrator.getInstance(context).vibrate(VibrationType.BRAILLE_COMMISSION);
-              BrailleImeTypingSounds.play(context, BrailleImeTypingSounds.Key.CHARACTER);
+              BrailleImeTypingSounds.play(
+                  context, BrailleImeTypingSounds.Key.CHARACTER, maskedPassword);
             });
     brailleImeAnalytics.logTotalBrailleCharCount(1);
     return result;
@@ -92,14 +94,16 @@ public class BrailleImeGestureController {
         (action == BrailleImeAction.DELETE_CHARACTER_OR_PREVIOUS_ITEM
                 || action == BrailleImeAction.DELETE_WORD)
             && brailleImeActor.isNothingToDelete();
-    boolean result = brailleImeActor.performAction(action);
+    boolean maskedPassword = brailleImeActor.isMaskedPasswordField();
+    boolean result =
+        brailleImeActor.performAction(
+            action, () -> playTypingSound(action, nothingToDelete, maskedPassword));
     performFeedback(action, nothingToDelete);
     performLogging(action, currentActions.equals(defaultActions));
     return result;
   }
 
   private void performFeedback(BrailleImeAction action, boolean nothingToDelete) {
-    playTypingSound(action, nothingToDelete);
     if (nothingToDelete) {
       brailleImeActor.playNothingToDeleteSound();
       BrailleImeVibrator.getInstance(context).vibrate(VibrationType.NOTHING_TO_DELETE);
@@ -132,13 +136,14 @@ public class BrailleImeGestureController {
     }
   }
 
-  private void playTypingSound(BrailleImeAction action, boolean nothingToDelete) {
+  private void playTypingSound(
+      BrailleImeAction action, boolean nothingToDelete, boolean maskedPassword) {
     if (nothingToDelete) {
       return;
     }
     switch (action) {
       case ADD_SPACE_OR_NEXT_ITEM ->
-          BrailleImeTypingSounds.play(context, BrailleImeTypingSounds.Key.SPACE);
+          BrailleImeTypingSounds.play(context, BrailleImeTypingSounds.Key.SPACE, maskedPassword);
       case DELETE_CHARACTER_OR_PREVIOUS_ITEM, DELETE_WORD ->
           BrailleImeTypingSounds.play(context, BrailleImeTypingSounds.Key.DELETE);
       case ADD_NEWLINE -> BrailleImeTypingSounds.play(context, BrailleImeTypingSounds.Key.NEW_LINE);

@@ -20,11 +20,16 @@ import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
+import com.google.android.accessibility.talkback.compositor.Compositor.EVENT_TYPE_INPUT_TEXT_ADD
 import com.google.android.accessibility.talkback.compositor.Compositor.EVENT_TYPE_INPUT_TEXT_PASSWORD_ADD
 import com.google.android.accessibility.talkback.compositor.Compositor.EVENT_TYPE_INPUT_TEXT_PASSWORD_REMOVE
+import com.google.android.accessibility.talkback.compositor.Compositor.EVENT_TYPE_INPUT_TEXT_REMOVE
 import com.google.android.accessibility.talkback.compositor.Compositor.HandleEventOptions
+import com.google.android.accessibility.talkback.compositor.rule.InputTextFeedbackRules
 import com.google.android.accessibility.talkback.compositor.rule.InputTextPasswordFeedbackRules
+import com.google.android.accessibility.talkback.eventprocessor.ProcessorPhoneticLetters
 import com.google.android.accessibility.utils.OwnKeyboards
+import com.google.android.accessibility.utils.input.TextEventInterpretation
 import com.google.android.accessibility.utils.monitor.CollectionState
 import com.google.android.accessibility.utils.monitor.InputModeTracker
 import java.util.function.Function
@@ -49,15 +54,21 @@ class InputTextPasswordFeedbackRulesTest {
   @Before
   fun setUp() {
     service = Robolectric.buildService(TalkBackService::class.java).get()
-    OwnKeyboards.resetBrailleTypingSoundForTesting()
+    OwnKeyboards.resetBraillePasswordSoundForTesting()
     globalVariables = GlobalVariables(service, InputModeTracker(), CollectionState(), null)
     rules = HashMap()
+    InputTextFeedbackRules.addFeedbackRules(
+      rules,
+      service,
+      globalVariables,
+      ProcessorPhoneticLetters(service, globalVariables),
+    )
     InputTextPasswordFeedbackRules.addFeedbackRules(rules, service, globalVariables)
   }
 
   @After
   fun tearDown() {
-    OwnKeyboards.resetBrailleTypingSoundForTesting()
+    OwnKeyboards.resetBraillePasswordSoundForTesting()
   }
 
   @Test
@@ -71,10 +82,52 @@ class InputTextPasswordFeedbackRulesTest {
   }
 
   @Test
+  fun regularKeyboardMaskedBulletAddPlaysSoundWithoutBulletSpeech() {
+    globalVariables.setPasswordTypingSoundWillPlay { true }
+
+    for (mask in listOf("\u2022", "\u25CF", "\u2022\u2022")) {
+      val feedback =
+        rules.getValue(EVENT_TYPE_INPUT_TEXT_ADD).apply(textAddEvent(added = mask, isPassword = true))
+
+      assertEquals("Mask $mask should play password sound", R.raw.password_typing, feedback.earcon())
+      assertFalse("Mask $mask should not speak bullet", feedback.ttsOutput().isPresent)
+    }
+  }
+
+  @Test
+  fun regularKeyboardRevealedPasswordCharacterStillSpeaksCharacter() {
+    globalVariables.setPasswordTypingSoundWillPlay { true }
+
+    val feedback =
+      rules.getValue(EVENT_TYPE_INPUT_TEXT_ADD).apply(textAddEvent(added = "a", isPassword = true))
+
+    assertEquals(-1, feedback.earcon())
+    assertTrue(feedback.ttsOutput().isPresent)
+    assertEquals("a", feedback.ttsOutput().get().toString())
+  }
+
+  @Test
+  fun regularKeyboardMaskedPasteStillAnnouncesPaste() {
+    globalVariables.setPasswordTypingSoundWillPlay { true }
+
+    val feedback =
+      rules
+        .getValue(EVENT_TYPE_INPUT_TEXT_ADD)
+        .apply(textAddEvent(added = "\u2022\u2022\u2022", isPassword = true, isPaste = true))
+
+    assertEquals(-1, feedback.earcon())
+    assertTrue(feedback.ttsOutput().isPresent)
+    assertTrue(feedback.ttsOutput().get().toString().isNotEmpty())
+  }
+
+  @Test
   fun typingInPasswordFieldFallsBackToBulletWhenSoundDisabled() {
     globalVariables.setPasswordTypingSoundWillPlay { false }
 
-    val feedback = rules.getValue(EVENT_TYPE_INPUT_TEXT_PASSWORD_ADD).apply(passwordEvent())
+    val feedback =
+      rules
+        .getValue(EVENT_TYPE_INPUT_TEXT_ADD)
+        .apply(textAddEvent(added = "\u2022", isPassword = true))
 
     assertEquals(-1, feedback.earcon())
     assertTrue(feedback.ttsOutput().isPresent)
@@ -82,11 +135,14 @@ class InputTextPasswordFeedbackRulesTest {
   }
 
   @Test
-  fun typingInPasswordFieldDoesNotCollideWithRecentBrailleTypingSound() {
+  fun typingInPasswordFieldDoesNotDuplicateRecentBraillePasswordSound() {
     globalVariables.setPasswordTypingSoundWillPlay { true }
-    OwnKeyboards.markBrailleTypingSound()
+    OwnKeyboards.markBraillePasswordSound()
 
-    val feedback = rules.getValue(EVENT_TYPE_INPUT_TEXT_PASSWORD_ADD).apply(passwordEvent())
+    val feedback =
+      rules
+        .getValue(EVENT_TYPE_INPUT_TEXT_ADD)
+        .apply(textAddEvent(added = "\u2022", isPassword = true))
 
     assertEquals(-1, feedback.earcon())
     assertFalse(feedback.ttsOutput().isPresent)
@@ -96,12 +152,21 @@ class InputTextPasswordFeedbackRulesTest {
   fun deletingInPasswordFieldStillSpeaksBulletDeletion() {
     globalVariables.setPasswordTypingSoundWillPlay { true }
 
-    val feedback = rules.getValue(EVENT_TYPE_INPUT_TEXT_PASSWORD_REMOVE).apply(passwordEvent())
-
-    assertEquals(-1, feedback.earcon())
-    assertTrue(feedback.ttsOutput().isPresent)
+    val passwordRemove = rules.getValue(EVENT_TYPE_INPUT_TEXT_PASSWORD_REMOVE).apply(passwordEvent())
+    assertEquals(-1, passwordRemove.earcon())
+    assertTrue(passwordRemove.ttsOutput().isPresent)
     assertTrue(
-      feedback.ttsOutput().get().toString().contains(service.getString(R.string.symbol_bullet))
+      passwordRemove.ttsOutput().get().toString().contains(service.getString(R.string.symbol_bullet))
+    )
+
+    val textRemove =
+      rules
+        .getValue(EVENT_TYPE_INPUT_TEXT_REMOVE)
+        .apply(textRemoveEvent(removed = "\u2022", isPassword = true))
+    assertEquals(-1, textRemove.earcon())
+    assertTrue(textRemove.ttsOutput().isPresent)
+    assertTrue(
+      textRemove.ttsOutput().get().toString().contains(service.getString(R.string.symbol_bullet))
     )
   }
 
@@ -110,5 +175,46 @@ class InputTextPasswordFeedbackRulesTest {
     event.eventTime = SystemClock.uptimeMillis()
     event.isPassword = true
     return HandleEventOptions().`object`(event)
+  }
+
+  private fun textAddEvent(
+    added: CharSequence,
+    isPassword: Boolean,
+    isPaste: Boolean = false,
+  ): HandleEventOptions {
+    val event = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED)
+    event.eventTime = SystemClock.uptimeMillis()
+    event.isPassword = isPassword
+    val textInterpretation =
+      TextEventInterpretation(TextEventInterpretation.TEXT_ADD).apply {
+        setIsPassword(isPassword)
+        setAddedText(added)
+        setIsPasteAction(isPaste)
+        setReadOnly()
+      }
+    val eventInterpretation =
+      EventInterpretation(EVENT_TYPE_INPUT_TEXT_ADD).apply {
+        setTextEventInterpretation(textInterpretation)
+        setReadOnly()
+      }
+    return HandleEventOptions().`object`(event).interpretation(eventInterpretation)
+  }
+
+  private fun textRemoveEvent(removed: CharSequence, isPassword: Boolean): HandleEventOptions {
+    val event = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED)
+    event.eventTime = SystemClock.uptimeMillis()
+    event.isPassword = isPassword
+    val textInterpretation =
+      TextEventInterpretation(TextEventInterpretation.TEXT_REMOVE).apply {
+        setIsPassword(isPassword)
+        setRemovedText(removed)
+        setReadOnly()
+      }
+    val eventInterpretation =
+      EventInterpretation(EVENT_TYPE_INPUT_TEXT_REMOVE).apply {
+        setTextEventInterpretation(textInterpretation)
+        setReadOnly()
+      }
+    return HandleEventOptions().`object`(event).interpretation(eventInterpretation)
   }
 }

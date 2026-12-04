@@ -89,14 +89,13 @@ public abstract class EditBufferContracted implements EditBuffer {
     if (EditBufferUtils.shouldEmitPerCharacterFeedback(imeConnection)) {
       result =
           hideTextForPasswordIfNecessary(imeConnection, result, /* brailleCharacterLength= */ 1);
-      boolean maskedPassword =
-          BrailleCommonUtils.isPasswordField(imeConnection.editorInfo)
-              && !BrailleCommonUtils.isVisiblePasswordField(imeConnection.editorInfo);
-      if (maskedPassword) {
-        // Prefer braille typing sound when active, then password typing sound, then bullet speech.
-        if (!OwnKeyboards.hadRecentBrailleTypingSound(SystemClock.uptimeMillis())
-            && !talkBack.playPasswordTypingSound()) {
-          EditBufferUtils.speak(context, talkBack, result);
+      if (BrailleCommonUtils.isMaskedPasswordField(imeConnection.editorInfo)) {
+        if (!OwnKeyboards.hadRecentBraillePasswordSound(SystemClock.uptimeMillis())) {
+          if (talkBack.playPasswordTypingSound()) {
+            OwnKeyboards.markBraillePasswordSound();
+          } else {
+            EditBufferUtils.speak(context, talkBack, PASSWORD_BULLET);
+          }
         }
       } else {
         EditBufferUtils.speak(context, talkBack, result);

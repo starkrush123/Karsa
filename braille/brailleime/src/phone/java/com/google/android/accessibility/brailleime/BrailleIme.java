@@ -2313,9 +2313,7 @@ public class BrailleIme extends InputMethodService {
                   .setAction(Utils.getActionLabel(this, getCurrentInputEditorInfo()).toString())
                   .setHint(Utils.getHint(getImeConnection()).toString())
                   .setTextMasked(
-                      BrailleCommonUtils.isPasswordField(getCurrentInputEditorInfo())
-                          && !BrailleCommonUtils.isVisiblePasswordField(
-                              getCurrentInputEditorInfo()))
+                      BrailleCommonUtils.isMaskedPasswordField(getCurrentInputEditorInfo()))
                   .setRetranslate(retranslate)
                   .build();
           brailleDisplayForBrailleIme.showOnDisplay(result);

@@ -25,13 +25,13 @@ import android.os.SystemClock;
  */
 public final class OwnKeyboards {
   private static final long DEFAULT_BRAILLE_FLUSH_SUPPRESS_MS = 450L;
-  private static final long DEFAULT_BRAILLE_TYPING_SOUND_MS = 600L;
+  private static final long DEFAULT_BRAILLE_PASSWORD_SOUND_MS = 600L;
 
   private OwnKeyboards() {}
 
   public static volatile boolean held;
   private static volatile long suppressBrailleFlushUntilUptimeMs;
-  private static volatile long lastBrailleTypingSoundUptimeMs;
+  private static volatile long lastBraillePasswordSoundUptimeMs;
 
   /** Suppresses redundant text-change echo briefly while buffered braille text flushes to a field. */
   public static void markBrailleBufferedFlush() {
@@ -45,24 +45,24 @@ public final class OwnKeyboards {
     return until > 0L && eventTimeMs <= until && SystemClock.uptimeMillis() <= until + 200L;
   }
 
-  /** Notes that the braille keyboard just played its own typing sound for a character or space. */
-  public static void markBrailleTypingSound() {
-    lastBrailleTypingSoundUptimeMs = SystemClock.uptimeMillis();
+  /** Records that braille input already played the password typing sound for this keystroke. */
+  public static void markBraillePasswordSound() {
+    lastBraillePasswordSoundUptimeMs = SystemClock.uptimeMillis();
   }
 
-  /** Whether the braille keyboard played a typing sound right around {@code eventTimeMs}. */
-  public static boolean hadRecentBrailleTypingSound(long eventTimeMs) {
-    long last = lastBrailleTypingSoundUptimeMs;
+  /** Whether braille input already played the password typing sound around {@code eventTimeMs}. */
+  public static boolean hadRecentBraillePasswordSound(long eventTimeMs) {
+    long last = lastBraillePasswordSoundUptimeMs;
     if (last <= 0L) {
       return false;
     }
     long now = SystemClock.uptimeMillis();
-    return now - last <= DEFAULT_BRAILLE_TYPING_SOUND_MS
-        && Math.abs(eventTimeMs - last) <= DEFAULT_BRAILLE_TYPING_SOUND_MS;
+    return now - last <= DEFAULT_BRAILLE_PASSWORD_SOUND_MS
+        && Math.abs(eventTimeMs - last) <= DEFAULT_BRAILLE_PASSWORD_SOUND_MS;
   }
 
-  /** Resets recent braille typing sound state for tests. */
-  public static void resetBrailleTypingSoundForTesting() {
-    lastBrailleTypingSoundUptimeMs = 0L;
+  /** Resets recent braille password sound state for tests. */
+  public static void resetBraillePasswordSoundForTesting() {
+    lastBraillePasswordSoundUptimeMs = 0L;
   }
 }

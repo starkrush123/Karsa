@@ -98,12 +98,20 @@ public class TalkBackForBrailleCommonImpl implements TalkBackForBrailleCommon {
   }
 
   @Override
-  public boolean playPasswordTypingSound() {
+  public boolean playPasswordTypingSound(boolean evenIfSoundsOff, boolean withHaptic) {
     FeedbackController controller = service.getFeedbackController();
-    if (controller == null || !controller.willPlayAuditory(R.raw.password_typing)) {
+    if (controller == null
+        || !controller.willPlayAuditory(R.raw.password_typing, evenIfSoundsOff)) {
       return false;
     }
-    controller.playAuditory(R.raw.password_typing, Performance.EVENT_ID_UNTRACKED);
+    if (withHaptic) {
+      controller.playAuditory(R.raw.password_typing, Performance.EVENT_ID_UNTRACKED);
+    } else if (evenIfSoundsOff) {
+      controller.playOwnSwitchSound(R.raw.password_typing, Performance.EVENT_ID_UNTRACKED);
+    } else {
+      controller.playAuditoryWithoutHaptic(
+          R.raw.password_typing, 1.0f, 1.0f, Performance.EVENT_ID_UNTRACKED);
+    }
     return true;
   }
 

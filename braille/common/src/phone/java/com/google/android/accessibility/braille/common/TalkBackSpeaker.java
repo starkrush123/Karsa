@@ -55,6 +55,11 @@ public interface TalkBackSpeaker {
 
   /** Plays the password typing sound when enabled; returns false to fall back to speech. */
   default boolean playPasswordTypingSound() {
+    return playPasswordTypingSound(/* evenIfSoundsOff= */ false, /* withHaptic= */ true);
+  }
+
+  /** Plays the password typing sound with optional main-switch bypass and haptic control. */
+  default boolean playPasswordTypingSound(boolean evenIfSoundsOff, boolean withHaptic) {
     return false;
   }
 

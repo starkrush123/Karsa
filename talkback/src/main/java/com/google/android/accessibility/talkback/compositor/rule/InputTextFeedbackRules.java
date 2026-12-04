@@ -279,6 +279,14 @@ public final class InputTextFeedbackRules {
 
     boolean isPasteAction = textEventInterpretation.getIsPasteAction();
     boolean isInitialWordEmpty = TextUtils.isEmpty(initialWord);
+    // Android O+ sends masked password edits as TEXT_ADD with bullet text instead of PASSWORD_ADD.
+    if (!isPasteAction
+        && isInitialWordEmpty
+        && InputTextPasswordFeedbackRules.isMaskedPasswordAdd(
+            eventOptions, textEventInterpretation)) {
+      return InputTextPasswordFeedbackRules.inputTextPasswordAdd(
+          eventOptions, context, globalVariables);
+    }
 
     logString
         .append(String.format(" isPasteAction=%b ", isPasteAction))
