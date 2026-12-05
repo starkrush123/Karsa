@@ -46,8 +46,8 @@ import java.util.concurrent.ThreadPoolExecutor
 import java.util.concurrent.TimeUnit
 
 /**
- * Talks to the report server, which creates the GitHub issues: sends problem reports, reads the
- * status and replies of sent ones, and sends the reporter's replies.
+ * Talks to the Karsa feedback server: sends problem reports, reads the status and replies of sent
+ * ones, and sends the reporter's replies.
  */
 object ProblemReportSender {
   enum class Result {
@@ -58,8 +58,8 @@ object ProblemReportSender {
   }
 
   private const val TAG = "ProblemReportSender"
-  // The Worker in tools/report-worker.
-  private const val SERVER = "https://karsa-reports.invalid"
+  // Self-hosted Karsa feedback server.
+  private const val SERVER = "https://mrido1.my.id/karsa"
   private const val REPORT_URL = "$SERVER/report"
   private const val THREADS_URL = "$SERVER/threads"
   private const val REPLY_URL = "$SERVER/reply"
