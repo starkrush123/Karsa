@@ -88,7 +88,26 @@ Layar profil juga memiliki:
 
 ### Mencadangkan dan memulihkan setelan {#profiles-backup}
 
-**Cadangkan dan pulihkan** menyimpan semua setelan Karsa dan konten Anda sendiri ke sebuah file serta menggantinya dengan isi dari sebuah file, misalnya untuk menyiapkan ponsel lain dengan cara yang sama. Setelan ini tidak tersedia di jam tangan.
+**Cadangkan dan pulihkan** menyimpan setelan Karsa dan konten Anda ke file lokal atau ke akun cloud, lalu memulihkannya di ponsel yang sama setelah instal ulang atau di ponsel baru. Setelan ini tidak tersedia di jam tangan.
+
+#### Cadangan cloud {#profiles-cloud-backup}
+
+**Cadangkan dan pulihkan** > **Cadangan cloud** menyinkronkan setelan Karsa, label khusus, profil setelan, dan skrip yang terinstal ke akun Firebase Anda. Tema suara dan gambar wallpaper tetap disimpan lewat ekspor lokal.
+
+1. Buka **Cadangkan dan pulihkan** > **Cadangan cloud**.
+2. Pilih **Masuk dengan Google** atau **Masuk dengan email**.
+3. Jika akun Anda sudah memiliki cadangan cloud, Karsa menawarkan untuk memulihkannya sekarang. Pilih **Pulihkan** untuk memilih dan menerapkan cadangan, atau pilih **Nanti saja** untuk mempertahankan setelan di ponsel ini.
+
+Setiap akun menyimpan maksimal tiga cadangan perangkat. Saat perangkat keempat mencadangkan, Karsa mengganti cadangan perangkat yang paling lama.
+
+- **Cadangkan sekarang**: mengunggah setelan Anda saat ini secara langsung.
+- **Pulihkan dari cloud**: menampilkan daftar cadangan perangkat di akun Anda dan mengganti setelan di ponsel ini dengan cadangan yang Anda pilih.
+- **Hapus cadangan cloud**: menghapus cadangan perangkat dari akun Anda tanpa mengubah setelan di ponsel ini.
+- **Cadangan otomatis harian**: memeriksa sekali sehari dan hanya mengunggah saat setelan Anda berubah.
+- **Khusus Wi-Fi**: membatasi cadangan otomatis harian hanya pada jaringan tanpa kuota.
+- **Sertakan kunci API terenkripsi**: mengenkripsi kunci API di ponsel ini dengan frasa sandi yang Anda masukkan sebelum diunggah. Karsa tidak menyimpan frasa sandi tersebut. Untuk memulihkan kunci API nanti, masukkan frasa sandi yang sama saat memulihkan, atau kosongkan kolom untuk memulihkan setelan saja.
+
+Untuk keluar, pilih **Akun** lalu konfirmasi **Keluar**. Cadangan yang sudah ada tetap tersimpan di akun Anda.
 
 #### Mengekspor setelan {#profiles-export}
 

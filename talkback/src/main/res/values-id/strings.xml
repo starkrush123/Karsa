@@ -1772,6 +1772,75 @@
     <string name="title_pref_dictation_ai_service">Layanan AI untuk dikte</string>
     <string name="title_pref_browse_mode_per_app">Ingat mode penjelajahan di setiap aplikasi</string>
     <string name="title_pref_telegram_reply_quotes">Bacakan kutipan balasan Telegram bersama pesannya</string>
+    <string name="title_pref_cloud_backup">Cadangan cloud</string>
+    <string name="summary_pref_cloud_backup">Cadangkan dan pulihkan setelan antar perangkat memakai akun kamu</string>
+    <string name="title_pref_cloud_backup_account">Akun</string>
+    <string name="title_pref_cloud_backup_google_signin">Masuk dengan Google</string>
+    <string name="title_pref_cloud_backup_email_signin">Masuk dengan email</string>
+    <string name="title_pref_cloud_backup_now">Cadangkan sekarang</string>
+    <string name="title_pref_cloud_backup_restore">Pulihkan dari cloud</string>
+    <string name="title_pref_cloud_backup_manage">Hapus cadangan cloud</string>
+    <string name="title_pref_cloud_backup_auto">Cadangan otomatis harian</string>
+    <string name="summary_pref_cloud_backup_auto">Mengunggah sekali sehari hanya saat setelan berubah</string>
+    <string name="title_pref_cloud_backup_wifi_only">Khusus Wi-Fi</string>
+    <string name="summary_pref_cloud_backup_wifi_only">Jalankan cadangan cloud otomatis hanya di jaringan tanpa kuota</string>
+    <string name="title_pref_cloud_backup_include_secrets">Sertakan kunci API terenkripsi</string>
+    <string name="summary_pref_cloud_backup_include_secrets">Mengenkripsi kunci API di perangkat ini dengan frasa sandi sebelum diunggah</string>
+    <string name="cloud_backup_unavailable">Cadangan cloud tidak dikonfigurasi pada build ini</string>
+    <string name="cloud_backup_signed_out_summary">Belum masuk. Mencadangkan setelan, label kustom, profil, dan skrip. Tema suara dan wallpaper tetap lewat ekspor lokal</string>
+    <string name="cloud_backup_signed_in_summary">Masuk sebagai <xliff:g id="account" example="user@example.com">%1$s</xliff:g>. <xliff:g id="status" example="Terakhir dicadangkan hari ini">%2$s</xliff:g>. Ketuk untuk keluar</string>
+    <string name="cloud_backup_last_synced">Terakhir dicadangkan <xliff:g id="time" example="7 Des 2026">%1$s</xliff:g></string>
+    <string name="cloud_backup_not_synced_yet">Belum pernah dicadangkan</string>
+    <string name="cloud_backup_google_signin_unavailable">Masuk dengan Google tidak tersedia di perangkat ini. Gunakan masuk dengan email</string>
+    <string name="cloud_backup_signin_failed">Gagal masuk. Periksa koneksi internet lalu coba lagi</string>
+    <string name="cloud_backup_signed_in">Berhasil masuk ke cadangan cloud</string>
+    <string name="cloud_backup_signed_out">Berhasil keluar dari cadangan cloud</string>
+    <string name="cloud_backup_email_hint">Alamat email</string>
+    <string name="cloud_backup_password_hint">Kata sandi (minimal 6 karakter)</string>
+    <string name="cloud_backup_action_sign_in">Masuk</string>
+    <string name="cloud_backup_action_create_account">Buat akun</string>
+    <string name="cloud_backup_action_sign_out">Keluar</string>
+    <string name="cloud_backup_action_restore">Pulihkan</string>
+    <string name="cloud_backup_action_choose_backup">Pilih cadangan</string>
+    <string name="cloud_backup_action_not_now">Nanti saja</string>
+    <string name="cloud_backup_action_delete">Hapus</string>
+    <string name="cloud_backup_email_invalid_input">Masukkan email yang valid dan kata sandi minimal 6 karakter</string>
+    <string name="cloud_backup_email_already_exists">Akun dengan email ini sudah ada. Pilih Masuk</string>
+    <string name="cloud_backup_email_wrong_credentials">Email atau kata sandi salah</string>
+    <string name="cloud_backup_found_title">Cadangan cloud ditemukan</string>
+    <string name="cloud_backup_found_single_message">Ditemukan cadangan dari <xliff:g id="device" example="Pixel 6a">%1$s</xliff:g> (<xliff:g id="time" example="7 Des 2026">%2$s</xliff:g>). Pulihkan ke perangkat ini sekarang?</string>
+    <string name="cloud_backup_found_multiple_message">Ditemukan <xliff:g id="count" example="2">%1$d</xliff:g> cadangan perangkat di akun kamu. Pilih satu untuk dipulihkan sekarang?</string>
+    <string name="cloud_backup_passphrase_backup_title">Enkripsi kunci API</string>
+    <string name="cloud_backup_passphrase_backup_message">Masukkan frasa sandi untuk mengenkripsi kunci API sebelum diunggah. Karsa tidak menyimpan frasa sandi ini</string>
+    <string name="cloud_backup_passphrase_hint">Frasa sandi (minimal 6 karakter)</string>
+    <string name="cloud_backup_passphrase_confirm_hint">Konfirmasi frasa sandi</string>
+    <string name="cloud_backup_passphrase_optional_hint">Frasa sandi kunci API (opsional)</string>
+    <string name="cloud_backup_passphrase_too_short">Frasa sandi minimal 6 karakter</string>
+    <string name="cloud_backup_passphrase_mismatch">Frasa sandi tidak cocok</string>
+    <string name="cloud_backup_uploading">Mengunggah cadangan</string>
+    <string name="cloud_backup_upload_done">Cadangan cloud tersimpan</string>
+    <string name="cloud_backup_upload_done_with_secrets">Cadangan cloud dan kunci API terenkripsi tersimpan</string>
+    <string name="cloud_backup_up_to_date">Cadangan cloud sudah paling baru</string>
+    <string name="cloud_backup_payload_too_large">Ukuran cadangan melebihi batas cloud. Gunakan ekspor lokal</string>
+    <string name="cloud_backup_upload_failed">Gagal mengunggah cadangan cloud</string>
+    <string name="cloud_backup_load_list_failed">Gagal memuat daftar cadangan cloud</string>
+    <string name="cloud_backup_empty">Belum ada cadangan cloud di akun ini</string>
+    <string name="cloud_backup_slot_label"><xliff:g id="device" example="Pixel 6a">%1$s</xliff:g> (<xliff:g id="time" example="7 Des 2026">%2$s</xliff:g>, <xliff:g id="size" example="24 KB">%3$s</xliff:g>)</string>
+    <string name="cloud_backup_slot_label_with_secrets"><xliff:g id="device" example="Pixel 6a">%1$s</xliff:g> (<xliff:g id="time" example="7 Des 2026">%2$s</xliff:g>, <xliff:g id="size" example="24 KB">%3$s</xliff:g>, kunci API)</string>
+    <string name="cloud_backup_restore_confirm_title">Pulihkan cadangan cloud</string>
+    <string name="cloud_backup_restore_confirm_message">Ganti setelan perangkat ini dengan cadangan dari <xliff:g id="device" example="Pixel 6a">%1$s</xliff:g> (<xliff:g id="time" example="7 Des 2026">%2$s</xliff:g>)?</string>
+    <string name="cloud_backup_restore_confirm_secrets_message">Ganti setelan perangkat ini dengan cadangan dari <xliff:g id="device" example="Pixel 6a">%1$s</xliff:g> (<xliff:g id="time" example="7 Des 2026">%2$s</xliff:g>)? Masukkan frasa sandi untuk memulihkan kunci API, atau kosongkan untuk memulihkan setelan saja</string>
+    <string name="cloud_backup_restoring">Memulihkan cadangan</string>
+    <string name="cloud_backup_restore_done">Cadangan cloud dipulihkan</string>
+    <string name="cloud_backup_restore_done_with_secrets">Cadangan cloud dan kunci API dipulihkan</string>
+    <string name="cloud_backup_wrong_passphrase">Frasa sandi salah. Setelan tidak diubah</string>
+    <string name="cloud_backup_restore_failed">Gagal memulihkan cadangan cloud</string>
+    <string name="cloud_backup_delete_confirm_title">Hapus cadangan cloud</string>
+    <string name="cloud_backup_delete_confirm_message">Hapus cadangan cloud untuk <xliff:g id="device" example="Pixel 6a">%1$s</xliff:g>? Setelan di perangkat ini tidak terhapus</string>
+    <string name="cloud_backup_delete_done">Cadangan cloud dihapus</string>
+    <string name="cloud_backup_delete_failed">Gagal menghapus cadangan cloud</string>
+    <string name="cloud_backup_signout_title">Keluar</string>
+    <string name="cloud_backup_signout_message">Keluar dari cadangan cloud? Cadangan yang sudah tersimpan di akun tetap aman</string>
     <string name="title_pref_export_settings">Ekspor setelan</string>
     <string name="title_pref_import_settings">Impor setelan</string>
     <string name="settings_export_done">Setelan diekspor. Kunci API tidak disertakan</string>

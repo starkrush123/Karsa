@@ -134,6 +134,22 @@ jobs:
             echo "No signing key secret, so the build uses a new debug key."
           fi
 
+      # Provides Firebase client config for official APK builds while keeping it out of git.
+      - name: Install Firebase google-services.json
+        if: matrix.apks
+        env:
+          GOOGLE_SERVICES: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES" ]; then
+            printf '%s' "$GOOGLE_SERVICES" | base64 --decode > google-services.json
+            echo "Installed google-services.json."
+          elif [ "$GITHUB_EVENT_NAME" = push ]; then
+            echo "The GOOGLE_SERVICES_JSON_BASE64 secret is missing, so cloud backup cannot be bundled." >&2
+            exit 1
+          else
+            echo "No Firebase config secret; building without cloud backup."
+          fi
+
       # A tag v<version> builds the stable release of that version.
       - name: Check the release version
         if: startsWith(github.ref, 'refs/tags/v')

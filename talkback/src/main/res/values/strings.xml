@@ -6574,6 +6574,77 @@
   <string name="talkback_label">Karsa</string>
 
 
+    <!-- Settings entry that opens Firebase cloud backup and restore. [CHAR_LIMIT=NONE] -->
+    <string name="title_pref_cloud_backup">Cloud backup</string>
+    <string name="summary_pref_cloud_backup">Back up and restore settings across devices using your account</string>
+    <string name="title_pref_cloud_backup_account">Account</string>
+    <string name="title_pref_cloud_backup_google_signin">Sign in with Google</string>
+    <string name="title_pref_cloud_backup_email_signin">Sign in with email</string>
+    <string name="title_pref_cloud_backup_now">Back up now</string>
+    <string name="title_pref_cloud_backup_restore">Restore from cloud</string>
+    <string name="title_pref_cloud_backup_manage">Delete a cloud backup</string>
+    <string name="title_pref_cloud_backup_auto">Automatic daily backup</string>
+    <string name="summary_pref_cloud_backup_auto">Uploads once a day only when your settings change</string>
+    <string name="title_pref_cloud_backup_wifi_only">Wi-Fi only</string>
+    <string name="summary_pref_cloud_backup_wifi_only">Run automatic cloud backup only on unmetered networks</string>
+    <string name="title_pref_cloud_backup_include_secrets">Include encrypted API keys</string>
+    <string name="summary_pref_cloud_backup_include_secrets">Encrypts API keys on this device with your passphrase before upload</string>
+    <string name="cloud_backup_unavailable">Cloud backup is not configured in this build</string>
+    <string name="cloud_backup_signed_out_summary">Not signed in. Backs up settings, custom labels, profiles, and scripts. Sound themes and wallpaper stay in local exports</string>
+    <string name="cloud_backup_signed_in_summary">Signed in as <xliff:g id="account" example="user@example.com">%1$s</xliff:g>. <xliff:g id="status" example="Last backed up today">%2$s</xliff:g>. Tap to sign out</string>
+    <string name="cloud_backup_last_synced">Last backed up <xliff:g id="time" example="Dec 7, 2026">%1$s</xliff:g></string>
+    <string name="cloud_backup_not_synced_yet">Not backed up yet</string>
+    <string name="cloud_backup_google_signin_unavailable">Google Sign-In is not available on this device. Use email sign-in instead</string>
+    <string name="cloud_backup_signin_failed">Could not sign in. Check your connection and try again</string>
+    <string name="cloud_backup_signed_in">Signed in to cloud backup</string>
+    <string name="cloud_backup_signed_out">Signed out of cloud backup</string>
+    <string name="cloud_backup_email_hint">Email address</string>
+    <string name="cloud_backup_password_hint">Password (at least 6 characters)</string>
+    <string name="cloud_backup_action_sign_in">Sign in</string>
+    <string name="cloud_backup_action_create_account">Create account</string>
+    <string name="cloud_backup_action_sign_out">Sign out</string>
+    <string name="cloud_backup_action_restore">Restore</string>
+    <string name="cloud_backup_action_choose_backup">Choose backup</string>
+    <string name="cloud_backup_action_not_now">Not now</string>
+    <string name="cloud_backup_action_delete">Delete</string>
+    <string name="cloud_backup_email_invalid_input">Enter a valid email and a password of at least 6 characters</string>
+    <string name="cloud_backup_email_already_exists">An account with this email already exists. Use Sign in instead</string>
+    <string name="cloud_backup_email_wrong_credentials">Email or password is incorrect</string>
+    <string name="cloud_backup_found_title">Cloud backup found</string>
+    <string name="cloud_backup_found_single_message">Found a backup from <xliff:g id="device" example="Pixel 6a">%1$s</xliff:g> (<xliff:g id="time" example="Dec 7, 2026">%2$s</xliff:g>). Restore it on this device now?</string>
+    <string name="cloud_backup_found_multiple_message">Found <xliff:g id="count" example="2">%1$d</xliff:g> device backups on your account. Choose one to restore now?</string>
+    <string name="cloud_backup_passphrase_backup_title">Encrypt API keys</string>
+    <string name="cloud_backup_passphrase_backup_message">Enter a passphrase to encrypt your API keys before upload. Karsa does not store this passphrase</string>
+    <string name="cloud_backup_passphrase_hint">Passphrase (at least 6 characters)</string>
+    <string name="cloud_backup_passphrase_confirm_hint">Confirm passphrase</string>
+    <string name="cloud_backup_passphrase_optional_hint">Passphrase for API keys (optional)</string>
+    <string name="cloud_backup_passphrase_too_short">Passphrase must be at least 6 characters</string>
+    <string name="cloud_backup_passphrase_mismatch">Passphrases do not match</string>
+    <string name="cloud_backup_uploading">Uploading backup</string>
+    <string name="cloud_backup_upload_done">Cloud backup saved</string>
+    <string name="cloud_backup_upload_done_with_secrets">Cloud backup and encrypted API keys saved</string>
+    <string name="cloud_backup_up_to_date">Cloud backup is already up to date</string>
+    <string name="cloud_backup_payload_too_large">Backup exceeds the cloud size limit. Use local export instead</string>
+    <string name="cloud_backup_upload_failed">Could not upload cloud backup</string>
+    <string name="cloud_backup_load_list_failed">Could not load cloud backups</string>
+    <string name="cloud_backup_empty">No cloud backups found on this account</string>
+    <string name="cloud_backup_slot_label"><xliff:g id="device" example="Pixel 6a">%1$s</xliff:g> (<xliff:g id="time" example="Dec 7, 2026">%2$s</xliff:g>, <xliff:g id="size" example="24 KB">%3$s</xliff:g>)</string>
+    <string name="cloud_backup_slot_label_with_secrets"><xliff:g id="device" example="Pixel 6a">%1$s</xliff:g> (<xliff:g id="time" example="Dec 7, 2026">%2$s</xliff:g>, <xliff:g id="size" example="24 KB">%3$s</xliff:g>, API keys)</string>
+    <string name="cloud_backup_restore_confirm_title">Restore cloud backup</string>
+    <string name="cloud_backup_restore_confirm_message">Replace this device\'s settings with the backup from <xliff:g id="device" example="Pixel 6a">%1$s</xliff:g> (<xliff:g id="time" example="Dec 7, 2026">%2$s</xliff:g>)?</string>
+    <string name="cloud_backup_restore_confirm_secrets_message">Replace this device\'s settings with the backup from <xliff:g id="device" example="Pixel 6a">%1$s</xliff:g> (<xliff:g id="time" example="Dec 7, 2026">%2$s</xliff:g>)? Enter your passphrase to restore API keys too, or leave it blank to restore settings only</string>
+    <string name="cloud_backup_restoring">Restoring backup</string>
+    <string name="cloud_backup_restore_done">Cloud backup restored</string>
+    <string name="cloud_backup_restore_done_with_secrets">Cloud backup and API keys restored</string>
+    <string name="cloud_backup_wrong_passphrase">Passphrase is incorrect. Settings were not changed</string>
+    <string name="cloud_backup_restore_failed">Could not restore cloud backup</string>
+    <string name="cloud_backup_delete_confirm_title">Delete cloud backup</string>
+    <string name="cloud_backup_delete_confirm_message">Delete the cloud backup for <xliff:g id="device" example="Pixel 6a">%1$s</xliff:g>? Settings on this device stay untouched</string>
+    <string name="cloud_backup_delete_done">Cloud backup deleted</string>
+    <string name="cloud_backup_delete_failed">Could not delete cloud backup</string>
+    <string name="cloud_backup_signout_title">Sign out</string>
+    <string name="cloud_backup_signout_message">Sign out of cloud backup? Your existing cloud backups stay saved on your account</string>
+
     <!-- Settings entry that saves all of Karsa's settings to a file. [CHAR_LIMIT=NONE] -->
     <string name="title_pref_export_settings">Export settings</string>
     <!-- Settings entry that replaces Karsa's settings with those in a file exported before. [CHAR_LIMIT=NONE] -->

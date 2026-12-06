@@ -7,6 +7,8 @@ braille/brltty/src/phone/res/raw/keytables.zip
 /keys/
 /.kotlin/
 local.properties
+google-services.json
+firebase/.firebaserc
 .gradle/
 
 ## generated intermediates

@@ -1,0 +1,67 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function isValidSlotId(slotId) {
+      return slotId.matches('^[a-zA-Z0-9_-]{4,64}$');
+    }
+
+    function isValidMetadata(data) {
+      return data.keys().hasOnly([
+          'slotId',
+          'deviceName',
+          'deviceModel',
+          'appVersion',
+          'schemaVersion',
+          'sha256',
+          'sizeBytes',
+          'hasEncryptedSecrets',
+          'updatedAt'
+        ])
+        && data.slotId is string && data.slotId.size() <= 64
+        && data.deviceName is string && data.deviceName.size() <= 120
+        && data.deviceModel is string && data.deviceModel.size() <= 120
+        && data.appVersion is string && data.appVersion.size() <= 64
+        && data.schemaVersion is int && data.schemaVersion >= 1 && data.schemaVersion <= 10
+        && data.sha256 is string && data.sha256.size() == 64
+        && data.sizeBytes is int && data.sizeBytes > 0 && data.sizeBytes <= 850000
+        && data.hasEncryptedSecrets is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPayload(data) {
+      return data.keys().hasOnly([
+          'schemaVersion',
+          'sha256',
+          'payload',
+          'encryptedSecrets',
+          'secretsSalt',
+          'secretsIv',
+          'secretsIterations',
+          'updatedAt'
+        ])
+        && data.schemaVersion is int && data.schemaVersion >= 1 && data.schemaVersion <= 10
+        && data.sha256 is string && data.sha256.size() == 64
+        && data.payload is bytes && data.payload.size() > 0 && data.payload.size() <= 850000
+        && (!('encryptedSecrets' in data) || (data.encryptedSecrets is bytes && data.encryptedSecrets.size() <= 65536))
+        && (!('secretsSalt' in data) || (data.secretsSalt is bytes && data.secretsSalt.size() == 16))
+        && (!('secretsIv' in data) || (data.secretsIv is bytes && data.secretsIv.size() == 12))
+        && (!('secretsIterations' in data) || (data.secretsIterations is int && data.secretsIterations >= 100000 && data.secretsIterations <= 1000000))
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId}/backups/{slotId} {
+      allow read, delete: if isOwner(userId) && isValidSlotId(slotId);
+      allow create, update: if isOwner(userId) && isValidSlotId(slotId) && isValidMetadata(request.resource.data);
+    }
+
+    match /users/{userId}/backupPayloads/{slotId} {
+      allow read, delete: if isOwner(userId) && isValidSlotId(slotId);
+      allow create, update: if isOwner(userId) && isValidSlotId(slotId) && isValidPayload(request.resource.data);
+    }
+  }
+}

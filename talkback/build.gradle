@@ -46,6 +46,14 @@ dependencies {
     implementation libs.litertlm
     // WebSockets, for Rambler live transcription.
     implementation libs.okhttp
+    // Cloud backup via Firebase Auth and Cloud Firestore.
+    implementation platform(libs.firebase.bom)
+    implementation libs.firebase.auth
+    implementation libs.firebase.firestore
+    implementation libs.androidx.credentials
+    implementation libs.androidx.credentials.play.services.auth
+    implementation libs.googleid
+    implementation libs.androidx.work.runtime.ktx
     implementation libs.camera.camera2
     implementation libs.camera.lifecycle
     implementation libs.camera.view

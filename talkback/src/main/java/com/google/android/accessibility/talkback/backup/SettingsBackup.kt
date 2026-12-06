@@ -32,6 +32,8 @@ import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.talkback.actor.voicecommands.NotUnderstoodPhrases
 import com.google.android.accessibility.talkback.commands.RemovedCommands
+import com.google.android.accessibility.talkback.backup.cloud.CloudBackupPrefs
+import com.google.android.accessibility.talkback.backup.cloud.CloudBackupRepository
 import com.google.android.accessibility.talkback.gesture.AppShortcutActions
 import com.google.android.accessibility.talkback.labeling.LabelBackup
 import com.google.android.accessibility.talkback.monitor.ScreenAnnouncementSettings
@@ -45,6 +47,8 @@ import com.google.android.accessibility.talkback.wallpaper.KarsaWallpaperService
 import com.google.android.accessibility.utils.FormFactorUtils
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import java.io.BufferedInputStream
+import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
@@ -107,6 +111,7 @@ object SettingsBackup {
       LegacySettingsCompat.LEGACY_PRO_PREFS,
       AppShortcutActions.LISTED_PREFS,
       NotUnderstoodPhrases.PREFS,
+      CloudBackupPrefs.PREFS_NAME,
     )
 
   /** Files of libraries, such as Google Play services and WebView, which hold their own state. */
@@ -189,6 +194,14 @@ object SettingsBackup {
       fragment.findPreference<Preference>(fragment.getString(R.string.pref_export_settings_key))
     val import =
       fragment.findPreference<Preference>(fragment.getString(R.string.pref_import_settings_key))
+    val cloud =
+      fragment.findPreference<Preference>(fragment.getString(R.string.pref_cloud_backup_key))
+    if (cloud != null) {
+      val context = fragment.context
+      if (FormFactorUtils.isAndroidWear() || context == null || !CloudBackupRepository.isFirebaseConfigured(context)) {
+        cloud.parent?.removePreference(cloud)
+      }
+    }
     if (export == null || import == null) {
       return
     }
@@ -323,6 +336,129 @@ object SettingsBackup {
       scripts = ScriptHostFactory.scriptFiles(context),
       themes = themes,
     )
+  }
+
+  /**
+   * Packs the lightweight backup content for cloud sync: settings, custom labels, profiles, and
+   * scripts. Binary media such as wallpaper and sound themes stay in local exports.
+   */
+  @WorkerThread
+  @Throws(IOException::class)
+  fun exportCloudArchive(context: Context): ByteArray {
+    val profiles =
+      if (SettingsProfiles.ready(context).profiles().isEmpty()) null
+      else ItemFiles.exportSettingsProfiles(context)
+    val contents =
+      SettingsArchive.Contents(
+        settings = export(context),
+        labels = LabelBackup.export(context),
+        profiles = profiles,
+        wallpaper = null,
+        scripts = ScriptHostFactory.scriptFiles(context),
+        themes = emptyMap(),
+      )
+    val out = ByteArrayOutputStream()
+    SettingsArchive.write(out, contents)
+    return out.toByteArray()
+  }
+
+  /** Restores a cloud backup archive and refreshes keyboard shortcuts on the main thread. */
+  @WorkerThread
+  @Throws(IOException::class)
+  fun importCloudArchive(context: Context, bytes: ByteArray): Boolean {
+    val imported = ByteArrayInputStream(bytes).use { importFile(context, it) }
+    if (imported) {
+      Handler(Looper.getMainLooper()).post {
+        TalkBackService.getInstance()?.keyComboManager?.refreshKeyComboModel()
+      }
+    }
+    return imported
+  }
+
+  /**
+   * Exports API key preferences as JSON for optional encrypted cloud backup, or null when none are
+   * set.
+   */
+  @WorkerThread
+  fun exportSecrets(context: Context): String? {
+    val files = JSONObject()
+    var count = 0
+    for ((storage, storageContext) in storages(context)) {
+      val storageFiles = JSONObject()
+      for (name in prefsNames(context, storageContext)) {
+        val prefs = storageContext.getSharedPreferences(name, Context.MODE_PRIVATE)
+        val exported = exportedName(context, name)
+        val values = JSONObject()
+        for ((key, value) in prefs.all) {
+          if (!isSecret(key)) continue
+          if (value is String && value.isEmpty()) continue
+          encode(value)?.let {
+            values.put(key, it)
+            count++
+          }
+        }
+        if (values.length() > 0) {
+          storageFiles.put(exported, values)
+        }
+      }
+      if (storageFiles.length() > 0) {
+        files.put(storage, storageFiles)
+      }
+    }
+    if (count == 0) return null
+    return JSONObject().put("format", FORMAT).put("version", VERSION).put("secrets", files).toString()
+  }
+
+  /** Restores API key preferences produced by [exportSecrets]. Leaves non-secret keys untouched. */
+  @WorkerThread
+  fun importSecrets(context: Context, json: String): Boolean {
+    val files =
+      try {
+        val root = JSONObject(json)
+        if (!LegacySettingsCompat.isSettingsFormat(root.optString("format")) || root.optInt("version") > VERSION) {
+          return false
+        }
+        root.getJSONObject("secrets")
+      } catch (e: JSONException) {
+        return false
+      }
+    val edits = mutableListOf<Pair<SharedPreferences, Map<String, Any>>>()
+    for ((storage, storageContext) in storages(context)) {
+      val storageFiles = files.optJSONObject(storage) ?: continue
+      for (file in storageFiles.keys()) {
+        val name = importedName(context, file) ?: continue
+        val values = storageFiles.optJSONObject(file) ?: return false
+        val prefs = storageContext.getSharedPreferences(name, Context.MODE_PRIVATE)
+        val decoded = mutableMapOf<String, Any>()
+        for (rawKey in values.keys()) {
+          val key = LegacySettingsCompat.normalizePrefKey(rawKey)
+          if (!isSecret(key)) continue
+          val value = decode(values.optJSONObject(rawKey)) ?: return false
+          if (fits(context, prefs, key, value)) {
+            decoded[key] = value
+          }
+        }
+        if (decoded.isNotEmpty()) {
+          edits += prefs to decoded
+        }
+      }
+    }
+    for ((prefs, values) in edits) {
+      val editor = prefs.edit()
+      for ((key, value) in values) {
+        @Suppress("UNCHECKED_CAST")
+        when (value) {
+          is Boolean -> editor.putBoolean(key, value)
+          is Int -> editor.putInt(key, value)
+          is Long -> editor.putLong(key, value)
+          is Float -> editor.putFloat(key, value)
+          is String -> editor.putString(key, value)
+          is Set<*> -> editor.putStringSet(key, value as Set<String>)
+        }
+      }
+      editor.commit()
+    }
+    return true
   }
 
   /**

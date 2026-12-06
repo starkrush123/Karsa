@@ -11,7 +11,7 @@ Karsa trims out SandFly Pro and its private `sandfly-ai` module while keeping th
 - **Screen reading and navigation:** Spoken feedback, reading controls, continuous reading, screen search, tables, and responsive edit-box focus and reading-control switching (non-blocking background spell checks with a bounded LRU cache and short-circuited action checks).
 - **Gestures, keyboards, and braille:** Multi-finger touch gestures, custom gesture layouts, physical keyboard keymaps with browse mode, an on-screen braille keyboard, and braille display support.
 - **Image and screen descriptions (BYOK or on-device):** Describe images and screens using your own API key (Gemini, Claude, OpenAI, Mistral, Groq, OpenRouter, Ollama Cloud, and other OpenAI-compatible services) or an on-device AI model. No paid add-on or account is required.
-- **Lua scripts, profiles, and backups:** Custom Lua scripts, settings profiles, and single-file settings export/import.
+- **Lua scripts, profiles, and backups:** Custom Lua scripts, settings profiles, single-file local export/import, and optional Firebase cloud backup with encrypted API keys.
 - **Optional elevated permissions:** Support for Shizuku, root, or `adb` grants for features that Android restricts (such as `DUMP`, clipboard history, and screen-off volume key shortcuts).
 - **Independent updates:** Automatic and manual update checks against [starkrush123/Karsa releases](https://github.com/starkrush123/Karsa/releases) (`karsa.apk` for phones/tablets and `karsa-wear.apk` for Wear OS).
 
@@ -44,6 +44,10 @@ Run unit tests and lint:
 ### Signing
 
 Published Karsa CI builds are signed with Karsa's release keystore so updates install in place without clearing settings. Local builds without `KARSA_KEYSTORE` (or `~/.android/karsa-release.jks`) and `KARSA_KEY_PASSWORD` fall back to your local debug key, which cannot update a CI-signed build in place.
+
+### Cloud backup (optional)
+
+`google-services.json` and `firebase/.firebaserc` are excluded from git so public forks do not share the official Firebase quota. Builds without `google-services.json` compile normally and hide the **Cloud backup** screen. To enable cloud backup in your own build, create a Firebase project with Authentication (Google and Email/Password) and Cloud Firestore, deploy `firebase/firestore.rules`, and place your `google-services.json` in the repository root.
 
 ## Origin, License, and Third-Party Components
 

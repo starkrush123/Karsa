@@ -88,7 +88,26 @@ The screen of a profile also has:
 
 ### Back up and restore settings {#profiles-backup}
 
-**Back up and restore** saves all Karsa settings and your own content to a file and replaces them with those in a file, such as to set up another phone the same way. These settings aren't on watches.
+**Back up and restore** saves Karsa settings and your own content to a local file or to your cloud account, and restores them on the same phone after a reinstall or on a new phone. These settings aren't on watches.
+
+#### Cloud backup {#profiles-cloud-backup}
+
+**Back up and restore** > **Cloud backup** syncs your Karsa settings, custom labels, settings profiles, and installed scripts to your Firebase account. Sound themes and the wallpaper image stay in local exports.
+
+1. Go to **Back up and restore** > **Cloud backup**.
+2. Select **Sign in with Google** or **Sign in with email**.
+3. If your account already has cloud backups, Karsa asks whether to restore one now. Select **Restore** to choose and apply a backup, or select **Not now** to keep the settings on this phone.
+
+Each account stores up to three device backups. When a fourth device backs up, Karsa replaces the oldest device backup.
+
+- **Back up now**: uploads your current settings immediately.
+- **Restore from cloud**: lists the device backups on your account and replaces the settings on this phone with the backup you choose.
+- **Delete a cloud backup**: removes a device backup from your account without changing the settings on this phone.
+- **Automatic daily backup**: checks once a day and uploads only when your settings have changed.
+- **Wi-Fi only**: limits automatic daily backup to unmetered networks.
+- **Include encrypted API keys**: encrypts your API keys on this phone with a passphrase you enter before upload. Karsa does not store the passphrase. To restore API keys later, enter the same passphrase when restoring, or leave the field blank to restore settings only.
+
+To sign out, select **Account** and confirm **Sign out**. Existing backups stay on your account.
 
 #### Export settings {#profiles-export}
 

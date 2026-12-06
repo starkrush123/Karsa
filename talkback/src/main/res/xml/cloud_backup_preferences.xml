@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:key="@string/pref_cloud_backup_account_key"
+      android:title="@string/title_pref_cloud_backup_account" />
+
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:key="@string/pref_cloud_backup_google_signin_key"
+      android:title="@string/title_pref_cloud_backup_google_signin" />
+
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:key="@string/pref_cloud_backup_email_signin_key"
+      android:title="@string/title_pref_cloud_backup_email_signin" />
+
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:key="@string/pref_cloud_backup_now_key"
+      android:title="@string/title_pref_cloud_backup_now" />
+
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:key="@string/pref_cloud_backup_restore_key"
+      android:title="@string/title_pref_cloud_backup_restore" />
+
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:key="@string/pref_cloud_backup_manage_key"
+      android:title="@string/title_pref_cloud_backup_manage" />
+
+  <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+      android:defaultValue="true"
+      android:key="@string/pref_cloud_backup_auto_key"
+      android:persistent="false"
+      android:summary="@string/summary_pref_cloud_backup_auto"
+      android:title="@string/title_pref_cloud_backup_auto" />
+
+  <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+      android:defaultValue="false"
+      android:key="@string/pref_cloud_backup_wifi_only_key"
+      android:persistent="false"
+      android:summary="@string/summary_pref_cloud_backup_wifi_only"
+      android:title="@string/title_pref_cloud_backup_wifi_only" />
+
+  <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+      android:defaultValue="false"
+      android:key="@string/pref_cloud_backup_include_secrets_key"
+      android:persistent="false"
+      android:summary="@string/summary_pref_cloud_backup_include_secrets"
+      android:title="@string/title_pref_cloud_backup_include_secrets" />
+</PreferenceScreen>

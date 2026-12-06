@@ -35,6 +35,7 @@ import androidx.preference.PreferenceDataStore
 import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceManager
 import androidx.preference.TwoStatePreference
+import com.google.android.accessibility.talkback.backup.cloud.CloudBackupRepository
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.talkback.actor.ImageCaptioner
@@ -423,6 +424,7 @@ object SettingsIndex {
     hideIf(wear, "pref_user_guide")
     hideIf(wear, R.string.pref_export_settings_key)
     hideIf(wear, R.string.pref_import_settings_key)
+    hideIf(wear || !CloudBackupRepository.isFirebaseConfigured(context), R.string.pref_cloud_backup_key)
 
     // TextToSpeechSettingsFragment.
     hideIf(
