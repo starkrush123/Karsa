@@ -18,6 +18,7 @@ package com.google.android.accessibility.talkback.backup.cloud
 
 import com.google.android.accessibility.talkback.backup.SettingsBackup
 import com.google.android.accessibility.utils.SharedPreferencesUtils
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import java.security.GeneralSecurityException
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
@@ -113,5 +114,14 @@ class CloudBackupTest {
     assertTrue(SettingsBackup.importSecrets(context, secretsJson))
     assertEquals("my-secret-key", prefs.getString("pref_gemini_api_key", null))
     assertNotEquals("1.0", prefs.getString("pref_speech_rate_key", null))
+  }
+
+  @Test
+  fun buildGoogleSignInRequest_usesExplicitSignInWithGoogleOption() {
+    val request = CloudBackupRepository.buildGoogleSignInRequest("test-web-client-id")
+    assertEquals(1, request.credentialOptions.size)
+    val option = request.credentialOptions.first()
+    assertTrue(option is GetSignInWithGoogleOption)
+    assertEquals("test-web-client-id", (option as GetSignInWithGoogleOption).serverClientId)
   }
 }

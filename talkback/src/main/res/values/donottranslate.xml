@@ -32,8 +32,13 @@
     <string name="pref_import_settings_key" translatable="false">pref_import_settings</string>
     <string name="pref_cloud_backup_key" translatable="false">pref_cloud_backup</string>
     <string name="pref_cloud_backup_account_key" translatable="false">pref_cloud_backup_account</string>
+    <string name="pref_cloud_account_status_key" translatable="false">pref_cloud_account_status</string>
     <string name="pref_cloud_backup_google_signin_key" translatable="false">pref_cloud_backup_google_signin</string>
     <string name="pref_cloud_backup_email_signin_key" translatable="false">pref_cloud_backup_email_signin</string>
+    <string name="pref_cloud_account_email_signup_key" translatable="false">pref_cloud_account_email_signup</string>
+    <string name="pref_cloud_account_reset_password_key" translatable="false">pref_cloud_account_reset_password</string>
+    <string name="pref_cloud_account_sign_out_key" translatable="false">pref_cloud_account_sign_out</string>
+    <string name="pref_cloud_account_delete_key" translatable="false">pref_cloud_account_delete</string>
     <string name="pref_cloud_backup_now_key" translatable="false">pref_cloud_backup_now</string>
     <string name="pref_cloud_backup_restore_key" translatable="false">pref_cloud_backup_restore</string>
     <string name="pref_cloud_backup_manage_key" translatable="false">pref_cloud_backup_manage</string>

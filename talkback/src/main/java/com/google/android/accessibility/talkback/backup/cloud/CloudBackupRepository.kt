@@ -18,21 +18,28 @@ package com.google.android.accessibility.talkback.backup.cloud
 
 import android.content.Context
 import android.os.Build
+import android.util.Log
+import androidx.credentials.ClearCredentialStateRequest
+import androidx.credentials.CredentialManager
+import androidx.credentials.GetCredentialRequest
 import com.google.android.accessibility.talkback.BuildConfig
 import com.google.android.accessibility.talkback.backup.SettingsBackup
 import com.google.android.gms.tasks.Task
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.firebase.FirebaseApp
 import com.google.firebase.Timestamp
+import com.google.firebase.auth.EmailAuthProvider
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
+import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.firestore.Blob
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.SetOptions
 import java.security.GeneralSecurityException
 import java.util.Date
-import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
+import kotlinx.coroutines.suspendCancellableCoroutine
 
 /**
  * Quota-conscious Cloud Firestore backup repository.
@@ -42,6 +49,8 @@ import kotlin.coroutines.resumeWithException
  * SHA-256 matches the last synced snapshot.
  */
 object CloudBackupRepository {
+  private const val TAG = "CloudBackupRepository"
+
   const val MAX_SLOTS = 3
   const val MAX_PAYLOAD_BYTES = 850_000
   const val MAX_SECRETS_BYTES = 65_536
@@ -90,12 +99,36 @@ object CloudBackupRepository {
     return FirebaseAuth.getInstance().currentUser
   }
 
-  fun signOut(context: Context) {
-    if (isFirebaseConfigured(context)) {
+  fun isGoogleProvider(user: FirebaseUser): Boolean =
+    user.providerData.any { it.providerId == GoogleAuthProvider.PROVIDER_ID }
+
+  fun isPasswordProvider(user: FirebaseUser): Boolean =
+    user.providerData.any { it.providerId == EmailAuthProvider.PROVIDER_ID }
+
+  fun resolveWebClientId(context: Context): String? {
+    @Suppress("DiscouragedApi")
+    val id = context.resources.getIdentifier("default_web_client_id", "string", context.packageName)
+    return if (id != 0) context.getString(id).takeIf { it.isNotBlank() } else null
+  }
+
+  /** Builds the explicit Sign in with Google button request for Android Credential Manager. */
+  fun buildGoogleSignInRequest(webClientId: String): GetCredentialRequest {
+    val option = GetSignInWithGoogleOption.Builder(webClientId).build()
+    return GetCredentialRequest.Builder().addCredentialOption(option).build()
+  }
+
+  suspend fun signOut(context: Context) {
+    val appContext = context.applicationContext
+    if (isFirebaseConfigured(appContext)) {
       FirebaseAuth.getInstance().signOut()
     }
-    CloudBackupPrefs.clearSyncState(context)
-    CloudBackupWorker.cancel(context)
+    try {
+      CredentialManager.create(appContext).clearCredentialState(ClearCredentialStateRequest())
+    } catch (e: Throwable) {
+      Log.w(TAG, "Failed to clear credential state on sign-out", e)
+    }
+    CloudBackupPrefs.clearSyncState(appContext)
+    CloudBackupWorker.cancel(appContext)
   }
 
   /**
@@ -241,6 +274,7 @@ object CloudBackupRepository {
       CloudBackupPrefs.recordSync(context, uid, sha256, nowMs)
       UploadResult.Uploaded(archiveBytes.size, encryptedSecrets != null)
     } catch (e: Throwable) {
+      Log.e(TAG, "Cloud backup upload failed", e)
       UploadResult.Error(e.message ?: "Upload failed", e)
     }
   }
@@ -304,6 +338,7 @@ object CloudBackupRepository {
         }
       RestoreResult.Success(secretsRestored)
     } catch (e: Throwable) {
+      Log.e(TAG, "Cloud backup restore failed", e)
       RestoreResult.Error(e.message ?: "Restore failed", e)
     }
   }
@@ -314,6 +349,19 @@ object CloudBackupRepository {
     val batch = db.batch()
     batch.delete(userDoc.collection(COLLECTION_BACKUPS).document(slotId))
     batch.delete(userDoc.collection(COLLECTION_PAYLOADS).document(slotId))
+    batch.commit().awaitTask()
+  }
+
+  /** Removes every cloud backup metadata and payload document owned by [uid]. */
+  suspend fun deleteAllBackupsForUser(uid: String) {
+    val db = FirebaseFirestore.getInstance()
+    val userDoc = db.collection(COLLECTION_USERS).document(uid)
+    val metaDocs = userDoc.collection(COLLECTION_BACKUPS).get().awaitTask().documents
+    val payloadDocs = userDoc.collection(COLLECTION_PAYLOADS).get().awaitTask().documents
+    if (metaDocs.isEmpty() && payloadDocs.isEmpty()) return
+    val batch = db.batch()
+    for (doc in metaDocs) batch.delete(doc.reference)
+    for (doc in payloadDocs) batch.delete(doc.reference)
     batch.commit().awaitTask()
   }
 

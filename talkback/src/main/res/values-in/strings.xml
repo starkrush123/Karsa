@@ -1775,8 +1775,15 @@
     <string name="title_pref_cloud_backup">Cadangan cloud</string>
     <string name="summary_pref_cloud_backup">Cadangkan dan pulihkan setelan antar perangkat memakai akun kamu</string>
     <string name="title_pref_cloud_backup_account">Akun</string>
+    <string name="title_pref_cloud_account_status">Status akun</string>
     <string name="title_pref_cloud_backup_google_signin">Masuk dengan Google</string>
     <string name="title_pref_cloud_backup_email_signin">Masuk dengan email</string>
+    <string name="title_pref_cloud_account_email_signup">Buat akun dengan email</string>
+    <string name="title_pref_cloud_account_reset_password">Reset kata sandi</string>
+    <string name="summary_pref_cloud_account_reset_password">Kirim tautan reset kata sandi ke email Anda</string>
+    <string name="summary_pref_cloud_account_sign_out">Keluar dari perangkat ini tanpa menghapus cadangan cloud</string>
+    <string name="title_pref_cloud_account_delete">Hapus akun</string>
+    <string name="summary_pref_cloud_account_delete">Hapus permanen akun dan semua cadangan cloud Anda</string>
     <string name="title_pref_cloud_backup_now">Cadangkan sekarang</string>
     <string name="title_pref_cloud_backup_restore">Pulihkan dari cloud</string>
     <string name="title_pref_cloud_backup_manage">Hapus cadangan cloud</string>
@@ -1788,7 +1795,12 @@
     <string name="summary_pref_cloud_backup_include_secrets">Mengenkripsi kunci API di perangkat ini dengan frasa sandi sebelum diunggah</string>
     <string name="cloud_backup_unavailable">Cadangan cloud tidak dikonfigurasi pada build ini</string>
     <string name="cloud_backup_signed_out_summary">Belum masuk. Mencadangkan setelan, label kustom, profil, dan skrip. Tema suara dan wallpaper tetap lewat ekspor lokal</string>
-    <string name="cloud_backup_signed_in_summary">Masuk sebagai <xliff:g id="account" example="user@example.com">%1$s</xliff:g>. <xliff:g id="status" example="Terakhir dicadangkan hari ini">%2$s</xliff:g>. Ketuk untuk keluar</string>
+    <string name="cloud_backup_account_entry_signed_in">Masuk sebagai <xliff:g id="account" example="user@example.com">%1$s</xliff:g>. <xliff:g id="status" example="Terakhir dicadangkan hari ini">%2$s</xliff:g>. Buka untuk mengelola akun</string>
+    <string name="cloud_backup_account_entry_signed_out">Belum masuk. Buka untuk masuk atau membuat akun</string>
+    <string name="cloud_account_provider_google">Google</string>
+    <string name="cloud_account_provider_email">Email dan kata sandi</string>
+    <string name="cloud_account_provider_other">Akun</string>
+    <string name="cloud_account_signed_in_details"><xliff:g id="account" example="user@example.com">%1$s</xliff:g> (<xliff:g id="provider" example="Google">%2$s</xliff:g>). <xliff:g id="status" example="Terakhir dicadangkan hari ini">%3$s</xliff:g></string>
     <string name="cloud_backup_last_synced">Terakhir dicadangkan <xliff:g id="time" example="7 Des 2026">%1$s</xliff:g></string>
     <string name="cloud_backup_not_synced_yet">Belum pernah dicadangkan</string>
     <string name="cloud_backup_google_signin_unavailable">Masuk dengan Google tidak tersedia di perangkat ini. Gunakan masuk dengan email</string>
@@ -1841,6 +1853,22 @@
     <string name="cloud_backup_delete_failed">Gagal menghapus cadangan cloud</string>
     <string name="cloud_backup_signout_title">Keluar</string>
     <string name="cloud_backup_signout_message">Keluar dari cadangan cloud? Cadangan yang sudah tersimpan di akun tetap aman</string>
+    <string name="cloud_account_password_confirm_hint">Konfirmasi kata sandi</string>
+    <string name="cloud_account_password_mismatch">Kata sandi tidak cocok</string>
+    <string name="cloud_account_action_forgot_password">Lupa sandi</string>
+    <string name="cloud_account_enter_email_for_reset">Masukkan alamat email Anda terlebih dulu</string>
+    <string name="cloud_account_reset_password_confirm">Kirim email reset kata sandi ke <xliff:g id="email" example="user@example.com">%1$s</xliff:g>?</string>
+    <string name="cloud_account_action_send_reset">Kirim email</string>
+    <string name="cloud_account_reset_password_sent">Email reset kata sandi terkirim</string>
+    <string name="cloud_account_reset_password_failed">Gagal mengirim email reset kata sandi</string>
+    <string name="cloud_account_delete_confirm_title">Hapus akun</string>
+    <string name="cloud_account_delete_confirm_message">Tindakan ini menghapus permanen akun cloud dan semua cadangan cloud di dalamnya. Setelan di perangkat ini tetap aman.</string>
+    <string name="cloud_account_action_delete_account">Hapus akun</string>
+    <string name="cloud_account_reauth_title">Konfirmasi identitas Anda</string>
+    <string name="cloud_account_reauth_password_message">Masukkan kata sandi Anda untuk menghapus permanen akun dan cadangan cloud.</string>
+    <string name="cloud_account_delete_reauth_required">Keluar lalu masuk kembali sebelum menghapus akun Anda</string>
+    <string name="cloud_account_delete_done">Akun dan cadangan cloud dihapus</string>
+    <string name="cloud_account_delete_failed">Gagal menghapus akun. Periksa koneksi internet lalu coba lagi</string>
     <string name="title_pref_export_settings">Ekspor setelan</string>
     <string name="title_pref_import_settings">Impor setelan</string>
     <string name="settings_export_done">Setelan diekspor. Kunci API tidak disertakan</string>

@@ -6,8 +6,15 @@
     <string name="title_pref_cloud_backup">Cloud backup</string>
     <string name="summary_pref_cloud_backup">Back up and restore settings across devices using your account</string>
     <string name="title_pref_cloud_backup_account">Account</string>
+    <string name="title_pref_cloud_account_status">Account status</string>
     <string name="title_pref_cloud_backup_google_signin">Sign in with Google</string>
     <string name="title_pref_cloud_backup_email_signin">Sign in with email</string>
+    <string name="title_pref_cloud_account_email_signup">Create account with email</string>
+    <string name="title_pref_cloud_account_reset_password">Reset password</string>
+    <string name="summary_pref_cloud_account_reset_password">Send a password reset link to your email</string>
+    <string name="summary_pref_cloud_account_sign_out">Sign out of this device without deleting your cloud backups</string>
+    <string name="title_pref_cloud_account_delete">Delete account</string>
+    <string name="summary_pref_cloud_account_delete">Permanently delete your account and all cloud backups</string>
     <string name="title_pref_cloud_backup_now">Back up now</string>
     <string name="title_pref_cloud_backup_restore">Restore from cloud</string>
     <string name="title_pref_cloud_backup_manage">Delete a cloud backup</string>
@@ -19,7 +26,12 @@
     <string name="summary_pref_cloud_backup_include_secrets">Encrypts API keys on this device with your passphrase before upload</string>
     <string name="cloud_backup_unavailable">Cloud backup is not configured in this build</string>
     <string name="cloud_backup_signed_out_summary">Not signed in. Backs up settings, custom labels, profiles, and scripts. Sound themes and wallpaper stay in local exports</string>
-    <string name="cloud_backup_signed_in_summary">Signed in as <xliff:g id="account" example="user@example.com">%1$s</xliff:g>. <xliff:g id="status" example="Last backed up today">%2$s</xliff:g>. Tap to sign out</string>
+    <string name="cloud_backup_account_entry_signed_in">Signed in as <xliff:g id="account" example="user@example.com">%1$s</xliff:g>. <xliff:g id="status" example="Last backed up today">%2$s</xliff:g>. Open to manage your account</string>
+    <string name="cloud_backup_account_entry_signed_out">Not signed in. Open to sign in or create an account</string>
+    <string name="cloud_account_provider_google">Google</string>
+    <string name="cloud_account_provider_email">Email and password</string>
+    <string name="cloud_account_provider_other">Account</string>
+    <string name="cloud_account_signed_in_details"><xliff:g id="account" example="user@example.com">%1$s</xliff:g> (<xliff:g id="provider" example="Google">%2$s</xliff:g>). <xliff:g id="status" example="Last backed up today">%3$s</xliff:g></string>
     <string name="cloud_backup_last_synced">Last backed up <xliff:g id="time" example="Dec 7, 2026">%1$s</xliff:g></string>
     <string name="cloud_backup_not_synced_yet">Not backed up yet</string>
     <string name="cloud_backup_google_signin_unavailable">Google Sign-In is not available on this device. Use email sign-in instead</string>
@@ -28,8 +40,16 @@
     <string name="cloud_backup_signed_out">Signed out of cloud backup</string>
     <string name="cloud_backup_email_hint">Email address</string>
     <string name="cloud_backup_password_hint">Password (at least 6 characters)</string>
+    <string name="cloud_account_password_confirm_hint">Confirm password</string>
+    <string name="cloud_account_password_mismatch">Passwords do not match</string>
     <string name="cloud_backup_action_sign_in">Sign in</string>
     <string name="cloud_backup_action_create_account">Create account</string>
+    <string name="cloud_account_action_forgot_password">Forgot password</string>
+    <string name="cloud_account_enter_email_for_reset">Enter your email address first</string>
+    <string name="cloud_account_reset_password_confirm">Send a password reset email to <xliff:g id="email" example="user@example.com">%1$s</xliff:g>?</string>
+    <string name="cloud_account_action_send_reset">Send email</string>
+    <string name="cloud_account_reset_password_sent">Password reset email sent</string>
+    <string name="cloud_account_reset_password_failed">Could not send password reset email</string>
     <string name="cloud_backup_action_sign_out">Sign out</string>
     <string name="cloud_backup_action_restore">Restore</string>
     <string name="cloud_backup_action_choose_backup">Choose backup</string>
@@ -72,4 +92,12 @@
     <string name="cloud_backup_delete_failed">Could not delete cloud backup</string>
     <string name="cloud_backup_signout_title">Sign out</string>
     <string name="cloud_backup_signout_message">Sign out of cloud backup? Your existing cloud backups stay saved on your account</string>
+    <string name="cloud_account_delete_confirm_title">Delete account</string>
+    <string name="cloud_account_delete_confirm_message">This permanently deletes your cloud account and every cloud backup stored on it. Settings on this device stay untouched.</string>
+    <string name="cloud_account_action_delete_account">Delete account</string>
+    <string name="cloud_account_reauth_title">Confirm your identity</string>
+    <string name="cloud_account_reauth_password_message">Enter your password to permanently delete your account and cloud backups.</string>
+    <string name="cloud_account_delete_reauth_required">Sign out and sign in again before deleting your account</string>
+    <string name="cloud_account_delete_done">Account and cloud backups deleted</string>
+    <string name="cloud_account_delete_failed">Could not delete account. Check your connection and try again</string>
 </resources>

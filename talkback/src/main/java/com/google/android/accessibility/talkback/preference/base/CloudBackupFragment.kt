@@ -16,34 +16,18 @@
 
 package com.google.android.accessibility.talkback.preference.base
 
-import android.content.Context
 import android.os.Bundle
 import android.text.InputType
-import android.text.format.DateFormat
-import android.text.format.Formatter
+import android.util.Log
 import android.widget.EditText
-import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
-import androidx.credentials.CredentialManager
-import androidx.credentials.CustomCredential
-import androidx.credentials.GetCredentialRequest
-import androidx.credentials.exceptions.GetCredentialCancellationException
 import androidx.preference.Preference
 import androidx.preference.SwitchPreferenceCompat
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.backup.cloud.CloudBackupPrefs
 import com.google.android.accessibility.talkback.backup.cloud.CloudBackupRepository
-import com.google.android.accessibility.talkback.backup.cloud.CloudBackupRepository.awaitTask
 import com.google.android.accessibility.talkback.backup.cloud.CloudBackupWorker
-import com.google.android.libraries.identity.googleid.GetGoogleIdOption
-import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
-import com.google.firebase.auth.FirebaseAuthInvalidUserException
-import com.google.firebase.auth.FirebaseAuthUserCollisionException
-import com.google.firebase.auth.GoogleAuthProvider
-import java.util.Date
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -51,7 +35,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** Manages Firebase cloud backup sign-in, manual/auto sync, and cross-device restore. */
+/** Manages cloud backup upload, restore, slot deletion, and automatic daily sync settings. */
 class CloudBackupFragment : TalkbackBaseFragment(R.xml.cloud_backup_preferences) {
   private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
   private var busy = false
@@ -75,21 +59,6 @@ class CloudBackupFragment : TalkbackBaseFragment(R.xml.cloud_backup_preferences)
   }
 
   private fun bindListeners() {
-    findPref(R.string.pref_cloud_backup_account_key)?.setOnPreferenceClickListener {
-      val context = context ?: return@setOnPreferenceClickListener true
-      if (CloudBackupRepository.currentUser(context) != null && !busy) {
-        confirmSignOut()
-      }
-      true
-    }
-    findPref(R.string.pref_cloud_backup_google_signin_key)?.setOnPreferenceClickListener {
-      if (!busy) startGoogleSignIn()
-      true
-    }
-    findPref(R.string.pref_cloud_backup_email_signin_key)?.setOnPreferenceClickListener {
-      if (!busy) showEmailSignInDialog()
-      true
-    }
     findPref(R.string.pref_cloud_backup_now_key)?.setOnPreferenceClickListener {
       if (!busy) startManualBackup()
       true
@@ -131,6 +100,7 @@ class CloudBackupFragment : TalkbackBaseFragment(R.xml.cloud_backup_preferences)
     val signedIn = user != null
 
     val accountPref = findPref(R.string.pref_cloud_backup_account_key)
+    accountPref?.isEnabled = configured
     if (!configured) {
       accountPref?.summary = getString(R.string.cloud_backup_unavailable)
     } else if (signedIn) {
@@ -138,18 +108,16 @@ class CloudBackupFragment : TalkbackBaseFragment(R.xml.cloud_backup_preferences)
       val lastSyncMs = CloudBackupPrefs.lastSyncedAtMs(context)
       val syncLine =
         if (lastSyncMs > 0L) {
-          getString(R.string.cloud_backup_last_synced, formatTimestamp(context, lastSyncMs))
+          getString(R.string.cloud_backup_last_synced, CloudBackupDialogs.formatTimestamp(context, lastSyncMs))
         } else {
           getString(R.string.cloud_backup_not_synced_yet)
         }
       accountPref?.summary =
-        getString(R.string.cloud_backup_signed_in_summary, identity, syncLine)
+        getString(R.string.cloud_backup_account_entry_signed_in, identity, syncLine)
     } else {
-      accountPref?.summary = getString(R.string.cloud_backup_signed_out_summary)
+      accountPref?.summary = getString(R.string.cloud_backup_account_entry_signed_out)
     }
 
-    findPref(R.string.pref_cloud_backup_google_signin_key)?.isVisible = configured && !signedIn
-    findPref(R.string.pref_cloud_backup_email_signin_key)?.isVisible = configured && !signedIn
     findPref(R.string.pref_cloud_backup_now_key)?.isVisible = signedIn
     findPref(R.string.pref_cloud_backup_restore_key)?.isVisible = signedIn
     findPref(R.string.pref_cloud_backup_manage_key)?.isVisible = signedIn
@@ -167,165 +135,6 @@ class CloudBackupFragment : TalkbackBaseFragment(R.xml.cloud_backup_preferences)
     secretsSwitch?.isChecked = CloudBackupPrefs.includeSecrets(context)
   }
 
-  private fun startGoogleSignIn() {
-    val activity = activity ?: return
-    val webClientId = resolveWebClientId(activity)
-    if (webClientId.isNullOrBlank()) {
-      toast(R.string.cloud_backup_google_signin_unavailable)
-      return
-    }
-    setBusy(true)
-    scope.launch {
-      try {
-        val option =
-          GetGoogleIdOption.Builder()
-            .setFilterByAuthorizedAccounts(false)
-            .setServerClientId(webClientId)
-            .build()
-        val request = GetCredentialRequest.Builder().addCredentialOption(option).build()
-        val credentialManager = CredentialManager.create(activity)
-        val result = credentialManager.getCredential(activity, request)
-        val credential = result.credential
-        if (
-          credential is CustomCredential &&
-            credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
-        ) {
-          val token = GoogleIdTokenCredential.createFrom(credential.data).idToken
-          val authResult =
-            withContext(Dispatchers.IO) {
-              FirebaseAuth.getInstance()
-                .signInWithCredential(GoogleAuthProvider.getCredential(token, null))
-                .awaitTask()
-            }
-          val uid = authResult.user?.uid
-          onSignedIn(uid)
-        } else {
-          toast(R.string.cloud_backup_signin_failed)
-        }
-      } catch (_: GetCredentialCancellationException) {
-        // User dismissed the Google account sheet.
-      } catch (_: Throwable) {
-        toast(R.string.cloud_backup_signin_failed)
-      } finally {
-        setBusy(false)
-      }
-    }
-  }
-
-  private fun showEmailSignInDialog() {
-    val context = context ?: return
-    val layout = dialogContainer(context)
-    val emailInput =
-      EditText(context).apply {
-        hint = getString(R.string.cloud_backup_email_hint)
-        inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS
-      }
-    val passwordInput =
-      EditText(context).apply {
-        hint = getString(R.string.cloud_backup_password_hint)
-        inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
-      }
-    layout.addView(emailInput)
-    layout.addView(passwordInput)
-
-    AlertDialog.Builder(context)
-      .setTitle(R.string.title_pref_cloud_backup_email_signin)
-      .setView(layout)
-      .setPositiveButton(R.string.cloud_backup_action_sign_in) { _, _ ->
-        val email = emailInput.text?.toString()?.trim().orEmpty()
-        val password = passwordInput.text?.toString().orEmpty()
-        performEmailAuth(email, password, createAccount = false)
-      }
-      .setNeutralButton(R.string.cloud_backup_action_create_account) { _, _ ->
-        val email = emailInput.text?.toString()?.trim().orEmpty()
-        val password = passwordInput.text?.toString().orEmpty()
-        performEmailAuth(email, password, createAccount = true)
-      }
-      .setNegativeButton(android.R.string.cancel, null)
-      .show()
-  }
-
-  private fun performEmailAuth(email: String, password: String, createAccount: Boolean) {
-    if (email.isEmpty() || password.length < 6) {
-      toast(R.string.cloud_backup_email_invalid_input)
-      return
-    }
-    setBusy(true)
-    scope.launch {
-      try {
-        val auth = FirebaseAuth.getInstance()
-        val result =
-          withContext(Dispatchers.IO) {
-            if (createAccount) {
-              auth.createUserWithEmailAndPassword(email, password).awaitTask()
-            } else {
-              auth.signInWithEmailAndPassword(email, password).awaitTask()
-            }
-          }
-        onSignedIn(result.user?.uid)
-      } catch (e: FirebaseAuthUserCollisionException) {
-        toast(R.string.cloud_backup_email_already_exists)
-      } catch (e: FirebaseAuthInvalidCredentialsException) {
-        toast(R.string.cloud_backup_email_wrong_credentials)
-      } catch (e: FirebaseAuthInvalidUserException) {
-        toast(R.string.cloud_backup_email_wrong_credentials)
-      } catch (_: Throwable) {
-        toast(R.string.cloud_backup_signin_failed)
-      } finally {
-        setBusy(false)
-      }
-    }
-  }
-
-  /** Schedules daily sync and checks for existing cloud backups to offer immediate restore. */
-  private suspend fun onSignedIn(uid: String?) {
-    val context = context ?: return
-    CloudBackupWorker.scheduleOrCancel(context)
-    refreshUi()
-    toast(R.string.cloud_backup_signed_in)
-    if (uid.isNullOrBlank()) return
-
-    val slots =
-      try {
-        withContext(Dispatchers.IO) { CloudBackupRepository.listSlots(uid) }
-      } catch (_: Throwable) {
-        emptyList()
-      }
-    if (slots.isNotEmpty() && isAdded) {
-      showRestorePromptAfterSignIn(slots)
-    }
-  }
-
-  private fun showRestorePromptAfterSignIn(slots: List<CloudBackupRepository.BackupSlot>) {
-    val context = context ?: return
-    if (slots.size == 1) {
-      val slot = slots.first()
-      val message =
-        getString(
-          R.string.cloud_backup_found_single_message,
-          slot.deviceName,
-          formatTimestamp(context, slot.updatedAtMs),
-        )
-      AlertDialog.Builder(context)
-        .setTitle(R.string.cloud_backup_found_title)
-        .setMessage(message)
-        .setPositiveButton(R.string.cloud_backup_action_restore) { _, _ ->
-          confirmAndRestoreSlot(slot)
-        }
-        .setNegativeButton(R.string.cloud_backup_action_not_now, null)
-        .show()
-    } else {
-      AlertDialog.Builder(context)
-        .setTitle(R.string.cloud_backup_found_title)
-        .setMessage(getString(R.string.cloud_backup_found_multiple_message, slots.size))
-        .setPositiveButton(R.string.cloud_backup_action_choose_backup) { _, _ ->
-          showSlotPickerDialog(slots, forDelete = false)
-        }
-        .setNegativeButton(R.string.cloud_backup_action_not_now, null)
-        .show()
-    }
-  }
-
   private fun startManualBackup() {
     val context = context ?: return
     val user = CloudBackupRepository.currentUser(context) ?: return
@@ -338,7 +147,7 @@ class CloudBackupFragment : TalkbackBaseFragment(R.xml.cloud_backup_preferences)
 
   private fun promptPassphraseForBackup(uid: String) {
     val context = context ?: return
-    val layout = dialogContainer(context)
+    val layout = CloudBackupDialogs.dialogContainer(context)
     val passphraseInput =
       EditText(context).apply {
         hint = getString(R.string.cloud_backup_passphrase_hint)
@@ -367,8 +176,7 @@ class CloudBackupFragment : TalkbackBaseFragment(R.xml.cloud_backup_preferences)
           toast(R.string.cloud_backup_passphrase_mismatch)
           return@setPositiveButton
         }
-        val chars = first.toCharArray()
-        runUpload(uid, passphrase = chars)
+        runUpload(uid, passphrase = first.toCharArray())
       }
       .setNegativeButton(android.R.string.cancel, null)
       .show()
@@ -415,7 +223,8 @@ class CloudBackupFragment : TalkbackBaseFragment(R.xml.cloud_backup_preferences)
       val slots =
         try {
           withContext(Dispatchers.IO) { CloudBackupRepository.listSlots(user.uid) }
-        } catch (_: Throwable) {
+        } catch (e: Throwable) {
+          Log.e(TAG, "Failed to list cloud backups", e)
           setBusy(false)
           toast(R.string.cloud_backup_load_list_failed)
           return@launch
@@ -425,88 +234,22 @@ class CloudBackupFragment : TalkbackBaseFragment(R.xml.cloud_backup_preferences)
       if (slots.isEmpty()) {
         toast(R.string.cloud_backup_empty)
       } else {
-        showSlotPickerDialog(slots, forDelete)
-      }
-    }
-  }
-
-  private fun showSlotPickerDialog(
-    slots: List<CloudBackupRepository.BackupSlot>,
-    forDelete: Boolean,
-  ) {
-    val context = context ?: return
-    val labels =
-      slots
-        .map { slot ->
-          val date = formatTimestamp(context, slot.updatedAtMs)
-          val size = Formatter.formatShortFileSize(context, slot.sizeBytes)
-          if (slot.hasEncryptedSecrets) {
-            getString(R.string.cloud_backup_slot_label_with_secrets, slot.deviceName, date, size)
+        CloudBackupDialogs.showSlotPickerDialog(context, slots, forDelete) { selected ->
+          if (forDelete) {
+            confirmDeleteSlot(selected)
           } else {
-            getString(R.string.cloud_backup_slot_label, slot.deviceName, date, size)
+            confirmAndRestoreSlot(selected)
           }
         }
-        .toTypedArray()
-
-    val titleRes =
-      if (forDelete) R.string.title_pref_cloud_backup_manage else R.string.title_pref_cloud_backup_restore
-    AlertDialog.Builder(context)
-      .setTitle(titleRes)
-      .setItems(labels) { _, which ->
-        val selected = slots[which]
-        if (forDelete) {
-          confirmDeleteSlot(selected)
-        } else {
-          confirmAndRestoreSlot(selected)
-        }
       }
-      .setNegativeButton(android.R.string.cancel, null)
-      .show()
+    }
   }
 
   private fun confirmAndRestoreSlot(slot: CloudBackupRepository.BackupSlot) {
     val context = context ?: return
     val user = CloudBackupRepository.currentUser(context) ?: return
-    if (slot.hasEncryptedSecrets) {
-      val layout = dialogContainer(context)
-      val passphraseInput =
-        EditText(context).apply {
-          hint = getString(R.string.cloud_backup_passphrase_optional_hint)
-          inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
-        }
-      layout.addView(passphraseInput)
-      AlertDialog.Builder(context)
-        .setTitle(R.string.cloud_backup_restore_confirm_title)
-        .setMessage(
-          getString(
-            R.string.cloud_backup_restore_confirm_secrets_message,
-            slot.deviceName,
-            formatTimestamp(context, slot.updatedAtMs),
-          )
-        )
-        .setView(layout)
-        .setPositiveButton(R.string.cloud_backup_action_restore) { _, _ ->
-          val text = passphraseInput.text?.toString().orEmpty()
-          val chars = if (text.isNotEmpty()) text.toCharArray() else null
-          runRestore(user.uid, slot.slotId, chars)
-        }
-        .setNegativeButton(android.R.string.cancel, null)
-        .show()
-    } else {
-      AlertDialog.Builder(context)
-        .setTitle(R.string.cloud_backup_restore_confirm_title)
-        .setMessage(
-          getString(
-            R.string.cloud_backup_restore_confirm_message,
-            slot.deviceName,
-            formatTimestamp(context, slot.updatedAtMs),
-          )
-        )
-        .setPositiveButton(R.string.cloud_backup_action_restore) { _, _ ->
-          runRestore(user.uid, slot.slotId, passphrase = null)
-        }
-        .setNegativeButton(android.R.string.cancel, null)
-        .show()
+    CloudBackupDialogs.showRestoreConfirmation(context, slot) { passphrase ->
+      runRestore(user.uid, slot.slotId, passphrase)
     }
   }
 
@@ -558,7 +301,8 @@ class CloudBackupFragment : TalkbackBaseFragment(R.xml.cloud_backup_preferences)
               CloudBackupPrefs.clearSyncState(context)
             }
             toast(R.string.cloud_backup_delete_done)
-          } catch (_: Throwable) {
+          } catch (e: Throwable) {
+            Log.e(TAG, "Failed to delete cloud backup slot", e)
             toast(R.string.cloud_backup_delete_failed)
           } finally {
             setBusy(false)
@@ -570,47 +314,11 @@ class CloudBackupFragment : TalkbackBaseFragment(R.xml.cloud_backup_preferences)
       .show()
   }
 
-  private fun confirmSignOut() {
-    val context = context ?: return
-    AlertDialog.Builder(context)
-      .setTitle(R.string.cloud_backup_signout_title)
-      .setMessage(R.string.cloud_backup_signout_message)
-      .setPositiveButton(R.string.cloud_backup_action_sign_out) { _, _ ->
-        CloudBackupRepository.signOut(context)
-        refreshUi()
-        toast(R.string.cloud_backup_signed_out)
-      }
-      .setNegativeButton(android.R.string.cancel, null)
-      .show()
-  }
-
-  private fun resolveWebClientId(context: Context): String? {
-    @Suppress("DiscouragedApi")
-    val id = context.resources.getIdentifier("default_web_client_id", "string", context.packageName)
-    return if (id != 0) context.getString(id) else null
-  }
-
-  private fun dialogContainer(context: Context): LinearLayout {
-    val padding = (20 * context.resources.displayMetrics.density).toInt()
-    return LinearLayout(context).apply {
-      orientation = LinearLayout.VERTICAL
-      setPadding(padding, padding / 2, padding, 0)
-    }
-  }
-
-  private fun formatTimestamp(context: Context, timeMs: Long): String {
-    if (timeMs <= 0L) return ""
-    val date = Date(timeMs)
-    return "${DateFormat.getMediumDateFormat(context).format(date)} ${DateFormat.getTimeFormat(context).format(date)}"
-  }
-
   private fun setBusy(value: Boolean) {
     busy = value
     findPref(R.string.pref_cloud_backup_now_key)?.isEnabled = !value
     findPref(R.string.pref_cloud_backup_restore_key)?.isEnabled = !value
     findPref(R.string.pref_cloud_backup_manage_key)?.isEnabled = !value
-    findPref(R.string.pref_cloud_backup_google_signin_key)?.isEnabled = !value
-    findPref(R.string.pref_cloud_backup_email_signin_key)?.isEnabled = !value
   }
 
   private fun findPref(keyResId: Int): Preference? = findPreference(getString(keyResId))
@@ -620,5 +328,9 @@ class CloudBackupFragment : TalkbackBaseFragment(R.xml.cloud_backup_preferences)
   private fun toast(messageResId: Int) {
     val appContext = context?.applicationContext ?: return
     Toast.makeText(appContext, messageResId, Toast.LENGTH_LONG).show()
+  }
+
+  companion object {
+    private const val TAG = "CloudBackupFragment"
   }
 }

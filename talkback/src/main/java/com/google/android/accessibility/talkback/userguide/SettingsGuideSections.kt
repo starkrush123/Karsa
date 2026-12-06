@@ -197,6 +197,7 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$TALKBACK.backup.SettingsProfileFragment" to "profiles-change-settings",
       "$TALKBACK.preference.base.BackupFragment" to "profiles-backup",
       "$TALKBACK.preference.base.CloudBackupFragment" to "profiles-backup",
+      "$TALKBACK.preference.base.CloudAccountFragment" to "profiles-backup",
       // Updates, Shizuku and root.
       "$TALKBACK.preference.base.UpdatesFragment" to "updates",
       "$TALKBACK.preference.base.ShizukuRootFragment" to "updates-shizuku",

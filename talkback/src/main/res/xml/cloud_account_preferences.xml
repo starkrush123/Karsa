@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:key="@string/pref_cloud_account_status_key"
+      android:selectable="false"
+      android:title="@string/title_pref_cloud_account_status" />
+
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:key="@string/pref_cloud_backup_google_signin_key"
+      android:title="@string/title_pref_cloud_backup_google_signin" />
+
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:key="@string/pref_cloud_backup_email_signin_key"
+      android:title="@string/title_pref_cloud_backup_email_signin" />
+
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:key="@string/pref_cloud_account_email_signup_key"
+      android:title="@string/title_pref_cloud_account_email_signup" />
+
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:key="@string/pref_cloud_account_reset_password_key"
+      android:summary="@string/summary_pref_cloud_account_reset_password"
+      android:title="@string/title_pref_cloud_account_reset_password" />
+
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:key="@string/pref_cloud_account_sign_out_key"
+      android:summary="@string/summary_pref_cloud_account_sign_out"
+      android:title="@string/cloud_backup_action_sign_out" />
+
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:key="@string/pref_cloud_account_delete_key"
+      android:summary="@string/summary_pref_cloud_account_delete"
+      android:title="@string/title_pref_cloud_account_delete" />
+</PreferenceScreen>

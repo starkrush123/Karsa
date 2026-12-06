@@ -54,13 +54,14 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    // Collection list queries cannot statically verify document-ID regexes; keep slotId checks on writes.
     match /users/{userId}/backups/{slotId} {
-      allow read, delete: if isOwner(userId) && isValidSlotId(slotId);
+      allow get, list, delete: if isOwner(userId);
       allow create, update: if isOwner(userId) && isValidSlotId(slotId) && isValidMetadata(request.resource.data);
     }
 
     match /users/{userId}/backupPayloads/{slotId} {
-      allow read, delete: if isOwner(userId) && isValidSlotId(slotId);
+      allow get, list, delete: if isOwner(userId);
       allow create, update: if isOwner(userId) && isValidSlotId(slotId) && isValidPayload(request.resource.data);
     }
   }
