@@ -16,8 +16,6 @@
 
 package com.google.android.accessibility.talkback.backup.cloud
 
-import android.content.Context
-import androidx.test.core.app.ApplicationProvider
 import com.google.android.accessibility.talkback.backup.SettingsBackup
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import java.security.GeneralSecurityException
@@ -32,6 +30,7 @@ import org.junit.Assert.fail
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 
 @RunWith(RobolectricTestRunner::class)
 class CloudBackupTest {
@@ -75,7 +74,7 @@ class CloudBackupTest {
 
   @Test
   fun slotId_isStableAndMatchesFirestoreRulesPattern() {
-    val context = ApplicationProvider.getApplicationContext<Context>()
+    val context = RuntimeEnvironment.getApplication()
     val first = CloudBackupPrefs.slotId(context)
     val second = CloudBackupPrefs.slotId(context)
     assertEquals(first, second)
@@ -84,7 +83,7 @@ class CloudBackupTest {
 
   @Test
   fun exportAndImportCloudArchive_preservesSettingsAndKeepsLocalStateAndSecretsSeparate() {
-    val context = ApplicationProvider.getApplicationContext<Context>()
+    val context = RuntimeEnvironment.getApplication()
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
     prefs.edit()
       .putString("pref_speech_rate_key", "1.5")
