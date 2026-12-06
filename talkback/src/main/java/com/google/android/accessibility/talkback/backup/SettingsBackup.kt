@@ -348,10 +348,16 @@ object SettingsBackup {
     val profiles =
       if (SettingsProfiles.ready(context).profiles().isEmpty()) null
       else ItemFiles.exportSettingsProfiles(context)
+    val labels =
+      try {
+        LabelBackup.export(context)
+      } catch (_: IOException) {
+        null
+      }
     val contents =
       SettingsArchive.Contents(
         settings = export(context),
-        labels = LabelBackup.export(context),
+        labels = labels,
         profiles = profiles,
         wallpaper = null,
         scripts = ScriptHostFactory.scriptFiles(context),
