@@ -35,7 +35,7 @@ HSPLcom/google/android/accessibility/utils/gestures/**->**(**)**
 Lcom/google/android/accessibility/utils/input/**;
 HSPLcom/google/android/accessibility/utils/input/**->**(**)**
 Lcom/google/android/accessibility/utils/output/LowLatencyAudio;
-HSPLcom/google/android/accessibility/utils/output/LowLatencyAudio$**;
+Lcom/google/android/accessibility/utils/output/LowLatencyAudio$**;
 HSPLcom/google/android/accessibility/utils/output/LowLatencyAudio;->**(**)**
 HSPLcom/google/android/accessibility/utils/output/LowLatencyAudio$**->**(**)**
 Lcom/google/android/accessibility/utils/output/SpeechControllerImpl;
