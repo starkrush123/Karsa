@@ -155,6 +155,65 @@ jobs:
         if: matrix.apks
         run: ccache --show-stats
 
+      - name: Verify release APK reflective constructors
+        if: matrix.apks
+        run: |
+          set -euo pipefail
+          dexdump=$(ls -d "$ANDROID_HOME"/build-tools/*/dexdump | sort -V | tail -n 1)
+          apk=$(find build/outputs/apk -path '*/release/*.apk' | head -n 1)
+          if [ -z "$apk" ]; then
+            echo "No app release APK found to inspect." >&2
+            exit 1
+          fi
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          unzip -q "$apk" 'classes*.dex' -d "$tmp"
+          "$dexdump" "$tmp"/classes*.dex > "$tmp/dex.txt"
+          python3 - "$tmp/dex.txt" "${{ matrix.name }}" <<'PY'
+          import sys
+          dex_path, variant = sys.argv[1], sys.argv[2]
+          required = [
+              "Lcom/google/android/marvin/talkback/TalkBackService;",
+              "Landroidx/work/impl/WorkDatabase_Impl;",
+              "Landroidx/work/WorkManagerInitializer;",
+              "Landroidx/work/OverwritingInputMerger;",
+              "Landroidx/profileinstaller/ProfileInstallerInitializer;",
+              "Lcom/google/mlkit/common/internal/CommonComponentRegistrar;",
+              "Lcom/google/mlkit/vision/text/internal/TextRegistrar;",
+              "Lcom/google/mlkit/nl/languageid/internal/LanguageIdRegistrar;",
+              "Landroidx/camera/camera2/Camera2Config$DefaultProvider;",
+              "Lcom/google/android/datatransport/cct/CctBackendFactory;",
+          ]
+          if variant != "wear-full":
+              required += [
+                  "Lcom/google/mlkit/vision/digitalink/recognition/internal/DigitalInkRecognitionRegistrar;",
+                  "Lcom/google/mlkit/nl/translate/NaturalLanguageTranslateRegistrar;",
+              ]
+          found = set()
+          current = None
+          pending_init = False
+          with open(dex_path, "r", encoding="utf-8", errors="ignore") as f:
+              for line in f:
+                  s = line.strip()
+                  if s.startswith("Class descriptor"):
+                      parts = s.split("'")
+                      current = parts[1] if len(parts) >= 2 else None
+                      pending_init = False
+                  elif current and s.startswith("name") and "'<init>'" in s:
+                      pending_init = True
+                  elif current and pending_init and s.startswith("type"):
+                      if "'()V'" in s:
+                          found.add(current)
+                      pending_init = False
+          missing = [c for c in required if c not in found]
+          if missing:
+              print("Missing no-arg <init>()V constructors in release DEX:", file=sys.stderr)
+              for c in missing:
+                  print("  -", c, file=sys.stderr)
+              sys.exit(1)
+          print(f"Verified {len(required)} reflective no-arg constructors in {variant}.")
+          PY
+
       - name: Check the signing key
         if: matrix.apks && github.event_name == 'push'
         run: |
