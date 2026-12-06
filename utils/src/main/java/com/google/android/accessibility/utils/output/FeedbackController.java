@@ -97,8 +97,8 @@ public class FeedbackController {
   /** The resources for this context. */
   private final Resources mResources;
 
-  /** The SoundPool instance for loading sounds and playing previously loaded sounds. */
-  private SoundPool mSoundPool;
+  /** Lazily created SoundPool used when LowLatencyAudio is unavailable or warming up. */
+  private @Nullable SoundPool mSoundPool;
 
   /** Whether sounds play through {@link LowLatencyAudio}. */
   private volatile boolean mLowLatencyAudio;
@@ -108,6 +108,9 @@ public class FeedbackController {
    * sound at 48 kHz, so that a whole sound theme stays decoded.
    */
   private static final long MAX_CLIP_SAMPLES = 4_000_000L;
+
+  /** Active sample budget for {@link #mClips}, updated from PerformanceProfile. */
+  private volatile long mMaxClipSamples = MAX_CLIP_SAMPLES;
 
   /** The most sounds remembered for {@link LowLatencyAudio}, decoded or not. */
   private static final int MAX_CLIPS = 256;
@@ -124,6 +127,9 @@ public class FeedbackController {
 
   /** Decodes sounds for {@link LowLatencyAudio}, on a thread that ends when it has nothing to do. */
   private final ThreadPoolExecutor mDecoder = createDecoder();
+
+  /** Plays SoundPool earcons off the main thread without AsyncTask per-call allocations. */
+  private final ThreadPoolExecutor mSoundPoolExecutor = createSoundPoolExecutor();
 
   /** The vibration service used to play vibration patterns. */
   private final Vibrator mVibrator;
@@ -207,14 +213,16 @@ public class FeedbackController {
   // Construction
 
   public FeedbackController(Context context) {
-    this(context, createSoundPool(), (Vibrator) context.getSystemService(Context.VIBRATOR_SERVICE));
+    this(context, /* soundPool= */ null, (Vibrator) context.getSystemService(Context.VIBRATOR_SERVICE));
   }
 
-  public FeedbackController(Context context, SoundPool soundPool, Vibrator vibrator) {
+  public FeedbackController(Context context, @Nullable SoundPool soundPool, Vibrator vibrator) {
     mContext = context;
     mResources = context.getResources();
     mSoundPool = soundPool;
-    listenForLoads(soundPool);
+    if (soundPool != null) {
+      listenForLoads(soundPool);
+    }
     mVibrator = vibrator;
     parser = new HapticPatternParser(mVibrator);
   }
@@ -537,20 +545,21 @@ public class FeedbackController {
         && playLowLatency(resId, path, rate, leftVolume, rightVolume)) {
       return;
     }
+    SoundPool soundPool = ensureSoundPool();
     int soundId = mSoundIds.get(resId);
     if (soundId != 0 && !TextUtils.equals(path, mLoadedPaths.get(resId))) {
       // The user chose another sound since this one was loaded.
-      mSoundPool.unload(soundId);
+      soundPool.unload(soundId);
       mSoundIds.delete(resId);
       soundId = 0;
     }
 
     if (soundId != 0) {
-      new EarconsPlayTask(mSoundPool, soundId, leftVolume, rightVolume, rate).execute();
+      playSoundAsync(soundPool, soundId, leftVolume, rightVolume, rate);
     } else {
       // The sound could not be played from the cache. Start loading the sound into the
       // SoundPool for future use, and play it as soon as it has loaded.
-      soundId = path != null ? mSoundPool.load(path, 1) : mSoundPool.load(mContext, resId, 1);
+      soundId = path != null ? soundPool.load(path, 1) : soundPool.load(mContext, resId, 1);
       mSoundIds.put(resId, soundId);
       mLoadedPaths.put(resId, path);
       if (soundId != 0) {
@@ -573,9 +582,33 @@ public class FeedbackController {
               && mAuditoryEnabled
               && !OutputMute.areSoundsMuted()
               && status == 0) {
-            new EarconsPlayTask(pool, sampleId, play[0], play[1], play[2]).execute();
+            playSoundAsync(pool, sampleId, play[0], play[1], play[2]);
           }
         });
+  }
+
+  private SoundPool ensureSoundPool() {
+    if (mSoundPool == null) {
+      mSoundPool = createSoundPool();
+      listenForLoads(mSoundPool);
+    }
+    return mSoundPool;
+  }
+
+  private void playSoundAsync(
+      SoundPool soundPool, int soundId, float leftVolume, float rightVolume, float rate) {
+    float left = Math.min(1.0f, leftVolume);
+    float right = Math.min(1.0f, rightVolume);
+    try {
+      mSoundPoolExecutor.execute(
+          () -> {
+            if (soundPool == mSoundPool) {
+              soundPool.play(soundId, left, right, 0, 0, rate);
+            }
+          });
+    } catch (RejectedExecutionException e) {
+      // Shut down.
+    }
   }
 
   /**
@@ -726,9 +759,10 @@ public class FeedbackController {
     mHapticFeedbackListeners.clear();
     mLowLatencyAudio = false;
     mDecoder.shutdownNow();
+    mSoundPoolExecutor.shutdownNow();
     clearClips();
     LowLatencyAudio.shutdownAll();
-    mSoundPool.release();
+    releaseSoundPool();
     if (mSpatialSoundPlayer != null) {
       mSpatialSoundPlayer.shutdown();
       mSpatialSoundPlayer = null;
@@ -930,14 +964,44 @@ public class FeedbackController {
       return;
     }
     sFeedbackAttributes = attributes;
-    mSoundPool.release();
-    mSoundPool = createSoundPool();
-    listenForLoads(mSoundPool);
+    releaseSoundPool();
+    // Whether sounds reach headphones is asked again, for the new kind of audio.
+    mHeadphonesCheckedAt = 0;
+  }
+
+  /** Updates the decoded PCM sample cap and trims cached clips above the new budget. */
+  public void setMaxClipSamples(long maxSamples) {
+    long clamped = Math.max(256_000L, Math.min(MAX_CLIP_SAMPLES, maxSamples));
+    mMaxClipSamples = clamped;
+    synchronized (mClips) {
+      trimClips(/* keep= */ null, clamped);
+    }
+  }
+
+  /** Releases cached audio buffers under system memory pressure. */
+  public void trimMemory(boolean aggressive) {
+    synchronized (mClips) {
+      if (aggressive) {
+        mClips.clear();
+        mClipSamples = 0;
+      } else {
+        trimClips(/* keep= */ null, mMaxClipSamples / 4);
+      }
+    }
+    if (mPendingPlays.size() == 0) {
+      releaseSoundPool();
+    }
+  }
+
+  private void releaseSoundPool() {
+    SoundPool pool = mSoundPool;
+    mSoundPool = null;
+    if (pool != null) {
+      pool.release();
+    }
     mPendingPlays.clear();
     mSoundIds.clear();
     mLoadedPaths.clear();
-    // Whether sounds reach headphones is asked again, for the new kind of audio.
-    mHeadphonesCheckedAt = 0;
   }
 
   /**
@@ -1022,12 +1086,16 @@ public class FeedbackController {
    * Forgets the least recently played sounds beyond the limits, but never {@code keep}. Called with
    * {@link #mClips} held.
    */
-  private void trimClips(String keep) {
+  private void trimClips(@Nullable String keep) {
+    trimClips(keep, mMaxClipSamples);
+  }
+
+  private void trimClips(@Nullable String keep, long sampleLimit) {
     Iterator<Map.Entry<String, LowLatencyAudio.@Nullable Clip>> oldest =
         mClips.entrySet().iterator();
-    while ((mClipSamples > MAX_CLIP_SAMPLES || mClips.size() > MAX_CLIPS) && oldest.hasNext()) {
+    while ((mClipSamples > sampleLimit || mClips.size() > MAX_CLIPS) && oldest.hasNext()) {
       Map.Entry<String, LowLatencyAudio.@Nullable Clip> entry = oldest.next();
-      if (entry.getKey().equals(keep)) {
+      if (keep != null && entry.getKey().equals(keep)) {
         continue;
       }
       LowLatencyAudio.@Nullable Clip clip = entry.getValue();
@@ -1057,6 +1125,19 @@ public class FeedbackController {
             runnable -> new Thread(runnable, "BacktalkSoundDecoder"));
     decoder.allowCoreThreadTimeOut(true);
     return decoder;
+  }
+
+  private static ThreadPoolExecutor createSoundPoolExecutor() {
+    ThreadPoolExecutor executor =
+        new ThreadPoolExecutor(
+            1,
+            1,
+            5,
+            TimeUnit.SECONDS,
+            new LinkedBlockingQueue<>(),
+            runnable -> new Thread(runnable, "KarsaSoundPool"));
+    executor.allowCoreThreadTimeOut(true);
+    return executor;
   }
 
   /**

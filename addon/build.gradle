@@ -29,9 +29,15 @@ android {
         targetSdk = 36
     }
     buildTypes {
-        // Published as a debug build, as Karsa is.
         debug {
             debuggable = false
+            if (rootProject.signWithKarsaKey) {
+                signingConfig = signingConfigs.karsa
+            }
+        }
+        release {
+            minifyEnabled = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             if (rootProject.signWithKarsaKey) {
                 signingConfig = signingConfigs.karsa
             }

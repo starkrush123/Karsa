@@ -63,6 +63,7 @@ import com.google.android.accessibility.talkback.preference.base.TalkBackPrefere
 import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
 import com.google.android.accessibility.talkback.recognition.LiveRecognition
 import com.google.android.accessibility.talkback.selector.AiActions
+import com.google.android.accessibility.talkback.shizuku.ArtProfileOptimizer
 import com.google.android.accessibility.talkback.shizuku.ShizukuShell
 import com.google.android.accessibility.talkback.translation.TranslationFragment
 import com.google.android.accessibility.talkback.translation.TranslationSettings
@@ -521,6 +522,7 @@ object SettingsIndex {
       !(FeatureSupport.supportMultipleGestureSet() && FeatureFlagReader.useMultipleGestureSet(context)),
       R.string.pref_multiple_gesture_set_key,
     )
+    hideIf(!ArtProfileOptimizer.isSupported(context), R.string.pref_optimize_art_profile_key)
 
     // TalkBackGestureShortcutPreferenceFragment.
     hideIf(

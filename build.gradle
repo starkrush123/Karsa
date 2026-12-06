@@ -12,6 +12,7 @@ apply from: 'version.gradle'
 
 dependencies {
     implementation project(':talkback')
+    implementation libs.androidx.profileinstaller
 }
 
 // Karsa's signing key: KARSA_KEYSTORE, or ~/.android/karsa-release.jks, with its password in
@@ -49,10 +50,17 @@ android {
         multiDexEnabled = true
     }
     buildTypes {
-        // Published builds are non-debuggable debug builds signed with Karsa's key so runtime
-        // performance matches release builds while library debug logging stays available.
         debug {
             debuggable = false
+            if (signWithKarsaKey) {
+                signingConfig = signingConfigs.karsa
+            }
+        }
+        // Published builds use R8 shrinking and optimization without obfuscation so crash reports stay readable.
+        release {
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             if (signWithKarsaKey) {
                 signingConfig = signingConfigs.karsa
             }

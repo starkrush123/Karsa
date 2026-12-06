@@ -40,6 +40,7 @@ import com.google.android.accessibility.talkback.gesture.GestureLayout;
 import com.google.android.accessibility.talkback.TalkBackService;
 import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
 import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils;
+import com.google.android.accessibility.talkback.shizuku.ArtProfileOptimizer;
 import com.google.android.accessibility.utils.AccessibilityEventUtils;
 import com.google.android.accessibility.utils.AccessibilityMessageFormat;
 import com.google.android.accessibility.utils.FeatureSupport;
@@ -107,6 +108,7 @@ public class DeveloperPrefFragment extends TalkbackBaseFragment {
     // Remove preferences for features that are not supported by device.
     checkTelevision();
     initTouchExplorationPreference();
+    initArtProfilePreference();
 
     final @Nullable Preference prefVersion =
         findPreference(getString(R.string.pref_developer_version_code_key));
@@ -274,6 +276,42 @@ public class DeveloperPrefFragment extends TalkbackBaseFragment {
     }
 
     updateDisplayForDiagnosisMode();
+  }
+
+  private void initArtProfilePreference() {
+    final @Nullable Preference prefArtProfile =
+        findPreference(getString(R.string.pref_optimize_art_profile_key));
+    if (prefArtProfile == null) {
+      return;
+    }
+    if (!ArtProfileOptimizer.isSupported(context)) {
+      getPreferenceScreen().removePreference(prefArtProfile);
+      return;
+    }
+    if (ArtProfileOptimizer.isCompiledForCurrentBuild(context)) {
+      prefArtProfile.setSummary(R.string.summary_pref_optimize_art_profile_done);
+    }
+    prefArtProfile.setOnPreferenceClickListener(
+        preference -> {
+          preference.setEnabled(false);
+          preference.setSummary(R.string.summary_pref_optimize_art_profile_running);
+          ArtProfileOptimizer.compileNow(
+              context,
+              success -> {
+                if (!isAdded()) {
+                  return kotlin.Unit.INSTANCE;
+                }
+                preference.setEnabled(true);
+                int messageId =
+                    success
+                        ? R.string.summary_pref_optimize_art_profile_done
+                        : R.string.summary_pref_optimize_art_profile_failed;
+                preference.setSummary(messageId);
+                Toast.makeText(context, messageId, Toast.LENGTH_SHORT).show();
+                return kotlin.Unit.INSTANCE;
+              });
+          return true;
+        });
   }
 
   private static boolean shouldShowVersionInSubtitle() {

@@ -6797,4 +6797,14 @@
   <string name="karsa_quick_settings_reset_confirm_button" tools:ignore="MissingTranslation">Reset</string>
   <!-- Check box on the Live recognition screen, enabled while the camera runs: turns the torch (flashlight) of the rear camera on or off. Also spoken with its state, as "Torch, on". [CHAR LIMIT=NONE] -->
   <string name="live_recognition_torch" tools:ignore="MissingTranslation">Torch</string>
+  <!-- Title for a Developer Settings action that compiles Karsa's ART profile through Shizuku. [CHAR LIMIT=NONE] -->
+  <string name="title_pref_optimize_art_profile" tools:ignore="MissingTranslation">Optimize runtime profile</string>
+  <!-- Summary for the Developer Settings action that compiles Karsa's ART profile through Shizuku. [CHAR LIMIT=NONE] -->
+  <string name="summary_pref_optimize_art_profile" tools:ignore="MissingTranslation">Compile Karsa with Android Runtime through Shizuku.</string>
+  <!-- Status shown while Karsa compiles its ART profile through Shizuku. [CHAR LIMIT=NONE] -->
+  <string name="summary_pref_optimize_art_profile_running" tools:ignore="MissingTranslation">Compiling runtime profile...</string>
+  <!-- Status shown after Karsa compiles its ART profile for the installed build. [CHAR LIMIT=NONE] -->
+  <string name="summary_pref_optimize_art_profile_done" tools:ignore="MissingTranslation">Runtime profile compiled for this build.</string>
+  <!-- Status shown when Karsa cannot compile its ART profile through Shizuku. [CHAR LIMIT=NONE] -->
+  <string name="summary_pref_optimize_art_profile_failed" tools:ignore="MissingTranslation">Could not compile runtime profile. Check that Shizuku is running.</string>
 </resources>

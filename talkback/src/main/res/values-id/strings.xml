@@ -2935,4 +2935,9 @@
     <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
     <string name="ai_use_settings_model">Model di setelan <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
     <string name="live_recognition_torch">Senter</string>
+    <string name="title_pref_optimize_art_profile">Optimalkan profil runtime</string>
+    <string name="summary_pref_optimize_art_profile">Kompilasi Karsa di Android Runtime lewat Shizuku.</string>
+    <string name="summary_pref_optimize_art_profile_running">Mengompilasi profil runtime...</string>
+    <string name="summary_pref_optimize_art_profile_done">Profil runtime sudah dikompilasi untuk versi ini.</string>
+    <string name="summary_pref_optimize_art_profile_failed">Gagal mengompilasi profil runtime. Pastikan Shizuku sedang berjalan.</string>
 </resources>

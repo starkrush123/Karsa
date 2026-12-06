@@ -1,0 +1,17 @@
+[package]
+name = "karsa_audio_dsp"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "karsa_audio_dsp"
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+# Keep unwinding enabled so JNI entrypoints catch panics and fall back to Kotlin.
+panic = "unwind"
+strip = "symbols"

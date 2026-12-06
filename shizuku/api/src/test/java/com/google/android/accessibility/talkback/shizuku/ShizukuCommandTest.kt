@@ -105,6 +105,18 @@ class ShizukuCommandTest {
     assertNull(ShizukuCommand.DISPLAY_DENSITY.shellCommand(""))
   }
 
+  @Test
+  fun compileSpeedProfileTakesPackageName() {
+    assertEquals(
+      listOf("cmd", "package", "compile", "-m", "speed-profile", "io.github.starkrush123.karsa"),
+      ShizukuCommand.COMPILE_SPEED_PROFILE.shellCommand("io.github.starkrush123.karsa"),
+    )
+    assertNull(ShizukuCommand.COMPILE_SPEED_PROFILE.shellCommand(""))
+    assertNull(ShizukuCommand.COMPILE_SPEED_PROFILE.shellCommand("karsa"))
+    assertNull(ShizukuCommand.COMPILE_SPEED_PROFILE.shellCommand("io.github.starkrush123.karsa; reboot"))
+    assertNull(ShizukuCommand.COMPILE_SPEED_PROFILE.shellCommand("io.github.starkrush123.karsa -f"))
+  }
+
   /**
    * The service gets commands and grants by ordinal, and the Karsa add-on's service can be older
    * or newer than Karsa, so the order must not change. Add new ones at the end of this list.
@@ -135,6 +147,7 @@ class ShizukuCommandTest {
         "DISPLAY_DENSITY",
         "REBOOT",
         "POWER_OFF",
+        "COMPILE_SPEED_PROFILE",
       ),
       ShizukuCommand.entries.map { it.name },
     )

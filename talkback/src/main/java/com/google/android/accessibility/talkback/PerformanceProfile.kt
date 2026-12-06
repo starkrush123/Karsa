@@ -196,6 +196,9 @@ object PerformanceProfile {
       else -> 110L
     }
 
+  @JvmStatic
+  fun maxAudioClipSamples(): Long = if (isConstrained()) 1_000_000L else 4_000_000L
+
   @VisibleForTesting
   @JvmStatic
   fun setLowEndDeviceForTesting(lowEnd: Boolean, cores: Int = 4) {

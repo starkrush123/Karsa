@@ -49,6 +49,7 @@ dependencies {
     implementation libs.camera.camera2
     implementation libs.camera.lifecycle
     implementation libs.camera.view
+    implementation libs.androidx.profileinstaller
     // Dictation with Whisper on the phone.
     phoneImplementation project(':whisper')
     // Whisper on Adreno GPUs, loaded only when used there.

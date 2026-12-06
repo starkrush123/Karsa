@@ -25,14 +25,14 @@ jobs:
       matrix:
         include:
           - name: phone-full
-            tasks: ":assemblePhoneFullDebug"
+            tasks: ":assemblePhoneFullRelease"
             apks: true
           # The Google Play build uses the Karsa add-on.
           - name: phone-play
-            tasks: ":assemblePhonePlayDebug :addon:assembleDebug"
+            tasks: ":assemblePhonePlayRelease :addon:assembleRelease"
             apks: true
           - name: wear-full
-            tasks: ":assembleWearFullDebug"
+            tasks: ":assembleWearFullRelease"
             apks: true
           # Only the phone build, and in the app and :talkback only the full one: the watch's
           # braille keyboard is a stub, so the braille keyboard's tests don't compile for it, and
@@ -40,6 +40,7 @@ jobs:
           # with the full/play flavors, and testPhoneDebugUnitTest runs utils and braille.
           - name: unit-tests
             tasks: "testPhoneFullDebugUnitTest testPhoneDebugUnitTest :shizukuapi:testDebugUnitTest :addon:testDebugUnitTest"
+            rust_tests: true
           # The app's lint also checks the library modules. Issues already in lint-baseline.xml
           # are allowed, so this fails only on new errors, such as a call that needs a newer
           # Android than minSdk without a version check.
@@ -74,6 +75,46 @@ jobs:
           path: /home/runner/.cache/ccache
           key: ccache-${{ matrix.name }}-${{ hashFiles('**/*.c', '**/*.cc', '**/*.cpp', '**/*.h', '**/*.hpp', '**/CMakeLists.txt', '**/*.cmake', '**/*.mk', 'shared.gradle') }}
           restore-keys: ccache-${{ matrix.name }}-
+
+      - name: Run Rust audio DSP unit tests
+        if: matrix.rust_tests
+        working-directory: audiodsp
+        run: cargo test --release
+
+      - name: Cache Rust audio DSP build
+        if: matrix.apks
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/bin/cargo-ndk
+            audiodsp/target
+          key: rust-audiodsp-${{ hashFiles('audiodsp/Cargo.toml', 'audiodsp/.cargo/config.toml', 'audiodsp/src/**') }}
+          restore-keys: rust-audiodsp-
+
+      - name: Build Rust audio DSP library
+        if: matrix.apks
+        working-directory: audiodsp
+        run: |
+          set -euo pipefail
+          NDK_VERSION="27.3.13750724"
+          NDK_DIR="$ANDROID_HOME/ndk/$NDK_VERSION"
+          if [ ! -d "$NDK_DIR" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_VERSION" > /dev/null
+          fi
+          rustup target add aarch64-linux-android armv7-linux-androideabi
+          if ! command -v cargo-ndk > /dev/null 2>&1; then
+            cargo install cargo-ndk
+          fi
+          ANDROID_NDK_HOME="$NDK_DIR" cargo ndk \
+            -t armeabi-v7a -t arm64-v8a \
+            -o jniLibs \
+            build --release
+          READELF="$NDK_DIR/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf"
+          "$READELF" -lW jniLibs/arm64-v8a/libkarsa_audio_dsp.so | grep LOAD
+          if "$READELF" -lW jniLibs/arm64-v8a/libkarsa_audio_dsp.so | grep LOAD | grep -vq "0x4000"; then
+            echo "libkarsa_audio_dsp.so is not 16 KB page-aligned." >&2
+            exit 1
+          fi
 
       # Signs builds with Karsa's key, so that installed builds update in place. Pull requests
       # from forks do not get the secrets, so they are signed with a new debug key.
@@ -118,7 +159,7 @@ jobs:
         if: matrix.apks && github.event_name == 'push'
         run: |
           shopt -s nullglob
-          apks=(build/outputs/apk/*/debug/*.apk addon/build/outputs/apk/debug/*.apk)
+          apks=(build/outputs/apk/*/release/*.apk addon/build/outputs/apk/release/*.apk)
           if [ ${#apks[@]} -eq 0 ]; then
             echo "No APKs were built." >&2
             exit 1
@@ -189,8 +230,8 @@ jobs:
           # The full phone build is karsa.apk, which the updater on phones looks for, and the
           # watch build is karsa-wear.apk, which the updater on watches looks for. The Google
           # Play build and the Karsa add-on are published beside them.
-          for build in karsa-phone-full-debug:karsa.apk karsa-wear-full-debug:karsa-wear.apk \
-              karsa-phone-play-debug:karsa-play.apk addon-debug:karsa-addon.apk; do
+          for build in karsa-phone-full-release:karsa.apk karsa-wear-full-release:karsa-wear.apk \
+              karsa-phone-play-release:karsa-play.apk addon-release:karsa-addon.apk; do
             apk=$(find apks -name "${build%%:*}.apk" | head -n 1)
             if [ -z "$apk" ]; then
               echo "${build%%:*}.apk was not found." >&2

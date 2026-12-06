@@ -23,4 +23,5 @@ android {
     }
     // Robolectric tests read the module's assets, such as the emoji names.
     testOptions.unitTests.includeAndroidResources = true
+    sourceSets.main.jniLibs.srcDirs += "$rootDir/audiodsp/jniLibs"
 }

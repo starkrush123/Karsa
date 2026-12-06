@@ -333,6 +333,11 @@ public class SpeechCacheController
     }
   }
 
+  /** Releases cached speech entries when the system requests memory trimming. */
+  public void trimMemory() {
+    reset();
+  }
+
   private void reset() {
     speechController.cleanCache();
     workerHandler.removeCallbacksAndMessages(/* token= */ null);

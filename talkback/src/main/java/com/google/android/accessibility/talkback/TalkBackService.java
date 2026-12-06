@@ -344,7 +344,10 @@ import com.google.android.accessibility.talkback.utils.VerbosityPreferences;
 import com.google.android.accessibility.utils.AccessibilityEventListener;
 import com.google.android.accessibility.utils.monitor.RecentUserInput;
 import com.google.android.accessibility.utils.ocr.LanguageTextRecognizer;
+import android.content.ComponentCallbacks2;
+import com.google.android.accessibility.talkback.dictation.WhisperEngines;
 import com.google.android.accessibility.utils.output.OutputMute;
+import com.google.android.accessibility.utils.output.SincResampler;
 import com.google.android.accessibility.utils.AccessibilityEventUtils;
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
 import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils;
@@ -944,6 +947,8 @@ public class TalkBackService extends AccessibilityServiceCompat
   private @Nullable Boolean lastServiceCacheEnabled;
   private boolean pendingPowerSubscriptionUpdate = false;
   private boolean diagnosisModeOn = false;
+  private final Handler deferredStartupHandler = new Handler(Looper.getMainLooper());
+  private @Nullable Runnable deferredStartupRunnable;
   private final DisplayMonitor.DisplayStateChangedListener powerDisplayListener =
       displayOn -> updatePowerState();
   // In general, volume key should work as pass through mode, unless the touch interaction is
@@ -1243,6 +1248,10 @@ public class TalkBackService extends AccessibilityServiceCompat
 
     if (speechCacheController != null) {
       speechCacheController.destroy();
+    }
+    if (deferredStartupRunnable != null) {
+      deferredStartupHandler.removeCallbacks(deferredStartupRunnable);
+      deferredStartupRunnable = null;
     }
     if (mainThreadPerformance != null) {
       mainThreadPerformance.close();
@@ -3062,13 +3071,25 @@ public class TalkBackService extends AccessibilityServiceCompat
 
     // Handle any update actions.
     new TalkBackUpdateHelper(this).checkUpdate();
-    Distribution.onServiceConnected(this);
-    ReportInbox.startFollowing(this);
-    ShizukuGrants.onServiceConnected(this);
     ScreenElements.attach(this, () -> pipeline == null ? null : pipeline.getFeedbackReturner());
     SpeechHistory.start();
     // Turns Backtalk under its old app ID off, before this one says it is on.
     AppIdHandOver.onServiceConnected(this, this::refreshGestureDetection);
+    // Defer non-critical background monitors until after the first service-connected frame.
+    if (deferredStartupRunnable != null) {
+      deferredStartupHandler.removeCallbacks(deferredStartupRunnable);
+    }
+    deferredStartupRunnable =
+        () -> {
+          deferredStartupRunnable = null;
+          if (!isServiceActive()) {
+            return;
+          }
+          Distribution.onServiceConnected(this);
+          ReportInbox.startFollowing(this);
+          ShizukuGrants.onServiceConnected(this);
+        };
+    deferredStartupHandler.post(deferredStartupRunnable);
 
     if (deferStartup) {
       // Wait silently until the other screen reader releases touch exploration.
@@ -3288,6 +3309,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     displayMonitor = new DisplayMonitor(this);
     accessibilityEventProcessor = new AccessibilityEventProcessor(this, displayMonitor);
     feedbackController = new FeedbackController(this);
+    feedbackController.setMaxClipSamples(PerformanceProfile.maxAudioClipSamples());
     feedbackController.setSoundHaptics(SoundVibrations.patternIds(this));
     audioDeviceRouter = new AudioDeviceRouter(this);
     audioDeviceRouter.startMonitoring();
@@ -5300,6 +5322,9 @@ public class TalkBackService extends AccessibilityServiceCompat
             R.bool.pref_speak_items_before_scroll_default));
     PerformanceProfile.setUserLightweightMode(
         getBooleanPref(R.string.pref_lightweight_mode_key, R.bool.pref_lightweight_mode_default));
+    if (feedbackController != null) {
+      feedbackController.setMaxClipSamples(PerformanceProfile.maxAudioClipSamples());
+    }
     ScrollAhead.setEnabled(
         getBooleanPref(R.string.pref_scroll_ahead_key, R.bool.pref_scroll_ahead_default));
     FocusProcessorForLogicalNavigation.setSpeakWhileScrolling(
@@ -6020,6 +6045,32 @@ public class TalkBackService extends AccessibilityServiceCompat
     return batteryMonitor != null && batteryMonitor.isPowerSaveMode();
   }
 
+  @Override
+  public void onTrimMemory(int level) {
+    super.onTrimMemory(level);
+    trimTransientCaches(level >= ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW);
+  }
+
+  @Override
+  public void onLowMemory() {
+    super.onLowMemory();
+    trimTransientCaches(/* aggressive= */ true);
+  }
+
+  private void trimTransientCaches(boolean aggressive) {
+    TraversalTreeCache.clear(aggressive ? "low_memory" : "trim_memory");
+    if (feedbackController != null) {
+      feedbackController.trimMemory(aggressive);
+    }
+    WhisperEngines.INSTANCE.releaseKept();
+    if (aggressive) {
+      SincResampler.clearKernelCache();
+      if (speechCacheController != null) {
+        speechCacheController.trimMemory();
+      }
+    }
+  }
+
   private void updatePowerState() {
     if (!isServiceActive()) {
       return;
@@ -6032,6 +6083,9 @@ public class TalkBackService extends AccessibilityServiceCompat
         accessibilityEventProcessor != null && accessibilityEventProcessor.getSpeakWhenScreenOff();
 
     WindowNodePrefetcher.setPowerSaveMode(powerSave);
+    if (feedbackController != null) {
+      feedbackController.setMaxClipSamples(PerformanceProfile.maxAudioClipSamples());
+    }
     if (mainThreadPerformance != null) {
       mainThreadPerformance.updateMode(interactive, paused, powerSave);
     }

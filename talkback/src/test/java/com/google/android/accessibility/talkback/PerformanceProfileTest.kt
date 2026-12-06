@@ -73,6 +73,7 @@ class PerformanceProfileTest {
     assertEquals(60L, PerformanceProfile.scrollPositionDelayMs(isPager = true))
     assertEquals(50L, PerformanceProfile.manualScrollSettleMs())
     assertEquals(40L, PerformanceProfile.autoScrollSettleMs())
+    assertEquals(1_000_000L, PerformanceProfile.maxAudioClipSamples())
   }
 
   @Test

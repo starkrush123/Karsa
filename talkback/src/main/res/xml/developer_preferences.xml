@@ -58,4 +58,8 @@
       android:key="@string/pref_dump_a11y_event_key"
       android:title="@string/title_pref_dump_a11y_event"
       android:fragment="com.google.android.accessibility.talkback.preference.base.TalkBackDumpAccessibilityEventFragment" />
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:key="@string/pref_optimize_art_profile_key"
+      android:title="@string/title_pref_optimize_art_profile"
+      android:summary="@string/summary_pref_optimize_art_profile" />
 </PreferenceScreen>

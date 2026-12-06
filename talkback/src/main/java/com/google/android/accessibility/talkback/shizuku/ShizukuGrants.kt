@@ -212,6 +212,7 @@ object ShizukuGrants {
           if (granted.any { it in SystemTiles.GRANTS }) SystemTiles.refresh(context)
         }
         Distribution.onShizukuAllowed(context)
+        ArtProfileOptimizer.maybeCompileForCurrentBuild(context)
       }
     }
   }

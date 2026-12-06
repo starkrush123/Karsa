@@ -538,27 +538,36 @@ object SpeechEqualizer {
     private val channels: Int,
     effects: IntArray = IntArray(EFFECTS),
   ) {
-    private val bands: Array<Biquad>
+    private val numBands: Int
+    private val bandCoeffs: FloatArray
+    private val bandState: FloatArray
     private val limit = gains.any { it > 0 } || effects.any { it > 0 }
     private val release = exp(-1.0 / (LIMITER_RELEASE_S * rate)).toFloat()
-    private var limiterGain = 1f
-    private val compressors =
-      Array(EFFECTS) { Compressor(effects.getOrElse(it) { 0 }.coerceIn(0, MAX_EFFECT_LEVEL), rate) }
-    private val compress = compressors.any { it.on }
-    // Linkwitz-Riley crossovers, each two Butterworth filters, between the three ranges. The
-    // all-pass filter keeps the bass range in phase with the others, so that they add up to the
-    // same level.
-    private val trebleHz = minOf(TREBLE_CROSSOVER_HZ, rate * CROSSOVER_MAX_OF_RATE)
-    private val bassLow = crossover(::lowPass, BASS_CROSSOVER_HZ, rate)
-    private val bassHigh = crossover(::highPass, BASS_CROSSOVER_HZ, rate)
-    private val voiceLow = crossover(::lowPass, trebleHz, rate)
-    private val voiceHigh = crossover(::highPass, trebleHz, rate)
-    private val bassAllPass = Biquad(allPass(trebleHz, BUTTERWORTH_Q, rate.toDouble()), channels)
-    private val crossovers = arrayOf(*bassLow, *bassHigh, *voiceLow, *voiceHigh, bassAllPass)
-    // Each range's samples of the frame being compressed, per channel.
+    private val limiterState = floatArrayOf(1f)
+    private val compParams = FloatArray(EFFECTS * 6)
+    private val compState = floatArrayOf(0f, 1f, 0f, 1f, 0f, 1f)
+    private val compress: Boolean
+    private val crossoverCoeffs: FloatArray
+    private val crossoverState: FloatArray
     private val ranges = FloatArray(EFFECTS * channels)
 
     init {
+      var anyCompress = false
+      for (i in 0 until EFFECTS) {
+        val level = effects.getOrElse(i) { 0 }.coerceIn(0, MAX_EFFECT_LEVEL)
+        val base = i * 6
+        if (level > 0) {
+          anyCompress = true
+          compParams[base] = 1f
+          compParams[base + 1] = 10.0.pow(compressionThresholdDb(level) / 20.0).toFloat()
+          compParams[base + 2] = 1f - 1f / compressionRatio(level)
+          compParams[base + 3] = 10.0.pow(compressionGainDb(level) / 20.0).toFloat()
+          compParams[base + 4] = exp(-1000.0 / (COMPRESSION_ATTACK_MS * rate)).toFloat()
+          compParams[base + 5] = exp(-1000.0 / (COMPRESSION_RELEASE_MS * rate)).toFloat()
+        }
+      }
+      compress = anyCompress
+
       val coefficients = ArrayList<DoubleArray>()
       for (i in 0 until BANDS) {
         val gain = gains.getOrElse(i) { 0 }
@@ -567,40 +576,92 @@ object SpeechEqualizer {
         if (gain == 0 || frequency >= rate * MAX_FREQUENCY_OF_RATE) continue
         coefficients += peaking(frequency, gain.toDouble(), q(i), rate.toDouble())
       }
-      bands = Array(coefficients.size) { Biquad(coefficients[it], channels) }
-    }
+      numBands = coefficients.size
+      bandCoeffs = FloatArray(numBands * 5)
+      for (b in 0 until numBands) {
+        val c = coefficients[b]
+        for (j in 0 until 5) bandCoeffs[b * 5 + j] = c[j].toFloat()
+      }
+      bandState = FloatArray(numBands * channels * 4)
 
-    private fun crossover(
-      design: (Double, Double, Double) -> DoubleArray,
-      frequency: Double,
-      rate: Int,
-    ): Array<Biquad> =
-      Array(2) { Biquad(design(frequency, BUTTERWORTH_Q, rate.toDouble()), channels) }
+      if (compress) {
+        val trebleHz = minOf(TREBLE_CROSSOVER_HZ, rate * CROSSOVER_MAX_OF_RATE)
+        val bassLowC = lowPass(BASS_CROSSOVER_HZ, BUTTERWORTH_Q, rate.toDouble())
+        val bassHighC = highPass(BASS_CROSSOVER_HZ, BUTTERWORTH_Q, rate.toDouble())
+        val voiceLowC = lowPass(trebleHz, BUTTERWORTH_Q, rate.toDouble())
+        val voiceHighC = highPass(trebleHz, BUTTERWORTH_Q, rate.toDouble())
+        val bassAllPassC = allPass(trebleHz, BUTTERWORTH_Q, rate.toDouble())
+        val allCrossovers =
+          arrayOf(
+            bassLowC,
+            bassLowC,
+            bassHighC,
+            bassHighC,
+            voiceLowC,
+            voiceLowC,
+            voiceHighC,
+            voiceHighC,
+            bassAllPassC,
+          )
+        crossoverCoeffs = FloatArray(allCrossovers.size * 5)
+        for (idx in allCrossovers.indices) {
+          val c = allCrossovers[idx]
+          for (j in 0 until 5) crossoverCoeffs[idx * 5 + j] = c[j].toFloat()
+        }
+        crossoverState = FloatArray(allCrossovers.size * channels * 4)
+      } else {
+        crossoverCoeffs = FloatArray(0)
+        crossoverState = FloatArray(0)
+      }
+    }
 
     /** Filters [samples] in place, and returns them. */
     fun process(samples: FloatArray): FloatArray {
-      if (bands.isEmpty() && !compress) return samples
+      if (numBands == 0 && !compress) return samples
+      if (
+        NativeAudioDsp.tryProcessEqualizer(
+          samples,
+          channels,
+          bandCoeffs,
+          bandState,
+          compress,
+          crossoverCoeffs,
+          crossoverState,
+          compParams,
+          compState,
+          limit,
+          release,
+          LIMITER_CEILING,
+          limiterState,
+        )
+      ) {
+        return samples
+      }
       val frames = samples.size / channels
+      var limiterGain = limiterState[0]
       for (frame in 0 until frames) {
         val start = frame * channels
-        for (channel in 0 until channels) {
-          var sample = samples[start + channel]
-          for (band in bands) sample = band.process(sample, channel)
-          samples[start + channel] = sample
+        if (numBands > 0) {
+          for (channel in 0 until channels) {
+            var sample = samples[start + channel]
+            for (b in 0 until numBands) {
+              sample = biquadStep(sample, bandCoeffs, b * 5, bandState, (b * channels + channel) * 4)
+            }
+            samples[start + channel] = sample
+          }
         }
         if (compress) compressFrame(samples, start)
         if (limit) {
           var peak = 0f
           for (channel in 0 until channels) peak = maxOf(peak, abs(samples[start + channel]))
-          // Instant attack, smooth release.
           limiterGain = 1f - (1f - limiterGain) * release
           if (peak * limiterGain > LIMITER_CEILING) limiterGain = LIMITER_CEILING / peak
           for (channel in 0 until channels) samples[start + channel] *= limiterGain
         }
       }
-      // Very small numbers left in the state after speech ends are slow on some processors.
-      for (band in bands) band.flush()
-      if (compress) for (filter in crossovers) filter.flush()
+      limiterState[0] = limiterGain
+      flushStates(bandState)
+      if (compress) flushStates(crossoverState)
       return samples
     }
 
@@ -611,14 +672,15 @@ object SpeechEqualizer {
       var treblePeak = 0f
       for (channel in 0 until channels) {
         val sample = samples[start + channel]
-        val bass =
-          bassAllPass.process(
-            bassLow[1].process(bassLow[0].process(sample, channel), channel),
-            channel,
-          )
-        val rest = bassHigh[1].process(bassHigh[0].process(sample, channel), channel)
-        val voice = voiceLow[1].process(voiceLow[0].process(rest, channel), channel)
-        val treble = voiceHigh[1].process(voiceHigh[0].process(rest, channel), channel)
+        val b0 = stepCrossover(0, channel, sample)
+        val b1 = stepCrossover(1, channel, b0)
+        val bass = stepCrossover(8, channel, b1)
+        val h0 = stepCrossover(2, channel, sample)
+        val rest = stepCrossover(3, channel, h0)
+        val v0 = stepCrossover(4, channel, rest)
+        val voice = stepCrossover(5, channel, v0)
+        val t0 = stepCrossover(6, channel, rest)
+        val treble = stepCrossover(7, channel, t0)
         val index = channel * EFFECTS
         ranges[index + EFFECT_BASS_COMPRESSION] = bass
         ranges[index + EFFECT_VOICE_COMPRESSION] = voice
@@ -627,10 +689,9 @@ object SpeechEqualizer {
         voicePeak = maxOf(voicePeak, abs(voice))
         treblePeak = maxOf(treblePeak, abs(treble))
       }
-      // The channels share each range's gain, so that the sound doesn't move between them.
-      val bassGain = compressors[EFFECT_BASS_COMPRESSION].gainFor(bassPeak)
-      val voiceGain = compressors[EFFECT_VOICE_COMPRESSION].gainFor(voicePeak)
-      val trebleGain = compressors[EFFECT_TREBLE_COMPRESSION].gainFor(treblePeak)
+      val bassGain = compressorGain(EFFECT_BASS_COMPRESSION, bassPeak)
+      val voiceGain = compressorGain(EFFECT_VOICE_COMPRESSION, voicePeak)
+      val trebleGain = compressorGain(EFFECT_TREBLE_COMPRESSION, treblePeak)
       for (channel in 0 until channels) {
         val index = channel * EFFECTS
         samples[start + channel] =
@@ -639,58 +700,54 @@ object SpeechEqualizer {
             ranges[index + EFFECT_TREBLE_COMPRESSION] * trebleGain
       }
     }
-  }
 
-  /** A biquad filter with its last two inputs and outputs per channel. */
-  private class Biquad(c: DoubleArray, channels: Int) {
-    private val b0 = c[0].toFloat()
-    private val b1 = c[1].toFloat()
-    private val b2 = c[2].toFloat()
-    private val a1 = c[3].toFloat()
-    private val a2 = c[4].toFloat()
-    private val x1 = FloatArray(channels)
-    private val x2 = FloatArray(channels)
-    private val y1 = FloatArray(channels)
-    private val y2 = FloatArray(channels)
+    private fun stepCrossover(idx: Int, channel: Int, sample: Float): Float =
+      biquadStep(sample, crossoverCoeffs, idx * 5, crossoverState, (idx * channels + channel) * 4)
 
-    fun process(sample: Float, channel: Int): Float {
-      val out =
-        b0 * sample + b1 * x1[channel] + b2 * x2[channel] - a1 * y1[channel] - a2 * y2[channel]
-      x2[channel] = x1[channel]
-      x1[channel] = sample
-      y2[channel] = y1[channel]
-      y1[channel] = out
-      return out
-    }
-
-    fun flush() {
-      for (i in y1.indices) {
-        if (abs(y1[i]) < DENORMAL) y1[i] = 0f
-        if (abs(y2[i]) < DENORMAL) y2[i] = 0f
-      }
-    }
-  }
-
-  /** The compression of one range at effect [level], off at 0, for audio at [rate] Hz. */
-  private class Compressor(level: Int, rate: Int) {
-    val on = level > 0
-    private val threshold = 10.0.pow(compressionThresholdDb(level) / 20.0).toFloat()
-    private val exponent = 1f - 1f / compressionRatio(level)
-    private val gain = 10.0.pow(compressionGainDb(level) / 20.0).toFloat()
-    private val attack = exp(-1000.0 / (COMPRESSION_ATTACK_MS * rate)).toFloat()
-    private val release = exp(-1000.0 / (COMPRESSION_RELEASE_MS * rate)).toFloat()
-    // The range's level: it rises with each peak at once and falls over the release time.
-    private var level = 0f
-    private var reduction = 1f
-
-    /** The gain for a frame whose peak in this range is [peak]. */
-    fun gainFor(peak: Float): Float {
-      if (!on) return 1f
-      level = maxOf(peak, level * release)
+    private fun compressorGain(effectIndex: Int, peak: Float): Float {
+      val p = effectIndex * 6
+      if (compParams[p] <= 0f) return 1f
+      val s = effectIndex * 2
+      val threshold = compParams[p + 1]
+      val exponent = compParams[p + 2]
+      val gain = compParams[p + 3]
+      val attack = compParams[p + 4]
+      val rel = compParams[p + 5]
+      val level = maxOf(peak, compState[s] * rel)
+      compState[s] = level
       val target = if (level > threshold) (threshold / level).pow(exponent) else 1f
-      // Reduction comes in over the attack time, and goes as the level falls.
-      reduction = if (target < reduction) target + (reduction - target) * attack else target
+      val reduction = if (target < compState[s + 1]) target + (compState[s + 1] - target) * attack else target
+      compState[s + 1] = reduction
       return reduction * gain
+    }
+  }
+
+  private fun biquadStep(
+    sample: Float,
+    coeffs: FloatArray,
+    cOff: Int,
+    state: FloatArray,
+    sOff: Int,
+  ): Float {
+    val out =
+      coeffs[cOff] * sample +
+        coeffs[cOff + 1] * state[sOff] +
+        coeffs[cOff + 2] * state[sOff + 1] -
+        coeffs[cOff + 3] * state[sOff + 2] -
+        coeffs[cOff + 4] * state[sOff + 3]
+    state[sOff + 1] = state[sOff]
+    state[sOff] = sample
+    state[sOff + 3] = state[sOff + 2]
+    state[sOff + 2] = out
+    return out
+  }
+
+  private fun flushStates(states: FloatArray) {
+    var i = 0
+    while (i + 3 < states.size) {
+      if (abs(states[i + 2]) < DENORMAL) states[i + 2] = 0f
+      if (abs(states[i + 3]) < DENORMAL) states[i + 3] = 0f
+      i += 4
     }
   }
 

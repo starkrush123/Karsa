@@ -26,9 +26,7 @@ android {
         multiDexEnabled = true
         minSdk = 26
         ndk {
-            // x86_64 for emulators on Intel and AMD computers, such as Windows PCs,
-            // whose plain Android images can't run ARM code.
-            abiFilters "armeabi-v7a", "arm64-v8a", "x86_64"
+            abiFilters "armeabi-v7a", "arm64-v8a"
         }
         if (ccache != null) {
             externalNativeBuild {

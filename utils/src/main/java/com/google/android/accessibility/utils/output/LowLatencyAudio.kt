@@ -362,9 +362,23 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
     fun write(audio: ByteArray) {
       if (resampler == null) return
       if (finished && (!wasStalledWithoutSound() || hadLateSound())) return
-      val samples = AudioDecoder.FloatList()
-      AudioDecoder.toFloats(ByteBuffer.wrap(audio), inEncoding, samples)
-      val floats = samples.toArray()
+      val floats =
+        if (inEncoding == AudioFormat.ENCODING_PCM_16BIT) {
+          val sampleCount = audio.size / 2
+          val out = FloatArray(sampleCount)
+          if (!NativeAudioDsp.tryPcm16ToFloat(audio, out)) {
+            for (i in 0 until sampleCount) {
+              val lo = audio[i * 2].toInt() and 0xFF
+              val hi = audio[i * 2 + 1].toInt()
+              out[i] = ((hi shl 8) or lo) / 32768f
+            }
+          }
+          out
+        } else {
+          val samples = AudioDecoder.FloatList()
+          AudioDecoder.toFloats(ByteBuffer.wrap(audio), inEncoding, samples)
+          samples.toArray()
+        }
       synchronized(lock) {
         if (finished) {
           if (stalledWithoutSound && floats.any { it != 0f }) lateSound = true
@@ -476,9 +490,11 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
         val left = volume * minOf(1f, 1 - pan)
         val right = volume * minOf(1f, 1 + pan)
         val dst = silenceWritten + written
-        for (i in 0 until count) {
-          out[(dst + i) * 2] += head[(headOffset + i) * 2] * left
-          out[(dst + i) * 2 + 1] += head[(headOffset + i) * 2 + 1] * right
+        if (!NativeAudioDsp.tryMixSpeech(head, headOffset, out, dst, count, left, right)) {
+          for (i in 0 until count) {
+            out[(dst + i) * 2] += head[(headOffset + i) * 2] * left
+            out[(dst + i) * 2 + 1] += head[(headOffset + i) * 2 + 1] * right
+          }
         }
         written += count
         headOffset += count
@@ -962,28 +978,45 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
       val playing = iterator.next()
       val frames = playing.clip.frames
       val channels = playing.clip.channels
-      // A mono clip reads its one channel for both sides.
-      val right = channels - 1
       val total = frames.size / channels
-      for (i in 0 until burstFrames) {
-        val position = playing.position
-        val index = position.toInt()
-        if (index >= total) break
-        val next = minOf(index + 1, total - 1)
-        val fraction = (position - index).toFloat()
-        val at = index * channels
-        val after = next * channels
-        out[i * 2] += (frames[at] * (1 - fraction) + frames[after] * fraction) * playing.left
-        out[i * 2 + 1] +=
-          (frames[at + right] * (1 - fraction) + frames[after + right] * fraction) * playing.right
-        playing.position += playing.step
+      val nextPos =
+        NativeAudioDsp.tryMixClip(
+          frames,
+          channels,
+          playing.position,
+          playing.step,
+          playing.left,
+          playing.right,
+          out,
+          burstFrames,
+        )
+      if (!nextPos.isNaN()) {
+        playing.position = nextPos
+      } else {
+        // A mono clip reads its one channel for both sides.
+        val right = channels - 1
+        for (i in 0 until burstFrames) {
+          val position = playing.position
+          val index = position.toInt()
+          if (index >= total) break
+          val next = minOf(index + 1, total - 1)
+          val fraction = (position - index).toFloat()
+          val at = index * channels
+          val after = next * channels
+          out[i * 2] += (frames[at] * (1 - fraction) + frames[after] * fraction) * playing.left
+          out[i * 2 + 1] +=
+            (frames[at + right] * (1 - fraction) + frames[after + right] * fraction) * playing.right
+          playing.position += playing.step
+        }
       }
       if (!(playing.position < total)) iterator.remove()
     }
     val head = if (held) null else streams.peekFirst()
     if (head != null && !head.mixInto(out, burstFrames)) streams.removeFirst()
-    // NaN passes coerceIn. In a float track it plays as a full-scale pop and then silence.
-    for (i in out.indices) out[i] = out[i].let { if (it.isNaN()) 0f else it.coerceIn(-1f, 1f) }
+    if (!NativeAudioDsp.trySanitizeAndClamp(out)) {
+      // NaN passes coerceIn. In a float track it plays as a full-scale pop and then silence.
+      for (i in out.indices) out[i] = out[i].let { if (it.isNaN()) 0f else it.coerceIn(-1f, 1f) }
+    }
   }
 
   private fun createTrack(): AudioTrack? =

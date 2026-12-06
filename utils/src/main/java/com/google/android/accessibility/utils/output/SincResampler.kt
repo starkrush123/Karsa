@@ -16,7 +16,7 @@
 
 package com.google.android.accessibility.utils.output
 
-import java.util.concurrent.ConcurrentHashMap
+import java.util.LinkedHashMap
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.min
@@ -72,23 +72,48 @@ class SincResampler(
 
   /** Renders every output frame whose filter fits in the buffer, then drops used input. */
   private fun render(): FloatArray {
-    val out = AudioDecoder.FloatList()
-    while (center(outIndex) + HALF_TAPS < bufferFrames) {
-      val center = center(outIndex)
-      val phase = ((outIndex * inRate % outRate) * PHASES / outRate).toInt()
-      val taps = table[phase]
-      val first = center - HALF_TAPS + 1
-      for (c in 0 until channels) {
-        var sum = 0f
-        var index = first * channels + c
-        for (tap in taps) {
-          sum += tap * buffer[index]
-          index += channels
-        }
-        out.add(sum)
-      }
-      outIndex++
+    var endIndex = outIndex
+    while (center(endIndex) + HALF_TAPS < bufferFrames) {
+      endIndex++
     }
+    val outFrames = (endIndex - outIndex).toInt()
+    if (outFrames <= 0) {
+      return FloatArray(0)
+    }
+    val out = FloatArray(outFrames * channels)
+    val usedNative =
+      NativeAudioDsp.tryRenderSinc(
+        buffer,
+        bufferFrames,
+        channels,
+        inRate,
+        outRate,
+        dropped,
+        outIndex,
+        table,
+        out,
+        outFrames,
+      )
+    if (!usedNative) {
+      for (frame in 0 until outFrames) {
+        val currentIndex = outIndex + frame
+        val center = center(currentIndex)
+        val phase = ((currentIndex * inRate % outRate) * PHASES / outRate).toInt()
+        val tapBase = phase * TAPS
+        val first = center - HALF_TAPS + 1
+        val outBase = frame * channels
+        for (c in 0 until channels) {
+          var sum = 0f
+          var index = first * channels + c
+          for (t in 0 until TAPS) {
+            sum += table[tapBase + t] * buffer[index]
+            index += channels
+          }
+          out[outBase + c] = sum
+        }
+      }
+    }
+    outIndex = endIndex
     // Keep only the history the next output frame needs.
     val keepFrom = center(outIndex) - HALF_TAPS + 1
     if (keepFrom > 0) {
@@ -96,37 +121,60 @@ class SincResampler(
       bufferFrames -= keepFrom
       dropped += keepFrom
     }
-    return out.toArray()
+    return out
   }
 
   companion object {
     private const val HALF_TAPS = 16
+    private const val TAPS = HALF_TAPS * 2
     private const val PHASES = 256
     private const val CUTOFF = 0.95
     private const val KAISER_BETA = 8.0
+    private const val MAX_CACHED_KERNELS = 16
 
-    // Filters already worked out, by cutoff: every utterance at the same rates uses the same one.
-    private val kernels = ConcurrentHashMap<Double, Array<FloatArray>>()
+    // Bounded LRU of flattened sinc kernels by cutoff frequency.
+    private val kernels =
+      object : LinkedHashMap<Double, FloatArray>(16, 0.75f, true) {
+        override fun removeEldestEntry(
+          eldest: MutableMap.MutableEntry<Double, FloatArray>?
+        ): Boolean = size > MAX_CACHED_KERNELS
+      }
 
-    private fun kernelFor(cutoff: Double): Array<FloatArray> =
-      kernels.getOrPut(cutoff) { kernel(cutoff) }
+    private fun kernelFor(cutoff: Double): FloatArray {
+      synchronized(kernels) {
+        kernels[cutoff]?.let { return it }
+      }
+      val built = kernel(cutoff)
+      synchronized(kernels) {
+        kernels[cutoff]?.let { return it }
+        kernels[cutoff] = built
+        return built
+      }
+    }
 
-    /** Filter taps for each fractional position between input frames. */
-    private fun kernel(cutoff: Double): Array<FloatArray> =
-      Array(PHASES) { phase ->
+    @JvmStatic
+    fun clearKernelCache() {
+      synchronized(kernels) { kernels.clear() }
+    }
+
+    /** Flattened filter taps for each fractional position between input frames. */
+    private fun kernel(cutoff: Double): FloatArray {
+      val flat = FloatArray(PHASES * TAPS)
+      val values = DoubleArray(TAPS)
+      for (phase in 0 until PHASES) {
         val fraction = phase.toDouble() / PHASES
-        val taps = FloatArray(HALF_TAPS * 2)
         var sum = 0.0
-        val values = DoubleArray(HALF_TAPS * 2) { i ->
+        for (i in 0 until TAPS) {
           val x = (i - HALF_TAPS + 1) - fraction
           val value = cutoff * sinc(cutoff * x) * kaiser(x / HALF_TAPS)
           sum += value
-          value
+          values[i] = value
         }
-        // Each phase passes steady signals unchanged.
-        for (i in taps.indices) taps[i] = (values[i] / sum).toFloat()
-        taps
+        val base = phase * TAPS
+        for (i in 0 until TAPS) flat[base + i] = (values[i] / sum).toFloat()
       }
+      return flat
+    }
 
     private fun sinc(x: Double): Double = if (abs(x) < 1e-9) 1.0 else sin(PI * x) / (PI * x)
 
