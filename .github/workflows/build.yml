@@ -174,9 +174,6 @@ jobs:
           dex_path, variant = sys.argv[1], sys.argv[2]
           required = [
               "Lcom/google/android/marvin/talkback/TalkBackService;",
-              "Landroidx/work/impl/WorkDatabase_Impl;",
-              "Landroidx/work/WorkManagerInitializer;",
-              "Landroidx/work/OverwritingInputMerger;",
               "Landroidx/profileinstaller/ProfileInstallerInitializer;",
               "Lcom/google/mlkit/common/internal/CommonComponentRegistrar;",
               "Lcom/google/mlkit/vision/text/internal/TextRegistrar;",
@@ -186,6 +183,9 @@ jobs:
           ]
           if variant != "wear-full":
               required += [
+                  "Landroidx/work/impl/WorkDatabase_Impl;",
+                  "Landroidx/work/WorkManagerInitializer;",
+                  "Landroidx/work/OverwritingInputMerger;",
                   "Lcom/google/mlkit/vision/digitalink/recognition/internal/DigitalInkRecognitionRegistrar;",
                   "Lcom/google/mlkit/nl/translate/NaturalLanguageTranslateRegistrar;",
               ]
