@@ -38,6 +38,7 @@ import android.telephony.TelephonyManager;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import android.view.Display;
+import androidx.annotation.VisibleForTesting;
 import androidx.core.content.ContextCompat;
 import com.google.android.accessibility.talkback.Feedback;
 import com.google.android.accessibility.talkback.Pipeline.FeedbackReturner;
@@ -396,25 +397,7 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
 
   private void handleScreenOffInBackgroundThread(EventId eventId) {
     // REFERTO: Do not have any screen off message and any chime for Android Wear.
-    // The volume of the screen-off sound, which plays only while the ringer rings, or -1 for none.
-    float soundVolume = -1;
-    if (!isWatch && ringerMode == AudioManager.RINGER_MODE_NORMAL) {
-      // Gets the volume of Karsa's sounds, which use the speech volume.
-      final float talkbackVolume =
-          getStreamVolume(FailoverTextToSpeech.getSpeechAudioStream(service));
-      if ((talkbackVolume > 0)
-          && (audioManager.isWiredHeadsetOn() || audioManager.isBluetoothA2dpOn())) {
-        // TODO: refactor the following lines.
-        // Play the ringer beep on the default (music) stream to avoid
-        // issues with ringer audio (e.g. no speech on ICS and
-        // interruption of music on JB). Adjust playback volume to
-        // compensate for music volume.
-        final float ringVolume = getStreamVolume(AudioManager.STREAM_RING);
-        soundVolume = Math.min(1.0f, (ringVolume / talkbackVolume));
-      } else {
-        soundVolume = 1.0f;
-      }
-    }
+    float soundVolume = isWatch ? -1f : screenSoundVolume();
 
     // The rest uses the speech queue, the event queues and the status, which only the main thread
     // may use.
@@ -519,26 +502,35 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
 
   /** Handles when the screen is interactive. */
   private void handleScreenOn(EventId eventId) {
-    if (!isWatch && ringerMode == AudioManager.RINGER_MODE_NORMAL) {
-      final float volume;
-      final float talkbackVolume =
-          getStreamVolume(FailoverTextToSpeech.getSpeechAudioStream(service));
-      if ((talkbackVolume > 0)
-          && (audioManager.isWiredHeadsetOn() || audioManager.isBluetoothA2dpOn())) {
-        final float ringVolume = getStreamVolume(AudioManager.STREAM_RING);
-        volume = Math.min(1.0f, (ringVolume / talkbackVolume));
-      } else {
-        volume = 1.0f;
-      }
+    if (!isWatch) {
       pipeline.returnFeedback(
           eventId,
-          Feedback.part().setSound(Feedback.Sound.create(R.raw.screen_on, 1.0f, volume)));
+          Feedback.part().setSound(Feedback.Sound.create(R.raw.screen_on, 1.0f, screenSoundVolume())));
     }
     for (ScreenChangedListener screenChangedListener : screenChangedListeners) {
       if (screenChangedListener != null) {
         screenChangedListener.onScreenChanged(isInteractive, eventId);
       }
     }
+  }
+
+  /**
+   * Keeps screen-on and screen-off sounds audible even in vibrate or silent ringer modes,
+   * including over headsets where STREAM_RING is zero.
+   */
+  @SuppressWarnings("deprecation")
+  @VisibleForTesting
+  float screenSoundVolume() {
+    if (ringerMode == AudioManager.RINGER_MODE_NORMAL
+        && (audioManager.isWiredHeadsetOn() || audioManager.isBluetoothA2dpOn())) {
+      final float talkbackVolume =
+          getStreamVolume(FailoverTextToSpeech.getSpeechAudioStream(service));
+      final float ringVolume = getStreamVolume(AudioManager.STREAM_RING);
+      if (talkbackVolume > 0 && ringVolume > 0) {
+        return Math.min(1.0f, (ringVolume / talkbackVolume));
+      }
+    }
+    return 1.0f;
   }
 
   /**

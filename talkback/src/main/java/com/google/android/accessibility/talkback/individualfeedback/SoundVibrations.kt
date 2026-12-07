@@ -156,6 +156,8 @@ object SoundVibrations {
       "chime_down" to "list_exited_pattern",
       "complete" to "complete_pattern",
       "window_state" to "window_state_pattern",
+      IndividualFeedbackSettings.CONTAINER_CHANGE to
+        "${IndividualFeedbackSettings.CONTAINER_CHANGE}_pattern",
       "typo" to "typo_pattern",
       "hyperlink" to "hyperlink_pattern",
       "formatting" to "formatting_pattern",

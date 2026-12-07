@@ -169,6 +169,7 @@ import com.google.android.accessibility.talkback.clipboard.ClipboardHistoryOverl
 import com.google.android.accessibility.talkback.karsaquicksettings.KarsaQuickSettingsOverlay;
 import com.google.android.accessibility.talkback.quicksettings.QuickSettingsOverlay;
 import com.google.android.accessibility.talkback.compositor.ActionsAvailable;
+import com.google.android.accessibility.talkback.compositor.ContainerTransition;
 import com.google.android.accessibility.talkback.compositor.ClickFeedback;
 import com.google.android.accessibility.talkback.compositor.Compositor;
 import com.google.android.accessibility.talkback.compositor.CompositorUtils;
@@ -5765,6 +5766,8 @@ public class TalkBackService extends AccessibilityServiceCompat
       globalVariables.setSpeakWindowNamesOnFocusMove(
           windowNames.equals(WindowNamesSetting.ALWAYS)
               || windowNames.equals(WindowNamesSetting.UNTIL_FIRST_ITEM));
+      globalVariables.setSpeakContainerNames(
+          ContainerTransition.isSpeakContainerNamesEnabled(prefs));
 
       // Update preference: limit frequent content change announcement.
       boolean rateLimitTextChange =

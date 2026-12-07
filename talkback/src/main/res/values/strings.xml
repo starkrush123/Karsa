@@ -951,6 +951,14 @@
     <string name="title_pref_speak_actions_available">Speak Actions available</string>
     <!-- Switch: "Actions available" is spoken inline with the item instead of after a pause. Keep "Actions available" as in value_actions_available. [CHAR_LIMIT=NONE] -->
     <string name="title_pref_speak_actions_available_without_pause" tools:ignore="MissingTranslation">Speak Actions available without a pause</string>
+    <!-- Switch: speak the name of an in-app container when focus moves into it. [CHAR_LIMIT=NONE] -->
+    <string name="title_pref_speak_container_names" tools:ignore="MissingTranslation">Speak container names</string>
+    <!-- Fallback spoken names for unlabeled in-app bars and navigation drawers. [CHAR_LIMIT=40] -->
+    <string name="container_name_toolbar" tools:ignore="MissingTranslation">Toolbar</string>
+    <string name="container_name_tab_bar" tools:ignore="MissingTranslation">Tab bar</string>
+    <string name="container_name_navigation" tools:ignore="MissingTranslation">Navigation</string>
+    <string name="container_name_search" tools:ignore="MissingTranslation">Search</string>
+    <string name="container_name_drawer" tools:ignore="MissingTranslation">Navigation drawer</string>
     <!--
       Source: Summary subtext for preference to speak roles of elements.
       Description: Explains that TalkBack will speak the element type of a focused item. [CHAR LIMIT=NONE]
@@ -1940,7 +1948,7 @@
       Source: Summary subtext for the "Use pitch changes" setting.
       Description: Explains that feedback from the keyboard, e.g. when a user deletes an "A" and the phone speaks "A deleted", will be spoken in a higer pitched voice. [CHAR LIMIT=NONE]
     -->
-    <string name="summary_pref_intonation">Speak deleted text in a lower-pitched voice</string>
+    <string name="summary_pref_intonation">Use a lower pitch for deleted text, window and container names, and default actions</string>
     <!--
       Source: Preference category for braille display feature.
       Description: Contains preferences of braille display related settings. [CHAR LIMIT=35]
@@ -4556,6 +4564,15 @@
     <string name="window_names_never">Never</string>
     <!-- Title of the switch that removes Links and Controls from the reading controls when the focused item is not in web content. [CHAR LIMIT=NONE] -->
     <string name="title_pref_selector_links_controls_web_only">Links and Controls only in web content</string>
+    <!-- Switch under Actions in reading controls: keeps the selected custom action across items that support it. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_selector_keep_current_action" tools:ignore="MissingTranslation">Keep current action</string>
+    <string name="summary_pref_selector_keep_current_action" tools:ignore="MissingTranslation">Keep the chosen custom action when moving to another item that supports it</string>
+    <!-- Label spoken after Activate in Actions reading control to mark it as the default action. [CHAR LIMIT=30] -->
+    <string name="value_action_default" tools:ignore="MissingTranslation">default</string>
+    <!-- Overlay text combining the default action name and the default label. [CHAR LIMIT=60] -->
+    <string name="template_action_default" tools:ignore="MissingTranslation"><xliff:g id="action" example="Activate">%1$s</xliff:g>, <xliff:g id="default_label" example="default">%2$s</xliff:g></string>
+    <!-- Spoken after a focused item when Keep current action preserves a matching custom action. [CHAR LIMIT=80] -->
+    <string name="template_current_action" tools:ignore="MissingTranslation">Current action: <xliff:g id="action" example="Delete">%1$s</xliff:g></string>
     <!-- Title of the switch that lets focus moving onto an item with actions, a slider, a table or a spelling mistake change the reading control to the one for that item, such as Actions or Adjust slider. [CHAR_LIMIT=60] -->
     <string name="title_pref_selector_auto_switch">Change reading control automatically</string>
     <!-- Title of the switch that makes touching the screen stop speech. When off, speech goes on until touch focuses an item. [CHAR LIMIT=NONE] -->

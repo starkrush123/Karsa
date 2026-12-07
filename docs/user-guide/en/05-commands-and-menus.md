@@ -210,6 +210,7 @@ By default, the list has **Actions**, **Proofread**, **Screen search**, **Charac
 
 Some controls have options, which follow the control in **Current** and are hidden while it isn't in the list:
 
+- **Keep current action**, after **Actions**: keeps the chosen custom action when focus moves to another item that supports it, including after running the action, and announces "Current action" after the item. Resets to Activate when an item does not support that action. Off by default.
 - **Addresses and numbers to include**, after **Addresses and numbers**: which kinds of address and number it lists.
 - **Links and Controls only in web content**, after **Links** and **Controls**: the **Links** and **Controls** reading controls are offered only on web pages. Off by default.
 - **AI actions to include**, after **AI actions**: which AI commands the control offers.

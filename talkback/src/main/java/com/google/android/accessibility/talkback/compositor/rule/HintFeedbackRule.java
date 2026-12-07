@@ -164,7 +164,8 @@ public final class HintFeedbackRule {
     if (node != null
         && globalVariables.getSpeakActionsAvailable()
         && !globalVariables.getSpeakActionsAvailableWithoutPause()
-        && ActionsAvailable.has(node)) {
+        && ActionsAvailable.has(node)
+        && android.text.TextUtils.isEmpty(globalVariables.getKeptActionTitleForNode(node))) {
       return CompositorUtils.joinCharSequences(
           usageHint, context.getString(R.string.value_actions_available));
     }

@@ -72,6 +72,9 @@ public abstract class EventFeedback {
    */
   public abstract int secondEarcon();
 
+  /** Window or container transition earcon played alongside the focus sound, or -1 for none. */
+  public abstract int containerEarcon();
+
   /**
    * The Actions available sound, for an item with actions of its app, or -1 for none. It plays
    * after the other earcons, and its vibration, if any, is the one felt.
@@ -171,6 +174,7 @@ public abstract class EventFeedback {
         StringBuilderUtils.optionalDouble("earconRate", earconRate(), 1.0d),
         StringBuilderUtils.optionalDouble("earconVolume", earconVolume(), 1.0d),
         StringBuilderUtils.optionalInt("secondEarcon", secondEarcon(), -1),
+        StringBuilderUtils.optionalInt("containerEarcon", containerEarcon(), -1),
         StringBuilderUtils.optionalInt("actionsEarcon", actionsEarcon(), -1),
         StringBuilderUtils.optionalTag("actionsEarconAfterSpeech", actionsEarconAfterSpeech()),
         StringBuilderUtils.optionalDouble("earconX", earconX(), -1.0d),
@@ -201,6 +205,7 @@ public abstract class EventFeedback {
         .setEarconRate(1.0d)
         .setEarconVolume(1.0d)
         .setSecondEarcon(-1)
+        .setContainerEarcon(-1)
         .setActionsEarcon(-1)
         .setActionsEarconAfterSpeech(false)
         .setEarconX(-1.0d)
@@ -254,6 +259,8 @@ public abstract class EventFeedback {
     public abstract Builder setEarconVolume(double value);
 
     public abstract Builder setSecondEarcon(int value);
+
+    public abstract Builder setContainerEarcon(int value);
 
     public abstract Builder setActionsEarcon(int value);
 

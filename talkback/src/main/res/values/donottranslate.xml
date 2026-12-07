@@ -475,6 +475,7 @@
     <bool name="pref_tap_to_activate_default">false</bool>
     <string name="pref_selector_wrap_around_key" translatable="false">pref_selector_wrap_around_key</string>
     <string name="pref_selector_links_controls_web_only_key" translatable="false">pref_selector_links_controls_web_only_key</string>
+    <string name="pref_selector_keep_current_action_key" translatable="false">pref_selector_keep_current_action_key</string>
     <string name="pref_selector_auto_switch_key" translatable="false">pref_selector_auto_switch</string>
     <string name="pref_touch_activation_key" translatable="false">pref_touch_activation</string>
     <string name="pref_navigation_settings_key" translatable="false">pref_navigation_settings</string>
@@ -3409,6 +3410,7 @@
     <bool name="pref_selector_lift_to_activate_default">false</bool>
     <bool name="pref_selector_wrap_around_default">false</bool>
     <bool name="pref_selector_links_controls_web_only_default">false</bool>
+    <bool name="pref_selector_keep_current_action_default">false</bool>
     <bool name="pref_selector_auto_switch_default">true</bool>
     <bool name="pref_selector_tablet_held_up_faces_away_default">false</bool>
     <bool name="pref_selector_live_recognition_default">true</bool>

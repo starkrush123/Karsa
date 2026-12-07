@@ -16,6 +16,7 @@
   <string name="individual_sound_chime_down">Keluar dari daftar</string>
   <string name="individual_sound_complete">Tindakan selesai atau sudah di akhir</string>
   <string name="individual_sound_window_state">Perubahan jendela</string>
+  <string name="individual_sound_container_change">Perubahan jendela atau kontainer</string>
   <string name="individual_sound_typo">Salah eja</string>
   <string name="individual_sound_hyperlink">Tautan</string>
   <string name="individual_sound_formatting">Teks berformat</string>

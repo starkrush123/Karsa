@@ -278,7 +278,7 @@
   <string name="pref_time_feedback_format_title">Format waktu</string>
   <string name="title_pref_latency_reduction">Kurangi penundaan</string>
   <string name="talkback_latency_reduction_summary">Jadikan Karsa merespons lebih cepat setelah Anda menyentuh layar</string>
-  <string name="summary_pref_intonation">Ucapkan teks yang dihapus dengan nada suara lebih rendah</string>
+  <string name="summary_pref_intonation">Gunakan nada lebih rendah untuk teks yang dihapus, nama jendela dan kontainer, serta tindakan default</string>
   <string name="title_pref_brailledisplay">Penampil braille</string>
   <string name="title_pref_brailleime">Keyboard braille</string>
   <string name="summary_pref_brailleime_disabled">Perangkat Anda tidak mendukung keyboard braille</string>
@@ -1695,6 +1695,11 @@
     <string name="window_names_window_opens">Hanya ketika sebuah jendela terbuka</string>
     <string name="window_names_never">Tidak pernah</string>
     <string name="title_pref_selector_links_controls_web_only">Tautan dan Kontrol hanya di konten web</string>
+    <string name="title_pref_selector_keep_current_action">Pertahankan tindakan saat ini</string>
+    <string name="summary_pref_selector_keep_current_action">Pertahankan tindakan kustom yang dipilih saat pindah ke item lain yang mendukungnya</string>
+    <string name="value_action_default">default</string>
+    <string name="template_action_default"><xliff:g id="action" example="Aktifkan">%1$s</xliff:g>, <xliff:g id="default_label" example="default">%2$s</xliff:g></string>
+    <string name="template_current_action">Tindakan saat ini: <xliff:g id="action" example="Hapus">%1$s</xliff:g></string>
     <string name="title_pref_selector_auto_switch">Ubah kontrol pembacaan secara otomatis</string>
     <string name="title_pref_touch_stops_speech">Hentikan ucapan saat menyentuh layar</string>
     <string name="title_pref_focus_new_windows">Pindahkan fokus ke jendela baru</string>
@@ -2114,6 +2119,12 @@
     <string name="template_milliseconds"><xliff:g id="milliseconds" example="50">%1$d</xliff:g> milidetik</string>
     <string name="title_pref_speak_actions_available">Ucapkan Tindakan tersedia</string>
     <string name="title_pref_speak_actions_available_without_pause">Ucapkan Tindakan tersedia tanpa jeda</string>
+    <string name="title_pref_speak_container_names">Ucapkan nama kontainer</string>
+    <string name="container_name_toolbar">Bilah alat</string>
+    <string name="container_name_tab_bar">Bilah tab</string>
+    <string name="container_name_navigation">Navigasi</string>
+    <string name="container_name_search">Pencarian</string>
+    <string name="container_name_drawer">Panel navigasi</string>
     <string name="title_pref_overview">Gunakan ringkasan Karsa</string>
     <string name="title_pref_overview_newest_last">Aplikasi terbaru di bagian bawah</string>
     <string name="title_pref_overview_columns">Kolom</string>

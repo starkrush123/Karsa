@@ -42,6 +42,9 @@ object IndividualFeedbackSettings {
   /** The sound after emoji names, with Verbosity > After emoji names set to Play a sound. */
   const val EMOJI = "emoji"
 
+  /** Focus moving into another window or container. */
+  const val CONTAINER_CHANGE = "container_change"
+
   /** Karsa AI's agent sounds, which builds without Karsa AI leave out. */
   val AGENT_SOUNDS =
     listOf(
@@ -74,6 +77,7 @@ object IndividualFeedbackSettings {
       FeedbackItem("chime_down", R.string.individual_sound_chime_down),
       FeedbackItem("complete", R.string.individual_sound_complete),
       FeedbackItem("window_state", R.string.individual_sound_window_state),
+      FeedbackItem(CONTAINER_CHANGE, R.string.individual_sound_container_change),
       FeedbackItem("next_reading_control", R.string.individual_sound_next_reading_control),
       FeedbackItem(
         "previous_reading_control",
@@ -188,6 +192,7 @@ object IndividualFeedbackSettings {
       FeedbackItem("list_exited_pattern", R.string.individual_sound_chime_down),
       FeedbackItem("complete_pattern", R.string.individual_sound_complete),
       FeedbackItem("window_state_pattern", R.string.individual_vibration_window_state),
+      FeedbackItem("${CONTAINER_CHANGE}_pattern", R.string.individual_sound_container_change),
       FeedbackItem(
         "next_reading_control_pattern",
         R.string.individual_sound_next_reading_control,

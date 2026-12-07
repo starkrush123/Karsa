@@ -41,6 +41,7 @@ import com.google.android.accessibility.talkback.compositor.ActionsAvailable;
 import com.google.android.accessibility.talkback.compositor.Compositor;
 import com.google.android.accessibility.talkback.compositor.Compositor.HandleEventOptions;
 import com.google.android.accessibility.talkback.compositor.CompositorUtils;
+import com.google.android.accessibility.talkback.compositor.ContainerTransition;
 import com.google.android.accessibility.talkback.compositor.EventFeedback;
 import com.google.android.accessibility.talkback.compositor.EventInterpretation;
 import com.google.android.accessibility.talkback.compositor.GlobalVariables;
@@ -52,11 +53,13 @@ import com.google.android.accessibility.talkback.feedbackpolicy.ScreenFeedbackMa
 import com.google.android.accessibility.talkback.focusmanagement.ColumnWrap;
 import com.google.android.accessibility.talkback.imagecaption.ImageContents;
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
+import com.google.android.accessibility.utils.AccessibilityWindowInfoUtils;
 import com.google.android.accessibility.utils.Filter;
 import com.google.android.accessibility.utils.FormFactorUtils;
 import com.google.android.accessibility.utils.Role;
 import com.google.android.accessibility.utils.SpannableUtils;
 import com.google.android.accessibility.utils.WebInterfaceUtils;
+import com.google.android.accessibility.utils.output.PitchSpan;
 import com.google.android.libraries.accessibility.utils.log.LogUtils;
 import java.util.ArrayList;
 import java.util.List;
@@ -189,6 +192,16 @@ public final class EventTypeViewAccessibilityFocusedFeedbackRule {
             ? R.raw.actions_available
             : -1;
 
+    boolean isTvOrXr = FormFactorUtils.isAndroidTv() || FormFactorUtils.isAndroidXr();
+    FocusTransition focusTransition =
+        isTvOrXr
+            ? FocusTransition.NONE
+            : resolveFocusTransition(isEventNavigateByUser, srcNode, context, globalVariables);
+    int containerEarcon =
+        (columnWrap != ColumnWrap.EDGE && focusTransition.playSound)
+            ? R.raw.container_change
+            : -1;
+
     // TYPE_VIEW_HOVER_ENTER handled the feedback in this case.
     CharSequence ttsOutput;
     try {
@@ -204,7 +217,8 @@ public final class EventTypeViewAccessibilityFocusedFeedbackRule {
                   imageContents,
                   globalVariables,
                   processorPhoneticLetters,
-                  treeNodesDescription);
+                  treeNodesDescription,
+                  focusTransition);
     } finally {
       globalVariables.setRoleSoundOfFocus(0);
     }
@@ -235,6 +249,7 @@ public final class EventTypeViewAccessibilityFocusedFeedbackRule {
         .setPreventDeviceSleep(true)
         .setEarcon(earcon)
         .setSecondEarcon(secondEarcon)
+        .setContainerEarcon(containerEarcon)
         .setActionsEarcon(actionsEarcon)
         .setActionsEarconAfterSpeech(globalVariables.isActionsSoundAfterSpeech())
         .setEarconX(earconPosition == null ? -1 : earconPosition[0])
@@ -265,7 +280,8 @@ public final class EventTypeViewAccessibilityFocusedFeedbackRule {
       ImageContents imageContents,
       GlobalVariables globalVariables,
       ProcessorPhoneticLetters processorPhoneticLetters,
-      TreeNodesDescription treeNodesDescription) {
+      TreeNodesDescription treeNodesDescription,
+      FocusTransition focusTransition) {
 
     // Modifying announcement order for TV. AGUA requirement b/334050530
     // AXR shares the same order as ATV
@@ -285,6 +301,23 @@ public final class EventTypeViewAccessibilityFocusedFeedbackRule {
     StringBuilder logString = new StringBuilder();
     List<CharSequence> outputJoinList = new ArrayList<>();
     Locale preferredLocale = globalVariables.getPreferredLocaleByNode(node);
+
+    boolean useIntonation = globalVariables.getUseIntonation();
+    if (!TextUtils.isEmpty(focusTransition.windowSpeech)) {
+      outputJoinList.add(
+          useIntonation
+              ? PitchSpan.wrap(focusTransition.windowSpeech)
+              : focusTransition.windowSpeech);
+      logString.append(String.format("\n    windowTransition={%s}", focusTransition.windowSpeech));
+    }
+    if (!TextUtils.isEmpty(focusTransition.containerSpeech)) {
+      outputJoinList.add(
+          useIntonation
+              ? PitchSpan.wrap(focusTransition.containerSpeech)
+              : focusTransition.containerSpeech);
+      logString.append(
+          String.format("\n    containerTransition={%s}", focusTransition.containerSpeech));
+    }
 
     // Prepare Unlabelled description or Node tree description or Event description for feedback.
     CharSequence nodeUnlabelledState =
@@ -373,8 +406,13 @@ public final class EventTypeViewAccessibilityFocusedFeedbackRule {
       }
     }
 
-    // Speak "Actions available" inline only when the without-pause preference is on.
-    if (globalVariables.getSpeakActionsAvailable()
+    // Speak the kept custom action after item details, replacing "Actions available" to avoid
+    // repeating both.
+    CharSequence keptActionTitle = globalVariables.getKeptActionTitleForNode(node);
+    if (!TextUtils.isEmpty(keptActionTitle)) {
+      outputJoinList.add(context.getString(R.string.template_current_action, keptActionTitle));
+      logString.append(String.format("\n    currentAction={%s}", keptActionTitle));
+    } else if (globalVariables.getSpeakActionsAvailable()
         && globalVariables.getSpeakActionsAvailableWithoutPause()
         && ActionsAvailable.has(node)) {
       outputJoinList.add(context.getString(R.string.value_actions_available));
@@ -387,28 +425,77 @@ public final class EventTypeViewAccessibilityFocusedFeedbackRule {
       if (!TextUtils.isEmpty(collectionTransition)) {
         outputJoinList.add(collectionTransition);
         logString.append(String.format("\n    collectionTransition={%s}", collectionTransition));
-      } else {
-        // Prepare container transition state for feedback.
-        CharSequence containerTransition = containerTransitionState(node, context);
-        if (!TextUtils.isEmpty(containerTransition)) {
-          outputJoinList.add(containerTransition);
-          logString.append(String.format("\n    containerTransition={%s}", containerTransition));
-        }
       }
-    }
-
-    // Prepare window transition state if the window transition happened for feedback.
-    CharSequence windowTransition =
-        windowTransitionState(isEventNavigateByUser, node, context, globalVariables);
-    if (!TextUtils.isEmpty(windowTransition)) {
-      outputJoinList.add(windowTransition);
-      logString.append(String.format("\n    windowTransition={%s}", windowTransition));
     }
 
     LogUtils.v(TAG, "viewAccessibilityFocusedDescription: %s", logString);
 
     return CompositorUtils.joinCharSequences(
         outputJoinList, CompositorUtils.getSeparator(), PRUNE_EMPTY);
+  }
+
+  private static final class FocusTransition {
+    static final FocusTransition NONE = new FocusTransition("", "", false);
+
+    final CharSequence windowSpeech;
+    final CharSequence containerSpeech;
+    final boolean playSound;
+
+    FocusTransition(CharSequence windowSpeech, CharSequence containerSpeech, boolean playSound) {
+      this.windowSpeech = windowSpeech;
+      this.containerSpeech = containerSpeech;
+      this.playSound = playSound;
+    }
+  }
+
+  private static FocusTransition resolveFocusTransition(
+      boolean isEventNavigateByUser,
+      AccessibilityNodeInfoCompat node,
+      Context context,
+      GlobalVariables globalVariables) {
+    int lastWindowId = globalVariables.getLastWindowId();
+    boolean isWindowIdChanged =
+        lastWindowId != AccessibilityWindowInfoUtils.WINDOW_ID_NONE
+            && lastWindowId != node.getWindowId()
+            && !ScreenElements.isElementWindow(node.getWindowId())
+            && !ScreenElements.isElementWindow(lastWindowId);
+    boolean hasWindowTransition =
+        isWindowIdChanged && (isEventNavigateByUser || globalVariables.isSplitScreenMode());
+
+    CharSequence rawWindowTitle =
+        globalVariables.getWindowTitle(globalVariables.getCurrentWindowId());
+    if (TextUtils.isEmpty(rawWindowTitle)) {
+      rawWindowTitle = globalVariables.getWindowTitle(node.getWindowId());
+    }
+
+    CharSequence windowSpeech = "";
+    if (hasWindowTransition && globalVariables.getSpeakWindowNamesOnFocusMove()) {
+      int windowType = AccessibilityNodeInfoUtils.getWindowType(node);
+      if (windowType == WINDOW_TYPE_PICTURE_IN_PICTURE && PictureInPictureItem.isItem(node)) {
+        windowSpeech = "";
+      } else if (windowType == WINDOW_TYPE_PICTURE_IN_PICTURE) {
+        windowSpeech = context.getString(R.string.template_overlay_window, rawWindowTitle);
+      } else if (!TextUtils.isEmpty(rawWindowTitle)) {
+        windowSpeech = rawWindowTitle;
+      }
+    }
+
+    CharSequence lastContainerTitle = currentContainerTitle;
+    CharSequence newContainerTitle =
+        ContainerTransition.findContainerTitle(node, context, rawWindowTitle);
+    currentContainerTitle = newContainerTitle;
+    boolean enteredContainer =
+        !TextUtils.isEmpty(newContainerTitle)
+            && (!TextUtils.equals(lastContainerTitle, newContainerTitle) || hasWindowTransition);
+
+    CharSequence containerSpeech = "";
+    if (enteredContainer
+        && globalVariables.getSpeakContainerNames()
+        && !ContainerTransition.sameIgnoreCase(windowSpeech, newContainerTitle)) {
+      containerSpeech = newContainerTitle;
+    }
+
+    return new FocusTransition(windowSpeech, containerSpeech, hasWindowTransition || enteredContainer);
   }
 
   /**

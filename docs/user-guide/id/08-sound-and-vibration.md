@@ -50,6 +50,7 @@ Berikut daftar suara sesuai nama yang ditampilkan di **Suara dan getaran satu pe
 | **Masuk ke daftar** dan **Keluar dari daftar** | Fokus masuk ke atau keluar dari daftar. |
 | **Tindakan selesai atau sudah di akhir** | Tindakan selesai, atau fokus mencapai akhir daftar. |
 | **Perubahan jendela** | Jendela atau layar baru terbuka. |
+| **Perubahan jendela atau kontainer** | Fokus berpindah ke jendela lain atau ke kontainer dalam aplikasi, diputar bersamaan dengan suara fokus. |
 | **Kontrol pembacaan berikutnya** dan **Kontrol pembacaan sebelumnya** | Kontrol pembacaan lain dipilih. |
 | **Gerakan tepi bawah**, **Gerakan tepi tengah**, dan **Gerakan tepi atas** | Tahap-tahap gerakan tepi. Tidak tersedia di jam tangan. |
 | **Kursor dipindahkan** | Berpindah per karakter, kata, baris, atau paragraf memindahkan kursor di kolom teks yang sedang Anda edit. |
@@ -58,7 +59,7 @@ Berikut daftar suara sesuai nama yang ditampilkan di **Suara dan getaran satu pe
 | **Tautan** | Tautan di dalam teks. |
 | **Teks berformat** | Teks berformat, seperti tebal. |
 | **Emoji** | Setelah emoji, saat **Panjang respons** > **Setelah nama emoji** disetel ke **Putar suara**. Tidak ada getaran bawaan; tema suara dapat memberinya getaran. Lihat [](#verbosity-emoji). |
-| **Layar mati** dan **Layar menyala** | Layar mati atau menyala. |
+| **Layar mati** dan **Layar menyala** | Layar mati atau menyala, termasuk saat mode dering disetel ke getar atau senyap. |
 | **Layar disembunyikan** dan **Layar ditampilkan** | Layar disembunyikan, atau ditampilkan kembali. Lihat [](#display). |
 | **Memuat** | Deskripsi atau hasil lain sedang dimuat. |
 | **Model AI di perangkat sedang dimuat** | Model AI di perangkat sedang dimuat. |

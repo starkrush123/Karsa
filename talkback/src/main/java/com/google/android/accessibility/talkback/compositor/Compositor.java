@@ -574,17 +574,23 @@ public class Compositor {
     // Compose earcons.
     SpeakOptions speakOptions = null;
     int earcon = eventFeedback.earcon();
+    int containerEarcon = eventFeedback.containerEarcon();
     int actionsEarcon = eventFeedback.actionsEarcon();
     boolean actionsAfterSpeech = actionsEarcon != -1 && eventFeedback.actionsEarconAfterSpeech();
-    if (earcon != -1) {
+    if (earcon != -1 || containerEarcon != -1) {
       if (speakOptions == null) {
         speakOptions = SpeakOptions.create();
       }
       // In order: the vibration of the last earcon that has one is the one felt.
       Set<Integer> earcons = new LinkedHashSet<>();
-      earcons.add(earcon);
+      if (earcon != -1) {
+        earcons.add(earcon);
+      }
       if (eventFeedback.secondEarcon() != -1) {
         earcons.add(eventFeedback.secondEarcon());
+      }
+      if (containerEarcon != -1) {
+        earcons.add(containerEarcon);
       }
       if (actionsEarcon != -1 && !actionsAfterSpeech) {
         earcons.add(actionsEarcon);

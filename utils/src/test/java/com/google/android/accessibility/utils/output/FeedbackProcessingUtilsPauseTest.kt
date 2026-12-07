@@ -110,6 +110,56 @@ class FeedbackProcessingUtilsPauseTest {
   }
 
   @Test
+  fun pitchSpanBeforeSeparatorAppliesLowerPitchAndPreservesPause() {
+    val joined = SpannableStringBuilder(PitchSpan.wrap("Toolbar"))
+    StringBuilderUtils.appendWithSeparator(joined, /* wrapSeparatorWithIdentifierSpan= */ true, "Back")
+
+    val item = generate(joined, separatorPauseMs = 40)
+    assertEquals(2, item.fragments.size)
+    assertEquals("Toolbar", item.fragments[0].text.toString())
+    assertEquals(
+      PitchSpan.LOWER_PITCH,
+      item.fragments[0].speechParams.getFloat(FailoverTextToSpeech.SpeechParam.PITCH, 1f),
+      0.001f,
+    )
+    assertEquals(0, item.fragments[0].pauseBeforeMs)
+    assertEquals("Back", item.fragments[1].text.toString())
+    assertEquals(
+      1f,
+      item.fragments[1].speechParams.getFloat(FailoverTextToSpeech.SpeechParam.PITCH, 1f),
+      0.001f,
+    )
+    assertEquals(40, item.fragments[1].pauseBeforeMs)
+  }
+
+  @Test
+  fun pitchSpanAfterSeparatorAppliesLowerPitchAndPreservesPause() {
+    val joined = SpannableStringBuilder("Activate")
+    StringBuilderUtils.appendWithSeparator(
+      joined,
+      /* wrapSeparatorWithIdentifierSpan= */ true,
+      PitchSpan.wrap("default"),
+    )
+
+    val item = generate(joined, separatorPauseMs = 40)
+    assertEquals(2, item.fragments.size)
+    assertEquals("Activate", item.fragments[0].text.toString())
+    assertEquals(
+      1f,
+      item.fragments[0].speechParams.getFloat(FailoverTextToSpeech.SpeechParam.PITCH, 1f),
+      0.001f,
+    )
+    assertEquals(0, item.fragments[0].pauseBeforeMs)
+    assertEquals("default", item.fragments[1].text.toString())
+    assertEquals(
+      PitchSpan.LOWER_PITCH,
+      item.fragments[1].speechParams.getFloat(FailoverTextToSpeech.SpeechParam.PITCH, 1f),
+      0.001f,
+    )
+    assertEquals(40, item.fragments[1].pauseBeforeMs)
+  }
+
+  @Test
   fun computePauseFramesSubtractsElapsedTimeSincePreviousStream() {
     assertEquals(1440L, LowLatencyAudio.computePauseFrames(50, 1000L, 1020L, 48000))
     assertEquals(0L, LowLatencyAudio.computePauseFrames(50, 1000L, 1060L, 48000))

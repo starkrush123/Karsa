@@ -490,6 +490,7 @@ public class FeedbackProcessingUtils {
     formattingClasses.add(BASE_CLICKABLE_SPAN);
     // Emoji are fragments of their own while they have their own voice or rate, or a sound after.
     formattingClasses.add(EmojiSpeech.Mark.class);
+    formattingClasses.add(PitchSpan.class);
     LanguageSwitch.startUtterance();
     for (int i = 0; i < item.getFragments().size(); ++i) {
       final FeedbackFragment fragment = item.getFragments().get(i);
@@ -542,6 +543,8 @@ public class FeedbackProcessingUtils {
         }
         // The fragment of a mark, with any punctuation added to it above.
         boolean isEmoji = EmojiSpeech.isMarked(spannable, begin, begin + 1);
+        PitchSpan[] pitchSpans = spannable.getSpans(begin, next, PitchSpan.class);
+        float spanPitch = pitchSpans.length > 0 ? pitchSpans[0].pitch : 1.0f;
         // Use CharacterStyle to find all the text formatting in character level.
         CharacterStyle[] spans = spannable.getSpans(begin, next, CharacterStyle.class);
         boolean isClickableSpan = false;
@@ -615,6 +618,13 @@ public class FeedbackProcessingUtils {
         }
         if (isClickableSpan) {
           handleClickableSpan(newFragment);
+        }
+        if (spanPitch != 1.0f) {
+          Bundle pitchParams = new Bundle(newFragment.getSpeechParams());
+          float existingPitch = pitchParams.getFloat(SpeechParam.PITCH, 1.0f);
+          float combinedPitch = Math.max(0.2f, Math.min(2.0f, existingPitch * spanPitch));
+          pitchParams.putFloat(SpeechParam.PITCH, combinedPitch);
+          newFragment.setSpeechParams(pitchParams);
         }
         if (isEmoji) {
           Bundle emojiParams = new Bundle(newFragment.getSpeechParams());
@@ -701,7 +711,8 @@ public class FeedbackProcessingUtils {
   private static boolean isValidSpan(Spannable spannable, int index, Class<?> type, int options) {
     if (type == ClickableSpan.class
         || type == LocaleSpan.class
-        || type == EmojiSpeech.Mark.class) {
+        || type == EmojiSpeech.Mark.class
+        || type == PitchSpan.class) {
       return true;
     }
     Object[] spans = spannable.getSpans(index, index, type);
@@ -838,6 +849,7 @@ public class FeedbackProcessingUtils {
                 : separatorPauseMs;
         pieces.add(new int[] {tailStart, tailEnd, pause});
       }
+      boolean endedWithSeparator = afterSeparator && tailStart >= tailEnd;
 
       if (pieces.isEmpty()) {
         if (i + 1 < item.getFragments().size()) {
@@ -871,6 +883,12 @@ public class FeedbackProcessingUtils {
           added.setStartIndexInFeedbackItem(baseStart + piece[0]);
           i++;
           item.addFragmentAtPosition(added, i);
+        }
+      }
+      if (endedWithSeparator && i + 1 < item.getFragments().size()) {
+        FeedbackFragment next = item.getFragments().get(i + 1);
+        if (next.getPauseBeforeMs() == 0) {
+          next.setPauseBeforeMs(separatorPauseMs);
         }
       }
     }

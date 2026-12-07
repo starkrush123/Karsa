@@ -209,6 +209,7 @@ Secara default, daftar berisi **Tindakan**, **Periksa tata bahasa**, **Penelusur
 
 Beberapa kontrol memiliki opsi, yang muncul setelah kontrol tersebut di **Saat ini** dan disembunyikan jika kontrol tidak ada di daftar:
 
+- **Pertahankan tindakan saat ini**, setelah **Tindakan**: mempertahankan tindakan kustom yang dipilih saat fokus berpindah ke item lain yang mendukungnya, termasuk setelah tindakan dijalankan, dan mengumumkan "Tindakan saat ini" setelah item. Kembali ke Aktifkan saat item tidak mendukung tindakan tersebut. Nonaktif secara default.
 - **Alamat dan nomor yang disertakan**, setelah **Alamat dan nomor**: jenis alamat dan nomor mana saja yang dicantumkan.
 - **Tautan dan Kontrol hanya di konten web**, setelah **Tautan** dan **Kontrol**: kontrol pembacaan **Tautan** dan **Kontrol** hanya ditawarkan di halaman web. Nonaktif secara default.
 - **Tindakan AI yang disertakan**, setelah **Tindakan AI**: perintah AI mana saja yang ditawarkan kontrol ini.

@@ -33,6 +33,8 @@
     <string name="individual_sound_complete">Action done or end reached</string>
     <!-- Sound played when a new window or screen opens. [CHAR LIMIT=60] -->
     <string name="individual_sound_window_state">Window change</string>
+    <!-- Sound played when focus moves into another window or container. [CHAR LIMIT=60] -->
+    <string name="individual_sound_container_change" tools:ignore="MissingTranslation">Window or container change</string>
     <!-- Sound played when the next reading control is selected. [CHAR LIMIT=60] -->
     <string name="individual_sound_next_reading_control">Next reading control</string>
     <!-- Sound played when the previous reading control is selected. [CHAR LIMIT=60] -->

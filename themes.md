@@ -157,6 +157,7 @@ play is left out when the theme is installed, and Karsa says so.
 | `chime_down` | Leaving a list |
 | `complete` | Action done or end reached |
 | `window_state` | Window change |
+| `container_change` | Moving focus into another window or container |
 | `next_reading_control` | Next reading control |
 | `previous_reading_control` | Previous reading control |
 | `edge_gesture_bottom` | A finger touching an edge where an edge gesture starts, or sliding back to it |

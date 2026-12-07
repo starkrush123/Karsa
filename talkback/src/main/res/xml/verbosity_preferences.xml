@@ -35,6 +35,10 @@
         android:key="pref_speak_actions_available_without_pause"
         android:title="@string/title_pref_speak_actions_available_without_pause" />
     <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="true"
+        android:key="pref_speak_container_names"
+        android:title="@string/title_pref_speak_container_names" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="@bool/pref_speak_container_element_positions_default"
         android:key="@string/pref_speak_container_element_positions_key"
         android:title="@string/pref_speak_list_positions_title" />

@@ -50,6 +50,7 @@ The sounds, by the names shown in **Individual sounds and vibrations** and in th
 | **Entering a list** and **Leaving a list** | Focus moves into or out of a list. |
 | **Action done or end reached** | An action completes, or focus reaches the end of a list. |
 | **Window change** | A new window or screen opens. |
+| **Window or container change** | Focus moves into another window or into an in-app container, played alongside the focus sound. |
 | **Next reading control** and **Previous reading control** | Another reading control is selected. |
 | **Edge gesture bottom**, **Edge gesture middle** and **Edge gesture top** | The stages of an edge gesture. Not on watches. |
 | **Insertion point moved** | Moving by character, word, line or paragraph moves the cursor in a text field that you edit. |
@@ -58,7 +59,7 @@ The sounds, by the names shown in **Individual sounds and vibrations** and in th
 | **Link** | A link in text. |
 | **Formatted text** | Formatted text, such as bold. |
 | **Emoji** | After an emoji, with **Verbosity** > **After emoji names** set to **Play a sound**. No built-in vibration; a sound theme can give it one. See [](#verbosity-emoji). |
-| **Screen off** and **Screen on** | The screen turns off or on. |
+| **Screen off** and **Screen on** | The screen turns off or on, including when the ringer is set to vibrate or silent. |
 | **Screen hidden** and **Screen shown** | The screen is hidden, or shown again. See [](#display). |
 | **Loading** | A description or other result is loading. |
 | **On-device AI model loading** | The on-device AI model is loading. |

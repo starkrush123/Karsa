@@ -230,6 +230,7 @@ public class GlobalVariables extends TimedFlags implements ParseTree.VariableDel
   private boolean speakElementIds = false;
   private boolean countRepeatedSymbols = false;
   private boolean speakWindowNamesOnFocusMove = true;
+  private boolean speakContainerNames = true;
   private boolean textChangeRateUnlimited = false;
   private final boolean enableMediaControlHintForCall;
   private final boolean enableShortAndLongDurationsForSpecificApps;
@@ -883,6 +884,25 @@ public class GlobalVariables extends TimedFlags implements ParseTree.VariableDel
   /** Sets whether the window's name is spoken when focus moves into another window. */
   public void setSpeakWindowNamesOnFocusMove(boolean value) {
     speakWindowNamesOnFocusMove = value;
+  }
+
+  /** Returns whether in-app container names are spoken when focus moves into a new container. */
+  public boolean getSpeakContainerNames() {
+    return speakContainerNames;
+  }
+
+  /** Sets whether in-app container names are spoken when focus moves into a new container. */
+  public void setSpeakContainerNames(boolean value) {
+    speakContainerNames = value;
+  }
+
+  /**
+   * Returns the kept custom action title when the Keep current action setting is on and [node]
+   * supports the currently selected custom action, or null otherwise.
+   */
+  public @Nullable CharSequence getKeptActionTitleForNode(
+      @Nullable AccessibilityNodeInfoCompat node) {
+    return selectorController == null ? null : selectorController.getKeptActionTitleForNode(node);
   }
 
   /** Returns if TalkBack limits text change rate. */

@@ -94,6 +94,8 @@ import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics;
 import com.google.android.accessibility.talkback.audio.AudioDeviceRouter;
 import com.google.android.accessibility.talkback.compositor.Compositor;
 import com.google.android.accessibility.talkback.compositor.CompositorUtils;
+import com.google.android.accessibility.talkback.compositor.DeleteFeedback;
+import com.google.android.accessibility.talkback.compositor.PreparedFocusSpeech;
 import com.google.android.accessibility.talkback.contextmenu.ContextMenu;
 import com.google.android.accessibility.talkback.contextmenu.ContextMenuItem;
 import com.google.android.accessibility.talkback.contextmenu.ContextMenuItem.ContextMenuItemId;
@@ -135,6 +137,7 @@ import com.google.android.accessibility.utils.monitor.CollectionState;
 import com.google.android.accessibility.utils.monitor.ScreenMonitor;
 import com.google.android.accessibility.utils.output.FailoverTextToSpeech;
 import com.google.android.accessibility.utils.output.FeedbackItem;
+import com.google.android.accessibility.utils.output.PitchSpan;
 import com.google.android.accessibility.utils.output.SessionEqualizer;
 import com.google.android.accessibility.utils.output.SpeechController;
 import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions;
@@ -1340,8 +1343,10 @@ public class SelectorController implements UserInputEventListener {
         hint = context.getString(R.string.word_suggestions_hint);
       }
       case ACTIONS -> {
-        // Reset currentActionId to the default action.
-        resetActionMenuToDefault();
+        // Keep a matching custom action across silent contextual switches when enabled.
+        if (!keepCurrentActionEnabled() || !hasNonDefaultActionSelected()) {
+          resetActionMenuToDefault();
+        }
         actionDescription = getSelectorActionSettingsDescription();
         hint = getAdjustSelectedSettingGestures();
       }
@@ -1501,6 +1506,9 @@ public class SelectorController implements UserInputEventListener {
     actionsSwitchedAutomatically = false;
     Setting previousSetting = getCurrentSetting(context, prefs);
     updateSettingPref(context, newSetting);
+    if (newSetting != ACTIONS || announceType != AnnounceType.SILENCE) {
+      resetActionMenuToDefault();
+    }
     DescriptionAndHint descriptionAndHint = getSettingActionDescriptionAndHint(newSetting, eventId);
 
     // There's no setting needed to handle double-tap by default, reset it once setting changed.
@@ -1511,7 +1519,12 @@ public class SelectorController implements UserInputEventListener {
     doubleTapArmed =
         (newSetting == Setting.LIVE_RECOGNITION || newSetting == Setting.AI_ACTIONS)
             && announceType != AnnounceType.SILENCE;
-    requestServiceHandlesDoubleTap(EVENT_ID_UNTRACKED, doubleTapArmed);
+    boolean keptActionArmed =
+        newSetting == ACTIONS
+            && announceType == AnnounceType.SILENCE
+            && keepCurrentActionEnabled()
+            && hasNonDefaultActionSelected();
+    requestServiceHandlesDoubleTap(EVENT_ID_UNTRACKED, doubleTapArmed || keptActionArmed);
 
     if (TextUtils.isEmpty(descriptionAndHint.description)) {
       return;
@@ -1658,8 +1671,7 @@ public class SelectorController implements UserInputEventListener {
     }
     chosenTextEntity = null;
     clipboardHistorySetting.reset();
-    // Reset currentActionId to the default action.
-    resetActionMenuToDefault();
+    updateActionForNewFocus(nodeInfo);
 
     FocusActionInfo focusActionInfo = axFocused.focusActionInfo();
     if (focusActionInfo == null) {
@@ -3434,15 +3446,12 @@ public class SelectorController implements UserInputEventListener {
       return false;
     }
 
-    Optional<ContextMenuItem> item =
-        menuItems.stream()
-            .filter(i -> i.getContextMenuItemId().equals(currentActionId))
-            .findFirst();
-    if (item.isPresent()) {
+    @Nullable ContextMenuItem item = findMatchingAction(menuItems, currentActionId);
+    if (item != null) {
       analytics.onSelectorActionEvent(getCurrentSetting(context, prefs));
       // Telegram-based apps run some actions, such as Message options, and still return false, so
       // an offered action counts as supported whatever the app returns.
-      if (!item.get().onClickPerformed()) {
+      if (!item.onClickPerformed()) {
         LogUtils.w(TAG, "The app returned false for action %s", currentActionId);
       }
       return true;
@@ -3452,10 +3461,91 @@ public class SelectorController implements UserInputEventListener {
   }
 
   private void resetActionMenuToDefault() {
+    if (hasNonDefaultActionSelected()) {
+      PreparedFocusSpeech.clear();
+    }
     currentActionId =
         ContextMenuItemId.create(
             AccessibilityNodeInfoCompat.ACTION_CLICK,
             context.getString(R.string.shortcut_perform_click_action));
+  }
+
+  private boolean keepCurrentActionEnabled() {
+    return prefs.getBoolean(
+        context.getString(R.string.pref_selector_keep_current_action_key),
+        context.getResources().getBoolean(R.bool.pref_selector_keep_current_action_default));
+  }
+
+  private boolean hasNonDefaultActionSelected() {
+    return currentActionId != null
+        && currentActionId.itemId() != AccessibilityNodeInfoCompat.ACTION_CLICK;
+  }
+
+  private void updateActionForNewFocus(@Nullable AccessibilityNodeInfo nodeInfo) {
+    if (!keepCurrentActionEnabled() || !hasNonDefaultActionSelected() || nodeInfo == null) {
+      if (hasNonDefaultActionSelected()) {
+        requestServiceHandlesDoubleTap(EVENT_ID_UNTRACKED, false);
+      }
+      resetActionMenuToDefault();
+      return;
+    }
+    List<ContextMenuItem> actions =
+        nodeMenuCreator.getNodeMenuByRule(
+            RULE_CUSTOM_ACTION,
+            context,
+            AccessibilityNodeInfoCompat.wrap(nodeInfo),
+            /* includeAncestors= */ true);
+    @Nullable ContextMenuItem matched = findMatchingAction(actions, currentActionId);
+    if (matched != null) {
+      currentActionId = matched.getContextMenuItemId();
+      requestServiceHandlesDoubleTap(EVENT_ID_UNTRACKED, true);
+    } else {
+      requestServiceHandlesDoubleTap(EVENT_ID_UNTRACKED, false);
+      resetActionMenuToDefault();
+    }
+  }
+
+  /**
+   * Returns the matching custom action label on {@code node} when Keep current action is enabled
+   * and a non-default custom action is armed, or {@code null} otherwise.
+   */
+  public @Nullable CharSequence getKeptActionTitleForNode(
+      @Nullable AccessibilityNodeInfoCompat node) {
+    if (!keepCurrentActionEnabled() || !hasNonDefaultActionSelected() || node == null) {
+      return null;
+    }
+    List<ContextMenuItem> actions =
+        nodeMenuCreator.getNodeMenuByRule(
+            RULE_CUSTOM_ACTION, context, node, /* includeAncestors= */ true);
+    @Nullable ContextMenuItem matched = findMatchingAction(actions, currentActionId);
+    if (matched == null || TextUtils.isEmpty(matched.getTitle())) {
+      return null;
+    }
+    return matched.getTitle();
+  }
+
+  private static @Nullable ContextMenuItem findMatchingAction(
+      List<ContextMenuItem> menuItems, @Nullable ContextMenuItemId target) {
+    if (target == null || menuItems.isEmpty()) {
+      return null;
+    }
+    for (ContextMenuItem candidate : menuItems) {
+      if (candidate.getContextMenuItemId().equals(target)) {
+        return candidate;
+      }
+    }
+    String targetTitle = target.title() == null ? "" : target.title().trim();
+    if (targetTitle.isEmpty()) {
+      return null;
+    }
+    for (ContextMenuItem candidate : menuItems) {
+      CharSequence candidateTitle = candidate.getTitle();
+      if (!TextUtils.isEmpty(candidateTitle)
+          && candidateTitle.toString().trim().equalsIgnoreCase(targetTitle)) {
+        return candidate;
+      }
+    }
+    return null;
   }
 
   private void handleAdjustable(EventId eventId, boolean isNext) {
@@ -4288,9 +4378,12 @@ public class SelectorController implements UserInputEventListener {
         item = menuItems.get(ValueSteps.step(currentActionIndex, actionSize, isNext));
       }
       currentActionId = item.getContextMenuItemId();
+      PreparedFocusSpeech.clear();
       displayText = item.getTitle();
 
-      if (currentActionId.itemId() == AccessibilityNodeInfoCompat.ACTION_CLICK) {
+      boolean isDefaultAction =
+          currentActionId.itemId() == AccessibilityNodeInfoCompat.ACTION_CLICK;
+      if (isDefaultAction) {
         requestServiceHandlesDoubleTap(eventId, false);
       } else {
         // Actions request FLAG_SERVICE_HANDLES_DOUBLE_TAP to allow triggering by double-tap.
@@ -4301,13 +4394,24 @@ public class SelectorController implements UserInputEventListener {
         displayText = context.getString(R.string.value_unlabelled);
       }
 
+      CharSequence spokenText = displayText;
+      CharSequence overlayText = displayText;
+      if (isDefaultAction) {
+        CharSequence defaultLabel = context.getString(R.string.value_action_default);
+        CharSequence styledDefault =
+            DeleteFeedback.usesPitchChanges(context) ? PitchSpan.wrap(defaultLabel) : defaultLabel;
+        spokenText = CompositorUtils.joinCharSequences(displayText, styledDefault);
+        overlayText =
+            context.getString(R.string.template_action_default, displayText, defaultLabel);
+      }
+
       announceSetting(
           eventId,
-          displayText,
+          spokenText,
           item.getItemId() == R.id.typo_suggestions_menu
               ? context.getString(R.string.use_spelling_suggestion_hint)
               : context.getString(R.string.use_action_hint));
-      showQuickMenuActionOverlay(eventId, displayText);
+      showQuickMenuActionOverlay(eventId, overlayText);
     } else {
       // Actions, kept with Change reading control automatically off, with nothing focused.
       announceSetting(
@@ -4347,8 +4451,10 @@ public class SelectorController implements UserInputEventListener {
             context.getString(R.string.shortcut_perform_click_action)));
 
     int currentActionIndex = 0; // Point to the default action "Click".
+    @Nullable ContextMenuItem matched =
+        hasNonDefaultActionSelected() ? findMatchingAction(actions, currentActionId) : null;
     for (ContextMenuItem action : actions) {
-      if (action.getContextMenuItemId().equals(currentActionId)) {
+      if (action == matched) {
         currentActionIndex = menuItems.size();
       }
       menuItems.add(action);
