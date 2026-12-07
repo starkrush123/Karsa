@@ -154,7 +154,7 @@ class SentenceStreamBuffer(private val minSentenceChars: Int = DEFAULT_MIN_SENTE
   }
 
   companion object {
-    const val DEFAULT_MIN_SENTENCE_CHARS = 18
+    const val DEFAULT_MIN_SENTENCE_CHARS = 12
     private const val CJK_SENTENCE_ENDS = "。！？"
     private const val CLOSING_CHARS = "\"')]}»”’"
     private val ABBREVIATIONS =

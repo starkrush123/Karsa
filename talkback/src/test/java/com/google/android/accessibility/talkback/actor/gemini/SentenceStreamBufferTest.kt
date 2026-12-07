@@ -33,7 +33,7 @@ class SentenceStreamBufferTest {
     )
     assertEquals(
       listOf("Behind it is a green park with tall trees!"),
-      buffer.append(" with tall trees! Two people walk"),
+      buffer.append(" with tall trees! Two people walk nearby"),
     )
     assertEquals("Two people walk nearby", buffer.flush())
     assertNull(buffer.flush())
