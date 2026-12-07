@@ -38,8 +38,14 @@ import org.json.JSONObject
 
 /** How a screen request is worded, which depends on who answers it. */
 internal enum class PromptStyle {
-  /** The Gemini API, which handles the full format. */
+  /** The Gemini API, which handles the full JSON format with actions and top images. */
   CLOUD,
+
+  /**
+   * Online AI when only the summary is shown. Plain text skips unused UI element JSON and streams
+   * sentence by sentence immediately.
+   */
+  CLOUD_PLAIN,
 
   /**
    * A model on the phone. It is asked only for what the result screen shows. The controls list is
@@ -116,6 +122,7 @@ internal class ScreenOverviewRequester(
     val instructions =
       when (style) {
         PromptStyle.CLOUD -> OVERVIEW_INSTRUCTIONS
+        PromptStyle.CLOUD_PLAIN -> CLOUD_PLAIN_OVERVIEW_INSTRUCTIONS
         PromptStyle.ON_DEVICE -> ON_DEVICE_OVERVIEW_INSTRUCTIONS
         PromptStyle.ON_DEVICE_SHORT -> SHORT_OVERVIEW_INSTRUCTIONS
         PromptStyle.ON_DEVICE_PLAIN -> null
@@ -191,6 +198,7 @@ internal class ScreenOverviewRequester(
     val instructions =
       when (style) {
         PromptStyle.CLOUD -> QUERY_INSTRUCTIONS
+        PromptStyle.CLOUD_PLAIN -> PLAIN_QUERY_INSTRUCTIONS
         PromptStyle.ON_DEVICE -> ON_DEVICE_QUERY_INSTRUCTIONS
         PromptStyle.ON_DEVICE_SHORT -> SHORT_QUERY_INSTRUCTIONS
         PromptStyle.ON_DEVICE_PLAIN -> PLAIN_QUERY_INSTRUCTIONS
@@ -254,13 +262,20 @@ internal class ScreenOverviewRequester(
         Base64.encodeToString(screenshot, Base64.NO_WRAP),
         safetySettings,
       )
-    if (style != PromptStyle.ON_DEVICE_PLAIN) {
+    val isPlain = style == PromptStyle.ON_DEVICE_PLAIN || style == PromptStyle.CLOUD_PLAIN
+    if (!isPlain) {
       postData.getJSONObject("generationConfig").put("responseMimeType", "application/json")
     }
     val request = generation
     performRequest(
       postData,
       object : GeminiRestResponseCallback {
+        override fun onChunk(textDelta: String) {
+          if (style == PromptStyle.CLOUD_PLAIN && request == generation) {
+            listener.onChunk(textDelta)
+          }
+        }
+
         override fun onResponse(response: GeminiResponse) {
           val text = response.text()
           if (response.finishReason() != DataFieldUtils.FINISH_REASON_STOP || text == null) {
@@ -275,7 +290,7 @@ internal class ScreenOverviewRequester(
           if (BuildConfig.DEBUG) {
             Log.d(TAG, "Model answer (${text.length} characters): ${text.take(1500)}")
           }
-          if (style == PromptStyle.ON_DEVICE_PLAIN) {
+          if (isPlain) {
             if (text.isBlank()) {
               listener.onResponse(
                 FinishReason.ERROR_PARSING_RESULT,
@@ -366,6 +381,11 @@ internal class ScreenOverviewRequester(
 - "type": one of button, floating_action_button, text_field, header, checkbox, menu, slider, tab, link.
 - "parent_container": one of tab_bar, top_navigation, bottom_navigation, side_menu, filters, post, list_item, main_content.
 - "potentiallyMatchingNodes": a list of objects like {"uniqueId": 12}, with the numbers of the nodes that match the control, most likely first."""
+
+    private const val CLOUD_PLAIN_OVERVIEW_INSTRUCTIONS =
+      """You help a blind person who uses the TalkBack screen reader understand their phone screen. You get a screenshot and a numbered list of the accessibility nodes on the screen.
+
+Reply in plain text with 2 to 4 clear, detailed sentences describing what the screen is for and what is on it. Include important content that the node list does not describe, such as images, charts, or text in images. Do not list every element, and do not return JSON."""
 
     private const val OVERVIEW_INSTRUCTIONS =
       """You help a blind person who uses the TalkBack screen reader understand their phone screen. You get a screenshot and a numbered list of the accessibility nodes on the screen.

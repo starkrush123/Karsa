@@ -83,6 +83,11 @@ public class DataFieldUtils {
   static final String FINISH_REASON_UNSPECIFIED = "FINISH_REASON_UNSPECIFIED";
   static final String FINISH_REASON_STOP = "STOP";
 
+  // Matches Claude's standard native cap and Gemini's high-resolution vision budget without
+  // losing readability on small UI text.
+  static final int MAX_UPLOAD_IMAGE_DIMENSION = 1568;
+  static final int UPLOAD_JPEG_QUALITY = 82;
+
   private DataFieldUtils() {}
 
   public static JSONArray createSafetySettingsJson(
@@ -127,16 +132,40 @@ public class DataFieldUtils {
   }
 
   /**
-   * Compresses a {@link Bitmap} to a base64 representation encoded as a byte array. It returns null
-   * if compression fails.
+   * Scales {@code image} down proportionally so its longer side is at most {@code maxLongEdge},
+   * returning {@code image} unchanged when it already fits.
+   */
+  static Bitmap scaleDownIfNeeded(Bitmap image, int maxLongEdge) {
+    int width = image.getWidth();
+    int height = image.getHeight();
+    int longest = Math.max(width, height);
+    if (longest <= maxLongEdge || width <= 0 || height <= 0) {
+      return image;
+    }
+    float scale = (float) maxLongEdge / longest;
+    int targetWidth = Math.max(1, Math.round(width * scale));
+    int targetHeight = Math.max(1, Math.round(height * scale));
+    return Bitmap.createScaledBitmap(image, targetWidth, targetHeight, /* filter= */ true);
+  }
+
+  /**
+   * Compresses a {@link Bitmap} to a JPEG byte array, scaling oversized captures to at most {@link
+   * #MAX_UPLOAD_IMAGE_DIMENSION} pixels on the longer side. Returns null if compression fails.
    */
   public static byte[] encodeImageToByteArray(Bitmap image) {
-    ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-    if (!image.compress(CompressFormat.JPEG, 80, byteArrayOutputStream)) {
-      LogUtils.e(TAG, "Bitmap compression failed!");
-      return null;
+    Bitmap prepared = scaleDownIfNeeded(image, MAX_UPLOAD_IMAGE_DIMENSION);
+    try {
+      ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+      if (!prepared.compress(CompressFormat.JPEG, UPLOAD_JPEG_QUALITY, byteArrayOutputStream)) {
+        LogUtils.e(TAG, "Bitmap compression failed!");
+        return null;
+      }
+      return byteArrayOutputStream.toByteArray();
+    } finally {
+      if (prepared != image && !prepared.isRecycled()) {
+        prepared.recycle();
+      }
     }
-    return byteArrayOutputStream.toByteArray();
   }
 
   // Compresses images for AI requests off the main thread, one at a time. The thread ends when it

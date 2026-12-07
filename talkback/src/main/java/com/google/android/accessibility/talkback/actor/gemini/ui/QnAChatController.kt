@@ -28,6 +28,12 @@ import kotlinx.coroutines.flow.StateFlow
  * Q&A vs Screen Q&A.
  */
 interface QnAChatController {
+  /** Called with accumulated text while a follow-up Q&A answer is streaming in. */
+  fun onImageQnaStreamingChunk(message: String) {}
+
+  /** Updates the initial description message text while the initial description streams in. */
+  fun updateInitialDescription(message: String) {}
+
   /** Called with a new response from the model. */
   fun onImageQnaResponse(message: String)
 

@@ -94,6 +94,7 @@ public class ImageCaptionResultBottomSheet {
   private ImageCaptionBottomSheetPagerAdapter currentAdapter;
   private byte[] imageBytesForQna;
   private GeminiChatMetricProcessor chatMetrics;
+  @Nullable private Runnable onDismissCancelStream;
 
   ImageCaptionResultBottomSheet(
       TalkBackService service,
@@ -216,6 +217,11 @@ public class ImageCaptionResultBottomSheet {
     service.registerDialog(dialog, /* hasEditText= */ false);
     dialog.setOnDismissListener(
         dialogInterface -> {
+          Runnable cancelStream = onDismissCancelStream;
+          onDismissCancelStream = null;
+          if (cancelStream != null) {
+            cancelStream.run();
+          }
           UiState state = controller.getUiState().getValue();
           if (state instanceof UiState.Chatting chatting) {
             List<ImageQnaMessage> messages = chatting.getMessages();
@@ -246,6 +252,25 @@ public class ImageCaptionResultBottomSheet {
         });
 
     return dialog;
+  }
+
+  public void setOnDismissCancelStream(@Nullable Runnable cancelStream) {
+    onDismissCancelStream = cancelStream;
+  }
+
+  public void updateStreamingDescription(String text) {
+    if (currentAdapter == null) {
+      return;
+    }
+    currentAdapter.updateStreamingDescription(text);
+  }
+
+  public void onImageQnaStreamingChunk(String message) {
+    if (currentAdapter == null) {
+      LogUtils.d(TAG, "Can't find the adapter.");
+      return;
+    }
+    currentAdapter.onImageQnaStreamingChunk(message);
   }
 
   public void onImageQnaResponse(String message) {
@@ -284,6 +309,8 @@ public class ImageCaptionResultBottomSheet {
     @Nullable final Result imageDescriptionResult;
     @Nullable final Result iconLabelResult;
     @Nullable final Result ocrTextResult;
+    @Nullable String streamingDescriptionText;
+    @Nullable ImageCaptionResultViewHolder captionResultViewHolder;
 
     final ImageQnaChatAdapter imageQnaChatAdapter;
 
@@ -383,9 +410,14 @@ public class ImageCaptionResultBottomSheet {
     @Override
     public void onBindViewHolder(@NonNull ViewHolder viewHolder, int position) {
       if (viewHolder instanceof ImageCaptionResultViewHolder imageCaptionResultViewHolder) {
+        captionResultViewHolder = imageCaptionResultViewHolder;
         // Page of the image captioning result.
         imageCaptionResultViewHolder.setIsScreenDescription(isScreenDescription);
-        imageCaptionResultViewHolder.setImageDescriptionResult(imageDescriptionResult);
+        if (streamingDescriptionText != null) {
+          imageCaptionResultViewHolder.setStreamingDescriptionText(streamingDescriptionText);
+        } else {
+          imageCaptionResultViewHolder.setImageDescriptionResult(imageDescriptionResult);
+        }
         imageCaptionResultViewHolder.setIconDetectionResult(iconLabelResult);
         imageCaptionResultViewHolder.setOcrResult(ocrTextResult);
 
@@ -573,6 +605,18 @@ public class ImageCaptionResultBottomSheet {
       controller.onNewCommand(question, imageBytesForQna, isVoiceInput);
     }
 
+    void updateStreamingDescription(String text) {
+      streamingDescriptionText = text;
+      controller.updateInitialDescription(text);
+      if (captionResultViewHolder != null) {
+        captionResultViewHolder.setStreamingDescriptionText(text);
+      }
+    }
+
+    void onImageQnaStreamingChunk(String message) {
+      controller.onImageQnaStreamingChunk(message);
+    }
+
     void onImageQnaResponse(String message) {
       controller.onImageQnaResponse(message);
     }
@@ -715,6 +759,15 @@ public class ImageCaptionResultBottomSheet {
       // Remove the newline at the end of the result from Gemini, as it causes forward line
       // granularity to not work correctly.
       imageDescriptionResultView.setText(imageDescriptionResult.text().toString().trim());
+    }
+
+    void setStreamingDescriptionText(String text) {
+      if (TextUtils.isEmpty(text)) {
+        imageDescriptionResultView.setVisibility(GONE);
+        return;
+      }
+      imageDescriptionResultView.setVisibility(VISIBLE);
+      imageDescriptionResultView.setText(text.trim());
     }
 
     void setIconDetectionResult(@Nullable Result iconLabelResult) {

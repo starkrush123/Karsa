@@ -172,9 +172,13 @@ internal class GeminiLiveSession(
     if (!answerStarted && !content.optBoolean("generationComplete")) return
     if (response.accept(content)) {
       LogUtils.d(TAG, "Answer complete %d ms after its frame", SystemClock.elapsedRealtime() - lastRequest)
-      // Transcript that is still on its way is part of the answer.
       handler.removeCallbacks(finish)
-      handler.postDelayed(finish, SETTLE_MS)
+      if (content.optBoolean("turnComplete")) {
+        finishAnswer()
+      } else {
+        // Brief settle window for any outputTranscription chunk arriving right after generationComplete.
+        handler.postDelayed(finish, SETTLE_MS)
+      }
     }
   }
 
@@ -240,8 +244,8 @@ internal class GeminiLiveSession(
         "google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent"
     private const val API_KEY_HEADER = "x-goog-api-key"
     private const val NORMAL_CLOSURE = 1000
-    /** How long to wait after the end of the turn for transcript still on its way. */
-    private const val SETTLE_MS = 800L
+    /** How long to wait after generationComplete for trailing transcript still on its way. */
+    private const val SETTLE_MS = 200L
     private const val TAG = "LiveRecognition"
 
     private val client: OkHttpClient by lazy {

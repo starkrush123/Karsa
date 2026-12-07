@@ -98,6 +98,11 @@ object AiResultOutput {
     }
   }
 
+  /** Returns whether [requestId] is spoken, without removing it. */
+  @JvmStatic
+  @Synchronized
+  fun peekSpoken(requestId: Int): Boolean = requestId in spoken
+
   /** Returns whether the result of [requestId] is spoken, and forgets the request. */
   @JvmStatic
   @Synchronized

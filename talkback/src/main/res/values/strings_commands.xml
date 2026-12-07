@@ -102,6 +102,13 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> shortcut</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> shortcuts</item>
     </plurals>
+    <!-- Hint of the search field at the top of the AI model picker dialog. [CHAR LIMIT=40] -->
+    <string name="ai_models_search_hint" tools:ignore="MissingTranslation">Search models</string>
+    <!-- Spoken after AI model search results are listed in the model picker dialog. [CHAR LIMIT=NONE] -->
+    <plurals name="ai_models_search_results" tools:ignore="MissingTranslation">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> model</item>
+        <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> models</item>
+    </plurals>
     <!-- Title of the settings entry and screen with braille display and braille keyboard settings. [CHAR LIMIT=40] -->
     <string name="title_pref_braille">Braille</string>
     <!-- Title of the settings entry and screen for automatic image descriptions, describing the screen and live recognition. [CHAR LIMIT=40] -->

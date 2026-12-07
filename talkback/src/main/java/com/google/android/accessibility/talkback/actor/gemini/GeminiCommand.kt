@@ -25,6 +25,9 @@ import com.google.android.accessibility.talkback.actor.gemini.screenqa.OverviewR
 
 /** Called back when the Gemini model has a response */
 interface GeminiResponseCallback<T> {
+  /** Called on the main thread when a streamed text delta arrives before the final response. */
+  fun onChunk(textDelta: String) {}
+
   fun onResponse(finishReason: FinishReason, response: T)
 
   fun onError(errorReason: ErrorReason)

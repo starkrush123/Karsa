@@ -112,4 +112,9 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> pintasan</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> pintasan</item>
     </plurals>
+    <string name="ai_models_search_hint">Cari model</string>
+    <plurals name="ai_models_search_results">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> model</item>
+        <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> model</item>
+    </plurals>
 </resources>

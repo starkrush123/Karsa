@@ -86,7 +86,8 @@ object AiService {
    * response format, and the service's own sampling settings are used.
    */
   @Throws(JSONException::class)
-  fun toChatRequest(geminiRequest: JSONObject, model: String): JSONObject {
+  @JvmOverloads
+  fun toChatRequest(geminiRequest: JSONObject, model: String, stream: Boolean = false): JSONObject {
     val content = JSONArray()
     val parts = geminiRequest.getJSONArray("contents").getJSONObject(0).getJSONArray("parts")
     for (i in 0 until parts.length()) {
@@ -102,9 +103,14 @@ object AiService {
       }
     }
     // No temperature: Gemini's requests ask for 0, which recent Claude models refuse.
-    return JSONObject()
-      .put("model", model)
-      .put("messages", JSONArray().put(JSONObject().put("role", "user").put("content", content)))
+    val request =
+      JSONObject()
+        .put("model", model)
+        .put("messages", JSONArray().put(JSONObject().put("role", "user").put("content", content)))
+    if (stream) {
+      request.put("stream", true)
+    }
+    return request
   }
 
   /** Whether the Gemini [request] asks for a JSON answer. */
@@ -119,7 +125,7 @@ object AiService {
   fun parseChatResponse(response: JSONObject, wantsJson: Boolean): DataFieldUtils.GeminiResponse {
     val choice = response.getJSONArray("choices").getJSONObject(0)
     val message = choice.optJSONObject("message")
-    val raw = message?.let { textOf(it.opt("content")) }.orEmpty()
+    val raw = message?.let { extractContentText(it.opt("content")) }.orEmpty()
     val text = if (wantsJson) LocalGemmaRunner.extractJson(raw) else raw.trim()
     val finish = choice.optString("finish_reason", FINISH_STOP)
     val builder = DataFieldUtils.GeminiResponse.builder()
@@ -137,7 +143,7 @@ object AiService {
   }
 
   // Content is a string, or with some services a list of parts.
-  private fun textOf(content: Any?): String =
+  internal fun extractContentText(content: Any?): String =
     when (content) {
       is String -> content
       is JSONArray ->

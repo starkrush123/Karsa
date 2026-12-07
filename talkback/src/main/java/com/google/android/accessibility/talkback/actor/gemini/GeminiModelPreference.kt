@@ -19,7 +19,6 @@ package com.google.android.accessibility.talkback.actor.gemini
 import android.os.Handler
 import android.os.Looper
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import com.google.android.accessibility.talkback.BuildConfig
@@ -89,18 +88,22 @@ object GeminiModelPreference {
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
     val chosen = GeminiModel.chosen(prefs)
     val models = AiModels.withChosen(listed, chosen)
-    val ids = listOf("") + models.map { it.id }
-    val labels =
-      listOf(context.getString(R.string.gemini_model_automatic)) +
-        models.map { if (it.name == it.id) it.id else "${it.name}, ${it.id}" }
-    AlertDialog.Builder(context)
-      .setTitle(R.string.title_pref_gemini_model)
-      .setSingleChoiceItems(labels.toTypedArray(), ids.indexOf(chosen).coerceAtLeast(0)) { dialog, which ->
-        GeminiModel.setChosen(prefs, ids[which])
-        updateSummary(preference)
-        dialog.dismiss()
-      }
-      .setNegativeButton(android.R.string.cancel, null)
-      .show()
+    val options =
+      listOf(
+        AiModelPickerDialog.Option(
+          id = "",
+          label = context.getString(R.string.gemini_model_automatic),
+          pinnedWhenEmpty = true,
+        )
+      ) + models.map(AiModelPickerDialog::choiceOption)
+    AiModelPickerDialog.show(
+      context = context,
+      title = context.getString(R.string.title_pref_gemini_model),
+      options = options,
+      selectedId = chosen,
+    ) { option ->
+      GeminiModel.setChosen(prefs, option.id)
+      updateSummary(preference)
+    }
   }
 }

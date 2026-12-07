@@ -91,7 +91,9 @@ public class GeminiRestEndpoint implements GeminiEndpoint {
               SharedPreferences settings = SharedPreferencesUtils.getSharedPreferences(context);
               LocalModelManager localModels = LocalModelManager.Companion.get(context);
               if (!localModels.answersRequests()) {
-                return PromptStyle.CLOUD;
+                return GeminiConfiguration.screenOverviewEndpointEnabled(context)
+                    ? PromptStyle.CLOUD
+                    : PromptStyle.CLOUD_PLAIN;
               }
               LocalModel model = localModels.activeModel();
               if (model != null && !model.getWritesJson()) {
@@ -251,6 +253,13 @@ public class GeminiRestEndpoint implements GeminiEndpoint {
           postData,
           new GeminiRestResponseCallback() {
             @Override
+            public void onChunk(String textDelta) {
+              if (bridge == null && generation == commonRequestGeneration) {
+                geminiResponseListener.onChunk(textDelta);
+              }
+            }
+
+            @Override
             public void onResponse(GeminiResponse response) {
               if (response.finishReason() != null
                   && response.finishReason().equals(FINISH_REASON_STOP)) { // Positive acknowledge
@@ -331,6 +340,11 @@ public class GeminiRestEndpoint implements GeminiEndpoint {
         apiKey(),
         postData,
         new GeminiRestResponseCallback() {
+          @Override
+          public void onChunk(String textDelta) {
+            listener.onChunk(textDelta);
+          }
+
           @Override
           public void onResponse(GeminiResponse response) {
             if (FINISH_REASON_STOP.equals(response.finishReason())

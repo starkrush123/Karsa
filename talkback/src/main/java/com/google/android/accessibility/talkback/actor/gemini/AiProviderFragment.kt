@@ -226,24 +226,29 @@ class AiProviderFragment : TalkbackBaseFragment() {
   private fun showModels(listed: List<GeminiModel.Choice>) {
     val chosen = provider.model(prefs)
     val models = AiModels.withChosen(listed, chosen)
-    val labels =
-      listOf(getString(R.string.ai_provider_enter_model)) +
-        models.map { if (it.name == it.id) it.id else "${it.name}, ${it.id}" }
-    AlertDialog.Builder(requireContext())
-      .setTitle(getString(R.string.title_pref_gemini_model_of, getString(provider.label)))
-      .setSingleChoiceItems(labels.toTypedArray(), models.indexOfFirst { it.id == chosen } + 1) { dialog, which ->
-        dialog.dismiss()
-        if (which == 0) {
-          askModel()
-        } else {
-          provider.setModel(prefs, models[which - 1].id)
-          // As when the model is typed: a service set up now is used if none in use is.
-          AiProvider.afterSetUpChanged(prefs, provider)
-          build()
-        }
+    val options =
+      listOf(
+        AiModelPickerDialog.Option(
+          id = ENTER_MODEL_OPTION_ID,
+          label = getString(R.string.ai_provider_enter_model),
+          pinnedWhenEmpty = true,
+        )
+      ) + models.map(AiModelPickerDialog::choiceOption)
+    AiModelPickerDialog.show(
+      context = requireContext(),
+      title = getString(R.string.title_pref_gemini_model_of, getString(provider.label)),
+      options = options,
+      selectedId = chosen.ifEmpty { null },
+    ) { option ->
+      if (option.id == ENTER_MODEL_OPTION_ID) {
+        askModel()
+      } else {
+        provider.setModel(prefs, option.id)
+        // As when the model is typed: a service set up now is used if none in use is.
+        AiProvider.afterSetUpChanged(prefs, provider)
+        build()
       }
-      .setNegativeButton(android.R.string.cancel, null)
-      .show()
+    }
   }
 
   private fun askModel() {
@@ -267,6 +272,7 @@ class AiProviderFragment : TalkbackBaseFragment() {
 
   companion object {
     const val ARG_PROVIDER = "provider"
+    private const val ENTER_MODEL_OPTION_ID = "__enter_model__"
     private val executor = Executors.newSingleThreadExecutor()
     private val main = Handler(Looper.getMainLooper())
   }

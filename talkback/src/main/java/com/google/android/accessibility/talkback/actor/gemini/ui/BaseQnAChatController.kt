@@ -39,12 +39,15 @@ open class BaseQnAChatController(
     MutableStateFlow(UiState.Chatting(listOf(), isLoading = true))
   override val uiState = _uiState.asStateFlow()
 
+  private var hasStreamingReply = false
+
   override fun onNewCommand(command: String, imageBytesForQna: ByteArray, isVoiceInput: Boolean) {
     val state = uiState.value
     if (state !is UiState.Chatting) {
       LogUtils.e(TAG, "Invalid state for onNewCommand: not in chatting state")
       return
     }
+    hasStreamingReply = false
 
     val questionWithHistory =
       DataFieldUtils.appendHistoryToImageQna(context, command, state.messages, action)
@@ -84,7 +87,43 @@ open class BaseQnAChatController(
     addNewMessage(isLoading = false, userMessage, modelMessage)
   }
 
+  override fun onImageQnaStreamingChunk(message: String) {
+    val state = uiState.value
+    if (state !is UiState.Chatting) return
+    val oldMessages = state.messages
+    val updated =
+      if (hasStreamingReply && oldMessages.isNotEmpty()) {
+        oldMessages.dropLast(1) + ImageQnaMessage(ImageQnaChatAdapter.TYPE_MODEL_MESSAGE, message)
+      } else {
+        hasStreamingReply = true
+        oldMessages + ImageQnaMessage(ImageQnaChatAdapter.TYPE_MODEL_MESSAGE, message)
+      }
+    _uiState.value = UiState.Chatting(updated, isLoading = false)
+  }
+
+  override fun updateInitialDescription(message: String) {
+    val state = uiState.value
+    if (state !is UiState.Chatting || state.messages.isEmpty()) return
+    val first = state.messages[0]
+    if (first.viewType != ImageQnaChatAdapter.TYPE_MODEL_MESSAGE) return
+    val replacement =
+      ImageQnaMessage(ImageQnaChatAdapter.TYPE_MODEL_MESSAGE, message)
+        .setThumbUp(first.isThumbUp)
+        .setThumbDown(first.isThumbDown)
+    val updated = listOf(replacement) + state.messages.drop(1)
+    _uiState.value = UiState.Chatting(updated, state.isLoading)
+  }
+
   override fun onImageQnaResponse(message: String) {
+    val state = uiState.value
+    if (hasStreamingReply && state is UiState.Chatting && state.messages.isNotEmpty()) {
+      hasStreamingReply = false
+      val updated =
+        state.messages.dropLast(1) + ImageQnaMessage(ImageQnaChatAdapter.TYPE_MODEL_MESSAGE, message)
+      _uiState.value = UiState.Chatting(updated, isLoading = false)
+      return
+    }
+    hasStreamingReply = false
     val modelMessage =
       ImageQnaMessage(ImageQnaChatAdapter.TYPE_MODEL_MESSAGE).apply { text = message }
     addNewMessage(isLoading = false, modelMessage)

@@ -85,6 +85,8 @@ public class BottomSheetResultOverlay {
       Result iconLabelResult,
       Result ocrTextResult,
       boolean screenDescription) {
+    requestDismissDialog();
+    imageCaptionResultBottomSheet.setOnDismissCancelStream(null);
     var controller =
         new ImageQnAChatController(
             context,
@@ -104,11 +106,59 @@ public class BottomSheetResultOverlay {
     dialog.show();
   }
 
+  /**
+   * Opens the result bottom sheet as soon as the first streamed sentence arrives and cancels the
+   * in-flight stream if the user closes the sheet before completion.
+   */
+  public void showStreamingImageCaptionResultBottomSheet(
+      byte[] imageBytes,
+      String initialText,
+      boolean screenDescription,
+      @Nullable Runnable onCancelStream) {
+    requestDismissDialog();
+    imageCaptionResultBottomSheet.setOnDismissCancelStream(onCancelStream);
+    Result initialResult = Result.create(IMAGE_DESCRIPTION, initialText);
+    var controller =
+        new ImageQnAChatController(
+            context,
+            pipeline,
+            screenDescription ? Action.SCREEN_QNA : Action.IMAGE_QNA,
+            Arrays.asList(initialResult, null, null));
+    dialog =
+        imageCaptionResultBottomSheet.getBottomSheetDialog(
+            controller,
+            imageBytes,
+            initialResult,
+            /* iconLabelResult= */ null,
+            /* ocrTextResult= */ null,
+            screenDescription);
+
+    dialog.getWindow().setType(LayoutParams.TYPE_ACCESSIBILITY_OVERLAY);
+    dialog.show();
+  }
+
+  public void updateStreamingDescription(String text) {
+    imageCaptionResultBottomSheet.updateStreamingDescription(text);
+  }
+
+  public void finishStreamingDescription(String finalText) {
+    imageCaptionResultBottomSheet.setOnDismissCancelStream(null);
+    imageCaptionResultBottomSheet.updateStreamingDescription(finalText);
+  }
+
+  public void setOnDismissCancelStream(@Nullable Runnable cancelStream) {
+    imageCaptionResultBottomSheet.setOnDismissCancelStream(cancelStream);
+  }
+
   public void requestDismissDialog() {
     if (dialog != null && dialog.isShowing()) {
       dialog.dismiss();
       dialog = null;
     }
+  }
+
+  public void onImageQnaStreamingChunk(String message) {
+    imageCaptionResultBottomSheet.onImageQnaStreamingChunk(message);
   }
 
   /**
@@ -117,6 +167,7 @@ public class BottomSheetResultOverlay {
    * @param message The response of image Q&A.
    */
   public void onImageQnaResponse(String message) {
+    imageCaptionResultBottomSheet.setOnDismissCancelStream(null);
     imageCaptionResultBottomSheet.onImageQnaResponse(message);
   }
 

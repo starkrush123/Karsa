@@ -32,10 +32,17 @@ class ImageQuestions(context: Context, announce: Consumer<String>) {
     LocalGemmaRequestPerformer(context.applicationContext, announce, false, AiUse.DESCRIPTIONS)
 
   /**
-   * Asks [prompt] about [jpeg], base64 JPEG. [done] gets the answer, or the failure, which is null
+   * Asks [prompt] about [jpeg], base64 JPEG. [onChunk] receives streamed text deltas on the main
+   * thread when the service streams. [done] gets the final answer, or the failure, which is null
    * when the request was cancelled, on the main thread.
    */
-  fun ask(prompt: String, jpeg: String, done: (String?, GeminiFailure?) -> Unit) {
+  @JvmOverloads
+  fun ask(
+    prompt: String,
+    jpeg: String,
+    onChunk: (String) -> Unit = {},
+    done: (String?, GeminiFailure?) -> Unit,
+  ) {
     val parts =
       JSONArray()
         .put(JSONObject().put("text", prompt))
@@ -46,6 +53,8 @@ class ImageQuestions(context: Context, announce: Consumer<String>) {
       "",
       request,
       object : GeminiRestRequestPerformer.GeminiRestResponseCallback {
+        override fun onChunk(textDelta: String) = onChunk(textDelta)
+
         override fun onResponse(response: DataFieldUtils.GeminiResponse) {
           val text = response.text()?.trim().orEmpty()
           if (text.isEmpty()) done(null, GeminiFailure.other("Empty answer")) else done(text, null)

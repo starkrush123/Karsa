@@ -149,6 +149,9 @@ object AiUsePreference {
     }
   }
 
+  private const val SETTINGS_MODEL_OPTION_ID = "__settings_model__"
+  private const val ENTER_MODEL_OPTION_ID = "__enter_model__"
+
   private fun showModels(
     fragment: PreferenceFragmentCompat,
     preference: Preference,
@@ -160,35 +163,43 @@ object AiUsePreference {
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
     val chosen = if (use.chosenService(prefs) == service) use.chosenModel(prefs) else null
     val label = context.getString(service.label)
-    val labels =
+    val options =
       listOf(
-        context.getString(R.string.ai_use_settings_model, label),
-        context.getString(R.string.ai_provider_enter_model),
-      ) + models.map { if (it.name == it.id) it.id else "${it.name}, ${it.id}" }
-    val checked =
+        AiModelPickerDialog.Option(
+          id = SETTINGS_MODEL_OPTION_ID,
+          label = context.getString(R.string.ai_use_settings_model, label),
+          pinnedWhenEmpty = true,
+        ),
+        AiModelPickerDialog.Option(
+          id = ENTER_MODEL_OPTION_ID,
+          label = context.getString(R.string.ai_provider_enter_model),
+          pinnedWhenEmpty = true,
+        ),
+      ) + models.map(AiModelPickerDialog::choiceOption)
+    val selectedId =
       when (chosen) {
-        null -> -1
-        "" -> 0
-        else -> models.indexOfFirst { it.id == chosen }.let { if (it < 0) 1 else it + 2 }
+        null -> null
+        "" -> SETTINGS_MODEL_OPTION_ID
+        else -> if (models.any { it.id == chosen }) chosen else ENTER_MODEL_OPTION_ID
       }
-    AlertDialog.Builder(context)
-      .setTitle(context.getString(R.string.title_pref_gemini_model_of, label))
-      .setSingleChoiceItems(labels.toTypedArray(), checked) { dialog, which ->
-        dialog.dismiss()
-        when (which) {
-          0 -> {
-            use.setChoice(prefs, service)
-            refresh(preference, use)
-          }
-          1 -> askModel(fragment, preference, use, service, chosen.orEmpty())
-          else -> {
-            use.setChoice(prefs, service, models[which - 2].id)
-            refresh(preference, use)
-          }
+    AiModelPickerDialog.show(
+      context = context,
+      title = context.getString(R.string.title_pref_gemini_model_of, label),
+      options = options,
+      selectedId = selectedId,
+    ) { option ->
+      when (option.id) {
+        SETTINGS_MODEL_OPTION_ID -> {
+          use.setChoice(prefs, service)
+          refresh(preference, use)
+        }
+        ENTER_MODEL_OPTION_ID -> askModel(fragment, preference, use, service, chosen.orEmpty())
+        else -> {
+          use.setChoice(prefs, service, option.id)
+          refresh(preference, use)
         }
       }
-      .setNegativeButton(android.R.string.cancel, null)
-      .show()
+    }
   }
 
   private fun askModel(

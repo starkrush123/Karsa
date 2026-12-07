@@ -71,6 +71,7 @@ import com.google.android.accessibility.talkback.actor.gemini.AiService
 import com.google.android.accessibility.talkback.actor.gemini.AiUse
 import com.google.android.accessibility.talkback.actor.gemini.GeminiConfiguration
 import com.google.android.accessibility.talkback.actor.gemini.GeminiApiKey
+import com.google.android.accessibility.talkback.actor.gemini.SentenceStreamBuffer
 import com.google.android.accessibility.talkback.actor.gemini.local.LocalModelManager
 import com.google.android.accessibility.talkback.actor.gemini.local.ModelStage
 import com.google.android.accessibility.talkback.actor.gemini.local.ModelTranslation
@@ -742,6 +743,7 @@ class LiveRecognitionActivity : ComponentActivity() {
             }
           }
         }
+        var skipNextAiResult = false
         val requests =
           RequestDescriber(
             prompt = { modes, above, asked ->
@@ -752,9 +754,47 @@ class LiveRecognitionActivity : ComponentActivity() {
             ask = { prompt, jpeg, done ->
               // The prompt was just made with this bridge, or without one.
               val translation = bridge
+              val streamBuffer = if (!onDevice && translation == null) SentenceStreamBuffer() else null
+              var streamedAny = false
               tones.onRequest()
-              questions.ask(prompt, jpeg) { answer, failure ->
-                tones.onRequestEnd(answer != null)
+              questions.ask(
+                prompt,
+                jpeg,
+                onChunk = { delta ->
+                  if (streamBuffer == null || generation != token || !resumed || dictating || PauseController.isPaused()) {
+                    return@ask
+                  }
+                  val sentences = streamBuffer.append(delta)
+                  for (sentence in sentences) {
+                    if (RecognitionAnnouncements.isNone(sentence)) continue
+                    if (!streamedAny) {
+                      val speech = TalkBackService.getInstance()?.speechController
+                      val canSpeakNow =
+                        speech != null && !speech.isSpeaking && !RecentUserInput.isRecent()
+                      if (canSpeakNow && announcements.shouldSpeak(SOURCE_AI, sentence, SystemClock.elapsedRealtime())) {
+                        streamedAny = true
+                        tones.onRequestEnd(true)
+                        status.text = streamBuffer.fullText()
+                        speak(sentence, false)
+                      }
+                    } else {
+                      status.text = streamBuffer.fullText()
+                      speak(sentence, false)
+                    }
+                  }
+                },
+              ) { answer, failure ->
+                if (!streamedAny) tones.onRequestEnd(answer != null)
+                if (streamedAny) {
+                  val tail = streamBuffer?.flush()
+                  if (!tail.isNullOrEmpty() && !RecognitionAnnouncements.isNone(tail) && generation == token && resumed && !dictating && !PauseController.isPaused()) {
+                    status.text = streamBuffer?.fullText().orEmpty()
+                    speak(tail, false)
+                  }
+                  skipNextAiResult = true
+                  done(answer, failure)
+                  return@ask
+                }
                 if (answer == null || translation == null || RecognitionAnnouncements.isNone(answer)) {
                   done(answer, failure)
                 } else {
@@ -766,7 +806,13 @@ class LiveRecognitionActivity : ComponentActivity() {
             // The on-device model takes the next frame as soon as it is free; a service is paid for.
             minIntervalMs = if (onDevice) 0 else GeminiLiveSession.REQUEST_INTERVAL_MS,
             maxResultAgeMs = REQUEST_MAX_RESULT_AGE_MS,
-            onResult = onResult,
+            onResult = { text ->
+              if (skipNextAiResult) {
+                skipNextAiResult = false
+              } else {
+                onResult(text)
+              }
+            },
             // A cancelled request said why itself, such as the phone being low on memory.
             onFailure = { stopAi(it?.userMessage(this)) },
           )
@@ -843,14 +889,14 @@ class LiveRecognitionActivity : ComponentActivity() {
               lastColors = now
               measureColors(frame, colors, colorAnnouncer, token, now)
             }
-            // Gemini takes a frame every few seconds at most, so most frames are only read for text.
+            // Capture immediately when AI is ready for a frame instead of waiting on the OCR cadence.
             val ai = requestModes.isNotEmpty() && describer?.canRequest() == true
-            if (now - lastFrame < FRAME_INTERVAL_MS || !(text || ai) ||
-                !processing.compareAndSet(false, true)) {
+            val textReady = text && now - lastFrame >= FRAME_INTERVAL_MS
+            if (!(textReady || ai) || !processing.compareAndSet(false, true)) {
               return@setAnalyzer
             }
             took = true
-            lastFrame = now
+            if (textReady) lastFrame = now
             val raw = frame.toBitmap()
             val rotation = frame.imageInfo.rotationDegrees
             val bitmap = if (rotation == 0) raw else Bitmap.createBitmap(raw, 0, 0, raw.width, raw.height,
@@ -859,7 +905,7 @@ class LiveRecognitionActivity : ComponentActivity() {
               bitmap.compress(Bitmap.CompressFormat.JPEG, JPEG_QUALITY, it)
               Base64.encodeToString(it.toByteArray(), Base64.NO_WRAP)
             }
-            handler.post { processFrame(bitmap, jpeg, token, now) }
+            handler.post { processFrame(bitmap, jpeg, textReady, token, now) }
           } catch (e: Throwable) {
             LogUtils.e(TAG, "Frame failed: %s", e.javaClass.simpleName)
             // Includes OutOfMemoryError, which would otherwise stop the screen reader.
@@ -929,12 +975,18 @@ class LiveRecognitionActivity : ComponentActivity() {
 
   private fun cameraFailed() { stopRecognition(); report(R.string.live_recognition_camera_error) }
 
-  private fun processFrame(bitmap: Bitmap, jpeg: String?, token: Int, capturedAt: Long) {
+  private fun processFrame(
+    bitmap: Bitmap,
+    jpeg: String?,
+    runText: Boolean,
+    token: Int,
+    capturedAt: Long,
+  ) {
     fun release() { bitmap.recycle(); processing.set(false) }
     if (generation != token || !resumed) { release(); return }
     val modes = requestModes
     if (jpeg != null && modes.isNotEmpty()) describer?.describe(jpeg, modes, pointAbove, modelQuestion)
-    if (RecognitionMode.TEXT !in enabled) { release(); return }
+    if (!runText || RecognitionMode.TEXT !in enabled) { release(); return }
     try {
       recognizerUsed = true
       recognizer.process(bitmap, 0)
@@ -1017,7 +1069,7 @@ class LiveRecognitionActivity : ComponentActivity() {
     /** How long the progress tones play for a request to a service, as for Describe image. */
     private const val SERVICE_TONES_MS = 35_000L
     private const val FRAME_INTERVAL_MS = 1_000L
-    private const val CHECK_INTERVAL_MS = 500L
+    private const val CHECK_INTERVAL_MS = 150L
     private const val LIGHT_SETTLE_MS = 1000L
     /** How often the Light level tone follows the camera. */
     private const val LIGHT_TONE_INTERVAL_MS = 50L

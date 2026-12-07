@@ -16,6 +16,7 @@
 
 package com.google.android.accessibility.talkback.actor.gemini;
 
+import static com.google.android.accessibility.talkback.Feedback.Focus.Action.MUTE_NEXT_FOCUS;
 import static com.google.android.accessibility.talkback.PrimesController.TimerAction.GEMINI_ON_DEVICE_RESPONSE_LATENCY;
 import static com.google.android.accessibility.talkback.PrimesController.TimerAction.GEMINI_RESPONSE_LATENCY;
 import static com.google.android.accessibility.talkback.actor.gemini.GeminiActor.ErrorReason.BITMAP_COMPRESSION_FAIL;
@@ -50,6 +51,7 @@ import com.google.android.accessibility.talkback.actor.gemini.local.ModelStage;
 import com.google.android.accessibility.talkback.actor.gemini.local.OnDeviceAiSettings;
 import com.google.android.accessibility.utils.SharedPreferencesUtils;
 import com.google.android.accessibility.utils.output.FeedbackItem;
+import com.google.android.accessibility.utils.output.SpeechController;
 import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions;
 import com.google.android.accessibility.talkback.Feedback;
 import com.google.android.accessibility.talkback.Feedback.GeminiRequest;
@@ -78,9 +80,11 @@ import com.google.android.accessibility.talkback.imagecaption.Result;
 import com.google.android.libraries.accessibility.utils.log.LogUtils;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.function.Consumer;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -203,6 +207,7 @@ public class GeminiActor {
   // map when it reaches the maximum value(REQUEST_ID_MAP_CAPACITY).
   // TODO: Consider to remove this protection scheme in the future.
   private final Map<Integer, Boolean> requestIdMap = new HashMap<>();
+  private final Set<Integer> streamedRequestIds = new HashSet<>();
   private static final int REQUEST_ID_MAP_CAPACITY = 100;
 
   private AiFeatureDownloadCallback aiFeatureDownloadCallback =
@@ -302,10 +307,82 @@ public class GeminiActor {
     analytics.onGeminiEvent(
         TalkBackAnalytics.GEMINI_REQUEST, /* serverSide= */ true, /* manualRequest= */ true);
     startTime = SystemClock.uptimeMillis();
+    SentenceStreamBuffer streamBuffer = new SentenceStreamBuffer();
+    boolean[] streamedSpeech = {false};
+    boolean[] sheetOpened = {false};
+    boolean[] cancelledByUser = {false};
     GeminiResponseListener responseListener =
         new GeminiResponseListener() {
           @Override
+          public void onChunk(String textDelta) {
+            if (cancelledByUser[0]) {
+              return;
+            }
+            List<String> sentences = streamBuffer.append(textDelta);
+            String accumulated = streamBuffer.fullText();
+            if (sheetOpened[0]) {
+              bottomSheetResultOverlay.updateStreamingDescription(accumulated);
+            }
+            for (String sentence : sentences) {
+              if (!streamedSpeech[0]) {
+                streamedSpeech[0] = true;
+                progressTonePlayer.stop();
+                if (!AiResultOutput.peekSpoken(requestId) && isSupportImageQna(requestId)) {
+                  sheetOpened[0] = true;
+                  pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.focus(MUTE_NEXT_FOCUS));
+                  bottomSheetResultOverlay.showStreamingImageCaptionResultBottomSheet(
+                      cachedImageMap.get(requestId),
+                      accumulated,
+                      /* screenDescription= */ false,
+                      () -> {
+                        cancelledByUser[0] = true;
+                        cachedImageMap.remove(requestId);
+                        requestIdMap.remove(requestId);
+                        AiResultOutput.takeSpoken(requestId);
+                        cancelStreamingRequest();
+                        responseImageCaptionResult(
+                            requestId,
+                            "",
+                            /* isSuccess= */ false,
+                            ErrorReason.JOB_CANCELLED,
+                            /* manualTrigger= */ true);
+                      });
+                }
+                speakStreamedSentence(sentence, /* isFirst= */ true);
+              } else {
+                speakStreamedSentence(sentence, /* isFirst= */ false);
+              }
+            }
+          }
+
+          @Override
           public void onResponse(FinishReason finishReason, String text) {
+            if (cancelledByUser[0]) {
+              progressTonePlayer.stop();
+              cachedImageMap.remove(requestId);
+              requestIdMap.remove(requestId);
+              AiResultOutput.takeSpoken(requestId);
+              responseImageCaptionResult(
+                  requestId, "", /* isSuccess= */ false, ErrorReason.JOB_CANCELLED, /* manualTrigger= */ true);
+              return;
+            }
+            if (finishReason == STOP && streamedSpeech[0]) {
+              String tail = streamBuffer.flush();
+              if (!TextUtils.isEmpty(tail)) {
+                speakStreamedSentence(tail, /* isFirst= */ false);
+              }
+              String resolved = !TextUtils.isEmpty(text) ? text.trim() : streamBuffer.fullText();
+              if (sheetOpened[0]) {
+                bottomSheetResultOverlay.finishStreamingDescription(resolved);
+              }
+              rememberStreamedRequest(requestId);
+              handleImageCaptionResponse(
+                  requestId, finishReason, resolved, /* manualTrigger= */ true);
+              return;
+            }
+            if (streamedSpeech[0] && sheetOpened[0]) {
+              bottomSheetResultOverlay.finishStreamingDescription(streamBuffer.fullText());
+            }
             // Instead of providing direct feedback, #handleImageCaptionResponse will send the
             // result to the pipeline and rearrange it in ImageCaptioner. For use cases other than
             // image captioning, we need another method to handle the result.
@@ -314,6 +391,18 @@ public class GeminiActor {
 
           @Override
           public void onError(ErrorReason errorReason) {
+            if (cancelledByUser[0]) {
+              progressTonePlayer.stop();
+              cachedImageMap.remove(requestId);
+              requestIdMap.remove(requestId);
+              AiResultOutput.takeSpoken(requestId);
+              responseImageCaptionResult(
+                  requestId, "", /* isSuccess= */ false, ErrorReason.JOB_CANCELLED, /* manualTrigger= */ true);
+              return;
+            }
+            if (streamedSpeech[0] && sheetOpened[0]) {
+              bottomSheetResultOverlay.finishStreamingDescription(streamBuffer.fullText());
+            }
             handleImageCaptionErrorResponse(requestId, errorReason, /* manualTrigger= */ true);
           }
         };
@@ -323,6 +412,9 @@ public class GeminiActor {
         image,
         /* recycle= */ false,
         imageBytes -> {
+          if (imageBytes != null) {
+            cachedImageMap.put(requestId, imageBytes);
+          }
           if (geminiEndpoint.createRequestGeminiCommand(
               new CommonRequest(
                   action, text, imageBytes, /* manualTrigger= */ true, responseListener))) {
@@ -334,7 +426,8 @@ public class GeminiActor {
             progressTonePlayer.stop();
             aiCoreEndpoint.cancelCommand();
             startProgressTones();
-            cachedImageMap.put(requestId, imageBytes);
+          } else {
+            cachedImageMap.remove(requestId);
           }
         });
   }
@@ -374,10 +467,77 @@ public class GeminiActor {
     analytics.onGeminiEvent(
         TalkBackAnalytics.GEMINI_REQUEST, /* serverSide= */ true, /* manualRequest= */ true);
     startTime = SystemClock.uptimeMillis();
+    SentenceStreamBuffer streamBuffer = new SentenceStreamBuffer();
+    boolean[] streamedSpeech = {false};
+    boolean[] sheetOpened = {false};
+    boolean[] cancelledByUser = {false};
+    boolean canStreamScreenSheet =
+        TextUtils.isEmpty(query)
+            && !GeminiConfiguration.screenOverviewEndpointEnabled(context)
+            && GeminiConfiguration.screenOverviewEnabled(context);
     var responseListener =
         new GeminiResponseCallback<OverviewResponse>() {
           @Override
+          public void onChunk(String textDelta) {
+            if (cancelledByUser[0] || !canStreamScreenSheet) {
+              return;
+            }
+            List<String> sentences = streamBuffer.append(textDelta);
+            String accumulated = streamBuffer.fullText();
+            if (sheetOpened[0]) {
+              bottomSheetResultOverlay.updateStreamingDescription(accumulated);
+            }
+            for (String sentence : sentences) {
+              if (!streamedSpeech[0]) {
+                streamedSpeech[0] = true;
+                progressTonePlayer.stop();
+                if (!AiResultOutput.peekSpoken(requestId) && isSupportImageQna(requestId)) {
+                  sheetOpened[0] = true;
+                  pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.focus(MUTE_NEXT_FOCUS));
+                  bottomSheetResultOverlay.showStreamingImageCaptionResultBottomSheet(
+                      imageBytes,
+                      accumulated,
+                      /* screenDescription= */ true,
+                      () -> {
+                        cancelledByUser[0] = true;
+                        requestIdMap.remove(requestId);
+                        AiResultOutput.takeSpoken(requestId);
+                        cancelStreamingRequest();
+                      });
+                }
+                speakStreamedSentence(sentence, /* isFirst= */ true);
+              } else {
+                speakStreamedSentence(sentence, /* isFirst= */ false);
+              }
+            }
+          }
+
+          @Override
           public void onResponse(FinishReason finishReason, OverviewResponse response) {
+            if (cancelledByUser[0]) {
+              progressTonePlayer.stop();
+              requestIdMap.remove(requestId);
+              AiResultOutput.takeSpoken(requestId);
+              return;
+            }
+            if (finishReason == STOP
+                && streamedSpeech[0]
+                && response instanceof OverviewResponse.Success success) {
+              String tail = streamBuffer.flush();
+              if (!TextUtils.isEmpty(tail)) {
+                speakStreamedSentence(tail, /* isFirst= */ false);
+              }
+              String resolved = success.getOverview().getSummary();
+              if (sheetOpened[0]) {
+                bottomSheetResultOverlay.finishStreamingDescription(resolved);
+              }
+              rememberStreamedRequest(requestId);
+              handleScreenOverviewResponse(requestId, finishReason, response);
+              return;
+            }
+            if (streamedSpeech[0] && sheetOpened[0]) {
+              bottomSheetResultOverlay.finishStreamingDescription(streamBuffer.fullText());
+            }
             // Instead of providing direct feedback, #handleImageCaptionResponse will send the
             // result to the pipeline and rearrange it in ImageCaptioner. For use cases other than
             // image captioning, we need another method to handle the result.
@@ -386,6 +546,15 @@ public class GeminiActor {
 
           @Override
           public void onError(ErrorReason errorReason) {
+            if (cancelledByUser[0]) {
+              progressTonePlayer.stop();
+              requestIdMap.remove(requestId);
+              AiResultOutput.takeSpoken(requestId);
+              return;
+            }
+            if (streamedSpeech[0] && sheetOpened[0]) {
+              bottomSheetResultOverlay.finishStreamingDescription(streamBuffer.fullText());
+            }
             handleScreenOverviewErrorResponse(requestId, errorReason);
           }
         };
@@ -421,10 +590,39 @@ public class GeminiActor {
    * @param imageBytes The image to be associated with the Gemini session.
    */
   public void requestImageQna(Action action, String text, byte[] imageBytes) {
+    SentenceStreamBuffer streamBuffer = new SentenceStreamBuffer();
+    boolean[] streamedSpeech = {false};
+    boolean[] cancelledByUser = {false};
     GeminiResponseListener responseListener =
         new GeminiResponseListener() {
           @Override
+          public void onChunk(String textDelta) {
+            if (cancelledByUser[0]) {
+              return;
+            }
+            List<String> sentences = streamBuffer.append(textDelta);
+            String accumulated = streamBuffer.fullText();
+            if (streamedSpeech[0] && !TextUtils.isEmpty(accumulated)) {
+              bottomSheetResultOverlay.onImageQnaStreamingChunk(accumulated);
+            }
+            for (String sentence : sentences) {
+              if (!streamedSpeech[0]) {
+                streamedSpeech[0] = true;
+                progressTonePlayer.stop();
+                bottomSheetResultOverlay.onImageQnaStreamingChunk(accumulated);
+                speakStreamedSentence(sentence, /* isFirst= */ true);
+              } else {
+                speakStreamedSentence(sentence, /* isFirst= */ false);
+              }
+            }
+          }
+
+          @Override
           public void onResponse(FinishReason finishReason, String text) {
+            if (cancelledByUser[0]) {
+              progressTonePlayer.stop();
+              return;
+            }
             // TODO: Add error handling for Gemini responses.
             switch (finishReason) {
               case STOP ->
@@ -450,12 +648,23 @@ public class GeminiActor {
               // Response blocked, or a failure the endpoint could not explain.
               text = context.getString(R.string.gemini_error_message);
             }
-            speak(text);
+            if (finishReason == STOP && streamedSpeech[0]) {
+              String tail = streamBuffer.flush();
+              if (!TextUtils.isEmpty(tail)) {
+                speakStreamedSentence(tail, /* isFirst= */ false);
+              }
+            } else {
+              speak(text);
+            }
             bottomSheetResultOverlay.onImageQnaResponse(text);
           }
 
           @Override
           public void onError(ErrorReason errorReason) {
+            if (cancelledByUser[0]) {
+              progressTonePlayer.stop();
+              return;
+            }
             switch (errorReason) {
               case UNSUPPORTED ->
                   analytics.onGeminiFailEvent(
@@ -499,6 +708,11 @@ public class GeminiActor {
         new CommonRequest(action, text, imageBytes, /* manualTrigger= */ true, responseListener))) {
       progressTonePlayer.stop();
       aiCoreEndpoint.cancelCommand();
+      bottomSheetResultOverlay.setOnDismissCancelStream(
+          () -> {
+            cancelledByUser[0] = true;
+            cancelStreamingRequest();
+          });
       startProgressTones();
     }
   }
@@ -588,6 +802,7 @@ public class GeminiActor {
     // Clear all caches once there is an image used by the image caption result dialog.
     cachedImageMap.clear();
 
+    boolean alreadyStreamed = streamedRequestIds.remove(requestId);
     if (isScreenDescription && !GeminiConfiguration.screenOverviewEnabled(context)) {
       LogUtils.d(TAG, "Screen description is disabled");
       return;
@@ -597,7 +812,9 @@ public class GeminiActor {
       CharSequence caption =
           ImageCaptionUtils.constructCaptionTextForManually(
               context, imageDescriptionResult, iconLabelResult, ocrTextResult);
-      speak(caption);
+      if (!alreadyStreamed) {
+        speak(caption);
+      }
       requestIdMap.remove(requestId);
       AiResultOutput.deliver(
           requestId, TextUtils.isEmpty(caption) ? null : caption.toString().trim());
@@ -605,14 +822,16 @@ public class GeminiActor {
     }
 
     if (isSupportImageQna(requestId)) {
-      mainHandler.post(
-          () ->
-              bottomSheetResultOverlay.showImageCaptionResultBottomSheet(
-                  image,
-                  imageDescriptionResult,
-                  iconLabelResult,
-                  ocrTextResult,
-                  isScreenDescription));
+      if (!alreadyStreamed) {
+        mainHandler.post(
+            () ->
+                bottomSheetResultOverlay.showImageCaptionResultBottomSheet(
+                    image,
+                    imageDescriptionResult,
+                    iconLabelResult,
+                    ocrTextResult,
+                    isScreenDescription));
+      }
     } else {
       mainHandler.post(
           () ->
@@ -633,6 +852,7 @@ public class GeminiActor {
             result.response().getClass().getSimpleName(),
             GeminiConfiguration.screenOverviewEnabled(context),
             isSupportImageQna(result.requestId())));
+    boolean alreadyStreamed = streamedRequestIds.remove(result.requestId());
     boolean spoken = AiResultOutput.takeSpoken(result.requestId());
     if (GeminiConfiguration.screenOverviewEnabled(context)) {
       if (result.response() instanceof OverviewResponse.Error error) {
@@ -641,14 +861,18 @@ public class GeminiActor {
         AiResultOutput.deliver(result.requestId(), null);
       } else if (spoken) {
         if (result.response() instanceof OverviewResponse.Success overview) {
-          speak(overview.getOverview().getSummary());
+          if (!alreadyStreamed) {
+            speak(overview.getOverview().getSummary());
+          }
           AiResultOutput.deliver(result.requestId(), overview.getOverview().getSummary());
         } else {
           AiResultOutput.deliver(result.requestId(), null);
         }
       } else if (isSupportImageQna(result.requestId())) {
-        mainHandler.post(
-            () -> bottomSheetResultOverlay.showScreenOverviewResultBottomSheet(result));
+        if (!alreadyStreamed) {
+          mainHandler.post(
+              () -> bottomSheetResultOverlay.showScreenOverviewResultBottomSheet(result));
+        }
       } else {
         // Dialog result without the Q&A feature.
         if (result.response() instanceof OverviewResponse.Success overview) {
@@ -684,6 +908,7 @@ public class GeminiActor {
       aiCoreEndpoint.onUnbind();
     }
     cachedImageMap.clear();
+    streamedRequestIds.clear();
     AiResultOutput.clear();
   }
 
@@ -916,6 +1141,37 @@ public class GeminiActor {
       requestIdMap.remove(requestId);
     }
     progressTonePlayer.stop();
+  }
+
+  private void rememberStreamedRequest(int requestId) {
+    if (streamedRequestIds.size() >= REQUEST_ID_MAP_CAPACITY) {
+      streamedRequestIds.clear();
+    }
+    streamedRequestIds.add(requestId);
+  }
+
+  private void cancelStreamingRequest() {
+    progressTonePlayer.stop();
+    if (geminiEndpoint != null) {
+      geminiEndpoint.cancelCommand();
+    }
+    if (context instanceof TalkBackService service && service.getSpeechController() != null) {
+      service.getSpeechController().interrupt(/* stopTtsSpeechCompletely= */ false);
+    }
+  }
+
+  private void speakStreamedSentence(CharSequence text, boolean isFirst) {
+    int queueMode =
+        isFirst
+            ? SpeechController.QUEUE_MODE_INTERRUPT_AND_UNINTERRUPTIBLE_BY_NEW_SPEECH
+            : SpeechController.QUEUE_MODE_UNINTERRUPTIBLE_BY_NEW_SPEECH;
+    pipeline.returnFeedback(
+        EVENT_ID_UNTRACKED,
+        Feedback.speech(
+            text,
+            SpeakOptions.create()
+                .setQueueMode(queueMode)
+                .setFlags(FeedbackItem.FLAG_FORCE_FEEDBACK_ALL)));
   }
 
   /**

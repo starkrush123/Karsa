@@ -106,6 +106,7 @@ import com.google.android.accessibility.talkback.actor.gemini.DataFieldUtils;
 import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.ErrorReason;
 import com.google.android.accessibility.talkback.actor.gemini.GeminiActor.FinishReason;
 import com.google.android.accessibility.talkback.actor.gemini.GeminiOptInDialog;
+import com.google.android.accessibility.talkback.actor.gemini.local.LocalModelManager;
 import com.google.android.accessibility.talkback.actor.gemini.ui.AiQuestionDialog;
 import com.google.android.accessibility.talkback.dictation.KarsaDictation;
 import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics;
@@ -1104,24 +1105,38 @@ public class ImageCaptioner extends Handler
     boolean hasCaptionRequest = false;
     CaptionNodeType captionNodeType =
         getCaptionNodeType(service, focusedNode, /* needSizeCheck= */ false);
-    // Text recognition
-    if (isUserRequested || needAutomaticTextRecognition(service, prefs, captionNodeType)) {
-      addCaptionRequest(requestId, focusedNode, screens.croppedScreenCapture(), isUserRequested);
-      hasCaptionRequest = true;
-    } else {
-      // No need to perform text recognition.
+    // For online AI descriptions, skip eager local OCR and icon detection so they do not compete
+    // for CPU during upload and streaming; run them as fallback only if online AI fails.
+    boolean deferLocalCaptioners =
+        isUserRequested
+            && !isToAiCore
+            && !LocalModelManager.Companion.get(service).answersRequests();
+    if (deferLocalCaptioners) {
+      captionResult.deferredLocalCaptioners = true;
+      captionResult.croppedBitmap = screens.croppedScreenCapture();
+      captionResult.blockedBitmap = screens.blockedScreenCapture();
       captionResult.setOcrText(null);
-    }
-
-    // Icon detection
-    if (iconAnnotationsDetector != null
-        && (isUserRequested || needAutomaticIconDetection(service, prefs, captionNodeType))) {
-      addIconDetectionRequest(
-          requestId, focusedNode, screens.blockedScreenCapture(), isUserRequested);
-      hasCaptionRequest = true;
-    } else {
-      // No need to perform icon detection
       captionResult.setIconLabel(null);
+    } else {
+      // Text recognition
+      if (isUserRequested || needAutomaticTextRecognition(service, prefs, captionNodeType)) {
+        addCaptionRequest(requestId, focusedNode, screens.croppedScreenCapture(), isUserRequested);
+        hasCaptionRequest = true;
+      } else {
+        // No need to perform text recognition.
+        captionResult.setOcrText(null);
+      }
+
+      // Icon detection
+      if (iconAnnotationsDetector != null
+          && (isUserRequested || needAutomaticIconDetection(service, prefs, captionNodeType))) {
+        addIconDetectionRequest(
+            requestId, focusedNode, screens.blockedScreenCapture(), isUserRequested);
+        hasCaptionRequest = true;
+      } else {
+        // No need to perform icon detection
+        captionResult.setIconLabel(null);
+      }
     }
 
     // Image description with Gemini
@@ -2323,11 +2338,39 @@ public class ImageCaptioner extends Handler
     AccessibilityNode targetNode = null;
 
     if (captionResult != null) {
+      if (Objects.equals(errorReason, ErrorReason.JOB_CANCELLED)) {
+        captionResult.recycleAndClearScreenshots();
+        captionResults.removeCaptionResult(requestId);
+        if (captionResults.isEmpty()) {
+          removeMessages(MSG_RESULT_TIMEOUT);
+        }
+        screenshotRequests.performNextRequest(captionResult.screenshotRequest);
+        return true;
+      }
       targetNode = captionResult.node;
       captionResult.isGeminiFinishedWithError = !isSuccess;
 
       if (Objects.equals(errorReason, ErrorReason.NETWORK_ERROR)) {
         captionResult.isNetworkError = true;
+      }
+
+      // Online AI failed: run deferred local OCR and icon detection now as fallback.
+      if (manualTrigger && !isSuccess && captionResult.deferredLocalCaptioners) {
+        captionResult.deferredLocalCaptioners = false;
+        AccessibilityNodeInfoCompat fallbackNode =
+            captionResult.node == null ? null : captionResult.node.getCompat();
+        if (fallbackNode != null
+            && captionResult.croppedBitmap != null
+            && !captionResult.croppedBitmap.isRecycled()) {
+          captionResult.isOcrFinished = false;
+          addCaptionRequest(requestId, fallbackNode, captionResult.croppedBitmap, true);
+          if (iconAnnotationsDetector != null
+              && captionResult.blockedBitmap != null
+              && !captionResult.blockedBitmap.isRecycled()) {
+            captionResult.isIconDetectionFinished = false;
+            addIconDetectionRequest(requestId, fallbackNode, captionResult.blockedBitmap, true);
+          }
+        }
       }
     }
 
@@ -2597,6 +2640,9 @@ public class ImageCaptioner extends Handler
     private boolean isImageDescriptionByGemini;
     private boolean isGeminiFinishedWithError;
     private boolean isNetworkError;
+    private boolean deferredLocalCaptioners;
+    @Nullable private Bitmap croppedBitmap;
+    @Nullable private Bitmap blockedBitmap;
 
     private CaptionResult(
         ScreenshotCaptureRequest screenshotRequest, AccessibilityNode node, boolean isUserRequest) {
@@ -2631,6 +2677,8 @@ public class ImageCaptioner extends Handler
             }
           });
       screenshots.clear();
+      croppedBitmap = null;
+      blockedBitmap = null;
     }
 
     private void setOcrText(Result ocrTextResult) {
