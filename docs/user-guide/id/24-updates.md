@@ -40,10 +40,10 @@ Nonaktifkan **Periksa pembaruan secara otomatis** untuk hanya memeriksa dengan *
 
 1. Ketuk notifikasi **Pembaruan Karsa tersedia**, atau pilih **Instal** pada dialog **Periksa pembaruan**.
 2. Pada kali pertama, Android membuka setelan yang mengizinkan Karsa menginstal aplikasi, dan Karsa menampilkan "Izinkan Karsa menginstal aplikasi, lalu coba perbarui lagi". Aktifkan setelan tersebut, kembali, dan ulangi langkah 1.
-3. Karsa menampilkan "Mengunduh pembaruan" dan progres unduhan di notifikasi: persentase, serta sisa waktu setelah beberapa detik, seperti "40%, 1 menit 20 detik tersisa".
-4. Setelah unduhan selesai pada Android 12 ke atas, Karsa menginstal pembaruan tanpa membuka dialog penginstalan saat sistem mengizinkan pembaruan senyap. Pada Android versi lebih lama, atau saat sistem meminta konfirmasi Anda, dialog penginstalan Android terbuka dan Anda memilih **Perbarui** atau **Instal**.
+3. Karsa menampilkan progres unduhan di notifikasi: persentase, serta sisa waktu setelah beberapa detik, seperti "40%, 1 menit 20 detik tersisa". Saat Anda memulai unduhan dari **Periksa pembaruan**, Karsa juga menampilkan dialog progres unduhan berisi bilah progres dan tombol **Sembunyikan** agar unduhan lanjut di latar belakang.
+4. Setelah unduhan selesai pada Android 12 ke atas, Karsa menginstal pembaruan tanpa membuka dialog penginstalan saat sistem mengizinkan pembaruan senyap. Pada Android versi lebih lama, pada perangkat Xiaomi dengan MIUI atau HyperOS, atau saat sistem menolak sesi pembaruan senyap, Karsa menampilkan dialog **Instal pembaruan Karsa** di atas layar saat ini. Pilih **Instal** untuk membuka penginstal sistem, lalu konfirmasi pembaruan di sana.
 
-Karsa akan dimulai ulang dengan build baru dan setelan yang sama. Jika dialog penginstalan tidak terbuka, misalnya karena layar mati saat mengunduh, ketuk notifikasi **Pembaruan Karsa telah diunduh**. Notifikasi ini hilang setelah 10 menit.
+Karsa akan dimulai ulang dengan build baru dan setelan yang sama. Jika penginstal sistem tidak terbuka, misalnya karena layar mati saat mengunduh atau sistem memblokir pop-up dari latar belakang, ketuk notifikasi **Pembaruan Karsa telah diunduh**. Notifikasi ini hilang setelah 10 menit.
 
 Karsa hanya menginstal build Karsa yang ditandatangani dengan kunci Karsa. Jika file yang diunduh bukan build resmi, Karsa menampilkan "Unduhan bukan build dari aplikasi ini, sehingga tidak diinstal". Jika koneksi terputus, Karsa mencoba ulang hingga lima kali dan melanjutkan unduhan dari titik berhenti. Jika unduhan tetap gagal, Karsa menampilkan "Tidak dapat mengunduh pembaruan". Menginstal ulang build yang sama sebelum Karsa dimulai ulang akan melanjutkan unduhan tersebut.
 

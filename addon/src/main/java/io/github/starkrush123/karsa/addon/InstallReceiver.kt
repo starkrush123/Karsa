@@ -28,26 +28,61 @@ import android.widget.Toast
 /** Receives the status of an update's install session. */
 class InstallReceiver : BroadcastReceiver() {
   override fun onReceive(context: Context, intent: Intent) {
-    when (val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)) {
+    val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
+    val sessionId = intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, 0)
+    val statusMessage = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)
+    when (status) {
       PackageInstaller.STATUS_PENDING_USER_ACTION -> {
+        AddonUpdater.recordUserPrompted(sessionId)
         val confirm =
           if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             intent.getParcelableExtra(Intent.EXTRA_INTENT, Intent::class.java)
           } else {
             @Suppress("DEPRECATION") intent.getParcelableExtra(Intent.EXTRA_INTENT)
           }
+        if (confirm == null) {
+          if (!AddonUpdater.tryFallbackInstall(context, sessionId)) {
+            AddonUpdater.deleteStagedApk(context)
+            failed(context, status)
+          }
+          return
+        }
         try {
           // The add-on's screen is in front, which lets it open Android's confirmation.
-          context.startActivity(confirm?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) ?: return failed(context, status))
+          context.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         } catch (e: ActivityNotFoundException) {
-          failed(context, status)
+          if (!AddonUpdater.tryFallbackInstall(context, sessionId)) {
+            AddonUpdater.deleteStagedApk(context)
+            failed(context, status)
+          }
         }
       }
       // Android stops the add-on to replace it.
-      PackageInstaller.STATUS_SUCCESS -> {}
-      PackageInstaller.STATUS_FAILURE_ABORTED -> {}
+      PackageInstaller.STATUS_SUCCESS -> AddonUpdater.deleteStagedApk(context)
+      PackageInstaller.STATUS_FAILURE_ABORTED -> {
+        if (
+          AddonUpdater.shouldFallbackToSystemInstaller(
+            status,
+            statusMessage,
+            AddonUpdater.wasUserPrompted(sessionId),
+          ) && AddonUpdater.tryFallbackInstall(context, sessionId)
+        ) {
+          return
+        }
+        AddonUpdater.deleteStagedApk(context)
+      }
       else -> {
-        Log.w("KarsaAddonUpdate", "Install status $status: ${intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)}")
+        if (
+          AddonUpdater.shouldFallbackToSystemInstaller(
+            status,
+            statusMessage,
+            AddonUpdater.wasUserPrompted(sessionId),
+          ) && AddonUpdater.tryFallbackInstall(context, sessionId)
+        ) {
+          return
+        }
+        AddonUpdater.deleteStagedApk(context)
+        Log.w("KarsaAddonUpdate", "Install status $status: $statusMessage")
         failed(context, status)
       }
     }

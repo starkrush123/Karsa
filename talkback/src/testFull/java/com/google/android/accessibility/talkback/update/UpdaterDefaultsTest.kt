@@ -17,17 +17,26 @@
 package com.google.android.accessibility.talkback.update
 
 import android.Manifest
+import android.content.Intent
+import android.content.pm.ActivityInfo
+import android.content.pm.ApplicationInfo
+import android.content.pm.PackageInfo
+import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
+import android.content.pm.ResolveInfo
+import android.net.Uri
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.migration.AppIdMove
 import com.google.android.accessibility.talkback.migration.AppIdMove.InstallKind
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
@@ -88,5 +97,104 @@ class UpdaterDefaultsTest {
         Updater.createInstallSessionParams(AppIdMove.NEW_PACKAGE, InstallKind.MOVE)
       )
     assertTrue(installer.mySessions.any { it.sessionId == freshId })
+  }
+
+  @Test
+  fun isStockMiuiOrHyperOs_requiresXiaomiHardwareAndMiuiSystemPackage() {
+    val context = RuntimeEnvironment.getApplication()
+    val shadowPm = shadowOf(context.packageManager)
+
+    // Custom ROM on Xiaomi hardware has no MIUI packages and keeps silent updates.
+    assertFalse(Updater.isStockMiuiOrHyperOs(context, manufacturer = "Xiaomi", brand = "POCO"))
+    assertFalse(Updater.isStockMiuiOrHyperOs(context, manufacturer = "Google", brand = "google"))
+
+    shadowPm.installPackage(PackageInfo().apply { packageName = "com.miui.securitycenter" })
+
+    assertTrue(Updater.isStockMiuiOrHyperOs(context, manufacturer = "Xiaomi", brand = "Redmi"))
+    assertTrue(Updater.isStockMiuiOrHyperOs(context, manufacturer = "Xiaomi", brand = "POCO"))
+    assertFalse(Updater.isStockMiuiOrHyperOs(context, manufacturer = "Google", brand = "google"))
+  }
+
+  @Test
+  fun shouldFallbackToSystemInstaller_distinguishesSystemRejectionFromUserCancel() {
+    assertTrue(
+      Updater.shouldFallbackToSystemInstaller(
+        status = PackageInstaller.STATUS_FAILURE_ABORTED,
+        statusMessage = "INSTALL_FAILED_ABORTED: Permission denied",
+        userWasPrompted = false,
+      )
+    )
+    assertTrue(
+      Updater.shouldFallbackToSystemInstaller(
+        status = PackageInstaller.STATUS_FAILURE,
+        statusMessage = "INSTALL_FAILED_ABORTED: Permission denied",
+        userWasPrompted = false,
+      )
+    )
+    assertTrue(
+      Updater.shouldFallbackToSystemInstaller(
+        status = PackageInstaller.STATUS_FAILURE_ABORTED,
+        statusMessage = null,
+        userWasPrompted = false,
+      )
+    )
+    assertFalse(
+      Updater.shouldFallbackToSystemInstaller(
+        status = PackageInstaller.STATUS_FAILURE_ABORTED,
+        statusMessage = null,
+        userWasPrompted = true,
+      )
+    )
+    assertFalse(
+      Updater.shouldFallbackToSystemInstaller(
+        status = PackageInstaller.STATUS_FAILURE_CONFLICT,
+        statusMessage = "INSTALL_FAILED_UPDATE_INCOMPATIBLE",
+        userWasPrompted = false,
+      )
+    )
+    assertFalse(
+      Updater.shouldFallbackToSystemInstaller(
+        status = PackageInstaller.STATUS_SUCCESS,
+        statusMessage = null,
+        userWasPrompted = false,
+      )
+    )
+  }
+
+  @Test
+  fun buildSystemInstallerIntent_prefersExportedSystemInstallerAndGrantsReadUriPermission() {
+    val context = RuntimeEnvironment.getApplication()
+    val apkUri = Uri.parse("content://${context.packageName}.providers.FileProvider/updates/karsa.apk")
+
+    val fallback = Updater.buildSystemInstallerIntent(context, apkUri)
+    assertEquals(Intent.ACTION_VIEW, fallback.action)
+    assertNull(fallback.component)
+    assertTrue((fallback.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION) != 0)
+    assertTrue((fallback.flags and Intent.FLAG_ACTIVITY_NEW_TASK) != 0)
+
+    val systemResolve =
+      ResolveInfo().apply {
+        activityInfo =
+          ActivityInfo().apply {
+            packageName = "com.miui.global.packageinstaller"
+            name = "com.android.packageinstaller.InstallStart"
+            exported = true
+            applicationInfo =
+              ApplicationInfo().apply {
+                packageName = "com.miui.global.packageinstaller"
+                flags = ApplicationInfo.FLAG_SYSTEM
+              }
+          }
+      }
+    val matchIntent =
+      Intent(Intent.ACTION_INSTALL_PACKAGE)
+        .setDataAndType(apkUri, "application/vnd.android.package-archive")
+        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+    shadowOf(context.packageManager).addResolveInfoForIntent(matchIntent, systemResolve)
+
+    val resolved = Updater.buildSystemInstallerIntent(context, apkUri)
+    assertEquals("com.miui.global.packageinstaller", resolved.component?.packageName)
+    assertEquals("com.android.packageinstaller.InstallStart", resolved.component?.className)
+    assertTrue((resolved.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION) != 0)
   }
 }

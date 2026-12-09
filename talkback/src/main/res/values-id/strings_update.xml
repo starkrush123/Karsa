@@ -19,4 +19,7 @@
     <string name="update_install_canceled">Pembaruan dibatalkan</string>
     <string name="update_allow_install">Izinkan Karsa untuk menginstal aplikasi, lalu coba perbarui lagi</string>
     <string name="update_download_failed">Tidak dapat mengunduh pembaruan</string>
+    <string name="update_download_hide">Sembunyikan</string>
+    <string name="update_manual_install_title">Instal pembaruan Karsa</string>
+    <string name="update_manual_install_message">Pembaruan sudah siap. Perangkat Anda meminta konfirmasi manual melalui penginstal sistem. Pilih Instal untuk membukanya. Jika penginstal tidak terbuka, ketuk notifikasi Pembaruan Karsa telah diunduh.</string>
 </resources>

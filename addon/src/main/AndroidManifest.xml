@@ -1,9 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Shows whether Karsa is installed and signed with the same key. -->
+    <!-- Shows whether Karsa is installed and lets the updater detect MIUI/HyperOS and system installers. -->
     <queries>
         <package android:name="io.github.starkrush123.karsa" />
+        <package android:name="com.miui.securitycenter" />
+        <package android:name="com.miui.packageinstaller" />
+        <package android:name="com.miui.global.packageinstaller" />
+        <intent>
+            <action android:name="android.intent.action.INSTALL_PACKAGE" />
+            <data android:mimeType="application/vnd.android.package-archive" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:mimeType="application/vnd.android.package-archive" />
+        </intent>
     </queries>
 
     <!-- Binding to AddonService. Karsa defines it too, so that it exists whichever app is
@@ -46,6 +57,13 @@
         <receiver
             android:name=".InstallReceiver"
             android:exported="false" />
+
+        <!-- Serves only the verified downloaded add-on APK read-only to the system installer. -->
+        <provider
+            android:name=".UpdateApkProvider"
+            android:authorities="${applicationId}.update_apk"
+            android:exported="false"
+            android:grantUriPermissions="true" />
 
         <!-- Receives Shizuku's binder. Only the system can use it, through
              INTERACT_ACROSS_USERS_FULL. -->

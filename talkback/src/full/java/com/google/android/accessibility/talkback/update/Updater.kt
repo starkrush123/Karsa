@@ -22,6 +22,7 @@ import android.app.PendingIntent
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Context
+import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.PackageInfo
 import android.content.pm.PackageInstaller
@@ -32,18 +33,25 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.provider.Settings
+import android.view.LayoutInflater
+import android.view.View
+import android.widget.ProgressBar
+import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.annotation.VisibleForTesting
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.FileProvider
 import androidx.core.content.IntentCompat
 import androidx.core.content.pm.PackageInfoCompat
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import com.google.android.accessibility.talkback.BuildConfig
 import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.talkback.actor.gemini.local.DownloadProgress
+import com.google.android.accessibility.talkback.dialog.BaseDialog
 import com.google.android.accessibility.talkback.migration.AppIdMove
 import com.google.android.accessibility.talkback.monitor.CallDurationAnnouncer
 import com.google.android.accessibility.talkback.network.NetworkForeground
@@ -57,6 +65,7 @@ import com.google.android.accessibility.talkback.shizuku.ShizukuShell
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 import java.io.File
 import java.io.IOException
+import java.lang.ref.WeakReference
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
@@ -76,14 +85,24 @@ object Updater {
   private const val NOTIFICATION_ID = 0x0BAC7A1C
   private const val PROGRESS_NOTIFICATION_ID = 0x0BAC7A1D
   private const val CONFIRM_NOTIFICATION_ID = 0x0BAC7A1E
+  private const val CONFIRM_MANUAL_REQUEST_CODE = 0x0BAC7A1F
   /** The install prompt's notification goes away after this, in case the update was installed. */
   private val CONFIRM_NOTIFICATION_TIMEOUT_MS = TimeUnit.MINUTES.toMillis(10)
   internal const val PREF_LAST_CHECK_TIME = "update_last_check_time"
   internal const val PREF_LAST_NOTIFIED_BUILD = "update_last_notified_build"
   private const val APK_FILE_NAME = "karsa.apk"
+  private const val APK_MIME_TYPE = "application/vnd.android.package-archive"
+  private const val FILE_PROVIDER_SUFFIX = ".providers.FileProvider"
   private const val PART_SUFFIX = ".part"
   private const val PROGRESS_INTERVAL_MS = 1_000L
   private const val DOWNLOAD_DIRECTORY = "update"
+  private const val MAX_TRACKED_SESSIONS = 16
+  private val MIUI_SYSTEM_PACKAGES =
+    listOf(
+      "com.miui.securitycenter",
+      "com.miui.packageinstaller",
+      "com.miui.global.packageinstaller",
+    )
   /** How long to wait for the shell install before falling back; Karsa usually restarts first. */
   private const val INSTALL_TIMEOUT_SECONDS = 150L
   private val CHECK_INTERVAL_MS = TimeUnit.HOURS.toMillis(1)
@@ -104,6 +123,11 @@ object Updater {
   private val downloadExecutor = Executors.newSingleThreadExecutor()
   private val downloading = AtomicBoolean(false)
   private val installing = AtomicBoolean(false)
+  private val sessionLock = Any()
+  private val promptedSessions = ArrayDeque<Int>(MAX_TRACKED_SESSIONS)
+  private val fallbackAttemptedSessions = ArrayDeque<Int>(MAX_TRACKED_SESSIONS)
+  @Volatile private var lastActivityRef: WeakReference<Activity>? = null
+  @Volatile private var manualInstallDialogRef: WeakReference<BaseDialog>? = null
 
   /** Whether an update is downloading or being handed to the installer. */
   @JvmStatic
@@ -338,22 +362,37 @@ object Updater {
     if (context is Activity && !NotificationUtils.hasPostNotificationPermission(appContext)) {
       NotificationUtils.requestPostNotificationPermissionIfNeeded(context)
     }
-    toast(appContext, R.string.update_downloading)
+    val hostActivityRef =
+      if (context is Activity && !context.isFinishing && !context.isDestroyed) {
+        WeakReference(context)
+      } else {
+        null
+      }
+    lastActivityRef = hostActivityRef
+    val progressDialog =
+      hostActivityRef?.get()?.let { activity ->
+        DownloadProgressDialog(activity).also { dialog -> mainHandler.post { dialog.show() } }
+      }
+    if (progressDialog == null) {
+      toast(appContext, R.string.update_downloading)
+    }
     downloadExecutor.execute {
       try {
         val apk =
           try {
-            download(appContext, downloadUrl, apiDownloadUrl, size)
+            download(appContext, downloadUrl, apiDownloadUrl, size, progressDialog)
           } finally {
             // Set before downloading ends, so that the update counts as busy throughout.
             installing.set(true)
             downloading.set(false)
             cancelProgress(appContext)
+            progressDialog?.let { dialog -> mainHandler.post { dialog.dismiss() } }
           }
         try {
-          installApk(appContext, apk)
-        } finally {
+          installApk(appContext, apk, hostActivityRef)
+        } catch (e: Exception) {
           apk.delete()
+          throw e
         }
       } catch (e: WrongPackageException) {
         LogUtils.e(TAG, "Refused the update: %s", e.message)
@@ -375,7 +414,13 @@ object Updater {
    * previous one downloaded, and a part left by a failed download is resumed by the next install of
    * the same build. A watch downloads over its own Wi-Fi when it comes up, not through the phone.
    */
-  private fun download(context: Context, url: String, apiUrl: String?, size: Long): File {
+  private fun download(
+    context: Context,
+    url: String,
+    apiUrl: String?,
+    size: Long,
+    progressDialog: DownloadProgressDialog?,
+  ): File {
     // Not the cache directory: with little free storage, Android deletes cache files to make room
     // for the install session, which would delete this APK before it is copied there.
     val directory = File(context.filesDir, DOWNLOAD_DIRECTORY)
@@ -383,7 +428,7 @@ object Updater {
     val file = File(directory, APK_FILE_NAME)
     file.delete()
     val fast = if (FormFactorUtils.isAndroidWear()) FastNetwork.request(context) else null
-    val progress = ProgressNotifier(context)
+    val progress = ProgressNotifier(context, progressDialog)
     val download =
       ResumableDownload(
         File(directory, APK_FILE_NAME + PART_SUFFIX),
@@ -411,7 +456,10 @@ object Updater {
   }
 
   /** Shows the download's percentage and time left, at most once a second. */
-  private class ProgressNotifier(private val context: Context) {
+  private class ProgressNotifier(
+    private val context: Context,
+    private val progressDialog: DownloadProgressDialog?,
+  ) {
     private val throughput = DownloadThroughput()
     private var shownAt = 0L
     private var shownText: String? = null
@@ -437,6 +485,65 @@ object Updater {
       if (text == shownText) return
       shownText = text
       showProgress(context, percent, text)
+      progressDialog?.let { dialog -> mainHandler.post { dialog.update(percent, text) } }
+    }
+  }
+
+  /** Progress bar dialog shown while an update started from settings downloads. */
+  private class DownloadProgressDialog(activity: Activity) {
+    private val activityRef = WeakReference(activity)
+    private var dialog: A11yAlertDialogWrapper? = null
+    private var progressBar: ProgressBar? = null
+    private var progressText: TextView? = null
+    private var hiddenOrDismissed = false
+
+    fun show() {
+      if (hiddenOrDismissed) return
+      val activity = activityRef.get() ?: return
+      if (activity.isFinishing || activity.isDestroyed) return
+      val content =
+        LayoutInflater.from(activity).inflate(R.layout.update_download_progress_dialog, null)
+      progressBar = content.findViewById(R.id.update_download_progress_bar)
+      progressText = content.findViewById(R.id.update_download_progress_text)
+      dialog =
+        A11yAlertDialogWrapper.materialDialogBuilder(activity)
+          .setTitle(R.string.update_downloading)
+          .setView(content)
+          .setNegativeButton(R.string.update_download_hide) { d, _ ->
+            hiddenOrDismissed = true
+            d.dismiss()
+          }
+          .setOnDismissListener { hiddenOrDismissed = true }
+          .setCancelable(true)
+          .create()
+      dialog?.show()
+    }
+
+    fun update(percent: Int, text: String) {
+      val current = dialog ?: return
+      if (hiddenOrDismissed || !current.isShowing()) return
+      progressBar?.let { bar ->
+        if (percent < 0) {
+          bar.isIndeterminate = true
+        } else {
+          bar.isIndeterminate = false
+          bar.progress = percent.coerceIn(0, 100)
+        }
+      }
+      progressText?.text = text
+    }
+
+    fun dismiss() {
+      hiddenOrDismissed = true
+      val current = dialog
+      dialog = null
+      progressBar = null
+      progressText = null
+      try {
+        if (current != null && current.isShowing()) {
+          current.dismiss()
+        }
+      } catch (_: RuntimeException) {}
     }
   }
 
@@ -532,7 +639,105 @@ object Updater {
     }
   }
 
-  private fun installApk(context: Context, apk: File) {
+  @VisibleForTesting
+  internal fun isXiaomiHardware(
+    manufacturer: String = Build.MANUFACTURER,
+    brand: String = Build.BRAND,
+  ): Boolean =
+    manufacturer.equals("Xiaomi", ignoreCase = true) ||
+      brand.equals("Xiaomi", ignoreCase = true) ||
+      brand.equals("Redmi", ignoreCase = true) ||
+      brand.equals("POCO", ignoreCase = true)
+
+  /** Stock MIUI and HyperOS reject non-allowlisted PackageInstaller sessions. */
+  @VisibleForTesting
+  internal fun isStockMiuiOrHyperOs(
+    context: Context,
+    manufacturer: String = Build.MANUFACTURER,
+    brand: String = Build.BRAND,
+  ): Boolean {
+    if (!isXiaomiHardware(manufacturer, brand)) return false
+    return MIUI_SYSTEM_PACKAGES.any { hasInstalledPackage(context, it) }
+  }
+
+  @Suppress("DEPRECATION") // Needed down to API 26 without branching on PackageInfoFlags.
+  private fun hasInstalledPackage(context: Context, packageName: String): Boolean =
+    try {
+      context.packageManager.getPackageInfo(packageName, 0)
+      true
+    } catch (_: PackageManager.NameNotFoundException) {
+      false
+    } catch (_: RuntimeException) {
+      false
+    }
+
+  /** Detects OEM session rejections that abort before the user sees an install prompt. */
+  @VisibleForTesting
+  internal fun shouldFallbackToSystemInstaller(
+    status: Int,
+    statusMessage: String?,
+    userWasPrompted: Boolean,
+  ): Boolean {
+    if (status != PackageInstaller.STATUS_FAILURE_ABORTED && status != PackageInstaller.STATUS_FAILURE) {
+      return false
+    }
+    if (statusMessage?.contains("permission denied", ignoreCase = true) == true) {
+      return true
+    }
+    return status == PackageInstaller.STATUS_FAILURE_ABORTED && !userWasPrompted
+  }
+
+  /** Resolves an exported system package installer explicitly before falling back to ACTION_VIEW. */
+  @VisibleForTesting
+  @Suppress("DEPRECATION") // ACTION_INSTALL_PACKAGE resolves the system installer directly.
+  internal fun buildSystemInstallerIntent(context: Context, apkUri: Uri): Intent {
+    val flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK
+    val queryFlags = PackageManager.MATCH_SYSTEM_ONLY or PackageManager.MATCH_DEFAULT_ONLY
+    val candidates =
+      listOf(
+        Intent(Intent.ACTION_INSTALL_PACKAGE).setDataAndType(apkUri, APK_MIME_TYPE).addFlags(flags),
+        Intent(Intent.ACTION_VIEW).setDataAndType(apkUri, APK_MIME_TYPE).addFlags(flags),
+      )
+    for (candidate in candidates) {
+      val resolved =
+        try {
+          context.packageManager
+            .queryIntentActivities(candidate, queryFlags)
+            .firstOrNull { it.activityInfo?.exported == true }
+        } catch (_: RuntimeException) {
+          null
+        }
+      if (resolved != null) {
+        return candidate.setComponent(
+          ComponentName(resolved.activityInfo.packageName, resolved.activityInfo.name)
+        )
+      }
+    }
+    return Intent(Intent.ACTION_VIEW).setDataAndType(apkUri, APK_MIME_TYPE).addFlags(flags)
+  }
+
+  private fun stagedApkFile(context: Context): File =
+    File(File(context.filesDir, DOWNLOAD_DIRECTORY), APK_FILE_NAME)
+
+  private fun deleteStagedApk(context: Context) {
+    stagedApkFile(context).delete()
+  }
+
+  private fun recordBoundedSession(queue: ArrayDeque<Int>, sessionId: Int): Boolean {
+    synchronized(sessionLock) {
+      if (queue.contains(sessionId)) return false
+      if (queue.size >= MAX_TRACKED_SESSIONS) {
+        queue.removeFirst()
+      }
+      queue.addLast(sessionId)
+      return true
+    }
+  }
+
+  private fun wasUserPrompted(sessionId: Int): Boolean =
+    synchronized(sessionLock) { promptedSessions.contains(sessionId) }
+
+  private fun verifyApk(context: Context, apk: File): Pair<PackageInfo, AppIdMove.InstallKind> {
     val info =
       readArchive(context, apk) ?: throw DownloadFailedException("The download is not an APK")
     val apkPackage = info.packageName
@@ -543,14 +748,22 @@ object Updater {
         isSameSigner(context, info),
         isSignedByKarsa(info),
       )
-    when (kind) {
-      AppIdMove.InstallKind.REFUSE ->
-        throw WrongPackageException("The APK is $apkPackage, and this app is ${context.packageName}")
-      AppIdMove.InstallKind.MOVE -> {
-        LogUtils.i(TAG, "Installing Karsa")
-        mainHandler.post { toast(context, R.string.update_move_installing, Toast.LENGTH_LONG) }
-      }
-      AppIdMove.InstallKind.UPDATE -> {}
+    if (kind == AppIdMove.InstallKind.REFUSE) {
+      throw WrongPackageException("The APK is $apkPackage, and this app is ${context.packageName}")
+    }
+    return info to kind
+  }
+
+  private fun installApk(
+    context: Context,
+    apk: File,
+    hostActivityRef: WeakReference<Activity>?,
+  ) {
+    val (info, kind) = verifyApk(context, apk)
+    val apkPackage = info.packageName
+    if (kind == AppIdMove.InstallKind.MOVE) {
+      LogUtils.i(TAG, "Installing Karsa")
+      mainHandler.post { toast(context, R.string.update_move_installing, Toast.LENGTH_LONG) }
     }
     // An update to this app, with the Play-installer setting on and Shizuku, is installed by the
     // shell so that it keeps recording Google Play as the installer. If that fails, fall back to
@@ -571,9 +784,14 @@ object Updater {
       // On success Karsa restarts before this returns, so the await just times out.
       installed.await(INSTALL_TIMEOUT_SECONDS, TimeUnit.SECONDS)
       if (worked.get()) {
+        apk.delete()
         return
       }
       LogUtils.w(TAG, "Installing the update through Shizuku failed; installing normally")
+    }
+    if (isStockMiuiOrHyperOs(context)) {
+      handOffApkToSystemInstaller(context, apk, hostActivityRef?.get())
+      return
     }
     val installer = context.packageManager.packageInstaller
     abandonStaleSessions(installer)
@@ -606,6 +824,93 @@ object Updater {
     } catch (e: Exception) {
       installer.abandonSession(sessionId)
       throw e
+    }
+  }
+
+  private fun handOffApkToSystemInstaller(
+    appContext: Context,
+    apk: File,
+    hostActivity: Activity?,
+  ) {
+    val apkUri =
+      FileProvider.getUriForFile(appContext, appContext.packageName + FILE_PROVIDER_SUFFIX, apk)
+    val installerIntent = buildSystemInstallerIntent(appContext, apkUri)
+    showManualInstallDialog(appContext, installerIntent, hostActivity)
+  }
+
+  private fun handOffStagedApkToSystemInstaller(appContext: Context): Boolean {
+    val apk = stagedApkFile(appContext)
+    if (!apk.isFile) return false
+    return try {
+      verifyApk(appContext, apk)
+      handOffApkToSystemInstaller(appContext, apk, lastActivityRef?.get())
+      true
+    } catch (e: Exception) {
+      LogUtils.w(TAG, "Cannot hand off staged APK to system installer: %s", e)
+      apk.delete()
+      false
+    }
+  }
+
+  private fun showManualInstallDialog(
+    appContext: Context,
+    installerIntent: Intent,
+    hostActivity: Activity?,
+  ) {
+    val hostRef = hostActivity?.let { WeakReference(it) }
+    mainHandler.post {
+      showConfirmNotification(appContext, installerIntent, CONFIRM_MANUAL_REQUEST_CODE)
+      val service = TalkBackService.getInstance()
+      val dialogContext: Context? =
+        service ?: hostRef?.get()?.takeIf { !it.isFinishing && !it.isDestroyed }
+      if (dialogContext == null) {
+        launchInstallerIntent(appContext, appContext, installerIntent)
+        return@post
+      }
+      manualInstallDialogRef?.get()?.dismissDialog()
+      val dialog =
+        object : BaseDialog(dialogContext, R.string.update_manual_install_title, null) {
+          override fun handleDialogClick(buttonClicked: Int) {
+            when (buttonClicked) {
+              DialogInterface.BUTTON_POSITIVE ->
+                launchInstallerIntent(dialogContext, appContext, installerIntent)
+              DialogInterface.BUTTON_NEGATIVE -> {
+                cancelConfirm(appContext)
+                deleteStagedApk(appContext)
+              }
+            }
+          }
+
+          override fun handleDialogDismiss() {
+            if (manualInstallDialogRef?.get() === this) {
+              manualInstallDialogRef = null
+            }
+          }
+
+          override fun getMessageString(): String =
+            dialogContext.getString(R.string.update_manual_install_message)
+
+          override fun getCustomizedView(inflater: LayoutInflater): View? = null
+        }
+      dialog.setPositiveButtonStringRes(R.string.update_dialog_install)
+      dialog.setNegativeButtonStringRes(android.R.string.cancel)
+      manualInstallDialogRef = WeakReference(dialog)
+      dialog.showDialog()
+    }
+  }
+
+  private fun launchInstallerIntent(
+    launchContext: Context,
+    appContext: Context,
+    installerIntent: Intent,
+  ) {
+    try {
+      launchContext.startActivity(Intent(installerIntent).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    } catch (e: RuntimeException) {
+      LogUtils.e(TAG, "Cannot open the system installer: %s", e)
+      if (!NotificationManagerCompat.from(appContext).areNotificationsEnabled()) {
+        toast(appContext, R.string.update_install_failed)
+      }
     }
   }
 
@@ -661,18 +966,39 @@ object Updater {
   fun onInstallStatus(context: Context, intent: Intent) {
     val appContext = context.applicationContext
     val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
+    val sessionId = intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, 0)
+    val statusMessage = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)
     when (status) {
       PackageInstaller.STATUS_PENDING_USER_ACTION -> {
+        recordBoundedSession(promptedSessions, sessionId)
         val confirmIntent =
           IntentCompat.getParcelableExtra(intent, Intent.EXTRA_INTENT, Intent::class.java)
         if (confirmIntent == null) {
+          if (
+            recordBoundedSession(fallbackAttemptedSessions, sessionId) &&
+              handOffStagedApkToSystemInstaller(appContext)
+          ) {
+            return
+          }
+          deleteStagedApk(appContext)
           toast(appContext, R.string.update_install_failed)
           return
         }
-        val sessionId = intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, 0)
         showConfirmNotification(appContext, confirmIntent, sessionId)
         try {
           appContext.startActivity(confirmIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        } catch (e: ActivityNotFoundException) {
+          // Older MIUI builds omit CONFIRM_INSTALL in com.miui.packageinstaller.
+          LogUtils.w(TAG, "Installer confirmation activity missing; falling back: %s", e)
+          if (
+            recordBoundedSession(fallbackAttemptedSessions, sessionId) &&
+              handOffStagedApkToSystemInstaller(appContext)
+          ) {
+            return
+          }
+          if (!NotificationManagerCompat.from(appContext).areNotificationsEnabled()) {
+            toast(appContext, R.string.update_install_failed)
+          }
         } catch (e: RuntimeException) {
           LogUtils.e(TAG, "Cannot open the install prompt: %s", e)
           if (!NotificationManagerCompat.from(appContext).areNotificationsEnabled()) {
@@ -684,6 +1010,7 @@ object Updater {
       // was on. A move installs a new app, and this one keeps running until that one is on.
       PackageInstaller.STATUS_SUCCESS -> {
         cancelConfirm(appContext)
+        deleteStagedApk(appContext)
         val installed = intent.getStringExtra(UpdateReceiver.EXTRA_INSTALLED_PACKAGE)
         if (installed != null && installed != appContext.packageName) {
           onMoved(appContext, installed)
@@ -693,18 +1020,33 @@ object Updater {
         cancelConfirm(appContext)
         // Some installers report an abort after the install finished. Stay quiet if the
         // installed version is already the one this session was installing.
-        if (!isInstalled(appContext, intent)) {
-          toast(appContext, R.string.update_install_canceled)
+        if (isInstalled(appContext, intent)) {
+          deleteStagedApk(appContext)
+          return
         }
+        if (
+          shouldFallbackToSystemInstaller(status, statusMessage, wasUserPrompted(sessionId)) &&
+            recordBoundedSession(fallbackAttemptedSessions, sessionId) &&
+            handOffStagedApkToSystemInstaller(appContext)
+        ) {
+          LogUtils.w(TAG, "Install session aborted by system (%s); falling back", statusMessage)
+          return
+        }
+        deleteStagedApk(appContext)
+        toast(appContext, R.string.update_install_canceled)
       }
       else -> {
         cancelConfirm(appContext)
-        LogUtils.e(
-          TAG,
-          "Install failed with status %d: %s",
-          status,
-          intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE),
-        )
+        if (
+          shouldFallbackToSystemInstaller(status, statusMessage, wasUserPrompted(sessionId)) &&
+            recordBoundedSession(fallbackAttemptedSessions, sessionId) &&
+            handOffStagedApkToSystemInstaller(appContext)
+        ) {
+          LogUtils.w(TAG, "Install session rejected (%s); falling back", statusMessage)
+          return
+        }
+        deleteStagedApk(appContext)
+        LogUtils.e(TAG, "Install failed with status %d: %s", status, statusMessage)
         toast(appContext, R.string.update_install_failed)
       }
     }

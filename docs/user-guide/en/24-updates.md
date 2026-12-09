@@ -40,10 +40,10 @@ Turn off **Automatically check for updates** to check only with **Check for upda
 
 1. Tap the **Karsa update available** notification, or choose **Install** in the dialog of **Check for updates**.
 2. The first time, Android opens the setting that allows Karsa to install apps, and Karsa shows "Allow Karsa to install apps, then try the update again". Turn on the setting, go back, and repeat step 1.
-3. Karsa shows "Downloading update" and the progress of the download in a notification: the percentage, and after a few seconds the time left, such as "40%, 1 minute, 20 seconds left".
-4. When the download is complete on Android 12 and later, Karsa installs the update without opening the install prompt when the system allows silent updates. On earlier Android versions, or when the system asks you to confirm, the Android install prompt opens and you choose **Update** or **Install**.
+3. Karsa tracks the download progress in a notification: the percentage, and after a few seconds the time left, such as "40%, 1 minute, 20 seconds left". When you start the download from **Check for updates**, Karsa also opens a download progress dialog with a progress bar and a **Hide** button to keep downloading in the background.
+4. When the download is complete on Android 12 and later, Karsa installs the update without opening the install prompt when the system allows silent updates. On earlier Android versions, on Xiaomi devices running MIUI or HyperOS, or when the system rejects silent update sessions, Karsa shows the **Install Karsa update** dialog over the current screen. Choose **Install** to open the system installer, then confirm the update there.
 
-Karsa restarts with the new build, with the same settings. If the install prompt doesn't open, such as when the screen turned off during the download, tap the notification **Karsa update downloaded**. The notification goes away after 10 minutes.
+Karsa restarts with the new build, with the same settings. If the system installer doesn't open, such as when the screen turned off during the download or the system blocks background pop-ups, tap the notification **Karsa update downloaded**. The notification goes away after 10 minutes.
 
 Karsa installs only builds of Karsa signed with the Karsa key. If the download is something else, Karsa shows "The download is not a build of this app, so it was not installed". When the connection drops, Karsa retries up to five times, and continues the download where it stopped. If the download still fails, Karsa shows "Could not download the update". Installing the same build again, before Karsa restarts, continues the download.
 

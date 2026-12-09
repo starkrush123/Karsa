@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- Title of the setting that checks GitHub for a newer build of Karsa. [CHAR LIMIT=40] -->
     <string name="title_pref_check_for_updates">Check for updates</string>
     <!-- Summary of the check for updates setting, with the version and build number of the running app. [CHAR LIMIT=NONE] -->
@@ -40,4 +40,10 @@
     <string name="update_install_canceled">Update canceled</string>
     <!-- Toast shown with the settings screen where the user allows Karsa to install apps. [CHAR LIMIT=NONE] -->
     <string name="update_allow_install">Allow Karsa to install apps, then try the update again</string>
+    <!-- Button in the download progress dialog that hides the dialog while the download keeps running in the background. [CHAR LIMIT=20] -->
+    <string name="update_download_hide" tools:ignore="MissingTranslation">Hide</string>
+    <!-- Title of the overlay dialog that opens the system installer on devices that block silent updates. [CHAR LIMIT=NONE] -->
+    <string name="update_manual_install_title" tools:ignore="MissingTranslation">Install Karsa update</string>
+    <!-- Message in the overlay dialog that opens the system installer on devices that block silent updates. [CHAR LIMIT=NONE] -->
+    <string name="update_manual_install_message" tools:ignore="MissingTranslation">The update is ready. Your device requires you to confirm updates in the system installer. Choose Install to open it. If the installer does not open, tap the Karsa update downloaded notification.</string>
 </resources>

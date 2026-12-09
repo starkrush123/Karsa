@@ -20,11 +20,13 @@ import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageInfo
 import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
@@ -34,6 +36,7 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicBoolean
 import org.json.JSONException
 import org.json.JSONObject
 
@@ -59,8 +62,19 @@ object AddonUpdater {
   private const val NOTIFICATION_ID = 1
   /** Version codes are this plus the build number, as Karsa's are. */
   private const val VERSION_BASE = 100_000_000L
+  private const val MAX_TRACKED_SESSIONS = 16
+  private val MIUI_SYSTEM_PACKAGES =
+    listOf(
+      "com.miui.securitycenter",
+      "com.miui.packageinstaller",
+      "com.miui.global.packageinstaller",
+    )
 
   private val BUILD_LINE = Regex("""build:\s*(\d+)""")
+  private val installing = AtomicBoolean(false)
+  private val sessionLock = Any()
+  private val promptedSessions = ArrayDeque<Int>(MAX_TRACKED_SESSIONS)
+  private val fallbackAttemptedSessions = ArrayDeque<Int>(MAX_TRACKED_SESSIONS)
 
   /** A newer build: its version name, build number and download address. */
   data class Update(val version: String, val build: Int, val url: String, val size: Long)
@@ -82,6 +96,9 @@ object AddonUpdater {
   /** Checks once a day at most, and posts a notification for a newer build not announced yet. */
   fun checkIfDue(context: Context) {
     val app = context.applicationContext
+    if (!installing.get()) {
+      deleteStagedApk(app)
+    }
     val prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
     val now = System.currentTimeMillis()
     val last = prefs.getLong(KEY_LAST_CHECK, 0)
@@ -111,22 +128,149 @@ object AddonUpdater {
    */
   fun install(context: Context, update: Update, done: (Boolean) -> Unit) {
     val app = context.applicationContext
+    installing.set(true)
     executor.execute {
       val worked =
         try {
           val apk = download(app, update)
           try {
             verify(app, apk)
-            startSession(app, apk)
+            if (isStockMiuiOrHyperOs(app)) {
+              launchSystemInstaller(app)
+            } else {
+              startSession(app, apk)
+            }
             true
-          } finally {
+          } catch (e: Throwable) {
             apk.delete()
+            throw e
           }
         } catch (e: Throwable) {
           Log.w(TAG, "Update failed: $e")
           false
+        } finally {
+          installing.set(false)
         }
       main.post { done(worked) }
+    }
+  }
+
+  internal fun isXiaomiHardware(
+    manufacturer: String = Build.MANUFACTURER,
+    brand: String = Build.BRAND,
+  ): Boolean =
+    manufacturer.equals("Xiaomi", ignoreCase = true) ||
+      brand.equals("Xiaomi", ignoreCase = true) ||
+      brand.equals("Redmi", ignoreCase = true) ||
+      brand.equals("POCO", ignoreCase = true)
+
+  internal fun isStockMiuiOrHyperOs(
+    context: Context,
+    manufacturer: String = Build.MANUFACTURER,
+    brand: String = Build.BRAND,
+  ): Boolean {
+    if (!isXiaomiHardware(manufacturer, brand)) return false
+    return MIUI_SYSTEM_PACKAGES.any { hasInstalledPackage(context, it) }
+  }
+
+  @Suppress("DEPRECATION") // Needed down to API 26 without branching on PackageInfoFlags.
+  private fun hasInstalledPackage(context: Context, packageName: String): Boolean =
+    try {
+      context.packageManager.getPackageInfo(packageName, 0)
+      true
+    } catch (_: PackageManager.NameNotFoundException) {
+      false
+    } catch (_: RuntimeException) {
+      false
+    }
+
+  internal fun shouldFallbackToSystemInstaller(
+    status: Int,
+    statusMessage: String?,
+    userWasPrompted: Boolean,
+  ): Boolean {
+    if (status != PackageInstaller.STATUS_FAILURE_ABORTED && status != PackageInstaller.STATUS_FAILURE) {
+      return false
+    }
+    if (statusMessage?.contains("permission denied", ignoreCase = true) == true) {
+      return true
+    }
+    return status == PackageInstaller.STATUS_FAILURE_ABORTED && !userWasPrompted
+  }
+
+  @Suppress("DEPRECATION") // ACTION_INSTALL_PACKAGE resolves the system installer directly.
+  internal fun buildSystemInstallerIntent(context: Context, apkUri: Uri): Intent {
+    val flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK
+    val queryFlags = PackageManager.MATCH_SYSTEM_ONLY or PackageManager.MATCH_DEFAULT_ONLY
+    val candidates =
+      listOf(
+        Intent(Intent.ACTION_INSTALL_PACKAGE)
+          .setDataAndType(apkUri, UpdateApkProvider.APK_MIME_TYPE)
+          .addFlags(flags),
+        Intent(Intent.ACTION_VIEW)
+          .setDataAndType(apkUri, UpdateApkProvider.APK_MIME_TYPE)
+          .addFlags(flags),
+      )
+    for (candidate in candidates) {
+      val resolved =
+        try {
+          context.packageManager
+            .queryIntentActivities(candidate, queryFlags)
+            .firstOrNull { it.activityInfo?.exported == true }
+        } catch (_: RuntimeException) {
+          null
+        }
+      if (resolved != null) {
+        return candidate.setComponent(
+          ComponentName(resolved.activityInfo.packageName, resolved.activityInfo.name)
+        )
+      }
+    }
+    return Intent(Intent.ACTION_VIEW)
+      .setDataAndType(apkUri, UpdateApkProvider.APK_MIME_TYPE)
+      .addFlags(flags)
+  }
+
+  internal fun recordUserPrompted(sessionId: Int) {
+    recordBoundedSession(promptedSessions, sessionId)
+  }
+
+  internal fun wasUserPrompted(sessionId: Int): Boolean =
+    synchronized(sessionLock) { promptedSessions.contains(sessionId) }
+
+  internal fun tryFallbackInstall(context: Context, sessionId: Int): Boolean {
+    if (!recordBoundedSession(fallbackAttemptedSessions, sessionId)) return false
+    val app = context.applicationContext
+    val apk = UpdateApkProvider.apkFile(app)
+    if (!apk.isFile) return false
+    return try {
+      verify(app, apk)
+      launchSystemInstaller(app)
+      true
+    } catch (e: Throwable) {
+      Log.w(TAG, "System installer fallback failed: $e")
+      apk.delete()
+      false
+    }
+  }
+
+  internal fun deleteStagedApk(context: Context) {
+    UpdateApkProvider.apkFile(context.applicationContext).delete()
+  }
+
+  private fun launchSystemInstaller(context: Context) {
+    val installerIntent = buildSystemInstallerIntent(context, UpdateApkProvider.contentUri(context))
+    context.startActivity(installerIntent)
+  }
+
+  private fun recordBoundedSession(queue: ArrayDeque<Int>, sessionId: Int): Boolean {
+    synchronized(sessionLock) {
+      if (queue.contains(sessionId)) return false
+      if (queue.size >= MAX_TRACKED_SESSIONS) {
+        queue.removeFirst()
+      }
+      queue.addLast(sessionId)
+      return true
     }
   }
 
@@ -182,7 +326,8 @@ object AddonUpdater {
 
   private fun download(context: Context, update: Update): File {
     if (update.size > MAX_APK_BYTES) throw IOException("The APK is too large: ${update.size}")
-    val file = File(context.cacheDir, "addon-update.apk")
+    val file = UpdateApkProvider.apkFile(context)
+    file.delete()
     val connection = open(update.url)
     try {
       if (connection.responseCode != HttpURLConnection.HTTP_OK) {

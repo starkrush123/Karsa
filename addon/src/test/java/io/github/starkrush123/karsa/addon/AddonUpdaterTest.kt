@@ -1,6 +1,9 @@
 package io.github.starkrush123.karsa.addon
 
+import android.content.pm.PackageInstaller
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AddonUpdaterTest {
@@ -33,5 +36,45 @@ class AddonUpdaterTest {
   fun aReleaseWithoutABuildNumberFails() {
     assertEquals(AddonUpdater.Result.Failed, AddonUpdater.parse("""{"body": "Notes"}""", 1250))
     assertEquals(AddonUpdater.Result.Failed, AddonUpdater.parse("not json", 1250))
+  }
+
+  @Test
+  fun isXiaomiHardware_matchesXiaomiSubBrandsOnly() {
+    assertTrue(AddonUpdater.isXiaomiHardware(manufacturer = "Xiaomi", brand = "Xiaomi"))
+    assertTrue(AddonUpdater.isXiaomiHardware(manufacturer = "Xiaomi", brand = "Redmi"))
+    assertTrue(AddonUpdater.isXiaomiHardware(manufacturer = "Xiaomi", brand = "POCO"))
+    assertFalse(AddonUpdater.isXiaomiHardware(manufacturer = "Google", brand = "google"))
+  }
+
+  @Test
+  fun shouldFallbackToSystemInstaller_matchesSystemRejectionsOnly() {
+    assertTrue(
+      AddonUpdater.shouldFallbackToSystemInstaller(
+        status = PackageInstaller.STATUS_FAILURE_ABORTED,
+        statusMessage = "INSTALL_FAILED_ABORTED: Permission denied",
+        userWasPrompted = false,
+      )
+    )
+    assertTrue(
+      AddonUpdater.shouldFallbackToSystemInstaller(
+        status = PackageInstaller.STATUS_FAILURE_ABORTED,
+        statusMessage = null,
+        userWasPrompted = false,
+      )
+    )
+    assertFalse(
+      AddonUpdater.shouldFallbackToSystemInstaller(
+        status = PackageInstaller.STATUS_FAILURE_ABORTED,
+        statusMessage = null,
+        userWasPrompted = true,
+      )
+    )
+    assertFalse(
+      AddonUpdater.shouldFallbackToSystemInstaller(
+        status = PackageInstaller.STATUS_FAILURE_CONFLICT,
+        statusMessage = "INSTALL_FAILED_UPDATE_INCOMPATIBLE",
+        userWasPrompted = false,
+      )
+    )
   }
 }
