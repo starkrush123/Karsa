@@ -3571,7 +3571,7 @@
     <string name="pref_shortcut_1finger_2tap_default">@string/shortcut_value_action_setting_activate_current_action</string>
     <string name="pref_shortcut_1finger_2tap_hold_default">@string/shortcut_value_perform_long_click_action</string>
     <string name="pref_shortcut_1finger_3tap_default">@string/shortcut_value_unassigned</string>
-    <string name="pref_shortcut_1finger_4tap_default">@string/shortcut_value_unassigned</string>
+    <string name="pref_shortcut_1finger_4tap_default">@string/shortcut_value_remote_toggle_connection</string>
 
     <string name="pref_shortcut_2finger_1tap_default">@string/shortcut_value_pause_or_resume_feedback</string>
     <string name="pref_shortcut_2finger_2tap_default">@string/shortcut_value_dictate_or_media_control</string>
@@ -3605,7 +3605,7 @@
     <string name="pref_shortcut_2finger_2tap_hold_default">@string/shortcut_value_braille_keyboard</string>
     <string name="pref_shortcut_3finger_2tap_hold_default">@string/shortcut_value_cut</string>
     <string name="pref_shortcut_4finger_2tap_hold_default">@string/shortcut_value_notifications</string>
-    <string name="pref_shortcut_2finger_3tap_hold_default">@string/shortcut_value_unassigned</string>
+    <string name="pref_shortcut_2finger_3tap_hold_default">@string/shortcut_value_remote_toggle_control</string>
     <string name="pref_shortcut_3finger_3tap_hold_default">@string/shortcut_value_paste</string>
     <string name="pref_shortcut_2finger_rotate_clockwise_default">@string/shortcut_value_select_next_setting</string>
     <string name="pref_shortcut_2finger_up_and_left_default">@string/shortcut_value_unassigned</string>
@@ -4427,8 +4427,7 @@
   <string name="pref_remote_autoconnect_server_key" translatable="false">pref_remote_autoconnect_server</string>
   <string name="pref_remote_autoconnect_host_key" translatable="false">pref_remote_autoconnect_host</string>
   <string name="pref_remote_autoconnect_port_key" translatable="false">pref_remote_autoconnect_port</string>
-  <string name="pref_remote_switch_gesture_key" translatable="false">pref_remote_switch_gesture</string>
-  <string name="pref_remote_quick_connect_gesture_key" translatable="false">pref_remote_quick_connect_gesture</string>
+  <string name="pref_remote_quick_connect_key" translatable="false">pref_remote_quick_connect</string>
   <string name="pref_remote_forward_explore_key" translatable="false">pref_remote_forward_explore</string>
   <string name="pref_remote_mute_when_local_key" translatable="false">pref_remote_mute_when_local</string>
   <string name="pref_remote_forward_earcons_key" translatable="false">pref_remote_forward_earcons</string>

@@ -25,9 +25,11 @@
 
     <string name="title_pref_remote_category_gestures">Global gestures</string>
     <string name="title_pref_remote_switch_gesture">Switch remote and local control</string>
-    <string name="summary_pref_remote_switch_gesture">%1$s. Works across all layouts and profiles while connected. Pressing both volume keys together also switches control.</string>
-    <string name="title_pref_remote_quick_connect_gesture">Quick connect or disconnect</string>
-    <string name="summary_pref_remote_quick_connect_gesture">%1$s. Works across all layouts and profiles to connect with saved settings or disconnect.</string>
+    <string name="summary_pref_remote_switch_gesture">%1$s. Customize in Gestures or Commands settings. Works across all layouts and profiles while connected. Pressing both volume keys together also switches control.</string>
+    <string name="title_pref_remote_quick_connect_gesture">Connect or disconnect gesture</string>
+    <string name="summary_pref_remote_quick_connect_gesture">%1$s. Customize in Gestures or Commands settings. Works across all layouts and profiles.</string>
+    <string name="title_pref_remote_quick_connect">Quick connect with saved settings</string>
+    <string name="summary_pref_remote_quick_connect">When turned on, the connect or disconnect gesture connects immediately with saved settings. When turned off, it opens the connection dialog.</string>
     <string name="title_pref_remote_forward_explore">Forward touch exploration and dragging</string>
     <string name="summary_pref_remote_forward_explore">Send finger exploration and two-finger scrolling to the remote device on Android 13 and higher</string>
 
@@ -54,7 +56,7 @@
     <string name="remote_value_not_set">Not set</string>
     <string name="remote_key_saved_summary">Saved (hidden)</string>
     <string name="remote_port_with_ip_summary">Port %1$d (local IP: %2$s)</string>
-    <string name="remote_gesture_none">None</string>
+    <string name="remote_gesture_unassigned">Not assigned</string>
 
     <string name="remote_action_connect">Connect</string>
     <string name="remote_action_disconnect">Disconnect</string>
@@ -117,6 +119,7 @@
     <string name="remote_link_copied">Connection link copied</string>
     <string name="remote_not_connected">Not connected to Karsa Remote</string>
     <string name="remote_not_controlling_session">Not in a controlling Karsa Remote session</string>
+    <string name="remote_error_disabled">Karsa Remote is disabled. Enable it in Karsa settings first.</string>
 
     <string name="remote_error_incomplete_config">Enter a server address and key first</string>
     <string name="remote_error_key_required">Enter a session key</string>

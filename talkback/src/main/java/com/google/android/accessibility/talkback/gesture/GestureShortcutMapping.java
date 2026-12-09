@@ -3175,6 +3175,11 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     return getActionKeyFromGestureId(currentGestureSet, gestureId);
   }
 
+  /** Returns the global gesture mapping before gesture profiles or per-app overrides. */
+  public String getBaseActionKeyFromGestureId(int gestureId) {
+    return getActionKeyFromGestureId(currentGestureSet, gestureId);
+  }
+
   /**
    * Returns whether the gesture runs a command, from the gesture profile in use, the app shown or
    * the gesture set in use.

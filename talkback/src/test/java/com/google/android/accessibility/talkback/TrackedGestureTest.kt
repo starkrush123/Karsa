@@ -1609,12 +1609,22 @@ class TrackedGestureTest {
 
   @Test
   fun threeOneFingerTapsAreADoubleTapWhileTheTripleTapIsUnassigned() {
+    assign(
+      R.string.shortcut_value_unassigned,
+      R.string.pref_shortcut_1finger_3tap_key,
+      R.string.pref_shortcut_1finger_4tap_key,
+    )
     tapsAt(160f, 240f, 0, 150, 300)
     assertEquals(listOf(AccessibilityService.GESTURE_DOUBLE_TAP), service.gestures)
   }
 
   @Test
   fun oneFingerDoubleTapRunsAtItsLastTapWhileNoTripleOrQuadrupleTapIsAssigned() {
+    assign(
+      R.string.shortcut_value_unassigned,
+      R.string.pref_shortcut_1finger_3tap_key,
+      R.string.pref_shortcut_1finger_4tap_key,
+    )
     stateChangeAt(STATE_TOUCH_INTERACTING, 0)
     touchAt(ACTION_DOWN, 0, 160f, 240f)
     touchAt(ACTION_UP, 50, 160f, 240f)

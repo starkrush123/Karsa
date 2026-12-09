@@ -54,6 +54,8 @@ object BlackBerryGestures {
       R.string.pref_shortcut_2finger_2tap_key to R.string.shortcut_value_dictate_or_media_control,
       R.string.pref_shortcut_2finger_2tap_top_bottom_key to R.string.shortcut_value_braille_keyboard,
       R.string.pref_shortcut_2finger_2tap_hold_key to R.string.shortcut_value_end_call,
+      R.string.pref_shortcut_1finger_4tap_key to R.string.shortcut_value_remote_toggle_connection,
+      R.string.pref_shortcut_2finger_3tap_hold_key to R.string.shortcut_value_remote_toggle_control,
       // Two-finger swipe up scrolls toward the top, down toward the bottom.
       R.string.pref_shortcut_2finger_swipe_up_key to R.string.shortcut_value_scroll_back,
       R.string.pref_shortcut_2finger_swipe_down_key to R.string.shortcut_value_scroll_forward,

@@ -196,7 +196,6 @@ import com.google.android.accessibility.talkback.overview.RecentAppSteps;
 import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils;
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
 import com.google.android.accessibility.utils.monitor.RecentUserInput;
-import com.google.android.accessibility.talkback.remote.RemoteDialogActivity;
 import com.google.android.accessibility.talkback.remote.RemoteInputInterceptor;
 import com.google.android.accessibility.talkback.remote.RemoteSessionManager;
 import com.google.android.accessibility.talkback.touchlock.TouchLock;
@@ -849,18 +848,29 @@ public class GestureController {
     } else if (action.equals(service.getString(R.string.shortcut_value_toggle_touch_lock))) {
       result = TouchLock.toggle();
     } else if (action.equals(service.getString(R.string.shortcut_value_remote_toggle_connection))) {
-      result = RemoteSessionManager.toggleQuickConnection(service);
+      result =
+          !RemoteInputInterceptor.isExecutingRemoteGesture()
+              && RemoteSessionManager.toggleQuickConnection(service);
     } else if (action.equals(service.getString(R.string.shortcut_value_remote_toggle_control))) {
-      result = RemoteSessionManager.toggleControlTarget(service);
+      result =
+          !RemoteInputInterceptor.isExecutingRemoteGesture()
+              && RemoteSessionManager.toggleControlTarget(service);
     } else if (action.equals(service.getString(R.string.shortcut_value_remote_toggle_mute))) {
-      result = RemoteSessionManager.toggleMuteRemote(service);
+      result =
+          !RemoteInputInterceptor.isExecutingRemoteGesture()
+              && RemoteSessionManager.toggleMuteRemote(service);
     } else if (action.equals(service.getString(R.string.shortcut_value_remote_push_clipboard))) {
-      result = RemoteSessionManager.pushClipboard(service);
+      result =
+          !RemoteInputInterceptor.isExecutingRemoteGesture()
+              && RemoteSessionManager.pushClipboard(service);
     } else if (action.equals(service.getString(R.string.shortcut_value_remote_send_text))) {
-      result = RemoteSessionManager.openSendTextDialog(service);
+      result =
+          !RemoteInputInterceptor.isExecutingRemoteGesture()
+              && RemoteSessionManager.openSendTextDialog(service);
     } else if (action.equals(service.getString(R.string.shortcut_value_remote_connect_dialog))) {
-      RemoteDialogActivity.launchConnect(service);
-      result = true;
+      result =
+          !RemoteInputInterceptor.isExecutingRemoteGesture()
+              && RemoteSessionManager.openConnectDialog(service);
     } else if (action.equals(service.getString(R.string.shortcut_value_search_emoji))
         || action.equals(service.getString(R.string.shortcut_value_choose_symbol))) {
       result =
@@ -1823,7 +1833,10 @@ public class GestureController {
       return;
     }
     if (RemoteInputInterceptor.onGesture(
-        service, gestureId, gestureShortcutMapping.getGestureKey(gestureId))) {
+        service,
+        gestureId,
+        gestureShortcutMapping.getActionKeyFromGestureId(gestureId),
+        gestureShortcutMapping.getBaseActionKeyFromGestureId(gestureId))) {
       return;
     }
     // Quick Tasks take a few gestures for the three seconds after the Quick Tasks command.

@@ -2550,7 +2550,10 @@ public class TouchInteractionMonitor
   /** Returns whether the gesture runs a command, or a running script binds it. */
   private boolean isGestureAssigned(int gestureId) {
     GestureShortcutMapping mapping = service.getGestureShortcutMapping();
-    return (mapping != null && mapping.isAssigned(gestureId))
+    return (mapping != null
+            && (mapping.isAssigned(gestureId)
+                || RemoteInputInterceptor.shouldMatchGesture(
+                    service, gestureId, mapping.getBaseActionKeyFromGestureId(gestureId))))
         || Scripts.bindsGesture(gestureId)
         || GestureTrainerHooks.isPractised(gestureId);
   }

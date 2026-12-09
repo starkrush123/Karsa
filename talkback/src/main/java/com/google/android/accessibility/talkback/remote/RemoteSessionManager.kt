@@ -264,15 +264,39 @@ object RemoteSessionManager {
     }
   }
 
-  /** NVDA-style single toggle: connects using saved config (or opens dialog) or disconnects. */
+  /** Announces a clear message and returns false when Karsa Remote is turned off. */
+  @JvmStatic
+  fun requireEnabled(context: Context): Boolean {
+    if (FormFactorUtils.isAndroidWear()) return false
+    if (RemotePrefs.isEnabled(context)) return true
+    host?.speakLocal(context.getString(R.string.remote_error_disabled))
+    return false
+  }
+
+  @JvmStatic
+  fun openConnectDialog(context: Context): Boolean {
+    if (!requireEnabled(context)) return true
+    host?.openConnectDialog()
+    return true
+  }
+
+  /**
+   * Handles the global Connect/Disconnect command: disconnects when active, quick-connects with
+   * saved settings when quick connect is enabled, or opens the Connect dialog when off.
+   */
   @JvmStatic
   fun toggleQuickConnection(context: Context): Boolean {
-    if (FormFactorUtils.isAndroidWear() || !RemotePrefs.isEnabled(context)) return false
+    if (!requireEnabled(context)) return true
     if (snapshot.isActive) {
       requestDisconnect(context, forceImmediate = false)
       return true
     }
-    val quick = RemotePrefs.getQuickConnectConfig(context)
+    val quick =
+      if (RemotePrefs.isQuickConnectEnabled(context)) {
+        RemotePrefs.getQuickConnectConfig(context)
+      } else {
+        null
+      }
     if (quick != null) {
       connect(context, quick, saveAsManual = false)
     } else {
@@ -284,6 +308,7 @@ object RemoteSessionManager {
   /** Toggles between controlling the remote device and the local device (F11 equivalent). */
   @JvmStatic
   fun toggleControlTarget(context: Context): Boolean {
+    if (!requireEnabled(context)) return true
     val current = snapshot
     if (!current.isActive || !current.isLeader) {
       host?.speakLocal(context.getString(R.string.remote_not_controlling_session))
@@ -314,6 +339,7 @@ object RemoteSessionManager {
 
   @JvmStatic
   fun toggleMuteRemote(context: Context): Boolean {
+    if (!requireEnabled(context)) return true
     val current = snapshot
     if (!current.isActive || !current.isLeader) {
       host?.speakLocal(context.getString(R.string.remote_not_controlling_session))
@@ -329,6 +355,7 @@ object RemoteSessionManager {
 
   @JvmStatic
   fun pushClipboard(context: Context): Boolean {
+    if (!requireEnabled(context)) return true
     val current = snapshot
     if (current.state != ConnectionState.CONNECTED) {
       host?.speakLocal(context.getString(R.string.remote_not_connected))
@@ -353,6 +380,7 @@ object RemoteSessionManager {
 
   @JvmStatic
   fun openSendTextDialog(context: Context): Boolean {
+    if (!requireEnabled(context)) return true
     if (snapshot.state != ConnectionState.CONNECTED || !snapshot.isLeader) {
       host?.speakLocal(context.getString(R.string.remote_not_controlling_session))
       return false

@@ -20,8 +20,10 @@ import android.content.Context
 import android.os.SystemClock
 import android.view.KeyEvent
 import android.view.MotionEvent
+import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.touchlock.TouchLock
 import com.google.android.accessibility.utils.FormFactorUtils
+import com.google.android.accessibility.utils.gestures.GestureManifold
 
 /**
  * Intercepts global remote shortcuts, volume-key failsafe, external keyboard events, recognized
@@ -59,37 +61,60 @@ object RemoteInputInterceptor {
     executingRemoteGesture = executing
   }
 
+  @JvmStatic
+  fun isExecutingRemoteGesture(): Boolean = executingRemoteGesture
+
   /**
-   * Intercepts gestures above all Gesture Layouts, Gesture Profiles, App Gestures, and Scripts.
-   * Returns true when Karsa Remote consumed the gesture.
+   * Returns whether [gestureId] should be matched by TouchInteractionMonitor for Karsa Remote:
+   * true for global remote switch/connect actions (even when a profile remaps or clears them),
+   * and true for standard non-delayed gestures while actively controlling a remote device.
    */
   @JvmStatic
-  fun onGesture(context: Context, gestureId: Int, gestureKey: String?): Boolean {
+  fun shouldMatchGesture(context: Context, gestureId: Int, baseAction: String?): Boolean {
+    if (FormFactorUtils.isAndroidWear()) return false
+    if (baseAction != null && isGlobalRemoteAction(context, baseAction)) {
+      return true
+    }
+    if (RemoteSessionManager.isControllingRemote()) {
+      // Avoid adding double-tap delay for unassigned 1-finger triple/quadruple taps.
+      return gestureId != GestureManifold.GESTURE_TRIPLE_TAP &&
+        gestureId != GestureManifold.GESTURE_QUADRUPLE_TAP
+    }
+    return false
+  }
+
+  private fun isGlobalRemoteAction(context: Context, action: String?): Boolean {
+    if (action.isNullOrEmpty()) return false
+    return action == context.getString(R.string.shortcut_value_remote_toggle_control) ||
+      action == context.getString(R.string.shortcut_value_remote_toggle_connection)
+  }
+
+  /**
+   * Intercepts gestures mapped to global remote actions above all Gesture Layouts, Gesture
+   * Profiles, App Gestures, and Scripts, and forwards all other gestures while controlling remote.
+   */
+  @JvmStatic
+  fun onGesture(
+    context: Context,
+    gestureId: Int,
+    activeAction: String?,
+    baseAction: String?,
+  ): Boolean {
     if (executingRemoteGesture) return false
     if (FormFactorUtils.isAndroidWear()) return false
-    if (!RemotePrefs.isEnabled(context)) return false
 
-    // Quick Connect / Disconnect works globally whenever Karsa Remote is enabled.
-    val quickKey = RemotePrefs.getQuickConnectGestureKey(context)
-    if (gestureKey != null &&
-      quickKey.isNotEmpty() &&
-      quickKey != RemotePrefs.NONE_GESTURE_KEY &&
-      gestureKey == quickKey
-    ) {
+    val toggleConnection = context.getString(R.string.shortcut_value_remote_toggle_connection)
+    val toggleControl = context.getString(R.string.shortcut_value_remote_toggle_control)
+
+    // Global Connect/Disconnect stays local across all profiles and announces when Remote is off.
+    if (activeAction == toggleConnection || baseAction == toggleConnection) {
       return RemoteSessionManager.toggleQuickConnection(context)
     }
 
-    val snap = RemoteSessionManager.getSnapshot()
-    if (!snap.isActive || !snap.isLeader) return false
-
-    // Switch Remote / Local works above all layouts and profiles while a Leader session is active.
-    val switchKey = RemotePrefs.getSwitchGestureKey(context)
-    if (gestureKey != null &&
-      switchKey.isNotEmpty() &&
-      switchKey != RemotePrefs.NONE_GESTURE_KEY &&
-      gestureKey == switchKey
-    ) {
-      return RemoteSessionManager.toggleControlTarget(context)
+    // Global Switch Remote/Local stays local across all profiles and announces when Remote is off.
+    if (activeAction == toggleControl || baseAction == toggleControl) {
+      RemoteSessionManager.toggleControlTarget(context)
+      return true
     }
 
     if (RemoteSessionManager.isControllingRemote()) {
@@ -106,7 +131,6 @@ object RemoteInputInterceptor {
   @JvmStatic
   fun onKeyEvent(context: Context, event: KeyEvent): Boolean {
     if (FormFactorUtils.isAndroidWear()) return false
-    if (!RemotePrefs.isEnabled(context)) return false
 
     val keyCode = event.keyCode
     val action = event.action
@@ -116,6 +140,20 @@ object RemoteInputInterceptor {
       if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) volumeDownDownAt = 0L
       return true
     }
+
+    // Alt+Meta/Ctrl+R announces when Karsa Remote is disabled, matching NVDA Remote behavior.
+    if (action == KeyEvent.ACTION_DOWN &&
+      event.repeatCount == 0 &&
+      event.isAltPressed &&
+      (event.isMetaPressed || event.isCtrlPressed) &&
+      keyCode == KeyEvent.KEYCODE_R
+    ) {
+      swallowedKeyUps.add(keyCode)
+      RemoteSessionManager.toggleQuickConnection(context)
+      return true
+    }
+
+    if (!RemotePrefs.isEnabled(context)) return false
 
     // Volume Up + Volume Down short simultaneous press acts as a universal local/remote failsafe.
     if (!TouchLock.isLocked() &&

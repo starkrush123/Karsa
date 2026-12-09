@@ -21,7 +21,6 @@ import android.content.SharedPreferences
 import android.net.Uri
 import android.os.Build
 import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.utils.FeatureSupport
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import java.security.SecureRandom
 import org.json.JSONObject
@@ -241,51 +240,21 @@ object RemotePrefs {
       .getBoolean(context.getString(R.string.pref_remote_confirm_disconnect_key), true)
 
   @JvmStatic
+  fun isQuickConnectEnabled(context: Context): Boolean =
+    prefs(context).getBoolean(context.getString(R.string.pref_remote_quick_connect_key), false)
+
+  @JvmStatic
+  fun setQuickConnectEnabled(context: Context, enabled: Boolean) {
+    prefs(context)
+      .edit()
+      .putBoolean(context.getString(R.string.pref_remote_quick_connect_key), enabled)
+      .apply()
+  }
+
+  @JvmStatic
   fun isForwardExploreEnabled(context: Context): Boolean =
     Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
       prefs(context).getBoolean(context.getString(R.string.pref_remote_forward_explore_key), true)
-
-  @JvmStatic
-  fun getSwitchGestureKey(context: Context): String {
-    val defaultKey =
-      if (FeatureSupport.isMultiFingerGestureSupported()) {
-        context.getString(R.string.pref_shortcut_2finger_3tap_hold_key)
-      } else {
-        NONE_GESTURE_KEY
-      }
-    return prefs(context)
-      .getString(context.getString(R.string.pref_remote_switch_gesture_key), defaultKey)
-      .orEmpty()
-  }
-
-  @JvmStatic
-  fun setSwitchGestureKey(context: Context, gesturePrefKey: String) {
-    prefs(context)
-      .edit()
-      .putString(context.getString(R.string.pref_remote_switch_gesture_key), gesturePrefKey)
-      .apply()
-  }
-
-  @JvmStatic
-  fun getQuickConnectGestureKey(context: Context): String {
-    val defaultKey =
-      if (FeatureSupport.supportGestureDetection()) {
-        context.getString(R.string.pref_shortcut_1finger_4tap_key)
-      } else {
-        NONE_GESTURE_KEY
-      }
-    return prefs(context)
-      .getString(context.getString(R.string.pref_remote_quick_connect_gesture_key), defaultKey)
-      .orEmpty()
-  }
-
-  @JvmStatic
-  fun setQuickConnectGestureKey(context: Context, gesturePrefKey: String) {
-    prefs(context)
-      .edit()
-      .putString(context.getString(R.string.pref_remote_quick_connect_gesture_key), gesturePrefKey)
-      .apply()
-  }
 
   @JvmStatic
   fun getTrustedFingerprints(context: Context): Map<String, String> {
@@ -404,7 +373,6 @@ object RemotePrefs {
       .toString()
   }
 
-  const val NONE_GESTURE_KEY = "none"
   private const val KEY_AUTOCONNECT_CHANNEL = "autoconnect_channel_key"
   private const val KEY_LAST_ROLE = "pref_remote_last_role"
   private const val KEY_LAST_SERVER_TYPE = "pref_remote_last_server_type"

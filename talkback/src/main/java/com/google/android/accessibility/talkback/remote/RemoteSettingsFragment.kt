@@ -30,8 +30,8 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.SwitchPreferenceCompat
 import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping
 import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
-import com.google.android.accessibility.utils.FeatureSupport
 
 /**
  * Settings screen for Karsa Remote: session status and quick actions, NVDA-parity Auto-Connect
@@ -145,16 +145,6 @@ class RemoteSettingsFragment :
       true
     }
 
-    findPref(R.string.pref_remote_switch_gesture_key)?.setOnPreferenceClickListener {
-      showGesturePicker(isSwitchGesture = true)
-      true
-    }
-
-    findPref(R.string.pref_remote_quick_connect_gesture_key)?.setOnPreferenceClickListener {
-      showGesturePicker(isSwitchGesture = false)
-      true
-    }
-
     findPreference<Preference>("pref_remote_trusted_fingerprints")?.setOnPreferenceClickListener {
       showTrustedFingerprintsDialog()
       true
@@ -253,14 +243,19 @@ class RemoteSettingsFragment :
         else getString(R.string.remote_value_not_set)
     }
 
-    // Global gestures section.
-    val switchGestureLabel = gestureLabel(ctx, RemotePrefs.getSwitchGestureKey(ctx))
-    findPref(R.string.pref_remote_switch_gesture_key)?.summary =
+    // Global gestures section: read-only summary reflecting the live gesture in Gestures/Commands.
+    val mapping = GestureShortcutMapping(ctx)
+    val switchGestureLabel =
+      mapping.getGestureFromActionKey(ctx.getString(R.string.shortcut_value_remote_toggle_control))
+        ?: ctx.getString(R.string.remote_gesture_unassigned)
+    findPreference<Preference>("pref_remote_switch_gesture_info")?.summary =
       getString(R.string.summary_pref_remote_switch_gesture, switchGestureLabel)
 
-    val quickGestureLabel = gestureLabel(ctx, RemotePrefs.getQuickConnectGestureKey(ctx))
-    findPref(R.string.pref_remote_quick_connect_gesture_key)?.summary =
-      getString(R.string.summary_pref_remote_quick_connect_gesture, quickGestureLabel)
+    val connectGestureLabel =
+      mapping.getGestureFromActionKey(ctx.getString(R.string.shortcut_value_remote_toggle_connection))
+        ?: ctx.getString(R.string.remote_gesture_unassigned)
+    findPreference<Preference>("pref_remote_connect_gesture_info")?.summary =
+      getString(R.string.summary_pref_remote_quick_connect_gesture, connectGestureLabel)
 
     findSwitch(R.string.pref_remote_forward_explore_key)?.isVisible =
       Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
@@ -423,34 +418,6 @@ class RemoteSettingsFragment :
       .show()
   }
 
-  private fun showGesturePicker(isSwitchGesture: Boolean) {
-    val ctx = context ?: return
-    val choices = supportedGestureChoices(ctx)
-    val currentKey =
-      if (isSwitchGesture) RemotePrefs.getSwitchGestureKey(ctx)
-      else RemotePrefs.getQuickConnectGestureKey(ctx)
-    val labels = choices.map { it.second }.toTypedArray()
-    val currentIndex = choices.indexOfFirst { it.first == currentKey }.coerceAtLeast(0)
-
-    AlertDialog.Builder(ctx)
-      .setTitle(
-        if (isSwitchGesture) R.string.title_pref_remote_switch_gesture
-        else R.string.title_pref_remote_quick_connect_gesture
-      )
-      .setSingleChoiceItems(labels, currentIndex) { dialog, which ->
-        val selectedKey = choices[which].first
-        if (isSwitchGesture) {
-          RemotePrefs.setSwitchGestureKey(ctx, selectedKey)
-        } else {
-          RemotePrefs.setQuickConnectGestureKey(ctx, selectedKey)
-        }
-        refreshUi(RemoteSessionManager.getSnapshot())
-        dialog.dismiss()
-      }
-      .setNegativeButton(android.R.string.cancel, null)
-      .show()
-  }
-
   private fun showTrustedFingerprintsDialog() {
     val ctx = context ?: return
     val entries = RemotePrefs.getTrustedFingerprints(ctx).entries.toList()
@@ -488,50 +455,6 @@ class RemoteSettingsFragment :
       .setNegativeButton(android.R.string.cancel, null)
       .show()
   }
-
-  private fun supportedGestureChoices(ctx: Context): List<Pair<String, String>> {
-    val list = mutableListOf<Pair<String, String>>()
-    list += RemotePrefs.NONE_GESTURE_KEY to ctx.getString(R.string.remote_gesture_none)
-    if (FeatureSupport.isMultiFingerGestureSupported()) {
-      list +=
-        ctx.getString(R.string.pref_shortcut_2finger_3tap_hold_key) to
-          ctx.getString(R.string.title_pref_shortcut_2finger_3tap_hold)
-      list +=
-        ctx.getString(R.string.pref_shortcut_4finger_2tap_hold_key) to
-          ctx.getString(R.string.title_pref_shortcut_4finger_2tap_hold)
-      list +=
-        ctx.getString(R.string.pref_shortcut_4finger_3tap_key) to
-          ctx.getString(R.string.title_pref_shortcut_4finger_3tap)
-    }
-    if (FeatureSupport.supportGestureDetection()) {
-      list +=
-        ctx.getString(R.string.pref_shortcut_1finger_4tap_key) to
-          ctx.getString(R.string.title_pref_shortcut_1finger_4tap)
-      list +=
-        ctx.getString(R.string.pref_shortcut_1finger_3tap_key) to
-          ctx.getString(R.string.title_pref_shortcut_1finger_3tap)
-      list +=
-        ctx.getString(R.string.pref_shortcut_2finger_up_and_right_key) to
-          ctx.getString(R.string.title_pref_shortcut_2finger_up_and_right)
-      list +=
-        ctx.getString(R.string.pref_shortcut_3finger_pinch_key) to
-          ctx.getString(R.string.title_pref_shortcut_3finger_pinch)
-      list +=
-        ctx.getString(R.string.pref_shortcut_4finger_pinch_key) to
-          ctx.getString(R.string.title_pref_shortcut_4finger_pinch)
-    }
-    list +=
-      ctx.getString(R.string.pref_shortcut_up_and_right_key) to
-        ctx.getString(R.string.title_pref_shortcut_up_and_right)
-    list +=
-      ctx.getString(R.string.pref_shortcut_down_and_left_key) to
-        ctx.getString(R.string.title_pref_shortcut_down_and_left)
-    return list
-  }
-
-  private fun gestureLabel(ctx: Context, gestureKey: String): String =
-    supportedGestureChoices(ctx).firstOrNull { it.first == gestureKey }?.second
-      ?: ctx.getString(R.string.remote_gesture_none)
 
   private fun wrapDialogInput(ctx: Context, labelRes: Int, input: EditText): View {
     val dp = { v: Int -> (v * resources.displayMetrics.density).toInt() }

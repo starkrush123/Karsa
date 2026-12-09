@@ -163,6 +163,7 @@ object VoiceOverGestures {
       R.string.pref_shortcut_1finger_2tap_key to
         R.string.shortcut_value_action_setting_activate_current_action,
       R.string.pref_shortcut_1finger_2tap_hold_key to R.string.shortcut_value_perform_long_click_action,
+      R.string.pref_shortcut_1finger_4tap_key to R.string.shortcut_value_remote_toggle_connection,
       // Two fingers.
       R.string.pref_shortcut_2finger_1tap_key to R.string.shortcut_value_pause_or_resume_feedback,
       // Magic Tap.
@@ -172,6 +173,7 @@ object VoiceOverGestures {
       R.string.pref_shortcut_2finger_3tap_key to R.string.shortcut_value_screen_search,
       // VoiceOver Quick Settings.
       R.string.pref_shortcut_2finger_4tap_key to R.string.shortcut_value_karsa_quick_settings,
+      R.string.pref_shortcut_2finger_3tap_hold_key to R.string.shortcut_value_remote_toggle_control,
       R.string.pref_shortcut_2finger_swipe_up_key to R.string.shortcut_value_read_from_top,
       R.string.pref_shortcut_2finger_swipe_down_key to R.string.shortcut_value_read_from_current,
       R.string.pref_shortcut_2finger_scrub_key to R.string.shortcut_value_back,

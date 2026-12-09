@@ -24,9 +24,11 @@
 
     <string name="title_pref_remote_category_gestures">Gesture global</string>
     <string name="title_pref_remote_switch_gesture">Beralih kontrol remote dan lokal</string>
-    <string name="summary_pref_remote_switch_gesture">%1$s. Berlaku di semua tata letak dan profil saat terhubung. Menekan kedua tombol volume bersamaan juga mengalihkan kontrol.</string>
-    <string name="title_pref_remote_quick_connect_gesture">Hubungkan atau putuskan cepat</string>
-    <string name="summary_pref_remote_quick_connect_gesture">%1$s. Berlaku di semua tata letak dan profil untuk menyambung memakai pengaturan tersimpan atau memutus sesi.</string>
+    <string name="summary_pref_remote_switch_gesture">%1$s. Ubah di pengaturan Gesture atau Perintah. Berlaku di semua tata letak dan profil saat terhubung. Menekan kedua tombol volume bersamaan juga mengalihkan kontrol.</string>
+    <string name="title_pref_remote_quick_connect_gesture">Gesture hubungkan atau putuskan</string>
+    <string name="summary_pref_remote_quick_connect_gesture">%1$s. Ubah di pengaturan Gesture atau Perintah. Berlaku di semua tata letak dan profil.</string>
+    <string name="title_pref_remote_quick_connect">Sambung cepat memakai pengaturan tersimpan</string>
+    <string name="summary_pref_remote_quick_connect">Jika aktif, gesture hubungkan atau putuskan langsung menyambung memakai pengaturan tersimpan. Jika nonaktif, gesture membuka dialog koneksi baru.</string>
     <string name="title_pref_remote_forward_explore">Teruskan jelajah sentuhan dan seret</string>
     <string name="summary_pref_remote_forward_explore">Kirim jelajah jari dan gulir dua jari ke perangkat remote di Android 13 ke atas</string>
 
@@ -52,7 +54,7 @@
     <string name="remote_value_not_set">Belum diatur</string>
     <string name="remote_key_saved_summary">Tersimpan (disembunyikan)</string>
     <string name="remote_port_with_ip_summary">Port %1$d (IP lokal: %2$s)</string>
-    <string name="remote_gesture_none">Tidak ada</string>
+    <string name="remote_gesture_unassigned">Belum ditetapkan</string>
 
     <string name="remote_action_connect">Hubungkan</string>
     <string name="remote_action_disconnect">Putuskan</string>
@@ -115,6 +117,7 @@
     <string name="remote_link_copied">Tautan koneksi disalin</string>
     <string name="remote_not_connected">Tidak terhubung ke Karsa Remote</string>
     <string name="remote_not_controlling_session">Tidak berada dalam sesi pengendali Karsa Remote</string>
+    <string name="remote_error_disabled">Karsa Remote nonaktif. Aktifkan terlebih dahulu di pengaturan Karsa.</string>
 
     <string name="remote_error_incomplete_config">Masukkan alamat server dan kunci sesi terlebih dahulu</string>
     <string name="remote_error_key_required">Masukkan kunci sesi</string>
