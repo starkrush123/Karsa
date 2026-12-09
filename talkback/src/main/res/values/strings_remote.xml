@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
     <string name="remote_title">Karsa Remote</string>
     <string name="summary_pref_remote_screen">Control another device running Karsa or allow this device to be controlled</string>
 
