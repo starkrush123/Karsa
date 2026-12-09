@@ -1310,6 +1310,36 @@ object Commands {
           R.string.shortcut_toggle_touch_lock,
           available = FeatureSupport.supportGestureDetection(),
         )
+        gesture(
+          R.string.shortcut_value_remote_toggle_connection,
+          R.string.shortcut_remote_toggle_connection,
+          available = !wear,
+        )
+        gesture(
+          R.string.shortcut_value_remote_toggle_control,
+          R.string.shortcut_remote_toggle_control,
+          available = !wear,
+        )
+        gesture(
+          R.string.shortcut_value_remote_toggle_mute,
+          R.string.shortcut_remote_toggle_mute,
+          available = !wear,
+        )
+        gesture(
+          R.string.shortcut_value_remote_push_clipboard,
+          R.string.shortcut_remote_push_clipboard,
+          available = !wear,
+        )
+        gesture(
+          R.string.shortcut_value_remote_send_text,
+          R.string.shortcut_remote_send_text,
+          available = !wear,
+        )
+        gesture(
+          R.string.shortcut_value_remote_connect_dialog,
+          R.string.shortcut_remote_connect_dialog,
+          available = !wear,
+        )
         gesture(R.string.shortcut_value_toggle_scripts, R.string.shortcut_toggle_scripts)
         gesture(R.string.shortcut_value_script_commands, R.string.shortcut_script_commands)
         gesture(R.string.shortcut_value_verbosity_settings, R.string.title_pref_selector_verbosity)

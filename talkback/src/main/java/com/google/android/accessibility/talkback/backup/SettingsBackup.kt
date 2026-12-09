@@ -34,6 +34,7 @@ import com.google.android.accessibility.talkback.actor.voicecommands.NotUndersto
 import com.google.android.accessibility.talkback.commands.RemovedCommands
 import com.google.android.accessibility.talkback.backup.cloud.CloudBackupPrefs
 import com.google.android.accessibility.talkback.backup.cloud.CloudBackupRepository
+import com.google.android.accessibility.talkback.remote.RemotePrefs
 import com.google.android.accessibility.talkback.gesture.AppShortcutActions
 import com.google.android.accessibility.talkback.labeling.LabelBackup
 import com.google.android.accessibility.talkback.monitor.ScreenAnnouncementSettings
@@ -112,6 +113,7 @@ object SettingsBackup {
       AppShortcutActions.LISTED_PREFS,
       NotUnderstoodPhrases.PREFS,
       CloudBackupPrefs.PREFS_NAME,
+      RemotePrefs.SECRETS_PREFS_NAME,
     )
 
   /** Files of libraries, such as Google Play services and WebView, which hold their own state. */

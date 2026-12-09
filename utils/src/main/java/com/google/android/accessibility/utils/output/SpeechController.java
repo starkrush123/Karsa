@@ -234,6 +234,12 @@ public interface SpeechController {
     void onSpeechCompleted();
 
     void onSpeechPaused();
+
+    /** Called when a spoken item begins playback. */
+    default void onUtteranceSpoken(FeedbackItem item) {}
+
+    /** Called when queued or active speech is interrupted. */
+    default void onSpeechInterrupted() {}
   }
 
   /** Interface for a run method, used to perform action when an utterance starts. */

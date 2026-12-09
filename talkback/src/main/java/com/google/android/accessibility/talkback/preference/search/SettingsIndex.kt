@@ -425,6 +425,8 @@ object SettingsIndex {
     hideIf(wear, R.string.pref_export_settings_key)
     hideIf(wear, R.string.pref_import_settings_key)
     hideIf(wear || !CloudBackupRepository.isFirebaseConfigured(context), R.string.pref_cloud_backup_key)
+    hideIf(wear, R.string.pref_remote_screen_key)
+    hideIf(wear || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU, R.string.pref_remote_forward_explore_key)
 
     // TextToSpeechSettingsFragment.
     hideIf(

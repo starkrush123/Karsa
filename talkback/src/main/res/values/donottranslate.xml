@@ -4418,4 +4418,25 @@
   <bool name="pref_selector_speak_user_focus_default">false</bool>
   <string name="selector_speak_user_focus" translatable="false">SELECTOR_SPEAK_USER_FOCUS</string>
   <string name="pref_optimize_art_profile_key" translatable="false">pref_optimize_art_profile</string>
+  <!-- Karsa Remote preferences, menu ID, and command values. -->
+  <item type="id" name="karsa_remote_menu" />
+  <string name="pref_remote_screen_key" translatable="false">pref_remote_screen</string>
+  <string name="pref_remote_enabled_key" translatable="false">pref_remote_enabled</string>
+  <string name="pref_remote_autoconnect_key" translatable="false">pref_remote_autoconnect</string>
+  <string name="pref_remote_autoconnect_mode_key" translatable="false">pref_remote_autoconnect_mode</string>
+  <string name="pref_remote_autoconnect_server_key" translatable="false">pref_remote_autoconnect_server</string>
+  <string name="pref_remote_autoconnect_host_key" translatable="false">pref_remote_autoconnect_host</string>
+  <string name="pref_remote_autoconnect_port_key" translatable="false">pref_remote_autoconnect_port</string>
+  <string name="pref_remote_switch_gesture_key" translatable="false">pref_remote_switch_gesture</string>
+  <string name="pref_remote_quick_connect_gesture_key" translatable="false">pref_remote_quick_connect_gesture</string>
+  <string name="pref_remote_forward_explore_key" translatable="false">pref_remote_forward_explore</string>
+  <string name="pref_remote_mute_when_local_key" translatable="false">pref_remote_mute_when_local</string>
+  <string name="pref_remote_forward_earcons_key" translatable="false">pref_remote_forward_earcons</string>
+  <string name="pref_remote_confirm_disconnect_key" translatable="false">pref_remote_confirm_disconnect</string>
+  <string name="shortcut_value_remote_toggle_connection" translatable="false">REMOTE_TOGGLE_CONNECTION</string>
+  <string name="shortcut_value_remote_toggle_control" translatable="false">REMOTE_TOGGLE_CONTROL</string>
+  <string name="shortcut_value_remote_toggle_mute" translatable="false">REMOTE_TOGGLE_MUTE</string>
+  <string name="shortcut_value_remote_push_clipboard" translatable="false">REMOTE_PUSH_CLIPBOARD</string>
+  <string name="shortcut_value_remote_send_text" translatable="false">REMOTE_SEND_TEXT</string>
+  <string name="shortcut_value_remote_connect_dialog" translatable="false">REMOTE_CONNECT_DIALOG</string>
 </resources>

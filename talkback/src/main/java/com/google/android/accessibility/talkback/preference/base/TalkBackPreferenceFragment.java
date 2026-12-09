@@ -115,6 +115,7 @@ public class TalkBackPreferenceFragment extends TalkbackBaseFragment {
     }
 
     if (FormFactorUtils.isAndroidWear()) {
+      hidePreference(R.string.pref_remote_screen_key);
       // A watch keeps the switches of the Karsa menu.
       Preference karsaMenu = findPreference(getString(R.string.pref_category_manage_context_menu_key));
       if (karsaMenu != null) {

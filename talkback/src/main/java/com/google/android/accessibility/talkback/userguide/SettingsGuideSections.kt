@@ -176,6 +176,7 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$TALKBACK.actor.gemini.local.ManageModelsFragment" to "descriptions-on-device-settings",
       // Scripts and custom labels.
       "$TALKBACK.scripting.ScriptsFragment" to "scripts",
+      "$TALKBACK.remote.RemoteSettingsFragment" to "commands",
       "$TALKBACK.scripting.ScriptSourcesFragment" to "scripts-sources",
       "$TALKBACK.scripting.ScriptSourceFragment" to "scripts-sources",
       "$TALKBACK.scripting.ScriptDetailFragment" to "scripts-manage",

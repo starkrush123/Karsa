@@ -2669,6 +2669,18 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
         R.string.shortcut_value_toggle_browse_mode, R.string.keycombo_menu_other_toggle_browse_mode),
     TOGGLE_ARROW_KEY_NAV(R.string.shortcut_value_toggle_arrow_key_nav, R.string.arrow_key_nav_toggle),
     TOGGLE_TOUCH_LOCK(R.string.shortcut_value_toggle_touch_lock, R.string.shortcut_toggle_touch_lock),
+    REMOTE_TOGGLE_CONNECTION(
+        R.string.shortcut_value_remote_toggle_connection,
+        R.string.shortcut_remote_toggle_connection),
+    REMOTE_TOGGLE_CONTROL(
+        R.string.shortcut_value_remote_toggle_control, R.string.shortcut_remote_toggle_control),
+    REMOTE_TOGGLE_MUTE(
+        R.string.shortcut_value_remote_toggle_mute, R.string.shortcut_remote_toggle_mute),
+    REMOTE_PUSH_CLIPBOARD(
+        R.string.shortcut_value_remote_push_clipboard, R.string.shortcut_remote_push_clipboard),
+    REMOTE_SEND_TEXT(R.string.shortcut_value_remote_send_text, R.string.shortcut_remote_send_text),
+    REMOTE_CONNECT_DIALOG(
+        R.string.shortcut_value_remote_connect_dialog, R.string.shortcut_remote_connect_dialog),
     QUICK_TASKS(R.string.shortcut_value_quick_tasks, R.string.shortcut_quick_tasks),
     TOGGLE_BLACKBERRY_MODE(
         R.string.shortcut_value_toggle_blackberry_mode, R.string.shortcut_toggle_blackberry_mode),

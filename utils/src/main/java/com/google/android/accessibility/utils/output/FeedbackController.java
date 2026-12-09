@@ -185,6 +185,7 @@ public class FeedbackController {
   private final SoundHapticCover mSoundHapticCover = new SoundHapticCover();
 
   private final Set<HapticFeedbackListener> mHapticFeedbackListeners = new HashSet<>();
+  private final Set<AuditoryFeedbackListener> mAuditoryFeedbackListeners = new HashSet<>();
 
   /** Starts and stops vibrations in order, off the main thread. Theme vibrations use it too. */
   static final Executor VIBRATION_EXECUTOR =
@@ -347,6 +348,14 @@ public class FeedbackController {
    */
   public void removeHapticFeedbackListener(FeedbackController.HapticFeedbackListener listener) {
     mHapticFeedbackListeners.remove(listener);
+  }
+
+  public void addAuditoryFeedbackListener(AuditoryFeedbackListener listener) {
+    mAuditoryFeedbackListeners.add(listener);
+  }
+
+  public void removeAuditoryFeedbackListener(AuditoryFeedbackListener listener) {
+    mAuditoryFeedbackListeners.remove(listener);
   }
 
   /**
@@ -538,6 +547,15 @@ public class FeedbackController {
       rate = Float.isFinite(rate) ? rate : 1.0f;
       leftVolume = Float.isFinite(leftVolume) ? leftVolume : 0f;
       rightVolume = Float.isFinite(rightVolume) ? rightVolume : 0f;
+    }
+    if (!mAuditoryFeedbackListeners.isEmpty()) {
+      String soundName = resourceName(resId);
+      if (soundName != null) {
+        float volume = Math.max(leftVolume, rightVolume);
+        for (AuditoryFeedbackListener listener : mAuditoryFeedbackListeners) {
+          listener.onAuditoryFeedbackStarting(soundName, rate, volume);
+        }
+      }
     }
     @Nullable String path = customSoundPath(resId);
     if (mLowLatencyAudio
@@ -1167,5 +1185,10 @@ public class FeedbackController {
      * @param currentNanoTime The current system time.
      */
     void onHapticFeedbackStarting(long currentNanoTime);
+  }
+
+  /** Listener notified when an auditory earcon starts playing. */
+  public interface AuditoryFeedbackListener {
+    void onAuditoryFeedbackStarting(String soundName, float rate, float volume);
   }
 }

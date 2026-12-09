@@ -43,6 +43,7 @@ import com.google.android.accessibility.talkback.gesture.AppGestures;
 import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
 import com.google.android.accessibility.talkback.keyboardecho.KeyboardEchoSettings;
 import com.google.android.accessibility.talkback.menurules.NodeMenuRuleProcessor;
+import com.google.android.accessibility.talkback.remote.RemoteMenuProcessor;
 import com.google.android.accessibility.talkback.scripting.ItemInspector;
 import com.google.android.accessibility.talkback.scripting.ScriptMenuItem;
 import com.google.android.accessibility.talkback.scripting.Scripts;
@@ -254,6 +255,7 @@ public class TalkbackMenuProcessor {
     addGestureProfileMenuIfValid(menu);
     addAppGesturesMenuIfValid(menu);
     addVoiceProfileMenuIfValid(menu);
+    addRemoteMenuIfValid(menu);
     addSplitScreenMenuIfValid(menu);
     // System Action
     addWindowActionMenu(menu);
@@ -673,6 +675,19 @@ public class TalkbackMenuProcessor {
     // Shown only once there is a profile to choose besides Default.
     if (!GestureProfileMenuProcessor.prepareGestureProfileSubMenu(service, pipeline, subMenu)) {
       menu.removeItem(R.id.gesture_profile_menu);
+    }
+  }
+
+  private void addRemoteMenuIfValid(ContextMenu menu) {
+    menu.removeItem(R.id.karsa_remote_menu);
+    ListSubMenu subMenu =
+        menu.addSubMenu(
+            /* groupId= */ 0,
+            /* itemId= */ R.id.karsa_remote_menu,
+            ORDER_GESTURE_PROFILES,
+            service.getString(R.string.remote_title));
+    if (!RemoteMenuProcessor.prepareSubMenu(service, subMenu)) {
+      menu.removeItem(R.id.karsa_remote_menu);
     }
   }
 

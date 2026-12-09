@@ -255,3 +255,12 @@ Each list adds two commands to the **Reading control lists** category: **Next it
 The **AI actions** reading control holds the AI commands: **Describe screen**, **Speak screen description**, **Ask about screen**, **Describe image**, **Speak image description**, **Ask about image**, **Share image of focused item** and **Share screenshot**, and with Karsa Pro, **Start or stop AI agent task** and **Type AI agent task**. Swipe up or down to choose a command, then double-tap to run it. The control offers only the commands that the device and the AI services settings support, and isn't shown when there are none.
 
 **AI actions to include**, after **AI actions** in **Current**, chooses which commands the control offers. All are included until you change it. For the commands, see [](#descriptions).
+
+### Karsa Remote {#commands-remote}
+
+Karsa Remote lets you control another Android phone running Karsa, or allow another device to control your phone, using the NVDA Remote v2 protocol over TLS. You can connect through an external NVDA Remote relay server (such as `nvdaremote.com`) or host a local relay server on your Wi-Fi network.
+
+1. Open Karsa settings, choose **Karsa Remote**, and turn on **Enable Karsa Remote**.
+2. Choose **Connect**, select **Control another device** or **Allow this device to be controlled**, choose **Use existing server (relay)** or **Host locally (Wi-Fi / LAN)**, enter the server address or port and shared **Key**, then choose **Connect**.
+
+While connected as the controlling device, Karsa forwards gestures directly to the remote phone so the gesture layout and gesture profiles on the remote phone run as configured. On Android 13 and higher, touch exploration and two-finger dragging also forward when **Forward touch exploration and dragging** is enabled. Two global gestures work across all layouts and profiles: **Triple-tap and hold with 2 fingers** (plus pressing both volume keys together, or `F11` on an external keyboard) switches between remote and local control, and **Quadruple-tap** connects with saved settings or disconnects. You can also configure **Automatically connect after Karsa starts** under **Karsa Remote** > **Auto-connect**.

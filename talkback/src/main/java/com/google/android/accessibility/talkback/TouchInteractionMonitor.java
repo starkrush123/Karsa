@@ -127,6 +127,7 @@ import com.google.android.accessibility.talkback.gesture.KeyboardHover;
 import com.google.android.accessibility.talkback.gesture.PinchTracker;
 import com.google.android.accessibility.talkback.gesture.SwipesBeforeLift;
 import com.google.android.accessibility.talkback.gesture.SyntheticTouches;
+import com.google.android.accessibility.talkback.remote.RemoteInputInterceptor;
 import com.google.android.accessibility.talkback.touchlock.TouchLock;
 import com.google.android.accessibility.talkback.trainer.GestureTrainerHooks;
 import com.google.android.accessibility.talkback.gesture.TapToTypeTracker;
@@ -447,6 +448,8 @@ public class TouchInteractionMonitor
   private boolean passingSyntheticTouch;
   // Whether the touch in progress went down while touch was locked, and so does nothing.
   private boolean ignoringLockedTouch;
+  private boolean remoteExploring;
+  private boolean remoteDragging;
   @VisibleForTesting final TouchExplorationModeFailureReporter touchExplorationModeFailureReporter;
   private final boolean typingFocusTimeout;
   private final boolean touchFocusTimeout;
@@ -1040,6 +1043,34 @@ public class TouchInteractionMonitor
       int action = event.getActionMasked();
       if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
         ignoringLockedTouch = false;
+      }
+      return;
+    }
+    if (event.getActionMasked() == ACTION_DOWN) {
+      remoteExploring = false;
+      remoteDragging = false;
+    }
+    if (remoteExploring) {
+      DisplayMetrics dm = this.context.getResources().getDisplayMetrics();
+      int action = event.getActionMasked();
+      if (action == MotionEvent.ACTION_MOVE) {
+        RemoteInputInterceptor.onExplorePoint(
+            lastFingerX, lastFingerY, dm.widthPixels, dm.heightPixels, false);
+      } else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+        remoteExploring = false;
+        clear();
+        clearGestureDetectorOnNextDown = true;
+      }
+      return;
+    }
+    if (remoteDragging) {
+      DisplayMetrics dm = this.context.getResources().getDisplayMetrics();
+      RemoteInputInterceptor.updateRemoteDrag(event, dm.widthPixels, dm.heightPixels);
+      int action = event.getActionMasked();
+      if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+        remoteDragging = false;
+        clear();
+        clearGestureDetectorOnNextDown = true;
       }
       return;
     }
@@ -2959,6 +2990,20 @@ public class TouchInteractionMonitor
       }
       return;
     }
+    if (RemoteInputInterceptor.shouldInterceptLocalTouch(service)) {
+      requestTouchExplorationDelayed.cancel();
+      keepMonitorTouchExplore = false;
+      DisplayMetrics dm = this.context.getResources().getDisplayMetrics();
+      RemoteInputInterceptor.onExplorePoint(
+          lastFingerX, lastFingerY, dm.widthPixels, dm.heightPixels, true);
+      if (fingerDown) {
+        remoteExploring = true;
+      } else {
+        clear();
+        clearGestureDetectorOnNextDown = true;
+      }
+      return;
+    }
     if (cornerTapTracker.isActive()) {
       // Corner taps keep the touch until they end.
       return;
@@ -3290,6 +3335,14 @@ public class TouchInteractionMonitor
     if (GestureHelpMode.isActive()) {
       return;
     }
+    if (RemoteInputInterceptor.shouldInterceptLocalTouch(service)) {
+      DisplayMetrics dm = this.context.getResources().getDisplayMetrics();
+      remoteDragging = true;
+      RemoteInputInterceptor.beginRemoteDrag(
+          lastFingerX, lastFingerY, dm.widthPixels, dm.heightPixels);
+      gestureDetector.clear();
+      return;
+    }
     LogUtils.v(LOG_TAG, "requestDragging");
     try {
       if (isStateTransitionAllowed()) {
@@ -3305,7 +3358,8 @@ public class TouchInteractionMonitor
   }
 
   protected void requestDelegating(String caller) {
-    if (GestureHelpMode.isActive() && !passingSyntheticTouch) {
+    if ((GestureHelpMode.isActive() || RemoteInputInterceptor.shouldInterceptLocalTouch(service))
+        && !passingSyntheticTouch) {
       return;
     }
     LogUtils.v(LOG_TAG, "requestDelegating");

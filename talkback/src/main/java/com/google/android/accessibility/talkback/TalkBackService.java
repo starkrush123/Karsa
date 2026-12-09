@@ -231,6 +231,12 @@ import com.google.android.accessibility.talkback.gesture.KeyboardHover;
 import com.google.android.accessibility.talkback.gesture.PowerCommands;
 import com.google.android.accessibility.talkback.gesture.SyntheticTouches;
 import com.google.android.accessibility.talkback.gesture.TextTraversalTracker;
+import com.google.android.accessibility.talkback.remote.RemoteActionExecutor;
+import com.google.android.accessibility.talkback.remote.RemoteDialogActivity;
+import com.google.android.accessibility.talkback.remote.RemoteInputInterceptor;
+import com.google.android.accessibility.talkback.remote.RemoteOutputBridge;
+import com.google.android.accessibility.talkback.remote.RemoteProtocol;
+import com.google.android.accessibility.talkback.remote.RemoteSessionManager;
 import com.google.android.accessibility.talkback.touchlock.TouchLock;
 import com.google.android.accessibility.talkback.gesture.TwoFingerRotationTracker;
 import com.google.android.accessibility.talkback.gesture.VibrationWatchGestureSettings;
@@ -1345,6 +1351,9 @@ public class TalkBackService extends AccessibilityServiceCompat
     }
   }
 
+  private @Nullable RemoteOutputBridge remoteOutputBridge;
+  private @Nullable RemoteActionExecutor remoteActionExecutor;
+
   /**
    * Starts touch lock, which ignores touches while it is on: by the command, automatically, or for
    * a script.
@@ -1443,6 +1452,134 @@ public class TalkBackService extends AccessibilityServiceCompat
             }
           }
         });
+  }
+
+  private void startKarsaRemote() {
+    if (FormFactorUtils.isAndroidWear()) {
+      return;
+    }
+    if (speechController != null && feedbackController != null) {
+      remoteOutputBridge = new RemoteOutputBridge(this, speechController, feedbackController);
+      remoteOutputBridge.attach();
+    }
+    if (gestureController != null) {
+      remoteActionExecutor = new RemoteActionExecutor(this, gestureController);
+    }
+    RemoteSessionManager.start(
+        new RemoteSessionManager.Host() {
+          @Override
+          public Context context() {
+            return TalkBackService.this;
+          }
+
+          @Override
+          public void speakLocal(CharSequence text, boolean interrupt) {
+            if (pipeline == null) {
+              return;
+            }
+            pipeline
+                .getFeedbackReturner()
+                .returnFeedback(
+                    EVENT_ID_UNTRACKED,
+                    Feedback.speech(
+                        text,
+                        SpeechController.SpeakOptions.create()
+                            .setQueueMode(
+                                interrupt
+                                    ? SpeechController.QUEUE_MODE_INTERRUPT
+                                    : SpeechController.QUEUE_MODE_QUEUE)
+                            .setFlags(
+                                FeedbackItem.FLAG_NO_HISTORY
+                                    | FeedbackItem.FLAG_FORCE_FEEDBACK_ALL)));
+          }
+
+          @Override
+          public void speakRemote(String text, int priority, @Nullable String language) {
+            if (remoteOutputBridge != null) {
+              remoteOutputBridge.speakRemote(text, priority, language);
+            }
+          }
+
+          @Override
+          public void cancelRemoteSpeech() {
+            if (remoteOutputBridge != null) {
+              remoteOutputBridge.cancelRemoteSpeech();
+            }
+          }
+
+          @Override
+          public void playRemoteEarcon(String soundName, float rate, float volume) {
+            if (remoteOutputBridge != null) {
+              remoteOutputBridge.playRemoteEarcon(soundName, rate, volume);
+            }
+          }
+
+          @Override
+          public void playRemoteTone(int hz, int lengthMs, int leftVolume, int rightVolume) {
+            if (remoteOutputBridge != null) {
+              remoteOutputBridge.playRemoteTone(hz, lengthMs, leftVolume, rightVolume);
+            }
+          }
+
+          @Override
+          public void onRemoteGesture(int gestureId) {
+            if (remoteActionExecutor != null) {
+              remoteActionExecutor.executeGesture(gestureId);
+            }
+          }
+
+          @Override
+          public void onRemoteTouch(
+              String mode, List<RemoteProtocol.TouchPoint> points, long durationMs) {
+            if (remoteActionExecutor != null) {
+              remoteActionExecutor.executeTouch(mode, points, durationMs);
+            }
+          }
+
+          @Override
+          public void onRemoteText(String text, boolean replace, boolean submit) {
+            if (remoteActionExecutor != null) {
+              remoteActionExecutor.executeText(text, replace, submit);
+            }
+          }
+
+          @Override
+          public void onRemoteKey(RemoteProtocol.Message.Key message) {
+            if (remoteActionExecutor != null) {
+              remoteActionExecutor.executeKey(message);
+            }
+          }
+
+          @Override
+          public void openConnectDialog() {
+            RemoteDialogActivity.launchConnect(TalkBackService.this);
+          }
+
+          @Override
+          public void openSendTextDialog() {
+            RemoteDialogActivity.launchSendText(TalkBackService.this);
+          }
+
+          @Override
+          public void openTrustCertificateDialog(RemoteSessionManager.PendingCertificate pending) {
+            RemoteDialogActivity.launchTrustCert(TalkBackService.this);
+          }
+
+          @Override
+          public void openConfirmDisconnectDialog() {
+            RemoteDialogActivity.launchConfirmDisconnect(TalkBackService.this);
+          }
+        });
+  }
+
+  private void stopKarsaRemote() {
+    RemoteInputInterceptor.reset();
+    RemoteSessionManager.stop();
+    if (remoteOutputBridge != null) {
+      remoteOutputBridge.detach();
+      remoteOutputBridge = null;
+    }
+    remoteActionExecutor = null;
   }
 
   /**
@@ -2074,6 +2211,9 @@ public class TalkBackService extends AccessibilityServiceCompat
     }
     // Both volume keys unlock touch, whatever else is going on.
     if (TouchLock.onKeyEvent(keyEvent)) {
+      return true;
+    }
+    if (RemoteInputInterceptor.onKeyEvent(this, keyEvent)) {
       return true;
     }
     if (keyEvent.getAction() == KeyEvent.ACTION_DOWN) {
@@ -3808,6 +3948,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     ringerModeAndScreenMonitor.addScreenChangedListener(proximitySensorMonitor);
     accessibilityEventProcessor.setRingerModeAndScreenMonitor(ringerModeAndScreenMonitor);
     startTouchLock();
+    startKarsaRemote();
 
     headphoneStateMonitor = new HeadphoneStateMonitor(this);
 
@@ -4970,6 +5111,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     onTouchExplorationEnded();
     GestureHelpMode.stop();
     TouchLock.stop();
+    stopKarsaRemote();
     if (accelerometerGestures != null) {
       accelerometerGestures.shutdown();
     }

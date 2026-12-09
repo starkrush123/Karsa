@@ -1952,6 +1952,9 @@ public class SpeechControllerImpl implements SpeechController {
       // Stop TTS audio from TalkBack.
       failoverTts.stopFromTalkBack();
     }
+    for (SpeechController.Observer observer : observers) {
+      observer.onSpeechInterrupted();
+    }
   }
 
   /**
@@ -2255,6 +2258,11 @@ public class SpeechControllerImpl implements SpeechController {
 
     if (speechListener != null) {
       speechListener.onUtteranceStarted(item);
+    }
+    if (item != null) {
+      for (SpeechController.Observer observer : observers) {
+        observer.onUtteranceSpoken(item);
+      }
     }
 
     processNextFragmentInternal();

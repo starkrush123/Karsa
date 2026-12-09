@@ -254,3 +254,12 @@ Setiap daftar menambahkan dua perintah ke kategori **Daftar kontrol pembacaan**:
 Kontrol pembacaan **Tindakan AI** memuat perintah AI: **Deskripsikan layar**, **Ucapkan deskripsi layar**, **Tanyakan tentang layar**, **Deskripsikan gambar**, **Ucapkan deskripsi gambar**, **Tanyakan tentang gambar**, **Bagikan gambar item yang difokuskan**, dan **Bagikan screenshot**, serta dengan Karsa Pro, **Mulai atau hentikan tugas agen AI** dan **Ketik tugas agen AI**. Geser ke atas atau ke bawah untuk memilih perintah, lalu ketuk dua kali untuk menjalankannya. Kontrol ini hanya menawarkan perintah yang didukung oleh perangkat dan setelan layanan AI, dan tidak ditampilkan jika tidak ada yang didukung.
 
 **Tindakan AI yang disertakan**, setelah **Tindakan AI** di **Saat ini**, memilih perintah mana saja yang ditawarkan kontrol ini. Semuanya disertakan sampai Anda mengubahnya. Untuk detail perintah-perintah tersebut, lihat [](#descriptions).
+
+### Karsa Remote {#commands-remote}
+
+Karsa Remote memungkinkan Anda mengendalikan ponsel Android lain yang menjalankan Karsa, atau mengizinkan perangkat lain mengendalikan ponsel Anda, memakai protokol NVDA Remote v2 melalui TLS. Anda dapat terhubung melalui server relay NVDA Remote eksternal (seperti `nvdaremote.com`) atau menjalankan server relay lokal di jaringan Wi-Fi.
+
+1. Buka pengaturan Karsa, pilih **Karsa Remote**, lalu aktifkan **Aktifkan Karsa Remote**.
+2. Pilih **Hubungkan**, tentukan **Kendalikan perangkat lain** atau **Izinkan perangkat ini dikendalikan**, pilih **Gunakan server yang ada (relay)** atau **Host secara lokal (Wi-Fi / LAN)**, masukkan alamat server atau port dan **Kunci** bersama, lalu pilih **Hubungkan**.
+
+Saat terhubung sebagai perangkat pengendali, Karsa meneruskan gesture langsung ke ponsel remote sehingga tata letak dan profil gesture milik ponsel remote yang berjalan. Di Android 13 ke atas, jelajah sentuhan dan seret dua jari juga diteruskan ketika **Teruskan jelajah sentuhan dan seret** aktif. Dua gesture global berlaku di semua tata letak dan profil: **Ketuk tiga kali dan tahan dengan 2 jari** (serta menekan kedua tombol volume bersamaan, atau `F11` pada keyboard eksternal) beralih antara kontrol remote dan lokal, dan **Ketuk empat kali** menghubungkan memakai pengaturan tersimpan atau memutus sesi. Anda juga dapat mengatur **Hubungkan otomatis saat Karsa mulai** di **Karsa Remote** > **Sambung otomatis**.

@@ -101,6 +101,11 @@
       android:summary="@string/summary_pref_scripts"
       android:fragment="com.google.android.accessibility.talkback.scripting.ScriptsFragment" />
   <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:key="@string/pref_remote_screen_key"
+      android:title="@string/remote_title"
+      android:summary="@string/summary_pref_remote_screen"
+      android:fragment="com.google.android.accessibility.talkback.remote.RemoteSettingsFragment" />
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
       android:key="@string/pref_manage_labels_key"
       android:title="@string/title_pref_manage_labels" >
     <intent

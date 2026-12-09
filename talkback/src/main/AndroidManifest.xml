@@ -71,6 +71,7 @@
     <!-- Required for calling Service.startForeground after API 28. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING" />
 
     <!-- Required for Primes. -->
     <uses-permission android:name="android.permission.GET_PACKAGE_SIZE" />
@@ -195,6 +196,20 @@
             android:name="com.google.android.accessibility.talkback.network.NetworkForegroundService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
+
+        <!-- Keeps an active Karsa Remote TLS session alive with a persistent disconnect action. -->
+        <service
+            android:name="com.google.android.accessibility.talkback.remote.RemoteForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="remoteMessaging" />
+
+        <!-- Hosts Karsa Remote dialogs triggered from gestures or Karsa Menu without overlay permission. -->
+        <activity
+            android:name="com.google.android.accessibility.talkback.remote.RemoteDialogActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:theme="@style/TalkBackSettings" />
 
         <!-- Moves calls to the speaker when the phone is away from the ear. Android binds it
              during calls only while the user has granted MANAGE_ONGOING_CALLS with adb. -->
