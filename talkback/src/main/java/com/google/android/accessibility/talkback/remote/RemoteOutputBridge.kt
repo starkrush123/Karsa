@@ -83,6 +83,10 @@ class RemoteOutputBridge(
     if (!RemoteSessionManager.isFollowerConnected()) return
     val text = item.aggregateText?.toString()?.trim().orEmpty()
     if (text.isEmpty()) return
+    // Flush stale leader speech when the follower utterance interrupted local speech.
+    if (item.shouldFlushGlobalTtsQueue()) {
+      RemoteSessionManager.sendCancelFromFollower()
+    }
     RemoteSessionManager.sendSpeechFromFollower(text, priority = 0, language = null)
   }
 
@@ -100,17 +104,7 @@ class RemoteOutputBridge(
 
   fun speakRemote(text: String, priority: Int, language: String?) {
     if (text.isBlank()) return
-    val queueMode =
-      if (priority >= 1) SpeechController.QUEUE_MODE_FLUSH_ALL else SpeechController.QUEUE_MODE_QUEUE
-    val options =
-      SpeechController.SpeakOptions.create()
-        .setQueueMode(queueMode)
-        .setFlags(FeedbackItem.FLAG_NO_HISTORY)
-    if (!language.isNullOrBlank()) {
-      val params = Bundle()
-      params.putString("language", language)
-      options.setSpeechParams(params)
-    }
+    val options = buildSpeakOptions(priority, language)
     suppressingSpeech.set(true)
     try {
       speechController.speak(text, /* eventId= */ null, options)
@@ -227,5 +221,26 @@ class RemoteOutputBridge(
     private const val MAX_TONE_MS = 500
     private const val TONE_SAMPLE_RATE = 22_050
     private val SOUND_NAME_REGEX = Regex("^[a-z0-9_]{1,64}$")
+
+    // Remote speech must bypass local media, microphone, dictation, and call silencing.
+    internal const val REMOTE_SPEECH_FLAGS =
+      FeedbackItem.FLAG_NO_HISTORY or
+        FeedbackItem.FLAG_FORCE_FEEDBACK_ALL or
+        FeedbackItem.FLAG_FORCE_FEEDBACK
+
+    internal fun buildSpeakOptions(priority: Int, language: String?): SpeechController.SpeakOptions {
+      val queueMode =
+        if (priority >= 1) SpeechController.QUEUE_MODE_FLUSH_ALL else SpeechController.QUEUE_MODE_QUEUE
+      val options =
+        SpeechController.SpeakOptions.create()
+          .setQueueMode(queueMode)
+          .setFlags(REMOTE_SPEECH_FLAGS)
+      if (!language.isNullOrBlank()) {
+        val params = Bundle()
+        params.putString("language", language)
+        options.setSpeechParams(params)
+      }
+      return options
+    }
   }
 }
