@@ -1,16 +1,24 @@
 # Karsa
 
-Karsa is an open-source screen reader for Android phones, tablets, Wear OS watches, and Android TV. It is an independent fork of [SandFly](https://github.com/aaron-gh/SandFly), continuing the lineage of [Backtalk](https://github.com/trypsynth/backtalk) and [Google TalkBack](https://github.com/google/talkback), released under the Apache License 2.0 and not affiliated with any of them.
+Karsa is an open-source, VoiceOver-centric screen reader for Android phones, tablets, Wear OS watches, and Android TV. It is an independent fork of [SandFly](https://github.com/aaron-gh/SandFly), continuing the lineage of [Backtalk](https://github.com/trypsynth/backtalk) and [Google TalkBack](https://github.com/google/talkback), released under the Apache License 2.0 and not affiliated with any of them.
 
 Karsa uses its own app identity, settings, and update channel, so you can run it side by side with other screen readers on the same device.
 
-## Highlights
+## Designed around the VoiceOver experience
 
-- Responsive sound feedback powered by a native Rust audio DSP engine, with distinct window and container cues, silent-mode screen sounds, and password typing audio.
+Karsa brings the familiar rhythm, phrasing, sounds, and navigation habits of iOS VoiceOver to Android:
+
+- Speech and reading follow VoiceOver conventions, calling inputs "Text field" and disabled controls "Dimmed", announcing insertion points and text deletions naturally, spacing item parts with brief pauses, offering a delayed "Actions available" cue by default, and stopping reading granularity cleanly at item edges.
+- Sound feedback runs on a native Rust audio DSP engine, with distinct window and container cues, screen sounds in silent mode, password typing sounds on both regular and braille keyboards, custom braille keyboard open and close sounds, and repeating empty-area cues as your finger moves.
+- Touch navigation includes a full VoiceOver gesture layout from first launch (two-finger tap to pause speech, two-finger double-tap to dictate or control media, three-finger swipes to scroll or close recent apps, three-finger tap to hear your position, and edge gestures), along with split-tap typing, Direct Touch per app, and inline gesture help.
+- An overlay quick settings panel mirrors iOS VoiceOver Quick Settings and lets you customize which controls appear.
+- The on-screen braille keyboard supports launcher mode, orientation locking, and automatic switching, while external keyboards include a VoiceOver keymap with arrow-key navigation, single-key Quick Nav in browse mode, and keyboard practice.
+
+## More highlights
+
 - Karsa Remote connects two devices running Karsa so you can control one from the other and hear its speech in real time.
 - Describe images, screens, and camera views with your own AI key (Gemini, Claude, OpenAI, Mistral, Groq, OpenRouter, Ollama Cloud, or compatible services) or with offline models downloaded to your device.
-- Multi-finger gestures, customizable gesture layouts, external keyboard navigation with browse mode, an on-screen braille keyboard, and braille display support.
-- An overlay quick settings panel, clipboard history, custom Lua scripts, settings profiles, local backup files, and optional cloud backup.
+- Clipboard history with continuous copy, custom Lua scripts, settings profiles, local backup files, and optional cloud backup.
 - Built-in updates from GitHub releases, with a download progress dialog and automatic fallback to the system installer on phones that restrict silent updates.
 
 ## Download and install
