@@ -3948,7 +3948,6 @@ public class TalkBackService extends AccessibilityServiceCompat
     ringerModeAndScreenMonitor.addScreenChangedListener(proximitySensorMonitor);
     accessibilityEventProcessor.setRingerModeAndScreenMonitor(ringerModeAndScreenMonitor);
     startTouchLock();
-    startKarsaRemote();
 
     headphoneStateMonitor = new HeadphoneStateMonitor(this);
 
@@ -4080,6 +4079,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     gestureController.setPositionSources(scrollEventInterpreter, textTraversalTracker);
 
     keyComboManager.setCommandPerformer(gestureController::performAction);
+    startKarsaRemote();
 
     pauseController =
         new PauseController(

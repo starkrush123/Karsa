@@ -128,6 +128,7 @@ import com.google.android.accessibility.talkback.gesture.PinchTracker;
 import com.google.android.accessibility.talkback.gesture.SwipesBeforeLift;
 import com.google.android.accessibility.talkback.gesture.SyntheticTouches;
 import com.google.android.accessibility.talkback.remote.RemoteInputInterceptor;
+import com.google.android.accessibility.talkback.remote.RemoteSessionManager;
 import com.google.android.accessibility.talkback.touchlock.TouchLock;
 import com.google.android.accessibility.talkback.trainer.GestureTrainerHooks;
 import com.google.android.accessibility.talkback.gesture.TapToTypeTracker;
@@ -1865,10 +1866,12 @@ public class TouchInteractionMonitor
     // Log isDefaultDisplay/gestureId/onGestureDetectedTime. The targetGestureTimeout is the current
     // time minus lastMotionEventTransmissionLatency
     Performance.getInstance().onGestureRecognized(eventId, gestureId);
-    if ((GestureTrainerHooks.isWaitingForAttempts() || GestureHelpMode.isActive())
+    if ((GestureTrainerHooks.isWaitingForAttempts()
+            || GestureHelpMode.isActive()
+            || RemoteSessionManager.isControllingRemote())
         && (gestureId == AccessibilityService.GESTURE_DOUBLE_TAP
             || gestureId == AccessibilityService.GESTURE_DOUBLE_TAP_AND_HOLD)) {
-      // The gesture trainer and inline help take them instead of a click or long click on focus.
+      // The gesture trainer, inline help, and Karsa Remote take them instead of local clicks.
       dispatchGestureToMainThreadAndClear(gestureEvent);
     } else if (gestureId == AccessibilityService.GESTURE_DOUBLE_TAP) {
       if (serviceHandlesDoubleTap) {

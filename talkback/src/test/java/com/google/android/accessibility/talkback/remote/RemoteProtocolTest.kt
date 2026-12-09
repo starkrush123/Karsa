@@ -88,6 +88,24 @@ class RemoteProtocolTest {
   }
 
   @Test
+  fun decodeChannelJoinedWithUserIdsFallbackAndZeroOrigin() {
+    val raw = """{"type":"channel_joined","channel":"room1","origin":0,"user_ids":[0,1]}"""
+    val msg = RemoteProtocol.decode(raw) as? RemoteProtocol.Message.ChannelJoined
+    assertNotNull(msg)
+    assertEquals(0, msg!!.origin)
+    assertEquals(1, msg.peers.size)
+    assertEquals(1, msg.peers[0].id)
+  }
+
+  @Test
+  fun encodeAndDecodeNegativeKarsaGestureId() {
+    val frame = RemoteProtocol.encodeKarsaGesture(-196)
+    val decoded = RemoteProtocol.decode(frame) as? RemoteProtocol.Message.KarsaGesture
+    assertNotNull(decoded)
+    assertEquals(-196, decoded!!.gestureId)
+  }
+
+  @Test
   fun encodeAndDecodeClipboardAndKey() {
     val clip = RemoteProtocol.decode(RemoteProtocol.encodeSetClipboardText("copied")) as? RemoteProtocol.Message.SetClipboardText
     assertNotNull(clip)

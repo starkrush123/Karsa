@@ -314,7 +314,10 @@ object RemoteSessionManager {
       host?.speakLocal(context.getString(R.string.remote_not_controlling_session))
       return false
     }
-    if (current.state != ConnectionState.CONNECTED || current.peerCount == 0) {
+    // Always allow returning to local control even if the peer disconnected (NVDA PR #17970).
+    if (!current.controllingRemote &&
+      (current.state != ConnectionState.CONNECTED || current.peerCount == 0)
+    ) {
       host?.speakLocal(context.getString(R.string.remote_waiting_for_peer))
       return false
     }
@@ -778,6 +781,23 @@ object RemoteSessionManager {
         val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
         cm?.setPrimaryClip(ClipData.newPlainText(ctx.getString(R.string.remote_title), message.text))
         serviceHost.speakLocal(ctx.getString(R.string.remote_clipboard_received), interrupt = false)
+      }
+      is RemoteProtocol.Message.KarsaHello -> {
+        val peerId = message.origin
+        if (peerId != null && !peers.containsKey(peerId)) {
+          peers[peerId] = RemoteProtocol.PeerInfo(peerId, null)
+          val wasWaiting = snapshot.state == ConnectionState.WAITING_FOR_PEER
+          val autoControl = wasWaiting && config.role == RemotePrefs.Role.LEADER
+          updateSnapshot(
+            snapshot.copy(
+              state = ConnectionState.CONNECTED,
+              peerCount = peers.size,
+              controllingRemote = if (autoControl) true else snapshot.controllingRemote,
+              remoteMuted = if (autoControl && RemotePrefs.isMuteWhenLocal(ctx)) false else snapshot.remoteMuted,
+            )
+          )
+          RemoteForegroundService.update(ctx, snapshot)
+        }
       }
       is RemoteProtocol.Message.KarsaGesture -> {
         if (config.role == RemotePrefs.Role.FOLLOWER) {

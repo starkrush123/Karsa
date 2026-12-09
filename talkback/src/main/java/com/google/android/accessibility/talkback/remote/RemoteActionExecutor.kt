@@ -45,7 +45,8 @@ class RemoteActionExecutor(
 
   @MainThread
   fun executeGesture(gestureId: Int) {
-    if (gestureId <= 0) return
+    // Karsa custom gestures use negative IDs; only 0 (GESTURE_UNKNOWN) is invalid.
+    if (gestureId == 0) return
     RemoteInputInterceptor.setExecutingRemoteGesture(true)
     try {
       gestureController.onGesture(gestureId, EVENT_ID_UNTRACKED)

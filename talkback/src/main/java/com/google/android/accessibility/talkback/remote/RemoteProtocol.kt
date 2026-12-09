@@ -291,7 +291,12 @@ object RemoteProtocol {
       }
     val type = obj.optString("type", "")
     if (type.isEmpty() || type.length > 64) return null
-    val origin = if (obj.has("origin") && !obj.isNull("origin")) obj.optInt("origin", -1).takeIf { it > 0 } else null
+    val origin =
+      if (obj.has("origin") && !obj.isNull("origin")) {
+        obj.optInt("origin", -1).takeIf { it >= 0 }
+      } else {
+        null
+      }
 
     return when (type) {
       TYPE_CHANNEL_JOINED -> parseChannelJoined(obj, origin)
@@ -375,17 +380,29 @@ object RemoteProtocol {
         if (peer != null) peers += peer
       }
     }
+    if (peers.isEmpty()) {
+      val userIds = obj.optJSONArray("user_ids")
+      if (userIds != null) {
+        val count = minOf(userIds.length(), MAX_PEERS)
+        for (i in 0 until count) {
+          val id = userIds.optInt(i, -1)
+          if (id >= 0 && id != origin) {
+            peers += PeerInfo(id, null)
+          }
+        }
+      }
+    }
     return Message.ChannelJoined(channel, origin, peers)
   }
 
   private fun parsePeer(clientObj: JSONObject?, fallbackId: Int): PeerInfo? {
     if (clientObj != null) {
       val id = clientObj.optInt("id", fallbackId)
-      if (id <= 0) return null
+      if (id < 0) return null
       val role = RemotePrefs.Role.fromWire(clientObj.optString("connection_type", ""))
       return PeerInfo(id, role)
     }
-    return if (fallbackId > 0) PeerInfo(fallbackId, null) else null
+    return if (fallbackId >= 0) PeerInfo(fallbackId, null) else null
   }
 
   private fun parseSpeak(obj: JSONObject, origin: Int?): Message.Speak? {
