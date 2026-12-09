@@ -21,10 +21,16 @@ import android.content.Context
 import android.content.ServiceConnection
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
+import android.os.SystemClock
 import com.google.android.accessibility.talkback.BuildConfig
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.utils.SharedPreferencesUtils
+import java.io.ByteArrayOutputStream
+import java.lang.reflect.InvocationTargetException
+import java.util.concurrent.TimeUnit
 import rikka.shizuku.Shizuku
+import rikka.shizuku.ShizukuRemoteProcess
+import rikka.sui.Sui
 
 /**
  * Shizuku or root, which the full build uses itself: Shizuku allows Karsa, and runs Karsa's own
@@ -38,6 +44,9 @@ import rikka.shizuku.Shizuku
  */
 internal object ShellAccess {
   private const val REQUEST_CODE = 0x5F17
+  private const val SUI_RETRY_MS = 3_000L
+  private const val FALLBACK_TIMEOUT_SECONDS = 10L
+  private const val MAX_FALLBACK_OUTPUT_BYTES = 4096
 
   /** Whether Karsa has asked Shizuku for access by itself at start, which it does only once. */
   const val PREF_ASKED_AT_START = "shizuku_asked_at_start"
@@ -52,6 +61,8 @@ internal object ShellAccess {
 
   private var prefs: SharedPreferences? = null
   private var rootKey: String? = null
+  private var packageName: String? = null
+  private var lastSuiProbeMs: Long = 0L
   /** Whether su gave Karsa root when last asked, in root mode. */
   private var rootGranted = false
 
@@ -83,22 +94,44 @@ internal object ShellAccess {
 
   /** Reads the root switch from [context]'s settings, and follows it from then on. */
   private fun remember(context: Context) {
-    if (prefs != null) return
     val appContext = context.applicationContext
+    if (packageName == null) {
+      packageName = appContext.packageName
+    }
+    if (prefs != null) return
     rootKey = appContext.getString(R.string.pref_use_root_key)
     prefs = SharedPreferencesUtils.getSharedPreferences(appContext).also {
       it.registerOnSharedPreferenceChangeListener(prefListener)
     }
   }
 
-  /** Whether Shizuku is running and new enough, or root mode is on. */
-  fun isReady(): Boolean =
-    usesRoot() ||
-      try {
-        Shizuku.pingBinder() && !Shizuku.isPreV11()
-      } catch (e: RuntimeException) {
-        false
+  /** Retries Sui binder acquisition when ShizukuProvider initialized before Sui was ready. */
+  private fun maybeInitSui() {
+    val pkg = packageName ?: return
+    val now = SystemClock.uptimeMillis()
+    if (lastSuiProbeMs != 0L && now - lastSuiProbeMs < SUI_RETRY_MS) return
+    lastSuiProbeMs = now
+    try {
+      if (!Sui.isSui()) {
+        Sui.init(pkg)
       }
+    } catch (_: Throwable) {
+      // Sui is not installed or unavailable on this device.
+    }
+  }
+
+  /** Whether Shizuku is running and new enough, or root mode is on. */
+  fun isReady(): Boolean {
+    if (usesRoot()) return true
+    return try {
+      if (!Shizuku.pingBinder()) {
+        maybeInitSui()
+      }
+      Shizuku.pingBinder() && !Shizuku.isPreV11()
+    } catch (e: RuntimeException) {
+      false
+    }
+  }
 
   /** Whether Shizuku allows Karsa, or su gave it root. */
   fun hasPermission(): Boolean =
@@ -137,6 +170,9 @@ internal object ShellAccess {
    */
   fun addReadyListener(context: Context, listener: () -> Unit) {
     remember(context)
+    if (!usesRoot() && !Shizuku.pingBinder()) {
+      maybeInitSui()
+    }
     val received = Shizuku.OnBinderReceivedListener { if (!usesRoot()) listener() }
     readyListeners[listener] = received
     Shizuku.addBinderReceivedListenerSticky(received)
@@ -199,5 +235,61 @@ internal object ShellAccess {
     }
     @Suppress("UNCHECKED_CAST") val (args, connection) = binding as Pair<Shizuku.UserServiceArgs, ServiceConnection>
     Shizuku.unbindUserService(args, connection, true)
+  }
+
+  /**
+   * Runs a one-shot shell command through Shizuku's remote process API when UserService binding
+   * fails on ROMs where LoadedApk crashes in app_process. Returns null on success or an error.
+   */
+  fun runShellFallback(command: List<String>, env: List<String>? = null): String? {
+    if (usesRoot() || command.isEmpty()) return "Fallback unavailable"
+    return try {
+      if (!Shizuku.pingBinder() || Shizuku.isPreV11()) return "Shizuku is not ready"
+      val method =
+        Shizuku::class.java.getDeclaredMethod(
+          "newProcess",
+          Array<String>::class.java,
+          Array<String>::class.java,
+          String::class.java,
+        )
+      method.isAccessible = true
+      val process =
+        method.invoke(null, command.toTypedArray(), env?.toTypedArray(), null) as? ShizukuRemoteProcess
+          ?: return "No remote process"
+      try {
+        val output = readBounded(process)
+        val finished = process.waitForTimeout(FALLBACK_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+        if (!finished) {
+          process.destroy()
+          return "Timed out"
+        }
+        val code = process.exitValue()
+        if (code == 0) null else output.ifEmpty { "Exited with $code" }
+      } finally {
+        runCatching { process.destroy() }
+      }
+    } catch (e: InvocationTargetException) {
+      e.targetException.toString()
+    } catch (e: Throwable) {
+      e.toString()
+    }
+  }
+
+  private fun readBounded(process: ShizukuRemoteProcess): String {
+    val buffer = ByteArrayOutputStream()
+    fun drain(stream: java.io.InputStream) {
+      stream.use { input ->
+        val chunk = ByteArray(512)
+        while (buffer.size() < MAX_FALLBACK_OUTPUT_BYTES) {
+          val n = input.read(chunk)
+          if (n <= 0) break
+          val keep = minOf(n, MAX_FALLBACK_OUTPUT_BYTES - buffer.size())
+          buffer.write(chunk, 0, keep)
+        }
+      }
+    }
+    runCatching { drain(process.inputStream) }
+    runCatching { drain(process.errorStream) }
+    return buffer.toString(Charsets.UTF_8.name()).trim()
   }
 }

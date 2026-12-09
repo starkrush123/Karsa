@@ -213,7 +213,6 @@ public class AudioTrackSpeechCachePlayer extends SpeechCachePlayer {
       playbackParams.allowDefaults();
       newAudioTrack.setPlaybackParams(playbackParams);
       newAudioTrack.setVolume(volume);
-      AudioOutputRoute.applyTo(newAudioTrack);
       bytesPerFrame = bytesPerSample * newAudioTrack.getChannelCount();
     } catch (IllegalArgumentException e) {
       LogUtils.e(TAG, "IllegalArgumentException during AudioTrack creation: " + e.getMessage());
@@ -330,7 +329,6 @@ public class AudioTrackSpeechCachePlayer extends SpeechCachePlayer {
     }
 
     track.setVolume(speechInfo.volume);
-    AudioOutputRoute.applyTo(track);
     SpeechPlaybackItem currentItem =
         new AudioTrackPlaybackItem(
             speechInfo.utteranceId, speechInfo, audioData, track, playStateCallback);

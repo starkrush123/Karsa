@@ -117,8 +117,6 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
   private var stickyDetour = false
   // When the track was last sent to the media output again after it went to the earpiece.
   private var lastResend = 0L
-  // Counts consecutive direct-route re-applies that still landed on another device.
-  private var directResendCount = 0
 
   init {
     sampleRate =
@@ -918,14 +916,10 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
       (pending > 0 && head.quietFor(SystemClock.uptimeMillis()) >= REST_MS)
   }
 
-  private fun effectivePreferredDevice(): AudioDeviceInfo? =
-    AudioOutputRoute.preferredDevice ?: detour
-
   private fun play(output: AudioTrack): Boolean =
     try {
-      val desired = effectivePreferredDevice()
-      if (output.preferredDevice?.id != desired?.id) {
-        output.setPreferredDevice(desired)
+      if (output.preferredDevice?.id != detour?.id) {
+        output.setPreferredDevice(detour)
       }
       if (output.playState != AudioTrack.PLAYSTATE_PLAYING) {
         output.play()
@@ -1041,7 +1035,7 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
         .setBufferSizeInBytes(minBytes)
         .build()
         .also {
-          effectivePreferredDevice()?.let { device -> it.setPreferredDevice(device) }
+          detour?.let { device -> it.setPreferredDevice(device) }
           fitBuffer(it)
           // Moving to another output, such as Bluetooth, can lose or gain the fast path.
           it.addOnRoutingChangedListener(
@@ -1088,68 +1082,6 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
     }
   }
 
-  /** Applies the user's chosen output device directly to this track and verifies routing. */
-  private fun applyPreferredOutput() {
-    if (released || broken) return
-    val output = track ?: return
-    val target = AudioOutputRoute.preferredDevice
-    if (target == null) {
-      directResendCount = 0
-      AudioOutputRoute.reportDirectRouteMismatch(false)
-      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-        followMedia()
-      } else {
-        try {
-          if (output.preferredDevice != null) {
-            output.setPreferredDevice(null)
-          }
-        } catch (_: IllegalStateException) {
-          // Released already.
-        }
-      }
-      return
-    }
-    try {
-      val currentPreferred = output.preferredDevice
-      if (currentPreferred?.id != target.id) {
-        directResendCount = 0
-        output.setPreferredDevice(target)
-        LogUtils.d(TAG, "Applied direct output %s", describe(target))
-        return
-      }
-      if (output.playState != AudioTrack.PLAYSTATE_PLAYING) return
-      val routed = output.routedDevice ?: return
-      if (AudioOutputRoute.matchesDevice(target, routed)) {
-        directResendCount = 0
-        AudioOutputRoute.reportDirectRouteMismatch(false)
-        return
-      }
-      val now = SystemClock.uptimeMillis()
-      if (now - lastResend < ROUTE_SETTLE_MS) {
-        recheckRoute(lastResend + ROUTE_SETTLE_MS)
-        return
-      }
-      lastResend = now
-      directResendCount++
-      LogUtils.d(
-        TAG,
-        "Track routed to %s instead of %s (retry %d)",
-        describe(routed),
-        describe(target),
-        directResendCount,
-      )
-      output.setPreferredDevice(null)
-      output.setPreferredDevice(target)
-      if (directResendCount >= 2) {
-        AudioOutputRoute.reportDirectRouteMismatch(true)
-      } else {
-        recheckRoute(now + ROUTE_SETTLE_MS)
-      }
-    } catch (_: IllegalStateException) {
-      // Released already.
-    }
-  }
-
   /**
    * Sends the track to the media output while Android puts accessibility audio on the earpiece
    * outside a call, and back to Android's choice when it stops. After a call on One UI, accessibility
@@ -1160,10 +1092,6 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
    */
   private fun followMedia() {
     if (released || broken) return
-    if (AudioOutputRoute.preferredDevice != null) {
-      applyPreferredOutput()
-      return
-    }
     val am = audioManager ?: return
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
     val output = track ?: return
@@ -1457,12 +1385,6 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
       val players = synchronized(instances) { instances.values.toList().also { instances.clear() } }
       for (player in players) player.shutdown()
       stopWatchingRoutes()
-    }
-
-    /** Applies [AudioOutputRoute.preferredDevice] to every existing player off the main thread. */
-    @JvmStatic
-    fun applyPreferredOutputAll() {
-      ROUTES.execute { for (player in players()) player.applyPreferredOutput() }
     }
 
     /**

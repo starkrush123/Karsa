@@ -22,7 +22,9 @@ import android.content.ServiceConnection
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import com.google.android.accessibility.talkback.audio.AccessibilityAudioOutput
 import com.google.android.libraries.accessibility.utils.log.LogUtils
+import java.lang.ref.WeakReference
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.ThreadPoolExecutor
 import java.util.concurrent.TimeUnit
@@ -52,8 +54,14 @@ object ShizukuShell {
   private var binding: Any? = null
   private var connection: ServiceConnection? = null
   private var holders = 0
+  private var holdContext: WeakReference<Context>? = null
   private val connectListeners = ArrayList<(IShizukuGrants) -> Unit>()
   private var running = 0
+  private val stateListener: () -> Unit = {
+    if (holders > 0 && isAllowed()) {
+      holdContext?.get()?.let(::bind)
+    }
+  }
 
   private val timeout = Runnable {
     LogUtils.w(TAG, "Shizuku did not start the command service")
@@ -72,13 +80,16 @@ object ShizukuShell {
   @JvmStatic fun usesRoot(): Boolean = ShellAccess.usesRoot()
 
   /** Whether Shizuku runs and allows Karsa, so that commands run without asking the user. */
-  fun isAllowed(): Boolean = ShizukuGrants.isReady() && ShizukuGrants.hasShizukuPermission()
+  @JvmStatic fun isAllowed(): Boolean = ShizukuGrants.isReady() && ShizukuGrants.hasShizukuPermission()
 
   /** Starts the service if Shizuku already allows Karsa, and keeps it until [release]. */
   fun hold(context: Context) {
+    val appContext = context.applicationContext
     holders++
+    holdContext = WeakReference(appContext)
+    ShizukuGrants.addStateListener(appContext, stateListener)
     if (isAllowed()) {
-      bind(context.applicationContext)
+      bind(appContext)
     }
   }
 
@@ -105,6 +116,10 @@ object ShizukuShell {
 
   fun release() {
     holders = maxOf(0, holders - 1)
+    if (holders == 0) {
+      holdContext = null
+      ShizukuGrants.removeStateListener(stateListener)
+    }
     unbindIfIdle()
   }
 
@@ -133,7 +148,11 @@ object ShizukuShell {
           error == null
         },
       ) { worked ->
-        onDone(worked == true)
+        if (worked != null) {
+          onDone(worked)
+          return@call
+        }
+        runFallback(appContext, command, argument, onDone)
       }
     }
   }
@@ -282,6 +301,48 @@ object ShizukuShell {
       } catch (e: RuntimeException) {
         LogUtils.w(TAG, "Cannot stop the command service: %s", e)
       }
+    }
+  }
+
+  private fun runFallback(
+    appContext: Context,
+    command: ShizukuCommand,
+    argument: String,
+    onDone: (Boolean) -> Unit,
+  ) {
+    val (cmd, env) = fallbackInvocation(appContext, command, argument) ?: run {
+      onDone(false)
+      return
+    }
+    running++
+    executor.execute {
+      val error = ShellAccess.runShellFallback(cmd, env)
+      if (error != null) {
+        LogUtils.w(TAG, "Fallback %s %s failed: %s", command, argument, error)
+      }
+      mainHandler.post {
+        running--
+        onDone(error == null)
+        unbindIfIdle()
+      }
+    }
+  }
+
+  private fun fallbackInvocation(
+    appContext: Context,
+    command: ShizukuCommand,
+    argument: String,
+  ): Pair<List<String>, List<String>?>? {
+    val shellCmd = command.shellCommand(argument)
+    if (shellCmd != null) return shellCmd to null
+    val sourceDir = appContext.applicationInfo?.sourceDir ?: return null
+    val env = listOf("CLASSPATH=$sourceDir")
+    return when (command) {
+      ShizukuCommand.RESET_ACCESSIBILITY_AUDIO ->
+        listOf("app_process", "/", AccessibilityAudioOutput::class.java.name) to env
+      ShizukuCommand.SET_ACCESSIBILITY_AUDIO_OUTPUT ->
+        listOf("app_process", "/", AccessibilityAudioOutput::class.java.name, "set", argument) to env
+      else -> null
     }
   }
 

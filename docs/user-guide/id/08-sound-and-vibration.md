@@ -249,9 +249,9 @@ Suara kontrol diputar dari posisi kontrol di layar: dari sebelah kiri untuk kont
 - **Speaker ponsel**: speaker ponsel, termasuk saat headphone Bluetooth atau berkabel sedang terhubung.
 - Perangkat terhubung berdasarkan namanya, seperti perangkat Bluetooth, berkabel, USB, atau alat bantu dengar. Daftar ini menampilkan perangkat yang sedang terhubung saat ini.
 
-Karsa merutekan ucapan dan suara secara langsung ke speaker ponsel atau perangkat berkabel, USB, alat bantu dengar, maupun Bluetooth pilihan Anda melalui **Audio latensi rendah** tanpa mengalihkan perangkat Bluetooth ke mode panggilan. Setelan ini tersedia di Android 11 ke atas. Di Android 11, **Audio latensi rendah** harus aktif; di Android 12 ke atas, Karsa beralih ke perutean komunikasi Android untuk perangkat non-Bluetooth jika **Audio latensi rendah** nonaktif atau mesin ucapan memutar audio sendiri.
+Setelan ini memerlukan Android 13 ke atas dan dijalankan melalui Shizuku atau root. Saat Shizuku berjalan, ketuk setelan ini untuk mengizinkan Karsa. Karsa mengirim ucapan dan suaranya melalui output audio aksesibilitas Android, baik saat **Audio latensi rendah** aktif maupun nonaktif, tanpa mengalihkan perangkat Bluetooth ke mode panggilan.
 
-Pilihan tetap tersimpan saat perangkat tersambung atau terputus dan saat aplikasi lain mulai memutar audio. Saat perangkat pilihan tidak terhubung, setelan menampilkan namanya diikuti "(terputus)", dan audio mengikuti perutean Android hingga perangkat terhubung kembali. Selama panggilan telepon, dan saat aplikasi lain menggunakan mikrofon untuk panggilan atau asisten suara, Android yang memilih outputnya.
+Pilihan tetap tersimpan saat perangkat tersambung atau terputus dan saat aplikasi lain mulai memutar audio. Saat perangkat pilihan tidak terhubung, setelan menampilkan namanya diikuti "(terputus)", dan audio mengikuti perutean Android hingga perangkat terhubung kembali. Selama panggilan telepon, Android yang memilih outputnya. Saat Karsa dinonaktifkan, Android kembali ke output default.
 
 Kontrol pembacaan **Perangkat output audio** mengubah setelan ini dengan geser ke atas atau ke bawah. Lihat [](#sound-reading-controls).
 
@@ -270,7 +270,7 @@ Perangkat dicantumkan berdasarkan namanya, sehingga dua perangkat dengan nama ya
 - **Volume dering**: ucapan diputar sebagai nada dering. Ucapan tetap di ponsel saat media ditransmisikan ke perangkat lain, dapat diputar di speaker ponsel saat headphone terhubung, dan menjadi senyap saat pendering disetel senyap.
 - **Volume panggilan, speaker telinga**: ucapan diputar seperti panggilan, melalui lubang suara saat tidak ada headset yang terhubung.
 
-Saat **Perangkat output audio** menggunakan cadangan perutean komunikasi Android di Android 12 ke atas (misalnya saat **Audio latensi rendah** nonaktif), ucapan menggunakan volume aksesibilitas. Selama **Audio latensi rendah** aktif, ucapan tetap mengikuti volume yang Anda pilih di sini.
+Saat **Perangkat output audio** khusus atau **Speaker ponsel dengan perangkat ini** sedang aktif, ucapan menggunakan volume aksesibilitas agar mengikuti output yang dipilih. Saat **Perangkat output audio** kembali ke **Default sistem**, ucapan kembali menggunakan volume yang Anda pilih di sini.
 
 Saat ucapan tidak menggunakan volume aksesibilitas, Android memutar suara aksesibilitas dari aplikasi lain, seperti nada pengetikan suara, menggunakan volume media.
 

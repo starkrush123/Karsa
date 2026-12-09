@@ -20,6 +20,8 @@
 -keep class com.google.android.accessibility.talkback.shizuku.** { *; }
 -keep class io.github.starkrush123.karsa.addon.** { *; }
 -keep class rikka.shizuku.** { *; }
+-keep class rikka.sui.** { *; }
+-keep class moe.shizuku.server.** { *; }
 
 # Classes loaded by name from XML preferences, layouts, SettingsIndex, macros, and Lua scripting.
 -keep class * extends androidx.fragment.app.Fragment {

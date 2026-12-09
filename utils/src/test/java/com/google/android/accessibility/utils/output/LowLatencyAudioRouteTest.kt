@@ -103,40 +103,4 @@ class LowLatencyAudioRouteTest {
       )
     )
   }
-
-  @Test
-  fun audioOutputRoute_tracksFallbackNeedAndEquivalentSpeakerTypes() {
-    AudioOutputRoute.resetForTesting()
-    var notifications = 0
-    AudioOutputRoute.setFallbackStateListener { notifications++ }
-    assertFalse(AudioOutputRoute.isFallbackNeeded())
-
-    AudioOutputRoute.setCrossProcessSpeechFallback(true)
-    assertTrue(AudioOutputRoute.isFallbackNeeded())
-    assertTrue(notifications == 1)
-
-    AudioOutputRoute.reportDirectRouteMismatch(true)
-    assertTrue(AudioOutputRoute.isFallbackNeeded())
-    assertTrue(notifications == 2)
-
-    AudioOutputRoute.setCrossProcessSpeechFallback(false)
-    assertTrue(AudioOutputRoute.isFallbackNeeded())
-
-    AudioOutputRoute.reportDirectRouteMismatch(false)
-    assertFalse(AudioOutputRoute.isFallbackNeeded())
-
-    assertTrue(
-      AudioOutputRoute.isEquivalentType(
-        AudioDeviceInfo.TYPE_BUILTIN_SPEAKER,
-        AudioDeviceInfo.TYPE_BUILTIN_SPEAKER_SAFE,
-      )
-    )
-    assertFalse(
-      AudioOutputRoute.isEquivalentType(
-        AudioDeviceInfo.TYPE_BUILTIN_SPEAKER,
-        AudioDeviceInfo.TYPE_BLUETOOTH_A2DP,
-      )
-    )
-    AudioOutputRoute.resetForTesting()
-  }
 }

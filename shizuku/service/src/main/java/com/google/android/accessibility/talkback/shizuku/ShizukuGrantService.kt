@@ -139,6 +139,9 @@ class ShizukuGrantService(private val context: Context?) : IShizukuGrants.Stub()
     if (which == ShizukuCommand.RESET_ACCESSIBILITY_AUDIO) {
       return AccessibilityAudioOutput.reset()
     }
+    if (which == ShizukuCommand.SET_ACCESSIBILITY_AUDIO_OUTPUT) {
+      return AccessibilityAudioOutput.setOutput(argument.orEmpty())
+    }
     if (which == ShizukuCommand.HOTSPOT) {
       return when (argument) {
         ShizukuCommand.ON -> setHotspot(true)

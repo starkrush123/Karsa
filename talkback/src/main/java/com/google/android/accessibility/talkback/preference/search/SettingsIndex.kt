@@ -469,8 +469,8 @@ object SettingsIndex {
     hideIf(!MuteKey.isAvailable(), R.string.pref_mute_key_press_key)
 
     // SoundAndVibrationFragment.
-    hideIf(!AudioDeviceRouter.isSupported(), R.string.pref_audio_output_device_key)
-    hideIf(!AudioDeviceRouter.isSupported(), R.string.pref_speaker_devices_key)
+    hideIf(!AudioDeviceRouter.isSupported(context), R.string.pref_audio_output_device_key)
+    hideIf(!AudioDeviceRouter.isSupported(context), R.string.pref_speaker_devices_key)
     hideIf(Build.VERSION.SDK_INT < Build.VERSION_CODES.S, R.string.pref_speakerphone_away_from_ear_key)
     hideIf(Build.VERSION.SDK_INT < Build.VERSION_CODES.Q, CapturePolicy.PREF_KEEP_OFF_CASTS)
     hideIf(
@@ -490,7 +490,7 @@ object SettingsIndex {
     hideIf(!ImageCaptioner.supportsImageDescription(context), R.string.pref_image_description_key)
 
     // SelectorMenuFragment.
-    hideIf(!AudioDeviceRouter.isSupported(), R.string.pref_selector_audio_output_key)
+    hideIf(!AudioDeviceRouter.isSupported(context), R.string.pref_selector_audio_output_key)
     hideIf(
       !LiveRecognition.isSupported(context) || !FeatureSupport.doesServiceHandleDoubleTap(),
       R.string.pref_selector_live_recognition_key,

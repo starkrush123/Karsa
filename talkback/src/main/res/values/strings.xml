@@ -2075,8 +2075,12 @@
     <string name="summary_pref_speaker_devices_none">None</string>
     <!-- Summary of the phone speaker devices setting before any Bluetooth, wired or USB output has been connected, so there is nothing to choose. [CHAR LIMIT=NONE] -->
     <string name="summary_pref_speaker_devices_no_devices">No Bluetooth or wired devices connected yet</string>
-    <!-- Summary of audio output routing settings on Android 11 when Low-latency audio is turned off. [CHAR LIMIT=NONE] -->
-    <string name="summary_pref_audio_output_needs_low_latency" tools:ignore="MissingTranslation">Turn on Low-latency audio to choose an audio output on Android 11.</string>
+    <!-- Summary of audio output routing settings when Shizuku is not running. [CHAR LIMIT=NONE] -->
+    <string name="summary_pref_audio_output_needs_shizuku" tools:ignore="MissingTranslation">Needs Shizuku. Start Shizuku to choose an audio output.</string>
+    <!-- Summary of audio output routing settings when Shizuku is running but has not allowed Karsa yet. [CHAR LIMIT=NONE] -->
+    <string name="summary_pref_audio_output_tap_to_allow_shizuku" tools:ignore="MissingTranslation">Tap to allow Karsa in Shizuku.</string>
+    <!-- Spoken announcement when the Audio output device reading control is used without Shizuku permission. [CHAR LIMIT=NONE] -->
+    <string name="audio_output_needs_shizuku" tools:ignore="MissingTranslation">Audio output device needs Shizuku</string>
 
     <!--
       Source: Preference category title.

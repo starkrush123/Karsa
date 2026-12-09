@@ -109,11 +109,14 @@ object ShizukuGrants {
   private val executor = Executors.newSingleThreadExecutor()
   private val waiting = HashMap<Grant, MutableList<(Boolean) -> Unit>>()
   private var permissionCallbacks = mutableListOf<(Boolean) -> Unit>()
+  private val stateListeners = ArrayList<() -> Unit>()
   private var serviceContext: Context? = null
+  private var listeningForBinder = false
 
   private val binderReceived: () -> Unit = {
     failPendingRequests()
     onShizukuReady()
+    notifyStateListeners()
   }
 
   init {
@@ -124,10 +127,43 @@ object ShizukuGrants {
       if (granted) {
         serviceContext?.let(ShizukuClipboard::start)
       }
+      notifyStateListeners()
     }
     ShellAccess.deadListener = {
       failPendingRequests()
       ShizukuClipboard.stop()
+      notifyStateListeners()
+    }
+  }
+
+  /**
+   * Notifies [listener] on the main thread when Shizuku connects, disconnects, or updates
+   * permission state. Ensures the binder listener is registered even when settings open first.
+   */
+  @JvmStatic
+  fun addStateListener(context: Context, listener: () -> Unit) {
+    if (listener !in stateListeners) {
+      stateListeners += listener
+    }
+    ensureBinderListener(context.applicationContext)
+  }
+
+  @JvmStatic
+  fun removeStateListener(listener: () -> Unit) {
+    stateListeners -= listener
+  }
+
+  private fun notifyStateListeners() {
+    ArrayList(stateListeners).forEach { it() }
+  }
+
+  private fun ensureBinderListener(appContext: Context) {
+    if (listeningForBinder) return
+    try {
+      ShellAccess.addReadyListener(appContext, binderReceived)
+      listeningForBinder = true
+    } catch (e: RuntimeException) {
+      LogUtils.w(TAG, "Cannot listen for Shizuku: %s", e)
     }
   }
 
@@ -183,12 +219,12 @@ object ShizukuGrants {
    */
   @JvmStatic
   fun onServiceConnected(context: Context) {
-    serviceContext = context.applicationContext
-    SystemTiles.refresh(context.applicationContext)
-    try {
-      ShellAccess.addReadyListener(context.applicationContext, binderReceived)
-    } catch (e: RuntimeException) {
-      LogUtils.w(TAG, "Cannot listen for Shizuku: %s", e)
+    val appContext = context.applicationContext
+    serviceContext = appContext
+    SystemTiles.refresh(appContext)
+    ensureBinderListener(appContext)
+    if (isReady()) {
+      onShizukuReady()
     }
   }
 
@@ -196,7 +232,10 @@ object ShizukuGrants {
   fun onServiceDestroyed() {
     serviceContext = null
     ShizukuClipboard.stop()
-    ShellAccess.removeReadyListener(binderReceived)
+    if (stateListeners.isEmpty() && listeningForBinder) {
+      listeningForBinder = false
+      ShellAccess.removeReadyListener(binderReceived)
+    }
   }
 
   private fun onShizukuReady() {
@@ -286,12 +325,21 @@ object ShizukuGrants {
     var binding: Any? = null
     var done = false
     lateinit var connection: ServiceConnection
+    fun runFallbackAndFinish() {
+      executor.execute {
+        val error = ShellAccess.runShellFallback(grant.shellCommand(context.packageName))
+        mainHandler.post {
+          if (error != null) LogUtils.w(TAG, "Fallback grant %s failed: %s", grant, error)
+          finish(context, grant)
+        }
+      }
+    }
     val timeout = Runnable {
       if (!done) {
         done = true
-        LogUtils.w(TAG, "Shizuku did not start the grant service")
+        LogUtils.w(TAG, "Shizuku did not start the grant service, trying process fallback")
         unbind(binding)
-        finish(context, grant)
+        runFallbackAndFinish()
       }
     }
     connection =
@@ -309,7 +357,7 @@ object ShizukuGrants {
             val error =
               try {
                 // The service gives null when the grant worked.
-                if (service == null) "No grant service"
+                if (service == null) ShellAccess.runShellFallback(grant.shellCommand(context.packageName))
                 else service.grant(grant.shellGrant.ordinal, context.packageName)
               } catch (e: Exception) {
                 e.toString()
@@ -330,7 +378,7 @@ object ShizukuGrants {
     } catch (e: RuntimeException) {
       LogUtils.w(TAG, "Cannot start the grant service: %s", e)
       done = true
-      finish(context, grant)
+      runFallbackAndFinish()
     }
   }
 

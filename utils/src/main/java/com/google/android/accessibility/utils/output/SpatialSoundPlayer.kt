@@ -148,7 +148,6 @@ class SpatialSoundPlayer(private val context: Context) {
         .build()
     newTrack.write(stereo, 0, stereo.size, AudioTrack.WRITE_BLOCKING)
     newTrack.setVolume(volume.coerceIn(0f, 1f))
-    AudioOutputRoute.applyTo(newTrack)
     newTrack.play()
     tracks += newTrack to requested
     // Free the track once it has finished, unless a newer sound has stopped it already.

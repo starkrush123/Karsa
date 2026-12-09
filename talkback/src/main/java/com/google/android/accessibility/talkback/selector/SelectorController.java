@@ -118,6 +118,7 @@ import com.google.android.accessibility.talkback.preference.base.FocusDelayPrefF
 import com.google.android.accessibility.talkback.preference.base.TypingFocusDelayPrefFragment;
 import com.google.android.accessibility.talkback.recognition.LiveRecognition;
 import com.google.android.accessibility.talkback.scripting.ScriptReadingControl;
+import com.google.android.accessibility.talkback.shizuku.ShizukuShell;
 import com.google.android.accessibility.talkback.scripting.Scripts;
 import com.google.android.accessibility.talkback.selector.SelectorController.Setting.DescriptionAndHint;
 import com.google.android.accessibility.talkback.speech.VoiceProfileNames;
@@ -992,7 +993,7 @@ public class SelectorController implements UserInputEventListener {
       hiddenSettingsBuilder.add(Setting.CLIPBOARD_HISTORY);
       hiddenSettingsBuilder.add(Setting.WORD_SUGGESTIONS);
     }
-    if (!AudioDeviceRouter.isSupported()) {
+    if (!AudioDeviceRouter.isSupported(context)) {
       hiddenSettingsBuilder.add(Setting.AUDIO_OUTPUT);
     }
     // Hide SEARCH in selector.
@@ -3744,6 +3745,12 @@ public class SelectorController implements UserInputEventListener {
    * and the outputs connected now, and says its name.
    */
   private void changeAudioOutput(EventId eventId, boolean isNext) {
+    if (!ShizukuShell.isAllowed()) {
+      String displayText = context.getString(R.string.audio_output_needs_shizuku);
+      announceSetting(eventId, displayText, getSelectSettingGestures());
+      showQuickMenuActionOverlay(eventId, displayText);
+      return;
+    }
     List<kotlin.Pair<String, String>> choices = AudioDeviceRouter.outputChoices(context);
     List<String> values = new ArrayList<>();
     for (kotlin.Pair<String, String> choice : choices) {

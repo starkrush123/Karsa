@@ -71,7 +71,12 @@ enum class ShizukuCommand {
   /** Turns the device off, as the power menu's Power off does. It takes no argument. */
   POWER_OFF,
   /** Compiles a package's ART profile with speed-profile. Takes a package name. */
-  COMPILE_SPEED_PROFILE;
+  COMPILE_SPEED_PROFILE,
+  /**
+   * Sets or clears the preferred output device for Android's accessibility audio strategy.
+   * Argument is "", "default", "speaker", or "device:<type>:<name>".
+   */
+  SET_ACCESSIBILITY_AUDIO_OUTPUT;
 
   /**
    * The command, as adb would run it after `adb shell`, or null if [argument] isn't one it takes.
@@ -130,6 +135,7 @@ enum class ShizukuCommand {
         argument.takeIf { PACKAGE_NAME.matches(it) }?.let {
           listOf("cmd", "package", "compile", "-m", "speed-profile", it)
         }
+      SET_ACCESSIBILITY_AUDIO_OUTPUT -> null
     }
   }
 

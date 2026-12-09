@@ -271,7 +271,6 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
         AudioDeviceRouter router = AudioDeviceRouter.getInstance();
         if (router != null) {
           router.ensureRouting();
-          router.scheduleReassertion();
         }
         handleScreenOn(eventId);
         if (!defaultDisplayOn && isOtherDisplayOn()) {
@@ -294,7 +293,6 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
         AudioDeviceRouter router = AudioDeviceRouter.getInstance();
         if (router != null) {
           router.ensureRouting();
-          router.scheduleReassertion();
         }
         handleDeviceUnlocked(eventId);
       }

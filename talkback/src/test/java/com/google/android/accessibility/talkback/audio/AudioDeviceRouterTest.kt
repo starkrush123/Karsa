@@ -119,77 +119,37 @@ class AudioDeviceRouterTest {
   }
 
   @Test
-  fun isBluetooth_bluetoothOutputsAreNotCommunicationDevices() {
-    assertTrue(AudioDeviceRouter.isBluetooth(AudioDeviceInfo.TYPE_BLUETOOTH_A2DP))
-    assertTrue(AudioDeviceRouter.isBluetooth(AudioDeviceInfo.TYPE_BLUETOOTH_SCO))
-    assertTrue(AudioDeviceRouter.isBluetooth(AudioDeviceInfo.TYPE_BLE_HEADSET))
-    assertTrue(AudioDeviceRouter.isBluetooth(AudioDeviceInfo.TYPE_BLE_SPEAKER))
-    assertFalse(AudioDeviceRouter.isBluetooth(AudioDeviceInfo.TYPE_WIRED_HEADPHONES))
-    assertFalse(AudioDeviceRouter.isBluetooth(AudioDeviceInfo.TYPE_USB_HEADSET))
-    assertFalse(AudioDeviceRouter.isBluetooth(AudioDeviceInfo.TYPE_HEARING_AID))
-    assertFalse(AudioDeviceRouter.isBluetooth(AudioDeviceInfo.TYPE_BUILTIN_SPEAKER))
+  fun versionSupport_requiresAndroid13AndShizukuAvailability() {
+    assertFalse(AudioDeviceRouter.isSupported(26, shizukuAvailable = true))
+    assertFalse(AudioDeviceRouter.isSupported(32, shizukuAvailable = true))
+    assertFalse(AudioDeviceRouter.isSupported(33, shizukuAvailable = false))
+    assertTrue(AudioDeviceRouter.isSupported(33, shizukuAvailable = true))
+    assertTrue(AudioDeviceRouter.isSupported(36, shizukuAvailable = true))
   }
 
   @Test
-  fun versionSupport_requiresAndroid11AndFlagsLowLatencyRequirement() {
-    assertFalse(AudioDeviceRouter.isSupported(26))
-    assertFalse(AudioDeviceRouter.isSupported(29))
-    assertTrue(AudioDeviceRouter.isSupported(30))
-    assertTrue(AudioDeviceRouter.isSupported(31))
-    assertTrue(AudioDeviceRouter.isSupported(36))
-
-    assertFalse(AudioDeviceRouter.needsLowLatencyAudio(29))
-    assertTrue(AudioDeviceRouter.needsLowLatencyAudio(30))
-    assertFalse(AudioDeviceRouter.needsLowLatencyAudio(31))
-  }
-
-  @Test
-  fun communicationFallback_onlyEngagesOnAndroid12PlusWhenNeeded() {
-    // Android 11 cannot use setCommunicationDevice.
-    assertFalse(
-      AudioDeviceRouter.shouldUseCommunicationFallback(
-        sdkInt = 30,
-        hasTarget = true,
-        lowLatencyEnabled = false,
-        fallbackNeeded = true,
-      )
+  fun strategyArgument_mapsTargetsCorrectly() {
+    assertEquals("", AudioDeviceRouter.strategyArgument(AudioTarget.SystemDefault, null))
+    assertEquals(
+      "speaker",
+      AudioDeviceRouter.strategyArgument(AudioTarget.PhoneSpeaker, null),
     )
-    // Android 12+ with Low-latency audio active and no mismatch stays on direct routing.
-    assertFalse(
-      AudioDeviceRouter.shouldUseCommunicationFallback(
-        sdkInt = 36,
-        hasTarget = true,
-        lowLatencyEnabled = true,
-        fallbackNeeded = false,
-      )
+    assertEquals(
+      "device:8:Pixel Buds",
+      AudioDeviceRouter.strategyArgument(
+        AudioTarget.SpecificDevice(8, "Pixel Buds"),
+        8 to "Pixel Buds",
+      ),
     )
-    // Engages when Low-latency audio is off.
-    assertTrue(
-      AudioDeviceRouter.shouldUseCommunicationFallback(
-        sdkInt = 31,
-        hasTarget = true,
-        lowLatencyEnabled = false,
-        fallbackNeeded = false,
-      )
+    assertEquals(
+      "",
+      AudioDeviceRouter.strategyArgument(AudioTarget.SpecificDevice(8, "Pixel Buds"), null),
     )
-    // Engages when Low-latency audio is on but direct routing reports a mismatch or engine fallback.
-    assertTrue(
-      AudioDeviceRouter.shouldUseCommunicationFallback(
-        sdkInt = 36,
-        hasTarget = true,
-        lowLatencyEnabled = true,
-        fallbackNeeded = true,
-      )
+    assertEquals(
+      "device:26:Earbuds",
+      AudioDeviceRouter.strategyArgument(AudioTarget.AnyExternal, 26 to "Earbuds"),
     )
-    // Never engages without an eligible non-Bluetooth target.
-    assertFalse(
-      AudioDeviceRouter.shouldUseCommunicationFallback(
-        sdkInt = 36,
-        hasTarget = false,
-        lowLatencyEnabled = false,
-        fallbackNeeded = true,
-      )
-    )
+    assertEquals("", AudioDeviceRouter.strategyArgument(AudioTarget.AnyExternal, null))
   }
 
   @Test

@@ -166,6 +166,10 @@ internal object ShellAccess {
     ask(Unit) { it.unbindShell(binding as IShellConnection) }
   }
 
+  /** Play builds route all shell commands through the Karsa add-on service. */
+  fun runShellFallback(command: List<String>, env: List<String>? = null): String? =
+    "Direct Shizuku process fallback is unavailable in Play builds"
+
   private fun start(appContext: Context) {
     if (context != null) return
     context = appContext

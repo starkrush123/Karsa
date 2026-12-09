@@ -148,9 +148,11 @@ class ShizukuCommandTest {
         "REBOOT",
         "POWER_OFF",
         "COMPILE_SPEED_PROFILE",
+        "SET_ACCESSIBILITY_AUDIO_OUTPUT",
       ),
       ShizukuCommand.entries.map { it.name },
     )
+    assertNull(ShizukuCommand.SET_ACCESSIBILITY_AUDIO_OUTPUT.shellCommand("speaker"))
     assertEquals(
       listOf("DUMP", "MANAGE_ONGOING_CALLS", "WRITE_SETTINGS", "USAGE_STATS", "WRITE_SECURE_SETTINGS"),
       ShellGrant.entries.map { it.name },

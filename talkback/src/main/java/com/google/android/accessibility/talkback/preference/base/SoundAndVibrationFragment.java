@@ -44,13 +44,13 @@ import com.google.android.accessibility.utils.FeatureSupport;
 import com.google.android.accessibility.utils.PreferenceSettingsUtils;
 import com.google.android.accessibility.utils.SharedPreferencesUtils;
 import com.google.android.accessibility.utils.output.CapturePolicy;
-import com.google.android.accessibility.utils.output.FailoverTextToSpeech;
 import com.google.android.accessibility.utils.output.HapticPatternParser;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
 import kotlin.Unit;
+import kotlin.jvm.functions.Function0;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Fragment to display sound and vibration settings. */
@@ -97,10 +97,18 @@ public class SoundAndVibrationFragment extends TalkbackBaseFragment {
           updateAudioOutputPreference();
         } else if (TextUtils.equals(key, getString(R.string.pref_speaker_devices_key))) {
           updateSpeakerDevicesPreference();
-        } else if (TextUtils.equals(key, FailoverTextToSpeech.PREF_LOW_LATENCY_AUDIO_KEY)) {
+        }
+      };
+
+  private final Function0<Unit> shizukuStateListener =
+      () -> {
+        if (isAdded()) {
           updateAudioOutputPreference();
           updateSpeakerDevicesPreference();
+          updateSpeakerphonePreference();
+          updateResetAccessibilityAudioPreference();
         }
+        return Unit.INSTANCE;
       };
 
   private final AudioDeviceCallback audioDeviceCallback =
@@ -205,13 +213,24 @@ public class SoundAndVibrationFragment extends TalkbackBaseFragment {
     }
   }
 
-  private boolean isAudioOutputEnabledOnDevice(Context context) {
-    if (!AudioDeviceRouter.needsLowLatencyAudio()) {
-      return true;
+  private void requestShizukuForAudioOutput() {
+    if (!ShizukuGrants.INSTANCE.isReady()) {
+      return;
     }
-    return prefs.getBoolean(
-        FailoverTextToSpeech.PREF_LOW_LATENCY_AUDIO_KEY,
-        FailoverTextToSpeech.lowLatencyAudioDefault(context));
+    ShizukuGrants.INSTANCE.withShizukuPermission(
+        granted -> {
+          if (isAdded()) {
+            updateAudioOutputPreference();
+            updateSpeakerDevicesPreference();
+            if (granted) {
+              AudioDeviceRouter router = AudioDeviceRouter.getInstance();
+              if (router != null) {
+                router.applyRouting(true);
+              }
+            }
+          }
+          return Unit.INSTANCE;
+        });
   }
 
   private void updateAudioOutputPreference() {
@@ -219,13 +238,12 @@ public class SoundAndVibrationFragment extends TalkbackBaseFragment {
     if (activity == null) {
       return;
     }
-    if (!AudioDeviceRouter.isSupported()) {
+    if (!AudioDeviceRouter.isSupported(activity)) {
       PreferenceSettingsUtils.hidePreference(
           activity, getPreferenceScreen(), R.string.pref_audio_output_device_key);
       return;
     }
-    Preference preference =
-        PreferenceSettingsUtils.findPreference(activity, getString(R.string.pref_audio_output_device_key));
+    Preference preference = findPreference(getString(R.string.pref_audio_output_device_key));
     if (preference instanceof ListPreference) {
       ListPreference listPref = (ListPreference) preference;
       // The Audio output device reading control saves the setting while this screen is open.
@@ -239,10 +257,14 @@ public class SoundAndVibrationFragment extends TalkbackBaseFragment {
         listPref.setValue(saved);
       }
       AudioDeviceRouter.updatePreference(listPref, activity);
-      boolean enabled = isAudioOutputEnabledOnDevice(activity);
-      listPref.setEnabled(enabled);
-      if (!enabled) {
-        listPref.setSummary(R.string.summary_pref_audio_output_needs_low_latency);
+      boolean allowed = ShizukuShell.isAllowed();
+      boolean ready = ShizukuGrants.INSTANCE.isReady();
+      listPref.setEnabled(allowed || ready);
+      if (!allowed) {
+        listPref.setSummary(
+            ready
+                ? R.string.summary_pref_audio_output_tap_to_allow_shizuku
+                : R.string.summary_pref_audio_output_needs_shizuku);
       }
     }
   }
@@ -253,7 +275,7 @@ public class SoundAndVibrationFragment extends TalkbackBaseFragment {
     if (activity == null) {
       return;
     }
-    if (!AudioDeviceRouter.isSupported()) {
+    if (!AudioDeviceRouter.isSupported(activity)) {
       PreferenceSettingsUtils.hidePreference(
           activity, getPreferenceScreen(), R.string.pref_speaker_devices_key);
       return;
@@ -278,16 +300,24 @@ public class SoundAndVibrationFragment extends TalkbackBaseFragment {
     CharSequence[] names = choices.toArray(new CharSequence[0]);
     devicesPref.setEntries(names);
     devicesPref.setEntryValues(names);
-    boolean routingEnabled = isAudioOutputEnabledOnDevice(activity);
-    devicesPref.setEnabled(routingEnabled && !choices.isEmpty());
-    if (!routingEnabled) {
-      devicesPref.setSummary(R.string.summary_pref_audio_output_needs_low_latency);
+    boolean allowed = ShizukuShell.isAllowed();
+    boolean ready = ShizukuGrants.INSTANCE.isReady();
+    if (!allowed) {
+      devicesPref.setEnabled(ready);
+      devicesPref.setSummary(
+          ready
+              ? R.string.summary_pref_audio_output_tap_to_allow_shizuku
+              : R.string.summary_pref_audio_output_needs_shizuku);
     } else if (choices.isEmpty()) {
+      devicesPref.setEnabled(false);
       devicesPref.setSummary(R.string.summary_pref_speaker_devices_no_devices);
-    } else if (chosen.isEmpty()) {
-      devicesPref.setSummary(R.string.summary_pref_speaker_devices_none);
     } else {
-      devicesPref.setSummary(TextUtils.join(", ", new TreeSet<>(chosen)));
+      devicesPref.setEnabled(true);
+      if (chosen.isEmpty()) {
+        devicesPref.setSummary(R.string.summary_pref_speaker_devices_none);
+      } else {
+        devicesPref.setSummary(TextUtils.join(", ", new TreeSet<>(chosen)));
+      }
     }
   }
 
@@ -313,8 +343,8 @@ public class SoundAndVibrationFragment extends TalkbackBaseFragment {
         instanceof SeekBarPreference strength) {
       strength.setMax(Math.round(HapticPatternParser.MAX_STRENGTH * 100));
     }
-    // Audio output routing requires Android 11+ (direct track routing) or Android 12+ (fallback).
-    if (!AudioDeviceRouter.isSupported()) {
+    // Audio output routing requires Android 13+ and Shizuku support.
+    if (!AudioDeviceRouter.isSupported(requireContext())) {
       PreferenceSettingsUtils.hidePreference(
           getContext(), getPreferenceScreen(), R.string.pref_audio_output_device_key);
       PreferenceSettingsUtils.hidePreference(
@@ -405,12 +435,16 @@ public class SoundAndVibrationFragment extends TalkbackBaseFragment {
     updateSpeakerDevicesPreference();
     updateSpeakerphonePreference();
     updateResetAccessibilityAudioPreference();
-    Preference audioPref =
-        PreferenceSettingsUtils.findPreference(activity, getString(R.string.pref_audio_output_device_key));
+    ShizukuGrants.addStateListener(activity, shizukuStateListener);
+    Preference audioPref = findPreference(getString(R.string.pref_audio_output_device_key));
     if (audioPref instanceof ListPreference) {
       ListPreference listPref = (ListPreference) audioPref;
       listPref.setOnPreferenceClickListener(
           p -> {
+            if (!ShizukuShell.isAllowed()) {
+              requestShizukuForAudioOutput();
+              return true;
+            }
             AudioDeviceRouter.updatePreference(listPref, activity);
             return false;
           });
@@ -425,6 +459,17 @@ public class SoundAndVibrationFragment extends TalkbackBaseFragment {
             return true;
           });
     }
+    Preference speakerDevicesPref = findPreference(getString(R.string.pref_speaker_devices_key));
+    if (speakerDevicesPref instanceof MultiSelectListPreference) {
+      speakerDevicesPref.setOnPreferenceClickListener(
+          p -> {
+            if (!ShizukuShell.isAllowed()) {
+              requestShizukuForAudioOutput();
+              return true;
+            }
+            return false;
+          });
+    }
 
     AudioManager audioManager = (AudioManager) activity.getSystemService(Context.AUDIO_SERVICE);
     if (audioManager != null) {
@@ -435,6 +480,7 @@ public class SoundAndVibrationFragment extends TalkbackBaseFragment {
   @Override
   public void onPause() {
     super.onPause();
+    ShizukuGrants.removeStateListener(shizukuStateListener);
     prefs.unregisterOnSharedPreferenceChangeListener(sharedPreferenceChangeListener);
 
     FragmentActivity activity = getActivity();

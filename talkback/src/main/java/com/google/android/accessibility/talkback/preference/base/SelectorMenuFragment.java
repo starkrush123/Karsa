@@ -85,7 +85,7 @@ public class SelectorMenuFragment extends ItemListFragment {
 
   @Override
   protected void hideUnavailable(PreferenceScreen screen) {
-    if (!AudioDeviceRouter.isSupported()) {
+    if (!AudioDeviceRouter.isSupported(requireContext())) {
       Preference audioOutput =
           screen.findPreference(getString(R.string.pref_selector_audio_output_key));
       if (audioOutput != null) {

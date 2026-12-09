@@ -8,4 +8,6 @@
 -keep class com.google.android.accessibility.talkback.shizuku.** { *; }
 -keep class io.github.starkrush123.karsa.addon.** { *; }
 -keep class rikka.shizuku.** { *; }
+-keep class rikka.sui.** { *; }
+-keep class moe.shizuku.server.** { *; }
 -dontwarn rikka.shizuku.**

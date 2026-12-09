@@ -21,7 +21,6 @@ import android.content.SharedPreferences
 import android.media.AudioAttributes
 import android.media.MediaPlayer
 import com.google.android.accessibility.talkback.soundthemes.SoundThemes
-import com.google.android.accessibility.utils.output.AudioOutputRoute
 import com.google.android.accessibility.utils.output.FailoverTextToSpeech
 import java.io.IOException
 
@@ -74,7 +73,6 @@ class SoundPreview {
         }
         it.release()
       }
-      AudioOutputRoute.applyTo(this)
       start()
     }
   }
