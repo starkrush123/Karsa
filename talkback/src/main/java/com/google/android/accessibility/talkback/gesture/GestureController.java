@@ -79,6 +79,7 @@ import static com.google.android.accessibility.talkback.contextmenu.ListMenuMana
 import static com.google.android.accessibility.talkback.trainingcommon.PageConfig.ANNOUNCE_REAL_ACTION;
 import static com.google.android.accessibility.talkback.trainingcommon.PageConfig.UNKNOWN_ANNOUNCEMENT;
 import static com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED;
+import static com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_2_FINGER_SCRUB;
 import static com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_FAKED_SPLIT_TYPING_AND_HOLD;
 import static com.google.android.accessibility.utils.input.CursorGranularity.DEFAULT;
 import static com.google.android.accessibility.utils.monitor.InputModeTracker.INPUT_MODE_TOUCH;
@@ -2337,6 +2338,12 @@ public class GestureController {
     @Override
     public boolean findText(String text, boolean forward, boolean wrap, Runnable onWrap) {
       return service.findText(text, forward, wrap, onWrap);
+    }
+
+    @Override
+    public boolean isTwoFingerScrubAssigned() {
+      return gestureShortcutMapping != null
+          && gestureShortcutMapping.isAssigned(GESTURE_2_FINGER_SCRUB);
     }
   }
 

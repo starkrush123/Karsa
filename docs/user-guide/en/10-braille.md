@@ -156,7 +156,7 @@ In **Braille** > **Braille keyboard**:
 
 - **Swap left and right dots**: dots 1, 2 and 3 trade places with dots 4, 5 and 6. Off by default.
 - **Swap top and bottom dots**: dot 1 trades places with dot 3, and dot 4 with dot 6. Off by default. You can turn on both swaps.
-- **Typing sounds**: plays a sound for each character, and a sound each for space, delete and new line, at the Karsa sound volume. A sound theme can replace them. Off by default. See [](#sound).
+- **Typing sounds**: plays a sound for each character, and a sound each for space, delete and new line, at the Karsa sound volume. A sound theme can replace them. On by default. See [](#sound).
 - **Say "Submitting text"**: announces "Submitting text" when you submit text with a two-finger swipe up. On by default.
 - **Keep the keyboard open after sending**: the braille keyboard stays open after Submit text presses the send button next to the field. Off, it hides after every Submit text. Off by default.
 - **Return to the previous keyboard**: when you hide the braille keyboard with **Hide keyboard**, or leave its text field, Karsa changes back to the keyboard you used before it. Submit text, turning the screen off and rotating the screen don't change the keyboard. Open the braille keyboard again with **Switch to braille keyboard**. It doesn't apply while a braille display is connected. Off by default.
@@ -164,7 +164,7 @@ In **Braille** > **Braille keyboard**:
 
 The braille keyboard uses the same vibration effects as the rest of Karsa. Submitting text vibrates as closing or switching the keyboard does. Deleting in an empty field plays a soft vibration that fades out.
 
-While the braille keyboard is shown, gestures run only commands that open no window, such as navigation and reading controls, so that no window opens over the keyboard. Braille commands still open over it. See [](#braille-commands).
+While the braille keyboard is shown, gestures run only commands that open no window, such as navigation and reading controls, so that no window opens over the keyboard. When assigned in gesture settings, a two-finger scrub closes the braille keyboard (and braille commands), and rotating two fingers cycles through reading controls that work while typing. Braille commands still open over it. See [](#braille-commands).
 
 ### Braille commands {#braille-commands}
 

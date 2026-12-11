@@ -11,7 +11,7 @@ The **Sounds** group of **Sound and vibration** has these settings:
 - **Sound feedback**: plays the Karsa sounds. On by default. With it off, vibrations still play.
 - **Sound feedback volume**: the volume of the sounds, from 5 to 100 percent in steps of 5. The default is 50 percent.
 - **Sound themes**: opens the installed sound themes, control sounds and 3D audio. See [](#sound-themes).
-- **Actions available sound**: when the **Actions available** sound plays: **Off**, **When the item gets focus**, the default, or **After the item is spoken**. See [](#sound-actions-available).
+- **Actions available sound**: when the **Actions available** sound plays: **Off**, the default, **When the item gets focus**, or **After the item is spoken**. See [](#sound-actions-available).
 
 The **Turn sound feedback (earcons) on or off** keyboard shortcut turns **Sound feedback** on or off. See [](#appendix-keyboard-shortcuts).
 
@@ -87,8 +87,8 @@ The sound has no built-in vibration; a sound theme can give it one.
 
 **Sound and vibration** > **Actions available sound** sets when it plays:
 
-- **Off**: the sound doesn't play.
-- **When the item gets focus**: after the focus sound. The default. A vibration that the theme gives it plays in place of the focus vibration.
+- **Off**: the sound doesn't play. The default.
+- **When the item gets focus**: after the focus sound. A vibration that the theme gives it plays in place of the focus vibration.
 - **After the item is spoken**: once the description of the item has been spoken to the end. If you move on before then, it doesn't play.
 
 To have Karsa say "Actions available" after such items, see [](#verbosity-items).

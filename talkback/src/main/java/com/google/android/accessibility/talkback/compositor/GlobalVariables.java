@@ -193,7 +193,7 @@ public class GlobalVariables extends TimedFlags implements ParseTree.VariableDel
   private boolean speakActionsAvailable = false;
   private boolean speakActionsAvailableWithoutPause = false;
   private boolean actionsSoundAfterSpeech = false;
-  private boolean actionsSoundOn = true;
+  private boolean actionsSoundOn = false;
   private BooleanSupplier passwordTypingSoundWillPlay = () -> false;
   // It's enabled when [Say capital] is configured.
   private boolean sayCapital = false;

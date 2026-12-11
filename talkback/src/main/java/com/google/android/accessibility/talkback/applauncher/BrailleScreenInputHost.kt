@@ -39,4 +39,7 @@ interface BrailleScreenInputHost {
    * item was focused.
    */
   fun findText(text: String, forward: Boolean, wrap: Boolean, onWrap: Runnable): Boolean
+
+  /** Whether the two-finger scrub gesture is assigned in screen reader gesture settings. */
+  fun isTwoFingerScrubAssigned(): Boolean = false
 }

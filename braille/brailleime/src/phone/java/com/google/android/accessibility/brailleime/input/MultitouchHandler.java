@@ -542,6 +542,11 @@ class MultitouchHandler {
         .findFirst();
   }
 
+  /** Returns whether any active pointer is already held for a dot-hold gesture. */
+  boolean hasHeldPointers() {
+    return !getHeldPoints().isEmpty();
+  }
+
   private ImmutableList<PointF> getHeldPoints() {
     return activePointers.values().stream()
         .filter(pointerWithHistory -> pointerWithHistory.isHoldInProgress)

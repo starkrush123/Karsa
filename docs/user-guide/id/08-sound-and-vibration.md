@@ -11,7 +11,7 @@ Grup **Suara** di **Suara dan getaran** memiliki setelan berikut:
 - **Respons suara**: memutar suara Karsa. Aktif secara default. Jika nonaktif, getaran tetap berfungsi.
 - **Volume respons suara**: volume suara Karsa, dari 5 hingga 100 persen dengan kelipatan 5. Defaultnya adalah 50 persen.
 - **Tema suara**: membuka tema suara terinstal, suara kontrol, dan audio 3D. Lihat [](#sound-themes).
-- **Suara Tindakan tersedia**: kapan suara **Tindakan tersedia** diputar: **Nonaktif**, **Saat item difokuskan** (default), atau **Setelah item diucapkan**. Lihat [](#sound-actions-available).
+- **Suara Tindakan tersedia**: kapan suara **Tindakan tersedia** diputar: **Nonaktif** (default), **Saat item difokuskan**, atau **Setelah item diucapkan**. Lihat [](#sound-actions-available).
 
 Pintasan keyboard **Aktifkan atau nonaktifkan respons suara (earcon)** mengaktifkan atau menonaktifkan **Respons suara**. Lihat [](#appendix-keyboard-shortcuts).
 
@@ -87,8 +87,8 @@ Suara ini tidak memiliki getaran bawaan. Tema suara dapat memberinya getaran.
 
 **Suara dan getaran** > **Suara Tindakan tersedia** mengatur kapan suara ini diputar:
 
-- **Nonaktif**: suara tidak diputar.
-- **Saat item difokuskan**: setelah suara fokus. Setelan default. Getaran yang diberikan tema untuk suara ini diputar menggantikan getaran fokus.
+- **Nonaktif**: suara tidak diputar. Setelan default.
+- **Saat item difokuskan**: setelah suara fokus. Getaran yang diberikan tema untuk suara ini diputar menggantikan getaran fokus.
 - **Setelah item diucapkan**: setelah deskripsi item selesai diucapkan sampai akhir. Jika Anda berpindah sebelum itu, suara tidak diputar.
 
 Agar Karsa mengucapkan "Tindakan tersedia" setelah item seperti itu, lihat [](#verbosity-items).

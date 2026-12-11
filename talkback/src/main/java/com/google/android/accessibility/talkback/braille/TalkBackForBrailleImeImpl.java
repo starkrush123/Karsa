@@ -3,13 +3,57 @@ package com.google.android.accessibility.talkback.braille;
 import static android.view.accessibility.AccessibilityNodeInfo.FOCUS_ACCESSIBILITY;
 import static android.view.accessibility.AccessibilityNodeInfo.FOCUS_INPUT;
 import static com.google.android.accessibility.talkback.Feedback.PassThroughMode.Action.LOCK_PASS_THROUGH;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.AI_SERVICE;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.ALARM_VOLUME;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.AUDIO_FOCUS;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.AUDIO_OUTPUT;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.AUTO_TRANSLATION;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.CALL_VOLUME;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.CHANGE_ACCESSIBILITY_VOLUME;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.CHANGE_BRIGHTNESS;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.CHANGE_LIFT_TO_ACTIVATE;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.CHANGE_TOUCH_FOCUS_LATENCY;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.CHANGE_TYPING_FOCUS_LATENCY;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.CONTROL_TELLING_TIME;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.EMOJI;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.EQUALIZER;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.EQUALIZER_125;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.EQUALIZER_16K;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.EQUALIZER_1K;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.EQUALIZER_250;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.EQUALIZER_2K;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.EQUALIZER_3K;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.EQUALIZER_4K;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.EQUALIZER_500;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.EQUALIZER_64;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.EQUALIZER_6K;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.EQUALIZER_8K;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.FORMATTING;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.GESTURE_PROFILE;
 import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.GRANULARITY_CHARACTERS;
 import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.GRANULARITY_LINES;
 import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.GRANULARITY_PARAGRAPHS;
 import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.GRANULARITY_TYPO;
 import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.GRANULARITY_WORDS;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.HIDE_SCREEN;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.KEYBOARD_ECHO_BRAILLE_KEYBOARD;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.LANGUAGE;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.MEDIA_VOLUME;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.NOTIFICATION_VOLUME;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.PUNCTUATION;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.RING_VOLUME;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.SOUND_MODE;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.SPEAK_USER_FOCUS;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.SPEECH_RATE;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.SPEECH_STREAM;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.SWITCH_TTS_ENGINE;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.SWITCH_VOICE_PROFILE;
 import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.TABLET_HELD_UP_FACES_AWAY;
+import static com.google.android.accessibility.talkback.selector.SelectorController.Setting.WRAP_AROUND;
 import static com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED;
+import static com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_2_FINGER_ROTATE_CLOCKWISE;
+import static com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_2_FINGER_ROTATE_COUNTERCLOCKWISE;
+import static com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_2_FINGER_SCRUB;
 import static com.google.android.accessibility.utils.monitor.InputModeTracker.INPUT_MODE_BRAILLE_KEYBOARD;
 import static com.google.common.collect.ImmutableSet.toImmutableSet;
 
@@ -32,6 +76,7 @@ import com.google.android.accessibility.talkback.actor.DimScreenActor;
 import com.google.android.accessibility.talkback.applauncher.BrailleScreenInput;
 import com.google.android.accessibility.talkback.compositor.GlobalVariables;
 import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionInfo;
+import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping;
 import com.google.android.accessibility.talkback.keyboardecho.KeyboardEchoSettings;
 import com.google.android.accessibility.talkback.monitor.ProximitySensorMonitor;
 import com.google.android.accessibility.talkback.pause.PauseController;
@@ -86,12 +131,64 @@ public class TalkBackForBrailleImeImpl implements TalkBackForBrailleIme {
   @VisibleForTesting
   static final Setting[] VALID_KEYBOARD_SETTINGS = new Setting[] {TABLET_HELD_UP_FACES_AWAY};
 
+  /**
+   * Direct-adjust reading controls that remain safe and useful while typing on the braille
+   * keyboard without moving focus away from the text field.
+   */
+  @VisibleForTesting
+  static final Setting[] VALID_ROTOR_SETTINGS =
+      new Setting[] {
+        SPEECH_RATE,
+        LANGUAGE,
+        PUNCTUATION,
+        EMOJI,
+        KEYBOARD_ECHO_BRAILLE_KEYBOARD,
+        FORMATTING,
+        HIDE_SCREEN,
+        AUDIO_FOCUS,
+        CHANGE_ACCESSIBILITY_VOLUME,
+        MEDIA_VOLUME,
+        CALL_VOLUME,
+        RING_VOLUME,
+        NOTIFICATION_VOLUME,
+        ALARM_VOLUME,
+        SOUND_MODE,
+        AUTO_TRANSLATION,
+        SPEAK_USER_FOCUS,
+        CHANGE_BRIGHTNESS,
+        CHANGE_TOUCH_FOCUS_LATENCY,
+        CHANGE_TYPING_FOCUS_LATENCY,
+        CHANGE_LIFT_TO_ACTIVATE,
+        WRAP_AROUND,
+        CONTROL_TELLING_TIME,
+        SWITCH_TTS_ENGINE,
+        SPEECH_STREAM,
+        AUDIO_OUTPUT,
+        SWITCH_VOICE_PROFILE,
+        EQUALIZER,
+        EQUALIZER_64,
+        EQUALIZER_125,
+        EQUALIZER_250,
+        EQUALIZER_500,
+        EQUALIZER_1K,
+        EQUALIZER_2K,
+        EQUALIZER_3K,
+        EQUALIZER_4K,
+        EQUALIZER_6K,
+        EQUALIZER_8K,
+        EQUALIZER_16K,
+        GESTURE_PROFILE,
+        AI_SERVICE,
+      };
+
   @VisibleForTesting
   static final Set<Setting> VALID_GRANULARITIES =
       Arrays.stream(
               ArrayUtils.concat(
-                  ArrayUtils.concat(VALID_CURSOR_GRANULARITIES, VALID_NON_CURSOR_GRANULARITIES),
-                  VALID_KEYBOARD_SETTINGS))
+                  ArrayUtils.concat(
+                      ArrayUtils.concat(VALID_CURSOR_GRANULARITIES, VALID_NON_CURSOR_GRANULARITIES),
+                      VALID_KEYBOARD_SETTINGS),
+                  VALID_ROTOR_SETTINGS))
           .collect(toImmutableSet());
 
   /** Provides functionality of private methods. */
@@ -434,6 +531,20 @@ public class TalkBackForBrailleImeImpl implements TalkBackForBrailleIme {
   }
 
   @Override
+  public boolean isTwoFingerScrubAssigned() {
+    GestureShortcutMapping mapping = service.getGestureShortcutMapping();
+    return mapping != null && mapping.isAssigned(GESTURE_2_FINGER_SCRUB);
+  }
+
+  @Override
+  public boolean isTwoFingerRotorAssigned() {
+    GestureShortcutMapping mapping = service.getGestureShortcutMapping();
+    return mapping != null
+        && (mapping.isAssigned(GESTURE_2_FINGER_ROTATE_CLOCKWISE)
+            || mapping.isAssigned(GESTURE_2_FINGER_ROTATE_COUNTERCLOCKWISE));
+  }
+
+  @Override
   public void resetGranularity() {
     if (SelectorController.getCurrentSetting(service) == GRANULARITY_CHARACTERS) {
       return;
@@ -458,7 +569,9 @@ public class TalkBackForBrailleImeImpl implements TalkBackForBrailleIme {
       }
     }
     for (Setting setting :
-        ArrayUtils.concat(VALID_NON_CURSOR_GRANULARITIES, VALID_KEYBOARD_SETTINGS)) {
+        ArrayUtils.concat(
+            ArrayUtils.concat(VALID_NON_CURSOR_GRANULARITIES, VALID_KEYBOARD_SETTINGS),
+            VALID_ROTOR_SETTINGS)) {
       if (selectorController.isSettingAvailable(setting)) {
         validNonCursorGranularity++;
       }

@@ -34,8 +34,12 @@ import android.util.Size;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.View.OnAttachStateChangeListener;
+import android.view.ViewConfiguration;
 import androidx.annotation.Nullable;
 import androidx.core.view.ViewCompat;
+import com.google.android.accessibility.utils.gestures.GestureUtils;
+import com.google.android.accessibility.utils.gestures.TwoFingerRotationTracker;
+import com.google.android.accessibility.utils.gestures.TwoFingerScrubTracker;
 import com.google.android.accessibility.braille.common.BrailleUserPreferences;
 import com.google.android.accessibility.braille.common.BrailleUtils;
 import com.google.android.accessibility.braille.common.Constants.BrailleType;
@@ -154,6 +158,22 @@ public class BrailleInputView extends View
 
     /** Signals that two step calibration needs retry. */
     default void onTwoStepCalibrationRetry(boolean isFirstStep) {}
+
+    /** Returns whether a two-finger scrub should be recognized on this view. */
+    default boolean isTwoFingerScrubEnabled() {
+      return false;
+    }
+
+    /** Returns whether a two-finger rotor rotation should be recognized on this view. */
+    default boolean isTwoFingerRotorEnabled() {
+      return false;
+    }
+
+    /** Signals that a two-finger scrub was recognized. */
+    default void onTwoFingerScrub() {}
+
+    /** Signals one step of a two-finger rotor rotation. */
+    default void onTwoFingerRotate(boolean clockwise) {}
   }
 
   /** Indicates which finger pattern. */
@@ -180,10 +200,14 @@ public class BrailleInputView extends View
 
   private static final String TAG = "BrailleInputView";
   private static final boolean DRAW_DEBUG_BACKGROUND = false; // Leave as false in version control.
+  private static final float SCRUB_STROKE_CM = 1f;
 
   private final Callback callback;
   private final InputViewCaption inputViewCaption;
   private final BrailleInputPlane inputPlane;
+  private final TwoFingerScrubTracker scrubTracker;
+  private final TwoFingerRotationTracker rotationTracker;
+  private boolean twoFingerGestureConsumed;
   private CaptionText captionText;
 
   /** The size the dots are laid out in, which is turned from the screen's on a tablet. */
@@ -257,6 +281,30 @@ public class BrailleInputView extends View
     }
     setBackgroundColor(getResources().getColor(R.color.input_plane_background));
     this.inputViewCaption = new InputViewCaption(context.getString(R.string.input_view_caption));
+    Resources res = context.getResources();
+    float touchSlop =
+        ViewConfiguration.get(context).getScaledTouchSlop()
+            * res.getInteger(
+                com.google.android.accessibility.utils.R.integer.config_slop_default_multiplier);
+    float passthroughTotalSlop =
+        res.getInteger(
+                com.google.android.accessibility.utils.R.integer.config_passthrough_slop_multiplier)
+            * touchSlop;
+    float ydpi = res.getDisplayMetrics().ydpi;
+    if (ydpi <= 0f) {
+      ydpi = res.getDisplayMetrics().densityDpi;
+    }
+    if (ydpi <= 0f) {
+      ydpi = 160f;
+    }
+    this.scrubTracker =
+        new TwoFingerScrubTracker(
+            (ydpi / GestureUtils.CM_PER_INCH) * SCRUB_STROKE_CM,
+            () -> true,
+            this::onTwoFingerScrubDetected);
+    this.rotationTracker =
+        new TwoFingerRotationTracker(
+            passthroughTotalSlop, touchSlop, this::onTwoFingerRotationStepDetected);
     addOnAttachStateChangeListener(this);
   }
 
@@ -322,6 +370,9 @@ public class BrailleInputView extends View
 
   @Override
   public void onViewDetachedFromWindow(View view) {
+    scrubTracker.clear();
+    rotationTracker.clear();
+    twoFingerGestureConsumed = false;
     inputPlane.saveTrackedPoints();
     if (inTwoStepCalibration()) {
       callback.onCalibrationFailed(calibrationType);
@@ -466,6 +517,10 @@ public class BrailleInputView extends View
         }
       }
     }
+    if (handleTwoFingerGestures(event)) {
+      invalidate();
+      return true;
+    }
     boolean result;
     Matrix layoutToScreen = layoutToScreen();
     if (layoutToScreen.isIdentity()) {
@@ -480,6 +535,64 @@ public class BrailleInputView extends View
     }
     invalidate();
     return result;
+  }
+
+  private void cancelInputPlane() {
+    long now = SystemClock.uptimeMillis();
+    MotionEvent cancel = MotionEvent.obtain(now, now, MotionEvent.ACTION_CANCEL, 0f, 0f, 0);
+    inputPlane.onTouchEvent(cancel);
+    cancel.recycle();
+  }
+
+  private void onTwoFingerScrubDetected() {
+    rotationTracker.clear();
+    if (!twoFingerGestureConsumed) {
+      cancelInputPlane();
+      twoFingerGestureConsumed = true;
+    }
+    callback.onTwoFingerScrub();
+  }
+
+  private void onTwoFingerRotationStepDetected(boolean clockwise) {
+    scrubTracker.clear();
+    if (!twoFingerGestureConsumed) {
+      cancelInputPlane();
+      twoFingerGestureConsumed = true;
+    }
+    callback.onTwoFingerRotate(clockwise);
+  }
+
+  private boolean handleTwoFingerGestures(MotionEvent event) {
+    int action = event.getActionMasked();
+    if (action == MotionEvent.ACTION_DOWN) {
+      twoFingerGestureConsumed = false;
+    }
+    // Skip scrub/rotor during calibration or dot-hold gestures so typing and cursor holds stay intact.
+    boolean canTrackNew =
+        !twoFingerGestureConsumed
+            && !inputPlane.inTwoStepCalibration()
+            && !inputPlane.hasHeldPointers();
+    boolean trackScrub =
+        scrubTracker.isScrubbed()
+            || (canTrackNew && !rotationTracker.isRotating() && callback.isTwoFingerScrubEnabled());
+    if (trackScrub) {
+      scrubTracker.onMotionEvent(event);
+    } else {
+      scrubTracker.clear();
+    }
+    boolean trackRotor =
+        rotationTracker.isRotating()
+            || (canTrackNew && !scrubTracker.isScrubbed() && callback.isTwoFingerRotorEnabled());
+    if (trackRotor) {
+      rotationTracker.onMotionEvent(event);
+    } else {
+      rotationTracker.clear();
+    }
+    boolean consumed = twoFingerGestureConsumed;
+    if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+      twoFingerGestureConsumed = false;
+    }
+    return consumed;
   }
 
   /**

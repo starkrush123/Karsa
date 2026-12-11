@@ -19,7 +19,7 @@
         android:summary="@string/summary_pref_sound_themes" />
     <!-- Values match ActionsAvailable. -->
     <com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
-        android:defaultValue="focus"
+        android:defaultValue="off"
         android:dialogTitle="@string/title_pref_actions_available_sound"
         android:entries="@array/pref_actions_available_sound_entries"
         android:entryValues="@array/pref_actions_available_sound_values"

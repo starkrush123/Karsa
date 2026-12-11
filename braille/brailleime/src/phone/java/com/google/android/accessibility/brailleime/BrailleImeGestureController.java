@@ -78,6 +78,12 @@ public class BrailleImeGestureController {
     return result;
   }
 
+  /** Performs a direct action such as two-finger scrub or rotor rotation. */
+  @CanIgnoreReturnValue
+  public boolean performAction(BrailleImeAction action) {
+    return performAction(action, /* customized= */ false);
+  }
+
   private boolean performAction(Gesture gesture) {
     List<BrailleImeAction> currentActions = BrailleImeGestureAction.getAction(context, gesture);
     List<BrailleImeAction> defaultActions = BrailleImeGestureAction.getDefaultAction(gesture);
@@ -88,7 +94,10 @@ public class BrailleImeGestureController {
       BrailleImeLog.d(TAG, "No BrailleImeAction");
       return false;
     }
-    BrailleImeAction action = optionalBrailleImeAction.get();
+    return performAction(optionalBrailleImeAction.get(), currentActions.equals(defaultActions));
+  }
+
+  private boolean performAction(BrailleImeAction action, boolean customized) {
     // Checked before the action runs, because the action changes the text.
     boolean nothingToDelete =
         (action == BrailleImeAction.DELETE_CHARACTER_OR_PREVIOUS_ITEM
@@ -99,7 +108,7 @@ public class BrailleImeGestureController {
         brailleImeActor.performAction(
             action, () -> playTypingSound(action, nothingToDelete, maskedPassword));
     performFeedback(action, nothingToDelete);
-    performLogging(action, currentActions.equals(defaultActions));
+    performLogging(action, customized);
     return result;
   }
 

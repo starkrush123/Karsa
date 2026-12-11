@@ -171,4 +171,31 @@ class BrailleImePasswordTypingSoundTest {
     assertFalse(BrailleCommonUtils.isMaskedPasswordField(plainText))
     assertFalse(BrailleCommonUtils.isMaskedPasswordField(null))
   }
+
+  @Test
+  fun typingSoundsDefaultIsOnAndMigrationRunsOnce() {
+    val prefs =
+      BrailleUserPreferences.getSharedPreferences(
+        context,
+        BrailleUserPreferences.BRAILLE_SHARED_PREFS_FILENAME,
+      )
+    prefs.edit().clear().commit()
+    assertTrue(BrailleUserPreferences.readTypingSounds(context))
+
+    // Simulate an existing user with the old off value saved before migration ran.
+    prefs
+      .edit()
+      .clear()
+      .putBoolean(
+        context.getString(
+          com.google.android.accessibility.braille.common.R.string.pref_brailleime_typing_sounds
+        ),
+        false,
+      )
+      .commit()
+    assertTrue(BrailleUserPreferences.readTypingSounds(context))
+
+    BrailleUserPreferences.writeTypingSounds(context, false)
+    assertFalse(BrailleUserPreferences.readTypingSounds(context))
+  }
 }

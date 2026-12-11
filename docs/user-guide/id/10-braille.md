@@ -156,7 +156,7 @@ Di **Braille** > **Keyboard braille**:
 
 - **Tukar titik kiri dan kanan**: titik 1, 2, dan 3 bertukar posisi dengan titik 4, 5, dan 6. Nonaktif secara default.
 - **Tukar titik atas dan bawah**: titik 1 bertukar posisi dengan titik 3, dan titik 4 dengan titik 6. Nonaktif secara default. Anda dapat mengaktifkan kedua penukaran ini sekaligus.
-- **Suara pengetikan**: memutar suara untuk setiap karakter, serta suara tersendiri untuk spasi, hapus, dan baris baru, dengan volume suara Karsa. Tema suara dapat menggantikannya. Nonaktif secara default. Lihat [](#sound).
+- **Suara pengetikan**: memutar suara untuk setiap karakter, serta suara tersendiri untuk spasi, hapus, dan baris baru, dengan volume suara Karsa. Tema suara dapat menggantikannya. Aktif secara default. Lihat [](#sound).
 - **Ucapkan "Mengirim teks"**: mengumumkan "Mengirim teks" saat Anda mengirim teks dengan geser ke atas menggunakan dua jari. Aktif secara default.
 - **Biarkan keyboard tetap terbuka setelah mengirim**: keyboard braille tetap terbuka setelah Kirim teks menekan tombol kirim di sebelah kolom. Jika nonaktif, keyboard disembunyikan setiap kali Kirim teks dijalankan. Nonaktif secara default.
 - **Kembali ke keyboard sebelumnya**: saat Anda menyembunyikan keyboard braille dengan **Sembunyikan keyboard**, atau meninggalkan kolom teksnya, Karsa kembali ke keyboard yang Anda pakai sebelumnya. Kirim teks, mematikan layar, dan memutar layar tidak mengganti keyboard. Buka lagi keyboard braille dengan **Ganti ke keyboard braille**. Setelan ini tidak berlaku saat penampil braille tersambung. Nonaktif secara default.
@@ -164,7 +164,7 @@ Di **Braille** > **Keyboard braille**:
 
 Keyboard braille menggunakan efek getaran yang sama dengan bagian Karsa lainnya. Saat Anda mengirim teks, perangkat bergetar seperti saat menutup atau mengganti keyboard. Saat Anda menghapus di kolom kosong, perangkat bergetar lembut lalu memudar.
 
-Saat keyboard braille ditampilkan, gerakan hanya menjalankan perintah yang tidak membuka jendela, seperti navigasi dan kontrol pembacaan. Dengan begitu, tidak ada jendela yang menutupi keyboard. Perintah braille tetap dapat terbuka di atas keyboard. Lihat [](#braille-commands).
+Saat keyboard braille ditampilkan, gerakan hanya menjalankan perintah yang tidak membuka jendela, seperti navigasi dan kontrol pembacaan. Dengan begitu, tidak ada jendela yang menutupi keyboard. Jika terpasang di setelan gerakan Karsa, gosok dua jari menutup keyboard braille (dan perintah braille), sedangkan putar dua jari mengganti kontrol pembacaan yang dapat digunakan saat mengetik. Perintah braille tetap dapat terbuka di atas keyboard. Lihat [](#braille-commands).
 
 ### Perintah braille {#braille-commands}
 

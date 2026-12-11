@@ -72,7 +72,9 @@ public class BrailleUserPreferences {
   private static final boolean REVERSE_DOTS_MODE_DEFAULT = false;
   private static final boolean FLIP_DOTS_VERTICALLY_DEFAULT = false;
   private static final boolean TABLET_HELD_UP_FACES_AWAY_DEFAULT = true;
-  private static final boolean TYPING_SOUNDS_DEFAULT = false;
+  private static final boolean TYPING_SOUNDS_DEFAULT = true;
+  private static final String PREF_TYPING_SOUNDS_DEFAULT_ON =
+      "pref_brailleime_typing_sounds_default_on";
   private static final boolean SPEAK_SUBMITTING_DEFAULT = true;
   private static final boolean KEEP_OPEN_AFTER_SENDING_DEFAULT = false;
   private static final boolean RETURN_TO_PREVIOUS_KEYBOARD_DEFAULT = false;
@@ -361,8 +363,26 @@ public class BrailleUserPreferences {
             FLIP_DOTS_VERTICALLY_DEFAULT);
   }
 
+  /**
+   * Typing sounds became on by default. Drops a previously saved off value once so the new default
+   * applies for existing users, while preserving future changes.
+   */
+  public static void migrateTypingSoundsDefault(Context context) {
+    SharedPreferences prefs = getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME);
+    if (prefs.getBoolean(PREF_TYPING_SOUNDS_DEFAULT_ON, false)) {
+      return;
+    }
+    String key = context.getString(R.string.pref_brailleime_typing_sounds);
+    SharedPreferences.Editor editor = prefs.edit();
+    if (prefs.contains(key) && !prefs.getBoolean(key, true)) {
+      editor.remove(key);
+    }
+    editor.putBoolean(PREF_TYPING_SOUNDS_DEFAULT_ON, true).apply();
+  }
+
   /** Reads whether the braille keyboard plays keyboard sounds as it types. */
   public static boolean readTypingSounds(Context context) {
+    migrateTypingSoundsDefault(context);
     return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
         .getBoolean(context.getString(R.string.pref_brailleime_typing_sounds), TYPING_SOUNDS_DEFAULT);
   }
@@ -372,6 +392,7 @@ public class BrailleUserPreferences {
     getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
         .edit()
         .putBoolean(context.getString(R.string.pref_brailleime_typing_sounds), typingSounds)
+        .putBoolean(PREF_TYPING_SOUNDS_DEFAULT_ON, true)
         .apply();
   }
 

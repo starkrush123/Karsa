@@ -144,12 +144,46 @@ class ActionsAvailableTest {
   }
 
   @Test
-  fun soundIsOnUntilTurnedOff() {
+  fun soundIsOffByDefaultAndCanBeTurnedOn() {
     val prefs = FakeSharedPreferences()
-    assertTrue(ActionsAvailable.isSoundOn(prefs))
-    prefs.edit().putString(ActionsAvailable.PREF_SOUND_TIMING, ActionsAvailable.TIMING_OFF).apply()
     assertFalse(ActionsAvailable.isSoundOn(prefs))
     assertFalse(ActionsAvailable.isSoundAfterSpeech(prefs))
+    prefs.edit().putString(ActionsAvailable.PREF_SOUND_TIMING, ActionsAvailable.TIMING_FOCUS).apply()
+    assertTrue(ActionsAvailable.isSoundOn(prefs))
+    assertFalse(ActionsAvailable.isSoundAfterSpeech(prefs))
+    prefs
+      .edit()
+      .putString(ActionsAvailable.PREF_SOUND_TIMING, ActionsAvailable.TIMING_AFTER_SPEECH)
+      .apply()
+    assertTrue(ActionsAvailable.isSoundOn(prefs))
+    assertTrue(ActionsAvailable.isSoundAfterSpeech(prefs))
+  }
+
+  @Test
+  fun migrateSoundDefaultRunsOnceAndPreservesAfterSpeechAndLaterFocusChoice() {
+    val focusPrefs = FakeSharedPreferences()
+    focusPrefs
+      .edit()
+      .putString(ActionsAvailable.PREF_SOUND_TIMING, ActionsAvailable.TIMING_FOCUS)
+      .apply()
+
+    ActionsAvailable.migrateSoundDefault(focusPrefs)
+    assertFalse(ActionsAvailable.isSoundOn(focusPrefs))
+
+    focusPrefs
+      .edit()
+      .putString(ActionsAvailable.PREF_SOUND_TIMING, ActionsAvailable.TIMING_FOCUS)
+      .apply()
+    ActionsAvailable.migrateSoundDefault(focusPrefs)
+    assertTrue(ActionsAvailable.isSoundOn(focusPrefs))
+
+    val afterSpeechPrefs = FakeSharedPreferences()
+    afterSpeechPrefs
+      .edit()
+      .putString(ActionsAvailable.PREF_SOUND_TIMING, ActionsAvailable.TIMING_AFTER_SPEECH)
+      .apply()
+    ActionsAvailable.migrateSoundDefault(afterSpeechPrefs)
+    assertTrue(ActionsAvailable.isSoundAfterSpeech(afterSpeechPrefs))
   }
 
   private fun feedbackProvider(

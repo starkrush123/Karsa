@@ -239,7 +239,7 @@ import com.google.android.accessibility.talkback.remote.RemoteOutputBridge;
 import com.google.android.accessibility.talkback.remote.RemoteProtocol;
 import com.google.android.accessibility.talkback.remote.RemoteSessionManager;
 import com.google.android.accessibility.talkback.touchlock.TouchLock;
-import com.google.android.accessibility.talkback.gesture.TwoFingerRotationTracker;
+import com.google.android.accessibility.utils.gestures.TwoFingerRotationTracker;
 import com.google.android.accessibility.talkback.gesture.VibrationWatchGestureSettings;
 import com.google.android.accessibility.talkback.handwriting.HandwritingKeyboardHost;
 import com.google.android.accessibility.talkback.imagecaption.ImageCaptionStorage;
@@ -4864,8 +4864,9 @@ public class TalkBackService extends AccessibilityServiceCompat
     ScreenAnnouncementSettings.migrateBattery(prefs);
     // Speak dictated text became on by default.
     DictationSettings.migrateSpeakTextDefault(prefs);
-    // Speak Actions available became on by default.
+    // Speak Actions available became on by default; its sound became off by default.
     ActionsAvailable.migrateSpeakDefault(prefs);
+    ActionsAvailable.migrateSoundDefault(prefs);
     // Verbosity's switch for notifications with the screen off became the Notifications one.
     NotificationSettings.migrateScreenOff(
         prefs,

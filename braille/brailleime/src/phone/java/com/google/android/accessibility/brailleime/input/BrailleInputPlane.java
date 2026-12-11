@@ -403,6 +403,11 @@ public abstract class BrailleInputPlane {
     multitouchHandler.setAccumulationMode(accumulationMode);
   }
 
+  /** Returns whether any active pointer is already held for a dot-hold gesture. */
+  boolean hasHeldPointers() {
+    return multitouchHandler.hasHeldPointers();
+  }
+
   /** Get the accumulation mode. See {@link MultitouchHandler#isAccumulationMode()}. */
   boolean isAccumulationMode() {
     return multitouchHandler.isAccumulationMode();

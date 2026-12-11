@@ -41,6 +41,9 @@ object ActionsAvailable {
   /** Set once [migrateSpeakDefault] has run. */
   const val PREF_SPEAK_DEFAULT_ON = "pref_speak_actions_available_default_on"
 
+  /** Set once [migrateSoundDefault] has run. */
+  const val PREF_SOUND_DEFAULT_OFF = "pref_actions_available_sound_default_off"
+
   /**
    * Whether "Actions available" is spoken inline with the item instead of after the hint delay.
    * Off by default.
@@ -50,11 +53,11 @@ object ActionsAvailable {
   /** Whether the Actions available sound plays at all. */
   @JvmStatic
   fun isSoundOn(prefs: SharedPreferences): Boolean =
-    prefs.getString(PREF_SOUND_TIMING, TIMING_FOCUS) != TIMING_OFF
+    prefs.getString(PREF_SOUND_TIMING, TIMING_OFF) != TIMING_OFF
 
   @JvmStatic
   fun isSoundAfterSpeech(prefs: SharedPreferences): Boolean =
-    prefs.getString(PREF_SOUND_TIMING, TIMING_FOCUS) == TIMING_AFTER_SPEECH
+    prefs.getString(PREF_SOUND_TIMING, TIMING_OFF) == TIMING_AFTER_SPEECH
 
   @JvmStatic fun isSpoken(prefs: SharedPreferences): Boolean = prefs.getBoolean(PREF_SPEAK, true)
 
@@ -70,6 +73,21 @@ object ActionsAvailable {
         remove(PREF_SPEAK)
       }
       putBoolean(PREF_SPEAK_DEFAULT_ON, true)
+    }
+  }
+
+  /**
+   * Actions available sound became off by default. Drops a previously saved focus value once so
+   * the new default applies for existing users, while preserving after-speech and future changes.
+   */
+  @JvmStatic
+  fun migrateSoundDefault(prefs: SharedPreferences) {
+    if (prefs.getBoolean(PREF_SOUND_DEFAULT_OFF, false)) return
+    prefs.edit {
+      if (prefs.getString(PREF_SOUND_TIMING, null) == TIMING_FOCUS) {
+        remove(PREF_SOUND_TIMING)
+      }
+      putBoolean(PREF_SOUND_DEFAULT_OFF, true)
     }
   }
 

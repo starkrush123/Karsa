@@ -667,6 +667,14 @@ class BrailleScreenInput(
         }
         return false
       }
+
+      override fun isTwoFingerScrubEnabled(): Boolean =
+        mode != Mode.RECORD && host.isTwoFingerScrubAssigned()
+
+      override fun onTwoFingerScrub() {
+        vibrate(VibrationType.OTHER_GESTURES)
+        if (mode == Mode.FIND) cancelFind() else cancel()
+      }
     }
 
   /** Types, deletes or finds the text to find, or leaves Find. */

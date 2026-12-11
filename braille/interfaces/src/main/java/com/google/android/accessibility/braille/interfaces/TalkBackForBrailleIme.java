@@ -151,4 +151,14 @@ public interface TalkBackForBrailleIme {
    * Returns false when they can't be shown.
    */
   boolean showBrailleCommands();
+
+  /** Returns whether the two-finger scrub gesture is assigned in screen reader gesture settings. */
+  default boolean isTwoFingerScrubAssigned() {
+    return false;
+  }
+
+  /** Returns whether two-finger rotor rotation is assigned in screen reader gesture settings. */
+  default boolean isTwoFingerRotorAssigned() {
+    return false;
+  }
 }

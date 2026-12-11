@@ -2085,6 +2085,50 @@ public class BrailleIme extends InputMethodService {
           return brailleImeGestureController.performDotHoldAction(pointersHeldCount);
         }
 
+        @Override
+        public boolean isTwoFingerScrubEnabled() {
+          return talkBackForBrailleIme != null && talkBackForBrailleIme.isTwoFingerScrubAssigned();
+        }
+
+        @Override
+        public boolean isTwoFingerRotorEnabled() {
+          return !emojiSearch.isActive()
+              && talkBackForBrailleIme != null
+              && talkBackForBrailleIme.isTwoFingerRotorAssigned();
+        }
+
+        @Override
+        public void onTwoFingerScrub() {
+          RecentUserInput.mark();
+          if (emojiSearch.isActive()) {
+            BrailleImeVibrator.getInstance(BrailleIme.this).vibrate(VibrationType.OTHER_GESTURES);
+            emojiSearch.stop(/* announce= */ true);
+            escapeReminder.restartTimer();
+            return;
+          }
+          if (brailleImeGestureController.performAction(BrailleImeAction.HIDE_KEYBOARD)) {
+            showOnBrailleDisplay();
+          }
+        }
+
+        @Override
+        public void onTwoFingerRotate(boolean clockwise) {
+          RecentUserInput.mark();
+          if (emojiSearch.isActive()) {
+            return;
+          }
+          BrailleImeAction action =
+              clockwise
+                  ? BrailleImeAction.NEXT_GRANULARITY
+                  : BrailleImeAction.PREVIOUS_GRANULARITY;
+          if (brailleImeGestureController.performAction(action)) {
+            showOnBrailleDisplay();
+            if (!brailleDisplayConnectedAndNotSuspended) {
+              escapeReminder.restartTimer();
+            }
+          }
+        }
+
         @Nullable
         @Override
         public String onBrailleProduced(BrailleCharacter brailleChar) {

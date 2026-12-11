@@ -14,10 +14,11 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.gesture
+package com.google.android.accessibility.utils.gestures
 
 import android.util.Log
 import android.view.MotionEvent
+import com.google.android.libraries.accessibility.utils.log.LogUtils
 import kotlin.math.abs
 import kotlin.math.hypot
 import kotlin.math.sign
@@ -207,7 +208,7 @@ class TwoFingerScrubTracker(
       strokes++
       strokeTime = time
       if (strokes >= STROKES) {
-        if (GestureLog.enabled) {
+        if (LogUtils.shouldLog(Log.DEBUG)) {
           Log.d(DEBUG_TAG, "Two-finger scrub in ${time - startTime} ms")
         }
         state = State.SCRUBBED
@@ -223,7 +224,7 @@ class TwoFingerScrubTracker(
     ) {
       // The fingers turned aside at the furthest point without coming back, so the scrub starts
       // again from there, the way they went from it.
-      if (GestureLog.enabled) {
+      if (LogUtils.shouldLog(Log.DEBUG)) {
         Log.d(DEBUG_TAG, "Two-finger scrub: first stroke turned aside, starting again")
       }
       turned = true
@@ -235,7 +236,7 @@ class TwoFingerScrubTracker(
   }
 
   private fun reject(reason: String) {
-    if (GestureLog.enabled) {
+    if (LogUtils.shouldLog(Log.DEBUG)) {
       Log.d(
         DEBUG_TAG,
         "Two-finger scrub rejected: $reason after $strokes strokes, stroke ${strokePx.toInt()} px",

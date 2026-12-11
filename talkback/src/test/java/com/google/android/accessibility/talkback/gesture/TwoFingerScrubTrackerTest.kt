@@ -17,6 +17,7 @@
 package com.google.android.accessibility.talkback.gesture
 
 import android.view.MotionEvent
+import com.google.android.accessibility.utils.gestures.TwoFingerScrubTracker
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
