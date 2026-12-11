@@ -55,6 +55,7 @@ import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
 import com.google.android.accessibility.utils.AccessibilityEventUtils;
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
 import com.google.android.accessibility.utils.Role;
+import com.google.android.accessibility.utils.WebInterfaceUtils;
 import com.google.android.libraries.accessibility.utils.log.LogUtils;
 import java.util.Map;
 import java.util.Optional;
@@ -244,14 +245,20 @@ public final class EventTypeWindowContentChangedFeedbackRule {
       return true;
     }
 
+    if (WebInterfaceUtils.supportsWebActions(node)) {
+      return true;
+    }
+
     // (2) Our source node has an ancestor node whose role is ROLE_WEB_VIEW:
-    node = node.getParent();
+    node = WebInterfaceUtils.getParentPrefetching(node);
     // Walk up the tree (beginning at our source node) until we reach the root.
-    while (node != null) {
+    int depth = 0;
+    while (node != null && depth < 64) {
       if (Role.getRole(node) == Role.ROLE_WEB_VIEW) {
         return true;
       }
-      node = node.getParent();
+      node = WebInterfaceUtils.getParentPrefetching(node);
+      depth++;
     }
 
     // If the node is not from a Chrome application or in a WebView, return false.
@@ -263,13 +270,15 @@ public final class EventTypeWindowContentChangedFeedbackRule {
   // the root node in order to determine how our changed subtree node should be announced.
   private static Optional<AccessibilityNodeInfoCompat> getAncestorLiveRegionNode(
       AccessibilityNodeInfoCompat node) {
-    node = node.getParent();
+    node = WebInterfaceUtils.getParentPrefetching(node);
     // Walk up the subtree (beginning at our changed node) until we reach the root.
-    while (node != null) {
+    int depth = 0;
+    while (node != null && depth < 64) {
       if (node.getLiveRegion() != ACCESSIBILITY_LIVE_REGION_NONE) {
         return Optional.of(node);
       }
-      node = node.getParent();
+      node = WebInterfaceUtils.getParentPrefetching(node);
+      depth++;
     }
     return Optional.empty();
   }

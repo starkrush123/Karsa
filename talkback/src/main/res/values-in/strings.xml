@@ -2262,6 +2262,8 @@
     <string name="title_pref_scroll_ahead">Gulir lebih awal ke item berikutnya</string>
     <string name="title_pref_lightweight_mode">Mode ringan</string>
     <string name="summary_pref_lightweight_mode">Menonaktifkan prefetch latar dan persiapan ucapan, membatasi antrean perubahan konten, serta langsung membaca item saat menggulir.</string>
+    <string name="title_pref_fast_web_focus">Fokus web dan dialog cepat</string>
+    <string name="summary_pref_fast_web_focus">Menyiapkan ucapan web sebelum geser, langsung membaca item saat jelajah sentuh di web, memindahkan fokus ke dialog web saat terbuka, dan menjaga fokus tetap di dalamnya.</string>
     <string name="title_pref_speak_while_scrolling">Ucapkan item berikutnya saat menggulir</string>
     <string-array name="pref_text_entities_entries">
     <item>@string/text_entity_web</item>

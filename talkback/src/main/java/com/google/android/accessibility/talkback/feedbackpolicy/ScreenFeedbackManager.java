@@ -26,6 +26,7 @@ import android.app.Notification;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.content.res.Resources;
+import android.graphics.Rect;
 import android.os.SystemClock;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
@@ -45,6 +46,9 @@ import com.google.android.accessibility.talkback.compositor.Compositor;
 import com.google.android.accessibility.talkback.eventprocessor.EventState;
 import com.google.android.accessibility.talkback.eventprocessor.ProcessorAccessibilityHints;
 import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
+import com.google.android.accessibility.talkback.focusmanagement.FocusProcessorForScreenStateChange;
+import com.google.android.accessibility.talkback.focusmanagement.WebTreeOrder;
+import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionInfo;
 import com.google.android.accessibility.talkback.gesture.GestureHints;
 import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping;
 import com.google.android.accessibility.talkback.report.ReportNotes;
@@ -62,6 +66,7 @@ import com.google.android.accessibility.utils.ReadOnly;
 import com.google.android.accessibility.utils.Role;
 import com.google.android.accessibility.utils.Role.RoleName;
 import com.google.android.accessibility.utils.StringBuilderUtils;
+import com.google.android.accessibility.utils.WebInterfaceUtils;
 import com.google.android.accessibility.utils.WindowUtils;
 import com.google.android.accessibility.utils.input.WindowEventInterpreter;
 import com.google.android.accessibility.utils.input.WindowEventInterpreter.Announcement;
@@ -72,11 +77,16 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.errorprone.annotations.FormatMethod;
 import com.google.errorprone.annotations.FormatString;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Deque;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
+import java.util.Set;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -123,6 +133,8 @@ public class ScreenFeedbackManager
   private final Compositor.@NonNull TextComposer compositor;
 
   private final Pipeline.FeedbackReturner pipeline;
+  private final @Nullable FocusFinder focusFinder;
+  private final WebDialogTracker webDialogTracker = new WebDialogTracker();
 
   /** Event time of the last key press that stopped speech, in uptime milliseconds. */
   private long speechStoppedByKeyTime = 0;
@@ -184,6 +196,7 @@ public class ScreenFeedbackManager
     this.service = service;
     this.compositor = compositor;
     this.pipeline = pipeline;
+    this.focusFinder = focusFinder;
   }
 
   @Override
@@ -327,9 +340,36 @@ public class ScreenFeedbackManager
       return;
     }
 
+    if (interpretation.isPaneDisappearedEvent() || interpretation.getMainWindowsChanged()) {
+      webDialogTracker.clear();
+    }
+
     boolean doFeedback = customHandle(interpretation, eventId);
     if (!doFeedback) {
       return;
+    }
+
+    boolean isFastWebDialog =
+        interpretation.isWebDialogOpenedEvent() && WebInterfaceUtils.isFastWebFocusEnabled();
+    @Nullable AccessibilityNodeInfoCompat webDialogNode =
+        isFastWebDialog
+            ? AccessibilityNodeInfoUtils.toCompat(interpretation.getSourceNode())
+            : null;
+    boolean focusInsideWebDialog = false;
+    if (webDialogNode != null) {
+      @Nullable AccessibilityNodeInfoCompat currentFocus =
+          focusFinder == null
+              ? null
+              : focusFinder.findFocusCompat(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY);
+      focusInsideWebDialog = isNodeInsideDialog(currentFocus, webDialogNode);
+      String dialogKey = WebDialogTracker.keyFor(webDialogNode);
+      int windowId = webDialogNode.getWindowId();
+      long now = SystemClock.uptimeMillis();
+      if (webDialogTracker.isDuplicate(windowId, dialogKey, focusInsideWebDialog, now)) {
+        LogUtils.d(TAG, "Suppress duplicate web dialog announcement for already open dialog");
+        return;
+      }
+      webDialogTracker.markAnnounced(windowId, dialogKey, now);
     }
 
     // Generate feedback from interpreted event.
@@ -376,7 +416,7 @@ public class ScreenFeedbackManager
         }
       }
       int queueMode =
-          !(firstItemInterruptsWindowName && feedbackPart.isWindowName())
+          (isFastWebDialog || !(firstItemInterruptsWindowName && feedbackPart.isWindowName()))
               ? SpeechController.QUEUE_MODE_UNINTERRUPTIBLE_BY_NEW_SPEECH
               : firstPart
                   ? SpeechController.QUEUE_MODE_INTERRUPT
@@ -399,6 +439,97 @@ public class ScreenFeedbackManager
           com.google.android.accessibility.talkback.Feedback.sound(
                   com.google.android.accessibility.utils.R.raw.window_state)
               .vibration(com.google.android.accessibility.utils.R.array.window_state_pattern));
+    }
+
+    if (webDialogNode != null
+        && !focusInsideWebDialog
+        && FocusProcessorForScreenStateChange.focusesNewWindows()) {
+      focusFirstItemInWebDialog(webDialogNode, eventId);
+    }
+  }
+
+  private void focusFirstItemInWebDialog(
+      AccessibilityNodeInfoCompat dialogNode, @Nullable EventId eventId) {
+    @Nullable AccessibilityNodeInfoCompat firstItem = findInitialFocusInWebDialog(dialogNode);
+    if (firstItem == null) {
+      return;
+    }
+    FocusActionInfo focusActionInfo =
+        FocusActionInfo.builder().setSourceAction(FocusActionInfo.SCREEN_STATE_CHANGE).build();
+    pipeline.returnFeedback(
+        eventId, com.google.android.accessibility.talkback.Feedback.focus(firstItem, focusActionInfo));
+  }
+
+  private static @Nullable AccessibilityNodeInfoCompat findInitialFocusInWebDialog(
+      AccessibilityNodeInfoCompat dialogNode) {
+    @Nullable AccessibilityNodeInfoCompat first =
+        WebTreeOrder.findEdgeInDialog(dialogNode, /* first= */ true);
+    if (first != null && !first.equals(dialogNode)) {
+      return first;
+    }
+    return AccessibilityNodeInfoUtils.getMatchingDescendant(
+        dialogNode, AccessibilityNodeInfoUtils.FILTER_SHOULD_FOCUS);
+  }
+
+  private static boolean isNodeInsideDialog(
+      @Nullable AccessibilityNodeInfoCompat node, AccessibilityNodeInfoCompat dialogNode) {
+    if (node == null) {
+      return false;
+    }
+    if (node.equals(dialogNode)) {
+      return true;
+    }
+    return AccessibilityNodeInfoUtils.hasAncestor(node, dialogNode);
+  }
+
+  /** Tracks the currently open web dialog to suppress duplicate pane-appeared announcements. */
+  @VisibleForTesting
+  static final class WebDialogTracker {
+    static final long DUPLICATE_BURST_MS = 1_500L;
+
+    private int lastWindowId = WINDOW_ID_NONE;
+    private @Nullable String lastDialogKey;
+    private long lastAnnouncedMs = -1L;
+
+    boolean isDuplicate(
+        int windowId, @Nullable String dialogKey, boolean focusInsideDialog, long nowMs) {
+      if (dialogKey == null
+          || lastWindowId != windowId
+          || !Objects.equals(lastDialogKey, dialogKey)) {
+        return false;
+      }
+      return focusInsideDialog
+          || (lastAnnouncedMs >= 0 && nowMs - lastAnnouncedMs < DUPLICATE_BURST_MS);
+    }
+
+    void markAnnounced(int windowId, @Nullable String dialogKey, long nowMs) {
+      lastWindowId = windowId;
+      lastDialogKey = dialogKey;
+      lastAnnouncedMs = nowMs;
+    }
+
+    void clear() {
+      lastWindowId = WINDOW_ID_NONE;
+      lastDialogKey = null;
+      lastAnnouncedMs = -1L;
+    }
+
+    static String keyFor(AccessibilityNodeInfoCompat dialogNode) {
+      @Nullable String uniqueId = dialogNode.getUniqueId();
+      if (!TextUtils.isEmpty(uniqueId)) {
+        return "id:" + uniqueId;
+      }
+      Rect bounds = new Rect();
+      dialogNode.getBoundsInScreen(bounds);
+      CharSequence title = firstNonEmpty(dialogNode.getPaneTitle(), dialogNode.getContentDescription());
+      return "hash:" + dialogNode.hashCode() + "|" + title + "|" + bounds.flattenToString();
+    }
+
+    private static CharSequence firstNonEmpty(@Nullable CharSequence a, @Nullable CharSequence b) {
+      if (!TextUtils.isEmpty(a)) {
+        return a;
+      }
+      return TextUtils.isEmpty(b) ? "" : b;
     }
   }
 
@@ -834,6 +965,12 @@ public class ScreenFeedbackManager
      *     does not have any nodes with text, or if the dialog is not an alert dialog and there is
      *     no focused node.
      */
+    private static final int MAX_DIALOG_SUMMARY_NODES = 6;
+    private static final int MAX_DIALOG_SUMMARY_CHARS = 320;
+    private static final int MAX_ALERT_DIALOG_NODES = 12;
+    private static final int MAX_ALERT_DIALOG_CHARS = 600;
+    private static final int MAX_DIALOG_DESCENDANTS_VISITED = 64;
+
     private String getPaneDialogUtterance(
         WindowEventInterpreter.EventInterpretation interpretation) {
       if (!FeatureFlagReader.enableSpeakDialogContent(service)
@@ -846,13 +983,18 @@ public class ScreenFeedbackManager
         return "";
       }
 
+      AccessibilityNodeInfoCompat dialogNode = AccessibilityNodeInfoUtils.toCompat(eventSourceNode);
+      boolean isAlertDialog = WebInterfaceUtils.isWebAlertDialog(dialogNode);
+      if (WebInterfaceUtils.isFastWebFocusEnabled()) {
+        return buildConciseWebDialogUtterance(dialogNode, isAlertDialog);
+      }
+
       Filter<AccessibilityNodeInfoCompat> hasTextFilter =
           new Filter<AccessibilityNodeInfoCompat>() {
             @Override
             public boolean accept(AccessibilityNodeInfoCompat info) {
               // Skip the dialog node itself to avoid duplicate announcements.
-              @RoleName int role = Role.getRole(info);
-              if (role == Role.ROLE_DIALOG || role == Role.ROLE_ALERT_DIALOG) {
+              if (WebInterfaceUtils.isWebDialog(info)) {
                 return false;
               }
               // Return only nodes with text.
@@ -860,28 +1002,19 @@ public class ScreenFeedbackManager
             }
           };
 
-      AccessibilityNodeInfoCompat dialogNode = AccessibilityNodeInfoUtils.toCompat(eventSourceNode);
-      @RoleName int dialogRole = Role.getRole(dialogNode);
-      List<AccessibilityNodeInfoCompat> childrenWithText = new ArrayList<>();
-      switch (dialogRole) {
-        case Role.ROLE_DIALOG -> {
-          // For non-alert dialogs, announce content up until the focused node.
-          if (focusFinder == null) {
-            return "";
-          }
-          @Nullable AccessibilityNodeInfoCompat focusedNode =
-              focusFinder.findFocusCompat(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY);
-          childrenWithText =
-              AccessibilityNodeInfoUtils.getMatchingDescendantsOrRootUntilNode(
-                  dialogNode, hasTextFilter, /* stopNode= */ focusedNode);
+      List<AccessibilityNodeInfoCompat> childrenWithText;
+      if (isAlertDialog) {
+        childrenWithText =
+            AccessibilityNodeInfoUtils.getMatchingDescendantsOrRoot(dialogNode, hasTextFilter);
+      } else {
+        if (focusFinder == null) {
+          return "";
         }
-        case Role.ROLE_ALERT_DIALOG ->
-            // For alert dialogs, announce all content in the dialog.
-            childrenWithText =
-                AccessibilityNodeInfoUtils.getMatchingDescendantsOrRoot(dialogNode, hasTextFilter);
-        default ->
-            // Checking for isDialogOpenedEvent() should prevent this from happening.
-            throw new IllegalStateException("Unexpected dialog role: " + dialogRole);
+        @Nullable AccessibilityNodeInfoCompat focusedNode =
+            focusFinder.findFocusCompat(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY);
+        childrenWithText =
+            AccessibilityNodeInfoUtils.getMatchingDescendantsOrRootUntilNode(
+                dialogNode, hasTextFilter, /* stopNode= */ focusedNode);
       }
 
       if (childrenWithText == null) {
@@ -898,6 +1031,96 @@ public class ScreenFeedbackManager
       }
 
       return "";
+    }
+
+    @VisibleForTesting
+    static String buildConciseWebDialogUtterance(
+        AccessibilityNodeInfoCompat dialogNode, boolean isAlertDialog) {
+      int maxNodes = isAlertDialog ? MAX_ALERT_DIALOG_NODES : MAX_DIALOG_SUMMARY_NODES;
+      int maxChars = isAlertDialog ? MAX_ALERT_DIALOG_CHARS : MAX_DIALOG_SUMMARY_CHARS;
+
+      SpannableStringBuilder dialogContent = new SpannableStringBuilder();
+      Set<String> seen = new HashSet<>();
+
+      CharSequence dialogTitle = dialogNode.getPaneTitle();
+      if (TextUtils.isEmpty(dialogTitle)) {
+        dialogTitle = dialogNode.getContentDescription();
+      }
+      if (TextUtils.isEmpty(dialogTitle)) {
+        dialogTitle = dialogNode.getText();
+      }
+      appendUniqueDialogText(dialogContent, dialogTitle, seen, maxChars);
+
+      // Bounded DFS avoids walking huge modals (such as cookie banners) while collecting summary text.
+      Deque<AccessibilityNodeInfoCompat> stack = new ArrayDeque<>();
+      Set<AccessibilityNodeInfoCompat> visited = new HashSet<>();
+      visited.add(dialogNode);
+      pushChildrenReverse(dialogNode, stack);
+      int added = 0;
+      int reads = 0;
+      while (!stack.isEmpty()
+          && added < maxNodes
+          && dialogContent.length() < maxChars
+          && reads < MAX_DIALOG_DESCENDANTS_VISITED) {
+        AccessibilityNodeInfoCompat current = stack.pop();
+        if (!visited.add(current)) {
+          continue;
+        }
+        reads++;
+        if (WebInterfaceUtils.isWebDialog(current)) {
+          continue;
+        }
+        CharSequence label =
+            !TextUtils.isEmpty(current.getText())
+                ? current.getText()
+                : current.getContentDescription();
+        if (appendUniqueDialogText(dialogContent, label, seen, maxChars)) {
+          added++;
+        }
+        if (added < maxNodes
+            && dialogContent.length() < maxChars
+            && reads < MAX_DIALOG_DESCENDANTS_VISITED) {
+          pushChildrenReverse(current, stack);
+        }
+      }
+
+      if (dialogContent.length() == 0) {
+        CharSequence roleDesc = dialogNode.getRoleDescription();
+        if (!TextUtils.isEmpty(roleDesc)) {
+          return roleDesc.toString().trim();
+        }
+      }
+      return dialogContent.toString();
+    }
+
+    private static void pushChildrenReverse(
+        AccessibilityNodeInfoCompat parent, Deque<AccessibilityNodeInfoCompat> stack) {
+      int count = Math.min(parent.getChildCount(), MAX_DIALOG_DESCENDANTS_VISITED);
+      for (int i = count - 1; i >= 0; i--) {
+        AccessibilityNodeInfoCompat child = WebInterfaceUtils.getChildPrefetching(parent, i);
+        if (child != null) {
+          stack.push(child);
+        }
+      }
+    }
+
+    private static boolean appendUniqueDialogText(
+        SpannableStringBuilder builder,
+        @Nullable CharSequence raw,
+        Set<String> seen,
+        int maxChars) {
+      if (TextUtils.isEmpty(raw)) {
+        return false;
+      }
+      String text = raw.toString().trim();
+      if (text.isEmpty() || !seen.add(text.toLowerCase(Locale.ROOT))) {
+        return false;
+      }
+      if (builder.length() > 0 && builder.length() + text.length() + 2 > maxChars) {
+        return false;
+      }
+      StringBuilderUtils.appendWithSeparator(builder, text);
+      return true;
     }
   }
 

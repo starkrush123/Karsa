@@ -19,6 +19,7 @@ package com.google.android.accessibility.utils;
 import android.content.Context;
 import android.graphics.Rect;
 import android.os.Bundle;
+import android.view.accessibility.AccessibilityNodeInfo;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import com.google.android.accessibility.utils.traversal.TraversalStrategy;
 import com.google.android.accessibility.utils.traversal.TraversalStrategy.SearchDirectionOrUnknown;
@@ -27,6 +28,7 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.Map;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -41,6 +43,20 @@ public class WebInterfaceUtils {
 
   private static final String KEY_UNCLIPPED_TOP = "AccessibilityNodeInfo.unclippedTop";
   private static final String KEY_UNCLIPPED_BOTTOM = "AccessibilityNodeInfo.unclippedBottom";
+
+  private static final String CHROME_ROLE_DIALOG = "dialog";
+  private static final String CHROME_ROLE_ALERT_DIALOG = "alertDialog";
+
+  /** Controlled by the "Fast web focus and dialogs" preference in Navigation settings. */
+  private static volatile boolean fastWebFocusEnabled = true;
+
+  public static boolean isFastWebFocusEnabled() {
+    return fastWebFocusEnabled;
+  }
+
+  public static void setFastWebFocusEnabled(boolean enabled) {
+    fastWebFocusEnabled = enabled;
+  }
 
   private static final String ACTION_ARGUMENT_HTML_ELEMENT_STRING_VALUES =
       "ACTION_ARGUMENT_HTML_ELEMENT_STRING_VALUES";
@@ -396,6 +412,114 @@ public class WebInterfaceUtils {
       return false;
     }
     return hasNativeWebContent(node) || isNodeFromFirefox(node);
+  }
+
+  /**
+   * Returns whether {@code node} is a web dialog or alert dialog, checking both Android dialog
+   * roles and Chromium's ARIA role extra.
+   */
+  public static boolean isWebDialog(@Nullable AccessibilityNodeInfoCompat node) {
+    if (node == null || !isWebContainer(node)) {
+      return false;
+    }
+    int role = Role.getRole(node);
+    if (role == Role.ROLE_DIALOG || role == Role.ROLE_ALERT_DIALOG) {
+      return true;
+    }
+    return isWebDialogChromeRole(AccessibilityNodeInfoUtils.getChromeRole(node));
+  }
+
+  /** Returns whether {@code node} is a web alert dialog. */
+  public static boolean isWebAlertDialog(@Nullable AccessibilityNodeInfoCompat node) {
+    if (node == null || !isWebContainer(node)) {
+      return false;
+    }
+    if (Role.getRole(node) == Role.ROLE_ALERT_DIALOG) {
+      return true;
+    }
+    CharSequence chromeRole = AccessibilityNodeInfoUtils.getChromeRole(node);
+    return chromeRole != null && CHROME_ROLE_ALERT_DIALOG.equals(chromeRole.toString());
+  }
+
+  static boolean isWebDialogChromeRole(@Nullable CharSequence chromeRole) {
+    if (chromeRole == null) {
+      return false;
+    }
+    String role = chromeRole.toString();
+    return CHROME_ROLE_DIALOG.equals(role) || CHROME_ROLE_ALERT_DIALOG.equals(role);
+  }
+
+  /**
+   * Reads {@code node}'s parent, batching ancestor prefetch on API 33+ so deep web trees avoid one
+   * Binder round trip per ancestor level.
+   */
+  public static @Nullable AccessibilityNodeInfoCompat getParentPrefetching(
+      @Nullable AccessibilityNodeInfoCompat node) {
+    if (node == null) {
+      return null;
+    }
+    if (BuildVersionUtils.isAtLeastT()) {
+      try {
+        return node.getParent(
+            AccessibilityNodeInfoCompat.FLAG_PREFETCH_ANCESTORS
+                | AccessibilityNodeInfoCompat.FLAG_PREFETCH_UNINTERRUPTIBLE);
+      } catch (IllegalStateException e) {
+        // Unsealed synthetic or test nodes reject prefetching getParent(int).
+      }
+    }
+    return node.getParent();
+  }
+
+  /**
+   * Reads a child of {@code parent}, batching sibling prefetch on API 33+ when the child count fits
+   * within Android's prefetch budget.
+   */
+  public static @Nullable AccessibilityNodeInfoCompat getChildPrefetching(
+      @Nullable AccessibilityNodeInfoCompat parent, int index) {
+    if (parent == null) {
+      return null;
+    }
+    if (BuildVersionUtils.isAtLeastT()) {
+      try {
+        int count = parent.getChildCount();
+        if (count > 1 && count < AccessibilityNodeInfo.MAX_NUMBER_OF_PREFETCHED_NODES) {
+          return parent.getChild(
+              index,
+              AccessibilityNodeInfoCompat.FLAG_PREFETCH_SIBLINGS
+                  | AccessibilityNodeInfoCompat.FLAG_PREFETCH_UNINTERRUPTIBLE);
+        }
+        return parent.getChild(index, 0);
+      } catch (IllegalStateException e) {
+        // Unsealed synthetic or test nodes reject prefetching getChild(int, int).
+      }
+    }
+    return parent.getChild(index);
+  }
+
+  /**
+   * Returns the nearest enclosing web dialog for {@code node} (including {@code node} itself), or
+   * {@code null} if none exists within {@code maxDepth} ancestors inside the web tree.
+   */
+  public static @Nullable AccessibilityNodeInfoCompat findEnclosingWebDialog(
+      @Nullable AccessibilityNodeInfoCompat node, int maxDepth) {
+    if (node == null || !isWebContainer(node) || maxDepth <= 0) {
+      return null;
+    }
+    HashSet<AccessibilityNodeInfoCompat> visited = new HashSet<>();
+    AccessibilityNodeInfoCompat current = node;
+    for (int depth = 0; current != null && depth < maxDepth; depth++) {
+      if (!visited.add(current)) {
+        return null;
+      }
+      if (isWebDialog(current)) {
+        return current;
+      }
+      if (Role.getRole(current) == Role.ROLE_WEB_VIEW || !isWebContainer(current)) {
+        return null;
+      }
+      current = getParentPrefetching(current);
+    }
+    return null;
   }
 
   /**

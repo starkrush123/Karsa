@@ -103,8 +103,14 @@ object WebTreeOrder {
     /** Whether [node] is the page itself or one of its frames. */
     fun isFrame(node: N): Boolean
 
+    /** Whether [node] is a web dialog whose focus traversal stays inside the dialog. */
+    fun isDialog(node: N): Boolean = false
+
     fun kind(node: N, childCount: Int): Kind
   }
+
+  /** Result of a tree search, reporting whether traversal hit the boundary of an enclosing dialog. */
+  class FindResult<N : Any>(val node: N?, val hitDialogEdge: Boolean, val dialog: N?)
 
   /**
    * Where children were found in their parents, so that going on from an item that a search
@@ -118,16 +124,50 @@ object WebTreeOrder {
    * read.
    */
   @JvmStatic
-  fun find(pivot: AccessibilityNodeInfoCompat, forward: Boolean): AccessibilityNodeInfoCompat? {
+  fun find(pivot: AccessibilityNodeInfoCompat, forward: Boolean): AccessibilityNodeInfoCompat? =
+    findWithDialog(pivot, forward).node
+
+  /**
+   * Like [find], and also reports when traversal stopped at the start or end of an enclosing web
+   * dialog so the caller can wrap or stay inside the dialog instead of escaping to the page behind.
+   */
+  @JvmStatic
+  fun findWithDialog(
+    pivot: AccessibilityNodeInfoCompat,
+    forward: Boolean,
+  ): FindResult<AccessibilityNodeInfoCompat> {
     // The caller has just read the pivot from the app.
     CompatTree.startSearch(pivot)
-    return find(CompatTree, pivot, forward)
+    return findWithDialog(CompatTree, pivot, forward)
+  }
+
+  /**
+   * Returns the first (when [first] is true) or last focusable web item inside [dialog], or null if
+   * none is found within the read budget.
+   */
+  @JvmStatic
+  fun findEdgeInDialog(
+    dialog: AccessibilityNodeInfoCompat,
+    first: Boolean,
+  ): AccessibilityNodeInfoCompat? {
+    CompatTree.startSearch(dialog)
+    return findEdgeInDialog(CompatTree, dialog, first)
   }
 
   @VisibleForTesting
   @JvmStatic
   fun <N : Any> find(tree: Tree<N>, pivot: N, forward: Boolean): N? =
-    Search(tree, forward).run(pivot)
+    findWithDialog(tree, pivot, forward).node
+
+  @VisibleForTesting
+  @JvmStatic
+  fun <N : Any> findWithDialog(tree: Tree<N>, pivot: N, forward: Boolean): FindResult<N> =
+    Search(tree, forward).runWithDialog(pivot)
+
+  @VisibleForTesting
+  @JvmStatic
+  fun <N : Any> findEdgeInDialog(tree: Tree<N>, dialog: N, first: Boolean): N? =
+    Search(tree, first).runFromContainer(dialog)
 
   @VisibleForTesting
   @JvmStatic
@@ -144,23 +184,44 @@ object WebTreeOrder {
     private val done: Boolean
       get() = found != null || unsure
 
-    fun run(pivot: N): N? {
-      // The pivot and its ancestors up to the page.
+    fun runFromContainer(container: N): N? {
+      if (!tree.isWeb(container)) {
+        return null
+      }
+      val count = childCount(container)
+      if (count <= 0) {
+        return null
+      }
+      visitChildren(
+        container,
+        from = if (forward) 0 else count - 1,
+        insideControl = false,
+      )
+      return if (unsure) null else found
+    }
+
+    fun runWithDialog(pivot: N): FindResult<N> {
+      // The pivot and its ancestors up to the page or enclosing dialog.
       val chain = ArrayList<N>()
       var node: N = pivot
+      var enclosingDialog: N? = null
       while (true) {
         if (!tree.isWeb(node)) {
-          return null
+          return FindResult(null, hitDialogEdge = false, dialog = null)
         }
         chain.add(node)
+        if (tree.isDialog(node)) {
+          enclosingDialog = node
+          break
+        }
         // An ambiguous item or ancestor already makes the browser the only authority.
         // There is no need to read the remaining ancestors to reach that same result.
         if (kindOf(node) == Kind.UNSURE) {
-          return null
+          return FindResult(null, hitDialogEdge = false, dialog = null)
         }
         val parent = read { tree.parent(node) }
         if (unsure) {
-          return null
+          return FindResult(null, hitDialogEdge = false, dialog = null)
         }
         if (parent == null || (tree.isFrame(node) && !tree.isFrame(parent))) {
           // The page itself.
@@ -174,7 +235,7 @@ object WebTreeOrder {
       var outermostControl = 0
       for (index in 1 until chain.size) {
         when (kindOf(chain[index])) {
-          Kind.UNSURE -> return null
+          Kind.UNSURE -> return FindResult(null, hitDialogEdge = false, dialog = enclosingDialog)
           Kind.CONTROL -> outermostControl = index
           else -> {}
         }
@@ -182,10 +243,10 @@ object WebTreeOrder {
 
       val pivotKind = kindOf(pivot)
       if (pivotKind == Kind.UNSURE) {
-        return null
+        return FindResult(null, hitDialogEdge = false, dialog = enclosingDialog)
       }
-      // Going forward, the pivot's own children come first. The page itself is a pivot only
-      // going forward, from where it is entered.
+      // Going forward, the pivot's own children come first. The page or dialog itself is a pivot
+      // only going forward, from where it is entered.
       if (forward && childCount(pivot) > 0) {
         visitChildren(
           pivot,
@@ -193,10 +254,14 @@ object WebTreeOrder {
           insideControl = pivotKind == Kind.CONTROL || outermostControl > 0,
         )
         if (done) {
-          return found
+          return FindResult(
+            if (unsure) null else found,
+            hitDialogEdge = false,
+            dialog = enclosingDialog,
+          )
         }
       } else if (!forward && chain.size == 1) {
-        return null
+        return FindResult(null, hitDialogEdge = enclosingDialog != null, dialog = enclosingDialog)
       }
 
       for (level in 0 until chain.size - 1) {
@@ -204,19 +269,27 @@ object WebTreeOrder {
         val parent = chain[level + 1]
         val index = indexOf(parent, child)
         if (unsure || index < 0) {
-          return null
+          return FindResult(null, hitDialogEdge = false, dialog = enclosingDialog)
         }
         val insideControl = level + 1 <= outermostControl
         visitChildren(parent, from = if (forward) index + 1 else index - 1, insideControl)
         if (done) {
-          return found
+          return FindResult(
+            if (unsure) null else found,
+            hitDialogEdge = false,
+            dialog = enclosingDialog,
+          )
         }
         // Going back, the parent comes after its earlier children.
         if (!forward && kindOf(parent) == Kind.CONTROL) {
-          return parent
+          return FindResult(parent, hitDialogEdge = false, dialog = enclosingDialog)
         }
       }
-      return null
+      return FindResult(
+        null,
+        hitDialogEdge = enclosingDialog != null && !unsure,
+        dialog = enclosingDialog,
+      )
     }
 
     /** Visits the children of [parent] from [from] on, in the direction of the search. */
@@ -260,11 +333,11 @@ object WebTreeOrder {
       }
     }
 
-    /** What [node] is. Frames are containers, and a frame without content is passed over. */
+    /** What [node] is. Frames and dialogs are containers, and empty ones are passed over. */
     private fun kindOf(node: N): Kind {
       val count = childCount(node)
       return when {
-        !tree.isFrame(node) -> tree.kind(node, count)
+        !tree.isFrame(node) && !tree.isDialog(node) -> tree.kind(node, count)
         count > 0 -> Kind.CONTAINER
         else -> Kind.SKIP
       }
@@ -319,7 +392,7 @@ object WebTreeOrder {
   /** The nodes that the app gives. */
   private object CompatTree : Tree<AccessibilityNodeInfoCompat> {
     override fun parent(node: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat? =
-      node.parent
+      WebInterfaceUtils.getParentPrefetching(node)
 
     // Chromium gives a text node with focus a child for each line of its text, its inline text
     // boxes. They repeat the text, so the text node counts as having no children.
@@ -357,13 +430,16 @@ object WebTreeOrder {
     }
 
     override fun child(node: AccessibilityNodeInfoCompat, index: Int): AccessibilityNodeInfoCompat? =
-      node.getChild(index)
+      WebInterfaceUtils.getChildPrefetching(node, index)
 
     override fun isWeb(node: AccessibilityNodeInfoCompat): Boolean =
       WebInterfaceUtils.supportsWebActions(node) || isFrame(node)
 
     override fun isFrame(node: AccessibilityNodeInfoCompat): Boolean =
       Role.getRole(node) == Role.ROLE_WEB_VIEW
+
+    override fun isDialog(node: AccessibilityNodeInfoCompat): Boolean =
+      WebInterfaceUtils.isFastWebFocusEnabled() && WebInterfaceUtils.isWebDialog(node)
 
     override fun kind(node: AccessibilityNodeInfoCompat, childCount: Int): Kind =
       kindOf(

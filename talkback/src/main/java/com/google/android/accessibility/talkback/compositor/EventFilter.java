@@ -486,6 +486,10 @@ public class EventFilter {
     if (continuousReading || !shouldSpeakFocusEarly(info)) {
       return false;
     }
+    if (info.sourceAction == FocusActionInfo.TOUCH_EXPLORATION
+        && !WebInterfaceUtils.supportsWebActions(focusedNode)) {
+      return false;
+    }
     if (focusedNode.equals(failedFocusNode)
         && SystemClock.uptimeMillis() - failedFocusTime < FAILED_FOCUS_MS) {
       return false;
@@ -499,7 +503,9 @@ public class EventFilter {
       if (node.getWindowId() != globalVariables.getCurrentWindowId()) {
         return false;
       }
-    } else if (TraversalTreeCache.holdsCurrent(focusedNode)) {
+    } else if (TraversalTreeCache.holdsCurrent(focusedNode)
+        || (WebInterfaceUtils.isFastWebFocusEnabled()
+            && WebInterfaceUtils.supportsWebActions(focusedNode))) {
       node = focusedNode;
       if (!shouldSpeakFocusBeforeAction(node)) {
         return false;
@@ -546,6 +552,11 @@ public class EventFilter {
     // The speech history must know whether the node is a password before the speech starts; the
     // action, and the app's focus event, come after.
     SpeechHistory.onAccessibilityFocusSet(node.isPassword(), SystemClock.uptimeMillis());
+    if (accessibilityFocusEventInterpreter != null
+        && eventInterpreted.getAccessibilityFocusInterpretation() != null) {
+      accessibilityFocusEventInterpreter.beforeFocusSpoken(
+          eventInterpreted.getAccessibilityFocusInterpretation());
+    }
     notifyEarlyFocusSpoken(node, info, eventId);
     boolean spoken = true;
     try {
@@ -601,6 +612,10 @@ public class EventFilter {
     if (!shouldSpeakFocusEarly(info)) {
       return false;
     }
+    if (info.sourceAction == FocusActionInfo.TOUCH_EXPLORATION
+        && !WebInterfaceUtils.supportsWebActions(focusedNode)) {
+      return false;
+    }
     AccessibilityNodeInfoCompat node;
     @Nullable EventFeedback preparedFeedback;
     @Nullable CharSequence preparedContainerTitle = null;
@@ -611,7 +626,9 @@ public class EventFilter {
       node = prepared.getNode();
       preparedFeedback = prepared.getFeedback();
       preparedContainerTitle = prepared.getContainerTitle();
-    } else if (TraversalTreeCache.holdsCurrent(focusedNode)) {
+    } else if (TraversalTreeCache.holdsCurrent(focusedNode)
+        || (WebInterfaceUtils.isFastWebFocusEnabled()
+            && WebInterfaceUtils.supportsWebActions(focusedNode))) {
       // Read from the app with the saved order, and nothing in its window has changed since, so a
       // second read would only wait for the app, which on a watch is often busy scrolling.
       node = focusedNode;
@@ -659,6 +676,11 @@ public class EventFilter {
         onFocusMoved(node);
         return true;
       }
+      if (accessibilityFocusEventInterpreter != null
+          && eventInterpreted.getAccessibilityFocusInterpretation() != null) {
+        accessibilityFocusEventInterpreter.beforeFocusSpoken(
+            eventInterpreted.getAccessibilityFocusInterpretation());
+      }
       notifyEarlyFocusSpoken(node, info, eventId);
       compositor.handleEvent(event, node, eventId, eventInterpreted, feedback);
     } catch (RuntimeException e) {
@@ -705,6 +727,7 @@ public class EventFilter {
         info.forceFeedbackEvenIfMicrophoneActive());
     focusInterpretation.setForceFeedbackEvenIfSsbActive(info.forceFeedbackEvenIfSsbActive());
     focusInterpretation.setIsNavigateByUser(true);
+    focusInterpretation.setIsTouchExploration(info.sourceAction == FocusActionInfo.TOUCH_EXPLORATION);
     focusInterpretation.setIsMovedByUser(AppSpeechFilter.isMovedByUser(info.sourceAction));
     focusInterpretation.setColumnWrap(info.columnWrap);
     EventInterpretation eventInterpreted =
@@ -736,6 +759,8 @@ public class EventFilter {
   private boolean shouldSpeakFocusEarly(FocusActionInfo info) {
     boolean allowedAction =
         (info.sourceAction == FocusActionInfo.LOGICAL_NAVIGATION && info.navigationAction != null)
+            || (info.sourceAction == FocusActionInfo.TOUCH_EXPLORATION
+                && WebInterfaceUtils.isFastWebFocusEnabled())
             || (info.sourceAction == FocusActionInfo.MANUAL_SCROLL
                 && PerformanceProfile.isConstrained());
     return allowedAction
@@ -745,8 +770,10 @@ public class EventFilter {
 
   /** Whether focus on {@code node} may be spoken early. */
   private boolean shouldSpeakFocusEarly(AccessibilityNodeInfoCompat node) {
-    return !WebInterfaceUtils.supportsWebActions(node)
-        && shouldSpeakFocusEarly(node, Role.getRole(node));
+    if (WebInterfaceUtils.supportsWebActions(node)) {
+      return WebInterfaceUtils.isFastWebFocusEnabled() && shouldSpeakFocusBeforeAction(node);
+    }
+    return shouldSpeakFocusEarly(node, Role.getRole(node));
   }
 
   /**
@@ -948,7 +975,11 @@ public class EventFilter {
       AccessibilityEvent event1 = focusEventFor(node1);
       globalVariables.updateStateFromFocusedNode(node1);
       globalVariables.updateCollectionStateFromFocusedNode(node1, event1);
-      computeAndStorePrepared(node2, next1, TraversalTreeCache.holdsCurrent(next2));
+      boolean fromCache2 =
+          TraversalTreeCache.holdsCurrent(next2)
+              || (WebInterfaceUtils.isFastWebFocusEnabled()
+                  && WebInterfaceUtils.supportsWebActions(next2));
+      computeAndStorePrepared(node2, next1, fromCache2);
     } catch (RuntimeException e) {
       LogUtils.e(TAG, "Cannot prepare focus speech: %s", e);
     } finally {
@@ -966,7 +997,10 @@ public class EventFilter {
     if (node == null || !shouldSpeakFocusEarly(node)) {
       return;
     }
-    boolean fromCache = TraversalTreeCache.holdsCurrent(focusedNode);
+    boolean fromCache =
+        TraversalTreeCache.holdsCurrent(focusedNode)
+            || (WebInterfaceUtils.isFastWebFocusEnabled()
+                && WebInterfaceUtils.supportsWebActions(focusedNode));
     GlobalVariables.SavedFocusState saved = globalVariables.saveFocusState();
     try {
       computeAndStorePrepared(node, pivot, fromCache);
@@ -979,7 +1013,9 @@ public class EventFilter {
 
   private @Nullable AccessibilityNodeInfoCompat resolveNodeForPrepare(
       AccessibilityNodeInfoCompat focusedNode) {
-    if (TraversalTreeCache.holdsCurrent(focusedNode)) {
+    if (TraversalTreeCache.holdsCurrent(focusedNode)
+        || (WebInterfaceUtils.isFastWebFocusEnabled()
+            && WebInterfaceUtils.supportsWebActions(focusedNode))) {
       return focusedNode;
     }
     @SuppressWarnings("deprecation") // obtain(): copy so the cached node stays unchanged.

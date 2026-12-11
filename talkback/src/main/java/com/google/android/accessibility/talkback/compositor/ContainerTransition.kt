@@ -23,6 +23,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
 import com.google.android.accessibility.utils.Role
+import com.google.android.accessibility.utils.WebInterfaceUtils
 
 /**
  * Resolves the enclosing in-app container name for a focused node so Karsa can play the transition
@@ -58,6 +59,7 @@ object ContainerTransition {
     windowTitle: CharSequence?,
   ): CharSequence {
     if (node == null) return ""
+    val isWeb = WebInterfaceUtils.supportsWebActions(node)
     var current: AccessibilityNodeInfoCompat? = node
     var depth = 0
     while (current != null && depth < MAX_ANCESTOR_DEPTH) {
@@ -71,7 +73,10 @@ object ContainerTransition {
           return barOrDrawer
         }
       }
-      current = current.parent
+      if (isWeb && Role.getRole(current) == Role.ROLE_WEB_VIEW) {
+        return ""
+      }
+      current = if (isWeb) WebInterfaceUtils.getParentPrefetching(current) else current.parent
       depth++
     }
     return ""

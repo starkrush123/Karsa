@@ -35,6 +35,7 @@ import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
 import com.google.android.accessibility.utils.FeatureSupport;
 import com.google.android.accessibility.utils.Performance.EventId;
 import com.google.android.accessibility.utils.WeakReferenceHandler;
+import com.google.android.accessibility.utils.WebInterfaceUtils;
 import com.google.android.accessibility.utils.monitor.InputModeTracker;
 import com.google.android.libraries.accessibility.utils.log.LogUtils;
 import java.util.ArrayList;
@@ -306,8 +307,18 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
     setLastTouchedNode(touchedNode);
     stopEmptyAreaRepeat();
 
-    final AccessibilityNodeInfoCompat touchedFocusableNode =
+    AccessibilityNodeInfoCompat touchedFocusableNode =
         AccessibilityNodeInfoUtils.findFocusFromHover(touchedNode);
+    if (WebInterfaceUtils.isFastWebFocusEnabled()
+        && touchedFocusableNode != null
+        && WebInterfaceUtils.isWebDialog(touchedFocusableNode)
+        && touchedFocusableNode.getChildCount() > 0) {
+      @Nullable AccessibilityNodeInfoCompat childUnderFinger =
+          HoverlessWindows.itemUnderFingerInSubtree(touchedFocusableNode);
+      if (childUnderFinger != null) {
+        touchedFocusableNode = childUnderFinger;
+      }
+    }
     LogUtils.v(
         TAG,
         "handleHoverEnterEvent: touchedNode=%s, touchedFocusableNode=%s",

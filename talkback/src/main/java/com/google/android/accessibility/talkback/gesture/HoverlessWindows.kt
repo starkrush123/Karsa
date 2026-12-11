@@ -108,6 +108,26 @@ object HoverlessWindows {
     return item
   }
 
+  /**
+   * Returns a focusable descendant inside [container] at the last touch-exploration point, or null.
+   * Used when a web dialog container itself intercepts hover while a child control sits under the
+   * finger.
+   */
+  @JvmStatic
+  fun itemUnderFingerInSubtree(
+    container: AccessibilityNodeInfoCompat,
+  ): AccessibilityNodeInfoCompat? {
+    if (!hasStart || SystemClock.uptimeMillis() - startTimeMs > START_POINT_MS) {
+      return null
+    }
+    val bounds = Rect().also(container::getBoundsInScreen)
+    if (!bounds.contains(startX.toInt(), startY.toInt())) {
+      return null
+    }
+    val item = KeyboardExploration.nodeUnder(container, startX, startY)
+    return if (item == null || item == container) null else item
+  }
+
   @VisibleForTesting
   fun coversMostOf(node: Rect, window: Rect): Boolean {
     val overlap = Rect()

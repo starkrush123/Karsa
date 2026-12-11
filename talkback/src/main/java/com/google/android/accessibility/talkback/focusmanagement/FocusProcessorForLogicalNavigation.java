@@ -2228,9 +2228,21 @@ public class FocusProcessorForLogicalNavigation {
 
   public @Nullable AccessibilityNodeInfoCompat predictTarget(
       @NonNull AccessibilityNodeInfoCompat pivot, @SearchDirection int searchDirection) {
-    if (!TraversalStrategyUtils.isLogicalDirection(searchDirection)
-        || WebInterfaceUtils.supportsWebActions(pivot)) {
+    if (!TraversalStrategyUtils.isLogicalDirection(searchDirection)) {
       return null;
+    }
+    if (WebInterfaceUtils.supportsWebActions(pivot)) {
+      if (!WebInterfaceUtils.isFastWebFocusEnabled()) {
+        return null;
+      }
+      @Nullable AccessibilityNodeInfoCompat webTarget =
+          WebTreeOrder.find(pivot, searchDirection == TraversalStrategy.SEARCH_FOCUS_FORWARD);
+      if (webTarget == null
+          || webTarget.getWindowId() != pivot.getWindowId()
+          || !webTarget.isVisibleToUser()) {
+        return null;
+      }
+      return webTarget;
     }
     // Only with the saved reading order or an order worked out around the pivot, never a new
     // whole order: building one takes from about 10 ms to, in a big app, a few hundred, on the
@@ -3465,10 +3477,11 @@ public class FocusProcessorForLogicalNavigation {
       int logicalDirection =
           TraversalStrategyUtils.getLogicalDirection(
               navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service));
+      boolean forward = logicalDirection == TraversalStrategy.SEARCH_FOCUS_FORWARD;
       long searchStart = SystemClock.uptimeMillis();
-      @Nullable AccessibilityNodeInfoCompat target =
-          WebTreeOrder.find(
-              webPivot, logicalDirection == TraversalStrategy.SEARCH_FOCUS_FORWARD);
+      WebTreeOrder.FindResult<AccessibilityNodeInfoCompat> treeResult =
+          WebTreeOrder.findWithDialog(webPivot, forward);
+      @Nullable AccessibilityNodeInfoCompat target = treeResult.getNode();
       LogUtils.d(
           TAG,
           "Web node tree searched in %d ms, %s",
@@ -3481,9 +3494,14 @@ public class FocusProcessorForLogicalNavigation {
               /* linkIndex= */ -1,
               columnWrap(webPivot, target, navigationAction, logicalDirection),
               eventId)) {
+        reachEdge = false;
         LogUtils.d(TAG, "Web item from the node tree: %s", target);
         showWebItemOnScreen(target, eventId);
         return true;
+      }
+      if (treeResult.getHitDialogEdge() && treeResult.getDialog() != null) {
+        return handleWebDialogEdge(
+            webPivot, treeResult.getDialog(), navigationAction, forward, eventId);
       }
     }
     if (!navigateToHtmlTarget(webPivot, navigationAction, eventId)) {
@@ -3498,6 +3516,39 @@ public class FocusProcessorForLogicalNavigation {
               == TraversalStrategy.SEARCH_FOCUS_FORWARD,
           rtl);
     }
+    return true;
+  }
+
+  /**
+   * Keeps swipe navigation contained inside an open web dialog when focus reaches its first or last
+   * item, wrapping inside the dialog if wrap-around is enabled.
+   */
+  private boolean handleWebDialogEdge(
+      AccessibilityNodeInfoCompat webPivot,
+      AccessibilityNodeInfoCompat dialog,
+      NavigationAction navigationAction,
+      boolean forward,
+      EventId eventId) {
+    if (!navigationAction.shouldWrap || !wrapAround) {
+      stoppedAtEdge = !wrapAround;
+      pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete));
+      return true;
+    }
+    if (!reachEdge && stopBeforeWrap) {
+      reachEdge = true;
+      pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete));
+      return true;
+    }
+    reachEdge = false;
+    @Nullable AccessibilityNodeInfoCompat wrapped =
+        WebTreeOrder.findEdgeInDialog(dialog, /* first= */ forward);
+    if (wrapped != null
+        && !wrapped.equals(webPivot)
+        && setAccessibilityFocusInternal(wrapped, navigationAction, eventId)) {
+      showWebItemOnScreen(wrapped, eventId);
+      return true;
+    }
+    pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete));
     return true;
   }
 

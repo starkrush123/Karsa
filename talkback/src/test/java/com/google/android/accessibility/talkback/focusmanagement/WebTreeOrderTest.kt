@@ -37,6 +37,7 @@ class WebTreeOrderTest {
     val frame: Boolean = false,
     val web: Boolean = true,
     val control: Boolean = false,
+    val dialog: Boolean = false,
     vararg kids: Node,
   ) {
     var parent: Node? = null
@@ -69,6 +70,8 @@ class WebTreeOrderTest {
 
       override fun isFrame(node: Node) = node.frame
 
+      override fun isDialog(node: Node) = node.dialog
+
       override fun kind(node: Node, childCount: Int) =
         WebTreeOrder.kindOf(
           node.actionable,
@@ -80,16 +83,19 @@ class WebTreeOrderTest {
 
   private fun text(text: String) = Node(text)
 
-  private fun container(vararg kids: Node) = Node(null, false, false, true, false, *kids)
+  private fun container(vararg kids: Node) = Node(null, false, false, true, false, false, *kids)
 
-  private fun page(vararg kids: Node) = Node("Claude", true, true, true, false, *kids)
+  private fun page(vararg kids: Node) = Node("Claude", true, true, true, false, false, *kids)
+
+  private fun dialog(vararg kids: Node) =
+    Node("Confirm", actionable = true, frame = false, web = true, control = false, dialog = true, *kids)
 
   /** A link, which has its text again in its children. */
   private fun link(vararg kids: Node) =
-    Node(kids.joinToString(" ") { it.text ?: "" }, true, false, true, true, *kids)
+    Node(kids.joinToString(" ") { it.text ?: "" }, true, false, true, true, false, *kids)
 
   /** A section that can be clicked, which is not a control. */
-  private fun clickable(vararg kids: Node) = Node(null, true, false, true, false, *kids)
+  private fun clickable(vararg kids: Node) = Node(null, true, false, true, false, false, *kids)
 
   private fun next(pivot: Node) = WebTreeOrder.find(tree, pivot, /* forward= */ true)
 
@@ -285,7 +291,7 @@ class WebTreeOrderTest {
   fun framesAreEnteredAndEmptyFramesPassedOver() {
     val start = text("start")
     val inFrame = text("in frame")
-    page(start, Node("empty frame", true, true), Node("frame", true, true, true, false, inFrame))
+    page(start, Node("empty frame", true, true), Node("frame", true, true, true, false, false, inFrame))
     assertSame(inFrame, next(start))
     assertSame(start, previous(inFrame))
   }
@@ -332,5 +338,32 @@ class WebTreeOrderTest {
     assertFalse(WebTreeOrder.hasText(" \n\t"))
     assertFalse(WebTreeOrder.hasText(null))
     assertTrue(WebTreeOrder.hasText(" a "))
+  }
+
+  @Test
+  fun webDialogKeepsTraversalInsideAndFindsEdges() {
+    val behindBefore = text("Background before")
+    val title = text("Delete item?")
+    val cancel = Node("Cancel", actionable = true)
+    val confirm = Node("Confirm", actionable = true)
+    val behindAfter = text("Background after")
+    val modal = dialog(title, container(cancel, confirm))
+    page(behindBefore, modal, behindAfter)
+
+    assertSame(title, WebTreeOrder.findEdgeInDialog(tree, modal, first = true))
+    assertSame(confirm, WebTreeOrder.findEdgeInDialog(tree, modal, first = false))
+    assertSame(cancel, next(title))
+    assertSame(confirm, next(cancel))
+    assertSame(cancel, previous(confirm))
+
+    val afterEnd = WebTreeOrder.findWithDialog(tree, confirm, forward = true)
+    assertNull(afterEnd.node)
+    assertTrue(afterEnd.hitDialogEdge)
+    assertSame(modal, afterEnd.dialog)
+
+    val beforeStart = WebTreeOrder.findWithDialog(tree, title, forward = false)
+    assertNull(beforeStart.node)
+    assertTrue(beforeStart.hitDialogEdge)
+    assertSame(modal, beforeStart.dialog)
   }
 }

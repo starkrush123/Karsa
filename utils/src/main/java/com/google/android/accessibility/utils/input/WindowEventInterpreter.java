@@ -550,24 +550,18 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
     // TODO: Exclude more cases that doesn't need to be interpreted because some events should just
     // update windowIdToData rather provide any window announcement.
     if (FeatureSupport.windowStateChangeRequiresPane()) {
-      switch (event.getContentChangeTypes()) {
-        case AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_APPEARED,
-            AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_DISAPPEARED,
-            AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_TITLE -> {
-          return true;
-        }
-        default -> {
-          int windowId = AccessibilityEventUtils.getWindowId(event);
-          if (windowIdToData.get(windowId) != null) {
-            LogUtils.d(
-                TAG,
-                "Dropping window state changed event %s if the windowIdToData was handled before.",
-                event.toString());
-            return false;
-          }
-          return true;
-        }
+      if ((event.getContentChangeTypes() & PANE_CONTENT_CHANGE_TYPES) != 0) {
+        return true;
       }
+      int windowId = AccessibilityEventUtils.getWindowId(event);
+      if (windowIdToData.get(windowId) != null) {
+        LogUtils.d(
+            TAG,
+            "Dropping window state changed event %s if the windowIdToData was handled before.",
+            event.toString());
+        return false;
+      }
+      return true;
     }
 
     if (recentKeyboardWindowChange && AccessibilityEventUtils.isFromOnScreenKeyboard(event)) {
@@ -1912,21 +1906,18 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
     /**
      * Returns true if the event is a dialog opened event from a web source node. Specifically, an
      * event is considered a web dialog opened event if CONTENT_CHANGE_TYPE_PANE_APPEARED is present
-     * in the event's change types; the source node contains web content; and the source node has a
-     * dialog role.
+     * in the event's change types and the source node is a web dialog.
      */
     public boolean isWebDialogOpenedEvent() {
       @Nullable AccessibilityNodeInfoCompat eventSourceNodeCompat =
           AccessibilityNodeInfoUtils.toCompat(sourceNode);
-      boolean sourceNodeContainsWebContent =
-          (sourceNode != null) && WebInterfaceUtils.hasNativeWebContent(eventSourceNodeCompat);
-
-      @RoleName int role = Role.getRole(sourceNode);
-      boolean hasDialogRole = role == Role.ROLE_DIALOG || role == Role.ROLE_ALERT_DIALOG;
-
       return (contentChangeTypes & CONTENT_CHANGE_TYPE_PANE_APPEARED) != 0
-          && sourceNodeContainsWebContent
-          && hasDialogRole;
+          && WebInterfaceUtils.isWebDialog(eventSourceNodeCompat);
+    }
+
+    /** Returns true if the event signals a pane disappearing from a window. */
+    public boolean isPaneDisappearedEvent() {
+      return (contentChangeTypes & CONTENT_CHANGE_TYPE_PANE_DISAPPEARED) != 0;
     }
 
     public void setSourceNode(@Nullable AccessibilityNodeInfo sourceNode) {

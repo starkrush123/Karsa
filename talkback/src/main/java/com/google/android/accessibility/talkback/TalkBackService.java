@@ -5492,6 +5492,8 @@ public class TalkBackService extends AccessibilityServiceCompat
             R.bool.pref_speak_items_before_scroll_default));
     PerformanceProfile.setUserLightweightMode(
         getBooleanPref(R.string.pref_lightweight_mode_key, R.bool.pref_lightweight_mode_default));
+    WebInterfaceUtils.setFastWebFocusEnabled(
+        getBooleanPref(R.string.pref_fast_web_focus_key, R.bool.pref_fast_web_focus_default));
     if (feedbackController != null) {
       feedbackController.setMaxClipSamples(PerformanceProfile.maxAudioClipSamples());
     }
