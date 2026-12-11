@@ -148,6 +148,7 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils;
 import com.google.common.base.Ascii;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
+import com.google.common.collect.ImmutableSet;
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -868,6 +869,9 @@ public class SelectorController implements UserInputEventListener {
           Setting.EQUALIZER_8K,
           Setting.EQUALIZER_16K,
           Setting.GESTURE_PROFILE);
+
+  private static final ImmutableSet<Setting> SELECTOR_SETTINGS_SET =
+      ImmutableSet.copyOf(SELECTOR_SETTINGS);
 
   // Whether a command, not a gesture on the selected reading control, is changing a value.
   private boolean adjustingByCommand;
@@ -2180,7 +2184,8 @@ public class SelectorController implements UserInputEventListener {
 
   /** The index in {@code entries} of the selected reading control, or -1. */
   private int currentRotorIndex(List<Object> entries) {
-    @Nullable ScriptReadingControl current = currentScriptControl(dynamicControls());
+    @Nullable ScriptReadingControl current =
+        scriptControlKey == null ? null : currentScriptControl(dynamicControls());
     Setting setting = getCurrentSetting(context, prefs);
     for (int i = 0; i < entries.size(); i++) {
       Object entry = entries.get(i);
@@ -2347,7 +2352,32 @@ public class SelectorController implements UserInputEventListener {
 
   /** Returns whether the setting is in selector preferences. */
   public boolean validSetting(Setting setting) {
-    return SELECTOR_SETTINGS.contains(setting);
+    return SELECTOR_SETTINGS_SET.contains(setting);
+  }
+
+  private boolean isSettingPrefEnabled(Setting setting) {
+    String preferenceKey = context.getString(setting.prefKeyResId);
+    return prefs.getBoolean(
+        preferenceKey, context.getResources().getBoolean(setting.defaultValueResId));
+  }
+
+  private boolean requiresFocusNode(Setting setting) {
+    return switch (setting) {
+      case CLIPBOARD_HISTORY,
+          ACTIONS,
+          GRANULARITY_ROW_COLUMN,
+          GRANULARITY_ROW,
+          GRANULARITY_COLUMN,
+          ADJUSTABLE_WIDGET,
+          GRANULARITY_TYPO -> true;
+      case GRANULARITY_LINKS, GRANULARITY_CONTROLS ->
+          prefs.getBoolean(
+              context.getString(R.string.pref_selector_links_controls_web_only_key),
+              context
+                  .getResources()
+                  .getBoolean(R.bool.pref_selector_links_controls_web_only_default));
+      default -> false;
+    };
   }
 
   /** Returns whether the {@link Setting} is available or not. */
@@ -2364,11 +2394,7 @@ public class SelectorController implements UserInputEventListener {
       Setting setting,
       @Nullable AccessibilityNodeInfoCompat node,
       @Nullable NodeAvailability availability) {
-    String preferenceKey = context.getString(setting.prefKeyResId);
-
-    // Check if the SwitchPreference is on for this setting.
-    if (!prefs.getBoolean(
-        preferenceKey, context.getResources().getBoolean(setting.defaultValueResId))) {
+    if (!isSettingPrefEnabled(setting)) {
       return false;
     }
     return availableHere(setting, node, availability);
@@ -2664,7 +2690,18 @@ public class SelectorController implements UserInputEventListener {
 
   /** Returns {@code true} if the reading control contains the {@code setting}. */
   public boolean isSettingAvailable(Setting setting) {
-    return getFilteredSettings().contains(setting);
+    if (setting == null
+        || !SELECTOR_SETTINGS_SET.contains(setting)
+        || hiddenSettings.contains(setting)
+        || !isSettingPrefEnabled(setting)) {
+      return false;
+    }
+    if (!requiresFocusNode(setting)) {
+      return availableHere(setting, /* node= */ null, /* availability= */ null);
+    }
+    @Nullable AccessibilityNodeInfoCompat node =
+        accessibilityFocusMonitor.getAccessibilityFocus(false);
+    return availableHere(setting, node, new NodeAvailability(node));
   }
 
   /**

@@ -561,23 +561,43 @@ public class TalkBackForBrailleImeImpl implements TalkBackForBrailleIme {
   }
 
   private boolean isSwitchGranularityValid() {
+    return isSwitchGranularityValid(selectorController);
+  }
+
+  /**
+   * Returns whether at least two braille-supported reading controls are available, including at
+   * least one cursor granularity so typing cannot get stuck in modes such as typo correction.
+   */
+  @VisibleForTesting
+  public static boolean isSwitchGranularityValid(SelectorController selectorController) {
     int validCursorGranularity = 0;
-    int validNonCursorGranularity = 0;
     for (Setting setting : VALID_CURSOR_GRANULARITIES) {
       if (selectorController.isSettingAvailable(setting)) {
         validCursorGranularity++;
+        if (validCursorGranularity >= 2) {
+          return true;
+        }
       }
     }
-    for (Setting setting :
-        ArrayUtils.concat(
-            ArrayUtils.concat(VALID_NON_CURSOR_GRANULARITIES, VALID_KEYBOARD_SETTINGS),
-            VALID_ROTOR_SETTINGS)) {
+    if (validCursorGranularity == 0) {
+      return false;
+    }
+    // Check non-node settings before typo correction so normal states need no focus IPC.
+    for (Setting setting : VALID_KEYBOARD_SETTINGS) {
       if (selectorController.isSettingAvailable(setting)) {
-        validNonCursorGranularity++;
+        return true;
       }
     }
-    // At least 2 available granularities and at least one cursor granularity to prevent stuck in
-    // some mode such as typo correction.
-    return validCursorGranularity >= 1 && (validNonCursorGranularity + validCursorGranularity) >= 2;
+    for (Setting setting : VALID_ROTOR_SETTINGS) {
+      if (selectorController.isSettingAvailable(setting)) {
+        return true;
+      }
+    }
+    for (Setting setting : VALID_NON_CURSOR_GRANULARITIES) {
+      if (selectorController.isSettingAvailable(setting)) {
+        return true;
+      }
+    }
+    return false;
   }
 }

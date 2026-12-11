@@ -477,7 +477,11 @@ public class BrailleImeActor {
     performTextAction(
         imeConnection,
         () -> {
-          talkBackForBrailleIme.focusInputField();
+          BufferedBrailleSession buffered = callback.getBufferedSession();
+          if (buffered != null && buffered.isActive()) {
+            // Focus sync was skipped at the start of performAction while using the local buffer.
+            talkBackForBrailleIme.focusInputField();
+          }
           talkBackForBrailleIme.performAction(screenReaderAction);
         });
   }
