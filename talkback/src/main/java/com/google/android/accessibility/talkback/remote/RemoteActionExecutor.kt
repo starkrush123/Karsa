@@ -20,6 +20,7 @@ import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
 import android.graphics.Path
 import android.graphics.Rect
+import android.os.Build
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityNodeInfo
@@ -33,13 +34,16 @@ import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
 
 /**
  * Executes incoming remote commands on the controlled device (Follower): raw gestures, normalized
- * explore-by-touch focus lookup, synthetic drags/taps, text input, and hardware key actions.
+ * explore-by-touch focus lookup, synthetic drags/taps, text input, and hardware keyboard events.
  */
 class RemoteActionExecutor(
   private val service: AccessibilityService,
   private val gestureController: GestureController,
+  private val dispatchKeyEvent: (KeyEvent) -> Boolean,
 ) {
 
+  private val keyTranslator = RemoteKeyTranslator()
+  private val sentToInputConnection = mutableSetOf<Int>()
   private var lastExploredBounds = Rect()
   private var lastExploredText: String? = null
 
@@ -99,10 +103,7 @@ class RemoteActionExecutor(
         field.text?.toString().orEmpty()
       }
     val updated = existing + text
-    val args = Bundle().apply {
-      putCharSequence(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, updated)
-    }
-    field.performAction(AccessibilityNodeInfoCompat.ACTION_SET_TEXT, args)
+    setEditableFieldText(field, updated, updated.length)
     if (submit) {
       SubmitText.submit(service)
     }
@@ -110,69 +111,210 @@ class RemoteActionExecutor(
 
   @MainThread
   fun executeKey(message: RemoteProtocol.Message.Key) {
-    if (!message.pressed) return
-    val keyCode = message.androidKeyCode ?: vkToAndroidKeyCode(message.vkCode)
+    val translated = keyTranslator.translate(message) ?: return
+    val event = translated.event
+    val consumed = dispatchThroughService(event)
+    if (consumed) {
+      if (event.action == KeyEvent.ACTION_UP && sentToInputConnection.remove(event.keyCode)) {
+        sendUpToInputConnection(event)
+      }
+      return
+    }
+    if (KeyEvent.isModifierKey(event.keyCode)) return
+    deliverUnconsumedKey(event, translated.typedChar)
+  }
+
+  /** Releases any held remote keys through the service key pipeline so modifiers never stick. */
+  @MainThread
+  fun releaseAllKeys() {
+    val releases = keyTranslator.releaseAll()
+    for (event in releases) {
+      dispatchThroughService(event)
+      if (sentToInputConnection.remove(event.keyCode)) {
+        sendUpToInputConnection(event)
+      }
+    }
+    sentToInputConnection.clear()
+  }
+
+  private fun dispatchThroughService(event: KeyEvent): Boolean {
+    RemoteInputInterceptor.setDispatchingRemoteKey(true)
+    return try {
+      dispatchKeyEvent(event)
+    } finally {
+      RemoteInputInterceptor.setDispatchingRemoteKey(false)
+    }
+  }
+
+  private fun sendUpToInputConnection(event: KeyEvent) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+    val ic = service.inputMethod?.currentInputConnection ?: return
+    ic.sendKeyEvent(event)
+  }
+
+  private fun deliverUnconsumedKey(event: KeyEvent, typedChar: Char?) {
+    val keyCode = event.keyCode
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+      val ic = service.inputMethod?.currentInputConnection
+      if (ic != null) {
+        if (event.action == KeyEvent.ACTION_UP) {
+          if (sentToInputConnection.remove(keyCode)) {
+            ic.sendKeyEvent(event)
+          }
+          return
+        }
+        if (event.action == KeyEvent.ACTION_DOWN) {
+          if (event.isCtrlPressed && !event.isAltPressed && !event.isMetaPressed) {
+            val contextAction =
+              when (keyCode) {
+                KeyEvent.KEYCODE_A -> android.R.id.selectAll
+                KeyEvent.KEYCODE_C -> android.R.id.copy
+                KeyEvent.KEYCODE_X -> android.R.id.cut
+                KeyEvent.KEYCODE_V -> android.R.id.paste
+                else -> 0
+              }
+            if (contextAction != 0) {
+              ic.performContextMenuAction(contextAction)
+              return
+            }
+          }
+          if (typedChar != null) {
+            ic.commitText(typedChar.toString(), 1, null)
+            return
+          }
+          if (isEditorKey(keyCode)) {
+            if (sentToInputConnection.size < MAX_TRACKED_IC_KEYS) {
+              sentToInputConnection.add(keyCode)
+            }
+            ic.sendKeyEvent(event)
+            return
+          }
+        }
+      }
+    }
+
+    if (event.action != KeyEvent.ACTION_DOWN) {
+      sentToInputConnection.remove(keyCode)
+      return
+    }
+
+    val field = findEditableField()
+    if (field != null && handleEditableFieldFallback(field, event, typedChar)) {
+      return
+    }
+
     when (keyCode) {
-      KeyEvent.KEYCODE_BACK, KeyEvent.KEYCODE_ESCAPE -> {
+      KeyEvent.KEYCODE_BACK, KeyEvent.KEYCODE_ESCAPE ->
         service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
-        return
-      }
-      KeyEvent.KEYCODE_HOME -> {
+      KeyEvent.KEYCODE_HOME ->
         service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME)
-        return
-      }
-      KeyEvent.KEYCODE_APP_SWITCH -> {
+      KeyEvent.KEYCODE_APP_SWITCH ->
         service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_RECENTS)
-        return
-      }
-      KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_TAB -> {
-        gestureController.onGesture(AccessibilityService.GESTURE_SWIPE_RIGHT, EVENT_ID_UNTRACKED)
-        return
-      }
-      KeyEvent.KEYCODE_DPAD_LEFT -> {
-        gestureController.onGesture(AccessibilityService.GESTURE_SWIPE_LEFT, EVENT_ID_UNTRACKED)
-        return
-      }
-      KeyEvent.KEYCODE_DPAD_DOWN -> {
-        gestureController.onGesture(AccessibilityService.GESTURE_SWIPE_DOWN, EVENT_ID_UNTRACKED)
-        return
-      }
-      KeyEvent.KEYCODE_DPAD_UP -> {
-        gestureController.onGesture(AccessibilityService.GESTURE_SWIPE_UP, EVENT_ID_UNTRACKED)
-        return
-      }
-      KeyEvent.KEYCODE_DPAD_CENTER -> {
+      KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER, KeyEvent.KEYCODE_DPAD_CENTER ->
         gestureController.onGesture(AccessibilityService.GESTURE_DOUBLE_TAP, EVENT_ID_UNTRACKED)
-        return
+    }
+  }
+
+  private fun handleEditableFieldFallback(
+    field: AccessibilityNodeInfoCompat,
+    event: KeyEvent,
+    typedChar: Char?,
+  ): Boolean {
+    val keyCode = event.keyCode
+    if (event.isCtrlPressed && !event.isAltPressed && !event.isMetaPressed) {
+      return when (keyCode) {
+        KeyEvent.KEYCODE_C -> field.performAction(AccessibilityNodeInfoCompat.ACTION_COPY)
+        KeyEvent.KEYCODE_X -> field.performAction(AccessibilityNodeInfoCompat.ACTION_CUT)
+        KeyEvent.KEYCODE_V -> field.performAction(AccessibilityNodeInfoCompat.ACTION_PASTE)
+        KeyEvent.KEYCODE_A -> {
+          val len = if (field.isShowingHintText) 0 else field.text?.length ?: 0
+          setSelection(field, 0, len)
+        }
+        else -> false
+      }
+    }
+
+    if (typedChar != null) {
+      insertAtSelection(field, typedChar.toString())
+      return true
+    }
+
+    return when (keyCode) {
+      KeyEvent.KEYCODE_DEL -> {
+        deleteAtSelection(field, forward = false)
+        true
+      }
+      KeyEvent.KEYCODE_FORWARD_DEL -> {
+        deleteAtSelection(field, forward = true)
+        true
       }
       KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER -> {
         if (!SubmitText.submit(service)) {
           gestureController.onGesture(AccessibilityService.GESTURE_DOUBLE_TAP, EVENT_ID_UNTRACKED)
         }
-        return
+        true
       }
-      KeyEvent.KEYCODE_DEL -> {
-        val field = findEditableField() ?: return
-        if (!field.isShowingHintText) {
-          val cur = field.text?.toString().orEmpty()
-          if (cur.isNotEmpty()) {
-            val args = Bundle().apply {
-              putCharSequence(
-                AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,
-                cur.dropLast(1),
-              )
-            }
-            field.performAction(AccessibilityNodeInfoCompat.ACTION_SET_TEXT, args)
-          }
-        }
-        return
-      }
+      else -> false
     }
+  }
 
-    val unicode = message.unicodeChar ?: 0
-    if (unicode >= 0x20) {
-      executeText(unicode.toChar().toString(), replace = false, submit = false)
+  private fun insertAtSelection(field: AccessibilityNodeInfoCompat, insertion: String) {
+    val current = if (field.isShowingHintText) "" else field.text?.toString().orEmpty()
+    val (start, end) = normalizedSelection(field, current.length)
+    val updated = current.substring(0, start) + insertion + current.substring(end)
+    setEditableFieldText(field, updated, start + insertion.length)
+  }
+
+  private fun deleteAtSelection(field: AccessibilityNodeInfoCompat, forward: Boolean) {
+    if (field.isShowingHintText) return
+    val current = field.text?.toString().orEmpty()
+    if (current.isEmpty()) return
+    val (start, end) = normalizedSelection(field, current.length)
+    val deleteStart: Int
+    val deleteEnd: Int
+    if (start != end) {
+      deleteStart = start
+      deleteEnd = end
+    } else if (!forward && start > 0) {
+      deleteStart = start - 1
+      deleteEnd = start
+    } else if (forward && end < current.length) {
+      deleteStart = end
+      deleteEnd = end + 1
+    } else {
+      return
     }
+    val updated = current.substring(0, deleteStart) + current.substring(deleteEnd)
+    setEditableFieldText(field, updated, deleteStart)
+  }
+
+  private fun normalizedSelection(field: AccessibilityNodeInfoCompat, length: Int): Pair<Int, Int> {
+    val rawStart = field.textSelectionStart
+    val rawEnd = field.textSelectionEnd
+    if (rawStart < 0 || rawEnd < 0) return length to length
+    val a = rawStart.coerceIn(0, length)
+    val b = rawEnd.coerceIn(0, length)
+    return minOf(a, b) to maxOf(a, b)
+  }
+
+  private fun setEditableFieldText(
+    field: AccessibilityNodeInfoCompat,
+    text: String,
+    cursorPos: Int,
+  ) {
+    val args = Bundle().apply {
+      putCharSequence(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, text)
+    }
+    field.performAction(AccessibilityNodeInfoCompat.ACTION_SET_TEXT, args)
+    setSelection(field, cursorPos, cursorPos)
+  }
+
+  private fun setSelection(field: AccessibilityNodeInfoCompat, start: Int, end: Int): Boolean {
+    val args = Bundle().apply {
+      putInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_START_INT, start)
+      putInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_END_INT, end)
+    }
+    return field.performAction(AccessibilityNodeInfoCompat.ACTION_SET_SELECTION, args)
   }
 
   /** Finds the smallest visible speakable node containing (px, py) and moves accessibility focus. */
@@ -239,21 +381,27 @@ class RemoteActionExecutor(
     return null
   }
 
-  private fun vkToAndroidKeyCode(vkCode: Int): Int =
-    when (vkCode) {
-      0x08 -> KeyEvent.KEYCODE_DEL
-      0x09 -> KeyEvent.KEYCODE_TAB
-      0x0D -> KeyEvent.KEYCODE_ENTER
-      0x1B -> KeyEvent.KEYCODE_ESCAPE
-      0x20 -> KeyEvent.KEYCODE_SPACE
-      0x25 -> KeyEvent.KEYCODE_DPAD_LEFT
-      0x26 -> KeyEvent.KEYCODE_DPAD_UP
-      0x27 -> KeyEvent.KEYCODE_DPAD_RIGHT
-      0x28 -> KeyEvent.KEYCODE_DPAD_DOWN
-      else -> KeyEvent.KEYCODE_UNKNOWN
+  private fun isEditorKey(keyCode: Int): Boolean =
+    when (keyCode) {
+      KeyEvent.KEYCODE_DEL,
+      KeyEvent.KEYCODE_FORWARD_DEL,
+      KeyEvent.KEYCODE_ENTER,
+      KeyEvent.KEYCODE_NUMPAD_ENTER,
+      KeyEvent.KEYCODE_TAB,
+      KeyEvent.KEYCODE_DPAD_LEFT,
+      KeyEvent.KEYCODE_DPAD_RIGHT,
+      KeyEvent.KEYCODE_DPAD_UP,
+      KeyEvent.KEYCODE_DPAD_DOWN,
+      KeyEvent.KEYCODE_MOVE_HOME,
+      KeyEvent.KEYCODE_MOVE_END,
+      KeyEvent.KEYCODE_PAGE_UP,
+      KeyEvent.KEYCODE_PAGE_DOWN,
+      KeyEvent.KEYCODE_Z -> true
+      else -> false
     }
 
   companion object {
     private const val MAX_HIT_TEST_NODES = 600
+    private const val MAX_TRACKED_IC_KEYS = 32
   }
 }

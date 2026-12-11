@@ -41,6 +41,7 @@ object RemoteInputInterceptor {
   private var lastExploreSentAt = 0L
   private var dragActive = false
   @Volatile private var executingRemoteGesture = false
+  @Volatile private var dispatchingRemoteKey = false
   private var dragStartX = 0f
   private var dragStartY = 0f
   private var dragLastX = 0f
@@ -63,6 +64,14 @@ object RemoteInputInterceptor {
 
   @JvmStatic
   fun isExecutingRemoteGesture(): Boolean = executingRemoteGesture
+
+  @JvmStatic
+  fun setDispatchingRemoteKey(dispatching: Boolean) {
+    dispatchingRemoteKey = dispatching
+  }
+
+  @JvmStatic
+  fun isDispatchingRemoteKey(): Boolean = dispatchingRemoteKey
 
   /**
    * Returns whether [gestureId] should be matched by TouchInteractionMonitor for Karsa Remote:
@@ -130,6 +139,7 @@ object RemoteInputInterceptor {
    */
   @JvmStatic
   fun onKeyEvent(context: Context, event: KeyEvent): Boolean {
+    if (dispatchingRemoteKey) return false
     if (FormFactorUtils.isAndroidWear()) return false
 
     val keyCode = event.keyCode
@@ -330,9 +340,27 @@ object RemoteInputInterceptor {
       KeyEvent.KEYCODE_DPAD_DOWN -> 0x28
       KeyEvent.KEYCODE_INSERT -> 0x2D
       KeyEvent.KEYCODE_FORWARD_DEL -> 0x2E
-      KeyEvent.KEYCODE_SHIFT_LEFT, KeyEvent.KEYCODE_SHIFT_RIGHT -> 0x10
-      KeyEvent.KEYCODE_CTRL_LEFT, KeyEvent.KEYCODE_CTRL_RIGHT -> 0x11
-      KeyEvent.KEYCODE_ALT_LEFT, KeyEvent.KEYCODE_ALT_RIGHT -> 0x12
+      KeyEvent.KEYCODE_SHIFT_LEFT -> 0xA0
+      KeyEvent.KEYCODE_SHIFT_RIGHT -> 0xA1
+      KeyEvent.KEYCODE_CTRL_LEFT -> 0xA2
+      KeyEvent.KEYCODE_CTRL_RIGHT -> 0xA3
+      KeyEvent.KEYCODE_ALT_LEFT -> 0xA4
+      KeyEvent.KEYCODE_ALT_RIGHT -> 0xA5
+      KeyEvent.KEYCODE_META_LEFT -> 0x5B
+      KeyEvent.KEYCODE_META_RIGHT -> 0x5C
+      KeyEvent.KEYCODE_CAPS_LOCK -> 0x14
+      KeyEvent.KEYCODE_NUM_LOCK -> 0x90
+      KeyEvent.KEYCODE_SEMICOLON -> 0xBA
+      KeyEvent.KEYCODE_EQUALS -> 0xBB
+      KeyEvent.KEYCODE_COMMA -> 0xBC
+      KeyEvent.KEYCODE_MINUS -> 0xBD
+      KeyEvent.KEYCODE_PERIOD -> 0xBE
+      KeyEvent.KEYCODE_SLASH -> 0xBF
+      KeyEvent.KEYCODE_GRAVE -> 0xC0
+      KeyEvent.KEYCODE_LEFT_BRACKET -> 0xDB
+      KeyEvent.KEYCODE_BACKSLASH -> 0xDC
+      KeyEvent.KEYCODE_RIGHT_BRACKET -> 0xDD
+      KeyEvent.KEYCODE_APOSTROPHE -> 0xDE
       in KeyEvent.KEYCODE_0..KeyEvent.KEYCODE_9 -> 0x30 + (keyCode - KeyEvent.KEYCODE_0)
       in KeyEvent.KEYCODE_A..KeyEvent.KEYCODE_Z -> 0x41 + (keyCode - KeyEvent.KEYCODE_A)
       in KeyEvent.KEYCODE_F1..KeyEvent.KEYCODE_F12 -> 0x70 + (keyCode - KeyEvent.KEYCODE_F1)

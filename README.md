@@ -16,7 +16,7 @@ Karsa brings the familiar rhythm, phrasing, sounds, and navigation habits of iOS
 
 ## More highlights
 
-- Karsa Remote connects two devices running Karsa so you can control one from the other and hear its speech in real time.
+- Karsa Remote connects devices running Karsa or NVDA Remote on a computer so you can control a phone remotely with touch or keyboard shortcuts and hear its speech in real time.
 - Describe images, screens, and camera views with your own AI key (Gemini, Claude, OpenAI, Mistral, Groq, OpenRouter, Ollama Cloud, or compatible services) or with offline models downloaded to your device.
 - Clipboard history with continuous copy, custom Lua scripts, settings profiles, local backup files, and optional cloud backup.
 - Built-in updates from GitHub releases, with a download progress dialog and automatic fallback to the system installer on phones that restrict silent updates.

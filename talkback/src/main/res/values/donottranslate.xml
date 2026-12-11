@@ -4429,6 +4429,7 @@
   <string name="pref_remote_autoconnect_port_key" translatable="false">pref_remote_autoconnect_port</string>
   <string name="pref_remote_quick_connect_key" translatable="false">pref_remote_quick_connect</string>
   <string name="pref_remote_forward_explore_key" translatable="false">pref_remote_forward_explore</string>
+  <string name="pref_remote_keyboard_mode_key" translatable="false">pref_remote_keyboard_mode</string>
   <string name="pref_remote_mute_when_local_key" translatable="false">pref_remote_mute_when_local</string>
   <string name="pref_remote_forward_earcons_key" translatable="false">pref_remote_forward_earcons</string>
   <string name="pref_remote_confirm_disconnect_key" translatable="false">pref_remote_confirm_disconnect</string>

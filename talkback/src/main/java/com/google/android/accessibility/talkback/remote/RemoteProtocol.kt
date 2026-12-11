@@ -377,7 +377,7 @@ object RemoteProtocol {
       val count = minOf(clients.length(), MAX_PEERS)
       for (i in 0 until count) {
         val peer = parsePeer(clients.optJSONObject(i), -1)
-        if (peer != null) peers += peer
+        if (peer != null && peer.id != origin) peers += peer
       }
     }
     if (peers.isEmpty()) {

@@ -234,6 +234,7 @@ import com.google.android.accessibility.talkback.gesture.TextTraversalTracker;
 import com.google.android.accessibility.talkback.remote.RemoteActionExecutor;
 import com.google.android.accessibility.talkback.remote.RemoteDialogActivity;
 import com.google.android.accessibility.talkback.remote.RemoteInputInterceptor;
+import com.google.android.accessibility.talkback.remote.RemotePrefs;
 import com.google.android.accessibility.talkback.remote.RemoteOutputBridge;
 import com.google.android.accessibility.talkback.remote.RemoteProtocol;
 import com.google.android.accessibility.talkback.remote.RemoteSessionManager;
@@ -1463,7 +1464,8 @@ public class TalkBackService extends AccessibilityServiceCompat
       remoteOutputBridge.attach();
     }
     if (gestureController != null) {
-      remoteActionExecutor = new RemoteActionExecutor(this, gestureController);
+      remoteActionExecutor =
+          new RemoteActionExecutor(this, gestureController, this::onKeyEventInternal);
     }
     RemoteSessionManager.start(
         new RemoteSessionManager.Host() {
@@ -1547,6 +1549,23 @@ public class TalkBackService extends AccessibilityServiceCompat
           public void onRemoteKey(RemoteProtocol.Message.Key message) {
             if (remoteActionExecutor != null) {
               remoteActionExecutor.executeKey(message);
+            }
+          }
+
+          @Override
+          public void onRemoteKeyboardModeChanged(boolean active) {
+            if (active) {
+              inputModeTracker.setInputMode(InputModeTracker.INPUT_MODE_KEYBOARD);
+            } else if (inputModeTracker.getInputMode() == InputModeTracker.INPUT_MODE_KEYBOARD
+                && (inputDeviceMonitor == null || !inputDeviceMonitor.hasPhysicalKeyboard())) {
+              inputModeTracker.setInputMode(InputModeTracker.INPUT_MODE_TOUCH);
+            }
+          }
+
+          @Override
+          public void onReleaseRemoteKeys() {
+            if (remoteActionExecutor != null) {
+              remoteActionExecutor.releaseAllKeys();
             }
           }
 
@@ -2142,6 +2161,9 @@ public class TalkBackService extends AccessibilityServiceCompat
    * buttons, or a game controller.
    */
   private static boolean isFromPhysicalKeyboard(KeyEvent keyEvent) {
+    if (RemoteInputInterceptor.isDispatchingRemoteKey()) {
+      return true;
+    }
     InputDevice inputDevice = InputDevice.getDevice(keyEvent.getDeviceId());
     return inputDevice != null
         && !inputDevice.isVirtual()
@@ -2376,6 +2398,11 @@ public class TalkBackService extends AccessibilityServiceCompat
 
     for (ServiceKeyEventListener listener : keyEventListeners) {
       if (!isServiceActive() && !listener.processWhenServiceSuspended()) {
+        continue;
+      }
+      if (listener == inputModeTracker
+          && RemoteInputInterceptor.isDispatchingRemoteKey()
+          && !RemotePrefs.isKeyboardModeEnabled(this)) {
         continue;
       }
 

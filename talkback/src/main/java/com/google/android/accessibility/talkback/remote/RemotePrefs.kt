@@ -257,6 +257,18 @@ object RemotePrefs {
       prefs(context).getBoolean(context.getString(R.string.pref_remote_forward_explore_key), true)
 
   @JvmStatic
+  fun isKeyboardModeEnabled(context: Context): Boolean =
+    prefs(context).getBoolean(context.getString(R.string.pref_remote_keyboard_mode_key), true)
+
+  @JvmStatic
+  fun setKeyboardModeEnabled(context: Context, enabled: Boolean) {
+    prefs(context)
+      .edit()
+      .putBoolean(context.getString(R.string.pref_remote_keyboard_mode_key), enabled)
+      .apply()
+  }
+
+  @JvmStatic
   fun getTrustedFingerprints(context: Context): Map<String, String> {
     val raw = secretPrefs(context).getString(KEY_TRUSTED_FINGERPRINTS, null) ?: return emptyMap()
     val obj = runCatching { JSONObject(raw) }.getOrNull() ?: return emptyMap()

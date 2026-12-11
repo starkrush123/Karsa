@@ -145,6 +145,14 @@ class RemoteSettingsFragment :
       true
     }
 
+    findSwitch(R.string.pref_remote_keyboard_mode_key)?.setOnPreferenceChangeListener { _, value ->
+      val ctx = context ?: return@setOnPreferenceChangeListener false
+      val enabled = value as? Boolean ?: return@setOnPreferenceChangeListener false
+      RemotePrefs.setKeyboardModeEnabled(ctx, enabled)
+      RemoteSessionManager.onKeyboardModeSettingChanged(ctx, enabled)
+      true
+    }
+
     findPreference<Preference>("pref_remote_trusted_fingerprints")?.setOnPreferenceClickListener {
       showTrustedFingerprintsDialog()
       true
@@ -279,15 +287,14 @@ class RemoteSettingsFragment :
       RemoteSessionManager.ConnectionState.WAITING_FOR_PEER ->
         ctx.getString(R.string.remote_status_waiting_detail, snap.config?.hostDisplay().orEmpty())
       RemoteSessionManager.ConnectionState.CONNECTED -> {
-        if (snap.isLeader) {
-          ctx.getString(
-            if (snap.controllingRemote) R.string.remote_status_connected_leader_remote
-            else R.string.remote_status_connected_leader_local,
-            snap.peerCount,
-          )
-        } else {
-          ctx.getString(R.string.remote_status_connected_follower, snap.peerCount)
-        }
+        val pluralRes =
+          if (snap.isLeader) {
+            if (snap.controllingRemote) R.plurals.remote_status_connected_leader_remote
+            else R.plurals.remote_status_connected_leader_local
+          } else {
+            R.plurals.remote_status_connected_follower
+          }
+        ctx.resources.getQuantityString(pluralRes, snap.peerCount, snap.peerCount)
       }
       RemoteSessionManager.ConnectionState.ERROR ->
         ctx.getString(

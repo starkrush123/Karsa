@@ -104,6 +104,12 @@
       android:title="@string/title_pref_remote_category_behavior">
 
     <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="true"
+        android:key="@string/pref_remote_keyboard_mode_key"
+        android:summary="@string/summary_pref_remote_keyboard_mode"
+        android:title="@string/title_pref_remote_keyboard_mode" />
+
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="false"
         android:key="@string/pref_remote_mute_when_local_key"
         android:summary="@string/summary_pref_remote_mute_when_local"

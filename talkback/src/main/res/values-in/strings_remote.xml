@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="remote_title">Karsa Remote</string>
-    <string name="summary_pref_remote_screen">Kendalikan perangkat Karsa lain atau izinkan perangkat ini dikendalikan dari jarak jauh</string>
+    <string name="summary_pref_remote_screen">Kendalikan perangkat Karsa lain atau izinkan perangkat lain atau komputer mengendalikan perangkat ini</string>
 
     <string name="title_pref_remote_enabled">Aktifkan Karsa Remote</string>
-    <string name="summary_pref_remote_enabled">Izinkan sesi kendali jarak jauh memakai protokol NVDA Remote</string>
+    <string name="summary_pref_remote_enabled">Hubungkan dengan perangkat Karsa lain atau NVDA Remote di komputer</string>
 
     <string name="title_pref_remote_category_session">Sesi</string>
     <string name="title_pref_remote_status">Status koneksi</string>
@@ -12,45 +12,56 @@
 
     <string name="title_pref_remote_category_autoconnect">Sambung otomatis</string>
     <string name="title_pref_remote_autoconnect">Hubungkan otomatis saat Karsa mulai</string>
-    <string name="summary_pref_remote_autoconnect">Mulai sesi otomatis ketika Karsa aktif. Mengaktifkan opsi ini meningkatkan risiko akses tanpa izin.</string>
+    <string name="summary_pref_remote_autoconnect">Mulai sesi saat Karsa aktif. Mengaktifkan opsi ini meningkatkan risiko akses tanpa izin.</string>
     <string name="title_pref_remote_autoconnect_mode">Mode</string>
     <string name="title_pref_remote_autoconnect_server">Server</string>
     <string name="title_pref_remote_autoconnect_host">Host</string>
     <string name="summary_pref_remote_autoconnect_host">Alamat server, dengan port opsional misalnya example.com:6837</string>
     <string name="title_pref_remote_autoconnect_port">Port</string>
-    <string name="summary_pref_remote_autoconnect_port">Port TCP untuk koneksi server lokal (bawaan 6837)</string>
+    <string name="summary_pref_remote_autoconnect_port">Port untuk koneksi Wi-Fi lokal (bawaan 6837)</string>
     <string name="title_pref_remote_autoconnect_key">Kunci</string>
-    <string name="summary_pref_remote_autoconnect_key">Kunci bersama untuk bergabung ke saluran sesi</string>
+    <string name="summary_pref_remote_autoconnect_key">Kunci bersama untuk bergabung ke sesi</string>
 
-    <string name="title_pref_remote_category_gestures">Gesture global</string>
-    <string name="title_pref_remote_switch_gesture">Beralih kontrol remote dan lokal</string>
-    <string name="summary_pref_remote_switch_gesture">%1$s. Ubah di pengaturan Gesture atau Perintah. Berlaku di semua tata letak dan profil saat terhubung. Menekan kedua tombol volume bersamaan juga mengalihkan kontrol.</string>
-    <string name="title_pref_remote_quick_connect_gesture">Gesture hubungkan atau putuskan</string>
-    <string name="summary_pref_remote_quick_connect_gesture">%1$s. Ubah di pengaturan Gesture atau Perintah. Berlaku di semua tata letak dan profil.</string>
-    <string name="title_pref_remote_quick_connect">Sambung cepat memakai pengaturan tersimpan</string>
-    <string name="summary_pref_remote_quick_connect">Jika aktif, gesture hubungkan atau putuskan langsung menyambung memakai pengaturan tersimpan. Jika nonaktif, gesture membuka dialog koneksi baru.</string>
-    <string name="title_pref_remote_forward_explore">Teruskan jelajah sentuhan dan seret</string>
-    <string name="summary_pref_remote_forward_explore">Kirim jelajah jari dan gulir dua jari ke perangkat remote di Android 13 ke atas</string>
+    <string name="title_pref_remote_category_gestures">Gerakan global</string>
+    <string name="title_pref_remote_switch_gesture">Beralih kontrol jarak jauh dan lokal</string>
+    <string name="summary_pref_remote_switch_gesture">%1$s. Ubah di setelan Gerakan atau Perintah. Berlaku di semua tata letak dan profil saat terhubung. Menekan kedua tombol volume bersamaan juga mengalihkan kontrol.</string>
+    <string name="title_pref_remote_quick_connect_gesture">Gerakan hubungkan atau putuskan</string>
+    <string name="summary_pref_remote_quick_connect_gesture">%1$s. Ubah di setelan Gerakan atau Perintah. Berlaku di semua tata letak dan profil.</string>
+    <string name="title_pref_remote_quick_connect">Sambung cepat memakai setelan tersimpan</string>
+    <string name="summary_pref_remote_quick_connect">Jika aktif, gerakan hubungkan atau putuskan langsung menyambung memakai setelan tersimpan. Jika nonaktif, gerakan ini membuka dialog koneksi.</string>
+    <string name="title_pref_remote_forward_explore">Teruskan sentuh dan jelajahi serta seret</string>
+    <string name="summary_pref_remote_forward_explore">Kirim sentuh dan jelajahi serta gulir dua jari ke perangkat jarak jauh</string>
 
-    <string name="title_pref_remote_category_behavior">Audio, privasi, dan keamanan</string>
+    <string name="title_pref_remote_category_behavior">Perilaku dan keamanan</string>
+    <string name="title_pref_remote_keyboard_mode">Mode keyboard saat dikendalikan jarak jauh</string>
+    <string name="summary_pref_remote_keyboard_mode">Beralih ke petunjuk dan pintasan keyboard saat komputer atau keyboard jarak jauh mengendalikan perangkat ini</string>
     <string name="title_pref_remote_mute_when_local">Bisukan saat mengontrol perangkat lokal</string>
-    <string name="summary_pref_remote_mute_when_local">Bisukan ucapan dan bunyi perangkat remote ketika kontrol berada di perangkat ini</string>
+    <string name="summary_pref_remote_mute_when_local">Bisukan ucapan dan bunyi perangkat jarak jauh ketika kontrol berada di perangkat ini</string>
     <string name="title_pref_remote_forward_earcons">Teruskan bunyi Karsa</string>
     <string name="summary_pref_remote_forward_earcons">Kirim bunyi umpan balik Karsa ke perangkat pengendali</string>
     <string name="title_pref_remote_confirm_disconnect">Konfirmasi sebelum memutus saat dikendalikan</string>
-    <string name="summary_pref_remote_confirm_disconnect">Minta konfirmasi sebelum mengakhiri sesi ketika perangkat ini sedang dikendalikan</string>
-    <string name="title_pref_remote_trusted_fingerprints">Sertifikat server terpercaya</string>
-    <string name="title_pref_remote_delete_all_fingerprints">Hapus semua sidik jari terpercaya</string>
-    <string name="summary_pref_remote_delete_all_fingerprints">Minta persetujuan ulang untuk semua server bertanda tangan sendiri</string>
+    <string name="summary_pref_remote_confirm_disconnect">Minta konfirmasi sebelum mengakhiri sesi ketika perangkat lain mengendalikan perangkat ini</string>
+    <string name="title_pref_remote_trusted_fingerprints">Sertifikat server tepercaya</string>
+    <string name="title_pref_remote_delete_all_fingerprints">Hapus semua sertifikat tepercaya</string>
+    <string name="summary_pref_remote_delete_all_fingerprints">Minta persetujuan ulang untuk server bertanda tangan sendiri</string>
 
     <plurals name="remote_trusted_fingerprints_count">
-        <item quantity="other">%d server terpercaya</item>
+        <item quantity="other">%d server tepercaya</item>
+    </plurals>
+    <plurals name="remote_status_connected_leader_remote">
+        <item quantity="other">Terhubung (%d perangkat). Mengontrol perangkat jarak jauh.</item>
+    </plurals>
+    <plurals name="remote_status_connected_leader_local">
+        <item quantity="other">Terhubung (%d perangkat). Mengontrol perangkat lokal.</item>
+    </plurals>
+    <plurals name="remote_status_connected_follower">
+        <item quantity="other">Terhubung (%d perangkat). Perangkat ini sedang dikendalikan.</item>
     </plurals>
 
     <string name="remote_role_leader">Kendalikan perangkat lain</string>
     <string name="remote_role_follower">Izinkan perangkat ini dikendalikan</string>
-    <string name="remote_server_external">Gunakan server yang ada (relay)</string>
-    <string name="remote_server_local">Host secara lokal (Wi-Fi / LAN)</string>
+    <string name="remote_server_external">Gunakan server yang ada</string>
+    <string name="remote_server_local">Host di Wi-Fi lokal</string>
     <string name="remote_value_not_set">Belum diatur</string>
     <string name="remote_key_saved_summary">Tersimpan (disembunyikan)</string>
     <string name="remote_port_with_ip_summary">Port %1$d (IP lokal: %2$s)</string>
@@ -58,13 +69,13 @@
 
     <string name="remote_action_connect">Hubungkan</string>
     <string name="remote_action_disconnect">Putuskan</string>
-    <string name="remote_action_switch_target">Beralih kontrol remote atau lokal</string>
+    <string name="remote_action_switch_target">Beralih kontrol jarak jauh atau lokal</string>
     <string name="remote_action_switch_local">Beralih ke perangkat lokal</string>
-    <string name="remote_action_switch_remote">Beralih ke perangkat remote</string>
-    <string name="remote_action_mute">Bisukan remote</string>
-    <string name="remote_action_unmute">Bunyikan remote</string>
+    <string name="remote_action_switch_remote">Beralih ke perangkat jarak jauh</string>
+    <string name="remote_action_mute">Bisukan perangkat jarak jauh</string>
+    <string name="remote_action_unmute">Bunyikan perangkat jarak jauh</string>
     <string name="remote_action_push_clipboard">Kirim papan klip</string>
-    <string name="remote_action_send_text">Kirim teks ke remote</string>
+    <string name="remote_action_send_text">Kirim teks ke perangkat jarak jauh</string>
     <string name="remote_action_send">Kirim</string>
     <string name="remote_action_copy_link">Salin tautan koneksi</string>
     <string name="remote_action_generate_key">Buat kunci acak</string>
@@ -81,15 +92,15 @@
     <string name="remote_local_ip_label">Alamat IP lokal: %1$s</string>
     <string name="remote_local_ip_unavailable">Alamat IP lokal tidak tersedia. Hubungkan ke Wi-Fi terlebih dahulu.</string>
     <string name="remote_local_ip_copied">IP lokal disalin</string>
-    <string name="remote_dialog_send_text_label">Teks untuk dimasukkan ke perangkat remote</string>
-    <string name="remote_hint_send_text">Ketik atau diktekan teks</string>
+    <string name="remote_dialog_send_text_label">Teks untuk dimasukkan ke perangkat jarak jauh</string>
+    <string name="remote_hint_send_text">Ketik atau dikte teks</string>
     <string name="remote_dialog_send_text_replace">Ganti teks yang ada</string>
     <string name="remote_dialog_send_text_submit">Kirim setelah memasukkan teks</string>
     <string name="remote_dialog_trust_cert_title">Verifikasi sertifikat server</string>
-    <string name="remote_dialog_trust_cert_message">Server %1$s mengirimkan sertifikat yang tidak dipercaya oleh Android.\n\nSubjek: %2$s\nSidik jari SHA-256:\n%3$s\n\nPercayai sertifikat ini?</string>
+    <string name="remote_dialog_trust_cert_message">Server %1$s mengirimkan sertifikat yang tidak dipercaya Android.\n\nSubjek: %2$s\nSidik jari SHA-256:\n%3$s\n\nPercayai sertifikat ini?</string>
     <string name="remote_dialog_confirm_disconnect_message">Putuskan sesi Karsa Remote yang sedang aktif?</string>
-    <string name="remote_dialog_remove_fingerprint_message">Hapus sertifikat server ini dari daftar sidik jari terpercaya?</string>
-    <string name="remote_dialog_delete_all_fingerprints_message">Hapus semua sidik jari sertifikat server yang tersimpan?</string>
+    <string name="remote_dialog_remove_fingerprint_message">Hapus server ini dari daftar sertifikat tepercaya?</string>
+    <string name="remote_dialog_delete_all_fingerprints_message">Hapus semua sertifikat server yang tersimpan?</string>
 
     <string name="remote_status_disconnected">Terputus dari Karsa Remote</string>
     <string name="remote_status_disconnected_detail">Terputus. Pilih Hubungkan untuk memulai sesi.</string>
@@ -97,27 +108,28 @@
     <string name="remote_status_connecting_detail">Menghubungkan ke %1$s</string>
     <string name="remote_waiting_for_peer">Terhubung. Menunggu perangkat lain.</string>
     <string name="remote_status_waiting_detail">Terhubung ke %1$s. Menunggu perangkat lain.</string>
-    <string name="remote_connected_leader">Terhubung. Mengontrol perangkat remote.</string>
+    <string name="remote_connected_leader">Terhubung. Mengontrol perangkat jarak jauh.</string>
     <string name="remote_connected_follower">Terhubung. Perangkat ini sekarang dapat dikendalikan.</string>
-    <string name="remote_peer_connected_leader">Perangkat remote terhubung. Mengontrol perangkat remote.</string>
+    <string name="remote_peer_connected_leader">Perangkat jarak jauh terhubung. Mengontrol perangkat jarak jauh.</string>
     <string name="remote_peer_connected_follower">Perangkat pengendali terhubung.</string>
-    <string name="remote_peer_disconnected">Perangkat remote terputus. Kembali ke kontrol lokal.</string>
-    <string name="remote_status_connected_leader_remote">Terhubung (%1$d perangkat). Mengontrol perangkat remote.</string>
-    <string name="remote_status_connected_leader_local">Terhubung (%1$d perangkat). Mengontrol perangkat lokal.</string>
-    <string name="remote_status_connected_follower">Terhubung (%1$d perangkat). Perangkat ini sedang dikendalikan.</string>
+    <string name="remote_peer_disconnected">Perangkat jarak jauh terputus.</string>
+    <string name="remote_peer_disconnected_returned_local">Perangkat jarak jauh terputus. Kembali ke kontrol lokal.</string>
+    <string name="remote_peer_disconnected_follower">Perangkat pengendali terputus.</string>
+    <string name="remote_keyboard_mode_enabled">Mode keyboard jarak jauh aktif</string>
+    <string name="remote_keyboard_mode_disabled">Mode keyboard jarak jauh nonaktif</string>
     <string name="remote_status_error_detail">Koneksi gagal: %1$s. Periksa alamat server, jaringan, dan kunci sesi.</string>
 
-    <string name="remote_control_remote_active">Mengontrol perangkat remote</string>
+    <string name="remote_control_remote_active">Mengontrol perangkat jarak jauh</string>
     <string name="remote_control_local_active">Mengontrol perangkat lokal</string>
-    <string name="remote_muted">Remote dibisukan</string>
-    <string name="remote_unmuted">Remote dibunyikan</string>
-    <string name="remote_clipboard_pushed">Papan klip dikirim ke perangkat remote</string>
-    <string name="remote_clipboard_received">Papan klip diperbarui dari perangkat remote</string>
+    <string name="remote_muted">Perangkat jarak jauh dibisukan</string>
+    <string name="remote_unmuted">Perangkat jarak jauh dibunyikan</string>
+    <string name="remote_clipboard_pushed">Papan klip dikirim ke perangkat jarak jauh</string>
+    <string name="remote_clipboard_received">Papan klip diperbarui dari perangkat jarak jauh</string>
     <string name="remote_clipboard_empty">Papan klip kosong</string>
     <string name="remote_link_copied">Tautan koneksi disalin</string>
     <string name="remote_not_connected">Tidak terhubung ke Karsa Remote</string>
     <string name="remote_not_controlling_session">Tidak berada dalam sesi pengendali Karsa Remote</string>
-    <string name="remote_error_disabled">Karsa Remote nonaktif. Aktifkan terlebih dahulu di pengaturan Karsa.</string>
+    <string name="remote_error_disabled">Karsa Remote nonaktif. Aktifkan terlebih dahulu di setelan Karsa.</string>
 
     <string name="remote_error_incomplete_config">Masukkan alamat server dan kunci sesi terlebih dahulu</string>
     <string name="remote_error_key_required">Masukkan kunci sesi</string>
@@ -125,20 +137,20 @@
     <string name="remote_error_invalid_port">Masukkan port yang valid antara 1 dan 65535</string>
     <string name="remote_error_local_server_failed">Tidak dapat memulai server lokal pada port tersebut</string>
     <string name="remote_error_connection_lost">Koneksi Karsa Remote terputus</string>
-    <string name="remote_error_server">Kesalahan server remote: %1$s</string>
-    <string name="remote_error_version_mismatch">Versi protokol server remote tidak cocok</string>
+    <string name="remote_error_server">Kesalahan server jarak jauh: %1$s</string>
+    <string name="remote_error_version_mismatch">Server jarak jauh ini memakai versi yang tidak cocok</string>
     <string name="remote_error_no_local_ip">Alamat IP Wi-Fi lokal tidak tersedia</string>
 
     <string name="remote_notification_channel_name">Sesi Karsa Remote</string>
     <string name="remote_notification_channel_desc">Menampilkan status saat sesi Karsa Remote aktif</string>
-    <string name="remote_notif_controlling_remote">Mengontrol perangkat remote</string>
+    <string name="remote_notif_controlling_remote">Mengontrol perangkat jarak jauh</string>
     <string name="remote_notif_controlling_local">Terhubung (mengontrol perangkat lokal)</string>
     <string name="remote_notif_being_controlled">Perangkat ini sedang dikendalikan dari jarak jauh</string>
 
     <string name="shortcut_remote_toggle_connection">Karsa Remote: hubungkan atau putuskan</string>
-    <string name="shortcut_remote_toggle_control">Karsa Remote: beralih kontrol remote atau lokal</string>
-    <string name="shortcut_remote_toggle_mute">Karsa Remote: bisukan atau bunyikan remote</string>
+    <string name="shortcut_remote_toggle_control">Karsa Remote: beralih kontrol jarak jauh atau lokal</string>
+    <string name="shortcut_remote_toggle_mute">Karsa Remote: bisukan atau bunyikan perangkat jarak jauh</string>
     <string name="shortcut_remote_push_clipboard">Karsa Remote: kirim papan klip</string>
-    <string name="shortcut_remote_send_text">Karsa Remote: kirim teks ke remote</string>
+    <string name="shortcut_remote_send_text">Karsa Remote: kirim teks ke perangkat jarak jauh</string>
     <string name="shortcut_remote_connect_dialog">Karsa Remote: buka dialog koneksi</string>
 </resources>

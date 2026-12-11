@@ -43,6 +43,7 @@ object RemoteSessionManager {
   private const val MAX_RECONNECT_ATTEMPTS = 6
   private const val BASE_RECONNECT_DELAY_MS = 3_000L
   private const val MAX_RECONNECT_DELAY_MS = 60_000L
+  private const val NON_KARSA_PEER_DELAY_MS = 450L
 
   enum class ConnectionState {
     DISCONNECTED,
@@ -102,6 +103,10 @@ object RemoteSessionManager {
 
     fun onRemoteKey(message: RemoteProtocol.Message.Key)
 
+    fun onRemoteKeyboardModeChanged(active: Boolean) {}
+
+    fun onReleaseRemoteKeys() {}
+
     fun openConnectDialog()
 
     fun openSendTextDialog()
@@ -124,10 +129,25 @@ object RemoteSessionManager {
   @Volatile private var localServer: LocalRelayServer? = null
 
   private val peers = LinkedHashMap<Int, RemoteProtocol.PeerInfo>()
+  private val karsaPeers = HashSet<Int>()
+  @Volatile private var remoteKeyboardModeActive = false
   private var reconnectAttempt = 0
   private var manualDisconnect = false
   private var waitingForNetwork = false
   private var networkCallback: ConnectivityManager.NetworkCallback? = null
+
+  private val nonKarsaPeerCheckRunnable = Runnable {
+    val serviceHost = host ?: return@Runnable
+    val ctx = serviceHost.context()
+    if (
+      snapshot.state == ConnectionState.CONNECTED &&
+        snapshot.isFollower &&
+        hasNonKarsaPeer() &&
+        RemotePrefs.isKeyboardModeEnabled(ctx)
+    ) {
+      enterRemoteKeyboardMode(ctx, announce = true)
+    }
+  }
 
   private val reconnectRunnable = Runnable {
     val cfg = snapshot.config ?: return@Runnable
@@ -155,13 +175,17 @@ object RemoteSessionManager {
   fun stop() {
     unregisterNetworkCallback()
     mainHandler.removeCallbacks(reconnectRunnable)
+    mainHandler.removeCallbacks(nonKarsaPeerCheckRunnable)
     manualDisconnect = true
-    closeTransportAndServer()
     val ctx = host?.context()
+    host?.onReleaseRemoteKeys()
+    exitRemoteKeyboardMode(ctx, announce = false)
+    closeTransportAndServer()
     if (ctx != null) {
       RemoteForegroundService.stop(ctx)
     }
     peers.clear()
+    karsaPeers.clear()
     updateSnapshot(Snapshot())
     host = null
   }
@@ -179,6 +203,25 @@ object RemoteSessionManager {
   @JvmStatic
   fun isFollowerConnected(): Boolean =
     snapshot.state == ConnectionState.CONNECTED && snapshot.isFollower && snapshot.peerCount > 0
+
+  @JvmStatic
+  fun isRemoteKeyboardModeActive(): Boolean = remoteKeyboardModeActive
+
+  @JvmStatic
+  fun onKeyboardModeSettingChanged(context: Context, enabled: Boolean) {
+    mainHandler.post {
+      if (!enabled) {
+        mainHandler.removeCallbacks(nonKarsaPeerCheckRunnable)
+        exitRemoteKeyboardMode(context, announce = true)
+      } else if (
+        snapshot.state == ConnectionState.CONNECTED &&
+          snapshot.isFollower &&
+          hasNonKarsaPeer()
+      ) {
+        enterRemoteKeyboardMode(context, announce = true)
+      }
+    }
+  }
 
   @JvmStatic
   fun addListener(listener: StateListener) {
@@ -253,14 +296,18 @@ object RemoteSessionManager {
       reconnectAttempt = 0
       unregisterNetworkCallback()
       mainHandler.removeCallbacks(reconnectRunnable)
+      mainHandler.removeCallbacks(nonKarsaPeerCheckRunnable)
       val wasActive = snapshot.isActive
+      host?.onReleaseRemoteKeys()
       closeTransportAndServer()
       RemoteForegroundService.stop(context)
       peers.clear()
+      karsaPeers.clear()
       updateSnapshot(Snapshot(state = ConnectionState.DISCONNECTED))
       if (announce && wasActive) {
         host?.speakLocal(context.getString(R.string.remote_status_disconnected))
       }
+      exitRemoteKeyboardMode(context, announce = announce)
     }
   }
 
@@ -531,7 +578,11 @@ object RemoteSessionManager {
     val serviceHost = host ?: return
     val context = serviceHost.context()
     closeTransportAndServer()
+    mainHandler.removeCallbacks(nonKarsaPeerCheckRunnable)
+    host?.onReleaseRemoteKeys()
+    exitRemoteKeyboardMode(context, announce = false)
     peers.clear()
+    karsaPeers.clear()
 
     val connectHost: String
     val connectPort: Int
@@ -632,8 +683,12 @@ object RemoteSessionManager {
           if (manualDisconnect || snapshot.pendingCert != null) return@post
           val serviceHost = host ?: return@post
           val ctx = serviceHost.context()
+          mainHandler.removeCallbacks(nonKarsaPeerCheckRunnable)
+          serviceHost.onReleaseRemoteKeys()
           peers.clear()
+          karsaPeers.clear()
           if (unexpected && reconnectAttempt < MAX_RECONNECT_ATTEMPTS) {
+            exitRemoteKeyboardMode(ctx, announce = false)
             reconnectAttempt++
             val delay = (BASE_RECONNECT_DELAY_MS shl (reconnectAttempt - 1)).coerceAtMost(MAX_RECONNECT_DELAY_MS)
             updateSnapshot(
@@ -657,18 +712,20 @@ object RemoteSessionManager {
               )
             )
             serviceHost.speakLocal(ctx.getString(R.string.remote_error_connection_lost))
+            exitRemoteKeyboardMode(ctx, announce = true)
           }
         }
       }
     }
 
-  private fun handleInboundMessage(config: RemotePrefs.ConnectionConfig, message: RemoteProtocol.Message) {
+  internal fun handleInboundMessage(config: RemotePrefs.ConnectionConfig, message: RemoteProtocol.Message) {
     val serviceHost = host ?: return
     val ctx = serviceHost.context()
     when (message) {
       is RemoteProtocol.Message.ChannelJoined -> {
         reconnectAttempt = 0
         peers.clear()
+        karsaPeers.clear()
         for (peer in message.peers) {
           peers[peer.id] = peer
         }
@@ -685,6 +742,7 @@ object RemoteSessionManager {
         updateSnapshot(
           snapshot.copy(
             state = nextState,
+            config = config,
             controllingRemote = initialControl,
             remoteMuted = muted,
             peerCount = peers.size,
@@ -702,6 +760,9 @@ object RemoteSessionManager {
             }
           )
         )
+        if (hasPeers && config.role == RemotePrefs.Role.FOLLOWER) {
+          scheduleNonKarsaKeyboardCheck(ctx)
+        }
       }
       is RemoteProtocol.Message.ClientJoined -> {
         peers[message.peer.id] = message.peer
@@ -711,6 +772,7 @@ object RemoteSessionManager {
         updateSnapshot(
           snapshot.copy(
             state = ConnectionState.CONNECTED,
+            config = config,
             peerCount = peers.size,
             controllingRemote = if (autoControl) true else snapshot.controllingRemote,
             remoteMuted = if (autoControl && RemotePrefs.isMuteWhenLocal(ctx)) false else snapshot.remoteMuted,
@@ -723,9 +785,15 @@ object RemoteSessionManager {
             else R.string.remote_peer_connected_follower
           )
         )
+        if (config.role == RemotePrefs.Role.FOLLOWER) {
+          scheduleNonKarsaKeyboardCheck(ctx)
+        }
       }
       is RemoteProtocol.Message.ClientLeft -> {
-        peers.remove(message.peer.id)
+        val removed = peers.remove(message.peer.id)
+        karsaPeers.remove(message.peer.id)
+        if (removed == null) return
+        val wasControllingRemote = snapshot.controllingRemote
         val hasPeers = peers.isNotEmpty()
         updateSnapshot(
           snapshot.copy(
@@ -735,19 +803,45 @@ object RemoteSessionManager {
           )
         )
         RemoteForegroundService.update(ctx, snapshot)
-        serviceHost.speakLocal(ctx.getString(R.string.remote_peer_disconnected))
+        if (config.role == RemotePrefs.Role.FOLLOWER) {
+          if (!hasPeers) {
+            mainHandler.removeCallbacks(nonKarsaPeerCheckRunnable)
+            serviceHost.onReleaseRemoteKeys()
+          }
+          serviceHost.speakLocal(ctx.getString(R.string.remote_peer_disconnected_follower))
+          if (!hasPeers) {
+            exitRemoteKeyboardMode(ctx, announce = true)
+          }
+        } else {
+          val msgRes =
+            if (wasControllingRemote && !hasPeers) {
+              R.string.remote_peer_disconnected_returned_local
+            } else {
+              R.string.remote_peer_disconnected
+            }
+          serviceHost.speakLocal(ctx.getString(msgRes))
+        }
       }
       is RemoteProtocol.Message.Error -> {
         manualDisconnect = true
+        mainHandler.removeCallbacks(nonKarsaPeerCheckRunnable)
+        serviceHost.onReleaseRemoteKeys()
         closeTransportAndServer()
         RemoteForegroundService.stop(ctx)
+        peers.clear()
+        karsaPeers.clear()
         updateSnapshot(Snapshot(state = ConnectionState.ERROR, config = config, lastError = message.code))
         serviceHost.speakLocal(ctx.getString(R.string.remote_error_server, message.code))
+        exitRemoteKeyboardMode(ctx, announce = true)
       }
       is RemoteProtocol.Message.VersionMismatch -> {
         manualDisconnect = true
+        mainHandler.removeCallbacks(nonKarsaPeerCheckRunnable)
+        serviceHost.onReleaseRemoteKeys()
         closeTransportAndServer()
         RemoteForegroundService.stop(ctx)
+        peers.clear()
+        karsaPeers.clear()
         updateSnapshot(
           Snapshot(
             state = ConnectionState.ERROR,
@@ -756,6 +850,7 @@ object RemoteSessionManager {
           )
         )
         serviceHost.speakLocal(ctx.getString(R.string.remote_error_version_mismatch))
+        exitRemoteKeyboardMode(ctx, announce = true)
       }
       is RemoteProtocol.Message.Speak -> {
         if (config.role == RemotePrefs.Role.LEADER && !snapshot.remoteMuted) {
@@ -784,6 +879,12 @@ object RemoteSessionManager {
       }
       is RemoteProtocol.Message.KarsaHello -> {
         val peerId = message.origin
+        if (peerId != null) {
+          karsaPeers.add(peerId)
+          if (!hasNonKarsaPeer()) {
+            mainHandler.removeCallbacks(nonKarsaPeerCheckRunnable)
+          }
+        }
         if (peerId != null && !peers.containsKey(peerId)) {
           peers[peerId] = RemoteProtocol.PeerInfo(peerId, null)
           val wasWaiting = snapshot.state == ConnectionState.WAITING_FOR_PEER
@@ -791,6 +892,7 @@ object RemoteSessionManager {
           updateSnapshot(
             snapshot.copy(
               state = ConnectionState.CONNECTED,
+              config = config,
               peerCount = peers.size,
               controllingRemote = if (autoControl) true else snapshot.controllingRemote,
               remoteMuted = if (autoControl && RemotePrefs.isMuteWhenLocal(ctx)) false else snapshot.remoteMuted,
@@ -816,6 +918,15 @@ object RemoteSessionManager {
       }
       is RemoteProtocol.Message.Key -> {
         if (config.role == RemotePrefs.Role.FOLLOWER) {
+          mainHandler.removeCallbacks(nonKarsaPeerCheckRunnable)
+          if (RemotePrefs.isKeyboardModeEnabled(ctx)) {
+            if (!remoteKeyboardModeActive) {
+              enterRemoteKeyboardMode(ctx, announce = true)
+            } else {
+              // Restore keyboard hints silently if the local user touched the screen mid-session.
+              serviceHost.onRemoteKeyboardModeChanged(true)
+            }
+          }
           serviceHost.onRemoteKey(message)
         }
       }
@@ -825,6 +936,35 @@ object RemoteSessionManager {
         }
       }
       else -> Unit
+    }
+  }
+
+  private fun hasNonKarsaPeer(): Boolean =
+    peers.keys.any { it !in karsaPeers }
+
+  private fun scheduleNonKarsaKeyboardCheck(context: Context) {
+    if (!RemotePrefs.isKeyboardModeEnabled(context) || remoteKeyboardModeActive) return
+    if (!hasNonKarsaPeer()) return
+    mainHandler.removeCallbacks(nonKarsaPeerCheckRunnable)
+    // Wait briefly so Karsa Android peers can send karsa_hello before switching to keyboard mode.
+    mainHandler.postDelayed(nonKarsaPeerCheckRunnable, NON_KARSA_PEER_DELAY_MS)
+  }
+
+  private fun enterRemoteKeyboardMode(context: Context, announce: Boolean) {
+    val alreadyActive = remoteKeyboardModeActive
+    remoteKeyboardModeActive = true
+    host?.onRemoteKeyboardModeChanged(true)
+    if (announce && !alreadyActive) {
+      host?.speakLocal(context.getString(R.string.remote_keyboard_mode_enabled), interrupt = false)
+    }
+  }
+
+  private fun exitRemoteKeyboardMode(context: Context?, announce: Boolean) {
+    if (!remoteKeyboardModeActive) return
+    remoteKeyboardModeActive = false
+    host?.onRemoteKeyboardModeChanged(false)
+    if (announce && context != null) {
+      host?.speakLocal(context.getString(R.string.remote_keyboard_mode_disabled), interrupt = false)
     }
   }
 

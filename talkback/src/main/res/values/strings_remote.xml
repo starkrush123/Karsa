@@ -2,57 +2,71 @@
 <resources xmlns:tools="http://schemas.android.com/tools"
     tools:ignore="MissingTranslation">
     <string name="remote_title">Karsa Remote</string>
-    <string name="summary_pref_remote_screen">Control another device running Karsa or allow this device to be controlled</string>
+    <string name="summary_pref_remote_screen">Control another Karsa device or let another device or computer control this one</string>
 
     <string name="title_pref_remote_enabled">Enable Karsa Remote</string>
-    <string name="summary_pref_remote_enabled">Allow remote control sessions using the NVDA Remote protocol</string>
+    <string name="summary_pref_remote_enabled">Connect with another Karsa device or NVDA Remote on a computer</string>
 
     <string name="title_pref_remote_category_session">Session</string>
     <string name="title_pref_remote_status">Connection status</string>
     <string name="summary_pref_remote_connect">Open the connection dialog to start a session</string>
 
     <string name="title_pref_remote_category_autoconnect">Auto-connect</string>
-    <string name="title_pref_remote_autoconnect">Automatically connect after Karsa starts</string>
-    <string name="summary_pref_remote_autoconnect">Start a session when Karsa turns on. Enabling this increases the risk of unauthorized access.</string>
+    <string name="title_pref_remote_autoconnect">Connect automatically when Karsa starts</string>
+    <string name="summary_pref_remote_autoconnect">Start a session when Karsa turns on. Turning this on increases the risk of unauthorized access.</string>
     <string name="title_pref_remote_autoconnect_mode">Mode</string>
     <string name="title_pref_remote_autoconnect_server">Server</string>
     <string name="title_pref_remote_autoconnect_host">Host</string>
     <string name="summary_pref_remote_autoconnect_host">Server address, with an optional port such as example.com:6837</string>
     <string name="title_pref_remote_autoconnect_port">Port</string>
-    <string name="summary_pref_remote_autoconnect_port">TCP port for local server connections (default 6837)</string>
+    <string name="summary_pref_remote_autoconnect_port">Port for local Wi-Fi connections (default 6837)</string>
     <string name="title_pref_remote_autoconnect_key">Key</string>
-    <string name="summary_pref_remote_autoconnect_key">Shared key used to join the channel</string>
+    <string name="summary_pref_remote_autoconnect_key">Shared key used to join the session</string>
 
     <string name="title_pref_remote_category_gestures">Global gestures</string>
     <string name="title_pref_remote_switch_gesture">Switch remote and local control</string>
-    <string name="summary_pref_remote_switch_gesture">%1$s. Customize in Gestures or Commands settings. Works across all layouts and profiles while connected. Pressing both volume keys together also switches control.</string>
+    <string name="summary_pref_remote_switch_gesture">%1$s. Change in Gestures or Commands settings. Works across all layouts and profiles while connected. Pressing both volume keys together also switches control.</string>
     <string name="title_pref_remote_quick_connect_gesture">Connect or disconnect gesture</string>
-    <string name="summary_pref_remote_quick_connect_gesture">%1$s. Customize in Gestures or Commands settings. Works across all layouts and profiles.</string>
+    <string name="summary_pref_remote_quick_connect_gesture">%1$s. Change in Gestures or Commands settings. Works across all layouts and profiles.</string>
     <string name="title_pref_remote_quick_connect">Quick connect with saved settings</string>
     <string name="summary_pref_remote_quick_connect">When turned on, the connect or disconnect gesture connects immediately with saved settings. When turned off, it opens the connection dialog.</string>
     <string name="title_pref_remote_forward_explore">Forward touch exploration and dragging</string>
-    <string name="summary_pref_remote_forward_explore">Send finger exploration and two-finger scrolling to the remote device on Android 13 and higher</string>
+    <string name="summary_pref_remote_forward_explore">Send touch exploration and two-finger scrolling to the remote device</string>
 
-    <string name="title_pref_remote_category_behavior">Audio, privacy, and security</string>
+    <string name="title_pref_remote_category_behavior">Behavior and security</string>
+    <string name="title_pref_remote_keyboard_mode">Keyboard mode when controlled remotely</string>
+    <string name="summary_pref_remote_keyboard_mode">Switch to keyboard hints and shortcuts when a computer or remote keyboard controls this device</string>
     <string name="title_pref_remote_mute_when_local">Mute when controlling local device</string>
     <string name="summary_pref_remote_mute_when_local">Mute remote speech and sounds while controlling this device</string>
     <string name="title_pref_remote_forward_earcons">Forward Karsa sounds</string>
     <string name="summary_pref_remote_forward_earcons">Send Karsa sound cues to the controlling device</string>
     <string name="title_pref_remote_confirm_disconnect">Confirm before disconnecting when controlled</string>
-    <string name="summary_pref_remote_confirm_disconnect">Ask for confirmation before ending a session while this device is controlled</string>
+    <string name="summary_pref_remote_confirm_disconnect">Ask before ending a session while another device controls this one</string>
     <string name="title_pref_remote_trusted_fingerprints">Trusted server certificates</string>
-    <string name="title_pref_remote_delete_all_fingerprints">Delete all trusted fingerprints</string>
-    <string name="summary_pref_remote_delete_all_fingerprints">Require approval again for all self-signed servers</string>
+    <string name="title_pref_remote_delete_all_fingerprints">Delete all trusted certificates</string>
+    <string name="summary_pref_remote_delete_all_fingerprints">Ask for approval again for self-signed servers</string>
 
     <plurals name="remote_trusted_fingerprints_count">
         <item quantity="one">%d trusted server</item>
         <item quantity="other">%d trusted servers</item>
     </plurals>
+    <plurals name="remote_status_connected_leader_remote">
+        <item quantity="one">Connected (%d device). Controlling remote device.</item>
+        <item quantity="other">Connected (%d devices). Controlling remote device.</item>
+    </plurals>
+    <plurals name="remote_status_connected_leader_local">
+        <item quantity="one">Connected (%d device). Controlling local device.</item>
+        <item quantity="other">Connected (%d devices). Controlling local device.</item>
+    </plurals>
+    <plurals name="remote_status_connected_follower">
+        <item quantity="one">Connected (%d device). This device is being controlled.</item>
+        <item quantity="other">Connected (%d devices). This device is being controlled.</item>
+    </plurals>
 
     <string name="remote_role_leader">Control another device</string>
     <string name="remote_role_follower">Allow this device to be controlled</string>
-    <string name="remote_server_external">Use existing server (relay)</string>
-    <string name="remote_server_local">Host locally (Wi-Fi / LAN)</string>
+    <string name="remote_server_external">Use existing server</string>
+    <string name="remote_server_local">Host on local Wi-Fi</string>
     <string name="remote_value_not_set">Not set</string>
     <string name="remote_key_saved_summary">Saved (hidden)</string>
     <string name="remote_port_with_ip_summary">Port %1$d (local IP: %2$s)</string>
@@ -90,11 +104,11 @@
     <string name="remote_dialog_trust_cert_title">Verify server certificate</string>
     <string name="remote_dialog_trust_cert_message">Server %1$s presented a certificate not trusted by Android.\n\nSubject: %2$s\nSHA-256 fingerprint:\n%3$s\n\nTrust this certificate?</string>
     <string name="remote_dialog_confirm_disconnect_message">Disconnect from the active Karsa Remote session?</string>
-    <string name="remote_dialog_remove_fingerprint_message">Remove this server certificate from trusted fingerprints?</string>
-    <string name="remote_dialog_delete_all_fingerprints_message">Remove all saved server certificate fingerprints?</string>
+    <string name="remote_dialog_remove_fingerprint_message">Remove this server from trusted certificates?</string>
+    <string name="remote_dialog_delete_all_fingerprints_message">Remove all saved server certificates?</string>
 
     <string name="remote_status_disconnected">Disconnected from Karsa Remote</string>
-    <string name="remote_status_disconnected_detail">Disconnected. Select Connect to start a session.</string>
+    <string name="remote_status_disconnected_detail">Disconnected. Choose Connect to start a session.</string>
     <string name="remote_status_connecting">Connecting to Karsa Remote</string>
     <string name="remote_status_connecting_detail">Connecting to %1$s</string>
     <string name="remote_waiting_for_peer">Connected. Waiting for the other device.</string>
@@ -103,11 +117,12 @@
     <string name="remote_connected_follower">Connected. This device can now be controlled.</string>
     <string name="remote_peer_connected_leader">Remote device connected. Controlling remote device.</string>
     <string name="remote_peer_connected_follower">Controlling device connected.</string>
-    <string name="remote_peer_disconnected">Remote device disconnected. Returned to local control.</string>
-    <string name="remote_status_connected_leader_remote">Connected (%1$d peer). Controlling remote device.</string>
-    <string name="remote_status_connected_leader_local">Connected (%1$d peer). Controlling local device.</string>
-    <string name="remote_status_connected_follower">Connected (%1$d peer). This device is being controlled.</string>
-    <string name="remote_status_error_detail">Connection failed: %1$s. Check server address, network, and key.</string>
+    <string name="remote_peer_disconnected">Remote device disconnected.</string>
+    <string name="remote_peer_disconnected_returned_local">Remote device disconnected. Returned to local control.</string>
+    <string name="remote_peer_disconnected_follower">Controlling device disconnected.</string>
+    <string name="remote_keyboard_mode_enabled">Remote keyboard mode on</string>
+    <string name="remote_keyboard_mode_disabled">Remote keyboard mode off</string>
+    <string name="remote_status_error_detail">Connection failed: %1$s. Check the server address, network, and key.</string>
 
     <string name="remote_control_remote_active">Controlling remote device</string>
     <string name="remote_control_local_active">Controlling local device</string>
@@ -119,7 +134,7 @@
     <string name="remote_link_copied">Connection link copied</string>
     <string name="remote_not_connected">Not connected to Karsa Remote</string>
     <string name="remote_not_controlling_session">Not in a controlling Karsa Remote session</string>
-    <string name="remote_error_disabled">Karsa Remote is disabled. Enable it in Karsa settings first.</string>
+    <string name="remote_error_disabled">Karsa Remote is off. Turn it on in Karsa settings first.</string>
 
     <string name="remote_error_incomplete_config">Enter a server address and key first</string>
     <string name="remote_error_key_required">Enter a session key</string>
@@ -128,7 +143,7 @@
     <string name="remote_error_local_server_failed">Could not start local server on that port</string>
     <string name="remote_error_connection_lost">Karsa Remote connection lost</string>
     <string name="remote_error_server">Remote server error: %1$s</string>
-    <string name="remote_error_version_mismatch">Remote server protocol version mismatch</string>
+    <string name="remote_error_version_mismatch">This remote server uses an incompatible version</string>
     <string name="remote_error_no_local_ip">No local Wi-Fi IP address available</string>
 
     <string name="remote_notification_channel_name">Karsa Remote session</string>
