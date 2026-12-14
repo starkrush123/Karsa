@@ -86,7 +86,11 @@ class RemoteForegroundService : Service() {
     val contentText =
       when (snapshot.state) {
         RemoteSessionManager.ConnectionState.CONNECTING ->
-          getString(R.string.remote_status_connecting)
+          when {
+            snapshot.waitingForNetwork -> getString(R.string.remote_notif_waiting_for_network)
+            snapshot.reconnecting -> getString(R.string.remote_notif_reconnecting)
+            else -> getString(R.string.remote_status_connecting)
+          }
         RemoteSessionManager.ConnectionState.WAITING_FOR_PEER ->
           getString(R.string.remote_waiting_for_peer)
         RemoteSessionManager.ConnectionState.CONNECTED -> {

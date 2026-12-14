@@ -13,7 +13,7 @@
 
     <string name="title_pref_remote_category_autoconnect">Auto-connect</string>
     <string name="title_pref_remote_autoconnect">Connect automatically when Karsa starts</string>
-    <string name="summary_pref_remote_autoconnect">Start a session when Karsa turns on. Turning this on increases the risk of unauthorized access.</string>
+    <string name="summary_pref_remote_autoconnect">Start a session when Karsa turns on and keep reconnecting automatically. Turning this on increases the risk of unauthorized access.</string>
     <string name="title_pref_remote_autoconnect_mode">Mode</string>
     <string name="title_pref_remote_autoconnect_server">Server</string>
     <string name="title_pref_remote_autoconnect_host">Host</string>
@@ -22,6 +22,9 @@
     <string name="summary_pref_remote_autoconnect_port">Port for local Wi-Fi connections (default 6837)</string>
     <string name="title_pref_remote_autoconnect_key">Key</string>
     <string name="summary_pref_remote_autoconnect_key">Shared key used to join the session</string>
+    <string name="title_pref_remote_battery_optimization">Background battery usage</string>
+    <string name="summary_pref_remote_battery_unrestricted">Unrestricted. Karsa Remote can stay connected while the screen is off.</string>
+    <string name="summary_pref_remote_battery_optimized">Optimized. Android may pause Karsa Remote during long sleep. Tap to open battery settings and set Karsa to Unrestricted.</string>
 
     <string name="title_pref_remote_category_gestures">Global gestures</string>
     <string name="title_pref_remote_switch_gesture">Switch remote and local control</string>
@@ -111,6 +114,8 @@
     <string name="remote_status_disconnected_detail">Disconnected. Choose Connect to start a session.</string>
     <string name="remote_status_connecting">Connecting to Karsa Remote</string>
     <string name="remote_status_connecting_detail">Connecting to %1$s</string>
+    <string name="remote_status_reconnecting_detail">Reconnecting to %1$s</string>
+    <string name="remote_status_waiting_network_detail">Waiting for network connection</string>
     <string name="remote_waiting_for_peer">Connected. Waiting for the other device.</string>
     <string name="remote_status_waiting_detail">Connected to %1$s. Waiting for the other device.</string>
     <string name="remote_connected_leader">Connected. Controlling remote device.</string>
@@ -151,6 +156,8 @@
     <string name="remote_notif_controlling_remote">Controlling remote device</string>
     <string name="remote_notif_controlling_local">Connected (controlling local device)</string>
     <string name="remote_notif_being_controlled">This device is being controlled remotely</string>
+    <string name="remote_notif_reconnecting">Reconnecting to Karsa Remote</string>
+    <string name="remote_notif_waiting_for_network">Waiting for network</string>
 
     <string name="shortcut_remote_toggle_connection">Karsa Remote: connect or disconnect</string>
     <string name="shortcut_remote_toggle_control">Karsa Remote: switch remote or local control</string>

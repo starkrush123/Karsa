@@ -17,8 +17,12 @@
 package com.google.android.accessibility.talkback.remote
 
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.PowerManager
+import android.provider.Settings
 import android.text.InputType
 import android.view.View
 import android.widget.Button
@@ -51,6 +55,11 @@ class RemoteSettingsFragment :
   override fun onStart() {
     super.onStart()
     RemoteSessionManager.addListener(this)
+  }
+
+  override fun onResume() {
+    super.onResume()
+    refreshUi(RemoteSessionManager.getSnapshot())
   }
 
   override fun onStop() {
@@ -116,6 +125,7 @@ class RemoteSettingsFragment :
       val ctx = context ?: return@setOnPreferenceChangeListener false
       val enabled = value as? Boolean ?: return@setOnPreferenceChangeListener false
       RemotePrefs.setAutoConnectEnabled(ctx, enabled)
+      RemoteSessionManager.onAutoConnectSettingChanged(ctx, enabled)
       refreshUi(RemoteSessionManager.getSnapshot(), overrideAutoConnect = enabled)
       true
     }
@@ -142,6 +152,11 @@ class RemoteSettingsFragment :
 
     findPreference<Preference>("pref_remote_autoconnect_key_row")?.setOnPreferenceClickListener {
       showAutoConnectKeyDialog()
+      true
+    }
+
+    findPreference<Preference>("pref_remote_battery_optimization")?.setOnPreferenceClickListener {
+      openBatteryOptimizationSettings()
       true
     }
 
@@ -250,6 +265,16 @@ class RemoteSettingsFragment :
         if (key.isNotEmpty()) getString(R.string.remote_key_saved_summary)
         else getString(R.string.remote_value_not_set)
     }
+    findPreference<Preference>("pref_remote_battery_optimization")?.apply {
+      isVisible = autoConnect
+      val pm = ctx.getSystemService(Context.POWER_SERVICE) as? PowerManager
+      val unrestricted = pm?.isIgnoringBatteryOptimizations(ctx.packageName) == true
+      summary =
+        getString(
+          if (unrestricted) R.string.summary_pref_remote_battery_unrestricted
+          else R.string.summary_pref_remote_battery_optimized
+        )
+    }
 
     // Global gestures section: read-only summary reflecting the live gesture in Gestures/Commands.
     val mapping = GestureShortcutMapping(ctx)
@@ -283,7 +308,13 @@ class RemoteSettingsFragment :
       RemoteSessionManager.ConnectionState.DISCONNECTED ->
         ctx.getString(R.string.remote_status_disconnected_detail)
       RemoteSessionManager.ConnectionState.CONNECTING ->
-        ctx.getString(R.string.remote_status_connecting_detail, snap.config?.hostDisplay().orEmpty())
+        when {
+          snap.waitingForNetwork -> ctx.getString(R.string.remote_status_waiting_network_detail)
+          snap.reconnecting ->
+            ctx.getString(R.string.remote_status_reconnecting_detail, snap.config?.hostDisplay().orEmpty())
+          else ->
+            ctx.getString(R.string.remote_status_connecting_detail, snap.config?.hostDisplay().orEmpty())
+        }
       RemoteSessionManager.ConnectionState.WAITING_FOR_PEER ->
         ctx.getString(R.string.remote_status_waiting_detail, snap.config?.hostDisplay().orEmpty())
       RemoteSessionManager.ConnectionState.CONNECTED -> {
@@ -461,6 +492,20 @@ class RemoteSettingsFragment :
       }
       .setNegativeButton(android.R.string.cancel, null)
       .show()
+  }
+
+  private fun openBatteryOptimizationSettings() {
+    val ctx = context ?: return
+    val batteryIntent = Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+    val launched = runCatching { startActivity(batteryIntent) }.isSuccess
+    if (!launched) {
+      val detailsIntent =
+        Intent(
+          Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+          Uri.fromParts("package", ctx.packageName, null),
+        )
+      runCatching { startActivity(detailsIntent) }
+    }
   }
 
   private fun wrapDialogInput(ctx: Context, labelRes: Int, input: EditText): View {

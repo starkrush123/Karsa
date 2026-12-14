@@ -5,6 +5,7 @@
     <string name="sound_themes_installed_category">Tema terinstal</string>
     <string name="sound_theme_backtalk">Karsa</string>
     <string name="sound_theme_backtalk_description">Suara dan getaran bawaan Karsa, serta suara Anda sendiri.</string>
+    <string name="sound_theme_voiceover_description">Tema suara VoiceOver bawaan.</string>
     <string name="sound_theme_in_use">Digunakan</string>
     <string name="sound_theme_by">Oleh <xliff:g id="author" example="Bryan Smart">%1$s</xliff:g></string>
     <string name="sound_theme_license">Lisensi: <xliff:g id="license" example="GPL-2.0">%1$s</xliff:g></string>

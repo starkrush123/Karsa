@@ -5816,6 +5816,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     Set<String> mutedVibrations =
         IndividualFeedbackSettings.INSTANCE.mutedVibrationResources(prefs);
     feedbackController.setMutedHaptic(mutedVibrations);
+    SoundThemes.migrateLegacyThemes(this, prefs);
     ThemeFeedback soundTheme = SoundThemes.feedback(this, prefs);
     Map<String, String> customSounds = soundTheme.getSoundPaths();
     feedbackController.setCustomSounds(customSounds);

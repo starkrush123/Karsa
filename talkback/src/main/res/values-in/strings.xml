@@ -754,7 +754,7 @@
   <string name="template_dump_event_count">{count,plural, =1{# peristiwa dipilih}other{# peristiwa dipilih}}</string>
   <string name="template_tv_remote_mode_started">%1$s dimulai</string>
   <string name="template_tv_remote_mode_ended">%1$s dihentikan</string>
-  <string name="value_tv_remote_mode_seek_control">Mode penggeser</string>
+  <string name="value_tv_remote_mode_seek_control">Mode dapat disesuaikan</string>
   <string name="value_hint_tv_remote_mode_seek_control">Tekan tombol panah untuk mengubah nilai, atau tekan pilih untuk menyelesaikan.</string>
   <string name="reset_user_language_preference">Default</string>
   <string name="title_pref_selector_speech_rate">Kecepatan bicara</string>
@@ -769,7 +769,7 @@
   <string name="message_pref_typing_method_prefix">Untuk penundaan terendah saat mengetik, pilih \"Tahan jari untuk memilih tombol, lalu angkat\"</string>
   <string name="message_pref_typing_method_postfix">Anda juga dapat menggunakan ketuk terpisah untuk mengetik kapan saja. Untuk melakukannya, tahan satu jari untuk memilih tombol, lalu gunakan jari lainnya untuk mengetuk layar.</string>
   <string name="title_pref_talkback_speech_rate">Kecepatan bicara</string>
-  <string name="title_pref_selector_adjustable_widget_slider">Sesuaikan penggeser</string>
+  <string name="title_pref_selector_adjustable_widget_slider">Sesuaikan nilai</string>
   <string name="title_pref_selector_typo_granularity">Periksa tata bahasa</string>
   <string name="hint_no_typo_found">Tidak ada kesalahan ketik yang ditemukan.</string>
   <string name="hint_no_previous_typo_found">Tidak ada kesalahan ketik sebelumnya yang ditemukan. %1$s</string>
@@ -1705,8 +1705,8 @@
     <string name="title_pref_selector_auto_switch">Ubah kontrol pembacaan secara otomatis</string>
     <string name="title_pref_touch_stops_speech">Hentikan ucapan saat menyentuh layar</string>
     <string name="title_pref_focus_new_windows">Pindahkan fokus ke jendela baru</string>
-    <string name="title_pref_volume_keys_adjust_sliders">Tombol volume menyesuaikan penggeser</string>
-    <string name="summary_pref_volume_keys_adjust_sliders">Saat penggeser memiliki fokus, tombol naikkan dan turunkan volume mengubah nilainya, bukan volume</string>
+    <string name="title_pref_volume_keys_adjust_sliders">Tombol volume menyesuaikan kontrol</string>
+    <string name="summary_pref_volume_keys_adjust_sliders">Saat kontrol yang dapat disesuaikan memiliki fokus, tombol naikkan dan turunkan volume mengubah nilainya, bukan volume</string>
     <string name="title_pref_volume_keys_move_cursor">Tombol volume menggerakkan kursor</string>
     <string name="summary_pref_volume_keys_move_cursor">Saat bidang teks memiliki fokus, tombol naikkan volume memindahkan kursor satu karakter ke belakang dan tombol turunkan volume memindahkannya satu karakter ke depan</string>
     <string name="title_pref_volume_up_double_press">Tekan dua kali tombol naikkan volume</string>

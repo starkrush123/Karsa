@@ -101,7 +101,8 @@ class SoundThemesFragment : TalkbackBaseFragment() {
 
   override fun onResume() {
     super.onResume()
-    // A theme may have been installed from another app meanwhile.
+    // Ensure built-in themes exist and migrate legacy VO before listing themes.
+    SoundThemes.migrateLegacyThemes(requireContext(), prefs)
     rebuild()
     prefs.registerOnSharedPreferenceChangeListener(settingsListener)
   }
@@ -429,20 +430,26 @@ class SoundThemesFragment : TalkbackBaseFragment() {
     @JvmField
     val PACK_TYPES = arrayOf(MIME_ZIP, "application/x-zip-compressed", "application/octet-stream")
 
-    /** The name to show for [theme]: Backtalk's own is translated. */
+    /** The name to show for [theme]: Karsa's own is translated. */
     @JvmStatic
     fun nameOf(context: Context, theme: SoundTheme): String =
-      if (theme.isBuiltIn) context.getString(R.string.sound_theme_backtalk)
+      if (theme.id == SoundThemes.BACKTALK) context.getString(R.string.sound_theme_backtalk)
       else theme.manifest.name
 
     private fun summaryOf(context: Context, theme: SoundTheme, inUse: Boolean): String {
       val parts = ArrayList<String>()
       if (inUse) parts += context.getString(R.string.sound_theme_in_use)
-      if (theme.isBuiltIn) {
-        parts += context.getString(R.string.sound_theme_backtalk_description)
-      } else {
-        theme.manifest.author?.let { parts += context.getString(R.string.sound_theme_by, it) }
-        theme.manifest.description?.let { parts += it }
+      when (theme.id) {
+        SoundThemes.BACKTALK ->
+          parts += context.getString(R.string.sound_theme_backtalk_description)
+        SoundThemes.VOICEOVER -> {
+          theme.manifest.author?.let { parts += context.getString(R.string.sound_theme_by, it) }
+          parts += context.getString(R.string.sound_theme_voiceover_description)
+        }
+        else -> {
+          theme.manifest.author?.let { parts += context.getString(R.string.sound_theme_by, it) }
+          theme.manifest.description?.let { parts += it }
+        }
       }
       return parts.joinToString("\n")
     }

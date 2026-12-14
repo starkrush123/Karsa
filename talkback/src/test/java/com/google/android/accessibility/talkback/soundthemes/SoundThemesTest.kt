@@ -121,8 +121,9 @@ class SoundThemesTest {
     assertEquals("unspoken", SoundThemes.idFor("Unspoken"))
     assertEquals("my-sounds-2", SoundThemes.idFor("  My Sounds #2! "))
     assertEquals("theme", SoundThemes.idFor("!!!"))
-    // Never Backtalk's own.
+    // Never Backtalk's or built-in VoiceOver's own.
     assertEquals("backtalk-theme", SoundThemes.idFor("Backtalk"))
+    assertEquals("voiceover-theme", SoundThemes.idFor("VoiceOver"))
   }
 
   @Test

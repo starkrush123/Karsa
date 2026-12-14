@@ -45,6 +45,9 @@ public interface TalkBackForBrailleCommon {
     return false;
   }
 
+  /** Plays the cursor-moved sound when the insertion point moves in a text field. */
+  default void playInsertionPointMovedSound() {}
+
   /** Gets TalkBack's feedback controller. */
   FeedbackController getFeedBackController();
 }

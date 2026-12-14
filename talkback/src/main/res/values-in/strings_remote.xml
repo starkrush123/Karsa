@@ -12,7 +12,7 @@
 
     <string name="title_pref_remote_category_autoconnect">Sambung otomatis</string>
     <string name="title_pref_remote_autoconnect">Hubungkan otomatis saat Karsa mulai</string>
-    <string name="summary_pref_remote_autoconnect">Mulai sesi saat Karsa aktif. Mengaktifkan opsi ini meningkatkan risiko akses tanpa izin.</string>
+    <string name="summary_pref_remote_autoconnect">Mulai sesi saat Karsa aktif dan tetap menyambung ulang secara otomatis. Mengaktifkan opsi ini meningkatkan risiko akses tanpa izin.</string>
     <string name="title_pref_remote_autoconnect_mode">Mode</string>
     <string name="title_pref_remote_autoconnect_server">Server</string>
     <string name="title_pref_remote_autoconnect_host">Host</string>
@@ -21,6 +21,9 @@
     <string name="summary_pref_remote_autoconnect_port">Port untuk koneksi Wi-Fi lokal (bawaan 6837)</string>
     <string name="title_pref_remote_autoconnect_key">Kunci</string>
     <string name="summary_pref_remote_autoconnect_key">Kunci bersama untuk bergabung ke sesi</string>
+    <string name="title_pref_remote_battery_optimization">Penggunaan baterai di latar belakang</string>
+    <string name="summary_pref_remote_battery_unrestricted">Tidak dibatasi. Karsa Remote dapat tetap terhubung saat layar mati.</string>
+    <string name="summary_pref_remote_battery_optimized">Dioptimalkan. Android dapat menjeda Karsa Remote saat layar mati lama. Ketuk untuk membuka setelan baterai dan pilih Tidak dibatasi untuk Karsa.</string>
 
     <string name="title_pref_remote_category_gestures">Gerakan global</string>
     <string name="title_pref_remote_switch_gesture">Beralih kontrol jarak jauh dan lokal</string>
@@ -106,6 +109,8 @@
     <string name="remote_status_disconnected_detail">Terputus. Pilih Hubungkan untuk memulai sesi.</string>
     <string name="remote_status_connecting">Menghubungkan ke Karsa Remote</string>
     <string name="remote_status_connecting_detail">Menghubungkan ke %1$s</string>
+    <string name="remote_status_reconnecting_detail">Menyambungkan ulang ke %1$s</string>
+    <string name="remote_status_waiting_network_detail">Menunggu koneksi jaringan</string>
     <string name="remote_waiting_for_peer">Terhubung. Menunggu perangkat lain.</string>
     <string name="remote_status_waiting_detail">Terhubung ke %1$s. Menunggu perangkat lain.</string>
     <string name="remote_connected_leader">Terhubung. Mengontrol perangkat jarak jauh.</string>
@@ -146,6 +151,8 @@
     <string name="remote_notif_controlling_remote">Mengontrol perangkat jarak jauh</string>
     <string name="remote_notif_controlling_local">Terhubung (mengontrol perangkat lokal)</string>
     <string name="remote_notif_being_controlled">Perangkat ini sedang dikendalikan dari jarak jauh</string>
+    <string name="remote_notif_reconnecting">Menyambungkan ulang ke Karsa Remote</string>
+    <string name="remote_notif_waiting_for_network">Menunggu jaringan</string>
 
     <string name="shortcut_remote_toggle_connection">Karsa Remote: hubungkan atau putuskan</string>
     <string name="shortcut_remote_toggle_control">Karsa Remote: beralih kontrol jarak jauh atau lokal</string>

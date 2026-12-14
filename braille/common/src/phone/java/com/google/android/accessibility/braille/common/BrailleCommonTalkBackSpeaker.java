@@ -75,4 +75,11 @@ public class BrailleCommonTalkBackSpeaker implements TalkBackSpeaker {
     return talkBackForBrailleCommon != null
         && talkBackForBrailleCommon.playPasswordTypingSound(evenIfSoundsOff, withHaptic);
   }
+
+  @Override
+  public void playInsertionPointMovedSound() {
+    if (talkBackForBrailleCommon != null) {
+      talkBackForBrailleCommon.playInsertionPointMovedSound();
+    }
+  }
 }

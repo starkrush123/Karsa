@@ -149,9 +149,9 @@
     <string name="karsa_tutorial_list_item">Item <xliff:g id="number" example="15">%1$d</xliff:g></string>
 
     <!-- Lesson: Sliders. [CHAR LIMIT=NONE] -->
-    <string name="karsa_tutorial_sliders_title">Sliders</string>
-    <string name="karsa_tutorial_sliders_intro">When a slider has focus, swiping up and down changes its value.</string>
-    <string name="karsa_tutorial_sliders_change">Move to the <xliff:g id="slider" example="Brightness">%3$s</xliff:g> slider. <xliff:g id="gesture" example="Swipe up">%1$s</xliff:g> or <xliff:g id="gesture" example="Swipe down">%2$s</xliff:g> to change its value.</string>
+    <string name="karsa_tutorial_sliders_title">Adjustable controls</string>
+    <string name="karsa_tutorial_sliders_intro">When an adjustable control has focus, swiping up and down changes its value.</string>
+    <string name="karsa_tutorial_sliders_change">Move to <xliff:g id="slider" example="Brightness">%3$s</xliff:g>. <xliff:g id="gesture" example="Swipe up">%1$s</xliff:g> or <xliff:g id="gesture" example="Swipe down">%2$s</xliff:g> to change its value.</string>
     <string name="karsa_tutorial_sliders_highest">Set <xliff:g id="slider" example="Brightness">%1$s</xliff:g> to 100 percent, its highest value.</string>
     <!-- Name of the slider in the Sliders lesson. [CHAR LIMIT=30] -->
     <string name="karsa_tutorial_brightness">Brightness</string>

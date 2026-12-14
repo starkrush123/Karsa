@@ -63,6 +63,9 @@ public interface TalkBackSpeaker {
     return false;
   }
 
+  /** Plays the cursor-moved sound when the insertion point moves in a text field. */
+  default void playInsertionPointMovedSound() {}
+
   default void speak(CharSequence text) {
     speak(text, /* delayMs= */ 0, buildSpeakOptions(AnnounceType.ENQUEUE, null));
   }

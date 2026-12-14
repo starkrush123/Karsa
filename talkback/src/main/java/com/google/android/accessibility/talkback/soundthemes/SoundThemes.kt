@@ -37,13 +37,14 @@ import java.util.Locale
 import java.util.UUID
 import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
+import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
 import org.json.JSONException
 
 /** An installed sound theme. */
 data class SoundTheme(val id: String, val manifest: SoundThemeManifest, val directory: File) {
   val isBuiltIn: Boolean
-    get() = id == SoundThemes.BACKTALK
+    get() = id == SoundThemes.BACKTALK || id == SoundThemes.VOICEOVER
 }
 
 /** A theme unpacked from a theme file, waiting for the person to install it or not. */
@@ -114,6 +115,13 @@ object SoundThemes {
   const val PREF_CHANGED = "pref_sound_theme_changed"
 
   const val BACKTALK = "backtalk"
+  const val VOICEOVER = "voiceover"
+  const val VOICEOVER_ASSET = "voiceover_theme.zip"
+  private const val LEGACY_VO_ID = "vo"
+  private val LEGACY_VO_IDS = Regex("vo[0-9]*")
+  private val LEGACY_VO_AUTHORS = setOf("aa", "mrido1")
+  private const val BUILTIN_VOICEOVER_STAMP = 1L
+  private val builtInLock = Any()
 
   /** Sounds are short, so a larger file is a mistake, and a theme cannot fill the storage. */
   const val MAX_SOUND_BYTES = 5L * 1024 * 1024
@@ -191,15 +199,16 @@ object SoundThemes {
   // ---------------------------------------------------------------------------------------------
   // Installed themes
 
-  /** The installed themes, Backtalk's first and then by name. */
+  /** The installed themes, Karsa's and built-in themes first and then by name. */
   @JvmStatic
   fun installed(context: Context): List<SoundTheme> {
     removeOrphanDraftPreferences(context)
+    val voiceOver = ensureBuiltInVoiceOver(context)
     val themes =
       themesDirectory(context)
         .listFiles()
         .orEmpty()
-        .filter { it.isDirectory && it.name != BACKTALK }
+        .filter { it.isDirectory && it.name != BACKTALK && it.name != VOICEOVER }
         .mapNotNull { directory ->
           if (directory.name.startsWith(STAGING_PREFIX)) {
             // Left over from an install that never finished, or a draft no longer edited, unless one
@@ -215,7 +224,94 @@ object SoundThemes {
           }
         }
         .sortedBy { it.manifest.name.lowercase(Locale.getDefault()) }
-    return listOf(backtalk(context)) + themes
+    return listOfNotNull(backtalk(context), voiceOver) + themes
+  }
+
+  /**
+   * Ensures built-in themes exist and redirects users of the legacy imported VO theme to the
+   * built-in VoiceOver theme.
+   */
+  @JvmStatic
+  fun migrateLegacyThemes(context: Context, prefs: SharedPreferences) {
+    ensureBuiltInVoiceOver(context) ?: return
+    val dir = themesDirectory(context)
+    val legacyDirs =
+      dir
+        .listFiles()
+        .orEmpty()
+        .filter { it.isDirectory && isLegacyVoiceOverDir(it) }
+    val active = activeId(prefs)
+    val activeIsLegacy =
+      active == LEGACY_VO_ID || legacyDirs.any { it.name == active }
+    if (activeIsLegacy) {
+      prefs
+        .edit()
+        .putString(PREF_ACTIVE, VOICEOVER)
+        .putLong(PREF_CHANGED, System.currentTimeMillis())
+        .apply()
+    }
+    for (legacy in legacyDirs) {
+      legacy.deleteRecursively()
+    }
+  }
+
+  private fun isLegacyVoiceOverDir(directory: File): Boolean {
+    if (directory.name == LEGACY_VO_ID) return true
+    if (!LEGACY_VO_IDS.matches(directory.name)) return false
+    val manifest = read(directory)?.manifest ?: return false
+    val author = manifest.author?.trim()?.lowercase(Locale.ROOT)
+    return author == null || author in LEGACY_VO_AUTHORS
+  }
+
+  private fun ensureBuiltInVoiceOver(context: Context): SoundTheme? {
+    val target = File(themesDirectory(context), VOICEOVER)
+    read(target)?.let { return it }
+    synchronized(builtInLock) {
+      read(target)?.let { return it }
+      val staging = File(themesDirectory(context), "${STAGING_PREFIX}voiceover-${UUID.randomUUID()}")
+      if (!staging.mkdirs()) return null
+      try {
+        val validKeys = SOUND_KEYS + PARTS.keys
+        var hasManifest = false
+        context.assets.open(VOICEOVER_ASSET).use { asset ->
+          ZipInputStream(asset).use { zip ->
+            while (true) {
+              val entry = zip.nextEntry ?: break
+              if (entry.isDirectory) continue
+              val name = entry.name.substringAfterLast('/')
+              when {
+                name == SoundThemeManifest.FILE_NAME -> {
+                  val bytes = readLimited(zip, MAX_DOCUMENT_BYTES)
+                  File(staging, SoundThemeManifest.FILE_NAME).writeBytes(bytes)
+                  hasManifest = true
+                }
+                parseSoundName(name) != null -> {
+                  val (key, ext) = parseSoundName(name)!!
+                  if (key in validKeys) {
+                    val outFile = File(staging, fileName(key, ext, BUILTIN_VOICEOVER_STAMP))
+                    outFile.outputStream().use { out -> zip.copyTo(out) }
+                  }
+                }
+              }
+            }
+          }
+        }
+        if (!hasManifest) {
+          staging.deleteRecursively()
+          return null
+        }
+        target.deleteRecursively()
+        if (!staging.renameTo(target)) {
+          staging.deleteRecursively()
+          return null
+        }
+        return read(target)
+      } catch (e: Throwable) {
+        LogUtils.w(TAG, "Cannot unpack built-in VoiceOver theme: %s", e)
+        staging.deleteRecursively()
+        return null
+      }
+    }
   }
 
   @JvmStatic fun activeId(prefs: SharedPreferences): String = prefs.getString(PREF_ACTIVE, BACKTALK)!!
@@ -248,7 +344,11 @@ object SoundThemes {
 
   @JvmStatic
   fun theme(context: Context, id: String): SoundTheme? =
-    if (id == BACKTALK) backtalk(context) else read(File(themesDirectory(context), id))
+    when (id) {
+      BACKTALK -> backtalk(context)
+      VOICEOVER -> ensureBuiltInVoiceOver(context)
+      else -> read(File(themesDirectory(context), id))
+    }
 
   /** The sound files of [theme], by item key. */
   @JvmStatic
@@ -466,7 +566,7 @@ object SoundThemes {
   /** Removes the theme [id], and puts Backtalk's theme in use if it was in use. */
   @JvmStatic
   fun delete(context: Context, prefs: SharedPreferences, id: String) {
-    if (id == BACKTALK) return
+    if (id == BACKTALK || id == VOICEOVER) return
     if (activeId(prefs) == id) activate(context, prefs, BACKTALK, saveCurrent = false)
     File(themesDirectory(context), id).deleteRecursively()
   }
@@ -716,9 +816,26 @@ object SoundThemes {
     }
   }
 
-  /** The themes to save in a settings file: the installed ones, and Backtalk's if it was changed. */
+  /** The themes to save in a settings file: user themes, plus built-in themes if customized. */
   fun backedUp(context: Context): List<SoundTheme> =
-    installed(context).filter { it.id != BACKTALK || it.directory.listFiles().orEmpty().isNotEmpty() }
+    installed(context).filter { theme ->
+      when (theme.id) {
+        BACKTALK -> theme.directory.listFiles().orEmpty().isNotEmpty()
+        VOICEOVER -> isVoiceOverCustomized(theme)
+        else -> true
+      }
+    }
+
+  private fun isVoiceOverCustomized(theme: SoundTheme): Boolean {
+    if (theme.manifest.sounds.isNotEmpty() || theme.manifest.vibrations.isNotEmpty()) return true
+    return theme.directory
+      .listFiles()
+      .orEmpty()
+      .any { file ->
+        val parts = file.name.split('.')
+        parts.size == 3 && parts[2] in EXTENSIONS && parts[1] != BUILTIN_VOICEOVER_STAMP.toString()
+      }
+  }
 
   /** Has the service read the theme in use again, after Import settings replaced themes. */
   fun reload(prefs: SharedPreferences) = changed(prefs)
@@ -764,7 +881,7 @@ object SoundThemes {
       name.lowercase(Locale.ROOT).replace(Regex("[^a-z0-9]+"), "-").trim('-').take(60).ifEmpty {
         "theme"
       }
-    return if (slug == BACKTALK) "$slug-theme" else slug
+    return if (slug == BACKTALK || slug == VOICEOVER) "$slug-theme" else slug
   }
 
   // ---------------------------------------------------------------------------------------------

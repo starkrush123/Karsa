@@ -215,4 +215,32 @@ class ThemeCreationTest {
     assertFalse(SoundThemes.effectiveIsNone(SoundThemes.active(context, prefs), brailleOpened))
     assertEquals(brailleOpenFile, SoundThemes.effectiveSoundFile(SoundThemes.active(context, prefs), brailleOpened))
   }
+
+  @Test fun builtInVoiceOverThemeIsInstalledCannotBeDeletedAndMigratesLegacyVo() {
+    val prefs = context.getSharedPreferences("voiceover-migration", Context.MODE_PRIVATE)
+    val installed = SoundThemes.installed(context)
+    val voiceOver = installed.firstOrNull { it.id == SoundThemes.VOICEOVER }
+    assertNotNull(voiceOver)
+    assertTrue(voiceOver!!.isBuiltIn)
+    assertEquals("VoiceOver", voiceOver.manifest.name)
+    assertEquals("mrido1", voiceOver.manifest.author)
+    assertEquals(44, SoundThemes.soundFiles(voiceOver).size)
+
+    // Built-in VoiceOver cannot be deleted and is omitted from backups while unmodified.
+    SoundThemes.delete(context, prefs, SoundThemes.VOICEOVER)
+    assertNotNull(SoundThemes.theme(context, SoundThemes.VOICEOVER))
+    assertFalse(SoundThemes.backedUp(context).any { it.id == SoundThemes.VOICEOVER })
+
+    // Legacy imported "vo" theme is migrated to built-in "voiceover" and removed.
+    val legacyDir = java.io.File(voiceOver.directory.parentFile, "vo")
+    legacyDir.mkdirs()
+    java.io.File(legacyDir, SoundThemeManifest.FILE_NAME)
+      .writeText("""{"format":1,"name":"VO","author":"Aa","description":"Suara VO"}""")
+    prefs.edit().putString(SoundThemes.PREF_ACTIVE, "vo").commit()
+
+    SoundThemes.migrateLegacyThemes(context, prefs)
+    assertEquals(SoundThemes.VOICEOVER, SoundThemes.activeId(prefs))
+    assertFalse(legacyDir.exists())
+    assertNotNull(SoundThemes.theme(context, SoundThemes.VOICEOVER))
+  }
 }

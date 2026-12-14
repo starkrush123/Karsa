@@ -296,7 +296,9 @@ public class BrailleImeActor {
           CursorGranularity granularity = talkBackForBrailleIme.getCurrentTextGranularity();
           BufferedBrailleSession.MoveUnit unit = toBufferedMoveUnit(granularity);
           if (unit != null) {
-            if (!callback.getEditBuffer().moveCursorForward(imeConnection)) {
+            if (callback.getEditBuffer().moveCursorForward(imeConnection)) {
+              BrailleCommonTalkBackSpeaker.getInstance().playInsertionPointMovedSound();
+            } else {
               moveBufferedCursor(buffered, imeConnection, unit, /* forward= */ true);
             }
             break;
@@ -323,7 +325,9 @@ public class BrailleImeActor {
           CursorGranularity granularity = talkBackForBrailleIme.getCurrentTextGranularity();
           BufferedBrailleSession.MoveUnit unit = toBufferedMoveUnit(granularity);
           if (unit != null) {
-            if (!callback.getEditBuffer().moveCursorBackward(imeConnection)) {
+            if (callback.getEditBuffer().moveCursorBackward(imeConnection)) {
+              BrailleCommonTalkBackSpeaker.getInstance().playInsertionPointMovedSound();
+            } else {
               moveBufferedCursor(buffered, imeConnection, unit, /* forward= */ false);
             }
             break;
@@ -347,23 +351,27 @@ public class BrailleImeActor {
         }
       }
       case NEXT_CHARACTER -> {
-        if (!callback.getEditBuffer().moveCursorForward(imeConnection)) {
+        if (callback.getEditBuffer().moveCursorForward(imeConnection)) {
           if (bufferedActive) {
-            moveBufferedCursor(
-                buffered, imeConnection, BufferedBrailleSession.MoveUnit.CHARACTER, true);
-          } else {
-            performTextAction(imeConnection, ScreenReaderAction.FOCUS_NEXT_CHARACTER);
+            BrailleCommonTalkBackSpeaker.getInstance().playInsertionPointMovedSound();
           }
+        } else if (bufferedActive) {
+          moveBufferedCursor(
+              buffered, imeConnection, BufferedBrailleSession.MoveUnit.CHARACTER, true);
+        } else {
+          performTextAction(imeConnection, ScreenReaderAction.FOCUS_NEXT_CHARACTER);
         }
       }
       case PREVIOUS_CHARACTER -> {
-        if (!callback.getEditBuffer().moveCursorBackward(imeConnection)) {
+        if (callback.getEditBuffer().moveCursorBackward(imeConnection)) {
           if (bufferedActive) {
-            moveBufferedCursor(
-                buffered, imeConnection, BufferedBrailleSession.MoveUnit.CHARACTER, false);
-          } else {
-            performTextAction(imeConnection, ScreenReaderAction.FOCUS_PREVIOUS_CHARACTER);
+            BrailleCommonTalkBackSpeaker.getInstance().playInsertionPointMovedSound();
           }
+        } else if (bufferedActive) {
+          moveBufferedCursor(
+              buffered, imeConnection, BufferedBrailleSession.MoveUnit.CHARACTER, false);
+        } else {
+          performTextAction(imeConnection, ScreenReaderAction.FOCUS_PREVIOUS_CHARACTER);
         }
       }
       case NEXT_WORD -> {
@@ -537,6 +545,7 @@ public class BrailleImeActor {
       feedbackManager.emitFeedback(FeedbackManager.Type.NAVIGATE_OUT_OF_BOUNDS);
       return;
     }
+    BrailleCommonTalkBackSpeaker.getInstance().playInsertionPointMovedSound();
     String spoken = move.getSpokenText();
     if (!TextUtils.isEmpty(spoken)) {
       EditBufferUtils.speak(context, BrailleCommonTalkBackSpeaker.getInstance(), spoken);

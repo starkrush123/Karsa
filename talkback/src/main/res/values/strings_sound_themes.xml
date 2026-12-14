@@ -10,6 +10,8 @@
     <string name="sound_theme_backtalk">Karsa</string>
     <!-- Sound themes: description of the theme of Karsa's own sounds and vibrations. [CHAR LIMIT=NONE] -->
     <string name="sound_theme_backtalk_description">Karsa\'s own sounds and vibrations, and any sounds of your own.</string>
+    <!-- Sound themes: description of the built-in VoiceOver sound theme. [CHAR LIMIT=NONE] -->
+    <string name="sound_theme_voiceover_description" tools:ignore="MissingTranslation">Built-in VoiceOver sound theme.</string>
     <!-- Sound themes: said of the theme that is in use. [CHAR LIMIT=50] -->
     <string name="sound_theme_in_use">In use</string>
     <!-- Sound themes: who made a theme, such as "By Bryan Smart". [CHAR LIMIT=NONE] -->

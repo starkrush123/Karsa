@@ -116,6 +116,12 @@ public class TalkBackForBrailleCommonImpl implements TalkBackForBrailleCommon {
   }
 
   @Override
+  public void playInsertionPointMovedSound() {
+    feedbackReturner.returnFeedback(
+        Performance.EVENT_ID_UNTRACKED, Feedback.sound(R.raw.insertion_point_moved));
+  }
+
+  @Override
   public FeedbackController getFeedBackController() {
     return service.getFeedbackController();
   }

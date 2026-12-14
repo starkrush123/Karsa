@@ -103,10 +103,10 @@
     <string name="karsa_tutorial_scrolling_title">Menggulir daftar</string>
     <string name="karsa_tutorial_sentence">Rubah cokelat yang gesit melompati anjing yang malas.</string>
     <string name="karsa_tutorial_skip_step">Lewati langkah</string>
-    <string name="karsa_tutorial_sliders_change">Pindah ke penggeser <xliff:g id="slider" example="Brightness">%3$s</xliff:g>. <xliff:g id="gesture" example="Swipe up">%1$s</xliff:g> atau <xliff:g id="gesture" example="Swipe down">%2$s</xliff:g> untuk mengubah nilainya.</string>
+    <string name="karsa_tutorial_sliders_change">Pindah ke <xliff:g id="slider" example="Brightness">%3$s</xliff:g>. <xliff:g id="gesture" example="Swipe up">%1$s</xliff:g> atau <xliff:g id="gesture" example="Swipe down">%2$s</xliff:g> untuk mengubah nilainya.</string>
     <string name="karsa_tutorial_sliders_highest">Setel <xliff:g id="slider" example="Brightness">%1$s</xliff:g> ke 100 persen, nilai tertingginya.</string>
-    <string name="karsa_tutorial_sliders_intro">Saat penggeser memiliki fokus, geser ke atas dan ke bawah mengubah nilainya.</string>
-    <string name="karsa_tutorial_sliders_title">Penggeser</string>
+    <string name="karsa_tutorial_sliders_intro">Saat kontrol yang dapat disesuaikan memiliki fokus, geser ke atas dan ke bawah mengubah nilainya.</string>
+    <string name="karsa_tutorial_sliders_title">Kontrol yang dapat disesuaikan</string>
     <string name="karsa_tutorial_step">Langkah <xliff:g id="number" example="1">%1$d</xliff:g> dari <xliff:g id="count" example="2">%2$d</xliff:g>: <xliff:g id="instruction" example="Swipe right to move to the next item.">%3$s</xliff:g></string>
     <string name="karsa_tutorial_story">Lalat pasir adalah lalat kecil yang hidup di pantai, di tepi sungai, dan di hutan. Lalat ini paling aktif saat fajar dan senja, ketika udara tenang. Hanya lalat betina yang menggigit, karena membutuhkan darah untuk menghasilkan telur. Gigitannya gatal selama berhari-hari, sehingga orang yang mengunjungi daerah lalat pasir membawa obat antiserangga. Lalat pasir adalah penerbang yang lemah, dan angin sepoi-sepoi pun dapat menjauhkannya.</string>
     <string name="karsa_tutorial_system_back"><xliff:g id="gesture" example="Swipe down then left">%1$s</xliff:g> untuk kembali.</string>

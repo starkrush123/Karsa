@@ -39,7 +39,7 @@
     <!-- Individual sounds and vibrations: control sound for drop-down lists. [CHAR LIMIT=60] -->
     <string name="individual_sound_control_combo_box">Control sound: drop-down list</string>
     <!-- Individual sounds and vibrations: control sound for sliders and number pickers. [CHAR LIMIT=60] -->
-    <string name="individual_sound_control_slider">Control sound: slider</string>
+    <string name="individual_sound_control_slider">Control sound: adjustable</string>
     <!-- Individual sounds and vibrations: control sound for links on web pages. [CHAR LIMIT=60] -->
     <string name="individual_sound_control_link">Control sound: link</string>
     <!-- Individual sounds and vibrations: control sound for images. [CHAR LIMIT=60] -->

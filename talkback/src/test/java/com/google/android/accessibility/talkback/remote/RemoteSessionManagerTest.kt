@@ -69,6 +69,8 @@ class RemoteSessionManagerTest {
 
   @After
   fun tearDown() {
+    RemoteSessionManager.connectHook = null
+    RemoteSessionManager.networkCheckOverride = null
     RemoteSessionManager.stop()
   }
 
@@ -204,6 +206,72 @@ class RemoteSessionManagerTest {
       RemoteProtocol.Message.ClientLeft(RemoteProtocol.PeerInfo(id = 999, role = RemotePrefs.Role.FOLLOWER)),
     )
     assertTrue(spoken.isEmpty())
+  }
+
+  @Test
+  fun autoConnectKeepsRetryingPastSixFailuresPausesOfflineAndResumesOnNetworkOrWake() {
+    RemoteSessionManager.stop()
+    var online = true
+    var connectAttempts = 0
+    RemoteSessionManager.networkCheckOverride = { online }
+    RemoteSessionManager.connectHook = { _, _ -> connectAttempts++ }
+
+    RemotePrefs.setAutoConnectEnabled(context, true)
+    RemotePrefs.setAutoConnectRole(context, RemotePrefs.Role.FOLLOWER)
+    RemotePrefs.setAutoConnectServerType(context, RemotePrefs.ServerType.EXTERNAL)
+    RemotePrefs.setAutoConnectHostRaw(context, "nvdaremote.com")
+    RemotePrefs.setAutoConnectKey(context, "room1234")
+    RemoteSessionManager.start(testHost())
+    assertEquals(1, connectAttempts)
+
+    // Keep retrying past the manual 6-attempt cap without entering ERROR or spamming speech.
+    spoken.clear()
+    repeat(10) {
+      RemoteSessionManager.handleTransportDisconnected(followerConfig, "relay restart", unexpected = true)
+      val snap = RemoteSessionManager.getSnapshot()
+      assertEquals(RemoteSessionManager.ConnectionState.CONNECTING, snap.state)
+      assertTrue(snap.reconnecting)
+      assertFalse(snap.waitingForNetwork)
+      shadowOf(Looper.getMainLooper()).idleFor(310, TimeUnit.SECONDS)
+    }
+    assertEquals(11, connectAttempts)
+    assertTrue(spoken.isEmpty())
+
+    // Losing connectivity pauses all timers with zero further attempts until network returns.
+    online = false
+    RemoteSessionManager.handleTransportDisconnected(followerConfig, "network lost", unexpected = true)
+    assertTrue(RemoteSessionManager.getSnapshot().waitingForNetwork)
+    shadowOf(Looper.getMainLooper()).idleFor(10, TimeUnit.MINUTES)
+    assertEquals(11, connectAttempts)
+
+    // Network returning reconnects immediately without waiting for backoff.
+    online = true
+    RemoteSessionManager.handleNetworkAvailable(null)
+    assertEquals(12, connectAttempts)
+    assertFalse(RemoteSessionManager.getSnapshot().waitingForNetwork)
+
+    // Screen-on / Doze-exit wake triggers immediate reconnect while waiting in backoff.
+    RemoteSessionManager.handleTransportDisconnected(followerConfig, "doze socket drop", unexpected = true)
+    assertTrue(RemoteSessionManager.getSnapshot().reconnecting)
+    RemoteSessionManager.handleWakeOpportunity()
+    assertEquals(13, connectAttempts)
+
+    // Disabling Auto-Connect stops background retries cleanly.
+    RemoteSessionManager.handleTransportDisconnected(followerConfig, "retry pending", unexpected = true)
+    RemotePrefs.setAutoConnectEnabled(context, false)
+    RemoteSessionManager.onAutoConnectSettingChanged(context, false)
+    shadowOf(Looper.getMainLooper()).idle()
+    assertEquals(RemoteSessionManager.ConnectionState.DISCONNECTED, RemoteSessionManager.getSnapshot().state)
+    shadowOf(Looper.getMainLooper()).idleFor(10, TimeUnit.MINUTES)
+    assertEquals(13, connectAttempts)
+  }
+
+  @Test
+  fun backoffCapsCleanlyForAutoConnectAndManualSessions() {
+    assertEquals(3_000L, RemoteSessionManager.computeReconnectDelayMs(1, persistent = true, jitterUnit = 0.0))
+    assertEquals(6_000L, RemoteSessionManager.computeReconnectDelayMs(2, persistent = true, jitterUnit = 0.0))
+    assertEquals(300_000L, RemoteSessionManager.computeReconnectDelayMs(50, persistent = true, jitterUnit = 0.0))
+    assertEquals(60_000L, RemoteSessionManager.computeReconnectDelayMs(50, persistent = false, jitterUnit = 0.0))
   }
 
   private fun testHost(): RemoteSessionManager.Host =

@@ -16,22 +16,30 @@
 
 package com.google.android.accessibility.talkback.remote
 
+import android.content.BroadcastReceiver
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import androidx.annotation.MainThread
+import androidx.annotation.VisibleForTesting
+import androidx.core.content.ContextCompat
 import com.google.android.accessibility.talkback.BuildConfig
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.utils.FeatureSupport
 import com.google.android.accessibility.utils.FormFactorUtils
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 import java.util.concurrent.CopyOnWriteArraySet
+import java.util.concurrent.ThreadLocalRandom
+import kotlin.math.roundToLong
 
 /**
  * Coordinates Karsa Remote sessions, connection state, local/remote control switching, mute state,
@@ -43,6 +51,9 @@ object RemoteSessionManager {
   private const val MAX_RECONNECT_ATTEMPTS = 6
   private const val BASE_RECONNECT_DELAY_MS = 3_000L
   private const val MAX_RECONNECT_DELAY_MS = 60_000L
+  private const val MAX_AUTOCONNECT_RECONNECT_DELAY_MS = 300_000L
+  private const val MAX_BACKOFF_SHIFT = 10
+  private const val RECONNECT_JITTER_RATIO = 0.15
   private const val NON_KARSA_PEER_DELAY_MS = 450L
 
   enum class ConnectionState {
@@ -68,6 +79,8 @@ object RemoteSessionManager {
     val peerCount: Int = 0,
     val lastError: String? = null,
     val pendingCert: PendingCertificate? = null,
+    val waitingForNetwork: Boolean = false,
+    val reconnecting: Boolean = false,
   ) {
     val isActive: Boolean
       get() =
@@ -133,8 +146,15 @@ object RemoteSessionManager {
   @Volatile private var remoteKeyboardModeActive = false
   private var reconnectAttempt = 0
   private var manualDisconnect = false
+  private var autoConnectSession = false
   private var waitingForNetwork = false
+  private var reconnectPending = false
+  private var activeNetwork: Network? = null
   private var networkCallback: ConnectivityManager.NetworkCallback? = null
+  private var wakeReceiver: BroadcastReceiver? = null
+
+  @VisibleForTesting internal var connectHook: ((RemotePrefs.ConnectionConfig, String?) -> Unit)? = null
+  @VisibleForTesting internal var networkCheckOverride: (() -> Boolean)? = null
 
   private val nonKarsaPeerCheckRunnable = Runnable {
     val serviceHost = host ?: return@Runnable
@@ -150,10 +170,26 @@ object RemoteSessionManager {
   }
 
   private val reconnectRunnable = Runnable {
-    val cfg = snapshot.config ?: return@Runnable
-    if (!manualDisconnect && host != null) {
-      startConnection(cfg, sessionApprovedFingerprint = null)
+    reconnectPending = false
+    unregisterWakeReceiver()
+    val serviceHost = host ?: return@Runnable
+    val ctx = serviceHost.context()
+    if (manualDisconnect) return@Runnable
+    val cfg =
+      if (autoConnectSession) {
+        if (!RemotePrefs.isEnabled(ctx) || !RemotePrefs.isAutoConnectEnabled(ctx)) {
+          stopAutoConnectKeepAlive(ctx)
+          return@Runnable
+        }
+        RemotePrefs.getAutoConnectConfig(ctx).takeIf { it.isReady() } ?: snapshot.config
+      } else {
+        snapshot.config
+      } ?: return@Runnable
+    if (autoConnectSession && cfg.serverType == RemotePrefs.ServerType.EXTERNAL && !hasNetwork(ctx)) {
+      enterWaitingForNetwork(ctx, cfg, snapshot.lastError)
+      return@Runnable
     }
+    startConnection(cfg, sessionApprovedFingerprint = null)
   }
 
   @JvmStatic
@@ -174,9 +210,14 @@ object RemoteSessionManager {
   @MainThread
   fun stop() {
     unregisterNetworkCallback()
+    unregisterWakeReceiver()
     mainHandler.removeCallbacks(reconnectRunnable)
     mainHandler.removeCallbacks(nonKarsaPeerCheckRunnable)
     manualDisconnect = true
+    autoConnectSession = false
+    reconnectPending = false
+    waitingForNetwork = false
+    activeNetwork = null
     val ctx = host?.context()
     host?.onReleaseRemoteKeys()
     exitRemoteKeyboardMode(ctx, announce = false)
@@ -235,6 +276,20 @@ object RemoteSessionManager {
   }
 
   @JvmStatic
+  fun onAutoConnectSettingChanged(context: Context, enabled: Boolean) {
+    mainHandler.post {
+      if (enabled) return@post
+      if (!autoConnectSession) return@post
+      autoConnectSession = false
+      unregisterNetworkCallback()
+      unregisterWakeReceiver()
+      if (waitingForNetwork || reconnectPending) {
+        stopAutoConnectKeepAlive(context)
+      }
+    }
+  }
+
+  @JvmStatic
   fun connect(context: Context, config: RemotePrefs.ConnectionConfig, saveAsManual: Boolean = true) {
     if (FormFactorUtils.isAndroidWear()) return
     if (!config.isReady()) {
@@ -246,8 +301,13 @@ object RemoteSessionManager {
     }
     mainHandler.post {
       manualDisconnect = false
+      autoConnectSession = false
       reconnectAttempt = 0
+      reconnectPending = false
+      waitingForNetwork = false
+      mainHandler.removeCallbacks(reconnectRunnable)
       unregisterNetworkCallback()
+      unregisterWakeReceiver()
       startConnection(config, sessionApprovedFingerprint = null)
     }
   }
@@ -269,6 +329,11 @@ object RemoteSessionManager {
   fun rejectPendingCertificate() {
     mainHandler.post {
       manualDisconnect = true
+      autoConnectSession = false
+      reconnectPending = false
+      waitingForNetwork = false
+      unregisterNetworkCallback()
+      unregisterWakeReceiver()
       updateSnapshot(snapshot.copy(state = ConnectionState.DISCONNECTED, pendingCert = null))
     }
   }
@@ -293,8 +358,13 @@ object RemoteSessionManager {
   fun disconnect(context: Context, announce: Boolean = true) {
     mainHandler.post {
       manualDisconnect = true
+      autoConnectSession = false
       reconnectAttempt = 0
+      reconnectPending = false
+      waitingForNetwork = false
+      activeNetwork = null
       unregisterNetworkCallback()
+      unregisterWakeReceiver()
       mainHandler.removeCallbacks(reconnectRunnable)
       mainHandler.removeCallbacks(nonKarsaPeerCheckRunnable)
       val wasActive = snapshot.isActive
@@ -527,32 +597,194 @@ object RemoteSessionManager {
     transport?.send(jsonLine, droppable) == true
 
   private fun connectOnStartup(context: Context, config: RemotePrefs.ConnectionConfig) {
-    if (config.serverType == RemotePrefs.ServerType.LOCAL || hasNetwork(context)) {
-      connect(context, config, saveAsManual = false)
-      return
-    }
-    // Wait for connectivity without polling when the device boots offline.
-    waitingForNetwork = true
+    autoConnectSession = true
     manualDisconnect = false
+    reconnectAttempt = 0
+    reconnectPending = false
+    waitingForNetwork = false
+    activeNetwork = null
+    if (config.serverType == RemotePrefs.ServerType.EXTERNAL) {
+      ensureNetworkCallback(context)
+    }
+    if (config.serverType == RemotePrefs.ServerType.LOCAL || hasNetwork(context)) {
+      startConnection(config, sessionApprovedFingerprint = null)
+    } else {
+      // Wait for connectivity without polling when the device boots offline.
+      enterWaitingForNetwork(context, config, lastError = null)
+    }
+  }
+
+  private fun enterWaitingForNetwork(
+    context: Context,
+    config: RemotePrefs.ConnectionConfig,
+    lastError: String?,
+  ) {
+    mainHandler.removeCallbacks(reconnectRunnable)
+    reconnectPending = false
+    reconnectAttempt = 0
+    waitingForNetwork = true
+    unregisterWakeReceiver()
+    if (config.serverType == RemotePrefs.ServerType.EXTERNAL) {
+      ensureNetworkCallback(context)
+    }
+    updateSnapshot(
+      Snapshot(
+        state = ConnectionState.CONNECTING,
+        config = config,
+        controllingRemote = false,
+        remoteMuted = config.role == RemotePrefs.Role.LEADER && RemotePrefs.isMuteWhenLocal(context),
+        peerCount = 0,
+        lastError = lastError,
+        waitingForNetwork = true,
+        reconnecting = false,
+      )
+    )
+    RemoteForegroundService.start(context, snapshot)
+  }
+
+  private fun stopAutoConnectKeepAlive(context: Context) {
+    mainHandler.removeCallbacks(reconnectRunnable)
+    reconnectPending = false
+    waitingForNetwork = false
+    reconnectAttempt = 0
+    activeNetwork = null
+    unregisterNetworkCallback()
+    unregisterWakeReceiver()
+    closeTransportAndServer()
+    RemoteForegroundService.stop(context)
+    peers.clear()
+    karsaPeers.clear()
+    updateSnapshot(Snapshot(state = ConnectionState.DISCONNECTED))
+  }
+
+  private fun ensureNetworkCallback(context: Context) {
+    if (networkCallback != null) return
     val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return
     val cb =
       object : ConnectivityManager.NetworkCallback() {
         override fun onAvailable(network: Network) {
-          mainHandler.post {
-            if (!waitingForNetwork || manualDisconnect || host == null) return@post
-            waitingForNetwork = false
-            unregisterNetworkCallback()
-            if (RemotePrefs.isEnabled(context) && RemotePrefs.isAutoConnectEnabled(context)) {
-              val fresh = RemotePrefs.getAutoConnectConfig(context)
-              if (fresh.isReady() && !snapshot.isActive) {
-                startConnection(fresh, sessionApprovedFingerprint = null)
-              }
-            }
-          }
+          mainHandler.post { handleNetworkAvailable(network) }
+        }
+
+        override fun onLost(network: Network) {
+          mainHandler.post { handleNetworkLost(network) }
         }
       }
     networkCallback = cb
     runCatching { cm.registerDefaultNetworkCallback(cb) }
+  }
+
+  internal fun handleNetworkAvailable(network: Network?) {
+    if (!autoConnectSession || manualDisconnect || host == null) return
+    val ctx = host?.context() ?: return
+    if (!RemotePrefs.isEnabled(ctx) || !RemotePrefs.isAutoConnectEnabled(ctx)) {
+      stopAutoConnectKeepAlive(ctx)
+      return
+    }
+    val previous = activeNetwork
+    if (network != null) {
+      activeNetwork = network
+    }
+    val fresh = RemotePrefs.getAutoConnectConfig(ctx)
+    if (!fresh.isReady()) return
+    if (waitingForNetwork || reconnectPending) {
+      mainHandler.removeCallbacks(reconnectRunnable)
+      waitingForNetwork = false
+      reconnectPending = false
+      reconnectAttempt = 0
+      unregisterWakeReceiver()
+      startConnection(fresh, sessionApprovedFingerprint = null)
+    } else if (previous != null && network != null && previous != network && transport != null) {
+      // Default route switched (for example Wi-Fi to cellular); reconnect immediately instead of
+      // waiting for the 6-minute socket read timeout on the stale interface.
+      reconnectAttempt = 0
+      startConnection(fresh, sessionApprovedFingerprint = null)
+    }
+  }
+
+  internal fun handleNetworkLost(network: Network?) {
+    if (network != null && network == activeNetwork) {
+      activeNetwork = null
+    }
+    if (!autoConnectSession || manualDisconnect || host == null) return
+    val ctx = host?.context() ?: return
+    val cfg = snapshot.config ?: RemotePrefs.getAutoConnectConfig(ctx)
+    if (cfg.serverType != RemotePrefs.ServerType.EXTERNAL) return
+    if (reconnectPending && !hasNetwork(ctx)) {
+      enterWaitingForNetwork(ctx, cfg, snapshot.lastError)
+    }
+  }
+
+  private fun registerWakeReceiver(context: Context) {
+    if (wakeReceiver != null) return
+    val receiver =
+      object : BroadcastReceiver() {
+        override fun onReceive(ctx: Context, intent: Intent) {
+          when (intent.action) {
+            PowerManager.ACTION_DEVICE_IDLE_MODE_CHANGED -> {
+              val pm = ctx.getSystemService(Context.POWER_SERVICE) as? PowerManager
+              if (pm != null && !pm.isDeviceIdleMode) {
+                mainHandler.post { handleWakeOpportunity() }
+              }
+            }
+            Intent.ACTION_SCREEN_ON -> mainHandler.post { handleWakeOpportunity() }
+          }
+        }
+      }
+    val filter =
+      IntentFilter().apply {
+        addAction(PowerManager.ACTION_DEVICE_IDLE_MODE_CHANGED)
+        addAction(Intent.ACTION_SCREEN_ON)
+      }
+    wakeReceiver = receiver
+    runCatching {
+      ContextCompat.registerReceiver(
+        context.applicationContext,
+        receiver,
+        filter,
+        ContextCompat.RECEIVER_NOT_EXPORTED,
+      )
+    }
+  }
+
+  private fun unregisterWakeReceiver() {
+    val receiver = wakeReceiver ?: return
+    wakeReceiver = null
+    val ctx = host?.context() ?: return
+    runCatching { ctx.applicationContext.unregisterReceiver(receiver) }
+  }
+
+  internal fun handleWakeOpportunity() {
+    if (!autoConnectSession || manualDisconnect || !reconnectPending || host == null) return
+    val ctx = host?.context() ?: return
+    if (!RemotePrefs.isEnabled(ctx) || !RemotePrefs.isAutoConnectEnabled(ctx)) {
+      stopAutoConnectKeepAlive(ctx)
+      return
+    }
+    val fresh = RemotePrefs.getAutoConnectConfig(ctx)
+    if (!fresh.isReady()) return
+    if (fresh.serverType == RemotePrefs.ServerType.EXTERNAL && !hasNetwork(ctx)) {
+      enterWaitingForNetwork(ctx, fresh, snapshot.lastError)
+      return
+    }
+    mainHandler.removeCallbacks(reconnectRunnable)
+    reconnectPending = false
+    reconnectAttempt = 0
+    unregisterWakeReceiver()
+    startConnection(fresh, sessionApprovedFingerprint = null)
+  }
+
+  internal fun computeReconnectDelayMs(
+    attempt: Int,
+    persistent: Boolean,
+    jitterUnit: Double = ThreadLocalRandom.current().nextDouble(-1.0, 1.0),
+  ): Long {
+    val shift = (attempt - 1).coerceIn(0, MAX_BACKOFF_SHIFT)
+    val cap = if (persistent) MAX_AUTOCONNECT_RECONNECT_DELAY_MS else MAX_RECONNECT_DELAY_MS
+    val base = (BASE_RECONNECT_DELAY_MS shl shift).coerceAtMost(cap)
+    val clampedJitter = jitterUnit.coerceIn(-1.0, 1.0)
+    val jittered = (base * (1.0 + clampedJitter * RECONNECT_JITTER_RATIO)).roundToLong()
+    return jittered.coerceIn(BASE_RECONNECT_DELAY_MS, cap)
   }
 
   private fun unregisterNetworkCallback() {
@@ -565,6 +797,7 @@ object RemoteSessionManager {
   }
 
   private fun hasNetwork(context: Context): Boolean {
+    networkCheckOverride?.let { return it() }
     val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return false
     val active = cm.activeNetwork ?: return false
     val caps = cm.getNetworkCapabilities(active) ?: return false
@@ -584,6 +817,26 @@ object RemoteSessionManager {
     peers.clear()
     karsaPeers.clear()
 
+    val hook = connectHook
+    if (hook != null) {
+      val initialMuted = config.role == RemotePrefs.Role.LEADER && RemotePrefs.isMuteWhenLocal(context)
+      updateSnapshot(
+        Snapshot(
+          state = ConnectionState.CONNECTING,
+          config = config,
+          controllingRemote = false,
+          remoteMuted = initialMuted,
+          peerCount = 0,
+          lastError = null,
+          pendingCert = null,
+          waitingForNetwork = false,
+          reconnecting = reconnectAttempt > 0,
+        )
+      )
+      hook(config, sessionApprovedFingerprint)
+      return
+    }
+
     val connectHost: String
     val connectPort: Int
     var localFp = sessionApprovedFingerprint
@@ -598,6 +851,14 @@ object RemoteSessionManager {
         localFp = RemoteCertificateManager.getLocalServerFingerprint()
       } catch (e: Throwable) {
         LogUtils.e(TAG, "Failed to start local relay server: %s", e.message)
+        if (autoConnectSession && RemotePrefs.isEnabled(context) && RemotePrefs.isAutoConnectEnabled(context)) {
+          handleTransportDisconnected(
+            config,
+            e.message ?: context.getString(R.string.remote_error_local_server_failed),
+            unexpected = true,
+          )
+          return
+        }
         updateSnapshot(
           Snapshot(
             state = ConnectionState.ERROR,
@@ -623,6 +884,8 @@ object RemoteSessionManager {
         peerCount = 0,
         lastError = null,
         pendingCert = null,
+        waitingForNetwork = false,
+        reconnecting = reconnectAttempt > 0,
       )
     )
     RemoteForegroundService.start(context, snapshot)
@@ -664,6 +927,9 @@ object RemoteSessionManager {
 
       override fun onUntrustedCertificate(hostPort: String, sha256Hex: String, subject: String) {
         mainHandler.post {
+          reconnectPending = false
+          waitingForNetwork = false
+          unregisterWakeReceiver()
           val pending = PendingCertificate(config, hostPort, sha256Hex, subject)
           val ctx = host?.context()
           if (ctx != null) RemoteForegroundService.stop(ctx)
@@ -679,44 +945,93 @@ object RemoteSessionManager {
       }
 
       override fun onDisconnected(reason: String?, unexpected: Boolean) {
-        mainHandler.post {
-          if (manualDisconnect || snapshot.pendingCert != null) return@post
-          val serviceHost = host ?: return@post
-          val ctx = serviceHost.context()
-          mainHandler.removeCallbacks(nonKarsaPeerCheckRunnable)
-          serviceHost.onReleaseRemoteKeys()
-          peers.clear()
-          karsaPeers.clear()
-          if (unexpected && reconnectAttempt < MAX_RECONNECT_ATTEMPTS) {
-            exitRemoteKeyboardMode(ctx, announce = false)
-            reconnectAttempt++
-            val delay = (BASE_RECONNECT_DELAY_MS shl (reconnectAttempt - 1)).coerceAtMost(MAX_RECONNECT_DELAY_MS)
-            updateSnapshot(
-              snapshot.copy(
-                state = ConnectionState.CONNECTING,
-                controllingRemote = false,
-                peerCount = 0,
-                lastError = reason,
-              )
-            )
-            RemoteForegroundService.update(ctx, snapshot)
-            mainHandler.removeCallbacks(reconnectRunnable)
-            mainHandler.postDelayed(reconnectRunnable, delay)
-          } else {
-            RemoteForegroundService.stop(ctx)
-            updateSnapshot(
-              Snapshot(
-                state = ConnectionState.ERROR,
-                config = config,
-                lastError = reason ?: ctx.getString(R.string.remote_error_connection_lost),
-              )
-            )
-            serviceHost.speakLocal(ctx.getString(R.string.remote_error_connection_lost))
-            exitRemoteKeyboardMode(ctx, announce = true)
-          }
-        }
+        mainHandler.post { handleTransportDisconnected(config, reason, unexpected) }
       }
     }
+
+  internal fun handleTransportDisconnected(
+    config: RemotePrefs.ConnectionConfig,
+    reason: String?,
+    unexpected: Boolean,
+  ) {
+    if (manualDisconnect || snapshot.pendingCert != null) return
+    val serviceHost = host ?: return
+    val ctx = serviceHost.context()
+    mainHandler.removeCallbacks(nonKarsaPeerCheckRunnable)
+    serviceHost.onReleaseRemoteKeys()
+    peers.clear()
+    karsaPeers.clear()
+
+    val persistentAutoConnect =
+      autoConnectSession && RemotePrefs.isEnabled(ctx) && RemotePrefs.isAutoConnectEnabled(ctx)
+    if (unexpected && persistentAutoConnect) {
+      exitRemoteKeyboardMode(ctx, announce = false)
+      val freshConfig = RemotePrefs.getAutoConnectConfig(ctx).takeIf { it.isReady() } ?: config
+      if (freshConfig.serverType == RemotePrefs.ServerType.EXTERNAL && !hasNetwork(ctx)) {
+        enterWaitingForNetwork(ctx, freshConfig, reason)
+        return
+      }
+      reconnectAttempt++
+      val delay = computeReconnectDelayMs(reconnectAttempt, persistent = true)
+      waitingForNetwork = false
+      reconnectPending = true
+      if (freshConfig.serverType == RemotePrefs.ServerType.EXTERNAL) {
+        ensureNetworkCallback(ctx)
+      }
+      registerWakeReceiver(ctx)
+      updateSnapshot(
+        snapshot.copy(
+          state = ConnectionState.CONNECTING,
+          config = freshConfig,
+          controllingRemote = false,
+          peerCount = 0,
+          lastError = reason,
+          waitingForNetwork = false,
+          reconnecting = true,
+        )
+      )
+      RemoteForegroundService.update(ctx, snapshot)
+      mainHandler.removeCallbacks(reconnectRunnable)
+      mainHandler.postDelayed(reconnectRunnable, delay)
+      return
+    }
+
+    if (unexpected && reconnectAttempt < MAX_RECONNECT_ATTEMPTS) {
+      exitRemoteKeyboardMode(ctx, announce = false)
+      reconnectAttempt++
+      val delay = computeReconnectDelayMs(reconnectAttempt, persistent = false)
+      reconnectPending = true
+      updateSnapshot(
+        snapshot.copy(
+          state = ConnectionState.CONNECTING,
+          controllingRemote = false,
+          peerCount = 0,
+          lastError = reason,
+          waitingForNetwork = false,
+          reconnecting = true,
+        )
+      )
+      RemoteForegroundService.update(ctx, snapshot)
+      mainHandler.removeCallbacks(reconnectRunnable)
+      mainHandler.postDelayed(reconnectRunnable, delay)
+    } else {
+      autoConnectSession = false
+      reconnectPending = false
+      waitingForNetwork = false
+      unregisterNetworkCallback()
+      unregisterWakeReceiver()
+      RemoteForegroundService.stop(ctx)
+      updateSnapshot(
+        Snapshot(
+          state = ConnectionState.ERROR,
+          config = config,
+          lastError = reason ?: ctx.getString(R.string.remote_error_connection_lost),
+        )
+      )
+      serviceHost.speakLocal(ctx.getString(R.string.remote_error_connection_lost))
+      exitRemoteKeyboardMode(ctx, announce = true)
+    }
+  }
 
   internal fun handleInboundMessage(config: RemotePrefs.ConnectionConfig, message: RemoteProtocol.Message) {
     val serviceHost = host ?: return
@@ -724,6 +1039,9 @@ object RemoteSessionManager {
     when (message) {
       is RemoteProtocol.Message.ChannelJoined -> {
         reconnectAttempt = 0
+        reconnectPending = false
+        waitingForNetwork = false
+        unregisterWakeReceiver()
         peers.clear()
         karsaPeers.clear()
         for (peer in message.peers) {
@@ -747,6 +1065,8 @@ object RemoteSessionManager {
             remoteMuted = muted,
             peerCount = peers.size,
             lastError = null,
+            waitingForNetwork = false,
+            reconnecting = false,
           )
         )
         RemoteForegroundService.update(ctx, snapshot)
@@ -824,6 +1144,12 @@ object RemoteSessionManager {
       }
       is RemoteProtocol.Message.Error -> {
         manualDisconnect = true
+        autoConnectSession = false
+        reconnectPending = false
+        waitingForNetwork = false
+        unregisterNetworkCallback()
+        unregisterWakeReceiver()
+        mainHandler.removeCallbacks(reconnectRunnable)
         mainHandler.removeCallbacks(nonKarsaPeerCheckRunnable)
         serviceHost.onReleaseRemoteKeys()
         closeTransportAndServer()
@@ -836,6 +1162,12 @@ object RemoteSessionManager {
       }
       is RemoteProtocol.Message.VersionMismatch -> {
         manualDisconnect = true
+        autoConnectSession = false
+        reconnectPending = false
+        waitingForNetwork = false
+        unregisterNetworkCallback()
+        unregisterWakeReceiver()
+        mainHandler.removeCallbacks(reconnectRunnable)
         mainHandler.removeCallbacks(nonKarsaPeerCheckRunnable)
         serviceHost.onReleaseRemoteKeys()
         closeTransportAndServer()
