@@ -19,6 +19,7 @@ package com.google.android.accessibility.talkback.scripting
 import com.google.android.accessibility.talkback.touchlock.TouchLock
 import com.google.android.accessibility.utils.output.OutputMute
 import android.accessibilityservice.AccessibilityService
+import android.annotation.SuppressLint
 import android.os.Handler
 import android.os.Looper
 import android.os.Message
@@ -133,12 +134,14 @@ class ScriptManager(
     ScriptActionRecorder.onEvent(event)
     when (event.eventType) {
       AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED -> {
+        SubtreeIndex.clear()
         activation.onWindowStateChanged(event)
         evaluate()
         val info = activation.appInfo
         onScriptThread { loaded.values.toList().forEach { it.notifyApp("windowChange", info) } }
       }
       AccessibilityEvent.TYPE_WINDOWS_CHANGED -> {
+        SubtreeIndex.clear()
         mainHandler.removeCallbacks(evaluateRunnable)
         mainHandler.postDelayed(evaluateRunnable, WINDOWS_DEBOUNCE_MS)
       }
@@ -146,12 +149,19 @@ class ScriptManager(
         if (activation.onFocusMoved(event.packageName?.toString())) {
           evaluate()
         }
-      // A list reuses its row views, so what an item is inside changes without the item changing.
-      AccessibilityEvent.TYPE_VIEW_SCROLLED,
-      AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED ->
+      AccessibilityEvent.TYPE_VIEW_SCROLLED -> {
+        SubtreeIndex.clear()
         if (rules.dependsOnAncestors) {
           rules.clearCache()
         }
+      }
+      AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED -> {
+        SubtreeIndex.clear()
+        // Non-structural property changes leave view ancestors intact; keep rule ancestor caches warm.
+        if (rules.dependsOnAncestors && !isNonStructural(event)) {
+          rules.clearCache()
+        }
+      }
     }
     if (event.packageName?.toString() != service.packageName) {
       events.deliver(event)
@@ -175,10 +185,7 @@ class ScriptManager(
     if (!speechHooks.hasListeners("focus")) {
       return said
     }
-    @Suppress("DEPRECATION") val copy = AccessibilityNodeInfoCompat.obtain(node)
-    return speechHooks.rewrite("focus", (said ?: speech).toString()) {
-      it.snapshotIfAllowed(copy)
-    } ?: said
+    return speechHooks.rewriteFocus(node, (said ?: speech).toString()) ?: said
   }
 
   override fun rewriteEventSpeech(event: AccessibilityEvent, speech: CharSequence): CharSequence? {
@@ -212,6 +219,8 @@ class ScriptManager(
     rules.resolve(node, aspect)
 
   override fun isHidden(node: AccessibilityNodeInfoCompat): Boolean = rules.isHidden(node)
+
+  override fun isGrouped(node: AccessibilityNodeInfoCompat): Boolean = rules.isGrouped(node)
 
   override fun isSilenced(node: AccessibilityNodeInfoCompat): Boolean = rules.isSilenced(node)
 
@@ -430,6 +439,7 @@ class ScriptManager(
 
   override fun shutdown() {
     closed = true
+    SubtreeIndex.clear()
     keyPassers.clear()
     // It holds a thread and, once used, the on-device translation models.
     if (translatorLazy.isInitialized()) translator.shutdown()
@@ -525,6 +535,7 @@ class ScriptManager(
       return
     }
     activation.refresh()
+    SubtreeIndex.clear()
     rules.clearCache()
     val info = activation.appInfo
     val app = info.optString("package").ifEmpty { null }
@@ -691,6 +702,23 @@ class ScriptManager(
     const val MAX_INTERRUPTS = 3
     const val INTERRUPT_WINDOW_MS = 5 * 60_000L
     const val FALLBACK = "{\"fallback\":true}"
+
+    @SuppressLint("InlinedApi")
+    private const val NON_STRUCTURAL_CHANGES =
+      AccessibilityEvent.CONTENT_CHANGE_TYPE_TEXT or
+        AccessibilityEvent.CONTENT_CHANGE_TYPE_STATE_DESCRIPTION or
+        AccessibilityEvent.CONTENT_CHANGE_TYPE_CONTENT_DESCRIPTION or
+        AccessibilityEvent.CONTENT_CHANGE_TYPE_CONTENT_INVALID or
+        AccessibilityEvent.CONTENT_CHANGE_TYPE_ERROR or
+        AccessibilityEvent.CONTENT_CHANGE_TYPE_ENABLED or
+        AccessibilityEvent.CONTENT_CHANGE_TYPE_CHECKED or
+        AccessibilityEvent.CONTENT_CHANGE_TYPE_EXPANDED or
+        AccessibilityEvent.CONTENT_CHANGE_TYPE_SUPPLEMENTAL_DESCRIPTION
+
+    fun isNonStructural(event: AccessibilityEvent): Boolean {
+      val changes = event.contentChangeTypes
+      return changes != 0 && (changes and NON_STRUCTURAL_CHANGES.inv()) == 0
+    }
 
     fun startScriptThread(): Handler {
       val ready = CountDownLatch(1)

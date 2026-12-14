@@ -32,7 +32,10 @@ private constructor(
     val packages: Set<String>?,
     val source: String,
     val runtime: ScriptRuntime,
-  )
+  ) {
+    val isLightweight: Boolean =
+      rule.match == null || (!rule.match.hasSubtreeCheck && rule.match.inside.isEmpty())
+  }
 
   private data class Key(
     val node: AccessibilityNodeInfoCompat,
@@ -40,11 +43,22 @@ private constructor(
     val description: String?,
   )
 
+  private class Resolved(
+    val rule: NodeRule?,
+    val readParts: List<ReadPart>?,
+  )
+
   private val changes = Index(entries)
   private val withActions = Index(actionEntries)
+  private val activePackages: Set<String>? =
+    if (entries.any { it.packages == null }) null
+    else entries.flatMapTo(HashSet()) { it.packages.orEmpty() }
+  val dependsOnText: Boolean =
+    (entries + actionEntries).any { it.rule.match?.usesTextOrDescription == true }
+
   private val cache =
-    object : LinkedHashMap<Key, NodeRule?>(CACHE_SIZE, 0.75f, true) {
-      override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Key, NodeRule?>) =
+    object : LinkedHashMap<Key, Resolved>(CACHE_SIZE, 0.75f, true) {
+      override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Key, Resolved>) =
         size > CACHE_SIZE
     }
   // Whether an ancestor hides the item. Finding out asks the app for each ancestor in turn, and
@@ -68,6 +82,8 @@ private constructor(
 
   val hidesAny = entries.any { it.rule.hide != Hide.NONE || it.rule.group }
   private val hidesInside = entries.any { it.rule.hide == Hide.ALL || it.rule.group }
+  private val groupsAny = entries.any { it.rule.group }
+  private val hasReadParts = entries.any { it.rule.read.isNotEmpty() }
   private val silencesAny = entries.any { it.rule.silence != Hide.NONE }
   private val silencesInside = entries.any { it.rule.silence == Hide.ALL }
 
@@ -77,25 +93,50 @@ private constructor(
       silencesInside ||
       (entries + actionEntries).any { it.rule.match?.inside?.isNotEmpty() == true }
 
-  fun resolve(node: AccessibilityNodeInfoCompat, aspect: RuleAspect = RuleAspect.ANY): NodeRule? {
-    if (changes.isEmpty || aspect !in aspects) {
+  private fun cacheKey(node: AccessibilityNodeInfoCompat): Key =
+    if (dependsOnText) {
+      Key(node, node.text?.toString(), node.contentDescription?.toString())
+    } else {
+      Key(node, null, null)
+    }
+
+  private fun mayMatchPackage(node: AccessibilityNodeInfoCompat): Boolean {
+    val pkg = node.packageName?.toString()
+    if (pkg == ownPackage) return false
+    return activePackages == null || pkg in activePackages
+  }
+
+  private fun resolveCached(
+    node: AccessibilityNodeInfoCompat,
+    aspect: RuleAspect = RuleAspect.ANY,
+  ): Resolved? {
+    if (changes.isEmpty || aspect !in aspects || !mayMatchPackage(node)) {
       return null
     }
-    val key = Key(node, node.text?.toString(), node.contentDescription?.toString())
+    val key = cacheKey(node)
     synchronized(cache) {
-      if (cache.containsKey(key)) {
-        return cache[key]
-      }
+      cache[key]?.let { return it }
     }
     val matching = changes.matching(node)
-    val resolved = mergeRules(matching.map { it.rule }, matching.map { it.source })
+    val resolved =
+      if (matching.isEmpty()) {
+        EMPTY_RESOLVED
+      } else {
+        Resolved(
+          rule = mergeRules(matching.map { it.rule }, matching.map { it.source }),
+          readParts = matching.firstNotNullOfOrNull { it.rule.read.takeIf(List<ReadPart>::isNotEmpty) },
+        )
+      }
     synchronized(cache) { cache[key] = resolved }
     return resolved
   }
 
+  fun resolve(node: AccessibilityNodeInfoCompat, aspect: RuleAspect = RuleAspect.ANY): NodeRule? =
+    resolveCached(node, aspect)?.rule
+
   /** The parts read for [node] instead of what it says, from the first rule for it that has them. */
   fun readParts(node: AccessibilityNodeInfoCompat): List<ReadPart>? =
-    changes.matching(node).firstNotNullOfOrNull { entry -> entry.rule.read.takeIf { it.isNotEmpty() } }
+    if (hasReadParts) resolveCached(node, RuleAspect.ANY)?.readParts else null
 
   /** The rules that make the buttons in [node] its actions, with their scripts. */
   fun buttonRules(node: AccessibilityNodeInfoCompat): List<Pair<ScriptRuntime, ScriptRule>> =
@@ -104,25 +145,131 @@ private constructor(
   fun actions(node: AccessibilityNodeInfoCompat): List<Pair<ScriptRuntime, RuleItemAction>> =
     withActions.matching(node).flatMap { entry -> entry.rule.actions.map { entry.runtime to it } }
 
-  fun isHidden(node: AccessibilityNodeInfoCompat): Boolean =
-    hidesAny && (resolve(node)?.hide == true || hidesInside && isHiddenInside(node))
+  fun isGrouped(node: AccessibilityNodeInfoCompat): Boolean {
+    if (!groupsAny || !mayMatchPackage(node)) return false
+    val key = cacheKey(node)
+    synchronized(cache) {
+      cache[key]?.let { return it.rule?.group == true }
+    }
+    // Check unconditional rules before triggering subtree `has` walks during traversal.
+    return when (changes.quickBoolean(node) { it.group }) {
+      QuickResult.TRUE -> true
+      QuickResult.FALSE -> false
+      QuickResult.UNKNOWN -> resolve(node, RuleAspect.GROUP)?.group == true
+    }
+  }
+
+  fun isHidden(node: AccessibilityNodeInfoCompat): Boolean {
+    if (!hidesAny || !mayMatchPackage(node)) return false
+    if (hidesSelfFast(node)) return true
+    return hidesInside && isHiddenInside(node)
+  }
+
+  private fun hidesSelfFast(node: AccessibilityNodeInfoCompat): Boolean {
+    val key = cacheKey(node)
+    synchronized(cache) {
+      cache[key]?.let { return it.rule?.hide == true }
+    }
+    return when (changes.quickBoolean(node) { it.hide != Hide.NONE }) {
+      QuickResult.TRUE -> true
+      QuickResult.FALSE -> false
+      QuickResult.UNKNOWN -> resolve(node, RuleAspect.SPEAK)?.hide == true
+    }
+  }
+
+  private fun hidesDescendantsFast(node: AccessibilityNodeInfoCompat): Boolean {
+    val key = cacheKey(node)
+    synchronized(cache) {
+      cache[key]?.let { return it.rule?.hidesDescendants == true }
+    }
+    // Any unconditional `group = true` rule guarantees descendants are hidden regardless of `has`.
+    if (changes.quickBoolean(node) { it.group } == QuickResult.TRUE) return true
+    if (changes.quickBoolean(node) { it.group || it.hide == Hide.ALL } == QuickResult.FALSE) {
+      return false
+    }
+    return resolve(node)?.hidesDescendants == true
+  }
 
   private fun isHiddenInside(node: AccessibilityNodeInfoCompat): Boolean {
     synchronized(hiddenInsideCache) { hiddenInsideCache[node]?.let { return it } }
-    val hidden = node.ancestors().any { resolve(it)?.hidesDescendants == true }
-    synchronized(hiddenInsideCache) { hiddenInsideCache[node] = hidden }
+    val path = ArrayList<AccessibilityNodeInfoCompat>(8)
+    path.add(node)
+    var current = node.parent
+    var hidden = false
+    var steps = 0
+    while (current != null && steps++ < MAX_ANCESTOR_DEPTH) {
+      val cached = synchronized(hiddenInsideCache) { hiddenInsideCache[current] }
+      if (cached != null) {
+        hidden = cached || hidesDescendantsFast(current)
+        break
+      }
+      if (hidesDescendantsFast(current)) {
+        hidden = true
+        break
+      }
+      path.add(current)
+      current = current.parent
+    }
+    synchronized(hiddenInsideCache) {
+      for (item in path) {
+        hiddenInsideCache[item] = hidden
+      }
+    }
     return hidden
   }
 
-  fun isSilenced(node: AccessibilityNodeInfoCompat): Boolean =
-    silencesAny &&
-      (resolve(node, RuleAspect.SILENCE)?.silence == true ||
-        silencesInside && isSilencedInside(node))
+  fun isSilenced(node: AccessibilityNodeInfoCompat): Boolean {
+    if (!silencesAny || !mayMatchPackage(node)) return false
+    if (silencesSelfFast(node)) return true
+    return silencesInside && isSilencedInside(node)
+  }
+
+  private fun silencesSelfFast(node: AccessibilityNodeInfoCompat): Boolean {
+    val key = cacheKey(node)
+    synchronized(cache) {
+      cache[key]?.let { return it.rule?.silence == true }
+    }
+    return when (changes.quickBoolean(node) { it.silence != Hide.NONE }) {
+      QuickResult.TRUE -> true
+      QuickResult.FALSE -> false
+      QuickResult.UNKNOWN -> resolve(node, RuleAspect.SILENCE)?.silence == true
+    }
+  }
+
+  private fun silencesInsideFast(node: AccessibilityNodeInfoCompat): Boolean {
+    val key = cacheKey(node)
+    synchronized(cache) {
+      cache[key]?.let { return it.rule?.silenceInside == true }
+    }
+    if (changes.quickBoolean(node) { it.silence == Hide.ALL } == QuickResult.FALSE) return false
+    return resolve(node, RuleAspect.SILENCE)?.silenceInside == true
+  }
 
   private fun isSilencedInside(node: AccessibilityNodeInfoCompat): Boolean {
     synchronized(silencedInsideCache) { silencedInsideCache[node]?.let { return it } }
-    val silenced = node.ancestors().any { resolve(it, RuleAspect.SILENCE)?.silenceInside == true }
-    synchronized(silencedInsideCache) { silencedInsideCache[node] = silenced }
+    val path = ArrayList<AccessibilityNodeInfoCompat>(8)
+    path.add(node)
+    var current = node.parent
+    var silenced = false
+    var steps = 0
+    while (current != null && steps++ < MAX_ANCESTOR_DEPTH) {
+      val cached = synchronized(silencedInsideCache) { silencedInsideCache[current] }
+      if (cached != null) {
+        silenced = cached || silencesInsideFast(current)
+        break
+      }
+      if (silencesInsideFast(current)) {
+        silenced = true
+        break
+      }
+      path.add(current)
+      current = current.parent
+    }
+    synchronized(silencedInsideCache) {
+      for (item in path) {
+        silencedInsideCache[item] = silenced
+      }
+    }
     return silenced
   }
 
@@ -130,6 +277,12 @@ private constructor(
     synchronized(cache) { cache.clear() }
     synchronized(hiddenInsideCache) { hiddenInsideCache.clear() }
     synchronized(silencedInsideCache) { silencedInsideCache.clear() }
+  }
+
+  private enum class QuickResult {
+    TRUE,
+    FALSE,
+    UNKNOWN,
   }
 
   private inner class Index(entries: List<Entry>) {
@@ -140,31 +293,95 @@ private constructor(
     val isEmpty: Boolean
       get() = order.isEmpty()
 
+    /**
+     * Resolves a monotonic boolean flag (like `group`, `hide`, or `silence`) using lightweight
+     * rules first so traversal skips subtree `has` walks whenever an unconditional rule decides.
+     */
+    fun quickBoolean(
+      node: AccessibilityNodeInfoCompat,
+      predicate: (ScriptRule) -> Boolean,
+    ): QuickResult {
+      if (isEmpty) return QuickResult.FALSE
+      val packageName = node.packageName?.toString()
+      if (packageName == ownPackage) return QuickResult.FALSE
+      val id = node.viewIdResourceName
+      val shortId = shortViewId(id)
+      val (activity, window) = front()
+      var hasHeavyCandidate = false
+
+      fun inspect(list: List<Entry>?): Boolean {
+        if (list == null) return false
+        for (entry in list) {
+          val rule = entry.rule
+          if (!predicate(rule)) continue
+          if (!matchesHeader(entry, packageName, activity, window)) continue
+          if (entry.isLightweight) {
+            if (rule.match == null || rule.match.matches(node)) return true
+          } else {
+            hasHeavyCandidate = true
+          }
+        }
+        return false
+      }
+
+      if (id != null) {
+        if (inspect(byId[id])) return QuickResult.TRUE
+        if (shortId != null && shortId != id && inspect(byId[shortId])) return QuickResult.TRUE
+      }
+      if (inspect(byMatch)) return QuickResult.TRUE
+      return if (hasHeavyCandidate) QuickResult.UNKNOWN else QuickResult.FALSE
+    }
+
     fun matching(node: AccessibilityNodeInfoCompat): List<Entry> {
       if (isEmpty) return emptyList()
-      val id = node.viewIdResourceName
-      val idMatches =
-        id?.let { byId[it].orEmpty() + byId[it.substringAfter(":id/", it)].orEmpty() }
-      val (activity, window) = front()
       val packageName = node.packageName?.toString()
       if (packageName == ownPackage) return emptyList()
-      return (idMatches.orEmpty() + byMatch)
-        .distinct()
-        .filter { entry ->
+      val id = node.viewIdResourceName
+      val shortId = shortViewId(id)
+      val (activity, window) = front()
+      val matched = ArrayList<Entry>(4)
+
+      fun collect(list: List<Entry>?) {
+        if (list == null) return
+        for (entry in list) {
           val rule = entry.rule
-          (entry.packages == null || packageName in entry.packages) &&
-            // An activity not known yet is taken to match, as in AppMatcher.
-            (rule.activity == null || activity?.endsWith(rule.activity) != false) &&
-            (rule.window == null || window?.contains(rule.window, ignoreCase = true) == true) &&
-            (rule.match == null || rule.match.matches(node))
+          if (!matchesHeader(entry, packageName, activity, window)) continue
+          if (rule.match == null || rule.match.matches(node)) {
+            if (entry !in matched) matched.add(entry)
+          }
         }
-        .sortedBy { order[it] }
+      }
+
+      if (id != null) {
+        collect(byId[id])
+        if (shortId != null && shortId != id) collect(byId[shortId])
+      }
+      collect(byMatch)
+      if (matched.size > 1) {
+        matched.sortBy { order[it] }
+      }
+      return matched
+    }
+
+    private fun matchesHeader(
+      entry: Entry,
+      packageName: String?,
+      activity: String?,
+      window: String?,
+    ): Boolean {
+      val rule = entry.rule
+      return (entry.packages == null || packageName in entry.packages) &&
+        // An activity not known yet is taken to match, as in AppMatcher.
+        (rule.activity == null || activity?.endsWith(rule.activity) != false) &&
+        (rule.window == null || window?.contains(rule.window, ignoreCase = true) == true)
     }
   }
 
   companion object {
     private const val ACTIVATE_LIMIT_MS = 150L
     private const val CACHE_SIZE = 512
+    private const val MAX_ANCESTOR_DEPTH = 50
+    private val EMPTY_RESOLVED = Resolved(null, null)
 
     val EMPTY = ScriptRules(emptyList(), emptyList(), null) { null to null }
 
@@ -234,7 +451,7 @@ private constructor(
     private fun aspectsOf(rule: ScriptRule): List<RuleAspect> =
       listOfNotNull(
         RuleAspect.LABEL.takeIf { rule.label != null },
-        RuleAspect.SPEAK.takeIf { rule.speak != null || rule.hide != Hide.NONE },
+        RuleAspect.SPEAK.takeIf { rule.speak != null || rule.hide != Hide.NONE || rule.read.isNotEmpty() },
         RuleAspect.ROLE.takeIf { rule.role != null },
         RuleAspect.STATE.takeIf { rule.state != null },
         RuleAspect.HINT.takeIf { rule.hint != null },

@@ -37,6 +37,9 @@ interface ScriptHost {
 
   fun isHidden(node: AccessibilityNodeInfoCompat): Boolean
 
+  fun isGrouped(node: AccessibilityNodeInfoCompat): Boolean =
+    rule(node, RuleAspect.GROUP)?.group == true
+
   fun isSilenced(node: AccessibilityNodeInfoCompat): Boolean
 
   fun currentActivity(): String?
@@ -367,8 +370,7 @@ private class RuleOverrides(private val host: ScriptHost) : NodeOverrides.Source
   override fun heading(node: AccessibilityNodeInfoCompat): Boolean? =
     host.rule(node, RuleAspect.HEADING)?.heading
 
-  override fun grouped(node: AccessibilityNodeInfoCompat): Boolean =
-    host.rule(node, RuleAspect.GROUP)?.group == true
+  override fun grouped(node: AccessibilityNodeInfoCompat): Boolean = host.isGrouped(node)
 
   override fun order(node: AccessibilityNodeInfoCompat): NodeOverrides.Order? =
     host.rule(node, RuleAspect.ORDER)?.order

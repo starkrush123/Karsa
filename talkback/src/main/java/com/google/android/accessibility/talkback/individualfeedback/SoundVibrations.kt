@@ -186,6 +186,8 @@ object SoundVibrations {
       "auth_failed" to "auth_failed_pattern",
       "screen_hidden" to "screen_hidden_pattern",
       "screen_shown" to "screen_shown_pattern",
+      "karsa_paused" to "karsa_paused_pattern",
+      "karsa_resumed" to "karsa_resumed_pattern",
       // The braille display's sounds.
       "display_connected" to "display_connected_pattern",
       "display_disconnected" to "display_disconnected_pattern",

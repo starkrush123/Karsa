@@ -24,6 +24,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import org.json.JSONArray
 import org.json.JSONObject
+import party.iroiro.luajava.Lua
 
 class NodeBridge(private val showPasswords: Boolean) {
   private val nodes = LinkedHashMap<Int, AccessibilityNodeInfoCompat>(64, 0.75f, true)
@@ -32,6 +33,161 @@ class NodeBridge(private val showPasswords: Boolean) {
 
   fun node(handle: Int): AccessibilityNodeInfoCompat =
     nodes[handle] ?: apiError("That item is no longer available")
+
+  fun handleForNode(node: AccessibilityNodeInfoCompat?): Pair<Int, String?>? {
+    node ?: return null
+    return handleFor(node) to node.viewIdResourceName
+  }
+
+  fun findByIdHandle(
+    root: AccessibilityNodeInfoCompat,
+    id: String,
+    deadline: Long,
+  ): Pair<Int, String?>? =
+    NodeQuery(id = id).findIn(root, limit = 1, textOf = ::textOf, deadline = deadline)
+      .firstOrNull()
+      ?.let(::handleForNode)
+
+  /** Pushes one node property onto the Lua stack without serializing the full 45-field snapshot. */
+  fun pushProperty(
+    state: Lua,
+    handle: Int,
+    key: String,
+    pushText: (String) -> Unit,
+  ): Boolean {
+    val node = node(handle)
+    fun pushString(value: String?) {
+      if (value == null) state.pushNil() else pushText(value)
+    }
+    when (key) {
+      "handle" -> state.push(handle.toLong())
+      "text" -> pushString(textOf(node))
+      "contentDescription" -> pushString(node.contentDescription?.toString())
+      "hint" -> pushString(node.hintText?.toString())
+      "stateDescription" -> pushString(node.stateDescription?.toString())
+      "id" -> pushString(node.viewIdResourceName)
+      "className" -> pushString(node.className?.toString())
+      "role" -> pushString(ScriptRoles.appRole(node))
+      "packageName" -> pushString(node.packageName?.toString())
+      "windowId" -> state.push(node.windowId.toLong())
+      "bounds" -> {
+        val bounds = Rect().also(node::getBoundsInScreen)
+        state.createTable(0, 4)
+        state.push(bounds.left.toLong())
+        state.setField(-2, "left")
+        state.push(bounds.top.toLong())
+        state.setField(-2, "top")
+        state.push(bounds.right.toLong())
+        state.setField(-2, "right")
+        state.push(bounds.bottom.toLong())
+        state.setField(-2, "bottom")
+      }
+      "childCount" -> state.push(node.childCount.toLong())
+      "selectionStart" -> state.push(node.textSelectionStart.toLong())
+      "selectionEnd" -> state.push(node.textSelectionEnd.toLong())
+      "checkable" -> state.push(node.isCheckable)
+      "checked" -> state.push(node.isChecked)
+      "clickable" -> state.push(node.isClickable)
+      "longClickable" -> state.push(node.isLongClickable)
+      "focusable" -> state.push(node.isFocusable)
+      "focused" -> state.push(node.isFocused)
+      "accessibilityFocused" -> state.push(node.isAccessibilityFocused)
+      "selected" -> state.push(node.isSelected)
+      "enabled" -> state.push(node.isEnabled)
+      "editable" -> state.push(node.isEditable)
+      "password" -> state.push(node.isPassword)
+      "scrollable" -> state.push(node.isScrollable)
+      "visible" -> state.push(node.isVisibleToUser)
+      "heading" -> state.push(node.isHeading)
+      "actions" -> {
+        val list = node.actionList
+        state.createTable(list.size, 0)
+        var idx = 1
+        for (action in list) {
+          val label = action.label?.toString() ?: NAMES_BY_ID[action.id] ?: continue
+          state.createTable(0, 2)
+          state.push(action.id.toLong())
+          state.setField(-2, "id")
+          pushText(label)
+          state.setField(-2, "label")
+          state.rawSetI(-2, idx++)
+        }
+      }
+      "roleDescription" -> pushString(node.roleDescription?.toString())
+      "error" -> pushString(node.error?.toString())
+      "tooltip" -> pushString(node.tooltipText?.toString())
+      "paneTitle" -> pushString(node.paneTitle?.toString())
+      "containerTitle" -> pushString(node.containerTitle?.toString())
+      "uniqueId" -> pushString(node.uniqueId)
+      "multiLine" -> state.push(node.isMultiLine)
+      "maxTextLength" -> {
+        val max = node.maxTextLength
+        if (max >= 0) state.push(max.toLong()) else state.pushNil()
+      }
+      "inputType" -> state.push(node.inputType.toLong())
+      "dismissable" -> state.push(node.isDismissable)
+      "contentInvalid" -> state.push(node.isContentInvalid)
+      "textSelectable" -> state.push(node.isTextSelectable)
+      "importantForAccessibility" -> state.push(node.isImportantForAccessibility)
+      "screenReaderFocusable" -> state.push(node.isScreenReaderFocusable)
+      "liveRegion" -> pushString(LIVE_REGIONS[node.liveRegion])
+      "drawingOrder" -> state.push(node.drawingOrder.toLong())
+      "range" -> {
+        val range = node.rangeInfo
+        if (range == null) {
+          state.pushNil()
+        } else {
+          state.createTable(0, 4)
+          state.push(range.min.toDouble() as Number)
+          state.setField(-2, "min")
+          state.push(range.max.toDouble() as Number)
+          state.setField(-2, "max")
+          state.push(range.current.toDouble() as Number)
+          state.setField(-2, "current")
+          pushString(RANGE_TYPES[range.type])
+          state.setField(-2, "type")
+        }
+      }
+      "collection" -> {
+        val collection = node.collectionInfo
+        if (collection == null) {
+          state.pushNil()
+        } else {
+          state.createTable(0, 3)
+          if (collection.rowCount >= 0) state.push(collection.rowCount.toLong()) else state.pushNil()
+          state.setField(-2, "rows")
+          if (collection.columnCount >= 0) state.push(collection.columnCount.toLong()) else state.pushNil()
+          state.setField(-2, "columns")
+          state.push(collection.isHierarchical)
+          state.setField(-2, "hierarchical")
+        }
+      }
+      "collectionItem" -> {
+        val item = node.collectionItemInfo
+        if (item == null) {
+          state.pushNil()
+        } else {
+          state.createTable(0, 7)
+          state.push((item.rowIndex + 1).toLong())
+          state.setField(-2, "row")
+          state.push((item.columnIndex + 1).toLong())
+          state.setField(-2, "column")
+          state.push(item.rowSpan.toLong())
+          state.setField(-2, "rowSpan")
+          state.push(item.columnSpan.toLong())
+          state.setField(-2, "columnSpan")
+          state.push(item.isHeading)
+          state.setField(-2, "heading")
+          pushString(item.rowTitle)
+          state.setField(-2, "rowTitle")
+          pushString(item.columnTitle)
+          state.setField(-2, "columnTitle")
+        }
+      }
+      else -> state.pushNil()
+    }
+    return true
+  }
 
   fun snapshot(node: AccessibilityNodeInfoCompat?): Any {
     node ?: return JSONObject.NULL

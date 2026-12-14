@@ -55,12 +55,36 @@ class LuaEngine(private val host: Host, private val withJava: Boolean) : Closeab
 
     /** Whether the script's current call has run out of time. */
     fun isOvertime(): Boolean
+
+    /** Whether this host supports lazy node handles and direct stack lookups. */
+    val supportsFastNodes: Boolean
+      get() = false
+
+    /** Pushes a single property of lazy node [handle] onto [state]. Throws [ScriptError] on error. */
+    fun pushNodeProperty(state: Lua, handle: Int, key: String, pushText: (String) -> Unit): Boolean =
+      false
+
+    /** Finds the first matching node by ID under [handle] (or active root if 0). */
+    fun findNodeById(handle: Int, id: String): Pair<Int, String?>? = null
+
+    /** Full JSON snapshot of lazy node [handle], used only if Lua calls `pairs` or `json.encode`. */
+    fun nodeSnapshotJson(handle: Int): String? = null
   }
+
+  /** Actions returned directly from Lua `onActions` without JSON serialization. */
+  class OfferedActions(
+    val offer: Int,
+    val titles: List<String>,
+    val first: Set<String>,
+  )
 
   /** An error the script raised, or that stopped it. */
   class ScriptError(message: String, val interrupted: Boolean = false) : Exception(message)
 
   private var lua: Lua? = Lua54()
+
+  /** Reusable direct buffer for non-ASCII UTF-8 strings so hot paths avoid native allocations. */
+  private var utf8Buffer: ByteBuffer = ByteBuffer.allocateDirect(INITIAL_UTF8_BUFFER_BYTES)
 
   /** The allocator's budget for the state, or 0 when there is none. */
   private var memory = 0L
@@ -94,7 +118,16 @@ class LuaEngine(private val host: Host, private val withJava: Boolean) : Closeab
         state.push(overtimeFunction)
         state.push(withJava)
         state.push(memoryLimitBytes / 1024)
-        enforcingMemory { state.pCall(5, 0) }
+        if (host.supportsFastNodes) {
+          state.push(nodePropFunction)
+          state.push(nodeFindIdFunction)
+          state.push(nodeMaterializeFunction)
+        } else {
+          state.pushNil()
+          state.pushNil()
+          state.pushNil()
+        }
+        enforcingMemory { state.pCall(8, 0) }
       }
     }
   }
@@ -108,6 +141,76 @@ class LuaEngine(private val host: Host, private val withJava: Boolean) : Closeab
   /** Calls the prelude's dispatcher with an event as JSON, and returns its answer, if any. */
   @Throws(ScriptError::class)
   fun dispatch(json: String): String? = callGlobal("__sf_dispatch", "dispatch", json)
+
+  /**
+   * Calls the prelude's focus hook directly on the Lua stack with a lazy node handle, avoiding
+   * full node snapshots and JSON serialization on every swipe.
+   */
+  @Throws(ScriptError::class)
+  fun dispatchFocus(handle: Int?, viewId: String?, text: String): String? {
+    val state = open()
+    synchronized(state.mainState) {
+      return run(state, "focus") {
+        val top = state.top
+        state.getGlobal("__sf_dispatch_focus")
+        if (handle == null) state.pushNil() else state.push(handle.toLong())
+        if (viewId == null) state.pushNil() else pushText(state, viewId)
+        pushText(state, text)
+        enforcingMemory { state.pCall(3, 1) }
+        val result = if (state.isString(-1)) readText(state, -1) else null
+        state.top = top
+        result
+      }
+    }
+  }
+
+  /**
+   * Calls the prelude's `onActions` hook directly on the Lua stack with a lazy node handle,
+   * returning null when no actions are offered.
+   */
+  @Throws(ScriptError::class)
+  fun dispatchActions(handle: Int?, viewId: String?): OfferedActions? {
+    val state = open()
+    synchronized(state.mainState) {
+      return run(state, "actions") {
+        val top = state.top
+        state.getGlobal("__sf_dispatch_actions")
+        if (handle == null) state.pushNil() else state.push(handle.toLong())
+        if (viewId == null) state.pushNil() else pushText(state, viewId)
+        enforcingMemory { state.pCall(2, 3) }
+        val result =
+          if (state.isNil(top + 1)) {
+            null
+          } else {
+            val offer = state.toInteger(top + 1).toInt()
+            val titles = readStringList(state, top + 2)
+            val first = readStringList(state, top + 3).toHashSet()
+            if (titles.isEmpty()) null else OfferedActions(offer, titles, first)
+          }
+        state.top = top
+        result
+      }
+    }
+  }
+
+  private fun readStringList(state: Lua, tableIndex: Int): List<String> {
+    if (!state.isTable(tableIndex)) return emptyList()
+    val result = ArrayList<String>(4)
+    var i = 1
+    while (true) {
+      state.rawGetI(tableIndex, i)
+      if (state.isNil(-1)) {
+        state.pop(1)
+        break
+      }
+      if (state.isString(-1)) {
+        readText(state, -1)?.let(result::add)
+      }
+      state.pop(1)
+      i++
+    }
+    return result
+  }
 
   override fun close() {
     val state = lua ?: return
@@ -176,11 +279,33 @@ class LuaEngine(private val host: Host, private val withJava: Boolean) : Closeab
 
   private fun utf8(text: String): ByteBuffer {
     val bytes = text.toByteArray()
-    return ByteBuffer.allocateDirect(bytes.size).put(bytes).also { it.flip() }
+    if (bytes.size > MAX_REUSED_UTF8_BUFFER_BYTES) {
+      return ByteBuffer.allocateDirect(bytes.size).put(bytes).also { it.flip() }
+    }
+    if (utf8Buffer.capacity() < bytes.size) {
+      utf8Buffer = ByteBuffer.allocateDirect(maxOf(bytes.size, utf8Buffer.capacity() * 2))
+    }
+    utf8Buffer.clear()
+    utf8Buffer.put(bytes)
+    utf8Buffer.flip()
+    return utf8Buffer
   }
 
   private fun pushText(state: Lua, text: String) {
-    state.push(utf8(text))
+    // Plain non-NUL ASCII matches Modified UTF-8 exactly, skipping ByteBuffer encoding.
+    if (isPlainAscii(text)) {
+      state.push(text)
+    } else {
+      state.push(utf8(text))
+    }
+  }
+
+  private fun isPlainAscii(text: String): Boolean {
+    for (i in 0 until text.length) {
+      val c = text[i].code
+      if (c == 0 || c > 0x7F) return false
+    }
+    return true
   }
 
   private fun readText(state: Lua, index: Int): String? {
@@ -212,6 +337,74 @@ class LuaEngine(private val host: Host, private val withJava: Boolean) : Closeab
     return 2
   }
 
+  private val nodePropFunction = JFunction { state ->
+    inJava {
+      val handle = state.toInteger(1).toInt()
+      val key = readText(state, 2).orEmpty()
+      try {
+        state.push(true)
+        if (!host.pushNodeProperty(state, handle, key) { pushText(state, it) }) {
+          state.pushNil()
+        }
+      } catch (e: ScriptError) {
+        state.pop(1)
+        state.push(false)
+        pushText(state, e.message.orEmpty())
+      } catch (e: RuntimeException) {
+        state.pop(1)
+        state.push(false)
+        pushText(state, e.message ?: e.toString())
+      }
+      2
+    }
+  }
+
+  private val nodeFindIdFunction = JFunction { state ->
+    inJava {
+      val handle = if (state.isNil(1)) 0 else state.toInteger(1).toInt()
+      val id = readText(state, 2).orEmpty()
+      try {
+        val found = host.findNodeById(handle, id)
+        state.push(true)
+        if (found == null) {
+          state.pushNil()
+          state.pushNil()
+        } else {
+          state.push(found.first.toLong())
+          val foundId = found.second
+          if (foundId == null) state.pushNil() else pushText(state, foundId)
+        }
+      } catch (e: ScriptError) {
+        state.push(false)
+        pushText(state, e.message.orEmpty())
+        state.pushNil()
+      } catch (e: RuntimeException) {
+        state.push(false)
+        pushText(state, e.message ?: e.toString())
+        state.pushNil()
+      }
+      3
+    }
+  }
+
+  private val nodeMaterializeFunction = JFunction { state ->
+    inJava {
+      val handle = state.toInteger(1).toInt()
+      try {
+        val json = host.nodeSnapshotJson(handle)
+        state.push(true)
+        if (json == null) state.pushNil() else pushText(state, json)
+      } catch (e: ScriptError) {
+        state.push(false)
+        pushText(state, e.message.orEmpty())
+      } catch (e: RuntimeException) {
+        state.push(false)
+        pushText(state, e.message ?: e.toString())
+      }
+      2
+    }
+  }
+
   // Gives a Lua file's text from the script's package, or nothing.
   private val moduleFunction = JFunction { state ->
     inJava {
@@ -235,6 +428,8 @@ class LuaEngine(private val host: Host, private val withJava: Boolean) : Closeab
 
   companion object {
     private const val TAG = "LuaEngine"
+    private const val INITIAL_UTF8_BUFFER_BYTES = 8 * 1024
+    private const val MAX_REUSED_UTF8_BUFFER_BYTES = 64 * 1024
 
     /** Raised by the prelude's hook. The script can't catch either. */
     const val OUT_OF_TIME = "The script ran out of time"

@@ -113,11 +113,15 @@ class ScriptItemActions(
       }
 
   private fun fromScripts(node: AccessibilityNodeInfoCompat): List<ScriptItemAction> {
-    val chain = scripts.ifEmpty { return emptyList() }
+    val viewId = node.viewIdResourceName
+    val chain =
+      scripts.filter { it.matchesHookFilter(HOOK, viewId) }.ifEmpty { return emptyList() }
     if (ScriptThread.heldUpFor(WAIT_MS)) return emptyList()
     @Suppress("DEPRECATION") val copy = AccessibilityNodeInfoCompat.obtain(node)
     return handler
-      .await(WAIT_MS, HOOK) { chain.filter { it.isLoaded }.flatMap { offer(it, copy) } }
+      .await(WAIT_MS, HOOK, atFrontOfQueue = true) {
+        chain.filter { it.isLoaded }.flatMap { offer(it, copy) }
+      }
       .orEmpty()
   }
 
@@ -125,13 +129,10 @@ class ScriptItemActions(
     runtime: ScriptRuntime,
     node: AccessibilityNodeInfoCompat,
   ): List<ScriptItemAction> {
-    val data = jsonObject("node" to runtime.snapshotIfAllowed(node))
-    val result = runtime.dispatch(HOOK, data, LIMIT_MS)?.let(::JSONObject) ?: return emptyList()
-    val offer = result.optInt("offer")
-    val first = result.optJSONArray("first").strings().toSet()
-    return result.optJSONArray("titles").strings().map { title ->
-      val chosen = jsonObject("offer" to offer, "title" to title)
-      ScriptItemAction(title, title in first) {
+    val offered = runtime.dispatchActions(node, LIMIT_MS) ?: return emptyList()
+    return offered.titles.map { title ->
+      val chosen = jsonObject("offer" to offered.offer, "title" to title)
+      ScriptItemAction(title, title in offered.first) {
         handler.post { runtime.dispatch("runAction", chosen) }
       }
     }

@@ -27,7 +27,7 @@ Scripts run on phones and tablets. Watches and TVs don't run scripts.
 
 ### API versions
 
-This document describes script API version 7. `sf.apiVersion` gives the version of the Karsa a script runs in. Items added after version 1 are marked with the version that added them, such as *Version 2*. Set `minApiVersion` in the manifest to the highest version marked on anything the script uses. Versions 2 to 7 only add to version 1; nothing a version 1 script uses has changed.
+This document describes script API version 8. `sf.apiVersion` gives the version of the Karsa a script runs in. Items added after version 1 are marked with the version that added them, such as *Version 2*. Set `minApiVersion` in the manifest to the highest version marked on anything the script uses. Versions 2 to 8 only add to version 1; nothing a version 1 script uses has changed.
 
 ## Write your first script
 
@@ -449,7 +449,7 @@ stop() -- removes it
 
 | Hook | Called | Arguments | Permission |
 |---|---|---|---|
-| `sf.onFocus` | Before Karsa speaks a focused item. | The item, and the text Karsa will say. | `screen` |
+| `sf.onFocus` | Before Karsa speaks a focused item. *Version 8:* accepts an optional `{ id, idContains }` filter table before the function to skip non-matching items without waking Lua. | The item, and the text Karsa will say. | `screen` |
 | `sf.onSpeech` | Before Karsa says anything. | The text. | `speech` |
 | `sf.onNotification` | Before Karsa speaks a notification or toast of any app. | `{ package, toast, title, text, category }`, and the text. `toast` is `true` for a toast. | `notifications` |
 | `sf.onAnnouncement` | Before Karsa speaks an announcement of an app the script runs in. | `{ package, text }`, and the text. | `screen` |
@@ -464,7 +464,7 @@ stop() -- removes it
 | `sf.onEvent` | For every accessibility event in every app. | `{ type, package, className, text, contentDescription, beforeText, password, windowId, time }`, with `changeTypes` for content and window changes, and `notification` (as given to `onNotification`) for notifications. `type` is the event type in lower camel case, such as `'viewClicked'` or `'windowStateChanged'`. | `events` |
 | `sf.onSettingChange` | When one of the settings of the script changes, by the user or by `sf.settings.set`. | The key and the new value. | none |
 | `sf.onButton` | When the user presses a button setting of the script. | The key. | none |
-| `sf.onActions` | When Karsa builds the Actions menu for an item. | The item. Return a list of `{ title, run }`. | `input` |
+| `sf.onActions` | When Karsa builds the Actions menu for an item. *Version 8:* accepts an optional `{ id, idContains }` filter table before the function to skip non-matching items without waking Lua. | The item. Return a list of `{ title, run }`. | `input` |
 
 `node` is the item the event came from, or `nil`. The text of a password field is `nil` without the `passwords` permission. Hooks with `node` get events only from the apps the script runs in. Events from Karsa itself never reach scripts. Karsa drops `onEvent` events while 100 are waiting for the script.
 

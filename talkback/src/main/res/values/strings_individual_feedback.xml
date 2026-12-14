@@ -85,6 +85,10 @@
     <string name="individual_sound_screen_hidden">Screen hidden</string>
     <!-- Sound played when Karsa shows the screen again after hiding it. [CHAR LIMIT=60] -->
     <string name="individual_sound_screen_shown">Screen shown</string>
+    <!-- Sound played when Karsa is paused. [CHAR LIMIT=60] -->
+    <string name="individual_sound_karsa_paused" tools:ignore="MissingTranslation">Karsa paused</string>
+    <!-- Sound played when Karsa resumes from pause. [CHAR LIMIT=60] -->
+    <string name="individual_sound_karsa_resumed" tools:ignore="MissingTranslation">Karsa resumed</string>
     <!-- Sound played while waiting for a result to load. [CHAR LIMIT=60] -->
     <string name="individual_sound_loading">Loading</string>
     <!-- Sound played while the on-device AI model loads, before it describes an image. [CHAR LIMIT=60] -->

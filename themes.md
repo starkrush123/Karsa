@@ -183,6 +183,8 @@ play is left out when the theme is installed, and Karsa says so.
 | `auth_failed` | Lock screen or biometric authentication failed (no sound by default in Karsa's theme) |
 | `screen_hidden` | The screen is hidden |
 | `screen_shown` | The hidden screen is shown again |
+| `karsa_paused` | Karsa is paused |
+| `karsa_resumed` | Karsa resumes from pause |
 | `loading` | Loading |
 | `model_loading` | The on-device AI model loading |
 | `browse_mode_on_v4_2` | Browse mode on |

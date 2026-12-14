@@ -1890,6 +1890,50 @@
         <item>40</item><!-- delayMs -->
     </integer-array>
 
+    <!-- Karsa paused: a firm click followed by a soft descending fall. -->
+    <integer-array name="karsa_paused_pattern">
+        <item>0</item>
+        <item>22</item>
+        <item>44</item>
+        <item>14</item>
+        <item>-9998</item><!-- AMPLITUDES: ms, amplitude -->
+        <item>12</item>
+        <item>145</item>
+        <item>44</item>
+        <item>0</item>
+        <item>14</item>
+        <item>95</item>
+        <item>-9999</item><!-- SENTINEL SEPARATOR -->
+        <item>1</item><!-- CLICK -->
+        <item>210</item><!-- scale -->
+        <item>0</item><!-- delayMs -->
+        <item>6</item><!-- QUICK_FALL -->
+        <item>155</item><!-- scale -->
+        <item>44</item><!-- delayMs -->
+    </integer-array>
+
+    <!-- Karsa resumed: a light tick followed by a crisp rising click. -->
+    <integer-array name="karsa_resumed_pattern">
+        <item>0</item>
+        <item>14</item>
+        <item>44</item>
+        <item>22</item>
+        <item>-9998</item><!-- AMPLITUDES: ms, amplitude -->
+        <item>14</item>
+        <item>95</item>
+        <item>44</item>
+        <item>0</item>
+        <item>12</item>
+        <item>145</item>
+        <item>-9999</item><!-- SENTINEL SEPARATOR -->
+        <item>7</item><!-- TICK -->
+        <item>155</item><!-- scale -->
+        <item>0</item><!-- delayMs -->
+        <item>4</item><!-- QUICK_RISE -->
+        <item>210</item><!-- scale -->
+        <item>44</item><!-- delayMs -->
+    </integer-array>
+
     <!-- Braille keyboard calibrated: four quick taps. -->
     <integer-array name="calibration_done_pattern">
         <item>0</item>

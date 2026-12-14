@@ -18,6 +18,7 @@ package com.google.android.accessibility.talkback.scripting
 
 import android.os.Handler
 import android.os.SystemClock
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import org.json.JSONObject
 
 class ScriptSpeechHooks(
@@ -41,6 +42,47 @@ class ScriptSpeechHooks(
   }
 
   fun hasListeners(hook: String): Boolean = ready() && chains[hook].orEmpty().isNotEmpty()
+
+  /**
+   * Fast path for `onFocus`: filters by view ID on the main thread before waking the script
+   * thread, and dispatches lazy node handles directly on the Lua stack without JSON serialization.
+   */
+  fun rewriteFocus(node: AccessibilityNodeInfoCompat, input: String): String? {
+    if (!ready()) return null
+    val viewId = node.viewIdResourceName
+    val chain =
+      chains["focus"].orEmpty().filter { it.matchesHookFilter("focus", viewId) }.ifEmpty {
+        return null
+      }
+    if (ScriptThread.heldUpFor(WAIT_MS)) return null
+    @Suppress("DEPRECATION") val copy = AccessibilityNodeInfoCompat.obtain(node)
+    val deadline = SystemClock.uptimeMillis() + WAIT_MS
+    return handler.await(WAIT_MS, "focus", atFrontOfQueue = true) {
+      if (ready()) runFocusChain(chain, copy, input, deadline) else null
+    }
+  }
+
+  private fun runFocusChain(
+    chain: List<ScriptRuntime>,
+    node: AccessibilityNodeInfoCompat,
+    input: String,
+    deadline: Long,
+  ): String? {
+    val handlerName = ScriptRuntime.handlerName("focus")
+    return rewriteSpeechChain(input, chain.filter { it.isLoaded }, deadline) { runtime, text, budget ->
+      val remaining = minOf(budget, deadline - SystemClock.uptimeMillis())
+      if (remaining <= 0) return@rewriteSpeechChain null
+      val result = runtime.dispatchFocus(node, text, remaining)
+      if (SystemClock.uptimeMillis() >= deadline) {
+        runtime.warnOnce("slow focus", "$handlerName exceeded the speech-hook deadline")
+      }
+      when {
+        result == null -> null
+        !runtime.allowed(ScriptPermission.SPEECH, "Changing speech from $handlerName") -> null
+        else -> result
+      }
+    }
+  }
 
   fun rewrite(
     hook: String,

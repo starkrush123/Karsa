@@ -50,6 +50,7 @@ import com.google.android.accessibility.talkback.touchlock.TouchLock
 import com.google.android.accessibility.utils.output.OutputMute
 import org.json.JSONArray
 import org.json.JSONObject
+import party.iroiro.luajava.Lua
 
 class ScriptRuntime(
   val script: InstalledScript,
@@ -67,6 +68,8 @@ class ScriptRuntime(
 
   var commands: Set<String> = emptySet()
     private set
+
+  @Volatile private var hookFilters: Map<String, HookNodeFilter> = emptyMap()
 
   private val addedRules = LinkedHashMap<Int, ScriptRule>()
   private var nextRule = 1
@@ -123,6 +126,53 @@ class ScriptRuntime(
       if (script.manifest.onDemand) manager.scheduleOnDemandRelease()
     }
   }
+
+  /** Fast-path focus hook dispatch passing a lazy node handle directly on the Lua stack. */
+  fun dispatchFocus(
+    node: AccessibilityNodeInfoCompat,
+    text: String,
+    timeLimitMs: Long,
+  ): String? {
+    val runtime = lua?.takeUnless { it.isClosed || manager.isClosed } ?: return null
+    val handlePair = if (script.has(SCREEN)) nodes.handleForNode(node) else null
+    return try {
+      ScriptThread.busy(id) {
+        timed(timeLimitMs) {
+          runtime.dispatchFocus(handlePair?.first, handlePair?.second, text)
+        }
+      }
+    } catch (e: LuaEngine.ScriptError) {
+      manager.onScriptError(this, "focus: ${e.message}", e.interrupted)
+      null
+    } finally {
+      if (script.manifest.onDemand) manager.scheduleOnDemandRelease()
+    }
+  }
+
+  /** Fast-path `onActions` dispatch passing a lazy node handle directly on the Lua stack. */
+  fun dispatchActions(
+    node: AccessibilityNodeInfoCompat,
+    timeLimitMs: Long,
+  ): LuaEngine.OfferedActions? {
+    val runtime = lua?.takeUnless { it.isClosed || manager.isClosed } ?: return null
+    val handlePair = if (script.has(SCREEN)) nodes.handleForNode(node) else null
+    return try {
+      ScriptThread.busy(id) {
+        timed(timeLimitMs) {
+          runtime.dispatchActions(handlePair?.first, handlePair?.second)
+        }
+      }
+    } catch (e: LuaEngine.ScriptError) {
+      manager.onScriptError(this, "actions: ${e.message}", e.interrupted)
+      null
+    } finally {
+      if (script.manifest.onDemand) manager.scheduleOnDemandRelease()
+    }
+  }
+
+  /** Returns whether [viewId] can match any registered listener for [hook] before waking Lua. */
+  fun matchesHookFilter(hook: String, viewId: String?): Boolean =
+    hookFilters[hook]?.matches(viewId) ?: true
 
   fun notify(hook: String, data: Any?, timeLimitMs: Long = CALL_LIMIT_MS): String? =
     if (hook in hooks) dispatch(hook, data, timeLimitMs) else null
@@ -185,6 +235,32 @@ class ScriptRuntime(
 
   override fun isOvertime(): Boolean = SystemClock.uptimeMillis() > deadline
 
+  override val supportsFastNodes: Boolean = true
+
+  override fun pushNodeProperty(
+    state: Lua,
+    handle: Int,
+    key: String,
+    pushText: (String) -> Unit,
+  ): Boolean {
+    requirePermission(SCREEN)
+    apiCheck(!manager.inBacktalk) { "Scripts can't use ${SCREEN.key} on Karsa's own screens" }
+    return nodes.pushProperty(state, handle, key, pushText)
+  }
+
+  override fun findNodeById(handle: Int, id: String): Pair<Int, String?>? {
+    requirePermission(SCREEN)
+    apiCheck(!manager.inBacktalk) { "Scripts can't use ${SCREEN.key} on Karsa's own screens" }
+    val root = if (handle == 0) manager.activeRoot() else nodes.node(handle)
+    return root?.let { nodes.findByIdHandle(it, id, deadline) }
+  }
+
+  override fun nodeSnapshotJson(handle: Int): String? {
+    requirePermission(SCREEN)
+    apiCheck(!manager.inBacktalk) { "Scripts can't use ${SCREEN.key} on Karsa's own screens" }
+    return jsonOf(nodes.snapshot(nodes.node(handle)))
+  }
+
   override fun call(method: String, json: String?): String? {
     val call = calls[method] ?: apiError("Karsa has no $method")
     call.permission?.let(::requirePermission)
@@ -210,6 +286,7 @@ class ScriptRuntime(
     on("hooks") {
       hooks = it.optJSONArray("names").strings().toSet()
       commands = it.optJSONArray("commands").strings().toSet()
+      hookFilters = HookNodeFilter.parseAll(it.optJSONObject("filters"))
       manager.onHooksChanged()
     }
     on("manifest") { JSONObject(script.manifest.json) }
@@ -524,7 +601,11 @@ class ScriptRuntime(
     }
     on("node.parent", SCREEN) { nodes.snapshot(node(it).parent) }
     on("node.children", SCREEN) { nodes.children(handle(it)) }
-    on("node.refresh", SCREEN) { args -> nodes.snapshot(node(args).takeIf { it.refresh() }) }
+    on("node.refresh", SCREEN) { args ->
+      val target = node(args)
+      SubtreeIndex.invalidate(target)
+      nodes.snapshot(target.takeIf { it.refresh() })
+    }
     on("node.action", ACTIONS) { args ->
       resolved(performAction(node(args), args.opt("action"), args.optJSONObject("args")))
     }

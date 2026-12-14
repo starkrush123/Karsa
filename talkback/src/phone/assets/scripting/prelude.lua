@@ -17,7 +17,7 @@ the License.
 -- Runs once in each script's Lua state, before the script. It builds the table the script runs
 -- in, with the sf API, and keeps everything else, including the host functions, out of reach.
 
-local host_call, read_module, overtime, with_java, memory_kb = ...
+local host_call, read_module, overtime, with_java, memory_kb, host_node_prop, host_node_find_id, host_node_materialize = ...
 
 local G = _G
 local assert, error, getmetatable, ipairs, next, pairs, pcall, rawequal, rawget, rawlen, rawset,
@@ -70,6 +70,7 @@ sethook(hook, '', HOOK_COUNT)
 -- JSON. Only text crosses to Karsa.
 
 local json = {}
+local materialize_node
 
 local escapes = {
   ['"'] = '\\"', ['\\'] = '\\\\', ['\b'] = '\\b', ['\f'] = '\\f', ['\n'] = '\\n', ['\r'] = '\\r',
@@ -120,6 +121,9 @@ local function encode(value, depth, out)
     if depth > 64 then
       error('The value is nested too deeply', 0)
     end
+    if rawget(value, '__lazy') and materialize_node then
+      materialize_node(value)
+    end
     if is_array(value) then
       out[#out + 1] = '['
       for i = 1, rawlen(value) do
@@ -134,7 +138,7 @@ local function encode(value, depth, out)
       local first = true
       for k, v in pairs(value) do
         local tk = type(k)
-        if (tk == 'string' or tk == 'number') and type(v) ~= 'function' then
+        if k ~= '__lazy' and k ~= '__miss' and (tk == 'string' or tk == 'number') and type(v) ~= 'function' then
           if not first then
             out[#out + 1] = ','
           end
@@ -639,8 +643,83 @@ env._G = env
 -- Items.
 
 local Node = {}
-Node.__index = Node
 Node.__metatable = false
+
+materialize_node = function(self)
+  if not rawget(self, '__lazy') then
+    return self
+  end
+  rawset(self, '__lazy', nil)
+  rawset(self, '__miss', nil)
+  if not host_node_materialize then
+    return self
+  end
+  local ok, raw = host_node_materialize(rawget(self, 'handle'))
+  if not ok then
+    error(raw, 3)
+  end
+  if raw then
+    local full = json.decode(raw)
+    if type(full) == 'table' then
+      for k, v in next, full do
+        rawset(self, k, v)
+      end
+    end
+  end
+  return self
+end
+
+Node.__index = function(self, key)
+  local method = Node[key]
+  if method ~= nil then
+    return method
+  end
+  if rawget(self, '__lazy') and host_node_prop then
+    local miss = rawget(self, '__miss')
+    if miss and miss[key] then
+      return nil
+    end
+    local ok, value = host_node_prop(rawget(self, 'handle'), tostring(key))
+    if not ok then
+      error(value, 2)
+    end
+    if value == nil then
+      if not miss then
+        miss = {}
+        rawset(self, '__miss', miss)
+      end
+      miss[key] = true
+      return nil
+    end
+    rawset(self, key, value)
+    return value
+  end
+  return nil
+end
+
+Node.__pairs = function(self)
+  materialize_node(self)
+  local snapshot = {}
+  for k, v in next, self do
+    if k ~= '__lazy' and k ~= '__miss' then
+      snapshot[k] = v
+    end
+  end
+  return next, snapshot, nil
+end
+
+local function lazy_node(handle, view_id)
+  if not handle then
+    return nil
+  end
+  local t = { handle = handle, __lazy = true }
+  if view_id ~= nil then
+    t.id = view_id
+  else
+    t.__miss = { id = true }
+  end
+  return setmetatable(t, Node)
+end
 
 local function node(snapshot)
   if type(snapshot) ~= 'table' then
@@ -662,6 +741,30 @@ local function query_of(query)
     return { id = query }
   end
   return query or {}
+end
+
+local function simple_id_query(query)
+  if type(query) == 'string' then
+    return query ~= '' and query or nil
+  end
+  if type(query) == 'table' then
+    local id = rawget(query, 'id')
+    if type(id) == 'string' and id ~= '' then
+      local first_k = next(query)
+      if first_k == 'id' and next(query, first_k) == nil then
+        return id
+      end
+    end
+  end
+  return nil
+end
+
+local function find_id_fast(root_handle, id)
+  local ok, found_handle, found_id = host_node_find_id(root_handle, id)
+  if not ok then
+    error(found_handle, 3)
+  end
+  return lazy_node(found_handle, found_id)
 end
 
 local function find_nodes(query, limit, root)
@@ -693,6 +796,12 @@ function Node:refresh()
 end
 
 function Node:find(query)
+  if host_node_find_id then
+    local id = simple_id_query(query)
+    if id then
+      return find_id_fast(self.handle, id)
+    end
+  end
   return node(find_nodes(query, 1, self.handle)[1])
 end
 
@@ -798,31 +907,157 @@ local function handler_name(name)
   return 'on' .. upper(sub(name, 1, 1)) .. sub(name, 2)
 end
 
+local FILTERABLE_HOOKS = { focus = true, actions = true }
+
+local function normalize_string_list(value)
+  if type(value) == 'string' then
+    return value ~= '' and { value } or nil
+  end
+  if type(value) == 'table' then
+    local out = {}
+    for _, item in ipairs(value) do
+      if type(item) == 'string' and item ~= '' then
+        out[#out + 1] = item
+      end
+    end
+    return #out > 0 and out or nil
+  end
+  return nil
+end
+
+local function parse_hook_filter(raw)
+  if type(raw) ~= 'table' then
+    return nil
+  end
+  local ids = normalize_string_list(raw.id)
+  local id_contains = normalize_string_list(raw.idContains)
+  if not ids and not id_contains then
+    return nil
+  end
+  local full_set, short_set
+  if ids then
+    full_set, short_set = {}, {}
+    for _, id in ipairs(ids) do
+      if find(id, ':', 1, true) then
+        full_set[id] = true
+      else
+        short_set[id] = true
+      end
+    end
+  end
+  return {
+    id = ids,
+    idContains = id_contains,
+    full_set = full_set,
+    short_set = short_set,
+  }
+end
+
+local function short_view_id(full_id)
+  if not full_id then
+    return nil
+  end
+  local idx = find(full_id, ':id/', 1, true)
+  return idx and sub(full_id, idx + 4) or full_id
+end
+
+local function hook_matches(filter, view_id)
+  if not filter then
+    return true
+  end
+  if not view_id then
+    return false
+  end
+  if filter.full_set and filter.full_set[view_id] then
+    return true
+  end
+  if filter.short_set then
+    local short = short_view_id(view_id)
+    if short and filter.short_set[short] then
+      return true
+    end
+  end
+  if filter.idContains then
+    for _, part in ipairs(filter.idContains) do
+      if find(view_id, part, 1, true) then
+        return true
+      end
+    end
+  end
+  return false
+end
+
+local function merged_hook_filter(list)
+  if #list == 0 then
+    return nil
+  end
+  local ids, contains_list = {}, {}
+  for _, entry in ipairs(list) do
+    local f = entry.filter
+    if not f then
+      return nil
+    end
+    if f.id then
+      for _, id in ipairs(f.id) do
+        ids[#ids + 1] = id
+      end
+    end
+    if f.idContains then
+      for _, part in ipairs(f.idContains) do
+        contains_list[#contains_list + 1] = part
+      end
+    end
+  end
+  local spec = {}
+  if #ids > 0 then spec.id = ids end
+  if #contains_list > 0 then spec.idContains = contains_list end
+  return next(spec) ~= nil and spec or nil
+end
+
 local function sync_hooks()
-  local names, ids = {}, {}
+  local names, ids, filters = {}, {}, {}
   for _, name in ipairs(HOOKS) do
-    if #handlers[name] > 0 then
+    local list = handlers[name]
+    if #list > 0 then
       names[#names + 1] = name
+      if FILTERABLE_HOOKS[name] then
+        local merged = merged_hook_filter(list)
+        if merged then
+          filters[name] = merged
+        end
+      end
     end
   end
   for id in pairs(commands) do
     ids[#ids + 1] = id
   end
   sort(ids)
-  send('hooks', { names = names, commands = ids })
+  local payload = { names = names, commands = ids }
+  if next(filters) ~= nil then
+    payload.filters = filters
+  end
+  send('hooks', payload)
 end
 
 local function listen(name)
-  return function(fn)
+  return function(first, second)
+    local filter, fn
+    if FILTERABLE_HOOKS[name] and type(first) == 'table' and type(second) == 'function' then
+      filter = parse_hook_filter(first)
+      fn = second
+    else
+      fn = first
+    end
     if type(fn) ~= 'function' then
       error(handler_name(name) .. ' needs a function', 2)
     end
     local list = handlers[name]
-    list[#list + 1] = fn
+    local entry = { fn = fn, filter = filter }
+    list[#list + 1] = entry
     sync_hooks()
     return function()
-      for i, f in ipairs(list) do
-        if f == fn then
+      for i, item in ipairs(list) do
+        if item == entry then
           remove(list, i)
           sync_hooks()
           return
@@ -870,8 +1105,8 @@ local function call_now(where, fn, ...)
 end
 
 local function notify(name, ...)
-  for _, fn in ipairs(handlers[name]) do
-    spawn(handler_name(name), fn, ...)
+  for _, entry in ipairs(handlers[name]) do
+    spawn(handler_name(name), entry.fn, ...)
   end
 end
 
@@ -899,10 +1134,12 @@ local function speech_of(result, text)
   return concat(parts, ' ')
 end
 
-local function rewrite(name, args_of, input)
+local function rewrite(name, args_of, input, view_id)
   local text = input
-  for _, fn in ipairs(handlers[name]) do
-    text = speech_of(call_now(handler_name(name), fn, args_of(text)), text)
+  for _, entry in ipairs(handlers[name]) do
+    if hook_matches(entry.filter, view_id) then
+      text = speech_of(call_now(handler_name(name), entry.fn, args_of(text)), text)
+    end
   end
   if text == input then
     return nil
@@ -928,27 +1165,31 @@ local offers = {}
 local offer_order = {}
 local next_offer = 1
 
-local function offer_actions(data)
-  local item = node(data.node)
+local function offer_actions_for(item, view_id)
   local offered, titles, first = {}, {}, {}
-  for _, fn in ipairs(handlers.actions) do
-    local list = call_now('onActions', fn, item)
-    if type(list) == 'table' then
-      for _, action in ipairs(list) do
-        local title = type(action) == 'table' and type(action.title) == 'string'
-          and gsub(action.title, '^%s*(.-)%s*$', '%1') or ''
-        if title ~= '' and type(action.run) == 'function' and not offered[title] then
-          local run = action.run
-          offered[title] = function()
-            return run(item)
-          end
-          titles[#titles + 1] = title
-          if action.first == true then
-            first[#first + 1] = title
+  for _, entry in ipairs(handlers.actions) do
+    if hook_matches(entry.filter, view_id) then
+      local list = call_now('onActions', entry.fn, item)
+      if type(list) == 'table' then
+        for _, action in ipairs(list) do
+          local title = type(action) == 'table' and type(action.title) == 'string'
+            and gsub(action.title, '^%s*(.-)%s*$', '%1') or ''
+          if title ~= '' and type(action.run) == 'function' and not offered[title] then
+            local run = action.run
+            offered[title] = function()
+              return run(item)
+            end
+            titles[#titles + 1] = title
+            if action.first == true then
+              first[#first + 1] = title
+            end
           end
         end
       end
     end
+  end
+  if #titles == 0 then
+    return nil
   end
   local offer = next_offer
   next_offer = next_offer + 1
@@ -956,6 +1197,15 @@ local function offer_actions(data)
   offer_order[#offer_order + 1] = offer
   if #offer_order > MAX_OFFERS then
     offers[remove(offer_order, 1)] = nil
+  end
+  return offer, titles, first
+end
+
+local function offer_actions(data)
+  local item = node(data.node)
+  local offer, titles, first = offer_actions_for(item, item and item.id or nil)
+  if not offer then
+    return { offer = 0, titles = {}, first = {} }
   end
   return { offer = offer, titles = titles, first = first }
 end
@@ -1744,7 +1994,15 @@ local sf = {
     focused = function() return node(call('screen.focused')) end,
     inputFocused = function() return node(call('screen.inputFocused')) end,
     root = function() return node(call('screen.root')) end,
-    find = function(query) return node(find_nodes(query, 1)[1]) end,
+    find = function(query)
+      if host_node_find_id then
+        local id = simple_id_query(query)
+        if id then
+          return find_id_fast(nil, id)
+        end
+      end
+      return node(find_nodes(query, 1)[1])
+    end,
     findAll = function(query, limit) return nodes(find_nodes(query, limit or 50)) end,
     at = function(x, y) return node(call('screen.at', point(x, y))) end,
     windows = function()
@@ -1821,7 +2079,8 @@ end
 
 local dispatchers = {
   focus = function(data)
-    return rewrite('focus', function(text) return node(data.arg), text end, data.text)
+    local item = node(data.arg)
+    return rewrite('focus', function(text) return item, text end, data.text, item and item.id or nil)
   end,
   speech = function(data)
     return rewrite('speech', function(text) return text end, data.text)
@@ -1848,6 +2107,25 @@ local dispatchers = {
   timer = run_timer,
   settle = settle,
 }
+
+function G.__sf_dispatch_focus(handle, view_id, text)
+  local item = lazy_node(handle, view_id)
+  local current = text
+  for _, entry in ipairs(handlers.focus) do
+    if hook_matches(entry.filter, view_id) then
+      current = speech_of(call_now('onFocus', entry.fn, item, current), current)
+    end
+  end
+  if current == text then
+    return nil
+  end
+  return current
+end
+
+function G.__sf_dispatch_actions(handle, view_id)
+  local item = lazy_node(handle, view_id)
+  return offer_actions_for(item, view_id)
+end
 
 function G.__sf_dispatch(text)
   local event = json.decode(text)

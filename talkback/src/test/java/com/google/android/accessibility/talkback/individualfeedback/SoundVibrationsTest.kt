@@ -77,7 +77,7 @@ class SoundVibrationsTest {
 
   @Test
   fun hidingAndShowingTheScreenEachHaveTheirOwnSoundVibrationAndSwitches() {
-    for (sound in listOf("screen_hidden", "screen_shown")) {
+    for (sound in listOf("screen_hidden", "screen_shown", "karsa_paused", "karsa_resumed")) {
       val item = IndividualFeedbackSettings.SOUNDS.single { it.key == sound }
       assertEquals(listOf(sound), item.resourceNames)
       val pattern = SoundVibrations.PATTERNS.getValue(sound)

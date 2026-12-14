@@ -199,7 +199,7 @@ class PauseController(
       ?.performAction(AccessibilityNodeInfo.ACTION_CLEAR_ACCESSIBILITY_FOCUS)
     // Said before the pause, which drops all later feedback. Speech already handed to the speech
     // engine finishes.
-    announce(R.raw.chime_down, R.string.backtalk_paused)
+    announce(R.raw.karsa_paused, R.string.backtalk_paused)
     pausedNow = true
     waitForShadeClose = openShadeBounds() != null
     lastShadeContentCheckUptime = 0L
@@ -276,7 +276,7 @@ class PauseController(
     LogUtils.i(TAG, "Resuming Backtalk")
     clearPauseState()
     host.onPausedChanged(false)
-    announce(R.raw.chime_up, R.string.backtalk_resumed)
+    announce(R.raw.karsa_resumed, R.string.backtalk_resumed)
     host.onResumeAnnounced()
   }
 

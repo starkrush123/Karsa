@@ -185,6 +185,9 @@ class LazyScriptHost(
   override fun isHidden(node: AccessibilityNodeInfoCompat): Boolean =
     manager?.isHidden(node) == true
 
+  override fun isGrouped(node: AccessibilityNodeInfoCompat): Boolean =
+    manager?.isGrouped(node) == true
+
   override fun isSilenced(node: AccessibilityNodeInfoCompat): Boolean =
     manager?.isSilenced(node) == true
 

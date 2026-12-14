@@ -53,20 +53,36 @@ data class NodeQuery(
   val states: Map<String, Boolean> = emptyMap(),
 ) {
   private val pattern by lazy { regex?.let(Macros::compilePattern) }
+  private val containsTrimmed = contains?.trim()
+  private val resolvedField = field?.let(FIELDS::getValue)
+
+  val hasSubtreeCheck: Boolean
+    get() = has != null
+
+  val usesTextOrDescription: Boolean by lazy {
+    text != null ||
+      textContains != null ||
+      contentDescription != null ||
+      hint != null ||
+      stateDescription != null ||
+      ((containsTrimmed != null || regex != null) && resolvedField != Macros.Field.RESOURCE_ID) ||
+      has?.usesTextOrDescription == true ||
+      inside.any { it.usesTextOrDescription }
+  }
 
   fun matches(node: AccessibilityNodeInfoCompat, textOf: TextOf = PLAIN_TEXT): Boolean =
     (id == null || idMatches(id, node.viewIdResourceName)) &&
       (clickable == null || node.isClickable == clickable) &&
-      states.all { (state, wanted) -> STATES.getValue(state)(node) == wanted } &&
+      (states.isEmpty() || states.all { (state, wanted) -> STATES.getValue(state)(node) == wanted }) &&
       (className == null || node.className?.toString()?.endsWith(className) == true) &&
       (contentDescription == null || node.contentDescription?.toString() == contentDescription) &&
       (text == null || textOf(node) == text) &&
       (textContains == null || contains(node, textOf, textContains)) &&
       (hint == null || node.hintText?.toString() == hint) &&
       (stateDescription == null || node.stateDescription?.toString() == stateDescription) &&
-      (contains == null || textsOf(node, textOf).any { it.contains(contains.trim(), ignoreCase = true) }) &&
+      (containsTrimmed == null || matchesContains(node, textOf, containsTrimmed)) &&
       (regex == null || matchesPattern(node, textOf)) &&
-      kinds.all { MacroRunner.isKind(node.unwrap(), KINDS.getValue(it)) } &&
+      (kinds.isEmpty() || kinds.all { MacroRunner.isKind(node.unwrap(), KINDS.getValue(it)) }) &&
       (role == null || ScriptRoles.appRole(node) == role) &&
       (parentId == null || idMatches(parentId, node.parent?.viewIdResourceName)) &&
       // Last, because every ancestor is a call to the app.
@@ -75,23 +91,84 @@ data class NodeQuery(
       (has == null || hasInside(node, has, textOf))
 
   /**
-   * Finds items under [root], and stops early at [deadline], a [SystemClock.uptimeMillis] time.
-   * Every item visited is a call to the app, so a large screen can take longer than a script is
-   * given.
+   * Finds items under [root], stopping early at [limit] or [deadline]. Uses the shared row
+   * [SubtreeIndex] and Android's single-IPC view ID lookup before falling back to prefetched DFS.
    */
   fun findIn(
     root: AccessibilityNodeInfoCompat,
     limit: Int = 1,
     textOf: TextOf = PLAIN_TEXT,
     deadline: Long = Long.MAX_VALUE,
-  ): List<AccessibilityNodeInfoCompat> = buildList {
-    val stack = ArrayDeque(listOf(root))
-    var visited = 0
-    while (stack.isNotEmpty() && visited++ < MAX_VISITED && size < limit) {
+  ): List<AccessibilityNodeInfoCompat> {
+    if (limit <= 0) return emptyList()
+    val results = ArrayList<AccessibilityNodeInfoCompat>(minOf(limit, 8))
+    if (matches(root, textOf)) {
+      results.add(root)
+      if (results.size >= limit) return results
+    }
+    if (root.childCount <= 0) return results
+
+    val cached = SubtreeIndex.getIfCached(root)
+    if (cached != null && cached.complete) {
+      collectFromIndex(cached, results, limit, textOf)
+      return results
+    }
+
+    if (id != null && inside.isEmpty()) {
+      val fastHits = root.findByViewIdFast(id)
+      if (fastHits.isNotEmpty()) {
+        for (candidate in fastHits) {
+          if (candidate == root) continue
+          if (matches(candidate, textOf)) {
+            results.add(candidate)
+            if (results.size >= limit) return results
+          }
+        }
+        if (results.isNotEmpty()) return results
+      }
+    }
+
+    val index = cached ?: SubtreeIndex.getOrBuild(root, deadline)
+    if (index.complete) {
+      collectFromIndex(index, results, limit, textOf)
+      return results
+    }
+
+    val stack = ArrayDeque<AccessibilityNodeInfoCompat>(root.childCount)
+    val rootChildren = root.childrenPrefetched(breadthFirst = false)
+    for (i in rootChildren.lastIndex downTo 0) {
+      stack.addLast(rootChildren[i])
+    }
+    var visited = 1
+    while (stack.isNotEmpty() && visited++ < MAX_VISITED && results.size < limit) {
       if (SystemClock.uptimeMillis() > deadline) break
       val node = stack.removeLast()
-      if (matches(node, textOf)) add(node)
-      stack += node.children().asReversed()
+      if (matches(node, textOf)) {
+        results.add(node)
+        if (results.size >= limit) break
+      }
+      if (node.childCount > 0) {
+        val children = node.childrenPrefetched(breadthFirst = false)
+        for (i in children.lastIndex downTo 0) {
+          stack.addLast(children[i])
+        }
+      }
+    }
+    return results
+  }
+
+  private fun collectFromIndex(
+    index: SubtreeIndex,
+    results: MutableList<AccessibilityNodeInfoCompat>,
+    limit: Int,
+    textOf: TextOf,
+  ) {
+    val candidates = if (id != null) index.byId(id) else index.entries
+    for (entry in candidates) {
+      if (matches(entry.node, textOf)) {
+        results.add(entry.node)
+        if (results.size >= limit) return
+      }
     }
   }
 
@@ -111,23 +188,47 @@ data class NodeQuery(
   }
 
   /**
-   * Whether an item inside [node], up to [MAX_HAS_DEPTH] levels down, matches [query]. It looks at
-   * no more than [MAX_HAS_VISITED] items, nearest first, since each is a call to the app.
+   * Whether an item inside [node], up to [MAX_HAS_DEPTH] levels down, matches [query]. Shares
+   * [SubtreeIndex] for small subtrees so repeated `has` and `read` checks avoid extra Binder calls.
    */
   private fun hasInside(node: AccessibilityNodeInfoCompat, query: NodeQuery, textOf: TextOf): Boolean {
-    var level = node.children()
+    if (node.childCount <= 0) return false
+    val maxDepth = hasDepth.coerceIn(1, MAX_HAS_DEPTH)
+    val index =
+      if (query.id != null) SubtreeIndex.getOrBuild(node) else SubtreeIndex.getIfCached(node)
+    if (index != null && index.complete) {
+      val candidates = if (query.id != null) index.byId(query.id) else index.entries
+      for (entry in candidates) {
+        if (entry.depth <= maxDepth && query.matches(entry.node, textOf)) return true
+      }
+      return false
+    }
+    var level = node.childrenPrefetched(breadthFirst = true)
     var visited = 0
-    repeat(hasDepth.coerceIn(1, MAX_HAS_DEPTH)) {
-      val next = mutableListOf<AccessibilityNodeInfoCompat>()
+    repeat(maxDepth) {
+      val next = ArrayList<AccessibilityNodeInfoCompat>()
       for (child in level) {
         if (++visited > MAX_HAS_VISITED) return false
         if (query.matches(child, textOf)) return true
-        next += child.children()
+        if (child.childCount > 0) {
+          next.addAll(child.childrenPrefetched(breadthFirst = true))
+        }
       }
       if (next.isEmpty()) return false
       level = next
     }
     return false
+  }
+
+  private fun matchesContains(
+    node: AccessibilityNodeInfoCompat,
+    textOf: TextOf,
+    needle: String,
+  ): Boolean {
+    if (resolvedField == Macros.Field.RESOURCE_ID) {
+      return node.viewIdResourceName?.contains(needle, ignoreCase = true) == true
+    }
+    return textsOf(node, textOf).any { it.contains(needle, ignoreCase = true) }
   }
 
   /**
@@ -136,7 +237,7 @@ data class NodeQuery(
    * package.
    */
   private fun textsOf(node: AccessibilityNodeInfoCompat, textOf: TextOf): List<String> =
-    when (field?.let(FIELDS::getValue)) {
+    when (resolvedField) {
       null ->
         listOfNotNull(
           textOf(node),
@@ -150,12 +251,21 @@ data class NodeQuery(
       Macros.Field.HINT -> listOfNotNull(node.hintText?.toString())
       Macros.Field.STATE -> listOfNotNull(node.stateDescription?.toString())
       Macros.Field.TOOLTIP -> listOfNotNull(node.tooltipText?.toString())
-      Macros.Field.RESOURCE_ID ->
-        node.viewIdResourceName?.let { listOf(it, it.substringAfter(":id/")).distinct() }.orEmpty()
+      Macros.Field.RESOURCE_ID -> {
+        val full = node.viewIdResourceName ?: return emptyList()
+        val short = shortViewId(full)
+        if (short != null && short != full) listOf(full, short) else listOf(full)
+      }
     }.map { it.trim() }
 
   private fun matchesPattern(node: AccessibilityNodeInfoCompat, textOf: TextOf): Boolean {
     val pattern = pattern ?: return false
+    if (resolvedField == Macros.Field.RESOURCE_ID) {
+      val full = node.viewIdResourceName ?: return false
+      if (pattern.matcher(full.take(Macros.MAX_PATTERN_INPUT)).find()) return true
+      val short = shortViewId(full)
+      return short != null && short != full && pattern.matcher(short.take(Macros.MAX_PATTERN_INPUT)).find()
+    }
     return textsOf(node, textOf).any { pattern.matcher(it.take(Macros.MAX_PATTERN_INPUT)).find() }
   }
 

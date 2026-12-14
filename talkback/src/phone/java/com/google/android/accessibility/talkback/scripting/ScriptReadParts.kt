@@ -28,15 +28,29 @@ object ScriptReadParts {
 
   fun compose(node: AccessibilityNodeInfoCompat, parts: List<ReadPart>): String? {
     val deadline = SystemClock.uptimeMillis() + LIMIT_MS
+    // One prefetched subtree pass serves all query-based read parts for this row.
+    val index =
+      if (parts.any { it.path == null && it.from != null }) {
+        SubtreeIndex.getOrBuild(node, deadline)
+      } else {
+        null
+      }
     val texts =
       parts.mapNotNull { part ->
-        val text = textOf(node, part, deadline) ?: if (part.fromAbove) above(node, part, deadline) else null
+        val text =
+          textOf(node, part, deadline, index)
+            ?: if (part.fromAbove) above(node, part, deadline) else null
         text?.let { listOfNotNull(part.before?.trim()?.ifEmpty { null }, it).joinToString(" ") }
       }
     return texts.joinToString(", ").ifEmpty { null }
   }
 
-  private fun textOf(node: AccessibilityNodeInfoCompat, part: ReadPart, deadline: Long): String? {
+  private fun textOf(
+    node: AccessibilityNodeInfoCompat,
+    part: ReadPart,
+    deadline: Long,
+    index: SubtreeIndex?,
+  ): String? {
     val target =
       // Child numbers count the shown items in reading order, as Inspect focused item lists them.
       part.path?.let { path ->
@@ -44,10 +58,24 @@ object ScriptReadParts {
           item?.childrenInReadingOrder()?.filter { it.isVisibleToUser }?.elementAtOrNull(number - 1)
         }
       }
-        ?: part.from?.firstIn(node, deadline)
+        ?: part.from?.let { query -> findPartTarget(node, query, deadline, index) }
         ?: return null
     val text = if (target == node) ownText(node) else label(target, LABEL_DEPTH)
     return text.ifEmpty { null }
+  }
+
+  private fun findPartTarget(
+    node: AccessibilityNodeInfoCompat,
+    query: NodeQuery,
+    deadline: Long,
+    index: SubtreeIndex?,
+  ): AccessibilityNodeInfoCompat? {
+    if (query.matches(node)) return node
+    if (index != null && index.complete) {
+      val candidates = if (query.id != null) index.byId(query.id) else index.entries
+      return candidates.firstOrNull { query.matches(it.node) }?.node
+    }
+    return query.firstIn(node, deadline)
   }
 
   /** The part from the nearest item above [node] in its list that has it. */
@@ -57,7 +85,9 @@ object ScriptReadParts {
     for (i in index - 1 downTo maxOf(0, index - MAX_ABOVE)) {
       if (SystemClock.uptimeMillis() > deadline) return null
       val sibling = parent.childOrNull(i) ?: continue
-      textOf(sibling, part, deadline)?.let { return it }
+      val siblingIndex =
+        if (part.path == null && part.from != null) SubtreeIndex.getOrBuild(sibling, deadline) else null
+      textOf(sibling, part, deadline, siblingIndex)?.let { return it }
     }
     return null
   }
