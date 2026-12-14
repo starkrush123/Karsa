@@ -224,7 +224,12 @@ class ThemeCreationTest {
     assertTrue(voiceOver!!.isBuiltIn)
     assertEquals("VoiceOver", voiceOver.manifest.name)
     assertEquals("mrido1", voiceOver.manifest.author)
-    assertEquals(44, SoundThemes.soundFiles(voiceOver).size)
+    assertEquals(48, SoundThemes.soundFiles(voiceOver).size)
+    assertTrue(
+      SoundThemes.soundFiles(voiceOver)
+        .keys
+        .containsAll(listOf("dialog_appeared", "popup_appeared", "device_unlocked", "auth_failed"))
+    )
 
     // Built-in VoiceOver cannot be deleted and is omitted from backups while unmodified.
     SoundThemes.delete(context, prefs, SoundThemes.VOICEOVER)
@@ -242,5 +247,52 @@ class ThemeCreationTest {
     assertEquals(SoundThemes.VOICEOVER, SoundThemes.activeId(prefs))
     assertFalse(legacyDir.exists())
     assertNotNull(SoundThemes.theme(context, SoundThemes.VOICEOVER))
+  }
+
+  @Test fun defaultSilentSoundsAndDialogPopupFallbacksWorkAcrossThemes() {
+    val prefs = context.getSharedPreferences("new-sounds-test", Context.MODE_PRIVATE)
+    val karsa = SoundThemes.active(context, prefs)
+    val unlocked = SoundThemes.SOUNDS.single { it.key == "device_unlocked" }
+    val authFailed = SoundThemes.SOUNDS.single { it.key == "auth_failed" }
+    val dialog = SoundThemes.SOUNDS.single { it.key == "dialog_appeared" }
+    val popup = SoundThemes.SOUNDS.single { it.key == "popup_appeared" }
+
+    assertFalse(SoundThemes.hasDefaultSound(unlocked))
+    assertFalse(SoundThemes.hasDefaultSound(authFailed))
+    assertTrue(SoundThemes.effectiveIsNone(karsa, unlocked))
+    assertTrue(SoundThemes.effectiveIsNone(karsa, authFailed))
+    assertEquals("window_state", SoundThemes.fallbackItem(dialog)?.key)
+    assertEquals("window_state", SoundThemes.fallbackItem(popup)?.key)
+    assertFalse(SoundThemes.effectiveIsNone(karsa, dialog))
+    assertFalse(SoundThemes.effectiveIsNone(karsa, popup))
+
+    // Built-in VoiceOver provides audio for all four new sounds.
+    SoundThemes.activate(context, prefs, SoundThemes.VOICEOVER, saveCurrent = false)
+    val voiceOver = SoundThemes.active(context, prefs)
+    assertFalse(SoundThemes.effectiveIsNone(voiceOver, unlocked))
+    assertFalse(SoundThemes.effectiveIsNone(voiceOver, authFailed))
+    assertNotNull(SoundThemes.effectiveSoundFile(voiceOver, dialog))
+    assertNotNull(SoundThemes.effectiveSoundFile(voiceOver, popup))
+  }
+
+  @Test fun builtInVoiceOverUpdateAddsNewSoundsWithoutOverwritingUserEdits() {
+    val voiceOver = SoundThemes.theme(context, SoundThemes.VOICEOVER)!!
+    // Simulate an older unpacked VoiceOver directory missing the new sounds, with one user edit.
+    java.io.File(voiceOver.directory, ".builtin_version").delete()
+    val customDialog = java.io.File(voiceOver.directory, SoundThemes.fileName("dialog_appeared", "wav", 999L))
+    voiceOver.directory.listFiles().orEmpty()
+      .filter { SoundThemes.keyOfFile(it.name) in setOf("dialog_appeared", "popup_appeared", "device_unlocked", "auth_failed") }
+      .forEach { it.delete() }
+    customDialog.writeBytes(byteArrayOf(7, 8, 9))
+    val prefs = context.getSharedPreferences("vo-sync-test", Context.MODE_PRIVATE)
+    prefs.edit().putString(SoundThemes.PREF_ACTIVE, SoundThemes.VOICEOVER).commit()
+    SoundThemes.setNone(context, prefs, SoundThemes.SOUNDS.single { it.key == "auth_failed" })
+
+    val updated = SoundThemes.theme(context, SoundThemes.VOICEOVER)!!
+    val files = SoundThemes.soundFiles(updated)
+    assertArrayEquals(byteArrayOf(7, 8, 9), files.getValue("dialog_appeared").readBytes())
+    assertTrue(SoundThemes.isNone(updated, SoundThemes.SOUNDS.single { it.key == "auth_failed" }))
+    assertTrue("popup_appeared" in files)
+    assertTrue("device_unlocked" in files)
   }
 }

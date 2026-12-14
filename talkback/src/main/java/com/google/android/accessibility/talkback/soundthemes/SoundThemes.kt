@@ -121,7 +121,13 @@ object SoundThemes {
   private val LEGACY_VO_IDS = Regex("vo[0-9]*")
   private val LEGACY_VO_AUTHORS = setOf("aa", "mrido1")
   private const val BUILTIN_VOICEOVER_STAMP = 1L
+  private const val BUILTIN_VOICEOVER_VERSION = 2
+  private const val BUILTIN_VERSION_FILE = ".builtin_version"
   private val builtInLock = Any()
+
+  /** Sounds that are silent in Karsa's default theme until a theme or user assigns audio. */
+  @JvmField
+  val DEFAULT_SILENT_SOUNDS: Set<String> = setOf("device_unlocked", "auth_failed")
 
   /** Sounds are short, so a larger file is a mistake, and a theme cannot fill the storage. */
   const val MAX_SOUND_BYTES = 5L * 1024 * 1024
@@ -265,9 +271,15 @@ object SoundThemes {
 
   private fun ensureBuiltInVoiceOver(context: Context): SoundTheme? {
     val target = File(themesDirectory(context), VOICEOVER)
-    read(target)?.let { return it }
+    read(target)?.let { existing ->
+      if (isBuiltInVoiceOverUpToDate(target)) return existing
+      return syncBuiltInVoiceOver(context, target) ?: existing
+    }
     synchronized(builtInLock) {
-      read(target)?.let { return it }
+      read(target)?.let { existing ->
+        if (isBuiltInVoiceOverUpToDate(target)) return existing
+        return syncBuiltInVoiceOverLocked(context, target, existing) ?: existing
+      }
       val staging = File(themesDirectory(context), "${STAGING_PREFIX}voiceover-${UUID.randomUUID()}")
       if (!staging.mkdirs()) return null
       try {
@@ -300,6 +312,7 @@ object SoundThemes {
           staging.deleteRecursively()
           return null
         }
+        File(staging, BUILTIN_VERSION_FILE).writeText(BUILTIN_VOICEOVER_VERSION.toString())
         target.deleteRecursively()
         if (!staging.renameTo(target)) {
           staging.deleteRecursively()
@@ -311,6 +324,51 @@ object SoundThemes {
         staging.deleteRecursively()
         return null
       }
+    }
+  }
+
+  private fun isBuiltInVoiceOverUpToDate(target: File): Boolean {
+    val marker = File(target, BUILTIN_VERSION_FILE)
+    return marker.isFile && marker.readText().trim().toIntOrNull() == BUILTIN_VOICEOVER_VERSION
+  }
+
+  private fun syncBuiltInVoiceOver(context: Context, target: File): SoundTheme? =
+    synchronized(builtInLock) {
+      val existing = read(target) ?: return null
+      if (isBuiltInVoiceOverUpToDate(target)) return existing
+      syncBuiltInVoiceOverLocked(context, target, existing)
+    }
+
+  private fun syncBuiltInVoiceOverLocked(
+    context: Context,
+    target: File,
+    existing: SoundTheme,
+  ): SoundTheme? {
+    // Only unpack newly shipped built-in sounds; preserve user overrides and explicit "none" entries.
+    val validKeys = SOUND_KEYS + PARTS.keys
+    val preservedKeys =
+      soundFiles(existing).keys + partFiles(existing).keys + existing.manifest.sounds.keys
+    return try {
+      context.assets.open(VOICEOVER_ASSET).use { asset ->
+        ZipInputStream(asset).use { zip ->
+          while (true) {
+            val entry = zip.nextEntry ?: break
+            if (entry.isDirectory) continue
+            val name = entry.name.substringAfterLast('/')
+            val parsed = parseSoundName(name) ?: continue
+            val (key, ext) = parsed
+            if (key in validKeys && key !in preservedKeys) {
+              val outFile = File(target, fileName(key, ext, BUILTIN_VOICEOVER_STAMP))
+              outFile.outputStream().use { out -> zip.copyTo(out) }
+            }
+          }
+        }
+      }
+      File(target, BUILTIN_VERSION_FILE).writeText(BUILTIN_VOICEOVER_VERSION.toString())
+      read(target)
+    } catch (e: Throwable) {
+      LogUtils.w(TAG, "Cannot update built-in VoiceOver theme: %s", e)
+      null
     }
   }
 
@@ -392,12 +450,17 @@ object SoundThemes {
     return SOUNDS.firstOrNull { it.key == fallbackKey }
   }
 
-  /** Whether [item] effectively plays no sound in [theme], including via its fallback. */
+  /** Whether [item] plays a built-in sound in Karsa's default theme when unset. */
+  @JvmStatic
+  fun hasDefaultSound(item: FeedbackItem): Boolean = item.key !in DEFAULT_SILENT_SOUNDS
+
+  /** Whether [item] effectively plays no sound in [theme], including via its fallback or silent default. */
   @JvmStatic
   fun effectiveIsNone(theme: SoundTheme, item: FeedbackItem): Boolean =
     when {
       isNone(theme, item) -> true
       filesOf(theme, item).isNotEmpty() -> false
+      !hasDefaultSound(item) -> true
       else -> fallbackItem(item)?.let { effectiveIsNone(theme, it) } ?: false
     }
 

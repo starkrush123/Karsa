@@ -157,6 +157,8 @@ play is left out when the theme is installed, and Karsa says so.
 | `chime_down` | Leaving a list |
 | `complete` | Action done or end reached |
 | `window_state` | Window change |
+| `dialog_appeared` | Dialog appeared (falls back to `window_state` when unset) |
+| `popup_appeared` | Popup menu appeared (falls back to `window_state` when unset) |
 | `container_change` | Moving focus into another window or container |
 | `next_reading_control` | Next reading control |
 | `previous_reading_control` | Previous reading control |
@@ -177,6 +179,8 @@ play is left out when the theme is installed, and Karsa says so.
 | `emoji` | Emoji, after an emoji name, with **Verbosity** > **After emoji names** set to **Play a sound** |
 | `screen_off` | Screen off |
 | `screen_on` | Screen on |
+| `device_unlocked` | Device unlocked (no sound by default in Karsa's theme) |
+| `auth_failed` | Lock screen or biometric authentication failed (no sound by default in Karsa's theme) |
 | `screen_hidden` | The screen is hidden |
 | `screen_shown` | The hidden screen is shown again |
 | `loading` | Loading |
@@ -191,6 +195,8 @@ play is left out when the theme is installed, and Karsa says so.
 | `radial_menu` | Circle menu (all eight notes play this one sound) |
 | `display_connected` | Braille display connected |
 | `display_disconnected` | Braille display disconnected |
+| `remote_connected` | Karsa Remote connected to a relay session |
+| `remote_disconnected` | Karsa Remote disconnected from a relay session |
 | `double_beep` | Braille command failed |
 | `turn_on` | Braille auto scroll on |
 | `turn_off` | Braille auto scroll off |

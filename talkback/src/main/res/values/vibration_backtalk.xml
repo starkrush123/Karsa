@@ -1780,6 +1780,50 @@
         <item>50</item><!-- delayMs -->
     </integer-array>
 
+    <!-- Karsa Remote connected: a light tick followed by a quick rise. -->
+    <integer-array name="remote_connected_pattern">
+        <item>0</item>
+        <item>14</item>
+        <item>38</item>
+        <item>26</item>
+        <item>-9998</item><!-- AMPLITUDES: ms, amplitude -->
+        <item>14</item>
+        <item>125</item>
+        <item>38</item>
+        <item>0</item>
+        <item>26</item>
+        <item>185</item>
+        <item>-9999</item><!-- SENTINEL SEPARATOR -->
+        <item>7</item><!-- TICK -->
+        <item>170</item><!-- scale -->
+        <item>0</item><!-- delayMs -->
+        <item>4</item><!-- QUICK_RISE -->
+        <item>220</item><!-- scale -->
+        <item>38</item><!-- delayMs -->
+    </integer-array>
+
+    <!-- Karsa Remote disconnected: a quick fall followed by a light tick. -->
+    <integer-array name="remote_disconnected_pattern">
+        <item>0</item>
+        <item>26</item>
+        <item>38</item>
+        <item>14</item>
+        <item>-9998</item><!-- AMPLITUDES: ms, amplitude -->
+        <item>26</item>
+        <item>185</item>
+        <item>38</item>
+        <item>0</item>
+        <item>14</item>
+        <item>125</item>
+        <item>-9999</item><!-- SENTINEL SEPARATOR -->
+        <item>6</item><!-- QUICK_FALL -->
+        <item>220</item><!-- scale -->
+        <item>0</item><!-- delayMs -->
+        <item>7</item><!-- TICK -->
+        <item>170</item><!-- scale -->
+        <item>38</item><!-- delayMs -->
+    </integer-array>
+
     <!-- Braille command failed: two even clicks. -->
     <integer-array name="double_beep_pattern">
         <item>0</item>

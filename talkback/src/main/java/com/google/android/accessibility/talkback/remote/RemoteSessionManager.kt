@@ -100,6 +100,8 @@ object RemoteSessionManager {
 
     fun speakLocal(text: CharSequence, interrupt: Boolean = true)
 
+    fun playLocalSound(resId: Int) {}
+
     fun speakRemote(text: String, priority: Int, language: String?)
 
     fun cancelRemoteSpeech()
@@ -146,6 +148,7 @@ object RemoteSessionManager {
   @Volatile private var remoteKeyboardModeActive = false
   private var reconnectAttempt = 0
   private var manualDisconnect = false
+  private var relayJoined = false
   private var autoConnectSession = false
   private var waitingForNetwork = false
   private var reconnectPending = false
@@ -214,6 +217,7 @@ object RemoteSessionManager {
     mainHandler.removeCallbacks(reconnectRunnable)
     mainHandler.removeCallbacks(nonKarsaPeerCheckRunnable)
     manualDisconnect = true
+    relayJoined = false
     autoConnectSession = false
     reconnectPending = false
     waitingForNetwork = false
@@ -368,12 +372,17 @@ object RemoteSessionManager {
       mainHandler.removeCallbacks(reconnectRunnable)
       mainHandler.removeCallbacks(nonKarsaPeerCheckRunnable)
       val wasActive = snapshot.isActive
+      val wasRelayJoined = relayJoined
+      relayJoined = false
       host?.onReleaseRemoteKeys()
       closeTransportAndServer()
       RemoteForegroundService.stop(context)
       peers.clear()
       karsaPeers.clear()
       updateSnapshot(Snapshot(state = ConnectionState.DISCONNECTED))
+      if (announce && wasRelayJoined) {
+        host?.playLocalSound(R.raw.remote_disconnected)
+      }
       if (announce && wasActive) {
         host?.speakLocal(context.getString(R.string.remote_status_disconnected))
       }
@@ -957,10 +966,15 @@ object RemoteSessionManager {
     if (manualDisconnect || snapshot.pendingCert != null) return
     val serviceHost = host ?: return
     val ctx = serviceHost.context()
+    val wasRelayJoined = relayJoined
+    relayJoined = false
     mainHandler.removeCallbacks(nonKarsaPeerCheckRunnable)
     serviceHost.onReleaseRemoteKeys()
     peers.clear()
     karsaPeers.clear()
+    if (wasRelayJoined) {
+      serviceHost.playLocalSound(R.raw.remote_disconnected)
+    }
 
     val persistentAutoConnect =
       autoConnectSession && RemotePrefs.isEnabled(ctx) && RemotePrefs.isAutoConnectEnabled(ctx)
@@ -1038,6 +1052,8 @@ object RemoteSessionManager {
     val ctx = serviceHost.context()
     when (message) {
       is RemoteProtocol.Message.ChannelJoined -> {
+        val wasRelayJoined = relayJoined
+        relayJoined = true
         reconnectAttempt = 0
         reconnectPending = false
         waitingForNetwork = false
@@ -1070,6 +1086,9 @@ object RemoteSessionManager {
           )
         )
         RemoteForegroundService.update(ctx, snapshot)
+        if (!wasRelayJoined) {
+          serviceHost.playLocalSound(R.raw.remote_connected)
+        }
         serviceHost.speakLocal(
           ctx.getString(
             if (hasPeers) {
@@ -1143,6 +1162,8 @@ object RemoteSessionManager {
         }
       }
       is RemoteProtocol.Message.Error -> {
+        val wasRelayJoined = relayJoined
+        relayJoined = false
         manualDisconnect = true
         autoConnectSession = false
         reconnectPending = false
@@ -1157,10 +1178,15 @@ object RemoteSessionManager {
         peers.clear()
         karsaPeers.clear()
         updateSnapshot(Snapshot(state = ConnectionState.ERROR, config = config, lastError = message.code))
+        if (wasRelayJoined) {
+          serviceHost.playLocalSound(R.raw.remote_disconnected)
+        }
         serviceHost.speakLocal(ctx.getString(R.string.remote_error_server, message.code))
         exitRemoteKeyboardMode(ctx, announce = true)
       }
       is RemoteProtocol.Message.VersionMismatch -> {
+        val wasRelayJoined = relayJoined
+        relayJoined = false
         manualDisconnect = true
         autoConnectSession = false
         reconnectPending = false
@@ -1181,6 +1207,9 @@ object RemoteSessionManager {
             lastError = ctx.getString(R.string.remote_error_version_mismatch),
           )
         )
+        if (wasRelayJoined) {
+          serviceHost.playLocalSound(R.raw.remote_disconnected)
+        }
         serviceHost.speakLocal(ctx.getString(R.string.remote_error_version_mismatch))
         exitRemoteKeyboardMode(ctx, announce = true)
       }

@@ -21,6 +21,7 @@ import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
 import android.os.Bundle
+import com.google.android.accessibility.talkback.soundthemes.SoundThemes
 import com.google.android.accessibility.utils.output.FeedbackController
 import com.google.android.accessibility.utils.output.FeedbackItem
 import com.google.android.accessibility.utils.output.SpeechController
@@ -133,6 +134,17 @@ class RemoteOutputBridge(
     }
   }
 
+  /** Plays a local sound without echoing it back across an active follower link. */
+  fun playLocalEarcon(resId: Int) {
+    if (resId == 0) return
+    suppressingEarcon.set(true)
+    try {
+      feedbackController.playAuditory(resId, /* rate= */ 1.0f, /* volume= */ 1.0f, /* eventId= */ null)
+    } finally {
+      suppressingEarcon.set(false)
+    }
+  }
+
   fun playRemoteTone(hz: Int, lengthMs: Int, leftVolume: Int, rightVolume: Int) {
     val clampedMs = lengthMs.coerceIn(10, MAX_TONE_MS)
     val clampedHz = hz.coerceIn(50, 8_000)
@@ -146,7 +158,14 @@ class RemoteOutputBridge(
   private fun resolveSoundResId(soundName: String): Int {
     if (!SOUND_NAME_REGEX.matches(soundName)) return 0
     soundNameToResId[soundName]?.let { return it }
-    val id = context.resources.getIdentifier(soundName, "raw", context.packageName)
+    val rawId = context.resources.getIdentifier(soundName, "raw", context.packageName)
+    val id =
+      if (rawId != 0) rawId
+      else if (soundName in SoundThemes.DEFAULT_SILENT_SOUNDS) {
+        context.resources.getIdentifier(soundName, "id", context.packageName)
+      } else {
+        0
+      }
     soundNameToResId[soundName] = id
     return id
   }

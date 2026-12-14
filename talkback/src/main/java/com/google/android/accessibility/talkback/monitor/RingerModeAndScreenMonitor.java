@@ -383,8 +383,13 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
                 .setQueueMode(
                     SpeechController.QUEUE_MODE_INTERRUPT_AND_UNINTERRUPTIBLE_BY_NEW_SPEECH)
                 .setFlags(FeedbackItem.FLAG_SKIP_DUPLICATE | overMediaFlag(prefs));
+        Feedback.Sound unlockSound =
+            Feedback.Sound.create(R.id.device_unlocked, 1.0f, screenSoundVolume());
         if (ttsText.length() > 0) {
-          pipeline.returnFeedback(eventId, Feedback.speech(ttsText, speakOptions));
+          pipeline.returnFeedback(
+              eventId, Feedback.speech(ttsText, speakOptions).setSound(unlockSound));
+        } else {
+          pipeline.returnFeedback(eventId, Feedback.part().setSound(unlockSound));
         }
       }
     }

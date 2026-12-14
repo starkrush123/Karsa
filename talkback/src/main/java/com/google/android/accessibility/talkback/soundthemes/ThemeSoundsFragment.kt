@@ -244,7 +244,12 @@ class ThemeSoundsFragment : TalkbackBaseFragment() {
             val theme = currentTheme()
             theme != null && !SoundThemes.effectiveIsNone(theme, item)
           },
-          isNone = { currentTheme()?.let { SoundThemes.isNone(it, item) } ?: false },
+          isNone = {
+            val theme = currentTheme()
+            theme != null &&
+              (SoundThemes.isNone(theme, item) ||
+                (!SoundThemes.hasDefaultSound(item) && SoundThemes.effectiveIsNone(theme, item)))
+          },
           canReset = {
             val theme = currentTheme()
             theme != null &&
@@ -438,6 +443,8 @@ class ThemeSoundsFragment : TalkbackBaseFragment() {
           SoundThemes.isNone(theme, row.item) ->
             context.getString(R.string.theme_sound_summary_no_sound)
           row.item.key in custom -> context.getString(R.string.theme_sound_summary_custom)
+          !SoundThemes.hasDefaultSound(row.item) ->
+            context.getString(R.string.theme_sound_summary_no_sound)
           fallback != null ->
             context.getString(R.string.theme_sound_summary_follows, context.getString(fallback.title))
           else -> context.getString(R.string.theme_sound_summary_default)
@@ -463,6 +470,7 @@ class ThemeSoundsFragment : TalkbackBaseFragment() {
     if (closing || !available()) return
     val theme = resolveTheme() ?: return
     val isNone = SoundThemes.isNone(theme, item)
+    val isDefaultSilent = !SoundThemes.hasDefaultSound(item) && SoundThemes.effectiveIsNone(theme, item)
     val canPreview = !SoundThemes.effectiveIsNone(theme, item)
     val hasCustom = SoundThemes.soundFiles(theme)[item.key] != null
     val choices = ArrayList<Pair<String, () -> Unit>>()
@@ -479,7 +487,7 @@ class ThemeSoundsFragment : TalkbackBaseFragment() {
     if (canPreview) {
       choices += getString(R.string.theme_sound_preview) to { preview(item) }
     }
-    if (!isNone) {
+    if (!isNone && !isDefaultSilent) {
       choices +=
         getString(R.string.theme_sound_none) to
           {

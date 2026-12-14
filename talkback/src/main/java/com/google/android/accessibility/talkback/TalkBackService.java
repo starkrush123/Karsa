@@ -1496,6 +1496,15 @@ public class TalkBackService extends AccessibilityServiceCompat
           }
 
           @Override
+          public void playLocalSound(int resId) {
+            if (remoteOutputBridge != null) {
+              remoteOutputBridge.playLocalEarcon(resId);
+            } else if (pipeline != null) {
+              pipeline.getFeedbackReturner().returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(resId));
+            }
+          }
+
+          @Override
           public void speakRemote(String text, int priority, @Nullable String language) {
             if (remoteOutputBridge != null) {
               remoteOutputBridge.speakRemote(text, priority, language);

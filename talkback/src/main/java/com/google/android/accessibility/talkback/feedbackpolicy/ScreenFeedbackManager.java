@@ -302,6 +302,28 @@ public class ScreenFeedbackManager
       boolean forceFeedbackEvenIfSsbActive,
       boolean sourceIsVolumeControl,
       int queueMode) {
+    speak(
+        utterance,
+        hint,
+        eventId,
+        forceFeedbackEvenIfAudioPlaybackActive,
+        forceFeedbackEvenIfMicrophoneActive,
+        forceFeedbackEvenIfSsbActive,
+        sourceIsVolumeControl,
+        queueMode,
+        com.google.android.accessibility.utils.R.raw.window_state);
+  }
+
+  protected void speak(
+      CharSequence utterance,
+      @Nullable CharSequence hint,
+      EventId eventId,
+      boolean forceFeedbackEvenIfAudioPlaybackActive,
+      boolean forceFeedbackEvenIfMicrophoneActive,
+      boolean forceFeedbackEvenIfSsbActive,
+      boolean sourceIsVolumeControl,
+      int queueMode,
+      int soundResId) {
     if ((hint != null)) {
       pipeline.returnFeedback(
           eventId, ProcessorAccessibilityHints.screenEventToHint(hint, service, compositor));
@@ -329,7 +351,7 @@ public class ScreenFeedbackManager
     pipeline.returnFeedback(
         eventId,
         com.google.android.accessibility.talkback.Feedback.speech(utterance, speakOptions)
-            .sound(com.google.android.accessibility.utils.R.raw.window_state)
+            .sound(soundResId)
             .vibration(com.google.android.accessibility.utils.R.array.window_state_pattern));
   }
 
@@ -395,6 +417,7 @@ public class ScreenFeedbackManager
     @Nullable Announcement announcement = interpretation.getAnnouncement();
     boolean sourceIsVolumeControl =
         (announcement != null) && announcement.isFromVolumeControlPanel();
+    int windowSoundResId = WindowSoundClassifier.soundFor(interpretation, interpreter);
     boolean firstPart = true;
     boolean droppedWindowName = false;
     // Worked out at the first part it applies to, as finding the windows' apps can ask the apps.
@@ -429,15 +452,15 @@ public class ScreenFeedbackManager
           feedbackPart.getForceFeedbackEvenIfMicrophoneActive(),
           feedbackPart.getForceFeedbackEvenIfSsbActive(),
           sourceIsVolumeControl,
-          queueMode);
+          queueMode,
+          windowSoundResId);
       firstPart = false;
     }
     // The window name was the only speech: still play the window sound and vibration.
     if (droppedWindowName && firstPart) {
       pipeline.returnFeedback(
           eventId,
-          com.google.android.accessibility.talkback.Feedback.sound(
-                  com.google.android.accessibility.utils.R.raw.window_state)
+          com.google.android.accessibility.talkback.Feedback.sound(windowSoundResId)
               .vibration(com.google.android.accessibility.utils.R.array.window_state_pattern));
     }
 

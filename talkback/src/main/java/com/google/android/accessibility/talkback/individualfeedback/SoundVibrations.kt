@@ -36,13 +36,15 @@ object SoundVibrations {
     mapOf(
       "braille_keyboard_opened" to "keyboard_opened",
       "braille_keyboard_closed" to "keyboard_closed",
+      "dialog_appeared" to "window_state",
+      "popup_appeared" to "window_state",
     )
 
   /**
    * Sounds that play another sound's vibration, under that vibration's switch: a link control
    * feels like a link in text. A theme's vibration for one of them replaces only its own.
    */
-  private val SHARED_PATTERNS: Set<String> = setOf("control_link")
+  private val SHARED_PATTERNS: Set<String> = setOf("control_link", "dialog_appeared", "popup_appeared")
 
   /**
    * Vibrations without a sound that a sound theme can replace, by their names in theme.json, with
@@ -91,6 +93,8 @@ object SoundVibrations {
     setOf(
       "${IndividualFeedbackSettings.ACTIONS_AVAILABLE}_pattern",
       "${IndividualFeedbackSettings.EMOJI}_pattern",
+      "device_unlocked_pattern",
+      "auth_failed_pattern",
     )
 
   /** The names of every vibration a sound theme can replace, as theme.json names them. */
@@ -156,6 +160,8 @@ object SoundVibrations {
       "chime_down" to "list_exited_pattern",
       "complete" to "complete_pattern",
       "window_state" to "window_state_pattern",
+      "dialog_appeared" to "window_state_pattern",
+      "popup_appeared" to "window_state_pattern",
       IndividualFeedbackSettings.CONTAINER_CHANGE to
         "${IndividualFeedbackSettings.CONTAINER_CHANGE}_pattern",
       "typo" to "typo_pattern",
@@ -176,11 +182,15 @@ object SoundVibrations {
       "karsa_notification" to "karsa_notification_pattern",
       "full_charge" to "full_charge_pattern",
       "screen_on" to "screen_on_pattern",
+      "device_unlocked" to "device_unlocked_pattern",
+      "auth_failed" to "auth_failed_pattern",
       "screen_hidden" to "screen_hidden_pattern",
       "screen_shown" to "screen_shown_pattern",
       // The braille display's sounds.
       "display_connected" to "display_connected_pattern",
       "display_disconnected" to "display_disconnected_pattern",
+      "remote_connected" to "remote_connected_pattern",
+      "remote_disconnected" to "remote_disconnected_pattern",
       "double_beep" to "double_beep_pattern",
       "turn_on" to "turn_on_pattern",
       "turn_off" to "turn_off_pattern",

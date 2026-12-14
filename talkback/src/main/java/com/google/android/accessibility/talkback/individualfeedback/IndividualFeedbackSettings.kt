@@ -77,6 +77,8 @@ object IndividualFeedbackSettings {
       FeedbackItem("chime_down", R.string.individual_sound_chime_down),
       FeedbackItem("complete", R.string.individual_sound_complete),
       FeedbackItem("window_state", R.string.individual_sound_window_state),
+      FeedbackItem("dialog_appeared", R.string.individual_sound_dialog_appeared),
+      FeedbackItem("popup_appeared", R.string.individual_sound_popup_appeared),
       FeedbackItem(CONTAINER_CHANGE, R.string.individual_sound_container_change),
       FeedbackItem("next_reading_control", R.string.individual_sound_next_reading_control),
       FeedbackItem(
@@ -96,6 +98,8 @@ object IndividualFeedbackSettings {
       FeedbackItem(EMOJI, R.string.individual_sound_emoji),
       FeedbackItem("screen_off", R.string.individual_sound_screen_off),
       FeedbackItem("screen_on", R.string.individual_sound_screen_on),
+      FeedbackItem("device_unlocked", R.string.individual_sound_device_unlocked),
+      FeedbackItem("auth_failed", R.string.individual_sound_auth_failed),
       FeedbackItem("screen_hidden", R.string.individual_sound_screen_hidden),
       FeedbackItem("screen_shown", R.string.individual_sound_screen_shown),
       FeedbackItem("loading", R.string.individual_sound_loading),
@@ -114,6 +118,8 @@ object IndividualFeedbackSettings {
       ),
       FeedbackItem("display_connected", R.string.individual_sound_display_connected),
       FeedbackItem("display_disconnected", R.string.individual_sound_display_disconnected),
+      FeedbackItem("remote_connected", R.string.individual_sound_remote_connected),
+      FeedbackItem("remote_disconnected", R.string.individual_sound_remote_disconnected),
       FeedbackItem("double_beep", R.string.individual_sound_double_beep),
       FeedbackItem("turn_on", R.string.individual_sound_turn_on),
       FeedbackItem("turn_off", R.string.individual_sound_turn_off),
@@ -215,6 +221,8 @@ object IndividualFeedbackSettings {
       FeedbackItem("${EMOJI}_pattern", R.string.individual_sound_emoji),
       FeedbackItem("screen_off_pattern", R.string.individual_sound_screen_off),
       FeedbackItem("screen_on_pattern", R.string.individual_sound_screen_on),
+      FeedbackItem("device_unlocked_pattern", R.string.individual_sound_device_unlocked),
+      FeedbackItem("auth_failed_pattern", R.string.individual_sound_auth_failed),
       FeedbackItem("screen_hidden_pattern", R.string.individual_sound_screen_hidden),
       FeedbackItem("screen_shown_pattern", R.string.individual_sound_screen_shown),
       FeedbackItem("loading_pattern", R.string.individual_sound_loading),
@@ -236,6 +244,8 @@ object IndividualFeedbackSettings {
       ),
       FeedbackItem("display_connected_pattern", R.string.individual_sound_display_connected),
       FeedbackItem("display_disconnected_pattern", R.string.individual_sound_display_disconnected),
+      FeedbackItem("remote_connected_pattern", R.string.individual_sound_remote_connected),
+      FeedbackItem("remote_disconnected_pattern", R.string.individual_sound_remote_disconnected),
       FeedbackItem("double_beep_pattern", R.string.individual_sound_double_beep),
       FeedbackItem("turn_on_pattern", R.string.individual_sound_turn_on),
       FeedbackItem("turn_off_pattern", R.string.individual_sound_turn_off),
@@ -389,7 +399,12 @@ object IndividualFeedbackSettings {
   /** Resource names of the sounds that are turned off, for the feedback controller. */
   fun mutedSoundResources(prefs: SharedPreferences): Set<String> {
     val muted = mutedResources(prefs, PREF_MUTED_SOUNDS, SOUNDS)
-    val inherited = SoundVibrations.FALLBACK_SOUNDS.filterValues { it in muted }.keys
+    val switchKeys = SOUNDS.map { it.key }.toSet()
+    // Only sounds without their own switch (such as braille keyboard open/close) inherit mute.
+    val inherited =
+      SoundVibrations.FALLBACK_SOUNDS.filter { (key, fallback) ->
+        key !in switchKeys && fallback in muted
+      }.keys
     return if (inherited.isEmpty()) muted else muted + inherited
   }
 

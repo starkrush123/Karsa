@@ -69,4 +69,10 @@
     <string name="individual_sound_full_charge">Baterai penuh</string>
     <string name="individual_sound_emoji">Emoji</string>
     <string name="individual_sound_password_typing">Mengetik sandi</string>
+    <string name="individual_sound_dialog_appeared">Dialog muncul</string>
+    <string name="individual_sound_popup_appeared">Menu popup muncul</string>
+    <string name="individual_sound_device_unlocked">Perangkat dibuka kuncinya</string>
+    <string name="individual_sound_auth_failed">Autentikasi gagal</string>
+    <string name="individual_sound_remote_connected">Karsa Remote terhubung</string>
+    <string name="individual_sound_remote_disconnected">Karsa Remote terputus</string>
 </resources>

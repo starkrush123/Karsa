@@ -39,6 +39,7 @@ class RemoteSessionManagerTest {
 
   private lateinit var context: Context
   private val spoken = mutableListOf<String>()
+  private val playedSounds = mutableListOf<Int>()
   private val keyboardModeEvents = mutableListOf<Boolean>()
   private var releasedKeyCount = 0
   private var receivedKeyCount = 0
@@ -59,6 +60,7 @@ class RemoteSessionManagerTest {
     context = RuntimeEnvironment.getApplication()
     FormFactorUtils.initialize(context)
     spoken.clear()
+    playedSounds.clear()
     keyboardModeEvents.clear()
     releasedKeyCount = 0
     receivedKeyCount = 0
@@ -267,6 +269,30 @@ class RemoteSessionManagerTest {
   }
 
   @Test
+  fun playsConnectedSoundOnRelayJoinAndDisconnectedSoundOnSessionExit() {
+    RemoteSessionManager.handleInboundMessage(
+      followerConfig,
+      RemoteProtocol.Message.ChannelJoined("room1234", origin = 1, peers = emptyList()),
+    )
+    assertEquals(listOf(R.raw.remote_connected), playedSounds)
+
+    // Peer join/leave does not replay relay session sounds.
+    val peer = RemoteProtocol.PeerInfo(id = 2, role = RemotePrefs.Role.LEADER)
+    RemoteSessionManager.handleInboundMessage(followerConfig, RemoteProtocol.Message.ClientJoined(peer))
+    RemoteSessionManager.handleInboundMessage(followerConfig, RemoteProtocol.Message.ClientLeft(peer))
+    assertEquals(listOf(R.raw.remote_connected), playedSounds)
+
+    RemoteSessionManager.disconnect(context, announce = true)
+    shadowOf(Looper.getMainLooper()).idle()
+    assertEquals(listOf(R.raw.remote_connected, R.raw.remote_disconnected), playedSounds)
+
+    // Calling disconnect again when already disconnected does not replay the sound.
+    RemoteSessionManager.disconnect(context, announce = true)
+    shadowOf(Looper.getMainLooper()).idle()
+    assertEquals(listOf(R.raw.remote_connected, R.raw.remote_disconnected), playedSounds)
+  }
+
+  @Test
   fun backoffCapsCleanlyForAutoConnectAndManualSessions() {
     assertEquals(3_000L, RemoteSessionManager.computeReconnectDelayMs(1, persistent = true, jitterUnit = 0.0))
     assertEquals(6_000L, RemoteSessionManager.computeReconnectDelayMs(2, persistent = true, jitterUnit = 0.0))
@@ -280,6 +306,10 @@ class RemoteSessionManagerTest {
 
       override fun speakLocal(text: CharSequence, interrupt: Boolean) {
         spoken += text.toString()
+      }
+
+      override fun playLocalSound(resId: Int) {
+        playedSounds += resId
       }
 
       override fun speakRemote(text: String, priority: Int, language: String?) {}

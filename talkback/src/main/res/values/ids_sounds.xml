@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Silent-by-default sound resource IDs that play when a theme or user assigns audio. -->
+    <item name="device_unlocked" type="id" />
+    <item name="auth_failed" type="id" />
+</resources>

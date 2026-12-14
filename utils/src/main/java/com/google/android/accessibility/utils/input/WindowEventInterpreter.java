@@ -180,6 +180,8 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
 
     @RoleName public int eventSourceRole = ROLE_NONE;
     public @Nullable CharSequence eventPackageName;
+    public @Nullable CharSequence eventClassName;
+    public boolean hasAnchorNode = false;
 
     @Override
     public String toString() {
@@ -682,9 +684,11 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
     // Create event interpretation.
     EventInterpretation interpretation = new EventInterpretation();
     interpretation.setEventType(event.getEventType());
+    interpretation.setEventClassName(event.getClassName());
     interpretation.setOriginalEvent(true);
     interpretation.setWindowIdFromEvent(AccessibilityEventUtils.getWindowId(event));
     if (event.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
+      interpretation.setEventSourceRole(Role.getSourceRole(event));
       if (BuildVersionUtils.isAtLeastP()) {
         interpretation.setContentChangeTypes(event.getContentChangeTypes());
       }
@@ -1031,6 +1035,7 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
     }
     AccessibilityNodeInfoCompat anchorNode = AccessibilityWindowInfoUtils.getAnchor(sourceWindow);
     if (anchorNode != null) {
+      interpretation.setHasAnchorNode(true);
       interpretation.setAnchorNodeRole(Role.getRole(anchorNode));
     }
   }
@@ -1111,6 +1116,8 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
               window.setTitleFromStateChange(text);
               window.eventSourceRole = role;
               window.eventPackageName = event.getPackageName();
+              window.eventClassName = event.getClassName();
+              window.hasAnchorNode = interpretation.hasAnchorNode();
               windowIdToData.put(windowId, window);
               LogDepth.log(TAG, depth, "windowId=%s %s", windowId, window);
             }
@@ -1535,6 +1542,22 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
     return (window == null) ? null : window.eventPackageName;
   }
 
+  public @Nullable CharSequence getWindowEventClassName(int windowId) {
+    @Nullable Window window = windowIdToData.get(windowId);
+    return (window == null) ? null : window.eventClassName;
+  }
+
+  @RoleName
+  public int getWindowEventSourceRole(int windowId) {
+    @Nullable Window window = windowIdToData.get(windowId);
+    return (window == null) ? ROLE_NONE : window.eventSourceRole;
+  }
+
+  public boolean isWindowAnchored(int windowId) {
+    @Nullable Window window = windowIdToData.get(windowId);
+    return window != null && window.hasAnchorNode;
+  }
+
   /**
    * Returns the package of the root of the window {@code windowId} that is on screen, or null. See
    * {@link #getRootPackageName}.
@@ -1667,6 +1690,9 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
     private @Nullable Rect sourceBoundsInScreen;
 
     @RoleName private int anchorNodeRole;
+    @RoleName private int eventSourceRole = ROLE_NONE;
+    private @Nullable CharSequence eventClassName;
+    private boolean hasAnchorNode = false;
 
     @Override
     public void setReadOnly() {
@@ -1893,6 +1919,34 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
     @RoleName
     public int getAnchorNodeRole() {
       return anchorNodeRole;
+    }
+
+    public void setEventSourceRole(@RoleName int role) {
+      checkIsWritable();
+      this.eventSourceRole = role;
+    }
+
+    @RoleName
+    public int getEventSourceRole() {
+      return eventSourceRole;
+    }
+
+    public void setEventClassName(@Nullable CharSequence className) {
+      checkIsWritable();
+      this.eventClassName = className;
+    }
+
+    public @Nullable CharSequence getEventClassName() {
+      return eventClassName;
+    }
+
+    public void setHasAnchorNode(boolean hasAnchorNode) {
+      checkIsWritable();
+      this.hasAnchorNode = hasAnchorNode;
+    }
+
+    public boolean hasAnchorNode() {
+      return hasAnchorNode;
     }
 
     public void setInterpretFirstTimeWhenWakeUp(boolean interpretFirstTimeWhenWakeUp) {

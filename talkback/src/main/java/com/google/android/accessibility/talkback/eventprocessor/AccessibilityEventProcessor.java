@@ -189,6 +189,7 @@ public class AccessibilityEventProcessor implements DisplayStateChangedListener 
   // default display should be on.
   private boolean defaultDisplayOn = true;
   private final DisplayMonitor displayMonitor;
+  private final AuthFailureDetector authFailureDetector = new AuthFailureDetector();
 
   /**
    * Callback interface for the idle state when {@link AccessibilityEventProcessor} doesn't receive
@@ -288,6 +289,9 @@ public class AccessibilityEventProcessor implements DisplayStateChangedListener 
     if (shouldDropRefocusEvent(event)) {
       return;
     }
+
+    // Check before lock-screen post-wake speech filtering so failed unlocks still play audio.
+    authFailureDetector.onAccessibilityEvent(service, event, eventId);
 
     if (shouldDropEvent(event)) {
       return;

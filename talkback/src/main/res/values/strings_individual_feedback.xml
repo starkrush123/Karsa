@@ -33,6 +33,10 @@
     <string name="individual_sound_complete">Action done or end reached</string>
     <!-- Sound played when a new window or screen opens. [CHAR LIMIT=60] -->
     <string name="individual_sound_window_state">Window change</string>
+    <!-- Sound played when a dialog opens. [CHAR LIMIT=60] -->
+    <string name="individual_sound_dialog_appeared" tools:ignore="MissingTranslation">Dialog appeared</string>
+    <!-- Sound played when a popup menu or dropdown opens. [CHAR LIMIT=60] -->
+    <string name="individual_sound_popup_appeared" tools:ignore="MissingTranslation">Popup menu appeared</string>
     <!-- Sound played when focus moves into another window or container. [CHAR LIMIT=60] -->
     <string name="individual_sound_container_change" tools:ignore="MissingTranslation">Window or container change</string>
     <!-- Sound played when the next reading control is selected. [CHAR LIMIT=60] -->
@@ -73,6 +77,10 @@
     <string name="individual_sound_screen_off">Screen off</string>
     <!-- Sound played when the screen turns on. [CHAR LIMIT=60] -->
     <string name="individual_sound_screen_on">Screen on</string>
+    <!-- Sound played when the device is unlocked. [CHAR LIMIT=60] -->
+    <string name="individual_sound_device_unlocked" tools:ignore="MissingTranslation">Device unlocked</string>
+    <!-- Sound played when lock screen or biometric authentication fails. [CHAR LIMIT=60] -->
+    <string name="individual_sound_auth_failed" tools:ignore="MissingTranslation">Authentication failed</string>
     <!-- Sound played when Karsa hides the screen. [CHAR LIMIT=60] -->
     <string name="individual_sound_screen_hidden">Screen hidden</string>
     <!-- Sound played when Karsa shows the screen again after hiding it. [CHAR LIMIT=60] -->
@@ -101,6 +109,10 @@
     <string name="individual_sound_display_connected">Braille display connected</string>
     <!-- Sound played when a braille display disconnects. [CHAR LIMIT=60] -->
     <string name="individual_sound_display_disconnected">Braille display disconnected</string>
+    <!-- Sound played when Karsa Remote connects to a relay session. [CHAR LIMIT=60] -->
+    <string name="individual_sound_remote_connected" tools:ignore="MissingTranslation">Karsa Remote connected</string>
+    <!-- Sound played when Karsa Remote disconnects from a relay session. [CHAR LIMIT=60] -->
+    <string name="individual_sound_remote_disconnected" tools:ignore="MissingTranslation">Karsa Remote disconnected</string>
     <!-- Sound played when a braille display command fails or is unknown. [CHAR LIMIT=60] -->
     <string name="individual_sound_double_beep">Braille command failed</string>
     <!-- Sound played when braille display auto scroll starts. [CHAR LIMIT=60] -->
