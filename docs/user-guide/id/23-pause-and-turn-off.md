@@ -23,6 +23,7 @@ Untuk menjeda Karsa, lakukan salah satu langkah berikut:
 
 - Pilih **Jeda Karsa** di menu Karsa. Opsi ini ada di menu secara default.
 - Tetapkan gerakan ke perintah **Jeda Karsa**, atau kombinasi tombol ke pintasan keyboard **Jeda atau lanjutkan Karsa**, lalu gunakan. Lihat [](#commands) dan [](#keyboards).
+- Tekan tombol daya tiga kali dengan cepat saat layar menyala, jika **Jeda dan nonaktifkan** > **Tekan tombol daya 3 kali untuk menjeda** diaktifkan. Pintasan ini langsung menjeda dan melanjutkan Karsa tanpa dialog konfirmasi dan tanpa mengunci ponsel. Fitur ini memerlukan Shizuku atau root. Tekanan satu kali, dua kali, tekan tahan lama, kombinasi tombol daya, panggilan telepon, dan SOS Darurat lima kali tetap diteruskan ke Android. Anda dapat mengatur jeda antartekanan di **Jeda dan nonaktifkan** > **Jeda antartekanan tombol daya** (default 200 md).
 
 Dialog **Jeda Karsa?** terbuka dan menjelaskan cara melanjutkan Karsa. Pilih **Jeda**. Untuk menjeda tanpa dialog di lain waktu, hapus centang **Selalu tampilkan peringatan ini** sebelum memilih **Jeda**.
 

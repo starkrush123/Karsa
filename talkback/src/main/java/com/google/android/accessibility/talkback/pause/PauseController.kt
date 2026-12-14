@@ -178,6 +178,14 @@ class PauseController(
     if (pausedNow) resume() else requestPause()
   }
 
+  /** Resumes when paused, otherwise pauses without asking first. For hardware shortcuts. */
+  fun toggleImmediate() {
+    if (pausedForOtherScreenReaderNow) {
+      return
+    }
+    if (pausedNow) resume() else pause()
+  }
+
   fun pause() {
     if (pausedNow || pausedForOtherScreenReaderNow || !TalkBackService.isServiceActive()) {
       return

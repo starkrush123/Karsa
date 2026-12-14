@@ -25,4 +25,16 @@
     <string name="notification_title_other_screen_reader">Karsa sedang menunggu</string>
     <string name="notification_message_other_screen_reader_named">Nonaktifkan atau jeda <xliff:g id="screen_reader" example="TalkBack">%1$s</xliff:g> untuk mulai menggunakan Karsa</string>
     <string name="notification_message_other_screen_reader_generic">Nonaktifkan atau jeda pembaca layar lain untuk mulai menggunakan Karsa</string>
+    <string name="title_pref_power_key_pause">Tekan tombol daya 3 kali untuk menjeda</string>
+    <string name="summary_pref_power_key_pause">Jeda atau lanjutkan Karsa saat layar menyala tanpa mengunci ponsel. Memerlukan Shizuku atau root.</string>
+    <string name="summary_pref_power_key_pause_active">Aktif saat layar menyala.</string>
+    <string name="summary_pref_power_key_pause_waiting">Siap saat layar menyala.</string>
+    <string name="summary_pref_power_key_pause_not_ready">Shizuku atau root belum berjalan. Jalankan dulu untuk memakai pintasan ini.</string>
+    <string name="summary_pref_power_key_pause_permission">Perlu izin Shizuku atau root untuk memakai pintasan ini.</string>
+    <string name="summary_pref_power_key_pause_failed">Belum tersedia di perangkat ini saat ini. Karsa menyerahkan tombol daya ke Android.</string>
+    <string name="title_pref_power_key_pause_timeout">Jeda antartekanan tombol daya</string>
+    <string name="value_power_key_pause_timeout_150">150 md</string>
+    <string name="value_power_key_pause_timeout_200">200 md (Default)</string>
+    <string name="value_power_key_pause_timeout_300">300 md</string>
+    <string name="value_power_key_pause_timeout_400">400 md</string>
 </resources>

@@ -26,6 +26,7 @@ import com.google.android.accessibility.talkback.actor.ImageCaptioner;
 import com.google.android.accessibility.talkback.actor.gemini.GeminiConfiguration;
 import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
 import com.google.android.accessibility.talkback.gesture.SwipesBeforeLift;
+import com.google.android.accessibility.talkback.shizuku.ShizukuShell;
 import com.google.android.accessibility.talkback.trainingcommon.tv.TvTutorialInitiator;
 import com.google.android.accessibility.talkback.trainingcommon.tv.VendorConfigReader;
 import com.google.android.accessibility.utils.BuildConfig;
@@ -260,6 +261,9 @@ public class TalkBackPreferenceFilter {
         R.string.pref_reset_accessibility_audio_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
     // Pausing is turned off on watches, so there is nothing to resume.
     RESUME_BACKTALK(R.string.pref_resume_backtalk_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
+    POWER_KEY_PAUSE(R.string.pref_power_key_pause_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
+    POWER_KEY_PAUSE_TIMEOUT(
+        R.string.pref_power_key_pause_timeout_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
     // Pausing is turned off on TVs too: the volume keys often go to the TV or a soundbar, and there
     // is no notification shade to resume from.
     CUSTOM_MENUS(R.string.pref_custom_menus_key, HIDDEN_ON_WATCH),
@@ -769,6 +773,12 @@ public class TalkBackPreferenceFilter {
 
     if (hasFlag(pref.get(), HIDE_SCREEN_OVERVIEW)
         && !GeminiConfiguration.screenOverviewEnabled(context)) {
+      return true;
+    }
+
+    if ((pref.get() == TalkBackPreference.POWER_KEY_PAUSE
+            || pref.get() == TalkBackPreference.POWER_KEY_PAUSE_TIMEOUT)
+        && !ShizukuShell.isAvailable(context)) {
       return true;
     }
 

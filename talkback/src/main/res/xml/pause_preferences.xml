@@ -9,6 +9,19 @@
       android:summary="%s"
       android:title="@string/title_pref_resume_backtalk"/>
   <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+      android:defaultValue="false"
+      android:key="@string/pref_power_key_pause_key"
+      android:summary="@string/summary_pref_power_key_pause"
+      android:title="@string/title_pref_power_key_pause"/>
+  <com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
+      android:defaultValue="@string/pref_power_key_pause_timeout_default"
+      android:dialogTitle="@string/title_pref_power_key_pause_timeout"
+      android:entries="@array/pref_power_key_pause_timeout_entries"
+      android:entryValues="@array/pref_power_key_pause_timeout_values"
+      android:key="@string/pref_power_key_pause_timeout_key"
+      android:summary="%s"
+      android:title="@string/title_pref_power_key_pause_timeout"/>
+  <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
       android:defaultValue="@bool/pref_show_exit_watermark_default"
       android:key="@string/pref_show_exit_watermark_key"
       android:summary="@string/summary_pref_show_exit_watermark"

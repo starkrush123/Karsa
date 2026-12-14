@@ -19,6 +19,7 @@ package com.google.android.accessibility.talkback.shizuku;
 import android.app.PendingIntent;
 import android.os.Bundle;
 import com.google.android.accessibility.talkback.shizuku.IClipboardWatcher;
+import com.google.android.accessibility.talkback.shizuku.IPowerKeyTriplePressListener;
 import com.google.android.accessibility.talkback.shizuku.IVolumeKeyCommandListener;
 
 /**
@@ -122,4 +123,13 @@ interface IShizukuGrants {
      * root. Android then refuses the calls made with the shell's package, such as the shortcuts.
      */
     boolean runsAsRoot() = 16;
+
+    /**
+     * Intercepts triple presses of the built-in power key while the display is on, forwarding
+     * single, double, long, combo, and 4+ presses to Android. Returns null on success or an error.
+     */
+    String watchPowerKeyTriplePress(long timeoutMs, IPowerKeyTriplePressListener listener) = 17;
+
+    /** Returns the power key to Android immediately if this is still the current listener. */
+    oneway void stopPowerKeyTriplePress(IPowerKeyTriplePressListener listener) = 18;
 }

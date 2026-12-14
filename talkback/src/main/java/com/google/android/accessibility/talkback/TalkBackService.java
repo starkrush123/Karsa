@@ -313,6 +313,7 @@ import com.google.android.accessibility.talkback.selector.SelectorController;
 import com.google.android.accessibility.talkback.selector.SelectorController.SelectorEventNotifier;
 import com.google.android.accessibility.talkback.screenelements.ScreenElements;
 import com.google.android.accessibility.talkback.distribution.Distribution;
+import com.google.android.accessibility.talkback.shizuku.PowerKeyPauseController;
 import com.google.android.accessibility.talkback.shizuku.ShizukuClipboard;
 import com.google.android.accessibility.talkback.shizuku.ShizukuGrants;
 import com.google.android.accessibility.talkback.soundthemes.SoundThemes;
@@ -1003,6 +1004,7 @@ public class TalkBackService extends AccessibilityServiceCompat
 
   /** Volume keys > double, triple and long presses of each volume key. */
   @Nullable private VolumeKeyCommands volumeKeyCommands;
+  @Nullable private PowerKeyPauseController powerKeyPauseController;
 
   /** Alt+Tab through Karsa's overview. */
   @Nullable private AppSwitcherKeys appSwitcherKeys;
@@ -1171,6 +1173,11 @@ public class TalkBackService extends AccessibilityServiceCompat
     if (tutorialOfferDialog != null) {
       tutorialOfferDialog.dismissForShutdown();
       tutorialOfferDialog = null;
+    }
+
+    if (powerKeyPauseController != null) {
+      powerKeyPauseController.shutdown();
+      powerKeyPauseController = null;
     }
 
     if (pauseController != null) {
@@ -2008,6 +2015,9 @@ public class TalkBackService extends AccessibilityServiceCompat
     serviceState = newState;
     if (volumeKeyCommands != null) {
       volumeKeyCommands.setScreenOffAllowed(isServiceActive() && !PauseController.isPaused());
+    }
+    if (powerKeyPauseController != null) {
+      powerKeyPauseController.setActive(isServiceActive());
     }
     if (newState != ServiceStateListener.SERVICE_STATE_ACTIVE) {
       LiveRecognition.stop();
@@ -4042,6 +4052,9 @@ public class TalkBackService extends AccessibilityServiceCompat
             }
             volumeKeyCommands.refreshScreenOffKeys();
           }
+          if (powerKeyPauseController != null) {
+            powerKeyPauseController.refresh();
+          }
           if (!isInteractive && oneUiVolumeKeys != null) {
             oneUiVolumeKeys.onScreenOff();
           }
@@ -4149,6 +4162,14 @@ public class TalkBackService extends AccessibilityServiceCompat
               public void onResumeAnnounced() {
                 // Hidden again after "resumed", so "Screen hidden" is spoken second.
                 dimScreenController.resumeAfterPause();
+              }
+            });
+    powerKeyPauseController =
+        new PowerKeyPauseController(
+            this,
+            () -> {
+              if (pauseController != null) {
+                pauseController.toggleImmediate();
               }
             });
 
@@ -5765,6 +5786,10 @@ public class TalkBackService extends AccessibilityServiceCompat
     if (volumeKeyCommands != null) {
       volumeKeyCommands.setScreenOffAllowed(isServiceActive() && !PauseController.isPaused());
       volumeKeyCommands.reload(prefs);
+    }
+    if (powerKeyPauseController != null) {
+      powerKeyPauseController.setActive(isServiceActive());
+      powerKeyPauseController.reload(prefs);
     }
     if (oneUiVolumeKeys != null) {
       oneUiVolumeKeys.setSpeechVolumeWhileSpeaking(

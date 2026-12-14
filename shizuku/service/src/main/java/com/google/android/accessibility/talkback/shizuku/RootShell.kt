@@ -251,8 +251,11 @@ object RootShell {
 
     private fun launchCommand(): String {
       val apk = context.applicationInfo.sourceDir
+      val nativeLibDir = context.applicationInfo.nativeLibraryDir
+      val libPathArg =
+        if (!nativeLibDir.isNullOrEmpty()) "-Djava.library.path=${quote(nativeLibDir)} " else ""
       val userId = Process.myUid() / PER_USER_RANGE
-      return "export CLASSPATH=${quote(apk)}; exec /system/bin/app_process /system/bin " +
+      return "export CLASSPATH=${quote(apk)}; exec /system/bin/app_process $libPathArg/system/bin " +
         "--nice-name=${quote(context.packageName + ":" + tag)} " +
         "${RootShellMain::class.java.name} ${quote(context.packageName)} $userId ${quote(action)}"
     }

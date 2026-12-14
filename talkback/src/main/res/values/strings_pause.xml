@@ -55,4 +55,25 @@
     <string name="notification_message_other_screen_reader_named" tools:ignore="MissingTranslation">Turn off or pause <xliff:g id="screen_reader" example="TalkBack">%1$s</xliff:g> to start Karsa</string>
     <!-- Text of the status notification when the name of the conflicting screen reader is not available. [CHAR LIMIT=NONE] -->
     <string name="notification_message_other_screen_reader_generic" tools:ignore="MissingTranslation">Turn off or pause the other screen reader to start Karsa</string>
+
+    <!-- Switch in Pause and turn off settings for pausing or resuming Karsa by pressing the power button three times. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_power_key_pause" tools:ignore="MissingTranslation">Press power button 3 times to pause</string>
+    <!-- Default summary of the power button triple-press pause setting. [CHAR LIMIT=NONE] -->
+    <string name="summary_pref_power_key_pause" tools:ignore="MissingTranslation">Pause or resume Karsa while the screen is on without locking the phone. Requires Shizuku or root.</string>
+    <!-- Summary when the power button triple-press shortcut is currently active. [CHAR LIMIT=NONE] -->
+    <string name="summary_pref_power_key_pause_active" tools:ignore="MissingTranslation">Active while the screen is on.</string>
+    <!-- Summary when the power button triple-press shortcut is waiting for the screen to turn on. [CHAR LIMIT=NONE] -->
+    <string name="summary_pref_power_key_pause_waiting" tools:ignore="MissingTranslation">Ready when the screen is on.</string>
+    <!-- Summary when Shizuku or root is not running. [CHAR LIMIT=NONE] -->
+    <string name="summary_pref_power_key_pause_not_ready" tools:ignore="MissingTranslation">Shizuku or root is not running. Start it to use this shortcut.</string>
+    <!-- Summary when Karsa needs Shizuku or root permission. [CHAR LIMIT=NONE] -->
+    <string name="summary_pref_power_key_pause_permission" tools:ignore="MissingTranslation">Permission needed in Shizuku or root to use this shortcut.</string>
+    <!-- Summary when power button interception could not start on this device. [CHAR LIMIT=NONE] -->
+    <string name="summary_pref_power_key_pause_failed" tools:ignore="MissingTranslation">Not available on this device right now. Karsa leaves the power button to Android.</string>
+    <!-- Setting for how long Karsa waits between power button presses. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_power_key_pause_timeout" tools:ignore="MissingTranslation">Power button press window</string>
+    <string name="value_power_key_pause_timeout_150" tools:ignore="MissingTranslation">150 ms</string>
+    <string name="value_power_key_pause_timeout_200" tools:ignore="MissingTranslation">200 ms (Default)</string>
+    <string name="value_power_key_pause_timeout_300" tools:ignore="MissingTranslation">300 ms</string>
+    <string name="value_power_key_pause_timeout_400" tools:ignore="MissingTranslation">400 ms</string>
 </resources>

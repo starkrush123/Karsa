@@ -23,6 +23,7 @@ To pause Karsa, do one of the following:
 
 - Choose **Pause Karsa** in the Karsa menu. It is in the menu by default.
 - Assign a gesture to the **Pause Karsa** command, or a key combination to the **Pause or resume Karsa** keyboard shortcut, and use it. See [](#commands) and [](#keyboards).
+- Press the power button three times quickly while the screen is on, if **Pause and turn off** > **Press power button 3 times to pause** is on. This pauses and resumes Karsa right away without showing the dialog and without locking the phone. It requires Shizuku or root. Single presses, double presses, long presses, power key combinations, phone calls, and five-press Emergency SOS continue to go to Android. You can adjust the wait time between presses in **Pause and turn off** > **Power button press window** (200 ms by default).
 
 The **Pause Karsa?** dialog opens, with how to resume. Choose **Pause**. To pause without the dialog next time, clear **Always show this warning** before you choose **Pause**.
 

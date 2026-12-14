@@ -39,6 +39,7 @@ import android.view.InputDevice
 import android.view.InputEvent
 import android.view.MotionEvent
 import com.google.android.accessibility.talkback.audio.AccessibilityAudioOutput
+import com.google.android.accessibility.talkback.eventprocessor.PowerKeyTriplePress
 import com.google.android.accessibility.talkback.eventprocessor.VolumeKeyPresses
 import java.io.File
 import java.io.IOException
@@ -72,10 +73,17 @@ class ShizukuGrantService(private val context: Context?) : IShizukuGrants.Stub()
   }
 
   override fun destroy() {
+    synchronized(this) {
+      runCatching { screenOffVolumeKeys?.close() }
+      screenOffVolumeKeys = null
+      runCatching { powerKeyTriplePress?.close() }
+      powerKeyTriplePress = null
+    }
     exitProcess(0)
   }
 
   private var screenOffVolumeKeys: ScreenOffVolumeKeyCapture? = null
+  private var powerKeyTriplePress: PowerKeyTriplePressCapture? = null
 
   @Synchronized
   override fun watchScreenOffVolumeKeys(
@@ -117,6 +125,37 @@ class ShizukuGrantService(private val context: Context?) : IShizukuGrants.Stub()
     if (listener != null && capture.isWatching(listener)) {
       capture.close()
       screenOffVolumeKeys = null
+    }
+  }
+
+  @Synchronized
+  override fun watchPowerKeyTriplePress(
+    timeoutMs: Long,
+    listener: IPowerKeyTriplePressListener?,
+  ): String? {
+    val appContext = context ?: return "Shizuku did not provide an app context"
+    if (
+      listener == null ||
+        timeoutMs !in PowerKeyTriplePress.MIN_TIMEOUT_MS..PowerKeyTriplePress.MAX_TIMEOUT_MS
+    ) {
+      return "Invalid power key configuration"
+    }
+    return try {
+      powerKeyTriplePress?.close()
+      powerKeyTriplePress = null
+      powerKeyTriplePress = PowerKeyTriplePressCapture(appContext, timeoutMs, listener).also { it.start() }
+      null
+    } catch (failure: Exception) {
+      failure.toString()
+    }
+  }
+
+  @Synchronized
+  override fun stopPowerKeyTriplePress(listener: IPowerKeyTriplePressListener?) {
+    val capture = powerKeyTriplePress ?: return
+    if (listener != null && capture.isWatching(listener)) {
+      capture.close()
+      powerKeyTriplePress = null
     }
   }
 
