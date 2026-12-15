@@ -1656,7 +1656,10 @@ public class FailoverTextToSpeech {
       effectiveRate = rate * defaultRate;
     }
 
-    requestRate = effectiveRate;
+    requestRate =
+        rateBoostEnabled && lowLatencyAudio
+            ? effectiveRate * SpeechRateBoost.BOOST_MULTIPLIER
+            : effectiveRate;
     synchronized (ttsLock) {
       locale = localeToSpeak(locale);
       String utteranceId = params.get(Engine.KEY_PARAM_UTTERANCE_ID);
@@ -2402,7 +2405,7 @@ public class FailoverTextToSpeech {
       Bundle unplayed = new Bundle(engineBundle);
       unplayed.putFloat(SpeechParam.VOLUME, 1f);
       unplayed.putFloat(Engine.KEY_PARAM_PAN, 0f);
-      if (splitRate.getSonicSpeed() > 1f) {
+      if (rateBoostEnabled) {
         unplayed.putInt(SpeechParam.RATE, Math.round(splitRate.getEngineRate() * 100f));
       }
       if (queueMode != QUEUE_ADD) {
@@ -2422,7 +2425,7 @@ public class FailoverTextToSpeech {
       // The engine speaks as usual but at no volume, and Backtalk plays the copy of its audio.
       Bundle silent = new Bundle(engineBundle);
       silent.putFloat(SpeechParam.VOLUME, 0f);
-      if (splitRate.getSonicSpeed() > 1f) {
+      if (rateBoostEnabled) {
         silent.putInt(SpeechParam.RATE, Math.round(splitRate.getEngineRate() * 100f));
       }
       result = tts.speak(text, queueMode, silent, utteranceId);

@@ -22,7 +22,7 @@ Beberapa mesin memutar audionya sendiri, seperti mesin yang meneruskan teks ke m
 Penggeser di grup **Suara** mengatur ucapan **Default Karsa**. Penggeser ini hanya tersedia saat Karsa aktif.
 
 - **Kecepatan bicara**: dari 10% hingga 600%. Defaultnya adalah 100%.
-- **Peningkatan kecepatan**: menjaga kejelasan suara pada kecepatan di atas 150% dengan membatasi mesin ucapan pada 150% lalu mempercepat sisa audio melalui mesin DSP audio Rust native Karsa tanpa mengubah tinggi nada. Nonaktif secara default. Anda dapat mengaturnya terpisah untuk **Default Karsa** dan setiap profil suara, serta menyalakannya berdampingan dengan **Kecepatan bicara** di setelan cepat Karsa saat mesin ucapan mendukung audio latensi rendah. Memerlukan **Output audio** > **Audio latensi rendah** pada Android 11 ke atas; tidak tersedia di jam tangan.
+- **Peningkatan kecepatan**: menggandakan kecepatan bicara (hingga 1200%) dan menjaga kejelasan suara di atas 150% dengan membatasi mesin ucapan pada 150% lalu mempercepat sisa audio melalui mesin DSP audio Rust native Karsa tanpa mengubah tinggi nada. Nonaktif secara default. Anda dapat mengaturnya terpisah untuk **Default Karsa** dan setiap profil suara, serta menyalakannya berdampingan dengan **Kecepatan bicara** di setelan cepat Karsa saat mesin ucapan mendukung audio latensi rendah. Memerlukan **Output audio** > **Audio latensi rendah** pada Android 11 ke atas; tidak tersedia di jam tangan.
 - **Tinggi nada ucapan**: dari 20% hingga 200%. Defaultnya adalah 100%.
 - **Volume ucapan**: dari 25 hingga 100. Defaultnya adalah 100.
 

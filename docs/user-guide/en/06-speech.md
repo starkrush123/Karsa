@@ -22,7 +22,7 @@ Some engines play their audio themselves, such as engines that pass text on to o
 The sliders in the **Voice** group set the speech of **Karsa default**. They're available only while Karsa is on.
 
 - **Speech rate**: from 10% to 600%. The default is 100%.
-- **Rate boost**: keeps speech clear at rates above 150% by capping the speech engine at 150% and accelerating the rest of the audio in the native Rust audio DSP engine without shifting pitch. Off by default. You can set it separately for **Karsa default** and each voice profile, and toggle it beside **Speech rate** in Karsa quick settings when your speech engine supports low-latency audio. Needs **Audio output** > **Low-latency audio** on Android 11 or later; not available on watches.
+- **Rate boost**: doubles speech speed (up to 1200%) and keeps speech clear above 150% by capping the speech engine at 150% and accelerating the rest of the audio in the native Rust audio DSP engine without shifting pitch. Off by default. You can set it separately for **Karsa default** and each voice profile, and toggle it beside **Speech rate** in Karsa quick settings when your speech engine supports low-latency audio. Needs **Audio output** > **Low-latency audio** on Android 11 or later; not available on watches.
 - **Speech pitch**: from 20% to 200%. The default is 100%.
 - **Speech volume**: from 25 to 100. The default is 100.
 

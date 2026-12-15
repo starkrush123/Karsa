@@ -6,7 +6,7 @@ const AMDF_FREQ_HZ: usize = 4000;
 const MIN_SAMPLE_RATE: usize = 4_000;
 const MAX_SAMPLE_RATE: usize = 192_000;
 const MAX_CHANNELS: usize = 8;
-const MAX_SPEED: f32 = 6.0;
+const MAX_SPEED: f32 = 20.0;
 
 /// Speeds up interleaved PCM frames without shifting pitch.
 ///
@@ -314,7 +314,7 @@ mod tests {
         let frames = sr; // 1 second
         let input = sine_wave(sr, 180.0, frames, 1);
 
-        for &speed in &[1.5f32, 2.0, 3.0, 4.0] {
+        for &speed in &[1.5f32, 2.0, 3.0, 4.0, 8.0] {
             let mut state = [0.0f32; 3];
             let mut out = vec![0.0f32; input.len()];
             let (consumed, written) = speed_up(&input, frames, 1, sr, speed, &mut state, &mut out)

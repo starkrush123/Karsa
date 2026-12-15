@@ -25,19 +25,22 @@ import androidx.core.content.edit
 /**
  * Hybrid speech rate boost settings and rate splitting.
  *
- * When enabled on Android 11+ with Low-latency audio, Karsa caps the speech rate sent to the TTS
- * engine at [ENGINE_RATE_CAP] (150%) and applies Sonic pitch-preserving time-stretching for the
- * remaining speedup up to 600%.
+ * When enabled on Android 11+ with Low-latency audio, Karsa doubles the effective speech rate,
+ * caps the rate sent to the TTS engine at [ENGINE_RATE_CAP] (150%), and applies Sonic
+ * pitch-preserving time-stretching for the remaining speedup (up to 1200% total).
  */
 object SpeechRateBoost {
   /** Whether Karsa default uses rate boost. */
   const val PREF_DEFAULT = "pref_speech_rate_boost"
 
+  /** Speed multiplier applied when rate boost is enabled. */
+  const val BOOST_MULTIPLIER = 2.0f
+
   /** Maximum speech rate sent to the TTS engine while rate boost is active. */
   const val ENGINE_RATE_CAP = 1.5f
 
   /** Upper bound for the Sonic speedup factor. */
-  const val MAX_SONIC_SPEED = 6.0f
+  const val MAX_SONIC_SPEED = 20.0f
 
   /** Engine rate and Sonic speedup factor derived from a requested effective speech rate. */
   data class SplitRate(val engineRate: Float, val sonicSpeed: Float)
@@ -90,15 +93,19 @@ object SpeechRateBoost {
   }
 
   /**
-   * Splits [effectiveRate] between the TTS engine and Sonic when [rateBoostOn] is active and the
-   * requested rate exceeds [ENGINE_RATE_CAP].
+   * Doubles [effectiveRate] when [rateBoostOn] is active, then splits the result between the TTS
+   * engine (capped at [ENGINE_RATE_CAP]) and Sonic.
    */
   @JvmStatic
   fun split(effectiveRate: Float, rateBoostOn: Boolean): SplitRate {
-    if (!rateBoostOn || !effectiveRate.isFinite() || effectiveRate <= ENGINE_RATE_CAP) {
+    if (!rateBoostOn || !effectiveRate.isFinite()) {
       return SplitRate(effectiveRate, 1f)
     }
-    val sonicSpeed = (effectiveRate / ENGINE_RATE_CAP).coerceIn(1f, MAX_SONIC_SPEED)
+    val targetRate = (effectiveRate * BOOST_MULTIPLIER).coerceAtLeast(0.1f)
+    if (targetRate <= ENGINE_RATE_CAP) {
+      return SplitRate(targetRate, 1f)
+    }
+    val sonicSpeed = (targetRate / ENGINE_RATE_CAP).coerceIn(1f, MAX_SONIC_SPEED)
     return SplitRate(ENGINE_RATE_CAP, sonicSpeed)
   }
 }

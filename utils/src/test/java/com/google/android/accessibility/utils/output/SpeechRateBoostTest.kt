@@ -43,21 +43,32 @@ class SpeechRateBoostTest {
   }
 
   @Test
-  fun split_disabledOrBelowCap_sendsFullRateToEngine() {
+  fun split_disabled_sendsFullRateToEngine() {
     assertEquals(SpeechRateBoost.SplitRate(3.0f, 1f), SpeechRateBoost.split(3.0f, false))
-    assertEquals(SpeechRateBoost.SplitRate(1.0f, 1f), SpeechRateBoost.split(1.0f, true))
-    assertEquals(SpeechRateBoost.SplitRate(1.5f, 1f), SpeechRateBoost.split(1.5f, true))
+    assertEquals(SpeechRateBoost.SplitRate(1.0f, 1f), SpeechRateBoost.split(1.0f, false))
   }
 
   @Test
-  fun split_enabledAboveCap_capsEngineAt150AndRoutesRemainderToSonic() {
+  fun split_enabled_doublesRateCapsEngineAt150AndRoutesRemainderToSonic() {
+    val at50 = SpeechRateBoost.split(0.5f, true)
+    assertEquals(1.0f, at50.engineRate, 0.0001f)
+    assertEquals(1.0f, at50.sonicSpeed, 0.0001f)
+
+    val at100 = SpeechRateBoost.split(1.0f, true)
+    assertEquals(1.5f, at100.engineRate, 0.0001f)
+    assertEquals(2.0f / 1.5f, at100.sonicSpeed, 0.0001f)
+
+    val at150 = SpeechRateBoost.split(1.5f, true)
+    assertEquals(1.5f, at150.engineRate, 0.0001f)
+    assertEquals(2.0f, at150.sonicSpeed, 0.0001f)
+
     val at300 = SpeechRateBoost.split(3.0f, true)
     assertEquals(1.5f, at300.engineRate, 0.0001f)
-    assertEquals(2.0f, at300.sonicSpeed, 0.0001f)
+    assertEquals(4.0f, at300.sonicSpeed, 0.0001f)
 
     val at600 = SpeechRateBoost.split(6.0f, true)
     assertEquals(1.5f, at600.engineRate, 0.0001f)
-    assertEquals(4.0f, at600.sonicSpeed, 0.0001f)
+    assertEquals(8.0f, at600.sonicSpeed, 0.0001f)
   }
 
   @Test
@@ -92,7 +103,7 @@ class SpeechRateBoostTest {
         (sin(2.0 * PI * freqHz * i / sampleRate) * 0.8).toFloat()
       }
 
-    for (speed in floatArrayOf(1.5f, 2.0f, 3.0f, 4.0f)) {
+    for (speed in floatArrayOf(1.5f, 2.0f, 3.0f, 4.0f, 8.0f)) {
       val stretcher = SonicTimeStretcher(sampleRate, channels = 1, speed = speed)
       val outChunks = ArrayList<FloatArray>()
       var offset = 0
