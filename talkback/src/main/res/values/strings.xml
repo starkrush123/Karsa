@@ -5137,10 +5137,10 @@
     Description: The user can adjust the slider to change talkback speech rate. [CHAR LIMIT=81]
    -->
   <string name="title_pref_talkback_speech_rate">Speech rate</string>
-  <string name="title_pref_speech_rate_boost">Rate boost</string>
-  <string name="summary_pref_speech_rate_boost">Keep speech clear at speeds above 150% by accelerating audio in Karsa</string>
-  <string name="summary_speech_rate_boost_needs_low_latency">Needs Audio output &gt; Low-latency audio</string>
-  <string name="summary_selector_rate_boost">Turn speech rate boost on or off</string>
+  <string name="title_pref_speech_rate_boost" tools:ignore="MissingTranslation">Rate boost</string>
+  <string name="summary_pref_speech_rate_boost" formatted="false" tools:ignore="MissingTranslation">Keep speech clear at speeds above 150% by accelerating audio in Karsa</string>
+  <string name="summary_speech_rate_boost_needs_low_latency" tools:ignore="MissingTranslation">Needs Audio output &gt; Low-latency audio</string>
+  <string name="summary_selector_rate_boost" tools:ignore="MissingTranslation">Turn speech rate boost on or off</string>
   <!--
   Source: Adjusting slider is the current setting of quick menu.
   Description: Notify user it's ready to adjust slider [CHAR LIMIT=45]
