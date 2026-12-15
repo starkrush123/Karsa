@@ -37,6 +37,7 @@ import com.google.android.accessibility.talkback.translation.TranslationSettings
 import com.google.android.accessibility.utils.SharedPreferencesUtils;
 import com.google.android.accessibility.utils.output.FailoverTextToSpeech;
 import com.google.android.accessibility.utils.output.SpeechEqualizer;
+import com.google.android.accessibility.utils.output.SpeechRateBoost;
 import com.google.android.accessibility.utils.output.VoiceProfiles;
 import java.text.NumberFormat;
 import java.util.ArrayList;
@@ -199,6 +200,9 @@ final class ReadingControlValues {
       }
       case EQUALIZER -> {
         return onOff(context, SpeechEqualizer.isOn(prefs, VoiceProfiles.activeId(prefs)));
+      }
+      case RATE_BOOST -> {
+        return onOff(context, SpeechRateBoost.isOn(prefs, VoiceProfiles.activeId(prefs)));
       }
       case GESTURE_PROFILE -> {
         String id = GestureProfiles.activeId(prefs);

@@ -63,6 +63,7 @@ import com.google.android.accessibility.talkback.preference.base.ItemListFragmen
 import com.google.android.accessibility.talkback.preference.base.TalkBackPreferenceFragment
 import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
 import com.google.android.accessibility.talkback.recognition.LiveRecognition
+import com.google.android.accessibility.utils.output.SpeechRateBoost
 import com.google.android.accessibility.talkback.selector.AiActions
 import com.google.android.accessibility.talkback.shizuku.ArtProfileOptimizer
 import com.google.android.accessibility.talkback.shizuku.ShizukuShell
@@ -437,6 +438,7 @@ object SettingsIndex {
       R.string.pref_system_tts_settings_key,
     )
     hideIf(wear, "pref_speech_equalizer_screen")
+    hideIf(!SpeechRateBoost.isDeviceSupported(context), SpeechRateBoost.PREF_DEFAULT)
 
     // TypingFragment: shown while a physical keyboard is connected.
     val physicalKeyboard = InputDeviceMonitor(context).hasPhysicalKeyboard()
@@ -492,6 +494,7 @@ object SettingsIndex {
 
     // SelectorMenuFragment.
     hideIf(!AudioDeviceRouter.isSupported(context), R.string.pref_selector_audio_output_key)
+    hideIf(!SpeechRateBoost.isDeviceSupported(context), R.string.pref_selector_rate_boost_key)
     hideIf(
       !LiveRecognition.isSupported(context) || !FeatureSupport.doesServiceHandleDoubleTap(),
       R.string.pref_selector_live_recognition_key,

@@ -16,6 +16,11 @@
         android:defaultValue="@integer/pref_speech_rate_default_int"
         android:key="@string/pref_speech_rate_seekbar_key_int"
         android:title="@string/title_pref_talkback_speech_rate" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="false"
+        android:key="pref_speech_rate_boost"
+        android:summary="@string/summary_pref_speech_rate_boost"
+        android:title="@string/title_pref_speech_rate_boost" />
     <ListPreference
         android:defaultValue="0"
         android:key="pref_speech_rate_step"

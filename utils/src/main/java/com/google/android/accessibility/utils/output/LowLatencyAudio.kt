@@ -256,7 +256,9 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
     private val expectsSound: Boolean,
     private val listener: StreamListener,
     private val pauseBeforeMs: Int = 0,
+    private val sonicSpeed: Float = 1f,
   ) {
+    private var stretcher: SonicTimeStretcher? = null
     private var resampler: SincResampler? = null
     private var filter: SpeechEqualizer.Filter? = null
     private var inChannels = 1
@@ -332,6 +334,12 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
           SpatialSoundPlayer.isSupportedFormat(rate, channels)
       // Its filter takes a while to work out, so not while the audio thread waits for the lock.
       val built = if (supported) SincResampler(rate, sampleRate, channels) else null
+      val builtStretcher =
+        if (built != null && sonicSpeed > 1.0001f) {
+          SonicTimeStretcher(rate, channels, sonicSpeed)
+        } else {
+          null
+        }
       // Filtered after resampling, so that every engine's speech is filtered at the same rate.
       val builtFilter =
         if (built != null && equalizer != null) {
@@ -351,6 +359,7 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
         inChannels = channels
         inRate = rate
         inEncoding = encoding
+        stretcher = builtStretcher
         resampler = built
         filter = builtFilter
       }
@@ -405,7 +414,10 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
         inFrames += floats.size / inChannels
         if (!heardSound && floats.any { it != 0f }) heardSound = true
         if (!heardSound && inRate > 0 && inFrames * 1000 / inRate >= SILENT_MS) reportSilent()
-        add(toStereo(filtered(resampler.process(floats)), inChannels))
+        val stretched = stretcher?.process(floats) ?: floats
+        if (stretched.isNotEmpty()) {
+          add(toStereo(filtered(resampler.process(stretched)), inChannels))
+        }
       }
     }
 
@@ -417,7 +429,11 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
       synchronized(lock) {
         if (finished) return
         val at =
-          if (frame > 0 && inRate > 0) frame.toLong() * sampleRate / inRate else framesWritten
+          if (frame > 0 && inRate > 0) {
+            (frame.toDouble() * sampleRate / (inRate * sonicSpeed)).toLong()
+          } else {
+            framesWritten
+          }
         ranges += longArrayOf(at, start.toLong(), end.toLong())
       }
     }
@@ -434,7 +450,13 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
         if (finished) return
         // A short utterance that is all silence, such as a pause or punctuation, says nothing
         // about whether the engine silenced its audio. Only SILENT_MS of silence does.
-        resampler?.let { add(toStereo(filtered(it.flush()), inChannels)) }
+        val tail = stretcher?.flush()
+        resampler?.let { r ->
+          if (tail != null && tail.isNotEmpty()) {
+            add(toStereo(filtered(r.process(tail)), inChannels))
+          }
+          add(toStereo(filtered(r.flush()), inChannels))
+        }
         ended = true
         endedAt = SystemClock.uptimeMillis()
         wake()
@@ -629,8 +651,11 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
     expectsSound: Boolean,
     listener: StreamListener,
     pauseBeforeMs: Int = 0,
+    sonicSpeed: Float = 1f,
   ): SpeechStream {
     synchronized(lock) {
+      val clampedSpeed =
+        if (sonicSpeed.isFinite()) sonicSpeed.coerceIn(1f, SpeechRateBoost.MAX_SONIC_SPEED) else 1f
       val stream =
         SpeechStream(
           id,
@@ -640,6 +665,7 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
           expectsSound,
           listener,
           pauseBeforeMs.coerceAtLeast(0),
+          clampedSpeed,
         )
       if (released || broken) {
         // Shut down or given up on since it was got: said the usual way instead.

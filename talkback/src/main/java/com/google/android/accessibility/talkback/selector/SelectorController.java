@@ -143,6 +143,7 @@ import com.google.android.accessibility.utils.output.SessionEqualizer;
 import com.google.android.accessibility.utils.output.SpeechController;
 import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions;
 import com.google.android.accessibility.utils.output.SpeechEqualizer;
+import com.google.android.accessibility.utils.output.SpeechRateBoost;
 import com.google.android.accessibility.utils.output.VoiceProfiles;
 import com.google.android.libraries.accessibility.utils.log.LogUtils;
 import com.google.common.base.Ascii;
@@ -210,6 +211,10 @@ public class SelectorController implements UserInputEventListener {
         R.string.pref_selector_speech_rate_key,
         R.string.selector_speech_rate,
         R.bool.pref_selector_speech_rate_default),
+    RATE_BOOST(
+        R.string.pref_selector_rate_boost_key,
+        R.string.selector_rate_boost,
+        R.bool.pref_selector_rate_boost_default),
     LANGUAGE(
         R.string.pref_selector_language_key,
         R.string.selector_language,
@@ -819,6 +824,7 @@ public class SelectorController implements UserInputEventListener {
           Setting.VERTICAL_NAVIGATION,
           // TODO Supports special content.
           Setting.SPEECH_RATE,
+          Setting.RATE_BOOST,
           Setting.PUNCTUATION,
           Setting.EMOJI,
           Setting.KEYBOARD_ECHO_ON_SCREEN,
@@ -999,6 +1005,9 @@ public class SelectorController implements UserInputEventListener {
     }
     if (!AudioDeviceRouter.isSupported(context)) {
       hiddenSettingsBuilder.add(Setting.AUDIO_OUTPUT);
+    }
+    if (!SpeechRateBoost.isDeviceSupported(context)) {
+      hiddenSettingsBuilder.add(Setting.RATE_BOOST);
     }
     // Hide SEARCH in selector.
     if (!FeatureFlagReader.enableScreenSearchNavigation(context)
@@ -1304,6 +1313,10 @@ public class SelectorController implements UserInputEventListener {
       }
       case EQUALIZER -> {
         actionDescription = context.getString(R.string.title_pref_speech_equalizer);
+        hint = getAdjustSelectedSettingGestures();
+      }
+      case RATE_BOOST -> {
+        actionDescription = context.getString(R.string.title_pref_speech_rate_boost);
         hint = getAdjustSelectedSettingGestures();
       }
       case EQUALIZER_64,
@@ -2448,6 +2461,9 @@ public class SelectorController implements UserInputEventListener {
       case LANGUAGE -> {
         return actorState.getLanguageState().allowSelectLanguage();
       }
+      case RATE_BOOST -> {
+        return isRateBoostSupported();
+      }
       case AUDIO_FOCUS -> {
         // Audio focus is supported in all platforms.
         return true;
@@ -3193,6 +3209,10 @@ public class SelectorController implements UserInputEventListener {
         switchEqualizerOnOrOff(eventId, getAdjustSelectedSettingGestures());
         return;
       }
+      case RATE_BOOST -> {
+        switchRateBoostOnOrOff(eventId, getAdjustSelectedSettingGestures());
+        return;
+      }
       case EQUALIZER_64,
           EQUALIZER_125,
           EQUALIZER_250,
@@ -3721,6 +3741,28 @@ public class SelectorController implements UserInputEventListener {
         eventId,
         withLowLatencyNeeded(adjustedAnnouncement(Setting.EQUALIZER, state, announceValueOnly)),
         hint);
+    showQuickMenuActionOverlay(eventId, state);
+  }
+
+  private boolean isRateBoostSupported() {
+    if (!SpeechRateBoost.isDeviceSupported(context)
+        || !SpeechRateBoost.isLowLatencyEnabled(context, prefs)) {
+      return false;
+    }
+    if (context instanceof TalkBackService service && service.getSpeechController() != null) {
+      return service.getSpeechController().getFailoverTts().supportsRateBoost();
+    }
+    return true;
+  }
+
+  /** Turns rate boost of the voice in use on or off and announces the new state. */
+  public void switchRateBoostOnOrOff(EventId eventId, @Nullable String hint) {
+    String id = VoiceProfiles.activeId(prefs);
+    boolean on = !SpeechRateBoost.isOn(prefs, id);
+    SpeechRateBoost.setOn(prefs, id, on);
+    String state = ReadingControlValues.onOff(context, on);
+    announceSetting(
+        eventId, adjustedAnnouncement(Setting.RATE_BOOST, state, announceValueOnly), hint);
     showQuickMenuActionOverlay(eventId, state);
   }
 

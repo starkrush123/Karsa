@@ -39,6 +39,7 @@ import com.google.android.accessibility.utils.ValueSteps
 import com.google.android.accessibility.utils.input.TextEventFilter.TypingInput
 import com.google.android.accessibility.utils.output.FailoverTextToSpeech
 import com.google.android.accessibility.utils.output.SpeechEqualizer
+import com.google.android.accessibility.utils.output.SpeechRateBoost
 import com.google.android.accessibility.utils.output.VoiceProfiles
 import java.text.Collator
 import java.util.Locale
@@ -54,6 +55,7 @@ enum class KarsaQuickSettingId(
   val enabledByDefault: Boolean,
 ) {
   SPEECH_RATE(R.string.title_pref_talkback_speech_rate, Kind.SLIDER, true),
+  RATE_BOOST(R.string.title_pref_speech_rate_boost, Kind.TOGGLE, true),
   SPEECH_VOLUME(R.string.title_pref_speech_volume, Kind.SLIDER, true),
   SPEECH_PITCH(R.string.title_pref_speech_pitch, Kind.SLIDER, true),
   AUDIO_DUCKING(R.string.title_pref_use_audio_focus, Kind.TOGGLE, true),
@@ -238,6 +240,7 @@ object KarsaQuickSettingsItems {
     return when (id) {
       KarsaQuickSettingId.HIDE_SCREEN,
       KarsaQuickSettingId.LANGUAGE -> true
+      KarsaQuickSettingId.RATE_BOOST -> SpeechRateBoost.isDeviceSupported(context)
       else -> isAvailable(context, prefs, null, id)
     }
   }
@@ -251,6 +254,16 @@ object KarsaQuickSettingsItems {
     id: KarsaQuickSettingId,
   ): Boolean =
     when (id) {
+      KarsaQuickSettingId.RATE_BOOST -> {
+        if (
+          !SpeechRateBoost.isDeviceSupported(context) ||
+            !SpeechRateBoost.isLowLatencyEnabled(context, prefs)
+        ) {
+          false
+        } else {
+          service?.speechController?.failoverTts?.supportsRateBoost() ?: true
+        }
+      }
       KarsaQuickSettingId.VIBRATION_FEEDBACK,
       KarsaQuickSettingId.VIBRATION_STRENGTH -> FeatureSupport.isVibratorSupported(context)
       KarsaQuickSettingId.LANGUAGE ->
@@ -307,6 +320,7 @@ object KarsaQuickSettingsItems {
   ): Boolean {
     val res = context.resources
     return when (id) {
+      KarsaQuickSettingId.RATE_BOOST -> SpeechRateBoost.isActiveOn(prefs)
       KarsaQuickSettingId.AUDIO_DUCKING ->
         SharedPreferencesUtils.getBooleanPref(
           prefs,
@@ -396,6 +410,10 @@ object KarsaQuickSettingsItems {
   ): Boolean {
     val next = !readToggle(context, prefs, service, id)
     return when (id) {
+      KarsaQuickSettingId.RATE_BOOST -> {
+        SpeechRateBoost.setOn(prefs, VoiceProfiles.activeId(prefs), next)
+        true
+      }
       KarsaQuickSettingId.AUDIO_DUCKING -> putBoolean(prefs, context, R.string.pref_use_audio_focus_key, next)
       KarsaQuickSettingId.SOUND_FEEDBACK -> putBoolean(prefs, context, R.string.pref_soundback_key, next)
       KarsaQuickSettingId.VIBRATION_FEEDBACK -> putBoolean(prefs, context, R.string.pref_vibration_key, next)

@@ -19,6 +19,7 @@ package com.google.android.accessibility.talkback.karsaquicksettings
 import android.content.Context
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.utils.output.FailoverTextToSpeech
+import com.google.android.accessibility.utils.output.SpeechRateBoost
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -46,8 +47,11 @@ class KarsaQuickSettingsItemsTest {
   fun defaultConfig_containsAllCatalogItemsWithCoreEnabled() {
     val config = KarsaQuickSettingsItems.defaultConfig()
     assertEquals(KarsaQuickSettingId.entries.size, config.size)
-    assertEquals(12, config.count { it.enabled })
-    assertTrue(config.first { it.id == KarsaQuickSettingId.SPEECH_RATE }.enabled)
+    assertEquals(13, config.count { it.enabled })
+    assertEquals(KarsaQuickSettingId.SPEECH_RATE, config[0].id)
+    assertEquals(KarsaQuickSettingId.RATE_BOOST, config[1].id)
+    assertTrue(config[0].enabled)
+    assertTrue(config[1].enabled)
     assertFalse(config.first { it.id == KarsaQuickSettingId.CAPITAL_LETTERS }.enabled)
   }
 
@@ -55,10 +59,10 @@ class KarsaQuickSettingsItemsTest {
   fun defaultConfigWithContext_keepsCoreFirstAndSortsOptionalByTitle() {
     val config = KarsaQuickSettingsItems.defaultConfig(context)
     assertEquals(KarsaQuickSettingId.entries.size, config.size)
-    val core = config.take(12)
+    val core = config.take(13)
     assertTrue(core.all { it.enabled })
     val optionalTitles =
-      config.drop(12).map { KarsaQuickSettingsItems.title(context, it.id) }
+      config.drop(13).map { KarsaQuickSettingsItems.title(context, it.id) }
     assertEquals(optionalTitles.sortedWith(java.text.Collator.getInstance()), optionalTitles)
   }
 
@@ -78,6 +82,24 @@ class KarsaQuickSettingsItemsTest {
         KarsaQuickSettingId.VOICE_PROFILE,
       )
     )
+    assertTrue(
+      KarsaQuickSettingsItems.isAvailable(context, prefs, null, KarsaQuickSettingId.RATE_BOOST)
+    )
+    prefs.edit().putBoolean(FailoverTextToSpeech.PREF_LOW_LATENCY_AUDIO_KEY, false).commit()
+    assertFalse(
+      KarsaQuickSettingsItems.isAvailable(context, prefs, null, KarsaQuickSettingId.RATE_BOOST)
+    )
+    assertTrue(
+      KarsaQuickSettingsItems.isCustomizable(context, prefs, null, KarsaQuickSettingId.RATE_BOOST)
+    )
+    prefs.edit().remove(FailoverTextToSpeech.PREF_LOW_LATENCY_AUDIO_KEY).commit()
+    assertFalse(
+      KarsaQuickSettingsItems.readToggle(context, prefs, null, KarsaQuickSettingId.RATE_BOOST)
+    )
+    assertTrue(
+      KarsaQuickSettingsItems.toggle(context, prefs, null, KarsaQuickSettingId.RATE_BOOST)
+    )
+    assertTrue(SpeechRateBoost.isActiveOn(prefs))
   }
 
   @Test

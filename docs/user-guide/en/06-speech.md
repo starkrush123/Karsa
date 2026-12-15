@@ -22,6 +22,7 @@ Some engines play their audio themselves, such as engines that pass text on to o
 The sliders in the **Voice** group set the speech of **Karsa default**. They're available only while Karsa is on.
 
 - **Speech rate**: from 10% to 600%. The default is 100%.
+- **Rate boost**: keeps speech clear at rates above 150% by capping the speech engine at 150% and accelerating the rest of the audio in the native Rust audio DSP engine without shifting pitch. Off by default. You can set it separately for **Karsa default** and each voice profile, and toggle it beside **Speech rate** in Karsa quick settings when your speech engine supports low-latency audio. Needs **Audio output** > **Low-latency audio** on Android 11 or later; not available on watches.
 - **Speech pitch**: from 20% to 200%. The default is 100%.
 - **Speech volume**: from 25 to 100. The default is 100.
 
@@ -263,6 +264,6 @@ The **Speech** group of commands has, among others: **Pause or resume speech**, 
 
 The **Reading** group has **Repeat last spoken phrase**, **Repeat last spoken phrase slower**, **Spell last spoken phrase** and **Speech history**.
 
-The speech reading controls are **Speech rate**, **Spoken language**, **Speech engine**, **Voice profile**, **Voice effects** and the equalizer bands. Only **Speech rate** is in the reading controls by default. The **Speech volume** and **Audio output device** reading controls are described in [](#sound-reading-controls). The **Speech** group of **Reading controls** also has **Speak punctuation and symbols**, **Emoji** and **Speak text formatting** (see [](#verbosity-text)), **Automatic translation** (see [](#translation)) and **Speak only focus moved by the user** (see [](#verbosity-own-speech)).
+The speech reading controls are **Speech rate**, **Rate boost**, **Spoken language**, **Speech engine**, **Voice profile**, **Voice effects** and the equalizer bands. Only **Speech rate** is in the reading controls by default. The **Speech volume** and **Audio output device** reading controls are described in [](#sound-reading-controls). The **Speech** group of **Reading controls** also has **Speak punctuation and symbols**, **Emoji** and **Speak text formatting** (see [](#verbosity-text)), **Automatic translation** (see [](#translation)) and **Speak only focus moved by the user** (see [](#verbosity-own-speech)).
 
 To assign commands to gestures and keyboard shortcuts, and to add reading controls, see [](#commands).

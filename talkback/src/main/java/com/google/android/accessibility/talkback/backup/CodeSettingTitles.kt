@@ -45,6 +45,7 @@ internal object CodeSettingTitles {
       VoiceProfiles.VOICE to R.string.title_pref_voice_profile_voice,
       VoiceProfiles.VOLUME to R.string.title_pref_speech_volume,
       VoiceProfiles.RATE to R.string.title_pref_talkback_speech_rate,
+      VoiceProfiles.RATE_BOOST to R.string.title_pref_speech_rate_boost,
       VoiceProfiles.PITCH to R.string.title_pref_speech_pitch,
       VoiceProfiles.PHRASES to R.string.title_pref_speak_in_phrases,
       VoiceProfiles.EQUALIZER to R.string.title_pref_speech_equalizer,

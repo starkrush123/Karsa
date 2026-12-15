@@ -71,6 +71,9 @@ public final class VoiceProfiles {
   /** Whether the profile's equalizer is on. */
   public static final String EQUALIZER_ON = "equalizeron";
 
+  /** Whether the profile uses hybrid Sonic speech rate boost. */
+  public static final String RATE_BOOST = "rateboost";
+
   /** Whether the profile's engine is kept started while another engine is in use. */
   public static final String KEEP_STARTED = "keepstarted";
 
@@ -226,6 +229,20 @@ public final class VoiceProfiles {
       boolean phrases,
       String equalizer,
       boolean equalizerOn) {
+    return create(prefs, name, engine, volume, rate, pitch, phrases, equalizer, equalizerOn, false);
+  }
+
+  public static String create(
+      SharedPreferences prefs,
+      String name,
+      String engine,
+      String volume,
+      String rate,
+      String pitch,
+      boolean phrases,
+      String equalizer,
+      boolean equalizerOn,
+      boolean rateBoost) {
     List<String> ids = ids(prefs);
     int next = Math.max(1, parseInt(getString(prefs, PREF_NEXT_ID, "1"), 1));
     for (String id : ids) {
@@ -246,6 +263,7 @@ public final class VoiceProfiles {
         .putBoolean(key(id, PHRASES), phrases)
         .putString(key(id, EQUALIZER), equalizer)
         .putBoolean(key(id, EQUALIZER_ON), equalizerOn)
+        .putBoolean(key(id, RATE_BOOST), rateBoost)
         .putString(PREF_IDS, String.join(",", ids))
         .apply();
     return id;
@@ -407,7 +425,18 @@ public final class VoiceProfiles {
     SharedPreferences.Editor editor = prefs.edit();
     for (String field :
         new String[] {
-          NAME, ENGINE, LANGUAGE, VOICE, VOLUME, RATE, PITCH, PHRASES, KEEP_STARTED, EQUALIZER, EQUALIZER_ON
+          NAME,
+          ENGINE,
+          LANGUAGE,
+          VOICE,
+          VOLUME,
+          RATE,
+          PITCH,
+          PHRASES,
+          KEEP_STARTED,
+          EQUALIZER,
+          EQUALIZER_ON,
+          RATE_BOOST
         }) {
       editor.remove(key(id, field));
     }

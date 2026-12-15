@@ -300,6 +300,9 @@ public class FailoverTextToSpeech {
    */
   private volatile SpeechEqualizer.@Nullable Values equalizerValues;
 
+  /** Whether hybrid Sonic rate boost is on for the voice in use. */
+  private volatile boolean rateBoostEnabled = false;
+
   /**
    * Returns whether low-latency audio is on when the user hasn't chosen. It's off on watches,
    * whose settings don't have the switch.
@@ -620,10 +623,13 @@ public class FailoverTextToSpeech {
         } else if (SpeechEqualizer.isKey(key)) {
           // Before profile settings, as each profile's equalizer is one of them.
           readEqualizer(sharedPrefs);
+        } else if (SpeechRateBoost.isKey(key)) {
+          readRateBoost(sharedPrefs);
         } else if (VoiceProfiles.isProfileKey(key)) {
           readVoiceProfile(sharedPrefs);
           updateWarmEngines();
           readEqualizer(sharedPrefs);
+          readRateBoost(sharedPrefs);
         } else if (PREF_KEEP_PREVIOUS_ENGINE_KEY.equals(key)) {
           keepPreviousEngine = sharedPrefs.getBoolean(key, false);
           updateWarmEngines();
@@ -859,6 +865,7 @@ public class FailoverTextToSpeech {
     keepPreviousEngine = prefs.getBoolean(PREF_KEEP_PREVIOUS_ENGINE_KEY, false);
     VoiceProfiles.setActive(VoiceProfiles.readActive(prefs));
     readEqualizer(prefs);
+    readRateBoost(prefs);
     prefs.registerOnSharedPreferenceChangeListener(preferenceChangeListener);
     CapturePolicy.applyToProcess(context, prefs);
     PowerManager power = context.getSystemService(PowerManager.class);
@@ -1827,6 +1834,20 @@ public class FailoverTextToSpeech {
     }
   }
 
+  private void readRateBoost(SharedPreferences prefs) {
+    rateBoostEnabled = SpeechRateBoost.isActiveOn(prefs);
+  }
+
+  /**
+   * Whether hybrid rate boost can currently process speech from the active TTS engine through
+   * {@link LowLatencyAudio}.
+   */
+  public boolean supportsRateBoost() {
+    return SpeechRateBoost.isDeviceSupported(context)
+        && lowLatencyAudio
+        && (ttsEngine == null || !enginesWithoutFileAudio.contains(ttsEngine));
+  }
+
   private static void readLanguageSwitches(SharedPreferences prefs) {
     LanguageSwitch.setSwitches(
         prefs.getBoolean(PREF_SWITCH_LANGUAGES_KEY, SWITCH_LANGUAGES_DEFAULT),
@@ -1938,7 +1959,9 @@ public class FailoverTextToSpeech {
    * another voice, and plays it on its own track, which the equalizer doesn't filter.
    */
   private @Nullable SpeechCacheManager usableSpeechCache() {
-    return VoiceProfiles.isProfileActive() || equalizerValues != null ? null : speechCacheManager;
+    return VoiceProfiles.isProfileActive() || equalizerValues != null || rateBoostEnabled
+        ? null
+        : speechCacheManager;
   }
 
   /**
@@ -2345,6 +2368,8 @@ public class FailoverTextToSpeech {
       // speech changes with the speech volume setting.
       LowLatencyAudio.stopAllStreams();
     }
+    float requestedRate = engineBundle.getInt(SpeechParam.RATE, 100) / 100f;
+    SpeechRateBoost.SplitRate splitRate = SpeechRateBoost.split(requestedRate, rateBoostEnabled);
     LowLatencyAudio.SpeechStream stream =
         player.openStream(
             utteranceId,
@@ -2353,7 +2378,8 @@ public class FailoverTextToSpeech {
             equalizerValues,
             hasLetterOrDigit(text),
             lowLatencyListener,
-            pauseBeforeMs);
+            pauseBeforeMs,
+            splitRate.getSonicSpeed());
     lowLatencyStreams.put(utteranceId, stream);
     lowLatencyRequests.put(utteranceId, Pair.create(text, engineBundle));
     // A flush makes the engine drop queued pieces without a callback, so their finished streams
@@ -2376,6 +2402,9 @@ public class FailoverTextToSpeech {
       Bundle unplayed = new Bundle(engineBundle);
       unplayed.putFloat(SpeechParam.VOLUME, 1f);
       unplayed.putFloat(Engine.KEY_PARAM_PAN, 0f);
+      if (splitRate.getSonicSpeed() > 1f) {
+        unplayed.putInt(SpeechParam.RATE, Math.round(splitRate.getEngineRate() * 100f));
+      }
       if (queueMode != QUEUE_ADD) {
         // Making speech has no queue mode: it always waits for the engine's earlier speech.
         tts.stop();
@@ -2393,6 +2422,9 @@ public class FailoverTextToSpeech {
       // The engine speaks as usual but at no volume, and Backtalk plays the copy of its audio.
       Bundle silent = new Bundle(engineBundle);
       silent.putFloat(SpeechParam.VOLUME, 0f);
+      if (splitRate.getSonicSpeed() > 1f) {
+        silent.putInt(SpeechParam.RATE, Math.round(splitRate.getEngineRate() * 100f));
+      }
       result = tts.speak(text, queueMode, silent, utteranceId);
     }
     if (result != TextToSpeech.SUCCESS) {

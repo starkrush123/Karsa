@@ -11,6 +11,7 @@ import androidx.annotation.StringRes;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.SeekBarPreference;
+import androidx.preference.TwoStatePreference;
 import com.google.android.accessibility.talkback.speech.SlowerRepeat;
 import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.TalkBackService;
@@ -24,6 +25,7 @@ import com.google.android.accessibility.utils.SharedPreferencesUtils;
 import com.google.android.accessibility.utils.output.EmojiSpeech;
 import com.google.android.accessibility.utils.output.FailoverTextToSpeech;
 import com.google.android.accessibility.utils.output.SpeechEqualizer;
+import com.google.android.accessibility.utils.output.SpeechRateBoost;
 import com.google.android.accessibility.utils.output.VoiceProfiles;
 import com.google.android.accessibility.utils.output.VoiceProfiles.VoiceProfile;
 import java.text.NumberFormat;
@@ -56,8 +58,11 @@ public class TextToSpeechSettingsFragment extends TalkbackBaseFragment {
           setUpEmojiVoice();
         } else if (SpeechEqualizer.isKey(key)
             || TextUtils.equals(key, FailoverTextToSpeech.PREF_LOW_LATENCY_AUDIO_KEY)) {
-          // Changed by the Equalizer reading controls.
+          // Changed by the Equalizer reading controls or Low-latency audio.
           updateEqualizerSummary();
+          updateRateBoostPreference();
+        } else if (TextUtils.equals(key, SpeechRateBoost.PREF_DEFAULT)) {
+          updateRateBoostPreference();
         } else if (TextUtils.equals(key, FailoverTextToSpeech.PREF_SPEECH_STREAM_KEY)) {
           // Switched by the reading control.
           updateSpeechStreamValue();
@@ -112,6 +117,7 @@ public class TextToSpeechSettingsFragment extends TalkbackBaseFragment {
     updateSeekBarValues();
     updateVoiceProfileSummary();
     updateEqualizerSummary();
+    updateRateBoostPreference();
     // Profiles may have been added, renamed or removed on their own screen.
     setUpEmojiVoice();
 
@@ -285,6 +291,27 @@ public class TextToSpeechSettingsFragment extends TalkbackBaseFragment {
       return;
     }
     preference.setSummary(SpeechEqualizerFragment.summary(requireContext(), prefs, ""));
+  }
+
+  private void updateRateBoostPreference() {
+    Preference preference = findPreference(SpeechRateBoost.PREF_DEFAULT);
+    if (preference == null) {
+      return;
+    }
+    Context context = requireContext();
+    if (!SpeechRateBoost.isDeviceSupported(context)) {
+      getPreferenceScreen().removePreferenceRecursively(SpeechRateBoost.PREF_DEFAULT);
+      return;
+    }
+    if (preference instanceof TwoStatePreference switchPref) {
+      switchPref.setChecked(SpeechRateBoost.isOn(prefs, ""));
+    }
+    boolean lowLatencyOn = SpeechRateBoost.isLowLatencyEnabled(context, prefs);
+    preference.setEnabled(lowLatencyOn);
+    preference.setSummary(
+        lowLatencyOn
+            ? R.string.summary_pref_speech_rate_boost
+            : R.string.summary_speech_rate_boost_needs_low_latency);
   }
 
   private void setUpSystemTtsSettingsPreference() {

@@ -170,6 +170,29 @@ object NativeAudioDsp {
     }
   }
 
+  /**
+   * Speeds up interleaved PCM frames with Sonic. Returns `(consumedFrames shl 32) or writtenFrames`,
+   * or `-1L` when unavailable or invalid.
+   */
+  @JvmStatic
+  fun trySonicSpeedUp(
+    input: FloatArray,
+    inputFrames: Int,
+    channels: Int,
+    sampleRate: Int,
+    speed: Float,
+    state: FloatArray,
+    out: FloatArray,
+  ): Long {
+    if (!available) return -1L
+    return try {
+      sonicSpeedUp(input, inputFrames, channels, sampleRate, speed, state, out)
+    } catch (_: UnsatisfiedLinkError) {
+      available = false
+      -1L
+    }
+  }
+
   @JvmStatic
   private external fun renderSinc(
     input: FloatArray,
@@ -229,4 +252,15 @@ object NativeAudioDsp {
 
   @JvmStatic
   private external fun sanitizeAndClamp(buf: FloatArray): Boolean
+
+  @JvmStatic
+  private external fun sonicSpeedUp(
+    input: FloatArray,
+    inputFrames: Int,
+    channels: Int,
+    sampleRate: Int,
+    speed: Float,
+    state: FloatArray,
+    out: FloatArray,
+  ): Long
 }

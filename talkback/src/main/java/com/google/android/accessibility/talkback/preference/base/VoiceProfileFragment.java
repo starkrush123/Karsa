@@ -31,6 +31,7 @@ import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 import androidx.preference.SeekBarPreference;
+import androidx.preference.TwoStatePreference;
 import com.google.android.accessibility.material.preference.AccessibilitySeekBarPreference;
 import com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference;
 import com.google.android.accessibility.material.preference.AccessibilitySuitePreference;
@@ -41,6 +42,7 @@ import com.google.android.accessibility.talkback.speech.VoiceProfileNames;
 import com.google.android.accessibility.utils.FormFactorUtils;
 import com.google.android.accessibility.utils.SharedPreferencesUtils;
 import com.google.android.accessibility.utils.output.FailoverTextToSpeech;
+import com.google.android.accessibility.utils.output.SpeechRateBoost;
 import com.google.android.accessibility.utils.output.VoiceProfileSample;
 import com.google.android.accessibility.utils.output.VoiceProfiles;
 import com.google.android.accessibility.utils.output.VoiceProfiles.VoiceProfile;
@@ -90,16 +92,21 @@ public class VoiceProfileFragment extends TalkbackBaseFragment {
   private @Nullable Preference moveUp;
   private @Nullable Preference moveDown;
   private @Nullable Preference equalizer;
+  private @Nullable TwoStatePreference rateBoostPref;
 
   /** Says the sample for Play sample, or null until it is first pressed. */
   private @Nullable VoiceProfileSample sample;
 
-  // The rate, pitch and equalizer also change from gestures and the reading controls.
+  // The rate, rate boost, pitch and equalizer also change from gestures and reading controls.
   private final OnSharedPreferenceChangeListener prefsListener =
       (sharedPrefs, key) -> {
         if (key != null && key.startsWith(VoiceProfiles.key(id, ""))) {
           updateSeekBars();
           updateEqualizerSummary();
+          updateRateBoostPreference();
+        } else if (FailoverTextToSpeech.PREF_LOW_LATENCY_AUDIO_KEY.equals(key)) {
+          updateEqualizerSummary();
+          updateRateBoostPreference();
         }
       };
 
@@ -161,6 +168,15 @@ public class VoiceProfileFragment extends TalkbackBaseFragment {
         TextToSpeechSettingsFragment.toPercent(SpeechRateAndPitchActor.RATE_MINIMUM),
         TextToSpeechSettingsFragment.toPercent(SpeechRateAndPitchActor.RATE_MAXIMUM),
         TextToSpeechSettingsFragment::fromPercent);
+    if (SpeechRateBoost.isDeviceSupported(context)) {
+      AccessibilitySuiteSwitchPreference rateBoost = new AccessibilitySuiteSwitchPreference(context);
+      rateBoost.setKey(VoiceProfiles.key(id, VoiceProfiles.RATE_BOOST));
+      rateBoost.setDefaultValue(false);
+      rateBoost.setTitle(R.string.title_pref_speech_rate_boost);
+      rateBoost.setIconSpaceReserved(false);
+      screen.addPreference(rateBoost);
+      rateBoostPref = rateBoost;
+    }
     addSeekBar(
         new AccessibilitySeekBarPreference(context),
         screen,
@@ -233,12 +249,27 @@ public class VoiceProfileFragment extends TalkbackBaseFragment {
     prefs.registerOnSharedPreferenceChangeListener(prefsListener);
     updateSeekBars();
     updateEqualizerSummary();
+    updateRateBoostPreference();
   }
 
   private void updateEqualizerSummary() {
     if (equalizer != null) {
       equalizer.setSummary(SpeechEqualizerFragment.summary(requireContext(), prefs, id));
     }
+  }
+
+  private void updateRateBoostPreference() {
+    if (rateBoostPref == null) {
+      return;
+    }
+    Context context = requireContext();
+    rateBoostPref.setChecked(SpeechRateBoost.isOn(prefs, id));
+    boolean lowLatencyOn = SpeechRateBoost.isLowLatencyEnabled(context, prefs);
+    rateBoostPref.setEnabled(lowLatencyOn);
+    rateBoostPref.setSummary(
+        lowLatencyOn
+            ? R.string.summary_pref_speech_rate_boost
+            : R.string.summary_speech_rate_boost_needs_low_latency);
   }
 
   @Override

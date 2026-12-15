@@ -30,6 +30,7 @@ import com.google.android.accessibility.talkback.selector.AiActions;
 import com.google.android.accessibility.talkback.selector.SelectorController;
 import com.google.android.accessibility.utils.FeatureSupport;
 import com.google.android.accessibility.utils.SharedPreferencesUtils;
+import com.google.android.accessibility.utils.output.SpeechRateBoost;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -90,6 +91,13 @@ public class SelectorMenuFragment extends ItemListFragment {
           screen.findPreference(getString(R.string.pref_selector_audio_output_key));
       if (audioOutput != null) {
         audioOutput.setVisible(false);
+      }
+    }
+    if (!SpeechRateBoost.isDeviceSupported(requireContext())) {
+      Preference rateBoost =
+          screen.findPreference(getString(R.string.pref_selector_rate_boost_key));
+      if (rateBoost != null) {
+        rateBoost.setVisible(false);
       }
     }
     if (!LiveRecognition.isSupported(requireContext())

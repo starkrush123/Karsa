@@ -456,6 +456,7 @@
     <string name="pref_selector_activation_key">pref_selector_activation_key</string>
 
     <string name="pref_selector_speech_rate_key">pref_selector_speech_rate_key</string>
+    <string name="pref_selector_rate_boost_key">pref_selector_rate_boost_key</string>
     <string name="pref_selector_language_key">pref_selector_language_key</string>
     <string name="pref_selector_verbosity_key">pref_selector_verbosity_key</string>
     <string name="pref_selector_punctuation_key" translatable="false">pref_selector_punctuation_key</string>
@@ -3399,6 +3400,7 @@
     <string name="pref_selector_first_time_activation_key">pref_selector_first_time_activation_key</string>
 
     <bool name="pref_selector_speech_rate_default">true</bool>
+    <bool name="pref_selector_rate_boost_default">false</bool>
     <bool name="pref_selector_language_default">false</bool>
     <bool name="pref_selector_verbosity_default">false</bool>
     <bool name="pref_selector_punctuation_default">false</bool>
@@ -4172,6 +4174,7 @@
     <string name="selector_punctuation" translatable="false">PUNCTUATION</string>
     <string name="selector_emoji" translatable="false">EMOJI</string>
     <string name="selector_speech_rate" translatable="false">SPEECH_RATE</string>
+    <string name="selector_rate_boost" translatable="false">RATE_BOOST</string>
     <string name="selector_language" translatable="false">LANGUAGE</string>
     <string name="selector_granularity" translatable="false">GRANULARITY</string>
     <string name="selector_hide_screen" translatable="false" >HIDE_SCREEN</string>

@@ -22,6 +22,7 @@ Beberapa mesin memutar audionya sendiri, seperti mesin yang meneruskan teks ke m
 Penggeser di grup **Suara** mengatur ucapan **Default Karsa**. Penggeser ini hanya tersedia saat Karsa aktif.
 
 - **Kecepatan bicara**: dari 10% hingga 600%. Defaultnya adalah 100%.
+- **Peningkatan kecepatan**: menjaga kejelasan suara pada kecepatan di atas 150% dengan membatasi mesin ucapan pada 150% lalu mempercepat sisa audio melalui mesin DSP audio Rust native Karsa tanpa mengubah tinggi nada. Nonaktif secara default. Anda dapat mengaturnya terpisah untuk **Default Karsa** dan setiap profil suara, serta menyalakannya berdampingan dengan **Kecepatan bicara** di setelan cepat Karsa saat mesin ucapan mendukung audio latensi rendah. Memerlukan **Output audio** > **Audio latensi rendah** pada Android 11 ke atas; tidak tersedia di jam tangan.
 - **Tinggi nada ucapan**: dari 20% hingga 200%. Defaultnya adalah 100%.
 - **Volume ucapan**: dari 25 hingga 100. Defaultnya adalah 100.
 
@@ -263,6 +264,6 @@ Grup perintah **Ucapan**, antara lain, berisi: **Jeda atau lanjutkan ucapan**, *
 
 Grup **Membaca** berisi **Ulangi frasa yang terakhir diucapkan**, **Ulangi frasa yang terakhir diucapkan lebih lambat**, **Eja frasa yang terakhir diucapkan**, dan **Histori ucapan**.
 
-Kontrol pembacaan ucapan mencakup **Kecepatan bicara**, **Bahasa lisan**, **Mesin ucapan**, **Profil suara**, **Efek ucapan**, dan pita-pita equalizer. Hanya **Kecepatan bicara** yang ada di kontrol pembacaan secara default. Kontrol pembacaan **Volume ucapan** dan **Perangkat output audio** dijelaskan di [](#sound-reading-controls). Grup **Ucapan** di **Kontrol pembacaan** juga berisi **Ucapkan tanda baca dan simbol**, **Emoji**, dan **Ucapkan pemformatan teks** (lihat [](#verbosity-text)), **Terjemahan otomatis** (lihat [](#translation)), serta **Ucapkan hanya fokus yang dipindahkan pengguna** (lihat [](#verbosity-own-speech)).
+Kontrol pembacaan ucapan mencakup **Kecepatan bicara**, **Peningkatan kecepatan**, **Bahasa lisan**, **Mesin ucapan**, **Profil suara**, **Efek ucapan**, dan pita-pita equalizer. Hanya **Kecepatan bicara** yang ada di kontrol pembacaan secara default. Kontrol pembacaan **Volume ucapan** dan **Perangkat output audio** dijelaskan di [](#sound-reading-controls). Grup **Ucapan** di **Kontrol pembacaan** juga berisi **Ucapkan tanda baca dan simbol**, **Emoji**, dan **Ucapkan pemformatan teks** (lihat [](#verbosity-text)), **Terjemahan otomatis** (lihat [](#translation)), serta **Ucapkan hanya fokus yang dipindahkan pengguna** (lihat [](#verbosity-own-speech)).
 
 Untuk menetapkan perintah ke gerakan dan pintasan keyboard, serta menambahkan kontrol pembacaan, lihat [](#commands).

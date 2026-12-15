@@ -5,6 +5,7 @@ use core::slice;
 use std::panic::{catch_unwind, AssertUnwindSafe};
 
 use crate::dsp;
+use crate::sonic;
 
 type JBoolean = u8;
 type JByte = i8;
@@ -452,4 +453,54 @@ pub extern "system" fn Java_com_google_android_accessibility_utils_output_Native
     } else {
         JNI_FALSE
     }
+}
+
+#[no_mangle]
+#[allow(clippy::too_many_arguments)]
+pub extern "system" fn Java_com_google_android_accessibility_utils_output_NativeAudioDsp_sonicSpeedUp(
+    env: JniEnv,
+    _class: JClass,
+    input: JFloatArray,
+    input_frames: JInt,
+    channels: JInt,
+    sample_rate: JInt,
+    speed: JFloat,
+    state: JFloatArray,
+    out: JFloatArray,
+) -> JLong {
+    let result = catch_unwind(AssertUnwindSafe(|| unsafe {
+        if input_frames < 0 || channels <= 0 || sample_rate <= 0 {
+            return -1;
+        }
+        let Some(input_guard) = FloatArrayGuard::acquire(env, input, false) else {
+            return -1;
+        };
+        let Some(mut state_guard) = FloatArrayGuard::acquire(env, state, true) else {
+            return -1;
+        };
+        let Some(mut out_guard) = FloatArrayGuard::acquire(env, out, true) else {
+            return -1;
+        };
+        match sonic::speed_up(
+            input_guard.as_slice(),
+            input_frames as usize,
+            channels as usize,
+            sample_rate as usize,
+            speed,
+            state_guard.as_mut_slice(),
+            out_guard.as_mut_slice(),
+        ) {
+            Some((consumed, written))
+                if consumed <= i32::MAX as usize && written <= i32::MAX as usize =>
+            {
+                ((consumed as i64) << 32) | (written as i64)
+            }
+            _ => {
+                state_guard.abort();
+                out_guard.abort();
+                -1
+            }
+        }
+    }));
+    result.unwrap_or(-1)
 }
