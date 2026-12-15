@@ -21,29 +21,35 @@ import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.content.edit
+import com.google.android.accessibility.utils.ValueSteps
+import kotlin.math.abs
 
 /**
- * Hybrid speech rate boost settings and rate splitting.
+ * Independent Sonic speech rate boost multiplier settings.
  *
- * When enabled on Android 11+ with Low-latency audio, Karsa doubles the effective speech rate,
- * caps the rate sent to the TTS engine at [ENGINE_RATE_CAP] (150%), and applies Sonic
- * pitch-preserving time-stretching for the remaining speedup (up to 1200% total).
+ * When set above 1.0x on Android 11+ with Low-latency audio, Karsa accelerates the synthesized
+ * speech PCM stream in the native Rust Sonic DSP without altering the TTS engine's own rate.
  */
 object SpeechRateBoost {
-  /** Whether Karsa default uses rate boost. */
+  /** Whether Karsa default uses rate boost, stored as a multiplier string. */
   const val PREF_DEFAULT = "pref_speech_rate_boost"
 
-  /** Speed multiplier applied when rate boost is enabled. */
-  const val BOOST_MULTIPLIER = 2.0f
+  /** Multiplier when rate boost is off. */
+  const val OFF = 1.0f
 
-  /** Maximum speech rate sent to the TTS engine while rate boost is active. */
-  const val ENGINE_RATE_CAP = 1.5f
+  /** Preference value when rate boost is off. */
+  const val VALUE_OFF = "1.0"
 
-  /** Upper bound for the Sonic speedup factor. */
-  const val MAX_SONIC_SPEED = 20.0f
+  /** Maximum selectable Sonic multiplier. */
+  const val MAX_MULTIPLIER = 6.0f
 
-  /** Engine rate and Sonic speedup factor derived from a requested effective speech rate. */
-  data class SplitRate(val engineRate: Float, val sonicSpeed: Float)
+  /** Selectable rate boost multipliers in ascending order. */
+  @JvmField
+  val MULTIPLIERS = floatArrayOf(1.0f, 1.25f, 1.5f, 2.0f, 2.5f, 3.0f, 3.5f, 4.0f, 5.0f, 6.0f)
+
+  /** Preference string values matching [MULTIPLIERS]. */
+  @JvmField
+  val VALUES = arrayOf("1.0", "1.25", "1.5", "2.0", "2.5", "3.0", "3.5", "4.0", "5.0", "6.0")
 
   /** Whether this device and Android version can capture TTS PCM audio for rate boost. */
   @JvmStatic
@@ -73,39 +79,109 @@ object SpeechRateBoost {
           key.endsWith("_" + VoiceProfiles.RATE_BOOST) &&
           VoiceProfiles.isProfileKey(key)))
 
-  /** Whether rate boost is enabled for [profileId], or Karsa default if empty. */
+  /** Snaps [raw] to the nearest supported multiplier value, or [VALUE_OFF] if invalid or <= 1x. */
   @JvmStatic
-  fun isOn(prefs: SharedPreferences, profileId: String): Boolean =
-    try {
-      prefs.getBoolean(key(profileId), false)
-    } catch (_: ClassCastException) {
-      false
+  fun normalizeValue(raw: String?): String {
+    val parsed = raw?.toFloatOrNull() ?: return VALUE_OFF
+    if (!parsed.isFinite() || parsed <= 1.0001f) return VALUE_OFF
+    var bestIndex = 1
+    var bestDiff = abs(MULTIPLIERS[1] - parsed)
+    for (i in 2 until MULTIPLIERS.size) {
+      val diff = abs(MULTIPLIERS[i] - parsed)
+      if (diff < bestDiff) {
+        bestDiff = diff
+        bestIndex = i
+      }
     }
-
-  /** Whether rate boost is enabled for the active voice profile or Karsa default. */
-  @JvmStatic
-  fun isActiveOn(prefs: SharedPreferences): Boolean = isOn(prefs, VoiceProfiles.activeId(prefs))
-
-  /** Sets rate boost for [profileId], or Karsa default if empty. */
-  @JvmStatic
-  fun setOn(prefs: SharedPreferences, profileId: String, on: Boolean) {
-    prefs.edit { putBoolean(key(profileId), on) }
+    return VALUES[bestIndex]
   }
 
   /**
-   * Doubles [effectiveRate] when [rateBoostOn] is active, then splits the result between the TTS
-   * engine (capped at [ENGINE_RATE_CAP]) and Sonic.
+   * Migrates a legacy boolean rate boost preference at [prefKey] to a multiplier string before a
+   * ListPreference binds to it.
    */
   @JvmStatic
-  fun split(effectiveRate: Float, rateBoostOn: Boolean): SplitRate {
-    if (!rateBoostOn || !effectiveRate.isFinite()) {
-      return SplitRate(effectiveRate, 1f)
+  fun migrateKey(prefs: SharedPreferences, prefKey: String) {
+    val raw = prefs.all[prefKey] ?: return
+    if (raw is Boolean) {
+      prefs.edit { putString(prefKey, if (raw) "2.0" else VALUE_OFF) }
     }
-    val targetRate = (effectiveRate * BOOST_MULTIPLIER).coerceAtLeast(0.1f)
-    if (targetRate <= ENGINE_RATE_CAP) {
-      return SplitRate(targetRate, 1f)
-    }
-    val sonicSpeed = (targetRate / ENGINE_RATE_CAP).coerceIn(1f, MAX_SONIC_SPEED)
-    return SplitRate(ENGINE_RATE_CAP, sonicSpeed)
   }
+
+  /** Migrates all legacy boolean rate boost preferences (default and voice profiles). */
+  @JvmStatic
+  fun migrate(prefs: SharedPreferences) {
+    migrateKey(prefs, PREF_DEFAULT)
+    for (profileId in VoiceProfiles.ids(prefs)) {
+      migrateKey(prefs, VoiceProfiles.key(profileId, VoiceProfiles.RATE_BOOST))
+    }
+  }
+
+  /** Normalized preference value for [profileId], or [VALUE_OFF] if unset. */
+  @JvmStatic
+  fun prefValue(prefs: SharedPreferences, profileId: String): String {
+    val raw = prefs.all[key(profileId)] ?: return VALUE_OFF
+    return when (raw) {
+      is String -> normalizeValue(raw)
+      is Boolean -> if (raw) "2.0" else VALUE_OFF
+      is Number -> normalizeValue(raw.toString())
+      else -> VALUE_OFF
+    }
+  }
+
+  /** Multiplier for [profileId], or [OFF] if unset. */
+  @JvmStatic
+  fun multiplier(prefs: SharedPreferences, profileId: String): Float =
+    prefValue(prefs, profileId).toFloatOrNull() ?: OFF
+
+  /** Multiplier for the active voice profile or Karsa default. */
+  @JvmStatic
+  fun activeMultiplier(prefs: SharedPreferences): Float =
+    multiplier(prefs, VoiceProfiles.activeId(prefs))
+
+  /** Normalized preference value for the active voice profile or Karsa default. */
+  @JvmStatic
+  fun activeValue(prefs: SharedPreferences): String =
+    prefValue(prefs, VoiceProfiles.activeId(prefs))
+
+  /** Whether rate boost is active (> 1x) for the active voice profile or Karsa default. */
+  @JvmStatic
+  fun isActive(prefs: SharedPreferences): Boolean = activeMultiplier(prefs) > 1.0001f
+
+  /** Sets rate boost multiplier value for [profileId], or Karsa default if empty. */
+  @JvmStatic
+  fun setValue(prefs: SharedPreferences, profileId: String, value: String) {
+    prefs.edit { putString(key(profileId), normalizeValue(value)) }
+  }
+
+  /** Cycles [currentValue] to the next or previous selectable multiplier value. */
+  @JvmStatic
+  fun stepValue(currentValue: String, isNext: Boolean): String {
+    val normalized = normalizeValue(currentValue)
+    val index = VALUES.indexOf(normalized).coerceAtLeast(0)
+    return VALUES[ValueSteps.step(index, VALUES.size, isNext)]
+  }
+
+  /** Formats [multiplier] for display and speech, returning [offLabel] when <= 1x. */
+  @JvmStatic
+  fun formatMultiplier(multiplier: Float, offLabel: String): String {
+    if (!multiplier.isFinite() || multiplier <= 1.0001f) return offLabel
+    val rounded = multiplier.toInt()
+    return if (abs(multiplier - rounded) < 0.001f) {
+      "${rounded}x"
+    } else {
+      val index = MULTIPLIERS.indices.minByOrNull { abs(MULTIPLIERS[it] - multiplier) } ?: 0
+      if (index == 0) offLabel else "${VALUES[index]}x"
+    }
+  }
+
+  /** Formats a preference [value] for display and speech. */
+  @JvmStatic
+  fun formatValue(value: String, offLabel: String): String =
+    formatMultiplier(normalizeValue(value).toFloatOrNull() ?: OFF, offLabel)
+
+  /** Entry labels matching [VALUES] for preference lists. */
+  @JvmStatic
+  fun labels(offLabel: String): Array<CharSequence> =
+    Array(VALUES.size) { i -> formatValue(VALUES[i], offLabel) }
 }

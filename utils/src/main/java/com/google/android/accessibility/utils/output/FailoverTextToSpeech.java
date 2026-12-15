@@ -300,8 +300,8 @@ public class FailoverTextToSpeech {
    */
   private volatile SpeechEqualizer.@Nullable Values equalizerValues;
 
-  /** Whether hybrid Sonic rate boost is on for the voice in use. */
-  private volatile boolean rateBoostEnabled = false;
+  /** Independent Sonic rate boost multiplier for the voice in use (1.0f = off). */
+  private volatile float rateBoostMultiplier = SpeechRateBoost.OFF;
 
   /**
    * Returns whether low-latency audio is on when the user hasn't chosen. It's off on watches,
@@ -865,6 +865,7 @@ public class FailoverTextToSpeech {
     keepPreviousEngine = prefs.getBoolean(PREF_KEEP_PREVIOUS_ENGINE_KEY, false);
     VoiceProfiles.setActive(VoiceProfiles.readActive(prefs));
     readEqualizer(prefs);
+    SpeechRateBoost.migrate(prefs);
     readRateBoost(prefs);
     prefs.registerOnSharedPreferenceChangeListener(preferenceChangeListener);
     CapturePolicy.applyToProcess(context, prefs);
@@ -1657,8 +1658,8 @@ public class FailoverTextToSpeech {
     }
 
     requestRate =
-        rateBoostEnabled && lowLatencyAudio
-            ? effectiveRate * SpeechRateBoost.BOOST_MULTIPLIER
+        lowLatencyAudio && rateBoostMultiplier > 1.0001f
+            ? effectiveRate * rateBoostMultiplier
             : effectiveRate;
     synchronized (ttsLock) {
       locale = localeToSpeak(locale);
@@ -1838,7 +1839,7 @@ public class FailoverTextToSpeech {
   }
 
   private void readRateBoost(SharedPreferences prefs) {
-    rateBoostEnabled = SpeechRateBoost.isActiveOn(prefs);
+    rateBoostMultiplier = SpeechRateBoost.activeMultiplier(prefs);
   }
 
   /**
@@ -1962,7 +1963,9 @@ public class FailoverTextToSpeech {
    * another voice, and plays it on its own track, which the equalizer doesn't filter.
    */
   private @Nullable SpeechCacheManager usableSpeechCache() {
-    return VoiceProfiles.isProfileActive() || equalizerValues != null || rateBoostEnabled
+    return VoiceProfiles.isProfileActive()
+            || equalizerValues != null
+            || rateBoostMultiplier > 1.0001f
         ? null
         : speechCacheManager;
   }
@@ -2371,8 +2374,6 @@ public class FailoverTextToSpeech {
       // speech changes with the speech volume setting.
       LowLatencyAudio.stopAllStreams();
     }
-    float requestedRate = engineBundle.getInt(SpeechParam.RATE, 100) / 100f;
-    SpeechRateBoost.SplitRate splitRate = SpeechRateBoost.split(requestedRate, rateBoostEnabled);
     LowLatencyAudio.SpeechStream stream =
         player.openStream(
             utteranceId,
@@ -2382,7 +2383,7 @@ public class FailoverTextToSpeech {
             hasLetterOrDigit(text),
             lowLatencyListener,
             pauseBeforeMs,
-            splitRate.getSonicSpeed());
+            rateBoostMultiplier);
     lowLatencyStreams.put(utteranceId, stream);
     lowLatencyRequests.put(utteranceId, Pair.create(text, engineBundle));
     // A flush makes the engine drop queued pieces without a callback, so their finished streams
@@ -2405,9 +2406,6 @@ public class FailoverTextToSpeech {
       Bundle unplayed = new Bundle(engineBundle);
       unplayed.putFloat(SpeechParam.VOLUME, 1f);
       unplayed.putFloat(Engine.KEY_PARAM_PAN, 0f);
-      if (rateBoostEnabled) {
-        unplayed.putInt(SpeechParam.RATE, Math.round(splitRate.getEngineRate() * 100f));
-      }
       if (queueMode != QUEUE_ADD) {
         // Making speech has no queue mode: it always waits for the engine's earlier speech.
         tts.stop();
@@ -2425,9 +2423,6 @@ public class FailoverTextToSpeech {
       // The engine speaks as usual but at no volume, and Backtalk plays the copy of its audio.
       Bundle silent = new Bundle(engineBundle);
       silent.putFloat(SpeechParam.VOLUME, 0f);
-      if (rateBoostEnabled) {
-        silent.putInt(SpeechParam.RATE, Math.round(splitRate.getEngineRate() * 100f));
-      }
       result = tts.speak(text, queueMode, silent, utteranceId);
     }
     if (result != TextToSpeech.SUCCESS) {

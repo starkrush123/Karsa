@@ -93,13 +93,19 @@ class KarsaQuickSettingsItemsTest {
       KarsaQuickSettingsItems.isCustomizable(context, prefs, null, KarsaQuickSettingId.RATE_BOOST)
     )
     prefs.edit().remove(FailoverTextToSpeech.PREF_LOW_LATENCY_AUDIO_KEY).commit()
-    assertFalse(
-      KarsaQuickSettingsItems.readToggle(context, prefs, null, KarsaQuickSettingId.RATE_BOOST)
+    assertEquals(10, KarsaQuickSettingsItems.choices(context, prefs, null, KarsaQuickSettingId.RATE_BOOST).size)
+    assertTrue(
+      KarsaQuickSettingsItems.selectChoice(context, prefs, null, KarsaQuickSettingId.RATE_BOOST, 3)
+    )
+    assertEquals(2.0f, SpeechRateBoost.activeMultiplier(prefs), 0.0001f)
+    assertEquals(
+      "2x",
+      KarsaQuickSettingsItems.valueLabel(context, prefs, null, KarsaQuickSettingId.RATE_BOOST),
     )
     assertTrue(
-      KarsaQuickSettingsItems.toggle(context, prefs, null, KarsaQuickSettingId.RATE_BOOST)
+      KarsaQuickSettingsItems.step(context, prefs, null, KarsaQuickSettingId.RATE_BOOST, forward = true)
     )
-    assertTrue(SpeechRateBoost.isActiveOn(prefs))
+    assertEquals(2.5f, SpeechRateBoost.activeMultiplier(prefs), 0.0001f)
   }
 
   @Test

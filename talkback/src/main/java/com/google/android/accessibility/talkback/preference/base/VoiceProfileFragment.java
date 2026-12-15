@@ -31,7 +31,6 @@ import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 import androidx.preference.SeekBarPreference;
-import androidx.preference.TwoStatePreference;
 import com.google.android.accessibility.material.preference.AccessibilitySeekBarPreference;
 import com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference;
 import com.google.android.accessibility.material.preference.AccessibilitySuitePreference;
@@ -92,7 +91,7 @@ public class VoiceProfileFragment extends TalkbackBaseFragment {
   private @Nullable Preference moveUp;
   private @Nullable Preference moveDown;
   private @Nullable Preference equalizer;
-  private @Nullable TwoStatePreference rateBoostPref;
+  private @Nullable ListPreference rateBoostPref;
 
   /** Says the sample for Play sample, or null until it is first pressed. */
   private @Nullable VoiceProfileSample sample;
@@ -169,10 +168,15 @@ public class VoiceProfileFragment extends TalkbackBaseFragment {
         TextToSpeechSettingsFragment.toPercent(SpeechRateAndPitchActor.RATE_MAXIMUM),
         TextToSpeechSettingsFragment::fromPercent);
     if (SpeechRateBoost.isDeviceSupported(context)) {
-      AccessibilitySuiteSwitchPreference rateBoost = new AccessibilitySuiteSwitchPreference(context);
-      rateBoost.setKey(VoiceProfiles.key(id, VoiceProfiles.RATE_BOOST));
-      rateBoost.setDefaultValue(false);
+      String rateBoostKey = VoiceProfiles.key(id, VoiceProfiles.RATE_BOOST);
+      SpeechRateBoost.migrateKey(prefs, rateBoostKey);
+      AccessibilitySuiteListPreference rateBoost = new AccessibilitySuiteListPreference(context);
+      rateBoost.setKey(rateBoostKey);
+      rateBoost.setDefaultValue(SpeechRateBoost.VALUE_OFF);
       rateBoost.setTitle(R.string.title_pref_speech_rate_boost);
+      rateBoost.setDialogTitle(R.string.title_pref_speech_rate_boost);
+      rateBoost.setEntries(SpeechRateBoost.labels(getString(R.string.value_off)));
+      rateBoost.setEntryValues(SpeechRateBoost.VALUES);
       rateBoost.setIconSpaceReserved(false);
       screen.addPreference(rateBoost);
       rateBoostPref = rateBoost;
@@ -263,13 +267,15 @@ public class VoiceProfileFragment extends TalkbackBaseFragment {
       return;
     }
     Context context = requireContext();
-    rateBoostPref.setChecked(SpeechRateBoost.isOn(prefs, id));
+    String value = SpeechRateBoost.prefValue(prefs, id);
+    rateBoostPref.setValue(value);
     boolean lowLatencyOn = SpeechRateBoost.isLowLatencyEnabled(context, prefs);
     rateBoostPref.setEnabled(lowLatencyOn);
-    rateBoostPref.setSummary(
-        lowLatencyOn
-            ? R.string.summary_pref_speech_rate_boost
-            : R.string.summary_speech_rate_boost_needs_low_latency);
+    if (lowLatencyOn) {
+      rateBoostPref.setSummary(SpeechRateBoost.formatValue(value, getString(R.string.value_off)));
+    } else {
+      rateBoostPref.setSummary(R.string.summary_speech_rate_boost_needs_low_latency);
+    }
   }
 
   @Override

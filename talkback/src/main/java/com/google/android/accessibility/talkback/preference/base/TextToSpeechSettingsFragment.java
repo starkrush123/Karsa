@@ -11,7 +11,6 @@ import androidx.annotation.StringRes;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.SeekBarPreference;
-import androidx.preference.TwoStatePreference;
 import com.google.android.accessibility.talkback.speech.SlowerRepeat;
 import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.TalkBackService;
@@ -80,12 +79,16 @@ public class TextToSpeechSettingsFragment extends TalkbackBaseFragment {
 
   @Override
   public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
+    // Migrate legacy boolean rate boost before ListPreference binds to pref_speech_rate_boost.
+    SpeechRateBoost.migrateKey(
+        SharedPreferencesUtils.getSharedPreferences(requireContext()), SpeechRateBoost.PREF_DEFAULT);
     super.onCreatePreferences(savedInstanceState, rootKey);
     prefs = SharedPreferencesUtils.getSharedPreferences(requireContext());
 
     setUpEnginePreference();
     setUpSystemTtsSettingsPreference();
     updateSpeechStreamValue();
+    setUpRateBoostPreference();
     setUpEmojiRate();
     setUpRepeatSlowerBy();
     setUpRateStep();
@@ -293,6 +296,14 @@ public class TextToSpeechSettingsFragment extends TalkbackBaseFragment {
     preference.setSummary(SpeechEqualizerFragment.summary(requireContext(), prefs, ""));
   }
 
+  private void setUpRateBoostPreference() {
+    if (!(findPreference(SpeechRateBoost.PREF_DEFAULT) instanceof ListPreference list)) {
+      return;
+    }
+    list.setEntries(SpeechRateBoost.labels(getString(R.string.value_off)));
+    list.setEntryValues(SpeechRateBoost.VALUES);
+  }
+
   private void updateRateBoostPreference() {
     Preference preference = findPreference(SpeechRateBoost.PREF_DEFAULT);
     if (preference == null) {
@@ -303,15 +314,17 @@ public class TextToSpeechSettingsFragment extends TalkbackBaseFragment {
       getPreferenceScreen().removePreferenceRecursively(SpeechRateBoost.PREF_DEFAULT);
       return;
     }
-    if (preference instanceof TwoStatePreference switchPref) {
-      switchPref.setChecked(SpeechRateBoost.isOn(prefs, ""));
+    String value = SpeechRateBoost.prefValue(prefs, "");
+    if (preference instanceof ListPreference list) {
+      list.setValue(value);
     }
     boolean lowLatencyOn = SpeechRateBoost.isLowLatencyEnabled(context, prefs);
     preference.setEnabled(lowLatencyOn);
-    preference.setSummary(
-        lowLatencyOn
-            ? R.string.summary_pref_speech_rate_boost
-            : R.string.summary_speech_rate_boost_needs_low_latency);
+    if (lowLatencyOn) {
+      preference.setSummary(SpeechRateBoost.formatValue(value, getString(R.string.value_off)));
+    } else {
+      preference.setSummary(R.string.summary_speech_rate_boost_needs_low_latency);
+    }
   }
 
   private void setUpSystemTtsSettingsPreference() {

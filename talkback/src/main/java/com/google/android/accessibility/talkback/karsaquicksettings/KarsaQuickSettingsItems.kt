@@ -55,7 +55,7 @@ enum class KarsaQuickSettingId(
   val enabledByDefault: Boolean,
 ) {
   SPEECH_RATE(R.string.title_pref_talkback_speech_rate, Kind.SLIDER, true),
-  RATE_BOOST(R.string.title_pref_speech_rate_boost, Kind.TOGGLE, true),
+  RATE_BOOST(R.string.title_pref_speech_rate_boost, Kind.CHOICE, true),
   SPEECH_VOLUME(R.string.title_pref_speech_volume, Kind.SLIDER, true),
   SPEECH_PITCH(R.string.title_pref_speech_pitch, Kind.SLIDER, true),
   AUDIO_DUCKING(R.string.title_pref_use_audio_focus, Kind.TOGGLE, true),
@@ -320,7 +320,6 @@ object KarsaQuickSettingsItems {
   ): Boolean {
     val res = context.resources
     return when (id) {
-      KarsaQuickSettingId.RATE_BOOST -> SpeechRateBoost.isActiveOn(prefs)
       KarsaQuickSettingId.AUDIO_DUCKING ->
         SharedPreferencesUtils.getBooleanPref(
           prefs,
@@ -410,10 +409,6 @@ object KarsaQuickSettingsItems {
   ): Boolean {
     val next = !readToggle(context, prefs, service, id)
     return when (id) {
-      KarsaQuickSettingId.RATE_BOOST -> {
-        SpeechRateBoost.setOn(prefs, VoiceProfiles.activeId(prefs), next)
-        true
-      }
       KarsaQuickSettingId.AUDIO_DUCKING -> putBoolean(prefs, context, R.string.pref_use_audio_focus_key, next)
       KarsaQuickSettingId.SOUND_FEEDBACK -> putBoolean(prefs, context, R.string.pref_soundback_key, next)
       KarsaQuickSettingId.VIBRATION_FEEDBACK -> putBoolean(prefs, context, R.string.pref_vibration_key, next)
@@ -638,6 +633,13 @@ object KarsaQuickSettingsItems {
   ): List<KarsaQuickChoice> {
     val res = context.resources
     return when (id) {
+      KarsaQuickSettingId.RATE_BOOST -> {
+        val current = SpeechRateBoost.activeValue(prefs)
+        val labels = SpeechRateBoost.labels(context.getString(R.string.value_off))
+        SpeechRateBoost.VALUES.mapIndexed { index, value ->
+          KarsaQuickChoice(value, labels[index].toString(), value == current)
+        }
+      }
       KarsaQuickSettingId.PUNCTUATION ->
         arrayChoices(
           prefs,
@@ -793,6 +795,8 @@ object KarsaQuickSettingsItems {
     if (index !in options.indices) return false
     val chosen = options[index]
     when (id) {
+      KarsaQuickSettingId.RATE_BOOST ->
+        SpeechRateBoost.setValue(prefs, VoiceProfiles.activeId(prefs), chosen.value)
       KarsaQuickSettingId.PUNCTUATION ->
         putString(prefs, context, R.string.pref_punctuation_verbosity, chosen.value)
       KarsaQuickSettingId.EMOJI_SPEECH ->

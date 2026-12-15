@@ -3210,7 +3210,7 @@ public class SelectorController implements UserInputEventListener {
         return;
       }
       case RATE_BOOST -> {
-        switchRateBoostOnOrOff(eventId, getAdjustSelectedSettingGestures());
+        changeRateBoost(eventId, isNext);
         return;
       }
       case EQUALIZER_64,
@@ -3755,15 +3755,17 @@ public class SelectorController implements UserInputEventListener {
     return true;
   }
 
-  /** Turns rate boost of the voice in use on or off and announces the new state. */
-  public void switchRateBoostOnOrOff(EventId eventId, @Nullable String hint) {
+  /** Steps the rate boost multiplier of the voice in use and announces the new value. */
+  public void changeRateBoost(EventId eventId, boolean isNext) {
     String id = VoiceProfiles.activeId(prefs);
-    boolean on = !SpeechRateBoost.isOn(prefs, id);
-    SpeechRateBoost.setOn(prefs, id, on);
-    String state = ReadingControlValues.onOff(context, on);
+    String nextValue = SpeechRateBoost.stepValue(SpeechRateBoost.prefValue(prefs, id), isNext);
+    SpeechRateBoost.setValue(prefs, id, nextValue);
+    String displayText = SpeechRateBoost.formatValue(nextValue, context.getString(R.string.value_off));
     announceSetting(
-        eventId, adjustedAnnouncement(Setting.RATE_BOOST, state, announceValueOnly), hint);
-    showQuickMenuActionOverlay(eventId, state);
+        eventId,
+        adjustedAnnouncement(Setting.RATE_BOOST, displayText, announceValueOnly),
+        getSelectSettingGestures());
+    showQuickMenuActionOverlay(eventId, displayText);
   }
 
   /**

@@ -6,7 +6,7 @@ const AMDF_FREQ_HZ: usize = 4000;
 const MIN_SAMPLE_RATE: usize = 4_000;
 const MAX_SAMPLE_RATE: usize = 192_000;
 const MAX_CHANNELS: usize = 8;
-const MAX_SPEED: f32 = 20.0;
+const MAX_SPEED: f32 = 6.0;
 
 /// Speeds up interleaved PCM frames without shifting pitch.
 ///
@@ -113,7 +113,7 @@ pub fn speed_up(
         );
 
         let new_samples = if speed >= 2.0 {
-            ((period as f32) / (speed - 1.0)) as usize
+            ((period as f32) / (speed - 1.0)).round() as usize
         } else {
             period
         }
@@ -314,7 +314,7 @@ mod tests {
         let frames = sr; // 1 second
         let input = sine_wave(sr, 180.0, frames, 1);
 
-        for &speed in &[1.5f32, 2.0, 3.0, 4.0, 8.0] {
+        for &speed in &[1.25f32, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 5.0, 6.0] {
             let mut state = [0.0f32; 3];
             let mut out = vec![0.0f32; input.len()];
             let (consumed, written) = speed_up(&input, frames, 1, sr, speed, &mut state, &mut out)
@@ -362,5 +362,36 @@ mod tests {
         assert!(speed_up(&input, 64, 1, 24_000, 0.5, &mut state, &mut out).is_none());
         assert!(speed_up(&input, 64, 1, 24_000, f32::NAN, &mut state, &mut out).is_none());
         assert!(speed_up(&input, 64, 1, 1_000, 2.0, &mut state, &mut out).is_none());
+    }
+
+    #[test]
+    fn speed_up_preserves_continuity_across_streaming_chunks() {
+        let sr = 24_000;
+        let frames = sr;
+        let input = sine_wave(sr, 180.0, frames, 1);
+
+        for &speed in &[1.5f32, 2.5, 4.0] {
+            let mut state = [0.0f32; 3];
+            let mut buf = Vec::new();
+            let mut total_written = 0usize;
+            let mut out = vec![0.0f32; frames];
+            for chunk in input.chunks(512) {
+                buf.extend_from_slice(chunk);
+                if let Some((consumed, written)) =
+                    speed_up(&buf, buf.len(), 1, sr, speed, &mut state, &mut out)
+                {
+                    if consumed > 0 {
+                        buf.drain(..consumed);
+                    }
+                    total_written += written;
+                }
+            }
+            let consumed_total = frames - buf.len();
+            let actual_ratio = (consumed_total as f32) / (total_written as f32);
+            assert!(
+                (actual_ratio - speed).abs() / speed < 0.08,
+                "streaming speed {speed}: ratio {actual_ratio}"
+            );
+        }
     }
 }

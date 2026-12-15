@@ -770,9 +770,8 @@
   <string name="message_pref_typing_method_postfix">Anda juga dapat menggunakan ketuk terpisah untuk mengetik kapan saja. Untuk melakukannya, tahan satu jari untuk memilih tombol, lalu gunakan jari lainnya untuk mengetuk layar.</string>
   <string name="title_pref_talkback_speech_rate">Kecepatan bicara</string>
   <string name="title_pref_speech_rate_boost">Peningkatan kecepatan</string>
-  <string name="summary_pref_speech_rate_boost" formatted="false">Lipatgandakan kecepatan bicara dan jaga kejelasan suara di atas 150% dengan mempercepat audio di Karsa</string>
   <string name="summary_speech_rate_boost_needs_low_latency">Memerlukan Output audio &gt; Audio latensi rendah</string>
-  <string name="summary_selector_rate_boost">Aktifkan atau nonaktifkan peningkatan kecepatan bicara</string>
+  <string name="summary_selector_rate_boost">Pilih pengali peningkatan kecepatan bicara</string>
   <string name="title_pref_selector_adjustable_widget_slider">Sesuaikan nilai</string>
   <string name="title_pref_selector_typo_granularity">Periksa tata bahasa</string>
   <string name="hint_no_typo_found">Tidak ada kesalahan ketik yang ditemukan.</string>

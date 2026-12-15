@@ -229,7 +229,17 @@ public final class VoiceProfiles {
       boolean phrases,
       String equalizer,
       boolean equalizerOn) {
-    return create(prefs, name, engine, volume, rate, pitch, phrases, equalizer, equalizerOn, false);
+    return create(
+        prefs,
+        name,
+        engine,
+        volume,
+        rate,
+        pitch,
+        phrases,
+        equalizer,
+        equalizerOn,
+        SpeechRateBoost.VALUE_OFF);
   }
 
   public static String create(
@@ -242,7 +252,7 @@ public final class VoiceProfiles {
       boolean phrases,
       String equalizer,
       boolean equalizerOn,
-      boolean rateBoost) {
+      String rateBoost) {
     List<String> ids = ids(prefs);
     int next = Math.max(1, parseInt(getString(prefs, PREF_NEXT_ID, "1"), 1));
     for (String id : ids) {
@@ -263,7 +273,7 @@ public final class VoiceProfiles {
         .putBoolean(key(id, PHRASES), phrases)
         .putString(key(id, EQUALIZER), equalizer)
         .putBoolean(key(id, EQUALIZER_ON), equalizerOn)
-        .putBoolean(key(id, RATE_BOOST), rateBoost)
+        .putString(key(id, RATE_BOOST), SpeechRateBoost.normalizeValue(rateBoost))
         .putString(PREF_IDS, String.join(",", ids))
         .apply();
     return id;

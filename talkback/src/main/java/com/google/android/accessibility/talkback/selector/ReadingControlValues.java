@@ -202,7 +202,8 @@ final class ReadingControlValues {
         return onOff(context, SpeechEqualizer.isOn(prefs, VoiceProfiles.activeId(prefs)));
       }
       case RATE_BOOST -> {
-        return onOff(context, SpeechRateBoost.isOn(prefs, VoiceProfiles.activeId(prefs)));
+        return SpeechRateBoost.formatValue(
+            SpeechRateBoost.activeValue(prefs), context.getString(R.string.value_off));
       }
       case GESTURE_PROFILE -> {
         String id = GestureProfiles.activeId(prefs);

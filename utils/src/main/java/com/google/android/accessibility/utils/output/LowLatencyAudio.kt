@@ -336,6 +336,7 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
       val built = if (supported) SincResampler(rate, sampleRate, channels) else null
       val builtStretcher =
         if (built != null && sonicSpeed > 1.0001f) {
+          LogUtils.d(TAG, "Speech %s rate boost %.2fx (%d Hz, %d ch)", id, sonicSpeed, rate, channels)
           SonicTimeStretcher(rate, channels, sonicSpeed)
         } else {
           null
@@ -655,7 +656,7 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
   ): SpeechStream {
     synchronized(lock) {
       val clampedSpeed =
-        if (sonicSpeed.isFinite()) sonicSpeed.coerceIn(1f, SpeechRateBoost.MAX_SONIC_SPEED) else 1f
+        if (sonicSpeed.isFinite()) sonicSpeed.coerceIn(1f, SpeechRateBoost.MAX_MULTIPLIER) else 1f
       val stream =
         SpeechStream(
           id,
