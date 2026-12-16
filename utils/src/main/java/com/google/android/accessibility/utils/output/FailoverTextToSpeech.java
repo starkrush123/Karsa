@@ -2513,10 +2513,6 @@ public class FailoverTextToSpeech {
   /** The player for speech, or null if speech should play the usual way. */
   private @Nullable LowLatencyAudio lowLatencyPlayer() {
     if (!lowLatencyAudio
-        || LowLatencyAudio.isMicrophoneInUse()
-        || inCall()
-        // The usual way can't leave the earpiece Android keeps after a call; the player can.
-        || (audioModeSettling() && !LowLatencyAudio.isAvoidingEarpiece())
         || android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.R
         || (ttsEngine != null && enginesWithoutFileAudio.contains(ttsEngine))) {
       return null;
@@ -2958,10 +2954,10 @@ public class FailoverTextToSpeech {
     checkAudioMode();
     long modeChangedAt = audioModeChangedAt;
     if (quiet < ENGINE_BUSY_HANG_MS
-        && modeChangedAt != 0
-        && modeChangedAt >= since - AUDIO_MODE_SETTLE_MS) {
-      // The audio mode changed while the engine had the speech, such as when a call started, or
-      // shortly before.
+        && (inCall()
+            || audioModeSettling()
+            || (modeChangedAt != 0 && modeChangedAt >= since - AUDIO_MODE_SETTLE_MS))) {
+      // The audio mode changed or a call is active, so give the engine longer before failing over.
       mHandler.postDelayed(checkEngineHang, ENGINE_HANG_MS);
       return;
     }
@@ -3019,7 +3015,8 @@ public class FailoverTextToSpeech {
     // Say it the usual way. Only an engine that is idle and still sends nothing is at fault: one
     // saying another app's speech, which shares it, or speech still ahead in its queue, just hasn't
     // come to this yet, and low latency stays on for it.
-    speakAgainWithoutLowLatency(id, /* stream= */ null, /* engineAtFault= */ !speaking);
+    speakAgainWithoutLowLatency(
+        id, /* stream= */ null, /* engineAtFault= */ !speaking && !inCall() && !audioModeSettling());
   }
 
   /** Says a stalled utterance again the usual way if its engine stopped making speech. */
@@ -3032,7 +3029,8 @@ public class FailoverTextToSpeech {
       return;
     }
     stalledInEngine.remove(id);
-    speakAgainWithoutLowLatency(id, /* stream= */ null, /* engineAtFault= */ true);
+    speakAgainWithoutLowLatency(
+        id, /* stream= */ null, /* engineAtFault= */ !inCall() && !audioModeSettling());
   }
 
   /**
@@ -3071,7 +3069,8 @@ public class FailoverTextToSpeech {
         utteranceProgressCallback.onStop(id, /* interrupted= */ true);
         return;
       case FAILED:
-        speakAgainWithoutLowLatency(id, /* stream= */ null, /* engineAtFault= */ true);
+        speakAgainWithoutLowLatency(
+        id, /* stream= */ null, /* engineAtFault= */ !inCall() && !audioModeSettling());
         return;
     }
   }
@@ -3313,7 +3312,8 @@ public class FailoverTextToSpeech {
           if (stream != null) {
             // Not for speech that was stopped already, and reported so.
             if (!stream.isFinished()) {
-              speakAgainWithoutLowLatency(utteranceId, stream, /* engineAtFault= */ true);
+              speakAgainWithoutLowLatency(
+                  utteranceId, stream, /* engineAtFault= */ !inCall() && !audioModeSettling());
             }
           } else {
             utteranceProgressCallback.onError(reported);
@@ -3337,7 +3337,8 @@ public class FailoverTextToSpeech {
           if (stream != null) {
             // Not for speech that was stopped already, and reported so.
             if (!stream.isFinished()) {
-              speakAgainWithoutLowLatency(utteranceId, stream, /* engineAtFault= */ true);
+              speakAgainWithoutLowLatency(
+                  utteranceId, stream, /* engineAtFault= */ !inCall() && !audioModeSettling());
             }
           } else {
             utteranceProgressCallback.onError(reported, errorCode);

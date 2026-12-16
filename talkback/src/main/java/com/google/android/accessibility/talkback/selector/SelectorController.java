@@ -3757,6 +3757,15 @@ public class SelectorController implements UserInputEventListener {
 
   /** Steps the rate boost multiplier of the voice in use and announces the new value. */
   public void changeRateBoost(EventId eventId, boolean isNext) {
+    if (!isRateBoostSupported()) {
+      String reason =
+          !SpeechRateBoost.isLowLatencyEnabled(context, prefs)
+              ? context.getString(R.string.summary_speech_rate_boost_needs_low_latency)
+              : context.getString(R.string.summary_speech_rate_boost_engine_unsupported);
+      announceSetting(eventId, reason, null);
+      showQuickMenuActionOverlay(eventId, reason);
+      return;
+    }
     String id = VoiceProfiles.activeId(prefs);
     String nextValue = SpeechRateBoost.stepValue(SpeechRateBoost.prefValue(prefs, id), isNext);
     SpeechRateBoost.setValue(prefs, id, nextValue);

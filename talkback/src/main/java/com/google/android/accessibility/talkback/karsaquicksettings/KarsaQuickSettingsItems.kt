@@ -109,6 +109,8 @@ data class KarsaQuickSliderRange(val min: Int, val max: Int, val step: Int, val 
 /** Manages persistence, filtering, reading, and updating of Karsa Quick Settings items. */
 object KarsaQuickSettingsItems {
   const val PREF_CONFIG_KEY = "pref_karsa_quick_settings_config"
+  private const val PREF_RATE_BOOST_ORDER_MIGRATED =
+    "pref_karsa_quick_settings_rate_boost_ordered_v1"
   private const val PERCENT_MIN = 5
   private const val PERCENT_STEP = 5
   private const val PITCH_STEP_PERCENT = 10
@@ -131,17 +133,48 @@ object KarsaQuickSettingsItems {
   }
 
   @JvmStatic
-  fun loadConfig(prefs: SharedPreferences): List<KarsaQuickSettingConfig> =
-    parseConfig(prefs.getString(PREF_CONFIG_KEY, null))
+  fun loadConfig(prefs: SharedPreferences): List<KarsaQuickSettingConfig> {
+    migrateRateBoostOrder(prefs)
+    return parseConfig(prefs.getString(PREF_CONFIG_KEY, null))
+  }
 
   /** Loads saved order and enabled flags, falling back to [defaultConfig] sorted for the locale. */
   @JvmStatic
   fun loadConfig(context: Context, prefs: SharedPreferences): List<KarsaQuickSettingConfig> {
+    migrateRateBoostOrder(prefs)
     val raw = prefs.getString(PREF_CONFIG_KEY, null)
     if (raw.isNullOrBlank()) {
       return defaultConfig(context)
     }
     return parseConfig(raw)
+  }
+
+  /**
+   * Moves `RATE_BOOST` right below `SPEECH_RATE` once for users who saved a custom order before
+   * `RATE_BOOST` existed.
+   */
+  @JvmStatic
+  internal fun migrateRateBoostOrder(prefs: SharedPreferences) {
+    val raw = prefs.getString(PREF_CONFIG_KEY, null)
+    if (raw.isNullOrBlank() || prefs.getBoolean(PREF_RATE_BOOST_ORDER_MIGRATED, false)) {
+      return
+    }
+    val parsed = parseConfig(raw).toMutableList()
+    val rateBoostIndex = parsed.indexOfFirst { it.id == KarsaQuickSettingId.RATE_BOOST }
+    val speechRateIndex = parsed.indexOfFirst { it.id == KarsaQuickSettingId.SPEECH_RATE }
+    val targetIndex = if (speechRateIndex >= 0) speechRateIndex + 1 else 0
+    if (rateBoostIndex >= 0 && rateBoostIndex != targetIndex) {
+      val entry = parsed.removeAt(rateBoostIndex)
+      val adjustedTarget =
+        if (rateBoostIndex < targetIndex) (targetIndex - 1).coerceAtLeast(0) else targetIndex
+      parsed.add(adjustedTarget, entry)
+      prefs.edit {
+        putString(PREF_CONFIG_KEY, serializeConfig(parsed))
+        putBoolean(PREF_RATE_BOOST_ORDER_MIGRATED, true)
+      }
+      return
+    }
+    prefs.edit { putBoolean(PREF_RATE_BOOST_ORDER_MIGRATED, true) }
   }
 
   /** Persists the user's ordered configuration. */
@@ -173,9 +206,15 @@ object KarsaQuickSettingsItems {
       result.add(KarsaQuickSettingConfig(id, enabled))
     }
     for (id in KarsaQuickSettingId.entries) {
-      if (seen.add(id)) {
-        result.add(KarsaQuickSettingConfig(id, id.enabledByDefault))
+      if (!seen.add(id)) continue
+      if (id == KarsaQuickSettingId.RATE_BOOST) {
+        val speechRateIndex = result.indexOfFirst { it.id == KarsaQuickSettingId.SPEECH_RATE }
+        if (speechRateIndex >= 0) {
+          result.add(speechRateIndex + 1, KarsaQuickSettingConfig(id, id.enabledByDefault))
+          continue
+        }
       }
+      result.add(KarsaQuickSettingConfig(id, id.enabledByDefault))
     }
     return result
   }
@@ -254,16 +293,7 @@ object KarsaQuickSettingsItems {
     id: KarsaQuickSettingId,
   ): Boolean =
     when (id) {
-      KarsaQuickSettingId.RATE_BOOST -> {
-        if (
-          !SpeechRateBoost.isDeviceSupported(context) ||
-            !SpeechRateBoost.isLowLatencyEnabled(context, prefs)
-        ) {
-          false
-        } else {
-          service?.speechController?.failoverTts?.supportsRateBoost() ?: true
-        }
-      }
+      KarsaQuickSettingId.RATE_BOOST -> SpeechRateBoost.isDeviceSupported(context)
       KarsaQuickSettingId.VIBRATION_FEEDBACK,
       KarsaQuickSettingId.VIBRATION_STRENGTH -> FeatureSupport.isVibratorSupported(context)
       KarsaQuickSettingId.LANGUAGE ->
@@ -277,6 +307,30 @@ object KarsaQuickSettingsItems {
       else -> true
     }
 
+  /**
+   * Returns a user-facing reason when [id] is currently disabled, or `null` when it can be
+   * changed.
+   */
+  @JvmStatic
+  fun disabledReason(
+    context: Context,
+    prefs: SharedPreferences,
+    service: TalkBackService?,
+    id: KarsaQuickSettingId,
+  ): String? =
+    when (id) {
+      KarsaQuickSettingId.RATE_BOOST -> {
+        if (!SpeechRateBoost.isLowLatencyEnabled(context, prefs)) {
+          context.getString(R.string.summary_speech_rate_boost_needs_low_latency)
+        } else if (service?.speechController?.failoverTts?.supportsRateBoost() == false) {
+          context.getString(R.string.summary_speech_rate_boost_engine_unsupported)
+        } else {
+          null
+        }
+      }
+      else -> null
+    }
+
   /** Returns the spoken and visual current value label for [id]. */
   @JvmStatic
   fun valueLabel(
@@ -284,8 +338,9 @@ object KarsaQuickSettingsItems {
     prefs: SharedPreferences,
     service: TalkBackService?,
     id: KarsaQuickSettingId,
-  ): String =
-    when (id.kind) {
+  ): String {
+    disabledReason(context, prefs, service, id)?.let { return it }
+    return when (id.kind) {
       KarsaQuickSettingId.Kind.TOGGLE ->
         context.getString(
           if (readToggle(context, prefs, service, id)) R.string.value_on else R.string.value_off
@@ -299,6 +354,7 @@ object KarsaQuickSettingsItems {
         options.firstOrNull { it.selected }?.label ?: options.firstOrNull()?.label.orEmpty()
       }
     }
+  }
 
   /** Formats a slider value for display and speech. */
   @JvmStatic
@@ -791,6 +847,7 @@ object KarsaQuickSettingsItems {
     id: KarsaQuickSettingId,
     index: Int,
   ): Boolean {
+    if (disabledReason(context, prefs, service, id) != null) return false
     val options = choices(context, prefs, service, id)
     if (index !in options.indices) return false
     val chosen = options[index]
@@ -855,8 +912,9 @@ object KarsaQuickSettingsItems {
     service: TalkBackService?,
     id: KarsaQuickSettingId,
     forward: Boolean,
-  ): Boolean =
-    when (id.kind) {
+  ): Boolean {
+    if (disabledReason(context, prefs, service, id) != null) return false
+    return when (id.kind) {
       KarsaQuickSettingId.Kind.TOGGLE -> toggle(context, prefs, service, id)
       KarsaQuickSettingId.Kind.SLIDER -> {
         if (id == KarsaQuickSettingId.SPEECH_RATE) {
@@ -881,6 +939,7 @@ object KarsaQuickSettingsItems {
         }
       }
     }
+  }
 
   private fun putBoolean(
     prefs: SharedPreferences,

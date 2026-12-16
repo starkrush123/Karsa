@@ -5138,7 +5138,8 @@
    -->
   <string name="title_pref_talkback_speech_rate">Speech rate</string>
   <string name="title_pref_speech_rate_boost" tools:ignore="MissingTranslation">Rate boost</string>
-  <string name="summary_speech_rate_boost_needs_low_latency" tools:ignore="MissingTranslation">Needs Audio output &gt; Low-latency audio</string>
+  <string name="summary_speech_rate_boost_needs_low_latency" tools:ignore="MissingTranslation">Turn on Audio output &gt; Low-latency audio to use rate boost</string>
+  <string name="summary_speech_rate_boost_engine_unsupported" tools:ignore="MissingTranslation">Not supported by the current speech engine</string>
   <string name="summary_selector_rate_boost" tools:ignore="MissingTranslation">Choose speech rate boost multiplier</string>
   <!--
   Source: Adjusting slider is the current setting of quick menu.

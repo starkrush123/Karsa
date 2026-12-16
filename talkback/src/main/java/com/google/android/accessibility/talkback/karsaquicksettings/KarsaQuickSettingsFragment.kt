@@ -179,6 +179,7 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
     root: LinearLayout,
     private val checkIndicator: ImageView,
     private val titleView: TextView,
+    private val summaryView: TextView,
     dragHandle: View,
   ) : RecyclerView.ViewHolder(root) {
 
@@ -196,6 +197,7 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
       itemView.setOnClickListener {
         val index = itemIndexFor(bindingAdapterPosition)
         if (index !in items.indices) return@setOnClickListener
+        if (disabledReason(items[index]) != null) return@setOnClickListener
         val updated = items[index].copy(enabled = !items[index].enabled)
         items[index] = updated
         save()
@@ -223,9 +225,16 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
             val entry = items[index]
             val context = host.context
             val title = KarsaQuickSettingsItems.title(context, entry.id)
+            val reason = disabledReason(entry)
             info.isCheckable = true
             info.isChecked = entry.enabled
             info.contentDescription = title
+            if (reason != null) {
+              info.isEnabled = false
+              info.isClickable = false
+              info.stateDescription = "${stateLabel(context, entry.enabled)}, $reason"
+              return
+            }
             info.stateDescription = stateLabel(context, entry.enabled)
             val actionLabel =
               context.getString(
@@ -240,12 +249,31 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
       )
     }
 
+    private fun disabledReason(entry: KarsaQuickSettingConfig): String? =
+      KarsaQuickSettingsItems.disabledReason(
+        itemView.context,
+        prefs,
+        TalkBackService.getInstance(),
+        entry.id,
+      )
+
     fun bind(entry: KarsaQuickSettingConfig) {
       val context = itemView.context
       val title = KarsaQuickSettingsItems.title(context, entry.id)
+      val reason = disabledReason(entry)
       titleView.text = title
       // Native View.contentDescription ensures the setting name is always exposed to TalkBack.
       itemView.contentDescription = title
+      if (reason != null) {
+        summaryView.text = reason
+        summaryView.visibility = View.VISIBLE
+        itemView.isEnabled = false
+        itemView.alpha = 0.5f
+      } else {
+        summaryView.visibility = View.GONE
+        itemView.isEnabled = true
+        itemView.alpha = 1f
+      }
       updateSelectionState(entry.enabled)
       bindMoveActions()
     }
@@ -415,14 +443,37 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
           importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
           layoutParams = LinearLayout.LayoutParams(checkSize, checkSize)
         }
+      val textColumn =
+        LinearLayout(context).apply {
+          orientation = LinearLayout.VERTICAL
+          importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+          setPadding(dp(context, 16), dp(context, 14), dp(context, 8), dp(context, 14))
+          layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+        }
       val titleView =
         TextView(context).apply {
           setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
           setTextColor(themeColor(context, android.R.attr.textColorPrimary))
-          setPadding(dp(context, 16), dp(context, 14), dp(context, 8), dp(context, 14))
-          importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-          layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+          layoutParams =
+            LinearLayout.LayoutParams(
+              ViewGroup.LayoutParams.MATCH_PARENT,
+              ViewGroup.LayoutParams.WRAP_CONTENT,
+            )
         }
+      val summaryView =
+        TextView(context).apply {
+          setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+          setTextColor(secondaryColor(context))
+          visibility = View.GONE
+          layoutParams =
+            LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+              )
+              .apply { topMargin = dp(context, 2) }
+        }
+      textColumn.addView(titleView)
+      textColumn.addView(summaryView)
       val handleSize = dp(context, 48)
       val handlePad = dp(context, 12)
       val dragHandle =
@@ -434,9 +485,9 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
           layoutParams = LinearLayout.LayoutParams(handleSize, handleSize)
         }
       row.addView(checkIndicator)
-      row.addView(titleView)
+      row.addView(textColumn)
       row.addView(dragHandle)
-      return ItemViewHolder(row, checkIndicator, titleView, dragHandle)
+      return ItemViewHolder(row, checkIndicator, titleView, summaryView, dragHandle)
     }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {

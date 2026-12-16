@@ -49,10 +49,8 @@ import kotlin.math.abs
  *
  * The track keeps running while there is something to play and for a moment after, so that the
  * next sound starts at once, then pauses. Its thread ends then, and nothing runs until the next
- * sound or speech. While an app records from the microphone, the track pauses as soon as what it
- * played has been heard: some apps, such as Gemini, don't take the user's voice while accessibility
- * audio plays, even silence. Speech and sounds that start while an app records play the usual
- * way instead, for the same reason.
+ * sound or speech. While an app records from the microphone, the track stays active and pauses as
+ * soon as what it played has been heard (100 ms), so apps such as Gemini can hear the user.
  */
 class LowLatencyAudio private constructor(context: Context, private val attributes: AudioAttributes) {
   /** Output frames per second. */
@@ -1355,9 +1353,8 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
     @Volatile private var microphoneInUse = false
 
     /**
-     * Whether an app is recording from the microphone. Speech and sounds then play the usual way:
-     * some apps, such as Gemini, don't hear the user while the accessibility service itself plays
-     * audio, but do while the speech engine plays it.
+     * Whether an app is recording from the microphone. Low-latency tracks pause after 100 ms of
+     * silence while recording so apps such as Gemini can hear the user.
      */
     @JvmStatic fun isMicrophoneInUse(): Boolean = microphoneInUse
 

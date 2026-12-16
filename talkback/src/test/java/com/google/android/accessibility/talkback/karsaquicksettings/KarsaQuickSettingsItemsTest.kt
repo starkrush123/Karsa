@@ -85,13 +85,28 @@ class KarsaQuickSettingsItemsTest {
     assertTrue(
       KarsaQuickSettingsItems.isAvailable(context, prefs, null, KarsaQuickSettingId.RATE_BOOST)
     )
+    assertEquals(
+      null,
+      KarsaQuickSettingsItems.disabledReason(context, prefs, null, KarsaQuickSettingId.RATE_BOOST),
+    )
     prefs.edit().putBoolean(FailoverTextToSpeech.PREF_LOW_LATENCY_AUDIO_KEY, false).commit()
-    assertFalse(
+    assertTrue(
       KarsaQuickSettingsItems.isAvailable(context, prefs, null, KarsaQuickSettingId.RATE_BOOST)
     )
     assertTrue(
       KarsaQuickSettingsItems.isCustomizable(context, prefs, null, KarsaQuickSettingId.RATE_BOOST)
     )
+    assertEquals(
+      context.getString(R.string.summary_speech_rate_boost_needs_low_latency),
+      KarsaQuickSettingsItems.disabledReason(context, prefs, null, KarsaQuickSettingId.RATE_BOOST),
+    )
+    assertFalse(
+      KarsaQuickSettingsItems.step(context, prefs, null, KarsaQuickSettingId.RATE_BOOST, forward = true)
+    )
+    assertFalse(
+      KarsaQuickSettingsItems.selectChoice(context, prefs, null, KarsaQuickSettingId.RATE_BOOST, 3)
+    )
+    assertEquals(1.0f, SpeechRateBoost.activeMultiplier(prefs), 0.0001f)
     prefs.edit().remove(FailoverTextToSpeech.PREF_LOW_LATENCY_AUDIO_KEY).commit()
     assertEquals(10, KarsaQuickSettingsItems.choices(context, prefs, null, KarsaQuickSettingId.RATE_BOOST).size)
     assertTrue(
@@ -124,11 +139,43 @@ class KarsaQuickSettingsItemsTest {
     assertTrue(loaded[0].enabled)
     assertEquals(KarsaQuickSettingId.SPEECH_RATE, loaded[1].id)
     assertFalse(loaded[1].enabled)
-    assertEquals(KarsaQuickSettingId.ITEM_PAUSE, loaded[2].id)
+    assertEquals(KarsaQuickSettingId.RATE_BOOST, loaded[2].id)
     assertTrue(loaded[2].enabled)
+    assertEquals(KarsaQuickSettingId.ITEM_PAUSE, loaded[3].id)
+    assertTrue(loaded[3].enabled)
 
     KarsaQuickSettingsItems.resetConfig(prefs)
     assertEquals(KarsaQuickSettingsItems.defaultConfig(), KarsaQuickSettingsItems.loadConfig(prefs))
+  }
+
+  @Test
+  fun migrateRateBoostOrder_movesRateBoostBelowSpeechRateOnceAndPreservesLaterReorder() {
+    prefs
+      .edit()
+      .putString(
+        KarsaQuickSettingsItems.PREF_CONFIG_KEY,
+        "SPEECH_RATE:1,SPEECH_VOLUME:1,RATE_BOOST:1",
+      )
+      .commit()
+
+    val migrated = KarsaQuickSettingsItems.loadConfig(prefs)
+    assertEquals(KarsaQuickSettingId.SPEECH_RATE, migrated[0].id)
+    assertEquals(KarsaQuickSettingId.RATE_BOOST, migrated[1].id)
+    assertEquals(KarsaQuickSettingId.SPEECH_VOLUME, migrated[2].id)
+
+    // A later user reorder must be preserved without re-migrating.
+    KarsaQuickSettingsItems.saveConfig(
+      prefs,
+      listOf(
+        KarsaQuickSettingConfig(KarsaQuickSettingId.SPEECH_RATE, true),
+        KarsaQuickSettingConfig(KarsaQuickSettingId.SPEECH_VOLUME, true),
+        KarsaQuickSettingConfig(KarsaQuickSettingId.RATE_BOOST, true),
+      ),
+    )
+    val reordered = KarsaQuickSettingsItems.loadConfig(prefs)
+    assertEquals(KarsaQuickSettingId.SPEECH_RATE, reordered[0].id)
+    assertEquals(KarsaQuickSettingId.SPEECH_VOLUME, reordered[1].id)
+    assertEquals(KarsaQuickSettingId.RATE_BOOST, reordered[2].id)
   }
 
   @Test

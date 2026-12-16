@@ -93,11 +93,15 @@ public class SelectorMenuFragment extends ItemListFragment {
         audioOutput.setVisible(false);
       }
     }
-    if (!SpeechRateBoost.isDeviceSupported(requireContext())) {
-      Preference rateBoost =
-          screen.findPreference(getString(R.string.pref_selector_rate_boost_key));
-      if (rateBoost != null) {
+    Preference rateBoost =
+        screen.findPreference(getString(R.string.pref_selector_rate_boost_key));
+    if (rateBoost != null) {
+      if (!SpeechRateBoost.isDeviceSupported(requireContext())) {
         rateBoost.setVisible(false);
+      } else if (!SpeechRateBoost.isLowLatencyEnabled(
+          requireContext(), SharedPreferencesUtils.getSharedPreferences(requireContext()))) {
+        rateBoost.setEnabled(false);
+        rateBoost.setSummary(R.string.summary_speech_rate_boost_needs_low_latency);
       }
     }
     if (!LiveRecognition.isSupported(requireContext())

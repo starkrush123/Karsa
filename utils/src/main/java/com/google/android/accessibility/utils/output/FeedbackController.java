@@ -558,9 +558,7 @@ public class FeedbackController {
       }
     }
     @Nullable String path = customSoundPath(resId);
-    if (mLowLatencyAudio
-        && !LowLatencyAudio.isMicrophoneInUse()
-        && playLowLatency(resId, path, rate, leftVolume, rightVolume)) {
+    if (mLowLatencyAudio && playLowLatency(resId, path, rate, leftVolume, rightVolume)) {
       return;
     }
     SoundPool soundPool = ensureSoundPool();

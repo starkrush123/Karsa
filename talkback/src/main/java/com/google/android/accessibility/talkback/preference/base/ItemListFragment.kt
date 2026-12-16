@@ -81,6 +81,7 @@ abstract class ItemListFragment(xmlResId: Int) :
     val summary: CharSequence?,
     val group: Int,
     val groupOrder: Int,
+    val enabled: Boolean = true,
   )
 
   private lateinit var prefs: SharedPreferences
@@ -125,7 +126,14 @@ abstract class ItemListFragment(xmlResId: Int) :
           !preference.isVisible -> {}
           preference is TwoStatePreference && preference.key in known -> {
             items[preference.key] =
-              Item(preference.key, preference.title ?: preference.key, preference.summary, groupIndex, i)
+              Item(
+                preference.key,
+                preference.title ?: preference.key,
+                preference.summary,
+                groupIndex,
+                i,
+                preference.isEnabled,
+              )
             if (preference.isChecked) {
               enabled += preference.key
             }
@@ -446,7 +454,11 @@ abstract class ItemListFragment(xmlResId: Int) :
       order = item.groupOrder
       title = item.title
       summary = item.summary
+      isEnabled = item.enabled
       setOnPreferenceClickListener {
+        if (!item.enabled) {
+          return@setOnPreferenceClickListener false
+        }
         add(item, this)
         true
       }

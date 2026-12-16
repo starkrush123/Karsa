@@ -144,4 +144,44 @@ class KarsaQuickSettingsFragmentTest {
       updatedCount,
     )
   }
+
+  @Test
+  fun rateBoostRow_disabledWithExplanationWhenLowLatencyAudioOff() {
+    val app = org.robolectric.RuntimeEnvironment.getApplication()
+    val prefs = com.google.android.accessibility.utils.SharedPreferencesUtils.getSharedPreferences(app)
+    prefs
+      .edit()
+      .putBoolean(
+        com.google.android.accessibility.utils.output.FailoverTextToSpeech.PREF_LOW_LATENCY_AUDIO_KEY,
+        false,
+      )
+      .commit()
+    try {
+      val (activity, fragment) = launchFragment()
+      val list: RecyclerView = fragment.listView
+      // Position 0 is header, 1 is Speech rate, 2 is Rate boost.
+      val rateBoostRow = list.findViewHolderForAdapterPosition(2)!!.itemView
+      val info = nodeInfoOf(rateBoostRow)
+
+      assertFalse(rateBoostRow.isEnabled)
+      assertFalse(info.isEnabled)
+      assertFalse(info.isClickable)
+      assertTrue(info.isChecked)
+      assertTrue(
+        info.stateDescription
+          ?.toString()
+          ?.contains(activity.getString(R.string.summary_speech_rate_boost_needs_low_latency)) == true
+      )
+
+      rateBoostRow.performClick()
+      assertTrue(nodeInfoOf(rateBoostRow).isChecked)
+    } finally {
+      prefs
+        .edit()
+        .remove(
+          com.google.android.accessibility.utils.output.FailoverTextToSpeech.PREF_LOW_LATENCY_AUDIO_KEY
+        )
+        .commit()
+    }
+  }
 }

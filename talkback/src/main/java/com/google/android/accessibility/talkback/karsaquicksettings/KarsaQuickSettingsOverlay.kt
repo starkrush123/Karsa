@@ -491,6 +491,21 @@ class KarsaQuickSettingsOverlay(private val service: TalkBackService) {
     topLine.addView(valueView)
     row.addView(topLine)
 
+    val disabledSummaryView =
+      TextView(context).apply {
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+        setTextColor(themeColor(context, android.R.attr.textColorSecondary))
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        visibility = View.GONE
+        layoutParams =
+          LinearLayout.LayoutParams(
+              ViewGroup.LayoutParams.MATCH_PARENT,
+              ViewGroup.LayoutParams.WRAP_CONTENT,
+            )
+            .apply { topMargin = dp(context, 4) }
+      }
+    row.addView(disabledSummaryView)
+
     // For slider rows, show a non-interactive visual progress bar below the label/value.
     var visualSeekBar: SeekBar? = null
     if (id.kind == KarsaQuickSettingId.Kind.SLIDER) {
@@ -512,9 +527,23 @@ class KarsaQuickSettingsOverlay(private val service: TalkBackService) {
 
     fun updateVisuals() {
       val prefs = prefs()
-      val label = KarsaQuickSettingsItems.valueLabel(context, prefs, service, id)
-      valueView.text = label
-      ViewCompat.setStateDescription(row, label)
+      val reason = KarsaQuickSettingsItems.disabledReason(context, prefs, service, id)
+      val enabled = reason == null
+      row.isEnabled = enabled
+      row.isClickable = enabled
+      row.alpha = if (enabled) 1f else 0.5f
+      if (enabled) {
+        val label = KarsaQuickSettingsItems.valueLabel(context, prefs, service, id)
+        valueView.visibility = View.VISIBLE
+        valueView.text = label
+        disabledSummaryView.visibility = View.GONE
+        ViewCompat.setStateDescription(row, label)
+      } else {
+        valueView.visibility = View.GONE
+        disabledSummaryView.visibility = View.VISIBLE
+        disabledSummaryView.text = reason
+        ViewCompat.setStateDescription(row, reason)
+      }
       if (visualSeekBar != null) {
         val range = KarsaQuickSettingsItems.sliderRange(context, prefs, id)
         visualSeekBar.min = range.min
@@ -527,6 +556,9 @@ class KarsaQuickSettingsOverlay(private val service: TalkBackService) {
     row.tag = { updateVisuals() }
 
     row.setOnClickListener {
+      if (KarsaQuickSettingsItems.disabledReason(context, prefs(), service, id) != null) {
+        return@setOnClickListener
+      }
       when (id.kind) {
         KarsaQuickSettingId.Kind.TOGGLE -> {
           if (KarsaQuickSettingsItems.toggle(context, prefs(), service, id)) {
@@ -550,6 +582,14 @@ class KarsaQuickSettingsOverlay(private val service: TalkBackService) {
         ) {
           super.onInitializeAccessibilityNodeInfo(host, info)
           val prefs = prefs()
+          val reason = KarsaQuickSettingsItems.disabledReason(context, prefs, service, id)
+          if (reason != null) {
+            info.isEnabled = false
+            info.isClickable = false
+            info.contentDescription = KarsaQuickSettingsItems.title(context, id)
+            info.stateDescription = reason
+            return
+          }
           info.className = SeekBar::class.java.name
           info.contentDescription = KarsaQuickSettingsItems.title(context, id)
           info.stateDescription = KarsaQuickSettingsItems.valueLabel(context, prefs, service, id)
@@ -586,6 +626,9 @@ class KarsaQuickSettingsOverlay(private val service: TalkBackService) {
           action: Int,
           args: Bundle?,
         ): Boolean {
+          if (KarsaQuickSettingsItems.disabledReason(context, prefs(), service, id) != null) {
+            return false
+          }
           when (action) {
             AccessibilityNodeInfoCompat.ACTION_SCROLL_FORWARD -> {
               if (KarsaQuickSettingsItems.step(context, prefs(), service, id, forward = true)) {
@@ -826,6 +869,9 @@ class KarsaQuickSettingsOverlay(private val service: TalkBackService) {
           action: Int,
           args: Bundle?,
         ): Boolean {
+          if (KarsaQuickSettingsItems.disabledReason(context, prefs(), service, id) != null) {
+            return false
+          }
           when (action) {
             AccessibilityNodeInfoCompat.ACTION_SCROLL_FORWARD -> {
               if (KarsaQuickSettingsItems.step(context, prefs(), service, id, forward = true)) {
