@@ -15,9 +15,12 @@
  */
 package com.google.android.accessibility.talkback.preference.base;
 
+import android.content.ActivityNotFoundException;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -32,11 +35,8 @@ import com.google.android.accessibility.talkback.HatsSurveyRequester;
 import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.TalkBackExitController;
 import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.talkback.actor.ImageCaptioner;
-import com.google.android.accessibility.talkback.distribution.Distribution;
 import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity.HatsRequesterViewModel;
 import com.google.android.accessibility.talkback.preference.search.SettingsSearch;
-import com.google.android.accessibility.utils.FormFactorUtils;
 import com.google.android.accessibility.utils.PreferenceSettingsUtils;
 import com.google.android.accessibility.utils.SettingsUtils;
 import com.google.android.accessibility.utils.SharedPreferencesUtils;
@@ -85,41 +85,29 @@ public class TalkBackPreferenceFragment extends TalkbackBaseFragment {
     hatsSurveyRequester.ifPresent(
         listener -> listener.setOnSurveyAvailableListener(() -> updateSurveyOption()));
 
+    Preference accessibilitySettings = findPreference("pref_accessibility_settings_key");
+    if (accessibilitySettings != null) {
+      Intent accessibilityIntent = new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS);
+      if (!SettingsUtils.allowLinksOutOfSettings(context)
+          || !PreferenceSettingsUtils.canHandleIntent(context, accessibilityIntent)) {
+        accessibilitySettings.setVisible(false);
+      } else {
+        accessibilitySettings.setOnPreferenceClickListener(
+            preference -> {
+              try {
+                startActivity(accessibilityIntent);
+              } catch (ActivityNotFoundException ignored) {
+                // Device lacks a system accessibility settings activity.
+              }
+              return true;
+            });
+      }
+    }
+
     if (!BrailleFragment.isSupported(context)) {
       Preference braille = findPreference("pref_braille_screen");
       if (braille != null) {
         braille.setVisible(false);
-      }
-    }
-
-    // Google Play updates the Google Play build.
-    if (Distribution.IS_PLAY) {
-      Preference updates = findPreference("pref_updates_screen");
-      if (updates != null) {
-        updates.setVisible(false);
-      }
-      // The Google Play build has no root mode.
-      Preference shizukuRoot = findPreference("pref_shizuku_root_screen");
-      if (shizukuRoot != null) {
-        shizukuRoot.setVisible(false);
-      }
-    }
-
-    // During setup, do not allow user access below settings.
-    if (!SettingsUtils.allowLinksOutOfSettings(context)) {
-      hidePreference(R.string.pref_manage_labels_key);
-    }
-
-    if (!ImageCaptioner.supportsImageCaption(context)) {
-      hidePreference(R.string.pref_auto_image_captioning_key);
-    }
-
-    if (FormFactorUtils.isAndroidWear()) {
-      hidePreference(R.string.pref_remote_screen_key);
-      // A watch keeps the switches of the Karsa menu.
-      Preference karsaMenu = findPreference(getString(R.string.pref_category_manage_context_menu_key));
-      if (karsaMenu != null) {
-        karsaMenu.setFragment(ContextMenuFragment.class.getName());
       }
     }
     rootScreen = getPreferenceScreen();

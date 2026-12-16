@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:fragment="com.google.android.accessibility.talkback.preference.base.PauseFragment"
+      android:key="pref_pause_screen"
+      android:title="@string/title_pref_pause" />
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:fragment="com.google.android.accessibility.talkback.preference.base.BackupFragment"
+      android:key="pref_backup_screen"
+      android:title="@string/title_pref_backup" />
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:fragment="com.google.android.accessibility.talkback.scripting.ScriptsFragment"
+      android:key="@string/pref_scripts_key"
+      android:summary="@string/summary_pref_scripts"
+      android:title="@string/title_pref_scripts" />
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:fragment="com.google.android.accessibility.talkback.remote.RemoteSettingsFragment"
+      android:key="@string/pref_remote_screen_key"
+      android:summary="@string/summary_pref_remote_screen"
+      android:title="@string/remote_title" />
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:fragment="com.google.android.accessibility.talkback.preference.base.UpdatesFragment"
+      android:key="pref_updates_screen"
+      android:title="@string/title_pref_updates" />
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:fragment="com.google.android.accessibility.talkback.preference.base.ShizukuRootFragment"
+      android:key="pref_shizuku_root_screen"
+      android:title="@string/title_pref_shizuku_root_screen" />
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:fragment="com.google.android.accessibility.talkback.preference.base.DeveloperPrefFragment"
+      android:key="@string/pref_category_developer_key"
+      android:title="@string/title_pref_category_developer_settings" />
+</PreferenceScreen>

@@ -126,6 +126,8 @@ Untuk membuka setelan Karsa, lakukan salah satu langkah berikut:
 - Pilih **Setelan Karsa** di menu Karsa.
 - Di setelan Android, buka **Aksesibilitas** > **Karsa** > **Setelan**.
 
+Di bagian atas setelan Karsa, **Setelan aksesibilitas** berada tepat di bawah bilah pencarian agar Anda dapat langsung membuka setelan aksesibilitas Android untuk mengaktifkan atau menonaktifkan Karsa maupun mengatur pintasan. Bagian lainnya mengelompokkan setelan ke dalam menu utama seperti **Ucapan**, **Audio**, **Perintah**, dan **Menu dan kontrol**.
+
 Layar setelan utama mencantumkan layar setelan berikut: Ucapan, Panjang respons, Suara dan getaran, Output audio, Sentuhan, Gerakan, Pintasan keyboard, Tombol volume, Perintah, Kontrol pembacaan, Menu Karsa, Menu kustom, Makro, Perintah suara, Navigasi, Mengetik, Braille, Tampilan, Notifikasi, Terjemahan, Deskripsi gambar dan layar, Layanan AI, Skrip, Label khusus, Setelan cepat, Ringkasan, Jeda dan nonaktifkan, Profil setelan, Cadangkan dan pulihkan, Update dan penginstalan, Shizuku dan root, Bantuan & masukan, dan Setelan developer. Beberapa layar tidak ditampilkan di jam tangan dan TV, atau di perangkat yang tidak memiliki perangkat keras yang diperlukan fitur tersebut.
 
 #### Mencari setelan {#getting-started-search}

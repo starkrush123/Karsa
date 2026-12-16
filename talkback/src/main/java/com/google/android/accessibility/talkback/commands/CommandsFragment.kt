@@ -38,7 +38,7 @@ import com.google.android.accessibility.utils.SharedPreferencesUtils
  */
 class CommandsFragment : TalkbackBaseFragment() {
 
-  override fun getTitle(): CharSequence = getString(R.string.title_pref_commands)
+  override fun getTitle(): CharSequence = getString(R.string.title_pref_all_commands)
 
   private var categories: List<Commands.Category> = emptyList()
   private var query = ""

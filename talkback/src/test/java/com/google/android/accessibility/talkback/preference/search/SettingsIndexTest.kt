@@ -19,6 +19,8 @@ package com.google.android.accessibility.talkback.preference.search
 import android.app.NotificationManager
 import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.os.Build
 import android.os.Looper
 import android.provider.Settings
@@ -30,9 +32,14 @@ import com.google.android.accessibility.talkback.commands.Commands
 import com.google.android.accessibility.talkback.gesture.GestureLayout
 import com.google.android.accessibility.talkback.notificationlist.NotificationListService
 import com.google.android.accessibility.talkback.notifications.NotificationXmlFragment
+import com.google.android.accessibility.talkback.preference.base.AudioOutputFragment
+import com.google.android.accessibility.talkback.preference.base.DisplayFragment
+import com.google.android.accessibility.talkback.preference.base.PauseFragment
+import com.google.android.accessibility.talkback.preference.base.SoundAndVibrationFragment
 import com.google.android.accessibility.talkback.preference.base.TalkBackGestureShortcutPreferenceFragment
 import com.google.android.accessibility.talkback.preference.base.TalkBackPreferenceFragment
 import com.google.android.accessibility.talkback.preference.base.TextToSpeechSettingsFragment
+import com.google.android.accessibility.talkback.preference.base.UpdatesFragment
 import com.google.android.accessibility.talkback.translation.TranslationFragment
 import com.google.android.accessibility.talkback.translation.TranslationSettings
 import com.google.android.accessibility.utils.FormFactorUtils
@@ -86,25 +93,26 @@ class SettingsIndexTest {
   fun anOptionOfAnItemIsFoundOnlyWhileTheItemIsInTheList() {
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
     val option = context.getString(R.string.pref_text_entities_key)
+    val menusHub = context.getString(R.string.title_pref_menus_and_controls)
     val readingControls = context.getString(R.string.title_pref_category_selector_menu)
     val karsaMenu = context.getString(R.string.title_pref_category_context_menu)
     fun screensWithOption() =
-      SettingsIndex.build(context).filter { it.key == option }.map { it.path.first() }.toSet()
+      SettingsIndex.build(context).filter { it.key == option }.map { it.path.take(2) }.toSet()
 
     // Addresses and numbers is in neither list by default.
-    assertEquals(emptySet<String>(), screensWithOption())
+    assertEquals(emptySet<List<String>>(), screensWithOption())
     try {
       prefs
         .edit()
         .putBoolean(context.getString(R.string.pref_selector_text_entities_key), true)
         .commit()
-      assertEquals(setOf(readingControls), screensWithOption())
+      assertEquals(setOf(listOf(menusHub, readingControls)), screensWithOption())
       prefs
         .edit()
         .putBoolean(context.getString(R.string.pref_selector_text_entities_key), false)
         .putBoolean(context.getString(R.string.pref_show_context_menu_text_entities_setting_key), true)
         .commit()
-      assertEquals(setOf(karsaMenu), screensWithOption())
+      assertEquals(setOf(listOf(menusHub, karsaMenu)), screensWithOption())
     } finally {
       prefs.edit().clear().commit()
     }
@@ -196,7 +204,12 @@ class SettingsIndexTest {
     val commands = entries.filter { it.screen == CommandFragment::class.java.name }
     val expected = Commands.categories(context).sumOf { it.commands.size }
     assertEquals(expected, commands.size)
-    assertTrue(commands.all { it.path.first() == context.getString(R.string.title_pref_commands) })
+    val expectedPrefix =
+      listOf(
+        context.getString(R.string.title_pref_commands),
+        context.getString(R.string.title_pref_all_commands),
+      )
+    assertTrue(commands.all { it.path.take(2) == expectedPrefix })
     assertTrue(commands.all { it.args.getString(CommandFragment.ARG_COMMAND) != null })
   }
 
@@ -279,6 +292,45 @@ class SettingsIndexTest {
   fun keepSpeechOffCastsIsFoundFromAndroid10() {
     assertTrue(CapturePolicy.PREF_KEEP_OFF_CASTS in keys())
     assertFalse(CapturePolicy.PREF_KEEP_OFF_CASTS in keysOnAndroid9())
+  }
+
+  @Test
+  fun accessibilitySettingsShortcutAppearsFirstWhenHandledAndAfterSetup() {
+    val key = "pref_accessibility_settings_key"
+    assertFalse(key in keys())
+
+    val component = ComponentName("com.android.settings", "com.android.settings.AccessibilitySettings")
+    val packageManager = shadowOf(context.packageManager)
+    packageManager.addActivityIfNotPresent(component)
+    packageManager.addIntentFilterForActivity(component, IntentFilter(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+
+    Settings.Secure.putInt(context.contentResolver, "user_setup_complete", 1)
+    val mainEntries =
+      SettingsIndex.build(context).filter { it.screen == TalkBackPreferenceFragment::class.java.name }
+    assertEquals(key, mainEntries.firstOrNull()?.key)
+
+    Settings.Secure.putInt(context.contentResolver, "user_setup_complete", 0)
+    assertFalse(key in keys())
+  }
+
+  @Test
+  fun mainScreenGroupsSettingsCompactlyAndKeepsSubScreensReachable() {
+    val mainEntries = entries.filter { it.screen == TalkBackPreferenceFragment::class.java.name }
+    assertTrue(mainEntries.size <= 15)
+
+    val byScreen = entries.groupBy { it.screen }
+    assertTrue(SoundAndVibrationFragment::class.java.name in byScreen)
+    assertTrue(AudioOutputFragment::class.java.name in byScreen)
+    assertTrue(TalkBackGestureShortcutPreferenceFragment::class.java.name in byScreen)
+    assertTrue(DisplayFragment::class.java.name in byScreen)
+    assertTrue(PauseFragment::class.java.name in byScreen)
+    assertTrue(UpdatesFragment::class.java.name in byScreen)
+
+    val gesturesPath =
+      byScreen[TalkBackGestureShortcutPreferenceFragment::class.java.name]!!.first().path
+    assertEquals(context.getString(R.string.title_pref_commands), gesturesPath.first())
+    val updatesPath = byScreen[UpdatesFragment::class.java.name]!!.first().path
+    assertEquals(context.getString(R.string.title_pref_system_and_advanced), updatesPath.first())
   }
 
   @Test

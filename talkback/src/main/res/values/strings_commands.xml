@@ -219,4 +219,18 @@
     <string name="menu_reset_confirm">Reset the Karsa menu to its default items and order?</string>
     <!-- Link to the gestures and keyboard shortcut that open a custom menu. [CHAR LIMIT=60] -->
     <string name="menu_assign">Gestures and keyboard shortcut</string>
+    <!-- Top-level entry in Karsa settings that opens Android accessibility settings. [CHAR LIMIT=40] -->
+    <string name="title_pref_accessibility_settings" tools:ignore="MissingTranslation">Accessibility settings</string>
+    <!-- Top-level Audio settings screen combining Sound and vibration with Audio output. [CHAR LIMIT=40] -->
+    <string name="title_pref_audio" tools:ignore="MissingTranslation">Audio</string>
+    <!-- Entry inside Commands settings that lists every command. [CHAR LIMIT=40] -->
+    <string name="title_pref_all_commands" tools:ignore="MissingTranslation">All commands</string>
+    <!-- Top-level entry for Reading controls, Karsa menu, and Custom menus. [CHAR LIMIT=40] -->
+    <string name="title_pref_menus_and_controls" tools:ignore="MissingTranslation">Menus and controls</string>
+    <!-- Top-level entry for Navigation, Touch, Display, Quick settings, and Overview. [CHAR LIMIT=40] -->
+    <string name="title_pref_navigation_and_touch" tools:ignore="MissingTranslation">Navigation and touch</string>
+    <!-- Top-level entry for Image and screen descriptions, AI services, Translation, and Custom labels. [CHAR LIMIT=40] -->
+    <string name="title_pref_recognition_and_ai" tools:ignore="MissingTranslation">Recognition and AI</string>
+    <!-- Top-level entry for Pause, Backup, Scripts, Remote, Updates, Shizuku/root, and Developer settings. [CHAR LIMIT=40] -->
+    <string name="title_pref_system_and_advanced" tools:ignore="MissingTranslation">System and advanced</string>
 </resources>

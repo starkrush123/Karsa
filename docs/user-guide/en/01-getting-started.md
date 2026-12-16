@@ -126,7 +126,7 @@ To open the Karsa settings, do one of the following:
 - Choose **Karsa settings** in the Karsa menu.
 - In the Android settings, go to **Accessibility** > **Karsa** > **Settings**.
 
-The main settings screen lists the settings screens: Speech, Verbosity, Sound and vibration, Audio output, Touch, Gestures, Keyboard shortcuts, Volume keys, Commands, Reading controls, Karsa menu, Custom menus, Macros, Voice commands, Navigation, Typing, Braille, Display, Notifications, Translation, Image and screen descriptions, AI services, Scripts, Custom labels, Quick settings, Overview, Pause and turn off, Settings profiles, Back up and restore, Updates and installation, Shizuku and root, Help & feedback and Developer settings. Some screens are not shown on watches and TVs, or on devices that lack the hardware a feature needs.
+The main settings screen puts **Accessibility settings** right below the search bar so you can jump to Android's accessibility settings to turn Karsa on or off or set up shortcuts. Below it, the screen lists Speech, Verbosity, Audio, Commands, Menus and controls, Karsa quick settings, Settings profiles, Navigation and touch, Typing, Braille, Recognition and AI, Notifications, System and advanced, and Help & feedback. Some screens are not shown on watches and TVs, or on devices that lack the hardware a feature needs.
 
 #### Search the settings {#getting-started-search}
 

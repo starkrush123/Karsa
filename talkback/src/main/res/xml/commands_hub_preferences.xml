@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:fragment="com.google.android.accessibility.talkback.commands.CommandsFragment"
+      android:key="pref_commands_screen"
+      android:title="@string/title_pref_all_commands" />
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:fragment="com.google.android.accessibility.talkback.preference.base.TalkBackGestureShortcutPreferenceFragment"
+      android:key="@string/pref_category_manage_gestures_key"
+      android:title="@string/title_pref_category_manage_gestures" />
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:fragment="com.google.android.accessibility.talkback.preference.base.TalkBackKeyboardShortcutPreferenceFragment"
+      android:key="@string/pref_category_manage_keyboard_shortcut_key"
+      android:title="@string/title_pref_manage_keyboard_shortcuts" />
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:fragment="com.google.android.accessibility.talkback.preference.base.VolumeKeysFragment"
+      android:key="pref_volume_keys_screen"
+      android:title="@string/title_pref_volume_keys" />
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:fragment="com.google.android.accessibility.talkback.actor.voicecommands.VoiceCommandsFragment"
+      android:key="@string/pref_voice_commands_screen_key"
+      android:title="@string/title_pref_voice_commands" />
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:fragment="com.google.android.accessibility.talkback.macros.MacrosFragment"
+      android:key="@string/pref_macros_key"
+      android:title="@string/title_pref_macros" />
+</PreferenceScreen>

@@ -72,8 +72,13 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$TALKBACK.scripting.SoundThemeSourcesFragment" to "sound-themes-install",
       "$TALKBACK.scripting.SoundThemeSourceFragment" to "sound-themes-install",
       "$TALKBACK.individualfeedback.IndividualFeedbackFragment" to "sound-individual",
-      "$TALKBACK.preference.base.AudioOutputFragment" to "sound-audio-output",
-      // Touch.
+      "$TALKBACK.preference.base.AudioOutputFragment" to "sound",
+      // Hubs and touch.
+      "$TALKBACK.preference.base.CommandsHubFragment" to "commands",
+      "$TALKBACK.preference.base.MenusAndControlsFragment" to "commands-reading-controls",
+      "$TALKBACK.preference.base.NavigationAndTouchFragment" to "reading-navigation-settings",
+      "$TALKBACK.preference.base.RecognitionAndAiFragment" to "descriptions-settings",
+      "$TALKBACK.preference.base.SystemAndAdvancedFragment" to "getting-started-settings",
       "$TALKBACK.preference.base.TouchActivationFragment" to "touch",
       "$TALKBACK.preference.base.FocusDelayPrefFragment" to "touch-focus-delay",
       "$TALKBACK.directtouch.DirectTouchFragment" to "touch-direct-touch",

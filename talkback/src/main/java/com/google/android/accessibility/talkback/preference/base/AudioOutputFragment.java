@@ -21,6 +21,6 @@ import com.google.android.accessibility.talkback.R;
 /** Audio output: where Karsa's speech and sounds play, and other apps' audio while it speaks. */
 public class AudioOutputFragment extends SoundAndVibrationFragment {
   public AudioOutputFragment() {
-    super(R.xml.audio_output_preferences, R.string.title_pref_audio_output);
+    super(R.xml.audio_output_preferences, R.string.title_pref_audio);
   }
 }

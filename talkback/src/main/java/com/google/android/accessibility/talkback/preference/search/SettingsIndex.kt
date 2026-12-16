@@ -26,6 +26,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.Process
 import android.os.Vibrator
+import android.provider.Settings
 import androidx.annotation.XmlRes
 import androidx.preference.ListPreference
 import androidx.preference.MultiSelectListPreference
@@ -385,6 +386,11 @@ object SettingsIndex {
 
     // TalkBackPreferenceFragment: the survey shows only while one is offered.
     hideIf(true, R.string.pref_survey_setting_entry_point_key)
+    hideIf(
+      !SettingsUtils.allowLinksOutOfSettings(context) ||
+        !PreferenceSettingsUtils.canHandleIntent(context, Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)),
+      "pref_accessibility_settings_key",
+    )
     hideIf(!BrailleFragment.isSupported(context), "pref_braille_screen")
     hideIf(Distribution.IS_PLAY, "pref_updates_screen")
     hideIf(Distribution.IS_PLAY, "pref_shizuku_root_screen")

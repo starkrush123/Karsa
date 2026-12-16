@@ -16,6 +16,7 @@
 
 package com.google.android.accessibility.talkback.preference.search
 
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
@@ -726,7 +727,11 @@ object SettingsSearch {
         }
         val intent = target?.intent
         if (intent != null) {
-          fragment.startActivity(intent)
+          try {
+            fragment.startActivity(intent)
+          } catch (_: ActivityNotFoundException) {
+            // Ignore when the target system settings activity is missing.
+          }
           return
         }
         query = ""

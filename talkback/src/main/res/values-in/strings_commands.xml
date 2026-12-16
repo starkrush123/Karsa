@@ -117,4 +117,11 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> model</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> model</item>
     </plurals>
+    <string name="title_pref_accessibility_settings">Setelan aksesibilitas</string>
+    <string name="title_pref_audio">Audio</string>
+    <string name="title_pref_all_commands">Semua perintah</string>
+    <string name="title_pref_menus_and_controls">Menu dan kontrol</string>
+    <string name="title_pref_navigation_and_touch">Navigasi dan sentuhan</string>
+    <string name="title_pref_recognition_and_ai">Pengenalan dan AI</string>
+    <string name="title_pref_system_and_advanced">Sistem dan lanjutan</string>
 </resources>
