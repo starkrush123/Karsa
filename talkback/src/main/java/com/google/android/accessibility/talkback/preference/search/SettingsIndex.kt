@@ -393,6 +393,7 @@ object SettingsIndex {
     )
     hideIf(!BrailleFragment.isSupported(context), "pref_braille_screen")
     hideIf(Distribution.IS_PLAY, "pref_updates_screen")
+    hideIf(wear || tv, R.string.pref_auto_install_key)
     hideIf(Distribution.IS_PLAY, "pref_shizuku_root_screen")
     hideIf(!ImageCaptioner.supportsImageCaption(context), R.string.pref_auto_image_captioning_key)
     // AutomaticDescriptionsFragment: watch builds have no Tesseract.

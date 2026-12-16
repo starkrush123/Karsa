@@ -27,19 +27,15 @@ jobs:
           - name: phone-full
             tasks: ":assemblePhoneFullRelease"
             apks: true
-          # The Google Play build uses the Karsa add-on.
-          - name: phone-play
-            tasks: ":assemblePhonePlayRelease :addon:assembleRelease"
-            apks: true
           - name: wear-full
             tasks: ":assembleWearFullRelease"
             apks: true
           # Only the phone build, and in the app and :talkback only the full one: the watch's
           # braille keyboard is a stub, so the braille keyboard's tests don't compile for it, and
           # the rest of the code is shared. testPhoneFullDebugUnitTest exists only in the modules
-          # with the full/play flavors, and testPhoneDebugUnitTest runs utils and braille.
+          # with the full flavor, and testPhoneDebugUnitTest runs utils and braille.
           - name: unit-tests
-            tasks: "testPhoneFullDebugUnitTest testPhoneDebugUnitTest :shizukuapi:testDebugUnitTest :addon:testDebugUnitTest"
+            tasks: "testPhoneFullDebugUnitTest testPhoneDebugUnitTest :shizukuapi:testDebugUnitTest"
             rust_tests: true
           # The app's lint also checks the library modules. Issues already in lint-baseline.xml
           # are allowed, so this fails only on new errors, such as a call that needs a newer
@@ -234,7 +230,7 @@ jobs:
         if: matrix.apks && github.event_name == 'push'
         run: |
           shopt -s nullglob
-          apks=(build/outputs/apk/*/release/*.apk addon/build/outputs/apk/release/*.apk)
+          apks=(build/outputs/apk/*/release/*.apk)
           if [ ${#apks[@]} -eq 0 ]; then
             echo "No APKs were built." >&2
             exit 1
@@ -267,7 +263,6 @@ jobs:
           name: apks-${{ matrix.name }}
           path: |
             build/outputs/apk/**/*.apk
-            addon/build/outputs/apk/**/*.apk
           if-no-files-found: error
 
   # Publishes the build. A push to master replaces the rolling "dev" pre-release, and a tag
@@ -303,10 +298,8 @@ jobs:
           hash=$(git rev-parse HEAD)
           short=${hash:0:7}
           # The full phone build is karsa.apk, which the updater on phones looks for, and the
-          # watch build is karsa-wear.apk, which the updater on watches looks for. The Google
-          # Play build and the Karsa add-on are published beside them.
-          for build in karsa-phone-full-release:karsa.apk karsa-wear-full-release:karsa-wear.apk \
-              karsa-phone-play-release:karsa-play.apk addon-release:karsa-addon.apk; do
+          # watch build is karsa-wear.apk, which the updater on watches looks for.
+          for build in karsa-phone-full-release:karsa.apk karsa-wear-full-release:karsa-wear.apk; do
             apk=$(find apks -name "${build%%:*}.apk" | head -n 1)
             if [ -z "$apk" ]; then
               echo "${build%%:*}.apk was not found." >&2
@@ -314,7 +307,7 @@ jobs:
             fi
             cp "$apk" "${build#*:}"
           done
-          assets="karsa.apk karsa-wear.apk karsa-play.apk karsa-addon.apk"
+          assets="karsa.apk karsa-wear.apk"
 
           # %H cut to 7 characters, since %h can be longer when a short hash is ambiguous.
           changes() {

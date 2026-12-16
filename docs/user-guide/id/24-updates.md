@@ -13,7 +13,7 @@ Karsa diterbitkan dalam dua jenis build:
 
 Setiap build memiliki nomor build yang meningkat di setiap perubahan. **Update dan penginstalan** > **Periksa pembaruan** menampilkan versi dan nomor build Karsa yang terinstal, seperti "Versi 0.6.1, build 1234".
 
-Karsa menawarkan build mana pun yang lebih baru, baik build pengembangan maupun rilis stabil, dan memeriksa pembaruan sekitar setiap jam.
+Karsa menawarkan build mana pun yang lebih baru, baik build pengembangan maupun rilis stabil.
 
 ### Memeriksa pembaruan {#updates-check}
 
@@ -30,11 +30,13 @@ Saat build pengembangan baru sedang dipublikasikan, pemeriksaan menunggunya dan 
 
 ### Pemeriksaan pembaruan otomatis {#updates-automatic}
 
-**Update dan penginstalan** > **Periksa pembaruan secara otomatis** aktif secara default. Saat Karsa menyala, Karsa memeriksa build baru 30 detik setelah dimulai, lalu sekitar setiap jam. Jika build baru tersedia, Karsa menampilkan notifikasi **Pembaruan Karsa tersedia** beserta daftar perubahannya. Setiap build diumumkan satu kali.
+Di ponsel, buka **Update dan penginstalan**. **Periksa pembaruan secara otomatis** dan **Instal pembaruan secara otomatis** aktif secara default. Karsa memeriksa build terbaru sekitar sekali sehari melalui jaringan tanpa batas kuota, biasanya Wi-Fi. Pemeriksaan ini mencakup build pengembangan. Android dapat menundanya sampai jaringan tersedia.
 
-Notifikasi ini memerlukan izin agar Karsa dapat menampilkan notifikasi. Jika notifikasi dimatikan untuk Karsa, build akan diumumkan saat notifikasi diaktifkan kembali.
+Karsa mengunduh pembaruan lalu menunggu sampai ponsel tidak digunakan dan layar mati untuk menginstalnya. Karsa berhenti sebentar selama penginstalan.
 
-Nonaktifkan **Periksa pembaruan secara otomatis** untuk hanya memeriksa dengan **Periksa pembaruan**.
+Jika ponsel memerlukan persetujuan, Karsa menampilkan dialog di atas aplikasi yang sedang Anda gunakan saat layar tidak terkunci. Ini bisa terjadi pada ponsel Xiaomi dengan MIUI atau HyperOS. Pilih **Instal sekarang** untuk membuka penginstal, **Lihat perubahan** untuk membaca catatan rilis, atau **Nanti** untuk menunda pengingat setidaknya sehari. Jika Android meminta izin penginstalan, berikan izin lalu pilih **Periksa pembaruan** untuk melanjutkan.
+
+Nonaktifkan **Instal pembaruan secara otomatis** untuk menerima notifikasi saja. Izinkan Karsa menampilkan notifikasi. Nonaktifkan **Periksa pembaruan secara otomatis** untuk memeriksa secara manual.
 
 ### Menginstal pembaruan {#updates-install}
 

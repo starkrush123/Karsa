@@ -491,9 +491,59 @@ object TraversalTreeCache {
     return above
   }
 
+  private var titleParent: AccessibilityNodeInfoCompat? = null
+  private var titleWindow: String? = null
+  private var parentTitle: CharSequence = ""
+
+  internal fun containerTitle(
+    parent: AccessibilityNodeInfoCompat,
+    windowTitle: CharSequence?,
+    find: () -> CharSequence,
+  ): CharSequence {
+    if (firstIgnoredChangeTime != 0L || strategy?.containsNode(parent) != true) return find()
+    if (parent != titleParent || titleWindow != windowTitle?.toString()) {
+      parentTitle = find()
+      titleParent = parent
+      titleWindow = windowTitle?.toString()
+    }
+    return parentTitle
+  }
+
+  private data class Prediction(
+    val start: AccessibilityNodeInfoCompat,
+    val direction: Int,
+    val target: AccessibilityNodeInfoCompat,
+  )
+
+  // Speech prepares two items ahead and one in the opposite direction.
+  private val predictions = ArrayDeque<Prediction>(3)
+
+  @JvmStatic
+  fun rememberPrediction(
+    start: AccessibilityNodeInfoCompat,
+    direction: Int,
+    target: AccessibilityNodeInfoCompat,
+  ) {
+    if (firstIgnoredChangeTime != 0L || strategy?.containsNode(start) != true) return
+    if (predictions.size == 3) predictions.removeFirst()
+    predictions.addLast(Prediction(start, direction, target))
+  }
+
+  @JvmStatic
+  fun predictedTarget(
+    order: OrderedTraversalStrategy,
+    start: AccessibilityNodeInfoCompat,
+    direction: Int,
+  ): AccessibilityNodeInfoCompat? {
+    if (order !== strategy || firstIgnoredChangeTime != 0L) return null
+    return predictions.lastOrNull { it.start == start && it.direction == direction }?.target
+  }
+
   /** Saves the order of [root], replacing any saved order. */
   @JvmStatic
   fun put(root: AccessibilityNodeInfoCompat, strategy: OrderedTraversalStrategy) {
+    titleParent = null
+    predictions.clear()
     this.root = root
     this.strategy = strategy
     firstIgnoredChangeTime = 0L
@@ -550,6 +600,8 @@ object TraversalTreeCache {
   }
 
   private fun clearOrderOnly(reason: String) {
+    titleParent = null
+    predictions.clear()
     rereadWindowId = NO_WINDOW_ID
     localTree = null
     if (strategy == null) {

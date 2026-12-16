@@ -812,10 +812,7 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
     reduceWindowDelay = reduce;
   }
 
-  /**
-   * Returns how long after a window change starts that the windows are assumed to be stable, so
-   * that initial focus waits no longer than the window announcement does.
-   */
+  /** Maximum window transition time used when recovering lost focus. */
   public static long getWindowChangeDelayMs() {
     return windowChangeDelayMs;
   }

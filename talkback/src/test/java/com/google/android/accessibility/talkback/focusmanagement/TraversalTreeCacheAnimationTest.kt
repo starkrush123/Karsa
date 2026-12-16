@@ -68,6 +68,20 @@ class TraversalTreeCacheAnimationTest {
   }
 
   @Test
+  fun prediction_requiresSameOrderDirectionAndUnchangedContent() {
+    val root = rootNode()
+    val order = OrderedTraversalStrategy(root)
+    TraversalTreeCache.put(root, order)
+    TraversalTreeCache.rememberPrediction(root, 1, root)
+    assertNotNull(TraversalTreeCache.predictedTarget(order, root, 1))
+    assertNull(TraversalTreeCache.predictedTarget(order, root, 2))
+    TraversalTreeCache.onAccessibilityEvent(contentChange(AccessibilityEvent.CONTENT_CHANGE_TYPE_TEXT))
+    assertNull(TraversalTreeCache.predictedTarget(order, root, 1))
+    TraversalTreeCache.put(root, OrderedTraversalStrategy(root))
+    assertNull(TraversalTreeCache.predictedTarget(order, root, 1))
+  }
+
+  @Test
   fun propertyOnlyContentChanges_keepOrderButMarkStaleForSpeech() {
     val root = rootNode()
     TraversalTreeCache.put(root, OrderedTraversalStrategy(root))

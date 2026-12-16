@@ -21,6 +21,7 @@ import android.content.SharedPreferences
 import android.text.TextUtils
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.talkback.focusmanagement.TraversalTreeCache
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
 import com.google.android.accessibility.utils.Role
 import com.google.android.accessibility.utils.WebInterfaceUtils
@@ -60,19 +61,30 @@ object ContainerTransition {
   ): CharSequence {
     if (node == null) return ""
     val isWeb = WebInterfaceUtils.supportsWebActions(node)
-    var current: AccessibilityNodeInfoCompat? = node
-    var depth = 0
+    val ownTitle = explicitContainerTitle(node, windowTitle, isSelf = true)
+    if (ownTitle.isNotEmpty()) return ownTitle
+    if (isWeb && Role.getRole(node) == Role.ROLE_WEB_VIEW) return ""
+    val parent = if (isWeb) WebInterfaceUtils.getParentPrefetching(node) else node.parent
+    if (parent == null) return ""
+    if (isWeb) return ancestorTitle(parent, context, windowTitle, true)
+    return TraversalTreeCache.containerTitle(parent, windowTitle) {
+      ancestorTitle(parent, context, windowTitle, false)
+    }
+  }
+
+  private fun ancestorTitle(
+    parent: AccessibilityNodeInfoCompat,
+    context: Context,
+    windowTitle: CharSequence?,
+    isWeb: Boolean,
+  ): CharSequence {
+    var current: AccessibilityNodeInfoCompat? = parent
+    var depth = 1
     while (current != null && depth < MAX_ANCESTOR_DEPTH) {
-      val explicit = explicitContainerTitle(current, windowTitle, isSelf = depth == 0)
-      if (!TextUtils.isEmpty(explicit)) {
-        return explicit
-      }
-      if (depth > 0) {
-        val barOrDrawer = barOrLandmarkTitle(current, context, windowTitle)
-        if (!TextUtils.isEmpty(barOrDrawer)) {
-          return barOrDrawer
-        }
-      }
+      val explicit = explicitContainerTitle(current, windowTitle, isSelf = false)
+      if (explicit.isNotEmpty()) return explicit
+      val barOrDrawer = barOrLandmarkTitle(current, context, windowTitle)
+      if (barOrDrawer.isNotEmpty()) return barOrDrawer
       if (isWeb && Role.getRole(current) == Role.ROLE_WEB_VIEW) {
         return ""
       }

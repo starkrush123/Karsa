@@ -28,6 +28,8 @@ import android.net.Uri
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.migration.AppIdMove
 import com.google.android.accessibility.talkback.migration.AppIdMove.InstallKind
+import com.google.android.accessibility.utils.FormFactorUtils
+import com.google.android.accessibility.utils.SharedPreferencesUtils
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -57,7 +59,27 @@ class UpdaterDefaultsTest {
       }
     }
     assertFalse(keys.contains("pref_dev_builds"))
-    assertEquals(listOf("pref_check_for_updates", "pref_auto_update_check", "pref_play_installer"), keys)
+    assertEquals(listOf("pref_check_for_updates", "pref_auto_update_check", "pref_auto_install", "pref_play_installer"), keys)
+  }
+
+  @Test
+  fun automaticInstall_defaultsOnAndRespectsBothSwitches() {
+    val context = RuntimeEnvironment.getApplication()
+    FormFactorUtils.initialize(context)
+    val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+    assertTrue(Updater.autoInstall(context))
+    prefs.edit().putBoolean("pref_auto_update_check", false).apply()
+    assertFalse(Updater.autoInstall(context))
+    prefs.edit().putBoolean("pref_auto_update_check", true).putBoolean("pref_auto_install", false).apply()
+    assertFalse(Updater.autoInstall(context))
+  }
+
+  @Test
+  fun automaticInstall_requiresExactNewerVersion() {
+    assertTrue(Updater.matchesBuild(100000042L, 42, 41))
+    assertFalse(Updater.matchesBuild(100000042L, 42, 42))
+    assertFalse(Updater.matchesBuild(100000043L, 42, 41))
+    assertFalse(Updater.matchesBuild(100000041L, 41, 42))
   }
 
   @Test

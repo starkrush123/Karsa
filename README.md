@@ -19,7 +19,7 @@ Karsa brings the familiar rhythm, phrasing, sounds, and navigation habits of iOS
 - Karsa Remote connects devices running Karsa or NVDA Remote on a computer so you can control a phone remotely with touch or keyboard shortcuts and hear its speech in real time.
 - Describe images, screens, and camera views with your own AI key (Gemini, Claude, OpenAI, Mistral, Groq, OpenRouter, Ollama Cloud, or compatible services) or with offline models downloaded to your device.
 - Clipboard history with continuous copy, custom Lua scripts, settings profiles, local backup files, and optional cloud backup.
-- Built-in updates from GitHub releases, with a download progress dialog and automatic fallback to the system installer on phones that restrict silent updates.
+- On phones, Karsa downloads the latest GitHub build over an unmetered network and installs it when the phone is idle. If Android needs approval, Karsa asks you on screen.
 
 ## Download and install
 
@@ -27,7 +27,6 @@ Download the build for your device from the [Karsa releases page](https://github
 
 - `karsa.apk` for Android phones, tablets, and Android TV.
 - `karsa-wear.apk` for Wear OS watches.
-- `karsa-play.apk` and `karsa-addon.apk` for the Google Play build and its optional companion add-on.
 
 To install on a phone or tablet:
 

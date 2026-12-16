@@ -16,10 +16,6 @@
 
 package com.google.android.accessibility.talkback.focusmanagement;
 
-
-import android.os.Handler;
-import android.os.Looper;
-import android.os.SystemClock;
 import android.view.accessibility.AccessibilityWindowInfo;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
@@ -31,10 +27,8 @@ import com.google.android.accessibility.talkback.focusmanagement.record.Accessib
 import com.google.android.accessibility.talkback.focusmanagement.record.AccessibilityFocusActionHistory.WindowIdentifier;
 import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionInfo;
 import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionRecord;
-import com.google.android.accessibility.talkback.interpreters.AccessibilityFocusInterpreter;
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
 import com.google.android.accessibility.utils.Performance.EventId;
-import com.google.android.accessibility.utils.input.WindowEventInterpreter;
 import com.google.android.libraries.accessibility.utils.log.LogUtils;
 
 /** The event-interpreter for window-events affecting focus. */
@@ -58,7 +52,6 @@ public class FocusProcessorForScreenStateChange {
   private Pipeline.InterpretationReceiver pipeline;
   private ActorState actorState;
   private final AccessibilityFocusMonitor accessibilityFocusMonitor;
-  private final Handler screenStateDelayer;
 
   @VisibleForTesting long handledOverrideFocusRestoreUptimeMs = 0;
 
@@ -79,7 +72,6 @@ public class FocusProcessorForScreenStateChange {
 
   public FocusProcessorForScreenStateChange(AccessibilityFocusMonitor accessibilityFocusMonitor) {
     this.accessibilityFocusMonitor = accessibilityFocusMonitor;
-    screenStateDelayer = new Handler(Looper.getMainLooper());
   }
 
   public void setPipeline(Pipeline.InterpretationReceiver pipeline) {
@@ -90,45 +82,9 @@ public class FocusProcessorForScreenStateChange {
     this.actorState = actorState;
   }
 
-  /**
-   * Called by {@link AccessibilityFocusInterpreter} to process focus and return the result of focus
-   * status. The focus action may be delayed if the window transition waiting time doesn't reach out
-   * to {@link WindowEventInterpreter#getWindowChangeDelayMs()}.
-   *
-   * @param screenState current screen state
-   * @param eventId event id
-   * @return return {@code true} if event is interpreted as a valid focus-event
-   */
+  // ScreenStateMonitor already waits for stable windows before delivering this event.
   public boolean onScreenStateChanged(ScreenState screenState, EventId eventId) {
-    long windowEventInterpreterDelayTimeMs =
-        SystemClock.uptimeMillis() - screenState.getScreenTransitionStartTime();
-    LogUtils.d(
-        TAG,
-        "Screen state changed : Duration=%s, From: %s",
-        windowEventInterpreterDelayTimeMs,
-        screenState);
-    long windowChangeDelayMs = WindowEventInterpreter.getWindowChangeDelayMs();
-    if (windowEventInterpreterDelayTimeMs <= 0
-        || windowEventInterpreterDelayTimeMs >= windowChangeDelayMs) {
-      FocusResult result = onScreenStateChangedInternal(screenState, eventId);
-      LogUtils.d(TAG, "Screen state changed with result=%s", result);
-      return (result == FocusResult.SUCCESS);
-    }
-
-    // Delay the action of assigning the initial focus for screen state changed. Since TalkBack will
-    // announce the window title first, users shouldn't feel this delay and it allows us to steal
-    // some time waiting for the window transition.
-    long delayTime = windowChangeDelayMs - windowEventInterpreterDelayTimeMs;
-    screenStateDelayer.removeCallbacksAndMessages(/* token= */ null);
-    screenStateDelayer.postDelayed(
-        () -> {
-          FocusResult result = onScreenStateChangedInternal(screenState, eventId);
-          LogUtils.d(
-              TAG, "Delayed screen state changed with result=%s, delayTime=%s", result, delayTime);
-        },
-        delayTime);
-
-    return true;
+    return onScreenStateChangedInternal(screenState, eventId) == FocusResult.SUCCESS;
   }
 
   @VisibleForTesting

@@ -7,7 +7,13 @@
     <!-- Title of the switch that turns automatic update checks on or off. [CHAR LIMIT=40] -->
     <string name="title_pref_auto_update_check">Automatically check for updates</string>
     <!-- Summary of the automatic update check switch. [CHAR LIMIT=NONE] -->
-    <string name="summary_pref_auto_update_check">Check about once an hour and show a notification when a new build is available</string>
+    <string name="summary_pref_auto_update_check">Check for new releases and development builds</string>
+    <string name="title_pref_auto_install" tools:ignore="MissingTranslation">Install updates automatically</string>
+    <string name="summary_pref_auto_install" tools:ignore="MissingTranslation">Download on unmetered networks and install when your phone is idle with the screen off</string>
+    <string name="update_approval_message" tools:ignore="MissingTranslation">Karsa build %1$d is ready. Your phone needs your approval to install it. Karsa will briefly stop during installation.</string>
+    <string name="update_install_now" tools:ignore="MissingTranslation">Install now</string>
+    <string name="update_later" tools:ignore="MissingTranslation">Later</string>
+    <string name="update_changes" tools:ignore="MissingTranslation">View changes</string>
 
     <!-- Title of the notification that says a new build is available. [CHAR LIMIT=NONE] -->
     <string name="update_notification_title">Karsa update available</string>

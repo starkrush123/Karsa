@@ -26,7 +26,6 @@ dependencies {
 def karsaKeystore = file(System.getenv("KARSA_KEYSTORE") ?: "${System.getProperty("user.home")}/.android/karsa-release.jks")
 def karsaKeyPassword = System.getenv("KARSA_KEY_PASSWORD") ?: ""
 def signWithKarsaKey = karsaKeystore.isFile() && !karsaKeyPassword.isEmpty()
-// The Karsa add-on is signed the same way.
 ext.karsaKeystore = karsaKeystore
 ext.karsaKeyPassword = karsaKeyPassword
 ext.signWithKarsaKey = signWithKarsaKey
@@ -109,17 +108,5 @@ android {
         full {
             dimension = "distribution"
         }
-        // Published on Google Play: it uses Shizuku through the Karsa add-on.
-        play {
-            dimension = "distribution"
-        }
-    }
-}
-
-// Watches have only the full build.
-androidComponents {
-    beforeVariants(selector().all()) { variant ->
-        def flavors = variant.productFlavors.collect { it.second }
-        if (flavors.contains('wear') && flavors.contains('play')) variant.enable = false
     }
 }

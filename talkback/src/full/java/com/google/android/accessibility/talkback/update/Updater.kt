@@ -17,6 +17,7 @@
 package com.google.android.accessibility.talkback.update
 
 import android.app.Activity
+import android.app.KeyguardManager
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.ActivityNotFoundException
@@ -27,10 +28,13 @@ import android.content.Intent
 import android.content.pm.PackageInfo
 import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
+import android.net.ConnectivityManager
 import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
+import android.os.UserManager
 import android.os.SystemClock
 import android.provider.Settings
 import android.view.LayoutInflater
@@ -75,8 +79,6 @@ import java.util.concurrent.atomic.AtomicBoolean
  * Checks for new stable releases and development builds, shows a notification when one is available,
  * and installs it.
  *
- * Automatic checks run when the service starts, and then about once an hour while it runs.
- *
  * Backtalk Aaron installs Karsa next to itself. The accessibility settings for Karsa then
  * open, so the user can turn it on.
  */
@@ -88,7 +90,6 @@ object Updater {
   private const val CONFIRM_MANUAL_REQUEST_CODE = 0x0BAC7A1F
   /** The install prompt's notification goes away after this, in case the update was installed. */
   private val CONFIRM_NOTIFICATION_TIMEOUT_MS = TimeUnit.MINUTES.toMillis(10)
-  internal const val PREF_LAST_CHECK_TIME = "update_last_check_time"
   internal const val PREF_LAST_NOTIFIED_BUILD = "update_last_notified_build"
   private const val APK_FILE_NAME = "karsa.apk"
   private const val APK_MIME_TYPE = "application/vnd.android.package-archive"
@@ -105,10 +106,6 @@ object Updater {
     )
   /** How long to wait for the shell install before falling back; Karsa usually restarts first. */
   private const val INSTALL_TIMEOUT_SECONDS = 150L
-  private val CHECK_INTERVAL_MS = TimeUnit.HOURS.toMillis(1)
-  private val POLL_INTERVAL_MS = TimeUnit.MINUTES.toMillis(15)
-  // Gives the network time to come up when the service starts at boot.
-  private val STARTUP_DELAY_MS = TimeUnit.SECONDS.toMillis(30)
   // Lets the screen that opens be announced before the toast.
   private const val TOAST_AFTER_SCREEN_DELAY_MS = 1500L
   // Settings.ACTION_ACCESSIBILITY_DETAILS_SETTINGS and its permission, which the SDK hides.
@@ -133,39 +130,55 @@ object Updater {
   @JvmStatic
   val isBusy: Boolean
     get() = downloading.get() || installing.get()
-  private var serviceContext: Context? = null
 
-  private val startupCheck = Runnable { serviceContext?.let { checkAutomatically(it, true) } }
+  private const val READY_BUILD = "build"
+  private const val READY_NOTES = "notes"
+  private const val READY_URL = "url"
+  private const val NEEDS_APPROVAL = "approval"
+  private const val NEXT_PROMPT = "next_prompt"
+  private const val AUTO_BUILD = "auto_build"
 
-  private val periodicCheck =
-    object : Runnable {
-      override fun run() {
-        val context = serviceContext ?: return
-        checkAutomatically(context, false)
-        mainHandler.postDelayed(this, POLL_INTERVAL_MS)
-      }
-    }
+  private fun staged(context: Context) =
+    context.getSharedPreferences("karsa_staged_update", Context.MODE_PRIVATE)
 
-  /** Starts automatic checks. Called when the service starts. */
+  private fun readyFile(context: Context) = File(context.filesDir, "$DOWNLOAD_DIRECTORY/ready.apk")
+
   @JvmStatic
   fun startAutomaticChecks(context: Context) {
-    serviceContext = context.applicationContext
-    // A download interrupted by the process ending leaves its APK behind.
-    if (!isBusy) {
-      File(context.filesDir, DOWNLOAD_DIRECTORY).deleteRecursively()
+    val service = context as? TalkBackService
+    var initialized = false
+    fun onUnlocked() {
+      if (!context.getSystemService(UserManager::class.java).isUserUnlocked) return
+      if (!initialized) {
+        initialized = true
+        UpdateWorker.schedule(context)
+        clearInstalledUpdate(context)
+      }
+      showApproval(context)
     }
-    mainHandler.removeCallbacks(startupCheck)
-    mainHandler.removeCallbacks(periodicCheck)
-    mainHandler.postDelayed(startupCheck, STARTUP_DELAY_MS)
-    mainHandler.postDelayed(periodicCheck, POLL_INTERVAL_MS)
+    service?.ringerModeAndScreenMonitor?.addDeviceUnlockedListener { onUnlocked() }
+    service?.ringerModeAndScreenMonitor?.addScreenChangedListener { interactive, _ ->
+      if (interactive) onUnlocked()
+    }
+    onUnlocked()
   }
 
-  /** Stops automatic checks. Called when the service stops. */
+  private fun clearInstalledUpdate(context: Context) {
+    val state = staged(context)
+    val build = state.getInt(READY_BUILD, 0)
+    if (build <= BuildConfig.COMMIT_COUNT) {
+      if (build != 0) {
+        state.edit().clear().apply()
+        readyFile(context).delete()
+      }
+      if (!isBusy) deleteStagedApk(context)
+    }
+  }
+
   @JvmStatic
   fun stopAutomaticChecks() {
-    mainHandler.removeCallbacks(startupCheck)
-    mainHandler.removeCallbacks(periodicCheck)
-    serviceContext = null
+    manualInstallDialogRef?.get()?.dismissDialog()
+    manualInstallDialogRef = null
   }
 
   /** Sets up the "Check for updates" preference in the main settings screen. */
@@ -174,6 +187,22 @@ object Updater {
     val preference =
       fragment.findPreference<Preference>(fragment.getString(R.string.pref_check_for_updates_key))
         ?: return
+    val context = fragment.requireContext().applicationContext
+    val install = fragment.findPreference<Preference>(context.getString(R.string.pref_auto_install_key))
+    install?.isVisible = !FormFactorUtils.isAndroidWear() && !FormFactorUtils.isAndroidTv()
+    val check = fragment.findPreference<Preference>(context.getString(R.string.pref_auto_update_check_key))
+    for (toggle in listOfNotNull(check, install)) {
+      toggle.setOnPreferenceChangeListener { _, _ ->
+        mainHandler.post {
+          UpdateWorker.schedule(context)
+          if (!autoInstall(context)) {
+            manualInstallDialogRef?.get()?.dismissDialog()
+            staged(context).edit().remove(NEEDS_APPROVAL).apply()
+          }
+        }
+        true
+      }
+    }
     preference.summary =
       fragment.getString(
         R.string.summary_pref_check_for_updates_version,
@@ -186,7 +215,7 @@ object Updater {
     }
   }
 
-  private fun isAutomaticCheckEnabled(context: Context): Boolean =
+  internal fun isAutomaticCheckEnabled(context: Context): Boolean =
     SharedPreferencesUtils.getBooleanPref(
       SharedPreferencesUtils.getSharedPreferences(context),
       context.resources,
@@ -194,36 +223,153 @@ object Updater {
       R.bool.pref_auto_update_check_default,
     )
 
-  private fun checkAutomatically(context: Context, ignoreInterval: Boolean) {
-    if (!isAutomaticCheckEnabled(context)) {
-      return
-    }
-    val prefs = SharedPreferencesUtils.getSharedPreferences(context)
-    val now = System.currentTimeMillis()
-    val lastCheck = prefs.getLong(PREF_LAST_CHECK_TIME, 0)
-    // A clock that moved back also makes a check due.
-    if (!ignoreInterval && now >= lastCheck && now - lastCheck < CHECK_INTERVAL_MS) {
-      return
-    }
-    executor.execute {
-      val update =
-        try {
-          UpdateChecker.check(context)
-        } catch (e: Exception) {
-          LogUtils.w(TAG, "Automatic update check failed: %s", e)
-          return@execute
-        }
-      prefs.edit().putLong(PREF_LAST_CHECK_TIME, System.currentTimeMillis()).apply()
-      if (update != null && update.build > prefs.getInt(PREF_LAST_NOTIFIED_BUILD, 0)) {
-        // A notification that Android won't show doesn't count, so the build is still announced
-        // once notifications are allowed.
-        if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) {
-          LogUtils.w(TAG, "Build %d is available, but notifications are off", update.build)
-          return@execute
-        }
-        prefs.edit().putInt(PREF_LAST_NOTIFIED_BUILD, update.build).apply()
+  internal fun autoInstall(context: Context): Boolean =
+    !FormFactorUtils.isAndroidWear() && !FormFactorUtils.isAndroidTv() && isAutomaticCheckEnabled(context) &&
+      SharedPreferencesUtils.getSharedPreferences(context)
+        .getBoolean(context.getString(R.string.pref_auto_install_key), true)
+
+  internal fun checkAutomatically(context: Context, stopped: () -> Boolean) {
+    val update = UpdateChecker.check(context) ?: return
+    if (stopped() || !isAutomaticCheckEnabled(context)) return
+    if (!autoInstall(context) || update.move) {
+      val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+      if (update.build > prefs.getInt(PREF_LAST_NOTIFIED_BUILD, 0) &&
+        NotificationManagerCompat.from(context).areNotificationsEnabled()) {
         showNotification(context, update)
+        prefs.edit().putInt(PREF_LAST_NOTIFIED_BUILD, update.build).apply()
       }
+      return
+    }
+    if (installing.get() || !downloading.compareAndSet(false, true)) throw IOException("Updater busy")
+    try {
+      val state = staged(context)
+      val ready = readyFile(context)
+      val existing = state.getInt(READY_BUILD, 0)
+      if (existing > update.build) return
+      if (existing != update.build || !ready.isFile) {
+        val network = context.getSystemService(ConnectivityManager::class.java)
+        if (network.isActiveNetworkMetered) return
+        val file = download(context, update.downloadUrl, update.apiDownloadUrl, update.size, null, stopped)
+        try {
+          verifyAutomatic(context, file, update.build)
+          if (stopped() || !autoInstall(context)) return
+          if (!file.renameTo(ready)) throw IOException("Cannot store verified update")
+          state.edit().putInt(READY_BUILD, update.build)
+            .putString(READY_NOTES, update.changes.joinToString("\n").take(8000))
+            .putString(READY_URL, update.downloadUrl)
+            .remove(NEEDS_APPROVAL).apply()
+        } finally {
+          file.delete()
+        }
+      }
+      if (!autoInstall(context) || stopped()) return
+      if (state.getBoolean(NEEDS_APPROVAL, false) || requiresApproval(context)) {
+        requestApproval(context, update.build)
+      } else {
+        UpdateWorker.scheduleInstall(context, update.build)
+      }
+    } finally {
+      downloading.set(false)
+    }
+  }
+
+  private fun requiresApproval(context: Context): Boolean =
+    !(PlayInstaller.isEnabled(context) && ShizukuShell.isAllowed()) &&
+      (Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
+        !context.packageManager.canRequestPackageInstalls() || isStockMiuiOrHyperOs(context))
+
+  private fun verifyAutomatic(context: Context, apk: File, build: Int) {
+    val (info, kind) = verifyApk(context, apk)
+    val signatures = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+      info.signingInfo?.apkContentsSigners
+    } else {
+      @Suppress("DEPRECATION")
+      info.signatures
+    }
+    if (kind != AppIdMove.InstallKind.UPDATE || signatures.isNullOrEmpty() ||
+      !signatures.all { AppIdMove.sha256Of(it) == AppIdMove.NEW_CERT_SHA256 } ||
+      !matchesBuild(PackageInfoCompat.getLongVersionCode(info), build, BuildConfig.COMMIT_COUNT)) {
+      throw WrongPackageException("Unexpected build or signing certificate")
+    }
+  }
+
+  internal fun matchesBuild(version: Long, build: Int, current: Int): Boolean =
+    build > current && version == 100_000_000L + build
+
+  internal fun installWhenIdle(context: Context, build: Int, stopped: () -> Boolean) {
+    if (staged(context).getInt(READY_BUILD, 0) != build || build <= BuildConfig.COMMIT_COUNT) return
+    if (installing.get() || !downloading.compareAndSet(false, true)) throw IOException("Updater busy")
+    try {
+      if (!autoInstall(context) || stopped()) return
+      if (requiresApproval(context)) {
+        requestApproval(context, build)
+        return
+      }
+      val apk = readyFile(context)
+      verifyAutomatic(context, apk, build)
+      if (stopped() || !autoInstall(context)) return
+      if (context.getSystemService(PowerManager::class.java).isInteractive) throw IOException("Screen on")
+      try {
+        installApk(context, apk, null, build, stopped)
+      } catch (e: SecurityException) {
+        requestApproval(context, build)
+      }
+    } finally {
+      downloading.set(false)
+    }
+  }
+
+  private fun requestApproval(context: Context, build: Int) {
+    val state = staged(context)
+    if (state.getInt(READY_BUILD, 0) != build || !autoInstall(context)) return
+    state.edit().putBoolean(NEEDS_APPROVAL, true).apply()
+    mainHandler.post { showApproval(context) }
+  }
+
+  private fun showApproval(context: Context, details: Boolean = false) {
+    val service = TalkBackService.getInstance() ?: return
+    if (!TalkBackService.isServiceActive()) return
+    val state = staged(context)
+    val build = state.getInt(READY_BUILD, 0)
+    if (!state.getBoolean(NEEDS_APPROVAL, false) || !autoInstall(context) ||
+      build <= BuildConfig.COMMIT_COUNT || manualInstallDialogRef?.get() != null ||
+      System.currentTimeMillis() < state.getLong(NEXT_PROMPT, 0) ||
+      !service.getSystemService(PowerManager::class.java).isInteractive ||
+      service.getSystemService(KeyguardManager::class.java).isKeyguardLocked) return
+    val url = state.getString(READY_URL, null) ?: return
+    val notes = state.getString(READY_NOTES, "").orEmpty()
+    val dialog = object : BaseDialog(service, R.string.update_ready_title, service.pipelineFeedbackReturner) {
+      override fun handleDialogClick(buttonClicked: Int) {
+        when (buttonClicked) {
+          DialogInterface.BUTTON_POSITIVE -> install(service, url, expectedBuild = build)
+          DialogInterface.BUTTON_NEUTRAL -> mainHandler.post { showApproval(service, true) }
+          DialogInterface.BUTTON_NEGATIVE ->
+            state.edit().putLong(NEXT_PROMPT, System.currentTimeMillis() + TimeUnit.DAYS.toMillis(1)).apply()
+        }
+      }
+
+      override fun handleDialogDismiss() {
+        if (manualInstallDialogRef?.get() === this) manualInstallDialogRef = null
+      }
+
+      override fun getMessageString(): String =
+        if (details) notes else service.getString(R.string.update_approval_message, build)
+
+      override fun getCustomizedView(inflater: LayoutInflater): View? = null
+    }
+    dialog.setRestoreFocus(true)
+    dialog.setPositiveButtonStringRes(R.string.update_install_now)
+    dialog.setNegativeButtonStringRes(R.string.update_later)
+    if (!details && notes.isNotBlank()) dialog.setNeutralButtonStringRes(R.string.update_changes)
+    manualInstallDialogRef = WeakReference(dialog)
+    try {
+      dialog.showDialog()
+    } catch (e: android.view.WindowManager.BadTokenException) {
+      manualInstallDialogRef = null
+      LogUtils.w(TAG, "Update dialog lost its window: %s", e)
+    }
+    if (NotificationManagerCompat.from(service).areNotificationsEnabled()) {
+      showNotification(service, UpdateInfo(build, url, listOf(notes)))
     }
   }
 
@@ -241,10 +387,6 @@ object Updater {
           mainHandler.post { toast(context, R.string.update_check_failed) }
           return@execute
         }
-      SharedPreferencesUtils.getSharedPreferences(context)
-        .edit()
-        .putLong(PREF_LAST_CHECK_TIME, System.currentTimeMillis())
-        .apply()
       mainHandler.post {
         when {
           update == null -> toast(context, R.string.update_up_to_date)
@@ -282,7 +424,7 @@ object Updater {
       .setTitle(title)
       .setMessage(message)
       .setPositiveButton(R.string.update_dialog_install) { _, _ ->
-        install(activity, update.downloadUrl, update.apiDownloadUrl, update.size)
+        install(activity, update.downloadUrl, update.apiDownloadUrl, update.size, update.build)
       }
       .setNegativeButton(android.R.string.cancel) { dialog, _ -> dialog.dismiss() }
       .setCancelable(true)
@@ -297,6 +439,7 @@ object Updater {
         .putExtra(UpdateReceiver.EXTRA_DOWNLOAD_URL, update.downloadUrl)
         .putExtra(UpdateReceiver.EXTRA_API_DOWNLOAD_URL, update.apiDownloadUrl)
         .putExtra(UpdateReceiver.EXTRA_SIZE, update.size)
+        .putExtra(UpdateReceiver.EXTRA_BUILD, update.build)
     val pendingIntent =
       PendingIntent.getBroadcast(
         context,
@@ -332,6 +475,7 @@ object Updater {
     downloadUrl: String,
     apiDownloadUrl: String? = null,
     size: Long = -1L,
+    expectedBuild: Int = 0,
   ) {
     val appContext = context.applicationContext
     // With the Play-installer setting on and Shizuku, the shell installs the update, so Karsa
@@ -355,8 +499,34 @@ object Updater {
       )
       return
     }
-    if (!downloading.compareAndSet(false, true)) {
+    if (installing.get() || !downloading.compareAndSet(false, true)) {
       toast(appContext, R.string.update_already_downloading)
+      return
+    }
+    val state = staged(appContext)
+    val ready = readyFile(appContext)
+    if (expectedBuild > BuildConfig.COMMIT_COUNT && expectedBuild == state.getInt(READY_BUILD, 0) &&
+      ready.isFile && downloadUrl == state.getString(READY_URL, null)) {
+      downloadExecutor.execute {
+        try {
+          verifyAutomatic(appContext, ready, expectedBuild)
+          if (state.getBoolean(NEEDS_APPROVAL, false) && !throughShizuku) {
+            val uri = FileProvider.getUriForFile(appContext, appContext.packageName + FILE_PROVIDER_SUFFIX, ready)
+            val intent = buildSystemInstallerIntent(appContext, uri)
+            mainHandler.post {
+              state.edit().putLong(NEXT_PROMPT, System.currentTimeMillis() + TimeUnit.DAYS.toMillis(1)).apply()
+              launchInstallerIntent(context, appContext, intent)
+            }
+          } else {
+            installApk(appContext, ready, hostActivityRef = null)
+          }
+        } catch (e: Exception) {
+          LogUtils.w(TAG, "Cannot install staged update: %s", e)
+          mainHandler.post { toast(appContext, R.string.update_install_failed) }
+        } finally {
+          downloading.set(false)
+        }
+      }
       return
     }
     if (context is Activity && !NotificationUtils.hasPostNotificationPermission(appContext)) {
@@ -420,12 +590,13 @@ object Updater {
     apiUrl: String?,
     size: Long,
     progressDialog: DownloadProgressDialog?,
+    stopped: (() -> Boolean)? = null,
   ): File {
     // Not the cache directory: with little free storage, Android deletes cache files to make room
     // for the install session, which would delete this APK before it is copied there.
     val directory = File(context.filesDir, DOWNLOAD_DIRECTORY)
     directory.mkdirs()
-    val file = File(directory, APK_FILE_NAME)
+    val file = File(directory, if (stopped == null) APK_FILE_NAME else "download.apk")
     file.delete()
     val fast = if (FormFactorUtils.isAndroidWear()) FastNetwork.request(context) else null
     val progress = ProgressNotifier(context, progressDialog)
@@ -435,7 +606,10 @@ object Updater {
         ResumableDownload.identity(url, size),
         size,
         { UpdateChecker.openConnection(context, it, fast?.network) },
-        progress::onProgress,
+        { done, total ->
+          if (stopped == null) progress.onProgress(done, total)
+          else if (stopped()) throw java.util.concurrent.CancellationException()
+        },
       )
     try {
       DownloadRetry.run { attempt ->
@@ -758,9 +932,14 @@ object Updater {
     context: Context,
     apk: File,
     hostActivityRef: WeakReference<Activity>?,
+    autoBuild: Int = 0,
+    stopped: () -> Boolean = { false },
   ) {
     val (info, kind) = verifyApk(context, apk)
     val apkPackage = info.packageName
+    fun canCommit() = autoBuild == 0 ||
+      (!stopped() && autoInstall(context) && !context.getSystemService(PowerManager::class.java).isInteractive)
+    if (!canCommit()) throw IOException("Automatic install interrupted")
     if (kind == AppIdMove.InstallKind.MOVE) {
       LogUtils.i(TAG, "Installing Karsa")
       mainHandler.post { toast(context, R.string.update_move_installing, Toast.LENGTH_LONG) }
@@ -789,6 +968,11 @@ object Updater {
       }
       LogUtils.w(TAG, "Installing the update through Shizuku failed; installing normally")
     }
+    if (autoBuild != 0 && (isStockMiuiOrHyperOs(context) ||
+        !context.packageManager.canRequestPackageInstalls() || Build.VERSION.SDK_INT < Build.VERSION_CODES.S)) {
+      requestApproval(context, autoBuild)
+      return
+    }
     if (isStockMiuiOrHyperOs(context)) {
       handOffApkToSystemInstaller(context, apk, hostActivityRef?.get())
       return
@@ -809,6 +993,7 @@ object Updater {
           Intent(context, UpdateReceiver::class.java)
             .setAction(UpdateReceiver.ACTION_INSTALL_STATUS)
             .addFlags(Intent.FLAG_RECEIVER_FOREGROUND)
+            .putExtra(AUTO_BUILD, autoBuild)
             .putExtra(UpdateReceiver.EXTRA_INSTALLED_PACKAGE, apkPackage)
             .putExtra(
               UpdateReceiver.EXTRA_INSTALLED_VERSION,
@@ -819,6 +1004,7 @@ object Updater {
           PendingIntent.FLAG_UPDATE_CURRENT or
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0
         val statusIntent = PendingIntent.getBroadcast(context, sessionId, intent, flags)
+        if (!canCommit()) throw IOException("Automatic install interrupted")
         session.commit(statusIntent.intentSender)
       }
     } catch (e: Exception) {
@@ -920,7 +1106,8 @@ object Updater {
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
         PackageManager.GET_SIGNING_CERTIFICATES
       } else {
-        0
+        @Suppress("DEPRECATION")
+        PackageManager.GET_SIGNATURES
       }
     return context.packageManager.getPackageArchiveInfo(apk.path, flags)
   }
@@ -968,6 +1155,21 @@ object Updater {
     val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
     val sessionId = intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, 0)
     val statusMessage = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)
+    val autoBuild = intent.getIntExtra(AUTO_BUILD, 0)
+    if (autoBuild > 0) {
+      val state = staged(appContext)
+      if (state.getInt(READY_BUILD, 0) != autoBuild) return
+      if (status == PackageInstaller.STATUS_SUCCESS || isInstalled(appContext, intent)) {
+        state.edit().clear().apply()
+        readyFile(appContext).delete()
+      } else {
+        if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
+          runCatching { appContext.packageManager.packageInstaller.abandonSession(sessionId) }
+        }
+        requestApproval(appContext, autoBuild)
+      }
+      return
+    }
     when (status) {
       PackageInstaller.STATUS_PENDING_USER_ACTION -> {
         recordBoundedSession(promptedSessions, sessionId)

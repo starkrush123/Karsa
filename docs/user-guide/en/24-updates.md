@@ -13,7 +13,7 @@ Karsa is published in two kinds of builds:
 
 Each build has a build number, which goes up with each change. **Updates and installation** > **Check for updates** shows the version and build number of the installed Karsa, such as "Version 0.6.1, build 1234".
 
-Karsa offers whichever build is newer, a development build or a stable release, and checks for updates about once an hour.
+Karsa offers whichever build is newer, a development build or a stable release.
 
 ### Check for updates {#updates-check}
 
@@ -30,11 +30,13 @@ While a new development build is being published, the check waits for it and tri
 
 ### Automatic update checks {#updates-automatic}
 
-**Updates and installation** > **Automatically check for updates** is on by default. While Karsa is on, it checks for a new build 30 seconds after it starts and then about once an hour. When a new build is available, Karsa shows the notification **Karsa update available**, with the changes. Each build is announced once.
+On your phone, open **Updates and installation**. **Automatically check for updates** and **Install updates automatically** are on by default. Karsa checks for the latest build about once a day on an unmetered network, usually Wi-Fi. This includes development builds. Android may delay the check until the network is available.
 
-The notification needs permission for Karsa to show notifications. If notifications are off for Karsa, the build is announced when they are turned on.
+Karsa downloads the update and waits until your phone is idle with the screen off to install it. Karsa stops briefly during installation.
 
-Turn off **Automatically check for updates** to check only with **Check for updates**.
+If your phone needs your approval, Karsa shows a dialog over the app you are using when the screen is unlocked. This can happen on Xiaomi phones with MIUI or HyperOS. Choose **Install now** to open the installer, **View changes** to read the release notes or **Later** to wait at least a day before seeing the reminder again. If Android asks you to allow installations, grant permission and choose **Check for updates** to finish.
+
+Turn off **Install updates automatically** to get a notification instead. Allow Karsa to show notifications. Turn off **Automatically check for updates** to check manually.
 
 ### Install an update {#updates-install}
 

@@ -99,8 +99,12 @@ public class WindowTraversal {
   }
 
   public WindowTraversal(AccessibilityService service) {
-    mIsInRTL = WindowUtils.isScreenLayoutRTL(service);
-    setWindows(AccessibilityServiceCompatUtils.getWindows(service));
+    this(AccessibilityServiceCompatUtils.getWindows(service), WindowUtils.isScreenLayoutRTL(service));
+  }
+
+  WindowTraversal(List<AccessibilityWindowInfo> windows, boolean isRtl) {
+    mIsInRTL = isRtl;
+    setWindows(windows);
   }
 
   /** Set windows and sort by {@code WindowOrderComparator}. */

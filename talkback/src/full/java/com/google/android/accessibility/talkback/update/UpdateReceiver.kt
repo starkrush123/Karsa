@@ -31,6 +31,7 @@ class UpdateReceiver : BroadcastReceiver() {
             it,
             intent.getStringExtra(EXTRA_API_DOWNLOAD_URL),
             intent.getLongExtra(EXTRA_SIZE, -1L),
+            intent.getIntExtra(EXTRA_BUILD, 0),
           )
         }
       ACTION_INSTALL_STATUS -> Updater.onInstallStatus(context, intent)
@@ -44,6 +45,7 @@ class UpdateReceiver : BroadcastReceiver() {
     const val EXTRA_DOWNLOAD_URL = "download_url"
     const val EXTRA_API_DOWNLOAD_URL = "api_download_url"
     /** The APK's size in bytes from the release. */
+    const val EXTRA_BUILD = "build"
     const val EXTRA_SIZE = "size"
     /** The app ID of the APK that the install session installs. */
     const val EXTRA_INSTALLED_PACKAGE = "installed_package"
