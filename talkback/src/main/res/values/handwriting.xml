@@ -1,0 +1,63 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+  <string name="hw_enable">Enable handwriting keyboard</string>
+  <string name="hw_auto">Tutorial on first use</string>
+  <string name="hw_start">Start tutorial</string>
+  <string name="hw_start_hint">Open the tutorial next time the keyboard appears</string>
+  <string name="hw_scheduled">Tutorial scheduled</string>
+  <string name="hw_speech">Speech</string>
+  <string name="hw_standalone">Speak when Karsa is off</string>
+  <string name="hw_voice_hint">Use the default Android voice to read what you write</string>
+  <string name="hw_echo">Handwriting echo</string>
+  <string name="hw_deleted">Read deleted text</string>
+  <string name="hw_name">Announce keyboard name</string>
+  <string name="hw_length">Read-back length</string>
+  <string name="hw_display">Display and privacy</string>
+  <string name="hw_black">Hide screen</string>
+  <string name="hw_black_hint">Cover the app with a black background while the keyboard is open</string>
+  <string name="hw_vibrations">Vibration</string>
+  <string name="hw_vibrate">Handwriting keyboard vibration</string>
+  <string name="hw_vibrate_hint">Use Karsa’s vibration settings even when the screen reader is off</string>
+  <string name="hw_stroke">Vibrate at the start of each stroke</string>
+  <string name="hw_result">Vibrate when writing is recognized</string>
+  <string name="hw_command">Vibrate on commands</string>
+  <string name="hw_error">Vibrate on errors</string>
+  <string name="hw_visibility">Vibrate when the keyboard opens or closes</string>
+  <string name="hw_tutorial">Tutorial vibrations</string>
+  <string name="hw_preview">Try vibration patterns</string>
+  <string name="hw_input">Recognition and gestures</string>
+  <string name="hw_sensitivity">Swipe sensitivity</string>
+  <string name="hw_enter">Allow Enter actions</string>
+  <string name="hw_enter_hint">Let a two-finger swipe down send a message or perform the text field’s action</string>
+  <string name="hw_blocked">Enter actions are off</string>
+  <string name="hw_private">Password field</string>
+  <string name="hw_failed">Could not edit text</string>
+  <string name="hw_low">Low</string>
+  <string name="hw_normal">Normal</string>
+  <string name="hw_high">High</string>
+  <string name="value_handwriting_wait_100">0.1 seconds</string>
+  <string name="value_handwriting_wait_1500">1.5 seconds</string>
+  <string name="value_handwriting_wait_2000">2 seconds</string>
+  <string-array name="hw_patterns">
+    <item>Start of stroke</item>
+    <item>Letter</item>
+    <item>Word</item>
+    <item>Space</item>
+    <item>Delete</item>
+    <item>New line</item>
+    <item>Next reading</item>
+    <item>Read back</item>
+    <item>Unrecognized writing</item>
+    <item>No alternatives</item>
+    <item>Nothing to delete</item>
+    <item>Keyboard opened</item>
+    <item>Keyboard closed</item>
+    <item>Tutorial step completed</item>
+    <item>Tutorial completed</item>
+  </string-array>
+  <string-array name="hw_lengths">
+    <item>50 characters</item>
+    <item>100 characters</item>
+    <item>200 characters</item>
+    <item>500 characters</item>
+  </string-array>
+</resources>

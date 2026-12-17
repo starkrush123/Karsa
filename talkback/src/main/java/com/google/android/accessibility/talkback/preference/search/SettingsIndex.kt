@@ -489,6 +489,7 @@ object SettingsIndex {
       R.string.pref_reset_accessibility_audio_key,
     )
     val vibrator = context.getSystemService(Vibrator::class.java)
+    hideIf(vibrator?.hasVibrator() != true, "hw_vibrations")
     hideIf(
       vibrator == null || !vibrator.hasVibrator() || !vibrator.hasAmplitudeControl(),
       R.string.pref_vibration_strength_key,

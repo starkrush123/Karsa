@@ -734,18 +734,6 @@ class KarsaKeyboard : InputMethodService(), KarsaKeyboardHost.Keyboard {
         !Character.isISOControl(event.unicodeChar) &&
         event.metaState and TYPING_MODIFIERS == 0
 
-    fun isPassword(inputType: Int): Boolean {
-      val variation = inputType and InputType.TYPE_MASK_VARIATION
-      return when (inputType and InputType.TYPE_MASK_CLASS) {
-        InputType.TYPE_CLASS_TEXT ->
-          variation == InputType.TYPE_TEXT_VARIATION_PASSWORD ||
-            variation == InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD ||
-            variation == InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD
-        InputType.TYPE_CLASS_NUMBER -> variation == InputType.TYPE_NUMBER_VARIATION_PASSWORD
-        else -> false
-      }
-    }
-
     /** The key's Alt character, where it has one other than [typed]. */
     fun altCharacter(event: KeyEvent, typed: Char): Char? {
       val alt = event.keyCharacterMap.get(event.keyCode, KeyEvent.META_ALT_ON)
@@ -755,5 +743,17 @@ class KarsaKeyboard : InputMethodService(), KarsaKeyboardHost.Keyboard {
       if (character in ''..'' || character == typed) return null
       return character
     }
+  }
+}
+
+internal fun isPassword(inputType: Int): Boolean {
+  val variation = inputType and InputType.TYPE_MASK_VARIATION
+  return when (inputType and InputType.TYPE_MASK_CLASS) {
+    InputType.TYPE_CLASS_TEXT ->
+      variation == InputType.TYPE_TEXT_VARIATION_PASSWORD ||
+        variation == InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD ||
+        variation == InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD
+    InputType.TYPE_CLASS_NUMBER -> variation == InputType.TYPE_NUMBER_VARIATION_PASSWORD
+    else -> false
   }
 }

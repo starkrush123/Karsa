@@ -12,7 +12,7 @@ To open the typing settings, go to **Typing** in Karsa settings. The screen has:
 - **Double-tap moves cursor to start or end**. See [](#typing-double-tap-cursor).
 - **On-screen keyboard**: **Typing method**, **Swipe from key to key with every typing method**, **Touch and hold delay when typing**, **Hold keys down after the touch and hold delay**, **Typing focus delay** and **Announce keyboard keys faster**. See [](#typing-on-screen-keyboard).
 - **Physical keyboard**: shown only while a physical keyboard is connected. See [](#typing-physical-keyboard).
-- **Other ways to type**: **Dictation**, **Handwriting keyboard** and **Wait after writing**. See [](#typing-dictation) and [](#typing-handwriting).
+- **Other ways to type**: **Dictation** and **Handwriting keyboard**. See [](#typing-dictation) and [](#typing-handwriting).
 
 ### Type on the on-screen keyboard {#typing-on-screen-keyboard}
 
@@ -280,11 +280,11 @@ Karsa handwriting is a keyboard that types what you write on the screen with one
 
 #### Turn on the handwriting keyboard {#typing-handwriting-turn-on}
 
-1. Go to **Typing** > **Handwriting keyboard**. Android keyboard settings open.
+1. Go to **Typing** > **Handwriting keyboard** > **Enable handwriting keyboard**. Android keyboard settings open.
 2. Turn on **Karsa handwriting**.
 3. In a text field, choose **Karsa handwriting** as the keyboard, such as with the **Switch keyboard** command or the keyboard switcher of Android.
 
-The first time the keyboard opens, a tutorial goes through writing a letter, a word and each gesture, and goes on when you do each step. Nothing is typed into the field during the tutorial. To end it early, swipe down with three fingers. To open it again, tap with three fingers.
+When speech is available, the first time the keyboard opens in a regular text field, a tutorial goes through writing a letter, a word and each gesture, and goes on when you do each step. Nothing is typed into the field during the tutorial. To end it early, swipe down with three fingers. To open it again, tap with three fingers.
 
 Handwriting is recognized on the phone by Google ML Kit, in the language of the phone. The first time, Karsa shows a dialog to download the recognition model, about 20 MB, and announces when it has downloaded.
 
@@ -292,7 +292,7 @@ Handwriting is recognized on the phone by Google ML Kit, in the language of the 
 
 Write a letter, several letters or a whole word anywhere on the screen. Strokes that follow each other within the wait time are one piece of writing, which is then typed and read. Dots, such as on an i, count as strokes.
 
-**Typing** > **Wait after writing** sets the wait, from 0.2 to 1 second; the default is 0.6 seconds. A shorter wait types sooner, but each stroke of a letter with several strokes, such as H, must start within it. The setting also applies to the commands **Write the letter of a reading control** and **Write an app's name to open it**. See [](#commands).
+**Typing** > **Handwriting keyboard** > **Wait after writing** sets the wait, from 0.1 to 2 seconds. The default is 0.6 seconds. A shorter wait types sooner, but each stroke of a letter with several strokes, such as H, must start within it. The setting also applies to the commands **Write the letter of a reading control** and **Write an app's name to open it**. See [](#commands).
 
 | Gesture | Action |
 | --- | --- |
@@ -305,7 +305,19 @@ Write a letter, several letters or a whole word anywhere on the screen. Strokes 
 | Three-finger swipe right or left | Change to the next or previous keyboard (Android 9 and later) |
 | Three-finger tap | Open the tutorial |
 
-**Typing** > **Keyboard echo** > **Handwriting keyboard** sets what the keyboard reads as you type: each piece of writing, each word when a space or new line ends it, both, or nothing. Deleted characters and the readings that replace the last writing are read whatever the echo. In text fields of Karsa, the text before the cursor isn't read, and a deletion is read only as "Deleted".
+**Handwriting echo** uses the same setting as **Typing** > **Keyboard echo** > **Handwriting keyboard**. Choose to hear each piece of writing, each completed word, both or neither. **Read deleted text** works separately. In Karsa’s own fields, the keyboard cannot read text before the cursor or tell you which character it deleted.
+
+#### Handwriting settings {#typing-handwriting-settings}
+
+Open **Typing** > **Handwriting keyboard**. To practice, choose **Start tutorial**, then open the keyboard in a regular text field with speech available. Turn off **Tutorial on first use** to skip the automatic lesson.
+
+**Speak when Karsa is off** uses the default Android voice and is off by default. The keyboard skips the tutorial if speech is unavailable. It keeps password text private. Turn off **Announce keyboard name** for a quieter start. **Read-back length** sets how many characters a two-finger tap reads before the cursor, from 50 to 500. The default is 200.
+
+**Hide screen** covers the app with a black background until you close the keyboard. System dialogs and bars can still appear.
+
+**Handwriting keyboard vibration** follows Karsa’s vibration setting, type and strength even when the screen reader is off. Turn it off here to silence keyboard vibrations only. Turning Karsa’s vibration back on leaves your choice unchanged. You can also turn off vibrations for individual events, such as the start of each stroke. Choose **Try vibration patterns** to feel each pattern on your phone.
+
+Choose **High** under **Swipe sensitivity** for shorter swipes or **Low** for longer ones. Turn off **Allow Enter actions** to prevent a two-finger swipe down from sending a message or starting a search. The gesture still inserts a new line in multiline fields.
 
 While the handwriting keyboard is shown, only commands that open no window run, such as navigation and reading controls.
 

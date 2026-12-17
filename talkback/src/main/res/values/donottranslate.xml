@@ -2821,6 +2821,7 @@
   <string name="pref_handwriting_wait_key" translatable="false">pref_handwriting_wait</string>
   <string name="pref_handwriting_wait_default" translatable="false">600</string>
   <string-array name="pref_handwriting_wait_entries">
+    <item>@string/value_handwriting_wait_100</item>
     <item>@string/value_handwriting_wait_200</item>
     <item>@string/value_handwriting_wait_300</item>
     <item>@string/value_handwriting_wait_400</item>
@@ -2828,8 +2829,11 @@
     <item>@string/value_handwriting_wait_600</item>
     <item>@string/value_handwriting_wait_800</item>
     <item>@string/value_handwriting_wait_1000</item>
+    <item>@string/value_handwriting_wait_1500</item>
+    <item>@string/value_handwriting_wait_2000</item>
   </string-array>
   <string-array name="pref_handwriting_wait_values">
+    <item>100</item>
     <item>200</item>
     <item>300</item>
     <item>400</item>
@@ -2837,6 +2841,8 @@
     <item>600</item>
     <item>800</item>
     <item>1000</item>
+    <item>1500</item>
+    <item>2000</item>
   </string-array>
   <string name="shortcut_value_select_previous_setting">SELECT_PREVIOUS_SETTING</string>
   <string name="shortcut_value_select_first_setting" translatable="false">SELECT_FIRST_SETTING</string>
@@ -4461,4 +4467,20 @@
   <string name="shortcut_value_remote_send_text" translatable="false">REMOTE_SEND_TEXT</string>
   <string name="shortcut_value_remote_connect_dialog" translatable="false">REMOTE_CONNECT_DIALOG</string>
   <string name="pref_boot_warning_key" translatable="false">pref_boot_warning</string>
+  <string-array name="hw_length_values">
+    <item>50</item>
+    <item>100</item>
+    <item>200</item>
+    <item>500</item>
+  </string-array>
+  <string-array name="hw_sensitivity_entries">
+    <item>@string/hw_low</item>
+    <item>@string/hw_normal</item>
+    <item>@string/hw_high</item>
+  </string-array>
+  <string-array name="hw_sensitivity_values">
+    <item>8</item>
+    <item>5</item>
+    <item>3</item>
+  </string-array>
 </resources>

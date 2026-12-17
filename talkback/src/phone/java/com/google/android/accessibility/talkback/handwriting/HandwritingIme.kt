@@ -15,14 +15,13 @@
  */
 package com.google.android.accessibility.talkback.handwriting
 
-import com.google.android.accessibility.utils.OwnKeyboards
 import android.annotation.SuppressLint
+import android.graphics.Color
 import android.graphics.Region
 import android.inputmethodservice.InputMethodService
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
-import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.View
 import android.view.inputmethod.EditorInfo
@@ -31,13 +30,12 @@ import com.google.android.accessibility.talkback.Feedback.PassThroughMode.Action
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.talkback.handwriting.HandwritingRecognizer.Result
+import com.google.android.accessibility.talkback.keyboard.isPassword
 import com.google.android.accessibility.talkback.keyboardecho.KeyboardEchoSettings
+import com.google.android.accessibility.utils.OwnKeyboards
 import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.utils.input.TextEventFilter
-import com.google.android.accessibility.utils.output.FeedbackItem
-import com.google.android.accessibility.utils.output.SpeechController
-import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 import kotlin.math.abs
 import kotlin.math.hypot
@@ -74,10 +72,28 @@ class HandwritingIme : InputMethodService() {
 
   private class Writing(val candidates: List<String>, var index: Int, var cursor: Int)
 
-  private val swipeDistance by lazy { resources.displayMetrics.ydpi / CM_PER_INCH }
   private val prefs by lazy { SharedPreferencesUtils.getSharedPreferences(this) }
+  private val haptics by lazy { HandwritingHaptics(applicationContext) }
+  private val speech: HandwritingSpeech by lazy { HandwritingSpeech(this) { tutorial.cancel() } }
   private val tutorial by lazy {
-    HandwritingTutorial(resources, ::speak) { prefs.edit().putBoolean(PREF_TUTORIAL_DONE, true).apply() }
+    HandwritingTutorial(resources, ::speak, ::vibrate) {
+      prefs.edit().putBoolean(PREF_TUTORIAL_DONE, true).apply()
+    }
+  }
+  private var session = 0
+  private var password = false
+  private var touched = false
+  private var swipeDistance = 0f
+
+  private fun vibrate(cue: Cue) = haptics.play(cue)
+
+  private fun startTutorial(automatic: Boolean = false) {
+    if (password) return speak(getString(R.string.hw_private))
+    speech.whenReady {
+      if (automatic && touched) return@whenReady
+      prefs.edit().remove("hw_pending").apply()
+      tutorial.start()
+    }
   }
 
   override fun onCreate() {
@@ -87,6 +103,10 @@ class HandwritingIme : InputMethodService() {
 
   override fun onDestroy() {
     HandwritingKeyboardHost.isTyping = false
+    HandwritingKeyboardHost.onChange = null
+    session++
+    speech.close()
+    haptics.close()
     tutorial.cancel()
     handler.removeCallbacksAndMessages(null)
     recognizer?.close()
@@ -111,6 +131,7 @@ class HandwritingIme : InputMethodService() {
           setMeasuredDimension(metrics.widthPixels, metrics.heightPixels)
         }
       }
+    view.setBackgroundColor(if (prefs.getBoolean("hw_black", false)) Color.BLACK else Color.TRANSPARENT)
     view.contentDescription = getString(R.string.handwriting_keyboard_name)
     surface = view
     return view
@@ -128,30 +149,59 @@ class HandwritingIme : InputMethodService() {
 
   override fun onStartInputView(info: EditorInfo, restarting: Boolean) {
     super.onStartInputView(info, restarting)
+    val token = ++session
+    handler.removeCallbacks(recognizeNow)
+    speech.close()
+    tutorial.cancel()
+    password = isPassword(info.inputType)
+    touched = false
+    swipeDistance = resources.displayMetrics.ydpi * HandwritingSettings.swipeMm(prefs) / 25.4f
+    surface?.setBackgroundColor(if (prefs.getBoolean("hw_black", false)) Color.BLACK else Color.TRANSPARENT)
+    HandwritingKeyboardHost.onChange = {
+      handler.post {
+        if (session == token) {
+          speech.update()
+          enableTouch()
+        }
+      }
+    }
     strokes.clear()
     lastWriting = null
     word.setLength(0)
     cursor = if (info.initialSelStart == info.initialSelEnd) info.initialSelEnd else -1
+    enableTouch()
+    HandwritingKeyboardHost.isTyping = true
+    // Avoid interrupting typing if the model check finishes after the first stroke.
+    recognizer?.prepare { result ->
+      if (session != token) return@prepare
+      if (result == null && !restarting && !touched) vibrate(Cue.OPEN)
+      when {
+        result != null -> notReady(result)
+        restarting || touched -> Unit
+        !password && (prefs.getBoolean("hw_pending", false) ||
+          (prefs.getBoolean("hw_auto", true) && !prefs.getBoolean(PREF_TUTORIAL_DONE, false))) ->
+          startTutorial(automatic = true)
+        prefs.getBoolean("hw_name", true) -> speak(getString(R.string.handwriting_keyboard_name))
+        else -> Unit
+      }
+    }
+  }
+
+  private fun enableTouch() {
     val metrics = resources.displayMetrics
     HandwritingKeyboardHost.feedback?.returnFeedback(
       EVENT_ID_UNTRACKED,
       Feedback.passThroughMode(LOCK_PASS_THROUGH, Region(0, 0, metrics.widthPixels, metrics.heightPixels)),
     )
-    HandwritingKeyboardHost.isTyping = true
-    // Speaks only once the model is known to be there, since without it the keyboard hides and
-    // asks to download it.
-    recognizer?.prepare { result ->
-      when {
-        result != null -> notReady(result)
-        restarting -> {}
-        !prefs.getBoolean(PREF_TUTORIAL_DONE, false) -> tutorial.start()
-        else -> speak(getString(R.string.handwriting_keyboard_name))
-      }
-    }
   }
 
   override fun onFinishInputView(finishingInput: Boolean) {
+    session++
     HandwritingKeyboardHost.isTyping = false
+    HandwritingKeyboardHost.onChange = null
+    speech.close()
+    vibrate(Cue.CLOSE)
+    word.setLength(0)
     tutorial.cancel()
     handler.removeCallbacks(recognizeNow)
     strokes.clear()
@@ -184,6 +234,9 @@ class HandwritingIme : InputMethodService() {
     }
     when (event.actionMasked) {
       MotionEvent.ACTION_DOWN -> {
+        touched = true
+        speech.update()
+        vibrate(Cue.STROKE)
         handler.removeCallbacks(recognizeNow)
         maxPointers = 1
         downX = event.x
@@ -239,10 +292,10 @@ class HandwritingIme : InputMethodService() {
       return
     }
     val distance = hypot(dx, dy)
-    val tap = distance < swipeDistance / 2
+    val tap = distance < swipeDistance
     if (tap && duration >= TAP_MS) return
     if (tap && fingers == 3) {
-      tutorial.start()
+      startTutorial()
       return
     }
     val horizontal = abs(dx) > abs(dy)
@@ -291,28 +344,33 @@ class HandwritingIme : InputMethodService() {
       then?.invoke()
       return
     }
-    recognizer.recognize(written, view.width.toFloat(), view.height.toFloat(), textBefore(PRE_CONTEXT_LENGTH)) { result ->
+    val token = session
+    val context = if (password) "" else textBefore(PRE_CONTEXT_LENGTH)
+    recognizer.recognize(written, view.width.toFloat(), view.height.toFloat(), context) { result ->
+      if (session != token) return@recognize
       when (result) {
         is Result.Candidates -> {
           val candidates = result.candidates()
           when {
-            candidates.isEmpty() -> speak(getString(R.string.handwriting_not_recognized))
+            candidates.isEmpty() -> errorFeedback(R.string.handwriting_not_recognized)
             tutorial.isActive -> tutorial.onWriting(candidates)
             else -> {
               val before = cursor
-              commit(candidates[0])
-              word.append(candidates[0])
+              val text = candidates[0]
+              if (!commit(text)) return@recognize
+              vibrate(if (text.codePointCount(0, text.length) == 1) Cue.LETTER else Cue.WORD)
+              if (!password) word.append(text.take(MAX_WORD - word.length))
               lastWriting = if (before < 0) null else Writing(candidates, 0, before + candidates[0].length)
-              if (KeyboardEchoSettings.echoesCharacters(echo())) speak(candidates[0])
+              if (!password && KeyboardEchoSettings.echoesCharacters(echo())) speak(text)
             }
           }
         }
         Result.NotDownloaded,
         Result.Downloading,
         Result.UnsupportedLanguage -> notReady(result)
-        Result.Failed -> speak(getString(R.string.handwriting_not_recognized))
+        Result.Failed -> errorFeedback(R.string.handwriting_not_recognized)
       }
-      then?.invoke()
+      if (session == token && result is Result.Candidates) then?.invoke()
     }
   }
 
@@ -330,30 +388,44 @@ class HandwritingIme : InputMethodService() {
   private fun nextReading() {
     val writing = lastWriting
     if (writing == null || writing.candidates.size < 2 || cursor != writing.cursor) {
-      speak(getString(R.string.handwriting_no_alternatives))
+      errorFeedback(R.string.handwriting_no_alternatives, Cue.NO_ALTERNATIVE)
       return
     }
     val connection = currentInputConnection ?: return
     val old = writing.candidates[writing.index]
-    writing.index = (writing.index + 1) % writing.candidates.size
-    val new = writing.candidates[writing.index]
+    val index = (writing.index + 1) % writing.candidates.size
+    val new = writing.candidates[index]
     connection.beginBatchEdit()
-    connection.deleteSurroundingText(old.length, 0)
-    connection.commitText(new, 1)
-    connection.endBatchEdit()
-    if (word.endsWith(old)) word.setLength(word.length - old.length)
-    word.append(new)
+    try {
+      if (!connection.deleteSurroundingText(old.length, 0)) return errorFeedback(R.string.hw_failed)
+      if (!connection.commitText(new, 1)) {
+        connection.commitText(old, 1)
+        lastWriting = null
+        return errorFeedback(R.string.hw_failed)
+      }
+    } finally {
+      connection.endBatchEdit()
+    }
+    writing.index = index
+    if (!password && word.endsWith(old)) {
+      word.setLength(word.length - old.length)
+      word.append(new.take(MAX_WORD - word.length))
+    }
     writing.cursor = writing.cursor - old.length + new.length
-    speak(getString(R.string.handwriting_alternative, new, writing.index + 1, writing.candidates.size))
+    vibrate(Cue.ALTERNATIVE)
+    if (!password) speak(getString(R.string.handwriting_alternative, new, index + 1, writing.candidates.size))
   }
 
-  private fun commit(text: String) {
-    currentInputConnection?.commitText(text, 1)
+  private fun commit(text: String): Boolean {
+    if (currentInputConnection?.commitText(text, 1) == true) return true
+    errorFeedback(R.string.hw_failed)
+    return false
   }
 
   private fun typeSpace() {
     lastWriting = null
-    commit(" ")
+    if (!commit(" ")) return
+    vibrate(Cue.SPACE)
     endWord(getString(R.string.handwriting_space))
   }
 
@@ -362,6 +434,7 @@ class HandwritingIme : InputMethodService() {
    * it, [separator]. The app's field is hidden behind the keyboard, so Karsa can't echo it.
    */
   private fun endWord(separator: String) {
+    if (password) return
     val echo = echo()
     val ended = word.toString()
     word.setLength(0)
@@ -381,17 +454,23 @@ class HandwritingIme : InputMethodService() {
     lastWriting = null
     val connection = currentInputConnection ?: return
     val selected = if (isOwnField()) null else connection.getSelectedText(0)
+    if (selected.isNullOrEmpty() && cursor == 0 && !isOwnField()) {
+      vibrate(Cue.EMPTY)
+      if (prefs.getBoolean("hw_deleted", true)) speak(getString(R.string.handwriting_empty))
+      return
+    }
     val deleted =
       if (!selected.isNullOrEmpty()) {
-        connection.commitText("", 1)
-        selected.toString()
+        if (!connection.commitText("", 1)) return errorFeedback(R.string.hw_failed)
+        if (password) "" else selected.take(500).toString()
       } else {
-        val before = textBefore(2)
-        connection.deleteSurroundingTextInCodePoints(1, 0)
+        val before = if (password) "" else textBefore(2)
+        if (!connection.deleteSurroundingTextInCodePoints(1, 0)) return errorFeedback(R.string.hw_failed)
         before.takeLast(if (before.length == 2 && Character.isSurrogatePair(before[0], before[1])) 2 else 1)
       }
-    if (word.isNotEmpty()) word.setLength(word.length - 1)
-    // The app's field is hidden behind the keyboard, so Karsa can't say what was deleted.
+    if (word.isNotEmpty()) word.setLength(word.offsetByCodePoints(word.length, -1))
+    vibrate(Cue.DELETE)
+    if (password || !prefs.getBoolean("hw_deleted", true)) return
     speak(
       when {
         deleted.isEmpty() -> getString(R.string.handwriting_tutorial_deleted)
@@ -409,17 +488,22 @@ class HandwritingIme : InputMethodService() {
     val action = info?.imeOptions?.and(EditorInfo.IME_MASK_ACTION) ?: EditorInfo.IME_ACTION_NONE
     val multiLine = (info?.inputType ?: 0) and android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE != 0
     val noEnterAction = (info?.imeOptions ?: 0) and EditorInfo.IME_FLAG_NO_ENTER_ACTION != 0
+    if (HandwritingSettings.blocksEnter(prefs, multiLine)) return errorFeedback(R.string.hw_blocked)
     if (!multiLine && !noEnterAction && action != EditorInfo.IME_ACTION_NONE && action != EditorInfo.IME_ACTION_UNSPECIFIED) {
-      currentInputConnection?.performEditorAction(action)
+      if (currentInputConnection?.performEditorAction(action) == true) vibrate(Cue.LINE)
+      else errorFeedback(R.string.hw_failed)
       return
     }
-    commit("\n")
+    if (!commit("\n")) return
+    vibrate(Cue.LINE)
     endWord(getString(R.string.handwriting_new_line))
   }
 
   /** Says the text before the cursor, up to a sentence or so. */
   private fun readBack() {
-    val text = textBefore(READ_BACK_LENGTH)
+    if (password) return errorFeedback(R.string.hw_private)
+    val text = textBefore(HandwritingSettings.readLength(prefs))
+    vibrate(Cue.READ)
     speak(text.ifBlank { getString(R.string.handwriting_empty) })
   }
 
@@ -439,6 +523,7 @@ class HandwritingIme : InputMethodService() {
    */
   private fun notReady(result: Result) {
     tutorial.cancel()
+    vibrate(Cue.ERROR)
     requestHideSelf(0)
     val recognizer = recognizer ?: return
     when (result) {
@@ -457,27 +542,21 @@ class HandwritingIme : InputMethodService() {
 
   private fun isOwnField(): Boolean = currentInputEditorInfo?.packageName == packageName
 
-  private fun speak(text: CharSequence) {
-    HandwritingKeyboardHost.feedback?.returnFeedback(
-      EVENT_ID_UNTRACKED,
-      Feedback.speech(
-        text,
-        SpeakOptions.create()
-          .setQueueMode(SpeechController.QUEUE_MODE_INTERRUPT)
-          .setFlags(FeedbackItem.FLAG_NO_HISTORY or FeedbackItem.FLAG_FORCE_FEEDBACK_ALL),
-      ),
-    )
+  private fun errorFeedback(message: Int, cue: Cue = Cue.ERROR) {
+    vibrate(cue)
+    speak(getString(message))
   }
+
+  private fun speak(text: CharSequence) = speech.speak(text)
 
   private companion object {
     const val TAG = "HandwritingIme"
     const val PREF_TUTORIAL_DONE = "pref_handwriting_tutorial_done"
-    const val CM_PER_INCH = 2.54f
     const val TAP_MS = 300L
     const val MAX_STROKES = 40
     const val MAX_POINTS = 2_000
     const val MAX_CANDIDATES = 8
     const val PRE_CONTEXT_LENGTH = 20
-    const val READ_BACK_LENGTH = 200
+    const val MAX_WORD = 500
   }
 }

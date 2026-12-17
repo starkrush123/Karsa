@@ -1,0 +1,63 @@
+<resources>
+  <string name="hw_enable">Aktifkan keyboard tulisan tangan</string>
+  <string name="hw_auto">Tutorial saat pertama digunakan</string>
+  <string name="hw_start">Mulai tutorial</string>
+  <string name="hw_start_hint">Buka tutorial saat keyboard ditampilkan lagi</string>
+  <string name="hw_scheduled">Tutorial akan dimulai saat keyboard dibuka</string>
+  <string name="hw_speech">Ucapan</string>
+  <string name="hw_standalone">Bicarakan saat Karsa nonaktif</string>
+  <string name="hw_voice_hint">Gunakan suara bawaan Android untuk membacakan tulisan Anda</string>
+  <string name="hw_echo">Gema tulisan tangan</string>
+  <string name="hw_deleted">Bacakan teks yang dihapus</string>
+  <string name="hw_name">Umumkan nama keyboard</string>
+  <string name="hw_length">Panjang baca ulang</string>
+  <string name="hw_display">Tampilan dan privasi</string>
+  <string name="hw_black">Sembunyikan layar</string>
+  <string name="hw_black_hint">Tutupi aplikasi dengan latar hitam selama keyboard terbuka</string>
+  <string name="hw_vibrations">Getaran</string>
+  <string name="hw_vibrate">Getaran keyboard tulisan tangan</string>
+  <string name="hw_vibrate_hint">Ikuti setelan getaran Karsa meski pembaca layar nonaktif</string>
+  <string name="hw_stroke">Getar saat mulai menggores</string>
+  <string name="hw_result">Getar saat tulisan dikenali</string>
+  <string name="hw_command">Getar saat menjalankan perintah</string>
+  <string name="hw_error">Getar saat terjadi kesalahan</string>
+  <string name="hw_visibility">Getar saat membuka dan menutup keyboard</string>
+  <string name="hw_tutorial">Getaran tutorial</string>
+  <string name="hw_preview">Coba pola getaran</string>
+  <string name="hw_input">Pengenalan dan gerakan</string>
+  <string name="hw_sensitivity">Kepekaan gerakan</string>
+  <string name="hw_enter">Izinkan tindakan Enter</string>
+  <string name="hw_enter_hint">Izinkan geser ke bawah dengan dua jari untuk mengirim pesan atau menjalankan tindakan kolom</string>
+  <string name="hw_blocked">Tindakan Enter nonaktif</string>
+  <string name="hw_private">Kolom sandi</string>
+  <string name="hw_failed">Tidak dapat mengedit teks</string>
+  <string name="hw_low">Rendah</string>
+  <string name="hw_normal">Normal</string>
+  <string name="hw_high">Tinggi</string>
+  <string name="value_handwriting_wait_100">0,1 detik</string>
+  <string name="value_handwriting_wait_1500">1,5 detik</string>
+  <string name="value_handwriting_wait_2000">2 detik</string>
+  <string-array name="hw_patterns">
+    <item>Awal goresan</item>
+    <item>Huruf</item>
+    <item>Kata</item>
+    <item>Spasi</item>
+    <item>Hapus</item>
+    <item>Baris baru</item>
+    <item>Alternatif berikutnya</item>
+    <item>Baca ulang</item>
+    <item>Tulisan tidak dikenali</item>
+    <item>Tidak ada alternatif</item>
+    <item>Tidak ada yang bisa dihapus</item>
+    <item>Keyboard dibuka</item>
+    <item>Keyboard ditutup</item>
+    <item>Langkah tutorial selesai</item>
+    <item>Tutorial selesai</item>
+  </string-array>
+  <string-array name="hw_lengths">
+    <item>50 karakter</item>
+    <item>100 karakter</item>
+    <item>200 karakter</item>
+    <item>500 karakter</item>
+  </string-array>
+</resources>

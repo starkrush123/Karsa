@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:key="hw_enable"
+      android:title="@string/hw_enable"
+      android:summary="@string/summary_pref_handwriting_keyboard">
+    <intent android:action="android.settings.INPUT_METHOD_SETTINGS" />
+  </com.google.android.accessibility.material.preference.AccessibilitySuitePreference>
+  <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+      android:key="hw_auto"
+      android:title="@string/hw_auto"
+      android:defaultValue="true" />
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:key="hw_start"
+      android:title="@string/hw_start"
+      android:summary="@string/hw_start_hint" />
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory android:key="hw_speech" android:title="@string/hw_speech">
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+        android:key="hw_standalone"
+        android:title="@string/hw_standalone"
+        android:summary="@string/hw_voice_hint"
+        android:defaultValue="false" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
+        android:key="@string/pref_echo_handwriting_keyboard_key"
+        android:title="@string/hw_echo"
+        android:defaultValue="@string/pref_keyboard_echo_default"
+        android:entries="@array/pref_keyboard_echo_entries"
+        android:entryValues="@array/pref_keyboard_echo_values"
+        android:summary="%s" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+        android:key="hw_deleted"
+        android:title="@string/hw_deleted"
+        android:defaultValue="true" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+        android:key="hw_name"
+        android:title="@string/hw_name"
+        android:defaultValue="true" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
+        android:key="hw_length"
+        android:title="@string/hw_length"
+        android:defaultValue="200"
+        android:entries="@array/hw_lengths"
+        android:entryValues="@array/hw_length_values"
+        android:summary="%s" />
+  </com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory>
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory android:key="hw_display" android:title="@string/hw_display">
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+        android:key="hw_black"
+        android:title="@string/hw_black"
+        android:summary="@string/hw_black_hint"
+        android:defaultValue="false" />
+  </com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory>
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory android:key="hw_vibrations" android:title="@string/hw_vibrations">
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+        android:key="hw_vibrate"
+        android:title="@string/hw_vibrate"
+        android:summary="@string/hw_vibrate_hint"
+        android:defaultValue="true" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+        android:key="hw_stroke"
+        android:title="@string/hw_stroke"
+        android:defaultValue="true"
+        android:dependency="hw_vibrate" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+        android:key="hw_result"
+        android:title="@string/hw_result"
+        android:defaultValue="true"
+        android:dependency="hw_vibrate" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+        android:key="hw_command"
+        android:title="@string/hw_command"
+        android:defaultValue="true"
+        android:dependency="hw_vibrate" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+        android:key="hw_error"
+        android:title="@string/hw_error"
+        android:defaultValue="true"
+        android:dependency="hw_vibrate" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+        android:key="hw_visibility"
+        android:title="@string/hw_visibility"
+        android:defaultValue="true"
+        android:dependency="hw_vibrate" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+        android:key="hw_tutorial"
+        android:title="@string/hw_tutorial"
+        android:defaultValue="true"
+        android:dependency="hw_vibrate" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+        android:key="hw_preview"
+        android:title="@string/hw_preview"
+        android:dependency="hw_vibrate" />
+  </com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory>
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory android:key="hw_input" android:title="@string/hw_input">
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
+        android:key="@string/pref_handwriting_wait_key"
+        android:title="@string/title_pref_handwriting_wait"
+        android:defaultValue="@string/pref_handwriting_wait_default"
+        android:entries="@array/pref_handwriting_wait_entries"
+        android:entryValues="@array/pref_handwriting_wait_values"
+        android:summary="%s" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
+        android:key="hw_sensitivity"
+        android:title="@string/hw_sensitivity"
+        android:defaultValue="5"
+        android:entries="@array/hw_sensitivity_entries"
+        android:entryValues="@array/hw_sensitivity_values"
+        android:summary="%s" />
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+        android:key="hw_enter"
+        android:title="@string/hw_enter"
+        android:summary="@string/hw_enter_hint"
+        android:defaultValue="true" />
+  </com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory>
+</PreferenceScreen>

@@ -75,6 +75,14 @@ class SettingsIndexTest {
   }
 
   @Test
+  fun handwritingSettingsAreSearchable() {
+    val keys = entries.map { it.key }
+    assertTrue("hw_standalone" in keys)
+    assertTrue("hw_black" in keys)
+    assertTrue(context.getString(R.string.pref_handwriting_wait_key) in keys)
+  }
+
+  @Test
   fun readingTheScreensSavesNoSettings() {
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
     prefs.edit().clear().commit()

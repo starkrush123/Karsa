@@ -24,9 +24,10 @@ import com.google.android.accessibility.talkback.R
  * The handwriting keyboard's tutorial: it says each step, waits for the user to do it, and goes on.
  * Nothing is typed in the field meanwhile; the tutorial keeps its own text.
  */
-class HandwritingTutorial(
+internal class HandwritingTutorial(
   private val res: Resources,
   private val speak: (String) -> Unit,
+  private val vibrate: (Cue) -> Unit,
   private val onFinished: () -> Unit,
 ) {
   enum class Gesture {
@@ -88,7 +89,7 @@ class HandwritingTutorial(
   fun onWriting(candidates: List<String>) {
     val current = step ?: return
     val first = candidates.firstOrNull() ?: return
-    text.append(first)
+    text.append(first.take(200 - text.length))
     readings = candidates
     reading = 0
     when (current) {
@@ -124,9 +125,9 @@ class HandwritingTutorial(
       return
     }
     when (gesture) {
-      Gesture.SPACE -> text.append(' ')
+      Gesture.SPACE -> if (text.length < 200) text.append(' ')
       Gesture.DELETE -> if (text.isNotEmpty()) text.setLength(text.length - 1)
-      Gesture.NEW_LINE -> text.append('\n')
+      Gesture.NEW_LINE -> if (text.length < 200) text.append('\n')
       Gesture.NEXT_READING,
       Gesture.READ_BACK -> {}
     }
@@ -147,6 +148,7 @@ class HandwritingTutorial(
       Step.NEW_LINE -> {
         step = null
         handler.removeCallbacks(repeat)
+        vibrate(Cue.DONE)
         say(res.getString(R.string.handwriting_tutorial_done))
         onFinished()
       }
@@ -157,6 +159,7 @@ class HandwritingTutorial(
   /** Says [result] and the instruction of [next]. */
   private fun go(next: Step, result: String) {
     repeats = 0
+    if (next != Step.WRITE_LETTER) vibrate(Cue.STEP)
     step = next
     say(sentence(result) + " " + res.getString(next.instruction))
   }
@@ -165,6 +168,7 @@ class HandwritingTutorial(
   private fun again(result: String) {
     repeats = 0
     val current = step ?: return
+    vibrate(Cue.ERROR)
     say(sentence(result) + " " + res.getString(current.instruction))
   }
 

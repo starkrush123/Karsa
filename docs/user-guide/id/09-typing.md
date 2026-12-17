@@ -12,7 +12,7 @@ Untuk membuka setelan mengetik, buka **Mengetik** di setelan Karsa. Layar ini be
 - **Ketuk dua kali memindahkan kursor ke awal atau akhir**. Lihat [](#typing-double-tap-cursor).
 - **Keyboard virtual**: **Metode pengetikan**, **Penundaan sentuh lama saat mengetik**, **Tahan tombol tetap ditekan setelah jeda sentuh lama**, **Penundaan fokus pengetikan**, dan **Bacakan tombol keyboard lebih cepat**. Lihat [](#typing-on-screen-keyboard).
 - **Keyboard fisik**: hanya ditampilkan saat keyboard fisik terhubung. Lihat [](#typing-physical-keyboard).
-- **Cara lain untuk mengetik**: **Dikte**, **Keyboard tulisan tangan**, dan **Tunggu setelah menulis**. Lihat [](#typing-dictation) dan [](#typing-handwriting).
+- **Cara lain untuk mengetik**: **Dikte** dan **Keyboard tulisan tangan**. Lihat [](#typing-dictation) dan [](#typing-handwriting).
 
 ### Mengetik di keyboard di layar {#typing-on-screen-keyboard}
 
@@ -280,11 +280,11 @@ Karsa tulisan tangan adalah keyboard yang mengetikkan apa yang Anda tulis di lay
 
 #### Mengaktifkan keyboard tulisan tangan {#typing-handwriting-turn-on}
 
-1. Buka **Mengetik** > **Keyboard tulisan tangan**. Setelan keyboard Android akan terbuka.
+1. Buka **Mengetik** > **Keyboard tulisan tangan** > **Aktifkan keyboard tulisan tangan**. Setelan keyboard Android akan terbuka.
 2. Aktifkan **Tulisan tangan Karsa**.
 3. Di kolom teks, pilih **Tulisan tangan Karsa** sebagai keyboard, misalnya dengan perintah **Ganti keyboard** atau pengalih keyboard Android.
 
-Saat keyboard pertama kali dibuka, tutorial akan memandu Anda menulis huruf, kata, dan setiap gerakan, lalu berlanjut saat Anda melakukan setiap langkah. Tidak ada yang diketik ke kolom selama tutorial. Untuk mengakhirinya lebih awal, geser ke bawah dengan tiga jari. Untuk membukanya lagi, ketuk dengan tiga jari.
+Jika suara tersedia saat keyboard pertama kali dibuka di kolom teks biasa, tutorial akan memandu Anda menulis huruf, kata, dan setiap gerakan, lalu berlanjut saat Anda melakukan setiap langkah. Tidak ada yang diketik ke kolom selama tutorial. Untuk mengakhirinya lebih awal, geser ke bawah dengan tiga jari. Untuk membukanya lagi, ketuk dengan tiga jari.
 
 Tulisan tangan dikenali di ponsel oleh Google ML Kit, dalam bahasa ponsel. Pada kali pertama, Karsa menampilkan dialog untuk mengunduh model pengenalan, sekitar 20 MB, dan mengumumkan saat unduhan selesai.
 
@@ -292,7 +292,7 @@ Tulisan tangan dikenali di ponsel oleh Google ML Kit, dalam bahasa ponsel. Pada 
 
 Tulis satu huruf, beberapa huruf, atau satu kata utuh di mana saja di layar. Goresan yang berurutan dalam waktu tunggu merupakan satu tulisan, yang kemudian diketik dan dibacakan. Titik, seperti pada huruf i, dihitung sebagai goresan.
 
-**Mengetik** > **Tunggu setelah menulis** mengatur waktu tunggu, dari 0,2 hingga 1 detik. Defaultnya adalah 0,6 detik. Waktu tunggu yang lebih singkat mengetik lebih cepat, tetapi setiap goresan dari huruf bergoresan ganda, seperti H, harus dimulai dalam batas waktu tersebut. Setelan ini juga berlaku untuk perintah **Tulis huruf kontrol pembacaan** dan **Tulis nama aplikasi untuk membukanya**. Lihat [](#commands).
+**Mengetik** > **Keyboard tulisan tangan** > **Tunggu setelah menulis** mengatur waktu tunggu, dari 0,1 hingga 2 detik. Defaultnya adalah 0,6 detik. Waktu tunggu yang lebih singkat mengetik lebih cepat, tetapi setiap goresan dari huruf bergoresan ganda, seperti H, harus dimulai dalam batas waktu tersebut. Setelan ini juga berlaku untuk perintah **Tulis huruf kontrol pembacaan** dan **Tulis nama aplikasi untuk membukanya**. Lihat [](#commands).
 
 | Gerakan | Tindakan |
 | --- | --- |
@@ -305,7 +305,19 @@ Tulis satu huruf, beberapa huruf, atau satu kata utuh di mana saja di layar. Gor
 | Geser ke kanan atau ke kiri dengan tiga jari | Beralih ke keyboard berikutnya atau sebelumnya (Android 9 dan yang lebih baru) |
 | Ketuk dengan tiga jari | Membuka tutorial |
 
-**Mengetik** > **Gema keyboard** > **Keyboard tulisan tangan** mengatur apa yang dibacakan keyboard saat Anda mengetik: setiap tulisan, setiap kata saat diakhiri spasi atau baris baru, keduanya, atau tidak sama sekali. Karakter yang dihapus dan hasil bacaan yang mengganti tulisan terakhir selalu dibacakan apa pun setelan gemanya. Di kolom teks Karsa, teks sebelum kursor tidak dibacakan, dan penghapusan hanya dibacakan sebagai "Dihapus".
+**Gema tulisan tangan** memakai setelan yang sama dengan **Mengetik** > **Gema keyboard** > **Keyboard tulisan tangan**. Anda bisa mendengar setiap tulisan, setiap kata yang selesai diketik, keduanya, atau tidak sama sekali. **Bacakan teks yang dihapus** dapat diatur terpisah. Di kolom teks milik Karsa, keyboard tidak dapat membacakan teks sebelum kursor atau menyebutkan karakter yang dihapus.
+
+#### Setelan tulisan tangan {#typing-handwriting-settings}
+
+Buka **Mengetik** > **Keyboard tulisan tangan**. Untuk berlatih, pilih **Mulai tutorial**, lalu buka keyboard di kolom teks biasa saat suara tersedia. Nonaktifkan **Tutorial saat pertama digunakan** untuk melewati latihan awal.
+
+**Bicarakan saat Karsa nonaktif** menggunakan suara bawaan Android. Opsi ini nonaktif secara bawaan. Keyboard melewati tutorial jika suara tidak tersedia dan merahasiakan isi kolom sandi. Nonaktifkan **Umumkan nama keyboard** jika Anda tidak ingin mendengar nama keyboard saat membukanya. **Panjang baca ulang** mengatur berapa banyak karakter sebelum kursor yang dibacakan saat Anda mengetuk dengan dua jari. Pilih antara 50 hingga 500 karakter. Bawaannya 200 karakter.
+
+**Sembunyikan layar** menutupi aplikasi dengan latar hitam hingga Anda menutup keyboard. Bilah dan dialog sistem masih bisa terlihat.
+
+**Getaran keyboard tulisan tangan** mengikuti status, jenis, dan kekuatan getaran Karsa meski pembaca layar nonaktif. Matikan opsi ini untuk menghentikan getaran keyboard saja. Mengaktifkan kembali getaran utama Karsa tidak mengubah pilihan Anda. Anda juga dapat mematikan getaran tertentu, misalnya saat memulai goresan. Pilih **Coba pola getaran** untuk merasakan setiap pola di ponsel Anda.
+
+Pada **Kepekaan gerakan**, pilih **Tinggi** untuk geseran lebih pendek atau **Rendah** untuk geseran lebih panjang. Nonaktifkan **Izinkan tindakan Enter** agar geser ke bawah dengan dua jari tidak mengirim pesan atau memulai pencarian. Gerakan ini tetap membuat baris baru di kolom yang mendukung beberapa baris.
 
 Saat keyboard tulisan tangan ditampilkan, hanya perintah yang tidak membuka jendela yang dapat dijalankan, seperti navigasi dan kontrol pembacaan.
 

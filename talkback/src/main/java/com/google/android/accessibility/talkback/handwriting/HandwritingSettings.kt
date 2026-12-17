@@ -17,14 +17,20 @@
 package com.google.android.accessibility.talkback.handwriting
 
 import android.content.Context
+import android.content.SharedPreferences
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 
 object HandwritingSettings {
-  /**
-   * How long handwriting waits after a stroke for the next one before it reads what was written,
-   * in milliseconds: Typing and braille > Wait after writing.
-   */
+  fun blocksEnter(prefs: SharedPreferences, multiLine: Boolean) =
+    !multiLine && !prefs.getBoolean("hw_enter", true)
+
+  fun swipeMm(prefs: SharedPreferences): Int =
+    prefs.getString("hw_sensitivity", null)?.toIntOrNull()?.takeIf { it == 3 || it == 8 } ?: 5
+
+  fun readLength(prefs: SharedPreferences): Int =
+    prefs.getString("hw_length", null)?.toIntOrNull()?.takeIf { it == 50 || it == 100 || it == 500 } ?: 200
+
   @JvmStatic
   fun waitMs(context: Context): Long =
     SharedPreferencesUtils.getIntFromStringPref(

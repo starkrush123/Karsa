@@ -27,6 +27,12 @@ object HandwritingKeyboardHost {
   @JvmStatic
   @Volatile
   var feedback: Pipeline.FeedbackReturner? = null
+    set(value) {
+      field = value
+      onChange?.invoke()
+    }
+
+  internal var onChange: (() -> Unit)? = null
 
   /** Whether the keyboard is open, so that text changes come from it. */
   @JvmStatic
