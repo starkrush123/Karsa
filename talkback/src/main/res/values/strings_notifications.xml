@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Strings of Karsa's notification reading settings and speech. -->
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- Choices of how hard the phone must be shaken. -->
     <string name="notification_shake_3">Hard</string>
     <!-- Choices of how hard the phone must be shaken. -->
@@ -64,7 +64,7 @@
     <!-- Heading of the settings for the text said for a notification. -->
     <string name="notification_category_said">What is said</string>
     <!-- Setting: the text said for a notification, with placeholders. -->
-    <string name="notification_now">Now</string>
+    <string name="notification_now" tools:ignore="MissingTranslation">Now</string>
     <string name="notification_format_title">Speech format</string>
     <!-- Message of the speech format dialog. Leave the placeholders in braces untranslated. -->
     <string name="notification_format_message">Placeholders: {app}, {now}, {title}, {text}, {content} (the whole text), {bigtext}, {subtext}, {ticker}, {category} and {time}.</string>
