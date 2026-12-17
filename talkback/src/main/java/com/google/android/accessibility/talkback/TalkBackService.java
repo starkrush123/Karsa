@@ -876,12 +876,10 @@ public class TalkBackService extends AccessibilityServiceCompat
   /** Keeps track of whether we need to run the locked-boot-completed callback when connected. */
   private boolean lockedBootCompletedPending;
 
-  // Whether onUnlockedBootCompleted() has run, since both checkUnlockedBoot() and BOOT_COMPLETED
-  // call it.
   private boolean unlockedBootCompleted;
 
   private final Handler unlockedBootHandler = new Handler(Looper.getMainLooper());
-  private final Runnable checkUnlockedBoot = this::checkUnlockedBoot;
+  private boolean bootReady;
 
   private final InputModeTracker inputModeTracker = new InputModeTracker();
   private WindowEventInterpreter windowEventInterpreter;
@@ -1102,6 +1100,9 @@ public class TalkBackService extends AccessibilityServiceCompat
   @Override
   public boolean onUnbind(Intent intent) {
     LogUtils.d(TAG, "onUnbind start");
+    bootReady = false;
+    unlockedBootCompleted = false;
+    BootWarning.disconnected(this);
     StallLog.stop();
     stopNodeQueries();
     // First, while Android may still be connected to Karsa.
@@ -1144,7 +1145,6 @@ public class TalkBackService extends AccessibilityServiceCompat
 
   @Override
   public void onDestroy() {
-    unlockedBootHandler.removeCallbacks(checkUnlockedBoot);
     AppGestures.setFrontAppRefresh(null);
     AppGestures.setSystemUiActive(null);
     if (userInterface != null) {
@@ -1376,6 +1376,7 @@ public class TalkBackService extends AccessibilityServiceCompat
           }
         });
     ringerModeAndScreenMonitor.addDeviceUnlockedListener(TouchLock::onDeviceUnlocked);
+    ringerModeAndScreenMonitor.addDeviceUnlockedListener(this::onUnlockedBootCompleted);
     TouchLock.start(
         this,
         new TouchLock.Host() {
@@ -3220,7 +3221,17 @@ public class TalkBackService extends AccessibilityServiceCompat
       CompositorUtils.usePeriodAsSeparator();
     }
 
+    boolean startedLocked = !UserManagerCompat.isUserUnlocked(this);
     initializeInfrastructure();
+    bootReady = true;
+    BootWarning.connected(this);
+    if (startedLocked) {
+      onUnlockedBootCompleted();
+    } else {
+      unlockedBootCompleted = true;
+      startKarsaRemote();
+      startScripts();
+    }
 
     // Configure logs.
     LogUtils.setTagPrefix("talkback: ");
@@ -4128,7 +4139,6 @@ public class TalkBackService extends AccessibilityServiceCompat
     gestureController.setPositionSources(scrollEventInterpreter, textTraversalTracker);
 
     keyComboManager.setCommandPerformer(gestureController::performAction);
-    startKarsaRemote();
 
     pauseController =
         new PauseController(
@@ -4213,7 +4223,7 @@ public class TalkBackService extends AccessibilityServiceCompat
               }
             });
 
-    startScripts();
+    attachSpeech();
 
     audioPlaybackMonitor = new AudioPlaybackMonitor(this);
 
@@ -6561,6 +6571,7 @@ public class TalkBackService extends AccessibilityServiceCompat
   /** Turns Karsa off, after giving touch handling back to Android. */
   public void turnOff() {
     releaseTouchHandling();
+    BootWarning.turnedOff(this);
     disableSelf();
   }
 
@@ -6663,36 +6674,18 @@ public class TalkBackService extends AccessibilityServiceCompat
   }
 
   private void onLockedBootCompletedInternal() {
-    // Update TTS quietly.
-    // If the TTS changes here, it is probably a non-FBE TTS that didn't appear in the TTS
-    // engine list when TalkBack initialized during system boot, so we want the change to be
-    // invisible to the user.
-    pipeline.onBoot(/* quiet= */ true);
-    checkUnlockedBoot();
-  }
-
-  /**
-   * Runs onUnlockedBootCompleted() as soon as the user is unlocked. BOOT_COMPLETED comes after the
-   * rest of the boot's broadcasts, many seconds later on a slow device, and until then Backtalk
-   * speaks with the engine it could use while locked instead of the user's own.
-   */
-  private void checkUnlockedBoot() {
-    if (unlockedBootCompleted) {
-      return;
-    }
-    if (UserManagerCompat.isUserUnlocked(this)) {
+    if (!unlockedBootCompleted) {
+      pipeline.onBoot(/* quiet= */ true);
       onUnlockedBootCompleted();
-    } else {
-      unlockedBootHandler.postDelayed(checkUnlockedBoot, 1000);
     }
   }
 
   public void onUnlockedBootCompleted() {
-    if (unlockedBootCompleted) {
+    if (!bootReady || unlockedBootCompleted || !UserManagerCompat.isUserUnlocked(this)) {
       return;
     }
     unlockedBootCompleted = true;
-    unlockedBootHandler.removeCallbacks(checkUnlockedBoot);
+    startKarsaRemote();
     // Update TTS and allow announcement.
     // If the TTS changes here, it is probably a non-FBE TTS that is available after the user
     // unlocks their phone. In this case, the user heard Google TTS at the lock screen, so we
@@ -6714,7 +6707,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     startScripts();
   }
 
-  private void startScripts() {
+  private void attachSpeech() {
     if (pipeline != null && speechController != null) {
       SpeechControl.attach(this, pipeline.getFeedbackReturner(), speechController);
       NotificationReader.attach(
@@ -6739,6 +6732,9 @@ public class TalkBackService extends AccessibilityServiceCompat
           () -> isTouchInteracting);
       NotificationListService.onKarsaStarted(this);
     }
+  }
+
+  private void startScripts() {
     if (scriptHost != null || pipeline == null || !UserManagerCompat.isUserUnlocked(this)) {
       return;
     }
@@ -6830,9 +6826,6 @@ public class TalkBackService extends AccessibilityServiceCompat
     PowerCommands.onShutDown();
     if (shouldLogAliveTime()) {
       analytics.sendAliveTimeLog();
-    }
-    if (talkBackExitController != null) {
-      talkBackExitController.onShutDown();
     }
   }
 

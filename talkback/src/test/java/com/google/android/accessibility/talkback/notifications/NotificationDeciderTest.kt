@@ -43,10 +43,22 @@ class NotificationDeciderTest {
     }
 
   @Test
-  fun theDefaultReadsTheTypeTitleAndText() {
+  fun theDefaultReadsAppNowTitleAndText() {
     val decision = decide()
     assertTrue(decision.read)
-    assertEquals("Message, Ann, See you at 5", decision.text)
+    assertEquals("Chat, Now, Ann, See you at 5", decision.text)
+    assertEquals(listOf(4, 9, 14), decision.separators)
+    assertTrue(NotificationSettings().soundBefore)
+  }
+
+  @Test
+  fun pausesIgnoreCommasInTheMessageAndRepeatedSender() {
+    val decision = NotificationDecider().decide(
+      message.copy(text = "", lines = listOf("Earlier", "Ann: Halo, Rina")),
+      NotificationSettings(), DeviceState(), 1000L, now = "Sekarang")
+    assertEquals("Chat, Sekarang, Ann: Halo, Rina", decision.text)
+    assertEquals(listOf(4, 14), decision.separators)
+    assertTrue(decide(NotificationSettings(format = "{app}, {text}")).separators.isEmpty())
   }
 
   @Test

@@ -2,6 +2,15 @@
 <!-- Parts of Karsa that only phones and tablets have. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application>
+        <receiver
+            android:name="com.google.android.accessibility.talkback.BootWarning"
+            android:directBootAware="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
         <!-- Types what is written on the screen with one finger. -->
         <service
             android:name="com.google.android.accessibility.talkback.handwriting.HandwritingIme"

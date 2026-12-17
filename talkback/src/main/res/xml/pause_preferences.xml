@@ -26,4 +26,8 @@
       android:key="@string/pref_show_exit_watermark_key"
       android:summary="@string/summary_pref_show_exit_watermark"
       android:title="@string/title_pref_show_exit_watermark"/>
+  <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+      android:key="@string/pref_boot_warning_key"
+      android:summary="@string/summary_boot_warning"
+      android:title="@string/title_boot_warning"/>
 </PreferenceScreen>

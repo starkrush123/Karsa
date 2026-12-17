@@ -31,8 +31,9 @@
     <string name="notification_automation_title">Otomatisasi</string>
     <string name="notification_automation_allowed_title">Izinkan aplikasi otomatisasi</string>
     <string name="notification_category_said">Apa yang dikatakan</string>
+    <string name="notification_now">Sekarang</string>
     <string name="notification_format_title">Format ucapan</string>
-    <string name="notification_format_message">Placeholder: {app}, {title}, {text}, {content} (keseluruhan teks), {bigtext}, {subtext}, {ticker}, {category} dan {time}.</string>
+    <string name="notification_format_message">Placeholder: {app}, {now}, {title}, {text}, {content} (keseluruhan teks), {bigtext}, {subtext}, {ticker}, {category} dan {time}.</string>
     <string name="notification_private_format_title">Pembacaan notifikasi pribadi</string>
     <string name="notification_private_format_message">Diucapkan sebagai pengganti isi notifikasi pribadi. Placeholder: {app}, {category}, dan {time}.</string>
     <string name="notification_category_voice">Suara</string>

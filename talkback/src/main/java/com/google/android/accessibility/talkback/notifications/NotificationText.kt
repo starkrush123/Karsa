@@ -22,7 +22,7 @@ import java.net.URI
 object NotificationText {
   /** The placeholders of a speech format, which the settings list for the user. */
   val PLACEHOLDERS =
-    listOf("app", "title", "text", "content", "bigtext", "subtext", "ticker", "category", "time")
+    listOf("app", "now", "title", "text", "content", "bigtext", "subtext", "ticker", "category", "time")
 
   private val PLACEHOLDER = Regex("\\{(\\w+)\\}")
   private val URL = Regex("(?i)\\b(?:https?://|www\\.)[^\\s<>\"]+")
@@ -41,11 +41,13 @@ object NotificationText {
     spokenAppName: String,
     categoryName: String,
     time: String,
+    now: String = "",
   ): String {
     val filled =
       PLACEHOLDER.replace(format) { match ->
         when (match.groupValues[1].lowercase()) {
           "app" -> spokenAppName
+          "now" -> now
           "title" -> info.title
           "text" -> textOf(info)
           "content" -> info.content

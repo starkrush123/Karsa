@@ -458,6 +458,7 @@ object SettingsIndex {
     hideIf(!physicalKeyboard || wear || tv, R.string.pref_speak_password_characters_key)
     hideIf(!physicalKeyboard || wear || tv, R.string.pref_karsa_keyboard_autocorrect_key)
     hideIf(!physicalKeyboard || wear || tv, R.string.pref_karsa_keyboard_suggestions_key)
+    hideIf(wear || tv, R.string.pref_boot_warning_key)
     hideIf(!physicalKeyboard || wear || tv, R.string.pref_karsa_keyboard_suggestion_pause_key)
     hideIf(
       !physicalKeyboard || wear || tv,

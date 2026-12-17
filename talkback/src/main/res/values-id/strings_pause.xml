@@ -37,4 +37,7 @@
     <string name="value_power_key_pause_timeout_200">200 md (Default)</string>
     <string name="value_power_key_pause_timeout_300">300 md</string>
     <string name="value_power_key_pause_timeout_400">400 md</string>
+    <string name="title_boot_warning">Peringatkan jika Karsa mati setelah restart</string>
+    <string name="summary_boot_warning">Ucapkan peringatan dan tampilkan notifikasi untuk membuka setelan aksesibilitas.</string>
+    <string name="boot_warning_message">Karsa tidak aktif. Buka setelan aksesibilitas untuk mengaktifkannya kembali.</string>
 </resources>

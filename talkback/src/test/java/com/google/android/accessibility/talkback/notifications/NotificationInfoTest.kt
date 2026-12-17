@@ -28,6 +28,21 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class NotificationInfoTest {
+  @Test
+  fun oldDefaultMigratesOnceAndExplicitChoicesSurvive() {
+    val prefs = RuntimeEnvironment.getApplication().getSharedPreferences("notification_test", 0)
+    val key = NotificationSettings.Companion.Keys.FORMAT
+    val old = "{category}, {title}, {text}"
+    prefs.edit().putString(key, old).putBoolean(NotificationSettings.Companion.Keys.SOUND_BEFORE, false).apply()
+    val settings = NotificationSettings.read(prefs)
+    assertTrue(settings.format == NotificationSettings.DEFAULT_FORMAT)
+    assertFalse(settings.soundBefore)
+    prefs.edit().putString(key, old).apply()
+    assertTrue(NotificationSettings.read(prefs).format == old)
+    prefs.edit().clear().putString(key, "{title}").apply()
+    assertTrue(NotificationSettings.read(prefs).format == "{title}")
+  }
+
   private fun notification(channel: String, ongoingActivity: Boolean): Notification {
     val notification =
       Notification.Builder(RuntimeEnvironment.getApplication(), channel)

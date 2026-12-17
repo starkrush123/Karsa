@@ -75,6 +75,7 @@ data class Decision(
   val rules: List<String> = emptyList(),
   /** [text] before a start shared with the app's last notification was left out. */
   val fullText: String = text,
+  val separators: List<Int> = emptyList(),
   /**
    * The ID of the voice profile to read it with, empty for Karsa's voice, or null for the voice
    * chosen for every notification.
@@ -169,6 +170,7 @@ class NotificationDecider(private val memory: RepeatMemory = RepeatMemory()) {
     nowMillis: Long,
     categoryName: String = "",
     time: String = "",
+    now: String = "Now",
   ): Decision {
     val effects = RuleEffects.of(settings.rules, state, info)
     fun skip(outcome: Outcome) = Decision(outcome, rules = effects.ruleNames)
@@ -199,7 +201,18 @@ class NotificationDecider(private val memory: RepeatMemory = RepeatMemory()) {
         else -> settings.format
       }
 
-    var text = NotificationText.render(format, info, spokenName, categoryName, time)
+    val parts =
+      if (!private && format == NotificationSettings.DEFAULT_FORMAT) {
+        val body = NotificationText.textOf(info).ifBlank { info.bigText }
+        val title = info.title.takeUnless {
+          it == spokenName || it == body || body.startsWith("$it: ")
+        }.orEmpty()
+        listOf(spokenName, now, title, body).filter { it.isNotBlank() }
+      } else emptyList()
+    val original =
+      if (parts.isEmpty()) NotificationText.render(format, info, spokenName, categoryName, time, now)
+      else parts.joinToString(", ")
+    var text = original
     if (!private) text = clean(text, settings, effects)
     if (text.isBlank() || (settings.skipEmpty && !private && isEmptyBesidesName(info))) {
       return skip(Outcome.EMPTY)
@@ -234,6 +247,7 @@ class NotificationDecider(private val memory: RepeatMemory = RepeatMemory()) {
     return Decision(
       Outcome.READ,
       text = said,
+      separators = if (said == original) separatorOffsets(parts) else emptyList(),
       private = private,
       priority = effects.priority || mode == AppMode.PRIORITY,
       maxSeconds = if (effects.noLimit) 0 else settings.maxSeconds,
@@ -314,6 +328,15 @@ class NotificationDecider(private val memory: RepeatMemory = RepeatMemory()) {
 
   /** Forgets every notification read, such as when the settings change. */
   fun forget() = memory.clear()
+
+  private fun separatorOffsets(parts: List<String>): List<Int> {
+    var start = 0
+    return parts.dropLast(1).map { part ->
+      val end = start + part.length
+      start = end + ", ".length
+      end
+    }
+  }
 
   private fun clean(text: String, settings: NotificationSettings, effects: RuleEffects): String {
     var result = NotificationText.replace(text, settings.replacements)

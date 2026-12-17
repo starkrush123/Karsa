@@ -46,7 +46,7 @@ Jika Anda memakai gerakan, pintasan keyboard, atau tombol saat notifikasi dibaca
 
 **Notifikasi** > **Pembacaan notifikasi** mengatur apa yang diucapkan Karsa untuk notifikasi dan bagaimana cara membacakannya. Di bawah **Apa yang dikatakan**:
 
-- **Format ucapan**: teks yang diucapkan Karsa untuk setiap notifikasi. Teks ini tersusun dari placeholder: `{app}`, `{title}`, `{text}`, `{content}` (keseluruhan teks), `{bigtext}`, `{subtext}`, `{ticker}`, `{category}`, dan `{time}`. Default-nya adalah `{category}, {title}, {text}`.
+- **Format ucapan**: teks yang diucapkan Karsa untuk setiap notifikasi. Teks ini tersusun dari placeholder: `{app}`, `{title}`, `{text}`, `{content}` (keseluruhan teks), `{bigtext}`, `{subtext}`, `{ticker}`, `{category}`, dan `{time}`. Default-nya adalah `{app}, {now}, {title}, {text}`. Karsa mengucapkan “Sekarang” setelah nama aplikasi. **Jeda antarbagian item** mengatur jeda antarbagian notifikasi. Saat nonaktif, Karsa menggunakan koma.
 - **Pembacaan notifikasi pribadi**: teks yang diucapkan Karsa sebagai pengganti isi notifikasi pribadi, dengan placeholder `{app}`, `{category}`, dan `{time}`. Default-nya adalah `{app}`.
 
 Di bawah **Teks**:
@@ -80,7 +80,7 @@ Di bawah **Notifikasi** > **Pembacaan notifikasi** > **Suara**:
 - **Profil suara**: membuka daftar profil suara, tempat Anda membuat dan mengubah profil. Lihat [](#speech-voice-profiles).
 - **Bacakan bersamaan dengan ucapan Karsa, dengan suara berbeda**: lihat di bawah. Nonaktif secara default.
 - **Deteksi bahasa**: mengucapkan setiap notifikasi dalam bahasa penulisannya. Setelan ini memerlukan **Ucapan** > **Ganti bahasa secara otomatis**. Lihat [](#speech-languages). Nonaktif secara default.
-- **Suara sebelum notifikasi**: memutar suara sebelum setiap notifikasi. Nonaktif secara default.
+- **Suara sebelum notifikasi**: memutar suara pergantian jendela sebelum membacakan notifikasi baru. Aktif secara default.
 
 Aplikasi dan aturan dapat memiliki suaranya sendiri. Lihat [](#notifications-apps) dan [](#notifications-rules).
 

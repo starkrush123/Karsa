@@ -8,6 +8,10 @@ Anda dapat menghentikan Karsa sementara dengan tiga cara:
 
 Setelan untuk menjeda dan menonaktifkan ada di **Jeda dan nonaktifkan**.
 
+Di **Jeda dan nonaktifkan**, aktifkan **Peringatkan jika Karsa mati setelah restart**. Jika Karsa sebelumnya aktif lalu Android menonaktifkannya, Karsa akan mencoba mengucapkan peringatan. Ketuk notifikasi untuk membuka setelan aksesibilitas. Beberapa ponsel menunda peringatan sampai Anda membuka kunci atau membuka Karsa.
+
+Di ponsel Vivo, izinkan Karsa mulai otomatis melalui **Setelan** > **Aplikasi** > **Akses aplikasi khusus** > **Mulai otomatis**. Izinkan Karsa berjalan di latar belakang melalui **Baterai**. Nama menu bisa berbeda. Anda juga bisa mencoba [](#display-wallpaper).
+
 ### Menghentikan ucapan tanpa menjeda Karsa {#pause-speech}
 
 - **Jeda atau lanjutkan ucapan**, secara default ketuk satu kali dengan dua jari, menghentikan ucapan dan melanjutkannya dari tempat berhenti.

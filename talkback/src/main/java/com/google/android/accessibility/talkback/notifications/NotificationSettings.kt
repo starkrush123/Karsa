@@ -233,10 +233,6 @@ data class Replacement(
   }
 }
 
-/**
- * Every setting for reading notifications, read once for each notification. Defaults keep
- * Karsa reading notifications as it always has: the type, title and text, of every app.
- */
 data class NotificationSettings(
   val enabled: Boolean = true,
   // Reading.
@@ -255,7 +251,7 @@ data class NotificationSettings(
    * speech, rather than after it.
    */
   val overOtherVoice: Boolean = false,
-  val soundBefore: Boolean = false,
+  val soundBefore: Boolean = true,
   val delaySeconds: Int = 0,
   val queueBehavior: QueueBehavior = QueueBehavior.QUEUE,
   val repeatMinutes: Int = 0,
@@ -334,7 +330,7 @@ data class NotificationSettings(
     get() = dismissStops || appCancelStops
 
   companion object {
-    const val DEFAULT_FORMAT = "{category}, {title}, {text}"
+    const val DEFAULT_FORMAT = "{app}, {now}, {title}, {text}"
     const val DEFAULT_PRIVATE_FORMAT = "{app}"
 
     /** The value of the time's voice setting that says the time in the voice of notifications. */
@@ -409,9 +405,18 @@ data class NotificationSettings(
       const val RULES = "pref_notification_rules"
     }
 
+    fun migrateFormat(prefs: SharedPreferences) {
+      val migrated = "pref_notification_format_migrated"
+      if (prefs.getBoolean(migrated, false)) return
+      val edit = prefs.edit().putBoolean(migrated, true)
+      if (prefs.getString(Keys.FORMAT, null) == "{category}, {title}, {text}") edit.remove(Keys.FORMAT)
+      edit.apply()
+    }
+
     /** Reads the settings from [prefs]. */
     @JvmStatic
     fun read(prefs: SharedPreferences): NotificationSettings {
+      migrateFormat(prefs)
       val d = NotificationSettings()
       fun b(key: String, default: Boolean) = prefs.getBoolean(key, default)
       fun i(key: String, default: Int) = int(prefs, key, default)

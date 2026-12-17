@@ -40,6 +40,10 @@ public class PauseFragment extends AdvancedSettingFragment {
   @Override
   public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
     super.onCreatePreferences(savedInstanceState, rootKey);
+    TwoStatePreference warning = findPreference(getString(R.string.pref_boot_warning_key));
+    if (warning != null) {
+      warning.setChecked(com.google.android.accessibility.talkback.BootWarning.enabled(requireContext()));
+    }
     powerKeyPause = findPreference(getString(R.string.pref_power_key_pause_key));
     powerKeyTimeout = findPreference(getString(R.string.pref_power_key_pause_timeout_key));
     boolean supported =

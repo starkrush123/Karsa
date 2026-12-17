@@ -76,4 +76,7 @@
     <string name="value_power_key_pause_timeout_200" tools:ignore="MissingTranslation">200 ms (Default)</string>
     <string name="value_power_key_pause_timeout_300" tools:ignore="MissingTranslation">300 ms</string>
     <string name="value_power_key_pause_timeout_400" tools:ignore="MissingTranslation">400 ms</string>
+    <string name="title_boot_warning">Warn me if Karsa is off after a restart</string>
+    <string name="summary_boot_warning">Speak a warning and show a notification that opens accessibility settings.</string>
+    <string name="boot_warning_message">Karsa is off. Open accessibility settings to turn it on.</string>
 </resources>

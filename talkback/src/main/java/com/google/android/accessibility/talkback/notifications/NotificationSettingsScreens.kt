@@ -154,6 +154,7 @@ abstract class NotificationXmlFragment(@XmlRes xml: Int, @StringRes private val 
   override fun getTitle(): CharSequence = getText(title)
 
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
+    NotificationSettings.migrateFormat(SharedPreferencesUtils.getSharedPreferences(requireContext()))
     super.onCreatePreferences(savedInstanceState, rootKey)
     val context = requireContext()
     prefs = SharedPreferencesUtils.getSharedPreferences(context)

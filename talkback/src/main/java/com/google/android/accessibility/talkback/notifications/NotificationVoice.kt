@@ -26,6 +26,8 @@ import android.provider.Settings
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.speech.tts.Voice
+import android.text.Spanned
+import com.google.android.accessibility.utils.SpannableUtils
 import androidx.annotation.MainThread
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.utils.SharedPreferencesUtils
@@ -493,15 +495,26 @@ class NotificationVoice(private val context: Context) {
     unstarted[request.id] = request
     val text = request.text.let { if (it.length > MAX_LENGTH) it.subSequence(0, MAX_LENGTH) else it }
     // With phrases on, long text is sent a sentence at a time, as Karsa's own speech sends it.
-    val starts =
+    val pause = FailoverTextToSpeech.clampPauseMs(
+      SharedPreferencesUtils.getSharedPreferences(context).getInt(
+        FailoverTextToSpeech.PREF_ITEM_PAUSE_MS_KEY, FailoverTextToSpeech.ITEM_PAUSE_MS_DEFAULT))
+    val breaks = if (text is Spanned && pause > 0) {
+      text.getSpans(0, text.length, SpannableUtils.IdentifierSpan::class.java)
+        .associate { text.getSpanEnd(it) to text.getSpanStart(it) }
+        .filterKeys { it in 1 until text.length }
+    } else emptyMap()
+    val chunks =
       if (profile.phrases) SpeechChunker.chunkStarts(text, request.locale ?: Locale.getDefault())
       else listOf(0)
+    val starts = (chunks.filterNot { index -> breaks.any { index in it.value until it.key } } + breaks.keys).distinct().sorted()
     if (starts.size > 1) LogUtils.d(TAG, "speak: %s in %d pieces", request.id, starts.size)
     for (i in starts.indices) {
       val last = i == starts.lastIndex
       val pieceId = if (starts.size == 1) request.id else "${request.id}_$i"
       pieces[pieceId] = Piece(request.id, first = i == 0, last = last)
-      val piece = text.subSequence(starts[i], if (last) text.length else starts[i + 1])
+      val end = starts.getOrNull(i + 1) ?: text.length
+      val piece = text.subSequence(starts[i], breaks[end] ?: end)
+      if (starts[i] in breaks) tts.playSilentUtterance(pause.toLong(), TextToSpeech.QUEUE_ADD, "${pieceId}_pause")
       val queueMode =
         if (i == 0 && request.flush) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
       if (tts.speak(piece, queueMode, params, pieceId) != TextToSpeech.SUCCESS) {

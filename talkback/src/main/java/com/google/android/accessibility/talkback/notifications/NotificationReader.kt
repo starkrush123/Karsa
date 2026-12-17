@@ -53,6 +53,7 @@ import com.google.android.accessibility.talkback.scripting.Scripts
 import com.google.android.accessibility.talkback.translation.AutomaticTranslation
 import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
 import com.google.android.accessibility.utils.SharedPreferencesUtils
+import com.google.android.accessibility.utils.SpannableUtils
 import com.google.android.accessibility.utils.output.FeedbackItem
 import com.google.android.accessibility.utils.output.SpeechController
 import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions
@@ -221,7 +222,16 @@ object NotificationReader {
           repeating.clear()
           return
         }
-        repeating.forEach { speak(it.copy(), repeat = true) }
+        repeating.forEach {
+          val copy = it.copy()
+          if (copy.decision.separators.isNotEmpty() && copy.text.toString() == copy.decision.text) {
+            val positions = copy.decision.separators
+            val start = positions.first()
+            val end = positions.getOrNull(1) ?: copy.text.length
+            copy.text = android.text.SpannableStringBuilder(copy.text).delete(start, end)
+          }
+          speak(copy, repeat = true)
+        }
         val minutes = repeating.first().settings.repeatMinutes
         if (minutes > 0) handler.postDelayed(this, minutes * 60_000L)
       }
@@ -583,7 +593,7 @@ object NotificationReader {
         .toString()
     val time = DateFormat.getTimeFormat(context).format(Date(info.postedAtMillis.takeIf { it > 0 } ?: System.currentTimeMillis()))
     val decision =
-      decider.decide(info, settings, stateReader.read(settings), System.currentTimeMillis(), categoryName, time)
+      decider.decide(info, settings, stateReader.read(settings), System.currentTimeMillis(), categoryName, time, context.getString(R.string.notification_now))
     var text: CharSequence = decision.text
     if (decision.read) {
       // Scripts that change spoken notifications see the text the settings made, also for one
@@ -615,6 +625,13 @@ object NotificationReader {
     if (!decision.read || text.isBlank()) {
       LogUtils.d(TAG, "Not reading a notification of %s: %s", packageName, decision.outcome)
       return
+    }
+    if (decision.separators.isNotEmpty() && text.toString() == decision.text) {
+      text = SpannableString(text).apply {
+        for (index in decision.separators) {
+          setSpan(SpannableUtils.IdentifierSpan(), index, index + 2, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
+      }
     }
     val readout = Readout(info, decision, text, settings)
     val next = { if (holdForTouch) holdForTouch(readout) else schedule(readout) }
@@ -1020,7 +1037,7 @@ object NotificationReader {
           onDone(readout, SpeechController.STATUS_INTERRUPTED)
           return@whenKarsaIsQuiet
         }
-        if (settings.soundBefore) feedback.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(R.raw.chime_down))
+        if (!repeat && settings.soundBefore) feedback.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(com.google.android.accessibility.utils.R.raw.window_state))
         // A translation is read in the voice profile's own voice, not one for its language.
         AudioDeviceRouter.instance?.ensureRouting()
         voice.speak(
@@ -1055,7 +1072,7 @@ object NotificationReader {
       }
       return
     }
-    speakInKarsaVoice(readout, flags, sound = settings.soundBefore)
+    speakInKarsaVoice(readout, flags, sound = !repeat && settings.soundBefore)
   }
 
   /**
@@ -1084,7 +1101,7 @@ object NotificationReader {
         )
     if (readout.translationChecked) options.setSpeechParams(AutomaticTranslation.untranslated())
     val speech = Feedback.speech(readout.text, options)
-    if (sound) speech.sound(R.raw.chime_down)
+    if (sound) speech.sound(com.google.android.accessibility.utils.R.raw.window_state)
     // Nothing is said while Karsa is paused.
     if (!feedback.returnFeedback(EVENT_ID_UNTRACKED, speech)) {
       LogUtils.d(TAG, "Not reading a notification of %s: Karsa's speech didn't take it", readout.info.packageName)

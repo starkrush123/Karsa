@@ -16,7 +16,6 @@
 package com.google.android.accessibility.talkback;
 
 import static com.google.android.accessibility.talkback.TalkBackExitController.TalkBackMistriggeringRecoveryType.TYPE_AUTOMATIC_TURNOFF_LOCKSCREEN;
-import static com.google.android.accessibility.talkback.TalkBackExitController.TalkBackMistriggeringRecoveryType.TYPE_AUTOMATIC_TURNOFF_SHUTDOWN;
 import static com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageId.PAGE_ID_WELCOME_TO_TALKBACK;
 import static com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED;
 import static com.google.android.accessibility.utils.output.SpeechController.QUEUE_MODE_UNINTERRUPTIBLE_BY_NEW_SPEECH_CAN_IGNORE_INTERRUPTS;
@@ -155,14 +154,6 @@ public class TalkBackExitController implements AccessibilityEventListener, Scree
       }
       default -> {}
     }
-  }
-
-  public void onShutDown() {
-    if (trainingState == null || !FeatureFlagReader.allowAutomaticTurnOff(service)) {
-      return;
-    }
-    LogUtils.d(TAG, "onShutDown: ");
-    turnOffTalkBackIfTutorialActive(TYPE_AUTOMATIC_TURNOFF_SHUTDOWN.getIndex());
   }
 
   @Override

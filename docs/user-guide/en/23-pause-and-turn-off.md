@@ -8,6 +8,10 @@ You can stop Karsa for a while in three ways:
 
 The settings for pausing and turning off are in **Pause and turn off**.
 
+In **Pause and turn off**, turn on **Warn me if Karsa is off after a restart** to hear a warning if Karsa was on and Android turned it off. Tap the notification to open accessibility settings. Some phones delay the warning until you unlock the phone or open Karsa.
+
+On Vivo phones, allow Karsa to start automatically under **Settings** > **Apps** > **Special app access** > **Autostart** and allow background use under **Battery**. Menu names vary. You can also try [](#display-wallpaper).
+
 ### Stop speech without pausing Karsa {#pause-speech}
 
 - **Pause or resume speech**, a two-finger tap by default, stops speech and continues it from where it stopped.

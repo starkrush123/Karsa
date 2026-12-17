@@ -64,9 +64,10 @@
     <!-- Heading of the settings for the text said for a notification. -->
     <string name="notification_category_said">What is said</string>
     <!-- Setting: the text said for a notification, with placeholders. -->
+    <string name="notification_now">Now</string>
     <string name="notification_format_title">Speech format</string>
     <!-- Message of the speech format dialog. Leave the placeholders in braces untranslated. -->
-    <string name="notification_format_message">Placeholders: {app}, {title}, {text}, {content} (the whole text), {bigtext}, {subtext}, {ticker}, {category} and {time}.</string>
+    <string name="notification_format_message">Placeholders: {app}, {now}, {title}, {text}, {content} (the whole text), {bigtext}, {subtext}, {ticker}, {category} and {time}.</string>
     <!-- Setting: what is said for a notification whose content is kept private, such as only the app name. -->
     <string name="notification_private_format_title">Private notifications say</string>
     <!-- Message of the private format dialog. Leave the placeholders in braces untranslated. -->

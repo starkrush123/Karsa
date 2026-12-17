@@ -47,7 +47,7 @@ A gesture, keyboard shortcut or key that you use while a notification is read st
 
 **Notifications** > **Reading notifications** sets what Karsa says for a notification and how. Under **What is said**:
 
-- **Speech format**: the text Karsa says for each notification, made of placeholders: `{app}`, `{title}`, `{text}`, `{content}` (the whole text), `{bigtext}`, `{subtext}`, `{ticker}`, `{category}` and `{time}`. The default is `{category}, {title}, {text}`.
+- **Speech format**: the text Karsa says for each notification, made of placeholders: `{app}`, `{title}`, `{text}`, `{content}` (the whole text), `{bigtext}`, `{subtext}`, `{ticker}`, `{category}` and `{time}`. The default is `{app}, {now}, {title}, {text}`. Karsa says “Now” between the app name and the message. The parts follow **Pause between item parts**. When it is off, Karsa uses commas.
 - **Private notifications say**: what Karsa says in place of the content of a private notification, with the placeholders `{app}`, `{category}` and `{time}`. The default is `{app}`.
 
 Under **Text**:
@@ -81,7 +81,7 @@ Under **Notifications** > **Reading notifications** > **Voice**:
 - **Voice profiles**: opens the voice profiles, where you make and change them. See [](#speech-voice-profiles).
 - **Read over Karsa's speech in a different voice**: see below. Off by default.
 - **Detect language**: says each notification in the language it is written in. It needs **Speech** > **Switch language automatically**. See [](#speech-languages). Off by default.
-- **Sound before notifications**: plays a sound before each notification. Off by default.
+- **Sound before notifications**: plays the window change sound before reading a new notification. On by default.
 
 Apps and rules can have a voice of their own. See [](#notifications-apps) and [](#notifications-rules).
 
