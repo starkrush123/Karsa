@@ -216,6 +216,37 @@ class ThemeCreationTest {
     assertEquals(brailleOpenFile, SoundThemes.effectiveSoundFile(SoundThemes.active(context, prefs), brailleOpened))
   }
 
+  @Test fun voiceOverPatternsFollowTheThemeAndRespectEditsAndMute() {
+    val prefs = context.getSharedPreferences("voiceover-haptics", Context.MODE_PRIVATE)
+    SoundThemes.activate(context, prefs, SoundThemes.VOICEOVER, saveCurrent = false)
+    val theme = SoundThemes.active(context, prefs)
+    val feedback = SoundThemes.feedback(context, prefs)
+    for (key in SoundThemes.soundFiles(theme).keys) {
+      val pattern = feedback.vibrations.getValue(key)
+      assertTrue(key, pattern.indexOf(-9998) >= 2)
+      assertTrue(key, pattern.indexOf(-9999) > pattern.indexOf(-9998) + 2)
+      assertTrue(key, pattern.size >= pattern.indexOf(-9999) + 4)
+    }
+    assertArrayEquals(
+      intArrayOf(0, 12, -9998, 5, 90, -9999, 7, 100, 0),
+      feedback.vibrations.getValue("focus"),
+    )
+    val muted = feedback.vibrationsPlaying(setOf("view_hovered_pattern"))
+    assertTrue(muted.getValue("focus").isEmpty())
+    assertTrue(muted.getValue("view_hovered_pattern").isEmpty())
+    assertFalse(SoundThemes.backedUp(context).any { it.id == theme.id })
+
+    java.io.File(theme.directory, SoundThemeManifest.FILE_NAME).writeText(
+      """{"name":"VoiceOver","vibrations":{"focus":"none","tick":{"pattern":[0,42]}}}"""
+    )
+    val edited = SoundThemes.feedback(context, prefs).vibrations
+    assertTrue(edited.getValue("focus").isEmpty())
+    assertArrayEquals(intArrayOf(0, 42), edited.getValue("tick"))
+    assertArrayEquals(feedback.vibrations.getValue("complete"), edited.getValue("complete"))
+    SoundThemes.activate(context, prefs, SoundThemes.BACKTALK, saveCurrent = false)
+    assertFalse("focus" in SoundThemes.feedback(context, prefs).vibrations)
+  }
+
   @Test fun builtInVoiceOverThemeIsInstalledCannotBeDeletedAndMigratesLegacyVo() {
     val prefs = context.getSharedPreferences("voiceover-migration", Context.MODE_PRIVATE)
     val installed = SoundThemes.installed(context)

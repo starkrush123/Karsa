@@ -311,6 +311,8 @@ Write a letter, several letters or a whole word anywhere on the screen. Strokes 
 
 Open **Typing** > **Handwriting keyboard**. To practice, choose **Start tutorial**, then open the keyboard in a regular text field with speech available. Turn off **Tutorial on first use** to skip the automatic lesson.
 
+When you pause Karsa yourself, the handwriting keyboard keeps using your Karsa voice. It stays quiet if you mute speech or Karsa pauses because another screen reader is active.
+
 **Speak when Karsa is off** uses the default Android voice and is off by default. The keyboard skips the tutorial if speech is unavailable. It keeps password text private. Turn off **Announce keyboard name** for a quieter start. **Read-back length** sets how many characters a two-finger tap reads before the cursor, from 50 to 500. The default is 200.
 
 **Hide screen** covers the app with a black background until you close the keyboard. System dialogs and bars can still appear.

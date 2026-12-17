@@ -115,6 +115,8 @@ Daftar **Getaran** juga memiliki tombol alih untuk getaran tanpa suara: **Pengum
 
 Tema suara adalah sekumpulan suara dan getaran yang menggantikan bawaan Karsa. Setiap tema juga memiliki setelan **Suara dan getaran kontrol**, **Audio 3D**, dan **Tetap ucapkan jenis kontrol** sendiri. Suara bawaan disebut tema **Karsa**, yang tidak dapat dihapus.
 
+Pada tema bawaan **VoiceOver**, Anda merasakan ketukan ringan saat fokus berpindah. Ketukan terasa lebih tegas pada tombol. Saat mencapai batas atau tindakan gagal, Anda merasakan dua ketukan.
+
 **Suara dan getaran** > **Tema suara** memiliki bagian berikut:
 
 - **Buat tema baru**: membuat tema baru. Lihat [](#sound-themes-create).

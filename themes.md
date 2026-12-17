@@ -239,7 +239,7 @@ The braille keyboard typing sounds (`braille_keyboard_character`, `braille_keybo
 
 `volume_change` plays at the volume of the stream that changed, such as media or ring, and not at
 the **Sound feedback volume**. A step while it plays starts it again. Without it, Karsa plays a
-generated tone. It has no vibration.
+generated tone. The built-in VoiceOver theme adds a light tap to each tone.
 
 The names are also shown in Karsa: in **Sounds**, selecting a sound shows its name after its
 title, such as "Click (tick)".

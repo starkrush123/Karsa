@@ -47,7 +47,10 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils
  * volume of the stream that changed too. The player is kept while steps follow each other, and
  * released shortly after its sound ends.
  */
-class VolumeChangeFeedback(private val context: Context) {
+class VolumeChangeFeedback(
+  private val context: Context,
+  private val feedbackController: FeedbackController,
+) {
   private val filter = VolumeChangeFilter()
   private val silentSpeechVolume = SilentSpeechVolume()
   private val gate = VolumeToneGate()
@@ -205,6 +208,7 @@ class VolumeChangeFeedback(private val context: Context) {
     if (!gate.tryStart(SystemClock.uptimeMillis(), TONE_MS + TONE_LATENCY_MS)) {
       return
     }
+    feedbackController.playHaptic(R.raw.volume_change, null)
     if (custom != null) {
       playCustomSound(stream, custom)
       return

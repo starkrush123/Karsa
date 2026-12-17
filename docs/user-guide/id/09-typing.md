@@ -311,6 +311,8 @@ Tulis satu huruf, beberapa huruf, atau satu kata utuh di mana saja di layar. Gor
 
 Buka **Mengetik** > **Keyboard tulisan tangan**. Untuk berlatih, pilih **Mulai tutorial**, lalu buka keyboard di kolom teks biasa saat suara tersedia. Nonaktifkan **Tutorial saat pertama digunakan** untuk melewati latihan awal.
 
+Saat Anda menjeda Karsa sendiri, keyboard tulisan tangan tetap memakai suara Karsa pilihan Anda. Keyboard tetap diam jika Anda membisukan ucapan atau Karsa dijeda karena pembaca layar lain aktif.
+
 **Bicarakan saat Karsa nonaktif** menggunakan suara bawaan Android. Opsi ini nonaktif secara bawaan. Keyboard melewati tutorial jika suara tidak tersedia dan merahasiakan isi kolom sandi. Nonaktifkan **Umumkan nama keyboard** jika Anda tidak ingin mendengar nama keyboard saat membukanya. **Panjang baca ulang** mengatur berapa banyak karakter sebelum kursor yang dibacakan saat Anda mengetuk dengan dua jari. Pilih antara 50 hingga 500 karakter. Bawaannya 200 karakter.
 
 **Sembunyikan layar** menutupi aplikasi dengan latar hitam hingga Anda menutup keyboard. Bilah dan dialog sistem masih bisa terlihat.

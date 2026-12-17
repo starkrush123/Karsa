@@ -474,6 +474,26 @@ object SoundThemes {
           ?: fallbackItem(item)?.let { effectiveSoundFile(theme, it) }
     }
 
+  // Keep shipped patterns out of the editable manifest and user backups.
+  private var voiceOverPatterns: Map<String, IntArray>? = null
+
+  @Synchronized
+  private fun voiceOverPatterns(context: Context): Map<String, IntArray> {
+    voiceOverPatterns?.let { return it }
+    return try {
+      val text = context.assets.open("voiceover_haptics.json").bufferedReader().use { it.readText() }
+      SoundThemeManifest.parse(text, VIBRATION_NAMES + VOLUME_CHANGE, VOICEOVER)
+        .vibrationPatterns()
+        .also { voiceOverPatterns = it }
+    } catch (e: IOException) {
+      LogUtils.w(TAG, "Cannot read VoiceOver haptics: %s", e)
+      emptyMap()
+    } catch (e: JSONException) {
+      LogUtils.w(TAG, "Invalid VoiceOver haptics: %s", e)
+      emptyMap()
+    }
+  }
+
   /**
    * The sounds and vibrations of the theme in use. An item with several sounds, like the circle
    * menu, plays its theme sound and vibration for all of them.
@@ -498,10 +518,11 @@ object SoundThemes {
         paths[fallback]?.let { paths[key] = it }
       }
     }
+    val overrides = theme.manifest.vibrationPatterns()
     val vibrations =
       SoundVibrations.playedAs(
-        theme.manifest.vibrationPatterns(),
-        IndividualFeedbackSettings.SOUNDS.associate { it.key to it.resourceNames },
+        if (theme.id == VOICEOVER) voiceOverPatterns(context) + overrides else overrides,
+        items.mapValues { it.value.resourceNames },
       )
     return ThemeFeedback(paths, vibrations)
   }

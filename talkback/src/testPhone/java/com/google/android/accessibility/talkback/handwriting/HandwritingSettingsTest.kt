@@ -61,12 +61,18 @@ class HandwritingSettingsTest {
   }
 
   @Test
-  fun standaloneSpeechNeverBypassesMuteOrPause() {
-    assertEquals(Source.SILENT, HandwritingSpeech.select(false, false, false, false))
-    assertEquals(Source.ANDROID, HandwritingSpeech.select(false, false, false, true))
-    assertEquals(Source.KARSA, HandwritingSpeech.select(true, true, false, true))
-    assertEquals(Source.SILENT, HandwritingSpeech.select(true, false, false, true))
-    assertEquals(Source.SILENT, HandwritingSpeech.select(true, true, true, true))
+  fun manualPauseUsesKarsaButNeverBypassesMuteOrAnotherReader() {
+    for (standalone in listOf(false, true)) {
+      assertEquals(Source.KARSA, HandwritingSpeech.select(true, true, false, standalone, false))
+      assertEquals(Source.PAUSED_KARSA, HandwritingSpeech.select(true, true, true, standalone, false))
+      assertEquals(Source.SILENT, HandwritingSpeech.select(true, true, true, standalone, true))
+      assertEquals(Source.SILENT, HandwritingSpeech.select(false, false, true, standalone, false))
+      for (paused in listOf(false, true)) {
+        assertEquals(Source.SILENT, HandwritingSpeech.select(true, false, paused, standalone, false))
+      }
+    }
+    assertEquals(Source.SILENT, HandwritingSpeech.select(false, false, false, false, false))
+    assertEquals(Source.ANDROID, HandwritingSpeech.select(false, false, false, true, false))
   }
 
   @Test

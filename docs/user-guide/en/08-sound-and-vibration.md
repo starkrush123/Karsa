@@ -115,6 +115,8 @@ The **Vibrations** list also has switches for vibrations without a sound: **Anno
 
 A sound theme is a set of sounds and vibrations that replace the built-in ones. Each theme also has its own **Control sounds and vibrations**, **3D audio** and **Still say the kind of control** settings. The built-in sounds are the **Karsa** theme, which can't be removed.
 
+The built-in **VoiceOver** theme gives you a light tap as focus moves. You feel a firmer tap on buttons and a distinct double tap at a boundary or when an action fails.
+
 **Sound and vibration** > **Sound themes** has these parts:
 
 - **Create new theme**: makes a new theme. See [](#sound-themes-create).

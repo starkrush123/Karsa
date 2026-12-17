@@ -30,6 +30,7 @@ internal class HandwritingSpeech(private val context: Context, private val unava
       active && HandwritingKeyboardHost.feedback != null && service?.speechController?.isMute == false,
       PauseController.isPaused(),
       prefs.getBoolean("hw_standalone", false),
+      PauseController.isPausedForOtherScreenReader(),
     )
   }
 
@@ -42,7 +43,7 @@ internal class HandwritingSpeech(private val context: Context, private val unava
   fun whenReady(action: () -> Unit) {
     when (source()) {
       Source.SILENT -> unavailable()
-      Source.KARSA -> action()
+      Source.KARSA, Source.PAUSED_KARSA -> action()
       Source.ANDROID -> {
         if (failed) return unavailable()
         if (ready) return action()
@@ -68,18 +69,24 @@ internal class HandwritingSpeech(private val context: Context, private val unava
   }
 
   fun speak(text: CharSequence) = whenReady {
-    if (source() == Source.KARSA) {
-      HandwritingKeyboardHost.feedback?.returnFeedback(
-        EVENT_ID_UNTRACKED,
-        Feedback.speech(
-          text,
-          SpeakOptions.create()
-            .setQueueMode(SpeechController.QUEUE_MODE_INTERRUPT)
-            .setFlags(FeedbackItem.FLAG_NO_HISTORY or FeedbackItem.FLAG_FORCE_FEEDBACK_ALL),
-        ),
-      )
-    } else if (engine?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "handwriting") != TextToSpeech.SUCCESS) {
-      fail()
+    val options =
+      SpeakOptions.create()
+        .setQueueMode(SpeechController.QUEUE_MODE_INTERRUPT)
+        .setFlags(FeedbackItem.FLAG_NO_HISTORY or FeedbackItem.FLAG_FORCE_FEEDBACK_ALL)
+    when (source()) {
+      Source.KARSA ->
+        HandwritingKeyboardHost.feedback?.returnFeedback(
+          EVENT_ID_UNTRACKED,
+          Feedback.speech(text, options),
+        )
+      // The pipeline drops all feedback during a manual pause.
+      Source.PAUSED_KARSA ->
+        TalkBackService.getInstance()?.speechController?.speak(text, EVENT_ID_UNTRACKED, options)
+      Source.ANDROID ->
+        if (engine?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "handwriting") != TextToSpeech.SUCCESS) {
+          fail()
+        }
+      Source.SILENT -> unavailable()
     }
   }
 
@@ -99,12 +106,19 @@ internal class HandwritingSpeech(private val context: Context, private val unava
     engine = null
   }
 
-  enum class Source { KARSA, ANDROID, SILENT }
+  enum class Source { KARSA, PAUSED_KARSA, ANDROID, SILENT }
 
   companion object {
-    fun select(connected: Boolean, audible: Boolean, paused: Boolean, standalone: Boolean) =
+    fun select(
+      connected: Boolean,
+      audible: Boolean,
+      paused: Boolean,
+      standalone: Boolean,
+      otherReader: Boolean,
+    ) =
       when {
-        paused -> Source.SILENT
+        otherReader -> Source.SILENT
+        paused -> if (connected && audible) Source.PAUSED_KARSA else Source.SILENT
         connected -> if (audible) Source.KARSA else Source.SILENT
         standalone -> Source.ANDROID
         else -> Source.SILENT
