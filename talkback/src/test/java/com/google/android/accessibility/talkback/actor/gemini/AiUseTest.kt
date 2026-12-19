@@ -47,6 +47,21 @@ class AiUseTest {
   }
 
   @Test
+  fun agentTextAndVisionCanOverrideAndResumeTheMainServiceIndependently() {
+    val prefs = withClaudeAndOpenAi()
+    AiUse.AGENT_TEXT.setChoice(prefs, AiProvider.OPENAI, "fast")
+    AiUse.AGENT_IMAGE.setChoice(prefs, AiProvider.OPENAI, "vision")
+    assertEquals("fast", AiUse.AGENT_TEXT.model(prefs))
+    assertEquals("vision", AiUse.AGENT_IMAGE.model(prefs))
+    AiUse.AGENT_TEXT.setChoice(prefs, null)
+    assertEquals(AiProvider.CLAUDE, AiUse.AGENT_TEXT.provider(prefs))
+    assertEquals(AiProvider.OPENAI, AiUse.AGENT_IMAGE.provider(prefs))
+    AiProvider.setActive(prefs, AiProvider.OPENAI)
+    assertEquals("openai-model", AiUse.AGENT_TEXT.model(prefs))
+    assertEquals("vision", AiUse.AGENT_IMAGE.model(prefs))
+  }
+
+  @Test
   fun eachUseHasItsOwnServiceAndModel() {
     val prefs = withClaudeAndOpenAi()
     AiUse.TRANSLATION.setChoice(prefs, AiProvider.OPENAI, " openai-mini ")

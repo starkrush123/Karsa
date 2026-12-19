@@ -1501,6 +1501,9 @@ public class GestureController {
       result =
           pipeline.returnFeedback(
               eventId, Feedback.performBrailleDisplayAction(TOGGLE_BRAILLE_DISPLAY_ON_OR_OFF));
+    } else if (action.equals(service.getString(R.string.shortcut_value_agent_voice))
+        || action.equals(service.getString(R.string.shortcut_value_agent_text))) {
+      service.getScreenAgent().toggle(action.equals(service.getString(R.string.shortcut_value_agent_voice)));
     } else if (action.equals(service.getString(R.string.shortcut_value_report_ai_response))) {
       result = AiResponseReport.open(service);
       if (!result) {

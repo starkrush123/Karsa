@@ -27,7 +27,7 @@ import com.google.protobuf.ByteString
  * Numbers the visible nodes of the window that holds a node, so that Gemini can refer to screen
  * elements by number and TalkBack can find the live nodes again.
  */
-class ScreenTree private constructor(private val nodes: List<AccessibilityNodeInfoCompat>) :
+class ScreenTree private constructor(internal val nodes: List<AccessibilityNodeInfoCompat>) :
   AccessibilityTree {
 
   /** One line per node that has content or can be acted on, for the Gemini prompt. */
@@ -132,7 +132,7 @@ class ScreenTree private constructor(private val nodes: List<AccessibilityNodeIn
           continue
         }
         nodes.add(current)
-        for (index in 0 until current.childCount) {
+        for (index in 0 until minOf(current.childCount, MAX_NODES - queue.size)) {
           current.getChild(index)?.let { queue.addLast(it) }
         }
       }

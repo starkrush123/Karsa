@@ -1,0 +1,31 @@
+<resources>
+    <string name="agent_voice">Start or stop AI agent task</string>
+    <string name="agent_text">Type AI agent task</string>
+    <string name="agent_text_model">AI agent for text</string>
+    <string name="agent_image_model">AI agent for images</string>
+    <string name="agent_run">Run task</string>
+    <string name="agent_continue">Continue</string>
+    <string name="agent_input">What should Karsa do?</string>
+    <string name="agent_listen_failed">Could not hear the task. Type it instead.</string>
+    <string name="agent_stopped">Task stopped.</string>
+    <string name="agent_complete">Task complete.</string>
+    <string name="agent_failed">Karsa could not verify this step. Check the screen.</string>
+    <string name="agent_changed">The screen changed. Please try again.</string>
+    <string name="agent_private">Task stopped to protect private information.</string>
+    <string name="agent_provider">Check the AI service and model in AI services.</string>
+    <string name="agent_network">The AI service did not return a usable answer.</string>
+    <string name="agent_capture">Karsa could not read the image on this screen.</string>
+    <string name="agent_budget">You reached the limit for this task. Allow up to 12 more requests, including up to 4 images?</string>
+    <string name="agent_allow_text">Send your task and relevant screen text to %1$s for this task? The service may charge for requests.</string>
+    <string name="agent_allow_image">Send task details and images to %1$s for this task? Karsa may send the entire app window. Images may include private information.</string>
+    <string name="agent_switch">The task switched to %1$s. Continue in this app?</string>
+    <string name="agent_confirm">Allow this action in %1$s?\n%2$s</string>
+    <string name="agent_tap">Tap %1$s</string>
+    <string name="agent_hold">Touch and hold %1$s</string>
+    <string name="agent_type">Enter “%1$s”</string>
+    <string name="agent_usage">%1$d requests, %2$d images.</string>
+    <string name="agent_tokens">%1$d tokens reported.</string>
+    <string name="agent_cost">OpenRouter reported %1$s credits.</string>
+    <string name="agent_ambiguous">More than one item matches. Which one do you mean?</string>
+    <string name="agent_submit">Submit “%1$s” with the keyboard? This may send a message.</string>
+</resources>

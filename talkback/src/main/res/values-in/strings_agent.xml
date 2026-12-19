@@ -1,0 +1,31 @@
+<resources>
+    <string name="agent_voice">Mulai atau hentikan tugas agen AI</string>
+    <string name="agent_text">Ketik tugas agen AI</string>
+    <string name="agent_text_model">Agen AI untuk teks</string>
+    <string name="agent_image_model">Agen AI untuk gambar</string>
+    <string name="agent_run">Jalankan tugas</string>
+    <string name="agent_continue">Lanjutkan</string>
+    <string name="agent_input">Apa yang ingin Anda lakukan?</string>
+    <string name="agent_listen_failed">Karsa tidak mendengar perintah. Ketik tugas Anda.</string>
+    <string name="agent_stopped">Tugas dihentikan.</string>
+    <string name="agent_complete">Tugas selesai.</string>
+    <string name="agent_failed">Karsa tidak dapat memastikan hasil langkah ini. Periksa layar.</string>
+    <string name="agent_changed">Layar berubah. Coba lagi.</string>
+    <string name="agent_private">Tugas dihentikan untuk melindungi informasi pribadi.</string>
+    <string name="agent_provider">Periksa layanan dan model di Layanan AI.</string>
+    <string name="agent_network">Layanan AI tidak memberikan jawaban yang dapat digunakan.</string>
+    <string name="agent_capture">Karsa tidak dapat membaca gambar di layar ini.</string>
+    <string name="agent_budget">Anda mencapai batas tugas ini. Izinkan hingga 12 permintaan tambahan, termasuk maksimal 4 gambar?</string>
+    <string name="agent_allow_text">Kirim tugas dan teks layar yang relevan ke %1$s selama tugas ini? Layanan tersebut mungkin mengenakan biaya.</string>
+    <string name="agent_allow_image">Kirim rincian tugas dan gambar ke %1$s selama tugas ini? Karsa dapat mengirim seluruh jendela aplikasi. Gambar bisa memuat informasi pribadi.</string>
+    <string name="agent_switch">Tugas beralih ke %1$s. Lanjutkan di aplikasi ini?</string>
+    <string name="agent_confirm">Izinkan tindakan ini di %1$s?\n%2$s</string>
+    <string name="agent_tap">Ketuk %1$s</string>
+    <string name="agent_hold">Sentuh lama %1$s</string>
+    <string name="agent_type">Masukkan “%1$s”</string>
+    <string name="agent_usage">%1$d permintaan, %2$d gambar.</string>
+    <string name="agent_tokens">Penyedia melaporkan %1$d token.</string>
+    <string name="agent_cost">OpenRouter melaporkan %1$s kredit.</string>
+    <string name="agent_ambiguous">Beberapa item cocok. Mana yang Anda maksud?</string>
+    <string name="agent_submit">Kirim “%1$s” lewat tombol keyboard? Tindakan ini bisa mengirim pesan.</string>
+</resources>

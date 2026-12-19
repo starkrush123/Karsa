@@ -27,6 +27,8 @@ import androidx.core.content.edit
 enum class AiUse(private val servicePref: String?, private val modelPref: String?) {
   /** Requests without a choice of their own, such as voice commands. */
   GENERAL(null, null),
+  AGENT_TEXT("pref_agent_text_service", "pref_agent_text_model"),
+  AGENT_IMAGE("pref_agent_image_service", "pref_agent_image_model"),
   /** Describe image, Describe screen, questions about them and Live recognition. */
   DESCRIPTIONS("pref_ai_descriptions_service", "pref_ai_descriptions_model"),
   /** Translation with the AI service option. */

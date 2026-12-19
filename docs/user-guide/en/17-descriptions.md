@@ -94,9 +94,19 @@ The **Live recognition** category has a command for each Live recognition mode, 
 
 For default gestures and keyboard shortcuts, see [](#appendix-gestures) and [](#appendix-keyboard-shortcuts).
 
+#### AI agent {#descriptions-agent}
+
+In **Commands**, assign a gesture to **Start or stop AI agent task** or add it to the Karsa menu. Say what you want to do, such as “Open YouTube and search for jazz”. Use **Type AI agent task** to write your request. Run either command again to stop.
+
+In **AI services**, **AI agent for text** and **AI agent for images** follow your main service by default. You can choose a different service and model for each. Choose a model that accepts images for the second one. When you use the on-device model, it handles both.
+
+Karsa can follow simple requests like “Scroll down” without asking an AI service. On Android 11 or later, Karsa can also find text in pictures and ask a visual model to locate an icon. Before sending screen text or images, Karsa asks for permission for this task. A screenshot can include private information from the whole app window.
+
+Check the app and target before you confirm a tap. Karsa asks before tapping a position in an image, entering text or taking an action it recognizes as sensitive. It can misidentify a control. If another app opens unexpectedly, you decide whether to continue. After 12 model requests or before sending a fifth image, Karsa asks whether to continue. The service may charge for each request.
+
 #### AI actions reading control {#descriptions-ai-actions}
 
-The **AI actions** reading control runs **Describe screen**, **Speak screen description**, **Ask about screen**, **Describe image**, **Speak image description**, **Ask about image**, **Share image of focused item** and **Share screenshot**, and with Karsa Pro, **Start or stop AI agent task** and **Type AI agent task**. It needs Android 11 or later.
+The **AI actions** reading control runs **Describe screen**, **Speak screen description**, **Ask about screen**, **Describe image**, **Speak image description**, **Ask about image**, **Share image of focused item** and **Share screenshot**, **Start or stop AI agent task** and **Type AI agent task**. It needs Android 11 or later.
 
 1. Choose the **AI actions** reading control.
 2. Swipe up or down to choose an action.

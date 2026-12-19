@@ -1179,6 +1179,10 @@ object Commands {
           R.string.title_share_screenshot,
           available = screenshots,
         )
+        if (!wear) {
+          gesture(R.string.shortcut_value_agent_voice, R.string.agent_voice)
+          gesture(R.string.shortcut_value_agent_text, R.string.agent_text)
+        }
         // Every AI response can be reported, whichever feature gave it.
         gesture(R.string.shortcut_value_report_ai_response, R.string.shortcut_report_ai_response)
       }

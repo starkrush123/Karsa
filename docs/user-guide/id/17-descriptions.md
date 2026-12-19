@@ -93,9 +93,19 @@ Kategori **Pengenalan langsung** memiliki perintah untuk setiap mode Pengenalan 
 
 Untuk gerakan dan pintasan keyboard default, lihat [](#appendix-gestures) dan [](#appendix-keyboard-shortcuts).
 
+#### Agen AI {#descriptions-agent}
+
+Di **Perintah**, tetapkan gerakan untuk **Mulai atau hentikan tugas agen AI** atau tambahkan perintah ini ke menu Karsa. Ucapkan tugas Anda, misalnya “Buka YouTube lalu cari musik jazz”. Gunakan **Ketik tugas agen AI** untuk menulis perintah. Jalankan salah satu perintah ini lagi untuk berhenti.
+
+Di **Layanan AI**, **Agen AI untuk teks** dan **Agen AI untuk gambar** mengikuti layanan utama secara bawaan. Anda bisa memilih layanan dan model yang berbeda untuk masing-masing. Untuk gambar, pilih model yang bisa membaca gambar. Jika Anda memakai model di perangkat, model itu menangani keduanya.
+
+Karsa bisa menjalankan perintah sederhana seperti “Gulir ke bawah” tanpa menghubungi layanan AI. Di Android 11 atau yang lebih baru, Karsa juga bisa mencari teks dalam gambar dan meminta model visual menemukan ikon. Sebelum mengirim teks layar atau gambar, Karsa meminta izin untuk tugas tersebut. Tangkapan layar dapat memuat informasi pribadi dari seluruh jendela aplikasi.
+
+Periksa aplikasi dan sasaran sebelum menyetujui ketukan. Karsa meminta konfirmasi sebelum mengetuk posisi dalam gambar, memasukkan teks, atau melakukan tindakan yang terdeteksi sensitif. Karsa bisa salah mengenali tombol. Jika aplikasi lain tiba-tiba terbuka, Anda bisa memilih untuk melanjutkan atau berhenti. Setelah 12 permintaan ke model atau sebelum mengirim gambar kelima, Karsa menanyakan apakah Anda ingin melanjutkan. Layanan AI bisa mengenakan biaya untuk setiap permintaan.
+
 #### Kontrol pembacaan Tindakan AI {#descriptions-ai-actions}
 
-Kontrol pembacaan **Tindakan AI** menjalankan **Deskripsikan layar**, **Ucapkan deskripsi layar**, **Tanyakan tentang layar**, **Deskripsikan gambar**, **Ucapkan deskripsi gambar**, **Tanyakan tentang gambar**, **Bagikan gambar item yang difokuskan**, dan **Bagikan screenshot**. Dengan Karsa Pro, kontrol ini juga menjalankan **Mulai atau hentikan tugas agen AI** dan **Ketik tugas agen AI**. Fitur ini memerlukan Android 11 atau versi lebih baru.
+Kontrol pembacaan **Tindakan AI** menjalankan **Deskripsikan layar**, **Ucapkan deskripsi layar**, **Tanyakan tentang layar**, **Deskripsikan gambar**, **Ucapkan deskripsi gambar**, **Tanyakan tentang gambar**, **Bagikan gambar item yang difokuskan**, dan **Bagikan screenshot**, **Mulai atau hentikan tugas agen AI** dan **Ketik tugas agen AI**. Fitur ini memerlukan Android 11 atau versi lebih baru.
 
 1. Pilih kontrol pembacaan **Tindakan AI**.
 2. Geser ke atas atau ke bawah untuk memilih tindakan.

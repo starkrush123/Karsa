@@ -17,6 +17,7 @@
 package com.google.android.accessibility.talkback.actor.gemini
 
 import android.content.Context
+import android.os.Build
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.preference.Preference
@@ -24,6 +25,7 @@ import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceGroup
 import com.google.android.accessibility.material.preference.AccessibilitySuitePreference
 import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.utils.FormFactorUtils
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 
 /**
@@ -36,6 +38,10 @@ object AiProviderPreferences {
   private const val KEY_PREFIX = "pref_ai_settings_"
   // The AI service row has order 0; the on-device model's rows come after the services' rows.
   private const val FIRST_ROW_ORDER = 1
+  private val agentRows = listOf(
+    Triple("agent_text", AiUse.AGENT_TEXT, R.string.agent_text_model),
+    Triple("agent_image", AiUse.AGENT_IMAGE, R.string.agent_image_model),
+  )
 
   /** Adds a row for each service to the [fragment]'s screen or category of services, if it has one. */
   @JvmStatic
@@ -46,6 +52,9 @@ object AiProviderPreferences {
       true
     }
     addRows(category, fragment.requireContext())
+    for ((key, use, title) in agentRows) {
+      category.findPreference<Preference>(key)?.let { AiUsePreference.setUp(fragment, it, use, title) }
+    }
     refresh(fragment)
   }
 
@@ -61,6 +70,18 @@ object AiProviderPreferences {
    */
   @JvmStatic
   fun addRows(category: PreferenceGroup, context: Context) {
+    if (!FormFactorUtils.isAndroidWear()) {
+      for ((name, use, label) in agentRows) {
+        if (use == AiUse.AGENT_IMAGE && Build.VERSION.SDK_INT < Build.VERSION_CODES.R) continue
+        if (category.findPreference<Preference>(name) != null) continue
+        category.addPreference(AccessibilitySuitePreference(context).apply {
+          key = name
+          order = 80 + use.ordinal
+          isPersistent = false
+          setTitle(label)
+        })
+      }
+    }
     for (provider in AiProvider.entries) {
       if (provider == AiProvider.NONE) continue
       if (category.findPreference<Preference>(KEY_PREFIX + provider.id) != null) continue
@@ -87,6 +108,9 @@ object AiProviderPreferences {
   fun refresh(fragment: PreferenceFragmentCompat) {
     val context = fragment.context ?: return
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+    for ((key, use) in agentRows) {
+      fragment.findPreference<Preference>(key)?.let { AiUsePreference.refresh(it, use) }
+    }
     val active = AiProvider.active(prefs)
     fragment.findPreference<Preference>(KEY_CHOICE)?.summary =
       if (active.isReady(prefs)) context.getString(active.label)

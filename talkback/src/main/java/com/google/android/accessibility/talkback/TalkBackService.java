@@ -154,6 +154,7 @@ import com.google.android.accessibility.talkback.actor.search.UniversalSearchAct
 import com.google.android.accessibility.talkback.actor.search.UniversalSearchManager;
 import com.google.android.accessibility.talkback.actor.voicecommands.VoiceCommandActor;
 import com.google.android.accessibility.talkback.actor.voicecommands.VoiceCommandProcessor;
+import com.google.android.accessibility.talkback.agent.ScreenAgent;
 import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics.PeriodicDataProvider;
 import com.google.android.accessibility.talkback.audio.AudioDeviceRouter;
 import com.google.android.accessibility.talkback.audio.AccessibilityAudioWatcher;
@@ -846,6 +847,11 @@ public class TalkBackService extends AccessibilityServiceCompat
 
   /** Speech recognition wrapper for voice commands */
   private VoiceCommandActor voiceCommandActor;
+  private final ScreenAgent screenAgent = new ScreenAgent(this);
+
+  public ScreenAgent getScreenAgent() {
+    return screenAgent;
+  }
 
   /** Processor for voice commands */
   private VoiceCommandProcessor voiceCommandProcessor;
@@ -1145,6 +1151,7 @@ public class TalkBackService extends AccessibilityServiceCompat
 
   @Override
   public void onDestroy() {
+    screenAgent.stop();
     AppGestures.setFrontAppRefresh(null);
     AppGestures.setSystemUiActive(null);
     if (userInterface != null) {
@@ -1372,6 +1379,7 @@ public class TalkBackService extends AccessibilityServiceCompat
           TouchLock.onScreenChanged(isInteractive);
           GestureHelpMode.onScreenChanged(isInteractive);
           if (!isInteractive) {
+            screenAgent.stop();
             onTouchExplorationEnded();
           }
         });
@@ -1764,6 +1772,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     if (scriptHost != null) {
       scriptHost.onAccessibilityEvent(event);
     }
+    screenAgent.onEvent(event, windowStateChangeType == AccessibilityWindowInfo.TYPE_APPLICATION);
     ScreenElements.onAccessibilityEvent(event);
     if (audioDeviceRouter != null && ServicePowerPolicy.shouldEnsureAudioRoutingOnEvent(eventType)) {
       audioDeviceRouter.ensureRouting();
@@ -2021,6 +2030,7 @@ public class TalkBackService extends AccessibilityServiceCompat
       powerKeyPauseController.setActive(isServiceActive());
     }
     if (newState != ServiceStateListener.SERVICE_STATE_ACTIVE) {
+      screenAgent.stop();
       LiveRecognition.stop();
       MacroRunner.stop();
       RecentAppSteps.stop();
@@ -6210,6 +6220,7 @@ public class TalkBackService extends AccessibilityServiceCompat
       volumeKeyCommands.setScreenOffAllowed(!paused && isServiceActive());
     }
     if (paused) {
+      screenAgent.stop();
       // A hidden screen would stay black while paused Karsa can't show it again.
       dimScreenController.suspend();
       if (volumeKeyCommands != null) {
