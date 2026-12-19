@@ -73,6 +73,7 @@ class ScreenAgent(private val service: TalkBackService) {
         AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED, AccessibilityEvent.TYPE_WINDOWS_CHANGED,
         AccessibilityEvent.TYPE_VIEW_SCROLLED, AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED,
         AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED -> it.changed()
+        else -> Unit
       }
     }
   }
@@ -255,7 +256,13 @@ class ScreenAgent(private val service: TalkBackService) {
           val old = previousFrame!!
           previousFrame = null
           capture(screen) { fresh ->
-            if (fresh.bitmap.sameAs(old.bitmap)) finish(R.string.agent_failed) else advance(screen)
+            worker.execute {
+              val unchanged = fresh.bitmap.sameAs(old.bitmap)
+              later(0) {
+                if (unchanged) finish(R.string.agent_failed)
+                else checked(screen)?.let(::advance)
+              }
+            }
           }
         } else finish(R.string.agent_failed)
         return
@@ -379,8 +386,13 @@ class ScreenAgent(private val service: TalkBackService) {
       val description = string(if (hold) R.string.agent_hold else R.string.agent_tap, label)
       ask(string(R.string.agent_confirm, pkg, description)) {
         capture(screen) { currentFrame ->
-          if (!frame.matches(currentFrame, x, y)) finish(R.string.agent_changed)
-          else execute(screen, target) { gesture(x, y, x, y, hold) }
+          worker.execute {
+            val matches = frame.matches(currentFrame, x, y)
+            later(0) {
+              if (!matches) finish(R.string.agent_changed)
+              else if (checked(screen) != null) execute(screen, target) { gesture(x, y, x, y, hold) }
+            }
+          }
         }
       }
     }

@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="agent_voice">Start or stop AI agent task</string>
     <string name="agent_text">Type AI agent task</string>
     <string name="agent_text_model">AI agent for text</string>
