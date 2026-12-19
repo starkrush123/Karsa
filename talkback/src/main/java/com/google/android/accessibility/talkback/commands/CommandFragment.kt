@@ -208,7 +208,6 @@ class CommandFragment : TalkbackBaseFragment() {
     }
   }
 
-  /** Adds Run command, which leaves Karsa settings and runs [command] in the app shown before. */
   private fun addRun(command: Commands.Command) {
     preferenceScreen.addPreference(
       AccessibilitySuitePreference(requireContext()).apply {
@@ -225,12 +224,14 @@ class CommandFragment : TalkbackBaseFragment() {
     )
   }
 
-  /**
-   * Leaves Karsa settings, bringing back the app shown before, and runs [command] there once that
-   * app is in front.
-   */
   private fun runCommand(command: Commands.Command) {
     val value = command.value
+    // Agent tasks can target the settings screen itself.
+    if (value == getString(R.string.shortcut_value_agent_voice) ||
+      value == getString(R.string.shortcut_value_agent_text)) {
+      TalkBackService.getInstance()?.performCommand(value)
+      return
+    }
     requireActivity().moveTaskToBack(true)
     Handler(Looper.getMainLooper())
       .postDelayed({ TalkBackService.getInstance()?.performCommand(value) }, RUN_DELAY_MS)

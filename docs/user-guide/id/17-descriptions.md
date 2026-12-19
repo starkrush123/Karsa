@@ -99,7 +99,7 @@ Di **Perintah**, tetapkan gerakan untuk **Mulai atau hentikan tugas agen AI** at
 
 Di **Layanan AI**, **Agen AI untuk teks** dan **Agen AI untuk gambar** mengikuti layanan utama secara bawaan. Anda bisa memilih layanan dan model yang berbeda untuk masing-masing. Untuk gambar, pilih model yang bisa membaca gambar. Jika Anda memakai model di perangkat, model itu menangani keduanya.
 
-Karsa bisa menjalankan perintah sederhana seperti “Gulir ke bawah” tanpa menghubungi layanan AI. Di Android 11 atau yang lebih baru, Karsa juga bisa mencari teks dalam gambar dan meminta model visual menemukan ikon. Sebelum mengirim teks layar atau gambar, Karsa meminta izin untuk tugas tersebut. Tangkapan layar dapat memuat informasi pribadi dari seluruh jendela aplikasi.
+Karsa bisa menjalankan perintah sederhana seperti “Buka beranda” atau “Buka aplikasi Shopee” tanpa menghubungi layanan AI. Jika beberapa aplikasi cocok, pilih satu dari daftar. Untuk tugas yang lebih panjang, coba “Buka Shopee lalu cari sepatu”. Di Android 11 atau yang lebih baru, Karsa juga bisa mencari teks dalam gambar dan meminta model visual menemukan ikon. Sebelum mengirim teks layar atau gambar, Karsa meminta izin untuk tugas tersebut. Tangkapan layar dapat memuat informasi pribadi dari seluruh jendela aplikasi.
 
 Periksa aplikasi dan sasaran sebelum menyetujui ketukan. Karsa meminta konfirmasi sebelum mengetuk posisi dalam gambar, memasukkan teks, atau melakukan tindakan yang terdeteksi sensitif. Karsa bisa salah mengenali tombol. Jika aplikasi lain tiba-tiba terbuka, Anda bisa memilih untuk melanjutkan atau berhenti. Setelah 12 permintaan ke model atau sebelum mengirim gambar kelima, Karsa menanyakan apakah Anda ingin melanjutkan. Layanan AI bisa mengenakan biaya untuk setiap permintaan.
 

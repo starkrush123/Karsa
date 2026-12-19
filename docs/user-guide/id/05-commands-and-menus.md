@@ -90,7 +90,7 @@ Selama **Lakukan gerakan** menunggu, gerakan berikutnya diambil untuk perintah t
 
 Layar perintah memiliki item dan grup berikut:
 
-- **Jalankan perintah**: menutup setelan Karsa, sehingga aplikasi yang ditampilkan sebelumnya muncul kembali, lalu menjalankan perintah di sana setelah satu detik. Hanya tersedia saat Karsa aktif.
+- **Jalankan perintah**: memulai tugas agen AI di setelan Karsa. Untuk perintah lain, Karsa kembali ke aplikasi sebelumnya dan menjalankan perintah di sana setelah satu detik. Hanya tersedia saat Karsa aktif.
 - **Tambahkan ke menu Karsa**: menambahkan perintah di akhir menu Karsa. Selama perintah ada di menu Karsa atau salah satu submenunya, item ini menjadi **Hapus dari menu Karsa**, yang mengeluarkannya dari menu Karsa dan submenunya. Menu kustom tidak diubah. Lihat [](#commands-edit-menu).
 - **Label tombol**: hanya untuk **Aktifkan tombol konfirmasi** dan **Aktifkan tombol batal**, yaitu label yang dicari perintah tersebut. Lihat [](#commands-button-commands).
 - **Gerakan**: gerakan yang menjalankan perintah. Untuk menghapusnya, pilih gerakan, lalu pilih **Hapus gerakan**.

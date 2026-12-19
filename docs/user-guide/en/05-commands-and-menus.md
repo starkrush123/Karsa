@@ -91,7 +91,7 @@ While **Perform gesture** waits, the next gesture is taken for the command and d
 
 The command screen has these items and groups:
 
-- **Run command**: closes Karsa settings, which brings back the app shown before, and runs the command there after one second. Available only while Karsa is on.
+- **Run command**: starts an AI agent task in Karsa settings. For other commands, Karsa returns to the previous app and runs the command there after one second. Available only while Karsa is on.
 - **Add to Karsa menu**: adds the command at the end of the Karsa menu. While the command is in the Karsa menu or one of its submenus, the item is **Remove from Karsa menu**, which takes it out of the Karsa menu and its submenus. Custom menus aren't changed. See [](#commands-edit-menu).
 - **Button labels**: only for **Activate confirm button** and **Activate cancel button**, the labels that the command looks for. See [](#commands-button-commands).
 - **Gestures**: the gestures that run the command. To remove one, choose it, then **Remove gesture**.

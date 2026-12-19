@@ -20,9 +20,10 @@ internal class AgentScreen(
 ) {
   val labels = nodes.map { (it.contentDescription ?: it.text)?.toString()?.trim().orEmpty() }
   val blocked = nodes.indices.any {
-    nodes[it].isPassword || AgentPlan.privateText(labels[it]) ||
-      AgentPlan.privateText(nodes[it].hintText?.toString().orEmpty()) ||
-      AgentPlan.privateText(nodes[it].text?.toString().orEmpty())
+    val node = nodes[it]
+    node.isPassword || AgentPlan.blocked(labels[it], node.isEditable) ||
+      AgentPlan.privateText(node.hintText?.toString().orEmpty()) ||
+      AgentPlan.blocked(node.text?.toString().orEmpty(), node.isEditable)
   }
   val rows = buildString {
     for ((i, node) in nodes.withIndex()) {
@@ -37,14 +38,17 @@ internal class AgentScreen(
         if (node.className?.endsWith("ImageView") == true) append(" image")
       }
       if (label.isNotBlank() || flags.isNotEmpty()) {
-        append(i).append(flags).append(' ').appendLine(JSONObject.quote(label.take(64)))
+        append(i).append(flags).append(' ').appendLine(JSONObject.quote(AgentPlan.redact(label).take(64)))
       }
     }
   }
   private val fields = nodes.filter { it.isEditable }.map { it.text?.toString()?.hashCode() }
   val fingerprint = listOf(pkg, window, bounds, labels, rows, fields, nodes.map { it.rect() }).hashCode()
 
-  fun unique(text: String): List<Int> = labels.indices.filter { labels[it].equals(text, true) }
+  fun matches(text: String, hold: Boolean): List<Int> =
+    labels.indices.filter { nodes[it].isEnabled && labels[it].equals(text, true) }
+      .distinctBy { nodes[it].actionable(hold) ?: nodes[it] }
+      .sortedWith(compareBy({ nodes[it].rect().top }, { nodes[it].rect().left }))
 
   companion object {
     fun read(service: AccessibilityService, lastWindow: Int, lastPackage: String?): AgentScreen? {
@@ -59,6 +63,15 @@ internal class AgentScreen(
       return AgentScreen(pkg, active.id, bounds, nodes)
     }
   }
+}
+
+internal fun AccessibilityNodeInfoCompat.actionable(hold: Boolean): AccessibilityNodeInfoCompat? {
+  var candidate = this
+  repeat(5) {
+    if (if (hold) candidate.isLongClickable else candidate.isClickable) return candidate
+    candidate = candidate.parent ?: return null
+  }
+  return null
 }
 
 internal fun AccessibilityNodeInfoCompat.rect() = Rect().also(::getBoundsInScreen)

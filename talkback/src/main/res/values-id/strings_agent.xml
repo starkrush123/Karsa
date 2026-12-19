@@ -28,4 +28,6 @@
     <string name="agent_cost">OpenRouter melaporkan %1$s kredit.</string>
     <string name="agent_ambiguous">Beberapa item cocok. Mana yang Anda maksud?</string>
     <string name="agent_submit">Kirim “%1$s” lewat tombol keyboard? Tindakan ini bisa mengirim pesan.</string>
+    <string name="agent_no_app">Karsa tidak menemukan aplikasi bernama %1$s.</string>
+    <string name="agent_item">%1$d. %2$s</string>
 </resources>

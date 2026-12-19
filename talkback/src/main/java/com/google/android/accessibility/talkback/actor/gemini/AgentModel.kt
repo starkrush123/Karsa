@@ -11,13 +11,19 @@ import java.util.concurrent.Executor
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.TimeUnit
 import okhttp3.Call
+import okhttp3.OkHttpClient
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONArray
 import org.json.JSONObject
 
-internal class AgentModel(context: Context, private val worker: ExecutorService, private val main: Executor) {
+internal class AgentModel(
+  context: Context,
+  private val worker: ExecutorService,
+  client: OkHttpClient?,
+  private val main: Executor,
+) {
   private val app = context.applicationContext
   private val prefs = SharedPreferencesUtils.getSharedPreferences(app)
   private val local by lazy {
@@ -25,7 +31,7 @@ internal class AgentModel(context: Context, private val worker: ExecutorService,
     LocalGemmaRunner(manager::llm, manager::currentLlm, worker, OnlineAiHttpClient.client.dispatcher.executorService, main) {}
   }
   private val http by lazy {
-    OnlineAiHttpClient.client.newBuilder().retryOnConnectionFailure(false).followRedirects(false)
+    (client ?: OnlineAiHttpClient.client).newBuilder().retryOnConnectionFailure(false).followRedirects(false)
       .callTimeout(35, TimeUnit.SECONDS).build()
   }
 

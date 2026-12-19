@@ -65,6 +65,9 @@ class AgentPlanTest {
     assertFalse(original.rows.contains("never send"))
     field.text = "new value"
     assertFalse(original.fingerprint == screen().fingerprint)
+    field.text = "123456"
+    assertTrue(screen().blocked)
+    field.text = "hidden"
     field.isPassword = true
     assertTrue(screen().blocked)
   }

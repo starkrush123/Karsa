@@ -28,4 +28,6 @@
     <string name="agent_cost">OpenRouter reported %1$s credits.</string>
     <string name="agent_ambiguous">More than one item matches. Which one do you mean?</string>
     <string name="agent_submit">Submit “%1$s” with the keyboard? This may send a message.</string>
+    <string name="agent_no_app">Karsa could not find an app named %1$s.</string>
+    <string name="agent_item">%1$d. %2$s</string>
 </resources>

@@ -1,5 +1,9 @@
 package com.google.android.accessibility.talkback.agent
 
+import com.google.android.accessibility.talkback.actor.voicecommands.VoiceContacts
+import com.google.android.accessibility.talkback.actor.voicecommands.VoiceGrammar
+import com.google.android.accessibility.talkback.gesture.OpenAppActions
+import java.util.Locale
 import org.json.JSONObject
 
 internal data class Step(
@@ -29,7 +33,7 @@ internal class Budget {
 
 internal object AgentPlan {
   private val secret = Regex(
-    """(?i)\b(password|passcode|pin|otp|cvv|cvc|kata sandi|sandi|one.time (code|password)|verification code|kode (verifikasi|keamanan)|security code|credit card|kartu kredit|recovery phrase|api key|kunci api)\b|(?:\d[ -]?){13,19}|\b\d{4,8}\b"""
+    """(?i)\b(password|passcode|pin|otp|cvv|cvc|kata sandi|sandi|one.time (code|password)|verification code|kode (verifikasi|keamanan)|security code|credit card|kartu kredit|recovery phrase|api key|kunci api)\b|(?:\d[ -]?){13,19}"""
   )
   private val risky = Regex(
     """(?i)send|submit|post\b|publish|share|delete|remove|erase|clear|pay|buy|order|transfer|confirm|accept|allow|grant|install|subscribe|call\b|dial|save|reset|purchase|checkout|agree|sign|upload|kirim|bagikan|unggah|hapus|bersih|bayar|beli|pesan|konfirmasi|terima|setuju|izin|pasang|langgan|telepon|panggil|simpan|keluar|masuk|lanjutkan"""
@@ -41,7 +45,15 @@ internal object AgentPlan {
   private val open = Regex("""(?i)(?:buka|open|launch)\s+(?:aplikasi )?(.+)""")
   private val compound = Regex("""(?i)[,;\n]|\b(and|then|lalu|terus|kemudian|dan|setelah itu)\b""")
 
-  fun privateText(text: String) = secret.containsMatchIn(text)
+  private val code = Regex("""\b\d{4,8}\b""")
+
+  fun privateText(text: String) = secret.containsMatchIn(text) || code.containsMatchIn(text)
+
+  fun blocked(text: String, editable: Boolean) =
+    secret.containsMatchIn(text) || (editable && code.containsMatchIn(text))
+
+  // A year or price can look like a passcode. Keep these digits out of model requests.
+  fun redact(text: String) = code.replace(text, "…")
 
   fun confirm(label: String, task: String, visual: Boolean): Boolean =
     visual || label.isBlank() || risky.containsMatchIn(label) ||
@@ -50,24 +62,45 @@ internal object AgentPlan {
   fun mentions(task: String, label: String): Boolean =
     label.isNotBlank() && Regex("(?i)(?<![\\p{L}\\p{N}])" + Regex.escape(label) + "(?![\\p{L}\\p{N}])").containsMatchIn(task)
 
+  fun apps(installed: List<OpenAppActions.App>, name: String): List<OpenAppActions.App> {
+    val query = VoiceGrammar.normalize(name, Locale.ROOT)
+    if (query.isEmpty()) return emptyList()
+    var best = 0
+    val matches = linkedMapOf<String, OpenAppActions.App>()
+    for (app in installed) {
+      val score = VoiceContacts.score(VoiceGrammar.normalize(app.label, Locale.ROOT), query)
+      if (score == 0 || score < best) continue
+      val pkg = OpenAppActions.packageName(app.value) ?: continue
+      if (score > best) {
+        matches.clear()
+        best = score
+      }
+      if (matches.size < 32) matches.putIfAbsent(pkg, app)
+    }
+    return matches.values.toList()
+  }
+
   fun firstApp(task: String): Step? {
     val end = compound.find(task)?.range?.first ?: return null
-    return local(task.take(end))?.takeIf { it.action == "open" }
+    return local(task.take(end))?.takeIf { it.action == "open" || it.action == "home" }
   }
 
   fun local(task: String): Step? {
-    val text = task.trim().trimEnd('.', '!')
+    if ('\n' in task) return null
+    val text = task.trim().trimEnd('.', '!', '?').replace(Regex("""\s+"""), " ")
     val target = tap.matchEntire(text)
     if (compound.containsMatchIn(target?.groupValues?.get(2) ?: text)) return null
     return when (text.lowercase()) {
       "back", "go back", "kembali" -> Step("back")
-      "home", "go home", "beranda", "ke beranda" -> Step("home")
+      "home", "go home", "open home", "home screen", "open home screen", "go to home screen",
+      "beranda", "ke beranda", "buka beranda", "kembali ke beranda", "layar utama",
+      "ke layar utama", "buka layar utama", "kembali ke layar utama" -> Step("home")
       "scroll down", "gulir ke bawah", "gulir bawah" -> Step("down")
       "scroll up", "gulir ke atas", "gulir atas" -> Step("up")
       "swipe left", "geser ke kiri" -> Step("left")
       "swipe right", "geser ke kanan" -> Step("right")
       else -> {
-        open.matchEntire(text)?.let { return Step("open", text = it.groupValues[1]) }
+        open.matchEntire(text)?.let { return Step("open", text = it.groupValues[1].trim('"', '“', '”')) }
         val match = target ?: return null
         Step(if (' ' in match.groupValues[1]) "hold" else "tap", text = match.groupValues[2].trim('"', '“', '”'))
       }
