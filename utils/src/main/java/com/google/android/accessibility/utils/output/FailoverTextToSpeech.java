@@ -314,12 +314,16 @@ public class FailoverTextToSpeech {
 
   public static final String PREF_DEVICE_EFFECTS = "pref_prioritize_device_effects";
 
+  static boolean usesDeviceEffectsPreference(int usage) {
+    return usage == AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY
+        || usage == AudioAttributes.USAGE_MEDIA;
+  }
+
   public static int playbackMode(Context context, int usage) {
     boolean phone = lowLatencyAudioDefault(context);
     SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(context);
     if (!prefs.getBoolean(PREF_LOW_LATENCY_AUDIO_KEY, phone)
-        || (usage == AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY
-            && prefs.getBoolean(PREF_DEVICE_EFFECTS, phone))) {
+        || (usesDeviceEffectsPreference(usage) && prefs.getBoolean(PREF_DEVICE_EFFECTS, phone))) {
       return AudioTrack.PERFORMANCE_MODE_NONE;
     }
     return AudioTrack.PERFORMANCE_MODE_LOW_LATENCY;
@@ -622,7 +626,7 @@ public class FailoverTextToSpeech {
           speakInPhrases = sharedPrefs.getBoolean(key, SPEAK_IN_PHRASES_DEFAULT);
         } else if (PREF_DEVICE_EFFECTS.equals(key)) {
           applyAudioAttributes();
-          LowLatencyAudio.remakeAccessibilityTrack();
+          LowLatencyAudio.remakeDeviceEffectsTracks();
         } else if (PREF_LOW_LATENCY_AUDIO_KEY.equals(key)) {
           boolean wasOn = lowLatencyAudio;
           lowLatencyAudio =

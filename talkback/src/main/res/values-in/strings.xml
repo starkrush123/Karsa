@@ -1679,7 +1679,7 @@
     <string name="title_pref_low_latency_audio">Audio latensi rendah</string>
     <string name="summary_pref_low_latency_audio">Kurangi jeda sebelum ucapan dan bunyi mulai terdengar. Nonaktifkan jika suara terputus-putus.</string>
     <string name="title_pref_prioritize_device_effects">Utamakan efek audio perangkat</string>
-    <string name="summary_pref_prioritize_device_effects">Izinkan ponsel menerapkan efek yang didukung pada ucapan dan bunyi dengan volume aksesibilitas. Suara mungkin terdengar sedikit lebih lambat.</string>
+    <string name="summary_pref_prioritize_device_effects">Izinkan ponsel menerapkan efek yang didukung pada ucapan dan bunyi dengan volume aksesibilitas atau media. Suara mungkin terdengar sedikit lebih lambat.</string>
     <string name="value_focus_delay_150ms_default">0,15 detik (default)</string>
     <string name="value_focus_delay_300ms">0,3 detik</string>
     <string name="title_pref_lift_to_activate">Angkat untuk mengaktifkan</string>

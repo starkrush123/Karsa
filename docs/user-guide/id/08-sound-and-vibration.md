@@ -286,7 +286,7 @@ Kontrol pembacaan **Volume ucapan** beralih di antara volume-volume ini, dan kon
 
 **Output audio** > **Audio latensi rendah** membantu ucapan dan bunyi terdengar lebih cepat. Secara default, setelan ini aktif di ponsel dan tablet serta nonaktif di jam tangan. Nonaktifkan jika suara terputus-putus.
 
-**Output audio** > **Utamakan efek audio perangkat** aktif secara default di ponsel dan tablet. Saat Anda memakai volume aksesibilitas, Karsa mengizinkan ponsel menerapkan efek yang tersedia untuk output tersebut. Beberapa ponsel hanya menerapkan efek pada media atau saat memakai headphone. Agar respons lebih cepat, nonaktifkan setelan ini dan biarkan **Audio latensi rendah** tetap aktif.
+**Output audio** > **Utamakan efek audio perangkat** aktif secara default di ponsel dan tablet. Saat Anda memakai volume aksesibilitas atau media, Karsa mengizinkan ponsel menerapkan efek yang tersedia untuk output tersebut. Beberapa ponsel hanya menerapkan efek pada media atau saat memakai headphone. Agar respons lebih cepat, nonaktifkan setelan ini dan biarkan **Audio latensi rendah** tetap aktif.
 
 - Audio latensi rendah mendukung ucapan di Android 11 dan lebih baru. Di versi lebih lama, hanya suara yang menggunakannya.
 - Ucapan diputar dengan cara biasa selama panggilan, sesaat setelah panggilan dimulai atau berakhir, saat aplikasi merekam dengan mikrofon, serta pada mesin ucapan yang memutar audionya sendiri.

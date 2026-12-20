@@ -1454,8 +1454,10 @@ class LowLatencyAudio private constructor(
     }
 
     @JvmStatic
-    fun remakeAccessibilityTrack() {
-      synchronized(instances) { instances[AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY] }?.remake()
+    fun remakeDeviceEffectsTracks() {
+      for (player in players()) {
+        if (FailoverTextToSpeech.usesDeviceEffectsPreference(player.attributes.usage)) player.remake()
+      }
     }
 
     /** Whether a player sends its track to the media output, away from the earpiece. */

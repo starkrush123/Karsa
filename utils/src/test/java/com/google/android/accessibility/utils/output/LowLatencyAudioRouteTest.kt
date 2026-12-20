@@ -54,18 +54,18 @@ class LowLatencyAudioRouteTest {
 
   @Test
   @Config(sdk = [26, 34])
-  fun deviceEffects_defaultToAccessibilityOnly() {
+  fun deviceEffects_applyToAccessibilityAndMedia() {
     val context = RuntimeEnvironment.getApplication()
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
-    val accessibility = AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY
     fun mode(usage: Int) = FailoverTextToSpeech.playbackMode(context, usage)
-    assertEquals(AudioTrack.PERFORMANCE_MODE_NONE, mode(accessibility))
-    assertEquals(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY, mode(AudioAttributes.USAGE_MEDIA))
+    val outputs = listOf(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY, AudioAttributes.USAGE_MEDIA)
+    for (usage in outputs) assertEquals(AudioTrack.PERFORMANCE_MODE_NONE, mode(usage))
     assertEquals(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY, mode(AudioAttributes.USAGE_VOICE_COMMUNICATION))
+    assertEquals(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY, mode(AudioAttributes.USAGE_NOTIFICATION_RINGTONE))
     prefs.edit().putBoolean(FailoverTextToSpeech.PREF_DEVICE_EFFECTS, false).apply()
-    assertEquals(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY, mode(accessibility))
+    for (usage in outputs) assertEquals(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY, mode(usage))
     prefs.edit().putBoolean(FailoverTextToSpeech.PREF_LOW_LATENCY_AUDIO_KEY, false).apply()
-    assertEquals(AudioTrack.PERFORMANCE_MODE_NONE, mode(accessibility))
+    for (usage in outputs) assertEquals(AudioTrack.PERFORMANCE_MODE_NONE, mode(usage))
   }
 
   @Test
