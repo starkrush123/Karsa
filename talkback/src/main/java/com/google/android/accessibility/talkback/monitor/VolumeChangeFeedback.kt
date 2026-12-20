@@ -308,10 +308,11 @@ class VolumeChangeFeedback(
   private fun startTrack(stream: Int): AudioTrack? {
     var created: AudioTrack? = null
     try {
+      val usage = volumeToneUsage(stream)
       val samples = tone
       val newTrack =
         AudioTrack.Builder()
-          .setAudioAttributes(FeedbackController.feedbackAttributes(volumeToneUsage(stream)))
+          .setAudioAttributes(FeedbackController.feedbackAttributes(usage))
           .setAudioFormat(
             AudioFormat.Builder()
               .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
@@ -321,7 +322,7 @@ class VolumeChangeFeedback(
           )
           .setBufferSizeInBytes(samples.size * Short.SIZE_BYTES)
           .setTransferMode(AudioTrack.MODE_STATIC)
-          .setPerformanceMode(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY)
+          .setPerformanceMode(FailoverTextToSpeech.playbackMode(context, usage))
           .build()
       created = newTrack
       val written = newTrack.write(samples, 0, samples.size)

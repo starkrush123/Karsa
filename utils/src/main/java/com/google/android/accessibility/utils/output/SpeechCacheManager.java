@@ -63,7 +63,7 @@ public class SpeechCacheManager {
     workerHandler = new Handler(workerlooper);
     speechCachePlayer =
         new AudioTrackSpeechCachePlayer(
-            new HandlerExecutor(workerHandler), () -> FailoverTextToSpeech.speechUsage(context));
+            new HandlerExecutor(workerHandler), context.getApplicationContext());
     speechFilesRootDirectory = new File(context.getFilesDir().getPath(), DIRECTORY_CACHE);
     if (speechFilesRootDirectory.exists()) {
       // In case the file is not deleted accidentally,always delete the files.

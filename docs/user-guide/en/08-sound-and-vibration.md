@@ -284,9 +284,11 @@ The **Speech volume** reading control switches between these volumes, and the **
 
 ### Low-latency audio {#sound-low-latency}
 
-**Audio output** > **Low-latency audio** plays Karsa sounds and speech through the fastest audio path of the device, so they start sooner. It's on by default on phones and tablets and off by default on watches. If speech or sounds break up or sound wrong, turn it off.
+**Audio output** > **Low-latency audio** helps speech and sounds start sooner. It’s on by default on phones and tablets and off on watches. Turn it off if audio breaks up.
 
-- Speech uses the fast path on Android 11 and later. On earlier versions, only sounds use it.
+**Audio output** > **Prioritize device audio effects** is on by default on phones and tablets. When you use accessibility volume, Karsa lets your phone apply the effects it supports for that output. Some phones apply effects only to media or headphones. For a faster response, turn this setting off and leave **Low-latency audio** on.
+
+- Low-latency audio supports speech on Android 11 and later. On earlier versions, only sounds use it.
 - Speech plays the usual way during calls, shortly after a call starts or ends, while an app records with the microphone, and with speech engines that play their own audio.
 - Resuming speech mid-word after a pause needs **Low-latency audio**. See [](#speech-pause). With it off, voice effects work only where the device supports them as an audio effect. See [](#voice-effects).
 

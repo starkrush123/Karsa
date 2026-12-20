@@ -52,7 +52,10 @@ import kotlin.math.abs
  * sound or speech. While an app records from the microphone, the track stays active and pauses as
  * soon as what it played has been heard (100 ms), so apps such as Gemini can hear the user.
  */
-class LowLatencyAudio private constructor(context: Context, private val attributes: AudioAttributes) {
+class LowLatencyAudio private constructor(
+  private val context: Context,
+  private val attributes: AudioAttributes,
+) {
   /** Output frames per second. */
   val sampleRate: Int
 
@@ -943,10 +946,13 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
 
   private fun play(output: AudioTrack): Boolean =
     try {
-      if (output.preferredDevice?.id != detour?.id) {
+      val startingPlayback = output.playState != AudioTrack.PLAYSTATE_PLAYING
+      if (attributes.usage == AudioAttributes.USAGE_VOICE_COMMUNICATION) {
+        if (startingPlayback) preferEarpiece(output, context)
+      } else if (output.preferredDevice?.id != detour?.id) {
         output.setPreferredDevice(detour)
       }
-      if (output.playState != AudioTrack.PLAYSTATE_PLAYING) {
+      if (startingPlayback) {
         output.play()
         trackStartedAt = SystemClock.uptimeMillis()
         starting = true
@@ -1055,7 +1061,7 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
             .setChannelMask(AudioFormat.CHANNEL_OUT_STEREO)
             .build()
         )
-        .setPerformanceMode(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY)
+        .setPerformanceMode(FailoverTextToSpeech.playbackMode(context, attributes.usage))
         .setTransferMode(AudioTrack.MODE_STREAM)
         .setBufferSizeInBytes(minBytes)
         .build()
@@ -1067,7 +1073,12 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
             { routed ->
               fitBuffer(routed as AudioTrack)
               ROUTES.execute {
-                LogUtils.d(TAG, "Track on %s", describe(routed.routedDevice))
+                if (routed !== track || released) return@execute
+                if (Build.VERSION.SDK_INT >= 36) {
+                  LogUtils.d(TAG, "Track on %s", routed.routedDevices.joinToString { describe(it) })
+                } else {
+                  LogUtils.d(TAG, "Track on %s", describe(routed.routedDevice))
+                }
                 followMedia()
               }
             },
@@ -1118,13 +1129,18 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
   private fun followMedia() {
     if (released || broken) return
     val am = audioManager ?: return
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
     val output = track ?: return
+    // A deliberately selected earpiece is not a stuck accessibility route after a call.
+    if (attributes.usage == AudioAttributes.USAGE_VOICE_COMMUNICATION) {
+      preferEarpiece(output, context)
+      return
+    }
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
     val target =
       try {
         val ours = am.getAudioDevicesForAttributes(attributes).firstOrNull()?.type
         val media = am.getAudioDevicesForAttributes(MEDIA_ATTRIBUTES).firstOrNull()
-        val routed = output.routedDevice?.type
+        val routed = routedType(output)
         val send =
           sendToMedia(am.mode, ours, routed, media?.type, stickyDetour, detour != null)
         stickyDetour =
@@ -1310,6 +1326,47 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
     private fun localOutput(outputs: List<AudioDeviceInfo>): AudioDeviceInfo? =
       LOCAL_OUTPUTS.firstNotNullOfOrNull { type -> outputs.find { it.isSink && it.type == type } }
 
+    private fun routedType(output: AudioTrack): Int? {
+      if (Build.VERSION.SDK_INT < 36) return output.routedDevice?.type
+      val devices = output.routedDevices
+      return devices.firstOrNull { it.type == AudioDeviceInfo.TYPE_REMOTE_SUBMIX }?.type
+        ?: devices.firstOrNull()?.type
+    }
+
+    @JvmStatic
+    fun preferEarpiece(output: AudioTrack, context: Context) {
+      val audio = context.getSystemService(AudioManager::class.java) ?: return
+      try {
+        val devices = audio.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
+        val target =
+          if (shouldPreferEarpiece(audio.mode, devices.map { it.type })) {
+            devices.firstOrNull { it.type == AudioDeviceInfo.TYPE_BUILTIN_EARPIECE }
+          } else if (
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+              CapturePolicy.keepsOffCasts(SharedPreferencesUtils.getSharedPreferences(context)) &&
+              (audio.getAudioDevicesForAttributes(output.audioAttributes).any {
+                it.type == AudioDeviceInfo.TYPE_REMOTE_SUBMIX
+              } || routedType(output) == AudioDeviceInfo.TYPE_REMOTE_SUBMIX)
+          ) {
+            localOutput(devices.toList())
+          } else null
+        if (output.preferredDevice?.id != target?.id && !output.setPreferredDevice(target)) {
+          LogUtils.w(TAG, "Cannot select %s", describe(target))
+        }
+      } catch (e: RuntimeException) {
+        LogUtils.w(TAG, "Cannot select call output: %s", e)
+      }
+    }
+
+    internal fun shouldPreferEarpiece(mode: Int, devices: List<Int>): Boolean =
+      mode == AudioManager.MODE_NORMAL &&
+        AudioDeviceInfo.TYPE_BUILTIN_EARPIECE in devices &&
+        devices.none {
+          (it in LOCAL_OUTPUTS && it != AudioDeviceInfo.TYPE_BUILTIN_SPEAKER) ||
+            it == AudioDeviceInfo.TYPE_BLUETOOTH_SCO ||
+            it == AudioDeviceInfo.TYPE_USB_DEVICE
+        }
+
     // Preferred outputs while casting, headphones and hearing aids before the phone speaker.
     private val LOCAL_OUTPUTS =
       listOf(
@@ -1388,6 +1445,17 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
       val players = synchronized(instances) { instances.values.toList() }
       LogUtils.d(TAG, "A call ended, making %d low-latency tracks again", players.size)
       for (player in players) player.remake()
+    }
+
+    // Drop buffered speech and the old output preference when the volume stream changes.
+    @JvmStatic
+    fun releaseUsage(usage: Int) {
+      synchronized(instances) { instances.remove(usage) }?.shutdown()
+    }
+
+    @JvmStatic
+    fun remakeAccessibilityTrack() {
+      synchronized(instances) { instances[AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY] }?.remake()
     }
 
     /** Whether a player sends its track to the media output, away from the earpiece. */

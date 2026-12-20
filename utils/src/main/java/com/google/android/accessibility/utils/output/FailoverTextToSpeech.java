@@ -38,6 +38,7 @@ import android.content.res.Configuration;
 import android.database.ContentObserver;
 import android.media.AudioAttributes;
 import android.media.AudioManager;
+import android.media.AudioTrack;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.HandlerThread;
@@ -309,6 +310,19 @@ public class FailoverTextToSpeech {
    */
   public static boolean lowLatencyAudioDefault(Context context) {
     return !context.getPackageManager().hasSystemFeature(PackageManager.FEATURE_WATCH);
+  }
+
+  public static final String PREF_DEVICE_EFFECTS = "pref_prioritize_device_effects";
+
+  public static int playbackMode(Context context, int usage) {
+    boolean phone = lowLatencyAudioDefault(context);
+    SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(context);
+    if (!prefs.getBoolean(PREF_LOW_LATENCY_AUDIO_KEY, phone)
+        || (usage == AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY
+            && prefs.getBoolean(PREF_DEVICE_EFFECTS, phone))) {
+      return AudioTrack.PERFORMANCE_MODE_NONE;
+    }
+    return AudioTrack.PERFORMANCE_MODE_LOW_LATENCY;
   }
 
   /** Engines that gave no audio when synthesizing to a file, which speak the usual way. */
@@ -606,11 +620,15 @@ public class FailoverTextToSpeech {
           LowLatencyAudio.followMediaAll();
         } else if (PREF_SPEAK_IN_PHRASES_KEY.equals(key)) {
           speakInPhrases = sharedPrefs.getBoolean(key, SPEAK_IN_PHRASES_DEFAULT);
+        } else if (PREF_DEVICE_EFFECTS.equals(key)) {
+          applyAudioAttributes();
+          LowLatencyAudio.remakeAccessibilityTrack();
         } else if (PREF_LOW_LATENCY_AUDIO_KEY.equals(key)) {
           boolean wasOn = lowLatencyAudio;
           lowLatencyAudio =
               sharedPrefs.getBoolean(
                   key, lowLatencyAudioDefault(FailoverTextToSpeech.this.context));
+          applyAudioAttributes();
           if (wasOn && !lowLatencyAudio) {
             turnOffLowLatencyAudio();
           } else if (!wasOn && lowLatencyAudio) {
@@ -2661,6 +2679,7 @@ public class FailoverTextToSpeech {
   public void speakWithoutLowLatencyAudio() {
     if (lowLatencyAudio) {
       lowLatencyAudio = false;
+      applyAudioAttributes();
       turnOffLowLatencyAudio();
     }
   }
@@ -3713,12 +3732,14 @@ public class FailoverTextToSpeech {
       return;
     }
     int usage = speechUsage(context);
+    boolean fast =
+        lowLatencyAudio && playbackMode(context, usage) == AudioTrack.PERFORMANCE_MODE_LOW_LATENCY;
     tts.setAudioAttributes(
         CapturePolicy.applyTo(
                 new AudioAttributes.Builder()
                     .setUsage(usage)
                     .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                    .setFlags(AudioAttributes.FLAG_LOW_LATENCY),
+                    .setFlags(fast ? AudioAttributes.FLAG_LOW_LATENCY : 0),
                 SharedPreferencesUtils.getSharedPreferences(context))
             .build());
   }

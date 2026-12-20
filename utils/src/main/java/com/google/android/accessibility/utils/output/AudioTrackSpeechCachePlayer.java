@@ -5,6 +5,7 @@ import static android.media.AudioFormat.ENCODING_PCM_32BIT;
 import static android.media.AudioFormat.ENCODING_PCM_8BIT;
 import static android.media.AudioFormat.ENCODING_PCM_FLOAT;
 
+import android.content.Context;
 import android.media.AudioAttributes;
 import android.media.AudioFormat;
 import android.media.AudioTrack;
@@ -21,7 +22,6 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executor;
 import java.util.concurrent.LinkedBlockingQueue;
-import java.util.function.IntSupplier;
 
 /**
  * Loads WAV files into memory and plays them using AudioTrack. For now we don't support {@link
@@ -64,20 +64,15 @@ public class AudioTrackSpeechCachePlayer extends SpeechCachePlayer {
 
   private final Thread thread;
 
-  /** The audio usage of speech, read for each sound, so that it follows the chosen volume. */
-  private final IntSupplier usage;
+  private final Context context;
+  // Android can grant a different mode from the one requested.
+  private int requestedMode;
 
   private final Object lock = new Object();
 
-  /**
-   * Creates an {@link AudioTrackSpeechCachePlayer} with the given maximum speech rate.
-   *
-   * @param callbackExecutor the executor to dispatch playback state callbacks.
-   * @param usage the audio usage of speech
-   */
-  public AudioTrackSpeechCachePlayer(Executor callbackExecutor, IntSupplier usage) {
+  public AudioTrackSpeechCachePlayer(Executor callbackExecutor, Context context) {
     super(callbackExecutor);
-    this.usage = usage;
+    this.context = context;
     thread = new Thread(new MessageLoop(), "speechCachePlaybackThread");
     thread.start();
   }
@@ -188,12 +183,14 @@ public class AudioTrackSpeechCachePlayer extends SpeechCachePlayer {
             + ", Encoding: "
             + audioFormatEncoding
             + ")");
+    int usage = FailoverTextToSpeech.speechUsage(context);
+    int mode = FailoverTextToSpeech.playbackMode(context, usage);
     AudioTrack.Builder builder =
         new AudioTrack.Builder()
             .setAudioAttributes(
                 new AudioAttributes.Builder()
                     .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                    .setUsage(usage.getAsInt())
+                    .setUsage(usage)
                     .build())
             .setAudioFormat(
                 new AudioFormat.Builder()
@@ -203,7 +200,7 @@ public class AudioTrackSpeechCachePlayer extends SpeechCachePlayer {
                     .build())
             .setBufferSizeInBytes(bufferSize)
             .setTransferMode(AudioTrack.MODE_STREAM)
-            .setPerformanceMode(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY);
+            .setPerformanceMode(mode);
     AudioTrack newAudioTrack;
     try {
       newAudioTrack = builder.build();
@@ -231,6 +228,7 @@ public class AudioTrackSpeechCachePlayer extends SpeechCachePlayer {
         sampleRate,
         channelConfig,
         audioFormatEncoding);
+    requestedMode = mode;
     return newAudioTrack;
   }
 
@@ -310,6 +308,14 @@ public class AudioTrackSpeechCachePlayer extends SpeechCachePlayer {
   @Override
   public boolean playSpeech(SpeechInfo speechInfo, PlaybackStateListener playStateCallback) {
     AudioTrack track = getAudioTrack();
+    int usage = FailoverTextToSpeech.speechUsage(context);
+    if (track != null
+        && (track.getAudioAttributes().getUsage() != usage
+            || requestedMode != FailoverTextToSpeech.playbackMode(context, usage))) {
+      stopSpeechInternal(track);
+      releaseAudioTrack(/* resetAudioFormat= */ false);
+      track = null;
+    }
     if (!isAudioTrackReady(track)) {
       LogUtils.w(TAG, "playSpeech --AudioTrack is not ready, try to reinitialize");
       track = initializeAudioTrack();
@@ -328,6 +334,9 @@ public class AudioTrackSpeechCachePlayer extends SpeechCachePlayer {
       return false;
     }
 
+    if (usage == AudioAttributes.USAGE_VOICE_COMMUNICATION) {
+      LowLatencyAudio.preferEarpiece(track, context);
+    }
     track.setVolume(speechInfo.volume);
     SpeechPlaybackItem currentItem =
         new AudioTrackPlaybackItem(

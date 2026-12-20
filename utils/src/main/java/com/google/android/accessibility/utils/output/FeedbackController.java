@@ -979,7 +979,9 @@ public class FeedbackController {
     if (attributes.getUsage() == sFeedbackAttributes.getUsage()) {
       return;
     }
+    int previousUsage = sFeedbackAttributes.getUsage();
     sFeedbackAttributes = attributes;
+    LowLatencyAudio.releaseUsage(previousUsage);
     releaseSoundPool();
     // Whether sounds reach headphones is asked again, for the new kind of audio.
     mHeadphonesCheckedAt = 0;

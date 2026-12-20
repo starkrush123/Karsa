@@ -1677,7 +1677,9 @@
     <string name="value_rotor_step_45">45 derajat</string>
     <string name="value_rotor_step_60">60 derajat</string>
     <string name="title_pref_low_latency_audio">Audio latensi rendah</string>
-    <string name="summary_pref_low_latency_audio">Putar suara dan ucapan Karsa melalui jalur audio tercepat di ponsel, sehingga Anda dapat mendengarnya lebih cepat. Matikan jika ucapan atau suara terputus-putus atau terdengar salah.</string>
+    <string name="summary_pref_low_latency_audio">Kurangi jeda sebelum ucapan dan bunyi mulai terdengar. Nonaktifkan jika suara terputus-putus.</string>
+    <string name="title_pref_prioritize_device_effects">Utamakan efek audio perangkat</string>
+    <string name="summary_pref_prioritize_device_effects">Izinkan ponsel menerapkan efek yang didukung pada ucapan dan bunyi dengan volume aksesibilitas. Suara mungkin terdengar sedikit lebih lambat.</string>
     <string name="value_focus_delay_150ms_default">0,15 detik (default)</string>
     <string name="value_focus_delay_300ms">0,3 detik</string>
     <string name="title_pref_lift_to_activate">Angkat untuk mengaktifkan</string>

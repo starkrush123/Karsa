@@ -16,7 +16,9 @@
 
 package com.google.android.accessibility.utils.output
 
+import android.media.AudioAttributes
 import android.media.AudioDeviceInfo
+import android.media.AudioTrack
 import android.media.AudioDeviceInfo.TYPE_BLUETOOTH_A2DP
 import android.media.AudioDeviceInfo.TYPE_BLUETOOTH_SCO
 import android.media.AudioDeviceInfo.TYPE_BUILTIN_EARPIECE
@@ -25,16 +27,47 @@ import android.media.AudioManager.MODE_IN_CALL
 import android.media.AudioManager.MODE_IN_COMMUNICATION
 import android.media.AudioManager.MODE_NORMAL
 import com.google.android.accessibility.utils.output.LowLatencyAudio.Companion.sendToMedia
+import com.google.android.accessibility.utils.SharedPreferencesUtils
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class LowLatencyAudioRouteTest {
+  @Test
+  fun selectedEarpiece_respectsCallsAndHeadsets() {
+    val builtIn = listOf(TYPE_BUILTIN_EARPIECE, TYPE_BUILTIN_SPEAKER)
+    assertTrue(LowLatencyAudio.shouldPreferEarpiece(MODE_NORMAL, builtIn))
+    assertFalse(LowLatencyAudio.shouldPreferEarpiece(MODE_IN_CALL, builtIn))
+    assertFalse(LowLatencyAudio.shouldPreferEarpiece(MODE_IN_COMMUNICATION, builtIn))
+    assertFalse(LowLatencyAudio.shouldPreferEarpiece(MODE_NORMAL, listOf(TYPE_BUILTIN_SPEAKER)))
+    for (headset in listOf(TYPE_BLUETOOTH_A2DP, TYPE_BLUETOOTH_SCO, AudioDeviceInfo.TYPE_WIRED_HEADSET)) {
+      assertFalse(LowLatencyAudio.shouldPreferEarpiece(MODE_NORMAL, builtIn + headset))
+    }
+  }
+
+  @Test
+  @Config(sdk = [26, 34])
+  fun deviceEffects_defaultToAccessibilityOnly() {
+    val context = RuntimeEnvironment.getApplication()
+    val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+    val accessibility = AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY
+    fun mode(usage: Int) = FailoverTextToSpeech.playbackMode(context, usage)
+    assertEquals(AudioTrack.PERFORMANCE_MODE_NONE, mode(accessibility))
+    assertEquals(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY, mode(AudioAttributes.USAGE_MEDIA))
+    assertEquals(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY, mode(AudioAttributes.USAGE_VOICE_COMMUNICATION))
+    prefs.edit().putBoolean(FailoverTextToSpeech.PREF_DEVICE_EFFECTS, false).apply()
+    assertEquals(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY, mode(accessibility))
+    prefs.edit().putBoolean(FailoverTextToSpeech.PREF_LOW_LATENCY_AUDIO_KEY, false).apply()
+    assertEquals(AudioTrack.PERFORMANCE_MODE_NONE, mode(accessibility))
+  }
+
   @Test
   fun earpieceAfterCallWithEarbuds_goesToEarbuds() {
     assertTrue(sendToMedia(MODE_NORMAL, TYPE_BUILTIN_EARPIECE, null, TYPE_BLUETOOTH_A2DP, false))
