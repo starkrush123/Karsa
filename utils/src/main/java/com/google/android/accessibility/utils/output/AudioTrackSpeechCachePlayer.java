@@ -66,6 +66,7 @@ public class AudioTrackSpeechCachePlayer extends SpeechCachePlayer {
 
   private final Context context;
   // Android can grant a different mode from the one requested.
+  private int requestedUsage;
   private int requestedMode;
 
   private final Object lock = new Object();
@@ -228,6 +229,7 @@ public class AudioTrackSpeechCachePlayer extends SpeechCachePlayer {
         sampleRate,
         channelConfig,
         audioFormatEncoding);
+    requestedUsage = usage;
     requestedMode = mode;
     return newAudioTrack;
   }
@@ -310,7 +312,7 @@ public class AudioTrackSpeechCachePlayer extends SpeechCachePlayer {
     AudioTrack track = getAudioTrack();
     int usage = FailoverTextToSpeech.speechUsage(context);
     if (track != null
-        && (track.getAudioAttributes().getUsage() != usage
+        && (requestedUsage != usage
             || requestedMode != FailoverTextToSpeech.playbackMode(context, usage))) {
       stopSpeechInternal(track);
       releaseAudioTrack(/* resetAudioFormat= */ false);

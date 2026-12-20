@@ -4485,8 +4485,8 @@
     <string name="title_pref_low_latency_audio">Low-latency audio</string>
     <!-- Reduce delays: summary of the low-latency audio switch. [CHAR LIMIT=NONE] -->
     <string name="summary_pref_low_latency_audio">Reduce the delay before speech and sounds start. Turn this off if audio breaks up.</string>
-    <string name="title_pref_prioritize_device_effects">Prioritize device audio effects</string>
-    <string name="summary_pref_prioritize_device_effects">Let your phone apply supported effects to speech and sounds at accessibility volume. You may hear them a little later.</string>
+    <string name="title_pref_prioritize_device_effects" tools:ignore="MissingTranslation">Prioritize device audio effects</string>
+    <string name="summary_pref_prioritize_device_effects" tools:ignore="MissingTranslation">Let your phone apply supported effects to speech and sounds at accessibility volume. You may hear them a little later.</string>
 
     <!-- Label for touch explore time out. [CHAR LIMIT=NONE]-->
     <string name="value_touch_explore_time_out_150ms">0.15 seconds</string>
