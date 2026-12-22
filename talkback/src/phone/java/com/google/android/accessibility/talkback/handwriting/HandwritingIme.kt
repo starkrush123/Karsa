@@ -255,6 +255,7 @@ class HandwritingIme : InputMethodService() {
         maxPointers = maxOf(maxPointers, event.pointerCount)
       }
       MotionEvent.ACTION_MOVE -> {
+        if (event.pointerCount <= 0) return
         lastX = event.getX(0)
         lastY = event.getY(0)
         if (maxPointers > 1) return

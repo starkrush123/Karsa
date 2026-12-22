@@ -641,8 +641,16 @@ public class CustomLabelManager extends TalkBackLabelManager {
 
     // We must immediately destroy registered receivers to prevent a leak,
     // as the context backing this registration is to be invalidated.
-    context.unregisterReceiver(refreshReceiver);
-    context.unregisterReceiver(localeChangedReceiver);
+    try {
+      context.unregisterReceiver(refreshReceiver);
+    } catch (IllegalArgumentException ignored) {
+      // Already unregistered or never registered.
+    }
+    try {
+      context.unregisterReceiver(localeChangedReceiver);
+    } catch (IllegalArgumentException ignored) {
+      // Already unregistered or never registered.
+    }
 
     // We cannot shutdown resources related to the database until all tasks
     // have completed. Flip the flag to indicate a client of this manager

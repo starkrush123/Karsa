@@ -148,7 +148,7 @@ object Updater {
     val service = context as? TalkBackService
     var initialized = false
     fun onUnlocked() {
-      if (!context.getSystemService(UserManager::class.java).isUserUnlocked) return
+      if (context.getSystemService(UserManager::class.java)?.isUserUnlocked != true) return
       if (!initialized) {
         initialized = true
         UpdateWorker.schedule(context)
@@ -248,7 +248,7 @@ object Updater {
       if (existing > update.build) return
       if (existing != update.build || !ready.isFile) {
         val network = context.getSystemService(ConnectivityManager::class.java)
-        if (network.isActiveNetworkMetered) return
+        if (network?.isActiveNetworkMetered != false) return
         val file = download(context, update.downloadUrl, update.apiDownloadUrl, update.size, null, stopped)
         try {
           verifyAutomatic(context, file, update.build)
@@ -308,7 +308,7 @@ object Updater {
       val apk = readyFile(context)
       verifyAutomatic(context, apk, build)
       if (stopped() || !autoInstall(context)) return
-      if (context.getSystemService(PowerManager::class.java).isInteractive) throw IOException("Screen on")
+      if (context.getSystemService(PowerManager::class.java)?.isInteractive == true) throw IOException("Screen on")
       try {
         installApk(context, apk, null, build, stopped)
       } catch (e: SecurityException) {
@@ -334,8 +334,8 @@ object Updater {
     if (!state.getBoolean(NEEDS_APPROVAL, false) || !autoInstall(context) ||
       build <= BuildConfig.COMMIT_COUNT || manualInstallDialogRef?.get() != null ||
       System.currentTimeMillis() < state.getLong(NEXT_PROMPT, 0) ||
-      !service.getSystemService(PowerManager::class.java).isInteractive ||
-      service.getSystemService(KeyguardManager::class.java).isKeyguardLocked) return
+      service.getSystemService(PowerManager::class.java)?.isInteractive != true ||
+      service.getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == true) return
     val url = state.getString(READY_URL, null) ?: return
     val notes = state.getString(READY_NOTES, "").orEmpty()
     val dialog = object : BaseDialog(service, R.string.update_ready_title, service.pipelineFeedbackReturner) {
@@ -364,7 +364,7 @@ object Updater {
     manualInstallDialogRef = WeakReference(dialog)
     try {
       dialog.showDialog()
-    } catch (e: android.view.WindowManager.BadTokenException) {
+    } catch (e: RuntimeException) {
       manualInstallDialogRef = null
       LogUtils.w(TAG, "Update dialog lost its window: %s", e)
     }
@@ -938,7 +938,8 @@ object Updater {
     val (info, kind) = verifyApk(context, apk)
     val apkPackage = info.packageName
     fun canCommit() = autoBuild == 0 ||
-      (!stopped() && autoInstall(context) && !context.getSystemService(PowerManager::class.java).isInteractive)
+      (!stopped() && autoInstall(context) &&
+        context.getSystemService(PowerManager::class.java)?.isInteractive != true)
     if (!canCommit()) throw IOException("Automatic install interrupted")
     if (kind == AppIdMove.InstallKind.MOVE) {
       LogUtils.i(TAG, "Installing Karsa")
@@ -1008,7 +1009,7 @@ object Updater {
         session.commit(statusIntent.intentSender)
       }
     } catch (e: Exception) {
-      installer.abandonSession(sessionId)
+      runCatching { installer.abandonSession(sessionId) }
       throw e
     }
   }
@@ -1081,7 +1082,12 @@ object Updater {
       dialog.setPositiveButtonStringRes(R.string.update_dialog_install)
       dialog.setNegativeButtonStringRes(android.R.string.cancel)
       manualInstallDialogRef = WeakReference(dialog)
-      dialog.showDialog()
+      try {
+        dialog.showDialog()
+      } catch (e: RuntimeException) {
+        manualInstallDialogRef = null
+        LogUtils.w(TAG, "Manual install dialog lost its window: %s", e)
+      }
     }
   }
 

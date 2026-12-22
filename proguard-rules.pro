@@ -18,6 +18,7 @@
 
 # Shizuku user service, AIDL binders, and root shell entrypoints.
 -keep class com.google.android.accessibility.talkback.shizuku.** { *; }
+-keep class com.google.android.accessibility.talkback.audio.AccessibilityAudioOutput { *; }
 -keep class io.github.starkrush123.karsa.addon.** { *; }
 -keep class rikka.shizuku.** { *; }
 -keep class rikka.sui.** { *; }

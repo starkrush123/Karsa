@@ -22,6 +22,7 @@ import static android.media.AudioManager.STREAM_ACCESSIBILITY;
 
 import android.content.Context;
 import android.media.AudioManager;
+import android.os.Build;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import com.google.android.accessibility.talkback.Feedback.AdjustVolume.StreamType;
@@ -71,7 +72,7 @@ public class VolumeAdjustor {
       }
     }
     int maxVolume = Math.max(audioManager.getStreamMaxVolume(streamTypeToAdjust), 1);
-    int minVolume = Math.max(audioManager.getStreamMinVolume(streamTypeToAdjust), 1);
+    int minVolume = Math.max(getStreamMinVolume(audioManager, streamTypeToAdjust), 1);
     int currentVolume = audioManager.getStreamVolume(streamTypeToAdjust);
 
     if ((maxVolume <= minVolume)
@@ -100,7 +101,7 @@ public class VolumeAdjustor {
       return;
     }
     int maxVolume = Math.max(audioManager.getStreamMaxVolume(STREAM_ACCESSIBILITY), 1);
-    int minVolume = Math.max(audioManager.getStreamMinVolume(STREAM_ACCESSIBILITY), 1);
+    int minVolume = Math.max(getStreamMinVolume(audioManager, STREAM_ACCESSIBILITY), 1);
     int currentVolume = audioManager.getStreamVolume(STREAM_ACCESSIBILITY);
     if (maxVolume <= minVolume) {
       return;
@@ -112,6 +113,17 @@ public class VolumeAdjustor {
 
     if (currentVolume < minAllowedVolume) {
       audioManager.setStreamVolume(STREAM_ACCESSIBILITY, minAllowedVolume, 0);
+    }
+  }
+
+  private static int getStreamMinVolume(AudioManager audioManager, int streamType) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
+      return 0;
+    }
+    try {
+      return audioManager.getStreamMinVolume(streamType);
+    } catch (IllegalArgumentException e) {
+      return 0;
     }
   }
 }

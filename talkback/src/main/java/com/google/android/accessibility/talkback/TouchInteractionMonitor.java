@@ -964,22 +964,26 @@ public class TouchInteractionMonitor
   @SuppressWarnings("Override")
   @Override
   public void onMotionEvent(MotionEvent event) {
-    int action = event == null ? -1 : event.getActionMasked();
-    if (action == ACTION_POINTER_DOWN) {
-      service.onTouchExplorationEnded();
-    }
-    if (action == ACTION_DOWN || action == ACTION_POINTER_DOWN) {
-      fingerDownWhileInteracting = true;
-    }
-    if (action == ACTION_DOWN) {
-      twoStrokeSwipes.onTouchDown();
-    } else if (action == ACTION_POINTER_DOWN) {
-      // A gesture with more fingers is no second swipe.
-      twoStrokeSwipes.flush();
-    }
-    handleMotionEvent(event);
-    if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
-      twoStrokeSwipes.onTouchUp();
+    try {
+      int action = event == null ? -1 : event.getActionMasked();
+      if (action == ACTION_POINTER_DOWN) {
+        service.onTouchExplorationEnded();
+      }
+      if (action == ACTION_DOWN || action == ACTION_POINTER_DOWN) {
+        fingerDownWhileInteracting = true;
+      }
+      if (action == ACTION_DOWN) {
+        twoStrokeSwipes.onTouchDown();
+      } else if (action == ACTION_POINTER_DOWN) {
+        // A gesture with more fingers is no second swipe.
+        twoStrokeSwipes.flush();
+      }
+      handleMotionEvent(event);
+      if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+        twoStrokeSwipes.onTouchUp();
+      }
+    } catch (RuntimeException e) {
+      LogUtils.e(LOG_TAG, "Error handling motion event: %s", e);
     }
   }
 
@@ -1386,7 +1390,12 @@ public class TouchInteractionMonitor
       return false;
     }
     LogUtils.d(LOG_TAG, "holdFocusedItemDown");
-    controller.performLongClickAndStartDrag();
+    try {
+      controller.performLongClickAndStartDrag();
+    } catch (IllegalStateException e) {
+      LogUtils.w(LOG_TAG, "performLongClickAndStartDrag ignored: %s", e);
+      return false;
+    }
     return true;
   }
 
@@ -1394,6 +1403,14 @@ public class TouchInteractionMonitor
   @SuppressWarnings("Override")
   @Override
   public void onStateChanged(int state) {
+    try {
+      onStateChangedInternal(state);
+    } catch (RuntimeException e) {
+      LogUtils.e(LOG_TAG, "Error handling touch state change to %d: %s", state, e);
+    }
+  }
+
+  private void onStateChangedInternal(int state) {
     if (GestureLog.getEnabled()) {
       Log.d(
           DEBUG_GESTURE_TAG,
@@ -1878,14 +1895,22 @@ public class TouchInteractionMonitor
       if (serviceHandlesDoubleTap) {
         dispatchGestureToMainThreadAndClear(gestureEvent);
       } else {
-        controller.performClick();
+        try {
+          controller.performClick();
+        } catch (IllegalStateException e) {
+          LogUtils.w(LOG_TAG, "performClick ignored: %s", e);
+        }
       }
     } else if (gestureId == AccessibilityService.GESTURE_DOUBLE_TAP_AND_HOLD) {
       // Double-tap and Double-tap-and-hold are in pair which can be (configurable) handled by
       // framework or by service. The Double-tap-and-hold gesture may involve not only the long
       // click but also the dragging gesture.
       // TalkBack cannot handle it till now and pass back to controller for the gesture integrity.
-      controller.performLongClickAndStartDrag();
+      try {
+        controller.performLongClickAndStartDrag();
+      } catch (IllegalStateException e) {
+        LogUtils.w(LOG_TAG, "performLongClickAndStartDrag ignored: %s", e);
+      }
     } else if (gestureId == GESTURE_FAKED_SPLIT_TYPING) {
       dispatchGestureToMainThread(
           new AccessibilityGestureEvent(
@@ -3040,7 +3065,8 @@ public class TouchInteractionMonitor
         stateChangeRequested = true;
       }
     } catch (IllegalStateException e) {
-      throw packExceptionWithCallerInfo(e);
+      stateChangeRequested = false;
+      LogUtils.e(LOG_TAG, "%s", packExceptionWithCallerInfo(e));
     }
   }
 
@@ -3361,7 +3387,8 @@ public class TouchInteractionMonitor
       gestureDetector.clear();
 
     } catch (IllegalStateException e) {
-      throw packExceptionWithCallerInfo(e);
+      stateChangeRequested = false;
+      LogUtils.e(LOG_TAG, "%s", packExceptionWithCallerInfo(e));
     }
   }
 
@@ -3379,7 +3406,8 @@ public class TouchInteractionMonitor
       }
       gestureDetector.clear();
     } catch (IllegalStateException e) {
-      throw packExceptionWithCallerInfo(e);
+      stateChangeRequested = false;
+      LogUtils.e(LOG_TAG, "%s", packExceptionWithCallerInfo(e));
     }
   }
 

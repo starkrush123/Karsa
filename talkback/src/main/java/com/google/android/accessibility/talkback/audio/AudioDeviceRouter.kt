@@ -213,9 +213,13 @@ class AudioDeviceRouter @JvmOverloads constructor(
     if (isMonitoring) return
     val am = audioManager ?: return
 
-    am.registerAudioPlaybackCallback(playbackCallback, mainHandler)
-    am.registerAudioRecordingCallback(recordingCallback, mainHandler)
-    AudioNotes.note(am)
+    try {
+      am.registerAudioPlaybackCallback(playbackCallback, mainHandler)
+      am.registerAudioRecordingCallback(recordingCallback, mainHandler)
+      AudioNotes.note(am)
+    } catch (e: RuntimeException) {
+      Log.w(TAG, "Could not register audio playback/recording callbacks", e)
+    }
 
     val callback =
       object : AudioDeviceCallback() {
@@ -231,10 +235,16 @@ class AudioDeviceRouter @JvmOverloads constructor(
         }
       }
     audioDeviceCallback = callback
-    am.registerAudioDeviceCallback(callback, mainHandler)
+    try {
+      am.registerAudioDeviceCallback(callback, mainHandler)
+    } catch (e: RuntimeException) {
+      Log.w(TAG, "Could not register audio device callback", e)
+      audioDeviceCallback = null
+    }
 
     isMonitoring = true
-    rememberOutputs(am.getDevices(AudioManager.GET_DEVICES_OUTPUTS).toList())
+    runCatching { am.getDevices(AudioManager.GET_DEVICES_OUTPUTS).toList() }
+      .onSuccess(::rememberOutputs)
     updateSpeakerDeviceConnected()
 
     if (isSupported(context)) {
@@ -297,9 +307,9 @@ class AudioDeviceRouter @JvmOverloads constructor(
     ShizukuGrants.removeStateListener(shizukuStateListener)
     val am = audioManager
     if (am != null) {
-      audioDeviceCallback?.let { am.unregisterAudioDeviceCallback(it) }
-      am.unregisterAudioPlaybackCallback(playbackCallback)
-      am.unregisterAudioRecordingCallback(recordingCallback)
+      audioDeviceCallback?.let { runCatching { am.unregisterAudioDeviceCallback(it) } }
+      runCatching { am.unregisterAudioPlaybackCallback(playbackCallback) }
+      runCatching { am.unregisterAudioRecordingCallback(recordingCallback) }
     }
     try {
       val prefs = SharedPreferencesUtils.getSharedPreferences(context)

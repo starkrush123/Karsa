@@ -174,7 +174,7 @@ internal object ShellAccess {
       maybeInitSui()
     }
     val received = Shizuku.OnBinderReceivedListener { if (!usesRoot()) listener() }
-    readyListeners[listener] = received
+    readyListeners.put(listener, received)?.let { Shizuku.removeBinderReceivedListener(it) }
     Shizuku.addBinderReceivedListenerSticky(received)
     if (usesRoot()) checkRoot()
   }

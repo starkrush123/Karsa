@@ -68,9 +68,14 @@ class PowerKeyPauseController(
     val key = appContext.getString(R.string.pref_power_key_pause_key)
     val timeoutKey = appContext.getString(R.string.pref_power_key_pause_timeout_key)
     val nextEnabled = prefs.getBoolean(key, false)
+    val rawTimeout =
+      try {
+        prefs.getString(timeoutKey, PowerKeyTriplePress.DEFAULT_TIMEOUT_MS.toString())
+      } catch (_: ClassCastException) {
+        null
+      }
     val nextTimeout =
-      prefs
-        .getString(timeoutKey, PowerKeyTriplePress.DEFAULT_TIMEOUT_MS.toString())
+      rawTimeout
         ?.toLongOrNull()
         ?.coerceIn(PowerKeyTriplePress.MIN_TIMEOUT_MS, PowerKeyTriplePress.MAX_TIMEOUT_MS)
         ?: PowerKeyTriplePress.DEFAULT_TIMEOUT_MS

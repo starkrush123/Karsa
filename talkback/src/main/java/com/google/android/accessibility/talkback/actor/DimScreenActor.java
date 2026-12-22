@@ -158,9 +158,17 @@ public class DimScreenActor implements OnConfigurationChangedListener {
     initSearchScreenOverlay.initOverlay();
 
     if (!isDimmed) {
-      isDimmed = true;
       initView();
-      windowManager.addView(view, viewParams);
+      if (windowManager == null || view == null || viewParams == null) {
+        return;
+      }
+      try {
+        windowManager.addView(view, viewParams);
+      } catch (RuntimeException e) {
+        view = null;
+        return;
+      }
+      isDimmed = true;
       FocusIndicatorUtils.setAccessibilityFocusAppearance(
           service,
           service
@@ -250,6 +258,9 @@ public class DimScreenActor implements OnConfigurationChangedListener {
     int height;
 
     if (FeatureSupport.supportWindowMetrics()) {
+      if (windowManager == null) {
+        return;
+      }
       WindowMetrics windowMetrics = windowManager.getCurrentWindowMetrics();
 
       // The curtain lays out into the camera cutout, so it starts at the top of the display, and the
@@ -257,8 +268,13 @@ public class DimScreenActor implements OnConfigurationChangedListener {
       width = windowMetrics.getBounds().width();
       height = windowMetrics.getBounds().height();
     } else {
+      android.view.Display display =
+          windowManager == null ? null : windowManager.getDefaultDisplay();
+      if (display == null) {
+        return;
+      }
       Point point = new Point();
-      windowManager.getDefaultDisplay().getRealSize(point);
+      display.getRealSize(point);
 
       width = point.x;
       height = point.y;
@@ -307,13 +323,19 @@ public class DimScreenActor implements OnConfigurationChangedListener {
     boolean wasDimmed = isDimmed;
     if (isDimmed) {
       isDimmed = false;
-      windowManager.removeViewImmediate(view);
+      if (windowManager != null && view != null) {
+        try {
+          windowManager.removeViewImmediate(view);
+        } catch (RuntimeException ignored) {
+          // Overlay may already be detached.
+        }
+      }
 
       dimScreenNotifier.onScreenBright();
     }
     HiddenScreenBrightness.restore(service);
     // Not to feedback since this actor is shut down.
-    if (!stopFeedback) {
+    if (!stopFeedback && pipeline != null) {
       Part.Builder feedback =
           Feedback.speech(
               service.getString(R.string.screen_brightness_restored),
@@ -335,17 +357,34 @@ public class DimScreenActor implements OnConfigurationChangedListener {
 
   @Override
   public void onConfigurationChanged(Configuration newConfig) {
-    if (isDimmed) {
-      windowManager.removeViewImmediate(view);
+    if (isDimmed && windowManager != null && view != null) {
+      try {
+        windowManager.removeViewImmediate(view);
+      } catch (RuntimeException ignored) {
+        // Overlay may already be detached.
+      }
     }
     view = null;
     initView();
     if (isDimmed) {
-      windowManager.addView(view, viewParams);
+      if (windowManager == null || view == null || viewParams == null) {
+        isDimmed = false;
+        return;
+      }
+      try {
+        windowManager.addView(view, viewParams);
+      } catch (RuntimeException e) {
+        isDimmed = false;
+        view = null;
+        dimScreenNotifier.onScreenBright();
+      }
     }
   }
 
   private void announceScreenDimmed(int queueMode) {
+    if (pipeline == null) {
+      return;
+    }
     pipeline.returnFeedback(
         EVENT_ID_UNTRACKED,
         Part.builder()

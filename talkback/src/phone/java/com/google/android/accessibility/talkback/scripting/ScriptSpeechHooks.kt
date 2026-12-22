@@ -55,7 +55,13 @@ class ScriptSpeechHooks(
         return null
       }
     if (ScriptThread.heldUpFor(WAIT_MS)) return null
-    @Suppress("DEPRECATION") val copy = AccessibilityNodeInfoCompat.obtain(node)
+    @Suppress("DEPRECATION")
+    val copy =
+      try {
+        AccessibilityNodeInfoCompat.obtain(node)
+      } catch (_: RuntimeException) {
+        return null
+      }
     val deadline = SystemClock.uptimeMillis() + WAIT_MS
     return handler.await(WAIT_MS, "focus", atFrontOfQueue = true) {
       if (ready()) runFocusChain(chain, copy, input, deadline) else null

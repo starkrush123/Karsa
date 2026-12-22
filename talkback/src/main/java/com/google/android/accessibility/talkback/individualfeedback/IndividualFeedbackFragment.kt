@@ -184,17 +184,25 @@ class IndividualFeedbackFragment : TalkbackBaseFragment() {
     if (pattern == null || pattern.isEmpty()) {
       return
     }
-    val prefs = SharedPreferencesUtils.getSharedPreferences(context)
-    val parser = HapticPatternParser(vibrator)
-    parser.setStrength(
-      prefs.getInt(
-        context.getString(R.string.pref_vibration_strength_key),
-        context.resources.getInteger(R.integer.pref_vibration_strength_default),
-      ) / 100f
-    )
-    parser.setType(prefs.getString(context.getString(R.string.pref_vibration_type_key), null))
-    vibrator.vibrate(parser.parse(pattern))
-    previewVibrator = vibrator
+    if (!vibrator.hasVibrator()) {
+      return
+    }
+    try {
+      val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+      val parser = HapticPatternParser(vibrator)
+      parser.setStrength(
+        prefs.getInt(
+          context.getString(R.string.pref_vibration_strength_key),
+          context.resources.getInteger(R.integer.pref_vibration_strength_default),
+        ) / 100f
+      )
+      parser.setType(prefs.getString(context.getString(R.string.pref_vibration_type_key), null))
+      val effect = parser.parse(pattern) ?: return
+      vibrator.vibrate(effect)
+      previewVibrator = vibrator
+    } catch (_: RuntimeException) {
+      // Vendor vibrator HALs may reject supported patterns.
+    }
   }
 
   // By name, because the braille sounds are in a module whose R class talkback cannot see.

@@ -27,8 +27,10 @@ import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
+import androidx.core.app.ServiceCompat
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity
+import com.google.android.libraries.accessibility.utils.log.LogUtils
 
 /**
  * Foreground service that keeps the TLS connection alive and displays a persistent status
@@ -42,7 +44,7 @@ class RemoteForegroundService : Service() {
     when (intent?.action) {
       ACTION_DISCONNECT -> {
         RemoteSessionManager.disconnect(applicationContext, announce = true)
-        stopSelf()
+        stopSelfResult(startId)
         return START_NOT_STICKY
       }
       ACTION_TOGGLE_CONTROL -> {
@@ -51,21 +53,33 @@ class RemoteForegroundService : Service() {
     }
     val snap = RemoteSessionManager.getSnapshot()
     if (!snap.isActive) {
-      stopSelf()
+      stopSelfResult(startId)
       return START_NOT_STICKY
     }
-    ensureChannel()
-    val notification = buildNotification(snap)
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-      startForeground(
+    try {
+      ensureChannel()
+      val notification = buildNotification(snap)
+      ServiceCompat.startForeground(
+        this,
         NOTIFICATION_ID,
         notification,
-        ServiceInfo.FOREGROUND_SERVICE_TYPE_REMOTE_MESSAGING,
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+          ServiceInfo.FOREGROUND_SERVICE_TYPE_REMOTE_MESSAGING
+        } else {
+          0
+        },
       )
-    } else {
-      startForeground(NOTIFICATION_ID, notification)
+    } catch (e: Exception) {
+      // Background FGS restrictions on Android 12+ and OEMs may refuse promotion.
+      LogUtils.w("RemoteForegroundService", "Could not enter foreground: %s", e)
+      stopSelfResult(startId)
     }
     return START_NOT_STICKY
+  }
+
+  override fun onTimeout(startId: Int, fgsType: Int) {
+    ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+    stopSelfResult(startId)
   }
 
   private fun ensureChannel() {
@@ -168,13 +182,8 @@ class RemoteForegroundService : Service() {
     fun start(context: Context, snapshot: RemoteSessionManager.Snapshot) {
       if (!snapshot.isActive) return
       val intent = Intent(context, RemoteForegroundService::class.java)
-      runCatching {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-          context.startForegroundService(intent)
-        } else {
-          context.startService(intent)
-        }
-      }
+      // Use startService so stopping before promotion never triggers ForegroundServiceDidNotStartInTimeException.
+      runCatching { context.startService(intent) }
     }
 
     fun update(context: Context, snapshot: RemoteSessionManager.Snapshot) {

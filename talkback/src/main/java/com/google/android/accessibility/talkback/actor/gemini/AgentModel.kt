@@ -67,31 +67,42 @@ internal class AgentModel(
     }
 
     fun ask(route: Route, prompt: String, jpeg: ByteArray?, done: (Answer?) -> Unit) {
-      worker.execute {
-        if (cancelled) return@execute
-        val parts = JSONArray().put(JSONObject().put("text", prompt))
-        if (jpeg != null) {
-          val data = JSONObject().put("mimeType", "image/jpeg").put("data", Base64.getEncoder().encodeToString(jpeg))
-          parts.put(JSONObject().put("inlineData", data))
-        }
-        val body = JSONObject()
-          .put("contents", JSONArray().put(JSONObject().put("role", "user").put("parts", parts)))
-          .put("generationConfig", JSONObject().put("responseMimeType", "application/json"))
-        if (route.provider == null) {
-          main.execute {
-            if (!cancelled) {
-              runningLocal = true
-              local.run(body, object : GeminiRestRequestPerformer.GeminiRestResponseCallback {
-                override fun onResponse(response: DataFieldUtils.GeminiResponse) = done(Answer(response.text()))
-                override fun onFailure(failure: GeminiFailure) = done(null)
-                override fun onCancelled() = done(null)
-              })
-            }
+      try {
+        worker.execute {
+          if (cancelled) return@execute
+          val body =
+            runCatching {
+              val parts = JSONArray().put(JSONObject().put("text", prompt))
+              if (jpeg != null) {
+                val data = JSONObject().put("mimeType", "image/jpeg").put("data", Base64.getEncoder().encodeToString(jpeg))
+                parts.put(JSONObject().put("inlineData", data))
+              }
+              JSONObject()
+                .put("contents", JSONArray().put(JSONObject().put("role", "user").put("parts", parts)))
+                .put("generationConfig", JSONObject().put("responseMimeType", "application/json"))
+            }.getOrNull()
+          if (body == null) {
+            main.execute { if (!cancelled) done(null) }
+            return@execute
           }
-        } else {
-          val answer = runCatching { send(route, body) }.getOrNull()
-          main.execute { if (!cancelled) done(answer) }
+          if (route.provider == null) {
+            main.execute {
+              if (!cancelled) {
+                runningLocal = true
+                local.run(body, object : GeminiRestRequestPerformer.GeminiRestResponseCallback {
+                  override fun onResponse(response: DataFieldUtils.GeminiResponse) = done(Answer(response.text()))
+                  override fun onFailure(failure: GeminiFailure) = done(null)
+                  override fun onCancelled() = done(null)
+                })
+              }
+            }
+          } else {
+            val answer = runCatching { send(route, body) }.getOrNull()
+            main.execute { if (!cancelled) done(answer) }
+          }
         }
+      } catch (_: RuntimeException) {
+        main.execute { if (!cancelled) done(null) }
       }
     }
 

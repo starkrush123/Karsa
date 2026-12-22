@@ -217,7 +217,7 @@ public class FeedbackController {
     this(context, /* soundPool= */ null, (Vibrator) context.getSystemService(Context.VIBRATOR_SERVICE));
   }
 
-  public FeedbackController(Context context, @Nullable SoundPool soundPool, Vibrator vibrator) {
+  public FeedbackController(Context context, @Nullable SoundPool soundPool, @Nullable Vibrator vibrator) {
     mContext = context;
     mResources = context.getResources();
     mSoundPool = soundPool;
@@ -308,7 +308,10 @@ public class FeedbackController {
 
   /** Plays a vibration pattern in the format {@link HapticPatternParser} reads. */
   private boolean vibratePattern(int[] patternArray, @Nullable EventId eventId) {
-    if (!mHapticEnabled || patternArray.length == 0 || OutputMute.isVibrationMuted()) {
+    if (!mHapticEnabled
+        || mVibrator == null
+        || patternArray.length == 0
+        || OutputMute.isVibrationMuted()) {
       return false;
     }
     final VibrationEffect effect;
@@ -319,6 +322,9 @@ public class FeedbackController {
       LogUtils.e(TAG, "Cannot play vibration pattern: %s", e);
       return false;
     }
+    if (effect == null) {
+      return false;
+    }
 
     long nanoTime = System.nanoTime();
     for (HapticFeedbackListener listener : mHapticFeedbackListeners) {
@@ -327,7 +333,15 @@ public class FeedbackController {
 
     // Starting a vibration waits for the system, so it is done off the main thread, where it would
     // hold up the speech for the same gesture or focus change.
-    VIBRATION_EXECUTOR.execute(() -> mVibrator.vibrate(effect));
+    VIBRATION_EXECUTOR.execute(
+        () -> {
+          try {
+            mVibrator.vibrate(effect);
+          } catch (RuntimeException e) {
+            // Some vendor vibrator HALs reject effects they report as supported.
+            LogUtils.w(TAG, "Vibration rejected: %s", e);
+          }
+        });
 
     return true;
   }
@@ -714,13 +728,22 @@ public class FeedbackController {
               mHeadphonesCheckedAt = 0;
             }
           };
-      audioManager.registerAudioDeviceCallback(mAudioDeviceCallback, null);
+      try {
+        audioManager.registerAudioDeviceCallback(mAudioDeviceCallback, null);
+      } catch (RuntimeException e) {
+        mAudioDeviceCallback = null;
+        return false;
+      }
     }
     // Asking goes to the audio service, so the answer is kept for a moment, and until a device
     // comes or goes.
     long now = SystemClock.uptimeMillis();
     if (mHeadphonesCheckedAt == 0 || now - mHeadphonesCheckedAt > HEADPHONES_CHECK_MS) {
-      mHeadphonesConnected = headphonesPlaySounds(audioManager);
+      try {
+        mHeadphonesConnected = headphonesPlaySounds(audioManager);
+      } catch (RuntimeException e) {
+        mHeadphonesConnected = false;
+      }
       mHeadphonesCheckedAt = now;
     }
     return mHeadphonesConnected;
@@ -764,7 +787,21 @@ public class FeedbackController {
   /** Interrupts all ongoing feedback. */
   public void interrupt() {
     // TODO: Stop all sounds.
-    VIBRATION_EXECUTOR.execute(mVibrator::cancel);
+    cancelVibrationQuietly();
+  }
+
+  private void cancelVibrationQuietly() {
+    if (mVibrator == null) {
+      return;
+    }
+    VIBRATION_EXECUTOR.execute(
+        () -> {
+          try {
+            mVibrator.cancel();
+          } catch (RuntimeException e) {
+            LogUtils.w(TAG, "Vibration cancel failed: %s", e);
+          }
+        });
   }
 
   /**
@@ -790,7 +827,7 @@ public class FeedbackController {
       }
       mAudioDeviceCallback = null;
     }
-    VIBRATION_EXECUTOR.execute(mVibrator::cancel);
+    cancelVibrationQuietly();
     mAuditoryEnabled = false;
     mHapticEnabled = false;
   }

@@ -64,21 +64,24 @@ class SoundPreview {
               context.resources.getIdentifier(it.resourceNames.first(), "raw", context.packageName)
             }
             ?: 0
-        if (resId == 0) null else MediaPlayer.create(context, resId, attributes, 0)
+        if (resId == 0) null else runCatching { MediaPlayer.create(context, resId, attributes, 0) }.getOrNull()
       }
     player?.apply {
       setOnCompletionListener {
         if (player === it) {
           player = null
         }
-        it.release()
+        runCatching { it.release() }
       }
-      start()
+      runCatching { start() }.onFailure {
+        runCatching { release() }
+        player = null
+      }
     }
   }
 
   fun stop() {
-    player?.release()
+    runCatching { player?.release() }
     player = null
   }
 }

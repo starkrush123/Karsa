@@ -253,11 +253,15 @@ class VolumeKeyCommands(
    */
   private fun isInCall(): Boolean {
     val audioManager = audioManager ?: return false
-    return VolumeKeyPresses.isAppCall(
-      audioManager.activePlaybackConfigurations.map { it.audioAttributes.usage },
-      FailoverTextToSpeech.speechUsage(context),
-      audioManager.mode,
-    )
+    return try {
+      VolumeKeyPresses.isAppCall(
+        audioManager.activePlaybackConfigurations.map { it.audioAttributes.usage },
+        FailoverTextToSpeech.speechUsage(context),
+        audioManager.mode,
+      )
+    } catch (_: RuntimeException) {
+      false
+    }
   }
 
   companion object {

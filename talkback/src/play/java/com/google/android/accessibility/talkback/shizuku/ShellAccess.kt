@@ -199,7 +199,7 @@ internal object ShellAccess {
 
   private fun stop() {
     val appContext = context ?: return
-    packageReceiver?.let { appContext.unregisterReceiver(it) }
+    packageReceiver?.let { runCatching { appContext.unregisterReceiver(it) } }
     packageReceiver = null
     disconnect()
     context = null

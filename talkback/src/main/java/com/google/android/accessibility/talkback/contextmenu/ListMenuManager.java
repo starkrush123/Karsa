@@ -79,6 +79,7 @@ import com.google.android.accessibility.talkback.gesture.GestureHints;
 import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping;
 import com.google.android.accessibility.talkback.menurules.NodeMenuRuleProcessor;
 import com.google.android.accessibility.utils.AccessibilityEventListener;
+import com.google.android.accessibility.utils.material.AlertDialogUtils;
 import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils;
 import com.google.android.accessibility.utils.DisplayUtils;
 import com.google.android.accessibility.utils.FormFactorUtils;
@@ -540,7 +541,11 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
             .setFlag(EventState.EVENT_SKIP_WINDOW_STATE_CHANGED_PROCESSING_AFTER_CURSOR_CONTROL);
       }
       if (dialogShowing) {
-        currentDialog.dismiss();
+        try {
+          currentDialog.dismiss();
+        } catch (RuntimeException e) {
+          LogUtils.w(TAG, "Dialog dismiss ignored: %s", e);
+        }
       } else {
         radialMenu.dismiss();
         lastMenuDismissUptimeMs = SystemClock.uptimeMillis();
@@ -579,7 +584,9 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
 
     DialogUtils.setWindowTypeToDialog(alert.getWindow());
 
-    alert.show();
+    if (!AlertDialogUtils.safeShow(alert)) {
+      return;
+    }
     currentDialog = alert;
     menuShown++;
   }
@@ -733,8 +740,11 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
   @VisibleForTesting
   void executeDeferredAction() {
     final DeferredAction action = deferredAction;
-    new Handler().post(() -> action.menuItem.onClickPerformed());
     deferredAction = null;
+    if (action == null || action.menuItem == null) {
+      return;
+    }
+    new Handler(Looper.getMainLooper()).post(() -> action.menuItem.onClickPerformed());
   }
 
   public boolean isMenuShowing() {
@@ -782,7 +792,11 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
 
   private void dismissCurrentDialog() {
     if (currentDialog != null && currentDialog.isShowing()) {
-      currentDialog.dismiss();
+      try {
+        currentDialog.dismiss();
+      } catch (RuntimeException e) {
+        LogUtils.w(TAG, "Dialog dismiss ignored: %s", e);
+      }
       currentDialog = null;
     }
   }
@@ -845,7 +859,8 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
     // which comes a moment after it opens and would close it under the user's finger.
     if (radialMenu.isShowing()
         && interpretation.getMainWindowsChanged()
-        && !radialMenu.isOwnWindow(interpretation.getEventSourceWindow().getTitle())) {
+        && (interpretation.getEventSourceWindow() == null
+            || !radialMenu.isOwnWindow(interpretation.getEventSourceWindow().getTitle()))) {
       dismissAll();
     }
     if (deferredAction != null) {

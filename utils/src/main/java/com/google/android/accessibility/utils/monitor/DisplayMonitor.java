@@ -53,20 +53,29 @@ public class DisplayMonitor implements DisplayListener {
   // incompatible argument for parameter arg0 of Handler.
   @SuppressWarnings("nullness:argument")
   public void startMonitoring() {
-    if (!monitoring) {
-      displayManager.registerDisplayListener(this, new Handler(Looper.myLooper()));
-      defaultDisplayOn =
-          (displayManager.getDisplay(Display.DEFAULT_DISPLAY).getState() == Display.STATE_ON);
+    if (!monitoring && displayManager != null) {
+      Looper looper = Looper.myLooper();
+      displayManager.registerDisplayListener(
+          this, new Handler(looper != null ? looper : Looper.getMainLooper()));
+      defaultDisplayOn = isDefaultDisplayOn();
       monitoring = true;
     }
   }
 
   /** Stops monitoring display listener by unregistering itself to {@link DisplayManager}. */
   public void stopMonitoring() {
-    if (monitoring) {
+    if (monitoring && displayManager != null) {
       displayManager.unregisterDisplayListener(this);
       monitoring = false;
     }
+  }
+
+  private boolean isDefaultDisplayOn() {
+    if (displayManager == null) {
+      return false;
+    }
+    Display display = displayManager.getDisplay(Display.DEFAULT_DISPLAY);
+    return display != null && display.getState() == Display.STATE_ON;
   }
 
   /**
@@ -95,8 +104,7 @@ public class DisplayMonitor implements DisplayListener {
   @Override
   public void onDisplayAdded(int displayId) {
     if (displayId == Display.DEFAULT_DISPLAY) {
-      final boolean displayOn =
-          displayManager.getDisplay(Display.DEFAULT_DISPLAY).getState() == Display.STATE_ON;
+      final boolean displayOn = isDefaultDisplayOn();
       for (DisplayStateChangedListener listener : displayStateChangedListeners) {
         listener.onDisplayStateChanged(displayOn);
       }
@@ -115,8 +123,7 @@ public class DisplayMonitor implements DisplayListener {
   @Override
   public void onDisplayChanged(int displayId) {
     if (displayId == Display.DEFAULT_DISPLAY) {
-      final boolean displayOn =
-          displayManager.getDisplay(Display.DEFAULT_DISPLAY).getState() == Display.STATE_ON;
+      final boolean displayOn = isDefaultDisplayOn();
       if (defaultDisplayOn != displayOn) {
         // We only invoke the callback when the display state has been changed.
         defaultDisplayOn = displayOn;

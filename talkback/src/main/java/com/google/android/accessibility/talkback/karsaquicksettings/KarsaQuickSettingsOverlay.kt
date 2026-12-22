@@ -1087,8 +1087,10 @@ class KarsaQuickSettingsOverlay(private val service: TalkBackService) {
 
   private fun selectableBackground(context: Context) =
     TypedValue().let { typed ->
-      if (context.theme.resolveAttribute(android.R.attr.selectableItemBackground, typed, true)) {
-        context.getDrawable(typed.resourceId)
+      if (context.theme.resolveAttribute(android.R.attr.selectableItemBackground, typed, true)
+        && typed.resourceId != 0
+      ) {
+        runCatching { context.getDrawable(typed.resourceId) }.getOrNull()
       } else {
         null
       }

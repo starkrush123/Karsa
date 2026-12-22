@@ -54,16 +54,16 @@ internal class HandwritingHaptics(private val context: Context) {
     if (!preview && cue == Cue.STROKE && now < protectUntil) return
     if (cue != Cue.STROKE) protectUntil = now + 65
     worker.execute {
-      val strength = prefs.getInt(
-        context.getString(R.string.pref_vibration_strength_key),
-        context.resources.getInteger(R.integer.pref_vibration_strength_default),
-      )
-      val global = prefs.getBoolean(
-        context.getString(R.string.pref_vibration_key),
-        context.resources.getBoolean(R.bool.pref_vibration_default),
-      )
-      if (!enabled(prefs.getBoolean("hw_vibrate", true), global, strength)) return@execute
       try {
+        val strength = prefs.getInt(
+          context.getString(R.string.pref_vibration_strength_key),
+          context.resources.getInteger(R.integer.pref_vibration_strength_default),
+        )
+        val global = prefs.getBoolean(
+          context.getString(R.string.pref_vibration_key),
+          context.resources.getBoolean(R.bool.pref_vibration_default),
+        )
+        if (!enabled(prefs.getBoolean("hw_vibrate", true), global, strength)) return@execute
         if (!device.hasVibrator()) return@execute
         @Suppress("DEPRECATION")
         if (Build.VERSION.SDK_INT < 33 &&
@@ -73,7 +73,7 @@ internal class HandwritingHaptics(private val context: Context) {
         val parser = HapticPatternParser(device)
         parser.setStrength(strength / 100f)
         parser.setType(supportedType(type, Build.VERSION.SDK_INT))
-        val effect = parser.parse(cue.pattern)
+        val effect = parser.parse(cue.pattern) ?: return@execute
         if (Build.VERSION.SDK_INT >= 33) {
           device.vibrate(effect, VibrationAttributes.createForUsage(VibrationAttributes.USAGE_TOUCH))
         } else {

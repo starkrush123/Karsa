@@ -236,6 +236,7 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
       displayMonitor.removeDisplayStateChangedListener(this);
       monitoring = false;
     }
+    executor.shutdown();
   }
 
   public void clearListeners() {
@@ -502,7 +503,9 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
     }
 
     // Move non-ui tasks to background thread
-    executor.execute(() -> handleScreenOffInBackgroundThread(eventId));
+    if (!executor.isShutdown()) {
+      executor.execute(() -> handleScreenOffInBackgroundThread(eventId));
+    }
   }
 
   /** Handles when the screen is interactive. */

@@ -34,6 +34,7 @@ import android.os.PowerManager;
 import android.os.SystemClock;
 import android.provider.Settings;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import com.google.android.accessibility.braille.common.BrailleCommonUtils;
 import com.google.android.accessibility.brailleime.OrientationMonitor.Orientation;
 import com.google.android.accessibility.brailleime.input.DotsOrientation;
@@ -274,8 +275,12 @@ public final class HeldOrientationTracker {
   private void startListening() {
     IntentFilter filter = new IntentFilter(Intent.ACTION_SCREEN_ON);
     filter.addAction(Intent.ACTION_SCREEN_OFF);
-    context.registerReceiver(screenReceiver, filter);
-    context.getSystemService(DisplayManager.class).registerDisplayListener(displayListener, mainHandler);
+    ContextCompat.registerReceiver(
+        context, screenReceiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED);
+    DisplayManager dm = context.getSystemService(DisplayManager.class);
+    if (dm != null) {
+      dm.registerDisplayListener(displayListener, mainHandler);
+    }
     context
         .getContentResolver()
         .registerContentObserver(
@@ -288,8 +293,15 @@ public final class HeldOrientationTracker {
 
   private void stopListening() {
     stopped = true;
-    context.unregisterReceiver(screenReceiver);
-    context.getSystemService(DisplayManager.class).unregisterDisplayListener(displayListener);
+    try {
+      context.unregisterReceiver(screenReceiver);
+    } catch (IllegalArgumentException ignored) {
+      // Already unregistered.
+    }
+    DisplayManager dm = context.getSystemService(DisplayManager.class);
+    if (dm != null) {
+      dm.unregisterDisplayListener(displayListener);
+    }
     context.getContentResolver().unregisterContentObserver(enabledImesObserver);
     AccelerometerShare.removeActiveListener(shareChanged);
     AccelerometerShare.removeReader(sharedReader);

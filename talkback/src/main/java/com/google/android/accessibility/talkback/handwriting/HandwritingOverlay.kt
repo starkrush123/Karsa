@@ -89,8 +89,9 @@ class HandwritingOverlay(
         }
         title = this@HandwritingOverlay.title
       }
+    val manager = windowManager ?: return false
     try {
-      windowManager.addView(surface, params)
+      manager.addView(surface, params)
     } catch (e: RuntimeException) {
       LogUtils.e(TAG, "Could not show the handwriting surface: %s", e)
       return false
@@ -109,8 +110,8 @@ class HandwritingOverlay(
     view = null
     if (releasePassthrough) clearPassthroughRegion() else passthroughRegionSet = false
     try {
-      windowManager.removeViewImmediate(current)
-    } catch (e: IllegalArgumentException) {
+      windowManager?.removeViewImmediate(current)
+    } catch (e: RuntimeException) {
       LogUtils.w(TAG, "Handwriting surface was not attached: %s", e)
     }
   }

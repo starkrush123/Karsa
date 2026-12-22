@@ -40,12 +40,20 @@ import java.util.concurrent.Executors
  */
 class MlKitHandwritingRecognizer(private val onDownloadDone: (Boolean) -> Unit) :
   HandwritingRecognizer {
-  private val models = RemoteModelManager.getInstance()
+  private var models: RemoteModelManager? = null
   private var model: DigitalInkRecognitionModel? = null
   private var modelLocale: Locale? = null
   private var recognizer: DigitalInkRecognizer? = null
   private var downloading = false
   private val handler = Handler(Looper.getMainLooper())
+
+  private fun modelManager(): RemoteModelManager? {
+    models?.let { return it }
+    return runCatching { RemoteModelManager.getInstance() }
+      .onSuccess { models = it }
+      .onFailure { e -> LogUtils.w(TAG, "ML Kit model manager unavailable: %s", e) }
+      .getOrNull()
+  }
 
   override fun recognize(
     strokes: List<List<InkPoint>>,
@@ -56,7 +64,8 @@ class MlKitHandwritingRecognizer(private val onDownloadDone: (Boolean) -> Unit) 
   ) = withModel { model ->
     if (model == null) return@withModel onResult(Result.UnsupportedLanguage)
     if (downloading) return@withModel onResult(Result.Downloading)
-    models
+    val manager = modelManager() ?: return@withModel onResult(Result.Failed)
+    manager
       .isModelDownloaded(model)
       .addOnSuccessListener { downloaded ->
         if (!downloaded) {
@@ -84,7 +93,7 @@ class MlKitHandwritingRecognizer(private val onDownloadDone: (Boolean) -> Unit) 
             LogUtils.w(TAG, "Handwriting not recognized, downloading the model again: %s", e)
             close()
             downloading = true
-            models
+            manager
               .deleteDownloadedModel(model)
               .addOnCompleteListener { download(model) }
             onResult(Result.Downloading)
@@ -99,7 +108,8 @@ class MlKitHandwritingRecognizer(private val onDownloadDone: (Boolean) -> Unit) 
   override fun prepare(onChecked: (Result?) -> Unit) = withModel { model ->
     if (model == null) return@withModel onChecked(Result.UnsupportedLanguage)
     if (downloading) return@withModel onChecked(Result.Downloading)
-    models
+    val manager = modelManager() ?: return@withModel onChecked(null)
+    manager
       .isModelDownloaded(model)
       .addOnSuccessListener { downloaded ->
         LogUtils.d(TAG, "Handwriting model for %s downloaded: %s", modelLocale, downloaded)
@@ -123,7 +133,13 @@ class MlKitHandwritingRecognizer(private val onDownloadDone: (Boolean) -> Unit) 
     val locale = language ?: Locale.getDefault()
     if (locale == modelLocale) return then(model)
     EXECUTOR.execute {
-      val found = modelFor(locale)
+      val found =
+        try {
+          modelFor(locale)
+        } catch (t: Throwable) {
+          LogUtils.w(TAG, "Could not resolve handwriting model for %s: %s", locale, t)
+          null
+        }
       handler.post {
         if (locale != modelLocale) {
           close()
@@ -145,9 +161,14 @@ class MlKitHandwritingRecognizer(private val onDownloadDone: (Boolean) -> Unit) 
   }
 
   private fun download(model: DigitalInkRecognitionModel) {
+    val manager = modelManager() ?: run {
+      downloading = false
+      onDownloadDone(false)
+      return
+    }
     downloading = true
     LogUtils.i(TAG, "Downloading the handwriting model for %s", modelLocale)
-    models
+    manager
       .download(model, DownloadConditions.Builder().build())
       .addOnSuccessListener {
         downloading = false

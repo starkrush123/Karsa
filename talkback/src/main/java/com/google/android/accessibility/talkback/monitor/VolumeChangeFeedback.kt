@@ -215,7 +215,7 @@ class VolumeChangeFeedback(
     }
     // The previous tone has ended by now. Only one track exists at a time.
     handler.removeCallbacks(releaseTrackTask)
-    track?.release()
+    runCatching { track?.release() }
     track = startTrack(stream)
     if (track == null) {
       gate.clear()
@@ -230,7 +230,7 @@ class VolumeChangeFeedback(
    */
   private fun playCustomSound(stream: Int, path: String) {
     handler.removeCallbacks(releaseTrackTask)
-    track?.release()
+    runCatching { track?.release() }
     track = null
     val usage = volumeToneUsage(stream)
     val started = startPlayer(path, usage)
@@ -238,7 +238,7 @@ class VolumeChangeFeedback(
       gate.clear()
       return
     }
-    val length = started.duration.toLong()
+    val length = runCatching { started.duration.toLong() }.getOrDefault(0L)
     handler.postDelayed(
       releaseTrackTask,
       (if (length > 0) length else UNKNOWN_SOUND_MS) + RELEASE_AFTER_MS,
@@ -284,7 +284,12 @@ class VolumeChangeFeedback(
    */
   private fun isMediaActive(): Boolean {
     val audio = context.getSystemService(AudioManager::class.java) ?: return false
-    val players = audio.activePlaybackConfigurations.map { it.audioAttributes }
+    val players =
+      try {
+        audio.activePlaybackConfigurations.map { it.audioAttributes }
+      } catch (_: RuntimeException) {
+        return false
+      }
     return isMediaPlaying(
       players.map { it.usage },
       players.map { it.contentType },
@@ -297,11 +302,15 @@ class VolumeChangeFeedback(
 
   private fun isAppCallActive(): Boolean {
     val audio = context.getSystemService(AudioManager::class.java) ?: return false
-    return VolumeKeyPresses.isAppCall(
-      audio.activePlaybackConfigurations.map { it.audioAttributes.usage },
-      FailoverTextToSpeech.speechUsage(context),
-      audio.mode,
-    )
+    return try {
+      VolumeKeyPresses.isAppCall(
+        audio.activePlaybackConfigurations.map { it.audioAttributes.usage },
+        FailoverTextToSpeech.speechUsage(context),
+        audio.mode,
+      )
+    } catch (_: RuntimeException) {
+      false
+    }
   }
 
   /** Starts a new track playing the tone at the volume of [stream]. */

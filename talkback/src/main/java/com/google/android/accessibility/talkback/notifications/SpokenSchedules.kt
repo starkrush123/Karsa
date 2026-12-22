@@ -117,7 +117,7 @@ class SpokenSchedules(
     if (!started) return
     started = false
     prefs.unregisterOnSharedPreferenceChangeListener(settingsListener)
-    context.unregisterReceiver(receiver)
+    runCatching { context.unregisterReceiver(receiver) }
     alarms?.cancel(clockAlarm)
     alarms?.cancel(summaryAlarm)
     if (wakeLock?.isHeld == true) wakeLock.release()

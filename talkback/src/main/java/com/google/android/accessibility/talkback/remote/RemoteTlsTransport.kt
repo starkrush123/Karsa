@@ -148,7 +148,7 @@ class RemoteTlsTransport(
       running.set(false)
       runCatching { socket?.close() }
       writerThread?.interrupt()
-      listener.onDisconnected(reason, unexpected)
+      runCatching { listener.onDisconnected(reason, unexpected) }
     }
   }
 
@@ -166,7 +166,7 @@ class RemoteTlsTransport(
               }
             } catch (_: InterruptedException) {
               // Normal shutdown.
-            } catch (e: IOException) {
+            } catch (e: Exception) {
               if (!closedByUser.get()) {
                 LogUtils.w(TAG, "Writer failed: %s", e.message)
                 runCatching { sslSocket.close() }

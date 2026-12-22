@@ -921,7 +921,7 @@ object ClipboardHistoryOverlay {
     try {
       service?.getSystemService(WindowManager::class.java)?.updateViewLayout(view, params)
       keyboardWanted = true
-    } catch (e: IllegalArgumentException) {
+    } catch (e: RuntimeException) {
       LogUtils.w(TAG, "Could not give the clipboard history input focus: %s", e)
     }
   }

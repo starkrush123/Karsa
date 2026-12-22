@@ -1129,7 +1129,7 @@ public class TalkBackService extends AccessibilityServiceCompat
       ringerModeAndScreenMonitor.stopMonitoring(this);
       ringerModeAndScreenMonitor.clearListeners();
     }
-    while (true) {
+    while (pipeline != null) {
       synchronized (disableTalkBackCompleteAction) {
         try {
           disableTalkBackCompleteAction.wait(TURN_OFF_WAIT_PERIOD_MS);
@@ -2234,7 +2234,16 @@ public class TalkBackService extends AccessibilityServiceCompat
    */
   @Override
   protected final boolean onKeyEvent(KeyEvent keyEvent) {
-    boolean result = onKeyEventInternal(keyEvent);
+    if (keyEvent == null) {
+      return false;
+    }
+    boolean result;
+    try {
+      result = onKeyEventInternal(keyEvent);
+    } catch (RuntimeException e) {
+      LogUtils.e(TAG, "Error handling key event: %s", e);
+      return false;
+    }
     if (result && keyEvent.getAction() == KeyEvent.ACTION_DOWN) {
       KarsaKeyboardHost.onKeyTaken();
     }
@@ -2299,6 +2308,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     }
     if (keyEvent.getAction() == KeyEvent.ACTION_DOWN
         && volumeChangeFeedback != null
+        && pipeline != null
         && VolumeKeyPresses.isVolumeKey(keyEvent.getKeyCode())) {
       // For Change speech volume silently while speaking.
       ActorState actorState = pipeline.getActorState();
@@ -2308,7 +2318,7 @@ public class TalkBackService extends AccessibilityServiceCompat
           isTouchInteracting || isBrailleImeTouchInteracting());
     }
 
-    if (brailleDisplay.onKeyEvent(keyEvent)) {
+    if (brailleDisplay != null && brailleDisplay.onKeyEvent(keyEvent)) {
       return true;
     }
 
@@ -2343,6 +2353,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     boolean passThroughThisKey = false;
     boolean triggerModifierPressed =
         FeatureFlagReader.enableSpeechVolumeKeyboard(this)
+            && keyComboManager != null
             && keyComboManager.isKarsaKeyPressed(keyEvent);
     if (NotificationReader.onKeyEvent(keyEvent)) {
       if (volumeKeyCommands != null) {
@@ -2373,7 +2384,7 @@ public class TalkBackService extends AccessibilityServiceCompat
           isTouchInteracting
               || triggerModifierPressed
               || isBrailleImeTouchInteracting()
-              || pipeline.getActorState().getContinuousRead().isActive();
+              || (pipeline != null && pipeline.getActorState().getContinuousRead().isActive());
       switch (keyCode) {
         case KeyEvent.KEYCODE_VOLUME_DOWN -> {
           passThroughThisKey = !handleVolumeKeyInTalkBack;
@@ -2401,14 +2412,15 @@ public class TalkBackService extends AccessibilityServiceCompat
     if (passThroughThisKey) {
       // When the key is passed to talkback, we are always adjusting the talkback volume and no
       // hints on how to adjust talkback volume is needed.
-      if (FeatureSupport.hasAccessibilityAudioStream(this)
+      if (volumeMonitor != null
+          && FeatureSupport.hasAccessibilityAudioStream(this)
           && (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN || keyCode == KeyEvent.KEYCODE_VOLUME_UP)) {
         volumeMonitor.onVolumeKeyPressed();
       }
       return false;
     }
 
-    if (keyAction == KeyEvent.ACTION_DOWN) {
+    if (keyAction == KeyEvent.ACTION_DOWN && textEventInterpreter != null) {
       textEventInterpreter.setLastKeyEventTime(keyEvent.getEventTime());
       InputFocusInterpreter.setLastKeyDownTime(keyEvent.getEventTime());
       textEventInterpreter.resetLastKeyDown();
@@ -2747,18 +2759,32 @@ public class TalkBackService extends AccessibilityServiceCompat
 
   @Override
   protected boolean onGesture(int gestureId) {
-    return handleOnGestureById(Display.DEFAULT_DISPLAY, gestureId);
+    try {
+      return handleOnGestureById(Display.DEFAULT_DISPLAY, gestureId);
+    } catch (RuntimeException e) {
+      LogUtils.e(TAG, "Error handling gesture %d: %s", gestureId, e);
+      return false;
+    }
   }
 
   @Override
   public boolean onGesture(AccessibilityGestureEvent accessibilityGestureEvent) {
-    if (handleOnGestureById(
-        accessibilityGestureEvent.getDisplayId(), accessibilityGestureEvent.getGestureId())) {
-      pipeline
-          .getFeedbackReturner()
-          .returnFeedback(
-              Performance.EVENT_ID_UNTRACKED, Feedback.saveGesture(accessibilityGestureEvent));
-      return true;
+    if (accessibilityGestureEvent == null) {
+      return false;
+    }
+    try {
+      if (handleOnGestureById(
+          accessibilityGestureEvent.getDisplayId(), accessibilityGestureEvent.getGestureId())) {
+        if (pipeline != null) {
+          pipeline
+              .getFeedbackReturner()
+              .returnFeedback(
+                  Performance.EVENT_ID_UNTRACKED, Feedback.saveGesture(accessibilityGestureEvent));
+        }
+        return true;
+      }
+    } catch (RuntimeException e) {
+      LogUtils.e(TAG, "Error handling gesture event: %s", e);
     }
     return false;
   }
@@ -2818,18 +2844,24 @@ public class TalkBackService extends AccessibilityServiceCompat
     }
     Performance perf = Performance.getInstance();
     EventId eventId = perf.onGestureEventReceived(gestureId);
-    primesController.startTimer(TimerAction.GESTURE_EVENT);
+    if (primesController != null) {
+      primesController.startTimer(TimerAction.GESTURE_EVENT);
+    }
 
-    switch (gestureId) {
-      case GESTURE_FAKED_SPLIT_TYPING -> analytics.onGesture(GESTURE_SPLIT_TAP);
-      default -> analytics.onGesture(gestureId);
+    if (analytics != null) {
+      switch (gestureId) {
+        case GESTURE_FAKED_SPLIT_TYPING -> analytics.onGesture(GESTURE_SPLIT_TAP);
+        default -> analytics.onGesture(gestureId);
+      }
     }
 
     if (accessibilityFocusInterpreter != null) {
       // A swipe right after a scroll of web content moves on from the content in view.
       accessibilityFocusInterpreter.finishWebScrollFocus();
     }
-    gestureController.onGesture(gestureId, eventId);
+    if (gestureController != null) {
+      gestureController.onGesture(gestureId, eventId);
+    }
     if (FeatureSupport.supportGestureDetection()) {
       TouchInteractionMonitor touchInteractionMonitor =
           displayIdToTouchInteractionMonitors.get(displayId);
@@ -2842,7 +2874,9 @@ public class TalkBackService extends AccessibilityServiceCompat
     // Preceding event handling frequently initiates a framework action, which in turn
     // cascades a focus event, which in turn generates feedback.
     perf.onHandlerDone(eventId);
-    primesController.stopTimer(TimerAction.GESTURE_EVENT);
+    if (primesController != null) {
+      primesController.stopTimer(TimerAction.GESTURE_EVENT);
+    }
     return true;
   }
 
@@ -3104,27 +3138,29 @@ public class TalkBackService extends AccessibilityServiceCompat
 
   @Override
   public boolean isAudioPlaybackActive() {
-    return voiceActionMonitor.isAudioPlaybackActive();
+    return voiceActionMonitor != null && voiceActionMonitor.isAudioPlaybackActive();
   }
 
   @Override
   public boolean isMicrophoneActiveAndHeadphoneOff() {
-    return voiceActionMonitor.isMicrophoneActiveAndHeadphoneOff();
+    return voiceActionMonitor != null && voiceActionMonitor.isMicrophoneActiveAndHeadphoneOff();
   }
 
   @Override
   public boolean isSsbActive() {
-    return voiceActionMonitor.isSsbActive();
+    return voiceActionMonitor != null && voiceActionMonitor.isSsbActive();
   }
 
   @Override
   public boolean isPhoneCallActive() {
-    return voiceActionMonitor.isPhoneCallActive();
+    return voiceActionMonitor != null && voiceActionMonitor.isPhoneCallActive();
   }
 
   @Override
   public void onSpeakingForcedFeedback() {
-    voiceActionMonitor.onSpeakingForcedFeedback();
+    if (voiceActionMonitor != null) {
+      voiceActionMonitor.onSpeakingForcedFeedback();
+    }
   }
 
   @VisibleForTesting
@@ -3156,10 +3192,12 @@ public class TalkBackService extends AccessibilityServiceCompat
             .filter(
                 voice -> {
                   Set<String> features = voice.getFeatures();
+                  Locale voiceLocale = voice.getLocale();
                   return ((features != null)
+                      && voiceLocale != null
                       && !features.contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)
                       && !voice.isNetworkConnectionRequired()
-                      && localeName.equals(voice.getLocale().getDisplayName()));
+                      && localeName.equals(voiceLocale.getDisplayName()));
                 })
             .findFirst();
 
@@ -3171,8 +3209,12 @@ public class TalkBackService extends AccessibilityServiceCompat
     @Nullable String localeName =
         SharedPreferencesUtils.getStringPref(
             prefs, getResources(), R.string.pref_talkback_prefer_locale_key, 0);
-    compositor.setUserPreferredLanguage(localeByName(localeName));
-    voiceActionMonitor.onTtsReady();
+    if (compositor != null) {
+      compositor.setUserPreferredLanguage(localeByName(localeName));
+    }
+    if (voiceActionMonitor != null) {
+      voiceActionMonitor.onTtsReady();
+    }
   }
 
   // Interrupts all Talkback feedback. Stops speech from other apps if stopTtsSpeechCompletely
@@ -3361,7 +3403,13 @@ public class TalkBackService extends AccessibilityServiceCompat
         if (shouldAskGestureLayout()) {
           // Offer the tutorial after the gesture layout choice finishes.
           GestureLayout.markAskPending(prefs);
-          startActivity(GestureLayoutActivity.intentForTutorialOffer(this));
+          if (UserManagerCompat.isUserUnlocked(this)) {
+            try {
+              startActivity(GestureLayoutActivity.intentForTutorialOffer(this));
+            } catch (RuntimeException e) {
+              LogUtils.w(TAG, "Could not open gesture layout chooser: %s", e);
+            }
+          }
         } else {
           showTutorialOfferDialog();
         }
@@ -4548,7 +4596,10 @@ public class TalkBackService extends AccessibilityServiceCompat
                     return;
                   }
                 }
-                getInstance().requestTouchExploration(enabled);
+                @Nullable TalkBackService current = getInstance();
+                if (current != null) {
+                  current.requestTouchExploration(enabled);
+                }
               }
 
               @Override
@@ -5455,7 +5506,11 @@ public class TalkBackService extends AccessibilityServiceCompat
                 R.string.pref_window_animation_scale_default);
         if (scale > ANIMATION_OFF && SettingsUtils.isAnimationDisabled(this)) {
           // Resume animation when the record value is meaningful (greater than zero);
-          setAnimationScale(scale);
+          try {
+            setAnimationScale(scale);
+          } catch (RuntimeException e) {
+            LogUtils.w(TAG, "Could not restore animation scale: %s", e);
+          }
         }
         prefs
             .edit()
@@ -5474,7 +5529,11 @@ public class TalkBackService extends AccessibilityServiceCompat
             .apply();
       }
       // Disable animation;
-      setAnimationScale(ANIMATION_OFF);
+      try {
+        setAnimationScale(ANIMATION_OFF);
+      } catch (RuntimeException e) {
+        LogUtils.w(TAG, "Could not disable animation scale: %s", e);
+      }
     }
   }
 
@@ -5675,12 +5734,11 @@ public class TalkBackService extends AccessibilityServiceCompat
     pipeline.setUsePunctuation(
         getBooleanPref(R.string.pref_punctuation_key, R.bool.pref_punctuation_default));
     pipeline.setPunctuationVerbosity(
-        Integer.parseInt(
-            SharedPreferencesUtils.getStringPref(
-                prefs,
-                res,
-                R.string.pref_punctuation_verbosity,
-                R.string.pref_punctuation_verbosity_default)));
+        SharedPreferencesUtils.getIntFromStringPref(
+            prefs,
+            res,
+            R.string.pref_punctuation_verbosity,
+            R.string.pref_punctuation_verbosity_default));
     SpeechCleanupUtils.setKeepsSymbolsThatChangeMeaning(
         getBooleanPref(
             R.string.pref_punctuation_none_keep_meaning_key,
@@ -5694,12 +5752,11 @@ public class TalkBackService extends AccessibilityServiceCompat
         SharedPreferencesUtils.getStringPref(
             prefs, res, R.string.pref_emoji_speech_key, R.string.pref_emoji_speech_default));
     EmojiSpeech.setRepeatCount(
-        Integer.parseInt(
-            SharedPreferencesUtils.getStringPref(
-                prefs,
-                res,
-                R.string.pref_emoji_repeat_count_key,
-                R.string.pref_emoji_repeat_count_default)));
+        SharedPreferencesUtils.getIntFromStringPref(
+            prefs,
+            res,
+            R.string.pref_emoji_repeat_count_key,
+            R.string.pref_emoji_repeat_count_default));
 
     int formattingOptions = TextFormattingUtils.OPTION_NONE;
     int formattingFeedbackMode = TextFormattingUtils.FEEDBACK_MODE_NONE;
@@ -5767,14 +5824,16 @@ public class TalkBackService extends AccessibilityServiceCompat
     pipeline.setFormattingOptions(formattingOptions);
     pipeline.setFormattingFeedbackMode(formattingFeedbackMode);
 
-    @CapitalLetterHandlingMethod
-    int capLetterFeedback =
-        Integer.parseInt(
-            VerbosityPreferences.getPreferenceValueString(
-                prefs,
-                res,
-                res.getString(R.string.pref_capital_letters_key),
-                res.getString(R.string.pref_capital_letters_default)));
+    @CapitalLetterHandlingMethod int capLetterFeedback;
+    String defaultCap = res.getString(R.string.pref_capital_letters_default);
+    try {
+      capLetterFeedback =
+          Integer.parseInt(
+              VerbosityPreferences.getPreferenceValueString(
+                  prefs, res, res.getString(R.string.pref_capital_letters_key), defaultCap));
+    } catch (NumberFormatException | ClassCastException e) {
+      capLetterFeedback = Integer.parseInt(defaultCap);
+    }
     speechController.setCapLetterFeedback(capLetterFeedback);
     globalVariables.setGlobalSayCapital(capLetterFeedback == CAPITAL_LETTERS_TYPE_SPEAK_CAP);
     globalVariables.setCapitalLetterFeedback(capLetterFeedback);
@@ -6460,7 +6519,11 @@ public class TalkBackService extends AccessibilityServiceCompat
   }
 
   public void showTutorial() {
-    startActivity(TutorialInitiator.createFirstRunTutorialIntent(getApplicationContext()));
+    try {
+      startActivity(TutorialInitiator.createFirstRunTutorialIntent(getApplicationContext()));
+    } catch (RuntimeException e) {
+      LogUtils.w(TAG, "Could not open tutorial: %s", e);
+    }
   }
 
   /** Shows the first-run dialog offering to start or skip the Karsa tutorial. */
@@ -6616,8 +6679,12 @@ public class TalkBackService extends AccessibilityServiceCompat
     }
     if (connected && VERSION.SDK_INT >= Build.VERSION_CODES.R) {
       for (Display display : WindowUtils.getAllDisplays(getApplicationContext())) {
-        setTouchExplorationPassthroughRegion(display.getDisplayId(), new Region());
-        setGestureDetectionPassthroughRegion(display.getDisplayId(), new Region());
+        try {
+          setTouchExplorationPassthroughRegion(display.getDisplayId(), new Region());
+          setGestureDetectionPassthroughRegion(display.getDisplayId(), new Region());
+        } catch (RuntimeException e) {
+          LogUtils.w(TAG, "Could not clear touch regions on display %d: %s", display.getDisplayId(), e);
+        }
       }
     }
     LogUtils.i(

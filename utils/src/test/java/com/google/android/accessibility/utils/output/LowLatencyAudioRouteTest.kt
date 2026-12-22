@@ -27,6 +27,7 @@ import android.media.AudioManager.MODE_IN_CALL
 import android.media.AudioManager.MODE_IN_COMMUNICATION
 import android.media.AudioManager.MODE_NORMAL
 import com.google.android.accessibility.utils.output.LowLatencyAudio.Companion.sendToMedia
+import com.google.android.accessibility.utils.AudioModes
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -135,5 +136,33 @@ class LowLatencyAudioRouteTest {
         AudioDeviceInfo.TYPE_BUILTIN_SPEAKER,
       )
     )
+  }
+
+  @Test
+  fun validAudioProperties_rejectZeroNegativeAndInvalidValues() {
+    assertEquals(48_000, LowLatencyAudio.validSampleRate("0"))
+    assertEquals(48_000, LowLatencyAudio.validSampleRate("-44100"))
+    assertEquals(48_000, LowLatencyAudio.validSampleRate("bad"))
+    assertEquals(48_000, LowLatencyAudio.validSampleRate(null))
+    assertEquals(44_100, LowLatencyAudio.validSampleRate("44100"))
+
+    assertEquals(192, LowLatencyAudio.validBurstFrames("0"))
+    assertEquals(192, LowLatencyAudio.validBurstFrames("-64"))
+    assertEquals(192, LowLatencyAudio.validBurstFrames("bad"))
+    assertEquals(192, LowLatencyAudio.validBurstFrames(null))
+    assertEquals(256, LowLatencyAudio.validBurstFrames("256"))
+  }
+
+  @Test
+  fun feedbackControllerWithNullVibrator_doesNotThrow() {
+    val context = RuntimeEnvironment.getApplication()
+    val controller = FeedbackController(context, null, null)
+    assertFalse(controller.playHaptic(0, null))
+    controller.interrupt()
+  }
+
+  @Test
+  fun audioModesWithNullManager_returnsNormal() {
+    assertEquals(MODE_NORMAL, AudioModes.current(null))
   }
 }

@@ -17,6 +17,7 @@
 package com.google.android.accessibility.talkback.backup.cloud
 
 import android.content.Context
+import androidx.core.os.UserManagerCompat
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
@@ -53,6 +54,7 @@ class CloudBackupWorker(
 
     fun scheduleOrCancel(context: Context) {
       val appContext = context.applicationContext
+      if (!UserManagerCompat.isUserUnlocked(appContext)) return
       if (!CloudBackupPrefs.isAutoBackupEnabled(appContext) || CloudBackupRepository.currentUser(appContext) == null) {
         cancel(appContext)
         return
@@ -68,12 +70,16 @@ class CloudBackupWorker(
         PeriodicWorkRequestBuilder<CloudBackupWorker>(24, TimeUnit.HOURS)
           .setConstraints(constraints)
           .build()
-      WorkManager.getInstance(appContext)
-        .enqueueUniquePeriodicWork(UNIQUE_WORK_NAME, ExistingPeriodicWorkPolicy.UPDATE, request)
+      runCatching {
+        WorkManager.getInstance(appContext)
+          .enqueueUniquePeriodicWork(UNIQUE_WORK_NAME, ExistingPeriodicWorkPolicy.UPDATE, request)
+      }
     }
 
     fun cancel(context: Context) {
-      WorkManager.getInstance(context.applicationContext).cancelUniqueWork(UNIQUE_WORK_NAME)
+      val appContext = context.applicationContext
+      if (!UserManagerCompat.isUserUnlocked(appContext)) return
+      runCatching { WorkManager.getInstance(appContext).cancelUniqueWork(UNIQUE_WORK_NAME) }
     }
   }
 }

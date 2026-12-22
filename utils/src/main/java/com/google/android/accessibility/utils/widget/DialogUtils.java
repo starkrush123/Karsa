@@ -7,7 +7,9 @@ import android.view.WindowManager;
 public class DialogUtils {
 
   public static void setWindowTypeToDialog(Window window) {
-    window.setType(getDialogType());
+    if (window != null) {
+      window.setType(getDialogType());
+    }
   }
   
   public static int getDialogType() {

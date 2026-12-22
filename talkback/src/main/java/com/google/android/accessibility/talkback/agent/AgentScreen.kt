@@ -78,9 +78,17 @@ internal class Frame(val bitmap: Bitmap, val area: Rect) {
 
   fun crop(region: Rect): Frame? {
     if (!area.contains(region) || region.isEmpty) return null
-    val part = Bitmap.createBitmap(bitmap, region.left - area.left, region.top - area.top,
-      region.width(), region.height())
-    return Frame(part, region)
+    val left = region.left - area.left
+    val top = region.top - area.top
+    if (left < 0 || top < 0 || left + region.width() > bitmap.width || top + region.height() > bitmap.height) {
+      return null
+    }
+    return try {
+      val part = Bitmap.createBitmap(bitmap, left, top, region.width(), region.height())
+      Frame(part, region)
+    } catch (_: Throwable) {
+      null
+    }
   }
 
   fun jpeg(): ByteArray {
@@ -98,7 +106,9 @@ internal class Frame(val bitmap: Bitmap, val area: Rect) {
     if (area != other.area || !area.contains(x, y)) return false
     val around = Rect(x - 48, y - 48, x + 48, y + 48)
     if (!around.intersect(area)) return false
-    return crop(around)!!.bitmap.sameAs(other.crop(around)!!.bitmap)
+    val a = crop(around) ?: return false
+    val b = other.crop(around) ?: return false
+    return a.bitmap.sameAs(b.bitmap)
   }
 
   companion object {

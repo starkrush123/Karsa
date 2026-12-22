@@ -119,9 +119,9 @@ object FinalAnnouncementVolume {
           .setUsage(AudioAttributes.USAGE_MEDIA)
           .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
           .build()
-      audioManager.getAudioDevicesForAttributes(attributes).firstOrNull()?.let {
-        return it.type
-      }
+      runCatching { audioManager.getAudioDevicesForAttributes(attributes).firstOrNull() }
+        .getOrNull()
+        ?.let { return it.type }
     }
     val outputs = audioManager.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
     return EXTERNAL_OUTPUTS.firstOrNull { type -> outputs.any { it.type == type } }

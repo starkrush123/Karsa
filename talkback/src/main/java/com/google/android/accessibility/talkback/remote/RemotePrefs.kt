@@ -20,6 +20,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.net.Uri
 import android.os.Build
+import androidx.core.os.UserManagerCompat
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import java.security.SecureRandom
@@ -84,9 +85,14 @@ object RemotePrefs {
   private fun prefs(context: Context): SharedPreferences =
     SharedPreferencesUtils.getSharedPreferences(context)
 
-  // Channel keys and trusted fingerprints live in a separate file excluded from unencrypted backup.
-  private fun secretPrefs(context: Context): SharedPreferences =
-    context.applicationContext.getSharedPreferences(SECRETS_PREFS_NAME, Context.MODE_PRIVATE)
+  // Channel keys and trusted fingerprints live in credential-encrypted storage outside backup.
+  private fun secretPrefs(context: Context): SharedPreferences? {
+    val appContext = context.applicationContext
+    if (!UserManagerCompat.isUserUnlocked(appContext)) return null
+    return runCatching {
+      appContext.getSharedPreferences(SECRETS_PREFS_NAME, Context.MODE_PRIVATE)
+    }.getOrNull()
+  }
 
   @JvmStatic
   fun isEnabled(context: Context): Boolean =
@@ -167,11 +173,11 @@ object RemotePrefs {
 
   @JvmStatic
   fun getAutoConnectKey(context: Context): String =
-    secretPrefs(context).getString(KEY_AUTOCONNECT_CHANNEL, "").orEmpty()
+    secretPrefs(context)?.getString(KEY_AUTOCONNECT_CHANNEL, "").orEmpty()
 
   @JvmStatic
   fun setAutoConnectKey(context: Context, key: String) {
-    secretPrefs(context).edit().putString(KEY_AUTOCONNECT_CHANNEL, key.trim()).apply()
+    secretPrefs(context)?.edit()?.putString(KEY_AUTOCONNECT_CHANNEL, key.trim())?.apply()
   }
 
   @JvmStatic
@@ -199,7 +205,7 @@ object RemotePrefs {
     val role = Role.fromPref(sp.getString(KEY_LAST_ROLE, null))
     val host = sp.getString(KEY_LAST_HOST, DEFAULT_HOST).orEmpty().trim()
     val port = sp.getInt(KEY_LAST_PORT, DEFAULT_PORT).takeIf { it in 1..65535 } ?: DEFAULT_PORT
-    val key = secretPrefs(context).getString(KEY_LAST_CHANNEL, "").orEmpty()
+    val key = secretPrefs(context)?.getString(KEY_LAST_CHANNEL, "").orEmpty()
     return ConnectionConfig(role, serverType, host, port, key)
   }
 
@@ -212,7 +218,7 @@ object RemotePrefs {
       .putString(KEY_LAST_HOST, config.host.trim())
       .putInt(KEY_LAST_PORT, config.port.coerceIn(1, 65535))
       .apply()
-    secretPrefs(context).edit().putString(KEY_LAST_CHANNEL, config.channelKey.trim()).apply()
+    secretPrefs(context)?.edit()?.putString(KEY_LAST_CHANNEL, config.channelKey.trim())?.apply()
   }
 
   /** Returns the best config for Quick Connect: auto-connect config if ready, else last manual. */
@@ -270,7 +276,7 @@ object RemotePrefs {
 
   @JvmStatic
   fun getTrustedFingerprints(context: Context): Map<String, String> {
-    val raw = secretPrefs(context).getString(KEY_TRUSTED_FINGERPRINTS, null) ?: return emptyMap()
+    val raw = secretPrefs(context)?.getString(KEY_TRUSTED_FINGERPRINTS, null) ?: return emptyMap()
     val obj = runCatching { JSONObject(raw) }.getOrNull() ?: return emptyMap()
     val result = LinkedHashMap<String, String>()
     val keys = obj.keys()
@@ -310,15 +316,16 @@ object RemotePrefs {
 
   @JvmStatic
   fun clearTrustedFingerprints(context: Context) {
-    secretPrefs(context).edit().remove(KEY_TRUSTED_FINGERPRINTS).apply()
+    secretPrefs(context)?.edit()?.remove(KEY_TRUSTED_FINGERPRINTS)?.apply()
   }
 
   private fun saveTrustedFingerprints(context: Context, map: Map<String, String>) {
+    val prefs = secretPrefs(context) ?: return
     val obj = JSONObject()
     for ((k, v) in map) {
       obj.put(k, v)
     }
-    secretPrefs(context).edit().putString(KEY_TRUSTED_FINGERPRINTS, obj.toString()).apply()
+    prefs.edit().putString(KEY_TRUSTED_FINGERPRINTS, obj.toString()).apply()
   }
 
   @JvmStatic

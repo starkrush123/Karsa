@@ -100,9 +100,11 @@ class StatusReader(private val context: Context, private val batteryMonitor: Bat
 
   fun stop() {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-      subscriptionsListener?.let { subscriptionManager?.removeOnSubscriptionsChangedListener(it) }
+      subscriptionsListener?.let {
+        runCatching { subscriptionManager?.removeOnSubscriptionsChangedListener(it) }
+      }
       for ((manager, callback) in displayInfoCallbacks.values) {
-        manager.unregisterTelephonyCallback(callback)
+        runCatching { manager.unregisterTelephonyCallback(callback) }
       }
     }
     subscriptionsListener = null
@@ -127,7 +129,7 @@ class StatusReader(private val context: Context, private val batteryMonitor: Bat
     val removed = displayInfoCallbacks.keys - ids
     for (id in removed) {
       displayInfoCallbacks.remove(id)?.let { (manager, callback) ->
-        manager.unregisterTelephonyCallback(callback)
+        runCatching { manager.unregisterTelephonyCallback(callback) }
       }
       overrideNetworkTypes.remove(id)
     }
@@ -137,7 +139,7 @@ class StatusReader(private val context: Context, private val batteryMonitor: Bat
       try {
         manager.registerTelephonyCallback(context.mainExecutor, callback)
         displayInfoCallbacks[id] = manager to callback
-      } catch (e: SecurityException) {
+      } catch (e: RuntimeException) {
         LogUtils.w(TAG, "Cannot follow the network type: %s", e)
       }
     }
@@ -186,7 +188,7 @@ class StatusReader(private val context: Context, private val batteryMonitor: Bat
     if (!wifiManager.isWifiEnabled) {
       return context.getString(R.string.status_wifi_off)
     }
-    val info = wifiManager.connectionInfo
+    val info = try { wifiManager.connectionInfo } catch (_: RuntimeException) { null }
     // networkId is hidden (-1) without location permission, but the supplicant state is not.
     if (info == null || info.supplicantState != SupplicantState.COMPLETED) {
       return context.getString(R.string.status_wifi_not_connected)
@@ -253,11 +255,13 @@ class StatusReader(private val context: Context, private val batteryMonitor: Bat
     overrideNetworkType: Int?,
     fallbackName: String?,
   ): String? {
-    if (telephonyManager.simState != TelephonyManager.SIM_STATE_READY) {
+    val simState = try { telephonyManager.simState } catch (_: RuntimeException) { return null }
+    if (simState != TelephonyManager.SIM_STATE_READY) {
       return null
     }
     val carrier =
-      telephonyManager.networkOperatorName?.trim().takeUnless { it.isNullOrEmpty() }
+      try { telephonyManager.networkOperatorName?.trim().takeUnless { it.isNullOrEmpty() } }
+        catch (_: RuntimeException) { null }
         ?: fallbackName?.trim()
     val network =
       // A comma keeps speech engines from reading the carrier and network type as one word.
@@ -265,8 +269,9 @@ class StatusReader(private val context: Context, private val batteryMonitor: Bat
         .filterNot { it.isNullOrBlank() }
         .joinToString(", ")
     val level =
-      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) telephonyManager.signalStrength?.level
-      else null
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        try { telephonyManager.signalStrength?.level } catch (_: RuntimeException) { null }
+      } else null
     if (level == null) {
       return network.ifEmpty { null }
     }

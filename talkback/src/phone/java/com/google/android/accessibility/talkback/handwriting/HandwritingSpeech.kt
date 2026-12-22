@@ -82,10 +82,17 @@ internal class HandwritingSpeech(private val context: Context, private val unava
       // The pipeline drops all feedback during a manual pause.
       Source.PAUSED_KARSA ->
         TalkBackService.getInstance()?.speechController?.speak(text, EVENT_ID_UNTRACKED, options)
-      Source.ANDROID ->
-        if (engine?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "handwriting") != TextToSpeech.SUCCESS) {
+      Source.ANDROID -> {
+        val sent =
+          try {
+            engine?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "handwriting")
+          } catch (_: RuntimeException) {
+            TextToSpeech.ERROR
+          }
+        if (sent != TextToSpeech.SUCCESS) {
           fail()
         }
+      }
       Source.SILENT -> unavailable()
     }
   }
@@ -101,8 +108,8 @@ internal class HandwritingSpeech(private val context: Context, private val unava
     pending = null
     ready = false
     failed = false
-    engine?.stop()
-    engine?.shutdown()
+    runCatching { engine?.stop() }
+    runCatching { engine?.shutdown() }
     engine = null
   }
 

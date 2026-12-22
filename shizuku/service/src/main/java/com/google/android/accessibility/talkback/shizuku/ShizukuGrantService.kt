@@ -227,7 +227,12 @@ class ShizukuGrantService(private val context: Context?) : IShizukuGrants.Stub()
         .setQueryFlags(
           LauncherApps.ShortcutQuery.FLAG_MATCH_DYNAMIC or LauncherApps.ShortcutQuery.FLAG_MATCH_MANIFEST
         )
-    val shortcuts = launcherApps()?.getShortcuts(query, android.os.Process.myUserHandle()) ?: return null
+    val shortcuts =
+      try {
+        launcherApps()?.getShortcuts(query, android.os.Process.myUserHandle())
+      } catch (_: RuntimeException) {
+        null
+      } ?: return null
     return Bundle().apply {
       for (shortcut in shortcuts) {
         val label = shortcut.shortLabel ?: shortcut.longLabel ?: continue

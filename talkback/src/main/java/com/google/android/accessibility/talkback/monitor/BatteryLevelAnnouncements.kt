@@ -123,7 +123,7 @@ class BatteryLevelAnnouncements(
     handler.removeCallbacks(tick)
     if (registered) {
       registered = false
-      context.unregisterReceiver(receiver)
+      runCatching { context.unregisterReceiver(receiver) }
     }
     level = UNKNOWN_LEVEL
     stepReachedWhileOff = false

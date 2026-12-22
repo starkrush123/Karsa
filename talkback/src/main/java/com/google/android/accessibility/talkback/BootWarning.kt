@@ -16,6 +16,7 @@ import com.google.android.accessibility.talkback.migration.ComponentLists
 import com.google.android.accessibility.talkback.updatetasks.BatteryOptimizationCheck
 import com.google.android.accessibility.talkback.utils.NotificationUtils
 import com.google.android.accessibility.utils.SharedPreferencesUtils
+import java.util.Locale
 
 class BootWarning : BroadcastReceiver() {
   companion object {
@@ -44,7 +45,7 @@ class BootWarning : BroadcastReceiver() {
     @JvmStatic
     fun connected(context: Context) {
       state(context).edit().putBoolean(ACTIVE, true).apply()
-      context.getSystemService(NotificationManager::class.java).cancel(ID)
+      context.getSystemService(NotificationManager::class.java)?.cancel(ID)
     }
 
     @JvmStatic
@@ -76,7 +77,7 @@ class BootWarning : BroadcastReceiver() {
         .setOnlyAlertOnce(true)
         .setAutoCancel(true)
         .build()
-      context.getSystemService(NotificationManager::class.java).notify(ID, warning)
+      runCatching { context.getSystemService(NotificationManager::class.java)?.notify(ID, warning) }
     }
 
     // A locked boot may have no speech engine. Keep the marker for the unlocked broadcast.
@@ -104,14 +105,19 @@ class BootWarning : BroadcastReceiver() {
             finish(false)
             return@post
           }
-          tts.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
-            override fun onStart(id: String) {}
-            override fun onDone(id: String) { handler.post { finish(true) } }
-            @Deprecated("Deprecated in Java")
-            override fun onError(id: String) { handler.post { finish(false) } }
-          })
-          tts.language = context.resources.configuration.locales[0]
-          if (tts.speak(message, TextToSpeech.QUEUE_ADD, null, "boot") != TextToSpeech.SUCCESS) finish(false)
+          try {
+            tts.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+              override fun onStart(id: String?) {}
+              override fun onDone(id: String?) { handler.post { finish(true) } }
+              @Deprecated("Deprecated in Java")
+              override fun onError(id: String?) { handler.post { finish(false) } }
+            })
+            val locales = context.resources.configuration.locales
+            tts.language = if (!locales.isEmpty) locales[0] else Locale.getDefault()
+            if (tts.speak(message, TextToSpeech.QUEUE_ADD, null, "boot") != TextToSpeech.SUCCESS) finish(false)
+          } catch (_: RuntimeException) {
+            finish(false)
+          }
         }
       }
     } catch (_: RuntimeException) {

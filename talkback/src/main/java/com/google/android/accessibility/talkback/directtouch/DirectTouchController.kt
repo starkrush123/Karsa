@@ -870,8 +870,12 @@ constructor(
     }
     val root = AccessibilityWindowInfoUtils.getRoot(window) ?: return emptyList()
     return viewIds.flatMap { id ->
-      root.findAccessibilityNodeInfosByViewId(id).orEmpty().mapNotNull { node ->
-        Rect().takeIf { node.isVisibleToUser }?.also(node::getBoundsInScreen)
+      try {
+        root.findAccessibilityNodeInfosByViewId(id).orEmpty().mapNotNull { node ->
+          Rect().takeIf { node.isVisibleToUser }?.also(node::getBoundsInScreen)
+        }
+      } catch (_: RuntimeException) {
+        emptyList()
       }
     }
   }
@@ -978,8 +982,12 @@ constructor(
     if (vibrator == null || !vibrator.hasVibrator()) {
       return
     }
-    @Suppress("DEPRECATION") // The attributes overload is the one that reaches API 26.
-    vibrator.vibrate(VibrationEffect.createWaveform(pattern, -1), VIBRATION_ATTRIBUTES)
+    try {
+      @Suppress("DEPRECATION") // The attributes overload is the one that reaches API 26.
+      vibrator.vibrate(VibrationEffect.createWaveform(pattern, -1), VIBRATION_ATTRIBUTES)
+    } catch (_: RuntimeException) {
+      // Vendor vibrator HALs may reject waveforms.
+    }
   }
 
   companion object {

@@ -81,14 +81,14 @@ public class HapticPatternParser {
   };
 
   /** Creates a new parser, using the given vibrator to determine compatibility. */
-  public HapticPatternParser(Vibrator vibrator) {
+  public HapticPatternParser(@Nullable Vibrator vibrator) {
     this(
         pattern -> VibrationEffect.createWaveform(pattern, /* repeat= */ -1),
-        vibrator.hasAmplitudeControl()
+        vibrator != null && vibrator.hasAmplitudeControl()
             ? (timings, amplitudes) ->
                 VibrationEffect.createWaveform(timings, amplitudes, /* repeat= */ -1)
             : null,
-        vibrator::areAllPrimitivesSupported);
+        vibrator != null ? vibrator::areAllPrimitivesSupported : primitive -> false);
   }
 
   @VisibleForTesting
@@ -191,21 +191,26 @@ public class HapticPatternParser {
   @Nullable
   private VibrationEffect parseComposition(int[] pattern, int splitIndex) {
     Composition effect = VibrationEffect.startComposition();
-    for (int i = splitIndex; i < pattern.length; i += 3) {
+    boolean added = false;
+    for (int i = splitIndex; i + 2 < pattern.length; i += 3) {
       int primitive = pattern[i];
       if (!isPrimitiveSupported.test(primitive)) {
         return null;
       }
-
-      effect.addPrimitive(
-          primitive, Math.min(1f, (float) pattern[i + 1] / SCALE_MAX * strength), pattern[i + 2]);
+      float scale = Math.max(0f, Math.min(1f, (float) pattern[i + 1] / SCALE_MAX * strength));
+      int delay = Math.max(0, pattern[i + 2]);
+      effect.addPrimitive(primitive, scale, delay);
+      added = true;
     }
 
-    return effect.compose();
+    return added ? effect.compose() : null;
   }
 
   private VibrationEffect parseAmplitudes(int[] pattern, int start, int end) {
     int count = (end - start) / 2;
+    if (count <= 0) {
+      return VibrationEffect.createOneShot(1, VibrationEffect.DEFAULT_AMPLITUDE);
+    }
     long[] timings = new long[count];
     int[] amplitudes = new int[count];
     for (int i = 0; i < count; i++) {

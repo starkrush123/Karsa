@@ -513,6 +513,7 @@ class QuickSettingsOverlay(private val service: TalkBackService) {
           }
         }
         setState(row, ROLE_BUTTON, null, choice.current.label) {
+          if (choice.options.isEmpty()) return@setState
           val index = choice.options.indexOfFirst { it.value == choice.current.value }
           change(choice.options[(index + 1) % choice.options.size].value)
         }
@@ -1183,7 +1184,7 @@ class QuickSettingsOverlay(private val service: TalkBackService) {
       if (!QuickSettingsItems.isEnabled(context)) {
         return false
       }
-      if (context.getSystemService(KeyguardManager::class.java).isKeyguardLocked) {
+      if (context.getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == true) {
         return false
       }
       val service = TalkBackService.getInstance() ?: return false

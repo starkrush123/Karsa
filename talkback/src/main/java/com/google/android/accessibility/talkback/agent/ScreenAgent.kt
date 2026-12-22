@@ -131,7 +131,7 @@ class ScreenAgent @JvmOverloads internal constructor(
       main.removeCallbacks(timeout)
       waiting?.let { main.removeCallbacks(it) }
       request?.cancel()
-      dialog?.dismiss()
+      dialog?.let { runCatching { it.dismiss() } }
       if (listening) KarsaDictation.cancelListen()
       recognizer?.close()
     }
@@ -205,11 +205,30 @@ class ScreenAgent @JvmOverloads internal constructor(
         .setOnCancelListener { finish(R.string.agent_stopped) }
     }
 
+    private fun runWorker(task: () -> Unit) {
+      try {
+        worker.execute {
+          try {
+            task()
+          } catch (_: Throwable) {
+            later(0) { finish(R.string.agent_failed) }
+          }
+        }
+      } catch (_: RuntimeException) {
+        later(0) { finish(R.string.agent_failed) }
+      }
+    }
+
     private fun show(builder: AlertDialog.Builder) {
-      dialog = builder.create().apply {
-        window?.setType(WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY)
-        window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-        show()
+      try {
+        dialog = builder.create().apply {
+          window?.setType(WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY)
+          window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+          show()
+        }
+      } catch (_: RuntimeException) {
+        dialog = null
+        finish(R.string.agent_failed)
       }
     }
 
@@ -295,7 +314,7 @@ class ScreenAgent @JvmOverloads internal constructor(
           val old = previousFrame!!
           previousFrame = null
           capture(screen) { fresh ->
-            worker.execute {
+            runWorker {
               val unchanged = fresh.bitmap.sameAs(old.bitmap)
               later(0) {
                 if (unchanged) finish(R.string.agent_failed)
@@ -421,7 +440,7 @@ class ScreenAgent @JvmOverloads internal constructor(
             } else {
               val region = screen.nodes.getOrNull(target.id)?.rect()
               val part = region?.let(frame::crop) ?: frame
-              worker.execute {
+              runWorker {
                 val bytes = runCatching { part.jpeg() }.getOrNull()
                 later(0) {
                   if (bytes == null) finish(R.string.agent_capture)
@@ -440,7 +459,7 @@ class ScreenAgent @JvmOverloads internal constructor(
       if (!screen.bounds.contains(x, y)) return finish(R.string.agent_changed)
       if (checked(screen) == null) return
       capture(screen) { currentFrame ->
-        worker.execute {
+        runWorker {
           val matches = frame.matches(currentFrame, x, y)
           later(0) {
             if (!matches) finish(R.string.agent_changed)
@@ -456,7 +475,7 @@ class ScreenAgent @JvmOverloads internal constructor(
 
     private fun open(screen: AgentScreen?, step: Step) {
       if (screen != null && !AgentPlan.mentions(goal, step.text)) return finish(R.string.agent_failed)
-      worker.execute {
+      runWorker {
         val matches = runCatching {
           AgentPlan.apps(OpenAppActions.apps(service, includeSelf = true), step.text)
         }.getOrNull()
@@ -569,17 +588,22 @@ class ScreenAgent @JvmOverloads internal constructor(
     }
 
     private fun gesture(x: Int, y: Int, endX: Int, endY: Int, hold: Boolean): Boolean {
+      if (x < 0 || y < 0 || endX < 0 || endY < 0) return false
       if (!unobscured(x, y) || !unobscured(endX, endY)) return false
       val swipe = x != endX || y != endY
       val duration = if (swipe) 300L else if (hold) 800L else 70L
-      val path = Path().apply {
-        moveTo(x.toFloat(), y.toFloat())
-        if (swipe) lineTo(endX.toFloat(), endY.toFloat())
+      return try {
+        val path = Path().apply {
+          moveTo(x.toFloat(), y.toFloat())
+          if (swipe) lineTo(endX.toFloat(), endY.toFloat())
+        }
+        val gesture = GestureDescription.Builder()
+          .addStroke(GestureDescription.StrokeDescription(path, 0, duration)).build()
+        if (SyntheticTouches.isAvailable()) SyntheticTouches.dispatch(service, gesture, duration)
+        else service.dispatchGesture(gesture, null, null)
+      } catch (_: RuntimeException) {
+        false
       }
-      val gesture = GestureDescription.Builder()
-        .addStroke(GestureDescription.StrokeDescription(path, 0, duration)).build()
-      return if (SyntheticTouches.isAvailable()) SyntheticTouches.dispatch(service, gesture, duration)
-      else service.dispatchGesture(gesture, null, null)
     }
 
     private fun remember(result: String) {

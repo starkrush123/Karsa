@@ -145,12 +145,18 @@ class NotificationVoice(private val context: Context) {
     LogUtils.d(TAG, "Connecting %s", profile.engine)
     ready = false
     var connection: TextToSpeech? = null
-    connection =
-      TextToSpeech(
-        context,
-        { status -> handler.post { onInit(connection, status) } },
-        profile.engine.ifEmpty { null },
-      )
+    try {
+      connection =
+        TextToSpeech(
+          context,
+          { status -> handler.post { onInit(connection, status) } },
+          profile.engine.ifEmpty { null },
+        )
+    } catch (e: RuntimeException) {
+      LogUtils.e(TAG, "Cannot connect %s: %s", profile.engine, e)
+      unavailable()
+      return
+    }
     tts = connection
     handler.postDelayed(initTimeout, INIT_TIMEOUT_MS)
   }
@@ -198,55 +204,66 @@ class NotificationVoice(private val context: Context) {
       unavailable()
       return
     }
-    tts.setAudioAttributes(
-      CapturePolicy.applyTo(
-          AudioAttributes.Builder()
-            .setUsage(FailoverTextToSpeech.speechUsage(context))
-            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH),
-          SharedPreferencesUtils.getSharedPreferences(context),
-        )
-        .build()
-    )
-    tts.setOnUtteranceProgressListener(
-      object : UtteranceProgressListener() {
-        override fun onStart(utteranceId: String) {
-          handler.post {
-            val piece = pieces[utteranceId] ?: return@post
-            if (!piece.first) return@post
-            unstarted.remove(piece.request)
-            speaking += piece.request
-            handler.removeCallbacks(startTimeout)
-            watchSpeaking()
-            listeners[piece.request]?.onStart()
-          }
-        }
-
-        override fun onDone(utteranceId: String) {
-          handler.post {
-            val piece = pieces.remove(utteranceId) ?: return@post
-            if (piece.last) {
-              speaking.remove(piece.request)
-              listeners.remove(piece.request)?.onDone(true)
-              watchStart()
+    try {
+      tts.setAudioAttributes(
+        CapturePolicy.applyTo(
+            AudioAttributes.Builder()
+              .setUsage(FailoverTextToSpeech.speechUsage(context))
+              .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH),
+            SharedPreferencesUtils.getSharedPreferences(context),
+          )
+          .build()
+      )
+      tts.setOnUtteranceProgressListener(
+        object : UtteranceProgressListener() {
+          override fun onStart(utteranceId: String?) {
+            val id = utteranceId ?: return
+            handler.post {
+              val piece = pieces[id] ?: return@post
+              if (!piece.first) return@post
+              unstarted.remove(piece.request)
+              speaking += piece.request
+              handler.removeCallbacks(startTimeout)
+              watchSpeaking()
+              listeners[piece.request]?.onStart()
             }
-            releaseWhenIdle()
+          }
+
+          override fun onDone(utteranceId: String?) {
+            val id = utteranceId ?: return
+            handler.post {
+              val piece = pieces.remove(id) ?: return@post
+              if (piece.last) {
+                speaking.remove(piece.request)
+                listeners.remove(piece.request)?.onDone(true)
+                watchStart()
+              }
+              releaseWhenIdle()
+            }
+          }
+
+          @Deprecated("Deprecated in Java")
+          override fun onError(utteranceId: String?) {
+            val id = utteranceId ?: return
+            handler.post { onFailed(id, TextToSpeech.ERROR) }
+          }
+
+          override fun onError(utteranceId: String?, errorCode: Int) {
+            val id = utteranceId ?: return
+            handler.post { onFailed(id, errorCode) }
+          }
+
+          override fun onStop(utteranceId: String?, interrupted: Boolean) {
+            val id = utteranceId ?: return
+            handler.post { endRequest(id) }
           }
         }
-
-        @Deprecated("Deprecated in Java")
-        override fun onError(utteranceId: String) {
-          handler.post { onFailed(utteranceId, TextToSpeech.ERROR) }
-        }
-
-        override fun onError(utteranceId: String, errorCode: Int) {
-          handler.post { onFailed(utteranceId, errorCode) }
-        }
-
-        override fun onStop(utteranceId: String, interrupted: Boolean) {
-          handler.post { endRequest(utteranceId) }
-        }
-      }
-    )
+      )
+    } catch (e: RuntimeException) {
+      LogUtils.e(TAG, "Cannot configure %s: %s", profile?.engine, e)
+      unavailable()
+      return
+    }
     voiceWaitSince = SystemClock.uptimeMillis()
     waitForVoice()
   }
@@ -468,82 +485,90 @@ class NotificationVoice(private val context: Context) {
       releaseWhenIdle()
       return
     }
-    // A detected language replaces the profile's for this text only, unless the profile's voice
-    // speaks it: setting a language sets that language's default voice.
-    val voiceLanguage = foundVoice?.locale?.language
-    if (request.locale != null && request.locale.language == voiceLanguage) {
-      applyVoice()
-    } else if (
-      request.locale != null && tts.isLanguageAvailable(request.locale) >= TextToSpeech.LANG_AVAILABLE
-    ) {
-      tts.setLanguage(request.locale)
-    } else if (request.locale != null) {
-      applyVoice()
-    }
-    // As Karsa's own speech does, the profile's rate and pitch are multiples of Android's
-    // default text-to-speech rate and pitch, which an engine connection of its own doesn't apply.
-    val resolver = context.contentResolver
-    val defaultRate = Settings.Secure.getInt(resolver, Settings.Secure.TTS_DEFAULT_RATE, 100) / 100f
-    val defaultPitch = Settings.Secure.getInt(resolver, Settings.Secure.TTS_DEFAULT_PITCH, 100) / 100f
-    tts.setSpeechRate((profile.rate * defaultRate).coerceIn(0.1f, 6f))
-    tts.setPitch((profile.pitch * defaultPitch).coerceIn(0.2f, 2f))
-    val minVolume = context.resources.getInteger(R.integer.pref_speech_volume_min)
-    val volume = maxOf(profile.volume, minVolume) / 100f
-    val params =
-      Bundle().apply { putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, volume.coerceIn(0f, 1f)) }
-    request.listener?.let { listeners[request.id] = it }
-    unstarted[request.id] = request
-    val text = request.text.let { if (it.length > MAX_LENGTH) it.subSequence(0, MAX_LENGTH) else it }
-    // With phrases on, long text is sent a sentence at a time, as Karsa's own speech sends it.
-    val pause = FailoverTextToSpeech.clampPauseMs(
-      SharedPreferencesUtils.getSharedPreferences(context).getInt(
-        FailoverTextToSpeech.PREF_ITEM_PAUSE_MS_KEY, FailoverTextToSpeech.ITEM_PAUSE_MS_DEFAULT))
-    val breaks = if (text is Spanned && pause > 0) {
-      text.getSpans(0, text.length, SpannableUtils.IdentifierSpan::class.java)
-        .associate { text.getSpanEnd(it) to text.getSpanStart(it) }
-        .filterKeys { it in 1 until text.length }
-    } else emptyMap()
-    val chunks =
-      if (profile.phrases) SpeechChunker.chunkStarts(text, request.locale ?: Locale.getDefault())
-      else listOf(0)
-    val starts = (chunks.filterNot { index -> breaks.any { index in it.value until it.key } } + breaks.keys).distinct().sorted()
-    if (starts.size > 1) LogUtils.d(TAG, "speak: %s in %d pieces", request.id, starts.size)
-    for (i in starts.indices) {
-      val last = i == starts.lastIndex
-      val pieceId = if (starts.size == 1) request.id else "${request.id}_$i"
-      pieces[pieceId] = Piece(request.id, first = i == 0, last = last)
-      val end = starts.getOrNull(i + 1) ?: text.length
-      val piece = text.subSequence(starts[i], breaks[end] ?: end)
-      if (starts[i] in breaks) tts.playSilentUtterance(pause.toLong(), TextToSpeech.QUEUE_ADD, "${pieceId}_pause")
-      val queueMode =
-        if (i == 0 && request.flush) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
-      if (tts.speak(piece, queueMode, params, pieceId) != TextToSpeech.SUCCESS) {
-        LogUtils.e(TAG, "%s didn't take %s", profile.engine, pieceId)
-        if (i == 0) {
-          forget(request.id)
-          if (request.retried) {
-            request.listener?.onUnavailable()
-            releaseWhenIdle()
-          } else {
-            // The connection is gone, such as after the engine was stopped: send it on a new one.
-            request.retried = true
-            disconnect()
-            pending += request
-            connect()
-          }
-        } else {
-          // Finish the request with the pieces that were queued.
-          pieces.remove(pieceId)
-          val previousId = "${request.id}_${i - 1}"
-          pieces[previousId] = Piece(request.id, first = i == 1, last = true)
-        }
-        break
+    try {
+      // A detected language replaces the profile's for this text only, unless the profile's voice
+      // speaks it: setting a language sets that language's default voice.
+      val voiceLanguage = foundVoice?.locale?.language
+      if (request.locale != null && request.locale.language == voiceLanguage) {
+        applyVoice()
+      } else if (
+        request.locale != null && tts.isLanguageAvailable(request.locale) >= TextToSpeech.LANG_AVAILABLE
+      ) {
+        tts.setLanguage(request.locale)
+      } else if (request.locale != null) {
+        applyVoice()
       }
+      // As Karsa's own speech does, the profile's rate and pitch are multiples of Android's
+      // default text-to-speech rate and pitch, which an engine connection of its own doesn't apply.
+      val resolver = context.contentResolver
+      val defaultRate = Settings.Secure.getInt(resolver, Settings.Secure.TTS_DEFAULT_RATE, 100) / 100f
+      val defaultPitch = Settings.Secure.getInt(resolver, Settings.Secure.TTS_DEFAULT_PITCH, 100) / 100f
+      tts.setSpeechRate((profile.rate * defaultRate).coerceIn(0.1f, 6f))
+      tts.setPitch((profile.pitch * defaultPitch).coerceIn(0.2f, 2f))
+      val minVolume = context.resources.getInteger(R.integer.pref_speech_volume_min)
+      val volume = maxOf(profile.volume, minVolume) / 100f
+      val params =
+        Bundle().apply { putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, volume.coerceIn(0f, 1f)) }
+      request.listener?.let { listeners[request.id] = it }
+      unstarted[request.id] = request
+      val text = request.text.let { if (it.length > MAX_LENGTH) it.subSequence(0, MAX_LENGTH) else it }
+      // With phrases on, long text is sent a sentence at a time, as Karsa's own speech sends it.
+      val pause = FailoverTextToSpeech.clampPauseMs(
+        SharedPreferencesUtils.getSharedPreferences(context).getInt(
+          FailoverTextToSpeech.PREF_ITEM_PAUSE_MS_KEY, FailoverTextToSpeech.ITEM_PAUSE_MS_DEFAULT))
+      val breaks = if (text is Spanned && pause > 0) {
+        text.getSpans(0, text.length, SpannableUtils.IdentifierSpan::class.java)
+          .associate { text.getSpanEnd(it) to text.getSpanStart(it) }
+          .filterKeys { it in 1 until text.length }
+      } else emptyMap()
+      val chunks =
+        if (profile.phrases) SpeechChunker.chunkStarts(text, request.locale ?: Locale.getDefault())
+        else listOf(0)
+      val starts = (chunks.filterNot { index -> breaks.any { index in it.value until it.key } } + breaks.keys).distinct().sorted()
+      if (starts.size > 1) LogUtils.d(TAG, "speak: %s in %d pieces", request.id, starts.size)
+      for (i in starts.indices) {
+        val last = i == starts.lastIndex
+        val pieceId = if (starts.size == 1) request.id else "${request.id}_$i"
+        pieces[pieceId] = Piece(request.id, first = i == 0, last = last)
+        val end = starts.getOrNull(i + 1) ?: text.length
+        val sliceEnd = clampPieceEnd(starts[i], end, breaks[end], text.length)
+        val piece = text.subSequence(starts[i], sliceEnd)
+        if (starts[i] in breaks) tts.playSilentUtterance(pause.toLong(), TextToSpeech.QUEUE_ADD, "${pieceId}_pause")
+        val queueMode =
+          if (i == 0 && request.flush) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
+        if (tts.speak(piece, queueMode, params, pieceId) != TextToSpeech.SUCCESS) {
+          LogUtils.e(TAG, "%s didn't take %s", profile.engine, pieceId)
+          if (i == 0) {
+            forget(request.id)
+            if (request.retried) {
+              request.listener?.onUnavailable()
+              releaseWhenIdle()
+            } else {
+              // The connection is gone, such as after the engine was stopped: send it on a new one.
+              request.retried = true
+              disconnect()
+              pending += request
+              connect()
+            }
+          } else {
+            // Finish the request with the pieces that were queued.
+            pieces.remove(pieceId)
+            val previousId = "${request.id}_${i - 1}"
+            pieces[previousId] = Piece(request.id, first = i == 1, last = true)
+          }
+          break
+        }
+      }
+      // The detected language applies to this text only.
+      if (request.locale != null) applyVoice()
+      // Text sent behind other text the engine hasn't started on waits for the same check.
+      if (unstarted.size == 1 && request.id in unstarted) watchStart()
+    } catch (e: RuntimeException) {
+      LogUtils.e(TAG, "%s failed speaking %s: %s", profile.engine, request.id, e)
+      forget(request.id)
+      disconnect()
+      request.listener?.onUnavailable()
     }
-    // The detected language applies to this text only.
-    if (request.locale != null) applyVoice()
-    // Text sent behind other text the engine hasn't started on waits for the same check.
-    if (unstarted.size == 1 && request.id in unstarted) watchStart()
   }
 
   /** Stops what the voice is saying and what waits to be said. */
@@ -594,8 +619,11 @@ class NotificationVoice(private val context: Context) {
     profile = null
   }
 
-  private companion object {
+  internal companion object {
     const val TAG = "NotificationVoice"
+
+    internal fun clampPieceEnd(start: Int, end: Int, breakStart: Int?, textLength: Int): Int =
+      (breakStart ?: end).coerceIn(start, textLength)
     /** How long the engine stays connected after the last text. */
     const val IDLE_MS = 10_000L
     /** How long the engine has to start before the text is said in Karsa's voice. */

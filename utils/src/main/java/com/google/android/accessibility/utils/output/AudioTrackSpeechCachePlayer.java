@@ -186,24 +186,24 @@ public class AudioTrackSpeechCachePlayer extends SpeechCachePlayer {
             + ")");
     int usage = FailoverTextToSpeech.speechUsage(context);
     int mode = FailoverTextToSpeech.playbackMode(context, usage);
-    AudioTrack.Builder builder =
-        new AudioTrack.Builder()
-            .setAudioAttributes(
-                new AudioAttributes.Builder()
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                    .setUsage(usage)
-                    .build())
-            .setAudioFormat(
-                new AudioFormat.Builder()
-                    .setEncoding(audioFormatEncoding)
-                    .setSampleRate(sampleRate)
-                    .setChannelMask(channelConfig)
-                    .build())
-            .setBufferSizeInBytes(bufferSize)
-            .setTransferMode(AudioTrack.MODE_STREAM)
-            .setPerformanceMode(mode);
-    AudioTrack newAudioTrack;
+    AudioTrack newAudioTrack = null;
     try {
+      AudioTrack.Builder builder =
+          new AudioTrack.Builder()
+              .setAudioAttributes(
+                  new AudioAttributes.Builder()
+                      .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                      .setUsage(usage)
+                      .build())
+              .setAudioFormat(
+                  new AudioFormat.Builder()
+                      .setEncoding(audioFormatEncoding)
+                      .setSampleRate(sampleRate)
+                      .setChannelMask(channelConfig)
+                      .build())
+              .setBufferSizeInBytes(bufferSize)
+              .setTransferMode(AudioTrack.MODE_STREAM)
+              .setPerformanceMode(mode);
       newAudioTrack = builder.build();
       PlaybackParams playbackParams = new PlaybackParams();
       playbackParams.setSpeed(1.0f);
@@ -212,8 +212,15 @@ public class AudioTrackSpeechCachePlayer extends SpeechCachePlayer {
       newAudioTrack.setPlaybackParams(playbackParams);
       newAudioTrack.setVolume(volume);
       bytesPerFrame = bytesPerSample * newAudioTrack.getChannelCount();
-    } catch (IllegalArgumentException e) {
-      LogUtils.e(TAG, "IllegalArgumentException during AudioTrack creation: " + e.getMessage());
+    } catch (RuntimeException e) {
+      if (newAudioTrack != null) {
+        try {
+          newAudioTrack.release();
+        } catch (RuntimeException ignored) {
+          // Track may already be invalid.
+        }
+      }
+      LogUtils.e(TAG, "AudioTrack creation failed: " + e.getMessage());
       return null;
     }
 
@@ -301,8 +308,8 @@ public class AudioTrackSpeechCachePlayer extends SpeechCachePlayer {
     if (track != null) {
       try {
         track.release();
-      } catch (IllegalStateException e) {
-        LogUtils.w(TAG, "IllegalStateException during track.release().", e);
+      } catch (RuntimeException e) {
+        LogUtils.w(TAG, "Exception during track.release().", e);
       }
     }
   }
@@ -330,6 +337,9 @@ public class AudioTrackSpeechCachePlayer extends SpeechCachePlayer {
     }
 
     stopSpeechInternal(track);
+    if (!isAudioTrackReady(track)) {
+      return false;
+    }
     byte[] audioData = speechInfoPcmDataMap.get(speechInfo);
     if (audioData == null || audioData.length == 0) {
       LogUtils.w(TAG, "playSpeech -- %s of audio data is not found.", speechInfo);
@@ -339,7 +349,12 @@ public class AudioTrackSpeechCachePlayer extends SpeechCachePlayer {
     if (usage == AudioAttributes.USAGE_VOICE_COMMUNICATION) {
       LowLatencyAudio.preferEarpiece(track, context);
     }
-    track.setVolume(speechInfo.volume);
+    try {
+      track.setVolume(speechInfo.volume);
+    } catch (RuntimeException e) {
+      LogUtils.w(TAG, "AudioTrack setVolume failed: %s", e);
+      return false;
+    }
     SpeechPlaybackItem currentItem =
         new AudioTrackPlaybackItem(
             speechInfo.utteranceId, speechInfo, audioData, track, playStateCallback);
@@ -423,10 +438,10 @@ public class AudioTrackSpeechCachePlayer extends SpeechCachePlayer {
         }
         offset += written;
       }
-      if (offset != 0 && offset == audioData.length) {
+      if (offset != 0 && offset == audioData.length && bytesPerFrame > 0) {
         LogUtils.d(TAG, "%s write %s completed", speechPlaybackItem.utteranceId, offset);
-        int totalFrameLength = audioData.length / bytesPerFrame + frameStartPosition;
-        waitForComplete(audioTrack, offset, totalFrameLength);
+        int utteranceFrames = audioData.length / bytesPerFrame;
+        waitForComplete(audioTrack, offset, utteranceFrames, frameStartPosition);
         if (!speechPlaybackItem.isInterrupted()) {
           dispatchPlaybackState(speechPlaybackItem, STATE_COMPLETED);
         }
@@ -479,7 +494,8 @@ public class AudioTrackSpeechCachePlayer extends SpeechCachePlayer {
     return value < min ? min : Math.min(value, max);
   }
 
-  private void waitForComplete(AudioTrack audioTrack, int bytesWritten, int writtenFrames) {
+  private void waitForComplete(
+      AudioTrack audioTrack, int bytesWritten, int utteranceFrames, int frameStartPosition) {
 
     if (audioTrack == null) {
       return;
@@ -500,20 +516,9 @@ public class AudioTrackSpeechCachePlayer extends SpeechCachePlayer {
     if (isPlayingCurrentSelection) {
       LogUtils.d(TAG, "Waiting for audio track to complete : ");
       if (isShortUtterance) {
-        // In this case we would have called AudioTrack#stop() to flush
-        // buffers to the mixer. This makes the playback head position
-        // unobservable and notification markers do not work reliably. We
-        // have no option but to wait until we think the track would finish
-        // playing and release it after.
-        //
-        // This isn't as bad as it looks because (a) We won't end up waiting
-        // for much longer than we should because even at 4khz mono, a short
-        // utterance weighs in at about 2 seconds, and (b) such short utterances
-        // are expected to be relatively infrequent and in a stream of utterances
-        // this shows up as a slightly longer pause.
-        blockUntilEstimatedCompletion(audioTrack, writtenFrames);
+        blockUntilEstimatedCompletion(audioTrack, utteranceFrames);
       } else {
-        blockUntilCompletion(audioTrack, writtenFrames);
+        blockUntilCompletion(audioTrack, utteranceFrames + frameStartPosition);
       }
     }
   }
@@ -523,7 +528,11 @@ public class AudioTrackSpeechCachePlayer extends SpeechCachePlayer {
       LogUtils.w(TAG, "AudioTrack is null, skip blockUntilEstimatedCompletion");
       return;
     }
-    final long estimatedTimeMs = writtenFrames * 1000L / audioTrack.getSampleRate();
+    int rate = audioTrack.getSampleRate();
+    if (rate <= 0 || writtenFrames <= 0) {
+      return;
+    }
+    final long estimatedTimeMs = Math.max(0L, writtenFrames * 1000L / rate);
     LogUtils.d(TAG, "About to sleep for: " + estimatedTimeMs);
 
     try {

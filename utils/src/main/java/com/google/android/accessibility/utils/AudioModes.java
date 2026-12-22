@@ -33,8 +33,15 @@ public final class AudioModes {
 
   /** Returns the current audio mode, as {@link AudioManager#getMode()} does. */
   public static int current(AudioManager audioManager) {
+    if (audioManager == null) {
+      return AudioManager.MODE_NORMAL;
+    }
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
-      return audioManager.getMode();
+      try {
+        return audioManager.getMode();
+      } catch (RuntimeException e) {
+        return mode;
+      }
     }
     if (!listening) {
       synchronized (AudioModes.class) {
@@ -46,7 +53,11 @@ public final class AudioModes {
             mode = audioManager.getMode();
             listening = true;
           } catch (RuntimeException e) {
-            return audioManager.getMode();
+            try {
+              return audioManager.getMode();
+            } catch (RuntimeException ignored) {
+              return mode;
+            }
           }
         }
       }

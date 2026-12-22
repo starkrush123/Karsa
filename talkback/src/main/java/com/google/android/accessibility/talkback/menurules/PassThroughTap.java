@@ -49,17 +49,22 @@ final class PassThroughTap {
   /** Taps the screen at ([x], [y]). Returns whether the tap was sent. */
   boolean tap(int x, int y) {
     @Nullable AccessibilityService service = TalkBackService.getInstance();
-    if (service == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+    if (service == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.R || x < 0 || y < 0) {
       return false;
     }
-    Path path = new Path();
-    path.moveTo(x, y);
-    GestureDescription gesture =
-        new GestureDescription.Builder()
-            .addStroke(
-                new GestureDescription.StrokeDescription(
-                    path, /* startTime= */ 0, ViewConfiguration.getTapTimeout()))
-            .build();
+    final GestureDescription gesture;
+    try {
+      Path path = new Path();
+      path.moveTo(x, y);
+      gesture =
+          new GestureDescription.Builder()
+              .addStroke(
+                  new GestureDescription.StrokeDescription(
+                      path, /* startTime= */ 0, ViewConfiguration.getTapTimeout()))
+              .build();
+    } catch (RuntimeException e) {
+      return false;
+    }
     DisplayMetrics metrics = service.getResources().getDisplayMetrics();
     pipeline.returnFeedback(
         EVENT_ID_UNTRACKED,
@@ -79,7 +84,11 @@ final class PassThroughTap {
         };
     handler.postDelayed(
         () -> {
-          if (!service.dispatchGesture(gesture, ended, handler)) {
+          try {
+            if (!service.dispatchGesture(gesture, ended, handler)) {
+              release();
+            }
+          } catch (RuntimeException e) {
             release();
           }
         },

@@ -25,7 +25,9 @@ import android.text.TextUtils;
 import android.view.ContextThemeWrapper;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.Window;
 import android.view.WindowManager;
+import android.widget.Button;
 import androidx.annotation.Nullable;
 import com.google.android.accessibility.talkback.Feedback;
 import com.google.android.accessibility.talkback.Pipeline.FeedbackReturner;
@@ -118,7 +120,10 @@ public abstract class BaseDialog {
             && button != DialogInterface.BUTTON_NEUTRAL)) {
       return;
     }
-    dialog.getButton(button).setEnabled(enabled);
+    Button target = dialog.getButton(button);
+    if (target != null) {
+      target.setEnabled(enabled);
+    }
   }
 
   /** Sets to {@code true} if focus on EditText and needs to launch IME automatically. */
@@ -257,11 +262,12 @@ public abstract class BaseDialog {
     }
 
     dialog = dialogBuilder.create();
-    if (isSoftInputMode) {
-      dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
+    Window window = dialog.getWindow();
+    if (isSoftInputMode && window != null) {
+      window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
     }
     if (context instanceof TalkBackService) {
-      DialogUtils.setWindowTypeToDialog(dialog.getWindow());
+      DialogUtils.setWindowTypeToDialog(window);
     } else {
       LogUtils.v(
           TAG,
@@ -269,7 +275,10 @@ public abstract class BaseDialog {
               + context.getClass());
     }
 
-    AlertDialogUtils.safeShow(dialog);
+    if (!AlertDialogUtils.safeShow(dialog)) {
+      dialog = null;
+      return null;
+    }
 
     registerServiceDialog(isSoftInputMode);
     return dialog;
@@ -278,14 +287,22 @@ public abstract class BaseDialog {
   /** Cancels dialog. */
   public void cancelDialog() {
     if (dialog != null && dialog.isShowing()) {
-      dialog.cancel();
+      try {
+        dialog.cancel();
+      } catch (RuntimeException e) {
+        LogUtils.w(TAG, "Dialog cancel ignored: %s", e);
+      }
     }
   }
 
   /** Dismisses dialog. */
   public void dismissDialog() {
     if (dialog != null) {
-      dialog.dismiss();
+      try {
+        dialog.dismiss();
+      } catch (RuntimeException e) {
+        LogUtils.w(TAG, "Dialog dismiss ignored: %s", e);
+      }
     }
   }
 

@@ -106,18 +106,18 @@ class AccessibilityAudioWatcher(private val context: Context) {
     listening = wanted
     if (wanted) {
       val onMain = Executor { handler.post(it) }
-      audio.registerAudioDeviceCallback(devices, handler)
-      audio.addOnModeChangedListener(onMain, modeListener)
-      audio.addOnCommunicationDeviceChangedListener(onMain, communicationListener)
-      audio.registerAudioPlaybackCallback(playback, handler)
+      runCatching { audio.registerAudioDeviceCallback(devices, handler) }
+      runCatching { audio.addOnModeChangedListener(onMain, modeListener) }
+      runCatching { audio.addOnCommunicationDeviceChangedListener(onMain, communicationListener) }
+      runCatching { audio.registerAudioPlaybackCallback(playback, handler) }
       schedule()
     } else {
       handler.removeCallbacks(checkNow)
       handler.removeCallbacks(checkAfterCall)
-      audio.unregisterAudioDeviceCallback(devices)
-      audio.removeOnModeChangedListener(modeListener)
-      audio.removeOnCommunicationDeviceChangedListener(communicationListener)
-      audio.unregisterAudioPlaybackCallback(playback)
+      runCatching { audio.unregisterAudioDeviceCallback(devices) }
+      runCatching { audio.removeOnModeChangedListener(modeListener) }
+      runCatching { audio.removeOnCommunicationDeviceChangedListener(communicationListener) }
+      runCatching { audio.unregisterAudioPlaybackCallback(playback) }
     }
   }
 

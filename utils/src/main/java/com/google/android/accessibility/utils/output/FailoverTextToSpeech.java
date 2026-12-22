@@ -175,9 +175,13 @@ public class FailoverTextToSpeech {
    * @param voice The voice to set.
    */
   public void setVoice(Voice voice) {
-    if (isReady()) {
-      synchronized (ttsLock) {
-        tts.setVoice(voice);
+    synchronized (ttsLock) {
+      if (tts != null && isReady() && voice != null) {
+        try {
+          tts.setVoice(voice);
+        } catch (RuntimeException e) {
+          LogUtils.w(TAG, "setVoice failed: %s", e);
+        }
       }
     }
   }
@@ -1576,8 +1580,16 @@ public class FailoverTextToSpeech {
     }
     languageVoices.clear();
     allowDeviceSleep();
-    context.unregisterReceiver(mediaStateMonitor);
-    context.unregisterReceiver(screenReceiver);
+    try {
+      context.unregisterReceiver(mediaStateMonitor);
+    } catch (IllegalArgumentException ignored) {
+      // Already unregistered or never registered.
+    }
+    try {
+      context.unregisterReceiver(screenReceiver);
+    } catch (IllegalArgumentException ignored) {
+      // Already unregistered or never registered.
+    }
     unregisterGoogleTtsFixCallbacks();
     mHandler.removeCallbacksAndMessages(null);
 
@@ -1637,7 +1649,7 @@ public class FailoverTextToSpeech {
       // The engine has its own descriptor for the file once synthesizeToFile returns.
       tts.synthesizeToFile("1 2 3", null, tempFile, "tmpsynthesize");
       tempFile.delete();
-    } catch (IOException e) {
+    } catch (IOException | RuntimeException e) {
       LogUtils.w(TAG, "Exception during TTS init:", e);
     }
   }
@@ -2132,7 +2144,12 @@ public class FailoverTextToSpeech {
         return null;
       }
       if (engineVoices == null) {
-        engineVoices = tts.getVoices();
+        try {
+          engineVoices = tts.getVoices();
+        } catch (RuntimeException e) {
+          LogUtils.w(TAG, "getVoices failed: %s", e);
+          return null;
+        }
       }
       return engineVoices;
     }
@@ -3160,13 +3177,20 @@ public class FailoverTextToSpeech {
           // for as long as they take. Stop them, unless other speech waits in the engine too, which
           // stopping would lose.
           boolean onlyThese = ids.containsAll(unfinishedUtterances);
-          if (onlyThese) {
-            tts.stop();
-            unfinishedUtterances.removeAll(ids);
-          }
-          for (int i = 0; i < ids.size(); i++) {
-            Pair<CharSequence, Bundle> said = requests.get(i);
-            tts.speak(said.first, QUEUE_ADD, said.second, RESPOKEN_ID_PREFIX + ids.get(i));
+          try {
+            if (onlyThese) {
+              tts.stop();
+              unfinishedUtterances.removeAll(ids);
+            }
+            for (int i = 0; i < ids.size(); i++) {
+              Pair<CharSequence, Bundle> said = requests.get(i);
+              tts.speak(said.first, QUEUE_ADD, said.second, RESPOKEN_ID_PREFIX + ids.get(i));
+            }
+          } catch (RuntimeException e) {
+            LogUtils.w(TAG, "Respeaking without low latency failed: %s", e);
+            for (String id : ids) {
+              utteranceProgressCallback.onError(id);
+            }
           }
         });
   }
@@ -3217,6 +3241,9 @@ public class FailoverTextToSpeech {
       new UtteranceProgressListener() {
         @Override
         public void onStart(String utteranceId) {
+          if (utteranceId == null) {
+            return;
+          }
           engineResponded(utteranceId, /* finished= */ false);
           if (isRespokenFirstTry(utteranceId)) {
             return;
@@ -3233,6 +3260,9 @@ public class FailoverTextToSpeech {
         @Override
         public void onBeginSynthesis(
             String utteranceId, int sampleRateInHz, int audioFormat, int channelCount) {
+          if (utteranceId == null) {
+            return;
+          }
           engineResponded(utteranceId, /* finished= */ false);
           if (isRespokenFirstTry(utteranceId)) {
             return;
@@ -3249,6 +3279,9 @@ public class FailoverTextToSpeech {
 
         @Override
         public void onAudioAvailable(String utteranceId, byte[] audio) {
+          if (utteranceId == null || audio == null) {
+            return;
+          }
           engineResponded(utteranceId, /* finished= */ false);
           if (isRespokenFirstTry(utteranceId)) {
             return;
@@ -3263,6 +3296,9 @@ public class FailoverTextToSpeech {
 
         @Override
         public void onRangeStart(String utteranceId, int start, int end, int frame) {
+          if (utteranceId == null) {
+            return;
+          }
           engineResponded(utteranceId, /* finished= */ false);
           if (isRespokenFirstTry(utteranceId)) {
             return;
@@ -3278,6 +3314,9 @@ public class FailoverTextToSpeech {
 
         @Override
         public void onDone(String utteranceId) {
+          if (utteranceId == null) {
+            return;
+          }
           engineResponded(utteranceId, /* finished= */ true);
           if (isRespokenFirstTry(utteranceId)) {
             return;
@@ -3299,6 +3338,9 @@ public class FailoverTextToSpeech {
 
         @Override
         public void onStop(String utteranceId, boolean interrupted) {
+          if (utteranceId == null) {
+            return;
+          }
           engineResponded(utteranceId, /* finished= */ true);
           if (isRespokenFirstTry(utteranceId)) {
             return;
@@ -3320,6 +3362,9 @@ public class FailoverTextToSpeech {
 
         @Override
         public void onError(String utteranceId) {
+          if (utteranceId == null) {
+            return;
+          }
           engineResponded(utteranceId, /* finished= */ true);
           if (isRespokenFirstTry(utteranceId)) {
             return;
@@ -3345,6 +3390,9 @@ public class FailoverTextToSpeech {
 
         @Override
         public void onError(String utteranceId, int errorCode) {
+          if (utteranceId == null) {
+            return;
+          }
           engineResponded(utteranceId, /* finished= */ true);
           if (isRespokenFirstTry(utteranceId)) {
             return;
@@ -3446,8 +3494,14 @@ public class FailoverTextToSpeech {
     if (switchingForVoiceProfile) {
       voiceProfileEngineWaitEnd = SystemClock.uptimeMillis() + MAX_VOICE_PROFILE_ENGINE_WAIT_MS;
     }
-    tempTts =
-        new TextToSpeech(context, status -> mHandler.onTtsInitialized(status, generation), engine);
+    try {
+      tempTts =
+          new TextToSpeech(context, status -> mHandler.onTtsInitialized(status, generation), engine);
+    } catch (RuntimeException e) {
+      LogUtils.e(TAG, "Cannot start TTS engine %s: %s", engine, e);
+      tempTts = null;
+      mHandler.onTtsInitialized(TextToSpeech.ERROR, generation);
+    }
   }
 
   /**
@@ -3738,14 +3792,18 @@ public class FailoverTextToSpeech {
     int usage = speechUsage(context);
     boolean fast =
         lowLatencyAudio && playbackMode(context, usage) == AudioTrack.PERFORMANCE_MODE_LOW_LATENCY;
-    tts.setAudioAttributes(
-        CapturePolicy.applyTo(
-                new AudioAttributes.Builder()
-                    .setUsage(usage)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                    .setFlags(fast ? AudioAttributes.FLAG_LOW_LATENCY : 0),
-                SharedPreferencesUtils.getSharedPreferences(context))
-            .build());
+    try {
+      tts.setAudioAttributes(
+          CapturePolicy.applyTo(
+                  new AudioAttributes.Builder()
+                      .setUsage(usage)
+                      .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                      .setFlags(fast ? AudioAttributes.FLAG_LOW_LATENCY : 0),
+                  SharedPreferencesUtils.getSharedPreferences(context))
+              .build());
+    } catch (RuntimeException e) {
+      LogUtils.w(TAG, "setAudioAttributes failed: %s", e);
+    }
   }
 
   private @Nullable String getTargetEngine() {
@@ -3815,12 +3873,16 @@ public class FailoverTextToSpeech {
       if (!warmEngines.containsKey(engine)) {
         LogUtils.i(TAG, "Starting TTS engine for voice profiles: %s", engine);
         TextToSpeech[] started = new TextToSpeech[1];
-        started[0] =
-            new TextToSpeech(
-                context,
-                status -> mHandler.post(() -> handleWarmEngineStarted(engine, started[0], status)),
-                engine);
-        warmEngines.put(engine, started[0]);
+        try {
+          started[0] =
+              new TextToSpeech(
+                  context,
+                  status -> mHandler.post(() -> handleWarmEngineStarted(engine, started[0], status)),
+                  engine);
+          warmEngines.put(engine, started[0]);
+        } catch (RuntimeException e) {
+          LogUtils.w(TAG, "Could not warm TTS engine %s: %s", engine, e);
+        }
       }
     }
   }
@@ -4092,9 +4154,14 @@ public class FailoverTextToSpeech {
     // Otherwise, the TTS engine will attempt to use the system locale which
     // may not be supported. If the locale is embedded or advertised as
     // available, we're fine.
-    final Set<String> features = tts.getFeatures(mSystemLocale);
-    return !(((features != null) && features.contains(Engine.KEY_FEATURE_EMBEDDED_SYNTHESIS))
-        || !isNotAvailableStatus(tts.isLanguageAvailable(mSystemLocale)));
+    try {
+      final Set<String> features = tts.getFeatures(mSystemLocale);
+      return !(((features != null) && features.contains(Engine.KEY_FEATURE_EMBEDDED_SYNTHESIS))
+          || !isNotAvailableStatus(tts.isLanguageAvailable(mSystemLocale)));
+    } catch (RuntimeException e) {
+      LogUtils.w(TAG, "needsFallbackLocale failed: %s", e);
+      return false;
+    }
   }
 
   /** Attempts to obtain and set a fallback TTS locale. */
@@ -4177,7 +4244,13 @@ public class FailoverTextToSpeech {
           && SystemClock.uptimeMillis() - rejectedAt < UNSUPPORTED_LOCALE_RETRY_MS) {
         return TextToSpeech.LANG_NOT_SUPPORTED;
       }
-      int status = tts.setLanguage(locale);
+      int status;
+      try {
+        status = tts.setLanguage(locale);
+      } catch (RuntimeException e) {
+        LogUtils.w(TAG, "setLanguage failed for %s: %s", locale, e);
+        return TextToSpeech.LANG_NOT_SUPPORTED;
+      }
       LogUtils.d(TAG, "set ttsLocale: %s with status %s", locale, status);
       if (isNotAvailableStatus(status)) {
         unsupportedLocales.put(locale, SystemClock.uptimeMillis());
@@ -4408,7 +4481,7 @@ public class FailoverTextToSpeech {
 
     @Override
     public void onStart(String utteranceId) {
-      if (utteranceId != null && utteranceId.startsWith(SILENCE_UTTERANCE_ID_PREFIX)) {
+      if (utteranceId == null || utteranceId.startsWith(SILENCE_UTTERANCE_ID_PREFIX)) {
         return;
       }
       progressEstimator.onStarted(utteranceId, SystemClock.uptimeMillis());

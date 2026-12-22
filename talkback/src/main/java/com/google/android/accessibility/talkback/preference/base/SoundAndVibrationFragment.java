@@ -473,7 +473,12 @@ public class SoundAndVibrationFragment extends TalkbackBaseFragment {
 
     AudioManager audioManager = (AudioManager) activity.getSystemService(Context.AUDIO_SERVICE);
     if (audioManager != null) {
-      audioManager.registerAudioDeviceCallback(audioDeviceCallback, new Handler(Looper.getMainLooper()));
+      try {
+        audioManager.registerAudioDeviceCallback(
+            audioDeviceCallback, new Handler(Looper.getMainLooper()));
+      } catch (RuntimeException ignored) {
+        // Audio service may be restarting.
+      }
     }
   }
 
@@ -487,7 +492,11 @@ public class SoundAndVibrationFragment extends TalkbackBaseFragment {
     if (activity != null) {
       AudioManager audioManager = (AudioManager) activity.getSystemService(Context.AUDIO_SERVICE);
       if (audioManager != null) {
-        audioManager.unregisterAudioDeviceCallback(audioDeviceCallback);
+        try {
+          audioManager.unregisterAudioDeviceCallback(audioDeviceCallback);
+        } catch (RuntimeException ignored) {
+          // Callback may not have been registered.
+        }
       }
     }
   }

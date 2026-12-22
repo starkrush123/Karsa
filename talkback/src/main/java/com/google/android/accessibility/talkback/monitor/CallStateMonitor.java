@@ -31,6 +31,7 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.telephony.TelephonyManager;
 import android.text.TextUtils;
+import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.content.ContextCompat;
 import com.google.android.accessibility.talkback.TalkBackService;
@@ -104,6 +105,10 @@ public class CallStateMonitor extends SameThreadBroadcastReceiver {
 
   /** Unregisters the receiver, also when an earlier answer already did. */
   private void unregisterPermissionRequestReceiver(Context context) {
+    if (!permissionReceiverRegistered) {
+      return;
+    }
+    permissionReceiverRegistered = false;
     try {
       context.unregisterReceiver(permissionRequestReceiver);
     } catch (IllegalArgumentException e) {
@@ -112,12 +117,13 @@ public class CallStateMonitor extends SameThreadBroadcastReceiver {
   }
 
   private final TalkBackService service;
-  private final TelephonyManager telephonyManager;
+  private final @Nullable TelephonyManager telephonyManager;
   private final boolean supportTelephony;
   private final List<CallStateChangedListener> callStateChangedListeners = new ArrayList<>();
 
   private int lastCallState;
   @VisibleForTesting boolean isStarted;
+  private boolean permissionReceiverRegistered;
 
   public CallStateMonitor(TalkBackService context) {
     service = context;
@@ -192,6 +198,7 @@ public class CallStateMonitor extends SameThreadBroadcastReceiver {
 
   /** Unregisters broadcast receiver and stop monitoring phone call state. */
   public void stopMonitoring() {
+    unregisterPermissionRequestReceiver(service);
     if (isStarted && supportTelephony) {
       LogUtils.d(TAG, "Stop monitoring call state.");
       service.unregisterReceiver(this);
@@ -221,9 +228,12 @@ public class CallStateMonitor extends SameThreadBroadcastReceiver {
    * permission request is granted by the user.
    */
   private void startPhonePermissionRequestActivity() {
-    IntentFilter filter = new IntentFilter();
-    filter.addAction(ACTION_DONE);
-    ContextCompat.registerReceiver(service, permissionRequestReceiver, filter, RECEIVER_EXPORTED);
+    if (!permissionReceiverRegistered) {
+      IntentFilter filter = new IntentFilter();
+      filter.addAction(ACTION_DONE);
+      ContextCompat.registerReceiver(service, permissionRequestReceiver, filter, RECEIVER_EXPORTED);
+      permissionReceiverRegistered = true;
+    }
     PermissionUtils.requestPermissions(service, permission.READ_PHONE_STATE);
   }
 
@@ -265,7 +275,9 @@ public class CallStateMonitor extends SameThreadBroadcastReceiver {
   // TODO: Uses the new API since TelephonyManager.getCallState is deprecated in 31
   private int getCallState() {
     boolean permissionGranted = isCallStatePermissionGranted();
-    if (!supportTelephony || (FeatureSupport.callStateRequiresPermission() && !permissionGranted)) {
+    if (!supportTelephony
+        || telephonyManager == null
+        || (FeatureSupport.callStateRequiresPermission() && !permissionGranted)) {
       LogUtils.w(
           TAG,
           "CALL_STATE_IDLE supportTelephony: "
@@ -274,7 +286,12 @@ public class CallStateMonitor extends SameThreadBroadcastReceiver {
               + permissionGranted);
       return TelephonyManager.CALL_STATE_IDLE;
     }
-    return telephonyManager.getCallState();
+    try {
+      return telephonyManager.getCallState();
+    } catch (RuntimeException e) {
+      LogUtils.w(TAG, "Cannot read call state: %s", e);
+      return TelephonyManager.CALL_STATE_IDLE;
+    }
   }
 
   /** @return whether the permission READ_PHONE_STATE is granted to TalkBack. */

@@ -18,6 +18,8 @@ package com.google.android.accessibility.talkback;
 
 import android.app.Application;
 import android.os.Build;
+import androidx.annotation.NonNull;
+import androidx.work.Configuration;
 import com.google.android.accessibility.braille.interfaces.ScreenReaderCommands;
 import com.google.android.accessibility.talkback.apinames.DeprecatedApiNotification;
 import com.google.android.accessibility.talkback.backup.LegacySettingsCompat;
@@ -37,9 +39,22 @@ import com.google.android.accessibility.talkback.userguide.SettingsGuideSections
 import com.google.android.accessibility.utils.FormFactorUtils;
 import com.google.android.accessibility.utils.mlkit.MlKitHelper;
 import com.google.android.accessibility.utils.preference.SettingsHelp;
+import com.google.android.libraries.accessibility.utils.log.LogUtils;
 
 /** A top level Application for TalkBack. */
-public class TalkBackApplication extends Application {
+public class TalkBackApplication extends Application implements Configuration.Provider {
+  private static final String TAG = "TalkBackApplication";
+
+  @NonNull
+  @Override
+  public Configuration getWorkManagerConfiguration() {
+    return new Configuration.Builder()
+        .setInitializationExceptionHandler(
+            throwable -> LogUtils.w(TAG, "WorkManager initialization failed: %s", throwable))
+        .setSchedulingExceptionHandler(
+            throwable -> LogUtils.w(TAG, "WorkManager scheduling failed: %s", throwable))
+        .build();
+  }
 
   @Override
   public void onCreate() {

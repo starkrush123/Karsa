@@ -119,7 +119,9 @@ public class PassThroughModeActor {
         setRegion(Display.DEFAULT_DISPLAY, getRegionOfFullScreen(service));
         startPassThroughGuardTimer();
         LogUtils.v(TAG, "Enter touch explore pass-through mode.");
-        pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(R.raw.chime_up));
+        if (pipeline != null) {
+          pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(R.raw.chime_up));
+        }
       } else {
         // An exit left pending would set the region again later, over whichever holds it by then,
         // such as the circle menu's.
@@ -127,7 +129,9 @@ public class PassThroughModeActor {
         setRegion(Display.DEFAULT_DISPLAY, directTouchRegion);
         if (touchExplorePassThroughActive) {
           LogUtils.v(TAG, "Leave touch explore pass-through mode.");
-          pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(R.raw.chime_down));
+          if (pipeline != null) {
+            pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(R.raw.chime_down));
+          }
         }
       }
       touchExplorePassThroughActive = enable;
@@ -197,7 +201,11 @@ public class PassThroughModeActor {
           describe(keyboardRegion));
     }
     appliedRegion = region;
-    service.setTouchExplorationPassthroughRegion(displayId, region);
+    try {
+      service.setTouchExplorationPassthroughRegion(displayId, region);
+    } catch (RuntimeException ignored) {
+      // Service may be disconnecting or display no longer valid.
+    }
   }
 
   /**
@@ -274,7 +282,7 @@ public class PassThroughModeActor {
     final DisplayMetrics metrics = new DisplayMetrics();
     final Display display;
     DisplayManager dm = (DisplayManager) context.getSystemService(Context.DISPLAY_SERVICE);
-    display = dm.getDisplay(Display.DEFAULT_DISPLAY);
+    display = dm == null ? null : dm.getDisplay(Display.DEFAULT_DISPLAY);
     if (display == null) {
       return new Region();
     } else {

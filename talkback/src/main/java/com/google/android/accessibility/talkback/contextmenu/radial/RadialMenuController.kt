@@ -112,8 +112,8 @@ class RadialMenuController(
     items = emptyList()
     clearPassthroughRegion()
     try {
-      windowManager.removeViewImmediate(menuView)
-    } catch (e: IllegalArgumentException) {
+      windowManager?.removeViewImmediate(menuView)
+    } catch (e: RuntimeException) {
       LogUtils.w(TAG, "Circle menu was not attached: %s", e)
     }
   }

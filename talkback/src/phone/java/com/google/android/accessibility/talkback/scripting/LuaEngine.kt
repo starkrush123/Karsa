@@ -341,17 +341,18 @@ class LuaEngine(private val host: Host, private val withJava: Boolean) : Closeab
     inJava {
       val handle = state.toInteger(1).toInt()
       val key = readText(state, 2).orEmpty()
+      val top = state.top
       try {
         state.push(true)
         if (!host.pushNodeProperty(state, handle, key) { pushText(state, it) }) {
           state.pushNil()
         }
       } catch (e: ScriptError) {
-        state.pop(1)
+        state.top = top
         state.push(false)
         pushText(state, e.message.orEmpty())
       } catch (e: RuntimeException) {
-        state.pop(1)
+        state.top = top
         state.push(false)
         pushText(state, e.message ?: e.toString())
       }

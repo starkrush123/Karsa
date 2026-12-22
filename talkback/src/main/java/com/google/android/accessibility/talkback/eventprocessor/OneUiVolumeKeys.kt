@@ -64,14 +64,18 @@ class OneUiVolumeKeys(
     val audio = audioManager ?: return
     if (started || !isSupported()) return
     started = true
-    audio.registerAudioPlaybackCallback(playback, handler)
-    onPlaybackChanged(audio.activePlaybackConfigurations)
+    try {
+      audio.registerAudioPlaybackCallback(playback, handler)
+      onPlaybackChanged(audio.activePlaybackConfigurations)
+    } catch (_: RuntimeException) {
+      started = false
+    }
   }
 
   fun stop() {
     if (!started) return
     started = false
-    audioManager?.unregisterAudioPlaybackCallback(playback)
+    runCatching { audioManager?.unregisterAudioPlaybackCallback(playback) }
     keptKeys.clear()
   }
 
@@ -131,11 +135,15 @@ class OneUiVolumeKeys(
   /** Whether an app call is going on, whose volume the keys are left to change. */
   private fun isAppCall(): Boolean {
     val audio = audioManager ?: return false
-    return VolumeKeyPresses.isAppCall(
-      audio.activePlaybackConfigurations.map { it.audioAttributes.usage },
-      FailoverTextToSpeech.speechUsage(context),
-      audio.mode,
-    )
+    return try {
+      VolumeKeyPresses.isAppCall(
+        audio.activePlaybackConfigurations.map { it.audioAttributes.usage },
+        FailoverTextToSpeech.speechUsage(context),
+        audio.mode,
+      )
+    } catch (_: RuntimeException) {
+      false
+    }
   }
 
   private fun onPlaybackChanged(configs: List<AudioPlaybackConfiguration>) {

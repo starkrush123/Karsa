@@ -152,6 +152,8 @@ object ScreenGrid {
       }
     }
     val size = ScreenUtils.getRealScreenSize(service)
+    if (size.x <= 0 || size.y <= 0) return
+    val windowManager = service.getSystemService(WindowManager::class.java) ?: return
     val params =
       WindowManager.LayoutParams().apply {
         type = WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY
@@ -172,7 +174,7 @@ object ScreenGrid {
         title = service.getString(R.string.screen_grid_title)
       }
     try {
-      service.getSystemService(WindowManager::class.java).addView(grid, params)
+      windowManager.addView(grid, params)
     } catch (e: RuntimeException) {
       LogUtils.e(TAG, "Could not show the screen grid: %s", e)
       return
@@ -213,7 +215,7 @@ object ScreenGrid {
     handler.removeCallbacksAndMessages(token)
     try {
       currentService?.getSystemService(WindowManager::class.java)?.removeViewImmediate(view)
-    } catch (e: IllegalArgumentException) {
+    } catch (e: RuntimeException) {
       LogUtils.w(TAG, "Screen grid window was not attached: %s", e)
     }
   }
@@ -328,7 +330,11 @@ object ScreenGrid {
       .coerceIn(MIN_ROWS, MAX_ROWS)
 
   private fun number(prefs: SharedPreferences, key: String, default: String): Int =
-    (prefs.getString(key, default) ?: default).toIntOrNull() ?: default.toInt()
+    try {
+      (prefs.getString(key, default) ?: default).toIntOrNull() ?: default.toInt()
+    } catch (_: ClassCastException) {
+      default.toInt()
+    }
 
   private fun frontApp(service: TalkBackService): String? =
     AppGestures.appShown().takeIf { it.isNotEmpty() && it != service.packageName }
@@ -449,8 +455,8 @@ object ScreenGrid {
 
   private fun update(service: TalkBackService, view: View, params: WindowManager.LayoutParams) {
     try {
-      service.getSystemService(WindowManager::class.java).updateViewLayout(view, params)
-    } catch (e: IllegalArgumentException) {
+      service.getSystemService(WindowManager::class.java)?.updateViewLayout(view, params)
+    } catch (e: RuntimeException) {
       LogUtils.w(TAG, "Screen grid window was not attached: %s", e)
     }
   }

@@ -723,21 +723,24 @@ class ScriptManager(
     fun startScriptThread(): Handler {
       val ready = CountDownLatch(1)
       var looper: Looper? = null
-      Thread(
-          null,
-          {
-            Looper.prepare()
-            looper = Looper.myLooper()
-            ready.countDown()
-            Looper.loop()
-          },
-          "BacktalkScripts",
-          THREAD_STACK_BYTES,
-        )
-        .apply {
+      val body = Runnable {
+        Looper.prepare()
+        looper = Looper.myLooper()
+        ready.countDown()
+        Looper.loop()
+      }
+      try {
+        Thread(null, body, "BacktalkScripts", THREAD_STACK_BYTES).apply {
           isDaemon = true
           start()
         }
+      } catch (_: OutOfMemoryError) {
+        // Low-RAM 32-bit devices can refuse a 4 MB pthread stack.
+        Thread(null, body, "BacktalkScripts").apply {
+          isDaemon = true
+          start()
+        }
+      }
       ready.await()
       return GuardedHandler(checkNotNull(looper))
     }

@@ -103,7 +103,7 @@ class LocalRelayServer(
         val conn = ClientConnection(id, sock)
         clients[id] = conn
         conn.start()
-      } catch (e: IOException) {
+      } catch (e: Exception) {
         if (running.get()) {
           LogUtils.w(TAG, "Local relay accept error: %s", e.message)
         }
@@ -169,12 +169,12 @@ class LocalRelayServer(
                 if (line.isEmpty()) continue
                 handleLine(line)
               }
-            } catch (_: IOException) {
-              // Peer disconnected or handshake aborted.
+            } catch (_: Exception) {
+              // Peer disconnected, handshake aborted, or socket closed concurrently.
             } finally {
               clients.remove(id)
-              notifyClientLeft(this)
-              close()
+              runCatching { notifyClientLeft(this) }
+              runCatching { close() }
             }
           },
           "karsa-local-relay-client-$id",

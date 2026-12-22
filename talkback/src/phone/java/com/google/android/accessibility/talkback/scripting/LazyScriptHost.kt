@@ -157,6 +157,9 @@ class LazyScriptHost(
     } catch (e: LinkageError) {
       LogUtils.e(TAG, "Scripts are unavailable: %s", e)
       unavailable = true
+    } catch (e: OutOfMemoryError) {
+      LogUtils.e(TAG, "Scripts are unavailable due to memory limits: %s", e)
+      unavailable = true
     }
   }
 

@@ -2,6 +2,7 @@ package com.google.android.accessibility.talkback.update
 
 import android.content.Context
 import android.os.PowerManager
+import androidx.core.os.UserManagerCompat
 import androidx.work.Constraints
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ExistingWorkPolicy
@@ -25,7 +26,7 @@ class UpdateWorker(context: Context, params: WorkerParameters) : Worker(context,
       if (build == 0) {
         Updater.checkAutomatically(context) { isStopped }
       } else if (Updater.autoInstall(context)) {
-        if (context.getSystemService(PowerManager::class.java).isInteractive) return Result.retry()
+        if (context.getSystemService(PowerManager::class.java)?.isInteractive == true) return Result.retry()
         Updater.installWhenIdle(context, build) { isStopped }
       }
       Result.success()
@@ -41,27 +42,35 @@ class UpdateWorker(context: Context, params: WorkerParameters) : Worker(context,
     private const val BUILD = "build"
 
     fun schedule(context: Context) {
-      val manager = WorkManager.getInstance(context)
-      val auto = Updater.autoInstall(context)
-      if (!auto) manager.cancelUniqueWork(INSTALL)
-      if (!Updater.isAutomaticCheckEnabled(context)) {
-        manager.cancelUniqueWork(CHECK)
-        return
-      }
-      val network = if (auto) NetworkType.UNMETERED else NetworkType.CONNECTED
-      val hours = if (FormFactorUtils.isAndroidWear()) 1L else 24L
-      val request = PeriodicWorkRequestBuilder<UpdateWorker>(hours, TimeUnit.HOURS)
-        .setConstraints(Constraints.Builder().setRequiredNetworkType(network).build())
-        .build()
-      manager.enqueueUniquePeriodicWork(CHECK, ExistingPeriodicWorkPolicy.UPDATE, request)
+      val appContext = context.applicationContext
+      if (!UserManagerCompat.isUserUnlocked(appContext)) return
+      runCatching {
+        val manager = WorkManager.getInstance(appContext)
+        val auto = Updater.autoInstall(appContext)
+        if (!auto) manager.cancelUniqueWork(INSTALL)
+        if (!Updater.isAutomaticCheckEnabled(appContext)) {
+          manager.cancelUniqueWork(CHECK)
+          return
+        }
+        val network = if (auto) NetworkType.UNMETERED else NetworkType.CONNECTED
+        val hours = if (FormFactorUtils.isAndroidWear()) 1L else 24L
+        val request = PeriodicWorkRequestBuilder<UpdateWorker>(hours, TimeUnit.HOURS)
+          .setConstraints(Constraints.Builder().setRequiredNetworkType(network).build())
+          .build()
+        manager.enqueueUniquePeriodicWork(CHECK, ExistingPeriodicWorkPolicy.UPDATE, request)
+      }.onFailure { e -> LogUtils.w("UpdateWorker", "Failed to schedule update check: %s", e) }
     }
 
     fun scheduleInstall(context: Context, build: Int) {
-      val request = OneTimeWorkRequestBuilder<UpdateWorker>()
-        .setConstraints(Constraints.Builder().setRequiresDeviceIdle(true).build())
-        .setInputData(workDataOf(BUILD to build))
-        .build()
-      WorkManager.getInstance(context).enqueueUniqueWork(INSTALL, ExistingWorkPolicy.REPLACE, request)
+      val appContext = context.applicationContext
+      if (!UserManagerCompat.isUserUnlocked(appContext)) return
+      runCatching {
+        val request = OneTimeWorkRequestBuilder<UpdateWorker>()
+          .setConstraints(Constraints.Builder().setRequiresDeviceIdle(true).build())
+          .setInputData(workDataOf(BUILD to build))
+          .build()
+        WorkManager.getInstance(appContext).enqueueUniqueWork(INSTALL, ExistingWorkPolicy.REPLACE, request)
+      }.onFailure { e -> LogUtils.w("UpdateWorker", "Failed to schedule update install: %s", e) }
     }
   }
 }

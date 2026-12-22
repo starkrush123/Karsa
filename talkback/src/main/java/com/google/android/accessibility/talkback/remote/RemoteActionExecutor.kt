@@ -327,9 +327,13 @@ class RemoteActionExecutor(
     // Walk top-most windows first so overlays and keyboards win over underlying app windows.
     val sorted = windows.sortedByDescending { it.layer }
     for (window in sorted) {
-      val root = window.root ?: continue
+      val root = runCatching { window.root }.getOrNull() ?: continue
       val windowBounds = Rect()
-      window.getBoundsInScreen(windowBounds)
+      try {
+        window.getBoundsInScreen(windowBounds)
+      } catch (_: RuntimeException) {
+        continue
+      }
       if (!windowBounds.contains(px, py)) continue
 
       val queue = ArrayDeque<AccessibilityNodeInfo>()
@@ -337,21 +341,25 @@ class RemoteActionExecutor(
       while (queue.isNotEmpty() && visited < MAX_HIT_TEST_NODES) {
         val raw = queue.removeFirst()
         visited++
-        if (!raw.isVisibleToUser) continue
-        val bounds = Rect()
-        raw.getBoundsInScreen(bounds)
-        if (!bounds.contains(px, py)) continue
+        try {
+          if (!raw.isVisibleToUser) continue
+          val bounds = Rect()
+          raw.getBoundsInScreen(bounds)
+          if (!bounds.contains(px, py)) continue
 
-        val compat = AccessibilityNodeInfoCompat.wrap(raw)
-        if (AccessibilityNodeInfoUtils.shouldFocusNode(compat)) {
-          val area = bounds.width().toLong() * bounds.height().toLong()
-          if (area in 1 until bestArea) {
-            bestArea = area
-            bestNode = compat
+          val compat = AccessibilityNodeInfoCompat.wrap(raw)
+          if (AccessibilityNodeInfoUtils.shouldFocusNode(compat)) {
+            val area = bounds.width().toLong() * bounds.height().toLong()
+            if (area in 1 until bestArea) {
+              bestArea = area
+              bestNode = compat
+            }
           }
-        }
-        for (i in 0 until raw.childCount) {
-          raw.getChild(i)?.let { queue.addLast(it) }
+          for (i in 0 until raw.childCount) {
+            raw.getChild(i)?.let { queue.addLast(it) }
+          }
+        } catch (_: RuntimeException) {
+          continue
         }
       }
       if (bestNode != null) break
@@ -359,24 +367,30 @@ class RemoteActionExecutor(
 
     val target = bestNode ?: return
     val targetBounds = Rect()
-    target.getBoundsInScreen(targetBounds)
-    val targetText = AccessibilityNodeInfoUtils.getNodeText(target)?.toString()
-    if (targetBounds == lastExploredBounds && targetText == lastExploredText) {
-      return
+    try {
+      target.getBoundsInScreen(targetBounds)
+      val targetText = AccessibilityNodeInfoUtils.getNodeText(target)?.toString()
+      if (targetBounds == lastExploredBounds && targetText == lastExploredText) {
+        return
+      }
+      lastExploredBounds = targetBounds
+      lastExploredText = targetText
+      target.performAction(AccessibilityNodeInfoCompat.ACTION_ACCESSIBILITY_FOCUS)
+    } catch (_: RuntimeException) {
+      // Target window or node may have closed during focus move.
     }
-    lastExploredBounds = targetBounds
-    lastExploredText = targetText
-    target.performAction(AccessibilityNodeInfoCompat.ACTION_ACCESSIBILITY_FOCUS)
   }
 
   private fun findEditableField(): AccessibilityNodeInfoCompat? {
     val input =
-      service.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)?.let { AccessibilityNodeInfoCompat.wrap(it) }
+      runCatching { service.findFocus(AccessibilityNodeInfo.FOCUS_INPUT) }
+        .getOrNull()
+        ?.let { AccessibilityNodeInfoCompat.wrap(it) }
     if (input != null && input.isEditable) return input
     val a11y =
-      service.findFocus(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY)?.let {
-        AccessibilityNodeInfoCompat.wrap(it)
-      }
+      runCatching { service.findFocus(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY) }
+        .getOrNull()
+        ?.let { AccessibilityNodeInfoCompat.wrap(it) }
     if (a11y != null && a11y.isEditable) return a11y
     return null
   }

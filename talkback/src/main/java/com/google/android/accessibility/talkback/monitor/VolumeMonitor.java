@@ -25,6 +25,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.media.AudioManager;
+import android.os.Build;
 import android.os.Message;
 import android.os.SystemClock;
 import android.telephony.TelephonyManager;
@@ -549,14 +550,15 @@ public class VolumeMonitor extends SameThreadBroadcastReceiver {
    * @param streamType A stream type constant.
    * @return The stream volume as a percentage.
    */
-  @SuppressLint("NewApi")
   private int getStreamVolume(int streamType) {
     int minVolume = 0;
-    // For some stream types other than defined in
-    // https://developer.android.com/reference/android/media/AudioManager#getStreamMinVolume(int),
-    // AudioManager will trap the getStreamMinVolume.
-    if (STREAM_NAMES.get(streamType) > 0) {
-      minVolume = audioManager.getStreamMinVolume(streamType);
+    // Some stream types are rejected by getStreamMinVolume, which also requires API 28+.
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && STREAM_NAMES.get(streamType) > 0) {
+      try {
+        minVolume = audioManager.getStreamMinVolume(streamType);
+      } catch (IllegalArgumentException e) {
+        minVolume = 0;
+      }
     }
     final int totalVolume = audioManager.getStreamMaxVolume(streamType) - minVolume;
     final int currentVolume = audioManager.getStreamVolume(streamType) - minVolume;

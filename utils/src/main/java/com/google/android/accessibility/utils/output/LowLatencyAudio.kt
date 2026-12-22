@@ -121,11 +121,9 @@ class LowLatencyAudio private constructor(
 
   init {
     sampleRate =
-      audioManager?.getProperty(AudioManager.PROPERTY_OUTPUT_SAMPLE_RATE)?.toIntOrNull()
-        ?: DEFAULT_RATE
+      validSampleRate(audioManager?.getProperty(AudioManager.PROPERTY_OUTPUT_SAMPLE_RATE))
     burstFrames =
-      audioManager?.getProperty(AudioManager.PROPERTY_OUTPUT_FRAMES_PER_BUFFER)?.toIntOrNull()
-        ?: DEFAULT_BURST
+      validBurstFrames(audioManager?.getProperty(AudioManager.PROPERTY_OUTPUT_FRAMES_PER_BUFFER))
     track = createTrack()
   }
 
@@ -267,7 +265,7 @@ class LowLatencyAudio private constructor(
     private var inFrames = 0L
     private var heardSound = false
     private var reportedSilent = false
-    private var inEncoding = AudioFormat.ENCODING_PCM_16BIT
+    @Volatile private var inEncoding = AudioFormat.ENCODING_PCM_16BIT
     private val pending = ArrayDeque<FloatArray>()
     private var headOffset = 0
     private var framesWritten = 0L
@@ -275,7 +273,7 @@ class LowLatencyAudio private constructor(
     private var started = false
     private var ranDry = false
     private var ended = false
-    private var finished = false
+    @Volatile private var finished = false
     // When the engine last gave this stream anything, or it reached the front of the queue.
     private var lastActivity = SystemClock.uptimeMillis()
     // When this stream reached the front of the queue, or 0 before.
@@ -729,7 +727,7 @@ class LowLatencyAudio private constructor(
       clips.clear()
       while (streams.isNotEmpty()) streams.removeFirst().finish(completed = false)
       if (thread == null) {
-        track?.release()
+        releaseQuietly(track)
         track = null
       } else {
         // The audio thread releases the track as it ends.
@@ -763,8 +761,16 @@ class LowLatencyAudio private constructor(
   private fun interrupt(output: AudioTrack?) {
     try {
       output?.pause()
-    } catch (e: IllegalStateException) {
+    } catch (_: RuntimeException) {
       // Released already.
+    }
+  }
+
+  private fun releaseQuietly(output: AudioTrack?) {
+    try {
+      output?.release()
+    } catch (_: RuntimeException) {
+      // Track may already be released or invalidated by audioserver restart.
     }
   }
 
@@ -811,7 +817,7 @@ class LowLatencyAudio private constructor(
         interrupt(track)
         return
       }
-      track?.release()
+      releaseQuietly(track)
       primed = false
       track = createTrack()
       if (track == null) giveUp()
@@ -825,7 +831,7 @@ class LowLatencyAudio private constructor(
       clips.clear()
       while (streams.isNotEmpty()) streams.removeFirst().abandon(playerFailed = true)
       if (thread == null) {
-        track?.release()
+        releaseQuietly(track)
         track = null
       } else {
         interrupt(track)
@@ -851,7 +857,8 @@ class LowLatencyAudio private constructor(
           // Silence queued without the fast path would delay the next sound by the whole buffer, so
           // silence plays only until the audio before it has been heard. Then the track pauses.
           val audible = hasAudio()
-          if (primed && !audible && silentFrames >= output.bufferSizeInFrames) pauseAndFlush(output)
+          val bufferFrames = try { output.bufferSizeInFrames } catch (_: RuntimeException) { 0 }
+          if (primed && !audible && silentFrames >= bufferFrames) pauseAndFlush(output)
           if (!primed && !readyToStart(output)) {
             if (idle) {
               end(current)
@@ -882,7 +889,7 @@ class LowLatencyAudio private constructor(
         track = null
         primed = false
       }
-      output.release()
+      releaseQuietly(output)
       val fresh = createTrack()
       synchronized(lock) {
         remakeTrack = false
@@ -903,7 +910,7 @@ class LowLatencyAudio private constructor(
     if (released || broken) {
       track = null
       primed = false
-      output?.release()
+      releaseQuietly(output)
       return
     }
     if (output != null) pauseAndFlush(output)
@@ -939,8 +946,9 @@ class LowLatencyAudio private constructor(
     if (held) return false
     val head = streams.peekFirst() ?: return false
     val pending = head.pendingFrames()
+    val bufferFrames = try { output.bufferSizeInFrames } catch (_: RuntimeException) { return false }
     return head.isEnded ||
-      pending >= output.bufferSizeInFrames ||
+      pending >= bufferFrames ||
       (pending > 0 && head.quietFor(SystemClock.uptimeMillis()) >= REST_MS)
   }
 
@@ -962,7 +970,7 @@ class LowLatencyAudio private constructor(
         if (!fastPath) waking = true
       }
       true
-    } catch (e: IllegalStateException) {
+    } catch (_: RuntimeException) {
       false
     }
 
@@ -975,7 +983,7 @@ class LowLatencyAudio private constructor(
     val count =
       try {
         output.write(buffer, 0, buffer.size, AudioTrack.WRITE_BLOCKING)
-      } catch (e: IllegalStateException) {
+      } catch (_: RuntimeException) {
         return false
       }
     if (count != buffer.size) return false
@@ -983,7 +991,7 @@ class LowLatencyAudio private constructor(
     waking = false
     try {
       keepUp(output)
-    } catch (e: IllegalStateException) {
+    } catch (_: RuntimeException) {
       return false
     }
     return true
@@ -1044,35 +1052,43 @@ class LowLatencyAudio private constructor(
     }
   }
 
-  private fun createTrack(): AudioTrack? =
-    try {
+  private fun createTrack(): AudioTrack? {
+    var built: AudioTrack? = null
+    return try {
       val minBytes =
         AudioTrack.getMinBufferSize(
           sampleRate,
           AudioFormat.CHANNEL_OUT_STEREO,
           AudioFormat.ENCODING_PCM_FLOAT,
         )
-      AudioTrack.Builder()
-        .setAudioAttributes(attributes)
-        .setAudioFormat(
-          AudioFormat.Builder()
-            .setEncoding(AudioFormat.ENCODING_PCM_FLOAT)
-            .setSampleRate(sampleRate)
-            .setChannelMask(AudioFormat.CHANNEL_OUT_STEREO)
-            .build()
-        )
-        .setPerformanceMode(FailoverTextToSpeech.playbackMode(context, attributes.usage))
-        .setTransferMode(AudioTrack.MODE_STREAM)
-        .setBufferSizeInBytes(minBytes)
-        .build()
-        .also {
-          detour?.let { device -> it.setPreferredDevice(device) }
-          fitBuffer(it)
-          // Moving to another output, such as Bluetooth, can lose or gain the fast path.
-          it.addOnRoutingChangedListener(
-            { routed ->
+      if (minBytes <= 0) return null
+      built =
+        AudioTrack.Builder()
+          .setAudioAttributes(attributes)
+          .setAudioFormat(
+            AudioFormat.Builder()
+              .setEncoding(AudioFormat.ENCODING_PCM_FLOAT)
+              .setSampleRate(sampleRate)
+              .setChannelMask(AudioFormat.CHANNEL_OUT_STEREO)
+              .build()
+          )
+          .setPerformanceMode(FailoverTextToSpeech.playbackMode(context, attributes.usage))
+          .setTransferMode(AudioTrack.MODE_STREAM)
+          .setBufferSizeInBytes(minBytes)
+          .build()
+      built.also {
+        detour?.let { device -> it.setPreferredDevice(device) }
+        fitBuffer(it)
+        // Moving to another output, such as Bluetooth, can lose or gain the fast path.
+        it.addOnRoutingChangedListener(
+          { routed ->
+            try {
               fitBuffer(routed as AudioTrack)
-              ROUTES.execute {
+            } catch (_: RuntimeException) {
+              return@addOnRoutingChangedListener
+            }
+            ROUTES.execute {
+              try {
                 if (routed !== track || released) return@execute
                 if (Build.VERSION.SDK_INT >= 36) {
                   LogUtils.d(TAG, "Track on %s", routed.routedDevices.joinToString { describe(it) })
@@ -1080,15 +1096,20 @@ class LowLatencyAudio private constructor(
                   LogUtils.d(TAG, "Track on %s", describe(routed.routedDevice))
                 }
                 followMedia()
+              } catch (_: RuntimeException) {
+                // Track may have been released while routing callback ran.
               }
-            },
-            mainHandler,
-          )
-        }
+            }
+          },
+          mainHandler,
+        )
+      }
     } catch (e: RuntimeException) {
+      releaseQuietly(built)
       LogUtils.e(TAG, "Cannot create a low-latency track: %s", e)
       null
     }
+  }
 
   /**
    * Queues two bursts on the fast path, so new sound waits no longer than that, or more if it ran
@@ -1574,6 +1595,12 @@ class LowLatencyAudio private constructor(
     /** [volume] from 0 to 1, or 0 when it is NaN or infinite. */
     internal fun finiteVolume(volume: Float): Float =
       if (volume.isFinite()) volume.coerceIn(0f, 1f) else 0f
+
+    internal fun validSampleRate(raw: String?): Int =
+      raw?.toIntOrNull()?.takeIf { it in 8_000..192_000 } ?: DEFAULT_RATE
+
+    internal fun validBurstFrames(raw: String?): Int =
+      raw?.toIntOrNull()?.takeIf { it in 1..8_192 } ?: DEFAULT_BURST
 
     /**
      * Silence frames to hold before a stream starts so the perceived gap matches [pauseBeforeMs]

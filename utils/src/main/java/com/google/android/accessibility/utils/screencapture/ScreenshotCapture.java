@@ -111,10 +111,15 @@ public class ScreenshotCapture {
           }
         };
 
-    if (windowId != WINDOW_ID_NONE && FeatureSupport.supportTakeScreenshotByWindow()) {
-      service.takeScreenshotOfWindow(windowId, executor, callback);
-    } else {
-      service.takeScreenshot(Display.DEFAULT_DISPLAY, executor, callback);
+    try {
+      if (windowId != WINDOW_ID_NONE && FeatureSupport.supportTakeScreenshotByWindow()) {
+        service.takeScreenshotOfWindow(windowId, executor, callback);
+      } else {
+        service.takeScreenshot(Display.DEFAULT_DISPLAY, executor, callback);
+      }
+    } catch (RuntimeException e) {
+      LogUtils.e(TAG, "takeScreenshot failed: %s", e);
+      listener.onScreenCaptureFinished(null, /* isFormatSupported= */ false);
     }
   }
 
@@ -128,10 +133,15 @@ public class ScreenshotCapture {
       listener.onFailure(ERROR_TAKE_SCREENSHOT_NO_ACCESSIBILITY_ACCESS);
       return;
     }
-    if (windowId != WINDOW_ID_NONE && FeatureSupport.supportTakeScreenshotByWindow()) {
-      service.takeScreenshotOfWindow(windowId, executor, listener.setCaptureByWindow());
-    } else {
-      service.takeScreenshot(Display.DEFAULT_DISPLAY, executor, listener);
+    try {
+      if (windowId != WINDOW_ID_NONE && FeatureSupport.supportTakeScreenshotByWindow()) {
+        service.takeScreenshotOfWindow(windowId, executor, listener.setCaptureByWindow());
+      } else {
+        service.takeScreenshot(Display.DEFAULT_DISPLAY, executor, listener);
+      }
+    } catch (RuntimeException e) {
+      LogUtils.e(TAG, "takeScreenshot failed: %s", e);
+      listener.onFailure(AccessibilityService.ERROR_TAKE_SCREENSHOT_INTERNAL_ERROR);
     }
   }
 
@@ -179,9 +189,15 @@ public class ScreenshotCapture {
       }
 
       if (bitmap != null) {
-        Bitmap bitmapCopy = bitmap.copy(Config.ARGB_8888, /* isMutable= */ bitmap.isMutable());
-        bitmap.recycle();
-        bitmap = bitmapCopy;
+        try {
+          Bitmap bitmapCopy = bitmap.copy(Config.ARGB_8888, /* isMutable= */ bitmap.isMutable());
+          bitmap.recycle();
+          bitmap = bitmapCopy;
+        } catch (RuntimeException | OutOfMemoryError e) {
+          LogUtils.e(TAG, "Could not copy screenshot bitmap: %s", e);
+          bitmap.recycle();
+          bitmap = null;
+        }
       }
     }
 
