@@ -36,32 +36,32 @@ public final class AudioModes {
     if (audioManager == null) {
       return AudioManager.MODE_NORMAL;
     }
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
-      try {
-        return audioManager.getMode();
-      } catch (RuntimeException e) {
-        return mode;
-      }
-    }
-    if (!listening) {
-      synchronized (AudioModes.class) {
-        if (!listening) {
-          try {
-            // Registered before the mode is read, so that no change is missed in between. It stays
-            // registered for the life of the process.
-            audioManager.addOnModeChangedListener(Runnable::run, changed -> mode = changed);
-            mode = audioManager.getMode();
-            listening = true;
-          } catch (RuntimeException e) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+      if (!listening) {
+        synchronized (AudioModes.class) {
+          if (!listening) {
             try {
-              return audioManager.getMode();
-            } catch (RuntimeException ignored) {
-              return mode;
+              // Registered before the mode is read, so that no change is missed in between. It stays
+              // registered for the life of the process.
+              audioManager.addOnModeChangedListener(Runnable::run, changed -> mode = changed);
+              mode = audioManager.getMode();
+              listening = true;
+            } catch (RuntimeException e) {
+              return readMode(audioManager);
             }
           }
         }
       }
+      return mode;
     }
-    return mode;
+    return readMode(audioManager);
+  }
+
+  private static int readMode(AudioManager audioManager) {
+    try {
+      return audioManager.getMode();
+    } catch (RuntimeException e) {
+      return mode;
+    }
   }
 }

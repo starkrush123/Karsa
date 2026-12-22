@@ -168,8 +168,10 @@
     <!-- Used to offer to uninstall Backtalk Aaron (io.github.aaron_gh.backtalk). -->
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
 
+    <!-- WorkManagerInitializer is removed in the app manifest (src/main/AndroidManifest.xml). -->
     <application
-        android:supportsRtl="true">
+        android:supportsRtl="true"
+        tools:ignore="RemoveWorkManagerInitializer">
 
         <activity
             android:name="com.google.android.accessibility.talkback.recognition.LiveRecognitionActivity"
