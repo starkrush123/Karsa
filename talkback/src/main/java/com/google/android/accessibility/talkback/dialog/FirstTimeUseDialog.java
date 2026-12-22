@@ -26,17 +26,9 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import androidx.annotation.Nullable;
 import com.google.android.accessibility.talkback.R;
-import com.google.android.accessibility.talkback.actor.DimScreenDialog;
-import com.google.android.accessibility.talkback.actor.FullScreenReadDialog;
-import com.google.android.accessibility.talkback.actor.voicecommands.VoiceCommandDialog;
 import com.google.android.accessibility.utils.SharedPreferencesUtils;
 
-/**
- * Provides interfaces and utils for first-time-use dialogs in
- * <li>DimScreen {@link DimScreenDialog}
- * <li>FullScreenRead {@link FullScreenReadDialog}
- * <li>Voice commands {@link VoiceCommandDialog}
- */
+/** Shared controls for first-use dialogs. */
 public abstract class FirstTimeUseDialog extends BaseDialog {
 
   /** Invalid resource ID for unused resource. */

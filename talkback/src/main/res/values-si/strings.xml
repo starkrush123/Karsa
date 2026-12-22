@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini අබල කර ඇත</string>
   <string name="screen_dimmed">තිරය සඟවා ඇත</string>
   <string name="screen_brightness_restored">තිරය පෙන්වමින්</string>
-  <string name="screen_dimming_exit_instruction_line1">Karsa ප්‍රවේශ්‍යතා සේවාව තිරය සඟවා ඇත</string>
-  <string name="screen_dimming_exit_instruction_line2">මෙය වෙනස් කිරීම සඳහා, Karsa මෙනුව විවෘත කිරීමට <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g>, \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" තෝරා, ඉන්පසු දෙවරක් තට්ටු කරන්න.</string>
   <string name="shortcut_title_basic_navigation">මූලික සංචාලනය</string>
   <string name="shortcut_title_system_actions">පද්ධති ක්‍රියා</string>
   <string name="shortcut_title_reading_control">කියවීම</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">ලේබල නිර්යාත කිරීමට යෙදුම් හමු නොවිණි.</string>
   <string name="label_choose_app_to_import">ලේබල ආයාත කිරීමට යෙදුම තෝරන්න:</string>
   <string name="label_choose_app_to_export">ලේබල නිර්යාත කිරීමට යෙදුම තෝරන්න:</string>
-  <string name="dialog_title_dim_screen">තිරය සඟවන්නද?</string>
-  <string name="dialog_message_dim_screen">මෙය පෞද්ගලිකත්වය වැඩි දියුණු කිරීමට සංදර්ශකය ක්‍රියාවිරහිත කරයි. සංදර්ශකය ආපසු ක්‍රියාත්මක කිරීම සඳහා පණිවිඩ, හෝ Karsa වැනි ප්‍රවේශ්‍යතා විශේෂාංග සඳහා මෙනු වැනි, සමහර අන්තර්ගතයන් තවමත් පෙන්විය හැක.</string>
   <string name="button_disable_all_events">සියල්ල අබල කරන්න</string>
   <string name="button_enable_all_events">සියල්ල සබල කරන්න</string>
   <string name="dialog_title_disable_exploration">ස්පර්ශය මගින් ගවේෂණය අබල කරන්නද?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">සියල්ල</string>
   <string name="msg_matches_found">{matches,plural, =0{මෙම තිරය මත ගැළපීම් නැත}=1{# ගැළපීමක්}one{ගැළපීම් #ක්}other{ගැළපීම් #ක්}}</string>
   <string name="msg_no_matches">මෙම තිරය මත ගැළපීම් නැත</string>
-  <string name="dialog_title_continuous_reading_mode">අඛණ්ඩ කියවීම ක්‍රියා කරන ආකාරය</string>
-  <string name="dialog_message_continuous_reading_mode">\"මුදුනෙහි සිට කියවන්න\" හෝ \"අවධානය යොමු කළ අයිතමයෙන් කියවන්න\" තේරීමෙන් පසුව, පෙළ කියවන අතරේ ඔබට පෙර හෝ මීළඟ අයිතමය වෙත සංචාලනය කළ හැක. මෙය ඔබට පහසුවෙන් ආපසු යාමට හෝ ඉදිරියට යාමට ඉඩ දෙයි.\n\nKarsa කථා කරන අතරේ ශබ්දය සීරුමාරු කිරීම සඳහා, හඬ පරිමාව වැඩි හෝ හඬ පරිමාව අඩු යතුර ඔබන්න.</string>
   <string name="always_show_this_message_label">සැම විටම මෙම පණිවිඩය පෙන්වන්න</string>
   <string name="dialog_title_voice_commands">Karsa පාලනය කිරීමට හඬ විධාන භාවිත කරන්න</string>
   <string name="dialog_message_voice_commands">මේ ඔබට කිව හැකි දේවල් සමහරකි:\n\n• පිටපත් කරන්න\n• අවධානය යොමු කළ අයිතමයේ සිට කියවන්න\n• සොයන්න [සුරකින්න]\n• කථනය කරන්න [වේගයෙන්]\n• Karsa සැකසීම්\n\nහඬ විධාන ලැයිස්තුවක් සඳහා \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" යැයි කියන්න</string>

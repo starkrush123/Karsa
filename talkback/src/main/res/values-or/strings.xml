@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Geminiକୁ ଅକ୍ଷମ କରାଯାଇଛି</string>
   <string name="screen_dimmed">ସ୍କ୍ରିନ୍ ଲୁଚାଯାଇଛି</string>
   <string name="screen_brightness_restored">ସ୍କ୍ରିନ୍ ଦେଖାଯାଉଛି</string>
-  <string name="screen_dimming_exit_instruction_line1">Karsa ଆକ୍ସେସିବିଲିଟୀ ସେବା ସ୍କ୍ରିନକୁ ଲୁଚାଇ ଦେଇଛି</string>
-  <string name="screen_dimming_exit_instruction_line2">ଏହାକୁ ପରିବର୍ତ୍ତନ କରିବାକୁ Karsa ମେନୁ ଖୋଲିବା ପାଇଁ <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g>, \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\"କୁ ଚୟନ କରି ଦୁଇଥର-ଟାପ କରନ୍ତୁ।</string>
   <string name="shortcut_title_basic_navigation">ବେସିକ ନାଭିଗେସନ</string>
   <string name="shortcut_title_system_actions">ସିଷ୍ଟମ କାର୍ଯ୍ୟଗୁଡ଼ିକ</string>
   <string name="shortcut_title_reading_control">ପଢ଼ିବା</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">ଲେବଲ୍ ଏକ୍ସପୋର୍ଟ କରିବା ପାଇଁ କୌଣସି ଆପ୍ଲିକେଶନ୍ ମିଳୁନାହିଁ।</string>
   <string name="label_choose_app_to_import">ଲେବଲ୍ ଇମ୍ପୋର୍ଟ କରିବା ପାଇଁ ଆପ୍ଲିକେଶନ୍‌ ଚୟନ କରନ୍ତୁ:</string>
   <string name="label_choose_app_to_export">ଲେବଲ୍‌ ଏକ୍ସପୋର୍ଟ କରିବାକୁ ଏକ ଆପ୍ଲିକେଶନ୍‍ର ଚୟନ କରନ୍ତୁ</string>
-  <string name="dialog_title_dim_screen">ସ୍କ୍ରିନ୍ ଲୁଚାଇବେ?</string>
-  <string name="dialog_message_dim_screen">ଗୋପନୀୟତାକୁ ଉନ୍ନତ କରିବା ପାଇଁ ଏହା ଡିସପ୍ଲେକୁ ବନ୍ଦ କରିଥାଏ। କିଛି ବିଷୟବସ୍ତୁ ଏବେ ବି ଦେଖାଯାଇପାରେ, ଯେପରି ଡିସପ୍ଲେ ପୁଣି ଚାଲୁ କରିବା ପାଇଁ ମେସେଜଗୁଡ଼ିକ କିମ୍ବା Karsa ପରି ଆକ୍ସେସିବିଲିଟୀ ଫିଚରଗୁଡ଼ିକ ପାଇଁ ମେନୁଗୁଡ଼ିକ।</string>
   <string name="button_disable_all_events">ସବୁଗୁଡ଼ିକୁ ଅକ୍ଷମ କରନ୍ତୁ</string>
   <string name="button_enable_all_events">ସବୁଗୁଡ଼ିକୁ ସକ୍ଷମ କରନ୍ତୁ</string>
   <string name="dialog_title_disable_exploration">“ସ୍ପର୍ଶ ଦ୍ୱାରା ଅନ୍ୱେଷଣ କରନ୍ତୁ” ବନ୍ଦ କରିବେ କି?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">ସମସ୍ତ</string>
   <string name="msg_matches_found">{matches,plural, =0{ଏହି ସ୍କ୍ରିନରେ କୌଣସି ମେଳ ନାହିଁ}=1{# ମେଳ}other{# ମେଳ}}</string>
   <string name="msg_no_matches">ଏହି ସ୍କ୍ରିନ୍‌ରେ କୌଣସି ମେଳ ମିଳିଲା ନାହିଁ</string>
-  <string name="dialog_title_continuous_reading_mode">ଅବିରତ ପଢ଼ିବା କିପରି କାମ କରେ</string>
-  <string name="dialog_message_continuous_reading_mode">“ଶୀର୍ଷରୁ ପଢ଼ନ୍ତୁ” କିମ୍ବା “ଫୋକସ କରାଯାଇଥିବା ଆଇଟମରୁ ପଢ଼ନ୍ତୁ”କୁ ଚୟନ କରିବା ପରେ, ଟେକ୍ସଟ ପଢ଼ାଯାଉଥିବା ସମୟରେ ଆପଣ ଏବେ ବି ପୂର୍ବବର୍ତ୍ତୀ କିମ୍ବା ପରବର୍ତ୍ତୀ ଆଇଟମକୁ ନାଭିଗେଟ କରିପାରିବେ। ଏହା ଆପଣଙ୍କୁ ସହଜରେ ପଛକୁ ଯିବାକୁ କିମ୍ବା ଆଗକୁ ଯିବାକୁ ଦେଇଥାଏ।\n\nKarsa କହିବା ସମୟରେ ଭଲ୍ୟୁମକୁ ଆଡଜଷ୍ଟ କରିବା ପାଇଁ ଭଲ୍ୟୁମ ଅପ କିମ୍ବା ଭଲ୍ୟୁମ ଡାଉନ କୀ ଦବାନ୍ତୁ।</string>
   <string name="always_show_this_message_label">ସର୍ବଦା ଏହି ମେସେଜ ଦେଖାନ୍ତୁ</string>
   <string name="dialog_title_voice_commands">Karsaକୁ ନିୟନ୍ତ୍ରଣ କରିବାକୁ ଭଏସ୍ କମାଣ୍ଡଗୁଡ଼ିକୁ ବ୍ୟବହାର କରନ୍ତୁ</string>
   <string name="dialog_message_voice_commands">ଏଠାରେ ଏପରି କିଛି ଜିନିଷ ଅଛି ଯାହା ଆପଣ କହିପାରିବେ:\n\n• କପି କରନ୍ତୁ\n• ଫୋକସ କରାଯାଇଥିବା ଆଇଟମରୁ ପଢ଼ନ୍ତୁ\n• ଖୋଜନ୍ତୁ [ସେଭ କରନ୍ତୁ]\n• କୁହନ୍ତୁ [ଶୀଘ୍ର]\n• Karsa ସେଟିଂସ\n\nସମସ୍ତ ଭଏସ କମାଣ୍ଡର ଏକ ତାଲିକା ପାଇଁ \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" କୁହନ୍ତୁ</string>

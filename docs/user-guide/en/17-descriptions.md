@@ -100,9 +100,13 @@ In **Commands**, assign a gesture to **Start or stop AI agent task** or add it t
 
 In **AI services**, **AI agent for text** and **AI agent for images** follow your main service by default. You can choose a different service and model for each. Choose a model that accepts images for the second one. When you use the on-device model, it handles both.
 
-Karsa can follow simple requests like “Go home” or “Open Shopee” without asking an AI service. If several apps match, choose one from the list. For a longer task, try “Open Shopee and search for shoes”. On Android 11 or later, Karsa can also find text in pictures and ask a visual model to locate an icon. Before sending screen text or images, Karsa asks for permission for this task. A screenshot can include private information from the whole app window.
+Karsa can follow simple requests like “Go home” or “Open Shopee” without asking an AI service. If several apps match, choose one from the list. For a longer task, try “Open Shopee and search for shoes”. On Android 11 or later, Karsa can also find text in pictures and ask a visual model to locate an icon.
 
-Check the app and target before you confirm a tap. Karsa asks before tapping a position in an image, entering text or taking an action it recognizes as sensitive. It can misidentify a control. If another app opens unexpectedly, you decide whether to continue. After 12 model requests or before sending a fifth image, Karsa asks whether to continue. The service may charge for each request.
+Karsa asks separately for permission to send text and images the first time it needs each. Your choice applies to future tasks with the same service. Karsa asks again if you change services. To clear both permissions, choose **AI services** > **Revoke AI agent permissions**. Images can include private information from the whole app window.
+
+The agent can choose the wrong button and send a message, delete data or make a payment without asking you first. To have Karsa ask before continuing when another app opens unexpectedly, turn on **Confirm when switching apps** in **AI services**. This setting is off by default.
+
+After 12 model requests or before sending a fifth image, Karsa asks whether to continue. The service may charge for each request.
 
 #### AI actions reading control {#descriptions-ai-actions}
 

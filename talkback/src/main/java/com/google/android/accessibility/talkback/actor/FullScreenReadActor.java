@@ -87,8 +87,6 @@ public class FullScreenReadActor {
 
   @ReadState private int previousState = STATE_STOPPED;
 
-  @ReadState private int stateWaitingForContentFocus = STATE_STOPPED;
-
   /** The parent service */
   private final AccessibilityService service;
 
@@ -101,9 +99,6 @@ public class FullScreenReadActor {
 
   /** Wake lock for keeping the device unlocked while reading */
   private PowerManager.WakeLock wakeLock;
-
-  /** Dialog for continuous reading mode */
-  FullScreenReadDialog fullScreenReadDialog;
 
   private final RetryReadingHandler retryReadingHandler = new RetryReadingHandler(this);
 
@@ -130,10 +125,6 @@ public class FullScreenReadActor {
     public boolean isPreviousActive() {
       return FullScreenReadActor.this.isPreviousActive();
     }
-
-    public boolean isWaitingForContentFocus() {
-      return fullScreenReadDialog.isWaitingForContentFocus();
-    }
   }
 
   public final State state = new State();
@@ -153,7 +144,6 @@ public class FullScreenReadActor {
     this.accessibilityFocusMonitor = accessibilityFocusMonitor;
     this.service = service;
     this.speechController = speechController;
-    fullScreenReadDialog = new FullScreenReadDialog(service);
     wakeLock =
         ((PowerManager) service.getSystemService(Context.POWER_SERVICE))
             .newWakeLock(PowerManager.SCREEN_DIM_WAKE_LOCK | PowerManager.ON_AFTER_RELEASE, TAG);
@@ -162,7 +152,6 @@ public class FullScreenReadActor {
 
   public void setPipeline(Pipeline.FeedbackReturner pipeline) {
     this.pipeline = pipeline;
-    fullScreenReadDialog.setPipeline(pipeline);
   }
 
   /** Releases all resources held by this controller and save any persistent preferences. */
@@ -190,21 +179,10 @@ public class FullScreenReadActor {
   }
 
   private void startReadingFromFocusedNode(EventId eventId, CursorGranularity granularity) {
-    if (!isActive()) {
-      readingGranularity = granularity;
-    }
-    if (fullScreenReadDialog.getShouldShowDialogPref()) {
-      stateWaitingForContentFocus = STATE_READING_FROM_NEXT;
-      fullScreenReadDialog.showDialogBeforeReading(eventId);
-    } else {
-      startReadingFromFocusedNodeInternal(eventId);
-    }
-  }
-
-  private void startReadingFromFocusedNodeInternal(EventId eventId) {
     if (isActive()) {
       return;
     }
+    readingGranularity = granularity;
 
     @Nullable AccessibilityNodeInfoCompat currentNode =
         accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
@@ -225,13 +203,7 @@ public class FullScreenReadActor {
     if (!isActive()) {
       readingGranularity = DEFAULT;
     }
-    if (fullScreenReadDialog.getShouldShowDialogPref()) {
-      // Show dialog before start reading.
-      stateWaitingForContentFocus = STATE_READING_FROM_BEGINNING;
-      fullScreenReadDialog.showDialogBeforeReading(eventId);
-    } else {
-      startReadingFromBeginningInternal(eventId, 0);
-    }
+    startReadingFromBeginningInternal(eventId, 0);
   }
 
   private void startReadingFromBeginningInternal(EventId eventId, int attemptCount) {
@@ -265,19 +237,6 @@ public class FullScreenReadActor {
     // This is potentially a refocus, so we should set the refocus flag just in case.
     EventState.getInstance().setFlag(EventState.EVENT_NODE_REFOCUSED);
     moveTo(firstNode);
-  }
-
-  public void readFocusedContent(EventId eventId) {
-    if (!fullScreenReadDialog.isWaitingForContentFocus()) {
-      return;
-    }
-    fullScreenReadDialog.setWaitingForContentFocus(false);
-
-    if (stateWaitingForContentFocus == STATE_READING_FROM_BEGINNING) {
-      startReadingFromBeginningInternal(eventId, 0);
-    } else if (stateWaitingForContentFocus == STATE_READING_FROM_NEXT) {
-      startReadingFromFocusedNodeInternal(eventId);
-    }
   }
 
   /** Stops speech output and view traversal at the current position. */

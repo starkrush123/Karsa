@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">„Gemini“ išjungta</string>
   <string name="screen_dimmed">Ekranas slepiamas</string>
   <string name="screen_brightness_restored">Ekranas rodomas</string>
-  <string name="screen_dimming_exit_instruction_line1">Ekranas paslėptas naudojant „Karsa“ pritaikymo neįgaliesiems paslaugą</string>
-  <string name="screen_dimming_exit_instruction_line2">Jei norite tai pakeisti, <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g>, kad atidarytumėte „Karsa“ meniu, pasirinkite „<xliff:g id="menu item" example="show screen">%2$s</xliff:g>“, o tada dukart palieskite.</string>
   <string name="shortcut_title_basic_navigation">Paprastas naršymas</string>
   <string name="shortcut_title_system_actions">Sistemos veiksmai</string>
   <string name="shortcut_title_reading_control">Skaitymas</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">Nerasta jokių programų etiketėms eksportuoti.</string>
   <string name="label_choose_app_to_import">Pasirinkite programą etiketėms importuoti:</string>
   <string name="label_choose_app_to_export">Pasirinkite programą, kurią naudodami eksportuosite etiketes:</string>
-  <string name="dialog_title_dim_screen">Slėpti ekraną?</string>
-  <string name="dialog_message_dim_screen">Ekranas išjungiamas siekiant pagerinti privatumą. Kai kurie turinio elementai vis tiek gali būti rodomi, pvz., pranešimai apie ekrano įjungimą arba pritaikymo neįgaliesiems funkcijų, pvz., „Karsa“, meniu.</string>
   <string name="button_disable_all_events">Išjungti viską</string>
   <string name="button_enable_all_events">Įgalinti viską</string>
   <string name="dialog_title_disable_exploration">Išjungti naršymą paliečiant?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">Visi</string>
   <string name="msg_matches_found">{matches,plural, =0{Šiame ekrane nėra jokių atitikčių}=1{# atitiktis}one{# atitiktis}few{# atitiktys}many{# atitikties}other{# atitikčių}}</string>
   <string name="msg_no_matches">Šiame ekrane nėra jokių atitikčių</string>
-  <string name="dialog_title_continuous_reading_mode">Kaip veikia nepertraukiamas skaitymas</string>
-  <string name="dialog_message_continuous_reading_mode">Pasirinkę „Skaityti nuo viršaus“ arba „Skaityti nuo paryškinto elemento“, vis tiek galite pereiti prie ankstesnio ar kito elemento, kol tekstas yra skaitomas. Taip galite lengvai grįžti atgal ar praleisti elementus.\n\nJei norite koreguoti „Karsa“ kalbėjimo garsumą, paspauskite garsumo padidinimo arba sumažinimo mygtuką.</string>
   <string name="always_show_this_message_label">Visada rodyti šį pranešimą</string>
   <string name="dialog_title_voice_commands">Komandų balsu naudojimas norint valdyti „Karsa“</string>
   <string name="dialog_message_voice_commands">Toliau nurodyti keli dalykai, kuriuos galite pasakyti.\n\n• Kopijuoti\n• Skaityti nuo paryškinto elemento\n• Rasti [išsaugotą elementą]\n• Kalbėti [greičiau]\n• „Karsa“ nustatymai\n\nPasakykite „<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>“, kad būtų pateiktas visų komandų balsu sąrašas</string>

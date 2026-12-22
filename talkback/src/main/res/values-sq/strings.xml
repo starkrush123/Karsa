@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini është i çaktivizuar</string>
   <string name="screen_dimmed">Ekrani u fsheh</string>
   <string name="screen_brightness_restored">Po shfaq ekranin</string>
-  <string name="screen_dimming_exit_instruction_line1">Shërbimi i qasshmërisë së Karsa e ka fshehur ekranin</string>
-  <string name="screen_dimming_exit_instruction_line2">Për ta ndryshuar këtë, <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> për të hapur menynë e Karsa, zgjidh \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" dhe më pas trokit dy herë.</string>
   <string name="shortcut_title_basic_navigation">Navigimi bazë</string>
   <string name="shortcut_title_system_actions">Veprimet e sistemit</string>
   <string name="shortcut_title_reading_control">Leximi</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">Nuk u gjetën aplikacione për të eksportuar etiketat.</string>
   <string name="label_choose_app_to_import">Zgjidh aplikacionin për të importuar etiketat:</string>
   <string name="label_choose_app_to_export">Zgjidh një aplikacion për të eksportuar etiketat:</string>
-  <string name="dialog_title_dim_screen">Do ta fshehësh ekranin?</string>
-  <string name="dialog_message_dim_screen">Kjo çaktivizon ekranin për të përmirësuar privatësinë. Disa përmbajtje mund të shfaqen përsëri, si p.sh. mesazhet për aktivizimin e ekranit përsëri ose menytë për veçoritë e qasshmërisë si Karsa.</string>
   <string name="button_disable_all_events">Çaktivizo të gjitha</string>
   <string name="button_enable_all_events">Aktivizo të gjitha</string>
   <string name="dialog_title_disable_exploration">Të çaktivizohet funksioni \"Eksploro me prekje\"?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">Të gjitha</string>
   <string name="msg_matches_found">{matches,plural, =0{Nuk ka asnjë përputhje në këtë ekran}=1{# përputhje}other{# përputhje}}</string>
   <string name="msg_no_matches">Nuk ka asnjë përputhje në këtë ekran</string>
-  <string name="dialog_title_continuous_reading_mode">Si funksionon leximi i vazhdueshëm</string>
-  <string name="dialog_message_continuous_reading_mode">Pas zgjedhjes së \"Lexo nga kreu\" ose \"Lexo nga artikulli i fokusuar\", mund të navigosh përsëri tek artikulli i mëparshëm ose tjetër gjatë leximit të tekstit. Kjo të lejon të kthehesh prapa ose të kapërcesh përpara me lehtësi.\n\nPër të rregulluar volumin ndërkohë që Karsa flet, shtyp butonin e ngritjes së volumit ose butonin e uljes së volumit.</string>
   <string name="always_show_this_message_label">Shfaqe gjithmonë këtë mesazh</string>
   <string name="dialog_title_voice_commands">Përdor komandat zanore për të kontrolluar Karsa</string>
   <string name="dialog_message_voice_commands">Ja disa gjëra që mund të thuash:\n\n• Kopjo\n• Lexo nga artikulli i fokusuar\n• Gjej [ruaj]\n• Fol [më shpejt]\n• Cilësimet e Karsa\n\nThuaj \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" për një listë të të gjitha komandave zanore</string>

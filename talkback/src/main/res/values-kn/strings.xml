@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini ಅನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ</string>
   <string name="screen_dimmed">ಸ್ಕ್ರೀನ್ ಮರೆಮಾಡಲಾಗಿದೆ</string>
   <string name="screen_brightness_restored">ಸ್ಕ್ರೀನ್ ತೋರಿಸಲಾಗುತ್ತಿದೆ</string>
-  <string name="screen_dimming_exit_instruction_line1">Karsa ಆ್ಯಕ್ಸೆಸಿಬಿಲಿಟಿ ಸೇವೆಯು ಸ್ಕ್ರೀನ್ ಅನ್ನು ಮರೆಮಾಡಿದೆ</string>
-  <string name="screen_dimming_exit_instruction_line2">ಇದನ್ನು ಬದಲಾಯಿಸಲು, Karsa ಮೆನು ತೆರೆಯಲು <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g>, \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" ಆಯ್ಕೆಮಾಡಿ, ನಂತರ ಡಬಲ್-ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
   <string name="shortcut_title_basic_navigation">ಬೇಸಿಕ್ ನ್ಯಾವಿಗೇಶನ್</string>
   <string name="shortcut_title_system_actions">ಸಿಸ್ಟಂ ಕ್ರಿಯೆಗಳು</string>
   <string name="shortcut_title_reading_control">ಓದುವುದು</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">ಲೇಬಲ್‌ಗಳನ್ನು ರಫ್ತು ಮಾಡಲು ಯಾವುದೇ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಕಂಡುಬಂದಿಲ್ಲ.</string>
   <string name="label_choose_app_to_import">ಲೇಬಲ್‌ಗಳನ್ನು ಆಮದು ಮಾಡಲು ಅಪ್ಲಿಕೇಶನ್ ಆಯ್ಕೆ ಮಾಡಿ:</string>
   <string name="label_choose_app_to_export">ಲೇಬಲ್‌ಗಳನ್ನು ರಫ್ತು ಮಾಡಲು ಅಪ್ಲಿಕೇಶನ್ ಆಯ್ಕೆಮಾಡಿ:</string>
-  <string name="dialog_title_dim_screen">ಸ್ಕ್ರೀನ್ ಅನ್ನು ಮರೆಮಾಡಬೇಕೆ?</string>
-  <string name="dialog_message_dim_screen">ಗೌಪ್ಯತೆಯನ್ನು ಸುಧಾರಿಸಲು ಇದು ಡಿಸ್‌ಪ್ಲೇ ಅನ್ನು ಆಫ್ ಮಾಡುತ್ತದೆ. ಡಿಸ್‌ಪ್ಲೇ ಅನ್ನು ಪುನಃ ಆನ್ ಮಾಡುವ ಸಂದೇಶಗಳು ಅಥವಾ Karsa ನಂತಹ ಆ್ಯಕ್ಸೆಸಿಬಿಲಿಟಿ ಫೀಚರ್‌ಗಳಿಗಾಗಿ ಮೆನುಗಳಂತಹ ಕೆಲವು ಕಂಟೆಂಟ್ ಅನ್ನು ಈಗಲೂ ತೋರಿಸಬಹುದು.</string>
   <string name="button_disable_all_events">ಎಲ್ಲವನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ</string>
   <string name="button_enable_all_events">ಎಲ್ಲವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ</string>
   <string name="dialog_title_disable_exploration">“ಸ್ಪರ್ಶದ ಮೂಲಕ ಎಕ್ಸ್‌ಪ್ಲೋರ್ ಮಾಡಿ” ಅನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸುವುದೇ?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">ಎಲ್ಲಾ</string>
   <string name="msg_matches_found">{matches,plural, =0{ಈ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ಯಾವುದೇ ಹೊಂದಾಣಿಕೆಗಳಿಲ್ಲ}=1{# ಹೊಂದಾಣಿಕೆ}one{# ಹೊಂದಾಣಿಕೆಗಳು}other{# ಹೊಂದಾಣಿಕೆಗಳು}}</string>
   <string name="msg_no_matches">ಈ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ಯಾವುದೇ ಹೊಂದಾಣಿಕೆಗಳಿಲ್ಲ</string>
-  <string name="dialog_title_continuous_reading_mode">ನಿರಂತರ ಓದುವಿಕೆ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ</string>
-  <string name="dialog_message_continuous_reading_mode">“ಮೇಲಿನಿಂದ ಓದಿ” ಅಥವಾ “ಫೋಕಸ್ ಮಾಡಲಾದ ಐಟಂನಿಂದ ಓದಿ” ಎಂಬುದನ್ನು ಆಯ್ಕೆಮಾಡಿದ ನಂತರ, ಪಠ್ಯವನ್ನು ಓದುತ್ತಿರುವಾಗಲೂ ನೀವು ಹಿಂದಿನ ಅಥವಾ ಮುಂದಿನ ಐಟಂಗೆ ನ್ಯಾವಿಗೇಟ್ ಮಾಡಬಹುದು. ಇದು ನಿಮಗೆ ಸುಲಭವಾಗಿ ಹಿಂದಕ್ಕೆ ಹೋಗಲು ಅಥವಾ ಮುಂದಿನದಕ್ಕೆ ಸ್ಕಿಪ್ ಮಾಡಲು ಅನುಮತಿಸುತ್ತದೆ.\n\nKarsa ಮಾತನಾಡುವಾಗ ವಾಲ್ಯೂಮ್ ಅನ್ನು ಅಡ್ಜಸ್ಟ್ ಮಾಡಲು, ವಾಲ್ಯೂಮ್ ಹೆಚ್ಚು ಮಾಡಿ ಅಥವಾ ವಾಲ್ಯೂಮ್ ಕಡಿಮೆ ಮಾಡಿ ಕೀಯನ್ನು ಒತ್ತಿರಿ.</string>
   <string name="always_show_this_message_label">ಈ ಸಂದೇಶವನ್ನು ಯಾವಾಗಲೂ ತೋರಿಸಿ</string>
   <string name="dialog_title_voice_commands">Karsa ಅನ್ನು ನಿಯಂತ್ರಿಸಲು, ಧ್ವನಿ ಆಜ್ಞೆಗಳನ್ನು ಬಳಸಿ</string>
   <string name="dialog_message_voice_commands">ನೀವು ಹೇಳಬಹುದಾದ ಕೆಲವು ವಿಷಯಗಳು ಇಲ್ಲಿವೆ:\n\n• ಕಾಪಿ ಮಾಡಿ\n• ಫೋಕಸ್ ಮಾಡಲಾದ ಐಟಂನಿಂದ ಓದಿ\n• ಹುಡುಕಿ [ಸೇವ್ ಮಾಡಿ]\n• ಮಾತನಾಡಿ [ವೇಗವಾಗಿ]\n• Karsa ಸೆಟ್ಟಿಂಗ್‌ಗಳು\n\nಎಲ್ಲಾ ಧ್ವನಿ ಕಮಾಂಡ್‌ಗಳ ಪಟ್ಟಿಗಾಗಿ \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" ಎಂದು ಹೇಳಿ</string>

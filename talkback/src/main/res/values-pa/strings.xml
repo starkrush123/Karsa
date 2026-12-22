@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini ਬੰਦ ਹੈ</string>
   <string name="screen_dimmed">ਸਕ੍ਰੀਨ ਨੂੰ ਲੁਕਾਇਆ ਗਿਆ</string>
   <string name="screen_brightness_restored">ਸਕ੍ਰੀਨ ਦਿਖਾਈ ਜਾ ਰਹੀ ਹੈ</string>
-  <string name="screen_dimming_exit_instruction_line1">Karsa ਪਹੁੰਚਯੋਗਤਾ ਸੇਵਾ ਵੱਲੋਂ ਸਕ੍ਰੀਨ ਨੂੰ ਲੁਕਾਇਆ ਗਿਆ ਹੈ</string>
-  <string name="screen_dimming_exit_instruction_line2">ਇਸਨੂੰ ਬਦਲਣ ਲਈ, Karsa ਮੀਨੂ ਨੂੰ ਖੋਲ੍ਹਣ ਵਾਸਤੇ <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g>, \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" ਚੁਣੋ, ਫਿਰ ਡਬਲ ਟੈਪ ਕਰੋ।</string>
   <string name="shortcut_title_basic_navigation">ਮੂਲ ਨੈਵੀਗੇਸ਼ਨ</string>
   <string name="shortcut_title_system_actions">ਸਿਸਟਮ ਕਾਰਵਾਈਆਂ</string>
   <string name="shortcut_title_reading_control">ਪੜ੍ਹਨਾ</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">ਲੇਬਲਾਂ ਨੂੰ ਨਿਰਯਾਤ ਕਰਨ ਲਈ ਕੋਈ ਵੀ ਐਪਲੀਕੇਸ਼ਨਾਂ ਨਹੀਂ ਮਿਲੀਆਂ।</string>
   <string name="label_choose_app_to_import">ਲੇਬਲਾਂ ਨੂੰ ਆਯਾਤ ਕਰਨ ਲਈ ਐਪਲੀਕੇਸ਼ਨ ਚੁਣੋ:</string>
   <string name="label_choose_app_to_export">ਲੇਬਲਾਂ ਨੂੰ ਨਿਰਯਾਤ ਕਰਨ ਲਈ ਐਪਲੀਕੇਸ਼ਨ ਚੁਣੋ:</string>
-  <string name="dialog_title_dim_screen">ਕੀ ਸਕ੍ਰੀਨ ਨੂੰ ਲੁਕਾਉਣਾ ਹੈ?</string>
-  <string name="dialog_message_dim_screen">ਪਰਦੇਦਾਰੀ ਨੂੰ ਬਿਹਤਰ ਬਣਾਉਣ ਲਈ ਇਹ ਵਿਕਲਪ ਡਿਸਪਲੇ ਨੂੰ ਬੰਦ ਕਰ ਦਿੰਦਾ ਹੈ। ਕੁਝ ਸਮੱਗਰੀ ਹਾਲੇ ਵੀ ਦਿਖਾਈ ਜਾ ਸਕਦੀ ਹੈ, ਜਿਵੇਂ ਕਿ ਡਿਸਪਲੇ ਨੂੰ ਵਾਪਸ ਚਾਲੂ ਕਰਨ ਲਈ ਸੁਨੇਹੇ ਜਾਂ Karsa ਵਰਗੀਆਂ ਪਹੁੰਚਯੋਗਤਾ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਲਈ ਮੀਨੂ।</string>
   <string name="button_disable_all_events">ਸਭ ਅਯੋਗ ਬਣਾਓ</string>
   <string name="button_enable_all_events">ਸਭ ਚਾਲੂ ਕਰੋ</string>
   <string name="dialog_title_disable_exploration">ਕੀ “ਸਪੱਰਸ਼ ਰਾਹੀਂ ਪੜਚੋਲ ਕਰੋ” ਨੂੰ ਅਸਮਰੱਥ ਬਣਾਉਣਾ ਹੈ?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">ਸਭ</string>
   <string name="msg_matches_found">{matches,plural, =0{ਇਸ ਸਕ੍ਰੀਨ \'ਤੇ ਕੋਈ ਮਿਲਾਨ ਨਹੀਂ ਮਿਲਿਆ}=1{# ਮਿਲਾਨ}other{# ਮਿਲਾਨ}}</string>
   <string name="msg_no_matches">ਇਸ ਸਕ੍ਰੀਨ \'ਤੇ ਕੋਈ ਮਿਲਾਨ ਨਹੀਂ ਹਨ</string>
-  <string name="dialog_title_continuous_reading_mode">ਲਗਾਤਾਰ ਪੜ੍ਹਨ ਦਾ ਮੋਡ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ</string>
-  <string name="dialog_message_continuous_reading_mode">\"ਸਿਖਰ ਤੋਂ ਪੜ੍ਹੋ\" ਜਾਂ \"ਫੋਕਸ ਕੀਤੀ ਆਈਟਮ ਤੋਂ ਪੜ੍ਹੋ\" ਨੂੰ ਚੁਣਨ ਤੋਂ ਬਾਅਦ, ਤੁਸੀਂ ਹਾਲੇ ਵੀ ਲਿਖਤ ਪੜ੍ਹੇ ਜਾਣ ਵੇਲੇ ਪਿਛਲੀ ਜਾਂ ਅਗਲੀ ਆਈਟਮ \'ਤੇ ਜਾ ਸਕਦੇ ਹੋ। ਇਹ ਤੁਹਾਨੂੰ ਵਾਪਸ ਜਾਣ ਜਾਂ ਅਸਾਨੀ ਨਾਲ ਛੱਡ ਕੇ ਅੱਗੇ ਜਾਣ ਦਿੰਦਾ ਹੈ।\n\nKarsa ਦੇ ਬੋਲਣ ਵੇਲੇ ਅਵਾਜ਼ ਨੂੰ ਵਿਵਸਥਿਤ ਕਰਨ ਲਈ, \'ਅਵਾਜ਼ ਵਧਾਓ\' ਜਾਂ \'ਅਵਾਜ਼ ਘਟਾਓ\' ਕੁੰਜੀ ਨੂੰ ਦਬਾਓ।</string>
   <string name="always_show_this_message_label">ਹਮੇਸ਼ਾਂ ਇਹ ਸੁਨੇਹਾ ਦਿਖਾਓ</string>
   <string name="dialog_title_voice_commands">Karsa ਨੂੰ ਕੰਟਰੋਲ ਕਰਨ ਲਈ ਅਵਾਜ਼ੀ ਆਦੇਸ਼ਾਂ ਦੀ ਵਰਤੋਂ ਕਰੋ</string>
   <string name="dialog_message_voice_commands">ਇੱਥੇ ਕੁਝ ਗੱਲਾਂ ਹਨ ਜੋ ਤੁਸੀਂ ਕਹਿ ਸਕਦੇ ਹੋ:\n\n• ਕਾਪੀ ਕਰੋ\n• ਫੋਕਸਡ ਆਈਟਮ ਤੋਂ ਪੜ੍ਹੋ\n• ਲੱਭੋ [ਸੇਵ ਕਰੋ]\n• [ਤੇਜ਼] ਬੋਲੋ\n• Karsa ਸੈਟਿੰਗਾਂ\n\nਸਾਰੀਆਂ ਵੌਇਸ ਕਮਾਂਡਾਂ ਦੀ ਸੂਚੀ ਲਈ \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" ਕਹੋ</string>

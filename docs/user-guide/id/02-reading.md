@@ -133,8 +133,6 @@ Saat Karsa membaca terus-menerus:
 - Tekan tombol volume untuk mengubah volume ucapan.
 - Untuk menghentikan pembacaan, sentuh layar atau gunakan gerakan lain.
 
-Saat pertama kali Anda memulai pembacaan terus-menerus, Karsa menampilkan **Cara kerja pembacaan berkelanjutan**. Untuk menampilkannya setiap kali, pilih **Selalu tampilkan pesan ini**.
-
 Karsa menjaga layar tetap menyala saat membaca.
 
 ### Menggulir {#reading-scroll}

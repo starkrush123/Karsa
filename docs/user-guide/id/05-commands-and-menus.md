@@ -262,6 +262,8 @@ Karsa Remote memungkinkan Anda mengendalikan ponsel lain yang menjalankan Karsa,
 1. Buka setelan Karsa, pilih **Karsa Remote**, lalu aktifkan **Aktifkan Karsa Remote**.
 2. Pilih **Hubungkan**, tentukan **Kendalikan perangkat lain** atau **Izinkan perangkat ini dikendalikan**, pilih **Gunakan server yang ada** atau **Host di Wi-Fi lokal**, masukkan alamat server atau port dan **Kunci** bersama, lalu pilih **Hubungkan**.
 
+Saat layar mati, Karsa hanya memutar bunyi saat ponsel tersambung ke server atau terputus, dan saat perangkat lain bergabung atau keluar. Karsa tetap mencoba menyambung kembali jika sambung otomatis aktif. Saat layar menyala, Karsa kembali mengucapkan perubahan status koneksi.
+
 Saat mengendalikan perangkat Karsa lain, Karsa meneruskan gerakan secara langsung sehingga tata letak dan profil gerakan milik ponsel jarak jauh yang berjalan. Pada perangkat yang mendukung, sentuh dan jelajahi serta gulir dua jari juga diteruskan ketika **Teruskan sentuh dan jelajahi serta seret** aktif.
 
 Saat komputer dengan NVDA Remote atau keyboard jarak jauh mengendalikan ponsel Anda, Karsa otomatis masuk ke mode keyboard selama **Mode keyboard saat dikendalikan jarak jauh** aktif. Petunjuk membacakan pintasan keyboard, dan tombol jarak jauh mengikuti peta tombol serta tombol Karsa yang aktif di ponsel, termasuk mengetik di kolom teks. Menyentuh layar ponsel akan kembali ke mode sentuh secara lokal, dan tombol jarak jauh berikutnya akan kembali ke mode keyboard.

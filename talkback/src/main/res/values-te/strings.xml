@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini డిజేబుల్ చేయబడింది</string>
   <string name="screen_dimmed">స్క్రీన్ దాచబడించి</string>
   <string name="screen_brightness_restored">స్క్రీన్ చూపబడుతోంది</string>
-  <string name="screen_dimming_exit_instruction_line1">Karsa యాక్సెస్ సామర్థ్య సర్వీస్, స్క్రీన్‌ను దాచి ఉంచింది</string>
-  <string name="screen_dimming_exit_instruction_line2">దీన్ని మార్చడానికి, Karsa మెనూను తెరవడానికి <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g>, \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" ఎంచుకోండి, ఆపై డబుల్-ట్యాప్ చేయండి.</string>
   <string name="shortcut_title_basic_navigation">ప్రాథమిక నావిగేషన్</string>
   <string name="shortcut_title_system_actions">సిస్టమ్ చర్యలు</string>
   <string name="shortcut_title_reading_control">రీడింగ్</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">లేబుళ్లను ఎగుమతి చేయడం కోసం యాప్‌లు కనుగొనబడలేదు.</string>
   <string name="label_choose_app_to_import">లేబుళ్లను దిగుమతి చేయడం కోసం యాప్‌లను ఎంచుకోండి:</string>
   <string name="label_choose_app_to_export">లేబుళ్లను ఎగుమతి చేయడానికి యాప్‌ను ఎంచుకోండి:</string>
-  <string name="dialog_title_dim_screen">స్క్రీన్‌ని దాచమంటారా?</string>
-  <string name="dialog_message_dim_screen">ఇది గోప్యతను మెరుగుపరచడానికి డిస్‌ప్లేను ఆఫ్ చేస్తుంది. డిస్‌ప్లేను తిరిగి ఆన్ చేయడం కోసం మెసేజ్‌లు లేదా Karsa వంటి యాక్సెసిబిలిటీ ఫీచర్‌ల కోసం మెనూలు వంటి కొంత కంటెంట్ ఇప్పటికీ చూపబడవచ్చు.</string>
   <string name="button_disable_all_events">అన్నింటినీ నిలిపివేయండి</string>
   <string name="button_enable_all_events">అన్నింటినీ ప్రారంభించండి</string>
   <string name="dialog_title_disable_exploration">“తాకడం ద్వారా పరిశీలించడం”ను నిలిపివేయాలా?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">అన్నీ</string>
   <string name="msg_matches_found">{matches,plural, =0{ఈ స్క్రీన్‌లో మ్యాచ్‌లు ఏవీ లేవు}=1{# మ్యాచ్}other{# మ్యాచ్‌లు}}</string>
   <string name="msg_no_matches">సరిపోలినవి ఈ స్క్రీన్‌పై లేవు</string>
-  <string name="dialog_title_continuous_reading_mode">నిరంతర పఠనం ఎలా పనిచేస్తుంది</string>
-  <string name="dialog_message_continuous_reading_mode">\"ఎగువ నుండి చదవండి\" లేదా \"ఫోకస్ చేసిన ఐటెమ్ నుండి చదవండి\" ఆప్షన్‌ను ఎంచుకున్న తర్వాత, టెక్స్ట్ మెసేజ్‌ను చదువుతున్నప్పటికీ మీరు మునుపటి లేదా తర్వాత ఐటెమ్‌కు నావిగేట్ కావచ్చు. సులభంగా వెనుకకు వెళ్లే లేదా ముందుకు స్కిప్ అయ్యే వీలును ఇది మీకు కల్పిస్తుంది.\n\nKarsa మాట్లాడుతున్నప్పుడు, వాల్యూమ్‌ను సర్దుబాటు చేయడానికి, వాల్యూమ్ పెంపు లేదా వాల్యూమ్ తగ్గింపు కీని నొక్కండి.</string>
   <string name="always_show_this_message_label">ఎల్లప్పుడూ ఈ మెసేజ్‌ను చూపు</string>
   <string name="dialog_title_voice_commands">Karsaను కంట్రోల్ చేయడానికి వాయిస్ కమాండ్‌లను ఉపయోగించండి</string>
   <string name="dialog_message_voice_commands">మీరు చెప్పగల కొన్ని అంశాలు ఇక్కడ ఉన్నాయి:\n\n• కాపీ చేయండి\n• ఫోకస్ చేసిన ఐటెమ్ నుండి చదవండి\n• [save]ను కనుగొనండి\n• [faster] మాట్లాడండి\n• Karsa సెట్టింగ్‌లు\n\nఅన్ని వాయిస్ కమాండ్‌ల కోసం \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" అని చెప్పండి</string>

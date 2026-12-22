@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini ተሰናክሏል</string>
   <string name="screen_dimmed">የተደበቀ ማያ ገፅ</string>
   <string name="screen_brightness_restored">ማያ ገፅ በማሳየት ላይ</string>
-  <string name="screen_dimming_exit_instruction_line1">የKarsa ተደራሽነት አገልግሎት ማያ ገጹን ደብቆታል</string>
-  <string name="screen_dimming_exit_instruction_line2">ይህን ለመለወጥ፣ የKarsa ምናሌን ለመክፈት <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g>፣ «<xliff:g id="menu item" example="show screen">%2$s</xliff:g>»ን ይምረጡ ከዚያም ሁለቴ መታ ያድርጉ።</string>
   <string name="shortcut_title_basic_navigation">መሠረታዊ ዳሰሳ</string>
   <string name="shortcut_title_system_actions">የሥርዓት እርምጃዎች</string>
   <string name="shortcut_title_reading_control">ንባብ</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">መሰየሚያዎችን ወደ ውጭ የሚልኩ ምንም መተግበሪያዎች አልተገኙም።</string>
   <string name="label_choose_app_to_import">መሰየሚያዎችን የሚያስመጡበት መተግበሪያ ይምረጡ፦</string>
   <string name="label_choose_app_to_export">መሰየሚያዎችን ወደ ውጭ የሚልኩበት መተግበሪያ ይምረጡ፦</string>
-  <string name="dialog_title_dim_screen">ማያ ገፅ ይደብቁ</string>
-  <string name="dialog_message_dim_screen">ይህ ግላዊነትን ለማሻሻል ማሳያውን ያጠፋል። እንደ ማሳያውን መልሶ ለማብራት ያሉ መልዕክቶች ወይም እንደ Karsa ላሉ የተደራሽነት ባህሪያት ምናሌዎች ያለ አንዳንድ ይዘት አሁንም ድረስ ሊታይ ይችላል።</string>
   <string name="button_disable_all_events">ሁሉንም አሰናክል</string>
   <string name="button_enable_all_events">ሁሉንም አንቃ</string>
   <string name="dialog_title_disable_exploration">«በመንካት አስስ» ይሰናከል?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">ሁሉም</string>
   <string name="msg_matches_found">{matches,plural, =0{በዚህ ማያ ገፅ ላይ ምንም ተዛማጆች የሉም}=1{# ተዛማጅ}one{# ተዛማጅ}other{# ተዛማጆች}}</string>
   <string name="msg_no_matches">በዚህ ማያ ገፅ ላይ ምንም ተዛማጆች የሉም</string>
-  <string name="dialog_title_continuous_reading_mode">ቀጣይነት ያለው ንባብ እንዴት እንደሚሰራ</string>
-  <string name="dialog_message_continuous_reading_mode">«ከላይ ጀምሮ አንብብ» ወይም «ትኩረት ከተሰጠው ንጥል ጀምረህ አንብብ» ከመረጡ በኋላ አሁንም ጽሑፉ እየተነበበ ሳለ ወደ ቀዳሚው ወይም ቀጣዩ ንጥል መሄድ ይችላሉ። ይህ በቀላሉ ወደኋላ እንዲመለሱ ወይም ወደፊት እንዲዘልሉ ያስችልዎታል።\n\nKarsa በሚናገርበት ጊዜ የድምጹን መጠን ለማስተካከል ድምፅ ጨምር ወይም ድምፅ ቀንስ የሚለውን ቁልፍ ይጫኑ።</string>
   <string name="always_show_this_message_label">ይህን መልዕክት ሁልጊዜ አሳይ</string>
   <string name="dialog_title_voice_commands">Karsaን ለመቆጣጠር የድምፅ ትዕዛዞችን ይጠቀሙ</string>
   <string name="dialog_message_voice_commands">ሊሏቸው የሚችሏቸው አንዳንድ ነገሮች እነሆ፦\n\n• ቅዳ\n• ትኩረት ከተሰጠው ንጥል ጀምረህ አንብብ\n• [አስቀምጥ]ን ያግኙ\n• [በፍጥነት] ተናገር\n• የKarsa ቅንብሮች\n\nለሁሉም የድምፅ ትዕዛዞች ዝርዝር «<xliff:g id="voice_help_cmd" example="help">%1$s</xliff:g>» ይበሉ</string>

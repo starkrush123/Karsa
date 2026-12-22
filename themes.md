@@ -170,8 +170,8 @@ play is left out when the theme is installed, and Karsa says so.
 | `column_wrap_back` | Swiping back to an item on a row above |
 | `agentic_interaction_start` | The Karsa Pro agent starts a task |
 | `agentic_interaction_complete` | The agent finishes a task |
-| `agentic_interaction_ask` | The agent asks a question or asks to confirm an action |
-| `agentic_interaction_sensitive_stop` | The safety check stops an action of the agent |
+| `agentic_interaction_ask` | The agent asks a question or requests permission |
+| `agentic_interaction_sensitive_stop` | The agent stops at a password field |
 | `agentic_interaction_fail` | The agent can't finish a task |
 | `typo` | Spelling error |
 | `hyperlink` | Link |

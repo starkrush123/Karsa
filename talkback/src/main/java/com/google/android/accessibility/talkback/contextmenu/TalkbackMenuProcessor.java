@@ -291,12 +291,6 @@ public class TalkbackMenuProcessor {
 
     setMenuItemShowsDialog(
         menu,
-        R.id.enable_dimming,
-        prefs.getBoolean(
-            service.getString(R.string.pref_show_dim_screen_confirmation_dialog), true));
-
-    setMenuItemShowsDialog(
-        menu,
         R.id.pause_backtalk,
         prefs.getBoolean(service.getString(R.string.pref_show_pause_confirmation_dialog), true));
     // Pause once the menu has closed, so closing it does not move focus or speak after the pause.
@@ -306,17 +300,6 @@ public class TalkbackMenuProcessor {
     // The confirmation shows once the menu has closed.
     setMenuItemShowsDialog(menu, R.id.turn_off_karsa, true);
     setMenuItemDeferredType(menu, R.id.turn_off_karsa, DeferredType.WINDOWS_STABLE);
-
-    setMenuItemShowsDialog(
-        menu,
-        R.id.read_from_top,
-        prefs.getBoolean(
-            service.getString(R.string.pref_show_continuous_reading_mode_dialog), true));
-    setMenuItemShowsDialog(
-        menu,
-        R.id.read_from_current,
-        prefs.getBoolean(
-            service.getString(R.string.pref_show_continuous_reading_mode_dialog), true));
 
     setMenuItemDeferredType(menu, R.id.screen_search, DeferredType.ACCESSIBILITY_FOCUS_RECEIVED);
     setSkipRefocusAndWindowAnnounce(menu, R.id.screen_search, true);

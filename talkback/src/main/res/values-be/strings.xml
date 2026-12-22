@@ -340,8 +340,6 @@
   <string name="summary_pref_gemini_support_disabled">Сэрвіс Gemini адключаны</string>
   <string name="screen_dimmed">Экран зацемнены</string>
   <string name="screen_brightness_restored">Паказваецца экран</string>
-  <string name="screen_dimming_exit_instruction_line1">Служба спецыяльных магчымасцей Karsa схавала экран</string>
-  <string name="screen_dimming_exit_instruction_line2">Каб выйсці з гэтага рэжыму, <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g>. Адкрыецца меню Karsa – выберыце ў ім \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" і двойчы націсніце.</string>
   <string name="shortcut_title_basic_navigation">Асноўныя спосабы навігацыі</string>
   <string name="shortcut_title_system_actions">Дзеянні ў сістэме</string>
   <string name="shortcut_title_reading_control">Чытанне</string>
@@ -689,8 +687,6 @@
   <string name="no_apps_to_export_labels">Не знойдзена праграм для экспарту метак.</string>
   <string name="label_choose_app_to_import">Выберыце праграму для імпарту метак:</string>
   <string name="label_choose_app_to_export">Выбраць праграму для экспарту метак:</string>
-  <string name="dialog_title_dim_screen">Зацямніць экран?</string>
-  <string name="dialog_message_dim_screen">Дысплэй будзе выключаны, каб павысіць прыватнасць. Некаторае змесціва можа быць бачным, напрыклад паведамленні з прапановай уключыць дысплэй зноў або меню для спецыяльных магчымасцей, такіх як Karsa.</string>
   <string name="button_disable_all_events">Адключыць усё</string>
   <string name="button_enable_all_events">Уключыць усё</string>
   <string name="dialog_title_disable_exploration">Адключыць функцыю «Азнаямленне дотыкам»?</string>
@@ -792,8 +788,6 @@
   <string name="title_all_elements_list_button">Усе</string>
   <string name="msg_matches_found">{matches,plural, =0{На гэтым экране няма супадзенняў}=1{# супадзенне}one{# супадзенне}few{# супадзенні}many{# супадзенняў}other{# супадзення}}</string>
   <string name="msg_no_matches">На гэтым экране няма супадзенняў</string>
-  <string name="dialog_title_continuous_reading_mode">Як працуе бесперапыннае чытанне</string>
-  <string name="dialog_message_continuous_reading_mode">Выбраўшы \"Чытаць зверху\" ці \"Агучыць з выбранага элемента\", вы можаце пераходзіць да наступных і папярэдніх элементаў, не чакаючы, пакуль тэкст будзе агучаны цалкам. Гэта спрашчае навігацыю.\n\nКаб наладзіць гучнасць падчас зачытвання тэксту функцыяй Karsa, націсніце клавішу павелічэння або памяншэння гучнасці.</string>
   <string name="always_show_this_message_label">Заўсёды паказваць гэта паведамленне</string>
   <string name="dialog_title_voice_commands">Выкарыстоўвайце галасавыя каманды для кіравання Karsa</string>
   <string name="dialog_message_voice_commands">Вы можаце выкарыстаць, у прыватнасці, наступныя каманды:\n\n• Скапіруй.\n• Агуч пачынаючы з выбранага элемента.\n• Знайдзі [захаванае].\n• Гавары [хутчэй].\n• Налады Karsa.\n\nКаб пабачыць увесь спіс галасавых каманд, скажыце: \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\"</string>

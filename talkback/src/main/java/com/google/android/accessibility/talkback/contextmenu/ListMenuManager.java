@@ -419,9 +419,7 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
     final Context displayContext =
         DisplayUtils.getDisplayContextByWindow(
             service, AccessibilityServiceCompatUtils.getActiveWidow(service));
-    boolean isDimming =
-        actorState.getDimScreen().isDimmingEnabled()
-            && !actorState.getDimScreen().isInstructionDisplayed();
+    boolean isDimming = actorState.getDimScreen().isDimmingEnabled();
     A11yAlertDialogWrapper.Builder builder;
     if (isDimming) {
       builder =

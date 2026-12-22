@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini முடக்கப்பட்டுள்ளது</string>
   <string name="screen_dimmed">திரையை மங்கலாக்கு</string>
   <string name="screen_brightness_restored">திரையைப் பிரகாசமாக்கு</string>
-  <string name="screen_dimming_exit_instruction_line1">Karsa அணுகல்தன்மை சேவை திரையை மறைத்துள்ளது</string>
-  <string name="screen_dimming_exit_instruction_line2">இதை மாற்ற, <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> மூலம் Karsa மெனுவைத் திறக்கவும், \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" என்பதைத் தேர்ந்தெடுத்து, பிறகு இருமுறை தட்டவும்.</string>
   <string name="shortcut_title_basic_navigation">அடிப்படை வழிசெலுத்தல்</string>
   <string name="shortcut_title_system_actions">சிஸ்டத்தின் செயல்பாடுகள்</string>
   <string name="shortcut_title_reading_control">வாசித்தல்</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">லேபிள்களை ஏற்றுவதற்கான ஆப்ஸ் இல்லை.</string>
   <string name="label_choose_app_to_import">லேபிள்களை இறக்குவதற்கான பயன்பாட்டைத் தேர்வு செய்யவும்:</string>
   <string name="label_choose_app_to_export">லேபிள்களை ஏற்ற, பயன்பாட்டைத் தேர்ந்தெடுக்கவும்:</string>
-  <string name="dialog_title_dim_screen">திரையை மங்கலாக்கவா?</string>
-  <string name="dialog_message_dim_screen">தனியுரிமையை மேம்படுத்த இது திரையை முடக்கும். திரையை மீண்டும் இயக்குவதற்கான மெசேஜ்கள் அல்லது Karsa போன்ற மாற்றுத்திறன் அம்சங்களுக்கான மெனுக்கள் போன்று சில உள்ளடக்கம் இப்போதும் காட்டப்படலாம்.</string>
   <string name="button_disable_all_events">எல்லாவற்றையும் முடக்கு</string>
   <string name="button_enable_all_events">எல்லாவற்றையும் இயக்கு</string>
   <string name="dialog_title_disable_exploration">“தொடுவதன் மூலம் அறிக” என்பதை முடக்கவா?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">அனைத்தும்</string>
   <string name="msg_matches_found">{matches,plural, =0{இந்தத் திரையில் பொருத்தங்கள் எதுவுமில்லை}=1{# பொருத்தம்}other{# பொருத்தங்கள்}}</string>
   <string name="msg_no_matches">பொருத்தமானது எதுவும் இந்தத் திரையில் இல்லை</string>
-  <string name="dialog_title_continuous_reading_mode">தொடர் வாசிப்புப் பயன்முறை செயல்படும் விதம்</string>
-  <string name="dialog_message_continuous_reading_mode">“மேலிருந்து படி” அல்லது “மையப்படுத்தியதிலிருந்து வாசி” என்பதைத் தேர்ந்தெடுத்த பிறகு, வார்த்தைகள் வாசிக்கப்பட்டுக் கொண்டிருக்கும்போதே நீங்கள் முந்தைய/அடுத்த பகுதிக்குச் செல்லலாம். இதனால் நீங்கள் எளிதாகப் பின்செல்லலாம்/முன்செல்லலாம்.\n\nஒலியளவை அதிகரிக்கும்/குறைக்கும் பட்டனை அழுத்தி Karsa பேசும்போது ஒலியளவை மாற்றலாம்.</string>
   <string name="always_show_this_message_label">இந்தச் செய்தியை எப்போதும் காட்டு</string>
   <string name="dialog_title_voice_commands">Karsaகைக் கட்டுப்படுத்த குரல் கட்டளைகளைப் பயன்படுத்துங்கள்</string>
   <string name="dialog_message_voice_commands">இவற்றை நீங்கள் சொல்லிப் பார்க்கலாம்:\n\n• காப்பி பண்ணு\n• மையப்படுத்திய வார்த்தையிலிருந்து வாசி\n• [சேமி] எங்கே இருக்குன்னு கண்டுபிடி\n• [வேகமாக] பேசு\n• Karsa அமைப்புகள்\n\nஅனைத்துக் குரல் கட்டளைகளையும் கொண்ட பட்டியலைப் பார்க்க \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" எனச் சொல்லவும்</string>

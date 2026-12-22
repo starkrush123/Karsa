@@ -3712,7 +3712,7 @@ public class TalkBackService extends AccessibilityServiceCompat
         new FullScreenReadActor(
             accessibilityFocusMonitor, this, speechController, screenStateMonitor.state);
     dimScreenController =
-        new DimScreenActor(this, universalSearchActor, gestureShortcutMapping, dimScreenNotifier);
+        new DimScreenActor(this, universalSearchActor, dimScreenNotifier);
     statusReader.setScreenHidden(dimScreenController::isScreenHidden);
 
     accessibilityFocusInterpreter =

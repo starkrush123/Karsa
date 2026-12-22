@@ -24,6 +24,7 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceGroup
 import com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+import com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.utils.FormFactorUtils
 import com.google.android.accessibility.utils.SharedPreferencesUtils
@@ -35,6 +36,7 @@ import com.google.android.accessibility.utils.SharedPreferencesUtils
 object AiProviderPreferences {
   const val KEY_CATEGORY = "pref_ai_services"
   const val KEY_CHOICE = "pref_ai_provider_choice"
+  private const val KEY_REVOKE = "pref_agent_revoke"
   private const val KEY_PREFIX = "pref_ai_settings_"
   // The AI service row has order 0; the on-device model's rows come after the services' rows.
   private const val FIRST_ROW_ORDER = 1
@@ -52,6 +54,11 @@ object AiProviderPreferences {
       true
     }
     addRows(category, fragment.requireContext())
+    category.findPreference<Preference>(KEY_REVOKE)?.setOnPreferenceClickListener {
+      AgentPermissions.revoke(it.context)
+      Toast.makeText(it.context, R.string.agent_revoked, Toast.LENGTH_SHORT).show()
+      true
+    }
     for ((key, use, title) in agentRows) {
       category.findPreference<Preference>(key)?.let { AiUsePreference.setUp(fragment, it, use, title) }
     }
@@ -79,6 +86,22 @@ object AiProviderPreferences {
           order = 80 + use.ordinal
           isPersistent = false
           setTitle(label)
+        })
+      }
+      if (category.findPreference<Preference>(AgentPermissions.CONFIRM_SWITCH) == null) {
+        category.addPreference(AccessibilitySuiteSwitchPreference(context).apply {
+          key = AgentPermissions.CONFIRM_SWITCH
+          order = 83
+          setTitle(R.string.agent_confirm_switch)
+          setSummary(R.string.agent_confirm_switch_summary)
+          setDefaultValue(false)
+        })
+        category.addPreference(AccessibilitySuitePreference(context).apply {
+          key = KEY_REVOKE
+          order = 84
+          isPersistent = false
+          setTitle(R.string.agent_revoke)
+          setSummary(R.string.agent_revoke_summary)
         })
       }
     }

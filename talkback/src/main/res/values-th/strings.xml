@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini ปิดใช้อยู่</string>
   <string name="screen_dimmed">ซ่อนหน้าจอแล้ว</string>
   <string name="screen_brightness_restored">กำลังแสดงหน้าจอ</string>
-  <string name="screen_dimming_exit_instruction_line1">บริการการช่วยเหลือพิเศษของ Karsa ได้ซ่อนหน้าจอแล้ว</string>
-  <string name="screen_dimming_exit_instruction_line2">หากต้องการเปลี่ยนการตั้งค่านี้ ให้<xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g>เพื่อเปิดเมนู Karsa จากนั้นเลือก \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" แล้วแตะสองครั้ง</string>
   <string name="shortcut_title_basic_navigation">วิธีพื้นฐานในการไปยังส่วนต่างๆ</string>
   <string name="shortcut_title_system_actions">การทำงานของระบบ</string>
   <string name="shortcut_title_reading_control">การอ่าน</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">ไม่พบแอปพลิเคชันที่จะส่งออกป้ายกำกับ</string>
   <string name="label_choose_app_to_import">เลือกแอปพลิเคชันที่จะนำเข้าป้ายกำกับ:</string>
   <string name="label_choose_app_to_export">เลือกแอปพลิเคชันที่จะส่งออกป้ายกำกับ:</string>
-  <string name="dialog_title_dim_screen">ซ่อนหน้าจอใช่ไหม</string>
-  <string name="dialog_message_dim_screen">ตัวเลือกนี้จะปิดจอแสดงผลเพื่อเพิ่มความเป็นส่วนตัว เนื้อหาบางอย่างอาจยังคงแสดงอยู่ เช่น ข้อความสำหรับเปิดจอแสดงผลอีกครั้ง หรือเมนูสำหรับฟีเจอร์การช่วยเหลือพิเศษ เช่น Karsa</string>
   <string name="button_disable_all_events">ปิดใช้ทั้งหมด</string>
   <string name="button_enable_all_events">เปิดใช้ทั้งหมด</string>
   <string name="dialog_title_disable_exploration">ปิดการแตะเพื่อสำรวจใช่ไหม</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">ทั้งหมด</string>
   <string name="msg_matches_found">{matches,plural, =0{ไม่มีรายการที่ตรงกันในหน้าจอนี้}=1{ตรงกัน # รายการ}other{ตรงกัน # รายการ}}</string>
   <string name="msg_no_matches">ไม่มีรายการที่ตรงกันในหน้าจอนี้</string>
-  <string name="dialog_title_continuous_reading_mode">วิธีการทำงานของโหมดการอ่านต่อเนื่อง</string>
-  <string name="dialog_message_continuous_reading_mode">หลังจากที่เลือก \"อ่านจากด้านบน\" หรือ \"อ่านจากรายการที่โฟกัส\" คุณจะยังไปที่รายการก่อนหน้าหรือรายการถัดไปได้ขณะที่ระบบกำลังอ่านข้อความ ซึ่งช่วยให้คุณย้อนกลับหรือข้ามไปข้างหน้าได้ง่ายๆ\n\nหากต้องการปรับระดับเสียงในขณะที่ Karsa พูด ให้กดปุ่มเพิ่มหรือลดระดับเสียง</string>
   <string name="always_show_this_message_label">แสดงข้อความนี้ทุกครั้ง</string>
   <string name="dialog_title_voice_commands">ใช้คำสั่งเสียงเพื่อควบคุม Karsa</string>
   <string name="dialog_message_voice_commands">ตัวอย่างคำสั่งที่คุณใช้พูดได้\n\n• คัดลอก\n• อ่านจากรายการที่โฟกัส\n• ค้นหา [บันทึก]\n• พูด [เร็วขึ้น]\n• การตั้งค่า Karsa\n\nพูดว่า \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" เพื่อดูคำสั่งเสียงทั้งหมด</string>

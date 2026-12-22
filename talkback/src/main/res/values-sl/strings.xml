@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini je onemogočen</string>
   <string name="screen_dimmed">Zaslon je zatemnjen</string>
   <string name="screen_brightness_restored">Zaslon je znova osvetljen</string>
-  <string name="screen_dimming_exit_instruction_line1">Storitev za dostopnost Karsa je skrila zaslon</string>
-  <string name="screen_dimming_exit_instruction_line2">Če želite to spremeniti, naredite potezo »<xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g>«, da odprete meni Karsa, izberite »<xliff:g id="menu item" example="show screen">%2$s</xliff:g>«, nato pa se dvakrat dotaknite.</string>
   <string name="shortcut_title_basic_navigation">Osnovno pomikanje</string>
   <string name="shortcut_title_system_actions">Dejanja sistema</string>
   <string name="shortcut_title_reading_control">Branje</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">Najdena ni bila nobena aplikacija za izvoz oznak.</string>
   <string name="label_choose_app_to_import">Izberite aplikacijo za uvoz oznak:</string>
   <string name="label_choose_app_to_export">Izberite aplikacijo za izvoz oznak:</string>
-  <string name="dialog_title_dim_screen">Želite zatemniti zaslon?</string>
-  <string name="dialog_message_dim_screen">S tem izklopite prikaz in si tako zagotovite več zasebnosti. Morda bo še vedno prikazane nekaj vsebine, na primer sporočila za vnovični vklop zaslona ali meniji za funkcije dostopnosti, kot je Karsa.</string>
   <string name="button_disable_all_events">Onemogoči vse</string>
   <string name="button_enable_all_events">Omogoči vse</string>
   <string name="dialog_title_disable_exploration">Želite onemogočiti Raziskovanje z dotikom?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">Vse</string>
   <string name="msg_matches_found">{matches,plural, =0{Na tem zaslonu ni ujemanj}=1{# ujemanje}one{# ujemanje}two{# ujemanji}few{# ujemanja}other{# ujemanj}}</string>
   <string name="msg_no_matches">Na tem zaslonu ni ujemanj</string>
-  <string name="dialog_title_continuous_reading_mode">Kako deluje neprekinjeno branje</string>
-  <string name="dialog_message_continuous_reading_mode">Potem ko izberete »Branje od vrha« ali »Branje od elementa v fokusu«, se lahko še vedno pomaknete na prejšnji ali naslednji element, medtem ko Karsa bere besedilo. Tako se lahko brez težav pomaknete nazaj ali preskočite naprej.\n\nČe želite prilagoditi glasnost med glasnim branjem funkcije Karsa, pritisnite gumb za povečanje ali zmanjšanje glasnosti.</string>
   <string name="always_show_this_message_label">Vedno pokaži to sporočilo</string>
   <string name="dialog_title_voice_commands">Uporaba glasovnih ukazov za upravljanje funkcije Karsa</string>
   <string name="dialog_message_voice_commands">Tukaj je nekaj stvari, ki jih lahko izgovorite:\n\n• Kopiraj\n• Beri od izbranega elementa\n• Najdi [shrani]\n• Govori [hitreje]\n• Nastavitve Karsa\n\nIzgovorite »<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>« za seznam vseh glasovnih ukazov</string>

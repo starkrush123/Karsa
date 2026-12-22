@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini deaktiv edilib</string>
   <string name="screen_dimmed">Ekran gizlədilib</string>
   <string name="screen_brightness_restored">Ekran göstərilir</string>
-  <string name="screen_dimming_exit_instruction_line1">Karsa əlçatımlılıq xidməti ekranı gizlədib</string>
-  <string name="screen_dimming_exit_instruction_line2">Bunu dəyişmək üçün <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> ilə Karsa menyusunu açıb, \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" seçin, sonra iki dəfə toxunun.</string>
   <string name="shortcut_title_basic_navigation">Əsas Naviqasiya</string>
   <string name="shortcut_title_system_actions">Sistem əməliyyatları</string>
   <string name="shortcut_title_reading_control">Oxuma</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">Etiketləri eksport etmək üçün tətbiq tapılmadı.</string>
   <string name="label_choose_app_to_import">Etiketləri import etmək üçün tətbiq seçin:</string>
   <string name="label_choose_app_to_export">Etiketləri eksport etmək üçün tətbiq seçin:</string>
-  <string name="dialog_title_dim_screen">Ekran gizlədilsin?</string>
-  <string name="dialog_message_dim_screen">Bu, məxfiliyi təkmilləşdirmək üçün displeyi söndürür. Bəzi kontentlər, məsələn, displeyi yenidən yandırmaq üçün mesajlar və ya Karsa kimi xüsusi imkanlarla bağlı menyular hələ də göstərilə bilər.</string>
   <string name="button_disable_all_events">Hamısını deaktiv edin</string>
   <string name="button_enable_all_events">Hamısını aktiv edin</string>
   <string name="dialog_title_disable_exploration">Toxunuşla Kəşf funksiyası deaktiv edilsin?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">Hər kəs</string>
   <string name="msg_matches_found">{matches,plural, =0{Bu ekranda uyğunluq yoxdur}=1{# uyğunluq}other{# uyğunluq}}</string>
   <string name="msg_no_matches">Bu ekranda nəticə yoxdur</string>
-  <string name="dialog_title_continuous_reading_mode">Davamlı oxu haqqında</string>
-  <string name="dialog_message_continuous_reading_mode">\"Başdan oxuyun\" və ya \"Fokuslanmış elementdən oxu\" seçəndən sonra da mətn oxunarkən əvvəlki və ya növbəti elementə keçə bilərsiniz. Bu, asan geri və ya irəli hərəkət imkanı verir.\n\nKarsa danışarkən səs səviyyəsini tənzimləmək üçün səs artırma və ya azaltma düyməsini basın.</string>
   <string name="always_show_this_message_label">Bu mesajı həmişə göstərin</string>
   <string name="dialog_title_voice_commands">İKarsa\'i idarə etmək üçün səs əmrlərindən istifadə edin</string>
   <string name="dialog_message_voice_commands">Bunları deyə bilərsiniz:\n\n• Kopyala\n• Fokuslanmış elementdən oxu\n• Tap [yadda saxla]\n• Danış [daha sürətli]\n• Karsa ayarları\n\nBütün səs əmrlərinin siyahısı üçün \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" deyin</string>

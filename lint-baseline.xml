@@ -4113,10 +4113,6 @@
         <location file="talkback/src/main/res/drawable/describe_screen_example3.webp" />
     </issue>
 
-    <issue id="UnusedResources" message="The resource `R.layout.dim_screen_confirmation_dialog` appears to be unused" errorLine1="&lt;ScrollView xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;" errorLine2="^">
-        <location file="talkback/src/main/res/layout/dim_screen_confirmation_dialog.xml" line="18" column="1" />
-    </issue>
-
     <issue id="UnusedResources" message="The resource `R.dimen.keybindings_description_margin_start` appears to be unused" errorLine1="  &lt;dimen name=&quot;keybindings_description_margin_start&quot;&gt;26dp&lt;/dimen&gt;" errorLine2="         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location file="braille/brailledisplay/src/phone/res/values-v31/dimens.xml" line="3" column="10" />
     </issue>

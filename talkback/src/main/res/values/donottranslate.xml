@@ -2068,9 +2068,7 @@
 
 
 
-    <string name="pref_show_dim_screen_confirmation_dialog">pref_show_dim_screen_confirmation_dialog</string>
 
-    <string name="pref_show_continuous_reading_mode_dialog">pref_show_continuous_reading_mode_dialog</string>
     <string name="pref_show_voice_command_dialog">pref_show_voice_command_dialog</string>
     <string name="pref_show_pass_through_mode_dialog" translatable="false">pref_show_pass_through_mode_dialog</string>
 
@@ -4053,7 +4051,6 @@
     <string name="help_url">https://support.google.com/accessibility/android/answer/6283677</string>
 
 
-    <string name="dim_screen_timer">%1$d:%2$s</string>
 
     <!-- Static IDs for dynamic menu items -->
     <item type="id" name="enable_dimming" />

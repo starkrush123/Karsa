@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">‏‫Gemini מושבת</string>
   <string name="screen_dimmed">המסך מוסתר</string>
   <string name="screen_brightness_restored">המסך מוצג</string>
-  <string name="screen_dimming_exit_instruction_line1">שירות הנגישות Karsa הסתיר את המסך</string>
-  <string name="screen_dimming_exit_instruction_line2">‏כדי לשנות זאת, <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> כדי לפתוח את תפריט Karsa, בוחרים באפשרות \'<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\' ולוחצים לחיצה כפולה.</string>
   <string name="shortcut_title_basic_navigation">ניווט בסיסי</string>
   <string name="shortcut_title_system_actions">פעולות מערכת</string>
   <string name="shortcut_title_reading_control">הקראה</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">לא נמצאו אפליקציות לייצוא של תוויות.</string>
   <string name="label_choose_app_to_import">בחר אפליקציה לייבוא של תוויות:</string>
   <string name="label_choose_app_to_export">בחירת יישום לייצוא תוויות:</string>
-  <string name="dialog_title_dim_screen">להסתיר את המסך?</string>
-  <string name="dialog_message_dim_screen">‏האפשרות הזו מכבה את המסך כדי לשפר את הפרטיות. תוכן מסוים עדיין יופיע, כמו הודעות לגבי הפעלה מחדש של המסך או תפריטים של תכונות נגישות כמו Karsa.</string>
   <string name="button_disable_all_events">השבת הכול</string>
   <string name="button_enable_all_events">הפעל הכול</string>
   <string name="dialog_title_disable_exploration">האם להשבית את \'גילוי באמצעות מגע\'?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">הכול</string>
   <string name="msg_matches_found">{matches,plural, =0{אין התאמות במסך הזה}=1{התאמה אחת (#)}one{‫# התאמות}two{‫# התאמות}other{‫# התאמות}}</string>
   <string name="msg_no_matches">אין התאמות במסך זה</string>
-  <string name="dialog_title_continuous_reading_mode">איך הקראה רצופה עובדת</string>
-  <string name="dialog_message_continuous_reading_mode">‏אחרי שבוחרים \'הקראה מההתחלה\' או \'הקראה מהפריט המודגש\', עדיין אפשר לנווט לפריט הקודם או לפריט הבא בזמן הקראת הטקסט. התכונה הזו מאפשרת לחזור אחורה או לדלג קדימה בקלות.\n\nכדי לכוונן את עוצמת הקול בזמן ש-Karsa מדבר, צריך ללחוץ על המקש להגברת או להחלשת עוצמת הקול.</string>
   <string name="always_show_this_message_label">הודעה זו תמיד תוצג</string>
   <string name="dialog_title_voice_commands">‏שימוש בפקודות קוליות לשליטה ב-Karsa</string>
   <string name="dialog_message_voice_commands">‏אפשר לומר פקודות כמו:\n\n• ‏Copy\n• ‏Read from focused item\n• ‏Find [save]\n• ‏Speak [faster]\n• ‏Karsa settings\n‏\nכדי לקבל רשימה של כל הפקודות הקוליות צריך לומר ‘<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>‘</string>

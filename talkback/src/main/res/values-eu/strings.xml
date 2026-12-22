@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini desgaituta dago</string>
   <string name="screen_dimmed">Pantaila ezkutatu da</string>
   <string name="screen_brightness_restored">Pantaila ikusgai dago</string>
-  <string name="screen_dimming_exit_instruction_line1">Karsa erabilerraztasun-zerbitzuak pantaila ezkutatu du</string>
-  <string name="screen_dimming_exit_instruction_line2">Hori aldatzeko, <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> Karsa-en menua irekitzeko, hautatu \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" eta sakatu birritan.</string>
   <string name="shortcut_title_basic_navigation">Oinarrizko nabigazioa</string>
   <string name="shortcut_title_system_actions">Sistemaren ekintzak</string>
   <string name="shortcut_title_reading_control">Irakurketa</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">Ez da aurkitu aplikaziorik etiketak esportatzeko.</string>
   <string name="label_choose_app_to_import">Aukeratu etiketak inportatzeko erabili nahi duzun aplikazioa:</string>
   <string name="label_choose_app_to_export">Aukeratu etiketak esportatzeko erabili nahi duzun aplikazioa:</string>
-  <string name="dialog_title_dim_screen">Pantaila ezkutatu nahi duzu?</string>
-  <string name="dialog_message_dim_screen">Pantaila itzali egingo da pribatutasuna hobetzeko. Hala ere, baliteke eduki batzuk ikusgai egotea; adibidez, pantaila berriro pizteko mezuak edo Karsa eta beste erabilerraztasun-eginbide batzuk erabiltzeko menuak.</string>
   <string name="button_disable_all_events">Desgaitu guztiak</string>
   <string name="button_enable_all_events">Gaitu guztiak</string>
   <string name="dialog_title_disable_exploration">\"Arakatu sakatuta\" desgaitu?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">Guztiak</string>
   <string name="msg_matches_found">{matches,plural, =0{Ez da aurkitu emaitzarik pantaila honetan}=1{# emaitza}other{# emaitza}}</string>
   <string name="msg_no_matches">Ez da aurkitu emaitzarik pantaila honetan</string>
-  <string name="dialog_title_continuous_reading_mode">Nola funtzionatzen du guztia ozen irakurtzeko moduak?</string>
-  <string name="dialog_message_continuous_reading_mode">\"Irakurri goitik hasita\" edo \"Irakurri fokuratutako elementutik hasita\" hautatu ondoren, aurreko edo hurrengo elementura joateko aukera izango duzu testua irakurri bitartean. Horrela, erraz egin dezakezu aurrera eta atzera.\n\nKarsa hitz egiten ari den bitartean bolumena doitzeko, sakatu bolumena igotzeko edo jaisteko botoiak.</string>
   <string name="always_show_this_message_label">Erakutsi beti mezu hau</string>
   <string name="dialog_title_voice_commands">Erabili ahozko aginduak Karsa kontrolatzeko</string>
   <string name="dialog_message_voice_commands">Hona hemen eman ditzakezun zenbait agindu:\n\n• Kopiatu.\n• Irakurri fokuratutako elementutik hasita.\n• Bilatu [gorde].\n• Hitz egin [bizkorrago].\n• Karsa-en ezarpenak.\n\nEsan \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" ahozko agindu guztien zerrenda ikusteko.</string>

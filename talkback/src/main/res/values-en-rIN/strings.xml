@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini is disabled</string>
   <string name="screen_dimmed">Screen hidden</string>
   <string name="screen_brightness_restored">Showing screen</string>
-  <string name="screen_dimming_exit_instruction_line1">Karsa accessibility service has hidden the screen</string>
-  <string name="screen_dimming_exit_instruction_line2">To change this, %1$s to open the Karsa menu, select \'%2$s\' then double-tap.</string>
   <string name="shortcut_title_basic_navigation">Basic navigation</string>
   <string name="shortcut_title_system_actions">System actions</string>
   <string name="shortcut_title_reading_control">Reading</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">No applications found to export labels.</string>
   <string name="label_choose_app_to_import">Choose application to import labels:</string>
   <string name="label_choose_app_to_export">Choose application to export labels:</string>
-  <string name="dialog_title_dim_screen">Hide screen?</string>
-  <string name="dialog_message_dim_screen">This turns off the display to improve privacy. Some content may still be shown, like messages for turning the display back on or menus for accessibility features like Karsa.</string>
   <string name="button_disable_all_events">Disable all</string>
   <string name="button_enable_all_events">Enable all</string>
   <string name="dialog_title_disable_exploration">Disable Explore by touch?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">All</string>
   <string name="msg_matches_found">{matches,plural, =0{No matches on this screen}=1{# match}other{# matches}}</string>
   <string name="msg_no_matches">No matches on this screen</string>
-  <string name="dialog_title_continuous_reading_mode">How continuous reading works</string>
-  <string name="dialog_message_continuous_reading_mode">After selecting \'Read from top\' or \'Read from focused item\', you can still navigate to the previous or next item while the text is being read. This lets you go back or skip ahead with ease.\n\nTo adjust the volume while Karsa speaks, press the volume up or volume down key.</string>
   <string name="always_show_this_message_label">Always show this message</string>
   <string name="dialog_title_voice_commands">Use voice commands to control Karsa</string>
   <string name="dialog_message_voice_commands">Here are some things that you can say:\n\n• Copy\n• Read from focused item\n• Find [save]\n• Speak [faster]\n• Karsa settings\n\nSay \'%1$s\' for a list of all voice commands</string>

@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini ist deaktiviert</string>
   <string name="screen_dimmed">Display ausgeblendet</string>
   <string name="screen_brightness_restored">Display wird angezeigt</string>
-  <string name="screen_dimming_exit_instruction_line1">Die Karsa-Bedienungshilfe hat das Display ausgeblendet</string>
-  <string name="screen_dimming_exit_instruction_line2">Wenn du das ändern möchtest, dann <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g>, um das Karsa-Menü zu öffnen, wähle „<xliff:g id="menu item" example="show screen">%2$s</xliff:g>“ aus und tippe doppelt.</string>
   <string name="shortcut_title_basic_navigation">Grundlagen der Steuerung</string>
   <string name="shortcut_title_system_actions">Systemaktionen</string>
   <string name="shortcut_title_reading_control">Lesen</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">Keine Apps zum Exportieren von Labels gefunden.</string>
   <string name="label_choose_app_to_import">App zum Importieren von Labels auswählen:</string>
   <string name="label_choose_app_to_export">App zum Exportieren von Labels wählen:</string>
-  <string name="dialog_title_dim_screen">Display ausschalten?</string>
-  <string name="dialog_message_dim_screen">Dadurch wird das Display ausgeschaltet, um deine Privatsphäre zu schützen. Einige Inhalte werden möglicherweise weiterhin angezeigt, z. B. Nachrichten, in denen du gefragt wirst, ob du das Display wieder einschalten möchtest, oder Menüs für Bedienungshilfen wie Karsa.</string>
   <string name="button_disable_all_events">Alle deaktivieren</string>
   <string name="button_enable_all_events">Alle aktivieren</string>
   <string name="dialog_title_disable_exploration">„Bei Berühren vorlesen“ deaktivieren?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">Alle</string>
   <string name="msg_matches_found">{matches,plural, =0{Keine Übereinstimmungen auf diesem Bildschirm}=1{# Übereinstimmung}other{# Übereinstimmungen}}</string>
   <string name="msg_no_matches">Keine Übereinstimmungen auf diesem Bildschirm</string>
-  <string name="dialog_title_continuous_reading_mode">So funktioniert kontinuierliches Lesen</string>
-  <string name="dialog_message_continuous_reading_mode">Nachdem du „Von oben lesen“ oder „Ab dem Element im Fokus lesen“ ausgewählt hast, kannst du weiterhin zum vorherigen oder nächsten Element wechseln, während der Text vorgelesen wird. So kannst du ganz einfach zurückgehen oder etwas überspringen.\n\nWenn du die Lautstärke anpassen möchtest, während Karsa spricht, drücke die Lauter- oder Leisertaste.</string>
   <string name="always_show_this_message_label">Diese Nachricht immer anzeigen</string>
   <string name="dialog_title_voice_commands">Sprachbefehle für Karsa verwenden</string>
   <string name="dialog_message_voice_commands">Hier sind einige Beispiele für Sprachbefehle:\n\n• Kopieren\n• Ab dem Element im Fokus lesen\n• Finde [gespeichertes Element]\n• Sprich [schneller]\n• Karsa-Einstellungen\n\nSag „<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>“, um eine Liste aller Sprachbefehle zu sehen</string>

@@ -263,6 +263,8 @@ Karsa Remote lets you control another phone running Karsa, or let another Karsa 
 1. Open Karsa settings, choose **Karsa Remote**, and turn on **Enable Karsa Remote**.
 2. Choose **Connect**, select **Control another device** or **Allow this device to be controlled**, choose **Use existing server** or **Host on local Wi-Fi**, enter the server address or port and shared **Key**, then choose **Connect**.
 
+When the screen is off, Karsa plays a sound without speaking when the phone connects to or disconnects from the server and when another device joins or leaves. Auto-connect keeps trying to reconnect. Karsa announces connection changes again when the screen is on.
+
 While controlling another Karsa device, Karsa forwards gestures directly so the gesture layout and profiles on the remote phone run as configured. Where supported, touch exploration and two-finger scrolling also forward when **Forward touch exploration and dragging** is turned on.
 
 When a computer running NVDA Remote or another remote keyboard controls your phone, Karsa switches to keyboard mode automatically while **Keyboard mode when controlled remotely** is turned on. Hints read keyboard shortcuts, and remote keys follow the active keyboard keymap and Karsa key on the phone, including typing in text fields. Touching the phone screen returns to touch mode locally, and sending another remote key returns to keyboard mode.

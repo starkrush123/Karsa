@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini imezimwa</string>
   <string name="screen_dimmed">Skrini imefichwa</string>
   <string name="screen_brightness_restored">Inaonyesha skrini</string>
-  <string name="screen_dimming_exit_instruction_line1">Huduma ya zana za ufikivu ya Karsa imeficha skrini</string>
-  <string name="screen_dimming_exit_instruction_line2">Ili ubadilishe hili, <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> ili ufungue menyu ya Karsa, teua \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\", kisha uguse mara mbili.</string>
   <string name="shortcut_title_basic_navigation">Usogezaji wa Msingi</string>
   <string name="shortcut_title_system_actions">Vitendo vya mfumo</string>
   <string name="shortcut_title_reading_control">Kusoma</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">Haikupata programu zozote za kutuma lebo.</string>
   <string name="label_choose_app_to_import">Chagua programu ya kupakia lebo.</string>
   <string name="label_choose_app_to_export">Chagua programu itakayohamisha lebo:</string>
-  <string name="dialog_title_dim_screen">Ungependa kuficha skrini?</string>
-  <string name="dialog_message_dim_screen">Hatua hii huzima skrini ili kuboresha faragha. Baadhi ya maudhui bado yanaweza kuonyeshwa, kama vile ujumbe wa kuwasha skrini tena au menyu za vipengele vya ufikivu kama vile Karsa.</string>
   <string name="button_disable_all_events">Zima zote</string>
   <string name="button_enable_all_events">Washa zote</string>
   <string name="dialog_title_disable_exploration">Ungependa kuzima kipengee cha Chunguza kwa Kugusa?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">Vyote</string>
   <string name="msg_matches_found">{matches,plural, =0{Haikupata matokeo yanayolingana kwenye skrini hii}=1{Tukio # linalingana}other{Matukio # yanalingana}}</string>
   <string name="msg_no_matches">Haikupata matokeo yanayolingana na hoja yako kwenye skrini</string>
-  <string name="dialog_title_continuous_reading_mode">Jinsi kusoma mfululizo kunavyofanya kazi</string>
-  <string name="dialog_message_continuous_reading_mode">Baada ya kuchagua “Soma kutoka juu” au “Soma kuanzia kipengee kilichoangaziwa”, bado unaweza kwenda kwenye kipengee kilichotangulia au kinachofuata wakati maandishi yanasomwa. Hii inakuwezesha kurudi nyuma au kuruka mbele kwa urahisi.\n\nIli kurekebisha sauti wakati Karsa inazungumza, bonyeza kitufe cha kuongeza sauti au kupunguza sauti.</string>
   <string name="always_show_this_message_label">Onyesha ujumbe huu kila wakati</string>
   <string name="dialog_title_voice_commands">Tumia amri za sauti ili udhibiti Karsa</string>
   <string name="dialog_message_voice_commands">Haya ni baadhi ya mambo ambayo unaweza kusema:\n\n• Nakili\n• Soma kuanzia kipengee kilichoangaziwa\n• Tafuta [hifadhi]\n• Ongea [kwa kasi]\n• Mipangilio ya Karsa\n\nTamka \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" ili upate orodha ya amri zote za sauti</string>

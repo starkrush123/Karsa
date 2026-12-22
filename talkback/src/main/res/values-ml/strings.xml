@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini പ്രവർത്തനരഹിതമാണ്</string>
   <string name="screen_dimmed">സ്ക്രീൻ മറച്ചിരിക്കുന്നു</string>
   <string name="screen_brightness_restored">സ്ക്രീൻ കാണിക്കുന്നു</string>
-  <string name="screen_dimming_exit_instruction_line1">Karsa ഉപയോഗസഹായി സേവനം സ്‌ക്രീൻ മറച്ചിരിക്കുന്നു</string>
-  <string name="screen_dimming_exit_instruction_line2">ഇത് മാറ്റാൻ, <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> എന്ന ജെസ്‌ച്ചർ ഉപയോഗിച്ച് Karsa മെനു തുറന്ന് \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\", തിരഞ്ഞെടുത്ത ശേഷം ഡബിൾ ടാപ്പ് ചെയ്യുക.</string>
   <string name="shortcut_title_basic_navigation">അടിസ്ഥാന നാവിഗേഷൻ</string>
   <string name="shortcut_title_system_actions">സിസ്റ്റം പ്രവർത്തനങ്ങൾ</string>
   <string name="shortcut_title_reading_control">വായന</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">ആപ്ലിക്കേഷനുകളൊന്നും ലേബലുകൾ എക്സ്പോർട്ടുചെയ്യുന്നതായി കണ്ടെത്തിയില്ല.</string>
   <string name="label_choose_app_to_import">ലേബലുകൾ ഇമ്പോർട്ടുചെയ്യുന്നതിനുള്ള ആപ്ലിക്കേഷൻ തിരഞ്ഞെടുക്കുക:</string>
   <string name="label_choose_app_to_export">ലേബലുകൾ എക്സ്പോർട്ടുചെയ്യുന്നതിനുള്ള അപ്ലിക്കേഷൻ തിരഞ്ഞെടുക്കുക:</string>
-  <string name="dialog_title_dim_screen">സ്ക്രീൻ മറയ്ക്കണോ?</string>
-  <string name="dialog_message_dim_screen">നിങ്ങളുടെ സ്വകാര്യത മെച്ചപ്പെടുത്താൻ ഇത് ഡിസ്പ്ലേ ഓഫാക്കുന്നു. ഡിസ്‌പ്ലേ വീണ്ടും ഓണാക്കാനുള്ള സന്ദേശങ്ങൾ അല്ലെങ്കിൽ Karsa പോലുള്ള ഉപയോഗസഹായി ഫീച്ചറുകൾക്കുള്ള മെനുകൾ പോലുള്ള ചില ഉള്ളടക്കം തുടർന്നും കാണിച്ചേക്കാം.</string>
   <string name="button_disable_all_events">എല്ലാം പ്രവർത്തനരഹിതമാക്കുക</string>
   <string name="button_enable_all_events">എല്ലാം പ്രവർത്തനക്ഷമമാക്കുക</string>
   <string name="dialog_title_disable_exploration">\'ടച്ച് വഴി അടുത്തറിയൽ\' പ്രവർത്തനരഹിതമാക്കണോ?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">എല്ലാം</string>
   <string name="msg_matches_found">{matches,plural, =0{ഈ സ്ക്രീനിൽ പൊരുത്തങ്ങളൊന്നുമില്ല}=1{# പൊരുത്തം}other{# പൊരുത്തങ്ങൾ}}</string>
   <string name="msg_no_matches">ഈ സ്‌ക്രീനിൽ പൊരുത്തങ്ങളൊന്നുമില്ല</string>
-  <string name="dialog_title_continuous_reading_mode">തുടർച്ചയായ വായന എങ്ങനെയാണ് പ്രവർത്തിക്കുന്നത്</string>
-  <string name="dialog_message_continuous_reading_mode">\"മുകളിൽ നിന്നും വായിക്കുക\" അല്ലെങ്കിൽ \"ഫോക്കസ് ചെയ്ത ഇനത്തിൽ നിന്ന് വായിക്കുക\" തിരഞ്ഞെടുത്തതിന് ശേഷം, ടെക്‌സ്റ്റ് വായിക്കുമ്പോൾ നിങ്ങൾക്ക് മുമ്പത്തെ ഇനത്തിലേക്കോ അടുത്ത ഇനത്തിലേക്കോ തുടർന്നും നാവിഗേറ്റ് ചെയ്യാം. എളുപ്പത്തിൽ തിരികെ പോകാനോ അടുത്തതിലേക്ക് പോകാനോ ഇത് നിങ്ങളെ അനുവദിക്കുന്നു.\n\nKarsa സംസാരിക്കുമ്പോൾ ശബ്ദം ക്രമീകരിക്കാൻ, \'ശബ്ദം കൂട്ടുക\' കീയോ \'ശബ്ദം കുറയ്‌ക്കുക\' കീയോ അമർത്തുക.</string>
   <string name="always_show_this_message_label">എല്ലായ്‌പ്പോഴും ഈ സന്ദേശം കാണിക്കുക</string>
   <string name="dialog_title_voice_commands">Karsa നിയന്ത്രിക്കാൻ ശബ്ദ കമാൻഡുകൾ ഉപയോഗിക്കുക</string>
   <string name="dialog_message_voice_commands">നിങ്ങൾക്ക് പറയാനാകുന്ന ചില കാര്യങ്ങൾ ഇതാ:\n\n• പകർത്തുക\n• ഫോക്കസ് ചെയ്ത ഇനത്തിൽ നിന്ന് വായിക്കുക\n• [സംരക്ഷിക്കുക] കണ്ടെത്തുക\n• [വേഗത്തിൽ] സംസാരിക്കുക\n• Karsa ക്രമീകരണം\n\nഎല്ലാ ശബ്ദ കമാൻഡുകളുടെയും ലിസ്റ്റിന് \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" എന്ന് പറയുക</string>

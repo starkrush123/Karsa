@@ -21,6 +21,7 @@ import com.google.android.accessibility.talkback.Feedback
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.talkback.actor.gemini.AgentModel
+import com.google.android.accessibility.talkback.actor.gemini.AgentPermissions
 import com.google.android.accessibility.talkback.actor.voicecommands.VoicePlanRunner
 import com.google.android.accessibility.talkback.dictation.KarsaDictation
 import com.google.android.accessibility.talkback.focusmanagement.HomeScreenPages
@@ -97,8 +98,6 @@ class ScreenAgent @JvmOverloads internal constructor(
     private var dialog: AlertDialog? = null
     private var request: AgentModel.RequestJob? = null
     private var recognizer: LanguageTextRecognizer? = null
-    private var imageHost: String? = null
-    private var textHost: String? = null
     private var waiting: Runnable? = null
     private var deadline = 0L
     private var lastStep: Pair<Int, Step>? = null
@@ -188,7 +187,7 @@ class ScreenAgent @JvmOverloads internal constructor(
         else if (goal.isEmpty()) begin(text)
         else {
           val clarified = goal + "\n" + text
-          if (clarified.length > 2048 || AgentPlan.privateText(text)) return@ask finish(R.string.agent_private)
+          if (clarified.length > 2048) return@ask finish(R.string.agent_failed)
           goal = clarified
           local = null
           remember("asked " + JSONObject.quote(question.take(100)))
@@ -236,7 +235,7 @@ class ScreenAgent @JvmOverloads internal constructor(
     }
 
     private fun begin(text: String) {
-      if (text.length > 2048 || AgentPlan.privateText(text)) return finish(R.string.agent_private)
+      if (text.length > 2048) return finish(R.string.agent_failed)
       goal = text.trim()
       local = AgentPlan.local(goal)
       val step = local ?: AgentPlan.firstApp(goal)
@@ -257,7 +256,7 @@ class ScreenAgent @JvmOverloads internal constructor(
       }
       val screen = runCatching { AgentScreen.read(service, appWindow, appPackage) }.getOrNull()
       if (screen == null) finish(R.string.agent_changed)
-      else if (screen.blocked) finish(R.string.agent_private)
+      else if (screen.hasPasswordField) finish(R.string.agent_private)
       else return screen
       return null
     }
@@ -278,12 +277,15 @@ class ScreenAgent @JvmOverloads internal constructor(
       val screen = read() ?: return
       val launcher = lastStep?.second?.action == "home" && HomeScreenPages.isLauncherPackage(service, screen.pkg)
       if (!launcher && (pkg.isNotEmpty() || steps > 0) && screen.pkg != pkg && screen.pkg != expectedApp) {
-        ask(string(R.string.agent_switch, screen.pkg)) {
-          pkg = screen.pkg
-          expectedApp = null
-          if (checked(screen) != null) observe(previous)
+        if (AgentPermissions.confirmSwitch(service)) {
+          ask(string(R.string.agent_switch, screen.pkg)) {
+            pkg = screen.pkg
+            expectedApp = null
+            if (checked(screen) != null) observe(previous)
+          }
+          return
         }
-        return
+        expectedApp = null
       }
       if (expectedApp != null && screen.pkg != expectedApp) return finish(R.string.agent_failed)
       expectedApp = null
@@ -333,9 +335,9 @@ class ScreenAgent @JvmOverloads internal constructor(
     private fun query(screen: AgentScreen, target: Step? = null, frame: Frame? = null, jpeg: ByteArray? = null) {
       val image = jpeg != null
       val route = model.route(image) ?: return finish(R.string.agent_provider)
-      if (route.provider != null && (if (image) imageHost else textHost) != route.host) {
+      if (!AgentPermissions.allowed(service, route, image)) {
         ask(string(if (image) R.string.agent_allow_image else R.string.agent_allow_text, route.host)) {
-          if (image) imageHost = route.host else textHost = route.host
+          AgentPermissions.allow(service, route, image)
           if (!image) observe()
           else if (checked(screen) != null) query(screen, target, frame, jpeg)
         }
@@ -373,7 +375,7 @@ class ScreenAgent @JvmOverloads internal constructor(
             "see" -> visual(fresh, step)
             "point" -> {
               val (x, y) = frame!!.point(step.x, step.y)
-              point(fresh, target!!, step.text, x, y)
+              point(fresh, target!!, x, y)
             }
             else -> handle(fresh, step)
           }
@@ -404,19 +406,18 @@ class ScreenAgent @JvmOverloads internal constructor(
           later(0) {
             if (!task.isSuccessful) return@later finish(R.string.agent_capture)
             val result = task.result
-            if (AgentPlan.privateText(result.text)) return@later finish(R.string.agent_private)
             val lines = result.textBlocks.asSequence().flatMap { it.lines.asSequence() }.take(256).toList()
             val found = lines.filter { it.text.trim().equals(target.text, true) }
               .mapNotNull { it.boundingBox }.distinct().sortedWith(compareBy({ it.top }, { it.left }))
             if (found.size > 1) {
               return@later choose(found.indices.map { string(R.string.agent_item, it + 1, target.text) }) { index ->
                 val box = found[index]
-                point(screen, target, target.text, box.centerX() + frame.area.left, box.centerY() + frame.area.top)
+                point(screen, target, box.centerX() + frame.area.left, box.centerY() + frame.area.top)
               }
             }
             val box = found.singleOrNull()
             if (box != null) {
-              point(screen, target, target.text, box.centerX() + frame.area.left, box.centerY() + frame.area.top)
+              point(screen, target, box.centerX() + frame.area.left, box.centerY() + frame.area.top)
             } else {
               val region = screen.nodes.getOrNull(target.id)?.rect()
               val part = region?.let(frame::crop) ?: frame
@@ -433,20 +434,17 @@ class ScreenAgent @JvmOverloads internal constructor(
       }
     }
 
-    private fun point(screen: AgentScreen, target: Step, label: String, x: Int, y: Int) {
+    private fun point(screen: AgentScreen, target: Step, x: Int, y: Int) {
       val frame = previousFrame ?: return finish(R.string.agent_changed)
       val hold = target.action == "hold"
       if (!screen.bounds.contains(x, y)) return finish(R.string.agent_changed)
       if (checked(screen) == null) return
-      val description = string(if (hold) R.string.agent_hold else R.string.agent_tap, label)
-      ask(string(R.string.agent_confirm, pkg, description)) {
-        capture(screen) { currentFrame ->
-          worker.execute {
-            val matches = frame.matches(currentFrame, x, y)
-            later(0) {
-              if (!matches) finish(R.string.agent_changed)
-              else if (checked(screen) != null) execute(screen, target) { gesture(x, y, x, y, hold) }
-            }
+      capture(screen) { currentFrame ->
+        worker.execute {
+          val matches = frame.matches(currentFrame, x, y)
+          later(0) {
+            if (!matches) finish(R.string.agent_changed)
+            else if (checked(screen) != null) execute(screen, target) { gesture(x, y, x, y, hold) }
           }
         }
       }
@@ -505,15 +503,11 @@ class ScreenAgent @JvmOverloads internal constructor(
           val text = field?.text?.toString()
           if (Build.VERSION.SDK_INT < 30 || text.isNullOrBlank() || entered != (pkg to text) ||
             !field.isFocused || !field.isEditable) return finish(R.string.agent_failed)
-          ask(string(R.string.agent_confirm, pkg, string(R.string.agent_submit, text))) {
-            val fresh = checked(screen)
-            if (fresh != null && Build.VERSION.SDK_INT >= 30) {
-              execute(fresh, step) {
-                val currentField = fresh.nodes[step.id]
-                currentField.isFocused && currentField.text?.toString() == text &&
-                  currentField.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_IME_ENTER.id)
-              }
-            }
+          val fresh = checked(screen) ?: return
+          execute(fresh, step) {
+            val currentField = fresh.nodes[step.id]
+            currentField.isFocused && currentField.isEditable && currentField.text?.toString() == text &&
+              currentField.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_IME_ENTER.id)
           }
         }
         "type", "tap", "hold" -> {
@@ -521,31 +515,18 @@ class ScreenAgent @JvmOverloads internal constructor(
           if (!node.isEnabled || !Rect.intersects(screen.bounds, node.rect())) return finish(R.string.agent_failed)
           val label = screen.labels[step.id]
           val typing = step.action == "type"
-          if (typing && (!node.isEditable || !goal.contains(step.text))) return finish(R.string.agent_private)
+          if (typing && (!node.isEditable || !goal.contains(step.text))) return finish(R.string.agent_failed)
           if (!typing && label.isBlank()) return visual(screen, step.copy(text = goal))
           val clickable = if (typing) node else node.actionable(step.action == "hold")
           if (clickable == null) {
             val box = node.rect()
             return capture(screen) { frame ->
               previousFrame = frame
-              point(screen, step, label, box.centerX(), box.centerY())
+              point(screen, step, box.centerX(), box.centerY())
             }
           }
-          val parentLabel = (clickable.contentDescription ?: clickable.text)?.toString().orEmpty()
-          if (AgentPlan.privateText(parentLabel)) return finish(R.string.agent_private)
-          val actionLabel = if (parentLabel.isNotBlank() && parentLabel != label) "$label ($parentLabel)" else label
-          val run = {
-            val fresh = checked(screen)
-            if (fresh != null) execute(fresh, step) { activate(fresh.nodes[step.id], step) }
-          }
-          if (typing || step.action == "hold" || clickable.isCheckable || AgentPlan.confirm(actionLabel, goal, false)) {
-            val description = when (step.action) {
-              "type" -> string(R.string.agent_type, step.text)
-              "hold" -> string(R.string.agent_hold, actionLabel)
-              else -> string(R.string.agent_tap, actionLabel)
-            }
-            ask(string(R.string.agent_confirm, pkg, description), yes = run)
-          } else execute(screen, step) { activate(node, step) }
+          val fresh = checked(screen) ?: return
+          execute(fresh, step) { activate(fresh.nodes[step.id], step) }
         }
         else -> finish(R.string.agent_failed)
       }

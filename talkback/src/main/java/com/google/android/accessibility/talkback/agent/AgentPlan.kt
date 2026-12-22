@@ -32,32 +32,14 @@ internal class Budget {
 }
 
 internal object AgentPlan {
-  private val secret = Regex(
-    """(?i)\b(password|passcode|pin|otp|cvv|cvc|kata sandi|sandi|one.time (code|password)|verification code|kode (verifikasi|keamanan)|security code|credit card|kartu kredit|recovery phrase|api key|kunci api)\b|(?:\d[ -]?){13,19}"""
-  )
-  private val risky = Regex(
-    """(?i)send|submit|post\b|publish|share|delete|remove|erase|clear|pay|buy|order|transfer|confirm|accept|allow|grant|install|subscribe|call\b|dial|save|reset|purchase|checkout|agree|sign|upload|kirim|bagikan|unggah|hapus|bersih|bayar|beli|pesan|konfirmasi|terima|setuju|izin|pasang|langgan|telepon|panggil|simpan|keluar|masuk|lanjutkan"""
-  )
-  private val navigation = Regex(
-    """(?i)(back|kembali|search|cari|telusuri|penelusuran|next|berikutnya|previous|sebelumnya|home|beranda|play|putar|pause|jeda|close|tutup|menu|more|lainnya|settings|setelan|pengaturan|cancel|batal|skip|lewati)"""
-  )
   private val tap = Regex("""(?i)(touch and hold|sentuh lama|tekan lama|click|tap|press|ketuk|klik|tekan)\s+(?:(?:the )?(?:button|tombol) )?(.+)""")
   private val open = Regex("""(?i)(?:buka|open|launch)\s+(?:aplikasi )?(.+)""")
   private val compound = Regex("""(?i)[,;\n]|\b(and|then|lalu|terus|kemudian|dan|setelah itu)\b""")
 
   private val code = Regex("""\b\d{4,8}\b""")
 
-  fun privateText(text: String) = secret.containsMatchIn(text) || code.containsMatchIn(text)
-
-  fun blocked(text: String, editable: Boolean) =
-    secret.containsMatchIn(text) || (editable && code.containsMatchIn(text))
-
   // A year or price can look like a passcode. Keep these digits out of model requests.
   fun redact(text: String) = code.replace(text, "…")
-
-  fun confirm(label: String, task: String, visual: Boolean): Boolean =
-    visual || label.isBlank() || risky.containsMatchIn(label) ||
-      (!navigation.matches(label) && !mentions(task, label))
 
   fun mentions(task: String, label: String): Boolean =
     label.isNotBlank() && Regex("(?i)(?<![\\p{L}\\p{N}])" + Regex.escape(label) + "(?![\\p{L}\\p{N}])").containsMatchIn(task)
@@ -129,7 +111,7 @@ Screen: $screen"""
     val json = runCatching { JSONObject(body) }.getOrNull() ?: return null
     val action = json.opt("a") as? String ?: return null
     val text = (json.opt("t") as? String).orEmpty().trim()
-    if (text.length > 512 || privateText(text)) return null
+    if (text.length > 512) return null
     val id = json.opt("i") as? Int ?: -1
     val step = Step(action, id, text)
     if (action == "ask") return step.takeIf { text.isNotEmpty() }

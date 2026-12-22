@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">A Gemini ki van kapcsolva</string>
   <string name="screen_dimmed">Képernyő elrejtve</string>
   <string name="screen_brightness_restored">Képernyő megjelenítve</string>
-  <string name="screen_dimming_exit_instruction_line1">A Karsa kisegítő szolgáltatás elrejtette a képernyőt</string>
-  <string name="screen_dimming_exit_instruction_line2">Ennek módosításához nyissa meg a Karsa-menüt ezzel: <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g>, válassza a „<xliff:g id="menu item" example="show screen">%2$s</xliff:g>” lehetőséget, majd koppintson duplán.</string>
   <string name="shortcut_title_basic_navigation">Alapvető navigáció</string>
   <string name="shortcut_title_system_actions">Rendszerműveletek</string>
   <string name="shortcut_title_reading_control">Olvasás</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">Nem található címkék exportálásra használható alkalmazás.</string>
   <string name="label_choose_app_to_import">Válassza ki a címkék importálásra használt alkalmazást:</string>
   <string name="label_choose_app_to_export">Válasszon alkalmazást a címkék exportálásához:</string>
-  <string name="dialog_title_dim_screen">Elrejti a képernyőt?</string>
-  <string name="dialog_message_dim_screen">Ez kikapcsolja a kijelzőt az adatok védelmének növelése érdekében. Bizonyos tartalmak továbbra is megjelenhetnek, például a kijelző újbóli bekapcsolásával kapcsolatos üzenetek, illetve a Karsahez hasonló kisegítő lehetőségek menüi.</string>
   <string name="button_disable_all_events">Az összes kikapcsolása</string>
   <string name="button_enable_all_events">Az összes bekapcsolása</string>
   <string name="dialog_title_disable_exploration">Letiltja a Felfedezés érintéssel funkciót?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">Mind</string>
   <string name="msg_matches_found">{matches,plural, =0{Nincs egyezés ezen a képernyőn}=1{# egyezés}other{# egyezés}}</string>
   <string name="msg_no_matches">Nincs találat ezen a képernyőn</string>
-  <string name="dialog_title_continuous_reading_mode">A folyamatos olvasás mód működése</string>
-  <string name="dialog_message_continuous_reading_mode">Az „Olvasás a tetejétől” vagy az „Olvasás a fókuszált elemtől” lehetőség kiválasztása után továbbra is lehetősége van a következő vagy az előző elemre navigálni a szöveg felolvasása közben. Így könnyedén léphet előre, illetve vissza.\n\nHa módosítani szeretné a hangerőt a Karsa felolvasása közben, nyomja meg a hangerő növelése vagy a hangerő csökkentése gombot.</string>
   <string name="always_show_this_message_label">Mindig jelenjen meg ez az üzenet</string>
   <string name="dialog_title_voice_commands">Hangalapú utasítások használatával vezérelheti a Karsaet</string>
   <string name="dialog_message_voice_commands">Íme néhány kipróbálható hangparancs:\n\n• Másolás\n• Olvasás a fókuszált elemtől\n• Keresés a következőre: [save]\n• Beszéd sebessége: [faster]\n• Karsa-beállítások\n\nMondja azt, hogy „<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>”, ha szeretné megjeleníteni az összes hangalapú utasítás listáját</string>

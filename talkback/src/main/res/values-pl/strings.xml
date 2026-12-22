@@ -343,8 +343,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini jest wyłączony</string>
   <string name="screen_dimmed">Ekran jest ukryty</string>
   <string name="screen_brightness_restored">Ekran jest widoczny</string>
-  <string name="screen_dimming_exit_instruction_line1">Usługa ułatwień dostępu Karsa ukryła ekran</string>
-  <string name="screen_dimming_exit_instruction_line2">Jeśli chcesz to zmienić, %1$s, aby otworzyć menu Karsa, wybierz „%2$s”, a następnie kliknij dwukrotnie.</string>
   <string name="shortcut_title_basic_navigation">Nawigacja podstawowa</string>
   <string name="shortcut_title_system_actions">Czynności systemowe</string>
   <string name="shortcut_title_reading_control">Czytanie</string>
@@ -692,8 +690,6 @@
   <string name="no_apps_to_export_labels">Nie znaleziono aplikacji do eksportu etykiet.</string>
   <string name="label_choose_app_to_import">Wybierz aplikację do importu etykiet:</string>
   <string name="label_choose_app_to_export">Wybierz aplikację do wyeksportowania etykiet:</string>
-  <string name="dialog_title_dim_screen">Ukryć ekran?</string>
-  <string name="dialog_message_dim_screen">Ta opcja wyłącza wyświetlacz, aby chronić Twoją prywatność. Niektóre treści mogą być nadal wyświetlane, np. komunikaty dotyczące ponownego włączenia ekranu lub menu funkcji ułatwień dostępu, takich jak Karsa.</string>
   <string name="button_disable_all_events">Wyłącz wszystko</string>
   <string name="button_enable_all_events">Włącz wszystko</string>
   <string name="dialog_title_disable_exploration">Wyłączyć Czytanie dotykiem?</string>
@@ -795,8 +791,6 @@
   <string name="title_all_elements_list_button">Wszystko</string>
   <string name="msg_matches_found">{matches,plural, =0{Brak dopasowań na tym ekranie}=1{# dopasowanie}few{# dopasowania}many{# dopasowań}other{# dopasowania}}</string>
   <string name="msg_no_matches">Brak pasujących elementów na tym ekranie</string>
-  <string name="dialog_title_continuous_reading_mode">Jak działa czytanie ciągłe</string>
-  <string name="dialog_message_continuous_reading_mode">Po wybraniu „Czytaj od góry” lub „Czytaj od zaznaczonego elementu” możesz nadal przechodzić do poprzedniego lub następnego elementu podczas odczytywania tekstu. Pozwala to z łatwością cofnąć się lub przejść dalej.\n\nAby dostosować głośność tekstu czytanego przez Karsa, naciśnij przycisk zwiększania lub zmniejszania głośności.</string>
   <string name="always_show_this_message_label">Zawsze pokazuj ten komunikat</string>
   <string name="dialog_title_voice_commands">Używanie poleceń głosowych podczas korzystania z Karsa</string>
   <string name="dialog_message_voice_commands">Przykładowe polecenia:\n\n• Kopiuj\n• Czytaj od zaznaczonego elementu\n• Znajdź [zapisz]\n• Mów [szybciej]\n• Ustawienia Karsa\n\nPowiedz „%1$s”, aby wyświetlić listę ze wszystkimi poleceniami głosowymi</string>

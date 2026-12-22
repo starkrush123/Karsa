@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini oʻchiq</string>
   <string name="screen_dimmed">Ekran xira</string>
   <string name="screen_brightness_restored">Ekran yorqin</string>
-  <string name="screen_dimming_exit_instruction_line1">Ekran Karsa maxsus imkoniyatlar xizmati tomonidan yashirildi</string>
-  <string name="screen_dimming_exit_instruction_line2">Buni oʻzgartirish uchun <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> bilan Karsa menyusini ochib, “<xliff:g id="menu item" example="show screen">%2$s</xliff:g>” bandini tanlang, keyin ikki marta tegining.</string>
   <string name="shortcut_title_basic_navigation">Asosiy navigatsiya</string>
   <string name="shortcut_title_system_actions">Tizim amallari</string>
   <string name="shortcut_title_reading_control">Oʻqish</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">Yorliqlarni eksport qilish uchun ilova topilmadi.</string>
   <string name="label_choose_app_to_import">Yorliqlarni import qilish uchun ilovani tanlang:</string>
   <string name="label_choose_app_to_export">Yorliqlarni eksport qilish uchun ilovani tanlang:</string>
-  <string name="dialog_title_dim_screen">Ekran xiralashtirilsinmi?</string>
-  <string name="dialog_message_dim_screen">Yanada ishonchli maxfiylikni taʼminlash uchun ekran oʻchiriladi. Ammo ekranning yoqilishi, Karsa va boshqa qulayliklar menyusi haqidagi xabarlar chiqishda davom etadi.</string>
   <string name="button_disable_all_events">Hammasini oʻchirish</string>
   <string name="button_enable_all_events">Hammasini yoqish</string>
   <string name="dialog_title_disable_exploration">“Teginib oʻrganish” funksiyasi oʻchirib qoʻyilsinmi?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">Hammasi</string>
   <string name="msg_matches_found">{matches,plural, =0{Bu ekrandan hech narsa topilmadi}=1{# ta moslik}other{# ta moslik}}</string>
   <string name="msg_no_matches">Bu ekrandan hech narsa topilmadi</string>
-  <string name="dialog_title_continuous_reading_mode">Pauzasiz oʻqish qanday ishlaydi</string>
-  <string name="dialog_message_continuous_reading_mode">“Boshidan boshlab oʻqish” yoki “Fokusga olingan elementdan oʻqish” tanlangandan keyin ham matn oʻqilayotganda oldingi yoki keyingi elementga oʻtishingiz mumkin. Bu bilan osongina orqaga qaytish yoki oldinga oʻtib ketish mumkin.\n\nKarsa gapirayotganda ovoz balandligini sozlash uchun ovozni oshirish yoki pasaytirish tugmasini bosing.</string>
   <string name="always_show_this_message_label">Bu xabar doim chiqsin</string>
   <string name="dialog_title_voice_commands">Karsa xizmatini ovozli buyruqlar bilan boshqaring</string>
   <string name="dialog_message_voice_commands">Quyidagi narsalarni aytishga urining:\n\n• Nusxalash\n• Fokusga olingan elementdan oʻqish\n• [Saqlangan narsani] qidirish\n• [Tezroq] gapirish\n• Karsa sozlamalari\n\nBajariladigan barcha buyruqlar bilan “<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>” deb aytish orqali tanishing</string>

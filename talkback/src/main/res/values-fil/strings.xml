@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Naka-disable ang Gemini</string>
   <string name="screen_dimmed">Itinago ang screen</string>
   <string name="screen_brightness_restored">Ipinapakita ang screen</string>
-  <string name="screen_dimming_exit_instruction_line1">Itinago ng serbisyo sa accessibility na Karsa ang screen</string>
-  <string name="screen_dimming_exit_instruction_line2">Para baguhin ito, <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> para buksan ang menu ng Karsa, piliin ang \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\", pagkatapos ay mag-double tap.</string>
   <string name="shortcut_title_basic_navigation">Basic na Navigation</string>
   <string name="shortcut_title_system_actions">Mga pagkilos ng system</string>
   <string name="shortcut_title_reading_control">Pagbabasa</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">Walang nahanap na application upang mag-export ng mga label.</string>
   <string name="label_choose_app_to_import">Pumili ng application upang i-import ang mga label:</string>
   <string name="label_choose_app_to_export">Piliin ang application kung saan ie-export ang mga label:</string>
-  <string name="dialog_title_dim_screen">Itago ang screen?</string>
-  <string name="dialog_message_dim_screen">Ino-off nito ang display para mapahusay ang privacy. Posibleng ipakita pa rin ang ilang content, tulad ng mga mensahe para sa pag-on ulit ng display, o mga menu para sa mga feature ng accessibility tulad ng Karsa.</string>
   <string name="button_disable_all_events">I-disable lahat</string>
   <string name="button_enable_all_events">I-enable lahat</string>
   <string name="dialog_title_disable_exploration">Idi-disable ang Explore by touch?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">Lahat</string>
   <string name="msg_matches_found">{matches,plural, =0{Walang tugma sa screen na ito}=1{# tugma}one{# tugma}other{# na tugma}}</string>
   <string name="msg_no_matches">Walang pagtutugma sa screen na ito</string>
-  <string name="dialog_title_continuous_reading_mode">Paano gumagana ang tuloy-tuloy na pagbabasa</string>
-  <string name="dialog_message_continuous_reading_mode">Pagkatapos piliin ang \"Basahin mula sa itaas\" o \"Basahin mula sa naka-focus na item,\" puwede ka pa ring mag-navigate sa nakaraan o susunod na item habang binabasa ang text. Nagbibigay-daan ito sa iyong bumalik o lumaktaw nang walang kahirap-hirap.\n\nPara i-adjust ang volume habang nagsasalita ang Karsa, pindutin ang key ng pataas na volume o pababang volume.</string>
   <string name="always_show_this_message_label">Palaging ipakita ang mensaheng ito</string>
   <string name="dialog_title_voice_commands">Gumamit ng mga command gamit ang boses para kontrolin ang Karsa</string>
   <string name="dialog_message_voice_commands">Narito ang ilang bagay na puwede mong sabihin:\n\n• Kopyahin\n• Basahin mula sa naka-focus na item\n• Hanapin ang [naka-save]\n• Magsalita nang [mas mabilis]\n• Mga setting ng Karsa\n\nSabihin ang \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" para sa listahan ng lahat ng command gamit ang boses</string>

@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">I-Gemini ikhutshaziwe</string>
   <string name="screen_dimmed">Isikrini sifihliwe</string>
   <string name="screen_brightness_restored">Ibonisa isikrini</string>
-  <string name="screen_dimming_exit_instruction_line1">Isevisi yokufinyelela kwe-Karsa ifihle isikrini</string>
-  <string name="screen_dimming_exit_instruction_line2">Ukuze ushintshe lokhu, <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> ukuvula imenyu ye-Karsa, khetha i-\"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\", bese uthepha kabili.</string>
   <string name="shortcut_title_basic_navigation">Ukuzulazula Okuyisisekelo</string>
   <string name="shortcut_title_system_actions">Izenzo zesistimu</string>
   <string name="shortcut_title_reading_control">Ukufunda</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">Azikho izinhlelo zokusebenza ezitholelwe ukuthumela amalebula.</string>
   <string name="label_choose_app_to_import">Khetha uhlelo lokusebenza ozongenisa ngalo amalebula:</string>
   <string name="label_choose_app_to_export">Khetha uhlelo lokusebenza ukuze uhlole amalebuli:</string>
-  <string name="dialog_title_dim_screen">Fihla isikrini?</string>
-  <string name="dialog_message_dim_screen">Lokhu kuvala isibonisi ukuthuthukisa ubumfihlo. Okunye okuqukethwe kungenzeka kuboniswe, njengemiyalezo yokuvula isibonisi, noma amamenyu ezakhi zokufinyelela njengeKarsa.</string>
   <string name="button_disable_all_events">Khubaza konke</string>
   <string name="button_enable_all_events">Nika amandla konke</string>
   <string name="dialog_title_disable_exploration">Khubaza Ukuhlola ngokuthinta?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">Konke</string>
   <string name="msg_matches_found">{matches,plural, =0{Akukho ukufana kulesi sikrini}=1{Okufanayo okungu-#}one{Okufanayo okungu-#}other{Okufanayo okungu-#}}</string>
   <string name="msg_no_matches">Akukho ukufana kulesi sikrini</string>
-  <string name="dialog_title_continuous_reading_mode">Indlela ukufunda okuqhubekayo okusebenza ngayo</string>
-  <string name="dialog_message_continuous_reading_mode">Ngemva kokukhetha okuthi “Funda kusukela phezulu” noma “Funda okuvela entweni egxilisiwe”, usengaya entweni edlule noma elandelayo ngenkathi kufundwa umbhalo. Lokhu kukuvumela ukuthi ubuyele emuva noma weqe uye phambili kalula.\n\nUkuze ulungise ivolumu ngenkathi i-Karsa ikhuluma, cindezela ukhiye wokukhulisa noma wokwehlisa ivolumu.</string>
   <string name="always_show_this_message_label">Njalo bonisa lo mlayezo</string>
   <string name="dialog_title_voice_commands">Sebenzisa imiyalo yezwi ukuze ulawula i-Karsa</string>
   <string name="dialog_message_voice_commands">Nazi ezinye izinto ongazisho:\n\n• Kopisha\n• Funda okuvela entweni egxilisiwe\n• Thola [londoloza]\n• Khuluma [ngokushesha]\n• Amasethingi we-Karsa\n\nIthi \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" ukuthola uhlu lwayo yonke imiyalo yezwi</string>

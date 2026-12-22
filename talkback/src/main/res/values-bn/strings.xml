@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini বন্ধ করা আছে</string>
   <string name="screen_dimmed">স্ক্রিন লুকানো হয়েছে</string>
   <string name="screen_brightness_restored">স্ক্রিন দেখানো হচ্ছে</string>
-  <string name="screen_dimming_exit_instruction_line1">Karsa অ্যাক্সেসযোগ্যতা পরিষেবা চালু আছে বলে স্ক্রিন লুকানো হয়েছে</string>
-  <string name="screen_dimming_exit_instruction_line2">এটি পরিবর্তন করতে, Karsa মেনু খুলতে <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g>, \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" বেছে নিন, তারপর ডবল ট্যাপ করুন।</string>
   <string name="shortcut_title_basic_navigation">প্রাথমিক নেভিগেশন</string>
   <string name="shortcut_title_system_actions">সিস্টেম সংক্রান্ত অ্যাকশন</string>
   <string name="shortcut_title_reading_control">রিডিং</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">লেবেলগুলি রপ্তানি করার মত কোনো অ্যাপ্লিকেশান খুঁজে পাওয়া যায় নি।</string>
   <string name="label_choose_app_to_import">লেবেলগুলি আমদানি করার জন্য অ্যাপ্লিকেশান বেছে নিন:</string>
   <string name="label_choose_app_to_export">লেবেলগুলি রপ্তানি করতে অ্যাপ্লিকেশান চয়্ন করুন:</string>
-  <string name="dialog_title_dim_screen">স্ক্রিন লুকাবেন?</string>
-  <string name="dialog_message_dim_screen">গোপনীয়তা উন্নত করতে এটি ডিসপ্লে বন্ধ করে দেয়। কিছু কন্টেন্ট এখনও দেখা যেতে পারে, যেমন ডিসপ্লে আবার চালু করার মেসেজ অথবা Karsa-এর মতো অ্যাক্সেসিবিলিটি ফিচারের মেনু।</string>
   <string name="button_disable_all_events">সবগুলি অক্ষম করুন</string>
   <string name="button_enable_all_events">সবগুলি সক্ষম করুন</string>
   <string name="dialog_title_disable_exploration">“স্পর্শ করে অন্বেষণ করা” বন্ধ করবেন?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">সব</string>
   <string name="msg_matches_found">{matches,plural, =0{এই স্ক্রিনে মিলে যায় এমন কিছু নেই}=1{#টি মিল আছে}one{#টি মিল আছে}other{#টি মিল আছে}}</string>
   <string name="msg_no_matches">এই স্ক্রিনে এমন কিছু নেই</string>
-  <string name="dialog_title_continuous_reading_mode">পড়তে থাকুন মোড কীভাবে কাজ করে</string>
-  <string name="dialog_message_continuous_reading_mode">\"উপর থেকে পড়ুন\" বা \"ফোকাস করা আইটেম থেকে পড়ুন\" বেছে নেওয়ার পরেও, টেক্সট পড়ার সময় আপনি পূর্ববর্তী বা পরবর্তী আইটেমে নেভিগেট করতে পারবেন। এর সাহায্যে আপনি সহজেই এগিয়ে যেতে বা ফিরে যেতে পারবেন।\n\nKarsa কথা বলার সময়, ভলিউম অ্যাডজাস্ট করতে, ভলিউম বাড়ানো বা কমানোর \'কী\' প্রেস করুন।</string>
   <string name="always_show_this_message_label">এই মেসেজটি সবসময় দেখানো হবে</string>
   <string name="dialog_title_voice_commands">Karsa কন্ট্রোল করার জন্য ভয়েস কমান্ড ব্যবহার করুন</string>
   <string name="dialog_message_voice_commands">এখানে কয়েকটি জিনিস আপনি বলতে পারেন:\n\n• কপি করুন\n• ফোকাস করা আইটেম থেকে পড়ুন\n• খুঁজুন [সেভ করুন]\n• বলুন [আরও দ্রুত]\n• Karsa সেটিংস\n\nসব ভয়েস কমান্ডের তালিকার জন্য \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" বলুন</string>

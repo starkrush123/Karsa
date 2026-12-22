@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">已停用 Gemini</string>
   <string name="screen_dimmed">隱藏咗螢幕</string>
   <string name="screen_brightness_restored">顯示緊螢幕</string>
-  <string name="screen_dimming_exit_instruction_line1">Karsa 無障礙服務已隱藏螢幕</string>
-  <string name="screen_dimming_exit_instruction_line2">如要變更此設定，<xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g>即可開啟 Karsa 選單，選取 [<xliff:g id="menu item" example="show screen">%2$s</xliff:g>]，然後輕按兩下。</string>
   <string name="shortcut_title_basic_navigation">基本操作</string>
   <string name="shortcut_title_system_actions">系統操作</string>
   <string name="shortcut_title_reading_control">朗讀</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">搵唔到可以匯出標籤嘅應用程式。</string>
   <string name="label_choose_app_to_import">揀一個可以匯入標籤嘅應用程式：</string>
   <string name="label_choose_app_to_export">選擇應用程式以匯出標籤：</string>
-  <string name="dialog_title_dim_screen">要隱藏螢幕嗎？</string>
-  <string name="dialog_message_dim_screen">此操作會關閉顯示屏以提高私隱度。顯示屏可能仍會顯示部分內容，例如重新開啟顯示屏的訊息或 Karsa 等無障礙功能的選單。</string>
   <string name="button_disable_all_events">全部停用</string>
   <string name="button_enable_all_events">停用全部</string>
   <string name="dialog_title_disable_exploration">停用「輕觸探索」功能？</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">全部</string>
   <string name="msg_matches_found">{matches,plural, =0{此畫面沒有相符結果}=1{# 項相符結果}other{# 項相符結果}}</string>
   <string name="msg_no_matches">此畫面沒有相符結果</string>
-  <string name="dialog_title_continuous_reading_mode">連續朗讀的運作方式</string>
-  <string name="dialog_message_continuous_reading_mode">選取 [從頂端開始朗讀] 或 [從焦點項目開始朗讀] 後，你仍可在系統朗讀文字期間導覽至上一個或下一個項目，以便你輕鬆返回或略過內容。\n\n按下調高或調低音量鍵，即可在 Karsa 說話時調整音量。</string>
   <string name="always_show_this_message_label">永遠顯示這則訊息</string>
   <string name="dialog_title_voice_commands">使用語音指令控制 Karsa</string>
   <string name="dialog_message_voice_commands">你可以嘗試以下幾個指令：\n\n• 複製\n• 從焦點項目開始朗讀\n• 尋找 [儲存]\n• [提升] 語速\n• Karsa 設定\n\n說出「<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>」即可查看所有語音指令的清單</string>

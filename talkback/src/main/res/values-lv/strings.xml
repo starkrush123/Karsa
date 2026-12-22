@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini ir atspējots</string>
   <string name="screen_dimmed">Ekrāns paslēpts</string>
   <string name="screen_brightness_restored">Ekrāns tiek rādīts</string>
-  <string name="screen_dimming_exit_instruction_line1">Karsa pieejamības pakalpojumā tika paslēpts ekrāns.</string>
-  <string name="screen_dimming_exit_instruction_line2">Lai to mainītu, izmantojiet šādu žestu: <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g>. Pēc tam atvērtajā Karsa izvēlnē atlasiet “<xliff:g id="menu item" example="show screen">%2$s</xliff:g>” un veiciet dubultskārienu.</string>
   <string name="shortcut_title_basic_navigation">Navigācijas pamatiespējas</string>
   <string name="shortcut_title_system_actions">Sistēmas darbības</string>
   <string name="shortcut_title_reading_control">Lasīšana</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">Netika atrasta neviena lietojumprogramma iezīmju eksportēšanai.</string>
   <string name="label_choose_app_to_import">Izvēlieties lietojumprogrammu iezīmju importēšanai:</string>
   <string name="label_choose_app_to_export">Izvēlieties lietojumprogrammu iezīmju eksportēšanai:</string>
-  <string name="dialog_title_dim_screen">Vai paslēpt ekrānu?</string>
-  <string name="dialog_message_dim_screen">Displejs tiks izslēgts, lai uzlabotu konfidencialitāti. Joprojām var tikt rādīts noteikts saturs, piemēram, ziņojumi par ekrāna atkārtotu ieslēgšanu vai izvēlnes, kas saistītas ar tādām pieejamības funkcijām kā Karsa.</string>
   <string name="button_disable_all_events">Atspējot visu</string>
   <string name="button_enable_all_events">Iespējot visu</string>
   <string name="dialog_title_disable_exploration">Vai atspējot funkciju “Pārlūkot pieskaroties”?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">Visi</string>
   <string name="msg_matches_found">{matches,plural, =0{Šajā ekrānā nav atbilstību}=1{# atbilstība}zero{# atbilstību}one{# atbilstība}other{# atbilstības}}</string>
   <string name="msg_no_matches">Šajā ekrānā nav atbilstību</string>
-  <string name="dialog_title_continuous_reading_mode">Kā darbojas nepārtrauktā lasīšana</string>
-  <string name="dialog_message_continuous_reading_mode">Pēc opcijas “Lasīt no sākuma” vai “Lasīt, sākot ar izcelto vienumu” atlases jūs joprojām varat pāriet uz iepriekšējo vai nākamo vienumu, kamēr tiek lasīts teksts. Tā varat ērti atgriezties vai pāriet uz priekšu.\n\nLai regulētu skaļumu Karsa komentāru atskaņošanas laikā, nospiediet skaļuma palielināšanas vai samazināšanas pogu.</string>
   <string name="always_show_this_message_label">Vienmēr rādīt šo ziņojumu</string>
   <string name="dialog_title_voice_commands">Balss komandu izmantošana Karsa vadībai</string>
   <string name="dialog_message_voice_commands">Tālāk ir sniegti daži balss komandu ieteikumi.\n\n• Kopēt\n• Lasīt, sākot ar izcelto vienumu\n• Atrast [saglabāto]\n• Runāt [ātrāk]\n• Karsa iestatījumi\n\nSakiet “<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>”, lai skatītu visu balss komandu sarakstu.</string>

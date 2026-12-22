@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini dilumpuhkan</string>
   <string name="screen_dimmed">Skrin disembunyikan</string>
   <string name="screen_brightness_restored">Menunjukkan skrin</string>
-  <string name="screen_dimming_exit_instruction_line1">Perkhidmatan kebolehaksesan Karsa telah menyembunyikan skrin</string>
-  <string name="screen_dimming_exit_instruction_line2">Untuk menukar mod, <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> untuk membuka menu Karsa, pilih \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\", kemudian ketik dua kali.</string>
   <string name="shortcut_title_basic_navigation">Navigasi Asas</string>
   <string name="shortcut_title_system_actions">Tindakan sistem</string>
   <string name="shortcut_title_reading_control">Membaca</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">Tidak menemui aplikasi untuk mengeksport label.</string>
   <string name="label_choose_app_to_import">Pilih aplikasi untuk mengimport label:</string>
   <string name="label_choose_app_to_export">Pilih aplikasi untuk mengeksport label:</string>
-  <string name="dialog_title_dim_screen">Sembunyikan skrin?</string>
-  <string name="dialog_message_dim_screen">Pilihan ini akan mematikan paparan untuk meningkatkan privasi. Sesetengah kandungan mungkin masih dipaparkan, seperti mesej untuk menghidupkan semula paparan atau menu untuk ciri kebolehaksesan seperti Karsa.</string>
   <string name="button_disable_all_events">Lumpuhkan semua</string>
   <string name="button_enable_all_events">Dayakan semua</string>
   <string name="dialog_title_disable_exploration">Lumpuhkan Teroka melalui sentuhan?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">Semua</string>
   <string name="msg_matches_found">{matches,plural, =0{Tiada padanan pada skrin ini}=1{# padanan}other{# padanan}}</string>
   <string name="msg_no_matches">Tiada padanan pada skrin ini</string>
-  <string name="dialog_title_continuous_reading_mode">Cara baca berterusan berfungsi</string>
-  <string name="dialog_message_continuous_reading_mode">Selepas memilih \"Baca dari atas\" atau \"Baca daripada item yang difokuskan\", anda masih boleh menavigasi kepada item yang terdahulu atau seterusnya semasa teks sedang dibaca. Tindakan ini membolehkan anda kembali atau melangkau ke hadapan dengan mudah\n\nUntuk melaraskan kelantangan semasa Karsa bertutur, tekan kekunci naikkan kelantangan atau kurangkan kelantangan.</string>
   <string name="always_show_this_message_label">Sentiasa tunjukkan mesej ini</string>
   <string name="dialog_title_voice_commands">Gunakan perintah suara untuk mengawal Karsa</string>
   <string name="dialog_message_voice_commands">Berikut ialah beberapa perkara yang boleh anda sebut:\n\n• Salin\n• Baca daripada item yang difokuskan\n• Cari [simpan]\n• Cakap [lebih laju]\n• Tetapan Karsa\n\nSebut \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" untuk mendapatkan senarai semua perintah suara</string>

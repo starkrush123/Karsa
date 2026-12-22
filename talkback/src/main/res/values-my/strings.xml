@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini ပိတ်ထားသည်</string>
   <string name="screen_dimmed">ဖန်သားပြင်ကို မှိန်ထားသည်</string>
   <string name="screen_brightness_restored">ဖန်သားပြင်ကို အလင်းပေးထားသည်</string>
-  <string name="screen_dimming_exit_instruction_line1">Karsa အများသုံးစွဲနိုင်ခြင်း ဝန်ဆောင်မှုက ဖန်သားပြင်ကို ဖျောက်ထားသည်</string>
-  <string name="screen_dimming_exit_instruction_line2">၎င်းကိုပြောင်းရန်အတွက် Karsa မီနူးဖွင့်ရန် <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> ၍ “<xliff:g id="menu item" example="show screen">%2$s</xliff:g>” ကိုရွေးပြီးနောက် နှစ်ချက်တို့ပါ။</string>
   <string name="shortcut_title_basic_navigation">အခြေခံလမ်းညွှန်မှု</string>
   <string name="shortcut_title_system_actions">စနစ် လုပ်ဆောင်ချက်များ</string>
   <string name="shortcut_title_reading_control">Reading (စာဖတ်ခြင်း)</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">အမည်များကို ထုတ်ရန် မည်သည့် အပလီကေးရှင်းမျှ မတွေ့ပါ။</string>
   <string name="label_choose_app_to_import">အမည်များကို တင်သွင်းရန် အပလီကေးရှင်းရွေးပါ−</string>
   <string name="label_choose_app_to_export">တံဆိပ်များကို တင်ပို့ရန် အပလီကေးရှင်းကို ရွေးပါ-</string>
-  <string name="dialog_title_dim_screen">ဖန်သားပြင်ကို မှိန်ထားမလား။</string>
-  <string name="dialog_message_dim_screen">ကိုယ်ရေးကိုယ်တာ လုံခြုံမှု ပိုကောင်းစေရန် ၎င်းသည် မျက်နှာပြင်ကို ပိတ်သည်။ မျက်နှာပြင် ပြန်ဖွင့်ရန် မက်ဆေ့ချ်များ သို့မဟုတ် Karsa ကဲ့သို့ အများသုံးစွဲနိုင်မှု အင်္ဂါရပ်များ၏ မီနူးများကဲ့သို့ အကြောင်းအရာအချို့ကို ဆက်ပြနိုင်သေးသည်။</string>
   <string name="button_disable_all_events">အားလုံးကို ပိတ်ရန်</string>
   <string name="button_enable_all_events">အားလုံးကို ဖွင့်ရန်</string>
   <string name="dialog_title_disable_exploration">တို့ထိလျက် စူးစမ်းမှုကို ပိတ်ရမလား?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">အားလုံး</string>
   <string name="msg_matches_found">{matches,plural, =0{ဤစခရင်တွင် ကိုက်ညီမှု မရှိပါ}=1{ကိုက်ညီမှု # ခု}other{ကိုက်ညီမှု # ခု}}</string>
   <string name="msg_no_matches">ဤမျက်နှာပြင်တွင် ကိုက်ညီသည့်အရာများ မရှိပါ</string>
-  <string name="dialog_title_continuous_reading_mode">ဆက်တိုက်ဖတ်ခြင်း လုပ်ဆောင်ပုံ</string>
-  <string name="dialog_message_continuous_reading_mode">“ထိပ်မှ ဖတ်ရန်” (သို့) “ရွေးထားသည်ကိုဖတ်ရန်” ကိုရွေးပြီးနောက် စာသားကို ဖတ်နေစဉ်မှာပင် ယခင် (သို့) နောက်တစ်ခုသို့ သွားနိုင်သေးသည်။ ဤသို့ဖြင့် အလွယ်တကူ သင်ပြန်သွားနိုင်သည် (သို့) ရှေ့သို့ ကျော်နိုင်သည်။\n\nKarsa စကားပြောနေစဉ် အသံအတိုးအကျယ် ချိန်ညှိရန် အသံချဲ့ခလုတ် (သို့) အသံတိုးခလုတ်ကို နှိပ်ပါ။</string>
   <string name="always_show_this_message_label">ဤမက်ဆေ့ဂျ်ကို အမြဲပြရန်</string>
   <string name="dialog_title_voice_commands">Karsa ကို ထိန်းချုပ်ရန် အသံကွန်မန်းများ အသုံးပြုပါ</string>
   <string name="dialog_message_voice_commands">သင်ပြောနိုင်သော အရာအချို့မှာ-\n\n• မိတ္တူကူးရန် \"Copy\"\n• ရွေးထားသည်ကိုဖတ်ရန် \"Read from focused item\"\n• [သိမ်းထားသည်] ကို ရှာရန် \"Find [save]\"\n• [ပိုမိုမြန်ဆန်စွာ] ပြောရန် \"Speak [faster]\"\n• Karsa ဆက်တင်များ \"Karsa settings\"\n\nအသံကွန်မန်းအားလုံး၏ စာရင်းအတွက် “<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>” ဟု ပြောပါ</string>

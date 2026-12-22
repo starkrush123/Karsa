@@ -18,6 +18,7 @@ package com.google.android.accessibility.talkback.remote
 
 import android.content.Context
 import android.os.Looper
+import android.view.Display
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.utils.FormFactorUtils
 import java.util.concurrent.TimeUnit
@@ -32,6 +33,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowDisplay
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
@@ -290,6 +292,35 @@ class RemoteSessionManagerTest {
     RemoteSessionManager.disconnect(context, announce = true)
     shadowOf(Looper.getMainLooper()).idle()
     assertEquals(listOf(R.raw.remote_connected, R.raw.remote_disconnected), playedSounds)
+  }
+
+  @Test
+  fun screenOffKeepsConnectionSoundsAndKeyboardChangesWithoutSpeech() {
+    val display = shadowOf(ShadowDisplay.getDefaultDisplay())
+    display.setState(Display.STATE_OFF)
+    val peer = RemoteProtocol.PeerInfo(id = 2, role = RemotePrefs.Role.LEADER)
+    RemoteSessionManager.handleInboundMessage(
+      followerConfig,
+      RemoteProtocol.Message.ChannelJoined("room1234", origin = 1, peers = emptyList()),
+    )
+    RemoteSessionManager.handleInboundMessage(followerConfig, RemoteProtocol.Message.ClientJoined(peer))
+    shadowOf(Looper.getMainLooper()).idleFor(600, TimeUnit.MILLISECONDS)
+    RemoteSessionManager.handleInboundMessage(followerConfig, RemoteProtocol.Message.ClientLeft(peer))
+    RemoteSessionManager.disconnect(context, announce = true)
+    shadowOf(Looper.getMainLooper()).idle()
+    assertEquals(listOf(true, false), keyboardModeEvents)
+    assertTrue(spoken.isEmpty())
+    assertEquals(
+      listOf(R.raw.remote_connected, R.raw.remote_connected, R.raw.remote_disconnected, R.raw.remote_disconnected),
+      playedSounds,
+    )
+
+    display.setState(Display.STATE_ON)
+    RemoteSessionManager.handleInboundMessage(
+      leaderConfig,
+      RemoteProtocol.Message.ChannelJoined("room1234", origin = 1, peers = emptyList()),
+    )
+    assertEquals(listOf(context.getString(R.string.remote_waiting_for_peer)), spoken)
   }
 
   @Test

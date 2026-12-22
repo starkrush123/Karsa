@@ -26,15 +26,11 @@ import android.graphics.Color;
 import android.graphics.PixelFormat;
 import android.os.Build;
 import android.graphics.Point;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
 import android.view.Gravity;
 import android.view.WindowManager;
 import android.view.WindowManager.LayoutParams;
 import android.view.WindowMetrics;
 import androidx.annotation.Nullable;
-import androidx.annotation.VisibleForTesting;
 import com.google.android.accessibility.talkback.DimmingOverlayView;
 import com.google.android.accessibility.talkback.Feedback;
 import com.google.android.accessibility.talkback.Feedback.Part;
@@ -45,8 +41,6 @@ import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.TalkBackService;
 import com.google.android.accessibility.talkback.compositor.Compositor;
 import com.google.android.accessibility.talkback.compositor.Compositor.Flavor;
-import com.google.android.accessibility.talkback.gesture.GestureHints;
-import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping;
 import com.google.android.accessibility.talkback.monitor.DeviceConfigurationMonitor.OnConfigurationChangedListener;
 import com.google.android.accessibility.talkback.utils.FocusIndicatorUtils;
 import com.google.android.accessibility.utils.FeatureSupport;
@@ -56,7 +50,6 @@ import com.google.android.accessibility.utils.output.FeedbackItem;
 import com.google.android.accessibility.utils.output.SpeechController;
 import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions;
 import com.google.android.accessibility.utils.widget.DialogUtils;
-import java.util.concurrent.TimeUnit;
 
 /** Manages UI and state related to dimming the screen */
 public class DimScreenActor implements OnConfigurationChangedListener {
@@ -67,11 +60,6 @@ public class DimScreenActor implements OnConfigurationChangedListener {
   private static final float MAX_DIM_AMOUNT = 0.9f;
   private static final float MIN_BRIGHTNESS = 0.1f;
 
-  private static final int START_DIMMING_MESSAGE = 1;
-  private static final int UPDATE_TIMER_MESSAGE = 2;
-
-  private static final int INSTRUCTION_VISIBLE_SECONDS = 180;
-
   ////////////////////////////////////////////////////////////////////////////////////////////////
   // Inner class for actor-state reader
 
@@ -79,10 +67,6 @@ public class DimScreenActor implements OnConfigurationChangedListener {
   public class State {
     public boolean isDimmingEnabled() {
       return DimScreenActor.this.isDimmingEnabled();
-    }
-
-    public boolean isInstructionDisplayed() {
-      return DimScreenActor.this.isInstructionDisplayed();
     }
   }
 
@@ -101,37 +85,6 @@ public class DimScreenActor implements OnConfigurationChangedListener {
   private WindowManager windowManager;
   @Nullable private LayoutParams viewParams;
   @Nullable private DimmingOverlayView view;
-  @Nullable private DimScreenDialog dimScreenDialog;
-  private int currentInstructionVisibleTime;
-  private boolean isInstructionDisplayed;
-  private final GestureShortcutMapping gestureShortcutMapping;
-
-  ////////////////////////////////////////////////////////////////////////////////////////////////
-  // Methods
-
-  private final Handler dimmingHandler =
-      new Handler(Looper.getMainLooper()) {
-        @Override
-        public void handleMessage(Message message) {
-          switch (message.what) {
-            case START_DIMMING_MESSAGE -> {
-              currentInstructionVisibleTime = INSTRUCTION_VISIBLE_SECONDS;
-              isInstructionDisplayed = true;
-              sendEmptyMessage(UPDATE_TIMER_MESSAGE);
-            }
-            case UPDATE_TIMER_MESSAGE -> {
-              currentInstructionVisibleTime--;
-              if (currentInstructionVisibleTime > 0) {
-                updateText(currentInstructionVisibleTime);
-                sendEmptyMessageDelayed(UPDATE_TIMER_MESSAGE, TimeUnit.SECONDS.toMillis(1));
-              } else {
-                hideInstructionAndTurnOnDimming();
-              }
-            }
-            default -> {}
-          }
-        }
-      };
 
   /**
    * Checks if dim/brighten screen is supported by the platform.
@@ -170,16 +123,12 @@ public class DimScreenActor implements OnConfigurationChangedListener {
   public DimScreenActor(
       TalkBackService service,
       InitSearchScreenOverlay initSearchScreenOverlay,
-      GestureShortcutMapping gestureShortcutMapping,
       DimScreenNotifier dimScreenNotifier) {
     this.service = service;
     this.initSearchScreenOverlay = initSearchScreenOverlay;
-    this.gestureShortcutMapping = gestureShortcutMapping;
     this.dimScreenNotifier = dimScreenNotifier;
     prefs = SharedPreferencesUtils.getSharedPreferences(service);
     stopFeedback = false;
-
-    dimScreenDialog = new DimScreenDialog(service, this);
   }
 
   public void setPipeline(FeedbackReturner pipeline) {
@@ -198,12 +147,10 @@ public class DimScreenActor implements OnConfigurationChangedListener {
     return isDimmed;
   }
 
-  /**
-   * Turn on screen dimming without setting the shared preference. Used by {@link #resume()} and
-   * {@link DimScreenDialog}
-   */
-  public void makeScreenDim() {
+  public void enableDimming() {
     makeScreenDim(SpeechController.QUEUE_MODE_INTERRUPT);
+    SharedPreferencesUtils.putBooleanPref(
+        prefs, service.getResources(), R.string.pref_dim_when_talkback_enabled_key, true);
   }
 
   private void makeScreenDim(int queueMode) {
@@ -213,25 +160,21 @@ public class DimScreenActor implements OnConfigurationChangedListener {
     if (!isDimmed) {
       isDimmed = true;
       initView();
-      addExitInstructionView();
+      windowManager.addView(view, viewParams);
       FocusIndicatorUtils.setAccessibilityFocusAppearance(
           service,
           service
               .getResources()
               .getDimensionPixelSize(R.dimen.accessibility_focus_highlight_stroke_width),
           Color.BLACK);
-      if (!getShouldShowDialogPref()) {
-        hideInstructionAndTurnOnDimming();
-      } else {
-        startDimmingCount();
-      }
+      HiddenScreenBrightness.lower(service);
       dimScreenNotifier.onScreenDim();
-      announceFeedbackAndUsageHintForScreenDimmed(queueMode);
+      announceScreenDimmed(queueMode);
       requestBrightnessPermission();
       return;
     }
 
-    announceFeedbackAndUsageHintForScreenDimmed(queueMode);
+    announceScreenDimmed(queueMode);
   }
 
   /**
@@ -243,7 +186,7 @@ public class DimScreenActor implements OnConfigurationChangedListener {
         HiddenScreenBrightness.requestPermissionOnce(
             service,
             () -> {
-              if (isDimmed && !isInstructionDisplayed) {
+              if (isDimmed) {
                 HiddenScreenBrightness.lower(service);
               }
             });
@@ -290,12 +233,11 @@ public class DimScreenActor implements OnConfigurationChangedListener {
       // and a video under the curtain no longer kept the screen on. The view still draws black.
       viewParams.format = PixelFormat.TRANSLUCENT;
 
+      viewParams.dimAmount = MAX_DIM_AMOUNT;
+      viewParams.screenBrightness = MIN_BRIGHTNESS;
+      viewParams.buttonBrightness = MIN_BRIGHTNESS;
       view = new DimmingOverlayView(service);
-      view.setTimerLimit(INSTRUCTION_VISIBLE_SECONDS);
     }
-
-    view.setInstruction(exitInstruction());
-
     initCurtainSize();
   }
 
@@ -330,46 +272,9 @@ public class DimScreenActor implements OnConfigurationChangedListener {
     viewParams.height = height;
   }
 
-  private void addExitInstructionView() {
-    viewParams.dimAmount = MAX_DIM_AMOUNT;
-    viewParams.screenBrightness = LayoutParams.BRIGHTNESS_OVERRIDE_NONE;
-    viewParams.buttonBrightness = MIN_BRIGHTNESS;
-    windowManager.addView(view, viewParams);
-    view.showText();
-  }
-
-  private void startDimmingCount() {
-    dimmingHandler.sendEmptyMessage(START_DIMMING_MESSAGE);
-  }
-
-  private void updateText(int secondsLeft) {
-    view.updateSecondsText(secondsLeft);
-  }
-
-  private void hideInstructionAndTurnOnDimming() {
-    viewParams.dimAmount = MAX_DIM_AMOUNT;
-    viewParams.screenBrightness = MIN_BRIGHTNESS;
-    viewParams.buttonBrightness = viewParams.screenBrightness;
-    isInstructionDisplayed = false;
-    view.hideText();
-    updateView();
-    HiddenScreenBrightness.lower(service);
-  }
-
-  public boolean isInstructionDisplayed() {
-    return isInstructionDisplayed;
-  }
-
-  private void updateView() {
-    if (isDimmed) {
-      windowManager.removeViewImmediate(view);
-      windowManager.addView(view, viewParams);
-    }
-  }
-
   public void resume() {
     if (isDimmingEnabled()) {
-      makeScreenDim();
+      makeScreenDim(SpeechController.QUEUE_MODE_INTERRUPT);
     } else {
       // Restores the brightness that Karsa lowered if it stopped while the screen was hidden.
       HiddenScreenBrightness.restore(service);
@@ -388,9 +293,6 @@ public class DimScreenActor implements OnConfigurationChangedListener {
 
   public void suspend() {
     makeScreenBright();
-    if (dimScreenDialog != null) {
-      dimScreenDialog.cancelDialog();
-    }
   }
 
   public void shutdown() {
@@ -405,11 +307,7 @@ public class DimScreenActor implements OnConfigurationChangedListener {
     boolean wasDimmed = isDimmed;
     if (isDimmed) {
       isDimmed = false;
-      isInstructionDisplayed = false;
-
       windowManager.removeViewImmediate(view);
-      dimmingHandler.removeMessages(START_DIMMING_MESSAGE);
-      dimmingHandler.removeMessages(UPDATE_TIMER_MESSAGE);
 
       dimScreenNotifier.onScreenBright();
     }
@@ -435,19 +333,6 @@ public class DimScreenActor implements OnConfigurationChangedListener {
     FocusIndicatorUtils.applyFocusAppearancePreference(service, prefs, service.getResources());
   }
 
-  public boolean getShouldShowDialogPref() {
-    return (dimScreenDialog == null) || dimScreenDialog.getShouldShowDialogPref();
-  }
-
-  public boolean enableDimmingAndShowConfirmDialog() {
-    if (isDimmingEnabled()) {
-      announceFeedbackAndUsageHintForScreenDimmed();
-      return false;
-    }
-
-    return (dimScreenDialog == null) ? false : dimScreenDialog.showDialogThenDimScreen();
-  }
-
   @Override
   public void onConfigurationChanged(Configuration newConfig) {
     if (isDimmed) {
@@ -456,20 +341,11 @@ public class DimScreenActor implements OnConfigurationChangedListener {
     view = null;
     initView();
     if (isDimmed) {
-      if (isInstructionDisplayed) {
-        view.showText();
-      } else {
-        view.hideText();
-      }
       windowManager.addView(view, viewParams);
     }
   }
 
-  private void announceFeedbackAndUsageHintForScreenDimmed() {
-    announceFeedbackAndUsageHintForScreenDimmed(SpeechController.QUEUE_MODE_INTERRUPT);
-  }
-
-  private void announceFeedbackAndUsageHintForScreenDimmed(int queueMode) {
+  private void announceScreenDimmed(int queueMode) {
     pipeline.returnFeedback(
         EVENT_ID_UNTRACKED,
         Part.builder()
@@ -480,43 +356,6 @@ public class DimScreenActor implements OnConfigurationChangedListener {
                     .setOptions(announcementOptions(queueMode))
                     .build())
             .setSound(Feedback.Sound.create(R.raw.screen_hidden)));
-    // Users who turned off the confirmation dialog already know how to show the screen again.
-    if (!getShouldShowDialogPref()) {
-      return;
-    }
-    // The prompt for exiting Hide Screen mode. Need to separate it as a single Speech, instead of a
-    // hint, because it will always be interrupted by window changed event if Hide Screen is
-    // triggered from TalkBack menu or the confirm dialog.
-    pipeline.returnFeedback(
-        EVENT_ID_UNTRACKED,
-        Part.builder()
-            .setSpeech(
-                Speech.builder()
-                    .setAction(Action.SPEAK)
-                    .setText(exitInstruction())
-                    .setOptions(announcementOptions(SpeechController.QUEUE_MODE_QUEUE))
-                    .build()));
-  }
-
-  /**
-   * How to show the screen again, with the user's gestures: from the Backtalk menu if a gesture
-   * opens it, or else with the gesture for hiding and showing the screen, or else where gestures
-   * are assigned.
-   */
-  private String exitInstruction() {
-    String menuGesture =
-        GestureHints.gestureInSentence(
-            service,
-            gestureShortcutMapping,
-            service.getString(R.string.shortcut_value_talkback_breakout));
-    if (menuGesture != null) {
-      return service.getString(
-          R.string.screen_dimming_exit_instruction_line2,
-          menuGesture,
-          service.getString(R.string.shortcut_disable_dimming));
-    }
-    return GestureHints.actionLine(
-        service, gestureShortcutMapping, R.string.shortcut_value_show_hide_screen);
   }
 
   /**
@@ -529,12 +368,6 @@ public class DimScreenActor implements OnConfigurationChangedListener {
         .setQueueMode(queueMode)
         .setFlags(
             FeedbackItem.FLAG_FORCE_FEEDBACK_ALL);
-  }
-
-  @VisibleForTesting
-  @Nullable
-  CharSequence getInstruction() {
-    return view == null ? null : view.getInstruction();
   }
 
   /** Notifies the listener for the status changed of screen. */

@@ -339,8 +339,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini অক্ষম কৰা হৈছে</string>
   <string name="screen_dimmed">স্ক্ৰীনখন লুকুওৱা হৈছে</string>
   <string name="screen_brightness_restored">স্ক্ৰীনখন দেখুৱাই থকা হৈছে</string>
-  <string name="screen_dimming_exit_instruction_line1">Karsaৰ সাধ্য-সুবিধাৰ সেৱাই স্ক্ৰীনখন লুকুৱাইছে</string>
-  <string name="screen_dimming_exit_instruction_line2">এইটো সলনি কৰিবলৈ, Karsaৰ মেনুখন খুলিবলৈ <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> কৰক, \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" বাছনি কৰি দুবাৰ টিপক।</string>
   <string name="shortcut_title_basic_navigation">প্ৰাথমিক নেভিগেশ্বন</string>
   <string name="shortcut_title_system_actions">ছিষ্টেমৰ কাৰ্যসমূহ</string>
   <string name="shortcut_title_reading_control">পঢ়া</string>
@@ -688,8 +686,6 @@
   <string name="no_apps_to_export_labels">লেবেলসমূহ ৰপ্তানি কৰিব পৰা কোনো এপ্লিকেশ্বন বিচাৰি পোৱা নগ’ল।</string>
   <string name="label_choose_app_to_import">লেবেল আমদানি কৰিবৰ বাবে এপ্লিকেশ্বন বাছনি কৰক:</string>
   <string name="label_choose_app_to_export">লেবেলসমূহ ৰপ্তানি কৰিবলৈ এপ্লিকেশ্বন বাছনি কৰক:</string>
-  <string name="dialog_title_dim_screen">স্ক্ৰীনখন লুকুৱাব নেকি?</string>
-  <string name="dialog_message_dim_screen">গোপনীয়তা উন্নত কৰিবলৈ এইটোৱে ডিছপ্লে’ অফ কৰে। কিছুমান সমল তথাপি দেখুওৱা হ’ব পাৰে, যেনে- ডিছপ্লে’খন পুনৰ অন কৰিবলৈ দিয়া বাৰ্তা বা Karsaৰ দৰে দিব্যাংগসকলৰ বাবে থকা সুবিধাসমূহৰ মেনু।</string>
   <string name="button_disable_all_events">আটাইবোৰ অক্ষম কৰক</string>
   <string name="button_enable_all_events">আটাইবোৰ সক্ষম কৰক</string>
   <string name="dialog_title_disable_exploration">“স্পৰ্শৰ দ্বাৰা অন্বেষণ কৰক” অফ কৰিবনে?</string>
@@ -791,8 +787,6 @@
   <string name="title_all_elements_list_button">আটাইবোৰ</string>
   <string name="msg_matches_found">{matches,plural, =0{এইখন স্ক্ৰীনত কোনো মিল পোৱা নগ’ল}=1{# টা মিল}one{# টা মিল}other{# টা মিল}}</string>
   <string name="msg_no_matches">এইখন স্ক্ৰীনত কোনো মিল পোৱা নগ’ল</string>
-  <string name="dialog_title_continuous_reading_mode">একেৰাহে পঢ়িব পৰা ম’ডে কেনেকৈ কাম কৰে</string>
-  <string name="dialog_message_continuous_reading_mode">\"শীৰ্ষৰ পৰা পঢ়ক\" অথবা \"ফ’কাছ কৰা বস্তুৰ পৰা পঢ়ক\" বাছনি কৰাৰ পাছত, পাঠখিনি পঢ়ি থকা অৱস্থাতো আপুনি পূৰ্বৱৰ্তী অথবা পৰৱৰ্তী বস্তুটোলৈ নেভিগে’ট কৰিব পাৰে। এইটোৱে আপোনাক উভতি যাবলৈ অথবা এৰি সহজে আগবাঢ়িবলৈ দিয়ে।\n\nKarsaএ কথা কৈ থকাৰ সময়ত ভলিউম মিলাবলৈ ভলিউম বঢ়োৱা অথবা কমোৱা কীটো টিপক।</string>
   <string name="always_show_this_message_label">এই বাৰ্তাটো সদায় দেখুৱাওক</string>
   <string name="dialog_title_voice_commands">Karsa নিয়ন্ত্ৰণ কৰিবলৈ কণ্ঠস্বৰৰ নিৰ্দেশ ব্যৱহাৰ কৰক</string>
   <string name="dialog_message_voice_commands">আপুনি এয়া কৈ চাব পাৰে:\n\n• প্ৰতিলিপি কৰক\n• ফ’কাছ কৰা বস্তুটোৰ পৰা পঢ়ক\n• [ছেভ] বিচাৰক\n• [ক্ষিপ্ৰতাৰে] কওক\n• Karsaৰ ছেটিং\n\nআটাইবোৰ কণ্ঠস্বৰৰ নিৰ্দেশৰ এখন সূচী পাবলৈ \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" বুলি কওক</string>

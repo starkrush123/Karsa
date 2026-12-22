@@ -75,6 +75,13 @@ class SettingsIndexTest {
   }
 
   @Test
+  fun agentSettingsAreSearchable() {
+    val keys = entries.map { it.key }
+    assertTrue("pref_agent_confirm_switch" in keys)
+    assertTrue("pref_agent_revoke" in keys)
+  }
+
+  @Test
   fun handwritingSettingsAreSearchable() {
     val keys = entries.map { it.key }
     assertTrue("hw_standalone" in keys)

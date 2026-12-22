@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini अफ गरिएको छ</string>
   <string name="screen_dimmed">स्क्रिन लुकाइयो</string>
   <string name="screen_brightness_restored">स्क्रिन देखाउँदै</string>
-  <string name="screen_dimming_exit_instruction_line1">Karsa नामक पहुँचसम्बन्धी सेवाले स्क्रिन लुकाएको छ</string>
-  <string name="screen_dimming_exit_instruction_line2">यो परिवर्तन गर्नका लागि Karsa मेनु खोल्न <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> त्यसपछि \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" चयन गरेर डबल ट्याप गर्नुहोस्।</string>
   <string name="shortcut_title_basic_navigation">आधारभूत नेभिगेसन</string>
   <string name="shortcut_title_system_actions">सिस्टमसम्बन्धी कारबाहीहरू</string>
   <string name="shortcut_title_reading_control">पढेर सुनाउने सुविधा</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">लेबलहरू निर्यात गर्न कुनै पनि एपहरू भेट्टिएनन्।</string>
   <string name="label_choose_app_to_import">लेबलहरू इम्पोर्ट गर्न एप छनौट गर्नुहोस्:</string>
   <string name="label_choose_app_to_export">लेबलहरू निर्यात गर्न एपहरू छनौट गर्नुहोस्:</string>
-  <string name="dialog_title_dim_screen">स्क्रिन लुकाउने हो?</string>
-  <string name="dialog_message_dim_screen">यो विकल्पले गोपनीयता सुरक्षित राख्न डिस्प्ले अफ गर्छ। केही सामग्री अझै पनि देखाइन सक्छन्, जस्तै, डिस्प्ले फेरि अन गर्ने म्यासेज वा Karsa जस्ता सर्वसुलभता कायम गर्ने सुविधाका मेनुहरू।</string>
   <string name="button_disable_all_events">सबैलाई असक्षम पार्नुहोस्</string>
   <string name="button_enable_all_events">सबैलाई सक्षम पार्नुहोस्</string>
   <string name="dialog_title_disable_exploration">“छोएर अन्वेषण” बन्द गर्ने?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">सबै</string>
   <string name="msg_matches_found">{matches,plural, =0{यो स्क्रिनमा कुनै पनि मिल्दो परिणाम भेटिएन}=1{# मिल्दोजुल्दो परिणाम}other{# वटा मिल्दाजुल्दा परिणामहरू}}</string>
   <string name="msg_no_matches">यो स्क्रिनमा कुनै मिल्दो परिणाम फेला परेन</string>
-  <string name="dialog_title_continuous_reading_mode">\"निरन्तर पढाइ\" मोडले काम गर्ने तरिकाहरू</string>
-  <string name="dialog_message_continuous_reading_mode">तपाईं कुनै लेख पढिरहेका बेला \"सिरानबाट पढ्नुहोस्\" वा \"फोकस गरिएको वस्तुबाट पढ्नुहोस्\" चयन गरी अघिल्लो वा अर्को सामग्रीमा जान सक्नुहुन्छ। यसले तपाईंलाई सजिलैसँग पछाडि जान वा अगाडि बढ्न दिन्छ।\n\nKarsa ले बोलेका बेला यसको भोल्युम मिलाउन भोल्युम बढाउने बटन वा भोल्युम कम गर्ने बटन थिच्नुहोस्।</string>
   <string name="always_show_this_message_label">यो म्यासेज सधैँ देखाउनुहोस्</string>
   <string name="dialog_title_voice_commands">Karsa नियन्त्रण गर्न बोलेर दिइने निर्देशनहरू प्रयोग गर्नुहोस्</string>
   <string name="dialog_message_voice_commands">तपाईं निम्न कुराहरू भन्न सक्नुहुन्छ:\n\n• कपी गर\n• फोकस गरिएको वस्तुको जानकारी पढ\n• [save] फेला पार\n• [faster] बोल\n• Karsa का सेटिङ\n\nबोलेर दिइने सबै निर्देशनहरूको सूची हेर्न \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" भन्नुहोस्</string>

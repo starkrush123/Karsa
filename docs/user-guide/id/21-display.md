@@ -24,7 +24,6 @@ Untuk menyembunyikan layar:
 
 1. Buka Menu Karsa. Lihat [](#commands).
 2. Pilih **Sembunyikan atau tampilkan layar**.
-3. Di dialog **Sembunyikan layar?**, pilih **Oke**.
 
 Karsa mengucapkan "Layar disembunyikan" dan memutar suara. Untuk menampilkan layar kembali, pilih **Sembunyikan atau tampilkan layar** di Menu Karsa lagi. Karsa mengucapkan "Menampilkan layar".
 
@@ -33,9 +32,7 @@ Anda juga dapat menyembunyikan dan menampilkan layar dengan:
 - Perintah **Sembunyikan atau tampilkan layar**, di kelompok perintah **Karsa**, yang dapat Anda tetapkan ke gerakan atau pintasan keyboard. Lihat [](#commands).
 - Kontrol pembacaan **Sembunyikan layar**, nonaktif secara default. Aktifkan di **Kontrol pembacaan**, lalu geser ke atas atau ke bawah untuk menyembunyikan atau menampilkan layar.
 
-Agar dialog tidak muncul setiap kali, matikan **Selalu tampilkan peringatan ini** di dialog tersebut. Karsa kemudian hanya mengucapkan "Layar disembunyikan", tanpa petunjuk cara menampilkan layar kembali.
-
-Dengan izin **Ubah setelan sistem**, Karsa juga menurunkan kecerahan layar ke tingkat minimum saat layar disembunyikan, dan mengembalikannya saat layar ditampilkan kembali. Saat pertama kali Anda menyembunyikan layar tanpa izin tersebut, Karsa membuka layar Android untuk mengizinkannya.
+Jika Anda belum memberi izin **Ubah setelan sistem**, Karsa memintanya saat pertama kali Anda menyembunyikan layar. Karsa menggunakan Shizuku jika tersedia atau membuka setelan izin Android. Dengan izin ini, Karsa menurunkan kecerahan ke tingkat minimum lalu mengembalikannya saat Anda menampilkan layar lagi.
 
 Catatan: Layar tetap tersembunyi setelah Karsa dimulai ulang. Fitur sembunyikan layar tidak tersedia saat ponsel terkunci. Sebelum Android 14, deskripsi gambar tidak tersedia saat layar disembunyikan.
 

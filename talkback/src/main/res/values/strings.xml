@@ -2392,15 +2392,6 @@
     -->
     <string name="screen_brightness_restored">Showing screen</string>
 
-    <!--
-      Text that is temporary displayed on the screen when user chose screen dimming option. [CHAR_LIMIT=NONE]
-    -->
-    <string name="screen_dimming_exit_instruction_line1">Karsa accessibility service has hidden the screen</string>
-    <!--
-      Text that is temporary displayed on the screen for showing the screen from hidden mode. [CHAR_LIMIT=NONE]
-    -->
-    <string name="screen_dimming_exit_instruction_line2">To change this, <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> to open the Karsa menu, select \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\", then double-tap.</string>
-
     <!-- Category for shortcuts related to basic navigation. [CHAR_LIMIT=40] -->
     <string name="shortcut_title_basic_navigation">Basic Navigation</string>
     <!-- Category for shortcuts related to system actions. [CHAR_LIMIT=40] -->
@@ -4900,11 +4891,6 @@
     <string name="label_choose_app_to_import">Choose application to import labels:</string>
     <string name="label_choose_app_to_export">Choose application to export labels:</string>
 
-    <!-- Title for the alert shown when a user attempts to set option that turns the phone screen dark to provide provide privacy. [CHAR_LIMIT=50] -->
-    <string name="dialog_title_dim_screen">Hide screen?</string>
-    <!-- Message for the alert shown when a user attempts to set option that turns the phone screen dark to provide provide privacy. [CHAR_LIMIT=NONE] -->
-    <string name="dialog_message_dim_screen">This turns off the display to improve privacy. Some content may still be shown, like messages for turning the display back on, or menus for accessibility features like Karsa.</string>
-
 
 
 
@@ -5286,10 +5272,6 @@
   <!-- String to speak to users. If no matches are found, TalkBack should announce it. -->
   <string name="msg_no_matches">No matches on this screen</string>
 
-  <!-- Title for continuous reading mode tutorial read from top/next -->
-  <string name="dialog_title_continuous_reading_mode">How continuous reading works</string>
-  <!-- Message for continuous reading mode tutorial, lists available gestures. -->
-  <string name="dialog_message_continuous_reading_mode">After selecting \"Read from top\" or \"Read from focused item\", you can still navigate to the previous or next item while the text is being read. This lets you go back or skip ahead with ease.\n\nTo adjust the volume while Karsa speaks, press the volume up or volume down key.</string>
   <!-- Checkbox text for always displaying the dialog -->
   <string name="always_show_this_message_label">Always show this message</string>
 

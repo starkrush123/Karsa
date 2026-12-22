@@ -343,8 +343,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini není aktivní</string>
   <string name="screen_dimmed">Obrazovka byla skryta</string>
   <string name="screen_brightness_restored">Obrazovka se zobrazuje</string>
-  <string name="screen_dimming_exit_instruction_line1">Služba usnadnění Karsa skryla obrazovku</string>
-  <string name="screen_dimming_exit_instruction_line2">Pokud to chcete změnit, gestem %1$s otevřete nabídku Karsa, vyberte položku %2$s a potom dvakrát klepněte.</string>
   <string name="shortcut_title_basic_navigation">Základní navigace</string>
   <string name="shortcut_title_system_actions">Akce systému</string>
   <string name="shortcut_title_reading_control">Čtení</string>
@@ -692,8 +690,6 @@
   <string name="no_apps_to_export_labels">Nebyly nalezeny žádné aplikace k exportování štítků.</string>
   <string name="label_choose_app_to_import">Vyberte aplikaci k importování štítků:</string>
   <string name="label_choose_app_to_export">Zvolte aplikaci, do které budou exportovány štítky:</string>
-  <string name="dialog_title_dim_screen">Skrýt obrazovku?</string>
-  <string name="dialog_message_dim_screen">Obrazovka se vypne, aby bylo posíleno vaše soukromí. Může se zobrazovat určitý obsah, například tlačítka k opětovnému zapnutí obrazovky nebo nabídky funkcí pro usnadnění přístupu, jako je Karsa.</string>
   <string name="button_disable_all_events">Deaktivovat vše</string>
   <string name="button_enable_all_events">Aktivovat vše</string>
   <string name="dialog_title_disable_exploration">Vypnout Prozkoumání dotykem?</string>
@@ -795,8 +791,6 @@
   <string name="title_all_elements_list_button">Vše</string>
   <string name="msg_matches_found">{matches,plural, =0{Na této obrazovce nejsou žádné shody}=1{# shoda}few{# shody}many{# shody}other{# shod}}</string>
   <string name="msg_no_matches">Na této obrazovce nejsou žádné shody</string>
-  <string name="dialog_title_continuous_reading_mode">Jak funguje nepřetržité čtení</string>
-  <string name="dialog_message_continuous_reading_mode">Když vyberete Číst shora nebo Přečíst od zaměřené položky, můžete během čtení textu stále přejít na předchozí nebo další položku. Budete se tak moci snadno vrátit zpět nebo přeskočit dopředu.\n\nHlasitost funkce Karsa můžete změnit pomocí tlačítek pro zvýšení nebo snížení hlasitosti.</string>
   <string name="always_show_this_message_label">Vždy zobrazovat tuto zprávu</string>
   <string name="dialog_title_voice_commands">Ovládání aplikace Karsa pomocí hlasových příkazů</string>
   <string name="dialog_message_voice_commands">Můžete říct třeba:\n\n• Kopírovat\n• Přečíst od zaměřené položky\n• Najít [uloženou položku]\n• Mluvit [rychleji]\n• Nastavení Karsa\n\nSeznam všech hlasových příkazů vyvoláte příkazem „%1$s“.</string>

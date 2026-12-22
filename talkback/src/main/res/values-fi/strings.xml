@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini on poistettu käytöstä</string>
   <string name="screen_dimmed">Näyttö piilotettu</string>
   <string name="screen_brightness_restored">Näyttö näkyvillä</string>
-  <string name="screen_dimming_exit_instruction_line1">Karsan esteettömyyspalvelu on piilottanut näytön</string>
-  <string name="screen_dimming_exit_instruction_line2">Jos haluat muuttaa valinnan, <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> avataksesi Karsa-valikon, valitse \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" ja kaksoisnapauta.</string>
   <string name="shortcut_title_basic_navigation">Perusnavigointi</string>
   <string name="shortcut_title_system_actions">Järjestelmän toiminnot</string>
   <string name="shortcut_title_reading_control">Lukeminen</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">Sovelluksia ei löytynyt tunnisteiden viemistä varten.</string>
   <string name="label_choose_app_to_import">Valitse sovellus tunnisteiden tuomista varten:</string>
   <string name="label_choose_app_to_export">Valitse sovellus tunnisteiden viemiseen:</string>
-  <string name="dialog_title_dim_screen">Piilotetaanko näyttö?</string>
-  <string name="dialog_message_dim_screen">Tämä laittaa näytön pois päältä yksityisyyden parantamiseksi. Osa sisällöstä saattaa silti näkyä, esimerkiksi näytön uudelleenkäynnistämistä koskevat viestit tai saavutettavuusominaisuuksien (esim. Karsan) valikot.</string>
   <string name="button_disable_all_events">Poista kaikki käytöstä</string>
   <string name="button_enable_all_events">Ota kaikki käyttöön</string>
   <string name="dialog_title_disable_exploration">Poistetaanko kosketuksella tutkiminen käytöstä?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">Kaikki</string>
   <string name="msg_matches_found">{matches,plural, =0{Ei vastaavuuksia tässä näkymässä}=1{# vastaavuus}other{# vastaavuutta}}</string>
   <string name="msg_no_matches">Ei tuloksia tällä näytöllä</string>
-  <string name="dialog_title_continuous_reading_mode">Miten jatkuva lukeminen toimii</string>
-  <string name="dialog_message_continuous_reading_mode">Kun olet valinnut \"Lue alusta alkaen\" tai \"Lue korostetusta kohteesta\", voit edelleen siirtyä edelliseen tai seuraavaan kohtaan samalla kun tekstiä luetaan. Tämä helpottaa eteen- ja taaksepäin siirtymistä.\n\nVoit säätää Karsan äänenvoimakkuutta lukemisen aikana äänenvoimakkuuden lisäys- ja vähennyspainikkeilla.</string>
   <string name="always_show_this_message_label">Näytä tämä viesti aina</string>
   <string name="dialog_title_voice_commands">Ohjaa Karsata äänikomennoilla</string>
   <string name="dialog_message_voice_commands">Kokeile vaikka näitä:\n\n• Kopioi\n• Lue korostetusta kohteesta alkaen\n• Etsi [tallennus]\n• Puhu [nopeammin]\n• Karsa-asetukset\n\nSano \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\", niin näet kaikki mahdolliset komennot</string>

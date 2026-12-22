@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">‏Gemini غیر فعال ہے</string>
   <string name="screen_dimmed">اسکرین چھپا دی گئی</string>
   <string name="screen_brightness_restored">اسکرین دکھا رہا ہے</string>
-  <string name="screen_dimming_exit_instruction_line1">‏Karsa کی ایکسیسبیلٹی سروس نے اسکرین کو چھپا دیا ہے</string>
-  <string name="screen_dimming_exit_instruction_line2">‏اسے تبدیل کرنے کے لیے ، <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> Karsa مینو کھولنے کے لیے <xliff:g id="menu item" example="show screen">%2$s</xliff:g> منتخب کریں، پھر دو بار تھپتھپائیں۔</string>
   <string name="shortcut_title_basic_navigation">بنیادی نیویگیشن</string>
   <string name="shortcut_title_system_actions">سسٹم کی کارروائیاں</string>
   <string name="shortcut_title_reading_control">پڑھنا</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">لیبلز برآمد کرنے کے لیے کوئی ایپلیکیشن نہیں پایا گيا۔</string>
   <string name="label_choose_app_to_import">لیبلز درآمد کرنے کیلئے ایپلیکیشن منتخب کریں:</string>
   <string name="label_choose_app_to_export">لیبلز برآمد کرنے کیلئے ایپلیکیشن منتخب کریں:</string>
-  <string name="dialog_title_dim_screen">اسکرین چھپائیں؟</string>
-  <string name="dialog_message_dim_screen">‏یہ رازداری کو بہتر بنانے کے ليے ڈسپلے کو آف کرتا ہے۔ کچھ مواد اب بھی دکھایا جا سکتا ہے، جیسے ڈسپلے کو دوبارہ آن کرنے کے لیے پیغامات، یا Karsa جیسی ایکسیسبیلٹی خصوصیات کے لیے مینوز۔</string>
   <string name="button_disable_all_events">تمام کو غیر فعال کریں</string>
   <string name="button_enable_all_events">تمام کو فعال کریں</string>
   <string name="dialog_title_disable_exploration">ٹچ کرکے دریافت کریں کو غیر فعال کریں؟</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">سبھی</string>
   <string name="msg_matches_found">{matches,plural, =0{اس اسکرین پر کوئی مماثل نہیں ہے}=1{# مماثلت}other{# مماثلتیں}}</string>
   <string name="msg_no_matches">اس اسکرین پر کوئی مماثل نہیں ہے</string>
-  <string name="dialog_title_continuous_reading_mode">مسلسل پڑھنا کیسے کام کرتا ہے</string>
-  <string name="dialog_message_continuous_reading_mode">‏\"اوپر سے پڑھیں\" یا \"فوکس کردہ آئٹم سے پڑھیں\" کو منتخب کرنے کے بعد، آپ ٹیکسٹ کے پڑھے جانے کے وقت بھی پچھلے یا اگلے آئٹم پر نیویگیٹ کر سکتے ہیں۔ اس سے آپ کو آسانی کے ساتھ پیچھے جانے یا آگے جانے کی سہولت ملتی ہے۔\n\n‏Karsa کے بولنے کے دوران والیوم کو ایڈجسٹ کرنے کے لیے والیوم بڑھائیں یا والیوم کم کریں کلید دبائیں۔</string>
   <string name="always_show_this_message_label">ہمیشہ یہ پیغام دکھائیں</string>
   <string name="dialog_title_voice_commands">‏Karsa کو کنٹرول کرنے کیلئے صوتی کمانڈز کا استعمال کریں</string>
   <string name="dialog_message_voice_commands">‏یہاں کچھ ایسی چیزیں ہیں جنہیں آپ کہہ سکتے ہیں:\n\n• کاپی کریں\n• فوکس کردہ آئٹم سے پڑھیں\n• تلاش کریں [محفوظ کریں]\n• بولیں [زیادہ تیزی سے]\n• Karsa کی ترتیبات\n\nتمام صوتی کمانڈز کی فہرست کے لیے \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" کہیں</string>

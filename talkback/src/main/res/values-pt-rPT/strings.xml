@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">O Gemini está desativado</string>
   <string name="screen_dimmed">Ecrã oculto</string>
   <string name="screen_brightness_restored">A mostrar o ecrã</string>
-  <string name="screen_dimming_exit_instruction_line1">O serviço de acessibilidade do Karsa ocultou o ecrã</string>
-  <string name="screen_dimming_exit_instruction_line2">Para alterar esta definição, <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> para abrir o menu do Karsa, selecione \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" e, em seguida, toque duas vezes.</string>
   <string name="shortcut_title_basic_navigation">Navegação básica</string>
   <string name="shortcut_title_system_actions">Ações do sistema</string>
   <string name="shortcut_title_reading_control">Leitura</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">Não foram encontradas aplicações para exportar etiquetas.</string>
   <string name="label_choose_app_to_import">Selecionar app para importar etiquetas:</string>
   <string name="label_choose_app_to_export">Escolha a app para exportar etiquetas:</string>
-  <string name="dialog_title_dim_screen">Ocultar o ecrã?</string>
-  <string name="dialog_message_dim_screen">Esta opção desativa o ecrã para melhorar a privacidade. Algum conteúdo pode continuar a ser apresentado, como mensagens para voltar a ligar o ecrã ou menus de funcionalidades de acessibilidade, como o Karsa.</string>
   <string name="button_disable_all_events">Desativar tudo</string>
   <string name="button_enable_all_events">Ativar tudo</string>
   <string name="dialog_title_disable_exploration">Desativar a funcionalidade Explorar através do toque?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">Tudo</string>
   <string name="msg_matches_found">{matches,plural, =0{Sem correspondências neste ecrã}=1{# correspondência}other{# correspondências}}</string>
   <string name="msg_no_matches">Sem correspondências neste ecrã</string>
-  <string name="dialog_title_continuous_reading_mode">Como funciona a leitura contínua</string>
-  <string name="dialog_message_continuous_reading_mode">Depois de selecionar \"Ler do início\" ou \"Ler a partir do item focado\", pode continuar a navegar para o item anterior ou seguinte enquanto o texto está a ser lido. Esta opção permite-lhe retroceder ou avançar com facilidade.\n\nPara ajustar o volume enquanto o Karsa fala, prima a tecla de aumentar ou diminuir volume.</string>
   <string name="always_show_this_message_label">Mostrar sempre esta mensagem</string>
   <string name="dialog_title_voice_commands">Use comandos de voz para controlar o Karsa</string>
   <string name="dialog_message_voice_commands">Veja algumas coisas que pode dizer:\n\n• Copiar\n• Ler a partir do item focado\n• Localizar [guardar]\n• Falar [mais rapidamente]\n• Definições do Karsa\n\nDiga \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" para ver uma lista de todos os comandos de voz</string>

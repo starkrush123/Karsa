@@ -341,8 +341,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini 已停用</string>
   <string name="screen_dimmed">已隐藏屏幕画面</string>
   <string name="screen_brightness_restored">已显示屏幕画面</string>
-  <string name="screen_dimming_exit_instruction_line1">Karsa 无障碍服务已将屏幕画面隐藏</string>
-  <string name="screen_dimming_exit_instruction_line2">如需更改，请使用 <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> 打开 Karsa 菜单，接着选择“<xliff:g id="menu item" example="show screen">%2$s</xliff:g>”，然后双击。</string>
   <string name="shortcut_title_basic_navigation">基本导航操作</string>
   <string name="shortcut_title_system_actions">系统操作</string>
   <string name="shortcut_title_reading_control">朗读</string>
@@ -690,8 +688,6 @@
   <string name="no_apps_to_export_labels">找不到可用于导出标签的应用。</string>
   <string name="label_choose_app_to_import">选择要用于导入标签的应用：</string>
   <string name="label_choose_app_to_export">选择应用以导出标签：</string>
-  <string name="dialog_title_dim_screen">要隐藏屏幕画面吗？</string>
-  <string name="dialog_message_dim_screen">此操作会关闭屏幕来更好地保护您的隐私。不过，部分内容可能仍会显示，例如关于重新开启屏幕的消息，或 Karsa 等无障碍功能的菜单。</string>
   <string name="button_disable_all_events">全部停用</string>
   <string name="button_enable_all_events">全部启用</string>
   <string name="dialog_title_disable_exploration">要停用“触摸浏览”功能吗？</string>
@@ -793,8 +789,6 @@
   <string name="title_all_elements_list_button">全部</string>
   <string name="msg_matches_found">{matches,plural, =0{这个界面中没有匹配项}=1{# 个匹配项}other{# 个匹配项}}</string>
   <string name="msg_no_matches">这个屏幕上没有匹配项</string>
-  <string name="dialog_title_continuous_reading_mode">持续朗读功能的运作方式</string>
-  <string name="dialog_message_continuous_reading_mode">选择“从顶部开始朗读”或“从聚焦的项开始朗读”后，您依然可以在系统朗读文字的同时前往上一项或下一项。您可以使用这项功能轻松返回或跳过某项内容。\n\n若要在 Karsa 朗读的同时调整音量，请按音量调高按钮或音量调低按钮。</string>
   <string name="always_show_this_message_label">始终显示此消息</string>
   <string name="dialog_title_voice_commands">使用语音指令控制 Karsa</string>
   <string name="dialog_message_voice_commands">您可以试着说下面几个指令：\n\n• 复制\n• 从聚焦的项开始朗读\n• 查找 [保存]\n• 朗读 [速度加快]\n• Karsa 设置\n\n说“<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>”即可查看所有语音指令的列表</string>

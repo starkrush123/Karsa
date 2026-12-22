@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini отключён.</string>
   <string name="screen_dimmed">Экран затемнён</string>
   <string name="screen_brightness_restored">Затемнение экрана выключено</string>
-  <string name="screen_dimming_exit_instruction_line1">Сервис специальных возможностей Karsa скрыл экран.</string>
-  <string name="screen_dimming_exit_instruction_line2">Для изменения этой настройки %1$s, чтобы открыть меню Karsa, найдите пункт \"%2$s\" и нажмите его два раза.</string>
   <string name="shortcut_title_basic_navigation">Основная навигация</string>
   <string name="shortcut_title_system_actions">Действия в системе</string>
   <string name="shortcut_title_reading_control">Чтение</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">Приложение для экспорта ярлыков отсутствует.</string>
   <string name="label_choose_app_to_import">Выберите приложение для импорта ярлыков:</string>
   <string name="label_choose_app_to_export">Выберите приложение для экспорта ярлыков:</string>
-  <string name="dialog_title_dim_screen">Защитить экран?</string>
-  <string name="dialog_message_dim_screen">Экран будет затемнён для более надёжной защиты конфиденциальности. Однако по-прежнему могут показываться сообщения о включении экрана, меню специальных возможностей, таких как Karsa, и некоторый другой контент.</string>
   <string name="button_disable_all_events">Отключить все</string>
   <string name="button_enable_all_events">Включить все</string>
   <string name="dialog_title_disable_exploration">Отключить Изучение касанием?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">Все</string>
   <string name="msg_matches_found">{matches,plural, =0{На этом экране совпадений нет}=1{# совпадение}one{# совпадение}few{# совпадения}many{# совпадений}other{# совпадения}}</string>
   <string name="msg_no_matches">Нет совпадений на этом экране</string>
-  <string name="dialog_title_continuous_reading_mode">Как работает режим непрерывного чтения</string>
-  <string name="dialog_message_continuous_reading_mode">Выбрав \"Читать с начала\" или \"Читать с выделенного объекта\", вы по-прежнему можете переходить к следующим и предыдущим элементам во время озвучивания текста.\n\nЧтобы сделать Karsa тише или громче, используйте кнопки увеличения и уменьшения громкости.</string>
   <string name="always_show_this_message_label">Всегда показывать это сообщение</string>
   <string name="dialog_title_voice_commands">Используйте голосовые команды для управления Karsa</string>
   <string name="dialog_message_voice_commands">Примеры голосовых команд:\n\n• \"Скопируй\".\n• \"Озвучь с выделенного объекта\".\n• \"Найди [слово]\"\n• \"Говори [быстрее]\".\n• \"Настройки Karsa\".\n\nПроизнесите \"%1$s\", чтобы получить список всех доступных команд.</string>

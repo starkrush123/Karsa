@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini-г идэвхгүй болгосон</string>
   <string name="screen_dimmed">Дэлгэцийг нуусан</string>
   <string name="screen_brightness_restored">Дэлгэцийг харуулж байна</string>
-  <string name="screen_dimming_exit_instruction_line1">Karsa хандалтын үйлчилгээ дэлгэцийг нуусан байна</string>
-  <string name="screen_dimming_exit_instruction_line2">Үүнийг өөрчлөхийн тулд Karsa цэсийг <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> нээж \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\"-г сонгоод дараа нь хоёр товшино уу.</string>
   <string name="shortcut_title_basic_navigation">Үндсэн шилжилт</string>
   <string name="shortcut_title_system_actions">Системийн үйлдлүүд</string>
   <string name="shortcut_title_reading_control">Унших</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">Шошго экспортлох апп олдсонгүй.</string>
   <string name="label_choose_app_to_import">Шошго импортлох апп сонгоно уу:</string>
   <string name="label_choose_app_to_export">Шошго экспортлох апп сонгох:</string>
-  <string name="dialog_title_dim_screen">Дэлгэцийг нуух уу?</string>
-  <string name="dialog_message_dim_screen">Энэ нь нууцлалыг сайжруулахын тулд дэлгэцийг унтраана. Дэлгэцийг дахин асаахад зориулсан мессеж, Karsa гэх мэт хандалтын онцлогуудын цэс зэрэг зарим контент харагдсан хэвээр байж болно.</string>
   <string name="button_disable_all_events">Бүгдийг цуцлах</string>
   <string name="button_enable_all_events">Бүгдийг идэвхжүүлэх</string>
   <string name="dialog_title_disable_exploration">Хүрэлтээр судлахыг идэвхгүй болгох уу?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">Бүгд</string>
   <string name="msg_matches_found">{matches,plural, =0{Энэ дэлгэц дээр ямар ч таарц байхгүй}=1{# таарц}other{# таарц}}</string>
   <string name="msg_no_matches">Энэ дэлгэцэд тохирох сонголт алга</string>
-  <string name="dialog_title_continuous_reading_mode">Үргэлжлүүлэн унших хэрхэн ажилладаг вэ?</string>
-  <string name="dialog_message_continuous_reading_mode">\"Дээрээс унших\" эсвэл \"Сонгосон зүйлээс унших\"-ыг сонгосны дараа та текстийг уншиж байхад өмнөх эсвэл дараагийн зүйл рүү шилжих боломжтой хэвээр байна. Энэ нь танд хялбархан буцах эсвэл алгасах боломжийг олгодог.\n\nKarsa-г ярьж байхад дууны түвшнийг тохируулахын тулд дууны түвшнийг нэмэх эсвэл дууны түвшнийг багасгах товчийг дарна уу.</string>
   <string name="always_show_this_message_label">Энэ мессежийг байнга харуулах</string>
   <string name="dialog_title_voice_commands">Karsa-г хянахын тулд дуут тушаал ашиглах</string>
   <string name="dialog_message_voice_commands">Та дараах зүйлсийг хэлж болно:\n\n• Хуулах\n• Сонгосон зүйлээс унших\n• [Хадгалах]-ыг олох\n• [Илүү хурдан] ярих\n• Karsa-н тохиргоо\n\nБүх дуут тушаалын жагсаалтыг авах бол \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" гэж хэлнэ үү</string>

@@ -1556,8 +1556,7 @@ public class SelectorController implements UserInputEventListener {
         announceSetting(eventId, description, descriptionAndHint.hint);
       }
       if (showOverlay) {
-        if (actorState.getDimScreen().isDimmingEnabled()
-            && !actorState.getDimScreen().isInstructionDisplayed()) {
+        if (actorState.getDimScreen().isDimmingEnabled()) {
           LogUtils.d(TAG, "Hide the UI if the screen is dimming.");
         } else {
           showQuickMenuOverlay(eventId, description);
@@ -2250,9 +2249,7 @@ public class SelectorController implements UserInputEventListener {
               ? context.getString(R.string.ai_actions_hint)
               : getAdjustSelectedSettingGestures());
     }
-    if (showOverlay
-        && !(actorState.getDimScreen().isDimmingEnabled()
-            && !actorState.getDimScreen().isInstructionDisplayed())) {
+    if (showOverlay && !actorState.getDimScreen().isDimmingEnabled()) {
       showQuickMenuOverlay(eventId, control.getTitle());
     }
   }
@@ -4114,10 +4111,7 @@ public class SelectorController implements UserInputEventListener {
           getAdjustSelectedSettingGestures());
       showQuickMenuActionOverlay(eventId, state);
     } else {
-      // Dims the screen.
       pipeline.returnFeedback(eventId, Feedback.dimScreen(DIM));
-      // TODO Speaks the usage hint when dim screen dialog is dismissed.
-      showQuickMenuActionOverlay(eventId, context.getString(R.string.shortcut_enable_dimming));
     }
   }
 

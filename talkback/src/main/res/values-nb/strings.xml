@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini er slått av</string>
   <string name="screen_dimmed">Skjermen er skjult</string>
   <string name="screen_brightness_restored">Skjermen vises</string>
-  <string name="screen_dimming_exit_instruction_line1">Skjermen er skjult av tilgjengelighetstjenesten for Karsa</string>
-  <string name="screen_dimming_exit_instruction_line2">For å endre dette, <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> for å åpne Karsa-menyen, velg «<xliff:g id="menu item" example="show screen">%2$s</xliff:g>», og dobbelttrykk.</string>
   <string name="shortcut_title_basic_navigation">Generell navigering</string>
   <string name="shortcut_title_system_actions">Systemhandlinger</string>
   <string name="shortcut_title_reading_control">Lesing</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">Finner ingen programmer for å eksportere etiketter.</string>
   <string name="label_choose_app_to_import">Velg et program for å importere etiketter:</string>
   <string name="label_choose_app_to_export">Velg en app for å eksportere etiketter:</string>
-  <string name="dialog_title_dim_screen">Vil du skjule skjermen?</string>
-  <string name="dialog_message_dim_screen">Dette slår av skjermen for å forbedre personvernet. Noe innhold kan fortsatt vises, for eksempel meldinger om å slå på skjermen igjen eller menyer for tilgjengelighetsfunksjoner som Karsa.</string>
   <string name="button_disable_all_events">Slå av alle</string>
   <string name="button_enable_all_events">Slå på alle</string>
   <string name="dialog_title_disable_exploration">Vil du slå av berøringsutforskning?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">Alle</string>
   <string name="msg_matches_found">{matches,plural, =0{Ingen treff på denne skjermen}=1{# treff}other{# treff}}</string>
   <string name="msg_no_matches">Ingen treff på denne skjermen</string>
-  <string name="dialog_title_continuous_reading_mode">Slik fungerer kontinuerlig lesing</string>
-  <string name="dialog_message_continuous_reading_mode">Når du har valgt «Les fra toppen» eller «Les fra det uthevede elementet», kan du fortsatt navigere til forrige eller neste element mens teksten leses. Dermed blir det lett å gå tilbake eller hoppe fremover.\n\nFor å justere volumet mens Karsa snakker, trykk på volum opp- eller volum ned-knappen.</string>
   <string name="always_show_this_message_label">Vis alltid denne meldingen</string>
   <string name="dialog_title_voice_commands">Bruk talekommandoer for å kontrollere Karsa</string>
   <string name="dialog_message_voice_commands">Her er noen ting du kan si:\n\n• Kopiér\n• Les fra det uthevede elementet\n• Finn [lagring]\n• Snakk [raskere]\n• Karsa-innstillinger\n\nSi «<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>» for å få en liste over alle talekommandoene.</string>

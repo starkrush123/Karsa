@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini je onemogućen</string>
   <string name="screen_dimmed">Ekran je sakriven</string>
   <string name="screen_brightness_restored">Prikazivanje ekrana</string>
-  <string name="screen_dimming_exit_instruction_line1">Usluga pristupačnosti aplikacije Karsa je sakrila ekran</string>
-  <string name="screen_dimming_exit_instruction_line2">Da promijenite ovo, <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> da otvorite meni Karsaa, odaberite \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\", a zatim dodirnite dvaput.</string>
   <string name="shortcut_title_basic_navigation">Osnovna navigacija</string>
   <string name="shortcut_title_system_actions">Radnje sistema</string>
   <string name="shortcut_title_reading_control">Čitanje</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">Nije pronađena aplikacija za izvoz oznaka.</string>
   <string name="label_choose_app_to_import">Odaberite aplikaciju za uvoz oznaka:</string>
   <string name="label_choose_app_to_export">Odaberite aplikaciju za izvoz oznake:</string>
-  <string name="dialog_title_dim_screen">Sakriti ekran?</string>
-  <string name="dialog_message_dim_screen">Ovo isključuje ekran radi poboljšanja privatnosti. I dalje se mogu prikazivati određeni sadržaji, npr. poruke za ponovno uključivanje ekrana, ili meniji za funkcije pristupačnosti, npr. Karsa.</string>
   <string name="button_disable_all_events">Onemogući sve</string>
   <string name="button_enable_all_events">Omogući sve</string>
   <string name="dialog_title_disable_exploration">Želite li onemogućiti Istraživanje dodirom?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">Sve</string>
   <string name="msg_matches_found">{matches,plural, =0{Nema podudaranja na ekranu}=1{# podudaranje}one{# podudaranje}few{# podudaranja}other{# podudaranja}}</string>
   <string name="msg_no_matches">Nema podudaranja na ovom ekranu</string>
-  <string name="dialog_title_continuous_reading_mode">Kako funkcionira neprekidno čitanje</string>
-  <string name="dialog_message_continuous_reading_mode">Nakon što odaberete \"Čitanje od vrha\" ili \"Čitanje od fokusirane stavke\", i dalje se možete kretati na prethodnu ili sljedeću stavku za vrijeme čitanja teksta. Na ovaj način se možete lako vratiti ili preskočiti sadržaj.\n\nDa podesite jačinu zvuka dok Karsa govori, pritisnite dugme za pojačavanje ili stišavanje zvuka.</string>
   <string name="always_show_this_message_label">Uvijek prikaži ovu poruku</string>
   <string name="dialog_title_voice_commands">Koristite glasovne komande da upravljate Karsaom</string>
   <string name="dialog_message_voice_commands">Evo šta možete reći:\n\n• Kopiraj.\n• Čitaj od fokusirane stavke.\n• Pronađi [sačuvaj].\n• Govori [brže].\n• Postavke Karsaa.\n\nRecite \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" da vidite listu svih glasovnih komandi</string>

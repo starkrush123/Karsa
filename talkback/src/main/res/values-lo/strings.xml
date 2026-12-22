@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini ຖືກປິດການນຳໃຊ້ຢູ່</string>
   <string name="screen_dimmed">ເຊື່ອງໜ້າຈໍແລ້ວ</string>
   <string name="screen_brightness_restored">ກຳລັງສະແດງໜ້າຈໍ</string>
-  <string name="screen_dimming_exit_instruction_line1">ບໍລິການຊ່ຍເຂົ້າເຖິງ Karsa ໄດ້ເຊື່ອງໜ້າຈໍໄວ້ແລ້ວ</string>
-  <string name="screen_dimming_exit_instruction_line2">ເພື່ອປ່ຽນສິ່ງນີ້, ໃຫ້ <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> ເພື່ອເປີດເມນູ Karsa, ເລືອກ \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\", ຈາກນັ້ນແຕະສອງເທື່ອ.</string>
   <string name="shortcut_title_basic_navigation">ການນຳທາງພື້ນຖານ</string>
   <string name="shortcut_title_system_actions">ຄຳສັ່ງລະບົບ</string>
   <string name="shortcut_title_reading_control">ການອ່ານ</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">ບໍ່ພົບແອັບພລິເຄຊັນເພື່ອສົ່ງປ້າຍກຳກັບອອກ.</string>
   <string name="label_choose_app_to_import">ເລືອກແອັບພລິເຄຊັນເພື່ອນຳປ້າຍກຳກັບເຂົ້າ:</string>
   <string name="label_choose_app_to_export">ເລືອກ​ແອັບ​ພ​ລິ​ເຄ​ຊັນ ເພື່ອ​ສົ່ງ​ອອກປ້າຍ​ກຳ​ກັບ:</string>
-  <string name="dialog_title_dim_screen">ເຊື່ອງໜ້າຈໍບໍ?</string>
-  <string name="dialog_message_dim_screen">ການດຳເນີນການນີ້ຈະປິດຈໍສະແດງຜົນເພື່ອປັບປຸງຄວາມເປັນສ່ວນຕົວ. ເນື້ອຫາບາງສ່ວນອາດຍັງຄົງສະແດງຢູ່ ເຊັ່ນ: ຂໍ້ຄວາມໃນການເປີດຈໍສະແດງຜົນຄືນໃໝ່ ຫຼື ເມນູສຳລັບຄຸນສົມບັດການຊ່ວຍເຂົ້າເຖິງ ເຊັ່ນ: Karsa.</string>
   <string name="button_disable_all_events">ປິດການນຳໃຊ້ທັງໝົດ</string>
   <string name="button_enable_all_events">ເປີດການນຳໃຊ້ທັງໝົດ</string>
   <string name="dialog_title_disable_exploration">ປິດການ​ນຳໃຊ້ “ສຳຫຼວດໂດຍການສຳຜັດ” ຫຼືບໍ່?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">ທັງໝົດ</string>
   <string name="msg_matches_found">{matches,plural, =0{ບໍ່ພົບຂໍ້ມູນທີ່ກົງກັນຢູ່ໜ້າຈໍນີ້}=1{ກົງກັນ # ລາຍການ}other{ກົງກັນ # ລາຍການ}}</string>
   <string name="msg_no_matches">ບໍ່ພົບຂໍ້ມູນທີ່ກົງກັນຢູ່ໜ້າຈໍນີ້</string>
-  <string name="dialog_title_continuous_reading_mode">ການອ່ານແບບຕໍ່ເນື່ອງເຮັດວຽກແນວໃດ</string>
-  <string name="dialog_message_continuous_reading_mode">ຫຼັງຈາກທີ່ເລືອກ \"ອ່ານຈາກທາງເທິງ\" ຫຼື \"ອ່ານຈາກລາຍການທີ່ໂຟກັສ\", ທ່ານຍັງຄົງສາມາດນຳທາງໄປຫາລາຍການກ່ອນໜ້າ ຫຼື ຖັດໄປໄດ້ໃນລະຫວ່າງທີ່ລະບົບກຳລັງອ່ານຂໍ້ຄວາມ. ເຊິ່ງຊ່ວຍໃຫ້ທ່ານກັບຄືນ ຫຼື ຂ້າມໄປໜ້າໄດ້ງ່າຍໆ.\n\nເພື່ອປັບລະດັບສຽງໃນລະຫວ່າງທີ່ Karsa ເວົ້າ, ໃຫ້ກົດປຸ່ມເພີ່ມສຽງຂຶ້ນ ຫຼື ຫຼຸດສຽງລົງ.</string>
   <string name="always_show_this_message_label">ສະແດງຂໍ້ຄວາມນີ້ສະເໝີ</string>
   <string name="dialog_title_voice_commands">ໃຊ້ຄຳສັ່ງສຽງເພື່ອຄວບຄຸມ Karsa</string>
   <string name="dialog_message_voice_commands">ນີ້ແມ່ນຕົວຢ່າງສິ່ງທີ່ທ່ານສາມາດເວົ້າໄດ້:\n\n• ສຳເນົາ\n• ອ່ານຈາກລາຍການທີ່ໂຟກັສ\n• ຊອກຫາ [ບັນທຶກ]\n• ເວົ້າ [ໄວຂຶ້ນ]\n• ການຕັ້ງຄ່າ Karsa\n\nເວົ້າວ່າ \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" ເພື່ອເບິ່ງລາຍຊື່ຄຳສັ່ງສຽງທັງໝົດ</string>

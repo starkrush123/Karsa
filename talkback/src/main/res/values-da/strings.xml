@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini er deaktiveret</string>
   <string name="screen_dimmed">Skærmen skjules</string>
   <string name="screen_brightness_restored">Skærmen vises</string>
-  <string name="screen_dimming_exit_instruction_line1">Hjælpefunktionen Karsa har skjult skærmen</string>
-  <string name="screen_dimming_exit_instruction_line2">Hvis du vil ændre dette: <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> for at åbne Karsa-menuen, vælg \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\", og tryk derefter to gange.</string>
   <string name="shortcut_title_basic_navigation">Grundlæggende navigation</string>
   <string name="shortcut_title_system_actions">Systemhandlinger</string>
   <string name="shortcut_title_reading_control">Læsning</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">Der blev ikke fundet nogen apps til eksport af etiketter.</string>
   <string name="label_choose_app_to_import">Vælg en app til at importere etiketter:</string>
   <string name="label_choose_app_to_export">Vælg en app for at eksportere etiketter:</string>
-  <string name="dialog_title_dim_screen">Vil du skjule skærmen?</string>
-  <string name="dialog_message_dim_screen">Denne indstilling forbedrer dit privatliv ved at slukke skærmen. Noget indhold kan stadig blive vist, f.eks. meddelelser om, hvordan du tænder skærmen igen, eller menuer til hjælpefunktioner såsom Karsa.</string>
   <string name="button_disable_all_events">Deaktiver alle</string>
   <string name="button_enable_all_events">Aktivér alle</string>
   <string name="dialog_title_disable_exploration">Vil du deaktivere Udforsk ved berøring?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">Alle</string>
   <string name="msg_matches_found">{matches,plural, =0{Ingen resultater på denne skærm}=1{# resultat}one{# resultat}other{# resultater}}</string>
   <string name="msg_no_matches">Der er ingen resultater på denne skærm</string>
-  <string name="dialog_title_continuous_reading_mode">Sådan fungerer kontinuerlig oplæsning</string>
-  <string name="dialog_message_continuous_reading_mode">Efter at have valgt \"Læs fra toppen\" eller \"Læs fra det element, der er i fokus\" kan du stadig navigere til det forrige eller næste element, mens teksten læses op. På denne måde kan du nemt gå tilbage eller springe videre.\n\nDu kan justere lydstyrken, mens Karsa læser op, ved at trykke på tasten til lydstyrke op eller lydstyrke ned.</string>
   <string name="always_show_this_message_label">Vis altid denne meddelelse</string>
   <string name="dialog_title_voice_commands">Brug stemmekommandoer til at styre Karsa</string>
   <string name="dialog_message_voice_commands">Du kan f.eks. sige:\n\n• Kopiér\n• Læs fra det element, der er i fokus\n• Find [gemt]\n• Tal [hurtigere]\n• Karsa-indstillinger\n\nSig \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" for at få en liste over alle stemmekommandoer</string>

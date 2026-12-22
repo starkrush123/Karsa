@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini är inaktiverad</string>
   <string name="screen_dimmed">Skärmen har dolts</string>
   <string name="screen_brightness_restored">Skärmen visas</string>
-  <string name="screen_dimming_exit_instruction_line1">Skärmen har dolts via tillgänglighetstjänsten Karsa</string>
-  <string name="screen_dimming_exit_instruction_line2">Om du vill ändra detta öppnar du Karsa-menyn genom att <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g>, väljer <xliff:g id="menu item" example="show screen">%2$s</xliff:g> och dubbeltrycker.</string>
   <string name="shortcut_title_basic_navigation">Grundläggande navigering</string>
   <string name="shortcut_title_system_actions">Systemåtgärder</string>
   <string name="shortcut_title_reading_control">Läsning</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">Inga appar för att exportera etiketter hittades.</string>
   <string name="label_choose_app_to_import">Välj app för att importera etiketter:</string>
   <string name="label_choose_app_to_export">Välj en app om du vill exportera etiketter:</string>
-  <string name="dialog_title_dim_screen">Vill du dölja skärmen?</string>
-  <string name="dialog_message_dim_screen">Alternativet inaktiverar skärmen för att förbättra integriteten. En del innehåll kan fortfarande visas, till exempel meddelanden om att aktivera skärmen eller menyer för tillgänglighetsfunktioner som Karsa.</string>
   <string name="button_disable_all_events">Inaktivera alla</string>
   <string name="button_enable_all_events">Aktivera alla</string>
   <string name="dialog_title_disable_exploration">Vill du inaktivera Upptäck genom beröring?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">Alla</string>
   <string name="msg_matches_found">{matches,plural, =0{Inga matchningar på den här skärmen}=1{# matchning}other{# matchningar}}</string>
   <string name="msg_no_matches">Inga träffar på den här skärmen</string>
-  <string name="dialog_title_continuous_reading_mode">Så fungerar kontinuerlig uppläsning</string>
-  <string name="dialog_message_continuous_reading_mode">När du har valt Läs uppifrån eller Läs från objektet i fokus kan du fortfarande navigera till föregående eller nästa objekt medan texten läses upp. Det gör att du enkelt kan hoppa bakåt eller framåt.\n\nOm du vill justera volymen medan Karsa spelas upp trycker du på tangenten för att höja eller sänka volymen.</string>
   <string name="always_show_this_message_label">Visa alltid det här meddelandet</string>
   <string name="dialog_title_voice_commands">Styra Karsa med hjälp av röstkommandon</string>
   <string name="dialog_message_voice_commands">Här är några saker du kan säga:\n\n• kopiera\n• läs från objektet i fokus\n• hitta [sparfil]\n• prata [snabbare]\n• Karsa-inställningar.\n\nSäg <xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g> för att få en lista över alla röstkommandon</string>

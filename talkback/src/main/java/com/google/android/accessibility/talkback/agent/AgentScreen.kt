@@ -19,12 +19,7 @@ internal class AgentScreen(
   val nodes: List<AccessibilityNodeInfoCompat>,
 ) {
   val labels = nodes.map { (it.contentDescription ?: it.text)?.toString()?.trim().orEmpty() }
-  val blocked = nodes.indices.any {
-    val node = nodes[it]
-    node.isPassword || AgentPlan.blocked(labels[it], node.isEditable) ||
-      AgentPlan.privateText(node.hintText?.toString().orEmpty()) ||
-      AgentPlan.blocked(node.text?.toString().orEmpty(), node.isEditable)
-  }
+  val hasPasswordField = nodes.any { it.isPassword }
   val rows = buildString {
     for ((i, node) in nodes.withIndex()) {
       if (length >= 2400) break

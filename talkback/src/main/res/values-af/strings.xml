@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini is gedeaktiveer</string>
   <string name="screen_dimmed">Skerm word versteek</string>
   <string name="screen_brightness_restored">Wys tans skerm</string>
-  <string name="screen_dimming_exit_instruction_line1">Karsa-toeganklikheiddiens het die skerm versteek</string>
-  <string name="screen_dimming_exit_instruction_line2">Om dit te verander, <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> om die Karsa-kieslys oop te maak, kies \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" en dubbeltik dan.</string>
   <string name="shortcut_title_basic_navigation">Basiese navigasie</string>
   <string name="shortcut_title_system_actions">Stelselhandelinge</string>
   <string name="shortcut_title_reading_control">Lees</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">Geen programme is gevind om etikette uit te voer nie.</string>
   <string name="label_choose_app_to_import">Kies app om etikette in te voer:</string>
   <string name="label_choose_app_to_export">Kies app om etikette uit te voer:</string>
-  <string name="dialog_title_dim_screen">Versteek skerm?</string>
-  <string name="dialog_message_dim_screen">Dit skakel die skerm af om privaatheid te verbeter. Sommige inhoud kan steeds gewys word, soos boodskappe om die skerm weer aan te skakel of kieslyste vir toeganklikheidskenmerke soos Karsa.</string>
   <string name="button_disable_all_events">Deaktiveer alles</string>
   <string name="button_enable_all_events">Aktiveer alles</string>
   <string name="dialog_title_disable_exploration">Deaktiveer Verken-met-aanraking?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">Alles</string>
   <string name="msg_matches_found">{matches,plural, =0{Geen passings op hierdie skerm nie}=1{# passing}other{# passings}}</string>
   <string name="msg_no_matches">Geen passings op hierdie skerm nie</string>
-  <string name="dialog_title_continuous_reading_mode">Hoe deurlopende lees werk</string>
-  <string name="dialog_message_continuous_reading_mode">Nadat jy “Lees van bo af” of “Lees vanaf gefokusde item” gekies het, kan jy steeds na die vorige of volgende item toe navigeer terwyl die teks gelees word. Dit maak dit vir jou moontlik om maklik terug te gaan of vorentoe te spring.\n\nDruk die Volume Harder- of Volume Sagter-sleutel om die volume aan te pas terwyl Karsa praat.</string>
   <string name="always_show_this_message_label">Wys altyd hierdie boodskap</string>
   <string name="dialog_title_voice_commands">Gebruik stemopdragte om Karsa te beheer</string>
   <string name="dialog_message_voice_commands">Hier is ’n paar dinge wat jy kan sê:\n\n• Kopieer\n• Lees vanaf gefokusde item\n• Soek [stoor]\n• Praat [vinniger]\n• Karsa-instellings\n\nSê \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" vir ’n lys van alle stemopdragte</string>

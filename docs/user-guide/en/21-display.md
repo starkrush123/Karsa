@@ -24,7 +24,6 @@ To hide the screen:
 
 1. Open the Karsa menu. See [](#commands).
 2. Select **Hide or show screen**.
-3. In the **Hide screen?** dialog, select **OK**.
 
 Karsa says "Screen hidden" and plays a sound. To show the screen again, select **Hide or show screen** in the Karsa menu again. Karsa says "Showing screen".
 
@@ -33,9 +32,7 @@ You can also hide and show the screen with:
 - The **Hide or show screen** command, in the **Karsa** group of commands, which you can assign to a gesture or keyboard shortcut. See [](#commands).
 - The **Hide screen** reading control, off by default. Turn it on in **Reading controls**, then swipe up or down to hide or show the screen.
 
-To stop the dialog from opening each time, turn off **Always show this warning** in the dialog. Karsa then says only "Screen hidden", without the instructions for showing the screen.
-
-With the **Modify system settings** permission, Karsa also sets the screen brightness to its minimum while the screen is hidden, and sets it back when the screen is shown. The first time you hide the screen without that permission, Karsa opens the Android screen to allow it.
+The first time you hide the screen, Karsa requests **Modify system settings** permission if needed. It uses Shizuku if available or opens the Android permission screen. With permission, Karsa lowers the brightness to its minimum and restores it when you show the screen.
 
 Note: The screen stays hidden after Karsa restarts. Hide screen isn't available while the phone is locked. Before Android 14, image descriptions aren't available while the screen is hidden.
 

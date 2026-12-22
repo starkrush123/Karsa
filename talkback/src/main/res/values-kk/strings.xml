@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini өшірулі</string>
   <string name="screen_dimmed">Экран күңгірттелді.</string>
   <string name="screen_brightness_restored">Экран жарықтығы арттырылды.</string>
-  <string name="screen_dimming_exit_instruction_line1">Karsa арнайы мүмкіндіктер қызметі экранды жасырды.</string>
-  <string name="screen_dimming_exit_instruction_line2">Мұны өзгерту үшін <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> арқылы Karsa мәзірін ашып, \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" тармағын таңдап, екі рет түртіңіз.</string>
   <string name="shortcut_title_basic_navigation">Негізгі навигация</string>
   <string name="shortcut_title_system_actions">Жүйе әрекеттері</string>
   <string name="shortcut_title_reading_control">Оқу</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">Белгілерді экспорттайтын қолданбалар жоқ.</string>
   <string name="label_choose_app_to_import">Белгілерді импорттайтын қолданбаны таңдаңыз:</string>
   <string name="label_choose_app_to_export">Белгілерді экспорттайтын қолданбаны таңдаңыз:</string>
-  <string name="dialog_title_dim_screen">Экранды жасыру керек пе?</string>
-  <string name="dialog_message_dim_screen">Бұл опция құпиялықты жақсарту үшін экранды өшіреді. Кейбір контент сонда да көрсетіле беруі мүмкін, мысалы, экранды қайтадан қосуға арналған хабарлар немесе Karsa сияқты арнайы мүмкіндіктерге арналған мәзірлер.</string>
   <string name="button_disable_all_events">Барлығын өшіру</string>
   <string name="button_enable_all_events">Барлығын қосу</string>
   <string name="dialog_title_disable_exploration">Түртілген элементтерді дыбыстау функциясын өшіру керек пе?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">Барлығы</string>
   <string name="msg_matches_found">{matches,plural, =0{Бұл экранда ешқандай сәйкестік жоқ.}=1{# сәйкестік}other{# сәйкестік}}</string>
   <string name="msg_no_matches">Бұл экранда сәйкестіктер жоқ</string>
-  <string name="dialog_title_continuous_reading_mode">Үздіксіз оқу режимінің жұмыс істеу жолы</string>
-  <string name="dialog_message_continuous_reading_mode">\"Басынан бастап оқу\" немесе \"Ерекшеленген жерден бастап оқу\" опциясын таңдағаннан кейін, мәтін оқылып жатса да, алдыңғы не келесі элементке өте беруге болады. Мұндайда артқа немесе алға өту оңай болады.\n\nKarsa сөйлеп жатқанда, дыбыс деңгейін реттеу үшін дыбысты арттыру не дыбысты азайту түймелерін басыңыз.</string>
   <string name="always_show_this_message_label">Осы хабарды әрқашан көрсету</string>
   <string name="dialog_title_voice_commands">Karsa функциясын дауыспен басқарыңыз</string>
   <string name="dialog_message_voice_commands">Пайдаланып көруге болатын пәрмендер:\n\n• көшіру;\n• ерекшеленген жерден бастап оқу;\n• [cақталған элементті] табу;\n• [жылдам] сөйлеу;\n• Karsa параметрлері.\n\nАйтуға болатын пәрмендердің барлығын көру үшін \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" деңіз.</string>

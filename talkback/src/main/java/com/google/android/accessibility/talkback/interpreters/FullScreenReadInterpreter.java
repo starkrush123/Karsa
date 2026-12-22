@@ -19,7 +19,6 @@ package com.google.android.accessibility.talkback.interpreters;
 import static android.view.accessibility.AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED;
 import static android.view.accessibility.AccessibilityEvent.TYPE_VIEW_CLICKED;
 import static android.view.accessibility.AccessibilityEvent.TYPE_VIEW_SELECTED;
-import static com.google.android.accessibility.talkback.Interpretation.ID.Value.CONTINUOUS_READ_CONTENT_FOCUSED;
 import static com.google.android.accessibility.talkback.Interpretation.ID.Value.CONTINUOUS_READ_IGNORE;
 import static com.google.android.accessibility.talkback.Interpretation.ID.Value.CONTINUOUS_READ_INTERRUPT;
 
@@ -33,17 +32,10 @@ import com.google.android.accessibility.utils.AccessibilityEventListener;
 import com.google.android.accessibility.utils.AccessibilityEventUtils;
 import com.google.android.accessibility.utils.Performance.EventId;
 import com.google.android.accessibility.utils.Role;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
 
 /** Manages state related to reading the screen from top or next. */
 // TODO: Split event-interpreter from feedback-mapper.
 public class FullScreenReadInterpreter implements AccessibilityEventListener {
-  private static final String LOG_TAG = "FullScreenReadInterpreter";
-  // Delay, so that it skip click event from FullScreenReadDialog after accessibility focused event
-  // from enhanced focus operation.
-  private static final int INTERRUPT_DELAY_MS = 200;
-  private long continuousReadStartTime = 0; // Last time continuous read content focused
-
   /** Event types that should interrupt continuous reading, if active. */
   private static final int MASK_EVENT_TYPES_INTERRUPT_CONTINUOUS =
       TYPE_VIEW_CLICKED
@@ -73,27 +65,10 @@ public class FullScreenReadInterpreter implements AccessibilityEventListener {
   public void onAccessibilityEvent(AccessibilityEvent event, EventId eventId) {
 
     if (event.getEventType() == TYPE_VIEW_ACCESSIBILITY_FOCUSED) {
-      if (actorState.getContinuousRead().isWaitingForContentFocus()) {
-        continuousReadStartTime = event.getEventTime();
-        // Focused a content-window node, ready to start reading.
-        pipeline.input(eventId, event, new Interpretation.ID(CONTINUOUS_READ_CONTENT_FOCUSED));
-      } else {
-        // Drop any paused record of last CRM.
-        pipeline.input(eventId, event, new Interpretation.ID(CONTINUOUS_READ_IGNORE));
-      }
+      pipeline.input(eventId, event, new Interpretation.ID(CONTINUOUS_READ_IGNORE));
     }
 
     if (actorState.getContinuousRead().isActive()) {
-      if (event.getEventType() == TYPE_VIEW_CLICKED
-          && event.getEventTime() - continuousReadStartTime < INTERRUPT_DELAY_MS) {
-        // Ideally, the receiving of masked accessibility events after user confirms the dialog will
-        // interrupt the running Continuous Reading Mode. Sometimes the clicking the OK button event
-        // comes so late after the ACM is active, so that TalkBack will stop the continuity. We just
-        // filtered out such event in the time window of INTERRUPT_DELAY_MS.
-        LogUtils.i(
-            LOG_TAG, "Skip event because continuous read focused is working recently: %s", event);
-        return;
-      }
       if (event.getEventType() == TYPE_VIEW_SELECTED) {
         // Interrupts full screen reading on TYPE_VIEW_SELECTED event that comes from user actions.
         // Except for progress bar and seek bar that may send the event automatically.

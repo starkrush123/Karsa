@@ -62,7 +62,7 @@
     <!-- Sound played when Karsa Pro's agent asks a question or asks to confirm an action. [CHAR LIMIT=60] -->
     <string name="individual_sound_agentic_interaction_ask">Agent question</string>
     <!-- Sound played when Karsa Pro's safety check stops an action of the agent. [CHAR LIMIT=60] -->
-    <string name="individual_sound_agentic_interaction_sensitive_stop">Agent stopped at a sensitive action</string>
+    <string name="individual_sound_agentic_interaction_sensitive_stop">Agent stopped at a password field</string>
     <!-- Sound played when Karsa Pro's agent fails. [CHAR LIMIT=60] -->
     <string name="individual_sound_agentic_interaction_fail">Agent task failed</string>
     <!-- Sound played for a spelling error. [CHAR LIMIT=60] -->

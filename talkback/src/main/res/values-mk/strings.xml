@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini е оневозможен</string>
   <string name="screen_dimmed">Екранот е скриен</string>
   <string name="screen_brightness_restored">Екранот се покажува</string>
-  <string name="screen_dimming_exit_instruction_line1">Услугата за пристапност Karsa го сокри екранот</string>
-  <string name="screen_dimming_exit_instruction_line2">За да го промените ова, <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> за да го отворите менито на Karsa, изберете „<xliff:g id="menu item" example="show screen">%2$s</xliff:g>“, а потоа допрете двапати.</string>
   <string name="shortcut_title_basic_navigation">Основна навигација</string>
   <string name="shortcut_title_system_actions">Системски дејства</string>
   <string name="shortcut_title_reading_control">Читање</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">Не се најдени апликации за извоз на етикети.</string>
   <string name="label_choose_app_to_import">Изберете апликација за увоз на етикети:</string>
   <string name="label_choose_app_to_export">Изберете ја апликацијата за извоз на етикети:</string>
-  <string name="dialog_title_dim_screen">Да се скрие екранот?</string>
-  <string name="dialog_message_dim_screen">Ова го исклучува екранот за да се зголеми приватноста. Некои содржини може и понатаму да се прикажуваат, како пораките за повторно вклучување на екранот или менијата за функции за пристапност како Karsa.</string>
   <string name="button_disable_all_events">Оневозможи ги сите</string>
   <string name="button_enable_all_events">Овозможи ги сите</string>
   <string name="dialog_title_disable_exploration">Оневозможете Истражувај со допир?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">Сите</string>
   <string name="msg_matches_found">{matches,plural, =0{Нема совпаѓања на екранов}=1{# совпаѓање}one{# совпаѓање}other{# совпаѓања}}</string>
   <string name="msg_no_matches">Нема совпаѓања на екранов</string>
-  <string name="dialog_title_continuous_reading_mode">Како функционира „Непрекинато читање“?</string>
-  <string name="dialog_message_continuous_reading_mode">Откако ќе изберете „Читај од врвот“ или „Читај од нагласената ставка“, сè уште може да се движите до претходната или следната ставка додека се чита текстот. Така лесно може да се вратите назад или да прескокнете напред.\n\nЗа да ја прилагодите јачината на звукот додека зборува Karsa, притиснете го копчето за зголемување или намалување на јачината на звукот.</string>
   <string name="always_show_this_message_label">Секогаш прикажувај ја поракава</string>
   <string name="dialog_title_voice_commands">Користете гласовни наредби за контролирање на Karsa</string>
   <string name="dialog_message_voice_commands">Еве неколку работи што може да ги кажете:\n\n• „Copy“ (Копирај)\n• „Read from focused item“ (Читај од нагласената ставка)\n• „Find [save]“ (Најди [зачувај])\n• „Speak [faster]“ (Зборувај [побрзо])\n• „Karsa settings“ (Поставки за Karsa)\n\nКажете „<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>“ за да се прикаже список со сите гласовни наредби</string>

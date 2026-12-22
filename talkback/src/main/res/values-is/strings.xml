@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Slökkt er á Gemini</string>
   <string name="screen_dimmed">Skjár falinn</string>
   <string name="screen_brightness_restored">Sýnir skjá</string>
-  <string name="screen_dimming_exit_instruction_line1">Aðgengisþjónusta Karsa hefur falið skjáinn</string>
-  <string name="screen_dimming_exit_instruction_line2">Til að breyta þessu skaltu <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> til að opna Karsa-valmyndina, veldu svo „<xliff:g id="menu item" example="show screen">%2$s</xliff:g>“ og ýttu svo tvisvar.</string>
   <string name="shortcut_title_basic_navigation">Grunnatriði flettingar</string>
   <string name="shortcut_title_system_actions">Kerfisaðgerðir</string>
   <string name="shortcut_title_reading_control">Lestur</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">Engin forrit fundust til að flytja út merki.</string>
   <string name="label_choose_app_to_import">Veldu forrit til að flytja inn merki:</string>
   <string name="label_choose_app_to_export">Veldu forrit til að flytja út merki:</string>
-  <string name="dialog_title_dim_screen">Fela skjá?</string>
-  <string name="dialog_message_dim_screen">Slökkt verður á skjánum í kjölfarið til að auka persónuvernd. Sumt efni verður hugsanlega enn sýnilegt, s.s. skilaboð um að kveikja aftur á skjánum eða valmyndir aðgengiseiginleika, t.d. Karsa.</string>
   <string name="button_disable_all_events">Slökkva á öllu</string>
   <string name="button_enable_all_events">Kveikja á öllu</string>
   <string name="dialog_title_disable_exploration">Slökkva á snertikönnun?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">Allt</string>
   <string name="msg_matches_found">{matches,plural, =0{Engar samsvaranir á þessum skjá}=1{# samsvörun}one{# samsvörun}other{# samsvaranir}}</string>
   <string name="msg_no_matches">Engar samsvaranir á þessum skjá</string>
-  <string name="dialog_title_continuous_reading_mode">Hvernig samfelldur upplestur virkar</string>
-  <string name="dialog_message_continuous_reading_mode">Eftir að þú hefur valið „Lesa frá byrjun“ eða „Lesa frá atriði sem er í fókus“ geturðu samt flett að fyrra eða næsta atriði á meðan textinn er lesinn. Þannig geturðu hoppað áfram eða aftur á bak á einfaldan hátt.\n\nTil að breyta hljóðstyrknum á meðan Karsa talar skaltu ýta á takkann hækka hljóðstyrk eða lækka hljóðstyrk.</string>
   <string name="always_show_this_message_label">Sýna alltaf þessi skilaboð</string>
   <string name="dialog_title_voice_commands">Notaðu raddskipanir til að stjórna Karsa</string>
   <string name="dialog_message_voice_commands">Þú getur til dæmis sagt:\n\n• „Copy“\n• „Read from focused item“\n• „Find“ [save]\n• „Speak“ [faster]\n• „Karsa settings“\n\nSegðu „<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>“ til að sjá lista yfir allar raddskipanir</string>

@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini가 사용 중지됨</string>
   <string name="screen_dimmed">화면 숨겨짐</string>
   <string name="screen_brightness_restored">화면 표시 중</string>
-  <string name="screen_dimming_exit_instruction_line1">Karsa 접근성 서비스에서 화면을 숨겼습니다.</string>
-  <string name="screen_dimming_exit_instruction_line2">이를 변경하려면 <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> 동작으로 Karsa 메뉴를 열고 \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" 항목을 선택한 다음 두 번 탭하세요.</string>
   <string name="shortcut_title_basic_navigation">기본 탐색</string>
   <string name="shortcut_title_system_actions">시스템 작업</string>
   <string name="shortcut_title_reading_control">읽기</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">라벨을 내보낼 때 사용할 수 있는 애플리케이션이 없습니다.</string>
   <string name="label_choose_app_to_import">라벨을 가져올 때 사용할 애플리케이션을 선택하세요.</string>
   <string name="label_choose_app_to_export">라벨을 내보낼 애플리케이션 선택:</string>
-  <string name="dialog_title_dim_screen">화면을 숨기시겠습니까?</string>
-  <string name="dialog_message_dim_screen">이렇게 하면 개인 정보 보호를 위해 디스플레이가 꺼집니다. 디스플레이를 다시 켜는 메시지 또는 Karsa과 같은 접근성 기능을 위한 메뉴와 같은 일부 콘텐츠는 계속 표시될 수 있습니다.</string>
   <string name="button_disable_all_events">모두 사용 안함</string>
   <string name="button_enable_all_events">모두 사용</string>
   <string name="dialog_title_disable_exploration">\'터치하여 탐색\'을 사용 중지하시겠습니까?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">전체</string>
   <string name="msg_matches_found">{matches,plural, =0{이 화면에서 일치하는 결과 없음}=1{#개 일치}other{#개 일치}}</string>
   <string name="msg_no_matches">이 화면에서 일치하는 결과가 없습니다</string>
-  <string name="dialog_title_continuous_reading_mode">연속 읽기의 작동 방식</string>
-  <string name="dialog_message_continuous_reading_mode">\'맨 위부터 읽기\' 또는 \'포커스가 설정된 항목부터 읽기\'를 선택한 후에도 텍스트가 음성으로 안내되는 동안 이전 또는 다음 항목으로 이동할 수 있습니다. 이를 통해 간편하게 뒤로 돌아가거나 앞으로 건너뛸 수 있습니다.\n\nKarsa에서 말하는 동안 볼륨을 조정하려면 볼륨 업 또는 볼륨 다운 키를 누릅니다.</string>
   <string name="always_show_this_message_label">이 메시지를 항상 표시</string>
   <string name="dialog_title_voice_commands">음성 명령을 사용하여 Karsa 제어</string>
   <string name="dialog_message_voice_commands">말할 수 있는 명령어는 다음과 같습니다.\n\n• 복사\n• 포커스가 설정된 항목부터 읽기\n• [저장] 찾기\n• 음성 속도 [빠르게]\n• Karsa 설정\n\n모든 음성 명령의 목록을 보려면 ‘<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>’ 명령어를 이용하세요.</string>

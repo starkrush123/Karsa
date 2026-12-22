@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">‏Gemini غیرفعال است</string>
   <string name="screen_dimmed">صفحه‌نمایش پنهان شده است</string>
   <string name="screen_brightness_restored">صفحه‌نمایش نمایان است</string>
-  <string name="screen_dimming_exit_instruction_line1">‏سرویس دسترس‌پذیری Karsa صفحه‌نمایش را پنهان کرده است</string>
-  <string name="screen_dimming_exit_instruction_line2">‏برای تغییر این مورد، <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> تا منو Karsa باز شود، «<xliff:g id="menu item" example="show screen">%2$s</xliff:g>» را انتخاب کنید، سپس دو تک‌ضرب بزنید.</string>
   <string name="shortcut_title_basic_navigation">پیمایش پایه</string>
   <string name="shortcut_title_system_actions">کنش‌های سیستم</string>
   <string name="shortcut_title_reading_control">خواندن</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">برنامه‌ای برای صادر کردن برچسب‌ پیدا نشد.</string>
   <string name="label_choose_app_to_import">برای وارد کردن برچسب، برنامه انتخاب کنید:</string>
   <string name="label_choose_app_to_export">برنامه را برای صادر کردن برچسب‌ها انتخاب کنید:</string>
-  <string name="dialog_title_dim_screen">صفحه‌نمایش پنهان شود؟</string>
-  <string name="dialog_message_dim_screen">‏این گزینه نمایشگر را برای بهبود حریم خصوصی خاموش می‌کند. برخی‌از محتواها ممکن است همچنان نشان داده شود، مثل پیام‌های مربوط به روشن کردن مجدد نمایشگر، یا منوهای ویژگی‌های دسترس‌پذیری مثل Karsa.</string>
   <string name="button_disable_all_events">غیرفعال کردن همه موارد</string>
   <string name="button_enable_all_events">فعال کردن همه موارد</string>
   <string name="dialog_title_disable_exploration">کاوش با لمس را غیرفعال می‌کنید؟</string>
@@ -795,8 +791,6 @@
   <string name="title_all_elements_list_button">همه</string>
   <string name="msg_matches_found">{matches,plural, =0{مورد منطبقی در این صفحه وجود ندارد}=1{‫# مورد منطبق}one{‫# مورد منطبق}other{‫# مورد منطبق}}</string>
   <string name="msg_no_matches">هیچ مورد منطبقی در این صفحه وجود ندارد</string>
-  <string name="dialog_title_continuous_reading_mode">روش کار «خواندن بی‌وقفه»</string>
-  <string name="dialog_message_continuous_reading_mode">‏پس‌از انتخاب «خواندن از بالا» یا «خواندن از مورد کانونی‌شده»، همچنان می‌توانید درحین خوانده شدن نوشتار، به مورد قبلی یا بعدی بروید. این کار به شما اجازه می‌دهد به‌راحتی به‌عقب برگردید یا به‌جلو بروید.\n\nبرای تنظیم میزان صدا درحین صحبت کردن Karsa، کلید افزایش صدا یا کاهش صدا را فشار دهید.</string>
   <string name="always_show_this_message_label">همیشه این پیام نشان داده شود</string>
   <string name="dialog_title_voice_commands">‏استفاده از فرمان‌های صوتی برای کنترل کردن Karsa</string>
   <string name="dialog_message_voice_commands">‏برخی‌از چیزهایی که می‌توانید بگویید:\n\n• ‏«کپی کن»\n• ‏«از مورد کانونی‌شده بخوان»\n• «[ذخیره] را پیدا کن»\n• ‏«[سریع‌تر] صحبت کن»\n• «تنظیمات Karsa»‏\n\nبرای مشاهده فهرستی از همه فرمان‌های صوتی، بگویید «<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>»</string>

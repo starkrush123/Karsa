@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini staat uit</string>
   <string name="screen_dimmed">Scherm is verborgen</string>
   <string name="screen_brightness_restored">Scherm wordt getoond</string>
-  <string name="screen_dimming_exit_instruction_line1">De Karsa-toegankelijkheidsservice heeft het scherm verborgen</string>
-  <string name="screen_dimming_exit_instruction_line2">Als je dit wilt wijzigen, <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> om het Karsa-menu te openen, selecteer <xliff:g id="menu item" example="show screen">%2$s</xliff:g> en dubbeltik.</string>
   <string name="shortcut_title_basic_navigation">Basisnavigatie</string>
   <string name="shortcut_title_system_actions">Systeemacties</string>
   <string name="shortcut_title_reading_control">Lezen</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">Geen apps gevonden om labels te exporteren.</string>
   <string name="label_choose_app_to_import">Kies een app om labels te importeren:</string>
   <string name="label_choose_app_to_export">Kies een app om labels te exporteren:</string>
-  <string name="dialog_title_dim_screen">Scherm verbergen?</string>
-  <string name="dialog_message_dim_screen">Hiermee wordt het scherm uitgezet voor meer privacy. Er kan nog steeds bepaalde content worden getoond, zoals berichten om het scherm weer aan te zetten of menu\'s voor toegankelijkheidsfuncties zoals Karsa.</string>
   <string name="button_disable_all_events">Alles uitzetten</string>
   <string name="button_enable_all_events">Alles aanzetten</string>
   <string name="dialog_title_disable_exploration">Verkennen via aanraking uitzetten?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">Alle</string>
   <string name="msg_matches_found">{matches,plural, =0{Geen overeenkomsten op dit scherm}=1{# overeenkomst}other{# overeenkomsten}}</string>
   <string name="msg_no_matches">Geen overeenkomsten op dit scherm</string>
-  <string name="dialog_title_continuous_reading_mode">Hoe doorlopend lezen werkt</string>
-  <string name="dialog_message_continuous_reading_mode">Nadat je Lezen vanaf het begin of Lezen vanaf item waarop is gefocust hebt geselecteerd, kun je nog steeds naar het volgende of vorige item navigeren terwijl de tekst wordt voorgelezen. Zo kun je makkelijk terug- of verdergaan.\n\nAls je het volume wilt aanpassen terwijl Karsa spreekt, druk je op de knop Volume omhoog of Volume omlaag.</string>
   <string name="always_show_this_message_label">Dit bericht altijd tonen</string>
   <string name="dialog_title_voice_commands">Bedien Karsa met spraakopdrachten</string>
   <string name="dialog_message_voice_commands">Hier zijn voorbeelden van wat je kunt proberen:\n\n• Kopieer\n• Lezen vanaf item waarop is gefocust\n• Zoek [Opslaan]\n• Spreek [sneller]\n• Karsa-instellingen\n\nZeg \'<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\' voor een lijst van alle spraakopdrachten</string>

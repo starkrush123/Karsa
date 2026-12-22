@@ -22,6 +22,7 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.hardware.display.DisplayManager
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
@@ -29,6 +30,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
+import android.view.Display
 import androidx.annotation.MainThread
 import androidx.annotation.VisibleForTesting
 import androidx.core.content.ContextCompat
@@ -158,6 +160,12 @@ object RemoteSessionManager {
 
   @VisibleForTesting internal var connectHook: ((RemotePrefs.ConnectionConfig, String?) -> Unit)? = null
   @VisibleForTesting internal var networkCheckOverride: (() -> Boolean)? = null
+
+  private fun Host.connectionStatus(text: String, soundWhenOff: Int? = null, interrupt: Boolean = true) {
+    val display = context().getSystemService(DisplayManager::class.java)?.getDisplay(Display.DEFAULT_DISPLAY)
+    if (display?.state == Display.STATE_ON) speakLocal(text, interrupt)
+    else if (soundWhenOff != null) playLocalSound(soundWhenOff)
+  }
 
   private val nonKarsaPeerCheckRunnable = Runnable {
     val serviceHost = host ?: return@Runnable
@@ -384,7 +392,7 @@ object RemoteSessionManager {
         host?.playLocalSound(R.raw.remote_disconnected)
       }
       if (announce && wasActive) {
-        host?.speakLocal(context.getString(R.string.remote_status_disconnected))
+        host?.connectionStatus(context.getString(R.string.remote_status_disconnected))
       }
       exitRemoteKeyboardMode(context, announce = announce)
     }
@@ -444,7 +452,7 @@ object RemoteSessionManager {
     if (!current.controllingRemote &&
       (current.state != ConnectionState.CONNECTED || current.peerCount == 0)
     ) {
-      host?.speakLocal(context.getString(R.string.remote_waiting_for_peer))
+      host?.connectionStatus(context.getString(R.string.remote_waiting_for_peer))
       return false
     }
     val nextRemote = !current.controllingRemote
@@ -875,7 +883,7 @@ object RemoteSessionManager {
             lastError = e.message ?: context.getString(R.string.remote_error_local_server_failed),
           )
         )
-        serviceHost.speakLocal(context.getString(R.string.remote_error_local_server_failed))
+        serviceHost.connectionStatus(context.getString(R.string.remote_error_local_server_failed))
         return
       }
     } else {
@@ -899,7 +907,7 @@ object RemoteSessionManager {
     )
     RemoteForegroundService.start(context, snapshot)
     if (reconnectAttempt == 0) {
-      serviceHost.speakLocal(context.getString(R.string.remote_status_connecting))
+      serviceHost.connectionStatus(context.getString(R.string.remote_status_connecting))
     }
 
     val hostPort = "$connectHost:$connectPort"
@@ -1042,7 +1050,7 @@ object RemoteSessionManager {
           lastError = reason ?: ctx.getString(R.string.remote_error_connection_lost),
         )
       )
-      serviceHost.speakLocal(ctx.getString(R.string.remote_error_connection_lost))
+      serviceHost.connectionStatus(ctx.getString(R.string.remote_error_connection_lost))
       exitRemoteKeyboardMode(ctx, announce = true)
     }
   }
@@ -1089,7 +1097,7 @@ object RemoteSessionManager {
         if (!wasRelayJoined) {
           serviceHost.playLocalSound(R.raw.remote_connected)
         }
-        serviceHost.speakLocal(
+        serviceHost.connectionStatus(
           ctx.getString(
             if (hasPeers) {
               if (config.role == RemotePrefs.Role.LEADER) R.string.remote_connected_leader
@@ -1118,11 +1126,12 @@ object RemoteSessionManager {
           )
         )
         RemoteForegroundService.update(ctx, snapshot)
-        serviceHost.speakLocal(
+        serviceHost.connectionStatus(
           ctx.getString(
             if (config.role == RemotePrefs.Role.LEADER) R.string.remote_peer_connected_leader
             else R.string.remote_peer_connected_follower
-          )
+          ),
+          R.raw.remote_connected,
         )
         if (config.role == RemotePrefs.Role.FOLLOWER) {
           scheduleNonKarsaKeyboardCheck(ctx)
@@ -1147,7 +1156,7 @@ object RemoteSessionManager {
             mainHandler.removeCallbacks(nonKarsaPeerCheckRunnable)
             serviceHost.onReleaseRemoteKeys()
           }
-          serviceHost.speakLocal(ctx.getString(R.string.remote_peer_disconnected_follower))
+          serviceHost.connectionStatus(ctx.getString(R.string.remote_peer_disconnected_follower), R.raw.remote_disconnected)
           if (!hasPeers) {
             exitRemoteKeyboardMode(ctx, announce = true)
           }
@@ -1158,7 +1167,7 @@ object RemoteSessionManager {
             } else {
               R.string.remote_peer_disconnected
             }
-          serviceHost.speakLocal(ctx.getString(msgRes))
+          serviceHost.connectionStatus(ctx.getString(msgRes), R.raw.remote_disconnected)
         }
       }
       is RemoteProtocol.Message.Error -> {
@@ -1181,7 +1190,7 @@ object RemoteSessionManager {
         if (wasRelayJoined) {
           serviceHost.playLocalSound(R.raw.remote_disconnected)
         }
-        serviceHost.speakLocal(ctx.getString(R.string.remote_error_server, message.code))
+        serviceHost.connectionStatus(ctx.getString(R.string.remote_error_server, message.code))
         exitRemoteKeyboardMode(ctx, announce = true)
       }
       is RemoteProtocol.Message.VersionMismatch -> {
@@ -1210,7 +1219,7 @@ object RemoteSessionManager {
         if (wasRelayJoined) {
           serviceHost.playLocalSound(R.raw.remote_disconnected)
         }
-        serviceHost.speakLocal(ctx.getString(R.string.remote_error_version_mismatch))
+        serviceHost.connectionStatus(ctx.getString(R.string.remote_error_version_mismatch))
         exitRemoteKeyboardMode(ctx, announce = true)
       }
       is RemoteProtocol.Message.Speak -> {
@@ -1316,7 +1325,7 @@ object RemoteSessionManager {
     remoteKeyboardModeActive = true
     host?.onRemoteKeyboardModeChanged(true)
     if (announce && !alreadyActive) {
-      host?.speakLocal(context.getString(R.string.remote_keyboard_mode_enabled), interrupt = false)
+      host?.connectionStatus(context.getString(R.string.remote_keyboard_mode_enabled), interrupt = false)
     }
   }
 
@@ -1325,7 +1334,7 @@ object RemoteSessionManager {
     remoteKeyboardModeActive = false
     host?.onRemoteKeyboardModeChanged(false)
     if (announce && context != null) {
-      host?.speakLocal(context.getString(R.string.remote_keyboard_mode_disabled), interrupt = false)
+      host?.connectionStatus(context.getString(R.string.remote_keyboard_mode_disabled), interrupt = false)
     }
   }
 

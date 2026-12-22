@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Το Gemini είναι ανενεργό</string>
   <string name="screen_dimmed">Έχει γίνει απόκρυψη της οθόνης.</string>
   <string name="screen_brightness_restored">Η οθόνη εμφανίζεται.</string>
-  <string name="screen_dimming_exit_instruction_line1">Η υπηρεσία προσβασιμότητας Karsa έχει κρύψει την οθόνη.</string>
-  <string name="screen_dimming_exit_instruction_line2">Για να αλλάξετε αυτήν τη ρύθμιση, <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> προκειμένου να ανοίξετε το μενού Karsa, επιλέξτε «<xliff:g id="menu item" example="show screen">%2$s</xliff:g>» και έπειτα πατήστε δύο φορές.</string>
   <string name="shortcut_title_basic_navigation">Βασική πλοήγηση</string>
   <string name="shortcut_title_system_actions">Ενέργειες συστήματος</string>
   <string name="shortcut_title_reading_control">Ανάγνωση</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">Δεν βρέθηκαν εφαρμογές για την εξαγωγή ετικετών.</string>
   <string name="label_choose_app_to_import">Επιλέξτε μια εφαρμογή για την εισαγωγή ετικετών:</string>
   <string name="label_choose_app_to_export">Επιλογή εφαρμογής για εξαγωγή ετικετών:</string>
-  <string name="dialog_title_dim_screen">Απόκρυψη οθόνης;</string>
-  <string name="dialog_message_dim_screen">Αυτή η ενέργεια απενεργοποιεί την οθόνη για τη βελτίωση του απορρήτου. Μπορεί να εξακολουθεί να εμφανίζεται κάποιο περιεχόμενο, όπως μηνύματα για την ενεργοποίηση της οθόνης ή μενού για λειτουργίες προσβασιμότητας, όπως το Karsa.</string>
   <string name="button_disable_all_events">Απενεργοποίηση όλων</string>
   <string name="button_enable_all_events">Ενεργοποίηση όλων</string>
   <string name="dialog_title_disable_exploration">Απενεργοποίηση \"Εξερεύνησης μέσω αφής\";</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">Όλα</string>
   <string name="msg_matches_found">{matches,plural, =0{Καμία αντιστοίχιση σε αυτή την οθόνη}=1{# αντιστοίχιση}other{# αντιστοιχίσεις}}</string>
   <string name="msg_no_matches">Κανένα αποτέλεσμα σε αυτή την οθόνη</string>
-  <string name="dialog_title_continuous_reading_mode">Τρόπος λειτουργίας συνεχούς ανάγνωσης</string>
-  <string name="dialog_message_continuous_reading_mode">Αφού επιλέξετε Ανάγνωση από την αρχή ή Ανάγνωση από το εστιασμένο στοιχείο, θα μπορείτε ακόμα να μεταβαίνετε στο προηγούμενο ή στο επόμενο στοιχείο κατά τη διάρκεια της ανάγνωσης του κειμένου. Αυτό επιτρέπει την εύκολη μετακίνηση προς τα πίσω ή προς τα εμπρός.\n\nΓια να προσαρμόσετε την ένταση του ήχου κατά τη διάρκεια της ομιλίας από το Karsa, πιέστε το κουμπί αύξησης ή μείωσης της έντασης ήχου.</string>
   <string name="always_show_this_message_label">Να εμφανίζεται πάντα αυτό το μήνυμα</string>
   <string name="dialog_title_voice_commands">Χρήση φωνητικών εντολών για έλεγχο του Karsa</string>
   <string name="dialog_message_voice_commands">Δοκιμάστε να πείτε τα εξής:\n\n• Αντιγραφή\n• Ανάγνωση από το εστιασμένο στοιχείο\n• Εύρεση [αποθήκευση]\n• Ομιλία [ταχύτερη]\n• Ρυθμίσεις Karsa\n\nΠείτε «<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>» για μια λίστα με όλες τις φωνητικές εντολές.</string>

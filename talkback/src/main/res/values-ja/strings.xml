@@ -341,8 +341,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini が無効になっています</string>
   <string name="screen_dimmed">画面を非表示にしました</string>
   <string name="screen_brightness_restored">画面を表示しています</string>
-  <string name="screen_dimming_exit_instruction_line1">Karsa ユーザー補助機能サービスで画面が非表示になりました</string>
-  <string name="screen_dimming_exit_instruction_line2">設定を変更するには、<xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g>して Karsa メニューを開き、[<xliff:g id="menu item" example="show screen">%2$s</xliff:g>] を選択してからダブルタップします。</string>
   <string name="shortcut_title_basic_navigation">基本操作</string>
   <string name="shortcut_title_system_actions">システム操作</string>
   <string name="shortcut_title_reading_control">読み上げ</string>
@@ -690,8 +688,6 @@
   <string name="no_apps_to_export_labels">ラベルをエクスポートするアプリが見つかりませんでした。</string>
   <string name="label_choose_app_to_import">ラベルをインポートするアプリを選択:</string>
   <string name="label_choose_app_to_export">ラベルをエクスポートするアプリを選択:</string>
-  <string name="dialog_title_dim_screen">画面を非表示にしますか？</string>
-  <string name="dialog_message_dim_screen">ディスプレイが OFF になるため、プライバシーを確保しやすくなります。ディスプレイを ON にするためのメッセージや、Karsa などのユーザー補助機能のメニューなど、一部のコンテンツは引き続き表示されることがあります。</string>
   <string name="button_disable_all_events">すべて無効にする</string>
   <string name="button_enable_all_events">すべて有効にする</string>
   <string name="dialog_title_disable_exploration">タッチガイドを無効にしますか？</string>
@@ -793,8 +789,6 @@
   <string name="title_all_elements_list_button">すべて</string>
   <string name="msg_matches_found">{matches,plural, =0{この画面では一致するものがありません}=1{# 件一致しました}other{# 件一致しました}}</string>
   <string name="msg_no_matches">この画面では一致するものがありません</string>
-  <string name="dialog_title_continuous_reading_mode">連続読み上げの仕組み</string>
-  <string name="dialog_message_continuous_reading_mode">[最上部から読み上げる] または [フォーカスした項目から読み上げ] を選択すると、テキストの読み上げ中に前または次の項目に移動でき、簡単に前に戻ったり先に進んだりできます。\n\nKarsa の読み上げ中に音量を調整するには、音量大または音量小ボタンを押します。</string>
   <string name="always_show_this_message_label">このメッセージを常に表示</string>
   <string name="dialog_title_voice_commands">音声コマンドを使って Karsa を制御する</string>
   <string name="dialog_message_voice_commands">音声で次のような操作を行えます。\n\n• コピーする\n• フォーカスした項目から読み上げ\n• [保存したものを] 探す\n• [速く] 話す\n• Karsa の設定\n\n 「<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>」と言うと、利用できるすべての音声コマンドが表示されます</string>

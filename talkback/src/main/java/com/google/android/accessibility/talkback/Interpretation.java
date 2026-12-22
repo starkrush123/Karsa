@@ -48,7 +48,6 @@ public abstract class Interpretation {
     /** Possible ID values. */
     public static enum Value {
       SCROLL_CANCEL_TIMEOUT,
-      CONTINUOUS_READ_CONTENT_FOCUSED,
       CONTINUOUS_READ_INTERRUPT,
       CONTINUOUS_READ_IGNORE,
       STATE_CHANGE,

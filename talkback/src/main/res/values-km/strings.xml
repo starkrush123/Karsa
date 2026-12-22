@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini ត្រូវបានបិទ</string>
   <string name="screen_dimmed">បានលាក់អេក្រង់</string>
   <string name="screen_brightness_restored">កំពុងបង្ហាញ​អេក្រង់</string>
-  <string name="screen_dimming_exit_instruction_line1">សេវាកម្មភាពងាយស្រួល Karsa បានលាក់អេក្រង់</string>
-  <string name="screen_dimming_exit_instruction_line2">ដើម្បីផ្លាស់ប្ដូរវា, <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> ដើម្បីបើកម៉ឺនុយ Karsa, ជ្រើសរើស \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" បន្ទាប់មកចុចពីរដង។</string>
   <string name="shortcut_title_basic_navigation">ការរុករក​មូលដ្ឋាន</string>
   <string name="shortcut_title_system_actions">សកម្មភាព​ប្រព័ន្ធ</string>
   <string name="shortcut_title_reading_control">ការអាន</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">រក​មិន​ឃើញ​កម្មវិធី​ដែល​ត្រូវនាំចេញ​ស្លាក​ទេ។</string>
   <string name="label_choose_app_to_import">ជ្រើសរើស​កម្មវិធី​ដែល​ត្រូវ​នាំចូល​ស្លាក៖</string>
   <string name="label_choose_app_to_export">ជ្រើសកម្មវិធីដើម្បីនាំចេញស្លាក៖</string>
-  <string name="dialog_title_dim_screen">លាក់​អេក្រង់ឬ?</string>
-  <string name="dialog_message_dim_screen">សកម្មភាពនេះបិទផ្ទាំងអេក្រង់ ដើម្បីកែលម្អឯកជនភាព។ ខ្លឹមសារមួយចំនួននៅតែអាចបង្ហាញ ដូចជាសារសម្រាប់បើកផ្ទាំងអេក្រង់វិញ ឬម៉ឺនុយសម្រាប់មុខងារភាពងាយស្រួល ដូចជា Karsa ជាដើម។</string>
   <string name="button_disable_all_events">បិទ​ទាំង​អស់</string>
   <string name="button_enable_all_events">បើក​ទាំង​អស់</string>
   <string name="dialog_title_disable_exploration">បិទ «រកមើលដោយការប៉ះ»?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">ទាំងអស់</string>
   <string name="msg_matches_found">{matches,plural, =0{គ្មាន​អ្វី​ដែលត្រូវគ្នា​នៅលើ​អេក្រង់​នេះ​ទេ}=1{ត្រូវគ្នា #}other{ត្រូវគ្នា #}}</string>
   <string name="msg_no_matches">មិន​មាន​អ្វី​ដែលត្រូវគ្នា​នៅលើ​អេក្រង់​នេះ​ទេ</string>
-  <string name="dialog_title_continuous_reading_mode">របៀបដែលការអានឥតឈប់ដំណើរការ</string>
-  <string name="dialog_message_continuous_reading_mode">បន្ទាប់ពីជ្រើសរើស \"អានពីខាងលើ\" ឬ \"អានពីធាតុដែលបានផ្ដោត\" អ្នកនៅតែអាចរុករកទៅធាតុមុន ឬធាតុបន្ទាប់ ពេលកំពុងអានអក្សរ។ ការធ្វើបែបនេះអាចឱ្យអ្នកត្រឡប់ក្រោយ ឬរំលងទៅមុខបានយ៉ាងងាយស្រួល។\n\nដើម្បីកែតម្រូវកម្រិតសំឡេង ពេល Karsa និយាយ សូមចុចគ្រាប់ចុចដំឡើងកម្រិតសំឡេង ឬបន្ថយកម្រិតសំឡេង។</string>
   <string name="always_show_this_message_label">បង្ហាញ​សារនេះ​ជានិច្ច</string>
   <string name="dialog_title_voice_commands">ប្រើឃ្លាបញ្ជាដោយសំឡេង ដើម្បីគ្រប់គ្រងមុខងារ Karsa</string>
   <string name="dialog_message_voice_commands">ទាំងនេះជាអ្វីមួយចំនួនដែលអ្នកអាចនិយាយបាន៖\n\n• ចម្លង\n• អានពីធាតុដែលបានផ្ដោត\n• ស្វែងរក [អ្វីដែលបានរក្សាទុក]\n• និយាយ [កាន់តែលឿន]\n• ការកំណត់ Karsa\n\nនិយាយថា \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" ដើម្បីមើលបញ្ជីឃ្លាបញ្ជាដោយសំឡេងទាំងអស់</string>

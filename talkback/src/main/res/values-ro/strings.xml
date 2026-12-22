@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini este dezactivat</string>
   <string name="screen_dimmed">Ecranul a fost ascuns</string>
   <string name="screen_brightness_restored">Se afișează ecranul</string>
-  <string name="screen_dimming_exit_instruction_line1">Serviciul de accesibilitate Karsa a ascuns ecranul</string>
-  <string name="screen_dimming_exit_instruction_line2">Ca să schimbi, <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g> ca să deschizi meniul Karsa, selectează „<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\", apoi atinge de două ori.</string>
   <string name="shortcut_title_basic_navigation">Navigarea de bază</string>
   <string name="shortcut_title_system_actions">Acțiuni asupra sistemului</string>
   <string name="shortcut_title_reading_control">Lectură</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">Nu a fost găsită nicio aplicație pentru a exporta etichete.</string>
   <string name="label_choose_app_to_import">Alege aplicația pentru a importa etichete:</string>
   <string name="label_choose_app_to_export">Alege aplicația pentru exportul etichetelor:</string>
-  <string name="dialog_title_dim_screen">Ascunzi ecranul?</string>
-  <string name="dialog_message_dim_screen">Astfel, ecranul se stinge pentru a-ți îmbunătăți confidențialitatea. Unele tipuri de conținut se pot afișa în continuare, de exemplu, mesajele pentru reactivarea ecranului sau meniurile pentru funcții de accesibilitate, cum ar fi Karsa.</string>
   <string name="button_disable_all_events">Dezactivează-le pe toate</string>
   <string name="button_enable_all_events">Activează-le pe toate</string>
   <string name="dialog_title_disable_exploration">Dezactivezi funcția Explorează prin atingere?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">Toate</string>
   <string name="msg_matches_found">{matches,plural, =0{Nu sunt potriviri pe acest ecran}=1{# potrivire}few{# potriviri}other{# de potriviri}}</string>
   <string name="msg_no_matches">Nu sunt rezultate pe acest ecran</string>
-  <string name="dialog_title_continuous_reading_mode">Cum funcționează citirea continuă</string>
-  <string name="dialog_message_continuous_reading_mode">După ce selectezi „Citește de sus” sau „Citește din elementul focalizat”, poți naviga la elementul anterior sau următor în timp ce textul este citit. Astfel, poți să te întorci sau să treci mai departe cu ușurință.\n\nPentru a ajusta volumul în timp ce Karsa rostește conținut, apasă pe butonul de creștere sau de reducere a volumului.</string>
   <string name="always_show_this_message_label">Afișează acest mesaj întotdeauna</string>
   <string name="dialog_title_voice_commands">Folosește comenzi vocale pentru a controla Karsa</string>
   <string name="dialog_message_voice_commands">Iată câteva lucruri pe care le poți spune:\n\n• „Copiază”;\n• „Citește de la elementul focalizat”;\n• „Caută [salvează]”;\n• „Vorbește [mai repede]”;\n• „Setări Karsa”.\n\nRostește „<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>” pentru lista completă a comenzilor vocale.</string>

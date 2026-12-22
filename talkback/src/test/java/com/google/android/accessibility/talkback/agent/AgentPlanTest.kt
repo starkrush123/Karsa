@@ -55,7 +55,7 @@ class AgentPlanTest {
     assertEquals(Step("down"), AgentPlan.parse(next.text!!, false))
   }
 
-  @Test fun fieldsStayLocalAndPasswordScreensAreBlocked() {
+  @Test fun fieldsStayLocalAndOnlyPasswordFieldsStopTheAgent() {
     val field = AccessibilityNodeInfoCompat.obtain().apply {
       isEditable = true
       text = "never send this value"
@@ -66,10 +66,10 @@ class AgentPlanTest {
     field.text = "new value"
     assertFalse(original.fingerprint == screen().fingerprint)
     field.text = "123456"
-    assertTrue(screen().blocked)
+    assertFalse(screen().hasPasswordField)
     field.text = "hidden"
     field.isPassword = true
-    assertTrue(screen().blocked)
+    assertTrue(screen().hasPasswordField)
   }
 
   @Test fun imageRequestsCountTowardsBothLimits() {
@@ -85,14 +85,9 @@ class AgentPlanTest {
     assertEquals(5, budget.images)
   }
 
-  @Test fun privateInformationAndSensitiveActions() {
-    assertTrue(AgentPlan.privateText("Kode verifikasi akun"))
-    assertTrue(AgentPlan.privateText("Password"))
-    assertNull(AgentPlan.parse("""{"a":"type","i":1,"t":"123456"}""", false))
-    assertTrue(AgentPlan.confirm("Hapus", "Ketuk Hapus", false))
-    assertTrue(AgentPlan.confirm("Pay", "Tap Pay", false))
-    assertTrue(AgentPlan.confirm("Play", "Tap Play", true))
-    assertFalse(AgentPlan.confirm("Cari", "Cari musik", false))
+  @Test fun numbersAndLabelsDoNotRejectModelSteps() {
+    assertEquals(Step("type", 1, "2026"), AgentPlan.parse("""{"a":"type","i":1,"t":"2026"}""", false))
+    assertEquals("Password settings", AgentPlan.parse("""{"a":"see","t":"Password settings"}""", false)?.text)
     assertFalse(AgentPlan.mentions("Open YouTube", "You"))
   }
 

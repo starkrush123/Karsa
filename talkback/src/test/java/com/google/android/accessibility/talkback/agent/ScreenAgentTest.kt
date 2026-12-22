@@ -15,6 +15,8 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import android.widget.EditText
 import com.google.android.accessibility.talkback.TalkBackService
+import com.google.android.accessibility.talkback.actor.gemini.AgentModel
+import com.google.android.accessibility.talkback.actor.gemini.AgentPermissions
 import com.google.android.accessibility.talkback.actor.gemini.AiProvider
 import com.google.android.accessibility.talkback.gesture.OpenAppActions
 import com.google.android.accessibility.utils.FormFactorUtils
@@ -205,7 +207,69 @@ class ScreenAgentTest {
     assertEquals(1, requests.size)
   }
 
-  @Test fun shoppingSearchTapsTypesAndSubmitsOnlyAfterConfirmation() {
+  @Test fun consentPersistsAcrossTasksUntilRevoked() {
+    repeat(3) {
+      answers.add("""{"a":"done","t":"OK"}""")
+      agent.toggle(false)
+      type("Cek harga 2026")
+      if (it != 1) confirm()
+      assertEquals(it + 1, requests.size)
+      assertFalse(dialog().isShowing)
+      if (it == 1) AgentPermissions.revoke(service)
+    }
+  }
+
+  @Test fun grantsAreSeparateForImagesAndCustomEndpoints() {
+    val route = AgentModel.Route(AiProvider.OTHER, "example.org", "https://example.org/a", "model", "key")
+    val other = AgentModel.Route(AiProvider.OTHER, "example.org", "https://example.org/b", "model", "key")
+    AgentPermissions.allow(service, route, false)
+    assertFalse(AgentPermissions.allowed(service, route, true))
+    assertTrue(AgentPermissions.allowed(service, route, false))
+    AgentPermissions.allow(service, route, true)
+    assertFalse(AgentPermissions.allowed(service, other, false))
+    assertTrue(AgentPermissions.allowed(service, route, true))
+    AgentPermissions.revoke(service)
+    assertFalse(AgentPermissions.allowed(service, route, true))
+  }
+
+  @Test fun switchPromptIsOptionalAndOffByDefault() {
+    for (enabled in listOf(false, true)) {
+      if (enabled) {
+        SharedPreferencesUtils.getSharedPreferences(service).edit()
+          .putBoolean(AgentPermissions.CONFIRM_SWITCH, true).apply()
+      }
+      screen(service.packageName, "Setelan")
+      answers.add("""{"a":"back"}""")
+      answers.add("""{"a":"done","t":"OK"}""")
+      agent.toggle(false)
+      type("Kembali lalu periksa layar")
+      if (!enabled) confirm()
+      screen(shop.packageName, "Shopee")
+      advance(2000)
+      advance()
+      assertEquals(enabled, dialog().isShowing)
+      if (enabled) confirm()
+      assertTrue(answers.isEmpty())
+    }
+  }
+
+  @Test fun tapsCheckableItemWithoutConfirmingItsLabel() {
+    var tapped = false
+    screen(shop.packageName, "Simpan") {
+      isClickable = true
+      isCheckable = true
+      shadowOf(this).setOnPerformActionListener { action, _ ->
+        tapped = action == AccessibilityNodeInfo.ACTION_CLICK
+        tapped
+      }
+    }
+    agent.toggle(false)
+    type("Ketuk Simpan")
+    assertTrue(tapped)
+    assertFalse(dialog().isShowing)
+  }
+
+  @Test fun shoppingSearchTapsTypesAndSubmitsWithoutActionPrompts() {
     install(shop, "Shopee")
     answers.add("""{"a":"tap","i":0}""")
     answers.add("""{"a":"type","i":0,"t":"sepatu"}""")
@@ -237,8 +301,7 @@ class ScreenAgentTest {
     }
     advance(2000)
     advance()
-    assertEquals("", entered)
-    confirm()
+    assertFalse(dialog().isShowing)
     assertEquals("sepatu", entered)
     var submitted = false
     screen(shop.packageName, entered) {
@@ -251,8 +314,7 @@ class ScreenAgentTest {
     }
     advance(2000)
     advance()
-    assertFalse(submitted)
-    confirm()
+    assertFalse(dialog().isShowing)
     assertTrue(submitted)
     screen(shop.packageName, "Hasil pencarian sepatu 2026")
     advance(2000)

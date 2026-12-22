@@ -342,8 +342,6 @@
   <string name="summary_pref_gemini_support_disabled">Gemini बंद केले आहे</string>
   <string name="screen_dimmed">स्क्रीन लपवली आहे</string>
   <string name="screen_brightness_restored">स्क्रीन दाखवत आहे</string>
-  <string name="screen_dimming_exit_instruction_line1">Karsa अ‍ॅक्सेसिबिलिटी सेवेने स्क्रीन लपवली आहे</string>
-  <string name="screen_dimming_exit_instruction_line2">हे बदलण्यासाठी, Karsa मेनू उघडण्यासाठी <xliff:g id="gesture" example="tap with 3 fingers">%1$s</xliff:g>, \"<xliff:g id="menu item" example="show screen">%2$s</xliff:g>\" निवडा, त्यानंतर दोनदा टॅप करा.</string>
   <string name="shortcut_title_basic_navigation">मूलभूत नेव्हिगेशन</string>
   <string name="shortcut_title_system_actions">सिस्टीम कृती</string>
   <string name="shortcut_title_reading_control">वाचन</string>
@@ -691,8 +689,6 @@
   <string name="no_apps_to_export_labels">लेबल एक्सपोर्ट करण्यासाठी कोणतेही ॲप्लिकेशन आढळले नाहीत.</string>
   <string name="label_choose_app_to_import">लेबल इंपोर्ट करण्यासाठी ॲप्लिकेशन निवडा:</string>
   <string name="label_choose_app_to_export">लेबले एक्सपोर्ट करण्‍यासाठी ॲप्लिकेशन निवडा:</string>
-  <string name="dialog_title_dim_screen">स्क्रीन लपवायची आहे का?</string>
-  <string name="dialog_message_dim_screen">गोपनीयतेमध्ये सुधारणा करण्यासाठी यामुळे डिस्प्ले बंद केला जातो. डिस्प्ले पुन्हा सुरू करण्यासाठीचे मेसेज किंवा Karsa सारख्या अ‍ॅक्सेसिबिलिटी वैशिष्ट्यांचे मेनू यांसारखा काही आशय तरीही दाखवला जाऊ शकतो.</string>
   <string name="button_disable_all_events">सर्व अक्षम करा</string>
   <string name="button_enable_all_events">सर्व सुरू करा</string>
   <string name="dialog_title_disable_exploration">स्पर्श करून एक्सप्लोर करा अक्षम करायचे?</string>
@@ -794,8 +790,6 @@
   <string name="title_all_elements_list_button">सर्व</string>
   <string name="msg_matches_found">{matches,plural, =0{या स्क्रीनवर कोणत्याही जुळण्या नाहीत}=1{# जुळणी}other{# जुळण्या}}</string>
   <string name="msg_no_matches">या स्क्रीनवर कोणत्याही जुळण्या नाहीत</string>
-  <string name="dialog_title_continuous_reading_mode">सलग वाचन कसे काम करते</string>
-  <string name="dialog_message_continuous_reading_mode">\"वरून वाचा\" किंवा \"फोकस केलेल्या आयटमपासून वाचा\" निवडल्यानंतर, मजकूर वाचला जात असताना तुम्ही अजूनही मागील किंवा पुढील आयटमवर नेव्हिगेट करू शकता. हे तुम्हाला सहजपणे मागे किंवा पुढे जाऊ देते.\n\nKarsa बोलत असताना व्हॉल्यूम अ‍ॅडजस्ट करण्यासाठी, व्‍हॉल्‍यूम जास्‍त किंवा व्‍हॉल्‍यूम कमी की प्रेस करा.</string>
   <string name="always_show_this_message_label">हा मेसेज नेहमी दाखवा</string>
   <string name="dialog_title_voice_commands">Karsa नियंत्रित करण्यासाठी व्हॉइस कमांड वापरा</string>
   <string name="dialog_message_voice_commands">तुम्ही पुढील काही गोष्टी म्हणू शकता:\n\n• कॉपी करा\n• फोकस केलेल्या आयटमपासून वाचा\n•शोधा [सेव्ह करा]\n• बोला [आणखी जलद]\n• Karsa सेटिंग्ज\n\nसर्व व्हॉइस कमांडच्या सूचीसाठी \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\" म्हणा</string>

@@ -18,7 +18,6 @@ package com.google.android.accessibility.talkback;
 
 import static com.google.android.accessibility.talkback.Feedback.ContinuousRead.Action.IGNORE;
 import static com.google.android.accessibility.talkback.Feedback.ContinuousRead.Action.INTERRUPT;
-import static com.google.android.accessibility.talkback.Feedback.ContinuousRead.Action.READ_FOCUSED_CONTENT;
 import static com.google.android.accessibility.talkback.Feedback.Focus.Action.ENSURE_ACCESSIBILITY_FOCUS_ON_SCREEN;
 import static com.google.android.accessibility.talkback.Feedback.HINT;
 import static com.google.android.accessibility.talkback.Feedback.PassThroughMode.Action.DISABLE_PASSTHROUGH;
@@ -137,9 +136,6 @@ public final class Mappers {
       Interpretation.ID.Value id = variables.interpretationID(depth);
       if (id != null) {
         switch (id) {
-          case CONTINUOUS_READ_CONTENT_FOCUSED -> {
-            return Feedback.create(eventId, Feedback.continuousRead(READ_FOCUSED_CONTENT).build());
-          }
           case CONTINUOUS_READ_INTERRUPT -> {
             return Feedback.create(eventId, Feedback.continuousRead(INTERRUPT).build());
           }
