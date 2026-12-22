@@ -17,7 +17,7 @@
 package com.google.android.accessibility.talkback.individualfeedback
 
 /**
- * Sounds for Karsa Pro's agent: a task starting, finishing, asking the person something,
+ * Sounds for the AI agent: a task starting, finishing, asking the person something,
  * stopping at a password field, and failing. They are Karsa's own raw sounds,
  * made by tools/sounds.py, each with a Karsa vibration, which a sound theme can replace.
  */

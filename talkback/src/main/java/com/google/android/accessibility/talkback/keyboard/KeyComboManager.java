@@ -1330,7 +1330,7 @@ public class KeyComboManager
 
   /**
    * Runs the command saved as {@code command}, as a key or gesture assigned to it would, for
-   * callers outside the keyboard such as the Karsa Pro agent.
+   * callers outside the keyboard such as the AI agent.
    */
   public void performCommand(String command) {
     performCommandFromKeyboard(command, EVENT_ID_UNTRACKED);

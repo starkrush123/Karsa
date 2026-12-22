@@ -88,7 +88,7 @@ Domyślne gesty i skróty znajdziesz w [](#appendix-gestures) i [](#appendix-key
 
 #### Czynności AI podczas czytania {#descriptions-ai-actions}
 
-Opcja **Czynności AI** pozwala wybrać polecenie bez otwierania menu. Wymaga Androida 11 lub nowszego. Obejmuje **Opisz ekran**, **Odczytaj opis ekranu**, **Zapytaj o ekran**, **Opisz obraz**, **Odczytaj opis obrazu**, **Zapytaj o obraz**, **Udostępnij obraz zaznaczonego elementu** i **Udostępnij zrzut ekranu**. W Karsa Pro dostępne są też **Uruchom lub zatrzymaj zadanie agenta AI** i **Wpisz zadanie dla agenta AI**.
+Opcja **Czynności AI** pozwala wybrać polecenie bez otwierania menu. Wymaga Androida 11 lub nowszego. Obejmuje **Opisz ekran**, **Odczytaj opis ekranu**, **Zapytaj o ekran**, **Opisz obraz**, **Odczytaj opis obrazu**, **Zapytaj o obraz**, **Udostępnij obraz zaznaczonego elementu** i **Udostępnij zrzut ekranu**. W AI dostępne są też **Uruchom lub zatrzymaj zadanie agenta AI** i **Wpisz zadanie dla agenta AI**.
 
 1. Wybierz **Czynności AI** w sterowaniu czytaniem.
 2. Przesuń palcem w górę lub w dół, żeby wybrać czynność.
@@ -228,7 +228,7 @@ Karsa odczytuje wyniki własnym głosem, również podczas odtwarzania innego d�
 **Sceny**, **Wskaż i czytaj**, **Wykrywanie osób** i **Wykrywanie drzwi** korzystają z tego samego źródła opisów co **Opisz obraz**.
 
 - Przy włączonej opcji **Używaj AI na urządzeniu** kadry przetwarza model w telefonie. Dane nie opuszczają telefonu.
-- W pozostałych przypadkach bieżąca usługa AI, na przykład Karsa Pro lub Claude, otrzymuje obraz z aparatu co kilka sekund.
+- W pozostałych przypadkach bieżąca usługa AI, na przykład Claude, otrzymuje obraz z aparatu co kilka sekund.
 - Jeśli wybraną usługą jest Gemini, obrazy trafiają co kilka sekund do Gemini Live API. Karsa odczytuje otrzymany tekst.
 
 Przed wysłaniem pierwszego obrazu pojawi się okno **Wysyłać obrazy z aparatu do Gemini?**. Przy innej usłudze okno pokaże jej adres, na przykład api.anthropic.com. Żeby wyrazić zgodę, wybierz **Wyślij obrazy**. Jeśli usługa odrzuci klucz API, skończy się limit lub błędy się powtarzają, tryby korzystające z AI zostaną wyłączone. Karsa poinformuje o tym głosem.

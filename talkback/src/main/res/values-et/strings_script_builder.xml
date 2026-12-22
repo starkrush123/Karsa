@@ -272,9 +272,7 @@
     <string name="script_builder_read_place">Üksus %1$s selle sees</string>
     <string name="script_builder_read_text_before">Tekst enne seda</string>
     <string name="script_builder_read_above">Kui tühi, kasuta ülemist üksust</string>
-    <string name="script_ai_build">Koosta skript Karsa Pro abil</string>
-    <string name="script_ai_change">Muuda Karsa Pro abil</string>
-    <string name="script_ai_review">Kirjutas Karsa Pro</string>
+    <string name="script_ai_review">Kirjutas AI</string>
     <string name="script_ai_held">Pole lubatud enne nõustumist: %1$s</string>
     <string name="script_ai_accept">Nõustu</string>
     <string name="script_ai_ask_changes">Küsi muudatusi</string>

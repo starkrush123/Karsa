@@ -486,7 +486,7 @@ class LiveRecognitionActivity : ComponentActivity() {
   }
 
   /**
-   * Records the question with SandFly's dictation, which stops after a pause in speech, as Ask
+   * Records the question with Karsa's dictation, which stops after a pause in speech, as Ask
    * about image does, or stops recording when it is on.
    */
   private fun dictateQuestion() {

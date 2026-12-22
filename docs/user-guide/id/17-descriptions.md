@@ -180,7 +180,7 @@ Saat **Gunakan AI di perangkat** aktif, model di perangkat tetap menjawab keduan
 
 Jika belum ada layanan yang diatur, Karsa mengucapkan "Tidak ada layanan AI yang disiapkan. Atur satu dalam setelannya di bawah."
 
-Kontrol pembacaan **Layanan AI**, yang nonaktif secara default, mengubah setelan yang sama. Geser ke atas atau ke bawah untuk beralih di antara layanan yang sudah disiapkan. Karsa mengucapkan nama layanannya. **Tidak ada** dan Karsa Pro tanpa lisensi tidak termasuk dalam pilihan ini. Jika layanan yang disiapkan kurang dari dua, Karsa mengucapkan "Hanya satu layanan AI yang disiapkan" atau "Tidak ada layanan AI yang disiapkan", dan setelannya tidak berubah. Tambahkan kontrol ini di **Kontrol pembacaan**. Lihat [](#commands). Perintah **Layanan AI: nilai berikutnya** dan **Layanan AI: nilai sebelumnya**, di **Nilai setelan**, melakukan hal yang sama tanpa memilih kontrol pembacaan.
+Kontrol pembacaan **Layanan AI**, yang nonaktif secara default, mengubah setelan yang sama. Geser ke atas atau ke bawah untuk beralih di antara layanan yang sudah disiapkan. Karsa mengucapkan nama layanannya. **Tidak ada** tidak termasuk dalam pilihan ini. Jika layanan yang disiapkan kurang dari dua, Karsa mengucapkan "Hanya satu layanan AI yang disiapkan" atau "Tidak ada layanan AI yang disiapkan", dan setelannya tidak berubah. Tambahkan kontrol ini di **Kontrol pembacaan**. Lihat [](#commands). Perintah **Layanan AI: nilai berikutnya** dan **Layanan AI: nilai sebelumnya**, di **Nilai setelan**, melakukan hal yang sama tanpa memilih kontrol pembacaan.
 
 #### Setelan Gemini {#descriptions-gemini}
 
@@ -297,7 +297,7 @@ Pertanyaan dikirim bersama setiap gambar kamera dan jawabannya dibacakan. Jawaba
 **Pemandangan**, **Tunjuk dan Baca**, **Deteksi orang**, **Deteksi pintu**, dan **Tanya** menggunakan sumber yang sama dengan **Deskripsikan gambar**:
 
 - Jika **Gunakan AI di perangkat** aktif, Karsa memakai model di ponsel. Tidak ada data yang keluar dari ponsel.
-- Jika tidak, Karsa memakai layanan AI yang sedang digunakan, seperti Karsa Pro atau Claude. Layanan ini menerima gambar kamera setiap beberapa detik.
+- Jika tidak, Karsa memakai layanan AI yang sedang digunakan, seperti Gemini atau Claude. Layanan ini menerima gambar kamera setiap beberapa detik.
 - Jika Gemini menjadi layanan AI, Karsa memakai Gemini Live API, yang menerima gambar kamera setiap beberapa detik. Karsa membacakan teks jawabannya.
 
 Sebelum gambar kamera pertama dikirim ke suatu layanan, Karsa menampilkan dialog **Kirim gambar kamera ke Gemini?**, atau untuk layanan lain **Kirim gambar kamera ke** diikuti alamat layanan tersebut, seperti api.anthropic.com. Pilih **Kirim gambar**. Jika kunci API ditolak, batas penggunaan habis, atau terjadi kegagalan berulang, mode yang menggunakan AI dinonaktifkan, dan Karsa memberi tahu Anda.

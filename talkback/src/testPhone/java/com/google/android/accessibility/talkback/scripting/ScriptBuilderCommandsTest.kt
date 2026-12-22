@@ -155,7 +155,7 @@ class ScriptBuilderCommandsTest {
   fun deletingTheLastCommandOfAnOnDemandScriptWithTriggers_leavesItAsItWas() {
     val id = onDemandScript(withTrigger = true)
 
-    // Report 747: the refused manifest was thrown on the main thread and SandFly crashed.
+    // The refused manifest was thrown on the main thread and crashed the service.
     Macros.delete(context, prefs, BuiltScriptMacros.idOf(id, BuiltScriptMacros.COMMANDS, "c1"))
 
     val saved = store.find(id)!!

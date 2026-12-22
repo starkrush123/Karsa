@@ -17,7 +17,7 @@ Settings paths start at the main Karsa settings screen, such as **Touch** > **Fo
 - **Braille**: braille keyboard dots follow how you hold the device, braille commands run commands from braille cells, and braille displays connect over HID, from other apps, with keys that you choose. See [Braille keyboard](#braille-keyboard) and [Braille displays](#braille-displays).
 - **Automation**: voice commands with chains and AI, macros, Lua scripts and a script builder, and an API for other apps to speak through Karsa. See [Voice commands](#voice-commands), [Macros](#macros) and [Scripts and other apps](#scripts-and-other-apps).
 - **Direct touch**: audio games and other apps that you choose get touches directly while Karsa speaks. See [Direct touch](#direct-touch).
-- **AI**: image and screen descriptions from many AI services or a model on the phone, Live recognition, translation, and the Karsa Pro add-on. See [Image and screen descriptions](#image-and-screen-descriptions), [Karsa Pro](#karsa-pro) and [Translation](#translation).
+- **AI**: image and screen descriptions from many AI services or a model on the phone, Live recognition, and translation. See [Image and screen descriptions](#image-and-screen-descriptions) and [Translation](#translation).
 - **Setup**: an interactive tutorial, settings search, settings profiles, backups, built-in updates, Pause Karsa and permissions through Shizuku or root. See [Tutorial](#tutorial), [Settings](#settings), [Pause and turn off](#pause-and-turn-off) and [Updates and installation](#updates-and-installation).
 
 ## Defaults that differ from TalkBack
@@ -392,6 +392,10 @@ With **Touch** > **Tap to activate navigation bar buttons** on, touches on the n
 
 Some controls, such as some in TikTok, ignore the accessibility click that activating sends, and react only to a finger on the screen. The **Activate with a tap** command, in the **Activation** category and unassigned by default, taps the middle of the part of the focused item on the screen instead, with touch passed through to the app for the tap. A script rule can do the same for chosen items whenever they are activated. For apps where activating an item does nothing, turn the app on in **Touch** > **Double tap taps the screen**, or run the **Double tap taps the screen in this app** command, in **Activation** and unassigned by default, in the app; activating an item in that app then taps it. All of these need Android 11 or later; otherwise the item is activated as usual.
 
+### Screen grid
+
+TalkBack has no way to tap places on a screen that exposes nothing to accessibility services. The **Screen grid** command, in the **Activation** category, shows a transparent grid overlay across the full screen, 4 columns by 8 rows by default (**Navigation and touch** > **Screen grid** > **Columns** and **Rows**). Each cell reads its row and column followed by the names of saved points in it, and can be reached by touch exploration or swipes. Activating a cell closes the grid and taps the center of that cell. **Name this point**, a Karsa menu item shown only on a grid cell, saves its center under a name for the current screen of the app as fractions of the screen width and height. The **Saved points** command lists the points for the screen in front, closes the grid if open, taps the chosen point, and speaks "Tapped" with its name. Both commands hide an on-screen keyboard first with Back, waiting up to a second for it to close. **Navigation and touch** > **Screen grid** > **Saved points** lets you rename and delete saved points. The grid closes on Back, when another app comes to the front, when the screen turns off, when a call starts, and when Karsa pauses or turns off. Requires Android 11 or later; not available on watches or TVs.
+
 ### Lock touch
 
 While touch is locked, touches and gestures on the screen do nothing, and nothing reaches the app. Keys, volume key commands, fingerprint gestures, back tap and shake still work. The **Lock or unlock touch** command, in the **Karsa** category, locks and unlocks touch and announces "Touch locked" or "Touch unlocked". Pressing both volume keys together always unlocks touch.
@@ -575,7 +579,7 @@ Some items appear only when they apply, such as **Actions** on an item with acti
 
 These items are off by default in the Karsa menu, and on in TalkBack: **Actions**, **Screen search**, **Add or edit labels**, **Describe text formatting**, **Copy last spoken phrase**, **Spoken language**, **Voice commands**, **Keyboard shortcuts** and **Braille display settings**. Actions are still available with the **Actions** reading control. **Text-to-speech** stays in the menu, so that you can reach the speech settings if your speech engine crashes.
 
-Karsa adds these items, on by default: **Pause Karsa**, **Turn off Karsa**, **Send feedback**, **Split screen**, **Gesture profile** and **Gestures for this app**. In builds with Karsa Pro, the menu also has the screen recognition items.
+Karsa adds these items, on by default: **Pause Karsa**, **Turn off Karsa**, **Send feedback**, **Split screen**, **Gesture profile** and **Gestures for this app**.
 
 ### Circle menu
 
@@ -1546,7 +1550,7 @@ A voice command can hold several commands, joined by "then", "and then", "after 
 
 ### Voice commands understood with AI
 
-**Voice commands** > **Understand voice commands with AI**, off by default, sends a voice command that Karsa doesn't recognize, or a chain that Karsa recognizes only in part, to the AI service in use, which turns it into commands. Karsa sends what you said, the names of the commands and the texts of the items on the screen. The switch needs an AI service set up in **AI services**: on-device AI, Karsa Pro, or another service with a key.
+**Voice commands** > **Understand voice commands with AI**, off by default, sends a voice command that Karsa doesn't recognize, or a chain that Karsa recognizes only in part, to the AI service in use, which turns it into commands. Karsa sends what you said, the names of the commands and the texts of the items on the screen. The switch needs an AI service set up in **AI services**: on-device AI or another service with a key.
 
 ### Custom voice commands
 
@@ -1651,7 +1655,7 @@ For these settings, see the user guide chapter [Image and screen descriptions](d
 
 ### AI services
 
-The source release of TalkBack doesn't include working Gemini support, so that **Describe image** only reads text in images and **Describe screen** doesn't work. Karsa adds its own **Describe screen** with follow-up questions, and sends both to an AI service with your own API key, to Karsa Pro, or to a model on the phone. **AI services**, in the main settings, has a settings screen for each service: **Gemini settings**, **Claude settings**, **OpenAI (ChatGPT) settings**, **Mistral settings**, **Groq settings**, **OpenRouter settings**, **Ollama Cloud settings**, **Qwen settings**, **Zhipu GLM settings**, **Baichuan settings**, **DeepSeek settings**, **Kimi settings**, **Hunyuan settings**, **SiliconFlow settings** and **Other service settings**, for any service with an OpenAI-compatible API, and in builds with Karsa Pro, **Karsa Pro settings**. Each has its API key, with **Get a key** where the service offers one, and its model, chosen from the list that the service gives for your key.
+The source release of TalkBack doesn't include working Gemini support, so that **Describe image** only reads text in images and **Describe screen** doesn't work. Karsa adds its own **Describe screen** with follow-up questions, and sends both to an AI service with your own API key or to a model on the phone. **AI services**, in the main settings, has a settings screen for each service: **Gemini settings**, **Claude settings**, **OpenAI (ChatGPT) settings**, **Mistral settings**, **Groq settings**, **OpenRouter settings**, **Ollama Cloud settings**, **Qwen settings**, **Zhipu GLM settings**, **Baichuan settings**, **DeepSeek settings**, **Kimi settings**, **Hunyuan settings**, **SiliconFlow settings** and **Other service settings**, for any service with an OpenAI-compatible API. Each has its API key, with **Get a key** where the service offers one, and its model, chosen from the list that the service gives for your key.
 
 **AI services** > **AI service** chooses among the services that are set up, or **None**. A service that has just been set up is used when no other is, and when the service in use loses its key or model, the next one that is set up takes over. Questions about an image or screen, spoken or typed, Live recognition, voice commands with AI, dictation correction and translation with the **AI service** option use the same service. API keys stay on the phone and out of exported settings.
 
@@ -1671,11 +1675,11 @@ With Gemini, Karsa requests as little thinking as the model allows, and requests
 
 ### AI actions reading control
 
-The **AI actions** reading control, in the reading controls by default, runs **Describe screen**, **Speak screen description**, **Ask about screen**, **Describe image**, **Speak image description**, **Ask about image**, **Share image of focused item** and **Share screenshot**, and with Karsa Pro, **Start or stop AI agent task** and **Type AI agent task**. Swipe up or down to choose an action, then double-tap to run it. Double-tap runs the action that the reading control announced until focus moves. **AI actions to include**, after **AI actions** in **Reading controls**, chooses which actions the reading control offers; all are included by default. Actions that aren't available, such as **Describe screen** in a phone language that it doesn't support, are left out, and the reading control is hidden when none is available. It needs Android 11 or later.
+The **AI actions** reading control, in the reading controls by default, runs **Describe screen**, **Speak screen description**, **Ask about screen**, **Describe image**, **Speak image description**, **Ask about image**, **Share image of focused item**, **Share screenshot**, **Start or stop AI agent task**, and **Type AI agent task**. Swipe up or down to choose an action, then double-tap to run it. Double-tap runs the action that the reading control announced until focus moves. **AI actions to include**, after **AI actions** in **Reading controls**, chooses which actions the reading control offers; all are included by default. Actions that aren't available, such as **Describe screen** in a phone language that it doesn't support, are left out, and the reading control is hidden when none is available. It needs Android 11 or later.
 
 ### AI service reading control
 
-The **AI service** reading control, off by default, switches **AI services** > **AI service** between the services that are set up with a swipe up or down, and says the name of the service. **None** and Karsa Pro without a licence aren't in it. With fewer than two services set up, it says so and changes nothing. **AI service: next value** and **AI service: previous value** in **Commands** do the same.
+The **AI service** reading control, off by default, switches **AI services** > **AI service** between the services that are set up with a swipe up or down, and says the name of the service. **None** isn't in it. With fewer than two services set up, it says so and changes nothing. **AI service: next value** and **AI service: previous value** in **Commands** do the same.
 
 ### On-device AI
 
@@ -1694,17 +1698,6 @@ With the on-device model or the AI service in use, the loading sound plays until
 ### Clear error messages
 
 When Gemini can't describe something, TalkBack speaks "Something went wrong". Karsa speaks what failed: the key wasn't accepted, the usage limit was reached, the service is busy, it took too long, or there's no internet connection. For other errors, Karsa speaks the error code and the first sentence of the message of the service, in English. **Describe screen** speaks its errors instead of showing them in a toast.
-
-## Karsa Pro
-
-Karsa Pro is a paid add-on that adds AI features without an API key of your own. For Karsa Pro, see the user guide chapter [Karsa Pro](docs/user-guide/en/18-karsa-pro.md). Its settings are in **Karsa Pro**, in builds with Karsa Pro, and **AI services** > **Karsa Pro settings** opens the same screen.
-
-- **AI agent**: **Start or stop AI agent task** and **Type AI agent task** carry out a task that you say or type in the app in front, such as "start a new game", through taps, swipes, typing and the items on the screen. Actions such as payments and sending messages need your permission, and actions such as entering passwords are blocked.
-- **Screen recognition**: **Recognize screen** finds the buttons and other elements that an app draws without making them accessible, and adds them as items that you can read, touch and activate. **Karsa Pro** > **Automatic screen recognition** recognizes every screen of the apps you choose.
-- **Script agent**: **Build a script with Karsa Pro**, on the **Scripts** screen, writes a script from a description of what it should do, and opens it in the script builder for review.
-- **AI service**: **Karsa Pro** as the AI service in **AI services** describes images and screens, answers questions, describes the camera view in Live recognition and translates.
-
-Karsa Pro needs an internet connection. The agent, screen recognition and the script agent need Android 11 or later. Each code has a monthly usage limit.
 
 ## Translation
 
@@ -1893,7 +1886,7 @@ While Karsa is on, it checks for replies and status changes every hour, and when
 
 ### Export and import settings
 
-**Back up and restore** > **Export settings** saves the Karsa settings to a `.zip` file, with custom labels, settings profiles, installed scripts, sound themes and the wallpaper image. **Back up and restore** > **Import settings** replaces the settings with those in a file, such as one from another phone, and adds the labels, profiles, scripts and sound themes in it, each replacing the one with the same item, name or ID. API keys, the Karsa Pro license, downloaded models, logs and sound theme drafts stay out of the file. **Import settings** also reads `.json` settings files from earlier versions of Karsa, and settings files exported from Backtalk: the settings in a Backtalk file replace those of Karsa, and settings that only Karsa has are kept. Not on watches.
+**Back up and restore** > **Export settings** saves the Karsa settings to a `.zip` file, with custom labels, settings profiles, installed scripts, sound themes and the wallpaper image. **Back up and restore** > **Import settings** replaces the settings with those in a file, such as one from another phone, and adds the labels, profiles, scripts and sound themes in it, each replacing the one with the same item, name or ID. API keys, downloaded models, logs and sound theme drafts stay out of the file. **Import settings** also reads `.json` settings files from earlier versions of Karsa, and settings files exported from Backtalk: the settings in a Backtalk file replace those of Karsa, and settings that only Karsa has are kept. Not on watches.
 
 ### Item files
 
@@ -1914,7 +1907,7 @@ When profiles in use set the same setting, the profile used with **Use now** win
 
 The **Choose settings profile** command opens a menu with **No settings profile** and the profiles, and **Next settings profile** and **Previous settings profile** go through the profiles and **No settings profile**. They choose the profile used everywhere, announce the name of the profile or "No settings profile", and are in the **Karsa** category, unassigned.
 
-A profile can hold the main, braille keyboard and braille display settings, including gestures, keyboard shortcuts, gesture profiles and the gesture profile in use. API keys, the Karsa Pro license, the time of the last update check, installed scripts and their settings, sound theme drafts, and the state of the phone, such as which tutorials and dialogs were shown, aren't in profiles. **Export settings** saves the settings without profiles, and the profiles beside them. **Import settings** replaces the settings, adds the profiles in the file, and applies the profiles in use again. Profiles made before profiles held only their changes become profiles of the settings in which they differ from the profile that was in use.
+A profile can hold the main, braille keyboard and braille display settings, including gestures, keyboard shortcuts, gesture profiles and the gesture profile in use. API keys, the time of the last update check, installed scripts and their settings, sound theme drafts, and the state of the phone, such as which tutorials and dialogs were shown, aren't in profiles. **Export settings** saves the settings without profiles, and the profiles beside them. **Import settings** replaces the settings, adds the profiles in the file, and applies the profiles in use again. Profiles made before profiles held only their changes become profiles of the settings in which they differ from the profile that was in use.
 
 **Settings profiles** > **BlackBerry mode** makes Karsa work similarly to the BlackBerry 10 Screen Reader. Turning it on opens **Turn on BlackBerry mode?** first. It makes and uses a **BlackBerry mode** profile that sets **BlackBerry gestures**, the **BlackBerry keymap** on keyboard phones, the **BlackBerry** sound theme, and fewer announcements. **Turn BlackBerry mode on or off** and **Quick Tasks** are commands in the **Karsa** category.
 

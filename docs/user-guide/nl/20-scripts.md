@@ -22,7 +22,7 @@ Het scherm **Scripts** heeft ook:
 - **Alle scripts uitschakelen**: stopt alle scripts. Scripts blijven geïnstalleerd en houden hun eigen schakelaars.
 - **Nieuw script**: maakt een script in de scriptbouwer. Zie [](#scripts-builder).
 - **Nieuw script uit code**: installeert een script dat je als code invoert. Zie [](#scripts-code).
-- **Script bouwen met Karsa Pro**: Karsa Pro schrijft een script op basis van je beschrijving. Zie [](#scripts-builder-pro).
+- **Script bouwen met AI**: AI schrijft een script op basis van je beschrijving. Zie [](#scripts-builder-pro).
 - **Script importeren**: installeert een scriptbestand. Zie [](#scripts-install).
 - **Scriptbronnen**: toont de plekken om scripts te vinden. Zie [](#scripts-sources).
 - **Scripts automatisch bijwerken** en **Controleren op updates**. Zie [](#scripts-updates).
@@ -85,7 +85,7 @@ Ga naar **Scripts** en selecteer het script. Zijn pagina heeft:
 - **Code bekijken**: toont het bestand `main.lua` van het script, met het manifest. Zie [](#scripts-code).
 - **Code bewerken**: wijzigt de code van het script. Dit wordt niet getoond voor scripts die in de scriptbouwer zijn gemaakt. Zie [](#scripts-code).
 - **Bewerken in scriptbouwer**, voor een script gemaakt in de scriptbouwer, of **Kopiëren naar scriptbouwer** voor andere scripts. Zie [](#scripts-builder-manage).
-- **Wijzigen met Karsa Pro**: getoond voor een script gemaakt in de scriptbouwer, met Karsa Pro. Zie [](#scripts-builder-pro).
+- **Wijzigen met AI**: getoond voor een script gemaakt in de scriptbouwer, met AI. Zie [](#scripts-builder-pro).
 - **Compatibiliteit**: getoond als het script is gemaakt voor een andere versie van Karsa.
 - **Startpagina openen**: opent de webpagina van het script, nadat je het adres bevestigt.
 - **Instellingen**: de instellingen van het script, als het die heeft.
@@ -253,11 +253,11 @@ Getimede triggers werken alleen terwijl het script actief is.
 - **Kopiëren naar scriptbouwer**, op de pagina van een script dat niet in de scriptbouwer is gemaakt, maakt een kopie die je kunt wijzigen in de scriptbouwer.
 - **Bewerken in scriptbouwer**, op de pagina van een gebouwd script, opent het in de scriptbouwer.
 
-#### Bouw een script met Karsa Pro {#scripts-builder-pro}
+#### Bouw een script met AI {#scripts-builder-pro}
 
-Met Karsa Pro schrijft **Script bouwen met Karsa Pro**, op het scherm **Scripts**, een script op basis van je beschrijving van wat het moet doen. **Wijzigen met Karsa Pro**, op de pagina van een gebouwd script en in de scriptbouwer, wijzigt een script. Karsa Pro leest het scherm op de voorgrond en test het script. In zijn melding toont Karsa Pro verzoeken om andere schermen te openen of delen van het script te proberen; selecteer daar **Klaar** of **Beantwoorden** als je dat hebt gedaan.
+Met AI schrijft **Script bouwen met AI**, op het scherm **Scripts**, een script op basis van je beschrijving van wat het moet doen. **Wijzigen met AI**, op de pagina van een gebouwd script en in de scriptbouwer, wijzigt een script. AI leest het scherm op de voorgrond en test het script. In zijn melding toont AI verzoeken om andere schermen te openen of delen van het script te proberen; selecteer daar **Klaar** of **Beantwoorden** als je dat hebt gedaan.
 
-Het script opent dan in de scriptbouwer onder **Geschreven door Karsa Pro**, met een samenvatting, **Accepteren**, **Wijzigingen vragen** en **Verwijderen**. Tot je het accepteert, werkt het script zonder internet en Java-codemachtigingen.
+Het script opent dan in de scriptbouwer onder **Geschreven door AI**, met een samenvatting, **Accepteren**, **Wijzigingen vragen** en **Verwijderen**. Tot je het accepteert, werkt het script zonder internet en Java-codemachtigingen.
 
 ### Inspecteer items {#scripts-inspect}
 

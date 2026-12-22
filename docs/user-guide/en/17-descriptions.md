@@ -151,7 +151,7 @@ The guidance uses the text that text recognition finds on the phone, a few frame
 The screen has these items:
 
 - **AI service**: the service in use. It lists only the services that are set up, and **None**.
-- A settings item for each service: **Karsa Pro settings**, **Gemini settings**, **Claude settings**, **OpenAI (ChatGPT) settings**, **Mistral settings**, **Groq settings**, **OpenRouter settings**, **Ollama Cloud settings**, **Qwen settings**, **Zhipu GLM settings**, **Baichuan settings**, **DeepSeek settings**, **Kimi settings**, **Hunyuan settings**, **SiliconFlow settings** and **Other service settings**. The item of the service in use says **In use**; the item of a service that isn't set up says **Not set up**.
+- A settings item for each service: **Gemini settings**, **Claude settings**, **OpenAI (ChatGPT) settings**, **Mistral settings**, **Groq settings**, **OpenRouter settings**, **Ollama Cloud settings**, **Qwen settings**, **Zhipu GLM settings**, **Baichuan settings**, **DeepSeek settings**, **Kimi settings**, **Hunyuan settings**, **SiliconFlow settings** and **Other service settings**. The item of the service in use says **In use**; the item of a service that isn't set up says **Not set up**.
 - **On-device AI**: see [](#descriptions-on-device).
 - **Keep recognition models loaded** and **Model download server**: see [](#descriptions-model-settings).
 
@@ -175,7 +175,7 @@ API keys stay on the phone: exported settings don't include them. See [](#profil
 
 When no service is set up, Karsa says "No AI service is set up. Set one up in its settings below."
 
-The **AI service** reading control, off by default, changes the same setting. Swipe up or down to switch between the services that are set up; Karsa says the name of the service. **None** and Karsa Pro without a licence aren't in it. With fewer than two services set up, Karsa says "Only one AI service set up" or "No AI service set up" and the setting stays. Add it in **Reading controls**; see [](#commands). The **AI service: next value** and **AI service: previous value** commands, in **Setting values**, do the same without selecting the reading control.
+The **AI service** reading control, off by default, changes the same setting. Swipe up or down to switch between the services that are set up; Karsa says the name of the service. **None** isn't in it. With fewer than two services set up, Karsa says "Only one AI service set up" or "No AI service set up" and the setting stays. Add it in **Reading controls**; see [](#commands). The **AI service: next value** and **AI service: previous value** commands, in **Setting values**, do the same without selecting the reading control.
 
 #### AI service for descriptions and translation {#descriptions-service-per-use}
 
@@ -307,7 +307,7 @@ When **Ask** is turned on, Karsa says the question, or **No question set**. With
 **Scenes**, **Point and Speak**, **People detection**, **Door detection** and **Ask** use the same as **Describe image**:
 
 - With **Use on-device AI** on, the model on the phone. Nothing leaves the phone.
-- Otherwise the AI service in use, such as Karsa Pro or Claude, which gets a camera image every few seconds.
+- Otherwise the AI service in use, such as Gemini or Claude, which gets a camera image every few seconds.
 - With Gemini as the AI service, the Gemini Live API, which gets a camera image every few seconds. Karsa reads the text of the answer.
 
 Before the first camera image goes to a service, Karsa shows the dialog **Send camera images to Gemini?**, or for other services **Send camera images to** and the address of the service, such as api.anthropic.com. Choose **Send images**. A rejected API key, a used-up usage limit or repeated failures turn off the modes that use AI, and Karsa says so.

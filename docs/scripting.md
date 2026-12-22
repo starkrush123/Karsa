@@ -762,7 +762,7 @@ The script builder keeps the steps of each command and trigger in a file in `mac
 
 **`sf.commands.run(id)`** runs a command from the list, as its gesture would, and gives whether it ran. It raises an error for an id not in the list, and on Karsa screens. Needs `input`. These commands also need:
 
-*   `system`: commands that pause or silence Karsa, turn spoken notifications on or off, act on the system (Back, Home, recent apps, previous app, notifications, quick settings, screenshots, lock screen, power menu, restart and power off, all apps, accessibility button), answer or end a call, change the volume, switch the keyboard, use the microphone (dictation, voice commands), turn magnification, the braille display, pass-through or direct touch on or off, and the Karsa Pro commands.
+*   `system`: commands that pause or silence Karsa, turn spoken notifications on or off, act on the system (Back, Home, recent apps, previous app, notifications, quick settings, screenshots, lock screen, power menu, restart and power off, all apps, accessibility button), answer or end a call, change the volume, switch the keyboard, use the microphone (dictation, voice commands), and turn magnification, the braille display, pass-through or direct touch on or off.
 *   `clipboard`: commands that copy, cut, paste or add to the clipboard, copy text from the screen, the last utterance, the screen tree or item details, select the last spoken phrase, and open the clipboard or speech history.
 
 ```lua
@@ -1161,7 +1161,6 @@ Karsa signs the scripts in its own repository, [aaron-gh/karsa-scripts](https://
 *   A change that makes a manifest Karsa refuses, such as rules in a script loaded on demand, isn't saved, and Karsa shows why.
 *   **Copy to script builder**, on the page of a script not made in the builder, makes a built copy, with its manifest as parts of the builder, its code as Lua code, and its other files.
 *   **Export script** saves a built script as a `.zip` file, which **Import script** installs, still editable in the builder.
-*   **Build a script with Karsa Pro** and **Change with Karsa Pro** write a built script from a description. Until the user selects **Accept**, the script runs without the `network` and `java` permissions.
 
 ## Example scripts
 

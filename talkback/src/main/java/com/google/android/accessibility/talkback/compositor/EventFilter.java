@@ -82,7 +82,7 @@ public class EventFilter {
   private final EarlyFocusSpeech earlyFocusSpeech;
 
   /**
-   * The source of the last focus event handled, or null from when SandFly sets accessibility focus
+   * The source of the last focus event handled, or null from when Karsa sets accessibility focus
    * until the app's focus event for it is handled.
    */
   private @Nullable AccessibilityNodeInfoCompat focusEventNode;

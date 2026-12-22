@@ -13,7 +13,7 @@ Profil dapat digunakan dengan dua cara:
 - **Gunakan sekarang** menggunakan profil di semua tempat, sampai Anda menghentikannya. Hanya satu profil dalam satu waktu yang digunakan dengan cara ini. Lihat [](#profiles-use).
 - **Gunakan otomatis** dan **Aplikasi** menggunakan profil di konten web, selama pembacaan berkelanjutan, saat mengedit teks, di aplikasi yang Anda pilih, atau saat keyboard yang Anda pilih ditampilkan. Lihat [](#profiles-automatic).
 
-Profil dapat menyimpan setelan utama Karsa, setelan keyboard braille, dan setelan penampil braille, termasuk gerakan, pintasan keyboard, profil gerakan, dan profil gerakan yang sedang digunakan. Profil tidak menyimpan kunci API, lisensi Karsa Pro, waktu pemeriksaan pembaruan terakhir, skrip yang terinstal beserta setelannya, draf tema suara, atau status ponsel ini, seperti tutorial dan dialog mana saja yang sudah pernah ditampilkan.
+Profil dapat menyimpan setelan utama Karsa, setelan keyboard braille, dan setelan penampil braille, termasuk gerakan, pintasan keyboard, profil gerakan, dan profil gerakan yang sedang digunakan. Profil tidak menyimpan kunci API, waktu pemeriksaan pembaruan terakhir, skrip yang terinstal beserta setelannya, draf tema suara, atau status ponsel ini, seperti tutorial dan dialog mana saja yang sudah pernah ditampilkan.
 
 ### Mode BlackBerry {#profiles-blackberry-mode}
 

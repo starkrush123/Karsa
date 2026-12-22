@@ -207,7 +207,7 @@ public final class ContinuousCopy {
     this.pipeline = pipeline;
   }
 
-  /** The scroll actions SandFly runs, to play the scroll sound for those the collection makes. */
+  /** Scroll actions Karsa runs, to play the scroll sound for those the collection makes. */
   public void setScrollState(AutoScrollActor.StateReader scrollState) {
     this.scrollState = scrollState;
   }
@@ -417,7 +417,7 @@ public final class ContinuousCopy {
     handler.postDelayed(checkFocus, POLL_MS);
   }
 
-  /** The id of SandFly's scroll action that runs or ended last, or none. */
+  /** ID of Karsa's scroll action that runs or ended last, or none. */
   private int currentScrollId() {
     AutoScrollActor.@Nullable StateReader state = scrollState;
     if (state == null) {

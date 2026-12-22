@@ -30,7 +30,7 @@ internal object AiServiceControl {
 
   /**
    * The services the reading control goes through: those set up, in the order of AI services,
-   * without None. Karsa Pro only with a licence, which Karsa Pro saves as its API key.
+   * without None. Only services that are configured appear here.
    */
   @JvmStatic
   fun services(prefs: SharedPreferences): List<AiProvider> =

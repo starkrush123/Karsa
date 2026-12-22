@@ -242,7 +242,7 @@ public final class InputTextFeedbackRules {
 
   /**
    * What is said for [addedText], typed into a field, when no word ends with it. [inTalkBack] is
-   * whether the field is in SandFly's own app.
+   * whether the field is in Karsa's own app.
    */
   public static CharSequence typedTextSpeech(
       Context context,

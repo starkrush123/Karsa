@@ -130,6 +130,44 @@ Tanpa izin tersebut, atau di ponsel lain, Karsa hanya dapat memberi tahu bahwa e
 
 Jika layar mati selama sentuhan, Android dapat tetap menganggap jari yang sudah diangkat masih menempel, sehingga hanya eksplorasi sentuhan yang berfungsi: gerakan dan ketuk dua kali tidak melakukan apa pun. Karsa mendeteksi hal ini saat layar mati selama sentuhan, atau saat dua sentuhan berturut-turut berakhir sebagai eksplorasi sentuhan, lalu menonaktifkan dan mengaktifkan kembali eksplorasi sentuhan. Sentuhan yang berakhir karena jari berikutnya menyentuh layar, seperti saat mengetik cepat, tidak dihitung. Hal ini tidak bergantung pada **Perbaiki eksplorasi sentuhan yang macet** atau izin DUMP.
 
+### Kisi layar {#touch-screen-grid}
+
+Sebagian aplikasi, seperti gim, menggambar kontrol yang tidak dapat dibaca Karsa. Kisi layar menampilkan hamparan sel transparan di seluruh layar agar Anda dapat menjelajahi, menggeser, mengetuk area mana pun, dan menyimpan titik bernama untuk setiap layar aplikasi. Fitur ini memerlukan Android 11 atau lebih baru dan tidak tersedia di jam tangan atau TV.
+
+#### Menggunakan kisi layar {#touch-screen-grid-use}
+
+1. Tetapkan perintah **Kisi layar** (di kategori **Aktivasi**) ke gerakan atau pintasan keyboard.
+2. Buka aplikasi lalu jalankan **Kisi layar**. Karsa mengucapkan "Kisi layar" dan memindahkan fokus ke sel pertama.
+
+- Setiap sel membacakan baris dan kolomnya, misalnya "Baris 3, kolom 2", diikuti nama titik tersimpan yang ada di dalamnya. Jelajahi dengan sentuhan atau geser dari kiri ke kanan dan atas ke bawah.
+- Ketuk dua kali sel untuk menutup kisi dan mengetuk layar tepat di tengah sel tersebut.
+- Untuk menyimpan sel sebagai titik bagi layar aplikasi saat ini, fokuskan sel, buka menu Karsa, lalu pilih **Beri nama titik ini**. Masukkan nama dan pilih **OK**. Jika sudah ada titik di posisi yang sama pada layar itu, namanya akan terisi otomatis dan diganti. **Beri nama titik ini** hanya muncul di menu Karsa saat sel kisi sedang difokuskan, dan juga tersedia sebagai perintah di kategori **Aktivasi**.
+- Untuk menutup kisi tanpa mengetuk, gunakan gerakan **Kembali**, tekan Kembali atau Escape, atau jalankan **Kisi layar** lagi. Karsa mengucapkan "Kisi layar ditutup".
+
+Kisi mencakup seluruh layar termasuk bilah status dan bilah navigasi, dan hanya menggambar garis tipis transparan di antara sel agar aplikasi tetap terlihat di bawahnya. Kisi otomatis tertutup saat aplikasi lain berpindah ke depan, layar mati, panggilan dimulai, atau Karsa dijeda maupun dimatikan.
+
+Jika keyboard layar sedang terbuka, **Kisi layar** menyembunyikannya terlebih dahulu sebelum membuka kisi, dan **Titik tersimpan** menyembunyikannya sebelum mengetuk, agar posisi titik sesuai dengan kontrol tanpa keyboard. Bilah alat pendek yang tingginya kurang dari seperenam tinggi layar tetap dibiarkan terbuka.
+
+#### Mengetuk titik tersimpan {#touch-screen-grid-tap-point}
+
+Perintah **Titik tersimpan** (di kategori **Aktivasi**) membuka menu titik tersimpan untuk layar aplikasi yang sedang di depan. Pilih satu titik untuk mengetuk posisi tersebut; Karsa mengucapkan "Diketuk" diikuti nama titik. Jika kisi sedang terbuka, menu menampilkan titik untuk layar di bawah kisi dan menutup kisi sebelum mengetuk.
+
+Titik disimpan sebagai pecahan lebar dan tinggi layar, sehingga tetap sesuai setelah layar diputar atau diubah ukurannya. Aplikasi yang memindahkan letak kontrol di tata letak berbeda memerlukan titik tersendiri.
+
+#### Setelan kisi layar {#touch-screen-grid-settings}
+
+Buka **Navigasi dan sentuhan** > **Kisi layar** untuk mengatur:
+
+- **Kolom**: dari 2 hingga 10 (default 4).
+- **Baris**: dari 2 hingga 20 (default 8).
+- **Titik tersimpan**: lihat di bawah.
+
+#### Mengelola titik tersimpan {#touch-screen-grid-saved-points}
+
+**Navigasi dan sentuhan** > **Kisi layar** > **Titik tersimpan** menampilkan daftar titik yang dikelompokkan berdasarkan aplikasi. Titik untuk semua layar muncul lebih dulu, diikuti titik khusus layar beserta nama layar dan koordinat pikselnya. Gunakan menu atau tindakan pada baris untuk mengganti nama atau menghapus titik.
+
+Karsa menyimpan hingga 100 titik per aplikasi untuk maksimal 200 aplikasi. Cadangan setelan menyertakan titik tersimpan, sementara profil setelan tidak mengubahnya.
+
 ### Mereset semua setelan penundaan {#touch-reset-delays}
 
 **Sentuhan** > **Reset semua setelan penundaan** mengembalikan setelan berikut ke nilai default-nya, setelah dialog **Reset setelan penundaan?**:

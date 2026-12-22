@@ -29,6 +29,7 @@ import androidx.annotation.RequiresApi
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.talkback.clipboard.ClipboardHistoryOverlay
+import com.google.android.accessibility.talkback.screengrid.ScreenGrid
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
 import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils.Constants.GBOARD_PACKAGE_NAME
 import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils.Constants.GBOARD_PACKAGE_NAME_DEV
@@ -147,6 +148,7 @@ object KeyboardExploration {
       if (
         window.type == AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY &&
           !ClipboardHistoryOverlay.isOwnWindow(service, window) &&
+          !ScreenGrid.isOwnWindow(service, window) &&
           !TalkBackService.isKarsaQuickSettingsWindow(service, window) &&
           !TalkBackService.isQuickSettingsOverlayWindow(service, window)
       ) {

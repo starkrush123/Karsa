@@ -20,7 +20,7 @@ import android.os.SystemClock;
 
 /**
  * Karsa's own keyboards, the braille keyboard and handwriting, which take the screen for
- * themselves when they open. While {@link #held} is set, as while the Karsa Pro agent acts, they
+ * themselves when they open. While {@link #held} is set, as while the AI agent acts, they
  * stay closed when a field gets focus; the keyboard in use doesn't change.
  */
 public final class OwnKeyboards {

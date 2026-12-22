@@ -117,6 +117,8 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$TALKBACK.actor.voicecommands.VoiceCommandsFragment" to "voice-commands",
       // Navigation.
       "$TALKBACK.preference.base.NavigationPrefFragment" to "reading-navigation-settings",
+      "$TALKBACK.screengrid.ScreenGridFragment" to "touch-screen-grid-settings",
+      "$TALKBACK.screengrid.ScreenGridPointsFragment" to "touch-screen-grid-saved-points",
       // Typing.
       "$TALKBACK.preference.base.TypingFragment" to "typing-settings",
       "$TALKBACK.keyboardecho.KeyboardEchoFragment" to "typing-keyboard-echo",

@@ -9,6 +9,10 @@
       android:key="@string/pref_touch_activation_key"
       android:title="@string/title_pref_touch" />
   <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:fragment="com.google.android.accessibility.talkback.screengrid.ScreenGridFragment"
+      android:key="@string/pref_screen_grid_key"
+      android:title="@string/screen_grid_title" />
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
       android:fragment="com.google.android.accessibility.talkback.preference.base.DisplayFragment"
       android:key="pref_display_screen"
       android:title="@string/title_pref_display" />

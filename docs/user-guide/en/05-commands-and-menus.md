@@ -17,7 +17,7 @@ The list holds only the commands that the device supports. For example, commands
 - **Navigation**: next and previous item, the item above, below, left and right, first and last item on the screen, containers, windows, and **Focus text inside items separately**.
 - **Navigation setting**: the **Navigation** menu, **Page navigation**, and next and previous navigation setting.
 - **Object navigation** and **Screen review**: commands for desktop-style object navigation and the review cursor, mostly for keyboards. See [](#keyboards).
-- **Activation**: **Activate**, **Touch and hold**, **Activate with a tap**, **Hold a touch on the focused item**, **Activate confirm button**, **Activate cancel button**, **Show custom actions**, **Addresses and numbers**, **Add or edit labels**, **Open Karsa menu**, **Pass through system gesture**, **Turn direct touch on or off for this app**, and **Double tap taps the screen in this app**.
+- **Activation**: **Activate**, **Touch and hold**, **Activate with a tap**, **Hold a touch on the focused item**, **Activate confirm button**, **Activate cancel button**, **Show custom actions**, **Addresses and numbers**, **Add or edit labels**, **Open Karsa menu**, **Pass through system gesture**, **Turn direct touch on or off for this app**, **Double tap taps the screen in this app**, **Screen grid**, **Saved points**, and **Name this point**.
 - **Scrolling**: scroll forward, back, up, down, left and right, to the top and to the bottom, and **Refresh**.
 - **Navigate by text** and **Navigate by element**: next and previous character, word, line, sentence, paragraph, heading, link, control, button, list, table, landmark and other kinds of item.
 - **Tables**: next and previous row and column, the start and end of rows, columns and tables, and row and column headers.
@@ -29,7 +29,7 @@ The list holds only the commands that the device supports. For example, commands
 - **System actions**: **Home**, **Back**, **Overview**, previous, older and newer app, **Take screenshot**, **Answer call**, **End call**, **Split screen**, notifications, Quick Settings, **Lock screen**, **Power menu**, **Restart phone**, **Power off phone**, **All apps**, the accessibility shortcut, magnification, color inversion, **Write an app's name to open it**, **Type an app's name in braille to open it**, and **Start voice command**.
 - **Media and volume**: play or pause, next and previous track, rewind, fast forward, and volume.
 - **Notifications**: read notifications, read the last notification again, stop reading, and turn notification speech and time announcements on or off. See [](#notifications).
-- **Image and screen descriptions**: **Take picture and describe**, **Describe image**, **Describe screen**, their **Speak** and **Ask about** versions, **Share image of focused item**, **Share screenshot** and **Report AI response**. With Karsa Pro, also the screen recognition commands. See [](#descriptions).
+- **Image and screen descriptions**: **Take picture and describe**, **Describe image**, **Describe screen**, their **Speak** and **Ask about** versions, **Share image of focused item**, **Share screenshot** and **Report AI response**. See [](#descriptions).
 - **Live recognition**: a command for each Live recognition mode, and **Stop Live recognition**.
 - **Braille**: **Switch to braille keyboard**, **Braille commands**, **Find text**, braille command profiles, and braille display commands. See [](#braille).
 - **Karsa**: **Pause Karsa**, **Hide or show screen**, **Show the focus indicator**, **Screen search**, gesture and settings profiles, **Gestures for this app**, **Quick Tasks**, **Turn BlackBerry mode on or off**, **Turn arrow key navigation on or off**, **Lock or unlock touch**, **Turn all scripts on or off**, **Script commands**, **Verbosity**, **Turn off Karsa**, **Open tutorial**, **Practice gestures** and **Turn keyboard practice on or off**.
@@ -114,6 +114,7 @@ Some items appear only when they apply to the focused item or the screen:
 - **Spelling / grammar suggestions**: when the cursor is on a typo.
 - **Actions**: when the focused item has actions, such as links, copy, paste and select.
 - **Page navigation**: when the content has several pages.
+- **Name this point**: on a cell of the screen grid. See [](#touch-screen-grid-use).
 - **Add or edit labels**: on an unlabeled item.
 - **Addresses and numbers**: when the text of the focused item has web addresses, email addresses, phone numbers or codes.
 - **Split screen**: when the split screen divider is on the screen.
@@ -156,7 +157,7 @@ Some items have options, which follow the item in **Current** and are hidden whi
 
 #### Default items {#commands-menu-defaults}
 
-By default, the Karsa menu has **Spelling / grammar suggestions**, script items, **Describe image**, **Describe screen**, **Read from focused item**, **Gesture profile**, **Gestures for this app**, **Hide or show screen**, **Pause Karsa**, **Turn off Karsa**, **Karsa settings**, **Send feedback**, **Text-to-speech** and **Split screen**. With Karsa Pro, it also has the screen recognition items. Items such as **Actions**, **Screen search**, **Navigation**, **Read from top**, **Copy last spoken phrase**, **Voice commands**, **Verbosity**, **Spoken language**, **Inspect focused item** and **Copy item details** are off by default; add them with **Add command**.
+By default, the Karsa menu has **Spelling / grammar suggestions**, script items, **Describe image**, **Describe screen**, **Read from focused item**, **Gesture profile**, **Gestures for this app**, **Hide or show screen**, **Pause Karsa**, **Turn off Karsa**, **Karsa settings**, **Send feedback**, **Text-to-speech** and **Split screen**. Items such as **Actions**, **Screen search**, **Navigation**, **Read from top**, **Copy last spoken phrase**, **Voice commands**, **Verbosity**, **Spoken language**, **Inspect focused item** and **Copy item details** are off by default; add them with **Add command**.
 
 On watches, the Karsa menu settings are a list of switches in a fixed order. See [](#devices).
 

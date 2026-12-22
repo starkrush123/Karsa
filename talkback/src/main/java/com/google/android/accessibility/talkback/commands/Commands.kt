@@ -36,6 +36,7 @@ import com.google.android.accessibility.talkback.macros.Macros
 import com.google.android.accessibility.talkback.quicksettings.TileCommands
 import com.google.android.accessibility.talkback.recognition.LiveRecognition
 import com.google.android.accessibility.talkback.recognition.RecognitionMode
+import com.google.android.accessibility.talkback.screengrid.ScreenGrid
 import com.google.android.accessibility.talkback.scripting.ScriptCommands
 import com.google.android.accessibility.talkback.scripting.ScriptHostFactory
 import com.google.android.accessibility.talkback.selector.ReadingControlCommands
@@ -578,6 +579,23 @@ object Commands {
           R.string.shortcut_value_toggle_double_tap_taps_app,
           R.string.shortcut_toggle_double_tap_taps_app,
           available = FeatureSupport.supportPassthrough(),
+        )
+        val screenGridAvailable =
+          ScreenGrid.isSupported() && !wear && !FormFactorUtils.isAndroidTv()
+        gesture(
+          R.string.shortcut_value_screen_grid,
+          R.string.screen_grid_title,
+          available = screenGridAvailable,
+        )
+        gesture(
+          R.string.shortcut_value_saved_points,
+          R.string.saved_points_title,
+          available = screenGridAvailable,
+        )
+        gesture(
+          R.string.shortcut_value_name_grid_point,
+          R.string.screen_grid_name_point,
+          available = screenGridAvailable,
         )
         keyboard(Key.TOGGLE_KEY_COMBO_PASS_THROUGH_ONCE)
         keyboard(Key.TOGGLE_PASS_KEYS_TO_APP)

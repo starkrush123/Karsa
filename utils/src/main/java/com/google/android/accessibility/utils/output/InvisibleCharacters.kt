@@ -20,7 +20,7 @@ import android.text.SpannableStringBuilder
 import android.text.Spanned
 
 /**
- * SandFly: Removes characters inside words that are never shown or said: soft hyphens, which mark
+ * Removes characters inside words that are never shown or said: soft hyphens, which mark
  * where a word may be hyphenated, and the word joiners U+2060 and U+FEFF. Speech engines such as
  * eSpeak NG and RHVoice split a word at them, so "ko\u00ADrzystać" was said as two words.
  */

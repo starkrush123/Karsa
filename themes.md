@@ -168,7 +168,7 @@ play is left out when the theme is installed, and Karsa says so.
 | `insertion_point_moved` | Moving by character, word, line or paragraph moves the cursor in a text field being edited |
 | `column_wrap` | Swiping forward to an item on a row below |
 | `column_wrap_back` | Swiping back to an item on a row above |
-| `agentic_interaction_start` | The Karsa Pro agent starts a task |
+| `agentic_interaction_start` | The AI agent starts a task |
 | `agentic_interaction_complete` | The agent finishes a task |
 | `agentic_interaction_ask` | The agent asks a question or requests permission |
 | `agentic_interaction_sensitive_stop` | The agent stops at a password field |

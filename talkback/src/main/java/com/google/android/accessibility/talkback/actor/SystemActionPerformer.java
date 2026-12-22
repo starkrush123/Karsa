@@ -7,6 +7,7 @@ import android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction;
 import com.google.android.accessibility.talkback.ActorStateWritable;
 import com.google.android.accessibility.talkback.TalkBackService;
 import com.google.android.accessibility.talkback.clipboard.ClipboardHistoryOverlay;
+import com.google.android.accessibility.talkback.screengrid.ScreenGrid;
 import com.google.android.accessibility.talkback.contextmenu.ListMenuManager;
 import com.google.android.accessibility.talkback.notificationlist.NotificationListActivity;
 import com.google.android.accessibility.talkback.overview.OverviewActivity;
@@ -100,6 +101,9 @@ public final class SystemActionPerformer {
     if (ClipboardHistoryOverlay.onGlobalAction(id)) {
       return true;
     }
+    if (ScreenGrid.onGlobalAction(id)) {
+      return true;
+    }
     if (service instanceof TalkBackService tbService
         && tbService.getActiveKarsaQuickSettingsOverlay() != null
         && tbService.getActiveKarsaQuickSettingsOverlay().onGlobalAction(id)) {
@@ -164,7 +168,7 @@ public final class SystemActionPerformer {
   }
 
   /**
-   * Whether an action opens another screen. SandFly's menu is an accessibility overlay, so it
+   * Whether an action opens another screen. Karsa's menu is an accessibility overlay, so it
    * would stay on top of that screen and keep the window focus from it.
    */
   static boolean opensOtherScreen(int id) {

@@ -94,7 +94,7 @@ Voor standaardgebaren en sneltoetsen, zie [](#appendix-gestures) en [](#appendix
 
 #### Leesinstelling AI-acties {#descriptions-ai-actions}
 
-De leesinstelling **AI-acties** voert **Scherm beschrijven**, **Schermbeschrijving uitspreken**, **Vragen over scherm**, **Afbeelding beschrijven**, **Afbeeldingsbeschrijving uitspreken**, **Vragen over afbeelding**, **Afbeelding van gefocust item delen** en **Screenshot delen** uit, en met Karsa Pro ook **AI-agenttaak starten of stoppen** en **AI-agenttaak typen**. Dit vereist Android 11 of hoger.
+De leesinstelling **AI-acties** voert **Scherm beschrijven**, **Schermbeschrijving uitspreken**, **Vragen over scherm**, **Afbeelding beschrijven**, **Afbeeldingsbeschrijving uitspreken**, **Vragen over afbeelding**, **Afbeelding van gefocust item delen** en **Screenshot delen** uit, en met AI ook **AI-agenttaak starten of stoppen** en **AI-agenttaak typen**. Dit vereist Android 11 of hoger.
 
 1. Kies de leesinstelling **AI-acties**.
 2. Swipe omhoog of omlaag om een actie te kiezen.
@@ -119,7 +119,7 @@ Karsa vraagt de eerste keer om de cameratoestemming.
 Het scherm heeft deze items:
 
 - **AI-service**: de service in gebruik. Dit toont alleen de services die zijn ingesteld, en **Geen**.
-- Een instellingenitem voor elke service: **Instellingen voor Karsa Pro**, **Gemini-instellingen**, **Instellingen voor Claude**, **Instellingen voor OpenAI (ChatGPT)**, **Instellingen voor Mistral**, **Instellingen voor Groq**, **Instellingen voor OpenRouter**, **Instellingen voor Ollama Cloud**, **Instellingen voor Qwen**, **Instellingen voor Zhipu GLM**, **Instellingen voor Baichuan**, **Instellingen voor DeepSeek**, **Instellingen voor Kimi**, **Instellingen voor Hunyuan**, **Instellingen voor SiliconFlow** en **Instellingen voor Andere dienst**. Het item van de service in gebruik toont **In gebruik**; het item van een service die niet is ingesteld, toont **Niet ingesteld**.
+- Een instellingenitem voor elke service: **Instellingen voor AI**, **Gemini-instellingen**, **Instellingen voor Claude**, **Instellingen voor OpenAI (ChatGPT)**, **Instellingen voor Mistral**, **Instellingen voor Groq**, **Instellingen voor OpenRouter**, **Instellingen voor Ollama Cloud**, **Instellingen voor Qwen**, **Instellingen voor Zhipu GLM**, **Instellingen voor Baichuan**, **Instellingen voor DeepSeek**, **Instellingen voor Kimi**, **Instellingen voor Hunyuan**, **Instellingen voor SiliconFlow** en **Instellingen voor Andere dienst**. Het item van de service in gebruik toont **In gebruik**; het item van een service die niet is ingesteld, toont **Niet ingesteld**.
 - **AI op het apparaat**: zie [](#descriptions-on-device).
 - **Herkenningsmodellen geladen houden** en **Downloadserver voor modellen**: zie [](#descriptions-model-settings).
 
@@ -141,7 +141,7 @@ API-sleutels blijven op de telefoon: geëxporteerde instellingen bevatten ze nie
 
 Als geen service is ingesteld, zegt Karsa "Er is geen AI-service ingesteld. Stel er een in via de onderstaande instellingen."
 
-De leesinstelling **AI-service**, standaard uit, wijzigt dezelfde instelling. Swipe omhoog of omlaag om te wisselen tussen de services die zijn ingesteld; Karsa zegt de naam van de service. **Geen** en Karsa Pro zonder licentie staan er niet in. Met minder dan twee ingestelde services zegt Karsa "Maar één AI-service ingesteld" of "Geen AI-service ingesteld" en blijft de instelling ongewijzigd. Voeg de leesinstelling toe bij **Leesinstellingen**; zie [](#commands). De opdrachten **AI-service: volgende waarde** en **AI-service: vorige waarde**, in **Instellingswaarden**, doen hetzelfde zonder de leesinstelling te selecteren.
+De leesinstelling **AI-service**, standaard uit, wijzigt dezelfde instelling. Swipe omhoog of omlaag om te wisselen tussen de services die zijn ingesteld; Karsa zegt de naam van de service. **Geen** en AI zonder licentie staan er niet in. Met minder dan twee ingestelde services zegt Karsa "Maar één AI-service ingesteld" of "Geen AI-service ingesteld" en blijft de instelling ongewijzigd. Voeg de leesinstelling toe bij **Leesinstellingen**; zie [](#commands). De opdrachten **AI-service: volgende waarde** en **AI-service: vorige waarde**, in **Instellingswaarden**, doen hetzelfde zonder de leesinstelling te selecteren.
 
 #### Gemini-instellingen {#descriptions-gemini}
 
@@ -238,7 +238,7 @@ Resultaten worden voorgelezen met de stem van Karsa, ook terwijl andere audio sp
 **Scènes**, **Aanwijzen en voorlezen**, **Personen herkennen** en **Deuren herkennen** gebruiken hetzelfde als **Afbeelding beschrijven**:
 
 - Met **AI op het apparaat gebruiken** aan, het model op de telefoon. Er verlaat niets de telefoon.
-- Anders de AI-service in gebruik, zoals Karsa Pro of Claude, die elke paar seconden een camerabeeld krijgt.
+- Anders de AI-service in gebruik, zoals Claude, die elke paar seconden een camerabeeld krijgt.
 - Met Gemini als AI-service, de Gemini Live API, die elke paar seconden een camerabeeld krijgt. Karsa leest de tekst van het antwoord voor.
 
 Voordat het eerste camerabeeld naar een service gaat, toont Karsa het dialoogvenster **Camerabeelden naar Gemini sturen?**, of voor andere services hetzelfde dialoogvenster met het adres van de service in plaats van Gemini, zoals api.anthropic.com. Kies **Beelden sturen**. Een afgewezen API-sleutel, een opgebruikte gebruikslimiet of herhaalde mislukkingen zetten de modi die AI gebruiken uit, en Karsa zegt dat.

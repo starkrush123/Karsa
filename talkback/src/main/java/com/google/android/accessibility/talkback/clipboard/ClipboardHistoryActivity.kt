@@ -42,7 +42,7 @@ import com.google.android.accessibility.utils.widget.KeyboardSafeEditText
  * The parts of the clipboard history that need an activity, opened from [ClipboardHistoryOverlay]
  * while its window is closed: Edit, a dialog that changes the text of an entry, Settings, a dialog
  * that sets how many texts the history keeps and for how many days, and whether copies in other
- * apps are added while Shizuku allows SandFly, and Export to file,
+ * apps are added while Shizuku allows Karsa, and Export to file,
  * which saves the whole history, or the texts [ClipboardHistoryOverlay.exportedEntries], as a UTF-8
  * text file in the format [ClipboardHistory.exportText] describes. The window shows again when the
  * dialog closes or the file picker returns. Leaving a dialog for another screen discards the
@@ -141,7 +141,7 @@ class ClipboardHistoryActivity : AppCompatActivity() {
   /**
    * Shows the number fields for the most texts the history keeps, from 1 to
    * [ClipboardHistory.MAX_ENTRIES], and the days it keeps them, empty for no limit, and, while
-   * Shizuku allows SandFly, the switch Add copies from other apps. Larger numbers are saved as the
+   * Shizuku allows Karsa, the switch Add copies from other apps. Larger numbers are saved as the
    * largest. Save applies all of them.
    */
   private fun showSettings() {

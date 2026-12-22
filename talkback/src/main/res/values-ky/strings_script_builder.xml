@@ -272,9 +272,7 @@
     <string name="script_builder_read_place">Ичиндеги %1$s объекти</string>
     <string name="script_builder_read_text_before">Алдындагы текст</string>
     <string name="script_builder_read_above">Бош болсо, жогорудагы объектти колдонуу</string>
-    <string name="script_ai_build">Karsa Pro менен скрипт түзүү</string>
-    <string name="script_ai_change">Karsa Pro менен өзгөртүү</string>
-    <string name="script_ai_review">Karsa Pro жазган</string>
+    <string name="script_ai_review">AI жазган</string>
     <string name="script_ai_held">Кабыл алынганга чейин уруксат жок: %1$s</string>
     <string name="script_ai_accept">Кабыл алуу</string>
     <string name="script_ai_ask_changes">Өзгөртүүлөрдү суроо</string>

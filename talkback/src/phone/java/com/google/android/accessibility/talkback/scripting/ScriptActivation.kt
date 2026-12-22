@@ -155,7 +155,7 @@ class ScriptActivation(private val service: AccessibilityService) {
     windowTitle = active.title?.toString()
   }
 
-  private companion object {
+  internal companion object {
     // An activity is only known from the app's window changes. Turning Backtalk off and on starts a
     // new service in the same process, with the app often still open and sending no window change,
     // so what is known outlives the service. It can be out of date if the app changed activity while

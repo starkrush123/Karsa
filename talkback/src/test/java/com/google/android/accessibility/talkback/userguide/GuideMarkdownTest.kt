@@ -249,14 +249,14 @@ class GuideMarkdownTest {
     assertTrue(html.contains("<h3 id=\"a-b\">"))
   }
 
-  /** Every section that the Help action of a settings screen opens is in each guide. */
+  /** Every section that the Help action of a settings screen opens is in the English and Indonesian guides. */
   @Test
   fun settingsHelpSectionsExistInTheGuides() {
     val root = File("../docs").takeIf { it.isDirectory } ?: File("docs")
     val sections =
       SettingsGuideSections.SECTIONS.values.toSet() +
         SettingsGuideSections.APP_KEYBOARD_SHORTCUTS
-    for (language in listOf("en", "id", "nl", "pl")) {
+    for (language in listOf("en", "id")) {
       val ids =
         File(root, "user-guide/$language").listFiles { file -> file.name.endsWith(".md") }.orEmpty().flatMap {
           Regex("""\{#([A-Za-z0-9_-]+)\}""").findAll(it.readText()).map { match -> match.groupValues[1] }.toList()

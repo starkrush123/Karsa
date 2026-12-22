@@ -13,7 +13,7 @@ Een profiel kan op twee manieren worden gebruikt:
 - **Nu gebruiken** gebruikt het profiel overal, tot je het stopt. Op deze manier wordt steeds één profiel gebruikt. Zie [](#profiles-use).
 - **Automatisch gebruiken** en **Apps** gebruiken het profiel in webcontent, tijdens doorlopend lezen, tijdens het bewerken van tekst, in de apps die je kiest, of terwijl een toetsenbord dat je kiest wordt getoond. Zie [](#profiles-automatic).
 
-Een profiel kan de belangrijkste Karsa-instellingen bevatten, de instellingen van het brailletoetsenbord en de instellingen van de brailleleesregel, inclusief gebaren, sneltoetsen, gebarenprofielen en het gebarenprofiel dat in gebruik is. Een profiel bevat geen API-sleutels, de licentie voor Karsa Pro, het tijdstip van de laatste updatecontrole, geïnstalleerde scripts en hun instellingen, concepten van geluidsthema's, of de status van deze telefoon, zoals welke tutorials en dialoogvensters al zijn getoond.
+Een profiel kan de belangrijkste Karsa-instellingen bevatten, de instellingen van het brailletoetsenbord en de instellingen van de brailleleesregel, inclusief gebaren, sneltoetsen, gebarenprofielen en het gebarenprofiel dat in gebruik is. Een profiel bevat geen API-sleutels, de licentie voor het tijdstip van de laatste updatecontrole, geïnstalleerde scripts en hun instellingen, concepten van geluidsthema's, of de status van deze telefoon, zoals welke tutorials en dialoogvensters al zijn getoond.
 
 ### BlackBerry-modus {#profiles-blackberry-mode}
 

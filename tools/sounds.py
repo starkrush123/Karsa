@@ -268,7 +268,7 @@ def sounds():
                                      note(G5, 0.16, 0.2, 0.07, partials=WARM),
                                      note(C6, 0.24, 0.6, 0.2, partials=WARM)], 0.84, -7)
 
-    # The Karsa Pro agent: start, done, a question, a safety stop and a failure.
+    # The AI agent: start, done, a question, a safety stop and a failure.
     s["agentic_interaction_start"] = ([TALKBACK], [note(G5, 0, 0.3, 0.1, attack=0.006),
                                                    note(D6, 0.08, 0.4, 0.14, attack=0.006)], 0.5, -7)
     s["agentic_interaction_complete"] = ([TALKBACK], [

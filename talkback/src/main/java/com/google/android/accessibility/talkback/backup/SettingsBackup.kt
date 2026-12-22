@@ -66,7 +66,7 @@ import org.json.JSONObject
  * Exports Karsa's settings to a file and imports them from one, so that a phone can be set up
  * like another. The settings JSON holds every preference file, in device-protected and in
  * credential-protected storage, except the updater's state, the state of the move from Backtalk
- * Aaron, the Karsa Pro licence and API keys.
+ * Aaron, legacy AI license data and API keys.
  *
  * Export settings writes a .zip file, [SettingsArchive], with the settings JSON and the user
  * content kept in files of their own: custom labels, settings profiles, installed scripts, sound
@@ -100,7 +100,7 @@ object SettingsBackup {
   private fun isSecret(key: String): Boolean = key.contains("api_key")
 
   /**
-   * The Karsa Pro module's file: the installation's device ID and its licence. Another phone
+   * Legacy AI module file holding device ID and license data; skipped on export.
    * activates the code as a device of its own.
    */
   @VisibleForTesting const val PRO_PREFS = "karsa_ai"
@@ -1012,7 +1012,7 @@ object SettingsBackup {
       .sorted()
   }
 
-  /** Whether [name] is a file that isn't exported: the move's state, Karsa Pro's, or a library's. */
+  /** Whether [name] is a file skipped on export: migration state, legacy AI state, or library data. */
   private fun isOtherFile(name: String) =
     name in SKIPPED_FILES || LIBRARY_PREFIXES.any { name.startsWith(it) }
 

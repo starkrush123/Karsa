@@ -189,6 +189,12 @@ public class TalkbackMenuProcessor {
     // Page Navigation
     addItemOrSubMenuForCurrentNode(
         menu, R.id.viewpager_menu, R.string.title_viewpager_controls, ORDER_PAGE_NAVIGATION);
+    // Name this point, shown only on a screen grid cell.
+    addItemOrSubMenuForCurrentNode(
+        menu,
+        R.id.screen_grid_name_point_menu,
+        R.string.screen_grid_name_point,
+        ORDER_PAGE_NAVIGATION);
     // Labeling
     addItemOrSubMenuForCurrentNode(
         menu, R.id.labeling_breakout_add_label, R.string.title_labeling_controls, ORDER_LABELS);

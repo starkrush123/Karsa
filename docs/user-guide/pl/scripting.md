@@ -764,7 +764,7 @@ Od wersji 2 skrypt może uruchamiać polecenia, którym w Karsa można przypisa�
 
 Niektóre polecenia wymagają dodatkowych uprawnień.
 
-- `system` jest potrzebne do wstrzymania lub wyciszenia Karsa oraz do zmiany odczytu powiadomień. Dotyczy też poleceń systemowych, takich jak Wstecz, ekran główny, ostatnie aplikacje, poprzednia aplikacja, powiadomienia, szybkie ustawienia, zrzuty, blokada ekranu, menu zasilania, wszystkie aplikacje i przycisk ułatwień dostępu. Wymagają go również odbieranie połączeń, regulacja głośności, zmiana klawiatury, użycie mikrofonu do dyktowania lub poleceń głosowych, przełączanie powiększenia, monitora brajlowskiego, przekazywania gestu i dotyku bezpośredniego oraz polecenia Karsa Pro.
+- `system` jest potrzebne do wstrzymania lub wyciszenia Karsa oraz do zmiany odczytu powiadomień. Dotyczy też poleceń systemowych, takich jak Wstecz, ekran główny, ostatnie aplikacje, poprzednia aplikacja, powiadomienia, szybkie ustawienia, zrzuty, blokada ekranu, menu zasilania, wszystkie aplikacje i przycisk ułatwień dostępu. Wymagają go również odbieranie połączeń, regulacja głośności, zmiana klawiatury, użycie mikrofonu do dyktowania lub poleceń głosowych, przełączanie powiększenia, monitora brajlowskiego, przekazywania gestu i dotyku bezpośredniego oraz polecenia AI.
 - `clipboard` jest potrzebne do kopiowania, wycinania, wklejania i dodawania do schowka. Wymagają go również kopiowanie tekstu z ekranu, ostatniej wypowiedzi, drzewa ekranu lub szczegółów elementu, zaznaczanie ostatniej wypowiedzi oraz otwieranie schowka lub historii mowy.
 
 ```lua
@@ -1155,7 +1155,7 @@ Przez **Skrypty** > **Nowy skrypt** możesz tworzyć skrypty bez pisania kodu. W
 - Jeśli zmiana utworzyłaby błędny manifest, na przykład reguły w skrypcie ładowanym na żądanie, kreator jej nie zapisze i poda powód.
 - Na stronie skryptu utworzonego poza kreatorem **Kopiuj do kreatora skryptów** tworzy jego edytowalną kopię. Przenosi pola manifestu do odpowiednich części kreatora, kod do **Kod Lua** i dołącza pozostałe pliki.
 - **Eksportuj skrypt** zapisuje projekt jako `.zip`. **Importuj skrypt** instaluje go z zachowaniem możliwości dalszej edycji w kreatorze.
-- **Utwórz skrypt za pomocą Karsa Pro** i **Zmień za pomocą Karsa Pro** tworzą lub zmieniają projekt na podstawie opisu. Dopóki użytkownik nie wybierze **Akceptuj**, skrypt działa bez uprawnień `network` i `java`.
+- **Utwórz skrypt za pomocą AI** i **Zmień za pomocą AI** tworzą lub zmieniają projekt na podstawie opisu. Dopóki użytkownik nie wybierze **Akceptuj**, skrypt działa bez uprawnień `network` i `java`.
 
 ## Przykładowe skrypty {#example-scripts}
 

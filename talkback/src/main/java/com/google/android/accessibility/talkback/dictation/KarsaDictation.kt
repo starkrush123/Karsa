@@ -20,7 +20,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 
 /**
  * Karsa's dictation for speech input that isn't typed into a field: questions about images and
- * the screen, voice commands, the Karsa Pro agent's prompt. It records with the engine and AI
+ * the screen, voice commands, and the AI agent prompt. It records with the engine and AI
  * correction chosen in Dictation settings, until the speech pauses or [listen] is called again.
  * Main thread only.
  */

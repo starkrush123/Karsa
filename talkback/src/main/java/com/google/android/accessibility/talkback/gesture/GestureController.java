@@ -115,6 +115,7 @@ import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.commands.AppGestureFragment;
 import com.google.android.accessibility.talkback.commands.ButtonCommands;
 import com.google.android.accessibility.talkback.commands.Commands;
+import com.google.android.accessibility.talkback.screengrid.ScreenGrid;
 import com.google.android.accessibility.talkback.TalkBackService;
 import com.google.android.accessibility.talkback.actor.ContinuousCopy;
 import com.google.android.accessibility.talkback.actor.DocumentEdgeEdit;
@@ -1291,6 +1292,10 @@ public class GestureController {
             DoubleTapTapsApps.toggle(SharedPreferencesUtils.getSharedPreferences(service), pkg);
         speak(service.getString(on ? R.string.double_tap_taps_on : R.string.double_tap_taps_off));
       }
+    } else if (action.equals(service.getString(R.string.shortcut_value_screen_grid))) {
+      result = ScreenGrid.toggle(service);
+    } else if (action.equals(service.getString(R.string.shortcut_value_saved_points))) {
+      result = ScreenGrid.showSavedPoints(service, eventId);
     } else if (action.equals(service.getString(R.string.shortcut_value_a11y_button))) {
       result =
           pipeline.returnFeedback(

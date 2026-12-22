@@ -6818,4 +6818,28 @@
   <string name="summary_pref_optimize_art_profile_done" tools:ignore="MissingTranslation">Runtime profile compiled for this build.</string>
   <!-- Status shown when Karsa cannot compile its ART profile through Shizuku. [CHAR LIMIT=NONE] -->
   <string name="summary_pref_optimize_art_profile_failed" tools:ignore="MissingTranslation">Could not compile runtime profile. Check that Shizuku is running.</string>
+  <!-- Name of the command that shows a grid overlay to tap unlabeled areas of apps, and title of its settings screen and window. [CHAR LIMIT=NONE] -->
+  <string name="screen_grid_title" tools:ignore="MissingTranslation">Screen grid</string>
+  <!-- Setting for how many rows of cells the screen grid shows. [CHAR LIMIT=NONE] -->
+  <string name="title_pref_screen_grid_rows" tools:ignore="MissingTranslation">Rows</string>
+  <!-- Name of the command that lists saved points of the app in front, and title of its settings screen. [CHAR LIMIT=NONE] -->
+  <string name="saved_points_title" tools:ignore="MissingTranslation">Saved points</string>
+  <!-- Karsa menu item shown on a screen grid cell to save the cell center under a name. [CHAR LIMIT=NONE] -->
+  <string name="screen_grid_name_point" tools:ignore="MissingTranslation">Name this point</string>
+  <!-- Spoken when a screen grid point is saved. %1$s is its name. [CHAR LIMIT=NONE] -->
+  <string name="screen_grid_point_saved" tools:ignore="MissingTranslation"><xliff:g id="name" example="Play">%1$s</xliff:g> saved</string>
+  <!-- Spoken when an app already holds the maximum number of saved points. %1$d is that limit. [CHAR LIMIT=NONE] -->
+  <string name="screen_grid_points_full" tools:ignore="MissingTranslation">Not saved: this app has <xliff:g id="count" example="100">%1$d</xliff:g> points</string>
+  <!-- Spoken by Saved points when the app in front has no saved points. [CHAR LIMIT=NONE] -->
+  <string name="saved_points_none" tools:ignore="MissingTranslation">No saved points in this app</string>
+  <!-- Spoken when no external app is in front for the screen grid. [CHAR LIMIT=NONE] -->
+  <string name="screen_grid_no_app" tools:ignore="MissingTranslation">No app for the screen grid</string>
+  <!-- Spoken when the screen grid closes. [CHAR LIMIT=NONE] -->
+  <string name="screen_grid_closed" tools:ignore="MissingTranslation">Screen grid closed</string>
+  <!-- Spoken when a tap from the screen grid or a saved point fails. [CHAR LIMIT=NONE] -->
+  <string name="screen_grid_tap_failed" tools:ignore="MissingTranslation">Tap not made</string>
+  <!-- Shown when no app has saved points, or spoken when the current screen has none. [CHAR LIMIT=NONE] -->
+  <string name="saved_points_empty" tools:ignore="MissingTranslation">No saved points</string>
+  <!-- Spoken after Saved points taps the selected point. %1$s is the point name. [CHAR LIMIT=NONE] -->
+  <string name="saved_point_tapped" tools:ignore="MissingTranslation">Tapped <xliff:g id="name" example="Play">%1$s</xliff:g></string>
 </resources>

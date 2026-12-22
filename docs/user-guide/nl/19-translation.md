@@ -25,7 +25,7 @@ De vertaling wordt toegevoegd aan de spraakgeschiedenis, zodat de opdrachten die
 De services zijn:
 
 - **Op het apparaat**: vertaalt op de telefoon met gedownloade talen. De standaardwaarde op telefoons. Niet op horloges. Zie [](#translation-on-device).
-- **AI-service**: het model voor AI op het apparaat als **AI op het apparaat gebruiken** aan staat, anders de AI-service in gebruik bij **AI-diensten**, zoals Karsa Pro, Gemini of Claude. De standaardwaarde op horloges. Zie [](#descriptions-ai-services).
+- **AI-service**: het model voor AI op het apparaat als **AI op het apparaat gebruiken** aan staat, anders de AI-service in gebruik bij **AI-diensten**, zoals Gemini of Claude. De standaardwaarde op horloges. Zie [](#descriptions-ai-services).
 - **Google Cloud Translation**, **DeepL** en **Microsoft Translator**: vereisen je eigen API-sleutel van de service.
 - **LibreTranslate**: vereist het adres van een LibreTranslate-server, zoals `https://libretranslate.com` of je eigen server, en een API-sleutel als de server die nodig heeft.
 

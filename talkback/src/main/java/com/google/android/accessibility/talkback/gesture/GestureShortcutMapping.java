@@ -2884,6 +2884,9 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     TOGGLE_DOUBLE_TAP_TAPS_APP(
         R.string.shortcut_value_toggle_double_tap_taps_app,
         R.string.shortcut_toggle_double_tap_taps_app),
+    SCREEN_GRID(R.string.shortcut_value_screen_grid, R.string.screen_grid_title),
+    SAVED_POINTS(R.string.shortcut_value_saved_points, R.string.saved_points_title),
+    NAME_GRID_POINT(R.string.shortcut_value_name_grid_point, R.string.screen_grid_name_point),
     PRINT_NODE_TREE(R.string.shortcut_value_print_node_tree, R.string.shortcut_print_node_tree),
     PRINT_PERFORMANCE_STATS(
         R.string.shortcut_value_print_performance_stats, R.string.shortcut_print_performance_stats),

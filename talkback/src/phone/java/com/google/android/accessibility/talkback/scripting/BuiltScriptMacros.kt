@@ -119,8 +119,8 @@ object BuiltScriptMacros : Macros.ExternalMacros {
       // The draft stays as it was; the editor shows the macro as saved before.
       LogUtils.w(TAG, "Built script not saved: %s", e.message)
     } catch (e: IllegalArgumentException) {
-      // A manifest SandFly refuses, such as a ManifestException for a change that made the draft
-      // invalid. The script stays as it was, and SandFly keeps running.
+      // A manifest Karsa refuses, such as a ManifestException for a change that made the draft
+      // invalid. The script stays as it was, and Karsa keeps running.
       LogUtils.w(TAG, "Built script not saved: %s", e.message)
     } catch (e: ScriptApiException) {
       LogUtils.w(TAG, "Built script not saved: %s", e.message)

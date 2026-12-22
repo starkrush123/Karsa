@@ -3052,4 +3052,16 @@
     <string name="summary_pref_optimize_art_profile_running">Mengompilasi profil runtime...</string>
     <string name="summary_pref_optimize_art_profile_done">Profil runtime sudah dikompilasi untuk versi ini.</string>
     <string name="summary_pref_optimize_art_profile_failed">Gagal mengompilasi profil runtime. Pastikan Shizuku sedang berjalan.</string>
+    <string name="screen_grid_title">Kisi layar</string>
+    <string name="title_pref_screen_grid_rows">Baris</string>
+    <string name="saved_points_title">Titik tersimpan</string>
+    <string name="screen_grid_name_point">Beri nama titik ini</string>
+    <string name="screen_grid_point_saved"><xliff:g id="name" example="Putar">%1$s</xliff:g> disimpan</string>
+    <string name="screen_grid_points_full">Tidak disimpan: aplikasi ini sudah memiliki <xliff:g id="count" example="100">%1$d</xliff:g> titik</string>
+    <string name="saved_points_none">Tidak ada titik tersimpan di aplikasi ini</string>
+    <string name="screen_grid_no_app">Tidak ada aplikasi untuk kisi layar</string>
+    <string name="screen_grid_closed">Kisi layar ditutup</string>
+    <string name="screen_grid_tap_failed">Ketukan tidak dilakukan</string>
+    <string name="saved_points_empty">Tidak ada titik tersimpan</string>
+    <string name="saved_point_tapped">Diketuk <xliff:g id="name" example="Putar">%1$s</xliff:g></string>
 </resources>

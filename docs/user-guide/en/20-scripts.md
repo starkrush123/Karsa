@@ -22,7 +22,6 @@ The **Scripts** screen also has:
 - **Turn off all scripts**: stops all scripts. Scripts stay installed and keep their own switches.
 - **New script**: makes a script in the script builder. See [](#scripts-builder).
 - **New script from code**: installs a script that you enter as code. See [](#scripts-code).
-- **Build a script with Karsa Pro**: Karsa Pro writes a script from your description. See [](#scripts-builder-pro).
 - **Import script**: installs a script file. See [](#scripts-install).
 - **Script sources**: lists the places to find scripts. See [](#scripts-sources).
 - **Update scripts automatically** and **Check for updates**. See [](#scripts-updates).
@@ -85,7 +84,6 @@ Go to **Scripts** and select the script. Its page has:
 - **View code**: shows the `main.lua` file of the script, with its manifest. See [](#scripts-code).
 - **Edit code**: changes the code of the script. It is not shown for scripts made in the script builder. See [](#scripts-code).
 - **Edit in script builder**, for a script made in the script builder, or **Copy to script builder** for other scripts. See [](#scripts-builder-manage).
-- **Change with Karsa Pro**: shown for a script made in the script builder, with Karsa Pro. See [](#scripts-builder-pro).
 - **Share**: sends the script file to another app through the Android share sheet: a `.lua` file, or a `.zip` file for a script of several files. The file installs with **Import script**.
 - **Compatibility**: shown when the script was made for a different version of Karsa.
 - **Open homepage**: opens the web page of the script, after you confirm the address.
@@ -253,12 +251,6 @@ Timed triggers run only while the script runs.
 - **Duplicate script** makes a copy of the script.
 - **Copy to script builder**, on the page of a script that wasn't made in the script builder, makes a copy that you can change in the script builder.
 - **Edit in script builder**, on the page of a built script, opens it in the script builder.
-
-#### Build a script with Karsa Pro {#scripts-builder-pro}
-
-With Karsa Pro, **Build a script with Karsa Pro**, on the **Scripts** screen, writes a script from your description of what it should do. **Change with Karsa Pro**, on the page of a built script and in the script builder, changes a script. Karsa Pro reads the screen in front and tests the script. In its notification, Karsa Pro shows requests to open other screens or to try parts of the script; select **Done** or **Reply** there when you have done so.
-
-The script then opens in the script builder under **Written by Karsa Pro**, with a summary, **Accept**, **Ask for changes** and **Discard**. Until you accept it, the script runs without the internet and Java code permissions.
 
 ### Inspect items {#scripts-inspect}
 

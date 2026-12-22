@@ -105,6 +105,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityWindowInfoCompat;
 import com.google.android.accessibility.talkback.PrimesController.TimerAction;
 import com.google.android.accessibility.talkback.clipboard.ClipboardHistoryOverlay;
+import com.google.android.accessibility.talkback.screengrid.ScreenGrid;
 import com.google.android.accessibility.talkback.contextmenu.ListMenuManager;
 import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
 import com.google.android.accessibility.talkback.focusmanagement.FocusProcessorForTapAndTouchExploration;
@@ -2128,6 +2129,7 @@ public class TouchInteractionMonitor
       // The clipboard history covers the keyboard.
       if (window.getType() == AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY
           && !ClipboardHistoryOverlay.isOwnWindow(service, window)
+          && !ScreenGrid.isOwnWindow(service, window)
           && !TalkBackService.isKarsaQuickSettingsWindow(service, window)
           && !TalkBackService.isQuickSettingsOverlayWindow(service, window)) {
         continue;

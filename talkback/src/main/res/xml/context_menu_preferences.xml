@@ -59,6 +59,13 @@
             android:summary="@string/summary_viewpager_controls"/>
         <com.google.android.accessibility.material.preference.AccessibilitySuiteCheckBoxPreference
             android:layout="@layout/listitem_2texts"
+            android:defaultValue="@bool/pref_show_context_menu_name_grid_point_default"
+            android:key="@string/pref_show_context_menu_name_grid_point_setting_key"
+            android:order="4"
+            android:title="@string/screen_grid_name_point"
+            app:singleLineTitle="false"/>
+        <com.google.android.accessibility.material.preference.AccessibilitySuiteCheckBoxPreference
+            android:layout="@layout/listitem_2texts"
             android:defaultValue="@bool/pref_show_context_menu_labeling_default"
             android:key="@string/pref_show_context_menu_labeling_setting_key"
             android:order="5"

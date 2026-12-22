@@ -86,7 +86,7 @@ public class FocusProcessorForTapAndTouchExploration {
   // starts as the finger goes down, without the typing focus delay. Split taps still type.
   public static final int KEYBOARD_WITHOUT_GESTURES = 5;
   // The keyboard window is in the touch exploration passthrough region, so the keyboard gets
-  // touches as with SandFly off: a tap types, and so does lifting on a key. Keys outside the
+  // touches as with Karsa off: a tap types, and so does lifting on a key. Keys outside the
   // region lift to type, as with FORCE_LIFT_TO_TYPE_ON_IME.
   public static final int KEYBOARD_DIRECT_TOUCH = 6;
 
@@ -154,7 +154,7 @@ public class FocusProcessorForTapAndTouchExploration {
 
   /**
    * Returns whether {@code className} is the class of a key of a keyboard that types the key under
-   * touch exploration's hover itself when the hover exits, as the finger lifts. A click from SandFly
+   * touch exploration's hover itself when the hover exits, as the finger lifts. A click from Karsa
    * on lift would type that key a second time.
    */
   public static boolean typesOnHoverExit(@Nullable CharSequence className) {

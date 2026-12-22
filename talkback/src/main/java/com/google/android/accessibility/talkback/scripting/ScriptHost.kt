@@ -44,6 +44,8 @@ interface ScriptHost {
 
   fun currentActivity(): String?
 
+  fun activityOf(packageName: String): String? = null
+
   fun currentWindowTitle(): String?
 
   fun onPausedChanged(paused: Boolean)
@@ -254,6 +256,8 @@ object Scripts {
     node?.let { rule(it, RuleAspect.LIFT) }?.takeIf { it.liftToActivate }?.longPressAfter ?: 0
 
   @JvmStatic fun currentActivity(): String? = host?.currentActivity()
+
+  @JvmStatic fun activityOf(packageName: String): String? = host?.activityOf(packageName)
 
   @JvmStatic fun currentWindowTitle(): String? = host?.currentWindowTitle()
 

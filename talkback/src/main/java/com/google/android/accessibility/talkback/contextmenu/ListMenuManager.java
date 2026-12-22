@@ -70,6 +70,7 @@ import com.google.android.accessibility.talkback.commands.CommandMenus;
 import com.google.android.accessibility.talkback.commands.Commands;
 import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics;
 import com.google.android.accessibility.talkback.contextmenu.ContextMenuItem.DeferredType;
+import java.util.function.IntConsumer;
 import com.google.android.accessibility.talkback.contextmenu.radial.RadialMenuController;
 import com.google.android.accessibility.talkback.eventprocessor.EventState;
 import com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor;
@@ -138,6 +139,10 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
   private List<CommandMenus.Node> commandNodes = ImmutableList.of();
   private @Nullable String commandMenuTitle;
   private boolean openSingleItem;
+  // What CHOICES menus show.
+  private List<String> choices = ImmutableList.of();
+  private @Nullable String choicesTitle;
+  private @Nullable IntConsumer onChosen;
   private final RadialMenuController radialMenu;
   private @Nullable EventId radialMenuEventId;
 
@@ -154,6 +159,7 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
     EDITING,
     TEXT_ENTITIES,
     COMMANDS,
+    CHOICES,
   }
 
   public ListMenuManager(
@@ -221,6 +227,17 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
     commandMenuTitle = Commands.label(service, command);
     openSingleItem = true;
     return showMenu(COMMANDS, eventId);
+  }
+
+  /**
+   * Opens a menu of {@code choices}. Once it closes, {@code onChosen} receives the selected index.
+   */
+  public boolean showChoices(
+      String title, List<String> choices, IntConsumer onChosen, EventId eventId) {
+    this.choices = choices;
+    choicesTitle = title;
+    this.onChosen = onChosen;
+    return showMenu(MenuId.CHOICES, eventId);
   }
 
   @CanIgnoreReturnValue
@@ -399,6 +416,23 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
       }
       nodeMenuRuleProcessor.prepareRuleMenuForNode(menu, currentNode, R.id.text_entities_menu);
       menu.setTitle(service.getString(R.string.title_text_entities));
+    } else if (menuId == MenuId.CHOICES) {
+      IntConsumer chosen = onChosen;
+      for (int i = 0; i < choices.size(); i++) {
+        int index = i;
+        ContextMenuItem item =
+            ContextMenu.createMenuItem(service, Menu.NONE, Menu.NONE, Menu.NONE, choices.get(i));
+        item.setOnMenuItemClickListener(
+            clicked -> {
+              if (chosen != null) {
+                chosen.accept(index);
+              }
+              return true;
+            });
+        item.setDeferredType(DeferredType.WINDOWS_STABLE);
+        menu.add(item);
+      }
+      menu.setTitle(choicesTitle);
     }
   }
 

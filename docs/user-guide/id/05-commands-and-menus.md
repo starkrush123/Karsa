@@ -17,7 +17,7 @@ Daftar ini hanya memuat perintah yang didukung oleh perangkat. Misalnya, perinta
 - **Navigasi**: item berikutnya dan sebelumnya, item di atas, bawah, kiri, dan kanan, item pertama dan terakhir di layar, penampung, jendela, serta **Fokuskan teks di dalam item secara terpisah**.
 - **Setelan navigasi**: menu **Navigasi**, **Navigasi halaman**, serta setelan navigasi berikutnya dan sebelumnya.
 - **Navigasi objek** dan **Tinjauan layar**: perintah untuk navigasi objek bergaya desktop dan kursor tinjauan, terutama untuk keyboard. Lihat [](#keyboards).
-- **Aktivasi**: **Aktifkan**, **Sentuh lama**, **Aktifkan dengan ketukan**, **Tahan sentuhan pada item yang difokuskan**, **Aktifkan tombol konfirmasi**, **Aktifkan tombol batal**, **Tampilkan tindakan kustom**, **Alamat dan nomor**, **Tambahkan atau edit label**, **Buka menu Karsa**, **Teruskan gerakan sistem**, **Aktifkan atau nonaktifkan sentuhan langsung untuk aplikasi ini**, dan **Ketuk dua kali mengetuk layar di aplikasi ini**.
+- **Aktivasi**: **Aktifkan**, **Sentuh lama**, **Aktifkan dengan ketukan**, **Tahan sentuhan pada item yang difokuskan**, **Aktifkan tombol konfirmasi**, **Aktifkan tombol batal**, **Tampilkan tindakan kustom**, **Alamat dan nomor**, **Tambahkan atau edit label**, **Buka menu Karsa**, **Teruskan gerakan sistem**, **Aktifkan atau nonaktifkan sentuhan langsung untuk aplikasi ini**, **Ketuk dua kali mengetuk layar di aplikasi ini**, **Kisi layar**, **Titik tersimpan**, dan **Beri nama titik ini**.
 - **Gulir**: gulir maju, mundur, ke atas, ke bawah, ke kiri, dan ke kanan, ke paling atas dan ke paling bawah, serta **Segarkan**.
 - **Navigasi menurut teks** dan **Navigasi menurut elemen**: karakter, kata, baris, paragraf, judul, tautan, kontrol, tombol, daftar, tabel, penunjuk, dan jenis item lainnya, berikutnya dan sebelumnya.
 - **Tabel**: baris dan kolom berikutnya dan sebelumnya, awal dan akhir baris, kolom, dan tabel, serta header baris dan kolom.
@@ -29,7 +29,7 @@ Daftar ini hanya memuat perintah yang didukung oleh perangkat. Misalnya, perinta
 - **Tindakan sistem**: **Layar utama**, **Kembali**, **Ringkasan**, aplikasi sebelumnya, yang lebih lama, dan yang lebih baru, **Ambil screenshot**, **Jawab panggilan**, **Akhiri panggilan**, **Layar terpisah**, notifikasi, Setelan Cepat, **Kunci layar perangkat**, **Menu daya**, **Semua aplikasi**, pintasan aksesibilitas, pembesaran, inversi warna, **Tulis nama aplikasi untuk membukanya**, **Ketik nama aplikasi dalam braille untuk membukanya**, dan **Mulai perintah suara**.
 - **Media dan volume**: putar atau jeda, trek berikutnya dan sebelumnya, mundur cepat, maju cepat, dan volume.
 - **Notifikasi**: membaca notifikasi, membaca lagi notifikasi terakhir, berhenti membaca, serta mengaktifkan atau menonaktifkan ucapan notifikasi dan pengumuman waktu. Lihat [](#notifications).
-- **Deskripsi gambar dan layar**: **Ambil foto dan deskripsikan**, **Deskripsikan gambar**, **Deskripsikan layar**, versi **Ucapkan** dan **Tanyakan tentang** masing-masing perintah, **Bagikan gambar item yang difokuskan**, **Bagikan screenshot**, serta **Laporkan respons AI**. Dengan Karsa Pro, tersedia juga perintah pengenalan layar. Lihat [](#descriptions).
+- **Deskripsi gambar dan layar**: **Ambil foto dan deskripsikan**, **Deskripsikan gambar**, **Deskripsikan layar**, versi **Ucapkan** dan **Tanyakan tentang** masing-masing perintah, **Bagikan gambar item yang difokuskan**, **Bagikan screenshot**, serta **Laporkan respons AI**. Lihat [](#descriptions).
 - **Pengenalan langsung**: satu perintah untuk setiap mode Pengenalan langsung, dan **Hentikan Pengenalan langsung**.
 - **Braille**: **Ganti ke keyboard braille**, **Perintah braille**, **Temukan teks**, profil perintah braille, dan perintah penampil braille. Lihat [](#braille).
 - **Karsa**: **Jeda Karsa**, **Sembunyikan atau tampilkan layar**, **Tampilkan indikator fokus**, **Penelusuran layar**, profil gerakan dan profil setelan, **Gerakan untuk aplikasi ini**, **Tugas Cepat**, **Aktifkan atau nonaktifkan mode BlackBerry**, **Aktifkan atau nonaktifkan navigasi tombol panah**, **Kunci atau buka kunci sentuhan**, **Aktifkan atau nonaktifkan semua skrip**, **Perintah skrip**, **Panjang respons**, **Nonaktifkan Karsa**, **Buka tutorial**, **Berlatih gerakan**, dan **Aktifkan atau nonaktifkan latihan keyboard**.
@@ -113,6 +113,7 @@ Beberapa item hanya muncul jika berlaku untuk item yang difokuskan atau layar sa
 - **Saran ejaan/tata bahasa**: saat kursor berada pada kesalahan ketik.
 - **Tindakan**: saat item yang difokuskan memiliki tindakan, seperti tautan, salin, tempel, dan pilih.
 - **Navigasi halaman**: saat konten memiliki beberapa halaman.
+- **Beri nama titik ini**: pada sel kisi layar. Lihat [](#touch-screen-grid-use).
 - **Tambahkan atau edit label**: pada item tanpa label.
 - **Alamat dan nomor**: saat teks item yang difokuskan berisi alamat web, alamat email, nomor telepon, atau kode.
 - **Layar terpisah**: saat pembatas layar terpisah tampil di layar.
@@ -155,7 +156,7 @@ Beberapa item memiliki opsi, yang muncul setelah item tersebut di **Saat ini** d
 
 #### Item default {#commands-menu-defaults}
 
-Secara default, menu Karsa berisi **Saran ejaan/tata bahasa**, item skrip, **Deskripsikan gambar**, **Deskripsikan layar**, **Baca dari item yang difokuskan**, **Profil gerakan**, **Gerakan untuk aplikasi ini**, **Sembunyikan atau tampilkan layar**, **Jeda Karsa**, **Nonaktifkan Karsa**, **Setelan Karsa**, **Kirim masukan**, **Text-to-speech**, dan **Layar terpisah**. Dengan Karsa Pro, menu ini juga berisi item pengenalan layar. Item seperti **Tindakan**, **Penelusuran layar**, **Navigasi**, **Baca dari atas**, **Salin frasa yang terakhir diucapkan**, **Perintah suara**, **Panjang respons**, **Bahasa lisan**, **Periksa item yang difokuskan**, dan **Salin detail item** tidak ada di menu secara default. Tambahkan item tersebut melalui **Tambahkan perintah**.
+Secara default, menu Karsa berisi **Saran ejaan/tata bahasa**, item skrip, **Deskripsikan gambar**, **Deskripsikan layar**, **Baca dari item yang difokuskan**, **Profil gerakan**, **Gerakan untuk aplikasi ini**, **Sembunyikan atau tampilkan layar**, **Jeda Karsa**, **Nonaktifkan Karsa**, **Setelan Karsa**, **Kirim masukan**, **Text-to-speech**, dan **Layar terpisah**. Item seperti **Tindakan**, **Penelusuran layar**, **Navigasi**, **Baca dari atas**, **Salin frasa yang terakhir diucapkan**, **Perintah suara**, **Panjang respons**, **Bahasa lisan**, **Periksa item yang difokuskan**, dan **Salin detail item** tidak ada di menu secara default. Tambahkan item tersebut melalui **Tambahkan perintah**.
 
 Pada jam tangan, setelan menu Karsa berupa daftar tombol alih dalam urutan tetap. Lihat [](#devices).
 

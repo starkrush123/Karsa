@@ -25,7 +25,7 @@ Wynik pojawia się w historii mowy. Możesz go powtórzyć, przeliterować lub s
 Masz do wyboru następujące usługi.
 
 - **Na urządzeniu** korzysta z języków pobranych na telefon. To domyślna opcja na telefonach. Jest dostępna tylko na telefonach. Zobacz [](#translation-on-device).
-- **Usługa AI** używa lokalnego modelu, jeśli włączono **Używaj AI na urządzeniu**. W przeciwnym razie korzysta z aktywnej usługi wybranej na ekranie **Usługi AI**, np. Karsa Pro, Gemini lub Claude. To domyślna opcja na zegarkach. Zobacz [](#descriptions-ai-services).
+- **Usługa AI** używa lokalnego modelu, jeśli włączono **Używaj AI na urządzeniu**. W przeciwnym razie korzysta z aktywnej usługi wybranej na ekranie **Usługi AI**, np. Gemini lub Claude. To domyślna opcja na zegarkach. Zobacz [](#descriptions-ai-services).
 - **Google Cloud Translation**, **DeepL** i **Microsoft Translator** wymagają klucza API z wybranej usługi.
 - **LibreTranslate** wymaga adresu serwera, np. `https://libretranslate.com` albo własnego serwera. Jeśli serwer tego wymaga, potrzebny jest również klucz API.
 

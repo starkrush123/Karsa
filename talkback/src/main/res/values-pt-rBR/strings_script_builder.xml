@@ -276,9 +276,7 @@
     <string name="script_builder_read_place">Item %1$s dentro dele</string>
     <string name="script_builder_read_text_before">Texto antes dela</string>
     <string name="script_builder_read_above">Se vazia, usar o item acima</string>
-    <string name="script_ai_build">Criar um script com o Karsa Pro</string>
-    <string name="script_ai_change">Alterar com o Karsa Pro</string>
-    <string name="script_ai_review">Escrito pelo Karsa Pro</string>
+    <string name="script_ai_review">Escrito pelo AI</string>
     <string name="script_ai_held">Não permitido até ser aceito: %1$s</string>
     <string name="script_ai_accept">Aceitar</string>
     <string name="script_ai_ask_changes">Pedir alterações</string>

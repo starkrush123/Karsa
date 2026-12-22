@@ -423,7 +423,7 @@ public class BrailleIme extends InputMethodService {
   @Override
   public boolean onShowInputRequested(int flags, boolean configChange) {
     if (OwnKeyboards.held) {
-      BrailleImeLog.d(TAG, "Held closed while the Karsa Pro agent acts.");
+      BrailleImeLog.d(TAG, "Held closed while the AI agent acts.");
       return false;
     }
     if (talkBackForBrailleIme != null) {

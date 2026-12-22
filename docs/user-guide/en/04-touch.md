@@ -130,6 +130,44 @@ Without the permission, or on other phones, Karsa can only say that touch explor
 
 When the screen turns off during a touch, Android can keep the lifted fingers as down, and then only touch exploration works: gestures and double-taps do nothing. Karsa detects this when the screen turns off during a touch, or when two touches in a row end in touch exploration, and turns explore by touch off and on again. A touch that ends because the next finger goes down, as in fast typing, doesn't count. This doesn't depend on **Fix stuck touch exploration** or the DUMP permission.
 
+### Screen grid {#touch-screen-grid}
+
+Some apps, such as games, draw controls that Karsa cannot read. The screen grid places a transparent overlay of cells over the screen so you can explore, swipe to, and tap any spot, and save named points for each screen of an app. It requires Android 11 or later and is not available on watches or TVs.
+
+#### Use the screen grid {#touch-screen-grid-use}
+
+1. Assign the **Screen grid** command (in the **Activation** category) to a gesture or keyboard shortcut.
+2. Open the app and run **Screen grid**. Karsa says "Screen grid" and moves focus to the first cell.
+
+- Each cell reads its row and column, such as "Row 3, column 2", followed by the names of any saved points inside it. Explore by touch or swipe left to right and top to bottom.
+- Double-tap a cell to close the grid and tap the screen at the center of that cell.
+- To save a cell as a point for the current screen of the app, focus the cell, open the Karsa menu, and choose **Name this point**. Enter a name and select **OK**. If a point already exists at the same spot on that screen, its name is filled in and replaced. **Name this point** appears in the Karsa menu only while focused on a grid cell, and is also available as a command in the **Activation** category.
+- To close the grid without tapping, use the **Back** gesture, press Back or Escape, or run **Screen grid** again. Karsa says "Screen grid closed".
+
+The grid covers the full screen, including the status bar and navigation bar, and draws only thin translucent lines between cells so the app remains visible underneath. The grid closes when another app moves to the front, the screen turns off, a call starts, or Karsa pauses or turns off.
+
+If the on-screen keyboard is open, **Screen grid** hides it before opening the grid, and **Saved points** hides it before tapping, so points line up with controls without the keyboard. A compact toolbar shorter than one sixth of the screen height stays open.
+
+#### Tap a saved point {#touch-screen-grid-tap-point}
+
+The **Saved points** command (in the **Activation** category) opens a menu of saved points for the current screen of the app in front. Choose a point to tap that spot; Karsa says "Tapped" followed by the point name. When the grid is open, the menu shows points for the screen under the grid and closes the grid before tapping.
+
+Points are stored as fractions of the screen width and height, so they stay aligned after rotation or resizing. Apps that move controls between layouts need separate points for each layout.
+
+#### Screen grid settings {#touch-screen-grid-settings}
+
+Open **Navigation and touch** > **Screen grid** to configure:
+
+- **Columns**: from 2 to 10 (default is 4).
+- **Rows**: from 2 to 20 (default is 8).
+- **Saved points**: see below.
+
+#### Manage saved points {#touch-screen-grid-saved-points}
+
+**Navigation and touch** > **Screen grid** > **Saved points** lists saved points grouped by app, showing app-wide points first and then screen-specific points with the screen name and pixel position. Use the item's menu or actions to rename or delete a point.
+
+Karsa stores up to 100 points per app for up to 200 apps. Settings backups include saved points, and settings profiles leave them unchanged.
+
 ### Reset all delay settings {#touch-reset-delays}
 
 **Touch** > **Reset all delay settings** sets these settings back to their defaults, after the **Reset delay settings?** dialog:

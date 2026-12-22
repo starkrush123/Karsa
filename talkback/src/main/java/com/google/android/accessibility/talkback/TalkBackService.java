@@ -167,6 +167,7 @@ import com.google.android.accessibility.talkback.braille.TalkBackForBrailleImeIm
 import com.google.android.accessibility.talkback.commands.RemovedCommands;
 import com.google.android.accessibility.talkback.calls.CallerAnnouncer;
 import com.google.android.accessibility.talkback.clipboard.ClipboardHistoryOverlay;
+import com.google.android.accessibility.talkback.screengrid.ScreenGrid;
 import com.google.android.accessibility.talkback.karsaquicksettings.KarsaQuickSettingsOverlay;
 import com.google.android.accessibility.talkback.quicksettings.QuickSettingsOverlay;
 import com.google.android.accessibility.talkback.compositor.ActionsAvailable;
@@ -1294,6 +1295,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     passwordFocusHandler.removeCallbacks(readPasswordFocus);
     SpeechHistory.stop();
     ClipboardHistoryOverlay.close();
+    ScreenGrid.close();
     if (karsaQuickSettingsOverlay != null) {
       karsaQuickSettingsOverlay.close();
     }
@@ -1349,6 +1351,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     }
 
     ClipboardHistoryOverlay.onConfigurationChanged(newConfig);
+    ScreenGrid.onConfigurationChanged(newConfig);
     if (karsaQuickSettingsOverlay != null) {
       karsaQuickSettingsOverlay.onConfigurationChanged(newConfig);
     }
@@ -1836,6 +1839,7 @@ public class TalkBackService extends AccessibilityServiceCompat
                 || (windowType == AccessibilityWindowInfoUtils.WINDOW_TYPE_NONE
                     && TextUtils.equals(lastWindowPackage, getPackageName())));
         ClipboardHistoryOverlay.onAppWindowShown(lastWindowPackage);
+        ScreenGrid.onAppWindowShown(lastWindowPackage);
         if (karsaQuickSettingsOverlay != null) {
           karsaQuickSettingsOverlay.onAppWindowShown(lastWindowPackage);
         }
@@ -1868,6 +1872,9 @@ public class TalkBackService extends AccessibilityServiceCompat
       if (AppSpeechFilter.onWindowsChanged(this)) {
         interruptAllFeedback(/* stopTtsSpeechCompletely= */ false);
       }
+    }
+    if (eventType == AccessibilityEvent.TYPE_WINDOWS_CHANGED) {
+      ScreenGrid.onWindowsChanged(this);
     }
     if (eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
         && HomeScreenPages.isHomePackage(this, event.getPackageName())) {
@@ -2308,6 +2315,9 @@ public class TalkBackService extends AccessibilityServiceCompat
     // Back and Escape close the clipboard history, which doesn't take input focus when it is
     // opened for an edit box: the keys would otherwise go to the screen under it.
     if (ClipboardHistoryOverlay.onKeyEvent(keyEvent)) {
+      return true;
+    }
+    if (ScreenGrid.onKeyEvent(keyEvent)) {
       return true;
     }
     if (karsaQuickSettingsOverlay != null && karsaQuickSettingsOverlay.onKeyEvent(keyEvent)) {
@@ -3620,6 +3630,7 @@ public class TalkBackService extends AccessibilityServiceCompat
           if (newState == TelephonyManager.CALL_STATE_RINGING
               || newState == TelephonyManager.CALL_STATE_OFFHOOK) {
             ClipboardHistoryOverlay.onCallStarted();
+            ScreenGrid.close();
             if (karsaQuickSettingsOverlay != null) {
               karsaQuickSettingsOverlay.onCallStarted();
             }
@@ -4162,6 +4173,7 @@ public class TalkBackService extends AccessibilityServiceCompat
                   menuManager.dismissAll();
                 }
                 ClipboardHistoryOverlay.close();
+                ScreenGrid.close();
                 if (karsaQuickSettingsOverlay != null) {
                   karsaQuickSettingsOverlay.close();
                 }
@@ -5011,6 +5023,7 @@ public class TalkBackService extends AccessibilityServiceCompat
 
     setServiceState(ServiceStateListener.SERVICE_STATE_SHUTTING_DOWN);
     ClipboardHistoryOverlay.close();
+    ScreenGrid.close();
     if (karsaQuickSettingsOverlay != null) {
       karsaQuickSettingsOverlay.close();
     }
@@ -7518,6 +7531,7 @@ public class TalkBackService extends AccessibilityServiceCompat
       AppGestures.onWindowShown(frontApp);
       SettingsProfiles.onAppShown(frontApp, frontAppIsOverlay);
       ClipboardHistoryOverlay.onAppWindowShown(frontApp);
+      ScreenGrid.onAppWindowShown(frontApp);
       if (karsaQuickSettingsOverlay != null) {
         karsaQuickSettingsOverlay.onAppWindowShown(frontApp);
       }

@@ -122,7 +122,7 @@ Więcej sposobów nawigacji znajdziesz w rozdziałach o [czytaniu ekranu](#readi
 
 Na głównym ekranie są osobne strony dla ustawień mowy, szczegółowości, dźwięku i wibracji oraz wyjścia audio. Znajdziesz tam też dotyk, gesty, skróty klawiszowe, klawisze głośności, polecenia, sterowanie czytaniem, menu Karsa i własne menu.
 
-Dalej możesz ustawić makra, polecenia głosowe, nawigację, pisanie, brajl, wyświetlanie, powiadomienia, tłumaczenie, opisy obrazów i ekranu, usługi AI, Karsa Pro, skrypty, etykiety niestandardowe, szybkie ustawienia oraz przegląd.
+Dalej możesz ustawić makra, polecenia głosowe, nawigację, pisanie, brajl, wyświetlanie, powiadomienia, tłumaczenie, opisy obrazów i ekranu, usługi AI, skrypty, etykiety niestandardowe, szybkie ustawienia oraz przegląd.
 
 Na tym samym ekranie znajdziesz też wstrzymywanie i wyłączanie, profile ustawień, kopię zapasową i przywracanie, aktualizacje i instalację, Shizuku i root, pomoc oraz ustawienia programisty. Na zegarkach, telewizorach i urządzeniach bez wymaganego sprzętu część stron jest ukryta.
 

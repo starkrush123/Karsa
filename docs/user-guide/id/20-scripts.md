@@ -22,7 +22,6 @@ Layar **Skrip** juga memiliki:
 - **Nonaktifkan semua skrip**: menghentikan semua skrip. Skrip tetap terinstal dan mempertahankan sakelar masing-masing.
 - **Skrip baru**: membuat skrip di pembuat skrip. Lihat [](#scripts-builder).
 - **Skrip baru dari kode**: menginstal skrip yang Anda masukkan sebagai kode. Lihat [](#scripts-code).
-- **Buat skrip dengan Karsa Pro**: Karsa Pro menulis skrip berdasarkan deskripsi Anda. Lihat [](#scripts-builder-pro).
 - **Impor skrip**: menginstal file skrip. Lihat [](#scripts-install).
 - **Sumber skrip**: menampilkan daftar tempat untuk menemukan skrip. Lihat [](#scripts-sources).
 - **Perbarui skrip secara otomatis** dan **Periksa pembaruan**. Lihat [](#scripts-updates).
@@ -85,7 +84,6 @@ Buka **Skrip** lalu pilih skripnya. Halamannya berisi:
 - **Lihat kode**: menampilkan file `main.lua` skrip, beserta manifesnya. Lihat [](#scripts-code).
 - **Edit kode**: mengubah kode skrip. Tidak ditampilkan untuk skrip yang dibuat di pembuat skrip. Lihat [](#scripts-code).
 - **Edit di pembuat skrip**, untuk skrip yang dibuat di pembuat skrip, atau **Salin ke pembuat skrip** untuk skrip lain. Lihat [](#scripts-builder-manage).
-- **Ubah dengan Karsa Pro**: ditampilkan untuk skrip yang dibuat di pembuat skrip, dengan Karsa Pro. Lihat [](#scripts-builder-pro).
 - **Bagikan**: mengirim file skrip ke aplikasi lain melalui lembar berbagi Android, berupa file `.lua` atau `.zip` untuk skrip dengan beberapa file. File tersebut dapat diinstal melalui **Impor skrip**.
 - **Kompatibilitas**: ditampilkan jika skrip dibuat untuk versi Karsa yang berbeda.
 - **Buka halaman beranda**: membuka halaman web skrip setelah Anda mengonfirmasi alamatnya.
@@ -253,12 +251,6 @@ Pemicu berwaktu hanya berjalan saat skrip sedang berjalan.
 - **Gandakan skrip** membuat salinan skrip.
 - **Salin ke pembuat skrip**, di halaman skrip yang tidak dibuat di pembuat skrip, membuat salinan yang dapat Anda ubah di pembuat skrip.
 - **Edit di pembuat skrip**, di halaman skrip buatan pembuat skrip, membukanya kembali di pembuat skrip.
-
-#### Membuat skrip dengan Karsa Pro {#scripts-builder-pro}
-
-Dengan Karsa Pro, **Buat skrip dengan Karsa Pro** di layar **Skrip** menulis skrip berdasarkan deskripsi Anda mengenai apa yang harus dilakukannya. **Ubah dengan Karsa Pro**, di halaman skrip buatan dan di pembuat skrip, mengubah skrip yang sudah ada. Karsa Pro membaca layar yang sedang tampil dan menguji skrip tersebut. Di notifikasinya, Karsa Pro menampilkan permintaan untuk membuka layar lain atau mencoba bagian skrip. Setelah Anda melakukannya, pilih **Selesai** atau **Balas** di notifikasi itu.
-
-Skrip kemudian terbuka di pembuat skrip di bawah **Ditulis oleh Karsa Pro**, beserta ringkasan, **Terima**, **Minta perubahan**, dan **Buang**. Sebelum Anda menerimanya, skrip berjalan tanpa izin internet dan izin kode Java. Membuat skrip memakai batas penggunaan bulanan Karsa Pro jauh lebih banyak dibandingkan tugas lainnya.
 
 ### Memeriksa item {#scripts-inspect}
 

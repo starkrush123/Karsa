@@ -200,7 +200,7 @@ Each item is one app, by its package name, and replaces what that app had. In `k
 
 `settings` holds each setting the profile sets, by its key, with a value of the type the file format reference shows for it now: `true` or `false`, a number, text in quotes, or a list of texts. A setting saved as text, such as a choice in a list, takes text: `"1.5"`, not `1.5`. `null` sets a setting back to its default while the profile is used. Settings of the braille keyboard and braille display have their file before the key, as the reference shows them: `"braille_keyboard/key"`.
 
-API keys, Karsa Pro and the state of the phone, such as which tutorials were shown, can't be in a profile.
+API keys and the state of the phone, such as which tutorials were shown, can't be in a profile.
 
 ## Dictionaries
 

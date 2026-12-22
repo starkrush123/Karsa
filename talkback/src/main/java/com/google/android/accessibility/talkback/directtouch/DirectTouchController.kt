@@ -632,11 +632,11 @@ constructor(
   }
 
   /**
-   * The keyboards on screen that take touches directly: every keyboard but SandFly's own with the
+   * The keyboards on screen that take touches directly: every keyboard but Karsa's own with the
    * keyboard direct touch typing method, and otherwise those in the direct touch list, such as a
    * self-voicing braille keyboard. They take touches directly in every app, since a keyboard is
    * never the app in front. Their apps are asked for only while some app is in the list. None do
-   * while a window of SandFly's own, such as a menu, is over them: touches there go to SandFly.
+   * while a window of Karsa's own, such as a menu, is over them: touches there go to Karsa.
    */
   private fun directKeyboards(windows: List<AccessibilityWindowInfo>): List<AccessibilityWindowInfo> {
     val allKeyboards = isKeyboardDirect()
@@ -655,7 +655,7 @@ constructor(
   }
 
   /**
-   * Whether [window] is an accessibility overlay of SandFly's own that touches explore, which is
+   * Whether [window] is an accessibility overlay of Karsa's own that touches explore, which is
    * every one but the lift cancel strip. Android doesn't list overlays that take no touches, such as
    * the focus highlight.
    */

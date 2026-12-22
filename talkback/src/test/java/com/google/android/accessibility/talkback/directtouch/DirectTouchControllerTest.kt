@@ -564,7 +564,7 @@ class DirectTouchControllerTest {
   }
 
   @Test
-  fun keyboardDirectTouchTypingMethodLeavesSandFlysOwnKeyboard() {
+  fun keyboardDirectTouchTypingMethodLeavesKarsasOwnKeyboard() {
     useKeyboardDirectTouch()
 
     windowsChange(
@@ -580,7 +580,7 @@ class DirectTouchControllerTest {
   }
 
   @Test
-  fun keyboardDirectTouchTypingMethodLeavesTheKeyboardToSandFlysOverlays() {
+  fun keyboardDirectTouchTypingMethodLeavesTheKeyboardToKarsasOverlays() {
     useKeyboardDirectTouch()
 
     windowsChange(
@@ -592,7 +592,7 @@ class DirectTouchControllerTest {
       keyboard(GBOARD_PACKAGE, Rect(0, 1500, 1080, 2220)),
     )
     transcript.clear()
-    // A SandFly menu opens over the keyboard: touches on it are SandFly's.
+    // A Karsa menu opens over the keyboard: touches on it are Karsa's.
     windowsChange(
       OVERLAY,
       WINDOWS_CHANGE_ADDED,

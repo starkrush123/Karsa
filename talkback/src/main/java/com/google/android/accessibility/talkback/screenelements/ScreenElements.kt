@@ -47,7 +47,7 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils
 
 /**
  * An element that an app draws without exposing it to accessibility services, found by other
- * means, such as Karsa Pro's screen recognition.
+ * means, such as screen recognition.
  *
  * @param bounds where the element is on screen, in pixels.
  */

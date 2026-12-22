@@ -272,9 +272,7 @@
     <string name="script_builder_read_place">Item %1$s daarin</string>
     <string name="script_builder_read_text_before">Teks daarvoor</string>
     <string name="script_builder_read_above">Indien leeg, gebruik die item hierbo</string>
-    <string name="script_ai_build">Bou ’n skrip met Karsa Pro</string>
-    <string name="script_ai_change">Verander met Karsa Pro</string>
-    <string name="script_ai_review">Geskryf deur Karsa Pro</string>
+    <string name="script_ai_review">Geskryf deur AI</string>
     <string name="script_ai_held">Nie toegelaat voordat dit aanvaar is nie: %1$s</string>
     <string name="script_ai_accept">Aanvaar</string>
     <string name="script_ai_ask_changes">Vra vir veranderinge</string>

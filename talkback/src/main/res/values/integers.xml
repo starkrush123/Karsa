@@ -15,6 +15,7 @@
     <item name="group_emoji" type="id"/>
     <item name="window_menu" type="id"/>
     <item name="viewpager_menu" type="id"/>
+    <item name="screen_grid_name_point_menu" type="id"/>
     <item name="seekbar_menu" type="id"/>
     <item name="granularity_menu" type="id"/>
     <item name="talkback_menu_listview" type="id"/>

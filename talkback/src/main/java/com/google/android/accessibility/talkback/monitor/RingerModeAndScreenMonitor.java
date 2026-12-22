@@ -46,6 +46,7 @@ import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.TalkBackService;
 import com.google.android.accessibility.talkback.audio.AudioDeviceRouter;
 import com.google.android.accessibility.talkback.clipboard.ClipboardHistoryOverlay;
+import com.google.android.accessibility.talkback.screengrid.ScreenGrid;
 import com.google.android.accessibility.talkback.contextmenu.ListMenuManager;
 import com.google.android.accessibility.talkback.controller.TelevisionNavigationController;
 import com.google.android.accessibility.talkback.feedbackpolicy.AppSpeechFilter;
@@ -479,6 +480,7 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
   private void handleScreenOff(EventId eventId) {
     menuManager.dismissAll();
     ClipboardHistoryOverlay.close();
+    ScreenGrid.close();
     if (service != null && service.getActiveKarsaQuickSettingsOverlay() != null) {
       service.getActiveKarsaQuickSettingsOverlay().close();
     }

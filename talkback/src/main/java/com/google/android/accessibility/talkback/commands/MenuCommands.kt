@@ -121,6 +121,12 @@ object MenuCommands {
       R.string.shortcut_value_page_navigation,
       R.id.viewpager_menu,
     )
+    menuOnly(
+      R.string.pref_show_context_menu_name_grid_point_setting_key,
+      R.bool.pref_show_context_menu_name_grid_point_default,
+      R.string.shortcut_value_name_grid_point,
+      R.id.screen_grid_name_point_menu,
+    )
     command(
       R.string.pref_show_context_menu_labeling_setting_key,
       R.bool.pref_show_context_menu_labeling_default,

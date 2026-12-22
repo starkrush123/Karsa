@@ -49,7 +49,7 @@ import java.util.function.Consumer
  * the settings without profiles, except while a profile's settings are being changed
  * ([startEditing]), when every setting changed goes to that profile.
  *
- * API keys, the Karsa Pro licence and the state of this phone are not in profiles; see
+ * API keys and device-specific state are not in profiles; see
  * [SettingsBackup.profileValues].
  */
 object SettingsProfiles {
