@@ -84,6 +84,7 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils;
 import com.google.auto.value.AutoValue;
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Deque;
@@ -307,6 +308,9 @@ public class FailoverTextToSpeech {
 
   /** Independent Sonic rate boost multiplier for the voice in use (1.0f = off). */
   private volatile float rateBoostMultiplier = SpeechRateBoost.OFF;
+
+  private volatile boolean groupLongNumbers = LongNumberFormatter.GROUP_LONG_NUMBERS_DEFAULT;
+  private volatile int itemPauseMs = ITEM_PAUSE_MS_DEFAULT;
 
   /**
    * Returns whether low-latency audio is on when the user hasn't chosen. It's off on watches,
@@ -628,6 +632,11 @@ public class FailoverTextToSpeech {
           LowLatencyAudio.followMediaAll();
         } else if (PREF_SPEAK_IN_PHRASES_KEY.equals(key)) {
           speakInPhrases = sharedPrefs.getBoolean(key, SPEAK_IN_PHRASES_DEFAULT);
+        } else if (LongNumberFormatter.PREF_GROUP_LONG_NUMBERS_KEY.equals(key)) {
+          groupLongNumbers =
+              sharedPrefs.getBoolean(key, LongNumberFormatter.GROUP_LONG_NUMBERS_DEFAULT);
+        } else if (PREF_ITEM_PAUSE_MS_KEY.equals(key)) {
+          itemPauseMs = clampPauseMs(sharedPrefs.getInt(key, ITEM_PAUSE_MS_DEFAULT));
         } else if (PREF_DEVICE_EFFECTS.equals(key)) {
           applyAudioAttributes();
           LowLatencyAudio.remakeDeviceEffectsTracks();
@@ -886,6 +895,11 @@ public class FailoverTextToSpeech {
     readLanguageVoices(prefs);
     preferredTtsEngine = readPreferredEngine(prefs);
     speakInPhrases = prefs.getBoolean(PREF_SPEAK_IN_PHRASES_KEY, SPEAK_IN_PHRASES_DEFAULT);
+    groupLongNumbers =
+        prefs.getBoolean(
+            LongNumberFormatter.PREF_GROUP_LONG_NUMBERS_KEY,
+            LongNumberFormatter.GROUP_LONG_NUMBERS_DEFAULT);
+    itemPauseMs = clampPauseMs(prefs.getInt(PREF_ITEM_PAUSE_MS_KEY, ITEM_PAUSE_MS_DEFAULT));
     lowLatencyAudio = prefs.getBoolean(PREF_LOW_LATENCY_AUDIO_KEY, lowLatencyAudioDefault(context));
     readLanguageSwitches(prefs);
     keepPreviousEngine = prefs.getBoolean(PREF_KEEP_PREVIOUS_ENGINE_KEY, false);
@@ -2270,7 +2284,10 @@ public class FailoverTextToSpeech {
     if (utteranceId != null) {
       utteranceTexts.put(utteranceId, text);
     }
-    SpeechCacheManager speechCacheManager = usableSpeechCache();
+    SpeechCacheManager speechCacheManager =
+        groupLongNumbers && LongNumberFormatter.hasFormattableNumber(text)
+            ? null
+            : usableSpeechCache();
     if (speechCacheManager == null) {
       return speakInChunks(text, queueMode, bundle, utteranceId, locale);
     }
@@ -2311,10 +2328,29 @@ public class FailoverTextToSpeech {
   /** Marks the utterance ID of one piece of a split utterance. */
   private static final String CHUNK_ID_SEPARATOR = "#chunk";
 
+  /** Maximum chunks kept in flight in the TTS engine at once during low-latency pipelining. */
+  private static final int PIPELINED_CHUNKS_IN_FLIGHT = 3;
+
+  /** Upper bound on queued follow-up chunks waiting behind in-flight pieces. */
+  private static final int MAX_PENDING_CHUNKS = 256;
+
   /** One queued piece of a split utterance, by its own utterance ID. */
   private record SpeechChunk(String utteranceId, int offset, boolean first, boolean last) {}
 
+  private record QueuedChunk(
+      long generation,
+      String utteranceId,
+      String chunkId,
+      CharSequence text,
+      Bundle bundle,
+      int offset,
+      boolean first,
+      boolean last) {}
+
   private final Map<String, SpeechChunk> speechChunks = new ConcurrentHashMap<>();
+  private final Object pendingChunkLock = new Object();
+  private final ArrayDeque<QueuedChunk> pendingChunks = new ArrayDeque<>();
+  private long chunkGeneration = 0L;
 
   /** Estimates progress through speech from engines that report no word positions. */
   private final SpeechProgressEstimator progressEstimator = new SpeechProgressEstimator();
@@ -2341,51 +2377,247 @@ public class FailoverTextToSpeech {
     }
   }
 
+  private boolean isRateBoostActive() {
+    return lowLatencyPlayer() != null && rateBoostMultiplier > 1.0001f;
+  }
+
+  /**
+   * Builds the ordered speech pieces for {@code text}, applying long-number digit grouping first
+   * and sentence chunking when requested by phrase mode or active rate boost.
+   */
+  @VisibleForTesting
+  static List<LongNumberFormatter.Piece> buildSpeechPieces(
+      CharSequence text,
+      Locale locale,
+      int incomingPauseMs,
+      int itemPauseMs,
+      boolean groupLongNumbers,
+      boolean splitPhrases,
+      boolean splitForRateBoost) {
+    List<LongNumberFormatter.Piece> grouped =
+        groupLongNumbers
+            ? LongNumberFormatter.format(text, itemPauseMs)
+            : Collections.singletonList(new LongNumberFormatter.Piece(text, 0, 0));
+    List<LongNumberFormatter.Piece> result = new ArrayList<>(grouped.size());
+    for (int i = 0; i < grouped.size(); i++) {
+      LongNumberFormatter.Piece piece = grouped.get(i);
+      int piecePause = i == 0 ? incomingPauseMs : piece.getPauseBeforeMs();
+      CharSequence pieceText = piece.getText();
+      if (splitPhrases || (splitForRateBoost && pieceText.length() > SpeechChunker.MAX_CHUNK)) {
+        List<Integer> starts = SpeechChunker.chunkStarts(pieceText, locale);
+        for (int j = 0; j < starts.size(); j++) {
+          int start = starts.get(j);
+          int end = j == starts.size() - 1 ? pieceText.length() : starts.get(j + 1);
+          result.add(
+              new LongNumberFormatter.Piece(
+                  pieceText.subSequence(start, end),
+                  piece.getOriginalOffset() + start,
+                  j == 0 ? piecePause : 0));
+        }
+      } else {
+        result.add(
+            new LongNumberFormatter.Piece(pieceText, piece.getOriginalOffset(), piecePause));
+      }
+    }
+    return result;
+  }
+
+  private void clearPendingChunks() {
+    synchronized (pendingChunkLock) {
+      chunkGeneration++;
+      pendingChunks.clear();
+    }
+  }
+
+  private void dropPendingChunksFor(String utteranceId) {
+    synchronized (pendingChunkLock) {
+      pendingChunks.removeIf(queued -> utteranceId.equals(queued.utteranceId()));
+    }
+  }
+
+  private void submitNextPipelinedChunk(String utteranceId) {
+    final QueuedChunk next;
+    synchronized (pendingChunkLock) {
+      QueuedChunk found = null;
+      var iterator = pendingChunks.iterator();
+      while (iterator.hasNext()) {
+        QueuedChunk candidate = iterator.next();
+        if (utteranceId.equals(candidate.utteranceId())) {
+          iterator.remove();
+          found = candidate;
+          break;
+        }
+      }
+      next = found;
+    }
+    if (next == null) {
+      return;
+    }
+    mHandler.post(
+        () -> {
+          synchronized (pendingChunkLock) {
+            if (next.generation() != chunkGeneration) {
+              return;
+            }
+          }
+          if (tts == null) {
+            dropPendingChunksFor(next.utteranceId());
+            return;
+          }
+          speechChunks.put(
+              next.chunkId(),
+              new SpeechChunk(next.utteranceId(), next.offset(), next.first(), next.last()));
+          int result = ttsSpeak(next.text(), QUEUE_ADD, next.bundle(), next.chunkId());
+          if (result != TextToSpeech.SUCCESS) {
+            speechChunks.remove(next.chunkId());
+            dropPendingChunksFor(next.utteranceId());
+            String highestId = null;
+            int highestIndex = -1;
+            String prefix = next.utteranceId() + CHUNK_ID_SEPARATOR;
+            for (String id : speechChunks.keySet()) {
+              if (!id.startsWith(prefix)) {
+                continue;
+              }
+              try {
+                int index = Integer.parseInt(id.substring(prefix.length()));
+                if (index > highestIndex) {
+                  highestIndex = index;
+                  highestId = id;
+                }
+              } catch (NumberFormatException ignored) {
+                // Skip non-numeric suffixes.
+              }
+            }
+            if (highestId != null) {
+              SpeechChunk existing = speechChunks.get(highestId);
+              if (existing != null) {
+                speechChunks.put(
+                    highestId,
+                    new SpeechChunk(existing.utteranceId(), existing.offset(), existing.first(), true));
+              }
+            } else {
+              utteranceProgressCallback.onDone(next.utteranceId());
+            }
+          }
+        });
+  }
+
   /**
    * Speaks long text as pieces of a sentence or phrase, so a later utterance can interrupt it
-   * quickly. See {@link SpeechChunker}. The pieces report progress as the one original utterance:
-   * see {@link #toOriginal}. The {@link #PREF_SPEAK_IN_PHRASES_KEY} setting turns this off.
+   * quickly. See {@link SpeechChunker}. When rate boost is active, long text is always chunked so
+   * every piece uses fast file synthesis instead of 1x real-time silent playback.
    */
   private int speakInChunks(
       CharSequence text, int queueMode, Bundle bundle, String utteranceId, Locale locale) {
-    List<Integer> starts =
-        utteranceId == null || !speaksInPhrases()
-            ? Collections.singletonList(0)
-            : SpeechChunker.chunkStarts(text, locale == null ? Locale.getDefault() : locale);
-    if (starts.size() <= 1) {
-      if (utteranceId != null) {
-        progressEstimator.onQueued(utteranceId, text, requestRate, ttsEngine);
-      }
-      return ttsSpeak(text, queueMode, bundle, utteranceId);
+    int incomingPauseMs = clampPauseMs(intParam(bundle, SpeechParam.PAUSE_BEFORE_MS, 0));
+    Locale resolvedLocale = locale == null ? Locale.getDefault() : locale;
+    boolean splitPhrases = utteranceId != null && speaksInPhrases();
+    boolean splitForRateBoost = utteranceId != null && isRateBoostActive();
+    List<LongNumberFormatter.Piece> pieces =
+        utteranceId == null
+            ? Collections.singletonList(new LongNumberFormatter.Piece(text, 0, incomingPauseMs))
+            : buildSpeechPieces(
+                text,
+                resolvedLocale,
+                incomingPauseMs,
+                itemPauseMs,
+                groupLongNumbers,
+                splitPhrases,
+                splitForRateBoost);
+    if (queueMode != QUEUE_ADD) {
+      clearPendingChunks();
     }
-    for (int i = 0; i < starts.size(); i++) {
-      int start = starts.get(i);
-      boolean last = i == starts.size() - 1;
-      int end = last ? text.length() : starts.get(i + 1);
+    if (pieces.size() <= 1) {
+      LongNumberFormatter.Piece only = pieces.get(0);
+      if (utteranceId != null) {
+        progressEstimator.onQueued(utteranceId, only.getText(), requestRate, ttsEngine);
+      }
+      return ttsSpeak(
+          only.getText(), queueMode, withPauseParam(bundle, only.getPauseBeforeMs()), utteranceId);
+    }
+    long gen;
+    synchronized (pendingChunkLock) {
+      gen = chunkGeneration;
+    }
+    boolean pipeline = lowLatencyPlayer() != null && pieces.size() > PIPELINED_CHUNKS_IN_FLIGHT;
+    int initialCount =
+        pipeline ? Math.min(PIPELINED_CHUNKS_IN_FLIGHT, pieces.size()) : pieces.size();
+    for (int i = 0; i < initialCount; i++) {
+      LongNumberFormatter.Piece piece = pieces.get(i);
+      boolean last = i == pieces.size() - 1;
       String chunkId = utteranceId + CHUNK_ID_SEPARATOR + i;
-      speechChunks.put(chunkId, new SpeechChunk(utteranceId, start, i == 0, last));
+      speechChunks.put(
+          chunkId, new SpeechChunk(utteranceId, piece.getOriginalOffset(), i == 0, last));
       int result =
           ttsSpeak(
-              text.subSequence(start, end),
+              piece.getText(),
               i == 0 ? queueMode : QUEUE_ADD,
-              i == 0 ? bundle : withoutPauseParam(bundle),
+              withPauseParam(bundle, piece.getPauseBeforeMs()),
               chunkId);
       if (result != TextToSpeech.SUCCESS) {
         speechChunks.remove(chunkId);
         if (i == 0) {
           return result;
         }
-        // Finish the utterance with the pieces that were queued.
         String previousId = utteranceId + CHUNK_ID_SEPARATOR + (i - 1);
         SpeechChunk previous = speechChunks.get(previousId);
         if (previous != null) {
           speechChunks.put(
               previousId, new SpeechChunk(utteranceId, previous.offset(), previous.first(), true));
         }
-        break;
+        return TextToSpeech.SUCCESS;
       }
     }
-    LogUtils.d(TAG, "speakInChunks: %s in %d pieces", utteranceId, starts.size());
+    if (pipeline) {
+      synchronized (pendingChunkLock) {
+        if (gen == chunkGeneration) {
+          int lastEnqueued = -1;
+          for (int i = initialCount; i < pieces.size(); i++) {
+            if (pendingChunks.size() >= MAX_PENDING_CHUNKS) {
+              break;
+            }
+            LongNumberFormatter.Piece piece = pieces.get(i);
+            String chunkId = utteranceId + CHUNK_ID_SEPARATOR + i;
+            pendingChunks.addLast(
+                new QueuedChunk(
+                    gen,
+                    utteranceId,
+                    chunkId,
+                    piece.getText(),
+                    withPauseParam(bundle, piece.getPauseBeforeMs()),
+                    piece.getOriginalOffset(),
+                    /* first= */ false,
+                    /* last= */ i == pieces.size() - 1));
+            lastEnqueued = i;
+          }
+          if (lastEnqueued < pieces.size() - 1) {
+            if (lastEnqueued >= initialCount) {
+              QueuedChunk tail = pendingChunks.removeLast();
+              pendingChunks.addLast(
+                  new QueuedChunk(
+                      tail.generation(),
+                      tail.utteranceId(),
+                      tail.chunkId(),
+                      tail.text(),
+                      tail.bundle(),
+                      tail.offset(),
+                      tail.first(),
+                      /* last= */ true));
+            } else {
+              String previousId = utteranceId + CHUNK_ID_SEPARATOR + (initialCount - 1);
+              SpeechChunk previous = speechChunks.get(previousId);
+              if (previous != null) {
+                speechChunks.put(
+                    previousId,
+                    new SpeechChunk(utteranceId, previous.offset(), previous.first(), true));
+              }
+            }
+          }
+        }
+      }
+    }
+    LogUtils.d(
+        TAG, "speakInChunks: %s in %d pieces (pipeline=%b)", utteranceId, pieces.size(), pipeline);
     return TextToSpeech.SUCCESS;
   }
 
@@ -2476,6 +2708,16 @@ public class FailoverTextToSpeech {
       return tts.speak(text, queueMode, engineBundle, utteranceId);
     }
     return result;
+  }
+
+  private static Bundle withPauseParam(Bundle bundle, int pauseMs) {
+    int clamped = clampPauseMs(pauseMs);
+    if (clamped <= 0) {
+      return withoutPauseParam(bundle);
+    }
+    Bundle copy = new Bundle(bundle);
+    copy.putInt(SpeechParam.PAUSE_BEFORE_MS, clamped);
+    return copy;
   }
 
   private static Bundle withoutPauseParam(Bundle bundle) {
@@ -2651,6 +2893,28 @@ public class FailoverTextToSpeech {
             new SpeechChunk(held, chunk.offset() - moved, chunk.first(), chunk.last()));
       }
     }
+    synchronized (pendingChunkLock) {
+      if (!pendingChunks.isEmpty()) {
+        int count = pendingChunks.size();
+        for (int i = 0; i < count; i++) {
+          QueuedChunk queued = pendingChunks.removeFirst();
+          if (held.equals(queued.utteranceId())) {
+            pendingChunks.addLast(
+                new QueuedChunk(
+                    queued.generation(),
+                    queued.utteranceId(),
+                    queued.chunkId(),
+                    queued.text(),
+                    queued.bundle(),
+                    queued.offset() - moved,
+                    queued.first(),
+                    queued.last()));
+          } else {
+            pendingChunks.addLast(queued);
+          }
+        }
+      }
+    }
     // The pause is not speaking time, for the speed learned from this utterance.
     progressEstimator.onPaused(held, SystemClock.uptimeMillis() - heldSinceMs);
     mHandler.removeCallbacks(dropHeldSpeech);
@@ -2707,6 +2971,7 @@ public class FailoverTextToSpeech {
 
   /** Stops the speech playing through {@link LowLatencyAudio}. */
   private void stopLowLatencySpeech() {
+    clearPendingChunks();
     // Speech the engine has finished making may still be playing, until it reports finishing.
     // Every player, since the player for speech changes with the speech volume setting.
     if (!lowLatencyStreams.isEmpty() || !lowLatencyRequests.isEmpty()) {
@@ -2720,6 +2985,7 @@ public class FailoverTextToSpeech {
    * that the engine's own callbacks for it are ignored rather than reported a second time.
    */
   private void turnOffLowLatencyAudio() {
+    clearPendingChunks();
     dropHeldSpeech();
     mHandler.removeCallbacks(checkEngineHang);
     engineQuietSince = 0;
@@ -2742,6 +3008,7 @@ public class FailoverTextToSpeech {
    * was waiting on the engine must not block the next.
    */
   private void releaseLowLatencyAudio() {
+    clearPendingChunks();
     mHandler.removeCallbacks(dropHeldSpeech);
     heldUtteranceId = null;
     heldPlayer = null;
@@ -3008,6 +3275,7 @@ public class FailoverTextToSpeech {
     unfinishedUtterances.clear();
     boolean lowLatency = hungUtteranceId != null && lowLatencyRequests.containsKey(hungUtteranceId);
     // Speech waiting on the hung engine stops, so that it holds up nothing.
+    clearPendingChunks();
     mHandler.removeCallbacks(dropHeldSpeech);
     heldUtteranceId = null;
     heldPlayer = null;
@@ -3158,6 +3426,22 @@ public class FailoverTextToSpeech {
       unplayedByEngine.remove(next);
       ids.add(next);
       requests.add(nextRequest);
+    }
+    String parentId = parentUtteranceId(utteranceId);
+    synchronized (pendingChunkLock) {
+      var iter = pendingChunks.iterator();
+      while (iter.hasNext()) {
+        QueuedChunk queued = iter.next();
+        if (parentId.equals(queued.utteranceId())) {
+          iter.remove();
+          speechChunks.put(
+              queued.chunkId(),
+              new SpeechChunk(
+                  queued.utteranceId(), queued.offset(), queued.first(), queued.last()));
+          ids.add(queued.chunkId());
+          requests.add(Pair.create(queued.text(), withoutPauseParam(queued.bundle())));
+        }
+      }
     }
     if (ids.size() > 1) {
       LogUtils.e(
@@ -3432,6 +3716,7 @@ public class FailoverTextToSpeech {
 
   /** Forgets every piece of {@code utteranceId}, once it has ended. */
   private void forgetChunks(String utteranceId) {
+    dropPendingChunksFor(utteranceId);
     String prefix = utteranceId + CHUNK_ID_SEPARATOR;
     speechChunks.keySet().removeIf(id -> id.startsWith(prefix));
   }
@@ -4603,7 +4888,11 @@ public class FailoverTextToSpeech {
       SpeechChunk chunk = toOriginal(utteranceId);
       if (chunk != null) {
         speechChunks.remove(utteranceId);
-        if (chunk.utteranceId() == null || !chunk.last()) {
+        if (chunk.utteranceId() == null) {
+          return;
+        }
+        if (!chunk.last()) {
+          submitNextPipelinedChunk(chunk.utteranceId());
           return;
         }
         utteranceId = chunk.utteranceId();

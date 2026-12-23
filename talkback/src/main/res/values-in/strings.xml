@@ -2185,6 +2185,8 @@
     <string name="value_emoji_voice_same">Sama dengan ucapan</string>
     <string name="title_pref_emoji_rate">Kecepatan bicara emoji</string>
     <string name="title_pref_line_breaks_as_spaces">Baca pemisah baris sebagai spasi</string>
+    <string name="title_pref_group_long_numbers">Jeda antar kelompok pada nomor panjang</string>
+    <string name="summary_pref_group_long_numbers">Membaca nomor panjang dan nomor telepon per digit dalam kelompok singkat, menggunakan jeda antarbagian item</string>
     <string name="title_pref_language_voices">Suara menurut bahasa</string>
     <string name="title_pref_identify_languages_from_words">Kenali bahasa dari kata</string>
     <string name="title_pref_add_language">Tambahkan bahasa</string>

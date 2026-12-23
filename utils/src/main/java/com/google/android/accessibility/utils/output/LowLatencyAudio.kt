@@ -257,11 +257,13 @@ class LowLatencyAudio private constructor(
     private val pauseBeforeMs: Int = 0,
     private val sonicSpeed: Float = 1f,
   ) {
+    // Serializes DSP state outside the audio thread lock so Sonic/resampler work never stalls playback.
+    private val dspLock = Any()
     private var stretcher: SonicTimeStretcher? = null
-    private var resampler: SincResampler? = null
+    @Volatile private var resampler: SincResampler? = null
     private var filter: SpeechEqualizer.Filter? = null
-    private var inChannels = 1
-    private var inRate = 0
+    @Volatile private var inChannels = 1
+    @Volatile private var inRate = 0
     private var inFrames = 0L
     private var heardSound = false
     private var reportedSilent = false
@@ -347,6 +349,14 @@ class LowLatencyAudio private constructor(
         } else {
           null
         }
+      synchronized(dspLock) {
+        inChannels = channels
+        inRate = rate
+        inEncoding = encoding
+        stretcher = builtStretcher
+        resampler = built
+        filter = builtFilter
+      }
       synchronized(lock) {
         lastActivity = SystemClock.uptimeMillis()
         if (engineStartedAt == 0L) engineStartedAt = lastActivity
@@ -356,12 +366,6 @@ class LowLatencyAudio private constructor(
           if (streams.remove(this)) abandon(playerFailed = false)
           return
         }
-        inChannels = channels
-        inRate = rate
-        inEncoding = encoding
-        stretcher = builtStretcher
-        resampler = built
-        filter = builtFilter
       }
     }
 
@@ -386,38 +390,48 @@ class LowLatencyAudio private constructor(
           AudioDecoder.toFloats(ByteBuffer.wrap(audio), inEncoding, samples)
           samples.toArray()
         }
-      synchronized(lock) {
-        if (finished) {
-          if (stalledWithoutSound && floats.any { it != 0f }) lateSound = true
-          return
-        }
-        lastActivity = SystemClock.uptimeMillis()
-        val resampler = resampler ?: return
-        if (finished) return
-        if (held && heldFrames() >= sampleRate * MAX_HELD_MS / 1000) {
-          // A long pause would otherwise keep all the speech the engine goes on making.
-          if (!holdFull) {
-            holdFull = true
-            LogUtils.w(TAG, "Held speech %s is full", id)
-            callbacks.execute { listener.onHoldFull(id) }
+      val hasNonZero = floats.any { it != 0f }
+      val shouldProcess =
+        synchronized(lock) {
+          if (finished) {
+            if (stalledWithoutSound && hasNonZero) lateSound = true
+            return@synchronized false
           }
-          return
+          lastActivity = SystemClock.uptimeMillis()
+          if (resampler == null) return@synchronized false
+          if (held && heldFrames() >= sampleRate * MAX_HELD_MS / 1000) {
+            // A long pause would otherwise keep all the speech the engine goes on making.
+            if (!holdFull) {
+              holdFull = true
+              LogUtils.w(TAG, "Held speech %s is full", id)
+              callbacks.execute { listener.onHoldFull(id) }
+            }
+            return@synchronized false
+          }
+          if (framesWritten - framesPlayed >= sampleRate * MAX_QUEUED_MS / 1000) {
+            // The engine makes speech as fast as it plays, so this much waiting means the track or
+            // the engine is not behaving. Say it the usual way rather than keep it all.
+            LogUtils.e(TAG, "Speech %s has too much audio waiting", id)
+            if (streams.remove(this)) abandon(playerFailed = false)
+            return@synchronized false
+          }
+          if (firstAudioAt == 0L) firstAudioAt = SystemClock.uptimeMillis()
+          inFrames += floats.size / inChannels
+          if (!heardSound && hasNonZero) heardSound = true
+          if (!heardSound && inRate > 0 && inFrames * 1000 / inRate >= SILENT_MS) reportSilent()
+          true
         }
-        if (framesWritten - framesPlayed >= sampleRate * MAX_QUEUED_MS / 1000) {
-          // The engine makes speech as fast as it plays, so this much waiting means the track or
-          // the engine is not behaving. Say it the usual way rather than keep it all.
-          LogUtils.e(TAG, "Speech %s has too much audio waiting", id)
-          if (streams.remove(this)) abandon(playerFailed = false)
-          return
+      if (!shouldProcess) return
+      val stereo =
+        synchronized(dspLock) {
+          val r = resampler ?: return
+          val stretched = stretcher?.process(floats) ?: floats
+          if (stretched.isEmpty()) FloatArray(0)
+          else toStereo(filtered(r.process(stretched)), inChannels)
         }
-        if (firstAudioAt == 0L) firstAudioAt = SystemClock.uptimeMillis()
-        inFrames += floats.size / inChannels
-        if (!heardSound && floats.any { it != 0f }) heardSound = true
-        if (!heardSound && inRate > 0 && inFrames * 1000 / inRate >= SILENT_MS) reportSilent()
-        val stretched = stretcher?.process(floats) ?: floats
-        if (stretched.isNotEmpty()) {
-          add(toStereo(filtered(resampler.process(stretched)), inChannels))
-        }
+      if (stereo.isEmpty()) return
+      synchronized(lock) {
+        if (!finished) add(stereo)
       }
     }
 
@@ -446,17 +460,23 @@ class LowLatencyAudio private constructor(
 
     /** The engine finished making the audio. */
     fun end() {
+      var tailStereo: FloatArray? = null
+      var flushStereo: FloatArray? = null
+      synchronized(dspLock) {
+        val tail = stretcher?.flush()
+        resampler?.let { r ->
+          if (tail != null && tail.isNotEmpty()) {
+            tailStereo = toStereo(filtered(r.process(tail)), inChannels)
+          }
+          flushStereo = toStereo(filtered(r.flush()), inChannels)
+        }
+      }
       synchronized(lock) {
         if (finished) return
         // A short utterance that is all silence, such as a pause or punctuation, says nothing
         // about whether the engine silenced its audio. Only SILENT_MS of silence does.
-        val tail = stretcher?.flush()
-        resampler?.let { r ->
-          if (tail != null && tail.isNotEmpty()) {
-            add(toStereo(filtered(r.process(tail)), inChannels))
-          }
-          add(toStereo(filtered(r.flush()), inChannels))
-        }
+        tailStereo?.let { add(it) }
+        flushStereo?.let { add(it) }
         ended = true
         endedAt = SystemClock.uptimeMillis()
         wake()
@@ -489,8 +509,19 @@ class LowLatencyAudio private constructor(
     /** How long since the engine last gave this stream anything, at [now]. */
     internal fun quietFor(now: Long): Long = now - lastActivity
 
+    /** Whether enough audio is buffered to start playback when Sonic rate boost is active. */
+    internal fun readyForSonicStart(now: Long): Boolean {
+      if (started || ended || sonicSpeed <= 1.0001f) return true
+      val prebufferFrames = sampleRate.toLong() * sonicPrebufferMs(sonicSpeed) / 1000L
+      val pendingNow = pendingFrames()
+      return pendingNow >= prebufferFrames || (pendingNow > 0L && quietFor(now) >= REST_MS)
+    }
+
     /** Mixes this stream's next frames into [out], and returns whether it has more to play. */
     internal fun mixInto(out: FloatArray, frames: Int): Boolean {
+      if (!started && !readyForSonicStart(SystemClock.uptimeMillis())) {
+        return true
+      }
       if (pauseBeforeMs > 0 && !pauseInitialized && pending.isNotEmpty()) {
         pauseInitialized = true
         pauseFramesLeft =
@@ -933,7 +964,9 @@ class LowLatencyAudio private constructor(
   private fun hasAudio(): Boolean {
     if (clips.isNotEmpty()) return true
     val head = if (held) null else streams.peekFirst()
-    return head != null && head.pendingFrames() > 0
+    return head != null &&
+      head.pendingFrames() > 0 &&
+      head.readyForSonicStart(SystemClock.uptimeMillis())
   }
 
   /**
@@ -946,10 +979,11 @@ class LowLatencyAudio private constructor(
     if (held) return false
     val head = streams.peekFirst() ?: return false
     val pending = head.pendingFrames()
+    val now = SystemClock.uptimeMillis()
     val bufferFrames = try { output.bufferSizeInFrames } catch (_: RuntimeException) { return false }
     return head.isEnded ||
-      pending >= bufferFrames ||
-      (pending > 0 && head.quietFor(SystemClock.uptimeMillis()) >= REST_MS)
+      (head.readyForSonicStart(now) &&
+        (pending >= bufferFrames || (pending > 0 && head.quietFor(now) >= REST_MS)))
   }
 
   private fun play(output: AudioTrack): Boolean =
@@ -1601,6 +1635,16 @@ class LowLatencyAudio private constructor(
 
     internal fun validBurstFrames(raw: String?): Int =
       raw?.toIntOrNull()?.takeIf { it in 1..8_192 } ?: DEFAULT_BURST
+
+    /**
+     * Pre-roll buffer in milliseconds before starting playback with Sonic rate boost active,
+     * absorbing incremental engine synthesis jitter without delaying short labels.
+     */
+    @VisibleForTesting
+    internal fun sonicPrebufferMs(speed: Float): Int {
+      if (!speed.isFinite() || speed <= 1.0001f) return 0
+      return ((speed - 1f) * 80f).toInt().coerceIn(60, 250)
+    }
 
     /**
      * Silence frames to hold before a stream starts so the perceived gap matches [pauseBeforeMs]

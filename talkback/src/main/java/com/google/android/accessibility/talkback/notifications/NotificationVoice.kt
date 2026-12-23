@@ -33,6 +33,7 @@ import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.utils.output.CapturePolicy
 import com.google.android.accessibility.utils.output.FailoverTextToSpeech
+import com.google.android.accessibility.utils.output.LongNumberFormatter
 import com.google.android.accessibility.utils.output.SpeechChunker
 import com.google.android.accessibility.utils.output.VoiceProfiles.VoiceProfile
 import com.google.android.libraries.accessibility.utils.log.LogUtils
@@ -513,9 +514,14 @@ class NotificationVoice(private val context: Context) {
       unstarted[request.id] = request
       val text = request.text.let { if (it.length > MAX_LENGTH) it.subSequence(0, MAX_LENGTH) else it }
       // With phrases on, long text is sent a sentence at a time, as Karsa's own speech sends it.
+      val prefs = SharedPreferencesUtils.getSharedPreferences(context)
       val pause = FailoverTextToSpeech.clampPauseMs(
-        SharedPreferencesUtils.getSharedPreferences(context).getInt(
+        prefs.getInt(
           FailoverTextToSpeech.PREF_ITEM_PAUSE_MS_KEY, FailoverTextToSpeech.ITEM_PAUSE_MS_DEFAULT))
+      val groupLongNumbers =
+        prefs.getBoolean(
+          LongNumberFormatter.PREF_GROUP_LONG_NUMBERS_KEY,
+          LongNumberFormatter.GROUP_LONG_NUMBERS_DEFAULT)
       val breaks = if (text is Spanned && pause > 0) {
         text.getSpans(0, text.length, SpannableUtils.IdentifierSpan::class.java)
           .associate { text.getSpanEnd(it) to text.getSpanStart(it) }
@@ -525,15 +531,30 @@ class NotificationVoice(private val context: Context) {
         if (profile.phrases) SpeechChunker.chunkStarts(text, request.locale ?: Locale.getDefault())
         else listOf(0)
       val starts = (chunks.filterNot { index -> breaks.any { index in it.value until it.key } } + breaks.keys).distinct().sorted()
-      if (starts.size > 1) LogUtils.d(TAG, "speak: %s in %d pieces", request.id, starts.size)
+      val speakPieces = ArrayList<Pair<CharSequence, Int>>(starts.size)
       for (i in starts.indices) {
-        val last = i == starts.lastIndex
-        val pieceId = if (starts.size == 1) request.id else "${request.id}_$i"
-        pieces[pieceId] = Piece(request.id, first = i == 0, last = last)
         val end = starts.getOrNull(i + 1) ?: text.length
         val sliceEnd = clampPieceEnd(starts[i], end, breaks[end], text.length)
-        val piece = text.subSequence(starts[i], sliceEnd)
-        if (starts[i] in breaks) tts.playSilentUtterance(pause.toLong(), TextToSpeech.QUEUE_ADD, "${pieceId}_pause")
+        val rawPiece = text.subSequence(starts[i], sliceEnd)
+        val rawPause = if (starts[i] in breaks) pause else 0
+        if (groupLongNumbers) {
+          val grouped = LongNumberFormatter.format(rawPiece, pause)
+          for (g in grouped.indices) {
+            speakPieces += grouped[g].text to if (g == 0) rawPause else grouped[g].pauseBeforeMs
+          }
+        } else {
+          speakPieces += rawPiece to rawPause
+        }
+      }
+      if (speakPieces.size > 1) LogUtils.d(TAG, "speak: %s in %d pieces", request.id, speakPieces.size)
+      for (i in speakPieces.indices) {
+        val last = i == speakPieces.lastIndex
+        val pieceId = if (speakPieces.size == 1) request.id else "${request.id}_$i"
+        pieces[pieceId] = Piece(request.id, first = i == 0, last = last)
+        val (piece, piecePause) = speakPieces[i]
+        if (piecePause > 0) {
+          tts.playSilentUtterance(piecePause.toLong(), TextToSpeech.QUEUE_ADD, "${pieceId}_pause")
+        }
         val queueMode =
           if (i == 0 && request.flush) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
         if (tts.speak(piece, queueMode, params, pieceId) != TextToSpeech.SUCCESS) {
