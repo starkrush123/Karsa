@@ -77,6 +77,14 @@ jobs:
         working-directory: audiodsp
         run: cargo test --release
 
+      - name: Cache Robolectric SDK jars
+        if: matrix.rust_tests
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: robolectric-
+
       - name: Cache Rust audio DSP build
         if: matrix.apks
         uses: actions/cache@v6
