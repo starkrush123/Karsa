@@ -63,15 +63,18 @@ public class AccessibilitySeekBarPreference extends SeekBarPreference {
     final SeekBar seekbar = (SeekBar) holder.findViewById(androidx.preference.R.id.seekbar);
 
     boolean rowClickable = isRowClickable();
-    itemView.setClickable(rowClickable);
-    itemView.setOnClickListener(
-        rowClickable
-            ? v -> {
-              if (isEnabled()) {
-                onRowClick();
-              }
+    if (rowClickable) {
+      itemView.setOnClickListener(
+          v -> {
+            if (isEnabled()) {
+              onRowClick();
             }
-            : null);
+          });
+      itemView.setClickable(true);
+    } else {
+      itemView.setOnClickListener(null);
+      itemView.setClickable(false);
+    }
     if (seekbar == null) {
       return;
     }
