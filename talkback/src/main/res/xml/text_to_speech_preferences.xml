@@ -118,6 +118,12 @@
         android:key="@string/pref_group_long_numbers_key"
         android:summary="@string/summary_pref_group_long_numbers"
         android:title="@string/title_pref_group_long_numbers" />
+    <com.google.android.accessibility.talkback.preference.base.NumberSpeechRatePreference
+        android:defaultValue="0"
+        android:key="@string/pref_number_speech_rate_reduction_key"
+        android:max="50"
+        android:summary="@string/summary_pref_number_speech_rate_reduction"
+        android:title="@string/title_pref_number_speech_rate_reduction" />
     <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
         android:fragment="com.google.android.accessibility.talkback.speechdictionary.SpeechDictionaryFragment"
         android:key="pref_speech_dictionary_screen"

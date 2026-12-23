@@ -22,12 +22,21 @@ import android.text.style.TtsSpan
 import java.util.Locale
 
 /**
- * Formats long numbers and phone numbers into VoiceOver-style digit groups separated by Karsa's
- * inter-item pause (`pauseBeforeMs`), or commas when that pause is 0 ms.
+ * Formats long numbers and phone numbers into per-digit speech pieces separated by Karsa's
+ * inter-item pause (`1x` within a segment, `2x` across original spaces or hyphens), or commas
+ * when that pause is 0 ms, and calculates proportional speech-rate reduction for number pieces.
  */
 object LongNumberFormatter {
   const val PREF_GROUP_LONG_NUMBERS_KEY = "pref_group_long_numbers"
   const val GROUP_LONG_NUMBERS_DEFAULT = true
+
+  const val PREF_NUMBER_SPEECH_RATE_REDUCTION_KEY = "pref_number_speech_rate_reduction"
+  const val NUMBER_RATE_REDUCTION_DEFAULT = 0
+  const val NUMBER_RATE_REDUCTION_MIN = 0
+  const val NUMBER_RATE_REDUCTION_MAX = 50
+  const val NUMBER_RATE_REDUCTION_STEP = 5
+
+  private const val MIN_TTS_RATE = 0.1f
 
   private val CURRENCY_CODES =
     setOf(
@@ -57,51 +66,73 @@ object LongNumberFormatter {
       "usdt",
     )
 
-  /** A spoken piece produced by [format], with its offset in the source text and pause before it. */
-  data class Piece(val text: CharSequence, val originalOffset: Int, val pauseBeforeMs: Int)
+  /** Resolved TTS rate and Sonic stretch factor after applying number rate reduction. */
+  data class EffectiveSpeed(val ttsRate: Float, val sonicSpeed: Float)
+
+  /** A spoken piece produced by [format], with its offset, preceding pause, and number flag. */
+  data class Piece
+  @JvmOverloads
+  constructor(
+    val text: CharSequence,
+    val originalOffset: Int,
+    val pauseBeforeMs: Int,
+    val isNumber: Boolean = false,
+  )
+
+  private class Segment(val digits: String, val startOffset: Int)
 
   private class NumberMatch(
     val start: Int,
     val end: Int,
     val hasPlus: Boolean,
-    val groups: List<String>,
+    val segments: List<Segment>,
   )
 
   private class SpanInfo(val span: Any, val start: Int, val end: Int, val flags: Int)
 
-  /** Adaptive group sizes matching common phone, OTP, and card reading rhythms. */
+  private class PendingPiece(
+    var text: String,
+    var origStart: Int,
+    var origEnd: Int,
+    val pauseBeforeMs: Int,
+    val isNumber: Boolean,
+    val replacements: MutableList<IntArray>,
+  )
+
   @JvmStatic
-  fun groupSizes(digitCount: Int): IntArray {
-    if (digitCount <= 4) return intArrayOf(digitCount.coerceAtLeast(0))
-    if (digitCount <= 16) return fixedGroupSizes(digitCount)
-    val sizes = ArrayList<Int>()
-    var remaining = digitCount
-    while (remaining > 16) {
-      sizes.add(4)
-      remaining -= 4
-    }
-    for (size in fixedGroupSizes(remaining)) {
-      sizes.add(size)
-    }
-    return sizes.toIntArray()
+  fun clampRateReductionPercent(percent: Int): Int =
+    percent.coerceIn(NUMBER_RATE_REDUCTION_MIN, NUMBER_RATE_REDUCTION_MAX)
+
+  @JvmStatic
+  fun snapRateReductionPercent(percent: Int): Int {
+    val clamped = clampRateReductionPercent(percent)
+    val snapped = ((clamped + NUMBER_RATE_REDUCTION_STEP / 2) / NUMBER_RATE_REDUCTION_STEP) *
+      NUMBER_RATE_REDUCTION_STEP
+    return clampRateReductionPercent(snapped)
   }
 
-  private fun fixedGroupSizes(digitCount: Int): IntArray =
-    when (digitCount) {
-      5 -> intArrayOf(3, 2)
-      6 -> intArrayOf(3, 3)
-      7 -> intArrayOf(3, 4)
-      8 -> intArrayOf(4, 4)
-      9 -> intArrayOf(3, 3, 3)
-      10 -> intArrayOf(4, 3, 3)
-      11 -> intArrayOf(4, 3, 4)
-      12 -> intArrayOf(4, 4, 4)
-      13 -> intArrayOf(4, 3, 3, 3)
-      14 -> intArrayOf(4, 4, 3, 3)
-      15 -> intArrayOf(4, 4, 4, 3)
-      16 -> intArrayOf(4, 4, 4, 4)
-      else -> intArrayOf(digitCount)
+  @JvmStatic
+  fun rateMultiplier(reductionPercent: Int): Float =
+    (100 - clampRateReductionPercent(reductionPercent)) / 100f
+
+  /**
+   * Reduces total effective speed proportionally, trimming Sonic rate boost first before lowering
+   * the underlying TTS engine rate.
+   */
+  @JvmStatic
+  fun resolveSpeed(ttsRate: Float, sonicBoost: Float, reductionPercent: Int): EffectiveSpeed {
+    val multiplier = rateMultiplier(reductionPercent)
+    if (multiplier >= 0.9999f) {
+      return EffectiveSpeed(ttsRate, sonicBoost)
     }
+    val safeBoost = if (sonicBoost.isFinite() && sonicBoost > 1.0001f) sonicBoost else 1f
+    val combined = safeBoost * multiplier
+    return if (combined > 1.0001f) {
+      EffectiveSpeed(ttsRate, combined)
+    } else {
+      EffectiveSpeed((ttsRate * combined).coerceAtLeast(MIN_TTS_RATE), 1f)
+    }
+  }
 
   /** Whether [text] contains any long number or phone number that [format] would rewrite. */
   @JvmStatic
@@ -111,109 +142,152 @@ object LongNumberFormatter {
   }
 
   /**
-   * Formats long numbers and phone numbers in [text] into digit-by-digit groups. When [pauseMs] is
-   * positive, groups after the first start new [Piece]s with `pauseBeforeMs = pauseMs`; otherwise
-   * groups are joined with `", "` inside a single piece.
+   * Formats long numbers and phone numbers in [text]. When [separateDigits] is true and [pauseMs]
+   * is positive, each digit becomes its own [Piece] (`1x` pause within a segment, `2x` across
+   * original spaces or hyphens). When [pauseMs] is 0, digits are joined with `", "`.
    */
   @JvmStatic
-  fun format(text: CharSequence, pauseMs: Int): List<Piece> {
-    if (text.length < 5 || !hasAtLeastFiveAsciiDigits(text)) {
-      return listOf(Piece(text, 0, 0))
+  @JvmOverloads
+  fun format(
+    text: CharSequence,
+    pauseMs: Int,
+    separateDigits: Boolean = true,
+    slowDownNumbers: Boolean = false,
+  ): List<Piece> {
+    if ((!separateDigits && !slowDownNumbers) || text.length < 5 || !hasAtLeastFiveAsciiDigits(text)) {
+      return listOf(Piece(text, 0, 0, isNumber = false))
     }
     val matches = findMatches(text)
     if (matches.isEmpty()) {
-      return listOf(Piece(text, 0, 0))
+      return listOf(Piece(text, 0, 0, isNumber = false))
     }
     val spans = extractSpans(text)
-    if (pauseMs <= 0) {
-      val builder = StringBuilder(text.length + matches.size * 12)
+
+    if (separateDigits && pauseMs <= 0 && !slowDownNumbers) {
+      val builder = StringBuilder(text.length + matches.size * 16)
       val replacements = ArrayList<IntArray>(matches.size)
       var cursor = 0
       for (match in matches) {
         builder.append(text, cursor, match.start)
         val newStart = builder.length
         appendPrefixSpaceIfNeeded(text, match.start, builder)
-        if (match.hasPlus) builder.append("+ ")
-        for (g in match.groups.indices) {
-          if (g > 0) builder.append(", ")
-          appendSpacedDigits(match.groups[g], builder)
-        }
+        appendCommaSeparatedDigits(match, builder)
         appendSuffixSpaceIfNeeded(text, match.end, builder)
         replacements.add(intArrayOf(match.start, match.end, newStart, builder.length))
         cursor = match.end
       }
       builder.append(text, cursor, text.length)
-      return listOf(Piece(applySpans(builder.toString(), spans, replacements), 0, 0))
+      return listOf(Piece(applySpans(builder.toString(), spans, replacements), 0, 0, isNumber = false))
     }
 
-    val pieces = ArrayList<Piece>(matches.size * 3)
-    var pieceStartOrig = 0
-    var currentPause = 0
-    val current = StringBuilder()
-    val currentReps = ArrayList<IntArray>()
+    val pending = ArrayList<PendingPiece>(matches.size * 4)
+    val leadingPunct = StringBuilder()
+    var leadingStart = -1
     var cursor = 0
 
-    for (match in matches) {
-      current.append(text, cursor, match.start)
-      val firstRepStart = current.length
-      appendPrefixSpaceIfNeeded(text, match.start, current)
-      if (match.hasPlus) current.append("+ ")
-      appendSpacedDigits(match.groups[0], current)
-      val singleGroup = match.groups.size == 1
-      if (singleGroup) {
-        appendSuffixSpaceIfNeeded(text, match.end, current)
-        currentReps.add(intArrayOf(match.start, match.end, firstRepStart, current.length))
-      } else {
-        currentReps.add(intArrayOf(match.start, match.end, firstRepStart, current.length))
-        pieces.add(
-          Piece(
-            sliceWithSpans(current.toString(), spans, pieceStartOrig, match.end, currentReps),
-            pieceStartOrig,
-            currentPause,
-          )
+    fun flushGap(gapStart: Int, gapEnd: Int) {
+      if (gapStart >= gapEnd) return
+      val (trimStart, trimEnd) = trimBounds(text, gapStart, gapEnd)
+      if (trimStart >= trimEnd) return
+      val slice = text.subSequence(trimStart, trimEnd).toString()
+      if (hasSpeakableContent(text, trimStart, trimEnd)) {
+        val textOut = if (leadingPunct.isNotEmpty()) "$leadingPunct$slice" else slice
+        val origStart = if (leadingStart >= 0) leadingStart else trimStart
+        leadingPunct.setLength(0)
+        leadingStart = -1
+        pending.add(
+          PendingPiece(textOut, origStart, trimEnd, pauseBeforeMs = 0, isNumber = false, ArrayList())
         )
-        current.setLength(0)
-        currentReps.clear()
-        for (g in 1 until match.groups.size) {
-          val isLastGroup = g == match.groups.size - 1
-          val groupBuf = StringBuilder(match.groups[g].length * 2 + 1)
-          appendSpacedDigits(match.groups[g], groupBuf)
-          if (isLastGroup) {
-            current.append(groupBuf)
-            appendSuffixSpaceIfNeeded(text, match.end, current)
-            pieceStartOrig = match.start
-            currentPause = pauseMs
-            currentReps.add(intArrayOf(match.start, match.end, 0, current.length))
-          } else {
-            pieces.add(
-              Piece(
-                sliceWithSpans(
-                  groupBuf.toString(),
-                  spans,
-                  match.start,
-                  match.end,
-                  listOf(intArrayOf(match.start, match.end, 0, groupBuf.length)),
-                ),
+      } else if (pending.isNotEmpty()) {
+        // Attach punctuation-only fragments to a neighbor so LowLatencyAudio never sees onNoAudio.
+        val last = pending.last()
+        last.text += slice
+        last.origEnd = maxOf(last.origEnd, trimEnd)
+      } else {
+        if (leadingStart < 0) leadingStart = trimStart
+        leadingPunct.append(slice)
+      }
+    }
+
+    fun addNumberPiece(
+      pieceText: String,
+      origStart: Int,
+      origEnd: Int,
+      piecePauseMs: Int,
+      repOldStart: Int,
+      repOldEnd: Int,
+    ) {
+      val prefixLen = leadingPunct.length
+      val combinedText = if (prefixLen > 0) "$leadingPunct$pieceText" else pieceText
+      val combinedOrigStart = if (leadingStart >= 0) minOf(leadingStart, origStart) else origStart
+      leadingPunct.setLength(0)
+      leadingStart = -1
+      val reps = ArrayList<IntArray>(1)
+      reps.add(intArrayOf(repOldStart, repOldEnd, prefixLen, prefixLen + pieceText.length))
+      pending.add(
+        PendingPiece(combinedText, combinedOrigStart, origEnd, piecePauseMs, isNumber = true, reps)
+      )
+    }
+
+    for (match in matches) {
+      flushGap(cursor, match.start)
+      when {
+        !separateDigits -> {
+          val raw = text.subSequence(match.start, match.end).toString()
+          addNumberPiece(raw, match.start, match.end, 0, match.start, match.end)
+        }
+        pauseMs <= 0 -> {
+          val buf = StringBuilder(match.end - match.start + 16)
+          appendCommaSeparatedDigits(match, buf)
+          addNumberPiece(buf.toString(), match.start, match.end, 0, match.start, match.end)
+        }
+        else -> {
+          var firstDigit = true
+          for (s in match.segments.indices) {
+            val segment = match.segments[s]
+            for (d in segment.digits.indices) {
+              val digit = segment.digits[d]
+              val digitText =
+                if (firstDigit && match.hasPlus) "+ $digit" else digit.toString()
+              val piecePause =
+                when {
+                  firstDigit -> 0
+                  d == 0 -> pauseMs * 2
+                  else -> pauseMs
+                }
+              val origStart = if (firstDigit && match.hasPlus) match.start else segment.startOffset + d
+              addNumberPiece(
+                digitText,
+                origStart,
+                segment.startOffset + d + 1,
+                piecePause,
                 match.start,
-                pauseMs,
+                match.end,
               )
-            )
+              firstDigit = false
+            }
           }
         }
       }
       cursor = match.end
     }
-    current.append(text, cursor, text.length)
-    if (current.isNotEmpty()) {
-      pieces.add(
-        Piece(
-          sliceWithSpans(current.toString(), spans, pieceStartOrig, text.length, currentReps),
-          pieceStartOrig,
-          currentPause,
-        )
-      )
+    flushGap(cursor, text.length)
+
+    if (leadingPunct.isNotEmpty()) {
+      if (pending.isNotEmpty()) {
+        val last = pending.last()
+        last.text += leadingPunct.toString()
+      } else {
+        return listOf(Piece(text, 0, 0, isNumber = false))
+      }
     }
-    return pieces
+
+    val result = ArrayList<Piece>(pending.size)
+    for (p in pending) {
+      val mapped = sliceWithSpans(p.text, spans, p.origStart, p.origEnd, p.replacements)
+      result.add(Piece(mapped, p.origStart, p.pauseBeforeMs, p.isNumber))
+    }
+    return result
   }
 
   private fun appendPrefixSpaceIfNeeded(text: CharSequence, matchStart: Int, out: StringBuilder) {
@@ -228,11 +302,44 @@ object LongNumberFormatter {
     }
   }
 
-  private fun appendSpacedDigits(group: String, out: StringBuilder) {
-    for (i in group.indices) {
-      if (i > 0) out.append(' ')
-      out.append(group[i])
+  private fun appendCommaSeparatedDigits(match: NumberMatch, out: StringBuilder) {
+    if (match.hasPlus) out.append("+ ")
+    var first = true
+    for (segment in match.segments) {
+      for (d in segment.digits.indices) {
+        if (!first) out.append(", ")
+        out.append(segment.digits[d])
+        first = false
+      }
     }
+  }
+
+  private fun trimBounds(text: CharSequence, start: Int, end: Int): Pair<Int, Int> {
+    var s = start
+    var e = end
+    while (s < e && text[s].isWhitespace()) s++
+    while (e > s && text[e - 1].isWhitespace()) e--
+    return s to e
+  }
+
+  private fun hasSpeakableContent(text: CharSequence, start: Int, end: Int): Boolean {
+    for (i in start until end) {
+      val c = text[i]
+      if (Character.isLetterOrDigit(c)) return true
+      val type = Character.getType(c)
+      if (type == Character.CURRENCY_SYMBOL.toInt() || type == Character.OTHER_SYMBOL.toInt()) {
+        return true
+      }
+    }
+    if (text is Spanned) {
+      val spans = text.getSpans(start, end, TtsSpan::class.java)
+      for (span in spans) {
+        if (text.getSpanStart(span) < end && text.getSpanEnd(span) > start) {
+          return true
+        }
+      }
+    }
+    return false
   }
 
   private fun hasAtLeastFiveAsciiDigits(text: CharSequence): Boolean {
@@ -314,11 +421,11 @@ object LongNumberFormatter {
     return word in CURRENCY_CODES
   }
 
-  private fun isDatePattern(hasPlus: Boolean, separators: List<Char>, groups: List<String>): Boolean {
-    if (hasPlus || groups.size != 3 || separators.any { it != '-' }) return false
-    val a = groups[0].length
-    val b = groups[1].length
-    val c = groups[2].length
+  private fun isDatePattern(hasPlus: Boolean, separators: List<Char>, segments: List<Segment>): Boolean {
+    if (hasPlus || segments.size != 3 || separators.any { it != '-' }) return false
+    val a = segments[0].digits.length
+    val b = segments[1].digits.length
+    val c = segments[2].digits.length
     return (a == 4 && b in 1..2 && c in 1..2) || (a in 1..2 && b in 1..2 && c == 4)
   }
 
@@ -368,7 +475,7 @@ object LongNumberFormatter {
       return null
     }
 
-    val groups = ArrayList<String>()
+    val segments = ArrayList<Segment>()
     val separators = ArrayList<Char>()
     var openParen = false
 
@@ -381,7 +488,7 @@ object LongNumberFormatter {
     if (pos == firstStart) return null
     val firstGroup = text.subSequence(firstStart, pos).toString()
     if (firstGroup.startsWith("0")) startsWithZero = true
-    groups.add(firstGroup)
+    segments.add(Segment(firstGroup, firstStart))
 
     if (openParen) {
       if (pos >= len || text[pos] != ')') return null
@@ -404,36 +511,28 @@ object LongNumberFormatter {
       val gStart = pos
       while (pos < len && isAsciiDigit(text[pos])) pos++
       val group = text.subSequence(gStart, pos).toString()
-      groups.add(group)
+      segments.add(Segment(group, gStart))
       separators.add(sepChar)
       lastEnd = pos
     }
 
-    if (groups.size < 2) return null
-    // When preceded by '(', only count as a formatted phone if there was a closing ')' consumed above.
+    if (segments.size < 2) return null
+    // Only treat a leading '(' as a formatted phone if its closing ')' was consumed above.
     if (hasLeadingParen && !openParen) return null
     if (isDecimalOrThousandBoundary(text, index, lastEnd)) return null
     if (isPrecededByCurrency(text, index)) return null
-    if (isDatePattern(hasPlus, separators, groups)) return null
+    if (isDatePattern(hasPlus, separators, segments)) return null
     if (hasDigitTtsSpan(text, index, lastEnd)) return null
 
-    val totalDigits = groups.sumOf { it.length }
+    val totalDigits = segments.sumOf { it.digits.length }
     val qualifies = totalDigits >= 6 || (totalDigits >= 5 && (hasPlus || startsWithZero || hasLeadingParen))
     if (!qualifies) return null
     // Avoid splitting short numeric ranges like "2020-2026" or "100-500".
-    if (groups.size == 2 && !hasPlus && !startsWithZero && !hasLeadingParen && totalDigits < 9) {
+    if (segments.size == 2 && !hasPlus && !startsWithZero && !hasLeadingParen && totalDigits < 9) {
       return null
     }
 
-    val expanded = ArrayList<String>(groups.size)
-    for (group in groups) {
-      if (group.length >= 5) {
-        expanded.addAll(splitBySizes(group, groupSizes(group.length)))
-      } else {
-        expanded.add(group)
-      }
-    }
-    return NumberMatch(index, lastEnd, hasPlus, expanded)
+    return NumberMatch(index, lastEnd, hasPlus, segments)
   }
 
   private fun tryParseContiguousRun(text: CharSequence, index: Int): NumberMatch? {
@@ -466,18 +565,7 @@ object LongNumberFormatter {
     if (!hasPlus && !attachedToLetter && digitCount in 5..9 && digits[0] != '0' && digits.endsWith("000")) {
       return null
     }
-    return NumberMatch(index, end, hasPlus, splitBySizes(digits, groupSizes(digitCount)))
-  }
-
-  private fun splitBySizes(digits: String, sizes: IntArray): List<String> {
-    val out = ArrayList<String>(sizes.size)
-    var offset = 0
-    for (size in sizes) {
-      val end = (offset + size).coerceAtMost(digits.length)
-      if (offset < end) out.add(digits.substring(offset, end))
-      offset = end
-    }
-    return out
+    return NumberMatch(index, end, hasPlus, listOf(Segment(digits, start)))
   }
 
   private fun extractSpans(text: CharSequence): List<SpanInfo> {
@@ -542,8 +630,8 @@ object LongNumberFormatter {
       ) {
         continue
       }
-      val relStart = (maxOf(info.start, origStart) - origStart)
-      val relEnd = (minOf(info.end, origEnd) - origStart)
+      val relStart = maxOf(info.start, origStart) - origStart
+      val relEnd = minOf(info.end, origEnd) - origStart
       val mappedStart = mapOffset(relStart, shifted, isEnd = false)
       val mappedEnd = mapOffset(relEnd, shifted, isEnd = true)
       if (mappedStart in 0 until mappedEnd && mappedEnd <= result.length) {

@@ -52,6 +52,7 @@ class LowLatencyAudioRateBoostTest {
         /* incomingPauseMs= */ 0,
         /* itemPauseMs= */ 20,
         /* groupLongNumbers= */ true,
+        /* slowDownNumbers= */ true,
         /* splitPhrases= */ false,
         /* splitForRateBoost= */ true,
       )
@@ -63,5 +64,7 @@ class LowLatencyAudioRateBoostTest {
       )
     }
     assertTrue(pieces.any { it.pauseBeforeMs == 20 })
+    assertTrue(pieces.any { it.isNumber })
+    assertTrue(pieces.any { !it.isNumber })
   }
 }

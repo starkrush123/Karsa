@@ -46,6 +46,12 @@ public class AccessibilitySeekBarPreference extends SeekBarPreference {
     super(context, attrs);
   }
 
+  protected boolean isRowClickable() {
+    return false;
+  }
+
+  protected void onRowClick() {}
+
   @Override
   public void onBindViewHolder(@NonNull PreferenceViewHolder holder) {
     super.onBindViewHolder(holder);
@@ -56,7 +62,16 @@ public class AccessibilitySeekBarPreference extends SeekBarPreference {
     final View valueView = holder.findViewById(androidx.preference.R.id.seekbar_value);
     final SeekBar seekbar = (SeekBar) holder.findViewById(androidx.preference.R.id.seekbar);
 
-    itemView.setClickable(false);
+    boolean rowClickable = isRowClickable();
+    itemView.setClickable(rowClickable);
+    itemView.setOnClickListener(
+        rowClickable
+            ? v -> {
+              if (isEnabled()) {
+                onRowClick();
+              }
+            }
+            : null);
     if (seekbar == null) {
       return;
     }
@@ -120,8 +135,13 @@ public class AccessibilitySeekBarPreference extends SeekBarPreference {
       }
       info.setClassName(SeekBar.class.getName());
       info.setEnabled(isEnabled());
-      info.setClickable(false);
-      info.removeAction(AccessibilityActionCompat.ACTION_CLICK);
+      boolean rowClickable = isRowClickable() && isEnabled();
+      info.setClickable(rowClickable);
+      if (rowClickable) {
+        info.addAction(AccessibilityActionCompat.ACTION_CLICK);
+      } else {
+        info.removeAction(AccessibilityActionCompat.ACTION_CLICK);
+      }
 
       CharSequence title = getTitle();
       CharSequence summary = getSummary();
@@ -177,6 +197,13 @@ public class AccessibilitySeekBarPreference extends SeekBarPreference {
     @Override
     public boolean performAccessibilityAction(
         @NonNull View host, int action, @Nullable Bundle args) {
+      if (action == AccessibilityNodeInfoCompat.ACTION_CLICK && isRowClickable()) {
+        if (!isEnabled()) {
+          return false;
+        }
+        onRowClick();
+        return true;
+      }
       if (action == AccessibilityNodeInfoCompat.ACTION_SCROLL_FORWARD
           || action == AccessibilityNodeInfoCompat.ACTION_SCROLL_BACKWARD
           || action == android.R.id.accessibilityActionSetProgress) {

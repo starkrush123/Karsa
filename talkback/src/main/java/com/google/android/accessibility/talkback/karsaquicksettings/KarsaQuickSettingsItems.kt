@@ -30,6 +30,7 @@ import com.google.android.accessibility.talkback.focusmanagement.LiftToActivateM
 import com.google.android.accessibility.talkback.gesture.GestureProfiles
 import com.google.android.accessibility.talkback.keyboardecho.KeyboardEchoSettings
 import com.google.android.accessibility.talkback.notifications.NotificationSettings
+import com.google.android.accessibility.talkback.preference.base.NumberSpeechRatePreference
 import com.google.android.accessibility.talkback.speech.VoiceProfileNames
 import com.google.android.accessibility.talkback.translation.TranslationSettings
 import com.google.android.accessibility.utils.FeatureSupport
@@ -38,6 +39,7 @@ import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.utils.ValueSteps
 import com.google.android.accessibility.utils.input.TextEventFilter.TypingInput
 import com.google.android.accessibility.utils.output.FailoverTextToSpeech
+import com.google.android.accessibility.utils.output.LongNumberFormatter
 import com.google.android.accessibility.utils.output.SpeechEqualizer
 import com.google.android.accessibility.utils.output.SpeechRateBoost
 import com.google.android.accessibility.utils.output.VoiceProfiles
@@ -80,6 +82,8 @@ enum class KarsaQuickSettingId(
   CAPITAL_LETTERS(R.string.title_pref_capital_letters, Kind.CHOICE, false),
   TEXT_FORMATTING(R.string.title_text_formatting_inline, Kind.TOGGLE, false),
   PHONETIC_LETTERS(R.string.title_pref_phonetic_letters_review, Kind.CHOICE, false),
+  LONG_NUMBER_DIGITS(R.string.title_pref_group_long_numbers, Kind.TOGGLE, false),
+  NUMBER_SPEECH_RATE(R.string.title_pref_number_speech_rate_reduction, Kind.CHOICE, false),
   KEYBOARD_ECHO_PHYSICAL(R.string.title_keyboard_echo_physical, Kind.CHOICE, false),
   LIFT_TO_ACTIVATE(R.string.title_pref_lift_to_activate, Kind.CHOICE, false),
   SPEAK_NOTIFICATIONS(R.string.notification_category_title, Kind.TOGGLE, false),
@@ -451,6 +455,11 @@ object KarsaQuickSettingsItems {
           R.string.pref_lightweight_mode_key,
           R.bool.pref_lightweight_mode_default,
         )
+      KarsaQuickSettingId.LONG_NUMBER_DIGITS ->
+        prefs.getBoolean(
+          LongNumberFormatter.PREF_GROUP_LONG_NUMBERS_KEY,
+          LongNumberFormatter.GROUP_LONG_NUMBERS_DEFAULT,
+        )
       else -> false
     }
   }
@@ -502,6 +511,10 @@ object KarsaQuickSettingsItems {
       KarsaQuickSettingId.WRAP_AROUND -> putBoolean(prefs, context, R.string.pref_wrap_around_key, next)
       KarsaQuickSettingId.LIGHTWEIGHT_MODE ->
         putBoolean(prefs, context, R.string.pref_lightweight_mode_key, next)
+      KarsaQuickSettingId.LONG_NUMBER_DIGITS -> {
+        prefs.edit { putBoolean(LongNumberFormatter.PREF_GROUP_LONG_NUMBERS_KEY, next) }
+        true
+      }
       else -> false
     }
   }
@@ -732,6 +745,22 @@ object KarsaQuickSettingsItems {
           R.array.pref_phonetic_letters_mode_entries,
           R.array.pref_phonetic_letters_mode_values,
         )
+      KarsaQuickSettingId.NUMBER_SPEECH_RATE -> {
+        val current =
+          LongNumberFormatter.snapRateReductionPercent(
+            prefs.getInt(
+              LongNumberFormatter.PREF_NUMBER_SPEECH_RATE_REDUCTION_KEY,
+              LongNumberFormatter.NUMBER_RATE_REDUCTION_DEFAULT,
+            )
+          )
+        NumberSpeechRatePreference.choiceValues().map { percent ->
+          KarsaQuickChoice(
+            percent.toString(),
+            NumberSpeechRatePreference.formatValue(context, percent),
+            percent == current,
+          )
+        }
+      }
       KarsaQuickSettingId.KEYBOARD_ECHO_ON_SCREEN ->
         keyboardEchoChoices(prefs, res, TypingInput.ON_SCREEN_KEYBOARD)
       KarsaQuickSettingId.KEYBOARD_ECHO_PHYSICAL ->
@@ -862,6 +891,12 @@ object KarsaQuickSettingsItems {
         putString(prefs, context, R.string.pref_capital_letters_key, chosen.value)
       KarsaQuickSettingId.PHONETIC_LETTERS ->
         putString(prefs, context, R.string.pref_phonetic_letters_review_mode_key, chosen.value)
+      KarsaQuickSettingId.NUMBER_SPEECH_RATE -> {
+        val snapped = LongNumberFormatter.snapRateReductionPercent(chosen.value.toInt())
+        prefs.edit {
+          putInt(LongNumberFormatter.PREF_NUMBER_SPEECH_RATE_REDUCTION_KEY, snapped)
+        }
+      }
       KarsaQuickSettingId.KEYBOARD_ECHO_ON_SCREEN ->
         KeyboardEchoSettings.write(
           prefs,

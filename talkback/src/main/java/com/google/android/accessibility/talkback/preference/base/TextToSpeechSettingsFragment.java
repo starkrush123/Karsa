@@ -11,6 +11,7 @@ import androidx.annotation.StringRes;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.SeekBarPreference;
+import androidx.preference.TwoStatePreference;
 import com.google.android.accessibility.talkback.speech.SlowerRepeat;
 import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.TalkBackService;
@@ -23,6 +24,7 @@ import com.google.android.accessibility.utils.SettingsUtils;
 import com.google.android.accessibility.utils.SharedPreferencesUtils;
 import com.google.android.accessibility.utils.output.EmojiSpeech;
 import com.google.android.accessibility.utils.output.FailoverTextToSpeech;
+import com.google.android.accessibility.utils.output.LongNumberFormatter;
 import com.google.android.accessibility.utils.output.SpeechEqualizer;
 import com.google.android.accessibility.utils.output.SpeechRateBoost;
 import com.google.android.accessibility.utils.output.VoiceProfiles;
@@ -65,6 +67,20 @@ public class TextToSpeechSettingsFragment extends TalkbackBaseFragment {
         } else if (TextUtils.equals(key, FailoverTextToSpeech.PREF_SPEECH_STREAM_KEY)) {
           // Switched by the reading control.
           updateSpeechStreamValue();
+        } else if (TextUtils.equals(key, LongNumberFormatter.PREF_GROUP_LONG_NUMBERS_KEY)) {
+          if (findPreference(LongNumberFormatter.PREF_GROUP_LONG_NUMBERS_KEY)
+              instanceof TwoStatePreference toggle) {
+            toggle.setChecked(
+                sharedPrefs.getBoolean(key, LongNumberFormatter.GROUP_LONG_NUMBERS_DEFAULT));
+          }
+        } else if (TextUtils.equals(
+            key, LongNumberFormatter.PREF_NUMBER_SPEECH_RATE_REDUCTION_KEY)) {
+          if (findPreference(LongNumberFormatter.PREF_NUMBER_SPEECH_RATE_REDUCTION_KEY)
+              instanceof SeekBarPreference seekBar) {
+            seekBar.setValue(
+                LongNumberFormatter.clampRateReductionPercent(
+                    sharedPrefs.getInt(key, LongNumberFormatter.NUMBER_RATE_REDUCTION_DEFAULT)));
+          }
         }
       };
 

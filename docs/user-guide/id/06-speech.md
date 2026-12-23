@@ -167,7 +167,8 @@ Grup **Pengucapan** berisi:
 - **Ucapkan huruf secara fonetik saat mengetik**: untuk tombol keyboard dan huruf yang Anda ketik atau hapus.
 - **Kirim teks panjang per kalimat**: untuk mesin ucapan yang lambat berhenti, seperti Gryphon, agar geseran langsung menghentikan pembacaan teks panjang. Banyak mesin memberi jeda lebih lama di antara kalimat yang dikirim terpisah, jadi biarkan nonaktif jika mesin Anda berhenti dengan cepat. Nonaktif secara default.
 - **Baca pemisah baris sebagai spasi**: membaca teks tanpa jeda pada pergantian barisnya. Nonaktif secara default.
-- **Jeda antar kelompok pada nomor panjang**: membaca nomor panjang dan nomor telepon per digit dalam kelompok singkat, menggunakan durasi pada **Panjang respons** > **Jeda antarbagian item**. Aktif secara default.
+- **Baca nomor panjang per digit**: membaca nomor panjang dan nomor telepon satu digit demi satu digit menggunakan durasi pada **Panjang respons** > **Jeda antarbagian item**. Spasi atau tanda hubung yang sudah ada pada nomor telepon diberi jeda lebih panjang agar pola nomornya tetap jelas. Jika **Jeda antarbagian item** disetel ke **Nonaktif**, setiap digit dipisahkan dengan koma. Aktif secara default.
+- **Turunkan kecepatan bicara pada nomor**: menurunkan kecepatan bicara sebesar 5% sampai 50% saat membaca nomor panjang dan nomor telepon. Setelan ini tetap bekerja baik saat pembacaan per digit aktif maupun nonaktif. Geser sebagai penggeser atau ketuk untuk memilih nilai dari daftar. Nonaktif secara default.
 - **Kamus ucapan** dan **Kamus simbol**: lihat [](#speech-dictionary).
 
 Kedua setelan huruf fonetik masing-masing memiliki empat pilihan:

@@ -167,7 +167,8 @@ The **Pronunciation** group has:
 - **Speak letters phonetically when typing**: for keyboard keys and letters you type or delete.
 - **Send long text a sentence at a time**: for speech engines that are slow to stop, such as Gryphon, so that a swipe stops long text at once. Many engines pause longer between sentences sent separately, so leave it off if your engine stops quickly. Off by default.
 - **Read line breaks as spaces**: reads text without the pauses at its line breaks. Off by default.
-- **Pause between groups in long numbers**: reads long numbers and phone numbers digit by digit in short groups, using the duration set in **Verbosity** > **Pause between item parts**. On by default.
+- **Read long numbers digit by digit**: reads long numbers and phone numbers one digit at a time using the duration set in **Verbosity** > **Pause between item parts**. Existing spaces or hyphens in formatted phone numbers use a longer pause so the number pattern stays clear. When **Pause between item parts** is **Off**, digits are separated by commas. On by default.
+- **Slow down speech for numbers**: lowers the speech rate by 5% to 50% while reading long numbers and phone numbers. This setting works whether digit-by-digit reading is on or off. Adjust it as a slider or activate it to pick a value from a list. Off by default.
 - **Speech dictionary** and **Symbol dictionary**: see [](#speech-dictionary).
 
 The two phonetic letter settings each have four choices:

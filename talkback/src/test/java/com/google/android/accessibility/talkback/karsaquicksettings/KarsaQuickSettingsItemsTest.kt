@@ -19,6 +19,7 @@ package com.google.android.accessibility.talkback.karsaquicksettings
 import android.content.Context
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.utils.output.FailoverTextToSpeech
+import com.google.android.accessibility.utils.output.LongNumberFormatter
 import com.google.android.accessibility.utils.output.SpeechRateBoost
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -248,6 +249,67 @@ class KarsaQuickSettingsItemsTest {
         KarsaQuickSettingId.ITEM_PAUSE,
         forward = false,
       )
+    )
+  }
+
+  @Test
+  fun longNumberSettings_toggleAndChoicesUpdatePreferences() {
+    val defaultConfig = KarsaQuickSettingsItems.defaultConfig()
+    assertFalse(defaultConfig.first { it.id == KarsaQuickSettingId.LONG_NUMBER_DIGITS }.enabled)
+    assertFalse(defaultConfig.first { it.id == KarsaQuickSettingId.NUMBER_SPEECH_RATE }.enabled)
+
+    assertTrue(
+      KarsaQuickSettingsItems.readToggle(
+        context,
+        prefs,
+        null,
+        KarsaQuickSettingId.LONG_NUMBER_DIGITS,
+      )
+    )
+    assertTrue(
+      KarsaQuickSettingsItems.toggle(context, prefs, null, KarsaQuickSettingId.LONG_NUMBER_DIGITS)
+    )
+    assertFalse(
+      prefs.getBoolean(LongNumberFormatter.PREF_GROUP_LONG_NUMBERS_KEY, true)
+    )
+
+    val choices =
+      KarsaQuickSettingsItems.choices(
+        context,
+        prefs,
+        null,
+        KarsaQuickSettingId.NUMBER_SPEECH_RATE,
+      )
+    assertEquals(11, choices.size)
+    assertEquals(context.getString(R.string.value_off), choices[0].label)
+    assertTrue(choices[0].selected)
+    assertEquals(context.getString(R.string.tb_template_percent, "20"), choices[4].label)
+
+    assertTrue(
+      KarsaQuickSettingsItems.selectChoice(
+        context,
+        prefs,
+        null,
+        KarsaQuickSettingId.NUMBER_SPEECH_RATE,
+        4,
+      )
+    )
+    assertEquals(
+      20,
+      prefs.getInt(LongNumberFormatter.PREF_NUMBER_SPEECH_RATE_REDUCTION_KEY, -1),
+    )
+    assertTrue(
+      KarsaQuickSettingsItems.step(
+        context,
+        prefs,
+        null,
+        KarsaQuickSettingId.NUMBER_SPEECH_RATE,
+        forward = true,
+      )
+    )
+    assertEquals(
+      25,
+      prefs.getInt(LongNumberFormatter.PREF_NUMBER_SPEECH_RATE_REDUCTION_KEY, -1),
     )
   }
 

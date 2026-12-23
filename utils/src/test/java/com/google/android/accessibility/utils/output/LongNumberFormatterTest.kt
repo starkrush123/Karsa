@@ -21,7 +21,6 @@ import android.text.Spanned
 import android.text.style.LocaleSpan
 import android.text.style.TtsSpan
 import java.util.Locale
-import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -35,111 +34,195 @@ import org.robolectric.annotation.Config
 class LongNumberFormatterTest {
 
   @Test
-  fun groupSizes_followAdaptiveRhythm() {
-    assertArrayEquals(intArrayOf(4), LongNumberFormatter.groupSizes(4))
-    assertArrayEquals(intArrayOf(3, 2), LongNumberFormatter.groupSizes(5))
-    assertArrayEquals(intArrayOf(3, 3), LongNumberFormatter.groupSizes(6))
-    assertArrayEquals(intArrayOf(3, 4), LongNumberFormatter.groupSizes(7))
-    assertArrayEquals(intArrayOf(4, 4), LongNumberFormatter.groupSizes(8))
-    assertArrayEquals(intArrayOf(3, 3, 3), LongNumberFormatter.groupSizes(9))
-    assertArrayEquals(intArrayOf(4, 3, 3), LongNumberFormatter.groupSizes(10))
-    assertArrayEquals(intArrayOf(4, 3, 4), LongNumberFormatter.groupSizes(11))
-    assertArrayEquals(intArrayOf(4, 4, 4), LongNumberFormatter.groupSizes(12))
-    assertArrayEquals(intArrayOf(4, 3, 3, 3), LongNumberFormatter.groupSizes(13))
-    assertArrayEquals(intArrayOf(4, 4, 3, 3), LongNumberFormatter.groupSizes(14))
-    assertArrayEquals(intArrayOf(4, 4, 4, 3), LongNumberFormatter.groupSizes(15))
-    assertArrayEquals(intArrayOf(4, 4, 4, 4), LongNumberFormatter.groupSizes(16))
-    assertArrayEquals(intArrayOf(4, 4, 3, 3, 3), LongNumberFormatter.groupSizes(17))
-    assertArrayEquals(intArrayOf(4, 4, 4, 3, 3), LongNumberFormatter.groupSizes(18))
-    assertArrayEquals(intArrayOf(4, 4, 4, 4, 3), LongNumberFormatter.groupSizes(19))
-    assertArrayEquals(intArrayOf(4, 4, 4, 4, 4), LongNumberFormatter.groupSizes(20))
+  fun resolveSpeed_trimsSonicFirstAndMaintainsProportionalReduction() {
+    val noChange = LongNumberFormatter.resolveSpeed(ttsRate = 1.5f, sonicBoost = 2.0f, 0)
+    assertEquals(1.5f, noChange.ttsRate, 0.0001f)
+    assertEquals(2.0f, noChange.sonicSpeed, 0.0001f)
+
+    val noSonic = LongNumberFormatter.resolveSpeed(ttsRate = 2.0f, sonicBoost = 1.0f, 30)
+    assertEquals(1.4f, noSonic.ttsRate, 0.0001f)
+    assertEquals(1.0f, noSonic.sonicSpeed, 0.0001f)
+
+    val sonicStaysActive = LongNumberFormatter.resolveSpeed(ttsRate = 1.0f, sonicBoost = 2.0f, 30)
+    assertEquals(1.0f, sonicStaysActive.ttsRate, 0.0001f)
+    assertEquals(1.4f, sonicStaysActive.sonicSpeed, 0.0001f)
+
+    val sonicDropsToTts = LongNumberFormatter.resolveSpeed(ttsRate = 1.5f, sonicBoost = 1.25f, 30)
+    assertEquals(1.5f * 1.25f * 0.7f, sonicDropsToTts.ttsRate, 0.0001f)
+    assertEquals(1.0f, sonicDropsToTts.sonicSpeed, 0.0001f)
+
+    val floored = LongNumberFormatter.resolveSpeed(ttsRate = 0.15f, sonicBoost = 1.0f, 50)
+    assertEquals(0.1f, floored.ttsRate, 0.0001f)
+    assertEquals(1.0f, floored.sonicSpeed, 0.0001f)
+
+    assertEquals(0, LongNumberFormatter.snapRateReductionPercent(-5))
+    assertEquals(15, LongNumberFormatter.snapRateReductionPercent(13))
+    assertEquals(20, LongNumberFormatter.snapRateReductionPercent(18))
+    assertEquals(50, LongNumberFormatter.snapRateReductionPercent(80))
   }
 
   @Test
-  fun contiguousNumbers_withPositivePause_splitWithItemPauseAndOffsets() {
+  fun contiguousNumbers_withPositivePause_emitOnePiecePerDigitWithItemPause() {
     val pieces = LongNumberFormatter.format("Hubungi 081234567890 sekarang", pauseMs = 20)
-    assertEquals(3, pieces.size)
-    assertEquals("Hubungi 0 8 1 2", pieces[0].text.toString())
+    assertEquals(
+      listOf("Hubungi", "0", "8", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "sekarang"),
+      pieces.map { it.text.toString() },
+    )
+    assertEquals(
+      listOf(0, 0, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 0),
+      pieces.map { it.pauseBeforeMs },
+    )
+    assertEquals(
+      listOf(false, true, true, true, true, true, true, true, true, true, true, true, true, false),
+      pieces.map { it.isNumber },
+    )
     assertEquals(0, pieces[0].originalOffset)
-    assertEquals(0, pieces[0].pauseBeforeMs)
-    assertEquals("3 4 5 6", pieces[1].text.toString())
     assertEquals(8, pieces[1].originalOffset)
-    assertEquals(20, pieces[1].pauseBeforeMs)
-    assertEquals("7 8 9 0 sekarang", pieces[2].text.toString())
-    assertEquals(8, pieces[2].originalOffset)
-    assertEquals(20, pieces[2].pauseBeforeMs)
+    assertEquals(9, pieces[2].originalOffset)
+    assertEquals(19, pieces[12].originalOffset)
+    assertEquals(21, pieces[13].originalOffset)
 
     val otp = LongNumberFormatter.format("OTP 482910", pauseMs = 40)
-    assertEquals(2, otp.size)
-    assertEquals("OTP 4 8 2", otp[0].text.toString())
-    assertEquals("9 1 0", otp[1].text.toString())
-    assertEquals(40, otp[1].pauseBeforeMs)
+    assertEquals(listOf("OTP", "4", "8", "2", "9", "1", "0"), otp.map { it.text.toString() })
+    assertEquals(listOf(0, 0, 40, 40, 40, 40, 40), otp.map { it.pauseBeforeMs })
 
     val shortPhone = LongNumberFormatter.format("14045", pauseMs = 30)
-    assertEquals(2, shortPhone.size)
-    assertEquals("1 4 0", shortPhone[0].text.toString())
-    assertEquals("4 5", shortPhone[1].text.toString())
-    assertEquals(30, shortPhone[1].pauseBeforeMs)
+    assertEquals(listOf("1", "4", "0", "4", "5"), shortPhone.map { it.text.toString() })
+    assertEquals(listOf(0, 30, 30, 30, 30), shortPhone.map { it.pauseBeforeMs })
 
     val intl = LongNumberFormatter.format("+6281234567890", pauseMs = 25)
-    assertEquals(4, intl.size)
-    assertEquals("+ 6 2 8 1", intl[0].text.toString())
-    assertEquals(0, intl[0].pauseBeforeMs)
-    assertEquals("2 3 4", intl[1].text.toString())
-    assertEquals("5 6 7", intl[2].text.toString())
-    assertEquals("8 9 0", intl[3].text.toString())
+    assertEquals(
+      listOf("+ 6", "2", "8", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0"),
+      intl.map { it.text.toString() },
+    )
+    assertEquals(0, intl[0].originalOffset)
+    assertEquals(2, intl[1].originalOffset)
+    assertEquals(listOf(0, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25), intl.map { it.pauseBeforeMs })
   }
 
   @Test
-  fun contiguousNumbers_withZeroPause_joinWithCommaInSinglePiece() {
-    val pieces = LongNumberFormatter.format("081234567890", pauseMs = 0)
-    assertEquals(1, pieces.size)
-    assertEquals("0 8 1 2, 3 4 5 6, 7 8 9 0", pieces[0].text.toString())
-    assertEquals(0, pieces[0].pauseBeforeMs)
+  fun formattedPhones_useDoublePauseAtOriginalSeparatorsWithoutSubgrouping() {
+    val intl = LongNumberFormatter.format("+62 812-3456-7890", pauseMs = 30)
+    assertEquals(
+      listOf("+ 6", "2", "8", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0"),
+      intl.map { it.text.toString() },
+    )
+    assertEquals(
+      listOf(0, 30, 60, 30, 30, 60, 30, 30, 30, 60, 30, 30, 30),
+      intl.map { it.pauseBeforeMs },
+    )
+
+    val local = LongNumberFormatter.format("0812-3456-7890", pauseMs = 20)
+    assertEquals(
+      listOf("0", "8", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0"),
+      local.map { it.text.toString() },
+    )
+    assertEquals(
+      listOf(0, 20, 20, 20, 40, 20, 20, 20, 40, 20, 20, 20),
+      local.map { it.pauseBeforeMs },
+    )
+
+    val area = LongNumberFormatter.format("(021) 555-1234", pauseMs = 20)
+    assertEquals(
+      listOf("0", "2", "1", "5", "5", "5", "1", "2", "3", "4"),
+      area.map { it.text.toString() },
+    )
+    assertEquals(
+      listOf(0, 20, 20, 40, 20, 20, 40, 20, 20, 20),
+      area.map { it.pauseBeforeMs },
+    )
+
+    val ungrouped = LongNumberFormatter.format("021-5551234", pauseMs = 20)
+    assertEquals(
+      listOf("0", "2", "1", "5", "5", "5", "1", "2", "3", "4"),
+      ungrouped.map { it.text.toString() },
+    )
+    // Only the original hyphen gets a 2x pause; 5551234 is not artificially subgrouped.
+    assertEquals(
+      listOf(0, 20, 20, 40, 20, 20, 20, 20, 20, 20),
+      ungrouped.map { it.pauseBeforeMs },
+    )
+
+    val card = LongNumberFormatter.format("4532 1234 5678 9012", pauseMs = 20)
+    assertEquals(16, card.size)
+    assertEquals(
+      listOf(0, 20, 20, 20, 40, 20, 20, 20, 40, 20, 20, 20, 40, 20, 20, 20),
+      card.map { it.pauseBeforeMs },
+    )
+  }
+
+  @Test
+  fun zeroPause_joinsEveryDigitWithCommaAndRespectsSlowDownSplit() {
+    val single = LongNumberFormatter.format("081234567890", pauseMs = 0)
+    assertEquals(1, single.size)
+    assertEquals("0, 8, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0", single[0].text.toString())
+    assertEquals(0, single[0].pauseBeforeMs)
+    assertFalse(single[0].isNumber)
 
     val intl = LongNumberFormatter.format("+62 812-3456-7890", pauseMs = 0)
     assertEquals(1, intl.size)
-    assertEquals("+ 6 2, 8 1 2, 3 4 5 6, 7 8 9 0", intl[0].text.toString())
-  }
+    assertEquals("+ 6, 2, 8, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0", intl[0].text.toString())
 
-  @Test
-  fun formattedPhones_preserveOriginalGroupsAndSubgroupLongOnes() {
-    val intl = LongNumberFormatter.format("+62 812-3456-7890", pauseMs = 30)
-    assertEquals(listOf("+ 6 2", "8 1 2", "3 4 5 6", "7 8 9 0"), intl.map { it.text.toString() })
-    assertEquals(listOf(0, 30, 30, 30), intl.map { it.pauseBeforeMs })
-
-    val local = LongNumberFormatter.format("0812-3456-7890", pauseMs = 20)
-    assertEquals(listOf("0 8 1 2", "3 4 5 6", "7 8 9 0"), local.map { it.text.toString() })
-
-    val area = LongNumberFormatter.format("(021) 555-1234", pauseMs = 20)
-    assertEquals(listOf("0 2 1", "5 5 5", "1 2 3 4"), area.map { it.text.toString() })
-
-    val subgrouped = LongNumberFormatter.format("021-5551234", pauseMs = 20)
-    assertEquals(listOf("0 2 1", "5 5 5", "1 2 3 4"), subgrouped.map { it.text.toString() })
-
-    val card = LongNumberFormatter.format("4532 1234 5678 9012", pauseMs = 20)
+    val slowed =
+      LongNumberFormatter.format(
+        "Hubungi 081234567890 sekarang",
+        pauseMs = 0,
+        separateDigits = true,
+        slowDownNumbers = true,
+      )
     assertEquals(
-      listOf("4 5 3 2", "1 2 3 4", "5 6 7 8", "9 0 1 2"),
-      card.map { it.text.toString() },
+      listOf("Hubungi", "0, 8, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0", "sekarang"),
+      slowed.map { it.text.toString() },
     )
+    assertEquals(listOf(false, true, false), slowed.map { it.isNumber })
   }
 
   @Test
-  fun mixedAlphanumericCodesAndUrls_areGrouped() {
+  fun slowDownOnly_keepsNumberIntactAndFlagsNumberPieces() {
+    val pieces =
+      LongNumberFormatter.format(
+        "Hubungi 081234567890 sekarang",
+        pauseMs = 20,
+        separateDigits = false,
+        slowDownNumbers = true,
+      )
+    assertEquals(listOf("Hubungi", "081234567890", "sekarang"), pieces.map { it.text.toString() })
+    assertEquals(listOf(false, true, false), pieces.map { it.isNumber })
+    assertEquals(listOf(0, 0, 0), pieces.map { it.pauseBeforeMs })
+
+    val single =
+      LongNumberFormatter.format(
+        "081234567890",
+        pauseMs = 20,
+        separateDigits = false,
+        slowDownNumbers = true,
+      )
+    assertEquals(1, single.size)
+    assertEquals("081234567890", single[0].text.toString())
+    assertTrue(single[0].isNumber)
+  }
+
+  @Test
+  fun mixedAlphanumericCodesUrlsAndPunctuation_emitNoBlankOrPunctuationOnlyPieces() {
     val jne = LongNumberFormatter.format("Resi JNE00123456789 tiba", pauseMs = 20)
-    assertEquals(listOf("Resi JNE 0 0 1 2", "3 4 5", "6 7 8 9 tiba"), jne.map { it.text.toString() })
-
-    val inv = LongNumberFormatter.format("INV2026041299", pauseMs = 20)
-    assertEquals(listOf("INV 2 0 2 6", "0 4 1", "2 9 9"), inv.map { it.text.toString() })
-
-    val suffix = LongNumberFormatter.format("12345678ABC", pauseMs = 20)
-    assertEquals(listOf("1 2 3 4", "5 6 7 8 ABC"), suffix.map { it.text.toString() })
+    assertEquals(
+      listOf("Resi JNE", "0", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "tiba"),
+      jne.map { it.text.toString() },
+    )
 
     val url = LongNumberFormatter.format("https://example.com/orders/123456789", pauseMs = 20)
     assertEquals(
-      listOf("https://example.com/orders/1 2 3", "4 5 6", "7 8 9"),
+      listOf("https://example.com/orders/", "1", "2", "3", "4", "5", "6", "7", "8", "9"),
       url.map { it.text.toString() },
     )
+
+    val wrapped = LongNumberFormatter.format("(081234567890).", pauseMs = 20)
+    assertEquals(
+      listOf("(0", "8", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0)."),
+      wrapped.map { it.text.toString() },
+    )
+    assertTrue(wrapped.all { it.isNumber })
+    assertTrue(wrapped.all { it.text.toString().any(Character::isLetterOrDigit) })
   }
 
   @Test
@@ -183,7 +266,7 @@ class LongNumberFormatterTest {
     val localeSpan = LocaleSpan(Locale.US)
     withLocale.setSpan(localeSpan, 0, withLocale.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
     val pieces = LongNumberFormatter.format(withLocale, pauseMs = 20)
-    assertEquals(3, pieces.size)
+    assertEquals(13, pieces.size)
     for (piece in pieces) {
       val spanned = piece.text as Spanned
       assertTrue(spanned.getSpans(0, spanned.length, LocaleSpan::class.java).contains(localeSpan))
@@ -206,7 +289,7 @@ class LongNumberFormatterTest {
       Spanned.SPAN_EXCLUSIVE_EXCLUSIVE,
     )
     val phonePieces = LongNumberFormatter.format(hyphenSpanText, pauseMs = 20)
-    assertEquals(3, phonePieces.size)
+    assertEquals(12, phonePieces.size)
     for (piece in phonePieces) {
       val text = piece.text
       if (text is Spanned) {

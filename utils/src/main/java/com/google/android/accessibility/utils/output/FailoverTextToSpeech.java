@@ -219,6 +219,7 @@ public class FailoverTextToSpeech {
   public static final int ITEM_PAUSE_MS_MIN = 0;
   public static final int ITEM_PAUSE_MS_MAX = 100;
   public static final int ITEM_PAUSE_MS_STEP = 10;
+  private static final int MAX_INTERNAL_PAUSE_MS = ITEM_PAUSE_MS_MAX * 2;
   private static final String SILENCE_UTTERANCE_ID_PREFIX = "silence:";
 
   /**
@@ -310,6 +311,8 @@ public class FailoverTextToSpeech {
   private volatile float rateBoostMultiplier = SpeechRateBoost.OFF;
 
   private volatile boolean groupLongNumbers = LongNumberFormatter.GROUP_LONG_NUMBERS_DEFAULT;
+  private volatile int numberRateReductionPercent =
+      LongNumberFormatter.NUMBER_RATE_REDUCTION_DEFAULT;
   private volatile int itemPauseMs = ITEM_PAUSE_MS_DEFAULT;
 
   /**
@@ -635,6 +638,10 @@ public class FailoverTextToSpeech {
         } else if (LongNumberFormatter.PREF_GROUP_LONG_NUMBERS_KEY.equals(key)) {
           groupLongNumbers =
               sharedPrefs.getBoolean(key, LongNumberFormatter.GROUP_LONG_NUMBERS_DEFAULT);
+        } else if (LongNumberFormatter.PREF_NUMBER_SPEECH_RATE_REDUCTION_KEY.equals(key)) {
+          numberRateReductionPercent =
+              LongNumberFormatter.clampRateReductionPercent(
+                  sharedPrefs.getInt(key, LongNumberFormatter.NUMBER_RATE_REDUCTION_DEFAULT));
         } else if (PREF_ITEM_PAUSE_MS_KEY.equals(key)) {
           itemPauseMs = clampPauseMs(sharedPrefs.getInt(key, ITEM_PAUSE_MS_DEFAULT));
         } else if (PREF_DEVICE_EFFECTS.equals(key)) {
@@ -899,6 +906,11 @@ public class FailoverTextToSpeech {
         prefs.getBoolean(
             LongNumberFormatter.PREF_GROUP_LONG_NUMBERS_KEY,
             LongNumberFormatter.GROUP_LONG_NUMBERS_DEFAULT);
+    numberRateReductionPercent =
+        LongNumberFormatter.clampRateReductionPercent(
+            prefs.getInt(
+                LongNumberFormatter.PREF_NUMBER_SPEECH_RATE_REDUCTION_KEY,
+                LongNumberFormatter.NUMBER_RATE_REDUCTION_DEFAULT));
     itemPauseMs = clampPauseMs(prefs.getInt(PREF_ITEM_PAUSE_MS_KEY, ITEM_PAUSE_MS_DEFAULT));
     lowLatencyAudio = prefs.getBoolean(PREF_LOW_LATENCY_AUDIO_KEY, lowLatencyAudioDefault(context));
     readLanguageSwitches(prefs);
@@ -2285,7 +2297,8 @@ public class FailoverTextToSpeech {
       utteranceTexts.put(utteranceId, text);
     }
     SpeechCacheManager speechCacheManager =
-        groupLongNumbers && LongNumberFormatter.hasFormattableNumber(text)
+        (groupLongNumbers || numberRateReductionPercent > 0)
+                && LongNumberFormatter.hasFormattableNumber(text)
             ? null
             : usableSpeechCache();
     if (speechCacheManager == null) {
@@ -2345,7 +2358,10 @@ public class FailoverTextToSpeech {
       Bundle bundle,
       int offset,
       boolean first,
-      boolean last) {}
+      boolean last,
+      float sonicSpeed) {}
+
+  private record PreparedPiece(Bundle bundle, float sonicSpeed) {}
 
   private final Map<String, SpeechChunk> speechChunks = new ConcurrentHashMap<>();
   private final Object pendingChunkLock = new Object();
@@ -2382,7 +2398,7 @@ public class FailoverTextToSpeech {
   }
 
   /**
-   * Builds the ordered speech pieces for {@code text}, applying long-number digit grouping first
+   * Builds the ordered speech pieces for {@code text}, applying long-number digit formatting first
    * and sentence chunking when requested by phrase mode or active rate boost.
    */
   @VisibleForTesting
@@ -2392,17 +2408,19 @@ public class FailoverTextToSpeech {
       int incomingPauseMs,
       int itemPauseMs,
       boolean groupLongNumbers,
+      boolean slowDownNumbers,
       boolean splitPhrases,
       boolean splitForRateBoost) {
     List<LongNumberFormatter.Piece> grouped =
-        groupLongNumbers
-            ? LongNumberFormatter.format(text, itemPauseMs)
-            : Collections.singletonList(new LongNumberFormatter.Piece(text, 0, 0));
+        groupLongNumbers || slowDownNumbers
+            ? LongNumberFormatter.format(text, itemPauseMs, groupLongNumbers, slowDownNumbers)
+            : Collections.singletonList(new LongNumberFormatter.Piece(text, 0, 0, false));
     List<LongNumberFormatter.Piece> result = new ArrayList<>(grouped.size());
     for (int i = 0; i < grouped.size(); i++) {
       LongNumberFormatter.Piece piece = grouped.get(i);
       int piecePause = i == 0 ? incomingPauseMs : piece.getPauseBeforeMs();
       CharSequence pieceText = piece.getText();
+      boolean isNumber = piece.isNumber();
       if (splitPhrases || (splitForRateBoost && pieceText.length() > SpeechChunker.MAX_CHUNK)) {
         List<Integer> starts = SpeechChunker.chunkStarts(pieceText, locale);
         for (int j = 0; j < starts.size(); j++) {
@@ -2412,14 +2430,35 @@ public class FailoverTextToSpeech {
               new LongNumberFormatter.Piece(
                   pieceText.subSequence(start, end),
                   piece.getOriginalOffset() + start,
-                  j == 0 ? piecePause : 0));
+                  j == 0 ? piecePause : 0,
+                  isNumber));
         }
       } else {
         result.add(
-            new LongNumberFormatter.Piece(pieceText, piece.getOriginalOffset(), piecePause));
+            new LongNumberFormatter.Piece(pieceText, piece.getOriginalOffset(), piecePause, isNumber));
       }
     }
     return result;
+  }
+
+  private static PreparedPiece preparePiece(
+      Bundle baseBundle,
+      LongNumberFormatter.Piece piece,
+      boolean lowLatencyActive,
+      float activeRateBoost,
+      int reductionPercent) {
+    Bundle pieceBundle = withPauseParam(baseBundle, piece.getPauseBeforeMs());
+    float pieceSonicSpeed = activeRateBoost;
+    if (piece.isNumber() && reductionPercent > 0) {
+      float baseRate = intParam(baseBundle, SpeechParam.RATE, 100) / 100f;
+      LongNumberFormatter.EffectiveSpeed speed =
+          LongNumberFormatter.resolveSpeed(
+              baseRate, lowLatencyActive ? activeRateBoost : 1f, reductionPercent);
+      pieceBundle = new Bundle(pieceBundle);
+      pieceBundle.putInt(SpeechParam.RATE, Math.max(10, Math.round(speed.getTtsRate() * 100f)));
+      pieceSonicSpeed = lowLatencyActive ? speed.getSonicSpeed() : 1f;
+    }
+    return new PreparedPiece(pieceBundle, pieceSonicSpeed);
   }
 
   private void clearPendingChunks() {
@@ -2467,7 +2506,8 @@ public class FailoverTextToSpeech {
           speechChunks.put(
               next.chunkId(),
               new SpeechChunk(next.utteranceId(), next.offset(), next.first(), next.last()));
-          int result = ttsSpeak(next.text(), QUEUE_ADD, next.bundle(), next.chunkId());
+          int result =
+              ttsSpeak(next.text(), QUEUE_ADD, next.bundle(), next.chunkId(), next.sonicSpeed());
           if (result != TextToSpeech.SUCCESS) {
             speechChunks.remove(next.chunkId());
             dropPendingChunksFor(next.utteranceId());
@@ -2509,19 +2549,25 @@ public class FailoverTextToSpeech {
    */
   private int speakInChunks(
       CharSequence text, int queueMode, Bundle bundle, String utteranceId, Locale locale) {
-    int incomingPauseMs = clampPauseMs(intParam(bundle, SpeechParam.PAUSE_BEFORE_MS, 0));
+    int incomingPauseMs = clampUtterancePauseMs(intParam(bundle, SpeechParam.PAUSE_BEFORE_MS, 0));
     Locale resolvedLocale = locale == null ? Locale.getDefault() : locale;
     boolean splitPhrases = utteranceId != null && speaksInPhrases();
     boolean splitForRateBoost = utteranceId != null && isRateBoostActive();
+    boolean slowDownNumbers = numberRateReductionPercent > 0;
+    boolean lowLatencyActive = lowLatencyPlayer() != null;
+    float activeRateBoost = rateBoostMultiplier;
+    int reductionPercent = numberRateReductionPercent;
     List<LongNumberFormatter.Piece> pieces =
         utteranceId == null
-            ? Collections.singletonList(new LongNumberFormatter.Piece(text, 0, incomingPauseMs))
+            ? Collections.singletonList(
+                new LongNumberFormatter.Piece(text, 0, incomingPauseMs, false))
             : buildSpeechPieces(
                 text,
                 resolvedLocale,
                 incomingPauseMs,
                 itemPauseMs,
                 groupLongNumbers,
+                slowDownNumbers,
                 splitPhrases,
                 splitForRateBoost);
     if (queueMode != QUEUE_ADD) {
@@ -2529,21 +2575,25 @@ public class FailoverTextToSpeech {
     }
     if (pieces.size() <= 1) {
       LongNumberFormatter.Piece only = pieces.get(0);
+      PreparedPiece prepared =
+          preparePiece(bundle, only, lowLatencyActive, activeRateBoost, reductionPercent);
       if (utteranceId != null) {
         progressEstimator.onQueued(utteranceId, only.getText(), requestRate, ttsEngine);
       }
       return ttsSpeak(
-          only.getText(), queueMode, withPauseParam(bundle, only.getPauseBeforeMs()), utteranceId);
+          only.getText(), queueMode, prepared.bundle(), utteranceId, prepared.sonicSpeed());
     }
     long gen;
     synchronized (pendingChunkLock) {
       gen = chunkGeneration;
     }
-    boolean pipeline = lowLatencyPlayer() != null && pieces.size() > PIPELINED_CHUNKS_IN_FLIGHT;
+    boolean pipeline = lowLatencyActive && pieces.size() > PIPELINED_CHUNKS_IN_FLIGHT;
     int initialCount =
         pipeline ? Math.min(PIPELINED_CHUNKS_IN_FLIGHT, pieces.size()) : pieces.size();
     for (int i = 0; i < initialCount; i++) {
       LongNumberFormatter.Piece piece = pieces.get(i);
+      PreparedPiece prepared =
+          preparePiece(bundle, piece, lowLatencyActive, activeRateBoost, reductionPercent);
       boolean last = i == pieces.size() - 1;
       String chunkId = utteranceId + CHUNK_ID_SEPARATOR + i;
       speechChunks.put(
@@ -2552,8 +2602,9 @@ public class FailoverTextToSpeech {
           ttsSpeak(
               piece.getText(),
               i == 0 ? queueMode : QUEUE_ADD,
-              withPauseParam(bundle, piece.getPauseBeforeMs()),
-              chunkId);
+              prepared.bundle(),
+              chunkId,
+              prepared.sonicSpeed());
       if (result != TextToSpeech.SUCCESS) {
         speechChunks.remove(chunkId);
         if (i == 0) {
@@ -2577,6 +2628,8 @@ public class FailoverTextToSpeech {
               break;
             }
             LongNumberFormatter.Piece piece = pieces.get(i);
+            PreparedPiece prepared =
+                preparePiece(bundle, piece, lowLatencyActive, activeRateBoost, reductionPercent);
             String chunkId = utteranceId + CHUNK_ID_SEPARATOR + i;
             pendingChunks.addLast(
                 new QueuedChunk(
@@ -2584,10 +2637,11 @@ public class FailoverTextToSpeech {
                     utteranceId,
                     chunkId,
                     piece.getText(),
-                    withPauseParam(bundle, piece.getPauseBeforeMs()),
+                    prepared.bundle(),
                     piece.getOriginalOffset(),
                     /* first= */ false,
-                    /* last= */ i == pieces.size() - 1));
+                    /* last= */ i == pieces.size() - 1,
+                    prepared.sonicSpeed()));
             lastEnqueued = i;
           }
           if (lastEnqueued < pieces.size() - 1) {
@@ -2602,7 +2656,8 @@ public class FailoverTextToSpeech {
                       tail.bundle(),
                       tail.offset(),
                       tail.first(),
-                      /* last= */ true));
+                      /* last= */ true,
+                      tail.sonicSpeed()));
             } else {
               String previousId = utteranceId + CHUNK_ID_SEPARATOR + (initialCount - 1);
               SpeechChunk previous = speechChunks.get(previousId);
@@ -2628,7 +2683,16 @@ public class FailoverTextToSpeech {
    */
   private int ttsSpeak(
       CharSequence text, int queueMode, Bundle bundle, @Nullable String utteranceId) {
-    int pauseBeforeMs = clampPauseMs(intParam(bundle, SpeechParam.PAUSE_BEFORE_MS, 0));
+    return ttsSpeak(text, queueMode, bundle, utteranceId, rateBoostMultiplier);
+  }
+
+  private int ttsSpeak(
+      CharSequence text,
+      int queueMode,
+      Bundle bundle,
+      @Nullable String utteranceId,
+      float sonicSpeed) {
+    int pauseBeforeMs = clampUtterancePauseMs(intParam(bundle, SpeechParam.PAUSE_BEFORE_MS, 0));
     Bundle engineBundle = withoutPauseParam(bundle);
     @Nullable LowLatencyAudio player = lowLatencyPlayer();
     if (player == null || utteranceId == null || TextUtils.isEmpty(text)) {
@@ -2654,7 +2718,7 @@ public class FailoverTextToSpeech {
             hasLetterOrDigit(text),
             lowLatencyListener,
             pauseBeforeMs,
-            rateBoostMultiplier);
+            sonicSpeed);
     lowLatencyStreams.put(utteranceId, stream);
     lowLatencyRequests.put(utteranceId, Pair.create(text, engineBundle));
     // A flush makes the engine drop queued pieces without a callback, so their finished streams
@@ -2711,7 +2775,7 @@ public class FailoverTextToSpeech {
   }
 
   private static Bundle withPauseParam(Bundle bundle, int pauseMs) {
-    int clamped = clampPauseMs(pauseMs);
+    int clamped = clampUtterancePauseMs(pauseMs);
     if (clamped <= 0) {
       return withoutPauseParam(bundle);
     }
@@ -2746,6 +2810,10 @@ public class FailoverTextToSpeech {
 
   public static int clampPauseMs(int pauseMs) {
     return Math.max(ITEM_PAUSE_MS_MIN, Math.min(ITEM_PAUSE_MS_MAX, pauseMs));
+  }
+
+  private static int clampUtterancePauseMs(int pauseMs) {
+    return Math.max(ITEM_PAUSE_MS_MIN, Math.min(MAX_INTERNAL_PAUSE_MS, pauseMs));
   }
 
   /** Whether {@code text} has a letter or a digit. */
@@ -2908,7 +2976,8 @@ public class FailoverTextToSpeech {
                     queued.bundle(),
                     queued.offset() - moved,
                     queued.first(),
-                    queued.last()));
+                    queued.last(),
+                    queued.sonicSpeed()));
           } else {
             pendingChunks.addLast(queued);
           }

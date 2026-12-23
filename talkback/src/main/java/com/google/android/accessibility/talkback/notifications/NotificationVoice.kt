@@ -504,7 +504,8 @@ class NotificationVoice(private val context: Context) {
       val resolver = context.contentResolver
       val defaultRate = Settings.Secure.getInt(resolver, Settings.Secure.TTS_DEFAULT_RATE, 100) / 100f
       val defaultPitch = Settings.Secure.getInt(resolver, Settings.Secure.TTS_DEFAULT_PITCH, 100) / 100f
-      tts.setSpeechRate((profile.rate * defaultRate).coerceIn(0.1f, 6f))
+      val baseRate = (profile.rate * defaultRate).coerceIn(0.1f, 6f)
+      tts.setSpeechRate(baseRate)
       tts.setPitch((profile.pitch * defaultPitch).coerceIn(0.2f, 2f))
       val minVolume = context.resources.getInteger(R.integer.pref_speech_volume_min)
       val volume = maxOf(profile.volume, minVolume) / 100f
@@ -522,6 +523,11 @@ class NotificationVoice(private val context: Context) {
         prefs.getBoolean(
           LongNumberFormatter.PREF_GROUP_LONG_NUMBERS_KEY,
           LongNumberFormatter.GROUP_LONG_NUMBERS_DEFAULT)
+      val numberRateReduction =
+        LongNumberFormatter.clampRateReductionPercent(
+          prefs.getInt(
+            LongNumberFormatter.PREF_NUMBER_SPEECH_RATE_REDUCTION_KEY,
+            LongNumberFormatter.NUMBER_RATE_REDUCTION_DEFAULT))
       val breaks = if (text is Spanned && pause > 0) {
         text.getSpans(0, text.length, SpannableUtils.IdentifierSpan::class.java)
           .associate { text.getSpanEnd(it) to text.getSpanStart(it) }
@@ -531,33 +537,58 @@ class NotificationVoice(private val context: Context) {
         if (profile.phrases) SpeechChunker.chunkStarts(text, request.locale ?: Locale.getDefault())
         else listOf(0)
       val starts = (chunks.filterNot { index -> breaks.any { index in it.value until it.key } } + breaks.keys).distinct().sorted()
-      val speakPieces = ArrayList<Pair<CharSequence, Int>>(starts.size)
+      val speakPieces = ArrayList<Triple<CharSequence, Int, Boolean>>(starts.size)
       for (i in starts.indices) {
         val end = starts.getOrNull(i + 1) ?: text.length
         val sliceEnd = clampPieceEnd(starts[i], end, breaks[end], text.length)
         val rawPiece = text.subSequence(starts[i], sliceEnd)
         val rawPause = if (starts[i] in breaks) pause else 0
-        if (groupLongNumbers) {
-          val grouped = LongNumberFormatter.format(rawPiece, pause)
+        if (groupLongNumbers || numberRateReduction > 0) {
+          val grouped =
+            LongNumberFormatter.format(rawPiece, pause, groupLongNumbers, numberRateReduction > 0)
           for (g in grouped.indices) {
-            speakPieces += grouped[g].text to if (g == 0) rawPause else grouped[g].pauseBeforeMs
+            speakPieces +=
+              Triple(
+                grouped[g].text,
+                if (g == 0) rawPause else grouped[g].pauseBeforeMs,
+                grouped[g].isNumber,
+              )
           }
         } else {
-          speakPieces += rawPiece to rawPause
+          speakPieces += Triple(rawPiece, rawPause, false)
         }
       }
       if (speakPieces.size > 1) LogUtils.d(TAG, "speak: %s in %d pieces", request.id, speakPieces.size)
+      var currentRate = baseRate
       for (i in speakPieces.indices) {
         val last = i == speakPieces.lastIndex
         val pieceId = if (speakPieces.size == 1) request.id else "${request.id}_$i"
         pieces[pieceId] = Piece(request.id, first = i == 0, last = last)
-        val (piece, piecePause) = speakPieces[i]
+        val (piece, piecePause, isNumber) = speakPieces[i]
+        val pieceRate =
+          if (isNumber && numberRateReduction > 0) {
+            LongNumberFormatter.resolveSpeed(baseRate, 1f, numberRateReduction).ttsRate.coerceIn(0.1f, 6f)
+          } else {
+            baseRate
+          }
+        val pieceParams =
+          if (pieceRate != baseRate) {
+            Bundle(params).apply {
+              putInt(FailoverTextToSpeech.SpeechParam.RATE, maxOf(10, Math.round(pieceRate * 100f)))
+            }
+          } else {
+            params
+          }
+        if (pieceRate != currentRate) {
+          tts.setSpeechRate(pieceRate)
+          currentRate = pieceRate
+        }
         if (piecePause > 0) {
           tts.playSilentUtterance(piecePause.toLong(), TextToSpeech.QUEUE_ADD, "${pieceId}_pause")
         }
         val queueMode =
           if (i == 0 && request.flush) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
-        if (tts.speak(piece, queueMode, params, pieceId) != TextToSpeech.SUCCESS) {
+        if (tts.speak(piece, queueMode, pieceParams, pieceId) != TextToSpeech.SUCCESS) {
           LogUtils.e(TAG, "%s didn't take %s", profile.engine, pieceId)
           if (i == 0) {
             forget(request.id)
@@ -579,6 +610,9 @@ class NotificationVoice(private val context: Context) {
           }
           break
         }
+      }
+      if (currentRate != baseRate) {
+        tts.setSpeechRate(baseRate)
       }
       // The detected language applies to this text only.
       if (request.locale != null) applyVoice()
