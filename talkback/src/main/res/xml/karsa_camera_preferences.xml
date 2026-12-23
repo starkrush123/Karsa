@@ -39,6 +39,20 @@
             android:defaultValue="true"
             android:key="pref_karsa_camera_check_eyes_pose"
             android:title="@string/karsa_camera_pref_eyes_pose_title" />
+        <ListPreference
+            android:defaultValue="ADAPTIVE"
+            android:entries="@array/karsa_camera_video_recording_guidance_entries"
+            android:entryValues="@array/karsa_camera_video_recording_guidance_values"
+            android:key="pref_karsa_camera_video_recording_guidance"
+            android:title="@string/karsa_camera_pref_video_recording_guidance_title"
+            app:useSimpleSummaryProvider="true" />
+        <ListPreference
+            android:defaultValue="OFF"
+            android:entries="@array/karsa_camera_video_auto_record_entries"
+            android:entryValues="@array/karsa_camera_video_auto_record_values"
+            android:key="pref_karsa_camera_video_auto_record"
+            android:title="@string/karsa_camera_pref_video_auto_record_title"
+            app:useSimpleSummaryProvider="true" />
     </com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory>
 
     <com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory

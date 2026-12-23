@@ -18,7 +18,9 @@ package com.google.android.accessibility.talkback.camera
 
 import android.content.Context
 import android.media.AudioAttributes
+import android.media.AudioDeviceInfo
 import android.media.AudioFormat
+import android.media.AudioManager
 import android.media.AudioTrack
 import android.os.Build
 import android.os.VibrationEffect
@@ -31,12 +33,30 @@ import java.util.concurrent.Executors
 import kotlin.math.PI
 import kotlin.math.sin
 
+/** Pure policy deciding whether spoken guidance and tones may play right now. */
+internal fun shouldAllowAudioOutput(
+  isRecording: Boolean,
+  mode: VideoRecordingGuidanceMode,
+  privateAudioConnected: Boolean,
+): Boolean {
+  if (!isRecording) return true
+  return when (mode) {
+    VideoRecordingGuidanceMode.ALWAYS_SPOKEN -> true
+    VideoRecordingGuidanceMode.ADAPTIVE -> privateAudioConnected
+    VideoRecordingGuidanceMode.HAPTICS_ONLY,
+    VideoRecordingGuidanceMode.OFF -> false
+  }
+}
+
 /** Coordinates spoken guidance, synthesized alignment tones, and haptics for Karsa Camera. */
 internal class CameraFeedbackController(private val context: Context) {
   private val toneExecutor = Executors.newSingleThreadExecutor()
   private val prefs = KarsaCameraPrefs.prefs(context)
-  @Volatile private var recordingMuted = false
+  private val audioManager by lazy { context.getSystemService(AudioManager::class.java) }
+  @Volatile private var isRecording = false
+  @Volatile private var recordingGuidanceMode = VideoRecordingGuidanceMode.ADAPTIVE
   @Volatile private var lastBeepAtMs = 0L
+  @Volatile private var lastHapticCueAtMs = 0L
 
   private val vibrator: Vibrator? by lazy {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -47,13 +67,39 @@ internal class CameraFeedbackController(private val context: Context) {
     }
   }
 
-  fun setRecordingMuted(muted: Boolean) {
-    recordingMuted = muted
+  fun setRecordingState(recording: Boolean, mode: VideoRecordingGuidanceMode) {
+    isRecording = recording
+    recordingGuidanceMode = mode
   }
+
+  fun isPrivateAudioOutputConnected(): Boolean {
+    val devices = audioManager?.getDevices(AudioManager.GET_DEVICES_OUTPUTS) ?: return false
+    return devices.any { device ->
+      when (device.type) {
+        AudioDeviceInfo.TYPE_WIRED_HEADSET,
+        AudioDeviceInfo.TYPE_WIRED_HEADPHONES,
+        AudioDeviceInfo.TYPE_BLUETOOTH_A2DP,
+        AudioDeviceInfo.TYPE_BLUETOOTH_SCO,
+        AudioDeviceInfo.TYPE_USB_HEADSET,
+        AudioDeviceInfo.TYPE_USB_DEVICE,
+        AudioDeviceInfo.TYPE_USB_ACCESSORY -> true
+        else ->
+          (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && device.type == AudioDeviceInfo.TYPE_HEARING_AID) ||
+            (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && device.type == AudioDeviceInfo.TYPE_BLE_HEADSET) ||
+            (Build.VERSION.SDK_INT >= 37 && device.type == TYPE_BLE_HEARING_AID_API37)
+      }
+    }
+  }
+
+  fun isAudioSuppressedForRecording(): Boolean =
+    isRecording && !shouldAllowAudioOutput(isRecording, recordingGuidanceMode, isPrivateAudioOutputConnected())
+
+  private fun canPlayGuidanceAudio(): Boolean =
+    shouldAllowAudioOutput(isRecording, recordingGuidanceMode, isPrivateAudioOutputConnected())
 
   /** Speaks [text] through Karsa if active, or accessibility announcement otherwise. */
   fun speak(text: String, anchor: View?, interrupt: Boolean = true, forceWhenMuted: Boolean = false) {
-    if (!forceWhenMuted && (recordingMuted || !KarsaCameraPrefs.spokenGuidance(prefs))) return
+    if (!forceWhenMuted && (!canPlayGuidanceAudio() || !KarsaCameraPrefs.spokenGuidance(prefs))) return
     val service = TalkBackService.getInstance()
     if (service != null) {
       LiveRecognition.speak(text, interrupt)
@@ -64,7 +110,7 @@ internal class CameraFeedbackController(private val context: Context) {
 
   /** Plays a short guidance beep whose pitch rises with [alignmentScore] (0..1). */
   fun playAlignmentBeep(alignmentScore: Float, nowMs: Long) {
-    if (recordingMuted || !KarsaCameraPrefs.guidanceTones(prefs)) return
+    if (!canPlayGuidanceAudio() || !KarsaCameraPrefs.guidanceTones(prefs)) return
     val interval = (750L - (alignmentScore.coerceIn(0f, 1f) * 420f)).toLong()
     if (nowMs - lastBeepAtMs < interval) return
     lastBeepAtMs = nowMs
@@ -73,15 +119,30 @@ internal class CameraFeedbackController(private val context: Context) {
   }
 
   fun playLockChord() {
-    if (recordingMuted || !KarsaCameraPrefs.guidanceTones(prefs)) return
+    if (!canPlayGuidanceAudio() || !KarsaCameraPrefs.guidanceTones(prefs)) return
     playTone(660.0, durationMs = 80, amplitude = 0.28)
     playTone(990.0, durationMs = 110, amplitude = 0.28)
   }
 
   fun playCountdownTick(step: Int) {
-    if (recordingMuted || !KarsaCameraPrefs.guidanceTones(prefs)) return
+    if (!canPlayGuidanceAudio() || !KarsaCameraPrefs.guidanceTones(prefs)) return
     val freq = if (step == 1) 920.0 else 640.0
     playTone(freq, durationMs = 70, amplitude = 0.28)
+  }
+
+  /** Gives silent vibration cues while recording video with audio guidance suppressed. */
+  fun vibrateFramingCue(aligned: Boolean, nowMs: Long) {
+    if (!KarsaCameraPrefs.guidanceHaptics(prefs)) return
+    if (nowMs - lastHapticCueAtMs < HAPTIC_CUE_INTERVAL_MS) return
+    lastHapticCueAtMs = nowMs
+    val v = vibrator ?: return
+    if (!v.hasVibrator()) return
+    if (aligned) {
+      v.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 35, 45, 35), -1))
+    } else {
+      val amp = if (v.hasAmplitudeControl()) 110 else VibrationEffect.DEFAULT_AMPLITUDE
+      v.vibrate(VibrationEffect.createOneShot(32L, amp))
+    }
   }
 
   fun vibrateLight() {
@@ -183,5 +244,10 @@ internal class CameraFeedbackController(private val context: Context) {
     val snapshot = synchronized(activeTracks) { activeTracks.toList().also { activeTracks.clear() } }
     snapshot.forEach { runCatching { it.release() } }
     toneExecutor.shutdownNow()
+  }
+
+  private companion object {
+    const val HAPTIC_CUE_INTERVAL_MS = 1_100L
+    const val TYPE_BLE_HEARING_AID_API37 = 33
   }
 }

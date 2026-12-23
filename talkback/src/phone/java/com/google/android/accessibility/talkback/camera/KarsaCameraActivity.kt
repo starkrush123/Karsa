@@ -42,10 +42,13 @@ import android.os.SystemClock
 import android.provider.MediaStore
 import android.speech.RecognizerIntent
 import android.text.InputType
+import android.util.Rational
 import android.util.Size
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.KeyEvent
+import android.view.OrientationEventListener
+import android.view.Surface
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
@@ -68,6 +71,7 @@ import androidx.camera.core.ImageCaptureException
 import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
 import androidx.camera.core.SessionConfig
+import androidx.camera.core.ViewPort
 import androidx.camera.core.resolutionselector.AspectRatioStrategy
 import androidx.camera.core.resolutionselector.ResolutionSelector
 import androidx.camera.core.resolutionselector.ResolutionStrategy
@@ -131,6 +135,8 @@ class KarsaCameraActivity : ComponentActivity() {
   private var activeExtensionMode: Int = ExtensionMode.NONE
 
   private var currentMode: CameraMode = CameraMode.SELFIE_GROUP
+  private var visibleModes: List<CameraMode> = defaultVisibleModes()
+  private var lastZoomStepMode: ZoomStepMode? = null
   private var useFrontCamera: Boolean = false
   private var lensStops: List<CameraLensOption> = emptyList()
   private var selectedStopIndex: Int = 0
@@ -169,9 +175,14 @@ class KarsaCameraActivity : ComponentActivity() {
   private var gravityListener: SensorEventListener? = null
   private var gyroListener: SensorEventListener? = null
   private var lightListener: SensorEventListener? = null
+  private var orientationListener: OrientationEventListener? = null
+  private var deviceRotation: Int = Surface.ROTATION_0
   @Volatile private var currentRollDeg = 0f
   @Volatile private var phoneMoving = false
   @Volatile private var lastGyroAtMs = 0L
+  @Volatile private var lastDocTextGuardBox: NormalizedBox? = null
+  private var objectModelErrorAnnounced = false
+  private var videoGuidanceLimitedAnnounced = false
   private var manualCountdownRunnable: Runnable? = null
   private var manualCountdownLeft = 0
   private var lastCaptureUri: Uri? = null
@@ -182,6 +193,8 @@ class KarsaCameraActivity : ComponentActivity() {
   private var externalOutputUri: Uri? = null
 
   // Views.
+  private lateinit var viewfinderFrame: FrameLayout
+  private lateinit var previewFrameContainer: FrameLayout
   private lateinit var previewView: PreviewView
   private lateinit var overlayView: CameraOverlayView
   private lateinit var statusBanner: TextView
@@ -234,7 +247,10 @@ class KarsaCameraActivity : ComponentActivity() {
 
     readLaunchIntent(intent)
     loadPreferences()
+    lastZoomStepMode = KarsaCameraPrefs.zoomStepMode(prefs)
+    deviceRotation = currentDisplayRotation()
     buildUi()
+    setupOrientationListener()
     updateModeChrome()
     ensurePermissionsAndStart()
   }
@@ -251,17 +267,33 @@ class KarsaCameraActivity : ComponentActivity() {
     super.onResume()
     overlayView.setShowGrid(KarsaCameraPrefs.visualGrid(prefs))
     startSensors()
+    orientationListener?.takeIf { it.canDetectOrientation() }?.enable()
+    val desiredZoomMode = KarsaCameraPrefs.zoomStepMode(prefs)
+    refreshRatioControlItems()
     if (!permissionRefused && hasPermission(Manifest.permission.CAMERA)) {
-      if (cameraProvider == null) initCameraAndBind() else bindSession()
+      val provider = cameraProvider
+      if (provider == null) {
+        initCameraAndBind()
+      } else {
+        if (desiredZoomMode != lastZoomStepMode) {
+          lastZoomStepMode = desiredZoomMode
+          discovered = CameraLensCatalog.discover(this, provider, desiredZoomMode)
+          refreshLensStops()
+        }
+        bindSession()
+      }
     }
   }
 
   override fun onPause() {
     cancelManualCountdown()
     stopSensors()
+    orientationListener?.disable()
     if (isRecording) {
       runCatching { activeRecording?.stop() }
     }
+    feedback.setRecordingState(false, KarsaCameraPrefs.videoRecordingGuidance(prefs))
+    ViewCompat.setAccessibilityLiveRegion(statusBanner, ViewCompat.ACCESSIBILITY_LIVE_REGION_POLITE)
     if (torchOn) {
       torchOn = false
       activeCamera?.cameraControl?.enableTorch(false)
@@ -388,15 +420,22 @@ class KarsaCameraActivity : ComponentActivity() {
     }
 
     ratioControl = AdjustableCameraControl(this, getString(R.string.karsa_camera_ctrl_ratio), wrapAround = true)
-    ratioControl.setItems(
-      listOf("4:3", "16:9"),
-      AspectRatioOption.entries.indexOf(activeAspectRatio).coerceAtLeast(0),
-    )
-    ratioControl.setOnStepListener { index, label, fromUser ->
-      activeAspectRatio = AspectRatioOption.entries[index]
+    refreshRatioControlItems()
+    ratioControl.setOnStepListener { index, _, fromUser ->
+      val next = AspectRatioOption.entries.getOrNull(index) ?: return@setOnStepListener
+      if (isRecording) {
+        ratioControl.setSelectedIndex(AspectRatioOption.entries.indexOf(activeAspectRatio).coerceAtLeast(0), notify = false)
+        return@setOnStepListener
+      }
+      activeAspectRatio = next
       KarsaCameraPrefs.setAspectRatio(prefs, activeAspectRatio)
+      refreshRatioControlItems()
+      updatePreviewContainerLayout()
       if (fromUser) {
-        feedback.speak(getString(R.string.karsa_camera_ctrl_announced, getString(R.string.karsa_camera_ctrl_ratio), label), ratioControl)
+        feedback.speak(
+          getString(R.string.karsa_camera_ctrl_announced, getString(R.string.karsa_camera_ctrl_ratio), ratioLabel(next)),
+          ratioControl,
+        )
         bindSession()
       }
     }
@@ -420,19 +459,21 @@ class KarsaCameraActivity : ComponentActivity() {
     topScroll.addView(topBar)
     root.addView(topScroll)
 
-    // Center viewfinder container.
-    val viewfinderFrame =
+    // Center viewfinder container with WYSIWYG aspect ratio frame.
+    viewfinderFrame =
       FrameLayout(this).apply {
         layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f)
       }
+    previewFrameContainer = FrameLayout(this)
     previewView =
       PreviewView(this).apply {
         implementationMode = PreviewView.ImplementationMode.COMPATIBLE
-        scaleType = PreviewView.ScaleType.FIT_CENTER
+        scaleType = PreviewView.ScaleType.FILL_CENTER
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         setScreenFlashWindow(window)
       }
     overlayView = CameraOverlayView(this).apply { setShowGrid(KarsaCameraPrefs.visualGrid(prefs)) }
+    viewfinderFrame.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> updatePreviewContainerLayout() }
     statusBanner =
       TextView(this).apply {
         setTextColor(Color.WHITE)
@@ -484,8 +525,9 @@ class KarsaCameraActivity : ComponentActivity() {
     objectChipRow.addView(targetObjectButton, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(6) })
     objectChipRow.addView(clearTargetButton)
 
-    viewfinderFrame.addView(previewView, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
-    viewfinderFrame.addView(overlayView, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+    previewFrameContainer.addView(previewView, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+    previewFrameContainer.addView(overlayView, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+    viewfinderFrame.addView(previewFrameContainer, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT, Gravity.CENTER))
     viewfinderFrame.addView(statusBanner, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP))
     viewfinderFrame.addView(recordTimerText, FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.CENTER_HORIZONTAL).apply { topMargin = dp(40) })
     viewfinderFrame.addView(objectChipRow, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM))
@@ -602,10 +644,10 @@ class KarsaCameraActivity : ComponentActivity() {
     bottomDeck.addView(lensControl, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(8) })
 
     modeControl = AdjustableCameraControl(this, getString(R.string.karsa_camera_ctrl_mode), wrapAround = true, accentActive = true)
-    val modeLabels = CameraMode.entries.map { modeLabel(it) }
-    modeControl.setItems(modeLabels, CameraMode.entries.indexOf(currentMode).coerceAtLeast(0))
+    val modeLabels = visibleModes.map { modeLabel(it) }
+    modeControl.setItems(modeLabels, visibleModes.indexOf(currentMode).coerceAtLeast(0))
     modeControl.setOnStepListener { index, label, fromUser ->
-      val next = CameraMode.entries[index]
+      val next = visibleModes.getOrNull(index) ?: return@setOnStepListener
       if (next != currentMode) {
         switchMode(next, announce = fromUser, label = label)
       }
@@ -718,7 +760,37 @@ class KarsaCameraActivity : ComponentActivity() {
     selectedStopIndex = if (mainIdx >= 0) mainIdx else 0
     lensControl.setItems(lensStops.map { formatLensLabel(it) }, selectedStopIndex)
     refreshProcessingModes()
+    refreshVisibleModes(announcePortraitFallback = true)
     updateFlashControlItems()
+  }
+
+  private fun refreshVisibleModes(announcePortraitFallback: Boolean) {
+    val extMgr = extensionsManager
+    val selector = currentSelector()
+    val bokehAvailable =
+      extMgr != null && selector != null && extMgr.isExtensionAvailable(selector, ExtensionMode.BOKEH)
+    val nextModes =
+      buildList {
+        add(CameraMode.SELFIE_GROUP)
+        if (bokehAvailable) add(CameraMode.PORTRAIT)
+        add(CameraMode.OBJECT_SCENE)
+        add(CameraMode.DOCUMENT_SCAN)
+        add(CameraMode.PRO_MANUAL)
+        add(CameraMode.VIDEO)
+      }
+    visibleModes = nextModes
+    if (currentMode == CameraMode.PORTRAIT && !bokehAvailable) {
+      currentMode = CameraMode.SELFIE_GROUP
+      KarsaCameraPrefs.setLastMode(prefs, currentMode)
+      if (announcePortraitFallback) {
+        val msg = getString(R.string.karsa_camera_portrait_unavailable)
+        showStatus(msg)
+        feedback.speak(msg, modeControl)
+      }
+    }
+    modeControl.setItems(visibleModes.map { modeLabel(it) }, visibleModes.indexOf(currentMode).coerceAtLeast(0))
+    refreshRatioControlItems()
+    updateModeChrome()
   }
 
   private fun refreshProcessingModes() {
@@ -758,18 +830,32 @@ class KarsaCameraActivity : ComponentActivity() {
     val gen = ++bindingGeneration
     analysisGeneration++
     frameBusy.set(false)
+    lastDocTextGuardBox = null
+    videoGuidanceLimitedAnnounced = false
     framingSession.reset()
     cancelManualCountdown()
     provider.unbindAll()
     activeCamera = null
     activeExtensionMode = ExtensionMode.NONE
 
-    val aspect =
-      if (activeAspectRatio == AspectRatioOption.RATIO_16_9) AspectRatio.RATIO_16_9 else AspectRatio.RATIO_4_3
+    val aspect = CameraAspectRatioMath.baseCameraXAspectRatio(activeAspectRatio, currentMode)
     val resSelector =
       ResolutionSelector.Builder()
         .setAspectRatioStrategy(AspectRatioStrategy(aspect, AspectRatioStrategy.FALLBACK_RULE_AUTO))
         .build()
+    val (vpNum, vpDen) =
+      CameraAspectRatioMath.viewportDimensions(
+        option = activeAspectRatio,
+        mode = currentMode,
+        isLandscape = CameraAspectRatioMath.isLandscapeRotation(deviceRotation),
+        screenW = viewfinderFrame.width,
+        screenH = viewfinderFrame.height,
+      )
+    val viewPort =
+      ViewPort.Builder(Rational(vpNum, vpDen), deviceRotation)
+        .setScaleType(ViewPort.FILL_CENTER)
+        .build()
+    updatePreviewContainerLayout()
 
     val preview =
       Preview.Builder()
@@ -780,9 +866,9 @@ class KarsaCameraActivity : ComponentActivity() {
 
     try {
       if (currentMode == CameraMode.VIDEO) {
-        bindVideoSession(provider, selector, preview)
+        bindVideoSession(provider, selector, preview, viewPort, aspect, gen)
       } else {
-        bindPhotoSession(provider, selector, preview, resSelector, gen)
+        bindPhotoSession(provider, selector, preview, resSelector, viewPort, gen)
       }
       applyCurrentZoomRatio()
       updateProCapabilities()
@@ -800,19 +886,60 @@ class KarsaCameraActivity : ComponentActivity() {
     provider: ProcessCameraProvider,
     selector: CameraSelector,
     preview: Preview,
+    viewPort: ViewPort,
+    baseAspect: Int,
+    gen: Int,
   ) {
     val preferred =
       if (KarsaCameraPrefs.videoQuality(prefs) == VideoQualityOption.UHD_4K) Quality.UHD else Quality.FHD
-    val qualitySelector = QualitySelector.from(preferred, FallbackStrategy.lowerQualityOrHigherThan(Quality.HD))
-    val recorder = Recorder.Builder().setQualitySelector(qualitySelector).build()
-    val videoCapture =
-      VideoCapture.Builder(recorder)
-        .setVideoStabilizationEnabled(true)
-        .build()
-    videoCaptureUseCase = videoCapture
-    imageCaptureUseCase = null
-    analysisUseCase = null
-    activeCamera = provider.bindToLifecycle(this, selector, preview, videoCapture)
+    val cameraInfo = runCatching { provider.getCameraInfo(selector) }.getOrNull()
+    val analysis = createAnalysisUseCase(gen)
+    val attempts =
+      listOf(
+        Triple(preferred, true, true),
+        Triple(preferred, false, true),
+        Triple(Quality.FHD, false, true),
+        Triple(Quality.HD, false, true),
+        Triple(preferred, true, false),
+        Triple(preferred, false, false),
+      )
+
+    var lastError: Exception? = null
+    for ((quality, withAspect, withAnalysis) in attempts) {
+      val recorderBuilder =
+        Recorder.Builder()
+          .setQualitySelector(QualitySelector.from(quality, FallbackStrategy.lowerQualityOrHigherThan(Quality.HD)))
+      if (withAspect) recorderBuilder.setAspectRatio(baseAspect)
+      val videoCapture =
+        VideoCapture.Builder(recorderBuilder.build())
+          .setVideoStabilizationEnabled(true)
+          .setTargetRotation(deviceRotation)
+          .build()
+      val useCases = if (withAnalysis) listOf(preview, videoCapture, analysis) else listOf(preview, videoCapture)
+      val session =
+        SessionConfig.Builder(useCases)
+          .setViewPort(viewPort)
+          .setAutoRotationEnabled(true)
+          .build()
+      if (cameraInfo != null && !cameraInfo.isSessionConfigSupported(session)) continue
+      try {
+        activeCamera = provider.bindToLifecycle(this, selector, session)
+        videoCaptureUseCase = videoCapture
+        imageCaptureUseCase = null
+        analysisUseCase = if (withAnalysis) analysis else null
+        if (!withAnalysis && !videoGuidanceLimitedAnnounced) {
+          videoGuidanceLimitedAnnounced = true
+          val msg = getString(R.string.karsa_camera_video_guidance_limited)
+          showStatus(msg)
+          feedback.speak(msg, statusBanner)
+        }
+        return
+      } catch (e: Exception) {
+        lastError = e
+        provider.unbindAll()
+      }
+    }
+    throw lastError ?: IllegalStateException("Video session configuration unsupported")
   }
 
   private fun bindPhotoSession(
@@ -820,6 +947,7 @@ class KarsaCameraActivity : ComponentActivity() {
     selector: CameraSelector,
     preview: Preview,
     resSelector: ResolutionSelector,
+    viewPort: ViewPort,
     gen: Int,
   ) {
     val cameraInfo = runCatching { provider.getCameraInfo(selector) }.getOrNull()
@@ -834,6 +962,7 @@ class KarsaCameraActivity : ComponentActivity() {
       ImageCapture.Builder()
         .setResolutionSelector(resSelector)
         .setCaptureMode(ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY)
+        .setTargetRotation(deviceRotation)
     if (currentMode == CameraMode.PRO_MANUAL && rawJpegEnabled && rawSupported) {
       captureBuilder.setOutputFormat(ImageCapture.OUTPUT_FORMAT_RAW_JPEG)
     } else if (supportsUltraHdr && KarsaCameraPrefs.ultraHdr(prefs)) {
@@ -850,24 +979,40 @@ class KarsaCameraActivity : ComponentActivity() {
     imageCaptureUseCase = imageCapture
     videoCaptureUseCase = null
 
-    val wantsAnalysis = currentMode == CameraMode.SELFIE_GROUP || currentMode == CameraMode.OBJECT_SCENE || currentMode == CameraMode.DOCUMENT_SCAN
+    val wantsAnalysis =
+      currentMode == CameraMode.SELFIE_GROUP ||
+        currentMode == CameraMode.PORTRAIT ||
+        currentMode == CameraMode.OBJECT_SCENE ||
+        currentMode == CameraMode.DOCUMENT_SCAN
     val analysis = if (wantsAnalysis) createAnalysisUseCase(gen) else null
     analysisUseCase = analysis
 
     val extMgr = extensionsManager
     val requestedExt = resolveExtensionMode(extMgr, selector)
     if (extMgr != null && requestedExt != ExtensionMode.NONE && cameraInfo != null) {
-      val extConfigWithAnalysis =
-        if (analysis != null) ExtensionSessionConfig(requestedExt, extMgr, preview, imageCapture, analysis)
-        else ExtensionSessionConfig(requestedExt, extMgr, preview, imageCapture)
+      val extBuilderWithAnalysis =
+        ExtensionSessionConfig.Builder(requestedExt, extMgr)
+          .addUseCase(preview)
+          .addUseCase(imageCapture)
+          .setViewPort(viewPort)
+          .setAutoRotationEnabled(true)
+      if (analysis != null) extBuilderWithAnalysis.addUseCase(analysis)
+      val extConfigWithAnalysis = extBuilderWithAnalysis.build()
       if (cameraInfo.isSessionConfigSupported(extConfigWithAnalysis)) {
         activeCamera = provider.bindToLifecycle(this, selector, extConfigWithAnalysis)
         activeExtensionMode = requestedExt
         return
       }
-      if (analysis == null) {
-        val extBasic = ExtensionSessionConfig(requestedExt, extMgr, preview, imageCapture)
+      if (currentMode == CameraMode.PORTRAIT || analysis == null) {
+        val extBasic =
+          ExtensionSessionConfig.Builder(requestedExt, extMgr)
+            .addUseCase(preview)
+            .addUseCase(imageCapture)
+            .setViewPort(viewPort)
+            .setAutoRotationEnabled(true)
+            .build()
         if (cameraInfo.isSessionConfigSupported(extBasic)) {
+          analysisUseCase = null
           activeCamera = provider.bindToLifecycle(this, selector, extBasic)
           activeExtensionMode = requestedExt
           return
@@ -876,13 +1021,27 @@ class KarsaCameraActivity : ComponentActivity() {
     }
 
     val useCases = listOfNotNull(preview, imageCapture, analysis)
-    val session = SessionConfig(useCases)
+    val session =
+      SessionConfig.Builder(useCases)
+        .setViewPort(viewPort)
+        .setAutoRotationEnabled(true)
+        .build()
     activeCamera = provider.bindToLifecycle(this, selector, session)
     activeExtensionMode = ExtensionMode.NONE
   }
 
+  private fun shouldSuppressExtensionForStop(stop: CameraLensOption?): Boolean {
+    if (stop == null) return false
+    return stop.usesPhysicalBinding || abs(stop.zoomRatio - 1.0f) > 0.15f
+  }
+
   private fun resolveExtensionMode(extMgr: ExtensionsManager?, selector: CameraSelector): Int {
     if (extMgr == null || currentMode == CameraMode.PRO_MANUAL) return ExtensionMode.NONE
+    if (currentMode == CameraMode.PORTRAIT) {
+      return if (extMgr.isExtensionAvailable(selector, ExtensionMode.BOKEH)) ExtensionMode.BOKEH else ExtensionMode.NONE
+    }
+    // Temporarily bypass OEM Extensions on non-1x lenses so ultra-wide/telephoto are not locked to 1x.
+    if (shouldSuppressExtensionForStop(lensStops.getOrNull(selectedStopIndex))) return ExtensionMode.NONE
     val candidate =
       when (activeProcessingOption) {
         ProcessingModeOption.HDR -> ExtensionMode.HDR
@@ -909,22 +1068,26 @@ class KarsaCameraActivity : ComponentActivity() {
             .build()
         )
         .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+        .setTargetRotation(deviceRotation)
         .build()
     var lastFrameMs = 0L
     analysis.setAnalyzer(worker) { frame ->
       var busy = false
       try {
-        if (bindingGeneration != token || isCapturing || isRecording) return@setAnalyzer
+        val recordingGuidanceAllowed =
+          currentMode == CameraMode.VIDEO &&
+            KarsaCameraPrefs.videoRecordingGuidance(prefs) != VideoRecordingGuidanceMode.OFF
+        if (bindingGeneration != token || isCapturing || (isRecording && !recordingGuidanceAllowed)) return@setAnalyzer
         val now = SystemClock.elapsedRealtime()
         if (now - lastFrameMs < ANALYSIS_INTERVAL_MS || !frameBusy.compareAndSet(false, true)) return@setAnalyzer
         busy = true
         lastFrameMs = now
-        val rotation = frame.imageInfo.rotationDegrees
         val upright = toUprightBitmap(frame)
         when (currentMode) {
-          CameraMode.SELFIE_GROUP -> analyzeFacesFrame(upright, token)
+          CameraMode.SELFIE_GROUP, CameraMode.PORTRAIT -> analyzeFacesFrame(upright, token)
           CameraMode.OBJECT_SCENE -> analyzeObjectsFrame(upright, token)
           CameraMode.DOCUMENT_SCAN -> analyzeDocumentFrame(upright, token)
+          CameraMode.VIDEO -> analyzeVideoFrame(upright, token)
           else -> {
             upright.recycle()
             frameBusy.set(false)
@@ -942,14 +1105,21 @@ class KarsaCameraActivity : ComponentActivity() {
 
   private fun toUprightBitmap(frame: ImageProxy): Bitmap {
     val raw = frame.toBitmap()
-    val scale = minOf(1f, 640f / maxOf(raw.width, raw.height))
+    val crop = frame.cropRect
+    val left = crop.left.coerceIn(0, raw.width - 1)
+    val top = crop.top.coerceIn(0, raw.height - 1)
+    val cw = (crop.right.coerceIn(left + 1, raw.width) - left).coerceAtLeast(1)
+    val ch = (crop.bottom.coerceIn(top + 1, raw.height) - top).coerceAtLeast(1)
+    val scale = minOf(1f, 640f / maxOf(cw, ch))
     val rotation = frame.imageInfo.rotationDegrees
-    if (scale >= 0.99f && rotation == 0) return raw
+    if (left == 0 && top == 0 && cw == raw.width && ch == raw.height && scale >= 0.99f && rotation == 0) {
+      return raw
+    }
     val matrix = Matrix().apply {
       postScale(scale, scale)
       postRotate(rotation.toFloat())
     }
-    return Bitmap.createBitmap(raw, 0, 0, raw.width, raw.height, matrix, true).also {
+    return Bitmap.createBitmap(raw, left, top, cw, ch, matrix, true).also {
       if (it !== raw) raw.recycle()
     }
   }
@@ -968,7 +1138,9 @@ class KarsaCameraActivity : ComponentActivity() {
     }
     MlKitHelper.get(this).detectFaces(jpeg, 0)
       .addOnSuccessListener { faces ->
-        if (bindingGeneration != token || currentMode != CameraMode.SELFIE_GROUP) return@addOnSuccessListener
+        if (bindingGeneration != token || (currentMode != CameraMode.SELFIE_GROUP && currentMode != CameraMode.PORTRAIT)) {
+          return@addOnSuccessListener
+        }
         val hasUw = CameraLensCatalog.findUltraWideStep(lensStops, currentZoomRatio()) != null
         val fb =
           GuidedFramingEngine.evaluateFaces(
@@ -985,10 +1157,108 @@ class KarsaCameraActivity : ComponentActivity() {
       .addOnCompleteListener { frameBusy.set(false) }
   }
 
+  private fun analyzeVideoFrame(bitmap: Bitmap, token: Int) {
+    val w = bitmap.width
+    val h = bitmap.height
+    val target = targetObjectLabel
+    if (target != null) {
+      try {
+        if (ObjectModelManager.isDownloaded(this) && objectDetector.ensureLoaded()) {
+          val detections = objectDetector.detect(bitmap)
+          handler.post {
+            if (bindingGeneration != token || currentMode != CameraMode.VIDEO) return@post
+            val fb = GuidedFramingEngine.evaluateObjects(detections, w, h, target, currentRollDeg, isFrontCamera = useFrontCamera)
+            handleFramingFeedback(fb, w, h)
+          }
+        } else {
+          reportObjectModelLoadErrorIfNeeded()
+        }
+      } finally {
+        bitmap.recycle()
+        frameBusy.set(false)
+      }
+      return
+    }
+
+    val jpeg = ByteArrayOutputStream().use { out ->
+      bitmap.compress(Bitmap.CompressFormat.JPEG, 78, out)
+      out.toByteArray()
+    }
+    if (jpeg.size > 400_000) {
+      bitmap.recycle()
+      frameBusy.set(false)
+      return
+    }
+    try {
+      MlKitHelper.get(this).detectFaces(jpeg, 0)
+        .addOnSuccessListener { faces ->
+          if (bindingGeneration != token || currentMode != CameraMode.VIDEO) {
+            bitmap.recycle()
+            frameBusy.set(false)
+            return@addOnSuccessListener
+          }
+          if (faces.isNotEmpty()) {
+            bitmap.recycle()
+            frameBusy.set(false)
+            val hasUw = CameraLensCatalog.findUltraWideStep(lensStops, currentZoomRatio()) != null
+            val fb =
+              GuidedFramingEngine.evaluateFaces(
+                faces = faces,
+                width = w,
+                height = h,
+                isFrontCamera = useFrontCamera,
+                hasUltraWide = hasUw,
+                checkEyesAndPose = KarsaCameraPrefs.checkEyesAndPose(prefs),
+                rollDegrees = currentRollDeg,
+              )
+            handleFramingFeedback(fb, w, h)
+          } else if (ObjectModelManager.isDownloaded(this)) {
+            worker.execute {
+              try {
+                if (objectDetector.ensureLoaded()) {
+                  val detections = objectDetector.detect(bitmap)
+                  handler.post {
+                    if (bindingGeneration != token || currentMode != CameraMode.VIDEO) return@post
+                    val fb =
+                      GuidedFramingEngine.evaluateObjects(
+                        objects = detections,
+                        width = w,
+                        height = h,
+                        targetLabel = null,
+                        rollDegrees = currentRollDeg,
+                        isFrontCamera = useFrontCamera,
+                      )
+                    handleFramingFeedback(fb, w, h)
+                  }
+                } else {
+                  reportObjectModelLoadErrorIfNeeded()
+                }
+              } finally {
+                bitmap.recycle()
+                frameBusy.set(false)
+              }
+            }
+          } else {
+            bitmap.recycle()
+            frameBusy.set(false)
+            handleFramingFeedback(FramingFeedback(GuidedAction.NO_SUBJECT, 0f, false, 0), w, h)
+          }
+        }
+        .addOnFailureListener {
+          bitmap.recycle()
+          frameBusy.set(false)
+        }
+    } catch (_: Throwable) {
+      bitmap.recycle()
+      frameBusy.set(false)
+    }
+  }
+
   private fun analyzeObjectsFrame(bitmap: Bitmap, token: Int) {
     val w = bitmap.width
     val h = bitmap.height
     if (!objectDetector.ensureLoaded()) {
+      reportObjectModelLoadErrorIfNeeded()
       bitmap.recycle()
       frameBusy.set(false)
       return
@@ -998,8 +1268,27 @@ class KarsaCameraActivity : ComponentActivity() {
     handler.post {
       frameBusy.set(false)
       if (bindingGeneration != token || currentMode != CameraMode.OBJECT_SCENE) return@post
-      val fb = GuidedFramingEngine.evaluateObjects(detections, w, h, targetObjectLabel, currentRollDeg)
+      val fb =
+        GuidedFramingEngine.evaluateObjects(
+          objects = detections,
+          width = w,
+          height = h,
+          targetLabel = targetObjectLabel,
+          rollDegrees = currentRollDeg,
+          isFrontCamera = useFrontCamera,
+        )
       handleFramingFeedback(fb, w, h)
+    }
+  }
+
+  private fun reportObjectModelLoadErrorIfNeeded() {
+    if (objectDetector.lastErrorMessage() == null || objectModelErrorAnnounced) return
+    objectModelErrorAnnounced = true
+    handler.post {
+      if (isDestroyed) return@post
+      val msg = getString(R.string.karsa_camera_model_load_failed)
+      showStatus(msg)
+      feedback.speak(msg, statusBanner, interrupt = true)
     }
   }
 
@@ -1012,6 +1301,15 @@ class KarsaCameraActivity : ComponentActivity() {
         if (bindingGeneration != token || currentMode != CameraMode.DOCUMENT_SCAN) return@addOnSuccessListener
         val boxes = result.textBlocks.mapNotNull { it.boundingBox?.let { r -> TextBox(r.left, r.top, r.right, r.bottom) } }
         val fb = GuidedFramingEngine.evaluateDocument(boxes, w, h)
+        lastDocTextGuardBox =
+          fb.unionBox?.let { u ->
+            NormalizedBox(
+              left = u.left.toFloat() / w.coerceAtLeast(1),
+              top = u.top.toFloat() / h.coerceAtLeast(1),
+              right = u.right.toFloat() / w.coerceAtLeast(1),
+              bottom = u.bottom.toFloat() / h.coerceAtLeast(1),
+            )
+          }
         handleFramingFeedback(fb, w, h)
       }
       .addOnCompleteListener {
@@ -1021,10 +1319,27 @@ class KarsaCameraActivity : ComponentActivity() {
   }
 
   private fun handleFramingFeedback(fb: FramingFeedback, frameWidth: Int, frameHeight: Int) {
-    if (isCapturing || isRecording || manualCountdownRunnable != null) return
+    if (isCapturing || manualCountdownRunnable != null) return
+    val isVideo = currentMode == CameraMode.VIDEO
+    val recGuidance = KarsaCameraPrefs.videoRecordingGuidance(prefs)
+    if (isRecording && (!isVideo || recGuidance == VideoRecordingGuidanceMode.OFF)) return
+
     overlayView.updateSubjectBox(fb.unionBox, frameWidth, frameHeight, fb.readyToCapture)
     val now = SystemClock.elapsedRealtime()
-    val decision = framingSession.update(fb, phoneMoving, KarsaCameraPrefs.autoCapture(prefs), now)
+    val autoMode =
+      when {
+        isRecording -> AutoCaptureMode.OFF
+        isVideo -> KarsaCameraPrefs.videoAutoRecord(prefs)
+        else -> KarsaCameraPrefs.autoCapture(prefs)
+      }
+    val decision = framingSession.update(fb, phoneMoving, autoMode, now)
+    val audioSuppressed = feedback.isAudioSuppressedForRecording()
+
+    // Prevent TalkBack live-region announcements from leaking into speaker-recorded video audio.
+    ViewCompat.setAccessibilityLiveRegion(
+      statusBanner,
+      if (audioSuppressed) ViewCompat.ACCESSIBILITY_LIVE_REGION_NONE else ViewCompat.ACCESSIBILITY_LIVE_REGION_POLITE,
+    )
 
     if (fb.alignmentScore > 0.25f && !fb.readyToCapture) {
       feedback.playAlignmentBeep(fb.alignmentScore, now)
@@ -1033,17 +1348,29 @@ class KarsaCameraActivity : ComponentActivity() {
       val step = decision.countdownValue
       feedback.playCountdownTick(step)
       feedback.vibrateLight()
-      val msg = if (step == 3) getString(R.string.karsa_camera_ready_countdown, step) else step.toString()
+      val msg =
+        if (step == 3) {
+          getString(
+            if (isVideo) R.string.karsa_camera_video_ready_countdown else R.string.karsa_camera_ready_countdown,
+            step,
+          )
+        } else {
+          step.toString()
+        }
       showStatus(msg)
       feedback.speak(msg, statusBanner, interrupt = true)
     } else if (decision.triggerCapture) {
       feedback.playLockChord()
       feedback.vibrateConfirm()
-      takePhotoNow()
+      if (isVideo) startVideoRecording() else takePhotoNow()
     } else if (decision.shouldSpeak) {
       val text = formatGuidanceText(fb)
       showStatus(text)
-      feedback.speak(text, statusBanner, interrupt = false)
+      if (audioSuppressed) {
+        feedback.vibrateFramingCue(fb.readyToCapture, now)
+      } else {
+        feedback.speak(text, statusBanner, interrupt = false)
+      }
       if (fb.suggestUltraWide && now - lastUltraWideHintMs > 12_000L) {
         lastUltraWideHintMs = now
       }
@@ -1056,8 +1383,9 @@ class KarsaCameraActivity : ComponentActivity() {
       when (fb.action) {
         GuidedAction.NO_SUBJECT ->
           when (currentMode) {
-            CameraMode.SELFIE_GROUP -> getString(R.string.karsa_camera_guide_no_face)
+            CameraMode.SELFIE_GROUP, CameraMode.PORTRAIT -> getString(R.string.karsa_camera_guide_no_face)
             CameraMode.OBJECT_SCENE -> getString(R.string.karsa_camera_guide_no_object)
+            CameraMode.VIDEO -> getString(R.string.karsa_camera_guide_no_object)
             else -> getString(R.string.picture_framing_no_text)
           }
         GuidedAction.TARGET_NOT_FOUND ->
@@ -1075,10 +1403,16 @@ class KarsaCameraActivity : ComponentActivity() {
         GuidedAction.HOLD_STILL, GuidedAction.READY -> getString(R.string.picture_framing_hold_still)
       }
     return when {
-      currentMode == CameraMode.SELFIE_GROUP && fb.subjectCount >= 1 && fb.action != GuidedAction.SWITCH_ULTRAWIDE ->
+      (currentMode == CameraMode.SELFIE_GROUP || currentMode == CameraMode.PORTRAIT) &&
+        fb.subjectCount >= 1 &&
+        fb.action != GuidedAction.SWITCH_ULTRAWIDE ->
         getString(R.string.karsa_camera_guide_people_prefix, fb.subjectCount, core)
       currentMode == CameraMode.OBJECT_SCENE && label != null && fb.action != GuidedAction.TARGET_NOT_FOUND ->
         getString(R.string.karsa_camera_guide_object_prefix, label, core)
+      currentMode == CameraMode.VIDEO && label != null && fb.action != GuidedAction.TARGET_NOT_FOUND ->
+        getString(R.string.karsa_camera_guide_object_prefix, label, core)
+      currentMode == CameraMode.VIDEO && fb.subjectCount >= 1 && fb.action != GuidedAction.SWITCH_ULTRAWIDE ->
+        getString(R.string.karsa_camera_guide_people_prefix, fb.subjectCount, core)
       else -> core
     }
   }
@@ -1086,7 +1420,9 @@ class KarsaCameraActivity : ComponentActivity() {
   private fun switchMode(next: CameraMode, announce: Boolean, label: String) {
     currentMode = next
     KarsaCameraPrefs.setLastMode(prefs, next)
+    refreshRatioControlItems()
     updateModeChrome()
+    if (next == CameraMode.OBJECT_SCENE) objectModelErrorAnnounced = false
     if (next == CameraMode.VIDEO && !hasPermission(Manifest.permission.RECORD_AUDIO)) {
       permissionLauncher.launch(arrayOf(Manifest.permission.RECORD_AUDIO))
     }
@@ -1101,10 +1437,12 @@ class KarsaCameraActivity : ComponentActivity() {
     val isPro = currentMode == CameraMode.PRO_MANUAL
     val isObject = currentMode == CameraMode.OBJECT_SCENE
     val isVideo = currentMode == CameraMode.VIDEO
+    val isPortrait = currentMode == CameraMode.PORTRAIT
     proStripScroll.visibility = if (isPro) View.VISIBLE else View.GONE
-    objectChipRow.visibility = if (isObject) View.VISIBLE else View.GONE
-    processingControl.visibility = if (isVideo || isPro) View.GONE else View.VISIBLE
+    objectChipRow.visibility = if (isObject || isVideo) View.VISIBLE else View.GONE
+    processingControl.visibility = if (isVideo || isPro || isPortrait) View.GONE else View.VISIBLE
     timerControl.visibility = if (isVideo) View.GONE else View.VISIBLE
+    ratioControl.isEnabled = !isRecording
     shutterButton.text =
       when {
         isVideo && isRecording -> getString(R.string.karsa_camera_stop_record)
@@ -1165,6 +1503,8 @@ class KarsaCameraActivity : ComponentActivity() {
     isCapturing = true
     val rollSnapshot = currentRollDeg
     val hadExtension = activeExtensionMode != ExtensionMode.NONE
+    val isDocScan = currentMode == CameraMode.DOCUMENT_SCAN
+    val docGuard = lastDocTextGuardBox
     val name = CameraMediaStore.timestampName("IMG")
     val tempJpg = File(cacheDir, "$name.jpg")
     val jpgOptions = ImageCapture.OutputFileOptions.Builder(tempJpg).build()
@@ -1177,13 +1517,21 @@ class KarsaCameraActivity : ComponentActivity() {
         override fun onImageSaved(results: ImageCapture.OutputFileResults) {
           worker.execute {
             val report =
-              HybridImageProcessor.postProcessFile(
-                file = tempJpg,
-                rollDegrees = rollSnapshot,
-                enableAutoLevel = KarsaCameraPrefs.autoLevel(prefs),
-                enableSmartEnhance = KarsaCameraPrefs.smartEnhance(prefs),
-                hasOemExtension = hadExtension,
-              )
+              if (isDocScan) {
+                DocumentScanProcessor.processScannedDocument(
+                  file = tempJpg,
+                  rollDegrees = rollSnapshot,
+                  textGuardBox = docGuard,
+                )
+              } else {
+                HybridImageProcessor.postProcessFile(
+                  file = tempJpg,
+                  rollDegrees = rollSnapshot,
+                  enableAutoLevel = KarsaCameraPrefs.autoLevel(prefs),
+                  enableSmartEnhance = KarsaCameraPrefs.smartEnhance(prefs),
+                  hasOemExtension = hadExtension,
+                )
+              }
             val savedUri =
               if (externalImageCapture && externalOutputUri != null) {
                 writeToExternalUri(tempJpg, externalOutputUri!!)
@@ -1280,7 +1628,13 @@ class KarsaCameraActivity : ComponentActivity() {
           isStartingRecording = false
           return@postDelayed
         }
-        feedback.setRecordingMuted(true)
+        val guidanceMode = KarsaCameraPrefs.videoRecordingGuidance(prefs)
+        feedback.setRecordingState(true, guidanceMode)
+        ViewCompat.setAccessibilityLiveRegion(
+          statusBanner,
+          if (feedback.isAudioSuppressedForRecording()) ViewCompat.ACCESSIBILITY_LIVE_REGION_NONE
+          else ViewCompat.ACCESSIBILITY_LIVE_REGION_POLITE,
+        )
         feedback.vibrateStartStopVideo()
         val name = CameraMediaStore.timestampName("VID")
         val options =
@@ -1297,6 +1651,7 @@ class KarsaCameraActivity : ComponentActivity() {
                   isStartingRecording = false
                   isRecording = true
                   recordingStartedAtMs = SystemClock.elapsedRealtime()
+                  framingSession.reset()
                   updateModeChrome()
                   scheduleVideoTimer()
                 }
@@ -1305,7 +1660,8 @@ class KarsaCameraActivity : ComponentActivity() {
                   isRecording = false
                   isStartingRecording = false
                   activeRecording = null
-                  feedback.setRecordingMuted(false)
+                  feedback.setRecordingState(false, KarsaCameraPrefs.videoRecordingGuidance(prefs))
+                  ViewCompat.setAccessibilityLiveRegion(statusBanner, ViewCompat.ACCESSIBILITY_LIVE_REGION_POLITE)
                   feedback.vibrateStartStopVideo()
                   updateModeChrome()
                   if (!event.hasError()) {
@@ -1359,9 +1715,26 @@ class KarsaCameraActivity : ComponentActivity() {
 
   private fun applyLensSelection(index: Int, announce: Boolean) {
     val stop = lensStops.getOrNull(index) ?: return
-    val prev = lensStops.getOrNull(selectedStopIndex)
+    val prevIndex = selectedStopIndex
+    val prev = lensStops.getOrNull(prevIndex)
+    val extTransition =
+      currentMode != CameraMode.VIDEO &&
+        currentMode != CameraMode.PORTRAIT &&
+        activeProcessingOption != ProcessingModeOption.NONE &&
+        shouldSuppressExtensionForStop(prev) != shouldSuppressExtensionForStop(stop)
+    val needsRebind =
+      prev == null ||
+        prev.targetCameraId != stop.targetCameraId ||
+        prev.usesPhysicalBinding != stop.usesPhysicalBinding ||
+        extTransition
+    if (isRecording && needsRebind) {
+      lensControl.setSelectedIndex(prevIndex, notify = false)
+      if (announce) {
+        feedback.speak(getString(R.string.karsa_camera_lens_switch_blocked_recording), lensControl)
+      }
+      return
+    }
     selectedStopIndex = index
-    val needsRebind = prev == null || prev.cameraSelector != stop.cameraSelector || prev.isStandaloneCamera != stop.isStandaloneCamera
     if (needsRebind) {
       bindSession()
     } else {
@@ -1378,7 +1751,7 @@ class KarsaCameraActivity : ComponentActivity() {
   private fun applyCurrentZoomRatio() {
     val stop = lensStops.getOrNull(selectedStopIndex) ?: return
     val cam = activeCamera ?: return
-    val ratio = if (stop.isStandaloneCamera) 1f else stop.zoomRatio
+    val ratio = if (stop.usesPhysicalBinding || stop.isStandaloneCamera) 1f else stop.zoomRatio
     val state = cam.cameraInfo.zoomState.value
     val clamped = if (state != null) ratio.coerceIn(state.minZoomRatio, state.maxZoomRatio) else ratio
     cam.cameraControl.setZoomRatio(clamped)
@@ -1501,6 +1874,7 @@ class KarsaCameraActivity : ComponentActivity() {
           if (isDestroyed) return@post
           if (result.isSuccess) {
             objectDetector.resetFailure()
+            objectModelErrorAnnounced = false
             showStatus(getString(R.string.karsa_camera_model_ready))
             feedback.speak(getString(R.string.karsa_camera_model_ready), statusBanner)
           } else {
@@ -1513,6 +1887,9 @@ class KarsaCameraActivity : ComponentActivity() {
   }
 
   private fun showTargetObjectDialog() {
+    if (currentMode == CameraMode.VIDEO && !ObjectModelManager.isDownloaded(this)) {
+      ensureObjectModelReady()
+    }
     val labels = CocoObjectLabels.QUICK_KEYS.map { CocoObjectLabels.displayName(it) }
     val input =
       EditText(this).apply {
@@ -1673,9 +2050,94 @@ class KarsaCameraActivity : ComponentActivity() {
       setStroke(dp(3), if (recording) Color.WHITE else COLOR_ACCENT)
     }
 
+  private fun setupOrientationListener() {
+    orientationListener =
+      object : OrientationEventListener(this) {
+        override fun onOrientationChanged(orientation: Int) {
+          val snapped = CameraAspectRatioMath.snapOrientationToSurfaceRotation(orientation, deviceRotation)
+          if (snapped == deviceRotation) return
+          val wasLandscape = CameraAspectRatioMath.isLandscapeRotation(deviceRotation)
+          val nowLandscape = CameraAspectRatioMath.isLandscapeRotation(snapped)
+          deviceRotation = snapped
+          imageCaptureUseCase?.targetRotation = snapped
+          videoCaptureUseCase?.targetRotation = snapped
+          analysisUseCase?.targetRotation = snapped
+          if (wasLandscape != nowLandscape && !isRecording && !isCapturing) {
+            refreshRatioControlItems()
+            updatePreviewContainerLayout()
+            if (cameraProvider != null) bindSession()
+          }
+        }
+      }
+  }
+
+  private fun currentDisplayRotation(): Int =
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+      display?.rotation ?: Surface.ROTATION_0
+    } else {
+      @Suppress("DEPRECATION")
+      windowManager.defaultDisplay.rotation
+    }
+
+  private fun refreshRatioControlItems() {
+    if (!::ratioControl.isInitialized) return
+    val labels = AspectRatioOption.entries.map { ratioLabel(it) }
+    ratioControl.setItems(labels, AspectRatioOption.entries.indexOf(activeAspectRatio).coerceAtLeast(0))
+  }
+
+  private fun ratioLabel(opt: AspectRatioOption): String {
+    val landscape = CameraAspectRatioMath.isLandscapeRotation(deviceRotation)
+    return when (opt) {
+      AspectRatioOption.AUTO -> {
+        val eff = CameraAspectRatioMath.effectiveRatio(opt, currentMode)
+        getString(R.string.karsa_camera_ratio_auto, CameraAspectRatioMath.shortRatioToken(eff, landscape))
+      }
+      AspectRatioOption.RATIO_4_3 -> CameraAspectRatioMath.shortRatioToken(opt, landscape)
+      AspectRatioOption.RATIO_16_9 -> CameraAspectRatioMath.shortRatioToken(opt, landscape)
+      AspectRatioOption.RATIO_4_5 ->
+        getString(R.string.karsa_camera_ratio_portrait, CameraAspectRatioMath.shortRatioToken(opt, landscape))
+      AspectRatioOption.RATIO_1_1 -> getString(R.string.karsa_camera_ratio_square)
+      AspectRatioOption.RATIO_FULL -> getString(R.string.karsa_camera_ratio_full)
+    }
+  }
+
+  private fun updatePreviewContainerLayout() {
+    if (!::viewfinderFrame.isInitialized || !::previewFrameContainer.isInitialized) return
+    val parentW = viewfinderFrame.width
+    val parentH = viewfinderFrame.height
+    if (parentW <= 0 || parentH <= 0) return
+    val (num, den) =
+      CameraAspectRatioMath.viewportDimensions(
+        option = activeAspectRatio,
+        mode = currentMode,
+        isLandscape = CameraAspectRatioMath.isLandscapeRotation(deviceRotation),
+        screenW = parentW,
+        screenH = parentH,
+      )
+    val targetRatio = num.toFloat() / den.coerceAtLeast(1).toFloat()
+    val parentRatio = parentW.toFloat() / parentH.toFloat()
+    val w: Int
+    val h: Int
+    if (targetRatio > parentRatio) {
+      w = parentW
+      h = (parentW / targetRatio).toInt().coerceAtLeast(1)
+    } else {
+      h = parentH
+      w = (parentH * targetRatio).toInt().coerceAtLeast(1)
+    }
+    val lp = previewFrameContainer.layoutParams as FrameLayout.LayoutParams
+    if (lp.width != w || lp.height != h) {
+      lp.width = w
+      lp.height = h
+      lp.gravity = Gravity.CENTER
+      previewFrameContainer.layoutParams = lp
+    }
+  }
+
   private fun modeLabel(mode: CameraMode): String =
     when (mode) {
       CameraMode.SELFIE_GROUP -> getString(R.string.karsa_camera_mode_selfie_group)
+      CameraMode.PORTRAIT -> getString(R.string.karsa_camera_mode_portrait)
       CameraMode.OBJECT_SCENE -> getString(R.string.karsa_camera_mode_object_scene)
       CameraMode.DOCUMENT_SCAN -> getString(R.string.karsa_camera_mode_document)
       CameraMode.PRO_MANUAL -> getString(R.string.karsa_camera_mode_pro)
@@ -1736,5 +2198,14 @@ class KarsaCameraActivity : ComponentActivity() {
     const val VIDEO_SPEECH_GUARD_MS = 900L
     const val COLOR_SURFACE = 0xFF1C1C1E.toInt()
     const val COLOR_ACCENT = 0xFFFFD60A.toInt()
+
+    fun defaultVisibleModes(): List<CameraMode> =
+      listOf(
+        CameraMode.SELFIE_GROUP,
+        CameraMode.OBJECT_SCENE,
+        CameraMode.DOCUMENT_SCAN,
+        CameraMode.PRO_MANUAL,
+        CameraMode.VIDEO,
+      )
   }
 }

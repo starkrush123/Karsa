@@ -208,10 +208,13 @@ jobs:
                   "Landroidx/work/OverwritingInputMerger;",
                   "Lcom/google/mlkit/vision/digitalink/recognition/internal/DigitalInkRecognitionRegistrar;",
                   "Lcom/google/mlkit/nl/translate/NaturalLanguageTranslateRegistrar;",
+                  "Lcom/google/mediapipe/tasks/vision/objectdetector/ObjectDetector;",
               ]
           found = set()
+          found_methods = set()
           current = None
           pending_init = False
+          pending_method = None
           with open(dex_path, "r", encoding="utf-8", errors="ignore") as f:
               for line in f:
                   s = line.strip()
@@ -219,15 +222,25 @@ jobs:
                       parts = s.split("'")
                       current = parts[1] if len(parts) >= 2 else None
                       pending_init = False
-                  elif current and s.startswith("name") and "'<init>'" in s:
-                      pending_init = True
-                  elif current and pending_init and s.startswith("type"):
-                      if "'()V'" in s:
+                      pending_method = None
+                  elif current and s.startswith("name"):
+                      if "'<init>'" in s:
+                          pending_init = True
+                      parts = s.split("'")
+                      pending_method = parts[1] if len(parts) >= 2 else None
+                  elif current and s.startswith("type"):
+                      if pending_init and "'()V'" in s:
                           found.add(current)
+                      if pending_method:
+                          found_methods.add((current, pending_method))
                       pending_init = False
+                      pending_method = None
           missing = [c for c in required if c not in found]
+          if variant != "wear-full":
+              if ("Lcom/google/common/flogger/FluentLogger;", "forEnclosingClass") not in found_methods:
+                  missing.append("Lcom/google/common/flogger/FluentLogger;->forEnclosingClass")
           if missing:
-              print("Missing no-arg <init>()V constructors in release DEX:", file=sys.stderr)
+              print("Missing reflective constructors or kept methods in release DEX:", file=sys.stderr)
               for c in missing:
                   print("  -", c, file=sys.stderr)
               sys.exit(1)

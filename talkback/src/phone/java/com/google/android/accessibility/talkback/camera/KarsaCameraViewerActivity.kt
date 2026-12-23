@@ -61,6 +61,7 @@ class KarsaCameraViewerActivity : ComponentActivity() {
   private lateinit var describeButton: Button
   private lateinit var shareButton: Button
   private lateinit var deleteButton: Button
+  private lateinit var exportPdfButton: Button
   private lateinit var openGalleryButton: Button
 
   private val deleteLauncher =
@@ -154,8 +155,10 @@ class KarsaCameraViewerActivity : ComponentActivity() {
         layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(8) }
       }
     deleteButton = actionButton(getString(R.string.karsa_camera_viewer_delete)) { confirmDelete() }
+    exportPdfButton = actionButton(getString(R.string.karsa_camera_viewer_export_pdf)) { showPdfOptions() }
     openGalleryButton = actionButton(getString(R.string.karsa_camera_viewer_open_gallery)) { openInGallery() }
     row2.addView(deleteButton, LinearLayout.LayoutParams(0, dp(50), 1f).apply { rightMargin = dp(4) })
+    row2.addView(exportPdfButton, LinearLayout.LayoutParams(0, dp(50), 1f).apply { leftMargin = dp(4); rightMargin = dp(4) })
     row2.addView(openGalleryButton, LinearLayout.LayoutParams(0, dp(50), 1f).apply { leftMargin = dp(4) })
     root.addView(row2)
 
@@ -193,6 +196,7 @@ class KarsaCameraViewerActivity : ComponentActivity() {
     emptyView.visibility = if (hasItems) View.GONE else View.VISIBLE
     previewImage.visibility = if (hasItems) View.VISIBLE else View.GONE
     describeButton.isEnabled = hasItems && !items[currentIndex].isVideo
+    exportPdfButton.isEnabled = hasItems && !items[currentIndex].isVideo
     shareButton.isEnabled = hasItems
     deleteButton.isEnabled = hasItems
     openGalleryButton.isEnabled = hasItems
@@ -282,6 +286,59 @@ class KarsaCameraViewerActivity : ComponentActivity() {
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
         val request = MediaStore.createDeleteRequest(contentResolver, listOf(item.uri))
         deleteLauncher.launch(IntentSenderRequest.Builder(request.intentSender).build())
+      }
+    }
+  }
+
+  private fun showPdfOptions() {
+    val item = items.getOrNull(currentIndex) ?: return
+    if (item.isVideo) return
+    val options =
+      arrayOf(
+        getString(R.string.karsa_camera_viewer_save_pdf),
+        getString(R.string.karsa_camera_viewer_share_pdf),
+      )
+    AlertDialog.Builder(this)
+      .setTitle(R.string.karsa_camera_viewer_export_pdf)
+      .setItems(options) { _, which ->
+        if (which == 0) saveCurrentAsPdf(item) else shareCurrentAsPdf(item)
+      }
+      .setNegativeButton(android.R.string.cancel, null)
+      .show()
+  }
+
+  private fun saveCurrentAsPdf(item: SavedMediaItem) {
+    worker.execute {
+      val savedUri = CameraMediaStore.savePhotoAsPdf(this, item.uri, item.displayName)
+      handler.post {
+        val msg =
+          getString(
+            if (savedUri != null) R.string.karsa_camera_viewer_pdf_saved
+            else R.string.karsa_camera_viewer_pdf_failed
+          )
+        LiveRecognition.speak(msg, true)
+        previewImage.announceForAccessibility(msg)
+      }
+    }
+  }
+
+  private fun shareCurrentAsPdf(item: SavedMediaItem) {
+    worker.execute {
+      val pdfUri = CameraMediaStore.exportPhotoToPdfCache(this, item.uri, item.displayName)
+      handler.post {
+        if (pdfUri == null) {
+          val msg = getString(R.string.karsa_camera_viewer_pdf_failed)
+          LiveRecognition.speak(msg, true)
+          previewImage.announceForAccessibility(msg)
+          return@post
+        }
+        val intent =
+          Intent(Intent.ACTION_SEND).apply {
+            type = "application/pdf"
+            putExtra(Intent.EXTRA_STREAM, pdfUri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+          }
+        startActivity(Intent.createChooser(intent, getString(R.string.karsa_camera_viewer_share_pdf)))
       }
     }
   }

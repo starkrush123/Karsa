@@ -19,6 +19,7 @@ package com.google.android.accessibility.talkback.camera
 import android.content.Context
 import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
+import android.os.Build
 import android.util.Log
 import androidx.camera.camera2.interop.Camera2Interop
 import androidx.camera.core.CameraInfo
@@ -47,6 +48,8 @@ internal data class CameraLensOption(
   val physicalCameraId: String? = null,
   val isStandaloneCamera: Boolean = false,
   val minFocusDistanceDiopters: Float = 0f,
+  val targetCameraId: String = "",
+  val usesPhysicalBinding: Boolean = false,
 ) {
   fun shortRatioLabel(): String = formatZoomRatio(zoomRatio)
 
@@ -99,6 +102,17 @@ internal object CameraLensCatalog {
     }
   }
 
+  /** Returns true when a lens must bind directly instead of using logical zoom ratios. */
+  fun shouldUsePhysicalBinding(
+    ratio: Float,
+    kind: LensKind,
+    logicalMinZoom: Float,
+    logicalMaxZoom: Float,
+  ): Boolean {
+    if (kind == LensKind.MACRO) return true
+    return ratio < logicalMinZoom - 0.05f || ratio > logicalMaxZoom + 0.05f
+  }
+
   /**
    * Pure builder for the ordered adjustable lens/zoom stops.
    * Deduplicates stops within [RATIO_DEDUPE_EPSILON] while preserving distinct macro/physical lenses.
@@ -119,7 +133,8 @@ internal object CameraLensCatalog {
       if (result.size >= MAX_STOPS) return
       val duplicate =
         result.any { existing ->
-          existing.isStandaloneCamera == candidate.isStandaloneCamera &&
+          existing.usesPhysicalBinding == candidate.usesPhysicalBinding &&
+            existing.isStandaloneCamera == candidate.isStandaloneCamera &&
             existing.kind == candidate.kind &&
             abs(existing.zoomRatio - candidate.zoomRatio) < RATIO_DEDUPE_EPSILON
         }
@@ -222,30 +237,36 @@ internal object CameraLensCatalog {
     stepMode: ZoomStepMode,
   ): List<CameraLensOption> {
     if (primary == null) return emptyList()
-    val zoomState = primary.zoomState.value
-    val minZoom = zoomState?.minZoomRatio ?: 1f
-    val maxZoom = zoomState?.maxZoomRatio ?: 1f
+    val primarySelector = primary.cameraSelector
+    val primaryId = safeCameraId(primary).orEmpty()
     val cameraManager = context.getSystemService(CameraManager::class.java)
+    val (minZoom, maxZoom) = resolveLogicalZoomRange(primary)
+    val primaryAngleFactor = if (primaryId.isNotEmpty()) estimateAngleFactor(cameraManager, primaryId) else null
 
     val physical = mutableListOf<CameraLensOption>()
     val seenPhysicalIds = mutableSetOf<String>()
 
     if (primary.isLogicalMultiCameraSupported) {
       for (info in primary.physicalCameraInfos) {
-        val ratio = info.intrinsicZoomRatio.coerceAtLeast(0.4f)
         val cameraId = safeCameraId(info)
         if (cameraId != null && !seenPhysicalIds.add(cameraId)) continue
+        val intrinsic = info.intrinsicZoomRatio
+        val ratio = resolveIntrinsicRatio(intrinsic, primaryAngleFactor, cameraId, cameraManager)
         val minFocus = cameraId?.let { readMinFocusDistance(cameraManager, it) } ?: 0f
         val kind = classifyLens(facing, ratio, minFocus)
+        val physicalBind = shouldUsePhysicalBinding(ratio, kind, minZoom, maxZoom)
         physical.add(
           CameraLensOption(
             id = "phys-${cameraId ?: ratio}-$facing",
             zoomRatio = ratio,
             kind = kind,
             facing = facing,
-            cameraSelector = primary.cameraSelector,
+            cameraSelector = if (physicalBind) info.cameraSelector else primarySelector,
             physicalCameraId = cameraId,
+            isStandaloneCamera = physicalBind,
             minFocusDistanceDiopters = minFocus,
+            targetCameraId = if (physicalBind) (cameraId ?: primaryId) else primaryId,
+            usesPhysicalBinding = physicalBind,
           )
         )
       }
@@ -253,31 +274,88 @@ internal object CameraLensCatalog {
 
     // Add standalone CameraX cameras that are not part of the logical primary camera.
     val standalone = mutableListOf<CameraLensOption>()
-    val primaryId = safeCameraId(primary)
     for (info in allFacingInfos) {
       val infoId = safeCameraId(info)
       if (infoId == primaryId || (infoId != null && seenPhysicalIds.contains(infoId))) continue
       val minFocus = infoId?.let { readMinFocusDistance(cameraManager, it) } ?: 0f
-      val intrinsic = info.intrinsicZoomRatio.coerceAtLeast(0.4f)
-      val kind = classifyLens(facing, intrinsic, minFocus)
+      val ratio = resolveIntrinsicRatio(info.intrinsicZoomRatio, primaryAngleFactor, infoId, cameraManager)
+      val kind = classifyLens(facing, ratio, minFocus)
       standalone.add(
         CameraLensOption(
           id = "cam-${infoId ?: standalone.size}-$facing",
-          zoomRatio = intrinsic,
+          zoomRatio = ratio,
           kind = kind,
           facing = facing,
           cameraSelector = info.cameraSelector,
           physicalCameraId = infoId,
           isStandaloneCamera = true,
           minFocusDistanceDiopters = minFocus,
+          targetCameraId = infoId.orEmpty(),
+          usesPhysicalBinding = true,
         )
       )
     }
 
     val stops = buildZoomSteps(facing, minZoom, maxZoom, physical, standalone, stepMode)
-    // Ensure every stop carries a usable CameraSelector for binding.
+    // Ensure synthetic logical/digital stops carry the logical primary selector and camera ID.
     return stops.map { stop ->
-      if (stop.cameraSelector != null) stop else stop.copy(cameraSelector = primary.cameraSelector)
+      if (stop.cameraSelector != null && stop.targetCameraId.isNotEmpty()) {
+        stop
+      } else {
+        stop.copy(
+          cameraSelector = stop.cameraSelector ?: primarySelector,
+          targetCameraId = stop.targetCameraId.ifEmpty { primaryId },
+        )
+      }
+    }
+  }
+
+  private fun resolveLogicalZoomRange(primary: CameraInfo): Pair<Float, Float> {
+    val zoomState = primary.zoomState.value
+    var minZoom = zoomState?.minZoomRatio ?: 1f
+    var maxZoom = zoomState?.maxZoomRatio ?: 1f
+    if (zoomState == null || (abs(minZoom - 1f) < 0.01f && abs(maxZoom - 1f) < 0.01f)) {
+      val chars = runCatching { Camera2Interop.getCameraCharacteristics(primary) }.getOrNull()
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        chars?.get(CameraCharacteristics.CONTROL_ZOOM_RATIO_RANGE)?.let { range ->
+          minZoom = range.lower
+          maxZoom = range.upper
+        }
+      } else {
+        val maxDigital = chars?.get(CameraCharacteristics.SCALER_AVAILABLE_MAX_DIGITAL_ZOOM) ?: 1f
+        minZoom = 1f
+        maxZoom = maxDigital.coerceAtLeast(1f)
+      }
+    }
+    return Pair(minZoom.coerceAtLeast(0.4f), maxZoom.coerceAtLeast(minZoom.coerceAtLeast(0.4f)))
+  }
+
+  private fun resolveIntrinsicRatio(
+    intrinsic: Float,
+    primaryAngleFactor: Float?,
+    cameraId: String?,
+    manager: CameraManager?,
+  ): Float {
+    if (abs(intrinsic - 1f) > RATIO_DEDUPE_EPSILON) return intrinsic.coerceAtLeast(0.4f)
+    if (primaryAngleFactor != null && cameraId != null && manager != null) {
+      val factor = estimateAngleFactor(manager, cameraId)
+      if (factor != null && primaryAngleFactor > 0f) {
+        return (factor / primaryAngleFactor).coerceAtLeast(0.4f)
+      }
+    }
+    return intrinsic.coerceAtLeast(0.4f)
+  }
+
+  private fun estimateAngleFactor(manager: CameraManager?, cameraId: String): Float? {
+    if (manager == null) return null
+    return try {
+      val chars = manager.getCameraCharacteristics(cameraId)
+      val focal = chars.get(CameraCharacteristics.LENS_INFO_AVAILABLE_FOCAL_LENGTHS)?.firstOrNull() ?: return null
+      val sensor = chars.get(CameraCharacteristics.SENSOR_INFO_PHYSICAL_SIZE) ?: return null
+      if (focal <= 0f || sensor.width <= 0f) return null
+      focal / sensor.width
+    } catch (_: Exception) {
+      null
     }
   }
 

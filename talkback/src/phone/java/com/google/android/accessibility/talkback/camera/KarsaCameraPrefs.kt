@@ -25,6 +25,7 @@ import com.google.android.accessibility.utils.SharedPreferencesUtils
 /** Shooting modes offered by the adjustable mode switcher in Karsa Camera. */
 internal enum class CameraMode {
   SELFIE_GROUP,
+  PORTRAIT,
   OBJECT_SCENE,
   DOCUMENT_SCAN,
   PRO_MANUAL,
@@ -78,8 +79,19 @@ internal enum class TimerOption(val seconds: Int) {
 }
 
 internal enum class AspectRatioOption {
+  AUTO,
   RATIO_4_3,
   RATIO_16_9,
+  RATIO_4_5,
+  RATIO_1_1,
+  RATIO_FULL,
+}
+
+internal enum class VideoRecordingGuidanceMode {
+  ADAPTIVE,
+  HAPTICS_ONLY,
+  ALWAYS_SPOKEN,
+  OFF,
 }
 
 /** SharedPreferences keys and typed accessors for Karsa Camera settings. */
@@ -98,6 +110,8 @@ internal object KarsaCameraPrefs {
   const val KEY_VOLUME_KEYS = "pref_karsa_camera_volume_keys"
   const val KEY_VISUAL_GRID = "pref_karsa_camera_visual_grid"
   const val KEY_VIDEO_QUALITY = "pref_karsa_camera_video_quality"
+  const val KEY_VIDEO_RECORDING_GUIDANCE = "pref_karsa_camera_video_recording_guidance"
+  const val KEY_VIDEO_AUTO_RECORD = "pref_karsa_camera_video_auto_record"
   const val KEY_LAST_MODE = "pref_karsa_camera_last_mode"
   const val KEY_LAST_FACING_FRONT = "pref_karsa_camera_last_facing_front"
   const val KEY_FLASH_OPTION = "pref_karsa_camera_flash"
@@ -143,6 +157,12 @@ internal object KarsaCameraPrefs {
   fun videoQuality(prefs: SharedPreferences): VideoQualityOption =
     enumByName(prefs.getString(KEY_VIDEO_QUALITY, null), VideoQualityOption.FHD_1080P)
 
+  fun videoRecordingGuidance(prefs: SharedPreferences): VideoRecordingGuidanceMode =
+    enumByName(prefs.getString(KEY_VIDEO_RECORDING_GUIDANCE, null), VideoRecordingGuidanceMode.ADAPTIVE)
+
+  fun videoAutoRecord(prefs: SharedPreferences): AutoCaptureMode =
+    enumByName(prefs.getString(KEY_VIDEO_AUTO_RECORD, null), AutoCaptureMode.OFF)
+
   fun lastMode(prefs: SharedPreferences): CameraMode =
     enumByName(prefs.getString(KEY_LAST_MODE, null), CameraMode.SELFIE_GROUP)
 
@@ -178,7 +198,7 @@ internal object KarsaCameraPrefs {
   }
 
   fun aspectRatio(prefs: SharedPreferences): AspectRatioOption =
-    enumByName(prefs.getString(KEY_ASPECT_RATIO, null), AspectRatioOption.RATIO_4_3)
+    enumByName(prefs.getString(KEY_ASPECT_RATIO, null), AspectRatioOption.AUTO)
 
   fun setAspectRatio(prefs: SharedPreferences, option: AspectRatioOption) {
     prefs.edit { putString(KEY_ASPECT_RATIO, option.name) }

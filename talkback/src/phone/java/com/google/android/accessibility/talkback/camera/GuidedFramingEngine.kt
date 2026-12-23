@@ -208,6 +208,7 @@ internal object GuidedFramingEngine {
     height: Int,
     targetLabel: String? = null,
     rollDegrees: Float = 0f,
+    isFrontCamera: Boolean = false,
   ): FramingFeedback {
     if (width <= 0 || height <= 0 || objects.isEmpty()) {
       return FramingFeedback(
@@ -228,16 +229,24 @@ internal object GuidedFramingEngine {
       return FramingFeedback(GuidedAction.TARGET_NOT_FOUND, 0f, false, 0, subjectLabel = targetLabel)
     }
 
+    fun mappedBox(obj: DetectedObjectBox): TextBox {
+      val rawLeft = obj.left.coerceIn(0, width)
+      val rawRight = obj.right.coerceIn(0, width)
+      val left = if (isFrontCamera) width - rawRight else rawLeft
+      val right = if (isFrontCamera) width - rawLeft else rawRight
+      return TextBox(left, obj.top.coerceIn(0, height), right, obj.bottom.coerceIn(0, height))
+    }
+
     val frameArea = width.toFloat() * height
     val best =
       filtered.maxByOrNull { obj ->
-        val box = TextBox(obj.left, obj.top, obj.right, obj.bottom)
+        val box = mappedBox(obj)
         val center = computeCenterScore(box, width, height)
         val areaFrac = (obj.area / frameArea).coerceAtMost(0.5f)
         obj.score * 0.45f + center * 0.35f + areaFrac * 0.4f
       } ?: return FramingFeedback(GuidedAction.NO_SUBJECT, 0f, false, 0)
 
-    val box = TextBox(best.left.coerceIn(0, width), best.top.coerceIn(0, height), best.right.coerceIn(0, width), best.bottom.coerceIn(0, height))
+    val box = mappedBox(best)
     val areaFrac = (box.width.toFloat() * box.height) / frameArea
     val marginX = width * EDGE_MARGIN_FRACTION
     val marginY = height * EDGE_MARGIN_FRACTION

@@ -16,6 +16,7 @@
 
 package com.google.android.accessibility.talkback.camera
 
+import android.app.AlertDialog
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
@@ -33,6 +34,7 @@ import android.widget.TextView
 import androidx.core.view.AccessibilityDelegateCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import com.google.android.accessibility.talkback.R
 import kotlin.math.abs
 
 /**
@@ -182,8 +184,35 @@ internal class AdjustableCameraControl(
     when (keyCode) {
       KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_DPAD_UP -> step(forward = true)
       KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_DOWN -> step(forward = false)
+      KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_DPAD_CENTER -> {
+        if (items.size > 1) {
+          showPickerDialog()
+          true
+        } else {
+          super.onKeyDown(keyCode, event)
+        }
+      }
       else -> super.onKeyDown(keyCode, event)
     }
+
+  /** Opens a single-choice dialog so TalkBack double-tap or Enter can jump straight to any option. */
+  fun showPickerDialog() {
+    if (items.size <= 1) return
+    AlertDialog.Builder(context)
+      .setTitle(controlLabel)
+      .setSingleChoiceItems(items.toTypedArray(), selectedIndex) { dialog, which ->
+        if (which in items.indices) {
+          selectedIndex = which
+          updateVisuals()
+          ViewCompat.setStateDescription(this, items[selectedIndex])
+          sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_SELECTED)
+          listener?.invoke(selectedIndex, items[selectedIndex], true)
+        }
+        dialog.dismiss()
+      }
+      .setNegativeButton(android.R.string.cancel, null)
+      .show()
+  }
 
   override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
     super.onSizeChanged(w, h, oldw, oldh)
@@ -267,13 +296,22 @@ internal class AdjustableCameraControl(
       info.contentDescription = controlLabel
       info.stateDescription = items.getOrNull(selectedIndex).orEmpty()
       if (items.size > 1) {
-        info.rangeInfo =
-          AccessibilityNodeInfoCompat.RangeInfoCompat.obtain(
-            AccessibilityNodeInfoCompat.RangeInfoCompat.RANGE_TYPE_INT,
-            0f,
-            items.lastIndex.toFloat(),
-            selectedIndex.toFloat(),
+        // Omit rangeInfo for wrap-around controls so TalkBack does not block stepping at the ends.
+        if (!wrapAround) {
+          info.rangeInfo =
+            AccessibilityNodeInfoCompat.RangeInfoCompat.obtain(
+              AccessibilityNodeInfoCompat.RangeInfoCompat.RANGE_TYPE_INT,
+              0f,
+              items.lastIndex.toFloat(),
+              selectedIndex.toFloat(),
+            )
+        }
+        info.addAction(
+          AccessibilityNodeInfoCompat.AccessibilityActionCompat(
+            AccessibilityNodeInfoCompat.ACTION_CLICK,
+            context.getString(R.string.karsa_camera_choose_option),
           )
+        )
         if (selectedIndex < items.lastIndex || wrapAround) {
           info.addAction(AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_SCROLL_FORWARD)
         }
@@ -285,6 +323,14 @@ internal class AdjustableCameraControl(
 
     override fun performAccessibilityAction(host: View, action: Int, args: Bundle?): Boolean =
       when (action) {
+        AccessibilityNodeInfo.ACTION_CLICK -> {
+          if (items.size > 1) {
+            showPickerDialog()
+            true
+          } else {
+            super.performAccessibilityAction(host, action, args)
+          }
+        }
         AccessibilityNodeInfo.ACTION_SCROLL_FORWARD -> step(forward = true, fromUser = true)
         AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD -> step(forward = false, fromUser = true)
         else -> super.performAccessibilityAction(host, action, args)

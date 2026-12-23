@@ -18,6 +18,7 @@ package com.google.android.accessibility.talkback.camera
 
 import androidx.camera.core.CameraSelector
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -56,5 +57,24 @@ class CameraLensCatalogTest {
     )
     val stops = CameraLensCatalog.buildZoomSteps(CameraSelector.LENS_FACING_BACK, 1f, 8f, physical, emptyList(), ZoomStepMode.PHYSICAL_ONLY)
     assertEquals(1, stops.size)
+  }
+
+  @Test
+  fun physicalBindingUsedOutsideLogicalZoomOrForMacro() {
+    assertTrue(CameraLensCatalog.shouldUsePhysicalBinding(0.5f, LensKind.ULTRA_WIDE, logicalMinZoom = 1.0f, logicalMaxZoom = 10.0f))
+    assertTrue(CameraLensCatalog.shouldUsePhysicalBinding(5.0f, LensKind.TELEPHOTO, logicalMinZoom = 1.0f, logicalMaxZoom = 3.0f))
+    assertTrue(CameraLensCatalog.shouldUsePhysicalBinding(1.0f, LensKind.MACRO, logicalMinZoom = 0.5f, logicalMaxZoom = 10.0f))
+    assertFalse(CameraLensCatalog.shouldUsePhysicalBinding(0.6f, LensKind.ULTRA_WIDE, logicalMinZoom = 0.5f, logicalMaxZoom = 10.0f))
+    assertFalse(CameraLensCatalog.shouldUsePhysicalBinding(3.0f, LensKind.TELEPHOTO, logicalMinZoom = 0.5f, logicalMaxZoom = 10.0f))
+  }
+
+  @Test
+  fun keepsDistinctPhysicalStopAtSameZoomRatio() {
+    val physical = listOf(
+      CameraLensOption("logical-main", 1.0f, LensKind.MAIN, CameraSelector.LENS_FACING_BACK, usesPhysicalBinding = false),
+      CameraLensOption("phys-main", 1.0f, LensKind.MAIN, CameraSelector.LENS_FACING_BACK, isStandaloneCamera = true, usesPhysicalBinding = true),
+    )
+    val stops = CameraLensCatalog.buildZoomSteps(CameraSelector.LENS_FACING_BACK, 1f, 4f, physical, emptyList(), ZoomStepMode.PHYSICAL_ONLY)
+    assertEquals(2, stops.size)
   }
 }

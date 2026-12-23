@@ -72,6 +72,13 @@ class GuidedFramingEngineTest {
   }
 
   @Test
+  fun frontCameraFlipsObjectHorizontalGuidance() {
+    val objects = listOf(DetectedObjectBox("cup", 0.9f, 5, 180, 220, 420))
+    val fb = GuidedFramingEngine.evaluateObjects(objects, 640, 640, isFrontCamera = true)
+    assertEquals(GuidedAction.MOVE_RIGHT, fb.action)
+  }
+
+  @Test
   fun countdownTriggersAfterThreeSeconds() {
     val controller = FramingSessionController()
     val ready = FramingFeedback(GuidedAction.READY, 1f, true, 1)

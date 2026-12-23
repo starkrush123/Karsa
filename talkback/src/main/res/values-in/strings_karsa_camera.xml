@@ -22,12 +22,20 @@
     <string name="karsa_camera_ctrl_timer">Timer</string>
     <string name="karsa_camera_ctrl_ratio">Rasio aspek</string>
     <string name="karsa_camera_ctrl_announced"><xliff:g id="control" example="Mode">%1$s</xliff:g>: <xliff:g id="value" example="Video">%2$s</xliff:g></string>
+    <string name="karsa_camera_choose_option">Pilih opsi</string>
 
     <string name="karsa_camera_mode_selfie_group">Selfie dan grup</string>
+    <string name="karsa_camera_mode_portrait">Potret</string>
     <string name="karsa_camera_mode_object_scene">Objek dan pemandangan</string>
     <string name="karsa_camera_mode_document">Pindai dokumen</string>
     <string name="karsa_camera_mode_pro">Pro manual</string>
     <string name="karsa_camera_mode_video">Video</string>
+    <string name="karsa_camera_portrait_unavailable">Mode Potret tidak didukung di kamera ini. Beralih ke Selfie dan grup.</string>
+
+    <string name="karsa_camera_ratio_auto">Otomatis (<xliff:g id="ratio" example="3:4">%1$s</xliff:g>)</string>
+    <string name="karsa_camera_ratio_portrait"><xliff:g id="ratio" example="4:5">%1$s</xliff:g> Potret</string>
+    <string name="karsa_camera_ratio_square">1:1 Persegi</string>
+    <string name="karsa_camera_ratio_full">Penuh</string>
 
     <string name="karsa_camera_lens_macro">Makro</string>
     <string name="karsa_camera_lens_ultrawide">Ultra-lebar</string>
@@ -75,6 +83,9 @@
     <string name="karsa_camera_guide_people_prefix"><xliff:g id="count" example="2">%1$d</xliff:g> orang. <xliff:g id="instruction" example="Tahan posisi">%2$s</xliff:g></string>
     <string name="karsa_camera_guide_object_prefix"><xliff:g id="object" example="Gelas">%1$s</xliff:g>. <xliff:g id="instruction" example="Tahan posisi">%2$s</xliff:g></string>
     <string name="karsa_camera_ready_countdown">Tahan posisi, memotret dalam <xliff:g id="seconds" example="3">%1$d</xliff:g></string>
+    <string name="karsa_camera_video_ready_countdown">Tahan posisi, mulai merekam dalam <xliff:g id="seconds" example="3">%1$d</xliff:g></string>
+    <string name="karsa_camera_lens_switch_blocked_recording">Tidak dapat mengganti lensa fisik saat merekam</string>
+    <string name="karsa_camera_video_guidance_limited">Panduan bingkai langsung tidak tersedia pada resolusi video ini di perangkat ini.</string>
 
     <string name="karsa_camera_photo_saved">Foto tersimpan</string>
     <string name="karsa_camera_photo_saved_confirm">Foto siap. Pilih Gunakan ini atau Ambil lagi.</string>
@@ -103,6 +114,11 @@
     <string name="karsa_camera_viewer_describe">Deskripsikan dengan AI Karsa</string>
     <string name="karsa_camera_viewer_share">Bagikan</string>
     <string name="karsa_camera_viewer_delete">Hapus</string>
+    <string name="karsa_camera_viewer_export_pdf">PDF</string>
+    <string name="karsa_camera_viewer_save_pdf">Simpan PDF ke Dokumen</string>
+    <string name="karsa_camera_viewer_share_pdf">Bagikan sebagai PDF</string>
+    <string name="karsa_camera_viewer_pdf_saved">PDF tersimpan di Dokumen/Karsa Camera</string>
+    <string name="karsa_camera_viewer_pdf_failed">Gagal membuat PDF</string>
     <string name="karsa_camera_viewer_open_gallery">Buka di Galeri</string>
     <string name="karsa_camera_viewer_delete_title">Hapus item ini?</string>
     <string name="karsa_camera_viewer_delete_message">Item ini akan dihapus dari penyimpanan perangkat.</string>
@@ -120,6 +136,8 @@
     <string name="karsa_camera_pref_tones_title">Nada panduan</string>
     <string name="karsa_camera_pref_haptics_title">Umpan balik getar</string>
     <string name="karsa_camera_pref_auto_capture_title">Ambil foto otomatis</string>
+    <string name="karsa_camera_pref_video_recording_guidance_title">Panduan bingkai saat merekam video</string>
+    <string name="karsa_camera_pref_video_auto_record_title">Mulai rekam video otomatis</string>
     <string name="karsa_camera_pref_eyes_pose_title">Periksa mata terbuka dan arah wajah</string>
     <string name="karsa_camera_pref_ultra_hdr_title">Foto Ultra HDR</string>
     <string name="karsa_camera_pref_auto_level_title">Luruskan foto miring otomatis</string>
@@ -135,6 +153,7 @@
     <string name="karsa_camera_model_downloading">Mengunduh model objek: <xliff:g id="percent" example="45">%1$d</xliff:g>%%</string>
     <string name="karsa_camera_model_ready">Tersedia offline. Ketuk untuk menghapus.</string>
     <string name="karsa_camera_model_download_failed">Unduhan gagal. Periksa koneksi lalu coba lagi.</string>
+    <string name="karsa_camera_model_load_failed">Gagal memuat deteksi objek. Coba unduh ulang model di Setelan.</string>
     <string name="karsa_camera_model_delete_confirm">Hapus model deteksi objek yang sudah diunduh? Anda dapat mengunduhnya kembali kapan saja.</string>
 
     <string-array name="karsa_camera_auto_capture_entries">
@@ -146,6 +165,30 @@
         <item>COUNTDOWN</item>
         <item>INSTANT_HOLD</item>
         <item>OFF</item>
+    </string-array>
+
+    <string-array name="karsa_camera_video_recording_guidance_entries">
+        <item>Adaptif (getar di speaker, suara di earphone)</item>
+        <item>Getar saja</item>
+        <item>Selalu bersuara</item>
+        <item>Mati</item>
+    </string-array>
+    <string-array name="karsa_camera_video_recording_guidance_values" translatable="false">
+        <item>ADAPTIVE</item>
+        <item>HAPTICS_ONLY</item>
+        <item>ALWAYS_SPOKEN</item>
+        <item>OFF</item>
+    </string-array>
+
+    <string-array name="karsa_camera_video_auto_record_entries">
+        <item>Nonaktif (rekam manual)</item>
+        <item>Hitung mundur (3, 2, 1)</item>
+        <item>Tahan sebentar</item>
+    </string-array>
+    <string-array name="karsa_camera_video_auto_record_values" translatable="false">
+        <item>OFF</item>
+        <item>COUNTDOWN</item>
+        <item>INSTANT_HOLD</item>
     </string-array>
 
     <string-array name="karsa_camera_video_quality_entries">

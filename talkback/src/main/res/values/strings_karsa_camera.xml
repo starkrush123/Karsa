@@ -22,12 +22,20 @@
     <string name="karsa_camera_ctrl_timer">Timer</string>
     <string name="karsa_camera_ctrl_ratio">Aspect ratio</string>
     <string name="karsa_camera_ctrl_announced"><xliff:g id="control" example="Mode">%1$s</xliff:g>: <xliff:g id="value" example="Video">%2$s</xliff:g></string>
+    <string name="karsa_camera_choose_option">Choose option</string>
 
     <string name="karsa_camera_mode_selfie_group">Selfie and group</string>
+    <string name="karsa_camera_mode_portrait">Portrait</string>
     <string name="karsa_camera_mode_object_scene">Object and scene</string>
     <string name="karsa_camera_mode_document">Document scan</string>
     <string name="karsa_camera_mode_pro">Pro manual</string>
     <string name="karsa_camera_mode_video">Video</string>
+    <string name="karsa_camera_portrait_unavailable">Portrait mode is not supported on this camera. Switched to Selfie and group.</string>
+
+    <string name="karsa_camera_ratio_auto">Auto (<xliff:g id="ratio" example="3:4">%1$s</xliff:g>)</string>
+    <string name="karsa_camera_ratio_portrait"><xliff:g id="ratio" example="4:5">%1$s</xliff:g> Portrait</string>
+    <string name="karsa_camera_ratio_square">1:1 Square</string>
+    <string name="karsa_camera_ratio_full">Full</string>
 
     <string name="karsa_camera_lens_macro">Macro</string>
     <string name="karsa_camera_lens_ultrawide">Ultra-wide</string>
@@ -75,6 +83,9 @@
     <string name="karsa_camera_guide_people_prefix"><xliff:g id="count" example="2">%1$d</xliff:g> people. <xliff:g id="instruction" example="Hold still">%2$s</xliff:g></string>
     <string name="karsa_camera_guide_object_prefix"><xliff:g id="object" example="Cup">%1$s</xliff:g>. <xliff:g id="instruction" example="Hold still">%2$s</xliff:g></string>
     <string name="karsa_camera_ready_countdown">Hold still, taking photo in <xliff:g id="seconds" example="3">%1$d</xliff:g></string>
+    <string name="karsa_camera_video_ready_countdown">Hold still, starting video in <xliff:g id="seconds" example="3">%1$d</xliff:g></string>
+    <string name="karsa_camera_lens_switch_blocked_recording">Cannot switch physical lens while recording</string>
+    <string name="karsa_camera_video_guidance_limited">Live framing guidance is unavailable at this video resolution on this device.</string>
 
     <string name="karsa_camera_photo_saved">Photo saved</string>
     <string name="karsa_camera_photo_saved_confirm">Photo ready. Choose Use this or Retake.</string>
@@ -103,6 +114,11 @@
     <string name="karsa_camera_viewer_describe">Describe with Karsa AI</string>
     <string name="karsa_camera_viewer_share">Share</string>
     <string name="karsa_camera_viewer_delete">Delete</string>
+    <string name="karsa_camera_viewer_export_pdf">PDF</string>
+    <string name="karsa_camera_viewer_save_pdf">Save PDF to Documents</string>
+    <string name="karsa_camera_viewer_share_pdf">Share as PDF</string>
+    <string name="karsa_camera_viewer_pdf_saved">PDF saved to Documents/Karsa Camera</string>
+    <string name="karsa_camera_viewer_pdf_failed">Could not create PDF</string>
     <string name="karsa_camera_viewer_open_gallery">Open in Gallery</string>
     <string name="karsa_camera_viewer_delete_title">Delete item?</string>
     <string name="karsa_camera_viewer_delete_message">This removes the item from your device storage.</string>
@@ -120,6 +136,8 @@
     <string name="karsa_camera_pref_tones_title">Guidance tones</string>
     <string name="karsa_camera_pref_haptics_title">Vibration feedback</string>
     <string name="karsa_camera_pref_auto_capture_title">Auto-capture</string>
+    <string name="karsa_camera_pref_video_recording_guidance_title">Guided framing while recording video</string>
+    <string name="karsa_camera_pref_video_auto_record_title">Auto-start video recording</string>
     <string name="karsa_camera_pref_eyes_pose_title">Check open eyes and head angle</string>
     <string name="karsa_camera_pref_ultra_hdr_title">Ultra HDR photos</string>
     <string name="karsa_camera_pref_auto_level_title">Auto-level tilted photos</string>
@@ -135,6 +153,7 @@
     <string name="karsa_camera_model_downloading">Downloading object model: <xliff:g id="percent" example="45">%1$d</xliff:g>%%</string>
     <string name="karsa_camera_model_ready">Downloaded for offline use. Tap to remove.</string>
     <string name="karsa_camera_model_download_failed">Download failed. Check your connection and try again.</string>
+    <string name="karsa_camera_model_load_failed">Could not start object detection. Try downloading the model again in Settings.</string>
     <string name="karsa_camera_model_delete_confirm">Remove the downloaded object detection model? You can download it again anytime.</string>
 
     <string-array name="karsa_camera_auto_capture_entries">
@@ -146,6 +165,30 @@
         <item>COUNTDOWN</item>
         <item>INSTANT_HOLD</item>
         <item>OFF</item>
+    </string-array>
+
+    <string-array name="karsa_camera_video_recording_guidance_entries">
+        <item>Adaptive (vibration on speaker, speech on headphones)</item>
+        <item>Vibration only</item>
+        <item>Always spoken</item>
+        <item>Off</item>
+    </string-array>
+    <string-array name="karsa_camera_video_recording_guidance_values" translatable="false">
+        <item>ADAPTIVE</item>
+        <item>HAPTICS_ONLY</item>
+        <item>ALWAYS_SPOKEN</item>
+        <item>OFF</item>
+    </string-array>
+
+    <string-array name="karsa_camera_video_auto_record_entries">
+        <item>Off (manual record)</item>
+        <item>Countdown (3, 2, 1)</item>
+        <item>Quick hold</item>
+    </string-array>
+    <string-array name="karsa_camera_video_auto_record_values" translatable="false">
+        <item>OFF</item>
+        <item>COUNTDOWN</item>
+        <item>INSTANT_HOLD</item>
     </string-array>
 
     <string-array name="karsa_camera_video_quality_entries">

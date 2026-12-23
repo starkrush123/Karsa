@@ -5,6 +5,8 @@
     <cache-path name="shared_images" path="shared_images/" />
     <!-- Script files for Share on a script's page. -->
     <cache-path name="shared_scripts" path="shared_scripts/" />
+    <!-- Exported single-page PDFs shared from Karsa Camera viewer. -->
+    <cache-path name="shared_pdfs" path="shared_pdfs/" />
     <!-- Verified update APK handed to the system package installer on ROMs that block silent sessions. -->
     <files-path name="updates" path="update/" />
 </paths>

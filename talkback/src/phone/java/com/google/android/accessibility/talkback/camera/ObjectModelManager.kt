@@ -148,16 +148,19 @@ internal object ObjectModelManager {
 /** Thin wrapper around MediaPipe [ObjectDetector] loaded from the downloaded `.tflite` file. */
 internal class OnDeviceObjectDetector(private val context: Context) {
   private var detector: ObjectDetector? = null
-  private var failed = false
+  private var lastError: String? = null
 
   fun isReady(): Boolean = detector != null
 
   @Synchronized
+  fun lastErrorMessage(): String? = lastError
+
+  @Synchronized
   fun ensureLoaded(): Boolean {
     if (detector != null) return true
-    if (failed) return false
+    if (lastError != null) return false
+    if (!ObjectModelManager.isDownloaded(context)) return false
     val file = ObjectModelManager.modelFile(context)
-    if (!file.isFile) return false
     return try {
       val mapped =
         FileInputStream(file).channel.use { channel ->
@@ -172,10 +175,11 @@ internal class OnDeviceObjectDetector(private val context: Context) {
           .setMaxResults(8)
           .build()
       detector = ObjectDetector.createFromOptions(context, options)
+      lastError = null
       true
     } catch (e: Throwable) {
-      failed = true
-      Log.w(TAG, "Object detector init failed: ${e.javaClass.simpleName}: ${e.message}")
+      lastError = "${e.javaClass.simpleName}: ${e.message.orEmpty()}"
+      Log.w(TAG, "Object detector init failed: $lastError")
       false
     }
   }
@@ -207,7 +211,7 @@ internal class OnDeviceObjectDetector(private val context: Context) {
 
   @Synchronized
   fun resetFailure() {
-    failed = false
+    lastError = null
   }
 
   @Synchronized
