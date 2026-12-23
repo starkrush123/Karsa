@@ -14,6 +14,15 @@ Karsa brings the familiar rhythm, phrasing, sounds, and navigation habits of iOS
 - An overlay quick settings panel mirrors iOS VoiceOver Quick Settings and lets you customize which controls appear.
 - The on-screen braille keyboard supports launcher mode, orientation locking, and automatic switching, while external keyboards include a VoiceOver keymap with arrow-key navigation, single-key Quick Nav in browse mode, and keyboard practice.
 
+## Karsa Camera
+
+Karsa Camera is a full camera built for screen reader users that taps into your phone's full camera hardware, from physical lenses and built-in photo processing to manual controls:
+
+- Six shooting modes cover everyday and manual photography: Selfie and group, Portrait (where supported), Object and scene with offline object detection, Document scan, Pro manual, and Video.
+- Real-time framing guidance uses speech, rising alignment tones, and vibration to help you center faces, objects, documents, and video shots. Before and during video recording, adaptive guidance switches to vibration on the phone speaker so cues do not leak into your audio, and plays speech and tones automatically when headphones are connected.
+- Access every lens your phone exposes (ultra-wide, main, telephoto, and macro) alongside smooth zoom stops, automatic or custom aspect ratios (3:4, 9:16, 4:5 portrait, 1:1 square, and full screen) that follow phone orientation, and controls that adjust with swipe up/down or a quick double-tap picker.
+- Document scan automatically flattens skewed pages without cutting off text, removes uneven shadows, sharpens lettering, and lets you save or share scans as PDFs, while Pro manual gives direct control over exposure, ISO, shutter speed, focus, white balance, and RAW+JPEG alongside HDR, night, and Ultra HDR capture.
+
 ## More highlights
 
 - Karsa Remote connects devices running Karsa or NVDA Remote on a computer so you can control a phone remotely with touch or keyboard shortcuts and hear its speech in real time.

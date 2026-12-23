@@ -208,9 +208,9 @@ jobs:
                   "Landroidx/work/OverwritingInputMerger;",
                   "Lcom/google/mlkit/vision/digitalink/recognition/internal/DigitalInkRecognitionRegistrar;",
                   "Lcom/google/mlkit/nl/translate/NaturalLanguageTranslateRegistrar;",
-                  "Lcom/google/mediapipe/tasks/vision/objectdetector/ObjectDetector;",
               ]
           found = set()
+          found_classes = set()
           found_methods = set()
           current = None
           pending_init = False
@@ -221,6 +221,8 @@ jobs:
                   if s.startswith("Class descriptor"):
                       parts = s.split("'")
                       current = parts[1] if len(parts) >= 2 else None
+                      if current:
+                          found_classes.add(current)
                       pending_init = False
                       pending_method = None
                   elif current and s.startswith("name"):
@@ -237,10 +239,12 @@ jobs:
                       pending_method = None
           missing = [c for c in required if c not in found]
           if variant != "wear-full":
+              if "Lcom/google/mediapipe/tasks/vision/objectdetector/ObjectDetector;" not in found_classes:
+                  missing.append("Lcom/google/mediapipe/tasks/vision/objectdetector/ObjectDetector;")
               if ("Lcom/google/common/flogger/FluentLogger;", "forEnclosingClass") not in found_methods:
                   missing.append("Lcom/google/common/flogger/FluentLogger;->forEnclosingClass")
           if missing:
-              print("Missing reflective constructors or kept methods in release DEX:", file=sys.stderr)
+              print("Missing reflective constructors or kept classes/methods in release DEX:", file=sys.stderr)
               for c in missing:
                   print("  -", c, file=sys.stderr)
               sys.exit(1)
