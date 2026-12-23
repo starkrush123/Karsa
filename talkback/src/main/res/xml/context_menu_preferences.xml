@@ -316,6 +316,13 @@
             android:title="@string/title_show_voice_commands"
             app:singleLineTitle="false"
             android:summary="@string/summary_voice_commands"/>
+        <com.google.android.accessibility.material.preference.AccessibilitySuiteCheckBoxPreference
+            android:layout="@layout/listitem_2texts"
+            android:defaultValue="@bool/pref_show_context_menu_karsa_camera_default"
+            android:key="@string/pref_show_context_menu_karsa_camera_setting_key"
+            android:order="21"
+            android:title="@string/karsa_camera_title"
+            app:singleLineTitle="false"/>
     </com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory>
     <com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory
         android:key="@string/pref_show_context_menu_others_category_key"

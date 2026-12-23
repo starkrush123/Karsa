@@ -1,7 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Parts of Karsa that only phones and tablets have. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
     <application>
+        <activity
+            android:name="com.google.android.accessibility.talkback.camera.KarsaCameraActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:exported="true"
+            android:label="@string/karsa_camera_title"
+            android:launchMode="singleTop"
+            android:theme="@style/TalkBackSettings">
+            <intent-filter>
+                <action android:name="android.media.action.IMAGE_CAPTURE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.media.action.VIDEO_CAPTURE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.media.action.STILL_IMAGE_CAMERA" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.media.action.VIDEO_CAMERA" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Toggleable home screen launcher icon for Karsa Camera. -->
+        <activity-alias
+            android:name="com.google.android.accessibility.talkback.camera.KarsaCameraLauncher"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@drawable/ic_karsa_camera_launcher"
+            android:label="@string/karsa_camera_title"
+            android:roundIcon="@drawable/ic_karsa_camera_launcher"
+            android:targetActivity="com.google.android.accessibility.talkback.camera.KarsaCameraActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity
+            android:name="com.google.android.accessibility.talkback.camera.KarsaCameraViewerActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:exported="false"
+            android:label="@string/karsa_camera_viewer_title"
+            android:theme="@style/TalkBackSettings" />
         <receiver
             android:name="com.google.android.accessibility.talkback.BootWarning"
             android:directBootAware="true"

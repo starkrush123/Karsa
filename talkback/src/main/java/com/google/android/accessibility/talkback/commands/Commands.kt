@@ -23,6 +23,7 @@ import com.google.android.accessibility.talkback.braillecommands.BrailleCommands
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.actor.GestureReporter
 import com.google.android.accessibility.talkback.actor.ImageCaptioner
+import com.google.android.accessibility.talkback.camera.KarsaCameraEntry
 import com.google.android.accessibility.talkback.actor.gemini.GeminiConfiguration
 import com.google.android.accessibility.talkback.flags.FeatureFlagReader
 import com.google.android.accessibility.talkback.gesture.AccessibilityShortcutActions
@@ -1152,6 +1153,11 @@ object Commands {
           R.string.shortcut_value_take_picture_and_describe,
           R.string.title_take_picture_and_describe,
           available = captions && LiveRecognition.isSupported(context),
+        )
+        gesture(
+          R.string.shortcut_value_karsa_camera,
+          R.string.karsa_camera_title,
+          available = KarsaCameraEntry.isSupported(context),
         )
         gesture(
           R.string.shortcut_value_describe_image,

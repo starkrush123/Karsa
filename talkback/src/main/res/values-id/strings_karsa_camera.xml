@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="karsa_camera_title">Karsa Camera</string>
+    <string name="karsa_camera_open_title">Buka Karsa Camera</string>
+    <string name="karsa_camera_back">Kembali</string>
+    <string name="karsa_camera_prev">Sebelumnya</string>
+    <string name="karsa_camera_next">Berikutnya</string>
+    <string name="karsa_camera_settings">Setelan</string>
+    <string name="karsa_camera_gallery">Galeri</string>
+    <string name="karsa_camera_shutter">Ambil foto</string>
+    <string name="karsa_camera_start_record">Rekam video</string>
+    <string name="karsa_camera_stop_record">Hentikan rekaman</string>
+    <string name="karsa_camera_switch_lens">Ganti kamera</string>
+    <string name="karsa_camera_use_capture">Gunakan ini</string>
+    <string name="karsa_camera_front_active">Kamera depan</string>
+    <string name="karsa_camera_rear_active">Kamera belakang</string>
+
+    <string name="karsa_camera_ctrl_mode">Mode</string>
+    <string name="karsa_camera_ctrl_lens">Lensa dan zoom</string>
+    <string name="karsa_camera_ctrl_flash">Lampu kilat</string>
+    <string name="karsa_camera_ctrl_processing">Pemrosesan</string>
+    <string name="karsa_camera_ctrl_timer">Timer</string>
+    <string name="karsa_camera_ctrl_ratio">Rasio aspek</string>
+    <string name="karsa_camera_ctrl_announced"><xliff:g id="control" example="Mode">%1$s</xliff:g>: <xliff:g id="value" example="Video">%2$s</xliff:g></string>
+
+    <string name="karsa_camera_mode_selfie_group">Selfie dan grup</string>
+    <string name="karsa_camera_mode_object_scene">Objek dan pemandangan</string>
+    <string name="karsa_camera_mode_document">Pindai dokumen</string>
+    <string name="karsa_camera_mode_pro">Pro manual</string>
+    <string name="karsa_camera_mode_video">Video</string>
+
+    <string name="karsa_camera_lens_macro">Makro</string>
+    <string name="karsa_camera_lens_ultrawide">Ultra-lebar</string>
+    <string name="karsa_camera_lens_main">Utama</string>
+    <string name="karsa_camera_lens_tele">Telefoto</string>
+    <string name="karsa_camera_lens_zoom">Zoom</string>
+    <string name="karsa_camera_lens_front">Depan</string>
+
+    <string name="karsa_camera_flash_auto">Otomatis</string>
+    <string name="karsa_camera_flash_on">Aktif</string>
+    <string name="karsa_camera_flash_off">Nonaktif</string>
+    <string name="karsa_camera_flash_screen">Flash layar</string>
+
+    <string name="karsa_camera_proc_auto">Otomatis</string>
+    <string name="karsa_camera_proc_hdr">HDR</string>
+    <string name="karsa_camera_proc_night">Malam</string>
+    <string name="karsa_camera_proc_bokeh">Potret</string>
+    <string name="karsa_camera_proc_retouch">Perhalus wajah</string>
+    <string name="karsa_camera_proc_standard">Standar</string>
+
+    <string name="karsa_camera_timer_off">Nonaktif</string>
+
+    <string name="karsa_camera_pro_ev">Eksposur</string>
+    <string name="karsa_camera_pro_iso">ISO</string>
+    <string name="karsa_camera_pro_shutter">Rana</string>
+    <string name="karsa_camera_pro_focus">Fokus</string>
+    <string name="karsa_camera_pro_wb">Keseimbangan putih</string>
+    <string name="karsa_camera_pro_raw_on">RAW+JPEG aktif</string>
+    <string name="karsa_camera_pro_raw_off">RAW+JPEG nonaktif</string>
+
+    <string name="karsa_camera_wb_auto">Otomatis</string>
+    <string name="karsa_camera_wb_daylight">Siang hari</string>
+    <string name="karsa_camera_wb_cloudy">Mendung</string>
+    <string name="karsa_camera_wb_incandescent">Pijar</string>
+    <string name="karsa_camera_wb_fluorescent">Fluoresens</string>
+    <string name="karsa_camera_wb_shade">Teduh</string>
+
+    <string name="karsa_camera_guide_no_face">Wajah tidak terdeteksi</string>
+    <string name="karsa_camera_guide_no_object">Objek tidak terdeteksi</string>
+    <string name="karsa_camera_guide_target_missing">Mencari <xliff:g id="object" example="gelas">%1$s</xliff:g></string>
+    <string name="karsa_camera_guide_use_ultrawide"><xliff:g id="count" example="3">%1$d</xliff:g> orang terlalu dekat. Ganti ke Ultra-lebar atau mundur sedikit.</string>
+    <string name="karsa_camera_guide_level_phone">Luruskan ponsel</string>
+    <string name="karsa_camera_guide_face_camera">Arahkan wajah ke kamera</string>
+    <string name="karsa_camera_guide_open_eyes">Buka mata</string>
+    <string name="karsa_camera_guide_people_prefix"><xliff:g id="count" example="2">%1$d</xliff:g> orang. <xliff:g id="instruction" example="Tahan posisi">%2$s</xliff:g></string>
+    <string name="karsa_camera_guide_object_prefix"><xliff:g id="object" example="Gelas">%1$s</xliff:g>. <xliff:g id="instruction" example="Tahan posisi">%2$s</xliff:g></string>
+    <string name="karsa_camera_ready_countdown">Tahan posisi, memotret dalam <xliff:g id="seconds" example="3">%1$d</xliff:g></string>
+
+    <string name="karsa_camera_photo_saved">Foto tersimpan</string>
+    <string name="karsa_camera_photo_saved_confirm">Foto siap. Pilih Gunakan ini atau Ambil lagi.</string>
+    <string name="karsa_camera_save_failed">Gagal menyimpan foto</string>
+    <string name="karsa_camera_warn_blurry">Foto mungkin buram.</string>
+    <string name="karsa_camera_warn_dark">Foto terlihat gelap.</string>
+    <string name="karsa_camera_recording_starting">Rekaman dimulai</string>
+    <string name="karsa_camera_video_saved">Video tersimpan, <xliff:g id="seconds" example="12">%1$d</xliff:g> detik</string>
+
+    <string name="karsa_camera_target_choose">Pilih target objek</string>
+    <string name="karsa_camera_target_active">Target: <xliff:g id="object" example="Gelas">%1$s</xliff:g></string>
+    <string name="karsa_camera_target_any">Objek apa saja</string>
+    <string name="karsa_camera_target_picker_title">Pilih target objek</string>
+    <string name="karsa_camera_target_hint">Ketik nama objek, misalnya gelas atau kucing</string>
+    <string name="karsa_camera_target_dictate">Ucapkan nama objek</string>
+    <string name="karsa_camera_target_set">Target diatur ke <xliff:g id="object" example="Gelas">%1$s</xliff:g></string>
+    <string name="karsa_camera_target_unknown">Tidak menemukan kecocokan untuk <xliff:g id="query" example="lampu">%1$s</xliff:g></string>
+
+    <string name="karsa_camera_viewer_title">Foto Karsa Camera</string>
+    <string name="karsa_camera_viewer_position"><xliff:g id="index" example="1">%1$d</xliff:g> dari <xliff:g id="total" example="5">%2$d</xliff:g></string>
+    <string name="karsa_camera_viewer_media_desc">Media tersimpan</string>
+    <string name="karsa_camera_viewer_photo_desc">Foto <xliff:g id="name" example="IMG_1.jpg">%1$s</xliff:g></string>
+    <string name="karsa_camera_viewer_video_desc">Video <xliff:g id="name" example="VID_1.mp4">%1$s</xliff:g></string>
+    <string name="karsa_camera_viewer_video_label">Video</string>
+    <string name="karsa_camera_viewer_empty">Belum ada foto atau video yang tersimpan di Karsa Camera.</string>
+    <string name="karsa_camera_viewer_describe">Deskripsikan dengan AI Karsa</string>
+    <string name="karsa_camera_viewer_share">Bagikan</string>
+    <string name="karsa_camera_viewer_delete">Hapus</string>
+    <string name="karsa_camera_viewer_open_gallery">Buka di Galeri</string>
+    <string name="karsa_camera_viewer_delete_title">Hapus item ini?</string>
+    <string name="karsa_camera_viewer_delete_message">Item ini akan dihapus dari penyimpanan perangkat.</string>
+    <string name="karsa_camera_viewer_deleted">Terhapus</string>
+    <string name="karsa_camera_ai_requires_karsa">Aktifkan Karsa untuk mendeskripsikan foto ini.</string>
+
+    <string name="karsa_camera_cat_guidance">Panduan bingkai</string>
+    <string name="karsa_camera_cat_image">Pemrosesan gambar</string>
+    <string name="karsa_camera_cat_controls">Kontrol dan tampilan</string>
+    <string name="karsa_camera_cat_models">Model objek offline</string>
+
+    <string name="karsa_camera_pref_launcher_title">Tampilkan ikon aplikasi Karsa Camera</string>
+    <string name="karsa_camera_pref_launcher_summary">Menambahkan pintasan Karsa Camera di layar utama</string>
+    <string name="karsa_camera_pref_spoken_title">Panduan suara framing</string>
+    <string name="karsa_camera_pref_tones_title">Nada panduan</string>
+    <string name="karsa_camera_pref_haptics_title">Umpan balik getar</string>
+    <string name="karsa_camera_pref_auto_capture_title">Ambil foto otomatis</string>
+    <string name="karsa_camera_pref_eyes_pose_title">Periksa mata terbuka dan arah wajah</string>
+    <string name="karsa_camera_pref_ultra_hdr_title">Foto Ultra HDR</string>
+    <string name="karsa_camera_pref_auto_level_title">Luruskan foto miring otomatis</string>
+    <string name="karsa_camera_pref_warnings_title">Peringatkan jika foto buram atau gelap</string>
+    <string name="karsa_camera_pref_enhance_title">Tingkatkan foto standar</string>
+    <string name="karsa_camera_pref_video_quality_title">Resolusi video</string>
+    <string name="karsa_camera_pref_zoom_step_title">Langkah lensa dan zoom</string>
+    <string name="karsa_camera_pref_volume_keys_title">Tombol volume</string>
+    <string name="karsa_camera_pref_grid_title">Tampilkan grid dan indikator horizon</string>
+    <string name="karsa_camera_pref_model_title">Model deteksi objek</string>
+
+    <string name="karsa_camera_model_not_downloaded">Belum diunduh (sekitar 4,6 MB). Ketuk untuk mengunduh.</string>
+    <string name="karsa_camera_model_downloading">Mengunduh model objek: <xliff:g id="percent" example="45">%1$d</xliff:g>%%</string>
+    <string name="karsa_camera_model_ready">Tersedia offline. Ketuk untuk menghapus.</string>
+    <string name="karsa_camera_model_download_failed">Unduhan gagal. Periksa koneksi lalu coba lagi.</string>
+    <string name="karsa_camera_model_delete_confirm">Hapus model deteksi objek yang sudah diunduh? Anda dapat mengunduhnya kembali kapan saja.</string>
+
+    <string-array name="karsa_camera_auto_capture_entries">
+        <item>Hitung mundur (3, 2, 1)</item>
+        <item>Tahan sebentar</item>
+        <item>Nonaktif (tombol rana manual)</item>
+    </string-array>
+    <string-array name="karsa_camera_auto_capture_values" translatable="false">
+        <item>COUNTDOWN</item>
+        <item>INSTANT_HOLD</item>
+        <item>OFF</item>
+    </string-array>
+
+    <string-array name="karsa_camera_video_quality_entries">
+        <item>1080p Full HD</item>
+        <item>4K UHD</item>
+    </string-array>
+    <string-array name="karsa_camera_video_quality_values" translatable="false">
+        <item>FHD_1080P</item>
+        <item>UHD_4K</item>
+    </string-array>
+
+    <string-array name="karsa_camera_zoom_step_entries">
+        <item>Lensa dan zoom cerdas</item>
+        <item>Lensa fisik saja</item>
+        <item>Langkah zoom halus</item>
+    </string-array>
+    <string-array name="karsa_camera_zoom_step_values" translatable="false">
+        <item>SMART_LENSES</item>
+        <item>PHYSICAL_ONLY</item>
+        <item>FINE</item>
+    </string-array>
+
+    <string-array name="karsa_camera_volume_key_entries">
+        <item>Rana atau rekam</item>
+        <item>Lensa dan zoom</item>
+        <item>Volume sistem</item>
+    </string-array>
+    <string-array name="karsa_camera_volume_key_values" translatable="false">
+        <item>SHUTTER</item>
+        <item>ZOOM</item>
+        <item>SYSTEM</item>
+    </string-array>
+</resources>

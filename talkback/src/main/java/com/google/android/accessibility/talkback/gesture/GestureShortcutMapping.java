@@ -2908,6 +2908,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     TAKE_PICTURE_AND_DESCRIBE(
         R.string.shortcut_value_take_picture_and_describe,
         R.string.title_take_picture_and_describe),
+    KARSA_CAMERA(R.string.shortcut_value_karsa_camera, R.string.karsa_camera_title),
     SPEAK_SCREEN_DESCRIPTION(
         R.string.shortcut_value_speak_screen_description, R.string.title_speak_screen_description),
     SPEAK_IMAGE_DESCRIPTION(

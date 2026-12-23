@@ -63,6 +63,7 @@ import com.google.android.accessibility.talkback.preference.base.GestureListPref
 import com.google.android.accessibility.talkback.preference.base.ItemListFragment
 import com.google.android.accessibility.talkback.preference.base.TalkBackPreferenceFragment
 import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
+import com.google.android.accessibility.talkback.camera.KarsaCameraEntry
 import com.google.android.accessibility.talkback.recognition.LiveRecognition
 import com.google.android.accessibility.utils.output.SpeechRateBoost
 import com.google.android.accessibility.talkback.selector.AiActions
@@ -496,7 +497,9 @@ object SettingsIndex {
     )
     hideIf(HapticPatternParser.availableTypes(vibrator).size < 2, R.string.pref_vibration_type_key)
 
-    // AutomaticDescriptionsFragment.
+    // AutomaticDescriptionsFragment & KarsaCameraSettingsFragment.
+    hideIf(!KarsaCameraEntry.isSupported(context), "pref_karsa_camera_screen")
+    hideIf(Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE, "pref_karsa_camera_ultra_hdr")
     hideIf(!LiveRecognition.isSupported(context), "pref_live_recognition_screen")
     hideIf(!ImageCaptioner.supportsIconDetection(context), R.string.pref_icon_detection_key)
     hideIf(!ImageCaptioner.supportsImageDescription(context), R.string.pref_image_description_key)

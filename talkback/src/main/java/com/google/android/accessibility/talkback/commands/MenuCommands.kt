@@ -299,6 +299,12 @@ object MenuCommands {
       R.id.voice_commands,
     )
     command(
+      R.string.pref_show_context_menu_karsa_camera_setting_key,
+      R.bool.pref_show_context_menu_karsa_camera_default,
+      R.string.shortcut_value_karsa_camera,
+      R.id.karsa_camera,
+    )
+    command(
       R.string.pref_show_context_menu_pause_backtalk_setting_key,
       R.bool.pref_show_context_menu_pause_backtalk_default,
       R.string.shortcut_value_pause_backtalk,

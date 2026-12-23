@@ -11,6 +11,8 @@ dependencies {
     // Cyrillic text recognition. Watches recognize no Cyrillic text, and their APK stays without its
     // native libraries.
     phoneImplementation libs.tesseract4android
+    // Face detection runs in the :mlkit process so Play Services updates do not stop TalkBack.
+    implementation libs.mlkit.face.detection
     testImplementation libs.junit
     testImplementation libs.robolectric
 }

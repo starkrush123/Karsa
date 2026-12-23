@@ -50,8 +50,12 @@ dependencies {
     implementation libs.googleid
     implementation libs.androidx.work.runtime.ktx
     implementation libs.camera.camera2
+    phoneImplementation libs.camera.extensions
     implementation libs.camera.lifecycle
+    phoneImplementation libs.camera.video
     implementation libs.camera.view
+    phoneImplementation libs.androidx.exifinterface
+    phoneImplementation libs.mediapipe.tasks.vision
     implementation libs.androidx.profileinstaller
     // Dictation with Whisper on the phone.
     phoneImplementation project(':whisper')

@@ -102,6 +102,7 @@ import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import android.view.KeyEvent;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
+import com.google.android.accessibility.talkback.camera.KarsaCameraEntry;
 import com.google.android.accessibility.talkback.recognition.PictureDescriptionActivity;
 import com.google.android.accessibility.talkback.report.AiResponseReport;
 import com.google.android.accessibility.talkback.ActorState;
@@ -1529,6 +1530,9 @@ public class GestureController {
       service.startActivity(
           new Intent(service, PictureDescriptionActivity.class)
               .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+      result = true;
+    } else if (action.equals(service.getString(R.string.shortcut_value_karsa_camera))) {
+      KarsaCameraEntry.open(service);
       result = true;
     } else if (action.equals(service.getString(R.string.shortcut_value_describe_image))) {
       result =

@@ -22,6 +22,7 @@ mlkit-text-recognition-devanagari = "com.google.android.gms:play-services-mlkit-
 mlkit-text-recognition-japanese = "com.google.android.gms:play-services-mlkit-text-recognition-japanese:16.0.2"
 mlkit-text-recognition-korean = "com.google.android.gms:play-services-mlkit-text-recognition-korean:16.0.2"
 mlkit-language-id = "com.google.android.gms:play-services-mlkit-language-id:17.0.0"
+mlkit-face-detection = "com.google.android.gms:play-services-mlkit-face-detection:17.1.0"
 mlkit-digital-ink = "com.google.mlkit:digital-ink-recognition:19.0.0"
 mlkit-translate = "com.google.mlkit:translate:17.0.3"
 # Tesseract OCR for scripts ML Kit has no recognizer for, such as Cyrillic. From JitPack.
@@ -39,8 +40,11 @@ json = "org.json:json:20250517"
 
 # AndroidX
 camera-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "camerax" }
+camera-extensions = { module = "androidx.camera:camera-extensions", version.ref = "camerax" }
 camera-lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref = "camerax" }
+camera-video = { module = "androidx.camera:camera-video", version.ref = "camerax" }
 camera-view = { module = "androidx.camera:camera-view", version.ref = "camerax" }
+androidx-exifinterface = "androidx.exifinterface:exifinterface:1.4.2"
 androidx-annotation = "androidx.annotation:annotation:1.11.0"
 androidx-appcompat = "androidx.appcompat:appcompat:1.8.0"
 androidx-collection = "androidx.collection:collection:1.7.0"
@@ -73,6 +77,7 @@ zxing-core = "com.google.zxing:core:3.5.4"
 
 # On-device AI
 litertlm = "com.google.ai.edge.litertlm:litertlm-android:0.19.1"
+mediapipe-tasks-vision = "com.google.mediapipe:tasks-vision:1.5.0"
 
 # Cloud services
 volley = "com.android.volley:volley:1.2.1"

@@ -302,6 +302,22 @@ Pertanyaan dikirim bersama setiap gambar kamera dan jawabannya dibacakan. Jawaba
 
 Sebelum gambar kamera pertama dikirim ke suatu layanan, Karsa menampilkan dialog **Kirim gambar kamera ke Gemini?**, atau untuk layanan lain **Kirim gambar kamera ke** diikuti alamat layanan tersebut, seperti api.anthropic.com. Pilih **Kirim gambar**. Jika kunci API ditolak, batas penggunaan habis, atau terjadi kegagalan berulang, mode yang menggunakan AI dinonaktifkan, dan Karsa memberi tahu Anda.
 
+### Karsa Camera {#descriptions-karsa-camera}
+
+**Karsa Camera** mengambil foto dan merekam video dengan panduan suara, nada penyelarasan, dan umpan balik getar. Anda dapat membukanya dari ikon layar utama, menu Karsa, perintah gestur, atau **Pengenalan dan AI** > **Karsa Camera**.
+
+Geser ke atas atau ke bawah pada **Mode** untuk berpindah antara **Selfie dan grup**, **Objek dan pemandangan**, **Pindai dokumen**, **Pro manual**, dan **Video**. Geser ke atas atau ke bawah pada **Lensa dan zoom** untuk berpindah di antara lensa fisik dan titik zoom perangkat.
+
+- **Selfie dan grup**: membingkai satu, dua, atau lebih orang, memeriksa mata terbuka dan arah wajah bila diaktifkan, menyarankan lensa Ultra-lebar saat grup terlalu dekat, dan memotret otomatis setelah hitung mundur atau posisi stabil.
+- **Objek dan pemandangan**: mengunduh model objek offline berukuran kecil saat pertama kali digunakan, menyebutkan nama objek yang terdeteksi, dan memandu bingkai ke objek apa saja atau target objek yang Anda pilih atau ucapkan.
+- **Pindai dokumen**: memakai panduan bingkai teks dan menyalakan senter saat gelap agar dokumen tetap tajam.
+- **Pro manual**: mengatur eksposur, ISO, kecepatan rana, jarak fokus manual, keseimbangan putih, dan opsi RAW+JPEG bila didukung kamera.
+- **Video**: merekam video stabil pada 1080p atau 4K dan membisukan panduan suara selama mikrofon merekam.
+
+Karsa Camera langsung menyimpan hasil ke **DCIM/Karsa Camera** dan siap untuk bidikan berikutnya. Buka **Galeri** di pojok bawah untuk menelusuri hasil terbaru, membagikan, menghapus, membukanya di aplikasi galeri, atau mendeskripsikan foto dengan AI Karsa.
+
+Pada ponsel yang mendukung, Karsa Camera memanfaatkan ekstensi kamera bawaan perangkat (**Otomatis**, **HDR**, **Malam**, **Potret**, **Perhalus wajah**), foto Ultra HDR di Android 14 ke atas, flash layar untuk selfie kamera depan, pelurusan horizon otomatis, peringatan buram atau gelap, dan peningkatan ringan untuk foto standar.
+
 ### Pesan error {#descriptions-errors}
 
 Jika deskripsi atau jawaban gagal, Karsa memberi tahu penyebabnya, misalnya:

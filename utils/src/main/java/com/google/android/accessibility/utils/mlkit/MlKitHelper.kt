@@ -203,6 +203,22 @@ constructor(
     return request(MlKitProtocol.MSG_RECOGNIZE_TEXT, data, ::readText)
   }
 
+  /** Detects faces in a JPEG-encoded camera frame inside the `:mlkit` process. */
+  fun detectFaces(jpegBytes: ByteArray, rotation: Int): Task<List<DetectedFace>> {
+    val data = Bundle().apply {
+      putByteArray(MlKitProtocol.KEY_IMAGE_JPEG, jpegBytes)
+      putInt(MlKitProtocol.KEY_ROTATION, rotation)
+    }
+    return request(MlKitProtocol.MSG_DETECT_FACES, data) { reply ->
+      val bytes = reply.getByteArray(MlKitProtocol.KEY_FACES_DATA) ?: throw IOException("No faces data")
+      MlKitProtocol.decodeFaces(bytes)
+    }
+  }
+
+  /** Asks Google Play services to download the face detection module. */
+  fun installFaceDetector(): Task<Void?> =
+    request(MlKitProtocol.MSG_INSTALL_FACE_DETECTOR, Bundle()) { null }
+
   /** Asks Google Play services to download the text recognizer for [script]. */
   fun installTextRecognizer(script: Script): Task<Void?> =
     request(MlKitProtocol.MSG_INSTALL_TEXT_RECOGNIZER, Bundle().apply {

@@ -312,6 +312,22 @@ When **Ask** is turned on, Karsa says the question, or **No question set**. With
 
 Before the first camera image goes to a service, Karsa shows the dialog **Send camera images to Gemini?**, or for other services **Send camera images to** and the address of the service, such as api.anthropic.com. Choose **Send images**. A rejected API key, a used-up usage limit or repeated failures turn off the modes that use AI, and Karsa says so.
 
+### Karsa Camera {#descriptions-karsa-camera}
+
+**Karsa Camera** takes photos and records videos with spoken guidance, alignment tones, and vibration feedback. You can open it from the home screen icon, from the Karsa menu, from a gesture command, or from **Recognition and AI** > **Karsa Camera**.
+
+Swipe up or down on **Mode** to switch between **Selfie and group**, **Object and scene**, **Document scan**, **Pro manual**, and **Video**. Swipe up or down on **Lens and zoom** to move between available physical lenses and zoom stops on the device.
+
+- **Selfie and group**: frames one, two, or more people, checks open eyes and head angle when enabled, suggests Ultra-wide when a group is too close, and takes the photo automatically after a countdown or steady hold.
+- **Object and scene**: downloads a small offline object model the first time you use it, announces detected object names, and guides framing toward any object or a target object you pick or dictate.
+- **Document scan**: reuses text framing guidance and turns on the torch in low light so documents stay sharp.
+- **Pro manual**: adjusts exposure, ISO, shutter speed, manual focus distance, white balance, and optional RAW+JPEG capture where supported by the camera.
+- **Video**: records stabilized video at 1080p or 4K and pauses spoken prompts while the microphone records.
+
+Karsa Camera saves captures straight to **DCIM/Karsa Camera** and stays ready for the next shot. Open **Gallery** in the bottom corner to browse recent captures, share them, delete them, open them in your gallery app, or describe a photo with Karsa AI.
+
+On supported phones, Karsa Camera uses camera manufacturer extensions (**Auto**, **HDR**, **Night**, **Portrait**, **Face retouch**), Ultra HDR photos on Android 14 and later, screen flash for front selfies, horizon auto-leveling, blur and low-light warnings, and gentle enhancement for standard photos.
+
 ### Error messages {#descriptions-errors}
 
 When a description or answer fails, Karsa says what failed, for example:

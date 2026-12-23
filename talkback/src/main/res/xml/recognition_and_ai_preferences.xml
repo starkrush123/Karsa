@@ -5,6 +5,10 @@
       android:key="@string/pref_auto_image_captioning_key"
       android:title="@string/title_pref_image_and_screen_descriptions" />
   <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:fragment="com.google.android.accessibility.talkback.camera.KarsaCameraSettingsFragment"
+      android:key="pref_karsa_camera_screen"
+      android:title="@string/karsa_camera_title" />
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
       android:fragment="com.google.android.accessibility.talkback.actor.gemini.AiServicesFragment"
       android:key="@string/pref_ai_services_screen_key"
       android:title="@string/title_pref_category_ai_services" />

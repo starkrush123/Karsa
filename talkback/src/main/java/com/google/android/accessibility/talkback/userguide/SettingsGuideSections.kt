@@ -176,6 +176,7 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$TALKBACK.translation.TranslationFragment" to "translation",
       // Image and screen descriptions, AI services.
       "$TALKBACK.preference.base.AutomaticDescriptionsFragment" to "descriptions-settings",
+      "$TALKBACK.camera.KarsaCameraSettingsFragment" to "descriptions-karsa-camera",
       "$TALKBACK.preference.base.GeminiSettingsFragment" to "descriptions-gemini",
       "$TALKBACK.actor.gemini.GeminiSettingsFragment" to "descriptions-gemini",
       "$TALKBACK.actor.gemini.AiServicesFragment" to "descriptions-ai-services",

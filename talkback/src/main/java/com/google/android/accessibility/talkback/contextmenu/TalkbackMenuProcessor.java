@@ -33,6 +33,7 @@ import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.TalkBackService;
 import com.google.android.accessibility.talkback.actor.DimScreenActor;
 import com.google.android.accessibility.talkback.actor.gemini.GeminiConfiguration;
+import com.google.android.accessibility.talkback.camera.KarsaCameraEntry;
 import com.google.android.accessibility.talkback.clipboard.ClipboardHistoryOverlay;
 import com.google.android.accessibility.talkback.commands.AppGestureFragment;
 import com.google.android.accessibility.talkback.commands.CommandMenus;
@@ -447,6 +448,12 @@ public class TalkbackMenuProcessor {
         || FormFactorUtils.isAndroidXr()
         || !showMenuItem(R.string.pref_show_context_menu_voice_commands_setting_key)) {
       menu.removeItem(R.id.voice_commands);
+    }
+
+    if (ScreenMonitor.isDeviceLocked(service)
+        || !KarsaCameraEntry.isSupported(service)
+        || !showMenuItem(R.string.pref_show_context_menu_karsa_camera_setting_key)) {
+      menu.removeItem(R.id.karsa_camera);
     }
 
     // Removes talkback settings if phone is locked, Setup Wizard does not complete or uncheck show

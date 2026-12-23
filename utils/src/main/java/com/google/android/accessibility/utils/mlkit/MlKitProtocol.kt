@@ -48,6 +48,12 @@ object MlKitProtocol {
   /** Asks Google Play services to download the recognizer for [KEY_SCRIPT]. Answers nothing. */
   const val MSG_INSTALL_TEXT_RECOGNIZER = 4
 
+  /** [KEY_IMAGE_JPEG] and [KEY_ROTATION]: answers [KEY_FACES_DATA]. */
+  const val MSG_DETECT_FACES = 5
+
+  /** Asks Google Play services to download the face detector module. Answers nothing. */
+  const val MSG_INSTALL_FACE_DETECTOR = 6
+
   /** The answer to a request. */
   const val MSG_RESULT = 100
 
@@ -65,6 +71,8 @@ object MlKitProtocol {
   const val KEY_TESSERACT_MODELS = "tesseract_models"
   const val KEY_TEXT_DATA = "text_data"
   const val KEY_TEXT_FILE = "text_file"
+  const val KEY_IMAGE_JPEG = "image_jpeg"
+  const val KEY_FACES_DATA = "faces_data"
   const val KEY_ERROR = "error"
 
   /** A threshold of ML Kit's default. */
@@ -87,6 +95,54 @@ object MlKitProtocol {
 
   /** The most items of any one kind read from an answer, against a damaged file. */
   private const val MAX_ITEMS = 100_000
+
+  /** Upper bound on faces transferred per frame to keep Binder payloads small. */
+  const val MAX_FACES = 64
+
+  fun encodeFaces(faces: List<DetectedFace>): ByteArray {
+    val capped = if (faces.size > MAX_FACES) faces.subList(0, MAX_FACES) else faces
+    val bytes = ByteArrayOutputStream()
+    DataOutputStream(bytes).use { out ->
+      out.writeInt(capped.size)
+      for (face in capped) {
+        out.writeInt(face.left)
+        out.writeInt(face.top)
+        out.writeInt(face.right)
+        out.writeInt(face.bottom)
+        out.writeInt(face.trackingId)
+        out.writeFloat(face.headEulerAngleX)
+        out.writeFloat(face.headEulerAngleY)
+        out.writeFloat(face.headEulerAngleZ)
+        out.writeFloat(face.leftEyeOpenProbability)
+        out.writeFloat(face.rightEyeOpenProbability)
+        out.writeFloat(face.smilingProbability)
+      }
+    }
+    return bytes.toByteArray()
+  }
+
+  /** Reads what [encodeFaces] wrote. Throws [IOException] when malformed. */
+  @Throws(IOException::class)
+  fun decodeFaces(bytes: ByteArray): List<DetectedFace> {
+    val input = DataInputStream(ByteArrayInputStream(bytes))
+    val count = input.readInt()
+    if (count < 0 || count > MAX_FACES) throw IOException("Bad face count $count")
+    return List(count) {
+      DetectedFace(
+        left = input.readInt(),
+        top = input.readInt(),
+        right = input.readInt(),
+        bottom = input.readInt(),
+        trackingId = input.readInt(),
+        headEulerAngleX = input.readFloat(),
+        headEulerAngleY = input.readFloat(),
+        headEulerAngleZ = input.readFloat(),
+        leftEyeOpenProbability = input.readFloat(),
+        rightEyeOpenProbability = input.readFloat(),
+        smilingProbability = input.readFloat(),
+      )
+    }
+  }
 
   fun putLanguages(data: Bundle, languages: List<IdentifiedLanguage>) {
     data.putStringArray(KEY_LANGUAGES, languages.map { it.languageTag }.toTypedArray())

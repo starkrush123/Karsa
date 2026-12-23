@@ -20,6 +20,7 @@ import android.os.Bundle
 import androidx.preference.Preference
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.actor.ImageCaptioner
+import com.google.android.accessibility.talkback.camera.KarsaCameraEntry
 import com.google.android.accessibility.talkback.distribution.Distribution
 import com.google.android.accessibility.utils.FormFactorUtils
 import com.google.android.accessibility.utils.PreferenceSettingsUtils
@@ -69,6 +70,9 @@ class RecognitionAndAiFragment : TalkbackBaseFragment(R.xml.recognition_and_ai_p
         preferenceScreen,
         R.string.pref_auto_image_captioning_key,
       )
+    }
+    if (!KarsaCameraEntry.isSupported(context)) {
+      findPreference<Preference>("pref_karsa_camera_screen")?.isVisible = false
     }
   }
 }

@@ -19,6 +19,7 @@ package com.google.android.accessibility.utils.mlkit
 import android.app.Service
 import android.content.Intent
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.os.Bundle
 import android.os.Handler
 import android.os.HandlerThread
@@ -40,6 +41,9 @@ import com.google.mlkit.nl.languageid.LanguageIdentification
 import com.google.mlkit.nl.languageid.LanguageIdentificationOptions
 import com.google.mlkit.nl.languageid.LanguageIdentifier
 import com.google.mlkit.vision.common.InputImage
+import com.google.mlkit.vision.face.FaceDetection
+import com.google.mlkit.vision.face.FaceDetector
+import com.google.mlkit.vision.face.FaceDetectorOptions
 import com.google.mlkit.vision.text.Text
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.TextRecognizer
@@ -71,6 +75,7 @@ class MlKitHelperService : Service() {
   // Used on [thread] only.
   private val identifiers = HashMap<Float, LanguageIdentifier>()
   private val recognizers = HashMap<Script, TextRecognizer>()
+  private var faceDetector: FaceDetector? = null
   private var tesseract: TesseractRecognizer? = null
 
   override fun onCreate() {
@@ -99,6 +104,8 @@ class MlKitHelperService : Service() {
       identifiers.clear()
       recognizers.values.forEach { closeQuietly(it::close) }
       recognizers.clear()
+      faceDetector?.let { closeQuietly(it::close) }
+      faceDetector = null
       tesseract?.close()
       tesseract = null
     }
@@ -122,6 +129,12 @@ class MlKitHelperService : Service() {
             .identifyPossibleLanguages(data.getString(MlKitProtocol.KEY_TEXT).orEmpty())
             .answer(replyTo, id) { MlKitProtocol.putLanguages(this, it) }
         MlKitProtocol.MSG_RECOGNIZE_TEXT -> recognize(data, replyTo, id)
+        MlKitProtocol.MSG_DETECT_FACES -> detectFaces(data, replyTo, id)
+        MlKitProtocol.MSG_INSTALL_FACE_DETECTOR -> {
+          ModuleInstall.getClient(this)
+            .installModules(ModuleInstallRequest.newBuilder().addApi(faceDetector()).build())
+            .answer(replyTo, id) {}
+        }
         MlKitProtocol.MSG_INSTALL_TEXT_RECOGNIZER -> {
           // Tesseract's models are downloaded in Karsa's settings.
           if (script(data) == Script.CYRILLIC) {
@@ -179,6 +192,55 @@ class MlKitHelperService : Service() {
         }
       send(replyTo, reply)
     }
+  }
+
+  private fun detectFaces(data: Bundle, replyTo: Messenger, id: Int) {
+    val jpegBytes =
+      data.getByteArray(MlKitProtocol.KEY_IMAGE_JPEG)
+        ?: throw MlKitException("No image bytes", MlKitException.INVALID_ARGUMENT)
+    val bitmap =
+      BitmapFactory.decodeByteArray(jpegBytes, 0, jpegBytes.size)
+        ?: throw MlKitException("Image decode failed", MlKitException.INVALID_ARGUMENT)
+    val image = InputImage.fromBitmap(bitmap, data.getInt(MlKitProtocol.KEY_ROTATION))
+    faceDetector().process(image).addOnCompleteListener(onThread) { task ->
+      bitmap.recycle()
+      if (!task.isSuccessful) {
+        fail(replyTo, id, task.exception)
+        return@addOnCompleteListener
+      }
+      val faces =
+        task.result.take(MlKitProtocol.MAX_FACES).map { face ->
+          val box = face.boundingBox
+          DetectedFace(
+            left = box.left,
+            top = box.top,
+            right = box.right,
+            bottom = box.bottom,
+            trackingId = face.trackingId ?: -1,
+            headEulerAngleX = face.headEulerAngleX,
+            headEulerAngleY = face.headEulerAngleY,
+            headEulerAngleZ = face.headEulerAngleZ,
+            leftEyeOpenProbability = face.leftEyeOpenProbability ?: -1f,
+            rightEyeOpenProbability = face.rightEyeOpenProbability ?: -1f,
+            smilingProbability = face.smilingProbability ?: -1f,
+          )
+        }
+      val reply = result(id).apply { this.data.putByteArray(MlKitProtocol.KEY_FACES_DATA, MlKitProtocol.encodeFaces(faces)) }
+      send(replyTo, reply)
+    }
+  }
+
+  private fun faceDetector(): FaceDetector {
+    faceDetector?.let { return it }
+    val options =
+      FaceDetectorOptions.Builder()
+        .setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_FAST)
+        .setClassificationMode(FaceDetectorOptions.CLASSIFICATION_MODE_ALL)
+        .setLandmarkMode(FaceDetectorOptions.LANDMARK_MODE_NONE)
+        .setMinFaceSize(0.08f)
+        .enableTracking()
+        .build()
+    return FaceDetection.getClient(options).also { faceDetector = it }
   }
 
   /** Reads Cyrillic text with Tesseract, with the models Karsa asked for. Recycles [bitmap]. */

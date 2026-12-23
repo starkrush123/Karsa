@@ -42,6 +42,7 @@ import com.google.android.accessibility.talkback.Feedback.TriggerIntent.Action;
 import com.google.android.accessibility.talkback.Pipeline;
 import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.TalkBackService;
+import com.google.android.accessibility.talkback.camera.KarsaCameraEntry;
 import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics;
 import com.google.android.accessibility.talkback.menurules.CustomActionMenu;
 import com.google.android.accessibility.talkback.preference.base.TextToSpeechSettingsFragment;
@@ -109,6 +110,7 @@ public class ContextMenuItemClickProcessor {
         || (itemId == R.id.disable_telling_time)
         || (itemId == R.id.screen_search)
         || (itemId == R.id.voice_commands)
+        || (itemId == R.id.karsa_camera)
         || (itemId == R.id.braille_display_settings)
         || (itemId == R.id.show_keyboard_shortcuts);
   }
@@ -182,6 +184,8 @@ public class ContextMenuItemClickProcessor {
     } else if (itemId == R.id.voice_commands) {
       pipeline.returnFeedback(
           eventId, Feedback.voiceRecognition(START_LISTENING, /* checkDialog= */ true));
+    } else if (itemId == R.id.karsa_camera) {
+      KarsaCameraEntry.open(service);
     } else if (itemId == R.id.braille_display_settings) {
       pipeline.returnFeedback(
           eventId, Feedback.triggerIntent(Action.TRIGGER_BRAILLE_DISPLAY_SETTINGS));

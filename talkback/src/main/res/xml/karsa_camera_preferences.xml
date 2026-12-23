@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/karsa_camera_title">
+
+    <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+        android:key="pref_karsa_camera_open"
+        android:title="@string/karsa_camera_open_title" />
+
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="true"
+        android:key="pref_karsa_camera_launcher_icon"
+        android:summary="@string/karsa_camera_pref_launcher_summary"
+        android:title="@string/karsa_camera_pref_launcher_title" />
+
+    <com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory
+        android:key="pref_karsa_camera_cat_guidance"
+        android:title="@string/karsa_camera_cat_guidance">
+        <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+            android:defaultValue="true"
+            android:key="pref_karsa_camera_spoken_guidance"
+            android:title="@string/karsa_camera_pref_spoken_title" />
+        <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+            android:defaultValue="true"
+            android:key="pref_karsa_camera_guidance_tones"
+            android:title="@string/karsa_camera_pref_tones_title" />
+        <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+            android:defaultValue="true"
+            android:key="pref_karsa_camera_guidance_haptics"
+            android:title="@string/karsa_camera_pref_haptics_title" />
+        <ListPreference
+            android:defaultValue="COUNTDOWN"
+            android:entries="@array/karsa_camera_auto_capture_entries"
+            android:entryValues="@array/karsa_camera_auto_capture_values"
+            android:key="pref_karsa_camera_auto_capture"
+            android:title="@string/karsa_camera_pref_auto_capture_title"
+            app:useSimpleSummaryProvider="true" />
+        <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+            android:defaultValue="true"
+            android:key="pref_karsa_camera_check_eyes_pose"
+            android:title="@string/karsa_camera_pref_eyes_pose_title" />
+    </com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory>
+
+    <com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory
+        android:key="pref_karsa_camera_cat_image"
+        android:title="@string/karsa_camera_cat_image">
+        <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+            android:defaultValue="true"
+            android:key="pref_karsa_camera_ultra_hdr"
+            android:title="@string/karsa_camera_pref_ultra_hdr_title" />
+        <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+            android:defaultValue="true"
+            android:key="pref_karsa_camera_auto_level"
+            android:title="@string/karsa_camera_pref_auto_level_title" />
+        <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+            android:defaultValue="true"
+            android:key="pref_karsa_camera_quality_warnings"
+            android:title="@string/karsa_camera_pref_warnings_title" />
+        <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+            android:defaultValue="true"
+            android:key="pref_karsa_camera_smart_enhance"
+            android:title="@string/karsa_camera_pref_enhance_title" />
+        <ListPreference
+            android:defaultValue="FHD_1080P"
+            android:entries="@array/karsa_camera_video_quality_entries"
+            android:entryValues="@array/karsa_camera_video_quality_values"
+            android:key="pref_karsa_camera_video_quality"
+            android:title="@string/karsa_camera_pref_video_quality_title"
+            app:useSimpleSummaryProvider="true" />
+    </com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory>
+
+    <com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory
+        android:key="pref_karsa_camera_cat_controls"
+        android:title="@string/karsa_camera_cat_controls">
+        <ListPreference
+            android:defaultValue="SMART_LENSES"
+            android:entries="@array/karsa_camera_zoom_step_entries"
+            android:entryValues="@array/karsa_camera_zoom_step_values"
+            android:key="pref_karsa_camera_zoom_step_mode"
+            android:title="@string/karsa_camera_pref_zoom_step_title"
+            app:useSimpleSummaryProvider="true" />
+        <ListPreference
+            android:defaultValue="SHUTTER"
+            android:entries="@array/karsa_camera_volume_key_entries"
+            android:entryValues="@array/karsa_camera_volume_key_values"
+            android:key="pref_karsa_camera_volume_keys"
+            android:title="@string/karsa_camera_pref_volume_keys_title"
+            app:useSimpleSummaryProvider="true" />
+        <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+            android:defaultValue="true"
+            android:key="pref_karsa_camera_visual_grid"
+            android:title="@string/karsa_camera_pref_grid_title" />
+    </com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory>
+
+    <com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory
+        android:key="pref_karsa_camera_cat_models"
+        android:title="@string/karsa_camera_cat_models">
+        <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+            android:key="pref_karsa_camera_model_manage"
+            android:title="@string/karsa_camera_pref_model_title" />
+    </com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory>
+
+</PreferenceScreen>

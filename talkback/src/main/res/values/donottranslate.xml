@@ -2963,6 +2963,7 @@
   <string name="shortcut_value_screen_overview" translatable="false">SCREEN_OVERVIEW</string>
   <string name="shortcut_value_describe_image" translatable="false">DESCRIBE_IMAGE</string>
   <string name="shortcut_value_take_picture_and_describe" translatable="false">TAKE_PICTURE_AND_DESCRIBE</string>
+  <string name="shortcut_value_karsa_camera" translatable="false">KARSA_CAMERA</string>
   <string name="shortcut_value_speak_screen_description" translatable="false">SPEAK_SCREEN_DESCRIPTION</string>
   <string name="shortcut_value_speak_image_description" translatable="false">SPEAK_IMAGE_DESCRIPTION</string>
   <string name="shortcut_value_agent_voice" translatable="false">SCREEN_AGENT_VOICE</string>
@@ -3540,6 +3541,7 @@
     <bool name="pref_show_context_menu_repeat_last_spoken_phrase_default">false</bool>
     <bool name="pref_show_context_menu_find_on_screen_default">false</bool>
     <bool name="pref_show_context_menu_voice_commands_default">false</bool>
+    <bool name="pref_show_context_menu_karsa_camera_default">true</bool>
     <bool name="pref_show_context_menu_dim_or_brighten_default">true</bool>
     <bool name="pref_show_context_menu_control_telling_time_default">false</bool>
     <bool name="pref_show_context_menu_verbosity_default">false</bool>
@@ -4164,6 +4166,7 @@
     <string name="pref_show_context_menu_repeat_last_spoken_phrase_setting_key" translatable="false">pref_repeat_last_spoken_phrase_menu_setting_key</string>
     <string name="pref_show_context_menu_find_on_screen_setting_key" translatable="false">pref_find_on_screen_menu_setting_key</string>
     <string name="pref_show_context_menu_voice_commands_setting_key" translatable="false">pref_voice_commands_menu_setting_key</string>
+    <string name="pref_show_context_menu_karsa_camera_setting_key" translatable="false">pref_karsa_camera_menu_setting_key</string>
     <string name="pref_show_context_menu_dim_or_brighten_setting_key" translatable="false">pref_dim_or_brighten_menu_setting_key</string>
     <string name="pref_show_context_menu_control_telling_time_setting_key" translatable="false">pref_control_telling_time_menu_setting_key</string>
     <string name="pref_show_context_menu_verbosity_setting_key" translatable="false">pref_verbosity_menu_setting_key</string>

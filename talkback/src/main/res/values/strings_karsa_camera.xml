@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="karsa_camera_title">Karsa Camera</string>
+    <string name="karsa_camera_open_title">Open Karsa Camera</string>
+    <string name="karsa_camera_back">Back</string>
+    <string name="karsa_camera_prev">Previous</string>
+    <string name="karsa_camera_next">Next</string>
+    <string name="karsa_camera_settings">Settings</string>
+    <string name="karsa_camera_gallery">Gallery</string>
+    <string name="karsa_camera_shutter">Take photo</string>
+    <string name="karsa_camera_start_record">Record video</string>
+    <string name="karsa_camera_stop_record">Stop recording</string>
+    <string name="karsa_camera_switch_lens">Switch camera</string>
+    <string name="karsa_camera_use_capture">Use this</string>
+    <string name="karsa_camera_front_active">Front camera</string>
+    <string name="karsa_camera_rear_active">Rear camera</string>
+
+    <string name="karsa_camera_ctrl_mode">Mode</string>
+    <string name="karsa_camera_ctrl_lens">Lens and zoom</string>
+    <string name="karsa_camera_ctrl_flash">Flash</string>
+    <string name="karsa_camera_ctrl_processing">Processing</string>
+    <string name="karsa_camera_ctrl_timer">Timer</string>
+    <string name="karsa_camera_ctrl_ratio">Aspect ratio</string>
+    <string name="karsa_camera_ctrl_announced"><xliff:g id="control" example="Mode">%1$s</xliff:g>: <xliff:g id="value" example="Video">%2$s</xliff:g></string>
+
+    <string name="karsa_camera_mode_selfie_group">Selfie and group</string>
+    <string name="karsa_camera_mode_object_scene">Object and scene</string>
+    <string name="karsa_camera_mode_document">Document scan</string>
+    <string name="karsa_camera_mode_pro">Pro manual</string>
+    <string name="karsa_camera_mode_video">Video</string>
+
+    <string name="karsa_camera_lens_macro">Macro</string>
+    <string name="karsa_camera_lens_ultrawide">Ultra-wide</string>
+    <string name="karsa_camera_lens_main">Main</string>
+    <string name="karsa_camera_lens_tele">Telephoto</string>
+    <string name="karsa_camera_lens_zoom">Zoom</string>
+    <string name="karsa_camera_lens_front">Front</string>
+
+    <string name="karsa_camera_flash_auto">Auto</string>
+    <string name="karsa_camera_flash_on">On</string>
+    <string name="karsa_camera_flash_off">Off</string>
+    <string name="karsa_camera_flash_screen">Screen flash</string>
+
+    <string name="karsa_camera_proc_auto">Auto</string>
+    <string name="karsa_camera_proc_hdr">HDR</string>
+    <string name="karsa_camera_proc_night">Night</string>
+    <string name="karsa_camera_proc_bokeh">Portrait</string>
+    <string name="karsa_camera_proc_retouch">Face retouch</string>
+    <string name="karsa_camera_proc_standard">Standard</string>
+
+    <string name="karsa_camera_timer_off">Off</string>
+
+    <string name="karsa_camera_pro_ev">Exposure</string>
+    <string name="karsa_camera_pro_iso">ISO</string>
+    <string name="karsa_camera_pro_shutter">Shutter</string>
+    <string name="karsa_camera_pro_focus">Focus</string>
+    <string name="karsa_camera_pro_wb">White balance</string>
+    <string name="karsa_camera_pro_raw_on">RAW+JPEG on</string>
+    <string name="karsa_camera_pro_raw_off">RAW+JPEG off</string>
+
+    <string name="karsa_camera_wb_auto">Auto</string>
+    <string name="karsa_camera_wb_daylight">Daylight</string>
+    <string name="karsa_camera_wb_cloudy">Cloudy</string>
+    <string name="karsa_camera_wb_incandescent">Incandescent</string>
+    <string name="karsa_camera_wb_fluorescent">Fluorescent</string>
+    <string name="karsa_camera_wb_shade">Shade</string>
+
+    <string name="karsa_camera_guide_no_face">No face found</string>
+    <string name="karsa_camera_guide_no_object">No object found</string>
+    <string name="karsa_camera_guide_target_missing">Looking for <xliff:g id="object" example="cup">%1$s</xliff:g></string>
+    <string name="karsa_camera_guide_use_ultrawide"><xliff:g id="count" example="3">%1$d</xliff:g> people are too close. Switch to Ultra-wide or move back.</string>
+    <string name="karsa_camera_guide_level_phone">Hold the phone level</string>
+    <string name="karsa_camera_guide_face_camera">Look toward the camera</string>
+    <string name="karsa_camera_guide_open_eyes">Keep eyes open</string>
+    <string name="karsa_camera_guide_people_prefix"><xliff:g id="count" example="2">%1$d</xliff:g> people. <xliff:g id="instruction" example="Hold still">%2$s</xliff:g></string>
+    <string name="karsa_camera_guide_object_prefix"><xliff:g id="object" example="Cup">%1$s</xliff:g>. <xliff:g id="instruction" example="Hold still">%2$s</xliff:g></string>
+    <string name="karsa_camera_ready_countdown">Hold still, taking photo in <xliff:g id="seconds" example="3">%1$d</xliff:g></string>
+
+    <string name="karsa_camera_photo_saved">Photo saved</string>
+    <string name="karsa_camera_photo_saved_confirm">Photo ready. Choose Use this or Retake.</string>
+    <string name="karsa_camera_save_failed">Could not save the photo</string>
+    <string name="karsa_camera_warn_blurry">The photo may be blurry.</string>
+    <string name="karsa_camera_warn_dark">The photo looks dark.</string>
+    <string name="karsa_camera_recording_starting">Recording started</string>
+    <string name="karsa_camera_video_saved">Video saved, <xliff:g id="seconds" example="12">%1$d</xliff:g> seconds</string>
+
+    <string name="karsa_camera_target_choose">Choose target object</string>
+    <string name="karsa_camera_target_active">Target: <xliff:g id="object" example="Cup">%1$s</xliff:g></string>
+    <string name="karsa_camera_target_any">Any object</string>
+    <string name="karsa_camera_target_picker_title">Choose target object</string>
+    <string name="karsa_camera_target_hint">Type an object name, such as cup or cat</string>
+    <string name="karsa_camera_target_dictate">Speak object name</string>
+    <string name="karsa_camera_target_set">Target set to <xliff:g id="object" example="Cup">%1$s</xliff:g></string>
+    <string name="karsa_camera_target_unknown">Could not match <xliff:g id="query" example="lamp">%1$s</xliff:g></string>
+
+    <string name="karsa_camera_viewer_title">Karsa Camera photos</string>
+    <string name="karsa_camera_viewer_position"><xliff:g id="index" example="1">%1$d</xliff:g> of <xliff:g id="total" example="5">%2$d</xliff:g></string>
+    <string name="karsa_camera_viewer_media_desc">Saved media</string>
+    <string name="karsa_camera_viewer_photo_desc">Photo <xliff:g id="name" example="IMG_1.jpg">%1$s</xliff:g></string>
+    <string name="karsa_camera_viewer_video_desc">Video <xliff:g id="name" example="VID_1.mp4">%1$s</xliff:g></string>
+    <string name="karsa_camera_viewer_video_label">Video</string>
+    <string name="karsa_camera_viewer_empty">No photos or videos saved in Karsa Camera yet.</string>
+    <string name="karsa_camera_viewer_describe">Describe with Karsa AI</string>
+    <string name="karsa_camera_viewer_share">Share</string>
+    <string name="karsa_camera_viewer_delete">Delete</string>
+    <string name="karsa_camera_viewer_open_gallery">Open in Gallery</string>
+    <string name="karsa_camera_viewer_delete_title">Delete item?</string>
+    <string name="karsa_camera_viewer_delete_message">This removes the item from your device storage.</string>
+    <string name="karsa_camera_viewer_deleted">Deleted</string>
+    <string name="karsa_camera_ai_requires_karsa">Turn on Karsa to describe this photo.</string>
+
+    <string name="karsa_camera_cat_guidance">Guided framing</string>
+    <string name="karsa_camera_cat_image">Image processing</string>
+    <string name="karsa_camera_cat_controls">Controls and layout</string>
+    <string name="karsa_camera_cat_models">Offline object model</string>
+
+    <string name="karsa_camera_pref_launcher_title">Show Karsa Camera app icon</string>
+    <string name="karsa_camera_pref_launcher_summary">Adds a Karsa Camera shortcut to your home screen</string>
+    <string name="karsa_camera_pref_spoken_title">Spoken framing guidance</string>
+    <string name="karsa_camera_pref_tones_title">Guidance tones</string>
+    <string name="karsa_camera_pref_haptics_title">Vibration feedback</string>
+    <string name="karsa_camera_pref_auto_capture_title">Auto-capture</string>
+    <string name="karsa_camera_pref_eyes_pose_title">Check open eyes and head angle</string>
+    <string name="karsa_camera_pref_ultra_hdr_title">Ultra HDR photos</string>
+    <string name="karsa_camera_pref_auto_level_title">Auto-level tilted photos</string>
+    <string name="karsa_camera_pref_warnings_title">Warn about blurry or dark photos</string>
+    <string name="karsa_camera_pref_enhance_title">Enhance standard photos</string>
+    <string name="karsa_camera_pref_video_quality_title">Video resolution</string>
+    <string name="karsa_camera_pref_zoom_step_title">Lens and zoom steps</string>
+    <string name="karsa_camera_pref_volume_keys_title">Volume keys</string>
+    <string name="karsa_camera_pref_grid_title">Show grid and level overlay</string>
+    <string name="karsa_camera_pref_model_title">Object detection model</string>
+
+    <string name="karsa_camera_model_not_downloaded">Not downloaded (about 4.6 MB). Tap to download.</string>
+    <string name="karsa_camera_model_downloading">Downloading object model: <xliff:g id="percent" example="45">%1$d</xliff:g>%%</string>
+    <string name="karsa_camera_model_ready">Downloaded for offline use. Tap to remove.</string>
+    <string name="karsa_camera_model_download_failed">Download failed. Check your connection and try again.</string>
+    <string name="karsa_camera_model_delete_confirm">Remove the downloaded object detection model? You can download it again anytime.</string>
+
+    <string-array name="karsa_camera_auto_capture_entries">
+        <item>Countdown (3, 2, 1)</item>
+        <item>Quick hold</item>
+        <item>Off (manual shutter)</item>
+    </string-array>
+    <string-array name="karsa_camera_auto_capture_values" translatable="false">
+        <item>COUNTDOWN</item>
+        <item>INSTANT_HOLD</item>
+        <item>OFF</item>
+    </string-array>
+
+    <string-array name="karsa_camera_video_quality_entries">
+        <item>1080p Full HD</item>
+        <item>4K UHD</item>
+    </string-array>
+    <string-array name="karsa_camera_video_quality_values" translatable="false">
+        <item>FHD_1080P</item>
+        <item>UHD_4K</item>
+    </string-array>
+
+    <string-array name="karsa_camera_zoom_step_entries">
+        <item>Smart lenses and zoom</item>
+        <item>Physical lenses only</item>
+        <item>Fine zoom steps</item>
+    </string-array>
+    <string-array name="karsa_camera_zoom_step_values" translatable="false">
+        <item>SMART_LENSES</item>
+        <item>PHYSICAL_ONLY</item>
+        <item>FINE</item>
+    </string-array>
+
+    <string-array name="karsa_camera_volume_key_entries">
+        <item>Shutter or record</item>
+        <item>Lens and zoom</item>
+        <item>System volume</item>
+    </string-array>
+    <string-array name="karsa_camera_volume_key_values" translatable="false">
+        <item>SHUTTER</item>
+        <item>ZOOM</item>
+        <item>SYSTEM</item>
+    </string-array>
+</resources>
