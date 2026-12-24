@@ -281,4 +281,9 @@
     <string name="gesture_trainer_measure_second_stroke">segundo deslize <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">gesto inteiro <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_stroke_gap">levantado por <xliff:g id="ms">%1$d</xliff:g> ms entre eles</string>
+    <string name="gesture_trainer_how_menu_horizontal">Coloque um dedo <xliff:g id="edge">%1$s</xliff:g> e deslize em direção ao meio da tela por pelo menos <xliff:g id="distance">%2$d</xliff:g> mm para abrir o menu. Ele tem <xliff:g id="count">%3$d</xliff:g> itens pela tela, a partir da borda, cada um com cerca de <xliff:g id="size">%6$s</xliff:g> cm de largura. O item <xliff:g id="number">%4$d</xliff:g>, <xliff:g id="item">%5$s</xliff:g>, fica de <xliff:g id="from">%7$s</xliff:g> a <xliff:g id="to">%8$s</xliff:g> cm da borda. Mantenha o dedo na mesma altura e levante-o quando o item for falado.</string>
+    <string name="gesture_trainer_finding_menu_left_line">O dedo levantou <xliff:g id="mm">%1$.0f</xliff:g> mm acima ou abaixo de onde o menu abriu, e o menu fecha além de <xliff:g id="limit">%2$.0f</xliff:g> mm.</string>
+    <string name="gesture_trainer_tip_menu_left_line">Mantenha o dedo na mesma altura enquanto desliza para dentro e levante-o ali.</string>
+    <string name="gesture_trainer_tip_menu_wrong_item_across">Cada item tem um lugar fixo pela tela, a partir da borda, e o item onde o dedo levanta é escolhido. Levante quando o item for falado.</string>
+    <string name="gesture_trainer_left_out_in_menu">Deslizes a partir de <xliff:g id="edge">%1$s</xliff:g> ficam de fora: o menu de borda atravessa a tela, então deslizar a partir dela abre o menu em vez de executar um gesto.</string>
 </resources>

@@ -87,4 +87,9 @@
     <string name="theme_sound_folder_entry"><xliff:g id="folder" example="Clicks">%1$s</xliff:g>, pasta</string>
     <string name="theme_sound_folder_empty">Nenhum arquivo de som nesta pasta.</string>
     <string name="theme_sound_folder_failed">Não é possível ler a pasta.</string>
+    <string name="sound_theme_voiceover_description">Tema sonoro integrado do VoiceOver.</string>
+    <string name="theme_sound_summary_follows">Segue <xliff:g id="sound" example="Keyboard opened">%1$s</xliff:g></string>
+    <string name="theme_sound_braille_opened">Teclado braille: aberto</string>
+    <string name="theme_sound_braille_closed">Teclado braille: fechado</string>
+    <string name="theme_sound_use_follows">Usar o som <xliff:g id="sound" example="Keyboard opened">%1$s</xliff:g></string>
 </resources>

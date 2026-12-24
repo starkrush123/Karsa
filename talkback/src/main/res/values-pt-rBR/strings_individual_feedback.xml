@@ -66,4 +66,15 @@
     <string name="individual_sound_screen_shown">Tela exibida</string>
     <string name="individual_sound_full_charge">Carga completa</string>
     <string name="individual_sound_emoji">Emoji</string>
+    <string name="individual_sound_dialog_appeared">Caixa de diálogo exibida</string>
+    <string name="individual_sound_popup_appeared">Menu pop-up exibido</string>
+    <string name="individual_sound_container_change">Mudança de janela ou contêiner</string>
+    <string name="individual_sound_device_unlocked">Dispositivo desbloqueado</string>
+    <string name="individual_sound_auth_failed">Falha na autenticação</string>
+    <string name="individual_sound_karsa_paused">Karsa pausado</string>
+    <string name="individual_sound_karsa_resumed">Karsa retomado</string>
+    <string name="individual_sound_password_typing">Digitação de senha</string>
+    <string name="individual_sound_remote_connected">Karsa Remoto conectado</string>
+    <string name="individual_sound_remote_disconnected">Karsa Remoto desconectado</string>
+    <string name="individual_vibration_braille_delete">Teclado braille: apagar</string>
 </resources>

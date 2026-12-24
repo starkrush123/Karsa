@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="title_pref_cloud_backup">Backup na nuvem</string>
+    <string name="summary_pref_cloud_backup">Faça backup e restaure configurações entre dispositivos usando sua conta</string>
+    <string name="title_pref_cloud_backup_account">Conta</string>
+    <string name="title_pref_cloud_account_status">Status da conta</string>
+    <string name="title_pref_cloud_backup_google_signin">Entrar com o Google</string>
+    <string name="title_pref_cloud_backup_email_signin">Entrar com e-mail</string>
+    <string name="title_pref_cloud_account_email_signup">Criar conta com e-mail</string>
+    <string name="title_pref_cloud_account_reset_password">Redefinir senha</string>
+    <string name="summary_pref_cloud_account_reset_password">Enviar um link de redefinição de senha para seu e-mail</string>
+    <string name="summary_pref_cloud_account_sign_out">Sair deste dispositivo sem excluir seus backups na nuvem</string>
+    <string name="title_pref_cloud_account_delete">Excluir conta</string>
+    <string name="summary_pref_cloud_account_delete">Excluir permanentemente sua conta e todos os backups na nuvem</string>
+    <string name="title_pref_cloud_backup_now">Fazer backup agora</string>
+    <string name="title_pref_cloud_backup_restore">Restaurar da nuvem</string>
+    <string name="title_pref_cloud_backup_manage">Excluir um backup na nuvem</string>
+    <string name="title_pref_cloud_backup_auto">Backup diário automático</string>
+    <string name="summary_pref_cloud_backup_auto">Envia uma vez por dia apenas quando suas configurações mudarem</string>
+    <string name="title_pref_cloud_backup_wifi_only">Somente Wi-Fi</string>
+    <string name="summary_pref_cloud_backup_wifi_only">Executar o backup automático na nuvem apenas em redes sem custo</string>
+    <string name="title_pref_cloud_backup_include_secrets">Incluir chaves de API criptografadas</string>
+    <string name="summary_pref_cloud_backup_include_secrets">Criptografa as chaves de API neste dispositivo com sua frase secreta antes do envio</string>
+    <string name="cloud_backup_unavailable">O backup na nuvem não está configurado nesta versão</string>
+    <string name="cloud_backup_signed_out_summary">Desconectado. Faz backup de configurações, rótulos personalizados, perfis e scripts. Temas sonoros e papel de parede permanecem nas exportações locais</string>
+    <string name="cloud_backup_account_entry_signed_in">Conectado como <xliff:g id="account" example="user@example.com">%1$s</xliff:g>. <xliff:g id="status" example="Last backed up today">%2$s</xliff:g>. Abra para gerenciar sua conta</string>
+    <string name="cloud_backup_account_entry_signed_out">Desconectado. Abra para entrar ou criar uma conta</string>
+    <string name="cloud_account_provider_google">Google</string>
+    <string name="cloud_account_provider_email">E-mail e senha</string>
+    <string name="cloud_account_provider_other">Conta</string>
+    <string name="cloud_account_signed_in_details"><xliff:g id="account" example="user@example.com">%1$s</xliff:g> (<xliff:g id="provider" example="Google">%2$s</xliff:g>). <xliff:g id="status" example="Last backed up today">%3$s</xliff:g></string>
+    <string name="cloud_backup_last_synced">Último backup em <xliff:g id="time" example="Dec 7, 2026">%1$s</xliff:g></string>
+    <string name="cloud_backup_not_synced_yet">Ainda não foi feito backup</string>
+    <string name="cloud_backup_google_signin_unavailable">O login com o Google não está disponível neste dispositivo. Use o login por e-mail</string>
+    <string name="cloud_backup_signin_failed">Não foi possível entrar. Verifique sua conexão e tente novamente</string>
+    <string name="cloud_backup_signed_in">Conectado ao backup na nuvem</string>
+    <string name="cloud_backup_signed_out">Desconectado do backup na nuvem</string>
+    <string name="cloud_backup_email_hint">Endereço de e-mail</string>
+    <string name="cloud_backup_password_hint">Senha (pelo menos 6 caracteres)</string>
+    <string name="cloud_account_password_confirm_hint">Confirmar senha</string>
+    <string name="cloud_account_password_mismatch">As senhas não coincidem</string>
+    <string name="cloud_backup_action_sign_in">Entrar</string>
+    <string name="cloud_backup_action_create_account">Criar conta</string>
+    <string name="cloud_account_action_forgot_password">Esqueci a senha</string>
+    <string name="cloud_account_enter_email_for_reset">Digite seu endereço de e-mail primeiro</string>
+    <string name="cloud_account_reset_password_confirm">Enviar um e-mail de redefinição de senha para <xliff:g id="email" example="user@example.com">%1$s</xliff:g>?</string>
+    <string name="cloud_account_action_send_reset">Enviar e-mail</string>
+    <string name="cloud_account_reset_password_sent">E-mail de redefinição de senha enviado</string>
+    <string name="cloud_account_reset_password_failed">Não foi possível enviar o e-mail de redefinição de senha</string>
+    <string name="cloud_backup_action_sign_out">Sair</string>
+    <string name="cloud_backup_action_restore">Restaurar</string>
+    <string name="cloud_backup_action_choose_backup">Escolher backup</string>
+    <string name="cloud_backup_action_not_now">Agora não</string>
+    <string name="cloud_backup_action_delete">Excluir</string>
+    <string name="cloud_backup_email_invalid_input">Digite um e-mail válido e uma senha com pelo menos 6 caracteres</string>
+    <string name="cloud_backup_email_already_exists">Já existe uma conta com este e-mail. Use Entrar</string>
+    <string name="cloud_backup_email_wrong_credentials">E-mail ou senha incorretos</string>
+    <string name="cloud_backup_found_title">Backup na nuvem encontrado</string>
+    <string name="cloud_backup_found_single_message">Backup encontrado de <xliff:g id="device" example="Pixel 6a">%1$s</xliff:g> (<xliff:g id="time" example="Dec 7, 2026">%2$s</xliff:g>). Restaurar neste dispositivo agora?</string>
+    <string name="cloud_backup_found_multiple_message">Encontrados <xliff:g id="count" example="2">%1$d</xliff:g> backups de dispositivos na sua conta. Escolher um para restaurar agora?</string>
+    <string name="cloud_backup_passphrase_backup_title">Criptografar chaves de API</string>
+    <string name="cloud_backup_passphrase_backup_message">Digite uma frase secreta para criptografar suas chaves de API antes do envio. O Karsa não armazena essa frase</string>
+    <string name="cloud_backup_passphrase_hint">Frase secreta (pelo menos 6 caracteres)</string>
+    <string name="cloud_backup_passphrase_confirm_hint">Confirmar frase secreta</string>
+    <string name="cloud_backup_passphrase_optional_hint">Frase secreta para chaves de API (opcional)</string>
+    <string name="cloud_backup_passphrase_too_short">A frase secreta deve ter pelo menos 6 caracteres</string>
+    <string name="cloud_backup_passphrase_mismatch">As frases secretas não coincidem</string>
+    <string name="cloud_backup_uploading">Enviando backup</string>
+    <string name="cloud_backup_upload_done">Backup na nuvem salvo</string>
+    <string name="cloud_backup_upload_done_with_secrets">Backup na nuvem e chaves de API criptografadas salvos</string>
+    <string name="cloud_backup_up_to_date">O backup na nuvem já está atualizado</string>
+    <string name="cloud_backup_payload_too_large">O backup excede o limite de tamanho da nuvem. Use a exportação local</string>
+    <string name="cloud_backup_upload_failed">Não foi possível enviar o backup na nuvem</string>
+    <string name="cloud_backup_load_list_failed">Não foi possível carregar os backups na nuvem</string>
+    <string name="cloud_backup_empty">Nenhum backup na nuvem encontrado nesta conta</string>
+    <string name="cloud_backup_slot_label"><xliff:g id="device" example="Pixel 6a">%1$s</xliff:g> (<xliff:g id="time" example="Dec 7, 2026">%2$s</xliff:g>, <xliff:g id="size" example="24 KB">%3$s</xliff:g>)</string>
+    <string name="cloud_backup_slot_label_with_secrets"><xliff:g id="device" example="Pixel 6a">%1$s</xliff:g> (<xliff:g id="time" example="Dec 7, 2026">%2$s</xliff:g>, <xliff:g id="size" example="24 KB">%3$s</xliff:g>, chaves de API)</string>
+    <string name="cloud_backup_restore_confirm_title">Restaurar backup na nuvem</string>
+    <string name="cloud_backup_restore_confirm_message">Substituir as configurações deste dispositivo pelo backup de <xliff:g id="device" example="Pixel 6a">%1$s</xliff:g> (<xliff:g id="time" example="Dec 7, 2026">%2$s</xliff:g>)?</string>
+    <string name="cloud_backup_restore_confirm_secrets_message">Substituir as configurações deste dispositivo pelo backup de <xliff:g id="device" example="Pixel 6a">%1$s</xliff:g> (<xliff:g id="time" example="Dec 7, 2026">%2$s</xliff:g>)? Digite sua frase secreta para restaurar as chaves de API também, ou deixe em branco para restaurar apenas as configurações</string>
+    <string name="cloud_backup_restoring">Restaurando backup</string>
+    <string name="cloud_backup_restore_done">Backup na nuvem restaurado</string>
+    <string name="cloud_backup_restore_done_with_secrets">Backup na nuvem e chaves de API restaurados</string>
+    <string name="cloud_backup_wrong_passphrase">Frase secreta incorreta. As configurações não foram alteradas</string>
+    <string name="cloud_backup_restore_failed">Não foi possível restaurar o backup na nuvem</string>
+    <string name="cloud_backup_delete_confirm_title">Excluir backup na nuvem</string>
+    <string name="cloud_backup_delete_confirm_message">Excluir o backup na nuvem de <xliff:g id="device" example="Pixel 6a">%1$s</xliff:g>? As configurações deste dispositivo permanecem intactas</string>
+    <string name="cloud_backup_delete_done">Backup na nuvem excluído</string>
+    <string name="cloud_backup_delete_failed">Não foi possível excluir o backup na nuvem</string>
+    <string name="cloud_backup_signout_title">Sair</string>
+    <string name="cloud_backup_signout_message">Sair do backup na nuvem? Seus backups existentes continuam salvos na sua conta</string>
+    <string name="cloud_account_delete_confirm_title">Excluir conta</string>
+    <string name="cloud_account_delete_confirm_message">Isso exclui permanentemente sua conta na nuvem e todos os backups armazenados nela. As configurações deste dispositivo permanecem intactas.</string>
+    <string name="cloud_account_action_delete_account">Excluir conta</string>
+    <string name="cloud_account_reauth_title">Confirme sua identidade</string>
+    <string name="cloud_account_reauth_password_message">Digite sua senha para excluir permanentemente sua conta e seus backups na nuvem.</string>
+    <string name="cloud_account_delete_reauth_required">Saia e entre novamente antes de excluir sua conta</string>
+    <string name="cloud_account_delete_done">Conta e backups na nuvem excluídos</string>
+    <string name="cloud_account_delete_failed">Não foi possível excluir a conta. Verifique sua conexão e tente novamente</string>
+</resources>
