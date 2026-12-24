@@ -2396,7 +2396,7 @@
     -->
     <string name="screen_brightness_restored">Showing screen</string>
     <!-- Spoken when Karsa cannot attach the overlay to hide the screen. [CHAR LIMIT=40] -->
-    <string name="screen_dim_failed">Couldn\'t hide screen</string>
+    <string name="screen_dim_failed" tools:ignore="MissingTranslation">Couldn\'t hide screen</string>
 
     <!-- Category for shortcuts related to basic navigation. [CHAR_LIMIT=40] -->
     <string name="shortcut_title_basic_navigation">Basic Navigation</string>
