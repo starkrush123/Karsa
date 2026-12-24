@@ -569,6 +569,50 @@ public class WindowEventInterpreterTest {
     assertEquals("Downloads", interpreter.getWindowTitle(DOWNLOADS).toString());
   }
 
+  @Test
+  public void initializeRoles_fetchesOffMainThreadAndAppliesWhenNoEventsArrived() {
+    setWindows(statusBar(), navigationBar(), app(SETTINGS, "Settings").active().build());
+    List<Runnable> pending = new ArrayList<>();
+    interpreter.setRolesInitExecutor(pending::add);
+
+    interpreter.initializeRoles();
+    assertEquals(1, pending.size());
+    assertEquals(0, serviceWindows.windowListRequests);
+
+    pending.remove(0).run();
+    assertEquals(1, serviceWindows.windowListRequests);
+    waitMs(10);
+
+    WindowEventInterpreter.WindowRoles roles = ReflectionHelpers.getField(interpreter, "windowRoles");
+    assertEquals(SETTINGS, roles.windowIdA);
+  }
+
+  @Test
+  public void initializeRoles_discardsSnapshotWhenRealEventOrSuspendHappensFirst() {
+    setWindows(statusBar(), navigationBar(), app(SETTINGS, "Settings").active().build());
+    List<Runnable> pending = new ArrayList<>();
+    interpreter.setRolesInitExecutor(pending::add);
+
+    interpreter.initializeRoles();
+    interpreter.onSuspendInfrastructure();
+    pending.remove(0).run();
+    waitMs(10);
+    WindowEventInterpreter.WindowRoles suspendedRoles =
+        ReflectionHelpers.getField(interpreter, "windowRoles");
+    assertEquals(WINDOW_ID_NONE, suspendedRoles.windowIdA);
+
+    interpreter.onResumeInfrastructure();
+    interpreter.initializeRoles();
+    setWindows(statusBar(), navigationBar(), app(WIFI, "Wi-Fi").active().build());
+    interpret(windowsChanged(WIFI, WINDOWS_CHANGE_ADDED));
+    pending.remove(0).run();
+    waitMs(600);
+    WindowEventInterpreter.WindowRoles afterEventRoles =
+        ReflectionHelpers.getField(interpreter, "windowRoles");
+    assertEquals(WIFI, afterEventRoles.windowIdA);
+    assertFalse(transcript.isEmpty());
+  }
+
   // Screens
 
   /** Puts Settings on screen, lets the interpreter take it in, and starts the transcript there. */

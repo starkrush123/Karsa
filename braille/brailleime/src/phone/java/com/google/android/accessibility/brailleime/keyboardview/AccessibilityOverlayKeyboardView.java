@@ -33,6 +33,7 @@ import com.google.android.accessibility.brailleime.Utils;
 import com.google.android.accessibility.brailleime.input.BrailleInputView;
 import com.google.android.accessibility.brailleime.tutorial.TutorialView.TutorialCallback;
 import com.google.android.accessibility.brailleime.tutorial.TutorialView.TutorialState.State;
+import com.google.android.accessibility.utils.widget.OverlayWindowUtils;
 
 /**
  * A sub-class of {@link KeyboardView} which uses an Accessibility Overlay for taking touch input.
@@ -112,13 +113,17 @@ public class AccessibilityOverlayKeyboardView extends KeyboardView {
       viewContainer.setAlpha(SCREEN_HIDE_ALPHA);
     }
 
-    windowManager.addView(viewContainer, getWindowsLayoutParams());
+    if (!OverlayWindowUtils.safeAddView(
+        windowManager, viewContainer, getWindowsLayoutParams(), context, TAG, "braille keyboard")) {
+      return null;
+    }
     return viewContainer;
   }
 
   @Override
   protected void updateViewContainerInternal() {
-    windowManager.updateViewLayout(viewContainer, getWindowsLayoutParams());
+    OverlayWindowUtils.safeUpdateViewLayout(
+        windowManager, viewContainer, getWindowsLayoutParams(), TAG, "braille keyboard");
   }
 
   @Override
@@ -128,9 +133,7 @@ public class AccessibilityOverlayKeyboardView extends KeyboardView {
 
   @Override
   protected void tearDownInternal() {
-    if (windowManager != null) {
-      windowManager.removeViewImmediate(viewContainer);
-    }
+    OverlayWindowUtils.safeRemoveViewImmediate(windowManager, viewContainer, TAG, "braille keyboard");
   }
 
   @Override

@@ -826,6 +826,9 @@ public class TalkBackService extends AccessibilityServiceCompat
   /** Manages screen dimming */
   private DimScreenActor dimScreenController;
 
+  /** Manages screen search overlay and queries. */
+  private UniversalSearchActor universalSearchActor;
+
   /** The television controller; non-null if the device is a television (Android TV). */
   private TelevisionNavigationController televisionNavigationController;
 
@@ -3738,7 +3741,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     userInterface.registerListener(focuser);
 
     inputDeviceMonitor = new InputDeviceMonitor(this);
-    UniversalSearchActor universalSearchActor =
+    universalSearchActor =
         new UniversalSearchActor(
             this, screenStateMonitor.state, focusFinder, labelManager, inputDeviceMonitor);
 
@@ -3770,8 +3773,13 @@ public class TalkBackService extends AccessibilityServiceCompat
     fullScreenReadActor =
         new FullScreenReadActor(
             accessibilityFocusMonitor, this, speechController, screenStateMonitor.state);
-    dimScreenController =
-        new DimScreenActor(this, universalSearchActor, dimScreenNotifier);
+    dimScreenController = new DimScreenActor(this, dimScreenNotifier);
+    universalSearchActor.setOnOverlayAttachedListener(
+        () -> {
+          if (dimScreenController != null) {
+            dimScreenController.bringCurtainToFrontIfDimmed();
+          }
+        });
     statusReader.setScreenHidden(dimScreenController::isScreenHidden);
 
     accessibilityFocusInterpreter =
@@ -5223,6 +5231,9 @@ public class TalkBackService extends AccessibilityServiceCompat
     // before connected).
     if (dimScreenController != null) {
       dimScreenController.shutdown();
+    }
+    if (universalSearchActor != null) {
+      universalSearchActor.shutdown();
     }
 
     // The saved reading order holds nodes, which would outlive the service and could be reused,

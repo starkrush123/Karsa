@@ -107,6 +107,7 @@ import java.util.concurrent.SynchronousQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.BooleanSupplier;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -156,6 +157,13 @@ public class FailoverTextToSpeech {
    */
   private final Object ttsLock = new Object();
 
+  private static final long BINDER_CALL_HANG_TIMEOUT_MS = 4_500L;
+
+  /** Executes blocking TextToSpeech Binder IPC calls off the main thread. */
+  private final TtsBinderDispatcher binderDispatcher;
+
+  private volatile @Nullable Voice cachedTtsVoice;
+
   /** Removes the speech from the speech cache with the given {@link SpeechInfo}. */
   void removeSpeech(SpeechInfo speechInfo) {
     if (speechCacheManager != null) {
@@ -176,15 +184,24 @@ public class FailoverTextToSpeech {
    * @param voice The voice to set.
    */
   public void setVoice(Voice voice) {
-    synchronized (ttsLock) {
-      if (tts != null && isReady() && voice != null) {
-        try {
-          tts.setVoice(voice);
-        } catch (RuntimeException e) {
-          LogUtils.w(TAG, "setVoice failed: %s", e);
-        }
-      }
+    final TextToSpeech engine = tts;
+    if (engine == null || !isReady() || voice == null) {
+      return;
     }
+    cachedTtsVoice = voice;
+    enqueueBinderCommand(
+        "setVoice",
+        /* isFlush= */ false,
+        () -> {
+          if (engine != tts) {
+            return;
+          }
+          try {
+            engine.setVoice(voice);
+          } catch (RuntimeException e) {
+            LogUtils.w(TAG, "setVoice failed: %s", e);
+          }
+        });
   }
 
   public long getCacheSizeMb() {
@@ -259,10 +276,10 @@ public class FailoverTextToSpeech {
   private final ContentResolver resolver;
 
   /** The TTS engine. */
-  private TextToSpeech tts;
+  private volatile TextToSpeech tts;
 
   /** The engine loaded into the current TTS. */
-  private String ttsEngine;
+  private volatile String ttsEngine;
 
   public static final String PREF_TTS_ENGINE_KEY = "pref_tts_engine";
   public static final String PREF_USE_ACCESSIBILITY_STREAM_KEY = "pref_use_accessibility_stream";
@@ -870,6 +887,7 @@ public class FailoverTextToSpeech {
    */
   public FailoverTextToSpeech(Context context, boolean enableSpeechCache) {
     this.context = context;
+    binderDispatcher = new TtsBinderDispatcher(mHandler, BINDER_CALL_HANG_TIMEOUT_MS);
     ContextCompat.registerReceiver(
         context, mediaStateMonitor, mediaStateMonitor.getFilter(), RECEIVER_EXPORTED);
     if (enableSpeechCache) {
@@ -1289,12 +1307,7 @@ public class FailoverTextToSpeech {
     dropHeldSpeech();
     if (flushGlobalTtsQueue && tts != null) {
       stopLowLatencySpeech();
-      try {
-        tts.speak("", SPEECH_FLUSH_ALL, null);
-        unfinishedUtterances.clear();
-      } catch (Exception e) {
-        // Not speaking.
-      }
+      flushEngineAsync("speakEmoji.flush");
     }
     if (preventDeviceSleep) {
       preventDeviceSleep();
@@ -1350,12 +1363,7 @@ public class FailoverTextToSpeech {
       emojiVoice.stop();
       if (tts != null) {
         stopLowLatencySpeech();
-        try {
-          tts.speak("", SPEECH_FLUSH_ALL, null);
-          unfinishedUtterances.clear();
-        } catch (Exception e) {
-          // Not speaking.
-        }
+        flushEngineAsync("speakWithLanguageVoice.flush");
       }
     }
     for (ProfileVoice other : languageVoices.values()) {
@@ -1562,14 +1570,8 @@ public class FailoverTextToSpeech {
     dropAfterCallSpeech();
     dropHeldSpeech();
     stopLowLatencySpeech();
-    try {
-      allowDeviceSleep();
-      ensureQueueFlush();
-      tts.speak("", SPEECH_FLUSH_ALL, null);
-      unfinishedUtterances.clear();
-    } catch (Exception e) {
-      // Don't care, we're not speaking.
-    }
+    allowDeviceSleep();
+    flushEngineAsync("stopAll");
   }
 
   /** Stops all speech that originated from TalkBack. No utterance callbacks will be sent. */
@@ -1583,13 +1585,60 @@ public class FailoverTextToSpeech {
       return;
     }
     stopLowLatencySpeech();
-    try {
-      allowDeviceSleep();
-      tts.speak("", TextToSpeech.QUEUE_FLUSH, null);
-      unfinishedUtterances.clear();
-    } catch (Exception e) {
-      // Don't care, we're not speaking.
+    allowDeviceSleep();
+    final TextToSpeech engine = tts;
+    if (engine == null) {
+      return;
     }
+    unfinishedUtterances.clear();
+    enqueueBinderCommand(
+        "stopFromTalkBack",
+        /* isFlush= */ true,
+        () -> {
+          if (engine != tts) {
+            return;
+          }
+          try {
+            engine.speak("", TextToSpeech.QUEUE_FLUSH, null);
+          } catch (RuntimeException e) {
+            // Engine may have stopped.
+          }
+        });
+  }
+
+  private void flushEngineAsync(String opName) {
+    final TextToSpeech engine = tts;
+    if (engine == null) {
+      return;
+    }
+    unfinishedUtterances.clear();
+    enqueueBinderCommand(
+        opName,
+        /* isFlush= */ true,
+        () -> {
+          if (engine != tts) {
+            return;
+          }
+          try {
+            if (BuildVersionUtils.isM()) {
+              engine.speak("", TextToSpeech.QUEUE_FLUSH, null, null);
+            }
+            engine.speak("", SPEECH_FLUSH_ALL, null);
+          } catch (RuntimeException e) {
+            // Engine may have stopped.
+          }
+        });
+  }
+
+  private void enqueueBinderCommand(String opName, boolean isFlush, Runnable action) {
+    binderDispatcher.enqueue(
+        /* flushable= */ false,
+        isFlush,
+        /* utteranceId= */ null,
+        opName,
+        action,
+        /* onDropped= */ null,
+        /* onTimeout= */ null);
   }
 
   /**
@@ -1626,8 +1675,10 @@ public class FailoverTextToSpeech {
     SharedPreferencesUtils.getSharedPreferences(context)
         .unregisterOnSharedPreferenceChangeListener(preferenceChangeListener);
 
+    binderDispatcher.shutdown();
     TextToSpeechUtils.attemptTtsShutdown(tts);
     tts = null;
+    cachedTtsVoice = null;
 
     TextToSpeechUtils.attemptTtsShutdown(tempTts);
     tempTts = null;
@@ -1667,17 +1718,29 @@ public class FailoverTextToSpeech {
   }
 
   private void primeTtsEngineInternal() {
-    if (tts == null) {
+    final TextToSpeech engine = tts;
+    if (engine == null) {
       return;
     }
-    try {
-      File tempFile = File.createTempFile("tmpsynthesize", null, context.getCacheDir());
-      // The engine has its own descriptor for the file once synthesizeToFile returns.
-      tts.synthesizeToFile("1 2 3", null, tempFile, "tmpsynthesize");
-      tempFile.delete();
-    } catch (IOException | RuntimeException e) {
-      LogUtils.w(TAG, "Exception during TTS init:", e);
-    }
+    enqueueBinderCommand(
+        "primeTtsEngine",
+        /* isFlush= */ false,
+        () -> {
+          if (engine != tts) {
+            return;
+          }
+          File tempFile = null;
+          try {
+            tempFile = File.createTempFile("tmpsynthesize", null, context.getCacheDir());
+            engine.synthesizeToFile("1 2 3", null, tempFile, "tmpsynthesize");
+          } catch (IOException | RuntimeException e) {
+            LogUtils.w(TAG, "Exception during TTS init:", e);
+          } finally {
+            if (tempFile != null) {
+              tempFile.delete();
+            }
+          }
+        });
   }
 
   /**
@@ -1725,7 +1788,7 @@ public class FailoverTextToSpeech {
       locale = localeToSpeak(locale);
       String utteranceId = params.get(Engine.KEY_PARAM_UTTERANCE_ID);
       boolean isLocaleAttached = locale != null;
-      Locale previousLocale = getUsedLocale();
+      Locale previousLocale = localeInUse != null ? localeInUse : getUsedLocale();
       boolean changeLocale = false;
       int queueMode = flushGlobalTtsQueue ? SPEECH_FLUSH_ALL : QUEUE_ADD;
       SpeechCacheManager speechCacheManager = usableSpeechCache();
@@ -1735,14 +1798,12 @@ public class FailoverTextToSpeech {
               utteranceId, text, locale, queueMode, effectivePitch, effectiveRate)) {
         LogUtils.d(TAG, "cached speech available, don't need to change locale");
       } else if (isLocaleAttached && !locale.equals(mLastUtteranceLocale)) {
-        localeInUse = attemptSetLanguage(locale);
-        if (localeInUse != null) {
-          mLastUtteranceLocale = locale;
-        }
+        localeInUse = locale;
+        mLastUtteranceLocale = locale;
         changeLocale = true;
       } else if (!isLocaleAttached && (mLastUtteranceLocale != null)) {
-        localeInUse = ensureSupportedLocale();
         mLastUtteranceLocale = null;
+        localeInUse = ensureSupportedLocale();
         changeLocale = true;
       }
       int changeLocaleAction = Performance.CHANGE_LOCALE_NONE;
@@ -1850,11 +1911,12 @@ public class FailoverTextToSpeech {
       Performance.getInstance().onFeedbackQueued(eventId, utteranceId, utteranceInfoCombo);
     }
 
+    final @Nullable Locale requestedLocale = locale;
     if (locale == null) {
-      locale = getUsedLocale();
+      locale = localeInUse != null ? localeInUse : getUsedLocale();
     }
 
-    return speakWithCacheOrTts(utteranceId, text, queueMode, locale, bundle);
+    return speakWithCacheOrTts(utteranceId, text, queueMode, locale, requestedLocale, bundle);
   }
 
   /**
@@ -1987,28 +2049,28 @@ public class FailoverTextToSpeech {
   /** Sets the voice profile's voice again, if it couldn't be set when its engine started. */
   private void retryProfileVoice() {
     VoiceProfile profile = VoiceProfiles.active();
+    final TextToSpeech engine = tts;
+    final int retries;
     synchronized (ttsLock) {
       if (unsetProfileVoice == null) {
         return;
       }
-      if (tts == null || profile == null || !unsetProfileVoice.equals(profile.voice())) {
+      if (engine == null || profile == null || !unsetProfileVoice.equals(profile.voice())) {
         clearUnsetProfileVoice();
         return;
       }
-      int retries = ++profileVoiceRetries;
+      retries = ++profileVoiceRetries;
+      if (retries >= PROFILE_VOICE_MAX_RETRIES) {
+        LogUtils.w(TAG, "Gave up setting voice profile voice %s", unsetProfileVoice);
+        return;
+      }
       // The engine may have listed its voices before it loaded them all.
       engineVoices = null;
       missingVoice = null;
-      localeInUse = attemptSetProfileVoice(profile);
-      if (unsetProfileVoice == null) {
-        LogUtils.i(TAG, "Voice profile voice set after %d retries", retries);
-      } else if (profileVoiceRetries >= PROFILE_VOICE_MAX_RETRIES) {
-        // Kept, so that it isn't tried again until the engine or voice profile changes.
-        LogUtils.w(TAG, "Gave up setting voice profile voice %s", unsetProfileVoice);
-      } else {
-        scheduleProfileVoiceRetry();
-      }
     }
+    setProfileVoice(profile);
+    scheduleProfileVoiceRetry();
+    LogUtils.d(TAG, "Retrying voice profile voice (%d)", retries);
   }
 
   /** Whether long text is sent a sentence at a time, by the voice profile in use if any. */
@@ -2075,19 +2137,26 @@ public class FailoverTextToSpeech {
         unsupportedLocales.clear();
         mLastUtteranceLocale = null;
         missingVoice = null;
-        if (profile == null) {
-          // Backtalk default sets only a language, which can fail, so start from the engine's own
-          // voice rather than keep the profile's.
-          try {
-            Voice engineDefault = tts.getDefaultVoice();
-            if (engineDefault != null) {
-              tts.setVoice(engineDefault);
-            }
-          } catch (RuntimeException e) {
-            // The engine may have stopped.
-            LogUtils.e(TAG, "Failed to reset the voice: %s", e.toString());
-          }
-        }
+      }
+      if (profile == null) {
+        final TextToSpeech engine = tts;
+        enqueueBinderCommand(
+            "resetDefaultVoice",
+            /* isFlush= */ false,
+            () -> {
+              if (engine != tts) {
+                return;
+              }
+              try {
+                Voice engineDefault = engine.getDefaultVoice();
+                if (engineDefault != null) {
+                  engine.setVoice(engineDefault);
+                  cachedTtsVoice = engineDefault;
+                }
+              } catch (RuntimeException e) {
+                LogUtils.e(TAG, "Failed to reset the voice: %s", e.toString());
+              }
+            });
       }
       localeInUse = ensureSupportedLocale();
     }
@@ -2110,101 +2179,185 @@ public class FailoverTextToSpeech {
     return language;
   }
 
-  /** Does the work of {@link #attemptSetProfileVoice}. */
+  /** Does the work of {@link #attemptSetProfileVoice} asynchronously on the Binder worker. */
   private @Nullable Locale setProfileVoice(VoiceProfile profile) {
-    if (tts == null) {
+    final TextToSpeech engine = tts;
+    if (engine == null) {
       return null;
     }
+    @Nullable Locale fallback =
+        profile.language().isEmpty() ? null : Locale.forLanguageTag(profile.language());
     synchronized (ttsLock) {
       mLastUtteranceLocale = null;
       cachedTtsLocale = null;
       unsupportedLocales.clear();
-      try {
-        // Each step is tried in turn, since a voice the engine lists can still fail to be set,
-        // and the engine would otherwise keep the voice it had, such as another profile's.
-        Voice voice = findVoice(profile.voice());
-        if (voice != null && tts.setVoice(voice) == TextToSpeech.SUCCESS) {
-          LogUtils.i(TAG, "Voice profile voice: %s", voice.getName());
-          clearUnsetProfileVoice();
-          cachedTtsLocale = voice.getLocale();
-          return cachedTtsLocale;
-        }
-        if (!profile.voice().isEmpty() && !profile.voice().equals(unsetProfileVoice)) {
-          clearUnsetProfileVoice();
-          unsetProfileVoice = profile.voice();
-          scheduleProfileVoiceRetry();
-        }
-        if (!profile.language().isEmpty()) {
-          Locale language = Locale.forLanguageTag(profile.language());
-          if (!isNotAvailableStatus(tts.setLanguage(language))) {
-            LogUtils.i(TAG, "Voice profile language: %s", language);
-            cachedTtsLocale = language;
-            return language;
-          }
-          LogUtils.w(TAG, "Voice profile language %s is not available", language);
-        }
-        Voice engineDefault = tts.getDefaultVoice();
-        if (engineDefault != null && tts.setVoice(engineDefault) == TextToSpeech.SUCCESS) {
-          LogUtils.i(TAG, "Voice profile voice: engine default %s", engineDefault.getName());
-          cachedTtsLocale = engineDefault.getLocale();
-          return cachedTtsLocale;
-        }
-      } catch (RuntimeException e) {
-        // The engine may have stopped.
-        LogUtils.e(TAG, "Failed to set the voice profile's voice: %s", e.toString());
-      }
     }
-    LogUtils.e(TAG, "No voice for voice profile %s", profile.name());
-    return null;
+    enqueueBinderCommand(
+        "setProfileVoice",
+        /* isFlush= */ false,
+        () -> {
+          if (engine != tts) {
+            return;
+          }
+          try {
+            Voice voice = findVoiceOnWorker(engine, profile.voice());
+            if (voice != null && engine.setVoice(voice) == TextToSpeech.SUCCESS) {
+              LogUtils.i(TAG, "Voice profile voice: %s", voice.getName());
+              cachedTtsVoice = voice;
+              Locale voiceLocale = voice.getLocale();
+              synchronized (ttsLock) {
+                clearUnsetProfileVoice();
+                cachedTtsLocale = voiceLocale;
+              }
+              if (voiceLocale != null) {
+                mHandler.post(
+                    () -> {
+                      if (engine == tts) {
+                        profileVoiceLanguage = LanguageVoices.normalized(voiceLocale);
+                        updateVoiceLanguage();
+                      }
+                    });
+              }
+              return;
+            }
+            if (!profile.voice().isEmpty()) {
+              mHandler.post(
+                  () -> {
+                    if (engine != tts) {
+                      return;
+                    }
+                    synchronized (ttsLock) {
+                      if (!profile.voice().equals(unsetProfileVoice)) {
+                        clearUnsetProfileVoice();
+                        unsetProfileVoice = profile.voice();
+                        scheduleProfileVoiceRetry();
+                      }
+                    }
+                  });
+            }
+            if (fallback != null && !isNotAvailableStatus(engine.setLanguage(fallback))) {
+              LogUtils.i(TAG, "Voice profile language: %s", fallback);
+              synchronized (ttsLock) {
+                cachedTtsLocale = fallback;
+              }
+              mHandler.post(
+                  () -> {
+                    if (engine == tts) {
+                      profileVoiceLanguage = LanguageVoices.normalized(fallback);
+                      updateVoiceLanguage();
+                    }
+                  });
+              return;
+            }
+            Voice engineDefault = engine.getDefaultVoice();
+            if (engineDefault != null && engine.setVoice(engineDefault) == TextToSpeech.SUCCESS) {
+              LogUtils.i(TAG, "Voice profile voice: engine default %s", engineDefault.getName());
+              cachedTtsVoice = engineDefault;
+              Locale defaultLocale = engineDefault.getLocale();
+              synchronized (ttsLock) {
+                cachedTtsLocale = defaultLocale;
+              }
+              if (defaultLocale != null) {
+                mHandler.post(
+                    () -> {
+                      if (engine == tts) {
+                        profileVoiceLanguage = LanguageVoices.normalized(defaultLocale);
+                        updateVoiceLanguage();
+                      }
+                    });
+              }
+              return;
+            }
+          } catch (RuntimeException e) {
+            LogUtils.e(TAG, "Failed to set the voice profile's voice: %s", e.toString());
+          }
+          LogUtils.e(TAG, "No voice for voice profile %s", profile.name());
+        });
+    return fallback;
   }
 
   /**
-   * The current engine's voices, kept from the last time they were listed, or null without an
-   * engine. Listing them calls the engine, which can take seconds, so menus that ask each time they
-   * are shown, such as the reading controls asking whether Language applies, list them once per
-   * engine.
+   * Returns cached voices immediately, or probes the engine with a bounded wait so a stalled
+   * engine cannot block the main thread.
    */
   public @Nullable Set<Voice> getVoices() {
+    final TextToSpeech engine = tts;
+    if (engine == null) {
+      return null;
+    }
     synchronized (ttsLock) {
-      if (tts == null) {
-        return null;
+      if (engineVoices != null) {
+        return engineVoices;
       }
-      if (engineVoices == null) {
-        try {
-          engineVoices = tts.getVoices();
-        } catch (RuntimeException e) {
-          LogUtils.w(TAG, "getVoices failed: %s", e);
-          return null;
-        }
-      }
-      return engineVoices;
+    }
+    try {
+      Future<Set<Voice>> probe =
+          ENGINE_PROBE.submit(
+              () -> {
+                try {
+                  Set<Voice> voices = engine.getVoices();
+                  if (voices != null && engine == tts) {
+                    synchronized (ttsLock) {
+                      engineVoices = voices;
+                    }
+                  }
+                  return voices;
+                } catch (Throwable t) {
+                  LogUtils.w(TAG, "getVoices failed: %s", t);
+                  return null;
+                }
+              });
+      return probe.get(ENGINE_PROBE_WAIT_MS, TimeUnit.MILLISECONDS);
+    } catch (TimeoutException e) {
+      LogUtils.w(TAG, "TTS engine %s didn't list voices in %d ms", ttsEngine, ENGINE_PROBE_WAIT_MS);
+      return null;
+    } catch (ExecutionException | CancellationException | RejectedExecutionException e) {
+      return null;
+    } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      return null;
     }
   }
 
-  /**
-   * Returns the current engine's installed voice called {@code name}, or null if it has none. The
-   * engine's voices are kept from the last time they were needed, as listing them is slow, and
-   * listed again only if the voice isn't there, as it may have been installed since. A voice still
-   * missing after that isn't looked for again until the engine changes. Call with {@link
-   * #ttsLock}.
-   */
-  private @Nullable Voice findVoice(String name) {
-    if (name.isEmpty() || name.equals(missingVoice)) {
+  /** Returns the engine's installed voice called {@code name}, or null if missing. */
+  private @Nullable Voice findVoiceOnWorker(TextToSpeech engine, String name) {
+    if (name.isEmpty()) {
       return null;
     }
-    boolean listed = false;
-    if (engineVoices == null) {
-      engineVoices = tts.getVoices();
-      listed = true;
+    Set<Voice> cached;
+    synchronized (ttsLock) {
+      if (name.equals(missingVoice)) {
+        return null;
+      }
+      cached = engineVoices;
     }
-    Voice voice = findVoice(engineVoices, name);
+    boolean listed = false;
+    if (cached == null) {
+      cached = engine.getVoices();
+      listed = true;
+      synchronized (ttsLock) {
+        if (engine == tts) {
+          engineVoices = cached;
+        }
+      }
+    }
+    Voice voice = findVoice(cached, name);
     if (voice == null && !listed) {
-      engineVoices = tts.getVoices();
-      voice = findVoice(engineVoices, name);
+      cached = engine.getVoices();
+      synchronized (ttsLock) {
+        if (engine == tts) {
+          engineVoices = cached;
+        }
+      }
+      voice = findVoice(cached, name);
     }
     if (voice == null) {
       LogUtils.w(TAG, "Voice %s is not installed", name);
-      missingVoice = name;
+      synchronized (ttsLock) {
+        if (engine == tts) {
+          missingVoice = name;
+        }
+      }
     }
     return voice;
   }
@@ -2262,8 +2415,13 @@ public class FailoverTextToSpeech {
    */
   private void speakSuspended(SpeakRequest request) {
     if (isReady()) {
-      attemptSetLanguage(request.locale);
-      if (ttsSpeak(request.text, request.queueMode, request.bundle, request.utteranceId)
+      if (ttsSpeak(
+              request.text,
+              request.queueMode,
+              request.bundle,
+              request.utteranceId,
+              rateBoostMultiplier,
+              request.locale)
           == TextToSpeech.SUCCESS) {
         return;
       }
@@ -2285,7 +2443,12 @@ public class FailoverTextToSpeech {
    * @return The result of speaking the text.
    */
   private int speakWithCacheOrTts(
-      String utteranceId, CharSequence text, int queueMode, Locale locale, Bundle bundle) {
+      String utteranceId,
+      CharSequence text,
+      int queueMode,
+      Locale locale,
+      @Nullable Locale requestedLocale,
+      Bundle bundle) {
     if (heldUtteranceId != null) {
       if (resumeHeldSpeech(utteranceId, text)) {
         return TextToSpeech.SUCCESS;
@@ -2302,13 +2465,14 @@ public class FailoverTextToSpeech {
             ? null
             : usableSpeechCache();
     if (speechCacheManager == null) {
-      return speakInChunks(text, queueMode, bundle, utteranceId, locale);
+      return speakInChunks(text, queueMode, bundle, utteranceId, locale, requestedLocale);
     }
 
     if (speechCacheManager.isSpeaking()) {
       if (queueMode == TextToSpeech.QUEUE_ADD) {
         LogUtils.d(TAG, "speakWithCacheOrTts -- speaking cache, play %s later", utteranceId);
-        SpeakRequest speakRequest = new SpeakRequest(locale, text, queueMode, bundle, utteranceId);
+        SpeakRequest speakRequest =
+            new SpeakRequest(requestedLocale, text, queueMode, bundle, utteranceId);
         suspendQueue.add(speakRequest);
         return TextToSpeech.SUCCESS;
       } else {
@@ -2321,20 +2485,20 @@ public class FailoverTextToSpeech {
         // speak next speech immediately
         if (speechCacheManager.speakWithSpeechCachePlayer(
             utteranceId, queueMode, text, bundle, playbackStateListener, locale)) {
-          tts.speak("", SPEECH_FLUSH_ALL, null);
+          flushEngineAsync("speakWithCacheOrTts.flush");
           return TextToSpeech.SUCCESS;
         }
         LogUtils.d(TAG, "tts.speak, utteranceId =" + utteranceId);
-        return speakInChunks(text, queueMode, bundle, utteranceId, locale);
+        return speakInChunks(text, queueMode, bundle, utteranceId, locale, requestedLocale);
       }
     } else {
       if (speechCacheManager.speakWithSpeechCachePlayer(
           utteranceId, queueMode, text, bundle, playbackStateListener, locale)) {
-        tts.speak("", SPEECH_FLUSH_ALL, null);
+        flushEngineAsync("speakWithCacheOrTts.flush");
         return TextToSpeech.SUCCESS;
       }
       LogUtils.d(TAG, "tts.speak, utteranceId =" + utteranceId);
-      return speakInChunks(text, queueMode, bundle, utteranceId, locale);
+      return speakInChunks(text, queueMode, bundle, utteranceId, locale, requestedLocale);
     }
   }
 
@@ -2507,7 +2671,13 @@ public class FailoverTextToSpeech {
               next.chunkId(),
               new SpeechChunk(next.utteranceId(), next.offset(), next.first(), next.last()));
           int result =
-              ttsSpeak(next.text(), QUEUE_ADD, next.bundle(), next.chunkId(), next.sonicSpeed());
+              ttsSpeak(
+                  next.text(),
+                  QUEUE_ADD,
+                  next.bundle(),
+                  next.chunkId(),
+                  next.sonicSpeed(),
+                  /* targetLocale= */ null);
           if (result != TextToSpeech.SUCCESS) {
             speechChunks.remove(next.chunkId());
             dropPendingChunksFor(next.utteranceId());
@@ -2548,7 +2718,12 @@ public class FailoverTextToSpeech {
    * every piece uses fast file synthesis instead of 1x real-time silent playback.
    */
   private int speakInChunks(
-      CharSequence text, int queueMode, Bundle bundle, String utteranceId, Locale locale) {
+      CharSequence text,
+      int queueMode,
+      Bundle bundle,
+      String utteranceId,
+      Locale locale,
+      @Nullable Locale requestedLocale) {
     int incomingPauseMs = clampUtterancePauseMs(intParam(bundle, SpeechParam.PAUSE_BEFORE_MS, 0));
     Locale resolvedLocale = locale == null ? Locale.getDefault() : locale;
     boolean splitPhrases = utteranceId != null && speaksInPhrases();
@@ -2581,7 +2756,12 @@ public class FailoverTextToSpeech {
         progressEstimator.onQueued(utteranceId, only.getText(), requestRate, ttsEngine);
       }
       return ttsSpeak(
-          only.getText(), queueMode, prepared.bundle(), utteranceId, prepared.sonicSpeed());
+          only.getText(),
+          queueMode,
+          prepared.bundle(),
+          utteranceId,
+          prepared.sonicSpeed(),
+          requestedLocale);
     }
     long gen;
     synchronized (pendingChunkLock) {
@@ -2604,7 +2784,8 @@ public class FailoverTextToSpeech {
               i == 0 ? queueMode : QUEUE_ADD,
               prepared.bundle(),
               chunkId,
-              prepared.sonicSpeed());
+              prepared.sonicSpeed(),
+              requestedLocale);
       if (result != TextToSpeech.SUCCESS) {
         speechChunks.remove(chunkId);
         if (i == 0) {
@@ -2683,7 +2864,8 @@ public class FailoverTextToSpeech {
    */
   private int ttsSpeak(
       CharSequence text, int queueMode, Bundle bundle, @Nullable String utteranceId) {
-    return ttsSpeak(text, queueMode, bundle, utteranceId, rateBoostMultiplier);
+    return ttsSpeak(
+        text, queueMode, bundle, utteranceId, rateBoostMultiplier, /* targetLocale= */ null);
   }
 
   private int ttsSpeak(
@@ -2691,87 +2873,256 @@ public class FailoverTextToSpeech {
       int queueMode,
       Bundle bundle,
       @Nullable String utteranceId,
-      float sonicSpeed) {
+      float sonicSpeed,
+      @Nullable Locale targetLocale) {
+    final TextToSpeech engine = tts;
+    final String enginePkg = ttsEngine;
+    if (engine == null) {
+      return TextToSpeech.ERROR;
+    }
     int pauseBeforeMs = clampUtterancePauseMs(intParam(bundle, SpeechParam.PAUSE_BEFORE_MS, 0));
     Bundle engineBundle = withoutPauseParam(bundle);
     @Nullable LowLatencyAudio player = lowLatencyPlayer();
-    if (player == null || utteranceId == null || TextUtils.isEmpty(text)) {
-      if (pauseBeforeMs > 0 && utteranceId != null && !TextUtils.isEmpty(text)) {
-        tts.playSilentUtterance(
-            pauseBeforeMs, queueMode, SILENCE_UTTERANCE_ID_PREFIX + utteranceId);
-        return tts.speak(text, QUEUE_ADD, engineBundle, utteranceId);
-      }
-      return tts.speak(text, queueMode, engineBundle, utteranceId);
-    }
-    watchForEngineHang(queueMode, utteranceId);
-    if (queueMode != QUEUE_ADD) {
-      // The engine flushes its own queue for this queue mode. Every player, since the player for
-      // speech changes with the speech volume setting.
-      LowLatencyAudio.stopAllStreams();
-    }
-    LowLatencyAudio.SpeechStream stream =
-        player.openStream(
-            utteranceId,
-            floatParam(engineBundle, SpeechParam.VOLUME, 1f),
-            floatParam(engineBundle, Engine.KEY_PARAM_PAN, 0f),
-            equalizerValues,
-            hasLetterOrDigit(text),
-            lowLatencyListener,
-            pauseBeforeMs,
-            sonicSpeed);
-    lowLatencyStreams.put(utteranceId, stream);
-    lowLatencyRequests.put(utteranceId, Pair.create(text, engineBundle));
-    // A flush makes the engine drop queued pieces without a callback, so their finished streams
-    // would stay. They are kept for a while, so that late callbacks are still ignored.
-    if (lowLatencyStreams.size() > MAX_LOW_LATENCY_STREAMS) {
-      lowLatencyStreams.entrySet().removeIf(
-          entry -> {
-            if (!entry.getValue().isFinished()) {
-              return false;
-            }
-            lowLatencyRequests.remove(entry.getKey());
-            return true;
-          });
-    }
-    int result;
-    if (text.length() <= MAX_UNPLAYED_CHARS) {
-      // The engine only makes the speech, and Backtalk plays the copy of its audio that Android
-      // gives it, so that the audio is played once rather than twice. Volume and pan are Backtalk's
-      // to apply.
-      Bundle unplayed = new Bundle(engineBundle);
-      unplayed.putFloat(SpeechParam.VOLUME, 1f);
-      unplayed.putFloat(Engine.KEY_PARAM_PAN, 0f);
+    final boolean useLowLatency = player != null && utteranceId != null && !TextUtils.isEmpty(text);
+    final LowLatencyAudio.@Nullable SpeechStream stream;
+    if (useLowLatency) {
       if (queueMode != QUEUE_ADD) {
-        // Making speech has no queue mode: it always waits for the engine's earlier speech.
-        tts.stop();
+        LowLatencyAudio.stopAllStreams();
       }
-      // Text with no letters or digits, such as a line break, may have no audio at all, which
-      // leaves nothing to say again.
-      if (hasLetterOrDigit(text)) {
-        unplayedByEngine.add(utteranceId);
-      }
-      result = tts.synthesizeToFile(text, unplayed, DISCARDED_AUDIO, utteranceId);
-      if (result != TextToSpeech.SUCCESS) {
-        unplayedByEngine.remove(utteranceId);
+      stream =
+          player.openStream(
+              utteranceId,
+              floatParam(engineBundle, SpeechParam.VOLUME, 1f),
+              floatParam(engineBundle, Engine.KEY_PARAM_PAN, 0f),
+              equalizerValues,
+              hasLetterOrDigit(text),
+              lowLatencyListener,
+              pauseBeforeMs,
+              sonicSpeed);
+      lowLatencyStreams.put(utteranceId, stream);
+      lowLatencyRequests.put(utteranceId, Pair.create(text, engineBundle));
+      if (lowLatencyStreams.size() > MAX_LOW_LATENCY_STREAMS) {
+        lowLatencyStreams
+            .entrySet()
+            .removeIf(
+                entry -> {
+                  if (!entry.getValue().isFinished()) {
+                    return false;
+                  }
+                  lowLatencyRequests.remove(entry.getKey());
+                  return true;
+                });
       }
     } else {
-      // The engine speaks as usual but at no volume, and Backtalk plays the copy of its audio.
-      Bundle silent = new Bundle(engineBundle);
-      silent.putFloat(SpeechParam.VOLUME, 0f);
-      result = tts.speak(text, queueMode, silent, utteranceId);
+      stream = null;
     }
-    if (result != TextToSpeech.SUCCESS) {
+    final boolean synthesizeToFileMode = useLowLatency && text.length() <= MAX_UNPLAYED_CHARS;
+    final boolean expectUnplayed = synthesizeToFileMode && hasLetterOrDigit(text);
+    if (expectUnplayed) {
+      unplayedByEngine.add(utteranceId);
+    }
+    final Bundle bundleCopy = new Bundle(engineBundle);
+    final boolean isFlush = queueMode != QUEUE_ADD;
+    final AtomicBoolean settled = new AtomicBoolean(false);
+    Runnable onDropped =
+        utteranceId == null
+            ? null
+            : () -> {
+              if (!settled.compareAndSet(false, true)) {
+                return;
+              }
+              cleanupDispatchedUtterance(utteranceId, stream);
+              utteranceProgressCallback.onStop(utteranceId, /* interrupted= */ true);
+            };
+    // Do not auto-switch or restart the engine on Binder hang; just report this utterance failed.
+    Runnable onTimeout =
+        () -> {
+          if (!settled.compareAndSet(false, true)) {
+            return;
+          }
+          if (utteranceId != null) {
+            cleanupDispatchedUtterance(utteranceId, stream);
+            if (utteranceId.equals(engineQuietUtteranceId)) {
+              engineQuietSince = 0;
+              engineQuietUtteranceId = null;
+              mHandler.removeCallbacks(checkEngineHang);
+            }
+            utteranceProgressCallback.onError(utteranceId);
+          }
+        };
+    boolean queued =
+        binderDispatcher.enqueue(
+            /* flushable= */ true,
+            isFlush,
+            utteranceId,
+            synthesizeToFileMode ? "synthesizeToFile" : "speak",
+            () ->
+                executeTtsSpeakOnWorker(
+                    engine,
+                    enginePkg,
+                    text,
+                    queueMode,
+                    bundleCopy,
+                    utteranceId,
+                    pauseBeforeMs,
+                    targetLocale,
+                    useLowLatency,
+                    synthesizeToFileMode,
+                    expectUnplayed,
+                    stream,
+                    settled),
+            onDropped,
+            onTimeout);
+    return queued ? TextToSpeech.SUCCESS : TextToSpeech.ERROR;
+  }
+
+  private void cleanupDispatchedUtterance(
+      String utteranceId, LowLatencyAudio.@Nullable SpeechStream stream) {
+    if (stream != null) {
       stream.discard();
-      lowLatencyStreams.remove(utteranceId);
-      lowLatencyRequests.remove(utteranceId);
-      if (pauseBeforeMs > 0) {
-        tts.playSilentUtterance(
-            pauseBeforeMs, queueMode, SILENCE_UTTERANCE_ID_PREFIX + utteranceId);
-        return tts.speak(text, QUEUE_ADD, engineBundle, utteranceId);
-      }
-      return tts.speak(text, queueMode, engineBundle, utteranceId);
     }
-    return result;
+    lowLatencyStreams.remove(utteranceId);
+    lowLatencyRequests.remove(utteranceId);
+    unplayedByEngine.remove(utteranceId);
+    unfinishedUtterances.remove(utteranceId);
+  }
+
+  private void executeTtsSpeakOnWorker(
+      TextToSpeech engine,
+      @Nullable String enginePkg,
+      CharSequence text,
+      int queueMode,
+      Bundle engineBundle,
+      @Nullable String utteranceId,
+      int pauseBeforeMs,
+      @Nullable Locale targetLocale,
+      boolean useLowLatency,
+      boolean synthesizeToFileMode,
+      boolean expectUnplayed,
+      LowLatencyAudio.@Nullable SpeechStream stream,
+      AtomicBoolean settled) {
+    if (settled.get()) {
+      return;
+    }
+    if (engine != tts) {
+      if (utteranceId != null) {
+        cleanupDispatchedUtterance(utteranceId, stream);
+      }
+      return;
+    }
+    if (targetLocale != null) {
+      setTtsLocaleOnWorker(engine, targetLocale);
+      if (settled.get()) {
+        return;
+      }
+    }
+    int result;
+    try {
+      if (!useLowLatency) {
+        if (BuildVersionUtils.isM()) {
+          engine.speak("", TextToSpeech.QUEUE_FLUSH, null, null);
+          if (settled.get()) {
+            return;
+          }
+        }
+        if (pauseBeforeMs > 0 && utteranceId != null && !TextUtils.isEmpty(text)) {
+          engine.playSilentUtterance(
+              pauseBeforeMs, queueMode, SILENCE_UTTERANCE_ID_PREFIX + utteranceId);
+          if (settled.get()) {
+            return;
+          }
+          result = engine.speak(text, QUEUE_ADD, engineBundle, utteranceId);
+        } else {
+          result = engine.speak(text, queueMode, engineBundle, utteranceId);
+        }
+      } else if (synthesizeToFileMode) {
+        Bundle unplayed = new Bundle(engineBundle);
+        unplayed.putFloat(SpeechParam.VOLUME, 1f);
+        unplayed.putFloat(Engine.KEY_PARAM_PAN, 0f);
+        if (queueMode != QUEUE_ADD) {
+          engine.stop();
+          if (settled.get()) {
+            return;
+          }
+        }
+        result = engine.synthesizeToFile(text, unplayed, DISCARDED_AUDIO, utteranceId);
+        if (settled.get()) {
+          return;
+        }
+        if (result != TextToSpeech.SUCCESS) {
+          if (expectUnplayed && utteranceId != null) {
+            unplayedByEngine.remove(utteranceId);
+          }
+          if (utteranceId != null) {
+            cleanupDispatchedUtterance(utteranceId, stream);
+          }
+          if (pauseBeforeMs > 0 && utteranceId != null) {
+            engine.playSilentUtterance(
+                pauseBeforeMs, queueMode, SILENCE_UTTERANCE_ID_PREFIX + utteranceId);
+            if (settled.get()) {
+              return;
+            }
+            result = engine.speak(text, QUEUE_ADD, engineBundle, utteranceId);
+          } else {
+            result = engine.speak(text, queueMode, engineBundle, utteranceId);
+          }
+        }
+      } else {
+        Bundle silent = new Bundle(engineBundle);
+        silent.putFloat(SpeechParam.VOLUME, 0f);
+        result = engine.speak(text, queueMode, silent, utteranceId);
+        if (settled.get()) {
+          return;
+        }
+        if (result != TextToSpeech.SUCCESS) {
+          if (utteranceId != null) {
+            cleanupDispatchedUtterance(utteranceId, stream);
+          }
+          if (pauseBeforeMs > 0 && utteranceId != null) {
+            engine.playSilentUtterance(
+                pauseBeforeMs, queueMode, SILENCE_UTTERANCE_ID_PREFIX + utteranceId);
+            if (settled.get()) {
+              return;
+            }
+            result = engine.speak(text, QUEUE_ADD, engineBundle, utteranceId);
+          } else {
+            result = engine.speak(text, queueMode, engineBundle, utteranceId);
+          }
+        }
+      }
+    } catch (RuntimeException e) {
+      LogUtils.w(TAG, "TTS speak call failed for %s: %s", utteranceId, e);
+      result = TextToSpeech.ERROR;
+    }
+    final int finalResult = result;
+    mHandler.post(
+        () -> {
+          if (!settled.compareAndSet(false, true)) {
+            return;
+          }
+          if (engine != tts) {
+            if (utteranceId != null) {
+              cleanupDispatchedUtterance(utteranceId, stream);
+            }
+            return;
+          }
+          if (finalResult == TextToSpeech.SUCCESS) {
+            if (useLowLatency) {
+              watchForEngineHang(queueMode, utteranceId);
+            }
+            return;
+          }
+          if (utteranceId != null) {
+            cleanupDispatchedUtterance(utteranceId, stream);
+          }
+          allowDeviceSleep();
+          if (finalResult == TextToSpeech.ERROR && enginePkg != null) {
+            attemptTtsFailover(enginePkg);
+          }
+          if (utteranceId != null) {
+            mHandler.onUtteranceCompleted(utteranceId, /* success= */ false);
+          }
+        });
   }
 
   private static Bundle withPauseParam(Bundle bundle, int pauseMs) {
@@ -3012,13 +3363,28 @@ public class FailoverTextToSpeech {
       player.stopStreams();
     }
     stopLowLatencySpeech();
-    try {
-      // Stopping rather than speaking nothing, which would queue ahead of new speech.
-      tts.stop();
-      unfinishedUtterances.clear();
-    } catch (Exception e) {
-      // Not speaking.
+    stopEngineAsync("dropHeldSpeech");
+  }
+
+  private void stopEngineAsync(String opName) {
+    final TextToSpeech engine = tts;
+    if (engine == null) {
+      return;
     }
+    unfinishedUtterances.clear();
+    enqueueBinderCommand(
+        opName,
+        /* isFlush= */ true,
+        () -> {
+          if (engine != tts) {
+            return;
+          }
+          try {
+            engine.stop();
+          } catch (RuntimeException e) {
+            // Engine may have stopped.
+          }
+        });
   }
 
   private static String parentUtteranceId(String utteranceId) {
@@ -3063,12 +3429,7 @@ public class FailoverTextToSpeech {
     boolean speaking = !lowLatencyStreams.isEmpty();
     LowLatencyAudio.shutdownAll();
     if (speaking && tts != null) {
-      try {
-        // The engine is still making that speech, at no volume.
-        tts.stop();
-      } catch (Exception e) {
-        // Not speaking.
-      }
+      stopEngineAsync("turnOffLowLatencyAudio");
     }
   }
 
@@ -3526,25 +3887,36 @@ public class FailoverTextToSpeech {
             }
             return;
           }
-          // The silent first tries may still be in the engine, which would hold up the second tries
-          // for as long as they take. Stop them, unless other speech waits in the engine too, which
-          // stopping would lose.
+          final TextToSpeech engine = tts;
           boolean onlyThese = ids.containsAll(unfinishedUtterances);
-          try {
-            if (onlyThese) {
-              tts.stop();
-              unfinishedUtterances.removeAll(ids);
-            }
-            for (int i = 0; i < ids.size(); i++) {
-              Pair<CharSequence, Bundle> said = requests.get(i);
-              tts.speak(said.first, QUEUE_ADD, said.second, RESPOKEN_ID_PREFIX + ids.get(i));
-            }
-          } catch (RuntimeException e) {
-            LogUtils.w(TAG, "Respeaking without low latency failed: %s", e);
-            for (String id : ids) {
-              utteranceProgressCallback.onError(id);
-            }
+          if (onlyThese) {
+            unfinishedUtterances.removeAll(ids);
           }
+          enqueueBinderCommand(
+              "speakAgainWithoutLowLatency",
+              /* isFlush= */ onlyThese,
+              () -> {
+                if (engine != tts) {
+                  return;
+                }
+                try {
+                  if (onlyThese) {
+                    engine.stop();
+                  }
+                  for (int i = 0; i < ids.size(); i++) {
+                    Pair<CharSequence, Bundle> said = requests.get(i);
+                    engine.speak(said.first, QUEUE_ADD, said.second, RESPOKEN_ID_PREFIX + ids.get(i));
+                  }
+                } catch (RuntimeException e) {
+                  LogUtils.w(TAG, "Respeaking without low latency failed: %s", e);
+                  mHandler.post(
+                      () -> {
+                        for (String id : ids) {
+                          utteranceProgressCallback.onError(id);
+                        }
+                      });
+                }
+              });
         });
   }
 
@@ -3799,13 +4171,11 @@ public class FailoverTextToSpeech {
   }
 
   /**
-   * Flushes the TextToSpeech queue for fast speech queueing, needed only on Android M.
-   * REFERTO
+   * Flushes the TextToSpeech queue for fast speech queueing on Android M. Handled on the Binder
+   * worker for async calls.
    */
   private void ensureQueueFlush() {
-    if (BuildVersionUtils.isM()) {
-      tts.speak("", TextToSpeech.QUEUE_FLUSH, null, null);
-    }
+    // Handled inside executeTtsSpeakOnWorker / flushEngineAsync off the main thread.
   }
 
   /**
@@ -3979,6 +4349,7 @@ public class FailoverTextToSpeech {
     unfinishedUtterances.clear();
 
     tts = newTts;
+    cachedTtsVoice = null;
     tts.setOnUtteranceProgressListener(lowLatencyRouter);
 
     if (engine == null) {
@@ -4140,24 +4511,34 @@ public class FailoverTextToSpeech {
   }
 
   private void applyAudioAttributes() {
-    if (tts == null) {
+    final TextToSpeech engine = tts;
+    if (engine == null) {
       return;
     }
     int usage = speechUsage(context);
     boolean fast =
         lowLatencyAudio && playbackMode(context, usage) == AudioTrack.PERFORMANCE_MODE_LOW_LATENCY;
-    try {
-      tts.setAudioAttributes(
-          CapturePolicy.applyTo(
-                  new AudioAttributes.Builder()
-                      .setUsage(usage)
-                      .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                      .setFlags(fast ? AudioAttributes.FLAG_LOW_LATENCY : 0),
-                  SharedPreferencesUtils.getSharedPreferences(context))
-              .build());
-    } catch (RuntimeException e) {
-      LogUtils.w(TAG, "setAudioAttributes failed: %s", e);
-    }
+    AudioAttributes attributes =
+        CapturePolicy.applyTo(
+                new AudioAttributes.Builder()
+                    .setUsage(usage)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                    .setFlags(fast ? AudioAttributes.FLAG_LOW_LATENCY : 0),
+                SharedPreferencesUtils.getSharedPreferences(context))
+            .build();
+    enqueueBinderCommand(
+        "setAudioAttributes",
+        /* isFlush= */ false,
+        () -> {
+          if (engine != tts) {
+            return;
+          }
+          try {
+            engine.setAudioAttributes(attributes);
+          } catch (RuntimeException e) {
+            LogUtils.w(TAG, "setAudioAttributes failed: %s", e);
+          }
+        });
   }
 
   private @Nullable String getTargetEngine() {
@@ -4248,14 +4629,31 @@ public class FailoverTextToSpeech {
   }
 
   /**
-   * Whether {@code engine} is still connected. A connection whose engine was stopped, such as by
-   * Android, is never made again, and everything sent to it fails.
+   * Whether {@code engine} is still connected. Runs via {@link #ENGINE_PROBE} with a bounded wait
+   * so a stalled warm engine cannot block the main thread.
    */
   private static boolean isConnected(TextToSpeech engine) {
+    if (engine == null) {
+      return false;
+    }
     try {
-      // Fails when not connected. It stops only this connection's speech, and it has none.
-      return engine.stop() == TextToSpeech.SUCCESS;
-    } catch (RuntimeException e) {
+      Future<Boolean> probe =
+          ENGINE_PROBE.submit(
+              () -> {
+                try {
+                  return engine.stop() == TextToSpeech.SUCCESS;
+                } catch (Throwable t) {
+                  return false;
+                }
+              });
+      return probe.get(ENGINE_PROBE_WAIT_MS, TimeUnit.MILLISECONDS);
+    } catch (TimeoutException
+        | ExecutionException
+        | CancellationException
+        | RejectedExecutionException e) {
+      return false;
+    } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
       return false;
     }
   }
@@ -4273,8 +4671,23 @@ public class FailoverTextToSpeech {
     }
     warmEnginesReady.add(engine);
     try {
-      warmEngineVoices.put(engine, started.getVoices());
-    } catch (RuntimeException e) {
+      ENGINE_PROBE.execute(
+          () -> {
+            try {
+              Set<Voice> voices = started.getVoices();
+              if (voices != null) {
+                mHandler.post(
+                    () -> {
+                      if (warmEngines.get(engine) == started) {
+                        warmEngineVoices.put(engine, voices);
+                      }
+                    });
+              }
+            } catch (Throwable ignored) {
+              // Listed again when the engine is used.
+            }
+          });
+    } catch (RejectedExecutionException ignored) {
       // Listed again when the engine is used.
     }
   }
@@ -4329,11 +4742,20 @@ public class FailoverTextToSpeech {
     try {
       // Reports on speech it was making would be taken for the new engine's.
       retired.setOnUtteranceProgressListener(null);
-      retired.stop();
     } catch (RuntimeException e) {
       TextToSpeechUtils.attemptTtsShutdown(retired);
       return;
     }
+    enqueueBinderCommand(
+        "retireEngine.stop",
+        /* isFlush= */ false,
+        () -> {
+          try {
+            retired.stop();
+          } catch (RuntimeException e) {
+            LogUtils.w(TAG, "Failed stopping retired TTS engine: %s", e);
+          }
+        });
     warmEngines.put(engine, retired);
     warmEnginesReady.add(engine);
     warmEngineVoices.put(engine, voices);
@@ -4451,7 +4873,7 @@ public class FailoverTextToSpeech {
    * Keep the recently in used locale by TTS. Querying current TTS' language is time-consuming, we
    * use this cache variable to save time.
    */
-  private @Nullable Locale localeInUse = null;
+  private volatile @Nullable Locale localeInUse = null;
 
   /**
    * Caches the locale previously set using {@link TextToSpeech#setLanguage(Locale)}. Since setting
@@ -4471,88 +4893,81 @@ public class FailoverTextToSpeech {
   private static final long UNSUPPORTED_LOCALE_RETRY_MS = 60_000;
 
   /**
-   * Helper method that ensures the text-to-speech engine works even when the user is using the
-   * Google TTS and has the system set to a non-embedded language.
-   *
-   * <p>This method should be called whenever the TTS engine is loaded, the system locale changes,
-   * or the default TTS locale changes.
+   * Ensures a supported TTS locale asynchronously without blocking the main thread on Binder calls.
    */
   private @Nullable Locale ensureSupportedLocale() {
     VoiceProfile profile = VoiceProfiles.active();
     if (profile != null) {
       return attemptSetProfileVoice(profile);
     }
-    if (needsFallbackLocale()) {
-      return attemptSetFallbackLanguage();
-    } else {
-      // We might need to restore the system locale. Or, if we've ever
-      // explicitly set the locale, we'll need to work around a bug where
-      // there's no way to tell the TTS engine to use whatever it thinks
-      // the default language should be.
-      return attemptRestorePreferredLocale();
+    final TextToSpeech engine = tts;
+    final String enginePkg = ttsEngine;
+    final @Nullable Locale defaultLocale = mDefaultLocale;
+    final Locale systemLocale = mSystemLocale;
+    if (engine == null) {
+      return null;
     }
+    final Locale target = defaultLocale != null ? defaultLocale : systemLocale;
+    final boolean checkGoogleFallback =
+        Objects.equals(enginePkg, PACKAGE_GOOGLE_TTS) && defaultLocale == null;
+    mLastUtteranceLocale = null;
+    enqueueBinderCommand(
+        "ensureSupportedLocale",
+        /* isFlush= */ false,
+        () -> {
+          if (engine != tts) {
+            return;
+          }
+          if (checkGoogleFallback && needsFallbackLocaleOnWorker(engine, systemLocale)) {
+            final Locale fallbackLocale = getBestAvailableLocaleOnWorker(engine, systemLocale);
+            if (fallbackLocale != null) {
+              int status = setTtsLocaleOnWorker(engine, fallbackLocale);
+              if (!isNotAvailableStatus(status)) {
+                localeInUse = fallbackLocale;
+              }
+            }
+            return;
+          }
+          int status = setTtsLocaleOnWorker(engine, target);
+          if (!isNotAvailableStatus(status)) {
+            localeInUse = target;
+            LogUtils.i(TAG, "Restored TTS locale to %s", target);
+          } else {
+            LogUtils.e(TAG, "Failed to restore TTS locale to %s", target);
+          }
+        });
+    return target;
   }
 
-  /** Returns whether we need to attempt to use a fallback language. */
-  private boolean needsFallbackLocale() {
-    // If the user isn't using Google TTS, or if they set a preferred
-    // locale, we do not need to check locale support.
-    if (!Objects.equals(ttsEngine, PACKAGE_GOOGLE_TTS) || (mDefaultLocale != null)) {
-      return false;
-    }
-
-    if (tts == null) {
-      return false;
-    }
-
-    // Otherwise, the TTS engine will attempt to use the system locale which
-    // may not be supported. If the locale is embedded or advertised as
-    // available, we're fine.
+  private boolean needsFallbackLocaleOnWorker(TextToSpeech engine, Locale systemLocale) {
     try {
-      final Set<String> features = tts.getFeatures(mSystemLocale);
+      final Set<String> features = engine.getFeatures(systemLocale);
       return !(((features != null) && features.contains(Engine.KEY_FEATURE_EMBEDDED_SYNTHESIS))
-          || !isNotAvailableStatus(tts.isLanguageAvailable(mSystemLocale)));
+          || !isNotAvailableStatus(engine.isLanguageAvailable(systemLocale)));
     } catch (RuntimeException e) {
       LogUtils.w(TAG, "needsFallbackLocale failed: %s", e);
       return false;
     }
   }
 
-  /** Attempts to obtain and set a fallback TTS locale. */
-  private @Nullable Locale attemptSetFallbackLanguage() {
-    final Locale fallbackLocale = getBestAvailableLocale();
-    if (fallbackLocale == null) {
-      LogUtils.e(TAG, "Failed to find fallback locale");
-      return null;
-    }
-    LogUtils.v(TAG, "Attempt setting fallback TTS locale.");
-    LogUtils.v(TAG, "attemptSetFallbackLanguage fallback tts locale.");
-    return attemptSetLanguage(fallbackLocale);
-  }
-
-  /**
-   * Attempts to set a TTS locale.
-   *
-   * @param locale TTS locale to set.
-   * @return {@code true} if successfully set the TTS locale.
-   */
   private @Nullable Locale attemptSetLanguage(@Nullable Locale locale) {
     if (locale == null) {
       LogUtils.w(TAG, "Cannot set null locale.");
       return null;
     }
-    if (tts == null) {
+    final TextToSpeech engine = tts;
+    if (engine == null) {
       LogUtils.e(TAG, "mTts null when setting locale.");
       return null;
     }
-
-    final int status = setTtsLocale(locale);
-    if (isNotAvailableStatus(status)) {
-      LogUtils.e(TAG, "Failed to set locale to %s", locale);
-      return null;
-    }
-
-    LogUtils.v(TAG, "attemptSetLanguage- Set locale to %s", locale);
+    enqueueBinderCommand(
+        "setLanguage",
+        /* isFlush= */ false,
+        () -> {
+          if (engine == tts) {
+            setTtsLocaleOnWorker(engine, locale);
+          }
+        });
     return locale;
   }
 
@@ -4567,53 +4982,51 @@ public class FailoverTextToSpeech {
       final Bundle params,
       final File file,
       final String utteranceId) {
-    if (!isReady()) {
+    final TextToSpeech engine = getEngineInstance();
+    if (!isReady() || engine == null) {
       return false;
     }
-    synchronized (ttsLock) {
-      if (textLocale != null) {
-        Locale actualLocale = attemptSetLanguage(textLocale);
-        if (actualLocale == null) {
-          return false;
-        }
-        mLastUtteranceLocale = actualLocale;
+    if (textLocale != null) {
+      int status = setTtsLocaleOnWorker(engine, textLocale);
+      if (isNotAvailableStatus(status)) {
+        return false;
       }
-      // Use getter to override it in testing.
-      if (getEngineInstance().synthesizeToFile(text, params, file, utteranceId)
-          == TextToSpeech.SUCCESS) {
-        return true;
-      }
-      return false;
+      mLastUtteranceLocale = textLocale;
     }
+    return engine.synthesizeToFile(text, params, file, utteranceId) == TextToSpeech.SUCCESS;
   }
 
-  private int setTtsLocale(Locale locale) {
+  private int setTtsLocaleOnWorker(TextToSpeech engine, Locale locale) {
     synchronized (ttsLock) {
       if (cachedTtsLocale != null && cachedTtsLocale.equals(locale)) {
         return LANG_AVAILABLE;
       }
-
       Long rejectedAt = unsupportedLocales.get(locale);
       if (rejectedAt != null
           && SystemClock.uptimeMillis() - rejectedAt < UNSUPPORTED_LOCALE_RETRY_MS) {
         return TextToSpeech.LANG_NOT_SUPPORTED;
       }
-      int status;
-      try {
-        status = tts.setLanguage(locale);
-      } catch (RuntimeException e) {
-        LogUtils.w(TAG, "setLanguage failed for %s: %s", locale, e);
-        return TextToSpeech.LANG_NOT_SUPPORTED;
+    }
+    int status;
+    try {
+      status = engine.setLanguage(locale);
+    } catch (RuntimeException e) {
+      LogUtils.w(TAG, "setLanguage failed for %s: %s", locale, e);
+      return TextToSpeech.LANG_NOT_SUPPORTED;
+    }
+    LogUtils.d(TAG, "set ttsLocale: %s with status %s", locale, status);
+    synchronized (ttsLock) {
+      if (engine != tts) {
+        return status;
       }
-      LogUtils.d(TAG, "set ttsLocale: %s with status %s", locale, status);
       if (isNotAvailableStatus(status)) {
         unsupportedLocales.put(locale, SystemClock.uptimeMillis());
       } else {
         unsupportedLocales.remove(locale);
         cachedTtsLocale = locale;
       }
-      return status;
     }
+    return status;
   }
 
   /** Dumps the important variables for debugging. */
@@ -4633,68 +5046,28 @@ public class FailoverTextToSpeech {
   }
 
   private @Nullable Voice getTtsVoice() {
-    return tts != null ? tts.getVoice() : null;
+    return cachedTtsVoice;
   }
 
-  /**
-   * Attempts to obtain a supported TTS locale with preference given to {@link
-   * #PREFERRED_FALLBACK_LOCALE}. The resulting locale may not be optimal for the user, but it will
-   * likely be enough to understand what's on the screen.
-   */
-  private @Nullable Locale getBestAvailableLocale() {
-    if (tts == null) {
-      return null;
-    }
-
-    // Always attempt to use the preferred locale first.
-    if (tts.isLanguageAvailable(PREFERRED_FALLBACK_LOCALE) >= 0) {
+  private @Nullable Locale getBestAvailableLocaleOnWorker(
+      TextToSpeech engine, Locale systemLocale) {
+    if (engine.isLanguageAvailable(PREFERRED_FALLBACK_LOCALE) >= 0) {
       return PREFERRED_FALLBACK_LOCALE;
     }
-
-    // Since there's no way to query available languages from an engine,
-    // we'll need to check every locale supported by the device.
     Locale bestLocale = null;
     int bestScore = -1;
-
-    final Locale[] locales = Locale.getAvailableLocales();
-    for (Locale locale : locales) {
-      final int status = tts.isLanguageAvailable(locale);
+    for (Locale locale : Locale.getAvailableLocales()) {
+      final int status = engine.isLanguageAvailable(locale);
       if (isNotAvailableStatus(status)) {
         continue;
       }
-
-      final int score = compareLocales(mSystemLocale, locale);
+      final int score = compareLocales(systemLocale, locale);
       if (score > bestScore) {
         bestLocale = locale;
         bestScore = score;
       }
     }
-
     return bestLocale;
-  }
-
-  /**
-   * Attempts to restore the user's preferred TTS locale, if set. Otherwise attempts to restore the
-   * system locale.
-   */
-  private @Nullable Locale attemptRestorePreferredLocale() {
-    if (tts == null) {
-      return null;
-    }
-    mLastUtteranceLocale = null;
-    final Locale preferredLocale = (mDefaultLocale != null ? mDefaultLocale : mSystemLocale);
-    try {
-      final int status = setTtsLocale(preferredLocale);
-      if (!isNotAvailableStatus(status)) {
-        LogUtils.i(TAG, "Restored TTS locale to %s", preferredLocale);
-        return preferredLocale;
-      }
-    } catch (Exception e) {
-      LogUtils.e(TAG, "Failed to setLanguage(): %s", e.toString());
-    }
-
-    LogUtils.e(TAG, "Failed to restore TTS locale to %s", preferredLocale);
-    return null;
   }
 
   /** Handles updating the default locale. */
@@ -5192,6 +5565,10 @@ public class FailoverTextToSpeech {
 
   /** Details of the utterance that is sent to the TTS engine. */
   public record SpeakRequest(
-      Locale locale, CharSequence text, int queueMode, Bundle bundle, String utteranceId) {}
+      @Nullable Locale locale,
+      CharSequence text,
+      int queueMode,
+      Bundle bundle,
+      String utteranceId) {}
 
 }

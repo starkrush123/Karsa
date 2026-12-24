@@ -169,7 +169,9 @@ public abstract class KeyboardView {
     }
     init();
     viewContainer = createViewContainerInternal();
-    updateViewContainerInternal();
+    if (viewContainer != null) {
+      updateViewContainerInternal();
+    }
     return viewContainer;
   }
 

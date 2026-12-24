@@ -43,6 +43,7 @@ import com.google.android.accessibility.talkback.Pipeline
 import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils
 import com.google.android.accessibility.utils.AccessibilityWindowInfoUtils
 import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
+import com.google.android.accessibility.utils.widget.OverlayWindowUtils
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 
 /**
@@ -601,11 +602,9 @@ class ScreenElementWindows(
       if (element.bounds.isEmpty) continue
       val view = ElementView(service, element)
       val params = layoutParams(element.bounds)
-      try {
-        windowManager.addView(view, params)
+      if (OverlayWindowUtils.safeAddView(
+          windowManager, view, params, service, TAG, "screen element " + element.label)) {
         shown.add(view to params)
-      } catch (e: RuntimeException) {
-        LogUtils.e(TAG, "Could not show element %s: %s", element.label, e)
       }
     }
   }
@@ -618,11 +617,7 @@ class ScreenElementWindows(
       pipeline()?.returnFeedback(EVENT_ID_UNTRACKED, Feedback.passThroughMode(LOCK_PASS_THROUGH, null))
     }
     for ((view, _) in shown) {
-      try {
-        windowManager.removeViewImmediate(view)
-      } catch (e: RuntimeException) {
-        LogUtils.w(TAG, "Element window was not attached: %s", e)
-      }
+      OverlayWindowUtils.safeRemoveViewImmediate(windowManager, view, TAG, "screen element")
     }
     shown.clear()
   }
@@ -663,11 +658,7 @@ class ScreenElementWindows(
         } else {
           params.flags or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
         }
-      try {
-        windowManager.updateViewLayout(view, params)
-      } catch (e: IllegalArgumentException) {
-        LogUtils.w(TAG, "Element window was not attached: %s", e)
-      }
+      OverlayWindowUtils.safeUpdateViewLayout(windowManager, view, params, TAG, "screen element")
     }
   }
 

@@ -76,6 +76,11 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.concurrent.Executor;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 import org.checkerframework.checker.initialization.qual.UnderInitialization;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -319,6 +324,21 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
   private static final long ROOT_PACKAGE_RETRY_COOLDOWN_MS = 250L;
   private static final long MAX_ROOT_PACKAGE_RETRY_COOLDOWN_MS = 2_000L;
   private static final int MAX_FAILED_ROOT_PACKAGES = 64;
+  private static final ThreadPoolExecutor ROLES_INIT_EXECUTOR =
+      new ThreadPoolExecutor(
+          /* corePoolSize= */ 0,
+          /* maximumPoolSize= */ 1,
+          /* keepAliveTime= */ 5L,
+          TimeUnit.SECONDS,
+          new LinkedBlockingQueue<>(2),
+          runnable -> {
+            Thread thread = new Thread(runnable, "WindowRolesInit");
+            thread.setDaemon(true);
+            return thread;
+          });
+  private Executor rolesInitExecutor = ROLES_INIT_EXECUTOR;
+  private int initRolesGeneration = 0;
+  private boolean suspended = false;
   private final boolean isSplitScreenModeAvailable;
   private final HashMap<Integer, Window> windowIdToData = new HashMap<>();
   // Caches the window roles from last window transition for comparison.
@@ -374,13 +394,21 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
   // Methods
 
   public void onResumeInfrastructure() {
+    suspended = false;
     displayMonitor.addDisplayStateChangedListener(this);
   }
 
   public void onSuspendInfrastructure() {
+    suspended = true;
+    initRolesGeneration++;
     displayMonitor.removeDisplayStateChangedListener(this);
     rootPackageNames.clear();
     failedRootPackageUntilMs.clear();
+  }
+
+  @VisibleForTesting
+  void setRolesInitExecutor(Executor executor) {
+    rolesInitExecutor = executor;
   }
 
   private void clearScreenState() {
@@ -624,6 +652,7 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
     if (!isSupportedWindowsChange(event) && !isSupportedWindowStateChange(event)) {
       return;
     }
+    initRolesGeneration++;
 
     LogUtils.v(
         TAG,
@@ -865,7 +894,38 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
    * windows appearing and announced as them.
    */
   public void initializeRoles() {
-    if (Boolean.FALSE.equals(defaultDisplayOn)
+    if (suspended
+        || Boolean.FALSE.equals(defaultDisplayOn)
+        || windowRoles.windowIdA != WINDOW_ID_NONE
+        || windowRoles.inputMethodWindowId != WINDOW_ID_NONE) {
+      return;
+    }
+    final int generation = ++initRolesGeneration;
+    try {
+      rolesInitExecutor.execute(
+          () -> {
+            SparseArray<List<AccessibilityWindowInfo>> snapshot;
+            try {
+              snapshot = AccessibilityServiceCompatUtils.getWindowsOnAllDisplays(service);
+            } catch (RuntimeException e) {
+              LogUtils.w(TAG, "initializeRoles() failed fetching windows: %s", e);
+              return;
+            }
+            if (snapshot == null) {
+              return;
+            }
+            windowEventDelayer.post(() -> applyInitialRoles(generation, snapshot));
+          });
+    } catch (RejectedExecutionException e) {
+      LogUtils.w(TAG, "initializeRoles() skipped because init queue is full");
+    }
+  }
+
+  private void applyInitialRoles(
+      int generation, SparseArray<List<AccessibilityWindowInfo>> snapshot) {
+    if (generation != initRolesGeneration
+        || suspended
+        || Boolean.FALSE.equals(defaultDisplayOn)
         || windowRoles.windowIdA != WINDOW_ID_NONE
         || windowRoles.inputMethodWindowId != WINDOW_ID_NONE) {
       return;
@@ -874,6 +934,8 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
     interpretation.setDisplayId(Display.DEFAULT_DISPLAY);
     interpretation.setWindowIdFromEvent(WINDOW_ID_NONE);
     WindowRoles roles = new WindowRoles();
+    cachedWindowsOnAllDisplays = snapshot;
+    cachedWindowsTime = SystemClock.uptimeMillis();
     interpreting = true;
     try {
       updateWindowRoles(interpretation, service, roles, /* depth= */ 0);
@@ -886,6 +948,7 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
   }
 
   public void clearQueue() {
+    initRolesGeneration++;
     windowEventDelayer.removeMessages(WindowEventDelayer.MSG_DELAY_INTERPRET);
     clearWindowTransition();
   }

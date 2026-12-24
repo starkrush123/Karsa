@@ -29,7 +29,6 @@ import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
 import androidx.appcompat.app.AlertDialog;
-import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.EditText;
@@ -58,6 +57,7 @@ import com.google.android.accessibility.braille.common.TalkBackSpeaker.AnnounceT
 import com.google.android.accessibility.braille.common.translate.BrailleLanguages.Code;
 import com.google.android.accessibility.braille.interfaces.BrailleCharacter;
 import com.google.android.accessibility.braille.interfaces.BrailleDisplayForBrailleIme;
+import com.google.android.accessibility.utils.widget.OverlayWindowUtils;
 import com.google.android.accessibility.braille.interfaces.BrailleDisplayForBrailleIme.ResultForDisplay;
 import com.google.android.accessibility.braille.interfaces.BrailleImeForBrailleDisplay;
 import com.google.android.accessibility.braille.interfaces.ScreenReaderActionPerformer.ScreenReaderAction;
@@ -506,16 +506,28 @@ public class BdController implements Controller {
                       (context, checked) ->
                           BrailleUserPreferences.writeShowNavigationCommandUnavailableTip(
                               context, !checked));
-              someBrailleCommandUnavailableDialog
-                  .getWindow()
-                  .setType(WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY);
+              OverlayWindowUtils.safeSetAccessibilityOverlayType(someBrailleCommandUnavailableDialog);
               if (VERSION.SDK_INT >= VERSION_CODES.P) {
-                someBrailleCommandUnavailableDialog.show();
+                if (!OverlayWindowUtils.safeShowDialog(
+                    someBrailleCommandUnavailableDialog,
+                    context,
+                    TAG,
+                    "braille command unavailable")) {
+                  someBrailleCommandUnavailableDialog = null;
+                }
               } else {
-                // Directly shows dialog will make Chrome hold the invalid InputConnection in
-                // Android <= O lead cannot edit on the Chrome editor. post the action is the
-                // workaround for fixing the bug without ag/3372490.
-                new Handler().post(() -> someBrailleCommandUnavailableDialog.show());
+                // Post on API <= O so Chrome does not keep a stale InputConnection.
+                new Handler()
+                    .post(
+                        () -> {
+                          if (!OverlayWindowUtils.safeShowDialog(
+                              someBrailleCommandUnavailableDialog,
+                              context,
+                              TAG,
+                              "braille command unavailable")) {
+                            someBrailleCommandUnavailableDialog = null;
+                          }
+                        });
               }
             }
           } else {

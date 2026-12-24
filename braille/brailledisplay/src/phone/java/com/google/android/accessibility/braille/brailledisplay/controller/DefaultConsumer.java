@@ -126,7 +126,6 @@ import androidx.appcompat.app.AlertDialog;
 import android.text.TextUtils;
 import android.text.style.ClickableSpan;
 import android.text.style.URLSpan;
-import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import com.google.android.accessibility.braille.brailledisplay.BrailleDisplayImeUnavailableActivity;
@@ -152,6 +151,7 @@ import com.google.android.accessibility.braille.common.translate.BrailleLanguage
 import com.google.android.accessibility.braille.interfaces.ScreenReaderActionPerformer.ScreenReaderAction;
 import com.google.android.accessibility.utils.AccessibilityEventUtils;
 import com.google.android.accessibility.utils.AccessibilityNodeInfoRef;
+import com.google.android.accessibility.utils.widget.OverlayWindowUtils;
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
 import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils.Constants;
 import com.google.android.accessibility.utils.PerformActionUtils;
@@ -946,10 +946,10 @@ class DefaultConsumer implements EventConsumer {
                   (dialog1, which) -> PersistentStorage.setConnectionEnabled(context, false))
               .setNegativeButton(android.R.string.cancel, null)
               .create();
-      turnOffBdDialog.getWindow().setType(WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY);
+      OverlayWindowUtils.safeSetAccessibilityOverlayType(turnOffBdDialog);
     }
     if (!turnOffBdDialog.isShowing()) {
-      turnOffBdDialog.show();
+      OverlayWindowUtils.safeShowDialog(turnOffBdDialog, context, TAG, "turn off braille display");
     }
   }
 
@@ -966,8 +966,10 @@ class DefaultConsumer implements EventConsumer {
                 (dialog, which) -> behaviorFocus.launchTalkBackKeyboardSettings())
             .setNegativeButton(R.string.bd_bt_cancel_button, null)
             .create();
-    browseModeDialog.getWindow().setType(WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY);
-    browseModeDialog.show();
+    OverlayWindowUtils.safeSetAccessibilityOverlayType(browseModeDialog);
+    if (!OverlayWindowUtils.safeShowDialog(browseModeDialog, context, TAG, "enhanced keymap")) {
+      browseModeDialog = null;
+    }
   }
 
   private static class LoggingHandler extends Handler {

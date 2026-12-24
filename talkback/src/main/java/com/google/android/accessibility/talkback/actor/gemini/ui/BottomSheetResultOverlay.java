@@ -19,8 +19,8 @@ package com.google.android.accessibility.talkback.actor.gemini.ui;
 import static com.google.android.accessibility.talkback.imagecaption.ImageCaptionUtils.CaptionType.IMAGE_DESCRIPTION;
 
 import android.content.Context;
-import android.view.WindowManager.LayoutParams;
 import androidx.annotation.Nullable;
+import com.google.android.accessibility.utils.widget.OverlayWindowUtils;
 import com.google.android.accessibility.talkback.Feedback.ScreenOverviewResult;
 import com.google.android.accessibility.talkback.Pipeline;
 import com.google.android.accessibility.talkback.Pipeline.FeedbackReturner;
@@ -102,8 +102,10 @@ public class BottomSheetResultOverlay {
             ocrTextResult,
             screenDescription);
 
-    dialog.getWindow().setType(LayoutParams.TYPE_ACCESSIBILITY_OVERLAY);
-    dialog.show();
+    OverlayWindowUtils.safeSetAccessibilityOverlayType(dialog);
+    if (!OverlayWindowUtils.safeShowDialog(dialog, context, TAG, "image caption result")) {
+      dialog = null;
+    }
   }
 
   /**
@@ -133,8 +135,11 @@ public class BottomSheetResultOverlay {
             /* ocrTextResult= */ null,
             screenDescription);
 
-    dialog.getWindow().setType(LayoutParams.TYPE_ACCESSIBILITY_OVERLAY);
-    dialog.show();
+    OverlayWindowUtils.safeSetAccessibilityOverlayType(dialog);
+    if (!OverlayWindowUtils.safeShowDialog(
+        dialog, context, TAG, "streaming image caption result")) {
+      dialog = null;
+    }
   }
 
   public void updateStreamingDescription(String text) {
@@ -151,8 +156,8 @@ public class BottomSheetResultOverlay {
   }
 
   public void requestDismissDialog() {
-    if (dialog != null && dialog.isShowing()) {
-      dialog.dismiss();
+    if (dialog != null) {
+      OverlayWindowUtils.safeDismissDialog(dialog, TAG, "gemini result");
       dialog = null;
     }
   }
@@ -204,8 +209,10 @@ public class BottomSheetResultOverlay {
               null,
               null, /* isScreenDescription */
               true);
-      dialog.getWindow().setType(LayoutParams.TYPE_ACCESSIBILITY_OVERLAY);
-      dialog.show();
+      OverlayWindowUtils.safeSetAccessibilityOverlayType(dialog);
+      if (!OverlayWindowUtils.safeShowDialog(dialog, context, TAG, "screen overview result")) {
+        dialog = null;
+      }
     } else if (screenOverviewResult.response() instanceof OverviewResponse.QueryAnswer answer) {
       if (screenQAChatController == null) {
         LogUtils.e(TAG, "screenQAChatController is null when receiving a result");

@@ -23,6 +23,7 @@ import android.view.View
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
 import com.google.android.accessibility.utils.ScreenOnKeeper
+import com.google.android.accessibility.utils.widget.OverlayWindowUtils
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 
 /**
@@ -69,25 +70,17 @@ class KeepScreenOnWindow(private val context: Context) : ScreenOnKeeper.Window {
       )
     params.gravity = Gravity.TOP or Gravity.START
     params.title = WINDOW_TITLE
-    try {
-      manager.addView(pixel, params)
+    if (OverlayWindowUtils.safeAddView(manager, pixel, params, context, TAG, "keep screen on")) {
       view = pixel
       LogUtils.d(TAG, "Keeping the screen on")
-    } catch (e: RuntimeException) {
-      // BadTokenException or IllegalStateException, when the service has no window token.
-      LogUtils.w(TAG, "Couldn't add the keep screen on window: %s", e)
     }
   }
 
   private fun hide() {
     val pixel = view ?: return
     view = null
-    try {
-      windowManager?.removeViewImmediate(pixel)
-      LogUtils.d(TAG, "No longer keeping the screen on")
-    } catch (e: IllegalArgumentException) {
-      LogUtils.w(TAG, "Keep screen on window was not shown: %s", e)
-    }
+    OverlayWindowUtils.safeRemoveViewImmediate(windowManager, pixel, TAG, "keep screen on")
+    LogUtils.d(TAG, "No longer keeping the screen on")
   }
 
   private companion object {

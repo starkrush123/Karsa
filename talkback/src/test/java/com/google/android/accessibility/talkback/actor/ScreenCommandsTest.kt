@@ -60,7 +60,7 @@ class ScreenCommandsTest {
   }
 
   @Test fun hideIsImmediateAndStillAsksForBrightnessPermissionOnce() {
-    val actor = DimScreenActor(service, {}, createNullProxy(DimScreenActor.DimScreenNotifier::class.java))
+    val actor = DimScreenActor(service, createNullProxy(DimScreenActor.DimScreenNotifier::class.java))
     actor.setPipeline { true }
     HiddenScreenBrightness.writePermission = { false }
     try {

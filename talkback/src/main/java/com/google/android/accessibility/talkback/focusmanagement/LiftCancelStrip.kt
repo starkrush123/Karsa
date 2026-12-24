@@ -26,7 +26,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
-import com.google.android.libraries.accessibility.utils.log.LogUtils
+import com.google.android.accessibility.utils.widget.OverlayWindowUtils
 
 /**
  * A transparent strip along the bottom edge of the screen, over every app, where lifting the
@@ -121,23 +121,15 @@ class LiftCancelStrip(private val context: Context, private val listener: Listen
       params.fitInsetsTypes = 0
       params.fitInsetsSides = 0
     }
-    try {
-      windowManager.addView(strip, params)
+    if (OverlayWindowUtils.safeAddView(windowManager, strip, params, context, TAG, "lift cancel strip")) {
       view = strip
-    } catch (e: RuntimeException) {
-      // BadTokenException or IllegalStateException, when the service has no window token.
-      LogUtils.w(TAG, "Couldn't show the lift cancel strip: %s", e)
     }
   }
 
   private fun hide() {
     val strip = view ?: return
     view = null
-    try {
-      windowManager.removeView(strip)
-    } catch (e: IllegalArgumentException) {
-      LogUtils.w(TAG, "Lift cancel strip was not shown: %s", e)
-    }
+    OverlayWindowUtils.safeRemoveView(windowManager, strip, TAG, "lift cancel strip")
     if (hovering) {
       hovering = false
       listener.onFingerLeftStrip(SystemClock.uptimeMillis())

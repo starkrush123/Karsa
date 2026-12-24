@@ -24,10 +24,10 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.provider.Settings;
 import androidx.appcompat.app.AlertDialog;
-import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
 import com.google.android.accessibility.braille.common.BrailleCommonUtils;
 import com.google.android.accessibility.utils.material.MaterialComponentUtils;
+import com.google.android.accessibility.utils.widget.OverlayWindowUtils;
 
 /**
  * An Activity that alerts the user that a braille display is connected but that the IME associated
@@ -36,6 +36,7 @@ import com.google.android.accessibility.utils.material.MaterialComponentUtils;
  * necessary.
  */
 public class BrailleDisplayImeUnavailableActivity extends Activity {
+  private static final String TAG = "BrailleDisplayImeUnavailable";
   private AlertDialog alertDialog;
   private InputMethodManager inputMethodManager;
   private final Handler handler = new Handler();
@@ -132,9 +133,14 @@ public class BrailleDisplayImeUnavailableActivity extends Activity {
                   finish();
                 })
             .create();
+    if (isFinishing() || isDestroyed()) {
+      return;
+    }
     alertDialog.setCancelable(false);
-    alertDialog.getWindow().setType(WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY);
-    alertDialog.show();
+    OverlayWindowUtils.safeSetAccessibilityOverlayType(alertDialog);
+    if (!OverlayWindowUtils.safeShowDialog(alertDialog, this, TAG, "ime disabled")) {
+      alertDialog = null;
+    }
   }
 
   private void showNotifySwitchToKeyboardDialog() {
@@ -155,9 +161,14 @@ public class BrailleDisplayImeUnavailableActivity extends Activity {
                   handler.postDelayed(() -> inputMethodManager.showInputMethodPicker(), 300);
                 })
             .create();
+    if (isFinishing() || isDestroyed()) {
+      return;
+    }
     alertDialog.setCancelable(false);
-    alertDialog.getWindow().setType(WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY);
-    alertDialog.show();
+    OverlayWindowUtils.safeSetAccessibilityOverlayType(alertDialog);
+    if (!OverlayWindowUtils.safeShowDialog(alertDialog, this, TAG, "ime not default")) {
+      alertDialog = null;
+    }
   }
 
   private AlertDialog.Builder getAlertDialogBuilder() {

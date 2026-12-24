@@ -43,6 +43,7 @@ import com.google.android.accessibility.talkback.trainingcommon.PageConfig.PageI
 import com.google.android.accessibility.utils.AccessibilityEventListener;
 import com.google.android.accessibility.utils.Performance.EventId;
 import com.google.android.accessibility.utils.SharedPreferencesUtils;
+import com.google.android.accessibility.utils.widget.OverlayWindowUtils;
 import com.google.android.accessibility.utils.monitor.ScreenMonitor;
 import com.google.android.accessibility.utils.output.FeedbackItem;
 import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions;
@@ -221,10 +222,8 @@ public class TalkBackExitController implements AccessibilityEventListener, Scree
     parameters.gravity = Gravity.TOP;
 
     // Prevent crash when IpcClient disconnected.
-    try {
-      wm.addView(talkbackExitWatermark, parameters);
-    } catch (WindowManager.BadTokenException e) {
-      LogUtils.e(TAG, "showTalkBackExitWatermark: " + e);
+    if (!OverlayWindowUtils.safeAddView(
+        wm, talkbackExitWatermark, parameters, service, TAG, "exit watermark")) {
       talkbackExitWatermark = null;
       return;
     }
@@ -250,13 +249,7 @@ public class TalkBackExitController implements AccessibilityEventListener, Scree
       return;
     }
     WindowManager wm = (WindowManager) service.getSystemService(Context.WINDOW_SERVICE);
-    if (wm != null) {
-      try {
-        wm.removeView(talkbackExitWatermark);
-      } catch (RuntimeException e) {
-        LogUtils.w(TAG, "Cannot remove exit watermark: %s", e);
-      }
-    }
+    OverlayWindowUtils.safeRemoveView(wm, talkbackExitWatermark, TAG, "exit watermark");
     talkbackExitWatermark = null;
   }
 

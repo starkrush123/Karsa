@@ -203,17 +203,12 @@ public class SimpleOverlay {
     }
 
     if (rootView.getParent() != null) {
-      try {
-        windowManager.removeViewImmediate(rootView);
-      } catch (RuntimeException e) {
-        LogUtils.w(LOG_TAG, "Cannot remove stale overlay view in %s: %s", getClass().getName(), e);
-      }
+      OverlayWindowUtils.safeRemoveViewImmediate(
+          windowManager, rootView, LOG_TAG, getClass().getName() + " (stale)");
     }
 
-    try {
-      windowManager.addView(rootView, params);
-    } catch (RuntimeException e) {
-      LogUtils.e(LOG_TAG, e, "Cannot show overlay in %s.", getClass().getName());
+    if (!OverlayWindowUtils.safeAddView(
+        windowManager, rootView, params, context, LOG_TAG, getClass().getName())) {
       return;
     }
     isVisible = true;
@@ -234,11 +229,7 @@ public class SimpleOverlay {
       return;
     }
 
-    try {
-      windowManager.removeViewImmediate(rootView);
-    } catch (RuntimeException e) {
-      LogUtils.w(LOG_TAG, "Cannot hide overlay in %s: %s", getClass().getName(), e);
-    }
+    OverlayWindowUtils.safeRemoveViewImmediate(windowManager, rootView, LOG_TAG, getClass().getName());
     isVisible = false;
 
     if (listener != null) {
@@ -278,7 +269,8 @@ public class SimpleOverlay {
   /** Updates the current layout if this overlay is visible. */
   public void updateViewLayout() {
     if (isVisible) {
-      windowManager.updateViewLayout(rootView, params);
+      OverlayWindowUtils.safeUpdateViewLayout(
+          windowManager, rootView, params, LOG_TAG, getClass().getName());
     }
   }
 

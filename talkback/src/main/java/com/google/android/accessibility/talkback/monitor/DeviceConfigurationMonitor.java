@@ -28,6 +28,8 @@ import com.google.android.accessibility.utils.FeatureSupport;
 import com.google.android.accessibility.utils.Performance;
 import com.google.android.accessibility.utils.Performance.EventId;
 import com.google.android.accessibility.utils.material.A11yAlertDialogWrapper;
+import com.google.android.accessibility.utils.material.AlertDialogUtils;
+import com.google.android.libraries.accessibility.utils.log.LogUtils;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -136,8 +138,12 @@ public class DeviceConfigurationMonitor {
       // Recreates the dialog when device rotates to ensure the keyboard can be shown in the
       // fullscreen overlay above the dialog in landscape mode.
       if (dialog != null && dialog.isShowing()) {
-        dialog.cancel();
-        dialog.show();
+        try {
+          dialog.cancel();
+        } catch (RuntimeException e) {
+          LogUtils.w("DeviceConfigurationMonitor", "Failed to cancel dialog on rotation: %s", e);
+        }
+        AlertDialogUtils.safeShow(dialog);
       }
     }
     if (menuManager != null && menuManager.isMenuShowing()) {

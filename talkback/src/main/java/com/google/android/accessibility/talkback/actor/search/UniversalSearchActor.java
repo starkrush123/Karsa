@@ -27,7 +27,6 @@ import com.google.android.accessibility.talkback.Feedback;
 import com.google.android.accessibility.talkback.Pipeline;
 import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.TalkBackService;
-import com.google.android.accessibility.talkback.actor.DimScreenActor.InitSearchScreenOverlay;
 import com.google.android.accessibility.talkback.actor.DirectionNavigationActor;
 import com.google.android.accessibility.talkback.focusmanagement.interpreter.ScreenStateMonitor;
 import com.google.android.accessibility.talkback.labeling.TalkBackLabelManager;
@@ -45,7 +44,7 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Toggle search actions performer */
-public class UniversalSearchActor implements InitSearchScreenOverlay {
+public class UniversalSearchActor {
   private Context context;
   private TalkBackService talkBackService;
   private SearchScreenOverlay searchScreenOverlay;
@@ -96,9 +95,16 @@ public class UniversalSearchActor implements InitSearchScreenOverlay {
     currentConfig = new Configuration(context.getResources().getConfiguration());
   }
 
-  @Override
+  public void setOnOverlayAttachedListener(@Nullable Runnable listener) {
+    searchScreenOverlay.setOnOverlayAttachedListener(listener);
+  }
+
   public void initOverlay() {
     searchScreenOverlay.initOverlay();
+  }
+
+  public void shutdown() {
+    searchScreenOverlay.shutdown();
   }
 
   // For testing

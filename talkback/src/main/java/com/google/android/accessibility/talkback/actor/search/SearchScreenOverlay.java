@@ -87,6 +87,7 @@ import com.google.android.accessibility.utils.output.SpeechController;
 import com.google.android.accessibility.utils.traversal.OrderedTraversalStrategy;
 import com.google.android.accessibility.utils.traversal.TraversalStrategy;
 import com.google.android.accessibility.utils.traversal.TraversalStrategyUtils;
+import com.google.android.accessibility.utils.widget.OverlayWindowUtils;
 import com.google.android.material.chip.ChipGroup;
 import java.lang.Character.UnicodeBlock;
 import java.util.ArrayList;
@@ -137,8 +138,12 @@ public class SearchScreenOverlay implements SearchObserver {
         }
       };
 
+  private static final String TAG = "SearchScreenOverlay";
+
   /** The parent context. */
   private final TalkBackService service;
+
+  @Nullable private Runnable onOverlayAttachedListener;
 
   // UI elements.
   private SearchScreenOverlayLayout overlayPanel;
@@ -241,14 +246,15 @@ public class SearchScreenOverlay implements SearchObserver {
     this.pipeline = pipeline;
   }
 
+  public void setOnOverlayAttachedListener(@Nullable Runnable listener) {
+    onOverlayAttachedListener = listener;
+  }
+
   public void initOverlay() {
-    // TODO: called by Pipeline in DimScreenActor.
-    // Add screen-search overlay early when initialize the structure that would make z-order in
-    // window layer beneath DimmingOverlayView.
-    if (overlayPanel == null) {
-      createUIElements();
-      overlayPanel.setVisibility(View.GONE);
+    if (overlayPanel == null && !createUIElements()) {
+      return;
     }
+    overlayPanel.setVisibility(View.GONE);
   }
 
   public void setSelectorController(SelectorController controller) {
@@ -257,11 +263,13 @@ public class SearchScreenOverlay implements SearchObserver {
 
   /** Creates search overlay window and necessary widgets. */
   @SuppressLint("InflateParams")
-  private void createUIElements() {
+  private boolean createUIElements() {
     WindowManager wm = (WindowManager) service.getSystemService(Context.WINDOW_SERVICE);
-
     LayoutInflater layoutInflater =
         (LayoutInflater) service.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
+    if (wm == null || layoutInflater == null) {
+      return false;
+    }
 
     // Create window parameters.
     final WindowManager.LayoutParams parameters = new WindowManager.LayoutParams();
@@ -411,7 +419,14 @@ public class SearchScreenOverlay implements SearchObserver {
     }
 
     // Add to window manager.
-    wm.addView(overlayPanel, parameters);
+    if (!OverlayWindowUtils.safeAddView(wm, overlayPanel, parameters, service, TAG, "screen search")) {
+      overlayPanel = null;
+      return false;
+    }
+    if (onOverlayAttachedListener != null) {
+      onOverlayAttachedListener.run();
+    }
+    return true;
   }
 
   /** Returns the window id contains initial focus before searching. */
@@ -819,7 +834,7 @@ public class SearchScreenOverlay implements SearchObserver {
   }
 
   /** Helper method to show the overlay. */
-  private void showInternal() {
+  private boolean showInternal() {
     // REFERTO. Because accessibility framework sent window changed events from
     // TextToSpeechOverlay and cause Screen search close, this is a work around not to show
     // TextToSpeechOverlay to lower the chance.
@@ -864,8 +879,8 @@ public class SearchScreenOverlay implements SearchObserver {
     // Cache the current input device status.
     hasPhysicalKeyboard = inputDeviceMonitor.hasPhysicalKeyboard();
 
-    if (overlayPanel == null) {
-      createUIElements();
+    if (overlayPanel == null && !createUIElements()) {
+      return false;
     }
     overlayPanel.setVisibility(View.VISIBLE);
 
@@ -875,13 +890,16 @@ public class SearchScreenOverlay implements SearchObserver {
 
     // Cache the nodes on current window when user is about to search.
     searchStrategy.cacheNodeTree(initialFocusedWindow);
+    return true;
   }
 
   /** Shows the screen search overlay. */
   public void show() {
-    showInternal();
+    if (!showInternal() || overlayPanel == null) {
+      return;
+    }
 
-    if (overlayPanel != null && !TextUtils.isEmpty(getLastKeyword())) {
+    if (!TextUtils.isEmpty(getLastKeyword())) {
       // Restore keyword in edit text if overlayPanel UI is not reset.
       keywordEditText.setText(getLastKeyword());
     }
@@ -907,7 +925,9 @@ public class SearchScreenOverlay implements SearchObserver {
 
   /** Shows various list on screen search according to the list type. */
   public void showVariousList(EventId eventId, SearchScreenNodeStrategy.ListType listType) {
-    showInternal();
+    if (!showInternal() || overlayPanel == null) {
+      return;
+    }
 
     setSelectedListType(listType);
     performSearch(SearchState.SearchType.SEARCH_TYPE_LIST);
@@ -919,11 +939,31 @@ public class SearchScreenOverlay implements SearchObserver {
   }
 
   /**
-   * When the configuration change has impact the UI elements, we force the original overlay panel
-   * to null, so that it will be recreated when shows UI
+   * Detaches the overlay window and clears its reference so it is recreated on next show.
    */
   public void invalidateUIElements() {
+    detachOverlay();
+  }
+
+  /** Releases pending callbacks, cached nodes, and the attached overlay window. */
+  public void shutdown() {
+    hintHandler.removeCallbacksAndMessages(null);
+    searchStrategy.clearCachedNodes();
+    if (searchState != null) {
+      searchState.clear();
+      searchState = null;
+    }
+    setInitialFocusedNode(null);
+    detachOverlay();
+  }
+
+  private void detachOverlay() {
+    SearchScreenOverlayLayout panel = overlayPanel;
     overlayPanel = null;
+    if (panel != null) {
+      WindowManager wm = (WindowManager) service.getSystemService(Context.WINDOW_SERVICE);
+      OverlayWindowUtils.safeRemoveViewImmediate(wm, panel, TAG, "screen search");
+    }
   }
 
   public void hide() {
@@ -1009,7 +1049,7 @@ public class SearchScreenOverlay implements SearchObserver {
   }
 
   int getOverlayId() {
-    return overlayPanel.getOverlayId();
+    return overlayPanel == null ? WINDOW_ID_NONE : overlayPanel.getOverlayId();
   }
 
   /**

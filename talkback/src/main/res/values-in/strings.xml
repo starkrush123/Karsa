@@ -342,6 +342,7 @@
   <string name="summary_pref_gemini_support_disabled">Gemini dinonaktifkan</string>
   <string name="screen_dimmed">Layar disembunyikan</string>
   <string name="screen_brightness_restored">Menampilkan layar</string>
+  <string name="screen_dim_failed">Tidak dapat menyembunyikan layar</string>
   <string name="shortcut_title_basic_navigation">Navigasi Dasar</string>
   <string name="shortcut_title_system_actions">Tindakan sistem</string>
   <string name="shortcut_title_reading_control">Pembacaan</string>

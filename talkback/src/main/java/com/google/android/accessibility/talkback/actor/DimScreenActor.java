@@ -25,6 +25,8 @@ import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.PixelFormat;
 import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
 import android.graphics.Point;
 import android.view.Gravity;
 import android.view.WindowManager;
@@ -50,6 +52,7 @@ import com.google.android.accessibility.utils.output.FeedbackItem;
 import com.google.android.accessibility.utils.output.SpeechController;
 import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions;
 import com.google.android.accessibility.utils.widget.DialogUtils;
+import com.google.android.accessibility.utils.widget.OverlayWindowUtils;
 
 /** Manages UI and state related to dimming the screen */
 public class DimScreenActor implements OnConfigurationChangedListener {
@@ -57,8 +60,10 @@ public class DimScreenActor implements OnConfigurationChangedListener {
   ////////////////////////////////////////////////////////////////////////////////////////////////
   // Constants
 
+  private static final String TAG = "DimScreenActor";
   private static final float MAX_DIM_AMOUNT = 0.9f;
   private static final float MIN_BRIGHTNESS = 0.1f;
+  private static final long[] STARTUP_RETRY_DELAYS_MS = {150L, 400L, 1000L, 2000L};
 
   ////////////////////////////////////////////////////////////////////////////////////////////////
   // Inner class for actor-state reader
@@ -76,12 +81,15 @@ public class DimScreenActor implements OnConfigurationChangedListener {
   // Member data
 
   private final AccessibilityService service;
-  private final InitSearchScreenOverlay initSearchScreenOverlay;
   private FeedbackReturner pipeline;
   private final SharedPreferences prefs;
   private final DimScreenNotifier dimScreenNotifier;
+  private final Handler retryHandler;
   private boolean isDimmed;
+  private boolean isShutdown;
   private boolean stopFeedback;
+  private int startupRetryIndex = -1;
+  @Nullable private Runnable pendingRetryRunnable;
   private WindowManager windowManager;
   @Nullable private LayoutParams viewParams;
   @Nullable private DimmingOverlayView view;
@@ -120,13 +128,15 @@ public class DimScreenActor implements OnConfigurationChangedListener {
         R.bool.pref_dim_when_talkback_enabled_default);
   }
 
+  public DimScreenActor(TalkBackService service, DimScreenNotifier dimScreenNotifier) {
+    this(service, dimScreenNotifier, new Handler(Looper.getMainLooper()));
+  }
+
   public DimScreenActor(
-      TalkBackService service,
-      InitSearchScreenOverlay initSearchScreenOverlay,
-      DimScreenNotifier dimScreenNotifier) {
+      TalkBackService service, DimScreenNotifier dimScreenNotifier, Handler retryHandler) {
     this.service = service;
-    this.initSearchScreenOverlay = initSearchScreenOverlay;
     this.dimScreenNotifier = dimScreenNotifier;
+    this.retryHandler = retryHandler;
     prefs = SharedPreferencesUtils.getSharedPreferences(service);
     stopFeedback = false;
   }
@@ -148,26 +158,32 @@ public class DimScreenActor implements OnConfigurationChangedListener {
   }
 
   public void enableDimming() {
-    makeScreenDim(SpeechController.QUEUE_MODE_INTERRUPT);
-    SharedPreferencesUtils.putBooleanPref(
-        prefs, service.getResources(), R.string.pref_dim_when_talkback_enabled_key, true);
+    makeScreenDim(SpeechController.QUEUE_MODE_INTERRUPT, /* allowStartupRetry= */ false);
+    if (isDimmed) {
+      SharedPreferencesUtils.putBooleanPref(
+          prefs, service.getResources(), R.string.pref_dim_when_talkback_enabled_key, true);
+    }
   }
 
-  private void makeScreenDim(int queueMode) {
-
-    initSearchScreenOverlay.initOverlay();
+  private void makeScreenDim(int queueMode, boolean allowStartupRetry) {
+    if (isShutdown) {
+      return;
+    }
 
     if (!isDimmed) {
       initView();
-      if (windowManager == null || view == null || viewParams == null) {
-        return;
-      }
-      try {
-        windowManager.addView(view, viewParams);
-      } catch (RuntimeException e) {
+      if (!OverlayWindowUtils.safeAddView(
+          windowManager, view, viewParams, service, TAG, "dim screen")) {
         view = null;
+        if (allowStartupRetry && isDimmingEnabled() && scheduleStartupRetry(queueMode)) {
+          return;
+        }
+        cancelPendingRetry();
+        HiddenScreenBrightness.restore(service);
+        announceDimFailed(queueMode);
         return;
       }
+      cancelPendingRetry();
       isDimmed = true;
       FocusIndicatorUtils.setAccessibilityFocusAppearance(
           service,
@@ -183,6 +199,58 @@ public class DimScreenActor implements OnConfigurationChangedListener {
     }
 
     announceScreenDimmed(queueMode);
+  }
+
+  private boolean scheduleStartupRetry(int queueMode) {
+    int nextIndex = startupRetryIndex + 1;
+    if (nextIndex >= STARTUP_RETRY_DELAYS_MS.length) {
+      return false;
+    }
+    if (pendingRetryRunnable != null) {
+      retryHandler.removeCallbacks(pendingRetryRunnable);
+    }
+    startupRetryIndex = nextIndex;
+    long delayMs = STARTUP_RETRY_DELAYS_MS[nextIndex];
+    pendingRetryRunnable =
+        () -> {
+          pendingRetryRunnable = null;
+          if (!isShutdown && !isDimmed && isDimmingEnabled()) {
+            makeScreenDim(queueMode, /* allowStartupRetry= */ true);
+          }
+        };
+    retryHandler.postDelayed(pendingRetryRunnable, delayMs);
+    return true;
+  }
+
+  private void cancelPendingRetry() {
+    if (pendingRetryRunnable != null) {
+      retryHandler.removeCallbacks(pendingRetryRunnable);
+      pendingRetryRunnable = null;
+    }
+    startupRetryIndex = -1;
+  }
+
+  /** Re-adds the curtain above newly attached overlays before removing the previous view. */
+  public void bringCurtainToFrontIfDimmed() {
+    if (!isDimmed || isShutdown) {
+      return;
+    }
+    if (windowManager == null) {
+      windowManager = (WindowManager) service.getSystemService(Context.WINDOW_SERVICE);
+    }
+    if (viewParams == null) {
+      initView();
+    } else {
+      initCurtainSize();
+    }
+    DimmingOverlayView replacement = new DimmingOverlayView(service);
+    if (!OverlayWindowUtils.safeAddView(
+        windowManager, replacement, viewParams, service, TAG, "dim screen raise")) {
+      return;
+    }
+    DimmingOverlayView previous = view;
+    view = replacement;
+    OverlayWindowUtils.safeRemoveViewImmediate(windowManager, previous, TAG, "dim screen previous");
   }
 
   /**
@@ -290,7 +358,7 @@ public class DimScreenActor implements OnConfigurationChangedListener {
 
   public void resume() {
     if (isDimmingEnabled()) {
-      makeScreenDim(SpeechController.QUEUE_MODE_INTERRUPT);
+      makeScreenDim(SpeechController.QUEUE_MODE_INTERRUPT, /* allowStartupRetry= */ true);
     } else {
       // Restores the brightness that Karsa lowered if it stopped while the screen was hidden.
       HiddenScreenBrightness.restore(service);
@@ -303,16 +371,19 @@ public class DimScreenActor implements OnConfigurationChangedListener {
    */
   public void resumeAfterPause() {
     if (isDimmingEnabled()) {
-      makeScreenDim(SpeechController.QUEUE_MODE_QUEUE);
+      makeScreenDim(SpeechController.QUEUE_MODE_QUEUE, /* allowStartupRetry= */ true);
     }
   }
 
   public void suspend() {
+    cancelPendingRetry();
     makeScreenBright();
   }
 
   public void shutdown() {
+    isShutdown = true;
     stopFeedback = true;
+    cancelPendingRetry();
     suspend();
     viewParams = null;
     view = null;
@@ -323,14 +394,7 @@ public class DimScreenActor implements OnConfigurationChangedListener {
     boolean wasDimmed = isDimmed;
     if (isDimmed) {
       isDimmed = false;
-      if (windowManager != null && view != null) {
-        try {
-          windowManager.removeViewImmediate(view);
-        } catch (RuntimeException ignored) {
-          // Overlay may already be detached.
-        }
-      }
-
+      OverlayWindowUtils.safeRemoveViewImmediate(windowManager, view, TAG, "dim screen");
       dimScreenNotifier.onScreenBright();
     }
     HiddenScreenBrightness.restore(service);
@@ -349,6 +413,7 @@ public class DimScreenActor implements OnConfigurationChangedListener {
   }
 
   public void disableDimming() {
+    cancelPendingRetry();
     makeScreenBright();
     SharedPreferencesUtils.putBooleanPref(
         prefs, service.getResources(), R.string.pref_dim_when_talkback_enabled_key, false);
@@ -357,28 +422,42 @@ public class DimScreenActor implements OnConfigurationChangedListener {
 
   @Override
   public void onConfigurationChanged(Configuration newConfig) {
-    if (isDimmed && windowManager != null && view != null) {
-      try {
-        windowManager.removeViewImmediate(view);
-      } catch (RuntimeException ignored) {
-        // Overlay may already be detached.
-      }
+    if (isShutdown) {
+      return;
     }
+    if (!isDimmed) {
+      view = null;
+      initView();
+      return;
+    }
+    DimmingOverlayView previous = view;
     view = null;
     initView();
-    if (isDimmed) {
-      if (windowManager == null || view == null || viewParams == null) {
-        isDimmed = false;
-        return;
-      }
-      try {
-        windowManager.addView(view, viewParams);
-      } catch (RuntimeException e) {
-        isDimmed = false;
-        view = null;
-        dimScreenNotifier.onScreenBright();
-      }
+    if (OverlayWindowUtils.safeAddView(
+        windowManager, view, viewParams, service, TAG, "dim screen (rotation)")) {
+      // Add replacement before removing previous so the screen never flashes unhidden.
+      OverlayWindowUtils.safeRemoveViewImmediate(
+          windowManager, previous, TAG, "dim screen (rotation previous)");
+      return;
     }
+    OverlayWindowUtils.safeRemoveViewImmediate(
+        windowManager, previous, TAG, "dim screen (rotation fallback)");
+    isDimmed = false;
+    view = null;
+    HiddenScreenBrightness.restore(service);
+    dimScreenNotifier.onScreenBright();
+    announceDimFailed(SpeechController.QUEUE_MODE_INTERRUPT);
+  }
+
+  private void announceDimFailed(int queueMode) {
+    if (stopFeedback || pipeline == null) {
+      return;
+    }
+    pipeline.returnFeedback(
+        EVENT_ID_UNTRACKED,
+        Feedback.speech(
+            service.getString(R.string.screen_dim_failed),
+            announcementOptions(queueMode)));
   }
 
   private void announceScreenDimmed(int queueMode) {
@@ -416,13 +495,5 @@ public class DimScreenActor implements OnConfigurationChangedListener {
 
     /** Notifies if the screen is showing. */
     void onScreenBright();
-  }
-
-  /**
-   * Init search-screen overlay early before dimming overlay to make search-screen overlay window
-   * order beneath dimming overlay.
-   */
-  public interface InitSearchScreenOverlay {
-    void initOverlay();
   }
 }

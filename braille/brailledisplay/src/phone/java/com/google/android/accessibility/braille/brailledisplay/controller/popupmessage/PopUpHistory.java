@@ -5,11 +5,11 @@ import android.content.Context;
 import android.content.DialogInterface.OnClickListener;
 import androidx.annotation.Nullable;
 import android.text.TextUtils;
-import android.view.WindowManager;
 import android.widget.ListView;
 import com.google.android.accessibility.braille.brailledisplay.R;
 import com.google.android.accessibility.braille.brailledisplay.controller.BdController.BehaviorDisplayer;
 import com.google.android.accessibility.utils.material.A11yAlertDialogWrapper;
+import com.google.android.accessibility.utils.widget.OverlayWindowUtils;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -17,6 +17,7 @@ import java.util.List;
 
 /** A class stores a history of pop-up messages, retaining up to 25 records within the past hour. */
 public class PopUpHistory {
+  private static final String TAG = "PopUpHistory";
   private static final int POPUP_HISTORY_SIZE = 25;
   private static final Instant ONE_HOUR = Instant.ofEpochSecond(60 * 60);
   private final Context context;
@@ -52,14 +53,16 @@ public class PopUpHistory {
       return;
     }
     if (historyDialog != null) {
-      historyDialog.dismiss();
+      OverlayWindowUtils.safeDismissDialog(historyDialog, TAG, "popup history");
     }
     List<PopUpMessageInfo> data = new ArrayList<>(announcementHistoryList);
     // data are presented from recent ones to older ones
     Collections.reverse(data);
     historyDialog =
         createListAlertDialog(context, data, (dialog, which) -> announcementHistoryList.clear());
-    historyDialog.show();
+    if (!OverlayWindowUtils.safeShowDialog(historyDialog, context, TAG, "popup history")) {
+      historyDialog = null;
+    }
   }
 
   private void refreshAnnouncementHistoryList() {
@@ -82,7 +85,7 @@ public class PopUpHistory {
             .setNegativeButton(R.string.bd_bt_cancel_button, null)
             .create()
             .getDialog();
-    dialog.getWindow().setType(WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY);
+    OverlayWindowUtils.safeSetAccessibilityOverlayType(dialog);
     return dialog;
   }
 }

@@ -9,7 +9,6 @@ import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.TextUtils;
 import android.text.style.StyleSpan;
-import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import com.google.android.accessibility.braille.brailledisplay.BrailleDisplayLog;
@@ -19,6 +18,7 @@ import com.google.android.accessibility.braille.common.BraillePreferenceUtils;
 import com.google.android.accessibility.braille.common.BrailleUserPreferences;
 import com.google.android.accessibility.utils.AccessibilityEventUtils;
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
+import com.google.android.accessibility.utils.widget.OverlayWindowUtils;
 import java.time.Duration;
 import org.apache.commons.text.similarity.LevenshteinDistance;
 
@@ -63,9 +63,12 @@ public class CaptionConsumer implements EventConsumer {
               spannableMessage,
               context.getString(R.string.bd_caption_tutorial_dialog_checkbox),
               BrailleUserPreferences::writeShowCaptionTutorialDialogAgain);
-      tutorialDialog.getWindow().setType(WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY);
-      tutorialDialog.show();
-      BrailleUserPreferences.writeShowCaptionTime(context, System.currentTimeMillis());
+      OverlayWindowUtils.safeSetAccessibilityOverlayType(tutorialDialog);
+      if (OverlayWindowUtils.safeShowDialog(tutorialDialog, context, TAG, "caption tutorial")) {
+        BrailleUserPreferences.writeShowCaptionTime(context, System.currentTimeMillis());
+      } else {
+        tutorialDialog = null;
+      }
       return;
     }
     CharSequence text = event.getContentDescription();

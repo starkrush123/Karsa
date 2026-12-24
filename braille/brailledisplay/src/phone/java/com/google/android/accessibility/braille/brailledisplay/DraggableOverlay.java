@@ -28,6 +28,7 @@ import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.WindowManager;
 import com.google.android.accessibility.utils.MotionEventUtils;
+import com.google.android.accessibility.utils.widget.OverlayWindowUtils;
 import com.google.android.libraries.accessibility.widgets.simple.SimpleOverlay;
 
 /**
@@ -36,6 +37,7 @@ import com.google.android.libraries.accessibility.widgets.simple.SimpleOverlay;
  * orientation changes.
  */
 public class DraggableOverlay extends SimpleOverlay {
+  private static final String TAG = "DraggableOverlay";
   private static final int DEFAULT_GRAVITY = Gravity.BOTTOM;
   private static final int LONG_PRESS_TIMEOUT = ViewConfiguration.getLongPressTimeout();
   private static final int TAP_TIMEOUT = ViewConfiguration.getTapTimeout();
@@ -101,7 +103,18 @@ public class DraggableOverlay extends SimpleOverlay {
     onStartDragging();
     windowParams.flags |= WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
     setParams(windowParams);
-    windowManager.addView(touchStealingView, touchStealingLayoutParams);
+    if (!OverlayWindowUtils.safeAddView(
+        windowManager,
+        touchStealingView,
+        touchStealingLayoutParams,
+        getContext(),
+        TAG,
+        "draggable touch interceptor")) {
+      dragging = false;
+      windowParams.flags &= ~WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
+      setParams(windowParams);
+      return;
+    }
     getRootView().performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
   }
 
@@ -127,7 +140,8 @@ public class DraggableOverlay extends SimpleOverlay {
     }
     windowParams.y = 0;
     setParams(windowParams);
-    windowManager.removeViewImmediate(touchStealingView);
+    OverlayWindowUtils.safeRemoveViewImmediate(
+        windowManager, touchStealingView, TAG, "draggable touch interceptor");
   }
 
   private void cancelDragging() {
@@ -139,7 +153,8 @@ public class DraggableOverlay extends SimpleOverlay {
     windowParams.flags &= ~WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
     windowParams.y = 0;
     setParams(windowParams);
-    windowManager.removeViewImmediate(touchStealingView);
+    OverlayWindowUtils.safeRemoveViewImmediate(
+        windowManager, touchStealingView, TAG, "draggable touch interceptor");
   }
 
   private void drag(MotionEvent event) {

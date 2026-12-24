@@ -18,7 +18,6 @@ package com.google.android.libraries.accessibility.widgets.simple;
 
 import android.content.Context;
 import android.graphics.PixelFormat;
-import android.util.Log;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
@@ -27,11 +26,11 @@ import android.view.View.OnKeyListener;
 import android.view.View.OnTouchListener;
 import android.view.ViewGroup;
 import android.view.WindowManager;
-import android.view.WindowManager.BadTokenException;
 import android.view.WindowManager.LayoutParams;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
+import com.google.android.accessibility.utils.widget.OverlayWindowUtils;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Provides a simple full-screen overlay. Behaves like a {@link android.app.Dialog} but simpler. */
@@ -183,10 +182,8 @@ public class SimpleOverlay {
       return;
     }
 
-    try {
-      windowManager.addView(contentView, params);
-    } catch (BadTokenException e) {
-      Log.e(LOG_TAG, "Overlay not shown. Ignoring thrown BadTokenException.", e);
+    if (!OverlayWindowUtils.safeAddView(
+        windowManager, contentView, params, context, LOG_TAG, getClass().getName())) {
       return;
     }
     isVisible = true;
@@ -207,7 +204,8 @@ public class SimpleOverlay {
       return;
     }
 
-    windowManager.removeViewImmediate(contentView);
+    OverlayWindowUtils.safeRemoveViewImmediate(
+        windowManager, contentView, LOG_TAG, getClass().getName());
     isVisible = false;
 
     if (listener != null) {
@@ -247,7 +245,8 @@ public class SimpleOverlay {
   /** Updates the current layout if this overlay is visible. */
   public void updateViewLayout() {
     if (isVisible) {
-      windowManager.updateViewLayout(contentView, this.params);
+      OverlayWindowUtils.safeUpdateViewLayout(
+          windowManager, contentView, this.params, LOG_TAG, getClass().getName());
     }
   }
 

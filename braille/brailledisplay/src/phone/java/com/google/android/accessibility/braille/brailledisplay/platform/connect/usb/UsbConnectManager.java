@@ -26,7 +26,6 @@ import android.hardware.usb.UsbConstants;
 import android.hardware.usb.UsbDevice;
 import android.hardware.usb.UsbManager;
 import android.os.BatteryManager;
-import android.view.WindowManager;
 import androidx.annotation.VisibleForTesting;
 import com.google.android.accessibility.braille.brailledisplay.BrailleDisplayLog;
 import com.google.android.accessibility.braille.brailledisplay.R;
@@ -39,6 +38,7 @@ import com.google.android.accessibility.braille.brailledisplay.platform.connect.
 import com.google.android.accessibility.braille.brailledisplay.platform.lib.BatteryChangeReceiver;
 import com.google.android.accessibility.braille.brailledisplay.platform.lib.ScreenUnlockReceiver;
 import com.google.android.accessibility.braille.brailledisplay.settings.BrailleDisplaySettingsActivity;
+import com.google.android.accessibility.utils.widget.OverlayWindowUtils;
 import com.google.android.accessibility.braille.common.BraillePreferenceUtils;
 import com.google.android.accessibility.braille.common.BrailleStringUtils;
 import com.google.android.accessibility.braille.common.BrailleUserPreferences;
@@ -343,8 +343,10 @@ public class UsbConnectManager extends ConnectManager {
                 R.string.bd_usb_connect_dialog_message, context.getString(R.string.bd_device)),
             (context, checked) ->
                 BrailleUserPreferences.writeShowUsbConnectDialog(context, !checked));
-    usbConnectDialog.getWindow().setType(WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY);
-    usbConnectDialog.show();
+    OverlayWindowUtils.safeSetAccessibilityOverlayType(usbConnectDialog);
+    if (!OverlayWindowUtils.safeShowDialog(usbConnectDialog, context, TAG, "usb connect")) {
+      usbConnectDialog = null;
+    }
   }
 
   private void showBatteryLowDialog() {
@@ -390,8 +392,10 @@ public class UsbConnectManager extends ConnectManager {
                     context.startActivity(intent);
                   })
               .create();
-      batteryLowDialog.getWindow().setType(WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY);
-      batteryLowDialog.show();
+      OverlayWindowUtils.safeSetAccessibilityOverlayType(batteryLowDialog);
+      if (!OverlayWindowUtils.safeShowDialog(batteryLowDialog, context, TAG, "battery low")) {
+        batteryLowDialog = null;
+      }
     }
   }
 
