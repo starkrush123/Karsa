@@ -158,7 +158,14 @@ class LowLatencyAudio private constructor(
     }
   }
 
-  private class PlayingClip(val clip: Clip, val left: Float, val right: Float, val step: Double) {
+  private class PlayingClip(
+    val clip: Clip,
+    val left: Float,
+    val right: Float,
+    val step: Double,
+    val tag: String? = null,
+    val requestedMs: Long = 0L,
+  ) {
     var position = 0.0
   }
 
@@ -186,6 +193,30 @@ class LowLatencyAudio private constructor(
       if (released || broken) return
       clips += PlayingClip(clip, finiteVolume(left), finiteVolume(right), step)
       wake()
+    }
+  }
+
+  /**
+   * Plays [clip] with a [tag], cancelling any earlier clips with the same [tag] requested before
+   * [cancelBeforeMs]. Returns whether the clip was accepted by the low-latency player.
+   */
+  fun playTagged(
+    clip: Clip,
+    left: Float,
+    right: Float,
+    rate: Float,
+    tag: String,
+    requestedMs: Long,
+    cancelBeforeMs: Long,
+  ): Boolean {
+    val speed = if (rate.isFinite()) rate.toDouble().coerceIn(0.25, 4.0) else 1.0
+    val step = speed * clip.rate / sampleRate
+    synchronized(lock) {
+      if (released || broken) return false
+      clips.removeAll { it.tag == tag && it.requestedMs < cancelBeforeMs }
+      clips += PlayingClip(clip, finiteVolume(left), finiteVolume(right), step, tag, requestedMs)
+      wake()
+      return true
     }
   }
 

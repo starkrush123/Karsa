@@ -537,7 +537,13 @@ public class FeedbackController {
     float adjustedVolume = volume * mVolumeAdjustment;
     if (shouldPlayIn3d()) {
       if (mSpatialSoundPlayer == null) {
-        mSpatialSoundPlayer = new SpatialSoundPlayer(mContext);
+        mSpatialSoundPlayer =
+            new SpatialSoundPlayer(
+                mContext,
+                () ->
+                    mLowLatencyAudio
+                        ? LowLatencyAudio.get(mContext, sFeedbackAttributes)
+                        : null);
       }
       mSpatialSoundPlayer.play(resId, customSoundPath(resId), x, y, adjustedVolume);
     } else if (mSpatialMode == SPATIAL_3D_WITH_HEADPHONES_CENTRED) {
