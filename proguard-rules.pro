@@ -18,6 +18,7 @@
 # Keep MediaPipe and Flogger un-inlined so Graph.<clinit> finds its caller on the stack.
 -keep class com.google.mediapipe.** { *; }
 -keep class com.google.common.flogger.** { *; }
+-keep class ai.onnxruntime.** { *; }
 
 # Shizuku user service, AIDL binders, and root shell entrypoints.
 -keep class com.google.android.accessibility.talkback.shizuku.** { *; }
@@ -103,3 +104,4 @@
 -dontwarn com.google.ai.edge.litertlm.**
 -dontwarn com.google.mediapipe.**
 -dontwarn com.google.common.flogger.**
+-dontwarn ai.onnxruntime.**

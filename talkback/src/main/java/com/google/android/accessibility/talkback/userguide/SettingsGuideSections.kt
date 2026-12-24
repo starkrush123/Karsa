@@ -119,6 +119,7 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$TALKBACK.preference.base.NavigationPrefFragment" to "reading-navigation-settings",
       "$TALKBACK.screengrid.ScreenGridFragment" to "touch-screen-grid-settings",
       "$TALKBACK.screengrid.ScreenGridPointsFragment" to "touch-screen-grid-saved-points",
+      "$TALKBACK.screenrecognition.ScreenRecognitionFragment" to "touch-screen-recognition-settings",
       // Typing.
       "$TALKBACK.preference.base.TypingFragment" to "typing-settings",
       "$TALKBACK.keyboardecho.KeyboardEchoFragment" to "typing-keyboard-echo",

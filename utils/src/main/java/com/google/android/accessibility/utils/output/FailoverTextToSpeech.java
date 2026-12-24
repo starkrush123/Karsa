@@ -86,6 +86,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.Deque;
 import java.util.HashMap;
@@ -472,11 +473,15 @@ public class FailoverTextToSpeech {
   /** How long an engine that says it is speaking, perhaps for another app, may say nothing. */
   private static final long ENGINE_BUSY_HANG_MS = 20_000;
 
-  /**
-   * How long the main thread waits for the engine to say whether it is speaking. An engine that
-   * doesn't answer counts as not speaking.
-   */
-  private static final long ENGINE_PROBE_WAIT_MS = 300;
+  /** How long the main thread waits for the engine to say whether it is speaking. */
+  private static final long ENGINE_PROBE_WAIT_MS = 800;
+
+  @VisibleForTesting
+  enum ProbeState {
+    SPEAKING,
+    IDLE,
+    TIMED_OUT
+  }
 
   /**
    * Asks engines whether they are speaking. A call into an engine waits until the engine answers,
@@ -509,23 +514,9 @@ public class FailoverTextToSpeech {
   /** When the audio mode was last seen to change, or 0 if it hasn't changed. */
   private volatile long audioModeChangedAt;
 
-  /** When speech went to an engine with nothing else to do, or 0 once the engine responded. */
-  private volatile long engineQuietSince;
-
-  /** The utterance that {@link #engineQuietSince} waits on. */
-  private volatile @Nullable String engineQuietUtteranceId;
-
-  /** Utterances the engine has taken but not yet reported finishing, stopping or failing. */
-  private final Set<String> unfinishedUtterances = ConcurrentHashMap.newKeySet();
-
-  /** Speech given to the engine since it last reported on any. */
-  private final UnansweredSpeech unansweredSpeech = new UnansweredSpeech();
-
   /**
    * Speech given to the engine since it last reported on any: when the first of it was given, and
-   * how many times speech flushed the queue since. Speech that flushes the queue starts its own
-   * wait for the engine, unless the engine has reported on none of {@link
-   * #FLUSHES_BEFORE_KEEPING_WAIT} flushes in a row, as when it hangs while the user keeps moving.
+   * how many times speech flushed the queue since.
    */
   @VisibleForTesting
   static final class UnansweredSpeech {
@@ -534,11 +525,6 @@ public class FailoverTextToSpeech {
     private long firstAt;
     private int flushes;
 
-    /**
-     * Notes speech given to the engine at {@code now}, which flushes the queue or not. Returns when
-     * the wait for the engine runs from after a flush: when the first unanswered speech was given,
-     * after enough flushes with no report, else 0 for a new wait.
-     */
     synchronized long onSpeech(long now, boolean flush) {
       if (firstAt == 0) {
         firstAt = now;
@@ -550,11 +536,199 @@ public class FailoverTextToSpeech {
       return flushes >= FLUSHES_BEFORE_KEEPING_WAIT ? firstAt : 0;
     }
 
-    /** Notes that the engine reported on speech, or that the wait for it ended. */
     synchronized void reset() {
       firstAt = 0;
       flushes = 0;
     }
+  }
+
+  /**
+   * Tracks low-latency engine hang state safely across the Binder worker and callback threads so a
+   * late main-thread post or stop/flush cannot arm a false hang timer.
+   */
+  @VisibleForTesting
+  static final class EngineHangTracker {
+    static final int MAX_RESPONDED_UTTERANCES = 128;
+
+    private final Object lock = new Object();
+    private final Set<String> unfinishedUtterances = new HashSet<>();
+    private final UnansweredSpeech unansweredSpeech = new UnansweredSpeech();
+    private final LinkedHashMap<String, Boolean> respondedUtterances =
+        new LinkedHashMap<String, Boolean>(32, 0.75f, false) {
+          @Override
+          protected boolean removeEldestEntry(Map.Entry<String, Boolean> eldest) {
+            return size() > MAX_RESPONDED_UTTERANCES;
+          }
+        };
+
+    private long generation = 0;
+    private long quietSince = 0;
+    private @Nullable String quietUtteranceId;
+
+    long currentGeneration() {
+      synchronized (lock) {
+        return generation;
+      }
+    }
+
+    long advanceGenerationAndClearPending() {
+      synchronized (lock) {
+        generation++;
+        unfinishedUtterances.clear();
+        quietSince = 0;
+        quietUtteranceId = null;
+        return generation;
+      }
+    }
+
+    void resetAll() {
+      synchronized (lock) {
+        generation++;
+        unfinishedUtterances.clear();
+        respondedUtterances.clear();
+        unansweredSpeech.reset();
+        quietSince = 0;
+        quietUtteranceId = null;
+      }
+    }
+
+    void removeUtterance(@Nullable String utteranceId) {
+      if (utteranceId == null) {
+        return;
+      }
+      synchronized (lock) {
+        unfinishedUtterances.remove(utteranceId);
+        if (utteranceId.equals(quietUtteranceId)) {
+          quietSince = 0;
+          quietUtteranceId = null;
+        }
+      }
+    }
+
+    void removeAllUtterances(Collection<String> utteranceIds) {
+      synchronized (lock) {
+        unfinishedUtterances.removeAll(utteranceIds);
+      }
+    }
+
+    boolean containsAllUnfinished(Collection<String> utteranceIds) {
+      synchronized (lock) {
+        return utteranceIds.containsAll(unfinishedUtterances);
+      }
+    }
+
+    boolean onEngineResponded(@Nullable String utteranceId, boolean finished) {
+      if (utteranceId == null) {
+        return false;
+      }
+      synchronized (lock) {
+        Boolean previous = respondedUtterances.get(utteranceId);
+        respondedUtterances.put(utteranceId, finished || Boolean.TRUE.equals(previous));
+        quietSince = 0;
+        quietUtteranceId = null;
+        unansweredSpeech.reset();
+        if (finished) {
+          unfinishedUtterances.remove(utteranceId);
+        }
+        return true;
+      }
+    }
+
+    /**
+     * Records an utterance accepted by the engine and returns the delay in ms for the next hang
+     * check, or -1 if no hang check should be scheduled.
+     */
+    long onSpeechAccepted(
+        int queueMode, @Nullable String utteranceId, long watchGeneration, long now) {
+      if (utteranceId == null) {
+        return -1;
+      }
+      synchronized (lock) {
+        if (watchGeneration != generation) {
+          return -1;
+        }
+        Boolean responded = respondedUtterances.get(utteranceId);
+        if (responded != null) {
+          if (!responded) {
+            unfinishedUtterances.add(utteranceId);
+          }
+          return -1;
+        }
+        boolean isFlush = queueMode != QUEUE_ADD;
+        boolean idle = isFlush || unfinishedUtterances.isEmpty();
+        long keptSince = unansweredSpeech.onSpeech(now, isFlush);
+        long delayMs = -1;
+        if (isFlush) {
+          unfinishedUtterances.clear();
+          quietSince = keptSince;
+          if (keptSince != 0) {
+            quietUtteranceId = utteranceId;
+            delayMs = Math.max(0, ENGINE_HANG_MS - (now - keptSince));
+          } else {
+            quietUtteranceId = null;
+          }
+        }
+        unfinishedUtterances.add(utteranceId);
+        if (idle && quietSince == 0) {
+          quietUtteranceId = utteranceId;
+          quietSince = now;
+          delayMs = ENGINE_HANG_MS;
+        }
+        return delayMs;
+      }
+    }
+
+    long getQuietSince() {
+      synchronized (lock) {
+        return quietSince;
+      }
+    }
+
+    @Nullable String getActiveQuietUtteranceId() {
+      synchronized (lock) {
+        if (quietSince == 0) {
+          return null;
+        }
+        if (quietUtteranceId != null && respondedUtterances.containsKey(quietUtteranceId)) {
+          quietSince = 0;
+          quietUtteranceId = null;
+          return null;
+        }
+        return quietUtteranceId;
+      }
+    }
+
+    void clearQuiet() {
+      synchronized (lock) {
+        quietSince = 0;
+        quietUtteranceId = null;
+      }
+    }
+
+    @VisibleForTesting
+    int respondedCount() {
+      synchronized (lock) {
+        return respondedUtterances.size();
+      }
+    }
+
+    @VisibleForTesting
+    boolean hasUnfinished(String utteranceId) {
+      synchronized (lock) {
+        return unfinishedUtterances.contains(utteranceId);
+      }
+    }
+  }
+
+  private final EngineHangTracker engineHangTracker = new EngineHangTracker();
+
+  /**
+   * Decides whether a confirmed hang should restart the current engine or switch away. Kept
+   * package-private for unit testing.
+   */
+  @VisibleForTesting
+  static boolean shouldSwitchEngineAfterHang(int failuresSoFar, int installedEngineCount) {
+    return installedEngineCount > 1 && (failuresSoFar + 1) >= MAX_TTS_FAILURES;
   }
 
   private final Runnable checkEngineHang = this::checkEngineHang;
@@ -1590,7 +1764,8 @@ public class FailoverTextToSpeech {
     if (engine == null) {
       return;
     }
-    unfinishedUtterances.clear();
+    engineHangTracker.advanceGenerationAndClearPending();
+    mHandler.removeCallbacks(checkEngineHang);
     enqueueBinderCommand(
         "stopFromTalkBack",
         /* isFlush= */ true,
@@ -1611,7 +1786,8 @@ public class FailoverTextToSpeech {
     if (engine == null) {
       return;
     }
-    unfinishedUtterances.clear();
+    engineHangTracker.advanceGenerationAndClearPending();
+    mHandler.removeCallbacks(checkEngineHang);
     enqueueBinderCommand(
         opName,
         /* isFlush= */ true,
@@ -1676,6 +1852,7 @@ public class FailoverTextToSpeech {
         .unregisterOnSharedPreferenceChangeListener(preferenceChangeListener);
 
     binderDispatcher.shutdown();
+    engineHangTracker.resetAll();
     TextToSpeechUtils.attemptTtsShutdown(tts);
     tts = null;
     cachedTtsVoice = null;
@@ -2923,6 +3100,13 @@ public class FailoverTextToSpeech {
     }
     final Bundle bundleCopy = new Bundle(engineBundle);
     final boolean isFlush = queueMode != QUEUE_ADD;
+    final long watchGeneration =
+        isFlush
+            ? engineHangTracker.advanceGenerationAndClearPending()
+            : engineHangTracker.currentGeneration();
+    if (isFlush) {
+      mHandler.removeCallbacks(checkEngineHang);
+    }
     final AtomicBoolean settled = new AtomicBoolean(false);
     Runnable onDropped =
         utteranceId == null
@@ -2942,11 +3126,7 @@ public class FailoverTextToSpeech {
           }
           if (utteranceId != null) {
             cleanupDispatchedUtterance(utteranceId, stream);
-            if (utteranceId.equals(engineQuietUtteranceId)) {
-              engineQuietSince = 0;
-              engineQuietUtteranceId = null;
-              mHandler.removeCallbacks(checkEngineHang);
-            }
+            mHandler.removeCallbacks(checkEngineHang);
             utteranceProgressCallback.onError(utteranceId);
           }
         };
@@ -2970,6 +3150,7 @@ public class FailoverTextToSpeech {
                     synthesizeToFileMode,
                     expectUnplayed,
                     stream,
+                    watchGeneration,
                     settled),
             onDropped,
             onTimeout);
@@ -2984,7 +3165,7 @@ public class FailoverTextToSpeech {
     lowLatencyStreams.remove(utteranceId);
     lowLatencyRequests.remove(utteranceId);
     unplayedByEngine.remove(utteranceId);
-    unfinishedUtterances.remove(utteranceId);
+    engineHangTracker.removeUtterance(utteranceId);
   }
 
   private void executeTtsSpeakOnWorker(
@@ -3000,6 +3181,7 @@ public class FailoverTextToSpeech {
       boolean synthesizeToFileMode,
       boolean expectUnplayed,
       LowLatencyAudio.@Nullable SpeechStream stream,
+      long watchGeneration,
       AtomicBoolean settled) {
     if (settled.get()) {
       return;
@@ -3108,7 +3290,7 @@ public class FailoverTextToSpeech {
           }
           if (finalResult == TextToSpeech.SUCCESS) {
             if (useLowLatency) {
-              watchForEngineHang(queueMode, utteranceId);
+              watchForEngineHang(queueMode, utteranceId, watchGeneration);
             }
             return;
           }
@@ -3371,7 +3553,8 @@ public class FailoverTextToSpeech {
     if (engine == null) {
       return;
     }
-    unfinishedUtterances.clear();
+    engineHangTracker.advanceGenerationAndClearPending();
+    mHandler.removeCallbacks(checkEngineHang);
     enqueueBinderCommand(
         opName,
         /* isFlush= */ true,
@@ -3423,9 +3606,7 @@ public class FailoverTextToSpeech {
     clearPendingChunks();
     dropHeldSpeech();
     mHandler.removeCallbacks(checkEngineHang);
-    engineQuietSince = 0;
-    unansweredSpeech.reset();
-    unfinishedUtterances.clear();
+    engineHangTracker.resetAll();
     boolean speaking = !lowLatencyStreams.isEmpty();
     LowLatencyAudio.shutdownAll();
     if (speaking && tts != null) {
@@ -3449,9 +3630,7 @@ public class FailoverTextToSpeech {
     stalledInEngine.clear();
     stalledEnds.clear();
     mHandler.removeCallbacks(checkEngineHang);
-    engineQuietSince = 0;
-    unansweredSpeech.reset();
-    unfinishedUtterances.clear();
+    engineHangTracker.resetAll();
     LowLatencyAudio.shutdownAll();
   }
 
@@ -3571,58 +3750,46 @@ public class FailoverTextToSpeech {
    * Starts waiting for the engine to respond to {@code utteranceId}, if the engine has nothing else
    * to do first, so it should respond at once.
    */
-  private void watchForEngineHang(int queueMode, @Nullable String utteranceId) {
+  private void watchForEngineHang(int queueMode, @Nullable String utteranceId, long watchGeneration) {
     if (utteranceId == null || !lowLatencyAudio) {
       return;
     }
-    boolean idle = queueMode != QUEUE_ADD || unfinishedUtterances.isEmpty();
-    long now = SystemClock.uptimeMillis();
-    long keptSince = unansweredSpeech.onSpeech(now, queueMode != QUEUE_ADD);
-    if (queueMode != QUEUE_ADD) {
-      // The engine may never report on the speech this flushes, so the wait for it ends, and the
-      // flushing speech starts its own, rather than inheriting how long the flushed speech waited.
-      // After several flushes with no report, the wait goes on from the first of them.
-      unfinishedUtterances.clear();
-      engineQuietSince = keptSince;
-      if (keptSince != 0) {
-        engineQuietUtteranceId = utteranceId;
-        mHandler.removeCallbacks(checkEngineHang);
-        mHandler.postDelayed(checkEngineHang, Math.max(0, ENGINE_HANG_MS - (now - keptSince)));
-      }
-    }
-    unfinishedUtterances.add(utteranceId);
-    if (idle && engineQuietSince == 0) {
-      engineQuietUtteranceId = utteranceId;
-      engineQuietSince = SystemClock.uptimeMillis();
+    long delayMs =
+        engineHangTracker.onSpeechAccepted(
+            queueMode, utteranceId, watchGeneration, SystemClock.uptimeMillis());
+    if (delayMs >= 0) {
       mHandler.removeCallbacks(checkEngineHang);
-      mHandler.postDelayed(checkEngineHang, ENGINE_HANG_MS);
+      mHandler.postDelayed(checkEngineHang, delayMs);
     }
   }
 
-  /**
-   * Whether the engine says it is speaking, for any app. A hung engine, or one that doesn't answer
-   * in {@link #ENGINE_PROBE_WAIT_MS}, says it is not. Called on the main thread.
-   */
-  private boolean isEngineSpeaking() {
+  /** Probes whether the engine is speaking, idle, or timed out while the device is busy. */
+  private ProbeState probeEngineState() {
     @Nullable Future<Boolean> probe = askEngineIfSpeaking();
     if (probe == null) {
-      return false;
+      return ProbeState.IDLE;
     }
     try {
-      return probe.get(ENGINE_PROBE_WAIT_MS, TimeUnit.MILLISECONDS);
+      return probe.get(ENGINE_PROBE_WAIT_MS, TimeUnit.MILLISECONDS)
+          ? ProbeState.SPEAKING
+          : ProbeState.IDLE;
     } catch (TimeoutException e) {
       LogUtils.w(
           TAG,
           "TTS engine %s didn't say in %d ms whether it is speaking",
           ttsEngine,
           ENGINE_PROBE_WAIT_MS);
-      return false;
+      return ProbeState.TIMED_OUT;
     } catch (ExecutionException | CancellationException e) {
-      return false;
+      return ProbeState.IDLE;
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
-      return false;
+      return ProbeState.TIMED_OUT;
     }
+  }
+
+  private boolean isEngineSpeaking() {
+    return probeEngineState() == ProbeState.SPEAKING;
   }
 
   /** The last question to {@link #engineProbeTts} of whether it is speaking. Main thread only. */
@@ -3664,18 +3831,20 @@ public class FailoverTextToSpeech {
 
   /** Notes that the engine said something about {@code utteranceId}, so it is not hung. */
   private void engineResponded(String utteranceId, boolean finished) {
-    engineQuietSince = 0;
-    unansweredSpeech.reset();
-    if (finished) {
-      unfinishedUtterances.remove(utteranceId);
+    if (engineHangTracker.onEngineResponded(utteranceId, finished)) {
+      mHandler.removeCallbacks(checkEngineHang);
     }
   }
 
-  /** Moves to another engine if the engine has said nothing about new speech in time. */
+  /** Restarts or switches engines if the current engine stays silent on new speech. */
   private void checkEngineHang() {
-    long since = engineQuietSince;
+    long since = engineHangTracker.getQuietSince();
     if (since == 0 || tts == null || !lowLatencyAudio) {
-      engineQuietSince = 0;
+      engineHangTracker.clearQuiet();
+      return;
+    }
+    @Nullable String hungUtteranceId = engineHangTracker.getActiveQuietUtteranceId();
+    if (hungUtteranceId == null && engineHangTracker.getQuietSince() == 0) {
       return;
     }
     long quiet = SystemClock.uptimeMillis() - since;
@@ -3683,8 +3852,10 @@ public class FailoverTextToSpeech {
       mHandler.postDelayed(checkEngineHang, ENGINE_HANG_MS - quiet);
       return;
     }
-    if (quiet < ENGINE_BUSY_HANG_MS && isEngineSpeaking()) {
-      // Another app's speech with the same engine comes first.
+    ProbeState probeState = probeEngineState();
+    if (quiet < ENGINE_BUSY_HANG_MS
+        && (probeState == ProbeState.SPEAKING || probeState == ProbeState.TIMED_OUT)) {
+      // Give busy engines or lagging devices longer before treating silence as a hang.
       mHandler.postDelayed(checkEngineHang, ENGINE_HANG_MS);
       return;
     }
@@ -3698,11 +3869,8 @@ public class FailoverTextToSpeech {
       mHandler.postDelayed(checkEngineHang, ENGINE_HANG_MS);
       return;
     }
-    @Nullable String hungUtteranceId = engineQuietUtteranceId;
     LogUtils.e(TAG, "TTS engine %s said nothing for %d ms, so it is hung", ttsEngine, quiet);
-    engineQuietSince = 0;
-    unansweredSpeech.reset();
-    unfinishedUtterances.clear();
+    engineHangTracker.resetAll();
     boolean lowLatency = hungUtteranceId != null && lowLatencyRequests.containsKey(hungUtteranceId);
     // Speech waiting on the hung engine stops, so that it holds up nothing.
     clearPendingChunks();
@@ -3716,8 +3884,7 @@ public class FailoverTextToSpeech {
     respokenUtterances.clear();
     stalledInEngine.clear();
     stalledEnds.clear();
-    // Restarting the same engine does not help, since its process stays hung.
-    ttsFailures = Math.max(ttsFailures, MAX_TTS_FAILURES - 1);
+    // Restart the preferred engine first; only switch away after repeated hangs.
     attemptTtsFailover(ttsEngine);
     if (hungUtteranceId != null && !lowLatency) {
       utteranceProgressCallback.onError(hungUtteranceId);
@@ -3888,9 +4055,9 @@ public class FailoverTextToSpeech {
             return;
           }
           final TextToSpeech engine = tts;
-          boolean onlyThese = ids.containsAll(unfinishedUtterances);
+          boolean onlyThese = engineHangTracker.containsAllUnfinished(ids);
           if (onlyThese) {
-            unfinishedUtterances.removeAll(ids);
+            engineHangTracker.removeAllUtterances(ids);
           }
           enqueueBinderCommand(
               "speakAgainWithoutLowLatency",
@@ -4344,9 +4511,7 @@ public class FailoverTextToSpeech {
     respokenUtterances.clear();
     LowLatencyAudio.stopAllStreams();
     mHandler.removeCallbacks(checkEngineHang);
-    engineQuietSince = 0;
-    unansweredSpeech.reset();
-    unfinishedUtterances.clear();
+    engineHangTracker.resetAll();
 
     tts = newTts;
     cachedTtsVoice = null;

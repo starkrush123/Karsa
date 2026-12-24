@@ -6848,4 +6848,80 @@
   <string name="saved_points_empty" tools:ignore="MissingTranslation">No saved points</string>
   <!-- Spoken after Saved points taps the selected point. %1$s is the point name. [CHAR LIMIT=NONE] -->
   <string name="saved_point_tapped" tools:ignore="MissingTranslation">Tapped <xliff:g id="name" example="Play">%1$s</xliff:g></string>
+  <!-- Title for Screen Recognition settings, reading control, and toggle command. [CHAR LIMIT=NONE] -->
+  <string name="screen_recognition_title" tools:ignore="MissingTranslation">Screen recognition</string>
+  <!-- Accessibility window title for the Screen Recognition overlay. [CHAR LIMIT=NONE] -->
+  <string name="screen_recognition_overlay_title" tools:ignore="MissingTranslation">Screen recognition overlay</string>
+  <!-- Command title to re-scan the current screen with Screen Recognition. [CHAR LIMIT=NONE] -->
+  <string name="screen_recognition_refresh_title" tools:ignore="MissingTranslation">Refresh screen recognition</string>
+  <!-- Spoken when Screen Recognition turns on for the current app. [CHAR LIMIT=NONE] -->
+  <string name="screen_recognition_turned_on" tools:ignore="MissingTranslation">Screen recognition on</string>
+  <!-- Spoken when Screen Recognition turns off for the current app. [CHAR LIMIT=NONE] -->
+  <string name="screen_recognition_turned_off" tools:ignore="MissingTranslation">Screen recognition off</string>
+  <!-- Spoken when there is no foreground app to recognize. [CHAR LIMIT=NONE] -->
+  <string name="screen_recognition_no_app" tools:ignore="MissingTranslation">No app for screen recognition</string>
+  <!-- Spoken when a manual refresh starts. [CHAR LIMIT=NONE] -->
+  <string name="screen_recognition_refreshing" tools:ignore="MissingTranslation">Refreshing screen</string>
+  <!-- Spoken once when no UI detector model is downloaded yet. [CHAR LIMIT=NONE] -->
+  <string name="screen_recognition_model_hint" tools:ignore="MissingTranslation">Using text and slider detection. Download a detector model in Screen recognition settings for better button and icon recognition.</string>
+  <!-- Default label for an unlabeled detected button or icon. [CHAR LIMIT=NONE] -->
+  <string name="screen_recognition_button_label" tools:ignore="MissingTranslation">Unlabeled control</string>
+  <!-- Fallback label for a top-left navigation button. [CHAR LIMIT=NONE] -->
+  <string name="screen_recognition_back_label" tools:ignore="MissingTranslation">Back</string>
+  <!-- Fallback label for a top-right navigation close button. [CHAR LIMIT=NONE] -->
+  <string name="screen_recognition_close_label" tools:ignore="MissingTranslation">Close</string>
+  <!-- Fallback label for a numbered slider or equalizer band. [CHAR LIMIT=NONE] -->
+  <string name="screen_recognition_slider_label" tools:ignore="MissingTranslation">Slider <xliff:g id="number" example="1">%1$d</xliff:g></string>
+  <!-- Spoken slider percentage state. [CHAR LIMIT=NONE] -->
+  <string name="screen_recognition_percent_value" tools:ignore="MissingTranslation"><xliff:g id="percent" example="50">%1$d</xliff:g> percent</string>
+  <!-- Custom action on a recognized slider to cycle step size. [CHAR LIMIT=NONE] -->
+  <string name="screen_recognition_action_cycle_step" tools:ignore="MissingTranslation">Slider step: <xliff:g id="step" example="Normal">%1$s</xliff:g></string>
+  <!-- Custom action on a recognized slider to drag it directly with one finger. [CHAR LIMIT=NONE] -->
+  <string name="screen_recognition_action_direct_drag" tools:ignore="MissingTranslation">Direct drag</string>
+  <!-- Custom action on any recognized element to scan the screen again. [CHAR LIMIT=NONE] -->
+  <string name="screen_recognition_action_refresh" tools:ignore="MissingTranslation">Refresh screen</string>
+  <!-- Spoken when the user cycles slider step size. [CHAR LIMIT=NONE] -->
+  <string name="screen_recognition_step_changed" tools:ignore="MissingTranslation">Slider step <xliff:g id="step" example="Fine">%1$s</xliff:g></string>
+  <!-- Spoken when direct drag mode opens for a slider. [CHAR LIMIT=NONE] -->
+  <string name="screen_recognition_direct_drag_hint" tools:ignore="MissingTranslation">Drag <xliff:g id="name" example="60 Hz">%1$s</xliff:g> directly now</string>
+  <!-- Labels for slider adjustment step sizes. [CHAR LIMIT=NONE] -->
+  <string name="screen_recognition_step_fine" tools:ignore="MissingTranslation">Fine</string>
+  <string name="screen_recognition_step_normal" tools:ignore="MissingTranslation">Normal</string>
+  <string name="screen_recognition_step_coarse" tools:ignore="MissingTranslation">Coarse</string>
+  <!-- Screen Recognition preference titles and summaries. [CHAR LIMIT=NONE] -->
+  <string name="title_pref_screen_recognition_mode" tools:ignore="MissingTranslation">Recognition mode</string>
+  <string-array name="pref_screen_recognition_mode_entries" tools:ignore="MissingTranslation">
+    <item>Full visual</item>
+    <item>Hybrid</item>
+  </string-array>
+  <string name="title_pref_screen_recognition_model" tools:ignore="MissingTranslation">UI detector model</string>
+  <string-array name="pref_screen_recognition_model_entries" tools:ignore="MissingTranslation">
+    <item>Accurate (10 roles, 38 MB)</item>
+    <item>Fast (20 MB)</item>
+  </string-array>
+  <string name="title_pref_screen_recognition_icon_classifier" tools:ignore="MissingTranslation">Label unlabeled icons</string>
+  <string name="summary_pref_screen_recognition_icon_classifier" tools:ignore="MissingTranslation">Use the optional offline icon model when downloaded</string>
+  <string name="title_pref_screen_recognition_slider_step" tools:ignore="MissingTranslation">Slider step size</string>
+  <string-array name="pref_screen_recognition_slider_step_entries" tools:ignore="MissingTranslation">
+    <item>Fine (2%)</item>
+    <item>Normal (8%)</item>
+    <item>Coarse (20%)</item>
+  </string-array>
+  <string name="title_pref_screen_recognition_periodic_refresh" tools:ignore="MissingTranslation">Refresh while idle</string>
+  <string name="summary_pref_screen_recognition_periodic_refresh" tools:ignore="MissingTranslation">Check for visual changes every 2.5 seconds when the app does not send updates</string>
+  <string name="title_pref_screen_recognition_debug_outlines" tools:ignore="MissingTranslation">Show recognized outlines</string>
+  <string name="summary_pref_screen_recognition_debug_outlines" tools:ignore="MissingTranslation">Draw thin colored boxes around detected controls and slider handles</string>
+  <string name="screen_recognition_models_category" tools:ignore="MissingTranslation">Offline models</string>
+  <string name="screen_recognition_apps_category" tools:ignore="MissingTranslation">Enabled apps</string>
+  <string name="screen_recognition_apps_empty" tools:ignore="MissingTranslation">No apps have Screen recognition turned on</string>
+  <string name="screen_recognition_model_omega" tools:ignore="MissingTranslation">AetherUI Accurate (10 roles)</string>
+  <string name="screen_recognition_model_fast" tools:ignore="MissingTranslation">AetherUI Fast</string>
+  <string name="screen_recognition_model_dekho" tools:ignore="MissingTranslation">Dekho offline icon labels</string>
+  <string name="screen_recognition_model_installed" tools:ignore="MissingTranslation">Installed (<xliff:g id="size" example="38">%1$d</xliff:g> MB). Select to remove.</string>
+  <string name="screen_recognition_model_not_installed" tools:ignore="MissingTranslation">Not downloaded (<xliff:g id="size" example="38">%1$d</xliff:g> MB). Select to download.</string>
+  <string name="screen_recognition_model_downloading" tools:ignore="MissingTranslation">Downloading <xliff:g id="percent" example="45">%1$d</xliff:g>%%. Select to cancel.</string>
+  <string name="screen_recognition_error_network" tools:ignore="MissingTranslation">Download failed. Check your connection and try again.</string>
+  <string name="screen_recognition_error_low_space" tools:ignore="MissingTranslation">Not enough free storage space.</string>
+  <string name="screen_recognition_error_verify" tools:ignore="MissingTranslation">Downloaded file failed verification. Try again.</string>
+  <string name="screen_recognition_error_storage" tools:ignore="MissingTranslation">Could not save the model file.</string>
 </resources>

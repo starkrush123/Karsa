@@ -168,6 +168,32 @@ Open **Navigation and touch** > **Screen grid** to configure:
 
 Karsa stores up to 100 points per app for up to 200 apps. Settings backups include saved points, and settings profiles leave them unchanged.
 
+### Screen recognition {#touch-screen-recognition}
+
+On phones and tablets running Android 11 and later, Screen recognition reads apps that draw their own buttons, labels, icons, or sliders without sending accessibility information to Karsa. It runs on your device and recognizes text, controls, and visual sliders such as graphic equalizer faders and knobs.
+
+To turn Screen recognition on or off for the app in front, pick **Screen recognition** from your reading controls and swipe up or down. Karsa remembers your choice for each app and turns it back on when you return to that app. You can also assign the **Screen recognition** and **Refresh screen recognition** commands in your gesture or keyboard settings.
+
+While Screen recognition is on:
+
+- Explore by touch and swipe left or right to move across recognized items inside the app window. Status bars, navigation buttons, and the keyboard stay outside the overlay.
+- Double-tap a button, switch, tab, or text field to tap it on the screen.
+- Focus a visual slider, equalizer band, or rotary knob to hear its label and estimated percentage. Swipe up or down to drag the handle by the current step size, and Karsa measures the updated position while keeping focus on the same slider. Use the item's actions to cycle the step size (**Fine**, **Normal**, or **Coarse**) or turn on **Direct drag** to move it directly with one finger.
+- Scroll gestures forward to the app underneath, and Karsa scans the screen again after the view settles.
+
+#### Screen recognition settings {#touch-screen-recognition-settings}
+
+Open **Navigation and touch** > **Screen recognition** to configure:
+
+- **Recognition mode**: **Full visual** replaces the app's tree with recognized items (default). **Hybrid** keeps labeled controls from the app and adds visual detections in unlabeled areas and sliders.
+- **UI detector model**: choose between **Accurate (10 roles, 38 MB)** and **Fast (20 MB)**.
+- **Label unlabeled icons**: use the optional offline icon model when downloaded.
+- **Slider step size**: choose **Fine (2%)**, **Normal (8%)**, or **Coarse (20%)**.
+- **Refresh while idle**: check for visual changes every 2.5 seconds when the app sends no updates.
+- **Show recognized outlines**: draw thin colored boxes around detected controls and slider handles for troubleshooting.
+- **Offline models**: download, cancel, or remove the detector and icon label models. Without downloaded models, Karsa still detects text and visual sliders.
+- **Enabled apps**: view and turn off apps where Screen recognition is active.
+
 ### Reset all delay settings {#touch-reset-delays}
 
 **Touch** > **Reset all delay settings** sets these settings back to their defaults, after the **Reset delay settings?** dialog:

@@ -38,6 +38,7 @@ import com.google.android.accessibility.talkback.quicksettings.TileCommands
 import com.google.android.accessibility.talkback.recognition.LiveRecognition
 import com.google.android.accessibility.talkback.recognition.RecognitionMode
 import com.google.android.accessibility.talkback.screengrid.ScreenGrid
+import com.google.android.accessibility.talkback.screenrecognition.ScreenRecognitionController
 import com.google.android.accessibility.talkback.scripting.ScriptCommands
 import com.google.android.accessibility.talkback.scripting.ScriptHostFactory
 import com.google.android.accessibility.talkback.selector.ReadingControlCommands
@@ -597,6 +598,17 @@ object Commands {
           R.string.shortcut_value_name_grid_point,
           R.string.screen_grid_name_point,
           available = screenGridAvailable,
+        )
+        val screenRecAvailable = ScreenRecognitionController.isSupported()
+        gesture(
+          R.string.shortcut_value_toggle_screen_recognition,
+          R.string.screen_recognition_title,
+          available = screenRecAvailable,
+        )
+        gesture(
+          R.string.shortcut_value_refresh_screen_recognition,
+          R.string.screen_recognition_refresh_title,
+          available = screenRecAvailable,
         )
         keyboard(Key.TOGGLE_KEY_COMBO_PASS_THROUGH_ONCE)
         keyboard(Key.TOGGLE_PASS_KEYS_TO_APP)

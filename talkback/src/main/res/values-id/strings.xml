@@ -3069,4 +3069,60 @@
     <string name="screen_grid_tap_failed">Ketukan tidak dilakukan</string>
     <string name="saved_points_empty">Tidak ada titik tersimpan</string>
     <string name="saved_point_tapped">Diketuk <xliff:g id="name" example="Putar">%1$s</xliff:g></string>
+    <string name="screen_recognition_title">Pengenalan layar</string>
+    <string name="screen_recognition_overlay_title">Lapisan pengenalan layar</string>
+    <string name="screen_recognition_refresh_title">Muat ulang pengenalan layar</string>
+    <string name="screen_recognition_turned_on">Pengenalan layar aktif</string>
+    <string name="screen_recognition_turned_off">Pengenalan layar nonaktif</string>
+    <string name="screen_recognition_no_app">Tidak ada aplikasi untuk pengenalan layar</string>
+    <string name="screen_recognition_refreshing">Memindai ulang layar</string>
+    <string name="screen_recognition_model_hint">Menggunakan deteksi teks dan slider. Unduh model detektor di setelan Pengenalan layar untuk mengenali tombol dan ikon lebih baik.</string>
+    <string name="screen_recognition_button_label">Kontrol tanpa label</string>
+    <string name="screen_recognition_back_label">Kembali</string>
+    <string name="screen_recognition_close_label">Tutup</string>
+    <string name="screen_recognition_slider_label">Slider <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <string name="screen_recognition_percent_value"><xliff:g id="percent" example="50">%1$d</xliff:g> persen</string>
+    <string name="screen_recognition_action_cycle_step">Langkah slider: <xliff:g id="step" example="Normal">%1$s</xliff:g></string>
+    <string name="screen_recognition_action_direct_drag">Geser langsung</string>
+    <string name="screen_recognition_action_refresh">Pindai ulang layar</string>
+    <string name="screen_recognition_step_changed">Langkah slider <xliff:g id="step" example="Halus">%1$s</xliff:g></string>
+    <string name="screen_recognition_direct_drag_hint">Geser <xliff:g id="name" example="60 Hz">%1$s</xliff:g> secara langsung sekarang</string>
+    <string name="screen_recognition_step_fine">Halus</string>
+    <string name="screen_recognition_step_normal">Normal</string>
+    <string name="screen_recognition_step_coarse">Besar</string>
+    <string name="title_pref_screen_recognition_mode">Mode pengenalan</string>
+    <string-array name="pref_screen_recognition_mode_entries">
+        <item>Visual penuh</item>
+        <item>Hibrida</item>
+    </string-array>
+    <string name="title_pref_screen_recognition_model">Model detektor UI</string>
+    <string-array name="pref_screen_recognition_model_entries">
+        <item>Akurat (10 peran, 38 MB)</item>
+        <item>Cepat (20 MB)</item>
+    </string-array>
+    <string name="title_pref_screen_recognition_icon_classifier">Beri label ikon tanpa teks</string>
+    <string name="summary_pref_screen_recognition_icon_classifier">Gunakan model ikon offline opsional saat sudah diunduh</string>
+    <string name="title_pref_screen_recognition_slider_step">Ukuran langkah slider</string>
+    <string-array name="pref_screen_recognition_slider_step_entries">
+        <item>Halus (2%)</item>
+        <item>Normal (8%)</item>
+        <item>Besar (20%)</item>
+    </string-array>
+    <string name="title_pref_screen_recognition_periodic_refresh">Pindai ulang saat diam</string>
+    <string name="summary_pref_screen_recognition_periodic_refresh">Periksa perubahan visual setiap 2,5 detik saat aplikasi tidak mengirim pembaruan</string>
+    <string name="title_pref_screen_recognition_debug_outlines">Tampilkan garis kotak deteksi</string>
+    <string name="summary_pref_screen_recognition_debug_outlines">Gambar kotak tipis berwarna di sekitar kontrol dan pegangan slider</string>
+    <string name="screen_recognition_models_category">Model offline</string>
+    <string name="screen_recognition_apps_category">Aplikasi aktif</string>
+    <string name="screen_recognition_apps_empty">Belum ada aplikasi yang mengaktifkan Pengenalan layar</string>
+    <string name="screen_recognition_model_omega">AetherUI Akurat (10 peran)</string>
+    <string name="screen_recognition_model_fast">AetherUI Cepat</string>
+    <string name="screen_recognition_model_dekho">Label ikon offline Dekho</string>
+    <string name="screen_recognition_model_installed">Terpasang (<xliff:g id="size" example="38">%1$d</xliff:g> MB). Pilih untuk menghapus.</string>
+    <string name="screen_recognition_model_not_installed">Belum diunduh (<xliff:g id="size" example="38">%1$d</xliff:g> MB). Pilih untuk mengunduh.</string>
+    <string name="screen_recognition_model_downloading">Mengunduh <xliff:g id="percent" example="45">%1$d</xliff:g>%%. Pilih untuk batal.</string>
+    <string name="screen_recognition_error_network">Unduhan gagal. Periksa koneksi Anda dan coba lagi.</string>
+    <string name="screen_recognition_error_low_space">Ruang penyimpanan tidak cukup.</string>
+    <string name="screen_recognition_error_verify">Berkas unduhan gagal diverifikasi. Coba lagi.</string>
+    <string name="screen_recognition_error_storage">Tidak dapat menyimpan berkas model.</string>
 </resources>

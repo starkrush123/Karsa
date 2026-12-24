@@ -168,6 +168,32 @@ Buka **Navigasi dan sentuhan** > **Kisi layar** untuk mengatur:
 
 Karsa menyimpan hingga 100 titik per aplikasi untuk maksimal 200 aplikasi. Cadangan setelan menyertakan titik tersimpan, sementara profil setelan tidak mengubahnya.
 
+### Pengenalan layar {#touch-screen-recognition}
+
+Di ponsel dan tablet dengan Android 11 ke atas, Pengenalan layar membantu membaca aplikasi yang menggambar tombol, label, ikon, atau slider sendiri tanpa mengirim informasi aksesibilitas ke Karsa. Prosesnya berjalan langsung di perangkat untuk mengenali teks, kontrol, dan slider visual seperti fader equalizer grafis maupun kenop putar.
+
+Untuk menyalakan atau mematikan Pengenalan layar pada aplikasi yang sedang terbuka, pilih **Pengenalan layar** di kontrol pembacaan lalu geser ke atas atau bawah. Karsa mengingat pilihan Anda per aplikasi dan menyalakannya kembali saat Anda kembali ke aplikasi tersebut. Anda juga dapat menetapkan perintah **Pengenalan layar** dan **Muat ulang pengenalan layar** pada setelan gestur atau keyboard.
+
+Saat Pengenalan layar aktif:
+
+- Jelajahi dengan sentuhan atau geser kiri dan kanan untuk berpindah antar elemen yang dikenali di dalam jendela aplikasi. Bilah status, tombol navigasi, dan keyboard tetap berada di luar lapisan.
+- Ketuk dua kali tombol, sakelar, tab, atau kolom teks untuk mengetuknya langsung di layar.
+- Fokuskan slider visual, pita equalizer, atau kenop putar untuk mendengar label dan perkiraan persentasenya. Geser ke atas atau bawah untuk menggeser pegangan sesuai ukuran langkah aktif, lalu Karsa mengukur ulang posisinya sambil menahan fokus di slider yang sama. Gunakan tindakan pada elemen untuk mengganti ukuran langkah (**Halus**, **Normal**, atau **Besar**) atau aktifkan **Geser langsung** untuk menyeretnya dengan satu jari.
+- Gestur gulir diteruskan ke aplikasi di bawah lapisan, lalu Karsa memindai ulang layar setelah tampilan berhenti bergerak.
+
+#### Setelan pengenalan layar {#touch-screen-recognition-settings}
+
+Buka **Navigasi dan sentuhan** > **Pengenalan layar** untuk mengatur:
+
+- **Mode pengenalan**: **Visual penuh** mengganti pohon aplikasi dengan elemen hasil pengenalan (default). **Hibrida** mempertahankan kontrol berlabel dari aplikasi dan menambahkan deteksi visual di area kosong serta slider.
+- **Model detektor UI**: pilih antara **Akurat (10 peran, 38 MB)** atau **Cepat (20 MB)**.
+- **Beri label ikon tanpa teks**: gunakan model ikon offline opsional bila sudah diunduh.
+- **Ukuran langkah slider**: pilih **Halus (2%)**, **Normal (8%)**, atau **Besar (20%)**.
+- **Pindai ulang saat diam**: periksa perubahan visual setiap 2,5 detik saat aplikasi tidak mengirim pembaruan.
+- **Tampilkan garis kotak deteksi**: gambar kotak tipis berwarna di sekitar kontrol dan pegangan slider untuk pemeriksaan.
+- **Model offline**: unduh, batalkan, atau hapus model detektor dan label ikon. Tanpa model unduhan, Karsa tetap mendeteksi teks dan slider visual.
+- **Aplikasi aktif**: lihat dan matikan aplikasi yang mengaktifkan Pengenalan layar.
+
 ### Mereset semua setelan penundaan {#touch-reset-delays}
 
 **Sentuhan** > **Reset semua setelan penundaan** mengembalikan setelan berikut ke nilai default-nya, setelah dialog **Reset setelan penundaan?**:

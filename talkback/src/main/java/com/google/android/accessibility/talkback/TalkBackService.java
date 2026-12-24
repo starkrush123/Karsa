@@ -168,6 +168,7 @@ import com.google.android.accessibility.talkback.commands.RemovedCommands;
 import com.google.android.accessibility.talkback.calls.CallerAnnouncer;
 import com.google.android.accessibility.talkback.clipboard.ClipboardHistoryOverlay;
 import com.google.android.accessibility.talkback.screengrid.ScreenGrid;
+import com.google.android.accessibility.talkback.screenrecognition.ScreenRecognitionController;
 import com.google.android.accessibility.talkback.karsaquicksettings.KarsaQuickSettingsOverlay;
 import com.google.android.accessibility.talkback.quicksettings.QuickSettingsOverlay;
 import com.google.android.accessibility.talkback.compositor.ActionsAvailable;
@@ -928,6 +929,7 @@ public class TalkBackService extends AccessibilityServiceCompat
   private ScrollPositionInterpreter scrollPositionInterpreter;
   private ScreenStateMonitor screenStateMonitor;
   private DirectTouchController directTouchController;
+  private @Nullable ScreenRecognitionController screenRecognitionController;
   private StuckTouchController stuckTouchController;
   private @Nullable TouchExplorerReset touchExplorerReset;
   private PauseController pauseController;
@@ -1215,6 +1217,10 @@ public class TalkBackService extends AccessibilityServiceCompat
       directTouchController.shutdown();
       directTouchController = null;
     }
+    if (screenRecognitionController != null) {
+      screenRecognitionController.destroy();
+      screenRecognitionController = null;
+    }
 
     if (splitScreen != null) {
       splitScreen.shutdown();
@@ -1299,6 +1305,9 @@ public class TalkBackService extends AccessibilityServiceCompat
     SpeechHistory.stop();
     ClipboardHistoryOverlay.close();
     ScreenGrid.close();
+    if (screenRecognitionController != null) {
+      screenRecognitionController.setSuspended(true);
+    }
     if (karsaQuickSettingsOverlay != null) {
       karsaQuickSettingsOverlay.close();
     }
@@ -1355,6 +1364,9 @@ public class TalkBackService extends AccessibilityServiceCompat
 
     ClipboardHistoryOverlay.onConfigurationChanged(newConfig);
     ScreenGrid.onConfigurationChanged(newConfig);
+    if (screenRecognitionController != null) {
+      screenRecognitionController.onConfigurationChanged(newConfig);
+    }
     if (karsaQuickSettingsOverlay != null) {
       karsaQuickSettingsOverlay.onConfigurationChanged(newConfig);
     }
@@ -1843,6 +1855,9 @@ public class TalkBackService extends AccessibilityServiceCompat
                     && TextUtils.equals(lastWindowPackage, getPackageName())));
         ClipboardHistoryOverlay.onAppWindowShown(lastWindowPackage);
         ScreenGrid.onAppWindowShown(lastWindowPackage);
+        if (screenRecognitionController != null) {
+          screenRecognitionController.onAppWindowShown(lastWindowPackage);
+        }
         if (karsaQuickSettingsOverlay != null) {
           karsaQuickSettingsOverlay.onAppWindowShown(lastWindowPackage);
         }
@@ -1878,6 +1893,13 @@ public class TalkBackService extends AccessibilityServiceCompat
     }
     if (eventType == AccessibilityEvent.TYPE_WINDOWS_CHANGED) {
       ScreenGrid.onWindowsChanged(this);
+      if (screenRecognitionController != null) {
+        screenRecognitionController.onWindowsChanged();
+      }
+    }
+    if (eventType == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED
+        && screenRecognitionController != null) {
+      screenRecognitionController.onWindowContentChanged(event.getPackageName());
     }
     if (eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
         && HomeScreenPages.isHomePackage(this, event.getPackageName())) {
@@ -2997,6 +3019,20 @@ public class TalkBackService extends AccessibilityServiceCompat
     return karsaQuickSettingsOverlay;
   }
 
+  /** Returns the active Screen Recognition controller, or null if unsupported/inactive. */
+  public @Nullable ScreenRecognitionController getScreenRecognitionController() {
+    return screenRecognitionController;
+  }
+
+  /** Returns whether {@code window} is the active Screen Recognition overlay window. */
+  public static boolean isScreenRecognitionWindow(
+      Context context, AccessibilityWindowInfo window) {
+    TalkBackService service = instance;
+    return service != null
+        && service.screenRecognitionController != null
+        && service.screenRecognitionController.isOwnWindow(context, window);
+  }
+
   /** Returns whether {@code window} is the active Karsa Quick Settings overlay window. */
   public static boolean isKarsaQuickSettingsWindow(
       Context context, AccessibilityWindowInfo window) {
@@ -3682,6 +3718,9 @@ public class TalkBackService extends AccessibilityServiceCompat
               || newState == TelephonyManager.CALL_STATE_OFFHOOK) {
             ClipboardHistoryOverlay.onCallStarted();
             ScreenGrid.close();
+            if (screenRecognitionController != null) {
+              screenRecognitionController.onCallStarted();
+            }
             if (karsaQuickSettingsOverlay != null) {
               karsaQuickSettingsOverlay.onCallStarted();
             }
@@ -4230,6 +4269,9 @@ public class TalkBackService extends AccessibilityServiceCompat
                 }
                 ClipboardHistoryOverlay.close();
                 ScreenGrid.close();
+                if (screenRecognitionController != null) {
+                  screenRecognitionController.setSuspended(true);
+                }
                 if (karsaQuickSettingsOverlay != null) {
                   karsaQuickSettingsOverlay.close();
                 }
@@ -4485,6 +4527,15 @@ public class TalkBackService extends AccessibilityServiceCompat
       windowEventInterpreter.addListener(directTouchController);
       ringerModeAndScreenMonitor.addScreenChangedListener(directTouchController);
       displayMonitor.addDisplayStateChangedListener(directTouchController);
+      if (ScreenRecognitionController.isSupported()) {
+        screenRecognitionController = new ScreenRecognitionController(this);
+        ringerModeAndScreenMonitor.addScreenChangedListener(
+            (interactive, eventId) -> {
+              if (screenRecognitionController != null) {
+                screenRecognitionController.onScreenChanged(interactive);
+              }
+            });
+      }
     }
 
     StuckTouchController.TouchExploration touchExploration =
@@ -5083,6 +5134,9 @@ public class TalkBackService extends AccessibilityServiceCompat
     setServiceState(ServiceStateListener.SERVICE_STATE_SHUTTING_DOWN);
     ClipboardHistoryOverlay.close();
     ScreenGrid.close();
+    if (screenRecognitionController != null) {
+      screenRecognitionController.setSuspended(true);
+    }
     if (karsaQuickSettingsOverlay != null) {
       karsaQuickSettingsOverlay.close();
     }
@@ -6322,6 +6376,9 @@ public class TalkBackService extends AccessibilityServiceCompat
     }
     if (directTouchController != null) {
       directTouchController.setPaused(paused);
+    }
+    if (screenRecognitionController != null) {
+      screenRecognitionController.setSuspended(paused);
     }
     if (accelerometerGestures != null) {
       accelerometerGestures.setAllowed(!paused && isServiceActive());
@@ -7610,6 +7667,9 @@ public class TalkBackService extends AccessibilityServiceCompat
       SettingsProfiles.onAppShown(frontApp, frontAppIsOverlay);
       ClipboardHistoryOverlay.onAppWindowShown(frontApp);
       ScreenGrid.onAppWindowShown(frontApp);
+      if (screenRecognitionController != null) {
+        screenRecognitionController.onAppWindowShown(frontApp);
+      }
       if (karsaQuickSettingsOverlay != null) {
         karsaQuickSettingsOverlay.onAppWindowShown(frontApp);
       }

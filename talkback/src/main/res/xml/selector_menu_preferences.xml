@@ -466,6 +466,10 @@
             android:key="@string/pref_selector_live_recognition_key"
             android:title="@string/live_recognition_title"/>
         <com.google.android.accessibility.material.preference.AccessibilitySuiteCheckBoxPreference
+            android:defaultValue="@bool/pref_selector_screen_recognition_default"
+            android:key="@string/pref_selector_screen_recognition_key"
+            android:title="@string/screen_recognition_title"/>
+        <com.google.android.accessibility.material.preference.AccessibilitySuiteCheckBoxPreference
             android:defaultValue="@bool/pref_selector_ai_actions_default"
             android:key="@string/pref_selector_ai_actions_key"
             android:title="@string/title_selector_ai_actions"/>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+  <ListPreference
+      android:defaultValue="full_visual"
+      android:dialogTitle="@string/title_pref_screen_recognition_mode"
+      android:entries="@array/pref_screen_recognition_mode_entries"
+      android:entryValues="@array/pref_screen_recognition_mode_values"
+      android:key="pref_screen_recognition_mode"
+      android:title="@string/title_pref_screen_recognition_mode"
+      app:useSimpleSummaryProvider="true" />
+
+  <ListPreference
+      android:defaultValue="aether-v6-omega-s"
+      android:dialogTitle="@string/title_pref_screen_recognition_model"
+      android:entries="@array/pref_screen_recognition_model_entries"
+      android:entryValues="@array/pref_screen_recognition_model_values"
+      android:key="pref_screen_recognition_model"
+      android:title="@string/title_pref_screen_recognition_model"
+      app:useSimpleSummaryProvider="true" />
+
+  <SwitchPreferenceCompat
+      android:defaultValue="true"
+      android:key="pref_screen_recognition_icon_classifier"
+      android:summary="@string/summary_pref_screen_recognition_icon_classifier"
+      android:title="@string/title_pref_screen_recognition_icon_classifier" />
+
+  <ListPreference
+      android:defaultValue="normal"
+      android:dialogTitle="@string/title_pref_screen_recognition_slider_step"
+      android:entries="@array/pref_screen_recognition_slider_step_entries"
+      android:entryValues="@array/pref_screen_recognition_slider_step_values"
+      android:key="pref_screen_recognition_slider_step"
+      android:title="@string/title_pref_screen_recognition_slider_step"
+      app:useSimpleSummaryProvider="true" />
+
+  <SwitchPreferenceCompat
+      android:defaultValue="true"
+      android:key="pref_screen_recognition_periodic_refresh"
+      android:summary="@string/summary_pref_screen_recognition_periodic_refresh"
+      android:title="@string/title_pref_screen_recognition_periodic_refresh" />
+
+  <SwitchPreferenceCompat
+      android:defaultValue="false"
+      android:key="pref_screen_recognition_debug_outlines"
+      android:summary="@string/summary_pref_screen_recognition_debug_outlines"
+      android:title="@string/title_pref_screen_recognition_debug_outlines" />
+
+  <PreferenceCategory
+      android:key="pref_screen_recognition_models_cat"
+      android:title="@string/screen_recognition_models_category" />
+
+  <PreferenceCategory
+      android:key="pref_screen_recognition_apps_cat"
+      android:title="@string/screen_recognition_apps_category" />
+
+</PreferenceScreen>

@@ -482,6 +482,9 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
     menuManager.dismissAll();
     ClipboardHistoryOverlay.close();
     ScreenGrid.close();
+    if (service != null && service.getScreenRecognitionController() != null) {
+      service.getScreenRecognitionController().onScreenChanged(false);
+    }
     if (service != null && service.getActiveKarsaQuickSettingsOverlay() != null) {
       service.getActiveKarsaQuickSettingsOverlay().close();
     }

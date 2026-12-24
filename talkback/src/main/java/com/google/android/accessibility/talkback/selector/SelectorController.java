@@ -117,6 +117,7 @@ import com.google.android.accessibility.talkback.monitor.VolumeMonitor.VolumeCha
 import com.google.android.accessibility.talkback.preference.base.FocusDelayPrefFragment;
 import com.google.android.accessibility.talkback.preference.base.TypingFocusDelayPrefFragment;
 import com.google.android.accessibility.talkback.recognition.LiveRecognition;
+import com.google.android.accessibility.talkback.screenrecognition.ScreenRecognitionController;
 import com.google.android.accessibility.talkback.scripting.ScriptReadingControl;
 import com.google.android.accessibility.talkback.shizuku.ShizukuShell;
 import com.google.android.accessibility.talkback.scripting.Scripts;
@@ -331,6 +332,10 @@ public class SelectorController implements UserInputEventListener {
         R.string.pref_selector_live_recognition_key,
         R.string.selector_live_recognition,
         R.bool.pref_selector_live_recognition_default),
+    SCREEN_RECOGNITION(
+        R.string.pref_selector_screen_recognition_key,
+        R.string.selector_screen_recognition,
+        R.bool.pref_selector_screen_recognition_default),
     AI_ACTIONS(
         R.string.pref_selector_ai_actions_key,
         R.string.selector_ai_actions,
@@ -836,6 +841,7 @@ public class SelectorController implements UserInputEventListener {
           Setting.LANGUAGE,
           // TODO Supports sound feedback and vibration feedback.
           Setting.LIVE_RECOGNITION,
+          Setting.SCREEN_RECOGNITION,
           Setting.AI_ACTIONS,
           Setting.AI_SERVICE,
           Setting.HIDE_SCREEN,
@@ -995,6 +1001,7 @@ public class SelectorController implements UserInputEventListener {
       hiddenSettingsBuilder.add(Setting.SPEAK_USER_FOCUS);
       // Nor image and screen descriptions.
       hiddenSettingsBuilder.add(Setting.AI_SERVICE);
+      hiddenSettingsBuilder.add(Setting.SCREEN_RECOGNITION);
     } else if (!FeatureSupport.doesServiceHandleDoubleTap()) {
       hiddenSettingsBuilder.add(ACTIONS);
       hiddenSettingsBuilder.add(Setting.LIVE_RECOGNITION);
@@ -1005,6 +1012,9 @@ public class SelectorController implements UserInputEventListener {
     }
     if (!AudioDeviceRouter.isSupported(context)) {
       hiddenSettingsBuilder.add(Setting.AUDIO_OUTPUT);
+    }
+    if (!ScreenRecognitionController.isSupported()) {
+      hiddenSettingsBuilder.add(Setting.SCREEN_RECOGNITION);
     }
     if (!SpeechRateBoost.isDeviceSupported(context)) {
       hiddenSettingsBuilder.add(Setting.RATE_BOOST);
@@ -1342,6 +1352,10 @@ public class SelectorController implements UserInputEventListener {
         actionDescription = context.getString(R.string.live_recognition_title);
         hint = context.getString(R.string.live_recognition_hint);
       }
+      case SCREEN_RECOGNITION -> {
+        actionDescription = context.getString(R.string.screen_recognition_title);
+        hint = getAdjustSelectedSettingGestures();
+      }
       case AI_ACTIONS -> {
         actionDescription = context.getString(R.string.title_selector_ai_actions);
         hint = context.getString(R.string.ai_actions_hint);
@@ -1474,6 +1488,13 @@ public class SelectorController implements UserInputEventListener {
       }
       case LIVE_RECOGNITION -> {
         return LiveRecognition.selection(context);
+      }
+      case SCREEN_RECOGNITION -> {
+        TalkBackService service = TalkBackService.getInstance();
+        ScreenRecognitionController controller =
+            service == null ? null : service.getScreenRecognitionController();
+        return ReadingControlValues.onOff(
+            context, controller != null && controller.isActiveForCurrentApp());
       }
       case AI_ACTIONS -> {
         AiActions.Action action = AiActions.current(context);
@@ -2503,6 +2524,9 @@ public class SelectorController implements UserInputEventListener {
       case LIVE_RECOGNITION -> {
         return LiveRecognition.isSupported(context) && FeatureSupport.doesServiceHandleDoubleTap();
       }
+      case SCREEN_RECOGNITION -> {
+        return ScreenRecognitionController.isSupported();
+      }
       case AI_ACTIONS -> {
         return FeatureSupport.doesServiceHandleDoubleTap()
             && !AiActions.available(context).isEmpty();
@@ -3034,6 +3058,15 @@ public class SelectorController implements UserInputEventListener {
         requestServiceHandlesDoubleTap(eventId, true);
         announceSetting(eventId, LiveRecognition.step(context, isNext),
             context.getString(R.string.live_recognition_hint));
+        return;
+      }
+      case SCREEN_RECOGNITION -> {
+        TalkBackService service = TalkBackService.getInstance();
+        ScreenRecognitionController controller =
+            service == null ? null : service.getScreenRecognitionController();
+        if (controller != null) {
+          controller.toggleForCurrentApp();
+        }
         return;
       }
       case AI_ACTIONS -> {

@@ -772,21 +772,29 @@ public class GestureController {
     } else if (action.equals(service.getString(R.string.shortcut_value_scroll_back))) {
       // At the top of a list, scrolling back pulls it down to refresh, as two fingers do.
       result =
-          pullToRefresh.pullIfAtTop(eventId)
+          (service.getScreenRecognitionController() != null
+                  && service.getScreenRecognitionController().forwardScroll(false))
+              || pullToRefresh.pullIfAtTop(eventId)
               || pipeline.returnFeedback(eventId, Feedback.focusDirection(PREVIOUS_PAGE));
     } else if (action.equals(service.getString(R.string.shortcut_value_scroll_forward))) {
       result =
-          recentAppDismiss.dismissIfFocused(eventId)
+          (service.getScreenRecognitionController() != null
+                  && service.getScreenRecognitionController().forwardScroll(true))
+              || recentAppDismiss.dismissIfFocused(eventId)
               || pipeline.returnFeedback(eventId, Feedback.focusDirection(NEXT_PAGE));
     } else if (action.equals(service.getString(R.string.shortcut_value_scroll_up))) {
       // Scroll up moves the content up, toward the end of the list.
       result =
-          recentAppDismiss.dismissIfFocused(eventId)
+          (service.getScreenRecognitionController() != null
+                  && service.getScreenRecognitionController().forwardScroll(true))
+              || recentAppDismiss.dismissIfFocused(eventId)
               || pipeline.returnFeedback(eventId, Feedback.focusDirection(SCROLL_UP));
     } else if (action.equals(service.getString(R.string.shortcut_value_scroll_down))) {
       // Scroll down moves the content down, toward the top, where it pulls the list to refresh.
       result =
-          pullToRefresh.pullIfAtTop(eventId)
+          (service.getScreenRecognitionController() != null
+                  && service.getScreenRecognitionController().forwardScroll(false))
+              || pullToRefresh.pullIfAtTop(eventId)
               || pipeline.returnFeedback(eventId, Feedback.focusDirection(SCROLL_DOWN));
     } else if (action.equals(service.getString(R.string.shortcut_value_scroll_left))) {
       result = pipeline.returnFeedback(eventId, Feedback.focusDirection(SCROLL_LEFT));
@@ -1297,6 +1305,14 @@ public class GestureController {
       result = ScreenGrid.toggle(service);
     } else if (action.equals(service.getString(R.string.shortcut_value_saved_points))) {
       result = ScreenGrid.showSavedPoints(service, eventId);
+    } else if (action.equals(service.getString(R.string.shortcut_value_toggle_screen_recognition))) {
+      result =
+          service.getScreenRecognitionController() != null
+              && service.getScreenRecognitionController().toggleForCurrentApp();
+    } else if (action.equals(service.getString(R.string.shortcut_value_refresh_screen_recognition))) {
+      result =
+          service.getScreenRecognitionController() != null
+              && service.getScreenRecognitionController().refreshNow();
     } else if (action.equals(service.getString(R.string.shortcut_value_a11y_button))) {
       result =
           pipeline.returnFeedback(

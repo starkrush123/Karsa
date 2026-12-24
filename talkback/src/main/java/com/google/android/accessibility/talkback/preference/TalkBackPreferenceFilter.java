@@ -33,6 +33,7 @@ import com.google.android.accessibility.utils.BuildConfig;
 import com.google.android.accessibility.utils.FeatureSupport;
 import com.google.android.accessibility.utils.FormFactorUtils;
 import com.google.android.accessibility.talkback.screengrid.ScreenGrid;
+import com.google.android.accessibility.talkback.screenrecognition.ScreenRecognitionController;
 import com.google.android.accessibility.utils.SettingsUtils;
 import com.google.android.accessibility.utils.monitor.InputDeviceMonitor;
 import java.lang.annotation.Retention;
@@ -160,6 +161,7 @@ public class TalkBackPreferenceFilter {
     SCRIPTS(R.string.pref_scripts_key, HIDDEN_ON_WATCH),
     // Screen grid taps with dispatched gestures, available on phones and tablets with Android 11+.
     SCREEN_GRID(R.string.pref_screen_grid_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
+    SCREEN_RECOGNITION(R.string.pref_screen_recognition_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
     CUSTOMIZE_TALKBACK_MENU_NAME_GRID_POINT(
         R.string.pref_show_context_menu_name_grid_point_setting_key,
         HIDDEN_ON_WATCH | HIDDEN_ON_TV),
@@ -786,6 +788,11 @@ public class TalkBackPreferenceFilter {
     if ((pref.get() == TalkBackPreference.SCREEN_GRID
             || pref.get() == TalkBackPreference.CUSTOMIZE_TALKBACK_MENU_NAME_GRID_POINT)
         && !ScreenGrid.isSupported()) {
+      return true;
+    }
+
+    if (pref.get() == TalkBackPreference.SCREEN_RECOGNITION
+        && !ScreenRecognitionController.isSupported()) {
       return true;
     }
 

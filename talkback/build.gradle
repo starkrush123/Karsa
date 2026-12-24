@@ -56,6 +56,7 @@ dependencies {
     implementation libs.camera.view
     phoneImplementation libs.androidx.exifinterface
     phoneImplementation libs.mediapipe.tasks.vision
+    phoneImplementation libs.onnxruntime.android
     implementation libs.androidx.profileinstaller
     // Dictation with Whisper on the phone.
     phoneImplementation project(':whisper')

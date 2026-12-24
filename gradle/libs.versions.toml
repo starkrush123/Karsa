@@ -79,6 +79,8 @@ zxing-core = "com.google.zxing:core:3.5.4"
 litertlm = "com.google.ai.edge.litertlm:litertlm-android:0.19.1"
 # 1.2.x+ raised minSdk to 28; 0.10.35 supports Karsa's minSdk 26.
 mediapipe-tasks-vision = "com.google.mediapipe:tasks-vision:0.10.35"
+# Phone-only ONNX Runtime for downloadable Screen Recognition detectors.
+onnxruntime-android = "com.microsoft.onnxruntime:onnxruntime-android:1.24.3"
 
 # Cloud services
 volley = "com.android.volley:volley:1.2.1"

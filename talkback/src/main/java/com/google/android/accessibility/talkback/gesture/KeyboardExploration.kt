@@ -149,6 +149,7 @@ object KeyboardExploration {
         window.type == AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY &&
           !ClipboardHistoryOverlay.isOwnWindow(service, window) &&
           !ScreenGrid.isOwnWindow(service, window) &&
+          !TalkBackService.isScreenRecognitionWindow(service, window) &&
           !TalkBackService.isKarsaQuickSettingsWindow(service, window) &&
           !TalkBackService.isQuickSettingsOverlayWindow(service, window)
       ) {

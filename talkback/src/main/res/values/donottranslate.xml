@@ -608,6 +608,7 @@
     </string-array>
     <string name="pref_selector_tablet_held_up_faces_away_key" translatable="false">pref_selector_tablet_held_up_faces_away_key</string>
     <string name="pref_selector_live_recognition_key" translatable="false">pref_selector_live_recognition_key</string>
+    <string name="pref_selector_screen_recognition_key" translatable="false">pref_selector_screen_recognition_key</string>
     <string name="pref_selector_ai_actions_key" translatable="false">pref_selector_ai_actions_key</string>
     <string name="pref_ai_actions_included_key" translatable="false">pref_ai_actions_included_key</string>
     <string name="pref_selector_text_entities_key" translatable="false">pref_selector_text_entities_key</string>
@@ -2871,6 +2872,23 @@
   <string name="shortcut_value_toggle_direct_touch_app" translatable="false">TOGGLE_DIRECT_TOUCH_APP</string>
   <string name="shortcut_value_toggle_double_tap_taps_app" translatable="false">TOGGLE_DOUBLE_TAP_TAPS_APP</string>
   <string name="shortcut_value_screen_grid" translatable="false">SCREEN_GRID</string>
+  <string name="shortcut_value_toggle_screen_recognition" translatable="false">TOGGLE_SCREEN_RECOGNITION</string>
+  <string name="shortcut_value_refresh_screen_recognition" translatable="false">REFRESH_SCREEN_RECOGNITION</string>
+  <string name="pref_screen_recognition_key" translatable="false">pref_screen_recognition_screen</string>
+  <string name="selector_screen_recognition" translatable="false">SELECTOR_SCREEN_RECOGNITION</string>
+  <string-array name="pref_screen_recognition_mode_values" translatable="false">
+    <item>full_visual</item>
+    <item>hybrid</item>
+  </string-array>
+  <string-array name="pref_screen_recognition_model_values" translatable="false">
+    <item>aether-v6-omega-s</item>
+    <item>aether-v6-fast</item>
+  </string-array>
+  <string-array name="pref_screen_recognition_slider_step_values" translatable="false">
+    <item>fine</item>
+    <item>normal</item>
+    <item>coarse</item>
+  </string-array>
   <string name="shortcut_value_saved_points" translatable="false">SAVED_POINTS</string>
   <string name="shortcut_value_name_grid_point" translatable="false">NAME_GRID_POINT</string>
   <string name="pref_show_context_menu_name_grid_point_setting_key" translatable="false">pref_name_grid_point_menu_setting_key</string>
@@ -3472,6 +3490,7 @@
     <bool name="pref_selector_auto_switch_default">true</bool>
     <bool name="pref_selector_tablet_held_up_faces_away_default">false</bool>
     <bool name="pref_selector_live_recognition_default">true</bool>
+    <bool name="pref_selector_screen_recognition_default">true</bool>
     <bool name="pref_selector_ai_actions_default">true</bool>
     <bool name="pref_selector_text_entities_default">false</bool>
     <bool name="pref_selector_clipboard_history_default">false</bool>
