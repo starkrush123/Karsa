@@ -2863,4 +2863,134 @@
     <string name="title_pref_cyrillic_text_recognition">Reconhecimento de texto cirílico</string>
     <string name="cyrillic_text_model_missing">Sem modelo de reconhecimento de texto para <xliff:g id="language" example="Russian">%1$s</xliff:g>. Baixe-o em Descrições de imagens e da tela, Reconhecimento de texto cirílico.</string>
     <string name="cyrillic_text_model_error_http">O servidor de download não aceitou a solicitação. Tente novamente mais tarde.</string>
+    <string name="title_pref_group_long_numbers">Ler números longos dígito por dígito</string>
+    <string name="summary_pref_group_long_numbers">Ler números longos e números de telefone um dígito por vez usando a pausa entre partes do item</string>
+    <string name="title_pref_number_speech_rate_reduction">Diminuir velocidade da fala para números</string>
+    <string name="summary_pref_number_speech_rate_reduction">Reduzir a velocidade da fala ao ler números longos e números de telefone</string>
+    <string name="title_pref_speak_over_media_and_recording">Falar sobre mídia e gravação</string>
+    <string name="summary_pref_speak_over_media_and_recording">Mantém anúncios e dicas falando enquanto outro aplicativo reproduz mídia ou grava pelo microfone, mesmo com Silenciar ao gravar ativado. Ditado e chamadas continuam silenciosos.</string>
+    <string name="title_pref_announce_caller">Anunciar quem está ligando</string>
+    <string name="announce_caller_once">Uma vez</string>
+    <string name="announce_caller_repeat">Repetir enquanto estiver tocando</string>
+    <string name="title_pref_item_pause_ms">Pausa entre partes do item</string>
+    <string name="value_item_pause_off">Desativado</string>
+    <string name="template_milliseconds"><xliff:g id="milliseconds" example="50">%1$d</xliff:g> milissegundos</string>
+    <string name="title_pref_speak_actions_available_without_pause">Falar Ações disponíveis sem pausa</string>
+    <string name="title_pref_speak_container_names">Falar nomes de contêineres</string>
+    <string name="container_name_toolbar">Barra de ferramentas</string>
+    <string name="container_name_tab_bar">Barra de abas</string>
+    <string name="container_name_navigation">Navegação</string>
+    <string name="container_name_search">Pesquisa</string>
+    <string name="container_name_drawer">Gaveta de navegação</string>
+    <string name="gesture_help_started">Ajuda de gestos iniciada. Faça qualquer gesto para ouvir o que ele faz. Para parar, use <xliff:g id="exit_gestures" example="4-finger double tap or 2-finger scrub">%1$s</xliff:g> ou pressione Escape.</string>
+    <string name="gesture_help_started_no_gesture">Ajuda de gestos iniciada. Faça qualquer gesto para ouvir o que ele faz. Para parar, esfregue com 2 dedos ou pressione Escape.</string>
+    <string name="gesture_help_stopped">Ajuda de gestos encerrada.</string>
+    <string name="gesture_help_stopped_with_input"><xliff:g id="input" example="4-finger double tap: Practice gestures">%1$s</xliff:g>. Ajuda de gestos encerrada.</string>
+    <string name="gesture_help_single_tap">Toque</string>
+    <string name="gesture_help_select_item">Selecionar item</string>
+    <string name="gesture_help_or_pair"><xliff:g id="first" example="4-finger double tap">%1$s</xliff:g> ou <xliff:g id="second" example="2-finger scrub">%2$s</xliff:g></string>
+    <string name="gesture_help_or_list"><xliff:g id="leading" example="4-finger double tap, swipe down then left">%1$s</xliff:g> ou <xliff:g id="last" example="2-finger scrub">%2$s</xliff:g></string>
+    <string name="summary_pref_audio_output_needs_shizuku">Requer o Shizuku. Inicie o Shizuku para escolher uma saída de áudio.</string>
+    <string name="summary_pref_audio_output_tap_to_allow_shizuku">Toque para permitir o Karsa no Shizuku.</string>
+    <string name="audio_output_needs_shizuku">O dispositivo de saída de áudio requer o Shizuku</string>
+    <string name="title_pref_typing_swipes_through_keys">Deslizar de tecla em tecla com qualquer método de digitação</string>
+    <string name="braille_launcher_prompt">Modo iniciador, digite o nome de um aplicativo em braille</string>
+    <string name="shortcut_say_caller">Falar quem está ligando</string>
+    <string name="say_caller_unknown">Chamada recebida</string>
+    <string name="shortcut_restart_phone">Reiniciar telefone</string>
+    <string name="shortcut_power_off_phone">Desligar telefone</string>
+    <string name="restart_phone_confirm_title">Reiniciar o telefone?</string>
+    <string name="restart_phone_confirm_button">Reiniciar</string>
+    <string name="power_off_phone_confirm_title">Desligar o telefone?</string>
+    <string name="power_off_phone_confirm_button">Desligar</string>
+    <string name="power_command_failed">Falhou, menu de energia aberto</string>
+    <string name="title_add_last_spoken_phrase_to_clipboard">Adicionar última frase falada à área de transferência</string>
+    <string name="shortcut_copy_to_start_of_document">Copiar até o início do documento</string>
+    <string name="shortcut_copy_to_end_of_document">Copiar até o final do documento</string>
+    <string name="shortcut_delete_to_start_of_document">Apagar até o início do documento</string>
+    <string name="shortcut_delete_to_end_of_document">Apagar até o final do documento</string>
+    <string name="document_edge_edit_no_cursor">Sem cursor neste campo</string>
+    <string name="shortcut_previous_keyboard">Teclado anterior</string>
+    <string name="continuous_copy_select_more">Selecionar mais</string>
+    <string name="continuous_copy_started">Copiando. Toque na tela para parar.</string>
+    <string name="continuous_copy_selected"><xliff:g id="selected" example="15">%1$d</xliff:g> de <xliff:g id="total" example="17">%2$d</xliff:g> selecionados</string>
+    <string name="continuous_copy_stopped_selected">Cópia interrompida, <xliff:g id="selected" example="15">%1$d</xliff:g> de <xliff:g id="total" example="17">%2$d</xliff:g> selecionados</string>
+    <string name="continuous_copy_check_scope">Alterações da caixa de seleção</string>
+    <string name="continuous_copy_check_item">Este item</string>
+    <string name="continuous_copy_check_item_and_below">Este item e todos abaixo</string>
+    <string name="continuous_copy_check_same_type">Todos os itens deste tipo</string>
+    <string name="confirm_delete">Excluir</string>
+    <string name="clipboard_history_search_hint">Pesquisar histórico da área de transferência</string>
+    <string name="clipboard_history_settings">Configurações</string>
+    <string name="clipboard_history_max_entries">Máximo de textos, 1 a <xliff:g id="max" example="5000">%1$d</xliff:g></string>
+    <string name="clipboard_history_days">Dias mantidos</string>
+    <string name="clipboard_history_days_unlimited">Ilimitado</string>
+    <string name="value_type_confirmation_keyboard_without_gestures">Toque ou levante o dedo em qualquer tecla para digitá-la, sem gestos no teclado</string>
+    <string name="value_type_confirmation_keyboard_direct_touch">Toque ou levante o dedo em qualquer tecla para digitá-la, sem exploração por toque no teclado</string>
+    <string name="title_pref_edge_menu_horizontal">Deslizar a partir da borda</string>
+    <string name="title_pref_prioritize_device_effects">Priorizar efeitos de áudio do dispositivo</string>
+    <string name="summary_pref_prioritize_device_effects">Permite que o telefone aplique efeitos compatíveis à fala e aos sons no volume de acessibilidade ou mídia. Você pode ouvi-los um pouco mais tarde.</string>
+    <string name="title_pref_selector_keep_current_action">Manter ação atual</string>
+    <string name="summary_pref_selector_keep_current_action">Manter a ação personalizada escolhida ao mover para outro item que a suporte</string>
+    <string name="value_action_default">padrão</string>
+    <string name="template_action_default"><xliff:g id="action" example="Activate">%1$s</xliff:g>, <xliff:g id="default_label" example="default">%2$s</xliff:g></string>
+    <string name="template_current_action">Ação atual: <xliff:g id="action" example="Delete">%1$s</xliff:g></string>
+    <string name="karsa_keyboard_delete_learned_words_confirm">Excluir todas as palavras aprendidas?</string>
+    <string name="title_pref_speech_rate_boost">Aumento de velocidade</string>
+    <string name="summary_speech_rate_boost_needs_low_latency">Ative Saída de áudio &gt; Áudio de baixa latência para usar o aumento de velocidade</string>
+    <string name="summary_speech_rate_boost_engine_unsupported">Não compatível com o mecanismo de fala atual</string>
+    <string name="summary_selector_rate_boost">Escolher multiplicador do aumento de velocidade da fala</string>
+    <string name="title_pref_lightweight_mode">Modo leve</string>
+    <string name="summary_pref_lightweight_mode">Ignora pré-busca em segundo plano e fala preditiva, reduz filas de alteração de conteúdo e lê itens rolados imediatamente.</string>
+    <string name="title_pref_fast_web_focus">Foco rápido na web e caixas de diálogo</string>
+    <string name="summary_pref_fast_web_focus">Prepara a fala na web antes dos deslizes, fala a exploração por toque na web imediatamente, move o foco para caixas de diálogo da web ao abrirem e mantém o foco dentro delas.</string>
+    <string name="braille_keyboard_no_keyboard_open">Nenhum teclado aberto</string>
+    <string name="title_pref_ai_descriptions_service">Serviço de IA para descrições</string>
+    <string name="title_pref_ai_translation_service">Serviço de IA para tradução</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model">Modelo nas configurações de <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
+    <string name="voice_phrases_not_understood">Frases não compreendidas</string>
+    <string name="title_pref_voice_phrases_not_understood">Salvar frases não compreendidas</string>
+    <string name="voice_phrases_not_understood_listed">Adicionada a Frases não compreendidas.</string>
+    <string name="title_pref_shortcut_2finger_4tap">Toque quádruplo com 2 dedos</string>
+    <string name="shortcut_karsa_quick_settings">Configurações rápidas do Karsa</string>
+    <string name="title_pref_karsa_quick_settings">Configurações rápidas do Karsa</string>
+    <string name="title_karsa_quick_settings_panel">Configurações do Karsa</string>
+    <string name="karsa_quick_settings_done">Concluído</string>
+    <string name="karsa_quick_settings_back">Voltar</string>
+    <string name="karsa_quick_settings_filter_hint">Filtrar</string>
+    <string name="karsa_quick_settings_clear_filter">Limpar</string>
+    <string name="karsa_quick_settings_empty_list">Nenhuma configuração selecionada. Escolha itens nas configurações do Karsa.</string>
+    <string name="karsa_quick_settings_no_matches">Nenhuma configuração correspondente</string>
+    <string name="karsa_quick_settings_decrease">Diminuir</string>
+    <string name="karsa_quick_settings_increase">Aumentar</string>
+    <string name="karsa_quick_settings_reset">Restaurar padrão</string>
+    <string name="karsa_quick_settings_reset_done">Configurações rápidas do Karsa restauradas para o padrão</string>
+    <string name="karsa_quick_settings_intro">Selecione as configurações para exibir nas Configurações rápidas do Karsa. Arraste a alça ou use as ações Mover para cima e Mover para baixo para alterar a ordem.</string>
+    <string name="karsa_quick_settings_included_count">Configurações incluídas (%1$d de %2$d)</string>
+    <string name="karsa_quick_settings_selected">Selecionado</string>
+    <string name="karsa_quick_settings_not_selected">Não selecionado</string>
+    <string name="karsa_quick_settings_action_include">incluir</string>
+    <string name="karsa_quick_settings_action_remove">remover</string>
+    <string name="karsa_quick_settings_reset_confirm_title">Restaurar Configurações rápidas do Karsa?</string>
+    <string name="karsa_quick_settings_reset_confirm_message">Isso restaura os itens e a ordem padrão.</string>
+    <string name="karsa_quick_settings_reset_confirm_button">Restaurar</string>
+    <string name="live_recognition_torch">Lanterna</string>
+    <string name="title_pref_optimize_art_profile">Otimizar perfil de execução</string>
+    <string name="summary_pref_optimize_art_profile">Compilar o Karsa com o Android Runtime via Shizuku.</string>
+    <string name="summary_pref_optimize_art_profile_running">Compilando perfil de execução…</string>
+    <string name="summary_pref_optimize_art_profile_done">Perfil de execução compilado para esta versão.</string>
+    <string name="summary_pref_optimize_art_profile_failed">Não foi possível compilar o perfil de execução. Verifique se o Shizuku está em execução.</string>
+    <string name="screen_grid_title">Grade da tela</string>
+    <string name="title_pref_screen_grid_rows">Linhas</string>
+    <string name="saved_points_title">Pontos salvos</string>
+    <string name="screen_grid_name_point">Nomear este ponto</string>
+    <string name="screen_grid_point_saved"><xliff:g id="name" example="Play">%1$s</xliff:g> salvo</string>
+    <string name="screen_grid_points_full">Não salvo: este aplicativo tem <xliff:g id="count" example="100">%1$d</xliff:g> pontos</string>
+    <string name="saved_points_none">Nenhum ponto salvo neste aplicativo</string>
+    <string name="screen_grid_no_app">Nenhum aplicativo para a grade da tela</string>
+    <string name="screen_grid_closed">Grade da tela fechada</string>
+    <string name="screen_grid_tap_failed">Toque não realizado</string>
+    <string name="saved_points_empty">Nenhum ponto salvo</string>
+    <string name="saved_point_tapped"><xliff:g id="name" example="Play">%1$s</xliff:g> tocado</string>
 </resources>

@@ -196,4 +196,8 @@
     <string name="brightness_needs_permission">Permita modificar as configurações do sistema para alterar o brilho.</string>
     <string name="brightness_adaptive_on">Desative o brilho adaptável para alterar o brilho.</string>
     <string name="telegram_replying_to">em resposta a <xliff:g id="name" example="Ronan">%1$s</xliff:g>: <xliff:g id="text" example="What other features do you like?">%2$s</xliff:g></string>
+    <string name="value_insertion_point_at_start">Ponto de inserção no início</string>
+    <string name="value_insertion_point_at_end">Ponto de inserção no final</string>
+    <string name="template_insertion_point_before">Ponto de inserção antes de <xliff:g id="text" example="world">%1$s</xliff:g></string>
+    <string name="template_insertion_point_at_character">Ponto de inserção no caractere <xliff:g id="position" example="3">%1$d</xliff:g> de <xliff:g id="length" example="8">%2$d</xliff:g></string>
 </resources>

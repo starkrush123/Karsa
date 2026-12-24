@@ -41,7 +41,10 @@ import java.nio.ByteOrder
  * Sounds can be 16 bit WAV, or anything Android can decode, such as Ogg Vorbis. They are mixed down
  * to mono and resampled to the 44.1 kHz of the HRTFs once, the first time they play.
  */
-class SpatialSoundPlayer(private val context: Context) {
+class SpatialSoundPlayer(
+  private val context: Context,
+  private val lowLatencyProvider: () -> LowLatencyAudio? = { null },
+) {
   private val thread = HandlerThread("SpatialSoundPlayer").apply { start() }
   private val handler = Handler(thread.looper)
 
@@ -132,6 +135,24 @@ class SpatialSoundPlayer(private val context: Context) {
     // Sounds of one moment, like a list sound and a control sound, play together. A sound from
     // before stops.
     stopRequestedBefore(requested - TOGETHER_MS)
+    val clampedVolume = volume.coerceIn(0f, 1f)
+    val lowLatency = lowLatencyProvider()
+    if (lowLatency != null) {
+      val clip = LowLatencyAudio.Clip(stereo, Hrtf.SAMPLE_RATE, channels = 2)
+      if (
+        lowLatency.playTagged(
+          clip,
+          clampedVolume,
+          clampedVolume,
+          1f,
+          SPATIAL_CLIP_TAG,
+          requested,
+          requested - TOGETHER_MS,
+        )
+      ) {
+        return
+      }
+    }
     val frames = stereo.size / 2
     val newTrack =
       AudioTrack.Builder()
@@ -147,7 +168,7 @@ class SpatialSoundPlayer(private val context: Context) {
         .setBufferSizeInBytes(stereo.size * Float.SIZE_BYTES)
         .build()
     newTrack.write(stereo, 0, stereo.size, AudioTrack.WRITE_BLOCKING)
-    newTrack.setVolume(volume.coerceIn(0f, 1f))
+    newTrack.setVolume(clampedVolume)
     newTrack.play()
     tracks += newTrack to requested
     // Free the track once it has finished, unless a newer sound has stopped it already.
@@ -323,6 +344,7 @@ class SpatialSoundPlayer(private val context: Context) {
 
   companion object {
     private const val TAG = "SpatialSoundPlayer"
+    private const val SPATIAL_CLIP_TAG = "spatial_3d"
     private const val RELEASE_DELAY_MS = 200L
     // Sounds asked for this close together are of one moment, and play together.
     private const val TOGETHER_MS = 50L

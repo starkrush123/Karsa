@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="hw_enable">Ativar teclado de escrita à mão</string>
+  <string name="hw_auto">Tutorial no primeiro uso</string>
+  <string name="hw_start">Iniciar tutorial</string>
+  <string name="hw_start_hint">Abrir o tutorial na próxima vez que o teclado aparecer</string>
+  <string name="hw_scheduled">Tutorial agendado</string>
+  <string name="hw_speech">Fala</string>
+  <string name="hw_standalone">Falar quando o Karsa estiver desativado</string>
+  <string name="hw_voice_hint">Usar a voz padrão do Android para ler o que você escreve</string>
+  <string name="hw_echo">Eco da escrita à mão</string>
+  <string name="hw_deleted">Ler texto apagado</string>
+  <string name="hw_name">Anunciar nome do teclado</string>
+  <string name="hw_length">Tamanho da releitura</string>
+  <string name="hw_display">Tela e privacidade</string>
+  <string name="hw_black">Ocultar tela</string>
+  <string name="hw_black_hint">Cobrir o aplicativo com fundo preto enquanto o teclado estiver aberto</string>
+  <string name="hw_vibrations">Vibração</string>
+  <string name="hw_vibrate">Vibração do teclado de escrita à mão</string>
+  <string name="hw_vibrate_hint">Usar as configurações de vibração do Karsa mesmo com o leitor de telas desativado</string>
+  <string name="hw_stroke">Vibrar no início de cada traço</string>
+  <string name="hw_result">Vibrar quando a escrita for reconhecida</string>
+  <string name="hw_command">Vibrar nos comandos</string>
+  <string name="hw_error">Vibrar nos erros</string>
+  <string name="hw_visibility">Vibrar quando o teclado abrir ou fechar</string>
+  <string name="hw_tutorial">Vibrações do tutorial</string>
+  <string name="hw_preview">Testar padrões de vibração</string>
+  <string name="hw_input">Reconhecimento e gestos</string>
+  <string name="hw_sensitivity">Sensibilidade do deslize</string>
+  <string name="hw_enter">Permitir ações do Enter</string>
+  <string name="hw_enter_hint">Permitir que deslizar dois dedos para baixo envie uma mensagem ou execute a ação do campo de texto</string>
+  <string name="hw_blocked">Ações do Enter desativadas</string>
+  <string name="hw_private">Campo de senha</string>
+  <string name="hw_failed">Não foi possível editar o texto</string>
+  <string name="hw_low">Baixa</string>
+  <string name="hw_normal">Normal</string>
+  <string name="hw_high">Alta</string>
+  <string name="value_handwriting_wait_100">0,1 segundo</string>
+  <string name="value_handwriting_wait_1500">1,5 segundo</string>
+  <string name="value_handwriting_wait_2000">2 segundos</string>
+  <string-array name="hw_patterns">
+    <item>Início do traço</item>
+    <item>Letra</item>
+    <item>Palavra</item>
+    <item>Espaço</item>
+    <item>Apagar</item>
+    <item>Nova linha</item>
+    <item>Próxima leitura</item>
+    <item>Reler</item>
+    <item>Escrita não reconhecida</item>
+    <item>Sem alternativas</item>
+    <item>Nada para apagar</item>
+    <item>Teclado aberto</item>
+    <item>Teclado fechado</item>
+    <item>Etapa do tutorial concluída</item>
+    <item>Tutorial concluído</item>
+  </string-array>
+  <string-array name="hw_lengths">
+    <item>50 caracteres</item>
+    <item>100 caracteres</item>
+    <item>200 caracteres</item>
+    <item>500 caracteres</item>
+  </string-array>
+</resources>

@@ -19,4 +19,25 @@
     <string name="value_resume_keyguard">Quando a tela de bloqueio é exibida</string>
     <string name="value_resume_screen_on">Quando a tela liga</string>
     <string name="value_resume_manual">Somente a partir da notificação ou de um atalho</string>
+    <string name="dialog_title_other_screen_reader">Outro leitor de telas está ativo</string>
+    <string name="dialog_message_other_screen_reader_named">O Karsa está pausado porque <xliff:g id="screen_reader" example="TalkBack">%1$s</xliff:g> está usando a exploração por toque. Desative ou pause <xliff:g id="screen_reader" example="TalkBack">%1$s</xliff:g> para iniciar o Karsa.</string>
+    <string name="dialog_message_other_screen_reader_generic">O Karsa está pausado porque outro leitor de telas está usando a exploração por toque. Desative ou pause o outro leitor de telas para iniciar o Karsa.</string>
+    <string name="notification_title_other_screen_reader">O Karsa está aguardando</string>
+    <string name="notification_message_other_screen_reader_named">Desative ou pause <xliff:g id="screen_reader" example="TalkBack">%1$s</xliff:g> para iniciar o Karsa</string>
+    <string name="notification_message_other_screen_reader_generic">Desative ou pause o outro leitor de telas para iniciar o Karsa</string>
+    <string name="title_pref_power_key_pause">Pressionar botão liga/desliga 3 vezes para pausar</string>
+    <string name="summary_pref_power_key_pause">Pausa ou retoma o Karsa com a tela ligada sem bloquear o telefone. Requer Shizuku ou root.</string>
+    <string name="summary_pref_power_key_pause_active">Ativo enquanto a tela estiver ligada.</string>
+    <string name="summary_pref_power_key_pause_waiting">Pronto quando a tela estiver ligada.</string>
+    <string name="summary_pref_power_key_pause_not_ready">O Shizuku ou root não está em execução. Inicie-o para usar este atalho.</string>
+    <string name="summary_pref_power_key_pause_permission">Permissão necessária no Shizuku ou root para usar este atalho.</string>
+    <string name="summary_pref_power_key_pause_failed">Indisponível neste dispositivo no momento. O Karsa deixa o botão liga/desliga para o Android.</string>
+    <string name="title_pref_power_key_pause_timeout">Intervalo de pressionamento do botão liga/desliga</string>
+    <string name="value_power_key_pause_timeout_150">150 ms</string>
+    <string name="value_power_key_pause_timeout_200">200 ms (Padrão)</string>
+    <string name="value_power_key_pause_timeout_300">300 ms</string>
+    <string name="value_power_key_pause_timeout_400">400 ms</string>
+    <string name="title_boot_warning">Avisar se o Karsa estiver desativado após reiniciar</string>
+    <string name="summary_boot_warning">Fala um aviso e mostra uma notificação que abre as configurações de acessibilidade.</string>
+    <string name="boot_warning_message">O Karsa está desativado. Abra as configurações de acessibilidade para ativá-lo.</string>
 </resources>

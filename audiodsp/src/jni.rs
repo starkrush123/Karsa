@@ -504,3 +504,43 @@ pub extern "system" fn Java_com_google_android_accessibility_utils_output_Native
     }));
     result.unwrap_or(-1)
 }
+
+#[no_mangle]
+pub extern "system" fn Java_com_google_android_accessibility_utils_output_NativeAudioDsp_renderHrtfStereo(
+    env: JniEnv,
+    _class: JClass,
+    mono: JFloatArray,
+    left_ir: JFloatArray,
+    right_ir: JFloatArray,
+    out_stereo: JFloatArray,
+) -> JBoolean {
+    let ok = catch_unwind(AssertUnwindSafe(|| unsafe {
+        let Some(mono_guard) = FloatArrayGuard::acquire(env, mono, false) else {
+            return false;
+        };
+        let Some(left_guard) = FloatArrayGuard::acquire(env, left_ir, false) else {
+            return false;
+        };
+        let Some(right_guard) = FloatArrayGuard::acquire(env, right_ir, false) else {
+            return false;
+        };
+        let Some(mut out_guard) = FloatArrayGuard::acquire(env, out_stereo, true) else {
+            return false;
+        };
+        let success = dsp::convolve_hrtf_stereo(
+            mono_guard.as_slice(),
+            left_guard.as_slice(),
+            right_guard.as_slice(),
+            out_guard.as_mut_slice(),
+        );
+        if !success {
+            out_guard.abort();
+        }
+        success
+    }));
+    if ok.unwrap_or(false) {
+        JNI_TRUE
+    } else {
+        JNI_FALSE
+    }
+}

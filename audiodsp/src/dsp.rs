@@ -489,6 +489,50 @@ pub fn sanitize_and_clamp(buf: &mut [f32]) {
     }
 }
 
+/// Convolves a mono input signal with left and right HRTF impulse responses into interleaved stereo,
+/// clamping each output sample to [-1.0, 1.0].
+pub fn convolve_hrtf_stereo(
+    mono: &[f32],
+    left_ir: &[f32],
+    right_ir: &[f32],
+    out_stereo: &mut [f32],
+) -> bool {
+    let taps = left_ir.len();
+    if taps == 0 || right_ir.len() != taps {
+        return false;
+    }
+    let Some(frames) = mono.len().checked_add(taps - 1) else {
+        return false;
+    };
+    let Some(needed) = frames.checked_mul(2) else {
+        return false;
+    };
+    if out_stereo.len() < needed {
+        return false;
+    }
+    if mono.is_empty() {
+        out_stereo[..needed].fill(0.0);
+        return true;
+    }
+
+    let mono_len = mono.len();
+    for n in 0..frames {
+        let first = (n + 1).saturating_sub(mono_len);
+        let last = n.min(taps - 1);
+        let mut l = 0.0f32;
+        let mut r = 0.0f32;
+        // Slice bounds are guaranteed: first <= t <= last < taps and 0 <= n - t < mono_len.
+        for t in first..=last {
+            let s = mono[n - t];
+            l += s * left_ir[t];
+            r += s * right_ir[t];
+        }
+        out_stereo[2 * n] = if l.is_nan() { 0.0 } else { l.clamp(-1.0, 1.0) };
+        out_stereo[2 * n + 1] = if r.is_nan() { 0.0 } else { r.clamp(-1.0, 1.0) };
+    }
+    true
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -618,5 +662,28 @@ mod tests {
         assert!((dst[3] - 0.5).abs() < 1e-6);
         assert!((dst[4] - 0.5).abs() < 1e-6);
         assert!((dst[5] - 1.0).abs() < 1e-6);
+    }
+
+    #[test]
+    fn hrtf_stereo_impulse_and_clamping() {
+        let mono = [0.5f32];
+        let left_ir = [0.2f32, -0.4, 3.0];
+        let right_ir = [0.8f32, 0.1, -3.0];
+        let mut out = [0.0f32; 6];
+        assert!(convolve_hrtf_stereo(&mono, &left_ir, &right_ir, &mut out));
+        assert!((out[0] - 0.1).abs() < 1e-6);
+        assert!((out[1] - 0.4).abs() < 1e-6);
+        assert!((out[2] - (-0.2)).abs() < 1e-6);
+        assert!((out[3] - 0.05).abs() < 1e-6);
+        assert_eq!(out[4], 1.0);
+        assert_eq!(out[5], -1.0);
+    }
+
+    #[test]
+    fn hrtf_stereo_rejects_invalid_inputs() {
+        let mut out = [0.0f32; 4];
+        assert!(!convolve_hrtf_stereo(&[1.0], &[], &[], &mut out));
+        assert!(!convolve_hrtf_stereo(&[1.0], &[1.0, 2.0], &[1.0], &mut out));
+        assert!(!convolve_hrtf_stereo(&[1.0], &[1.0, 2.0], &[1.0, 2.0], &mut out[..2]));
     }
 }

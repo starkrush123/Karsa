@@ -129,4 +129,8 @@
     <string name="karsa_tutorial_welcome_intro">Este tutorial ensina os gestos do Karsa. Cada lição dá uma instrução, espera até você executá-la com seus próprios gestos e depois dá a próxima. A instrução é o primeiro item depois do nome da lição. Conteúdo lista todas as lições, e o tutorial é reaberto na lição em que você estava.</string>
     <string name="karsa_tutorial_welcome_start"><xliff:g id="gesture" example="Double-tap">%1$s</xliff:g> em qualquer lugar da tela para começar.</string>
     <string name="karsa_tutorial_welcome_title">Boas-vindas</string>
+    <string name="tutorial_offer_dialog_title">Bem-vindo ao Karsa</string>
+    <string name="tutorial_offer_dialog_message">Parece que é a primeira vez que você usa o Karsa. Deseja abrir o tutorial? Você também pode abri-lo depois nas configurações do Karsa.</string>
+    <string name="tutorial_offer_dialog_start">Iniciar tutorial</string>
+    <string name="tutorial_offer_dialog_skip">Pular</string>
 </resources>
