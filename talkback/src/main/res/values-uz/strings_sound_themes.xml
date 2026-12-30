@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ta tebranish.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> ta tebranish.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">Boshqarish tovushlari va tebranishlarini yoqadi.</string>
-    <string name="sound_theme_control_sounds_off">Boshqarish tovushlari va tebranishlarini oʻchiradi.</string>
     <string name="sound_theme_use">Ushbu mavzudan foydalanish</string>
     <string name="sound_theme_about">Ushbu mavzu haqida</string>
     <string name="sound_theme_export">Mavzu fayli sifatida saqlash</string>

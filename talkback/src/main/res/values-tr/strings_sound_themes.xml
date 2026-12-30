@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> titreşim.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> titreşim.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">Kontrol seslerini ve titreşimleri açar.</string>
-    <string name="sound_theme_control_sounds_off">Kontrol seslerini ve titreşimleri kapatır.</string>
     <string name="sound_theme_use">Bu temayı kullan</string>
     <string name="sound_theme_about">Bu tema hakkında</string>
     <string name="sound_theme_export">Tema dosyası olarak kaydet</string>

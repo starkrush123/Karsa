@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ንዝረት።</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> ንዝረቶች።</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">የመቆጣጠሪያ ድምፆችን እና ንዝረቶችን ያበራል።</string>
-    <string name="sound_theme_control_sounds_off">የመቆጣጠሪያ ድምፆችን እና ንዝረቶችን ያጠፋል።</string>
     <string name="sound_theme_use">ይህን ገጽታ ተጠቀም</string>
     <string name="sound_theme_about">ስለዚህ ገጽታ</string>
     <string name="sound_theme_export">እንደ ገጽታ ፋይል አስቀምጥ</string>

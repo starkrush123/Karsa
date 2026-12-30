@@ -20,8 +20,6 @@
         <item quantity="many"><xliff:g id="count" example="13">%d</xliff:g> vibrácie.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> vibrácií.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">Zapne zvuky a vibrácie ovládacích prvkov.</string>
-    <string name="sound_theme_control_sounds_off">Vypne zvuky a vibrácie ovládacích prvkov.</string>
     <string name="sound_theme_use">Použiť túto tému</string>
     <string name="sound_theme_about">O tejto téme</string>
     <string name="sound_theme_export">Uložiť ako súbor témy</string>

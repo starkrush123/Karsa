@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> కంపనం.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> కంపనాలు.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">నియంత్రణ శబ్దాలు మరియు వైబ్రేషన్‌లను ఆన్ చేస్తుంది.</string>
-    <string name="sound_theme_control_sounds_off">నియంత్రణ శబ్దాలు మరియు వైబ్రేషన్‌లను ఆఫ్ చేస్తుంది.</string>
     <string name="sound_theme_use">ఈ థీమ్‌ని ఉపయోగించు</string>
     <string name="sound_theme_about">ఈ థీమ్ గురించి</string>
     <string name="sound_theme_export">థీమ్ ఫైల్‌గా సేవ్ చేయండి</string>

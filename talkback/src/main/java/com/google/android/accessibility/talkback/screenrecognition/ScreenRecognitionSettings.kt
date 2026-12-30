@@ -24,7 +24,6 @@ object ScreenRecognitionSettings {
   const val PREF_MODE = "pref_screen_recognition_mode"
   const val PREF_MODEL_ID = "pref_screen_recognition_model"
   const val PREF_ICON_CLASSIFIER = "pref_screen_recognition_icon_classifier"
-  const val PREF_PERIODIC_REFRESH = "pref_screen_recognition_periodic_refresh"
   const val PREF_DEBUG_OUTLINES = "pref_screen_recognition_debug_outlines"
   const val PREF_SLIDER_STEP = "pref_screen_recognition_slider_step"
   const val PREF_HINT_SHOWN = "pref_screen_recognition_model_hint_shown"
@@ -77,10 +76,6 @@ object ScreenRecognitionSettings {
   @JvmStatic
   fun useIconClassifier(prefs: SharedPreferences): Boolean =
     prefs.getBoolean(PREF_ICON_CLASSIFIER, true)
-
-  @JvmStatic
-  fun periodicRefresh(prefs: SharedPreferences): Boolean =
-    prefs.getBoolean(PREF_PERIODIC_REFRESH, true)
 
   @JvmStatic
   fun debugOutlines(prefs: SharedPreferences): Boolean =

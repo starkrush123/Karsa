@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> कम्पन।</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> कम्पनहरू।</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">नियन्त्रण ध्वनि र कम्पन सक्रिय गर्छ।</string>
-    <string name="sound_theme_control_sounds_off">नियन्त्रण ध्वनि र कम्पन बन्द गर्छ।</string>
     <string name="sound_theme_use">यो थिम प्रयोग गर्नुहोस्</string>
     <string name="sound_theme_about">यो थिमको बारेमा</string>
     <string name="sound_theme_export">थिम फाइलको रूपमा सेभ गर्नुहोस्</string>

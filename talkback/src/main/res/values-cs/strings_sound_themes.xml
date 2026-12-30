@@ -19,8 +19,6 @@
         <item quantity="few"><xliff:g id="count" example="3">%d</xliff:g> vibrace.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> vibrací.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">Zapíná zvuky a vibrace ovládacích prvků.</string>
-    <string name="sound_theme_control_sounds_off">Vypíná zvuky a vibrace ovládacích prvků.</string>
 
     <string name="sound_theme_use">Použít tento motiv</string>
     <string name="sound_theme_about">O tomto motivu</string>

@@ -1,8 +1,10 @@
 ## Sound, vibration and audio output {#sound}
 
-Karsa plays a sound and a vibration for actions and events, such as moving focus, activating an item, scrolling and opening a window. **Sound and vibration** in Karsa settings turns sounds and vibrations on and off, sets their volume and strength, and holds sound themes and control sounds. **Audio output** sets where speech and sounds play, at which volume, and what happens to other audio and to calls while Karsa is on.
+Karsa plays a sound and a vibration for actions and events, such as moving focus, activating an item, scrolling and opening a window. **Sound and vibration** in Karsa settings turns sounds and vibrations on and off, sets their volume and strength, and holds sound themes and 3D audio. **Audio output** sets where speech and sounds play, at which volume, and what happens to other audio and to calls while Karsa is on.
 
 For the speech engine, voices, speech rate, speech volume and voice effects, see [](#speech). For the volume keys and **Volume change feedback**, see [](#buttons).
+
+If you try to move a slider or number picker past its limit, Karsa plays the boundary sound and repeats the current value when available.
 
 ### Turn sounds on or off {#sound-feedback}
 
@@ -10,7 +12,7 @@ The **Sounds** group of **Sound and vibration** has these settings:
 
 - **Sound feedback**: plays the Karsa sounds. On by default. With it off, vibrations still play.
 - **Sound feedback volume**: the volume of the sounds, from 5 to 100 percent in steps of 5. The default is 50 percent.
-- **Sound themes**: opens the installed sound themes, control sounds and 3D audio. See [](#sound-themes).
+- **Sound themes**: opens the installed sound themes and 3D audio. See [](#sound-themes).
 - **Actions available sound**: when the **Actions available** sound plays: **Off**, the default, **When the item gets focus**, or **After the item is spoken**. See [](#sound-actions-available).
 
 The **Turn sound feedback (earcons) on or off** keyboard shortcut turns **Sound feedback** on or off. See [](#appendix-keyboard-shortcuts).
@@ -69,7 +71,6 @@ The sounds, by the names shown in **Individual sounds and vibrations** and in th
 | **Full charge** | The battery is fully charged, with **Announce full charge** on. See [](#verbosity-announcements). |
 | **Circle menu** | The items of the circle menu, eight notes. |
 | **Braille display connected**, **Braille display disconnected**, **Braille command failed**, **Braille auto scroll on**, **Braille auto scroll off** and **Braille keyboard calibrated** | Braille displays and the braille keyboard. See [](#braille). |
-| **Control sound: button** to **Control sound: tree item** | Control sounds, one for each kind of control. See [](#sound-control-sounds). |
 
 #### Navigation sounds {#sound-navigation-sounds}
 
@@ -113,7 +114,7 @@ The **Vibrations** list also has switches for vibrations without a sound: **Anno
 
 ### Sound themes {#sound-themes}
 
-A sound theme is a set of sounds and vibrations that replace the built-in ones. Each theme also has its own **Control sounds and vibrations**, **3D audio** and **Still say the kind of control** settings. The built-in sounds are the **Karsa** theme, which can't be removed.
+A sound theme is a set of sounds and vibrations that replace the built-in ones. Each theme also has its own **3D audio** setting. The built-in sounds are the **Karsa** theme, which can't be removed.
 
 The built-in **VoiceOver** theme gives you a light tap as focus moves. You feel a firmer tap on buttons and a distinct double tap at a boundary or when an action fails.
 
@@ -121,7 +122,7 @@ The built-in **VoiceOver** theme gives you a light tap as focus moves. You feel 
 
 - **Create new theme**: makes a new theme. See [](#sound-themes-create).
 - **Installed themes**: each installed theme. The theme in use shows "In use" in its summary.
-- **Settings of** and the name of the theme in use: the control sound settings and the sound list of the theme. See [](#sound-control-sounds) and [](#sound-themes-replace).
+- **Settings of** and the name of the theme in use: the 3D audio setting and the sound list of the theme. See [](#sound-3d-audio) and [](#sound-themes-replace).
 - **Install a theme**: **From a file**, **From a link** and **From a source**. See [](#sound-themes-install).
 
 #### Install a sound theme {#sound-themes-install}
@@ -142,7 +143,7 @@ Note: Watches have no file picker. On a watch, install themes from a link. **Fro
 1. Go to **Sound and vibration** > **Sound themes**.
 2. Under **Installed themes**, choose a theme.
 3. Choose one of these:
-   - **Use this theme**: switches to the theme, with its own control sound settings.
+   - **Use this theme**: switches to the theme, with its own 3D audio setting.
    - **About this theme**: shows the author, the description, the number of sounds and vibrations, the license and the website.
    - **Save as a theme file**: saves the theme as a ZIP file that you can share.
    - **Remove**: removes the theme. Not available for the **Karsa** theme.
@@ -184,10 +185,10 @@ If the folder is removed or Karsa can no longer read it, the folder picker opens
 2. Choose **Create new theme**.
 3. Enter a **Name**. A name must be different from the names of installed themes. **Description**, **Author** and **Website** are optional.
 4. Choose **OK**. The theme opens in a list of its sounds.
-5. Set **Control sounds and vibrations**, **3D audio** and **Still say the kind of control**, and choose a sound file for each sound you want to replace.
+5. Set **3D audio**, and choose a sound file for each sound you want to replace.
 6. Choose **Save** to save the theme and use it, or **Save as a theme file** to save it as a ZIP file without using it.
 
-To leave without saving, go back and choose **Discard**. **Keep editing** returns to the theme. If you leave **Control sounds and vibrations** unchanged, it is turned on when the saved theme has control sounds.
+To leave without saving, go back and choose **Discard**. **Keep editing** returns to the theme.
 
 #### Theme files {#sound-themes-files}
 
@@ -195,33 +196,14 @@ A theme file is a ZIP file with a `theme.json` file and the sound files, in the 
 
 - Name each sound file after the sound it replaces, with the extension of its format, such as `focus.wav` or `tick.ogg`. The dialog of each sound in **Sounds** shows its file name. A theme needs only the sounds it changes.
 - WAV, OGG, MP3, FLAC, M4A, AAC and Opus files work, up to 5 MB each and 50 MB for the theme. A file Android can't play is left out at installation.
-- `theme.json` can set the name, author, description, license and website of the theme, its control sound settings, sounds set to no sound, and vibrations. A vibration can have up to three forms, for the three vibration types.
+- `theme.json` can set the name, author, description, license and website of the theme, its 3D audio setting, sounds set to no sound, and vibrations. A vibration can have up to three forms, for the three vibration types.
 - License and readme files, such as `LICENSE.txt` or `README.md`, are kept with the theme. Other files are left out.
 
 For the complete file format, with every sound and vibration name, see [Sound themes](https://github.com/starkrush123/Karsa/blob/master/themes.md).
 
-### Control sounds and vibrations {#sound-control-sounds}
+### 3D audio {#sound-3d-audio}
 
-With control sounds on, focus on a control plays a sound and a vibration for its kind of control in place of the focus sound and vibration, and Karsa doesn't say the kind of control, such as "button". There are sounds for buttons, checkboxes (also switches and toggle buttons), radio buttons, edit fields, drop-down lists, sliders, images, clocks, tabs, menu items and list items, and on web pages, links and tree items.
-
-To turn on control sounds:
-
-1. Go to **Sound and vibration** > **Sound themes**.
-2. Under the settings of the theme in use, turn on **Control sounds and vibrations**. It's off by default.
-
-The settings under the theme in use:
-
-- **Control sounds and vibrations**: plays control sounds and vibrations.
-- **3D audio**: when control sounds play from the position of the control. See [](#sound-3d-audio).
-- **Still say the kind of control**: says the kind of control after its sound. On by default for the **Karsa** theme, off for other themes unless the theme sets it.
-
-An item that isn't a control itself, such as a row in Settings, plays the sound of the first control in it, such as its switch, and otherwise the sound of its kind of item, such as a list item. Keys of the on-screen keyboard keep the focus sound. A control vibration plays with **Sound feedback** off, so you can tell controls apart by vibration. A kind of control whose sound is turned off in **Individual sounds and vibrations**, or set to no sound by the theme, plays the focus sound, and Karsa says the kind of control.
-
-Each theme keeps its own control sound settings. Switching themes switches them.
-
-#### 3D audio {#sound-3d-audio}
-
-Control sounds play from the position of the control on the screen: from the left for a control on the left, and from higher up for a control near the top. With 3D audio, the sounds use measurements of how a head receives sound from each direction. Without it, they move only between left and right.
+Open **Sound themes** and choose **3D audio** under the current theme. Focus and list sounds follow the position of the focused item. With 3D audio, you can hear whether an item is near the top or bottom of the screen.
 
 **3D audio** has these options:
 

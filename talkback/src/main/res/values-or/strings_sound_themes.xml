@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> କମ୍ପନ |</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> କମ୍ପନ |</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">ନିୟନ୍ତ୍ରଣ ଧ୍ୱନି ଏବଂ କମ୍ପନକୁ ଚାଲୁ କରେ।</string>
-    <string name="sound_theme_control_sounds_off">ନିୟନ୍ତ୍ରଣ ଧ୍ୱନି ଏବଂ କମ୍ପନକୁ ବନ୍ଦ କରିଦିଏ।</string>
     <string name="sound_theme_use">ଏହି ଥିମ୍ ବ୍ୟବହାର କରନ୍ତୁ</string>
     <string name="sound_theme_about">ଏହି ଥିମ୍ ବିଷୟରେ</string>
     <string name="sound_theme_export">ଏକ ଥିମ୍ ଫାଇଲ୍ ଭାବରେ ସେଭ୍ କରନ୍ତୁ</string>

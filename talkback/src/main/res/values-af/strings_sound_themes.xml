@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> vibrasie.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> vibrasies.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">Skakel kontroleklanke en -vibrasies aan.</string>
-    <string name="sound_theme_control_sounds_off">Skakel kontroleklanke en -vibrasies af.</string>
     <string name="sound_theme_use">Gebruik hierdie tema</string>
     <string name="sound_theme_about">Meer oor hierdie tema</string>
     <string name="sound_theme_export">Stoor as ’n temalêer</string>

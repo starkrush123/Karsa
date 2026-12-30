@@ -35,11 +35,6 @@
       android:title="@string/title_pref_screen_recognition_slider_step"
       app:useSimpleSummaryProvider="true" />
 
-  <SwitchPreferenceCompat
-      android:defaultValue="true"
-      android:key="pref_screen_recognition_periodic_refresh"
-      android:summary="@string/summary_pref_screen_recognition_periodic_refresh"
-      android:title="@string/title_pref_screen_recognition_periodic_refresh" />
 
   <SwitchPreferenceCompat
       android:defaultValue="false"

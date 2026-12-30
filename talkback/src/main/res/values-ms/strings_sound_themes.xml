@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> getaran.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> getaran.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">Menghidupkan bunyi kawalan dan getaran.</string>
-    <string name="sound_theme_control_sounds_off">Mematikan bunyi kawalan dan getaran.</string>
     <string name="sound_theme_use">Gunakan tema ini</string>
     <string name="sound_theme_about">Mengenai tema ini</string>
     <string name="sound_theme_export">Simpan sebagai fail tema</string>

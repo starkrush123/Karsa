@@ -21,7 +21,7 @@ A profile can hold the main Karsa settings, the braille keyboard settings and th
 
 - **Gestures** > **Gesture layout** to **BlackBerry gestures**, with **Handle two-finger swipes in Karsa** on. See [](#gestures-layout).
 - On keyboard phones, the **BlackBerry keymap**. See [](#keyboards-phones).
-- The **BlackBerry** sound theme, which Karsa installs. The theme has Karsa sounds, not BlackBerry 10 sounds: no sound when focus moves, and sounds for screen changes, clicks, scrolling, the end of a list, errors and the keyboard showing or hiding. **Control sounds and vibrations** are off. See [](#sound).
+- The **BlackBerry** sound theme, which Karsa installs. The theme has Karsa sounds, not BlackBerry 10 sounds: no sound when focus moves, and sounds for screen changes, clicks, scrolling, the end of a list, errors and the keyboard showing or hiding. See [](#sound).
 - No usage hints, list and grid positions, actions available or keyboard shown and hidden announcements. Kinds of control are still said, and pitch changes are on.
 
 Every other setting stays as it is. To change what BlackBerry mode sets, change the settings of the **BlackBerry mode** profile; see [](#profiles-change-settings). Turning BlackBerry mode off stops using the profile, and turning it on again uses the profile with your changes. To start again from the defaults, delete the profile. **Turn BlackBerry mode on or off**, under **Karsa** on the **Commands** screen, does the same from a gesture or a key, and also opens the dialog before turning it on.

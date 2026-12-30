@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ಕಂಪನ.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> ಕಂಪನಗಳು.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">ನಿಯಂತ್ರಣ ಶಬ್ದಗಳು ಮತ್ತು ಕಂಪನಗಳನ್ನು ಆನ್ ಮಾಡುತ್ತದೆ.</string>
-    <string name="sound_theme_control_sounds_off">ನಿಯಂತ್ರಣ ಶಬ್ದಗಳು ಮತ್ತು ಕಂಪನಗಳನ್ನು ಆಫ್ ಮಾಡುತ್ತದೆ.</string>
     <string name="sound_theme_use">ಈ ಥೀಮ್ ಬಳಸಿ</string>
     <string name="sound_theme_about">ಈ ಥೀಮ್ ಬಗ್ಗೆ</string>
     <string name="sound_theme_export">ಥೀಮ್ ಫೈಲ್ ಆಗಿ ಉಳಿಸಿ</string>

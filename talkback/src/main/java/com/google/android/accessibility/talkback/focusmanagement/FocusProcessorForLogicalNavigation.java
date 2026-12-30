@@ -712,6 +712,17 @@ public class FocusProcessorForLogicalNavigation {
             /* useInputFocusIfEmpty= */ false,
             /* requireEditable= */ false,
             /* isCurrent= */ Filter.node(TraversalTreeCache::holds));
+    if (isMoveToNextOrPreviousItem(navigationAction)
+        && service instanceof TalkBackService talkBack
+        && talkBack.getScreenRecognitionController() != null) {
+      var target = talkBack.getScreenRecognitionController().navigationTarget(
+          currentFocus == null ? null : currentFocus.getWindowId(), goesForward(navigationAction));
+      if (target != null && setAccessibilityFocusInternal(
+          AccessibilityNodeInfoCompat.wrap(target), navigationAction, eventId)) {
+        stoppedAtEdge = false;
+        return true;
+      }
+    }
     if (currentFocus == null
         && navigationAction.inputMode == INPUT_MODE_TOUCH
         && isMoveToNextOrPreviousItem(navigationAction)
@@ -9987,6 +9998,10 @@ public class FocusProcessorForLogicalNavigation {
       if (window == null || pictureInPictureOverlayIds.contains(window.getId())) {
         return false;
       }
+      if (!searchState.isUiVisible()) {
+        if (TalkBackService.isScreenRecognitionWindow(context, window)) return true;
+        if (TalkBackService.isReplacedByScreenRecognition(window)) return false;
+      }
       int type = AccessibilityWindowInfoUtils.getType(window);
       if (searchState.isUiVisible()) {
         return (isSearchOverlay(context, window)
@@ -10032,6 +10047,10 @@ public class FocusProcessorForLogicalNavigation {
         return false;
       }
 
+      if (!searchState.isUiVisible()) {
+        if (TalkBackService.isScreenRecognitionWindow(context, window)) return true;
+        if (TalkBackService.isReplacedByScreenRecognition(window)) return false;
+      }
       int type = AccessibilityWindowInfoUtils.getType(window);
       if (searchState.isUiVisible()) {
         return isSearchOverlay(context, window)

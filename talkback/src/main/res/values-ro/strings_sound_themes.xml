@@ -18,8 +18,6 @@
         <item quantity="few"><xliff:g id="count" example="13">%d</xliff:g> vibrații.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> de vibrații.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">Activează sunetele și vibrațiile de control.</string>
-    <string name="sound_theme_control_sounds_off">Oprește sunetele și vibrațiile de control.</string>
     <string name="sound_theme_use">Folosește această temă</string>
     <string name="sound_theme_about">Despre această temă</string>
     <string name="sound_theme_export">Salvează ca fișier de temă</string>

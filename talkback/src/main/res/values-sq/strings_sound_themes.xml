@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> dridhje.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> dridhje.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">Aktivizon tingujt dhe dridhjet e kontrollit.</string>
-    <string name="sound_theme_control_sounds_off">Çaktivizon tingujt e kontrollit dhe dridhjet.</string>
     <string name="sound_theme_use">Përdor këtë temë</string>
     <string name="sound_theme_about">Rreth kësaj teme</string>
     <string name="sound_theme_export">Ruaje si skedar teme</string>

@@ -98,11 +98,11 @@ public final class SeekBarDescription implements RoleDescription {
     if (!TextUtils.isEmpty(stateDescription)) {
       return stateDescription;
     }
-    return seekBarPercentText(event, node, context);
+    return rangeText(event, node, context);
   }
 
   /** Returns the seekbar percent description text. */
-  private static CharSequence seekBarPercentText(
+  public static CharSequence rangeText(
       AccessibilityEvent event, AccessibilityNodeInfoCompat node, Context context) {
     @Nullable RangeInfoCompat rangeInfo = node.getRangeInfo();
     float current = rangeInfo == null ? 0 : rangeInfo.getCurrent();

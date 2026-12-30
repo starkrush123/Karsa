@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> vibração.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> vibrações.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">Ativa os sons e as vibrações dos controles.</string>
-    <string name="sound_theme_control_sounds_off">Desativa os sons e as vibrações dos controles.</string>
     <string name="sound_theme_use">Usar este tema</string>
     <string name="sound_theme_about">Sobre este tema</string>
     <string name="sound_theme_export">Salvar como arquivo de tema</string>

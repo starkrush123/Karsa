@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> කම්පනය.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> කම්පන.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">පාලන ශබ්ද සහ කම්පන ක්‍රියාත්මක කරයි.</string>
-    <string name="sound_theme_control_sounds_off">පාලන ශබ්ද සහ කම්පන අක්‍රිය කරයි.</string>
     <string name="sound_theme_use">මෙම තේමාව භාවිතා කරන්න</string>
     <string name="sound_theme_about">මෙම තේමාව ගැන</string>
     <string name="sound_theme_export">තේමා ගොනුවක් ලෙස සුරකින්න</string>

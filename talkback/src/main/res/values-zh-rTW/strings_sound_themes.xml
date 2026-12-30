@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> 個震動。</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> 個震動。</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">開啟控制項的音效和震動。</string>
-    <string name="sound_theme_control_sounds_off">關閉控制項的音效和震動。</string>
     <string name="sound_theme_use">使用這個主題</string>
     <string name="sound_theme_about">關於這個主題</string>
     <string name="sound_theme_export">另存為主題檔案</string>

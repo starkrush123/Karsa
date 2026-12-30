@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> വൈബ്രേഷൻ.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> വൈബ്രേഷനുകൾ.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">നിയന്ത്രണ ശബ്ദങ്ങളും വൈബ്രേഷനുകളും ഓണാക്കുന്നു.</string>
-    <string name="sound_theme_control_sounds_off">നിയന്ത്രണ ശബ്ദങ്ങളും വൈബ്രേഷനുകളും ഓഫാക്കുന്നു.</string>
     <string name="sound_theme_use">ഈ തീം ഉപയോഗിക്കുക</string>
     <string name="sound_theme_about">ഈ തീമിനെക്കുറിച്ച്</string>
     <string name="sound_theme_export">ഒരു തീം ഫയലായി സേവ് ചെയ്യുക</string>

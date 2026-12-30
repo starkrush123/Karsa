@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.os.Looper
 import android.view.View
 import androidx.appcompat.widget.PopupMenu
-import com.google.android.accessibility.talkback.controlsounds.ControlSoundsSettings
 import com.google.android.accessibility.utils.preference.BasePreferencesActivity
 import org.junit.Assert.*
 import org.junit.Test
@@ -33,8 +32,7 @@ class ThemeDraftActivityTest {
     val activity = controller.get()
     val prefs = context.createDeviceProtectedStorageContext().getSharedPreferences(
       SoundThemes.draftPreferencesName(draft.id), android.content.Context.MODE_PRIVATE)
-    assertFalse(prefs.contains(ControlSoundsSettings.PREF_ON))
-    assertFalse(prefs.contains(ControlSoundsSettings.PREF_3D))
+    assertFalse(prefs.contains(SpatialAudio.PREF_3D))
     activity.onBackPressedDispatcher.onBackPressed()
     val dialog = ShadowDialog.getLatestDialog() as AlertDialog
     assertFalse(activity.isFinishing)
@@ -48,7 +46,7 @@ class ThemeDraftActivityTest {
     discard.getButton(android.content.DialogInterface.BUTTON_POSITIVE).performClick()
     shadowOf(Looper.getMainLooper()).idle()
     val fragment = activity.supportFragmentManager.findFragmentById(com.google.android.accessibility.utils.R.id.preference_root) as ThemeSoundsFragment
-    assertFalse(fragment.findPreference<androidx.preference.Preference>(ControlSoundsSettings.PREF_ON)!!.callChangeListener(true))
+    assertFalse(fragment.findPreference<androidx.preference.Preference>(SpatialAudio.PREF_3D)!!.callChangeListener("always"))
     fragment.executor.submit {}.get()
     shadowOf(Looper.getMainLooper()).idle()
     assertTrue(activity.isFinishing)

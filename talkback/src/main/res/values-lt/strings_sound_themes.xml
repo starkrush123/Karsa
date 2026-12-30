@@ -20,8 +20,6 @@
         <item quantity="many"><xliff:g id="count" example="13">%d</xliff:g> vibracijos.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> vibracijų.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">Įjungia valdymo garsus ir vibraciją.</string>
-    <string name="sound_theme_control_sounds_off">Išjungia valdymo garsus ir vibraciją.</string>
     <string name="sound_theme_use">Naudoti šią temą</string>
     <string name="sound_theme_about">Apie šią temą</string>
     <string name="sound_theme_export">Išsaugoti kaip temos failą</string>

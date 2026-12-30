@@ -82,19 +82,20 @@ class ScreenRecognitionOverlay(
   fun show(bounds: Rect, debugOutlines: Boolean) {
     if (bounds.isEmpty || windowManager == null) return
     showDebugOutlines = debugOutlines
-    overlayBounds = Rect(bounds)
     if (hostView != null) {
       updateBounds(bounds)
       hostView?.invalidate()
       return
     }
+    overlayBounds = Rect(bounds)
     val view = OverlayHostView(context)
     val layoutParams =
       WindowManager.LayoutParams().apply {
         type = WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY
         format = PixelFormat.TRANSLUCENT
         flags =
-          WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+          WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
             WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
             WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS
         gravity = Gravity.TOP or Gravity.START
@@ -112,7 +113,7 @@ class ScreenRecognitionOverlay(
       windowManager.addView(view, layoutParams)
       hostView = view
       params = layoutParams
-      touchable = true
+      touchable = false
     } catch (e: RuntimeException) {
       LogUtils.e(TAG, "Failed to attach Screen Recognition overlay: %s", e)
     }
@@ -138,7 +139,7 @@ class ScreenRecognitionOverlay(
   fun setTouchable(enabled: Boolean) {
     val view = hostView ?: return
     val lp = params ?: return
-    if (touchable == enabled) return
+    if (touchable == enabled || (enabled && elements.isEmpty())) return
     touchable = enabled
     lp.flags =
       if (enabled) {
@@ -159,7 +160,10 @@ class ScreenRecognitionOverlay(
   }
 
   fun setElements(newElements: List<VisualElement>) {
+    if (elements == newElements) return
+    val wasEmpty = elements.isEmpty()
     elements = newElements
+    if (wasEmpty || elements.isEmpty()) setTouchable(elements.isNotEmpty())
     hostView?.onElementsUpdated()
   }
 

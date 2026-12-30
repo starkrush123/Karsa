@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> чичиргээ.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> чичиргээ.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">Удирдлагын элементийн дуу, чичиргээг асаана.</string>
-    <string name="sound_theme_control_sounds_off">Удирдлагын элементийн дуу, чичиргээг унтраана.</string>
     <string name="sound_theme_use">Энэ дууны загварыг ашиглах</string>
     <string name="sound_theme_about">Энэ дууны загварын тухай</string>
     <string name="sound_theme_export">Загварын файл болгон хадгалах</string>

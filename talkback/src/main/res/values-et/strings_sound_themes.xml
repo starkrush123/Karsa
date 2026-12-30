@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> vibratsioon.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> vibratsiooni.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">Lülitab juhtelementide helid ja vibratsioonid sisse.</string>
-    <string name="sound_theme_control_sounds_off">Lülitab juhtelementide helid ja vibratsioonid välja.</string>
     <string name="sound_theme_use">Kasuta seda teemat</string>
     <string name="sound_theme_about">Teave selle teema kohta</string>
     <string name="sound_theme_export">Salvesta teemafailina</string>

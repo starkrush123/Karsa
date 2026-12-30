@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> அதிர்வு.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> அதிர்வுகள்.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">கட்டுப்பாட்டு ஒலிகள் மற்றும் அதிர்வுகளை இயக்குகிறது.</string>
-    <string name="sound_theme_control_sounds_off">கட்டுப்பாட்டு ஒலிகள் மற்றும் அதிர்வுகளை முடக்குகிறது.</string>
     <string name="sound_theme_use">இந்த தீமைப் பயன்படுத்து</string>
     <string name="sound_theme_about">இந்த தீம் பற்றி</string>
     <string name="sound_theme_export">தீம் கோப்பாக சேமிக்கவும்</string>

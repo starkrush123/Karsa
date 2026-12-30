@@ -17,7 +17,6 @@
 package com.google.android.accessibility.talkback.individualfeedback
 
 import android.content.Context
-import com.google.android.accessibility.talkback.controlsounds.ControlSounds
 
 /**
  * The vibration that goes with each sound. Every sound has its own vibration, and it plays even
@@ -40,11 +39,7 @@ object SoundVibrations {
       "popup_appeared" to "window_state",
     )
 
-  /**
-   * Sounds that play another sound's vibration, under that vibration's switch: a link control
-   * feels like a link in text. A theme's vibration for one of them replaces only its own.
-   */
-  private val SHARED_PATTERNS: Set<String> = setOf("control_link", "dialog_appeared", "popup_appeared")
+  private val SHARED_PATTERNS = setOf("dialog_appeared", "popup_appeared")
 
   /**
    * Vibrations without a sound that a sound theme can replace, by their names in theme.json, with
@@ -200,10 +195,7 @@ object SoundVibrations {
     ) +
       (1..8).associate { "radial_menu_$it" to "radial_menu_${it}_pattern" } +
       NavigationSounds.PATTERNS +
-      AgentSounds.NAMES.associateWith { "${it}_pattern" } +
-      ControlSounds.SOUNDS.keys.associateWith {
-        if (it in SHARED_PATTERNS) "hyperlink_pattern" else "${it}_pattern"
-      }
+      AgentSounds.NAMES.associateWith { "${it}_pattern" }
 
   /**
    * Vibration pattern resource IDs, by sound resource names, for the feedback controller. By name,

@@ -183,7 +183,7 @@ import com.google.android.accessibility.talkback.compositor.PreparedFocusSpeech;
 import com.google.android.accessibility.talkback.compositor.roledescription.RoleDescriptionExtractor.DescriptionOrder;
 import com.google.android.accessibility.talkback.contextmenu.ListMenuManager;
 import com.google.android.accessibility.talkback.controller.TelevisionNavigationController;
-import com.google.android.accessibility.talkback.controlsounds.ControlSoundsSettings;
+import com.google.android.accessibility.talkback.soundthemes.SpatialAudio;
 import com.google.android.accessibility.talkback.dictation.DictationSettings;
 import com.google.android.accessibility.talkback.dictation.RecognitionModelKeeper;
 import com.google.android.accessibility.talkback.dictation.KarsaDictation;
@@ -3024,6 +3024,12 @@ public class TalkBackService extends AccessibilityServiceCompat
     return screenRecognitionController;
   }
 
+  public static boolean isReplacedByScreenRecognition(AccessibilityWindowInfo window) {
+    return instance != null
+        && instance.screenRecognitionController != null
+        && instance.screenRecognitionController.replacesWindow(window.getId());
+  }
+
   /** Returns whether {@code window} is the active Screen Recognition overlay window. */
   public static boolean isScreenRecognitionWindow(
       Context context, AccessibilityWindowInfo window) {
@@ -5065,6 +5071,9 @@ public class TalkBackService extends AccessibilityServiceCompat
     reloadPreferences();
     updatePowerState();
     StallLog.onScreenChanged(isScreenInteractiveForEvents());
+    if (screenRecognitionController != null) {
+      screenRecognitionController.setSuspended(PauseController.isPaused());
+    }
     if (accelerometerGestures != null) {
       accelerometerGestures.setAllowed(!PauseController.isPaused());
     }
@@ -6018,21 +6027,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     feedbackController.setThemeVibrations(themeVibrations);
     // For the braille keyboard and direct touch, which play their own vibrations.
     ThemeVibrations.set(themeVibrations);
-    feedbackController.setSpatialMode(ControlSoundsSettings.spatialMode(prefs));
-    // A control's sound is asked for if it can be heard or felt, so with sound feedback off its
-    // vibration still tells what kind of control it is.
-    Set<Integer> heardControls =
-        ControlSoundsSettings.playingSounds(
-            prefs, auditoryEnabled, mutedSounds, soundTheme.silencedSoundNames());
-    Set<Integer> controlFeedback = new HashSet<>(heardControls);
-    controlFeedback.addAll(
-        ControlSoundsSettings.vibratingSounds(
-            prefs, hapticEnabled, mutedVibrations, soundTheme.unfelt()));
-    globalVariables.setControlSounds(
-        auditoryEnabled && ControlSoundsSettings.isOn(prefs),
-        controlFeedback,
-        heardControls,
-        ControlSoundsSettings.speakRoles(prefs));
+    feedbackController.setSpatialMode(SpatialAudio.spatialMode(prefs));
 
     if (audioDeviceRouter != null) {
       String audioOutputPref =
@@ -7722,7 +7717,7 @@ public class TalkBackService extends AccessibilityServiceCompat
       }
       @Nullable AccessibilityNodeInfo overlayRoot = null;
       if (type == AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY) {
-        if (ScreenElements.isElementWindow(window.getId())) {
+        if (ScreenElements.isElementWindow(window.getId()) || isScreenRecognitionWindow(this, window)) {
           continue;
         }
         overlayRoot = AccessibilityWindowInfoUtils.getRootWithoutPrefetch(window);

@@ -1,23 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="title_pref_control_sounds">ထိန်းချုပ်ကိရိယာ အသံနှင့် တုန်ခါမှုများ</string>
-    <string name="title_pref_control_sounds_speak_roles">ထိန်းချုပ်ကိရိယာ အမျိုးအစားကိုလည်း ပြောရန်</string>
     <string name="title_pref_control_sounds_3d">3D အသံ</string>
     <string name="pref_control_sounds_3d_headphones">နားကြပ်တွေနဲ့</string>
     <string name="pref_control_sounds_3d_always">အမြဲတမ်း</string>
     <string name="pref_control_sounds_3d_never">မသုံးပါ၊ ဘယ်နှင့်ညာသာ</string>
-    <string name="individual_sound_control_button">ထိန်းချုပ်ကိရိယာ အသံ: ခလုတ်</string>
-    <string name="individual_sound_control_checkbox">ထိန်းချုပ်ကိရိယာ အသံ: အမှတ်ခြစ်ကွက်</string>
-    <string name="individual_sound_control_radio_button">ထိန်းချုပ်ကိရိယာ အသံ- ရွေးချယ်ခလုတ်</string>
-    <string name="individual_sound_control_edit_text">ထိန်းချုပ်ကိရိယာ အသံ: တည်းဖြတ်အကွက်</string>
-    <string name="individual_sound_control_combo_box">ထိန်းချုပ်ကိရိယာ အသံ- ဆွဲချစာရင်း</string>
-    <string name="individual_sound_control_slider">ထိန်းချုပ်ကိရိယာ အသံ: ဆလိုက်ဒါ</string>
-    <string name="individual_sound_control_link">ထိန်းချုပ်ကိရိယာ အသံ: လင့်ခ်</string>
-    <string name="individual_sound_control_image">ထိန်းချုပ်ကိရိယာ အသံ: ရုပ်ပုံ</string>
-    <string name="individual_sound_control_clock">ထိန်းချုပ်ကိရိယာ အသံ: နာရီ</string>
-    <string name="individual_sound_control_tab">ထိန်းချုပ်ကိရိယာ အသံ: တက်ဘ်</string>
-    <string name="individual_sound_control_menu_item">ထိန်းချုပ်ကိရိယာ အသံ: မီနူး အကြောင်းအရာ</string>
-    <string name="individual_sound_control_list_item">ထိန်းချုပ်ကိရိယာ အသံ: စာရင်းပါ အကြောင်းအရာ</string>
-    <string name="individual_sound_control_tree_item">ထိန်းချုပ်ကိရိယာ အသံ- ဖွဲ့စည်းပုံ အကြောင်းအရာ</string>
     <string name="pref_control_sounds_3d_headphones_centred">နားကြပ်ဖြင့်၊ မဟုတ်ပါက အလယ်တွင်</string>
 </resources>

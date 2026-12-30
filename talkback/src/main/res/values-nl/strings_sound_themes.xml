@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> trilling.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> trillingen.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">Schakelt bedieningsgeluiden en trillingen in.</string>
-    <string name="sound_theme_control_sounds_off">Schakelt bedieningsgeluiden en trillingen uit.</string>
     <string name="sound_theme_use">Dit thema gebruiken</string>
     <string name="sound_theme_about">Over dit thema</string>
     <string name="sound_theme_export">Opslaan als themabestand</string>

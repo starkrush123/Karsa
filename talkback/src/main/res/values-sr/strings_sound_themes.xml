@@ -18,8 +18,6 @@
         <item quantity="few"><xliff:g id="count" example="13">%d</xliff:g> вибрације.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> вибрација.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">Укључује контролне звукове и вибрације.</string>
-    <string name="sound_theme_control_sounds_off">Искључује контролне звукове и вибрације.</string>
     <string name="sound_theme_use">Користи ову тему</string>
     <string name="sound_theme_about">О овој теми</string>
     <string name="sound_theme_export">Сачувај као датотеку теме</string>

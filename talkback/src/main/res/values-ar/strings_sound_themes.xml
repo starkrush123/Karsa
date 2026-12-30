@@ -24,8 +24,6 @@
         <item quantity="many"><xliff:g id="count" example="13">%d</xliff:g> اهتزازًا.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> اهتزاز.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">يفعّل أصوات عناصر التحكّم واهتزازاتها.</string>
-    <string name="sound_theme_control_sounds_off">يوقف أصوات عناصر التحكّم واهتزازاتها.</string>
     <string name="sound_theme_use">استخدام هذا المظهر</string>
     <string name="sound_theme_about">لمحة عن هذا المظهر</string>
     <string name="sound_theme_export">الحفظ كملف مظهر</string>

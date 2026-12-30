@@ -3072,6 +3072,7 @@
     <string name="screen_recognition_title">Pengenalan layar</string>
     <string name="screen_recognition_overlay_title">Lapisan pengenalan layar</string>
     <string name="screen_recognition_refresh_title">Muat ulang pengenalan layar</string>
+    <string name="screen_recognition_failed">Karsa tidak dapat mengenali layar ini</string>
     <string name="screen_recognition_turned_on">Pengenalan layar aktif</string>
     <string name="screen_recognition_turned_off">Pengenalan layar nonaktif</string>
     <string name="screen_recognition_no_app">Tidak ada aplikasi untuk pengenalan layar</string>
@@ -3108,8 +3109,6 @@
         <item>Normal (8%)</item>
         <item>Besar (20%)</item>
     </string-array>
-    <string name="title_pref_screen_recognition_periodic_refresh">Pindai ulang saat diam</string>
-    <string name="summary_pref_screen_recognition_periodic_refresh">Periksa perubahan visual setiap 2,5 detik saat aplikasi tidak mengirim pembaruan</string>
     <string name="title_pref_screen_recognition_debug_outlines">Tampilkan garis kotak deteksi</string>
     <string name="summary_pref_screen_recognition_debug_outlines">Gambar kotak tipis berwarna di sekitar kontrol dan pegangan slider</string>
     <string name="screen_recognition_models_category">Model offline</string>

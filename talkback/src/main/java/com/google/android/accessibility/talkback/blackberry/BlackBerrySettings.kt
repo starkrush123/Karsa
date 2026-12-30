@@ -19,7 +19,6 @@ package com.google.android.accessibility.talkback.blackberry
 import android.content.Context
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.backup.SettingsBackup
-import com.google.android.accessibility.talkback.controlsounds.ControlSoundsSettings
 import com.google.android.accessibility.talkback.gesture.GestureLayout
 import com.google.android.accessibility.talkback.keyboard.KeyboardPhones
 import com.google.android.accessibility.talkback.keyboard.Keymap
@@ -48,8 +47,6 @@ object BlackBerrySettings {
       }
       if (themeId != null) {
         put(SoundThemes.PREF_ACTIVE, themeId)
-        put(ControlSoundsSettings.PREF_ON, false)
-        put(ControlSoundsSettings.PREF_SPEAK_ROLES, true)
       }
       put(context.getString(R.string.pref_a11y_hints_key), false)
       put(context.getString(R.string.pref_speak_container_element_positions_key), false)

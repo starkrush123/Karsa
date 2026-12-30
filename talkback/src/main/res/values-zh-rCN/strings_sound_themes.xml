@@ -21,9 +21,7 @@
     <!-- Sound themes: how many vibrations a theme has, after how many sounds. [CHAR LIMIT=NONE] -->
     <plurals name="sound_theme_vibrations"><item quantity="other">%d 种振动。</item></plurals>
     <!-- Sound themes: said of a theme that turns control sounds and vibrations on. [CHAR LIMIT=NONE] -->
-    <string name="sound_theme_control_sounds_on">会打开控件声音和振动。</string>
     <!-- Sound themes: said of a theme that turns control sounds and vibrations off. [CHAR LIMIT=NONE] -->
-    <string name="sound_theme_control_sounds_off">会关闭控件声音和振动。</string>
 
     <!-- Sound themes: choice that puts a theme in use. [CHAR LIMIT=50] -->
     <!-- Sound themes: choice that tells who made a theme and what it has. [CHAR LIMIT=50] -->

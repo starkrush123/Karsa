@@ -47,7 +47,7 @@ import com.google.android.accessibility.talkback.compositor.EventInterpretation;
 import com.google.android.accessibility.talkback.compositor.GlobalVariables;
 import com.google.android.accessibility.talkback.compositor.roledescription.SamsungNotificationDescription;
 import com.google.android.accessibility.talkback.compositor.roledescription.TreeNodesDescription;
-import com.google.android.accessibility.talkback.controlsounds.ControlSounds;
+import com.google.android.accessibility.talkback.soundthemes.SpatialAudio;
 import com.google.android.accessibility.talkback.eventprocessor.ProcessorPhoneticLetters;
 import com.google.android.accessibility.talkback.feedbackpolicy.ScreenFeedbackManager;
 import com.google.android.accessibility.talkback.focusmanagement.ColumnWrap;
@@ -130,37 +130,14 @@ public final class EventTypeViewAccessibilityFocusedFeedbackRule {
     boolean isEventNavigateByUser = accessibilityFocusEventInterpretation.getIsNavigateByUser();
     boolean isDeviceScreenNoTouch = globalVariables.isDeviceScreenNoTouch();
 
-    // With control sounds on, the focus and list sounds come from where the focus lands, and a
-    // control sound takes the place of the focus sound. Moving into or out of a list plays the list
-    // sound and the control sound together, with the control's vibration. A control sound that the
-    // theme only gives a vibration leaves the focus or list sound in place, and its vibration takes
-    // the place of theirs. Only while a control sound is heard or felt is the kind of control left
-    // out of the speech.
     int earcon = earcon(srcNode, globalVariables);
     int haptic = haptic(srcNode);
-    boolean earconVibrates = true;
     float[] earconPosition = null;
     int secondEarcon = -1;
     boolean isFocusSound = earcon == R.raw.focus || earcon == R.raw.focus_actionable;
     boolean isListSound = earcon == R.raw.chime_up || earcon == R.raw.chime_down;
-    if (globalVariables.areControlSoundsOn() && (isFocusSound || isListSound)) {
-      earconPosition = ControlSounds.screenPosition(srcNode, context);
-    }
     if (isFocusSound || isListSound) {
-      int controlSound = globalVariables.getControlSoundForFocus(srcNode);
-      if (controlSound != 0) {
-        if (globalVariables.isControlSoundHeard(controlSound)) {
-          if (isFocusSound) {
-            earcon = controlSound;
-          } else {
-            secondEarcon = controlSound;
-          }
-        } else {
-          haptic = controlSound;
-          earconVibrates = false;
-        }
-        globalVariables.setRoleSoundOfFocus(controlSound);
-      }
+      earconPosition = SpatialAudio.screenPosition(srcNode, context);
     }
 
     // Moving to another row of a grid plays its sound with the focus sound, and its vibration in
@@ -170,14 +147,12 @@ public final class EventTypeViewAccessibilityFocusedFeedbackRule {
     if (columnWrap == ColumnWrap.EDGE) {
       // Focus stayed on the first or last item: the end sound and its vibration play alone.
       earcon = columnWrapSound;
-      secondEarcon = -1;
       earconPosition = null;
-      earconVibrates = true;
       haptic = -1;
     } else if (columnWrapSound != 0) {
       if (earcon == -1) {
         earcon = columnWrapSound;
-      } else if (secondEarcon == -1) {
+      } else {
         secondEarcon = columnWrapSound;
       }
     }
@@ -203,25 +178,20 @@ public final class EventTypeViewAccessibilityFocusedFeedbackRule {
             : -1;
 
     // TYPE_VIEW_HOVER_ENTER handled the feedback in this case.
-    CharSequence ttsOutput;
-    try {
-      ttsOutput =
-          shouldEarlyAnnounceForLiftToType(context)
-                  && isEqualsToLastHoverEnterKeyboardEventNode(eventOptions.eventInterpretation)
-              ? ""
-              : viewAccessibilityFocusedDescription(
-                  eventOptions.eventObject,
-                  srcNode,
-                  isEventNavigateByUser,
-                  context,
-                  imageContents,
-                  globalVariables,
-                  processorPhoneticLetters,
-                  treeNodesDescription,
-                  focusTransition);
-    } finally {
-      globalVariables.setRoleSoundOfFocus(0);
-    }
+    CharSequence ttsOutput =
+        shouldEarlyAnnounceForLiftToType(context)
+                && isEqualsToLastHoverEnterKeyboardEventNode(eventOptions.eventInterpretation)
+            ? ""
+            : viewAccessibilityFocusedDescription(
+                eventOptions.eventObject,
+                srcNode,
+                isEventNavigateByUser,
+                context,
+                imageContents,
+                globalVariables,
+                processorPhoneticLetters,
+                treeNodesDescription,
+                focusTransition);
 
     LogUtils.v(
         TAG,
@@ -254,7 +224,6 @@ public final class EventTypeViewAccessibilityFocusedFeedbackRule {
         .setActionsEarconAfterSpeech(globalVariables.isActionsSoundAfterSpeech())
         .setEarconX(earconPosition == null ? -1 : earconPosition[0])
         .setEarconY(earconPosition == null ? -1 : earconPosition[1])
-        .setEarconVibrates(earconVibrates)
         .setHaptic(haptic)
         .setInlineFormatting(
             supportInlineFormatting(srcNode, accessibilityFocusEventInterpretation))

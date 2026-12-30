@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g>টি ভাইব্রেশন।</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g>টি ভাইব্রেশন।</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">কন্ট্রোল সাউন্ড ও ভাইব্রেশন চালু করে।</string>
-    <string name="sound_theme_control_sounds_off">কন্ট্রোল সাউন্ড ও ভাইব্রেশন বন্ধ করে।</string>
     <string name="sound_theme_use">এই থিম ব্যবহার করুন</string>
     <string name="sound_theme_about">এই থিম সম্পর্কে</string>
     <string name="sound_theme_export">থিম ফাইল হিসেবে সেভ করুন</string>

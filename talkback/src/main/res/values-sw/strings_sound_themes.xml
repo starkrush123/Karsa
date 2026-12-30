@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> mtetemo.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> mitetemo.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">Huwasha sauti za udhibiti na mitetemo.</string>
-    <string name="sound_theme_control_sounds_off">Huzima sauti za udhibiti na mitetemo.</string>
     <string name="sound_theme_use">Tumia mandhari haya</string>
     <string name="sound_theme_about">Kuhusu mandhari haya</string>
     <string name="sound_theme_export">Hifadhi kama faili ya mandhari</string>

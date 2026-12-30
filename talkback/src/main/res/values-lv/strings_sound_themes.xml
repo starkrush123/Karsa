@@ -18,8 +18,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> vibrācija.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> vibrācijas.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">Ieslēdz vadības skaņas un vibrācijas.</string>
-    <string name="sound_theme_control_sounds_off">Izslēdz vadības skaņas un vibrācijas.</string>
     <string name="sound_theme_use">Izmantot šo motīvu</string>
     <string name="sound_theme_about">Par šo tēmu</string>
     <string name="sound_theme_export">Saglabāt kā motīva failu</string>

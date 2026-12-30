@@ -6855,6 +6855,7 @@
   <!-- Command title to re-scan the current screen with Screen Recognition. [CHAR LIMIT=NONE] -->
   <string name="screen_recognition_refresh_title" tools:ignore="MissingTranslation">Refresh screen recognition</string>
   <!-- Spoken when Screen Recognition turns on for the current app. [CHAR LIMIT=NONE] -->
+  <string name="screen_recognition_failed" tools:ignore="MissingTranslation">Could not recognize this screen</string>
   <string name="screen_recognition_turned_on" tools:ignore="MissingTranslation">Screen recognition on</string>
   <!-- Spoken when Screen Recognition turns off for the current app. [CHAR LIMIT=NONE] -->
   <string name="screen_recognition_turned_off" tools:ignore="MissingTranslation">Screen recognition off</string>
@@ -6907,8 +6908,6 @@
     <item>Normal (8%)</item>
     <item>Coarse (20%)</item>
   </string-array>
-  <string name="title_pref_screen_recognition_periodic_refresh" tools:ignore="MissingTranslation">Refresh while idle</string>
-  <string name="summary_pref_screen_recognition_periodic_refresh" tools:ignore="MissingTranslation">Check for visual changes every 2.5 seconds when the app does not send updates</string>
   <string name="title_pref_screen_recognition_debug_outlines" tools:ignore="MissingTranslation">Show recognized outlines</string>
   <string name="summary_pref_screen_recognition_debug_outlines" tools:ignore="MissingTranslation">Draw thin colored boxes around detected controls and slider handles</string>
   <string name="screen_recognition_models_category" tools:ignore="MissingTranslation">Offline models</string>

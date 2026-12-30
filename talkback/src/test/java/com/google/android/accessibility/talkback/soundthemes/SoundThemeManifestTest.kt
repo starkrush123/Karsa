@@ -45,9 +45,7 @@ class SoundThemeManifestTest {
     assertEquals("Unspoken", manifest.name)
     assertEquals("Bryan Smart", manifest.author)
     assertEquals("GPL-2.0", manifest.license)
-    assertEquals(true, manifest.controlSounds)
     assertEquals("always", manifest.audio3d)
-    assertEquals(false, manifest.speakRoles)
     assertTrue(manifest.warnings.isEmpty())
   }
 
@@ -62,19 +60,15 @@ class SoundThemeManifestTest {
   fun missingSettingsAreLeftToTheDefaults() {
     val manifest = parse("{}")
     assertEquals("fallback", manifest.name)
-    assertNull(manifest.controlSounds)
     assertNull(manifest.audio3d)
-    assertNull(manifest.speakRoles)
   }
 
   @Test
   fun badSettingsAreWarnedAboutAndLeftOut() {
     val manifest =
       parse("""{"settings": {"control_sounds": "yes", "3d_audio": "loud", "speak_roles": 1}}""")
-    assertNull(manifest.controlSounds)
     assertNull(manifest.audio3d)
-    assertNull(manifest.speakRoles)
-    assertEquals(3, manifest.warnings.size)
+    assertEquals(1, manifest.warnings.size)
   }
 
   @Test
@@ -133,14 +127,14 @@ class SoundThemeManifestTest {
       parse(
         """
         {"vibrations": {"focus": {"pattern": [0, 20]}, "beep": {"pattern": [0, 20]},
-                        "tick": {"pattern": []}, "control_button": "none"}}
+                        "tick": {"pattern": []}, "complete": "none"}}
         """
       )
-    assertEquals(setOf("focus", "control_button"), manifest.vibrations.keys)
+    assertEquals(setOf("focus", "complete"), manifest.vibrations.keys)
     assertEquals(2, manifest.warnings.size)
     val patterns = manifest.vibrationPatterns()
     assertArrayEquals(intArrayOf(0, 20), patterns["focus"])
-    assertEquals(0, patterns.getValue("control_button").size)
+    assertEquals(0, patterns.getValue("complete").size)
   }
 
   @Test
@@ -156,7 +150,6 @@ class SoundThemeManifestTest {
     val again = parse(manifest.toJson())
     assertEquals(manifest.name, again.name)
     assertEquals(manifest.author, again.author)
-    assertEquals(false, again.controlSounds)
     assertEquals("never", again.audio3d)
     assertEquals(manifest.vibrations.keys, again.vibrations.keys)
     assertArrayEquals(

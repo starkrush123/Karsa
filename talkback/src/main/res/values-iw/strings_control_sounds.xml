@@ -1,23 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="title_pref_control_sounds">צלילים ורטט של פקדים</string>
-    <string name="title_pref_control_sounds_speak_roles">הקראת סוג הפקד בכל זאת</string>
     <string name="title_pref_control_sounds_3d">אודיו תלת מימד</string>
     <string name="pref_control_sounds_3d_headphones">עם אוזניות</string>
     <string name="pref_control_sounds_3d_always">תמיד</string>
     <string name="pref_control_sounds_3d_never">אף פעם, רק שמאל וימין</string>
-    <string name="individual_sound_control_button">צליל פקד: כפתור</string>
-    <string name="individual_sound_control_checkbox">צליל פקד: תיבת סימון</string>
-    <string name="individual_sound_control_radio_button">צליל פקד: כפתור בחירה</string>
-    <string name="individual_sound_control_edit_text">צליל פקד: שדה עריכה</string>
-    <string name="individual_sound_control_combo_box">צליל פקד: רשימה נפתחת</string>
-    <string name="individual_sound_control_slider">צליל פקד: מחוון</string>
-    <string name="individual_sound_control_link">צליל פקד: קישור</string>
-    <string name="individual_sound_control_image">צליל פקד: תמונה</string>
-    <string name="individual_sound_control_clock">צליל פקד: שעון</string>
-    <string name="individual_sound_control_tab">צליל פקד: לשונית</string>
-    <string name="individual_sound_control_menu_item">צליל פקד: פריט בתפריט</string>
-    <string name="individual_sound_control_list_item">צליל פקד: פריט רשימה</string>
-    <string name="individual_sound_control_tree_item">צליל פקד: פריט עץ</string>
     <string name="pref_control_sounds_3d_headphones_centred">עם אוזניות, אחרת במרכז</string>
 </resources>

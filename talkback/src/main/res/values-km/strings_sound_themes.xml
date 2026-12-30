@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> រំញ័រ។</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> រំញ័រ។</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">បើកសំឡេង និងរំញ័ររបស់ធាតុបញ្ជា។</string>
-    <string name="sound_theme_control_sounds_off">បិទសំឡេង និងរំញ័ររបស់ធាតុបញ្ជា។</string>
     <string name="sound_theme_use">ប្រើរចនាប័ទ្មនេះ</string>
     <string name="sound_theme_about">អំពីរចនាប័ទ្មនេះ</string>
     <string name="sound_theme_export">រក្សាទុកជាឯកសាររចនាប័ទ្ម</string>

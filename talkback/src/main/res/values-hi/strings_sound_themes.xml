@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> वाइब्रेशन.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> वाइब्रेशन.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">कंट्रोल की आवाज़ें और वाइब्रेशन चालू करती है.</string>
-    <string name="sound_theme_control_sounds_off">कंट्रोल की आवाज़ें और वाइब्रेशन बंद करती है.</string>
     <string name="sound_theme_use">यह थीम इस्तेमाल करें</string>
     <string name="sound_theme_about">इस थीम के बारे में</string>
     <string name="sound_theme_export">थीम फ़ाइल के तौर पर सेव करें</string>

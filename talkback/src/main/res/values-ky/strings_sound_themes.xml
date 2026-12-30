@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> титирөө.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> титирөө.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">Башкаруу үндөрүн жана титирөөнү күйгүзөт.</string>
-    <string name="sound_theme_control_sounds_off">Башкаруу үндөрүн жана титирөөнү өчүрөт.</string>
     <string name="sound_theme_use">Бул теманы колдонуу</string>
     <string name="sound_theme_about">Бул тема жөнүндө</string>
     <string name="sound_theme_export">Тема файлы катары сактоо</string>

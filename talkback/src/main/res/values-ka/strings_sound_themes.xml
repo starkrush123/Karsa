@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ვიბრაცია.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> ვიბრაცია.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">ჩართავს მართვის ელემენტების ხმებს და ვიბრაციას.</string>
-    <string name="sound_theme_control_sounds_off">გამორთავს მართვის ელემენტების ხმებს და ვიბრაციას.</string>
     <string name="sound_theme_use">ამ თემის გამოყენება</string>
     <string name="sound_theme_about">ამ თემის შესახებ</string>
     <string name="sound_theme_export">თემის ფაილად შენახვა</string>

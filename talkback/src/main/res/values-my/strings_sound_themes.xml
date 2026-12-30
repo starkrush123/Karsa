@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> တုန်ခါမှု။</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> တုန်ခါမှုများ။</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">ထိန်းချုပ်မှု အသံများနှင့် တုန်ခါမှုများကို ဖွင့်သည်။</string>
-    <string name="sound_theme_control_sounds_off">ထိန်းချုပ်မှု အသံများနှင့် တုန်ခါမှုများကို ပိတ်သည်။</string>
     <string name="sound_theme_use">ဤ အပြင်အဆင်ကို အသုံးပြုရန်</string>
     <string name="sound_theme_about">ဤ အပြင်အဆင်အကြောင်း</string>
     <string name="sound_theme_export">အပြင်အဆင်ဖိုင်အဖြစ် သိမ်းရန်</string>

@@ -172,25 +172,10 @@
   <string name="template_brightness_changed">Jasność <xliff:g id="percent">%1$d</xliff:g> procent.</string>
   <string name="brightness_needs_permission">Zezwól na zmianę ustawień systemowych, aby regulować jasność.</string>
   <string name="brightness_adaptive_on">Wyłącz jasność adaptacyjną, aby ustawić ją ręcznie.</string>
-  <string name="title_pref_control_sounds">Dźwięki i wibracje kontrolek</string>
-  <string name="title_pref_control_sounds_speak_roles">Nadal odczytuj typ kontrolki</string>
   <string name="title_pref_control_sounds_3d">Dźwięk przestrzenny 3D</string>
   <string name="pref_control_sounds_3d_headphones">Podczas używania słuchawek</string>
   <string name="pref_control_sounds_3d_always">Zawsze</string>
   <string name="pref_control_sounds_3d_never">Nigdy, tylko lewy i prawy kanał</string>
-  <string name="individual_sound_control_button">Dźwięk kontrolki: przycisk</string>
-  <string name="individual_sound_control_checkbox">Dźwięk kontrolki: pole wyboru</string>
-  <string name="individual_sound_control_radio_button">Dźwięk kontrolki: przycisk opcji</string>
-  <string name="individual_sound_control_edit_text">Dźwięk kontrolki: pole edycji</string>
-  <string name="individual_sound_control_combo_box">Dźwięk kontrolki: lista rozwijana</string>
-  <string name="individual_sound_control_slider">Dźwięk kontrolki: suwak</string>
-  <string name="individual_sound_control_link">Dźwięk kontrolki: link</string>
-  <string name="individual_sound_control_image">Dźwięk kontrolki: obraz</string>
-  <string name="individual_sound_control_clock">Dźwięk kontrolki: zegar</string>
-  <string name="individual_sound_control_tab">Dźwięk kontrolki: karta</string>
-  <string name="individual_sound_control_menu_item">Dźwięk kontrolki: pozycja menu</string>
-  <string name="individual_sound_control_list_item">Dźwięk kontrolki: element listy</string>
-  <string name="individual_sound_control_tree_item">Dźwięk kontrolki: element drzewa</string>
   <string name="direct_touch_on">Dotyk bezpośredni włączony</string>
   <string name="direct_touch_off">Dotyk bezpośredni wyłączony</string>
   <string name="direct_touch_tile_label">Dotyk bezpośredni</string>
@@ -469,8 +454,6 @@
     <item quantity="many"><xliff:g id="count" example="13">%d</xliff:g> wzorów wibracji.</item>
     <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> wzorów wibracji.</item>
   </plurals>
-  <string name="sound_theme_control_sounds_on">Włącza dźwięki i wibracje kontrolek.</string>
-  <string name="sound_theme_control_sounds_off">Wyłącza dźwięki i wibracje kontrolek.</string>
   <string name="sound_theme_use">Użyj tego tematu</string>
   <string name="sound_theme_about">Informacje o temacie</string>
   <string name="sound_theme_export">Zapisz jako plik tematu</string>

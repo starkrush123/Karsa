@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> vibration.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> vibration.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">Ino-on ang mga tunog at vibration ng kontrol.</string>
-    <string name="sound_theme_control_sounds_off">Ino-off ang mga tunog at vibration ng kontrol.</string>
     <string name="sound_theme_use">Gamitin ang temang ito</string>
     <string name="sound_theme_about">Tungkol sa temang ito</string>
     <string name="sound_theme_export">I-save bilang theme file</string>

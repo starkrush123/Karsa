@@ -182,7 +182,6 @@ class BlackBerryModeTest {
     val manifest = SoundThemeManifest.parse(text, SoundThemes.VIBRATION_NAMES, "BlackBerry", SoundThemes.SOUND_KEYS)
     assertEquals("BlackBerry", manifest.name)
     assertEquals(emptyList<String>(), manifest.warnings)
-    assertEquals(false, manifest.controlSounds)
   }
 
   @Test

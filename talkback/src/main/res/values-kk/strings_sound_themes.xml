@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> діріл.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> діріл.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">Басқару дыбыстары мен дірілдерді қосады.</string>
-    <string name="sound_theme_control_sounds_off">Басқару дыбыстары мен дірілдерді өшіреді.</string>
     <string name="sound_theme_use">Осы тақырыпты пайдалану</string>
     <string name="sound_theme_about">Осы тақырып туралы</string>
     <string name="sound_theme_export">Тақырып файлы ретінде сақтау</string>

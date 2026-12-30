@@ -174,6 +174,8 @@ On phones and tablets running Android 11 and later, Screen recognition reads app
 
 To turn Screen recognition on or off for the app in front, pick **Screen recognition** from your reading controls and swipe up or down. Karsa remembers your choice for each app and turns it back on when you return to that app. You can also assign the **Screen recognition** and **Refresh screen recognition** commands in your gesture or keyboard settings.
 
+Karsa scans again one second after the app stops reporting changes. If the screen changes without an update from the app, use **Refresh screen recognition**.
+
 While Screen recognition is on:
 
 - Explore by touch and swipe left or right to move across recognized items inside the app window. Status bars, navigation buttons, and the keyboard stay outside the overlay.
@@ -189,7 +191,6 @@ Open **Navigation and touch** > **Screen recognition** to configure:
 - **UI detector model**: choose between **Accurate (10 roles, 38 MB)** and **Fast (20 MB)**.
 - **Label unlabeled icons**: use the optional offline icon model when downloaded.
 - **Slider step size**: choose **Fine (2%)**, **Normal (8%)**, or **Coarse (20%)**.
-- **Refresh while idle**: check for visual changes every 2.5 seconds when the app sends no updates.
 - **Show recognized outlines**: draw thin colored boxes around detected controls and slider handles for troubleshooting.
 - **Offline models**: download, cancel, or remove the detector and icon label models. Without downloaded models, Karsa still detects text and visual sliders.
 - **Enabled apps**: view and turn off apps where Screen recognition is active.

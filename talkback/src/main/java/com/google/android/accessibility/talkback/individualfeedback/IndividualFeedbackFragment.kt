@@ -163,7 +163,6 @@ class IndividualFeedbackFragment : TalkbackBaseFragment() {
 
   private fun playVibration(context: Context, item: FeedbackItem) {
     val vibrator = context.getSystemService(Vibrator::class.java) ?: return
-    // The theme in use may replace the vibration, as it can give control sounds theirs.
     val switch = item.resourceNames.first()
     val themeVibrations = SoundThemes.feedback(context, prefs).vibrations
     val themePattern =

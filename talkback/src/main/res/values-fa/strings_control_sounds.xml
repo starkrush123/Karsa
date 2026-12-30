@@ -1,23 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="title_pref_control_sounds">صداها و لرزش‌های کنترل‌ها</string>
-    <string name="title_pref_control_sounds_speak_roles">نوع کنترل همچنان گفته شود</string>
     <string name="title_pref_control_sounds_3d">صدای سه‌بعدی</string>
     <string name="pref_control_sounds_3d_headphones">با هدفون</string>
     <string name="pref_control_sounds_3d_always">همیشه</string>
     <string name="pref_control_sounds_3d_never">هرگز، فقط چپ و راست</string>
-    <string name="individual_sound_control_button">صدای کنترل: دکمه</string>
-    <string name="individual_sound_control_checkbox">صدای کنترل: چارگوش انتخاب</string>
-    <string name="individual_sound_control_radio_button">صدای کنترل: دکمه رادیویی</string>
-    <string name="individual_sound_control_edit_text">صدای کنترل: فیلد ویرایش</string>
-    <string name="individual_sound_control_combo_box">صدای کنترل: فهرست کشویی</string>
-    <string name="individual_sound_control_slider">صدای کنترل: لغزنده</string>
-    <string name="individual_sound_control_link">صدای کنترل: پیوند</string>
-    <string name="individual_sound_control_image">صدای کنترل: تصویر</string>
-    <string name="individual_sound_control_clock">صدای کنترل: ساعت</string>
-    <string name="individual_sound_control_tab">صدای کنترل: برگه</string>
-    <string name="individual_sound_control_menu_item">صدای کنترل: مورد منو</string>
-    <string name="individual_sound_control_list_item">صدای کنترل: مورد فهرست</string>
-    <string name="individual_sound_control_tree_item">صدای کنترل: مورد درختی</string>
     <string name="pref_control_sounds_3d_headphones_centred">با هدفون، در غیر این صورت در مرکز</string>
 </resources>

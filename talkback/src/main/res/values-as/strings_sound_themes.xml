@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g>টা কম্পন।</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g>টা কম্পন।</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">নিয়ন্ত্ৰণৰ ধ্বনি আৰু কম্পন অন কৰে।</string>
-    <string name="sound_theme_control_sounds_off">নিয়ন্ত্ৰণৰ ধ্বনি আৰু কম্পন অফ কৰে।</string>
     <string name="sound_theme_use">এই থীমটো ব্যৱহাৰ কৰক</string>
     <string name="sound_theme_about">এই থীমটোৰ বিষয়ে</string>
     <string name="sound_theme_export">থীম ফাইল হিচাপে ছেভ কৰক</string>

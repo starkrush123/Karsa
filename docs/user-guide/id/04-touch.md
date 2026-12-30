@@ -174,6 +174,8 @@ Di ponsel dan tablet dengan Android 11 ke atas, Pengenalan layar membantu membac
 
 Untuk menyalakan atau mematikan Pengenalan layar pada aplikasi yang sedang terbuka, pilih **Pengenalan layar** di kontrol pembacaan lalu geser ke atas atau bawah. Karsa mengingat pilihan Anda per aplikasi dan menyalakannya kembali saat Anda kembali ke aplikasi tersebut. Anda juga dapat menetapkan perintah **Pengenalan layar** dan **Muat ulang pengenalan layar** pada setelan gestur atau keyboard.
 
+Karsa memindai ulang satu detik setelah aplikasi berhenti melaporkan perubahan. Jika layar berubah tanpa pemberitahuan dari aplikasi, gunakan **Muat ulang pengenalan layar**.
+
 Saat Pengenalan layar aktif:
 
 - Jelajahi dengan sentuhan atau geser kiri dan kanan untuk berpindah antar elemen yang dikenali di dalam jendela aplikasi. Bilah status, tombol navigasi, dan keyboard tetap berada di luar lapisan.
@@ -189,7 +191,6 @@ Buka **Navigasi dan sentuhan** > **Pengenalan layar** untuk mengatur:
 - **Model detektor UI**: pilih antara **Akurat (10 peran, 38 MB)** atau **Cepat (20 MB)**.
 - **Beri label ikon tanpa teks**: gunakan model ikon offline opsional bila sudah diunduh.
 - **Ukuran langkah slider**: pilih **Halus (2%)**, **Normal (8%)**, atau **Besar (20%)**.
-- **Pindai ulang saat diam**: periksa perubahan visual setiap 2,5 detik saat aplikasi tidak mengirim pembaruan.
 - **Tampilkan garis kotak deteksi**: gambar kotak tipis berwarna di sekitar kontrol dan pegangan slider untuk pemeriksaan.
 - **Model offline**: unduh, batalkan, atau hapus model detektor dan label ikon. Tanpa model unduhan, Karsa tetap mendeteksi teks dan slider visual.
 - **Aplikasi aktif**: lihat dan matikan aplikasi yang mengaktifkan Pengenalan layar.

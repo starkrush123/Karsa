@@ -1,23 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="title_pref_control_sounds">नियन्त्रणका ध्वनि र कम्पन</string>
-    <string name="title_pref_control_sounds_speak_roles">अझै पनि नियन्त्रणको प्रकार भन्नुहोस्</string>
     <string name="title_pref_control_sounds_3d">3D अडियो</string>
     <string name="pref_control_sounds_3d_headphones">हेडफोन संग</string>
     <string name="pref_control_sounds_3d_always">सधैं</string>
     <string name="pref_control_sounds_3d_never">कहिल्यै होइन, बायाँ र दायाँ मात्र</string>
-    <string name="individual_sound_control_button">नियन्त्रणको ध्वनि: बटन</string>
-    <string name="individual_sound_control_checkbox">नियन्त्रणको ध्वनि: चेकबक्स</string>
-    <string name="individual_sound_control_radio_button">नियन्त्रणको ध्वनि: रेडियो बटन</string>
-    <string name="individual_sound_control_edit_text">नियन्त्रणको ध्वनि: सम्पादन क्षेत्र</string>
-    <string name="individual_sound_control_combo_box">नियन्त्रणको ध्वनि: ड्रप-डाउन सूची</string>
-    <string name="individual_sound_control_slider">नियन्त्रणको ध्वनि: स्लाइडर</string>
-    <string name="individual_sound_control_link">नियन्त्रणको ध्वनि: लिङ्क</string>
-    <string name="individual_sound_control_image">नियन्त्रणको ध्वनि: छवि</string>
-    <string name="individual_sound_control_clock">नियन्त्रणको ध्वनि: घडी</string>
-    <string name="individual_sound_control_tab">नियन्त्रणको ध्वनि: ट्याब</string>
-    <string name="individual_sound_control_menu_item">नियन्त्रणको ध्वनि: मेनु वस्तु</string>
-    <string name="individual_sound_control_list_item">नियन्त्रणको ध्वनि: सूची वस्तु</string>
-    <string name="individual_sound_control_tree_item">नियन्त्रणको ध्वनि: ट्री वस्तु</string>
     <string name="pref_control_sounds_3d_headphones_centred">हेडफोन संग, अन्यथा बीचमा</string>
 </resources>

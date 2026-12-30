@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ukudlidliza.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> ukudlidliza.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">Ivula imisindo yokulawula nokudlidliza.</string>
-    <string name="sound_theme_control_sounds_off">Ivala imisindo yokulawula nokudlidliza.</string>
     <string name="sound_theme_use">Sebenzisa le timu</string>
     <string name="sound_theme_about">Mayelana nale timu</string>
     <string name="sound_theme_export">Londoloza njengefayela letimu</string>

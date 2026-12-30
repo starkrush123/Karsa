@@ -26,20 +26,15 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import com.google.android.accessibility.talkback.Feedback;
 import com.google.android.accessibility.talkback.Pipeline;
 import com.google.android.accessibility.talkback.R;
+import com.google.android.accessibility.talkback.compositor.roledescription.SeekBarDescription;
 import com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor;
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
 import com.google.android.accessibility.utils.Role;
 import com.google.android.accessibility.utils.output.SpeechController.SpeakOptions;
-import com.google.android.libraries.accessibility.utils.log.LogUtils;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-/**
- * This class supports to notify user while manipulating slider(SeekBar). When the current value is
- * already maximum and user tries to increase it, or the value is minimum and user tries to decrease
- * it, user will get notify about the status.
- */
+/** Adjusts the focused slider or number picker and announces its limits. */
 public class NumberAdjustor {
-  private static final String TAG = "NumberAdjustor";
   private final Context context;
   private Pipeline.FeedbackReturner pipeline;
   private final AccessibilityFocusMonitor accessibilityFocusMonitor;
@@ -53,59 +48,46 @@ public class NumberAdjustor {
     this.pipeline = pipeline;
   }
 
-  /**
-   * Check whether the focused node is Role.ROLE_SEEK_CONTROL, and the current value has reached its
-   * upper/lower bound.
-   *
-   * @return true when the value adjusting succeeds. Return false otherwise.
-   */
+  /** Returns whether the adjustment or boundary feedback was handled. */
   public boolean adjustValue(boolean decrease) {
     @Nullable AccessibilityNodeInfoCompat node =
         accessibilityFocusMonitor.getSupportedAdjustableNode();
     if (node == null) {
       return false;
     }
-    if (Role.getRole(node) == Role.ROLE_SEEK_CONTROL) {
-      final AccessibilityNodeInfoCompat.RangeInfoCompat rangeInfo = node.getRangeInfo();
-      if (rangeInfo != null) {
-        CharSequence stateDescription = node.getStateDescription();
-        if (decrease && (rangeInfo.getCurrent() <= rangeInfo.getMin())) {
-          // Notify user it reaches lower bound: 0%
-          pipeline.returnFeedback(
-              EVENT_ID_UNTRACKED,
-              Feedback.speech(
-                  TextUtils.isEmpty(stateDescription)
-                      ? context.getString(R.string.template_seekbar_range, 0)
-                      : stateDescription,
-                  SpeakOptions.create()));
-          return false;
-        } else if (!decrease && (rangeInfo.getCurrent() >= rangeInfo.getMax())) {
-          // Notify user it reaches upper bound: 100%
-          pipeline.returnFeedback(
-              EVENT_ID_UNTRACKED,
-              Feedback.speech(
-                  TextUtils.isEmpty(stateDescription)
-                      ? context.getString(R.string.template_seekbar_range, 100)
-                      : stateDescription,
-                  SpeakOptions.create()));
-          return false;
+    boolean backward = AccessibilityNodeInfoUtils.supportsAction(node, ACTION_SCROLL_BACKWARD.getId());
+    boolean forward = AccessibilityNodeInfoUtils.supportsAction(node, ACTION_SCROLL_FORWARD.getId());
+    boolean supported = decrease ? backward : forward;
+    var range = node.getRangeInfo();
+    boolean atLimit = range != null && (decrease
+        ? range.getCurrent() <= range.getMin() : range.getCurrent() >= range.getMax());
+    // A wrapping number picker can still move in both directions at the endpoints.
+    if ((atLimit && Role.getRole(node) == Role.ROLE_SEEK_CONTROL)
+        || (!supported && (backward || forward || atLimit))) {
+      CharSequence value = node.getStateDescription();
+      if (TextUtils.isEmpty(value) && range != null) {
+        value =
+            range.getType() == AccessibilityNodeInfoCompat.RangeInfoCompat.RANGE_TYPE_PERCENT
+                    && range.getCurrent() == (int) range.getCurrent()
+                ? context.getString(R.string.template_seekbar_range, (int) range.getCurrent())
+                : SeekBarDescription.rangeText(null, node, context);
+      }
+      if (TextUtils.isEmpty(value)) {
+        value = node.getText();
+        for (int i = 0; TextUtils.isEmpty(value) && i < node.getChildCount(); i++) {
+          var child = node.getChild(i);
+          if (child != null && child.isEditable()) value = child.getText();
         }
       }
-    }
-    if (decrease) {
-      if (AccessibilityNodeInfoUtils.supportsAction(node, ACTION_SCROLL_BACKWARD.getId())) {
-        pipeline.returnFeedback(
-            EVENT_ID_UNTRACKED, Feedback.nodeAction(node, ACTION_SCROLL_BACKWARD.getId()));
-        return true;
+      pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(R.raw.complete));
+      if (!TextUtils.isEmpty(value)) {
+        pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.speech(value, SpeakOptions.create()));
       }
-    } else {
-      if (AccessibilityNodeInfoUtils.supportsAction(node, ACTION_SCROLL_FORWARD.getId())) {
-        pipeline.returnFeedback(
-            EVENT_ID_UNTRACKED, Feedback.nodeAction(node, ACTION_SCROLL_FORWARD.getId()));
-        return true;
-      }
+      return true;
     }
-    LogUtils.d(TAG, "adjustValue does not happen");
-    return false;
+    if (!supported) return false;
+    return pipeline.returnFeedback(
+        EVENT_ID_UNTRACKED,
+        Feedback.nodeAction(node, (decrease ? ACTION_SCROLL_BACKWARD : ACTION_SCROLL_FORWARD).getId()));
   }
 }

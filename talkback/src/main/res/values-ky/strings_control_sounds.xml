@@ -1,23 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="title_pref_control_sounds">Башкаруу элементтеринин үндөрү жана титирөөлөрү</string>
-    <string name="title_pref_control_sounds_speak_roles">Башкаруу элементинин түрүн баары бир айтуу</string>
     <string name="title_pref_control_sounds_3d">3D аудио</string>
     <string name="pref_control_sounds_3d_headphones">Наушник менен</string>
     <string name="pref_control_sounds_3d_always">Ар дайым</string>
     <string name="pref_control_sounds_3d_never">Эч качан, бир гана сол жана оң</string>
-    <string name="individual_sound_control_button">Башкаруу элементинин үнү: баскыч</string>
-    <string name="individual_sound_control_checkbox">Башкаруу элементинин үнү: кутуча</string>
-    <string name="individual_sound_control_radio_button">Башкаруу элементинин үнү: радио баскычы</string>
-    <string name="individual_sound_control_edit_text">Башкаруу элементинин үнү: түзөтүү талаасы</string>
-    <string name="individual_sound_control_combo_box">Башкаруу элементинин үнү: ылдый түшүүчү тизме</string>
-    <string name="individual_sound_control_slider">Башкаруу элементинин үнү: сыдырма</string>
-    <string name="individual_sound_control_link">Башкаруу элементинин үнү: шилтеме</string>
-    <string name="individual_sound_control_image">Башкаруу элементинин үнү: сүрөт</string>
-    <string name="individual_sound_control_clock">Башкаруу элементинин үнү: саат</string>
-    <string name="individual_sound_control_tab">Башкаруу элементинин үнү: өтмөк</string>
-    <string name="individual_sound_control_menu_item">Башкаруу элементинин үнү: меню пункту</string>
-    <string name="individual_sound_control_list_item">Башкаруу элементинин үнү: тизме элементи</string>
-    <string name="individual_sound_control_tree_item">Башкаруу элементинин үнү: дарак элементи</string>
     <string name="pref_control_sounds_3d_headphones_centred">Наушник менен, болбосо ортодо</string>
 </resources>

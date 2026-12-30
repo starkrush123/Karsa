@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> وائبریشن۔</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> وائبریشنز۔</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">کنٹرول آوازوں اور وائبریشنز کو آن کرتا ہے۔</string>
-    <string name="sound_theme_control_sounds_off">کنٹرول آوازوں اور وائبریشنز کو آف کرتا ہے۔</string>
     <string name="sound_theme_use">اس تھیم کو استعمال کریں</string>
     <string name="sound_theme_about">اس تھیم کے بارے میں</string>
     <string name="sound_theme_export">تھیم فائل کے طور پر محفوظ کریں</string>

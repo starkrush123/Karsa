@@ -18,8 +18,6 @@
         <item quantity="two"><xliff:g id="count" example="13">%d</xliff:g> רעידות.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> רעידות.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">מפעיל את הצלילים והרטט של פקדים.</string>
-    <string name="sound_theme_control_sounds_off">מכבה את הצלילים והרטט של פקדים.</string>
     <string name="sound_theme_use">שימוש בערכת הנושא הזו</string>
     <string name="sound_theme_about">על ערכת הנושא הזו</string>
     <string name="sound_theme_export">שמירה כקובץ ערכת נושא</string>

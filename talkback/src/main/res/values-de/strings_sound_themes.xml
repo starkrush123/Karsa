@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> Vibration.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> Vibrationen.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">Aktiviert Töne und Vibrationen für Steuerelemente.</string>
-    <string name="sound_theme_control_sounds_off">Deaktiviert Töne und Vibrationen für Steuerelemente.</string>
     <string name="sound_theme_use">Dieses Schema verwenden</string>
     <string name="sound_theme_about">Über dieses Schema</string>
     <string name="sound_theme_export">Als Schemadatei speichern</string>

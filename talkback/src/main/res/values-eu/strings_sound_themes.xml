@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> dardara.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> dardara.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">Kontrolen soinuak eta dardarak aktibatzen ditu.</string>
-    <string name="sound_theme_control_sounds_off">Kontrolen soinuak eta dardarak desaktibatzen ditu.</string>
     <string name="sound_theme_use">Erabili gai hau</string>
     <string name="sound_theme_about">Gai honi buruz</string>
     <string name="sound_theme_export">Gorde gai-fitxategi gisa</string>

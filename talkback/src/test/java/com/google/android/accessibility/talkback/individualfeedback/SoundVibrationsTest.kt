@@ -16,7 +16,6 @@
 
 package com.google.android.accessibility.talkback.individualfeedback
 
-import com.google.android.accessibility.talkback.controlsounds.ControlSounds
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 import org.junit.Assert.assertEquals
@@ -172,19 +171,10 @@ class SoundVibrationsTest {
   fun themesCanReplaceEveryVibration() {
     val names = SoundVibrations.themeNames(IndividualFeedbackSettings.SOUNDS.map { it.key })
     assertTrue("focus" in names)
-    assertTrue("control_button" in names)
+    assertTrue(names.none { it.startsWith("control_") })
     assertTrue("display_connected" in names)
     assertTrue("announcement" in names)
     assertTrue("direct_touch_off" in names)
-  }
-
-  @Test
-  fun aThemesLinkControlVibrationLeavesTheLinkVibrationAlone() {
-    val link = intArrayOf(0, 7)
-    val played =
-      SoundVibrations.playedAs(mapOf("control_link" to link), mapOf("control_link" to listOf("control_link")))
-    assertTrue(played["control_link"] === link)
-    assertTrue("hyperlink_pattern" !in played)
   }
 
   @Test
@@ -201,18 +191,6 @@ class SoundVibrationsTest {
     assertTrue("keyboard_closed" !in played)
     assertEquals("keyboard_opened_pattern", SoundVibrations.switchOfPlayed("braille_keyboard_opened"))
     assertEquals("keyboard_closed_pattern", SoundVibrations.switchOfPlayed("braille_keyboard_closed"))
-  }
-
-  @Test
-  fun everyControlVibrationHasItsOwnSwitchButLinks() {
-    for (control in ControlSounds.SOUNDS.keys) {
-      val switch = SoundVibrations.switchOf(control)
-      if (control == "control_link") {
-        assertEquals("hyperlink_pattern", switch)
-      } else {
-        assertEquals("${control}_pattern", switch)
-      }
-    }
   }
 
   @Test

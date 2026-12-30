@@ -41,10 +41,7 @@ import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceViewHolder
 import com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
 import com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-import com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
 import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.controlsounds.ControlSounds
-import com.google.android.accessibility.talkback.controlsounds.ControlSoundsSettings
 import com.google.android.accessibility.talkback.individualfeedback.FeedbackItem
 import com.google.android.accessibility.talkback.individualfeedback.SoundPreview
 import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
@@ -154,22 +151,10 @@ class ThemeSoundsFragment : TalkbackBaseFragment() {
     }
 
     if (draftId != null) {
-      screen.addPreference(AccessibilitySuiteSwitchPreference(context).apply {
-        key = ControlSoundsSettings.PREF_ON
-        isPersistent = false
-        isChecked = prefs.getBoolean(key, false)
-        setOnPreferenceChangeListener { _, value ->
-          if (closing || !available()) return@setOnPreferenceChangeListener false
-          prefs.edit().putBoolean(key, value as Boolean).apply()
-          true
-        }
-        setTitle(R.string.title_pref_control_sounds)
-        isIconSpaceReserved = false
-      })
       screen.addPreference(AccessibilitySuiteListPreference(context).apply {
-        key = ControlSoundsSettings.PREF_3D
+        key = SpatialAudio.PREF_3D
         isPersistent = false
-        value = prefs.getString(key, ControlSoundsSettings.VALUE_3D_WITH_HEADPHONES)
+        value = prefs.getString(key, SpatialAudio.VALUE_3D_WITH_HEADPHONES)
         setOnPreferenceChangeListener { _, value ->
           if (closing || !available()) return@setOnPreferenceChangeListener false
           prefs.edit().putString(key, value as String).apply()
@@ -182,22 +167,6 @@ class ThemeSoundsFragment : TalkbackBaseFragment() {
         summary = "%s"
         isIconSpaceReserved = false
       })
-      screen.addPreference(AccessibilitySuiteSwitchPreference(context).apply {
-        key = ControlSoundsSettings.PREF_SPEAK_ROLES
-        isPersistent = false
-        isChecked = prefs.getBoolean(key, false)
-        setOnPreferenceChangeListener { _, value ->
-          if (closing || !available()) return@setOnPreferenceChangeListener false
-          prefs.edit().putBoolean(key, value as Boolean).apply()
-          true
-        }
-        setTitle(R.string.title_pref_control_sounds_speak_roles)
-        isIconSpaceReserved = false
-      })
-      // Placed sounds and the kind of control only matter with control sounds on.
-      for (key in listOf(ControlSoundsSettings.PREF_3D, ControlSoundsSettings.PREF_SPEAK_ROLES)) {
-        findPreference<Preference>(key)?.dependency = ControlSoundsSettings.PREF_ON
-      }
     }
 
     val reset =
@@ -432,10 +401,6 @@ class ThemeSoundsFragment : TalkbackBaseFragment() {
     val context = context ?: return
     val theme = resolveTheme() ?: return
     val custom = SoundThemes.soundFiles(theme)
-    if (draftId != null && !prefs.contains(ControlSoundsSettings.PREF_ON)) {
-      findPreference<AccessibilitySuiteSwitchPreference>(ControlSoundsSettings.PREF_ON)?.isChecked =
-        custom.keys.any { it in ControlSounds.SOUNDS }
-    }
     for (row in rows) {
       val fallback = SoundThemes.fallbackItem(row.item)
       row.summary =
@@ -836,7 +801,5 @@ class ThemeSoundsFragment : TalkbackBaseFragment() {
     const val STATE_CHOOSING_FOR = "choosing_for"
     const val DEFAULT_EXTENSION = "wav"
     val SOUND_TYPES = arrayOf("audio/*", "application/ogg")
-
-    fun isControlSound(item: FeedbackItem): Boolean = item.key in ControlSounds.SOUNDS
   }
 }

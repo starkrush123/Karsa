@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> rezgés.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> rezgés.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">Bekapcsolja a vezérlőhangokat és -rezgéseket.</string>
-    <string name="sound_theme_control_sounds_off">Kikapcsolja a vezérlőhangokat és -rezgéseket.</string>
     <string name="sound_theme_use">Téma használata</string>
     <string name="sound_theme_about">A témáról</string>
     <string name="sound_theme_export">Mentés témafájlként</string>

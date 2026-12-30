@@ -39,9 +39,7 @@ import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceScreen
 import com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
 import com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-import com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
 import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.controlsounds.ControlSoundsSettings
 import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import java.io.IOException
@@ -76,11 +74,7 @@ class SoundThemesFragment : TalkbackBaseFragment() {
   // Saves the theme's own settings to the theme in use as soon as they change.
   private val settingsListener =
     SharedPreferences.OnSharedPreferenceChangeListener { prefs, key ->
-      if (
-        key == ControlSoundsSettings.PREF_ON ||
-          key == ControlSoundsSettings.PREF_3D ||
-          key == ControlSoundsSettings.PREF_SPEAK_ROLES
-      ) {
+      if (key == SpatialAudio.PREF_3D) {
         SoundThemes.saveSettings(requireContext(), prefs)
       }
     }
@@ -91,10 +85,7 @@ class SoundThemesFragment : TalkbackBaseFragment() {
     val context = requireContext()
     prefs = SharedPreferencesUtils.getSharedPreferences(context)
     exporting = savedInstanceState?.getString(STATE_EXPORTING)
-    // The control sounds and 3D audio switches save to Backtalk's settings, which are in device
-    // protected storage. Without this they would save to a second settings file in credential
-    // protected storage, which the service moves over the real one when it starts, losing every
-    // other setting.
+    // Use the same device-protected preferences as the service to avoid overwriting settings.
     preferenceManager.setStorageDeviceProtected()
     preferenceScreen = preferenceManager.createPreferenceScreen(context)
   }
@@ -253,17 +244,9 @@ class SoundThemesFragment : TalkbackBaseFragment() {
       category(context, getString(R.string.sound_theme_settings_category, nameOf(context, active)))
     screen.addPreference(settings)
     settings.addPreference(
-      AccessibilitySuiteSwitchPreference(context).apply {
-        key = ControlSoundsSettings.PREF_ON
-        setDefaultValue(false)
-        setTitle(R.string.title_pref_control_sounds)
-        isIconSpaceReserved = false
-      }
-    )
-    settings.addPreference(
       AccessibilitySuiteListPreference(context).apply {
-        key = ControlSoundsSettings.PREF_3D
-        setDefaultValue(ControlSoundsSettings.VALUE_3D_WITH_HEADPHONES)
+        key = SpatialAudio.PREF_3D
+        setDefaultValue(SpatialAudio.VALUE_3D_WITH_HEADPHONES)
         setTitle(R.string.title_pref_control_sounds_3d)
         setDialogTitle(R.string.title_pref_control_sounds_3d)
         setEntries(R.array.pref_control_sounds_3d_entries)
@@ -272,18 +255,6 @@ class SoundThemesFragment : TalkbackBaseFragment() {
         isIconSpaceReserved = false
       }
     )
-    settings.addPreference(
-      AccessibilitySuiteSwitchPreference(context).apply {
-        key = ControlSoundsSettings.PREF_SPEAK_ROLES
-        setDefaultValue(ControlSoundsSettings.speakRolesDefault(active.id))
-        setTitle(R.string.title_pref_control_sounds_speak_roles)
-        isIconSpaceReserved = false
-      }
-    )
-    // Placed sounds and the kind of control only matter with control sounds on.
-    for (key in listOf(ControlSoundsSettings.PREF_3D, ControlSoundsSettings.PREF_SPEAK_ROLES)) {
-      settings.findPreference<Preference>(key)?.dependency = ControlSoundsSettings.PREF_ON
-    }
     settings.addPreference(
       AccessibilitySuitePreference(context).apply {
         fragment = ThemeSoundsFragment::class.java.name
@@ -465,12 +436,6 @@ class SoundThemesFragment : TalkbackBaseFragment() {
         context.resources.getQuantityString(R.plurals.sound_theme_sounds, soundCount, soundCount) +
           " " +
           context.resources.getQuantityString(R.plurals.sound_theme_vibrations, vibrations, vibrations)
-      manifest.controlSounds?.let {
-        lines +=
-          context.getString(
-            if (it) R.string.sound_theme_control_sounds_on else R.string.sound_theme_control_sounds_off
-          )
-      }
       manifest.license?.let { lines += context.getString(R.string.sound_theme_license, it) }
       manifest.website?.let { lines += it }
       return lines.joinToString("\n\n")

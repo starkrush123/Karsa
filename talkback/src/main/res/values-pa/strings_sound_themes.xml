@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> ਵਾਈਬ੍ਰੇਸ਼ਨ।</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> ਵਾਈਬ੍ਰੇਸ਼ਨ।</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">ਕੰਟਰੋਲ ਧੁਨੀਆਂ ਅਤੇ ਵਾਈਬ੍ਰੇਸ਼ਨਾਂ ਨੂੰ ਚਾਲੂ ਕਰਦਾ ਹੈ।</string>
-    <string name="sound_theme_control_sounds_off">ਕੰਟਰੋਲ ਧੁਨੀਆਂ ਅਤੇ ਵਾਈਬ੍ਰੇਸ਼ਨਾਂ ਨੂੰ ਬੰਦ ਕਰਦਾ ਹੈ।</string>
     <string name="sound_theme_use">ਇਸ ਥੀਮ ਦੀ ਵਰਤੋਂ ਕਰੋ</string>
     <string name="sound_theme_about">ਇਸ ਥੀਮ ਬਾਰੇ</string>
     <string name="sound_theme_export">ਥੀਮ ਫ਼ਾਈਲ ਵਜੋਂ ਰੱਖਿਅਤ ਕਰੋ</string>

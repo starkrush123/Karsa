@@ -16,8 +16,6 @@
         <item quantity="one">振動 <xliff:g id="count" example="1">%d</xliff:g> 個。</item>
         <item quantity="other">振動 <xliff:g id="count" example="13">%d</xliff:g> 個。</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">コントロールの音と振動をオンにします。</string>
-    <string name="sound_theme_control_sounds_off">コントロールの音と振動をオフにします。</string>
     <string name="sound_theme_use">このテーマを使用</string>
     <string name="sound_theme_about">このテーマについて</string>
     <string name="sound_theme_export">テーマファイルとして保存</string>

@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> värinä.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> värinää.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">Ottaa säädinäänet ja ‑värinät käyttöön.</string>
-    <string name="sound_theme_control_sounds_off">Poistaa säädinäänet ja ‑värinät käytöstä.</string>
     <string name="sound_theme_use">Käytä tätä teemaa</string>
     <string name="sound_theme_about">Tietoja teemasta</string>
     <string name="sound_theme_export">Tallenna teematiedostona</string>

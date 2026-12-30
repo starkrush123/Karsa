@@ -22,8 +22,6 @@ import android.media.MediaExtractor
 import android.media.MediaFormat
 import androidx.core.content.ContextCompat
 import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.controlsounds.ControlSounds
-import com.google.android.accessibility.talkback.controlsounds.ControlSoundsSettings
 import com.google.android.accessibility.talkback.individualfeedback.FeedbackItem
 import com.google.android.accessibility.talkback.individualfeedback.IndividualFeedbackSettings
 import com.google.android.accessibility.talkback.individualfeedback.SoundVibrations
@@ -84,13 +82,6 @@ class ThemeFeedback(
     return if (mutedKeyboard.isEmpty()) playing
     else playing + mutedKeyboard.associateWith { IntArray(0) }
   }
-
-  /** The sounds the theme sets to no sound, by resource name. */
-  fun silencedSoundNames(): Set<String> =
-    soundPaths.filterValues { it == SoundThemeManifest.NONE }.keys
-
-  /** The sounds the theme sets to no vibration, by resource name. */
-  fun unfelt(): Set<String> = vibrations.filterValues { it.isEmpty() }.keys
 }
 
 /**
@@ -104,9 +95,7 @@ class ThemeFeedback(
  * always has a new path, and the license and readme files that came with it. See themes.md at the
  * top of the repository for the theme file format.
  *
- * Control sounds and 3D audio are settings of each theme. The settings screens change the usual
- * preferences, which hold the settings of the theme in use, and they are saved to the theme when
- * another theme is put in use or the theme is saved as a file.
+ * Each theme stores its own 3D audio setting.
  */
 object SoundThemes {
   const val PREF_ACTIVE = "pref_sound_theme"
@@ -545,43 +534,22 @@ object SoundThemes {
     prefs
       .edit()
       .putString(PREF_ACTIVE, theme.id)
-      .putBoolean(
-        ControlSoundsSettings.PREF_ON,
-        manifest.controlSounds
-          ?: (soundFiles(theme).keys + manifest.vibrations.keys).any { it in ControlSounds.SOUNDS },
-      )
       .putString(
-        ControlSoundsSettings.PREF_3D,
-        manifest.audio3d ?: ControlSoundsSettings.VALUE_3D_WITH_HEADPHONES,
-      )
-      .putBoolean(
-        ControlSoundsSettings.PREF_SPEAK_ROLES,
-        manifest.speakRoles ?: ControlSoundsSettings.speakRolesDefault(theme.id),
+        SpatialAudio.PREF_3D,
+        manifest.audio3d ?: SpatialAudio.VALUE_3D_WITH_HEADPHONES,
       )
       .putLong(PREF_CHANGED, System.currentTimeMillis())
       .apply()
   }
 
-  /** Saves the control sounds, 3D audio and kind of control settings to the theme in use. */
   @JvmStatic
   fun saveSettings(context: Context, prefs: SharedPreferences) {
     val theme = edited(context, prefs)
     val manifest =
       theme.manifest.copy(
-        controlSounds = if (isDraft(theme.id) && !prefs.contains(ControlSoundsSettings.PREF_ON))
-          theme.manifest.controlSounds else ControlSoundsSettings.isOn(prefs),
         audio3d =
-          if (isDraft(theme.id) && !prefs.contains(ControlSoundsSettings.PREF_3D))
-            theme.manifest.audio3d else prefs.getString(ControlSoundsSettings.PREF_3D, ControlSoundsSettings.VALUE_3D_WITH_HEADPHONES),
-        speakRoles =
-          if (isDraft(theme.id) && !prefs.contains(ControlSoundsSettings.PREF_SPEAK_ROLES)) {
-            theme.manifest.speakRoles
-          } else {
-            prefs.getBoolean(
-              ControlSoundsSettings.PREF_SPEAK_ROLES,
-              theme.manifest.speakRoles ?: ControlSoundsSettings.speakRolesDefault(theme.id),
-            )
-          },
+          if (isDraft(theme.id) && !prefs.contains(SpatialAudio.PREF_3D))
+            theme.manifest.audio3d else prefs.getString(SpatialAudio.PREF_3D, SpatialAudio.VALUE_3D_WITH_HEADPHONES),
       )
     if (manifest != theme.manifest) write(theme.copy(manifest = manifest))
   }

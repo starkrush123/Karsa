@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> vibrasiya.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> vibrasiya.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">İdarəetmə elementi səslərini və vibrasiyalarını aktiv edir.</string>
-    <string name="sound_theme_control_sounds_off">İdarəetmə elementi səslərini və vibrasiyalarını deaktiv edir.</string>
     <string name="sound_theme_use">Bu temadan istifadə et</string>
     <string name="sound_theme_about">Bu tema haqqında</string>
     <string name="sound_theme_export">Tema faylı kimi yadda saxla</string>

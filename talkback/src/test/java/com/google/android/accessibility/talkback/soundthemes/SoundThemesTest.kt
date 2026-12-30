@@ -27,7 +27,7 @@ class SoundThemesTest {
   @Test
   fun soundsAreNamedAfterWhatTheyReplace() {
     assertEquals("focus" to "wav", SoundThemes.parseSoundName("focus.wav"))
-    assertEquals("control_button" to "ogg", SoundThemes.parseSoundName("Control_Button.OGG"))
+    assertEquals("chime_up" to "ogg", SoundThemes.parseSoundName("Chime_Up.OGG"))
     assertNull(SoundThemes.parseSoundName("COPYING"))
     assertNull(SoundThemes.parseSoundName(".focus.wav"))
     assertNull(SoundThemes.parseSoundName("notes.txt"))
@@ -101,9 +101,9 @@ class SoundThemesTest {
 
   @Test
   fun storedFilesKeepTheirSound() {
-    val name = SoundThemes.fileName("control_button", "ogg", 1234L)
-    assertEquals("control_button", SoundThemes.keyOfFile(name))
-    assertNull(SoundThemes.keyOfFile("control_button.ogg"))
+    val name = SoundThemes.fileName("chime_up", "ogg", 1234L)
+    assertEquals("chime_up", SoundThemes.keyOfFile(name))
+    assertNull(SoundThemes.keyOfFile("chime_up.ogg"))
     assertNull(SoundThemes.keyOfFile("theme.json"))
   }
 

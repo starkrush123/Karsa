@@ -20,8 +20,6 @@
     <item quantity="many"><xliff:g id="count" example="13">%d</xliff:g> вибраций.</item>
     <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> вибрации.</item>
   </plurals>
-  <string name="sound_theme_control_sounds_on">Включает звуки и вибрации элементов управления.</string>
-  <string name="sound_theme_control_sounds_off">Отключает звуки и вибрации элементов управления.</string>
   <string name="sound_theme_use">Использовать эту тему</string>
   <string name="sound_theme_about">Об этой теме</string>
   <string name="sound_theme_export">Сохранить в файл темы</string>

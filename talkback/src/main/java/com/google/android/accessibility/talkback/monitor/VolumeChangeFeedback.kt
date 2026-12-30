@@ -226,7 +226,7 @@ class VolumeChangeFeedback(
 
   /**
    * Plays the theme's sound [path] at the volume of [stream], from its start. A step during the
-   * sound cuts it off and starts it again, as control sounds do.
+   * sound cuts it off and starts it again.
    */
   private fun playCustomSound(stream: Int, path: String) {
     handler.removeCallbacks(releaseTrackTask)

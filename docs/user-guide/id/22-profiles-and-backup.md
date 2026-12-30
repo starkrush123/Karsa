@@ -21,7 +21,7 @@ Profil dapat menyimpan setelan utama Karsa, setelan keyboard braille, dan setela
 
 - **Gerakan** > **Tata letak gerakan** ke **Gerakan BlackBerry**, dengan **Karsa menangani geser dua jari** aktif. Lihat [](#gestures-layout).
 - Pada ponsel berkeyboard, **Peta tombol BlackBerry**. Lihat [](#keyboards-phones).
-- Tema suara **BlackBerry**, yang diinstal oleh Karsa. Tema ini berisi suara Karsa, bukan suara BlackBerry 10: tanpa suara saat fokus berpindah, dan dengan suara untuk perubahan layar, klik, pengguliran, akhir daftar, error, serta keyboard yang ditampilkan atau disembunyikan. **Suara dan getaran kontrol** nonaktif. Lihat [](#sound).
+- Tema suara **BlackBerry**, yang diinstal oleh Karsa. Tema ini berisi suara Karsa, bukan suara BlackBerry 10: tanpa suara saat fokus berpindah, dan dengan suara untuk perubahan layar, klik, pengguliran, akhir daftar, error, serta keyboard yang ditampilkan atau disembunyikan. Lihat [](#sound).
 - Karsa tidak mengucapkan petunjuk penggunaan, posisi dalam daftar dan kisi, tindakan yang tersedia, atau pengumuman saat keyboard ditampilkan dan disembunyikan. Jenis kontrol tetap diucapkan, dan perubahan nada tetap aktif.
 
 Setelan lainnya tetap seperti semula. Untuk mengubah apa yang diatur Mode BlackBerry, ubah setelan profil **Mode BlackBerry**. Lihat [](#profiles-change-settings). Menonaktifkan Mode BlackBerry akan menghentikan penggunaan profil tersebut, dan mengaktifkannya lagi akan menggunakan profil beserta perubahan Anda. Untuk memulai lagi dari setelan default, hapus profil tersebut. **Aktifkan atau nonaktifkan mode BlackBerry**, di bawah **Karsa** pada layar **Perintah**, melakukan hal yang sama dari gerakan atau tombol, dan juga membuka dialog tersebut sebelum mengaktifkannya.

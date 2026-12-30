@@ -16,8 +16,6 @@
         <item quantity="one">‏<xliff:g id="count" example="1">%d</xliff:g> لرزش.</item>
         <item quantity="other">‏<xliff:g id="count" example="13">%d</xliff:g> لرزش.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">صداها و لرزش‌های کنترل‌ها را روشن می‌کند.</string>
-    <string name="sound_theme_control_sounds_off">صداها و لرزش‌های کنترل‌ها را خاموش می‌کند.</string>
     <string name="sound_theme_use">استفاده از این طرح</string>
     <string name="sound_theme_about">درباره این طرح</string>
     <string name="sound_theme_export">ذخیره به‌عنوان فایل طرح</string>

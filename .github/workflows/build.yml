@@ -203,6 +203,7 @@ jobs:
           ]
           if variant != "wear-full":
               required += [
+                  "Lcom/google/android/accessibility/talkback/screenrecognition/ScreenRecognitionFragment;",
                   "Landroidx/work/impl/WorkDatabase_Impl;",
                   "Landroidx/work/WorkManagerInitializer;",
                   "Landroidx/work/OverwritingInputMerger;",
@@ -239,8 +240,14 @@ jobs:
                       pending_method = None
           missing = [c for c in required if c not in found]
           if variant != "wear-full":
-              if "Lcom/google/mediapipe/tasks/vision/objectdetector/ObjectDetector;" not in found_classes:
-                  missing.append("Lcom/google/mediapipe/tasks/vision/objectdetector/ObjectDetector;")
+              for descriptor in (
+                  "Lcom/google/mediapipe/tasks/vision/objectdetector/ObjectDetector;",
+                  "Lai/onnxruntime/OrtEnvironment;",
+                  "Lai/onnxruntime/OrtSession;",
+                  "Lai/onnxruntime/OnnxTensor;",
+              ):
+                  if descriptor not in found_classes:
+                      missing.append(descriptor)
               if ("Lcom/google/common/flogger/FluentLogger;", "forEnclosingClass") not in found_methods:
                   missing.append("Lcom/google/common/flogger/FluentLogger;->forEnclosingClass")
           if missing:

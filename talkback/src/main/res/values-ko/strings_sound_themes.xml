@@ -16,8 +16,6 @@
         <item quantity="one">진동 <xliff:g id="count" example="1">%d</xliff:g>개.</item>
         <item quantity="other">진동 <xliff:g id="count" example="13">%d</xliff:g>개.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">제어음과 진동을 켭니다.</string>
-    <string name="sound_theme_control_sounds_off">제어음과 진동을 끕니다.</string>
     <string name="sound_theme_use">이 테마 사용</string>
     <string name="sound_theme_about">이 테마 정보</string>
     <string name="sound_theme_export">테마 파일로 저장</string>

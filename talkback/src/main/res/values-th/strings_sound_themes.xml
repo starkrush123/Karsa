@@ -16,8 +16,6 @@
         <item quantity="one">การสั่น <xliff:g id="count" example="1">%d</xliff:g> รูปแบบ</item>
         <item quantity="other">การสั่น <xliff:g id="count" example="13">%d</xliff:g> รูปแบบ</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">เปิดเสียงและการสั่นของตัวควบคุม</string>
-    <string name="sound_theme_control_sounds_off">ปิดเสียงและการสั่นของตัวควบคุม</string>
     <string name="sound_theme_use">ใช้ธีมนี้</string>
     <string name="sound_theme_about">เกี่ยวกับธีมนี้</string>
     <string name="sound_theme_export">บันทึกเป็นไฟล์ธีม</string>

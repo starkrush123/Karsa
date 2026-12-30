@@ -1,23 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="title_pref_control_sounds">కంట్రోల్ ధ్వనులు మరియు వైబ్రేషన్‌లు</string>
-    <string name="title_pref_control_sounds_speak_roles">కంట్రోల్ రకాన్ని కూడా చెప్పు</string>
     <string name="title_pref_control_sounds_3d">3D ఆడియో</string>
     <string name="pref_control_sounds_3d_headphones">హెడ్‌ఫోన్‌లతో</string>
     <string name="pref_control_sounds_3d_always">ఎల్లప్పుడూ</string>
     <string name="pref_control_sounds_3d_never">ఎప్పుడూ వద్దు, ఎడమ మరియు కుడి మాత్రమే</string>
-    <string name="individual_sound_control_button">కంట్రోల్ ధ్వని: బటన్</string>
-    <string name="individual_sound_control_checkbox">కంట్రోల్ ధ్వని: చెక్‌బాక్స్</string>
-    <string name="individual_sound_control_radio_button">కంట్రోల్ ధ్వని: రేడియో బటన్</string>
-    <string name="individual_sound_control_edit_text">కంట్రోల్ ధ్వని: ఎడిట్ ఫీల్డ్</string>
-    <string name="individual_sound_control_combo_box">కంట్రోల్ ధ్వని: డ్రాప్-డౌన్ జాబితా</string>
-    <string name="individual_sound_control_slider">కంట్రోల్ ధ్వని: స్లయిడర్</string>
-    <string name="individual_sound_control_link">కంట్రోల్ ధ్వని: లింక్</string>
-    <string name="individual_sound_control_image">కంట్రోల్ ధ్వని: చిత్రం</string>
-    <string name="individual_sound_control_clock">కంట్రోల్ ధ్వని: గడియారం</string>
-    <string name="individual_sound_control_tab">కంట్రోల్ ధ్వని: ట్యాబ్</string>
-    <string name="individual_sound_control_menu_item">కంట్రోల్ ధ్వని: మెను అంశం</string>
-    <string name="individual_sound_control_list_item">కంట్రోల్ ధ్వని: జాబితా అంశం</string>
-    <string name="individual_sound_control_tree_item">కంట్రోల్ ధ్వని: ట్రీ అంశం</string>
     <string name="pref_control_sounds_3d_headphones_centred">హెడ్‌ఫోన్‌లతో, లేకపోతే మధ్యలో</string>
 </resources>

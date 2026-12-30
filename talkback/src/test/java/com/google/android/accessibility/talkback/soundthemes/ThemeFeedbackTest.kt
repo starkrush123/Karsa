@@ -30,8 +30,8 @@ class ThemeFeedbackTest {
       vibrations =
         mapOf(
           "focus" to intArrayOf(0, 20),
-          "control_button" to intArrayOf(0, 30),
-          "control_link" to intArrayOf(0, 40),
+          "complete" to intArrayOf(0, 30),
+          "hyperlink" to intArrayOf(0, 40),
           "tick" to IntArray(0),
         ),
     )
@@ -39,15 +39,15 @@ class ThemeFeedbackTest {
   @Test
   fun vibrationsTurnedOffPlayNothingRatherThanBacktalks() {
     val playing =
-      feedback.vibrationsPlaying(setOf("view_hovered_pattern", "control_button_pattern"))
+      feedback.vibrationsPlaying(setOf("view_hovered_pattern", "complete_pattern"))
     assertEquals(0, playing.getValue("focus").size)
-    assertEquals(0, playing.getValue("control_button").size)
-    assertArrayEquals(intArrayOf(0, 40), playing["control_link"])
+    assertEquals(0, playing.getValue("complete").size)
+    assertArrayEquals(intArrayOf(0, 40), playing["hyperlink"])
   }
 
   @Test
   fun linksAreTurnedOffWithTheLinkVibration() {
-    assertEquals(0, feedback.vibrationsPlaying(setOf("hyperlink_pattern")).getValue("control_link").size)
+    assertEquals(0, feedback.vibrationsPlaying(setOf("hyperlink_pattern")).getValue("hyperlink").size)
   }
 
   @Test
@@ -81,11 +81,6 @@ class ThemeFeedbackTest {
   }
 
   @Test
-  fun vibrationsSetToNoneAreUnfelt() {
-    assertEquals(setOf("tick"), feedback.unfelt())
-  }
-
-  @Test
   fun brailleKeyboardOpenVibrationFollowsRegularKeyboardMuteSwitch() {
     val themed =
       ThemeFeedback(emptyMap(), mapOf("braille_keyboard_opened" to intArrayOf(0, 18)))
@@ -97,19 +92,5 @@ class ThemeFeedbackTest {
       intArrayOf(0, 18),
       themed.vibrationsPlaying(emptySet())["braille_keyboard_opened"],
     )
-  }
-
-  @Test
-  fun soundsSetToNoneAreSilenced() {
-    val fb =
-      ThemeFeedback(
-        soundPaths =
-          mapOf(
-            "focus" to "/path/to/focus.wav",
-            "window_state" to SoundThemeManifest.NONE,
-          ),
-        vibrations = emptyMap(),
-      )
-    assertEquals(setOf("window_state"), fb.silencedSoundNames())
   }
 }

@@ -1,8 +1,10 @@
 ## Suara, getaran, dan output audio {#sound}
 
-Karsa memutar suara dan getaran untuk berbagai tindakan dan peristiwa, seperti memindahkan fokus, mengaktifkan item, menggulir, dan membuka jendela. **Suara dan getaran** di setelan Karsa mengaktifkan dan menonaktifkan suara serta getaran, mengatur volume dan kekuatannya, serta memuat tema suara dan suara kontrol. **Output audio** mengatur tempat ucapan dan suara diputar, pada volume mana, serta apa yang terjadi pada audio lain dan panggilan saat Karsa aktif.
+Karsa memutar suara dan getaran untuk berbagai tindakan dan peristiwa, seperti memindahkan fokus, mengaktifkan item, menggulir, dan membuka jendela. **Suara dan getaran** di setelan Karsa mengaktifkan dan menonaktifkan suara serta getaran, mengatur volume dan kekuatannya, serta memuat tema suara dan audio 3D. **Output audio** mengatur tempat ucapan dan suara diputar, pada volume mana, serta apa yang terjadi pada audio lain dan panggilan saat Karsa aktif.
 
 Untuk mesin ucapan, suara, kecepatan bicara, volume ucapan, dan efek ucapan, lihat [](#speech). Untuk tombol volume dan **Umpan balik perubahan volume**, lihat [](#buttons).
+
+Jika Anda mencoba menaikkan atau menurunkan nilai slider atau pemilih angka melewati batasnya, Karsa membunyikan tanda batas dan mengulang nilai saat ini jika tersedia.
 
 ### Mengaktifkan atau menonaktifkan suara {#sound-feedback}
 
@@ -10,7 +12,7 @@ Grup **Suara** di **Suara dan getaran** memiliki setelan berikut:
 
 - **Respons suara**: memutar suara Karsa. Aktif secara default. Jika nonaktif, getaran tetap berfungsi.
 - **Volume respons suara**: volume suara Karsa, dari 5 hingga 100 persen dengan kelipatan 5. Defaultnya adalah 50 persen.
-- **Tema suara**: membuka tema suara terinstal, suara kontrol, dan audio 3D. Lihat [](#sound-themes).
+- **Tema suara**: membuka tema suara terinstal dan audio 3D. Lihat [](#sound-themes).
 - **Suara Tindakan tersedia**: kapan suara **Tindakan tersedia** diputar: **Nonaktif** (default), **Saat item difokuskan**, atau **Setelah item diucapkan**. Lihat [](#sound-actions-available).
 
 Pintasan keyboard **Aktifkan atau nonaktifkan respons suara (earcon)** mengaktifkan atau menonaktifkan **Respons suara**. Lihat [](#appendix-keyboard-shortcuts).
@@ -69,7 +71,6 @@ Berikut daftar suara sesuai nama yang ditampilkan di **Suara dan getaran satu pe
 | **Baterai penuh** | Baterai terisi penuh, saat **Umumkan saat baterai penuh** aktif. Lihat [](#verbosity-announcements). |
 | **Menu lingkaran** | Item-item menu lingkaran, berupa delapan nada. |
 | **Penampil braille terhubung**, **Penampil braille terputus**, **Perintah braille gagal**, **Gulir otomatis braille aktif**, **Gulir otomatis braille nonaktif**, dan **Keyboard braille dikalibrasi** | Penampil braille dan keyboard braille. Lihat [](#braille). |
-| **Suara kontrol: tombol** hingga **Suara kontrol: item hierarki** | Suara kontrol, satu untuk setiap jenis kontrol. Lihat [](#sound-control-sounds). |
 
 #### Suara navigasi {#sound-navigation-sounds}
 
@@ -113,7 +114,7 @@ Daftar **Getaran** juga memiliki tombol alih untuk getaran tanpa suara: **Pengum
 
 ### Tema suara {#sound-themes}
 
-Tema suara adalah sekumpulan suara dan getaran yang menggantikan bawaan Karsa. Setiap tema juga memiliki setelan **Suara dan getaran kontrol**, **Audio 3D**, dan **Tetap ucapkan jenis kontrol** sendiri. Suara bawaan disebut tema **Karsa**, yang tidak dapat dihapus.
+Tema suara adalah sekumpulan suara dan getaran yang menggantikan bawaan Karsa. Setiap tema juga memiliki setelan **Audio 3D** sendiri. Suara bawaan disebut tema **Karsa**, yang tidak dapat dihapus.
 
 Pada tema bawaan **VoiceOver**, Anda merasakan ketukan ringan saat fokus berpindah. Ketukan terasa lebih tegas pada tombol. Saat mencapai batas atau tindakan gagal, Anda merasakan dua ketukan.
 
@@ -121,7 +122,7 @@ Pada tema bawaan **VoiceOver**, Anda merasakan ketukan ringan saat fokus berpind
 
 - **Buat tema baru**: membuat tema baru. Lihat [](#sound-themes-create).
 - **Tema terinstal**: setiap tema yang terinstal. Tema yang sedang dipakai menampilkan "Digunakan" pada ringkasannya.
-- **Setelan** diikuti nama tema yang sedang digunakan: setelan suara kontrol dan daftar suara tema tersebut. Lihat [](#sound-control-sounds) dan [](#sound-themes-replace).
+- **Setelan** diikuti nama tema yang sedang digunakan: setelan audio 3D dan daftar suara tema tersebut. Lihat [](#sound-3d-audio) dan [](#sound-themes-replace).
 - **Instal tema**: **Dari file**, **Dari tautan**, dan **Dari sebuah sumber**. Lihat [](#sound-themes-install).
 
 #### Menginstal tema suara {#sound-themes-install}
@@ -142,7 +143,7 @@ Catatan: Jam tangan tidak memiliki pemilih file. Di jam tangan, instal tema mela
 1. Buka **Suara dan getaran** > **Tema suara**.
 2. Di bawah **Tema terinstal**, pilih sebuah tema.
 3. Pilih salah satu opsi berikut:
-   - **Gunakan tema ini**: beralih ke tema tersebut beserta setelan suara kontrolnya sendiri.
+   - **Gunakan tema ini**: beralih ke tema tersebut beserta setelan audio 3Dnya sendiri.
    - **Tentang tema ini**: menampilkan penulis, deskripsi, jumlah suara dan getaran, lisensi, dan situs web.
    - **Simpan sebagai file tema**: menyimpan tema sebagai file ZIP yang dapat Anda bagikan.
    - **Hapus**: menghapus tema. Tidak tersedia untuk tema **Karsa**.
@@ -184,10 +185,10 @@ Jika folder dihapus atau Karsa tidak dapat lagi membacanya, pemilih folder akan 
 2. Pilih **Buat tema baru**.
 3. Masukkan **Nama**. Nama harus berbeda dari nama tema yang sudah terinstal. **Deskripsi**, **Penulis**, dan **Situs web** bersifat opsional.
 4. Pilih **Oke**. Tema terbuka dalam bentuk daftar suaranya.
-5. Atur **Suara dan getaran kontrol**, **Audio 3D**, dan **Tetap ucapkan jenis kontrol**, lalu pilih file suara untuk setiap suara yang ingin Anda ganti.
+5. Atur **Audio 3D**, lalu pilih file suara untuk setiap suara yang ingin Anda ganti.
 6. Pilih **Simpan** untuk menyimpan tema dan langsung menggunakannya, atau **Simpan sebagai file tema** untuk menyimpannya sebagai file ZIP tanpa langsung menggunakannya.
 
-Untuk keluar tanpa menyimpan, kembali lalu pilih **Buang**. **Lanjutkan mengedit** membawa Anda kembali ke tema. Jika Anda tidak mengubah **Suara dan getaran kontrol**, opsi tersebut akan otomatis diaktifkan bila tema yang disimpan berisi suara kontrol.
+Untuk keluar tanpa menyimpan, kembali lalu pilih **Buang**. **Lanjutkan mengedit** membawa Anda kembali ke tema.
 
 #### File tema {#sound-themes-files}
 
@@ -195,33 +196,14 @@ File tema adalah file ZIP yang berisi file `theme.json` dan file-file suara di d
 
 - Namai setiap file suara sesuai suara yang digantikannya, diikuti ekstensi formatnya, seperti `focus.wav` atau `tick.ogg`. Dialog setiap suara di **Suara** menampilkan nama filenya. Tema hanya perlu menyertakan suara yang ingin diubah.
 - Format WAV, OGG, MP3, FLAC, M4A, AAC, dan Opus didukung, masing-masing hingga 5 MB dan maksimal 50 MB untuk keseluruhan tema. File yang tidak dapat diputar Android dilewati saat instalasi.
-- `theme.json` dapat mengatur nama, penulis, deskripsi, lisensi, dan situs web tema, setelan suara kontrolnya, suara yang disetel tanpa suara, serta getaran. Satu getaran dapat memiliki hingga tiga bentuk untuk ketiga jenis getaran.
+- `theme.json` dapat mengatur nama, penulis, deskripsi, lisensi, dan situs web tema, setelan audio 3Dnya, suara yang disetel tanpa suara, serta getaran. Satu getaran dapat memiliki hingga tiga bentuk untuk ketiga jenis getaran.
 - File lisensi dan readme, seperti `LICENSE.txt` atau `README.md`, disimpan bersama tema. File lainnya dilewati.
 
 Untuk format file lengkap beserta seluruh nama suara dan getaran, lihat [Tema suara](https://github.com/starkrush123/Karsa/blob/master/themes.md).
 
-### Suara dan getaran kontrol {#sound-control-sounds}
+### Audio 3D {#sound-3d-audio}
 
-Saat suara kontrol aktif, memfokuskan sebuah kontrol akan memutar suara dan getaran sesuai jenis kontrolnya sebagai pengganti suara dan getaran fokus, dan Karsa tidak menyebutkan jenis kontrol tersebut, seperti "tombol". Tersedia suara untuk tombol, kotak centang (termasuk tombol alih dan tombol pengalih), tombol pilihan, kolom teks, daftar tarik-turun, penggeser, gambar, jam, tab, item menu, dan item daftar, serta, di halaman web, tautan dan item hierarki.
-
-Untuk mengaktifkan suara kontrol:
-
-1. Buka **Suara dan getaran** > **Tema suara**.
-2. Di bawah setelan tema yang sedang digunakan, aktifkan **Suara dan getaran kontrol**. Setelan ini nonaktif secara default.
-
-Setelan di bawah tema yang sedang digunakan:
-
-- **Suara dan getaran kontrol**: memutar suara dan getaran kontrol.
-- **Audio 3D**: kapan suara kontrol diputar sesuai posisi kontrol di layar. Lihat [](#sound-3d-audio).
-- **Tetap ucapkan jenis kontrol**: tetap mengucapkan jenis kontrol setelah suaranya diputar. Aktif secara default untuk tema **Karsa**, dan nonaktif untuk tema lain kecuali ditentukan oleh tema tersebut.
-
-Item yang bukan kontrol itu sendiri, seperti satu baris di Setelan, memutar suara dari kontrol pertama di dalamnya, seperti tombol alihnya, atau suara sesuai jenis itemnya, seperti item daftar. Tombol keyboard di layar tetap menggunakan suara fokus. Getaran kontrol tetap bergetar meski **Respons suara** nonaktif, sehingga Anda dapat membedakan kontrol lewat getaran. Jenis kontrol yang suaranya dinonaktifkan di **Suara dan getaran satu per satu**, atau disetel tanpa suara oleh tema, akan memutar suara fokus dan Karsa tetap mengucapkan jenis kontrol tersebut.
-
-Setiap tema menyimpan setelan suara kontrolnya sendiri. Mengganti tema akan ikut mengganti setelan tersebut.
-
-#### Audio 3D {#sound-3d-audio}
-
-Suara kontrol diputar dari posisi kontrol di layar: dari sebelah kiri untuk kontrol di sisi kiri, dan lebih tinggi untuk kontrol di dekat bagian atas. Dengan audio 3D, suara memanfaatkan pengukuran cara kepala menerima suara dari berbagai arah. Tanpanya, suara hanya berpindah antara kiri dan kanan.
+Buka **Tema suara**, lalu pilih **Audio 3D** di setelan tema yang digunakan. Suara fokus dan daftar mengikuti posisi item yang sedang difokuskan. Dengan audio 3D, Anda juga dapat mendengar apakah item berada di bagian atas atau bawah layar.
 
 **Audio 3D** memiliki pilihan berikut:
 

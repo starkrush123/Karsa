@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> कंपन.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> कंपन.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">नियंत्रण आवाज आणि कंपन चालू करते.</string>
-    <string name="sound_theme_control_sounds_off">नियंत्रण आवाज आणि कंपन बंद करते.</string>
     <string name="sound_theme_use">ही थीम वापरा</string>
     <string name="sound_theme_about">या थीम बद्दल</string>
     <string name="sound_theme_export">थीम फाइल म्हणून सेव्ह करा</string>

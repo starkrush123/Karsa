@@ -16,8 +16,6 @@
         <item quantity="one">ການສັ່ນ <xliff:g id="count" example="1">%d</xliff:g> ແບບ.</item>
         <item quantity="other">ການສັ່ນ <xliff:g id="count" example="13">%d</xliff:g> ແບບ.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">ເປີດສຽງ ແລະ ການສັ່ນຂອງຕົວຄວບຄຸມ.</string>
-    <string name="sound_theme_control_sounds_off">ປິດສຽງ ແລະ ການສັ່ນຂອງຕົວຄວບຄຸມ.</string>
     <string name="sound_theme_use">ໃຊ້ຮູບແບບນີ້</string>
     <string name="sound_theme_about">ກ່ຽວກັບຮູບແບບນີ້</string>
     <string name="sound_theme_export">ບັນທຶກເປັນໄຟລ໌ຮູບແບບ</string>

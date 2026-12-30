@@ -1,7 +1,7 @@
 # Sound themes
 
 A sound theme is a set of sounds and vibrations that replace Karsa's own, with its own settings
-for control sounds and 3D audio. Install as many as you like and switch between them. Karsa's
+for 3D audio. Install as many as you like and switch between them. Karsa's
 own sounds are the **Karsa** theme, which is always there.
 
 Sound themes are in Karsa settings, under **Sound and vibration** > **Sound themes**.
@@ -37,23 +37,11 @@ use it, to read about it, to save it as a theme file, or to remove it.
 
 Under **Settings of** the theme in use:
 
-*   **Control sounds and vibrations** gives each kind of control, such as buttons, checkboxes
-    and edit fields, its own sound and its own vibration, in place of the focus sound and
-    vibration, as the [Unspoken](https://github.com/ahicks92/Unspoken) add-on does for NVDA with
-    sounds. Karsa has a control sound and vibration of its own for each, which the theme can
-    replace. When a control's sound or vibration plays, Karsa leaves out saying what kind of
-    control it is. A control's vibration plays even with **Sound feedback** off, so you can learn
-    the kinds of control by touch alone. A kind of control whose sound the theme sets to no sound
-    plays the focus sound with its own vibration, and Karsa says what kind of control it is.
-*   **3D audio** sets when control sounds play in 3D: with headphones, always, never, or with headphones and centred otherwise.
-*   **Still say the kind of control** says the kind of control, such as "button", after its
-    sound. It is on by default for Karsa's theme and off for others.
+*   **3D audio** positions focus and list sounds with headphones, always, never, or with headphones and centred otherwise.
 *   **Sounds** lists every sound, where you can replace any of them with a sound file of your own,
     preview it, or go back to Karsa's sound.
 
-Each theme remembers its own **Control sounds and vibrations**, **3D audio** and **Still say the
-kind of control** settings, so switching themes switches them too. A theme starts with the
-settings in its `theme.json`.
+Each theme stores its own **3D audio** setting in `theme.json`.
 
 To replace a few sounds without installing anything, use **Sounds** with the Karsa theme in use.
 To share your sounds, select the theme and choose **Save as a theme file**.
@@ -64,11 +52,10 @@ Choose **Create new theme** above the installed themes. Enter a **Name**, and op
 **Description**, **Author**, and **Website**, then choose **OK**. **Cancel** leaves your themes
 unchanged. Names must be different from an installed theme.
 
-The new theme opens in the sound editor. Choose your sounds and the control-sound and 3D audio
+The new theme opens in the sound editor. Choose your sounds and the 3D audio
 settings. **Save**, at the top, saves the theme and puts it in use. **Save as a theme file** opens the system
 file picker so you can choose a filename and location; exporting alone does not put the theme in
-use. Back or Navigate up asks before discarding the draft. If you leave the Control sounds
-setting untouched, it is enabled automatically when the saved theme contains control sounds.
+use. Back or Navigate up asks before discarding the draft.
 
 ## Making a theme
 
@@ -80,7 +67,6 @@ changes. Every other sound stays Karsa's own.
         theme.json
         focus.wav
         tick.ogg
-        control_button.wav
         LICENSE.txt
 
 The folder can also be inside one folder of the ZIP file, as when GitHub makes a ZIP file of a
@@ -107,7 +93,6 @@ A ZIP file of sounds alone, without a `theme.json`, also installs, named after t
   "license": "CC-BY-4.0",
   "website": "https://github.com/someone/soft",
   "settings": {
-    "control_sounds": true,
     "3d_audio": "headphones"
   },
   "sounds": {
@@ -116,7 +101,6 @@ A ZIP file of sounds alone, without a `theme.json`, also installs, named after t
   },
   "vibrations": {
     "focus": { "pattern": [0, 12], "strength": [[12, 90]], "effects": [["tick", 100, 0]] },
-    "control_button": { "pattern": [0, 20, 30, 20] },
     "scroll_tone": "none"
   }
 }
@@ -132,9 +116,7 @@ Every field is optional.
 | `description` | A sentence or two about it. |
 | `license` | The license of the sounds, such as `GPL-2.0` or `CC0-1.0`. Include its text in the theme too. |
 | `website` | Where to find out more, or get updates. |
-| `settings.control_sounds` | `true` or `false`: whether control sounds and vibrations are on with this theme. Without it, they are on when the theme has a control sound or a control vibration. |
-| `settings.3d_audio` | `"headphones"`, `"always"`, `"never"` or `"headphones_centred"`: when control sounds play in 3D. `"headphones_centred"` plays them in 3D with headphones and from the centre otherwise. Without it, `"headphones"`. |
-| `settings.speak_roles` | `true` or `false`: whether the kind of control is still said after its control sound. Without it, `false`. |
+| `settings.3d_audio` | `"headphones"`, `"always"`, `"never"` or `"headphones_centred"`: when focus and list sounds play in 3D. `"headphones_centred"` plays them in 3D with headphones and from the centre otherwise. Without it, `"headphones"`. |
 | `sounds` | Settings for sounds by event name, such as `"scroll_tone": "none"` to play no sound for an event. |
 | `vibrations` | The theme's own vibrations, by the name of the sound they play with. See below. |
 
@@ -203,19 +185,6 @@ play is left out when the theme is installed, and Karsa says so.
 | `turn_on` | Braille auto scroll on |
 | `turn_off` | Braille auto scroll off |
 | `calibration_done` | Braille keyboard calibrated |
-| `control_button` | Control sound: button |
-| `control_checkbox` | Control sound: checkbox, also switches and toggle buttons |
-| `control_radio_button` | Control sound: radio button |
-| `control_edit_text` | Control sound: edit field |
-| `control_combo_box` | Control sound: drop-down list |
-| `control_slider` | Control sound: slider |
-| `control_link` | Control sound: link on a web page |
-| `control_image` | Control sound: image |
-| `control_clock` | Control sound: clock |
-| `control_tab` | Control sound: tab |
-| `control_menu_item` | Control sound: menu item |
-| `control_list_item` | Control sound: list item |
-| `control_tree_item` | Control sound: tree item on a web page |
 | `volume_change` | A volume step, with **Volume change feedback** set to **Tone** or **Tone and speech** |
 | `braille_keyboard_opened` | The braille keyboard or braille launcher mode opens (falls back to `keyboard_opened` when unset) |
 | `braille_keyboard_closed` | The braille keyboard or braille launcher mode closes (falls back to `keyboard_closed` when unset) |
@@ -246,9 +215,7 @@ title, such as "Click (tick)".
 
 Tips:
 
-*   Keep sounds short. Focus and control sounds play on every swipe, and a new control sound cuts
-    off the one before it.
-*   Control sounds, and the focus and list sounds while control sounds are on, come from where the
+*   Keep sounds short. Focus and list sounds come from where the
     item is on the screen. They are mixed down to mono for that, so make them mono to hear them as
     you made them.
 *   Leave some headroom. Karsa plays sounds at the volume of its **Sound feedback volume**
@@ -263,8 +230,7 @@ Each sound has a vibration, which plays with it even when sound feedback is off.
 sound its own vibration by the name of the sound, as in the table above. It then replaces that
 vibration everywhere it plays: with the sound, and wherever Karsa plays the same vibration
 without the sound, such as the click vibration of the circle menu and the focus vibration of
-selection. `radial_menu` replaces the vibrations of all eight circle menu notes. `control_link`
-plays the vibration of `hyperlink`, but a theme can give it one of its own. `column_wrap` and
+selection. `radial_menu` replaces the vibrations of all eight circle menu notes. `column_wrap` and
 `column_wrap_back` play with the focus sound, and their vibrations play in place of the focus
 vibration.
 
@@ -297,42 +263,6 @@ These vibrations have no sound, and a theme replaces them by these names:
 The braille keyboard vibrations play only with **Vibration feedback** on, and each has its own
 switch in **Individual sounds and vibrations**. The direct touch vibrations play only with direct
 touch's vibration setting on.
-
-#### Control vibrations
-
-A theme can give each kind of control its own vibration, by the names of the control sounds, such
-as `control_button`, so that people can tell what a control is by touch alone. Karsa has none
-of its own. A control vibration:
-
-*   plays in place of the focus vibration, with **Control sounds and vibrations** on;
-*   plays even with **Sound feedback** off;
-*   leaves the kind of control out of the speech, as a control sound does;
-*   works without a control sound: the control then plays the focus sound with its own vibration;
-*   has its own switch in **Individual sounds and vibrations**, under **Vibrations**, except for
-    links on web pages, which share the switch of the link vibration.
-
-Keep control vibrations short and easy to tell apart, because controls are focused often. Build
-them from the same taps, clicks, rises and falls, and give each kind its own rhythm, since some
-phones can only play the `pattern` form. For example:
-
-```json
-"vibrations": {
-  "control_button": {
-    "pattern": [0, 15, 40, 15],
-    "strength": [[15, 255], [40, 0], [15, 255]],
-    "effects": [["click", 255, 0], ["click", 255, 40]]
-  },
-  "control_checkbox": {
-    "pattern": [0, 15, 30, 40],
-    "strength": [[15, 255], [30, 0], [40, 160]],
-    "effects": [["click", 255, 0], ["quick_rise", 160, 30]]
-  },
-  "control_list_item": {
-    "pattern": [0, 10, 50, 10],
-    "effects": [["click", 140, 0], ["click", 140, 50]]
-  }
-}
-```
 
 A vibration is `"none"`, for no vibration, or an object with up to three forms of the same
 vibration. Phones play the best form they can.

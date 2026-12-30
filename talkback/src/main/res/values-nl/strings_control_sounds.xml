@@ -1,23 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="title_pref_control_sounds">Geluiden en trillingen van bedieningselementen</string>
-    <string name="title_pref_control_sounds_speak_roles">Toch het type bedieningselement uitspreken</string>
     <string name="title_pref_control_sounds_3d">3D-audio</string>
     <string name="pref_control_sounds_3d_headphones">Met koptelefoon</string>
     <string name="pref_control_sounds_3d_always">Altijd</string>
     <string name="pref_control_sounds_3d_never">Nooit, alleen links en rechts</string>
-    <string name="individual_sound_control_button">Bedieningselementgeluid: knop</string>
-    <string name="individual_sound_control_checkbox">Bedieningselementgeluid: selectievakje</string>
-    <string name="individual_sound_control_radio_button">Bedieningselementgeluid: keuzerondje</string>
-    <string name="individual_sound_control_edit_text">Bedieningselementgeluid: bewerkingsveld</string>
-    <string name="individual_sound_control_combo_box">Bedieningselementgeluid: vervolgkeuzelijst</string>
-    <string name="individual_sound_control_slider">Bedieningselementgeluid: schuifregelaar</string>
-    <string name="individual_sound_control_link">Bedieningselementgeluid: link</string>
-    <string name="individual_sound_control_image">Bedieningselementgeluid: beeld</string>
-    <string name="individual_sound_control_clock">Bedieningselementgeluid: klok</string>
-    <string name="individual_sound_control_tab">Bedieningselementgeluid: tab</string>
-    <string name="individual_sound_control_menu_item">Bedieningselementgeluid: menu-item</string>
-    <string name="individual_sound_control_list_item">Bedieningselementgeluid: lijstitem</string>
-    <string name="individual_sound_control_tree_item">Bedieningselementgeluid: boomitem</string>
     <string name="pref_control_sounds_3d_headphones_centred">Met koptelefoon, anders in het midden</string>
 </resources>

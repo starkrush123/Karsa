@@ -16,8 +16,6 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> δόνηση.</item>
         <item quantity="other"><xliff:g id="count" example="13">%d</xliff:g> δονήσεις.</item>
     </plurals>
-    <string name="sound_theme_control_sounds_on">Ενεργοποιεί τους ήχους και τις δονήσεις στοιχείων ελέγχου.</string>
-    <string name="sound_theme_control_sounds_off">Απενεργοποιεί τους ήχους και τις δονήσεις στοιχείων ελέγχου.</string>
     <string name="sound_theme_use">Χρήση αυτού του θέματος</string>
     <string name="sound_theme_about">Πληροφορίες θέματος</string>
     <string name="sound_theme_export">Αποθήκευση ως αρχείο θέματος</string>

@@ -18,6 +18,7 @@ package com.google.android.accessibility.talkback.screenrecognition
 
 import android.content.Context
 import android.graphics.Rect
+import android.view.WindowManager
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import org.junit.Assert.assertEquals
@@ -28,6 +29,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import org.robolectric.util.ReflectionHelpers
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
@@ -50,6 +52,36 @@ class ScreenRecognitionOverlayAndSettingsTest {
     assertEquals(ScreenRecognitionSettings.STEP_COARSE, ScreenRecognitionSettings.nextSliderStep(ScreenRecognitionSettings.STEP_NORMAL))
     assertEquals(ScreenRecognitionSettings.STEP_FINE, ScreenRecognitionSettings.nextSliderStep(ScreenRecognitionSettings.STEP_COARSE))
     assertEquals(ScreenRecognitionSettings.STEP_NORMAL, ScreenRecognitionSettings.nextSliderStep(ScreenRecognitionSettings.STEP_FINE))
+  }
+
+  @Test
+  fun emptyOverlayLetsTouchesThroughAndTracksWindowChanges() {
+    val callbacks = object : ScreenRecognitionOverlay.Callbacks {
+      override fun onElementClick(element: VisualElement) = Unit
+      override fun onSliderAdjust(element: VisualElement, deltaPercent: Float) = Unit
+      override fun onSliderSetProgress(element: VisualElement, targetPercent: Float) = Unit
+      override fun onCycleSliderStep(element: VisualElement) = Unit
+      override fun onDirectDragRequest(element: VisualElement) = Unit
+      override fun onRefreshRequested() = Unit
+      override fun currentSliderStepLabel() = "Normal"
+      override fun currentSliderStepPercent() = 8f
+    }
+    val overlay = ScreenRecognitionOverlay(context, callbacks)
+    try {
+      overlay.show(Rect(0, 30, 500, 700), false)
+      val params = ReflectionHelpers.getField<WindowManager.LayoutParams>(overlay, "params")
+      val passThrough = WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
+      assertTrue(params.flags and passThrough != 0)
+      overlay.show(Rect(10, 20, 710, 520), false)
+      assertEquals(700, params.width)
+      assertEquals(20, params.y)
+      overlay.setElements(listOf(VisualElement(1, Rect(10, 20, 80, 90), VisualRole.BUTTON, "Play")))
+      assertEquals(0, params.flags and passThrough)
+      overlay.setElements(emptyList())
+      assertTrue(params.flags and passThrough != 0)
+    } finally {
+      overlay.hide()
+    }
   }
 
   @Test
