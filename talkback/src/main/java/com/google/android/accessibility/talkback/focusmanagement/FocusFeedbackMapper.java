@@ -148,7 +148,7 @@ public class FocusFeedbackMapper {
         return toFeedback(eventId, Feedback.focus(CLICK_NODE).setTarget(touchTarget));
       }
       case TAP -> {
-        if (variables.singleTap(depth)) {
+        if (touchTarget != null && touchTarget.isAccessibilityFocused() && variables.singleTap(depth)) {
           return toFeedback(eventId, Feedback.focus(CLICK_NODE).setTarget(touchTarget));
         }
       }

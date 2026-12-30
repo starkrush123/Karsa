@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
   <!-- Name of the input method for typing using the braille keys on the display. [CHAR_LIMIT=30] -->
   <string name="braille_ime_name">Braille hardware keyboard</string>
@@ -912,4 +912,12 @@
   <string name="external_displays_summary">Apps that you allow can be braille displays for Karsa. An app that is a braille display can read the screen and control the device.</string>
   <!-- Shown when no installed app can be a braille display.  [CHAR_LIMIT=60] -->
   <string name="external_displays_none">No apps can be braille displays.</string>
+    <!-- Title of the setting that chooses the braille code for math on a braille display. [CHAR_LIMIT=NONE] -->
+    <string name="pref_bd_math_code_title" tools:ignore="MissingTranslation">Math braille code</string>
+    <!-- Title of the switch that shows LaTeX in items, such as $x^2$ in a message, as math braille instead of its characters. [CHAR_LIMIT=NONE] -->
+    <string name="pref_bd_latex_as_math_title" tools:ignore="MissingTranslation">Show LaTeX as math</string>
+    <!-- Math braille code: Nemeth Code. [CHAR_LIMIT=NONE] -->
+    <string name="pref_bd_math_code_nemeth_title" tools:ignore="MissingTranslation">Nemeth</string>
+    <!-- Math braille code: Unified English Braille technical notation. [CHAR_LIMIT=NONE] -->
+    <string name="pref_bd_math_code_ueb_title" tools:ignore="MissingTranslation">UEB technical</string>
 </resources>

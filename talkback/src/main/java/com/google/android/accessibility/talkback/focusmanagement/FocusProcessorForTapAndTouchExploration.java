@@ -278,6 +278,8 @@ public class FocusProcessorForTapAndTouchExploration {
   private long holdToCancelMs = 0;
   // Whether the finger stayed on the item it touches for holdToCancelMs.
   private boolean heldToCancel = false;
+  private boolean hoverFocusHeld;
+  private boolean holdGestureRan;
   // Plays the feedback of an activation cancelled by holding or by the edge of the screen.
   @Nullable private Runnable liftCancelledFeedback;
 
@@ -436,6 +438,8 @@ public class FocusProcessorForTapAndTouchExploration {
     mayBeLiftToType = true;
     longPressedGboardKey = false;
     isSplitTap = false;
+    hoverFocusHeld = false;
+    holdGestureRan = false;
     heldToCancel = false;
   }
 
@@ -451,6 +455,9 @@ public class FocusProcessorForTapAndTouchExploration {
     }
     postDelayHandler.cancelLongPress();
     postDelayHandler.cancelRefocusTimeout();
+    if (hoverFocusHeld) {
+      return false;
+    }
     if (fingerAtScreenEdge
         && eventId != null
         && eventId.getEventTimeMs() >= leftScreenEdgeTimeMs
@@ -474,7 +481,7 @@ public class FocusProcessorForTapAndTouchExploration {
       interpretationReceiver.input(
           eventId, /* event= */ null, Interpretation.Touch.create(TOUCH_START));
     }
-    if (tapToActivateEnabled
+    if (tapToActivateEnabled && !isSingleTapEnabled
         && !hasHoveredEnterNode
         && touchedFocusableNode != null
         && isTapExploration
@@ -658,7 +665,9 @@ public class FocusProcessorForTapAndTouchExploration {
 
     boolean result = false;
     boolean liftActivates = liftActivates();
-    if (typesOnHoverExit(lastFocusableNodeBeingTouched)) {
+    if (holdGestureRan) {
+      // Lifting the anchor must not activate the item after a hold gesture.
+    } else if (typesOnHoverExit(lastFocusableNodeBeingTouched)) {
       LogUtils.v(TAG, "Not activating: the keyboard types the key as the hover exits");
     } else if (liftActivates && fingerAtScreenEdge) {
       LogUtils.v(TAG, "Not activating: the finger lifted at the edge of the screen");
@@ -714,6 +723,18 @@ public class FocusProcessorForTapAndTouchExploration {
     if (liftCancelledFeedback != null) {
       liftCancelledFeedback.run();
     }
+  }
+
+  /**
+   * Sets whether touch exploration of the touch in progress leaves the accessibility focus where it
+   * is, while other fingers make hold gestures.
+   */
+  public void dropLiftActivation() {
+    holdGestureRan = true;
+  }
+
+  public void setHoverFocusHeld(boolean held) {
+    hoverFocusHeld = held;
   }
 
   /**
@@ -773,7 +794,7 @@ public class FocusProcessorForTapAndTouchExploration {
    * #DOUBLE_TAP_AFTER_FOCUS_MS}.
    */
   public boolean quickTapActivatesAtOnce() {
-    if (!tapToActivateEnabled || actorState == null) {
+    if (isSingleTapEnabled || !tapToActivateEnabled || actorState == null) {
       return false;
     }
     @Nullable FocusActionRecord lastFocus = actorState.getFocusHistory().getLastFocusActionRecord();

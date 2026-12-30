@@ -1103,6 +1103,15 @@ public class AccessibilityFocusInterpreter
     focusProcessorForTapAndTouchExploration.setFingerAtScreenEdge(atEdge);
   }
 
+  /** Sets whether touch exploration leaves the accessibility focus where it is. */
+  public void dropLiftActivation() {
+    focusProcessorForTapAndTouchExploration.dropLiftActivation();
+  }
+
+  public void setHoverFocusHeld(boolean held) {
+    focusProcessorForTapAndTouchExploration.setHoverFocusHeld(held);
+  }
+
   /** Forgets the item touched last, so that lifting the finger now activates nothing. */
   public void forgetTouchedNode() {
     focusProcessorForTapAndTouchExploration.forgetTouchedNode();

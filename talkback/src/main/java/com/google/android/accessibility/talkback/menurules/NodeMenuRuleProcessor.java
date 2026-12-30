@@ -154,6 +154,7 @@ public class NodeMenuRuleProcessor implements NodeMenuProvider {
       // These rules do not trigger action hints on focus. Addresses and numbers would wait for
       // the text classifier, and Name this point appears on every screen grid cell.
       if (rule == MenuRules.RULE_GRANULARITY
+          || rule == MenuRules.RULE_MATH
           || rule == MenuRules.RULE_SCREEN_GRID_POINT
           || rule == MenuRules.RULE_TEXT_ENTITIES
           || rule == MenuRules.RULE_IMAGE_CAPTION

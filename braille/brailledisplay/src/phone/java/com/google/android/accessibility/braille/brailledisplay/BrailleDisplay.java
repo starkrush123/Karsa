@@ -19,6 +19,7 @@ package com.google.android.accessibility.braille.brailledisplay;
 import android.accessibilityservice.AccessibilityService;
 import android.view.KeyEvent;
 import android.view.accessibility.AccessibilityEvent;
+import androidx.annotation.Nullable;
 import com.google.android.accessibility.braille.brailledisplay.controller.BdController;
 import com.google.android.accessibility.braille.brailledisplay.platform.BrailleDisplayManager;
 import com.google.android.accessibility.braille.brailledisplay.platform.external.ExternalBrailleDisplays;
@@ -115,6 +116,13 @@ public class BrailleDisplay implements BrailleDisplayForTalkBack, BrailleDisplay
   public void onReadingControlValueChanged() {
     if (isRunning) {
       controller.onReadingControlValueChanged();
+    }
+  }
+
+  @Override
+  public void showMath(@Nullable CharSequence nemeth, @Nullable CharSequence ueb) {
+    if (isRunning) {
+      controller.showMath(nemeth, ueb);
     }
   }
 

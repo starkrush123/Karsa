@@ -33,6 +33,7 @@ import com.google.android.accessibility.talkback.compositor.CompositorUtils;
 import com.google.android.accessibility.talkback.compositor.GlobalVariables;
 import com.google.android.accessibility.talkback.focusmanagement.SystemBarCover;
 import com.google.android.accessibility.talkback.imagecaption.ImageContents;
+import com.google.android.accessibility.talkback.math.MathReading;
 import com.google.android.accessibility.talkback.scripting.Scripts;
 import com.google.android.accessibility.utils.AccessibilityEventUtils;
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
@@ -327,6 +328,11 @@ public class TreeNodesDescription {
     List<AccessibilityNodeInfoCompat> groupItems = Scripts.groupItems(node);
     if (groupItems != null) {
       return groupDescription(node, event, groupItems);
+    }
+    // A MathML equation is read as math, not as the text of its parts.
+    CharSequence math = MathReading.describe(context, node, CompositorUtils.getSeparator());
+    if (math != null) {
+      return math;
     }
     int role = Role.getRole(node);
     List<CharSequence> joinList = new ArrayList<>();

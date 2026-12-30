@@ -18,6 +18,8 @@ package com.google.android.accessibility.talkback.focusmanagement
 
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.accessibility.talkback.Feedback
+import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.talkback.Interpretation
 import com.google.android.accessibility.talkback.Interpretation.Touch.Action
 import com.google.android.accessibility.talkback.Mappers
@@ -72,6 +74,23 @@ class FocusFeedbackMapperTouchTest {
     val focus = part(Action.TOUCH_UNFOCUSED_NODE, focused)!!
     assertFalse(focus.interruptGentle())
     assertNotNull(focus.focus())
+  }
+
+  @Test
+  fun singleTapActivatesOnlyTheFocusedItem() {
+    val context = RuntimeEnvironment.getApplication()
+    val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+    val key = context.getString(R.string.pref_single_tap_key)
+    prefs.edit().putBoolean(key, true).apply()
+    try {
+      assertNull(part(Action.TAP, null))
+      assertNull(part(Action.TAP, unfocused))
+      assertNotNull(part(Action.TAP, focused)?.focus())
+      prefs.edit().putBoolean(key, false).apply()
+      assertNull(part(Action.TAP, focused))
+    } finally {
+      prefs.edit().remove(key).apply()
+    }
   }
 
   private fun part(action: Action, node: AccessibilityNodeInfoCompat?): Feedback.Part? {

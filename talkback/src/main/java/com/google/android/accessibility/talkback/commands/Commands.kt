@@ -997,6 +997,7 @@ object Commands {
         )
         gesture(R.string.shortcut_value_continuous_copy, R.string.title_continuous_copy)
         gesture(R.string.shortcut_value_granular_editing, R.string.granular_editing_title)
+        gesture(R.string.shortcut_value_insert_math, R.string.math_editor_title)
         gesture(R.string.shortcut_value_typo_suggestions, R.string.title_edittext_typo_suggestions)
         // The Karsa keyboard is in the phone build only.
         gesture(
@@ -1330,6 +1331,9 @@ object Commands {
           R.string.shortcut_previous_gesture_profile,
         )
         gesture(R.string.shortcut_value_app_gestures_for_app, R.string.shortcut_app_gestures_for_app)
+        gesture(R.string.shortcut_value_explore_math, R.string.math_explore)
+        gesture(R.string.shortcut_value_math_menu, R.string.math_menu)
+        gesture(R.string.shortcut_value_item_gestures_for_item, R.string.shortcut_item_gestures_for_item)
         gesture(R.string.shortcut_value_settings_profiles, R.string.shortcut_settings_profiles)
         gesture(
           R.string.shortcut_value_next_settings_profile,

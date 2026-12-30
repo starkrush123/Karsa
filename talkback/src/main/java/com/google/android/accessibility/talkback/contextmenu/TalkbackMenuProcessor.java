@@ -20,6 +20,7 @@ import static com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRAC
 
 import android.content.SharedPreferences;
 import android.content.res.Resources;
+import android.text.TextUtils;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.accessibility.AccessibilityNodeInfo;
@@ -36,6 +37,7 @@ import com.google.android.accessibility.talkback.actor.gemini.GeminiConfiguratio
 import com.google.android.accessibility.talkback.camera.KarsaCameraEntry;
 import com.google.android.accessibility.talkback.clipboard.ClipboardHistoryOverlay;
 import com.google.android.accessibility.talkback.commands.AppGestureFragment;
+import com.google.android.accessibility.talkback.commands.ItemGestureRuleFragment;
 import com.google.android.accessibility.talkback.commands.CommandMenus;
 import com.google.android.accessibility.talkback.commands.Commands;
 import com.google.android.accessibility.talkback.commands.MenuCommands;
@@ -196,6 +198,8 @@ public class TalkbackMenuProcessor {
         R.id.screen_grid_name_point_menu,
         R.string.screen_grid_name_point,
         ORDER_PAGE_NAVIGATION);
+    // Math, on an item with math in it
+    addItemOrSubMenuForCurrentNode(menu, R.id.math_menu, R.string.math_menu, ORDER_PAGE_NAVIGATION);
     // Labeling
     addItemOrSubMenuForCurrentNode(
         menu, R.id.labeling_breakout_add_label, R.string.title_labeling_controls, ORDER_LABELS);
@@ -261,6 +265,7 @@ public class TalkbackMenuProcessor {
     // Gesture profile and voice profile
     addGestureProfileMenuIfValid(menu);
     addAppGesturesMenuIfValid(menu);
+    addItemGesturesMenuIfValid(menu);
     addVoiceProfileMenuIfValid(menu);
     addRemoteMenuIfValid(menu);
     addSplitScreenMenuIfValid(menu);
@@ -710,6 +715,31 @@ public class TalkbackMenuProcessor {
             ORDER_GESTURE_PROFILES,
             R.string.shortcut_app_gestures_for_app);
     item.setOnMenuItemClickListener(clicked -> AppGestureFragment.open(service, packageName));
+    // Opens once the menu is closed.
+    item.setDeferredType(DeferredType.WINDOWS_STABLE);
+  }
+
+  /**
+   * Adds Gestures for this item, which opens the rule of Gestures on items for the focused item,
+   * unless no item has focus or the item is TalkBack's own.
+   */
+  private void addItemGesturesMenuIfValid(ContextMenu menu) {
+    menu.removeItem(R.id.item_gestures_menu);
+    if (!showMenuItem(R.string.pref_show_context_menu_item_gestures_setting_key)
+        || currentNode == null
+        || TextUtils.equals(currentNode.getPackageName(), service.getPackageName())
+        || ScreenMonitor.isDeviceLocked(service)
+        || !SettingsUtils.allowLinksOutOfSettings(service)) {
+      return;
+    }
+    AccessibilityNodeInfoCompat node = currentNode;
+    ContextMenuItem item =
+        menu.add(
+            /* groupId= */ 0,
+            R.id.item_gestures_menu,
+            ORDER_GESTURE_PROFILES,
+            R.string.shortcut_item_gestures_for_item);
+    item.setOnMenuItemClickListener(clicked -> ItemGestureRuleFragment.openForItem(service, node));
     // Opens once the menu is closed.
     item.setDeferredType(DeferredType.WINDOWS_STABLE);
   }

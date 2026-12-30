@@ -124,4 +124,10 @@
     <string name="title_pref_navigation_and_touch">Navigasi dan sentuhan</string>
     <string name="title_pref_recognition_and_ai">Pengenalan dan AI</string>
     <string name="title_pref_system_and_advanced">Sistem dan lanjutan</string>
+    <string name="title_pref_item_gestures">Gerakan pada item</string>
+    <string name="shortcut_item_gestures_for_item">Gerakan untuk item ini</string>
+    <string name="item_gestures_add_rule">Tambahkan aturan</string>
+    <string name="item_gestures_applies_when">Berlaku saat</string>
+    <string name="item_gestures_delete_rule">Hapus aturan</string>
+    <string name="item_gestures_new_name">Aturan <xliff:g id="number" example="2">%1$d</xliff:g></string>
 </resources>

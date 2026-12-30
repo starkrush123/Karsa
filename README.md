@@ -25,6 +25,8 @@ Karsa Camera is a full camera built for screen reader users that taps into your 
 
 ## More highlights
 
+- Assign gestures to individual controls, or hold one finger down while you tap or swipe with others on Android 13 and later.
+- Read and explore equations, insert formulas into text fields, and use Nemeth or UEB technical on a braille display.
 - Karsa Remote connects devices running Karsa or NVDA Remote on a computer so you can control a phone remotely with touch or keyboard shortcuts and hear its speech in real time.
 - Describe images, screens, and camera views with your own AI key (Gemini, Claude, OpenAI, Mistral, Groq, OpenRouter, Ollama Cloud, or compatible services) or with offline models downloaded to your device.
 - Clipboard history with continuous copy, custom Lua scripts, settings profiles, local backup files, and optional cloud backup.

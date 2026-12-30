@@ -242,6 +242,18 @@ Anda juga dapat memberi gerakan pada suatu perintah dari layar **Perintah**. Lih
 
 **Gerakan** > **Reset setelan gerakan** mengembalikan setiap gerakan pada tata letak gerakan yang sedang digunakan ke perintah default-nya, setelah dialog **Reset gerakan?**. Pilih **Setel ulang** untuk mengonfirmasi. Gerakan di aplikasi, profil gerakan, dan setelan lain di layar tidak berubah.
 
+### Gerakan pada item {#gestures-on-items}
+
+Untuk mengatur gerakan khusus pada sebuah kontrol, fokuskan kontrol itu lalu jalankan **Gerakan untuk item ini**. Anda bisa menambahkan perintah ini ke menu Karsa. Periksa syaratnya, lalu pilih **Tambahkan gerakan** dan sebuah perintah. Misalnya, usapan yang biasanya memindahkan fokus ke item berikutnya bisa mengubah nilai penggeser saat fokus berada di sana.
+
+Buka **Gerakan** > **Gerakan pada item** untuk membuat, mengedit, mengurutkan, atau menghapus aturan. Karsa memeriksa profil gerakan aktif terlebih dahulu. Setelah itu, Karsa memakai aturan pertama yang memenuhi syarat dan memiliki perintah untuk gerakan tersebut. Jika tidak ada, Karsa memeriksa gerakan di aplikasi, lalu pengaturan biasa. Aturan tanpa syarat tidak berlaku.
+
+### Tahan, lalu lakukan gerakan {#gestures-hold-then-gesture}
+
+Di Android 13 atau lebih baru, buka **Gerakan** > **Tahan, lalu lakukan gerakan** dan pilih perintah. Tahan satu jari sampai waktu tunggu ketukan berikutnya habis. Ketuk atau usap dengan satu hingga tiga jari lain. Anda juga bisa memutar dua jari. Biarkan jari pertama tetap menempel untuk mengulangi perintah.
+
+Anda bisa menetapkan perintah khusus untuk separuh atau seperempat layar. Karsa memeriksa area seperempat layar terlebih dahulu, lalu separuh layar, lalu seluruh layar. Cobalah di pelatih gerakan. Secara bawaan, gerakan ini belum memiliki perintah.
+
 ### Gerakan di aplikasi {#gestures-in-apps}
 
 Suatu gerakan atau pintasan keyboard dapat menjalankan perintah berbeda di satu aplikasi selama aplikasi tersebut berada di depan. Di panel notifikasi, setelan cepat, dan layar kunci, gerakan milik aplikasi System UI yang berlaku.

@@ -69,6 +69,7 @@ import com.google.android.accessibility.utils.Consumer;
 import com.google.android.accessibility.utils.FeatureSupport;
 import com.google.android.accessibility.utils.PackageManagerUtils;
 import com.google.android.accessibility.utils.gestures.GestureManifold;
+import com.google.android.accessibility.utils.gestures.HoldGestureIds;
 import com.google.android.accessibility.utils.gestures.TwoStrokeSwipeIds;
 import com.google.auto.value.AutoValue;
 import com.google.common.collect.ImmutableList;
@@ -1480,6 +1481,9 @@ public abstract class PageConfig {
       this.captureGestureIdToAnnouncements.put(
           GestureManifold.GESTURE_SWIPE_RIGHT_AND_LEFT_AND_RIGHT, ANNOUNCE_REAL_ACTION);
       for (int gestureId : TwoStrokeSwipeIds.twoStrokeSwipes()) {
+        this.captureGestureIdToAnnouncements.put(gestureId, ANNOUNCE_REAL_ACTION);
+      }
+      for (int gestureId : HoldGestureIds.all()) {
         this.captureGestureIdToAnnouncements.put(gestureId, ANNOUNCE_REAL_ACTION);
       }
       this.captureGestureIdToAnnouncements.put(

@@ -343,4 +343,8 @@
     <string name="bd_preference_hide_screen_keyboard_title">Sembunyikan keyboard virtual</string>
     <string name="bd_turn_braille_on_screen_overlay_on">Output braille di layar aktif</string>
     <string name="bd_turn_braille_on_screen_overlay_off">Output braille di layar nonaktif</string>
+    <string name="pref_bd_math_code_title">Kode braille matematika</string>
+    <string name="pref_bd_latex_as_math_title">Tampilkan LaTeX sebagai matematika</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB teknis</string>
 </resources>

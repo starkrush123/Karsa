@@ -115,6 +115,7 @@ import com.google.android.accessibility.brailleime.settings.BrailleImeGestureCom
 import com.google.android.accessibility.brailleime.settings.BrailleImePreferencesActivity;
 import com.google.android.accessibility.brailleime.tutorial.TutorialView.TutorialCallback;
 import com.google.android.accessibility.brailleime.tutorial.TutorialView.TutorialState.State;
+import com.google.android.accessibility.utils.math.NemethReader;
 import com.google.android.accessibility.utils.OwnKeyboards;
 import com.google.android.accessibility.utils.Performance;
 import com.google.android.accessibility.utils.output.FeedbackController;
@@ -450,6 +451,11 @@ public class BrailleIme extends InputMethodService {
       if (shown) {
         returnToPreviousKeyboardOnFinishInput = true;
         useSubtypeOfTable();
+        // Into or out of a field that takes braille cells: type cells there, text elsewhere.
+        if (editBuffer != null && takesBrailleCells(info) != editBufferForCells) {
+          editBuffer.commit(getImeConnection());
+          createEditBuffer();
+        }
       }
       if (shown && !restarting) {
         playActiveSound(true);
@@ -844,10 +850,27 @@ public class BrailleIme extends InputMethodService {
     }
   }
 
+  /**
+   * Whether the edit buffer types Unicode braille, for a field with {@link
+   * NemethReader#BRAILLE_CELLS_IME_OPTION}.
+   */
+  private boolean editBufferForCells;
+
+  private static boolean takesBrailleCells(@Nullable EditorInfo info) {
+    return info != null
+        && info.privateImeOptions != null
+        && info.privateImeOptions.contains(NemethReader.BRAILLE_CELLS_IME_OPTION);
+  }
+
   private void createEditBuffer() {
     Code code = BrailleUserPreferences.readCurrentActiveInputCodeAndCorrect(this);
     boolean contractedMode =
         BrailleUserPreferences.readContractedMode(this) && code.isSupportsContracted(this);
+    editBufferForCells = takesBrailleCells(getCurrentInputEditorInfo());
+    if (editBufferForCells) {
+      code = Code.UNICODE_BRAILLE;
+      contractedMode = false;
+    }
     BrailleImeLog.d(
         TAG, "Code: " + code.getUserFacingName(BrailleIme.this) + " contracted: " + contractedMode);
 

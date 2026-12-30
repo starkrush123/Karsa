@@ -120,6 +120,7 @@ import com.google.android.accessibility.talkback.gesture.AppGestures;
 import com.google.android.accessibility.talkback.gesture.GestureController;
 import com.google.android.accessibility.talkback.gesture.GestureHelpMode;
 import com.google.android.accessibility.talkback.gesture.GestureLog;
+import com.google.android.accessibility.talkback.gesture.HoldGestureTracker;
 import com.google.android.accessibility.talkback.gesture.GestureProfiles;
 import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping;
 import com.google.android.accessibility.talkback.gesture.HoverlessWindows;
@@ -151,6 +152,7 @@ import com.google.android.accessibility.utils.Performance.EventId;
 import com.google.android.accessibility.utils.Role;
 import com.google.android.accessibility.utils.SharedPreferencesUtils;
 import com.google.android.accessibility.utils.gestures.GestureConfiguration;
+import com.google.android.accessibility.utils.gestures.HoldGestureIds;
 import com.google.android.accessibility.utils.gestures.GestureManifold;
 import com.google.android.accessibility.utils.gestures.GestureManifold.GestureConfigProvider;
 import com.google.android.accessibility.utils.gestures.GestureMatcher.AnalyticsEventLogger;
@@ -212,6 +214,9 @@ public class TouchInteractionMonitor
   // How close to an edge a one-finger edge gesture must start, about the height of the gesture
   // navigation bar, until the Edge width setting is read.
   private static final float EDGE_GESTURE_ZONE_CM = 0.5f;
+  // How far the held finger of a hold gesture moves after a gesture before touch exploration moves
+  // the focus again.
+  private static final float HOLD_RESUME_EXPLORE_CM = 1.0f;
   // How close to an edge of the screen a finger lifts for lifting it, such as by sliding it off the
   // screen, to activate nothing with Lift to activate or lift to type.
   private static final float LIFT_CANCEL_ZONE_CM = 0.15f;
@@ -329,6 +334,9 @@ public class TouchInteractionMonitor
   private final Runnable edgeSwipeStallCheck = this::checkEdgeSwipeStall;
   // Taps in the corners of the screen, when a corner gesture has an action.
   private final CornerTapTracker cornerTapTracker;
+  // One finger held while other fingers tap or swipe.
+  private final HoldGestureTracker holdGestureTracker;
+  private final Runnable holdTapTimeout = this::onHoldTapTimeout;
   // Watches have their own edge swipes, so Karsa's edge and corner gestures are off there.
   private final boolean edgeGesturesOff = FormFactorUtils.isAndroidWear();
   // The system tap timeout, the default corner tap time limit.
@@ -663,6 +671,30 @@ public class TouchInteractionMonitor
             ViewConfiguration.getLongPressTimeout(),
             () -> (long) GestureConfiguration.getMultiTapTimeoutMs(),
             this::isCornerGestureAssigned);
+    holdGestureTracker =
+        new HoldGestureTracker(
+            touchSlop,
+            pixelsPerCm * HoldGestureTracker.SWIPE_MIN_CM,
+            pixelsPerCm * HOLD_RESUME_EXPLORE_CM,
+            () -> (long) ViewConfiguration.getTapTimeout(),
+            () -> (long) GestureConfiguration.getMultiFingerTapTimeoutMs(),
+            this::isGestureAssignedForMatching,
+            new HoldGestureTracker.Listener() {
+              @Override
+              public void onGesture(int gestureId) {
+                onHoldGesture(gestureId);
+              }
+
+              @Override
+              public void onSplitTap() {
+                onHoldSplitTap();
+              }
+
+              @Override
+              public void onFocusHeld(boolean held) {
+                service.setHoldGestureFocus(held);
+              }
+            });
     readEdgeClickDistances(prefs);
     readCornerSettings(prefs);
     readEdgeScrolls(prefs);
@@ -762,6 +794,8 @@ public class TouchInteractionMonitor
     HoverlessWindows.clearStart();
     // Nothing that is waiting runs a gesture or speaks after the service stops.
     clearCornerTaps();
+    holdGestureTracker.clear();
+    mainHandler.removeCallbacks(holdTapTimeout);
     mainHandler.removeCallbacks(edgeSwipeStallCheck);
     edgeSpeechStage++;
     edgeSpeechExecutor.shutdownNow();
@@ -816,6 +850,7 @@ public class TouchInteractionMonitor
             R.string.pref_edge_zone_mm_key,
             R.string.pref_edge_zone_mm_default);
     edgeSwipeTracker.setEdgeZone(pixelsPerCm * Math.max(zone, 1) / 10f);
+    holdGestureTracker.setEdgeZonePx(pixelsPerCm * Math.max(zone, 1) / 10f);
   }
 
   /** Reads the corner size and tap time limit; 0 is the edge width and the system tap timeout. */
@@ -835,6 +870,7 @@ public class TouchInteractionMonitor
               R.string.pref_edge_zone_mm_default);
     }
     cornerTapTracker.setCornerSize(pixelsPerCm * Math.max(size, 1) / 10f);
+    holdGestureTracker.setCornerSizePx(pixelsPerCm * Math.max(size, 1) / 10f);
     int tapTime =
         SharedPreferencesUtils.getIntFromStringPref(
             prefs,
@@ -1097,6 +1133,14 @@ public class TouchInteractionMonitor
     }
     if (stateChangeRequested) {
       queuedMotionEvents.add(MotionEvent.obtain(event));
+      return;
+    }
+    if (holdGestureTracker.isActive()) {
+      followHoldGestures(event);
+      return;
+    }
+    if (event.getActionMasked() == ACTION_POINTER_DOWN && mayStartHoldGestures(event)) {
+      startHoldGestures(event);
       return;
     }
     receivedPointerTracker.onMotionEvent(event);
@@ -1554,6 +1598,8 @@ public class TouchInteractionMonitor
     stopHoldingTouchExplorationForEdgeSwipe();
     clearCornerTaps();
     cornerTapsDeclined = false;
+    holdGestureTracker.clear();
+    mainHandler.removeCallbacks(holdTapTimeout);
     scrubTracker.clear();
     pinchTracker.clear();
     tapToTypeTracker.clear();
@@ -2501,6 +2547,90 @@ public class TouchInteractionMonitor
   private void clearCornerTaps() {
     cornerTapTracker.clear();
     mainHandler.removeCallbacks(cornerTapTimeout);
+  }
+
+  /**
+   * Returns whether the second finger of {@code event} starts hold gestures: the first finger has
+   * been held without a swipe, away from the keyboard, and a hold gesture runs a command.
+   */
+  private boolean mayStartHoldGestures(MotionEvent event) {
+    if (event.getPointerCount() != 2
+        || !(state == STATE_TOUCH_EXPLORING
+            || (state == STATE_TOUCH_INTERACTING && !oneFingerSwipeStarted))
+        || event.getEventTime() - touchDownTimeMs
+            < GestureConfiguration.getMultiTapCompletionTimeoutMs()
+        || keyboardTouchWithoutGestures
+        || gboardRoot != null
+        || downOnKeyboard
+        || isLiftToType
+        || edgeSwipeTracker.isActive()
+        || cornerTapTracker.isActive()
+        || rotationTracker.isRotating()
+        || isOnKeyboard(singleFingerDownX, singleFingerDownY)) {
+      return false;
+    }
+    for (int gestureId : HoldGestureIds.all()) {
+      if (isGestureAssignedForMatching(gestureId)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /** Takes the rest of the touch for hold gestures, from the landing of the second finger. */
+  private void startHoldGestures(MotionEvent event) {
+    if (GestureLog.getEnabled()) {
+      Log.d(DEBUG_GESTURE_TAG, "Hold gestures: second finger on a held finger");
+    }
+    requestTouchExplorationDelayed.cancel();
+    keepMonitorTouchExplore = false;
+    gestureDetector.clear();
+    clearGestureDetectorOnNextDown = true;
+    rotationTracker.clear();
+    pinchTracker.clear();
+    scrubTracker.clear();
+    display.getRealSize(screenSize);
+    holdGestureTracker.start(event, screenSize.x, screenSize.y);
+    scheduleHoldTapTimeout();
+  }
+
+  private void followHoldGestures(MotionEvent event) {
+    holdGestureTracker.onMotionEvent(event);
+    scheduleHoldTapTimeout();
+  }
+
+  private void scheduleHoldTapTimeout() {
+    mainHandler.removeCallbacks(holdTapTimeout);
+    long deadline = holdGestureTracker.getDeadline();
+    if (holdGestureTracker.isActive() && deadline != HoldGestureTracker.NO_DEADLINE) {
+      mainHandler.postAtTime(holdTapTimeout, deadline);
+    }
+  }
+
+  private void onHoldTapTimeout() {
+    holdGestureTracker.onTimeout(SystemClock.uptimeMillis());
+    scheduleHoldTapTimeout();
+  }
+
+  /** Runs the hold gesture {@code gestureId}. Lifting the held finger then activates nothing. */
+  private void onHoldGesture(int gestureId) {
+    if (GestureLog.getEnabled()) {
+      Log.d(DEBUG_GESTURE_TAG, "Hold gesture " + gestureId);
+    }
+    service.onGestureDetectionStarted();
+    service.dropLiftActivation();
+    dispatchGestureToMainThread(
+        new AccessibilityGestureEvent(gestureId, displayId, new ArrayList<MotionEvent>()));
+  }
+
+  /** Runs a one-finger tap on a held finger without a hold gesture of its own as a split tap. */
+  private void onHoldSplitTap() {
+    if (GestureLog.getEnabled()) {
+      Log.d(DEBUG_GESTURE_TAG, "Hold gestures: split tap");
+    }
+    dispatchGestureToMainThread(
+        new AccessibilityGestureEvent(
+            GESTURE_FAKED_SPLIT_TYPING, displayId, new ArrayList<MotionEvent>()));
   }
 
   /** Returns whether the corner gesture runs a command, or a running script binds it. */

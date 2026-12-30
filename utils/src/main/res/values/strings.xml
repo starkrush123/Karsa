@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!-- To aid tooling, any string-containing xml file in this project should have a filename beginning with "strings" -->
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
 
     <!-- Window title used for announcing untitled window. -->
@@ -235,5 +235,438 @@
     <string name="color_blue">blue</string>
     <!-- Label for color purple.[CHAR_LIMIT=40] -->
     <string name="color_purple">purple</string>
+
+    <!-- Math speech. Words for a symbol in an equation are spoken in place of the symbol. -->
+    <!-- Role spoken after an equation on screen. [CHAR_LIMIT=NONE] -->
+    <string name="math_role" tools:ignore="MissingTranslation">math</string>
+    <!-- Spoken math: %1$s is the base, as in "x squared". [CHAR_LIMIT=NONE] -->
+    <string name="math_squared" tools:ignore="MissingTranslation">%1$s squared</string>
+    <!-- Spoken math: %1$s is the base, as in "x cubed". [CHAR_LIMIT=NONE] -->
+    <string name="math_cubed" tools:ignore="MissingTranslation">%1$s cubed</string>
+    <!-- Spoken math: base %1$s with exponent %2$s. [CHAR_LIMIT=NONE] -->
+    <string name="math_power" tools:ignore="MissingTranslation">%1$s to the power of %2$s</string>
+    <!-- Spoken math: base %1$s with a long exponent %2$s; "end power" marks where the exponent ends. [CHAR_LIMIT=NONE] -->
+    <string name="math_power_end" tools:ignore="MissingTranslation">%1$s to the power of %2$s, end power</string>
+    <!-- Spoken math: %1$s with subscript %2$s, as in "x sub 1". [CHAR_LIMIT=NONE] -->
+    <string name="math_sub" tools:ignore="MissingTranslation">%1$s sub %2$s</string>
+    <!-- Spoken math: %1$s with a long subscript %2$s; "end sub" marks where it ends. [CHAR_LIMIT=NONE] -->
+    <string name="math_sub_end" tools:ignore="MissingTranslation">%1$s sub %2$s, end sub</string>
+    <!-- Spoken math: %1$s with a prime mark, as in "f prime". [CHAR_LIMIT=NONE] -->
+    <string name="math_prime" tools:ignore="MissingTranslation">%1$s prime</string>
+    <!-- Spoken math: %1$s with two prime marks. [CHAR_LIMIT=NONE] -->
+    <string name="math_double_prime" tools:ignore="MissingTranslation">%1$s double prime</string>
+    <!-- Spoken math: %1$s with three prime marks. [CHAR_LIMIT=NONE] -->
+    <string name="math_triple_prime" tools:ignore="MissingTranslation">%1$s triple prime</string>
+    <!-- Spoken math: a short fraction, numerator %1$s and denominator %2$s. [CHAR_LIMIT=NONE] -->
+    <string name="math_fraction_simple" tools:ignore="MissingTranslation">%1$s over %2$s</string>
+    <!-- Spoken math: a fraction with numerator %1$s and denominator %2$s. [CHAR_LIMIT=NONE] -->
+    <string name="math_fraction" tools:ignore="MissingTranslation">fraction %1$s over %2$s, end fraction</string>
+    <!-- Spoken math: square root of a short expression %1$s. [CHAR_LIMIT=NONE] -->
+    <string name="math_square_root_simple" tools:ignore="MissingTranslation">square root of %1$s</string>
+    <!-- Spoken math: square root of a long expression %1$s. [CHAR_LIMIT=NONE] -->
+    <string name="math_square_root" tools:ignore="MissingTranslation">square root of %1$s, end root</string>
+    <!-- Spoken math: cube root of a short expression %1$s. [CHAR_LIMIT=NONE] -->
+    <string name="math_cube_root_simple" tools:ignore="MissingTranslation">cube root of %1$s</string>
+    <!-- Spoken math: cube root of a long expression %1$s. [CHAR_LIMIT=NONE] -->
+    <string name="math_cube_root" tools:ignore="MissingTranslation">cube root of %1$s, end root</string>
+    <!-- Spoken math: root with index %1$s of the expression %2$s. [CHAR_LIMIT=NONE] -->
+    <string name="math_root" tools:ignore="MissingTranslation">root with index %1$s of %2$s, end root</string>
+    <!-- Spoken math: absolute value of a short expression %1$s. [CHAR_LIMIT=NONE] -->
+    <string name="math_absolute_value_simple" tools:ignore="MissingTranslation">absolute value of %1$s</string>
+    <!-- Spoken math: absolute value of a long expression %1$s. [CHAR_LIMIT=NONE] -->
+    <string name="math_absolute_value" tools:ignore="MissingTranslation">absolute value of %1$s, end absolute value</string>
+    <!-- Spoken math: the norm (double bars) of %1$s. [CHAR_LIMIT=NONE] -->
+    <string name="math_norm" tools:ignore="MissingTranslation">norm of %1$s, end norm</string>
+    <!-- Spoken math: the floor of %1$s. [CHAR_LIMIT=NONE] -->
+    <string name="math_floor" tools:ignore="MissingTranslation">floor of %1$s, end floor</string>
+    <!-- Spoken math: the ceiling of %1$s. [CHAR_LIMIT=NONE] -->
+    <string name="math_ceiling" tools:ignore="MissingTranslation">ceiling of %1$s, end ceiling</string>
+    <!-- Spoken math: a sum, integral or product %1$s with lower limit %2$s and upper limit %3$s. [CHAR_LIMIT=NONE] -->
+    <string name="math_from_to" tools:ignore="MissingTranslation">%1$s from %2$s to %3$s</string>
+    <!-- Spoken math: a sum or product %1$s taken over %2$s, as in "sum over i". [CHAR_LIMIT=NONE] -->
+    <string name="math_lower_limit" tools:ignore="MissingTranslation">%1$s over %2$s</string>
+    <!-- Spoken math: a sum or product %1$s with only an upper limit %2$s. [CHAR_LIMIT=NONE] -->
+    <string name="math_upper_limit" tools:ignore="MissingTranslation">%1$s up to %2$s</string>
+    <!-- Spoken math: a limit %1$s, such as "limit", taken as %2$s, as in "limit as x approaches 0". [CHAR_LIMIT=NONE] -->
+    <string name="math_limit_as" tools:ignore="MissingTranslation">%1$s as %2$s</string>
+    <!-- Spoken math: the arrow in a limit, as in "x approaches 0". [CHAR_LIMIT=NONE] -->
+    <string name="math_approaches" tools:ignore="MissingTranslation">approaches</string>
+    <!-- Spoken math: %1$s with a bar over it. [CHAR_LIMIT=NONE] -->
+    <string name="math_bar" tools:ignore="MissingTranslation">%1$s bar</string>
+    <!-- Spoken math: %1$s with a hat over it. [CHAR_LIMIT=NONE] -->
+    <string name="math_hat" tools:ignore="MissingTranslation">%1$s hat</string>
+    <!-- Spoken math: %1$s with an arrow over it. [CHAR_LIMIT=NONE] -->
+    <string name="math_vector" tools:ignore="MissingTranslation">vector %1$s</string>
+    <!-- Spoken math: %1$s with a dot over it (a time derivative). [CHAR_LIMIT=NONE] -->
+    <string name="math_dot_accent" tools:ignore="MissingTranslation">%1$s dot</string>
+    <!-- Spoken math: %1$s with two dots over it. [CHAR_LIMIT=NONE] -->
+    <string name="math_double_dot_accent" tools:ignore="MissingTranslation">%1$s double dot</string>
+    <!-- Spoken math: %1$s with a tilde over it. [CHAR_LIMIT=NONE] -->
+    <string name="math_tilde" tools:ignore="MissingTranslation">%1$s tilde</string>
+    <!-- Spoken math: %1$s with a line under it. [CHAR_LIMIT=NONE] -->
+    <string name="math_underlined" tools:ignore="MissingTranslation">%1$s underlined</string>
+    <!-- Spoken math: %1$s with %2$s written above it. [CHAR_LIMIT=NONE] -->
+    <string name="math_with_above" tools:ignore="MissingTranslation">%1$s with %2$s above</string>
+    <!-- Spoken math: %1$s with %2$s written below it. [CHAR_LIMIT=NONE] -->
+    <string name="math_with_below" tools:ignore="MissingTranslation">%1$s with %2$s below</string>
+    <!-- Spoken math: function %1$s applied to %2$s, as in "f of x". [CHAR_LIMIT=NONE] -->
+    <string name="math_function_of" tools:ignore="MissingTranslation">%1$s of %2$s</string>
+    <!-- Spoken math: an uppercase letter %1$s. [CHAR_LIMIT=NONE] -->
+    <string name="math_capital" tools:ignore="MissingTranslation">capital %1$s</string>
+    <!-- Spoken math: a minus sign before a number, as in "negative 3". [CHAR_LIMIT=NONE] -->
+    <string name="math_negative" tools:ignore="MissingTranslation">negative</string>
+    <!-- Spoken math: a matrix with %1$d rows and %2$d columns. [CHAR_LIMIT=NONE] -->
+    <string name="math_matrix" tools:ignore="MissingTranslation">the %1$d by %2$d matrix</string>
+    <!-- Spoken math: a determinant with %1$d rows and %2$d columns. [CHAR_LIMIT=NONE] -->
+    <string name="math_determinant" tools:ignore="MissingTranslation">the %1$d by %2$d determinant</string>
+    <!-- Spoken math: a grid with %1$d rows and %2$d columns. [CHAR_LIMIT=NONE] -->
+    <string name="math_table" tools:ignore="MissingTranslation">the %1$d by %2$d table</string>
+    <!-- Spoken math: a matrix of one column, with %1$d rows and %2$d (1) column. [CHAR_LIMIT=NONE] -->
+    <string name="math_column_matrix" tools:ignore="MissingTranslation">the %1$d by %2$d column matrix</string>
+    <!-- Spoken math: a matrix of one row, with %1$d (1) row and %2$d columns. [CHAR_LIMIT=NONE] -->
+    <string name="math_row_matrix" tools:ignore="MissingTranslation">the %1$d by %2$d row matrix</string>
+    <!-- Spoken math: the number of cases of a function defined piece by piece, written with a brace on the left. [CHAR_LIMIT=NONE] -->
+    <plurals name="math_cases" tools:ignore="MissingTranslation">
+        <item quantity="one">%d case</item>
+        <item quantity="other">%d cases</item>
+    </plurals>
+    <!-- Spoken math: case number %1$d of a function defined piece by piece. [CHAR_LIMIT=NONE] -->
+    <string name="math_case" tools:ignore="MissingTranslation">case %1$d</string>
+    <!-- Spoken math: between the value and the condition of a case, as in "negative 1 if x is less than 0". [CHAR_LIMIT=NONE] -->
+    <string name="math_if" tools:ignore="MissingTranslation">if</string>
+    <!-- Spoken math: row number %1$d of a matrix. [CHAR_LIMIT=NONE] -->
+    <string name="math_row" tools:ignore="MissingTranslation">row %1$d</string>
+    <!-- Spoken math: column number %1$d of a matrix. [CHAR_LIMIT=NONE] -->
+    <string name="math_column" tools:ignore="MissingTranslation">column %1$d</string>
+    <!-- Spoken math: an opening parenthesis. [CHAR_LIMIT=NONE] -->
+    <string name="math_open_paren" tools:ignore="MissingTranslation">open paren</string>
+    <!-- Spoken math: a closing parenthesis. [CHAR_LIMIT=NONE] -->
+    <string name="math_close_paren" tools:ignore="MissingTranslation">close paren</string>
+    <!-- Spoken math: an opening square bracket. [CHAR_LIMIT=NONE] -->
+    <string name="math_open_bracket" tools:ignore="MissingTranslation">open bracket</string>
+    <!-- Spoken math: a closing square bracket. [CHAR_LIMIT=NONE] -->
+    <string name="math_close_bracket" tools:ignore="MissingTranslation">close bracket</string>
+    <!-- Spoken math: an opening curly brace. [CHAR_LIMIT=NONE] -->
+    <string name="math_open_brace" tools:ignore="MissingTranslation">open brace</string>
+    <!-- Spoken math: a closing curly brace. [CHAR_LIMIT=NONE] -->
+    <string name="math_close_brace" tools:ignore="MissingTranslation">close brace</string>
+    <!-- Spoken math: an opening angle bracket. [CHAR_LIMIT=NONE] -->
+    <string name="math_open_angle" tools:ignore="MissingTranslation">open angle bracket</string>
+    <!-- Spoken math: a closing angle bracket. [CHAR_LIMIT=NONE] -->
+    <string name="math_close_angle" tools:ignore="MissingTranslation">close angle bracket</string>
+    <!-- Spoken math: an empty part of an equation, such as an empty numerator. [CHAR_LIMIT=NONE] -->
+    <string name="math_empty" tools:ignore="MissingTranslation">empty</string>
+    <!-- Equation explorer: moved into a part, %1$s is its place, as in "in numerator". [CHAR_LIMIT=NONE] -->
+    <string name="math_in" tools:ignore="MissingTranslation">in %1$s</string>
+    <!-- Equation explorer: moved out of a part, %1$s is its place, as in "out of denominator". [CHAR_LIMIT=NONE] -->
+    <string name="math_out_of" tools:ignore="MissingTranslation">out of %1$s</string>
+    <!-- Equation explorer: there is no part after the last one. [CHAR_LIMIT=NONE] -->
+    <string name="math_end" tools:ignore="MissingTranslation">end of math</string>
+    <!-- Equation explorer: there is no part before the first one. [CHAR_LIMIT=NONE] -->
+    <string name="math_start" tools:ignore="MissingTranslation">start of math</string>
+    <!-- Equation explorer: the current part has no parts to move into. [CHAR_LIMIT=NONE] -->
+    <string name="math_zoomed_in" tools:ignore="MissingTranslation">zoomed in all the way</string>
+    <!-- Equation explorer: already at the whole equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_zoomed_out" tools:ignore="MissingTranslation">zoomed out all the way</string>
+    <!-- Equation explorer: the part above a fraction line. [CHAR_LIMIT=NONE] -->
+    <string name="math_numerator" tools:ignore="MissingTranslation">numerator</string>
+    <!-- Equation explorer: the part below a fraction line. [CHAR_LIMIT=NONE] -->
+    <string name="math_denominator" tools:ignore="MissingTranslation">denominator</string>
+    <!-- Equation explorer: the item that has an exponent or subscript. [CHAR_LIMIT=NONE] -->
+    <string name="math_base" tools:ignore="MissingTranslation">base</string>
+    <!-- Equation explorer: the raised part. [CHAR_LIMIT=NONE] -->
+    <string name="math_exponent" tools:ignore="MissingTranslation">exponent</string>
+    <!-- Equation explorer: the lowered part. [CHAR_LIMIT=NONE] -->
+    <string name="math_subscript" tools:ignore="MissingTranslation">subscript</string>
+    <!-- Equation explorer: the expression under a root sign. [CHAR_LIMIT=NONE] -->
+    <string name="math_radicand" tools:ignore="MissingTranslation">radicand</string>
+    <!-- Equation explorer: the index of a root, such as 3 in a cube root. [CHAR_LIMIT=NONE] -->
+    <string name="math_index" tools:ignore="MissingTranslation">index</string>
+    <!-- Equation explorer: the lower limit of a sum or integral. [CHAR_LIMIT=NONE] -->
+    <string name="math_lower_limit_part" tools:ignore="MissingTranslation">lower limit</string>
+    <!-- Equation explorer: the upper limit of a sum or integral. [CHAR_LIMIT=NONE] -->
+    <string name="math_upper_limit_part" tools:ignore="MissingTranslation">upper limit</string>
+    <!-- Equation explorer: the part written below an item. [CHAR_LIMIT=NONE] -->
+    <string name="math_below" tools:ignore="MissingTranslation">below</string>
+    <!-- Equation explorer: the part written above an item. [CHAR_LIMIT=NONE] -->
+    <string name="math_above" tools:ignore="MissingTranslation">above</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_plus" tools:ignore="MissingTranslation">plus</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_minus" tools:ignore="MissingTranslation">minus</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_times" tools:ignore="MissingTranslation">times</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_divided_by" tools:ignore="MissingTranslation">divided by</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_plus_or_minus" tools:ignore="MissingTranslation">plus or minus</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_minus_or_plus" tools:ignore="MissingTranslation">minus or plus</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_equals" tools:ignore="MissingTranslation">equals</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_not_equal" tools:ignore="MissingTranslation">not equal to</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_less_than" tools:ignore="MissingTranslation">less than</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_greater_than" tools:ignore="MissingTranslation">greater than</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_less_or_equal" tools:ignore="MissingTranslation">less than or equal to</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_greater_or_equal" tools:ignore="MissingTranslation">greater than or equal to</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_approximately" tools:ignore="MissingTranslation">approximately equal to</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_identical" tools:ignore="MissingTranslation">identical to</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_similar" tools:ignore="MissingTranslation">similar to</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_congruent" tools:ignore="MissingTranslation">congruent to</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_proportional" tools:ignore="MissingTranslation">proportional to</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_much_less" tools:ignore="MissingTranslation">much less than</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_much_greater" tools:ignore="MissingTranslation">much greater than</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_defined_as" tools:ignore="MissingTranslation">is defined as</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_infinity" tools:ignore="MissingTranslation">infinity</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_partial" tools:ignore="MissingTranslation">partial</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_del" tools:ignore="MissingTranslation">del</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_element_of" tools:ignore="MissingTranslation">element of</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_not_element_of" tools:ignore="MissingTranslation">not an element of</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_contains" tools:ignore="MissingTranslation">contains</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_subset" tools:ignore="MissingTranslation">subset of</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_subset_or_equal" tools:ignore="MissingTranslation">subset of or equal to</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_superset" tools:ignore="MissingTranslation">superset of</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_superset_or_equal" tools:ignore="MissingTranslation">superset of or equal to</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_union" tools:ignore="MissingTranslation">union</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_intersection" tools:ignore="MissingTranslation">intersection</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_set_minus" tools:ignore="MissingTranslation">set minus</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_empty_set" tools:ignore="MissingTranslation">empty set</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_for_all" tools:ignore="MissingTranslation">for all</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_there_exists" tools:ignore="MissingTranslation">there exists</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_there_does_not_exist" tools:ignore="MissingTranslation">there does not exist</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_not" tools:ignore="MissingTranslation">not</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_and" tools:ignore="MissingTranslation">and</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_or" tools:ignore="MissingTranslation">or</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_right_arrow" tools:ignore="MissingTranslation">right arrow</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_left_arrow" tools:ignore="MissingTranslation">left arrow</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_left_right_arrow" tools:ignore="MissingTranslation">left right arrow</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_implies" tools:ignore="MissingTranslation">implies</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_implied_by" tools:ignore="MissingTranslation">is implied by</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_if_and_only_if" tools:ignore="MissingTranslation">if and only if</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_maps_to" tools:ignore="MissingTranslation">maps to</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_up_arrow" tools:ignore="MissingTranslation">up arrow</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_down_arrow" tools:ignore="MissingTranslation">down arrow</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_ellipsis" tools:ignore="MissingTranslation">dot dot dot</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_vertical_ellipsis" tools:ignore="MissingTranslation">vertical dots</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_diagonal_ellipsis" tools:ignore="MissingTranslation">diagonal dots</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_composed_with" tools:ignore="MissingTranslation">composed with</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_degrees" tools:ignore="MissingTranslation">degrees</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_angle" tools:ignore="MissingTranslation">angle</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_measured_angle" tools:ignore="MissingTranslation">measured angle</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_perpendicular" tools:ignore="MissingTranslation">perpendicular to</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_parallel" tools:ignore="MissingTranslation">parallel to</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_triangle" tools:ignore="MissingTranslation">triangle</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_divides" tools:ignore="MissingTranslation">divides</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_therefore" tools:ignore="MissingTranslation">therefore</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_because" tools:ignore="MissingTranslation">because</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_factorial" tools:ignore="MissingTranslation">factorial</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_percent" tools:ignore="MissingTranslation">percent</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_direct_sum" tools:ignore="MissingTranslation">direct sum</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_tensor_product" tools:ignore="MissingTranslation">tensor product</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_slash" tools:ignore="MissingTranslation">over</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_sum" tools:ignore="MissingTranslation">sum</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_product" tools:ignore="MissingTranslation">product</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_coproduct" tools:ignore="MissingTranslation">coproduct</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_integral" tools:ignore="MissingTranslation">integral</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_double_integral" tools:ignore="MissingTranslation">double integral</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_triple_integral" tools:ignore="MissingTranslation">triple integral</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_contour_integral" tools:ignore="MissingTranslation">contour integral</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_big_union" tools:ignore="MissingTranslation">union</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_big_intersection" tools:ignore="MissingTranslation">intersection</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_sine" tools:ignore="MissingTranslation">sine</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_cosine" tools:ignore="MissingTranslation">cosine</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_tangent" tools:ignore="MissingTranslation">tangent</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_cotangent" tools:ignore="MissingTranslation">cotangent</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_secant" tools:ignore="MissingTranslation">secant</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_cosecant" tools:ignore="MissingTranslation">cosecant</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_arcsine" tools:ignore="MissingTranslation">arc sine</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_arccosine" tools:ignore="MissingTranslation">arc cosine</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_arctangent" tools:ignore="MissingTranslation">arc tangent</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_hyperbolic_sine" tools:ignore="MissingTranslation">hyperbolic sine</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_hyperbolic_cosine" tools:ignore="MissingTranslation">hyperbolic cosine</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_hyperbolic_tangent" tools:ignore="MissingTranslation">hyperbolic tangent</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_hyperbolic_cotangent" tools:ignore="MissingTranslation">hyperbolic cotangent</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_log" tools:ignore="MissingTranslation">log</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_natural_log" tools:ignore="MissingTranslation">natural log</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_exponential" tools:ignore="MissingTranslation">exp</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_limit" tools:ignore="MissingTranslation">limit</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_limit_inferior" tools:ignore="MissingTranslation">limit inferior</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_limit_superior" tools:ignore="MissingTranslation">limit superior</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_maximum" tools:ignore="MissingTranslation">max</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_minimum" tools:ignore="MissingTranslation">min</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_supremum" tools:ignore="MissingTranslation">supremum</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_infimum" tools:ignore="MissingTranslation">infimum</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_determinant_function" tools:ignore="MissingTranslation">determinant</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_dimension" tools:ignore="MissingTranslation">dimension</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_kernel" tools:ignore="MissingTranslation">kernel</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_degree_function" tools:ignore="MissingTranslation">degree</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_gcd" tools:ignore="MissingTranslation">greatest common divisor</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_argument" tools:ignore="MissingTranslation">argument</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_probability" tools:ignore="MissingTranslation">probability</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_modulo" tools:ignore="MissingTranslation">mod</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_alpha" tools:ignore="MissingTranslation">alpha</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_beta" tools:ignore="MissingTranslation">beta</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_gamma" tools:ignore="MissingTranslation">gamma</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_delta" tools:ignore="MissingTranslation">delta</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_epsilon" tools:ignore="MissingTranslation">epsilon</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_zeta" tools:ignore="MissingTranslation">zeta</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_eta" tools:ignore="MissingTranslation">eta</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_theta" tools:ignore="MissingTranslation">theta</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_iota" tools:ignore="MissingTranslation">iota</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_kappa" tools:ignore="MissingTranslation">kappa</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_lambda" tools:ignore="MissingTranslation">lambda</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_mu" tools:ignore="MissingTranslation">mu</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_nu" tools:ignore="MissingTranslation">nu</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_xi" tools:ignore="MissingTranslation">xi</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_omicron" tools:ignore="MissingTranslation">omicron</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_pi" tools:ignore="MissingTranslation">pi</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_rho" tools:ignore="MissingTranslation">rho</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_sigma" tools:ignore="MissingTranslation">sigma</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_tau" tools:ignore="MissingTranslation">tau</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_upsilon" tools:ignore="MissingTranslation">upsilon</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_phi" tools:ignore="MissingTranslation">phi</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_chi" tools:ignore="MissingTranslation">chi</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_psi" tools:ignore="MissingTranslation">psi</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_omega" tools:ignore="MissingTranslation">omega</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_real_numbers" tools:ignore="MissingTranslation">the real numbers</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_natural_numbers" tools:ignore="MissingTranslation">the natural numbers</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_integers" tools:ignore="MissingTranslation">the integers</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_rational_numbers" tools:ignore="MissingTranslation">the rational numbers</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_complex_numbers" tools:ignore="MissingTranslation">the complex numbers</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_script_l" tools:ignore="MissingTranslation">script l</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_h_bar" tools:ignore="MissingTranslation">h bar</string>
+    <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
+    <string name="math_aleph" tools:ignore="MissingTranslation">aleph</string>
 
 </resources>

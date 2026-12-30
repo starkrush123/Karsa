@@ -14,7 +14,7 @@ Secara default, menyentuh suatu item akan memfokuskannya dan Karsa membacakannya
 
 #### Satu ketukan untuk mengaktifkan {#touch-single-tap}
 
-Dengan **Sentuhan** > **Satu ketukan untuk mengaktifkan** aktif, satu ketukan pada item yang difokuskan langsung mengaktifkannya tanpa perlu ketuk dua kali. Setelan ini nonaktif secara default. Fitur ini memerlukan jelajahi dengan sentuhan, dan tidak tersedia di TV.
+Dengan **Sentuhan** > **Satu ketukan untuk mengaktifkan** aktif, satu ketukan pada item yang difokuskan langsung mengaktifkannya tanpa perlu ketuk dua kali. Setelan ini nonaktif secara default. Fitur ini memerlukan jelajahi dengan sentuhan, dan tidak tersedia di TV. Ketuk item lain untuk memindahkan fokus ke sana. Ketuk dua kali di mana saja untuk mengaktifkan item yang sedang difokuskan.
 
 #### Angkat untuk mengaktifkan {#touch-lift-to-activate}
 

@@ -114,6 +114,7 @@ import com.google.android.accessibility.talkback.Feedback.TriggerIntent.Action;
 import com.google.android.accessibility.talkback.Pipeline;
 import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.commands.AppGestureFragment;
+import com.google.android.accessibility.talkback.commands.ItemGestureRuleFragment;
 import com.google.android.accessibility.talkback.commands.ButtonCommands;
 import com.google.android.accessibility.talkback.commands.Commands;
 import com.google.android.accessibility.talkback.screengrid.ScreenGrid;
@@ -143,6 +144,8 @@ import com.google.android.accessibility.talkback.macros.MacroRecorder;
 import com.google.android.accessibility.talkback.macros.MacroRunner;
 import com.google.android.accessibility.talkback.macros.Macros;
 import com.google.android.accessibility.talkback.menurules.RuleTextFormatting;
+import com.google.android.accessibility.talkback.math.MathEditor;
+import com.google.android.accessibility.talkback.math.MathExplorer;
 import com.google.android.accessibility.talkback.monitor.BatteryMonitor;
 import com.google.android.accessibility.talkback.monitor.VolumeMonitor;
 import com.google.android.accessibility.talkback.monitor.VolumeMonitor.VolumeChangedListener;
@@ -1101,6 +1104,13 @@ public class GestureController {
       selectorController.changeReadingControlList(eventId, /* isNext= */ false);
     } else if (action.equals(service.getString(R.string.shortcut_value_next_reading_control_list))) {
       selectorController.changeReadingControlList(eventId, /* isNext= */ true);
+    } else if (action.equals(service.getString(R.string.shortcut_value_item_gestures_for_item))) {
+      @Nullable AccessibilityNodeInfoCompat focus = accessibilityFocusMonitor.getAccessibilityFocus(false);
+      if (focus == null) {
+        speak(service.getString(R.string.touch_hold_no_focus));
+      } else {
+        result = ItemGestureRuleFragment.openForItem(service, focus);
+      }
     } else if (action.equals(service.getString(R.string.shortcut_value_app_gestures_for_app))) {
       result = AppGestureFragment.open(service, AppGestures.appShown());
     } else if (action.equals(service.getString(R.string.shortcut_value_settings_profiles))) {
@@ -1367,6 +1377,17 @@ public class GestureController {
       AccessibilityNodeInfoCompat editing =
           accessibilityFocusMonitor.getEditingNodeFromFocusedKeyboard(focus);
       result = GranularEditing.open(service, editing != null ? editing : focus);
+    } else if (action.equals(service.getString(R.string.shortcut_value_insert_math))) {
+      AccessibilityNodeInfoCompat focus =
+          accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ true);
+      AccessibilityNodeInfoCompat editing =
+          accessibilityFocusMonitor.getEditingNodeFromFocusedKeyboard(focus);
+      result = MathEditor.open(service, editing != null ? editing : focus);
+    } else if (action.equals(service.getString(R.string.shortcut_value_explore_math))) {
+      result =
+          MathExplorer.start(
+              service,
+              accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false));
     } else if (action.equals(service.getString(R.string.shortcut_value_dictate))) {
       result = dictation.start(dictationTarget());
     } else if (action.equals(service.getString(R.string.shortcut_value_voice_editing))) {
@@ -1866,6 +1887,10 @@ public class GestureController {
         gestureId,
         gestureShortcutMapping.getActionKeyFromGestureId(gestureId),
         gestureShortcutMapping.getBaseActionKeyFromGestureId(gestureId))) {
+      return;
+    }
+    // The math explorer takes swipes and double tap while it is on.
+    if (MathExplorer.onGesture(service, gestureId)) {
       return;
     }
     // Quick Tasks take a few gestures for the three seconds after the Quick Tasks command.

@@ -1085,6 +1085,13 @@ object MacroRunner {
     return shown
   }
 
+  /**
+   * Returns whether the macro condition test [test] is met, for a test without macro values, such
+   * as the tests of Gestures on items.
+   */
+  @JvmStatic
+  fun check(service: TalkBackService, test: Macros.Test): Boolean = check(service, test, emptyMap())
+
   /** Returns whether the macro condition test [test] is met. Called on the search thread. */
   private fun check(service: TalkBackService, test: Macros.Test, values: Map<String, String>): Boolean =
     when (test) {

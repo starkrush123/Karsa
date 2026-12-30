@@ -14,7 +14,7 @@ By default, touching an item focuses it and Karsa reads it, and a double-tap any
 
 #### Single-tap to activate {#touch-single-tap}
 
-With **Touch** > **Single-tap to activate** on, a single tap on the focused item activates it, without a double-tap. It's off by default. It needs explore by touch, and isn't on TVs.
+With **Touch** > **Single-tap to activate** on, a single tap on the focused item activates it, without a double-tap. It's off by default. It needs explore by touch, and isn't on TVs. Tap another item to focus it. A double tap anywhere activates the focused item.
 
 #### Lift to activate {#touch-lift-to-activate}
 

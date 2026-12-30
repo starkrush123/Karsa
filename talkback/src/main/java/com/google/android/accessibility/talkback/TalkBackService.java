@@ -229,6 +229,7 @@ import com.google.android.accessibility.talkback.gesture.GestureLayoutActivity;
 import com.google.android.accessibility.talkback.gesture.GestureHistory;
 import com.google.android.accessibility.talkback.gesture.GestureHelpMode;
 import com.google.android.accessibility.talkback.gesture.GestureProfiles;
+import com.google.android.accessibility.talkback.gesture.ItemGestures;
 import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping;
 import com.google.android.accessibility.talkback.gesture.KeyboardHover;
 import com.google.android.accessibility.talkback.gesture.PowerCommands;
@@ -280,6 +281,8 @@ import com.google.android.accessibility.talkback.macros.MacroRecorder;
 import com.google.android.accessibility.talkback.macros.MacroRunner;
 import com.google.android.accessibility.talkback.menurules.NodeMenuRuleCreator;
 import com.google.android.accessibility.talkback.menurules.NodeMenuRuleProcessor;
+import com.google.android.accessibility.talkback.math.MathReading;
+import com.google.android.accessibility.talkback.math.MathExplorer;
 import com.google.android.accessibility.talkback.monitor.BatteryMonitor;
 import com.google.android.accessibility.talkback.monitor.CallDurationAnnouncer;
 import com.google.android.accessibility.talkback.monitor.CallStateMonitor;
@@ -1159,6 +1162,8 @@ public class TalkBackService extends AccessibilityServiceCompat
   public void onDestroy() {
     screenAgent.stop();
     AppGestures.setFrontAppRefresh(null);
+    ItemGestures.setCheck(null);
+    MathExplorer.stop();
     AppGestures.setSystemUiActive(null);
     if (userInterface != null) {
       userInterface.unregisterAllListeners();
@@ -3310,6 +3315,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     // Menus read the settings profiles on the main thread.
     SettingsProfiles.preload(this);
     AppGestures.setFrontAppRefresh(this::updateFrontApp);
+    ItemGestures.setCheck(test -> MacroRunner.check(this, test));
     AppGestures.setSystemUiActive(this::isSystemUiActive);
     EventId talkbackOnEventId =
         Performance.getInstance().onHintEventReceived(Performance.HINT_SUB_TYPE_TALKBACK_ON);
@@ -3523,7 +3529,17 @@ public class TalkBackService extends AccessibilityServiceCompat
     return (getServiceState() == ServiceStateListener.SERVICE_STATE_ACTIVE);
   }
 
-  /** Returns the active TalkBack instance, or {@code null} if not available. */
+  /**
+   * Shows an equation being explored on the braille display, in Nemeth or UEB as its Math braille
+   * code setting says; null for both removes it.
+   */
+  public void showMathOnBrailleDisplay(@Nullable CharSequence nemeth, @Nullable CharSequence ueb) {
+    if (brailleDisplay != null) {
+      brailleDisplay.showMath(nemeth, ueb);
+    }
+  }
+
+  /** Returns the active TalkBack instance, or null if unavailable. */
   public static @Nullable TalkBackService getInstance() {
     return instance;
   }
@@ -5506,6 +5522,23 @@ public class TalkBackService extends AccessibilityServiceCompat
   }
 
   /**
+   * Sets whether touch exploration of the touch in progress leaves the accessibility focus where it
+   * is, while other fingers make hold gestures.
+   */
+  public void setHoldGestureFocus(boolean held) {
+    if (accessibilityFocusInterpreter != null) {
+      accessibilityFocusInterpreter.setHoverFocusHeld(held);
+    }
+  }
+
+  /** Makes lifting the finger of the touch in progress activate and type nothing. */
+  public void dropLiftActivation() {
+    if (accessibilityFocusInterpreter != null) {
+      accessibilityFocusInterpreter.dropLiftActivation();
+    }
+  }
+
+  /**
    * Shows the strip at the bottom of the screen where lifting activates nothing, while needed. The
    * strip takes the touches that reach it, so it is shown only while touch exploration is on and no
    * direct touch region passes touches to the windows under it.
@@ -5670,6 +5703,9 @@ public class TalkBackService extends AccessibilityServiceCompat
             FailoverTextToSpeech.ITEM_PAUSE_MS_DEFAULT));
     BrailleDictionary.load(this, prefs);
     AppGestures.load(prefs);
+    ItemGestures.load(prefs);
+    MathReading.setReadsLatex(
+        getBooleanPref(R.string.pref_latex_as_math_key, R.bool.pref_latex_as_math_default));
     GestureProfiles.load(prefs);
     FocusFeedbackMapper.setTouchStopsSpeech(
         getBooleanPref(

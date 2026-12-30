@@ -331,6 +331,7 @@ class TwoFingerRotationTracker(
 
     /** Set from the "Rotor turn per step" setting. */
     @Volatile private var stepDegrees = DEFAULT_STEP_DEGREES
+    fun currentStepDegrees(): Float = stepDegrees
 
     /** Sets the rotation for each step after the first, in degrees. */
     @JvmStatic

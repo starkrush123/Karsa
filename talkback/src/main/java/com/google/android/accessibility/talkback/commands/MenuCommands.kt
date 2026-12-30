@@ -122,6 +122,12 @@ object MenuCommands {
       R.id.viewpager_menu,
     )
     menuOnly(
+      R.string.pref_show_context_menu_math_setting_key,
+      R.bool.pref_show_context_menu_math_default,
+      R.string.shortcut_value_math_menu,
+      R.id.math_menu,
+    )
+    menuOnly(
       R.string.pref_show_context_menu_name_grid_point_setting_key,
       R.bool.pref_show_context_menu_name_grid_point_default,
       R.string.shortcut_value_name_grid_point,
@@ -254,6 +260,12 @@ object MenuCommands {
       R.bool.pref_show_context_menu_app_gestures_default,
       R.string.shortcut_value_app_gestures_for_app,
       R.id.app_gestures_menu,
+    )
+    command(
+      R.string.pref_show_context_menu_item_gestures_setting_key,
+      R.bool.pref_show_context_menu_item_gestures_default,
+      R.string.shortcut_value_item_gestures_for_item,
+      R.id.item_gestures_menu,
     )
     command(
       R.string.pref_show_context_menu_voice_profile_setting_key,

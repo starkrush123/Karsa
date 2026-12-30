@@ -60,6 +60,7 @@ import com.google.android.accessibility.talkback.tutorial.TutorialHooks
 import com.google.android.accessibility.utils.FeatureSupport
 import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
 import com.google.android.accessibility.utils.gestures.GestureConfiguration
+import com.google.android.accessibility.utils.gestures.HoldGestureIds
 import com.google.android.accessibility.utils.output.FeedbackItem
 import com.google.android.accessibility.utils.output.SpeechController
 import com.google.android.accessibility.utils.preference.BasePreferencesActivity.FRAGMENT_ARGS
@@ -279,6 +280,7 @@ class GestureTrainerActivity : AppCompatActivity() {
     showGroups()
   }
 
+
   private fun isActivation(gestureId: Int): Boolean =
     gestureId == AccessibilityService.GESTURE_DOUBLE_TAP ||
       gestureId == AccessibilityService.GESTURE_DOUBLE_TAP_AND_HOLD
@@ -477,6 +479,8 @@ class GestureTrainerActivity : AppCompatActivity() {
         Shape.Shake -> R.string.gesture_trainer_go_shake
         // These say where on the screen, so not the "anywhere on the screen" of the others.
         is Shape.EdgeMenu, is Shape.EdgeSlide, is Shape.CornerTaps -> R.string.gesture_trainer_go_placed
+        is Shape.Hold ->
+          if (exercise.shape.isPlaced()) R.string.gesture_trainer_go_placed else R.string.gesture_trainer_go
         else -> R.string.gesture_trainer_go
       }
     val instructions = text(exerciseName(exercise) + ". " + getString(go, TRIES))
@@ -741,6 +745,9 @@ class GestureTrainerActivity : AppCompatActivity() {
     fun add(kind: FindingKind, text: Int, setting: Int) {
       if (kind in kinds && (text to setting) !in advice) advice += text to setting
     }
+    if (exercise.shape is Shape.Hold) {
+      add(FindingKind.TAPS_TOO_SLOW, R.string.gesture_trainer_advice_tap_time, R.string.pref_multi_tap_timeout_key)
+    }
     if (exercise.shape is Shape.Taps && exercise.shape.fingers == 1) {
       add(FindingKind.TAPS_TOO_SLOW, R.string.gesture_trainer_advice_tap_time, R.string.pref_multi_tap_timeout_key)
     }
@@ -951,6 +958,12 @@ class GestureTrainerActivity : AppCompatActivity() {
       is Shape.Swipe -> shape.fingers
       is Shape.TapSwipe -> shape.swipeFingers
       is Shape.TwoStroke -> 1
+      is Shape.Hold ->
+        when (val stroke = shape.stroke) {
+          is HoldStroke.Swipe -> stroke.fingers
+          is HoldStroke.EdgeSwipe -> 1
+          else -> null
+        }
       else -> null
     }
 
@@ -961,6 +974,13 @@ class GestureTrainerActivity : AppCompatActivity() {
     val l = finding.limit
     return when (finding.kind) {
       FindingKind.WRONG_FINGER_COUNT -> getString(R.string.gesture_trainer_finding_wrong_finger_count, ms, limitMs)
+      FindingKind.HOLD_START_TOO_SOON ->
+        getString(R.string.gesture_trainer_finding_hold_start_too_soon, ms, limitMs)
+      FindingKind.HOLD_LIFTED_EARLY -> getString(R.string.gesture_trainer_finding_hold_lifted_early)
+      FindingKind.HOLD_WRONG_FINGER_COUNT ->
+        getString(R.string.gesture_trainer_finding_hold_wrong_finger_count, ms, limitMs)
+      FindingKind.HOLD_WRONG_ZONE ->
+        getString(R.string.gesture_trainer_finding_hold_wrong_zone, zoneName(ms), zoneName(limitMs))
       FindingKind.FINGERS_LANDED_APART -> getString(R.string.gesture_trainer_finding_fingers_landed_apart, ms, limitMs)
       FindingKind.FINGER_LIFTED_EARLY -> getString(R.string.gesture_trainer_finding_finger_lifted_early)
       FindingKind.FINGERS_LIFTED_APART -> getString(R.string.gesture_trainer_finding_fingers_lifted_apart, ms, limitMs)
@@ -1040,6 +1060,10 @@ class GestureTrainerActivity : AppCompatActivity() {
     getString(
       when (kind) {
         FindingKind.WRONG_FINGER_COUNT -> R.string.gesture_trainer_tip_wrong_finger_count
+        FindingKind.HOLD_START_TOO_SOON -> R.string.gesture_trainer_tip_hold_start_too_soon
+        FindingKind.HOLD_LIFTED_EARLY -> R.string.gesture_trainer_tip_hold_lifted_early
+        FindingKind.HOLD_WRONG_FINGER_COUNT -> R.string.gesture_trainer_tip_wrong_finger_count
+        FindingKind.HOLD_WRONG_ZONE -> R.string.gesture_trainer_tip_hold_wrong_zone
         FindingKind.FINGERS_LANDED_APART -> R.string.gesture_trainer_tip_fingers_landed_apart
         FindingKind.FINGER_LIFTED_EARLY -> R.string.gesture_trainer_tip_finger_lifted_early
         FindingKind.FINGERS_LIFTED_APART -> R.string.gesture_trainer_tip_fingers_lifted_apart
@@ -1129,6 +1153,7 @@ class GestureTrainerActivity : AppCompatActivity() {
       MeasureKind.STROKE_GAP_MS -> getString(R.string.gesture_trainer_measure_stroke_gap, v.toInt())
       MeasureKind.SECOND_STROKE_MS -> getString(R.string.gesture_trainer_measure_second_stroke, v.toInt())
       MeasureKind.WHOLE_GESTURE_MS -> getString(R.string.gesture_trainer_measure_whole_gesture, v.toInt())
+      MeasureKind.HOLD_FIRST_MS -> getString(R.string.gesture_trainer_measure_hold_first, v.toInt())
     }
   }
 
@@ -1281,6 +1306,7 @@ class GestureTrainerActivity : AppCompatActivity() {
           getString(if (shape.clockwise) R.string.gesture_trainer_clockwise else R.string.gesture_trainer_counterclockwise),
         )
       Shape.Scrub -> getString(R.string.gesture_trainer_how_scrub)
+      is Shape.Hold -> howToHold(shape)
       is Shape.EdgeSlide -> howToEdge(shape)
       is Shape.EdgeMenu ->
         if (shape.horizontal) {
@@ -1319,6 +1345,100 @@ class GestureTrainerActivity : AppCompatActivity() {
           (if (shape.taps > 1) " " + getString(R.string.gesture_trainer_how_taps_quick, limits.multiTapGapMs.toInt()) else "") +
           (if (shape.hold) " " + getString(R.string.gesture_trainer_how_corner_hold, limits.longPressMs.toInt()) else "")
     }
+
+  /** Whether where the fingers of a hold gesture go matters: a half or quarter, an edge or a corner. */
+  private fun Shape.Hold.isPlaced(): Boolean =
+    zone != HoldGestureIds.ANYWHERE || stroke is HoldStroke.EdgeSwipe || stroke is HoldStroke.CornerTaps
+
+  /** How to hold one finger, in its half or quarter, then what the other fingers do. */
+  private fun howToHold(shape: Shape.Hold): String {
+    val start =
+      if (shape.zone == HoldGestureIds.ANYWHERE) {
+        getString(R.string.gesture_trainer_how_hold_start, limits.holdStartMs.toInt())
+      } else {
+        getString(R.string.gesture_trainer_how_hold_start_zone, zoneName(shape.zone), limits.holdStartMs.toInt())
+      }
+    val quick = " " + getString(R.string.gesture_trainer_how_taps_quick, limits.multiFingerTapGapMs.toInt())
+    val rest =
+      when (val stroke = shape.stroke) {
+        is HoldStroke.Taps ->
+          getString(R.string.gesture_trainer_how_taps, tapsName(stroke.taps), fingersName(stroke.fingers)) +
+            if (stroke.taps > 1) quick else ""
+        is HoldStroke.Swipe -> {
+          val first = directionName(stroke.directions[0])
+          when {
+            stroke.directions.size == 1 ->
+              getString(
+                R.string.gesture_trainer_how_hold_swipe,
+                fingersName(stroke.fingers),
+                first,
+                mm(limits.holdSwipeMinPx),
+              )
+            stroke.directions[0].dx == -stroke.directions[1].dx &&
+              stroke.directions[0].dy == -stroke.directions[1].dy ->
+              getString(
+                R.string.gesture_trainer_how_hold_back_and_forth,
+                fingersName(stroke.fingers),
+                first,
+                directionName(stroke.directions[1]),
+              )
+            else ->
+              getString(
+                R.string.gesture_trainer_how_angle,
+                fingersName(stroke.fingers),
+                first,
+                directionName(stroke.directions[1]),
+              )
+          }
+        }
+        is HoldStroke.EdgeSwipe ->
+          getString(
+            if (stroke.along) R.string.gesture_trainer_how_hold_along else R.string.gesture_trainer_how_hold_edge,
+            TrainerExercises.alongEdgeName(this, stroke.side),
+            mm(limits.holdEdgeZonePx),
+            directionName(stroke.direction),
+            mm(limits.holdSwipeMinPx),
+          )
+        is HoldStroke.CornerTaps ->
+          getString(
+            R.string.gesture_trainer_how_hold_corner,
+            tapsName(stroke.taps),
+            cornerName(stroke.corner),
+            mm(limits.cornerSizePx),
+          ) + if (stroke.taps > 1) quick else ""
+        is HoldStroke.Rotate ->
+          getString(
+            R.string.gesture_trainer_how_rotate,
+            getString(if (stroke.clockwise) R.string.gesture_trainer_clockwise else R.string.gesture_trainer_counterclockwise),
+          )
+      }
+    return start + " " + rest + " " + getString(R.string.gesture_trainer_how_hold_end)
+  }
+
+  /** "top half" and so on, for a zone of [HoldGestureIds]. */
+  private fun zoneName(zone: Int): String =
+    getString(
+      when (zone) {
+        HoldGestureIds.TOP_HALF -> R.string.gesture_trainer_zone_top_half
+        HoldGestureIds.BOTTOM_HALF -> R.string.gesture_trainer_zone_bottom_half
+        HoldGestureIds.LEFT_HALF -> R.string.gesture_trainer_zone_left_half
+        HoldGestureIds.RIGHT_HALF -> R.string.gesture_trainer_zone_right_half
+        HoldGestureIds.TOP_LEFT_QUARTER -> R.string.gesture_trainer_zone_top_left_quarter
+        HoldGestureIds.TOP_RIGHT_QUARTER -> R.string.gesture_trainer_zone_top_right_quarter
+        HoldGestureIds.BOTTOM_LEFT_QUARTER -> R.string.gesture_trainer_zone_bottom_left_quarter
+        else -> R.string.gesture_trainer_zone_bottom_right_quarter
+      }
+    )
+
+  private fun cornerName(corner: Corner): String =
+    getString(
+      when (corner) {
+        Corner.TOP_LEFT -> R.string.gesture_trainer_corner_top_left
+        Corner.TOP_RIGHT -> R.string.gesture_trainer_corner_top_right
+        Corner.BOTTOM_LEFT -> R.string.gesture_trainer_corner_bottom_left
+        Corner.BOTTOM_RIGHT -> R.string.gesture_trainer_corner_bottom_right
+      }
+    )
 
   private fun howToSwipe(shape: Shape.Swipe): String {
     val swipe = howToSwipeMovement(shape)

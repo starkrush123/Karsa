@@ -244,6 +244,18 @@ You can also give a command a gesture from the **Commands** screen; see [](#comm
 
 **Gestures** > **Reset gesture settings** sets every gesture of the gesture layout in use back to its default command, after the **Reset gestures?** dialog. Choose **Reset** to confirm. Gestures in apps, gesture profiles and the other settings on the screen don't change.
 
+### Gestures on items {#gestures-on-items}
+
+To give a control its own gestures, focus it and run **Gestures for this item**. You can add this command to the Karsa menu. Review the condition, then choose **Add gesture** and a command. For example, the same swipe can adjust a slider and move to the next item elsewhere.
+
+Open **Gestures** > **Gestures on items** to create, edit, reorder or delete rules. Karsa checks the active gesture profile first. It then uses the first matching rule that assigns the gesture, followed by the app’s gestures and your usual settings. A rule without conditions does nothing.
+
+### Hold, then gesture {#gestures-hold-then-gesture}
+
+On Android 13 or later, open **Gestures** > **Hold, then gesture** and assign a command. Hold one finger still until Karsa finishes waiting for another tap. With one to three other fingers, tap or swipe. You can also rotate two fingers. Keep the first finger down to repeat a command.
+
+You can assign a different command for a half or quarter of the screen. Karsa checks the quarter first, then the halves, then the whole screen. Try these gestures in **Gesture trainer**. No hold gestures have commands by default.
+
 ### Gestures in apps {#gestures-in-apps}
 
 A gesture or keyboard shortcut can run a different command in one app, while that app is in front. In the notification shade, quick settings and the lock screen, the gestures of the System UI app apply.

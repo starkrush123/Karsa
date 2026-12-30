@@ -852,6 +852,17 @@ class TouchInteractionMonitorTest {
   }
 
   @Test
+  fun doubleTapAwayFromFocusDoesNotExploreEitherTapWithSingleTapEnabled() {
+    SharedPreferencesUtils.getSharedPreferences(service).edit()
+      .putBoolean(service.getString(R.string.pref_single_tap_key), true).apply()
+    tapAt(320f, 400f, 0)
+    tapAt(320f, 400f, 120)
+    runUntil(600)
+    assertEquals(0, service.tapExplorations)
+    assertEquals(listOf(GESTURE_DOUBLE_TAP), service.gestures)
+  }
+
+  @Test
   fun quickTapsStillMakeADoubleTapWhenFocusMovedRecently() {
     service.tapActivatesAtOnce = false
     tapAt(160f, 200f, 0)

@@ -38,6 +38,7 @@ import com.google.android.accessibility.talkback.Pipeline;
 import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.TalkBackService;
 import com.google.android.accessibility.talkback.granularediting.GranularEditing;
+import com.google.android.accessibility.talkback.math.MathEditor;
 import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics;
 import com.google.android.accessibility.talkback.contextmenu.AbstractOnContextMenuItemClickListener;
 import com.google.android.accessibility.talkback.contextmenu.ContextMenu;
@@ -210,6 +211,13 @@ public class EditingAndSelectingMenu implements NodeMenu {
               R.id.edittext_breakout_granular_editing,
               Menu.NONE,
               context.getString(R.string.granular_editing_title)));
+      items.add(
+          ContextMenu.createMenuItem(
+              context,
+              Menu.NONE,
+              R.id.edittext_breakout_insert_math,
+              Menu.NONE,
+              context.getString(R.string.math_editor_title)));
     }
 
     // TODO Use a checkable menu item once supported.
@@ -295,6 +303,9 @@ public class EditingAndSelectingMenu implements NodeMenu {
         } else if (itemId == R.id.edittext_breakout_granular_editing) {
           TalkBackService service = TalkBackService.getInstance();
           result = service != null && GranularEditing.open(service, node);
+        } else if (itemId == R.id.edittext_breakout_insert_math) {
+          TalkBackService service = TalkBackService.getInstance();
+          result = service != null && MathEditor.open(service, node);
         } else if (itemId == R.id.edittext_breakout_start_selection_mode) {
           result = pipeline.returnFeedback(eventId, Feedback.edit(node, START_SELECT));
         } else if (itemId == R.id.edittext_breakout_end_selection_mode) {

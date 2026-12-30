@@ -273,3 +273,11 @@ In Telegram and apps built from it, such as Nekogram:
 
 - With **Navigation** > **Read Telegram reply quotes with the message** on, which is the default, Karsa reads the quote of the message that a message replies to with the message, after the time, as "replying to" the sender and the text. The quote isn't focused on its own; **Go to quoted message**, in the actions of the message, shows the quoted message. Turn the setting off to have the quote as an item of its own; **Go to quoted message** isn't offered then.
 - The Share button beside each message in a channel isn't focused when you swipe or touch the screen. It is in the actions of the message, under the name Telegram gives it, such as **Share**.
+
+### Read and explore math {#reading-math}
+
+Karsa reads MathML equations exposed by the browser and LaTeX in text, such as `$x^2$`. To hear the LaTeX itself, turn off **Read LaTeX as math** in **Verbosity**.
+
+Focus an equation and choose **Math** > **Explore math** in the Karsa menu. Swipe right or left to move between parts. Swipe down to enter a part and up to return. Double tap to hear the entire equation. Another gesture ends exploration. The Math menu also lets you copy the equation as LaTeX, Nemeth braille or plain text.
+
+In a text field, choose **Insert math** from the editing actions. Type a formula such as `x^2/2`, enter LaTeX or use Nemeth braille. Review the spoken and written forms and choose the output format before inserting. If you selected text, the formula replaces it. In braille display settings, choose Nemeth or UEB technical for math.

@@ -271,3 +271,11 @@ Di Telegram dan aplikasi turunannya, seperti Nekogram:
 
 - Dengan **Navigasi** > **Bacakan kutipan balasan Telegram bersama pesannya** aktif (setelan default), Karsa membacakan kutipan pesan yang dibalas bersama pesan balasannya, setelah waktu, sebagai "membalas" diikuti pengirim dan teksnya. Kutipan tidak mendapat fokus tersendiri. Untuk melihat pesan yang dikutip, gunakan **Buka pesan yang dikutip** di tindakan pesan. Nonaktifkan setelan ini agar kutipan menjadi item tersendiri. Saat setelan ini nonaktif, **Buka pesan yang dikutip** tidak tersedia.
 - Tombol Bagikan di samping setiap pesan dalam saluran tidak difokuskan saat Anda menggeser atau menyentuh layar. Tombol ini berada di tindakan pesan, dengan nama yang diberikan Telegram, seperti **Bagikan**.
+
+### Membaca dan menjelajahi rumus {#reading-math}
+
+Karsa membaca persamaan MathML yang disediakan peramban dan rumus LaTeX dalam teks, misalnya `$x^2$`. Untuk mendengar kode LaTeX, nonaktifkan **Baca LaTeX sebagai matematika** di pengaturan verbositas.
+
+Fokuskan rumus lalu pilih **Matematika** > **Jelajahi matematika** di menu Karsa. Usap ke kanan atau kiri untuk berpindah antarbagian. Usap ke bawah untuk masuk ke suatu bagian dan ke atas untuk kembali. Ketuk dua kali untuk mendengar seluruh rumus. Gerakan lain mengakhiri penjelajahan. Dari menu Matematika, Anda juga bisa menyalin rumus sebagai LaTeX, braille Nemeth, atau teks biasa.
+
+Di kolom teks, pilih **Sisipkan matematika** dari tindakan pengeditan. Ketik rumus seperti `x^2/2`, masukkan LaTeX, atau gunakan braille Nemeth. Periksa ucapan dan hasil penulisan, lalu pilih format sebelum menyisipkan rumus. Jika ada teks yang dipilih, rumus akan menggantinya. Di pengaturan layar braille, pilih Nemeth atau UEB teknis untuk rumus.

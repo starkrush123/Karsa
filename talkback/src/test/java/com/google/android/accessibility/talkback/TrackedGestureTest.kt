@@ -45,6 +45,7 @@ import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_2
 import com.google.android.accessibility.talkback.gesture.EdgeMenus
 import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker.MenuEdge
 import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping
+import com.google.android.accessibility.utils.gestures.TwoFingerRotationTracker
 import com.google.android.accessibility.talkback.trainer.GestureTrainerHooks
 import com.google.android.accessibility.talkback.trainer.TrainerExercises
 import com.google.android.accessibility.utils.FormFactorUtils
@@ -92,6 +93,19 @@ import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_S
 import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_SWIPE_RIGHT_LIFT_SWIPE_UP_AND_LEFT
 import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_SWIPE_UP_AND_LEFT_LIFT_SWIPE_RIGHT
 import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_TRIPLE_TAP
+import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_FAKED_SPLIT_TYPING
+import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT
+import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_LEFT
+import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_UP
+import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_HOLD_1_FINGER_DOUBLE_TAP
+import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_HOLD_2_FINGER_DOUBLE_TAP
+import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN
+import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_TAP
+import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_HOLD_2_FINGER_ROTATE_CLOCKWISE
+import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_HOLD_2_FINGER_ROTATE_COUNTERCLOCKWISE
+import com.google.android.accessibility.utils.gestures.HoldGestureIds
+import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_FROM_BOTTOM
+import com.google.android.accessibility.utils.gestures.GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_ALONG_RIGHT
 import java.time.Duration
 import kotlin.math.cos
 import kotlin.math.sin
@@ -1646,5 +1660,265 @@ class TrackedGestureTest {
     assertEquals(listOf<Int>(), service.gestures)
     runUntil(1200)
     assertEquals(listOf(AccessibilityService.GESTURE_DOUBLE_TAP), service.gestures)
+  }
+
+  @Test
+  fun holdThenSwipeRightRunsAtEachSwipeWithTheFingerHeld() {
+    assign(R.string.shortcut_value_home, R.string.pref_shortcut_hold_1finger_swipe_right_key)
+    holdDown()
+    var time = heldStroke(500, listOf(200f to 235f), 100f, 0f)
+    runUntil(time + 100)
+    assertEquals(listOf(GESTURE_HOLD_1_FINGER_SWIPE_RIGHT), service.gestures)
+    time = heldStroke(time + 200, listOf(200f to 235f), 100f, 0f)
+    holdUp(time + 200)
+    assertEquals(
+      listOf(GESTURE_HOLD_1_FINGER_SWIPE_RIGHT, GESTURE_HOLD_1_FINGER_SWIPE_RIGHT),
+      service.gestures,
+    )
+  }
+
+  @Test
+  fun holdThenSwipeIsNothingWhileNoHoldGestureIsAssigned() {
+    holdDown()
+    val time = heldStroke(500, listOf(200f to 235f), 100f, 0f)
+    holdUp(time + 200)
+    assertEquals(false, service.gestures.contains(GESTURE_HOLD_1_FINGER_SWIPE_RIGHT))
+  }
+
+  @Test
+  fun holdThenBackAndForthAndAngleSwipes() {
+    assign(
+      R.string.shortcut_value_home,
+      R.string.pref_shortcut_hold_1finger_swipe_right_and_left_key,
+      R.string.pref_shortcut_hold_1finger_swipe_right_and_up_key,
+    )
+    holdDown()
+    var time = heldStroke(500, listOf(150f to 235f), 100f, 0f, -100f, 0f)
+    time = heldStroke(time + 200, listOf(150f to 300f), 100f, 0f, 0f, -100f)
+    holdUp(time + 200)
+    assertEquals(
+      listOf(GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_LEFT, GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_UP),
+      service.gestures,
+    )
+  }
+
+  @Test
+  fun holdThenTapWithoutItsOwnGestureIsASplitTap() {
+    assign(R.string.shortcut_value_home, R.string.pref_shortcut_hold_1finger_swipe_right_key)
+    holdDown()
+    val time = heldStroke(500, listOf(200f to 235f))
+    holdUp(time + 600)
+    assertEquals(listOf(GESTURE_FAKED_SPLIT_TYPING), service.gestures)
+  }
+
+  @Test
+  fun holdThenDoubleTapWaitsForTheSecondTap() {
+    assign(R.string.shortcut_value_home, R.string.pref_shortcut_hold_1finger_2tap_key)
+    holdDown()
+    var time = heldStroke(500, listOf(200f to 235f))
+    time = heldStroke(time + 100, listOf(200f to 235f))
+    runUntil(time + 600)
+    assertEquals(listOf(GESTURE_HOLD_1_FINGER_DOUBLE_TAP), service.gestures)
+    holdUp(time + 700)
+    assertEquals(listOf(GESTURE_HOLD_1_FINGER_DOUBLE_TAP), service.gestures)
+  }
+
+  @Test
+  fun holdThenDoubleTapWithTwoFingers() {
+    assign(R.string.shortcut_value_home, R.string.pref_shortcut_hold_2finger_2tap_key)
+    holdDown()
+    var time = heldStroke(500, listOf(180f to 235f, 240f to 235f))
+    time = heldStroke(time + 100, listOf(180f to 235f, 240f to 235f))
+    holdUp(time + 600)
+    assertEquals(listOf(GESTURE_HOLD_2_FINGER_DOUBLE_TAP), service.gestures)
+  }
+
+  @Test
+  fun holdThenSwipeDownWithThreeFingers() {
+    assign(R.string.shortcut_value_home, R.string.pref_shortcut_hold_3finger_swipe_down_key)
+    holdDown()
+    val time =
+      heldStroke(500, listOf(150f to 150f, 200f to 150f, 250f to 150f), 0f, 100f)
+    holdUp(time + 200)
+    assertEquals(listOf(GESTURE_HOLD_3_FINGER_SWIPE_DOWN), service.gestures)
+  }
+
+  @Test
+  fun holdThenEdgeSwipes() {
+    assign(
+      R.string.shortcut_value_home,
+      R.string.pref_shortcut_hold_edge_bottom_up_key,
+      R.string.pref_shortcut_hold_edge_along_right_down_key,
+    )
+    holdDown()
+    var time = heldStroke(500, listOf(200f to 465f), 0f, -100f)
+    time = heldStroke(time + 200, listOf(316f to 150f), 0f, 100f)
+    holdUp(time + 200)
+    assertEquals(
+      listOf(GESTURE_HOLD_EDGE_SWIPE_UP_FROM_BOTTOM, GESTURE_HOLD_EDGE_SWIPE_DOWN_ALONG_RIGHT),
+      service.gestures,
+    )
+  }
+
+  @Test
+  fun holdThenCornerTap() {
+    assign(R.string.shortcut_value_home, R.string.pref_shortcut_hold_corner_top_right_tap_key)
+    holdDown()
+    val time = heldStroke(500, listOf(315f to 5f))
+    holdUp(time + 600)
+    assertEquals(listOf(GESTURE_HOLD_CORNER_TOP_RIGHT_TAP), service.gestures)
+  }
+
+  @Test
+  fun holdInAQuarterRunsItsOwnGestureBeforeTheHalfAndAnywhere() {
+    // The held finger is in the left half, in the middle of the screen's height: the bottom left
+    // quarter, the bottom half and the left half.
+    assign(
+      R.string.shortcut_value_home,
+      R.string.pref_shortcut_hold_1finger_swipe_right_key,
+      R.string.pref_shortcut_hold_left_half_1finger_swipe_right_key,
+      R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_right_key,
+      R.string.pref_shortcut_hold_top_half_1finger_swipe_right_key,
+    )
+    holdDown()
+    val time = heldStroke(500, listOf(200f to 300f), 100f, 0f)
+    holdUp(time + 200)
+    assertEquals(
+      listOf(
+        HoldGestureIds.inZone(
+          HoldGestureIds.BOTTOM_LEFT_QUARTER,
+          GESTURE_HOLD_1_FINGER_SWIPE_RIGHT,
+        )
+      ),
+      service.gestures,
+    )
+  }
+
+  @Test
+  fun holdInAHalfRunsBeforeAnywhere() {
+    assign(
+      R.string.shortcut_value_home,
+      R.string.pref_shortcut_hold_1finger_swipe_right_key,
+      R.string.pref_shortcut_hold_left_half_1finger_swipe_right_key,
+    )
+    holdDown()
+    val time = heldStroke(500, listOf(200f to 300f), 100f, 0f)
+    holdUp(time + 200)
+    assertEquals(
+      listOf(HoldGestureIds.inZone(HoldGestureIds.LEFT_HALF, GESTURE_HOLD_1_FINGER_SWIPE_RIGHT)),
+      service.gestures,
+    )
+  }
+
+  @Test
+  fun holdInAnotherZoneIsNothing() {
+    assign(R.string.shortcut_value_home, R.string.pref_shortcut_hold_right_half_1finger_swipe_right_key)
+    holdDown()
+    val time = heldStroke(500, listOf(200f to 300f), 100f, 0f)
+    holdUp(time + 200)
+    assertEquals(emptyList<Int>(), service.gestures)
+  }
+
+  @Test
+  fun holdThenRotateTwoFingersReportsEachStep() {
+    assign(
+      R.string.shortcut_value_home,
+      R.string.pref_shortcut_hold_2finger_rotate_clockwise_key,
+      R.string.pref_shortcut_hold_2finger_rotate_counterclockwise_key,
+    )
+    TwoFingerRotationTracker.setStepDegrees(30f)
+    holdDown()
+    // Two fingers 80 pixels apart around (220, 300) turn 70 degrees clockwise, then 70 back.
+    var time = 500L
+    fun at(degrees: Double): FloatArray {
+      val radians = Math.toRadians(degrees)
+      val dx = (40 * cos(radians)).toFloat()
+      val dy = (40 * sin(radians)).toFloat()
+      return floatArrayOf(HELD_X, HELD_Y, 220f - dx, 300f - dy, 220f + dx, 300f + dy)
+    }
+    touchAt(ACTION_POINTER_DOWN, time, *at(0.0).copyOf(4), actionIndex = 1)
+    time += 5
+    touchAt(ACTION_POINTER_DOWN, time, *at(0.0), actionIndex = 2)
+    for (step in 1..14) {
+      time += 10
+      touchAt(ACTION_MOVE, time, *at(step * 5.0))
+    }
+    for (step in 13 downTo 0) {
+      time += 10
+      touchAt(ACTION_MOVE, time, *at(step * 5.0))
+    }
+    time += 5
+    touchAt(ACTION_POINTER_UP, time, *at(0.0), actionIndex = 2)
+    time += 5
+    touchAt(ACTION_POINTER_UP, time, *at(0.0).copyOf(4), actionIndex = 1)
+    holdUp(time + 200)
+    // 20 degrees for the first step and 30 for each after it: 2 steps out, 2 back.
+    assertEquals(
+      listOf(
+        GESTURE_HOLD_2_FINGER_ROTATE_CLOCKWISE,
+        GESTURE_HOLD_2_FINGER_ROTATE_CLOCKWISE,
+        GESTURE_HOLD_2_FINGER_ROTATE_COUNTERCLOCKWISE,
+        GESTURE_HOLD_2_FINGER_ROTATE_COUNTERCLOCKWISE,
+      ),
+      service.gestures,
+    )
+  }
+
+  /** One finger lands at ([HELD_X], [HELD_Y]) and is explored from 200 ms on. */
+  private fun holdDown() {
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 0, HELD_X, HELD_Y)
+    stateChangeAt(STATE_TOUCH_EXPLORING, 200)
+  }
+
+  /** The held finger lifts [timeMs] after the start, and the interaction ends. */
+  private fun holdUp(timeMs: Long) {
+    touchAt(ACTION_UP, timeMs, HELD_X, HELD_Y)
+    stateChangeAt(STATE_CLEAR, timeMs + 5)
+    runUntil(timeMs + 100)
+  }
+
+  /**
+   * With the finger held, [fingers] land one by one, 5 ms apart, from [downMs] after the start,
+   * move together through each offset in [legs], as x and y pairs, in 8 steps of 10 ms, and lift
+   * one by one. Returns when the last lifted.
+   */
+  private fun heldStroke(downMs: Long, fingers: List<Pair<Float, Float>>, vararg legs: Float): Long {
+    fun points(count: Int, dx: Float, dy: Float): FloatArray {
+      val result = FloatArray((count + 1) * 2)
+      result[0] = HELD_X
+      result[1] = HELD_Y
+      for (i in 0 until count) {
+        result[(i + 1) * 2] = fingers[i].first + dx
+        result[(i + 1) * 2 + 1] = fingers[i].second + dy
+      }
+      return result
+    }
+    var time = downMs
+    for (i in fingers.indices) {
+      touchAt(ACTION_POINTER_DOWN, time, *points(i + 1, 0f, 0f), actionIndex = i + 1)
+      time += 5
+    }
+    var dx = 0f
+    var dy = 0f
+    for (leg in legs.indices step 2) {
+      repeat(8) {
+        time += 10
+        dx += legs[leg] / 8
+        dy += legs[leg + 1] / 8
+        touchAt(ACTION_MOVE, time, *points(fingers.size, dx, dy))
+      }
+    }
+    for (i in fingers.indices.reversed()) {
+      time += 5
+      touchAt(ACTION_POINTER_UP, time, *points(i + 1, dx, dy), actionIndex = i + 1)
+    }
+    runUntil(time + 10)
+    return time
+  }
+
+  private companion object {
+    const val HELD_X = 60f
+    const val HELD_Y = 235f
   }
 }

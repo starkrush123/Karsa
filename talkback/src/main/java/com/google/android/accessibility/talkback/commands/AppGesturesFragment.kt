@@ -89,24 +89,14 @@ class AppGesturesFragment : NotificationCodeFragment(R.string.title_pref_app_ges
 }
 
 /** The gestures and keyboard shortcuts that run other commands in one app. */
-class AppGestureFragment : NotificationCodeFragment(R.string.title_pref_app_gestures) {
+class AppGestureFragment : GestureCommandsFragment(R.string.title_pref_app_gestures) {
 
   private val files = ItemFileLauncher(this) { rebuild() }
 
   private val packageName: String by lazy { requireArguments().getString(ARG_PACKAGE).orEmpty() }
 
-  // The gestures that can be assigned, named and in order as on the Gestures screen.
-  private var slots: List<CommandBindings.GestureSlot> = emptyList()
-
   // Records the keys of a new keyboard shortcut, while its dialog is open.
   private var recorder: KeyboardShortcutDialogPreference? = null
-
-  override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
-    preferenceManager.setStorageDeviceProtected()
-    // Read from the Gestures screen, which the screen built in code then replaces.
-    slots = readGestures(this)
-    super.onCreatePreferences(savedInstanceState, rootKey)
-  }
 
   private val app: AppGestures.App?
     get() = AppGestures.read(prefs)[packageName]
@@ -116,14 +106,7 @@ class AppGestureFragment : NotificationCodeFragment(R.string.title_pref_app_gest
 
   override fun build(screen: PreferenceGroup) {
     val gestures = app?.gestures.orEmpty()
-    val gestureCategory = screen.category(R.string.command_gestures)
-    gestureCategory.action(getString(R.string.command_add_gesture)) { chooseGesture() }
-    for (slot in slots) {
-      val value = gestures[baseKey(slot)] ?: continue
-      entry(gestureCategory, slot.name, value, { chooseCommand { assignGesture(slot, it) } }) {
-        save(gestures = gestures - baseKey(slot))
-      }
-    }
+    addGestures(screen.category(R.string.command_gestures), gestures) { save(gestures = it) }
 
     val keys = app?.keys.orEmpty()
     val keyCategory = screen.category(R.string.title_pref_manage_keyboard_shortcuts)
@@ -156,40 +139,6 @@ class AppGestureFragment : NotificationCodeFragment(R.string.title_pref_app_gest
     }
   }
 
-  /** Adds a gesture or keyboard shortcut named [name] that runs [value], to change or remove. */
-  private fun entry(
-    group: PreferenceGroup,
-    name: CharSequence,
-    value: String,
-    change: () -> Unit,
-    remove: () -> Unit,
-  ) {
-    val title = getString(R.string.command_gesture_assigned, name, label(value))
-    group.action(title) {
-      choose(
-        title,
-        listOf(getString(R.string.app_gestures_choose_command), getString(R.string.notification_remove)),
-      ) {
-        if (it == 0) change() else remove()
-      }
-    }
-  }
-
-  private fun label(value: String): String =
-    if (value == getString(R.string.shortcut_value_unassigned)) getString(R.string.keycombo_unassigned)
-    else Commands.label(requireContext(), value) ?: value
-
-  /** The gesture's key on the Gestures screen, without the gesture set. */
-  private fun baseKey(slot: CommandBindings.GestureSlot): String = slot.baseKey
-
-  private fun chooseGesture() {
-    val context = requireContext()
-    val names = slots.map { "${it.name}: ${label(it.value(context, prefs))}" }
-    choose(getString(R.string.command_choose_gesture), names) { index ->
-      chooseCommand { assignGesture(slots[index], it) }
-    }
-  }
-
   /** Records keys, then asks for the command they run in the app. */
   private fun recordKeys() {
     val context = requireContext()
@@ -202,22 +151,6 @@ class AppGestureFragment : NotificationCodeFragment(R.string.title_pref_app_gest
     }
     recorder = dialog
     dialog.showRecordDialog()
-  }
-
-  /** Asks for a command with a pinned search bar and gives its value to [then]. */
-  private fun chooseCommand(then: (String) -> Unit) {
-    val context = requireContext()
-    CommandPickerDialog.show(
-      context = context,
-      title = getString(R.string.app_gestures_choose_command),
-      categories = Commands.categories(context),
-      unassignedLabel = getString(R.string.keycombo_unassigned),
-      onChoose = then,
-    )
-  }
-
-  private fun assignGesture(slot: CommandBindings.GestureSlot, value: String) {
-    save(gestures = app?.gestures.orEmpty() + (baseKey(slot) to value))
   }
 
   private fun assignKeys(name: String, value: String) {

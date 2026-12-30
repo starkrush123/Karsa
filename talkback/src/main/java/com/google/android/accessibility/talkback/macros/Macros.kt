@@ -1336,7 +1336,7 @@ object Macros {
           .put("timeout", step.timeoutMillis)
     }
 
-  private fun conditionToJson(condition: Condition): JSONArray =
+  internal fun conditionToJson(condition: Condition): JSONArray =
     JSONArray().apply {
       for (clause in condition.clauses) {
         val item =
@@ -1378,7 +1378,7 @@ object Macros {
     }
 
   /** Reads a condition saved by [conditionToJson], leaving out tests it can't read. */
-  private fun conditionFromJson(array: JSONArray?): Condition {
+  internal fun conditionFromJson(array: JSONArray?): Condition {
     if (array == null) return Condition()
     val clauses =
       (0 until array.length())
