@@ -142,6 +142,8 @@ Pencarian mencocokkan judul setelan, deskripsi, jalur menu, pilihan daftar, dan 
 
 Layar **Gerakan** dan **Pintasan keyboard** masing-masing memiliki bilah pencarian sendiri di bagian atas yang menyaring gerakan atau pintasan secara langsung menurut nama, kategori, atau perintah yang ditetapkan.
 
+Saat layanan AI atau AI di perangkat sudah siap, tombol **Tanya Karsa AI** muncul di sisi kanan **Cari pengaturan**. Aktifkan tombol itu, atau tekan Cari saat tidak ada pengaturan lokal yang cocok, untuk membuka **Asisten Karsa**. Anda bisa mengetik atau mengucapkan pertanyaan tentang Karsa dan memintanya mengubah pengaturan secara langsung. Setiap perubahan disertai tombol **Urungkan**. Di jam tangan, popup asisten hanya menerima input suara. Anda dapat memilih layanan dan model terpisah di **Layanan AI** > **Layanan AI untuk asisten pengaturan**.
+
 ### Panduan pengguna {#getting-started-user-guide}
 
 Panduan ini dibuka dari **Bantuan & masukan** > **Panduan pengguna** di setelan Karsa. Panduan diawali daftar isi, dan tautan di dalam teks mengarah ke bagian yang disebutkannya. Panduan ditampilkan dalam bahasa Karsa. Bab yang belum diterjemahkan ke bahasa tersebut ditampilkan dalam bahasa Inggris.

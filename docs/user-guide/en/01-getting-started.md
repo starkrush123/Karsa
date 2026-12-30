@@ -140,6 +140,8 @@ Search matches setting titles, descriptions, menu paths, list choices, and comma
 
 The **Gestures** and **Keyboard shortcuts** screens each have their own search bar at the top, which filters gestures or shortcuts in place by name, category, or assigned command.
 
+When an AI service or on-device AI is set up, an **Ask Karsa AI** button appears at the right end of **Search settings**. Activate it, or press Search when no local setting matches, to open **Karsa Assistant**. You can type or speak questions about Karsa and ask it to change settings for you. Each change includes an **Undo** button. On watches, the assistant popup supports voice input only. You can pick a separate service and model under **AI services** > **AI service for settings assistant**.
+
 ### The user guide {#getting-started-user-guide}
 
 This guide opens from **Help & feedback** > **User guide** in the Karsa settings. It starts with a table of contents, and links in the text go to the sections they name. The guide is shown in the language of Karsa. Chapters that aren't translated into that language are shown in English.

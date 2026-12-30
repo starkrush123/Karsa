@@ -122,6 +122,8 @@ object IndividualFeedbackSettings {
       FeedbackItem("display_disconnected", R.string.individual_sound_display_disconnected),
       FeedbackItem("remote_connected", R.string.individual_sound_remote_connected),
       FeedbackItem("remote_disconnected", R.string.individual_sound_remote_disconnected),
+      FeedbackItem("live_recognition_started", R.string.individual_sound_live_recognition_started),
+      FeedbackItem("live_recognition_stopped", R.string.individual_sound_live_recognition_stopped),
       FeedbackItem("double_beep", R.string.individual_sound_double_beep),
       FeedbackItem("turn_on", R.string.individual_sound_turn_on),
       FeedbackItem("turn_off", R.string.individual_sound_turn_off),

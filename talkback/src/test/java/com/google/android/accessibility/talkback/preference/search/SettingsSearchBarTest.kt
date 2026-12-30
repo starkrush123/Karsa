@@ -23,7 +23,9 @@ import android.text.Spanned
 import android.text.style.UnderlineSpan
 import android.view.View
 import android.view.ViewGroup
+import android.view.inputmethod.EditorInfo
 import android.widget.EditText
+import android.widget.ImageButton
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.compositor.CompositorUtils
 import java.time.Duration
@@ -79,6 +81,51 @@ class SettingsSearchBarTest {
     assertEquals("speech", field.text.toString())
 
     bar.destroy()
+  }
+
+  @Test
+  fun aiButtonVisibilityAndEmptySubmitWork() {
+    val context = RuntimeEnvironment.getApplication()
+    val asked = mutableListOf<String>()
+    val bar =
+      SettingsSearch.wrapWithSearchBar(
+        context = context,
+        listView = View(context),
+        hintRes = R.string.settings_search_hint,
+        initialQuery = "",
+        listener = { _, _ -> },
+        onAskAi = { asked += it },
+        initialAiVisible = false,
+        onEmptySubmit = { query ->
+          asked += "submit:$query"
+          true
+        },
+      )
+    val aiButton = findAiButton(bar.container, context.getString(R.string.settings_assistant_ask_button))!!
+    assertEquals(View.GONE, aiButton.visibility)
+
+    bar.setAiButtonVisible(true)
+    assertEquals(View.VISIBLE, aiButton.visibility)
+
+    val field = findEditText(bar.container)!!
+    field.setText("make speech slower")
+    aiButton.performClick()
+    assertEquals(listOf("make speech slower"), asked)
+
+    field.onEditorAction(EditorInfo.IME_ACTION_SEARCH)
+    assertEquals(listOf("make speech slower", "submit:make speech slower"), asked)
+
+    bar.destroy()
+  }
+
+  private fun findAiButton(view: View, description: String): ImageButton? {
+    if (view is ImageButton && view.contentDescription == description) return view
+    if (view is ViewGroup) {
+      for (i in 0 until view.childCount) {
+        findAiButton(view.getChildAt(i), description)?.let { return it }
+      }
+    }
+    return null
   }
 
   private fun findEditText(view: View): EditText? {

@@ -90,4 +90,14 @@
     <string name="live_recognition_color_brown">cokelat</string>
     <string name="live_recognition_color_dark_brown">cokelat tua</string>
     <string name="live_recognition_light_tone">Nada tingkat cahaya</string>
+    <string name="title_pref_live_recognition_open">Buka Pengenalan langsung</string>
+    <string name="summary_pref_live_recognition_open">Buka layar kamera untuk memilih mode, mengatur pertanyaan Tanya, atau menyalakan senter.</string>
+    <string name="title_pref_live_recognition_headless">Jalankan tanpa pratinjau</string>
+    <string name="summary_pref_live_recognition_headless">Nyalakan Pengenalan langsung tanpa membuka jendela, pratinjau kamera, atau tombol kontrol.</string>
+    <string name="title_pref_live_recognition_point_direction">Arah Tunjuk dan Baca</string>
+    <string-array name="live_recognition_point_direction_entries">
+        <item>@string/live_recognition_point_above</item>
+        <item>@string/live_recognition_point_below</item>
+    </string-array>
+    <string name="title_pref_live_recognition_question">Pertanyaan mode Tanya</string>
 </resources>

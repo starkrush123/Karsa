@@ -27,7 +27,7 @@ The first time you run **Describe screen**, Karsa shows the **Screen description
 - **AI service for descriptions**: the AI service and model that describe images and screens, answer questions about them and describe the camera view in Live recognition. See [](#descriptions-service-per-use).
 - **Automatic descriptions for text in images**: Karsa reads the text in an image when focus moves to it. Choose **All images**, **Unlabelled images only** (the default) or **Don't describe images**. Text is recognized on the phone.
 - **Cyrillic text recognition**: downloads and deletes the text recognition models for languages written in Cyrillic, such as Russian, Ukrainian and Serbian. See [](#descriptions-cyrillic-text). Not on watches.
-- **Live recognition**: opens the Live recognition screen. See [](#descriptions-live-recognition). Only on devices with a camera.
+- **Live recognition**: opens the Live recognition settings screen. See [](#descriptions-live-recognition). Only on devices with a camera.
 - **Take picture and describe** > **Framing guidance** (off by default) and **Turn on the torch when dark** (off by default): see [](#descriptions-take-picture-framing). Only on devices with a camera.
 
 ### Cyrillic text recognition {#descriptions-cyrillic-text}
@@ -249,7 +249,17 @@ These two settings are in **AI services** and in **Typing** > **Dictation**, and
 
 ### Live recognition {#descriptions-live-recognition}
 
-The **Live recognition** screen describes what the rear camera sees. Open it from **Image and screen descriptions** > **Live recognition**, or with the **Live recognition** reading control or commands. It isn't available on devices without a camera, on watches or on TVs.
+The **Live recognition** screen describes what the rear camera sees. Open **Image and screen descriptions** > **Live recognition** to configure it, then choose **Open Live recognition**, or start a mode with the **Live recognition** reading control or commands. It isn't available on devices without a camera, on watches or on TVs.
+
+Live recognition settings include:
+
+- **Open Live recognition**: opens the camera screen to toggle modes and adjust Ask or the torch.
+- **Run without preview** (off by default): starts Live recognition without opening a window, camera preview, or controls. If camera permission or AI consent is still missing, Karsa asks once before running without a preview. Two-finger tap skips the current result and two-finger scrub stops recognition. Locking the screen or pausing Karsa stops recognition too.
+- **Point and Speak direction**: chooses **Read above the fingertip** or **Read below the fingertip**.
+- **Turn on the torch when dark**: shown on devices with a camera flash.
+- **Ask question**: sets the question sent when **Ask** mode runs.
+
+Karsa plays the **Live recognition started** and **Live recognition stopped** sounds when recognition turns on and off. By default they match the Karsa Remote connected and disconnected sounds. You can replace or mute either sound in **Sound and vibration** > **Sound themes** or **Individual sounds and vibrations**.
 
 Each mode turns on and off by itself, with a check box on the screen:
 

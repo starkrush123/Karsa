@@ -44,6 +44,8 @@ object AiProviderPreferences {
     Triple("agent_text", AiUse.AGENT_TEXT, R.string.agent_text_model),
     Triple("agent_image", AiUse.AGENT_IMAGE, R.string.agent_image_model),
   )
+  private val assistantRow =
+    Triple("pref_ai_settings_assistant_choice", AiUse.SETTINGS_ASSISTANT, R.string.title_pref_ai_settings_assistant)
 
   /** Adds a row for each service to the [fragment]'s screen or category of services, if it has one. */
   @JvmStatic
@@ -61,6 +63,9 @@ object AiProviderPreferences {
     }
     for ((key, use, title) in agentRows) {
       category.findPreference<Preference>(key)?.let { AiUsePreference.setUp(fragment, it, use, title) }
+    }
+    category.findPreference<Preference>(assistantRow.first)?.let {
+      AiUsePreference.setUp(fragment, it, assistantRow.second, assistantRow.third)
     }
     refresh(fragment)
   }
@@ -105,6 +110,16 @@ object AiProviderPreferences {
         })
       }
     }
+    if (category.findPreference<Preference>(assistantRow.first) == null) {
+      category.addPreference(
+        AccessibilitySuitePreference(context).apply {
+          key = assistantRow.first
+          order = 85
+          isPersistent = false
+          setTitle(assistantRow.third)
+        }
+      )
+    }
     for (provider in AiProvider.entries) {
       if (provider == AiProvider.NONE) continue
       if (category.findPreference<Preference>(KEY_PREFIX + provider.id) != null) continue
@@ -133,6 +148,9 @@ object AiProviderPreferences {
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
     for ((key, use) in agentRows) {
       fragment.findPreference<Preference>(key)?.let { AiUsePreference.refresh(it, use) }
+    }
+    fragment.findPreference<Preference>(assistantRow.first)?.let {
+      AiUsePreference.refresh(it, assistantRow.second)
     }
     val active = AiProvider.active(prefs)
     fragment.findPreference<Preference>(KEY_CHOICE)?.summary =

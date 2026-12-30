@@ -20,6 +20,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -28,6 +29,7 @@ import android.os.Process
 import android.os.Vibrator
 import android.provider.Settings
 import androidx.annotation.XmlRes
+import androidx.preference.EditTextPreference
 import androidx.preference.ListPreference
 import androidx.preference.MultiSelectListPreference
 import androidx.preference.Preference
@@ -35,6 +37,7 @@ import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceDataStore
 import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceManager
+import androidx.preference.SeekBarPreference
 import androidx.preference.TwoStatePreference
 import com.google.android.accessibility.talkback.backup.cloud.CloudBackupRepository
 import com.google.android.accessibility.talkback.R
@@ -127,6 +130,12 @@ object SettingsIndex {
     val choices: List<Pair<String, String>>? = null,
   )
 
+  /** Preference metadata collected for the settings assistant without writing to storage. */
+  internal class RawDescriptor(
+    val entry: Entry,
+    val preference: Preference,
+  )
+
   private class Screen(val name: String, @XmlRes val xml: Int, val path: List<String>, val args: Bundle)
 
   /**
@@ -212,9 +221,31 @@ object SettingsIndex {
   @JvmStatic
   @JvmOverloads
   fun build(context: Context, includeHidden: Boolean = false): List<Entry> {
+    val entries = mutableListOf<Entry>()
+    traverse(context, includeHidden, includeCommands = true) { entry, _ -> entries += entry }
+    return entries
+  }
+
+  /** Collects visible settings and their live [Preference] metadata for the settings assistant. */
+  internal fun buildRawDescriptors(context: Context): List<RawDescriptor> {
+    val descriptors = mutableListOf<RawDescriptor>()
+    traverse(context, includeHidden = false, includeCommands = false) { entry, preference ->
+      if (preference != null) {
+        descriptors += RawDescriptor(entry, preference)
+      }
+    }
+    return descriptors
+  }
+
+  @SuppressLint("RestrictedApi")
+  private fun traverse(
+    context: Context,
+    includeHidden: Boolean,
+    includeCommands: Boolean,
+    onItem: (Entry, Preference?) -> Unit,
+  ) {
     val manager = PreferenceManager(context)
     manager.preferenceDataStore = NoStorage(SharedPreferencesUtils.getSharedPreferences(context))
-    val entries = mutableListOf<Entry>()
     val unavailable = unavailableKeys(context)
     val filter = TalkBackPreferenceFilter(context)
     val root = TalkBackPreferenceFragment::class.java.name
@@ -262,8 +293,9 @@ object SettingsIndex {
           if (title == null || (!includeHidden && !preference.isSelectable)) {
             continue
           }
-          entries +=
+          val entry =
             Entry(title, summaryOf(preference), path, screen.name, screen.args, preference.key, choicesOf(preference))
+          onItem(entry, preference)
           if (preference is PreferenceGroup) {
             add(preference, path + title)
           }
@@ -273,7 +305,13 @@ object SettingsIndex {
           }
           val linkPath = screen.path + title
           if (fragment == CommandsFragment::class.java.name) {
-            addCommands(context, linkPath, entries)
+            if (includeCommands) {
+              val commandEntries = mutableListOf<Entry>()
+              addCommands(context, linkPath, commandEntries)
+              for (commandEntry in commandEntries) {
+                onItem(commandEntry, null)
+              }
+            }
             continue
           }
           val xml = xmlOf(fragment) ?: continue
@@ -282,7 +320,6 @@ object SettingsIndex {
       }
       add(preferences, screen.path)
     }
-    return entries
   }
 
   /** The values of a list with their names, or null for other preferences. */
@@ -501,6 +538,10 @@ object SettingsIndex {
     hideIf(!KarsaCameraEntry.isSupported(context), "pref_karsa_camera_screen")
     hideIf(Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE, "pref_karsa_camera_ultra_hdr")
     hideIf(!LiveRecognition.isSupported(context), "pref_live_recognition_screen")
+    hideIf(
+      !context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH),
+      "pref_live_recognition_torch",
+    )
     hideIf(!ImageCaptioner.supportsIconDetection(context), R.string.pref_icon_detection_key)
     hideIf(!ImageCaptioner.supportsImageDescription(context), R.string.pref_image_description_key)
 

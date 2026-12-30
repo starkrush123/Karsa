@@ -111,7 +111,16 @@ public class TalkBackPreferenceFragment extends TalkbackBaseFragment {
       }
     }
     rootScreen = getPreferenceScreen();
-    searchController = new SettingsSearch.GlobalSearchController(this, rootScreen);
+    searchController =
+        new SettingsSearch.GlobalSearchController(
+            this,
+            rootScreen,
+            () -> {
+              updateTtsOverlay();
+              if (getListView() != null && getListView().getAdapter() != null) {
+                getListView().getAdapter().notifyDataSetChanged();
+              }
+            });
     searchController.restoreQuery(savedInstanceState);
   }
 
@@ -149,6 +158,9 @@ public class TalkBackPreferenceFragment extends TalkbackBaseFragment {
     super.onResume();
     updateSurveyOption();
     updateTtsOverlay();
+    if (searchController != null) {
+      searchController.refreshAiAvailability();
+    }
 
     // Disable watermark when user enters TalkBack settings.
     disableTalkBackExitWatermark();
@@ -161,6 +173,14 @@ public class TalkBackPreferenceFragment extends TalkbackBaseFragment {
     }
     super.onDestroyView();
     hatsSurveyRequester.ifPresent(requester -> requester.setOnSurveyAvailableListener(null));
+  }
+
+  @Override
+  public void onDestroy() {
+    if (searchController != null) {
+      searchController.destroy();
+    }
+    super.onDestroy();
   }
 
   private void hidePreference(int preferenceKeyId) {

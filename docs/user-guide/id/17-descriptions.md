@@ -27,7 +27,7 @@ Saat pertama kali Anda menjalankan **Deskripsikan layar**, Karsa menampilkan dia
 - **Layanan AI untuk deskripsi**: layanan AI dan model yang mendeskripsikan gambar dan layar, menjawab pertanyaan tentang keduanya, serta mendeskripsikan tampilan kamera di Pengenalan langsung. Lihat [](#descriptions-service-per-use).
 - **Deskripsi otomatis untuk teks dalam gambar**: Karsa membacakan teks dalam gambar saat fokus berpindah ke gambar tersebut. Pilih **Semua gambar**, **Hanya gambar tidak berlabel** (default), atau **Jangan deskripsikan gambar**. Teks dikenali di ponsel.
 - **Pengenalan teks Sirilik**: mengunduh dan menghapus model pengenalan teks untuk bahasa yang ditulis dalam aksara Sirilik, seperti Rusia, Ukraina, dan Serbia. Lihat [](#descriptions-cyrillic-text). Tidak tersedia di jam tangan.
-- **Pengenalan langsung**: membuka layar Pengenalan langsung. Lihat [](#descriptions-live-recognition). Hanya tersedia di perangkat dengan kamera.
+- **Pengenalan langsung**: membuka layar setelan Pengenalan langsung. Lihat [](#descriptions-live-recognition). Hanya tersedia di perangkat dengan kamera.
 
 ### Pengenalan teks Sirilik {#descriptions-cyrillic-text}
 
@@ -244,7 +244,17 @@ Dua setelan berikut terdapat di **Layanan AI** dan di **Mengetik** > **Dikte**, 
 
 ### Pengenalan langsung {#descriptions-live-recognition}
 
-Layar **Pengenalan langsung** mendeskripsikan apa yang dilihat kamera belakang. Buka layar ini dari **Deskripsi gambar dan layar** > **Pengenalan langsung**, atau melalui kontrol pembacaan atau perintah **Pengenalan langsung**. Fitur ini tidak tersedia di perangkat tanpa kamera, di jam tangan, atau di TV.
+Layar **Pengenalan langsung** mendeskripsikan apa yang dilihat kamera belakang. Buka **Deskripsi gambar dan layar** > **Pengenalan langsung** untuk mengaturnya, lalu pilih **Buka Pengenalan langsung**, atau jalankan mode melalui kontrol pembacaan atau perintah **Pengenalan langsung**. Fitur ini tidak tersedia di perangkat tanpa kamera, di jam tangan, atau di TV.
+
+Setelan Pengenalan langsung meliputi:
+
+- **Buka Pengenalan langsung**: membuka layar kamera untuk memilih mode, mengatur pertanyaan Tanya, atau menyalakan senter.
+- **Jalankan tanpa pratinjau** (nonaktif secara default): menyalakan Pengenalan langsung tanpa membuka jendela, pratinjau kamera, atau tombol kontrol. Jika izin kamera atau persetujuan AI belum diberikan, Karsa memintanya satu kali saja sebelum berjalan tanpa pratinjau. Ketuk dua jari melewati hasil saat ini dan gosok dua jari menghentikan pengenalan. Mengunci layar atau menjeda Karsa juga menghentikan pengenalan.
+- **Arah Tunjuk dan Baca**: memilih **Baca di atas ujung jari** atau **Baca di bawah ujung jari**.
+- **Nyalakan senter saat gelap**: muncul di perangkat yang memiliki senter kamera.
+- **Pertanyaan mode Tanya**: menetapkan pertanyaan yang dikirim saat mode **Tanya** aktif.
+
+Karsa memutar bunyi **Pengenalan langsung dimulai** dan **Pengenalan langsung dihentikan** saat pengenalan mulai dan berhenti. Secara default keduanya memakai bunyi Karsa Remote terhubung dan terputus. Anda bisa mengganti atau membisukannya di **Suara dan getaran** > **Tema suara** atau **Suara dan getaran satu per satu**.
 
 Setiap mode diaktifkan dan dinonaktifkan secara terpisah dengan kotak centang di layar:
 

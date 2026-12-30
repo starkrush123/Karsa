@@ -180,4 +180,22 @@
     <string name="shortcut_live_recognition_mode">Live recognition: <xliff:g id="mode" example="Scenes">%1$s</xliff:g></string>
     <!-- Name of the command that stops Live recognition and closes its screen. [CHAR LIMIT=40] -->
     <string name="shortcut_stop_live_recognition">Stop Live recognition</string>
+    <!-- Preference opening the Live recognition camera screen from its settings page. [CHAR LIMIT=40] -->
+    <string name="title_pref_live_recognition_open" tools:ignore="MissingTranslation">Open Live recognition</string>
+    <string name="summary_pref_live_recognition_open" tools:ignore="MissingTranslation">Open the camera screen to toggle modes and adjust Ask or the torch.</string>
+    <!-- Switch enabling Live recognition without opening a window or camera preview. [CHAR LIMIT=40] -->
+    <string name="title_pref_live_recognition_headless" tools:ignore="MissingTranslation">Run without preview</string>
+    <string name="summary_pref_live_recognition_headless" tools:ignore="MissingTranslation">Start Live recognition without opening a window, camera preview, or controls.</string>
+    <!-- List choosing whether Point and Speak reads above or below the fingertip. [CHAR LIMIT=40] -->
+    <string name="title_pref_live_recognition_point_direction" tools:ignore="MissingTranslation">Point and Speak direction</string>
+    <string-array name="live_recognition_point_direction_entries" tools:ignore="MissingTranslation">
+        <item>@string/live_recognition_point_above</item>
+        <item>@string/live_recognition_point_below</item>
+    </string-array>
+    <string-array name="live_recognition_point_direction_values" translatable="false">
+        <item>above</item>
+        <item>below</item>
+    </string-array>
+    <!-- Text preference setting the default question used by Ask mode in Live recognition. [CHAR LIMIT=40] -->
+    <string name="title_pref_live_recognition_question" tools:ignore="MissingTranslation">Ask question</string>
 </resources>

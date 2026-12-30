@@ -75,6 +75,8 @@
     <string name="individual_sound_auth_failed">Autentikasi gagal</string>
     <string name="individual_sound_remote_connected">Karsa Remote terhubung</string>
     <string name="individual_sound_remote_disconnected">Karsa Remote terputus</string>
+    <string name="individual_sound_live_recognition_started">Pengenalan langsung dimulai</string>
+    <string name="individual_sound_live_recognition_stopped">Pengenalan langsung dihentikan</string>
     <string name="individual_sound_karsa_paused">Karsa dijeda</string>
     <string name="individual_sound_karsa_resumed">Karsa dilanjutkan</string>
 </resources>

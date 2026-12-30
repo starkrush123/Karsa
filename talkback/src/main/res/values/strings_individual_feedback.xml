@@ -117,6 +117,10 @@
     <string name="individual_sound_remote_connected" tools:ignore="MissingTranslation">Karsa Remote connected</string>
     <!-- Sound played when Karsa Remote disconnects from a relay session. [CHAR LIMIT=60] -->
     <string name="individual_sound_remote_disconnected" tools:ignore="MissingTranslation">Karsa Remote disconnected</string>
+    <!-- Sound played when Live recognition starts running. [CHAR LIMIT=60] -->
+    <string name="individual_sound_live_recognition_started" tools:ignore="MissingTranslation">Live recognition started</string>
+    <!-- Sound played when Live recognition stops running. [CHAR LIMIT=60] -->
+    <string name="individual_sound_live_recognition_stopped" tools:ignore="MissingTranslation">Live recognition stopped</string>
     <!-- Sound played when a braille display command fails or is unknown. [CHAR LIMIT=60] -->
     <string name="individual_sound_double_beep">Braille command failed</string>
     <!-- Sound played when braille display auto scroll starts. [CHAR LIMIT=60] -->

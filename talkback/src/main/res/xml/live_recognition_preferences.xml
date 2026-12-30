@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:key="pref_live_recognition_open"
+      android:persistent="false"
+      android:summary="@string/summary_pref_live_recognition_open"
+      android:title="@string/title_pref_live_recognition_open" />
+
+  <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+      android:defaultValue="false"
+      android:key="pref_live_recognition_headless"
+      android:summary="@string/summary_pref_live_recognition_headless"
+      android:title="@string/title_pref_live_recognition_headless" />
+
+  <com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
+      android:defaultValue="above"
+      android:entries="@array/live_recognition_point_direction_entries"
+      android:entryValues="@array/live_recognition_point_direction_values"
+      android:key="pref_live_recognition_point_direction"
+      android:summary="%s"
+      android:title="@string/title_pref_live_recognition_point_direction" />
+
+  <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+      android:defaultValue="false"
+      android:key="pref_live_recognition_torch"
+      android:title="@string/title_pref_picture_framing_torch" />
+
+  <EditTextPreference
+      android:dialogTitle="@string/title_pref_live_recognition_question"
+      android:key="pref_live_recognition_question"
+      android:singleLine="true"
+      android:title="@string/title_pref_live_recognition_question" />
+
+</PreferenceScreen>

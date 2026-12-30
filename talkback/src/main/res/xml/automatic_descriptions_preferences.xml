@@ -28,12 +28,9 @@
       android:key="pref_cyrillic_text_recognition_screen"
       android:title="@string/title_pref_cyrillic_text_recognition" />
   <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+      android:fragment="com.google.android.accessibility.talkback.recognition.LiveRecognitionSettingsFragment"
       android:key="pref_live_recognition_screen"
-      android:title="@string/live_recognition_title">
-    <intent
-        android:targetPackage="@string/app_id"
-        android:targetClass="com.google.android.accessibility.talkback.recognition.LiveRecognitionActivity" />
-  </com.google.android.accessibility.material.preference.AccessibilitySuitePreference>
+      android:title="@string/live_recognition_title" />
   <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
       android:fragment="com.google.android.accessibility.talkback.preference.base.GeminiSettingsFragment"
       android:key="@string/pref_gemini_settings_key"

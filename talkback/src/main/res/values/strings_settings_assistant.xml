@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="title_pref_ai_settings_assistant">AI service for settings assistant</string>
+    <string name="settings_assistant_title">Karsa Assistant</string>
+    <string name="settings_assistant_ask_button">Ask Karsa AI</string>
+    <string name="settings_assistant_input_hint">Ask about Karsa or change a setting</string>
+    <string name="settings_assistant_send">Send</string>
+    <string name="settings_assistant_mic">Speak question</string>
+    <string name="settings_assistant_mic_stop">Stop listening</string>
+    <string name="settings_assistant_listening">Listening…</string>
+    <string name="settings_assistant_new_chat">New chat</string>
+    <string name="settings_assistant_close">Close</string>
+    <string name="settings_assistant_loading">Thinking…</string>
+    <string name="settings_assistant_retry">Retry</string>
+    <string name="settings_assistant_undo">Undo</string>
+    <string name="settings_assistant_undone">Undone</string>
+    <string name="settings_assistant_undone_announcement">Changes undone.</string>
+    <string name="settings_assistant_open_setting">Open setting</string>
+    <string name="settings_assistant_changed_label">Changed: %1$s</string>
+    <string name="settings_assistant_empty">Ask how a Karsa feature works or tell Karsa to change a setting. Try "Make speech slower" or "How do gestures work?".</string>
+    <string name="settings_assistant_voice_empty">Tap the microphone and ask about Karsa or tell it to change a setting.</string>
+    <string name="settings_assistant_no_match_error">No answer received. Check your AI service or try again.</string>
+    <string name="settings_assistant_voice_error">Could not hear a question. Try again.</string>
+    <string name="settings_assistant_voice_unavailable">Voice input is not available on this device.</string>
+    <string name="settings_assistant_mic_permission_needed">Allow microphone access to speak your question.</string>
+    <string name="settings_assistant_cleared">Started a new chat.</string>
+    <string name="settings_assistant_not_ready">No AI service is set up.</string>
+    <string name="settings_assistant_open_failed">Could not open that setting.</string>
+    <string name="settings_assistant_value_on">On</string>
+    <string name="settings_assistant_value_off">Off</string>
+    <string name="settings_assistant_sound_theme_title">Sound theme</string>
+    <string name="settings_assistant_sound_theme_summary">Choose which sound theme Karsa uses.</string>
+    <string name="settings_assistant_profile_title">Settings profile</string>
+    <string name="settings_assistant_profile_summary">Switch the active settings profile.</string>
+    <string name="settings_assistant_profile_none">Default settings</string>
+    <string name="settings_assistant_category_sound">Sound and vibration</string>
+    <string name="settings_assistant_category_profiles">Profiles</string>
+</resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="title_pref_ai_settings_assistant">Layanan AI untuk asisten pengaturan</string>
+    <string name="settings_assistant_title">Asisten Karsa</string>
+    <string name="settings_assistant_ask_button">Tanya Karsa AI</string>
+    <string name="settings_assistant_input_hint">Tanya tentang Karsa atau ubah pengaturan</string>
+    <string name="settings_assistant_send">Kirim</string>
+    <string name="settings_assistant_mic">Ucapkan pertanyaan</string>
+    <string name="settings_assistant_mic_stop">Berhenti mendengarkan</string>
+    <string name="settings_assistant_listening">Mendengarkan…</string>
+    <string name="settings_assistant_new_chat">Obrolan baru</string>
+    <string name="settings_assistant_close">Tutup</string>
+    <string name="settings_assistant_loading">Sedang berpikir…</string>
+    <string name="settings_assistant_retry">Coba lagi</string>
+    <string name="settings_assistant_undo">Urungkan</string>
+    <string name="settings_assistant_undone">Diurungkan</string>
+    <string name="settings_assistant_undone_announcement">Perubahan diurungkan.</string>
+    <string name="settings_assistant_open_setting">Buka halaman</string>
+    <string name="settings_assistant_changed_label">Diubah: %1$s</string>
+    <string name="settings_assistant_empty">Tanyakan cara kerja fitur Karsa atau minta Karsa mengubah pengaturan. Contoh: "Pelankan suara bicara" atau "Cara memakai gestur".</string>
+    <string name="settings_assistant_voice_empty">Ketuk tombol mikrofon lalu tanyakan tentang Karsa atau minta mengubah pengaturan.</string>
+    <string name="settings_assistant_no_match_error">Tidak ada jawaban yang diterima. Periksa layanan AI Anda atau coba lagi.</string>
+    <string name="settings_assistant_voice_error">Pertanyaan tidak terdengar. Coba lagi.</string>
+    <string name="settings_assistant_voice_unavailable">Input suara tidak tersedia di perangkat ini.</string>
+    <string name="settings_assistant_mic_permission_needed">Izinkan akses mikrofon untuk mengucapkan pertanyaan.</string>
+    <string name="settings_assistant_cleared">Obrolan baru dimulai.</string>
+    <string name="settings_assistant_not_ready">Belum ada layanan AI yang diatur.</string>
+    <string name="settings_assistant_open_failed">Halaman pengaturan tidak dapat dibuka.</string>
+    <string name="settings_assistant_value_on">Aktif</string>
+    <string name="settings_assistant_value_off">Nonaktif</string>
+    <string name="settings_assistant_sound_theme_title">Tema suara</string>
+    <string name="settings_assistant_sound_theme_summary">Pilih tema suara yang digunakan Karsa.</string>
+    <string name="settings_assistant_profile_title">Profil pengaturan</string>
+    <string name="settings_assistant_profile_summary">Ganti profil pengaturan aktif.</string>
+    <string name="settings_assistant_profile_none">Pengaturan bawaan</string>
+    <string name="settings_assistant_category_sound">Suara dan getaran</string>
+    <string name="settings_assistant_category_profiles">Profil</string>
+</resources>

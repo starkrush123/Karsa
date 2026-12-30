@@ -37,9 +37,17 @@ object SoundVibrations {
       "braille_keyboard_closed" to "keyboard_closed",
       "dialog_appeared" to "window_state",
       "popup_appeared" to "window_state",
+      "live_recognition_started" to "remote_connected",
+      "live_recognition_stopped" to "remote_disconnected",
     )
 
-  private val SHARED_PATTERNS = setOf("dialog_appeared", "popup_appeared")
+  private val SHARED_PATTERNS =
+    setOf(
+      "dialog_appeared",
+      "popup_appeared",
+      "live_recognition_started",
+      "live_recognition_stopped",
+    )
 
   /**
    * Vibrations without a sound that a sound theme can replace, by their names in theme.json, with
@@ -188,6 +196,8 @@ object SoundVibrations {
       "display_disconnected" to "display_disconnected_pattern",
       "remote_connected" to "remote_connected_pattern",
       "remote_disconnected" to "remote_disconnected_pattern",
+      "live_recognition_started" to "remote_connected_pattern",
+      "live_recognition_stopped" to "remote_disconnected_pattern",
       "double_beep" to "double_beep_pattern",
       "turn_on" to "turn_on_pattern",
       "turn_off" to "turn_off_pattern",

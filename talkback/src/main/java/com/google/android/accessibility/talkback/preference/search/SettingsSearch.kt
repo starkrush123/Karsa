@@ -49,6 +49,7 @@ import com.google.android.accessibility.material.preference.AccessibilitySuitePr
 import com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils
+import com.google.android.accessibility.talkback.preference.assistant.SettingsAssistantController
 import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity.TalkBackSubSettings
 import com.google.android.accessibility.utils.preference.BasePreferencesActivity.FRAGMENT_ARGS
 import com.google.android.accessibility.utils.preference.BasePreferencesActivity.FRAGMENT_NAME
@@ -113,6 +114,7 @@ object SettingsSearch {
     private val clearButton: ImageButton,
     private val handler: Handler,
     private val pendingUpdate: Runnable,
+    private val aiButton: ImageButton? = null,
   ) {
     fun setQuery(query: String) {
       if (field.text?.toString() != query) {
@@ -120,6 +122,10 @@ object SettingsSearch {
         field.setSelection(query.length)
       }
       clearButton.visibility = if (query.isEmpty()) View.GONE else View.VISIBLE
+    }
+
+    fun setAiButtonVisible(visible: Boolean) {
+      aiButton?.visibility = if (visible) View.VISIBLE else View.GONE
     }
 
     fun clear() {
@@ -423,6 +429,9 @@ object SettingsSearch {
     listener: QueryListener,
     onFocusSearch: Runnable? = null,
     wrapContentList: Boolean = false,
+    onAskAi: Consumer<String>? = null,
+    initialAiVisible: Boolean = false,
+    onEmptySubmit: Predicate<String>? = null,
   ): SearchBar {
     val density = context.resources.displayMetrics.density
     val padding = (16 * density).toInt()
@@ -504,6 +513,7 @@ object SettingsSearch {
               listener.onQueryChanged(currentQuery, true)
               (context.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager)
                 ?.hideSoftInputFromWindow(view.windowToken, 0)
+              onEmptySubmit?.test(currentQuery)
               true
             }
             EditorAction.CONSUME -> true
@@ -512,7 +522,43 @@ object SettingsSearch {
         }
       }
 
-    val bar = SearchBar(LinearLayout(context), field, clearButton, handler, pendingUpdate)
+    val aiButton =
+      if (onAskAi != null) {
+        ImageButton(context).apply {
+          setImageResource(R.drawable.ic_settings_assistant)
+          contentDescription = context.getString(R.string.settings_assistant_ask_button)
+          val selectableBg = TypedValue()
+          if (
+            context.theme.resolveAttribute(
+              android.R.attr.selectableItemBackgroundBorderless,
+              selectableBg,
+              true,
+            )
+          ) {
+            setBackgroundResource(selectableBg.resourceId)
+          } else {
+            background = null
+          }
+          val tint = TypedValue()
+          if (context.theme.resolveAttribute(android.R.attr.textColorSecondary, tint, true)) {
+            val color =
+              if (tint.resourceId != 0) context.getColor(tint.resourceId) else tint.data
+            ImageViewCompat.setImageTintList(this, ColorStateList.valueOf(color))
+          }
+          minimumWidth = minTarget
+          minimumHeight = minTarget
+          visibility = if (initialAiVisible) View.VISIBLE else View.GONE
+          setOnClickListener {
+            (context.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager)
+              ?.hideSoftInputFromWindow(field.windowToken, 0)
+            onAskAi.accept(field.text?.toString().orEmpty().trim())
+          }
+        }
+      } else {
+        null
+      }
+
+    val bar = SearchBar(LinearLayout(context), field, clearButton, handler, pendingUpdate, aiButton)
     clearButton.setOnClickListener { bar.clear() }
 
     val row =
@@ -522,6 +568,9 @@ object SettingsSearch {
         setPadding(padding, padding / 2, padding / 2, 0)
         addView(field, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         addView(clearButton, LinearLayout.LayoutParams(minTarget, minTarget))
+        if (aiButton != null) {
+          addView(aiButton, LinearLayout.LayoutParams(minTarget, minTarget))
+        }
       }
 
     val container = bar.container as LinearLayout
@@ -553,6 +602,7 @@ object SettingsSearch {
   class GlobalSearchController(
     private val fragment: PreferenceFragmentCompat,
     private val rootScreen: PreferenceScreen,
+    private val onSettingsChanged: Runnable? = null,
   ) {
     private var query = ""
     private var shownQuery: String? = null
@@ -561,6 +611,10 @@ object SettingsSearch {
     private var stopLoading: Runnable? = null
     private var searchBar: SearchBar? = null
     private var resultsScreen: PreferenceScreen? = null
+    private val assistant =
+      SettingsAssistantController(fragment) {
+        onSettingsChanged?.run()
+      }
 
     fun restoreQuery(savedInstanceState: Bundle?) {
       query = savedInstanceState?.getString(STATE_QUERY).orEmpty()
@@ -568,6 +622,10 @@ object SettingsSearch {
 
     fun saveQuery(outState: Bundle) {
       outState.putString(STATE_QUERY, query)
+    }
+
+    fun refreshAiAvailability() {
+      searchBar?.setAiButtonVisible(assistant.isAiAvailable())
     }
 
     fun wrapView(listView: View): View {
@@ -583,6 +641,22 @@ object SettingsSearch {
             update(announce)
           },
           onFocusSearch = { ensureIndexStarted() },
+          onAskAi = { asked -> assistant.open(asked) },
+          initialAiVisible = assistant.isAiAvailable(),
+          onEmptySubmit = { submitted ->
+            val qWords = words(submitted)
+            if (
+              qWords.isNotEmpty() &&
+                entries != null &&
+                find(candidates, qWords).isEmpty() &&
+                assistant.isAiAvailable()
+            ) {
+              assistant.open(submitted.trim())
+              true
+            } else {
+              false
+            }
+          },
         )
       searchBar = bar
       if (words(query).isNotEmpty()) {
@@ -595,10 +669,16 @@ object SettingsSearch {
     fun destroyView() {
       stopLoading?.run()
       stopLoading = null
+      assistant.onDestroyView()
       searchBar?.destroy()
       searchBar = null
       resultsScreen = null
       shownQuery = null
+    }
+
+    fun destroy() {
+      destroyView()
+      assistant.destroy()
     }
 
     private fun ensureIndexStarted() {

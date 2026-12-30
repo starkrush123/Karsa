@@ -305,6 +305,36 @@ class ThemeCreationTest {
     assertNotNull(SoundThemes.effectiveSoundFile(voiceOver, popup))
   }
 
+  @Test fun liveRecognitionSoundsFallbackToRemoteAndOverrideIndependently() {
+    val prefs = context.getSharedPreferences("live-recog-sounds", Context.MODE_PRIVATE)
+    val started = SoundThemes.SOUNDS.single { it.key == "live_recognition_started" }
+    val stopped = SoundThemes.SOUNDS.single { it.key == "live_recognition_stopped" }
+    val theme = SoundThemes.active(context, prefs)
+    theme.directory.mkdirs()
+
+    assertEquals("remote_connected", SoundThemes.fallbackItem(started)?.key)
+    assertEquals("remote_disconnected", SoundThemes.fallbackItem(stopped)?.key)
+    assertTrue(SoundThemes.hasDefaultSound(started))
+    assertTrue(SoundThemes.hasDefaultSound(stopped))
+
+    val connectedFile = java.io.File(theme.directory, SoundThemes.fileName("remote_connected", "wav", 1L))
+    val disconnectedFile = java.io.File(theme.directory, SoundThemes.fileName("remote_disconnected", "wav", 2L))
+    connectedFile.writeBytes(byteArrayOf(1, 2, 3))
+    disconnectedFile.writeBytes(byteArrayOf(4, 5, 6))
+    val inherited = SoundThemes.feedback(context, prefs).soundPaths
+    assertEquals(connectedFile.path, inherited["live_recognition_started"])
+    assertEquals(disconnectedFile.path, inherited["live_recognition_stopped"])
+
+    val customStarted = java.io.File(theme.directory, SoundThemes.fileName("live_recognition_started", "wav", 3L))
+    customStarted.writeBytes(byteArrayOf(9, 9, 9))
+    SoundThemes.setNone(context, prefs, stopped)
+    val overridden = SoundThemes.feedback(context, prefs).soundPaths
+    assertEquals(customStarted.path, overridden["live_recognition_started"])
+    assertEquals(connectedFile.path, overridden["remote_connected"])
+    assertEquals(SoundThemeManifest.NONE, overridden["live_recognition_stopped"])
+    SoundThemes.removeAllSounds(context, prefs)
+  }
+
   @Test fun builtInVoiceOverUpdateAddsNewSoundsWithoutOverwritingUserEdits() {
     val voiceOver = SoundThemes.theme(context, SoundThemes.VOICEOVER)!!
     // Simulate an older unpacked VoiceOver directory missing the new sounds, with one user edit.

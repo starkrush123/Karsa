@@ -1398,6 +1398,7 @@ public class TalkBackService extends AccessibilityServiceCompat
           GestureHelpMode.onScreenChanged(isInteractive);
           if (!isInteractive) {
             screenAgent.stop();
+            LiveRecognition.stop();
             onTouchExplorationEnded();
           }
         });

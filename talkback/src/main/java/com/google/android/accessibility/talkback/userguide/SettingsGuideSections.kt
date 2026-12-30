@@ -78,6 +78,7 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$TALKBACK.preference.base.MenusAndControlsFragment" to "commands-reading-controls",
       "$TALKBACK.preference.base.NavigationAndTouchFragment" to "reading-navigation-settings",
       "$TALKBACK.preference.base.RecognitionAndAiFragment" to "descriptions-settings",
+      "$TALKBACK.recognition.LiveRecognitionSettingsFragment" to "descriptions-live-recognition",
       "$TALKBACK.preference.base.SystemAndAdvancedFragment" to "getting-started-settings",
       "$TALKBACK.preference.base.TouchActivationFragment" to "touch",
       "$TALKBACK.preference.base.FocusDelayPrefFragment" to "touch-focus-delay",

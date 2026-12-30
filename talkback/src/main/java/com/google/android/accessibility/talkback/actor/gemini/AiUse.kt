@@ -32,7 +32,9 @@ enum class AiUse(private val servicePref: String?, private val modelPref: String
   /** Describe image, Describe screen, questions about them and Live recognition. */
   DESCRIPTIONS("pref_ai_descriptions_service", "pref_ai_descriptions_model"),
   /** Translation with the AI service option. */
-  TRANSLATION("pref_ai_translation_service", "pref_ai_translation_model");
+  TRANSLATION("pref_ai_translation_service", "pref_ai_translation_model"),
+  /** Settings search assistant that answers Karsa questions and changes settings. */
+  SETTINGS_ASSISTANT("pref_ai_settings_assistant_service", "pref_ai_settings_assistant_model");
 
   /** The service chosen for this use, or null for the AI service in use. */
   fun chosenService(prefs: SharedPreferences): AiProvider? =
