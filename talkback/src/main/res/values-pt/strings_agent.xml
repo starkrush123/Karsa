@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_voice">Iniciar ou parar tarefa do agente de IA</string>
+    <string name="agent_text">Digitar tarefa do agente de IA</string>
+    <string name="agent_text_model">Agente de IA para texto</string>
+    <string name="agent_image_model">Agente de IA para imagens</string>
+    <string name="agent_run">Executar tarefa</string>
+    <string name="agent_continue">Continuar</string>
+    <string name="agent_input">O que o Karsa deve fazer?</string>
+    <string name="agent_listen_failed">Não foi possível ouvir a tarefa. Digite em vez disso.</string>
+    <string name="agent_stopped">Tarefa interrompida.</string>
+    <string name="agent_complete">Tarefa concluída.</string>
+    <string name="agent_failed">O Karsa não conseguiu verificar esta etapa. Confira a tela.</string>
+    <string name="agent_changed">A tela mudou. Tente novamente.</string>
+    <string name="agent_provider">Verifique o serviço de IA e o modelo em Serviços de IA.</string>
+    <string name="agent_network">O serviço de IA não retornou uma resposta utilizável.</string>
+    <string name="agent_capture">O Karsa não conseguiu ler a imagem desta tela.</string>
+    <string name="agent_budget">Você atingiu o limite desta tarefa. Permitir até mais 12 solicitações, incluindo até 4 imagens?</string>
+    <string name="agent_allow_text">Permitir que o agente envie sua tarefa e o texto da tela para %1$s nesta e em tarefas futuras? O serviço pode cobrar pelas solicitações. Você pode revogar o acesso em Serviços de IA.</string>
+    <string name="agent_allow_image">Permitir que o agente envie detalhes da tarefa e imagens para %1$s nesta e em tarefas futuras? As imagens podem incluir informações privadas de toda a janela do aplicativo. Você pode revogar o acesso em Serviços de IA.</string>
+    <string name="agent_confirm_switch">Confirmar ao trocar de aplicativo</string>
+    <string name="agent_confirm_switch_summary">Perguntar antes de o agente continuar caso outro aplicativo abra inesperadamente.</string>
+    <string name="agent_revoke">Revogar permissões do agente de IA</string>
+    <string name="agent_revoke_summary">O Karsa perguntará novamente antes de enviar texto ou imagens a um serviço de IA.</string>
+    <string name="agent_revoked">Permissões do agente de IA revogadas.</string>
+    <string name="agent_private">O Karsa interrompeu a tarefa porque a tela contém um campo de senha.</string>
+    <string name="agent_switch">A tarefa mudou para %1$s. Continuar neste aplicativo?</string>
+    <string name="agent_usage">%1$d solicitações, %2$d imagens.</string>
+    <string name="agent_tokens">%1$d tokens informados.</string>
+    <string name="agent_cost">O OpenRouter informou %1$s créditos.</string>
+    <string name="agent_ambiguous">Mais de um item corresponde. Qual deles você quer?</string>
+    <string name="agent_no_app">O Karsa não encontrou um aplicativo chamado %1$s.</string>
+    <string name="agent_item">%1$d. %2$s</string>
+</resources>

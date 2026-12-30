@@ -22,6 +22,7 @@ import static java.util.stream.Collectors.toCollection;
 import android.annotation.SuppressLint;
 import android.bluetooth.BluetoothAdapter;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.hardware.usb.UsbManager;
 import android.util.Pair;
@@ -156,6 +157,14 @@ public class Connectioneer {
       usbAttachedReceiver.unregisterSelf();
     }
     figureEnablement();
+  }
+
+  /** The USB receiver registered after the broadcast that started the display manager. */
+  public void onInitialUsbAttachment(Intent intent) {
+    if (UsbManager.ACTION_USB_DEVICE_ATTACHED.equals(intent.getAction())
+        && intent.hasExtra(UsbManager.EXTRA_DEVICE)) {
+      usbAttachedReceiver.onReceive(context, intent);
+    }
   }
 
   private boolean shouldUseUsbConnection() {

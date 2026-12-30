@@ -71,4 +71,23 @@
     <string name="live_recognition_color_brown">marrom</string>
     <string name="live_recognition_color_dark_brown">marrom-escuro</string>
     <string name="live_recognition_light_tone">Tom do nível de luz</string>
+    <string name="live_recognition_ask">Perguntar</string>
+    <string name="live_recognition_ask_set">Definir pergunta</string>
+    <string name="live_recognition_ask_dictate">Ditar pergunta</string>
+    <string name="live_recognition_ask_stop">Parar ditado</string>
+    <string name="live_recognition_ask_none">Nenhuma pergunta definida</string>
+    <string name="live_recognition_ask_question">Pergunta: <xliff:g id="question" example="Is the light on?">%1$s</xliff:g></string>
+    <string name="live_recognition_microphone_permission">Sem permissão de microfone</string>
+    <string name="picture_description_take">Tirar foto</string>
+    <string name="title_pref_picture_framing_guidance">Orientação de enquadramento</string>
+    <string name="title_pref_picture_framing_torch">Ligar a lanterna no escuro</string>
+    <string name="picture_framing_point">Aponte a câmera para o texto</string>
+    <string name="picture_framing_move_left">Mova para a esquerda</string>
+    <string name="picture_framing_move_right">Mova para a direita</string>
+    <string name="picture_framing_move_up">Mova para cima</string>
+    <string name="picture_framing_move_down">Mova para baixo</string>
+    <string name="picture_framing_move_closer">Aproxime</string>
+    <string name="picture_framing_move_farther">Afaste</string>
+    <string name="picture_framing_hold_still">Não se mexa</string>
+    <string name="picture_framing_no_text">Nenhum texto encontrado</string>
 </resources>

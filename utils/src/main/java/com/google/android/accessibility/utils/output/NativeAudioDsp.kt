@@ -194,6 +194,22 @@ object NativeAudioDsp {
   }
 
   @JvmStatic
+  fun tryRenderHrtfStereo(
+    mono: FloatArray,
+    leftIr: FloatArray,
+    rightIr: FloatArray,
+    outStereo: FloatArray,
+  ): Boolean {
+    if (!available) return false
+    return try {
+      renderHrtfStereo(mono, leftIr, rightIr, outStereo)
+    } catch (_: UnsatisfiedLinkError) {
+      available = false
+      false
+    }
+  }
+
+  @JvmStatic
   private external fun renderSinc(
     input: FloatArray,
     bufferFrames: Int,
@@ -263,4 +279,12 @@ object NativeAudioDsp {
     state: FloatArray,
     out: FloatArray,
   ): Long
+
+  @JvmStatic
+  private external fun renderHrtfStereo(
+    mono: FloatArray,
+    leftIr: FloatArray,
+    rightIr: FloatArray,
+    outStereo: FloatArray,
+  ): Boolean
 }

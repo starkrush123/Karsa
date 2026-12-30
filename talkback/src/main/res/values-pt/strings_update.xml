@@ -19,4 +19,13 @@
     <string name="update_install_canceled">Atualização cancelada</string>
     <string name="update_allow_install">Permita que o Karsa instale apps e tente atualizar novamente</string>
     <string name="update_download_failed">Não foi possível baixar a atualização</string>
+    <string name="title_pref_auto_install">Instalar atualizações automaticamente</string>
+    <string name="summary_pref_auto_install">Baixa em redes sem custo e instala quando o telefone estiver ocioso e com a tela desligada</string>
+    <string name="update_approval_message">A compilação %1$d do Karsa está pronta. Seu telefone precisa da sua aprovação para instalá-la. O Karsa será interrompido brevemente durante a instalação.</string>
+    <string name="update_install_now">Instalar agora</string>
+    <string name="update_later">Mais tarde</string>
+    <string name="update_changes">Ver mudanças</string>
+    <string name="update_download_hide">Ocultar</string>
+    <string name="update_manual_install_title">Instalar atualização do Karsa</string>
+    <string name="update_manual_install_message">A atualização está pronta. Seu dispositivo exige que você confirme atualizações no instalador do sistema. Escolha Instalar para abri-lo. Se o instalador não abrir, toque na notificação de atualização do Karsa baixada.</string>
 </resources>

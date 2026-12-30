@@ -87,6 +87,9 @@ class Hrtf private constructor(val taps: Int, private val rings: List<Ring>) {
     response(azimuth, elevation, left, right)
     val frames = mono.size + taps - 1
     val out = FloatArray(frames * 2)
+    if (NativeAudioDsp.tryRenderHrtfStereo(mono, left, right, out)) {
+      return out
+    }
     for (n in 0 until frames) {
       var l = 0f
       var r = 0f

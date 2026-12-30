@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="remote_title">Karsa Remoto</string>
+    <string name="summary_pref_remote_screen">Controle outro dispositivo Karsa ou permita que outro dispositivo ou computador controle este</string>
+
+    <string name="title_pref_remote_enabled">Ativar Karsa Remoto</string>
+    <string name="summary_pref_remote_enabled">Conectar-se a outro dispositivo Karsa ou ao NVDA Remote em um computador</string>
+
+    <string name="title_pref_remote_category_session">Sessão</string>
+    <string name="title_pref_remote_status">Status da conexão</string>
+    <string name="summary_pref_remote_connect">Abrir a caixa de diálogo de conexão para iniciar uma sessão</string>
+
+    <string name="title_pref_remote_category_autoconnect">Conexão automática</string>
+    <string name="title_pref_remote_autoconnect">Conectar automaticamente quando o Karsa iniciar</string>
+    <string name="summary_pref_remote_autoconnect">Iniciar uma sessão quando o Karsa ligar e continuar reconectando automaticamente. Ativar isso aumenta o risco de acesso não autorizado.</string>
+    <string name="title_pref_remote_autoconnect_mode">Modo</string>
+    <string name="title_pref_remote_autoconnect_server">Servidor</string>
+    <string name="title_pref_remote_autoconnect_host">Host</string>
+    <string name="summary_pref_remote_autoconnect_host">Endereço do servidor, com porta opcional como example.com:6837</string>
+    <string name="title_pref_remote_autoconnect_port">Porta</string>
+    <string name="summary_pref_remote_autoconnect_port">Porta para conexões Wi-Fi locais (padrão 6837)</string>
+    <string name="title_pref_remote_autoconnect_key">Chave</string>
+    <string name="summary_pref_remote_autoconnect_key">Chave compartilhada usada para entrar na sessão</string>
+    <string name="title_pref_remote_battery_optimization">Uso de bateria em segundo plano</string>
+    <string name="summary_pref_remote_battery_unrestricted">Sem restrições. O Karsa Remoto pode permanecer conectado com a tela desligada.</string>
+    <string name="summary_pref_remote_battery_optimized">Otimizado. O Android pode pausar o Karsa Remoto durante suspensões longas. Toque para abrir as configurações de bateria e definir o Karsa como Sem restrições.</string>
+
+    <string name="title_pref_remote_category_gestures">Gestos globais</string>
+    <string name="title_pref_remote_switch_gesture">Alternar controle remoto e local</string>
+    <string name="summary_pref_remote_switch_gesture">%1$s. Altere nas configurações de Gestos ou Comandos. Funciona em todos os layouts e perfis enquanto conectado. Pressionar as duas teclas de volume juntas também alterna o controle.</string>
+    <string name="title_pref_remote_quick_connect_gesture">Gesto de conectar ou desconectar</string>
+    <string name="summary_pref_remote_quick_connect_gesture">%1$s. Altere nas configurações de Gestos ou Comandos. Funciona em todos os layouts e perfis.</string>
+    <string name="title_pref_remote_quick_connect">Conexão rápida com configurações salvas</string>
+    <string name="summary_pref_remote_quick_connect">Quando ativado, o gesto de conectar ou desconectar conecta imediatamente com as configurações salvas. Quando desativado, abre a caixa de diálogo de conexão.</string>
+    <string name="title_pref_remote_forward_explore">Encaminhar exploração por toque e arrasto</string>
+    <string name="summary_pref_remote_forward_explore">Enviar exploração por toque e rolagem com dois dedos para o dispositivo remoto</string>
+
+    <string name="title_pref_remote_category_behavior">Comportamento e segurança</string>
+    <string name="title_pref_remote_keyboard_mode">Modo teclado quando controlado remotamente</string>
+    <string name="summary_pref_remote_keyboard_mode">Alternar para dicas e atalhos de teclado quando um computador ou teclado remoto controlar este dispositivo</string>
+    <string name="title_pref_remote_mute_when_local">Silenciar ao controlar o dispositivo local</string>
+    <string name="summary_pref_remote_mute_when_local">Silenciar a fala e os sons remotos enquanto controla este dispositivo</string>
+    <string name="title_pref_remote_forward_earcons">Encaminhar sons do Karsa</string>
+    <string name="summary_pref_remote_forward_earcons">Enviar os sinais sonoros do Karsa para o dispositivo controlador</string>
+    <string name="title_pref_remote_confirm_disconnect">Confirmar antes de desconectar quando controlado</string>
+    <string name="summary_pref_remote_confirm_disconnect">Perguntar antes de encerrar uma sessão enquanto outro dispositivo controla este</string>
+    <string name="title_pref_remote_trusted_fingerprints">Certificados de servidor confiáveis</string>
+    <string name="title_pref_remote_delete_all_fingerprints">Excluir todos os certificados confiáveis</string>
+    <string name="summary_pref_remote_delete_all_fingerprints">Pedir aprovação novamente para servidores autoassinados</string>
+
+    <plurals name="remote_trusted_fingerprints_count">
+        <item quantity="one">%d servidor confiável</item>
+        <item quantity="other">%d servidores confiáveis</item>
+    </plurals>
+    <plurals name="remote_status_connected_leader_remote">
+        <item quantity="one">Conectado (%d dispositivo). Controlando o dispositivo remoto.</item>
+        <item quantity="other">Conectado (%d dispositivos). Controlando o dispositivo remoto.</item>
+    </plurals>
+    <plurals name="remote_status_connected_leader_local">
+        <item quantity="one">Conectado (%d dispositivo). Controlando o dispositivo local.</item>
+        <item quantity="other">Conectado (%d dispositivos). Controlando o dispositivo local.</item>
+    </plurals>
+    <plurals name="remote_status_connected_follower">
+        <item quantity="one">Conectado (%d dispositivo). Este dispositivo está sendo controlado.</item>
+        <item quantity="other">Conectado (%d dispositivos). Este dispositivo está sendo controlado.</item>
+    </plurals>
+
+    <string name="remote_role_leader">Controlar outro dispositivo</string>
+    <string name="remote_role_follower">Permitir que este dispositivo seja controlado</string>
+    <string name="remote_server_external">Usar servidor existente</string>
+    <string name="remote_server_local">Hospedar no Wi-Fi local</string>
+    <string name="remote_value_not_set">Não definido</string>
+    <string name="remote_key_saved_summary">Salva (oculta)</string>
+    <string name="remote_port_with_ip_summary">Porta %1$d (IP local: %2$s)</string>
+    <string name="remote_gesture_unassigned">Não atribuído</string>
+
+    <string name="remote_action_connect">Conectar</string>
+    <string name="remote_action_disconnect">Desconectar</string>
+    <string name="remote_action_switch_target">Alternar controle remoto ou local</string>
+    <string name="remote_action_switch_local">Alternar para dispositivo local</string>
+    <string name="remote_action_switch_remote">Alternar para dispositivo remoto</string>
+    <string name="remote_action_mute">Silenciar remoto</string>
+    <string name="remote_action_unmute">Ativar som remoto</string>
+    <string name="remote_action_push_clipboard">Enviar área de transferência</string>
+    <string name="remote_action_send_text">Enviar texto para o remoto</string>
+    <string name="remote_action_send">Enviar</string>
+    <string name="remote_action_copy_link">Copiar link de conexão</string>
+    <string name="remote_action_generate_key">Gerar chave</string>
+    <string name="remote_action_copy_local_ip">Copiar IP local</string>
+    <string name="remote_action_trust_always">Confiar sempre</string>
+    <string name="remote_action_trust_once">Confiar uma vez</string>
+    <string name="remote_action_remove">Remover</string>
+
+    <string name="remote_dialog_role_label">Função na sessão</string>
+    <string name="remote_dialog_server_type_label">Tipo de servidor</string>
+    <string name="remote_hint_host">nvdaremote.com</string>
+    <string name="remote_hint_port">6837</string>
+    <string name="remote_hint_key">Digite ou gere uma chave</string>
+    <string name="remote_local_ip_label">Endereço IP local: %1$s</string>
+    <string name="remote_local_ip_unavailable">Endereço IP local indisponível. Conecte-se ao Wi-Fi primeiro.</string>
+    <string name="remote_local_ip_copied">IP local copiado</string>
+    <string name="remote_dialog_send_text_label">Texto para inserir no dispositivo remoto</string>
+    <string name="remote_hint_send_text">Digite ou dite o texto</string>
+    <string name="remote_dialog_send_text_replace">Substituir texto existente</string>
+    <string name="remote_dialog_send_text_submit">Enviar após inserir</string>
+    <string name="remote_dialog_trust_cert_title">Verificar certificado do servidor</string>
+    <string name="remote_dialog_trust_cert_message">O servidor %1$s apresentou um certificado não confiável para o Android.\n\nAssunto: %2$s\nImpressão digital SHA-256:\n%3$s\n\nConfiar neste certificado?</string>
+    <string name="remote_dialog_confirm_disconnect_message">Desconectar da sessão ativa do Karsa Remoto?</string>
+    <string name="remote_dialog_remove_fingerprint_message">Remover este servidor dos certificados confiáveis?</string>
+    <string name="remote_dialog_delete_all_fingerprints_message">Remover todos os certificados de servidor salvos?</string>
+
+    <string name="remote_status_disconnected">Desconectado do Karsa Remoto</string>
+    <string name="remote_status_disconnected_detail">Desconectado. Escolha Conectar para iniciar uma sessão.</string>
+    <string name="remote_status_connecting">Conectando ao Karsa Remoto</string>
+    <string name="remote_status_connecting_detail">Conectando a %1$s</string>
+    <string name="remote_status_reconnecting_detail">Reconectando a %1$s</string>
+    <string name="remote_status_waiting_network_detail">Aguardando conexão de rede</string>
+    <string name="remote_waiting_for_peer">Conectado. Aguardando o outro dispositivo.</string>
+    <string name="remote_status_waiting_detail">Conectado a %1$s. Aguardando o outro dispositivo.</string>
+    <string name="remote_connected_leader">Conectado. Controlando o dispositivo remoto.</string>
+    <string name="remote_connected_follower">Conectado. Este dispositivo agora pode ser controlado.</string>
+    <string name="remote_peer_connected_leader">Dispositivo remoto conectado. Controlando o dispositivo remoto.</string>
+    <string name="remote_peer_connected_follower">Dispositivo controlador conectado.</string>
+    <string name="remote_peer_disconnected">Dispositivo remoto desconectado.</string>
+    <string name="remote_peer_disconnected_returned_local">Dispositivo remoto desconectado. Controle retornado para o dispositivo local.</string>
+    <string name="remote_peer_disconnected_follower">Dispositivo controlador desconectado.</string>
+    <string name="remote_keyboard_mode_enabled">Modo teclado remoto ativado</string>
+    <string name="remote_keyboard_mode_disabled">Modo teclado remoto desativado</string>
+    <string name="remote_status_error_detail">Falha na conexão: %1$s. Verifique o endereço do servidor, a rede e a chave.</string>
+
+    <string name="remote_control_remote_active">Controlando o dispositivo remoto</string>
+    <string name="remote_control_local_active">Controlando o dispositivo local</string>
+    <string name="remote_muted">Remoto silenciado</string>
+    <string name="remote_unmuted">Som remoto ativado</string>
+    <string name="remote_clipboard_pushed">Área de transferência enviada para o dispositivo remoto</string>
+    <string name="remote_clipboard_received">Área de transferência atualizada pelo dispositivo remoto</string>
+    <string name="remote_clipboard_empty">A área de transferência está vazia</string>
+    <string name="remote_link_copied">Link de conexão copiado</string>
+    <string name="remote_not_connected">Não conectado ao Karsa Remoto</string>
+    <string name="remote_not_controlling_session">Não está em uma sessão controladora do Karsa Remoto</string>
+    <string name="remote_error_disabled">O Karsa Remoto está desativado. Ative-o primeiro nas configurações do Karsa.</string>
+
+    <string name="remote_error_incomplete_config">Digite primeiro um endereço de servidor e uma chave</string>
+    <string name="remote_error_key_required">Digite uma chave de sessão</string>
+    <string name="remote_error_host_required">Digite um endereço de servidor</string>
+    <string name="remote_error_invalid_port">Digite uma porta válida entre 1 e 65535</string>
+    <string name="remote_error_local_server_failed">Não foi possível iniciar o servidor local nessa porta</string>
+    <string name="remote_error_connection_lost">Conexão do Karsa Remoto perdida</string>
+    <string name="remote_error_server">Erro no servidor remoto: %1$s</string>
+    <string name="remote_error_version_mismatch">Este servidor remoto usa uma versão incompatível</string>
+    <string name="remote_error_no_local_ip">Nenhum endereço IP Wi-Fi local disponível</string>
+
+    <string name="remote_notification_channel_name">Sessão do Karsa Remoto</string>
+    <string name="remote_notification_channel_desc">Exibe quando uma sessão do Karsa Remoto está ativa</string>
+    <string name="remote_notif_controlling_remote">Controlando dispositivo remoto</string>
+    <string name="remote_notif_controlling_local">Conectado (controlando dispositivo local)</string>
+    <string name="remote_notif_being_controlled">Este dispositivo está sendo controlado remotamente</string>
+    <string name="remote_notif_reconnecting">Reconectando ao Karsa Remoto</string>
+    <string name="remote_notif_waiting_for_network">Aguardando rede</string>
+
+    <string name="shortcut_remote_toggle_connection">Karsa Remoto: conectar ou desconectar</string>
+    <string name="shortcut_remote_toggle_control">Karsa Remoto: alternar controle remoto ou local</string>
+    <string name="shortcut_remote_toggle_mute">Karsa Remoto: silenciar ou ativar som remoto</string>
+    <string name="shortcut_remote_push_clipboard">Karsa Remoto: enviar área de transferência</string>
+    <string name="shortcut_remote_send_text">Karsa Remoto: enviar texto para o remoto</string>
+    <string name="shortcut_remote_connect_dialog">Karsa Remoto: abrir caixa de diálogo de conexão</string>
+</resources>

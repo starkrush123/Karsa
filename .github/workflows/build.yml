@@ -7,6 +7,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -50,6 +53,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - uses: actions/setup-java@v6
         with:
@@ -120,10 +124,8 @@ jobs:
             exit 1
           fi
 
-      # Signs builds with Karsa's key, so that installed builds update in place. Pull requests
-      # from forks do not get the secrets, so they are signed with a new debug key.
       - name: Install Karsa's signing key
-        if: matrix.apks
+        if: matrix.apks && github.event_name != 'pull_request'
         env:
           KEYSTORE: ${{ secrets.KARSA_KEYSTORE_BASE64 }}
         run: |
@@ -135,12 +137,12 @@ jobs:
             echo "The KARSA_KEYSTORE_BASE64 secret is missing, so the build can't be published." >&2
             exit 1
           else
-            echo "No signing key secret, so the build uses a new debug key."
+            echo "No signing key secret, so the release APK is unsigned."
           fi
 
       # Provides Firebase client config for official APK builds while keeping it out of git.
       - name: Install Firebase google-services.json
-        if: matrix.apks
+        if: matrix.apks && github.event_name != 'pull_request'
         env:
           GOOGLE_SERVICES: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
         run: |
@@ -168,7 +170,7 @@ jobs:
       # AGP downloads the SDK platform and NDK it needs if the runner lacks them.
       - name: Run ${{ matrix.tasks }}
         env:
-          KARSA_KEY_PASSWORD: ${{ secrets.KARSA_KEY_PASSWORD }}
+          KARSA_KEY_PASSWORD: ${{ matrix.apks && github.event_name != 'pull_request' && secrets.KARSA_KEY_PASSWORD || '' }}
         run: ./gradlew ${{ matrix.tasks }} $GRADLE_RELEASE_FLAG --console=plain
 
       - name: Show ccache statistics
@@ -248,6 +250,8 @@ jobs:
               ):
                   if descriptor not in found_classes:
                       missing.append(descriptor)
+              if ("Lcom/google/android/accessibility/utils/output/NativeAudioDsp;", "renderHrtfStereo") not in found_methods:
+                  missing.append("NativeAudioDsp->renderHrtfStereo")
               if ("Lcom/google/common/flogger/FluentLogger;", "forEnclosingClass") not in found_methods:
                   missing.append("Lcom/google/common/flogger/FluentLogger;->forEnclosingClass")
           if missing:

@@ -95,4 +95,17 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> comando</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> comandos</item>
     </plurals>
+    <string name="settings_search_hint">Pesquisar configurações</string>
+    <string name="settings_search_loading">Pesquisando configurações…</string>
+    <string name="settings_search_clear">Limpar pesquisa</string>
+    <string name="gestures_search_hint">Pesquisar gestos</string>
+    <string name="keyboard_shortcuts_search_hint">Pesquisar atalhos de teclado</string>
+    <string name="ai_models_search_hint">Pesquisar modelos</string>
+    <string name="title_pref_accessibility_settings">Configurações de acessibilidade</string>
+    <string name="title_pref_audio">Áudio</string>
+    <string name="title_pref_all_commands">Todos os comandos</string>
+    <string name="title_pref_menus_and_controls">Menus e controles</string>
+    <string name="title_pref_navigation_and_touch">Navegação e toque</string>
+    <string name="title_pref_recognition_and_ai">Reconhecimento e IA</string>
+    <string name="title_pref_system_and_advanced">Sistema e avançado</string>
 </resources>
