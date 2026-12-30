@@ -59,9 +59,9 @@ object CommandMenus {
   /** The most levels of submenus kept and shown. */
   const val MAX_DEPTH = 12
 
-  private const val TREE_KEY = "pref_karsa_menu_tree"
-  private const val CUSTOM_KEY = "pref_custom_menus"
-  private const val CONTROLS_KEY = "pref_custom_reading_controls"
+  internal const val TREE_KEY = "pref_karsa_menu_tree"
+  internal const val CUSTOM_KEY = "pref_custom_menus"
+  internal const val CONTROLS_KEY = "pref_custom_reading_controls"
   private const val CONTROL_PREFIX = "reading-control-"
   private const val COMMAND_PREFIX = "MENU:"
   private const val PATH_SEPARATOR = " > "

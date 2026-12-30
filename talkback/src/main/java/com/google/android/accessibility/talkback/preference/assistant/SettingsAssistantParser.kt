@@ -24,8 +24,11 @@ import org.json.JSONObject
 /** Parses structured assistant responses with a plain-text fallback for small models. */
 internal object SettingsAssistantParser {
   private const val MAX_CHANGES = 10
+  private const val MAX_MENU_OPS = 25
+  private const val MAX_TREE_ITEMS = 80
+  private const val MAX_TREE_DEPTH = 6
   private const val MAX_LOOKUP_TERMS = 5
-  private const val MAX_REPLY_CHARS = 1_200
+  private const val MAX_REPLY_CHARS = 2_000
 
   fun parse(raw: String): AssistantResponse {
     val trimmed = raw.trim()
@@ -43,15 +46,23 @@ internal object SettingsAssistantParser {
       if (parsed != null) {
         val reply = parsed.optString("reply").trim().take(MAX_REPLY_CHARS)
         val changes = parseChanges(parsed.optJSONArray("changes"))
+        val menuOps = parseMenuOps(parsed.optJSONArray("menu_ops"))
         val openKey =
           parsed.optString("open")
             .takeUnless { it.isBlank() || it == "null" }
             ?.trim()
         val lookupTerms = parseLookup(parsed.optJSONArray("lookup"))
-        if (reply.isNotEmpty() || changes.isNotEmpty() || openKey != null || lookupTerms.isNotEmpty()) {
+        if (
+          reply.isNotEmpty() ||
+            changes.isNotEmpty() ||
+            menuOps.isNotEmpty() ||
+            openKey != null ||
+            lookupTerms.isNotEmpty()
+        ) {
           return AssistantResponse(
             reply = reply,
             changes = changes,
+            menuOps = menuOps,
             openKey = openKey,
             lookupTerms = lookupTerms,
           )
@@ -72,6 +83,71 @@ internal object SettingsAssistantParser {
         if (!item.has("value") || item.isNull("value")) null
         else item.get("value")
       result += AssistantChange(key = key, value = value)
+    }
+    return result
+  }
+
+  private fun parseMenuOps(array: JSONArray?): List<MenuOperation> {
+    if (array == null) return emptyList()
+    val result = ArrayList<MenuOperation>(minOf(array.length(), MAX_MENU_OPS))
+    for (i in 0 until minOf(array.length(), MAX_MENU_OPS)) {
+      val obj = array.optJSONObject(i) ?: continue
+      val menu = obj.optString("menu").trim()
+      val op = obj.optString("op").trim().lowercase()
+      if (menu.isEmpty() || op.isEmpty()) continue
+      val item = obj.optString("item").trim().ifEmpty { null }
+      val position = if (obj.has("position") && !obj.isNull("position")) obj.optInt("position", -1).takeIf { it > 0 } else null
+      val submenu = obj.optString("submenu").trim().ifEmpty { null }
+      val fromSubmenu = obj.optString("from_submenu").trim().ifEmpty { null }
+      val name = obj.optString("name").trim().ifEmpty { null }
+      val items = parseStringList(obj.optJSONArray("items"))
+      val tree = parseTree(obj.optJSONArray("tree"), 0)
+      result +=
+        MenuOperation(
+          menu = menu,
+          op = op,
+          item = item,
+          position = position,
+          submenu = submenu,
+          fromSubmenu = fromSubmenu,
+          name = name,
+          items = items,
+          tree = tree,
+        )
+    }
+    return result
+  }
+
+  private fun parseStringList(array: JSONArray?): List<String> {
+    if (array == null) return emptyList()
+    val list = ArrayList<String>(minOf(array.length(), MAX_TREE_ITEMS))
+    for (i in 0 until minOf(array.length(), MAX_TREE_ITEMS)) {
+      val value = array.optString(i).trim()
+      if (value.isNotEmpty()) list += value
+    }
+    return list
+  }
+
+  private fun parseTree(array: JSONArray?, depth: Int): List<MenuTreeSpec> {
+    if (array == null || depth >= MAX_TREE_DEPTH) return emptyList()
+    val result = ArrayList<MenuTreeSpec>(minOf(array.length(), MAX_TREE_ITEMS))
+    for (i in 0 until minOf(array.length(), MAX_TREE_ITEMS)) {
+      val raw = array.opt(i)
+      when (raw) {
+        is String -> {
+          val trimmed = raw.trim()
+          if (trimmed.isNotEmpty()) result += MenuTreeSpec.Item(trimmed)
+        }
+        is JSONObject -> {
+          val submenuName = raw.optString("submenu").trim()
+          if (submenuName.isNotEmpty()) {
+            result += MenuTreeSpec.Submenu(submenuName, parseTree(raw.optJSONArray("items"), depth + 1))
+          } else {
+            val itemName = raw.optString("item").trim()
+            if (itemName.isNotEmpty()) result += MenuTreeSpec.Item(itemName)
+          }
+        }
+      }
     }
     return result
   }

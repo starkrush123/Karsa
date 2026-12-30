@@ -18,18 +18,30 @@ package com.google.android.accessibility.talkback.selector
 
 import android.content.Context
 import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
 import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceGroup
+import androidx.preference.PreferenceScreen
 import androidx.preference.PreferenceViewHolder
+import androidx.recyclerview.widget.RecyclerView
 import com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.notifications.NotificationCodeFragment
+import com.google.android.accessibility.talkback.preference.base.MoveModeController
+import com.google.android.accessibility.talkback.preference.base.PreferenceDragController
+import com.google.android.accessibility.talkback.preference.base.ReorderablePreferenceAccessibilityDelegate
+import com.google.android.accessibility.talkback.preference.base.ReorderablePreferenceAdapter
+import com.google.android.accessibility.talkback.preference.base.clearReorderActions
 import com.google.android.accessibility.talkback.preference.base.focusAfterLayout
 import com.google.android.accessibility.talkback.preference.base.positionText
 import com.google.android.accessibility.talkback.preference.base.setMoveActions
+import com.google.android.accessibility.talkback.preference.base.setMoveModeAction
 
 /** Reading controls > Reading control lists: the lists to add or open. */
 class ReadingControlListsFragment :
@@ -82,6 +94,55 @@ class ReadingControlListFragment :
   // The groups of reading controls on the Reading controls screen: the title of each, and the
   // preference key and title of each of its controls.
   private var groups: List<Pair<CharSequence, List<Pair<String, CharSequence>>>> = emptyList()
+  private var reorderableAdapter: ReorderablePreferenceAdapter? = null
+  private var dragController: PreferenceDragController? = null
+  private val moveMode = MoveModeController(this) { rebuild() }
+
+  override fun onCreateRecyclerView(
+    inflater: LayoutInflater,
+    parent: ViewGroup,
+    savedInstanceState: Bundle?,
+  ): RecyclerView =
+    super.onCreateRecyclerView(inflater, parent, savedInstanceState).apply {
+      setAccessibilityDelegateCompat(ReorderablePreferenceAccessibilityDelegate(this))
+    }
+
+  override fun onCreateAdapter(preferenceScreen: PreferenceScreen): RecyclerView.Adapter<*> =
+    ReorderablePreferenceAdapter(super.onCreateAdapter(preferenceScreen)).also {
+      reorderableAdapter = it
+    }
+
+  override fun onCreateView(
+    inflater: LayoutInflater,
+    container: ViewGroup?,
+    savedInstanceState: Bundle?,
+  ): View = moveMode.attach(super.onCreateView(inflater, container, savedInstanceState)) { listView }
+
+  override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    super.onViewCreated(view, savedInstanceState)
+    moveMode.restoreState(savedInstanceState)
+    val recyclerView = listView ?: return
+    val adapter = reorderableAdapter ?: return
+    dragController =
+      PreferenceDragController(
+          isMovable = { it is ControlRow },
+          isDragDisabled = { moveMode.isActive },
+          onDropped = { ordered, _ ->
+            val current = list?.controls ?: return@PreferenceDragController
+            val reordered = ordered.mapNotNull { (it as? ControlRow)?.controlKey }
+            if (reordered.size == current.size) {
+              saveControls(reordered)
+              rebuild()
+            }
+          },
+        )
+        .also { it.attach(recyclerView, adapter) }
+  }
+
+  override fun onSaveInstanceState(outState: Bundle) {
+    super.onSaveInstanceState(outState)
+    moveMode.saveState(outState)
+  }
 
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
     preferenceManager.setStorageDeviceProtected()
@@ -144,7 +205,7 @@ class ReadingControlListFragment :
         screen.addPreference(it)
       }
     controls.forEachIndexed { index, key ->
-      current.addPreference(ControlRow(requireContext(), controls, index, titles.getValue(key)))
+      current.addPreference(ControlRow(requireContext(), controls, index, key, titles.getValue(key)))
     }
     current.setCollapsible(getString(R.string.category_collapsed), getString(R.string.category_expanded))
     val notInList =
@@ -209,6 +270,9 @@ class ReadingControlListFragment :
 
   private fun remove(controls: List<String>, index: Int, name: CharSequence): Boolean {
     if (index !in controls.indices) return false
+    if (moveMode.movingKey == controls[index]) {
+      moveMode.cancel(announceCancel = false)
+    }
     val left = controls.filterIndexed { i, _ -> i != index }
     saveControls(left)
     rebuild()
@@ -228,10 +292,30 @@ class ReadingControlListFragment :
     return true
   }
 
+  private fun moveToPosition(controls: List<String>, movingKey: String, toIndex: Int) {
+    val from = controls.indexOf(movingKey)
+    val moved = ReadingControlLists.moved(controls, from, toIndex)
+    if (moved == null || from == toIndex) {
+      moveMode.finishMove()
+      rebuild()
+      return
+    }
+    val title = groups.flatMap { it.second }.firstOrNull { it.first == movingKey }?.second ?: movingKey
+    moveMode.finishMove()
+    saveControls(moved)
+    rebuild()
+    val view = listView ?: return
+    focusAfterChange(
+      rowKey(movingKey),
+      getString(R.string.move_mode_moved, title, positionText(view, toIndex, moved.size)),
+    )
+  }
+
   private fun showActions(controls: List<String>, index: Int, name: CharSequence) {
     val actions = ArrayList<Pair<Int, () -> Unit>>()
     if (index > 0) actions += R.string.action_move_up to { move(controls, index, -1) }
     if (index < controls.size - 1) actions += R.string.action_move_down to { move(controls, index, 1) }
+    if (controls.size > 1) actions += R.string.action_move_position to { moveMode.start(controls[index], name) }
     actions += R.string.quick_settings_remove to { remove(controls, index, name) }
     choose(name, actions.map { getString(it.first) }) { actions[it].second() }
   }
@@ -261,16 +345,46 @@ class ReadingControlListFragment :
     context: Context,
     private val controls: List<String>,
     private val index: Int,
+    val controlKey: String,
     private val name: CharSequence,
   ) : Preference(context) {
     init {
-      key = rowKey(controls[index])
+      key = rowKey(controlKey)
       isPersistent = false
       isIconSpaceReserved = false
+      widgetLayoutResource = R.layout.preference_widget_drag_handle
       title = name
+      summary =
+        when {
+          !moveMode.isActive -> null
+          moveMode.movingKey == controlKey -> getString(R.string.move_mode_source_summary)
+          else -> getString(R.string.move_mode_target_summary, moveMode.movingTitle, index + 1)
+        }
       setOnPreferenceClickListener {
-        showActions(controls, index, name)
+        if (moveMode.isActive) {
+          val moving = moveMode.movingKey
+          if (moving == controlKey) {
+            moveMode.cancel(announceCancel = true)
+          } else if (moving != null) {
+            moveToPosition(controls, moving, index)
+          }
+        } else {
+          showActions(controls, index, name)
+        }
         true
+      }
+    }
+
+    @Suppress("DEPRECATION")
+    override fun onInitializeAccessibilityNodeInfo(info: AccessibilityNodeInfoCompat) {
+      super.onInitializeAccessibilityNodeInfo(info)
+      if (moveMode.isActive) {
+        moveMode.applyRowState(
+          listView ?: return,
+          info,
+          controlKey,
+          getString(R.string.move_mode_target_action, moveMode.movingTitle),
+        )
       }
     }
 
@@ -278,7 +392,13 @@ class ReadingControlListFragment :
       super.onBindViewHolder(holder)
       // Rows are reused for other preferences, so every bind replaces all the actions.
       val row = holder.itemView
+      dragController?.bindDragHandle(holder, visible = !moveMode.isActive && controls.size > 1)
+      if (moveMode.isActive) {
+        clearReorderActions(row)
+        return
+      }
       setMoveActions(row, index, controls.size) { move(controls, index, it) }
+      setMoveModeAction(row, controls.size > 1) { moveMode.start(controlKey, name) }
       val removeText = getString(R.string.quick_settings_remove)
       ViewCompat.replaceAccessibilityAction(
         row,

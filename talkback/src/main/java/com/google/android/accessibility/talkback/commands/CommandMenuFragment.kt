@@ -22,11 +22,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceScreen
 import androidx.preference.PreferenceViewHolder
+import androidx.recyclerview.widget.RecyclerView
 import com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.commands.CommandMenus.Place
@@ -34,10 +36,16 @@ import com.google.android.accessibility.talkback.gesture.AppShortcutActions
 import com.google.android.accessibility.talkback.notifications.NotificationCodeFragment
 import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils
 import com.google.android.accessibility.talkback.preference.base.ItemListFragment
+import com.google.android.accessibility.talkback.preference.base.MoveModeController
+import com.google.android.accessibility.talkback.preference.base.PreferenceDragController
+import com.google.android.accessibility.talkback.preference.base.ReorderablePreferenceAccessibilityDelegate
+import com.google.android.accessibility.talkback.preference.base.ReorderablePreferenceAdapter
 import com.google.android.accessibility.talkback.preference.base.announce
+import com.google.android.accessibility.talkback.preference.base.clearReorderActions
 import com.google.android.accessibility.talkback.preference.base.focusAfterLayout
 import com.google.android.accessibility.talkback.preference.base.positionText
 import com.google.android.accessibility.talkback.preference.base.setMoveActions
+import com.google.android.accessibility.talkback.preference.base.setMoveModeAction
 import com.google.android.accessibility.talkback.preference.search.SettingsSearch
 import com.google.android.accessibility.talkback.selector.ReadingControlCommands
 
@@ -61,6 +69,57 @@ class CommandMenuFragment :
   // The settings of the Karsa menu screen: those of one command, and the rest.
   private val commandOptions = HashMap<String, MutableList<Preference>>()
   private val generalOptions = ArrayList<Preference>()
+  private var reorderableAdapter: ReorderablePreferenceAdapter? = null
+  private var dragController: PreferenceDragController? = null
+  private val moveMode = MoveModeController(this) { rebuild() }
+
+  override fun onCreateRecyclerView(
+    inflater: LayoutInflater,
+    parent: ViewGroup,
+    savedInstanceState: Bundle?,
+  ): RecyclerView =
+    super.onCreateRecyclerView(inflater, parent, savedInstanceState).apply {
+      setAccessibilityDelegateCompat(ReorderablePreferenceAccessibilityDelegate(this))
+    }
+
+  override fun onCreateAdapter(preferenceScreen: PreferenceScreen): RecyclerView.Adapter<*> =
+    ReorderablePreferenceAdapter(super.onCreateAdapter(preferenceScreen)).also {
+      reorderableAdapter = it
+    }
+
+  override fun onCreateView(
+    inflater: LayoutInflater,
+    container: ViewGroup?,
+    savedInstanceState: Bundle?,
+  ): View = moveMode.attach(super.onCreateView(inflater, container, savedInstanceState)) { listView }
+
+  override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    super.onViewCreated(view, savedInstanceState)
+    moveMode.restoreState(savedInstanceState)
+    val list = listView ?: return
+    val adapter = reorderableAdapter ?: return
+    dragController =
+      PreferenceDragController(
+          isMovable = { it is ItemRow },
+          isDragDisabled = { moveMode.isActive },
+          onDropped = { ordered, _ ->
+            val current = items()
+            val byKey = current.associateBy { rowKey(it) }
+            val visibleReordered = ordered.mapNotNull { byKey[it.key] }
+            val hidden = current.filter { node -> visibleReordered.none { it == node } }
+            if (visibleReordered.isNotEmpty()) {
+              save(visibleReordered + hidden)
+              rebuild()
+            }
+          },
+        )
+        .also { it.attach(list, adapter) }
+  }
+
+  override fun onSaveInstanceState(outState: Bundle) {
+    super.onSaveInstanceState(outState)
+    moveMode.saveState(outState)
+  }
 
   override fun onCreate(savedInstanceState: Bundle?) {
     PreferencesActivityUtils.removeEditingKey(requireContext())
@@ -221,7 +280,8 @@ class CommandMenuFragment :
     if (node is CommandMenus.Submenu) actions += R.string.menu_open to { open(node) }
     if (index > 0) actions += R.string.action_move_up to { move(nodes, index, -1) }
     if (index < nodes.size - 1) actions += R.string.action_move_down to { move(nodes, index, 1) }
-    actions += R.string.menu_move_to to { moveTo(index, node) }
+    if (nodes.size > 1) actions += R.string.action_move_position to { moveMode.start(rowKey(node), name) }
+    actions += R.string.menu_move_to_other_menu to { moveTo(index, node) }
     if (node is CommandMenus.Submenu) {
       actions += R.string.menu_rename to { renameSubmenu(index, node) }
       actions += R.string.menu_delete to { confirmDeleteSubmenu(index, node) }
@@ -229,6 +289,34 @@ class CommandMenuFragment :
       actions += R.string.quick_settings_remove to { remove(index, name) }
     }
     choose(name, actions.map { getString(it.first) }) { actions[it].second() }
+  }
+
+  private fun moveToPosition(nodes: List<CommandMenus.Node>, movingRowKey: String, toIndex: Int) {
+    val from = nodes.indexOfFirst { rowKey(it) == movingRowKey }
+    if (from < 0 || toIndex !in nodes.indices || from == toIndex) {
+      moveMode.finishMove()
+      rebuild()
+      return
+    }
+    val moved = nodes.toMutableList()
+    val node = moved.removeAt(from)
+    moved.add(toIndex, node)
+    val movedName =
+      when (node) {
+        is CommandMenus.Submenu -> node.name
+        is CommandMenus.Command ->
+          Commands.labels(requireContext(), listOf(node.value)).firstOrNull() ?: node.value
+      }
+    moveMode.finishMove()
+    save(moved)
+    rebuild()
+    listView?.let {
+      focusAfterLayout(
+        it,
+        findPreference(rowKey(node)),
+        getString(R.string.move_mode_moved, movedName, positionText(it, toIndex, moved.size)),
+      )
+    }
   }
 
   private fun move(nodes: List<CommandMenus.Node>, index: Int, offset: Int): Boolean {
@@ -250,7 +338,7 @@ class CommandMenuFragment :
   private fun moveTo(index: Int, node: CommandMenus.Node) {
     val context = requireContext()
     val destinations = CommandMenus.destinations(context, prefs, place, node)
-    choose(getString(R.string.menu_move_to), destinations.map { it.path }) { chosen ->
+    choose(getString(R.string.menu_move_to_other_menu), destinations.map { it.path }) { chosen ->
       val destination = destinations[chosen]
       if (CommandMenus.moveTo(context, prefs, place, index, destination.place)) {
         rebuild()
@@ -263,6 +351,9 @@ class CommandMenuFragment :
     val nodes = items()
     if (index !in nodes.indices) {
       return false
+    }
+    if (moveMode.movingKey == rowKey(nodes[index])) {
+      moveMode.cancel(announceCancel = false)
     }
     save(nodes.filterIndexed { i, _ -> i != index })
     rebuild()
@@ -325,14 +416,45 @@ class CommandMenuFragment :
     private val node: CommandMenus.Node,
     private val name: CharSequence,
   ) : Preference(context) {
+    private val itemRowKey = rowKey(node)
+
     init {
-      key = rowKey(node)
+      key = itemRowKey
       isPersistent = false
       isIconSpaceReserved = false
+      widgetLayoutResource = R.layout.preference_widget_drag_handle
       title = name
+      summary =
+        when {
+          !moveMode.isActive -> null
+          moveMode.movingKey == itemRowKey -> getString(R.string.move_mode_source_summary)
+          else -> getString(R.string.move_mode_target_summary, moveMode.movingTitle, index + 1)
+        }
       setOnPreferenceClickListener {
-        showActions(nodes, index, node, name)
+        if (moveMode.isActive) {
+          val moving = moveMode.movingKey
+          if (moving == itemRowKey) {
+            moveMode.cancel(announceCancel = true)
+          } else if (moving != null) {
+            moveToPosition(nodes, moving, index)
+          }
+        } else {
+          showActions(nodes, index, node, name)
+        }
         true
+      }
+    }
+
+    @Suppress("DEPRECATION")
+    override fun onInitializeAccessibilityNodeInfo(info: AccessibilityNodeInfoCompat) {
+      super.onInitializeAccessibilityNodeInfo(info)
+      if (moveMode.isActive) {
+        moveMode.applyRowState(
+          listView ?: return,
+          info,
+          itemRowKey,
+          getString(R.string.move_mode_target_action, moveMode.movingTitle),
+        )
       }
     }
 
@@ -340,8 +462,14 @@ class CommandMenuFragment :
       super.onBindViewHolder(holder)
       // Rows are reused for other preferences, so every bind replaces all the actions.
       val row = holder.itemView
+      dragController?.bindDragHandle(holder, visible = !moveMode.isActive && nodes.size > 1)
+      if (moveMode.isActive) {
+        clearReorderActions(row)
+        return
+      }
       setMoveActions(row, index, nodes.size) { move(nodes, index, it) }
-      val moveToText = getString(R.string.menu_move_to)
+      setMoveModeAction(row, nodes.size > 1) { moveMode.start(itemRowKey, name) }
+      val moveToText = getString(R.string.menu_move_to_other_menu)
       ViewCompat.replaceAccessibilityAction(
         row,
         AccessibilityActionCompat(R.id.accessibility_custom_action_3, moveToText),

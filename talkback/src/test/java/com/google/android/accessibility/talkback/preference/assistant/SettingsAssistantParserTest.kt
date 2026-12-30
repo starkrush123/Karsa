@@ -56,4 +56,32 @@ class SettingsAssistantParserTest {
     assertEquals(raw, parsed.reply)
     assertTrue(parsed.changes.isEmpty())
   }
+
+  @Test
+  fun parsesMenuOpsWithOrganizeTreeAndPosition() {
+    val raw =
+      """
+      {
+        "reply": "Reading controls and Karsa menu updated. You can undo anytime.",
+        "menu_ops": [
+          {"menu": "reading_controls", "op": "move", "item": "pref_selector_rate_key", "position": 1},
+          {"menu": "karsa_menu", "op": "organize", "tree": [
+            {"submenu": "Media", "items": ["play_pause", "next_track"]},
+            {"item": "read_from_top"}
+          ]}
+        ]
+      }
+      """.trimIndent()
+    val parsed = SettingsAssistantParser.parse(raw)
+    assertEquals(2, parsed.menuOps.size)
+    assertEquals("reading_controls", parsed.menuOps[0].menu)
+    assertEquals("move", parsed.menuOps[0].op)
+    assertEquals(1, parsed.menuOps[0].position)
+    assertEquals("karsa_menu", parsed.menuOps[1].menu)
+    assertEquals("organize", parsed.menuOps[1].op)
+    assertEquals(2, parsed.menuOps[1].tree.size)
+    val sub = parsed.menuOps[1].tree[0] as MenuTreeSpec.Submenu
+    assertEquals("Media", sub.name)
+    assertEquals(listOf(MenuTreeSpec.Item("play_pause"), MenuTreeSpec.Item("next_track")), sub.items)
+  }
 }

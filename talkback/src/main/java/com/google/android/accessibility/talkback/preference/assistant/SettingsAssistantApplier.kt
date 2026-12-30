@@ -177,6 +177,10 @@ internal object SettingsAssistantApplier {
       }
     }
 
+    if (response.menuOps.isNotEmpty()) {
+      SettingsAssistantMenus.applyOps(context, defaultPrefs, response.menuOps, undoEntries, applied)
+    }
+
     if (refreshKeyCombos) {
       refreshKeyComboModel()
     }
@@ -336,7 +340,7 @@ internal object SettingsAssistantApplier {
     }
   }
 
-  private fun recordUndo(
+  internal fun recordUndo(
     undoEntries: MutableList<UndoEntry>,
     prefFile: String,
     prefs: SharedPreferences,

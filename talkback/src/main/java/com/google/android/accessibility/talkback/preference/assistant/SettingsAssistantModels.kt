@@ -57,9 +57,28 @@ internal data class AssistantChange(
   val value: Any?,
 )
 
+internal sealed class MenuTreeSpec {
+  data class Item(val item: String) : MenuTreeSpec()
+
+  data class Submenu(val name: String, val items: List<MenuTreeSpec>) : MenuTreeSpec()
+}
+
+internal data class MenuOperation(
+  val menu: String,
+  val op: String,
+  val item: String? = null,
+  val position: Int? = null,
+  val submenu: String? = null,
+  val fromSubmenu: String? = null,
+  val name: String? = null,
+  val items: List<String> = emptyList(),
+  val tree: List<MenuTreeSpec> = emptyList(),
+)
+
 internal data class AssistantResponse(
   val reply: String,
   val changes: List<AssistantChange> = emptyList(),
+  val menuOps: List<MenuOperation> = emptyList(),
   val openKey: String? = null,
   val lookupTerms: List<String> = emptyList(),
 )

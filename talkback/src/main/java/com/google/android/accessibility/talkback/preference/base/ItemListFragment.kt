@@ -19,10 +19,14 @@ package com.google.android.accessibility.talkback.preference.base
 import android.content.Context
 import android.content.SharedPreferences
 import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.edit
 import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
@@ -30,6 +34,7 @@ import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceScreen
 import androidx.preference.PreferenceViewHolder
 import androidx.preference.TwoStatePreference
+import androidx.recyclerview.widget.RecyclerView
 import com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.preference.ItemOrder
@@ -96,6 +101,9 @@ abstract class ItemListFragment(xmlResId: Int) :
   // The items that aren't in the XML screen, and the index of their group.
   private val extraKeys = LinkedHashSet<String>()
   private var extraGroup = -1
+  private var reorderableAdapter: ReorderablePreferenceAdapter? = null
+  private var dragController: PreferenceDragController? = null
+  private val moveMode = MoveModeController(this) { refreshCurrentRows() }
 
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
     super.onCreatePreferences(savedInstanceState, rootKey)
@@ -219,6 +227,69 @@ abstract class ItemListFragment(xmlResId: Int) :
     )
   }
 
+  override fun onCreateRecyclerView(
+    inflater: LayoutInflater,
+    parent: ViewGroup,
+    savedInstanceState: Bundle?,
+  ): RecyclerView =
+    super.onCreateRecyclerView(inflater, parent, savedInstanceState).apply {
+      if (!FormFactorUtils.isAndroidWear()) {
+        setAccessibilityDelegateCompat(ReorderablePreferenceAccessibilityDelegate(this))
+      }
+    }
+
+  override fun onCreateAdapter(preferenceScreen: PreferenceScreen): RecyclerView.Adapter<*> =
+    if (FormFactorUtils.isAndroidWear()) {
+      super.onCreateAdapter(preferenceScreen)
+    } else {
+      ReorderablePreferenceAdapter(super.onCreateAdapter(preferenceScreen)).also {
+        reorderableAdapter = it
+      }
+    }
+
+  override fun onCreateView(
+    inflater: LayoutInflater,
+    container: ViewGroup?,
+    savedInstanceState: Bundle?,
+  ): View {
+    val list = super.onCreateView(inflater, container, savedInstanceState)
+    return if (FormFactorUtils.isAndroidWear()) list else moveMode.attach(list) { listView }
+  }
+
+  override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    super.onViewCreated(view, savedInstanceState)
+    if (FormFactorUtils.isAndroidWear()) return
+    moveMode.restoreState(savedInstanceState)
+    val list = listView ?: return
+    val adapter = reorderableAdapter ?: return
+    dragController =
+      PreferenceDragController(
+          isMovable = { it is CurrentRow },
+          isDragDisabled = { moveMode.isActive },
+          onDropped = { ordered, _ ->
+            val reorderedKeys = ordered.mapNotNull { (it as? CurrentRow)?.itemKey }
+            if (reorderedKeys.size == current.size) {
+              current.clear()
+              current.addAll(reorderedKeys)
+              save()
+              renumber()
+              refreshCurrentRows()
+            }
+          },
+        )
+        .also { it.attach(list, adapter) }
+    if (moveMode.isActive) {
+      refreshCurrentRows()
+    }
+  }
+
+  override fun onSaveInstanceState(outState: Bundle) {
+    super.onSaveInstanceState(outState)
+    if (!FormFactorUtils.isAndroidWear()) {
+      moveMode.saveState(outState)
+    }
+  }
+
   override fun onResume() {
     super.onResume()
     if (!FormFactorUtils.isAndroidWear() && extraGroupTitle() != 0) {
@@ -234,6 +305,9 @@ abstract class ItemListFragment(xmlResId: Int) :
       extraKeys -= key
       items.remove(key)
       current.remove(key)
+      if (moveMode.movingKey == key) {
+        moveMode.cancel(announceCancel = false)
+      }
       for (row in listOf(rowKey(key), availableKey(key))) {
         findPreference<Preference>(row)?.let { it.parent?.removePreference(it) }
       }
@@ -305,11 +379,15 @@ abstract class ItemListFragment(xmlResId: Int) :
     if (index < 0) {
       return
     }
+    if (moveMode.movingKey == key) {
+      moveMode.cancel(announceCancel = false)
+    }
     current.removeAt(index)
     save()
     prefs.edit { putBoolean(key, false) }
     currentCategory.findPreference<Preference>(rowKey(key))?.let { currentCategory.removePreference(it) }
     renumber()
+    refreshCurrentRows()
     onMembershipChanged(key, false)
     items[key]?.let { item ->
       if (item.group >= 0) {
@@ -334,11 +412,39 @@ abstract class ItemListFragment(xmlResId: Int) :
     current.add(to, current.removeAt(from))
     save()
     renumber()
+    refreshCurrentRows()
     focusAfterChange(
       currentCategory.findPreference(rowKey(key)),
       positionText(listView ?: return true, to, current.size),
     )
     return true
+  }
+
+  private fun moveToPosition(key: String, toIndex: Int) {
+    val from = current.indexOf(key)
+    if (from < 0 || toIndex !in current.indices || from == toIndex) {
+      moveMode.finishMove()
+      refreshCurrentRows()
+      return
+    }
+    current.add(toIndex, current.removeAt(from))
+    val movedTitle = title(key)
+    moveMode.finishMove()
+    save()
+    renumber()
+    refreshCurrentRows()
+    val list = listView
+    val announcement =
+      if (list != null) getString(R.string.move_mode_moved, movedTitle, positionText(list, toIndex, current.size))
+      else null
+    focusAfterChange(currentCategory.findPreference(rowKey(key)), announcement)
+  }
+
+  private fun refreshCurrentRows() {
+    current.forEachIndexed { index, key ->
+      (currentCategory.findPreference<Preference>(rowKey(key)) as? CurrentRow)?.refreshState(index)
+    }
+    listView?.adapter?.notifyDataSetChanged()
   }
 
   /** Adds [row] to [category], hidden if the category is collapsed. */
@@ -383,6 +489,7 @@ abstract class ItemListFragment(xmlResId: Int) :
     val actions = ArrayList<Pair<Int, () -> Unit>>()
     if (index > 0) actions += R.string.action_move_up to { move(key, -1) }
     if (index in 0 until current.size - 1) actions += R.string.action_move_down to { move(key, 1) }
+    if (current.size > 1) actions += R.string.action_move_position to { moveMode.start(key, title(key)) }
     actions += R.string.quick_settings_remove to { remove(key) }
     AlertDialog.Builder(requireContext())
       .setTitle(title(key))
@@ -413,18 +520,51 @@ abstract class ItemListFragment(xmlResId: Int) :
     }
 
   /** An item in the list. */
-  private inner class CurrentRow(context: Context, private val itemKey: String, index: Int) :
+  private inner class CurrentRow(context: Context, val itemKey: String, index: Int) :
     Preference(context) {
     init {
       key = rowKey(itemKey)
       isPersistent = false
       isIconSpaceReserved = false
+      widgetLayoutResource = R.layout.preference_widget_drag_handle
       order = index * ORDER_STEP
       title = title(itemKey)
-      summary = items[itemKey]?.summary
+      refreshState(index)
       setOnPreferenceClickListener {
-        showActions(itemKey)
+        if (moveMode.isActive) {
+          val moving = moveMode.movingKey
+          if (moving == itemKey) {
+            moveMode.cancel(announceCancel = true)
+          } else if (moving != null) {
+            moveToPosition(moving, current.indexOf(itemKey))
+          }
+        } else {
+          showActions(itemKey)
+        }
         true
+      }
+    }
+
+    fun refreshState(index: Int) {
+      summary =
+        when {
+          !moveMode.isActive -> items[itemKey]?.summary
+          moveMode.movingKey == itemKey -> getString(R.string.move_mode_source_summary)
+          else -> getString(R.string.move_mode_target_summary, moveMode.movingTitle, index + 1)
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    override fun onInitializeAccessibilityNodeInfo(info: AccessibilityNodeInfoCompat) {
+      super.onInitializeAccessibilityNodeInfo(info)
+      val index = current.indexOf(itemKey)
+      if (moveMode.isActive && index >= 0) {
+        moveMode.applyRowState(
+          listView ?: return,
+          info,
+          itemKey,
+          getString(R.string.move_mode_target_action, moveMode.movingTitle),
+        )
       }
     }
 
@@ -432,7 +572,14 @@ abstract class ItemListFragment(xmlResId: Int) :
       super.onBindViewHolder(holder)
       // Rows are reused for other items, so every bind replaces all the actions.
       val row = holder.itemView
-      setMoveActions(row, current.indexOf(itemKey), current.size) { move(itemKey, it) }
+      val index = current.indexOf(itemKey)
+      dragController?.bindDragHandle(holder, visible = !moveMode.isActive && current.size > 1)
+      if (moveMode.isActive) {
+        clearReorderActions(row)
+        return
+      }
+      setMoveActions(row, index, current.size) { move(itemKey, it) }
+      setMoveModeAction(row, current.size > 1) { moveMode.start(itemKey, title(itemKey)) }
       val removeText = getString(R.string.quick_settings_remove)
       ViewCompat.replaceAccessibilityAction(
         row,
@@ -467,6 +614,7 @@ abstract class ItemListFragment(xmlResId: Int) :
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
       super.onBindViewHolder(holder)
       // The row may have shown an item of the list before, with that item's actions.
+      dragController?.bindDragHandle(holder, visible = false)
       ITEM_ACTIONS.forEach { ViewCompat.removeAccessibilityAction(holder.itemView, it) }
     }
   }
@@ -494,6 +642,7 @@ abstract class ItemListFragment(xmlResId: Int) :
         R.id.accessibility_custom_action_0,
         R.id.accessibility_custom_action_1,
         R.id.accessibility_custom_action_2,
+        R.id.accessibility_custom_action_4,
       )
   }
 }

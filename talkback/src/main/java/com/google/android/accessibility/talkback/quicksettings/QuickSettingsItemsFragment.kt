@@ -20,17 +20,28 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.SharedPreferences
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import androidx.preference.Preference
+import androidx.preference.PreferenceScreen
 import androidx.preference.PreferenceViewHolder
+import androidx.recyclerview.widget.RecyclerView
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.notificationlist.NotificationReplyActivity.Companion.keepButtonCase
+import com.google.android.accessibility.talkback.preference.base.MoveModeController
+import com.google.android.accessibility.talkback.preference.base.PreferenceDragController
+import com.google.android.accessibility.talkback.preference.base.ReorderablePreferenceAccessibilityDelegate
+import com.google.android.accessibility.talkback.preference.base.ReorderablePreferenceAdapter
 import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
 import com.google.android.accessibility.talkback.preference.base.announce
+import com.google.android.accessibility.talkback.preference.base.clearReorderActions
+import com.google.android.accessibility.talkback.preference.base.positionText
 import com.google.android.accessibility.talkback.preference.base.setMoveActions
 import com.google.android.accessibility.talkback.shizuku.ShizukuCommand
 import com.google.android.accessibility.talkback.shizuku.ShizukuShell
@@ -52,7 +63,61 @@ class QuickSettingsItemsFragment : TalkbackBaseFragment() {
   /** Saved items this device doesn't have, kept at the end so that they aren't lost. */
   private var unavailable: List<QuickItem> = emptyList()
 
+  private var reorderableAdapter: ReorderablePreferenceAdapter? = null
+  private var dragController: PreferenceDragController? = null
+  private val moveMode = MoveModeController(this) { reorder() }
+
   public override fun getTitle(): CharSequence = getText(R.string.title_pref_quick_settings_items)
+
+  override fun onCreateRecyclerView(
+    inflater: LayoutInflater,
+    parent: ViewGroup,
+    savedInstanceState: Bundle?,
+  ): RecyclerView =
+    super.onCreateRecyclerView(inflater, parent, savedInstanceState).apply {
+      setAccessibilityDelegateCompat(ReorderablePreferenceAccessibilityDelegate(this))
+    }
+
+  override fun onCreateAdapter(preferenceScreen: PreferenceScreen): RecyclerView.Adapter<*> =
+    ReorderablePreferenceAdapter(super.onCreateAdapter(preferenceScreen)).also {
+      reorderableAdapter = it
+    }
+
+  override fun onCreateView(
+    inflater: LayoutInflater,
+    container: ViewGroup?,
+    savedInstanceState: Bundle?,
+  ): View = moveMode.attach(super.onCreateView(inflater, container, savedInstanceState)) { listView }
+
+  override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    super.onViewCreated(view, savedInstanceState)
+    moveMode.restoreState(savedInstanceState)
+    val list = listView ?: return
+    val adapter = reorderableAdapter ?: return
+    dragController =
+      PreferenceDragController(
+          isMovable = { it is ItemPreference },
+          isDragDisabled = { moveMode.isActive },
+          onDropped = { ordered, _ ->
+            val reordered = ordered.mapNotNull { (it as? ItemPreference)?.item }
+            if (reordered.size == items.size) {
+              items.clear()
+              items.addAll(reordered)
+              save()
+              reorder()
+            }
+          },
+        )
+        .also { it.attach(list, adapter) }
+    if (moveMode.isActive) {
+      reorder()
+    }
+  }
+
+  override fun onSaveInstanceState(outState: Bundle) {
+    super.onSaveInstanceState(outState)
+    moveMode.saveState(outState)
+  }
 
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
     val context = requireContext()
@@ -221,6 +286,9 @@ class QuickSettingsItemsFragment : TalkbackBaseFragment() {
     if (index < 0) {
       return
     }
+    if (moveMode.movingKey == item.id) {
+      moveMode.cancel(announceCancel = false)
+    }
     items.removeAt(index)
     save()
     preferenceScreen.findPreference<Preference>(item.id)?.let { preferenceScreen.removePreference(it) }
@@ -247,9 +315,12 @@ class QuickSettingsItemsFragment : TalkbackBaseFragment() {
   private fun moveTo(item: QuickItem, to: Int) {
     val from = items.indexOf(item)
     if (from < 0 || to !in items.indices || to == from) {
+      moveMode.finishMove()
+      reorder()
       return
     }
     items.add(to, items.removeAt(from))
+    moveMode.finishMove()
     save()
     reorder()
     // Focus goes to the item, which says its new cell, and for a moment how many others moved.
@@ -259,23 +330,11 @@ class QuickSettingsItemsFragment : TalkbackBaseFragment() {
       moved.summary = getString(R.string.quick_settings_moved_and_displaced, moved.summary, displaced)
       listView?.postDelayed({ if (isAdded) reorder() }, MOVED_SUMMARY_MS)
     }
-    focusAfterChange(to, null)
-  }
-
-  /** Lists every other cell of the grid, with the item in it, to move [item] there. */
-  private fun chooseCell(item: QuickItem) {
-    val from = items.indexOf(item)
-    val cells = items.indices.filter { it != from }
-    AlertDialog.Builder(requireContext())
-      .setTitle(getString(R.string.quick_settings_move_title, title(item)))
-      .setItems(
-        cells.map { getString(R.string.quick_settings_cell_with_item, cellText(it), title(items[it])) }.toTypedArray()
-      ) { _, which ->
-        moveTo(item, cells[which])
-      }
-      .setNegativeButton(android.R.string.cancel, null)
-      .show()
-      .keepButtonCase()
+    val list = listView
+    val announcement =
+      if (list != null) getString(R.string.move_mode_moved, title(item), positionText(list, to, items.size))
+      else null
+    focusAfterChange(to, announcement)
   }
 
   /** "Row 2, column 1" for the item at [index], with the columns the user chose. */
@@ -308,10 +367,18 @@ class QuickSettingsItemsFragment : TalkbackBaseFragment() {
         summary = summary(item, index)
       }
     }
+    listView?.adapter?.notifyDataSetChanged()
   }
 
   /** An item's cell, and for an app's tile the app, when the tile's name doesn't say it. */
   private fun summary(item: QuickItem, index: Int): String {
+    if (moveMode.isActive) {
+      return if (moveMode.movingKey == item.id) {
+        getString(R.string.move_mode_source_summary)
+      } else {
+        getString(R.string.move_mode_target_cell_summary, moveMode.movingTitle, cellText(index))
+      }
+    }
     val app =
       (item as? QuickItem.Tile)?.let { appTiles[it.component] }?.takeIf { it.appName.toString() != it.label.toString() }?.appName
     return listOfNotNull(cellText(index), app).joinToString(", ")
@@ -319,7 +386,7 @@ class QuickSettingsItemsFragment : TalkbackBaseFragment() {
 
   private fun showActions(item: QuickItem) {
     val actions = ArrayList<Pair<Int, () -> Unit>>()
-    if (items.size > 1) actions += R.string.quick_settings_move to { chooseCell(item) }
+    if (items.size > 1) actions += R.string.quick_settings_move to { moveMode.start(item.id, title(item)) }
     actions += R.string.quick_settings_remove to { remove(item) }
     AlertDialog.Builder(requireContext())
       .setTitle(title(item))
@@ -362,15 +429,38 @@ class QuickSettingsItemsFragment : TalkbackBaseFragment() {
     }
   }
 
-  private inner class ItemPreference(context: Context, private val item: QuickItem) : Preference(context) {
+  private inner class ItemPreference(context: Context, val item: QuickItem) : Preference(context) {
     init {
       key = item.id
       isPersistent = false
+      widgetLayoutResource = R.layout.preference_widget_drag_handle
       title = title(item)
       summary = summary(item, items.indexOf(item))
       setOnPreferenceClickListener {
-        showActions(item)
+        if (moveMode.isActive) {
+          val moving = items.firstOrNull { it.id == moveMode.movingKey }
+          if (moving == item) {
+            moveMode.cancel(announceCancel = true)
+          } else if (moving != null) {
+            moveTo(moving, items.indexOf(item))
+          }
+        } else {
+          showActions(item)
+        }
         true
+      }
+    }
+
+    @Suppress("DEPRECATION")
+    override fun onInitializeAccessibilityNodeInfo(info: AccessibilityNodeInfoCompat) {
+      super.onInitializeAccessibilityNodeInfo(info)
+      if (moveMode.isActive) {
+        moveMode.applyRowState(
+          listView ?: return,
+          info,
+          item.id,
+          getString(R.string.move_mode_target_action, moveMode.movingTitle),
+        )
       }
     }
 
@@ -378,15 +468,21 @@ class QuickSettingsItemsFragment : TalkbackBaseFragment() {
       super.onBindViewHolder(holder)
       // Rows are reused for other items, so every bind replaces all the actions.
       val row = holder.itemView
-      setMoveActions(row, items.indexOf(item), items.size) { move(item, it) }
-      val moveText = getString(R.string.quick_settings_move)
+      val index = items.indexOf(item)
+      dragController?.bindDragHandle(holder, visible = !moveMode.isActive && items.size > 1)
+      if (moveMode.isActive) {
+        clearReorderActions(row)
+        return
+      }
+      setMoveActions(row, index, items.size) { move(item, it) }
+      val moveText = getString(R.string.quick_settings_move_title, title(item))
       if (items.size > 1) {
         ViewCompat.replaceAccessibilityAction(
           row,
           AccessibilityActionCompat(R.id.accessibility_custom_action_3, moveText),
           moveText,
         ) { _, _ ->
-          chooseCell(item)
+          moveMode.start(item.id, title(item))
           true
         }
       } else {

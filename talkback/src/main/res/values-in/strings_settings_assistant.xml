@@ -35,4 +35,12 @@
     <string name="settings_assistant_profile_none">Pengaturan bawaan</string>
     <string name="settings_assistant_category_sound">Suara dan getaran</string>
     <string name="settings_assistant_category_profiles">Profil</string>
+    <string name="settings_assistant_menu_added">Menambahkan %1$s ke %2$s</string>
+    <string name="settings_assistant_menu_removed">Menghapus %1$s dari %2$s</string>
+    <string name="settings_assistant_menu_moved">Memindahkan %1$s di %2$s</string>
+    <string name="settings_assistant_menu_organized">Memperbarui %1$s</string>
+    <string name="settings_assistant_menu_created">Membuat %1$s</string>
+    <string name="settings_assistant_menu_deleted">Menghapus %1$s</string>
+    <string name="settings_assistant_menu_renamed">Mengubah nama %1$s</string>
+    <string name="settings_assistant_menu_reset">Mengatur ulang %1$s</string>
 </resources>

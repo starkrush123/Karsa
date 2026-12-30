@@ -35,6 +35,7 @@ import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.ImageView
@@ -54,10 +55,13 @@ import androidx.recyclerview.widget.RecyclerViewAccessibilityDelegate
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.talkback.notificationlist.NotificationReplyActivity.Companion.keepButtonCase
+import com.google.android.accessibility.talkback.preference.base.MoveModeController
 import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
 import com.google.android.accessibility.talkback.preference.base.announce
+import com.google.android.accessibility.talkback.preference.base.clearReorderActions
 import com.google.android.accessibility.talkback.preference.base.positionText
 import com.google.android.accessibility.talkback.preference.base.setMoveActions
+import com.google.android.accessibility.talkback.preference.base.setMoveModeAction
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 
 /**
@@ -70,6 +74,7 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
   private val unavailable = ArrayList<KarsaQuickSettingConfig>()
   private val adapter = SettingsAdapter()
   private lateinit var touchHelper: ItemTouchHelper
+  private val moveMode = MoveModeController(this) { adapter.notifyDataSetChanged() }
 
   public override fun getTitle(): CharSequence = getText(R.string.title_pref_karsa_quick_settings)
 
@@ -96,10 +101,22 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
   override fun onCreateAdapter(preferenceScreen: PreferenceScreen): RecyclerView.Adapter<*> =
     adapter
 
+  override fun onCreateView(
+    inflater: LayoutInflater,
+    container: ViewGroup?,
+    savedInstanceState: Bundle?,
+  ): View = moveMode.attach(super.onCreateView(inflater, container, savedInstanceState)) { listView }
+
   override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
     super.onViewCreated(view, savedInstanceState)
+    moveMode.restoreState(savedInstanceState)
     touchHelper = ItemTouchHelper(DragCallback())
     touchHelper.attachToRecyclerView(listView)
+  }
+
+  override fun onSaveInstanceState(outState: Bundle) {
+    super.onSaveInstanceState(outState)
+    moveMode.saveState(outState)
   }
 
   private fun loadVisibleItems(all: List<KarsaQuickSettingConfig>) {
@@ -163,10 +180,38 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
 
   private fun resetToDefaults() {
     val context = requireContext()
+    moveMode.cancel(announceCancel = false)
     KarsaQuickSettingsItems.resetConfig(prefs)
     loadVisibleItems(KarsaQuickSettingsItems.defaultConfig(context))
     adapter.notifyDataSetChanged()
     listView?.let { announce(it, getString(R.string.karsa_quick_settings_reset_done)) }
+  }
+
+  private fun moveToPosition(movingId: String, toIndex: Int) {
+    val from = items.indexOfFirst { it.id.name == movingId }
+    if (from < 0 || toIndex !in items.indices || from == toIndex) {
+      moveMode.finishMove()
+      adapter.notifyDataSetChanged()
+      return
+    }
+    val movedTitle = KarsaQuickSettingsItems.title(requireContext(), items[from].id)
+    items.add(toIndex, items.removeAt(from))
+    moveMode.finishMove()
+    save()
+    adapter.notifyDataSetChanged()
+    val list = listView ?: return
+    val targetAdapterPos = toIndex + HEADER_COUNT
+    list.post {
+      list.scrollToPosition(targetAdapterPos)
+      list
+        .findViewHolderForAdapterPosition(targetAdapterPos)
+        ?.itemView
+        ?.performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
+      announce(
+        list,
+        getString(R.string.move_mode_moved, movedTitle, positionText(list, toIndex, items.size)),
+      )
+    }
   }
 
   private fun stateLabel(context: Context, selected: Boolean): String =
@@ -180,10 +225,22 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
     private val checkIndicator: ImageView,
     private val titleView: TextView,
     private val summaryView: TextView,
-    dragHandle: View,
+    private val dragHandle: View,
   ) : RecyclerView.ViewHolder(root) {
 
+    private val itemDelegate =
+      object : AccessibilityDelegateCompat() {
+        override fun onInitializeAccessibilityNodeInfo(
+          host: View,
+          info: AccessibilityNodeInfoCompat,
+        ) {
+          super.onInitializeAccessibilityNodeInfo(host, info)
+          onInitializeNodeInfo(host, info)
+        }
+      }
+
     init {
+      ViewCompat.setAccessibilityDelegate(itemView, itemDelegate)
       @SuppressLint("ClickableViewAccessibility")
       dragHandle.setOnTouchListener { _, event ->
         if (event.actionMasked == MotionEvent.ACTION_DOWN) {
@@ -197,6 +254,15 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
       itemView.setOnClickListener {
         val index = itemIndexFor(bindingAdapterPosition)
         if (index !in items.indices) return@setOnClickListener
+        if (moveMode.isActive) {
+          val moving = moveMode.movingKey
+          if (moving == items[index].id.name) {
+            moveMode.cancel(announceCancel = true)
+          } else if (moving != null) {
+            moveToPosition(moving, index)
+          }
+          return@setOnClickListener
+        }
         if (disabledReason(items[index]) != null) return@setOnClickListener
         val updated = items[index].copy(enabled = !items[index].enabled)
         items[index] = updated
@@ -209,43 +275,45 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
           announce(itemView, stateLabel(itemView.context, updated.enabled))
         }
       }
+    }
 
-      // Attached once at creation so RecyclerViewAccessibilityDelegate.ItemDelegate saves and
-      // forwards to this delegate across rebinds and recycling.
-      ViewCompat.setAccessibilityDelegate(
-        itemView,
-        object : AccessibilityDelegateCompat() {
-          override fun onInitializeAccessibilityNodeInfo(
-            host: View,
-            info: AccessibilityNodeInfoCompat,
-          ) {
-            super.onInitializeAccessibilityNodeInfo(host, info)
-            val index = itemIndexFor(bindingAdapterPosition)
-            if (index !in items.indices) return
-            val entry = items[index]
-            val context = host.context
-            val title = KarsaQuickSettingsItems.title(context, entry.id)
-            val reason = disabledReason(entry)
-            info.isCheckable = true
-            info.isChecked = entry.enabled
-            info.contentDescription = title
-            if (reason != null) {
-              info.isEnabled = false
-              info.isClickable = false
-              info.stateDescription = "${stateLabel(context, entry.enabled)}, $reason"
-              return
-            }
-            info.stateDescription = stateLabel(context, entry.enabled)
-            val actionLabel =
-              context.getString(
-                if (entry.enabled) R.string.karsa_quick_settings_action_remove
-                else R.string.karsa_quick_settings_action_include
-              )
-            info.addAction(
-              AccessibilityActionCompat(AccessibilityNodeInfoCompat.ACTION_CLICK, actionLabel)
-            )
-          }
-        },
+    fun onInitializeNodeInfo(host: View, info: AccessibilityNodeInfoCompat) {
+      val index = itemIndexFor(bindingAdapterPosition)
+      if (index !in items.indices) return
+      val entry = items[index]
+      val context = host.context
+      val title = KarsaQuickSettingsItems.title(context, entry.id)
+      info.contentDescription = title
+      if (moveMode.isActive) {
+        info.isEnabled = true
+        info.isClickable = true
+        info.isCheckable = false
+        info.stateDescription = null
+        moveMode.applyRowState(
+          host,
+          info,
+          entry.id.name,
+          context.getString(R.string.move_mode_target_action, moveMode.movingTitle),
+        )
+        return
+      }
+      val reason = disabledReason(entry)
+      info.isCheckable = true
+      info.isChecked = entry.enabled
+      if (reason != null) {
+        info.isEnabled = false
+        info.isClickable = false
+        info.stateDescription = "${stateLabel(context, entry.enabled)}, $reason"
+        return
+      }
+      info.stateDescription = stateLabel(context, entry.enabled)
+      val actionLabel =
+        context.getString(
+          if (entry.enabled) R.string.karsa_quick_settings_action_remove
+          else R.string.karsa_quick_settings_action_include
+        )
+      info.addAction(
+        AccessibilityActionCompat(AccessibilityNodeInfoCompat.ACTION_CLICK, actionLabel)
       )
     }
 
@@ -258,13 +326,29 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
       )
 
     fun bind(entry: KarsaQuickSettingConfig) {
+      // Reattach delegate when recycled via notifyDataSetChanged so ItemDelegate saves it again.
+      if (itemView.parent == null) {
+        ViewCompat.setAccessibilityDelegate(itemView, itemDelegate)
+      }
       val context = itemView.context
+      val index = itemIndexFor(bindingAdapterPosition)
       val title = KarsaQuickSettingsItems.title(context, entry.id)
       val reason = disabledReason(entry)
       titleView.text = title
       // Native View.contentDescription ensures the setting name is always exposed to TalkBack.
       itemView.contentDescription = title
-      if (reason != null) {
+      dragHandle.visibility = if (!moveMode.isActive && items.size > 1) View.VISIBLE else View.GONE
+      if (moveMode.isActive) {
+        summaryView.text =
+          if (moveMode.movingKey == entry.id.name) {
+            context.getString(R.string.move_mode_source_summary)
+          } else {
+            context.getString(R.string.move_mode_target_summary, moveMode.movingTitle, index + 1)
+          }
+        summaryView.visibility = View.VISIBLE
+        itemView.isEnabled = true
+        itemView.alpha = 1f
+      } else if (reason != null) {
         summaryView.text = reason
         summaryView.visibility = View.VISIBLE
         itemView.isEnabled = false
@@ -288,6 +372,10 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
     fun bindMoveActions() {
       val index = itemIndexFor(bindingAdapterPosition)
       if (index !in items.indices) return
+      if (moveMode.isActive) {
+        clearReorderActions(itemView)
+        return
+      }
       setMoveActions(itemView, index, items.size) { offset ->
         val from = itemIndexFor(bindingAdapterPosition)
         move(from, from + offset).also {
@@ -295,6 +383,13 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
             save()
             announcePosition(this)
           }
+        }
+      }
+      setMoveModeAction(itemView, items.size > 1) {
+        val currentIdx = itemIndexFor(bindingAdapterPosition)
+        if (currentIdx in items.indices) {
+          val entry = items[currentIdx]
+          moveMode.start(entry.id.name, KarsaQuickSettingsItems.title(itemView.context, entry.id))
         }
       }
     }
@@ -504,12 +599,18 @@ class KarsaQuickSettingsFragment : TalkbackBaseFragment() {
   }
 
   private inner class DragCallback : ItemTouchHelper.Callback() {
+    override fun isLongPressDragEnabled(): Boolean = !moveMode.isActive
+
     override fun getMovementFlags(
       recyclerView: RecyclerView,
       viewHolder: RecyclerView.ViewHolder,
     ): Int =
       makeMovementFlags(
-        if (viewHolder is ItemViewHolder) ItemTouchHelper.UP or ItemTouchHelper.DOWN else 0,
+        if (!moveMode.isActive && viewHolder is ItemViewHolder) {
+          ItemTouchHelper.UP or ItemTouchHelper.DOWN
+        } else {
+          0
+        },
         0,
       )
 

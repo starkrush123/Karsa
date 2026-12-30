@@ -122,7 +122,7 @@ sealed class QuickItem {
 
 /** What the quick settings panel shows, in order, and whether it opens instead of the system's. */
 object QuickSettingsItems {
-  private const val PREF_ITEMS = "pref_quick_settings_items"
+  internal const val PREF_ITEMS = "pref_quick_settings_items"
   private const val PREF_COLUMNS = "pref_quick_settings_columns"
   private const val DEFAULT_COLUMNS = 2
   /** The numbers of columns the panel's grid can have. */

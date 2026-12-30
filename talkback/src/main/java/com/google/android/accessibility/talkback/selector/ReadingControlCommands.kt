@@ -147,8 +147,19 @@ object ReadingControlCommands {
 
   @Volatile private var cachedTitles: Pair<Locale?, Map<String, String>>? = null
 
+  /** Whether the built-in or custom reading control [key] is currently enabled in the main list. */
+  internal fun isControlEnabled(context: Context, prefs: SharedPreferences, key: String): Boolean {
+    if (CommandMenus.isControl(key)) {
+      return prefs.getBoolean(key, true)
+    }
+    val setting =
+      SelectorController.SELECTOR_SETTINGS.firstOrNull { context.getString(it.prefKeyResId) == key }
+        ?: return prefs.getBoolean(key, false)
+    return prefs.getBoolean(key, context.resources.getBoolean(setting.defaultValueResId))
+  }
+
   /** The title of each reading control on the Reading controls screen, by preference key. */
-  private fun titles(context: Context): Map<String, String> {
+  internal fun titles(context: Context): Map<String, String> {
     val locale = context.resources.configuration.locales.get(0)
     cachedTitles?.takeIf { it.first == locale }?.let {
       return it.second

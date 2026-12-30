@@ -132,6 +132,7 @@ internal object SettingsAssistantRetriever {
       listOf("voice", "tts", "pengucap", "ucapan"),
       listOf("focus", "fokus", "scroll", "gulir"),
       listOf("dictation", "dictate", "dikte", "mic", "mikrofon"),
+      listOf("menu", "karsa", "reading", "kontrol", "baca", "submenu", "rapih", "rapikan", "urut", "susun", "pindah", "move", "quick", "cepat", "tile", "edge", "tepi"),
     )
 
   private val WORD_SPLIT = Regex("[^\\p{L}\\p{N}]+")
@@ -391,6 +392,7 @@ internal object SettingsAssistantRetriever {
     matchedGuide: List<GuideSection>,
     history: List<AssistantMessage>,
     allowLookup: Boolean,
+    menuQuery: String = query,
   ): String {
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
     val locale = context.resources.configuration.locales[0] ?: Locale.getDefault()
@@ -419,9 +421,15 @@ internal object SettingsAssistantRetriever {
       }.trimEnd()
 
     val historyBlock = formatHistory(history)
+    val menuContext =
+      if (SettingsAssistantMenus.isMenuQuery(menuQuery)) {
+        SettingsAssistantMenus.buildMenuContext(context, prefs, menuQuery)
+      } else {
+        ""
+      }
     val lookupRule =
       if (allowLookup) {
-        "- Only if none of SETTINGS match the user's request, return \"lookup\":[\"term1\",\"term2\"] (max 4 words) to search locally once."
+        "- Only if none of SETTINGS or MENUS match the user's request, return \"lookup\":[\"term1\",\"term2\"] (max 4 words) to search locally once."
       } else {
         "- Do not return \"lookup\". Answer using the provided context."
       }
@@ -430,15 +438,19 @@ internal object SettingsAssistantRetriever {
       append("You are Karsa Assistant inside an Android screen reader's settings.\n")
       append("Reply in ").append(languageName).append(" (").append(locale.toLanguageTag()).append(").\n")
       append("Style rules:\n")
-      append("- Be natural, concise, and direct.\n")
+      append("- Be natural, direct, and informative: answer in 2 to 4 clear sentences that explain what changed or how it works, why it helps, or practical steps to use it.\n")
       append("- Use ONE term only. NEVER put alternative names or translations in parentheses ().\n")
       append("- No greetings, no filler, no closing offers.\n")
       append("Output JSON only:\n")
-      append("{\"reply\":\"...\",\"changes\":[{\"key\":\"...\",\"value\":...}],\"open\":\"optional_key\",\"lookup\":[\"optional\"]}\n")
+      append("{\"reply\":\"...\",\"changes\":[{\"key\":\"...\",\"value\":...}],\"menu_ops\":[{\"menu\":\"...\",\"op\":\"...\"}],\"open\":\"optional_key\",\"lookup\":[\"optional\"]}\n")
       append("Rules:\n")
       append("- Only change keys listed in SETTINGS (never open_only). Omit \"changes\" if none needed.\n")
       append("- For bool use true/false, for int use integer in range, for list use exact option value.\n")
-      append("- For open_only or system settings, briefly explain and set \"open\" to its key.\n")
+      append("- For open_only or system settings, explain briefly and set \"open\" to its key.\n")
+      if (menuContext.isNotEmpty()) {
+        append("- For menu edits use \"menu_ops\" with exact menu IDs and item keys/values from MENUS/AVAILABLE COMMANDS. Omit \"menu_ops\" if none needed.\n")
+        append("- menu_ops ops: add(item,position?,submenu?), remove(item,submenu?), move(item,position,from_submenu?,submenu?), set_order(items,submenu?), organize(tree:[{\"item\":\"...\"}|{\"submenu\":\"Name\",\"items\":[...]}]), add_submenu(name,items?,position?), rename_submenu(submenu,name), remove_submenu(submenu), create_menu(name,items?,tree?), rename_menu(name), delete_menu, reset.\n")
+      }
       append(lookupRule).append('\n')
       if (categories.isNotEmpty()) {
         append("\nCATEGORIES: ").append(categories).append('\n')
@@ -447,6 +459,9 @@ internal object SettingsAssistantRetriever {
         append("\nSETTINGS (key|title|path|kind|current|options):\n").append(settingsBlock).append('\n')
       } else {
         append("\nSETTINGS: none matched\n")
+      }
+      if (menuContext.isNotEmpty()) {
+        append("\nMENUS:\n").append(menuContext).append('\n')
       }
       if (guideBlock.isNotEmpty()) {
         append("\nGUIDE:\n").append(guideBlock).append('\n')

@@ -653,7 +653,7 @@ internal class SettingsAssistantController(
       }
 
       val parsed = SettingsAssistantParser.parse(raw)
-      if (allowRetry && parsed.lookupTerms.isNotEmpty() && parsed.changes.isEmpty()) {
+      if (allowRetry && parsed.lookupTerms.isNotEmpty() && parsed.changes.isEmpty() && parsed.menuOps.isEmpty()) {
         val combined = "$query ${parsed.lookupTerms.joinToString(" ")}"
         val historyBefore = messages.dropLast(1)
         runInWorker(requestGen, query) {
@@ -668,6 +668,7 @@ internal class SettingsAssistantController(
               matchedGuide = retryGuide,
               history = historyBefore,
               allowLookup = false,
+              menuQuery = combined,
             )
           mainHandler.post {
             if (requestGen != generation || !fragment.isAdded) return@post

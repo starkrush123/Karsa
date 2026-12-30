@@ -141,7 +141,27 @@ class SettingsAssistantRetrieverTest {
       )
     assertTrue(prompt.contains("Use ONE term only"))
     assertTrue(prompt.contains("parentheses ()"))
+    assertTrue(prompt.contains("2 to 4 clear sentences"))
     assertTrue(prompt.contains("pref_a11y_hints_key|Speak usage hints|Verbosity|bool|"))
     assertTrue(prompt.contains("[Hints]"))
+  }
+
+  @Test
+  fun promptIncludesMenuContextWhenQueryMentionsMenus() {
+    val context = RuntimeEnvironment.getApplication()
+    val prompt =
+      SettingsAssistantRetriever.buildPrompt(
+        context = context,
+        query = "rapikan menu karsa dan reading controls",
+        catalog = emptyList(),
+        matchedSettings = emptyList(),
+        matchedGuide = emptyList(),
+        history = emptyList(),
+        allowLookup = true,
+      )
+    assertTrue(prompt.contains("MENUS:"))
+    assertTrue(prompt.contains("MENU reading_controls"))
+    assertTrue(prompt.contains("MENU karsa_menu"))
+    assertTrue(prompt.contains("menu_ops"))
   }
 }

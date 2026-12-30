@@ -184,4 +184,38 @@ class KarsaQuickSettingsFragmentTest {
         .commit()
     }
   }
+
+  @Test
+  fun moveModeActionReordersSettingOnTargetTap() {
+    val (activity, fragment) = launchFragment()
+    val list: RecyclerView = fragment.listView
+    val thirdRow = list.findViewHolderForAdapterPosition(3)!!.itemView
+    val thirdInfo = nodeInfoOf(thirdRow)
+    val thirdTitle = thirdInfo.contentDescription?.toString()
+    assertTrue(thirdInfo.actionList.any { it.id == R.id.accessibility_custom_action_4 })
+
+    assertTrue(ViewCompat.performAccessibilityAction(thirdRow, R.id.accessibility_custom_action_4, null))
+    list.measure(
+      View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY),
+      View.MeasureSpec.makeMeasureSpec(2400, View.MeasureSpec.EXACTLY),
+    )
+    list.layout(0, 0, 1080, 2400)
+
+    // Tap position 1 (Speech rate) to move item 3 there.
+    val firstRow = list.findViewHolderForAdapterPosition(1)!!.itemView
+    val firstMoveInfo = nodeInfoOf(firstRow)
+    assertFalse(firstMoveInfo.isCheckable)
+    firstRow.performClick()
+    org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+    val root = fragment.requireView()
+    root.measure(
+      View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY),
+      View.MeasureSpec.makeMeasureSpec(2400, View.MeasureSpec.EXACTLY),
+    )
+    root.layout(0, 0, 1080, 2400)
+
+    val movedInfo = nodeInfoOf(list.findViewHolderForAdapterPosition(1)!!.itemView)
+    assertEquals(thirdTitle, movedInfo.contentDescription?.toString())
+    assertTrue(movedInfo.isCheckable)
+  }
 }

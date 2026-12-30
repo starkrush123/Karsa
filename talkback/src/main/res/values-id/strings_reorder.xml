@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_move_position">Pindahkan posisi</string>
+    <string name="menu_move_to_other_menu">Pindahkan ke menu lain</string>
+    <string name="move_mode_banner">Memindahkan %1$s. Ketuk item lain untuk menaruhnya di sana.</string>
+    <string name="move_mode_started">Memindahkan %1$s. Ketuk item lain untuk menaruhnya di sana, atau ketuk Batal.</string>
+    <string name="move_mode_cancelled">Pemindahan dibatalkan.</string>
+    <string name="move_mode_source_summary">Sedang dipindahkan. Ketuk lagi untuk batal.</string>
+    <string name="move_mode_target_summary">Ketuk untuk memindah %1$s ke posisi %2$d</string>
+    <string name="move_mode_target_cell_summary">Ketuk untuk memindah %1$s ke %2$s</string>
+    <string name="move_mode_source_action">Batalkan pemindahan</string>
+    <string name="move_mode_target_action">Pindahkan %1$s ke sini</string>
+    <string name="move_mode_moved">%1$s dipindahkan ke %2$s</string>
+</resources>

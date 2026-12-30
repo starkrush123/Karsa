@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="action_move_position">Move position</string>
+    <string name="menu_move_to_other_menu">Move to another menu</string>
+    <string name="move_mode_banner">Moving %1$s. Tap another item to place it there.</string>
+    <string name="move_mode_started">Moving %1$s. Tap another item to place it there, or tap Cancel.</string>
+    <string name="move_mode_cancelled">Move cancelled.</string>
+    <string name="move_mode_source_summary">Moving. Tap again to cancel.</string>
+    <string name="move_mode_target_summary">Tap to move %1$s to position %2$d</string>
+    <string name="move_mode_target_cell_summary">Tap to move %1$s to %2$s</string>
+    <string name="move_mode_source_action">Cancel move</string>
+    <string name="move_mode_target_action">Move %1$s here</string>
+    <string name="move_mode_moved">%1$s moved to %2$s</string>
+</resources>

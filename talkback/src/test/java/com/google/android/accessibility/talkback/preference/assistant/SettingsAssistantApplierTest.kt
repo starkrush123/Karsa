@@ -20,8 +20,21 @@ import android.content.Context
 import android.os.Bundle
 import androidx.core.content.edit
 import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.talkback.commands.CommandMenus
+import com.google.android.accessibility.talkback.commands.Commands
+import com.google.android.accessibility.talkback.gesture.EdgeMenus
+import com.google.android.accessibility.talkback.gesture.EdgeSwipeTracker.MenuEdge
+import com.google.android.accessibility.talkback.karsaquicksettings.KarsaQuickSettingId
+import com.google.android.accessibility.talkback.karsaquicksettings.KarsaQuickSettingsItems
+import com.google.android.accessibility.talkback.preference.ItemOrder
+import com.google.android.accessibility.talkback.quicksettings.QuickControl
+import com.google.android.accessibility.talkback.quicksettings.QuickItem
+import com.google.android.accessibility.talkback.quicksettings.QuickSettingsItems
+import com.google.android.accessibility.talkback.selector.ReadingControlLists
+import com.google.android.accessibility.talkback.selector.SelectorController
 import com.google.android.accessibility.talkback.soundthemes.SoundThemes
 import com.google.android.accessibility.talkback.soundthemes.SpatialAudio
+import com.google.android.accessibility.utils.FormFactorUtils
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.utils.output.VoiceProfiles
 import org.junit.Assert.assertEquals
@@ -44,6 +57,7 @@ class SettingsAssistantApplierTest {
   @Before
   fun setUp() {
     context = RuntimeEnvironment.getApplication()
+    FormFactorUtils.initialize(context)
     SharedPreferencesUtils.getSharedPreferences(context).edit(commit = true) { clear() }
   }
 
@@ -236,5 +250,98 @@ class SettingsAssistantApplierTest {
     SettingsAssistantApplier.undo(context, result.undoSnapshot!!)
     assertEquals(before, SoundThemes.activeId(prefs))
     assertTrue(SpatialAudio.isEnabled(prefs))
+  }
+
+  @Test
+  fun appliesAndUndoesReadingControlsAndKarsaMenuOps() {
+    val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+    val defaultKeys = SelectorController.defaultOrderKeys(context)
+    val targetControl = context.getString(R.string.pref_selector_text_entities_key)
+    val beforeControls = ItemOrder.ordered(prefs, ItemOrder.READING_CONTROLS_KEY, defaultKeys)
+    val commands = Commands.categories(context).flatMap { it.commands }.distinctBy { it.value }
+    val firstCmd = commands[0].value
+    val secondCmd = commands[1].value
+    val beforeKarsa = CommandMenus.items(context, prefs, CommandMenus.KARSA_MENU)
+
+    val result =
+      SettingsAssistantApplier.apply(
+        context,
+        AssistantResponse(
+          reply = "Updated reading controls and Karsa menu.",
+          menuOps =
+            listOf(
+              MenuOperation(menu = "reading_controls", op = "add", item = targetControl, position = 1),
+              MenuOperation(
+                menu = "karsa_menu",
+                op = "organize",
+                tree =
+                  listOf(
+                    MenuTreeSpec.Submenu("Quick Tools", listOf(MenuTreeSpec.Item(firstCmd))),
+                    MenuTreeSpec.Item(secondCmd),
+                  ),
+              ),
+            ),
+        ),
+        emptyList(),
+      )
+
+    assertTrue(result.applied.isNotEmpty())
+    assertNotNull(result.undoSnapshot)
+    assertTrue(prefs.getBoolean(targetControl, false))
+    assertEquals(targetControl, ItemOrder.ordered(prefs, ItemOrder.READING_CONTROLS_KEY, defaultKeys).first())
+    val updatedKarsa = CommandMenus.items(context, prefs, CommandMenus.KARSA_MENU)
+    assertEquals(2, updatedKarsa.size)
+    val sub = updatedKarsa[0] as CommandMenus.Submenu
+    assertEquals("Quick Tools", sub.name)
+    assertEquals(listOf(CommandMenus.Command(firstCmd)), sub.children)
+    assertEquals(CommandMenus.Command(secondCmd), updatedKarsa[1])
+
+    SettingsAssistantApplier.undo(context, result.undoSnapshot!!)
+    assertEquals(beforeControls, ItemOrder.ordered(prefs, ItemOrder.READING_CONTROLS_KEY, defaultKeys))
+    assertEquals(beforeKarsa, CommandMenus.items(context, prefs, CommandMenus.KARSA_MENU))
+  }
+
+  @Test
+  fun appliesAndUndoesReadingListsEdgeAndQuickSettingsOps() {
+    val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+    val commands = Commands.categories(context).flatMap { it.commands }.distinctBy { it.value }
+    val cmdA = commands[0].value
+    val cmdB = commands[1].value
+    val controlKey = context.getString(R.string.pref_selector_text_entities_key)
+    val unassigned = context.getString(R.string.shortcut_value_unassigned)
+
+    val beforeListCount = ReadingControlLists.read(prefs).size
+    val beforeEdge = EdgeMenus.items(prefs, MenuEdge.LEFT, unassigned)
+    val beforeKarsaQs = KarsaQuickSettingsItems.loadConfig(context, prefs)
+    val beforeSysQs = QuickSettingsItems.saved(prefs)
+
+    val result =
+      SettingsAssistantApplier.apply(
+        context,
+        AssistantResponse(
+          reply = "Updated lists and quick settings.",
+          menuOps =
+            listOf(
+              MenuOperation(menu = "reading_control_list", op = "create_menu", name = "Work", items = listOf(controlKey)),
+              MenuOperation(menu = "edge_left", op = "add", item = cmdA, position = 1),
+              MenuOperation(menu = "edge_left", op = "add", item = cmdB, position = 1),
+              MenuOperation(menu = "karsa_quick_settings", op = "move", item = KarsaQuickSettingId.HIDE_SCREEN.name, position = 1),
+              MenuOperation(menu = "system_quick_settings", op = "move", item = QuickControl.AIRPLANE_MODE.name, position = 1),
+            ),
+        ),
+        emptyList(),
+      )
+
+    assertNotNull(result.undoSnapshot)
+    assertEquals(beforeListCount + 1, ReadingControlLists.read(prefs).size)
+    assertEquals(listOf(cmdB, cmdA), EdgeMenus.items(prefs, MenuEdge.LEFT, unassigned).take(2))
+    assertEquals(KarsaQuickSettingId.HIDE_SCREEN, KarsaQuickSettingsItems.loadConfig(context, prefs).first().id)
+    assertEquals(QuickItem.Control(QuickControl.AIRPLANE_MODE), QuickSettingsItems.saved(prefs).first())
+
+    SettingsAssistantApplier.undo(context, result.undoSnapshot!!)
+    assertEquals(beforeListCount, ReadingControlLists.read(prefs).size)
+    assertEquals(beforeEdge, EdgeMenus.items(prefs, MenuEdge.LEFT, unassigned))
+    assertEquals(beforeKarsaQs, KarsaQuickSettingsItems.loadConfig(context, prefs))
+    assertEquals(beforeSysQs, QuickSettingsItems.saved(prefs))
   }
 }
