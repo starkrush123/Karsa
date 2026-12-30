@@ -3648,7 +3648,7 @@
 
     <string name="pref_shortcut_1finger_2tap_default">@string/shortcut_value_action_setting_activate_current_action</string>
     <string name="pref_shortcut_1finger_2tap_hold_default">@string/shortcut_value_perform_long_click_action</string>
-    <string name="pref_shortcut_1finger_3tap_default">@string/shortcut_value_unassigned</string>
+    <string name="pref_shortcut_1finger_3tap_default">@string/shortcut_value_perform_long_click_action</string>
     <string name="pref_shortcut_1finger_4tap_default">@string/shortcut_value_remote_toggle_connection</string>
 
     <string name="pref_shortcut_2finger_1tap_default">@string/shortcut_value_pause_or_resume_feedback</string>

@@ -1,8 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_control_sounds_3d">Umsindo we-3D</string>
-    <string name="pref_control_sounds_3d_headphones">Ngama-headphone</string>
-    <string name="pref_control_sounds_3d_always">Njalo</string>
-    <string name="pref_control_sounds_3d_never">Ungalokothi, kwesokunxele nakwesokudla kuphela</string>
-    <string name="pref_control_sounds_3d_headphones_centred">Ngama-headphone, maphakathi uma kungenjalo</string>
 </resources>

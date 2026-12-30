@@ -1,8 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_control_sounds_3d">3D audioa</string>
-    <string name="pref_control_sounds_3d_headphones">Entzungailuekin</string>
-    <string name="pref_control_sounds_3d_always">Beti</string>
-    <string name="pref_control_sounds_3d_never">Inoiz ez, ezkerra eta eskuina soilik</string>
-    <string name="pref_control_sounds_3d_headphones_centred">Entzungailuekin; bestela, erdian</string>
 </resources>

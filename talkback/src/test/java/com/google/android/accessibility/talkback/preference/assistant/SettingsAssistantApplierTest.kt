@@ -21,6 +21,7 @@ import android.os.Bundle
 import androidx.core.content.edit
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.soundthemes.SoundThemes
+import com.google.android.accessibility.talkback.soundthemes.SpatialAudio
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.utils.output.VoiceProfiles
 import org.junit.Assert.assertEquals
@@ -220,6 +221,7 @@ class SettingsAssistantApplierTest {
           isVirtual = true,
         )
       )
+    prefs.edit(commit = true) { putBoolean(SpatialAudio.PREF_3D, true) }
     val before = SoundThemes.activeId(prefs)
     val target = installed.first { it.id != before }.id
     val result =
@@ -229,8 +231,10 @@ class SettingsAssistantApplierTest {
         catalog,
       )
     assertEquals(target, SoundThemes.activeId(prefs))
+    assertTrue(SpatialAudio.isEnabled(prefs))
     assertNotNull(result.undoSnapshot)
     SettingsAssistantApplier.undo(context, result.undoSnapshot!!)
     assertEquals(before, SoundThemes.activeId(prefs))
+    assertTrue(SpatialAudio.isEnabled(prefs))
   }
 }

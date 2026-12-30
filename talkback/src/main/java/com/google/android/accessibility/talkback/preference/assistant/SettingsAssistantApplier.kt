@@ -30,7 +30,6 @@ import com.google.android.accessibility.talkback.gesture.GestureLayout
 import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping
 import com.google.android.accessibility.talkback.preference.base.NumberSpeechRatePreference
 import com.google.android.accessibility.talkback.soundthemes.SoundThemes
-import com.google.android.accessibility.talkback.soundthemes.SpatialAudio
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.utils.output.FailoverTextToSpeech
 import com.google.android.accessibility.utils.output.LongNumberFormatter
@@ -52,7 +51,6 @@ internal object SettingsAssistantApplier {
     val applied = mutableListOf<AppliedChange>()
     val undoEntries = mutableListOf<UndoEntry>()
     var previousSoundThemeId: String? = null
-    var previousAudio3d: String? = null
     var previousProfileId: String? = null
     var refreshKeyCombos = false
 
@@ -69,23 +67,25 @@ internal object SettingsAssistantApplier {
             val targetId = resolveChoiceValue(descriptor, change.value) ?: continue
             val currentId = SoundThemes.activeId(defaultPrefs)
             if (currentId != targetId && SoundThemes.theme(context, targetId) != null) {
-              if (previousSoundThemeId == null) {
-                previousSoundThemeId = currentId
-                previousAudio3d = defaultPrefs.getString(SpatialAudio.PREF_3D, null)
+              val activated =
+                runCatching { SoundThemes.activate(context, defaultPrefs, targetId) }.isSuccess
+              if (activated) {
+                if (previousSoundThemeId == null) previousSoundThemeId = currentId
+                val label = descriptor.choices.firstOrNull { it.first == targetId }?.second ?: targetId
+                applied += AppliedChange(descriptor.key, descriptor.title, label)
               }
-              SoundThemes.activate(context, defaultPrefs, targetId)
-              val label = descriptor.choices.firstOrNull { it.first == targetId }?.second ?: targetId
-              applied += AppliedChange(descriptor.key, descriptor.title, label)
             }
           }
           SettingsAssistantRetriever.KEY_SETTINGS_PROFILE -> {
             val targetId = resolveChoiceValue(descriptor, change.value) ?: continue
             val currentId = SettingsProfiles.ready(context).manual()?.id.orEmpty()
             if (currentId != targetId) {
-              if (previousProfileId == null) previousProfileId = currentId
-              SettingsProfiles.switchTo(context, targetId) {}
-              val label = descriptor.choices.firstOrNull { it.first == targetId }?.second ?: targetId
-              applied += AppliedChange(descriptor.key, descriptor.title, label)
+              val switched = runCatching { SettingsProfiles.switchTo(context, targetId) {} }.isSuccess
+              if (switched) {
+                if (previousProfileId == null) previousProfileId = currentId
+                val label = descriptor.choices.firstOrNull { it.first == targetId }?.second ?: targetId
+                applied += AppliedChange(descriptor.key, descriptor.title, label)
+              }
             }
           }
         }
@@ -195,7 +195,6 @@ internal object SettingsAssistantApplier {
         UndoSnapshot(
           entries = undoEntries,
           previousSoundThemeId = previousSoundThemeId,
-          previousAudio3d = previousAudio3d,
           previousProfileId = previousProfileId,
           refreshKeyCombos = refreshKeyCombos,
         )
@@ -227,7 +226,7 @@ internal object SettingsAssistantApplier {
           is Long -> editor.putLong(entry.key, v)
           is Float -> editor.putFloat(entry.key, v)
           is String -> editor.putString(entry.key, v)
-          is Set<*> -> editor.putStringSet(entry.key, HashSet(v as Set<String>))
+          is Set<*> -> editor.putStringSet(entry.key, HashSet(v.mapNotNull { it?.toString() }))
           else -> editor.remove(entry.key)
         }
       }
@@ -235,14 +234,11 @@ internal object SettingsAssistantApplier {
     editors.values.forEach { it.commit() }
 
     snapshot.previousSoundThemeId?.let { prevTheme ->
-      SoundThemes.activate(context, defaultPrefs, prevTheme, saveCurrent = false)
-      snapshot.previousAudio3d?.let { audio3d ->
-        defaultPrefs.edit { putString(SpatialAudio.PREF_3D, audio3d) }
-      }
+      runCatching { SoundThemes.activate(context, defaultPrefs, prevTheme, saveCurrent = false) }
     }
 
     snapshot.previousProfileId?.let { prevProfile ->
-      SettingsProfiles.switchTo(context, prevProfile) {}
+      runCatching { SettingsProfiles.switchTo(context, prevProfile) {} }
     }
 
     if (snapshot.refreshKeyCombos) {

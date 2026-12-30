@@ -1,8 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_control_sounds_3d">3D ਆਡੀਓ</string>
-    <string name="pref_control_sounds_3d_headphones">ਹੈੱਡਫੋਨ ਦੇ ਨਾਲ</string>
-    <string name="pref_control_sounds_3d_always">ਹਮੇਸ਼ਾ</string>
-    <string name="pref_control_sounds_3d_never">ਕਦੇ ਨਹੀਂ, ਸਿਰਫ ਖੱਬੇ ਅਤੇ ਸੱਜੇ</string>
-    <string name="pref_control_sounds_3d_headphones_centred">ਹੈੱਡਫੋਨ ਦੇ ਨਾਲ, ਨਹੀਂ ਤਾਂ ਵਿਚਕਾਰ</string>
 </resources>

@@ -40,6 +40,7 @@ import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.ScrollView
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.widget.ImageViewCompat
 import androidx.preference.PreferenceFragmentCompat
@@ -61,7 +62,9 @@ import com.google.android.accessibility.utils.preference.BasePreferencesActivity
 import com.google.android.accessibility.utils.widget.KeyboardSafeEditText
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.google.android.libraries.accessibility.utils.log.LogUtils
 import java.util.concurrent.Executors
+import java.util.concurrent.RejectedExecutionException
 import java.util.concurrent.atomic.AtomicLong
 
 /**
@@ -82,8 +85,8 @@ internal class SettingsAssistantController(
   private var aiRequests: AiTextRequests? = null
   private var speechPerformer: SpeechRecognizerPerformer? = null
   private var dialog: Dialog? = null
-  private var cachedCatalog: List<SettingDescriptor>? = null
-  private var cachedGuide: List<GuideSection>? = null
+  @Volatile private var cachedCatalog: List<SettingDescriptor>? = null
+  @Volatile private var cachedGuide: List<GuideSection>? = null
 
   // Phone UI references (valid while dialog is showing).
   private var recyclerView: RecyclerView? = null
@@ -112,10 +115,20 @@ internal class SettingsAssistantController(
   /** Opens the assistant UI and optionally submits [initialQuery] right away. */
   fun open(initialQuery: String = "") {
     if (!fragment.isAdded || !isAiAvailable()) return
+    val activity = fragment.activity ?: return
+    if (activity.isFinishing || activity.isDestroyed) return
     val context = fragment.requireContext()
     if (dialog?.isShowing != true) {
-      dialog = if (FormFactorUtils.isAndroidWear()) buildWearDialog(context) else buildPhoneSheet(context)
-      dialog?.show()
+      val created =
+        if (FormFactorUtils.isAndroidWear()) buildWearDialog(context) else buildPhoneSheet(context)
+      try {
+        created.show()
+        dialog = created
+      } catch (e: RuntimeException) {
+        LogUtils.w(TAG, "Cannot show assistant dialog: %s", e)
+        clearViewRefs()
+        return
+      }
     }
     refreshUi()
     val trimmed = initialQuery.trim()
@@ -537,7 +550,7 @@ internal class SettingsAssistantController(
     isLoading = true
     refreshUi()
 
-    worker.execute {
+    runInWorker(requestGen, trimmed) {
       val catalog = cachedCatalog ?: SettingsAssistantRetriever.buildCatalog(context).also { cachedCatalog = it }
       val guide = cachedGuide ?: SettingsAssistantRetriever.loadGuideSections(context).also { cachedGuide = it }
       val matchedSettings = SettingsAssistantRetriever.retrieveSettings(catalog, trimmed)
@@ -557,6 +570,47 @@ internal class SettingsAssistantController(
         sendPrompt(requestGen, trimmed, catalog, guide, prompt, allowRetry = true)
       }
     }
+  }
+
+  private fun runInWorker(requestGen: Long, query: String, task: () -> Unit) {
+    if (worker.isShutdown) {
+      showWorkerFailure(query)
+      return
+    }
+    try {
+      worker.execute {
+        try {
+          task()
+        } catch (_: InterruptedException) {
+          Thread.currentThread().interrupt()
+        } catch (t: Throwable) {
+          LogUtils.e(TAG, t, "Assistant worker failed")
+          mainHandler.post {
+            if (requestGen == generation && fragment.isAdded) {
+              showWorkerFailure(query)
+            }
+          }
+        }
+      }
+    } catch (_: RejectedExecutionException) {
+      showWorkerFailure(query)
+    }
+  }
+
+  private fun showWorkerFailure(query: String) {
+    val context = fragment.context ?: return
+    isLoading = false
+    val errText = context.getString(R.string.settings_assistant_no_match_error)
+    messages +=
+      AssistantMessage(
+        id = nextId.getAndIncrement(),
+        isUser = false,
+        text = errText,
+        isError = true,
+        retryQuery = query,
+      )
+    refreshUi()
+    announce(errText)
   }
 
   private fun sendPrompt(
@@ -602,7 +656,7 @@ internal class SettingsAssistantController(
       if (allowRetry && parsed.lookupTerms.isNotEmpty() && parsed.changes.isEmpty()) {
         val combined = "$query ${parsed.lookupTerms.joinToString(" ")}"
         val historyBefore = messages.dropLast(1)
-        worker.execute {
+        runInWorker(requestGen, query) {
           val retrySettings = SettingsAssistantRetriever.retrieveSettings(catalog, combined)
           val retryGuide = SettingsAssistantRetriever.retrieveGuide(guide, combined)
           val retryPrompt =
@@ -731,6 +785,7 @@ internal class SettingsAssistantController(
 
               override fun onFeedbackEvent(eventId: Int) {
                 mainHandler.post {
+                  val currentContext = fragment.context
                   when (eventId) {
                     SpeechRecognizerPerformer.SpeechRecognizerRequester.EVENT_START_LISTENING -> {
                       isListening = true
@@ -743,13 +798,13 @@ internal class SettingsAssistantController(
                     SpeechRecognizerPerformer.SpeechRecognizerRequester.EVENT_MIC_PERMISSION_NOT_GRANTED -> {
                       isListening = false
                       refreshUi()
-                      announce(context.getString(R.string.settings_assistant_mic_permission_needed))
+                      announce(currentContext?.getString(R.string.settings_assistant_mic_permission_needed))
                     }
                     SpeechRecognizerPerformer.SpeechRecognizerRequester.EVENT_PLATFORM_NOT_SUPPORT,
                     SpeechRecognizerPerformer.SpeechRecognizerRequester.EVENT_FEATURE_UNAVAILABLE -> {
                       isListening = false
                       refreshUi()
-                      announce(context.getString(R.string.settings_assistant_voice_unavailable))
+                      announce(currentContext?.getString(R.string.settings_assistant_voice_unavailable))
                     }
                   }
                 }
@@ -759,14 +814,20 @@ internal class SettingsAssistantController(
                 mainHandler.post {
                   isListening = false
                   refreshUi()
-                  announce(context.getString(R.string.settings_assistant_voice_error))
+                  announce(fragment.context?.getString(R.string.settings_assistant_voice_error))
                 }
               }
             }
           )
           speechPerformer = p
         }
-    performer.doListening()
+    try {
+      performer.doListening()
+    } catch (e: RuntimeException) {
+      LogUtils.w(TAG, "Voice input failed to start: %s", e)
+      isListening = false
+      refreshUi()
+    }
   }
 
   private fun stopListening() {
@@ -1015,10 +1076,16 @@ internal class SettingsAssistantController(
 
   private fun resolveColor(context: Context, attr: Int): Int {
     val tv = TypedValue()
-    return if (context.theme.resolveAttribute(attr, tv, true)) {
-      if (tv.resourceId != 0) context.getColor(tv.resourceId) else tv.data
-    } else {
-      0xFF000000.toInt()
+    if (!context.theme.resolveAttribute(attr, tv, true)) return 0xFF000000.toInt()
+    if (tv.resourceId == 0) return tv.data
+    return try {
+      ContextCompat.getColor(context, tv.resourceId)
+    } catch (_: RuntimeException) {
+      try {
+        ContextCompat.getColorStateList(context, tv.resourceId)?.defaultColor ?: 0xFF000000.toInt()
+      } catch (_: RuntimeException) {
+        0xFF000000.toInt()
+      }
     }
   }
 
@@ -1030,6 +1097,7 @@ internal class SettingsAssistantController(
   }
 
   companion object {
+    private const val TAG = "SettingsAssistant"
     private const val VOICE_MAX_MS = 15_000
   }
 }

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_sound_themes">Tema suara</string>
-    <string name="summary_pref_sound_themes">Pilih tema suara, ganti suara, dan atur audio 3D.</string>
+    <string name="summary_pref_sound_themes">Pilih tema suara atau ganti suara dengan file Anda sendiri.</string>
     <string name="sound_themes_installed_category">Tema terinstal</string>
     <string name="sound_theme_backtalk">Karsa</string>
     <string name="sound_theme_backtalk_description">Suara dan getaran bawaan Karsa, serta suara Anda sendiri.</string>

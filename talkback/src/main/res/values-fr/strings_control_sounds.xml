@@ -1,8 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_control_sounds_3d">Audio 3D</string>
-    <string name="pref_control_sounds_3d_headphones">Avec un casque ou des écouteurs</string>
-    <string name="pref_control_sounds_3d_always">Toujours</string>
-    <string name="pref_control_sounds_3d_never">Jamais, uniquement gauche et droite</string>
-    <string name="pref_control_sounds_3d_headphones_centred">Avec un casque, sinon au centre</string>
 </resources>

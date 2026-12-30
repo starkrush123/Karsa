@@ -30,6 +30,7 @@ import android.view.View
 import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.talkback.recognition.LiveRecognition
 import java.util.concurrent.Executors
+import java.util.concurrent.RejectedExecutionException
 import kotlin.math.PI
 import kotlin.math.sin
 
@@ -173,69 +174,74 @@ internal class CameraFeedbackController(private val context: Context) {
   private val activeTracks = java.util.Collections.synchronizedList(ArrayList<AudioTrack>())
 
   private fun playTone(freqHz: Double, durationMs: Int, amplitude: Double) {
-    toneExecutor.execute {
-      val sampleRate = 24_000
-      val count = (sampleRate * durationMs) / 1000
-      val samples = ShortArray(count)
-      for (i in 0 until count) {
-        val env =
-          when {
-            i < count / 10 -> i.toDouble() / (count / 10).coerceAtLeast(1)
-            i > count * 8 / 10 -> (count - i).toDouble() / (count * 2 / 10).coerceAtLeast(1)
-            else -> 1.0
-          }
-        samples[i] = (sin(2.0 * PI * freqHz * i / sampleRate) * Short.MAX_VALUE * amplitude * env).toInt().toShort()
-      }
-      var track: AudioTrack? = null
-      try {
-        // Bound concurrent tracks so rapid alignment updates cannot leak AudioTrack handles.
-        while (activeTracks.size >= 4) {
-          runCatching { activeTracks.removeAt(0).release() }
-        }
-        val built =
-          AudioTrack.Builder()
-            .setAudioAttributes(
-              AudioAttributes.Builder()
-                .setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
-                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                .build()
-            )
-            .setAudioFormat(
-              AudioFormat.Builder()
-                .setSampleRate(sampleRate)
-                .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-                .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
-                .build()
-            )
-            .setBufferSizeInBytes(samples.size * 2)
-            .setTransferMode(AudioTrack.MODE_STATIC)
-            .build()
-        track = built
-        built.write(samples, 0, samples.size)
-        activeTracks.add(built)
-        val releaseTask = Runnable {
-          if (activeTracks.remove(built)) runCatching { built.release() }
-        }
-        built.setNotificationMarkerPosition(count)
-        built.setPlaybackPositionUpdateListener(
-          object : AudioTrack.OnPlaybackPositionUpdateListener {
-            override fun onMarkerReached(t: AudioTrack) {
-              mainHandler.post(releaseTask)
+    if (toneExecutor.isShutdown) return
+    try {
+      toneExecutor.execute {
+        val sampleRate = 24_000
+        val count = (sampleRate * durationMs) / 1000
+        val samples = ShortArray(count)
+        for (i in 0 until count) {
+          val env =
+            when {
+              i < count / 10 -> i.toDouble() / (count / 10).coerceAtLeast(1)
+              i > count * 8 / 10 -> (count - i).toDouble() / (count * 2 / 10).coerceAtLeast(1)
+              else -> 1.0
             }
+          samples[i] = (sin(2.0 * PI * freqHz * i / sampleRate) * Short.MAX_VALUE * amplitude * env).toInt().toShort()
+        }
+        var track: AudioTrack? = null
+        try {
+          // Bound concurrent tracks so rapid alignment updates cannot leak AudioTrack handles.
+          while (activeTracks.size >= 4) {
+            runCatching { activeTracks.removeAt(0).release() }
+          }
+          val built =
+            AudioTrack.Builder()
+              .setAudioAttributes(
+                AudioAttributes.Builder()
+                  .setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
+                  .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                  .build()
+              )
+              .setAudioFormat(
+                AudioFormat.Builder()
+                  .setSampleRate(sampleRate)
+                  .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                  .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                  .build()
+              )
+              .setBufferSizeInBytes(samples.size * 2)
+              .setTransferMode(AudioTrack.MODE_STATIC)
+              .build()
+          track = built
+          built.write(samples, 0, samples.size)
+          activeTracks.add(built)
+          val releaseTask = Runnable {
+            if (activeTracks.remove(built)) runCatching { built.release() }
+          }
+          built.setNotificationMarkerPosition(count)
+          built.setPlaybackPositionUpdateListener(
+            object : AudioTrack.OnPlaybackPositionUpdateListener {
+              override fun onMarkerReached(t: AudioTrack) {
+                mainHandler.post(releaseTask)
+              }
 
-            override fun onPeriodicNotification(t: AudioTrack) {}
-          },
-          mainHandler,
-        )
-        built.play()
-        // Fallback release if the HAL drops the marker callback.
-        mainHandler.postDelayed(releaseTask, (durationMs + 250).toLong())
-      } catch (_: Throwable) {
-        track?.let {
-          activeTracks.remove(it)
-          runCatching { it.release() }
+              override fun onPeriodicNotification(t: AudioTrack) {}
+            },
+            mainHandler,
+          )
+          built.play()
+          // Fallback release if the HAL drops the marker callback.
+          mainHandler.postDelayed(releaseTask, (durationMs + 250).toLong())
+        } catch (_: Throwable) {
+          track?.let {
+            activeTracks.remove(it)
+            runCatching { it.release() }
+          }
         }
       }
+    } catch (_: RejectedExecutionException) {
+      // Camera feedback may still post while the activity is releasing.
     }
   }
 

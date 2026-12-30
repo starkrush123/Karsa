@@ -190,6 +190,21 @@ class GestureLayoutTest {
   }
 
   @Test
+  fun oneFingerTripleTapDefaultsToLongPressAcrossAllLayouts() {
+    val tripleTapKey = context.getString(R.string.pref_shortcut_1finger_3tap_key)
+    val longPress = context.getString(R.string.shortcut_value_perform_long_click_action)
+    assertEquals(longPress, context.getString(R.string.pref_shortcut_1finger_3tap_default))
+    for (layout in GestureLayout.LAYOUTS) {
+      GestureLayout.select(prefs, layout)
+      assertEquals(
+        layout,
+        longPress,
+        GestureLayout.read(context, prefs, tripleTapKey, context.getString(R.string.pref_shortcut_1finger_3tap_default)),
+      )
+    }
+  }
+
+  @Test
   fun positionInListAndTable() {
     assertEquals("Item 3 of 10", ItemPosition.text(context, 2, 0, 10, 1))
     assertEquals("Item 2 of 5", ItemPosition.text(context, 0, 1, 1, 5))

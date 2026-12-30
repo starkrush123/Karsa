@@ -517,8 +517,8 @@ object SoundThemes {
   }
 
   /**
-   * Puts the theme [id] in use, with its settings. Unless [saveCurrent] is false, the settings of
-   * the theme in use until now are saved to it first.
+   * Puts the theme [id] in use. Unless [saveCurrent] is false, the current theme is validated
+   * first.
    */
   @JvmStatic
   @JvmOverloads
@@ -530,28 +530,17 @@ object SoundThemes {
   ) {
     if (saveCurrent) saveSettings(context, prefs)
     val theme = theme(context, id) ?: return
-    val manifest = theme.manifest
     prefs
       .edit()
       .putString(PREF_ACTIVE, theme.id)
-      .putString(
-        SpatialAudio.PREF_3D,
-        manifest.audio3d ?: SpatialAudio.VALUE_3D_WITH_HEADPHONES,
-      )
       .putLong(PREF_CHANGED, System.currentTimeMillis())
       .apply()
   }
 
+  /** Validates the edited theme without overwriting global 3D audio settings. */
   @JvmStatic
   fun saveSettings(context: Context, prefs: SharedPreferences) {
-    val theme = edited(context, prefs)
-    val manifest =
-      theme.manifest.copy(
-        audio3d =
-          if (isDraft(theme.id) && !prefs.contains(SpatialAudio.PREF_3D))
-            theme.manifest.audio3d else prefs.getString(SpatialAudio.PREF_3D, SpatialAudio.VALUE_3D_WITH_HEADPHONES),
-      )
-    if (manifest != theme.manifest) write(theme.copy(manifest = manifest))
+    edited(context, prefs)
   }
 
   /** An unpublished theme kept separate from the active theme. */

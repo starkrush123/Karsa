@@ -25,6 +25,7 @@ import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.talkback.gesture.SyntheticTouches
 import com.google.android.accessibility.talkback.macros.PassThroughTouch
 import com.google.android.accessibility.talkback.macros.TouchSegment
+import com.google.android.libraries.accessibility.utils.device.ScreenUtils
 
 /** Computes drag vectors and dispatches synthetic taps/drags underneath the overlay. */
 object ScreenRecognitionTouchBridge {
@@ -75,19 +76,12 @@ object ScreenRecognitionTouchBridge {
 
   fun tap(service: TalkBackService, point: PointF, onDone: (Boolean) -> Unit) {
     val duration = ViewConfiguration.getTapTimeout().toLong().coerceAtLeast(40L)
-    if (SyntheticTouches.isAvailable()) {
-      val path = Path().apply { moveTo(point.x, point.y) }
-      val gesture =
-        GestureDescription.Builder()
-          .addStroke(GestureDescription.StrokeDescription(path, 0L, duration))
-          .build()
-      val sent = SyntheticTouches.dispatch(service, gesture, duration) { onDone(true) }
-      if (sent) return
-    }
-    val segment = TouchSegment(point.x, point.y, point.x, point.y, duration, false)
-    if (!PassThroughTouch.perform(service, listOf(segment), stopped = { false }, done = onDone)) {
-      onDone(false)
-    }
+    dispatchSinglePoint(service, clampPoint(service, point), duration, onDone)
+  }
+
+  fun longPress(service: TalkBackService, point: PointF, onDone: (Boolean) -> Unit) {
+    val duration = (ViewConfiguration.getLongPressTimeout().toLong() * 2L).coerceAtLeast(600L)
+    dispatchSinglePoint(service, clampPoint(service, point), duration, onDone)
   }
 
   fun drag(
@@ -96,24 +90,67 @@ object ScreenRecognitionTouchBridge {
     durationMs: Long = DRAG_DURATION_MS,
     onDone: (Boolean) -> Unit,
   ) {
+    val start = clampPoint(service, PointF(vector.startX, vector.startY))
+    val end = clampPoint(service, PointF(vector.endX, vector.endY))
+    val segment = TouchSegment(start.x, start.y, end.x, end.y, durationMs, false)
     if (SyntheticTouches.isAvailable()) {
       val path =
         Path().apply {
-          moveTo(vector.startX, vector.startY)
-          lineTo(vector.endX, vector.endY)
+          moveTo(start.x, start.y)
+          lineTo(end.x, end.y)
         }
       val gesture =
         GestureDescription.Builder()
           .addStroke(GestureDescription.StrokeDescription(path, 0L, durationMs))
           .build()
-      val sent = SyntheticTouches.dispatch(service, gesture, durationMs) { onDone(true) }
+      val sent =
+        SyntheticTouches.dispatchWithResult(service, gesture, durationMs) { completed ->
+          if (completed) onDone(true)
+          else if (!PassThroughTouch.perform(service, listOf(segment), stopped = { false }, done = onDone)) {
+            onDone(false)
+          }
+        }
       if (sent) return
     }
-    val segment =
-      TouchSegment(vector.startX, vector.startY, vector.endX, vector.endY, durationMs, false)
     if (!PassThroughTouch.perform(service, listOf(segment), stopped = { false }, done = onDone)) {
       onDone(false)
     }
+  }
+
+  private fun dispatchSinglePoint(
+    service: TalkBackService,
+    point: PointF,
+    durationMs: Long,
+    onDone: (Boolean) -> Unit,
+  ) {
+    val segment = TouchSegment(point.x, point.y, point.x, point.y, durationMs, false)
+    if (SyntheticTouches.isAvailable()) {
+      val path = Path().apply { moveTo(point.x, point.y) }
+      val gesture =
+        GestureDescription.Builder()
+          .addStroke(GestureDescription.StrokeDescription(path, 0L, durationMs))
+          .build()
+      val sent =
+        SyntheticTouches.dispatchWithResult(service, gesture, durationMs) { completed ->
+          if (completed) onDone(true)
+          else if (!PassThroughTouch.perform(service, listOf(segment), stopped = { false }, done = onDone)) {
+            onDone(false)
+          }
+        }
+      if (sent) return
+    }
+    if (!PassThroughTouch.perform(service, listOf(segment), stopped = { false }, done = onDone)) {
+      onDone(false)
+    }
+  }
+
+  private fun clampPoint(service: TalkBackService, point: PointF): PointF {
+    val size = ScreenUtils.getRealScreenSize(service)
+    if (size.x <= 0 || size.y <= 0) return point
+    return PointF(
+      point.x.coerceIn(0f, (size.x - 1).toFloat()),
+      point.y.coerceIn(0f, (size.y - 1).toFloat()),
+    )
   }
 
   fun scroll(

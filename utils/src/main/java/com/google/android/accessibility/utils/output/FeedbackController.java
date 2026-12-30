@@ -69,6 +69,9 @@ public class FeedbackController {
   /** The path of a sound that plays nothing, as in a theme's "none". */
   public static final String NO_SOUND = "none";
 
+  /** Positioned sounds are played centred with no panning or 3D processing. */
+  public static final int SPATIAL_OFF = 4;
+
   /** Positioned sounds are panned between the left and right speakers. */
   public static final int SPATIAL_STEREO = 0;
 
@@ -194,7 +197,7 @@ public class FeedbackController {
   private final @NonNull HashMap<Integer, Long> resIdToLastPlayUptimeMillisec = new HashMap<>();
 
   /** How sounds with a position on the screen are played, one of the {@code SPATIAL_} values. */
-  private int mSpatialMode = SPATIAL_3D_WITH_HEADPHONES;
+  private int mSpatialMode = SPATIAL_OFF;
 
   /** Created the first time a sound is played in 3D. */
   private @Nullable SpatialSoundPlayer mSpatialSoundPlayer;
@@ -540,7 +543,7 @@ public class FeedbackController {
         mSpatialSoundPlayer = new SpatialSoundPlayer(mContext);
       }
       mSpatialSoundPlayer.play(resId, customSoundPath(resId), x, y, adjustedVolume);
-    } else if (mSpatialMode == SPATIAL_3D_WITH_HEADPHONES_CENTRED) {
+    } else if (mSpatialMode == SPATIAL_OFF || mSpatialMode == SPATIAL_3D_WITH_HEADPHONES_CENTRED) {
       playFromPool(resId, rate, adjustedVolume, adjustedVolume);
     } else {
       // Full volume in the middle, fading out of the far speaker towards either edge.
@@ -970,8 +973,8 @@ public class FeedbackController {
   /**
    * Sets how sounds with a place on the screen are played.
    *
-   * @param mode {@link #SPATIAL_STEREO}, {@link #SPATIAL_3D}, {@link #SPATIAL_3D_WITH_HEADPHONES}
-   *     or {@link #SPATIAL_3D_WITH_HEADPHONES_CENTRED}.
+   * @param mode {@link #SPATIAL_OFF}, {@link #SPATIAL_STEREO}, {@link #SPATIAL_3D}, {@link
+   *     #SPATIAL_3D_WITH_HEADPHONES} or {@link #SPATIAL_3D_WITH_HEADPHONES_CENTRED}.
    */
   public void setSpatialMode(int mode) {
     mSpatialMode = mode;

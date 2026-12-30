@@ -19,28 +19,36 @@ package com.google.android.accessibility.talkback.soundthemes
 import com.google.android.accessibility.talkback.directtouch.FakeSharedPreferences
 import com.google.android.accessibility.utils.output.FeedbackController
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SpatialAudioTest {
   private val prefs = FakeSharedPreferences()
 
   @Test
-  fun threeDWithHeadphonesByDefault() {
-    assertEquals(
-      FeedbackController.SPATIAL_3D_WITH_HEADPHONES,
-      SpatialAudio.spatialMode(prefs),
-    )
-    prefs.edit().putString(SpatialAudio.PREF_3D, SpatialAudio.VALUE_3D_ALWAYS).apply()
+  fun offByDefaultAndFull3dWhenEnabled() {
+    assertFalse(SpatialAudio.isEnabled(prefs))
+    assertEquals(FeedbackController.SPATIAL_OFF, SpatialAudio.spatialMode(prefs))
+    prefs.edit().putBoolean(SpatialAudio.PREF_3D, true).apply()
+    assertTrue(SpatialAudio.isEnabled(prefs))
     assertEquals(FeedbackController.SPATIAL_3D, SpatialAudio.spatialMode(prefs))
-    prefs.edit().putString(SpatialAudio.PREF_3D, SpatialAudio.VALUE_3D_NEVER).apply()
-    assertEquals(FeedbackController.SPATIAL_STEREO, SpatialAudio.spatialMode(prefs))
-    prefs
-      .edit()
-      .putString(SpatialAudio.PREF_3D, SpatialAudio.VALUE_3D_WITH_HEADPHONES_CENTRED)
-      .apply()
-    assertEquals(
-      FeedbackController.SPATIAL_3D_WITH_HEADPHONES_CENTRED,
-      SpatialAudio.spatialMode(prefs),
-    )
+    prefs.edit().putBoolean(SpatialAudio.PREF_3D, false).apply()
+    assertEquals(FeedbackController.SPATIAL_OFF, SpatialAudio.spatialMode(prefs))
+  }
+
+  @Test
+  fun migrateDefaultOffForcesOffOnceAndPreservesLaterManualEnable() {
+    prefs.edit().putString(SpatialAudio.LEGACY_PREF_3D, "always").apply()
+    SpatialAudio.migrateDefaultOff(prefs)
+    assertFalse(prefs.contains(SpatialAudio.LEGACY_PREF_3D))
+    assertFalse(SpatialAudio.isEnabled(prefs))
+    assertTrue(prefs.getBoolean(SpatialAudio.PREF_3D_MIGRATED_OFF, false))
+    assertEquals(FeedbackController.SPATIAL_OFF, SpatialAudio.spatialMode(prefs))
+
+    prefs.edit().putBoolean(SpatialAudio.PREF_3D, true).apply()
+    SpatialAudio.migrateDefaultOff(prefs)
+    assertTrue(SpatialAudio.isEnabled(prefs))
+    assertEquals(FeedbackController.SPATIAL_3D, SpatialAudio.spatialMode(prefs))
   }
 }

@@ -17,6 +17,7 @@
 package com.google.android.accessibility.talkback.preference.assistant
 
 import android.os.Bundle
+import com.google.android.accessibility.talkback.soundthemes.SpatialAudio
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -39,6 +40,7 @@ class SettingsAssistantRetrieverTest {
     assertTrue(SettingsAssistantRetriever.isBlockedKey("pref_cloud_account_reset_password"))
     assertTrue(SettingsAssistantRetriever.isBlockedKey("remote_secret_token"))
     assertTrue(SettingsAssistantRetriever.isBlockedKey("migration_done"))
+    assertTrue(SettingsAssistantRetriever.isBlockedKey(SpatialAudio.PREF_3D_MIGRATED_OFF))
     assertFalse(SettingsAssistantRetriever.isBlockedKey("pref_speak_password_characters"))
     assertFalse(SettingsAssistantRetriever.isBlockedKey("pref_ai_dictation"))
     assertFalse(SettingsAssistantRetriever.isBlockedKey("pref_ai_actions_included_key"))
@@ -89,11 +91,12 @@ class SettingsAssistantRetrieverTest {
       Intro paragraph explaining speech options in Karsa clearly.
 
       ### Change speech rate {#speech-rate}
-      Move the Speech rate slider or use reading controls to speak slower or faster.
+      Move the [Speech rate](#speech-rate) slider or use reading controls to speak slower or faster.
       """.trimIndent()
     val sections = SettingsAssistantRetriever.parseMarkdownSections("06-speech.md", markdown, limit = 10)
     assertEquals(2, sections.size)
     assertEquals("Change speech rate", sections[1].title)
+    assertTrue(sections[1].body.contains("Speech rate slider"))
 
     val history =
       (1..12).flatMap { i ->

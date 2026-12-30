@@ -1,6 +1,6 @@
 ## Sound, vibration and audio output {#sound}
 
-Karsa plays a sound and a vibration for actions and events, such as moving focus, activating an item, scrolling and opening a window. **Sound and vibration** in Karsa settings turns sounds and vibrations on and off, sets their volume and strength, and holds sound themes and 3D audio. **Audio output** sets where speech and sounds play, at which volume, and what happens to other audio and to calls while Karsa is on.
+Karsa plays a sound and a vibration for actions and events, such as moving focus, activating an item, scrolling and opening a window. **Sound and vibration** in Karsa settings turns sounds, vibrations and 3D audio on and off, sets their volume and strength, and holds sound themes. **Audio output** sets where speech and sounds play, at which volume, and what happens to other audio and to calls while Karsa is on.
 
 For the speech engine, voices, speech rate, speech volume and voice effects, see [](#speech). For the volume keys and **Volume change feedback**, see [](#buttons).
 
@@ -12,7 +12,8 @@ The **Sounds** group of **Sound and vibration** has these settings:
 
 - **Sound feedback**: plays the Karsa sounds. On by default. With it off, vibrations still play.
 - **Sound feedback volume**: the volume of the sounds, from 5 to 100 percent in steps of 5. The default is 50 percent.
-- **Sound themes**: opens the installed sound themes and 3D audio. See [](#sound-themes).
+- **Sound themes**: opens the installed sound themes. See [](#sound-themes).
+- **3D audio**: plays focus and list sounds in 3D space based on item position. Off by default. See [](#sound-3d-audio).
 - **Actions available sound**: when the **Actions available** sound plays: **Off**, the default, **When the item gets focus**, or **After the item is spoken**. See [](#sound-actions-available).
 
 The **Turn sound feedback (earcons) on or off** keyboard shortcut turns **Sound feedback** on or off. See [](#appendix-keyboard-shortcuts).
@@ -114,7 +115,7 @@ The **Vibrations** list also has switches for vibrations without a sound: **Anno
 
 ### Sound themes {#sound-themes}
 
-A sound theme is a set of sounds and vibrations that replace the built-in ones. Each theme also has its own **3D audio** setting. The built-in sounds are the **Karsa** theme, which can't be removed.
+A sound theme is a set of sounds and vibrations that replace the built-in ones. The built-in sounds are the **Karsa** theme, which can't be removed.
 
 The built-in **VoiceOver** theme gives you a light tap as focus moves. You feel a firmer tap on buttons and a distinct double tap at a boundary or when an action fails.
 
@@ -122,7 +123,7 @@ The built-in **VoiceOver** theme gives you a light tap as focus moves. You feel 
 
 - **Create new theme**: makes a new theme. See [](#sound-themes-create).
 - **Installed themes**: each installed theme. The theme in use shows "In use" in its summary.
-- **Settings of** and the name of the theme in use: the 3D audio setting and the sound list of the theme. See [](#sound-3d-audio) and [](#sound-themes-replace).
+- **Settings of** and the name of the theme in use: **Sounds**, the sound list of the theme. See [](#sound-themes-replace).
 - **Install a theme**: **From a file**, **From a link** and **From a source**. See [](#sound-themes-install).
 
 #### Install a sound theme {#sound-themes-install}
@@ -143,7 +144,7 @@ Note: Watches have no file picker. On a watch, install themes from a link. **Fro
 1. Go to **Sound and vibration** > **Sound themes**.
 2. Under **Installed themes**, choose a theme.
 3. Choose one of these:
-   - **Use this theme**: switches to the theme, with its own 3D audio setting.
+   - **Use this theme**: switches to the theme.
    - **About this theme**: shows the author, the description, the number of sounds and vibrations, the license and the website.
    - **Save as a theme file**: saves the theme as a ZIP file that you can share.
    - **Remove**: removes the theme. Not available for the **Karsa** theme.
@@ -185,7 +186,7 @@ If the folder is removed or Karsa can no longer read it, the folder picker opens
 2. Choose **Create new theme**.
 3. Enter a **Name**. A name must be different from the names of installed themes. **Description**, **Author** and **Website** are optional.
 4. Choose **OK**. The theme opens in a list of its sounds.
-5. Set **3D audio**, and choose a sound file for each sound you want to replace.
+5. Choose a sound file for each sound you want to replace.
 6. Choose **Save** to save the theme and use it, or **Save as a theme file** to save it as a ZIP file without using it.
 
 To leave without saving, go back and choose **Discard**. **Keep editing** returns to the theme.
@@ -196,21 +197,17 @@ A theme file is a ZIP file with a `theme.json` file and the sound files, in the 
 
 - Name each sound file after the sound it replaces, with the extension of its format, such as `focus.wav` or `tick.ogg`. The dialog of each sound in **Sounds** shows its file name. A theme needs only the sounds it changes.
 - WAV, OGG, MP3, FLAC, M4A, AAC and Opus files work, up to 5 MB each and 50 MB for the theme. A file Android can't play is left out at installation.
-- `theme.json` can set the name, author, description, license and website of the theme, its 3D audio setting, sounds set to no sound, and vibrations. A vibration can have up to three forms, for the three vibration types.
+- `theme.json` can set the name, author, description, license and website of the theme, sounds set to no sound, and vibrations. A vibration can have up to three forms, for the three vibration types.
 - License and readme files, such as `LICENSE.txt` or `README.md`, are kept with the theme. Other files are left out.
 
 For the complete file format, with every sound and vibration name, see [Sound themes](https://github.com/starkrush123/Karsa/blob/master/themes.md).
 
 ### 3D audio {#sound-3d-audio}
 
-Open **Sound themes** and choose **3D audio** under the current theme. Focus and list sounds follow the position of the focused item. With 3D audio, you can hear whether an item is near the top or bottom of the screen.
+Open **Sound and vibration** and turn **3D audio** on or off. **3D audio** is off by default.
 
-**3D audio** has these options:
-
-- **With headphones**: the default. 3D audio plays when Karsa audio goes to wired or USB headphones, a Bluetooth headset or headphones, or hearing aids. On Android 13 and later, Karsa checks where its audio plays, so a connected Bluetooth speaker or car that doesn't play Karsa audio doesn't count. On earlier versions, any connected headphones count.
-- **Always**: 3D audio also on the phone speaker.
-- **Never, only left and right**: the sounds move only between left and right.
-- **With headphones, centred otherwise**: 3D audio with headphones, as **With headphones**. On the phone speaker and other outputs, the sounds play from the centre, without moving between left and right.
+- When off, focus and list sounds play normally from the centre without left-to-right panning or 3D processing.
+- When on, focus and list sounds play in 3D space across both speakers and headphones, so you can hear where an item sits on the screen from left to right and from top to bottom.
 
 ### Audio output settings {#sound-audio-output}
 

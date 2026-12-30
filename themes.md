@@ -1,7 +1,6 @@
 # Sound themes
 
-A sound theme is a set of sounds and vibrations that replace Karsa's own, with its own settings
-for 3D audio. Install as many as you like and switch between them. Karsa's
+A sound theme is a set of sounds and vibrations that replace Karsa's own. Install as many as you like and switch between them. Karsa's
 own sounds are the **Karsa** theme, which is always there.
 
 Sound themes are in Karsa settings, under **Sound and vibration** > **Sound themes**.
@@ -37,11 +36,8 @@ use it, to read about it, to save it as a theme file, or to remove it.
 
 Under **Settings of** the theme in use:
 
-*   **3D audio** positions focus and list sounds with headphones, always, never, or with headphones and centred otherwise.
 *   **Sounds** lists every sound, where you can replace any of them with a sound file of your own,
     preview it, or go back to Karsa's sound.
-
-Each theme stores its own **3D audio** setting in `theme.json`.
 
 To replace a few sounds without installing anything, use **Sounds** with the Karsa theme in use.
 To share your sounds, select the theme and choose **Save as a theme file**.
@@ -52,8 +48,7 @@ Choose **Create new theme** above the installed themes. Enter a **Name**, and op
 **Description**, **Author**, and **Website**, then choose **OK**. **Cancel** leaves your themes
 unchanged. Names must be different from an installed theme.
 
-The new theme opens in the sound editor. Choose your sounds and the 3D audio
-settings. **Save**, at the top, saves the theme and puts it in use. **Save as a theme file** opens the system
+The new theme opens in the sound editor. Choose your sounds. **Save**, at the top, saves the theme and puts it in use. **Save as a theme file** opens the system
 file picker so you can choose a filename and location; exporting alone does not put the theme in
 use. Back or Navigate up asks before discarding the draft.
 
@@ -116,7 +111,7 @@ Every field is optional.
 | `description` | A sentence or two about it. |
 | `license` | The license of the sounds, such as `GPL-2.0` or `CC0-1.0`. Include its text in the theme too. |
 | `website` | Where to find out more, or get updates. |
-| `settings.3d_audio` | `"headphones"`, `"always"`, `"never"` or `"headphones_centred"`: when focus and list sounds play in 3D. `"headphones_centred"` plays them in 3D with headphones and from the centre otherwise. Without it, `"headphones"`. |
+| `settings.3d_audio` | Optional legacy field (`"headphones"`, `"always"`, `"never"` or `"headphones_centred"`). Accepted for theme file compatibility and ignored; 3D audio is now controlled globally under **Sound and vibration** > **3D audio**. |
 | `sounds` | Settings for sounds by event name, such as `"scroll_tone": "none"` to play no sound for an event. |
 | `vibrations` | The theme's own vibrations, by the name of the sound they play with. See below. |
 

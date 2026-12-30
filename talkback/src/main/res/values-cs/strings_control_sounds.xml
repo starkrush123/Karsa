@@ -2,9 +2,4 @@
 <resources>
     <!-- Karsa-specific Czech translations for control sounds and 3D audio. -->
     <string name="title_pref_control_sounds_3d">3D zvuk</string>
-    <string name="pref_control_sounds_3d_headphones">Se sluchátky</string>
-    <string name="pref_control_sounds_3d_always">Vždy</string>
-    <string name="pref_control_sounds_3d_never">Nikdy, pouze vlevo a vpravo</string>
-
-    <string name="pref_control_sounds_3d_headphones_centred">Se sluchátky, jinak uprostřed</string>
 </resources>

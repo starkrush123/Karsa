@@ -74,7 +74,6 @@ internal data class UndoEntry(
 internal data class UndoSnapshot(
   val entries: List<UndoEntry>,
   val previousSoundThemeId: String? = null,
-  val previousAudio3d: String? = null,
   val previousProfileId: String? = null,
   val refreshKeyCombos: Boolean = false,
 )

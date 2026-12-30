@@ -1,8 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_control_sounds_3d">3D-lyd</string>
-    <string name="pref_control_sounds_3d_headphones">Med hovedtelefoner</string>
-    <string name="pref_control_sounds_3d_always">Altid</string>
-    <string name="pref_control_sounds_3d_never">Aldrig, kun venstre og højre</string>
-    <string name="pref_control_sounds_3d_headphones_centred">Med hovedtelefoner, ellers i midten</string>
 </resources>

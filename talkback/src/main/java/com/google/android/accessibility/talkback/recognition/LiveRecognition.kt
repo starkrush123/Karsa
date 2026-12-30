@@ -81,6 +81,7 @@ object LiveRecognition {
     override val lifecycle: Lifecycle get() = registry
 
     fun setActive(active: Boolean) {
+      if (registry.currentState == Lifecycle.State.DESTROYED) return
       registry.currentState = if (active) Lifecycle.State.RESUMED else Lifecycle.State.CREATED
     }
 
@@ -246,6 +247,10 @@ object LiveRecognition {
   internal fun stopHeadless(): Boolean {
     val engine = headlessEngine ?: return false
     val wasActive = engine.isActive()
+    if (Looper.myLooper() != Looper.getMainLooper()) {
+      mainHandler.post { stopHeadless() }
+      return wasActive
+    }
     engine.close()
     headlessEngine = null
     headlessLifecycle?.destroy()

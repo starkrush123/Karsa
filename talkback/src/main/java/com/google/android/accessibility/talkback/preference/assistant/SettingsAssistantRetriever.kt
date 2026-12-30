@@ -36,6 +36,7 @@ import com.google.android.accessibility.talkback.preference.search.SettingsSearc
 import com.google.android.accessibility.talkback.remote.RemotePrefs
 import com.google.android.accessibility.talkback.shizuku.ShizukuShell
 import com.google.android.accessibility.talkback.soundthemes.SoundThemes
+import com.google.android.accessibility.talkback.soundthemes.SpatialAudio
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.utils.output.FailoverTextToSpeech
 import com.google.android.accessibility.utils.output.LongNumberFormatter
@@ -91,6 +92,7 @@ internal object SettingsAssistantRetriever {
       "battery_optimization_check_done",
       "talkback_enabled_count",
       "talkback_off_timestamp",
+      SpatialAudio.PREF_3D_MIGRATED_OFF,
     )
 
   private val BLOCKED_PREFIXES =
@@ -133,8 +135,9 @@ internal object SettingsAssistantRetriever {
     )
 
   private val WORD_SPLIT = Regex("[^\\p{L}\\p{N}]+")
-  private val HEADING_ID = Regex("\\s*\\{#[^}]+}\\s*$")
-  private val MARKDOWN_LINKS = Regex("\\[([^\\]]*)]\\([^)]*\\)")
+  // Android ICU requires literal '}' and ']' to be escaped outside character classes.
+  private val HEADING_ID = Regex("\\s*\\{#[^}]+\\}\\s*$")
+  private val MARKDOWN_LINKS = Regex("\\[([^\\]]*)\\]\\([^)]*\\)")
   private val MULTI_SPACE = Regex("\\s+")
 
   @Volatile private var cachedGuideKey: String? = null

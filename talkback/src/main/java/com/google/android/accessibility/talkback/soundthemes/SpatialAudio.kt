@@ -24,21 +24,29 @@ import com.google.android.accessibility.utils.output.FeedbackController
 import com.google.android.libraries.accessibility.utils.device.ScreenUtils
 
 object SpatialAudio {
-  const val PREF_3D = "pref_control_sounds_3d"
+  // New boolean key avoids ClassCastException against legacy string values under PREF_3D.
+  const val PREF_3D = "pref_spatial_audio_3d_enabled"
+  const val LEGACY_PREF_3D = "pref_control_sounds_3d"
+  const val PREF_3D_MIGRATED_OFF = "pref_spatial_audio_3d_migrated_off"
 
-  const val VALUE_3D_WITH_HEADPHONES = "headphones"
-  const val VALUE_3D_ALWAYS = "always"
-  const val VALUE_3D_NEVER = "never"
-  const val VALUE_3D_WITH_HEADPHONES_CENTRED = "headphones_centred"
+  @JvmStatic
+  fun isEnabled(prefs: SharedPreferences): Boolean = prefs.getBoolean(PREF_3D, false)
 
   @JvmStatic
   fun spatialMode(prefs: SharedPreferences): Int =
-    when (prefs.getString(PREF_3D, VALUE_3D_WITH_HEADPHONES)) {
-      VALUE_3D_ALWAYS -> FeedbackController.SPATIAL_3D
-      VALUE_3D_NEVER -> FeedbackController.SPATIAL_STEREO
-      VALUE_3D_WITH_HEADPHONES_CENTRED -> FeedbackController.SPATIAL_3D_WITH_HEADPHONES_CENTRED
-      else -> FeedbackController.SPATIAL_3D_WITH_HEADPHONES
-    }
+    if (isEnabled(prefs)) FeedbackController.SPATIAL_3D else FeedbackController.SPATIAL_OFF
+
+  /** Forces 3D audio off once on update and drops the legacy per-theme list key. */
+  @JvmStatic
+  fun migrateDefaultOff(prefs: SharedPreferences) {
+    if (prefs.getBoolean(PREF_3D_MIGRATED_OFF, false)) return
+    prefs
+      .edit()
+      .remove(LEGACY_PREF_3D)
+      .putBoolean(PREF_3D, false)
+      .putBoolean(PREF_3D_MIGRATED_OFF, true)
+      .apply()
+  }
 
   /**
    * Returns where the middle of [node] is, as fractions of the screen from its left and top

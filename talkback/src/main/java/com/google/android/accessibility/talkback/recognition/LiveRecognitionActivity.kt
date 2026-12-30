@@ -278,6 +278,10 @@ class LiveRecognitionActivity : ComponentActivity() {
   override fun onNewIntent(intent: Intent) {
     super.onNewIntent(intent)
     setIntent(intent)
+    if (setupOnly && !intent.getBooleanExtra(EXTRA_SETUP_ONLY, false)) {
+      recreate()
+      return
+    }
     val mode = parseMode(intent) ?: return
     if (setupOnly) {
       if (resumed) runSetupOnly(mode) else initialMode = mode

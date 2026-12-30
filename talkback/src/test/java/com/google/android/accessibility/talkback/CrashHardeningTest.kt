@@ -29,6 +29,7 @@ import com.google.android.accessibility.talkback.actor.gemini.AgentModel
 import com.google.android.accessibility.talkback.actor.gemini.AgentPermissions
 import com.google.android.accessibility.talkback.actor.gemini.AiProvider
 import com.google.android.accessibility.talkback.agent.Frame
+import com.google.android.accessibility.talkback.camera.CameraFeedbackController
 import com.google.android.accessibility.talkback.notifications.NotificationVoice
 import com.google.android.accessibility.talkback.remote.RemoteForegroundService
 import com.google.android.accessibility.talkback.remote.RemotePrefs
@@ -123,5 +124,15 @@ class CrashHardeningTest {
     val service = Robolectric.buildService(RemoteForegroundService::class.java).create().get()
     val result = service.onStartCommand(Intent(), 0, 1)
     assertEquals(android.app.Service.START_NOT_STICKY, result)
+  }
+
+  @Test
+  fun cameraFeedbackController_afterRelease_doesNotThrowRejectedExecution() {
+    val context = RuntimeEnvironment.getApplication()
+    val controller = CameraFeedbackController(context)
+    controller.release()
+    controller.playCountdownTick(1)
+    controller.playLockChord()
+    controller.playAlignmentBeep(0.8f, 5_000L)
   }
 }

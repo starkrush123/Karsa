@@ -173,9 +173,6 @@
   <string name="brightness_needs_permission">Zezwól na zmianę ustawień systemowych, aby regulować jasność.</string>
   <string name="brightness_adaptive_on">Wyłącz jasność adaptacyjną, aby ustawić ją ręcznie.</string>
   <string name="title_pref_control_sounds_3d">Dźwięk przestrzenny 3D</string>
-  <string name="pref_control_sounds_3d_headphones">Podczas używania słuchawek</string>
-  <string name="pref_control_sounds_3d_always">Zawsze</string>
-  <string name="pref_control_sounds_3d_never">Nigdy, tylko lewy i prawy kanał</string>
   <string name="direct_touch_on">Dotyk bezpośredni włączony</string>
   <string name="direct_touch_off">Dotyk bezpośredni wyłączony</string>
   <string name="direct_touch_tile_label">Dotyk bezpośredni</string>

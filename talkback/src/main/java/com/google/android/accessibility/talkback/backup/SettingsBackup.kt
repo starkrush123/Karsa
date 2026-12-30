@@ -42,6 +42,7 @@ import com.google.android.accessibility.talkback.migration.MigrationFiles
 import com.google.android.accessibility.talkback.quicksettings.SystemTiles
 import com.google.android.accessibility.talkback.scripting.ScriptHostFactory
 import com.google.android.accessibility.talkback.soundthemes.SoundThemes
+import com.google.android.accessibility.talkback.soundthemes.SpatialAudio
 import com.google.android.accessibility.talkback.soundthemes.StagedTheme
 import com.google.android.accessibility.talkback.utils.FileReplace
 import com.google.android.accessibility.talkback.wallpaper.KarsaWallpaperService
@@ -156,6 +157,7 @@ object SettingsBackup {
       "pref_theme_sound_folder",
       // Which profile is BlackBerry mode's, which turning it on uses.
       "pref_blackberry_mode_profile",
+      SpatialAudio.PREF_3D_MIGRATED_OFF,
     )
 
   /**

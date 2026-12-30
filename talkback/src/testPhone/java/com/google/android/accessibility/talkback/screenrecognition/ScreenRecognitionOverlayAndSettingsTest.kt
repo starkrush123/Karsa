@@ -58,6 +58,7 @@ class ScreenRecognitionOverlayAndSettingsTest {
   fun emptyOverlayLetsTouchesThroughAndTracksWindowChanges() {
     val callbacks = object : ScreenRecognitionOverlay.Callbacks {
       override fun onElementClick(element: VisualElement) = Unit
+      override fun onElementLongClick(element: VisualElement) = Unit
       override fun onSliderAdjust(element: VisualElement, deltaPercent: Float) = Unit
       override fun onSliderSetProgress(element: VisualElement, targetPercent: Float) = Unit
       override fun onCycleSliderStep(element: VisualElement) = Unit

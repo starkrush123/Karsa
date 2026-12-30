@@ -61,6 +61,18 @@ object SyntheticTouches {
     gesture: GestureDescription,
     durationMs: Long,
     onEnd: Runnable? = null,
+  ): Boolean = dispatchWithResult(service, gesture, durationMs) { onEnd?.run() }
+
+  /**
+   * Sends [gesture], which lasts [durationMs], to the app under it, and passes whether it
+   * completed to [onResult]. Returns false when it couldn't be sent.
+   */
+  @JvmStatic
+  fun dispatchWithResult(
+    service: AccessibilityService,
+    gesture: GestureDescription,
+    durationMs: Long,
+    onResult: (Boolean) -> Unit,
   ): Boolean {
     if (!isAvailable()) return false
     expectedUntil = SystemClock.uptimeMillis() + durationMs + START_MARGIN_MS
@@ -68,12 +80,12 @@ object SyntheticTouches {
       object : AccessibilityService.GestureResultCallback() {
         override fun onCompleted(description: GestureDescription) {
           expectedUntil = 0L
-          onEnd?.run()
+          onResult(true)
         }
 
         override fun onCancelled(description: GestureDescription) {
           expectedUntil = 0L
-          onEnd?.run()
+          onResult(false)
         }
       }
     if (!service.dispatchGesture(gesture, callback, handler)) {

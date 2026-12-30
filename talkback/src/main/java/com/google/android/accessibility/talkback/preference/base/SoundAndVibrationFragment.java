@@ -39,6 +39,7 @@ import com.google.android.accessibility.talkback.audio.AudioDeviceRouter;
 import com.google.android.accessibility.talkback.audio.SpeakerDevices;
 import com.google.android.accessibility.talkback.shizuku.ShizukuGrants;
 import com.google.android.accessibility.talkback.shizuku.ShizukuShell;
+import com.google.android.accessibility.talkback.soundthemes.SpatialAudio;
 import com.google.android.accessibility.talkback.speakerphone.SpeakerphoneSettings;
 import com.google.android.accessibility.utils.FeatureSupport;
 import com.google.android.accessibility.utils.PreferenceSettingsUtils;
@@ -88,6 +89,11 @@ public class SoundAndVibrationFragment extends TalkbackBaseFragment {
         } else if (TextUtils.equals(key, getString(R.string.pref_soundback_key))) {
           updateTwoStatePreferenceStatus(
               activity, R.string.pref_soundback_key, R.bool.pref_soundback_default);
+        } else if (TextUtils.equals(key, SpatialAudio.PREF_3D)) {
+          Preference spatialPref = findPreference(SpatialAudio.PREF_3D);
+          if (spatialPref instanceof TwoStatePreference) {
+            ((TwoStatePreference) spatialPref).setChecked(SpatialAudio.isEnabled(sharedPrefs));
+          }
         } else if (TextUtils.equals(key, getString(R.string.pref_vibration_key))) {
           if (FeatureSupport.isVibratorSupported(getContext())) {
             updateTwoStatePreferenceStatus(
@@ -426,6 +432,10 @@ public class SoundAndVibrationFragment extends TalkbackBaseFragment {
         activity, R.string.pref_use_audio_focus_key, R.bool.pref_use_audio_focus_default);
     updateTwoStatePreferenceStatus(
         activity, R.string.pref_soundback_key, R.bool.pref_soundback_default);
+    Preference spatialPref = findPreference(SpatialAudio.PREF_3D);
+    if (spatialPref instanceof TwoStatePreference) {
+      ((TwoStatePreference) spatialPref).setChecked(SpatialAudio.isEnabled(prefs));
+    }
     if (FeatureSupport.isVibratorSupported(getContext())) {
       updateTwoStatePreferenceStatus(
           activity, R.string.pref_vibration_key, R.bool.pref_vibration_default);

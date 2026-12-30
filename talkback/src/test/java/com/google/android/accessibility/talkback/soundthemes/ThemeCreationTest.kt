@@ -61,29 +61,21 @@ class ThemeCreationTest {
     assertFalse(SoundThemes.installed(context).any { it.id == draft.id })
   }
 
-  @Test fun legacyControlFilesDoNotChangeSpatialAudio() {
-    val draft = SoundThemes.createDraft(context, SoundThemeManifest("Controls"))
+  @Test fun activatingThemeDoesNotChangeGlobalSpatialAudio() {
+    val draft = SoundThemes.createDraft(context, SoundThemeManifest("Controls", audio3d = "always"))
     java.io.File(draft.directory, SoundThemes.fileName("control_button", "wav", 1)).writeBytes(byteArrayOf(1))
     val storage = context.createDeviceProtectedStorageContext()
     val prefs = storage.getSharedPreferences(SoundThemes.draftPreferencesName(draft.id), Context.MODE_PRIVATE)
     prefs.edit().putString(SoundThemes.PREF_ACTIVE, draft.id).commit()
     SoundThemes.saveSettings(context, prefs)
-    val manifest = SoundThemes.theme(context, draft.id)!!.manifest
-    assertNull(manifest.audio3d)
     val saved = SoundThemes.saveDraft(context, draft.id)
     assertFalse(java.io.File(storage.dataDir, "shared_prefs/${SoundThemes.draftPreferencesName(draft.id)}.xml").exists())
     val activePrefs = context.getSharedPreferences("activate-controls", Context.MODE_PRIVATE)
     SoundThemes.activate(context, activePrefs, saved.id)
-    assertEquals("headphones", activePrefs.getString(SpatialAudio.PREF_3D, null))
-  }
-
-  @Test fun explicitSpatialAudioChoiceIsSaved() {
-    val draft = SoundThemes.createDraft(context, SoundThemeManifest("Explicit"))
-    val prefs = context.getSharedPreferences("explicit-controls", Context.MODE_PRIVATE)
-    prefs.edit().putString(SoundThemes.PREF_ACTIVE, draft.id)
-      .putString(SpatialAudio.PREF_3D, "always").commit()
-    SoundThemes.saveSettings(context, prefs)
-    assertEquals("always", SoundThemes.theme(context, draft.id)!!.manifest.audio3d)
+    assertFalse(SpatialAudio.isEnabled(activePrefs))
+    activePrefs.edit().putBoolean(SpatialAudio.PREF_3D, true).commit()
+    SoundThemes.activate(context, activePrefs, SoundThemes.VOICEOVER)
+    assertTrue(SpatialAudio.isEnabled(activePrefs))
   }
 
   @Test fun discardRemovesDraftAndPreferences() {

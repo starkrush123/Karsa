@@ -37,7 +37,6 @@ import androidx.appcompat.app.AlertDialog
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceScreen
-import com.google.android.accessibility.material.preference.AccessibilitySuiteListPreference
 import com.google.android.accessibility.material.preference.AccessibilitySuitePreference
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.preference.base.TalkbackBaseFragment
@@ -71,14 +70,6 @@ class SoundThemesFragment : TalkbackBaseFragment() {
       if (uri != null && id != null) export(id, uri)
     }
 
-  // Saves the theme's own settings to the theme in use as soon as they change.
-  private val settingsListener =
-    SharedPreferences.OnSharedPreferenceChangeListener { prefs, key ->
-      if (key == SpatialAudio.PREF_3D) {
-        SoundThemes.saveSettings(requireContext(), prefs)
-      }
-    }
-
   public override fun getTitle(): CharSequence = getText(R.string.title_pref_sound_themes)
 
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
@@ -95,12 +86,6 @@ class SoundThemesFragment : TalkbackBaseFragment() {
     // Ensure built-in themes exist and migrate legacy VO before listing themes.
     SoundThemes.migrateLegacyThemes(requireContext(), prefs)
     rebuild()
-    prefs.registerOnSharedPreferenceChangeListener(settingsListener)
-  }
-
-  override fun onPause() {
-    super.onPause()
-    prefs.unregisterOnSharedPreferenceChangeListener(settingsListener)
   }
 
   override fun onSaveInstanceState(outState: Bundle) {
@@ -243,18 +228,6 @@ class SoundThemesFragment : TalkbackBaseFragment() {
     val settings =
       category(context, getString(R.string.sound_theme_settings_category, nameOf(context, active)))
     screen.addPreference(settings)
-    settings.addPreference(
-      AccessibilitySuiteListPreference(context).apply {
-        key = SpatialAudio.PREF_3D
-        setDefaultValue(SpatialAudio.VALUE_3D_WITH_HEADPHONES)
-        setTitle(R.string.title_pref_control_sounds_3d)
-        setDialogTitle(R.string.title_pref_control_sounds_3d)
-        setEntries(R.array.pref_control_sounds_3d_entries)
-        setEntryValues(R.array.pref_control_sounds_3d_values)
-        summary = "%s"
-        isIconSpaceReserved = false
-      }
-    )
     settings.addPreference(
       AccessibilitySuitePreference(context).apply {
         fragment = ThemeSoundsFragment::class.java.name

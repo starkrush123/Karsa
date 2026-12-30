@@ -51,6 +51,8 @@ class ScreenRecognitionOverlay(
   interface Callbacks {
     fun onElementClick(element: VisualElement)
 
+    fun onElementLongClick(element: VisualElement)
+
     fun onSliderAdjust(element: VisualElement, deltaPercent: Float)
 
     fun onSliderSetProgress(element: VisualElement, targetPercent: Float)
@@ -302,6 +304,11 @@ class ScreenRecognitionOverlay(
           }
           true
         }
+        AccessibilityNodeInfoCompat.ACTION_LONG_CLICK -> {
+          if (el.isSlider) return false
+          callbacks.onElementLongClick(el)
+          true
+        }
         AccessibilityNodeInfoCompat.ACTION_SCROLL_FORWARD -> {
           if (!el.isSlider) return false
           callbacks.onSliderAdjust(el, callbacks.currentSliderStepPercent())
@@ -394,6 +401,7 @@ class ScreenRecognitionOverlay(
           RangeInfoCompat.obtain(RangeInfoCompat.RANGE_TYPE_PERCENT, 0f, 100f, pct)
         node.isScrollable = true
         node.stateDescription = formatSliderState(context, pct, el.valueText)
+        node.addAction(AccessibilityNodeInfoCompat.ACTION_CLICK)
         node.addAction(AccessibilityNodeInfoCompat.ACTION_SCROLL_FORWARD)
         node.addAction(AccessibilityNodeInfoCompat.ACTION_SCROLL_BACKWARD)
         node.addAction(AccessibilityActionCompat.ACTION_SET_PROGRESS)
@@ -411,9 +419,9 @@ class ScreenRecognitionOverlay(
         )
       } else {
         node.isClickable = el.clickable
-        if (el.clickable) {
-          node.addAction(AccessibilityNodeInfoCompat.ACTION_CLICK)
-        }
+        // Expose click/long-click actions on every item so TalkBack delegates taps underneath the overlay.
+        node.addAction(AccessibilityNodeInfoCompat.ACTION_CLICK)
+        node.addAction(AccessibilityNodeInfoCompat.ACTION_LONG_CLICK)
         node.isCheckable = el.checkable
         if (el.checkable) {
           node.isChecked = el.checked

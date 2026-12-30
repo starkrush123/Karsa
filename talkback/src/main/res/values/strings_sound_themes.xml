@@ -3,7 +3,7 @@
     <!-- Title of the screen of sound themes: sets of sounds, vibrations and settings that replace Karsa's own. [CHAR LIMIT=50] -->
     <string name="title_pref_sound_themes">Sound themes</string>
     <!-- Summary of the entry that opens the sound themes screen. [CHAR LIMIT=NONE] -->
-    <string name="summary_pref_sound_themes">Choose a sound theme, replace sounds and set up 3D audio.</string>
+    <string name="summary_pref_sound_themes">Choose a sound theme or replace sounds with your own.</string>
     <!-- Sound themes: heading above the installed themes. [CHAR LIMIT=50] -->
     <string name="sound_themes_installed_category">Installed themes</string>
     <!-- Sound themes: name of the theme of Karsa's own sounds and vibrations. [CHAR LIMIT=50] -->

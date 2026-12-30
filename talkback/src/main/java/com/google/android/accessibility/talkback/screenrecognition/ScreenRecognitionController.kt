@@ -50,6 +50,7 @@ import com.google.android.accessibility.utils.output.SpeechController
 import com.google.android.libraries.accessibility.utils.device.ScreenUtils
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 import java.util.concurrent.ArrayBlockingQueue
+import java.util.concurrent.RejectedExecutionException
 import java.util.concurrent.ThreadPoolExecutor
 import java.util.concurrent.TimeUnit
 import kotlin.math.roundToInt
@@ -94,6 +95,7 @@ class ScreenRecognitionController(private val service: TalkBackService) :
   private var screenInteractive = true
   private var suspended = false
   private var directDragActive = false
+  private var touchPassActive = false
   private var destroyed = false
 
   private val contentDebouncedScan = Runnable { scheduleScan(skipIfUnchanged = true) }
@@ -164,16 +166,25 @@ class ScreenRecognitionController(private val service: TalkBackService) :
 
   /** Forwards a scroll gesture to the underlying app and re-scans after the list settles. */
   fun forwardScroll(forward: Boolean): Boolean {
-    if (currentElements.isEmpty() || !overlay.isShowing || activeBounds.isEmpty || directDragActive) return false
+    if (currentElements.isEmpty() || !overlay.isShowing || activeBounds.isEmpty || directDragActive || touchPassActive) {
+      return false
+    }
     val token = generation
+    touchPassActive = true
     overlay.setTouchable(false)
     gestures.postDelayed(
       {
-        if (destroyed || !overlay.isShowing) return@postDelayed
+        if (destroyed || token != generation || !overlay.isShowing) {
+          touchPassActive = false
+          return@postDelayed
+        }
         ScreenRecognitionTouchBridge.scroll(service, activeBounds, forward) {
-          if (token != generation) return@scroll
-          overlay.setTouchable(true)
-          gestures.postDelayed({ scheduleScan(skipIfUnchanged = false) }, POST_SCROLL_SCAN_DELAY_MS)
+          if (token != generation || destroyed) return@scroll
+          touchPassActive = false
+          if (overlay.isShowing) {
+            overlay.setTouchable(true)
+            gestures.postDelayed({ scheduleScan(skipIfUnchanged = false) }, POST_SCROLL_SCAN_DELAY_MS)
+          }
         }
       },
       TOUCH_PASS_SETTLE_MS,
@@ -189,12 +200,12 @@ class ScreenRecognitionController(private val service: TalkBackService) :
   }
 
   fun onWindowsChanged() {
-    if (destroyed) return
+    if (destroyed || touchPassActive) return
     evaluateState(forceScan = false)
   }
 
   fun onWindowContentChanged(packageName: CharSequence?) {
-    if (destroyed || !overlay.isShowing || directDragActive) return
+    if (destroyed || !overlay.isShowing || directDragActive || touchPassActive) return
     if (packageName != null && activeAppPackage != null && !TextUtils.equals(packageName, activeAppPackage)) {
       return
     }
@@ -296,6 +307,7 @@ class ScreenRecognitionController(private val service: TalkBackService) :
     pipeline.clearFrameCache()
     main.removeCallbacks(contentDebouncedScan)
     directDragActive = false
+    touchPassActive = false
     activeAppPackage = null
     activeAppWindowId = -1
     currentElements = emptyList()
@@ -313,7 +325,7 @@ class ScreenRecognitionController(private val service: TalkBackService) :
 
   private fun finishScan(token: Long, elements: List<VisualElement>?) {
     scanRunning = false
-    if (token == generation && !destroyed && overlay.isShowing && !directDragActive) {
+    if (token == generation && !destroyed && overlay.isShowing && !directDragActive && !touchPassActive) {
       currentElements = elements.orEmpty()
       overlay.setElements(currentElements)
       if (currentElements.isEmpty()) {
@@ -323,14 +335,14 @@ class ScreenRecognitionController(private val service: TalkBackService) :
         failureReported = false
       }
     }
-    if (pendingScan) {
+    if (pendingScan && !touchPassActive) {
       pendingScan = false
       scheduleScan(skipIfUnchanged = false)
     }
   }
 
   private fun scheduleScan(skipIfUnchanged: Boolean) {
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || destroyed || !overlay.isShowing || directDragActive) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || destroyed || !overlay.isShowing || directDragActive || touchPassActive) {
       return
     }
     main.removeCallbacks(contentDebouncedScan)
@@ -363,27 +375,37 @@ class ScreenRecognitionController(private val service: TalkBackService) :
       val modelId = ScreenRecognitionSettings.modelId(prefs)
       val useIcons = ScreenRecognitionSettings.useIconClassifier(prefs)
 
-      worker.execute {
-        try {
-          val result =
-            pipeline.analyze(
-              bitmap = bitmap,
-              windowOffsetX = bounds.left,
-              windowOffsetY = bounds.top,
-              preferredModelId = modelId,
-              useIconClassifier = useIcons,
-              hybridMode = hybrid,
-              nativeNodes = nativeNodes,
-              previousElements = prev,
-              skipIfUnchanged = skipIfUnchanged,
-            )
-          main.post { finishScan(token, result.elements) }
-        } catch (e: Throwable) {
-          LogUtils.e(TAG, "Screen recognition scan failed: %s", e)
-          main.post { finishScan(token, null) }
-        } finally {
-          bitmap.recycle()
+      if (destroyed || worker.isShutdown) {
+        bitmap.recycle()
+        finishScan(token, null)
+        return@captureBitmap
+      }
+      try {
+        worker.execute {
+          try {
+            val result =
+              pipeline.analyze(
+                bitmap = bitmap,
+                windowOffsetX = bounds.left,
+                windowOffsetY = bounds.top,
+                preferredModelId = modelId,
+                useIconClassifier = useIcons,
+                hybridMode = hybrid,
+                nativeNodes = nativeNodes,
+                previousElements = prev,
+                skipIfUnchanged = skipIfUnchanged,
+              )
+            main.post { finishScan(token, result.elements) }
+          } catch (e: Throwable) {
+            LogUtils.e(TAG, "Screen recognition scan failed: %s", e)
+            main.post { finishScan(token, null) }
+          } finally {
+            bitmap.recycle()
+          }
         }
+      } catch (_: RejectedExecutionException) {
+        bitmap.recycle()
+        finishScan(token, null)
       }
     }
   }
@@ -454,18 +476,44 @@ class ScreenRecognitionController(private val service: TalkBackService) :
     return Bitmap.createBitmap(source, left, top, right - left, bottom - top)
   }
 
-  override fun onElementClick(element: VisualElement) {
-    if (!overlay.isShowing) return
+  override fun onElementClick(element: VisualElement) = performTapOrLongPress(element, longPress = false)
+
+  override fun onElementLongClick(element: VisualElement) = performTapOrLongPress(element, longPress = true)
+
+  private fun performTapOrLongPress(element: VisualElement, longPress: Boolean) {
+    if (!overlay.isShowing || touchPassActive) return
     val center = PointF(element.bounds.exactCenterX(), element.bounds.exactCenterY())
     val token = generation
+    touchPassActive = true
     overlay.setTouchable(false)
     gestures.postDelayed(
       {
-        if (destroyed || !overlay.isShowing) return@postDelayed
-        ScreenRecognitionTouchBridge.tap(service, center) {
-          if (token != generation) return@tap
-          overlay.setTouchable(true)
-          gestures.postDelayed({ scheduleScan(skipIfUnchanged = false) }, POST_CLICK_SCAN_DELAY_MS)
+        if (destroyed || token != generation || !overlay.isShowing) {
+          touchPassActive = false
+          return@postDelayed
+        }
+        val onDone: (Boolean) -> Unit = {
+          if (token == generation && !destroyed) {
+            gestures.postDelayed(
+              {
+                if (token != generation || destroyed) return@postDelayed
+                touchPassActive = false
+                if (overlay.isShowing) {
+                  overlay.setTouchable(true)
+                  evaluateState(forceScan = false)
+                  if (overlay.isShowing) {
+                    gestures.postDelayed({ scheduleScan(skipIfUnchanged = false) }, POST_CLICK_SCAN_DELAY_MS)
+                  }
+                }
+              },
+              POST_TAP_REENABLE_MS,
+            )
+          }
+        }
+        if (longPress) {
+          ScreenRecognitionTouchBridge.longPress(service, center, onDone)
+        } else {
+          ScreenRecognitionTouchBridge.tap(service, center, onDone)
         }
       },
       TOUCH_PASS_SETTLE_MS,
@@ -495,19 +543,26 @@ class ScreenRecognitionController(private val service: TalkBackService) :
     vector: ScreenRecognitionTouchBridge.DragVector,
     fallbackPercent: Float,
   ) {
-    if (!overlay.isShowing) return
+    if (!overlay.isShowing || touchPassActive) return
     val token = generation
+    touchPassActive = true
     overlay.setTouchable(false)
     gestures.postDelayed(
       {
-        if (destroyed || !overlay.isShowing) return@postDelayed
+        if (destroyed || token != generation || !overlay.isShowing) {
+          touchPassActive = false
+          return@postDelayed
+        }
         ScreenRecognitionTouchBridge.drag(service, vector) {
-          if (token != generation) return@drag
-          overlay.setTouchable(true)
-          gestures.postDelayed(
-            { remeasureAndAnnounceSlider(element, fallbackPercent) },
-            POST_DRAG_MEASURE_DELAY_MS,
-          )
+          if (token != generation || destroyed) return@drag
+          touchPassActive = false
+          if (overlay.isShowing) {
+            overlay.setTouchable(true)
+            gestures.postDelayed(
+              { remeasureAndAnnounceSlider(element, fallbackPercent) },
+              POST_DRAG_MEASURE_DELAY_MS,
+            )
+          }
         }
       },
       TOUCH_PASS_SETTLE_MS,
@@ -523,7 +578,7 @@ class ScreenRecognitionController(private val service: TalkBackService) :
         bitmap?.recycle()
         return@captureBitmap
       }
-      if (bitmap == null || destroyed || !overlay.isShowing) {
+      if (bitmap == null || destroyed || !overlay.isShowing || worker.isShutdown) {
         bitmap?.recycle()
         val updated = element.copy(valuePercent = fallbackPercent)
         overlay.updateSingleElement(updated)
@@ -531,30 +586,34 @@ class ScreenRecognitionController(private val service: TalkBackService) :
         speak(ScreenRecognitionOverlay.formatSliderState(service, fallbackPercent, updated.valueText))
         return@captureBitmap
       }
-      worker.execute {
-        val measured =
-          try {
-            pipeline.remeasureSlider(bitmap, bounds.left, bounds.top, element)
-          } catch (_: Throwable) {
-            null
-          } finally {
-            bitmap.recycle()
-          }
-        val pct = measured?.valuePercent ?: fallbackPercent
-        val updated =
-          element.copy(
-            valuePercent = pct,
-            thumbX = measured?.thumbX ?: element.thumbX,
-            thumbY = measured?.thumbY ?: element.thumbY,
-          )
-        main.post {
-          if (token == generation && !destroyed && overlay.isShowing) {
-            overlay.updateSingleElement(updated)
-            currentElements = currentElements.map { if (it.id == updated.id) updated else it }
-            speak(ScreenRecognitionOverlay.formatSliderState(service, pct, updated.valueText))
-            gestures.postDelayed({ scheduleScan(skipIfUnchanged = false) }, FULL_RESCAN_AFTER_SLIDER_MS)
+      try {
+        worker.execute {
+          val measured =
+            try {
+              pipeline.remeasureSlider(bitmap, bounds.left, bounds.top, element)
+            } catch (_: Throwable) {
+              null
+            } finally {
+              bitmap.recycle()
+            }
+          val pct = measured?.valuePercent ?: fallbackPercent
+          val updated =
+            element.copy(
+              valuePercent = pct,
+              thumbX = measured?.thumbX ?: element.thumbX,
+              thumbY = measured?.thumbY ?: element.thumbY,
+            )
+          main.post {
+            if (token == generation && !destroyed && overlay.isShowing) {
+              overlay.updateSingleElement(updated)
+              currentElements = currentElements.map { if (it.id == updated.id) updated else it }
+              speak(ScreenRecognitionOverlay.formatSliderState(service, pct, updated.valueText))
+              gestures.postDelayed({ scheduleScan(skipIfUnchanged = false) }, FULL_RESCAN_AFTER_SLIDER_MS)
+            }
           }
         }
+      } catch (_: RejectedExecutionException) {
+        bitmap.recycle()
       }
     }
   }
@@ -739,7 +798,9 @@ class ScreenRecognitionController(private val service: TalkBackService) :
     private const val TAG = "ScreenRecController"
     private const val SYSTEM_UI_PACKAGE = "com.android.systemui"
     private const val CONTENT_DEBOUNCE_MS = 1_000L
-    private const val TOUCH_PASS_SETTLE_MS = 40L
+    // Allow WindowManager/InputFlinger to apply FLAG_NOT_TOUCHABLE and TouchInteractionMonitor to settle.
+    private const val TOUCH_PASS_SETTLE_MS = 150L
+    private const val POST_TAP_REENABLE_MS = 100L
     private const val POST_CLICK_SCAN_DELAY_MS = 350L
     private const val POST_SCROLL_SCAN_DELAY_MS = 400L
     private const val POST_DRAG_MEASURE_DELAY_MS = 200L

@@ -32,6 +32,9 @@ class ThemeDraftActivityTest {
     val activity = controller.get()
     val prefs = context.createDeviceProtectedStorageContext().getSharedPreferences(
       SoundThemes.draftPreferencesName(draft.id), android.content.Context.MODE_PRIVATE)
+    val fragment = activity.supportFragmentManager.findFragmentById(com.google.android.accessibility.utils.R.id.preference_root) as ThemeSoundsFragment
+    assertNull(fragment.findPreference<androidx.preference.Preference>(SpatialAudio.PREF_3D))
+    assertNull(fragment.findPreference<androidx.preference.Preference>(SpatialAudio.LEGACY_PREF_3D))
     assertFalse(prefs.contains(SpatialAudio.PREF_3D))
     activity.onBackPressedDispatcher.onBackPressed()
     val dialog = ShadowDialog.getLatestDialog() as AlertDialog
@@ -45,8 +48,6 @@ class ThemeDraftActivityTest {
     val discard = ShadowDialog.getLatestDialog() as AlertDialog
     discard.getButton(android.content.DialogInterface.BUTTON_POSITIVE).performClick()
     shadowOf(Looper.getMainLooper()).idle()
-    val fragment = activity.supportFragmentManager.findFragmentById(com.google.android.accessibility.utils.R.id.preference_root) as ThemeSoundsFragment
-    assertFalse(fragment.findPreference<androidx.preference.Preference>(SpatialAudio.PREF_3D)!!.callChangeListener("always"))
     fragment.executor.submit {}.get()
     shadowOf(Looper.getMainLooper()).idle()
     assertTrue(activity.isFinishing)

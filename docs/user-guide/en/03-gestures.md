@@ -14,7 +14,7 @@ Recognition by Karsa is controlled by **Developer settings** > **Handle gestures
 
 ### Taps {#gestures-taps}
 
-- **One finger**: double-tap activates the focused item, and double-tap and hold touches and holds it. These gestures can't be changed. **Triple-tap** and **Quadruple-tap**, in the **1 finger** category, do nothing by default and work anywhere on the screen. They aren't on watches.
+- **One finger**: double-tap activates the focused item, and double-tap and hold touches and holds it. These gestures can't be changed. **Triple-tap** runs **Touch and hold** by default across all built-in gesture layouts, and **Quadruple-tap** opens Karsa Remote by default. Both are in the **1 finger** category, work anywhere on the screen, and aren't on watches.
 - **Two, three and four fingers**: a tap, double-tap and triple-tap with each number of fingers, and double-tap and hold. Two and three fingers also have triple-tap and hold, and three fingers have tap and hold and a quadruple-tap.
 - **Two fingers at the top and bottom**: **Double-tap with 2 fingers, top and bottom** is a separate gesture, and runs **Switch to braille keyboard** by default. While it has a command, a two-finger double-tap with one finger in the top third of the screen and the other in the bottom third runs it instead of **Double-tap with 2 fingers**. Top and bottom are the ends of the device held upright: on a phone, the earpiece end and the charging port end, also when the screen is turned sideways.
 - **Four fingers on half of the screen**: **Tap with 4 fingers on top half** and **Tap with 4 fingers on bottom half** are separate gestures. While one of them has a command, a four-finger tap on that half runs it instead of **Tap with 4 fingers**.

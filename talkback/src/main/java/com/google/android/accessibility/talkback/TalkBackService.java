@@ -5046,6 +5046,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     // Speak Actions available became on by default; its sound became off by default.
     ActionsAvailable.migrateSpeakDefault(prefs);
     ActionsAvailable.migrateSoundDefault(prefs);
+    SpatialAudio.migrateDefaultOff(prefs);
     // Verbosity's switch for notifications with the screen off became the Notifications one.
     NotificationSettings.migrateScreenOff(
         prefs,

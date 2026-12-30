@@ -42,6 +42,7 @@ object BlackBerryGestures {
       R.string.pref_shortcut_1finger_2tap_key to
         R.string.shortcut_value_action_setting_activate_current_action,
       R.string.pref_shortcut_1finger_2tap_hold_key to R.string.shortcut_value_perform_long_click_action,
+      R.string.pref_shortcut_1finger_3tap_key to R.string.shortcut_value_perform_long_click_action,
       // Down and to the left stops reading; down and to the right opens Quick Tasks.
       R.string.pref_shortcut_down_and_left_key to R.string.shortcut_value_pause_or_resume_feedback,
       R.string.pref_shortcut_down_and_right_key to R.string.shortcut_value_quick_tasks,
