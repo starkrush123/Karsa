@@ -280,7 +280,6 @@ public class FullScreenReadActor {
         eventId,
         Feedback.part()
             .setFocus(Feedback.focus(node, focusActionInfo).setForceRefocus(true).build()))) {
-      pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete));
       interrupt(/* internal= */ true);
     }
   }
@@ -296,7 +295,6 @@ public class FullScreenReadActor {
         Feedback.focusDirection(SEARCH_FOCUS_FORWARD)
             .setGranularity(readingGranularity)
             .setScroll(true))) {
-      pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete));
       interrupt(/* internal= */ true);
     }
   }

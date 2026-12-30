@@ -81,7 +81,9 @@ Under **Notifications** > **Reading notifications** > **Voice**:
 - **Voice profiles**: opens the voice profiles, where you make and change them. See [](#speech-voice-profiles).
 - **Read over Karsa's speech in a different voice**: see below. Off by default.
 - **Detect language**: says each notification in the language it is written in. It needs **Speech** > **Switch language automatically**. See [](#speech-languages). Off by default.
-- **Sound before notifications**: plays the window change sound before reading a new notification. On by default.
+- **Sound before notifications**: plays the window change sound once for a series of notifications. On by default.
+
+Karsa waits up to 0.6 seconds to group notifications by app. With the default format, you hear the name of the app and “Now” once, then the messages in order. Priority notifications skip this wait.
 
 Apps and rules can have a voice of their own. See [](#notifications-apps) and [](#notifications-rules).
 

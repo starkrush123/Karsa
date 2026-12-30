@@ -3751,7 +3751,8 @@ public class TalkBackService extends AccessibilityServiceCompat
         new ScrollTicks(
             feedbackController,
             getResources().getDisplayMetrics().density,
-            touchMonitor::getTouchStartTime);
+            touchMonitor::getTouchStartTime,
+            globalVariables::isReadingContinuously);
     scrollEventInterpreter.addListener(scrollTicks);
     ManualScrollInterpreter manualScrollInterpreter = new ManualScrollInterpreter();
 
@@ -3819,6 +3820,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     fullScreenReadActor =
         new FullScreenReadActor(
             accessibilityFocusMonitor, this, speechController, screenStateMonitor.state);
+    globalVariables.setContinuousReading(fullScreenReadActor::isActive);
     dimScreenController = new DimScreenActor(this, dimScreenNotifier);
     universalSearchActor.setOnOverlayAttachedListener(
         () -> {

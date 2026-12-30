@@ -193,6 +193,7 @@ public class GlobalVariables extends TimedFlags implements ParseTree.VariableDel
   private boolean speakActionsAvailableWithoutPause = false;
   private boolean actionsSoundAfterSpeech = false;
   private boolean actionsSoundOn = false;
+  private BooleanSupplier continuousReading = () -> false;
   private BooleanSupplier passwordTypingSoundWillPlay = () -> false;
   // It's enabled when [Say capital] is configured.
   private boolean sayCapital = false;
@@ -540,6 +541,14 @@ public class GlobalVariables extends TimedFlags implements ParseTree.VariableDel
 
   public void setActionsSoundAfterSpeech(boolean afterSpeech) {
     actionsSoundAfterSpeech = afterSpeech;
+  }
+
+  public void setContinuousReading(BooleanSupplier active) {
+    continuousReading = active;
+  }
+
+  public boolean isReadingContinuously() {
+    return continuousReading.getAsBoolean();
   }
 
   /** Sets the live check for whether the password typing sound will currently play. */

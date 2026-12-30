@@ -3593,6 +3593,12 @@ public class FocusProcessorForLogicalNavigation {
     return true;
   }
 
+  private void playDialogEdgeSound(EventId eventId) {
+    if (!isReadingContinuously()) {
+      pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete));
+    }
+  }
+
   /**
    * Keeps swipe navigation contained inside an open web dialog when focus reaches its first or last
    * item, wrapping inside the dialog if wrap-around is enabled.
@@ -3605,12 +3611,12 @@ public class FocusProcessorForLogicalNavigation {
       EventId eventId) {
     if (!navigationAction.shouldWrap || !wrapAround) {
       stoppedAtEdge = !wrapAround;
-      pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete));
+      playDialogEdgeSound(eventId);
       return true;
     }
     if (!reachEdge && stopBeforeWrap) {
       reachEdge = true;
-      pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete));
+      playDialogEdgeSound(eventId);
       return true;
     }
     reachEdge = false;
@@ -3622,7 +3628,7 @@ public class FocusProcessorForLogicalNavigation {
       showWebItemOnScreen(wrapped, eventId);
       return true;
     }
-    pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete));
+    playDialogEdgeSound(eventId);
     return true;
   }
 

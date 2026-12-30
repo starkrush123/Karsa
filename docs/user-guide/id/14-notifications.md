@@ -80,7 +80,9 @@ Di bawah **Notifikasi** > **Pembacaan notifikasi** > **Suara**:
 - **Profil suara**: membuka daftar profil suara, tempat Anda membuat dan mengubah profil. Lihat [](#speech-voice-profiles).
 - **Bacakan bersamaan dengan ucapan Karsa, dengan suara berbeda**: lihat di bawah. Nonaktif secara default.
 - **Deteksi bahasa**: mengucapkan setiap notifikasi dalam bahasa penulisannya. Setelan ini memerlukan **Ucapan** > **Ganti bahasa secara otomatis**. Lihat [](#speech-languages). Nonaktif secara default.
-- **Suara sebelum notifikasi**: memutar suara pergantian jendela sebelum membacakan notifikasi baru. Aktif secara default.
+- **Suara sebelum notifikasi**: memutar suara pergantian jendela sekali untuk serangkaian notifikasi. Aktif secara default.
+
+Karsa menunggu hingga 0,6 detik untuk mengelompokkan notifikasi per aplikasi. Dengan format bawaan, Karsa menyebut nama aplikasi dan “sekarang” sekali, lalu membacakan pesan sesuai urutan masuk. Karsa melewati waktu tunggu ini untuk notifikasi prioritas.
 
 Aplikasi dan aturan dapat memiliki suaranya sendiri. Lihat [](#notifications-apps) dan [](#notifications-rules).
 

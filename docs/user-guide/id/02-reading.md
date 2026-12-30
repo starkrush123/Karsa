@@ -133,7 +133,7 @@ Saat Karsa membaca terus-menerus:
 - Tekan tombol volume untuk mengubah volume ucapan.
 - Untuk menghentikan pembacaan, sentuh layar atau gunakan gerakan lain.
 
-Karsa menjaga layar tetap menyala saat membaca.
+Karsa menjaga layar tetap menyala saat membaca. Selama pembacaan, Karsa tidak membunyikan suara navigasi atau bergetar, termasuk saat menggulir dan saat selesai membaca.
 
 ### Menggulir {#reading-scroll}
 

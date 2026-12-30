@@ -233,6 +233,39 @@ class ActionsAvailableTest {
   }
 
   @Test
+  fun continuousReadingKeepsSpeechAndRestoresFocusFeedbackWhenStopped() {
+    val message = node {
+      contentDescription = "Hello"
+      isClickable = true
+      addAction(AccessibilityActionCompat(replyId, "Reply"))
+    }
+    val (_, globals, provider) =
+      feedbackProvider(speakActions = false, withoutPause = false, usageHints = false)
+    globals.setActionsSoundOn(true)
+    globals.setActionsSoundAfterSpeech(true)
+    var active = true
+    globals.setContinuousReading { active }
+    fun focus() = provider.buildEventFeedback(
+      Compositor.EVENT_TYPE_VIEW_ACCESSIBILITY_FOCUSED, focusOptions(message, focusEvent(message))
+    )
+
+    val reading = focus()
+    assertTrue(reading.ttsOutput().get().toString().contains("Hello"))
+    assertTrue(reading.advanceContinuousReading())
+    assertEquals(-1, reading.earcon())
+    assertEquals(-1, reading.secondEarcon())
+    assertEquals(-1, reading.actionsEarcon())
+    assertEquals(-1, reading.containerEarcon())
+    assertEquals(-1, reading.haptic())
+
+    active = false
+    val manual = focus()
+    assertTrue(manual.earcon() != -1)
+    assertTrue(manual.actionsEarcon() != -1)
+    assertTrue(manual.haptic() != -1)
+  }
+
+  @Test
   fun delayedByDefault_speaksActionsAvailableAtEndOfHintEvenWithoutUsageHints() {
     val message = node {
       contentDescription = "Hello"

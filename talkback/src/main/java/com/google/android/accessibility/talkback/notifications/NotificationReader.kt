@@ -79,6 +79,7 @@ object NotificationReader {
   private const val VOLUME_KEY_PAIR_MS = 400L
   /** The most notifications set aside for a delay; older ones are dropped in a burst. */
   private const val MAX_WAITING = 20
+  private const val BURST_MS = 600L
   /** How often, and for how long at most, another voice waits for Karsa to stop speaking. */
   private const val QUIET_CHECK_MS = 200L
   private const val QUIET_WAIT_MS = 10_000L
@@ -159,6 +160,8 @@ object NotificationReader {
   private val queued = mutableListOf<Readout>()
   /** Notifications set aside for a delay. */
   private val waiting = mutableListOf<Readout>()
+  private val burst = Burst(handler) { speak(it) }
+
   /** Notifications for another voice than the one reading, read once it has finished. */
   private val heldForVoice = mutableListOf<Readout>()
   /** Notifications that arrived while the screen was touched, read once the touch ends. */
@@ -173,7 +176,7 @@ object NotificationReader {
   private val swallowVolumeUps = mutableSetOf<Int>()
   private var swallowVolumeUpsUntil = 0L
 
-  private class Readout(
+  internal class Readout(
     val info: NotificationInfo,
     val decision: Decision,
     var text: CharSequence,
@@ -203,7 +206,7 @@ object NotificationReader {
     var speechAction: SpeechController.UtteranceCompleteRunnable? = null
     /** Its listener in its voice profile's engine, which identifies it there. */
     var voiceListener: NotificationVoice.Listener? = null
-    val speak = Runnable { NotificationReader.speak(this) }
+    val enqueue = Runnable { NotificationReader.enqueue(this) }
 
     fun copy() =
       Readout(info, decision, text, settings, recorded = false).also {
@@ -509,7 +512,10 @@ object NotificationReader {
     ) {
       return
     }
-    feedback.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(R.raw.karsa_notification))
+    if (burst.takeSound()) {
+      feedback.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(R.raw.karsa_notification))
+    }
+    burst.endIfIdle()
   }
 
   /**
@@ -847,6 +853,7 @@ object NotificationReader {
   @JvmStatic
   @MainThread
   fun onVoiceInputStarted() {
+    burst.remove({ true }, Outcome.SILENCED)
     val handed = listOfNotNull(reading) + queued
     if (handed.isEmpty()) return
     LogUtils.d(TAG, "Voice input started; silencing %d notifications", handed.size)
@@ -882,6 +889,7 @@ object NotificationReader {
       readout.info.packageName == packageName &&
         readout.info.postedAtMillis == postedAtMillis &&
         (title.isEmpty() || readout.info.title == title)
+    burst.remove(::matches, Outcome.CANCELLED)
     waiting.filter(::matches).forEach { cancel(it) }
     heldForVoice.filter(::matches).forEach {
       heldForVoice.remove(it)
@@ -962,19 +970,96 @@ object NotificationReader {
     return false
   }
 
+  internal class Burst(private val handler: Handler, private val deliver: (Readout) -> Unit) {
+    private val pending = mutableListOf<Readout>()
+    private var sounded = false
+    private var previousApp: String? = null
+    private val reset = Runnable {
+      sounded = false
+      previousApp = null
+    }
+    private val flush = Runnable {
+      val groups = pending.groupBy { it.info.packageName }
+      pending.clear()
+      groups.values.forEach { it.forEach(deliver) }
+      endIfIdle()
+    }
+
+    fun add(item: Readout) {
+      handler.removeCallbacks(reset)
+      if (item.decision.priority) {
+        deliver(item)
+        endIfIdle()
+        return
+      }
+      if (pending.isEmpty()) handler.postDelayed(flush, BURST_MS)
+      pending += item
+      if (pending.size == MAX_WAITING) {
+        handler.removeCallbacks(flush)
+        flush.run()
+      }
+    }
+
+    fun takeSound(): Boolean {
+      if (sounded) return false
+      sounded = true
+      return true
+    }
+
+    fun speechText(item: Readout): CharSequence {
+      // Only unchanged default text has reliable offsets for the app and "now".
+      val start = item.decision.separators.getOrNull(1)
+      if (start == null || item.translated || item.text.toString() != item.decision.text) {
+        previousApp = null
+        return item.text
+      }
+      val sameApp = previousApp == item.info.packageName
+      previousApp = item.info.packageName
+      return if (sameApp) item.text.subSequence(start + 2, item.text.length) else item.text
+    }
+
+    fun endIfIdle() {
+      handler.removeCallbacks(reset)
+      if (pending.isEmpty() && reading == null && queued.isEmpty() && heldForVoice.isEmpty()) {
+        handler.postDelayed(reset, BURST_MS)
+      }
+    }
+
+    fun remove(matches: (Readout) -> Boolean, outcome: Outcome) {
+      val removed = pending.filter(matches)
+      if (removed.isEmpty()) return
+      pending.removeAll(removed)
+      removed.forEach { record(it, outcome) }
+      if (pending.isEmpty()) {
+        handler.removeCallbacks(flush)
+        endIfIdle()
+      }
+    }
+
+    fun clear() {
+      remove({ true }, Outcome.CANCELLED)
+      handler.removeCallbacks(reset)
+      reset.run()
+    }
+  }
+
+  private fun enqueue(readout: Readout) {
+    waiting.remove(readout)
+    if (!readout.cancelled) burst.add(readout)
+  }
+
   private fun schedule(readout: Readout) {
     val delay = readout.settings.delaySeconds * 1000L
     if (delay <= 0) {
-      speak(readout)
+      enqueue(readout)
       return
     }
     while (waiting.size >= MAX_WAITING) cancel(waiting.first(), Outcome.TOO_MANY)
     waiting += readout
-    handler.postDelayed(readout.speak, delay)
+    handler.postDelayed(readout.enqueue, delay)
   }
 
   private fun speak(readout: Readout, repeat: Boolean = false) {
-    waiting.remove(readout)
     if (readout.cancelled) return
     val feedback = feedback ?: return
     val settings = readout.settings
@@ -1037,11 +1122,14 @@ object NotificationReader {
           onDone(readout, SpeechController.STATUS_INTERRUPTED)
           return@whenKarsaIsQuiet
         }
-        if (!repeat && settings.soundBefore) feedback.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(com.google.android.accessibility.utils.R.raw.window_state))
+        if (!repeat && settings.soundBefore && burst.takeSound()) {
+          feedback.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(com.google.android.accessibility.utils.R.raw.window_state))
+        }
+        val text = if (repeat) readout.text else burst.speechText(readout)
         // A translation is read in the voice profile's own voice, not one for its language.
         AudioDeviceRouter.instance?.ensureRouting()
         voice.speak(
-          if (readout.translated) readout.text.toString() else readout.text,
+          if (readout.translated) text.toString() else text,
           flush = interrupt,
           locale = if (readout.translated) null else localeOf(readout.text),
           listener =
@@ -1065,7 +1153,7 @@ object NotificationReader {
                 // Karsa's voice reads it now, so notifications for it aren't held behind it.
                 readout.voiceKey = ""
                 readout.handedAt = SystemClock.uptimeMillis()
-                speakInKarsaVoice(readout, flags, sound = false)
+                speakInKarsaVoice(readout, flags, sound = false, text = text)
               }
             },
         )
@@ -1080,7 +1168,12 @@ object NotificationReader {
    * speech is silenced, such as during a call, it ends unread: Karsa's speech would drop it
    * without saying it ended, and it would hold back the notifications for other voices.
    */
-  private fun speakInKarsaVoice(readout: Readout, flags: Int, sound: Boolean) {
+  private fun speakInKarsaVoice(
+    readout: Readout,
+    flags: Int,
+    sound: Boolean,
+    text: CharSequence? = null,
+  ) {
     val feedback = feedback ?: return
     val settings = readout.settings
     if (isSilenced(settings.media != MediaBehavior.SKIP, settings.duringCalls)) {
@@ -1100,8 +1193,9 @@ object NotificationReader {
             .also { readout.speechAction = it }
         )
     if (readout.translationChecked) options.setSpeechParams(AutomaticTranslation.untranslated())
-    val speech = Feedback.speech(readout.text, options)
-    if (sound) speech.sound(com.google.android.accessibility.utils.R.raw.window_state)
+    val spoken = text ?: if (readout.recorded) burst.speechText(readout) else readout.text
+    val speech = Feedback.speech(spoken, options)
+    if (sound && burst.takeSound()) speech.sound(com.google.android.accessibility.utils.R.raw.window_state)
     // Nothing is said while Karsa is paused.
     if (!feedback.returnFeedback(EVENT_ID_UNTRACKED, speech)) {
       LogUtils.d(TAG, "Not reading a notification of %s: Karsa's speech didn't take it", readout.info.packageName)
@@ -1150,6 +1244,7 @@ object NotificationReader {
       abandonFocus()
     }
     releaseHeldForVoice()
+    burst.endIfIdle()
     val context = context ?: return
     val minutes = readout.settings.repeatMinutes
     if (status == SpeechController.STATUS_SPOKEN && readout.started && !readout.cancelled && minutes > 0 &&
@@ -1337,7 +1432,7 @@ object NotificationReader {
 
   private fun cancel(readout: Readout, outcome: Outcome = Outcome.CANCELLED) {
     readout.cancelled = true
-    handler.removeCallbacks(readout.speak)
+    handler.removeCallbacks(readout.enqueue)
     if (waiting.remove(readout)) record(readout, outcome)
   }
 
@@ -1352,6 +1447,7 @@ object NotificationReader {
     summaryReading = false
     summaryVoiceKey = ""
     handler.removeCallbacksAndMessages(SUMMARY_TOKEN)
+    burst.clear()
     waiting.toList().forEach { cancel(it) }
     queued.forEach { it.cancelled = true }
     queued.clear()

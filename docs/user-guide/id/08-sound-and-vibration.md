@@ -261,6 +261,8 @@ Kontrol pembacaan **Volume ucapan** beralih di antara volume-volume ini, dan kon
 
 **Output audio** > **Pengecilan volume audio** mengecilkan volume audio lain, seperti musik, saat Karsa berbicara. Setelan ini aktif secara default. Kontrol pembacaan **Pengecilan volume audio** dan perintah **Pengecilan volume audio**, di grup perintah **Ucapan**, mengaktifkan dan menonaktifkannya.
 
+Volume audio lain tetap rendah selama setengah detik setelah Karsa selesai berbicara. Jika Karsa mulai berbicara lagi dalam waktu itu, volume tetap rendah.
+
 ### Audio latensi rendah {#sound-low-latency}
 
 **Output audio** > **Audio latensi rendah** membantu ucapan dan bunyi terdengar lebih cepat. Secara default, setelan ini aktif di ponsel dan tablet serta nonaktif di jam tangan. Nonaktifkan jika suara terputus-putus.

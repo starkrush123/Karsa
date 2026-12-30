@@ -261,6 +261,8 @@ The **Speech volume** reading control switches between these volumes, and the **
 
 **Audio output** > **Audio ducking** lowers the volume of other audio, such as music, while Karsa speaks. It's on by default. The **Audio ducking** reading control and the **Audio ducking** command, in the **Speech** group of commands, turn it on and off.
 
+Karsa keeps other audio low for half a second after it stops speaking. If Karsa speaks again during that time, the volume stays low.
+
 ### Low-latency audio {#sound-low-latency}
 
 **Audio output** > **Low-latency audio** helps speech and sounds start sooner. It’s on by default on phones and tablets and off on watches. Turn it off if audio breaks up.

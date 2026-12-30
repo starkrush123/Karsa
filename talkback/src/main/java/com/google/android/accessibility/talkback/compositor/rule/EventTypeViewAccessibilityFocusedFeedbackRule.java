@@ -177,6 +177,11 @@ public final class EventTypeViewAccessibilityFocusedFeedbackRule {
             ? R.raw.container_change
             : -1;
 
+    if (globalVariables.isReadingContinuously()) {
+      earcon = secondEarcon = containerEarcon = actionsEarcon = haptic = -1;
+      earconPosition = null;
+    }
+
     // TYPE_VIEW_HOVER_ENTER handled the feedback in this case.
     CharSequence ttsOutput =
         shouldEarlyAnnounceForLiftToType(context)

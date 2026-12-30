@@ -50,7 +50,6 @@ import android.util.Range;
 import androidx.annotation.IntDef;
 import androidx.annotation.NonNull;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.accessibility.utils.BuildVersionUtils;
 import com.google.android.accessibility.utils.ClipboardHistory;
 import com.google.android.accessibility.utils.FeatureSupport;
 import com.google.android.accessibility.utils.FormFactorUtils;
@@ -546,13 +545,20 @@ public class SpeechControllerImpl implements SpeechController {
 
   public void setUseAudioFocus(boolean useAudioFocus) {
     this.useAudioFocus = useAudioFocus;
-    if (!this.useAudioFocus) {
-      LogUtils.v(TAG, "Abandon Audio Focus.");
-      if (BuildVersionUtils.isAtLeastO()) {
-        audioManager.abandonAudioFocusRequest(mAudioFocusRequest);
-      } else {
-        audioManager.abandonAudioFocus(mAudioFocusListener);
-      }
+    if (!useAudioFocus) {
+      releaseAudioFocus();
+    }
+  }
+
+  private static final long DUCKING_TAIL_MS = 500;
+  private final Runnable releaseFocus = this::releaseAudioFocus;
+  private boolean hasAudioFocus;
+
+  private void releaseAudioFocus() {
+    mHandler.removeCallbacks(releaseFocus);
+    if (hasAudioFocus) {
+      hasAudioFocus = false;
+      audioManager.abandonAudioFocusRequest(mAudioFocusRequest);
     }
   }
 
@@ -2096,6 +2102,7 @@ public class SpeechControllerImpl implements SpeechController {
   public void shutdown() {
     interrupt(false /* stopTtsSpeechCompletely */);
 
+    releaseAudioFocus();
     failoverTts.shutdown();
 
     setOverlayEnabled(false);
@@ -2559,7 +2566,8 @@ public class SpeechControllerImpl implements SpeechController {
    *
    * @see #handleSpeechCompleted(int status)
    */
-  private void handleSpeechStarting() {
+  @VisibleForTesting
+  void handleSpeechStarting() {
     for (SpeechController.Observer observer : observers) {
       observer.onSpeechStarting();
     }
@@ -2576,14 +2584,13 @@ public class SpeechControllerImpl implements SpeechController {
       useAudioFocus = false;
     }
 
-    if (useAudioFocus) {
-      LogUtils.v(TAG, "Request Audio Focus.");
-      if (BuildVersionUtils.isAtLeastO()) {
-        audioManager.requestAudioFocus(mAudioFocusRequest);
-      } else {
-        audioManager.requestAudioFocus(
-            mAudioFocusListener, DEFAULT_STREAM, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK);
-      }
+    mHandler.removeCallbacks(releaseFocus);
+    if (!useAudioFocus) {
+      releaseAudioFocus();
+    } else if (!hasAudioFocus) {
+      hasAudioFocus =
+          audioManager.requestAudioFocus(mAudioFocusRequest)
+              == AudioManager.AUDIOFOCUS_REQUEST_GRANTED;
     }
 
     if (mIsSpeaking) {
@@ -2610,7 +2617,8 @@ public class SpeechControllerImpl implements SpeechController {
    *
    * @see #handleSpeechStarting()
    */
-  private void handleSpeechCompleted(int status) {
+  @VisibleForTesting
+  void handleSpeechCompleted(int status) {
     if (!mIsSpeaking) {
       // Speech already completed, such as when an interrupt completes the current item and the
       // engine then reports that it stopped. Audio focus was released then, and observers told,
@@ -2632,12 +2640,8 @@ public class SpeechControllerImpl implements SpeechController {
       }
     }
 
-    if (useAudioFocus) {
-      if (BuildVersionUtils.isAtLeastO()) {
-        audioManager.abandonAudioFocusRequest(mAudioFocusRequest);
-      } else {
-        audioManager.abandonAudioFocus(mAudioFocusListener);
-      }
+    if (hasAudioFocus) {
+      mHandler.postDelayed(releaseFocus, DUCKING_TAIL_MS);
     }
 
     mIsSpeaking = false;
@@ -3104,24 +3108,25 @@ public class SpeechControllerImpl implements SpeechController {
       new AudioManager.OnAudioFocusChangeListener() {
         @Override
         public void onAudioFocusChange(int focusChange) {
+          if (focusChange == AudioManager.AUDIOFOCUS_LOSS) {
+            hasAudioFocus = false;
+          }
           LogUtils.d(TAG, "Saw audio focus change: %d", focusChange);
         }
       };
 
-  private final @Nullable AudioFocusRequest mAudioFocusRequest =
-      BuildVersionUtils.isAtLeastO()
-          ? new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
-              .setOnAudioFocusChangeListener(mAudioFocusListener, mHandler)
-              // Without this the system lowers the speech volume when another app requests focus
-              // that may duck; speech should keep playing at full volume.
-              .setWillPauseWhenDucked(true)
-              .setAudioAttributes(
-                  new AudioAttributes.Builder()
-                      .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                      .setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
-                      .build())
-              .build()
-          : null;
+  private final AudioFocusRequest mAudioFocusRequest =
+      new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+          .setOnAudioFocusChangeListener(mAudioFocusListener, mHandler)
+          // Without this the system lowers the speech volume when another app requests focus
+          // that may duck; speech should keep playing at full volume.
+          .setWillPauseWhenDucked(true)
+          .setAudioAttributes(
+              new AudioAttributes.Builder()
+                  .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                  .setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
+                  .build())
+          .build();
 
   /** An action that should be performed before a particular utterance index starts. */
   private static class UtteranceStartAction implements Comparable<UtteranceStartAction> {

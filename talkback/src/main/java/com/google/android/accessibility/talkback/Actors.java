@@ -424,7 +424,7 @@ class Actors {
 
     // Sound effects
     @Nullable Sound sound = part.sound();
-    if (sound != null) {
+    if (sound != null && !(continuousReader.isActive() && sound.resourceId() == R.raw.scroll_tone)) {
       soundAndVibration.playAuditory(
           sound.resourceId(),
           sound.rate(),

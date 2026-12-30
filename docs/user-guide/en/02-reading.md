@@ -133,7 +133,7 @@ While Karsa reads continuously:
 - Press the volume keys to change the speech volume.
 - To stop reading, touch the screen or use another gesture.
 
-Karsa keeps the screen on while it reads.
+Karsa keeps the screen on while it reads. Karsa reads without navigation sounds or vibrations, even when it scrolls or reaches the end.
 
 ### Scroll {#reading-scroll}
 

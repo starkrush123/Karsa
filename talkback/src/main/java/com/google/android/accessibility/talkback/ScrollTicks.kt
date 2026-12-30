@@ -54,6 +54,7 @@ class ScrollTicks(
   density: Float,
   /** When the last touch interaction started, or -1. */
   private val touchStartTime: () -> Long,
+  private val readingContinuously: () -> Boolean,
 ) : ScrollEventHandler {
 
   private val counter = ScrollTickCounter(ITEM_DP * density)
@@ -66,6 +67,7 @@ class ScrollTicks(
   /** Called on any thread when a two-finger drag is passed to the app. */
   fun onDragStarted() {
     handler.post {
+      if (readingContinuously()) return@post
       dragStartTime = SystemClock.uptimeMillis()
       if (hapticLimiter.tryAcquire(dragStartTime)) {
         feedbackController.playHaptic(R.array.scroll_item_pattern, /* eventId= */ null)
@@ -79,7 +81,8 @@ class ScrollTicks(
     eventId: EventId?,
   ) {
     if (
-      event.eventType != AccessibilityEvent.TYPE_VIEW_SCROLLED ||
+      readingContinuously() ||
+        event.eventType != AccessibilityEvent.TYPE_VIEW_SCROLLED ||
         interpretation.userAction != ScrollActionRecord.ACTION_MANUAL_SCROLL ||
         !interpretation.isFromScrollable ||
         interpretation.isMediaPlayerAutoScroll
@@ -151,6 +154,7 @@ class ScrollTicks(
   }
 
   private fun vibrate(eventId: EventId?) {
+    if (readingContinuously()) return
     if (hapticLimiter.tryAcquire(SystemClock.uptimeMillis())) {
       feedbackController.playHaptic(R.array.scroll_item_pattern, eventId)
     }
