@@ -200,6 +200,11 @@ public class TtsBinderDispatcherTest {
       release.countDown();
       assertTrue(nextDone.await(2, TimeUnit.SECONDS));
 
+      // Advance virtual time only after the worker has removed the second call's timeout.
+      CountDownLatch cleanedUp = new CountDownLatch(1);
+      assertTrue(dispatcher.enqueue(false, false, null, "barrier", cleanedUp::countDown, null, null));
+      assertTrue(cleanedUp.await(2, TimeUnit.SECONDS));
+
       shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(200));
       assertEquals(1, timeouts.get());
     } finally {
