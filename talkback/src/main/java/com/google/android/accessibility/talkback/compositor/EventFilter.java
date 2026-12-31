@@ -219,7 +219,7 @@ public class EventFilter {
     }
   }
 
-  private void cancelTargetPreparation() {
+  public void cancelTargetPreparation() {
     handler.removeCallbacks(preparePrimaryTarget);
     handler.removeCallbacks(prepareSecondaryTargets);
     pendingSecondaryPivot = null;
@@ -883,8 +883,7 @@ public class EventFilter {
     if (pivot == null || targetPredictor == null) {
       return;
     }
-    boolean cacheCurrent = TraversalTreeCache.holdsCurrent(pivot);
-    if (fingerDown.getAsBoolean() && !cacheCurrent) {
+    if (fingerDown.getAsBoolean()) {
       // Avoid Binder IPC while a finger is down so an incoming swipe does not wait on this.
       return;
     }
@@ -893,7 +892,7 @@ public class EventFilter {
     if (next1 != null && !PreparedFocusSpeech.has(next1)) {
       prepareSingleTarget(pivot, next1);
     }
-    if (!PerformanceProfile.allowSecondaryTargetPrep()) {
+    if (fingerDown.getAsBoolean() || !PerformanceProfile.allowSecondaryTargetPrep()) {
       return;
     }
     pendingSecondaryPivot = pivot;
@@ -911,7 +910,7 @@ public class EventFilter {
     if (pivot == null || !pivot.equals(lastFocusedNode) || targetPredictor == null) {
       return;
     }
-    if (fingerDown.getAsBoolean() && !TraversalTreeCache.holdsCurrent(pivot)) {
+    if (fingerDown.getAsBoolean() || !PerformanceProfile.allowSecondaryTargetPrep()) {
       return;
     }
     if (next1 != null) {
@@ -951,8 +950,7 @@ public class EventFilter {
     if (globalVariables.hasSkipFocusProcessing()) {
       return;
     }
-    boolean fromCache1 = TraversalTreeCache.holdsCurrent(next1);
-    if (fingerDown.getAsBoolean() && !fromCache1) {
+    if (fingerDown.getAsBoolean()) {
       return;
     }
     @Nullable AccessibilityNodeInfoCompat next2 = predictTargetSafe(next1, direction);

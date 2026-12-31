@@ -1034,6 +1034,14 @@ object SettingsSearch {
   private fun show(fragment: PreferenceFragmentCompat, key: String) {
     val preference =
       fragment.findPreference<Preference>((fragment as? FoundKey)?.foundKey(key) ?: key) ?: return
+    expandParents(preference)
+    val list = fragment.listView ?: return
+    // Wait until expanding categories updates adapter positions.
+    list.post { scrollToAndFocus(list, preference, SHOW_TRIES) }
+  }
+
+  @JvmStatic
+  fun expandParents(preference: Preference) {
     var parent = preference.parent
     while (parent != null) {
       if (parent is AccessibilitySuitePreferenceCategory) {
@@ -1041,9 +1049,6 @@ object SettingsSearch {
       }
       parent = parent.parent
     }
-    val list = fragment.listView ?: return
-    // Wait until expanding categories updates adapter positions.
-    list.post { scrollToAndFocus(list, preference, SHOW_TRIES) }
   }
 
   /**

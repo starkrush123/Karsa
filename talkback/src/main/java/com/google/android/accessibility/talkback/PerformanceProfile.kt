@@ -28,6 +28,7 @@ import androidx.annotation.VisibleForTesting
 object PerformanceProfile {
   private const val LOW_RAM_THRESHOLD_BYTES = 4L * 1024L * 1024L * 1024L
   private const val LOW_CPU_CORE_COUNT = 4
+  private const val RAPID_SWIPE_MS = 250L
   private const val SLOW_WORK_MS = 24L
   private const val HEAVY_WINDOW_MS = 3_000L
   private const val HEAVY_STALL_THRESHOLD = 3
@@ -45,6 +46,8 @@ object PerformanceProfile {
   @Volatile private var heavyAppUntilMs = 0L
   private var stallWindowStartMs = 0L
   private var stallCount = 0
+  private var lastSwipeMs = -RAPID_SWIPE_MS
+  private var primaryOnlyUntilMs = 0L
 
   @VisibleForTesting internal var clock: () -> Long = SystemClock::uptimeMillis
 
@@ -115,6 +118,8 @@ object PerformanceProfile {
   /** Resets transient heavy-app tracking when moving to a different top-level window. */
   @JvmStatic
   fun onWindowChanged() {
+    lastSwipeMs = -RAPID_SWIPE_MS
+    primaryOnlyUntilMs = 0L
     stallWindowStartMs = 0L
     stallCount = 0
     heavyAppUntilMs = 0L
@@ -147,7 +152,14 @@ object PerformanceProfile {
   fun allowSpeculativeTargetPrep(): Boolean = !userLightweightMode
 
   @JvmStatic
-  fun allowSecondaryTargetPrep(): Boolean = !isConstrained()
+  fun recordItemSwipe() {
+    val now = clock()
+    if (now - lastSwipeMs < RAPID_SWIPE_MS) primaryOnlyUntilMs = now + RAPID_SWIPE_MS
+    lastSwipeMs = now
+  }
+
+  @JvmStatic
+  fun allowSecondaryTargetPrep(): Boolean = !isConstrained() && clock() >= primaryOnlyUntilMs
 
   @JvmStatic
   fun allowScrollAhead(): Boolean = !userLightweightMode
@@ -213,9 +225,7 @@ object PerformanceProfile {
     lowEndDevice = false
     powerSaveMode = false
     cpuCores = Runtime.getRuntime().availableProcessors().coerceAtLeast(2)
-    heavyAppUntilMs = 0L
-    stallWindowStartMs = 0L
-    stallCount = 0
+    onWindowChanged()
     clock = SystemClock::uptimeMillis
   }
 }

@@ -252,7 +252,9 @@ Open **Gestures** > **Gestures on items** to create, edit, reorder or delete rul
 
 ### Hold, then gesture {#gestures-hold-then-gesture}
 
-On Android 13 or later, open **Gestures** > **Hold, then gesture** and assign a command. Hold one finger still until Karsa finishes waiting for another tap. With one to three other fingers, tap or swipe. You can also rotate two fingers. Keep the first finger down to repeat a command.
+On Android 13 or later, open **Gestures** > **Hold, then gesture** and open a gesture group. Double-tap a group heading to expand or collapse it. Karsa remembers which groups you expand for each area of the screen. Choose a gesture and assign a command.
+
+Hold one finger still until Karsa finishes waiting for another tap. With one to three other fingers, tap or swipe. You can also rotate two fingers. Keep the first finger down to repeat a command.
 
 You can assign a different command for a half or quarter of the screen. Karsa checks the quarter first, then the halves, then the whole screen. Try these gestures in **Gesture trainer**. No hold gestures have commands by default.
 

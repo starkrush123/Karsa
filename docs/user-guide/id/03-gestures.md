@@ -250,7 +250,9 @@ Buka **Gerakan** > **Gerakan pada item** untuk membuat, mengedit, mengurutkan, a
 
 ### Tahan, lalu lakukan gerakan {#gestures-hold-then-gesture}
 
-Di Android 13 atau lebih baru, buka **Gerakan** > **Tahan, lalu lakukan gerakan** dan pilih perintah. Tahan satu jari sampai waktu tunggu ketukan berikutnya habis. Ketuk atau usap dengan satu hingga tiga jari lain. Anda juga bisa memutar dua jari. Biarkan jari pertama tetap menempel untuk mengulangi perintah.
+Di Android 13 atau lebih baru, buka **Gerakan** > **Tahan, lalu lakukan gerakan** dan buka kelompok gerakan yang Anda inginkan. Ketuk dua kali judul kelompok untuk membuka atau menutupnya. Karsa mengingat kelompok yang Anda buka di setiap area layar. Pilih gerakan, lalu tetapkan perintah.
+
+Tahan satu jari sampai waktu tunggu ketukan berikutnya habis. Ketuk atau usap dengan satu hingga tiga jari lain. Anda juga bisa memutar dua jari. Biarkan jari pertama tetap menempel untuk mengulangi perintah.
 
 Anda bisa menetapkan perintah khusus untuk separuh atau seperempat layar. Karsa memeriksa area seperempat layar terlebih dahulu, lalu separuh layar, lalu seluruh layar. Cobalah di pelatih gerakan. Secara bawaan, gerakan ini belum memiliki perintah.
 

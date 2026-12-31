@@ -1790,6 +1790,9 @@ public class TalkBackService extends AccessibilityServiceCompat
     GboardPopupNotes.onEventReceived(event);
     ScrollAhead.onAccessibilityEvent(event);
     if (eventType == AccessibilityEvent.TYPE_TOUCH_INTERACTION_START) {
+      if (eventFilter != null) {
+        eventFilter.cancelTargetPreparation();
+      }
       ScrollEventInterpreter.onTouchInteractionStart();
     }
     MacroRecorder.onAccessibilityEvent(this, event);

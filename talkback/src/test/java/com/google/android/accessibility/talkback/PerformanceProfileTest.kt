@@ -16,6 +16,11 @@
 
 package com.google.android.accessibility.talkback
 
+import android.os.Looper
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import com.google.android.accessibility.talkback.compositor.EventFilter
+import com.google.android.accessibility.utils.monitor.TouchMonitor
+import com.google.android.accessibility.utils.traversal.TraversalStrategy
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -24,7 +29,10 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.util.ReflectionHelpers
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
@@ -41,6 +49,61 @@ class PerformanceProfileTest {
   @After
   fun tearDown() {
     PerformanceProfile.resetForTesting()
+  }
+
+  @Test
+  fun afterScroll_predictsOnlyCurrentDirectionDuringRapidSwipesAndStopsOnTouch() {
+    val filter = EventFilter(RuntimeEnvironment.getApplication(), null, TouchMonitor(), null, null)
+    ReflectionHelpers.setField(filter, "lastFocusedNode", AccessibilityNodeInfoCompat.obtain())
+    val directions = mutableListOf<Int>()
+    filter.setTargetPredictor { _, direction ->
+      directions.add(direction)
+      null
+    }
+    val main = shadowOf(Looper.getMainLooper())
+    filter.prepareSwipeTargetsNow()
+    main.idle()
+    assertEquals(listOf(TraversalStrategy.SEARCH_FOCUS_FORWARD, TraversalStrategy.SEARCH_FOCUS_BACKWARD), directions)
+    directions.clear()
+    PerformanceProfile.recordItemSwipe()
+    nowMs += 100
+    PerformanceProfile.recordItemSwipe()
+    filter.setLastDirection { TraversalStrategy.SEARCH_FOCUS_BACKWARD }
+    filter.prepareSwipeTargetsNow()
+    main.idle()
+    assertEquals(listOf(TraversalStrategy.SEARCH_FOCUS_BACKWARD), directions)
+    directions.clear()
+    filter.prepareSwipeTargetsNow()
+    filter.cancelTargetPreparation()
+    main.idle()
+    assertTrue(directions.isEmpty())
+    filter.setFingerDownSupplier { true }
+    filter.prepareSwipeTargetsNow()
+    main.idle()
+    assertTrue(directions.isEmpty())
+  }
+
+  @Test
+  fun rapidSwipes_keepOnlyPrimaryPredictionUntilPauseOrWindowChange() {
+    PerformanceProfile.recordItemSwipe()
+    assertTrue(PerformanceProfile.allowSecondaryTargetPrep())
+    repeat(5) {
+      nowMs += 150
+      PerformanceProfile.recordItemSwipe()
+      assertTrue(PerformanceProfile.allowSpeculativeTargetPrep())
+      assertFalse(PerformanceProfile.allowSecondaryTargetPrep())
+    }
+    nowMs += 250
+    assertTrue(PerformanceProfile.allowSecondaryTargetPrep())
+    PerformanceProfile.recordItemSwipe()
+    nowMs += 100
+    PerformanceProfile.recordItemSwipe()
+    assertFalse(PerformanceProfile.allowSecondaryTargetPrep())
+    PerformanceProfile.onWindowChanged()
+    PerformanceProfile.recordItemSwipe()
+    assertTrue(PerformanceProfile.allowSecondaryTargetPrep())
+    PerformanceProfile.setPowerSaveMode(true)
+    assertFalse(PerformanceProfile.allowSecondaryTargetPrep())
   }
 
   @Test

@@ -76,6 +76,7 @@ import androidx.core.view.accessibility.AccessibilityWindowInfoCompat;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.accessibility.talkback.ActorState;
 import com.google.android.accessibility.talkback.Feedback;
+import com.google.android.accessibility.talkback.PerformanceProfile;
 import com.google.android.accessibility.talkback.Pipeline;
 import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.TalkBackService;
@@ -687,6 +688,11 @@ public class FocusProcessorForLogicalNavigation {
   ///////////////////////////////////////////////////////////////////////////////////////////////
   // Methods
   public boolean onNavigationAction(NavigationAction navigationAction, EventId eventId) {
+    if (navigationAction != null
+        && navigationAction.inputMode == INPUT_MODE_TOUCH
+        && isMoveToNextOrPreviousItem(navigationAction)) {
+      PerformanceProfile.recordItemSwipe();
+    }
     if (deferWhileSwipeScrolls(navigationAction, eventId)) {
       return true;
     }
@@ -3350,7 +3356,10 @@ public class FocusProcessorForLogicalNavigation {
         && !ScreenElements.isShowing()) {
       AccessibilityNodeInfoCompat predicted =
           TraversalTreeCache.predictedTarget(order, nativePivot, navigationAction.searchDirection);
-      if (predicted != null && nodeFilterOrWebView.accept(predicted)) {
+      if (predicted != null
+          && predicted.getWindowId() == nativePivot.getWindowId()
+          && predicted.isVisibleToUser()
+          && nodeFilterOrWebView.accept(predicted)) {
         return predicted;
       }
     }

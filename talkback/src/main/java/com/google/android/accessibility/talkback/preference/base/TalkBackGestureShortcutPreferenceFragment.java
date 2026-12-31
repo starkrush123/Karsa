@@ -169,8 +169,8 @@ public class TalkBackGestureShortcutPreferenceFragment extends TalkbackBaseFragm
       }
     }
     getCustomizationMap().forEach(this::runPreferencesCustomization);
-    collapseCategories();
     rootScreen = getPreferenceScreen();
+    collapseCategories(rootScreen, /* nested= */ true);
     searchController =
         new SettingsSearch.RowsSearchController(
             this,
@@ -178,7 +178,10 @@ public class TalkBackGestureShortcutPreferenceFragment extends TalkbackBaseFragm
             R.string.gestures_search_hint,
             R.plurals.gestures_search_results,
             preference -> preference instanceof GestureListPreference,
-            this::onDisplayPreferenceDialog);
+            preference -> {
+              SettingsSearch.expandParents(preference);
+              onDisplayPreferenceDialog(preference);
+            });
     searchController.restoreQuery(savedInstanceState);
   }
 

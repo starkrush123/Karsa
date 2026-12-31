@@ -20,7 +20,7 @@ import android.os.Bundle;
 import android.view.View;
 import androidx.annotation.StringRes;
 import androidx.preference.Preference;
-import androidx.preference.PreferenceScreen;
+import androidx.preference.PreferenceGroup;
 import com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory;
 import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.preference.TalkBackPreferenceFilter;
@@ -85,18 +85,23 @@ public abstract class TalkbackBaseFragment extends BasePreferencesFragment {
    * visibility.
    */
   protected void collapseCategories() {
-    PreferenceScreen screen = getPreferenceScreen();
-    Context context = getContext();
-    if (screen == null || context == null) {
+    collapseCategories(getPreferenceScreen(), false);
+  }
+
+  static void collapseCategories(@Nullable PreferenceGroup screen, boolean nested) {
+    if (screen == null) {
       return;
     }
+    Context context = screen.getContext();
     for (int i = 0; i < screen.getPreferenceCount(); i++) {
       Preference preference = screen.getPreference(i);
-      if (preference instanceof AccessibilitySuitePreferenceCategory) {
-        ((AccessibilitySuitePreferenceCategory) preference)
-            .setCollapsible(
-                context.getString(R.string.category_collapsed),
-                context.getString(R.string.category_expanded));
+      if (preference instanceof AccessibilitySuitePreferenceCategory category) {
+        if (nested) {
+          collapseCategories(category, true);
+        }
+        category.setCollapsible(
+            context.getString(R.string.category_collapsed),
+            context.getString(R.string.category_expanded));
       }
     }
   }
