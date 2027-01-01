@@ -6409,8 +6409,19 @@ public class TalkBackService extends AccessibilityServiceCompat
         }
         requestTouchExploration(false);
       }
+      updatePowerState();
     } else {
+      // Android ignores touch exploration requests while the service subscribes to no events.
+      forgetTouchInteraction("resuming service");
+      updatePowerState();
       applyTouchExplorationPreference();
+      if (supportsTouchScreen
+          && !isBrailleKeyboardActivated()
+          && Boolean.TRUE.equals(isTouchExplorationEnabled())
+          && displayIdToTouchInteractionMonitors.size() == 0
+          && shouldUseTalkbackGestureDetection()) {
+        registerGestureDetection();
+      }
     }
     if (directTouchController != null) {
       directTouchController.setPaused(paused);
@@ -6436,7 +6447,6 @@ public class TalkBackService extends AccessibilityServiceCompat
         brailleIme.onTalkBackResumed();
       }
     }
-    updatePowerState();
   }
 
   private boolean isScreenInteractiveForEvents() {
