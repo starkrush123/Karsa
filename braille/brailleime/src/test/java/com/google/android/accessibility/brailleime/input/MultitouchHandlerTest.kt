@@ -16,6 +16,7 @@
 
 package com.google.android.accessibility.brailleime.input
 
+import android.graphics.PointF
 import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.MotionEvent.PointerCoords
@@ -108,5 +109,58 @@ class MultitouchHandlerTest {
     assertEquals(1, results.size)
     assertEquals(MultitouchResult.TYPE_TAP, results[0].type)
     assertEquals(2, results[0].releasedPoints!!.size)
+  }
+
+  @Test
+  fun reusedPointerKeepsEarlierDotWhileAnotherFingerStaysDown() {
+    handler.setAccumulationMode(true)
+    val down = SystemClock.uptimeMillis()
+    handler.onTouchEvent(event(down, down, MotionEvent.ACTION_DOWN, 0 to 100f))
+    val press = pointerAction(MotionEvent.ACTION_POINTER_DOWN, 1)
+    val lift = pointerAction(MotionEvent.ACTION_POINTER_UP, 1)
+    for ((i, x) in listOf(300f, 301f, 500f).withIndex()) {
+      val time = down + 10 + i * 40
+      handler.onTouchEvent(event(down, time, press, 0 to 100f, 1 to x))
+      handler.onTouchEvent(event(down, time + 20, lift, 0 to 100f, 1 to x))
+    }
+    handler.onTouchEvent(event(down, down + 400, MotionEvent.ACTION_UP, 0 to 100f))
+    assertEquals(listOf(100f, 301f, 500f), results.single().releasedPoints!!.map { it.x }.sorted())
+  }
+
+  @Test
+  fun cancelDiscardsPreviousCell() {
+    val down = SystemClock.uptimeMillis()
+    handler.onTouchEvent(event(down, down, MotionEvent.ACTION_DOWN, 0 to 100f))
+    handler.onTouchEvent(event(down, down + 10, MotionEvent.ACTION_CANCEL, 0 to 100f))
+    handler.onTouchEvent(event(down + 20, down + 20, MotionEvent.ACTION_DOWN, 0 to 300f))
+    handler.onTouchEvent(event(down + 20, down + 40, MotionEvent.ACTION_UP, 0 to 300f))
+    assertEquals(300f, results.single().releasedPoints!!.single().x)
+  }
+
+  @Test
+  fun competingTouchesChooseTheClosestWholeCellRegardlessOfOrder() {
+    val centers = listOf(0f, 10f, 30f).map { PointF(it, 0f) }
+    val touches = listOf(PointF(8f, 0f), PointF(16f, 0f))
+    assertEquals(3, BrailleInputPlane.matchCell(touches, centers))
+    assertEquals(3, BrailleInputPlane.matchCell(touches.reversed(), centers))
+  }
+
+  @Test
+  fun eightFingerCellSurvivesStaggeredReleaseAndPointerReordering() {
+    handler.setAccumulationMode(true)
+    val down = SystemClock.uptimeMillis()
+    val fingers = (0..7).map { it to (100f + it * 80f) }
+    handler.onTouchEvent(event(down, down, MotionEvent.ACTION_DOWN, fingers.first()))
+    for (index in 1..7) {
+      val press = pointerAction(MotionEvent.ACTION_POINTER_DOWN, index)
+      handler.onTouchEvent(event(down, down + index, press, *fingers.take(index + 1).toTypedArray()))
+    }
+    for (index in 7 downTo 1) {
+      val lift = pointerAction(MotionEvent.ACTION_POINTER_UP, 0)
+      val remaining = fingers.take(index + 1).reversed().toTypedArray()
+      handler.onTouchEvent(event(down, down + (8 - index) * 50L, lift, *remaining))
+    }
+    handler.onTouchEvent(event(down, down + 400, MotionEvent.ACTION_UP, fingers.first()))
+    assertEquals(fingers.map { it.second }, results.single().releasedPoints!!.map { it.x }.sorted())
   }
 }

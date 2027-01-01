@@ -33,6 +33,7 @@ import com.google.android.accessibility.brailleime.Utils;
 import com.google.android.accessibility.brailleime.input.Swipe.Direction;
 import com.google.common.collect.ImmutableList;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Optional;
@@ -107,9 +108,9 @@ class MultitouchHandler {
   @SuppressLint("UseSparseArrays")
   private final HashMap<Integer, PointerWithHistory> activePointers = new HashMap<>();
 
-  /** Maps pointerId's to inactive PointerWithHistory objects. */
-  @SuppressLint("UseSparseArrays")
-  private final HashMap<Integer, PointerWithHistory> inactivePointers = new HashMap<>();
+  // Android can reuse a released pointer ID while another finger is still down.
+  private static final int MAX_RELEASES = 16;
+  private final List<PointerWithHistory> inactivePointers = new ArrayList<>(MAX_RELEASES);
 
   private final Handler handler = new Handler();
   private final HoldRecognizer holdRecognizer;
@@ -331,6 +332,9 @@ class MultitouchHandler {
     int actionPointerId = event.getPointerId(actionPointerIndex);
     long eventTime = event.getEventTime();
 
+    if (action == MotionEvent.ACTION_DOWN) {
+      clearPointerCollections();
+    }
     if (!activePointers.isEmpty()) {
       // Update the active pointers
       // All of the PointerWithHistory objects get updated because ACTION_MOVE events are not sent
@@ -340,7 +344,7 @@ class MultitouchHandler {
         if (activePointers.containsKey(pointerId)) {
           PointerWithHistory pointerWithHistory = activePointers.get(pointerId);
           pointerWithHistory.updateCurrentPoint(
-              (int) event.getX(pointerIndex), (int) event.getY(pointerIndex));
+              event.getX(pointerIndex), event.getY(pointerIndex));
           activePointers.replace(pointerId, pointerWithHistory);
         }
       }
@@ -351,7 +355,7 @@ class MultitouchHandler {
       handler.removeCallbacksAndMessages(null);
       PointF point = new PointF(event.getX(actionPointerIndex), event.getY(actionPointerIndex));
       PointerWithHistory pointerWithHistory =
-          new PointerWithHistory(actionPointerId, point, eventTime);
+          new PointerWithHistory(point, eventTime);
       activePointers.put(actionPointerId, pointerWithHistory);
       handler.postDelayed(holdRunnable, ViewConfiguration.getLongPressTimeout());
       handler.postDelayed(longHoldRunnable, longHoldDurationMinMillis);
@@ -453,7 +457,7 @@ class MultitouchHandler {
       return Optional.empty();
     }
     Direction direction = optionalDirection.get();
-    Speed speed = inactivePointers.get(finalPointer.get().pointerId).computeSpeed();
+    Speed speed = finalPointer.get().computeSpeed();
     if (direction == Direction.LEFT || direction == Direction.RIGHT) {
       // X displacement threshold was met, and exceeds y displacement.
       if (speed.x < swipeMinSpeedPixelsPerSecond
@@ -497,7 +501,7 @@ class MultitouchHandler {
   }
 
   private double getMaximumDistanceMovedAmongInactivePointers() {
-    return inactivePointers.values().stream()
+    return inactivePointers.stream()
         .mapToDouble(PointerWithHistory::distanceMoved)
         .max()
         .orElse(Double.MAX_VALUE);
@@ -511,17 +515,34 @@ class MultitouchHandler {
 
   private ImmutableList<PointF> getRecentlyInactivatedCurrentPoints(long eventTime) {
     Range<Long> recentRange = new Range<>(eventTime - RECENCY_MAX_MS, eventTime);
-    return inactivePointers.values().stream()
-        .filter(
-            pointerWithHistory ->
-                isAccumulationMode || recentRange.contains(pointerWithHistory.momentMadeInactive))
-        .map(pointerWithHistory -> pointerWithHistory.pointCurrent)
-        .collect(toImmutableList());
+    ImmutableList.Builder<PointF> points = ImmutableList.builder();
+    for (int i = 0; i < inactivePointers.size(); i++) {
+      PointerWithHistory touch = inactivePointers.get(i);
+      if (!isAccumulationMode && !recentRange.contains(touch.momentMadeInactive)) {
+        continue;
+      }
+      // A brief loss of contact must not turn one finger into two adjacent dots.
+      boolean repeated = false;
+      for (int j = i + 1; j < inactivePointers.size(); j++) {
+        PointerWithHistory next = inactivePointers.get(j);
+        if (next.momentMadeInitial >= touch.momentMadeInactive
+            && Utils.distance(touch.pointCurrent, next.pointInitial) <= tapMaxDistancePixels) {
+          repeated = true;
+          break;
+        }
+      }
+      if (!repeated) {
+        points.add(new PointF(
+            (touch.pointInitial.x + touch.pointCurrent.x) / 2,
+            (touch.pointInitial.y + touch.pointCurrent.y) / 2));
+      }
+    }
+    return points.build();
   }
 
   private ImmutableList<PointF> getRecentlyInactivatedInitialPoints(long eventTime) {
     Range<Long> recentRange = new Range<>(eventTime - RECENCY_MAX_MS, eventTime);
-    return inactivePointers.values().stream()
+    return inactivePointers.stream()
         .filter(pointerWithHistory -> recentRange.contains(pointerWithHistory.momentMadeInactive))
         .map(pointerWithHistory -> pointerWithHistory.pointInitial)
         .collect(toImmutableList());
@@ -530,16 +551,16 @@ class MultitouchHandler {
   private ImmutableList<PointerWithHistory> getRecentlyInactivatedPointsHistory(long eventTime) {
     long now = eventTime;
     Range<Long> recentRange = new Range<>(now - RECENCY_MAX_MS, now);
-    return inactivePointers.values().stream()
+    return inactivePointers.stream()
         .filter(pointerWithHistory -> recentRange.contains(pointerWithHistory.momentMadeInactive))
         .collect(toImmutableList());
   }
 
   private Optional<PointerWithHistory> getLastRecentlyInactivatedPointsHistory(long eventTime) {
     Range<Long> recentRange = new Range<>(eventTime - RECENCY_MAX_MS, eventTime);
-    return inactivePointers.values().stream()
+    return inactivePointers.stream()
         .filter(pointerWithHistory -> recentRange.contains(pointerWithHistory.momentMadeInactive))
-        .findFirst();
+        .reduce((earlier, later) -> later);
   }
 
   /** Returns whether any active pointer is already held for a dot-hold gesture. */
@@ -558,7 +579,10 @@ class MultitouchHandler {
     PointerWithHistory pointerWithHistory = activePointers.get(pointerId);
     if (pointerWithHistory != null) {
       pointerWithHistory.markReleased(eventTime);
-      inactivePointers.put(pointerId, pointerWithHistory);
+      if (inactivePointers.size() == MAX_RELEASES) {
+        inactivePointers.remove(0);
+      }
+      inactivePointers.add(pointerWithHistory);
       activePointers.remove(pointerId);
     }
   }
@@ -574,15 +598,13 @@ class MultitouchHandler {
   }
 
   private static class PointerWithHistory {
-    final int pointerId;
     final PointF pointInitial;
     final PointF pointCurrent;
     long momentMadeInactive;
     final long momentMadeInitial;
     boolean isHoldInProgress;
 
-    private PointerWithHistory(int pointerId, PointF pointInitial, long initialEventTime) {
-      this.pointerId = pointerId;
+    private PointerWithHistory(PointF pointInitial, long initialEventTime) {
       this.pointInitial = new PointF(pointInitial.x, pointInitial.y);
       this.pointCurrent = new PointF(pointInitial.x, pointInitial.y);
       momentMadeInitial = initialEventTime;
@@ -592,7 +614,7 @@ class MultitouchHandler {
       this.momentMadeInactive = eventTime;
     }
 
-    private void updateCurrentPoint(int x, int y) {
+    private void updateCurrentPoint(float x, float y) {
       pointCurrent.x = x;
       pointCurrent.y = y;
     }

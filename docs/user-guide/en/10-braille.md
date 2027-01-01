@@ -41,7 +41,7 @@ Karsa keeps the dots under your fingers whichever way you hold the device, with 
 
 Touch the dots of a cell at the same time, then lift your fingers. Karsa types the character and reads it, as set in **Typing** > **Keyboard echo** > **Braille keyboard**.
 
-With **Braille** > **Braille keyboard** > **Include all pressed dots** on, each dot that you touch is part of the cell, even if you lift it before you touch the other dots. It's on by default.
+With **Braille** > **Braille keyboard** > **Include all pressed dots** on, each dot that you touch is part of the cell, even if you lift it before you touch the other dots. It's on by default. Keep at least one finger on the screen until you finish the cell. Karsa enters it when you lift the last finger.
 
 The braille keyboard has its own gestures. The most common, with the default gestures:
 

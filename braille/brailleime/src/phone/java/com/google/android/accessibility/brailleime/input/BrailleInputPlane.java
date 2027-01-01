@@ -443,11 +443,24 @@ public abstract class BrailleInputPlane {
     }
     switch (touchResult.type) {
       case MultitouchResult.TYPE_TAP -> {
+        if (touchResult.releasedPoints.size() > dotTargets.size()) {
+          return customOnGestureListener.detect(
+              Optional.of(BrailleInputPlaneResult.createInvalidGesture()));
+        }
+        List<PointF> centers = new ArrayList<>(dotTargets.size());
+        for (DotTarget dot : dotTargets) {
+          centers.add(dot.center);
+        }
+        int mask = matchCell(touchResult.releasedPoints, centers);
+        Set<Integer> numbers = new HashSet<>();
+        for (int i = 0; i < dotTargets.size(); i++) {
+          if ((mask & (1 << i)) != 0) {
+            numbers.add(dotTargets.get(i).dotNumber);
+          }
+        }
         followFingers(touchResult.releasedPoints);
         return customOnGestureListener.detect(
-            Optional.of(
-                BrailleInputPlaneResult.createTapAndRelease(
-                    new BrailleCharacter(matchTouchToTargetNumbers(touchResult.releasedPoints)))));
+            Optional.of(BrailleInputPlaneResult.createTapAndRelease(new BrailleCharacter(numbers))));
       }
       case MultitouchResult.TYPE_SWIPE -> {
         return customOnGestureListener.detect(Optional.of(createSwipe(touchResult.swipe)));
@@ -537,6 +550,47 @@ public abstract class BrailleInputPlane {
     discardTrackedPoints();
     twoStepCalibrationState = STEP1;
     calibrationFailCount = 0;
+  }
+
+  @VisibleForTesting
+  static int matchCell(List<PointF> points, List<PointF> centers) {
+    int nearest = 0;
+    for (PointF point : points) {
+      double best = Double.POSITIVE_INFINITY;
+      int bit = 0;
+      for (int i = 0; i < centers.size(); i++) {
+        double distance = Utils.distance(point, centers.get(i));
+        if (distance < best) {
+          bit = 1 << i;
+          best = distance;
+        }
+      }
+      nearest |= bit;
+    }
+    if (Integer.bitCount(nearest) == points.size()) {
+      return nearest;
+    }
+
+    // Only competing fingers need joint matching. Eight dots give at most 256 subsets.
+    double[] cost = new double[1 << centers.size()];
+    Arrays.fill(cost, Double.POSITIVE_INFINITY);
+    cost[0] = 0;
+    int best = 0;
+    for (int mask = 1; mask < cost.length; mask++) {
+      int count = Integer.bitCount(mask);
+      if (count > points.size()) {
+        continue;
+      }
+      for (int bits = mask; bits != 0; bits &= bits - 1) {
+        int i = Integer.numberOfTrailingZeros(bits);
+        double distance = Utils.distance(points.get(count - 1), centers.get(i));
+        cost[mask] = Math.min(cost[mask], cost[mask ^ (1 << i)] + distance);
+      }
+      if (count == points.size() && (best == 0 || cost[mask] < cost[best])) {
+        best = mask;
+      }
+    }
+    return best;
   }
 
   /**

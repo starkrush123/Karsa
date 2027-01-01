@@ -41,7 +41,7 @@ Karsa menjaga titik tetap berada di bawah jari Anda bagaimanapun Anda memegang p
 
 Sentuh titik-titik dari sebuah sel secara bersamaan, lalu angkat jari Anda. Karsa mengetikkan karakter tersebut dan membacakannya, sesuai setelan di **Mengetik** > **Gema keyboard** > **Keyboard braille**.
 
-Saat **Braille** > **Keyboard braille** > **Sertakan semua titik yang ditekan** aktif, setiap titik yang Anda sentuh menjadi bagian dari sel, meskipun Anda mengangkatnya sebelum menyentuh titik lainnya. Setelan ini aktif secara default.
+Saat **Braille** > **Keyboard braille** > **Sertakan semua titik yang ditekan** aktif, setiap titik yang Anda sentuh menjadi bagian dari sel, meskipun Anda mengangkatnya sebelum menyentuh titik lainnya. Setelan ini aktif secara default. Biarkan setidaknya satu jari menyentuh layar sampai semua titik yang Anda inginkan sudah ditekan. Karsa mengetikkan sel saat Anda mengangkat jari terakhir.
 
 Keyboard braille memiliki gerakannya sendiri. Yang paling umum, dengan gerakan default:
 
