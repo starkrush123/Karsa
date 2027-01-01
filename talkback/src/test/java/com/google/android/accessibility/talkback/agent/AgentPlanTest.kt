@@ -18,6 +18,36 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class AgentPlanTest {
+  @Test fun allOnlineChatProvidersHandleStructuredResponsesAndRefusals() {
+    for (provider in AiProvider.entries - setOf(AiProvider.NONE, AiProvider.GEMINI)) {
+      val result = JSONObject("""{"choices":[{"message":{"content":[{"text":"ok"}]},"finish_reason":"stop"}]}""")
+      assertEquals("ok", AgentModel.decode(provider, result).text)
+      val choice = result.getJSONArray("choices").getJSONObject(0)
+      choice.put("finish_reason", "length")
+      assertEquals(AgentModel.Problem.TRUNCATED, AgentModel.decode(provider, result).problem)
+      choice.put("finish_reason", "content_filter")
+      assertEquals(AgentModel.Problem.REFUSED, AgentModel.decode(provider, result).problem)
+    }
+    val blocked = JSONObject("""{"promptFeedback":{"blockReason":"SAFETY"}}""")
+    assertEquals(AgentModel.Problem.REFUSED, AgentModel.decode(AiProvider.GEMINI, blocked).problem)
+  }
+
+  @Test fun layoutsRejectUnknownIdsAndNeverExportLabelsOrAutomaticActivation() {
+    val manual = LayoutItem(1, "private name", "private section", edited = true)
+    val rows = AiLayout.generate("""{"items":[{"i":0}]}""", setOf(0, 1), listOf(manual))
+    assertEquals(manual, rows.first())
+    for (raw in listOf("""{"items":[{"i":3}]}""", """{"items":[{"i":0},{"i":0}]}""")) {
+      assertTrue(runCatching { AiLayout.generate(raw, setOf(0, 1), emptyList()) }.isFailure)
+    }
+    val layout = AiLayout("example.app", "a".repeat(64), rows, true)
+    assertEquals(layout, AiLayout.decode(layout.encode()))
+    val shared = layout.encode(shared = true)
+    assertFalse(shared.contains("private"))
+    val imported = AiLayout.decode(shared, org.robolectric.RuntimeEnvironment.getApplication())
+    assertFalse(imported.auto)
+    assertEquals(listOf(1, 0), imported.items.map { it.id })
+  }
+
   @Test fun simpleTasksDoNotNeedAProvider() {
     assertEquals(Step("tap", text = "Simpan"), AgentPlan.local("Ketuk tombol Simpan."))
     assertEquals(Step("hold", text = "Photo"), AgentPlan.local("Touch and hold Photo"))

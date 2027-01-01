@@ -20,9 +20,14 @@ internal class AgentScreen(
 ) {
   val labels = nodes.map { (it.contentDescription ?: it.text)?.toString()?.trim().orEmpty() }
   val hasPasswordField = nodes.any { it.isPassword }
-  val rows = buildString {
+  val rows get() = describe()
+  fun describe(offset: Int = 0, maxChars: Int = 2400) = buildString {
     for ((i, node) in nodes.withIndex()) {
-      if (length >= 2400) break
+      if (i < offset) continue
+      if (length >= maxChars) {
+        appendLine("More from id $i")
+        break
+      }
       val label = if (node.isEditable) node.hintText?.toString().orEmpty() else labels[i]
       val flags = buildString {
         if (node.isClickable) append(" button")
@@ -46,8 +51,8 @@ internal class AgentScreen(
       .sortedWith(compareBy({ nodes[it].rect().top }, { nodes[it].rect().left }))
 
   companion object {
-    fun read(service: AccessibilityService, lastWindow: Int, lastPackage: String?): AgentScreen? {
-      val active = service.windows.firstOrNull { it.isActive } ?: return null
+    fun read(service: AccessibilityService, lastWindow: Int, lastPackage: String?, behind: Int? = null): AgentScreen? {
+      val active = service.windows.firstOrNull { if (behind == null) it.isActive else it.id == behind } ?: return null
       if (active.type != AccessibilityWindowInfo.TYPE_APPLICATION) return null
       if (Build.VERSION.SDK_INT >= 30 && active.displayId != 0) return null
       val bounds = Rect().also(active::getBoundsInScreen)
@@ -91,12 +96,12 @@ internal class Frame(val bitmap: Bitmap, val area: Rect) {
     }
   }
 
-  fun jpeg(): ByteArray {
+  fun jpeg(quality: Int = 82): ByteArray {
     val scale = minOf(1f, 960f / maxOf(bitmap.width, bitmap.height))
     val small = Bitmap.createScaledBitmap(bitmap, maxOf(1, (bitmap.width * scale).toInt()),
       maxOf(1, (bitmap.height * scale).toInt()), true)
     return ByteArrayOutputStream().use {
-      check(small.compress(Bitmap.CompressFormat.JPEG, 82, it))
+      check(small.compress(Bitmap.CompressFormat.JPEG, quality, it))
       if (small !== bitmap) small.recycle()
       it.toByteArray()
     }

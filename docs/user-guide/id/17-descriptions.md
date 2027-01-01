@@ -105,7 +105,19 @@ Karsa meminta izin terpisah untuk mengirim teks dan gambar saat pertama kali mem
 
 Agen bisa salah memilih tombol dan langsung mengirim pesan, menghapus data, atau melakukan pembayaran tanpa meminta konfirmasi. Untuk meminta konfirmasi saat aplikasi lain tiba-tiba terbuka, aktifkan **Konfirmasi saat berpindah aplikasi** di **Layanan AI**. Setelan ini nonaktif secara bawaan.
 
-Setelah 12 permintaan ke model atau sebelum mengirim gambar kelima, Karsa menanyakan apakah Anda ingin melanjutkan. Layanan AI bisa mengenakan biaya untuk setiap permintaan.
+Di **Layanan AI** > **Agen AI**, atur batas langkah, jumlah permintaan, percobaan ulang dan pengumuman kemajuan. Secara bawaan Karsa meminta persetujuan setelah 12 permintaan atau sebelum mengirim gambar kelima. Layanan AI bisa mengenakan biaya untuk setiap permintaan. Aktifkan **Konfirmasi setiap tindakan agen** untuk meninjau langkah sebelum agen bertindak.
+
+Jalankan **Hasil agen terakhir** untuk membaca ulang atau menyalin jawaban. Jika tugas gagal, pilih **Salin diagnostik** untuk menyertakan nama layanan, model dan rincian galat dalam laporan masalah. Karsa menghapus hasil saat Anda memulai tugas baru atau mengunci ponsel.
+
+#### Tampilan AI {#descriptions-ai-view}
+
+Di **Perintah**, tetapkan gerakan untuk **Tampilan AI** atau tambahkan ke menu Karsa. Buka aplikasi dan jalankan perintah itu. Karsa meminta model mengelompokkan item di layar dan menamai kontrol yang kurang jelas. Geser untuk menjelajahi hasilnya. Ketuk dua kali untuk menggunakan item di aplikasi asli. Gunakan gerakan Kembali untuk menutup tampilan.
+
+Di **Opsi tampilan**, pilih **Edit item** lalu pilih item untuk mengganti nama, memindahkan, menyembunyikan atau mengubah bagiannya. Pilih **Ubah tampilan dengan AI** untuk memberi petunjuk seperti “Letakkan pencarian paling atas.” Pilih **Buka otomatis di layar ini** agar Karsa memakai tampilan tersimpan saat Anda kembali. Karsa bisa membuka tampilan tersimpan tanpa menghubungi model. Jika aplikasi berubah, pilih **Buat ulang**.
+
+Di **Layanan AI** > **Tampilan AI**, pilih model, atur batas permintaan atau kecualikan aplikasi. Di Android 11 atau lebih baru, Karsa bisa membaca teks di perangkat dan menggunakan gambar untuk mengenali kontrol. Agen dan Tampilan AI berbagi izin untuk layanan yang sama. Setelah Anda mengizinkan gambar, Karsa bisa mengirimnya secara otomatis. Tampilan yang memakai koordinat sementara hanya berlaku selama sesi itu.
+
+Di **Tampilan tersimpan**, pilih tampilan untuk mengekspor, menghapus atau memulihkannya. Berkas ekspor memuat pengenal aplikasi dan layar serta aturan urutan, pengelompokan dan visibilitas. Label dan isi kolom tetap di perangkat. Pilih **Impor tampilan** untuk meninjau aplikasi dan jumlah item sebelum mengganti tampilan yang cocok.
 
 #### Kontrol pembacaan Tindakan AI {#descriptions-ai-actions}
 

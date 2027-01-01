@@ -137,7 +137,7 @@ object AiUsePreference {
           key,
           images =
             use != AiUse.TRANSLATION &&
-              use != AiUse.AGENT_TEXT &&
+              use != AiUse.AGENT_TEXT && use != AiUse.VIEW_TEXT &&
               use != AiUse.SETTINGS_ASSISTANT,
         )
       }

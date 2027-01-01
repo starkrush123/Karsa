@@ -1219,6 +1219,8 @@ object Commands {
         if (!wear) {
           gesture(R.string.shortcut_value_agent_voice, R.string.agent_voice)
           gesture(R.string.shortcut_value_agent_text, R.string.agent_text)
+          gesture(R.string.shortcut_value_last_agent, R.string.av_last)
+          if (!FormFactorUtils.isAndroidTv()) gesture(R.string.shortcut_value_ai_view, R.string.av_view)
         }
         // Every AI response can be reported, whichever feature gave it.
         gesture(R.string.shortcut_value_report_ai_response, R.string.shortcut_report_ai_response)

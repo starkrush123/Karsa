@@ -34,7 +34,9 @@ enum class AiUse(private val servicePref: String?, private val modelPref: String
   /** Translation with the AI service option. */
   TRANSLATION("pref_ai_translation_service", "pref_ai_translation_model"),
   /** Settings search assistant that answers Karsa questions and changes settings. */
-  SETTINGS_ASSISTANT("pref_ai_settings_assistant_service", "pref_ai_settings_assistant_model");
+  SETTINGS_ASSISTANT("pref_ai_settings_assistant_service", "pref_ai_settings_assistant_model"),
+  VIEW_TEXT("pref_view_text_service", "pref_view_text_model"),
+  VIEW_IMAGE("pref_view_image_service", "pref_view_image_model");
 
   /** The service chosen for this use, or null for the AI service in use. */
   fun chosenService(prefs: SharedPreferences): AiProvider? =

@@ -7322,6 +7322,8 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     SPEAK_IMAGE_DESCRIPTION(
         R.string.shortcut_value_speak_image_description, R.string.title_speak_image_description),
     AGENT_VOICE(R.string.shortcut_value_agent_voice, R.string.agent_voice),
+    AI_VIEW(R.string.shortcut_value_ai_view, R.string.av_view),
+    LAST_AGENT(R.string.shortcut_value_last_agent, R.string.av_last),
     AGENT_TEXT(R.string.shortcut_value_agent_text, R.string.agent_text),
     ASK_ABOUT_SCREEN(R.string.shortcut_value_ask_about_screen, R.string.title_ask_about_screen),
     ASK_ABOUT_IMAGE(R.string.shortcut_value_ask_about_image, R.string.title_ask_about_image),

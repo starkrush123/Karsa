@@ -185,6 +185,8 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$TALKBACK.preference.base.GeminiSettingsFragment" to "descriptions-gemini",
       "$TALKBACK.actor.gemini.GeminiSettingsFragment" to "descriptions-gemini",
       "$TALKBACK.actor.gemini.AiServicesFragment" to "descriptions-ai-services",
+      "$TALKBACK.agent.AgentOptions" to "descriptions-agent",
+      "$TALKBACK.agent.ViewOptions" to "descriptions-ai-view",
       "$TALKBACK.actor.gemini.AiProviderFragment" to "descriptions-set-up-service",
       "$TALKBACK.actor.gemini.local.OnDeviceAiFragment" to "descriptions-on-device",
       "$TALKBACK.actor.gemini.local.ManageModelsFragment" to "descriptions-on-device-settings",

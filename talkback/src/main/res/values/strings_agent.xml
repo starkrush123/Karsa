@@ -12,9 +12,7 @@
     <string name="agent_failed">Karsa could not verify this step. Check the screen.</string>
     <string name="agent_changed">The screen changed. Please try again.</string>
     <string name="agent_provider">Check the AI service and model in AI services.</string>
-    <string name="agent_network">The AI service did not return a usable answer.</string>
     <string name="agent_capture">Karsa could not read the image on this screen.</string>
-    <string name="agent_budget">You reached the limit for this task. Allow up to 12 more requests, including up to 4 images?</string>
     <string name="agent_allow_text">Allow the agent to send your task and screen text to %1$s for this and future tasks? The service may charge for requests. You can revoke access in AI services.</string>
     <string name="agent_allow_image">Allow the agent to send task details and images to %1$s for this and future tasks? Images may include private information from the entire app window. You can revoke access in AI services.</string>
     <string name="agent_confirm_switch">Confirm when switching apps</string>

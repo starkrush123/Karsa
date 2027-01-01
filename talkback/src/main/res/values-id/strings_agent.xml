@@ -12,9 +12,7 @@
     <string name="agent_failed">Karsa tidak dapat memastikan hasil langkah ini. Periksa layar.</string>
     <string name="agent_changed">Layar berubah. Coba lagi.</string>
     <string name="agent_provider">Periksa layanan dan model di Layanan AI.</string>
-    <string name="agent_network">Layanan AI tidak memberikan jawaban yang dapat digunakan.</string>
     <string name="agent_capture">Karsa tidak dapat membaca gambar di layar ini.</string>
-    <string name="agent_budget">Anda mencapai batas tugas ini. Izinkan hingga 12 permintaan tambahan, termasuk maksimal 4 gambar?</string>
     <string name="agent_allow_text">Izinkan agen mengirim tugas dan teks layar ke %1$s untuk tugas ini dan berikutnya? Layanan ini dapat mengenakan biaya. Anda bisa mencabut izin di Layanan AI.</string>
     <string name="agent_allow_image">Izinkan agen mengirim rincian tugas dan gambar ke %1$s untuk tugas ini dan berikutnya? Gambar bisa memuat informasi pribadi dari seluruh jendela aplikasi. Anda bisa mencabut izin di Layanan AI.</string>
     <string name="agent_confirm_switch">Konfirmasi saat berpindah aplikasi</string>

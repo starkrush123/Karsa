@@ -3738,6 +3738,8 @@
   <string name="shortcut_value_speak_screen_description" translatable="false">SPEAK_SCREEN_DESCRIPTION</string>
   <string name="shortcut_value_speak_image_description" translatable="false">SPEAK_IMAGE_DESCRIPTION</string>
   <string name="shortcut_value_agent_voice" translatable="false">SCREEN_AGENT_VOICE</string>
+  <string name="shortcut_value_ai_view" translatable="false">AI_VIEW</string>
+  <string name="shortcut_value_last_agent" translatable="false">LAST_AGENT</string>
   <string name="shortcut_value_agent_text" translatable="false">SCREEN_AGENT_TEXT</string>
   <string name="shortcut_value_ask_about_screen" translatable="false">ASK_ABOUT_SCREEN</string>
   <string name="shortcut_value_ask_about_image" translatable="false">ASK_ABOUT_IMAGE</string>

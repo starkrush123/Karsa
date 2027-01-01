@@ -5,6 +5,7 @@ import com.google.android.accessibility.talkback.BuildConfig
 import com.google.android.accessibility.talkback.actor.gemini.local.LocalModelManager
 import com.google.android.accessibility.talkback.actor.gemini.local.OnDeviceAiSettings
 import com.google.android.accessibility.utils.SharedPreferencesUtils
+import java.io.IOException
 import java.math.BigDecimal
 import java.util.Base64
 import java.util.concurrent.Executor
@@ -35,18 +36,36 @@ internal class AgentModel(
       .callTimeout(35, TimeUnit.SECONDS).build()
   }
 
-  class Route(val provider: AiProvider?, val host: String, val url: String, val model: String, val key: String)
-  class Answer(val text: String?, val tokens: Long? = null, val cost: BigDecimal? = null)
+  private val plainRoutes = android.util.LruCache<String, Boolean>(32)
+  private fun key(route: Route) = route.url + "|" + route.model
+  fun needsPlain(route: Route) = plainRoutes.get(key(route)) == true
+  fun rememberPlain(route: Route) { plainRoutes.put(key(route), true) }
 
-  fun route(image: Boolean): Route? {
-    val use = if (image) AiUse.AGENT_IMAGE else AiUse.AGENT_TEXT
+  class Route(val provider: AiProvider?, val host: String, val url: String, val model: String, val key: String)
+  enum class Problem { CONNECTION, HTTP, EMPTY, TRUNCATED, REFUSED, FORMAT, LOCAL, TIMEOUT }
+  class Answer(
+    val text: String? = null,
+    val tokens: Long? = null,
+    val cost: BigDecimal? = null,
+    val problem: Problem? = null,
+    val status: Int = 0,
+    val retryAfter: Long = 0,
+  )
+
+  fun route(image: Boolean, view: Boolean = false, fallback: Int = 0): Route? {
+    val use = when {
+      view -> if (image) AiUse.VIEW_IMAGE else AiUse.VIEW_TEXT
+      image -> AiUse.AGENT_IMAGE
+      else -> AiUse.AGENT_TEXT
+    }
     if (OnDeviceAiSettings.isOnDevice(prefs)) {
       return if (LocalModelManager.get(app).isReady()) Route(null, "", "", "", "") else null
     }
+    if (use.isChosenNotReady(prefs)) return null
     val provider = use.provider(prefs)
     if (provider == AiProvider.NONE || !provider.isReady(prefs)) return null
     if (provider == AiProvider.GEMINI) {
-      val model = use.geminiChain(prefs).first()
+      val model = use.geminiChain(prefs).getOrNull(fallback) ?: return null
       val url = "https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent"
       return Route(provider, "generativelanguage.googleapis.com", url, model,
         GeminiApiKey.effectiveKey(prefs, BuildConfig.GEMINI_API_KEY))
@@ -66,7 +85,7 @@ internal class AgentModel(
       if (runningLocal) local.cancel()
     }
 
-    fun ask(route: Route, prompt: String, jpeg: ByteArray?, done: (Answer?) -> Unit) {
+    fun ask(route: Route, prompt: String, jpeg: ByteArray?, view: Boolean = false, plain: Boolean = false, done: (Answer) -> Unit) {
       try {
         worker.execute {
           if (cancelled) return@execute
@@ -81,8 +100,9 @@ internal class AgentModel(
                 .put("contents", JSONArray().put(JSONObject().put("role", "user").put("parts", parts)))
                 .put("generationConfig", JSONObject().put("responseMimeType", "application/json"))
             }.getOrNull()
+          if (plain) body?.remove("generationConfig")
           if (body == null) {
-            main.execute { if (!cancelled) done(null) }
+            main.execute { if (!cancelled) done(Answer(problem = Problem.LOCAL)) }
             return@execute
           }
           if (route.provider == null) {
@@ -91,22 +111,30 @@ internal class AgentModel(
                 runningLocal = true
                 local.run(body, object : GeminiRestRequestPerformer.GeminiRestResponseCallback {
                   override fun onResponse(response: DataFieldUtils.GeminiResponse) = done(Answer(response.text()))
-                  override fun onFailure(failure: GeminiFailure) = done(null)
-                  override fun onCancelled() = done(null)
+                  override fun onFailure(failure: GeminiFailure) = done(Answer(problem = Problem.LOCAL))
+                  override fun onCancelled() = done(Answer(problem = Problem.LOCAL))
                 })
               }
             }
           } else {
-            val answer = runCatching { send(route, body) }.getOrNull()
+            val answer = try {
+              send(route, body, view, plain)
+            } catch (_: java.io.InterruptedIOException) {
+              Answer(problem = Problem.TIMEOUT)
+            } catch (_: IOException) {
+              Answer(problem = Problem.CONNECTION)
+            } catch (_: Exception) {
+              Answer(problem = Problem.FORMAT)
+            }
             main.execute { if (!cancelled) done(answer) }
           }
         }
       } catch (_: RuntimeException) {
-        main.execute { if (!cancelled) done(null) }
+        main.execute { if (!cancelled) done(Answer(problem = Problem.LOCAL)) }
       }
     }
 
-    private fun send(route: Route, body: JSONObject): Answer? {
+    private fun send(route: Route, body: JSONObject, view: Boolean, plain: Boolean): Answer {
       val gemini = route.provider == AiProvider.GEMINI
       val request = Request.Builder().url(route.url)
       val json = if (gemini) {
@@ -115,17 +143,30 @@ internal class AgentModel(
       } else {
         request.header("Authorization", "Bearer " + route.key)
         AiService.toChatRequest(body, route.model).apply {
-          if (route.provider == AiProvider.OPENROUTER) put("max_tokens", 512)
+          if (body.getJSONArray("contents").getJSONObject(0).getJSONArray("parts").length() == 1 && plain) {
+            getJSONArray("messages").getJSONObject(0).put("content",
+              body.getJSONArray("contents").getJSONObject(0).getJSONArray("parts").getJSONObject(0).getString("text"))
+          }
+          if (!plain && route.provider == AiProvider.OPENROUTER) put("max_tokens", if (view) 4096 else 1024)
+          if (!plain && route.provider in setOf(AiProvider.OPENAI, AiProvider.DEEPSEEK, AiProvider.MISTRAL)) {
+            put("response_format", JSONObject().put("type", "json_object"))
+          }
         }
       }
       val payload = json.toString().toRequestBody("application/json".toMediaType())
       val pending = http.newCall(request.post(payload).build())
+      val timeoutKey = if (view) "av_view_timeout" else "av_agent_timeout"
+      val seconds = prefs.getString(timeoutKey, null)?.toLongOrNull()?.coerceIn(15, 90) ?: 35L
+      pending.timeout().timeout(seconds, TimeUnit.SECONDS)
       call = pending
-      if (cancelled) return null
+      if (cancelled) return Answer(problem = Problem.CONNECTION)
       pending.execute().use { response ->
-        if (!response.isSuccessful) return null
+        if (!response.isSuccessful) return Answer(
+          problem = Problem.HTTP, status = response.code,
+          retryAfter = GeminiFailure.parseRetryAfterMs(response.headers.toMap())
+        )
         val source = response.body.source()
-        if (source.request(65537)) return null
+        if (source.request(65537)) return Answer(problem = Problem.TRUNCATED)
         return decode(route.provider, JSONObject(source.readUtf8()))
       }
     }
@@ -143,7 +184,27 @@ internal class AgentModel(
         if (gemini) DataFieldUtils.parseGeminiResponse(result).text()
         else AiService.parseChatResponse(result, false).text()
       }.getOrNull()
-      return Answer(text, tokens, cost)
+      val choice = result.optJSONArray("choices")?.optJSONObject(0)
+      val candidate = result.optJSONArray("candidates")?.optJSONObject(0)
+      val reason = (candidate?.optString("finishReason") ?: choice?.optString("finish_reason")).orEmpty().lowercase()
+      val message = choice?.optJSONObject("message")
+      val tools = message?.optJSONArray("tool_calls")
+      val arguments = if (tools?.length() == 1) {
+        tools.optJSONObject(0)?.optJSONObject("function")?.takeIf { it.optString("name") == "next_step" }
+          ?.optString("arguments")
+      } else null
+      val content = arguments ?: text
+      val problem = when {
+        reason in setOf("length", "max_tokens") -> Problem.TRUNCATED
+        reason in setOf("content_filter", "safety", "recitation", "refusal", "prohibited_content") ||
+          result.optJSONObject("promptFeedback")?.has("blockReason") == true ||
+          (message != null && !message.isNull("refusal")) -> Problem.REFUSED
+        result.has("error") || (tools != null && tools.length() > 0 && arguments == null) -> Problem.FORMAT
+        content.isNullOrBlank() -> Problem.EMPTY
+        else -> null
+      }
+      return Answer(content.takeIf { problem == null }, tokens, cost, problem, status = 200)
+
     }
   }
 }

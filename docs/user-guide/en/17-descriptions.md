@@ -106,7 +106,19 @@ Karsa asks separately for permission to send text and images the first time it n
 
 The agent can choose the wrong button and send a message, delete data or make a payment without asking you first. To have Karsa ask before continuing when another app opens unexpectedly, turn on **Confirm when switching apps** in **AI services**. This setting is off by default.
 
-After 12 model requests or before sending a fifth image, Karsa asks whether to continue. The service may charge for each request.
+In **AI services** > **AI agent**, choose the step and request limits, retries and progress announcements. By default Karsa asks whether to continue after 12 requests or before sending a fifth image. The service may charge for each request. Turn on **Confirm every agent action** to review steps before the agent acts.
+
+Run **Last agent result** to read or copy the answer. If a task fails, **Copy diagnostics** gives you the service, model and error details to include in a problem report. Starting another task or locking the phone clears the result.
+
+#### AI view {#descriptions-ai-view}
+
+In **Commands**, assign **AI view** to a gesture or add it to the Karsa menu. Open an app and run the command. Karsa asks the model to group the items on this screen and name unclear controls. Swipe through the result and double-tap an item to use it in the app. Go back to close the view.
+
+In **Layout options**, choose **Edit items** and select an item to rename, move, hide or change its section. Choose **Change layout with AI** to give instructions such as “Put search first.” Choose **Open automatically on this screen** to use the saved layout when you return. A saved layout can open without contacting the model. If the app changes, use **Generate again**.
+
+In **AI services** > **AI view**, choose models, set request limits or exclude apps. On Android 11 or later Karsa can read text locally and use images for missing controls. The agent and AI view share permissions for the same service. Once you allow images, Karsa can send them automatically. A layout that relies on temporary screen coordinates lasts for the current session.
+
+Under **Saved layouts**, select a layout to export, delete or restore it. Exports contain the app identifier, a screen identifier and rules for order, grouping and visibility. Labels and field values stay on your device. Use **Import layout** to review the app and item count before replacing a matching layout.
 
 #### AI actions reading control {#descriptions-ai-actions}
 

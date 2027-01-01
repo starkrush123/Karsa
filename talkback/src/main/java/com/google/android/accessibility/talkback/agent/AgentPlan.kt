@@ -10,17 +10,17 @@ internal data class Step(
   val action: String, val id: Int = -1, val text: String = "", val x: Int = -1, val y: Int = -1,
 )
 
-internal class Budget {
+internal class Budget(private val requests: Int = 12, private val pictures: Int = 4) {
   var calls = 0
     private set
   var images = 0
     private set
-  private var callLimit = 12
-  private var imageLimit = 4
+  private var callLimit = requests
+  private var imageLimit = pictures
 
   fun renew() {
-    callLimit = calls + 12
-    imageLimit = images + 4
+    callLimit = calls + requests
+    imageLimit = images + pictures
   }
 
   fun reserve(image: Boolean): Boolean {
@@ -94,7 +94,7 @@ internal object AgentPlan {
     val actions = if (vision) {
       """Locate the target in the image. Return {"a":"point","x":500,"y":500,"t":"visible label or icon"} using center coordinates 0..1000 from top left. If uncertain use ask."""
     } else {
-      """One next step: {"a":"tap","i":2} or hold/type (type needs t copied from user), ${submit}up/down (scroll), left/right (swipe), back/home, open (t=app named by user), done (t=short verified result).""" +
+      """One next step: read (i=start id of more screen rows), {"a":"tap","i":2} or hold/type (type needs t copied from user), ${submit}up/down (scroll), left/right (swipe), back/home, open (t=app named by user), done (t=answer or verified result, never claim success without evidence).""" +
         if (visualAvailable) " For missing controls use see (t=target, optional i=containing image)." else ""
     }
     val goal = JSONObject.quote(task)
@@ -105,13 +105,13 @@ Screen: $screen"""
   }
 
   fun parse(raw: String, vision: Boolean): Step? {
-    if (raw.length > 2048) return null
-    val body = raw.trim().removePrefix("```json").removePrefix("```").removeSuffix("```").trim()
+    if (raw.length > 8192) return null
+    val body = raw.substringAfterLast("</think>").trim().removePrefix("```json").removePrefix("```").removeSuffix("```").trim()
     if (!body.startsWith('{') || !body.endsWith('}')) return null
     val json = runCatching { JSONObject(body) }.getOrNull() ?: return null
     val action = json.opt("a") as? String ?: return null
     val text = (json.opt("t") as? String).orEmpty().trim()
-    if (text.length > 512) return null
+    if (text.length > (if (action == "done") 4096 else 512)) return null
     val id = json.opt("i") as? Int ?: -1
     val step = Step(action, id, text)
     if (action == "ask") return step.takeIf { text.isNotEmpty() }
@@ -123,7 +123,7 @@ Screen: $screen"""
       }
     }
     return when (action) {
-      "tap", "hold", "submit" -> step.takeIf { id >= 0 }
+      "tap", "hold", "submit", "read" -> step.takeIf { id >= 0 }
       "type" -> step.takeIf { id >= 0 && text.isNotEmpty() }
       "open", "see" -> step.takeIf { text.isNotEmpty() }
       "left", "right", "up", "down", "back", "home", "done" -> step

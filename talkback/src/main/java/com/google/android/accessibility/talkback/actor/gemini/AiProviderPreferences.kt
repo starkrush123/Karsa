@@ -83,6 +83,21 @@ object AiProviderPreferences {
   @JvmStatic
   fun addRows(category: PreferenceGroup, context: Context) {
     if (!FormFactorUtils.isAndroidWear()) {
+      fun options(id: String, title: Int, screen: Class<*>) {
+        if (category.findPreference<Preference>(id) == null) {
+          category.addPreference(AccessibilitySuitePreference(context).apply {
+            key = id
+            order = 79
+            isPersistent = false
+            setTitle(title)
+            fragment = screen.name
+          })
+        }
+      }
+      options("av_agent", R.string.av_agent, com.google.android.accessibility.talkback.agent.AgentOptions::class.java)
+      if (!FormFactorUtils.isAndroidTv()) {
+        options("av_view", R.string.av_view, com.google.android.accessibility.talkback.agent.ViewOptions::class.java)
+      }
       for ((name, use, label) in agentRows) {
         if (use == AiUse.AGENT_IMAGE && Build.VERSION.SDK_INT < Build.VERSION_CODES.R) continue
         if (category.findPreference<Preference>(name) != null) continue

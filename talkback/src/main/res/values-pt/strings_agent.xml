@@ -13,9 +13,7 @@
     <string name="agent_failed">O Karsa não conseguiu verificar esta etapa. Confira a tela.</string>
     <string name="agent_changed">A tela mudou. Tente novamente.</string>
     <string name="agent_provider">Verifique o serviço de IA e o modelo em Serviços de IA.</string>
-    <string name="agent_network">O serviço de IA não retornou uma resposta utilizável.</string>
     <string name="agent_capture">O Karsa não conseguiu ler a imagem desta tela.</string>
-    <string name="agent_budget">Você atingiu o limite desta tarefa. Permitir até mais 12 solicitações, incluindo até 4 imagens?</string>
     <string name="agent_allow_text">Permitir que o agente envie sua tarefa e o texto da tela para %1$s nesta e em tarefas futuras? O serviço pode cobrar pelas solicitações. Você pode revogar o acesso em Serviços de IA.</string>
     <string name="agent_allow_image">Permitir que o agente envie detalhes da tarefa e imagens para %1$s nesta e em tarefas futuras? As imagens podem incluir informações privadas de toda a janela do aplicativo. Você pode revogar o acesso em Serviços de IA.</string>
     <string name="agent_confirm_switch">Confirmar ao trocar de aplicativo</string>

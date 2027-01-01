@@ -138,6 +138,65 @@ class ScreenAgentTest {
     confirm()
   }
 
+  @Test fun generatedLayoutReopensWithoutCallingTheProvider() {
+    answers.add("""{"items":[{"i":0,"g":"Settings"}]}""")
+    agent.toggleView()
+    advance(250)
+    confirm()
+    assertTrue(dialog().isShowing)
+    assertEquals(1, requests.size)
+    agent.toggleView()
+    agent.toggleView()
+    advance(250)
+    assertTrue(dialog().isShowing)
+    assertEquals(1, requests.size)
+  }
+
+  @Test fun layoutOnlyActivatesTheOriginalControl() {
+    var clicks = 0
+    fun button(title: String) {
+      screen(shop.packageName, title) {
+        isClickable = true
+        shadowOf(this).setOnPerformActionListener { action, _ ->
+          if (action == AccessibilityNodeInfo.ACTION_CLICK) clicks++
+          true
+        }
+      }
+    }
+    fun activate() {
+      val custom = dialog().findViewById<ViewGroup>(android.R.id.custom)
+      val scroll = custom.getChildAt(0) as android.widget.ScrollView
+      (scroll.getChildAt(0) as ViewGroup).getChildAt(0).performClick()
+      advance(400)
+    }
+    button("Search")
+    answers.add("""{"items":[{"i":0}]}""")
+    agent.toggleView()
+    advance(250)
+    confirm()
+    activate()
+    assertEquals(1, clicks)
+    agent.toggleView()
+    advance(250)
+    button("Delete")
+    activate()
+    assertEquals(1, clicks)
+    assertEquals(1, requests.size)
+  }
+
+  @Test fun emptyAgentReplyIsRepairedAndCanBeReadAgain() {
+    answers.add("")
+    answers.add("""{"a":"done","t":"Setelan Karsa"}""")
+    agent.toggle(false)
+    type("Apa nama layar ini?")
+    confirm()
+    advance()
+    assertEquals(2, requests.size)
+    agent.lastResult()
+    assertTrue(dialog().isShowing)
+    assertEquals("Setelan Karsa", shadowOf(dialog()).message.toString())
+  }
+
   @Test fun typedHomeUsesTheSystemActionWithoutAskingAnAIService() {
     agent.toggle(false)
     type("buka beranda")
