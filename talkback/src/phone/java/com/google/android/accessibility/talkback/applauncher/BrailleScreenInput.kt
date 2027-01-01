@@ -33,6 +33,7 @@ import androidx.core.content.ContextCompat
 import com.google.android.accessibility.braille.common.BrailleImeAction
 import com.google.android.accessibility.braille.common.BrailleUserPreferences
 import com.google.android.accessibility.braille.common.BrailleUtils
+import com.google.android.accessibility.braille.common.Constants.BrailleType
 import com.google.android.accessibility.braille.common.DisplayKeyOverrides
 import com.google.android.accessibility.braille.common.TouchDots
 import com.google.android.accessibility.braille.common.translate.BrailleTranslateUtils
@@ -57,6 +58,7 @@ import com.google.android.accessibility.talkback.ActorState
 import com.google.android.accessibility.talkback.Feedback
 import com.google.android.accessibility.talkback.Pipeline
 import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.talkback.remote.RemoteSessionManager
 import com.google.android.accessibility.talkback.braillecommands.BrailleCommands
 import com.google.android.accessibility.talkback.commands.CommandAssignments
 import com.google.android.accessibility.talkback.compositor.DeleteFeedback
@@ -96,6 +98,7 @@ class BrailleScreenInput(
     APPS,
     FIND,
     RECORD,
+    REMOTE,
   }
 
   private val handler = Handler(Looper.getMainLooper())
@@ -218,6 +221,27 @@ class BrailleScreenInput(
   val isShowing: Boolean
     get() = overlay.isShowing
 
+  private var remoteDots = 0
+
+  fun setRemoteDots(dots: Int) {
+    if (mode == Mode.REMOTE) dismiss()
+    if ((dots != 6 && dots != 8) || isShowing || host.isBrailleKeyboardShown()) return
+    if (service.getSystemService(PowerManager::class.java)?.isInteractive == false ||
+      service.getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == true ||
+      !Utils.isMultiTouchSupported(service)) return
+    remoteDots = dots
+    show(Mode.REMOTE)
+  }
+
+  private fun sendRemote(mask: Int, swipe: Swipe? = null): Boolean {
+    if (RemoteSessionManager.sendBraille(mask, swipe?.direction?.name.orEmpty(), swipe?.touchCount ?: 0)) {
+      vibrate(if (swipe == null) VibrationType.BRAILLE_COMMISSION else VibrationType.OTHER_GESTURES)
+    } else {
+      speak(service.getString(R.string.remote_braille_send_failed))
+    }
+    return true
+  }
+
   /** Shows braille commands, or changes to them. */
   fun showCommands() {
     show(Mode.COMMANDS)
@@ -245,6 +269,7 @@ class BrailleScreenInput(
    * [newText], or before any text was found since the surface showed, asks for the text first.
    */
   fun find(forward: Boolean, wrap: Boolean, newText: Boolean) {
+    if (mode == Mode.REMOTE) dismiss()
     val text = findText
     if (!newText && text != null && isShowing && mode != Mode.RECORD) {
       if (mode != Mode.COMMANDS) enter(Mode.COMMANDS, quiet = true)
@@ -268,8 +293,9 @@ class BrailleScreenInput(
     handler.removeCallbacks(showAfterKeyboard)
     handler.removeCallbacks(reclaimPassthrough)
     if (!isShowing || mode == Mode.RECORD || shownOverKeyboard) return
+    val reopen = mode != Mode.REMOTE
     dismiss(releasePassthrough = false)
-    returnAfterKeyboard = true
+    returnAfterKeyboard = reopen
   }
 
   /**
@@ -323,6 +349,7 @@ class BrailleScreenInput(
 
   /** Shows the surface in [newMode], or changes to it, or says why it can't show. */
   private fun show(newMode: Mode): Boolean {
+    if (mode == Mode.REMOTE) dismiss()
     if (isShowing) {
       if (mode != Mode.RECORD) {
         if (newMode == Mode.APPS && mode != Mode.APPS) appsFromCommands = mode == Mode.COMMANDS
@@ -335,18 +362,20 @@ class BrailleScreenInput(
       speak(service.getString(R.string.braille_app_not_available))
       return false
     }
-    val code = BrailleUserPreferences.readCurrentActiveInputCodeAndCorrect(service)
-    translator =
-      try {
-        BrailleUserPreferences.readTranslatorFactory(service)
-          .create(service, code.name, /* contractedMode= */ false)
-      } catch (e: RuntimeException) {
-        LogUtils.e(TAG, "No braille translator for %s: %s", code, e)
-        null
+    if (newMode != Mode.REMOTE) {
+      val code = BrailleUserPreferences.readCurrentActiveInputCodeAndCorrect(service)
+      translator =
+        try {
+          BrailleUserPreferences.readTranslatorFactory(service)
+            .create(service, code.name, /* contractedMode= */ false)
+        } catch (e: RuntimeException) {
+          LogUtils.e(TAG, "No braille translator for %s: %s", code, e)
+          null
+        }
+      if (translator == null) {
+        speak(service.getString(R.string.braille_app_not_available))
+        return false
       }
-    if (translator == null) {
-      speak(service.getString(R.string.braille_app_not_available))
-      return false
     }
     // Taken before the surface shows, which may count as a window of Karsa's.
     appShown = AppGestures.appForGestures().takeIf { it.isNotEmpty() }
@@ -364,7 +393,10 @@ class BrailleScreenInput(
         BrailleInputOptions.builder()
           .setReverseDots(BrailleUserPreferences.readReverseDotsMode(service))
           .setFlipDotsVertically(BrailleUserPreferences.readFlipDotsVertically(service))
-          .setBrailleType(BrailleUserPreferences.getCurrentTypingLanguageType(service))
+          .setBrailleType(
+            if (newMode != Mode.REMOTE) BrailleUserPreferences.getCurrentTypingLanguageType(service)
+            else if (remoteDots == 8) BrailleType.EIGHT_DOT else BrailleType.SIX_DOT
+          )
           .setTutorialMode(false)
           .build(),
         isTabletop(orientator),
@@ -410,6 +442,7 @@ class BrailleScreenInput(
     handler.removeCallbacks(coveredCheck)
     if (previous == Mode.APPS && newMode != Mode.APPS) search.stop()
     when (newMode) {
+      Mode.REMOTE -> speak(service.getString(R.string.remote_braille_ready, remoteDots))
       Mode.APPS -> {
         search.start()
         speak(service.getString(R.string.braille_launcher_prompt))
@@ -443,7 +476,7 @@ class BrailleScreenInput(
       }
       Mode.APPS -> if (!typeOnBrailleKeyboard()) enter(Mode.COMMANDS)
       Mode.FIND -> cancelFind()
-      Mode.RECORD -> {}
+      Mode.RECORD, Mode.REMOTE -> {}
     }
   }
 
@@ -473,7 +506,7 @@ class BrailleScreenInput(
         Mode.APPS -> service.getString(R.string.braille_app_closed)
         Mode.COMMANDS -> service.getString(R.string.braille_commands_closed)
         Mode.FIND,
-        Mode.RECORD -> null
+        Mode.RECORD, Mode.REMOTE -> null
       }
     if (text != null) speak(text)
     pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(closeSoundFor(closed)))
@@ -579,6 +612,7 @@ class BrailleScreenInput(
 
       override fun onBrailleProduced(brailleCharacter: BrailleCharacter): String {
         when (mode) {
+          Mode.REMOTE -> sendRemote(brailleCharacter.toInt())
           Mode.APPS -> {
             restartIdleTimer()
             search.whenLoaded { addCell(brailleCharacter) }
@@ -601,6 +635,7 @@ class BrailleScreenInput(
       }
 
       override fun onSwipeProduced(swipe: Swipe): Boolean {
+        if (mode == Mode.REMOTE) return sendRemote(0, swipe)
         if (mode == Mode.FIND) return onFindSwipe(swipe)
         if (swipe.touchCount == 2 && swipe.direction == Swipe.Direction.DOWN) {
           vibrate(VibrationType.OTHER_GESTURES)
@@ -643,6 +678,7 @@ class BrailleScreenInput(
       }
 
       override fun onDotHoldAndDotSwipe(dotHoldSwipe: DotHoldSwipe): Boolean {
+        if (mode == Mode.REMOTE) return sendRemote(dotHoldSwipe.heldDots.toInt(), dotHoldSwipe.swipe)
         if (mode == Mode.RECORD) return false
         if (mode == Mode.APPS && isNewLineGesture(dotHoldSwipe)) {
           restartIdleTimer()
@@ -668,12 +704,16 @@ class BrailleScreenInput(
         return false
       }
 
+      override fun isDotTrackingEnabled(): Boolean =
+        mode == Mode.REMOTE && BrailleUserPreferences.readDotTracking(service)
+
       override fun isTwoFingerScrubEnabled(): Boolean =
-        mode != Mode.RECORD && host.isTwoFingerScrubAssigned()
+        mode == Mode.REMOTE || (mode != Mode.RECORD && host.isTwoFingerScrubAssigned())
 
       override fun onTwoFingerScrub() {
         vibrate(VibrationType.OTHER_GESTURES)
-        if (mode == Mode.FIND) cancelFind() else cancel()
+        if (mode == Mode.REMOTE) RemoteSessionManager.toggleControlTarget(service)
+        else if (mode == Mode.FIND) cancelFind() else cancel()
       }
     }
 

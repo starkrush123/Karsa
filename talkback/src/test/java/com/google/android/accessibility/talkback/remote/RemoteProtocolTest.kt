@@ -26,6 +26,22 @@ import org.junit.Test
 class RemoteProtocolTest {
 
   @Test
+  fun brailleFramesPreserveDotsAndRejectMalformedCombinations() {
+    val state = RemoteProtocol.Message.BrailleState(42, 8, null)
+    assertEquals(state, RemoteProtocol.decode(RemoteProtocol.encodeBrailleState(42, 8)))
+    assertNull(RemoteProtocol.decode(RemoteProtocol.encodeBrailleState(42, 7)))
+    val cell = RemoteProtocol.Message.BrailleInput(42, 1, 255, "", 0, null)
+    val swipe = cell.copy(mask = 0, direction = "LEFT", fingers = 2)
+    for (input in listOf(cell, swipe, swipe.copy(mask = 3))) {
+      assertEquals(input, RemoteProtocol.decode(RemoteProtocol.encodeBrailleInput(input)))
+    }
+    for (bad in listOf(cell.copy(mask = 256), cell.copy(mask = 0), cell.copy(sequence = 0),
+        swipe.copy(direction = "BACK"), swipe.copy(fingers = 0), swipe.copy(mask = 255))) {
+      assertNull(RemoteProtocol.decode(RemoteProtocol.encodeBrailleInput(bad)))
+    }
+  }
+
+  @Test
   fun encodeAndDecodeSpeakWithLanguage() {
     val frame = RemoteProtocol.encodeSpeak("Hello world", priority = 2, language = "en-US")
     val decoded = RemoteProtocol.decode(frame) as? RemoteProtocol.Message.Speak

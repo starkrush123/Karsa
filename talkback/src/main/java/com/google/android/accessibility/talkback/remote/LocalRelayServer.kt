@@ -120,6 +120,13 @@ class LocalRelayServer(
   }
 
   private fun broadcastToChannel(channel: String, senderId: Int, payload: JSONObject) {
+    val braille = payload.optString("type") == RemoteProtocol.TYPE_BRAILLE_INPUT ||
+      payload.optString("type") == RemoteProtocol.TYPE_BRAILLE_STATE
+    if (braille) {
+      val recipient = clients.values.singleOrNull { it.id != senderId && it.channel == channel } ?: return
+      recipient.sendLine(payload.put("origin", senderId).toString())
+      return
+    }
     payload.put("origin", senderId)
     val serialized = payload.toString()
     for (peer in clients.values) {

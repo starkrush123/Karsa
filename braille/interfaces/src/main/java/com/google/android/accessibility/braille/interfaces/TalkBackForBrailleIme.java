@@ -73,6 +73,8 @@ public interface TalkBackForBrailleIme {
    */
   void onBrailleImeInactivated(boolean usePassThrough);
 
+  default void onBrailleInputChanged() {}
+
   /** TalkBack provides the ability to enable BrailleIme. */
   boolean setInputMethodEnabled();
 

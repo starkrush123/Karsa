@@ -112,6 +112,12 @@ object RemoteSessionManager {
 
     fun playRemoteTone(hz: Int, lengthMs: Int, leftVolume: Int, rightVolume: Int)
 
+    fun localBrailleDots(): Int = 0
+
+    fun onRemoteBrailleState(dots: Int) {}
+
+    fun onRemoteBrailleInput(input: RemoteProtocol.Message.BrailleInput) {}
+
     fun onRemoteGesture(gestureId: Int)
 
     fun onRemoteTouch(mode: String, points: List<RemoteProtocol.TouchPoint>, durationMs: Long)
@@ -147,6 +153,11 @@ object RemoteSessionManager {
 
   private val peers = LinkedHashMap<Int, RemoteProtocol.PeerInfo>()
   private val karsaPeers = HashSet<Int>()
+  private var braillePeer: Int? = null
+  internal var brailleSession = 0
+    private set
+  private var brailleSequence = 0
+  private var brailleDots = 0
   @Volatile private var remoteKeyboardModeActive = false
   private var reconnectAttempt = 0
   private var manualDisconnect = false
@@ -939,7 +950,10 @@ object RemoteSessionManager {
       }
 
       override fun onMessage(message: RemoteProtocol.Message) {
-        mainHandler.post { handleInboundMessage(config, message) }
+        val source = transport
+        mainHandler.post {
+          if (source != null && transport === source) handleInboundMessage(config, message)
+        }
       }
 
       override fun onUntrustedCertificate(hostPort: String, sha256Hex: String, subject: String) {
@@ -1141,6 +1155,7 @@ object RemoteSessionManager {
         val removed = peers.remove(message.peer.id)
         karsaPeers.remove(message.peer.id)
         if (removed == null) return
+        if (peers.size == 1) sendKarsaHello()
         val wasControllingRemote = snapshot.controllingRemote
         val hasPeers = peers.isNotEmpty()
         updateSnapshot(
@@ -1270,6 +1285,33 @@ object RemoteSessionManager {
           )
           RemoteForegroundService.update(ctx, snapshot)
         }
+        if (
+          message.supportsBraille && peerId != null && peerId == peers.keys.singleOrNull() &&
+            peers[peerId]?.role != config.role && snapshot.state == ConnectionState.CONNECTED
+        ) {
+          braillePeer = peerId
+          if (snapshot.isFollower) refreshBrailleState()
+        }
+      }
+      is RemoteProtocol.Message.BrailleState -> {
+        if (!snapshot.isLeader || braillePeer == null || message.origin != braillePeer) return
+        if (brailleDots != 0 && message.session == brailleSession) return
+        brailleSession = message.session
+        brailleSequence = 0
+        brailleDots = message.dots
+        if (isControllingRemote()) serviceHost.onRemoteBrailleState(brailleDots)
+      }
+      is RemoteProtocol.Message.BrailleInput -> {
+        if (!isFollowerConnected() || braillePeer == null || message.origin != braillePeer ||
+          message.session != brailleSession || brailleDots == 0 ||
+          message.sequence <= brailleSequence) return
+        if (message.sequence != brailleSequence + 1 || message.mask >= (1 shl brailleDots) ||
+          serviceHost.localBrailleDots() != brailleDots) {
+          refreshBrailleState()
+          return
+        }
+        brailleSequence = message.sequence
+        serviceHost.onRemoteBrailleInput(message)
       }
       is RemoteProtocol.Message.KarsaGesture -> {
         if (config.role == RemotePrefs.Role.FOLLOWER) {
@@ -1338,6 +1380,36 @@ object RemoteSessionManager {
     }
   }
 
+  @JvmStatic
+  fun onPauseChanged(paused: Boolean) {
+    if (isControllingRemote() && brailleDots != 0) {
+      host?.onRemoteBrailleState(if (paused) 0 else brailleDots)
+    }
+    refreshBrailleState()
+  }
+
+  @JvmStatic
+  @MainThread
+  fun refreshBrailleState() {
+    if (!isFollowerConnected() || braillePeer == null) return
+    brailleSession = if (brailleSession == Int.MAX_VALUE) 1 else brailleSession + 1
+    brailleSequence = 0
+    brailleDots = host?.localBrailleDots() ?: 0
+    sendFrame(RemoteProtocol.encodeBrailleState(brailleSession, brailleDots))
+  }
+
+  @MainThread
+  fun sendBraille(mask: Int, direction: String = "", fingers: Int = 0): Boolean {
+    if (!isControllingRemote() || braillePeer == null || brailleDots == 0 ||
+      mask !in 0 until (1 shl brailleDots)) return false
+    val input = RemoteProtocol.Message.BrailleInput(
+      brailleSession, brailleSequence + 1, mask, direction, fingers, null
+    )
+    if (!sendFrame(RemoteProtocol.encodeBrailleInput(input), droppable = true)) return false
+    brailleSequence++
+    return true
+  }
+
   private fun sendKarsaHello() {
     sendFrame(
       RemoteProtocol.encodeKarsaHello(
@@ -1345,6 +1417,7 @@ object RemoteSessionManager {
         apiLevel = Build.VERSION.SDK_INT,
         supportsExplore = true,
         supportsSyntheticTouch = FeatureSupport.supportGestureDetection(),
+        supportsBraille = snapshot.isFollower || FeatureSupport.supportPassthrough(),
       ),
       droppable = true,
     )
@@ -1360,7 +1433,16 @@ object RemoteSessionManager {
   }
 
   private fun updateSnapshot(next: Snapshot) {
+    val wasControlling = isControllingRemote()
+    val previousDots = brailleDots
     snapshot = next
+    if (next.state != ConnectionState.CONNECTED || peers.keys.singleOrNull() != braillePeer) {
+      braillePeer = null
+      brailleDots = 0
+    }
+    if (previousDots != 0 && (brailleDots == 0 || wasControlling != isControllingRemote())) {
+      host?.onRemoteBrailleState(if (isControllingRemote()) brailleDots else 0)
+    }
     for (listener in listeners) {
       listener.onStateChanged(next)
     }

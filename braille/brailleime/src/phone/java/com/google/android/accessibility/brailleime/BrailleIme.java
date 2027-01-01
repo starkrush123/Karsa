@@ -457,6 +457,9 @@ public class BrailleIme extends InputMethodService {
           createEditBuffer();
         }
       }
+      if (shown && keyboardView.isInputViewCreated()) {
+        updateRemoteInput(true);
+      }
       if (shown && !restarting) {
         playActiveSound(true);
         if (isBrailleDisplayStateChanged()) {
@@ -501,6 +504,7 @@ public class BrailleIme extends InputMethodService {
 
   @Override
   public void onStartInput(EditorInfo attribute, boolean restarting) {
+    updateRemoteInput(false);
     super.onStartInput(attribute, restarting);
     // The same field again: its app recreated the window rather than the field being left.
     if (attribute != null
@@ -515,6 +519,7 @@ public class BrailleIme extends InputMethodService {
 
   @Override
   public void onFinishInput() {
+    updateRemoteInput(false);
     flushBufferedSession();
     bufferedSession.clear();
     EditorInfo finishedInfo = getCurrentInputEditorInfo();
@@ -584,6 +589,7 @@ public class BrailleIme extends InputMethodService {
 
   @Override
   public void onFinishInputView(boolean finishingInput) {
+    updateRemoteInput(false);
     flushBufferedSession();
     bufferedSession.clear();
     super.onFinishInputView(finishingInput);
@@ -629,6 +635,7 @@ public class BrailleIme extends InputMethodService {
 
   @Override
   public void onDestroy() {
+    updateRemoteInput(false);
     super.onDestroy();
     BrailleImeLog.d(TAG, "onDestroy");
     instance = null;
@@ -777,6 +784,18 @@ public class BrailleIme extends InputMethodService {
     talkBackForBrailleIme.disableSilenceOnProximity();
   }
 
+  private boolean remoteInputReady;
+
+  private void updateRemoteInput(boolean ready) {
+    if (!ready && !remoteInputReady) {
+      return;
+    }
+    remoteInputReady = ready;
+    if (talkBackForBrailleIme != null) {
+      talkBackForBrailleIme.onBrailleInputChanged();
+    }
+  }
+
   private void activateBrailleIme() {
     BrailleImeLog.d(TAG, "activateBrailleIme");
     if (talkBackForBrailleIme != null && isInputViewShown()) {
@@ -795,6 +814,7 @@ public class BrailleIme extends InputMethodService {
   }
 
   private void deactivateBrailleIme() {
+    updateRemoteInput(false);
     BrailleImeLog.d(TAG, "deactivateBrailleIme");
     if (talkBackForBrailleIme != null) {
       talkBackForBrailleIme.onBrailleImeInactivated(Utils.useImeSuppliedInputWindow());
@@ -1414,6 +1434,7 @@ public class BrailleIme extends InputMethodService {
       new BrailleImeForTalkBack() {
         @Override
         public void onTalkBackSuspended() {
+          updateRemoteInput(false);
           BrailleImeLog.d(TAG, "onTalkBackSuspended");
           // We might get service state off when TalkBack turns off, but we'll handle it in
           // accessibilityServiceStatusChangeObserver.
@@ -1471,6 +1492,41 @@ public class BrailleIme extends InputMethodService {
         @Override
         public boolean isBrailleKeyboardActivated() {
           return isInputViewShown();
+        }
+
+        @Override
+        public int remoteInputDots() {
+          if (!remoteInputReady
+              || getBrailleTyping() != BrailleTyping.ON_SCREEN
+              || keyboardView == null
+              || !keyboardView.isInputViewCreated()
+              || keyboardView.isTutorialShown()
+              || contextMenuDialog.isShowing()
+              || editBuffer == null
+              || !isConnectionValid()
+              || BrailleCommonUtils.isPasswordField(getCurrentInputEditorInfo())) {
+            return 0;
+          }
+          return keyboardView.getBrailleInputViewDotCount();
+        }
+
+        @Override
+        public void receiveRemoteInput(int mask, String direction, int fingers) {
+          int dots = remoteInputDots();
+          if (dots == 0 || mask < 0 || mask >= (1 << dots) || isTouchInteracting()) {
+            return;
+          }
+          BrailleCharacter cell = new BrailleCharacter((byte) mask);
+          if (direction.isEmpty()) {
+            inputPlaneCallback.onBrailleProduced(cell);
+          } else {
+            Swipe swipe = new Swipe(Swipe.Direction.valueOf(direction), fingers);
+            if (mask == 0) {
+              inputPlaneCallback.onSwipeProduced(swipe);
+            } else {
+              inputPlaneCallback.onDotHoldAndDotSwipe(new DotHoldSwipe(swipe, cell));
+            }
+          }
         }
 
         @Override
@@ -2307,6 +2363,7 @@ public class BrailleIme extends InputMethodService {
         public void onViewReady() {
           BrailleImeLog.d(TAG, "onViewReady");
           activateIfNeeded();
+          updateRemoteInput(true);
           startAnalyticsPossibly();
           if (!keyboardView.isTutorialShown()) {
             showOnBrailleDisplay();
@@ -2471,6 +2528,7 @@ public class BrailleIme extends InputMethodService {
               keyboardView.refreshInputView();
             }
             refreshEditBufferAndBrailleDisplay();
+            updateRemoteInput(remoteInputReady);
             useSubtypeOfTable();
           } else if (key.equals(getString(R.string.pref_brailleime_tablet_held_up_faces_away))) {
             tabletHeldUpFacesAway =
@@ -2533,6 +2591,7 @@ public class BrailleIme extends InputMethodService {
         @Override
         public void onDialogHidden() {
           activateBrailleIme();
+          updateRemoteInput(isInputViewShown());
           syncBufferedSessionIfEnabled();
           startAnalyticsPossibly();
           layoutOrientator.startIfNeeded();

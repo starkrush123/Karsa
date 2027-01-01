@@ -54,4 +54,11 @@ public interface BrailleImeForTalkBack {
 
   /** Returns what the user types with through the braille keyboard. */
   BrailleTyping getBrailleTyping();
+
+  /** Zero while the keyboard cannot accept remote input. */
+  default int remoteInputDots() {
+    return 0;
+  }
+
+  default void receiveRemoteInput(int mask, String direction, int fingers) {}
 }

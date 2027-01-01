@@ -165,4 +165,6 @@
     <string name="shortcut_remote_push_clipboard">Karsa Remote: push clipboard</string>
     <string name="shortcut_remote_send_text">Karsa Remote: send text to remote</string>
     <string name="shortcut_remote_connect_dialog">Karsa Remote: open connection dialog</string>
+    <string name="remote_braille_ready">Remote braille keyboard, %1$d dots. Scrub with two fingers to return to local control.</string>
+    <string name="remote_braille_send_failed">Couldn’t send braille input.</string>
 </resources>

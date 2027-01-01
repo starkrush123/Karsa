@@ -34,6 +34,8 @@ class BrailleScreenInput(
   val isShowing: Boolean
     get() = false
 
+  fun setRemoteDots(dots: Int) {}
+
   fun showCommands() {
     notAvailable()
   }

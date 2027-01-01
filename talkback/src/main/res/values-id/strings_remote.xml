@@ -160,4 +160,6 @@
     <string name="shortcut_remote_push_clipboard">Karsa Remote: kirim papan klip</string>
     <string name="shortcut_remote_send_text">Karsa Remote: kirim teks ke perangkat jarak jauh</string>
     <string name="shortcut_remote_connect_dialog">Karsa Remote: buka dialog koneksi</string>
+    <string name="remote_braille_ready">Keyboard braille jarak jauh, %1$d titik. Gosok layar dengan dua jari untuk kembali ke kontrol lokal.</string>
+    <string name="remote_braille_send_failed">Karsa gagal mengirim input braille.</string>
 </resources>

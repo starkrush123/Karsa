@@ -54,6 +54,8 @@ object RemoteProtocol {
   const val TYPE_SET_CLIPBOARD_TEXT = "set_clipboard_text"
 
   const val TYPE_KARSA_HELLO = "karsa_hello"
+  const val TYPE_BRAILLE_STATE = "karsa_braille_state"
+  const val TYPE_BRAILLE_INPUT = "karsa_braille_input"
   const val TYPE_KARSA_GESTURE = "karsa_gesture"
   const val TYPE_KARSA_TOUCH = "karsa_touch"
   const val TYPE_KARSA_EARCON = "karsa_earcon"
@@ -127,6 +129,18 @@ object RemoteProtocol {
       val apiLevel: Int,
       val supportsExplore: Boolean,
       val supportsSyntheticTouch: Boolean,
+      val origin: Int?,
+      val supportsBraille: Boolean = false,
+    ) : Message()
+
+    data class BrailleState(val session: Int, val dots: Int, val origin: Int?) : Message()
+
+    data class BrailleInput(
+      val session: Int,
+      val sequence: Int,
+      val mask: Int,
+      val direction: String,
+      val fingers: Int,
       val origin: Int?,
     ) : Message()
 
@@ -228,6 +242,7 @@ object RemoteProtocol {
     apiLevel: Int,
     supportsExplore: Boolean,
     supportsSyntheticTouch: Boolean,
+    supportsBraille: Boolean = false,
   ): String =
     JSONObject()
       .put("type", TYPE_KARSA_HELLO)
@@ -235,6 +250,20 @@ object RemoteProtocol {
       .put("api_level", apiLevel)
       .put("supports_explore", supportsExplore)
       .put("supports_synthetic_touch", supportsSyntheticTouch)
+      .put("supports_braille", supportsBraille)
+      .toString()
+
+  fun encodeBrailleState(session: Int, dots: Int): String =
+    JSONObject().put("type", TYPE_BRAILLE_STATE).put("session", session).put("dots", dots).toString()
+
+  fun encodeBrailleInput(input: Message.BrailleInput): String =
+    JSONObject()
+      .put("type", TYPE_BRAILLE_INPUT)
+      .put("session", input.session)
+      .put("sequence", input.sequence)
+      .put("mask", input.mask)
+      .put("direction", input.direction)
+      .put("fingers", input.fingers)
       .toString()
 
   fun encodeKarsaGesture(gestureId: Int): String =
@@ -338,9 +367,31 @@ object RemoteProtocol {
           version = obj.optString("version", ""),
           apiLevel = obj.optInt("api_level", 0),
           supportsExplore = obj.optBoolean("supports_explore", false),
+          supportsBraille = obj.optBoolean("supports_braille", false),
           supportsSyntheticTouch = obj.optBoolean("supports_synthetic_touch", false),
           origin = origin,
         )
+      TYPE_BRAILLE_STATE -> {
+        val session = obj.opt("session") as? Int ?: return null
+        val dots = obj.opt("dots") as? Int ?: return null
+        if (session <= 0 || (dots != 0 && dots != 6 && dots != 8)) return null
+        Message.BrailleState(session, dots, origin)
+      }
+      TYPE_BRAILLE_INPUT -> {
+        val session = obj.opt("session") as? Int ?: return null
+        val sequence = obj.opt("sequence") as? Int ?: return null
+        val mask = obj.opt("mask") as? Int ?: return null
+        val direction = obj.opt("direction") as? String ?: return null
+        val fingers = obj.opt("fingers") as? Int ?: return null
+        if (session <= 0 || sequence <= 0 || mask !in 0..255) return null
+        when (direction) {
+          "" -> if (fingers != 0 || mask == 0) return null
+          "UP", "DOWN", "LEFT", "RIGHT" ->
+            if (fingers !in 1..4 || Integer.bitCount(mask) > 3) return null
+          else -> return null
+        }
+        Message.BrailleInput(session, sequence, mask, direction, fingers, origin)
+      }
       TYPE_KARSA_GESTURE -> {
         if (!obj.has("gesture_id")) return null
         Message.KarsaGesture(obj.optInt("gesture_id", -1), origin)

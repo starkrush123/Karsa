@@ -45,6 +45,9 @@ class RemoteSessionManagerTest {
   private val keyboardModeEvents = mutableListOf<Boolean>()
   private var releasedKeyCount = 0
   private var receivedKeyCount = 0
+  private val brailleStates = mutableListOf<Int>()
+  private val cells = mutableListOf<Int>()
+  private var dots = 6
 
   private val followerConfig =
     RemotePrefs.ConnectionConfig(
@@ -76,6 +79,47 @@ class RemoteSessionManagerTest {
     RemoteSessionManager.connectHook = null
     RemoteSessionManager.networkCheckOverride = null
     RemoteSessionManager.stop()
+  }
+
+  @Test
+  fun brailleKeyboardFollowsControlAndClosesWhenAnotherPeerJoins() {
+    fun receive(message: RemoteProtocol.Message) =
+      RemoteSessionManager.handleInboundMessage(leaderConfig, message)
+    val other = RemoteProtocol.PeerInfo(2, RemotePrefs.Role.FOLLOWER)
+    receive(RemoteProtocol.Message.ChannelJoined("room1234", 1, listOf(other)))
+    val state = RemoteProtocol.Message.BrailleState(1, 8, 2)
+    receive(state)
+    assertTrue(brailleStates.isEmpty())
+    receive(RemoteProtocol.Message.KarsaHello("1", 35, true, true, 2, true))
+    receive(state.copy(origin = 3))
+    receive(state)
+    RemoteSessionManager.toggleControlTarget(context)
+    RemoteSessionManager.toggleControlTarget(context)
+    receive(RemoteProtocol.Message.ClientJoined(other.copy(id = 3)))
+    receive(state)
+    assertEquals(listOf(8, 0, 8, 0), brailleStates)
+  }
+
+  @Test
+  fun brailleInputIsBoundToPeerFieldAndDotCount() {
+    fun receive(message: RemoteProtocol.Message) =
+      RemoteSessionManager.handleInboundMessage(followerConfig, message)
+    val other = RemoteProtocol.PeerInfo(2, RemotePrefs.Role.LEADER)
+    receive(RemoteProtocol.Message.ChannelJoined("room1234", 1, listOf(other)))
+    receive(RemoteProtocol.Message.KarsaHello("1", 35, true, true, 2, true))
+    val cell = RemoteProtocol.Message.BrailleInput(RemoteSessionManager.brailleSession, 1, 5, "", 0, 2)
+    receive(cell.copy(origin = 3))
+    receive(cell)
+    receive(cell)
+    RemoteSessionManager.refreshBrailleState()
+    receive(cell.copy(sequence = 2))
+    receive(cell.copy(session = RemoteSessionManager.brailleSession, mask = 64))
+    dots = 8
+    RemoteSessionManager.refreshBrailleState()
+    receive(cell.copy(session = RemoteSessionManager.brailleSession, mask = 128))
+    dots = 0
+    receive(cell.copy(session = RemoteSessionManager.brailleSession, sequence = 2))
+    assertEquals(listOf(5, 128), cells)
   }
 
   @Test
@@ -350,6 +394,16 @@ class RemoteSessionManagerTest {
       override fun playRemoteEarcon(soundName: String, rate: Float, volume: Float) {}
 
       override fun playRemoteTone(hz: Int, lengthMs: Int, leftVolume: Int, rightVolume: Int) {}
+
+      override fun localBrailleDots() = dots
+
+      override fun onRemoteBrailleState(dots: Int) {
+        brailleStates.add(dots)
+      }
+
+      override fun onRemoteBrailleInput(input: RemoteProtocol.Message.BrailleInput) {
+        cells.add(input.mask)
+      }
 
       override fun onRemoteGesture(gestureId: Int) {}
 

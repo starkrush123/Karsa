@@ -1573,6 +1573,30 @@ public class TalkBackService extends AccessibilityServiceCompat
           }
 
           @Override
+          public int localBrailleDots() {
+            BrailleImeForTalkBack ime = getBrailleImeForTalkBack();
+            return ime == null || PauseController.isPaused() || !isServiceActive()
+                ? 0
+                : ime.remoteInputDots();
+          }
+
+          @Override
+          public void onRemoteBrailleState(int dots) {
+            BrailleScreenInput input = getBrailleScreenInput();
+            if (input != null) {
+              input.setRemoteDots(PauseController.isPaused() || !isServiceActive() ? 0 : dots);
+            }
+          }
+
+          @Override
+          public void onRemoteBrailleInput(RemoteProtocol.Message.BrailleInput input) {
+            BrailleImeForTalkBack ime = getBrailleImeForTalkBack();
+            if (ime != null && isServiceActive() && !PauseController.isPaused()) {
+              ime.receiveRemoteInput(input.getMask(), input.getDirection(), input.getFingers());
+            }
+          }
+
+          @Override
           public void onRemoteGesture(int gestureId) {
             if (remoteActionExecutor != null) {
               remoteActionExecutor.executeGesture(gestureId);
@@ -6447,6 +6471,7 @@ public class TalkBackService extends AccessibilityServiceCompat
         brailleIme.onTalkBackResumed();
       }
     }
+    RemoteSessionManager.onPauseChanged(paused);
   }
 
   private boolean isScreenInteractiveForEvents() {

@@ -80,6 +80,7 @@ import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping;
 import com.google.android.accessibility.talkback.keyboardecho.KeyboardEchoSettings;
 import com.google.android.accessibility.talkback.monitor.ProximitySensorMonitor;
 import com.google.android.accessibility.talkback.pause.PauseController;
+import com.google.android.accessibility.talkback.remote.RemoteSessionManager;
 import com.google.android.accessibility.talkback.selector.SelectorController;
 import com.google.android.accessibility.talkback.selector.SelectorController.AnnounceType;
 import com.google.android.accessibility.talkback.selector.SelectorController.Setting;
@@ -277,6 +278,11 @@ public class TalkBackForBrailleImeImpl implements TalkBackForBrailleIme {
     AccessibilityNodeInfoCompat sendButton = SendButtonFinder.find(inputFocus, sendWords);
     return sendButton != null
         && sendButton.performAction(AccessibilityNodeInfoCompat.ACTION_CLICK);
+  }
+
+  @Override
+  public void onBrailleInputChanged() {
+    RemoteSessionManager.refreshBrailleState();
   }
 
   @Override
