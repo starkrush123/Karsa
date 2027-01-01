@@ -192,20 +192,20 @@ public class WindowEventInterpreterTest {
     waitMs(600);
 
     assertTranscript(
-        "0ms state from=11 original start=0 delay=10/550 main settled | src 11\"Wi-Fi\" settled"
+        "0ms state from=11 original start=0 delay=10/200 main settled | src 11\"Wi-Fi\" settled"
             + " was 10\"Settings\" | A 11\"Wi-Fi\" settled was 10\"Settings\"",
-        "5ms windows from=11 changes=0x1 original start=0 delay=10/550 main settled | src"
+        "5ms windows from=11 changes=0x1 original start=0 delay=15/200 main settled | src"
             + " 11\"Wi-Fi\" settled was 10\"Settings\" | A 11\"Wi-Fi\" settled was 10\"Settings\"",
-        "5ms windows from=10 changes=0x2 original start=0 delay=10/550 main settled | src 10"
+        "5ms windows from=10 changes=0x2 original start=0 delay=15/200 main settled | src 10"
             + " feedback \"untitled\" was 10\"Settings\" | A 11\"Wi-Fi\" settled was"
             + " 10\"Settings\"",
-        "15ms windows from=10 changes=0x2 stable start=0 delay=10/550 main settled | src 10"
+        "15ms windows from=10 changes=0x2 stable start=0 delay=15/200 main settled | src 10"
             + " feedback \"untitled\" was 10\"Settings\" | A 11\"Wi-Fi\" settled was"
             + " 10\"Settings\"");
   }
 
   @Test
-  public void screenWithoutAStateChangeTitleWaitsForTheLongestDelay() {
+  public void namedWindowSettlesEarlyWithAnimationsEnabled() {
     openSettings();
 
     setWindows(statusBar(), navigationBar(), app(WIFI, "Wi-Fi").active().build());
@@ -214,19 +214,33 @@ public class WindowEventInterpreterTest {
     waitMs(600);
 
     assertTranscript(
-        "0ms windows from=11 changes=0x1 original start=0 delay=10/550 main | src 11\"Wi-Fi\" was"
+        "0ms windows from=11 changes=0x1 original start=0 delay=10/200 main | src 11\"Wi-Fi\" was"
             + " 10\"Settings\" | A 11\"Wi-Fi\" was 10\"Settings\"",
-        "0ms windows from=10 changes=0x2 original start=0 delay=10/550 main | src 10 feedback"
+        "0ms windows from=10 changes=0x2 original start=0 delay=10/200 main | src 10 feedback"
             + " \"untitled\" was 10\"Settings\" | A 11\"Wi-Fi\" was 10\"Settings\"",
-        "550ms windows from=10 changes=0x2 stable start=0 delay=550/550 main | src 10 feedback"
+        "200ms windows from=10 changes=0x2 stable start=0 delay=200/200 main | src 10 feedback"
             + " \"untitled\" was 10\"Settings\" | A 11\"Wi-Fi\" was 10\"Settings\"");
-    // Each event and each of the 55 checks asks for the windows once, though each looks up the
+    // Each event and each of the 20 checks asks for the windows once, though each looks up the
     // Settings window, which has closed.
-    assertEquals(2 + 55, serviceWindows.windowListRequests);
+    assertEquals(2 + 20, serviceWindows.windowListRequests);
   }
 
   @Test
-  public void reducedDelayEndsTheWaitSooner() {
+  public void repeatedWindowEventsShareDeadlineWithoutShorteningFocusRecovery() {
+    openSettings();
+    setWindows(statusBar(), navigationBar(), app(WIFI, "Wi-Fi").active().build());
+    interpret(windowsChanged(WIFI, WINDOWS_CHANGE_ADDED));
+    waitMs(150);
+    interpret(windowsChanged(SETTINGS, WINDOWS_CHANGE_REMOVED));
+    waitMs(50);
+
+    assertEquals(3, transcript.size());
+    assertTrue(transcript.get(2).contains("200ms windows from=10 changes=0x2 stable"));
+    assertEquals(550L, WindowEventInterpreter.getWindowChangeDelayMs());
+  }
+
+  @Test
+  public void namedWindowWithReducedDelayUsesSameDeadline() {
     WindowEventInterpreter.setReduceWindowDelay(true);
     openSettings();
 
@@ -422,11 +436,11 @@ public class WindowEventInterpreterTest {
             + " \"untitled\" was 10\"Settings\" | A 50 feedback \"Notes\" was 10\"Settings\"",
         "550ms windows from=10 changes=0x2 stable start=0 delay=550/550 main | src 10 feedback"
             + " \"untitled\" was 10\"Settings\" | A 50 feedback \"Notes\" was 10\"Settings\"",
-        "600ms windows from=10 changes=0x1 original start=600 delay=10/550 main | src"
+        "600ms windows from=10 changes=0x1 original start=600 delay=10/200 main | src"
             + " 10\"Settings\" was 10 | A 10\"Settings\" was 50",
-        "600ms windows from=50 changes=0x2 original start=600 delay=10/550 main | src 50 feedback"
+        "600ms windows from=50 changes=0x2 original start=600 delay=10/200 main | src 50 feedback"
             + " \"untitled\" was 10 | A 10\"Settings\" was 50",
-        "1150ms windows from=50 changes=0x2 stable start=600 delay=550/550 main | src 50 feedback"
+        "800ms windows from=50 changes=0x2 stable start=600 delay=200/200 main | src 50 feedback"
             + " \"untitled\" was 10 | A 10\"Settings\" was 50");
     // The app is asked for the window's root once, though the window is named at every check.
     assertEquals(1, RootsShadow.rootRequests);
@@ -523,9 +537,9 @@ public class WindowEventInterpreterTest {
     waitMs(600);
 
     assertTranscript(
-        "600ms windows from=10 changes=0x1 original wakeUp start=600 delay=10/550 main | src"
+        "600ms windows from=10 changes=0x1 original wakeUp start=600 delay=10/200 main | src"
             + " 10\"Settings\" was - | A 10\"Settings\" was -",
-        "1150ms windows from=10 changes=0x1 stable wakeUp start=600 delay=550/550 main | src"
+        "800ms windows from=10 changes=0x1 stable wakeUp start=600 delay=200/200 main | src"
             + " 10\"Settings\" was - | A 10\"Settings\" was -");
   }
 

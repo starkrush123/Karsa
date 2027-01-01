@@ -700,6 +700,11 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
       // announcing home screen, because WINDOWS_CHANGED then WINDOW_STATE_CHANGED never updates
       // roles. Base new role updates on pending roles, to allow WINDOW_STATE_CHANGED to know that
       // window id changed in preceding WINDOWS_CHANGED.
+      if (pendingWindowRoles == null
+          || pendingWindowRoles.windowIdA != newWindowRoles.windowIdA
+          || !interpretation.getMainWindowsChanged()) {
+        delayStartUptimeMs = SystemClock.uptimeMillis();
+      }
       pendingWindowRoles = newWindowRoles;
       delayInterpret(interpretation, eventId);
     }
@@ -822,9 +827,23 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
         && (interpretation.getAnnouncement() == null)) {
       return 0;
     }
-    return (interpretation.getOtherActiveWindow().getId() == WINDOW_ID_NONE)
-        ? getWindowTransitionDelayMs()
-        : NONE_APPLICATION_WINDOW_DELAY_MS;
+    if (interpretation.getOtherActiveWindow().getId() != WINDOW_ID_NONE) {
+      return NONE_APPLICATION_WINDOW_DELAY_MS;
+    }
+    long focusDelay = getWindowTransitionDelayMs();
+    WindowInterpretation main = interpretation.getWindowA();
+    if (interpretation.singleApplicationWindow
+        && main.getId() != WINDOW_ID_NONE
+        && main.getId() != main.getOldId()
+        && !TextUtils.isEmpty(main.getTitle())
+        && !interpretation.getWindowB().idOrTitleChanged()
+        && !interpretation.getInputMethodChanged()
+        && !interpretation.getPicInPicChanged()
+        && interpretation.getAnnouncement() == null) {
+      // Keep the longer focus recovery window while a named app animates into view.
+      return WINDOW_CHANGE_DELAY_NO_ANIMATION_MS;
+    }
+    return focusDelay;
   }
 
   /**
@@ -1032,9 +1051,6 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
     // Count the time that has really passed by the next check. Each check fetches the window list
     // first, so adding only the increment made a 550 ms wait last about 900 ms.
     long now = SystemClock.uptimeMillis();
-    if (interpretation.getTotalDelayMs() == 0) {
-      delayStartUptimeMs = now;
-    }
     interpretation.incrementTotalDelayMs(
         Math.max(delay, now + delay - delayStartUptimeMs - interpretation.getTotalDelayMs()));
 
@@ -1413,6 +1429,7 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
     roles.inputMethodWindowId =
         inputMethodWindow == null ? WINDOW_ID_NONE : inputMethodWindow.getId();
 
+    interpretation.singleApplicationWindow = applicationWindows.size() == 1;
     int windowALayerId = -1;
     if (applicationWindows.isEmpty()) {
       LogDepth.log(TAG, depth, "updateWindowRoles() Zero application windows case");
@@ -1723,6 +1740,7 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
     private final WindowInterpretation otherActiveWindow = new WindowInterpretation();
     private final WindowInterpretation picInPic = new WindowInterpretation();
     private final WindowInterpretation inputMethod = new WindowInterpretation();
+    private boolean singleApplicationWindow;
     private boolean mainWindowsChanged = false;
     private boolean picInPicChanged = false;
     private boolean windowsStable = false;
